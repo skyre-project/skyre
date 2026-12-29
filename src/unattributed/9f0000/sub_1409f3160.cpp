@@ -51,6 +51,7 @@ __forceinline unsigned FindPtr(void* arr /* src: GUESS (high) */, unsigned cnt /
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1409f3160(BSTEventSource* self /* src: GUESS (high) */, BSTEventSink* val /* src: GUESS (high) */) {
     if (!val)
         return;
@@ -66,12 +67,12 @@ extern "C" void sub_1409f3160(BSTEventSource* self /* src: GUESS (high) */, BSTE
             BSTArray_PushBack_bcce0(arr, &val);
     }
 
-    unsigned c2 = self->pendingUnregisters.size;  // src: GUESS (medium)
-    unsigned v10 = FindPtr(&self->pendingUnregisters, c2, (long long)val);  // src: GUESS (low)
-    if (v10 != 0xFFFFFFFFu) {
-        unsigned t = c2 - v10 - 1;  // src: GUESS (low)
-        unsigned v13 = t < 1u ? t : 1u;  // src: GUESS (low)
-        BSTArrayBase_MoveItems(&self->pendingUnregisters.size, self->pendingUnregisters.data, v10, c2 - v13, v13, 8);
+    unsigned unregisterCount = self->pendingUnregisters.size;  // src: GUESS (medium)
+    unsigned unregisterIndex = FindPtr(&self->pendingUnregisters, unregisterCount, (long long)val);  // src: GUESS (low)
+    if (unregisterIndex != 0xFFFFFFFFu) {
+        unsigned t = unregisterCount - unregisterIndex - 1;  // src: GUESS (low)
+        unsigned shiftCount = t < 1u ? t : 1u;  // src: GUESS (low)
+        BSTArrayBase_MoveItems(&self->pendingUnregisters.size, self->pendingUnregisters.data, unregisterIndex, unregisterCount - shiftCount, shiftCount, 8);
         --self->pendingUnregisters.size;
     }
 }

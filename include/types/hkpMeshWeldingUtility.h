@@ -10,5 +10,5 @@ struct hkpTriSampledHeightFieldCollection;  // classhdr: method type
 struct hkpTriSampledHeightFieldBvTreeShape;  // classhdr: method type
 struct hkpMeshWeldingUtility {
     static SKD_METHOD long long computeWeldingInfo(hkpTriSampledHeightFieldCollection* self, hkpTriSampledHeightFieldBvTreeShape* form /* src: GUESS (medium) */, int flags /* src: GUESS (low) */, unsigned char flagA /* src: GUESS (low) */, unsigned char flagB /* src: GUESS (low) */); // sub_140b37940
-    static SKD_METHOD int calcEdgeAngleBitcode(float a1); // sub_140b388e0
+    static SKD_METHOD int calcEdgeAngleBitcode(float angle /* src: GUESS (high) */); // sub_140b388e0
 };

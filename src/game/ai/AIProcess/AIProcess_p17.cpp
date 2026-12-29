@@ -1793,6 +1793,7 @@ struct HandleGuard_1407182a0 {
 extern "C" void AIProcess_SetupNewPackage(AIProcess* self);  // 1406f3ef0
 
 // sub_1406e9d90  name: AIProcess::ProcessGreet  // src: FO4_PDB (order: between 1406e9d20 and 1406ecc80; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 729, here 565)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1406e9d90 - begin a reference's AI/dialogue process. Under the TLS tag-scope
 // (TLS+0x768:=0x75), resolves the current process-target handle, swaps in the
 // player handle DAT_14219e55c, records processTarget at +0x128, spins up the process
@@ -1805,18 +1806,18 @@ long long AIProcess::ProcessGreet(Actor* actorRef /* src: GUESS (low) */, TESTop
         return AIProcess_ProcessGreet_High(this, (long long*)actorRef, processTarget, dialogueParam, flagA, flagB, flagC, activateNow);
 
     char* tls = *(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);
-    unsigned* puVar9 = (unsigned*)(tls + 0x768);
-    TagScope_1406e9d90 ts(puVar9, 0x75);
+    unsigned* tlsTagSlot = (unsigned*)(tls + 0x768);
+    TagScope_1406e9d90 ts(tlsTagSlot, 0x75);
 
     unsigned local_res8[2];
-    long long local_40 = 0, local_38 = 0;
+    long long playerRefAddr = 0, local_38 = 0;
     local_res8[0] = *(long long*)&actorRef->dialogueItemTarget;
-    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(local_res8, (char**)&local_40);
-    Struct_1406e9d90_heldRef* acquiredRef = (Struct_1406e9d90_heldRef*)local_40;  // src: GUESS (medium) (copy of resolved handle target)
-    if (local_40 != 0) {
+    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(local_res8, (char**)&playerRefAddr);
+    Struct_1406e9d90_heldRef* acquiredRef = (Struct_1406e9d90_heldRef*)playerRefAddr;  // src: GUESS (medium) (copy of resolved handle target)
+    if (playerRefAddr != 0) {
         long long p = 0;
-        if (((Struct_1406e9d90_local_40*)local_40)->unk1A == '>')
-            p = local_40;
+        if (((Struct_1406e9d90_local_40*)playerRefAddr)->unk1A == '>')
+            p = playerRefAddr;
         if (p != 0) {
             _InterlockedExchangeAdd((long*)&((Struct_1406e9d90_p*)p)->unk28[0], 1);
             local_38 = p;
@@ -1848,16 +1849,16 @@ long long AIProcess::ProcessGreet(Actor* actorRef /* src: GUESS (low) */, TESTop
     ((VF)(*(const TESObjectREFR_vtbl**)((long long*)actorRef))->UpdateSoundCallBack)((long long*)actorRef);  // class: RECORDED (receiver seen in the original game)
 
     if (heldRef != 0) {
-        int iVar2 = _InterlockedExchangeAdd((long*)&((Struct_1406e9d90_heldRef_b*)heldRef)->unk28[0], -1);
-        acquiredRef = (Struct_1406e9d90_heldRef*)local_40;
-        if (((unsigned)(iVar2 - 1) & 0x3ff) == 0) {
+        int newRefCount = _InterlockedExchangeAdd((long*)&((Struct_1406e9d90_heldRef_b*)heldRef)->unk28[0], -1);
+        acquiredRef = (Struct_1406e9d90_heldRef*)playerRefAddr;
+        if (((unsigned)(newRefCount - 1) & 0x3ff) == 0) {
             ((VF)(*(const NiRefObject_vtbl**)((long long)&heldRef->unk20))->DeleteThis)((long long)&heldRef->unk20);  // this = refcount base (rcx)
-            acquiredRef = (Struct_1406e9d90_heldRef*)local_40;
+            acquiredRef = (Struct_1406e9d90_heldRef*)playerRefAddr;
         }
     }
     if (acquiredRef != 0) {
-        int iVar2 = _InterlockedExchangeAdd((long*)&((Struct_1406e9d90_acquiredRef*)acquiredRef)->unk28[0], -1);
-        if (((unsigned)(iVar2 - 1) & 0x3ff) == 0)
+        int newRefCount = _InterlockedExchangeAdd((long*)&((Struct_1406e9d90_acquiredRef*)acquiredRef)->unk28[0], -1);
+        if (((unsigned)(newRefCount - 1) & 0x3ff) == 0)
             ((VF)(*(const NiRefObject_vtbl**)((long long)&acquiredRef->unk20))->DeleteThis)((long long)&acquiredRef->unk20);
     }
     return result;
@@ -2105,6 +2106,7 @@ L29:;
 }
 
 // sub_1406eddf0  name: AIProcess::ProcessAlarm_Low  // src: FO4_PDB (order: between 1406edb80 and 1406ee410; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 865, here 843)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // When the process target (+0x114) is a character whose process flag +0x13a is set, only sub_140675680(actor)
 // runs. Otherwise, unless bit 30 of actor+0xe8 is set, the package's list is walked until an entry's second
 // handle resolves to a ref for which sub_14068c110(actor, ref, 0xff) holds; on a hit the procedure continues with
@@ -2136,12 +2138,12 @@ void AIProcess::ProcessAlarm_Low(Actor* actorArg /* src: GUESS (medium) */) {
                 break;
             if (found)
                 break;
-            unsigned h1 = item->unk08;  // src: GUESS (medium)
+            unsigned crimeHandle = item->unk08;  // src: GUESS (medium)
             RefPtr_1406eddf0 refA;  // src: GUESS (medium)
-            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h1, &refA.p);
-            unsigned h2 = item->unk0C;  // src: GUESS (medium)
+            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&crimeHandle, &refA.p);
+            unsigned crimeOwnerHandle = item->unk0C;  // src: GUESS (medium)
             RefPtr_1406eddf0 refB;  // src: GUESS (medium)
-            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h2, &refB.p);
+            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&crimeOwnerHandle, &refB.p);
             if (item->unk04 > 2) {
                 if (refB.p && actor->IsHostileToActorWithThreshold((Actor*)refB.p, 0xff))
                     found = true;
@@ -2486,21 +2488,21 @@ void AIProcess::ClearDialogHeadTrackTarget(unsigned char flag /* src: GUESS (med
 
 // sub_1406ff550  name: AIProcess::CreateActorKnowledge  // src: LE_MAP (?CreateActorKnowledge@AIProcess@@QAEPAVActorKnowledge@@PAVActor@@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1406ff550 -- cache-insert: under a scope-lock + TLS alloc-tag(0x70), build an entry
-//   from (param_2,param_3), binary-search the sorted key array for key=*(param_3+0x14),
+//   from (param_2,knownRef), binary-search the sorted key array for key=*(knownRef+0x14),
 //   insert at the found slot, store the addref'd object, release temp refs, restore tag.
-long long* AIProcess::CreateActorKnowledge(Actor* refAddr /* src: GUESS (medium) */, TESObjectREFR* param_3) {
+long long* AIProcess::CreateActorKnowledge(Actor* refAddr /* src: GUESS (medium) */, TESObjectREFR* knownRef /* src: GUESS (medium) */) {
     SKD_FN(1406ff550);
     HighProcessData* highData = (HighProcessData*)(*(long long*)&this->high);  // src: GUESS (medium)
     if (highData == nullptr) return 0;
-    if (((long long)refAddr) == (long long)param_3) return 0;
+    if (((long long)refAddr) == (long long)knownRef) return 0;
     int countBefore = highData->knowledgeArray.size;  // src: GUESS (medium)
-    Struct_1406ff550_entry* entry = (Struct_1406ff550_entry*)GetActorKnowledge_Util(highData, param_3);  // src: GUESS (medium)
+    Struct_1406ff550_entry* entry = (Struct_1406ff550_entry*)GetActorKnowledge_Util(highData, knownRef);  // src: GUESS (medium)
     if (entry != 0) return (long long*)entry;
 
     long long highLock = (unsigned long long)&this->high->knowledgeLock._writerThread;  // src: GUESS (medium)
     BSReadWriteLock_LockForWrite((void*)highLock);
     if (this->high->knowledgeArray.size != countBefore &&
-        (entry = (Struct_1406ff550_entry*)GetActorKnowledge_Util((HighProcessData*)(*(long long*)&this->high), param_3)) != 0)  // src: GUESS (low)
+        (entry = (Struct_1406ff550_entry*)GetActorKnowledge_Util((HighProcessData*)(*(long long*)&this->high), knownRef)) != 0)  // src: GUESS (low)
         goto done;
 
     {
@@ -2510,9 +2512,9 @@ long long* AIProcess::CreateActorKnowledge(Actor* refAddr /* src: GUESS (medium)
 
         ActorKnowledge* block = (ActorKnowledge*)MemoryManager_Allocate_0b9f0(0x48);  // src: GUESS (low)
         entry = 0;
-        if (block != nullptr) entry = (Struct_1406ff550_entry*)block->Construct_1407c3b20(refAddr, param_3);  // src: GUESS (low)
+        if (block != nullptr) entry = (Struct_1406ff550_entry*)block->Construct_1407c3b20(refAddr, knownRef);  // src: GUESS (low)
         if (entry != 0) _InterlockedExchangeAdd((long*)&entry->unk08, 1);
-        unsigned refFormID = param_3->formID;  // src: GUESS (high)
+        unsigned refFormID = knownRef->formID;  // src: GUESS (high)
         if (entry != 0) _InterlockedExchangeAdd((long*)&entry->unk08, 1);
 
         HighProcessData* highObj = this->high;  // src: GUESS (medium)
@@ -3051,6 +3053,7 @@ char AIProcess::ProcessFollowOneHour_High(TESObjectREFR* target /* src: GUESS (m
 }
 
 // sub_14070abf0  name: AIProcess::ProcessResponse  // src: LE_MAP (?ProcessResponse@AIProcess@@AAEXPAVDialogueItem@@PAVActor@@1@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14070abf0: updates active quest/objective state on a HUD/menu controller and releases the passed smart pointer
 void AIProcess::ProcessResponse(Opaque_14070abf0_ptrArg__p* ptrArg__p, Actor* ref /* src: GUESS (medium) */, Actor* target /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */) {
     SKD_FN(14070abf0);
@@ -3078,26 +3081,26 @@ void AIProcess::ProcessResponse(Opaque_14070abf0_ptrArg__p* ptrArg__p, Actor* re
                 AIProcess* targetProcess = target->currentProcess;  // src: GUESS (confidence: medium)
                 if (targetProcess) {
                     unsigned tmp;
-                    unsigned* v17 = ref->GetHandle(&tmp);
+                    unsigned* greetHandle = ref->GetHandle(&tmp);
                     HighProcessData* highData = targetProcess->high;  // src: GUESS (confidence: medium)
                     if (highData) {
-                        highData->greetActor = *v17;
+                        highData->greetActor = *greetHandle;
                     }
                 }
             }
 
-            Struct_14068ddc0* v19 = DialogueItem_GetCurrentResponse((DialogueItem*)smartPtr.p);  // src: GUESS (low)
-            if (v19) {
-                if (v19->unk30 != nullptr) {
-                    BSFaceGenAnimationData* v9 = this->middleHigh->faceAnimationData;
-                    PlaySoundFile(this->high, (char*)v19, ref, v9);
+            Struct_14068ddc0* responseItem = DialogueItem_GetCurrentResponse((DialogueItem*)smartPtr.p);  // src: GUESS (low)
+            if (responseItem) {
+                if (responseItem->unk30 != nullptr) {
+                    BSFaceGenAnimationData* faceAnim = this->middleHigh->faceAnimationData;
+                    PlaySoundFile(this->high, (char*)responseItem, ref, faceAnim);
                 } else if (TestBit32(ref->boolBits, 7)) {
-                    TESTopicInfo* v20 = (TESTopicInfo*)((Struct_14070abf0_p*)smartPtr.p)->unk20;
-                    if (TestBit16(v20->data.flags, 13)) {
-                        payloadKey = BSTHashMap_Find_f2930(v20);
+                    TESTopicInfo* topicInfoPtr = (TESTopicInfo*)((Struct_14070abf0_p*)smartPtr.p)->unk20;
+                    if (TestBit16(topicInfoPtr->data.flags, 13)) {
+                        payloadKey = BSTHashMap_Find_f2930(topicInfoPtr);
                     }
                     Actor_SetEditorLocCoord((char*)this, ((Struct_14070abf0_p*)smartPtr.p)->unk28);  // src: GUESS (low)
-                    this->high->StartSpeech(v19, ref, target, payloadKey, flag);
+                    this->high->StartSpeech(responseItem, ref, target, payloadKey, flag);
                 }
 
                 HighProcessData* v2b = this->high;
@@ -3118,6 +3121,7 @@ void AIProcess::ProcessResponse(Opaque_14070abf0_ptrArg__p* ptrArg__p, Actor* re
 }
 
 // sub_14070d2f0  name: AIProcess::ProcessFleeNonCombat_High  // src: FO4_PDB (?ProcessFleeNonCombat_High@AIProcess@@AEAAXPEAVActor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14070d2f0: package / combat target distance evaluation and follow/backoff dispatch
 void AIProcess::ProcessFleeNonCombat_High(Actor* actor) {
     SKD_FN(14070d2f0);
@@ -3160,11 +3164,11 @@ void AIProcess::ProcessFleeNonCombat_High(Actor* actor) {
 
         bool inRange;  // src: GUESS (medium) (distance within radius)
         if (secondaryRef) {
-            float d2 = actor->GetDistanceSqFromReference(secondaryRef, false, false);  // src: GUESS (medium) (distance to secondary ref)
-            inRange = (rOuter * rOuter) > d2;
+            float secondaryDistSq = actor->GetDistanceSqFromReference(secondaryRef, false, false);  // src: GUESS (medium) (distance to secondary ref)
+            inRange = (rOuter * rOuter) > secondaryDistSq;
         } else {
-            float d1 = actor->GetDistanceSqFromReference(primaryRef, false, false);  // src: GUESS (medium) (distance to primary ref)
-            inRange = (rInner * rInner) > d1;
+            float primaryDistSq = actor->GetDistanceSqFromReference(primaryRef, false, false);  // src: GUESS (medium) (distance to primary ref)
+            inRange = (rInner * rInner) > primaryDistSq;
         }
 
         if (inRange) {
@@ -3625,6 +3629,7 @@ release_handles:
 }
 
 // sub_140711780  name: AIProcess::ProcessAlarm_High  // src: FO4_PDB (order: between 14070dce0 and 140711cc0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1383, here 1326)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140711780(proc, actor): proc = AIProcess (+0x10 high process, +0x20 running package). For a package of type
 // 0x15: resolves the package target (param +0x40) to a raw ref (the smart pointer is dropped at once), lets the player
 // target leave its state (sub_14075a890) and bails out through sub_140675680 when the target's process is busy
@@ -3698,9 +3703,9 @@ void AIProcess::ProcessAlarm_High(Actor* actor) {
             Struct_14068fb70* e = (Struct_14068fb70*)node->item;  // src: GUESS (medium)
             if (!e)
                 break;
-            unsigned h1 = e->crimetargetHandle;  // src: GUESS (low)
+            unsigned witnessHandle = e->crimetargetHandle;  // src: GUESS (low)
             char* who = nullptr;  // rbp-0x11  // src: GUESS (medium)
-            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h1, &who);
+            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&witnessHandle, &who);
             bool finished = e->bguardrespond != 0;  // src: GUESS (medium)
             if (!finished) {
                 this->CallforHelp(actor, e);
@@ -3709,9 +3714,9 @@ void AIProcess::ProcessAlarm_High(Actor* actor) {
             if (finished) {
                 allDone = false;
             } else {
-                unsigned h2 = e->unk0C;  // src: GUESS (low)
+                unsigned alarmSourceHandle = e->unk0C;  // src: GUESS (low)
                 char* other = nullptr;  // rbp-0x19  // src: GUESS (medium)
-                BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h2, &other);
+                BSPointerHandleManagerInterface_GetSmartPointer_676c0(&alarmSourceHandle, &other);
                 const unsigned kind = e->unk04;  // src: GUESS (medium)
                 if (kind <= 1 && other == g_pPlayer) {
                     Struct_1406eddf0_p* loc = (Struct_1406eddf0_p*)(e->unk40);  // src: GUESS (medium)
@@ -3913,6 +3918,7 @@ void AIProcess::ProcessAmbushWait_High(Actor* actor /* src: GUESS (high) */) {
 }
 
 // sub_1407121d0  name: AIProcess::ProcessEscort_High  // src: LE_MAP (?ProcessEscort_High@AIProcess@@AAEXPAVActor@@@Z, matched within its source file (tools: small pool), confidence: medium: score 28.8, gap 12.2)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Package procedure (id 7) for the AI process `a1` of actor `a2`. Validates the package target ref (+0x114
 // handle), clears high-process look/head targets, checks the target actor's own process, then either hands
 // items over from the pending item entry (sub_14068a980 / path slots at +0x60/+0x80) through sub_14068a6c0 or
@@ -4130,9 +4136,9 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
                         } else {
                             if (e->unk08)
                                 extra = (BaseExtraList*)*(void**)e->unk08;
-                            Opaque_1407121d0_cd2* cd2 = (Opaque_1407121d0_cd2*)(pkgTarget ? PickContainerData((char*)pkgTarget, other) : nullptr);
+                            Opaque_1407121d0_cd2* containerDataTwo = (Opaque_1407121d0_cd2*)(pkgTarget ? PickContainerData((char*)pkgTarget, other) : nullptr);
                             char out2[4];
-                            actor->DropObject((unsigned int*)out2, (TESForm*)(e->unk00), (char*)extra, pkg->GetInitialTargetCount(), (long long)cd2, (long long)nullptr);
+                            actor->DropObject((unsigned int*)out2, (TESForm*)(e->unk00), (char*)extra, pkg->GetInitialTargetCount(), (long long)containerDataTwo, (long long)nullptr);
                         }
                         FreeItemEntry((char**)e);
                     }
@@ -4196,11 +4202,11 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
                 keep->actorAttributes.data |= 0x80;
             else
                 keep->actorAttributes.data &= ~0x80u;
-            BSPathingRequest* arg2 = keep;
+            BSPathingRequest* pathRequestTwo = keep;
             _InterlockedIncrement((volatile long*)&keep->_refCount);
-            Actor_SetPathfindingGoal_a56b0(actor, (char**)&arg2);
-            if (arg2)
-                ReleaseObj((char*)arg2);
+            Actor_SetPathfindingGoal_a56b0(actor, (char**)&pathRequestTwo);
+            if (pathRequestTwo)
+                ReleaseObj((char*)pathRequestTwo);
             ReleaseObj((char*)keep);
         }
     }
@@ -4211,6 +4217,7 @@ done:
 }
 
 // sub_1407135d0  name: AIProcess::ProcessEat_High  // src: FO4_PDB (order: between 140711cc0 and 140714000; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 2545, here 2599)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Package procedure (id 5) for an actor's AI process `a1` (+8 middle-high, +0x10 high, +0x60/+0x68/+0x80 path
 // slots, +0x100 target object, +0x114 target handle). Life state 7 forwards to actor vfunc 0x6F0. Otherwise
 // resolves the package target (leveled lists resolved with a random pick), searches for references through the
@@ -4386,20 +4393,20 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
                             break;
                         }
                         // drop the unusable candidate from the list
-                        MiddleHighProcessData* mh2 = this->middleHigh;
-                        ListNode* head = (ListNode*)&mh2->refListChairBed;
+                        MiddleHighProcessData* chairListOwner = this->middleHigh;
+                        ListNode* head = (ListNode*)&chairListOwner->refListChairBed;
                         ListNode* second = head->next;
                         if (second || head->item) {
-                            ListNode* n2 = head;
+                            ListNode* nodeCursor = head;
                             ListNode* prev = head;
                             if (head) {
-                                while (n2->item != cur) {
-                                    prev = n2;
-                                    n2 = n2->next;
-                                    if (!n2)
+                                while (nodeCursor->item != cur) {
+                                    prev = nodeCursor;
+                                    nodeCursor = nodeCursor->next;
+                                    if (!nodeCursor)
                                         goto removed;
                                 }
-                                if (n2 == head) {
+                                if (nodeCursor == head) {
                                     if (!second) {
                                         head->item = nullptr;
                                         goto removed;
@@ -4408,13 +4415,13 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
                                     head->item = second->item;
                                     second->next = nullptr;
                                     second->item = nullptr;
-                                    n2 = second;
+                                    nodeCursor = second;
                                 } else {
-                                    prev->next = n2->next;
-                                    n2->next = nullptr;
-                                    n2->item = nullptr;
+                                    prev->next = nodeCursor->next;
+                                    nodeCursor->next = nullptr;
+                                    nodeCursor->item = nullptr;
                                 }
-                                operator_delete_sized(n2, 0x10);
+                                operator_delete_sized(nodeCursor, 0x10);
                             }
                         }
                     removed: {
@@ -4473,6 +4480,7 @@ done:
 }
 
 // sub_1407146e0  name: AIProcess::ProcessDialogueActivate_High  // src: FO4_PDB (order: between 140714000 and 140715100; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1475, here 1393)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407146e0: AIProcess package step -- look up the package target (handle at proc+0x114), then either hand the
 // actor to its furniture/target, or (dialogue-type package 0x1c) compare the actor/target distance against the
 // package radius and either path towards the target (new 0x100-byte path request) or face each other and finish.
@@ -4519,15 +4527,15 @@ bool AIProcess::ProcessDialogueActivate_High(char* actor) {
     if (!((Struct_1407146e0_pkg2*)pkg2)->unkFC)
         DialoguePackage_SetSceneGenerated(pkg2, 1);
 
-    unsigned h1;
-    unsigned* ph1 = DialoguePackage_GetTargetOfConversation(pkg2, &h1);
+    unsigned speakerHandle;
+    unsigned* speakerHandlePtr = DialoguePackage_GetTargetOfConversation(pkg2, &speakerHandle);
     RefrPtr speaker;
-    BSPointerHandleManagerInterface_GetSmartPointer_676c0(ph1, &speaker.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_676c0(speakerHandlePtr, &speaker.p);
 
-    unsigned h2;
-    unsigned* ph2 = DialoguePackage_GetActorStartedConversation(pkg2, &h2);
+    unsigned listenerHandle;
+    unsigned* listenerHandlePtr = DialoguePackage_GetActorStartedConversation(pkg2, &listenerHandle);
     RefrPtr listener;
-    BSPointerHandleManagerInterface_GetSmartPointer_676c0(ph2, &listener.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_676c0(listenerHandlePtr, &listener.p);
 
     Actor* const lis = (Actor*)listener.p;  // src: GUESS (confidence: medium) (read off the code: lis -> Actor)
     if (actor == (char*)lis) {
@@ -4554,8 +4562,8 @@ bool AIProcess::ProcessDialogueActivate_High(char* actor) {
             pt.x = pt.x - spk->data.location.x;
             pt.y = pt.y - spk->data.location.y;
             float ddz = pt.z - spk->data.location.z;
-            float d2 = (pt.y * pt.y + pt.x * pt.x) + ddz * ddz;
-            tooFar = d2 > kFloat_10000;
+            float pathDistSq = (pt.y * pt.y + pt.x * pt.x) + ddz * ddz;
+            tooFar = pathDistSq > kFloat_10000;
             radiusSq = radius * radius;
         } else {
             radiusSq = radius * radius;
@@ -4789,6 +4797,7 @@ void AIProcess::ProcessAcquire_High(TESObjectREFR* actor) {
 }
 
 // sub_1407182a0  name: AIProcess::ProcessTakeBackItem_High  // src: LE_MAP (?ProcessTakeBackItem_High@AIProcess@@AAEXPAVActor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1407182a0: updates combat threat/detection state and processes crime/alarm list for an actor
 void AIProcess::ProcessTakeBackItem_High(Actor* actor /* src: GUESS (medium) */) {
     SKD_FN(1407182a0);
@@ -4801,8 +4810,8 @@ void AIProcess::ProcessTakeBackItem_High(Actor* actor /* src: GUESS (medium) */)
     HandleGuard_1407182a0 guard;
     BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&guard.p);
     if (!guard.p) {
-        unsigned v30 = hPlayer;
-        self_->SetTarget(actor, &v30);
+        unsigned playerHandle = hPlayer;
+        self_->SetTarget(actor, &playerHandle);
         BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&guard.p);
     }
 
@@ -4853,8 +4862,8 @@ void AIProcess::ProcessTakeBackItem_High(Actor* actor /* src: GUESS (medium) */)
     if (AIProcess_GetCurrentActionComplete((char*)this)) {
         TESPackage* listEntry = ExtraDataList_GetPackageExtra(&actor->extraList);  // src: GUESS (low)
         if (listEntry && listEntry->packData.packType == 4) {
-            unsigned v32 = hPlayer;
-            self_->SetTarget(actor, &v32);
+            unsigned followHandle = hPlayer;
+            self_->SetTarget(actor, &followHandle);
             ((void (*)(AIProcess* self, Actor* actor, void* a3, unsigned a4, char a5))AIProcess_ProcessFollow)(self_, actor, nullptr, 0xFFFFFFFFu, 0);
         } else {
             self_->AddToProcedureIndexRunning(actor, 1);
@@ -4866,9 +4875,9 @@ void AIProcess::ProcessTakeBackItem_High(Actor* actor /* src: GUESS (medium) */)
     TESObjectREFR* pPlayer = (TESObjectREFR*)(*(long long*)&g_pPlayer);
     unsigned hVal;
     if (!pPlayer || (pPlayer->_refCount & 0x3FF) != 0) {
-        unsigned v31;
-        BSPointerHandleManager_GetHandle(&v31, pPlayer);
-        hVal = v31;
+        unsigned playerHandleOut;
+        BSPointerHandleManager_GetHandle(&playerHandleOut, pPlayer);
+        hVal = playerHandleOut;
     } else {
         hVal = BSUntypedPointerHandle_16_10_hNull;
     }
@@ -4888,12 +4897,12 @@ void AIProcess::ProcessTakeBackItem_High(Actor* actor /* src: GUESS (medium) */)
         if (item->unk04 > 1u) {
             list = list->next;
         } else {
-            TESFaction* v18 = actor->vendorFaction;
-            long long* v19 = v18 ? (long long*)v18->vendorData.merchantContainer : (long long*)actor;
-            long long v20 = item->unk40;
-            PlayerCharacter* v21 = (PlayerCharacter*)(*(long long*)&g_pPlayer);
-            Opaque_1407182a0_v22* v22 = (Opaque_1407182a0_v22*)ExtraDataList_GetSeedIndex((char*)v21 + 0x70);
-            InventoryChanges_RemoveStolenItems((long long*)v22, v21, v19, v20, 0, 1);
+            TESFaction* merchantFaction = actor->vendorFaction;
+            long long* stolenContainer = merchantFaction ? (long long*)merchantFaction->vendorData.merchantContainer : (long long*)actor;
+            long long stolenFormId = item->unk40;
+            PlayerCharacter* playerChar = (PlayerCharacter*)(*(long long*)&g_pPlayer);
+            Opaque_1407182a0_v22* seedIndexPtr = (Opaque_1407182a0_v22*)ExtraDataList_GetSeedIndex((char*)playerChar + 0x70);
+            InventoryChanges_RemoveStolenItems((long long*)seedIndexPtr, playerChar, stolenContainer, stolenFormId, 0, 1);
 
             ListNode_1407182a0* next = list->next;
             if (next || list->val) {

@@ -325,6 +325,7 @@ long long CreditsMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) 
 }
 
 // sub_140929620  name: CreditsMenu::Call  // src: COMMONLIB (vtable slot 0x1: void Call(Params& a_params) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140929620: dispatches GFx/UI message handler actions (cases 0, 1, 2)
 void CreditsMenu::Call(Struct_140929620* params /* src: GUESS (medium) */) {
     SKD_FN(140929620);
@@ -332,24 +333,24 @@ void CreditsMenu::Call(Struct_140929620* params /* src: GUESS (medium) */) {
     uint32_t code = params->unk30;  // src: GUESS (high) message code selects the case
     if (code == 0) {
         const char* def = sLanguage_General;  // src: GUESS (medium)
-        FixedStrings* p1 = FixedStrings_GetSingleton();  // src: GUESS (medium)
-        if (BSFixedString_EqualsNoCase((const char**)&p1->russian, def) ||
-            (def = sLanguage_General, p1 = FixedStrings_GetSingleton(), BSFixedString_EqualsNoCase((const char**)&p1->polish, def))) {
-            char* arg2 = (char*)params->unk20;  // src: GUESS (medium)
-            char* arg1 = self - 0x30;  // src: GUESS (medium)
+        FixedStrings* fixedStrings = FixedStrings_GetSingleton();  // src: GUESS (medium)
+        if (BSFixedString_EqualsNoCase((const char**)&fixedStrings->russian, def) ||
+            (def = sLanguage_General, fixedStrings = FixedStrings_GetSingleton(), BSFixedString_EqualsNoCase((const char**)&fixedStrings->polish, def))) {
+            char* buffer = (char*)params->unk20;  // src: GUESS (medium)
+            char* menuBase = self - 0x30;  // src: GUESS (medium)
             if (params->unk28 > 1) {
-                CreditsMenu_AppendTextFileToHtml(arg1, arg2, arg2 + 0x18, sCreditsFilePLRU_Interface);
+                CreditsMenu_AppendTextFileToHtml(menuBase, buffer, buffer + 0x18, sCreditsFilePLRU_Interface);
                 return;
             }
-            CreditsMenu_SendCreditsText(arg1, arg2, sCreditsFilePLRU_Interface);
+            CreditsMenu_SendCreditsText(menuBase, buffer, sCreditsFilePLRU_Interface);
         } else {
-            char* arg2 = (char*)params->unk20;  // src: GUESS (medium)
-            char* arg1 = self - 0x30;  // src: GUESS (medium)
+            char* buffer = (char*)params->unk20;  // src: GUESS (medium)
+            char* menuBase = self - 0x30;  // src: GUESS (medium)
             if (params->unk28 > 1) {
-                CreditsMenu_AppendTextFileToHtml(arg1, arg2, arg2 + 0x18, sCreditsFile_Interface);
+                CreditsMenu_AppendTextFileToHtml(menuBase, buffer, buffer + 0x18, sCreditsFile_Interface);
                 return;
             }
-            CreditsMenu_SendCreditsText(arg1, arg2, sCreditsFile_Interface);
+            CreditsMenu_SendCreditsText(menuBase, buffer, sCreditsFile_Interface);
         }
         return;
     }

@@ -7,6 +7,6 @@
 #include "skd.h"
 
 struct CraftingSubMenus__AlchemyMenu__LinkedEffectData {
-    SKD_METHOD void GetCreationEffects(void* a2__p, bool a3, bool a4); // sub_140922b60
-    SKD_METHOD bool GetHasKnownMatchedEffect(uint32_t a2); // sub_140922f90
+    SKD_METHOD void GetCreationEffects(void* a2__p, bool useMask /* src: GUESS (medium) */, bool hostileOnly /* src: GUESS (medium) */); // sub_140922b60
+    SKD_METHOD bool GetHasKnownMatchedEffect(uint32_t index /* src: GUESS (medium) */); // sub_140922f90
 };

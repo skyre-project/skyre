@@ -329,6 +329,7 @@ void MovementManager::Destruct_1411fd7a0() {
 }
 
 // sub_1407a0090  name: MovementManager::MovementManager  // src: GUESS (confidence: medium) (placement-news member arrays at mgr offsets, returns mgr, registers arbiter/controller singletons)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_1407a0090: initializes pathing manager arrays, stream buffer, and form registrations.
 uint32_t* MovementManager::Construct_1407a0090() {
     SKD_FN(1407a0090);
@@ -413,9 +414,9 @@ uint32_t* MovementManager::Construct_1407a0090() {
         e->~RegEntry();
     }
     {
-        void* s2 = MovementStateTweener_GetUntweenedStateName();
-        void* s1 = MovementHandlerAgentDirectControl_GetAgentType_a2b00();
-        RegEntry* e = new (scratch.raw) RegEntry((void* const*)s1, (void* const*)s2, (void*)regFn, 4);
+        void* untweenedName = MovementStateTweener_GetUntweenedStateName();
+        void* directControlType = MovementHandlerAgentDirectControl_GetAgentType_a2b00();
+        RegEntry* e = new (scratch.raw) RegEntry((void* const*)directControlType, (void* const*)untweenedName, (void*)regFn, 4);
         sub_1407a20d0(secondArr, (void* const*)e);  // src: GUESS (low)
         e->~RegEntry();
     }

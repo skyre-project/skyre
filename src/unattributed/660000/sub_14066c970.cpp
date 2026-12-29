@@ -22,13 +22,14 @@ struct Ent {
 }
 extern "C" void* BSScatterTable_Grow_6cc50(char* tbl, void* a2);  // 14066cc50
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char sub_14066c970(clib::BSTScatterTableBody* tbl /* src: GUESS (medium) */, void** pkey /* src: GUESS (medium) */) {
     unsigned hash = *(unsigned*)pkey >> 4;  // src: GUESS (medium)
-    void* arg2 = pkey;  // src: GUESS (low)
+    void* keyPointer = pkey;  // src: GUESS (low)
     for (;;) {
         Ent* base = (Ent*)tbl->entries;  // src: GUESS (medium)
         if (!base) {
-            BSScatterTable_Grow_6cc50((char*)tbl, arg2);
+            BSScatterTable_Grow_6cc50((char*)tbl, keyPointer);
             continue;
         }
         unsigned mask = tbl->capacity - 1;  // src: GUESS (medium)
@@ -41,8 +42,8 @@ extern "C" char sub_14066c970(clib::BSTScatterTableBody* tbl /* src: GUESS (medi
                     int freeCount = tbl->free;  // src: GUESS (medium)
                     Ent* freeSlot = 0;  // src: GUESS (medium)
                     if (!freeCount) {
-                        arg2 = 0;
-                        BSScatterTable_Grow_6cc50((char*)tbl, arg2);
+                        keyPointer = 0;
+                        BSScatterTable_Grow_6cc50((char*)tbl, keyPointer);
                         goto again;
                     }
                     {

@@ -10,7 +10,7 @@
 struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 
-extern "C" bool sub_140359f70(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* obj /* src: GUESS (medium) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* unk7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
+extern "C" bool sub_140359f70(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* obj /* src: GUESS (medium) */, TESObjectREFR* sourceRef /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* unk7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
     TESObjectREFR* objWithType = 0;  // src: GUESS (medium)
     TESShout* outValue;  // src: GUESS (medium) (shout parsed from the script parameters)
     if (obj->formType == 0x3E)
@@ -18,7 +18,7 @@ extern "C" bool sub_140359f70(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
     if (!objWithType)
         return true;
     outValue = 0;
-    if (Script_ParseParameters(self, (char*)data, off, obj, a4, script, ctx, &outValue)) {
+    if (Script_ParseParameters(self, (char*)data, off, obj, sourceRef, script, ctx, &outValue)) {
         // retail 0x140359f66: outValue is passed as rdx, tested non-null first
         if (outValue)
             ((Actor*)objWithType)->AddShout(outValue);

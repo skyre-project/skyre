@@ -24,6 +24,7 @@ extern "C" float DAT_1417f423c;
 extern "C" float DAT_1417fde5c;
 extern "C" __m128 DAT_1419e7230;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int64_t sub_141066f50(bhkCharacterController* self /* src: GUESS (medium) */, __m128* body /* src: GUESS (low) */, __m128* inVel /* src: GUESS (medium) */) {
     Opaque_141066f50_newRef* newRef = (Opaque_141066f50_newRef*)(*(char*(__fastcall**)(__m128*))(body->m128_u64[0] + SlotOf(bhkCharacterController, GetBodyImpl)))(body);  // src: GUESS (low)
     Opaque_141066f50_newRef* newRefCopy = newRef;  // src: GUESS (medium)
@@ -53,10 +54,10 @@ extern "C" int64_t sub_141066f50(bhkCharacterController* self /* src: GUESS (med
             __m128 three = _mm_load_ss(&kFloat_3_copy2);
             __m128 rsq = _mm_rsqrt_ss(lenSq);  // src: GUESS (low)
             __m128 cmp = _mm_cmpeq_ss(lenSq, _mm_setzero_ps());  // src: GUESS (low)
-            __m128 t1 = _mm_mul_ss(half, rsq);
-            __m128 t2 = _mm_mul_ss(_mm_mul_ss(lenSq, rsq), rsq);  // src: GUESS (low)
-            __m128 t3 = _mm_mul_ss(t1, _mm_sub_ss(three, t2));
-            __m128 normScale = _mm_andnot_ps(cmp, t3);  // src: GUESS (medium)
+            __m128 halfInvLen = _mm_mul_ss(half, rsq);
+            __m128 lenRsqTerm = _mm_mul_ss(_mm_mul_ss(lenSq, rsq), rsq);  // src: GUESS (low)
+            __m128 invLenNewton = _mm_mul_ss(halfInvLen, _mm_sub_ss(three, lenRsqTerm));
+            __m128 normScale = _mm_andnot_ps(cmp, invLenNewton);  // src: GUESS (medium)
             dirNorm = _mm_mul_ps(dirNorm, _mm_shuffle_ps(normScale, normScale, 0));
         }
 
@@ -80,27 +81,27 @@ extern "C" int64_t sub_141066f50(bhkCharacterController* self /* src: GUESS (med
         __m128 velocityTmp = velocity;  // src: GUESS (low)
         __m128 impulse = _mm_mul_ps(_mm_shuffle_ps(impulseScale, impulseScale, 0), dirNorm);  // src: GUESS (medium)
 
-        __m128 c1 = _mm_load_ss(&kFloat_69p99125);
-        __m128 zPart = _mm_mul_ss(_mm_shuffle_ps(impulse, impulse, 0xAA), c1);  // src: GUESS (low)
+        __m128 scaleK = _mm_load_ss(&kFloat_69p99125);
+        __m128 zPart = _mm_mul_ss(_mm_shuffle_ps(impulse, impulse, 0xAA), scaleK);  // src: GUESS (low)
 
         body[0xD] = _mm_add_ps(body[0xD], impulse);
 
-        __m128 c2 = _mm_load_ss(&kFloat_0p0142875);
+        __m128 unitScale = _mm_load_ss(&kFloat_0p0142875);
         ++body[0x26].m128_i32[2];
 
-        zPart = _mm_mul_ss(zPart, c2);
-        __m128 x_part = _mm_mul_ss(_mm_mul_ss(impulse, c1), c2);
-        __m128 y_part = _mm_mul_ss(_mm_mul_ss(_mm_shuffle_ps(impulse, impulse, 0x55), c1), c2);
+        zPart = _mm_mul_ss(zPart, unitScale);
+        __m128 x_part = _mm_mul_ss(_mm_mul_ss(impulse, scaleK), unitScale);
+        __m128 y_part = _mm_mul_ss(_mm_mul_ss(_mm_shuffle_ps(impulse, impulse, 0x55), scaleK), unitScale);
 
         __m128 bodyA = body[0xA];  // src: GUESS (low)
         __m128 sqA = _mm_mul_ps(bodyA, bodyA);  // src: GUESS (low)
 
         velocityTmp = _mm_move_ss(velocityTmp, x_part);
-        __m128 v29 = _mm_shuffle_ps(velocityTmp, velocityTmp, 0xE1);
-        v29 = _mm_move_ss(v29, y_part);
-        __m128 v30 = _mm_shuffle_ps(v29, v29, 0xC6);
-        v30 = _mm_move_ss(v30, zPart);
-        __m128 newVel = _mm_mul_ps(_mm_shuffle_ps(v30, v30, 0xC9), kVec4_100);  // src: GUESS (medium)
+        __m128 shuffledVel = _mm_shuffle_ps(velocityTmp, velocityTmp, 0xE1);
+        shuffledVel = _mm_move_ss(shuffledVel, y_part);
+        __m128 rotatedVel = _mm_shuffle_ps(shuffledVel, shuffledVel, 0xC6);
+        rotatedVel = _mm_move_ss(rotatedVel, zPart);
+        __m128 newVel = _mm_mul_ps(_mm_shuffle_ps(rotatedVel, rotatedVel, 0xC9), kVec4_100);  // src: GUESS (medium)
 
         __m128 sqNew = _mm_mul_ps(newVel, newVel);  // src: GUESS (low)
         __m128 lenNew = _mm_add_ss(_mm_shuffle_ps(sqNew, sqNew, 0xAA), _mm_add_ss(_mm_shuffle_ps(sqNew, sqNew, 0x55), sqNew));  // src: GUESS (low)

@@ -109,17 +109,18 @@ Struct_1404a2c50* PackageList::FreePackageList() {
 }
 
 // sub_1404a2f10  name: PackageList::Copy  // src: FO4_PDB (?Copy@PackageList@@QEAAXPEAV1@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.3, gap 10.0)
-// sub_1404a2f10: call sub_1404a2c50(a1); append non-null a2 chain values to a1 list via 0x10-byte MM nodes.
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1404a2f10: call sub_1404a2c50(list); append non-null a2 chain values to list list via 0x10-byte MM nodes.
 Struct_1404a2c50* PackageList::Copy(Struct_1404a2c50* cursor /* src: GUESS (medium) walks source chain */) {
     SKD_FN(1404a2f10);
-    Struct_1404a2c50* a1 /* src: GUESS (medium) list head */ = (Struct_1404a2c50*)this;
-    Struct_1404a2c50* node = (Struct_1404a2c50*)((void* (*)(void* a1))PackageList_FreePackageList)(a1);  // src: GUESS (medium) last allocated or walked node
+    Struct_1404a2c50* list /* src: GUESS (medium) list head */ = (Struct_1404a2c50*)this;
+    Struct_1404a2c50* node = (Struct_1404a2c50*)((void* (*)(void* list))PackageList_FreePackageList)(list);  // src: GUESS (medium) last allocated or walked node
     if (cursor->unk08 || cursor->unk00) {
         do {
             Opaque_1404a2f10_value* value = (Opaque_1404a2f10_value*)(cursor->unk00);  // src: GUESS (medium) chain value to append
             if (value) {
-                Struct_1404a2c50* tail = a1;  // src: GUESS (medium) last node of list
-                node = a1->unk08;
+                Struct_1404a2c50* tail = list;  // src: GUESS (medium) last node of list
+                node = list->unk08;
                 for (; node; node = node->unk08)
                     tail = node;
                 if (tail->unk00) {

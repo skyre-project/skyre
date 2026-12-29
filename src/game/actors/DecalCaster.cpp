@@ -361,6 +361,7 @@ void DecalCaster::Init(float radius /* src: GUESS (high) */, int layer /* src: G
 }
 
 // sub_14105dd10  name: DecalCaster::Pick  // src: LE_MAP (?Pick@DecalCaster@@QAEIPAVbhkWorld@@ABVNiPoint3@@1M@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.7, 3.3 above the next one)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14105dd10: scales a transform pair by 1/70 into a1 state and calls the update chain; returns a1->[0x18].
 unsigned int DecalCaster::Pick(char* other /* src: GUESS (low) */, float* pos /* src: GUESS (medium) */, float* offset /* src: GUESS (low) */, float scale /* src: GUESS (medium) */) {
     SKD_FN(14105dd10);
@@ -385,26 +386,26 @@ unsigned int DecalCaster::Pick(char* other /* src: GUESS (low) */, float* pos /*
         offsetHk[1] = offset[1] * 0.0142875f;
         offsetHk[2] = offset[2] * 0.0142875f;
         offsetHk[3] = 0.0f;
-        // splitlocal_fix: retail stack record rsp+0x40..0x50 {v21 +0x0, v22 +0x8, v23 +0xc} as ONE object (were separate locals)
+        // splitlocal_fix: retail stack record rsp+0x40..0x50 {castOrigin +0x0, castHeight +0x8, castFlags +0xc} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v21[0x0 + 0x10];
         using slf_v21_t0 = long long;
-        slf_v21_t0& v21 = *reinterpret_cast<slf_v21_t0*>(slf_v21 + 0x0 + 0x0);
-        static_assert(sizeof(slf_v21_t0) <= 0x8, "splitlocal_fix: v21 overruns its retail slot");
+        slf_v21_t0& castOrigin = *reinterpret_cast<slf_v21_t0*>(slf_v21 + 0x0 + 0x0);
+        static_assert(sizeof(slf_v21_t0) <= 0x8, "splitlocal_fix: castOrigin overruns its retail slot");
         using slf_v21_t1 = float;
-        slf_v21_t1& v22 = *reinterpret_cast<slf_v21_t1*>(slf_v21 + 0x0 + 0x8);
-        static_assert(sizeof(slf_v21_t1) <= 0x4, "splitlocal_fix: v22 overruns its retail slot");
+        slf_v21_t1& castHeight = *reinterpret_cast<slf_v21_t1*>(slf_v21 + 0x0 + 0x8);
+        static_assert(sizeof(slf_v21_t1) <= 0x4, "splitlocal_fix: castHeight overruns its retail slot");
         using slf_v21_t2 = int;
-        slf_v21_t2& v23 = *reinterpret_cast<slf_v21_t2*>(slf_v21 + 0x0 + 0xc);
-        static_assert(sizeof(slf_v21_t2) <= 0x4, "splitlocal_fix: v23 overruns its retail slot");
-        *(float*)&v21 = pos[0] * 0.0142875f;
-        *((float*)&v21 + 1) = pos[1] * 0.0142875f;
-        v22 = pos[2] * 0.0142875f;
-        v23 = 0;
-        ((void (*)(char* self, void* arg))bhkRefObject_SetPosition)((char*)self->unk220, &v21);
-        v22 = 0.0f;
+        slf_v21_t2& castFlags = *reinterpret_cast<slf_v21_t2*>(slf_v21 + 0x0 + 0xc);
+        static_assert(sizeof(slf_v21_t2) <= 0x4, "splitlocal_fix: castFlags overruns its retail slot");
+        *(float*)&castOrigin = pos[0] * 0.0142875f;
+        *((float*)&castOrigin + 1) = pos[1] * 0.0142875f;
+        castHeight = pos[2] * 0.0142875f;
+        castFlags = 0;
+        ((void (*)(char* self, void* arg))bhkRefObject_SetPosition)((char*)self->unk220, &castOrigin);
+        castHeight = 0.0f;
         Struct_14105dd10_otherObj* otherObj = (Struct_14105dd10_otherObj*)(*(char* (**)(void*))(*(char**)other + 0x140))(other);  // src: GUESS (low)
         Struct_14105dd10_otherObj* otherObjCopy = otherObj;  // src: GUESS (low)
-        v21 = (long long)otherObj;
+        castOrigin = (long long)otherObj;
         if (otherObj) {
             Opaque_14105dd10_otherBody* otherBody = (Opaque_14105dd10_otherBody*)otherObj->unk430;  // src: GUESS (low)
             if (otherBody)

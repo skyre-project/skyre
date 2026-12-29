@@ -376,28 +376,29 @@ uint64_t BGSCollisionLayer::GenerateBitField() {
 }
 
 // sub_14031ae40  name: BGSCollisionLayer::~BGSCollisionLayer  // src: COMMONLIB (vtable slot 0x0: ~BGSCollisionLayer() override)
+// locals: src: GUESS (confidence: high) (named from their use)
 // BGSCollisionLayer scalar deleting dtor (sub_14031ae40): reset vtables, tear down members, optional free(0x60).
-BGSCollisionLayer* BGSCollisionLayer::DeletingDtor(unsigned int a2) {
+BGSCollisionLayer* BGSCollisionLayer::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14031ae40);
-    BGSCollisionLayer* a1 = this;
-    *(void**)a1 = BGSCollisionLayer_vftable;
-    *(void**)&static_cast<TESDescription&>(*a1) = BGSCollisionLayer_vftable_TESDescription;
+    BGSCollisionLayer* layerSelf = this;
+    *(void**)layerSelf = BGSCollisionLayer_vftable;
+    *(void**)&static_cast<TESDescription&>(*layerSelf) = BGSCollisionLayer_vftable_TESDescription;
     if (this->collidesWith.data) {
-        BSTArrayHeapAllocator_Deallocate((void**)&a1->collidesWith);
+        BSTArrayHeapAllocator_Deallocate((void**)&layerSelf->collidesWith);
         this->collidesWith.size = 0;
     }
     if (this->collidesWith.data) {
-        BSTArrayHeapAllocator_Deallocate((void**)&a1->collidesWith);
+        BSTArrayHeapAllocator_Deallocate((void**)&layerSelf->collidesWith);
         this->collidesWith.size = 0;
     }
-    ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&a1->collidesWith.size);
-    BSTArrayHeapAllocator_dtor(&a1->collidesWith);
-    BSFixedString_Release(&a1->name);
-    *(void**)&static_cast<TESDescription&>(*a1) = BaseFormComponent_vftable;
-    a1->TESForm::Destruct();
-    if (a2 & 1)
-        operator_delete_sized(a1, 0x60);
-    return a1;
+    ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&layerSelf->collidesWith.size);
+    BSTArrayHeapAllocator_dtor(&layerSelf->collidesWith);
+    BSFixedString_Release(&layerSelf->name);
+    *(void**)&static_cast<TESDescription&>(*layerSelf) = BaseFormComponent_vftable;
+    layerSelf->TESForm::Destruct();
+    if (deleteFlags & 1)
+        operator_delete_sized(layerSelf, 0x60);
+    return layerSelf;
 }
 
 // sub_14031acb0  name: BGSCollisionLayer::ReleaseData  // src: GUESS (confidence: low) (conditionally frees the buffer at +8, zeroes the +0x18 slot, then runs cleanup on it)

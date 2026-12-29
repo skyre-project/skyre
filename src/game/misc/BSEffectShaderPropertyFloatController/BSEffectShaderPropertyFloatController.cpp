@@ -148,6 +148,7 @@ BSEffectShaderPropertyFloatController* BSEffectShaderPropertyFloatController::Co
 }
 
 // sub_14157bed0  name: BSEffectShaderPropertyFloatController::Update  // src: LE_MAP (by vtable slot, confidence: high: slot 0x27 of NiTimeController; 14 of 14 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // BSLightingShaderPropertyFloatController::Update (sub_14157bed0)
 void BSEffectShaderPropertyFloatController::Update(float* time /* src: GUESS (high) */) {
     SKD_FN(14157bed0);
@@ -162,9 +163,9 @@ void BSEffectShaderPropertyFloatController::Update(float* time /* src: GUESS (hi
             }
             float t = this->ComputeScaledTime(*time);  // src: GUESS (medium)   // retail: xmm1 = *time (the load shared with the compare above)
             if (t != this->scaledTime || test_bit(this->flags, 7)) {
-                uint16_t f2 = this->flags;  // src: GUESS (low)
+                uint16_t savedFlags = this->flags;  // src: GUESS (low)
                 this->scaledTime = t;
-                this->flags = f2 & 0xFF7F;
+                this->flags = savedFlags & 0xFF7F;
                 goto do_interp;
             }
         }

@@ -460,12 +460,13 @@ unsigned int PackageTarget::GetTargObjectType() {
 }
 
 // sub_1404a5bb0  name: PackageTarget::GetTargLinkedRefKeyword  // src: FO4_PDB (order: between 1404a5a30 and 1404a5bd0; same size, bytes nearly identical, no other candidate close, 1 direct neighbour paired; FO4 size 13, here 13)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404a5bb0: tagged value getter (returns qword at +8 if byte at +0 == 3, else 0)
 uint64_t PackageTarget::GetTargLinkedRefKeyword() {
     SKD_FN(1404a5bb0);
-    const Struct_1404a5b20* a1 = (const Struct_1404a5b20*)this;
-    if ((const uint8_t)a1->unk00 == 3)
-        return (const uint64_t)a1->unk08;
+    const Struct_1404a5b20* target = (const Struct_1404a5b20*)this;
+    if ((const uint8_t)target->unk00 == 3)
+        return (const uint64_t)target->unk08;
     return 0;
 }
 
@@ -482,11 +483,12 @@ unsigned* PackageTarget::GetTargReference(unsigned* out /* src: GUESS (medium) *
 }
 
 // sub_1404a5cb0  name: PackageTarget::SetTargObject  // src: FO4_PDB (PackageTarget::SetTargObject; confidence: medium; stands at the same place in 1 paired function; size 1.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void PackageTarget::SetTargObject(char* b) {
     SKD_FN(1404a5cb0);
     char* a = (char*)this;
-    unsigned char t1 = *(unsigned char*)(a);
-    if (t1 != 0x1u) {
+    unsigned char targetType = *(unsigned char*)(a);
+    if (targetType != 0x1u) {
         return;
     }
     *(char**)(a + 0x8) = b;
@@ -494,11 +496,12 @@ void PackageTarget::SetTargObject(char* b) {
 }
 
 // sub_1404a5cc0  name: PackageTarget::SetTargObjectType  // src: FO4_PDB (PackageTarget::SetTargObjectType; confidence: medium; stands at the same place in 1 paired function; size 1.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void PackageTarget::SetTargObjectType(char* b) {
     SKD_FN(1404a5cc0);
     char* a = (char*)this;
-    unsigned char t1 = *(unsigned char*)(a);
-    if (t1 != 0x2u) {
+    unsigned char targetType = *(unsigned char*)(a);
+    if (targetType != 0x2u) {
         return;
     }
     *(unsigned int*)(a + 0x8) = (unsigned int)(unsigned long long)(b);
@@ -506,11 +509,12 @@ void PackageTarget::SetTargObjectType(char* b) {
 }
 
 // sub_1404a5b80  name: PackageTarget::GetIdIfTypeTag5  // src: GUESS (confidence: low) (checks byte at +0 equals 5, returns uint32 at +8, else -1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404a5b80: returns uint32 at +8 if byte at +0 is 5, else -1
 unsigned int PackageTarget::GetIdIfTypeTag5() {
     SKD_FN(1404a5b80);
-    const Struct_1404a5b80_a1* a1 = (const Struct_1404a5b80_a1*)this;
-    if ((const char)a1->unk00 == 5)
-        return (const unsigned int)a1->unk08;
+    const Struct_1404a5b80_a1* target = (const Struct_1404a5b80_a1*)this;
+    if ((const char)target->unk00 == 5)
+        return (const unsigned int)target->unk08;
     return 0xFFFFFFFF;
 }

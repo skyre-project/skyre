@@ -118,16 +118,17 @@ char* BGSAIWorldLocationPointRadius::Clone() {
 }
 
 // sub_140448d10  name: BGSAIWorldLocationPointRadius::GetRefDistanceSqFrom  // src: LE_MAP (?GetRefDistanceSqFrom@BGSAIWorldLocationPointRadius@@UBEMPAVTESObjectREFR@@@Z, matched by vtable slot 0x4 of BGSAIWorldLocationPointRadius)
+// locals: src: GUESS (confidence: medium) (named from their use)
 float BGSAIWorldLocationPointRadius::GetRefDistanceSqFrom(float* apThatRef /* name src: FO4_PDB */) {
     SKD_FN(140448d10);
     // vf3 is the virtual check; the call stays as the same vtable read at +0x18.
     if (((unsigned char (*)(float*))(*(const BGSAIWorldLocationPointRadius_vtbl**)this)->vf3)((float*)this)) {
-        float d0 = this->point.y - apThatRef[0x16];  // src: GUESS (low)
-        float d1 = this->point.z - apThatRef[0x17];  // src: GUESS (low)
-        float d2 = this->point.x - apThatRef[0x15];  // src: GUESS (low)
-        float r = d0 * d0;  // src: GUESS (medium)
-        r = r + d2 * d2;
-        r = r + d1 * d1;
+        float dyToRef = this->point.y - apThatRef[0x16];  // src: GUESS (low)
+        float dzToRef = this->point.z - apThatRef[0x17];  // src: GUESS (low)
+        float dxToRef = this->point.x - apThatRef[0x15];  // src: GUESS (low)
+        float r = dyToRef * dyToRef;  // src: GUESS (medium)
+        r = r + dxToRef * dxToRef;
+        r = r + dzToRef * dzToRef;
         return r;
     } else {
         return kFloat_Max;
@@ -135,18 +136,19 @@ float BGSAIWorldLocationPointRadius::GetRefDistanceSqFrom(float* apThatRef /* na
 }
 
 // sub_140448d90  name: BGSAIWorldLocationPointRadius::IsRefAt  // src: LE_MAP (?IsRefAt@BGSAIWorldLocationPointRadius@@UBE_NPAVTESObjectREFR@@@Z, matched by vtable slot 0x5 of BGSAIWorldLocationPointRadius)
+// locals: src: GUESS (confidence: medium) (named from their use)
 bool BGSAIWorldLocationPointRadius::IsRefAt(float* apThatRef /* name src: FO4_PDB */) {
     SKD_FN(140448d90);
     // Slot 3 of the vtable is called first; a false result rejects the point outright.
     if (!((unsigned char (*)(BGSAIWorldLocationPointRadius*))(*(const BGSAIWorldLocationPointRadius_vtbl**)this)->vf3)(this)) return false;
     float d = apThatRef[0x17] - this->point.z;  // src: GUESS (high) (vertical offset from unk10)
     if (fabs(d) > this->radius) return false;
-    float r2 = this->radius * this->radius;  // src: GUESS (high) (squared radius)
+    float radiusSq = this->radius * this->radius;  // src: GUESS (high) (squared radius)
     float dy = apThatRef[0x16] - this->point.y;  // src: GUESS (high) (y delta)
     float dx = apThatRef[0x15] - this->point.x;  // src: GUESS (high) (x delta)
     float s = dy * dy;  // src: GUESS (high) (squared distance accumulator)
     s = s + dx * dx;
-    return r2 >= s;
+    return radiusSq >= s;
 }
 
 // sub_140449070  name: BGSAIWorldLocationPointRadius::SaveGame  // src: LE_MAP (?SaveGame@BGSAIWorldLocationPointRadius@@UBEXPAVBGSSaveFormBuffer@@@Z, matched by vtable slot 0x14 of BGSAIWorldLocationPointRadius)
@@ -230,20 +232,21 @@ float BGSAIWorldLocationPointRadius::GetPathingOrientAtEndTolerance() {
 }
 
 // sub_140448e90  name: BGSAIWorldLocationPointRadius::GetWorldLocation  // src: LE_MAP (?GetWorldLocation@BGSAIWorldLocationPointRadius@@UBE_NAAVBGSWorldLocation@@@Z, matched by vtable slot 0xf of BGSAIWorldLocationPointRadius)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Copies position (+8..+0x10) and resolved pointer (+0x18 or fallback +0x20) to out struct; returns ptr != 0.
 unsigned int BGSAIWorldLocationPointRadius::GetWorldLocation(void* a2__p) {
     SKD_FN(140448e90);
-    const Src* a1 = (const Src*)this;
-    Dst* a2 = (Dst*)a2__p;
-    void* p = a1->p1;
+    const Src* sourceLocation = (const Src*)this;
+    Dst* targetLocation = (Dst*)a2__p;
+    void* p = sourceLocation->p1;
     if (!p)
-        p = a1->p2;
-    float y = a1->y;
-    float z = a1->z;
-    a2->x = a1->x;
-    a2->y = y;
-    a2->z = z;
-    a2->p = p;
+        p = sourceLocation->p2;
+    float y = sourceLocation->y;
+    float z = sourceLocation->z;
+    targetLocation->x = sourceLocation->x;
+    targetLocation->y = y;
+    targetLocation->z = z;
+    targetLocation->p = p;
     return (unsigned int)(bool)(p != nullptr);
 }
 

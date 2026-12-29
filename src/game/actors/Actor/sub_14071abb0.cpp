@@ -86,6 +86,7 @@ __forceinline bool TestBit(unsigned int v, int b) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14071abb0(ProcessLists* self /* src: GUESS (medium) */, SearchContext* ctx /* src: GUESS (medium) */) {
     bool keepGoing = true;  // src: GUESS (medium) loop-continue flag
     HandleArray** arrPtr = (HandleArray**)&self->allProcesses[0];  // src: GUESS (medium) handle array table
@@ -176,9 +177,9 @@ extern "C" void sub_14071abb0(ProcessLists* self /* src: GUESS (medium) */, Sear
                             unsigned int handleVal = *hPtr;  // src: GUESS (medium)
                             Crime_AddtoActorKnowList(ctx->owner, &handleVal);
                             if (Actor_GetCurrentProcessType(obj)) {
-                                AIProcess* f8 = obj->currentProcess;
+                                AIProcess* crimeProcess = obj->currentProcess;
                                 float timeNow = Calendar_GetHour(Calendar_pInstance);  // src: GUESS (low)
-                                f8->hourLastProcessed = timeNow - kFloat_1_copy10;
+                                crimeProcess->hourLastProcessed = timeNow - kFloat_1_copy10;
                                 if (TestBit(obj->boolBits, 30)) {
                                     ((Struct_14071abb0_owner*)ctx->owner)->unk4C = 1;
                                 }

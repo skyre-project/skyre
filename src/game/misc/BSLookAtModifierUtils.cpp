@@ -266,12 +266,13 @@ extern "C" char str_141a050b0[];
 extern "C" char str_141a050c0[];
 
 // sub_140bbeab0  name: BSLookAtModifierUtils::modifyInternal  // src: LE_MAP (?modifyInternal@BSLookAtModifierUtils@@SAXAAVBSLookAtModifier@@AAVhkaPose@@AAVhkbGeneratorOutput@@PBVhkbContext@@@Z, matched by unique string "BSLookAtModifierUtils::modifyInternal - ignoring...")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140bbeab0: BSLookAtModifierUtils::modifyInternal
 // fkmwfix: sub_140bbf5c0 returns the angle it actually applied (xmm0 = xmm7 at its ret) and retail subtracts
 // THAT from the remaining budget (`call sub_140bbf5c0 ... subss xmm6,xmm0`); the draft declared it void and
 // subtracted the requested maxGain instead.
 // static
-void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* a1, Struct_140aa0a10* a2, Struct_140ad84b0** a3, Struct_140bbeab0* a4) {
+void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* src: GUESS (medium) */, Struct_140aa0a10* pose /* src: GUESS (medium) */, Struct_140ad84b0** outputHandle /* src: GUESS (medium) */, Struct_140bbeab0* context /* src: GUESS (medium) */) {
     SKD_FN(140bbeab0);
     Struct_140bbeab0_tls0* tls0 = (Struct_140bbeab0_tls0*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140bbeab0_cur0* cur0 = (Struct_140bbeab0_cur0*)tls0->unk08;
@@ -281,14 +282,14 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* a1, Struct_140aa0a1
         tls0->unk08 = (uint64_t)cur0 + 0x10;
     }
 
-    Struct_140ad84b0* p3 = *a3;
+    Struct_140ad84b0* generatorOutput = *outputHandle;
     int numBones = 0;
-    if (p3->unk04 > 2) {
-        numBones = (int16_t)(unsigned short)p3->unk32;
+    if (generatorOutput->unk04 > 2) {
+        numBones = (int16_t)(unsigned short)generatorOutput->unk32;
     }
 
-    int count1 = a1->bonesSize;
-    Struct_140bbeab0_lastElem* lastElem = (Struct_140bbeab0_lastElem*)&((Struct_BSLookAtModifier_bonesData_el*)a1->bonesData)[((int64_t)(count1 - 1))];
+    int count1 = lookAtModifier->bonesSize;
+    Struct_140bbeab0_lastElem* lastElem = (Struct_140bbeab0_lastElem*)&((Struct_BSLookAtModifier_bonesData_el*)lookAtModifier->bonesData)[((int64_t)(count1 - 1))];
     if ((int16_t)lastElem->unk00 < numBones) {
         Struct_140bbeab0_tls0* tls1 = (Struct_140bbeab0_tls0*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140bbeab0_cur1* cur1 = (Struct_140bbeab0_cur1*)tls1->unk08;
@@ -301,11 +302,11 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* a1, Struct_140aa0a1
 
         __m128 zero = _mm_setzero_ps();
         V4 targetPos;
-        targetPos.v = *(__m128*)((Struct_140bbeab0_a1*)a1)->unk90;
-        if (a1->lookAtCamera) {
-            __m128 x = _mm_load_ss(&a1->lookAtCameraX);
-            __m128 y = _mm_load_ss(&a1->lookAtCameraY);
-            __m128 z = _mm_load_ss(&a1->lookAtCameraZ);
+        targetPos.v = *(__m128*)((Struct_140bbeab0_a1*)lookAtModifier)->unk90;
+        if (lookAtModifier->lookAtCamera) {
+            __m128 x = _mm_load_ss(&lookAtModifier->lookAtCameraX);
+            __m128 y = _mm_load_ss(&lookAtModifier->lookAtCameraY);
+            __m128 z = _mm_load_ss(&lookAtModifier->lookAtCameraZ);
             targetPos.v = _mm_unpacklo_ps(_mm_unpacklo_ps(x, z), _mm_unpacklo_ps(y, zero));
         }
 
@@ -315,14 +316,14 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* a1, Struct_140aa0a1
         V4 worldTarget;
         V4 localDir;
 
-        if (a1->lookAtTarget) {
+        if (lookAtModifier->lookAtTarget) {
             int16_t boneIdx = lastElem->unk00;
-            float limitAngle = a1->limitAngleDegrees * degToRad;
+            float limitAngle = lookAtModifier->limitAngleDegrees * degToRad;
             Xf* boneXf;
-            if (*((uint8_t*)&((unsigned int*)a2->unk28)[(int64_t)boneIdx]) & 2) {
-                boneXf = hkaPose_calculateBoneModelSpace(a2, boneIdx);
+            if (*((uint8_t*)&((unsigned int*)pose->unk28)[(int64_t)boneIdx]) & 2) {
+                boneXf = hkaPose_calculateBoneModelSpace(pose, boneIdx);
             } else {
-                boneXf = (Xf*)((Struct_140bbeab0_unk18_el*)a2->unk18)[(int64_t)boneIdx].unk00;
+                boneXf = (Xf*)((Struct_140bbeab0_unk18_el*)pose->unk18)[(int64_t)boneIdx].unk00;
             }
 
             __m128 fwd = *(__m128*)((Struct_140bbeab0_lastElem_2*)lastElem)->unk10;
@@ -353,7 +354,7 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* a1, Struct_140aa0a1
             __m128 invLen = _mm_andnot_ps(isZero, nr);
             __m128 worldFwd = _mm_mul_ps(rotFwd, _mm_shuffle_ps(invLen, invLen, 0));
 
-            Struct_140ad84b0* base3 = *a3;
+            Struct_140ad84b0* base3 = *outputHandle;
             hkQuaternion_RotatePointAboutAxis(&localDir, (V4*)((char*)base3 + (int16_t)(short)base3->unk14), &targetPos);
 
             __m128 diff = _mm_sub_ps(localDir.v, boneXf->pos);
@@ -365,8 +366,8 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* a1, Struct_140aa0a1
             diffLenSq2 = _mm_shuffle_ps(diffLenSq2, diffLenSq2, 0);
             __m128 rsqrt2 = _mm_rsqrt_ss(diffLenSq2);
             __m128 isZero2 = _mm_cmpeq_ss(diffLenSq2, zero);
-            __m128 nr2 = _mm_mul_ss(_mm_mul_ss(half, rsqrt2), _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(diffLenSq2, rsqrt2), rsqrt2)));
-            __m128 invLen2 = _mm_andnot_ps(isZero2, nr2);
+            __m128 refinedInvDiff = _mm_mul_ss(_mm_mul_ss(half, rsqrt2), _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(diffLenSq2, rsqrt2), rsqrt2)));
+            __m128 invLen2 = _mm_andnot_ps(isZero2, refinedInvDiff);
             localDir.v = _mm_mul_ps(diff, _mm_shuffle_ps(invLen2, invLen2, 0));
 
             __m128 dProd = _mm_mul_ps(localDir.v, worldFwd);
@@ -384,22 +385,22 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* a1, Struct_140aa0a1
             }
 
             if (totalAngle <= limitAngle) {
-                a1->targetOutsideLimits = 0;
-            } else if (totalAngle > ((*(float*)&a1->limitAngleThresholdDegrees) * degToRad + limitAngle)) {
-                if (!a1->targetOutsideLimits && (int)a1->targetOutOfLimitEventId != -1) {
-                    if (a4) {
-                        Struct_140bbeab0_rb* rb = (Struct_140bbeab0_rb*)a4->unk18;
+                lookAtModifier->targetOutsideLimits = 0;
+            } else if (totalAngle > ((*(float*)&lookAtModifier->limitAngleThresholdDegrees) * degToRad + limitAngle)) {
+                if (!lookAtModifier->targetOutsideLimits && (int)lookAtModifier->targetOutOfLimitEventId != -1) {
+                    if (context) {
+                        Struct_140bbeab0_rb* rb = (Struct_140bbeab0_rb*)context->unk18;
                         if (!rb) {
-                            rb = (Struct_140bbeab0_rb*)*(uint64_t**)&((Struct_140bbeab0_unk00*)a4->unk00)->unk80;
+                            rb = (Struct_140bbeab0_rb*)*(uint64_t**)&((Struct_140bbeab0_unk00*)context->unk00)->unk80;
                         }
                         Struct_140bbeab0_mapPtr* mapPtr = rb->unk18;
-                        int64_t evId = (int)a1->targetOutOfLimitEventId;
+                        int64_t evId = (int)lookAtModifier->targetOutOfLimitEventId;
                         struct {
                             __m128 lo;
                             uint64_t hi;
                         } evItem;
-                        evItem.lo.m128_u64[1] = a1->targetOutOfLimitEventPayload;
-                        evItem.hi = (uint64_t)a1;
+                        evItem.lo.m128_u64[1] = lookAtModifier->targetOutOfLimitEventPayload;
+                        evItem.hi = (uint64_t)lookAtModifier;
                         if (mapPtr) {
                             if (rb->unk20) {
                                 if ((int)evId >= 0) {
@@ -424,7 +425,7 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* a1, Struct_140aa0a1
                         dst->unk10 = evItem.hi;
                         rb->unk10 += 1;
                         rb->unk14 += 1;
-                        a1->targetOutsideLimits = 1;
+                        lookAtModifier->targetOutsideLimits = 1;
                         goto after_event;
                     } else {
                         void* strObj[4];
@@ -437,14 +438,14 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* a1, Struct_140aa0a1
                         hkOstream_dtor_aeed0(strObj);
                     }
                 }
-                a1->targetOutsideLimits = 1;
+                lookAtModifier->targetOutsideLimits = 1;
             }
 
         after_event:
-            if (!a1->targetOutsideLimits || a1->continueLookOutsideOfLimit) {
-                Struct_140ad84b0* base3b = *a3;
+            if (!lookAtModifier->targetOutsideLimits || lookAtModifier->continueLookOutsideOfLimit) {
+                Struct_140ad84b0* base3b = *outputHandle;
                 hkQuaternion_RotatePointAboutAxis(&worldTarget, (V4*)((char*)base3b + (int16_t)(short)base3b->unk14), &targetPos);
-                if (a1->targetOutsideLimits && a1->continueLookOutsideOfLimit) {
+                if (lookAtModifier->targetOutsideLimits && lookAtModifier->continueLookOutsideOfLimit) {
                     __m128 upAxis = kVec4_0_0_1_0;
                     __m128 side = _mm_sub_ps(
                         _mm_mul_ps(_mm_shuffle_ps(upAxis, upAxis, 0xd2), _mm_shuffle_ps(worldFwd, worldFwd, 0xc9)),
@@ -454,8 +455,8 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* a1, Struct_140aa0a1
                     sideLenSq = _mm_shuffle_ps(sideLenSq, sideLenSq, 0);
                     __m128 rsqrt3 = _mm_rsqrt_ss(sideLenSq);
                     __m128 isZero3 = _mm_cmpeq_ss(sideLenSq, zero);
-                    __m128 nr3 = _mm_mul_ss(_mm_mul_ss(half, rsqrt3), _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(sideLenSq, rsqrt3), rsqrt3)));
-                    __m128 invLen3 = _mm_andnot_ps(isZero3, nr3);
+                    __m128 refinedInvSide = _mm_mul_ss(_mm_mul_ss(half, rsqrt3), _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(sideLenSq, rsqrt3), rsqrt3)));
+                    __m128 invLen3 = _mm_andnot_ps(isZero3, refinedInvSide);
                     __m128 normSide = _mm_mul_ps(_mm_shuffle_ps(invLen3, invLen3, 0), side);
                     __m128 sideDotV = _mm_mul_ps(normSide, localDir.v);
                     __m128 sideDotS = _mm_add_ss(_mm_shuffle_ps(sideDotV, sideDotV, 0xaa), _mm_add_ss(_mm_shuffle_ps(sideDotV, sideDotV, 0x55), sideDotV));
@@ -477,20 +478,20 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* a1, Struct_140aa0a1
                     flatLenSq = _mm_shuffle_ps(flatLenSq, flatLenSq, 0);
                     __m128 rsqrt4 = _mm_rsqrt_ss(flatLenSq);
                     __m128 isZero4 = _mm_cmpeq_ss(flatLenSq, zero);
-                    __m128 nr4 = _mm_mul_ss(_mm_mul_ss(half, rsqrt4), _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(flatLenSq, rsqrt4), rsqrt4)));
-                    __m128 invLen4 = _mm_andnot_ps(isZero4, nr4);
+                    __m128 refinedInvFlat = _mm_mul_ss(_mm_mul_ss(half, rsqrt4), _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(flatLenSq, rsqrt4), rsqrt4)));
+                    __m128 invLen4 = _mm_andnot_ps(isZero4, refinedInvFlat);
                     flatFwd = _mm_mul_ps(flatFwd, _mm_shuffle_ps(invLen4, invLen4, 0));
 
                     __m128 prod2 = _mm_mul_ps(limQuat, flatFwd);
-                    __m128 qw2 = _mm_shuffle_ps(limQuat, limQuat, 0xff);
+                    __m128 scalarPart = _mm_shuffle_ps(limQuat, limQuat, 0xff);
                     __m128 dot2 = _mm_add_ss(_mm_shuffle_ps(prod2, prod2, 0xaa), _mm_add_ss(_mm_shuffle_ps(prod2, prod2, 0x55), prod2));
                     __m128 cross2 = _mm_sub_ps(
                         _mm_mul_ps(_mm_shuffle_ps(limQuat, limQuat, 0xc9), _mm_shuffle_ps(flatFwd, flatFwd, 0xd2)),
                         _mm_mul_ps(_mm_shuffle_ps(limQuat, limQuat, 0xd2), _mm_shuffle_ps(flatFwd, flatFwd, 0xc9)));
                     __m128 rotDir = _mm_add_ps(
-                        _mm_mul_ps(cross2, qw2),
+                        _mm_mul_ps(cross2, scalarPart),
                         _mm_add_ps(
-                            _mm_mul_ps(_mm_add_ps(_mm_mul_ps(qw2, qw2), kVec4_Neg0p5), flatFwd),
+                            _mm_mul_ps(_mm_add_ps(_mm_mul_ps(scalarPart, scalarPart), kVec4_Neg0p5), flatFwd),
                             _mm_mul_ps(_mm_shuffle_ps(dot2, dot2, 0), limQuat)));
                     rotDir = _mm_add_ps(rotDir, rotDir);
 
@@ -499,8 +500,8 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* a1, Struct_140aa0a1
                     rotLenSq = _mm_shuffle_ps(rotLenSq, rotLenSq, 0);
                     __m128 rsqrt5 = _mm_rsqrt_ss(rotLenSq);
                     __m128 isZero5 = _mm_cmpeq_ss(rotLenSq, zero);
-                    __m128 nr5 = _mm_mul_ss(_mm_mul_ss(half, rsqrt5), _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(rotLenSq, rsqrt5), rsqrt5)));
-                    __m128 invLen5 = _mm_andnot_ps(isZero5, nr5);
+                    __m128 refinedInvRot = _mm_mul_ss(_mm_mul_ss(half, rsqrt5), _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(rotLenSq, rsqrt5), rsqrt5)));
+                    __m128 invLen5 = _mm_andnot_ps(isZero5, refinedInvRot);
                     __m128 distVec = _mm_set1_ps(dist);
                     clampedTarget.v = _mm_add_ps(_mm_mul_ps(_mm_mul_ps(_mm_shuffle_ps(invLen5, invLen5, 0), rotDir), distVec), boneXf->pos);
                     totalAngle = limitAngle;
@@ -511,7 +512,7 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* a1, Struct_140aa0a1
                 totalAngle = 0.0f;
             }
         } else {
-            a1->targetOutsideLimits = 0;
+            lookAtModifier->targetOutsideLimits = 0;
         }
 
         Struct_140bbeab0_tls0* tls2 = (Struct_140bbeab0_tls0*)TlsGetValue(hkMonitorStream_m_instance);
@@ -522,12 +523,12 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* a1, Struct_140aa0a1
             tls2->unk08 = (uint64_t)cur2 + 0x10;
         }
 
-        int n1 = a1->bonesSize;
+        int bonesCount = lookAtModifier->bonesSize;
         int activeCount = 0;
         float avgAngle = 0.0f;
-        if (n1 > 0) {
-            Struct_140bbeab0_p* p = (Struct_140bbeab0_p*)a1->bonesData;
-            for (int i = 0; i < n1; ++i, ++p) {
+        if (bonesCount > 0) {
+            Struct_140bbeab0_p* p = (Struct_140bbeab0_p*)lookAtModifier->bonesData;
+            for (int i = 0; i < bonesCount; ++i, ++p) {
                 if (p->unk2C && *(int16_t*)p < numBones) {
                     ++activeCount;
                 }
@@ -537,11 +538,11 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* a1, Struct_140aa0a1
             }
         }
 
-        bool canLook = a1->lookAtTarget && (!a1->targetOutsideLimits || a1->continueLookOutsideOfLimit);
+        bool canLook = lookAtModifier->lookAtTarget && (!lookAtModifier->targetOutsideLimits || lookAtModifier->continueLookOutsideOfLimit);
         int processedActive = 0;
         int idx1 = 0;
-        if (n1 > 0) {
-            char* base1 = (char*)a1->bonesData;
+        if (bonesCount > 0) {
+            char* base1 = (char*)lookAtModifier->bonesData;
             ptrdiff_t off1 = 0;
             int remActive = activeCount;
             do {
@@ -556,8 +557,8 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* a1, Struct_140aa0a1
                         isLastActive = false;
                         maxGain = (g < avgAngle) ? g : avgAngle;
                     }
-                    float applied = BSLookAtModifierUtils_aimBone(a1, (char*)&((Struct_BSLookAtModifier_bonesData_el*)base1)[(int64_t)idx1], a2, canLook, &clampedTarget, maxGain);
-                    base1 = (char*)a1->bonesData;
+                    float applied = BSLookAtModifierUtils_aimBone(lookAtModifier, (char*)&((Struct_BSLookAtModifier_bonesData_el*)base1)[(int64_t)idx1], pose, canLook, &clampedTarget, maxGain);
+                    base1 = (char*)lookAtModifier->bonesData;
                     if (((Struct_140bbeab0_base1*)((char*)base1 + off1))->unk2C && !isLastActive) {
                         totalAngle -= applied;
                         ++processedActive;
@@ -567,21 +568,21 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* a1, Struct_140aa0a1
                 }
                 ++idx1;
                 off1 += 0x40;
-            } while (idx1 < a1->bonesSize);
+            } while (idx1 < lookAtModifier->bonesSize);
         }
 
-        if (a1->eyeBonesSize > 0) {
+        if (lookAtModifier->eyeBonesSize > 0) {
             int idx2 = 0;
             ptrdiff_t off2 = 0;
             do {
-                char* base2 = (char*)a1->eyeBonesData;
+                char* base2 = (char*)lookAtModifier->eyeBonesData;
                 if (*(int16_t*)(base2 + off2) < numBones) {
-                    float g2 = ((Struct_140bbeab0_base2*)((char*)base2 + off2))->unk20 * degToRad;
-                    BSLookAtModifierUtils_aimBone(a1, (char*)&((Struct_BSLookAtModifier_bonesData_el*)base2)[(int64_t)idx2], a2, canLook, &worldTarget, g2);
+                    float eyeMaxAngle = ((Struct_140bbeab0_base2*)((char*)base2 + off2))->unk20 * degToRad;
+                    BSLookAtModifierUtils_aimBone(lookAtModifier, (char*)&((Struct_BSLookAtModifier_bonesData_el*)base2)[(int64_t)idx2], pose, canLook, &worldTarget, eyeMaxAngle);
                 }
                 ++idx2;
                 off2 += 0x40;
-            } while (idx2 < a1->eyeBonesSize);
+            } while (idx2 < lookAtModifier->eyeBonesSize);
         }
 
         Struct_140bbeab0_tls0* tls3 = (Struct_140bbeab0_tls0*)TlsGetValue(hkMonitorStream_m_instance);
@@ -592,11 +593,11 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* a1, Struct_140aa0a1
             tls3->unk08 = (uint64_t)cur3 + 0x10;
         }
 
-        Struct_140bbeab0_posePtr* posePtr = (Struct_140bbeab0_posePtr*)hkaPose_getSyncedPoseLocalSpace(a2);
-        Struct_140ad84b0* outPose = *a3;
+        Struct_140bbeab0_posePtr* posePtr = (Struct_140bbeab0_posePtr*)hkaPose_getSyncedPoseLocalSpace(pose);
+        Struct_140ad84b0* outPose = *outputHandle;
         hkString_memCpy((char*)outPose + (int16_t)(short)outPose->unk34, (char*)posePtr->unk00, (char*)(int64_t)(numBones * 0x30));
 
-        Struct_140ad84b0* outPose2 = *a3;
+        Struct_140ad84b0* outPose2 = *outputHandle;
         int dwords = (numBones + 0x20) >> 5;
         uint32_t flags = (uint32_t)dwords | 0x80000000u;
         uint32_t* maskPtr = (uint32_t*)&((float(*)[12])((char*)outPose2 + (int16_t)(short)outPose2->unk34))[(int64_t)numBones];

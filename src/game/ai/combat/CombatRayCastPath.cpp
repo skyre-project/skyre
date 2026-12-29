@@ -246,6 +246,7 @@ bool CombatRayCastPath::BuildPath(char* payload /* src: GUESS (low) */, void* re
 }
 
 // sub_1408de880  name: CombatRayCastPath::GetResult  // src: FO4_PDB (?GetResult@CombatRayCastPath@@QEAA_NAEAVBSPathingLocation@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.3, gap 3.8)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Lazy-init: builds two scrap arrays, binds via sub_1411f36e0, tail-calls sub_1411b6ae0 when state==1; returns state==1.
 bool CombatRayCastPath::GetResult(void* out__p) {
     SKD_FN(1408de880);
@@ -253,8 +254,8 @@ bool CombatRayCastPath::GetResult(void* out__p) {
     Rec_1408de880* out /* src: GUESS (medium) */ = (Rec_1408de880*)out__p;
     if (self->result == 0) {
         ScrapGuard g = {nullptr};
-        // two BSScrapArrays, each ONE object {Pair16 head; int cap @+0x10; size block @+0x18}: v18/v19/v20 at retail
-        // rsp0-0x40 (size -0x28) and v15/v16/v17 at rsp0-0x60 (size -0x48); the callees read/grow cap and size
+        // two BSScrapArrays, each ONE object {Pair16 head; int cap @+0x10; size block @+0x18}: primaryHead/primaryCap/v20 at retail
+        // rsp0-0x40 (size -0x28) and secondaryHead/secondaryCap/secondarySize at rsp0-0x60 (size -0x48); the callees read/grow cap and size
         struct {
             Pair16 h;
             int cap;
@@ -267,20 +268,20 @@ bool CombatRayCastPath::GetResult(void* out__p) {
             int pad;
             unsigned sz[2];
         } sa15;
-        Pair16& v18 = sa18.h;
-        int& v19 = sa18.cap;
+        Pair16& primaryHead = sa18.h;
+        int& primaryCap = sa18.cap;
         int(&v20)[4] = sa18.sz;
-        v18.lo = 0;
-        v18.hi = 0;
-        v19 = 0;
+        primaryHead.lo = 0;
+        primaryHead.hi = 0;
+        primaryCap = 0;
         BSTArrayBase_ctor(v20);
-        Pair16& v15 = sa15.h;
-        int& v16 = sa15.cap;
-        unsigned int& v17 = sa15.sz[0];
-        v15.lo = 0;
-        v15.hi = 0;
-        v16 = 0;
-        BSTArrayBase_ctor(&v17);
+        Pair16& secondaryHead = sa15.h;
+        int& secondaryCap = sa15.cap;
+        unsigned int& secondarySize = sa15.sz[0];
+        secondaryHead.lo = 0;
+        secondaryHead.hi = 0;
+        secondaryCap = 0;
+        BSTArrayBase_ctor(&secondarySize);
         unsigned int flags = self->flags;  // src: GUESS (medium) bit 1 selects layout
         int sizeOff = 8;  // src: GUESS (medium) offset of the sub-object, 0x38 when flag bit 1 set
         if (flags & 2) sizeOff = 0x38;
@@ -305,10 +306,10 @@ bool CombatRayCastPath::GetResult(void* out__p) {
             unsigned int count = self->unk80;  // src: GUESS (medium) record count
             BSPathingLocation_assign(out, (char*)&((Struct_1408de410_unk70_el*)items)[(unsigned long long)(count - 1)]);
         }
-        char* cur = (char*)v15.hi;  // src: GUESS (medium) cursor over 0x30-byte records
+        char* cur = (char*)secondaryHead.hi;  // src: GUESS (medium) cursor over 0x30-byte records
         if (cur) {
-            if (v17) {
-                unsigned int remaining = v17;  // src: GUESS (high) loop counter
+            if (secondarySize) {
+                unsigned int remaining = secondarySize;  // src: GUESS (high) loop counter
                 do {
                     BSPathingLocation_dtor_b6ab0(cur);
                     cur += 0x30;
@@ -317,10 +318,10 @@ bool CombatRayCastPath::GetResult(void* out__p) {
             }
             // sub_140ce11f0 is BSScrapArray::Clear
             BSScrapArrayAllocator_Deallocate(&sa15);
-            v17 = 0;
+            secondarySize = 0;
         }
         ((void (*)())BSTArrayBase_dtor_e0ca0)();
-        if (v18.hi) {
+        if (primaryHead.hi) {
             BSScrapArrayAllocator_Deallocate(&sa18);
             v20[0] = 0;
         }
@@ -331,12 +332,12 @@ bool CombatRayCastPath::GetResult(void* out__p) {
 
 // sub_1408deb50  name: CombatRayCastPath::BuildPath  // src: LE_MAP (?BuildPath@CombatRayCastPath@@IAEXAAUBSRayCastPathRequest@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1408deb50: init two locals, loop sub_14123fe30 until nonzero, store result at this+0x68, then finalize and return sub_1404f3660(v7).
+// sub_1408deb50: init two locals, loop sub_14123fe30 until nonzero, store result at this+0x68, then finalize and return sub_1404f3660(pathList).
 void CombatRayCastPath::BuildPath_1408deb50(void* a2__p) {
     SKD_FN(1408deb50);
     Struct_1408de410* object /* src: GUESS (low) */ = (Struct_1408de410*)this;
-    Struct_1408deb50_a2* a2 = (Struct_1408deb50_a2*)a2__p;
-    // ONE 0x28 object (retail rsp0-0x108): v6 (+0x0), array v7 (+0x8) and its size block v8 (+0x18); sub_14123fe30
+    Struct_1408deb50_a2* rayRequest = (Struct_1408deb50_a2*)a2__p;
+    // ONE 0x28 object (retail rsp0-0x108): v6 (+0x0), array pathList (+0x8) and its size block v8 (+0x18); sub_14123fe30
     // writes it through r8 (they were separate locals)
     struct {
         char v6[8];
@@ -344,21 +345,21 @@ void CombatRayCastPath::BuildPath_1408deb50(void* a2__p) {
         char v8[16];
     } out;
     char(&resultStorage)[8] = out.v6;
-    char(&v7)[16] = out.v7;
+    char(&pathList)[16] = out.v7;
     char(&resultArray)[16] = out.v8;
     char buffer[216];
     try {
-        BSTArrayHeapAllocator_ctor(v7);
+        BSTArrayHeapAllocator_ctor(pathList);
         BSTArrayBase_ctor(resultArray);
         BSPathingSearchRayCast_ctor(buffer);
         object->result = 0;
         int unk68;
         do {
-            unk68 = BSPathingSearchRayCast_BuildPath(buffer, a2, &out);
+            unk68 = BSPathingSearchRayCast_BuildPath(buffer, rayRequest, &out);
             object->result = unk68;
         } while (!unk68);
         if (unk68 == 1)
-            BSTArray_CopyTo_f3370(v7, &object->unk70);
+            BSTArray_CopyTo_f3370(pathList, &object->unk70);
         BSPathingSearchRayCast_dtor(buffer);
         PathingRequestClosestGoal_dtor(out.v7);
     } catch (...) {

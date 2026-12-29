@@ -30,17 +30,18 @@ struct LockRelease {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1409fabb0(BSTEventSource* self /* src: GUESS (medium) */, BSTEventSink* target /* src: GUESS (medium) */) {
     BSTEventSink* targetCopy;  // src: GUESS (medium) address taken for sub_140662220
     unsigned idxArr2;  // src: GUESS (low) found index in +0x30 array
     unsigned count2;  // src: GUESS (low) count at +0x40
-    unsigned i2;  // src: GUESS (low) loop index
+    unsigned unregisterIndex;  // src: GUESS (low) loop index
     unsigned idxArr1;  // src: GUESS (low) found index in +0x00 array
     unsigned count1;  // src: GUESS (low) count at +0x10
-    unsigned i1;  // src: GUESS (low) loop index
+    unsigned sinkIndex;  // src: GUESS (low) loop index
     unsigned idxArr3;  // src: GUESS (low) found index in +0x18 array
     unsigned count3;  // src: GUESS (low) count at +0x28
-    unsigned i3;  // src: GUESS (low) loop index
+    unsigned registerIndex;  // src: GUESS (low) loop index
     int shift;  // src: GUESS (low) elements to move
     if (!target)
         return;
@@ -52,12 +53,12 @@ extern "C" void sub_1409fabb0(BSTEventSource* self /* src: GUESS (medium) */, BS
     if (self->notifying) {
         idxArr2 = 0xFFFFFFFF;
         count2 = self->pendingUnregisters.size;
-        i2 = 0;
+        unregisterIndex = 0;
         if (count2) {
             while (idxArr2 == 0xFFFFFFFF) {
-                if (((unsigned long long*)self->pendingUnregisters.data)[i2] == (unsigned long long)target)
-                    idxArr2 = i2;
-                if (++i2 >= count2) {
+                if (((unsigned long long*)self->pendingUnregisters.data)[unregisterIndex] == (unsigned long long)target)
+                    idxArr2 = unregisterIndex;
+                if (++unregisterIndex >= count2) {
                     if (idxArr2 != 0xFFFFFFFF)
                         break;
                     goto LABEL_9;
@@ -70,12 +71,12 @@ extern "C" void sub_1409fabb0(BSTEventSource* self /* src: GUESS (medium) */, BS
     } else {
         idxArr1 = 0xFFFFFFFF;
         count1 = self->sinks.size;
-        i1 = 0;
+        sinkIndex = 0;
         if (count1) {
             while (idxArr1 == 0xFFFFFFFF) {
-                if (((unsigned long long*)self->sinks.data)[i1] == (unsigned long long)target)
-                    idxArr1 = i1;
-                if (++i1 >= count1) {
+                if (((unsigned long long*)self->sinks.data)[sinkIndex] == (unsigned long long)target)
+                    idxArr1 = sinkIndex;
+                if (++sinkIndex >= count1) {
                     if (idxArr1 == 0xFFFFFFFF)
                         goto LABEL_17;
                     break;
@@ -87,12 +88,12 @@ extern "C" void sub_1409fabb0(BSTEventSource* self /* src: GUESS (medium) */, BS
 LABEL_17:
     idxArr3 = 0xFFFFFFFF;
     count3 = self->pendingRegisters.size;
-    i3 = 0;
+    registerIndex = 0;
     if (count3) {
         while (idxArr3 == 0xFFFFFFFF) {
-            if (((unsigned long long*)self->pendingRegisters.data)[i3] == (unsigned long long)target)
-                idxArr3 = i3;
-            if (++i3 >= count3) {
+            if (((unsigned long long*)self->pendingRegisters.data)[registerIndex] == (unsigned long long)target)
+                idxArr3 = registerIndex;
+            if (++registerIndex >= count3) {
                 if (idxArr3 == 0xFFFFFFFF)
                     goto LABEL_26;
                 break;

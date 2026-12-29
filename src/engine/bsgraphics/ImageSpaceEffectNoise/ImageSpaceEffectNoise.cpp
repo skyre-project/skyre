@@ -93,6 +93,7 @@ extern "C" float crt_powf(float, float);
 struct Opaque_1415864c0_ctx;
 
 // sub_1415851f0  name: ImageSpaceEffectNoise::ImageSpaceEffectNoise  // src: FO4_PDB (order: between 141585150 and 141585440; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 426, here 346)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1415851f0: ImageSpaceEffectNoise constructor: base init, vtable, five {0, -1, 0, 0, 0} parameter blocks
 // (+0x90..+0x108, stride 0x20), singleton registration, 128-pair noise table copied to +0x110 and +0x210,
 // and reset of the global noise-state block.
@@ -126,12 +127,12 @@ ImageSpaceEffectNoise* ImageSpaceEffectNoise::Construct() {
     char* hi = (char*)&this->permutationTableRepeat;  // src: GUESS (medium)
     const unsigned char* src = ImageSpaceEffectNoise_Gain_permutation;  // src: GUESS (medium)
     for (unsigned n = 0x80; n; --n) {  // src: GUESS (low)
-        unsigned char b0 = src[0];  // src: GUESS (low)
-        hi[0] = b0;
-        lo[0] = b0;
-        unsigned char b1 = src[1];  // src: GUESS (low)
-        hi[1] = b1;
-        lo[1] = b1;
+        unsigned char firstByte = src[0];  // src: GUESS (low)
+        hi[0] = firstByte;
+        lo[0] = firstByte;
+        unsigned char secondByte = src[1];  // src: GUESS (low)
+        hi[1] = secondByte;
+        lo[1] = secondByte;
         lo += 2;
         hi += 2;
         src += 2;

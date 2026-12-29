@@ -32,6 +32,7 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(void*, unsigned long long);  //
 extern "C" void* BSFixedString_ctor_b1040(void*, void*);  // 140eb1040
 extern "C" unsigned long long HashTable_Rehash_a37b0(void*);  // 1407a37b0
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned long long sub_1407a3560(Struct_1407a3560* self /* src: GUESS (medium) */, clib::BSFixedString* key /* src: GUESS (medium) */, s64* value /* src: GUESS (medium) */) {
     unsigned hash[2];  // src: GUESS (medium) hash of key, filled by sub_140ce25f0
     unsigned newHash[4];  // src: GUESS (medium) hash of the displaced entry's key
@@ -86,13 +87,13 @@ extern "C" unsigned long long sub_1407a3560(Struct_1407a3560* self /* src: GUESS
                         long long* pred;  // src: GUESS (medium) predecessor in displaced chain
                         for (pred = (long long*)squatterHome[2]; pred != slot; pred = (long long*)pred[2])
                             squatterHome = pred;
-                        unsigned u3 = ((Struct_1407a3560_slot*)slot)->unk04;  // src: GUESS (low) saved key word
+                        unsigned savedHash = ((Struct_1407a3560_slot*)slot)->unk04;  // src: GUESS (low) saved key word
                         long long savedSlotValue = slot[1];  // src: GUESS (low) saved value
-                        unsigned u4 = ((Struct_1407a3560_slot*)slot)->unk0C;  // src: GUESS (low) saved key word
+                        unsigned savedProbe = ((Struct_1407a3560_slot*)slot)->unk0C;  // src: GUESS (low) saved key word
                         *(unsigned*)freeSlot = (int)*slot;
-                        ((unsigned*)freeSlot)[1] = u3;
+                        ((unsigned*)freeSlot)[1] = savedHash;
                         ((unsigned*)freeSlot)[2] = (int)savedSlotValue;
-                        ((unsigned*)freeSlot)[3] = u4;
+                        ((unsigned*)freeSlot)[3] = savedProbe;
                         freeSlot->unk10 = slot[2];
                         squatterHome[2] = (long long)freeSlot;
                         long long sentinel = self->unk10;  // src: GUESS (medium) list sentinel

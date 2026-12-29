@@ -118,6 +118,7 @@ struct FS {
 }
 
 // sub_140482fb0  name: BGSProcedureSay::Process  // src: LE_MAP (?Process@BGSProcedureSay@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0xc of BGSProcedureSay)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140482fb0: package/dialogue target reference evaluation and procedure execution
 void BGSProcedureSay::Process(char* dataPtr /* src: GUESS (low) */) {
     SKD_FN(140482fb0);
@@ -143,8 +144,8 @@ void BGSProcedureSay::Process(char* dataPtr /* src: GUESS (low) */) {
     }
 
     RefGuard ref;
-    char* arg1 = BGSProcedureBase_ParameterArray_GetParam(procData, 1, ((Struct_140482fb0_dataPtr_b*)(*(char**)dataPtr))->unk10);
-    char* rcx_obj = arg1 ? (arg1 - 8) : nullptr;
+    char* targetGetter = BGSProcedureBase_ParameterArray_GetParam(procData, 1, ((Struct_140482fb0_dataPtr_b*)(*(char**)dataPtr))->unk10);
+    char* rcx_obj = targetGetter ? (targetGetter - 8) : nullptr;
 
     EvalContext ctx;
     ctx.actor = actor;
@@ -170,14 +171,14 @@ void BGSProcedureSay::Process(char* dataPtr /* src: GUESS (low) */) {
 
     TESTopic* procedureBody = (TESTopic*)(*(char**)&procedure->parentTopic);  // src: GUESS (low)
 
-    Struct_140482fb0_arg2* arg2 = (Struct_140482fb0_arg2*)BGSProcedureBase_ParameterArray_GetParam(procData, 2, ((Struct_140482fb0_dataPtr_b*)(*(char**)dataPtr))->unk10);
-    bool flag2 = arg2 ? (((arg2->unk08) >> 1) & 1) : true;
+    Struct_140482fb0_arg2* continueSlot = (Struct_140482fb0_arg2*)BGSProcedureBase_ParameterArray_GetParam(procData, 2, ((Struct_140482fb0_dataPtr_b*)(*(char**)dataPtr))->unk10);
+    bool flag2 = continueSlot ? (((continueSlot->unk08) >> 1) & 1) : true;
 
-    Struct_140482fb0_arg2* arg3 = (Struct_140482fb0_arg2*)BGSProcedureBase_ParameterArray_GetParam(procData, 3, ((Struct_140482fb0_dataPtr_b*)(*(char**)dataPtr))->unk10);
-    bool flag3 = arg3 ? (((arg3->unk08) >> 1) & 1) : true;
+    Struct_140482fb0_arg2* headtrackSlot = (Struct_140482fb0_arg2*)BGSProcedureBase_ParameterArray_GetParam(procData, 3, ((Struct_140482fb0_dataPtr_b*)(*(char**)dataPtr))->unk10);
+    bool flag3 = headtrackSlot ? (((headtrackSlot->unk08) >> 1) & 1) : true;
 
-    Struct_140482fb0_arg2* arg4 = (Struct_140482fb0_arg2*)BGSProcedureBase_ParameterArray_GetParam(procData, 4, ((Struct_140482fb0_dataPtr_b*)(*(char**)dataPtr))->unk10);
-    char flag4 = arg4 ? (((arg4->unk08) >> 1) & 1) : 0;
+    Struct_140482fb0_arg2* greetOnlySlot = (Struct_140482fb0_arg2*)BGSProcedureBase_ParameterArray_GetParam(procData, 4, ((Struct_140482fb0_dataPtr_b*)(*(char**)dataPtr))->unk10);
+    char flag4 = greetOnlySlot ? (((greetOnlySlot->unk08) >> 1) & 1) : 0;
 
     stateBlock->unk08 = 1;
     actor->StopCurrentDialogue();

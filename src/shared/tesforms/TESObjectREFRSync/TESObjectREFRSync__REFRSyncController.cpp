@@ -181,6 +181,7 @@ struct SyncObjB {
 }
 
 // sub_140305230  name: TESObjectREFRSync::REFRSyncController::Update  // src: LE_MAP (?Update@REFRSyncController@TESObjectREFRSync@@UAEXAAVNiUpdateData@@@Z, LE matcher vttail_head candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140305230 -- TESObjectREFRSync: apply a synced transform. Resolves the two handles at +0x48/+0x4c; when the
 // first (the ref) passes its vfunc +0x230 check, composes a (rot3x3, pos, scale) transform from either the
 // node at +0x58 (vfunc +0x1d0 fills a 4x4 basis) or the one at +0x50, with the offset at +0x60, writes it into
@@ -200,12 +201,12 @@ void TESObjectREFRSync__REFRSyncController::ApplySyncedTransform() {
         Xf in;  // src: GUESS (medium)
         Xf outA;  // src: GUESS (medium)
         Xf outB;  // src: GUESS (medium)
-        char* n58 = (char*)this->source;  // src: GUESS (medium)
+        char* bodyPtr = (char*)this->source;  // src: GUESS (medium)
         bool have = true;  // src: GUESS (medium)
-        if (n58) {
+        if (bodyPtr) {
             __declspec(align(16)) __m128 b[4];  // src: GUESS (medium)
             in.scale = 1.0f;
-            ((bhkRigidBody*)n58)->GetTransform((char*)b);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((bhkRigidBody*)bodyPtr)->GetTransform((char*)b);  // class: GUESS (confidence: medium) (read, not recorded)
             float sx = b[2].m128_f32[0], sy = b[2].m128_f32[1], sz = b[2].m128_f32[2];  // src: GUESS (low)
             in.m[0] = b[0].m128_f32[0];
             in.m[3] = b[0].m128_f32[1];
@@ -216,23 +217,23 @@ void TESObjectREFRSync__REFRSyncController::ApplySyncedTransform() {
             in.m[2] = sx;
             in.m[5] = sy;
             in.m[8] = sz;
-            float p0 = b[3].m128_f32[0], p1 = b[3].m128_f32[1], p2 = b[3].m128_f32[2];  // src: GUESS (low)
+            float offsetX = b[3].m128_f32[0], p1 = b[3].m128_f32[1], p2 = b[3].m128_f32[2];  // src: GUESS (low)
             // Translation is scaled by a fixed factor before being combined with the +0x60 offset.
-            in.pos[0] = p0 * 69.991249f;
+            in.pos[0] = offsetX * 69.991249f;
             in.pos[1] = p1 * 69.991249f;
             in.pos[2] = p2 * 69.991249f;
             src = (Xf*)NiTransform_times((float*)&in, (float*)&outA, (float*)&this->extraTrans);
         } else {
-            Struct_140305230_n50* n50 = (Struct_140305230_n50*)this->sourceObject;  // src: GUESS (medium)
-            if (n50) {
-                in.pos[0] = n50->unkA0;
-                in.pos[1] = n50->unkA4;
-                in.pos[2] = n50->unkA8;
-                __m128 q0 = _mm_loadu_ps(&n50->unk7C);  // src: GUESS (low)
-                __m128 q1 = _mm_loadu_ps(&n50->unk8C);  // src: GUESS (low)
-                _mm_storeu_ps(&in.m[0], q0);
-                _mm_storeu_ps(&in.m[4], q1);
-                in.m[8] = n50->unk9C;
+            Struct_140305230_n50* fallbackNode = (Struct_140305230_n50*)this->sourceObject;  // src: GUESS (medium)
+            if (fallbackNode) {
+                in.pos[0] = fallbackNode->unkA0;
+                in.pos[1] = fallbackNode->unkA4;
+                in.pos[2] = fallbackNode->unkA8;
+                __m128 packedLow = _mm_loadu_ps(&fallbackNode->unk7C);  // src: GUESS (low)
+                __m128 packedHigh = _mm_loadu_ps(&fallbackNode->unk8C);  // src: GUESS (low)
+                _mm_storeu_ps(&in.m[0], packedLow);
+                _mm_storeu_ps(&in.m[4], packedHigh);
+                in.m[8] = fallbackNode->unk9C;
                 in.scale = 1.0f;
                 src = (Xf*)NiTransform_times((float*)&in, (float*)&outB, (float*)&this->extraTrans);
             } else {
@@ -240,10 +241,10 @@ void TESObjectREFRSync__REFRSyncController::ApplySyncedTransform() {
             }
         }
         if (have) {
-            __m128 r0 = _mm_loadu_ps((float*)src);  // src: GUESS (low)
-            __m128 r1 = _mm_loadu_ps((float*)src + 4);  // src: GUESS (low)
-            _mm_storeu_ps(&T.m[0], r0);
-            _mm_storeu_ps(&T.m[4], r1);
+            __m128 rowZero = _mm_loadu_ps((float*)src);  // src: GUESS (low)
+            __m128 rowOne = _mm_loadu_ps((float*)src + 4);  // src: GUESS (low)
+            _mm_storeu_ps(&T.m[0], rowZero);
+            _mm_storeu_ps(&T.m[4], rowOne);
             T.m[8] = src->m[8];
             T.pos[0] = src->pos[0];
             T.pos[1] = src->pos[1];

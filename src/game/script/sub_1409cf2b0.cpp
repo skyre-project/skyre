@@ -38,23 +38,23 @@ static_assert(sizeof(Struct_1409cf2b0_a1) == 0x10, "Struct_1409cf2b0_a1 layout")
 
 extern "C" SkyrimVM* DAT_1421a36e0;
 
-extern "C" char sub_1409cf2b0(Struct_1409cf2b0_a1* a1 /* src: GUESS (low) */, char* a2 /* src: GUESS (low) */) {
-    Struct_1409cf2b0_oldRef* oldRef = (Struct_1409cf2b0_oldRef*)a1->unk08;  // src: GUESS (medium) refcounted object currently held in a1
+extern "C" char sub_1409cf2b0(Struct_1409cf2b0_a1* holder /* src: GUESS (low) */, char* stream /* src: GUESS (low) */) {
+    Struct_1409cf2b0_oldRef* oldRef = (Struct_1409cf2b0_oldRef*)holder->unk08;  // src: GUESS (medium) refcounted object currently held in holder
     BSScript__IVirtualMachine* newRef = GameVM_pInstance->impl;  // src: GUESS (medium) global slot object
     if ((char*)newRef != (char*)oldRef) {
         if (newRef)
             _InterlockedIncrement((volatile long*)&*(int*)&newRef->_refCount);
-        a1->unk08 = newRef;
+        holder->unk08 = newRef;
         // Release the previous reference; destroy it when the count hits zero.
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
-    int value;  // src: GUESS (medium) dword read from a2
-    int result = (*(int (**)(void*, int, int*))(*(char**)a2 + 0x20))(a2, 4, &value);  // src: GUESS (medium) vfn+0x20 read call status
+    int value;  // src: GUESS (medium) dword read from stream
+    int result = (*(int (**)(void*, int, int*))(*(char**)stream + 0x20))(stream, 4, &value);  // src: GUESS (medium) vfn+0x20 read call status
     if (!result) {
-        a1->unk00 = value;
-        if (a2[0xC])  // flag selects big-endian byte order
-            a1->unk00 = _byteswap_ulong((unsigned int)a1->unk00);
+        holder->unk00 = value;
+        if (stream[0xC])  // flag selects big-endian byte order
+            holder->unk00 = _byteswap_ulong((unsigned int)holder->unk00);
         return 1;
     }
     return 0;

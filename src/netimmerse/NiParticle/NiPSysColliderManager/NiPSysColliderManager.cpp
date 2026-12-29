@@ -238,11 +238,11 @@ bool NiPSysColliderManager::IsEqual(NiObject* other__p /* src: GUESS (medium) */
 // sub_140fa9da0  name: NiPSysColliderManager::NiPSysColliderManager  // src: FO4_PDB (NiPSysColliderManager::NiPSysColliderManager, grow rv6 G3 (name deferred to rv8: file was claimed by another lane))
 // sub_140fa9da0: NiPSysColliderManager ctor - sets vtable, init call, stores+addrefs a3 at +0x30
 // locals: src: GUESS (confidence: medium) (named from their use)
-NiPSysColliderManager* NiPSysColliderManager::Construct_140fa9da0(const char* a2, void* colliderManager /* src: GUESS (medium) */) {
+NiPSysColliderManager* NiPSysColliderManager::Construct_140fa9da0(const char* fixedText /* src: GUESS (high) */, void* colliderManager /* src: GUESS (medium) */) {
     SKD_FN(140fa9da0);
     NiPSysColliderManager* pSysColliderManager = this;
-    Opaque_140fa9da0_v5* v5 = (Opaque_140fa9da0_v5*)BSFixedString_ctor_b0f90((char**)&pSysColliderManager, a2);
-    this->Construct_140fa12f0((char**)v5, 0x1388);
+    Opaque_140fa9da0_v5* nameHandle = (Opaque_140fa9da0_v5*)BSFixedString_ctor_b0f90((char**)&pSysColliderManager, fixedText);
+    this->Construct_140fa12f0((char**)nameHandle, 0x1388);
     BSFixedString_Release((clib::BSFixedString*)&pSysColliderManager);
     *((void**)this) = NiPSysColliderManager_vftable;
     ((void**)this)[6] = colliderManager;
@@ -327,10 +327,10 @@ struct ColliderManager140faa120 : ModifierBase140faa120 {
 
 // sub_140faa120  name: NiPSysColliderManager::`scalar deleting destructor'  // src: LE_MAP (??_GNiPSysColliderManager@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: NiPSysColliderManager::~NiPSysColliderManager (src: FNV_XBOX_PDB))
 // body: MUDCRAB (leaves/BaseRefPtrDeletingDtor.cpp)
-NiPSysColliderManager* NiPSysColliderManager::DeletingDtor(unsigned int a2) noexcept {
+NiPSysColliderManager* NiPSysColliderManager::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) noexcept {
     SKD_FN(140faa120);
     ((ColliderManager140faa120*)this)->~ColliderManager140faa120();
-    if (a2 & 1)
+    if (deleteFlags & 1)
         ((void (*)(void*, unsigned int))operator_delete_sized)(this, 0x38);
     return this;
 }

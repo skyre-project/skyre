@@ -101,6 +101,7 @@ struct MapTable {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140216dd0(MapTable* self, RefObj* key, int field8Value /* src: GUESS (low) */, Opaque_140216dd0_elem* elem) {
     if (!key) {
         return;
@@ -133,15 +134,15 @@ create_val:
         // re-hash and link the new value's node into the bucket
         unsigned hash2 = (*(unsigned (**)(void*, RefObj*))(*(char**)tableObj + 0x08))(tableObj, key);
         size_t bucketOff = (size_t)hash2 * 8;
-        MapNode* n2 = *(MapNode**)((char*)self->buckets + bucketOff);
-        if (n2) {
-            while (!(*(bool (**)(void*, RefObj*, RefObj*))(*(char**)tableObj + 0x10))(tableObj, key, n2->key)) {
-                n2 = n2->next;
-                if (!n2) {
+        MapNode* bucketHead = *(MapNode**)((char*)self->buckets + bucketOff);
+        if (bucketHead) {
+            while (!(*(bool (**)(void*, RefObj*, RefObj*))(*(char**)tableObj + 0x10))(tableObj, key, bucketHead->key)) {
+                bucketHead = bucketHead->next;
+                if (!bucketHead) {
                     goto insert_new_node;
                 }
             }
-            n2->val = val;
+            bucketHead->val = val;
         } else {
         insert_new_node:
             MapNode* newNode = (*(MapNode * (**)(void*))(*(char**)tableObj + 0x28))(tableObj);

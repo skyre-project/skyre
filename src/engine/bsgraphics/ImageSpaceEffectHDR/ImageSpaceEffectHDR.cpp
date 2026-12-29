@@ -180,18 +180,19 @@ void ImageSpaceEffectHDR::Destruct() {
 }
 
 // sub_14153cab0  name: ImageSpaceEffectHDR::Setup  // src: FNV_XBOX_PDB (vtable slot 0x2 of ImageSpaceEffectHDR, by order between named slots)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14153cab0: HDR image-space effect target setup: allocates six 0x80-byte target objects (sub_14152ae10), binds each to the
-// source found through a2+0x28, installs them into slots 4,5,6,8,2,3 of the table at a1+0x30 (keeping the live-count word +0x3c in sync).
+// source found through manager+0x28, installs them into slots 4,5,6,8,2,3 of the table at a1+0x30 (keeping the live-count word +0x3c in sync).
 void ImageSpaceEffectHDR::Setup(ImageSpaceManager* a2__p /* src: GUESS (medium) */, ImageSpaceEffectParam* param) {
     SKD_FN(14153cab0);
-    ImageSpaceManager* a2 = a2__p;
+    ImageSpaceManager* manager = a2__p;
     try {
         sub_141553df0(this, 9);
         NiTArray_SetSize(&this->effectTextures, 3);
 
         ImageSpaceShaderParam* target1 = (ImageSpaceShaderParam*)NewTarget();  // src: GUESS (medium)
         ImageSpaceShaderParam_SetBlurClearMode(target1);
-        Struct_14153cab0_src1* src1 = (Struct_14153cab0_src1*)SourceOf((char*)a2, 58);  // src: GUESS (medium)
+        Struct_14153cab0_src1* src1 = (Struct_14153cab0_src1*)SourceOf((char*)manager, 58);  // src: GUESS (medium)
         target1->AllocateConstantGroups(src1->unk148 - 1, src1->unk160);
         ImageSpaceShaderParam_SetPixelConstant_2b1b0(target1, 2, g_ImageSpaceEffectHDR_Setup_data, 0x40);
         this->SetEffect(4, (__int64)(src1 ? (char*)&src1->unk90 : 0), target1, 0);
@@ -199,7 +200,7 @@ void ImageSpaceEffectHDR::Setup(ImageSpaceManager* a2__p /* src: GUESS (medium) 
 
         ImageSpaceShaderParam* target2 = (ImageSpaceShaderParam*)NewTarget();  // src: GUESS (medium)
         ImageSpaceShaderParam_SetBlurClearMode(target2);
-        Struct_14153cab0_src1* src2 = (Struct_14153cab0_src1*)SourceOf((char*)a2, 60);  // src: GUESS (medium)
+        Struct_14153cab0_src1* src2 = (Struct_14153cab0_src1*)SourceOf((char*)manager, 60);  // src: GUESS (medium)
         target2->AllocateConstantGroups(src2->unk148 - 1, src2->unk160);
         ImageSpaceShaderParam_SetPixelConstant_2b1b0(target2, 2, g_ImageSpaceEffectHDR_Setup_data, 0x40);
         this->SetEffect(5, (__int64)(src2 ? (char*)&src2->unk90 : 0), target2, 0);
@@ -207,7 +208,7 @@ void ImageSpaceEffectHDR::Setup(ImageSpaceManager* a2__p /* src: GUESS (medium) 
 
         ImageSpaceShaderParam* target3 = (ImageSpaceShaderParam*)NewTarget();  // src: GUESS (medium)
         ImageSpaceShaderParam_SetBlurClearMode(target3);
-        Struct_14153cab0_src1* src3 = (Struct_14153cab0_src1*)SourceOf((char*)a2, 59);  // src: GUESS (medium)
+        Struct_14153cab0_src1* src3 = (Struct_14153cab0_src1*)SourceOf((char*)manager, 59);  // src: GUESS (medium)
         target3->AllocateConstantGroups(src3->unk148 - 1, src3->unk160);
         ImageSpaceShaderParam_SetPixelConstant_2b1b0(target3, 2, fDownSample1024NoFiltering, 0x100);
         this->SetEffect(6, (__int64)(src3 ? (char*)&src3->unk90 : 0), target3, 0);
@@ -215,20 +216,20 @@ void ImageSpaceEffectHDR::Setup(ImageSpaceManager* a2__p /* src: GUESS (medium) 
 
         ImageSpaceShaderParam* target4 = (ImageSpaceShaderParam*)NewTarget();  // src: GUESS (medium)
         ImageSpaceShaderParam_SetBlurClearMode(target4);
-        Struct_14153cab0_src1* src4 = (Struct_14153cab0_src1*)SourceOf((char*)a2, 64);  // src: GUESS (medium)
+        Struct_14153cab0_src1* src4 = (Struct_14153cab0_src1*)SourceOf((char*)manager, 64);  // src: GUESS (medium)
         target4->AllocateConstantGroups(src4->unk148 - 1, src4->unk160);
         ImageSpaceShaderParam_SetPixelConstant_2b1b0(target4, 4, fDownSample1024NoFiltering, 0x100);
         this->SetEffect(8, (__int64)(src4 ? (char*)&src4->unk90 : 0), target4, 0);
         SetSlot((char*)this, 8, (char*)target4);
 
         ImageSpaceShaderParam* target5 = (ImageSpaceShaderParam*)NewTarget();  // src: GUESS (medium)
-        Struct_14153cab0_src1* src5 = (Struct_14153cab0_src1*)SourceOf((char*)a2, 55);  // src: GUESS (medium)
+        Struct_14153cab0_src1* src5 = (Struct_14153cab0_src1*)SourceOf((char*)manager, 55);  // src: GUESS (medium)
         target5->AllocateConstantGroups(src5->unk148 - 1, src5->unk160);
         this->SetEffect(2, (__int64)(src5 ? (char*)&src5->unk90 : 0), target5, 0);
         SetSlot((char*)this, 2, (char*)target5);
 
         ImageSpaceShaderParam* target6 = (ImageSpaceShaderParam*)NewTarget();  // src: GUESS (medium)
-        Struct_14153cab0_src1* src6 = (Struct_14153cab0_src1*)SourceOf((char*)a2, 56);  // src: GUESS (medium)
+        Struct_14153cab0_src1* src6 = (Struct_14153cab0_src1*)SourceOf((char*)manager, 56);  // src: GUESS (medium)
         target6->AllocateConstantGroups(src6->unk148 - 1, src6->unk160);
         this->SetEffect(3, (__int64)(src6 ? (char*)&src6->unk90 : 0), target6, 0);
         return (void)(SetSlot((char*)this, 3, (char*)target6));

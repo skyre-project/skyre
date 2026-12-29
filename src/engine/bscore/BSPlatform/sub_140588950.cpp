@@ -18,12 +18,13 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" char DAT_141b58020[];
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140588950(Struct_140588950_self* self, BSStr* out /* src: GUESS (medium) */) {
     try {
         const char* src = str_Empty_19;  // src: GUESS (medium)
-        const char* s18 = (const char*)self->unk18;  // src: GUESS (medium)
-        if (s18)
-            src = s18;
+        const char* text = (const char*)self->unk18;  // src: GUESS (medium)
+        if (text)
+            src = text;
         BSString_Set_0d710(out, src, 0);
         BSPlatform_ContentId_dtor(self);
     } catch (...) {

@@ -98,6 +98,7 @@ __forceinline void regProp(Rec* b, void* getterResult, void* storage, int size) 
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int* sub_14079fbf0(int* self /* src: GUESS (medium) */) {
     Struct_14079fbf0_bytes* bytes = (Struct_14079fbf0_bytes*)self;  // src: GUESS (medium) -- byte view of self for field offsets
     Rec rec;  // src: GUESS (medium) -- shared stack record for stream and property setup
@@ -142,9 +143,9 @@ extern "C" int* sub_14079fbf0(int* self /* src: GUESS (medium) */) {
     rel(&rec.f0);
 
     {
-        void* g1 = MovementStateTweener_GetUntweenedStateName();  // src: GUESS (low) -- first lookup result
-        MovementHandlerArbiter* g2 = MovementHandlerArbiter_GetSingleton();  // src: GUESS (medium) -- MovementHandlerArbiter singleton per known name [retyped g2 -> MovementHandlerArbiter: GUESS (confidence: medium), read off the code]
-        sub_1407a1660(self, (void* const*)g2, (void* const*)g1, &bytes->unk520);  // src: GUESS (low)
+        void* untweenedStateName = MovementStateTweener_GetUntweenedStateName();  // src: GUESS (low) -- first lookup result
+        MovementHandlerArbiter* handlerArbiter = MovementHandlerArbiter_GetSingleton();  // src: GUESS (medium) -- MovementHandlerArbiter singleton per known name [retyped handlerArbiter -> MovementHandlerArbiter: GUESS (confidence: medium), read off the code]
+        sub_1407a1660(self, (void* const*)handlerArbiter, (void* const*)untweenedStateName, &bytes->unk520);  // src: GUESS (low)
     }
 
     regProp(&rec, MovementTweenerArbiter_GetSingleton(), str_Empty_6, 4);
@@ -158,9 +159,9 @@ extern "C" int* sub_14079fbf0(int* self /* src: GUESS (medium) */) {
     rel(&rec.f0);
 
     {
-        void* g1 = MovementStateTweener_GetUntweenedStateName();  // src: GUESS (low) -- first lookup result
-        void* g2 = MovementHandlerAgentPlayerControls_GetAgentType_a3f10();  // src: GUESS (low) -- second lookup result
-        sub_1407a15e0(self, (void* const*)g2, (void* const*)g1, &bytes->unk620);  // src: GUESS (low)
+        void* untweenedStateName = MovementStateTweener_GetUntweenedStateName();  // src: GUESS (low) -- first lookup result
+        void* handlerArbiter = MovementHandlerAgentPlayerControls_GetAgentType_a3f10();  // src: GUESS (low) -- second lookup result
+        sub_1407a15e0(self, (void* const*)handlerArbiter, (void* const*)untweenedStateName, &bytes->unk620);  // src: GUESS (low)
     }
 
     regProp(&rec, MovementHandlerAgentPlayerControlsActionTrigger_GetAgentType_a56f0(), str_Empty_6, 4);

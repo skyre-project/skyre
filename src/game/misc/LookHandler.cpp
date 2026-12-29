@@ -167,6 +167,7 @@ LookHandler* LookHandler::DeletingDtor(unsigned int flags) {
 }
 
 // sub_1407b32a0  name: LookHandler::ProcessSixaxis  // src: COMMONLIB (PlayerInputHandler vtable slot 0x3: void ProcessSixaxis(SixaxisEvent* a_event, PlayerControlsData* a_data); slot 0x3 of vtbl_141935150, RTTI LookHandler)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Motion-controller look/aim. Only active in the allowed player states (weapon type 7 with attack state 8..10,
 // type 0xc with state 10, or sub_1407b4490(0/1) when the second setting is on) and while the look input in the
 // controls data equals the two globals; otherwise the handler state is reset (sub_1407b4d10).
@@ -218,27 +219,27 @@ run:
     memcpy(saved, &this->sixaxisEvent.data[88], 0x10);
     memcpy(e, ((Struct_1407b32a0_ev*)ev)->unk80, 0x10);
     float* rp = NiQuaternion_UnitInverse(scratch, saved);
-    float r0 = rp[0], r1 = rp[1], r2 = rp[2], r3 = rp[3];  // src: GUESS (medium) saved quaternion components
-    float e0 = e[0], e1 = e[1], e2 = e[2], e3 = e[3];  // src: GUESS (medium) event quaternion components
+    float invQuatX = rp[0], invQuatY = rp[1], invQuatZ = rp[2], invQuatW = rp[3];  // src: GUESS (medium) saved quaternion components
+    float eventQuatX = e[0], eventQuatY = e[1], eventQuatZ = e[2], e3 = e[3];  // src: GUESS (medium) event quaternion components
 
     // Quaternion delta = saved * event (component form)
-    float a = ((r1 * e0 + e1 * r0) + e3 * r2) - r3 * e2;  // src: GUESS (low) quaternion delta x
-    float b = ((r2 * e0 + e2 * r0) + r3 * e1) - e3 * r1;  // src: GUESS (low) quaternion delta y
-    float c = ((r3 * e0 + e3 * r0) + e2 * r1) - r2 * e1;  // src: GUESS (low) quaternion delta z
-    float w = ((e0 * r0 - e1 * r1) - e2 * r2) - e3 * r3;  // src: GUESS (low) quaternion delta w
+    float a = ((invQuatY * eventQuatX + eventQuatY * invQuatX) + e3 * invQuatZ) - invQuatW * eventQuatZ;  // src: GUESS (low) quaternion delta x
+    float b = ((invQuatZ * eventQuatX + eventQuatZ * invQuatX) + invQuatW * eventQuatY) - e3 * invQuatY;  // src: GUESS (low) quaternion delta y
+    float c = ((invQuatW * eventQuatX + e3 * invQuatX) + eventQuatZ * invQuatY) - invQuatZ * eventQuatY;  // src: GUESS (low) quaternion delta z
+    float w = ((eventQuatX * invQuatX - eventQuatY * invQuatY) - eventQuatZ * invQuatZ) - e3 * invQuatW;  // src: GUESS (low) quaternion delta w
 
-    float b2 = b + b;  // src: GUESS (low) doubled terms for quat-to-matrix
-    float a2 = a + a;  // src: GUESS (low)
-    float c2 = c + c;  // src: GUESS (low)
-    float bb = b * b2;  // src: GUESS (low)
-    float ab = a * b2;  // src: GUESS (low)
-    float aa = a * a2;  // src: GUESS (low)
-    float cc = c * c2;  // src: GUESS (low)
-    float ac = a * c2;  // src: GUESS (low)
-    float wb = w * b2;  // src: GUESS (low)
-    float wa = w * a2;  // src: GUESS (low)
-    float wc = w * c2;  // src: GUESS (low)
-    float bc = b * c2;  // src: GUESS (low)
+    float bTwice = b + b;  // src: GUESS (low) doubled terms for quat-to-matrix
+    float aTwice = a + a;  // src: GUESS (low)
+    float cTwice = c + c;  // src: GUESS (low)
+    float bb = b * bTwice;  // src: GUESS (low)
+    float ab = a * bTwice;  // src: GUESS (low)
+    float aa = a * aTwice;  // src: GUESS (low)
+    float cc = c * cTwice;  // src: GUESS (low)
+    float ac = a * cTwice;  // src: GUESS (low)
+    float wb = w * bTwice;  // src: GUESS (low)
+    float wa = w * aTwice;  // src: GUESS (low)
+    float wc = w * cTwice;  // src: GUESS (low)
+    float bc = b * cTwice;  // src: GUESS (low)
     const float one = kFloat_1_copy10;  // src: GUESS (medium) 1.0f constant
 
     float m[9];  // src: GUESS (medium) 3x3 rotation matrix
@@ -252,17 +253,17 @@ run:
     m[4] = one - (cc + aa);
     m[8] = one - (bb + aa);
 
-    float o1;  // src: GUESS (low) Euler output; retail rsp+0x24
-    float o3;  // src: GUESS (low) Euler output; retail rsp+0x20
-    float o2 = 0.0f;  // src: GUESS (low) Euler output; retail rsp+0x108
-    NiMatrix3_ToEulerAnglesZXY(m, &o1, &o2, &o3);
+    float eulerZ;  // src: GUESS (low) Euler output; retail rsp+0x24
+    float eulerY;  // src: GUESS (low) Euler output; retail rsp+0x20
+    float eulerX = 0.0f;  // src: GUESS (low) Euler output; retail rsp+0x108
+    NiMatrix3_ToEulerAnglesZXY(m, &eulerZ, &eulerX, &eulerY);
 
-    float y = o3;  // src: GUESS (medium) vertical look angle
+    float y = eulerY;  // src: GUESS (medium) vertical look angle
     if (ev->mouseInputX != 1) {
-        if (fabsf(o1) > fabsf(o3))
-            y = o1;
+        if (fabsf(eulerZ) > fabsf(eulerY))
+            y = eulerZ;
     }
-    float x = o2;  // src: GUESS (medium) horizontal look angle
+    float x = eulerX;  // src: GUESS (medium) horizontal look angle
     float kx, ky;  // src: GUESS (low) normalised scale factors
     if (this->activeSixaxisID == -1) {
         kx = one;
@@ -360,18 +361,19 @@ bool LookHandler::Actor_CanCastCurrentSpell(int handle /* src: GUESS (low) */) {
 }
 
 // sub_1407b4d10  name: LookHandler::BuildSixaxisLookSample  // src: GUESS (confidence: low) (builds a temp 0x98 block via sub_1407b1380, copies its fields into out, and is called from LookHandl)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1407b4d10: copy fields from sub_1407b1380 result into *out, init tail fields, return 0
-long long LookHandler::BuildSixaxisLookSample(int arg2 /* src: GUESS (low) */, int arg3 /* src: GUESS (low) */, int arg4 /* src: GUESS (low) */) {
+long long LookHandler::BuildSixaxisLookSample(int sourceDevice /* src: GUESS (low) */, int sourceKind /* src: GUESS (low) */, int sourceIndex /* src: GUESS (low) */) {
     SKD_FN(1407b4d10);
     Struct_1407b4d10_out* out /* src: GUESS (medium) */ = (Struct_1407b4d10_out*)this;
-    // ONE 0x98 object (retail rsp0-0xa0): v7 (+0x0) and v8 (+0x18, retail rsp0-0x88); sub_1407b1380 builds all of it
+    // ONE 0x98 object (retail rsp0-0xa0): v7 (+0x0) and payloadBuf (+0x18, retail rsp0-0x88); sub_1407b1380 builds all of it
     struct {
         char v7[24];
         char v8[128];
     } o;
     static_assert(sizeof(o) == 0x98, "retail size");
-    char(&v8)[128] = o.v8;
-    SixaxisEvent* built = AttackBlockHandler_ctor((char*)&o, arg2, arg3, arg4);  // src: GUESS (medium) result block filled by sub_1407b1380
+    char(&payloadBuf)[128] = o.v8;
+    SixaxisEvent* built = AttackBlockHandler_ctor((char*)&o, sourceDevice, sourceKind, sourceIndex);  // src: GUESS (medium) result block filled by sub_1407b1380
     out->unk20 = built->device;
     out->unk24 = built->eventType;
     out->unk28 = (long long)built->next;
@@ -392,7 +394,7 @@ long long LookHandler::BuildSixaxisLookSample(int arg2 /* src: GUESS (low) */, i
     *(double*)&out->unk8C = *(double*)((Struct_1407b4d10_built*)built)->unk74;
     out->unk94 = ((Struct_1407b4d10_built*)built)->unk7C;
     _mm_storeu_si128((__m128i*)&out->unk98, _mm_loadu_si128((const __m128i*)((Struct_1407b4d10_built*)built)->unk80));
-    ((void (*)(void* str))BSFixedString_Release)(v8);
+    ((void (*)(void* str))BSFixedString_Release)(payloadBuf);
     out->unkB0 = -1;
     out->unkA8 = 0;
     out->unkB4 = 0;

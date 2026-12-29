@@ -162,6 +162,7 @@ struct NiPoint3 {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned int sub_1415359a0(BSParticleShaderGeometryEmitter* self, bool applyTransform /* src: GUESS (medium) */, NiPoint3* outPos /* src: GUESS (medium) */, NiPoint3* outNormal /* src: GUESS (medium) */) {
     bool res = false;
     uint32_t count = self->objects.size;
@@ -177,13 +178,13 @@ extern "C" unsigned int sub_1415359a0(BSParticleShaderGeometryEmitter* self, boo
                     uint32_t subIdx = (uint32_t)rand() % subCount;
                     Struct_1415359a0_subEntry* subEntry = (Struct_1415359a0_subEntry*)&((Struct_1415359a0_a0_el*)entry->unk08)[(uint64_t)subIdx];
                     float t = (float)rand() * 0.000030518509f;
-                    float* p2 = sub_141536850(&subEntry->unk10);
+                    float* endPoint = sub_141536850(&subEntry->unk10);
                     float invT = 1.0f - t;
-                    float* p1 = sub_141536850(subEntry);
+                    float* startPoint = sub_141536850(subEntry);
 
-                    float x = invT * p2[0] + t * p1[0];
-                    float y = invT * p2[1] + t * p1[1];
-                    float z = invT * p2[2] + t * p1[2];
+                    float x = invT * endPoint[0] + t * startPoint[0];
+                    float y = invT * endPoint[1] + t * startPoint[1];
+                    float z = invT * endPoint[2] + t * startPoint[2];
                     outPos->x = x;
                     outPos->z = z;
                     outPos->y = y;

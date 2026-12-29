@@ -10,9 +10,9 @@
 struct Opaque_1409fbfd0_unusedArg2;
 extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" __int64 SkyrimVM_RegisterQueuedWait(SkyrimVM*, float, void*, int);  // 1409d92a0
-extern "C" __int64 sub_1409fbfd0(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, Opaque_1409fbfd0_unusedArg2* unusedArg2 /* src: GUESS (high) */, ActiveEffect* arg3 /* src: GUESS (medium) */, float arg4 /* src: GUESS (medium) */) {
+extern "C" __int64 sub_1409fbfd0(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, Opaque_1409fbfd0_unusedArg2* unusedArg2 /* src: GUESS (high) */, ActiveEffect* source /* src: GUESS (medium) */, float waitTime /* src: GUESS (medium) */) {
     void* resolved = self->GetObjectHandlePolicy1();  // src: GUESS (low)
     SkyrimVM* globalHandle = GameVM_pInstance;  // src: GUESS (medium)
-    void* queryResult = (*(void* (**)(void*, int, void*))(*(char**)resolved + 0x20))(resolved, 0x8E, arg3);  // src: GUESS (low)
-    return SkyrimVM_RegisterQueuedWait(globalHandle, arg4, queryResult, 0);
+    void* queryResult = (*(void* (**)(void*, int, void*))(*(char**)resolved + 0x20))(resolved, 0x8E, source);  // src: GUESS (low)
+    return SkyrimVM_RegisterQueuedWait(globalHandle, waitTime, queryResult, 0);
 }

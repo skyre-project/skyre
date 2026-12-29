@@ -144,16 +144,17 @@ struct UrlBuilder {
 
 }
 
-// sub_14135f330  name: BookmarkRequest::BookmarkRequest  // src: GUESS (confidence: medium) (builds request object at a1, sets vtables, targets "/ugcmods/v2/content/bookmark" URL, adds JSON cat)
+// sub_14135f330  name: BookmarkRequest::BookmarkRequest  // src: GUESS (confidence: medium) (builds request object at owner, sets vtables, targets "/ugcmods/v2/content/bookmark" URL, adds JSON cat)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14135f330: constructs a bnet "/ugcmods/v2/content/bookmark" request object
 void* BookmarkRequest::Construct_14135f330(void* a2__p, void* a3__p, void* a4__p) {
     SKD_FN(14135f330);
-    BookmarkRequest* a1 = this;
-    SharedPtrGuard* a2 = (SharedPtrGuard*)a2__p;
+    BookmarkRequest* owner = this;
+    SharedPtrGuard* clientPtr = (SharedPtrGuard*)a2__p;
     Struct_14135f330_a3* a3 = (Struct_14135f330_a3*)a3__p;
-    Struct_14135f330_a4* a4 = (Struct_14135f330_a4*)a4__p;
+    Struct_14135f330_a4* handler = (Struct_14135f330_a4*)a4__p;
     UrlBuilder url;
-    Struct_14135f330_v8* v8 = (Struct_14135f330_v8*)bnet_Url_Url_SubscribeSearch(&url, "/ugcmods/v2/content/bookmark", (char*)a3);
+    Struct_14135f330_v8* urlResult = (Struct_14135f330_v8*)bnet_Url_Url_SubscribeSearch(&url, "/ugcmods/v2/content/bookmark", (char*)a3);
 
     if (a3->unk378 != 0) {
         JsonWriter jw;
@@ -173,51 +174,51 @@ void* BookmarkRequest::Construct_14135f330(void* a2__p, void* a3__p, void* a4__p
         bnet_Url_AppendQuery(&url, "categories", (long long*)&jw);
     }
 
-    char* strArg = (char*)v8->unk00;
-    if ((char*)v8->unk10 == strArg) {
-        strArg = (char*)&v8->unk20;
+    char* strArg = (char*)urlResult->unk00;
+    if ((char*)urlResult->unk10 == strArg) {
+        strArg = (char*)&urlResult->unk20;
     }
-    bnet_Request_ctor_d39a0(a1, 10, strArg, 0, 0, 0);
-    *(void***)a1 = vtbl_141af5fe0;
-    JsonWriter_ctor_ffec0((char*)((Struct_14135f330_a1_2*)a1)->unk21FB8);
+    bnet_Request_ctor_d39a0(owner, 10, strArg, 0, 0, 0);
+    *(void***)owner = vtbl_141af5fe0;
+    JsonWriter_ctor_ffec0((char*)((Struct_14135f330_a1_2*)owner)->unk21FB8);
 
-    a1->callback = a4->unk00;
-    a1->callbackDeleter = a4->unk08;
-    a4->unk00 = nullptr;
-    a4->unk08 = nullptr;
-    a1->unk23038 = nullptr;
+    owner->callback = handler->unk00;
+    owner->callbackDeleter = handler->unk08;
+    handler->unk00 = nullptr;
+    handler->unk08 = nullptr;
+    owner->unk23038 = nullptr;
 
-    bnet_Request_AddAgentHeader_5e8a0((char*)a1);
+    bnet_Request_AddAgentHeader_5e8a0((char*)owner);
     void* acceptVal = L"application/json";
-    bnet_Request_AddHeader_49740((char*)a1, L"Accept", &acceptVal);
+    bnet_Request_AddHeader_49740((char*)owner, L"Accept", &acceptVal);
 
     url.~UrlBuilder();
 
-    *(void***)a1 = vtbl_141af6200;
-    bnet_Request_AddStandardHeaders(a1);
+    *(void***)owner = vtbl_141af6200;
+    bnet_Request_AddStandardHeaders(owner);
 
-    SP sp1 = {nullptr, nullptr};
-    CtrlBlock* c1 = a2->ctrl;
-    if (c1) {
-        _InterlockedIncrement(&c1->uses);
-        c1 = a2->ctrl;
+    SP sessionPtr = {nullptr, nullptr};
+    CtrlBlock* sessionCtrl = clientPtr->ctrl;
+    if (sessionCtrl) {
+        _InterlockedIncrement(&sessionCtrl->uses);
+        sessionCtrl = clientPtr->ctrl;
     }
-    sp1.ptr = a2->ptr;
-    sp1.ctrl = c1;
-    bnet_Request_AddSessionToken((Client*)a1, sp1, false);
+    sessionPtr.ptr = clientPtr->ptr;
+    sessionPtr.ctrl = sessionCtrl;
+    bnet_Request_AddSessionToken((Client*)owner, sessionPtr, false);
 
     if (a3->unk158 != 0) {
-        long long sp2[2] = {0, 0};
-        CtrlBlock* c2 = a2->ctrl;
-        if (c2) {
-            _InterlockedIncrement(&c2->uses);
-            c2 = a2->ctrl;
+        long long langPtr[2] = {0, 0};
+        CtrlBlock* langCtrl = clientPtr->ctrl;
+        if (langCtrl) {
+            _InterlockedIncrement(&langCtrl->uses);
+            langCtrl = clientPtr->ctrl;
         }
-        sp2[0] = (long long)a2->ptr;
-        sp2[1] = (long long)c2;
-        AddLanguageHeader(a1, sp2);
+        langPtr[0] = (long long)clientPtr->ptr;
+        langPtr[1] = (long long)langCtrl;
+        AddLanguageHeader(owner, langPtr);
     }
 
-    a2->~SharedPtrGuard();
-    return a1;
+    clientPtr->~SharedPtrGuard();
+    return owner;
 }

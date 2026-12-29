@@ -111,7 +111,7 @@ struct BShkbAnimationGraph : public BSIRagdollDriver, public BSIntrusiveRefCount
     uint16_t unk24E;                          // 24E  std::uint16_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void SetGraphVariableFloat(ahkpWorld* a2); // sub_140ba4310
+    SKD_METHOD void SetGraphVariableFloat(ahkpWorld* world /* src: GUESS (high) */); // sub_140ba4310
     SKD_METHOD void SetGraphVariableInt();              // sub_140ba4350
     SKD_METHOD BShkbAnimationGraph* Construct(TESObjectREFR* parent /* src: GUESS (low) */, char flag /* src: GUESS (low) */);                  // sub_140bc9aa0
     SKD_METHOD void Destruct();                         // sub_140bc9cf0
@@ -130,20 +130,20 @@ struct BShkbAnimationGraph : public BSIRagdollDriver, public BSIntrusiveRefCount
     SKD_METHOD char FindVariableValue(unsigned long long* key /* src: GUESS (medium) */, void* outRecord /* src: GUESS (medium) */, void* a4 /* src: GUESS (low) */); // sub_140bd55e0
     SKD_METHOD char LookupAndStoreValue(unsigned long long* key /* src: GUESS (high) */, void* value /* src: GUESS (high) */); // sub_140bd6920
     SKD_METHOD char SetVariableInt(unsigned long long* key /* src: GUESS (medium) */, int* valuePtr /* src: GUESS (medium) */, void* extraArg /* src: GUESS (low) */); // sub_140bd69e0
-    SKD_METHOD BShkbAnimationGraph* DeletingDtor(unsigned int a2);       // sub_140bd9970
+    SKD_METHOD BShkbAnimationGraph* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140bd9970
     SKD_METHOD bool SetVectorVariable(AnimationGraphVariableKey* key /* src: GUESS (low) */, const float* value /* src: GUESS (medium) */);   // sub_140bd3290
     SKD_METHOD unsigned char SetHavokQuaternion(void* context /* src: GUESS (low) */, float* quat /* src: GUESS (medium) */);    // sub_140bd32e0
     SKD_METHOD long long GetVariableNiPoint3Swizzled(void* input /* src: GUESS (low) */, float* out /* src: GUESS (medium) */); // sub_140bd35a0
     SKD_METHOD long long GetQuaternionWFirst(void* arVarName /* name src: FO4_PDB */, float* arVal /* name src: FO4_PDB */); // sub_140bd35f0
     SKD_METHOD char SetLazyVariableValue(unsigned long long* key /* src: GUESS (high) */, void* value /* src: GUESS (medium) */, long long reserved /* src: GUESS (low) */); // sub_140bd6860
     SKD_METHOD char SetAnimationForSlot(short slotIndex /* src: GUESS (medium) */, BSSynchronizedClipGenerator* clipGen /* src: GUESS (medium) */, long long* ownerRef /* src: GUESS (medium) */); // sub_140bca110
-    SKD_METHOD char SaveImpl(AnimationStreamSaveGame* a2, uint8_t a3); // sub_140bd0690
+    SKD_METHOD char SaveImpl(AnimationStreamSaveGame* stream /* src: GUESS (medium) */, uint8_t a3); // sub_140bd0690
     SKD_METHOD char DeactivateImpl();                   // sub_140bd2f20
     SKD_METHOD void SetWorld_140bd3b40(unsigned long long b); // sub_140bd3b40
-    SKD_METHOD void SetMotionType_140bd3fe0(int a2);    // sub_140bd3fe0
+    SKD_METHOD void SetMotionType_140bd3fe0(int motionKind /* src: GUESS (medium) */);    // sub_140bd3fe0
     SKD_METHOD void ResetRagdollState();                // sub_140bcd150
     SKD_METHOD BSFadeNode* GetRootNode();               // sub_140bd02e0
-    SKD_METHOD void* GetProjectDBEntry(int16_t a2);     // sub_140bd0660
+    SKD_METHOD void* GetProjectDBEntry(int16_t slotIndex /* src: GUESS (medium) */);     // sub_140bd0660
     SKD_METHOD char UpdateWithInterpolationOffset(float time /* src: GUESS (low) */, void* extra__p); // sub_140bcfbc0
     SKD_METHOD char GetVariableValue_140bd5770(unsigned long long* key_ptr /* src: GUESS (medium) */, unsigned* out_value /* src: GUESS (medium) */, void* ctx__p); // sub_140bd5770
     SKD_METHOD char GetBoolVariable(unsigned long long* key /* src: GUESS (medium) */, bool* outFlag /* src: GUESS (medium) */, long long flags /* src: GUESS (low) */); // sub_140bd5830

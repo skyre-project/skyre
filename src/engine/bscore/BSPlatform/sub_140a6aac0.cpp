@@ -74,7 +74,8 @@ __forceinline void copyT(T& d, const T& s) {
 }
 }
 
-extern "C" long long sub_140a6aac0(Struct_140a6aac0* self /* src: GUESS (medium) */, Struct_140a6b4e0* a2, unsigned char a3, unsigned char a4, bool a5) {  // src: GUESS (confidence: low) (read off the code: self -> Struct_140a6aac0)
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140a6aac0(Struct_140a6aac0* self /* src: GUESS (medium) */, Struct_140a6b4e0* keyInfo /* src: GUESS (medium) */, unsigned char rebuildList /* src: GUESS (medium) */, unsigned char forceFlag /* src: GUESS (medium) */, bool markActive /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: self -> Struct_140a6aac0)
     struct {
         T id;       // 00
         Rec rec;    // 28
@@ -84,7 +85,7 @@ extern "C" long long sub_140a6aac0(Struct_140a6aac0* self /* src: GUESS (medium)
     Rec& rec1 = found.rec;
     BSPlatform_ContentId_ctor_5ac80(&A);
     sub_140ce7930(&rec1, 0, 0, 0);
-    if (sub_140a6d1e0(self->unk08, a2->unk00, &A)) {
+    if (sub_140a6d1e0(self->unk08, keyInfo->unk00, &A)) {
         T B;  // src: GUESS (low)
         Rec rec2;  // src: GUESS (low)
         copyT(B, A);
@@ -92,7 +93,7 @@ extern "C" long long sub_140a6aac0(Struct_140a6aac0* self /* src: GUESS (medium)
         {
             T D;  // src: GUESS (low)
             copyT(D, B);
-            BSPlatform_ContentId_assign(((Struct_140a6aac0_a2*)a2)->unk10, &D);
+            BSPlatform_ContentId_assign(((Struct_140a6aac0_a2*)keyInfo)->unk10, &D);
             BSPlatform_ContentId_dtor(&D);
         }
         bool valid;  // src: GUESS (low)
@@ -103,20 +104,20 @@ extern "C" long long sub_140a6aac0(Struct_140a6aac0* self /* src: GUESS (medium)
             BSPlatform_ContentId_dtor(&D);
         }
         if (valid) {
-            Rec d2;  // src: GUESS (low)
+            Rec recCopy;  // src: GUESS (low)
             T c;  // src: GUESS (low)
-            Rec* r9 = (Rec*)Rec_ctor_e7ac0(&d2, &rec2);  // src: GUESS (low)
-            T* r8 = (T*)BSPlatform_ContentId_ContentId_Copy(&c, &B);  // src: GUESS (low)
-            sub_140a762e0((const char*)a2->unk00, (const char*)a2->unk08, r8, r9, ((Struct_140a6aac0_self*)self)->unk28, false, false);
+            Rec* recPtr = (Rec*)Rec_ctor_e7ac0(&recCopy, &rec2);  // src: GUESS (low)
+            T* idPtr = (T*)BSPlatform_ContentId_ContentId_Copy(&c, &B);  // src: GUESS (low)
+            sub_140a762e0((const char*)keyInfo->unk00, (const char*)keyInfo->unk08, idPtr, recPtr, ((Struct_140a6aac0_self*)self)->unk28, false, false);
         } else {
-            Rec d2;  // src: GUESS (low)
+            Rec recCopy;  // src: GUESS (low)
             T c;  // src: GUESS (low)
-            Rec* r9 = (Rec*)Rec_ctor_e7ac0(&d2, &rec2);  // src: GUESS (low)
-            T* r8 = (T*)BSPlatform_ContentId_ContentId_Copy(&c, &B);  // src: GUESS (low)
+            Rec* recPtr = (Rec*)Rec_ctor_e7ac0(&recCopy, &rec2);  // src: GUESS (low)
+            T* idPtr = (T*)BSPlatform_ContentId_ContentId_Copy(&c, &B);  // src: GUESS (low)
             bool al = false;  // src: GUESS (low)
             if (self->unk08)
-                al = sub_140a6dba0(self->unk08, a2->unk00);
-            sub_140a762e0((const char*)a2->unk00, (const char*)a2->unk08, r8, r9, ((Struct_140a6aac0_self*)self)->unk10, al, a4);
+                al = sub_140a6dba0(self->unk08, keyInfo->unk00);
+            sub_140a762e0((const char*)keyInfo->unk00, (const char*)keyInfo->unk08, idPtr, recPtr, ((Struct_140a6aac0_self*)self)->unk10, al, forceFlag);
         }
         FreeBlockAndNull_Member08(&rec2);
         BSPlatform_ContentId_dtor(&B);
@@ -125,8 +126,8 @@ extern "C" long long sub_140a6aac0(Struct_140a6aac0* self /* src: GUESS (medium)
         Rec rec2;  // src: GUESS (low)
         BSPlatform_ContentId_ctor_5ac80(&C);
         sub_140ce7930(&rec2, 0, 0, 0);
-        Rec d2;  // src: GUESS (low)
-        Rec* r9 = (Rec*)Rec_ctor_e7ac0(&d2, &rec2);  // src: GUESS (low)
+        Rec recCopy;  // src: GUESS (low)
+        Rec* recPtr = (Rec*)Rec_ctor_e7ac0(&recCopy, &rec2);  // src: GUESS (low)
         T B;  // src: GUESS (low)
         B.a = C.a;
         B.b = C.b;
@@ -136,11 +137,11 @@ extern "C" long long sub_140a6aac0(Struct_140a6aac0* self /* src: GUESS (medium)
         B.s2.p = 0;
         B.s2.n = 0;
         BSString_Set_0d710(&B.s2, C.s2.p ? C.s2.p : str_Empty_19, 0);
-        sub_140a762e0((const char*)a2->unk00, (const char*)a2->unk08, &B, r9, ((Struct_140a6aac0_self*)self)->unk10, a5, false);
+        sub_140a762e0((const char*)keyInfo->unk00, (const char*)keyInfo->unk08, &B, recPtr, ((Struct_140a6aac0_self*)self)->unk10, markActive, false);
         FreeBlockAndNull_Member08(&rec2);
         BSPlatform_ContentId_dtor(&C);
     }
-    if (a3)
+    if (rebuildList)
         sub_140a6a940(self);
     FreeBlockAndNull_Member08(&rec1);
     return BSPlatform_ContentId_dtor(&A);

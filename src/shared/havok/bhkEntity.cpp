@@ -51,11 +51,11 @@ extern "C" void* bhkWorldObject_LoadBinary(bhkWorldObject* a, NiStream* b);  // 
 extern "C" short bhkWorldObject_SaveBinary(bhkWorldObject* object /* src: GUESS (low) */, NiStream* stream /* src: GUESS (medium) */);  // 141047980
 
 // sub_1402f9380  name: bhkEntity::~bhkEntity  // src: COMMONLIB (vtable slot 0x0: ~bhkEntity() override)
-// Calls sub_141082fd0, then sub_1415a743c(a1, 0x28) if (a2 & 1); returns a1.
-bhkEntity* bhkEntity::DeletingDtor_1402f9380(unsigned int a2) {
+// Calls sub_141082fd0, then sub_1415a743c(a1, 0x28) if (deleteFlags & 1); returns a1.
+bhkEntity* bhkEntity::DeletingDtor_1402f9380(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402f9380);
     bhkEntity_dtor_82fd0(this);
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x28);
     return this;
 }

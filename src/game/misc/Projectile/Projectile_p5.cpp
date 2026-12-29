@@ -1026,6 +1026,7 @@ void Projectile::SetHavokPosition(float* vec /* src: GUESS (medium) */) {
 }
 
 // sub_1407fe350  name: Projectile::GetCollisionPosition  // src: GUESS (confidence: medium) (reads phantom at +0xE8, queries it into scratch, copies three floats to out)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void Projectile::GetCollisionPosition(float* out /* src: GUESS (high) */) {
     SKD_FN(1407fe350);
     bhkRefObject* phantom = this->collisionObject;  // src: GUESS (medium) bhkSimpleShapePhantom* at +0xE8
@@ -1034,16 +1035,17 @@ void Projectile::GetCollisionPosition(float* out /* src: GUESS (high) */) {
         *(unsigned long long*)&((Struct_1407fe350_buf*)buf)->unk24 = 0;
         ((Struct_1407fe350_buf*)buf)->unk2C = 0;
         bhkRefObject_ExportTransformToWorld(phantom, (float*)buf);
-        float f0 = ((Struct_1407fe350_buf*)buf)->unk24;  // src: GUESS (low) first output component
-        float f1 = ((Struct_1407fe350_buf*)buf)->unk28;  // src: GUESS (low) second output component
-        out[0] = f0;
-        float f2 = *(float*)&((Struct_1407fe350_buf*)buf)->unk2C;  // src: GUESS (low) third output component
-        out[2] = f2;
-        out[1] = f1;
+        float posX = ((Struct_1407fe350_buf*)buf)->unk24;  // src: GUESS (low) first output component
+        float posY = ((Struct_1407fe350_buf*)buf)->unk28;  // src: GUESS (low) second output component
+        out[0] = posX;
+        float posZ = *(float*)&((Struct_1407fe350_buf*)buf)->unk2C;  // src: GUESS (low) third output component
+        out[2] = posZ;
+        out[1] = posY;
     }
 }
 
 // sub_1407fe600  name: Projectile::GetFireNode  // src: FO4_PDB (?GetFireNode@Projectile@@QEBAPEAVNiAVObject@@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.8, gap 3.2)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407fe600 -- computes a velocity/offset vector at self+0x104..0x10c from the object's yaw/pitch
 // (self+0x48 / +0x50, via sub_1415a8050 which yields a sin/cos pair) scaled by two virtual rates (vfuncs
 // 0x578/0x580), a base speed from self->(+0x40)->(+0x88) and a multiplier at +0x194. Then, if the handle at
@@ -1052,17 +1054,17 @@ void Projectile::GetCollisionPosition(float* out /* src: GUESS (high) */) {
 void Projectile::ComputeLinearVelocity() {
     SKD_FN(1407fe600);
     float base = ((Struct_1407fe600_objectReference*)this->data.objectReference)->unk88;  // src: GUESS (medium) base speed from object
-    float r1 = this->GetPowerSpeedMult();  // src: GUESS (medium) vfunc 0x578 = GetPowerSpeedMult
-    float t = r1 * base;  // src: GUESS (low) scaled base speed
-    float r2 = this->GetWeaponSpeedMult();  // src: GUESS (medium) vfunc 0x580 = GetWeaponSpeedMult
-    float scale = (r2 * t) * this->speedMult;  // src: GUESS (medium) final speed scale
-    __m128 s1 = sincosf_a8050(-this->data.angle.x);  // src: GUESS (medium) sin/cos of negated pitch
-    float c1 = _mm_cvtss_f32(_mm_shuffle_ps(s1, s1, 1)) * scale;  // src: GUESS (low) cos component times scale
-    float s0 = _mm_cvtss_f32(s1) * scale;  // src: GUESS (low) sin component times scale
-    __m128 s2 = sincosf_a8050(this->data.angle.z);  // src: GUESS (medium) sin/cos of yaw
-    this->linearVelocity.x = c1 * _mm_cvtss_f32(s2);
-    this->linearVelocity.y = c1 * _mm_cvtss_f32(_mm_shuffle_ps(s2, s2, 1));
-    this->linearVelocity.z = s0;
+    float powerMult = this->GetPowerSpeedMult();  // src: GUESS (medium) vfunc 0x578 = GetPowerSpeedMult
+    float t = powerMult * base;  // src: GUESS (low) scaled base speed
+    float weaponMult = this->GetWeaponSpeedMult();  // src: GUESS (medium) vfunc 0x580 = GetWeaponSpeedMult
+    float scale = (weaponMult * t) * this->speedMult;  // src: GUESS (medium) final speed scale
+    __m128 pitchPair = sincosf_a8050(-this->data.angle.x);  // src: GUESS (medium) sin/cos of negated pitch
+    float horizontalSpeed = _mm_cvtss_f32(_mm_shuffle_ps(pitchPair, pitchPair, 1)) * scale;  // src: GUESS (low) cos component times scale
+    float verticalSpeed = _mm_cvtss_f32(pitchPair) * scale;  // src: GUESS (low) sin component times scale
+    __m128 yawPair = sincosf_a8050(this->data.angle.z);  // src: GUESS (medium) sin/cos of yaw
+    this->linearVelocity.x = horizontalSpeed * _mm_cvtss_f32(yawPair);
+    this->linearVelocity.y = horizontalSpeed * _mm_cvtss_f32(_mm_shuffle_ps(yawPair, yawPair, 1));
+    this->linearVelocity.z = verticalSpeed;
 
     int id = this->shooter;  // src: GUESS (medium) shooter handle as int for lookup
     HandleRef h;  // src: GUESS (medium) smart pointer to the shooter ref
@@ -1378,53 +1380,54 @@ unsigned int Projectile::RemoveFromManagers() {
 }
 
 // sub_1407f9e80  name: Projectile::Init3D  // src: FO4_PDB (order: between 1407f9d70 and 1407f9fc0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 470, here 304)
-// sub_1407f9e80: vcall-driven init of a1 result object (fabs field, record copy, refcount release)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1407f9e80: vcall-driven init of self result object (fabs field, record copy, refcount release)
 long long Projectile::Init3D() {
     SKD_FN(1407f9e80);
-    TESObjectREFR* a1 = this;
+    TESObjectREFR* self = this;
     long long result;
-    Struct_1407f9e80_v3* v3;
-    NiAVObject* v5;
-    BSFadeNode* v6;
-    NiNode* v7;
-    Struct_1407f9e80_v11* v11 = 0;
+    Struct_1407f9e80_v3* root;
+    NiAVObject* modelObject;
+    BSFadeNode* fadeHost;
+    NiNode* branchNode;
+    Struct_1407f9e80_v11* graphManager = 0;
     M3 out;
 
-    result = (long long)a1->Get3D2();
-    v3 = (Struct_1407f9e80_v3*)result;
-    if (!v3)
+    result = (long long)self->Get3D2();
+    root = (Struct_1407f9e80_v3*)result;
+    if (!root)
         return 0;
     {
-        __m128 m = _mm_load_ss(&((Struct_1407f9e80_a1*)a1)->unk1D0);
+        __m128 m = _mm_load_ss(&((Struct_1407f9e80_a1*)self)->unk1D0);
         __m128 r = _mm_and_ps(m, _mm_castsi128_ps(_mm_set1_epi32(0x7fffffff)));
-        v3->unk78 = _mm_cvtss_f32(r);
+        root->unk78 = _mm_cvtss_f32(r);
     }
-    v5 = a1->Get3D2();
-    if (v5) {
-        v5->local.translate.x = a1->data.location.x;
-        v5->local.translate.y = a1->data.location.y;
-        v5->local.translate.z = a1->data.location.z;
-        NiMatrix3_FromEulerAnglesZXY(&out, a1->data.angle.z, a1->data.angle.x, a1->data.angle.y);
-        (*(__m128i*)&(*(unsigned char(*)[16])(&v5->local.rotate.entry[0]))) = *(__m128i*)(&out);
-        (*(__m128i*)&(*(unsigned char(*)[16])(&v5->local.rotate.entry[1][1]))) = *(__m128i*)((char*)&out + 0x10);
-        *(int*)&v5->local.rotate.entry[2][2] = *(int*)((char*)&out + 0x20);
+    modelObject = self->Get3D2();
+    if (modelObject) {
+        modelObject->local.translate.x = self->data.location.x;
+        modelObject->local.translate.y = self->data.location.y;
+        modelObject->local.translate.z = self->data.location.z;
+        NiMatrix3_FromEulerAnglesZXY(&out, self->data.angle.z, self->data.angle.x, self->data.angle.y);
+        (*(__m128i*)&(*(unsigned char(*)[16])(&modelObject->local.rotate.entry[0]))) = *(__m128i*)(&out);
+        (*(__m128i*)&(*(unsigned char(*)[16])(&modelObject->local.rotate.entry[1][1]))) = *(__m128i*)((char*)&out + 0x10);
+        *(int*)&modelObject->local.rotate.entry[2][2] = *(int*)((char*)&out + 0x20);
     }
-    v3->unkF4 &= ~2u;
-    if ((*(long long (**)(char*))(v3->unk00)->unk18)((char*)v3)) {
-        v6 = (BSFadeNode*)(*(long long (**)(char*))(v3->unk00)->unk18)((char*)v3);
-        if (TESObjectREFR_HasAddonFlags(v6)) {
-            v7 = (NiNode*)(*(long long (**)(char*))(v3->unk00)->unk18)((char*)v3);
-            TESObjectREFR_AddMasterParticleAddonNodes((char*)v7);
+    root->unkF4 &= ~2u;
+    if ((*(long long (**)(char*))(root->unk00)->unk18)((char*)root)) {
+        fadeHost = (BSFadeNode*)(*(long long (**)(char*))(root->unk00)->unk18)((char*)root);
+        if (TESObjectREFR_HasAddonFlags(fadeHost)) {
+            branchNode = (NiNode*)(*(long long (**)(char*))(root->unk00)->unk18)((char*)root);
+            TESObjectREFR_AddMasterParticleAddonNodes((char*)branchNode);
         }
     }
-    v11 = 0;
-    result = ((long long (*)(char*, char**))(*(const IAnimationGraphManagerHolder_vtbl**)&static_cast<IAnimationGraphManagerHolder&>(*a1))->GetAnimationGraphManagerImpl)((char*)&static_cast<IAnimationGraphManagerHolder&>(*a1), (char**)&v11);
+    graphManager = 0;
+    result = ((long long (*)(char*, char**))(*(const IAnimationGraphManagerHolder_vtbl**)&static_cast<IAnimationGraphManagerHolder&>(*self))->GetAnimationGraphManagerImpl)((char*)&static_cast<IAnimationGraphManagerHolder&>(*self), (char**)&graphManager);
     if (!(unsigned char)result)
-        NiTimeController_StartAnimations((char*)v3);
-    if (v11) {
-        result = (unsigned)_InterlockedExchangeAdd((volatile long*)&v11->unk08, -1);
+        NiTimeController_StartAnimations((char*)root);
+    if (graphManager) {
+        result = (unsigned)_InterlockedExchangeAdd((volatile long*)&graphManager->unk08, -1);
         if ((int)result == 1)
-            return (long long)((PolymorphicObject*)v11)->DeletingDtor(1);
+            return (long long)((PolymorphicObject*)graphManager)->DeletingDtor(1);
     }
     return result;
 }
@@ -1766,14 +1769,15 @@ void Projectile::ClearHitList() {
 }
 
 // sub_1407fc290  name: Projectile::TurnOffTracer  // src: FO4_PDB (?TurnOffTracer@Projectile@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.1, 6.4 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407fc290: clears flag bit 0x10 at +0x1d4 and tail-calls vfunc +0x548 if it was set.
 void Projectile::TurnOffTracer() {
     SKD_FN(1407fc290);
-    Struct_1407fc290_a1* a1 = (Struct_1407fc290_a1*)this;
-    unsigned int flags = a1->unk1D4;
+    Struct_1407fc290_a1* self = (Struct_1407fc290_a1*)this;
+    unsigned int flags = self->unk1D4;
     if ((unsigned char)(flags >> 4) & 1) {
-        a1->unk1D4 = flags & ~0x10u;
-        (*(void (**)(void*))(*(char**)a1 + 0x548))(a1);
+        self->unk1D4 = flags & ~0x10u;
+        (*(void (**)(void*))(*(char**)self + 0x548))(self);
     }
 }
 

@@ -53,6 +53,7 @@ __forceinline uint32_t GetType(uint8_t* obj) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140252890(TESRegionDataObjects* dst /* src: GUESS (medium) */, TESRegionData* src /* src: GUESS (medium) */, int mergeEnabled /* src: GUESS (low) */) {
     if (!src)
         return;
@@ -63,9 +64,9 @@ extern "C" void sub_140252890(TESRegionDataObjects* dst /* src: GUESS (medium) *
         dst->dataHeader.flags = src->dataHeader.flags;
         TESRegionData_SetPriority(dst, src->dataHeader.priority);
         TESRegionObjectList_Clear(GetSub((uint8_t*)dst));
-        char* s1 = GetSub((uint8_t*)dst);  // src: GUESS (low)
-        char* s2 = GetSub((uint8_t*)src);  // src: GUESS (low)
-        TESRegionObjectList_Copy((TESRegionObjectList*)s2, (TESRegionObjectList*)s1);
+        char* dstPart = GetSub((uint8_t*)dst);  // src: GUESS (low)
+        char* srcPart = GetSub((uint8_t*)src);  // src: GUESS (low)
+        TESRegionObjectList_Copy((TESRegionObjectList*)srcPart, (TESRegionObjectList*)dstPart);
         return;
     }
 
@@ -78,9 +79,9 @@ extern "C" void sub_140252890(TESRegionDataObjects* dst /* src: GUESS (medium) *
             dst->dataHeader.flags = srcKind;
             TESRegionData_SetPriority(dst, src->dataHeader.priority);
             TESRegionObjectList_Clear(GetSub((uint8_t*)dst));
-            char* s1 = GetSub((uint8_t*)dst);  // src: GUESS (low)
-            char* s2 = GetSub((uint8_t*)src);  // src: GUESS (low)
-            TESRegionObjectList_Copy((TESRegionObjectList*)s2, (TESRegionObjectList*)s1);
+            char* dstPart = GetSub((uint8_t*)dst);  // src: GUESS (low)
+            char* srcPart = GetSub((uint8_t*)src);  // src: GUESS (low)
+            TESRegionObjectList_Copy((TESRegionObjectList*)srcPart, (TESRegionObjectList*)dstPart);
         }
         return;
     }
@@ -89,17 +90,17 @@ extern "C" void sub_140252890(TESRegionDataObjects* dst /* src: GUESS (medium) *
         dst->dataHeader.flags = src->dataHeader.flags;
         TESRegionData_SetPriority(dst, src->dataHeader.priority);
         TESRegionObjectList_Clear(GetSub((uint8_t*)dst));
-        char* s1 = GetSub((uint8_t*)dst);  // src: GUESS (low)
-        char* s2 = GetSub((uint8_t*)src);  // src: GUESS (low)
-        TESRegionObjectList_Copy((TESRegionObjectList*)s2, (TESRegionObjectList*)s1);
+        char* dstPart = GetSub((uint8_t*)dst);  // src: GUESS (low)
+        char* srcPart = GetSub((uint8_t*)src);  // src: GUESS (low)
+        TESRegionObjectList_Copy((TESRegionObjectList*)srcPart, (TESRegionObjectList*)dstPart);
         return;
     }
 
     TempList* tmp = new TempList(true);  // src: GUESS (low)
 
-    int c1 = dst->dataHeader.priority;  // src: GUESS (low)
-    int c2 = src->dataHeader.priority;  // src: GUESS (low)
-    float val = ((float)((100 - c1) * c2) + (float)(c1 * c1) + (float)((100 - c2) * c1 + c2 * c2)) * 0.005f;  // src: GUESS (low)
+    int dstPrio = dst->dataHeader.priority;  // src: GUESS (low)
+    int srcPrio = src->dataHeader.priority;  // src: GUESS (low)
+    float val = ((float)((100 - dstPrio) * srcPrio) + (float)(dstPrio * dstPrio) + (float)((100 - srcPrio) * dstPrio + srcPrio * srcPrio)) * 0.005f;  // src: GUESS (low)
     TESRegionData_SetPriority(dst, (uint8_t)(int)floorf(val));
 
     if (dst->dataHeader.priority >= src->dataHeader.priority) {
@@ -111,8 +112,8 @@ extern "C" void sub_140252890(TESRegionDataObjects* dst /* src: GUESS (medium) *
     }
 
     TESRegionObjectList_Clear(GetSub((uint8_t*)dst));
-    char* s1 = GetSub((uint8_t*)dst);  // src: GUESS (low)
-    TESRegionObjectList_Copy((TESRegionObjectList*)tmp, (TESRegionObjectList*)s1);
+    char* dstPart = GetSub((uint8_t*)dst);  // src: GUESS (low)
+    TESRegionObjectList_Copy((TESRegionObjectList*)tmp, (TESRegionObjectList*)dstPart);
     TESRegionObjectList_Clear(tmp);
     if (tmp) {
         ((PolymorphicObject*)tmp)->DeletingDtor(1);

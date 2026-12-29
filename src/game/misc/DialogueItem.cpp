@@ -261,6 +261,7 @@ void DialogueItem::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
 }
 
 // sub_1405ecb90  name: DialogueItem::LoadGame  // src: FO4_PDB (?LoadGame@DialogueItem@@QEAAXPEAVBGSLoadGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.3, gap 8.3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405ecb90: loads list of 0x40-byte entries, current node index, and four dynamic_cast TESForm pointers from stream.
 TESObjectREFR* DialogueItem::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1405ecb90);
@@ -319,23 +320,23 @@ TESObjectREFR* DialogueItem::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (m
 
     int formId = 0;  // src: GUESS (medium) raw form id read from stream
     stream->ReadTag3(&formId);
-    TESForm* f1 = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium) first ref form
-    target->topicInfo = RTDynamicCast_a97da(f1, 0, desc_1420db9f8, desc_1420de310, 0);
+    TESForm* topicInfoForm = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium) first ref form
+    target->topicInfo = RTDynamicCast_a97da(topicInfoForm, 0, desc_1420db9f8, desc_1420de310, 0);
 
     formId = 0;
     stream->ReadTag3(&formId);
-    TESForm* f2 = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium) second ref form
-    target->topic = RTDynamicCast_a97da(f2, 0, desc_1420db9f8, desc_1420de338, 0);
+    TESForm* topicForm = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium) second ref form
+    target->topic = RTDynamicCast_a97da(topicForm, 0, desc_1420db9f8, desc_1420de338, 0);
 
     formId = 0;
     stream->ReadTag3(&formId);
-    TESForm* f3 = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium) third ref form
-    target->quest = RTDynamicCast_a97da(f3, 0, desc_1420db9f8, desc_1420de418, 0);
+    TESForm* questForm = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium) third ref form
+    target->quest = RTDynamicCast_a97da(questForm, 0, desc_1420db9f8, desc_1420de418, 0);
 
     formId = 0;
     stream->ReadTag3(&formId);
-    TESForm* f4 = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium) fourth ref form
-    TESObjectREFR* res = (TESObjectREFR*)RTDynamicCast_a97da(f4, 0, desc_1420db9f8, desc_1420de278, 0);  // src: GUESS (medium) cast result
+    TESForm* refForm = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium) fourth ref form
+    TESObjectREFR* res = (TESObjectREFR*)RTDynamicCast_a97da(refForm, 0, desc_1420db9f8, desc_1420de278, 0);  // src: GUESS (medium) cast result
     target->refr = res;
     return res;
 }

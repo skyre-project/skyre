@@ -70,10 +70,10 @@ struct NiPoint3 {
 };
 }  // namespace
 
-extern "C" bool sub_14065e0b0(Struct_14065e0b0_a1* a1) {
+extern "C" bool sub_14065e0b0(Struct_14065e0b0_a1* result /* src: GUESS (low) */) {
     TES::CancelMasterFileLoads();
     bool flag = true;
-    a1->unk00 = nullptr;
+    result->unk00 = nullptr;
 
     NiPoint3 pos;
     pos.x = NiPoint3_ZERO;
@@ -88,7 +88,7 @@ extern "C" bool sub_14065e0b0(Struct_14065e0b0_a1* a1) {
 
     if (len != 0) {
         TESForm* cell = TESForm_GetFormByEditorID(cellName);  // src: GUESS (confidence: medium) (read off the code: cell -> TESForm)
-        a1->unk00 = cell;
+        result->unk00 = cell;
         if (cell != nullptr) {
             goto found_cell;
         }
@@ -104,7 +104,7 @@ extern "C" bool sub_14065e0b0(Struct_14065e0b0_a1* a1) {
             pos.y = (float)(gridY << 12) + kFloat_2048;
             pos.z = 0.0f;
             g_tes->LeaveInterior(&pos.x);
-            a1->unk00 = g_pTESDataHandler->GetCellFromCellCoord(gridX, gridY, (TESWorldSpace*)world, 0);
+            result->unk00 = g_pTESDataHandler->GetCellFromCellCoord(gridX, gridY, (TESWorldSpace*)world, 0);
             goto done;
         }
     } else {
@@ -152,9 +152,9 @@ extern "C" bool sub_14065e0b0(Struct_14065e0b0_a1* a1) {
 
         if (world != nullptr) {
             char* cell = (char*)world->LoadCell(gridX, gridY);
-            a1->unk00 = cell;
+            result->unk00 = cell;
             if (cell == nullptr) {
-                a1->unk00 = g_pTESDataHandler->GetCellFromCellCoord(gridX, gridY, world, 1);
+                result->unk00 = g_pTESDataHandler->GetCellFromCellCoord(gridX, gridY, world, 1);
             }
         }
     }
@@ -162,17 +162,17 @@ extern "C" bool sub_14065e0b0(Struct_14065e0b0_a1* a1) {
     flag = true;
 
 found_cell:
-    if (a1->unk00 != nullptr) {
+    if (result->unk00 != nullptr) {
         Main_DoBeforeNewOrLoad();
         Main_bGameSystemsShouldUpdate = 1;
-        if (a1->unk00 != nullptr) {
+        if (result->unk00 != nullptr) {
             sub_140935710();
-            Struct_14065e0b0_cell* cell = (Struct_14065e0b0_cell*)a1->unk00;
+            Struct_14065e0b0_cell* cell = (Struct_14065e0b0_cell*)result->unk00;
             if ((*(char*)&((TESObjectCELL*)cell)->cellFlags & 1) != 0) {
                 g_tes->LoadInterior((TESObjectCELL*)cell, &pos.x);
             } else {
                 TES_SetWorldSpace(g_tes, (TESWorldSpace*)cell->unk128, 1);
-                TESObjectCELL_GetWorldXandY((TESObjectCELL*)a1->unk00, &pos.x, &pos.y);
+                TESObjectCELL_GetWorldXandY((TESObjectCELL*)result->unk00, &pos.x, &pos.y);
                 pos.x = pos.x + kFloat_2048_copy2;
                 pos.z = 0.0f;
                 pos.y = pos.y + kFloat_2048_copy2;
@@ -189,5 +189,5 @@ found_cell:
 
 done:
     TES_ResumeMasterFileLoads();
-    return a1->unk00 == nullptr;
+    return result->unk00 == nullptr;
 }

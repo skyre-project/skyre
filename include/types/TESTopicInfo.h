@@ -123,14 +123,14 @@ struct TESTopicInfo : public TESForm {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESTopicInfo* Construct();               // sub_1403f11f0
     SKD_METHOD void** Destruct();                       // sub_1403f1340
-    SKD_METHOD unsigned int BelongsInGroup(int* a2, bool a3);           // sub_1403f24f0
+    SKD_METHOD unsigned int BelongsInGroup(int* groupForm /* src: GUESS (medium) */, bool allowParents /* src: GUESS (medium) */);           // sub_1403f24f0
     SKD_METHOD TESTopicInfo* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1403f45f0
     SKD_METHOD char** GetResponseList(char** apList /* name src: FO4_PDB */); // sub_1403f3300
     SKD_METHOD void GetInfoDisplayText(Opaque_1403f2630_outStr__p* outStr__p, bool abFirstOnly /* name src: FO4_PDB */); // sub_1403f2630
     SKD_METHOD long long GetFavorSkillBonus();          // sub_1403f28a0
     SKD_METHOD BGSSoundOutput* BSTHashMap_Find();         // sub_1403f2930
     SKD_METHOD void SetFlag0x2000Bit(BGSSoundOutput* set /* src: GUESS (medium) */); // sub_1403f29c0
-    SKD_METHOD char CheckConditions(Actor* arg2 /* src: GUESS (low) */, Actor* arg3 /* src: GUESS (low) */); // sub_1403f2a70
+    SKD_METHOD char CheckConditions(Actor* subjectActor /* src: GUESS (low) */, Actor* objectActor /* src: GUESS (low) */); // sub_1403f2a70
     SKD_METHOD bool EvaluateConditions(char* pout /* src: GUESS (low) */, Actor* a /* src: GUESS (low) */, Actor* b /* src: GUESS (low) */); // sub_1403f2b00
     SKD_METHOD void NotifyTopicInfoChanged(int mode /* src: GUESS (low) */, Opaque_1403f2bb0_topicKey* topicKey /* src: GUESS (low) */, char background /* src: GUESS (medium) */); // sub_1403f2bb0
     SKD_METHOD void sub_1403f3060(Opaque_1403f3060_node* node /* src: GUESS (medium) */); // sub_1403f3060

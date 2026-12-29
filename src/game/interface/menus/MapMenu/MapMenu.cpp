@@ -1076,6 +1076,7 @@ struct TESWorldSpace;
 extern "C" TESWorldSpace* TESWorldSpace_GetParentWorldSimple(TESWorldSpace* a);  // 14030e090
 
 // sub_14099ac90  name: MapMenu::MapMenu  // src: GUESS (confidence: high) (placement-new BaseMenu base, sets vtables, builds handlers, loads WorldMap movie)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14099ac90: MapMenu::ctor
 MapMenu* MapMenu::Construct() {
     SKD_FN(14099ac90);
@@ -1102,7 +1103,7 @@ MapMenu* MapMenu::Construct() {
     new ((char*)&this->camera) Member304A0(&static_cast<IMapCameraCallbacks&>(*this));
 
     this->worldSpace = nullptr;
-    Member30540* m540 = new ((char*)&this->mapMovie) Member30540();
+    Member30540* worldMapHolder = new ((char*)&this->mapMovie) Member30540();
 
     *(uint32_t*)&this->selectedMarker = 0xFFFFFFFF;
     this->cameraPickOrigin.x = NiPoint3_ZERO;
@@ -1128,15 +1129,15 @@ MapMenu* MapMenu::Construct() {
     this->inputContext = 7;
 
     void* view = this->uiMovie;
-    ((GFxMovieView*)view)->vtbl->GetVariable((GFxMovieView*)view, m540, "WorldMap");
+    ((GFxMovieView*)view)->vtbl->GetVariable((GFxMovieView*)view, worldMapHolder, "WorldMap");
 
-    unsigned int typeBits = m540->d8 & 0x8F;  // src: GUESS (confidence: medium)
+    unsigned int typeBits = worldMapHolder->d8 & 0x8F;  // src: GUESS (confidence: medium)
     if (typeBits - 6 <= 2) {
         GFxVal val;
         val.p0 = nullptr;
         val.type = 3;
         *(double*)&val.val = kDouble_66;
-        GFxValue_ObjectInterface_SetMember((void**)m540->p0, m540->p10, "PlayerLocationMarkerType", &val, typeBits == 8);
+        GFxValue_ObjectInterface_SetMember((void**)worldMapHolder->p0, worldMapHolder->p10, "PlayerLocationMarkerType", &val, typeBits == 8);
     }
 
     hMove->reset(new MoveHandler((char*)this));
@@ -1171,13 +1172,13 @@ MapMenu* MapMenu::Construct() {
         BSSoundCategoryHandle_Pause((void**)&tmp, uiMuteMusicPauseTime);
     }
 
-    TESForm* s87 = BGSDefaultObjectManager_GetDefaultObject(0x87);
-    if (s87) {
-        Obj140ccb320* o = (Obj140ccb320*)((Struct_14099ac90_s87*)s87)->unk20;
+    TESForm* loopSoundForm = BGSDefaultObjectManager_GetDefaultObject(0x87);
+    if (loopSoundForm) {
+        Obj140ccb320* o = (Obj140ccb320*)((Struct_14099ac90_s87*)loopSoundForm)->unk20;
         BSAudioManager* mgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();
         mgr->GetSoundHandle((int*)&this->unk30574, o, 0);
-        unsigned short v19 = BSAudioUtil_ClampFadeTimeSeconds(fMapLoopFadeTimeSeconds_MapMenu);
-        BSSoundHandle_FadeInPlay((unsigned int*)&this->unk30574, v19);
+        unsigned short fadeTime = BSAudioUtil_ClampFadeTimeSeconds(fMapLoopFadeTimeSeconds_MapMenu);
+        BSSoundHandle_FadeInPlay((unsigned int*)&this->unk30574, fadeTime);
     }
 
     return this;
@@ -1192,6 +1193,7 @@ void MapMenu::Destruct() {
 }
 
 // sub_14099bd30  name: MapMenu::AdvanceMovie  // src: COMMONLIB (vtable slot 0x5: void AdvanceMovie(float a_interval, std::uint32_t a_currentTime) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14099bd30: MapMenu update and marker/camera state synchronization
 void MapMenu::AdvanceMovie(float interval /* src: GUESS (high) */, unsigned currentTime /* src: GUESS (high) */) {
     SKD_FN(14099bd30);
@@ -1231,8 +1233,8 @@ void MapMenu::AdvanceMovie(float interval /* src: GUESS (high) */, unsigned curr
         BSShaderUtil_SetCameraFOV((long long*)(*(char**)&Main_spWorldRoot), fDefaultFOV_Display, 1, nullptr, 0);
 
         NiNode* mapRoot = (NiNode*)(*(char**)&Main_spWorldRoot);  // src: GUESS (medium)
-        NiNode* arg3 = (NiNode*)((mapRoot->children.freeIdx > 0) ? *(void**)mapRoot->children.data : nullptr);  // src: GUESS (low)
-        bool ok = MapCamera_GetPlayerMapPosition((char*)&this->camera, (float*)&this->playerMarkerPosition, arg3);  // src: GUESS (medium)
+        NiNode* firstChild = (NiNode*)((mapRoot->children.freeIdx > 0) ? *(void**)mapRoot->children.data : nullptr);  // src: GUESS (low)
+        bool ok = MapCamera_GetPlayerMapPosition((char*)&this->camera, (float*)&this->playerMarkerPosition, firstChild);  // src: GUESS (medium)
         this->hasPlayerMapPosition = ok;
         if (!ok) {
             sub_14099a280();
@@ -1289,8 +1291,8 @@ void MapMenu::AdvanceMovie(float interval /* src: GUESS (high) */, unsigned curr
         GFxValueGuard markerVal;  // src: GUESS (medium)
         ((GFxMovieView*)movieView)->vtbl->Invoke((GFxMovieView*)movieView, "WorldMap.GetCreatingMarkers", &markerVal, nullptr, 0);
         if (*(unsigned char*)&markerVal.val != 0) {
-            char* mv2 = (char*)this->uiMovie;  // src: GUESS (low)
-            ((GFxMovieView*)mv2)->vtbl->Invoke((GFxMovieView*)mv2, "WorldMap.CreateMarkers", nullptr, nullptr, 0);
+            char* markerMovie = (char*)this->uiMovie;  // src: GUESS (low)
+            ((GFxMovieView*)markerMovie)->vtbl->Invoke((GFxMovieView*)markerMovie, "WorldMap.CreateMarkers", nullptr, nullptr, 0);
         } else {
             MapMenu_RefreshMarkers(this);
         }
@@ -1300,6 +1302,7 @@ void MapMenu::AdvanceMovie(float interval /* src: GUESS (high) */, unsigned curr
 }
 
 // sub_14099c180  name: MapMenu::ProcessMessage  // src: COMMONLIB (vtable slot 0x4: UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14099c180: MapMenu::ProcessMessage
 __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
     SKD_FN(14099c180);
@@ -1317,7 +1320,7 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
             Opaque_14099c180_pRef* pRef = (Opaque_14099c180_pRef*)ref;
             if (ref) {
                 bool isValid = ((TESObjectREFR*)ref)->GetInterior();
-                TESObjectREFR* v55 = (TESObjectREFR*)ref;
+                TESObjectREFR* targetRef = (TESObjectREFR*)ref;
                 float pos[3];
                 float* targetPos;
                 if (isValid && ref->unk60 == (void*)g_pPlayer->parentCell) {
@@ -1331,12 +1334,12 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                 } else {
                     if (this->localMapMenu.unk303FC) {
                         this->SetRenderLocalMap(0);
-                        v55 = (TESObjectREFR*)ref;
+                        targetRef = (TESObjectREFR*)ref;
                     }
-                    pos[0] = v55->data.location.x;
-                    pos[1] = v55->data.location.y;
-                    pos[2] = v55->data.location.z;
-                    TESWorldSpace* ws = v55->GetWorldSpace();
+                    pos[0] = targetRef->data.location.x;
+                    pos[1] = targetRef->data.location.y;
+                    pos[2] = targetRef->data.location.z;
+                    TESWorldSpace* ws = targetRef->GetWorldSpace();
                     if (ws) {
                         ws->AdjustMapMarkerCoord(pos, false);
                     }
@@ -1368,17 +1371,17 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
             if (!validHandle) {
                 this->cameraRootRef = (hPlayer);
             }
-            BSScaleformManager* v12 = BSScaleformManager_pInstance;
-            float v14 = GetAspectRatioAdjustedValue_70400(v12);
-            float v13b = GetAspectRatioAdjustedValue_703b0(v12);
-            float arg5 = (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_34 - v14;
-            float arg4 = (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_33 - v13b;
-            sub_14117a210(g_UIManager_ctor_pMenuCursorState, v13b, v14, arg4, arg5);
+            BSScaleformManager* scaleform = BSScaleformManager_pInstance;
+            float adjustedTop = GetAspectRatioAdjustedValue_70400(scaleform);
+            float v13b = GetAspectRatioAdjustedValue_703b0(scaleform);
+            float heightLeft = (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_34 - adjustedTop;
+            float widthLeft = (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_33 - v13b;
+            sub_14117a210(g_UIManager_ctor_pMenuCursorState, v13b, adjustedTop, widthLeft, heightLeft);
             g_tes->ShowCellNode(0, 0, 0);
             ((Struct_14099c180_unk08*)(((Struct_14099c180_entry*)g_ScreenSplatter_Init_pScreenSplatter)->unk08))->unkF4 |= 1u;
-            NiNode* v19 = (NiNode*)((Struct_14099c180_DAT_1421a05f8*)BGSGrassManager_pInstance)->unk68;
-            if (v19) {
-                v19->flags |= 1u;
+            NiNode* grassRoot = (NiNode*)((Struct_14099c180_DAT_1421a05f8*)BGSGrassManager_pInstance)->unk68;
+            if (grassRoot) {
+                grassRoot->flags |= 1u;
             }
             SendHUDMessage_PushHUDMode("WorldMapMode");
             this->SetVisible(0);
@@ -1440,19 +1443,19 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
             BSShaderAccumulator_bSimpleWaterMode = 0;
             (g_tes)->forceUpdateMultiBoundExterior = 0;
             BSShaderManager_SetInterior((g_tes)->interiorCell != nullptr);
-            Struct_14099c180* v30 = (Struct_14099c180*)TESWaterSystem_FindWaterReflectionCubeMap(TESWaterSystem_pInstance, 0);
-            if (v30) {
-                v30->unk10 &= 0xEFFFu;
+            Struct_14099c180* waterCube = (Struct_14099c180*)TESWaterSystem_FindWaterReflectionCubeMap(TESWaterSystem_pInstance, 0);
+            if (waterCube) {
+                waterCube->unk10 &= 0xEFFFu;
             }
             TESWaterSystem_pInstance->worldSpace = nullptr;
-            NiNode* v31 = (NiNode*)((Struct_14099c180_DAT_1421a05f8*)BGSGrassManager_pInstance)->unk68;
-            if (v31) {
-                v31->flags &= ~1u;
+            NiNode* grassNode = (NiNode*)((Struct_14099c180_DAT_1421a05f8*)BGSGrassManager_pInstance)->unk68;
+            if (grassNode) {
+                grassNode->flags &= ~1u;
             }
-            IUIMessageData* v32 = msg->data;
-            if (v32) {
-                Struct_14099c180_v33* v33 = (Struct_14099c180_v33*)RTDynamicCast_a97da(v32, 0, desc_142101f80, desc_14210a360, 0);
-                if (v33 && v33->unk20 != 0) {
+            IUIMessageData* closeMessage = msg->data;
+            if (closeMessage) {
+                Struct_14099c180_v33* closeInfo = (Struct_14099c180_v33*)RTDynamicCast_a97da(closeMessage, 0, desc_142101f80, desc_14210a360, 0);
+                if (closeInfo && closeInfo->unk20 != 0) {
                     CloseMapStruct cms;
                     cms.zero = _mm_setzero_si128();
                     float cx = NiPoint3_ZERO;
@@ -1487,41 +1490,41 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
             return 0;
         }
         case 6: {
-            uint32_t v58 = this->mapMovie.type & 0x8F;
-            if (v58 - 6 <= 2) {
-                if (GFxValue_ObjectInterface_HasMember((char**)this->mapMovie.objectInterface, (char*)this->mapMovie.value, "onMouseDown", v58 == 8)) {
+            uint32_t movieType = this->mapMovie.type & 0x8F;
+            if (movieType - 6 <= 2) {
+                if (GFxValue_ObjectInterface_HasMember((char**)this->mapMovie.objectInterface, (char*)this->mapMovie.value, "onMouseDown", movieType == 8)) {
                     this->IMenu::ProcessMessage(msg);
                     return 0;
                 }
             }
-            Struct_14099c180_v59* v59 = (Struct_14099c180_v59*)*(char**)&msg->data;
-            if (v59 && *(uint32_t*)v59->unk10 == 2) {
+            Struct_14099c180_v59* clickInfo = (Struct_14099c180_v59*)*(char**)&msg->data;
+            if (clickInfo && *(uint32_t*)clickInfo->unk10 == 2) {
                 this->ClickMap();
             }
             return 0;
         }
         case 7: {
-            Struct_14099c180_v35* v35 = (Struct_14099c180_v35*)*(char**)&msg->data;
-            if (v35 && !*(uint8_t*)&this->fastTravelConfirmed) {
-                Opaque_14099c180_v36* v36 = (Opaque_14099c180_v36*)v35->unk18;
-                UserEvents* v37 = g_pUserEvents;
-                if (v36 == (void*)v37->cancel.data || v36 == (void*)v37->quickMap.data) {
+            Struct_14099c180_v35* keyInfo = (Struct_14099c180_v35*)*(char**)&msg->data;
+            if (keyInfo && !*(uint8_t*)&this->fastTravelConfirmed) {
+                Opaque_14099c180_v36* eventId = (Opaque_14099c180_v36*)keyInfo->unk18;
+                UserEvents* userEvents = g_pUserEvents;
+                if (eventId == (void*)userEvents->cancel.data || eventId == (void*)userEvents->quickMap.data) {
                     this->ResetState();
-                } else if (v36 == (void*)v37->placePlayerMarker.data) {
+                } else if (eventId == (void*)userEvents->placePlayerMarker.data) {
                     this->PlaceMarker();
-                } else if (v36 == (void*)v37->playerPosition.data) {
+                } else if (eventId == (void*)userEvents->playerPosition.data) {
                     MapMenu_ShowCurrentLocation((char*)this);
-                } else if (v36 == (void*)v37->localMap.data) {
+                } else if (eventId == (void*)userEvents->localMap.data) {
                     MapMenu_ToggleMap(this);
-                } else if (v36 == (void*)v37->journal.data) {
+                } else if (eventId == (void*)userEvents->journal.data) {
                     JournalMenu_ToggleOpenJournal(1);
                 }
             }
             return 0;
         }
         case 12: {
-            Struct_14099c180_v59* v38 = (Struct_14099c180_v59*)*(char**)&msg->data;
-            if (!v38) {
+            Struct_14099c180_v59* commandInfo = (Struct_14099c180_v59*)*(char**)&msg->data;
+            if (!commandInfo) {
                 return 0;
             }
             float pos[3];
@@ -1530,7 +1533,7 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
             pos[2] = 0.0f;
             bool skipMove = false;
             uint8_t handled = 1;
-            Opaque_14099c180_cmd* cmd = (Opaque_14099c180_cmd*)v38->unk10;
+            Opaque_14099c180_cmd* cmd = (Opaque_14099c180_cmd*)commandInfo->unk10;
             if (cmd == ((void*)g_pInterfaceStrings->closeMenu.data)) {
                 this->ResetState();
                 Menu_SendUserEvent(&((BSUIMessageData*)msg->data)->fixedStr, handled);
@@ -1562,17 +1565,17 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                 skipMove = true;
             } else if (cmd == g_strQuestMarker) {
                 handled = 0;
-                uint32_t v44 = g_MapMenu_int;
-                if (v44 != 0xFFFFFFFF) {
-                    uint32_t v45 = g_MapMenu_int_2;
+                uint32_t currentMarker = g_MapMenu_int;
+                if (currentMarker != 0xFFFFFFFF) {
+                    uint32_t scanIndex = g_MapMenu_int_2;
                     uint32_t count = this->mapMarkers.size;
-                    if (v45 < count) {
-                        uint32_t startIdx = v45;
+                    if (scanIndex < count) {
+                        uint32_t startIdx = scanIndex;
                         while (true) {
-                            uint32_t nextIdx = v45 + 1;
+                            uint32_t nextIdx = scanIndex + 1;
                             g_MapMenu_int_2 = nextIdx;
                             if (nextIdx == this->mapMarkers.size) {
-                                nextIdx = v44;
+                                nextIdx = currentMarker;
                             }
                             g_MapMenu_int_2 = nextIdx;
                             if (nextIdx == startIdx) {
@@ -1584,69 +1587,69 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                                 unsigned h = curElem->unk08;
                                 char* ref = nullptr;
                                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h, &ref);
-                                TESObjectREFR* v48 = (TESObjectREFR*)ref;
-                                if (v48) {
-                                    TESWorldSpace* ws = v48->GetWorldSpace();
-                                    pos[0] = v48->data.location.x;
-                                    pos[1] = v48->data.location.y;
-                                    pos[2] = v48->data.location.z;
+                                TESObjectREFR* markerRef = (TESObjectREFR*)ref;
+                                if (markerRef) {
+                                    TESWorldSpace* ws = markerRef->GetWorldSpace();
+                                    pos[0] = markerRef->data.location.x;
+                                    pos[1] = markerRef->data.location.y;
+                                    pos[2] = markerRef->data.location.z;
                                     if (ws) {
                                         ws->AdjustMapMarkerCoord(pos, false);
                                     }
                                     handled = 1;
                                 }
-                                ReleaseRefObject((char*)v48);
+                                ReleaseRefObject((char*)markerRef);
                                 break;
                             }
-                            v45 = g_MapMenu_int_2;
-                            if (v45 == startIdx) {
+                            scanIndex = g_MapMenu_int_2;
+                            if (scanIndex == startIdx) {
                                 break;
                             }
-                            v44 = g_MapMenu_int;
+                            currentMarker = g_MapMenu_int;
                         }
                     }
                 }
             } else {
-                TESForm* v50 = BGSDefaultObjectManager_GetDefaultObject(0x165);
-                if (v50 && WorldCameraMode_DetermineMapWorld() != (void*)v50) {
+                TESForm* worldForm = BGSDefaultObjectManager_GetDefaultObject(0x165);
+                if (worldForm && WorldCameraMode_DetermineMapWorld() != (void*)worldForm) {
                     handled = 0;
                     Menu_SendUserEvent(&((BSUIMessageData*)msg->data)->fixedStr, handled);
                     return 0;
                 }
-                Opaque_14099c180_cmd* v51 = (Opaque_14099c180_cmd*)v38->unk10;
-                if (v51 == g_strWindhelm) {
+                Opaque_14099c180_cmd* targetName = (Opaque_14099c180_cmd*)commandInfo->unk10;
+                if (targetName == g_strWindhelm) {
                     pos[0] = g_RegisterTrackedReference_float;
                     pos[1] = g_RegisterTrackedReference_float_2;
                     pos[2] = g_RegisterTrackedReference_float_3;
-                } else if (v51 == g_strFalkreath) {
+                } else if (targetName == g_strFalkreath) {
                     pos[0] = g_RegisterTrackedReference_float_4;
                     pos[1] = g_RegisterTrackedReference_float_5;
                     pos[2] = g_RegisterTrackedReference_float_6;
-                } else if (v51 == g_strDawnstar) {
+                } else if (targetName == g_strDawnstar) {
                     pos[0] = g_RegisterTrackedReference_float_7;
                     pos[1] = g_RegisterTrackedReference_float_8;
                     pos[2] = g_RegisterTrackedReference_float_9;
-                } else if (v51 == g_strMorthal) {
+                } else if (targetName == g_strMorthal) {
                     pos[0] = g_RegisterTrackedReference_float_10;
                     pos[1] = g_RegisterTrackedReference_float_11;
                     pos[2] = g_RegisterTrackedReference_float_12;
-                } else if (v51 == g_strSolitude) {
+                } else if (targetName == g_strSolitude) {
                     pos[0] = g_RegisterTrackedReference_float_13;
                     pos[1] = g_RegisterTrackedReference_float_14;
                     pos[2] = g_RegisterTrackedReference_float_15;
-                } else if (v51 == g_strMarkarth) {
+                } else if (targetName == g_strMarkarth) {
                     pos[0] = g_RegisterTrackedReference_float_16 + kFloat_Neg32500;
                     pos[1] = g_RegisterTrackedReference_float_17 + kFloat_Neg30000;
                     pos[2] = g_RegisterTrackedReference_float_18;
-                } else if (v51 == g_strRiften) {
+                } else if (targetName == g_strRiften) {
                     pos[0] = g_RegisterTrackedReference_float_19;
                     pos[1] = g_RegisterTrackedReference_float_20;
                     pos[2] = g_RegisterTrackedReference_float_21;
-                } else if (v51 == g_strWhiterun) {
+                } else if (targetName == g_strWhiterun) {
                     pos[0] = g_RegisterTrackedReference_float_22;
                     pos[1] = g_RegisterTrackedReference_float_23;
                     pos[2] = g_RegisterTrackedReference_float_24;
-                } else if (v51 == g_strWinterhold) {
+                } else if (targetName == g_strWinterhold) {
                     pos[0] = g_RegisterTrackedReference_float_25;
                     pos[1] = g_RegisterTrackedReference_float_26;
                     pos[2] = g_RegisterTrackedReference_float_27;
@@ -1705,6 +1708,7 @@ void MapMenu::Accept(FxDelegateHandler__CallbackProcessor* processor /* src: GUE
 }
 
 // sub_14099d2d0  name: MapMenu::RefreshMapMarkers  // src: GUESS (confidence: medium) (clears marker arrays, rebuilds mapMarkers, pushes WorldMap.MarkerData and SetNumMarkers to uiMovie)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14099d2d0: refreshes world map marker array and populates Scaleform WorldMap.MarkerData
 void MapMenu::RefreshMapMarkers() {
     SKD_FN(14099d2d0);
@@ -1819,8 +1823,8 @@ void MapMenu::RefreshMapMarkers() {
             do {
                 Struct_14099d2d0_item* item = (Struct_14099d2d0_item*)(arr1->unk00)[(uint64_t)i].unk00;
                 char* base = (char*)arr2->unk00;
-                Struct_14020d100* s1 = (Struct_14020d100*)sub_14099a4d0((char*)item);
-                char* s2 = SkipIDTagPrefix((char**)s1);
+                Struct_14020d100* displayName = (Struct_14020d100*)sub_14099a4d0((char*)item);
+                char* trimmedName = SkipIDTagPrefix((char**)displayName);
 
                 unsigned baseIdx = i * 3;
                 GFxValue* gfxValue = (GFxValue*)(base + (uint64_t)baseIdx * 0x18);  // src: GUESS (confidence: medium)
@@ -1829,17 +1833,17 @@ void MapMenu::RefreshMapMarkers() {
                     gfxValue->pObjectInterface = nullptr;
                 }
                 gfxValue->Type = 4;
-                (*(void**)&gfxValue->Value) = s2;
+                (*(void**)&gfxValue->Value) = trimmedName;
 
                 char* base2 = (char*)arr2->unk00;
                 double dval = (double)(int)sub_14099a3b0((char*)item);
-                GFxValue* v1 = (GFxValue*)(base2 + (uint64_t)(baseIdx + 1) * 0x18);
-                if ((v1->Type >> 6) & 1) {
-                    GFxValue_ObjectInterface_ObjectRelease(v1->pObjectInterface, (char*)v1, (int*)(*(void**)&v1->Value));
-                    v1->pObjectInterface = nullptr;
+                GFxValue* levelSlot = (GFxValue*)(base2 + (uint64_t)(baseIdx + 1) * 0x18);
+                if ((levelSlot->Type >> 6) & 1) {
+                    GFxValue_ObjectInterface_ObjectRelease(levelSlot->pObjectInterface, (char*)levelSlot, (int*)(*(void**)&levelSlot->Value));
+                    levelSlot->pObjectInterface = nullptr;
                 }
-                v1->Type = 3;
-                *(double*)&v1->Value = dval;
+                levelSlot->Type = 3;
+                *(double*)&levelSlot->Value = dval;
 
                 bool bval;
                 if (item->unk1C == 0 && item->unk18 == 0 &&
@@ -1849,13 +1853,13 @@ void MapMenu::RefreshMapMarkers() {
                     bval = false;
                 }
 
-                GFxValue* v2 = &((GFxValue*)arr2->unk00)[(uint64_t)(baseIdx + 2)];
-                if ((v2->Type >> 6) & 1) {
-                    GFxValue_ObjectInterface_ObjectRelease(v2->pObjectInterface, (char*)v2, *(int**)&v2->Value);
-                    v2->pObjectInterface = nullptr;
+                GFxValue* visibleSlot = &((GFxValue*)arr2->unk00)[(uint64_t)(baseIdx + 2)];
+                if ((visibleSlot->Type >> 6) & 1) {
+                    GFxValue_ObjectInterface_ObjectRelease(visibleSlot->pObjectInterface, (char*)visibleSlot, *(int**)&visibleSlot->Value);
+                    visibleSlot->pObjectInterface = nullptr;
                 }
-                v2->Type = 2;
-                *(bool*)&v2->Value = bval;
+                visibleSlot->Type = 2;
+                *(bool*)&visibleSlot->Value = bval;
 
                 ++i;
                 total = this->mapMarkers.size;

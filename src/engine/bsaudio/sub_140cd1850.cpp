@@ -80,6 +80,7 @@ static_assert(sizeof(Struct_140cd1850_target) == 0x20, "Struct_140cd1850_target 
 }
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" char* DAT_143273930;
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140cd1850(Struct_140cd1850_self* ownerHandle /* src: GUESS (low) */) {
     Struct_140cd1850_self* self = ownerHandle;  // src: GUESS (medium)
     Struct_140cd1850_entryCur* entryCur = 0;  // src: GUESS (medium)
@@ -122,16 +123,16 @@ extern "C" long long sub_140cd1850(Struct_140cd1850_self* ownerHandle /* src: GU
                     }
                     Struct_140cd1850_target* target = (Struct_140cd1850_target*)node->unk08;  // src: GUESS (medium)
                     unsigned fieldC = record->durationMilliseconds;  // src: GUESS (low)
-                    unsigned field8 = record->soundType;  // src: GUESS (low)
-                    unsigned field10 = *(unsigned int*)&record->volume;  // src: GUESS (low)
-                    unsigned field0 = record->soundID;  // src: GUESS (low)
+                    unsigned kind = record->soundType;  // src: GUESS (low)
+                    unsigned volumeBits = *(unsigned int*)&record->volume;  // src: GUESS (low)
+                    unsigned identifier = record->soundID;  // src: GUESS (low)
                     bool flag20 = (record->flags & 0x20) != 0;  // src: GUESS (medium)
                     float scale = (float)record->frequency * 0.01f;  // src: GUESS (medium)
                     target->unk18 = record->GetCurrentPlaybackPosition();
                     target->unk04 = scale;
-                    target->unk08 = field10;
-                    target->unk00 = field0;
-                    target->unk0C = field8;
+                    target->unk08 = volumeBits;
+                    target->unk00 = identifier;
+                    target->unk0C = kind;
                     target->unk10 = fieldC;
                     target->unk14 = flag20;
                 }

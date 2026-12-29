@@ -176,6 +176,7 @@ struct TempFunctor {
 }
 
 // sub_1409257a0  name: CraftingSubMenus::AlchemyMenu::SetCategories  // src: LE_MAP (?SetCategories@AlchemyMenu@CraftingSubMenus@@QAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 12.9, gap 7.1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409257a0: builds and invokes SetCategoriesList / CategoriesList.entryList on the menu GFxValue
 void CraftingSubMenus__AlchemyMenu::SetCategories() {
     SKD_FN(1409257a0);
@@ -244,14 +245,14 @@ void CraftingSubMenus__AlchemyMenu::SetCategories() {
     }
 
     uint32_t shift = 0;
-    char** it2 = this->ingredientEntries.size ? (char**)this->ingredientEntries.data : nullptr;
+    char** entryCursor = this->ingredientEntries.size ? (char**)this->ingredientEntries.data : nullptr;
     while (true) {
         uint32_t curCount = this->ingredientEntries.size;
         char** end = curCount ? ((char**)this->ingredientEntries.data + curCount * 2) : nullptr;
-        if (it2 == end)
+        if (entryCursor == end)
             break;
 
-        Struct_1409257a0_obj* obj = (Struct_1409257a0_obj*)**(char***)it2;
+        Struct_1409257a0_obj* obj = (Struct_1409257a0_obj*)**(char***)entryCursor;
         uint32_t idx = 0;
         uint32_t n = obj->unk68;
         if (n) {
@@ -279,7 +280,7 @@ void CraftingSubMenus__AlchemyMenu::SetCategories() {
                         }
                         uint32_t catIdx = found + 1;
                         if (catIdx < 0x100) {
-                            *((uint32_t*)it2 + 2) |= (catIdx << shift);
+                            *((uint32_t*)entryCursor + 2) |= (catIdx << shift);
                             numCats = cats.base.size;
                         }
                     }
@@ -291,7 +292,7 @@ void CraftingSubMenus__AlchemyMenu::SetCategories() {
             } while (idx < n);
             shift = 0;
         }
-        it2 += 2;
+        entryCursor += 2;
     }
 
     uint32_t clamped = (numCats + 1 < 0x100) ? (numCats + 1) : 0x100;

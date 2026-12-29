@@ -14,6 +14,6 @@ struct BSMultiStreamInstanceTriShape__InstanceGroup {
     int unk48;                          // 48
     int unk4C;                          // 4C
     char unk50;                         // 50
-    SKD_METHOD BSMultiBoundAABB* InstanceGroup(int* centerIn /* src: GUESS (medium) */, int* sizeIn /* src: GUESS (medium) */, char flag /* src: GUESS (low) */, int field48 /* src: GUESS (low) */, int count4C /* src: GUESS (low) */, char* buffer /* src: GUESS (medium) */, int scale /* src: GUESS (low) */); // sub_140fe4070
-    SKD_METHOD void* InstanceGroup_140fe3fc0(void* a2__p, void* a3__p, bool a4, int a5, int a6, void* a7__p, int a8); // sub_140fe3fc0
+    SKD_METHOD BSMultiBoundAABB* InstanceGroup(int* centerIn /* src: GUESS (medium) */, int* sizeIn /* src: GUESS (medium) */, char flag /* src: GUESS (low) */, int groupKey /* src: GUESS (low) */, int count4C /* src: GUESS (low) */, char* buffer /* src: GUESS (medium) */, int scale /* src: GUESS (low) */); // sub_140fe4070
+    SKD_METHOD void* InstanceGroup_140fe3fc0(void* a2__p, void* a3__p, bool flag /* src: GUESS (medium) */, int a5, int instanceCount /* src: GUESS (medium) */, void* a7__p, int scale /* src: GUESS (medium) */); // sub_140fe3fc0
 };

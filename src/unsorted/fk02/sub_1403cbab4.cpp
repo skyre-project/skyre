@@ -6,6 +6,6 @@ struct TESNPC;
 
 extern "C" TESNPC* TESNPC_dtor_cbca0(TESNPC* self, char a2);  // 1403cbca0
 
-extern "C" TESNPC* sub_1403cbab4(Opaque_1403cbab4_self* self, char a2) {
-    return TESNPC_dtor_cbca0(reinterpret_cast<TESNPC*>((char*)self - 0x30), a2);
+extern "C" TESNPC* sub_1403cbab4(Opaque_1403cbab4_self* self, char deleteFlags /* src: GUESS (medium) */) {
+    return TESNPC_dtor_cbca0(reinterpret_cast<TESNPC*>((char*)self - 0x30), deleteFlags);
 }

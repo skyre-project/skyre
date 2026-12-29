@@ -47,6 +47,7 @@ struct AlignedBufferGuard {
 }
 
 // sub_141029470  name: DirectX::_ComputeMSE  // src: FO4_PDB (DirectX::_ComputeMSE, confidence: high; stands at the same place in 1 paired function; 2 neighbours of the same source file paired; size 1.0; callees same 2, other 0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141029470: computes mean squared error between two images across scanlines using a 16-byte aligned scratch buffer.
 // static
 unsigned int DirectX::_ComputeMSE(void* img1__p, void* img2__p, float* outMse /* src: GUESS (medium) */, void* outMseV__p) {
@@ -67,9 +68,9 @@ unsigned int DirectX::_ComputeMSE(void* img1__p, void* img2__p, float* outMse /*
         return 0x8007000Eu;
     }
 
-    const uint8_t* p1 = img1->pixels;  // src: GUESS (medium)
+    const uint8_t* leftRow = img1->pixels;  // src: GUESS (medium)
     size_t pitch1 = img1->rowPitch;  // src: GUESS (medium)
-    const uint8_t* p2 = img2->pixels;  // src: GUESS (medium)
+    const uint8_t* rightRow = img2->pixels;  // src: GUESS (medium)
     size_t pitch2 = img2->rowPitch;  // src: GUESS (medium)
 
     __m128 acc = _mm_setzero_ps();  // src: GUESS (medium)
@@ -80,8 +81,8 @@ unsigned int DirectX::_ComputeMSE(void* img1__p, void* img2__p, float* outMse /*
         for (;;) {
             __m128* cur = scratch;  // src: GUESS (medium)
             // 0x80004005 = E_FAIL: row conversion of either image failed
-            if (!DirectX_LoadScanline(scratch, width, p1, pitch1, img1->format) ||
-                !DirectX_LoadScanline(scratch + width, width, p2, pitch2, img2->format)) {
+            if (!DirectX_LoadScanline(scratch, width, leftRow, pitch1, img1->format) ||
+                !DirectX_LoadScanline(scratch + width, width, rightRow, pitch2, img2->format)) {
                 hr = 0x80004005u;
                 break;
             }
@@ -94,8 +95,8 @@ unsigned int DirectX::_ComputeMSE(void* img1__p, void* img2__p, float* outMse /*
                     --count;
                 } while (count);
             }
-            p1 += pitch1;
-            p2 += pitch2;
+            leftRow += pitch1;
+            rightRow += pitch2;
             ++y;
             height = img1->height;
             if (y >= height) {
@@ -109,15 +110,15 @@ unsigned int DirectX::_ComputeMSE(void* img1__p, void* img2__p, float* outMse /*
         __m128 vTotal = _mm_set_ss(total);  // src: GUESS (medium)
         vTotal = _mm_shuffle_ps(vTotal, vTotal, 0);
         acc = _mm_div_ps(acc, vTotal);
-        __m128 v2 = _mm_shuffle_ps(acc, acc, 0xAA);  // src: GUESS (low)
-        __m128 v3 = _mm_shuffle_ps(acc, acc, 0xFF);  // src: GUESS (low)
-        __m128 v1 = _mm_shuffle_ps(acc, acc, 0x55);  // src: GUESS (low)
+        __m128 zLane = _mm_shuffle_ps(acc, acc, 0xAA);  // src: GUESS (low)
+        __m128 wLane = _mm_shuffle_ps(acc, acc, 0xFF);  // src: GUESS (low)
+        __m128 yLane = _mm_shuffle_ps(acc, acc, 0x55);  // src: GUESS (low)
         if (outMseV) {
             *outMseV = acc;
         }
-        __m128 sum = _mm_add_ss(v1, acc);  // src: GUESS (medium)
-        sum = _mm_add_ss(sum, v2);
-        sum = _mm_add_ss(sum, v3);
+        __m128 sum = _mm_add_ss(yLane, acc);  // src: GUESS (medium)
+        sum = _mm_add_ss(sum, zLane);
+        sum = _mm_add_ss(sum, wLane);
         *outMse = _mm_cvtss_f32(sum);
     }
 

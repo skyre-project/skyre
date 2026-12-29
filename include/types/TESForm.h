@@ -301,7 +301,7 @@ struct TESForm : public BaseFormComponent {
     SKD_METHOD void RemoveItem(TESObjectMISC* miscItem /* src: GUESS (medium) */, unsigned int itemCount /* src: GUESS (medium) */, bool silent /* src: GUESS (low) */, void* extra /* src: GUESS (low) */, unsigned int arg6 /* src: GUESS (low) */, void* vm__p); // sub_140a5db60
     SKD_METHOD void RemoveFromDataStructures(bool force /* src: GUESS (medium) */); // sub_1401e5d60
     SKD_METHOD TESForm* DeletingDtor(int flags /* src: GUESS (medium) */);       // sub_1401e7910
-    SKD_METHOD __int64 ReleaseRootHandleAndChildren(Opaque_140310d90_a2* a2 /* src: GUESS (low) */, unsigned char a3 /* src: GUESS (low) */); // sub_140310d90
+    SKD_METHOD __int64 ReleaseRootHandleAndChildren(Opaque_140310d90_a2* visitor /* src: GUESS (low) */, unsigned char skipGlobalScan /* src: GUESS (low) */); // sub_140310d90
     SKD_METHOD unsigned ClassifyFormFlags(unsigned flags /* src: GUESS (high) */); // sub_1406204c0
     SKD_METHOD bool PointerArrayEquals(TESForm* rhs /* src: GUESS (high) */); // sub_14018d680
     static SKD_METHOD void ShutdownFormTables();        // sub_140199580
@@ -362,7 +362,7 @@ struct TESForm : public BaseFormComponent {
     static SKD_METHOD unsigned GetFormTypeFromFormString(unsigned sig /* src: GUESS (high) */); // sub_1401e5c10
     static SKD_METHOD void ChunkIDToString(unsigned id /* src: GUESS (high) */, void* out__p, unsigned cap /* src: GUESS (high) */); // sub_1401e5ce0
     SKD_METHOD void SetHasSpokenFlag(bool enable);      // sub_1401e5f10
-    SKD_METHOD void SetHavokDeath(bool a2);             // sub_1401e5f50
+    SKD_METHOD void SetHavokDeath(bool isDead /* src: GUESS (medium) */);             // sub_1401e5f50
     SKD_METHOD bool SetDelete_1401e6070(bool set);      // sub_1401e6070
     SKD_METHOD unsigned SetAltered_1401e60d0(bool set); // sub_1401e60d0
     SKD_METHOD void SetUnlockedFlag(bool set /* src: GUESS (high) */); // sub_1401e6190

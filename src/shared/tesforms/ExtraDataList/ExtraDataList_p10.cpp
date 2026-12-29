@@ -291,10 +291,11 @@ void ExtraDataList::SetPackageExtraActionComplete(unsigned char bits /* src: GUE
 }
 
 // sub_140162550  name: ExtraDataList::UpdateDistantData  // src: FO4_PDB (order: between 1401623e0 and 1401627a0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 224, here 276)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140162550: sets TLS tag 0x61, locks a1+0x18, resolves/creates a1 entry, dispatches to helpers, restores tag.
 void* ExtraDataList::UpdateDistantData(TESObjectLAND* arg /* src: GUESS (medium) */, void* arg2__p) {
     SKD_FN(140162550);
-    Opaque_140162550_arg2* arg2 /* src: GUESS (low) */ = (Opaque_140162550_arg2*)arg2__p;
+    Opaque_140162550_arg2* updateContext /* src: GUESS (low) */ = (Opaque_140162550_arg2*)arg2__p;
     TagScope_140162550 scope(&core1_tlsAllocTag, 0x61);  // src: GUESS (medium)
     clib::BSReadWriteLock* lock = &this->_lock;  // src: GUESS (high)
     BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
@@ -312,7 +313,7 @@ void* ExtraDataList::UpdateDistantData(TESObjectLAND* arg /* src: GUESS (medium)
                 target = 0;
             this->Add(target);
         }
-        ret = (BSExtraData*)ExtraDistantData_UpdateFromLand((char*)target, arg, arg2);  // src: GUESS (low)
+        ret = (BSExtraData*)ExtraDistantData_UpdateFromLand((char*)target, arg, updateContext);  // src: GUESS (low)
     } else if (entry) {
         ExtraDataList_RemoveExtra((char*)this, entry, true);
     }

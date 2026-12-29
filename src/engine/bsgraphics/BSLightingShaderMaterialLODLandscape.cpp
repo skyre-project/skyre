@@ -258,40 +258,40 @@ long long BSLightingShaderMaterialLODLandscape::CopyMembers_141527ca0(BSShaderMa
 // Collects non-null pointer fields from an object into an output array and returns the count.
 unsigned int BSLightingShaderMaterialLODLandscape::GetTextures(void** out /* src: GUESS (medium) */) {
     SKD_FN(141527f10);
-    void** a1 = (void**)this;
+    void** material = (void**)this;
     unsigned int count = 0;
 
-    void* diffuseTexture = a1[0x48 / 8];
+    void* diffuseTexture = material[0x48 / 8];
     if (diffuseTexture) {
         out[count++] = diffuseTexture;
     }
 
-    void* normalTexture = a1[0x58 / 8];
+    void* normalTexture = material[0x58 / 8];
     if (normalTexture) {
         out[count++] = normalTexture;
     }
 
-    void* rimTexture = a1[0x60 / 8];
+    void* rimTexture = material[0x60 / 8];
     if (rimTexture) {
         out[count++] = rimTexture;
     }
 
-    void* specularTexture = a1[0x68 / 8];
+    void* specularTexture = material[0x68 / 8];
     if (specularTexture) {
         out[count++] = specularTexture;
     }
 
-    Opaque_141527f10_v4* landBlendTexture = (Opaque_141527f10_v4*)a1[0xB0 / 8];
+    Opaque_141527f10_v4* landBlendTexture = (Opaque_141527f10_v4*)material[0xB0 / 8];
     if (landBlendTexture) {
         out[count++] = landBlendTexture;
     }
 
-    void* noiseTexture = a1[0xA0 / 8];
+    void* noiseTexture = material[0xA0 / 8];
     if (noiseTexture) {
         out[count++] = noiseTexture;
     }
 
-    void* parentTexture = a1[0xA8 / 8];
+    void* parentTexture = material[0xA8 / 8];
     if (parentTexture) {
         out[count++] = parentTexture;
     }

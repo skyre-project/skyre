@@ -109,7 +109,7 @@ struct StructArrayImplementation {
     SKD_METHOD StructArrayImplementation* Construct(Opaque_140c5d6c0_source* source /* src: GUESS (medium) */, char* owner /* src: GUESS (medium) */, int flags /* src: GUESS (medium) */);           // sub_140c5d6c0
     SKD_METHOD void** Destruct();                       // sub_140c5d9e0
     SKD_METHOD StructArrayImplementation* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140c5e2b0
-    SKD_METHOD void* asObject(int a2);                  // sub_140c5f920
+    SKD_METHOD void* asObject(int memberCount /* src: GUESS (medium) */);                  // sub_140c5f920
     SKD_METHOD __int64 clear();                         // sub_140c603e0
     SKD_METHOD long long reserve(unsigned int arg /* src: GUESS (low) */);         // sub_140c62610
     SKD_METHOD void setObject(unsigned int flags /* src: GUESS (low) (passed through to sub_140c62bd0) */, int* resolver /* src: GUESS (medium) (vfunc+0x18 resolves keys) */);            // sub_140c634d0

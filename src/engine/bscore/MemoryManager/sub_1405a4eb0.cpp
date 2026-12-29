@@ -24,6 +24,7 @@ extern "C" int DAT_1420b45f0[];
 extern "C" const char* DAT_143211020;
 
 // zs: zlib decoder state; offsets 0x00 read ptr, 0x08 read end, 0x10 bit count, 0x14 bit buffer, 0x18 out ptr, 0x20 out start, 0x28 out end, 0x34 literal table, 0x818 distance table
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1405a4eb0(Struct_1405a4eb0* self /* src: GUESS (medium) */) {
     char* zout = (char*)self->unk18;
     for (;;) {
@@ -109,7 +110,7 @@ extern "C" int sub_1405a4eb0(Struct_1405a4eb0* self /* src: GUESS (medium) */) {
                 cb_after = cb;
             }
 
-            unsigned int cb2;
+            unsigned int bitBuffer;
             if (nb < 16) {
                 unsigned char* zbuffer_end = (unsigned char*)self->unk08;
                 do {
@@ -123,20 +124,20 @@ extern "C" int sub_1405a4eb0(Struct_1405a4eb0* self /* src: GUESS (medium) */) {
                     }
                     int shift = c << nb;
                     nb += 8;
-                    cb2 = cb_after | shift;
+                    bitBuffer = cb_after | shift;
                     self->unk10 = nb;
-                    self->unk14 = cb2;
-                    cb_after = cb2;
+                    self->unk14 = bitBuffer;
+                    cb_after = bitBuffer;
                 } while (nb <= 24);
             } else {
-                cb2 = cb_after;
+                bitBuffer = cb_after;
             }
 
-            unsigned int fast_dist = *(uint16_t*)((char*)((Struct_1405a4eb0_self*)self)->unk818 + 2 * (cb2 & 0x1FF));
+            unsigned int fast_dist = *(uint16_t*)((char*)((Struct_1405a4eb0_self*)self)->unk818 + 2 * (bitBuffer & 0x1FF));
             int d;
             if (fast_dist) {
                 unsigned int dlen = fast_dist >> 9;
-                self->unk14 = cb2 >> dlen;
+                self->unk14 = bitBuffer >> dlen;
                 d = fast_dist & 0x1FF;
                 self->unk10 = nb - dlen;
             } else {
@@ -151,9 +152,9 @@ extern "C" int sub_1405a4eb0(Struct_1405a4eb0* self /* src: GUESS (medium) */) {
             int dextra = g_stbi_parse_huffman_block_a4eb0_data_4[d];
             int dist = g_stbi_parse_huffman_block_a4eb0_data_3[d];
             if (dextra) {
-                int nb3 = self->unk10;
-                unsigned int cb3 = self->unk14;
-                if (nb3 < dextra) {
+                int bitCount = self->unk10;
+                unsigned int distBuffer = self->unk14;
+                if (bitCount < dextra) {
                     unsigned char* zbuffer_end = (unsigned char*)self->unk08;
                     do {
                         unsigned char* zbuffer = (unsigned char*)self->unk00;
@@ -164,16 +165,16 @@ extern "C" int sub_1405a4eb0(Struct_1405a4eb0* self /* src: GUESS (medium) */) {
                         } else {
                             c = 0;
                         }
-                        int shift = c << nb3;
-                        nb3 += 8;
-                        cb3 |= shift;
-                        self->unk10 = nb3;
-                        self->unk14 = cb3;
-                    } while (nb3 <= 24);
+                        int shift = c << bitCount;
+                        bitCount += 8;
+                        distBuffer |= shift;
+                        self->unk10 = bitCount;
+                        self->unk14 = distBuffer;
+                    } while (bitCount <= 24);
                 }
-                self->unk10 = nb3 - dextra;
-                self->unk14 = cb3 >> dextra;
-                dist += cb3 & ((1 << dextra) - 1);
+                self->unk10 = bitCount - dextra;
+                self->unk14 = distBuffer >> dextra;
+                dist += distBuffer & ((1 << dextra) - 1);
             }
 
             if (zout - (char*)self->unk20 < (ptrdiff_t)dist) {

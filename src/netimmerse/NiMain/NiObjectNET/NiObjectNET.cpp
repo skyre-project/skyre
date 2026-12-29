@@ -434,6 +434,7 @@ char NiObjectNET::RetrieveBehaviorGraphDataFrom3D(void* unused /* src: GUESS (lo
 }
 
 // sub_140eea3e0  name: NiObjectNET::CopyMembers  // src: LE_MAP (?CopyMembers@NiObjectNET@@IAEXPAV1@AAVNiCloningProcess@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140eea3e0 -- clone/duplicate step for a BSResource-style tree node (src = a1, dst = a2, ctx = a3).
 // Runs the base copy (sub_140edc750), then copies the name handle at +0x10: mode 1 (a3+0x60) copy-assigns the
 // BSFixedString, mode 2 builds "<name><a3+0x64 char>" in a temp heap string and re-interns it.  Then every
@@ -485,14 +486,14 @@ void NiObjectNET::CopyMembers(NiObjectNET* dst /* src: GUESS (medium) */, char* 
         Struct_140eea3e0_child* child = (Struct_140eea3e0_child*)((char**)self_->extra)[i];  // src: GUESS (medium)
         if (child) {
             if ((char)((VF)(*(const NiExtraData_vtbl**)((char*)child))->IsCloneable)((char*)child)) {  // class: RECORDED (receiver seen in the original game)
-                Struct_140eea3e0_c2* c2 = (Struct_140eea3e0_c2*)((VF)(*(const NiObject_vtbl**)((char*)child))->CreateClone)((char*)child, (char*)ctx);  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
-                _InterlockedIncrement((volatile long*)&c2->unk08);
+                Struct_140eea3e0_c2* clonedChild = (Struct_140eea3e0_c2*)((VF)(*(const NiObject_vtbl**)((char*)child))->CreateClone)((char*)child, (char*)ctx);  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
+                _InterlockedIncrement((volatile long*)&clonedChild->unk08);
                 fn[0] = vtbl_1417efb40;
                 fn[1] = &s;
                 unsigned idx = BSTArrayBase_AddUninitialized(s.cap, fn, s.sz, 8);  // src: GUESS (low)
                 fn[0] = vtbl_1417e1408;
                 if (idx != 0xffffffff)
-                    ((char**)s.buf)[idx] = (char*)c2;
+                    ((char**)s.buf)[idx] = (char*)clonedChild;
             }
         }
     }

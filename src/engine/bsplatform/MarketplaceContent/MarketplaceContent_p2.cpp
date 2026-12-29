@@ -342,6 +342,7 @@ end:
 }
 
 // sub_140589ed0  name: MarketplaceContent::CopyFrom  // src: GUESS (confidence: medium) (copies every field of one MarketplaceContent into another)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_140589ed0: copies state, strings, shared pointers, and array elements from src into dst.
 void MarketplaceContent::CopyFrom(void* src__p) {
     SKD_FN(140589ed0);
@@ -361,40 +362,40 @@ void MarketplaceContent::CopyFrom(void* src__p) {
         BSString_Set_0d710((BSStr*)&this->unk58, def, 0);
     }
 
-    RefCtrl* c1 = (RefCtrl*)src->unk108;
-    if (c1) {
-        _InterlockedIncrement(&c1->uses);
-        c1 = (RefCtrl*)src->unk108;
+    RefCtrl* controlBlock = (RefCtrl*)src->unk108;
+    if (controlBlock) {
+        _InterlockedIncrement(&controlBlock->uses);
+        controlBlock = (RefCtrl*)src->unk108;
     }
-    SharedPair sp1;
-    sp1.ptr = src->unk100;
-    sp1.ctrl = c1;
-    std_shared_ptr_assign_8eec0(&this->unkA8, (void**)&sp1);
-    if (sp1.ctrl) {
-        if (_InterlockedExchangeAdd(&sp1.ctrl->uses, -1) == 1) {
-            RefCtrl* b1 = sp1.ctrl;
-            b1->vtbl[0](b1);
-            if (_InterlockedExchangeAdd(&b1->weaks, -1) == 1) {
-                sp1.ctrl->vtbl[1](sp1.ctrl);
+    SharedPair firstPair;
+    firstPair.ptr = src->unk100;
+    firstPair.ctrl = controlBlock;
+    std_shared_ptr_assign_8eec0(&this->unkA8, (void**)&firstPair);
+    if (firstPair.ctrl) {
+        if (_InterlockedExchangeAdd(&firstPair.ctrl->uses, -1) == 1) {
+            RefCtrl* dyingControl = firstPair.ctrl;
+            dyingControl->vtbl[0](dyingControl);
+            if (_InterlockedExchangeAdd(&dyingControl->weaks, -1) == 1) {
+                firstPair.ctrl->vtbl[1](firstPair.ctrl);
             }
         }
     }
 
-    RefCtrl* c2 = (RefCtrl*)src->unk118;
-    if (c2) {
-        _InterlockedIncrement(&c2->uses);
-        c2 = (RefCtrl*)src->unk118;
+    RefCtrl* secondControlBlock = (RefCtrl*)src->unk118;
+    if (secondControlBlock) {
+        _InterlockedIncrement(&secondControlBlock->uses);
+        secondControlBlock = (RefCtrl*)src->unk118;
     }
-    SharedPair sp2;
-    sp2.ptr = src->unk110;
-    sp2.ctrl = c2;
-    std_shared_ptr_assign_8eec0(&this->unkB8, (void**)&sp2);
-    if (sp2.ctrl) {
-        if (_InterlockedExchangeAdd(&sp2.ctrl->uses, -1) == 1) {
-            RefCtrl* b2 = sp2.ctrl;
-            b2->vtbl[0](b2);
-            if (_InterlockedExchangeAdd(&b2->weaks, -1) == 1) {
-                sp2.ctrl->vtbl[1](sp2.ctrl);
+    SharedPair secondPair;
+    secondPair.ptr = src->unk110;
+    secondPair.ctrl = secondControlBlock;
+    std_shared_ptr_assign_8eec0(&this->unkB8, (void**)&secondPair);
+    if (secondPair.ctrl) {
+        if (_InterlockedExchangeAdd(&secondPair.ctrl->uses, -1) == 1) {
+            RefCtrl* secondDying = secondPair.ctrl;
+            secondDying->vtbl[0](secondDying);
+            if (_InterlockedExchangeAdd(&secondDying->weaks, -1) == 1) {
+                secondPair.ctrl->vtbl[1](secondPair.ctrl);
             }
         }
     }
@@ -420,17 +421,18 @@ void MarketplaceContent::CopyFrom(void* src__p) {
         srcElem[0] = 0;
         srcElem[1] = 0;
 
-        RefCtrl* c3 = (RefCtrl*)elemBuf[1];
-        if (c3 && _InterlockedExchangeAdd(&c3->uses, -1) == 1) {
-            c3->vtbl[0](c3);
-            if (_InterlockedExchangeAdd(&c3->weaks, -1) == 1) {
-                c3->vtbl[1](c3);
+        RefCtrl* elementBlock = (RefCtrl*)elemBuf[1];
+        if (elementBlock && _InterlockedExchangeAdd(&elementBlock->uses, -1) == 1) {
+            elementBlock->vtbl[0](elementBlock);
+            if (_InterlockedExchangeAdd(&elementBlock->weaks, -1) == 1) {
+                elementBlock->vtbl[1](elementBlock);
             }
         }
     }
 }
 
 // sub_14058a580  name: MarketplaceContent::CopyFrom  // src: GUESS (confidence: medium) (copies Rec, string, two shared ptrs and an array from source into self, then sets a dirty flag)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14058a580: copies state, string, shared pointers, and array elements from source object
 void MarketplaceContent::CopyFrom_14058a580(char* source /* src: GUESS (medium) */) {
     SKD_FN(14058a580);
@@ -454,13 +456,13 @@ void MarketplaceContent::CopyFrom_14058a580(char* source /* src: GUESS (medium) 
         tmp[0] = *reinterpret_cast<void**>(source + 0x100);
         tmp[1] = c;
         std_shared_ptr_assign_8eec0(&this->unkA8, tmp);
-        RefBlock* c2 = reinterpret_cast<RefBlock*>(tmp[1]);
-        if (c2) {
-            if (_InterlockedExchangeAdd(&c2->useCount, -1) == 1) {
-                (*(void (**)(RefBlock*))c2->vtbl)(c2);
-                if (_InterlockedExchangeAdd(&c2->weakCount, -1) == 1) {
-                    RefBlock* c3 = reinterpret_cast<RefBlock*>(tmp[1]);
-                    (*(void (**)(RefBlock*))(c3->vtbl)->unk08)(c3);
+        RefBlock* dyingBlock = reinterpret_cast<RefBlock*>(tmp[1]);
+        if (dyingBlock) {
+            if (_InterlockedExchangeAdd(&dyingBlock->useCount, -1) == 1) {
+                (*(void (**)(RefBlock*))dyingBlock->vtbl)(dyingBlock);
+                if (_InterlockedExchangeAdd(&dyingBlock->weakCount, -1) == 1) {
+                    RefBlock* weakBlock = reinterpret_cast<RefBlock*>(tmp[1]);
+                    (*(void (**)(RefBlock*))(weakBlock->vtbl)->unk08)(weakBlock);
                 }
             }
         }
@@ -477,13 +479,13 @@ void MarketplaceContent::CopyFrom_14058a580(char* source /* src: GUESS (medium) 
         tmp[0] = *reinterpret_cast<void**>(source + 0x110);
         tmp[1] = c;
         std_shared_ptr_assign_8eec0(&this->unkB8, tmp);
-        RefBlock* c2 = reinterpret_cast<RefBlock*>(tmp[1]);
-        if (c2) {
-            if (_InterlockedExchangeAdd(&c2->useCount, -1) == 1) {
-                (*(void (**)(RefBlock*))c2->vtbl)(c2);
-                if (_InterlockedExchangeAdd(&c2->weakCount, -1) == 1) {
-                    RefBlock* c3 = reinterpret_cast<RefBlock*>(tmp[1]);
-                    (*(void (**)(RefBlock*))(c3->vtbl)->unk08)(c3);
+        RefBlock* dyingBlock = reinterpret_cast<RefBlock*>(tmp[1]);
+        if (dyingBlock) {
+            if (_InterlockedExchangeAdd(&dyingBlock->useCount, -1) == 1) {
+                (*(void (**)(RefBlock*))dyingBlock->vtbl)(dyingBlock);
+                if (_InterlockedExchangeAdd(&dyingBlock->weakCount, -1) == 1) {
+                    RefBlock* weakBlock = reinterpret_cast<RefBlock*>(tmp[1]);
+                    (*(void (**)(RefBlock*))(weakBlock->vtbl)->unk08)(weakBlock);
                 }
             }
         }

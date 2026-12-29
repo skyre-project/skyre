@@ -211,59 +211,60 @@ struct HandleGuard {
 
 }  // namespace
 
-extern "C" void sub_1406867e0(Actor* a1, bool restoreFromSaved /* src: GUESS (low) */, PathingTemp** outPathRequest /* src: GUESS (medium) */) {
-    AIProcess* v7 = a1->currentProcess;
-    if (!v7)
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_1406867e0(Actor* pathActor /* src: GUESS (low) */, bool restoreFromSaved /* src: GUESS (low) */, PathingTemp** outPathRequest /* src: GUESS (medium) */) {
+    AIProcess* aiProcess = pathActor->currentProcess;
+    if (!aiProcess)
         return;
 
-    if (((a1->formFlags >> 11) & 1) != 0)
+    if (((pathActor->formFlags >> 11) & 1) != 0)
         return;
 
-    unsigned int state = (a1->actorState1.lifeState & 0x3C000u) - 0xC000u;
+    unsigned int state = (pathActor->actorState1.lifeState & 0x3C000u) - 0xC000u;
     if ((state & 0xFFFEFFFFu) == 0)
         return;
 
     if (!restoreFromSaved) {
-        AIProcess_ComputeLastTimeProcessed((char*)v7);
-        if (TESObjectREFR_GetRefPersists((char*)a1))
-            a1->currentProcess->UpdateMissedPackages(a1, 0);
-        AIProcess_CheckforNewPackage((long long*)a1->currentProcess, a1, 0);
-        v7 = a1->currentProcess;
+        AIProcess_ComputeLastTimeProcessed((char*)aiProcess);
+        if (TESObjectREFR_GetRefPersists((char*)pathActor))
+            pathActor->currentProcess->UpdateMissedPackages(pathActor, 0);
+        AIProcess_CheckforNewPackage((long long*)pathActor->currentProcess, pathActor, 0);
+        aiProcess = pathActor->currentProcess;
     }
 
-    TESPackage* v8 = v7->currentPackage.package;
+    TESPackage* activePackage = aiProcess->currentPackage.package;
     if (((Main*)appMain)->onIdle == 0)
-        a1->package = v8;
+        pathActor->package = activePackage;
 
     if (restoreFromSaved) {
-        v8 = a1->package;
-        AIProcess_SetCurrentPackage((char*)v7, v8, a1);
+        activePackage = pathActor->package;
+        AIProcess_SetCurrentPackage((char*)aiProcess, activePackage, pathActor);
     }
 
-    if (v8) {
-        PackageProcedureNodeState* v9 = (PackageProcedureNodeState*)AIProcess_GetActorPackage(a1->currentProcess);
-        char v10 = v8->packData.packType;
-        if (v9 && v10 == 0x12) {
+    if (activePackage) {
+        PackageProcedureNodeState* procedureNode = (PackageProcedureNodeState*)AIProcess_GetActorPackage(pathActor->currentProcess);
+        char packageType = activePackage->packData.packType;
+        if (procedureNode && packageType == 0x12) {
             VisitProceduresInitActorLocation visitor;
-            AIProcess_VisitProcedureTree(a1->currentProcess, a1, (char*)v9, &visitor, appTimer_2, true, false);
-            IAIWorldLocation* v13 = (IAIWorldLocation*)visitor.unk08;
-            if (v13) {
-                NiPoint3* v14 = v13->GetLocationCoord();
+            AIProcess_VisitProcedureTree(pathActor->currentProcess, pathActor, (char*)procedureNode, &visitor, appTimer_2, true, false);
+            IAIWorldLocation* worldLocation = (IAIWorldLocation*)visitor.unk08;
+            if (worldLocation) {
+                NiPoint3* locationCoord = worldLocation->GetLocationCoord();
                 float pos[4];
-                pos[0] = v14->x;
-                pos[1] = v14->y;
-                pos[2] = v14->z;
-                TESObjectCELL* v15 = (TESObjectCELL*)v13->GetParentCell();
-                TESWorldSpace* v17 = (TESWorldSpace*)((void* (*)(void*))(*(IAIWorldLocation_vtbl**)v13)->GetWorldSpace)(v13);
-                bool v18 = false;
-                if (visitor.byte1C && (v15 || v17)) {
-                    TempRec temp59(Pathing_pInstance, pos, (void*)v15, (void*)v17);
+                pos[0] = locationCoord->x;
+                pos[1] = locationCoord->y;
+                pos[2] = locationCoord->z;
+                TESObjectCELL* parentCell = (TESObjectCELL*)worldLocation->GetParentCell();
+                TESWorldSpace* worldSpace = (TESWorldSpace*)((void* (*)(void*))(*(IAIWorldLocation_vtbl**)worldLocation)->GetWorldSpace)(worldLocation);
+                bool handled = false;
+                if (visitor.byte1C && (parentCell || worldSpace)) {
+                    TempRec temp59(Pathing_pInstance, pos, (void*)parentCell, (void*)worldSpace);
                     BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580((char*)&temp59.r);
                     unsigned char ok;
                     ok = ((unsigned char (*)(char*))BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580)((char*)&temp59.r);
                 }
-                if (visitor.byte1C && (v15 || v17)) {
-                    TempRec temp59(Pathing_pInstance, pos, (void*)v15, (void*)v17);
+                if (visitor.byte1C && (parentCell || worldSpace)) {
+                    TempRec temp59(Pathing_pInstance, pos, (void*)parentCell, (void*)worldSpace);
                     if (((unsigned char (*)(char*))BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580)((char*)&temp59.r)) {
                         PathingTemp stackReq;
                         RefPtr reqPtr;
@@ -288,13 +289,13 @@ extern "C" void sub_1406867e0(Actor* a1, bool restoreFromSaved /* src: GUESS (lo
                             reqPtr.p = &stackReq;
                         }
 
-                        float radius = ((float (*)(void*))(*(IAIWorldLocation_vtbl**)v13)->GetRadius)(v13);
+                        float radius = ((float (*)(void*))(*(IAIWorldLocation_vtbl**)worldLocation)->GetRadius)(worldLocation);
                         float maxRad = kFloat_5000;
                         if (radius > maxRad)
                             radius = maxRad;
 
                         {
-                            TempRec temp60(Pathing_pInstance, pos, (void*)v15, (void*)v17);
+                            TempRec temp60(Pathing_pInstance, pos, (void*)parentCell, (void*)worldSpace);
                             BSPathingLocation_assign(&reqPtr.p->rec10, &temp60.r);
                         }
 
@@ -302,14 +303,14 @@ extern "C" void sub_1406867e0(Actor* a1, bool restoreFromSaved /* src: GUESS (lo
                         reqPtr.p->f134 = radius;
                         reqPtr.p->b138 = visitor.byte1D;
 
-                        TESRace* proc1f8 = a1->race;
+                        TESRace* proc1f8 = pathActor->race;
                         if (((proc1f8->data.flags >> 8) & 1) != 0)
                             ((Struct_1406867e0_p*)reqPtr.p)->unkD0 |= 0x10u;
                         else
                             ((Struct_1406867e0_p*)reqPtr.p)->unkD0 &= ~0x10u;
 
                         PathingTemp* rsiReq = reqPtr.p;
-                        if (Actor_IsAllowedToSwim(a1))
+                        if (Actor_IsAllowedToSwim(pathActor))
                             ((Struct_1406867e0_p*)rsiReq)->unkD0 |= 0x20u;
                         else
                             ((Struct_1406867e0_p*)rsiReq)->unkD0 &= ~0x20u;
@@ -317,43 +318,43 @@ extern "C" void sub_1406867e0(Actor* a1, bool restoreFromSaved /* src: GUESS (lo
                         bool hasA3 = (outPathRequest != nullptr);
                         if (!outPathRequest)
                             Pathing_pInstance->FindClosePoint((PathingQueryObject**)&reqPtr.p, pos);
-                        v18 = hasA3;
+                        handled = hasA3;
                     }
                 }
-                if (!v18) {
-                    ExtraDataList_AddBadPositionExtra((char*)&a1->extraList);
-                    float z = a1->GetHeading(0);
-                    if (v15 || v17) {
-                        Actor_WarpTo(a1, (long long)pos, z, 0.0f, (long long)v15, (long long)v17, 0);
-                        a1->WarpFollowers(pos, z, 0.0f, v15, v17, 1, 0);
+                if (!handled) {
+                    ExtraDataList_AddBadPositionExtra((char*)&pathActor->extraList);
+                    float z = pathActor->GetHeading(0);
+                    if (parentCell || worldSpace) {
+                        Actor_WarpTo(pathActor, (long long)pos, z, 0.0f, (long long)parentCell, (long long)worldSpace, 0);
+                        pathActor->WarpFollowers(pos, z, 0.0f, parentCell, worldSpace, 1, 0);
                     }
-                    Actor_UpdatePackageStartLocation(a1);
+                    Actor_UpdatePackageStartLocation(pathActor);
                 }
             } else {
-                IAIWorldLocationHandle* v28 = (IAIWorldLocationHandle*)visitor.unk10;
-                if (v28) {
-                    Struct_1406867e0_v29* v29 = (Struct_1406867e0_v29*)a1->currentProcess->GetInstanceDataThatIsRunning();
-                    TESQuest* v30 = v8->ownerQuest;
+                IAIWorldLocationHandle* handleLocation = (IAIWorldLocationHandle*)visitor.unk10;
+                if (handleLocation) {
+                    Struct_1406867e0_v29* instanceData = (Struct_1406867e0_v29*)pathActor->currentProcess->GetInstanceDataThatIsRunning();
+                    TESQuest* questOwner = activePackage->ownerQuest;
                     void* ctx[3];
-                    ctx[0] = a1;
-                    ctx[1] = &v29->unk08;
-                    ctx[2] = v30;
-                    void** v31 = (void**)v28->AllocateLocation(ctx);
-                    Opaque_1406867e0_v32* v32 = (Opaque_1406867e0_v32*)((void* (*)(void*))(*(const IAIWorldLocation_vtbl**)v31)->GetLocationCoord)(v31);
+                    ctx[0] = pathActor;
+                    ctx[1] = &instanceData->unk08;
+                    ctx[2] = questOwner;
+                    void** allocatedLoc = (void**)handleLocation->AllocateLocation(ctx);
+                    Opaque_1406867e0_v32* allocatedCoord = (Opaque_1406867e0_v32*)((void* (*)(void*))(*(const IAIWorldLocation_vtbl**)allocatedLoc)->GetLocationCoord)(allocatedLoc);
                     float z;
-                    if (((unsigned char (*)(void*))(*(const BGSAIWorldLocationRefRadius_vtbl**)v31)->GetPathingShouldOrientAtEnd)(v31))
-                        z = ((float (*)(void*))(*(const IAIWorldLocation_vtbl**)v31)->GetOrientation)(v31);
+                    if (((unsigned char (*)(void*))(*(const BGSAIWorldLocationRefRadius_vtbl**)allocatedLoc)->GetPathingShouldOrientAtEnd)(allocatedLoc))
+                        z = ((float (*)(void*))(*(const IAIWorldLocation_vtbl**)allocatedLoc)->GetOrientation)(allocatedLoc);
                     else
-                        z = a1->GetHeading(0);
-                    long long v33 = (long long)((IAIWorldLocation*)v31)->GetParentCell();
-                    long long v34 = ((long long (*)(void*))(*(const IAIWorldLocation_vtbl**)v31)->GetWorldSpace)(v31);
-                    ExtraDataList_AddBadPositionExtra((char*)&a1->extraList);
-                    if ((v33 || v34) &&
-                        (!a1->IsMountedBy((Actor*)g_pPlayer) ||
+                        z = pathActor->GetHeading(0);
+                    long long allocCell = (long long)((IAIWorldLocation*)allocatedLoc)->GetParentCell();
+                    long long allocWorld = ((long long (*)(void*))(*(const IAIWorldLocation_vtbl**)allocatedLoc)->GetWorldSpace)(allocatedLoc);
+                    ExtraDataList_AddBadPositionExtra((char*)&pathActor->extraList);
+                    if ((allocCell || allocWorld) &&
+                        (!pathActor->IsMountedBy((Actor*)g_pPlayer) ||
                          ((((PlayerCharacter*)g_pPlayer)->playerFlags.goToJailQueued & 1) == 0 && (((PlayerCharacter*)g_pPlayer)->playerFlags.escaping & 2) == 0))) {
-                        Actor_WarpActorAndFollowers_845f0(a1, v32, z, 0.0f, v33, v34, 1, 0, 0);
+                        Actor_WarpActorAndFollowers_845f0(pathActor, allocatedCoord, z, 0.0f, allocCell, allocWorld, 1, 0, 0);
                     }
-                    u64* v37 = ((unsigned long long* (*)(void*))(*(const IAIWorldLocation_vtbl**)v31)->QType)(v31);
+                    u64* qTypePtr = ((unsigned long long* (*)(void*))(*(const IAIWorldLocation_vtbl**)allocatedLoc)->QType)(allocatedLoc);
                     if (AIProcess_ProcessLand_High_guard > boot_tls2a08) {
                         crt_Init_thread_header(&AIProcess_ProcessLand_High_guard);
                         if (AIProcess_ProcessLand_High_guard == -1) {
@@ -367,11 +368,11 @@ extern "C" void sub_1406867e0(Actor* a1, bool restoreFromSaved /* src: GUESS (lo
                         }
                     }
                     unsigned int hash;
-                    BSCRC32_CRC_8Bytes(&hash, *v37);
+                    BSCRC32_CRC_8Bytes(&hash, *qTypePtr);
                     if (AIProcess_ProcessLand_High_static_ptr_2) {
                         Struct_1406867e0_entry* entry = &((Struct_1406867e0_entry*)AIProcess_ProcessLand_High_static_ptr_2)[(hash & (unsigned int)(AIProcess_ProcessLand_High_static_qword - 1))];
                         if (entry->unk10) {
-                            unsigned long long key = *v37;
+                            unsigned long long key = *qTypePtr;
                             Opaque_140669920_sentinel* sentinel = (Opaque_140669920_sentinel*)AIProcess_ProcessLand_High_static_ptr;
                             while (entry->unk00 != key) {
                                 entry = entry->unk10;
@@ -380,36 +381,36 @@ extern "C" void sub_1406867e0(Actor* a1, bool restoreFromSaved /* src: GUESS (lo
                             }
                             BSTDerivedCreator* handler = (BSTDerivedCreator*)entry->unk08;
                             if (handler)
-                                handler->Destroy(v31);
+                                handler->Destroy(allocatedLoc);
                         }
                     }
                 done_lookup:
-                    Actor_UpdatePackageStartLocation(a1);
+                    Actor_UpdatePackageStartLocation(pathActor);
                 } else {
                     unsigned int h = visitor.handle;
                     HandleGuard guard;
                     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h, &guard.p);
                     if (guard.p) {
-                        Actor_WarpActorAndFollowers_846b0(a1, guard.p, 1, 0, 0);
-                        Actor_UpdatePackageStartLocation(a1);
+                        Actor_WarpActorAndFollowers_846b0(pathActor, guard.p, 1, 0, 0);
+                        Actor_UpdatePackageStartLocation(pathActor);
                     }
                 }
             }
-        } else if (v10 > 2 && !((unsigned char (*)(char*, char*, void*, float, char))(*(TESPackage_vtbl**)v8)->IsActorAtLocation)((char*)v8, (char*)a1, nullptr, kFloat_Neg1, 0)) {
-            long long v42 = (long long)v8->GetLocationCell(a1, 0, 0);
-            long long v43 = (long long)v8->GetLocationWorld(a1, 0, 0);
-            ExtraDataList_AddBadPositionExtra((char*)&a1->extraList);
-            if (v42 || v43) {
-                PackageLocation* v44 = v8->packLoc;
-                if (v44 && PackageLocation_GetLocType((char*)v44) != 1) {
+        } else if (packageType > 2 && !((unsigned char (*)(char*, char*, void*, float, char))(*(TESPackage_vtbl**)activePackage)->IsActorAtLocation)((char*)activePackage, (char*)pathActor, nullptr, kFloat_Neg1, 0)) {
+            long long cellRecord = (long long)activePackage->GetLocationCell(pathActor, 0, 0);
+            long long worldValue = (long long)activePackage->GetLocationWorld(pathActor, 0, 0);
+            ExtraDataList_AddBadPositionExtra((char*)&pathActor->extraList);
+            if (cellRecord || worldValue) {
+                PackageLocation* packLocation = activePackage->packLoc;
+                if (packLocation && PackageLocation_GetLocType((char*)packLocation) != 1) {
                     unsigned int buf[4];
-                    unsigned* v45 = v8->GetLocationCoord(buf, (long long*)a1, nullptr);
-                    Actor_WarpActorAndFollowers_845f0(a1, v45, 0.0f, 0.0f, v42, v43, 1, 0, 0);
-                    Actor_UpdatePackageStartLocation(a1);
+                    unsigned* coordPtr = activePackage->GetLocationCoord(buf, (long long*)pathActor, nullptr);
+                    Actor_WarpActorAndFollowers_845f0(pathActor, coordPtr, 0.0f, 0.0f, cellRecord, worldValue, 1, 0, 0);
+                    Actor_UpdatePackageStartLocation(pathActor);
                 }
             }
         }
     }
 
-    Actor_UnlockLockDoorsProcedure(a1);
+    Actor_UnlockLockDoorsProcedure(pathActor);
 }

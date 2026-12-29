@@ -463,6 +463,7 @@ BSShadowDirectionalLight* BSShadowDirectionalLight::Construct(unsigned count /* 
 }
 
 // sub_14157e8f0  name: BSShadowDirectionalLight::~BSShadowDirectionalLight  // src: GUESS (confidence: high) (resets vtable, clears arrays and refcounts, then tail-calls BSShadowLight::~BSShadowLight)
+// locals: src: GUESS (confidence: medium) (named from their use)
 __int64 BSShadowDirectionalLight::Destruct() {
     SKD_FN(14157e8f0);
     BSShadowDirectionalLight* a = this;
@@ -491,9 +492,9 @@ __int64 BSShadowDirectionalLight::Destruct() {
         a->fullFrustumCullingProcessArray.size = 0;
     }
     ((void (*)())BSTArrayHeapAllocator_dtor)();
-    NiCamera* rc2 = a->fullFrustumCamera;
-    if (rc2 && _InterlockedExchangeAdd((volatile long*)rc2 + 2, -1) == 1)
-        rc2->DeleteThis();
+    NiCamera* cameraRef = a->fullFrustumCamera;
+    if (cameraRef && _InterlockedExchangeAdd((volatile long*)cameraRef + 2, -1) == 1)
+        cameraRef->DeleteThis();
     return (__int64)((BSShadowLight*)this)->Destruct_14155c590();
 }
 
@@ -661,6 +662,7 @@ void BSShadowDirectionalLight::UpdateFullFrustumCulling(char** contextTable /* s
 }
 
 // sub_141581e90  name: BSShadowDirectionalLight::~BSShadowDirectionalLight  // src: COMMONLIB (vtable slot 0x0: ~BSShadowDirectionalLight() override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // BSShadowDirectionalLight-style teardown with optional deleting-dtor tail (sub_141581e90).
 void* BSShadowDirectionalLight::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141581e90);
@@ -689,9 +691,9 @@ void* BSShadowDirectionalLight::DeletingDtor(unsigned int flags /* src: GUESS (m
     }
     BSTArrayBase_dtor_e0ca0(&base->fullFrustumCullingProcessArray.size);
     BSTArrayHeapAllocator_dtor(&base->fullFrustumCullingProcessArray);
-    NiCamera* v9 = this->fullFrustumCamera;  // src: GUESS (low)
-    if (v9 && _InterlockedExchangeAdd((volatile long*)v9 + 2, -1) == 1)
-        v9->DeleteThis();
+    NiCamera* lastCamera = this->fullFrustumCamera;  // src: GUESS (low)
+    if (lastCamera && _InterlockedExchangeAdd((volatile long*)lastCamera + 2, -1) == 1)
+        lastCamera->DeleteThis();
     BSShadowLight_dtor_5c590((BSShadowLight*)base);
     if (flags & 1)
         operator_delete_sized(base, 0x5b8);

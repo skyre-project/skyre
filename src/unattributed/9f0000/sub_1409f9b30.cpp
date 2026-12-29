@@ -30,6 +30,7 @@ struct LockGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1409f9b30(BSTEventSource* self /* src: GUESS (high) */, unsigned long long target /* src: GUESS (medium) */) {
     if (target) {
         unsigned long long targetSlot = target;  // src: GUESS (medium) copy whose address is passed to sub_14071d340
@@ -38,13 +39,13 @@ extern "C" void sub_1409f9b30(BSTEventSource* self /* src: GUESS (high) */, unsi
         if (self->notifying) {
             unsigned foundIdx30 = 0xFFFFFFFFu;  // src: GUESS (medium) index found in list at +0x30
             unsigned count30 = self->pendingUnregisters.size;  // src: GUESS (medium) element count of list at +0x30
-            unsigned i30 = 0;  // src: GUESS (medium) loop index
+            unsigned unregisterIndex = 0;  // src: GUESS (medium) loop index
             if (count30) {
                 while (foundIdx30 == 0xFFFFFFFFu) {
-                    if (((unsigned long long*)self->pendingUnregisters.data)[i30] == target)
-                        foundIdx30 = i30;
-                    i30 = i30 + 1;
-                    if (i30 >= count30) {
+                    if (((unsigned long long*)self->pendingUnregisters.data)[unregisterIndex] == target)
+                        foundIdx30 = unregisterIndex;
+                    unregisterIndex = unregisterIndex + 1;
+                    if (unregisterIndex >= count30) {
                         if (foundIdx30 != 0xFFFFFFFFu) break;
                         goto LABEL_9;
                     }
@@ -57,12 +58,12 @@ extern "C" void sub_1409f9b30(BSTEventSource* self /* src: GUESS (high) */, unsi
         } else {
             int foundIdx10 = -1;  // src: GUESS (medium) index found in list at +0x10
             unsigned count10 = self->sinks.size;  // src: GUESS (medium) element count of list at +0x10
-            unsigned i10 = 0;  // src: GUESS (medium) loop index
+            unsigned sinkIndex = 0;  // src: GUESS (medium) loop index
             if (count10) {
                 while (foundIdx10 == -1) {
-                    if (((unsigned long long*)self->sinks.data)[i10] == target)
-                        foundIdx10 = i10;
-                    if (++i10 >= count10) {
+                    if (((unsigned long long*)self->sinks.data)[sinkIndex] == target)
+                        foundIdx10 = sinkIndex;
+                    if (++sinkIndex >= count10) {
                         if (foundIdx10 == -1) goto LABEL_17;
                         break;
                     }
@@ -73,12 +74,12 @@ extern "C" void sub_1409f9b30(BSTEventSource* self /* src: GUESS (high) */, unsi
     LABEL_17: {
         unsigned foundIdx18 = 0xFFFFFFFFu;  // src: GUESS (medium) index found in list at +0x18
         unsigned count18 = self->pendingRegisters.size;  // src: GUESS (medium) element count of list at +0x28
-        unsigned i18 = 0;  // src: GUESS (medium) loop index
+        unsigned registerIndex = 0;  // src: GUESS (medium) loop index
         if (count18) {
             while (foundIdx18 == 0xFFFFFFFFu) {
-                if (((unsigned long long*)self->pendingRegisters.data)[i18] == target)
-                    foundIdx18 = i18;
-                if (++i18 >= count18) {
+                if (((unsigned long long*)self->pendingRegisters.data)[registerIndex] == target)
+                    foundIdx18 = registerIndex;
+                if (++registerIndex >= count18) {
                     if (foundIdx18 == 0xFFFFFFFFu) goto LABEL_26;
                     break;
                 }

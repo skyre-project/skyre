@@ -70,9 +70,9 @@ struct LockHolder {
 // Parameter names are placeholders for the call's arguments; the last three are passed through unchanged.
 extern "C" unsigned int sub_1411f3580(long long* ownerPtr /* src: GUESS (medium) */,
                                       u64* keyPtr /* src: GUESS (medium) */,
-                                      long long arg3 /* src: GUESS (low) */,
-                                      long long arg4 /* src: GUESS (low) */,
-                                      Struct_1411f6c20* arg5 /* src: GUESS (low) */) {
+                                      long long rayOrigin /* src: GUESS (low) */,
+                                      long long rayDirection /* src: GUESS (low) */,
+                                      Struct_1411f6c20* rayResult /* src: GUESS (low) */) {
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index
     TagScope tag((int*)(((char**)__readgsqword(0x58))[tlsIndex] + 0x768), 0x4E);  // src: GUESS (medium) scoped TLS flag override
     Struct_1411f3580* owner = (Struct_1411f3580*)*ownerPtr;  // src: GUESS (medium)
@@ -94,7 +94,7 @@ extern "C" unsigned int sub_1411f3580(long long* ownerPtr /* src: GUESS (medium)
                     _InterlockedIncrement((volatile long*)&entry->unk28);  // take a reference before the lock is dropped
                     entryRef.p = (char*)entry;
                 }
-                result = PathingTaskData_GetRayCastPath(entryRef.p, (void*)arg3, (void*)arg4, arg5);
+                result = PathingTaskData_GetRayCastPath(entryRef.p, (void*)rayOrigin, (void*)rayDirection, rayResult);
                 break;
             }
             node = (Struct_1411f3580_node*)node->unk10;

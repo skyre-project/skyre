@@ -8,5 +8,5 @@
 
 struct GASFnCall;  // classhdr: method type
 struct GASRectangleProto {
-    static SKD_METHOD void ToString(GASFnCall* a1);     // sub_140da75e0
+    static SKD_METHOD void ToString(GASFnCall* fnCall /* src: GUESS (medium) */);     // sub_140da75e0
 };

@@ -15,7 +15,7 @@ struct BGSUnloadedFormBuffer {
     SKD_METHOD unsigned int GetUncompressedSize();      // sub_14063b2a0
     SKD_METHOD int GetOverhead();                       // sub_14063b320
     SKD_METHOD unsigned int CopyData(void* dst /* src: GUESS (medium) */, unsigned int dstCap /* src: GUESS (medium) */); // sub_14063ac50
-    SKD_METHOD void FillLoadFormBuffer(BGSLoadFormBuffer* a2); // sub_14063ad10
+    SKD_METHOD void FillLoadFormBuffer(BGSLoadFormBuffer* loadState /* src: GUESS (medium) */); // sub_14063ad10
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* bufferBuffer;                      // 00  // src: FO4_PDB (confidence: high) BGSUnloadedFormBuffer::Buffer.pBuffer (header byte written in Initialize and read in GetOverhead in both games)

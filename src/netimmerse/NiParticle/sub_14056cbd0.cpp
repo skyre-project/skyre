@@ -52,24 +52,25 @@ struct Functor {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_14056cbd0(Opaque_14056cbd0_shapeA* shapeA /* src: GUESS (medium) */, Opaque_14056cbd0_shapeB* shapeB /* src: GUESS (medium) */) {
     Arr arr;  // src: GUESS (medium) simplex point array
-    float s0[3], s1[3], d[3];  // src: GUESS (medium) support points and probe direction
+    float supportA[3], s1[3], d[3];  // src: GUESS (medium) support points and probe direction
     const float* init = (const float*)g_BSCubeMapCamera_SetFace_float;
     Functor functor;  // src: GUESS (medium) vtable + holder pair passed to the allocator
 
-    CombatUtilities_CalculateMovementAngle(s0, shapeA, g_BSCubeMapCamera_SetFace_float);
+    CombatUtilities_CalculateMovementAngle(supportA, shapeA, g_BSCubeMapCamera_SetFace_float);
     d[0] = -init[0];
     d[1] = -init[1];
     d[2] = -init[2];
     CapsuleSupportPoint(s1, shapeB, d);
-    float z = s0[2] - s1[2];  // src: GUESS (low) difference component
-    float y = s0[1] - s1[1];  // src: GUESS (low) difference component
+    float z = supportA[2] - s1[2];  // src: GUESS (low) difference component
+    float y = supportA[1] - s1[1];  // src: GUESS (low) difference component
     functor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.holder = &arr;
     unsigned idx = BSTArrayBase_AddUninitialized(&arr.size, &functor, arr.cap, 12);
     float* e = (float*)(arr.data + 12ull * idx);
-    e[0] = s0[0] - s1[0];
+    e[0] = supportA[0] - s1[0];
     e[1] = y;
     e[2] = z;
 
@@ -85,16 +86,16 @@ extern "C" bool sub_14056cbd0(Opaque_14056cbd0_shapeA* shapeA /* src: GUESS (med
     char state = 0xFF;  // src: GUESS (medium) 0xFF = still searching
     unsigned i = 0;  // src: GUESS (high) refinement step counter
     while (i < 0x14) {
-        CombatUtilities_CalculateMovementAngle(s0, shapeA, dir);
+        CombatUtilities_CalculateMovementAngle(supportA, shapeA, dir);
         float nd[3];  // src: GUESS (medium) negated direction for shape B
         nd[0] = -dirX;
         nd[1] = -dirY;
         nd[2] = -dirZ;
         CapsuleSupportPoint(s1, shapeB, nd);
-        float p2 = s0[2] - s1[2];  // src: GUESS (low) new point z
-        float p1 = s0[1] - s1[1];  // src: GUESS (low) new point y
-        float p0 = s0[0] - s1[0];  // src: GUESS (low) new point x
-        if (dirY * p1 + p0 * dirX + dirZ * p2 < 0.0f) {
+        float deltaZ = supportA[2] - s1[2];  // src: GUESS (low) new point z
+        float deltaY = supportA[1] - s1[1];  // src: GUESS (low) new point y
+        float deltaX = supportA[0] - s1[0];  // src: GUESS (low) new point x
+        if (dirY * deltaY + deltaX * dirX + dirZ * deltaZ < 0.0f) {
             state = 0;
             break;
         }
@@ -104,9 +105,9 @@ extern "C" bool sub_14056cbd0(Opaque_14056cbd0_shapeA* shapeA /* src: GUESS (med
         functor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
         if (k != 0xFFFFFFFFu) {
             float* q = (float*)(arr.data + 12ull * k);
-            q[0] = p0;
-            q[1] = p1;
-            q[2] = p2;
+            q[0] = deltaX;
+            q[1] = deltaY;
+            q[2] = deltaZ;
         }
         if (GJKDoSimplex(&arr, dir))
             state = 1;

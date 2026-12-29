@@ -5,13 +5,14 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0: BSTArrayBase::FreeBuffer
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1401afac0(clib::BSTArray<void>* self /* src: GUESS (medium) */) {
     try {
         if (self->data) {
             BSTArrayHeapAllocator_Deallocate(self);
-            int* field10 = (int*)((char*)self + 0x10);  // src: GUESS (low)
-            *field10 = 0;
-            BSTArrayBase_dtor_e0ca0(field10);
+            int* allocatorField = (int*)((char*)self + 0x10);  // src: GUESS (low)
+            *allocatorField = 0;
+            BSTArrayBase_dtor_e0ca0(allocatorField);
         } else {
             BSTArrayBase_dtor_e0ca0((char*)self + 0x10);
         }

@@ -32,10 +32,10 @@ struct Pair {
 };
 }
 
-extern "C" char sub_140376e90(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* refObject /* src: GUESS (medium) (the script function's reference, handed on whole) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* script /* src: GUESS (low) */, double* a7, int* offOut /* src: GUESS (low) */) {
+extern "C" char sub_140376e90(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* refObject /* src: GUESS (medium) (the script function's reference, handed on whole) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* script /* src: GUESS (low) */, double* a7, int* offOut /* src: GUESS (low) */) {
     (void)a7;
     long long collected = 0;  // src: GUESS (medium) (out-param filled by ParseParameters)
-    char ok = Script_ParseParameters(self, (char*)data, offOut, refObject, a4, a5, script, &collected);  // src: GUESS (low)
+    char ok = Script_ParseParameters(self, (char*)data, offOut, refObject, secondRef, scriptObj, script, &collected);  // src: GUESS (low)
     if (ok) {
         Pair list;  // src: GUESS (medium) (intrusive list of collected entries)
         list.head = 0;

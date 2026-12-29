@@ -51,6 +51,7 @@ struct Functor {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned sub_14055a530(unsigned* outPick /* src: GUESS (high) */,
                                   Struct_14055a530_list* list /* src: GUESS (high) */,
                                   char skipSet /* src: GUESS (medium) */,
@@ -62,11 +63,11 @@ extern "C" unsigned sub_14055a530(unsigned* outPick /* src: GUESS (high) */,
     scrap.cap = 0;
     unsigned(&idxArr)[2] = scrap.idxArr;
     BSTArrayBase_ctor(idxArr);
-    Functor f1;
-    f1.vt = vtbl_1417efb40;
-    f1.arr = &scrap;
-    BSTArrayBase_InitialReserve(idxArr, &f1, count, 4);
-    f1.vt = vtbl_1417e1408;
+    Functor reserveAlloc;
+    reserveAlloc.vt = vtbl_1417efb40;
+    reserveAlloc.arr = &scrap;
+    BSTArrayBase_InitialReserve(idxArr, &reserveAlloc, count, 4);
+    reserveAlloc.vt = vtbl_1417e1408;
 
     bool found = false;  // src: GUESS (medium)
     int index = 0;  // src: GUESS (medium)
@@ -76,11 +77,11 @@ extern "C" unsigned sub_14055a530(unsigned* outPick /* src: GUESS (high) */,
         void** stop = liveCount ? (void**)(&((unsigned long long*)list->unk00)[liveCount]) : nullptr;  // src: GUESS (medium)
         if (cur == stop) break;
         if ((!skipSet || index != skipIndex) && ((BSIMusicTrack*)(*cur))->TestCanPlay()) {
-            Functor f2;
-            f2.vt = vtbl_1417efb40;
-            f2.arr = &scrap;
-            unsigned slot = BSTArrayBase_AddUninitialized(idxArr, &f2, scrap.cap, 4);  // src: GUESS (medium)
-            f2.vt = vtbl_1417e1408;
+            Functor appendAlloc;
+            appendAlloc.vt = vtbl_1417efb40;
+            appendAlloc.arr = &scrap;
+            unsigned slot = BSTArrayBase_AddUninitialized(idxArr, &appendAlloc, scrap.cap, 4);  // src: GUESS (medium)
+            appendAlloc.vt = vtbl_1417e1408;
             if (slot != 0xFFFFFFFFu)
                 scrap.data[slot] = index;
             found = true;

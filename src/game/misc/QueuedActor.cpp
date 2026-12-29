@@ -188,9 +188,9 @@ void QueuedActor::ProcessHandleTarget() {
 // sub_140198870  name: QueuedActor::QueueAdditionalAnimations  // src: LE_MAP (?QueueAdditionalAnimations@QueuedActor@@MAEXABVBSFixedString@@AAV?$BSAutoQueuedResourceCollection@VQueuedHandles@BShkbHkxDB@@@@@Z, matched by vtable slot 0x19 of QueuedActor +2 more)
 // sub_140198870 -- for a '>'-type (character) queued ref, gather its animation event lists
 // (sub_1407da610 for groups 0x174 and 0x43) into a scrap array, lazily create the event sink
-// controller (sub_140bc5560 into param_3+8), and feed each 0xc-byte event through it
+// controller (sub_140bc5560 into eventHolder+8), and feed each 0xc-byte event through it
 // (sub_140bc5630). Releases the resolved ref.
-void QueuedActor::QueueAdditionalAnimations(void* param_2 /* src: GUESS (low) */, Struct_140198870* param_3 /* src: GUESS (low) */) {
+void QueuedActor::QueueAdditionalAnimations(void* eventContext /* src: GUESS (low) */, Struct_140198870* eventHolder /* src: GUESS (low) */) {
     SKD_FN(140198870);
     unsigned handleWords[2];  // src: GUESS (medium) (input handle for GetSmartPointer)
     handleWords[0] = this->refHandle;
@@ -216,24 +216,24 @@ void QueuedActor::QueueAdditionalAnimations(void* param_2 /* src: GUESS (low) */
             unsigned(&arr)[2] = sa.arr;
             BSTArrayBase_ctor(arr);
             unsigned animGroupA = 0x174;  // src: GUESS (medium) (animation group id)
-            charRef->SendAnimationEvent((char*)param_2, (int*)&animGroupA, (char*)&sa);
+            charRef->SendAnimationEvent((char*)eventContext, (int*)&animGroupA, (char*)&sa);
             unsigned animGroupB = 0x43;  // src: GUESS (medium) (animation group id)
-            charRef->SendAnimationEvent((char*)param_2, (int*)&animGroupB, (char*)&sa);
+            charRef->SendAnimationEvent((char*)eventContext, (int*)&animGroupB, (char*)&sa);
 
             unsigned long long eventIdx = 0;  // src: GUESS (high) (loop index over events)
             if (arr[0] != 0) {
                 do {
                     long long eventBase = st.data;  // src: GUESS (medium) (start of 0xc-byte event array)
-                    if (param_3->unk08 == nullptr) {
+                    if (eventHolder->unk08 == nullptr) {
                         BShkbHkxDB__QueuedHandles* ctrlMem = (BShkbHkxDB__QueuedHandles*)MMAlloc(0x98);  // src: GUESS (medium) (allocation for controller) [retyped ctrlMem -> BShkbHkxDB__QueuedHandles: GUESS (confidence: low), read off the code]
                         long long* newCtrl = 0;  // src: GUESS (medium) (new event sink controller)
                         if (ctrlMem != 0)
-                            newCtrl = (long long*)BShkbHkxDB_QueuedHandles_ctor_c5560((long long)ctrlMem, param_3->unk18, param_3->unk10);  // retail 0x140198989: r8 = param_3+0x10
-                        long long* oldCtrl = (long long*)param_3->unk08;  // src: GUESS (medium) (previous controller)
+                            newCtrl = (long long*)BShkbHkxDB_QueuedHandles_ctor_c5560((long long)ctrlMem, eventHolder->unk18, eventHolder->unk10);  // retail 0x140198989: r8 = eventHolder+0x10
+                        long long* oldCtrl = (long long*)eventHolder->unk08;  // src: GUESS (medium) (previous controller)
                         if (newCtrl != oldCtrl) {
                             if (newCtrl != 0)
                                 _InterlockedExchangeAdd((long*)(newCtrl + 1), 1);
-                            param_3->unk08 = newCtrl;
+                            eventHolder->unk08 = newCtrl;
                             if (oldCtrl != 0) {
                                 long prevCount = _InterlockedExchangeAdd((long*)(oldCtrl + 1), -1);  // src: GUESS (medium) (refcount before release)
                                 if ((int)prevCount == 1)
@@ -241,7 +241,7 @@ void QueuedActor::QueueAdditionalAnimations(void* param_2 /* src: GUESS (low) */
                             }
                         }
                     }
-                    BShkbHkxDB_QueuedHandles_AddRequest_c5630((long long)param_3->unk08, eventBase + eventIdx * 0xc, 0, 0, 0);
+                    BShkbHkxDB_QueuedHandles_AddRequest_c5630((long long)eventHolder->unk08, eventBase + eventIdx * 0xc, 0, 0, 0);
                     ++eventIdx;
                     releaseRef = (long long)resolvedRef;
                 } while ((unsigned)eventIdx < arr[0]);

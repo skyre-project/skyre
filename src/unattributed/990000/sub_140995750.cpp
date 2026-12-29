@@ -75,13 +75,13 @@ struct Slot {
 };
 }  // namespace
 
-extern "C" int sub_140995750(clib::BSTScatterTableBody* a1, void*** a2) {
+extern "C" int sub_140995750(clib::BSTScatterTableBody* hashTable /* src: GUESS (medium) */, void*** contextSlot /* src: GUESS (medium) */) {
     Slot* end = nullptr;
     Slot* cur = nullptr;
     Slot* limit = nullptr;
-    Slot* table = (Slot*)a1->entries;
+    Slot* table = (Slot*)hashTable->entries;
     if (table) {
-        limit = table + a1->capacity;
+        limit = table + hashTable->capacity;
         bool found = false;
         cur = table;
         do {
@@ -93,12 +93,12 @@ extern "C" int sub_140995750(clib::BSTScatterTableBody* a1, void*** a2) {
                 ++cur;
         } while (!found);
         if (table) {
-            end = table + a1->capacity;
+            end = table + hashTable->capacity;
         }
     }
 
     while (cur != end) {
-        Struct_140995750_ctx* ctx = (Struct_140995750_ctx*)*a2;
+        Struct_140995750_ctx* ctx = (Struct_140995750_ctx*)*contextSlot;
         RefObj* item = cur->key;
         if (item->owner == ctx->unk08 && ((uint8_t)(item->flags >> 11) & 1) == 0) {
             SmartPtr sp(item);

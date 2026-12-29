@@ -77,11 +77,11 @@ struct BSPathingStreamSimpleBufferRead : public BSPathingStreamRead {
     SKD_METHOD unsigned int DoRead_1411eb5f0(void* out__p); // sub_1411eb5f0
     SKD_METHOD unsigned int DoRead_1411eb650(uint16_t* out); // sub_1411eb650
     SKD_METHOD unsigned int DoRead_1411eb6b0(uint32_t* out); // sub_1411eb6b0
-    SKD_METHOD unsigned int DoRead_1411eb740(unsigned long long* a2);  // sub_1411eb740
+    SKD_METHOD unsigned int DoRead_1411eb740(unsigned long long* dest /* src: GUESS (medium) */);  // sub_1411eb740
     SKD_METHOD bool DoReadNumericID_1411eb7a0(unsigned int* id); // sub_1411eb7a0
     SKD_METHOD unsigned int DoRead_1411eb620(void* out__p); // sub_1411eb620
     SKD_METHOD unsigned int DoRead_1411eb680(uint16_t* out); // sub_1411eb680
-    SKD_METHOD unsigned int DoRead_1411eb710(unsigned long long* a2);  // sub_1411eb710
+    SKD_METHOD unsigned int DoRead_1411eb710(unsigned long long* dest /* src: GUESS (medium) */);  // sub_1411eb710
     SKD_METHOD unsigned int DoRead_1411eb770(uint32_t* out); // sub_1411eb770
 };
 

@@ -19,9 +19,9 @@ extern "C" long long DAT_143230778;
 extern "C" char DAT_1420dba80[];
 extern "C" char DAT_1420e3108[];
 
-extern "C" char sub_14035c070(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* activator /* src: GUESS (medium) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* arg5 /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* flags /* src: GUESS (low) */, int* outOff /* src: GUESS (medium) */) {
+extern "C" char sub_14035c070(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* activator /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* flags /* src: GUESS (low) */, int* outOff /* src: GUESS (medium) */) {
     int outValue = 0;  // out value filled by sub_140344ca0  // src: GUESS (medium)
-    Script_ParseParameters(self, (char*)data, outOff, activator, arg4, arg5, ctx, &outValue);
+    Script_ParseParameters(self, (char*)data, outOff, activator, secondRef, scriptObj, ctx, &outValue);
     if (activator && ((long long)activator) != g_pPlayer) {
         long long target /* src: GUESS (medium) */ = 0;
         // form type byte 0x3e marks a talking activator, which is used directly

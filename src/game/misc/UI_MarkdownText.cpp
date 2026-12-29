@@ -159,6 +159,7 @@ void UI_MarkdownText::sub_14160e9b0(Opaque_14160e9b0_context* context /* src: GU
 }
 
 // sub_14160eb40  name: UIListLayout::UpdateLayout  // src: GUESS (confidence: low) (accumulates parent-chain offsets, lays out groups vertically with 40px gaps, measures child text and)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14160eb40: layout update across 0x58-byte item groups and their child widgets
 void UI_MarkdownText::UpdateLayout() {
     SKD_FN(14160eb40);
@@ -193,9 +194,9 @@ void UI_MarkdownText::UpdateLayout() {
         size_t childCount = grp->childrenEnd - children;  // src: GUESS (medium)
         for (size_t j = 0; j < childCount; ++j) {  // src: GUESS (medium)
             ChildElem* firstChild = *children;  // src: GUESS (medium)
-            float gx0 = grp->x0;  // src: GUESS (medium)
-            float gy0 = grp->y0;  // src: GUESS (medium)
-            float gx1 = grp->x1;  // src: GUESS (medium)
+            float groupLeft = grp->x0;  // src: GUESS (medium)
+            float groupTop = grp->y0;  // src: GUESS (medium)
+            float groupRight = grp->x1;  // src: GUESS (medium)
             float cw = firstChild->x1 - firstChild->x0;  // src: GUESS (medium)
 
             // text height measured from the string that matches the flag
@@ -211,10 +212,10 @@ void UI_MarkdownText::UpdateLayout() {
             }
 
             float rect[4];  // src: GUESS (medium)
-            rect[0] = gx0;
-            rect[1] = gy0;
-            rect[2] = gx1;
-            rect[3] = gy0 + dy;
+            rect[0] = groupLeft;
+            rect[1] = groupTop;
+            rect[2] = groupRight;
+            rect[3] = groupTop + dy;
 
             ChildElem* child = grp->childrenBegin[j];  // src: GUESS (medium)
             (*(void (**)(void*, float*))(*(char**)child + 0x40))(child, rect);

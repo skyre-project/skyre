@@ -130,10 +130,10 @@ struct FullReq : MidReq {
 
 // sub_1413b85f0  name: CheckEmailRequest::CheckEmailRequest  // src: GUESS (confidence: medium) (placement-new of FullReq with fixed "/accounts/check_email" URL and Accept header)
 // sub_1413b85f0: constructs /accounts/check_email request object
-void* CheckEmailRequest::Construct_1413b85f0(const char* a2, void* email__p) {
+void* CheckEmailRequest::Construct_1413b85f0(const char* path /* src: GUESS (medium) */, void* email__p) {
     SKD_FN(1413b85f0);
     void* self = (void*)this;
     Opaque_1413b85f0_a3* email /* src: GUESS (medium) */ = (Opaque_1413b85f0_a3*)email__p;
     __assume(self != nullptr);
-    return new (self) FullReq(a2, (uint64_t*)email);
+    return new (self) FullReq(path, (uint64_t*)email);
 }

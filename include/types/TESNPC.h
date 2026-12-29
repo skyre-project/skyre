@@ -241,13 +241,13 @@ struct TESNPC : public TESActorBase, public TESRaceForm, public BGSOverridePackC
     clib::BSTArray<void*>* tintLayers;        // 260  BSTArray<Layer*>*
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char SwitchRace(char* a2);               // sub_1403be3c0
+    SKD_METHOD char SwitchRace(char* newRace /* src: GUESS (medium) */);               // sub_1403be3c0
     __declspec(noinline) long long GetUniqueActor();              // sub_1403bf0f0
     SKD_METHOD unsigned long long GetSkin();            // sub_1403bf580
     SKD_METHOD void CalculateBodyTintColor(float* rgbOut /* src: GUESS (high) */, char* effectSource /* src: GUESS (medium) */, bool recompute /* src: GUESS (medium) */); // sub_1403bfe40
     SKD_METHOD void UpdateNeck(void* p__p);             // sub_1403c0080
-    SKD_METHOD bool Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opaque_1403c05c0_a4* a4, TESBoundObject* object, unsigned int a6);           // sub_1403c05c0
-    SKD_METHOD char CalculateDoFavor(Actor* activator, unsigned a3, TESObjectREFR* toActivate, float a5);           // sub_1403c13d0
+    SKD_METHOD bool Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opaque_1403c05c0_a4* a4, TESBoundObject* object, unsigned int itemCount /* src: GUESS (medium) */);           // sub_1403c05c0
+    SKD_METHOD char CalculateDoFavor(Actor* activator, unsigned a3, TESObjectREFR* toActivate, float favorWeight /* src: GUESS (medium) */);           // sub_1403c13d0
     SKD_METHOD void* Clone3D(TESObjectREFR* ref /* src: GUESS (medium) */);           // sub_1403c26c0
     SKD_METHOD void InitDefaultWorn(Actor* ref /* src: GUESS (high) */, Opaque_1403c4440_a3* a3, char equipBest /* src: GUESS (high) */, int a5, char noTlsFlag /* src: GUESS (high) */);    // sub_1403c4440
     SKD_METHOD void ReplaceRefModel(Actor* ref /* src: GUESS (high) */); // sub_1403c4dc0
@@ -319,8 +319,8 @@ struct TESNPC : public TESActorBase, public TESRaceForm, public BGSOverridePackC
     SKD_METHOD void GetFaceTintTexture(void* slot__p);  // sub_1403bfd30
     SKD_METHOD BSFaceGenMorphDataHead* ApplyWeightFaceMorph(BSDynamicTriShape* ref /* src: GUESS (low) */); // sub_1403c0190
     SKD_METHOD void BuildObjectArray(Actor* unusedB /* src: GUESS (low) */, long long* recBase /* src: GUESS (medium) */, clib::BSTArray<void>* list /* src: GUESS (medium) */);          // sub_1403c5590
-    SKD_METHOD void CollectInheritedEntries(Struct_14027eb80* a2, bool a3, bool a4); // sub_1403c5690
-    SKD_METHOD unsigned char CopyHeadPartsFrom(long long arg2 /* src: GUESS (low) */, unsigned long long arg3 /* src: GUESS (low) */); // sub_1403c5b30
+    SKD_METHOD void CollectInheritedEntries(Struct_14027eb80* resultList /* src: GUESS (medium) */, bool includeArmor /* src: GUESS (medium) */, bool includeWeapon /* src: GUESS (medium) */); // sub_1403c5690
+    SKD_METHOD unsigned char CopyHeadPartsFrom(long long sourceArray /* src: GUESS (low) */, unsigned long long sourceCount /* src: GUESS (low) */); // sub_1403c5b30
     SKD_METHOD void RebuildNodeListExcludingMatch(int nodeId /* src: GUESS (high) */); // sub_1403c5eb0
     SKD_METHOD TESForm* IntegrityCheckForPackFormLists(TESForm** formRef /* src: GUESS (medium) */, long long wantMatch /* src: GUESS (low) */); // sub_1403c92a0
     SKD_METHOD long long FindOrAddKeyIndex(Struct_1403c97f0* key /* src: GUESS (medium) */, ptrdiff_t idxScratch /* src: GUESS (low) */); // sub_1403c97f0
@@ -341,9 +341,9 @@ struct TESNPC : public TESActorBase, public TESRaceForm, public BGSOverridePackC
     SKD_METHOD void RemoveHeadPart(void* a2__p);        // sub_1403bfa30
     SKD_METHOD __int64 ClearHeadParts_1403c58e0(void* formSlot__p, int* countSlot /* src: GUESS (medium) */); // sub_1403c58e0
     static SKD_METHOD long long FillCharGenPresetList(TESRace* baseForm /* src: GUESS (low) */, int expectedValue /* src: GUESS (low) */, clib::BSScrapArray<void>* scrapArray /* src: GUESS (high) */); // sub_1403c6420
-    static SKD_METHOD void ExportChargenData(const char* a1); // sub_1403c6bd0
+    static SKD_METHOD void ExportChargenData(const char* filePath /* src: GUESS (medium) */); // sub_1403c6bd0
     SKD_METHOD long long SetActorValue_1403c7460(int actorValue /* src: GUESS (medium) */, float amount /* src: GUESS (medium) */); // sub_1403c7460
-    SKD_METHOD void SaveGame_1403c7640(BGSSaveGameBuffer* a2); // sub_1403c7640
+    SKD_METHOD void SaveGame_1403c7640(BGSSaveGameBuffer* buffer /* src: GUESS (high) */); // sub_1403c7640
     static SKD_METHOD void FreeDefaultNPC();            // sub_1403c8bd0
     static SKD_METHOD Struct_1403c90c0* ClearThreadLocalStorage(); // sub_1403c90c0
     SKD_METHOD void SetCombatStyle_1403c9100(unsigned long long b); // sub_1403c9100

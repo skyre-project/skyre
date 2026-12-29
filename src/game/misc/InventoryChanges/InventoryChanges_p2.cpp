@@ -1690,6 +1690,7 @@ Done:
 }
 
 // sub_140238940  name: InventoryChanges::GetInventoryItemAt  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140238940 -- find/split the package-target record at linear index param_2 across the actor's
 //   per-form objective lists (param_1), scanning both the scrap-array of location groups and the
 //   flat list, cloning a record when the index falls inside an expanded group. TLS tag(0x62).
@@ -1701,9 +1702,9 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
     *tagPtr = 0x62;
     int targetIdx = linearIdx;  // src: GUESS (medium) -- index being resolved
 
-    int uVar19 = 0;
+    int reserveCount = 0;
     if (chg->owner != nullptr) {
-        if (TESObjectREFR_GetCalcLevel_e8660(chg->owner) != nullptr) uVar19 = ((Struct_140238940_unk88*)(TESObjectREFR_GetCalcLevel_e8660(chg->owner)))->unk10;
+        if (TESObjectREFR_GetCalcLevel_e8660(chg->owner) != nullptr) reserveCount = ((Struct_140238940_unk88*)(TESObjectREFR_GetCalcLevel_e8660(chg->owner)))->unk10;
     }
 
     ScrapArr arr;
@@ -1715,7 +1716,7 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
     void* functor[2];
     functor[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor[1] = &arr;
-    BSTArrayBase_InitialReserve(&arr.size, functor, uVar19, 8);
+    BSTArrayBase_InitialReserve(&arr.size, functor, reserveCount, 8);
     functor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
 
     if (chg->owner != nullptr) {
@@ -1728,30 +1729,30 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
 
     // ---- pass 1: scrap array of location groups ----
     if (arr.size != 0) {
-        unsigned i18 = 0;
+        unsigned groupIndex = 0;
         do {
             if (found) goto done;
-            ll gnode = ((ll*)arr.data)[i18];
+            ll gnode = ((ll*)arr.data)[groupIndex];
             ll form = *(ll*)((Struct_140238940_gnode*)gnode)->unk08;
             ll grp = (((Struct_140238940_form*)form)->unk1A == 0x35) ? form : 0;
             if (!grp) {
                 // find form in the flat list
                 ll* match = 0;
-                ll* v22 = (ll*)*((void**)this);
-                if (v22) {
-                    char v23 = 1;
+                ll* flatCursor = (ll*)*((void**)this);
+                if (flatCursor) {
+                    char keepSearching = 1;
                     bool nullhit = false;
-                    while (v23) {
-                        if (*v22 && *(ll*)*v22 == form)
-                            v23 = 0;
+                    while (keepSearching) {
+                        if (*flatCursor && *(ll*)*flatCursor == form)
+                            keepSearching = 0;
                         else
-                            v22 = (ll*)*(ll*)&((Struct_140238940_v22*)v22)->unk08[0];
-                        if (!v22) {
+                            flatCursor = (ll*)*(ll*)&((Struct_140238940_v22*)flatCursor)->unk08[0];
+                        if (!flatCursor) {
                             nullhit = true;
                             break;
                         }
                     }
-                    if (!nullhit) match = (ll*)*v22;
+                    if (!nullhit) match = (ll*)*flatCursor;
                 }
                 int cmp = TESContainer_GetObjectCount(ctxList, (const TESBoundObject*)form);
                 bool skip = false;
@@ -1762,8 +1763,8 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
                     if (cmp < 0) {
                         if (match) skip = true;
                     } else if (match) {
-                        ll* l0 = (ll*)*(ll*)&((InventoryEntryData*)match)->extraLists;
-                        if (cmp + ((Struct_14022da70_newRec_n*)match)->unk10 <= 0 || (l0 && *l0 && ExtraDataList_HasLeveledItem((BaseExtraList*)*l0))) skip = true;
+                        ll* firstExtraList = (ll*)*(ll*)&((InventoryEntryData*)match)->extraLists;
+                        if (cmp + ((Struct_14022da70_newRec_n*)match)->unk10 <= 0 || (firstExtraList && *firstExtraList && ExtraDataList_HasLeveledItem((BaseExtraList*)*firstExtraList))) skip = true;
                     }
                 }
                 if (!skip) {
@@ -1787,17 +1788,17 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
                         }
                         *nr = *(ll*)((Struct_140238940_gnode*)gnode)->unk08;
                         if (match && (((InventoryEntryData*)match)->GetFavoriteExtraList() || ItemChange_GetItemOwnership(match) != (ll)chg->owner)) {
-                            ll* v33 = (ll*)*(ll*)&((InventoryEntryData*)match)->extraLists;
-                            if (v33 && BSSimpleList_CountItems(v33)) {
+                            ll* ownershipList = (ll*)*(ll*)&((InventoryEntryData*)match)->extraLists;
+                            if (ownershipList && BSSimpleList_CountItems(ownershipList)) {
                                 if (!*(ll*)&((Struct_14022da70_newRec_n*)nr)->unk08[0]) {
                                     *(ll*)&((Struct_14022da70_newRec_n*)nr)->unk08[0] = (ll)newPair();
-                                    v33 = (ll*)*(ll*)&((InventoryEntryData*)match)->extraLists;
+                                    ownershipList = (ll*)*(ll*)&((InventoryEntryData*)match)->extraLists;
                                 }
-                                if (v33) {
-                                    while (*v33) {
-                                        sub_1402409f0(*(ll*)&((Struct_14022da70_newRec_n*)nr)->unk08[0], v33, 0, 0);
-                                        v33 = (ll*)*(ll*)&((Struct_140238940_a1*)v33)->unk08[0];
-                                        if (!v33) break;
+                                if (ownershipList) {
+                                    while (*ownershipList) {
+                                        sub_1402409f0(*(ll*)&((Struct_14022da70_newRec_n*)nr)->unk08[0], ownershipList, 0, 0);
+                                        ownershipList = (ll*)*(ll*)&((Struct_140238940_a1*)ownershipList)->unk08[0];
+                                        if (!ownershipList) break;
                                     }
                                 }
                             }
@@ -1815,10 +1816,10 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
                                         if (!e || found) break;
                                         if (!((char (*)(long long, int))ExtraDataList_IsInventoryStackable)(e, 1)) {
                                             if (runIdx == targetIdx) {
-                                                int n1 = ((short (*)(long long))ExtraDataList_GetCount_648f0)(e);
-                                                int n2 = ((Struct_14022da70_newRec_n*)match)->unk10 + cmp;
-                                                if (n1 <= n2) n2 = n1;
-                                                found = mmRec(*match, n2);
+                                                int stackCount = ((short (*)(long long))ExtraDataList_GetCount_648f0)(e);
+                                                int takeCount = ((Struct_14022da70_newRec_n*)match)->unk10 + cmp;
+                                                if (stackCount <= takeCount) takeCount = stackCount;
+                                                found = mmRec(*match, takeCount);
                                                 ll* chain = (ll*)*(ll*)&((Struct_14022da70_newRec_n*)found)->unk08[0];  // src: GUESS (low)
                                                 if (e) chainInsert(chain, e);
                                             }
@@ -1866,12 +1867,12 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
                                             for (ll* jj = (ll*)*(ll*)&((InventoryEntryData*)match)->extraLists; jj; jj = (ll*)*(ll*)&((Struct_140238940_a1_2*)jj)->unk08[0]) {
                                                 if (!*jj) break;
                                                 if (((char (*)(long long, int))ExtraDataList_IsInventoryStackable)(*jj, 1)) {
-                                                    ll* v53 = (ll*)*(ll*)&((Struct_14022da70_newRec_n*)nr)->unk08[0];
-                                                    if (!v53) {
-                                                        v53 = newPair();
-                                                        *(ll*)&((Struct_14022da70_newRec_n*)nr)->unk08[0] = (ll)v53;
+                                                    ll* pairHead = (ll*)*(ll*)&((Struct_14022da70_newRec_n*)nr)->unk08[0];
+                                                    if (!pairHead) {
+                                                        pairHead = newPair();
+                                                        *(ll*)&((Struct_14022da70_newRec_n*)nr)->unk08[0] = (ll)pairHead;
                                                     }
-                                                    sub_140240a90((ll)v53, jj, 0, 0);
+                                                    sub_140240a90((ll)pairHead, jj, 0, 0);
                                                 }
                                             }
                                             done138 = true;
@@ -1884,45 +1885,45 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
                     }
                 }
             }
-            ++i18;
-        } while (i18 < arr.size);
+            ++groupIndex;
+        } while (groupIndex < arr.size);
         if (found) goto done;
     }
 
     // ---- pass 2: flat list ----
     {
-        ll* v54 = (ll*)*((void**)this);
-        while (v54) {
-            ll* v55 = (ll*)*v54;
-            if (!v55 || found) break;
-            int v56 = 0;
+        ll* flatNode = (ll*)*((void**)this);
+        while (flatNode) {
+            ll* flatEntry = (ll*)*flatNode;
+            if (!flatEntry || found) break;
+            int calcCount = 0;
             if (chg->owner) {
-                if (TESObjectREFR_GetCalcLevel_e8660(chg->owner)) v56 = TESContainer_GetObjectCount(ctxOf((ll*)chg), (const TESBoundObject*)*v55);
+                if (TESObjectREFR_GetCalcLevel_e8660(chg->owner)) calcCount = TESContainer_GetObjectCount(ctxOf((ll*)chg), (const TESBoundObject*)*flatEntry);
             }
             bool go = true;
-            if (((Struct_14022da70_newRec_n*)v55)->unk10 <= 0 && v56 >= 0) go = false;
+            if (((Struct_14022da70_newRec_n*)flatEntry)->unk10 <= 0 && calcCount >= 0) go = false;
             if (go) {
-                ll* l0 = (ll*)*(ll*)&((InventoryEntryData*)v55)->extraLists;
-                bool proc = (l0 && *l0 && ExtraDataList_HasLeveledItem((BaseExtraList*)*l0)) || v56 < 0 || chg->owner == nullptr ||
-                            !TESObjectREFR_GetCalcLevel_e8660(chg->owner) || !sub_1401e0a10(ctxOf((ll*)chg), *v55);
+                ll* firstExtraList = (ll*)*(ll*)&((InventoryEntryData*)flatEntry)->extraLists;
+                bool proc = (firstExtraList && *firstExtraList && ExtraDataList_HasLeveledItem((BaseExtraList*)*firstExtraList)) || calcCount < 0 || chg->owner == nullptr ||
+                            !TESObjectREFR_GetCalcLevel_e8660(chg->owner) || !sub_1401e0a10(ctxOf((ll*)chg), *flatEntry);
                 if (proc) {
-                    int v64 = 0;
-                    for (ll* i = (ll*)*(ll*)&((InventoryEntryData*)v55)->extraLists; i; i = (ll*)*(ll*)&((Struct_140238940_x*)i)->unk08[0]) {
+                    int nonStackTotal = 0;
+                    for (ll* i = (ll*)*(ll*)&((InventoryEntryData*)flatEntry)->extraLists; i; i = (ll*)*(ll*)&((Struct_140238940_x*)i)->unk08[0]) {
                         ll e = *i;
                         if (!e) break;
-                        if (!((char (*)(long long, int))ExtraDataList_IsInventoryStackable)(e, 1) && ((short (*)(long long))ExtraDataList_GetCount_648f0)(e) > 0) v64 += ((short (*)(long long))ExtraDataList_GetCount_648f0)(e);
+                        if (!((char (*)(long long, int))ExtraDataList_IsInventoryStackable)(e, 1) && ((short (*)(long long))ExtraDataList_GetCount_648f0)(e) > 0) nonStackTotal += ((short (*)(long long))ExtraDataList_GetCount_648f0)(e);
                     }
-                    ll* v67 = (ll*)*(ll*)&((InventoryEntryData*)v55)->extraLists;
+                    ll* extraHead = (ll*)*(ll*)&((InventoryEntryData*)flatEntry)->extraLists;
                     bool next = false;
-                    if (v67 && *v67) {
-                        if (targetIdx < runIdx + (int)InventoryEntryData_NormalizeAndCountNonStackableExtraLists(v55)) {
-                            for (ll* j = (ll*)*(ll*)&((InventoryEntryData*)v55)->extraLists; j; j = (ll*)*(ll*)&((Struct_140238940_x_2*)j)->unk08[0]) {
+                    if (extraHead && *extraHead) {
+                        if (targetIdx < runIdx + (int)InventoryEntryData_NormalizeAndCountNonStackableExtraLists(flatEntry)) {
+                            for (ll* j = (ll*)*(ll*)&((InventoryEntryData*)flatEntry)->extraLists; j; j = (ll*)*(ll*)&((Struct_140238940_x_2*)j)->unk08[0]) {
                                 ll e = *j;
                                 if (!e || found) break;
                                 char z = ((char (*)(long long, int))ExtraDataList_IsInventoryStackable)(e, 1);
                                 if (runIdx == targetIdx) {
                                     if (!z && ((short (*)(long long))ExtraDataList_GetCount_648f0)(e) > 0) {
-                                        found = mmRec(*v55, ((short (*)(long long))ExtraDataList_GetCount_648f0)(e));  // src: GUESS (low)
+                                        found = mmRec(*flatEntry, ((short (*)(long long))ExtraDataList_GetCount_648f0)(e));  // src: GUESS (low)
                                         ll* chain = (ll*)*(ll*)&((Struct_14022da70_newRec_n*)found)->unk08[0];  // src: GUESS (low)
                                         if (e) chainInsert(chain, e);
                                     }
@@ -1934,45 +1935,45 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
                         }
                     }
                     if (!next) {
-                        int v76 = 0;
-                        if (((Struct_14022da70_newRec_n*)v55)->unk10 == v64) {
-                            v76 = InventoryEntryData_NormalizeAndCountNonStackableExtraLists(v55) + runIdx;
+                        int nextRunIdx = 0;
+                        if (((Struct_14022da70_newRec_n*)flatEntry)->unk10 == nonStackTotal) {
+                            nextRunIdx = InventoryEntryData_NormalizeAndCountNonStackableExtraLists(flatEntry) + runIdx;
                         } else {
-                            if (((Struct_14022da70_newRec_n*)v55)->unk10 > v64 && (int)InventoryEntryData_NormalizeAndCountNonStackableExtraLists(v55) > 0) runIdx += InventoryEntryData_NormalizeAndCountNonStackableExtraLists(v55);
-                            if (runIdx == targetIdx && ((Struct_14022da70_newRec_n*)v55)->unk10 - v64 > 0) {
-                                found = mmRec(*v55, 0);
-                                ((Struct_14022da70_newRec_n*)found)->unk10 = ((Struct_14022da70_newRec_n*)v55)->unk10 - v64;
-                                for (ll* k = (ll*)*(ll*)&((InventoryEntryData*)v55)->extraLists; k; k = (ll*)*(ll*)&((Struct_140238940_x_3*)k)->unk08[0]) {
-                                    ll v79 = *k;
-                                    if (!v79) break;
-                                    if (((char (*)(long long, int))ExtraDataList_IsInventoryStackable)(v79, 1)) {
-                                        ll* v80 = (ll*)*(ll*)&((Struct_14022da70_newRec_n*)found)->unk08[0];  // src: GUESS (low)
-                                        if (v79) {
-                                            for (ll* m = (ll*)*(ll*)&((Struct_140238940_chain*)v80)->unk08[0]; m; m = (ll*)*(ll*)&((Struct_140238940_x_4*)m)->unk08[0]) v80 = m;
-                                            if (*v80) {
+                            if (((Struct_14022da70_newRec_n*)flatEntry)->unk10 > nonStackTotal && (int)InventoryEntryData_NormalizeAndCountNonStackableExtraLists(flatEntry) > 0) runIdx += InventoryEntryData_NormalizeAndCountNonStackableExtraLists(flatEntry);
+                            if (runIdx == targetIdx && ((Struct_14022da70_newRec_n*)flatEntry)->unk10 - nonStackTotal > 0) {
+                                found = mmRec(*flatEntry, 0);
+                                ((Struct_14022da70_newRec_n*)found)->unk10 = ((Struct_14022da70_newRec_n*)flatEntry)->unk10 - nonStackTotal;
+                                for (ll* k = (ll*)*(ll*)&((InventoryEntryData*)flatEntry)->extraLists; k; k = (ll*)*(ll*)&((Struct_140238940_x_3*)k)->unk08[0]) {
+                                    ll extraPiece = *k;
+                                    if (!extraPiece) break;
+                                    if (((char (*)(long long, int))ExtraDataList_IsInventoryStackable)(extraPiece, 1)) {
+                                        ll* chainTail = (ll*)*(ll*)&((Struct_14022da70_newRec_n*)found)->unk08[0];  // src: GUESS (low)
+                                        if (extraPiece) {
+                                            for (ll* m = (ll*)*(ll*)&((Struct_140238940_chain*)chainTail)->unk08[0]; m; m = (ll*)*(ll*)&((Struct_140238940_x_4*)m)->unk08[0]) chainTail = m;
+                                            if (*chainTail) {
                                                 ll* n = mmPair();
                                                 if (n) {
-                                                    *n = v79;
+                                                    *n = extraPiece;
                                                     n[1] = 0;
-                                                    *(ll*)&((Struct_140238940_chain*)v80)->unk08[0] = (ll)n;
+                                                    *(ll*)&((Struct_140238940_chain*)chainTail)->unk08[0] = (ll)n;
                                                 } else
-                                                    *(ll*)&((Struct_140238940_chain*)v80)->unk08[0] = 0;
+                                                    *(ll*)&((Struct_140238940_chain*)chainTail)->unk08[0] = 0;
                                             } else {
-                                                *v80 = v79;
+                                                *chainTail = extraPiece;
                                             }
                                         }
                                     }
                                 }
                                 next = true;
                             } else {
-                                v76 = runIdx + 1;
+                                nextRunIdx = runIdx + 1;
                             }
                         }
-                        if (!next) runIdx = v76;
+                        if (!next) runIdx = nextRunIdx;
                     }
                 }
             }
-            v54 = (ll*)*(ll*)&((Struct_140238940_v54*)v54)->unk08[0];
+            flatNode = (ll*)*(ll*)&((Struct_140238940_v54*)flatNode)->unk08[0];
         }
     }
 
@@ -2488,98 +2489,99 @@ done:
 }
 
 // sub_1402398b0  name: InventoryChanges::GetBestFood  // src: LE_MAP (?GetBestFood@InventoryChanges@@QAEPAVItemChange@@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.0, 2.9 above the next one)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1402398b0: finds or creates an InventoryEntryData for a poison/ingredient item
 // Draft fk05 checked line by line against the retail asm (2026-11-26); it was a trap stub.
 void* InventoryChanges::GetBestFood() {
     SKD_FN(1402398b0);
-    InventoryChanges* a1 = this;
+    InventoryChanges* invChanges = this;
     TagScope tagScope(0x62);
 
-    TESObjectREFR* v3 = (TESObjectREFR*)a1->owner;
-    TESContainer* v4 = v3 ? v3->GetCalcLevel() : nullptr;
+    TESObjectREFR* ownerRef = (TESObjectREFR*)invChanges->owner;
+    TESContainer* calcContainer = ownerRef ? ownerRef->GetCalcLevel() : nullptr;
 
-    unsigned int v5 = v4->numContainerObjects;
-    char** v6 = (char**)v4->containerObjects;
-    void* v7 = nullptr;
-    unsigned int v8 = 0;
+    unsigned int containerCount = calcContainer->numContainerObjects;
+    char** containerCursor = (char**)calcContainer->containerObjects;
+    void* ingredientForm = nullptr;
+    unsigned int scanIndex = 0;
 
-    if (v5) {
+    if (containerCount) {
         while (true) {
-            TESBoundObject* obj = (TESBoundObject*)*(void**)(*v6 + 8);
-            void* v10 = RTDynamicCast_a97da(obj, 0, desc_1420dba80, desc_1420dc470 - 0x28, 0);
-            void* v11;
-            if (v10) {
-                v11 = v10;
+            TESBoundObject* obj = (TESBoundObject*)*(void**)(*containerCursor + 8);
+            void* alchemyForm = RTDynamicCast_a97da(obj, 0, desc_1420dba80, desc_1420dc470 - 0x28, 0);
+            void* candidateForm;
+            if (alchemyForm) {
+                candidateForm = alchemyForm;
             } else {
-                v7 = RTDynamicCast_a97da(*(void**)(*v6 + 8), 0, desc_1420dba80, desc_1420dba38, 0);
-                v11 = v7;
+                ingredientForm = RTDynamicCast_a97da(*(void**)(*containerCursor + 8), 0, desc_1420dba80, desc_1420dba38, 0);
+                candidateForm = ingredientForm;
             }
 
-            if ((v7 && (*(unsigned char (**)(void*))(*(uintptr_t*)v7 + 0x2e8))(v7)) ||
-                (v10 && (*(unsigned char (**)(void*))(*(uintptr_t*)v10 + 0x2e8))(v10))) {
-                InventoryChanges* v12 = (InventoryChanges*)a1->entryList;
-                bool v13 = true;
+            if ((ingredientForm && (*(unsigned char (**)(void*))(*(uintptr_t*)ingredientForm + 0x2e8))(ingredientForm)) ||
+                (alchemyForm && (*(unsigned char (**)(void*))(*(uintptr_t*)alchemyForm + 0x2e8))(alchemyForm))) {
+                InventoryChanges* matchChanges = (InventoryChanges*)invChanges->entryList;
+                bool foundMatch = true;
                 while (true) {
-                    if (!v12)
-                        return new EntryObj(v11, 0);
-                    if (!v13)
+                    if (!matchChanges)
+                        return new EntryObj(candidateForm, 0);
+                    if (!foundMatch)
                         break;
-                    if (v12->entryList && *(void**)v12->entryList == v11)
-                        v13 = false;
+                    if (matchChanges->entryList && *(void**)matchChanges->entryList == candidateForm)
+                        foundMatch = false;
                     else
-                        v12 = (InventoryChanges*)v12->owner;
+                        matchChanges = (InventoryChanges*)matchChanges->owner;
                 }
-                if (v12) {
-                    Struct_1402398b0_v14* v14 = (Struct_1402398b0_v14*)v12->entryList;
-                    if (v14) {
-                        if (*(int*)*v6 + v14->unk10 != 0)
-                            return v14;
+                if (matchChanges) {
+                    Struct_1402398b0_v14* bestEntry = (Struct_1402398b0_v14*)matchChanges->entryList;
+                    if (bestEntry) {
+                        if (*(int*)*containerCursor + bestEntry->unk10 != 0)
+                            return bestEntry;
                     } else {
-                        return new EntryObj(v11, 0);
+                        return new EntryObj(candidateForm, 0);
                     }
                 } else {
-                    return new EntryObj(v11, 0);
+                    return new EntryObj(candidateForm, 0);
                 }
             }
 
-            ++v8;
-            ++v6;
-            if (v8 >= v5)
+            ++scanIndex;
+            ++containerCursor;
+            if (scanIndex >= containerCount)
                 break;
         }
     }
 
-    InventoryChanges* v15 = (InventoryChanges*)a1->entryList;
-    if (!v15)
+    InventoryChanges* chainHead = (InventoryChanges*)invChanges->entryList;
+    if (!chainHead)
         return nullptr;
 
     while (true) {
-        if (!v15->owner && !v15->entryList)
+        if (!chainHead->owner && !chainHead->entryList)
             return nullptr;
 
-        TESBoundObject* v16 = (TESBoundObject*)RTDynamicCast_a97da(*(void**)v15->entryList, 0, desc_1420dba80, desc_1420dc470 - 0x28, 0);
-        TESBoundObject* v17 = v16;
-        if (v16) {
-            if ((*(unsigned char (**)(void*))(*(uintptr_t*)v16 + 0x2e8))(v16))
+        TESBoundObject* directItem = (TESBoundObject*)RTDynamicCast_a97da(*(void**)chainHead->entryList, 0, desc_1420dba80, desc_1420dc470 - 0x28, 0);
+        TESBoundObject* boundItem = directItem;
+        if (directItem) {
+            if ((*(unsigned char (**)(void*))(*(uintptr_t*)directItem + 0x2e8))(directItem))
                 goto check_entry;
         } else {
-            v7 = RTDynamicCast_a97da(*(void**)v15->entryList, 0, desc_1420dba80, desc_1420dba38, 0);
-            v17 = (TESBoundObject*)v7;
+            ingredientForm = RTDynamicCast_a97da(*(void**)chainHead->entryList, 0, desc_1420dba80, desc_1420dba38, 0);
+            boundItem = (TESBoundObject*)ingredientForm;
         }
 
-        if (v7 && (*(unsigned char (**)(void*))(*(uintptr_t*)v7 + 0x2e8))(v7)) {
+        if (ingredientForm && (*(unsigned char (**)(void*))(*(uintptr_t*)ingredientForm + 0x2e8))(ingredientForm)) {
         check_entry:
-            TESObjectREFR* v19 = (TESObjectREFR*)a1->owner;
-            InventoryChanges* v20 = (InventoryChanges*)(v19 ? v19->GetCalcLevel() : nullptr);
-            if (!((unsigned char (*)(InventoryChanges* self, TESBoundObject* key))sub_1401e0a10)(v20, v17)) {
-                Struct_1402398b0_v14* v14 = (Struct_1402398b0_v14*)v15->entryList;
-                if (v14->unk10 > 0)
-                    return v14;
+            TESObjectREFR* calcOwner = (TESObjectREFR*)invChanges->owner;
+            InventoryChanges* calcLevel = (InventoryChanges*)(calcOwner ? calcOwner->GetCalcLevel() : nullptr);
+            if (!((unsigned char (*)(InventoryChanges* self, TESBoundObject* key))sub_1401e0a10)(calcLevel, boundItem)) {
+                Struct_1402398b0_v14* bestEntry = (Struct_1402398b0_v14*)chainHead->entryList;
+                if (bestEntry->unk10 > 0)
+                    return bestEntry;
             }
         }
 
-        v15 = (InventoryChanges*)v15->owner;
-        if (!v15)
+        chainHead = (InventoryChanges*)chainHead->owner;
+        if (!chainHead)
             return nullptr;
     }
 }

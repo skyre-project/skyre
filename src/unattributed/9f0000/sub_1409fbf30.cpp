@@ -16,11 +16,11 @@ struct Opaque_1409fbf30_unusedArg2;
 extern "C" void* SkyrimVM_RegisterEventKey(SkyrimVM* a, void* b);  // 1409da150
 extern "C" SkyrimVM* DAT_1421a36e0;
 
-extern "C" void* sub_1409fbf30(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, Opaque_1409fbf30_unusedArg2* unusedArg2 /* src: GUESS (low) */, ActiveEffect* a3 /* src: GUESS (low) */) {
+extern "C" void* sub_1409fbf30(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, Opaque_1409fbf30_unusedArg2* unusedArg2 /* src: GUESS (low) */, ActiveEffect* source /* src: GUESS (low) */) {
     // slot 0x168 returns a sub-object that is then queried for id 0x8E
     void* subsystem = self->GetObjectHandlePolicy1();  // src: GUESS (low)
     SkyrimVM* handle = GameVM_pInstance;  // src: GUESS (medium)
-    void* entry = (*(void* (**)(void*, unsigned int, void*))(*(char**)subsystem + 0x20))(subsystem, 0x8E, a3);  // src: GUESS (low)
+    void* entry = (*(void* (**)(void*, unsigned int, void*))(*(char**)subsystem + 0x20))(subsystem, 0x8E, source);  // src: GUESS (low)
     // tail-call: passes the global handle and the entry to SkyrimVM::RegisterEventKey
     return SkyrimVM_RegisterEventKey(handle, entry);
 }

@@ -105,7 +105,7 @@ struct BSFogProperty : public NiFogProperty {
     uint32_t pad8C;                           // 8C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSFogProperty* DeletingDtor(unsigned int a2);       // sub_14155c460
+    SKD_METHOD BSFogProperty* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14155c460
     SKD_METHOD NiObjectNET* Construct_14155c300();      // sub_14155c300
     SKD_METHOD void SetDepth(float scale /* src: GUESS (medium) 0..1 distance scale */); // sub_14155c410
 };

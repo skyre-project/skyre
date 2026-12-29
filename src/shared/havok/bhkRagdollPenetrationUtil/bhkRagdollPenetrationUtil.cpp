@@ -143,7 +143,7 @@ bhkRagdollPenetrationUtil* bhkRagdollPenetrationUtil::Construct() {
 
 // sub_1410600b0  name: bhkRagdollPenetrationUtil::castRay  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of hkaRagdollRaycastInterface; the LE vtable of the same class and base has the same number of slots (2) and this function there)
 // sub_1410600b0: builds a 0x28 arg block from *a4/*a5, calls sub_141062060 (retry swapped on fail), stores bool to *a2; returns a2.
-char* bhkRagdollPenetrationUtil::castRay(char* out /* src: GUESS (medium) */, char* target /* src: GUESS (low) */, const float* posA /* src: GUESS (low) */, const float* posB /* src: GUESS (low) */, void* a6 /* src: GUESS (low) */, void* a7 /* src: GUESS (low) */) {
+char* bhkRagdollPenetrationUtil::castRay(char* out /* src: GUESS (medium) */, char* target /* src: GUESS (low) */, const float* posA /* src: GUESS (low) */, const float* posB /* src: GUESS (low) */, void* rayFilterA /* src: GUESS (low) */, void* rayFilterB /* src: GUESS (low) */) {
     SKD_FN(1410600b0);
     if (target) {
         int id = this->group;  // stored in the high half of the flags dword (src: GUESS (low))
@@ -153,12 +153,12 @@ char* bhkRagdollPenetrationUtil::castRay(char* out /* src: GUESS (medium) */, ch
         argBlk.dw = (id << 16) | 0x20;
         argBlk.a = firstPair;
         argBlk.b = _mm_loadu_ps(posB);
-        char result = bhkRagdollPenetrationUtil_CastRay(target, &argBlk, a6, a7);  // src: GUESS (low)
+        char result = bhkRagdollPenetrationUtil_CastRay(target, &argBlk, rayFilterA, rayFilterB);  // src: GUESS (low)
         if (!result) {
             // retry with the two vectors swapped
             argBlk.a = _mm_loadu_ps(posB);
             argBlk.b = _mm_loadu_ps(posA);
-            result = bhkRagdollPenetrationUtil_CastRay(target, &argBlk, a6, a7);  // src: GUESS (low)
+            result = bhkRagdollPenetrationUtil_CastRay(target, &argBlk, rayFilterA, rayFilterB);  // src: GUESS (low)
         }
         *out = result;
         return out;  // src: GUESS (low)

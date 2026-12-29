@@ -15,7 +15,7 @@ extern "C" unsigned char DAT_1420d1630[];
 extern "C" void BC7_GeneratePaletteQuantized(void* ctx /* src: GUESS (low) */, unsigned char* index_ptr /* src: GUESS (low) */, long long flag /* src: GUESS (low) */, long long arg6 /* src: GUESS (low) */, void* out /* src: GUESS (low) */);  // 141040040
 extern "C" float DirectX_ComputeError(void* score_ptr /* src: GUESS (low) */, void* out /* src: GUESS (low) */, unsigned char weight_a /* src: GUESS (low) */, unsigned char weight_b /* src: GUESS (low) */, long long z1, long long z2);  // 141044190
 
-extern "C" float sub_1410430c0(Opaque_141040450_ctx* ctx /* src: GUESS (low) */, unsigned char* index_ptr /* src: GUESS (medium) */, char* scores /* src: GUESS (medium) */, size_t count /* src: GUESS (medium) */, long long flag /* src: GUESS (low) */, long long arg6 /* src: GUESS (low) */, float limit /* src: GUESS (medium) */) {
+extern "C" float sub_1410430c0(Opaque_141040450_ctx* ctx /* src: GUESS (low) */, unsigned char* index_ptr /* src: GUESS (medium) */, char* scores /* src: GUESS (medium) */, size_t count /* src: GUESS (medium) */, long long flag /* src: GUESS (low) */, long long variant /* src: GUESS (low) */, float limit /* src: GUESS (medium) */) {
     unsigned char buf[64];  // src: GUESS (low) scratch filled by sub_141040040
     long long entry_off = 0xF * (long long)*index_ptr;  // src: GUESS (medium)
     unsigned char weight_a;  // src: GUESS (low)
@@ -29,7 +29,7 @@ extern "C" float sub_1410430c0(Opaque_141040450_ctx* ctx /* src: GUESS (low) */,
     else
         weight_b = g_BC7_data[entry_off + 6];
     float total = 0.0f;  // src: GUESS (medium) running sum
-    BC7_GeneratePaletteQuantized(ctx, index_ptr, flag, arg6, buf);
+    BC7_GeneratePaletteQuantized(ctx, index_ptr, flag, variant, buf);
     size_t i = 0;  // src: GUESS (medium) loop index
     if (!count)
         return 0.0f;

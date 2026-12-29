@@ -289,11 +289,12 @@ void* BGSAnimationSystemUtils::RequestAnimationSet(void* owner /* src: GUESS (lo
 }
 
 // sub_1407dada0  name: BGSAnimationSystemUtils::LoadAnimationSet  // src: LE_MAP (?LoadAnimationSet@BGSAnimationSystemUtils@@YA_NAAVBGSLoadFormBuffer@@IP6AXIAAV?$BSTArray@V?$BSTSmartPointer@V?$Entry@PAVDBData@BShkbHkxDB@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@UHandleOPol@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@2@@@VBSTArrayHeapAllocator@@@@PAX@Z2AAVBSSpinLock@@AAI_N@Z, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 3.8)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407dada0: vtable-driven stream load/create helper; returns the success flag.
 // static
 unsigned char BGSAnimationSystemUtils::LoadAnimationSet(BGSLoadGameBuffer* self /* src: GUESS (medium) */, int flags /* src: GUESS (low) */, long long handle /* src: GUESS (low) */, AIProcess* handle2 /* src: GUESS (low) */, void* arg5__p, void* outSlot__p, char forceCreate /* src: GUESS (medium) */) {
     SKD_FN(1407dada0);
-    Opaque_1407dada0_arg5* arg5 /* src: GUESS (low) */ = (Opaque_1407dada0_arg5*)arg5__p;
+    Opaque_1407dada0_arg5* requestArgs /* src: GUESS (low) */ = (Opaque_1407dada0_arg5*)arg5__p;
     Struct_1407dada0_outSlot* outSlot /* src: GUESS (medium) */ = (Struct_1407dada0_outSlot*)outSlot__p;
     StreamHold hold;  // src: GUESS (medium) (stack holder with destructor)
     void** slots = hold.v;  // src: GUESS (medium) (alias of hold.v)
@@ -314,7 +315,7 @@ unsigned char BGSAnimationSystemUtils::LoadAnimationSet(BGSLoadGameBuffer* self 
         if (!(*(void**)&g_pAnimationFileManagerSingleton) || forceCreate)
             sub_140be83e0(slots);
         else
-            outSlot->unk00 = AnimationFileManagerSingleton_LoadRequest((*(void**)&g_pAnimationFileManagerSingleton), flags, (void*)handle, handle2, arg5, slots);  // sub_140be82c0 = Actor::DispatchScannedResult
+            outSlot->unk00 = AnimationFileManagerSingleton_LoadRequest((*(void**)&g_pAnimationFileManagerSingleton), flags, (void*)handle, handle2, requestArgs, slots);  // sub_140be82c0 = Actor::DispatchScannedResult
         if (deferred)
             outSlot->unk00 = 0;
     }

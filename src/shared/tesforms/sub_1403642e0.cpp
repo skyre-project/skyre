@@ -9,11 +9,11 @@ struct TESObjectREFR;
 extern "C" unsigned char Script_GetIsAlignmentConditionFunction(void* a, void* b, void* c, void* d);  // 14032ff30
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 
-extern "C" char sub_1403642e0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* a3 /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* script /* src: GUESS (medium) */, double* forwardArg /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
+extern "C" char sub_1403642e0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* script /* src: GUESS (medium) */, double* forwardArg /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
     int outValue[6];  // src: GUESS (medium) out-param, starts at 1 for ParseParameters
     outValue[0] = 1;
-    char ok = Script_ParseParameters(self, (char*)data, off, a3, a4, a5, script, outValue);  // src: GUESS (low)
+    char ok = Script_ParseParameters(self, (char*)data, off, reference, secondRef, scriptObj, script, outValue);  // src: GUESS (low)
     if (ok)
-        return Script_GetIsAlignmentConditionFunction(a3, (char*)(long long)outValue[0], nullptr, forwardArg);
+        return Script_GetIsAlignmentConditionFunction(reference, (char*)(long long)outValue[0], nullptr, forwardArg);
     return ok;  // src: GUESS (low)
 }

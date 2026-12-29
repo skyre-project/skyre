@@ -179,6 +179,7 @@ struct Item12 {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1402925b0(Struct_140291f50* object /* src: GUESS (low) */, int gridX /* src: GUESS (high) */, int gridY /* src: GUESS (high) */) {
     TagScope tag(0x6B);
 
@@ -246,8 +247,8 @@ LABEL_9:
                         u64 remaining = count;
                         int refCount = 0;
                         do {
-                            unsigned int v25 = *cursor;
-                            TESForm* byID = TESForm_GetFormByNumericID(v25);
+                            unsigned int numericId = *cursor;
+                            TESForm* byID = TESForm_GetFormByNumericID(numericId);
                             TESObjectREFR* refr = (TESObjectREFR*)(byID ? (char*)byID->AsReference2() : nullptr);
                             {
                                 RefPtr ref(((char*)refr));
@@ -264,7 +265,7 @@ LABEL_9:
                                         skyWorldSpace->AddToSky((void**)refr);
                                     }
                                 } else {
-                                    item.a = v25;
+                                    item.a = numericId;
                                     item.c = gridKey;
                                     BSTArray_Elem12_Append((char*)queuedPromoteReferencesTask, (char*)&item);
                                 }

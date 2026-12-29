@@ -19,9 +19,9 @@ struct Struct_14105bbb0_self {
 static_assert(sizeof(Struct_14105bbb0_self) == 0x18, "Struct_14105bbb0_self layout");
 }
 
-extern "C" int sub_14105bbb0(Struct_14105bbb0_self* self, Opaque_14105bbb0_arg2* arg2 /* src: GUESS (low) */, Opaque_14105bbb0_arg3* arg3 /* src: GUESS (low) */) {
+extern "C" int sub_14105bbb0(Struct_14105bbb0_self* self, Opaque_14105bbb0_arg2* object /* src: GUESS (low) */, Opaque_14105bbb0_arg3* context /* src: GUESS (low) */) {
     int flag = 1;  // src: GUESS (medium) passed by address to callback; initial value 1
-    int callbackResult = (((int (*)(void*, void*, void*, int*, int))self->unk10))(self, arg2, arg3, &flag, 1);  // src: GUESS (medium) return value of the callback
+    int callbackResult = (((int (*)(void*, void*, void*, int*, int))self->unk10))(self, object, context, &flag, 1);  // src: GUESS (medium) return value of the callback
     self->unk08 += callbackResult;  // accumulate callback result into self+0x8
     return callbackResult;  // src: GUESS (low)
 }

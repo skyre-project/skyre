@@ -952,6 +952,7 @@ unsigned char Pathing::FindClosePointViaNavMesh(PathingQueryObject** managerHand
 }
 
 // sub_1404d8200  name: Pathing::FindSafeStraightLinePathPoint  // src: FO4_PDB (order: between 1404d7d70 and 1404da620; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1394, here 1270)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404d8200: pathfinding query (direct raycast, full path, or close-point fallback)
 unsigned char Pathing::FindSafeStraightLinePathPoint(void** request /* src: GUESS (medium) */, float* outPoint /* src: GUESS (medium) */) {
     SKD_FN(1404d8200);
@@ -1074,7 +1075,7 @@ unsigned char Pathing::FindSafeStraightLinePathPoint(void** request /* src: GUES
 
                             ClosePtTemp* closePtr = &closeReq;
                             _InterlockedIncrement(&closeReq.refCount);
-                            unsigned char ok2 = this->FindClosePointViaNavMesh((PathingQueryObject**)&closePtr, (unsigned*)outPoint);
+                            unsigned char closeHit = this->FindClosePointViaNavMesh((PathingQueryObject**)&closePtr, (unsigned*)outPoint);
 
                             ClosePtTemp* c = closePtr;
                             if (c && _InterlockedExchangeAdd(&c->refCount, -1) == 1) {
@@ -1086,7 +1087,7 @@ unsigned char Pathing::FindSafeStraightLinePathPoint(void** request /* src: GUES
                             BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)((char*)&closeReq + 0x100));
                             PathingRequest_dtor(&closeReq.vtbl);
 
-                            result = ok2 ? 1 : 0;
+                            result = closeHit ? 1 : 0;
                         }
                     } else {
                         result = 0;
@@ -1133,6 +1134,7 @@ done:
 }
 
 // sub_1404d8700  name: Pathing::FindSafeStraightLinePathPoint  // src: FO4_PDB (order: between 1404d7d70 and 1404da620; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 897, here 793)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404d8700: PathingRequestSafeStraightLine temporary setup and execution
 unsigned char Pathing::FindSafeStraightLinePathPoint(TESObjectREFR* startRef /* src: GUESS (medium) */, TESObjectREFR* goalRef /* src: GUESS (medium) */, float padding /* src: GUESS (low) */, void* outPath /* src: GUESS (low) */) {
     SKD_FN(1404d8700);
@@ -1159,8 +1161,8 @@ unsigned char Pathing::FindSafeStraightLinePathPoint(TESObjectREFR* startRef /* 
 
         float diff1 = maxss(max1.y - min1.y, max1.x - min1.x);
         float scale1 = startRef->GetScale();
-        float r1 = maxss(scale1 * diff1, kFloat_32) * kFloat_0p5_copy3;
-        ((Struct_1404d8700_raw*)req.raw)->unkC0 = r1;
+        float startRadius = maxss(scale1 * diff1, kFloat_32) * kFloat_0p5_copy3;
+        ((Struct_1404d8700_raw*)req.raw)->unkC0 = startRadius;
 
         Vec3_1404d8700 tmpMax, tmpMin;
         Vec3_1404d8700* pMax2 = (Vec3_1404d8700*)goalRef->GetBoundMax(&tmpMax);
@@ -1173,16 +1175,16 @@ unsigned char Pathing::FindSafeStraightLinePathPoint(TESObjectREFR* startRef /* 
         min1.y = pMin2->y;
         min1.z = pMin2->z;
 
-        float dx2 = max1.x - min1.x;
-        float dy2 = max1.y - min1.y;
+        float goalDx = max1.x - min1.x;
+        float goalDy = max1.y - min1.y;
         float scale2 = goalRef->GetScale();
-        float r2 = maxss(scale2 * maxss(dy2, dx2), kFloat_32) * kFloat_0p5_copy3;
-        if (!(r2 > 0.0f)) {
-            r2 = kFloat_Max;
+        float goalRadius = maxss(scale2 * maxss(goalDy, goalDx), kFloat_32) * kFloat_0p5_copy3;
+        if (!(goalRadius > 0.0f)) {
+            goalRadius = kFloat_Max;
         }
-        ((Struct_1404d8700_raw*)req.raw)->unk8C = r2;
-        ((Struct_1404d8700_raw*)req.raw)->unk130 = (padding * str_Fff) + r1;
-        ((Struct_1404d8700_raw*)req.raw)->unk134 = r1 + padding;
+        ((Struct_1404d8700_raw*)req.raw)->unk8C = goalRadius;
+        ((Struct_1404d8700_raw*)req.raw)->unk130 = (padding * str_Fff) + startRadius;
+        ((Struct_1404d8700_raw*)req.raw)->unk134 = startRadius + padding;
 
         ReqSmartPtr sp(&req);
         result = Pathing_FindSafeStraightLinePathPoint_d8200(this, &sp.p, outPath, 0);
@@ -1192,6 +1194,7 @@ unsigned char Pathing::FindSafeStraightLinePathPoint(TESObjectREFR* startRef /* 
 }
 
 // sub_1404d9a50  name: Pathing::BuildTeleportDoorPath  // src: FO4_PDB (?BuildTeleportDoorPath@Pathing@@QEAA_NAEBVBSPathingLocation@@0PEAVTeleportPath@@W4TELEPORT_DOOR_PATH_RESTRICTION@BSPathing@@MPEAVBSPathingLockData@@W4DOOR_LOCK_DISPOSITION@5@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.0, 3.5 above the next one)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1404d9a50: computes pathing cost between start and goal points
 float Pathing::BuildTeleportDoorPath(float* start /* src: GUESS (medium) */, float* goal /* src: GUESS (medium) */, float cost /* src: GUESS (medium) */, long long cb /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) {
     SKD_FN(1404d9a50);
@@ -1202,12 +1205,12 @@ float Pathing::BuildTeleportDoorPath(float* start /* src: GUESS (medium) */, flo
         PathContext ctx;  // src: GUESS (medium)
         TESFileCollection_Clear((char*)&res);
         {
-            AllocFunctor_1404d9a50 fn1(&res.data1);  // src: GUESS (low)
-            BSTArrayBase_SetAllocSize(res.base1, (void***)&fn1, res.cap1, 10, 0x18);
+            AllocFunctor_1404d9a50 arrayAllocA(&res.data1);  // src: GUESS (low)
+            BSTArrayBase_SetAllocSize(res.base1, (void***)&arrayAllocA, res.cap1, 10, 0x18);
         }
         {
-            AllocFunctor_1404d9a50 fn2(&res.data2);  // src: GUESS (low)
-            BSTArrayBase_SetAllocSize(res.base2, (void***)&fn2, res.cap2, 10, 0x18);
+            AllocFunctor_1404d9a50 arrayAllocB(&res.data2);  // src: GUESS (low)
+            BSTArrayBase_SetAllocSize(res.base2, (void***)&arrayAllocB, res.cap2, 10, 0x18);
         }
         ok = TeleportDoorSearch_BuildNodePath(ctx.buf, (unsigned*)start, (unsigned*)goal, (char*)&res, 0, cost, cb, flags);
         if (ok) {
@@ -1227,19 +1230,19 @@ float Pathing::BuildTeleportDoorPath(float* start /* src: GUESS (medium) */, flo
 
 // sub_1404d9fd0  name: Pathing::FindFirstDoorToGoal  // src: FO4_PDB (order: between 1404d7d70 and 1404da620; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1121, here 1068)
 // sub_1404d9fd0: computes path and optional path distance between two points, falling back to high-level graph search.
-unsigned char Pathing::FindFirstDoorToGoal(unsigned* a2, unsigned* a3, long long a4, unsigned* outHandle, unsigned flags, float* outDist) {
+unsigned char Pathing::FindFirstDoorToGoal(unsigned* startPos /* src: GUESS (low) */, unsigned* goalPos /* src: GUESS (low) */, long long callbackData /* src: GUESS (low) */, unsigned* outHandle, unsigned flags, float* outDist) {
     SKD_FN(1404d9fd0);
     unsigned* outPtr = outHandle;
     *outPtr = BSUntypedPointerHandle_16_10_hNull;
     unsigned char result = 0;
     *(unsigned char*)&outHandle = 1;
 
-    if (CallCheckPoint(a2) && CallCheckPoint(a3)) {
+    if (CallCheckPoint(startPos) && CallCheckPoint(goalPos)) {
         LocalPathResult localRes;
-        if (((BSPathing*)this)->BuildNavmeshInfoPathUsingPrecomputedPaths(0, (long long)a2, ((Struct_1404d9fd0_a2*)a2)->navMesh, (long long)a3, ((Struct_1404d9fd0_a2*)a3)->navMesh, (Struct_14036d610*)localRes.pad0, flags)) {
+        if (((BSPathing*)this)->BuildNavmeshInfoPathUsingPrecomputedPaths(0, (long long)startPos, ((Struct_1404d9fd0_a2*)startPos)->navMesh, (long long)goalPos, ((Struct_1404d9fd0_a2*)goalPos)->navMesh, (Struct_14036d610*)localRes.pad0, flags)) {
             *(unsigned char*)&outHandle = 0;
             if (outDist) {
-                *outDist = BSPathing_ComputeApproxPathLengthFromInfoSearchResults(this, a2, a3, localRes.pad0);
+                *outDist = BSPathing_ComputeApproxPathLengthFromInfoSearchResults(this, startPos, goalPos, localRes.pad0);
             }
             unsigned count = localRes.size;
             for (unsigned i = 0; i < count; ++i) {
@@ -1258,15 +1261,15 @@ unsigned char Pathing::FindFirstDoorToGoal(unsigned* a2, unsigned* a3, long long
         HighLevelSearcher hlSearcher;
         HighLevelResult hlRes;
         float totalDist = 0.0f;
-        if (TeleportDoorSearch_BuildNodePath(hlSearcher.data, a2, a3, hlRes.pad0, 0, 0.0f, a4, flags)) {
+        if (TeleportDoorSearch_BuildNodePath(hlSearcher.data, startPos, goalPos, hlRes.pad0, 0, 0.0f, callbackData, flags)) {
             if (hlRes.size != 0) {
                 TESObjectREFR* firstNode = (TESObjectREFR*)(hlRes.data[0]);
                 *outPtr = *firstNode->GetHandle((unsigned*)&outHandle);
                 result = 1;
                 if (outDist) {
-                    float curX = *(float*)&a2[0];
-                    float curY = *(float*)&a2[1];
-                    float curZ = *(float*)&a2[2];
+                    float curX = *(float*)&startPos[0];
+                    float curY = *(float*)&startPos[1];
+                    float curZ = *(float*)&startPos[2];
 
                     DetailedSearcher detSearcher;
                     LocalPathResult subRes;
@@ -1277,14 +1280,14 @@ unsigned char Pathing::FindFirstDoorToGoal(unsigned* a2, unsigned* a3, long long
                         BSNavmeshInfoSearch_Pathfind(
                             (char*)detSearcher.data,
                             0,
-                            a2,
-                            ((Struct_1404d9fd0_a2*)a2)->navMesh,
+                            startPos,
+                            ((Struct_1404d9fd0_a2*)startPos)->navMesh,
                             pt.data,
                             pt.node,
                             subRes.pad0,
                             flags,
                             0)) {
-                        totalDist = BSPathing_ComputeApproxPathLengthFromInfoSearchResults(this, a2, pt.data, subRes.pad0);
+                        totalDist = BSPathing_ComputeApproxPathLengthFromInfoSearchResults(this, startPos, pt.data, subRes.pad0);
                         float* pos = (float*)TESObjectREFR_GetLinkedDoorTeleportPosition(firstNode);
                         curX = pos[0];
                         curY = pos[1];
@@ -1305,15 +1308,15 @@ unsigned char Pathing::FindFirstDoorToGoal(unsigned* a2, unsigned* a3, long long
                         curZ = nextPos[2];
                     }
 
-                    float endDx = *(float*)&a3[0] - curX;
-                    float endDy = *(float*)&a3[1] - curY;
-                    float endDz = *(float*)&a3[2] - curZ;
+                    float endDx = *(float*)&goalPos[0] - curX;
+                    float endDy = *(float*)&goalPos[1] - curY;
+                    float endDz = *(float*)&goalPos[2] - curZ;
                     *outDist = FastSqrt(endDx * endDx + endDy * endDy + endDz * endDz) + totalDist;
                 }
             } else if (outDist) {
-                float dx = *(float*)&a2[0] - *(float*)&a3[0];
-                float dy = *(float*)&a2[1] - *(float*)&a3[1];
-                float dz = *(float*)&a2[2] - *(float*)&a3[2];
+                float dx = *(float*)&startPos[0] - *(float*)&goalPos[0];
+                float dy = *(float*)&startPos[1] - *(float*)&goalPos[1];
+                float dz = *(float*)&startPos[2] - *(float*)&goalPos[2];
                 *outDist = FastSqrt(dx * dx + dy * dy + dz * dz);
             }
         }
@@ -1410,6 +1413,7 @@ char Pathing::GetPathingCell(TESObjectCELL* cell /* src: GUESS (medium) */, long
 }
 
 // sub_1404db240  name: Pathing::GetPathingCell  // src: LE_MAP (?GetPathingCell@Pathing@@QAE_NABUPathingCellInfo@@AAV?$BSTSmartPointer@VBSPathingCell@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.4, gap 4.5)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404db240 -- find-or-create the cached entry for key param_2 in the manager param_1, returning it
 // through *param_3. Under the recursive lock at +0x68 and TLS tag 0x4b: hashes the key (sub_140ce25f0),
 // probes the bucket table (+0x98); on a hit bumps the entry's NiRef (+8). On a miss it builds a new
@@ -1421,49 +1425,49 @@ bool Pathing::GetPathingCell(int* arCellInfo /* name src: FO4_PDB */, long long*
     SKD_FN(1404db240);
     unsigned saved = core1_tlsAllocTag;
     core1_tlsAllocTag = 0x4b;
-    unsigned long* local_68 = 0;
-    BSAutoLock_BSSpinLock_ctor(&local_68, (unsigned long long)&this->cellCacheLock.owningThread);
+    unsigned long* lockOwner = 0;
+    BSAutoLock_BSSpinLock_ctor(&lockOwner, (unsigned long long)&this->cellCacheLock.owningThread);
 
-    void** local_88 = 0;
+    void** cellEntry = 0;
     unsigned local_res8[2];
     BSCRC32_CRC_8Bytes(local_res8, *(void**)arCellInfo);
-    unsigned uVar4 = appTimer;
+    unsigned timeStamp = appTimer;
 
-    Struct_1404db240_piVar8* piVar8;
+    Struct_1404db240_piVar8* bucketNode;
     if (*(long long*)&this->loadedCells.entries != 0 &&
-        (piVar8 = (Struct_1404db240_piVar8*)(*(long long*)&this->loadedCells.entries +
+        (bucketNode = (Struct_1404db240_piVar8*)(*(long long*)&this->loadedCells.entries +
                                              (unsigned long long)((this->loadedCells.capacity - 1u) & local_res8[0]) * 0x18),
-         piVar8->unk10 != 0)) {
+         bucketNode->unk10 != 0)) {
         do {
-            if (*(int*)piVar8 == arCellInfo[0] && ((int*)piVar8)[1] == arCellInfo[1]) {
-                void** p = (void**)piVar8->unk08;
+            if (*(int*)bucketNode == arCellInfo[0] && ((int*)bucketNode)[1] == arCellInfo[1]) {
+                void** p = (void**)bucketNode->unk08;
                 if (p != 0) {
                     IncR(p);
-                    local_88 = p;
+                    cellEntry = p;
                 }
                 goto done;
             }
-            piVar8 = (Struct_1404db240_piVar8*)*(int**)&piVar8->unk10;
-        } while ((int*)piVar8 != *(int**)&this->loadedCells.sentinel);
+            bucketNode = (Struct_1404db240_piVar8*)*(int**)&bucketNode->unk10;
+        } while ((int*)bucketNode != *(int**)&this->loadedCells.sentinel);
     }
 
-    long long* plVar1 = (long long*)&this->recentCells.data;
-    unsigned long long uVar14 = 0xffffffff, uVar16 = 0xffffffff;
-    unsigned uVar5 = 0xffffffff;
+    long long* recentArray = (long long*)&this->recentCells.data;
+    unsigned long long foundRecentIdx = 0xffffffff, uVar16 = 0xffffffff;
+    unsigned oldestTime = 0xffffffff;
     if (this->recentCells.size != 0) {
         unsigned long long i = 0;
         do {
-            if ((int)uVar14 != -1) break;
-            Struct_1404db240_puVar15* puVar15 = (Struct_1404db240_puVar15*)&((Struct_1404db240_plVar1_el*)(*plVar1))[i];
-            Struct_1404db240_lVar12* lVar12 = puVar15->unk08;
-            if (lVar12->unk10 == arCellInfo[0] && lVar12->unk14 == arCellInfo[1]) {
-                uVar14 = i;
+            if ((int)foundRecentIdx != -1) break;
+            Struct_1404db240_puVar15* recentElem = (Struct_1404db240_puVar15*)&((Struct_1404db240_plVar1_el*)(*recentArray))[i];
+            Struct_1404db240_lVar12* recentRef = recentElem->unk08;
+            if (recentRef->unk10 == arCellInfo[0] && recentRef->unk14 == arCellInfo[1]) {
+                foundRecentIdx = i;
                 uVar16 = 0xffffffff;
             } else {
-                unsigned u10 = puVar15->unk00;
-                if (u10 < uVar5) {
+                unsigned entryTime = recentElem->unk00;
+                if (entryTime < oldestTime) {
                     uVar16 = i;
-                    uVar5 = u10;
+                    oldestTime = entryTime;
                 }
             }
             unsigned n = (int)i + 1;
@@ -1471,71 +1475,71 @@ bool Pathing::GetPathingCell(int* arCellInfo /* name src: FO4_PDB */, long long*
         } while ((unsigned)i < this->recentCells.size);
     }
 
-    if ((int)uVar14 == -1) {
+    if ((int)foundRecentIdx == -1) {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         void** p = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
         if (p != 0) p = (void**)PathingCell_ctor(p, arCellInfo);
         if (p != 0) {
             IncR(p);
-            local_88 = p;
+            cellEntry = p;
         }
-        void** puVar7;
+        void** replacedRef;
         if (this->recentCells.size < 0x20) {
-            IncR(local_88);
-            Struct_1404db240_local_78* local_78 = (Struct_1404db240_local_78*)local_88;
+            IncR(cellEntry);
+            Struct_1404db240_local_78* newRecentRef = (Struct_1404db240_local_78*)cellEntry;
             struct {
                 void* vt;
                 long long* arr;
-            } functor = {vtbl_1417e16e8, plVar1};
-            uVar5 = BSTArrayBase_AddUninitialized((void*)&this->recentCells.size, &functor, this->recentCells.capacity, 0x10);
-            puVar7 = (void**)local_78;
-            if (uVar5 != 0xffffffff) {
-                IncR((void**)local_78);
-                Struct_1404db240_puVar9* puVar9 = (Struct_1404db240_puVar9*)&((Struct_1404db240_plVar1_el*)(*plVar1))[(unsigned long long)uVar5];
-                ((unsigned*)puVar9)[0] = uVar4;
-                puVar9->unk08 = local_78;
-                if (local_78 != 0) {
-                    IncR((void**)local_78);
-                    int old = local_78->unk08;
-                    _InterlockedExchangeAdd((long*)&local_78->unk08, -1);
+            } functor = {vtbl_1417e16e8, recentArray};
+            oldestTime = BSTArrayBase_AddUninitialized((void*)&this->recentCells.size, &functor, this->recentCells.capacity, 0x10);
+            replacedRef = (void**)newRecentRef;
+            if (oldestTime != 0xffffffff) {
+                IncR((void**)newRecentRef);
+                Struct_1404db240_puVar9* recentSlot = (Struct_1404db240_puVar9*)&((Struct_1404db240_plVar1_el*)(*recentArray))[(unsigned long long)oldestTime];
+                ((unsigned*)recentSlot)[0] = timeStamp;
+                recentSlot->unk08 = newRecentRef;
+                if (newRecentRef != 0) {
+                    IncR((void**)newRecentRef);
+                    int old = newRecentRef->unk08;
+                    _InterlockedExchangeAdd((long*)&newRecentRef->unk08, -1);
                     if (old == 1) {
-                        ((PolymorphicObject*)local_78)->DeletingDtor(1);
-                        puVar7 = (void**)local_78;
+                        ((PolymorphicObject*)newRecentRef)->DeletingDtor(1);
+                        replacedRef = (void**)newRecentRef;
                     }
                 }
             }
         } else {
-            *(unsigned*)&((Struct_1404db240_plVar1_el*)(*plVar1))[uVar16].unk00 = uVar4;
-            Struct_1404db240_lVar12* lVar12 = (Struct_1404db240_lVar12*)&((Struct_1404db240_plVar1_el*)(*plVar1))[uVar16];
-            puVar7 = (void**)lVar12->unk08;
-            if (local_88 == puVar7) goto done;
-            IncR(local_88);
-            lVar12->unk08 = local_88;
+            *(unsigned*)&((Struct_1404db240_plVar1_el*)(*recentArray))[uVar16].unk00 = timeStamp;
+            Struct_1404db240_lVar12* recentRef = (Struct_1404db240_lVar12*)&((Struct_1404db240_plVar1_el*)(*recentArray))[uVar16];
+            replacedRef = (void**)recentRef->unk08;
+            if (cellEntry == replacedRef) goto done;
+            IncR(cellEntry);
+            recentRef->unk08 = cellEntry;
         }
-        RelNiRef(puVar7);
+        RelNiRef(replacedRef);
     } else {
-        *(unsigned*)&((Struct_1404db240_plVar1_el*)(*plVar1))[uVar14].unk00 = appTimer;
-        void** p = ((Struct_1404db240_plVar1_el*)(*plVar1))[uVar14].unk08;
+        *(unsigned*)&((Struct_1404db240_plVar1_el*)(*recentArray))[foundRecentIdx].unk00 = appTimer;
+        void** p = ((Struct_1404db240_plVar1_el*)(*recentArray))[foundRecentIdx].unk08;
         if (p != 0) {
             IncR(p);
-            local_88 = p;
+            cellEntry = p;
         }
     }
 
 done:
     void** old3 = (void**)*aspRetCell;
-    IncR(local_88);
-    *aspRetCell = (long long)local_88;
+    IncR(cellEntry);
+    *aspRetCell = (long long)cellEntry;
     RelNiRef(old3);
     long long ret = *aspRetCell;
-    RelNiRef(local_88);
+    RelNiRef(cellEntry);
 
-    if (local_68 != 0 && *local_68 == GetCurrentThreadId()) {
-        if (local_68[1] == 1) {
-            *local_68 = 0;
-            _InterlockedCompareExchange((long*)&local_68[1], 0, 1);
+    if (lockOwner != 0 && *lockOwner == GetCurrentThreadId()) {
+        if (lockOwner[1] == 1) {
+            *lockOwner = 0;
+            _InterlockedCompareExchange((long*)&lockOwner[1], 0, 1);
         } else {
-            _InterlockedExchangeAdd((long*)&local_68[1], -1);
+            _InterlockedExchangeAdd((long*)&lockOwner[1], -1);
         }
     }
     core1_tlsAllocTag = saved;

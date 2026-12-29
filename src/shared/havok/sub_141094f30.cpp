@@ -7,6 +7,7 @@
 
 typedef long long (*ReadFn)(void*, void*, int, int*, int);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_141094f30(NiStream* self /* src: GUESS (medium) */, __m128* out /* src: GUESS (medium) */) {
     NiBinaryStream* stream1;  // src: GUESS (low)
     NiBinaryStream* stream2;  // src: GUESS (low)
@@ -19,28 +20,28 @@ extern "C" long long sub_141094f30(NiStream* self /* src: GUESS (medium) */, __m
     NiBinaryStream* stream9;  // src: GUESS (low)
     NiBinaryStream* stream10;  // src: GUESS (low)
     int extra[6];  // src: GUESS (low)
-    int dw0, dw1, dw2;  // src: GUESS (low)
+    int rawZ, dw1, dw2;  // src: GUESS (low)
     int size = 4;  // src: GUESS (medium)
-    int rd1, rd2, rd3, rd4, rd5, rd6, rd7, rd8;  // src: GUESS (low)
+    int bytesRead, rd2, rd3, rd4, rd5, rd6, rd7, rd8;  // src: GUESS (low)
     int tail;  // src: GUESS (low)
     s64 result;  // src: GUESS (medium) [retyped result -> s64: GUESS (confidence: low), read off the code]
 
     // Each read goes through the stream's vtable slot at +0x10 and adds the byte count to the stream's counter at +8.
     stream1 = self->iStr;
-    rd1 = (((ReadFn)stream1->_readFn))(stream1, &dw2, 4, &size, 1);
+    bytesRead = (((ReadFn)stream1->_readFn))(stream1, &dw2, 4, &size, 1);
     size = 4;
-    *(int*)&stream1->_absoluteCurrentPos += rd1;
+    *(int*)&stream1->_absoluteCurrentPos += bytesRead;
     stream2 = self->iStr;
     rd2 = (((ReadFn)stream2->_readFn))(stream2, &dw1, 4, &size, 1);
     size = 4;
     *(int*)&stream2->_absoluteCurrentPos += rd2;
     stream3 = self->iStr;
-    rd3 = (((ReadFn)stream3->_readFn))(stream3, &dw0, 4, &size, 1);
+    rd3 = (((ReadFn)stream3->_readFn))(stream3, &rawZ, 4, &size, 1);
     size = 4;
     *(int*)&stream3->_absoluteCurrentPos += rd3;
     // First packed output: three dwords as floats, the fourth lane is zero.
     _mm_storeu_ps((float*)out,
-                  _mm_unpacklo_ps(_mm_unpacklo_ps(_mm_load_ss((float*)&dw2), _mm_load_ss((float*)&dw0)),
+                  _mm_unpacklo_ps(_mm_unpacklo_ps(_mm_load_ss((float*)&dw2), _mm_load_ss((float*)&rawZ)),
                                   _mm_unpacklo_ps(_mm_load_ss((float*)&dw1), _mm_setzero_ps())));
     stream4 = self->iStr;
     rd4 = (((ReadFn)stream4->_readFn))(stream4, &dw2, 4, &size, 1);
@@ -51,7 +52,7 @@ extern "C" long long sub_141094f30(NiStream* self /* src: GUESS (medium) */, __m
     size = 4;
     *(int*)&stream5->_absoluteCurrentPos += rd5;
     stream6 = self->iStr;
-    rd6 = (((ReadFn)stream6->_readFn))(stream6, &dw0, 4, &size, 1);
+    rd6 = (((ReadFn)stream6->_readFn))(stream6, &rawZ, 4, &size, 1);
     size = 4;
     *(int*)&stream6->_absoluteCurrentPos += rd6;
     stream7 = self->iStr;
@@ -59,7 +60,7 @@ extern "C" long long sub_141094f30(NiStream* self /* src: GUESS (medium) */, __m
     *(int*)&stream7->_absoluteCurrentPos += tail;
     // Second packed output; the fourth lane comes from the extra buffer.
     _mm_storeu_ps((float*)out + 4,
-                  _mm_unpacklo_ps(_mm_unpacklo_ps(_mm_load_ss((float*)&dw2), _mm_load_ss((float*)&dw0)),
+                  _mm_unpacklo_ps(_mm_unpacklo_ps(_mm_load_ss((float*)&dw2), _mm_load_ss((float*)&rawZ)),
                                   _mm_unpacklo_ps(_mm_load_ss((float*)&dw1), _mm_load_ss((float*)&extra[0]))));
     stream8 = self->iStr;
     size = 4;
@@ -71,11 +72,11 @@ extern "C" long long sub_141094f30(NiStream* self /* src: GUESS (medium) */, __m
     size = 4;
     *(int*)&stream9->_absoluteCurrentPos += rd8;
     stream10 = self->iStr;
-    result = (((ReadFn)stream10->_readFn))(stream10, &dw0, 4, &size, 1);
+    result = (((ReadFn)stream10->_readFn))(stream10, &rawZ, 4, &size, 1);
     *(int*)&stream10->_absoluteCurrentPos += (int)result;
     // Third packed output, same lane layout as the first.
     _mm_storeu_ps((float*)out + 8,
-                  _mm_unpacklo_ps(_mm_unpacklo_ps(_mm_load_ss((float*)&dw2), _mm_load_ss((float*)&dw0)),
+                  _mm_unpacklo_ps(_mm_unpacklo_ps(_mm_load_ss((float*)&dw2), _mm_load_ss((float*)&rawZ)),
                                   _mm_unpacklo_ps(_mm_load_ss((float*)&dw1), _mm_setzero_ps())));
     return result;
 }

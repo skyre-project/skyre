@@ -131,7 +131,7 @@ struct BSSegmentedTriShape : public NiTriShape {
     unsigned char _pad_14A[0x6];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char* LoadBinary_140f1da70(NiStream* a2); // sub_140f1da70
+    SKD_METHOD char* LoadBinary_140f1da70(NiStream* loadStream /* src: GUESS (high) */); // sub_140f1da70
     SKD_METHOD void Destruct();                         // sub_140f1e010
     SKD_METHOD BSSegmentedTriShape* Construct();           // sub_140f1e380
     SKD_METHOD BSSegmentedTriShape* DeletingDtor(unsigned int freeStorage /* src: GUESS (medium) */);       // sub_140f1e490

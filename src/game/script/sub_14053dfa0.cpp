@@ -30,6 +30,7 @@ struct LockRel {
 }
 
 // Removes a 64-bit key from the arrays at +0x10/+0x30 (under lock at +0x48) and +0x18/+0x28.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14053dfa0(BSTEventSource* self, SkyrimScript__QuestCallbackMgr* key) {  // src: GUESS (medium) (object base, +0x48 lock)
     if (key) {
         SkyrimScript__QuestCallbackMgr* keyCopy = key;  // src: GUESS (low) (address taken for sub_1403e23d0)
@@ -41,10 +42,10 @@ extern "C" void sub_14053dfa0(BSTEventSource* self, SkyrimScript__QuestCallbackM
         unsigned i;  // src: GUESS (high) (search loop index)
         unsigned foundIdx2;  // src: GUESS (medium) (index of key in +0x10 array)
         unsigned count2;  // src: GUESS (medium) (element count at +0x10)
-        unsigned i2;  // src: GUESS (high) (search loop index)
+        unsigned sinkIndex;  // src: GUESS (high) (search loop index)
         unsigned foundIdx3;  // src: GUESS (medium) (index of key in +0x18 array)
         unsigned count3;  // src: GUESS (medium) (element count at +0x28)
-        unsigned i3;  // src: GUESS (high) (search loop index)
+        unsigned pendingIndex;  // src: GUESS (high) (search loop index)
         if (self->notifying) {
             foundIdx = 0xFFFFFFFF;
             count = self->pendingUnregisters.size;
@@ -60,11 +61,11 @@ extern "C" void sub_14053dfa0(BSTEventSource* self, SkyrimScript__QuestCallbackM
         } else {
             foundIdx2 = 0xFFFFFFFF;
             count2 = self->sinks.size;
-            i2 = 0;
+            sinkIndex = 0;
             if (count2) {
                 while (foundIdx2 == 0xFFFFFFFF) {
-                    if (((__int64*)self->sinks.data)[i2] == (__int64)key) foundIdx2 = i2;
-                    if (++i2 >= count2) break;
+                    if (((__int64*)self->sinks.data)[sinkIndex] == (__int64)key) foundIdx2 = sinkIndex;
+                    if (++sinkIndex >= count2) break;
                 }
                 if (foundIdx2 != 0xFFFFFFFF)
                     sub_14053de60(self, foundIdx2, 1u);
@@ -72,11 +73,11 @@ extern "C" void sub_14053dfa0(BSTEventSource* self, SkyrimScript__QuestCallbackM
         }
         foundIdx3 = 0xFFFFFFFF;
         count3 = self->pendingRegisters.size;
-        i3 = 0;
+        pendingIndex = 0;
         if (count3) {
             while (foundIdx3 == 0xFFFFFFFF) {
-                if (((__int64*)self->pendingRegisters.data)[i3] == (__int64)key) foundIdx3 = i3;
-                if (++i3 >= count3) break;
+                if (((__int64*)self->pendingRegisters.data)[pendingIndex] == (__int64)key) foundIdx3 = pendingIndex;
+                if (++pendingIndex >= count3) break;
             }
             if (foundIdx3 != 0xFFFFFFFF) {
                 int moveCount = 1;  // src: GUESS (medium) (number of elements to shift down)

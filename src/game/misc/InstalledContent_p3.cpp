@@ -123,7 +123,7 @@ extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb
 
 // sub_1406092d0  name: InstalledContent::ProcessModChange  // src: GUESS (confidence: medium) (copies a mod-change record, resolves it via InstalledContent::FindEntry, runs per-entry processing, )
 // Retail 0x1406092d0: resolves a target record, runs per-entry processing, releases a handle array and cleans up.
-unsigned int InstalledContent::ProcessModChange(void* a2 /* src: GUESS (medium) */, bool a3 /* src: GUESS (medium) */) {
+unsigned int InstalledContent::ProcessModChange(void* changeRecord /* src: GUESS (medium) */, bool releaseRecord /* src: GUESS (medium) */) {
     SKD_FN(1406092d0);
     unsigned int result = 7;  // src: GUESS (medium) return code, 0 on success
     alignas(8) char modRecord[0x28];  // the whole 0x28-byte mod-change record copy (sub_140584b00); 8 bytes overran the saved regs
@@ -136,17 +136,17 @@ unsigned int InstalledContent::ProcessModChange(void* a2 /* src: GUESS (medium) 
     } arr;  // src: GUESS (medium) BSTArray of handles, filled by sub_140a6a800
     char** handles = arr.d;  // src: GUESS (medium) array data pointer
     unsigned int& count = arr.n;  // src: GUESS (medium) array element count
-    Guard guard = {(char*)a2, handles};  // src: GUESS (low)
-    long long recA = (long long)BSPlatform_ContentId_ContentId_Copy(modRecord, a2);  // src: GUESS (medium) copied record handle
+    Guard guard = {(char*)changeRecord, handles};  // src: GUESS (low)
+    long long recA = (long long)BSPlatform_ContentId_ContentId_Copy(modRecord, changeRecord);  // src: GUESS (medium) copied record handle
     Struct_14060a410* target = (Struct_14060a410*)this->FindEntry((char*)recA);  // src: GUESS (medium) resolved target record
     BSTArrayHeapAllocator_ctor(handles);
     BSTArrayBase_ctor(&count);
     int status;  // src: GUESS (medium) per-entry processing result
-    if (sub_140a6a800(*(void**)g_Main_Init_ptr, a2, handles)) {
+    if (sub_140a6a800(*(void**)g_Main_Init_ptr, changeRecord, handles)) {
         status = InstalledContent_ProcessDataFileNames(this, handles);
     } else {
         if (!target) {
-            long long recB = (long long)BSPlatform_ContentId_ContentId_Copy(tmpRecord, a2);  // src: GUESS (low) fallback record handle
+            long long recB = (long long)BSPlatform_ContentId_ContentId_Copy(tmpRecord, changeRecord);  // src: GUESS (low) fallback record handle
             if (BSPlatform_ContentId_IsSet_AndRelease((int*)recB))
                 goto done;
         }
@@ -158,8 +158,8 @@ unsigned int InstalledContent::ProcessModChange(void* a2 /* src: GUESS (medium) 
             InstalledContent_RemoveNamedEntry(this, target);
     }
 done:
-    if (!a3) {
-        long long recC = (long long)BSPlatform_ContentId_ContentId_Copy(tmpRecord, a2);  // src: GUESS (low) record handle for the release call
+    if (!releaseRecord) {
+        long long recC = (long long)BSPlatform_ContentId_ContentId_Copy(tmpRecord, changeRecord);  // src: GUESS (low) record handle for the release call
         sub_140a682f0(*(void**)g_Main_Init_ptr, (void*)recC);
     }
     char* cur = handles[0];  // src: GUESS (medium) walks the handle entries

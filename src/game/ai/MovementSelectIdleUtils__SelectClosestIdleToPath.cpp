@@ -60,6 +60,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141abe198[];
 
 // sub_141235c30  name: MovementSelectIdleUtils::SelectClosestIdleToPath::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of ISelectIdleFilter; the LE vtable of the class has the same number of slots and this function there)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_141235c30: selects best entry index from an array of 0x68-byte items based on transform, angle, and distance checks
 unsigned int MovementSelectIdleUtils__SelectClosestIdleToPath::SelectBestIdle(Struct_141235c30* itemList /* src: GUESS (medium) */) {
     SKD_FN(141235c30);
@@ -120,22 +121,22 @@ unsigned int MovementSelectIdleUtils__SelectClosestIdleToPath::SelectBestIdle(St
             if (((bool (*)(void*, char*, Vec3*))(*(IMovementSelectIdle_vtbl**)obj18)->GetAnimationAverageRotationSpeed)(obj18, (char*)itemPtr, &checkVec)) {
                 if (checkVec.z * angle >= 0.0f) {
                     char* base2 = (char*)itemList->unk08;
-                    float x0 = *(float*)(base2 + offset + 0x0);
-                    float y0 = ((Struct_141235c30_base2*)((char*)base2 + offset))->unk04;
-                    float z0 = ((Struct_141235c30_base2*)((char*)base2 + offset))->unk08;
-                    float x1 = ((Struct_141235c30_base2*)((char*)base2 + offset))->unk24;
-                    float y1 = ((Struct_141235c30_base2*)((char*)base2 + offset))->unk28;
-                    float z1 = ((Struct_141235c30_base2*)((char*)base2 + offset))->unk2C;
+                    float localX = *(float*)(base2 + offset + 0x0);
+                    float localY = ((Struct_141235c30_base2*)((char*)base2 + offset))->unk04;
+                    float localZ = ((Struct_141235c30_base2*)((char*)base2 + offset))->unk08;
+                    float animX = ((Struct_141235c30_base2*)((char*)base2 + offset))->unk24;
+                    float animY = ((Struct_141235c30_base2*)((char*)base2 + offset))->unk28;
+                    float animZ = ((Struct_141235c30_base2*)((char*)base2 + offset))->unk2C;
 
                     float outVal1 = 0.0f;
                     unsigned int maxBits2 = 0x7F7FFFFF;
                     float outDist = *(float*)&maxBits2;
 
-                    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((x0 * x0 + y0 * y0) + z0 * z0)));
+                    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((localX * localX + localY * localY) + localZ * localZ)));
                     MovementUtils_ComputeSpeedForSlowDownDistance(this->deceleration, this->unk24 - len, this->unk28, &outVal1, &outDist);
 
                     float factor = 1.0f - fTweeningMaxPercentSpeedDelta_Pathfinding;
-                    if (outDist * outDist > (((x1 * x1 + y1 * y1) + z1 * z1) * factor) * factor) {
+                    if (outDist * outDist > (((animX * animX + animY * animY) + animZ * animZ) * factor) * factor) {
                         IMovementQueryPathFollowing* obj10_2 = this->pathFollowingInterface;
                         float limitVal = 0.0f;
                         ((void (*)(void*, float, float*))(*(IMovementQueryPathFollowing_vtbl**)obj10_2)->GetDistanceToParameter)(obj10_2, hitParam, &limitVal);

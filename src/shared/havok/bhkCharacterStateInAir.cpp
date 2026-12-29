@@ -50,6 +50,7 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 
 // sub_1410c7cc0  name: bhkCharacterStateInAir::Update  // src: LE_MAP (by vtable slot, confidence: high: slot 0x8 of bhkCharacterState; the LE vtable of the class has the same number of slots and this function there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410c7cc0: updates actor/character controller state, damping, and velocity
 void bhkCharacterStateInAir::Update(char* self__p /* src: GUESS (medium) */) {
     bhkCharacterController* self = (bhkCharacterController*)self__p;
@@ -82,26 +83,26 @@ void bhkCharacterStateInAir::Update(char* self__p /* src: GUESS (medium) */) {
         self->wantState = 0xB;
     }
 
-    float v10 = self->acrobatics;
-    if (v10 > 0.0f) {
+    float acrobaticsAmt = self->acrobatics;
+    if (acrobaticsAmt > 0.0f) {
         Sub1411033f0Ctx ctx;
         if ((self->flags & 0x1800) != 0) {
             ctx.f60 = 1.0f;
         } else {
-            ctx.f60 = (v10 * g_CollisionLayerTable_Rebuild_float_2) + g_CollisionLayerTable_Rebuild_float_3;
+            ctx.f60 = (acrobaticsAmt * g_CollisionLayerTable_Rebuild_float_2) + g_CollisionLayerTable_Rebuild_float_3;
         }
 
-        __m128 v11 = _mm_loadu_ps((const float*)&self->velocityMod);
+        __m128 velocityModVec = _mm_loadu_ps((const float*)&self->velocityMod);
         float* velPtr = (float*)&self->outVelocity;
         __m128 dir = bhkCharacterController_UpVecSC;
         ctx.f00 = _mm_loadu_ps((const float*)&self->forwardVec);
-        __m128 v11_x = _mm_shuffle_ps(v11, v11, 0x00);
+        __m128 v11_x = _mm_shuffle_ps(velocityModVec, velocityModVec, 0x00);
         ctx.f50 = _mm_loadu_ps(&((Struct_1410c7cc0_self*)self)->unk1C0);
         ctx.f64 = *(float*)&this->unk10;
         ctx.f10 = dir;
         ctx.f20 = dir;
         __m128 oldVel = _mm_loadu_ps(velPtr);
-        __m128 v11_y = _mm_shuffle_ps(v11, v11, 0x55);
+        __m128 v11_y = _mm_shuffle_ps(velocityModVec, velocityModVec, 0x55);
         ctx.f30 = oldVel;
         ctx.f40 = _mm_unpacklo_ps(
             _mm_unpacklo_ps(v11_y, _mm_setzero_ps()),
@@ -109,23 +110,23 @@ void bhkCharacterStateInAir::Update(char* self__p /* src: GUESS (medium) */) {
 
         sub_1411033f0(&ctx, velPtr);
 
-        __m128 v14 = _mm_mul_ps(_mm_loadu_ps(velPtr), bhkCharacterController_UpVecSC);
-        __m128 v15 = ctx.f30;
-        __m128 v14_y = _mm_shuffle_ps(v14, v14, 0x55);
-        __m128 v14_xy = _mm_add_ss(v14_y, v14);
-        __m128 v14_z = _mm_shuffle_ps(v14, v14, 0xAA);
+        __m128 upComponent = _mm_mul_ps(_mm_loadu_ps(velPtr), bhkCharacterController_UpVecSC);
+        __m128 ctxVelAfter = ctx.f30;
+        __m128 v14_y = _mm_shuffle_ps(upComponent, upComponent, 0x55);
+        __m128 v14_xy = _mm_add_ss(v14_y, upComponent);
+        __m128 v14_z = _mm_shuffle_ps(upComponent, upComponent, 0xAA);
         __m128 dot1 = _mm_add_ss(v14_z, v14_xy);
         __m128 diff = _mm_sub_ps(kVec4_Zero, _mm_shuffle_ps(dot1, dot1, 0x00));
-        __m128 v19 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(diff, diff, 0x00), bhkCharacterController_UpVecSC), _mm_loadu_ps(velPtr));
-        _mm_storeu_ps(velPtr, v19);
+        __m128 projectedVel = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(diff, diff, 0x00), bhkCharacterController_UpVecSC), _mm_loadu_ps(velPtr));
+        _mm_storeu_ps(velPtr, projectedVel);
 
-        __m128 v20 = _mm_mul_ps(v15, bhkCharacterController_UpVecSC);
-        __m128 v20_y = _mm_shuffle_ps(v20, v20, 0x55);
-        __m128 v20_xy = _mm_add_ss(v20_y, v20);
-        __m128 v20_z = _mm_shuffle_ps(v20, v20, 0xAA);
+        __m128 ctxUp = _mm_mul_ps(ctxVelAfter, bhkCharacterController_UpVecSC);
+        __m128 v20_y = _mm_shuffle_ps(ctxUp, ctxUp, 0x55);
+        __m128 v20_xy = _mm_add_ss(v20_y, ctxUp);
+        __m128 v20_z = _mm_shuffle_ps(ctxUp, ctxUp, 0xAA);
         __m128 dot2 = _mm_add_ss(v20_z, v20_xy);
-        __m128 v22 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(dot2, dot2, 0x00), bhkCharacterController_UpVecSC), v19);
-        _mm_storeu_ps(velPtr, v22);
+        __m128 finalVel = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(dot2, dot2, 0x00), bhkCharacterController_UpVecSC), projectedVel);
+        _mm_storeu_ps(velPtr, finalVel);
     }
 
     __m128 pos2;
@@ -141,11 +142,11 @@ void bhkCharacterStateInAir::Update(char* self__p /* src: GUESS (medium) */) {
         bhkWorld* obj = self->GetWorldImpl();
         __m128* vec = (__m128*)bhkWorld_GetGravity(obj);
         scale *= self->gravity;
-        __m128 s0 = _mm_set_ss(self->stepInfo.unk08);
-        s0 = _mm_shuffle_ps(s0, s0, 0x00);
-        __m128 s1 = _mm_set_ss(scale);
-        s1 = _mm_shuffle_ps(s1, s1, 0x00);
-        __m128 res = _mm_add_ps(_mm_mul_ps(_mm_mul_ps(s1, *vec), s0), _mm_loadu_ps((const float*)&self->outVelocity));
+        __m128 stepDtSplat = _mm_set_ss(self->stepInfo.unk08);
+        stepDtSplat = _mm_shuffle_ps(stepDtSplat, stepDtSplat, 0x00);
+        __m128 scaleSplat = _mm_set_ss(scale);
+        scaleSplat = _mm_shuffle_ps(scaleSplat, scaleSplat, 0x00);
+        __m128 res = _mm_add_ps(_mm_mul_ps(_mm_mul_ps(scaleSplat, *vec), stepDtSplat), _mm_loadu_ps((const float*)&self->outVelocity));
         _mm_storeu_ps((float*)&self->outVelocity, res);
     }
 

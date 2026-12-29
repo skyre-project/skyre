@@ -22,25 +22,26 @@ extern "C" char* BSResource_PrepareName(void* dst, unsigned long long size, cons
 extern "C" unsigned int BSResource_OpenFileAtLocation(const void* loc, void* pout, bool flag, void* p4);  // 140eceac0
 extern "C" bool BSResource_RegisterStream(void* p, void* pp);  // 140ecf090
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" BSEventNotifyControl sub_140559e30(_A0x952b14fd__LooseAudioRegistrar* self /* src: GUESS (high) (never read in the body) */, const char** pathArg /* src: GUESS (medium) (indirect source path, *pathArg is read) */) {
     char extension[256];  // src: GUESS (high) (_splitpath_s ext slot, compared against ".wav"/".xwm"/".fuz")
     char dirPart[256];  // src: GUESS (high) (_splitpath_s dir slot, compared against "data\\sound\\")
-    // splitlocal_fix: retail stack record rsp+0x260..0x370 {Destination +0x0, v14 +0x108} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x260..0x370 {Destination +0x0, soundPath +0x108} as ONE object (were separate locals)
     alignas(16) unsigned char slf_Destination[0x0 + 0x110];  // src: GUESS (low) (retail stack record backing storage)
     using slf_Destination_t0 = char[264];  // src: GUESS (low) (type alias for Destination slot)
     slf_Destination_t0& Destination = *reinterpret_cast<slf_Destination_t0*>(slf_Destination + 0x0 + 0x0);  // src: GUESS (low) (retail stack slot +0x0, sound redirect buffer)
     static_assert(sizeof(slf_Destination_t0) <= 0x108, "splitlocal_fix: Destination overruns its retail slot");
-    using slf_Destination_t1 = long long;  // src: GUESS (low) (type alias for v14 slot)
-    slf_Destination_t1& v14 = *reinterpret_cast<slf_Destination_t1*>(slf_Destination + 0x0 + 0x108);  // src: GUESS (low) (retail stack slot +0x108, sound redirect result)
-    static_assert(sizeof(slf_Destination_t1) <= 0x8, "splitlocal_fix: v14 overruns its retail slot");
-    // splitlocal_fix: retail stack record rsp+0x370..0x480 {v15 +0x0, v16 +0x108} as ONE object (were separate locals)
+    using slf_Destination_t1 = long long;  // src: GUESS (low) (type alias for soundPath slot)
+    slf_Destination_t1& soundPath = *reinterpret_cast<slf_Destination_t1*>(slf_Destination + 0x0 + 0x108);  // src: GUESS (low) (retail stack slot +0x108, sound redirect result)
+    static_assert(sizeof(slf_Destination_t1) <= 0x8, "splitlocal_fix: soundPath overruns its retail slot");
+    // splitlocal_fix: retail stack record rsp+0x370..0x480 {musicBuffer +0x0, musicPath +0x108} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v15[0x0 + 0x110];  // src: GUESS (low) (retail stack record backing storage)
-    using slf_v15_t0 = char[264];  // src: GUESS (low) (type alias for v15 slot)
-    slf_v15_t0& v15 = *reinterpret_cast<slf_v15_t0*>(slf_v15 + 0x0 + 0x0);  // src: GUESS (low) (retail stack slot +0x0, music redirect buffer)
-    static_assert(sizeof(slf_v15_t0) <= 0x108, "splitlocal_fix: v15 overruns its retail slot");
-    using slf_v15_t1 = long long;  // src: GUESS (low) (type alias for v16 slot)
-    slf_v15_t1& v16 = *reinterpret_cast<slf_v15_t1*>(slf_v15 + 0x0 + 0x108);  // src: GUESS (low) (retail stack slot +0x108, music redirect result)
-    static_assert(sizeof(slf_v15_t1) <= 0x8, "splitlocal_fix: v16 overruns its retail slot");
+    using slf_v15_t0 = char[264];  // src: GUESS (low) (type alias for musicBuffer slot)
+    slf_v15_t0& musicBuffer = *reinterpret_cast<slf_v15_t0*>(slf_v15 + 0x0 + 0x0);  // src: GUESS (low) (retail stack slot +0x0, music redirect buffer)
+    static_assert(sizeof(slf_v15_t0) <= 0x108, "splitlocal_fix: musicBuffer overruns its retail slot");
+    using slf_v15_t1 = long long;  // src: GUESS (low) (type alias for musicPath slot)
+    slf_v15_t1& musicPath = *reinterpret_cast<slf_v15_t1*>(slf_v15 + 0x0 + 0x108);  // src: GUESS (low) (retail stack slot +0x108, music redirect result)
+    static_assert(sizeof(slf_v15_t1) <= 0x8, "splitlocal_fix: musicPath overruns its retail slot");
     RCObj* resolvedHandle;  // src: GUESS (medium) (out-param filled by sub_140eceac0 and sub_140ecf090)
     long rcSeen, rcExpected, rcNew;  // src: GUESS (medium) (CAS loop on handle->rc)
     RCObj* handle;  // src: GUESS (medium) (refcounted handle released at the end)
@@ -51,12 +52,12 @@ extern "C" BSEventNotifyControl sub_140559e30(_A0x952b14fd__LooseAudioRegistrar*
         int dirCmp = _strnicmp(dirPart, "data\\sound\\", 0xB);  // src: GUESS (medium) (nonzero means not a sound dir)
         char* path = (char*)*pathArg;  // src: GUESS (medium) (source path being redirected)
         if (dirCmp) {
-            char* redirected = BSResource_PrepareName(v15, 0x104, path, "music\\");  // src: GUESS (medium) (music redirect result)
-            v16 = (long long)redirected;
+            char* redirected = BSResource_PrepareName(musicBuffer, 0x104, path, "music\\");  // src: GUESS (medium) (music redirect result)
+            musicPath = (long long)redirected;
             BSResource_RegisterStream(redirected, &resolvedHandle);
         } else {
             char* redirected = BSResource_PrepareName(Destination, 0x104, path, "sound\\");  // src: GUESS (medium) (sound redirect result)
-            v14 = (long long)redirected;
+            soundPath = (long long)redirected;
             BSResource_RegisterStream(redirected, &resolvedHandle);
         }
     }

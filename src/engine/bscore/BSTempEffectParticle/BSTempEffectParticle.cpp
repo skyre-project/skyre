@@ -543,7 +543,7 @@ void BSTempEffectParticle::Detach() {
 
 // sub_1404afb50  name: BSTempEffectParticle::Update  // src: COMMONLIB (vtable slot 0x28: bool Update(float a_arg1) override)
 // sub_1404afb50: gated update of object at +0x88 (refcount release), then copy/fabs record into +0x30.
-bool BSTempEffectParticle::Update(float arg1 /* src: GUESS (medium) */) {
+bool BSTempEffectParticle::Update(float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(1404afb50);
     struct Rec {  // src: GUESS (low)
         __m128 recVec[2];  // src: GUESS (low)
@@ -553,7 +553,7 @@ bool BSTempEffectParticle::Update(float arg1 /* src: GUESS (medium) */) {
     // early out: when the gate fails the update is skipped and reported as done
     if (!this->CheckAttachParticleObject())
         return 1;
-    bool updated = BSTempEffect_Update(this, arg1);  // src: GUESS (low)
+    bool updated = BSTempEffect_Update(this, deltaTime);  // src: GUESS (low)
     // release the reference held in spawnNode when we hold the last one
     NiAVObject* spawnRef = this->spawnNode;  // src: GUESS (medium)
     if (spawnRef) {
@@ -656,6 +656,7 @@ void** BSTempEffectParticle::Destruct_1404ae770() {
 }
 
 // sub_1404aee40  name: BSTempEffectParticle::Init  // src: LE_MAP (?Init@BSTempEffectParticle@@QAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 20.6, gap 20.2)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructed sub_1404aee40 (NiAVObject loader / clone / transform setup)
 void BSTempEffectParticle::Init() {
     SKD_FN(1404aee40);
@@ -729,91 +730,91 @@ void BSTempEffectParticle::Init() {
         TESObjectREFR_AddMasterParticleAddonNodes((char*)controller);
     }
 
-    NiAVObject* n1 = this->particleObject;  // src: GUESS (low)
-    n1->local.translate.x = this->particleEffectTransform.translate.x;
-    n1->local.translate.y = this->particleEffectTransform.translate.y;
-    n1->local.translate.z = this->particleEffectTransform.translate.z;
+    NiAVObject* translateNode = this->particleObject;  // src: GUESS (low)
+    translateNode->local.translate.x = this->particleEffectTransform.translate.x;
+    translateNode->local.translate.y = this->particleEffectTransform.translate.y;
+    translateNode->local.translate.z = this->particleEffectTransform.translate.z;
 
-    NiAVObject* n2 = this->particleObject;  // src: GUESS (low)
-    _mm_storeu_ps((float*)&n2->local, _mm_loadu_ps((const float*)&this->particleEffectTransform));
-    _mm_storeu_ps(&n2->local.rotate.entry[1][1], _mm_loadu_ps(&this->particleEffectTransform.rotate.entry[1][1]));
-    n2->local.rotate.entry[2][2] = this->particleEffectTransform.rotate.entry[2][2];
+    NiAVObject* rotateNode = this->particleObject;  // src: GUESS (low)
+    _mm_storeu_ps((float*)&rotateNode->local, _mm_loadu_ps((const float*)&this->particleEffectTransform));
+    _mm_storeu_ps(&rotateNode->local.rotate.entry[1][1], _mm_loadu_ps(&this->particleEffectTransform.rotate.entry[1][1]));
+    rotateNode->local.rotate.entry[2][2] = this->particleEffectTransform.rotate.entry[2][2];
 
-    NiAVObject* n3 = this->particleObject;  // src: GUESS (low)
+    NiAVObject* scaleNode = this->particleObject;  // src: GUESS (low)
     __m128 sc = _mm_load_ss(&this->particleEffectTransform.scale);  // src: GUESS (low)
     sc = _mm_and_ps(sc, kMask_AllA);
-    _mm_store_ss(&n3->local.scale, sc);
+    _mm_store_ss(&scaleNode->local.scale, sc);
 
     struct {
         float time;
         unsigned int flags;
     } updateData = {0.0f, 0};  // src: GUESS (low)
 
-    NiAVObject* n4 = this->particleObject;  // src: GUESS (low)
-    (*(const NiAVObject_vtbl**)(n4))->UpdateTransformAndBounds(n4, &updateData);
+    NiAVObject* updateNode = this->particleObject;  // src: GUESS (low)
+    (*(const NiAVObject_vtbl**)(updateNode))->UpdateTransformAndBounds(updateNode, &updateData);
 
     bool flag = TaskQueueInterface_ShouldUseTaskQueue();  // src: GUESS (medium)
-    NiAVObject* n5 = this->particleObject;  // src: GUESS (low)
+    NiAVObject* attachNode = this->particleObject;  // src: GUESS (low)
     if (flag) {
-        TaskQueueInterface_QueueNodeAttach(TaskQueueInterface_pInstance, n5, this->dynamicCellNode, 1, 1);
+        TaskQueueInterface_QueueNodeAttach(TaskQueueInterface_pInstance, attachNode, this->dynamicCellNode, 1, 1);
     } else {
         NiNode* parent = this->dynamicCellNode;  // src: GUESS (medium)
-        parent->AttachChild(n5, true);
+        parent->AttachChild(attachNode, true);
     }
 
-    Opaque_1404aee40_n6* n6 = (Opaque_1404aee40_n6*)this->particleObject;  // src: GUESS (low)
+    Opaque_1404aee40_n6* elementNode = (Opaque_1404aee40_n6*)this->particleObject;  // src: GUESS (low)
     {
         TagScope_1404aee40 tagScope(0x42);  // src: GUESS (low)
         NiAVObjectArray arr;  // src: GUESS (medium)
         unsigned int count = 0;  // src: GUESS (low)
-        sub_1404afc70(this, (long long*)n6, (long long)&arr, &count);
+        sub_1404afc70(this, (long long*)elementNode, (long long)&arr, &count);
 
         unsigned short sz = arr.firstFreeEntry;  // src: GUESS (medium)
         if (idx < sz) {
-            float c1 = kFloat_Neg8p742278em8;  // src: GUESS (low)
-            float c2 = kFloat_8p742278em8;  // src: GUESS (low)
+            float epsilonNeg = kFloat_Neg8p742278em8;  // src: GUESS (low)
+            float epsilonPos = kFloat_8p742278em8;  // src: GUESS (low)
             do {
                 Struct_1404aee40_elem* elem = (Struct_1404aee40_elem*)arr.data[idx];  // src: GUESS (medium)
                 if (elem != nullptr) {
                     Struct_1404aee40_tr* tr = (Struct_1404aee40_tr*)elem->unk30;  // src: GUESS (medium)
-                    float m00 = tr->unk7C;  // src: GUESS (low)
-                    float m01 = tr->unk80;  // src: GUESS (low)
-                    float m02 = tr->unk84;  // src: GUESS (low)
-                    float m20 = tr->unk94;  // src: GUESS (low)
-                    float m21 = tr->unk98;  // src: GUESS (low)
-                    float m22 = tr->unk9C;  // src: GUESS (low)
+                    float rotXX = tr->unk7C;  // src: GUESS (low)
+                    float rotXY = tr->unk80;  // src: GUESS (low)
+                    float rotXZ = tr->unk84;  // src: GUESS (low)
+                    float rotZX = tr->unk94;  // src: GUESS (low)
+                    float rotZY = tr->unk98;  // src: GUESS (low)
+                    float rotZZ = tr->unk9C;  // src: GUESS (low)
 
-                    __m128 r0 = _mm_set_ss((m20 * c1) - (m00 * one));  // src: GUESS (low)
-                    float r1 = (m21 * c1) - (m01 * one);  // src: GUESS (low)
-                    __m128 r2 = _mm_set_ss((m22 * c1) - (m02 * one));  // src: GUESS (low)
+                    __m128 rowAlpha = _mm_set_ss((rotZX * epsilonNeg) - (rotXX * one));  // src: GUESS (low)
+                    float rowBeta = (rotZY * epsilonNeg) - (rotXY * one);  // src: GUESS (low)
+                    __m128 rowGamma = _mm_set_ss((rotZZ * epsilonNeg) - (rotXZ * one));  // src: GUESS (low)
 
-                    float m10 = tr->unk88;  // src: GUESS (low)
-                    float m11 = tr->unk8C;  // src: GUESS (low)
-                    float m12 = tr->unk90;  // src: GUESS (low)
+                    float rotYX = tr->unk88;  // src: GUESS (low)
+                    float rotYY = tr->unk8C;  // src: GUESS (low)
+                    float rotYZ = tr->unk90;  // src: GUESS (low)
 
-                    float b0 = (m00 * c2) - (m20 * one);  // src: GUESS (low)
-                    float b1 = (m01 * c2) - (m21 * one);  // src: GUESS (low)
-                    float b2 = (m02 * c2) - (m22 * one);  // src: GUESS (low)
+                    float biasX = (rotXX * epsilonPos) - (rotZX * one);  // src: GUESS (low)
+                    float biasY = (rotXY * epsilonPos) - (rotZY * one);  // src: GUESS (low)
+                    float biasZ = (rotXZ * epsilonPos) - (rotZZ * one);  // src: GUESS (low)
 
-                    r0 = _mm_shuffle_ps(r0, r0, 0x93);
-                    r0 = _mm_move_ss(r0, _mm_set_ss(r1));
-                    r0 = _mm_shuffle_ps(r0, r0, 0x36);
-                    r0 = _mm_move_ss(r0, _mm_set_ss(m10));
-                    r0 = _mm_shuffle_ps(r0, r0, 0xc6);
-                    r0 = _mm_move_ss(r0, _mm_set_ss(b0));
-                    r0 = _mm_shuffle_ps(r0, r0, 0xc9);
-                    _mm_storeu_ps((float*)&elem->unk48, r0);
+                    rowAlpha = _mm_shuffle_ps(rowAlpha, rowAlpha, 0x93);
+                    rowAlpha = _mm_move_ss(rowAlpha, _mm_set_ss(rowBeta));
+                    rowAlpha = _mm_shuffle_ps(rowAlpha, rowAlpha, 0x36);
+                    rowAlpha = _mm_move_ss(rowAlpha, _mm_set_ss(rotYX));
+                    rowAlpha = _mm_shuffle_ps(rowAlpha, rowAlpha, 0xc6);
+                    rowAlpha = _mm_move_ss(rowAlpha, _mm_set_ss(biasX));
+                    rowAlpha = _mm_shuffle_ps(rowAlpha, rowAlpha, 0xc9);
+                    _mm_storeu_ps((float*)&elem->unk48, rowAlpha);
 
-                    r2 = _mm_shuffle_ps(r2, r2, 0x00);
-                    r2 = _mm_move_ss(r2, _mm_set_ss(m11));
-                    r2 = _mm_shuffle_ps(r2, r2, 0x93);
-                    r2 = _mm_move_ss(r2, _mm_set_ss(m12));
-                    r2 = _mm_shuffle_ps(r2, r2, 0x36);
-                    r2 = _mm_move_ss(r2, _mm_set_ss(b1));
-                    r2 = _mm_shuffle_ps(r2, r2, 0xe1);
-                    _mm_storeu_ps((float*)&elem->unk58, r2);
+                    rowGamma = _mm_shuffle_ps(rowGamma, rowGamma, 0x00);
+                    rowGamma = _mm_move_ss(rowGamma, _mm_set_ss(rotYY));
+                    rowGamma = _mm_shuffle_ps(rowGamma, rowGamma, 0x93);
+                    rowGamma = _mm_move_ss(rowGamma, _mm_set_ss(rotYZ));
+                    rowGamma = _mm_shuffle_ps(rowGamma, rowGamma, 0x36);
+                    rowGamma = _mm_move_ss(rowGamma, _mm_set_ss(biasY));
+                    rowGamma = _mm_shuffle_ps(rowGamma, rowGamma, 0xe1);
+                    _mm_storeu_ps((float*)&elem->unk58, rowGamma);
 
-                    elem->unk68 = b2;
+                    elem->unk68 = biasZ;
                     sz = arr.firstFreeEntry;
                 }
                 ++idx;
@@ -834,35 +835,35 @@ void BSTempEffectParticle::Init() {
         localTr.posY = this->particleEffectTransform.translate.y;
         localTr.posZ = this->particleEffectTransform.translate.z;
 
-        __m128 w0 = _mm_loadu_ps((const float*)&refNode->world);  // src: GUESS (low)
-        __m128 w1 = _mm_loadu_ps(&refNode->world.rotate.entry[1][1]);  // src: GUESS (low)
-        float w2 = refNode->world.rotate.entry[2][2];  // src: GUESS (low)
+        __m128 worldX = _mm_loadu_ps((const float*)&refNode->world);  // src: GUESS (low)
+        __m128 worldY = _mm_loadu_ps(&refNode->world.rotate.entry[1][1]);  // src: GUESS (low)
+        float worldZ = refNode->world.rotate.entry[2][2];  // src: GUESS (low)
 
-        __m128 w0_y = _mm_shuffle_ps(w0, w0, 0x55);  // src: GUESS (low)
-        __m128 w0_z = _mm_shuffle_ps(w0, w0, 0xaa);  // src: GUESS (low)
-        __m128 w0_w = _mm_shuffle_ps(w0, w0, 0xff);  // src: GUESS (low)
-        __m128 w1_y = _mm_shuffle_ps(w1, w1, 0x55);  // src: GUESS (low)
-        __m128 w1_z = _mm_shuffle_ps(w1, w1, 0xaa);  // src: GUESS (low)
-        __m128 w1_w = _mm_shuffle_ps(w1, w1, 0xff);  // src: GUESS (low)
+        __m128 w0_y = _mm_shuffle_ps(worldX, worldX, 0x55);  // src: GUESS (low)
+        __m128 w0_z = _mm_shuffle_ps(worldX, worldX, 0xaa);  // src: GUESS (low)
+        __m128 w0_w = _mm_shuffle_ps(worldX, worldX, 0xff);  // src: GUESS (low)
+        __m128 w1_y = _mm_shuffle_ps(worldY, worldY, 0x55);  // src: GUESS (low)
+        __m128 w1_z = _mm_shuffle_ps(worldY, worldY, 0xaa);  // src: GUESS (low)
+        __m128 w1_w = _mm_shuffle_ps(worldY, worldY, 0xff);  // src: GUESS (low)
 
         NiTransform invTr;  // src: GUESS (medium)
-        __m128 t0 = _mm_shuffle_ps(w0, w0, 0x93);  // src: GUESS (low)
-        t0 = _mm_move_ss(t0, w0_y);
-        t0 = _mm_shuffle_ps(t0, t0, 0x36);
-        t0 = _mm_move_ss(t0, w0_w);
-        t0 = _mm_shuffle_ps(t0, t0, 0xc6);
-        t0 = _mm_move_ss(t0, w1_z);
-        invTr.rot0 = _mm_shuffle_ps(t0, t0, 0xc9);
+        __m128 shuffleLo = _mm_shuffle_ps(worldX, worldX, 0x93);  // src: GUESS (low)
+        shuffleLo = _mm_move_ss(shuffleLo, w0_y);
+        shuffleLo = _mm_shuffle_ps(shuffleLo, shuffleLo, 0x36);
+        shuffleLo = _mm_move_ss(shuffleLo, w0_w);
+        shuffleLo = _mm_shuffle_ps(shuffleLo, shuffleLo, 0xc6);
+        shuffleLo = _mm_move_ss(shuffleLo, w1_z);
+        invTr.rot0 = _mm_shuffle_ps(shuffleLo, shuffleLo, 0xc9);
 
-        __m128 t1 = _mm_shuffle_ps(w0_z, w0_z, 0x00);  // src: GUESS (low)
-        t1 = _mm_move_ss(t1, w1);
-        t1 = _mm_shuffle_ps(t1, t1, 0x93);
-        t1 = _mm_move_ss(t1, w1_y);
-        t1 = _mm_shuffle_ps(t1, t1, 0x36);
-        t1 = _mm_move_ss(t1, w1_w);
-        invTr.rot1 = _mm_shuffle_ps(t1, t1, 0xe1);
+        __m128 shuffleHi = _mm_shuffle_ps(w0_z, w0_z, 0x00);  // src: GUESS (low)
+        shuffleHi = _mm_move_ss(shuffleHi, worldY);
+        shuffleHi = _mm_shuffle_ps(shuffleHi, shuffleHi, 0x93);
+        shuffleHi = _mm_move_ss(shuffleHi, w1_y);
+        shuffleHi = _mm_shuffle_ps(shuffleHi, shuffleHi, 0x36);
+        shuffleHi = _mm_move_ss(shuffleHi, w1_w);
+        invTr.rot1 = _mm_shuffle_ps(shuffleHi, shuffleHi, 0xe1);
 
-        invTr.rot2 = w2;
+        invTr.rot2 = worldZ;
         float invScale = one / refNode->world.scale;  // src: GUESS (medium)
         invTr.scale = invScale;
 
@@ -871,9 +872,9 @@ void BSTempEffectParticle::Init() {
         float ny = _mm_cvtss_f32(_mm_xor_ps(_mm_load_ss(&refNode->world.translate.y), negMask));  // src: GUESS (low)
         float nz = _mm_cvtss_f32(_mm_xor_ps(_mm_load_ss(&refNode->world.translate.z), negMask));  // src: GUESS (low)
 
-        invTr.posX = ((nx * _mm_cvtss_f32(w0)) + (ny * _mm_cvtss_f32(w0_w)) + (nz * _mm_cvtss_f32(w1_z))) * invScale;
-        invTr.posY = ((nx * _mm_cvtss_f32(w0_y)) + (ny * _mm_cvtss_f32(w1)) + (nz * _mm_cvtss_f32(w1_w))) * invScale;
-        invTr.posZ = ((nx * _mm_cvtss_f32(w0_z)) + (ny * _mm_cvtss_f32(w1_y)) + (nz * w2)) * invScale;
+        invTr.posX = ((nx * _mm_cvtss_f32(worldX)) + (ny * _mm_cvtss_f32(w0_w)) + (nz * _mm_cvtss_f32(w1_z))) * invScale;
+        invTr.posY = ((nx * _mm_cvtss_f32(w0_y)) + (ny * _mm_cvtss_f32(worldY)) + (nz * _mm_cvtss_f32(w1_w))) * invScale;
+        invTr.posZ = ((nx * _mm_cvtss_f32(w0_z)) + (ny * _mm_cvtss_f32(w1_y)) + (nz * worldZ)) * invScale;
 
         NiTransform outTrBuffer;  // src: GUESS (medium)
         Struct_1404aee40_resTr* resTr = (Struct_1404aee40_resTr*)((float* (*)(float* A, float* out, float* B))NiTransform_times)((float*)&invTr, (float*)&outTrBuffer, (float*)&localTr);  // src: GUESS (medium)

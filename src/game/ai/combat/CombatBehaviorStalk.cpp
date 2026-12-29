@@ -220,6 +220,7 @@ extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_1408984c0  name: CombatBehaviorStalk::Enter  // src: LE_MAP (?Enter@CombatBehaviorStalk@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 __int64 CombatBehaviorStalk::Enter() {
     SKD_FN(1408984c0);
     CombatBehaviorStalk* self /* src: GUESS (medium) */ = this;
@@ -230,14 +231,14 @@ __int64 CombatBehaviorStalk::Enter() {
     CombatTrackTargetAimController* found = 0;  // src: GUESS (low)
     unsigned formId;  // src: GUESS (low)
     Actor* payload;  // src: GUESS (low) [retyped payload -> Actor: GUESS (confidence: medium), read off the code]
-    // splitlocal_fix: retail stack record rsp+0x48..0x58 {v13 +0x0, v14 +0x8} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x48..0x58 {payloadFormId +0x0, payloadPtr +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v13[0x8 + 0x10];
     using slf_v13_t0 = unsigned;
-    slf_v13_t0& v13 = *reinterpret_cast<slf_v13_t0*>(slf_v13 + 0x8 + 0x0);
-    static_assert(sizeof(slf_v13_t0) <= 0x8, "splitlocal_fix: v13 overruns its retail slot");
+    slf_v13_t0& payloadFormId = *reinterpret_cast<slf_v13_t0*>(slf_v13 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v13_t0) <= 0x8, "splitlocal_fix: payloadFormId overruns its retail slot");
     using slf_v13_t1 = __int64;
-    slf_v13_t1& v14 = *reinterpret_cast<slf_v13_t1*>(slf_v13 + 0x8 + 0x8);
-    static_assert(sizeof(slf_v13_t1) <= 0x8, "splitlocal_fix: v14 overruns its retail slot");
+    slf_v13_t1& payloadPtr = *reinterpret_cast<slf_v13_t1*>(slf_v13 + 0x8 + 0x8);
+    static_assert(sizeof(slf_v13_t1) <= 0x8, "splitlocal_fix: payloadPtr overruns its retail slot");
     char* handleOut[2];  // src: GUESS (low)
     if (targetInfo->cacheCount) {
         payload = targetInfo->cachedAttacker;
@@ -246,11 +247,11 @@ __int64 CombatBehaviorStalk::Enter() {
         formId = targetInfo->attackerHandle;
         payload = 0;
     }
-    v13 = formId;
-    v14 = (__int64)payload;
+    payloadFormId = formId;
+    payloadPtr = (__int64)payload;
     handleOut[0] = 0;
     if (formId) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&v13, handleOut);
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&payloadFormId, handleOut);
         payload = (Actor*)handleOut[0];
     }
     handleOut[1] = (char*)payload;

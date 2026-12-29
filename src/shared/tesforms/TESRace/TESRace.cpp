@@ -1467,6 +1467,7 @@ void TESRace::ClearData() {
 }
 
 // sub_1403e5930  name: TESRace::InitItemImpl  // src: COMMONLIB (vtable slot 0x13: void InitItemImpl() override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403e5930: TESRace::InitItemImpl
 void TESRace::InitItemImpl() {
     SKD_FN(1403e5930);
@@ -1525,10 +1526,10 @@ void TESRace::InitItemImpl() {
         }
     }
 
-    uint64_t v15 = (uint64_t)this->bodyPartData;
-    if (v15) {
-        formId = v15;
-        if ((unsigned int)v15) {
+    uint64_t bodyPartKey = (uint64_t)this->bodyPartData;
+    if (bodyPartKey) {
+        formId = bodyPartKey;
+        if ((unsigned int)bodyPartKey) {
             TESFile* ctx = TESForm_GetFile(this, -1);
             TESForm_AddCompileIndex(&formId, (long long)ctx);
             void* f = TESForm_GetFormByNumericID(formId);
@@ -1605,8 +1606,8 @@ void TESRace::InitItemImpl() {
         }
     }
 
-    unsigned int v34 = this->speedOverrides.numUnkHashes2;
-    for (unsigned int i = 0; i < v34; ++i) {
+    unsigned int speedCount = this->speedOverrides.numUnkHashes2;
+    for (unsigned int i = 0; i < speedCount; ++i) {
         size_t off = (size_t)i * 0x38;
         formId = *(unsigned int*)((char*)this->speedOverrides.unkHashes + off);
         void* ctx = TESForm_GetFile(this, -1);
@@ -1623,12 +1624,12 @@ void TESRace::InitItemImpl() {
             BSTArrayBase_MoveItems((char*)&this->speedOverrides.numUnkHashes2, (char*)this->speedOverrides.unkHashes, i, curSize - cnt, cnt, 0x38);
             --this->speedOverrides.numUnkHashes2;
             --i;
-            --v34;
+            --speedCount;
         }
     }
 
-    unsigned int v40 = this->equipSlots.size;
-    for (unsigned int j = 0; j < v40; ++j) {
+    unsigned int equipCount = this->equipSlots.size;
+    for (unsigned int j = 0; j < equipCount; ++j) {
         size_t off = (size_t)j * 8;
         formId = *(unsigned int*)((char*)this->equipSlots.data + off);
         void* ctx = TESForm_GetFile(this, -1);
@@ -1645,7 +1646,7 @@ void TESRace::InitItemImpl() {
             BSTArrayBase_MoveItems((char*)&this->equipSlots.size, (char*)this->equipSlots.data, j, curSize - cnt, cnt, 8);
             --this->equipSlots.size;
             --j;
-            --v40;
+            --equipCount;
         }
     }
 
@@ -1661,35 +1662,35 @@ void TESRace::InitItemImpl() {
     }
 
     for (unsigned int k = 0; k < 2; ++k) {
-        SStr s1;
-        SStr s2;
-        SStr s3;
-        SStr s4;
-        SStr s5;
-        s4.ptr = nullptr;
-        s4.len = 0;
-        s3.ptr = nullptr;
-        s3.len = 0;
-        s1.ptr = nullptr;
-        s1.len = 0;
-        s2.ptr = nullptr;
-        s2.len = 0;
-        s5.ptr = nullptr;
-        s5.len = 0;
+        SStr modelPath;
+        SStr modelStem;
+        SStr modelDir;
+        SStr behaviorFile;
+        SStr modelExt;
+        behaviorFile.ptr = nullptr;
+        behaviorFile.len = 0;
+        modelDir.ptr = nullptr;
+        modelDir.len = 0;
+        modelPath.ptr = nullptr;
+        modelPath.len = 0;
+        modelStem.ptr = nullptr;
+        modelStem.len = 0;
+        modelExt.ptr = nullptr;
+        modelExt.len = 0;
 
         TESModel* obj = (TESModel*)&((Struct_1403e5930_this_el*)this)[((ptrdiff_t)(int)k * 5 + 0x3d)];
         long long res = (long long)obj->GetModel();
-        SplitPathAtLastSeparator(res, s3.buf, s1.buf);
-        SplitPathExtension(s1.ptr ? s1.ptr : str_Empty_19, &s2, &s5);
+        SplitPathAtLastSeparator(res, modelDir.buf, modelPath.buf);
+        SplitPathExtension(modelPath.ptr ? modelPath.ptr : str_Empty_19, &modelStem, &modelExt);
 
         Struct_1403e5930_slot* slot = (Struct_1403e5930_slot*)&((Struct_1403e5930_this_el*)this)[(size_t)k];
         {
-            FixedStrTemp tmp1(s2.ptr ? s2.ptr : str_Empty_19);
+            FixedStrTemp tmp1(modelStem.ptr ? modelStem.ptr : str_Empty_19);
             BSFixedString_MoveAssign((char*)&slot->unk248, (char*)&tmp1);
         }
 
-        if (AnimationSystemUtils_GetRootBehaviorFilenameFromProject((void*)(s3.ptr ? s3.ptr : str_Empty_19), (void*)(s1.ptr ? s1.ptr : str_Empty_19), s4.buf)) {
-            FixedStrTemp tmp2(s4.ptr ? s4.ptr : str_Empty_19);
+        if (AnimationSystemUtils_GetRootBehaviorFilenameFromProject((void*)(modelDir.ptr ? modelDir.ptr : str_Empty_19), (void*)(modelPath.ptr ? modelPath.ptr : str_Empty_19), behaviorFile.buf)) {
+            FixedStrTemp tmp2(behaviorFile.ptr ? behaviorFile.ptr : str_Empty_19);
             BSFixedString_MoveAssign((char*)&slot->unk238, (char*)&tmp2);
         }
     }
@@ -1976,18 +1977,18 @@ long long TESRace::LookupSlotHashValue(int slot /* src: GUESS (medium) */, unsig
 
 // sub_1403eb840  name: TESRace::~TESRace  // src: COMMONLIB (vtable slot 0x0: ~TESRace() override)
 // Scalar deleting destructor: base dtor, then sized free (0x4b8) if flag bit 0 set.
-TESRace* TESRace::DeletingDtor(unsigned int a2) {
+TESRace* TESRace::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1403eb840);
     TESRace_dtor_e3350(this);
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x4b8);
     return this;
 }
 
 // sub_1403e3650  name: TESRace::GetModel  // src: FO4_PDB (order: between 1403e3050 and 1403e36b0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 100, here 89)
-long long TESRace::GetModel(int a2) {
+long long TESRace::GetModel(int modelIndex /* src: GUESS (medium) */) {
     SKD_FN(1403e3650);
-    Struct_1403e3650_v3* modelEntry = (Struct_1403e3650_v3*)&((unsigned long long*)this)[((long long)a2 + 4LL * a2 + 0x13)];  // src: GUESS (confidence: medium)
+    Struct_1403e3650_v3* modelEntry = (Struct_1403e3650_v3*)&((unsigned long long*)this)[((long long)modelIndex + 4LL * modelIndex + 0x13)];  // src: GUESS (confidence: medium)
     if (!(int)BSFixedString_length((char* const*)&modelEntry->unk08))
         modelEntry = (Struct_1403e3650_v3*)this->skeletonModels;
     if (modelEntry)
@@ -2374,15 +2375,16 @@ bool TESRace::GetPlayable() {
 }
 
 // sub_1403e35f0  name: TESRace::GetModelLength  // src: FO4_PDB (order: between 1403e3050 and 1403e36b0; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 88, here 88)
-long long TESRace::GetModelLength(int a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+long long TESRace::GetModelLength(int modelIndex /* src: GUESS (medium) */) {
     SKD_FN(1403e35f0);
-    Struct_1403e35f0_a1* a1 = (Struct_1403e35f0_a1*)this;
-    s64 idx = a2;
-    Struct_1403e35f0_v3* v3 = (Struct_1403e35f0_v3*)((char*)a1 + 8 * (idx * 5 + 0x13));
-    if (!(unsigned)((long long (*)(void* self))BSFixedString_length)(&v3->unk08))
-        v3 = (Struct_1403e35f0_v3*)&a1->unk98;
-    if (v3)
-        return ((long long (*)(void* self))BSFixedString_length)(&v3->unk08);
+    Struct_1403e35f0_a1* racePtr = (Struct_1403e35f0_a1*)this;
+    s64 idx = modelIndex;
+    Struct_1403e35f0_v3* modelSlot = (Struct_1403e35f0_v3*)((char*)racePtr + 8 * (idx * 5 + 0x13));
+    if (!(unsigned)((long long (*)(void* self))BSFixedString_length)(&modelSlot->unk08))
+        modelSlot = (Struct_1403e35f0_v3*)&racePtr->unk98;
+    if (modelSlot)
+        return ((long long (*)(void* self))BSFixedString_length)(&modelSlot->unk08);
     return 0;
 }
 
@@ -2455,9 +2457,10 @@ __int64 TESRace::RemoveDefaultHeadPart(int slotIndex /* src: GUESS (medium) */, 
 }
 
 // sub_1403e8300  name: TESRace::QCanUseMeleeWeapons  // src: FO4_PDB (order: between 1403e5930 and 1403e8a90; same size, bytes nearly identical, no other candidate close, 1 direct neighbour paired; FO4 size 11, here 11)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1403e8300: checks if any of bits 1..6 in byte at +0x428 are set
 bool TESRace::QCanUseMeleeWeapons() {
     SKD_FN(1403e8300);
-    Struct_1403e8300_a1* a1 = (Struct_1403e8300_a1*)this;
-    return (static_cast<uint8_t>(a1->unk428) & 0x7Eu) > 0;
+    Struct_1403e8300_a1* racePtr = (Struct_1403e8300_a1*)this;
+    return (static_cast<uint8_t>(racePtr->unk428) & 0x7Eu) > 0;
 }

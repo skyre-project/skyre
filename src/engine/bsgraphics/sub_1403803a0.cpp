@@ -53,6 +53,7 @@ extern "C" char str_1418444b0[];
 extern "C" char str_1418444ec[];
 extern "C" char str_1418444f8[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 #pragma intrinsic(memcmp)
 
 extern "C" bool sub_1403803a0(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, unsigned* auiOffset /* name src: FO4_PDB */) {
@@ -94,9 +95,9 @@ extern "C" bool sub_1403803a0(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptDat
                     BSShaderProperty_SetFlagRecurse((NiAVObject*)p, 0x28, 1, 0);
                     ConsoleLog* console = (ConsoleLog*)g_pConsoleLog;
                     void* subObj = apRefObject->data.objectReference;
-                    const char* s1 = ((TESBoundObject*)subObj)->GetFormEditorID();
-                    const char* s2 = apRefObject->GetFormEditorID();
-                    ConsoleLog_PrintLine(console, str_AddedCharacterLightingToSS, s2, s1);
+                    const char* baseEditorId = ((TESBoundObject*)subObj)->GetFormEditorID();
+                    const char* refEditorId = apRefObject->GetFormEditorID();
+                    ConsoleLog_PrintLine(console, str_AddedCharacterLightingToSS, refEditorId, baseEditorId);
                     return true;
                 }
                 ConsoleLog_PrintLine(g_pConsoleLog, str_NothingSelected);
@@ -108,9 +109,9 @@ extern "C" bool sub_1403803a0(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptDat
                     BSShaderProperty_SetFlagRecurse((NiAVObject*)p, 0x28, 0, 0);
                     ConsoleLog* console = (ConsoleLog*)g_pConsoleLog;
                     void* subObj = apRefObject->data.objectReference;
-                    const char* s1 = ((TESBoundObject*)subObj)->GetFormEditorID();
-                    const char* s2 = apRefObject->GetFormEditorID();
-                    ConsoleLog_PrintLine(console, str_RemovedCharacterLightingFromSS, s2, s1);
+                    const char* baseEditorId = ((TESBoundObject*)subObj)->GetFormEditorID();
+                    const char* refEditorId = apRefObject->GetFormEditorID();
+                    ConsoleLog_PrintLine(console, str_RemovedCharacterLightingFromSS, refEditorId, baseEditorId);
                     return true;
                 }
                 ConsoleLog_PrintLine(g_pConsoleLog, str_NothingSelected);

@@ -6,6 +6,6 @@ struct Opaque_14121d2cc_a1;
 
 extern "C" MovementPathManagerAgentStaticAvoider* MovementPathManagerAgentStaticAvoider_dtor_1d370(MovementPathManagerAgentStaticAvoider* a1, char a2);  // 14121d370
 
-extern "C" MovementPathManagerAgentStaticAvoider* sub_14121d2cc(Opaque_14121d2cc_a1* a1, char a2) {
-    return MovementPathManagerAgentStaticAvoider_dtor_1d370((MovementPathManagerAgentStaticAvoider*)((char*)a1 - 0x18), a2);
+extern "C" MovementPathManagerAgentStaticAvoider* sub_14121d2cc(Opaque_14121d2cc_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return MovementPathManagerAgentStaticAvoider_dtor_1d370((MovementPathManagerAgentStaticAvoider*)((char*)subobject - 0x18), deleteFlags);
 }

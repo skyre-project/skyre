@@ -71,6 +71,7 @@ struct WriterCtx {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1409ea660(ArrayObj* array /* src: GUESS (medium) */, WriterCtx* ctx /* src: GUESS (medium) */) {
     unsigned int count = array->size;
     if (!count)
@@ -100,39 +101,39 @@ extern "C" bool sub_1409ea660(ArrayObj* array /* src: GUESS (medium) */, WriterC
             if (!GameScript_WriteFormIDToSave((BSStorage*)ctx->stream, (*cur)->field10))
                 goto fail;
 
-            Stream* s1 = ctx->stream;
+            Stream* idStream = ctx->stream;
             ctx->ok = true;
-            if (!GameScript_WriteFormIDToSave((BSStorage*)s1, (*cur)->field14))
+            if (!GameScript_WriteFormIDToSave((BSStorage*)idStream, (*cur)->field14))
                 goto fail;
 
-            Stream* s2 = ctx->stream;
+            Stream* firstByteStream = ctx->stream;
             ctx->ok = true;
-            char b1 = (*cur)->byte18;
-            if (s2->flag18 && s2->buf) {
-                if (BSStorage_PrepareStreamBuffer(s2, 1) != 0)
+            char firstByte = (*cur)->byte18;
+            if (firstByteStream->flag18 && firstByteStream->buf) {
+                if (BSStorage_PrepareStreamBuffer(firstByteStream, 1) != 0)
                     goto fail;
-                *s2->buf->cur++ = b1;
+                *firstByteStream->buf->cur++ = firstByte;
             } else {
                 typedef int (*WriteFn)(Stream*, unsigned long long, const char*);
-                WriteFn wfn = *(WriteFn*)(s2->vtbl)->unk28;  // src: GUESS (medium) stream write slot 5
-                if (wfn(s2, 1, &b1) != 0)
+                WriteFn wfn = *(WriteFn*)(firstByteStream->vtbl)->unk28;  // src: GUESS (medium) stream write slot 5
+                if (wfn(firstByteStream, 1, &firstByte) != 0)
                     goto fail;
             }
 
-            Stream* s3 = ctx->stream;
+            Stream* secondByteStream = ctx->stream;
             ctx->ok = true;
-            char b2 = (*cur)->byte1c;
-            if (s3->flag18 && s3->buf) {
-                if (BSStorage_PrepareStreamBuffer(s3, 1) != 0)
+            char secondByte = (*cur)->byte1c;
+            if (secondByteStream->flag18 && secondByteStream->buf) {
+                if (BSStorage_PrepareStreamBuffer(secondByteStream, 1) != 0)
                     goto fail;
-                *s3->buf->cur = b2;
+                *secondByteStream->buf->cur = secondByte;
                 res = true;
-                s3->buf->cur++;
+                secondByteStream->buf->cur++;
                 ctx->ok = true;
             } else {
                 typedef int (*WriteFn)(Stream*, unsigned long long, const char*);
-                WriteFn wfn = *(WriteFn*)(s3->vtbl)->unk28;  // src: GUESS (medium) stream write slot 5
-                if (wfn(s3, 1, &b2) != 0)
+                WriteFn wfn = *(WriteFn*)(secondByteStream->vtbl)->unk28;  // src: GUESS (medium) stream write slot 5
+                if (wfn(secondByteStream, 1, &secondByte) != 0)
                     goto fail;
                 res = true;
                 ctx->ok = true;

@@ -159,9 +159,9 @@ bool NiBSplineColorInterpolator::IsEqual(NiObject* other__p /* src: GUESS (low) 
 }
 
 // sub_140f781a0  name: NiBSplineColorInterpolator::NiBSplineColorInterpolator  // src: FO4_PDB (NiBSplineColorInterpolator::NiBSplineColorInterpolator, Diaphora partial match (Same low complexity and names, ratio 0.891), agrees with candidate rank 1)
-NiBSplineColorInterpolator* NiBSplineColorInterpolator::Construct_140f781a0(NiObject* arg2 /* src: GUESS (low) */, int value /* src: GUESS (low) */, NiObject* arg4 /* src: GUESS (low) */) {
+NiBSplineColorInterpolator* NiBSplineColorInterpolator::Construct_140f781a0(NiObject* baseObject /* src: GUESS (low) */, int value /* src: GUESS (low) */, NiObject* dataSource /* src: GUESS (low) */) {
     SKD_FN(140f781a0);
-    this->Construct_140f97aa0(arg2, arg4);  // src: GUESS (low)
+    this->Construct_140f97aa0(baseObject, dataSource);  // src: GUESS (low)
     (*(void**)this) = NiBSplineColorInterpolator_vftable;
     *(void**)&this->colorAValueR = 0;  // zeroes unk30/unk34 as one 8-byte store; src: GUESS (confidence: medium) (read off the code: member NiBSplineColorInterpolator)
     *(void**)&this->colorAValueB = 0;  // zeroes unk38/unk3C as one 8-byte store
@@ -209,20 +209,20 @@ char NiBSplineColorInterpolator::Update(float x /* src: GUESS (medium) */, void*
 }
 
 // sub_140f78390  name: NiBSplineColorInterpolator::GetChannelPosed  // src: FNV_XBOX_PDB (vtable slot 0x3d of NiBSplineColorInterpolator, by order between named slots)
-bool NiBSplineColorInterpolator::GetChannelPosed(short a2) {
+bool NiBSplineColorInterpolator::GetChannelPosed(short channelIndex /* src: GUESS (medium) */) {
     SKD_FN(140f78390);
     bool result = 0;
-    if (!a2)
+    if (!channelIndex)
         return ((unsigned int (*)(void*, int))(*(const NiBSplineColorInterpolator_vtbl**)this)->GetControlPointCount)(this, 0) == 0;
     return result;
 }
 
 // sub_140f784b0  name: NiBSplineColorInterpolator::~NiBSplineColorInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiBSplineColorInterpolator, by order between named slots)
 // sub_140f784b0: call sub_140f977d0; if (flags & 1) sub_1415a743c(this, 0x48); return this
-NiBSplineColorInterpolator* NiBSplineColorInterpolator::DeletingDtor(unsigned int a2) {
+NiBSplineColorInterpolator* NiBSplineColorInterpolator::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140f784b0);
     this->NiBSplineInterpolator::Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x48u);
     return this;
 }

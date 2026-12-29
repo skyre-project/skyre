@@ -35,6 +35,7 @@ void NiCullingProcess::AppendVirtual() {
 }
 
 // sub_140f04740  name: NiCullingProcess::NiCullingProcess  // src: LE_MAP (??0NiCullingProcess@@QAE@PAVNiVisibleArray@@@Z, matched within its source file (tools: small pool), confidence: medium: score 15.5, gap 7.8)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f04740 -- NiCullingProcess-style ctor: vtable, flags, owner, sub-object at +0x20, two 6-element arrays
 // of 16-byte records (+0x3c, +0xac) each followed by a mask word, plus tail defaults.
 long long* NiCullingProcess::Construct_140f04740(long long owner) {
@@ -47,12 +48,12 @@ long long* NiCullingProcess::Construct_140f04740(long long owner) {
     NiFrustum_ctor_f89f0((float*)((long long*)this + 4), 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, false);
     s64 n = 6;
     Struct_140f04740_p* p = (Struct_140f04740_p*)&c->planes;
-    s64 n2 = 6;
+    s64 planesLeft = 6;
     do {
         NiPlane_ctor_f7430(p);
         p = (Struct_140f04740_p*)&p->unk10;
-        n2 = n2 - 1;
-    } while (n2 != 0);
+        planesLeft = planesLeft - 1;
+    } while (planesLeft != 0);
     (*(int*)&c->planes.activePlanes) = 0x3f;
     p = (Struct_140f04740_p*)&c->customCullPlanes;
     (*(int*)&c->planes.basePlaneStates) = 0x3f;
@@ -180,7 +181,7 @@ NiCullingProcess* NiCullingProcess::DeletingDtor(unsigned int freeMemory /* src:
 
 // sub_140f049c0  name: NiCullingProcess::DoCulling  // src: FO4_PDB (?DoCulling@NiCullingProcess@@IEAAXPEAVNiAVObject@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.3, 2.5 above the next one)
 // sub_140f049c0: 6-slot threshold test loop over a1 bitmask, then vfunc+0x1A0 dispatch and flag-bit update
-__int64 NiCullingProcess::DoCulling(NiNode* a2p /* src: GUESS (medium) */, unsigned int arg3 /* src: GUESS (low) */) {
+__int64 NiCullingProcess::DoCulling(NiNode* a2p /* src: GUESS (medium) */, unsigned int cullFlags /* src: GUESS (low) */) {
     SKD_FN(140f049c0);
     NiCullingProcess* selfBytes = this;  // src: GUESS (medium)
     NiNode* geomBytes = a2p;  // src: GUESS (low)
@@ -208,7 +209,7 @@ __int64 NiCullingProcess::DoCulling(NiNode* a2p /* src: GUESS (medium) */, unsig
         } while (planeIndex < 6);
         if (planeIndex == 6) {
             // vfunc+0x1A0 takes a different signature than NiNode_vtbl slot 0x34, so it stays a raw cast
-            dispatchResult = ((__int64 (*)(void*, void*, unsigned int, unsigned int))(*(const NiNode_vtbl**)geomBytes)->OnVisible)(geomBytes, selfBytes, arg3, planeBit);
+            dispatchResult = ((__int64 (*)(void*, void*, unsigned int, unsigned int))(*(const NiNode_vtbl**)geomBytes)->OnVisible)(geomBytes, selfBytes, cullFlags, planeBit);
             if (*(char*)&this->updateAccumulateFlag)
                 geomBytes->flags |= 0x4000000u;
         } else if (*(char*)&this->updateAccumulateFlag) {

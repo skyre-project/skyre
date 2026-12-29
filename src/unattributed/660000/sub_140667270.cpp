@@ -73,6 +73,7 @@ __forceinline void UnlockGlobal() {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140667270(Struct_140667100* queues /* src: GUESS (medium) */) {
     ScopeGuard guard;  // src: GUESS (medium)
     char buf1[128];  // src: GUESS (low)
@@ -83,9 +84,9 @@ extern "C" void sub_140667270(Struct_140667100* queues /* src: GUESS (medium) */
     queues->unk10 = queues->unk00;
     UnlockGlobal();
 
-    Struct_140667270_q1* q1 = (Struct_140667270_q1*)queues->unk08;  // src: GUESS (medium)
-    while (((BSTMessageQueue*)q1)->TryPop(buf1)) {
-        Handler handle = *(Handler*)q1->unk38;  // the function the queue was made with
+    Struct_140667270_q1* secondQueue = (Struct_140667270_q1*)queues->unk08;  // src: GUESS (medium)
+    while (((BSTMessageQueue*)secondQueue)->TryPop(buf1)) {
+        Handler handle = *(Handler*)secondQueue->unk38;  // the function the queue was made with
         handle(buf1);
     }
 
@@ -93,9 +94,9 @@ extern "C" void sub_140667270(Struct_140667100* queues /* src: GUESS (medium) */
     queues->unk10 = queues->unk08;
     UnlockGlobal();
 
-    Struct_140667270_q1* q0 = (Struct_140667270_q1*)queues->unk00;  // src: GUESS (medium)
-    while (((BSTMessageQueue*)q0)->TryPop(buf2)) {
-        Handler handle = *(Handler*)q0->unk38;
+    Struct_140667270_q1* firstQueue = (Struct_140667270_q1*)queues->unk00;  // src: GUESS (medium)
+    while (((BSTMessageQueue*)firstQueue)->TryPop(buf2)) {
+        Handler handle = *(Handler*)firstQueue->unk38;
         handle(buf2);
     }
 

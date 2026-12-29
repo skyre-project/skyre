@@ -6,7 +6,7 @@
 struct Opaque_140ecd730_arg3;
 extern "C" void BSResource_Table_FindOrCreateRecord(Struct_140ec8080*, Struct_140ec9c20*, long long);  // 140ec83d0
 
-extern "C" unsigned sub_140ecd730(s64 dropped /* src: GUESS (low) */, Struct_140ec8080* arg1 /* src: GUESS (low) */, Struct_140ec9c20* arg2 /* src: GUESS (low) */, Opaque_140ecd730_arg3* arg3 /* src: GUESS (low) */) {
-    BSResource_Table_FindOrCreateRecord(arg1, arg2, (long long)arg3);
+extern "C" unsigned sub_140ecd730(s64 dropped /* src: GUESS (low) */, Struct_140ec8080* tableOwner /* src: GUESS (low) */, Struct_140ec9c20* recordKey /* src: GUESS (low) */, Opaque_140ecd730_arg3* outSlot /* src: GUESS (low) */) {
+    BSResource_Table_FindOrCreateRecord(tableOwner, recordKey, (long long)outSlot);
     return 0;
 }

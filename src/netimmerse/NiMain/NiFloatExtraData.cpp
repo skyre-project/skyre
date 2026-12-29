@@ -183,9 +183,9 @@ unsigned int NiFloatExtraData::CopyMembers_140f10e80(void* pDest__p, NiCloningPr
 
 // sub_140f10f90  name: NiFloatExtraData::IsEqual  // src: COMMONLIB (vtable slot 0x1c: bool IsEqual(NiObject* a_object) override)
 // Compares float field at +0x18 between this and a non-null other object.
-bool NiFloatExtraData::IsEqual(NiObject* a2) {
+bool NiFloatExtraData::IsEqual(NiObject* other /* src: GUESS (high) */) {
     SKD_FN(140f10f90);  // src: GUESS (confidence: medium) (read off the code: this -> NiFloatExtraData)
-    return a2 && *(const float*)((const char*)a2 + 0x18) == this->value;
+    return other && *(const float*)((const char*)other + 0x18) == this->value;
 }
 
 // sub_1400e5650  name: NiFloatExtraData::RTTI_ctor_init  // src: GUESS (confidence: medium) (static init in .CRT$XCU builds an NiRTTI for NiFloatExtraData)

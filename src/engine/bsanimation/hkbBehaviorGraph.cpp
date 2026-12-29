@@ -354,11 +354,11 @@ void hkbBehaviorGraph::Activate(hkbContext* ctx /* src: FO4_PDB */ /* src: GUESS
 }
 
 // sub_140acc340  name: hkbBehaviorGraph::Deactivate  // src: COMMONLIB (vtable slot 0x7: void Deactivate(const hkbContext& a_context) override)
-void hkbBehaviorGraph::Deactivate(hkbContext* a2 /* src: FO4_PDB */) {
+void hkbBehaviorGraph::Deactivate(hkbContext* evalContext /* src: FO4_PDB */) {
     SKD_FN(140acc340);
-    if (a2->behavior != nullptr) return;
-    Struct_140acc340_ctxData* ctxData = (Struct_140acc340_ctxData*)a2->eventQueue;  // src: GUESS (low)
-    if (!ctxData) ctxData = (Struct_140acc340_ctxData*)*(long long*)&a2->character->eventQueue;
+    if (evalContext->behavior != nullptr) return;
+    Struct_140acc340_ctxData* ctxData = (Struct_140acc340_ctxData*)evalContext->eventQueue;  // src: GUESS (low)
+    if (!ctxData) ctxData = (Struct_140acc340_ctxData*)*(long long*)&evalContext->character->eventQueue;
     long long savedSlot = ctxData->unk18;  // src: GUESS (low)
     bool savedFlag = ctxData->unk20 != 0;  // src: GUESS (low)
     s64 entryCount = this->activeNodes->unk08;  // src: GUESS (medium)
@@ -369,10 +369,10 @@ void hkbBehaviorGraph::Deactivate(hkbContext* a2 /* src: FO4_PDB */) {
             hkbNode* entry = (hkbNode*)((Struct_140acc340_unk00*)((char*)nodeList->unk00 + entryOffset))->unk58;  // src: GUESS (medium)
             if (((Struct_140acc340_unk00*)((char*)nodeList->unk00 + entryOffset))->unk88) {
                 Struct_140acc340_entryCtx* entryCtx = (Struct_140acc340_entryCtx*)((Struct_140acc340_unk00*)((char*)nodeList->unk00 + entryOffset))->unk60;  // src: GUESS (low)
-                *(long long*)&a2->behavior = (long long)entryCtx;
+                *(long long*)&evalContext->behavior = (long long)entryCtx;
                 ctxData->unk18 = entryCtx->unkB8;
                 ctxData->unk20 = 1;
-                entry->Deactivate(a2);
+                entry->Deactivate(evalContext);
                 hkbBehaviorGraph_relinquishUniqueIdForTransitionEffect(this, entry->id);
             }
             if (!this->nodeTemplateToCloneMap.unk00 && (unsigned char)((char)entry->cloneState - 2) <= 1u)
@@ -391,7 +391,7 @@ void hkbBehaviorGraph::Deactivate(hkbContext* a2 /* src: FO4_PDB */) {
     }
     ctxData->unk18 = savedSlot;
     ctxData->unk20 = savedFlag;
-    a2->behavior = 0;
+    evalContext->behavior = 0;
     *((char*)&this->isActive) = 0;
 }
 
@@ -462,6 +462,7 @@ void hkbBehaviorGraph::calcContentStatistics(char* ar /* src: GUESS (high) */) {
 }
 
 // sub_140acb5a0  name: hkbBehaviorGraph::~hkbBehaviorGraph  // src: LE_MAP (??1hkbBehaviorGraph@@UAE@XZ, matched by the vtables it references: hkBaseObject,hkbBehaviorGraph)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140acb5a0: hkbBehaviorGraph::~hkbBehaviorGraph
 void hkbBehaviorGraph::Destruct_140acb5a0() {
     SKD_FN(140acb5a0);
@@ -486,19 +487,19 @@ void hkbBehaviorGraph::Destruct_140acb5a0() {
     }
 
     if (this->rootGenerator) {
-        RefObj_140acb5a0* p80 = (RefObj_140acb5a0*)this->rootGenerator;
-        if (p80) {
-            ((void (*)(RefObj_140acb5a0* obj))hkReferencedObject_RemoveReference)(p80);
+        RefObj_140acb5a0* rootRef = (RefObj_140acb5a0*)this->rootGenerator;
+        if (rootRef) {
+            ((void (*)(RefObj_140acb5a0* obj))hkReferencedObject_RemoveReference)(rootRef);
         }
         this->rootGenerator = nullptr;
 
-        long long p90 = (long long)((*(void**)&this->rootGeneratorClone));
-        if (p90) {
+        long long rootClone = (long long)((*(void**)&this->rootGeneratorClone));
+        if (rootClone) {
             HkArray90 tempArr;
             tempArr.data = nullptr;
             tempArr.size = 0;
             tempArr.capacityAndFlags = 0x80000000;
-            hkbUtils_collectNodesLeafFirst(p90, (long long)this, 4, (long long)&tempArr, 0);
+            hkbUtils_collectNodesLeafFirst(rootClone, (long long)this, 4, (long long)&tempArr, 0);
 
             int64_t count = tempArr.size;
             if (count > 0) {
@@ -520,9 +521,9 @@ void hkbBehaviorGraph::Destruct_140acb5a0() {
         }
     }
 
-    Opaque_140acb5a0_p78* p78 = (Opaque_140acb5a0_p78*)((*(void**)&this->pseudoRandomGenerator));
-    if (p78) {
-        TlsHeapFree(p78, 8);
+    Opaque_140acb5a0_p78* randomState = (Opaque_140acb5a0_p78*)((*(void**)&this->pseudoRandomGenerator));
+    if (randomState) {
+        TlsHeapFree(randomState, 8);
     }
 
     hkbBehaviorGraph_setEventIdMap(this, nullptr);
@@ -533,36 +534,36 @@ void hkbBehaviorGraph::Destruct_140acb5a0() {
     hkbBehaviorGraph_setGlobalTransitionData(this, nullptr);
     hkbBehaviorGraph_deleteOnDeactivate(this);
 
-    RefObj_140acb5a0* pd8 = (RefObj_140acb5a0*)this->variableValueSet.unk00;
-    if (pd8) {
-        ((void (*)(RefObj_140acb5a0* obj))hkReferencedObject_RemoveReference)(pd8);
+    RefObj_140acb5a0* valueSetRef = (RefObj_140acb5a0*)this->variableValueSet.unk00;
+    if (valueSetRef) {
+        ((void (*)(RefObj_140acb5a0* obj))hkReferencedObject_RemoveReference)(valueSetRef);
     }
 
     if (!this->nodeTemplateToCloneMap.unk00) {
-        Opaque_140acb5a0_p60* p60 = (Opaque_140acb5a0_p60*)this->idToStateMachineTemplateMap.unk00;
-        if (p60) {
-            DestroyMapObj((unsigned long long*)p60);
+        Opaque_140acb5a0_p60* stateMachineMap = (Opaque_140acb5a0_p60*)this->idToStateMachineTemplateMap.unk00;
+        if (stateMachineMap) {
+            DestroyMapObj((unsigned long long*)stateMachineMap);
         }
     }
 
-    Opaque_140acb5a0_pe0* pe0 = (Opaque_140acb5a0_pe0*)this->nodeTemplateToCloneMap.unk00;
+    Opaque_140acb5a0_pe0* templateCloneMap = (Opaque_140acb5a0_pe0*)this->nodeTemplateToCloneMap.unk00;
     *(void**)&this->idToStateMachineTemplateMap.unk00 = nullptr;
-    if (pe0) {
-        DestroyMapObj((unsigned long long*)pe0);
+    if (templateCloneMap) {
+        DestroyMapObj((unsigned long long*)templateCloneMap);
     }
 
-    Opaque_140acb5a0_pe8* pe8 = (Opaque_140acb5a0_pe8*)this->nodeCloneToTemplateMap.unk00;
-    if (pe8) {
-        DestroyMapObj((unsigned long long*)pe8);
+    Opaque_140acb5a0_pe8* cloneTemplateMap = (Opaque_140acb5a0_pe8*)this->nodeCloneToTemplateMap.unk00;
+    if (cloneTemplateMap) {
+        DestroyMapObj((unsigned long long*)cloneTemplateMap);
     }
 
-    HkPointerMap* pf0 = (HkPointerMap*)((*(void**)&this->stateListenerTemplateToCloneMap));
-    if (pf0) {
+    HkPointerMap* listenerMap = (HkPointerMap*)((*(void**)&this->stateListenerTemplateToCloneMap));
+    if (listenerMap) {
         int idx = 0;
-        int64_t mod = pf0->hashMod;
+        int64_t mod = listenerMap->hashMod;
         if ((int)mod >= 0) {
             ptrdiff_t i = 0;
-            uint64_t* cur = pf0->elem;
+            uint64_t* cur = listenerMap->elem;
             do {
                 if (*cur != ~0ULL)
                     break;
@@ -572,15 +573,15 @@ void hkbBehaviorGraph::Destruct_140acb5a0() {
             } while (i <= mod);
         }
         int curIdx = idx;
-        if (curIdx <= pf0->hashMod) {
+        if (curIdx <= listenerMap->hashMod) {
             do {
-                ((void (*)(RefObj_140acb5a0* obj))hkReferencedObject_RemoveReference)((RefObj_140acb5a0*)pf0->elem[curIdx * 2 + 1]);
-                pf0 = (HkPointerMap*)((*(void**)&this->stateListenerTemplateToCloneMap));
+                ((void (*)(RefObj_140acb5a0* obj))hkReferencedObject_RemoveReference)((RefObj_140acb5a0*)listenerMap->elem[curIdx * 2 + 1]);
+                listenerMap = (HkPointerMap*)((*(void**)&this->stateListenerTemplateToCloneMap));
                 int nextIdx = curIdx + 1;
-                int64_t mod2 = pf0->hashMod;
+                int64_t mod2 = listenerMap->hashMod;
                 if (nextIdx <= (int)mod2) {
                     int64_t i = nextIdx;
-                    uint64_t* cur = pf0->elem + i * 2;
+                    uint64_t* cur = listenerMap->elem + i * 2;
                     do {
                         if (*cur != ~0ULL)
                             break;
@@ -590,7 +591,7 @@ void hkbBehaviorGraph::Destruct_140acb5a0() {
                     } while (i <= mod2);
                 }
                 curIdx = nextIdx;
-            } while (curIdx <= pf0->hashMod);
+            } while (curIdx <= listenerMap->hashMod);
         }
         Opaque_140acb5a0_pf0_del* pf0_del = (Opaque_140acb5a0_pf0_del*)((*(void**)&this->stateListenerTemplateToCloneMap));
         if (pf0_del) {
@@ -616,28 +617,28 @@ void hkbBehaviorGraph::Destruct_140acb5a0() {
     this->jobs.data = nullptr;
     this->jobs.capacityAndFlags = 0x80000000;
 
-    RefObj_140acb5a0* pd0 = (RefObj_140acb5a0*)this->characterPropertyIDMap.unk00;
-    if (pd0) ((void (*)(RefObj_140acb5a0* obj))hkReferencedObject_RemoveReference)(pd0);
+    RefObj_140acb5a0* characterProps = (RefObj_140acb5a0*)this->characterPropertyIDMap.unk00;
+    if (characterProps) ((void (*)(RefObj_140acb5a0* obj))hkReferencedObject_RemoveReference)(characterProps);
     *(void**)&this->characterPropertyIDMap.unk00 = nullptr;
 
-    RefObj_140acb5a0* pc8 = (RefObj_140acb5a0*)this->variableIDMap.unk00;
-    if (pc8) ((void (*)(RefObj_140acb5a0* obj))hkReferencedObject_RemoveReference)(pc8);
+    RefObj_140acb5a0* variableIds = (RefObj_140acb5a0*)this->variableIDMap.unk00;
+    if (variableIds) ((void (*)(RefObj_140acb5a0* obj))hkReferencedObject_RemoveReference)(variableIds);
     this->variableIDMap.unk00 = nullptr;
 
-    RefObj_140acb5a0* pc0 = (RefObj_140acb5a0*)this->attributeIDMap.unk00;
-    if (pc0) ((void (*)(RefObj_140acb5a0* obj))hkReferencedObject_RemoveReference)(pc0);
+    RefObj_140acb5a0* attributeIds = (RefObj_140acb5a0*)this->attributeIDMap.unk00;
+    if (attributeIds) ((void (*)(RefObj_140acb5a0* obj))hkReferencedObject_RemoveReference)(attributeIds);
     this->attributeIDMap.unk00 = nullptr;
 
-    RefObj_140acb5a0* pb8 = (RefObj_140acb5a0*)this->eventIDMap.unk00;
-    if (pb8) ((void (*)(RefObj_140acb5a0* obj))hkReferencedObject_RemoveReference)(pb8);
+    RefObj_140acb5a0* eventIds = (RefObj_140acb5a0*)this->eventIDMap.unk00;
+    if (eventIds) ((void (*)(RefObj_140acb5a0* obj))hkReferencedObject_RemoveReference)(eventIds);
     this->eventIDMap.unk00 = nullptr;
 
-    RefObj_140acb5a0* pb0 = (RefObj_140acb5a0*)this->globalTransitionData.unk00;
-    if (pb0) ((void (*)(RefObj_140acb5a0* obj))hkReferencedObject_RemoveReference)(pb0);
+    RefObj_140acb5a0* transitionData = (RefObj_140acb5a0*)this->globalTransitionData.unk00;
+    if (transitionData) ((void (*)(RefObj_140acb5a0* obj))hkReferencedObject_RemoveReference)(transitionData);
     this->globalTransitionData.unk00 = nullptr;
 
-    RefObj_140acb5a0* p88 = (RefObj_140acb5a0*)this->data;
-    if (p88) ((void (*)(RefObj_140acb5a0* obj))hkReferencedObject_RemoveReference)(p88);
+    RefObj_140acb5a0* graphDataRef = (RefObj_140acb5a0*)this->data;
+    if (graphDataRef) ((void (*)(RefObj_140acb5a0* obj))hkReferencedObject_RemoveReference)(graphDataRef);
     this->data = nullptr;
 
     RefObj_140acb5a0* p80_2 = (RefObj_140acb5a0*)this->rootGenerator;
@@ -670,8 +671,8 @@ void hkbBehaviorGraph::Destruct_140acb5a0() {
     this->cachedBindables.data = nullptr;
     this->cachedBindables.capacityAndFlags = 0x80000000;
 
-    RefObj_140acb5a0* p10 = (RefObj_140acb5a0*)this->variableBindingSet;
-    if (p10) ((void (*)(RefObj_140acb5a0* obj))hkReferencedObject_RemoveReference)(p10);
+    RefObj_140acb5a0* bindingSet = (RefObj_140acb5a0*)this->variableBindingSet;
+    if (bindingSet) ((void (*)(RefObj_140acb5a0* obj))hkReferencedObject_RemoveReference)(bindingSet);
     this->variableBindingSet = nullptr;
 
     (*(void**)this) = vtbl_141820b98;
@@ -724,11 +725,11 @@ void hkbBehaviorGraph::UpdateSync_140acc590(char*** graphHolder /* src: GUESS (m
 
 // sub_140acd8d0  name: hkbBehaviorGraph::getMirroredExternalEventId  // src: FO4_PDB (hkbBehaviorGraph::getMirroredExternalEventId, Diaphora partial match (Local affinity, ratio 0.741), agrees with candidate rank 1)
 // sub_140acd8d0: looks up an int in the array at +0x68 if the count at +0x70 is non-zero, otherwise returns the index.
-int hkbBehaviorGraph::getMirroredExternalEventId(int a2) {
+int hkbBehaviorGraph::getMirroredExternalEventId(int externalId /* src: GUESS (medium) */) {
     SKD_FN(140acd8d0);
     if (this->mirroredExternalIDMap.size != 0)
-        return (*(const int**)&this->mirroredExternalIDMap.data)[a2];
-    return a2;
+        return (*(const int**)&this->mirroredExternalIDMap.data)[externalId];
+    return externalId;
 }
 
 // sub_140ace8d0  name: hkbBehaviorGraph::getGlobalTransitionData  // src: FO4_PDB (order: between 140ace880 and 140acead0; same size, bytes nearly identical, no other candidate close, 1 direct neighbour paired; FO4 size 8, here 8)
@@ -738,21 +739,22 @@ void* hkbBehaviorGraph::getGlobalTransitionData() {
 }
 
 // sub_140b31ef0  name: hkbBehaviorGraph::startEchoOnSubgraph  // src: FO4_PDB (hkbBehaviorGraph::startEchoOnSubgraph, Diaphora partial match (Same rare MD Index, ratio 0.737), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_140b31ef0: allocates a temporary zeroed buffer from the TLS LIFO arena and calls sub_140ab7e30.
-__int64 hkbBehaviorGraph::startEchoOnSubgraph(int a2) {
+__int64 hkbBehaviorGraph::startEchoOnSubgraph(int byteCount /* src: GUESS (medium) */) {
     SKD_FN(140b31ef0);
-    Opaque_140b31ef0_a1* a1 = (Opaque_140b31ef0_a1*)this;
+    Opaque_140b31ef0_a1* archive = (Opaque_140b31ef0_a1*)this;
     ArrData_140b31ef0 arr;
     arr.data = nullptr;
     arr.size = 0;
     arr.capAndFlags = 0x80000000;
-    arr.initialCap = a2;
+    arr.initialCap = byteCount;
 
     int curSize = 0;
     char* p;
-    if (a2) {
+    if (byteCount) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int aligned = (a2 + 0x7F) & ~0x7F;
+        int aligned = (byteCount + 0x7F) & ~0x7F;
         p = (char*)tls->stack.cur;
         char* next = p + aligned;
         if (aligned > tls->stack.slabSize || (uintptr_t)next > (uintptr_t)tls->stack.end) {
@@ -768,26 +770,26 @@ __int64 hkbBehaviorGraph::startEchoOnSubgraph(int a2) {
 
     arr.data = p;
     arr.localData = p;
-    int cap = a2 | 0x80000000;
+    int cap = byteCount | 0x80000000;
     arr.capAndFlags = cap;
 
     int curCap = cap & 0x3FFFFFFF;
-    if (curCap < a2) {
-        int req = a2;
-        if (a2 < curCap * 2)
+    if (curCap < byteCount) {
+        int req = byteCount;
+        if (byteCount < curCap * 2)
             req = curCap * 2;
         ((void (*)(void* alloc, void* d, int count, int elemSize))hkArrayUtil_reserve)(&hkContainerHeapAllocator_s_alloc, &arr, req, 1);
         p = arr.data;
         curSize = arr.size;
     }
 
-    int diff = a2 - curSize;
+    int diff = byteCount - curSize;
     char* dst = p + curSize;
     if (diff > 0)
         memset(dst, 0, diff);
 
-    arr.size = a2;
-    unsigned int res = hkOArchive_writeRaw((char*)a1, arr.data, a2);
+    arr.size = byteCount;
+    unsigned int res = hkOArchive_writeRaw((char*)archive, arr.data, byteCount);
 
     int sz = arr.size;
     char* local = arr.localData;

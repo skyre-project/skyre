@@ -14,13 +14,13 @@ static_assert(sizeof(Struct_140614570_a1) == 0x30, "Struct_140614570_a1 layout")
 }
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 
-extern "C" void sub_140614570(Struct_140614570_a1* a1) {
+extern "C" void sub_140614570(Struct_140614570_a1* entryStrings /* src: GUESS (medium) */) {
     typedef void (*fn_t)(char*);
     fn_t f = (fn_t)BSFixedString_Release;
-    f((char*)&a1->unk28);
-    f((char*)&a1->unk20);
-    f((char*)&a1->unk18);
-    f((char*)&a1->unk10);
-    f((char*)&a1->unk08);
-    f((char*)a1);
+    f((char*)&entryStrings->unk28);
+    f((char*)&entryStrings->unk20);
+    f((char*)&entryStrings->unk18);
+    f((char*)&entryStrings->unk10);
+    f((char*)&entryStrings->unk08);
+    f((char*)entryStrings);
 }

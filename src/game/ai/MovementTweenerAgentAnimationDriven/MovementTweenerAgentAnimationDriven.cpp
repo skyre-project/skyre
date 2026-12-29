@@ -224,9 +224,9 @@ void* MovementTweenerAgentAnimationDriven::GetAgentType_1407aad00() {
 }
 
 // sub_1407ab140  name: MovementTweenerAgentAnimationDriven::SaveGame  // src: LE_MAP (?SaveGame@MovementTweenerAgentAnimationDriven@@UBEXAAVBSPathingStreamWrite@@@Z, matched by vtable slot 0xb of MovementTweenerAgentAnimationDriven)
-// sub_1407ab140: tail-call virtual +0x20 on a2 with dword at a1+0x20
-uint64_t MovementTweenerAgentAnimationDriven::SaveGame_1407ab140(PathingStreamSaveGame* a2) {
+// sub_1407ab140: tail-call virtual +0x20 on writer with dword at a1+0x20
+uint64_t MovementTweenerAgentAnimationDriven::SaveGame_1407ab140(PathingStreamSaveGame* writer /* src: GUESS (high) */) {
     SKD_FN(1407ab140);
-    return ((uint64_t (*)(void*, uint32_t))(*(PathingStreamSaveGame_vtbl**)(a2))->DoWrite_4)(
-        a2, this->isTweening);
+    return ((uint64_t (*)(void*, uint32_t))(*(PathingStreamSaveGame_vtbl**)(writer))->DoWrite_4)(
+        writer, this->isTweening);
 }

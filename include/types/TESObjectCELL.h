@@ -179,7 +179,7 @@ struct TESObjectCELL : public TESForm, public TESFullName {
     SKD_METHOD void SetRootFlagForTypedObjects(char setFlag /* src: GUESS (medium) */); // sub_1401b5740
     SKD_METHOD void CreateGroupData(unsigned int* out /* src: GUESS (medium) */, FORM_GROUP* apParentGroup /* name src: FO4_PDB */ /* src: GUESS (low) */);           // sub_1402b94b0
     SKD_METHOD unsigned int ForEachReference(long long* ctx /* src: GUESS (low) */); // sub_1401ace20
-    SKD_METHOD void UpdateLightingAndProximity(float a2); // sub_1402b9750
+    SKD_METHOD void UpdateLightingAndProximity(float deltaTime /* src: GUESS (medium) */); // sub_1402b9750
     SKD_METHOD void RunReferenceMovement(char* arr /* src: GUESS (high) */);       // sub_1402ba8b0
     SKD_METHOD BGSLocation* GetLocation();              // sub_1402bb180
     SKD_METHOD void GetDataDirectionalAmbientColors(void* outColors__p, void* outSpecColor__p, float* outFresnel /* src: GUESS (high) */); // sub_1402bc790
@@ -216,7 +216,7 @@ struct TESObjectCELL : public TESForm, public TESFullName {
     SKD_METHOD void UpdateReferences3DandProcess();     // sub_1402c1be0
     SKD_METHOD void CalcRefCenterPoint(float* outCenter /* src: GUESS (high) */);           // sub_1402c22e0
     SKD_METHOD void UpdateActivateParents();            // sub_1402c24e0
-    SKD_METHOD void Visit(long long arg2 /* src: GUESS (low) */); // sub_1402c3060
+    SKD_METHOD void Visit(long long visitContext /* src: GUESS (low) */); // sub_1402c3060
     SKD_METHOD void GetCOCPlacementInfo(float* pos /* src: GUESS (medium) output position pair */, float* rot /* src: GUESS (medium) output rotation triple */, bool flag /* src: GUESS (low) optional extra call flag */);   // sub_1402c35c0
     SKD_METHOD void ChangeWorldSpace(TESWorldSpace* newWorldSpace); // sub_1402c39d0
     SKD_METHOD bool HandleExpiredReferences();          // sub_1402c3dc0
@@ -232,7 +232,7 @@ struct TESObjectCELL : public TESForm, public TESFullName {
     SKD_METHOD void DecQueuedDistantRefCount(TESObjectREFR* other /* src: GUESS (low) */); // sub_1402c9900
     SKD_METHOD void AttachToWorldRefHelper(unsigned* handle /* src: GUESS (medium) */); // sub_1402cb870
     SKD_METHOD void CreateLoadedData();                 // sub_1402cbf50
-    SKD_METHOD TESObjectCELL* DeletingDtor(unsigned int a2);       // sub_1402d39c0
+    SKD_METHOD TESObjectCELL* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1402d39c0
     SKD_METHOD unsigned ClearRefCountedArrays();        // sub_1402d6dc0
     SKD_METHOD bool AddMovingRef(int* lookupKey /* src: GUESS (low) */);        // sub_1402d8ef0
     SKD_METHOD void RemoveMovingRef(int* key /* src: GUESS (high) */);             // sub_1402d9010
@@ -329,7 +329,7 @@ struct TESObjectCELL : public TESForm, public TESFullName {
     SKD_METHOD void RemoveReferenceFromMaps(int* refKey /* src: GUESS (medium) */); // sub_1402d97c0
     SKD_METHOD void AddLightingTemplateEntry(TESObjectREFR* key /* src: GUESS (low) (lookup key passed to sub_1402f60c0) */); // sub_1402d9b30
     SKD_METHOD void RemoveActivatingRef(int* entryId /* src: GUESS (medium) */); // sub_1402d9dd0
-    SKD_METHOD void TestObjectAgainstMultibounds(TESObjectREFR* param_2, char param_3, char param_4); // sub_1402ca230
+    SKD_METHOD void TestObjectAgainstMultibounds(TESObjectREFR* targetRef /* src: GUESS (low) */, char allowAsync /* src: GUESS (low) */, char forceRecheck /* src: GUESS (low) */); // sub_1402ca230
     SKD_METHOD unsigned int GetDataDirectionalColor(float* acolColor /* name src: FO4_PDB */); // sub_1402bbf30
     SKD_METHOD uint32_t GetWeatherFormID();             // sub_1402bbfe0
     SKD_METHOD void GetAmbientColor_1402bc1b0(float* rgb /* src: GUESS (medium) */); // sub_1402bc1b0
@@ -348,7 +348,7 @@ struct TESObjectCELL : public TESForm, public TESFullName {
     SKD_METHOD void AddActivatingRef(unsigned* key /* src: GUESS (medium) */); // sub_1402d9bd0
     SKD_METHOD unsigned long ProcessActorsAnimPose();   // sub_1402c0a20
     static SKD_METHOD long long PickRandomTeleportDoorInSpace(TESForm* self, void* filter /* src: GUESS (low) */, void* query__p); // sub_1402c0aa0
-    SKD_METHOD void AssignPersistentRefsToCell(TESObjectCELL* a2); // sub_1402c2730
+    SKD_METHOD void AssignPersistentRefsToCell(TESObjectCELL* targetCell /* src: GUESS (medium) */); // sub_1402c2730
     static SKD_METHOD void QueueAttachChild(TESObjectREFR* self, NiNode* target); // sub_1402d8900
     static SKD_METHOD char FindReferenceInFile(TESFile* self, int tag /* src: GUESS (medium) */); // sub_1402c4d10
     static SKD_METHOD bool FindLandDataInFile(TESFile* self); // sub_1402c4e10
@@ -358,7 +358,7 @@ struct TESObjectCELL : public TESForm, public TESFullName {
     SKD_METHOD float GetDataFogFarPlane();              // sub_1402bc380
     SKD_METHOD float GetDataClipDist();                 // sub_1402bc4d0
     SKD_METHOD void SetDataCoord(int x /* src: GUESS (high) */, int y /* src: GUESS (high) */); // sub_1402bc710
-    SKD_METHOD unsigned int GetDataDirectionalAmbientColor(intptr_t a2); // sub_1402bc750
+    SKD_METHOD unsigned int GetDataDirectionalAmbientColor(intptr_t index /* src: GUESS (medium) */); // sub_1402bc750
     SKD_METHOD float GetDataAmbientFresnel();           // sub_1402bcb70
     SKD_METHOD void SetLand(void* newObj /* src: GUESS (medium) */); // sub_1402bccc0
     SKD_METHOD NiNode* Get3D();                         // sub_1402be360
@@ -384,7 +384,7 @@ struct TESObjectCELL : public TESForm, public TESFullName {
     static SKD_METHOD unsigned int GetSeenValue(float* pos /* src: GUESS (high) */); // sub_1402c9140
     SKD_METHOD void* DecQueuedRefCount();               // sub_1402c9760
     SKD_METHOD void* DecCriticalQueuedRefCount();       // sub_1402c9800
-    SKD_METHOD bool TestObjectAgainstRoom(TESObjectREFR* a2, NiAVObject* a3, TESObjectREFR* a4, bool* a5, bool a6); // sub_1402c9b90
+    SKD_METHOD bool TestObjectAgainstRoom(TESObjectREFR* objectRef /* src: GUESS (medium) */, NiAVObject* objectNode /* src: GUESS (medium) */, TESObjectREFR* portalRef /* src: GUESS (medium) */, bool* wasPlaced /* src: GUESS (medium) */, bool allowAttach /* src: GUESS (medium) */); // sub_1402c9b90
     SKD_METHOD long long AttachObjectToMultibounds(int* formHandle /* src: GUESS (medium) */, unsigned char flagA /* src: GUESS (low) */, unsigned char flagB /* src: GUESS (low) */); // sub_1402ca1a0
     SKD_METHOD long long CreatePortalGraph();           // sub_1402caf40
     static SKD_METHOD unsigned int KillStatics();       // sub_1402cc790
@@ -397,7 +397,7 @@ struct TESObjectCELL : public TESForm, public TESFullName {
     SKD_METHOD unsigned int HandleExpiredReferences_1402d2cb0(TESObjectREFR** pointer); // sub_1402d2cb0
     SKD_METHOD void* ActorNode();                       // sub_1402d3b90
     static SKD_METHOD void PerformQueuedChildAttaches(); // sub_1402d8c20
-    SKD_METHOD float GetScaleBasedOnLocation(float* a2, int a3, TESRegionGrassObject* regionGrassObject); // sub_1402c4690
+    SKD_METHOD float GetScaleBasedOnLocation(float* position /* src: GUESS (medium) */, int regionKey /* src: GUESS (medium) */, TESRegionGrassObject* regionGrassObject); // sub_1402c4690
     static SKD_METHOD bool EnumReferencesCloseToPointFromInterior(void* node__p, void* from__p, float maxDist, void* to__p, float maxDist2, void* cb__p, TESObjectREFR* ctx); // sub_1402c28f0
     SKD_METHOD TESWorldSpace* GetWorldSpace();          // sub_140294230
     SKD_METHOD unsigned GetGridBucketKey();             // sub_1402b9650

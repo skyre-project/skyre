@@ -260,15 +260,16 @@ BGSTalkingActivator* BGSTalkingActivator::DeletingDtor(unsigned int deleteFlags 
 }
 
 // sub_140267410  name: BGSTalkingActivator::SetTempRef  // src: FO4_PDB (BGSTalkingActivator::SetTempRef, Diaphora partial match (Local affinity, ratio 0.753), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140267410: sets form at +0xC8 if null or formType == 0x3E, then notifies via vtable +0x50/+0x58
 void BGSTalkingActivator::SetTempRef(void* a2__p) {
     SKD_FN(140267410);
     Struct_140267410_a1* object /* src: GUESS (low) */ = (Struct_140267410_a1*)this;
-    Struct_140267410_a2* a2 = (Struct_140267410_a2*)a2__p;
-    if (!a2 || (*(unsigned char*)&a2->unk1A == 0x3E ? (void*)a2 : nullptr) != nullptr) {
-        object->unkC8 = a2;
+    Struct_140267410_a2* tempRef = (Struct_140267410_a2*)a2__p;
+    if (!tempRef || (*(unsigned char*)&tempRef->unk1A == 0x3E ? (void*)tempRef : nullptr) != nullptr) {
+        object->unkC8 = tempRef;
         Struct_140267410_vtbl* vtbl = (Struct_140267410_vtbl*)object->unk00;
-        if (a2)
+        if (tempRef)
             (((void (*)(void*, uint32_t))vtbl->unk50))(object, 0x800000);
         else
             (((void (*)(void*, uint32_t))vtbl->unk58))(object, 0x800000);

@@ -369,6 +369,7 @@ Journal_SystemTab* Journal_SystemTab::DeletingDtor(unsigned int flags /* src: GU
 }
 
 // sub_1409a77c0  name: Journal_SystemTab::BackOutFromLoadGame  // src: LE_MAP (?BackOutFromLoadGame@Journal_SystemTab@@SAXXZ, matched by unique string "BackOutFromLoadGame")
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1409a77c0: sets TLS tag 0x46, runs load-game backout (vector ctor/dtor of 0x18x1 + provider call), restores tag.
 // static
 void Journal_SystemTab::BackOutFromLoadGame() {
@@ -382,27 +383,28 @@ void Journal_SystemTab::BackOutFromLoadGame() {
     a.vt = FxResponseArgs_0_vftable;
     EHVectorConstructorIterator(a.d, 0x18, 1, GFxValue_ctor_75550, GFxValue_Release);
     a.n = 1;
-    Opaque_1409a77c0_v3* v3;  // src: GUESS (low)
-    FxValue_AssignAndInvokeCall(((Struct_1409a77c0_DAT_143258da0*)(*(char**)&g_Journal_SystemTab_ptr))->unk10, str_BackOutFromLoadGame, (Provider*)&a, v3);
+    Opaque_1409a77c0_v3* unusedVal;  // src: GUESS (low)
+    FxValue_AssignAndInvokeCall(((Struct_1409a77c0_DAT_143258da0*)(*(char**)&g_Journal_SystemTab_ptr))->unk10, str_BackOutFromLoadGame, (Provider*)&a, unusedVal);
     CRT_EHVectorDestructorIterator(a.d, 0x18, 1, GFxValue_Release);
 }
 
 // sub_1409a78d0  name: Journal_SystemTab::ProcessEvent  // src: COMMONLIB (vtable slot 0x1: BSEventNotifyControl ProcessEvent(const BSSaveDataEvent* a_event, BSTEventSource<BSSaveDataEvent>* a_eventSource) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409a78d0: handles a state/event callback and dispatches audio/UI notifications
 BSEventNotifyControl Journal_SystemTab::ProcessEvent_1409a78d0(void* a2__p) {
     SKD_FN(1409a78d0);
-    Opaque_1409a78d0_a2* a2 = (Opaque_1409a78d0_a2*)a2__p;  // src: GUESS (confidence: medium) (read off the code: this -> Journal_SystemTab)
+    Opaque_1409a78d0_a2* eventData = (Opaque_1409a78d0_a2*)a2__p;  // src: GUESS (confidence: medium) (read off the code: this -> Journal_SystemTab)
     (void)this;
-    if (BSSaveDataEvent_GetKind(sub_14159b4e0((char*)a2)) == 3)
+    if (BSSaveDataEvent_GetKind(sub_14159b4e0((char*)eventData)) == 3)
         return BSEventNotifyControl::kContinue;
 
-    Copy24 local = *(const Copy24*)sub_14159b4e0((char*)a2);
-    unsigned short st = sub_14159b4f0((char*)a2);
+    Copy24 local = *(const Copy24*)sub_14159b4e0((char*)eventData);
+    unsigned short st = sub_14159b4f0((char*)eventData);
     if (st != 0) {
         if (st != 1) {
             if (st != 2)
                 return BSEventNotifyControl::kContinue;
-            if (sub_14159b500((char*)a2) != 2)
+            if (sub_14159b500((char*)eventData) != 2)
                 MessageBoxMenu_Create_625f0(sSaveGameDeviceError, 0, 0, 5, 10, sOk, (__int64)0);
         }
         char* p = (char*)g_pInterfaceStrings;
@@ -419,7 +421,7 @@ BSEventNotifyControl Journal_SystemTab::ProcessEvent_1409a78d0(void* a2__p) {
         return BSEventNotifyControl::kContinue;
     }
     if (k == 1) {
-        unsigned short f = BSSaveDataEvent_GetKind(sub_14159b4e0((char*)a2));
+        unsigned short f = BSSaveDataEvent_GetKind(sub_14159b4e0((char*)eventData));
         if (f == 0) {
             g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->journalMenu, 3, nullptr);
             return BSEventNotifyControl::kContinue;
@@ -460,11 +462,12 @@ L5:
 }
 
 // sub_1409a7f38  name: Journal_SystemTab::~Journal_SystemTab  // src: GUESS (confidence: medium) (adjustor thunk subtracting 0x20 from this and tail-calling the destructor sub_1409a7f90)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Adjustor thunk subtracting 0x20 from `this` and tail-calling sub_1409a7f90.
-Journal_SystemTab* Journal_SystemTab::Destruct_1409a7f38(char a2) {
+Journal_SystemTab* Journal_SystemTab::Destruct_1409a7f38(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1409a7f38);
-    Opaque_1409a7f38_a1* a1 = (Opaque_1409a7f38_a1*)this;
-    return Journal_SystemTab_dtor_a7f90((Journal_SystemTab*)((char*)a1 - 0x20), a2);
+    Opaque_1409a7f38_a1* adjustedThis = (Opaque_1409a7f38_a1*)this;
+    return Journal_SystemTab_dtor_a7f90((Journal_SystemTab*)((char*)adjustedThis - 0x20), deleteFlags);
 }
 
 // sub_1409a81d0  name: Journal_SystemTab::RegisterFxCallbacks  // src: GUESS (confidence: medium) (four string-keyed callback dispatches via a processor vtable, called from Journal_SystemTab::Accept)

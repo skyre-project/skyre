@@ -648,54 +648,55 @@ bool AnimationFileManagerSingleton::ResolveAndLoadEntry(Struct_140be8cc0** objRe
 }
 
 // sub_140be8f30  name: AnimationFileManagerSingleton::FindOrAddEntry  // src: GUESS (confidence: medium) (scans the array at a1+0x38 for a matching 16-byte key, bumps its refcount-like flag if found, else a)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140be8f30: TLS-tagged find-or-insert of a 16-byte record into the array at a1+0x38, returns status from sub_140be93f0.
-unsigned AnimationFileManagerSingleton::FindOrAddEntry(int* a2) {
+unsigned AnimationFileManagerSingleton::FindOrAddEntry(int* keyTriple /* src: GUESS (low) */) {
     SKD_FN(140be8f30);
     unsigned* tls = &core1_tlsAllocTag;
     TagScope scope(tls);
-    unsigned v6 = sub_140be93f0(this, a2, 1);
-    if (!v6) {
-        Struct_140be8f30_v7* v7 = (Struct_140be8f30_v7*)&this->queuedAnimations;
-        unsigned v8 = 0xFFFFFFFF;
-        unsigned v9 = 0;
-        unsigned v10 = v7->unk10;
-        if (v10) {
+    unsigned foundStatus = sub_140be93f0(this, keyTriple, 1);
+    if (!foundStatus) {
+        Struct_140be8f30_v7* queueArray = (Struct_140be8f30_v7*)&this->queuedAnimations;
+        unsigned matchIndex = 0xFFFFFFFF;
+        unsigned scanIndex = 0;
+        unsigned queueCount = queueArray->unk10;
+        if (queueCount) {
             do {
-                if (v8 != 0xFFFFFFFF)
+                if (matchIndex != 0xFFFFFFFF)
                     break;
-                Rec* arr = (Rec*)v7->unk00;
-                bool v11 = arr[v9].c == (unsigned)a2[2] &&
-                           ((((unsigned long long)arr[v9].b) << 32) | arr[v9].a) ==
-                               ((((unsigned long long)(unsigned)a2[1]) << 32) | (unsigned)a2[0]);
-                v8 = v9;
-                if (!v11)
-                    v8 = 0xFFFFFFFF;
-                ++v9;
-            } while (v9 < v10);
+                Rec* arr = (Rec*)queueArray->unk00;
+                bool isMatch = arr[scanIndex].c == (unsigned)keyTriple[2] &&
+                           ((((unsigned long long)arr[scanIndex].b) << 32) | arr[scanIndex].a) ==
+                               ((((unsigned long long)(unsigned)keyTriple[1]) << 32) | (unsigned)keyTriple[0]);
+                matchIndex = scanIndex;
+                if (!isMatch)
+                    matchIndex = 0xFFFFFFFF;
+                ++scanIndex;
+            } while (scanIndex < queueCount);
         }
-        if (v8 >= v10 || (++((Rec*)v7->unk00)[v8].flag, v8 >= v7->unk10)) {
-            unsigned v12 = a2[0];
-            int v13 = a2[1];
-            int v14 = a2[2];
+        if (matchIndex >= queueCount || (++((Rec*)queueArray->unk00)[matchIndex].flag, matchIndex >= queueArray->unk10)) {
+            unsigned keyFirst = keyTriple[0];
+            int keySecond = keyTriple[1];
+            int keyThird = keyTriple[2];
             AllocTmp f;
             f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-            f.owner = v7;
-            unsigned v15 = BSTArrayBase_AddUninitialized(&v7->unk10, (IAllocatorFunctor*)&f,
-                                                         v7->unk08, 0x10);
+            f.owner = queueArray;
+            unsigned insertIndex = BSTArrayBase_AddUninitialized(&queueArray->unk10, (IAllocatorFunctor*)&f,
+                                                         queueArray->unk08, 0x10);
             f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
-            if (v15 != 0xFFFFFFFF) {
-                Rec* r = ((Rec*)v7->unk00) + v15;
+            if (insertIndex != 0xFFFFFFFF) {
+                Rec* r = ((Rec*)queueArray->unk00) + insertIndex;
                 r->flag = 1;
-                r->a = v12;
-                r->b = v13;
-                r->c = v14;
-                HeapSiftUp(v7, v15);
+                r->a = keyFirst;
+                r->b = keySecond;
+                r->c = keyThird;
+                HeapSiftUp(queueArray, insertIndex);
             }
-        } else if (HeapSiftUp(v7, v8) == v8) {
-            AnimationFileManagerSingleton_HeapSiftDown((clib::BSTArray<void>*)v7, v8);
+        } else if (HeapSiftUp(queueArray, matchIndex) == matchIndex) {
+            AnimationFileManagerSingleton_HeapSiftDown((clib::BSTArray<void>*)queueArray, matchIndex);
         }
     }
-    return v6;
+    return foundStatus;
 }
 
 // sub_140be9260  name: AnimationFileManagerSingleton::ReleaseAnimation  // src: GUESS (confidence: medium) (finds keyed entry, decrements refCount, removes entry from loadedAnimations when zero)
@@ -984,19 +985,20 @@ long long AnimationFileManagerSingleton::LoadRequest(int id /* src: GUESS (mediu
 }
 
 // sub_140be7f20  name: AnimationFileManagerSingleton::fk01_SerializeCompactedVec3Array  // src: GUESS (confidence: low) (compacts Vec3u pointer array into scrap buffer, then streams it via archive vtable slots 0x20/0x30/0)
-// sub_140be7f20: copies 12-byte entries from a pointer array into a scrap array and streams them (plus a secondary array) through vtable callbacks on a3
-uint8_t AnimationFileManagerSingleton::fk01_SerializeCompactedVec3Array(void* a2__p, AnimationStreamSaveGame* a3, uint8_t a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140be7f20: copies 12-byte entries from a pointer array into a scrap array and streams them (plus a secondary array) through vtable callbacks on saveStream
+uint8_t AnimationFileManagerSingleton::fk01_SerializeCompactedVec3Array(void* a2__p, AnimationStreamSaveGame* saveStream /* src: GUESS (medium) */, uint8_t saveFlag /* src: GUESS (medium) */) {
     SKD_FN(140be7f20);
-    InputArray* a2 = (InputArray*)a2__p;  // src: GUESS (confidence: low) (read off the code: this -> AnimationFileManagerSingleton)
+    InputArray* vecArray = (InputArray*)a2__p;  // src: GUESS (confidence: low) (read off the code: this -> AnimationFileManagerSingleton)
     (void)this;
-    uint32_t initCount = a2->size;
+    uint32_t initCount = vecArray->size;
     ScrapArray_140be7f20 scrap;
     {
         IAllocatorFunctor_140be7f20 fn(&scrap);
         BSTArrayBase_InitialReserve(&scrap.size, &fn, initCount, 0xCu);
     }
-    for (uint32_t i = 0; i < a2->size; ++i) {
-        Vec3u* item = a2->data[i];
+    for (uint32_t i = 0; i < vecArray->size; ++i) {
+        Vec3u* item = vecArray->data[i];
         if (item) {
             uint32_t idx;
             {
@@ -1033,28 +1035,28 @@ uint8_t AnimationFileManagerSingleton::fk01_SerializeCompactedVec3Array(void* a2
         ctx.f18 = 0;
         ctx.f20 = 0;
         ctx.f28 = 1;
-        ctx.flag = a4;
+        ctx.flag = saveFlag;
 
-        ((void (*)(void*, uint8_t*))(*(AnimationStreamSaveGame_vtbl**)(a3))->WriteImpl_6)(a3, &ctx.flag);
+        ((void (*)(void*, uint8_t*))(*(AnimationStreamSaveGame_vtbl**)(saveStream))->WriteImpl_6)(saveStream, &ctx.flag);
         uint32_t total = vecs.size + ptrs.size;
-        ((void (*)(void*, uint32_t*))(*(AnimationStreamSaveGame_vtbl**)(a3))->WriteImpl_A)(a3, &total);
+        ((void (*)(void*, uint32_t*))(*(AnimationStreamSaveGame_vtbl**)(saveStream))->WriteImpl_A)(saveStream, &total);
 
         for (uint32_t j = 0; j < vecs.size; ++j) {
-            ((void (*)(void*, void*))(*(AnimationStreamSaveGame_vtbl**)(a3))->WriteImpl_4)(a3, vecs.data + 0xCuLL * j);
+            ((void (*)(void*, void*))(*(AnimationStreamSaveGame_vtbl**)(saveStream))->WriteImpl_4)(saveStream, vecs.data + 0xCuLL * j);
         }
         for (uint32_t k = 0; k < ptrs.size; ++k) {
             Opaque_140be7f20_p* p = (Opaque_140be7f20_p*)ptrs.data[k];
             if (p) {
-                ((void (*)(void*, void*))(*(AnimationStreamSaveGame_vtbl**)(a3))->WriteImpl_4)(a3, p);
+                ((void (*)(void*, void*))(*(AnimationStreamSaveGame_vtbl**)(saveStream))->WriteImpl_4)(saveStream, p);
             } else {
                 Opaque_140be7f20_def* def = (Opaque_140be7f20_def*)GetGlobal_c5160();
-                ((void (*)(void*, void*))(*(AnimationStreamSaveGame_vtbl**)(a3))->WriteImpl_4)(a3, def);
+                ((void (*)(void*, void*))(*(AnimationStreamSaveGame_vtbl**)(saveStream))->WriteImpl_4)(saveStream, def);
             }
         }
         result = 1;
     } else {
         uint32_t total = 0;
-        ((void (*)(void*, uint32_t*))(*(AnimationStreamSaveGame_vtbl**)(a3))->WriteImpl_A)(a3, &total);
+        ((void (*)(void*, uint32_t*))(*(AnimationStreamSaveGame_vtbl**)(saveStream))->WriteImpl_A)(saveStream, &total);
     }
     return result;
 }

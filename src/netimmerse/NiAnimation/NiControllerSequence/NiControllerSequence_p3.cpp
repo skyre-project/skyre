@@ -1279,12 +1279,12 @@ __forceinline NiInterpolator* BlendInterpolatorOf(NiTransformController* control
 // Connects the sequence with the objects it is to move. For each of its tags the object is looked up by name, and on it (or on a property of it) the
 // controller that the tag means; if there is none, the sequence brings its own. Each controller then gets an interpolator that can blend several sequences.
 // locals: src: GUESS (confidence: high) (named from their use)
-bool NiControllerSequence::StoreTargets(NiNode* a2 /* the root */) {
+bool NiControllerSequence::StoreTargets(NiNode* rootNode /* src: GUESS (medium) */ /* the root */) {
     SKD_FN(140f577c0);
     using namespace store_targets;
     NiDefaultAVObjectPalette* const palette = (NiDefaultAVObjectPalette*)this->owner->objectPalette;
     if (this->accumRootName.data) this->accumRoot = palette->GetAVObject((char*)&this->accumRootName);
-    bool isAnyAdded = NiControllerSequence_ResolveTransformInterpolators(this, a2, palette, nullptr);
+    bool isAnyAdded = NiControllerSequence_ResolveTransformInterpolators(this, rootNode, palette, nullptr);
     for (unsigned int i = 0; i < this->arraySize; ++i) {
         Item*& items = (Item*&)this->interpArray;
         const Tag& tag = ((const Tag*)this->idTagArray.unk00)[i];
@@ -1759,6 +1759,7 @@ void NiControllerSequence::AttachInterpolators(unsigned char defaultPriority /* 
 }
 
 // sub_140f5a060  name: NiControllerSequence::VerifyMatchingMorphKeys  // src: FO4_PDB (order: between 140f5a030 and 140f5a540; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 471, here 403)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f5a060 -- do two name tables (record at obj+0x38: count @+0x18, 16-byte entries @+0x20 with a
 // C string at +8) match each other? Every entry of `a` whose name starts with the prefix
 // (DAT_1420cf210/DAT_1420cf218, case-insensitive) must have an exactly-equal name in `b`, and vice versa;
@@ -1791,9 +1792,9 @@ bool NiControllerSequence::VerifyMatchingMorphKeys(NiControllerSequence* other /
                 int cb;  // src: GUESS (low)
                 int diff;  // src: GUESS (low)
                 do {
-                    int c1 = *(unsigned char*)pa;  // src: GUESS (low)
+                    int leftChar = *(unsigned char*)pa;  // src: GUESS (low)
                     cb = *(unsigned char*)((char*)*entryB + (pa - nameA));
-                    diff = c1 - cb;
+                    diff = leftChar - cb;
                     if (diff) break;
                     ++pa;
                 } while (cb);
@@ -1820,9 +1821,9 @@ bool NiControllerSequence::VerifyMatchingMorphKeys(NiControllerSequence* other /
                 int ca;  // src: GUESS (low)
                 int diff2;  // src: GUESS (low)
                 do {
-                    int c1 = *(unsigned char*)pb;  // src: GUESS (low)
+                    int leftChar = *(unsigned char*)pb;  // src: GUESS (low)
                     ca = *(unsigned char*)((char*)*entryA + (pb - nameB));
-                    diff2 = c1 - ca;
+                    diff2 = leftChar - ca;
                     if (diff2) break;
                     ++pb;
                 } while (ca);
@@ -2082,18 +2083,18 @@ void NiControllerSequence::ConvertOldSequence(void* src__p, void* outRef__p) {
 // sub_140f55d90  name: NiControllerSequence::SetPhase  // src: COMMONLIB (CommonLibSSE-po3)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f55d90: updates float entries in parallel arrays and sets total at +0x6C
-void NiControllerSequence::SetPhase(float value /* src: GUESS (low) */, bool a3) {
+void NiControllerSequence::SetPhase(float value /* src: GUESS (low) */, bool updateEntries /* src: GUESS (medium) */) {
     SKD_FN(140f55d90);
     Obj* object /* src: GUESS (low) */ = (Obj*)this;
     float val6C = value + object->val48;
-    if (a3) {
+    if (updateEntries) {
         for (uint32_t i = 0; i < object->count; ++i) {
-            Struct_140f55d90_p1* p1 = (Struct_140f55d90_p1*)object->arr20[i].ptr8;
-            if (p1) {
-                char* p2 = object->arr28[i].ptr10;
-                if (p2) {
-                    if (p2[2] != 'T' || p2[7] != 'f') {
-                        p1->unk18 = value;
+            Struct_140f55d90_p1* entryBlock = (Struct_140f55d90_p1*)object->arr20[i].ptr8;
+            if (entryBlock) {
+                char* entryTag = object->arr28[i].ptr10;
+                if (entryTag) {
+                    if (entryTag[2] != 'T' || entryTag[7] != 'f') {
+                        entryBlock->unk18 = value;
                     }
                 }
             }
@@ -2128,6 +2129,7 @@ unsigned int NiControllerSequence::AddInterpolator_140f55e10(void* extra__p, voi
 }
 
 // sub_140f56160  name: NiControllerSequence::CompactArray  // src: FO4_PDB (order: between 140f55d90 and 140f56b10; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1296, here 1236)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Compacts parallel 0x20-byte and 0x28-byte element arrays on the object by removing empty entries.
 void NiControllerSequence::CompactArray() {
     SKD_FN(140f56160);
@@ -2137,14 +2139,14 @@ void NiControllerSequence::CompactArray() {
     uint32_t cnt = self->count;
     if (cnt) {
         do {
-            Elem20* e20 = &self->arr20[i];
-            if (!e20->p0 && !e20->p1 && !e20->p2 && e20->b18 == kInt8_255 && e20->b19 == 0xFF) {
-                const char** e28 = (const char**)&self->arr28[i];
-                if (BSFixedString_EqualsNoCase(e28, nullptr) &&
-                    BSFixedString_EqualsNoCase(e28 + 1, nullptr) &&
-                    BSFixedString_EqualsNoCase(e28 + 2, nullptr) &&
-                    BSFixedString_EqualsNoCase(e28 + 3, nullptr) &&
-                    BSFixedString_EqualsNoCase(e28 + 4, nullptr)) {
+            Elem20* scanElemA = &self->arr20[i];
+            if (!scanElemA->p0 && !scanElemA->p1 && !scanElemA->p2 && scanElemA->b18 == kInt8_255 && scanElemA->b19 == 0xFF) {
+                const char** scanName = (const char**)&self->arr28[i];
+                if (BSFixedString_EqualsNoCase(scanName, nullptr) &&
+                    BSFixedString_EqualsNoCase(scanName + 1, nullptr) &&
+                    BSFixedString_EqualsNoCase(scanName + 2, nullptr) &&
+                    BSFixedString_EqualsNoCase(scanName + 3, nullptr) &&
+                    BSFixedString_EqualsNoCase(scanName + 4, nullptr)) {
                     dead.push_back(i);
                 }
             }
@@ -2155,10 +2157,10 @@ void NiControllerSequence::CompactArray() {
 
     uint32_t newCount = cnt - dead.size;
 
-    size_t n20 = newCount;
-    u64 hi20 = 0;
-    uint64_t bytes20 = _umul128(n20, 0x20, &hi20);
-    if (hi20) bytes20 = ~0ULL;
+    size_t liveCount = newCount;
+    u64 highWordA = 0;
+    uint64_t bytes20 = _umul128(liveCount, 0x20, &highWordA);
+    if (highWordA) bytes20 = ~0ULL;
     size_t total20 = bytes20 + 8;
     if (total20 < bytes20) total20 = ~0ULL;
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
@@ -2166,16 +2168,16 @@ void NiControllerSequence::CompactArray() {
     uint64_t* raw20 = (uint64_t*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, total20, 0, false);
     Elem20* newArr20;
     if (raw20) {
-        *raw20 = n20;
+        *raw20 = liveCount;
         newArr20 = (Elem20*)(raw20 + 1);
-        EHVectorConstructorIterator(newArr20, 0x20, n20, (void(__cdecl*)(void*))NiControllerSequence_InterpArrayItem_ctor, (void(__cdecl*)(void*))NiControllerSequence_ReleaseMembers);
+        EHVectorConstructorIterator(newArr20, 0x20, liveCount, (void(__cdecl*)(void*))NiControllerSequence_InterpArrayItem_ctor, (void(__cdecl*)(void*))NiControllerSequence_ReleaseMembers);
     } else {
         newArr20 = nullptr;
     }
 
-    u64 hi28 = 0;
-    uint64_t bytes28 = _umul128(n20, 0x28, &hi28);
-    if (hi28) bytes28 = ~0ULL;
+    u64 highWordB = 0;
+    uint64_t bytes28 = _umul128(liveCount, 0x28, &highWordB);
+    if (highWordB) bytes28 = ~0ULL;
     size_t total28 = bytes28 + 8;
     if (total28 < bytes28) total28 = ~0ULL;
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
@@ -2183,9 +2185,9 @@ void NiControllerSequence::CompactArray() {
     uint64_t* raw28 = (uint64_t*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, total28, 0, false);
     Elem28* newArr28;
     if (raw28) {
-        *raw28 = n20;
+        *raw28 = liveCount;
         newArr28 = (Elem28*)(raw28 + 1);
-        EHVectorConstructorIterator(newArr28, 0x28, n20, (void(__cdecl*)(void*))NiControllerSequence_IDTag_ctor, (void(__cdecl*)(void*))NiControllerSequence_IDTag_dtor);
+        EHVectorConstructorIterator(newArr28, 0x28, liveCount, (void(__cdecl*)(void*))NiControllerSequence_IDTag_ctor, (void(__cdecl*)(void*))NiControllerSequence_IDTag_dtor);
     } else {
         newArr28 = nullptr;
     }
@@ -2375,6 +2377,7 @@ void NiControllerSequence::DetachInterpolators() {
 }
 
 // sub_140f59c40  name: NiControllerSequence::ConvertOldNameControllerPair  // src: FO4_PDB (order: between 140f58fb0 and 140f5a030; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1275, here 848)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f59c40: parses newline-delimited shader/effect strings and registers entries from a3 into a1
 bool NiControllerSequence::ConvertOldNameControllerPair(const char* text /* src: GUESS (medium) */, void* source__p) {
     SKD_FN(140f59c40);
@@ -2387,13 +2390,13 @@ bool NiControllerSequence::ConvertOldNameControllerPair(const char* text /* src:
     str[0] = 0;
     propVal[0] = 0;
 
-    char* nl1 = strchr(dest, '\n');
-    if (nl1) {
-        strcpy_s(str, 0x104, nl1 + 1);
-        *nl1 = 0;
-        char* nl2 = strchr(str, '\n');
-        strcpy_s(propVal, 0x104, nl2 + 1);
-        *nl2 = 0;
+    char* firstNewline = strchr(dest, '\n');
+    if (firstNewline) {
+        strcpy_s(str, 0x104, firstNewline + 1);
+        *firstNewline = 0;
+        char* secondNewline = strchr(str, '\n');
+        strcpy_s(propVal, 0x104, secondNewline + 1);
+        *secondNewline = 0;
     }
 
     uint16_t i = 0;
@@ -2443,10 +2446,10 @@ bool NiControllerSequence::ConvertOldNameControllerPair(const char* text /* src:
 }
 
 // sub_140f5a030  name: NiControllerSequence::VerifyDependencies  // src: FO4_PDB (NiControllerSequence::VerifyDependencies, exact hash of the masked bytes, unique on both sides)
-// sub_140f5a030: checks that a1 does not appear in a2's +0x80 chain
-bool NiControllerSequence::VerifyDependencies(NiControllerSequence* a2) {
+// sub_140f5a030: checks that a1 does not appear in otherSequence's +0x80 chain
+bool NiControllerSequence::VerifyDependencies(NiControllerSequence* otherSequence /* src: GUESS (high) */) {
     SKD_FN(140f5a030);
-    for (NiControllerSequence* p = a2->partnerSequence; p; p = p->partnerSequence) {
+    for (NiControllerSequence* p = otherSequence->partnerSequence; p; p = p->partnerSequence) {
         if (p == (void*)this)
             return false;
     }

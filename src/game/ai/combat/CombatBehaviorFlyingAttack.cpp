@@ -290,6 +290,7 @@ extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 140
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 
 // sub_1408ac6e0  name: CombatBehaviorFlyingAttack::Enter  // src: FO4_PDB (order: between 1408aa8e0 and 1408acd10; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 744, here 774)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408ac6e0: initializes combat/target controller state from TLS combat context handles
 void CombatBehaviorFlyingAttack::Enter() {
     SKD_FN(1408ac6e0);
@@ -297,73 +298,73 @@ void CombatBehaviorFlyingAttack::Enter() {
     Struct_140898650* ctx = (Struct_140898650*)combat_tls6a0;  // src: GUESS (medium) TLS combat context
     CombatBehaviorContext* sub = (CombatBehaviorContext*)((Struct_1408ac6e0_unk158*)ctx->unk158)->unk20;  // src: GUESS (low) combat subsystem
 
-    HandlePair hp1;
+    HandlePair firstPair;
     if (sub->state) {
-        hp1.ptr = (char*)sub->cachedAttacker;
-        hp1.h = 0;
+        firstPair.ptr = (char*)sub->cachedAttacker;
+        firstPair.h = 0;
     } else {
-        hp1.h = sub->attackerHandle;
-        hp1.ptr = nullptr;
+        firstPair.h = sub->attackerHandle;
+        firstPair.ptr = nullptr;
     }
 
-    RefGuard g1;
-    char* p1 = hp1.ptr;  // src: GUESS (low) first target ref
-    if (hp1.h) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp1.h, &g1.p);
-        p1 = g1.p;
+    RefGuard firstGuard;
+    char* firstActor = firstPair.ptr;  // src: GUESS (low) first target ref
+    if (firstPair.h) {
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&firstPair.h, &firstGuard.p);
+        firstActor = firstGuard.p;
         ctx = (Struct_140898650*)combat_tls6a0;
     }
-    g1.v = p1;
+    firstGuard.v = firstActor;
 
     CombatBehaviorContext* sub2 = (CombatBehaviorContext*)((Struct_1408ac6e0_unk158*)ctx->unk158)->unk20;  // src: GUESS (low) combat subsystem
-    HandlePair hp2;
+    HandlePair secondPair;
     if (sub2->state) {
-        hp2.ptr = (char*)sub2->cachedTarget;
-        hp2.h = 0;
+        secondPair.ptr = (char*)sub2->cachedTarget;
+        secondPair.h = 0;
     } else {
-        hp2.h = sub2->targetHandle;
-        hp2.ptr = nullptr;
+        secondPair.h = sub2->targetHandle;
+        secondPair.ptr = nullptr;
     }
 
-    RefGuard g2;
-    Actor* p2 = (Actor*)hp2.ptr;  // src: GUESS (low) second target ref
-    if (hp2.h) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp2.h, &g2.p);
-        p2 = (Actor*)g2.p;
+    RefGuard secondGuard;
+    Actor* secondActor = (Actor*)secondPair.ptr;  // src: GUESS (low) second target ref
+    if (secondPair.h) {
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&secondPair.h, &secondGuard.p);
+        secondActor = (Actor*)secondGuard.p;
     }
-    g2.v = (char*)p2;
+    secondGuard.v = (char*)secondActor;
 
-    if (!p2->IsRunning() && Actor_ShouldAttackKillActor(g1.v, (char*)p2)) {
-        ctrl->targetLocation = *(unsigned int*)&p2->data.location.x;
-        ctrl->targetLocationY = *(unsigned int*)&p2->data.location.y;
-        ctrl->targetLocationZ = *(unsigned int*)&p2->data.location.z;
+    if (!secondActor->IsRunning() && Actor_ShouldAttackKillActor(firstGuard.v, (char*)secondActor)) {
+        ctrl->targetLocation = *(unsigned int*)&secondActor->data.location.x;
+        ctrl->targetLocationY = *(unsigned int*)&secondActor->data.location.y;
+        ctrl->targetLocationZ = *(unsigned int*)&secondActor->data.location.z;
 
-        RefObj* r0 = (RefObj*)CombatPathUtilities_CreateFlyingAttackPath(g1.v, (char*)p2, 3);  // src: GUESS (low) new path/ref object
+        RefObj* pathObj = (RefObj*)CombatPathUtilities_CreateFlyingAttackPath(firstGuard.v, (char*)secondActor, 3);  // src: GUESS (low) new path/ref object
         RefObj* old0 = (RefObj*)ctrl->path;  // src: GUESS (low) previous slot value
-        if (old0 != r0) {
-            if (r0) {
-                _InterlockedIncrement(&r0->rc);
-                p2 = (Actor*)g2.v;
+        if (old0 != pathObj) {
+            if (pathObj) {
+                _InterlockedIncrement(&pathObj->rc);
+                secondActor = (Actor*)secondGuard.v;
             }
-            ctrl->path = r0;
+            ctrl->path = pathObj;
             if (old0) {
                 if (_InterlockedExchangeAdd(&old0->rc, -1) == 1) {
                     ((NiRefObject*)old0)->DeleteThis();
                 }
-                p2 = (Actor*)g2.v;
+                secondActor = (Actor*)secondGuard.v;
             }
         }
 
         CombatPath_Start((long long*)ctrl->path);
 
-        RefObj* r1 = (RefObj*)new Helper28(*(void**)(((Struct_1408ac6e0_combat_tls6a0*)combat_tls6a0)->unk158 + 0x20), (char*)p2, 3);  // src: GUESS (low) combat helper
-        SetSmartPtr((RefObj**)&ctrl->targetSelector, r1);
+        RefObj* selectorObj = (RefObj*)new Helper28(*(void**)(((Struct_1408ac6e0_combat_tls6a0*)combat_tls6a0)->unk158 + 0x20), (char*)secondActor, 3);  // src: GUESS (low) combat helper
+        SetSmartPtr((RefObj**)&ctrl->targetSelector, selectorObj);
 
         RefObj* cur1 = (RefObj*)ctrl->targetSelector;  // src: GUESS (low) current helper object
         (*(void (**)(RefObj*))((Struct_1408ac6e0_vt_2*)cur1->vt)->unk28)(cur1);
 
-        RefObj* r2 = (RefObj*)new Helper18(g1.v);  // src: GUESS (low) secondary helper
-        SetSmartPtr((RefObj**)&ctrl->disableActionController, r2);
+        RefObj* actionBlockObj = (RefObj*)new Helper18(firstGuard.v);  // src: GUESS (low) secondary helper
+        SetSmartPtr((RefObj**)&ctrl->disableActionController, actionBlockObj);
 
         ctrl->checkTargetTimerStartTime = AITimer_fTimer;
         ctrl->checkTargetTimerTargetTime = 0x3F000000;
@@ -390,17 +391,18 @@ void CombatBehaviorFlyingAttack::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /*
 }
 
 // sub_1408ac9f0  name: CombatBehaviorFlyingAttack::Update  // src: GUESS (confidence: medium) (called by the flying-attack node's update thunk sub_1408b28b0; its LoadGame neighbour is sub_1408acd10)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408ac9f0: one update of a dragon's flying attack. While its combat path runs, the attack ends when the path
 // failed, when the attack is over or when the target moved too far from where it was (checked every half second);
 // without a path it ends once the dragon's flight action is done.
 void CombatBehaviorFlyingAttack::Update() {
     SKD_FN(1408ac9f0);
     CombatBehaviorFlyingAttack* self = (CombatBehaviorFlyingAttack*)this;
-    char* p0 = (char*)self->path;
-    if (p0) {
-        CombatPath_Update(p0);
-        Struct_1408ac9f0_p1* p1 = (*(Struct_1408ac9f0_p1**)&self->path);
-        int state = p1->unk14;
+    char* pathBase = (char*)self->path;
+    if (pathBase) {
+        CombatPath_Update(pathBase);
+        Struct_1408ac9f0_p1* pathState = (*(Struct_1408ac9f0_p1**)&self->path);
+        int state = pathState->unk14;
         if (state == 5) {
             char* mgr = tls_6a0;
             CombatBehaviorThread_SetStatus(mgr, (char*)1);
@@ -435,11 +437,11 @@ void CombatBehaviorFlyingAttack::Update() {
                 self->checkTargetTimerStartTime = AITimer_fTimer;
                 *(unsigned int*)&(*(float*)&self->checkTargetTimerTargetTime) = 0x3F000000u;
             }
-        } else if (p1) {
+        } else if (pathState) {
             (*(Struct_1408ac9f0_p1**)&self->path) = nullptr;
-            if (p1) {
-                if (_InterlockedExchangeAdd((volatile long*)((Struct_1408ac9f0_p1_2*)p1)->unk08, -1) == 1) {
-                    ((NiRefObject*)p1)->DeleteThis();
+            if (pathState) {
+                if (_InterlockedExchangeAdd((volatile long*)((Struct_1408ac9f0_p1_2*)pathState)->unk08, -1) == 1) {
+                    ((NiRefObject*)pathState)->DeleteThis();
                 }
             }
         }

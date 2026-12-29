@@ -63,6 +63,7 @@ extern "C" float DAT_14324430c;
 extern "C" char DAT_1420a4520[];
 
 // sub_140779090: iterate table entries, filter/collect objects and refcount-release them.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140779090(clib::NiTArray<void>* table /* src: GUESS (medium) */, unsigned* counter /* src: GUESS (medium) */) {
     unsigned entryIdx = 0;  // src: GUESS (medium)
     for (entryIdx = 0; entryIdx < table->freeIdx; ++entryIdx) {
@@ -81,8 +82,8 @@ extern "C" void sub_140779090(clib::NiTArray<void>* table /* src: GUESS (medium)
             if (refr &&
                 refr->IsInCombat() &&
                 refr->currentCombatTarget == hPlayer) {
-                CombatController* p160 = refr->combatController;  // src: GUESS (low)
-                Struct_1406c6e80* q = (Struct_1406c6e80*)p160->state;  // src: GUESS (low)
+                CombatController* combatCtrl = refr->combatController;  // src: GUESS (low)
+                Struct_1406c6e80* q = (Struct_1406c6e80*)combatCtrl->state;  // src: GUESS (low)
                 if ((AITimer_fTimer - q->unk1C) < *(float*)fCombatActiveCombatantLastSeenTime &&
                     CombatUtilities_IsInAttackRange(refr, g_pPlayer, ((Struct_140779090_DAT_1420a4530*)Setting_fCombatActiveCombatantAttackRangeDistance)->unk08)) {  // retail 0x1407791a4: xmm2 = [0x1420a4538]
                     ++*counter;

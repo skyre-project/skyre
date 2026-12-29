@@ -275,10 +275,11 @@ struct MemoryManager;
 extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* node /* src: GUESS (medium) */);  // 1408752f0
 
 // sub_1408a01f0  name: CombatBehaviorFleeToCover::Enter  // src: LE_MAP (?Enter@CombatBehaviorFleeToCover@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1408a01f0: initializes magic/effect controller state and its ref-counted sub-objects on a1
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1408a01f0: initializes magic/effect controller state and its ref-counted sub-objects on coverNode
 void CombatBehaviorFleeToCover::Enter() {
     SKD_FN(1408a01f0);
-    RefObj** a1 = (RefObj**)this;
+    RefObj** coverNode = (RefObj**)this;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
     Struct_1408a01f0_ctx* ctx = (Struct_1408a01f0_ctx*)*(char**)(*(char**)((char*)tls->unk6A0 + 0x158) + 0x20);
 
@@ -314,21 +315,21 @@ void CombatBehaviorFleeToCover::Enter() {
         Temp813 tmp(ctx2, 1, fCombatFleeCoverMinDistance, fMax);
         obj1 = (RefObj*)mem88->Construct(tmp.buf);
     }
-    AssignRef(&a1[1], obj1);
+    AssignRef(&coverNode[1], obj1);
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     CombatCoverSearchResult* mem20 = (CombatCoverSearchResult*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
     RefObj* obj2 = nullptr;
     if (mem20) {
-        obj2 = (RefObj*)CombatCoverSearchResult_ctor(mem20, a1[1]);
+        obj2 = (RefObj*)CombatCoverSearchResult_ctor(mem20, coverNode[1]);
     }
-    AssignRef(&a1[2], obj2);
+    AssignRef(&coverNode[2], obj2);
 
-    RefObj* r1 = a1[1];
-    RefGuard rg1{r1};
-    if (r1)
-        _InterlockedIncrement(&r1->refCount);
+    RefObj* searchRef = coverNode[1];
+    RefGuard rg1{searchRef};
+    if (searchRef)
+        _InterlockedIncrement(&searchRef->refCount);
 
     union {
         __m128i vec;
@@ -350,16 +351,16 @@ void CombatBehaviorFleeToCover::Enter() {
     RefObj* obj3 = (RefObj*)mem60;
     if (mem60) {
         Del0Guard dg{nullptr};
-        if (r1)
-            _InterlockedIncrement(&r1->refCount);
-        RefGuard rg2{r1};
+        if (searchRef)
+            _InterlockedIncrement(&searchRef->refCount);
+        RefGuard rg2{searchRef};
         __m128i vecCopy = _mm_loadu_si128(&u25.vec);  // src: GUESS (confidence: low)
         CombatPath_ctor(mem60, targetPtr);
         mem60->unk38 = 0;
-        mem60->unk40 = r1;
-        if (r1)
-            _InterlockedIncrement(&r1->refCount);
-        mem60->unk40 = r1;
+        mem60->unk40 = searchRef;
+        if (searchRef)
+            _InterlockedIncrement(&searchRef->refCount);
+        mem60->unk40 = searchRef;
         _mm_storeu_si128((__m128i*)((Struct_1408a01f0_mem60_2*)mem60)->unk48, vecCopy);
         *(void***)mem60 = vtbl_14195e308;
     } else {
@@ -368,10 +369,10 @@ void CombatBehaviorFleeToCover::Enter() {
 
     CombatPath_BuildRequest((long long*)obj3, nullptr, nullptr, nullptr);
     CombatPath_SetSpeed_d95e0(obj3, 3);
-    AssignRef(&a1[0], obj3);
+    AssignRef(&coverNode[0], obj3);
 
-    CombatPath_SetSearchRadius(a1[0], fCombatFleeCoverSearchRadius);
-    RefObj* cur0 = a1[0];
+    CombatPath_SetSearchRadius(coverNode[0], fCombatFleeCoverSearchRadius);
+    RefObj* cur0 = coverNode[0];
     bool flag = Actor_DoesSwim((char*)targetPtr) != 0;
     Struct_1408a01f0_subObj* subObj = (Struct_1408a01f0_subObj*)(*(char* (**)(RefObj*))(cur0->vftable)->unk28)(cur0);
     if (flag)
@@ -379,8 +380,8 @@ void CombatBehaviorFleeToCover::Enter() {
     else
         subObj->unkD0 &= ~0x20u;
 
-    CombatBehaviorContextFlee_AddFleeAvoidNodes((char*)a1[0], fMax);
-    CombatPath_Start((long long*)a1[0]);
+    CombatBehaviorContextFlee_AddFleeAvoidNodes((char*)coverNode[0], fMax);
+    CombatPath_Start((long long*)coverNode[0]);
 }
 
 // sub_1408a05f0  name: CombatBehaviorFleeToCover::Update  // src: LE_MAP (matched by hand, confidence: high: vtable slot of the function that jumps to it; CombatBehaviorFleeToCover::Update: slot 4, Update, of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFleeToCover> jumps to it)

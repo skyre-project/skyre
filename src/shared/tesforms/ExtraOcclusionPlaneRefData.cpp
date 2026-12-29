@@ -43,18 +43,19 @@ void** ExtraOcclusionPlaneRefData::Destruct() {
 }
 
 // sub_140186370  name: ExtraOcclusionPlaneRefData::IsNotEqual  // src: COMMONLIB (vtable slot 0x2: bool IsNotEqual(const BSExtraData* a_rhs) const override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Compares two 4-dword arrays at +0x10 for inequality (handling null pointers).
 unsigned int ExtraOcclusionPlaneRefData::IsNotEqual_140186370(void* a2__p) {
     SKD_FN(140186370);
-    const Struct_140186370_a2* a2 = (const Struct_140186370_a2*)a2__p;
-    const int32_t* p1 = (const int32_t* const)this->data;
-    const int32_t* p2 = (const int32_t* const)a2->unk10;
-    if (!p1) {
-        if (!p2)
+    const Struct_140186370_a2* rhs = (const Struct_140186370_a2*)a2__p;
+    const int32_t* lhsWords = (const int32_t* const)this->data;
+    const int32_t* rhsWords = (const int32_t* const)rhs->unk10;
+    if (!lhsWords) {
+        if (!rhsWords)
             return (unsigned int)(bool)(false);
-    } else if (p2) {
+    } else if (rhsWords) {
         for (s64 i = 0; i < 4; ++i) {
-            if (p1[i] != p2[i])
+            if (lhsWords[i] != rhsWords[i])
                 return (unsigned int)(bool)(true);
         }
         return (unsigned int)(bool)(false);

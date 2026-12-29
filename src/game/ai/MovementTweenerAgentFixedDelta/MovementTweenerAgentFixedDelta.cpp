@@ -188,6 +188,7 @@ long long MovementTweenerAgentFixedDelta::SaveGame(PathingStreamSaveGame* stream
 }
 
 // sub_141222c40  name: MovementTweenerAgentFixedDelta::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0xc of MovementAgent; the LE vtable of the class has the same number of slots and this function there; 13 of 13 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_141222c40: stream-loads scalar float fields (+0x54..+0xa4, +0x28) and a transposed 3x3 matrix (+0x2c..+0x4c)
 void MovementTweenerAgentFixedDelta::LoadGame(Opaque_141222c40_stream__p* stream__p) {
     SKD_FN(141222c40);
@@ -220,26 +221,26 @@ void MovementTweenerAgentFixedDelta::LoadGame(Opaque_141222c40_stream__p* stream
     stream->readFloat(&col.x);
     stream->readFloat(&col.y);
     stream->readFloat(&col.z);
-    float y0 = col.y;  // src: GUESS (medium) middle element of row 0
+    float rowFirst = col.y;  // src: GUESS (medium) middle element of row 0
     this->unk2C = col.x;
     this->unk44 = col.z;
-    this->unk38 = y0;
+    this->unk38 = rowFirst;
 
     stream->readFloat(&col.x);
     stream->readFloat(&col.y);
     stream->readFloat(&col.z);
-    float y1 = col.y;  // src: GUESS (medium) middle element of row 1
+    float rowSecond = col.y;  // src: GUESS (medium) middle element of row 1
     this->unk30 = col.x;
     this->unk48 = col.z;
-    this->unk3C = y1;
+    this->unk3C = rowSecond;
 
     stream->readFloat(&col.x);
     stream->readFloat(&col.y);
     stream->readFloat(&col.z);
-    float y2 = col.y;  // src: GUESS (medium) middle element of row 2
+    float rowThird = col.y;  // src: GUESS (medium) middle element of row 2
     this->unk34 = col.x;
     this->unk4C = col.z;
-    this->unk40 = y2;
+    this->unk40 = rowThird;
 }
 
 // sub_141222ea0  name: MovementTweenerAgentFixedDelta::SetCorrectionData  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1 of IMovementSetCorrectionData; the only method of this interface in FO4, 2 slots in both)
@@ -327,12 +328,12 @@ void MovementTweenerAgentFixedDelta::Init() {
 }
 
 // sub_1412222d0  name: MovementTweenerAgentFixedDelta::RegisterWithController  // src: FO4_PDB (MovementTweenerAgentFixedDelta::RegisterWithController, grow rv6 G2)
-// sub_1412222d0: sets a1+0xA8 to a2 and registers a1+0x20 with a2 via vfunc +0x8.
-int64_t MovementTweenerAgentFixedDelta::RegisterWithController_1412222d0(MovementControllerNPC* a2) {
+// sub_1412222d0: sets a1+0xA8 to controller and registers a1+0x20 with controller via vfunc +0x8.
+int64_t MovementTweenerAgentFixedDelta::RegisterWithController_1412222d0(MovementControllerNPC* controller /* src: GUESS (medium) */) {
     SKD_FN(1412222d0);
-    this->registerInterface = a2;
+    this->registerInterface = controller;
     typedef int64_t (*VFunc)(void*, void*, void*);
-    return ((long long (*)(void*, void*, void*))(*(const IMovementControllerRegisterInterface_vtbl**)a2)->RegisterInterface)(a2, IMovementSetCorrectionData_TypeString, &static_cast<IMovementSetCorrectionData&>(*this));  // class: GUESS (confidence: medium) (read, not recorded)
+    return ((long long (*)(void*, void*, void*))(*(const IMovementControllerRegisterInterface_vtbl**)controller)->RegisterInterface)(controller, IMovementSetCorrectionData_TypeString, &static_cast<IMovementSetCorrectionData&>(*this));  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
 // sub_141222350  name: MovementTweenerAgentFixedDelta::QClassAgentType  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; MovementTweenerAgentFixedDelta::QClassAgentType: gives the static name "Fixed Delta"; the registration of the class and the lists of agents use it)

@@ -151,6 +151,7 @@ struct MapNode {
 }
 
 // sub_140955c50  name: `anonymous namespace'::MagicMenuAddActiveEffectVisitor::Accept  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of MagicTarget::ForEachActiveEffectVisitor; the name our header has for it from CommonLib; LE: operator())
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140955c50: MagicMenu active effect visitor populating GFx card entry
 uint64_t MagicMenuAddActiveEffectVisitor::Visit(ActiveEffect* effectRef /* src: GUESS (low) */) {
     SKD_FN(140955c50);
@@ -171,11 +172,11 @@ uint64_t MagicMenuAddActiveEffectVisitor::Visit(ActiveEffect* effectRef /* src: 
     MagicItemData* cardEntry = MagicItemData_Create(this->itemList, eff2, &outHandle);  // src: GUESS (medium)
 
     char* entryKey = (char*)cardEntry;
-    Pair p1;
-    p1.first = effectRef->spell;
-    p1.second = effectRef;
+    Pair entryPair;
+    entryPair.first = effectRef->spell;
+    entryPair.second = effectRef;
     MagicItemData* dummyOut;
-    BSTScatterTable_InsertOrAssign_54e70((char*)SCATTER_BODY(&this->effectsByCard), &entryKey, &p1, &dummyOut);
+    BSTScatterTable_InsertOrAssign_54e70((char*)SCATTER_BODY(&this->effectsByCard), &entryKey, &entryPair, &dummyOut);
 
     uint64_t key = (uint64_t)effectRef->spell;
     unsigned int hash;
@@ -223,8 +224,8 @@ after_lookup:
     const char* secondKey;
     if (effectRef->source) {
         void* obj = &static_cast<TESFullName&>(*effectSetting);
-        const char* s1 = (*(const char* (**)(void*))(*(uint64_t*)obj + 0x28))(obj);
-        cardVal.SetString(s1);
+        const char* effectName = (*(const char* (**)(void*))(*(uint64_t*)obj + 0x28))(obj);
+        cardVal.SetString(effectName);
         SetMember((char*)cardEntry, "text", &cardVal);
 
         secondStr = effectRef->source->GetFullName();
@@ -232,8 +233,8 @@ after_lookup:
         secondKey = "cardName";
     } else {
         void* obj = ((Struct_140955c50_spell*)effectRef->spell)->unk30;
-        const char* s1 = (*(const char* (**)(void*))(*(uint64_t*)obj + 0x28))(obj);
-        cardVal.SetString(s1);
+        const char* effectName = (*(const char* (**)(void*))(*(uint64_t*)obj + 0x28))(obj);
+        cardVal.SetString(effectName);
         SetMember((char*)cardEntry, "cardName", &cardVal);
 
         secondStr = TESForm_GetFullName(effectSetting);
@@ -280,9 +281,9 @@ after_lookup:
         BSStr* dstStr;
         const char* srcPtr;
         if (BSString_GetLength_49ae0(&foundVal1->effectDesc.data)) {
-            unsigned int l1 = BSString_GetLength_49ae0(&foundVal1->effectDesc.data);
-            unsigned int l2 = BSString_GetLength_49ae0(&this->effectDescription);
-            if (l1 + l2 + 1 < this->effectDescription.capacity) {
+            unsigned int existingLength = BSString_GetLength_49ae0(&foundVal1->effectDesc.data);
+            unsigned int newLength = BSString_GetLength_49ae0(&this->effectDescription);
+            if (existingLength + newLength + 1 < this->effectDescription.capacity) {
                 BSString_Append_497e0(&foundVal1->effectDesc.data, " ");
                 const char* s = *(const char**)&this->effectDescription;
                 emptyStr = str_141b58020;
@@ -320,10 +321,10 @@ after_lookup:
 
     if (!*(uint8_t*)&dummyOut || savedVal2->unk58 == (void*)effectRef->source) {
         entryKey = (char*)effectRef->spell;
-        Pair p2;
-        p2.first = foundVal1;
-        p2.second = effectRef;
-        BSTScatterTable_Insert_55010(&this->cardsBySpell, &entryKey, &p2, &dummyOut);
+        Pair newPair;
+        newPair.first = foundVal1;
+        newPair.second = effectRef;
+        BSTScatterTable_Insert_55010(&this->cardsBySpell, &entryKey, &newPair, &dummyOut);
     }
 
     return 1;

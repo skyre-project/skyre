@@ -61,10 +61,11 @@ BSNullImplAudioListener* BSNullImplAudioListener::DeletingDtor(unsigned int dele
 }
 
 // sub_140cd6850  name: BSNullImplAudioListener::BSNullImplAudioListener  // src: GUESS (confidence: high) (placement new constructs BSNullImplAudioListener, sets its vtable and base fields)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140cd6850: BSNullImplAudioListener constructor
 void* BSNullImplAudioListener::Construct_140cd6850() {
     SKD_FN(140cd6850);
-    Opaque_140cd6850_a1* a1 = (Opaque_140cd6850_a1*)this;
-    __assume(a1 != nullptr);
-    return new (a1) BSNullImplAudioListener_140cd6850();
+    Opaque_140cd6850_a1* storage = (Opaque_140cd6850_a1*)this;
+    __assume(storage != nullptr);
+    return new (storage) BSNullImplAudioListener_140cd6850();
 }

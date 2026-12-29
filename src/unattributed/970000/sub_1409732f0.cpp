@@ -60,11 +60,12 @@ struct OuterArray {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_1409732f0(OuterArray* arr /* src: GUESS (medium) */, const OuterElem* src /* src: GUESS (medium) */) {
     unsigned int idx;  // src: GUESS (medium) index of the newly appended element
     {
-        FunctorScope f1(arr);  // src: GUESS (medium) allocator scope for the outer append
-        idx = BSTArrayBase_AddUninitialized(&arr->size, &f1, arr->cap, 0x28);
+        FunctorScope outerFunctor(arr);  // src: GUESS (medium) allocator scope for the outer append
+        idx = BSTArrayBase_AddUninitialized(&arr->size, &outerFunctor, arr->cap, 0x28);
     }
     if (idx != 0xFFFFFFFFu) {
         OuterElem* dst = &arr->data[idx];  // src: GUESS (medium) new element slot
@@ -73,8 +74,8 @@ extern "C" unsigned int sub_1409732f0(OuterArray* arr /* src: GUESS (medium) */,
         BSTArrayHeapAllocator_ctor(inner);
         BSTArrayBase_ctor(&inner->unk10);
         {
-            FunctorScope f2(((char*)inner));  // src: GUESS (medium) allocator scope for nested reserve
-            BSTArrayBase_InitialReserve(&inner->unk10, &f2, src->size, 0x138);
+            FunctorScope reserveFunctor(((char*)inner));  // src: GUESS (medium) allocator scope for nested reserve
+            BSTArrayBase_InitialReserve(&inner->unk10, &reserveFunctor, src->size, 0x138);
         }
         uint32_t count = src->size;  // src: GUESS (medium) number of source items
         if (count != 0) {
@@ -84,10 +85,10 @@ extern "C" unsigned int sub_1409732f0(OuterArray* arr /* src: GUESS (medium) */,
                 do {
                     unsigned int innerIdx;  // src: GUESS (medium) index in nested array
                     {
-                        FunctorScope f3(((char*)inner));  // src: GUESS (medium) allocator scope for nested append
+                        FunctorScope appendFunctor(((char*)inner));  // src: GUESS (medium) allocator scope for nested append
                         innerIdx = BSTArrayBase_AddUninitialized(
                             &inner->unk10,
-                            &f3,
+                            &appendFunctor,
                             *(unsigned int*)&inner->unk08,
                             0x138);
                     }

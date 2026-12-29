@@ -193,23 +193,24 @@ unsigned char WaterPathPathingNodeGenerator::AddPathingNode(Struct_1412418c0* ar
 }
 
 // sub_141241e70  name: WaterPathPathingNodeGenerator::GenerateNodesForArc  // src: FO4_PDB (WaterPathPathingNodeGenerator::GenerateNodesForArc, grow rv6 G2)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_141241e70: float-range dispatch over two candidate records; calls 243470 or 243d70/1438f0.
-unsigned int WaterPathPathingNodeGenerator::GenerateNodesForArc(char* candidate /* src: GUESS (medium) */, char* other /* src: GUESS (medium) */, Struct_141243470* a4 /* src: GUESS (low) */, Opaque_141241e70_a5* a5 /* src: GUESS (low) */) {
+unsigned int WaterPathPathingNodeGenerator::GenerateNodesForArc(char* candidate /* src: GUESS (medium) */, char* other /* src: GUESS (medium) */, Struct_141243470* outRecord /* src: GUESS (low) */, Opaque_141241e70_a5* outSink /* src: GUESS (low) */) {
     SKD_FN(141241e70);
     Struct_141241e70_rangeData* rangeData = (Struct_141241e70_rangeData*)this->arcParameters;  // src: GUESS (medium) range thresholds record
     void* rangeRefs[2];  // src: GUESS (medium) two-element argument pair
     void* args[2];  // src: GUESS (medium) argument block for sub_141243470
-    // splitlocal_fix: retail stack record rsp+0x50..0x74 {v14 +0x0, v15 +0x18, v16 +0x20} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x50..0x74 {edgeRange +0x0, edgeTail +0x18, edgeFlag +0x20} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v14[0x0 + 0x30];
     using slf_v14_t0 = char[24];
-    slf_v14_t0& v14 = *reinterpret_cast<slf_v14_t0*>(slf_v14 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v14_t0) <= 0x18, "splitlocal_fix: v14 overruns its retail slot");
+    slf_v14_t0& edgeRange = *reinterpret_cast<slf_v14_t0*>(slf_v14 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v14_t0) <= 0x18, "splitlocal_fix: edgeRange overruns its retail slot");
     using slf_v14_t1 = long long;
-    slf_v14_t1& v15 = *reinterpret_cast<slf_v14_t1*>(slf_v14 + 0x0 + 0x18);
-    static_assert(sizeof(slf_v14_t1) <= 0x8, "splitlocal_fix: v15 overruns its retail slot");
+    slf_v14_t1& edgeTail = *reinterpret_cast<slf_v14_t1*>(slf_v14 + 0x0 + 0x18);
+    static_assert(sizeof(slf_v14_t1) <= 0x8, "splitlocal_fix: edgeTail overruns its retail slot");
     using slf_v14_t2 = int;
-    slf_v14_t2& v16 = *reinterpret_cast<slf_v14_t2*>(slf_v14 + 0x0 + 0x20);
-    static_assert(sizeof(slf_v14_t2) <= 0x4, "splitlocal_fix: v16 overruns its retail slot");
+    slf_v14_t2& edgeFlag = *reinterpret_cast<slf_v14_t2*>(slf_v14 + 0x0 + 0x20);
+    static_assert(sizeof(slf_v14_t2) <= 0x4, "splitlocal_fix: edgeFlag overruns its retail slot");
     alignas(8) char outFloats[8];  // src: GUESS (medium) sub_141243d70 stores two floats through r9
     rangeRefs[0] = ((Struct_141241da0_this*)this)->unk20;
     rangeRefs[1] = ((Struct_141241da0_this*)this)->unk2C;
@@ -217,12 +218,12 @@ unsigned int WaterPathPathingNodeGenerator::GenerateNodesForArc(char* candidate 
     args[1] = rangeRefs;
     float rangeValue = AngleSinCosArc_GetAngleLength(candidate);  // src: GUESS (medium) value compared against range bounds
     if ((rangeValue > rangeData->unk00 && rangeData->unk04 < ((Struct_141241e70_other*)other)->unk10) || rangeValue > rangeData->unk08)
-        return (unsigned int)(bool)(sub_141243470(args, other, candidate, a4, a5, rangeData->unk0C));
-    v15 = 0;
-    v16 = 0;
-    bool hit = FindArcMidPoint(other, candidate, a4, outFloats, v14);  // src: GUESS (medium) true when a hit was found
+        return (unsigned int)(bool)(sub_141243470(args, other, candidate, outRecord, outSink, rangeData->unk0C));
+    edgeTail = 0;
+    edgeFlag = 0;
+    bool hit = FindArcMidPoint(other, candidate, outRecord, outFloats, edgeRange);  // src: GUESS (medium) true when a hit was found
     if (hit)
-        NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor_call(args, outFloats, ((Struct_141241e70_candidate*)candidate)->unk10, other, v14);
+        NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor_call(args, outFloats, ((Struct_141241e70_candidate*)candidate)->unk10, other, edgeRange);
     return (unsigned int)(bool)(hit);
 }
 

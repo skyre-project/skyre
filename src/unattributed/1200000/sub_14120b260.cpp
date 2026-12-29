@@ -102,9 +102,10 @@ __forceinline float fsqrt_ss(float a) {
 }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char sub_14120b260(Struct_14120b260_walker* walker /* src: GUESS (high) */, Struct_14120b260_startPos* startPos /* src: GUESS (high) */, float* endPos /* src: GUESS (high) */, Opaque_14120b260_ctx* ctx /* src: GUESS (low) */, char halfStepA /* src: GUESS (medium) */, char halfStepB /* src: GUESS (medium) */, char skipFirstPair /* src: GUESS (medium) */, char stopAfterFirstPair /* src: GUESS (medium) */, Opaque_14120b260_ctx2* ctx2 /* src: GUESS (low) */) {
     Loc startLoc;  // src: GUESS (low)
-    Rec r81, r84, r87, r90;
+    Rec firstWalk, r84, r87, r90;
     float arr77[3], arr78[3], arr79[3], arr80[3];
     s64 out93;
     unsigned char fl[3];
@@ -152,54 +153,54 @@ extern "C" char sub_14120b260(Struct_14120b260_walker* walker /* src: GUESS (hig
     float v31 = dirX * g_BSCubeMapCamera_SetFace_float_7;
     float v34 = dirY * g_BSCubeMapCamera_SetFace_float_6;
     float v35 = dirY * g_BSCubeMapCamera_SetFace_float_8;
-    float v94 = dirX * lateralLen;  // src: GUESS (low)
+    float lateralX = dirX * lateralLen;  // src: GUESS (low)
     float v37 = dirZ * g_BSCubeMapCamera_SetFace_float_6;
     float v38 = v28 - v35;
-    float v39 = dirY * lateralLen;  // src: GUESS (low)
+    float lateralY = dirY * lateralLen;  // src: GUESS (low)
     float v40 = v35 - v28;
-    float v41 = v94;
+    float v41 = lateralX;
     float v42 = v29 - v37;
     float v43 = v37 - v29;
-    float v93 = dirZ * lateralLen;  // src: GUESS (low)
+    float lateralZ = dirZ * lateralLen;  // src: GUESS (low)
     float v44 = v38;
     float v45 = v34 - v31;
     float v46 = v38 * sideOffset;
     float v47 = v31 - v34;
     float v64 = v42;
-    float v48 = v46;
+    float cornerOffsetX = v46;
     float v49 = v42 * sideOffset;
     float v50 = v45 * sideOffset;
-    float v63 = (-v44) * sideOffset;
-    float v67 = v49;
-    float v68 = v45 * sideOffset;
-    float v51 = v39 * 0.5f;
-    float v65 = (-v64) * sideOffset;
-    float v66 = (-v45) * sideOffset;
+    float pairTwoX = (-v44) * sideOffset;
+    float cornerOffsetY = v49;
+    float cornerOffsetZ = v45 * sideOffset;
+    float halfLateralY = lateralY * 0.5f;
+    float pairTwoY = (-v64) * sideOffset;
+    float pairTwoZ = (-v45) * sideOffset;
     if (halfStepA) {
-        float h94 = v94 * 0.5f;
-        v63 = h94 + v63;
-        v94 = h94 + v46;
-        v65 = v51 + v65;
-        v67 = v51 + v49;
-        float h93 = v93 * 0.5f;
-        v66 = h93 + v66;
-        v48 = v94;
-        v68 = h93 + v50;
+        float halfLateralX = lateralX * 0.5f;
+        pairTwoX = halfLateralX + pairTwoX;
+        lateralX = halfLateralX + v46;
+        pairTwoY = halfLateralY + pairTwoY;
+        cornerOffsetY = halfLateralY + v49;
+        float halfLateralZ = lateralZ * 0.5f;
+        pairTwoZ = halfLateralZ + pairTwoZ;
+        cornerOffsetX = lateralX;
+        cornerOffsetZ = halfLateralZ + v50;
     }
     float v52 = v40 * sideOffset;
     float v53 = v43 * sideOffset;
     float v54 = v47 * sideOffset;
     if (halfStepB) {
-        v49 = v49 - v51;
+        v49 = v49 - halfLateralY;
         float v55 = v41 * 0.5f;
-        v53 = v53 - v51;
-        v50 = v50 - v93 * 0.5f;
-        v54 = v54 - v93 * 0.5f;
+        v53 = v53 - halfLateralY;
+        v50 = v50 - lateralZ * 0.5f;
+        v54 = v54 - lateralZ * 0.5f;
         v46 = v46 - v55;
         v52 = v52 - v55;
     }
-    r81.z = 0;
-    r81.w = 0;
+    firstWalk.z = 0;
+    firstWalk.w = 0;
     r87.z = 0;
     r87.w = 0;
     r84.z = 0;
@@ -213,47 +214,47 @@ extern "C" char sub_14120b260(Struct_14120b260_walker* walker /* src: GUESS (hig
         fl[0] = walker->unk04;
         fl[1] = walker->unk05;
         fl[2] = walker->unk06;
-        arr77[0] = startX + v48;
-        arr77[1] = startY + v67;
-        arr77[2] = startZ + v68;
-        if (!(unsigned char)CombatNavmeshSearch_WalkStraightAcrossNavmesh((long long**)&W, (long long)&out93, fl, (long long*)&r81))
+        arr77[0] = startX + cornerOffsetX;
+        arr77[1] = startY + cornerOffsetY;
+        arr77[2] = startZ + cornerOffsetZ;
+        if (!(unsigned char)CombatNavmeshSearch_WalkStraightAcrossNavmesh((long long**)&W, (long long)&out93, fl, (long long*)&firstWalk))
             return 0;
-        float v56 = v46 + endPos[0];
-        float v57 = v49 + endPos[1];
-        float v58 = v50 + endPos[2];
-        W.q = (Loc*)&r81;
-        arr78[0] = v56;
+        float endLeftX = v46 + endPos[0];
+        float endLeftY = v49 + endPos[1];
+        float endLeftZ = v50 + endPos[2];
+        W.q = (Loc*)&firstWalk;
+        arr78[0] = endLeftX;
         W.p = arr78;
         fl[0] = walker->unk04;
         fl[1] = walker->unk05;
         fl[2] = walker->unk06;
-        arr78[1] = v57;
-        arr78[2] = v58;
+        arr78[1] = endLeftY;
+        arr78[2] = endLeftZ;
         if (!(unsigned char)CombatNavmeshSearch_WalkStraightAcrossNavmesh((long long**)&W, (long long)&out93, fl, (long long*)&r87))
             return 0;
     }
     if (stopAfterFirstPair)
         return 1;
     W.q = &startLoc;
-    arr79[0] = startX + v63;
+    arr79[0] = startX + pairTwoX;
     W.p = arr79;
     fl[0] = walker->unk04;
     fl[1] = walker->unk05;
     fl[2] = walker->unk06;
-    arr79[1] = startY + v65;
-    arr79[2] = startZ + v66;
+    arr79[1] = startY + pairTwoY;
+    arr79[2] = startZ + pairTwoZ;
     if (!(unsigned char)CombatNavmeshSearch_WalkStraightAcrossNavmesh((long long**)&W, (long long)&out93, fl, (long long*)&r84))
         return 0;
-    float v59 = v52 + endPos[0];
-    float v60 = v53 + endPos[1];
-    float v61 = v54 + endPos[2];
+    float endRightX = v52 + endPos[0];
+    float endRightY = v53 + endPos[1];
+    float endRightZ = v54 + endPos[2];
     W.q = (Loc*)&r84;
-    arr80[0] = v59;
+    arr80[0] = endRightX;
     W.p = arr80;
     fl[0] = walker->unk04;
     fl[1] = walker->unk05;
     fl[2] = walker->unk06;
-    arr80[1] = v60;
-    arr80[2] = v61;
+    arr80[1] = endRightY;
+    arr80[2] = endRightZ;
     return (unsigned char)CombatNavmeshSearch_WalkStraightAcrossNavmesh((long long**)&W, (long long)&out93, fl, (long long*)&r90) ? 1 : 0;
 }

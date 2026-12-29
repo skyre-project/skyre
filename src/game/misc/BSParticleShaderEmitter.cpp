@@ -146,6 +146,7 @@ BSParticleShaderEmitter* BSParticleShaderEmitter::DeletingDtor(unsigned int flag
 }
 
 // sub_141534ef0  name: BSParticleShaderEmitter::InitParticleData  // src: LE_MAP (?InitParticleData@BSParticleShaderEmitter@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141534ef0: initializes 78 particle entries at this+0x30 with randomized parameters
 void BSParticleShaderEmitter::InitParticleData() {
     SKD_FN(141534ef0);
@@ -159,15 +160,15 @@ void BSParticleShaderEmitter::InitParticleData() {
         ratioY = cfg->initialSpeedAlongNormalVariance / baseH;
     }
 
-    float c8 = cfg->rotationSpeed;  // src: GUESS (low)
+    float meanRotSpeed = cfg->rotationSpeed;  // src: GUESS (low)
     float cc = cfg->rotationSpeedVariance;  // src: GUESS (low)
-    float minB = c8 - cc;  // src: GUESS (low)
-    float maxB = cc + c8;  // src: GUESS (low)
+    float minB = meanRotSpeed - cc;  // src: GUESS (low)
+    float maxB = cc + meanRotSpeed;  // src: GUESS (low)
 
-    float c0 = cfg->particleShaderInitialRotation;  // src: GUESS (low)
-    float c4 = cfg->intialRotationVariance;  // src: GUESS (low)
-    float minA = c0 - c4;  // src: GUESS (low)
-    float maxA = c4 + c0;  // src: GUESS (low)
+    float meanInitialRot = cfg->particleShaderInitialRotation;  // src: GUESS (low)
+    float initialRotVariance = cfg->intialRotationVariance;  // src: GUESS (low)
+    float minA = meanInitialRot - initialRotVariance;  // src: GUESS (low)
+    float maxA = initialRotVariance + meanInitialRot;  // src: GUESS (low)
 
     unsigned countA = *(unsigned int*)&cfg->textureCountU;  // src: GUESS (low)
     unsigned countB = *(unsigned int*)&cfg->textureCountV;  // src: GUESS (low)
@@ -193,18 +194,18 @@ void BSParticleShaderEmitter::InitParticleData() {
         entry->unk10 = 0;
         entry->unk18 = 0;
 
-        unsigned r1 = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFFu);  // src: GUESS (low)
-        entry->scaleX = (float)r1 * 2.3283064e-10f * rangeX + minX;
+        unsigned randScaleX = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFFu);  // src: GUESS (low)
+        entry->scaleX = (float)randScaleX * 2.3283064e-10f * rangeX + minX;
 
-        unsigned r2 = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFFu);  // src: GUESS (low)
-        entry->rotX = (float)r2 * 4.0636613e-12f * rangeA + baseA;
+        unsigned randRotX = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFFu);  // src: GUESS (low)
+        entry->rotX = (float)randRotX * 4.0636613e-12f * rangeA + baseA;
 
-        unsigned r3 = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFFu);  // src: GUESS (low)
-        entry->rotY = (float)r3 * 4.0636613e-12f * rangeB + baseB;
+        unsigned randRotY = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFFu);  // src: GUESS (low)
+        entry->rotY = (float)randRotY * 4.0636613e-12f * rangeB + baseB;
 
-        unsigned r4 = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFFu);  // src: GUESS (low)
+        unsigned randScaleY = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFFu);  // src: GUESS (low)
         entry->pad2E = 0;
-        entry->scaleY = (float)r4 * 2.3283064e-10f * rangeY + minY;
+        entry->scaleY = (float)randScaleY * 2.3283064e-10f * rangeY + minY;
 
         entry->texX = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), countA);
         entry->texY = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), countB);
@@ -214,6 +215,7 @@ void BSParticleShaderEmitter::InitParticleData() {
 }
 
 // sub_1415351a0  name: BSParticleShaderEmitter::UpdateParticles  // src: FO4_PDB (?UpdateParticles@BSParticleShaderEmitter@@QEAAXM@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1415351a0: updates 78 particle slots and their sub-frame animation state
 uint64_t BSParticleShaderEmitter::UpdateParticles(float dt /* src: GUESS (low) */) {
     SKD_FN(1415351a0);
@@ -264,8 +266,8 @@ uint64_t BSParticleShaderEmitter::UpdateParticles(float dt /* src: GUESS (low) *
                     float vx = vel.x;  // src: GUESS (medium) velocity x
                     float vy = vel.y;  // src: GUESS (medium) velocity y
                     float vz = vel.z;  // src: GUESS (medium) velocity z
-                    Struct_1415351a0_c2* c2 = (Struct_1415351a0_c2*)((BSParticleShaderCollisionEmitter*)this)->property;  // src: GUESS (medium) emitter property block
-                    float scale = ((((float)r * 0.000030518509f) - 0.5f) * c2->unkBC) + c2->unkB8;  // src: GUESS (low) randomised speed scale
+                    Struct_1415351a0_c2* config = (Struct_1415351a0_c2*)((BSParticleShaderCollisionEmitter*)this)->property;  // src: GUESS (medium) emitter property block
+                    float scale = ((((float)r * 0.000030518509f) - 0.5f) * config->unkBC) + config->unkB8;  // src: GUESS (low) randomised speed scale
 
                     pSlot->unk08 = vx;
                     pSlot->unk0C = vy;
@@ -277,20 +279,20 @@ uint64_t BSParticleShaderEmitter::UpdateParticles(float dt /* src: GUESS (low) *
                     *(float*)&pSlot->unk00 = (vz * scale) + pos.z;
 
                     if (((BSParticleShaderCollisionEmitter*)this)->textureAnims) {
-                        BSParticleShaderProperty* c3 = ((BSParticleShaderCollisionEmitter*)this)->property;  // src: GUESS (medium) emitter property block
-                        int baseRate = *(int*)&c3->animatedFrameCount;  // src: GUESS (low) base anim rate
-                        unsigned int varRate = *(unsigned int*)&c3->animatedFrameCountVariance;  // src: GUESS (low) anim rate variance
+                        BSParticleShaderProperty* frameConfig = ((BSParticleShaderCollisionEmitter*)this)->property;  // src: GUESS (medium) emitter property block
+                        int baseRate = *(int*)&frameConfig->animatedFrameCount;  // src: GUESS (low) base anim rate
+                        unsigned int varRate = *(unsigned int*)&frameConfig->animatedFrameCountVariance;  // src: GUESS (low) anim rate variance
                         unsigned* rng1 = (unsigned*)GetSharedRandomGenerator();  // src: GUESS (low) RNG state
-                        unsigned int r1 = BSRandom_UnsignedInt(rng1, varRate);  // src: GUESS (low) random rate offset
-                        ((Struct_1415351a0_textureAnims*)((char*)(((BSParticleShaderCollisionEmitter*)this)->textureAnims) + animOff))->unk04 = baseRate + r1;
+                        unsigned int rateJitter = BSRandom_UnsignedInt(rng1, varRate);  // src: GUESS (low) random rate offset
+                        ((Struct_1415351a0_textureAnims*)((char*)(((BSParticleShaderCollisionEmitter*)this)->textureAnims) + animOff))->unk04 = baseRate + rateJitter;
 
-                        BSParticleShaderProperty* c4 = ((BSParticleShaderCollisionEmitter*)this)->property;  // src: GUESS (medium) emitter property block
-                        int baseFrame = *(int*)&c4->animatedStartFrame;  // src: GUESS (low) base start frame
-                        int varFrame = *(int*)&c4->animatedStartFrameVariance;  // src: GUESS (low) start frame variance
+                        BSParticleShaderProperty* startConfig = ((BSParticleShaderCollisionEmitter*)this)->property;  // src: GUESS (medium) emitter property block
+                        int baseFrame = *(int*)&startConfig->animatedStartFrame;  // src: GUESS (low) base start frame
+                        int varFrame = *(int*)&startConfig->animatedStartFrameVariance;  // src: GUESS (low) start frame variance
                         unsigned* rng2 = (unsigned*)GetSharedRandomGenerator();  // src: GUESS (low) RNG state
-                        unsigned r2 = BSRandom_UnsignedInt(rng2, 0xFFFFFFFF);  // src: GUESS (low) random roll
+                        unsigned startJitter = BSRandom_UnsignedInt(rng2, 0xFFFFFFFF);  // src: GUESS (low) random roll
                         float vf = (float)(unsigned)varFrame;  // src: GUESS (low) frame variance as float
-                        *(float*)((char*)((BSParticleShaderCollisionEmitter*)this)->textureAnims + animOff) = (((float)r2 * 2.3283064e-10f) * vf) + (float)(unsigned)baseFrame;
+                        *(float*)((char*)((BSParticleShaderCollisionEmitter*)this)->textureAnims + animOff) = (((float)startJitter * 2.3283064e-10f) * vf) + (float)(unsigned)baseFrame;
                     }
                     ++(((BSParticleShaderCollisionEmitter*)this)->particleCount);
                 }
@@ -316,8 +318,8 @@ uint64_t BSParticleShaderEmitter::UpdateParticles(float dt /* src: GUESS (low) *
         do {
             if (((Struct_1415351a0_pTex*)pTex)[-1].unk04 != fltMax) {
                 char* animArr = (char*)((BSParticleShaderCollisionEmitter*)this)->textureAnims;  // src: GUESS (medium) texture anim array
-                Struct_1415351a0_c2* c2 = (Struct_1415351a0_c2*)((BSParticleShaderCollisionEmitter*)this)->property;  // src: GUESS (medium) emitter property block
-                float curFrame = (((float)((Struct_1415351a0_animArr*)((char*)animArr + off))->unk04 / c2->unk8C) * absA2) + *(float*)(animArr + off);  // src: GUESS (medium) current frame
+                Struct_1415351a0_c2* config = (Struct_1415351a0_c2*)((BSParticleShaderCollisionEmitter*)this)->property;  // src: GUESS (medium) emitter property block
+                float curFrame = (((float)((Struct_1415351a0_animArr*)((char*)animArr + off))->unk04 / config->unk8C) * absA2) + *(float*)(animArr + off);  // src: GUESS (medium) current frame
                 if (curFrame > maxFrame) {
                     unsigned* rng = (unsigned*)GetSharedRandomGenerator();  // src: GUESS (low) RNG state
                     int r = BSRandom_UnsignedInt(rng, varLoop);  // src: GUESS (low) loop jitter

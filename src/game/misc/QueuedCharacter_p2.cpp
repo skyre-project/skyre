@@ -61,6 +61,7 @@ extern "C" void QueuedReference_QueueModels(QueuedReference*);  // 1401939e0
 extern "C" char vtbl_1417ef560[];
 
 // sub_140198db0  name: QueuedCharacter::QueueModels  // src: LE_MAP (?QueueModels@QueuedCharacter@@MAEXXZ, matched by vtable slot 0x13 of QueuedCharacter)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140198db0 -- finish loading a queued ref (TLS alloc-tag = self+0x18): ensure its DB handle
 // exists (create a 0x2778 record, tag 0x68), bind the 3D into the scene with the right culling
 // flags (sub_1403c2ae0 / sub_140219e20), optionally enqueue a QueuedHead for a visible head part
@@ -86,7 +87,7 @@ void QueuedCharacter::FinishLoad() {
             _InterlockedExchangeAdd((long*)dbHandle, 1);
 
         if (dbHandle == 0) {
-            unsigned s68 = *tlsTag;
+            unsigned previousTag = *tlsTag;
             *tlsTag = 0x68;
             BipedAnim* nd = (BipedAnim*)MMAlloc(0x2778);
             long long* made = 0;
@@ -108,7 +109,7 @@ void QueuedCharacter::FinishLoad() {
             }
             dbHandle = nv;
             ((TESObjectREFR*)ref)->SetBiped(&dbHandle);
-            *tlsTag = s68;
+            *tlsTag = previousTag;
         }
 
         if (dbHandle != 0) {
@@ -133,10 +134,10 @@ void QueuedCharacter::FinishLoad() {
                 unsigned keyv = (this->taskKey >> 0x10) & 0xff;
                 char buf70[8];
                 unsigned* pk = TESObjectREFR_GetHandle_f60c0(ref, buf70);
-                unsigned s53 = *tlsTag;
+                unsigned savedHeadTag = *tlsTag;
                 *tlsTag = 0x53;
                 long long* qn = (long long*)MMAlloc(0x50);
-                long long* q6 = 0;
+                long long* headFile = 0;
                 if (qn != 0) {
                     int kv = *pk;
                     QueuedFile_ctor(qn, keyv, this);
@@ -144,42 +145,42 @@ void QueuedCharacter::FinishLoad() {
                     ((Struct_140198db0_qn*)qn)->unk38 = kv;
                     ((Struct_140198db0_qn*)qn)->unk40 = 0;
                     ((Struct_140198db0_qn*)qn)->unk48 = 0;
-                    q6 = qn;
+                    headFile = qn;
                 }
-                if (q6 != 0)
-                    _InterlockedExchangeAdd((long*)&((QueuedFile*)q6)->refCount, 1);
-                QueuedFile_QueueMe(q6);
+                if (headFile != 0)
+                    _InterlockedExchangeAdd((long*)&((QueuedFile*)headFile)->refCount, 1);
+                QueuedFile_QueueMe(headFile);
                 long long* oldq = (long long*)this->queuedHead;
-                if (oldq != q6) {
-                    if (q6 != 0)
-                        _InterlockedExchangeAdd((long*)&((QueuedFile*)q6)->refCount, 1);
-                    this->queuedHead = q6;
+                if (oldq != headFile) {
+                    if (headFile != 0)
+                        _InterlockedExchangeAdd((long*)&((QueuedFile*)headFile)->refCount, 1);
+                    this->queuedHead = headFile;
                     if (oldq != 0) {
                         long prev = _InterlockedExchangeAdd((long*)(oldq + 1), -1);
                         if ((int)prev == 1)
                             ((PolymorphicObject*)oldq)->DeletingDtor(1);
                     }
                 }
-                if (q6 != 0) {
-                    long prev = _InterlockedExchangeAdd((long*)&((QueuedFile*)q6)->refCount, -1);
+                if (headFile != 0) {
+                    long prev = _InterlockedExchangeAdd((long*)&((QueuedFile*)headFile)->refCount, -1);
                     if ((int)prev == 1)
-                        ((PolymorphicObject*)q6)->DeletingDtor(1);
+                        ((PolymorphicObject*)headFile)->DeletingDtor(1);
                 }
-                *tlsTag = s53;
+                *tlsTag = savedHeadTag;
             }
         }
 
         // second resolve + character post-step
-        unsigned s84 = *tlsTag;
+        unsigned savedPostTag = *tlsTag;
         *tlsTag = this->context;
         unsigned handle2[2];
         handle2[0] = this->refHandle;
         Actor* ref2 = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle2, &ref2);
         if (ref2 != 0) {
-            Actor* ch2 = ((char)ref2->formType == '>') ? (Actor*)ref2 : 0;  // src: GUESS (confidence: low) (read off the code: ch2 -> Actor)
-            if (ch2 != 0)
-                ch2->PreloadPermanentMagic();
+            Actor* characterRef = ((char)ref2->formType == '>') ? (Actor*)ref2 : 0;  // src: GUESS (confidence: low) (read off the code: characterRef -> Actor)
+            if (characterRef != 0)
+                characterRef->PreloadPermanentMagic();
         }
         QueuedReference_QueueModels(this);
         if (ref2 != 0) {
@@ -189,7 +190,7 @@ void QueuedCharacter::FinishLoad() {
                 ((BSHandleRefObject*)base)->DeleteThis();
             }
         }
-        *tlsTag = s84;
+        *tlsTag = savedPostTag;
 
         if (dbHandle != 0) {
             long prev = _InterlockedExchangeAdd((long*)dbHandle, -1);

@@ -155,10 +155,11 @@ Struct_1411f0590* PrecomputedNavmeshInfoPathMap::Construct_1404c8360() {
 }
 
 // sub_1404c83b0  name: PrecomputedNavmeshInfoPathMap::PrecomputePathsFromRoadMarkers  // src: FO4_PDB (?PrecomputePathsFromRoadMarkers@PrecomputedNavmeshInfoPathMap@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 14.4, gap 10.7)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1404c83b0: gathers active quest/alias handles via scrap arrays and forwards unique entries to sub_1411f06c0
 void PrecomputedNavmeshInfoPathMap::PrecomputePathsFromRoadMarkers() {
     SKD_FN(1404c83b0);
-    PrecomputedNavmeshInfoPathMap* a1 /* src: GUESS (low) (forwarded as first arg to sub_1411f06c0) */ = this;
+    PrecomputedNavmeshInfoPathMap* precomputeMap /* src: GUESS (low) (forwarded as first arg to sub_1411f06c0) */ = this;
     NavMeshInfoMap* mgr = g_tes->GetNavMeshInfoMap();  // src: GUESS (medium) (return type of sub_1401a9290)
     NavMeshInfoMap_ClearAllPrecomputedPathFlags((char*)mgr);
 
@@ -248,7 +249,7 @@ void PrecomputedNavmeshInfoPathMap::PrecomputePathsFromRoadMarkers() {
     next_item:;
     }
 
-    BSPrecomputedNavmeshInfoPathMap_PrecomputePaths(a1, &arr2.arr);
+    BSPrecomputedNavmeshInfoPathMap_PrecomputePaths(precomputeMap, &arr2.arr);
 }
 
 // sub_1404c8380  name: PrecomputedNavmeshInfoPathMap::~PrecomputedNavmeshInfoPathMap  // src: FO4_PDB (??1PrecomputedNavmeshInfoPathMap@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: low: score 7.3, 7.3 above the next one)

@@ -23,6 +23,7 @@ struct Map {
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned key);  // 140ce2570: hash
 extern "C" void GrowHashTable(Map* m);  // 1404e09a0: grow
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1404e05d0(Map* m /* src: GUESS (high) */, const unsigned* key /* src: GUESS (high) */, const u64* value /* src: GUESS (high) */) {
     unsigned h;  // src: GUESS (medium) (hash of key)
     BSCRC32_CRC_4Bytes(&h, *key);
@@ -57,9 +58,9 @@ extern "C" bool sub_1404e05d0(Map* m /* src: GUESS (high) */, const unsigned* ke
                     if (fe->next) fe = 0;
                 } while (!fe);
                 m->free = nfree - 1;
-                unsigned h2;  // src: GUESS (medium) (hash of displaced key)
-                BSCRC32_CRC_4Bytes(&h2, slot->key);
-                Entry* home = &tab[h2 & (m->cap - 1)];  // src: GUESS (medium) (displaced entry's home)
+                unsigned slotHash;  // src: GUESS (medium) (hash of displaced key)
+                BSCRC32_CRC_4Bytes(&slotHash, slot->key);
+                Entry* home = &tab[slotHash & (m->cap - 1)];  // src: GUESS (medium) (displaced entry's home)
                 if (slot == home) {
                     Entry* nx = slot->next;  // src: GUESS (medium) (old chain link)
                     fe->key = *key;

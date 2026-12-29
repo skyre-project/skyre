@@ -230,6 +230,7 @@ char LoadOrderBox::FindChildContaining(float* point /* src: GUESS (high) */, Str
 }
 
 // sub_141601ca0  name: LoadOrderBox::Update  // src: GUESS (confidence: low) (iterates child array and two Button3 members, calling vfunc +0x10 on each)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141601ca0: dispatches vfunc +0x10 across child array and UI_Button3 members
 uint64_t LoadOrderBox::Update() {
     SKD_FN(141601ca0);
@@ -240,34 +241,34 @@ uint64_t LoadOrderBox::Update() {
         (*(void (**)(Obj*))(child->vftable)->unk10)(child);
     }
 
-    Button3* b1 = (Button3*)this->unk98;  // src: GUESS (medium)
-    void (*fn1)(Button3*) = *(void (**)(Button3*))(b1->vftable)->unk10;  // src: GUESS (medium)
-    if ((char*)b1->vftable == vtbl_141b59cc8) {
-        if (b1->active) {
-            for (u64 j = 0; j < (uint64_t)(b1->end - b1->begin); ++j) {  // src: GUESS (medium)
-                Obj* item = b1->begin[j];  // src: GUESS (medium)
+    Button3* firstButton = (Button3*)this->unk98;  // src: GUESS (medium)
+    void (*fn1)(Button3*) = *(void (**)(Button3*))(firstButton->vftable)->unk10;  // src: GUESS (medium)
+    if ((char*)firstButton->vftable == vtbl_141b59cc8) {
+        if (firstButton->active) {
+            for (u64 j = 0; j < (uint64_t)(firstButton->end - firstButton->begin); ++j) {  // src: GUESS (medium)
+                Obj* item = firstButton->begin[j];  // src: GUESS (medium)
                 (*(void (**)(Obj*))(item->vftable)->unk10)(item);
             }
         }
     } else {
-        fn1(b1);
+        fn1(firstButton);
     }
 
-    Button3* b2 = (Button3*)this->unkA8;  // src: GUESS (medium)
-    uint64_t (*fn2)(Button3*) = *(uint64_t (**)(Button3*))(b2->vftable)->unk10;  // src: GUESS (medium)
-    if ((char*)b2->vftable != vtbl_141b59cc8) {
-        return fn2(b2);
+    Button3* secondButton = (Button3*)this->unkA8;  // src: GUESS (medium)
+    uint64_t (*fn2)(Button3*) = *(uint64_t (**)(Button3*))(secondButton->vftable)->unk10;  // src: GUESS (medium)
+    if ((char*)secondButton->vftable != vtbl_141b59cc8) {
+        return fn2(secondButton);
     }
 
-    uint64_t result = (uint64_t)b2->vftable;  // src: GUESS (low)
-    if (b2->active) {
-        result = b2->end - b2->begin;
+    uint64_t result = (uint64_t)secondButton->vftable;  // src: GUESS (low)
+    if (secondButton->active) {
+        result = secondButton->end - secondButton->begin;
         if (result) {
             do {
-                Obj* item = b2->begin[index];
+                Obj* item = secondButton->begin[index];
                 (*(void (**)(Obj*))(item->vftable)->unk10)(item);
                 ++index;
-                result = b2->end - b2->begin;
+                result = secondButton->end - secondButton->begin;
             } while (index < result);
         }
     }
@@ -275,6 +276,7 @@ uint64_t LoadOrderBox::Update() {
 }
 
 // sub_141601df0  name: LoadOrderBox::Update  // src: GUESS (confidence: medium) (takes dt, lays out and per-frame updates child elements and two buttons, owned by LoadOrderBox)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_141601df0: updates UI panel elements, buttons, and child controls with time delta
 void LoadOrderBox::Update_141601df0(float dt /* src: GUESS (medium) */) {
     SKD_FN(141601df0);
@@ -305,13 +307,13 @@ void LoadOrderBox::Update_141601df0(float dt /* src: GUESS (medium) */) {
         (*(void (**)(void*, float*))(img1->unk00)->unk40)(img1, innerRect);
     }
 
-    float cx1 = (this->right - this->left) * 0.5f;  // src: GUESS (low)
-    float h1 = this->bottom - this->top;  // src: GUESS (low)
+    float centerLeft = (this->right - this->left) * 0.5f;  // src: GUESS (low)
+    float panelHeight = this->bottom - this->top;  // src: GUESS (low)
     btn1 = (Struct_141601df0_btn1*)this->unk98;
-    float y0_1 = h1 - 15.0f;  // src: GUESS (low)
-    float y1_1 = h1 + 75.0f;  // src: GUESS (low)
-    float x1_1 = cx1 + 90.0f;  // src: GUESS (low)
-    float x0_1 = cx1 - 90.0f;  // src: GUESS (low)
+    float y0_1 = panelHeight - 15.0f;  // src: GUESS (low)
+    float y1_1 = panelHeight + 75.0f;  // src: GUESS (low)
+    float x1_1 = centerLeft + 90.0f;  // src: GUESS (low)
+    float x0_1 = centerLeft - 90.0f;  // src: GUESS (low)
     rect[1] = y0_1;
     rect[3] = y1_1;
     rect[2] = x1_1;
@@ -354,12 +356,12 @@ void LoadOrderBox::Update_141601df0(float dt /* src: GUESS (medium) */) {
         (*(void (**)(void*, float*))(img2->unk00)->unk40)(img2, innerRect);
     }
 
-    float cx2 = (this->right - this->left) * 0.5f;  // src: GUESS (low)
+    float centerRight = (this->right - this->left) * 0.5f;  // src: GUESS (low)
     btn2 = (Struct_141601df0_btn2*)this->unkA8;
     rect[1] = -45.0f;
     rect[3] = 45.0f;
-    float x1_2 = cx2 + 90.0f;  // src: GUESS (low)
-    float x0_2 = cx2 - 90.0f;  // src: GUESS (low)
+    float x1_2 = centerRight + 90.0f;  // src: GUESS (low)
+    float x0_2 = centerRight - 90.0f;  // src: GUESS (low)
     rect[2] = x1_2;
     rect[0] = x0_2;
 
@@ -390,34 +392,34 @@ void LoadOrderBox::Update_141601df0(float dt /* src: GUESS (medium) */) {
     }
 
     // per-child update loops; the vtable check selects a direct child walk
-    Struct_141601df0_b1* b1 = (Struct_141601df0_b1*)this->unk98;  // src: GUESS (medium)
-    void (*upd1)(void*, float) = *(void (**)(void*, float))(b1->unk00 + 0x18);  // src: GUESS (low)
-    if (b1->unk00 == vtbl_141b59cc8) {
-        uint64_t count = ((int64_t)b1->unk40 - (int64_t)b1->unk38) >> 3;  // src: GUESS (low)
+    Struct_141601df0_b1* primaryGroup = (Struct_141601df0_b1*)this->unk98;  // src: GUESS (medium)
+    void (*upd1)(void*, float) = *(void (**)(void*, float))(primaryGroup->unk00 + 0x18);  // src: GUESS (low)
+    if (primaryGroup->unk00 == vtbl_141b59cc8) {
+        uint64_t count = ((int64_t)primaryGroup->unk40 - (int64_t)primaryGroup->unk38) >> 3;  // src: GUESS (low)
         for (uint64_t j = 0; j < count;)  // src: GUESS (low)
         {
-            char* sub = ((char**)b1->unk38)[j];  // src: GUESS (low)
+            char* sub = ((char**)primaryGroup->unk38)[j];  // src: GUESS (low)
             (*(void (**)(void*, float))(*(char**)sub + 0x18))(sub, dt);
             ++j;
-            count = ((int64_t)b1->unk40 - (int64_t)b1->unk38) >> 3;
+            count = ((int64_t)primaryGroup->unk40 - (int64_t)primaryGroup->unk38) >> 3;
         }
     } else {
-        upd1(b1, dt);
+        upd1(primaryGroup, dt);
     }
 
-    Struct_141601df0_b2* b2 = (Struct_141601df0_b2*)this->unkA8;  // src: GUESS (medium)
-    void (*upd2)(void*, float) = *(void (**)(void*, float))(b2->unk00 + 0x18);  // src: GUESS (low)
-    if (b2->unk00 == vtbl_141b59cc8) {
-        uint64_t count = ((int64_t)b2->unk40 - (int64_t)b2->unk38) >> 3;  // src: GUESS (low)
+    Struct_141601df0_b2* secondaryGroup = (Struct_141601df0_b2*)this->unkA8;  // src: GUESS (medium)
+    void (*upd2)(void*, float) = *(void (**)(void*, float))(secondaryGroup->unk00 + 0x18);  // src: GUESS (low)
+    if (secondaryGroup->unk00 == vtbl_141b59cc8) {
+        uint64_t count = ((int64_t)secondaryGroup->unk40 - (int64_t)secondaryGroup->unk38) >> 3;  // src: GUESS (low)
         for (uint64_t k = 0; k < count;)  // src: GUESS (low)
         {
-            char* sub = ((char**)b2->unk38)[k];  // src: GUESS (low)
+            char* sub = ((char**)secondaryGroup->unk38)[k];  // src: GUESS (low)
             (*(void (**)(void*, float))(*(char**)sub + 0x18))(sub, dt);
             ++k;
-            count = ((int64_t)b2->unk40 - (int64_t)b2->unk38) >> 3;
+            count = ((int64_t)secondaryGroup->unk40 - (int64_t)secondaryGroup->unk38) >> 3;
         }
     } else {
-        upd2(b2, dt);
+        upd2(secondaryGroup, dt);
     }
 }
 

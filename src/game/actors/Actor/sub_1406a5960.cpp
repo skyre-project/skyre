@@ -27,9 +27,9 @@ struct TagScope {
 }
 
 // Forwarded arguments are passed through unchanged; names are inferred from position only.
-extern "C" bool sub_1406a5960(Actor* self, void* arg2 /* src: GUESS (low) */, TESObjectCELL* arg3 /* src: GUESS (low) */, TESWorldSpace* arg4 /* src: GUESS (low) */, float arg5 /* src: GUESS (low) */, float arg6 /* src: GUESS (low) */, float arg7 /* src: GUESS (low) */, Opaque_1406a5960_arg8* arg8 /* src: GUESS (low) */) {
+extern "C" bool sub_1406a5960(Actor* self, void* goalData /* src: GUESS (low) */, TESObjectCELL* goalCell /* src: GUESS (low) */, TESWorldSpace* goalWorld /* src: GUESS (low) */, float goalRange /* src: GUESS (low) */, float goalHeading /* src: GUESS (low) */, float goalPitch /* src: GUESS (low) */, Opaque_1406a5960_arg8* avoidOptions /* src: GUESS (low) */) {
     TagScope guard;  // src: GUESS (medium)
-    AIProcess_AddAvoidNodesForActor(self->currentProcess, self, &arg8);
+    AIProcess_AddAvoidNodesForActor(self->currentProcess, self, &avoidOptions);
     ActorMover* cachedObj = self->GetCurrentActorMover();  // src: GUESS (low)
-    return ActorMover_SetGoalAndAngle_90020(cachedObj, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
+    return ActorMover_SetGoalAndAngle_90020(cachedObj, goalData, goalCell, goalWorld, goalRange, goalHeading, goalPitch, avoidOptions);
 }

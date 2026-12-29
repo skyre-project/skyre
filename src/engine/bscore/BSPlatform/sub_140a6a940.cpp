@@ -55,8 +55,8 @@ extern "C" char sub_140a77390(void* a1, char a2);
 extern "C" void TESDataHandler_SortFilesByLoadOrder(void* a);  // 140a77130
 extern "C" void sub_14057f8e0();
 
-extern "C" long long sub_140a6a940(char* a1) {
-    Struct_140a67fa0* const self_ = (Struct_140a67fa0*)a1;
+extern "C" long long sub_140a6a940(char* owner /* src: GUESS (high) */) {
+    Struct_140a67fa0* const self_ = (Struct_140a67fa0*)owner;
     BArr arr;
     void* allocFunctor[2];  // src: GUESS (medium) allocator functor: vtable + &arr
     BSTArrayHeapAllocator_ctor(&arr);
@@ -85,7 +85,7 @@ extern "C" long long sub_140a6a940(char* a1) {
     }
     WritePluginsFile(&arr);
     TESDataHandler_SortAndLoadPluginsFromPluginsFile(g_pTESDataHandler, 1);
-    TESDataHandler_SortFilesByLoadOrder((char*)&((Struct_140a67fa0*)a1)->unk10);
+    TESDataHandler_SortFilesByLoadOrder((char*)&((Struct_140a67fa0*)owner)->unk10);
     sub_14057f8e0();
     if (arr.data) {
         BSTArrayHeapAllocator_Deallocate(&arr);

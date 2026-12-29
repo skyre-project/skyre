@@ -410,8 +410,9 @@ void BSFaceGenNiNode::FixSkinInstances(NiNode* skeleton /* src: COMMONLIB (vtabl
 }
 
 // sub_140439970  name: BSFaceGenNiNode::UpdateAllChildrenMorphData  // src: LE_MAP (?UpdateAllChildrenMorphData@BSFaceGenNiNode@@QAEX_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_140439970: iterates actor morph/tint entries and updates facegen geometry/textures by distance.
-void BSFaceGenNiNode::UpdateAllChildrenMorphData(bool a2) {
+void BSFaceGenNiNode::UpdateAllChildrenMorphData(bool forceRefresh /* src: GUESS (medium) */) {
     SKD_FN(140439970);
     unsigned short count = this->children.freeIdx;
     LocalCtx ctx;
@@ -436,7 +437,7 @@ void BSFaceGenNiNode::UpdateAllChildrenMorphData(bool a2) {
                         if (obj->GetExtraData(&BSFaceGenBaseMorphExtraData_sTag)) {
                             ctx.val28 = obj->vertexCount;
                             // caller-forced refresh, or flag bit0 of 0x160 set
-                            if (a2 || (*(unsigned char*)&this->flags_160 & 1) != 0) {
+                            if (forceRefresh || (*(unsigned char*)&this->flags_160 & 1) != 0) {
                                 BSFaceGenManager_RefreshMeshFromBaseMorphExtraData(BSFaceGenManager_pInstance, (long long*)obj);
                                 this->flags_160 &= 0xfffeu;
                                 didUpdate = true;
@@ -517,8 +518,8 @@ void BSFaceGenNiNode::UpdateAllChildrenMorphData(bool a2) {
                                 if (!updated2 && data->modifier3.count > 0) {
                                     float* vals = ((float*)data->modifier3.values);
                                     if (vals[0] > 0.0f) {
-                                        NiNode* p30 = this->parent;
-                                        if (p30->AsFadeNode()) {
+                                        NiNode* parentNode = this->parent;
+                                        if (parentNode->AsFadeNode()) {
                                             this->UpdateMorphWeights(&ctx.obj);
                                         }
                                     }

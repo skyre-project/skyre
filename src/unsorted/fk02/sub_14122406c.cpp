@@ -4,6 +4,6 @@
 #include "types/IMovementHandlerAgent.h"
 extern "C" MovementHandlerAgent* MovementHandlerAgent_dtor_24140(void* a1, char a2);  // 141224140
 
-extern "C" MovementHandlerAgent* sub_14122406c(IMovementHandlerAgent* a1, char a2) {
-    return MovementHandlerAgent_dtor_24140((char*)a1 - 0x18, a2);
+extern "C" MovementHandlerAgent* sub_14122406c(IMovementHandlerAgent* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return MovementHandlerAgent_dtor_24140((char*)subobject - 0x18, deleteFlags);
 }

@@ -39,10 +39,10 @@ struct Frame {
 };
 }
 
-extern "C" bool sub_14035da90(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* flags /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
+extern "C" bool sub_14035da90(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* flags /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
     float duration = kFloat_Neg1;  // default effect duration  // src: GUESS (medium)
     Frame frame = {0, -2};  // src: GUESS (low)
-    bool parsed = Script_ParseParameters((char*)self, (char*)data, off, ref, (long long)a4, a5, (long long)ctx, &frame, &duration);  // src: GUESS (low)
+    bool parsed = Script_ParseParameters((char*)self, (char*)data, off, ref, (long long)secondRef, scriptObj, (long long)ctx, &frame, &duration);  // src: GUESS (low)
     if (parsed) {
         TESObjectREFR* target = ref;  // fall back to the global default target  // src: GUESS (medium)
         if (!target)

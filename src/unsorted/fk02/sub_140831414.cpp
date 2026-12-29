@@ -3,6 +3,6 @@
 #include "types/AutoRegisterCombatMagicCaster.h"
 extern "C" AutoRegisterCombatMagicCaster* AutoRegisterCombatMagicCaster_delete_47740(void* p, char a2);  // 140847740
 
-extern "C" AutoRegisterCombatMagicCaster* sub_140831414(char* a1, char a2) {
-    return AutoRegisterCombatMagicCaster_delete_47740(a1 - 0x18, a2);
+extern "C" AutoRegisterCombatMagicCaster* sub_140831414(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return AutoRegisterCombatMagicCaster_delete_47740(subobject - 0x18, deleteFlags);
 }

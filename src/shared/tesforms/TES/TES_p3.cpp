@@ -105,6 +105,7 @@ static __forceinline void rel0(RefObj* p) { refs::Release((refs::CountedObject*)
 static __forceinline void rel1(RefObj* p) { refs::Release((NiRefObject*)p); }
 
 // sub_14019f8d0  name: TES::~TES  // src: FO4_PDB (order: between 14019ef60 and 1401a0630; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1554, here 2126)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14019f8d0 -- TES (world/cell manager) destructor body. Resets vtables, tears down the
 // cell grid (both arrays), releases the many held refs, destroys the per-thread queue list,
 // unregisters the system-event adapter and finally chains to the base cleanup sub_1402cd120.
@@ -122,10 +123,10 @@ void TES::Destruct_14019f8d0() {
     ResetParticleUpdates();
     BSRangeNode_pVisibilityChangedCB = 0;
     TESDataHandler_SetClearingData(g_pTESDataHandler, 1);
-    unsigned t2 = *tls;
+    unsigned exteriorTag = *tls;
     *tls = 0xc;
     ExteriorCellLoader_Release();
-    *tls = t2;
+    *tls = exteriorTag;
 
     // recursive owner-thread lock (count @+0x94, owner @+0x90) held around a virtual call
     PlayerCharacter* lk = g_pPlayer;
@@ -227,7 +228,7 @@ void TES::Destruct_14019f8d0() {
     BSFaceGenManager_ClearModelCache(BSFaceGenManager_pInstance);
     BSTreeManager_RemoveAllTrees(BSTSingletonSDMBase_QInstancePtr_pinstanceS);
 
-    unsigned t3 = *tls;
+    unsigned portalTag = *tls;
     *tls = 0x5f;
     char* node = FLD<char*>(self, 0x290);
     while (node != 0) {
@@ -249,7 +250,7 @@ void TES::Destruct_14019f8d0() {
         node = nxt;
     }
     Q(0x290) = 0;
-    *tls = t3;
+    *tls = portalTag;
 
     RefObj* r;
     r = FLD<RefObj*>(self, 0x178);
@@ -274,7 +275,7 @@ void TES::Destruct_14019f8d0() {
     }
     ReleaseGlobalRefObject_b1050();
     TESDataHandler_ClearData(g_pTESDataHandler);
-    unsigned t4 = *tls;
+    unsigned waterTag = *tls;
     *tls = 0x24;
     if (TESWaterSystem_pInstance != 0) {
         sub_1405297d0(TESWaterSystem_pInstance);
@@ -284,7 +285,7 @@ void TES::Destruct_14019f8d0() {
         sub_140520fe0(BGSAutoWater_pInstance);
         BGSAutoWater_pInstance = 0;
     }  // retail: rcx = the singleton
-    *tls = t4;
+    *tls = waterTag;
     TESDataHandler_SetClearingData(g_pTESDataHandler, 1);
     void** gp = g_pMainShadowSceneNode;
     s64 cnt = 4;
@@ -300,7 +301,7 @@ void TES::Destruct_14019f8d0() {
     g_pGarbageCollector->ClearAll(0);
     SetCurrentThreadFlag(g_pGarbageCollector, 0);
     IOManager_Pause(pIOManager);
-    unsigned t5 = *tls;
+    unsigned modelTag = *tls;
     *tls = 0xc;
     if (ModelLoader_pInstance != 0) {
         ModelLoader_dtor(ModelLoader_pInstance);
@@ -309,9 +310,9 @@ void TES::Destruct_14019f8d0() {
     BSTaskManager_Shutdown(pIOManager);
     if (pIOManager != 0) ((PolymorphicObject*)pIOManager)->DeletingDtor(1);
     pIOManager = 0;
-    *tls = t5;
-    Struct_14019f8d0_o* o78 = (Struct_14019f8d0_o*)FLD<void**>(self, 0x78);
-    if (o78 != 0) ((PolymorphicObject*)o78)->DeletingDtor(1);
+    *tls = modelTag;
+    Struct_14019f8d0_o* gridArray = (Struct_14019f8d0_o*)FLD<void**>(self, 0x78);
+    if (gridArray != 0) ((PolymorphicObject*)gridArray)->DeletingDtor(1);
     sub_140615570();
     BGSSaveLoadManager_Destroy();
     r = FLD<RefObj*>(self, 0x2b8);

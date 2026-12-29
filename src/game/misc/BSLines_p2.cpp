@@ -61,12 +61,12 @@ struct BSLines_1415709f0 {
 
 // sub_1415709f0  name: BSLines::CreateClone  // src: GUESS (confidence: high) (allocates a new BSLines, copies base state via sub_140efc040, transfers unk138 and unk158/unk15a fro)
 // sub_1415709f0 -- BSLines::CreateClone
-void* BSLines::CreateClone_1415709f0(NiCloningProcess* a2) {
+void* BSLines::CreateClone_1415709f0(NiCloningProcess* cloningProcess /* src: GUESS (high) */) {
     SKD_FN(1415709f0);
     BSLines_1415709f0* self = (BSLines_1415709f0*)this;
     TagScope scope(0x3D);
     BSLines_1415709f0* clone = new BSLines_1415709f0();
-    BSGeometry_CopyMembers(self, clone, a2);
+    BSGeometry_CopyMembers(self, clone, cloningProcess);
     if (clone->unk138) {
         void* mgr = IRendererResourceManager_pInstance;
         (*(void (**)(void*, void*))(*(char**)mgr + 0x28))(mgr, clone->unk138);

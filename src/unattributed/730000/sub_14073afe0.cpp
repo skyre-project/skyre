@@ -5,14 +5,14 @@
 extern "C" void* LevelIncrease_GetEventSource(void* a1, int a2);  // 14073b800
 extern "C" __int64 BSTEventSource_Event_SendEvent_3b380(void* a1, void* a2);  // 14073b380
 
-extern "C" __int64 sub_14073afe0(PlayerCharacter* levelIncrease /* src: GUESS (medium) */, int arg2 /* src: GUESS (low) */) {
+extern "C" __int64 sub_14073afe0(PlayerCharacter* levelIncrease /* src: GUESS (medium) */, int delta /* src: GUESS (low) */) {
     struct Pair {
         void* target;  // src: GUESS (low)
         int value;  // src: GUESS (low)
     } pair;  // src: GUESS (low)
     pair.target = levelIncrease;
-    pair.value = arg2;
+    pair.value = delta;
     // Event source is resolved first; the pair is passed alongside it.
-    void* eventSource = LevelIncrease_GetEventSource(levelIncrease, arg2);  // src: GUESS (medium)
+    void* eventSource = LevelIncrease_GetEventSource(levelIncrease, delta);  // src: GUESS (medium)
     return BSTEventSource_Event_SendEvent_3b380(eventSource, &pair);
 }

@@ -114,6 +114,7 @@ struct SimManager {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140600d60(SimManager* sim /* src: GUESS (medium) */, float inDt /* src: GUESS (medium) */) {
     float dt = inDt;
     if (dt > 0.0f) {
@@ -204,13 +205,13 @@ extern "C" void sub_140600d60(SimManager* sim /* src: GUESS (medium) */, float i
                                             uint32_t* cData = item->constraints;
                                             float* parts = item->particles;
                                             size_t cOff = (size_t)k * 3;
-                                            size_t i2 = (size_t)cData[cOff + 1] * 6;
-                                            size_t i1 = (size_t)cData[cOff + 0] * 6;
+                                            size_t secondIndex = (size_t)cData[cOff + 1] * 6;
+                                            size_t firstIndex = (size_t)cData[cOff + 0] * 6;
 
-                                            float dz = parts[i1 + 2] - parts[i2 + 2];
-                                            float dy = parts[i1 + 1] - parts[i2 + 1];
-                                            float x1 = parts[i1 + 0];
-                                            float dx = x1 - parts[i2 + 0];
+                                            float dz = parts[firstIndex + 2] - parts[secondIndex + 2];
+                                            float dy = parts[firstIndex + 1] - parts[secondIndex + 1];
+                                            float firstX = parts[firstIndex + 0];
+                                            float dx = firstX - parts[secondIndex + 0];
 
                                             float distSq = (dy * dy + dx * dx) + dz * dz;
                                             float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
@@ -220,9 +221,9 @@ extern "C" void sub_140600d60(SimManager* sim /* src: GUESS (medium) */, float i
                                             float cy = diff * (dy * half);
                                             float cx = (dx * half) * diff;
 
-                                            parts[i1 + 0] = x1 - cx;
-                                            parts[i1 + 1] = parts[i1 + 1] - cy;
-                                            parts[i1 + 2] = parts[i1 + 2] - cz;
+                                            parts[firstIndex + 0] = firstX - cx;
+                                            parts[firstIndex + 1] = parts[firstIndex + 1] - cy;
+                                            parts[firstIndex + 2] = parts[firstIndex + 2] - cz;
 
                                             uint32_t* cData2 = item->constraints;
                                             float* parts2 = item->particles;

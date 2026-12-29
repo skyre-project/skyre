@@ -243,21 +243,22 @@ long long StorageSpaceBar::UpdateChildren() {
 }
 
 // sub_1415f3440  name: StorageSpaceBar::UpdateLayout  // src: GUESS (confidence: medium) (derives span floats from unk80/88/90 counters, writes child block fields, calls FormatUsage)
+// locals: src: GUESS (confidence: low) (named from their use)
 void** StorageSpaceBar::UpdateLayout() {
     SKD_FN(1415f3440);
     s64 cnt80 = this->unk80;  // src: GUESS (medium)
-    double f80 = cnt80;  // src: GUESS (medium)
-    if (cnt80 < 0) f80 = f80 + kDouble_1p844674e19;
+    double totalCount = cnt80;  // src: GUESS (medium)
+    if (cnt80 < 0) totalCount = totalCount + kDouble_1p844674e19;
     s64 cnt88 = this->unk88;  // src: GUESS (medium)
     double scale = this->unkB0;  // src: GUESS (medium)
-    double inv = kDouble_1 / f80;  // src: GUESS (low)
-    double f88 = cnt88;  // src: GUESS (medium)
-    if (cnt88 < 0) f88 = f88 + kDouble_1p844674e19;
+    double inv = kDouble_1 / totalCount;  // src: GUESS (low)
+    double offsetCount = cnt88;  // src: GUESS (medium)
+    if (cnt88 < 0) offsetCount = offsetCount + kDouble_1p844674e19;
     s64 cnt90 = this->unk90;  // src: GUESS (medium)
-    double f90 = cnt90;  // src: GUESS (medium)
-    double spanA = f88 * inv * scale;  // src: GUESS (low)
-    if (cnt90 < 0) f90 = f90 + kDouble_1p844674e19;
-    double ratio = (f80 - f90) * inv;  // src: GUESS (low)
+    double visibleCount = cnt90;  // src: GUESS (medium)
+    double spanA = offsetCount * inv * scale;  // src: GUESS (low)
+    if (cnt90 < 0) visibleCount = visibleCount + kDouble_1p844674e19;
+    double ratio = (totalCount - visibleCount) * inv;  // src: GUESS (low)
     double spanB = (ratio < kDouble_1 ? ratio : kDouble_1) * scale;  // src: GUESS (low)
     if (this->unkA8) {
         double delta = spanA * this->unkA0;  // src: GUESS (low)
@@ -266,27 +267,27 @@ void** StorageSpaceBar::UpdateLayout() {
     }
     UI_image* blk60 = this->unk60;  // src: GUESS (medium)
     float x = spanB;  // src: GUESS (low)
-    float y0 = blk60->left;  // src: GUESS (low)
-    int b0 = *(int*)&blk60->top;  // src: GUESS (low)
-    float yNew = x + y0;  // src: GUESS (low)
-    int d0 = *(int*)&blk60->bottom;  // src: GUESS (low)
+    float barStart = blk60->left;  // src: GUESS (low)
+    int barTopRaw = *(int*)&blk60->top;  // src: GUESS (low)
+    float yNew = x + barStart;  // src: GUESS (low)
+    int barBottomRaw = *(int*)&blk60->bottom;  // src: GUESS (low)
     Rec4 r;  // src: GUESS (low)
-    r.a = y0;
-    r.b = b0;
-    r.d = d0;
+    r.a = barStart;
+    r.b = barTopRaw;
+    r.d = barBottomRaw;
     r.c = yNew;
     if ((char*)(*(void**)blk60) == UI_image3_vftable) {
-        blk60->left = y0;
-        *(int*)&blk60->top = b0;
+        blk60->left = barStart;
+        *(int*)&blk60->top = barTopRaw;
         blk60->right = yNew;
-        *(int*)&blk60->bottom = d0;
+        *(int*)&blk60->bottom = barBottomRaw;
     } else {
         blk60->vf8(&r);
     }
     StorageSpaceBar_FormatUsage(this);
     UI_image* blk60Again = this->unk60;  // src: GUESS (medium)
-    int b1 = *(int*)&blk60Again->top;  // src: GUESS (low)
-    int d1 = *(int*)&blk60Again->bottom;  // src: GUESS (low)
+    int fillTopRaw = *(int*)&blk60Again->top;  // src: GUESS (low)
+    int fillBottomRaw = *(int*)&blk60Again->bottom;  // src: GUESS (low)
     if (this->unk98) {
         Struct_1415f3440_slot* slot = (Struct_1415f3440_slot*)this->unk68;  // src: GUESS (low)
         slot->unkA0 = 0x3e570a3d;
@@ -302,21 +303,21 @@ void** StorageSpaceBar::UpdateLayout() {
         slot->unkA4 = 0x3d75c28f;
         slot = (Struct_1415f3440_slot*)this->unk68;
         slot->unkA8 = 0x3d75c28f;
-        spanA = scale2 - (double)(float)(yNew - y0) - kDouble_10;
+        spanA = scale2 - (double)(float)(yNew - barStart) - kDouble_10;
     }
     UI_image* blk68 = this->unk68;  // src: GUESS (medium)
     r.a = yNew;
-    r.b = b1;
-    r.d = d1;
+    r.b = fillTopRaw;
+    r.d = fillBottomRaw;
     float yFinal = (double)yNew + spanA;  // src: GUESS (low)
     r.c = yFinal;
     Struct_1415f2ee0_unk00* vtbl68 = (Struct_1415f2ee0_unk00*)*(void***)blk68;  // src: GUESS (low)
     if ((char*)vtbl68 != UI_image3_vftable)
         return (void**)(*(void* (**)(void*, void*))vtbl68->unk40)(blk68, &r);
     blk68->left = yNew;
-    *(int*)&blk68->top = b1;
+    *(int*)&blk68->top = fillTopRaw;
     blk68->right = yFinal;
-    *(int*)&blk68->bottom = d1;
+    *(int*)&blk68->bottom = fillBottomRaw;
     return (void**)vtbl68;  // src: GUESS (low)
 }
 

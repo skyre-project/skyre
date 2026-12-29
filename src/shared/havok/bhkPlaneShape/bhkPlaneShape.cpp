@@ -373,12 +373,13 @@ void* bhkPlaneShape::CreateClone_1410b12c0(NiCloningProcess* cloningProcess) {
 }
 
 // sub_1410b15f0  name: bhkPlaneShape::Init  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2e of bhkSerializable; 6 of 6 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410b15f0: allocates a 0x50-byte Havok shape via TlsGetValue router, constructs it from three __m128 vectors, attaches via vfunc +0x128, releases ref, and calls vfunc +0x188.
-int64_t bhkPlaneShape::Init_1410b15f0(float* a2) {
+int64_t bhkPlaneShape::Init_1410b15f0(float* planeParams /* src: GUESS (medium) */) {
     SKD_FN(1410b15f0);
     TagScope_1410b15f0 scope(0x35);
-    RefObj* v8 = (RefObj*)new HkObj(a2);
-    this->SetReferencedObject((hkReferencedObject*)v8);
-    hkReferencedObject_RemoveReference((hkReferencedObject*)v8);
-    return ((int64_t (*)(void*, float*))(*(bhkPlaneShape_vtbl**)(this))->PostInit)(this, a2);
+    RefObj* planeRef = (RefObj*)new HkObj(planeParams);
+    this->SetReferencedObject((hkReferencedObject*)planeRef);
+    hkReferencedObject_RemoveReference((hkReferencedObject*)planeRef);
+    return ((int64_t (*)(void*, float*))(*(bhkPlaneShape_vtbl**)(this))->PostInit)(this, planeParams);
 }

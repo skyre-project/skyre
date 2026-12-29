@@ -163,7 +163,7 @@ struct CombatBehaviorTreeNodeObject : public CombatBehaviorTreeNodeObjectBase {
     SKD_METHOD __int64 Enter_CombatBehaviorMaintainOptimalRange(__int64 apThread /* name src: FO4_PDB */); // sub_1408c5e00
     SKD_METHOD long long Enter_CombatBehaviorStrafe(void** apThread /* name src: FO4_PDB */); // sub_1408c5e40
     SKD_METHOD CombatBehaviorTreeNodeObject* DeletingDtor_CombatBehaviorForceFail(unsigned int deleteFlags /* src: GUESS (high) */); // sub_1408cec20
-    SKD_METHOD CombatBehaviorTreeNodeObject* DeletingDtor_CombatBehaviorSearchInvestigateDoor(unsigned int a2); // sub_1408cec60
+    SKD_METHOD CombatBehaviorTreeNodeObject* DeletingDtor_CombatBehaviorSearchInvestigateDoor(unsigned int deleteFlags /* src: GUESS (high) */); // sub_1408cec60
     SKD_METHOD void Enter_CombatBehaviorForceFail(void** apThread /* name src: FO4_PDB */); // sub_1408cf370
     SKD_METHOD void* Enter_CombatBehaviorSearchInvestigateDoor(void* apThread /* name src: FO4_PDB */); // sub_1408cf3c0
     SKD_METHOD long long DeletingDtor_CombatBehaviorCastShout(unsigned int flags /* src: GUESS (low) */); // sub_1408d1d40

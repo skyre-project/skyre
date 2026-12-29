@@ -82,6 +82,7 @@ void BSPathingGoal::SetFaceTarget(int* params /* src: GUESS (medium) */) {
 }
 
 // sub_1411cb230  name: BSPathingGoal::ComputeTargetAngle  // src: LE_MAP (?ComputeTargetAngle@BSPathingGoal@@QBEXABVNiPoint3@@0MAAV2@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Computes heading and pitch angles from target displacement
 void BSPathingGoal::ComputeTargetAngle(float* origin /* src: GUESS (medium) */, void* fallback__p, float zOffset /* src: GUESS (medium) */, void* outAngles__p) {
     SKD_FN(1411cb230);
@@ -122,9 +123,9 @@ void BSPathingGoal::ComputeTargetAngle(float* origin /* src: GUESS (medium) */, 
         }
 
         if ((ref->location.clientData & 0xC) == 8) {
-            float dx2 = delta[0] * delta[0];  // src: GUESS (low)
-            float dy2 = delta[1] * delta[1];  // src: GUESS (low)
-            float dxy2 = dy2 + dx2;  // src: GUESS (low)
+            float dxSq = delta[0] * delta[0];  // src: GUESS (low)
+            float dySq = delta[1] * delta[1];  // src: GUESS (low)
+            float dxy2 = dySq + dxSq;  // src: GUESS (low)
             float dz_val = delta[2];  // src: GUESS (medium)
             float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dxy2 + dz_val * dz_val)));  // src: GUESS (medium)
             float sinPitch = dz_val / dist;  // src: GUESS (medium)

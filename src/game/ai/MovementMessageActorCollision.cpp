@@ -37,12 +37,13 @@ int MovementMessageActorCollision::GetType_1407a6b20() throw(...) {
 }
 
 // sub_1407a6ad0  name: MovementMessageActorCollision::MovementMessageActorCollision  // src: FO4_PDB (MovementMessageActorCollision::MovementMessageActorCollision; confidence: high; stands at the same place in 1 paired function; size 1.0)
+// locals: src: GUESS (confidence: low) (named from their use)
 char* MovementMessageActorCollision::Construct_1407a6ad0(char* b) {
     SKD_FN(1407a6ad0);
     char* a = (char*)this;
     *(unsigned int*)(a + 0x8) = 0x0u;
     *(char**)(a) = DAT_141930f50;
-    unsigned int t1 = *(unsigned int*)(b);
-    *(unsigned int*)(a + 0x10) = t1;
+    unsigned int payload = *(unsigned int*)(b);
+    *(unsigned int*)(a + 0x10) = payload;
     return a;
 }

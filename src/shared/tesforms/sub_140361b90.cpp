@@ -12,10 +12,10 @@ struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" bool Exists_Condition(TESObjectREFR* a1, TESObjectREFR* a2, void* a3, void* a4);  // 140339080
 
-extern "C" char sub_140361b90(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* owner /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* script /* src: GUESS (low) */, double* outPtr /* src: GUESS (low) */, int* off /* src: GUESS (low) */) {
+extern "C" char sub_140361b90(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* owner /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* script /* src: GUESS (low) */, double* outPtr /* src: GUESS (low) */, int* off /* src: GUESS (low) */) {
     ScriptParseSlots parseOut;  // src: GUESS (medium) out-param slot for the parse result
     parseOut.slot[0] = 0;
-    char parseOk = Script_ParseParameters(self, (char*)data, off, owner, a4, a5, script, parseOut.slot);  // src: GUESS (medium)
+    char parseOk = Script_ParseParameters(self, (char*)data, off, owner, secondRef, scriptObj, script, parseOut.slot);  // src: GUESS (medium)
     if (parseOk)
         return Exists_Condition(owner, (TESObjectREFR*)parseOut.slot[0], 0, outPtr);
     return parseOk;  // src: GUESS (low)

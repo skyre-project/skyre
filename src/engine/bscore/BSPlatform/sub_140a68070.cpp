@@ -61,22 +61,23 @@ extern "C" long long sub_140a6cb50(void* a, Rec* b, Rec* c, char* d, Struct_1406
 extern "C" void BSTArray_BSFixedString_Assign(void* self, void* src);  // 140a77480
 extern "C" char DAT_141b58020[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140a68070(char* self /* src: GUESS (low) */, const Rec* keyRec /* src: GUESS (low) */, const Rec* extra /* src: GUESS (low) */, char* text /* src: GUESS (low) */, Struct_140608660* info /* src: GUESS (low) */, long long value /* src: GUESS (low) */, unsigned char flags /* src: GUESS (low) */) {
     char recA[40];  // src: GUESS (medium) scratch record
     char recB[48];  // src: GUESS (medium) scratch record
-    // splitlocal_fix: retail stack record rsp+0xb0..0x1c4 {v21 +0x0, v22 +0x108, v23 +0x110} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0xb0..0x1c4 {formatBuf +0x0, entryKey +0x108, v23 +0x110} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v21[0x0 + 0x120];
     using slf_v21_t0 = char[264];
-    slf_v21_t0& v21 = *reinterpret_cast<slf_v21_t0*>(slf_v21 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v21_t0) <= 0x108, "splitlocal_fix: v21 overruns its retail slot");
+    slf_v21_t0& formatBuf = *reinterpret_cast<slf_v21_t0*>(slf_v21 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v21_t0) <= 0x108, "splitlocal_fix: formatBuf overruns its retail slot");
     using slf_v21_t1 = const char*;
-    slf_v21_t1& v22 = *reinterpret_cast<slf_v21_t1*>(slf_v21 + 0x0 + 0x108);
-    static_assert(sizeof(slf_v21_t1) <= 0x8, "splitlocal_fix: v22 overruns its retail slot");
+    slf_v21_t1& entryKey = *reinterpret_cast<slf_v21_t1*>(slf_v21 + 0x0 + 0x108);
+    static_assert(sizeof(slf_v21_t1) <= 0x8, "splitlocal_fix: entryKey overruns its retail slot");
     using slf_v21_t2 = int;
     slf_v21_t2& v23 = *reinterpret_cast<slf_v21_t2*>(slf_v21 + 0x0 + 0x110);
     static_assert(sizeof(slf_v21_t2) <= 0x4, "splitlocal_fix: v23 overruns its retail slot");
     long long result;
-    v22 = nullptr;
+    entryKey = nullptr;
     v23 = 0;
 
     Rec* copy = (Rec*)BSPlatform_ContentId_ContentId_Copy(recA, keyRec);  // src: GUESS (low)
@@ -86,8 +87,8 @@ extern "C" long long sub_140a68070(char* self /* src: GUESS (low) */, const Rec*
         Rec* rec2 = (Rec*)BSPlatform_ContentId_ContentId_Copy(recB, keyRec);  // src: GUESS (low)
         result = sub_140a6cb50(((Struct_140a68070_self*)self)->unk08, rec2, rec3, text, info, value, flags);  // src: GUESS (low)
         if (info->unk18) {
-            BSString_Format_c9390(v21, "%s", *(const char**)info->unk08);
-            const char* key = v22 ? v22 : str_Empty_19;  // src: GUESS (low)
+            BSString_Format_c9390(formatBuf, "%s", *(const char**)info->unk08);
+            const char* key = entryKey ? entryKey : str_Empty_19;  // src: GUESS (low)
             char* fallback = str_Empty_19;  // src: GUESS (low)
             BSPlatformNamedEntry* entry = FindEntryByName_76ee0(key, self + 0x10);  // src: GUESS (low)
             if (!entry) {

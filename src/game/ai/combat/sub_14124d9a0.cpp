@@ -109,6 +109,7 @@ extern "C" char* sub_14124fc10(Struct_14124b080* a1, unsigned short a2, char a3,
 extern "C" char* sub_14124fd30(Pool** a1, long long a2, long long a3, int a4);
 extern "C" void BSTArrayBase_RemoveRange_507b0(char* a1, int a2, int a3);  // 1412507b0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14124d9a0(Struct_14124b080* self) {
     uint32_t i = 0;
     uint32_t count = self->unk38;
@@ -119,12 +120,12 @@ extern "C" void sub_14124d9a0(Struct_14124b080* self) {
     float eps = kFloat_0p0001;
 
     do {
-        Edge* e1 = ((Edge**)edgeArr->unk00)[i];
-        if (e1->type != 1)
+        Edge* edgeA = ((Edge**)edgeArr->unk00)[i];
+        if (edgeA->type != 1)
             goto next_i;
 
-        uint16_t* e1_v0 = e1->v0;
-        uint16_t* e1_v1 = e1->v1;
+        uint16_t* e1_v0 = edgeA->v0;
+        uint16_t* e1_v1 = edgeA->v1;
         char* vertsBase = (char*)((BSNavmesh*)self->navmesh)->vertices.data;
         float* p1_0 = (float*)&((NiPoint3*)vertsBase)[(*e1_v0)];
         float* p1_1 = (float*)&((NiPoint3*)vertsBase)[(*e1_v1)];
@@ -133,7 +134,7 @@ extern "C" void sub_14124d9a0(Struct_14124b080* self) {
         if (!count)
             goto next_i;
 
-        Edge* e2;
+        Edge* edgeB;
         uint16_t* e2_v0;
         uint16_t* e2_v1;
         float* p2_0;
@@ -141,13 +142,13 @@ extern "C" void sub_14124d9a0(Struct_14124b080* self) {
         Vec3 isect;
 
         while (true) {
-            e2 = ((Edge**)edgeArr->unk00)[j];
-            if ((uint32_t)(e2->type - 3) <= 1) {
-                e2_v0 = e2->v0;
-                e2_v1 = e2->v1;
-                char* vb2 = (char*)((BSNavmesh*)self->navmesh)->vertices.data;
-                p2_0 = (float*)&((NiPoint3*)vb2)[(*e2_v0)];
-                p2_1 = (float*)&((NiPoint3*)vb2)[(*e2_v1)];
+            edgeB = ((Edge**)edgeArr->unk00)[j];
+            if ((uint32_t)(edgeB->type - 3) <= 1) {
+                e2_v0 = edgeB->v0;
+                e2_v1 = edgeB->v1;
+                char* otherVerts = (char*)((BSNavmesh*)self->navmesh)->vertices.data;
+                p2_0 = (float*)&((NiPoint3*)otherVerts)[(*e2_v0)];
+                p2_1 = (float*)&((NiPoint3*)otherVerts)[(*e2_v1)];
                 if (e2_v0 != e1_v0 && e2_v1 != e1_v0 && e2_v0 != e1_v1 && e2_v1 != e1_v1) {
                     *(uint64_t*)&isect.x = 0;
                     *(uint32_t*)&isect.z = 0;
@@ -203,16 +204,16 @@ extern "C" void sub_14124d9a0(Struct_14124b080* self) {
             new1_b = (Edge*)sub_14124fd30((Pool**)self, (long long)splitVert, (long long)e1_v1, 1);
             new1_a->field4A = 1;
             new1_b->field4A = 1;
-            new1_a->field1E = e1->field1E;
-            new1_b->field1E = e1->field1E;
-            if (e1->flag20)
+            new1_a->field1E = edgeA->field1E;
+            new1_b->field1E = edgeA->field1E;
+            if (edgeA->flag20)
                 new1_a->flag20 = 1;
-            if (e1->flag21)
+            if (edgeA->flag21)
                 new1_b->flag21 = 1;
 
             {
                 RefObj* oldR = new1_a->ref28;
-                RefObj* newR = e1->ref28;
+                RefObj* newR = edgeA->ref28;
                 if (oldR != newR) {
                     if (newR)
                         _InterlockedIncrement(&newR->refCount);
@@ -223,7 +224,7 @@ extern "C" void sub_14124d9a0(Struct_14124b080* self) {
             }
             {
                 RefObj* oldR = new1_b->ref28;
-                RefObj* newR = e1->ref28;
+                RefObj* newR = edgeA->ref28;
                 if (oldR != newR) {
                     if (newR)
                         _InterlockedIncrement(&newR->refCount);
@@ -238,28 +239,28 @@ extern "C" void sub_14124d9a0(Struct_14124b080* self) {
         Edge* new2_b = nullptr;
 
         if (split2) {
-            new2_a = (Edge*)sub_14124fd30((Pool**)self, (long long)e2_v0, (long long)splitVert, e2->type);
-            new2_b = (Edge*)sub_14124fd30((Pool**)self, (long long)splitVert, (long long)e2_v1, e2->type);
+            new2_a = (Edge*)sub_14124fd30((Pool**)self, (long long)e2_v0, (long long)splitVert, edgeB->type);
+            new2_b = (Edge*)sub_14124fd30((Pool**)self, (long long)splitVert, (long long)e2_v1, edgeB->type);
             new2_a->field4A = 1;
-            new2_a->field30 = e2->field30;
-            new2_a->field38 = e2->field38;
-            new2_a->field40 = e2->field40;
-            new2_a->field48 = e2->field48;
+            new2_a->field30 = edgeB->field30;
+            new2_a->field38 = edgeB->field38;
+            new2_a->field40 = edgeB->field40;
+            new2_a->field48 = edgeB->field48;
             new2_b->field4A = 1;
-            new2_b->field30 = e2->field30;
-            new2_b->field38 = e2->field38;
-            new2_b->field40 = e2->field40;
-            new2_b->field48 = e2->field48;
-            new2_a->field1E = e2->field1E;
-            new2_b->field1E = e2->field1E;
-            if (e2->flag20)
+            new2_b->field30 = edgeB->field30;
+            new2_b->field38 = edgeB->field38;
+            new2_b->field40 = edgeB->field40;
+            new2_b->field48 = edgeB->field48;
+            new2_a->field1E = edgeB->field1E;
+            new2_b->field1E = edgeB->field1E;
+            if (edgeB->flag20)
                 new2_a->flag20 = 1;
-            if (e2->flag21)
+            if (edgeB->flag21)
                 new2_b->flag21 = 1;
 
             {
                 RefObj* oldR = new2_a->ref28;
-                RefObj* newR = e2->ref28;
+                RefObj* newR = edgeB->ref28;
                 if (oldR != newR) {
                     if (newR)
                         _InterlockedIncrement(&newR->refCount);
@@ -270,7 +271,7 @@ extern "C" void sub_14124d9a0(Struct_14124b080* self) {
             }
             {
                 RefObj* oldR = new2_b->ref28;
-                RefObj* newR = e2->ref28;
+                RefObj* newR = edgeB->ref28;
                 if (oldR != newR) {
                     if (newR)
                         _InterlockedIncrement(&newR->refCount);

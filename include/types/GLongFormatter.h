@@ -70,7 +70,7 @@ struct GLongFormatter {
     uint64_t Value;                           // 38  // src: SCALEFORM_SDK +0x38 (old: unk38)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* Construct_140d6fdf0(Struct_140e37ca0* a2, unsigned int a3); // sub_140d6fdf0
+    SKD_METHOD void* Construct_140d6fdf0(Struct_140e37ca0* owner /* src: GUESS (low) */, unsigned int capacity /* src: GUESS (low) */); // sub_140d6fdf0
 };
 
 static_assert(sizeof(GLongFormatter) == 0x40, "GLongFormatter layout");

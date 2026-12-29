@@ -33,6 +33,7 @@ struct ScatterTable {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140542500(ScatterTable* self) {
     uint32_t oldCap = self->capacity;  // src: GUESS (medium)
     Entry* oldTable = self->table;  // src: GUESS (medium)
@@ -63,12 +64,12 @@ extern "C" void sub_140542500(ScatterTable* self) {
         for (Entry* it = oldTable; oldCap; ++it) {  // src: GUESS (medium)
             --oldCap;
             if (it->next != nullptr) {
-                unsigned h1;  // src: GUESS (medium)
-                BSCRC32_CRC_8Bytes(&h1, it->key);
+                unsigned keyHashPrimary;  // src: GUESS (medium)
+                BSCRC32_CRC_8Bytes(&keyHashPrimary, it->key);
                 Entry* tbl = self->table;  // src: GUESS (medium)
                 if (tbl) {
                     uint32_t mask = self->capacity - 1;  // src: GUESS (medium)
-                    Entry* target = &tbl[h1 & mask];  // src: GUESS (medium)
+                    Entry* target = &tbl[keyHashPrimary & mask];  // src: GUESS (medium)
                     if (target->next != nullptr) {
                         // collision: take a free slot from the back of the table
                         uint32_t freeCnt = self->freeCount;  // src: GUESS (medium)
@@ -87,9 +88,9 @@ extern "C" void sub_140542500(ScatterTable* self) {
                             self->freeCount = freeCnt - 1;
                         }
 
-                        unsigned h2;  // src: GUESS (medium)
-                        BSCRC32_CRC_8Bytes(&h2, target->key);
-                        Entry* natural = &tbl[h2 & (self->capacity - 1)];  // src: GUESS (medium)
+                        unsigned keyHashNatural;  // src: GUESS (medium)
+                        BSCRC32_CRC_8Bytes(&keyHashNatural, target->key);
+                        Entry* natural = &tbl[keyHashNatural & (self->capacity - 1)];  // src: GUESS (medium)
                         if (target == natural) {
                             memcpy_s(freeEntry, sizeof(Entry), it, sizeof(Entry));
                             freeEntry->next = target->next;

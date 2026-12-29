@@ -204,30 +204,31 @@ struct CullCtx {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" uint64_t sub_141538fa0(bool wantShadowCam /* src: GUESS (low) */, bool useFarZ /* src: GUESS (low) */) {
     NiNode* shadowNode = (NiNode*)(wantShadowCam ? (char*)((NiObject*)g_pBSFadeNode_2)->AsNode() : nullptr);  // src: GUESS (medium)
 
-    int v4 = sub_141015790(BSGraphics_gRenderTargetManager);
-    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, v4, 0, 0, 0);
+    int depthIndex = sub_141015790(BSGraphics_gRenderTargetManager);
+    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, depthIndex, 0, 0, 0);
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, -1, 3, 1);
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 1, -1, 3, 1);
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 2, -1, 3, 1);
     BSGraphics_RenderTargetManager_SetCurrentCubeMapRenderTarget((long long)BSGraphics_gRenderTargetManager, -1, 3, 0, 1);
 
-    uint32_t v5;
+    uint32_t stateFlags;
     if (g_UI3DSceneManager_DrawUIElements_int != 0 || g_UI3DSceneManager_DrawUIElements_int_2 != 0xFF) {
         g_UI3DSceneManager_DrawUIElements_int = 0;
         g_UI3DSceneManager_DrawUIElements_int_2 = 0xFF;
-        v5 = g_BSGraphics_RenderLocalMap_pStateCache | 8;
-        g_BSGraphics_RenderLocalMap_pStateCache = v5;
+        stateFlags = g_BSGraphics_RenderLocalMap_pStateCache | 8;
+        g_BSGraphics_RenderLocalMap_pStateCache = stateFlags;
     } else {
-        v5 = g_BSGraphics_RenderLocalMap_pStateCache;
+        stateFlags = g_BSGraphics_RenderLocalMap_pStateCache;
     }
 
     g_UI3DSceneManager_DrawUIElements_flag = 1;
     if (g_BSGraphics_RenderLocalMap_int != 0) {
         g_BSGraphics_RenderLocalMap_int = 0;
-        g_BSGraphics_RenderLocalMap_pStateCache = v5 | 0x80;
+        g_BSGraphics_RenderLocalMap_pStateCache = stateFlags | 0x80;
     }
 
     BSShaderAccumulator* accum = g_pBSShaderAccumulator_2;  // src: GUESS (medium) accumulator passed to the Renderer/accumulator calls
@@ -259,9 +260,9 @@ extern "C" uint64_t sub_141538fa0(bool wantShadowCam /* src: GUESS (low) */, boo
                     cam->SetPerspectiveFrustum(fov, n2, fAdj, g_BSGraphics_Renderer_Init_07b70_int_33, g_BSGraphics_Renderer_Init_07b70_int_34, false, false, lodRef);
 
                     float tmp72[2];
-                    float* p72 = (float*)sub_14101d730(g_BSGraphics_ShadowSampleSet, (char*)tmp72);
-                    g_BSGraphics_float_3 = p72[0];
-                    g_BSGraphics_float_4 = p72[1];
+                    float* depthRange = (float*)sub_14101d730(g_BSGraphics_ShadowSampleSet, (char*)tmp72);
+                    g_BSGraphics_float_3 = depthRange[0];
+                    g_BSGraphics_float_4 = depthRange[1];
                     float clamped = fminf(g_BSGraphics_float_4, kFloat_0p999998);
                     sub_14101d5d0((long long)g_BSGraphics_ShadowSampleSet, g_BSGraphics_float_3, clamped);
                     count = g_ProcessPendingHandleQueue_BSTArrayBase;
@@ -344,15 +345,15 @@ extern "C" uint64_t sub_141538fa0(bool wantShadowCam /* src: GUESS (low) */, boo
         cull.p3.assignNonNull((RefObj*)shadowNode);
 
         __m128 negMask = kMask_AllS_copy3;
-        float v60[3];
-        float v61[3];
-        v60[2] = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(g_BSGraphics_UpdateCameraState_float_8[2]), negMask));
-        v60[1] = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(g_BSGraphics_UpdateCameraState_float_8[1]), negMask));
-        v60[0] = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(g_BSGraphics_UpdateCameraState_float_8[0]), negMask));
-        v61[2] = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(g_BSGraphics_UpdateCameraState_float_5[2]), negMask));
-        v61[1] = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(g_BSGraphics_UpdateCameraState_float_5[1]), negMask));
-        v61[0] = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(g_BSGraphics_UpdateCameraState_float_5[0]), negMask));
-        g_pBSFadeNode_2->AccumulateOffsetScale(v61, v60);
+        float scaleVector[3];
+        float offsetVector[3];
+        scaleVector[2] = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(g_BSGraphics_UpdateCameraState_float_8[2]), negMask));
+        scaleVector[1] = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(g_BSGraphics_UpdateCameraState_float_8[1]), negMask));
+        scaleVector[0] = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(g_BSGraphics_UpdateCameraState_float_8[0]), negMask));
+        offsetVector[2] = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(g_BSGraphics_UpdateCameraState_float_5[2]), negMask));
+        offsetVector[1] = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(g_BSGraphics_UpdateCameraState_float_5[1]), negMask));
+        offsetVector[0] = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(g_BSGraphics_UpdateCameraState_float_5[0]), negMask));
+        g_pBSFadeNode_2->AccumulateOffsetScale(offsetVector, scaleVector);
 
         NiAVObject* cam220 = (NiAVObject*)g_pNiCamera_2;
         cam220->world.translate.x = g_BSShaderManager_RenderShadowAndFirstPersonPass_float;
@@ -385,36 +386,36 @@ extern "C" uint64_t sub_141538fa0(bool wantShadowCam /* src: GUESS (low) */, boo
 
         BSFadeNode* d2d8 = g_pBSFadeNode_2;
         float n2 = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(d2d8->world.translate.z), negMask));
-        float n1 = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(d2d8->world.translate.y), negMask));
-        float n0 = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(d2d8->world.translate.x), negMask));
-        g_BSGraphics_UpdateCameraState_float_5[0] = n0;
-        g_BSGraphics_UpdateCameraState_float_5[1] = n1;
+        float negTranslateY = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(d2d8->world.translate.y), negMask));
+        float negTranslateX = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(d2d8->world.translate.x), negMask));
+        g_BSGraphics_UpdateCameraState_float_5[0] = negTranslateX;
+        g_BSGraphics_UpdateCameraState_float_5[1] = negTranslateY;
         g_BSGraphics_UpdateCameraState_float_5[2] = n2;
 
         float nearPlane = fNear1stPersonDistance_Display;
-        NiCamera* c220 = (NiCamera*)g_pNiCamera_2;
+        NiCamera* projectionCam = (NiCamera*)g_pNiCamera_2;
         float farPlane = mgr->GetFarDistance();
-        c220->SetPerspectiveFrustum(g_fCameraFOV + g_BSGraphics_UpdateCameraState_float_4, nearPlane, farPlane, g_BSGraphics_Renderer_Init_07b70_int_33, g_BSGraphics_Renderer_Init_07b70_int_34, false, false, lodRef);
+        projectionCam->SetPerspectiveFrustum(g_fCameraFOV + g_BSGraphics_UpdateCameraState_float_4, nearPlane, farPlane, g_BSGraphics_Renderer_Init_07b70_int_33, g_BSGraphics_Renderer_Init_07b70_int_34, false, false, lodRef);
 
-        __m128 r0 = _mm_loadu_ps((const float*)&mainCam->unk7C);
-        cull.m70 = r0;
-        __m128 r1 = _mm_loadu_ps((const float*)&mainCam->unk8C);
-        cull.m80 = r1;
-        int r2 = mainCam->unk9C;
-        cull.m90 = r2;
+        __m128 savedRowA = _mm_loadu_ps((const float*)&mainCam->unk7C);
+        cull.m70 = savedRowA;
+        __m128 savedRowB = _mm_loadu_ps((const float*)&mainCam->unk8C);
+        cull.m80 = savedRowB;
+        int savedWord = mainCam->unk9C;
+        cull.m90 = savedWord;
 
-        float p2 = g_BSShaderManager_RenderShadowAndFirstPersonPass_float_3 + g_BSGraphics_UpdateCameraState_float_5[2];
-        float p1 = g_BSShaderManager_RenderShadowAndFirstPersonPass_float_2 + g_BSGraphics_UpdateCameraState_float_5[1];
-        float p0 = g_BSShaderManager_RenderShadowAndFirstPersonPass_float + g_BSGraphics_UpdateCameraState_float_5[0];
+        float shiftedZ = g_BSShaderManager_RenderShadowAndFirstPersonPass_float_3 + g_BSGraphics_UpdateCameraState_float_5[2];
+        float shiftedY = g_BSShaderManager_RenderShadowAndFirstPersonPass_float_2 + g_BSGraphics_UpdateCameraState_float_5[1];
+        float shiftedX = g_BSShaderManager_RenderShadowAndFirstPersonPass_float + g_BSGraphics_UpdateCameraState_float_5[0];
         NiAVObject* c220_b = (NiAVObject*)g_pNiCamera_2;
-        c220_b->world.translate.x = p0;
-        c220_b->world.translate.y = p1;
-        c220_b->world.translate.z = p2;
+        c220_b->world.translate.x = shiftedX;
+        c220_b->world.translate.y = shiftedY;
+        c220_b->world.translate.z = shiftedZ;
 
         Struct_141538fa0_c220_c* c220_c = (Struct_141538fa0_c220_c*)g_pNiCamera_2;
-        _mm_storeu_ps((float*)&c220_c->unk7C, r0);
-        _mm_storeu_ps((float*)&c220_c->unk8C, r1);
-        c220_c->unk9C = r2;
+        _mm_storeu_ps((float*)&c220_c->unk7C, savedRowA);
+        _mm_storeu_ps((float*)&c220_c->unk8C, savedRowB);
+        c220_c->unk9C = savedWord;
 
         g_pBSFadeNode_2->AccumulateOffsetScale(g_BSGraphics_UpdateCameraState_float_5, g_BSGraphics_UpdateCameraState_float_8);
 
@@ -425,10 +426,10 @@ extern "C" uint64_t sub_141538fa0(bool wantShadowCam /* src: GUESS (low) */, boo
         *(uint32_t*)&d68b0_3->cameraPos.z = c220_d->unkA8;
 
         Struct_141538fa0_c220_d* c220_e = (Struct_141538fa0_c220_d*)g_pNiCamera_2;
-        BSShaderAccumulator* d240 = g_pBSShaderAccumulator_4;
-        *(uint32_t*)&d240->eyePosition.x = c220_e->unkA0;
-        *(uint32_t*)&d240->eyePosition.y = c220_e->unkA4;
-        *(uint32_t*)&d240->eyePosition.z = c220_e->unkA8;
+        BSShaderAccumulator* eyeHolder = g_pBSShaderAccumulator_4;
+        *(uint32_t*)&eyeHolder->eyePosition.x = c220_e->unkA0;
+        *(uint32_t*)&eyeHolder->eyePosition.y = c220_e->unkA4;
+        *(uint32_t*)&eyeHolder->eyePosition.z = c220_e->unkA8;
 
         ShadowSceneNode* d68b0_4 = g_pMainShadowSceneNode;
         d68b0_4->lightingOffset.x = g_BSGraphics_UpdateCameraState_float_5[0];

@@ -126,12 +126,12 @@ unsigned BSLightingShaderMaterialGlowmap::ComputeCRC32(int seed /* src: GUESS (l
 
 // sub_141525ac0  name: BSLightingShaderMaterialGlowmap::OnLoadTextureSet  // src: COMMONLIB (vtable slot 0x8: void OnLoadTextureSet(std::uint64_t a_arg1, BSTextureSet* a_textureSet) override)
 // sub_141525ac0: guarded (spinlock at +0x98) refcounted pointer swap at +0x78, then vcall +0x130 on the new target.
-long long BSLightingShaderMaterialGlowmap::OnLoadTextureSet(void* arg1 /* src: GUESS (high) */, volatile long* newTextureSet /* src: GUESS (medium) */) {
+long long BSLightingShaderMaterialGlowmap::OnLoadTextureSet(void* loadContext /* src: GUESS (high) */, volatile long* newTextureSet /* src: GUESS (medium) */) {
     SKD_FN(141525ac0);
     // diffuse texture slot doubles as the "already initialised" flag
     s64 diffuse = (s64)this->diffuseTexture;  // src: GUESS (medium) (the slot's pointer as an integer: compared, then reused for the return value)
     if (!diffuse || diffuse == g_pNiSourceTexture_12) {
-        this->BSLightingShaderMaterialBase::OnLoadTextureSet(arg1, (long long*)newTextureSet, 0);
+        this->BSLightingShaderMaterialBase::OnLoadTextureSet(loadContext, (long long*)newTextureSet, 0);
         // spinlock guarding the texture set swap
         volatile long* lock = (volatile long*)&this->textureSetLock;  // src: GUESS (high)
         while (_InterlockedCompareExchange(lock, 1, 0))
@@ -211,28 +211,28 @@ BSLightingShaderMaterialGlowmap* BSLightingShaderMaterialGlowmap::DeletingDtor(u
 
 // sub_141525c70  name: BSLightingShaderMaterialGlowmap::GetTextures  // src: COMMONLIB (vtable slot 0xb: void GetTextures(void) override)
 // Collects up to five non-null pointers from an object into an output array and returns the count.
-unsigned int BSLightingShaderMaterialGlowmap::GetTextures_141525c70(uint64_t* a2) {
+unsigned int BSLightingShaderMaterialGlowmap::GetTextures_141525c70(uint64_t* textures /* src: GUESS (medium) */) {
     SKD_FN(141525c70);
     unsigned int count = 0;
     uint64_t v = (uint64_t)this->diffuseTexture;
     if (v) {
-        a2[count++] = v;
+        textures[count++] = v;
     }
     v = (uint64_t)this->normalTexture;
     if (v) {
-        a2[count++] = v;
+        textures[count++] = v;
     }
     v = (uint64_t)this->rimSoftLightingTexture;
     if (v) {
-        a2[count++] = v;
+        textures[count++] = v;
     }
     v = (uint64_t)this->specularBackLightingTexture;
     if (v) {
-        a2[count++] = v;
+        textures[count++] = v;
     }
     v = (uint64_t)this->glowTexture;
     if (v) {
-        a2[count++] = v;
+        textures[count++] = v;
     }
     return count;
 }

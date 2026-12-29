@@ -218,16 +218,17 @@ void SkyrimScript::BindBGSBaseAliasToScript(void* vm__p) {
 }
 
 // sub_1409cf510  name: SkyrimScript::LoadKeyedPointerArray  // src: GUESS (confidence: medium) (clears the array, then reads its {number, counted pointer} pairs from the stream; LoadEntryMap and ScriptVariableBlock::Load call it)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409cf510: deserializes a BSTArray of {uint32_t, RefObject*} pairs from a stream
 // Draft fk05 checked line by line against the retail asm (2026-11-26); it was a trap stub.
 // static
-bool SkyrimScript::LoadKeyedPointerArray(BSMemStorage* a1, void* a2__p) {
+bool SkyrimScript::LoadKeyedPointerArray(BSMemStorage* stream /* src: GUESS (medium) */, void* a2__p) {
     SKD_FN(1409cf510);
-    PairArray* a2 = (PairArray*)a2__p;
-    if (a2->data) {
-        uint32_t count = a2->size;
+    PairArray* pairArray = (PairArray*)a2__p;
+    if (pairArray->data) {
+        uint32_t count = pairArray->size;
         if (count) {
-            RefObject** cur = &a2->data->ptr;
+            RefObject** cur = &pairArray->data->ptr;
             u64 rem = count;
             do {
                 RefObject* obj = *cur;
@@ -238,12 +239,12 @@ bool SkyrimScript::LoadKeyedPointerArray(BSMemStorage* a1, void* a2__p) {
                 --rem;
             } while (rem);
         }
-        BSTArrayHeapAllocator_Deallocate(a2);
-        a2->size = 0;
+        BSTArrayHeapAllocator_Deallocate(pairArray);
+        pairArray->size = 0;
     }
 
     volatile uint32_t total = 0;
-    bool ok = ReadUInt32((uint8_t*)a1, &total);
+    bool ok = ReadUInt32((uint8_t*)stream, &total);
 
     for (uint32_t i = 0; i < total; ++i) {
         if (!ok)
@@ -253,15 +254,15 @@ bool SkyrimScript::LoadKeyedPointerArray(BSMemStorage* a1, void* a2__p) {
         SmartPtr elemPtr;
         elemPtr.reset(((RefObject*)GameVM_pInstance->impl));
 
-        ok = ReadUInt32((uint8_t*)a1, &elemVal);
+        ok = ReadUInt32((uint8_t*)stream, &elemVal);
         if (ok) {
             unsigned idx;
             {
-                HeapAllocatorFunctor func(a2);
-                idx = BSTArrayBase_AddUninitialized(&a2->size, &func, a2->capacity, 0x10);
+                HeapAllocatorFunctor func(pairArray);
+                idx = BSTArrayBase_AddUninitialized(&pairArray->size, &func, pairArray->capacity, 0x10);
             }
             if (idx != 0xFFFFFFFF) {
-                PairEntry* slot = &a2->data[idx];
+                PairEntry* slot = &pairArray->data[idx];
                 slot->val = elemVal;
                 RefObject* rawPtr = elemPtr.p;
                 slot->ptr = rawPtr;

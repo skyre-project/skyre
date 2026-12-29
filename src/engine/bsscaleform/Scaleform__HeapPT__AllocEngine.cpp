@@ -36,9 +36,10 @@ unsigned long long Scaleform__HeapPT__AllocEngine::GetUsableSize(const Struct_14
 }
 
 // sub_141194080  name: Scaleform::HeapPT::AllocEngine::GetUsedSpace  // src: FO4_PDB (Scaleform::HeapPT::AllocEngine::GetUsedSpace, exact hash of the masked bytes, unique on both sides)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141194080: computes qword[+0x718] - (qword[+0x650] << qword[+0x28]) - qword[+0x720]
 uint64_t Scaleform__HeapPT__AllocEngine::GetUsedSpace() {
     SKD_FN(141194080);
-    const Struct_141193720* a1 = (const Struct_141193720*)this;
-    return (const uint64_t)a1->unk718 - ((const uint64_t)a1->unk650 << (const uint64_t)a1->unk28) - (const uint64_t)a1->unk720;
+    const Struct_141193720* object = (const Struct_141193720*)this;
+    return (const uint64_t)object->unk718 - ((const uint64_t)object->unk650 << (const uint64_t)object->unk28) - (const uint64_t)object->unk720;
 }

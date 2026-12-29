@@ -57,7 +57,7 @@ struct BSResource__CacheDrive__Task : public BSIntrusiveRefCounted {
     SKD_METHOD long long InitialCachingComplete();      // sub_140ed93d0
     static SKD_METHOD void OnValid(void* opRef__p, void* location__p); // sub_140ed94a0
     static SKD_METHOD int SetDestStreamSize(void* objRef__p, long long arg /* src: GUESS (low) */); // sub_140ed9b20
-    SKD_METHOD uint32_t BSResource_CacheDrive_Task_CopyStreamData(void* a2__p, volatile long** a3, volatile long** a4, unsigned long long* a5); // sub_140eda0f0
+    SKD_METHOD uint32_t BSResource_CacheDrive_Task_CopyStreamData(void* a2__p, volatile long** destStream /* src: GUESS (low) */, volatile long** srcStream /* src: GUESS (low) */, unsigned long long* listener /* src: GUESS (low) */); // sub_140eda0f0
 };
 
 static_assert(sizeof(BSResource__CacheDrive__Task) == 0x40, "BSResource__CacheDrive__Task layout");

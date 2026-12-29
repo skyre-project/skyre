@@ -238,6 +238,7 @@ struct Ptr3 {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1409b2b40(
     Struct_1409b2b40_table* table /* src: GUESS (medium) */,
     unsigned keyA /* src: GUESS (medium) */,
@@ -251,70 +252,70 @@ extern "C" void sub_1409b2b40(
 
     {
         SpinLockGuard lockGuard((unsigned*)&table->unk30);  // src: GUESS (medium) guards the map at +0x30
-        Ptr1 sp1;
+        Ptr1 levelOneRef;
         unsigned key1 = keyA;  // src: GUESS (medium) first-level key
 
-        if (!sub_1409b7860((char*)table, &key1, (long**)&sp1.p) || !sp1.p) {
+        if (!sub_1409b7860((char*)table, &key1, (long**)&levelOneRef.p) || !levelOneRef.p) {
             unsigned oldTag2 = *tlsSlot;  // src: GUESS (medium) nested tag save
             *tlsSlot = 0x18;
 
-            SubNode1* n1 = new SubNode1();  // src: GUESS (medium) new first-level node
-            if (n1) {
-                _InterlockedIncrement(&n1->refCount);
+            SubNode1* freshNodeA = new SubNode1();  // src: GUESS (medium) new first-level node
+            if (freshNodeA) {
+                _InterlockedIncrement(&freshNodeA->refCount);
             }
 
-            volatile Struct_1409b2b40_old1* old1 = (Struct_1409b2b40_old1*)sp1.p;  // src: GUESS (medium) previous first-level entry
-            if ((volatile long*)n1 != &old1->unk00) {
-                if (n1) {
-                    _InterlockedIncrement(&n1->refCount);
+            volatile Struct_1409b2b40_old1* old1 = (Struct_1409b2b40_old1*)levelOneRef.p;  // src: GUESS (medium) previous first-level entry
+            if ((volatile long*)freshNodeA != &old1->unk00) {
+                if (freshNodeA) {
+                    _InterlockedIncrement(&freshNodeA->refCount);
                 }
-                sp1.p = (volatile long*)n1;
+                levelOneRef.p = (volatile long*)freshNodeA;
                 if (old1 && _InterlockedExchangeAdd(&old1->unk00, -1) == 1) {
                     ReleaseEntryArray_b7200((char*)&old1->unk10);
                     operator_delete_sized((void*)old1, 0x38);
                 }
             }
-            if (n1 && _InterlockedExchangeAdd(&n1->refCount, -1) == 1) {
-                ReleaseEntryArray_b7200((char*)&n1->f10);  // src: GUESS (confidence: medium) (read off the code: member SubNode1)
-                operator_delete_sized(n1, 0x38);
+            if (freshNodeA && _InterlockedExchangeAdd(&freshNodeA->refCount, -1) == 1) {
+                ReleaseEntryArray_b7200((char*)&freshNodeA->f10);  // src: GUESS (confidence: medium) (read off the code: member SubNode1)
+                operator_delete_sized(freshNodeA, 0x38);
             }
 
             u64 dummy1;  // src: GUESS (low) out-param, value unused
-            BSTHashMap_Insert_b6a90((char*)&table->unk08, &key1, &sp1.p, &dummy1);
+            BSTHashMap_Insert_b6a90((char*)&table->unk08, &key1, &levelOneRef.p, &dummy1);
             *tlsSlot = oldTag2;
         }
 
-        Ptr2 sp2;
-        if (!BSTHashMap_Lookup_b7930((char*)((Struct_1409b2b40_p*)sp1.p)->unk08, &keyB, (volatile signed __int32**)&sp2.p) || !sp2.p) {
-            SubNode2* n2 = new SubNode2();  // src: GUESS (medium) new second-level node
-            if (n2) {
-                _InterlockedIncrement(&n2->refCount);
+        Ptr2 levelTwoRef;
+        if (!BSTHashMap_Lookup_b7930((char*)((Struct_1409b2b40_p*)levelOneRef.p)->unk08, &keyB, (volatile signed __int32**)&levelTwoRef.p) || !levelTwoRef.p) {
+            SubNode2* freshNodeB = new SubNode2();  // src: GUESS (medium) new second-level node
+            if (freshNodeB) {
+                _InterlockedIncrement(&freshNodeB->refCount);
             }
 
-            volatile Struct_1409b2b40_old2* old2 = (Struct_1409b2b40_old2*)sp2.p;  // src: GUESS (medium) previous second-level entry
-            if ((volatile long*)n2 != &old2->unk00) {
-                if (n2) {
-                    _InterlockedIncrement(&n2->refCount);
+            volatile Struct_1409b2b40_old2* old2 = (Struct_1409b2b40_old2*)levelTwoRef.p;  // src: GUESS (medium) previous second-level entry
+            if ((volatile long*)freshNodeB != &old2->unk00) {
+                if (freshNodeB) {
+                    _InterlockedIncrement(&freshNodeB->refCount);
                 }
-                sp2.p = (volatile long*)n2;
+                levelTwoRef.p = (volatile long*)freshNodeB;
                 if (old2 && _InterlockedExchangeAdd(&old2->unk00, -1) == 1) {
                     ClearSharedEntryArray((char*)&old2->unk10);
                     operator_delete_sized((void*)old2, 0x38);
                 }
             }
-            if (n2 && _InterlockedExchangeAdd(&n2->refCount, -1) == 1) {
-                ClearSharedEntryArray((char*)&n2->f10);  // src: GUESS (confidence: medium) (read off the code: member none)
-                operator_delete_sized(n2, 0x38);
+            if (freshNodeB && _InterlockedExchangeAdd(&freshNodeB->refCount, -1) == 1) {
+                ClearSharedEntryArray((char*)&freshNodeB->f10);  // src: GUESS (confidence: medium) (read off the code: member none)
+                operator_delete_sized(freshNodeB, 0x38);
             }
 
             u64 dummy2;  // src: GUESS (low) out-param, value unused
-            BSTHashMap_Insert_b6c80((char*)((Struct_1409b2b40_p*)sp1.p)->unk10, &keyB, &sp2.p, &dummy2);
+            BSTHashMap_Insert_b6c80((char*)((Struct_1409b2b40_p*)levelOneRef.p)->unk10, &keyB, &levelTwoRef.p, &dummy2);
         }
 
         LeafNode* leaf = new LeafNode(srcA, srcB);  // src: GUESS (medium) new leaf entry
-        Ptr3 sp3(leaf);
+        Ptr3 leafRef(leaf);
         u64 dummy3;  // src: GUESS (low) out-param, value unused
-        BSScatterTable_Insert_b64f0((char*)((Struct_1409b2b40_p_2*)sp2.p)->unk10, &keyC, (volatile long**)&sp3.p, &dummy3);
+        BSScatterTable_Insert_b64f0((char*)((Struct_1409b2b40_p_2*)levelTwoRef.p)->unk10, &keyC, (volatile long**)&leafRef.p, &dummy3);
     }
 
     *tlsSlot = oldTag1;

@@ -203,6 +203,7 @@ extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char* a2);  // 140aaf000
 
 // sub_141060680  name: bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll  // src: LE_MAP (?CreateSkeletonForRagdoll@bhkRagdollPenetrationUtil@@IAEPAVhkaSkeleton@@AAV?$hkArray@PAVhkpRigidBody@@UhkContainerHeapAllocator@@@@AAV?$hkArray@PAVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@AAV?$BSScrapArray@PAVbhkRigidBody@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 17.9, gap 16.6)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141060680: bhkRagdollPenetrationUtil -- builds an hkaSkeleton (0x78 bytes, vtbl_141a07ce0) from a ragdoll's
 // rigid bodies (a2: hkArray<hkpRigidBody*>), their constraints (a3: per-body constraint, entity B at +0x30 = parent)
 // and the "nub" shapes list (a4: +0x08 data, +0x18 count; each entry -> body at +0x10).
@@ -387,17 +388,17 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
                 __m128 pRot = parentQs.rotation;
                 __m128 pRotW = _mm_shuffle_ps(pRot, pRot, 0xFF);
                 __m128 pTrans = parentQs.translation;
-                __m128 d1 = _mm_mul_ps(pTrans, pRot);
-                __m128 d1s = _mm_add_ss(_mm_shuffle_ps(d1, d1, 0x55), d1);
-                __m128 d1z = _mm_add_ss(_mm_shuffle_ps(d1, d1, 0xAA), d1s);
+                __m128 parentDotVec = _mm_mul_ps(pTrans, pRot);
+                __m128 d1s = _mm_add_ss(_mm_shuffle_ps(parentDotVec, parentDotVec, 0x55), parentDotVec);
+                __m128 d1z = _mm_add_ss(_mm_shuffle_ps(parentDotVec, parentDotVec, 0xAA), d1s);
                 d1z = _mm_shuffle_ps(d1z, d1z, 0);
-                __m128 t1 = _mm_add_ps(
+                __m128 parentInvTrans = _mm_add_ps(
                     _mm_add_ps(_mm_mul_ps(pTrans, _mm_add_ps(_mm_mul_ps(pRotW, pRotW), ld(kVec4_Neg0p5))),
                                _mm_mul_ps(pRot, d1z)),
                     _mm_mul_ps(_mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(pTrans, pTrans, 0xC9), _mm_shuffle_ps(pRot, pRot, 0xD2)),
                                           _mm_mul_ps(_mm_shuffle_ps(pTrans, pTrans, 0xD2), _mm_shuffle_ps(pRot, pRot, 0xC9))),
                                pRotW));
-                t1 = _mm_xor_ps(_mm_add_ps(t1, t1), ld(kMask_AllS));
+                parentInvTrans = _mm_xor_ps(_mm_add_ps(parentInvTrans, parentInvTrans), ld(kMask_AllS));
 
                 __m128 invRot = _mm_xor_ps(pRot, ld(kMask_SSS0));
                 __m128 pScale = parentQs.scale;
@@ -409,19 +410,19 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
                 // conj(q) * childTranslation
                 __m128 iW = _mm_shuffle_ps(invRot, invRot, 0xFF);
                 __m128 cTrans = childQs.translation;
-                __m128 d2 = _mm_mul_ps(cTrans, invRot);
-                __m128 d2s = _mm_add_ss(_mm_shuffle_ps(d2, d2, 0x55), d2);
-                __m128 d2z = _mm_add_ss(_mm_shuffle_ps(d2, d2, 0xAA), d2s);
+                __m128 childDotVec = _mm_mul_ps(cTrans, invRot);
+                __m128 d2s = _mm_add_ss(_mm_shuffle_ps(childDotVec, childDotVec, 0x55), childDotVec);
+                __m128 d2z = _mm_add_ss(_mm_shuffle_ps(childDotVec, childDotVec, 0xAA), d2s);
                 d2z = _mm_shuffle_ps(d2z, d2z, 0);
                 __m128 iYZX = _mm_shuffle_ps(invRot, invRot, 0xC9);
                 __m128 iZXY = _mm_shuffle_ps(invRot, invRot, 0xD2);
-                __m128 t2 = _mm_add_ps(
+                __m128 childInvTrans = _mm_add_ps(
                     _mm_add_ps(_mm_mul_ps(cTrans, _mm_add_ps(_mm_mul_ps(iW, iW), ld(kVec4_Neg0p5))),
                                _mm_mul_ps(invRot, d2z)),
                     _mm_mul_ps(_mm_sub_ps(_mm_mul_ps(iYZX, _mm_shuffle_ps(cTrans, cTrans, 0xD2)),
                                           _mm_mul_ps(iZXY, _mm_shuffle_ps(cTrans, cTrans, 0xC9))),
                                iW));
-                _mm_storeu_ps((float*)(poseBase + poseOffset), _mm_add_ps(t1, _mm_add_ps(t2, t2)));
+                _mm_storeu_ps((float*)(poseBase + poseOffset), _mm_add_ps(parentInvTrans, _mm_add_ps(childInvTrans, childInvTrans)));
 
                 // conj(q) * childRotation
                 __m128 cRot = childQs.rotation;
@@ -496,12 +497,12 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
                     type = shape->unk18;
                 }
                 if (type == 4) {
-                    float r2 = shape->unk20 + shape->unk20;
-                    nub = _mm_move_ss(nub, _mm_set_ss(r2));
+                    float diameter = shape->unk20 + shape->unk20;
+                    nub = _mm_move_ss(nub, _mm_set_ss(diameter));
                 }
                 if (type == 6 || type == 1) {
-                    float r2 = shape->unk20 + shape->unk20;
-                    nub = _mm_move_ss(nub, _mm_set_ss(r2));
+                    float diameter = shape->unk20 + shape->unk20;
+                    nub = _mm_move_ss(nub, _mm_set_ss(diameter));
                 }
 
                 char* nameBuf = (char*)&parentQs;
@@ -543,10 +544,10 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
     {
         int capInit = nubParents.initialCap;
         Lifo* lifo = (Lifo*)TlsGetValue(*(DWORD*)hkMemoryRouter_s_memoryRouter);
-        int b128 = (4 * capInit + 0x7F) & ~0x7F;
-        int b16 = (b128 + 0xF) & ~0xF;
-        if (b128 > lifo->slabSize || localMem + b16 != lifo->cur || lifo->firstNonLifo == localMem)
-            hkLifoAllocator_slowBlockFree(lifo, localMem, b16);
+        int alignedBytes = (4 * capInit + 0x7F) & ~0x7F;
+        int slowBlockBytes = (alignedBytes + 0xF) & ~0xF;
+        if (alignedBytes > lifo->slabSize || localMem + slowBlockBytes != lifo->cur || lifo->firstNonLifo == localMem)
+            hkLifoAllocator_slowBlockFree(lifo, localMem, slowBlockBytes);
         else
             lifo->cur = localMem;
     }

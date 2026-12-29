@@ -203,22 +203,23 @@ static_assert(sizeof(Struct_140f01980_unk00) == 0x40, "Struct_140f01980_unk00 la
 extern "C" unsigned int BSBufferedStream_Write(void* obj, void* a2, unsigned long long a3, unsigned long long, void* out);  // 140f02100
 
 // sub_140541e60  name: `anonymous namespace'::ReadClipGeneratorData  // src: LE_MAP (?ReadClipGeneratorData@?A0xdf7d7778@@YA_NAAVBSResourceNiBinaryStream@@AAV?$BSTArray@VBSFixedString@@VBSTArrayHeapAllocator@@@@AAV?$BSTHashMap@VBSFixedString@@V?$BSTSmartPointer@VClipGeneratorData@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTDefaultScatterTable@@@@AA_NH@Z, matched within its source file (tools: small pool), confidence: medium: score 14.6, gap 4.0)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140541e60: parses animation/bone weight table records from a stream into a BSTArray and BSTScatterTable
 bool BSResourceNiBinaryStream::ReadClipGeneratorData(clib::BSTArray<void>* records /* src: GUESS (medium) */, char* owner /* src: GUESS (low) */, bool* outFlag /* src: GUESS (medium) */, int maxLines /* src: GUESS (low) */) {
     SKD_FN(140541e60);
     bool* flagPtr = outFlag;  // src: GUESS (medium)
-    BSResourceNiBinaryStream* v7 = this;
+    BSResourceNiBinaryStream* reader = this;
     if (!this->good())
         return false;
 
     uint16_t groupCount = 0;  // src: GUESS (medium)
     char String[1024];
     char Str[1024];
-    char v64[1024];
-    char v65[1024];
-    char v61[64];
+    char lineBuffer[1024];
+    char boneText[1024];
+    char numberText[64];
 
-    v7->ReadLine(String, 0x400, 0xA);
+    reader->ReadLine(String, 0x400, 0xA);
     int linesRead = 1;  // src: GUESS (low)
     StripTrailingWhitespace(String);
     if (BSStringUtilities_IsNumericString(String))
@@ -226,18 +227,18 @@ bool BSResourceNiBinaryStream::ReadClipGeneratorData(clib::BSTArray<void>* recor
 
     *flagPtr = true;
     if (groupCount) {
-        v7->ReadLine(String, 0x400, 0xA);
-        int v10 = 2;
+        reader->ReadLine(String, 0x400, 0xA);
+        int groupLines = 2;
         unsigned int groupSize = atoi(String);  // src: GUESS (medium)
         u64 remaining = groupSize;  // src: GUESS (medium)
         {
-            void* v49[2];
-            v49[0] = vtbl_1417e16e8;
-            v49[1] = records;
-            BSTArrayBase_SetAllocSize(&records->size, (void***)&v49, records->capacity, groupSize, 8);
+            void* allocArgs[2];
+            allocArgs[0] = vtbl_1417e16e8;
+            allocArgs[1] = records;
+            BSTArrayBase_SetAllocSize(&records->size, (void***)&allocArgs, records->capacity, groupSize, 8);
         }
         if ((unsigned)remaining) {
-            int v47 = (unsigned)remaining + 2;
+            int nextLineMark = (unsigned)remaining + 2;
             do {
                 this->ReadLine(String, 0x400, 0xA);
                 const char* keyName = StripTrailingWhitespace(String);  // src: GUESS (medium)
@@ -251,11 +252,11 @@ bool BSResourceNiBinaryStream::ReadClipGeneratorData(clib::BSTArray<void>* recor
                 --remaining;
             } while (remaining);
             flagPtr = outFlag;
-            v10 = v47;
+            groupLines = nextLineMark;
         }
-        v7 = this;
+        reader = this;
         this->ReadLine(String, 0x400, 0xA);
-        linesRead = v10 + 1;
+        linesRead = groupLines + 1;
         *flagPtr = atoi(String) > 0;
     } else {
         unsigned slot;  // src: GUESS (low)
@@ -267,25 +268,25 @@ bool BSResourceNiBinaryStream::ReadClipGeneratorData(clib::BSTArray<void>* recor
             BSFixedString_ctor_b0f90(&((char**)(*(u64*)records))[slot], String);
     }
 
-    bool v16 = !*flagPtr;
+    bool anyRead = !*flagPtr;
     if (*flagPtr && linesRead < maxLines) {
         do {
-            if (!v7->ReadLine(v64, 0x400, 0xA))
+            if (!reader->ReadLine(lineBuffer, 0x400, 0xA))
                 break;
             ++linesRead;
-            if (v64[0] != 0xD && v64[0] != 0x23) {
-                v7->ReadLine(v65, 0x400, 0xA);
-                uint16_t boneId = atoi(v65);  // src: GUESS (low)
-                v7->ReadLine(v61, 0x40, 0xA);
-                float weight = atof(v61);  // src: GUESS (medium)
-                v7->ReadLine(v61, 0x40, 0xA);
-                v7->ReadLine(v61, 0x40, 0xA);
-                v7->ReadLine(v61, 0x40, 0xA);
-                int v47 = linesRead + 5;
-                int v19 = atoi(v61);
+            if (lineBuffer[0] != 0xD && lineBuffer[0] != 0x23) {
+                reader->ReadLine(boneText, 0x400, 0xA);
+                uint16_t boneId = atoi(boneText);  // src: GUESS (low)
+                reader->ReadLine(numberText, 0x40, 0xA);
+                float weight = atof(numberText);  // src: GUESS (medium)
+                reader->ReadLine(numberText, 0x40, 0xA);
+                reader->ReadLine(numberText, 0x40, 0xA);
+                reader->ReadLine(numberText, 0x40, 0xA);
+                int nextLineMark = linesRead + 5;
+                int entryTotal = atoi(numberText);
                 unsigned int entryCount = 0;  // src: GUESS (medium)
-                if (v19 >= 0)
-                    entryCount = v19;
+                if (entryTotal >= 0)
+                    entryCount = entryTotal;
                 unsigned int bucketCount;  // src: GUESS (medium)
                 if (entryCount) {
                     bucketCount = 1;
@@ -315,35 +316,35 @@ bool BSResourceNiBinaryStream::ReadClipGeneratorData(clib::BSTArray<void>* recor
                     table = nullptr;
                 tbl.table = table;
                 if (entryCount && table && bucketCount) {
-                    unsigned int v28 = bucketCount;
+                    unsigned int initCountdown = bucketCount;
                     ScatterEntry** pNext = &table[0].next;
                     do {
                         *pNext = nullptr;
                         pNext += 3;
-                        --v28;
-                    } while (v28);
+                        --initCountdown;
+                    } while (initCountdown);
                 }
 
-                u64 v48;
-                char v46[4];
+                u64 recordHandle;
+                char scratchFlag[4];
                 if (entryCount) {
-                    u64 v30 = entryCount;
-                    v47 += entryCount;
+                    u64 pairsLeft = entryCount;
+                    nextLineMark += entryCount;
                     do {
-                        v7->ReadLine(Str, 0x400, 0xA);
-                        char* v31 = strchr(Str, ':');
-                        char* v32 = v31;
-                        if (v31) {
-                            *v31 = ' ';
-                            float v33 = atof(v31);
-                            *(float*)&v48 = v33;
-                            *v32 = 0;
+                        reader->ReadLine(Str, 0x400, 0xA);
+                        char* colonPos = strchr(Str, ':');
+                        char* colonAlias = colonPos;
+                        if (colonPos) {
+                            *colonPos = ' ';
+                            float parsedLevel = atof(colonPos);
+                            *(float*)&recordHandle = parsedLevel;
+                            *colonAlias = 0;
                             if (AnimationClipDataSingleton_IsImportantEvent(Str)) {
                                 BSFixedString keyStr(Str);
-                                unsigned v52[4];
-                                BSCRC32_CRC_8Bytes(v52, (unsigned long long)keyStr.data);
+                                unsigned hashWords[4];
+                                BSCRC32_CRC_8Bytes(hashWords, (unsigned long long)keyStr.data);
                                 ScatterEntry* entry;
-                                if (table && (entry = &table[v52[0] & (bucketCount - 1)], entry->next != nullptr)) {
+                                if (table && (entry = &table[hashWords[0] & (bucketCount - 1)], entry->next != nullptr)) {
                                     while (entry->key != keyStr.data) {
                                         entry = entry->next;
                                         if ((void*)entry == sentinel)
@@ -351,74 +352,74 @@ bool BSResourceNiBinaryStream::ReadClipGeneratorData(clib::BSTArray<void>* recor
                                     }
                                 } else {
                                 insert_entry:
-                                    ((char (*)(char*, long long*, int*, void*))BSScatterTable_Insert_40c20)((char*)&tbl, (long long*)&keyStr.data, (int*)&v48, v46);
+                                    ((char (*)(char*, long long*, int*, void*))BSScatterTable_Insert_40c20)((char*)&tbl, (long long*)&keyStr.data, (int*)&recordHandle, scratchFlag);
                                     table = tbl.table;
                                     sentinel = tbl.sentinel;
                                     bucketCount = tbl.size;
                                 }
                             }
                         }
-                        --v30;
-                    } while (v30);
+                        --pairsLeft;
+                    } while (pairsLeft);
                     freeSlots = tbl.freeCount;
                 }
 
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 Struct_140541e60_rec* rec = (Struct_140541e60_rec*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10ULL * (bucketCount - freeSlots) + 8, 0, false);  // src: GUESS (medium)
-                char* v36 = nullptr;
+                char* builtRecord = nullptr;
                 if (rec) {
-                    v36 = (char*)rec;
-                    v48 = (u64)rec;
+                    builtRecord = (char*)rec;
+                    recordHandle = (u64)rec;
                     rec->unk00 = weight;
                     rec->unk04 = boneId;
                     rec->unk06 = bucketCount - freeSlots;
-                    Struct_140541e60_v37* v37 = (Struct_140541e60_v37*)&rec->unk08;
-                    ScatterEntry* v38 = nullptr;
-                    ScatterEntry* v39 = nullptr;
-                    ScatterEntry* v41 = nullptr;
+                    Struct_140541e60_v37* fixedCursor = (Struct_140541e60_v37*)&rec->unk08;
+                    ScatterEntry* scanEntry = nullptr;
+                    ScatterEntry* scanEnd = nullptr;
+                    ScatterEntry* scanLimit = nullptr;
                     if (table) {
-                        v39 = table + bucketCount;
-                        bool v40 = false;
-                        v38 = table;
+                        scanEnd = table + bucketCount;
+                        bool foundOccupied = false;
+                        scanEntry = table;
                         do {
-                            if (v38 >= v39)
+                            if (scanEntry >= scanEnd)
                                 break;
-                            if (v38->next)
-                                v40 = true;
+                            if (scanEntry->next)
+                                foundOccupied = true;
                             else
-                                ++v38;
-                        } while (!v40);
-                        v36 = (char*)v48;
-                        v41 = table + bucketCount;
+                                ++scanEntry;
+                        } while (!foundOccupied);
+                        builtRecord = (char*)recordHandle;
+                        scanLimit = table + bucketCount;
                     }
-                    for (; v38 != v41; ++v37) {
-                        Opaque_140541e60_v42* v42 = (Opaque_140541e60_v42*)InputEvent_QUserEvent_7eed0();
-                        BSFixedString_ctor_b1040((void**)v37, (void* const*)v42);
-                        if (v38) {
-                            BSFixedString_assign_b11e0((char**)v37, (char**)v38);
-                            v37->unk08 = v38->val;
+                    for (; scanEntry != scanLimit; ++fixedCursor) {
+                        Opaque_140541e60_v42* keySource = (Opaque_140541e60_v42*)InputEvent_QUserEvent_7eed0();
+                        BSFixedString_ctor_b1040((void**)fixedCursor, (void* const*)keySource);
+                        if (scanEntry) {
+                            BSFixedString_assign_b11e0((char**)fixedCursor, (char**)scanEntry);
+                            fixedCursor->unk08 = scanEntry->val;
                         }
                         do {
-                            ++v38;
-                        } while (v38 < v39 && !v38->next);
+                            ++scanEntry;
+                        } while (scanEntry < scanEnd && !scanEntry->next);
                     }
                 }
-                v48 = (u64)v36;
+                recordHandle = (u64)builtRecord;
                 {
-                    char* trimmed = StripTrailingWhitespace(v64);
+                    char* trimmed = StripTrailingWhitespace(lineBuffer);
                     char* v49_str;
-                    Opaque_140541e60_v44* v44 = (Opaque_140541e60_v44*)BSFixedString_ctor_b0f90(&v49_str, trimmed);
-                    BSTScatterTable_InsertOrAssign_408b0(owner + 8, v44, &v48, v46);
+                    Opaque_140541e60_v44* trimmedKey = (Opaque_140541e60_v44*)BSFixedString_ctor_b0f90(&v49_str, trimmed);
+                    BSTScatterTable_InsertOrAssign_408b0(owner + 8, trimmedKey, &recordHandle, scratchFlag);
                     BSFixedString_Release((clib::BSFixedString*)&v49_str);
                 }
-                v16 = true;
-                v7 = this;
-                linesRead = v47;
+                anyRead = true;
+                reader = this;
+                linesRead = nextLineMark;
             }
         } while (linesRead < maxLines);
     }
-    return v16;
+    return anyRead;
 }
 
 // sub_140f011e0  name: BSResourceNiBinaryStream::BSResourceNiBinaryStream  // src: LE_MAP (??0BSResourceNiBinaryStream@@QAE@PBD_NPAVLocation@BSResource@@@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: BSResourceNiBinaryStream::ctor)
@@ -437,6 +438,7 @@ void* BSResourceNiBinaryStream::ctor(void* path /* src: GUESS (high) */, bool wr
 }
 
 // sub_140f012f0  name: BSResourceNiBinaryStream::BSResourceNiBinaryStream  // src: LE_MAP (??0BSResourceNiBinaryStream@@QAE@ABV?$BSTSmartPointer@VStream@BSResource@@UBSTSmartPointerIntrusiveRefCount@@@@_N1@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f012f0 - BSResourceNiBinaryStream constructor over an existing stream
 // (*stream). Chains the base ctor, stamps the vtable, addrefs the stream
 // (lock-free +0x1000), sets the access-mode flags via CAS and, when buffering is
@@ -447,15 +449,15 @@ long long* BSResourceNiBinaryStream::Construct_140f012f0(Struct_1404271e0* strea
     NiBinaryStream_ctor(this);
     *((long long*)this) = (long long)vtbl_141a4acd0;
     *(long long*)&this->stream = (long long)stream->unk00;
-    BSResource__StreamBase* lVar3 = (BSResource__StreamBase*)stream->unk00;  // src: GUESS (low) (stream's shared-object pointer)
-    if (lVar3 != 0) {
+    BSResource__StreamBase* streamBase = (BSResource__StreamBase*)stream->unk00;  // src: GUESS (low) (stream's shared-object pointer)
+    if (streamBase != 0) {
         // addref: lock-free add of 0x1000 to the refcount field
-        int iVar4 = lVar3->flags;
-        int iVar5;
+        int observedFlags = streamBase->flags;
+        int casResult;
         do {
-            iVar5 = _InterlockedCompareExchange((long*)&lVar3->flags, iVar4 + 0x1000, iVar4);
-            bool changed = iVar5 != iVar4;
-            iVar4 = iVar5;
+            casResult = _InterlockedCompareExchange((long*)&streamBase->flags, observedFlags + 0x1000, observedFlags);
+            bool changed = casResult != observedFlags;
+            observedFlags = casResult;
             if (!changed)
                 break;
         } while (true);
@@ -469,46 +471,46 @@ long long* BSResourceNiBinaryStream::Construct_140f012f0(Struct_1404271e0* strea
     unsigned savedTlsFlags = *tlsFlags;  // src: GUESS (low)
     *tlsFlags = 10;
 
-    Struct_140f012f0_plVar6* plVar6 = (Struct_140f012f0_plVar6*)stream->unk00;
+    Struct_140f012f0_plVar6* bufferBlock = (Struct_140f012f0_plVar6*)stream->unk00;
     if (buffered == '\0') {
-        unsigned uVar7 = (writeMode == '\0') ? 8 : 0xe;
-        unsigned uVar2;
+        unsigned bufferSize = (writeMode == '\0') ? 8 : 0xe;
+        unsigned currentMode;
         do {
-            uVar2 = plVar6->unk10;
-        } while ((unsigned)_InterlockedCompareExchange((long*)&plVar6->unk10, uVar7 | uVar2, uVar2) != uVar2);
-        ((BSResource__Stream*)plVar6)->DoOpen();  // class: RECORDED (receiver seen in the original game)
+            currentMode = bufferBlock->unk10;
+        } while ((unsigned)_InterlockedCompareExchange((long*)&bufferBlock->unk10, bufferSize | currentMode, currentMode) != currentMode);
+        ((BSResource__Stream*)bufferBlock)->DoOpen();  // class: RECORDED (receiver seen in the original game)
     } else {
-        unsigned uVar7;
-        unsigned uVar2;
+        unsigned bufferSize;
+        unsigned currentMode;
         // set the buffered-access bit (0x8) via CAS
         do {
-            uVar2 = plVar6->unk10;
-        } while ((unsigned)_InterlockedCompareExchange((long*)&plVar6->unk10, uVar2 | 8, uVar2) != uVar2);
-        ((BSResource__Stream*)plVar6)->DoOpen();  // class: RECORDED (receiver seen in the original game)
+            currentMode = bufferBlock->unk10;
+        } while ((unsigned)_InterlockedCompareExchange((long*)&bufferBlock->unk10, currentMode | 8, currentMode) != currentMode);
+        ((BSResource__Stream*)bufferBlock)->DoOpen();  // class: RECORDED (receiver seen in the original game)
 
         if (writeMode == '\0' || (*(unsigned char*)((long long)stream->unk00 + 0x10) & 1) != 0) {
-            uVar7 = 0x10000;
+            bufferSize = 0x10000;
         } else {
-            uVar7 = *(unsigned*)((long long)stream->unk00 + 8);
-            if (uVar7 == 0)
+            bufferSize = *(unsigned*)((long long)stream->unk00 + 8);
+            if (bufferSize == 0)
                 goto LAB_1475;
         }
         // allocate buffer header (0x38 bytes) plus payload; try pool allocator first
         if (writeMode == '\0' ||
-            (plVar6 = (Struct_140f012f0_plVar6*)BSResource_ReadBuffer_Allocate(((unsigned long long)uVar7 + 0x38) & 0xffffffff),
-             plVar6 == 0)) {
-            plVar6 = (Struct_140f012f0_plVar6*)MemoryManager_Allocate_21170((unsigned long long)uVar7 + 0x38);
+            (bufferBlock = (Struct_140f012f0_plVar6*)BSResource_ReadBuffer_Allocate(((unsigned long long)bufferSize + 0x38) & 0xffffffff),
+             bufferBlock == 0)) {
+            bufferBlock = (Struct_140f012f0_plVar6*)MemoryManager_Allocate_21170((unsigned long long)bufferSize + 0x38);
         }
-        if (plVar6 != 0) {
-            *(long long*)&this->buffer = (long long)plVar6;
+        if (bufferBlock != 0) {
+            *(long long*)&this->buffer = (long long)bufferBlock;
             unsigned uVar2b = *(unsigned*)((long long)stream->unk00 + 0x10);
-            *(long long*)plVar6 = (long long)stream->unk00;
-            plVar6->unk08 = 0;
-            *(long long*)&plVar6->unk10 = 0;
-            plVar6->unk18 = 0;
-            plVar6->unk20 = uVar7;
-            plVar6->unk28 = (long long)((long long*)plVar6 + 7);
-            plVar6->unk30 = (uVar2b & 1) * 2;
+            *(long long*)bufferBlock = (long long)stream->unk00;
+            bufferBlock->unk08 = 0;
+            *(long long*)&bufferBlock->unk10 = 0;
+            bufferBlock->unk18 = 0;
+            bufferBlock->unk20 = bufferSize;
+            bufferBlock->unk28 = (long long)((long long*)bufferBlock + 7);
+            bufferBlock->unk30 = (uVar2b & 1) * 2;
         }
     }
 LAB_1475:

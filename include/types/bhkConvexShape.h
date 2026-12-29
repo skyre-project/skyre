@@ -110,7 +110,7 @@ struct bhkConvexShape : public bhkSphereRepShape {
     // flat union member was: const bhkConvexShape_vtbl* vtbl;              // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkConvexShape* DeletingDtor(char a2);       // sub_1402f9340
+    SKD_METHOD bhkConvexShape* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_1402f9340
     SKD_METHOD void** Destruct(__int64 extraArg /* src: GUESS (low) */);           // sub_141083bd0
     SKD_METHOD unsigned int* LoadBinary(BSStream* stream /* src: GUESS (medium) */);           // sub_141083c10
     SKD_METHOD long long SaveBinary_141083c90(NiStream* stream /* src: GUESS (medium) */); // sub_141083c90

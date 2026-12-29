@@ -501,10 +501,10 @@ struct LaunchData {
 
 // sub_14064b370  name: ChainExplosion::ChainExplosion  // src: LE_MAP (??0ChainExplosion@@QAE@AAUSpawnExplosionData@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // ChainExplosion constructor
-void* ChainExplosion::Construct(char* a2) {
+void* ChainExplosion::Construct(char* spawnData /* src: GUESS (medium) */) {
     SKD_FN(14064b370);  // src: GUESS (medium) (placement-new ctor target and source)
     __assume(this != nullptr);
-    return new ((void*)this) ChainExplosionObj(a2);
+    return new ((void*)this) ChainExplosionObj(spawnData);
 }
 
 // sub_14064b650  name: ChainExplosion::Update  // src: COMMONLIB (vtable slot 0xa3: void Update(float a_delta) override)

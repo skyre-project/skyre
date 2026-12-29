@@ -344,6 +344,7 @@ void ImageSpaceEffectGetHit::BorrowTextures(ImageSpaceEffectParam* param) {
 }
 
 // sub_1415831c0  name: ImageSpaceEffectGetHit::UpdateParams  // src: FNV_XBOX_PDB (vtable slot 0x7 of ImageSpaceEffectGetHit, by order between named slots)
+// locals: src: GUESS (confidence: medium) (named from their use)
 bool ImageSpaceEffectGetHit::UpdateParams(void* param) {
     SKD_FN(1415831c0);
     ImageSpaceShaderParam* effectParamObj = (ImageSpaceShaderParam*)((Struct_1415831c0_data*)this->effectParams.data)->unk18;  // src: GUESS (low)
@@ -352,21 +353,21 @@ bool ImageSpaceEffectGetHit::UpdateParams(void* param) {
     effectParamObj->SetPixelConstant(0, one, 0.0f, g_ImageSpaceEffectGetHit_UpdateParams_float * g_ImageSpaceEffectGetHit_UpdateParams_float_2, g_ImageSpaceEffectGetHit_UpdateParams_float_2);
     float angle = g_TES_UpdateCurrentGridCell_float * kFloat_0p001745328;  // src: GUESS (low)
     __m128 angleVec = sincosf_a8050(angle);  // src: GUESS (low) (returns vector from angle)
-    float r0 = _mm_cvtss_f32(angleVec);  // src: GUESS (low)
-    float r1 = _mm_cvtss_f32(_mm_shuffle_ps(angleVec, angleVec, 1));  // src: GUESS (low)
+    float sine = _mm_cvtss_f32(angleVec);  // src: GUESS (low)
+    float cosine = _mm_cvtss_f32(_mm_shuffle_ps(angleVec, angleVec, 1));  // src: GUESS (low)
     unsigned int u = 0x3F800000u;  // src: GUESS (medium) (bit pattern of 1.0f)
     float fone = *(float*)&u;  // src: GUESS (medium) (1.0f reinterpreted from bits)
-    effectParamObj->SetPixelConstant(1, r0 * scale, r1 * scale, fone, fone);
+    effectParamObj->SetPixelConstant(1, sine * scale, cosine * scale, fone, fone);
     ImageSpaceEffectBlur_fBlurRadius = kFloat_2_copy2;
     return 1;
 }
 
 // sub_1415832a0  name: ImageSpaceEffectGetHit::~ImageSpaceEffectGetHit  // src: FNV_XBOX_PDB (vtable slot 0x0 of ImageSpaceEffectGetHit, by order between named slots)
-// Calls sub_141582a80((ImageSpaceEffectGetHit*)a1); if (a2 & 1) calls sub_1415a743c(a1, 0xf8); returns a1.
-ImageSpaceEffectGetHit* ImageSpaceEffectGetHit::DeletingDtor(unsigned int a2) {
+// Calls sub_141582a80((ImageSpaceEffectGetHit*)a1); if (deleteFlags & 1) calls sub_1415a743c(a1, 0xf8); returns a1.
+ImageSpaceEffectGetHit* ImageSpaceEffectGetHit::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1415832a0);
     this->ReleaseMembers();
-    if (a2 & 1)
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0xf8);
     return this;
 }

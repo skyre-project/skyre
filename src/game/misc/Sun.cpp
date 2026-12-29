@@ -589,6 +589,7 @@ void Sun::ReleaseMembers() {
 }
 
 // sub_14041b290  name: Sun::Init  // src: COMMONLIB (vtable slot 0x2: void Init(NiNode* a_root) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14041b290: initializes sky sun/glare NiBillboardNodes, geometries, NiDirectionalLights, and shader properties
 void Sun::Init(NiNode* root /* src: COMMONLIB (Init parameter a_root) */) {
     SKD_FN(14041b290);
@@ -603,12 +604,12 @@ void Sun::Init(NiNode* root /* src: COMMONLIB (Init parameter a_root) */) {
     Opaque_14041b290_colorBuf0* colorBuf0;  // src: GUESS (low)
     Opaque_14041b290_colorBuf1* colorBuf1;  // src: GUESS (low)
 
-    // Sun base quad vertices (+/- d1 corners).
+    // Sun base quad vertices (+/- sunBaseSize corners).
     float* sunBaseVerts = *(float**)sub_140efb480((void**)&vertBuf0, 4, 4);  // src: GUESS (medium)
     float negOne = kFloat_Neg1;  // src: GUESS (medium)
-    float d1 = fSunBaseSize_Weather;  // src: GUESS (low)
-    sunBaseVerts[0] = d1 * negOne;
-    sunBaseVerts[1] = d1;
+    float sunBaseSize = fSunBaseSize_Weather;  // src: GUESS (low)
+    sunBaseVerts[0] = sunBaseSize * negOne;
+    sunBaseVerts[1] = sunBaseSize;
     *(uint32_t*)&sunBaseVerts[2] = 0;
     float d1_neg = fSunBaseSize_Weather * negOne;  // src: GUESS (low)
     sunBaseVerts[3] = d1_neg;
@@ -638,11 +639,11 @@ void Sun::Init(NiNode* root /* src: COMMONLIB (Init parameter a_root) */) {
     sunBaseUVs[10] = g_HighProcessData_ctor_float;
     sunBaseUVs[11] = g_HighProcessData_ctor_float_2;
 
-    // Glare quad vertices (+/- e1 corners).
+    // Glare quad vertices (+/- glareSize corners).
     float* glareVerts = *(float**)sub_140efb480((void**)&boundsBuf0, 4, 4);  // src: GUESS (medium)
-    float e1 = fSunGlareSize_Weather;  // src: GUESS (low)
-    glareVerts[0] = e1 * negOne;
-    glareVerts[1] = e1;
+    float glareSize = fSunGlareSize_Weather;  // src: GUESS (low)
+    glareVerts[0] = glareSize * negOne;
+    glareVerts[1] = glareSize;
     *(uint32_t*)&glareVerts[2] = 0;
     float e1_neg = fSunGlareSize_Weather * negOne;  // src: GUESS (low)
     glareVerts[3] = e1_neg;
@@ -800,6 +801,7 @@ void Sun::Init(NiNode* root /* src: COMMONLIB (Init parameter a_root) */) {
 }
 
 // sub_14041bd90  name: Sun::Update  // src: COMMONLIB (vtable slot 0x3: void Update(Sky* a_sky, float a_arg2) override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14041bd90: per-frame update of the sun/moon-style celestial driver (a1 = driver, a2 = settings/state, a3 = delta).
 // Runs under alloc tag 0x5D. Reads the current phase v8 = a2->0x1B0 and dispatches on the mode at a2+0x1BC:
 //  * mode 0, 1, 2: builds a 3x3 orientation from two angles -- the first/second angle come from the owner object
@@ -807,9 +809,9 @@ void Sun::Init(NiNode* root /* src: COMMONLIB (Init parameter a_root) */) {
 //    as Rz(first) * Ry(second) (sincos via sub_1415a8050, product via sub_1401d6580); with no source at all it stores a
 //    fixed -pi/4 tilt. The matrix goes to a1->0x38 (+0x48..+0x6C). Modes 1/2 also set bit 0 of the flags at +0xF4 of
 //    a1->0x18 and a1->0x10.
-//  * mode 3: refreshes the cached colour-ramp bytes, derives the fade window (v39..v42 around the two ramp midpoints),
-//    the blended intensity v43 / v50 (light colour scales), pushes them to the two light objects of a1->0x20/0x30
-//    (when their vfunc 0x10 reports DAT_143436648), computes the sweep angle v44, writes it to a1->0x8/0x18, builds
+//  * mode 3: refreshes the cached colour-ramp bytes, derives the fade window (sunriseFadeStart..v42 around the two ramp midpoints),
+//    the blended intensity sunIntensity / totalGlare (light colour scales), pushes them to the two light objects of a1->0x20/0x30
+//    (when their vfunc 0x10 reports DAT_143436648), computes the sweep angle sunAngle, writes it to a1->0x8/0x18, builds
 //    the direction vector (sub_1402b6540 normalise) into a1->0x38's matrix and advances the fade timer a1+0x48.
 // Finally copies the shared state blocks from a2 into a1->0x38 / a1->0x40 and returns a2->0x188 (rax at ret).
 unsigned Sun::Update_14041bd90(Sky* sky, float afSecondsPassed /* name src: FO4_PDB */) {
@@ -826,168 +828,168 @@ unsigned Sun::Update_14041bd90(Sky* sky, float afSecondsPassed /* name src: FO4_
         this->sunGlareNode->flags |= 1;
         this->sunBaseNode->flags |= 1;
     } else if (mode == 3) {
-        NiNode* o1 = this->root;
-        unsigned fl = o1->flags;
+        NiNode* sunRoot = this->root;
+        unsigned fl = sunRoot->flags;
         if (!((fl >> 5) & 1))
             fl |= 1;
         else
             fl &= 0xFFFFFFFEu;
-        o1->flags = fl;
+        sunRoot->flags = fl;
 
-        unsigned f2 = sky->flags;
-        if (f2 & 0x400) {
+        unsigned skyFlags = sky->flags;
+        if (skyFlags & 0x400) {
             char* p = (char*)sky->currentClimate;
             if (p) {
                 Sky_GetSunriseEnd_fcache = (float)(int)(unsigned char)p[0x79] * kInv6;
                 sky->flags &= ~0x400u;
-                f2 = sky->flags;
+                skyFlags = sky->flags;
             }
         }
-        float v32 = Sky_GetSunriseEnd_fcache;
-        if (f2 & 0x200) {
+        float sunriseEndHour = Sky_GetSunriseEnd_fcache;
+        if (skyFlags & 0x200) {
             char* p = (char*)sky->currentClimate;
             if (p) {
                 g_Sky_IsDaytime_float = (float)(int)(unsigned char)p[0x78] * kInv6;
                 sky->flags &= ~0x200u;
-                f2 = sky->flags;
+                skyFlags = sky->flags;
             }
         }
-        float v34 = (v32 + g_Sky_IsDaytime_float) * 0.5f;
-        if (f2 & 0x1000) {
+        float dayMidHour = (sunriseEndHour + g_Sky_IsDaytime_float) * 0.5f;
+        if (skyFlags & 0x1000) {
             char* p = (char*)sky->currentClimate;
             if (p) {
                 g_Sky_IsDaytime_float_2 = (float)(int)(unsigned char)p[0x7B] * kInv6;
                 sky->flags &= ~0x1000u;
-                f2 = sky->flags;
+                skyFlags = sky->flags;
             }
         }
-        float v36 = g_Sky_IsDaytime_float_2;
-        if (f2 & 0x800) {
+        float dayEndHour = g_Sky_IsDaytime_float_2;
+        if (skyFlags & 0x800) {
             char* p = (char*)sky->currentClimate;
             if (p) {
                 Sky_GetSunsetBegin_fcache = (float)(int)(unsigned char)p[0x7A] * kInv6;
                 sky->flags &= ~0x800u;
             }
         }
-        float v38 = (v36 + Sky_GetSunsetBegin_fcache) * 0.5f;
+        float sunsetMidHour = (dayEndHour + Sky_GetSunsetBegin_fcache) * 0.5f;
         float H = fSunAlphaTransTime * 0.5f;
-        float v39 = v34 - H;
-        float v40 = H + v34;
-        float v41 = v38 - H;
-        float v42 = H + v38;
+        float sunriseFadeStart = dayMidHour - H;
+        float sunriseFadeEnd = H + dayMidHour;
+        float sunsetFadeStart = sunsetMidHour - H;
+        float sunsetFadeEnd = H + sunsetMidHour;
 
-        float v43 = 1.0f;
-        float v44 = 0.0f;
-        if (v39 > currentHour || currentHour > v42) {
-            v43 = 0.0f;
-        } else if (v39 >= currentHour || currentHour >= v40) {
-            if (!(v41 >= currentHour) && !(currentHour >= v42)) v43 = 1.0f - (currentHour - v41) / (v42 - v41);
+        float sunIntensity = 1.0f;
+        float sunAngle = 0.0f;
+        if (sunriseFadeStart > currentHour || currentHour > sunsetFadeEnd) {
+            sunIntensity = 0.0f;
+        } else if (sunriseFadeStart >= currentHour || currentHour >= sunriseFadeEnd) {
+            if (!(sunsetFadeStart >= currentHour) && !(currentHour >= sunsetFadeEnd)) sunIntensity = 1.0f - (currentHour - sunsetFadeStart) / (sunsetFadeEnd - sunsetFadeStart);
         } else {
-            v43 = (currentHour - v39) / (v40 - v39);
+            sunIntensity = (currentHour - sunriseFadeStart) / (sunriseFadeEnd - sunriseFadeStart);
         }
 
-        TESWeather* l0 = sky->currentWeather;
-        TESWeather* l1 = sky->lastWeather;
-        float v47 = sky->currentWeatherPct;
-        float v48, v49;
-        if (l0)
-            v48 = ((float)(int)(unsigned char)(char)l0->data.sunGlare * kInv255) * (v47 * v43);
+        TESWeather* currentWeatherRef = sky->currentWeather;
+        TESWeather* lastWeatherRef = sky->lastWeather;
+        float weatherPct = sky->currentWeatherPct;
+        float currentGlare, v49;
+        if (currentWeatherRef)
+            currentGlare = ((float)(int)(unsigned char)(char)currentWeatherRef->data.sunGlare * kInv255) * (weatherPct * sunIntensity);
         else
-            v48 = v43;
-        if (l1)
-            v49 = ((float)(int)(unsigned char)(char)l1->data.sunGlare * kInv255) * ((1.0f - v47) * v43);
+            currentGlare = sunIntensity;
+        if (lastWeatherRef)
+            v49 = ((float)(int)(unsigned char)(char)lastWeatherRef->data.sunGlare * kInv255) * ((1.0f - weatherPct) * sunIntensity);
         else
             v49 = 0.0f;
-        float v50 = v49 + v48;
+        float totalGlare = v49 + currentGlare;
 
-        BSShaderProperty* c1 = this->sunBase->shaderProperty;
-        if (c1) {
-            if ((char*)((NiObject*)c1)->GetRTTI() == BSSkyShaderProperty_ms_RTTI) {
-                char* c2 = (char*)this->sunBase->shaderProperty;
-                if (c2) {
+        BSShaderProperty* sunShaderProp = this->sunBase->shaderProperty;
+        if (sunShaderProp) {
+            if ((char*)((NiObject*)sunShaderProp)->GetRTTI() == BSSkyShaderProperty_ms_RTTI) {
+                char* sunShaderPtr = (char*)this->sunBase->shaderProperty;
+                if (sunShaderPtr) {
                     float k = fSunBoost_Weather;
                     float vec[4];
                     vec[0] = k * sky->skyColor[5].red;
                     vec[1] = k * sky->skyColor[5].green;
                     vec[2] = k * sky->skyColor[5].blue;
-                    vec[3] = v43;
-                    memcpy((char*)&((BSSkyShaderProperty*)c2)->kBlendColor.red, vec, 0x10);
+                    vec[3] = sunIntensity;
+                    memcpy((char*)&((BSSkyShaderProperty*)sunShaderPtr)->kBlendColor.red, vec, 0x10);
                 }
             }
         }
-        c1 = this->sunGlare->shaderProperty;
-        if (c1) {
-            if ((char*)((NiObject*)c1)->GetRTTI() == BSSkyShaderProperty_ms_RTTI) {
-                char* c2 = (char*)this->sunGlare->shaderProperty;
-                if (c2) {
+        sunShaderProp = this->sunGlare->shaderProperty;
+        if (sunShaderProp) {
+            if ((char*)((NiObject*)sunShaderProp)->GetRTTI() == BSSkyShaderProperty_ms_RTTI) {
+                char* sunShaderPtr = (char*)this->sunGlare->shaderProperty;
+                if (sunShaderPtr) {
                     float k = fSunGlareMultiplier_Weather;
                     float x = sky->skyColor[15].red;
                     float y = sky->skyColor[15].green;
                     float z = sky->skyColor[15].blue;
-                    ((BSSkyShaderProperty*)c2)->kBlendColor.red = x * k;
-                    ((BSSkyShaderProperty*)c2)->kBlendColor.green = y * k;
-                    ((BSSkyShaderProperty*)c2)->kBlendColor.blue = z * k;
-                    ((BSSkyShaderProperty*)c2)->kBlendColor.alpha = v50;
+                    ((BSSkyShaderProperty*)sunShaderPtr)->kBlendColor.red = x * k;
+                    ((BSSkyShaderProperty*)sunShaderPtr)->kBlendColor.green = y * k;
+                    ((BSSkyShaderProperty*)sunShaderPtr)->kBlendColor.blue = z * k;
+                    ((BSSkyShaderProperty*)sunShaderPtr)->kBlendColor.alpha = totalGlare;
                 }
             }
         }
         g_Sun_Update_float_6[0] = sky->skyColor[5].red;
         g_Sun_Update_float_6[1] = sky->skyColor[5].green;
         g_Sun_Update_float_6[2] = sky->skyColor[5].blue;
-        g_Sun_Update_float_6[3] = v43;
+        g_Sun_Update_float_6[3] = sunIntensity;
 
         float Nm[9];
         for (int i = 0; i < 8; ++i) Nm[i] = NiMatrix3_IDENTITY[i];
         float edi = g_Sun_Update_float_2;
         float K2 = fSunXExtreme;
-        float v66 = 0.0f;
+        float sweepOffset = 0.0f;
         bool via57 = false;
-        if (v39 >= currentHour) {
-            if (!(currentHour >= v42)) {
-                if (currentHour > v39) {
-                    // v44 stays 0
+        if (sunriseFadeStart >= currentHour) {
+            if (!(currentHour >= sunsetFadeEnd)) {
+                if (currentHour > sunriseFadeStart) {
+                    // sunAngle stays 0
                 } else {
-                    v66 = (24.0f - v42) + currentHour;
+                    sweepOffset = (24.0f - sunsetFadeEnd) + currentHour;
                     via57 = true;
                 }
             } else {
-                v66 = currentHour - v42;
+                sweepOffset = currentHour - sunsetFadeEnd;
                 via57 = true;
             }
         } else {
-            if (!(currentHour >= v42)) {
-                float t = (currentHour - v39) / (v42 - v39);  // src: GUESS (low)
-                float v65 = 1.0f - (t + t);
-                v44 = v65 * K2;
+            if (!(currentHour >= sunsetFadeEnd)) {
+                float t = (currentHour - sunriseFadeStart) / (sunsetFadeEnd - sunriseFadeStart);  // src: GUESS (low)
+                float sweepFraction = 1.0f - (t + t);
+                sunAngle = sweepFraction * K2;
             } else {
-                v66 = currentHour - v42;
+                sweepOffset = currentHour - sunsetFadeEnd;
                 via57 = true;
             }
         }
         if (via57) {
-            float d = 24.0f - (v42 - v39);
-            float v65 = (v66 / d + v66 / d) - 1.0f;
-            v44 = v65 * K2;
+            float d = 24.0f - (sunsetFadeEnd - sunriseFadeStart);
+            float sweepFraction = (sweepOffset / d + sweepOffset / d) - 1.0f;
+            sunAngle = sweepFraction * K2;
         }
 
         float K3 = fSunYExtreme;
-        float v68 = Fabs(K2) - Fabs(v44);
-        NiNode* p8 = this->root;
-        p8->local.translate.x = v44;
-        p8->local.translate.y = K3;
-        p8->local.translate.z = v68;
-        NiBillboardNode* p18 = this->sunGlareNode;
-        p18->local.translate.x = v44;
-        p18->local.translate.y = K3;
-        p18->local.translate.z = v68;
-        g_Sun_Update_float_3[0] = v44;
+        float depthOffset = Fabs(K2) - Fabs(sunAngle);
+        NiNode* rootTarget = this->root;
+        rootTarget->local.translate.x = sunAngle;
+        rootTarget->local.translate.y = K3;
+        rootTarget->local.translate.z = depthOffset;
+        NiBillboardNode* glareNodeObj = this->sunGlareNode;
+        glareNodeObj->local.translate.x = sunAngle;
+        glareNodeObj->local.translate.y = K3;
+        glareNodeObj->local.translate.z = depthOffset;
+        g_Sun_Update_float_3[0] = sunAngle;
         g_Sun_Update_float_3[1] = K3;
-        g_Sun_Update_float_3[2] = v68;
+        g_Sun_Update_float_3[2] = depthOffset;
 
-        float v71 = Neg(fSunDirXExtreme / fSunXExtreme);
+        float dirScale = Neg(fSunDirXExtreme / fSunXExtreme);
         float dir[4];
-        dir[0] = v71 * v44;
-        dir[1] = fSunYExtreme * v71;
+        dir[0] = dirScale * sunAngle;
+        dir[1] = fSunYExtreme * dirScale;
         dir[2] = fSunZExtreme;
         NiPoint3_Unitize(dir);
         float x = dir[0], y = dir[1], z = dir[2];
@@ -1009,40 +1011,40 @@ unsigned Sun::Update_14041bd90(Sky* sky, float afSecondsPassed /* name src: FO4_
         if (!G || G->objRoot == nullptr) {
             this->sunBaseNode->flags &= ~1u;
         } else {
-            float v77 = fSunReduceGlareSpeed * afSecondsPassed;
-            bool v78 = Sun_GetSunOcclusionPercent(this) >= 1.0f;
+            float glareStep = fSunReduceGlareSpeed * afSecondsPassed;
+            bool fullyOccluded = Sun_GetSunOcclusionPercent(this) >= 1.0f;
             float r = Sun_GetSunOcclusionPercent(this);
-            float v80 = (1.0f - r) * (1.0f - r);
+            float occlusionSq = (1.0f - r) * (1.0f - r);
             *(char*)&this->doOcclusionTests = 0;
             float K7 = fSunMinimumGlareScale;
             bool skipAbs = false;
-            float v82 = 0.0f;
-            if (v78 || !(v80 >= K7)) {
-                NiBillboardNode* o18 = this->sunGlareNode;
-                float diff = this->glareScale - v77;
+            float glareTarget = 0.0f;
+            if (fullyOccluded || !(occlusionSq >= K7)) {
+                NiBillboardNode* glareBillboard = this->sunGlareNode;
+                float diff = this->glareScale - glareStep;
                 if (!(diff >= K7)) {
-                    o18->flags |= 1;
+                    glareBillboard->flags |= 1;
                     *(unsigned int*)&this->glareScale = 0;
                     skipAbs = true;
                 } else {
-                    o18->flags &= ~1u;
-                    v82 = this->glareScale - v77;
-                    this->glareScale = v82;
+                    glareBillboard->flags &= ~1u;
+                    glareTarget = this->glareScale - glareStep;
+                    this->glareScale = glareTarget;
                 }
             } else {
                 float cur = this->glareScale;
-                float v81 = cur + v77;
-                if (v81 >= v80 || cur >= v80)
-                    this->glareScale = v80;
+                float glareNext = cur + glareStep;
+                if (glareNext >= occlusionSq || cur >= occlusionSq)
+                    this->glareScale = occlusionSq;
                 else
-                    this->glareScale = v81;
+                    this->glareScale = glareNext;
                 this->sunGlareNode->flags &= ~1u;
-                v82 = this->glareScale;
+                glareTarget = this->glareScale;
             }
-            if (!skipAbs) this->sunGlareNode->local.scale = Fabs(v82);
-            NiBillboardNode* o18 = this->sunGlareNode;
-            unsigned ff = o18->flags;
-            if (!((ff >> 5) & 1)) o18->flags = ff | 1;
+            if (!skipAbs) this->sunGlareNode->local.scale = Fabs(glareTarget);
+            NiBillboardNode* glareBillboard = this->sunGlareNode;
+            unsigned ff = glareBillboard->flags;
+            if (!((ff >> 5) & 1)) glareBillboard->flags = ff | 1;
             this->sunBaseNode->flags &= ~1u;
         }
     }
@@ -1060,20 +1062,20 @@ unsigned Sun::Update_14041bd90(Sky* sky, float afSecondsPassed /* name src: FO4_
     *(long long*)&((NiDirectionalLight*)t)->effectColor = *(long long*)&sky->skyColor[9].red;
     ((NiDirectionalLight*)t)->effectColor.blue = sky->skyColor[9].blue;
     NiDirectionalLight* src = this->light;
-    NiDirectionalLight* d40 = this->cloudLight;
-    memcpy(&(*(unsigned char(*)[16])(&d40->local.rotate.entry[0])), &src->local, 0x10);
-    memcpy(&(*(unsigned char(*)[16])(&d40->local.rotate.entry[1][1])), &src->local.rotate.entry[1][1], 0x10);
-    d40->local.rotate.entry[2][2] = src->local.rotate.entry[2][2];
-    d40 = this->cloudLight;
-    (*(long long*)&d40->ambient.red) = *(long long*)&sky->skyColor[11].red;
-    d40->ambient.blue = sky->skyColor[11].blue;
-    d40 = this->cloudLight;
-    (*(long long*)&(*(unsigned char(*)[8])(&d40->diffuse.red))) = *(long long*)&sky->skyColor[10].red;
-    d40->diffuse.blue = sky->skyColor[10].blue;
-    d40 = this->cloudLight;
-    (*(long long*)&d40->radius.x) = *(long long*)&sky->sunSpecularColor.red;
+    NiDirectionalLight* cloudLightObj = this->cloudLight;
+    memcpy(&(*(unsigned char(*)[16])(&cloudLightObj->local.rotate.entry[0])), &src->local, 0x10);
+    memcpy(&(*(unsigned char(*)[16])(&cloudLightObj->local.rotate.entry[1][1])), &src->local.rotate.entry[1][1], 0x10);
+    cloudLightObj->local.rotate.entry[2][2] = src->local.rotate.entry[2][2];
+    cloudLightObj = this->cloudLight;
+    (*(long long*)&cloudLightObj->ambient.red) = *(long long*)&sky->skyColor[11].red;
+    cloudLightObj->ambient.blue = sky->skyColor[11].blue;
+    cloudLightObj = this->cloudLight;
+    (*(long long*)&(*(unsigned char(*)[8])(&cloudLightObj->diffuse.red))) = *(long long*)&sky->skyColor[10].red;
+    cloudLightObj->diffuse.blue = sky->skyColor[10].blue;
+    cloudLightObj = this->cloudLight;
+    (*(long long*)&cloudLightObj->radius.x) = *(long long*)&sky->sunSpecularColor.red;
     unsigned retVal = *(unsigned int*)&sky->sunSpecularColor.blue;  // src: GUESS (high) returned in rax
-    *(unsigned int*)&d40->radius.z = retVal;
+    *(unsigned int*)&cloudLightObj->radius.z = retVal;
     core1_tlsAllocTag = savedTag;
     return retVal;  // src: GUESS (low)
 }
@@ -1103,10 +1105,10 @@ void Sun::CalculateSunGlare(unsigned int queryFlags /* src: GUESS (low) */, BSSh
 
 // sub_14041cca0  name: Sun::~Sun  // src: COMMONLIB (vtable slot 0x0: ~Sun() override)
 // sub_14041cca0: scalar deleting destructor (base dtor, then sized free of 0x58 bytes if flag bit 0 set), returns this
-Sun* Sun::DeletingDtor(unsigned int a2) {
+Sun* Sun::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14041cca0);
     this->ReleaseMembers();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x58);
     return this;
 }

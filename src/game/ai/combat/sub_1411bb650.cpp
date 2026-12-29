@@ -160,6 +160,7 @@ struct VolumePtr {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1411bb650(Pathing* self /* src: GUESS (low) */, Struct_1411bb650_srcRef* srcRef /* src: GUESS (medium) */, Struct_1411bb650_items* items /* src: GUESS (medium) */, Struct_1411bb650_weights* weights /* src: GUESS (low) */) {
     TagScope tag(0x4E);  // src: GUESS (medium)
     bool result;  // src: GUESS (high)
@@ -173,16 +174,16 @@ extern "C" bool sub_1411bb650(Pathing* self /* src: GUESS (low) */, Struct_1411b
             if (weights) {
                 intptr_t off = 0;  // src: GUESS (medium)
                 do {
-                    float f1 = *(float*)((char*)weights->unk08 + off);  // src: GUESS (medium)
-                    float f0 = srcRef->ptr->unk74;  // src: GUESS (medium)
-                    ((BSPathing*)self)->ComputeLineOfSightMapForLocation((Struct_1411bb8d0*)(items->unk08)[(intptr_t)i].unk00, (Struct_141203070**)&vol.p, true, f0, f1);
+                    float lineWeight = *(float*)((char*)weights->unk08 + off);  // src: GUESS (medium)
+                    float lineScale = srcRef->ptr->unk74;  // src: GUESS (medium)
+                    ((BSPathing*)self)->ComputeLineOfSightMapForLocation((Struct_1411bb8d0*)(items->unk08)[(intptr_t)i].unk00, (Struct_141203070**)&vol.p, true, lineScale, lineWeight);
                     ++i;
                     off += 4;
                 } while (i < count);
             } else {
                 for (i = 0; i < count; ++i) {
-                    float f0 = srcRef->ptr->unk74;  // src: GUESS (medium)
-                    ((BSPathing*)self)->ComputeLineOfSightMapForLocation((Struct_1411bb8d0*)(items->unk08)[(intptr_t)i].unk00, (Struct_141203070**)&vol.p, true, f0, -1.0f);
+                    float lineScale = srcRef->ptr->unk74;  // src: GUESS (medium)
+                    ((BSPathing*)self)->ComputeLineOfSightMapForLocation((Struct_1411bb8d0*)(items->unk08)[(intptr_t)i].unk00, (Struct_141203070**)&vol.p, true, lineScale, -1.0f);
                 }
             }
         }

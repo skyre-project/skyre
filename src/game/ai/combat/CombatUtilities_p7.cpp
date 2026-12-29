@@ -652,29 +652,30 @@ float CombatUtilities::FindAngleOfProjectile_1408677c0(TESObjectREFR* self, floa
 }
 
 // sub_140867c20  name: CombatUtilities::GetProjectileMaximumRange  // src: FO4_PDB (?GetProjectileMaximumRange@CombatUtilities@@SAMPEAVBGSProjectile@@M@Z, matched within its source file (tools: small pool), confidence: medium: score 15.2, gap 9.8)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140867c20: computes (v^2) / (DAT_143254bc0 * decel) or returns cached value at +0x8C
 // static
-float CombatUtilities::GetProjectileMaximumRange(void* a1__p, float a2) {
+float CombatUtilities::GetProjectileMaximumRange(void* a1__p, float launchSpeed /* src: GUESS (medium) */) {
     SKD_FN(140867c20);
-    const Struct_140867c20_a1* a1 = (const Struct_140867c20_a1*)a1__p;
-    if (((const uint8_t)a1->unk80 & 1) == 0) {
-        uint32_t flags = *(const uint32_t*)&a1->unk80;
+    const Struct_140867c20_a1* projectileData = (const Struct_140867c20_a1*)a1__p;
+    if (((const uint8_t)projectileData->unk80 & 1) == 0) {
+        uint32_t flags = *(const uint32_t*)&projectileData->unk80;
         if ((flags & 0x7F0000) != 0x80000) {
             float decel;
             if ((uint8_t)(flags >> 17) & 1) {
                 decel = 1.0f;
             } else {
-                decel = a1->unk84;
+                decel = projectileData->unk84;
                 if (decel <= 0.0f)
-                    return a1->unk8C;
+                    return projectileData->unk8C;
             }
             float denom = CombatUtilities_fWorldGravity * decel;
-            if (a2 == 0.0f)
-                a2 = a1->unk88;
-            return (a2 * a2) / denom;
+            if (launchSpeed == 0.0f)
+                launchSpeed = projectileData->unk88;
+            return (launchSpeed * launchSpeed) / denom;
         }
     }
-    return a1->unk8C;
+    return projectileData->unk8C;
 }
 
 // sub_140868f20  name: CombatUtilities::CanActorExistInTargetSpace  // src: FO4_PDB (CombatUtilities::CanActorExistInTargetSpace, Diaphora partial match (Local affinity, ratio 0.846), agrees with candidate rank 1)
@@ -932,17 +933,17 @@ float CombatUtilities::CalculateVelocityAngle(Actor* self /* src: GUESS (medium)
 // sub_14086ac60  name: CombatUtilities::CheckEncounterZoneBoundary  // src: FO4_PDB (CombatUtilities::CheckEncounterZoneBoundary, exact hash of the masked bytes, unique on both sides)
 // sub_14086ac60: compares two pointers (defaulting null to DAT_1431a5728) or checks bit 2 of byte at +0x32
 // static
-bool CombatUtilities::CheckEncounterZoneBoundary(char* a1, BGSEncounterZone* encounterZone) {
+bool CombatUtilities::CheckEncounterZoneBoundary(char* zoneOwner /* src: GUESS (medium) */, BGSEncounterZone* encounterZone) {
     SKD_FN(14086ac60);  // src: GUESS (confidence: low) (read off the code: a2 -> BGSEncounterZone)
     char* def = BGSEncounterZone_pNoZone;
-    if (!a1)
-        a1 = def;
+    if (!zoneOwner)
+        zoneOwner = def;
     if (!encounterZone)
         encounterZone = (BGSEncounterZone*)def;
     bool res = false;
-    if (a1 == (char*)encounterZone)
+    if (zoneOwner == (char*)encounterZone)
         return true;
-    if (((signed char)a1[0x32] >> 2) & 1)
+    if (((signed char)zoneOwner[0x32] >> 2) & 1)
         res = true;
     return res;
 }
@@ -1295,9 +1296,9 @@ bool CombatUtilities::IsOffensiveItem(void* self__p) {
 // sub_14086aa30  name: CombatUtilities::IsStaggeredOrRecoiling  // src: GUESS (confidence: high) (tests the bit "staggered" (13) and the recoil state 2 (bits 10 and 11) of the second word of the actor state; the combat code uses the opening)
 // Checks bit 13 or bits [11:10] == 2 in the flags field at +0xCC.
 // static
-bool CombatUtilities::IsStaggeredOrRecoiling(const Actor* a1) {
+bool CombatUtilities::IsStaggeredOrRecoiling(const Actor* actorRef /* src: GUESS (medium) */) {
     SKD_FN(14086aa30);
-    uint32_t v = (const uint32_t)a1->actorState2.weaponState;
+    uint32_t v = (const uint32_t)actorRef->actorState2.weaponState;
     if ((uint8_t)(v >> 13) & 1)
         return true;
     return (v & 0xC00) == 0x800;

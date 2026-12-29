@@ -202,6 +202,7 @@ BSTempEffectGeometryDecal* BSTempEffectGeometryDecal::Construct_1404aae60() {
 }
 
 // sub_1404aaed0  name: BSTempEffectGeometryDecal::BSTempEffectGeometryDecal  // src: FO4_PDB (order: between 1404aae60 and 1404acc30; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 904, here 853)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404aaed0: BSTempEffectGeometryDecal constructor (this, cell, lifetime, decal request, target geometry, -, -, width, -,
 // flags). Base ctor sub_1404a9860, then the request's two qwords (+0x38 / +0x40), the target (+0x38) and its +0x30 object
 // (+0x40) as counted pointers, and three values in the target's local space (rows of the target's world rotation at
@@ -246,10 +247,10 @@ BSTempEffectGeometryDecal* BSTempEffectGeometryDecal::Construct_1404aaed0(TESObj
     Mat4 inv = InvertMatrix4(scratch, m);  // src: GUESS (medium)
 
     __m128 v = LoadVec3((char*)&((Struct_1401ff3d0*)request)->unk0C);  // src: GUESS (low)
-    __m128 t2 = _mm_mul_ps(_mm_shuffle_ps(v, v, 0xAA), inv.r2);  // src: GUESS (low)
-    __m128 t1 = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), inv.r1);  // src: GUESS (low)
-    __m128 t0 = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), inv.r0);  // src: GUESS (low)
-    __m128 res1 = _mm_add_ps(inv.r3, _mm_add_ps(_mm_add_ps(t1, t0), t2));  // src: GUESS (low)
+    __m128 scaledRowZ = _mm_mul_ps(_mm_shuffle_ps(v, v, 0xAA), inv.r2);  // src: GUESS (low)
+    __m128 scaledRowY = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), inv.r1);  // src: GUESS (low)
+    __m128 scaledRowX = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), inv.r0);  // src: GUESS (low)
+    __m128 res1 = _mm_add_ps(inv.r3, _mm_add_ps(_mm_add_ps(scaledRowY, scaledRowX), scaledRowZ));  // src: GUESS (low)
     StoreVec3((Struct_1404aae60_StoreVec3_p*)&this->direction, res1);
 
     __declspec(align(16)) __m128 bMat[4];  // src: GUESS (low)
@@ -268,12 +269,12 @@ BSTempEffectGeometryDecal* BSTempEffectGeometryDecal::Construct_1404aaed0(TESObj
     StoreVec3((Struct_1404aae60_StoreVec3_p*)&this->rotation.entry[1], prod.r[1]);
     StoreVec3((Struct_1404aae60_StoreVec3_p*)&this->rotation.entry[2], prod.r[2]);
 
-    __m128 p0 = LoadVec3(request);  // src: GUESS (low)
-    __m128 diff = _mm_sub_ps(_mm_setzero_ps(), _mm_sub_ps(p0, nodePos));  // src: GUESS (low)
-    __m128 d2 = _mm_mul_ps(_mm_shuffle_ps(diff, diff, 0xAA), inv.r2);  // src: GUESS (low)
-    __m128 d1 = _mm_mul_ps(_mm_shuffle_ps(diff, diff, 0x55), inv.r1);  // src: GUESS (low)
-    __m128 d0 = _mm_mul_ps(_mm_shuffle_ps(diff, diff, 0x00), inv.r0);  // src: GUESS (low)
-    __m128 res2 = _mm_add_ps(inv.r3, _mm_add_ps(_mm_add_ps(d1, d0), d2));  // src: GUESS (low)
+    __m128 requestPos = LoadVec3(request);  // src: GUESS (low)
+    __m128 diff = _mm_sub_ps(_mm_setzero_ps(), _mm_sub_ps(requestPos, nodePos));  // src: GUESS (low)
+    __m128 diffRowZ = _mm_mul_ps(_mm_shuffle_ps(diff, diff, 0xAA), inv.r2);  // src: GUESS (low)
+    __m128 diffRowY = _mm_mul_ps(_mm_shuffle_ps(diff, diff, 0x55), inv.r1);  // src: GUESS (low)
+    __m128 diffRowX = _mm_mul_ps(_mm_shuffle_ps(diff, diff, 0x00), inv.r0);  // src: GUESS (low)
+    __m128 res2 = _mm_add_ps(inv.r3, _mm_add_ps(_mm_add_ps(diffRowY, diffRowX), diffRowZ));  // src: GUESS (low)
     StoreVec3((Struct_1404aae60_StoreVec3_p*)&this->origin, res2);
     return this;
 }
@@ -515,10 +516,10 @@ LABEL_29:
 }
 
 // sub_1404adc40  name: BSTempEffectGeometryDecal::~BSTempEffectGeometryDecal  // src: COMMONLIB (vtable slot 0x0: ~BSTempEffectGeometryDecal() override)
-BSTempEffectGeometryDecal* BSTempEffectGeometryDecal::DeletingDtor(unsigned int a2) {
+BSTempEffectGeometryDecal* BSTempEffectGeometryDecal::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1404adc40);
     this->ReleaseResources();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0xb8);
     return this;
 }

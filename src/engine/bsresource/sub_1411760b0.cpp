@@ -80,6 +80,7 @@ __forceinline unsigned SleepStep(unsigned& n) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_1411760b0(Struct_1411760b0_mgr* mgr /* src: GUESS (low) */, long long flag /* src: GUESS (low) */,
                                             Struct_1411760b0* entry /* src: GUESS (medium) */, s64* slotRef /* src: GUESS (medium) */,
                                             Opaque_1411760b0_src* src /* src: GUESS (low) */) {
@@ -92,13 +93,13 @@ extern "C" unsigned long long sub_1411760b0(Struct_1411760b0_mgr* mgr /* src: GU
 
     for (;;) {
         for (;;) {
-            unsigned v12 = state & 0x70000000;
-            stateBits = v12;
-            if (v12 == 0 || v12 == 0x50000000 || v12 == 0x20000000 || v12 == 0x10000000)
+            unsigned stateField = state & 0x70000000;
+            stateBits = stateField;
+            if (stateField == 0 || stateField == 0x50000000 || stateField == 0x20000000 || stateField == 0x10000000)
                 break;
-            if (((v12 - 0x30000000) & 0xEFFFFFFF) == 0)
+            if (((stateField - 0x30000000) & 0xEFFFFFFF) == 0)
                 goto L58;
-            if (v12 == 0x70000000) {
+            if (stateField == 0x70000000) {
                 Sleep(SleepStep(sleepCount));
                 state = entry->unk0C;
             }
@@ -133,7 +134,7 @@ extern "C" unsigned long long sub_1411760b0(Struct_1411760b0_mgr* mgr /* src: GU
     }
 
     {
-        long long v46 = 0;
+        long long resourceName = 0;
         unsigned long long oldPayload = entry->unk10;  // src: GUESS (medium)
         if (oldPayload) {
             entry->unk10 = 0;
@@ -141,65 +142,65 @@ extern "C" unsigned long long sub_1411760b0(Struct_1411760b0_mgr* mgr /* src: GU
             if (oldPayload >= lo && oldPayload < lo + 0x400) {
                 BSFixedString_Release((void*)(oldPayload + 8));
                 BSFixedString_Release((void*)oldPayload);
-                unsigned v24 = 0;
+                unsigned spinCount = 0;
                 unsigned idx = _InterlockedExchangeAdd((volatile long*)&mgr->unk768, 1);
                 volatile long long* slot = &((volatile long long*)((Struct_1411760b0_lo_h*)lo)->unk400)[idx];
                 while (_InterlockedCompareExchange64(slot, oldPayload, 0)) {
-                    Sleep(SleepStep(v24));
+                    Sleep(SleepStep(spinCount));
                 }
                 _mm_mfence();
             }
         }
-        unsigned* v27 = provider;
+        unsigned* resourceStream = provider;
         if (!flag)
-            ((VCall)((const BSResource__Stream_vtbl*)(VT(v27)))->DoGetName)(v27, &v46);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((VCall)((const BSResource__Stream_vtbl*)(VT(resourceStream)))->DoGetName)(resourceStream, &resourceName);  // class: GUESS (confidence: medium) (read, not recorded)
         unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium)
         unsigned savedTag = *tlsTag;  // src: GUESS (medium)
         *tlsTag = 0x47;
-        unsigned* v28 = (unsigned*)sub_141177190();
+        unsigned* buffer = (unsigned*)sub_141177190();
         do {
-            long long cur = (long)v27[4];
-            if (cur == _InterlockedCompareExchange((volatile long*)&v27[4], cur | 8, cur))
+            long long cur = (long)resourceStream[4];
+            if (cur == _InterlockedCompareExchange((volatile long*)&resourceStream[4], cur | 8, cur))
                 break;
         } while (true);
-        unsigned* v30 = provider;
-        if (!((long long (*)(void*))((const BSResource__Stream_vtbl*)(VT(v30)))->DoOpen)(v30)) {  // class: GUESS (confidence: medium) (read, not recorded)
-            long long v45 = 0;
-            unsigned v31 = v30[2];
+        unsigned* streamHandle = provider;
+        if (!((long long (*)(void*))((const BSResource__Stream_vtbl*)(VT(streamHandle)))->DoOpen)(streamHandle)) {  // class: GUESS (confidence: medium) (read, not recorded)
+            long long bytesRead = 0;
+            unsigned dataSize = streamHandle[2];
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            unsigned* blk = (unsigned*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)v31 + 0x10, 0, 0);
-            v28 = blk;
+            unsigned* blk = (unsigned*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)dataSize + 0x10, 0, 0);
+            buffer = blk;
             if (blk) {
-                *blk = v31;
+                *blk = dataSize;
                 BSFixedString_ctor_b1040(blk + 2, src);
             }
-            unsigned* v34 = v28 + 4;
-            if (!*v28)
-                v34 = 0;
-            if (!(v27[4] & 1))
-                ((VCall)((const BSResource__Stream_vtbl*)(VT(v30)))->DoRead)(v30, v34, (unsigned long long)v31, &v45);  // class: GUESS (confidence: medium) (read, not recorded)
+            unsigned* dataBytes = buffer + 4;
+            if (!*buffer)
+                dataBytes = 0;
+            if (!(resourceStream[4] & 1))
+                ((VCall)((const BSResource__Stream_vtbl*)(VT(streamHandle)))->DoRead)(streamHandle, dataBytes, (unsigned long long)dataSize, &bytesRead);  // class: GUESS (confidence: medium) (read, not recorded)
             do {
-                long cur = v27[4];
-                if (cur == _InterlockedCompareExchange((volatile long*)&v27[4], cur & 0xFFFFFFF1, cur))
+                long cur = resourceStream[4];
+                if (cur == _InterlockedCompareExchange((volatile long*)&resourceStream[4], cur & 0xFFFFFFF1, cur))
                     break;
             } while (true);
-            ((VCall)((const BSResource__Stream_vtbl*)(VT(provider)))->DoClose)(provider, v34);  // class: GUESS (confidence: medium) (read, not recorded)
-            *v28 = v45;
+            ((VCall)((const BSResource__Stream_vtbl*)(VT(provider)))->DoClose)(provider, dataBytes);  // class: GUESS (confidence: medium) (read, not recorded)
+            *buffer = bytesRead;
         }
-        entry->unk28 = v28;
+        entry->unk28 = buffer;
         *tlsTag = savedTag;
-        unsigned v36 = 0x38000000;
+        unsigned resultBits = 0x38000000;
         if (((stateBits - 0x10000000) & 0xEFFFFFFF) != 0)
-            v36 = 0x30000000;
+            resultBits = 0x30000000;
         {
-            unsigned v37;
+            unsigned observedState;
             do {
-                v37 = newState;
-                newState = _InterlockedCompareExchange((volatile long*)&entry->unk0C, v36 | (newState & 0x7FFFFFF), newState);
-            } while (newState != v37);
+                observedState = newState;
+                newState = _InterlockedCompareExchange((volatile long*)&entry->unk0C, resultBits | (newState & 0x7FFFFFF), newState);
+            } while (newState != observedState);
         }
-        BSFixedString_Release(&v46);
+        BSFixedString_Release(&resourceName);
     }
 
 L58:

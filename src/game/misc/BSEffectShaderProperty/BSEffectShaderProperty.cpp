@@ -642,35 +642,35 @@ void* BSEffectShaderProperty::GetRenderPasses(BSGeometry* geometry /* src: GUESS
     if ((renderFlags & 0x10000) != 0) {
         ShadowSceneNode* activeShadowSceneNode = accumulator->activeShadowSceneNode;
         if (activeShadowSceneNode) {
-            unsigned char v39 = BSEffectShaderProperty_bShadowLightingEnabled[0];
+            unsigned char shadowLighting = BSEffectShaderProperty_bShadowLightingEnabled[0];
             unsigned int v34;
             char lights[40];
-            unsigned char v23 = sub_141569550((char*)this->lightData, (void**)lights, 5, &v34,
-                                              (char**)activeShadowSceneNode, (char*)this, v39, (char*)&v39, 0, 0);
-            BSRenderPass_SetLights((char*)pass, v23, lights);  // src: GUESS (low)
+            unsigned char lightCount = sub_141569550((char*)this->lightData, (void**)lights, 5, &v34,
+                                              (char**)activeShadowSceneNode, (char*)this, shadowLighting, (char*)&shadowLighting, 0, 0);
+            BSRenderPass_SetLights((char*)pass, lightCount, lights);  // src: GUESS (low)
             ((Struct_141529cb0_lightData*)this->lightData)->unk20 = 0;
         }
     }
     if (((geometry->flags >> 27) & 1) != 0 && (this->fadeNode->fadeStateFlags & 0x70) != 0x20) {
         BSRenderPass* renderPass = 0;
-        BSRenderPass* v25 = 0;
+        BSRenderPass* previousPass = 0;
         BSRenderPass* next = (BSRenderPass*)*(char**)passList;  // src: GUESS (low)
         BSRenderPass* passToClear = 0;
         if (next) {
             do {
-                BSRenderPass* v28 = (BSRenderPass*)BSShader_MakeRenderPass(BSEffectShader_pInstance, this, next->geometry, next->passEnum, 0, 0);
-                v28->extraParam = next->extraParam;
-                v28->LODMode = (this->fadeNode->meshLODLevels & 0xF) | 0x80;
-                v28->accumulationHint = 9;
+                BSRenderPass* newPass = (BSRenderPass*)BSShader_MakeRenderPass(BSEffectShader_pInstance, this, next->geometry, next->passEnum, 0, 0);
+                newPass->extraParam = next->extraParam;
+                newPass->LODMode = (this->fadeNode->meshLODLevels & 0xF) | 0x80;
+                newPass->accumulationHint = 9;
                 unsigned char numLights = next->numLights;
-                Struct_14151a160* v30 = (Struct_14151a160*)(numLights ? (char*)next->sceneLights : 0);
-                BSRenderPass_SetLights((char*)v28, numLights, (char*)v30);
+                Struct_14151a160* lightArray = (Struct_14151a160*)(numLights ? (char*)next->sceneLights : 0);
+                BSRenderPass_SetLights((char*)newPass, numLights, (char*)lightArray);
                 passToClear = next;
                 if (!renderPass)
-                    renderPass = v28;
-                if (v25)
-                    BSRenderPass_SetNext((char*)v25, (unsigned long long)v28);
-                v25 = v28;
+                    renderPass = newPass;
+                if (previousPass)
+                    BSRenderPass_SetNext((char*)previousPass, (unsigned long long)newPass);
+                previousPass = newPass;
                 next = next->next;
             } while (next);
             if (passToClear)
@@ -904,11 +904,11 @@ void BSEffectShaderProperty::SetMaterialAlpha(float value /* src: GUESS (medium)
 
 // sub_141529390  name: BSEffectShaderProperty::CopyMembers  // src: GUESS (confidence: medium) (copies self into dest via base call, then allocates a new light-data object for dest)
 // Calls sub_1414e72d0 under a TLS tag (0x1e), lazily allocating a 0x28-byte object into dest->lightData when self->lightData is set and dest->lightData is empty.
-void* BSEffectShaderProperty::CopyMembers_141529390(BSEffectShaderProperty* dest /* src: GUESS (medium) */, NiCloningProcess* arg3 /* src: GUESS (low) */) {
+void* BSEffectShaderProperty::CopyMembers_141529390(BSEffectShaderProperty* dest /* src: GUESS (medium) */, NiCloningProcess* cloningProcess /* src: GUESS (low) */) {
     SKD_FN(141529390);
     int* tagSlot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)(*(unsigned*)&g_tls_index) * 8) + 0x768);  // src: GUESS (medium)
     TagScope_141529390 tag(tagSlot);  // src: GUESS (low)  // RAII: restores the TLS tag on return
-    Struct_14152ac80* retval = (Struct_14152ac80*)BSShaderProperty_CopyMembers(this, dest, arg3);  // src: GUESS (medium)
+    Struct_14152ac80* retval = (Struct_14152ac80*)BSShaderProperty_CopyMembers(this, dest, cloningProcess);  // src: GUESS (medium)
     if (this->lightData != 0 && dest->lightData == 0) {
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));

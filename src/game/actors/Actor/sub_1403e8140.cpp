@@ -23,8 +23,8 @@ struct BSTArrHdr {
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];
 
-extern "C" void sub_1403e8140(Struct_1403e8140_a1* a1, Opaque_1403e8140_a2* a2) {
-    BSTArrHdr* arr = (BSTArrHdr*)&a1->unk410;
+extern "C" void sub_1403e8140(Struct_1403e8140_a1* listOwner /* src: GUESS (medium) */, Opaque_1403e8140_a2* entry /* src: GUESS (medium) */) {
+    BSTArrHdr* arr = (BSTArrHdr*)&listOwner->unk410;
     unsigned idx = 0xFFFFFFFF;
     unsigned n = arr->size;
     unsigned i = 0;
@@ -32,7 +32,7 @@ extern "C" void sub_1403e8140(Struct_1403e8140_a1* a1, Opaque_1403e8140_a2* a2) 
         do {
             if (idx != 0xFFFFFFFF) break;
             idx = i;
-            if (arr->data[i] != a2) idx = 0xFFFFFFFF;
+            if (arr->data[i] != entry) idx = 0xFFFFFFFF;
             i++;
         } while (i < n);
         if (idx != 0xFFFFFFFF) return;
@@ -40,6 +40,6 @@ extern "C" void sub_1403e8140(Struct_1403e8140_a1* a1, Opaque_1403e8140_a2* a2) 
     void* f[2];
     f[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f[1] = arr;
-    idx = BSTArrayBase_AddUninitialized(&a1->unk420, (IAllocatorFunctor*)f, arr->cap, 8);
-    if (idx != 0xFFFFFFFF) arr->data[idx] = a2;
+    idx = BSTArrayBase_AddUninitialized(&listOwner->unk420, (IAllocatorFunctor*)f, arr->cap, 8);
+    if (idx != 0xFFFFFFFF) arr->data[idx] = entry;
 }

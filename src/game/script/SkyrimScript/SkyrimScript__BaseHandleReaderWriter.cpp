@@ -20,18 +20,19 @@ SkyrimScript__BaseHandleReaderWriter* SkyrimScript__BaseHandleReaderWriter::Dest
 }
 
 // sub_1409ba880  name: SkyrimScript::BaseHandleReaderWriter::WriteHandle  // src: LE_MAP (?WriteHandle@BaseHandleReaderWriter@SkyrimScript@@UBE_NAAVBSStorage@@_K@Z, matched by vtable slot 0x2 of SkyrimScript::BaseHandleReaderWriter +2 more)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409ba880: conditional two-step predicate on a2/a3 followed by virtual dispatch at vtable+0x20 on a1.
 // sub_1409bb300 is Stream::WriteU16, so ctx is passed as the stream-like object for both writes.
 bool SkyrimScript__BaseHandleReaderWriter::WriteHandle_ba880(SaveStorageWrapper* ctx /* src: GUESS (low) */, unsigned long long packed /* src: GUESS (low) */) {
     SKD_FN(1409ba880);
-    unsigned lo32 = 0;  // src: GUESS (medium) low 32 bits of packed
+    unsigned formId = 0;  // src: GUESS (medium) low 32 bits of packed
     unsigned long long mid = 0;  // src: GUESS (medium) packed >> 32, truncated below
     // Only split the packed value when the high 16 bits are zero or flag bits 48/49 are set.
     if (!(packed >> 48) || (packed & 0x1000000000000ULL) != 0 || (packed & 0x2000000000000ULL) != 0) {
         mid = packed >> 32;
-        lo32 = packed;
+        formId = packed;
     }
-    return !Stream_WriteU16(ctx, packed >> 48) && !Stream_WriteU16(ctx, (unsigned short)mid) && ((unsigned char (*)(void*, void*, unsigned))(*(const SkyrimScript__BaseHandleReaderWriter_vtbl**)this)->WriteFormID)(this, ctx, lo32);
+    return !Stream_WriteU16(ctx, packed >> 48) && !Stream_WriteU16(ctx, (unsigned short)mid) && ((unsigned char (*)(void*, void*, unsigned))(*(const SkyrimScript__BaseHandleReaderWriter_vtbl**)this)->WriteFormID)(this, ctx, formId);
 }
 
 // sub_1409ba920  name: SkyrimScript::BaseHandleReaderWriter::ReadHandle  // src: LE_MAP (?ReadHandle@BaseHandleReaderWriter@SkyrimScript@@UBE_NABVBSStorage@@AA_K@Z, matched by vtable slot 0x3 of SkyrimScript::BaseHandleReaderWriter +2 more)

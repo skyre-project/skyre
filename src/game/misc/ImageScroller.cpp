@@ -102,6 +102,7 @@ __forceinline void DrawArrowScroller(char* scroller /* src: GUESS (high) */) {
 }
 
 // sub_1415c4a80  name: ImageScroller::Draw  // src: GUESS (confidence: medium) (operates on ImageScroller self, draws item entries and arrow scrollers, sets arrow visibility flags)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1415c4a80: UI list/scroller render method
 void ImageScroller::Draw() {
     SKD_FN(1415c4a80);
@@ -137,8 +138,8 @@ void ImageScroller::Draw() {
         r.h = h;
         (*(void (**)(void*, Rect4*))(*(uintptr_t*)&img + 0x40))(&img, &r);
 
-        Struct_1416264e0* p20 = (Struct_1416264e0*)this->unk20;  // src: GUESS (medium) child of unk20
-        float val = p20->unk14 * 2;  // src: GUESS (low) layout value
+        Struct_1416264e0* scrollMetrics = (Struct_1416264e0*)this->unk20;  // src: GUESS (medium) child of unk20
+        float val = scrollMetrics->unk14 * 2;  // src: GUESS (low) layout value
         *(uint64_t*)((char*)&img + 0xC) = 0;
         *(float*)((char*)&img + 0x14) = kFloat_3840;
         *(float*)((char*)&img + 0x18) = val;

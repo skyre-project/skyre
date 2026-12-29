@@ -23,9 +23,9 @@ CureEffect* CureEffect::Construct_1405c5140(TESObjectREFR* baseArg2 /* src: GUES
 
 // sub_1405c5180  name: CureEffect::CureEffect  // src: GUESS (confidence: medium) (Constructor: base init call, vtable write, stores value at +0x94; comment names CureEffect-style)
 // sub_1405c5180: CureEffect-style ctor; base init via sub_1405baa30, sets vtable, zeroes +0x90, stores a5 at +0x94, returns this.
-CureEffect* CureEffect::Construct_1405c5180(TESObjectREFR* arg2 /* src: GUESS (low) */, MagicItem* arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */, int value /* src: GUESS (low) */) {
+CureEffect* CureEffect::Construct_1405c5180(TESObjectREFR* caster /* src: GUESS (low) */, MagicItem* spell /* src: GUESS (low) */, long long effectItem /* src: GUESS (low) */, int value /* src: GUESS (low) */) {
     SKD_FN(1405c5180);
-    this->Construct(arg2, arg3, (void*)arg4);
+    this->Construct(caster, spell, (void*)effectItem);
     // +0x90 is cleared before the vtable is written, matching the original order
     this->spellType = 0;
     (*(void**)this) = CureEffect_vftable;

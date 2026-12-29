@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_141232830_a1) == 0x98, "Struct_141232830_a1 layout")
 extern "C" float NiTransform_MakeIdentity(void* a);  // 140ef5b60
 extern "C" long long IMovementState_GetTransform(void* a, void* b);  // 1411d66f0
 
-extern "C" long long sub_141232830(Struct_141232830_a1* a1) {
-    NiTransform_MakeIdentity(&a1->unk28);
-    NiTransform_MakeIdentity(&a1->unk5C);
-    return IMovementState_GetTransform(a1->unk10, &a1->unk90);
+extern "C" long long sub_141232830(Struct_141232830_a1* transformBlock /* src: GUESS (medium) */) {
+    NiTransform_MakeIdentity(&transformBlock->unk28);
+    NiTransform_MakeIdentity(&transformBlock->unk5C);
+    return IMovementState_GetTransform(transformBlock->unk10, &transformBlock->unk90);
 }

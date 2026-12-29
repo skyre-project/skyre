@@ -18,7 +18,7 @@ extern "C" void* DAT_1420cf158;
 
 // sub_140f0b0d0  name: NiGeometry::UpdatePropertyControllers  // src: FO4_PDB (NiGeometry::UpdatePropertyControllers, grow rv6 G1)
 // sub_140f0b0d0: if flags(+0xF4) bit 18 set, dispatch vfunc+0x130 on obj(+0x118) then obj(+0x110, a2); returns flags>>18
-long long NiGeometry::UpdatePropertyControllers(NiUpdateData* arg2 /* src: GUESS (low) */) {
+long long NiGeometry::UpdatePropertyControllers(NiUpdateData* updateData /* src: GUESS (low) */) {
     SKD_FN(140f0b0d0);
     unsigned int flagBits = this->flags >> 0x12;  // src: GUESS (medium) flags bits 18+
     unsigned long long ret = flagBits;  // src: GUESS (low) returned value
@@ -29,7 +29,7 @@ long long NiGeometry::UpdatePropertyControllers(NiUpdateData* arg2 /* src: GUESS
         void** propertyState = (void**)this->spPropertyState;  // src: GUESS (low)
         if (propertyState) {
             if (propertyState[3])
-                return (*(long long (**)(void*, long long))((char*)*propertyState + 0x130))(propertyState, (long long)arg2);
+                return (*(long long (**)(void*, long long))((char*)*propertyState + 0x130))(propertyState, (long long)updateData);
         }
     }
     return ret;

@@ -330,6 +330,7 @@ MovementPathManagerAgentAvoidBox* MovementPathManagerAgentAvoidBox::Construct() 
 }
 
 // sub_14122f430  name: MovementPathManagerAgentAvoidBox::~MovementPathManagerAgentAvoidBox  // src: EXE (RTTI MovementPathManagerAgentAvoidBox; destructor stores vtbl_141ac9450)
+// locals: src: GUESS (confidence: low) (named from their use)
 // MovementPathManagerAgentAvoidBox::~MovementPathManagerAgentAvoidBox (sub_14122f430)
 void MovementPathManagerAgentAvoidBox::Destruct() {
     SKD_FN(14122f430);
@@ -340,20 +341,20 @@ void MovementPathManagerAgentAvoidBox::Destruct() {
         unsigned int id;
         CombatSearchLockData* ref;
     } o;  // src: GUESS (medium) (out-param struct for sub_141230670)
-    unsigned int& v8 = o.id;  // src: GUESS (medium) (id slot of the out-param struct)
-    CombatSearchLockData*& v9 = o.ref;  // src: GUESS (medium) (ref slot of the out-param struct) [retyped v9 -> CombatSearchLockData: GUESS (confidence: medium), read off the code]
+    unsigned int& handleId = o.id;  // src: GUESS (medium) (id slot of the out-param struct)
+    CombatSearchLockData*& lockRef = o.ref;  // src: GUESS (medium) (ref slot of the out-param struct) [retyped lockRef -> CombatSearchLockData: GUESS (confidence: medium), read off the code]
     if (bUseActorAvoidBox_Pathfinding) {
         clib::BSReadWriteLock* lock = &this->lock;  // src: GUESS (medium) (lock object passed to BSReadWriteLock calls)
         BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
         if (this->state == 1) {
             if (MovementAvoidBoxManager_pInstance) {
                 if (!MovementAvoidBoxManager_RemoveOperation((char*)MovementAvoidBoxManager_pInstance, this->unk20)) {
-                    v8 = 0xFFFFFFFF;
-                    v9 = 0;
+                    handleId = 0xFFFFFFFF;
+                    lockRef = 0;
                     sub_141230670((char*)&this->unk78, (char*)&o);
-                    if (v9) {
-                        if (_InterlockedExchangeAdd((volatile long*)&v9->_refCount, -1) == 1)
-                            ((PolymorphicObject*)v9)->DeletingDtor(1);
+                    if (lockRef) {
+                        if (_InterlockedExchangeAdd((volatile long*)&lockRef->_refCount, -1) == 1)
+                            ((PolymorphicObject*)lockRef)->DeletingDtor(1);
                     }
                 }
             }
@@ -556,11 +557,12 @@ void MovementPathManagerAgentAvoidBox::RegisterWithController_14122f5c0(unsigned
 }
 
 // sub_14122f650  name: MovementPathManagerAgentAvoidBox::Deactivate  // src: FO4_PDB (order: between 14122f5f0 and 14122f9e0; same size, bytes nearly identical, no other candidate close, 1 direct neighbour paired; FO4 size 12, here 12)
+// locals: src: GUESS (confidence: low) (named from their use)
 void MovementPathManagerAgentAvoidBox::Deactivate() {
     SKD_FN(14122f650);
     MovementPathManagerAgentAvoidBox* a = (MovementPathManagerAgentAvoidBox*)this;
-    char* t1 = *(char**)&a->__vftable_IMovementPathManagerAgent_;
-    ((void (*)(char*))((const IMovementPathManagerAgent_vtbl*)t1)->ClearPath)(((char*)&a->__vftable_IMovementPathManagerAgent_));  // class: GUESS (confidence: medium) (read, not recorded)
+    char* agent = *(char**)&a->__vftable_IMovementPathManagerAgent_;
+    ((void (*)(char*))((const IMovementPathManagerAgent_vtbl*)agent)->ClearPath)(((char*)&a->__vftable_IMovementPathManagerAgent_));  // class: GUESS (confidence: medium) (read, not recorded)
     return;
 }
 

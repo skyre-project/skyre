@@ -214,11 +214,11 @@ NiColorExtraDataController* NiColorExtraDataController::Construct_140f7c380() {
 }
 
 // sub_140f7c480  name: NiColorExtraDataController::~NiColorExtraDataController  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiColorExtraDataController, by order between named slots)
-// sub_140f7c480: calls sub_140f96f40((NiExtraDataController*)a1, a2); if (a2&1) sub_1415a743c(a1,0x60); returns a1.
-NiColorExtraDataController* NiColorExtraDataController::DeletingDtor(char a2) {
+// sub_140f7c480: calls sub_140f96f40((NiExtraDataController*)a1, deleteFlags); if (deleteFlags&1) sub_1415a743c(a1,0x60); returns a1.
+NiColorExtraDataController* NiColorExtraDataController::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140f7c480);
-    ((void (*)(__int64, char))NiExtraDataController_dtor_96f40)((__int64)this, a2);
-    if ((a2 & 1) != 0)
+    ((void (*)(__int64, char))NiExtraDataController_dtor_96f40)((__int64)this, deleteFlags);
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x60);
     return this;
 }

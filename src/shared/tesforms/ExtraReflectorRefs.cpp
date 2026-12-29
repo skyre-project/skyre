@@ -134,8 +134,8 @@ ExtraReflectorRefs* ExtraReflectorRefs::Destruct_14017d870(char freeFlag /* src:
 
 // sub_140183650  name: ExtraReflectorRefs::InitItem  // src: FO4_PDB (order: between 140182fb0 and 140183bd0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 341, here 367)
 // sub_140183650 -- walk the id array at param_1 (+0x10 data / +0x20 count): resolve each id to a
-// form, drop invalid entries, and refresh valid ones' mapping against param_2. TagScope(0x61).
-void ExtraReflectorRefs::InitItem(TESObjectREFR* param_2 /* src: GUESS (low) target container */) {
+// form, drop invalid entries, and refresh valid ones' mapping against targetRef. TagScope(0x61).
+void ExtraReflectorRefs::InitItem(TESObjectREFR* targetRef /* src: GUESS (low) target container */) {
     SKD_FN(140183650);
     TagScope tag(0x61);
 
@@ -144,7 +144,7 @@ void ExtraReflectorRefs::InitItem(TESObjectREFR* param_2 /* src: GUESS (low) tar
         unsigned count;  // src: GUESS (medium) current entry count
         do {
             int formId = ((int*)this->refs.data)[index];  // src: GUESS (medium) id at cursor
-            TESFile* handle = TESForm_GetFile(param_2, 0xffffffff);  // src: GUESS (low) lookup handle
+            TESFile* handle = TESForm_GetFile(targetRef, 0xffffffff);  // src: GUESS (low) lookup handle
             int idBuf[2];  // src: GUESS (low) id staging buffer
             idBuf[0] = formId;
             TESForm_AddCompileIndex((TESForm*)idBuf, handle);
@@ -168,7 +168,7 @@ void ExtraReflectorRefs::InitItem(TESObjectREFR* param_2 /* src: GUESS (low) tar
             } else {
                 // valid entry: refresh its mapping against the target
                 char mappingBuf[4];  // src: GUESS (low) scratch for mapping lookup
-                int* mapping = (int*)param_2->GetHandle((unsigned*)mappingBuf);  // src: GUESS (low) mapping handle [retyped mapping -> int*: GUESS (confidence: low), read off the code]
+                int* mapping = (int*)targetRef->GetHandle((unsigned*)mappingBuf);  // src: GUESS (low) mapping handle [retyped mapping -> int*: GUESS (confidence: low), read off the code]
                 ExtraDataList_SetReflectsRef((unsigned long long)&form->extraList, (long long)mapping, 1);
                 int* idData = (int*)this->refs.data;  // src: GUESS (medium) id array base [retyped idData -> int*: GUESS (confidence: low), read off the code]
                 char valueBuf[4];  // src: GUESS (low) scratch for value lookup

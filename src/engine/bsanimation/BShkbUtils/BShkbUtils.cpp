@@ -169,21 +169,22 @@ BShkbGraphVariableValueTable* BShkbUtils::GetCurrentVariableSetFromGraph(hkbBeha
 }
 
 // sub_140bdf7c0  name: BShkbUtils::SetupBoneLODArray  // src: FO4_PDB (?SetupBoneLODArray@BShkbUtils@@YAXAEBVhkaSkeleton@@AEAVNiAVObject@@GAEAV?$BSTArray@UBSBoneLODSetting@@VBSTArrayHeapAllocator@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140bdf7c0: populates a BSTArray of LOD distance records from extra data and quicksorts it
 // fkmwfix: retail loads the LOD distance with `mov eax,dword` and converts with `cvtsi2ss xmm6,rax` (zero-extended
 // 64-bit, i.e. unsigned 32-bit); the draft converted it as signed int.
 // static
-unsigned int BShkbUtils::SetupBoneLODArray(hkaSkeleton* a1, NiObjectNET* a2, uint16_t a3, void* a4__p) {
+unsigned int BShkbUtils::SetupBoneLODArray(hkaSkeleton* skeleton /* src: GUESS (high) */, NiObjectNET* object /* src: GUESS (high) */, uint16_t cutoff /* src: GUESS (high) */, void* a4__p) {
     SKD_FN(140bdf7c0);
-    Struct_140bdf7c0_a4* a4 = (Struct_140bdf7c0_a4*)a4__p;
-    hkaSkeleton* const self_ = (hkaSkeleton*)a1;
-    Struct_140bdf7c0_extra* extra = (Struct_140bdf7c0_extra*)a2->GetExtraData(&g_strBSBoneLOD);
+    Struct_140bdf7c0_a4* lodArray = (Struct_140bdf7c0_a4*)a4__p;
+    hkaSkeleton* const self_ = (hkaSkeleton*)skeleton;
+    Struct_140bdf7c0_extra* extra = (Struct_140bdf7c0_extra*)object->GetExtraData(&g_strBSBoneLOD);
     unsigned int lo = 0;
     if (extra) {
-        unsigned* pSize = (unsigned*)&a4->unk10;
+        unsigned* pSize = (unsigned*)&lodArray->unk10;
         {
-            ReserveFunctor fn(((char*)a4));
-            BSTArrayBase_SetAllocSize(pSize, &fn.vftable, a4->unk08, extra->unk28, 8);
+            ReserveFunctor fn(((char*)lodArray));
+            BSTArrayBase_SetAllocSize(pSize, &fn.vftable, lodArray->unk08, extra->unk28, 8);
         }
         for (unsigned int i = 0; i < extra->unk28; ++i) {
             uint16_t found = 0;
@@ -202,27 +203,27 @@ unsigned int BShkbUtils::SetupBoneLODArray(hkaSkeleton* a1, NiObjectNET* a2, uin
             if (val > 0.0f && found) {
                 unsigned idx;
                 {
-                    PushFunctor fn(((char*)a4));
-                    idx = BSTArrayBase_AddUninitialized(pSize, &fn, a4->unk08, 8);
+                    PushFunctor fn(((char*)lodArray));
+                    idx = BSTArrayBase_AddUninitialized(pSize, &fn, lodArray->unk08, 8);
                 }
                 if (idx != 0xFFFFFFFF) {
-                    LodEntry* arr = (LodEntry*)a4->unk00;
+                    LodEntry* arr = (LodEntry*)lodArray->unk00;
                     arr[idx].distSq = val * val;
                     arr[idx].index = found;
-                    arr[idx].flag = (a3 <= found);
+                    arr[idx].flag = (cutoff <= found);
                 }
             }
         }
     }
 
-    unsigned int count = a4->unk10;
+    unsigned int count = lodArray->unk10;
     if (count > 1) {
         unsigned int last = count - 1;
         if (last) {
             unsigned int hi = last;
-            LodEntry* base = (LodEntry*)a4->unk00;
+            LodEntry* base = (LodEntry*)lodArray->unk00;
             for (;;) {
-                LodEntry* data = (LodEntry*)a4->unk00;
+                LodEntry* data = (LodEntry*)lodArray->unk00;
                 float pivot = base->distSq;
                 while (pivot < data[hi].distSq) {
                     --hi;
@@ -239,17 +240,17 @@ unsigned int BShkbUtils::SetupBoneLODArray(hkaSkeleton* a1, NiObjectNET* a2, uin
                 *(uint64_t*)&data[hi] = tmp;
             }
         partition_done:
-            LodEntry* data = (LodEntry*)a4->unk00;
+            LodEntry* data = (LodEntry*)lodArray->unk00;
             uint64_t tmp = *(uint64_t*)&data[0];
             *(uint64_t*)&data[0] = *(uint64_t*)&data[hi];
             *(uint64_t*)&data[hi] = tmp;
 
             char cmpDummy;
             if (hi)
-                QuickSortFloatKeyRecords(a4, &cmpDummy, 0, hi - 1);
-            count = a4->unk10 - 1;
+                QuickSortFloatKeyRecords(lodArray, &cmpDummy, 0, hi - 1);
+            count = lodArray->unk10 - 1;
             if (hi < count)
-                return QuickSortFloatKeyRecords(a4, &cmpDummy, hi + 1, last);
+                return QuickSortFloatKeyRecords(lodArray, &cmpDummy, hi + 1, last);
         }
     }
     return count;

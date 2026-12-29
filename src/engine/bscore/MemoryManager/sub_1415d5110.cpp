@@ -58,6 +58,7 @@ struct Ref {
 }
 
 // Builds a Rec from a name string, two floats and a refcounted owner, then queues it.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1415d5110(const char* name /* src: GUESS (medium) */,
                                    s64* ownerSlot /* src: GUESS (medium) */,
                                    float valueA /* src: GUESS (low) */,
@@ -67,8 +68,8 @@ extern "C" long long sub_1415d5110(const char* name /* src: GUESS (medium) */,
     long long slot;  // src: GUESS (medium)
     rec = (Struct_1415d5110_rec*)new Rec;
     if (rec) {
-        Ref r13(*ownerSlot);
-        long long owner = r13.p;  // src: GUESS (medium)
+        Ref ownerRef(*ownerSlot);
+        long long owner = ownerRef.p;  // src: GUESS (medium)
         rec->unk00 = 0;
         rec->unk10 = 0;
         rec->unk18 = 0;

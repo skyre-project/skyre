@@ -96,12 +96,12 @@ MovementMessageJump* MovementMessageJump::DeletingDtor(unsigned int flags) {
 
 // sub_14121b2e0  name: MovementMessageJump::MovementMessageJump  // src: EXE (RTTI MovementMessageJump; stores vtbl_141ac4f70 as its own vptr)
 // MovementMessageJump::ctor (sub_14121b2e0)
-MovementMessageJump* MovementMessageJump::Construct_14121b2e0(float a2) {
+MovementMessageJump* MovementMessageJump::Construct_14121b2e0(float jumpHeight /* src: GUESS (medium) */) {
     SKD_FN(14121b2e0);
     this->_refCount = 0;
     (*(void**)this) = vtbl_141ac4f70;
     *(void**)&static_cast<IPathFollowerAction&>(*this) = vtbl_141ac4fa8;
-    ((Struct_14121b2e0_self*)this)->unk18 = a2;
+    ((Struct_14121b2e0_self*)this)->unk18 = jumpHeight;
     return this;
 }
 
@@ -126,28 +126,31 @@ int MovementMessageJump::GetClassType() {
 }
 
 // sub_14121b410  name: MovementMessageJump::Read  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of MovementMessage; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
-// sub_14121b410: forwards a1 + 0x18 to vfunc +0x8 of a2
-int64_t MovementMessageJump::Read_14121b410(PathingStreamLoadGame* a2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+// sub_14121b410: forwards message + 0x18 to vfunc +0x8 of reader
+int64_t MovementMessageJump::Read_14121b410(PathingStreamLoadGame* reader /* src: GUESS (high) */) {
     SKD_FN(14121b410);
-    MovementMessageJump* a1 = this;
-    return ((int64_t (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)a2)->DoRead_1)(a2, &a1->jumpHeight);
+    MovementMessageJump* message = this;
+    return ((int64_t (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)reader)->DoRead_1)(reader, &message->jumpHeight);
 }
 
 // sub_14121b430  name: MovementMessageJump::GetPathFollowerActionInterface  // src: LE_MAP (by vtable slot, confidence: high: slot 0x5 of MovementMessage; the LE vtable of the class has the same number of slots and this function there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14121b430: null-safe base pointer adjustment (+0x10)
 IPathFollowerAction* MovementMessageJump::GetPathFollowerActionInterface() {
     SKD_FN(14121b430);
-    Struct_14121b430_a1* a1 = (Struct_14121b430_a1*)this;
-    return (IPathFollowerAction*)(a1 ? (char*)&a1->unk10 : nullptr);
+    Struct_14121b430_a1* message = (Struct_14121b430_a1*)this;
+    return (IPathFollowerAction*)(message ? (char*)&message->unk10 : nullptr);
 }
 
 // sub_14121b4a0  name: MovementMessageJump::Execute  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of IPathFollowerAction; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// sub_14121b4a0: reads float at a2 + 0x40, adds 1.0f, stores to *a3, returns true
+// locals: src: GUESS (confidence: low) (named from their use)
+// sub_14121b4a0: reads float at source + 0x40, adds 1.0f, stores to *a3, returns true
 bool MovementMessageJump::Execute_14121b4a0(void* a2__p, float* out /* src: GUESS (medium) */) {
     SKD_FN(14121b4a0);
     void* unusedArg /* src: GUESS (low) */ = (void*)this;
-    const Struct_14121b4a0_a2* a2 = (const Struct_14121b4a0_a2*)a2__p;
+    const Struct_14121b4a0_a2* source = (const Struct_14121b4a0_a2*)a2__p;
     (void)unusedArg;
-    *out = a2->unk40 + 1.0f;
+    *out = source->unk40 + 1.0f;
     return true;
 }

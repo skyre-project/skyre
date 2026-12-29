@@ -535,9 +535,9 @@ bool BSTaskManager::RemoveTask(BSTask* task /* src: GUESS (medium) */) {
 
 // sub_140fc2e10  name: BSTaskManager::CancelTask  // src: LE_MAP (?CancelTask@BSTaskManager@@QAEXPAVBSTask@@PAX@Z, grow rv6 G3)
 // sub_140fc2e10 -- atomic task-state transition dispatcher (CAS state@+0xc to 6, then vcall)
-void BSTaskManager::CancelTask(IOTask* task /* src: GUESS (medium) */, QueuedFile* arg3 /* src: GUESS (low) */, unsigned long long arg4 /* src: GUESS (low) */) {
+void BSTaskManager::CancelTask(IOTask* task /* src: GUESS (medium) */, QueuedFile* queuedFile /* src: GUESS (low) */, unsigned long long extraCode /* src: GUESS (low) */) {
     SKD_FN(140fc2e10);
-    IOManager* self /* src: GUESS (low) */ = (IOManager*)this;  // src: GUESS (confidence: low) (read off the code: arg3 -> QueuedFile)
+    IOManager* self /* src: GUESS (low) */ = (IOManager*)this;  // src: GUESS (confidence: low) (read off the code: queuedFile -> QueuedFile)
     if (task != 0) _InterlockedIncrement((long*)&task->refCount);  // refcount at +8
     BSTaskThread_sDoPauseSleep = 0;
 
@@ -588,7 +588,7 @@ void BSTaskManager::CancelTask(IOTask* task /* src: GUESS (medium) */, QueuedFil
 
 fire:
     // vtable slot 0x18/8 = 3: task-transition virtual
-    ((void (*)(void*, long long, unsigned long long, unsigned long long, unsigned long long))(*(const BSTask_vtbl**)task)->Cancel)(task, code, (unsigned long long)arg3, arg4, 0xfffffffffffffffeull);
+    ((void (*)(void*, long long, unsigned long long, unsigned long long, unsigned long long))(*(const BSTask_vtbl**)task)->Cancel)(task, code, (unsigned long long)queuedFile, extraCode, 0xfffffffffffffffeull);
 release:
     if (task != 0) {
         // last reference drops: vtable slot 0 is the deleting destructor

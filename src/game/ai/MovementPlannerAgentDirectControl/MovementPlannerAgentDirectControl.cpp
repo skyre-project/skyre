@@ -201,13 +201,14 @@ void MovementPlannerAgentDirectControl::SetTargetAngle(unsigned int* src) {
 }
 
 // sub_1407a7a80  name: MovementPlannerAgentDirectControl::GetCurrentSpeed  // src: GUESS (confidence: low) (takes a read lock at this+0x28, returns float at this+0x3c, then unlocks)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1407a7a80: acquire lock at this+0x28, return float at this+0x3c, release lock on exit
 float MovementPlannerAgentDirectControl::GetCurrentSpeed() {
     SKD_FN(1407a7a80);
-    Struct_1407a7a80_a1* a1 = (Struct_1407a7a80_a1*)this;
-    void* lk = &a1->unk28;
+    Struct_1407a7a80_a1* state = (Struct_1407a7a80_a1*)this;
+    void* lk = &state->unk28;
     LockGuard g(lk);
     BSReadWriteLock_LockForRead(lk);
-    float v = a1->unk3C;
+    float v = state->unk3C;
     return v;
 }

@@ -30,6 +30,7 @@ __forceinline int64_t days_in_year(int y) {
 }
 
 // sub_140dbd9c0  name: GASDate::SetFromMilliseconds  // src: GUESS (confidence: medium) (splits ms into ms-of-day, year, and day-of-year fields, stores raw ms at +0x68, then calls a follow-)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dbd9c0: decomposes a signed 64-bit millisecond timestamp into year (+0x74), day-of-year (+0x78), and ms-of-day (+0x70)
 long long GASDate::SetFromMilliseconds(int64_t ms) {
     SKD_FN(140dbd9c0);
@@ -37,9 +38,9 @@ long long GASDate::SetFromMilliseconds(int64_t ms) {
     s64 days = ms / 86400000LL;
     self->unk70 = (int32_t)(ms % 86400000LL);
 
-    int64_t q400 = days / 146097LL;
-    days -= q400 * 146097LL;
-    int32_t year = (int32_t)(q400 * 400) + 1970;
+    int64_t centuryCycles = days / 146097LL;
+    days -= centuryCycles * 146097LL;
+    int32_t year = (int32_t)(centuryCycles * 400) + 1970;
     self->unk74 = year;
 
     if (ms >= 0) {

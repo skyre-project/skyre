@@ -35,6 +35,7 @@ extern "C" long long Scaleform_Render_Text_DocView_ImageSubstitutor_FindImageDes
 extern "C" void BSTArray_Resize_4f9e0(void* arr /* src: GUESS (medium) */, unsigned long long newCount /* src: GUESS (medium) */);
 
 // sub_140e48480  name: Scaleform::Render::Text::DocView::ImageSubstitutor::AddImageDesc  // src: FO4_PDB (?AddImageDesc@ImageSubstitutor@DocView@Text@Render@Scaleform@@QEAAXAEBUElement@12345@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.0, gap 7.2)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Inserts a 56-byte entry into a sorted array if not already present.
 long long Scaleform__Render__Text__DocView__ImageSubstitutor::AddImageDesc(void* entry__p) {
     SKD_FN(140e48480);
@@ -59,22 +60,22 @@ long long Scaleform__Render__Text__DocView__ImageSubstitutor::AddImageDesc(void*
                 int cmp = rem1;
                 if (len2) {
                     long long diff = (long long)entry - (long long)probe;
-                    int c2, c1;
+                    int entryChar, c1;
                     do {
-                        c2 = *(unsigned short*)((char*)probe + diff);
+                        entryChar = *(unsigned short*)((char*)probe + diff);
                         c1 = *probe++;
-                        if (!--rem2 || !c2)
+                        if (!--rem2 || !entryChar)
                             break;
-                        if (c2 != c1)
+                        if (entryChar != c1)
                             goto diff_char;
                         --rem1;
                     } while (rem1);
-                    if (c2 == c1 && rem1 && rem2) {
+                    if (entryChar == c1 && rem1 && rem2) {
                         cmp -= (int)len2;
                         goto cmp_done;
                     }
                 diff_char:
-                    cmp = c1 - c2;
+                    cmp = c1 - entryChar;
                 }
             cmp_done:
                 if (cmp >= 0) {

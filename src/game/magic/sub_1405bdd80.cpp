@@ -62,6 +62,7 @@ __forceinline uint32_t StrLenInline(const BSStr* s) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1405bdd80(BSStr* self, Opaque_1405bdd80_ctx* ctx /* src: GUESS (low) */) {
     const char* text = self->data ? self->data : str_Empty_19;  // src: GUESS (medium)
     if (!strchr(text, '<'))
@@ -198,9 +199,9 @@ extern "C" void sub_1405bdd80(BSStr* self, Opaque_1405bdd80_ctx* ctx /* src: GUE
                     uint32_t off = BSString_GetLength_49ae0(self);  // src: GUESS (medium)
                     crt_memmove_s_0c1d0(dataLoop + off, rem, "<", addLen);
                 } else if (dataLoop != "<") {
-                    uint32_t l1 = StrLenInline(self);  // src: GUESS (low)
-                    uint32_t l2 = StrLenInline(self);  // src: GUESS (low)
-                    crt_memcpy_s_0c240(dataLoop + l2, (uint16_t)cap - l1, "<", addLen);
+                    uint32_t usedLength = StrLenInline(self);  // src: GUESS (low)
+                    uint32_t appendOffset = StrLenInline(self);  // src: GUESS (low)
+                    crt_memcpy_s_0c240(dataLoop + appendOffset, (uint16_t)cap - usedLength, "<", addLen);
                 }
                 self->data[newLen] = 0;
                 self->len = newLen <= 0xFFFF ? (uint16_t)newLen : 0xFFFF;

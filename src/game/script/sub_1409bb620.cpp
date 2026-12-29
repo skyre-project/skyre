@@ -33,6 +33,7 @@ struct Table {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1409bb620(Table* self) {
     uint32_t oldSize = self->size;
     Entry* oldTable = self->table;
@@ -65,12 +66,12 @@ extern "C" void sub_1409bb620(Table* self) {
         for (; oldSize; ++cur) {
             --oldSize;
             if (cur->next != nullptr) {
-                unsigned h1;
-                BSCRC32_CRC_8Bytes(&h1, cur->key);
+                unsigned entryHash;
+                BSCRC32_CRC_8Bytes(&entryHash, cur->key);
                 Entry* tbl = self->table;
                 if (tbl) {
                     uint32_t mask = self->size - 1;
-                    Entry* bucket = &tbl[h1 & mask];
+                    Entry* bucket = &tbl[entryHash & mask];
                     if (bucket->next == nullptr) {
                         *bucket = *cur;
                         bucket->next = self->sentinel;
@@ -90,9 +91,9 @@ extern "C" void sub_1409bb620(Table* self) {
                             self->freeCount = fc - 1;
                         }
 
-                        unsigned h2;
-                        BSCRC32_CRC_8Bytes(&h2, bucket->key);
-                        Entry* other = &tbl[h2 & (self->size - 1)];
+                        unsigned bucketHash;
+                        BSCRC32_CRC_8Bytes(&bucketHash, bucket->key);
+                        Entry* other = &tbl[bucketHash & (self->size - 1)];
                         if (bucket == other) {
                             // occupant belongs in this bucket: new entry goes to the free slot
                             if (freeSlot) {

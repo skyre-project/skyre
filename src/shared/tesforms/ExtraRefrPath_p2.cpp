@@ -31,6 +31,7 @@ extern "C" void CubicSegment_EvaluateDerivative(void*, float, void*);  // 1411b5
 extern "C" void NiMatrix3_ToEulerAnglesXYZ(void*, void*, void*, void*, void*, void*, float);  // 140eddc30
 
 // sub_14018b650  name: ExtraRefrPath::ComputeNextPosition  // src: LE_MAP (?ComputeNextPosition@ExtraRefrPath@@QAE_NABVNiPoint3@@MAAV2@1AA_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14018b650 -- compute a constrained aim/orientation update for a projectile:
 // build a spline frame from the stored pose, optionally solve a guided path (mode 0) or a
 // cross-product-normalised frame (mode 1), wrap the resulting euler deltas into [-pi,pi],
@@ -132,33 +133,33 @@ unsigned long long ExtraRefrPath::ComputeNextPosition(float* aimPose /* src: GUE
             float cx = blkA[4] * g_BSCubeMapCamera_SetFace_float_8 - len * g_BSCubeMapCamera_SetFace_float_7;  // src: GUESS (low) cross product x
             float cy = len * g_BSCubeMapCamera_SetFace_float_6 - blkB[0] * g_BSCubeMapCamera_SetFace_float_8;  // src: GUESS (low) cross product y
             float cz = blkB[0] * g_BSCubeMapCamera_SetFace_float_7 - blkA[4] * g_BSCubeMapCamera_SetFace_float_6;  // src: GUESS (low) cross product z
-            float l2 = sqrtf(cy * cy + cx * cx + cz * cz);  // src: GUESS (low) cross length
-            if (l2 <= 1e-06f) {
+            float crossLength = sqrtf(cy * cy + cx * cx + cz * cz);  // src: GUESS (low) cross length
+            if (crossLength <= 1e-06f) {
                 cx = 0.0f;
                 cy = 0.0f;
-                l2 = 0.0f;
+                crossLength = 0.0f;
             } else {
-                l2 = 1.0f / l2;
-                cx = l2 * cx;
-                cy = l2 * cy;
-                l2 = l2 * cz;
+                crossLength = 1.0f / crossLength;
+                cx = crossLength * cx;
+                cy = crossLength * cy;
+                crossLength = crossLength * cz;
             }
-            float dx = len * cy - blkA[4] * l2;  // src: GUESS (low) second cross component
-            blkA[5] = blkB[0] * l2 - len * cx;
+            float dx = len * cy - blkA[4] * crossLength;  // src: GUESS (low) second cross component
+            blkA[5] = blkB[0] * crossLength - len * cx;
             float dz = blkA[4] * cx - blkB[0] * cy;  // src: GUESS (low) second cross component
-            float l3 = sqrtf(blkA[5] * blkA[5] + dx * dx + dz * dz);  // src: GUESS (low) second length
-            if (l3 <= 1e-06f) {
+            float upLength = sqrtf(blkA[5] * blkA[5] + dx * dx + dz * dz);  // src: GUESS (low) second length
+            if (upLength <= 1e-06f) {
                 dx = 0.0f;
                 blkA[5] = 0.0f;
                 dz = 0.0f;
             } else {
-                l3 = 1.0f / l3;
-                dx = dx * l3;
-                blkA[5] = blkA[5] * l3;
-                dz = dz * l3;
+                upLength = 1.0f / upLength;
+                dx = dx * upLength;
+                blkA[5] = blkA[5] * upLength;
+                dz = dz * upLength;
             }
             // the rows of the rotation: across, along and up the path
-            float rotation[9] = {cx, blkB[0], dx, cy, blkA[4], blkA[5], l2, len, dz};
+            float rotation[9] = {cx, blkB[0], dx, cy, blkA[4], blkA[5], crossLength, len, dz};
             NiMatrix3_ToEulerAnglesXYZ(rotation, &ox, &oy, &oz, &t, outVec, tolerance);
         }
     } else {
@@ -218,12 +219,12 @@ unsigned long long ExtraRefrPath::ComputeNextPosition(float* aimPose /* src: GUE
             if (dc <= lo) cc = lo;
         }
         outTarget[0] = bx;
-        float y1 = aimPose[1];  // src: GUESS (low) pose y
-        outTarget[1] = y1;
-        float z1 = aimPose[2];  // src: GUESS (low) pose z
+        float aimY = aimPose[1];  // src: GUESS (low) pose y
+        outTarget[1] = aimY;
+        float aimZ = aimPose[2];  // src: GUESS (low) pose z
         outTarget[0] = ca + bx;
-        outTarget[1] = cb + y1;
-        outTarget[2] = cc + z1;
+        outTarget[1] = cb + aimY;
+        outTarget[2] = cc + aimZ;
     } else {
         unclamped = true;
         outTarget[0] = ox;

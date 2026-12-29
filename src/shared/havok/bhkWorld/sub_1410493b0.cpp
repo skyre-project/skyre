@@ -267,6 +267,7 @@ struct LifoArray {
 }  // namespace
 
 // Shifts the world origin by newOrigin and refreshes entity/phantom AABB overlap lists.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1410493b0(__m128* self /* src: GUESS (high) */, __m128* arOrigin /* name src: FO4_PDB */) {
     __m128 delta = _mm_sub_ps(*arOrigin, self[0xC5B]);
     __m128 outShift = delta;
@@ -323,11 +324,11 @@ extern "C" void sub_1410493b0(__m128* self /* src: GUESS (high) */, __m128* arOr
                 if ((&ent->unk20) != nullptr && ent->unk20 != nullptr) {
                     if (((void*(__fastcall*)(char*))(*(const hkpEntity_vtbl**)ent)->getMotionState)((char*)ent) != nullptr) {  // class: GUESS (confidence: medium) (read, not recorded)
                         char* ent2 = ((char**)isl->unk60)[j];
-                        Opaque_1410493b0_arg2* arg2 = (Opaque_1410493b0_arg2*)((void*(__fastcall*)(char*))(*(const hkpEntity_vtbl**)ent2)->getMotionState)(ent2);  // class: GUESS (confidence: medium) (read, not recorded)
+                        Opaque_1410493b0_arg2* motion = (Opaque_1410493b0_arg2*)((void*(__fastcall*)(char*))(*(const hkpEntity_vtbl**)ent2)->getMotionState)(ent2);  // class: GUESS (confidence: medium) (read, not recorded)
                         Struct_1410493b0_ent3* ent3 = (Struct_1410493b0_ent3*)((char**)isl->unk60)[j];
                         void* coll = ent3->unk20;
                         __m128 aabb[2];
-                        ((void(__fastcall*)(void*, void*, float, __m128*))(*(const hkpShape_vtbl**)coll)->getAabbImpl)(coll, arg2, 0.0f, aabb);  // class: GUESS (confidence: medium) (read, not recorded)
+                        ((void(__fastcall*)(void*, void*, float, __m128*))(*(const hkpShape_vtbl**)coll)->getAabbImpl)(coll, motion, 0.0f, aabb);  // class: GUESS (confidence: medium) (read, not recorded)
 
                         __m128 cmpMin = _mm_cmple_ps(worldMin, aabb[0]);
                         __m128 cmpMax = _mm_cmple_ps(aabb[1], worldMax);
@@ -356,10 +357,10 @@ extern "C" void sub_1410493b0(__m128* self /* src: GUESS (high) */, __m128* arOr
                     aabb[1] = _mm_add_ps(phVec[0x10], tol);
                     aabb[0] = _mm_sub_ps(bmin, tol);
                 } else {
-                    Struct_1410493b0_ph2* ph2 = (Struct_1410493b0_ph2*)phArr[i];
-                    void* coll = ph2->unk20;
+                    Struct_1410493b0_ph2* phantom = (Struct_1410493b0_ph2*)phArr[i];
+                    void* coll = phantom->unk20;
                     if (coll) {
-                        ((void(__fastcall*)(void*, void*, float, __m128*))(*(const hkpShape_vtbl**)coll)->getAabbImpl)(coll, ph2->unk30, 0.0f, aabb);  // class: GUESS (confidence: medium) (read, not recorded)
+                        ((void(__fastcall*)(void*, void*, float, __m128*))(*(const hkpShape_vtbl**)coll)->getAabbImpl)(coll, phantom->unk30, 0.0f, aabb);  // class: GUESS (confidence: medium) (read, not recorded)
                     }
                 }
 

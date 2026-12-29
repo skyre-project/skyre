@@ -139,25 +139,25 @@ long long NiHalfSpaceBV::Create_140f3bce0() {
 
 // sub_140f3a470  name: NiHalfSpaceBV::HalfSpaceTriTestIntersect  // src: FO4_PDB (order: between 140f3a070 and 140f3bce0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 349, here 342)
 // static
-bool NiHalfSpaceBV::HalfSpaceTriTestIntersect(float a1 /* src: GUESS (low) */, NiHalfSpaceBV* plane /* src: GUESS (medium) */, float* origin /* src: GUESS (medium) */, float* p0 /* src: GUESS (low) */, float* p1 /* src: GUESS (low) */, float* p2 /* src: GUESS (low) */, float* p3 /* src: GUESS (low) */) {
+bool NiHalfSpaceBV::HalfSpaceTriTestIntersect(float thresholdScale /* src: GUESS (low) */, NiHalfSpaceBV* plane /* src: GUESS (medium) */, float* origin /* src: GUESS (medium) */, float* vertexA /* src: GUESS (low) */, float* vertexB /* src: GUESS (low) */, float* vertexC /* src: GUESS (low) */, float* segmentEnd /* src: GUESS (low) */) {
     SKD_FN(140f3a470);
     // plane->unk08..unk14 hold the plane normal and offset (same offsets as the old a2[2..5])
     float normalY = plane->planeNormal.y;  // src: GUESS (low)
     float normalX = plane->planeNormal.x;  // src: GUESS (low)
     float normalZ = plane->planeNormal.z;  // src: GUESS (low)
     float planeD = plane->planeConstant;  // src: GUESS (low)
-    float distA = ((normalY * p0[1] + normalX * p0[0]) + normalZ * p0[2]) - planeD;  // src: GUESS (low)
+    float distA = ((normalY * vertexA[1] + normalX * vertexA[0]) + normalZ * vertexA[2]) - planeD;  // src: GUESS (low)
     bool inside = true;  // src: GUESS (low)
     if (distA < 0.0f) {
-        float distB = ((normalY * p1[1] + normalX * p1[0]) + normalZ * p1[2]) - planeD;  // src: GUESS (low)
+        float distB = ((normalY * vertexB[1] + normalX * vertexB[0]) + normalZ * vertexB[2]) - planeD;  // src: GUESS (low)
         if (distB < 0.0f) {
-            float distC = ((normalY * p2[1] + normalX * p2[0]) + normalZ * p2[2]) - planeD;  // src: GUESS (low)
+            float distC = ((normalY * vertexC[1] + normalX * vertexC[0]) + normalZ * vertexC[2]) - planeD;  // src: GUESS (low)
             if (distC < 0.0f) {
-                float dirDot = ((p3[1] - origin[1]) * normalY + (p3[0] - origin[0]) * normalX) + (p3[2] - origin[2]) * normalZ;  // src: GUESS (low)
+                float dirDot = ((segmentEnd[1] - origin[1]) * normalY + (segmentEnd[0] - origin[0]) * normalX) + (segmentEnd[2] - origin[2]) * normalZ;  // src: GUESS (low)
                 // non-positive direction: segment cannot cross the box
                 if (dirDot <= 0.0f)
                     return false;
-                float threshold = -(dirDot * a1);  // src: GUESS (low)
+                float threshold = -(dirDot * thresholdScale);  // src: GUESS (low)
                 if (distA < threshold && distB < threshold && distC < threshold)
                     return false;
             }
@@ -167,31 +167,32 @@ bool NiHalfSpaceBV::HalfSpaceTriTestIntersect(float a1 /* src: GUESS (low) */, N
 }
 
 // sub_140f3b460  name: NiHalfSpaceBV::HalfSpaceHalfSpaceFindIntersect  // src: FO4_PDB (order: between 140f3ae20 and 140f3bce0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 938, here 828)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f3b460: moving plane-plane intersection calculation
 // static
 bool NiHalfSpaceBV::HalfSpaceHalfSpaceFindIntersect(float maxTime /* src: GUESS (medium) */, const float* planeA /* src: GUESS (medium) */, const float* startA /* src: GUESS (low) */, const float* planeB /* src: GUESS (medium) */, const float* startB /* src: GUESS (low) */, float* outTime /* src: GUESS (medium) */, float* outPoint /* src: GUESS (medium) */, bool wantNormals /* src: GUESS (medium) */, float* outNormalA /* src: GUESS (low) */, float* outNormalB /* src: GUESS (low) */) {
     SKD_FN(140f3b460);
-    float d1 = planeA[5];
-    float d2 = planeB[5];
+    float offsetA = planeA[5];
+    float offsetB = planeB[5];
     float dot = (planeA[2] * planeB[2] + planeA[3] * planeB[3]) + planeA[4] * planeB[4];
 
     if (dot > -0.99999899f) {
         *outTime = 0.0f;
         float invDenom = 1.0f / (1.0f - dot * dot);
-        float c1 = (d1 - d2 * dot) * invDenom;
-        float c2 = (d2 - d1 * dot) * invDenom;
+        float coeffA = (offsetA - offsetB * dot) * invDenom;
+        float coeffB = (offsetB - offsetA * dot) * invDenom;
 
         outPoint[0] = planeA[2];
         outPoint[1] = planeA[3];
         outPoint[2] = planeA[4];
 
-        outPoint[0] *= c1;
-        outPoint[1] *= c1;
-        outPoint[2] *= c1;
+        outPoint[0] *= coeffA;
+        outPoint[1] *= coeffA;
+        outPoint[2] *= coeffA;
 
-        outPoint[0] += planeB[2] * c2;
-        outPoint[1] += planeB[3] * c2;
-        outPoint[2] += planeB[4] * c2;
+        outPoint[0] += planeB[2] * coeffB;
+        outPoint[1] += planeB[3] * coeffB;
+        outPoint[2] += planeB[4] * coeffB;
 
         if (wantNormals) {
             outNormalA[0] = planeA[2];
@@ -211,7 +212,7 @@ bool NiHalfSpaceBV::HalfSpaceHalfSpaceFindIntersect(float maxTime /* src: GUESS 
         return true;
     }
 
-    if (d1 <= -d2) {
+    if (offsetA <= -offsetB) {
         *outTime = 0.0f;
         float diff = planeA[5] - planeB[5];
         outPoint[0] = planeA[2];
@@ -222,11 +223,11 @@ bool NiHalfSpaceBV::HalfSpaceHalfSpaceFindIntersect(float maxTime /* src: GUESS 
         outPoint[2] *= diff;
     } else {
         float relVel = ((startB[0] - startA[0]) * planeA[2] + (startB[1] - startA[1]) * planeA[3]) + (startB[2] - startA[2]) * planeA[4];
-        if (relVel <= 0.0f || d1 > relVel * maxTime - d2) {
+        if (relVel <= 0.0f || offsetA > relVel * maxTime - offsetB) {
             return false;
         }
 
-        *outTime = (d2 + d1) / relVel;
+        *outTime = (offsetB + offsetA) / relVel;
 
         outPoint[0] = startA[0];
         outPoint[1] = startA[1];

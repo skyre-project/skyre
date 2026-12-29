@@ -398,7 +398,7 @@ void BGSProcedureTreeSimultaneousExecState::RecycleChildren() {
 
 // sub_14048c1a0  name: BGSProcedureTreeSimultaneousExecState::SaveGame  // src: LE_MAP (?SaveGame@BGSProcedureTreeSimultaneousExecState@@UAEXPAVBGSSaveFormBuffer@@PAVCustomActorPackageData@@@Z, matched by vtable slot 0x6 of BGSProcedureTreeSimultaneousExecState)
 // sub_14048c1a0: iterate a 0x10-byte entry array, emitting per-entry name/vfunc output via buf (a2).
-void BGSProcedureTreeSimultaneousExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */, CustomActorPackageData* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */) {
+void BGSProcedureTreeSimultaneousExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */, CustomActorPackageData* packageData /* src: GUESS (low) */, void* saveExtra /* src: GUESS (low) */) {
     SKD_FN(14048c1a0);
     char** entryArray = (char**)&this->childInfoA;  // src: GUESS (medium)
     unsigned entryCount;  // src: GUESS (medium)
@@ -406,7 +406,7 @@ void BGSProcedureTreeSimultaneousExecState::SaveGame(BGSSaveGameBuffer* buf /* s
         entryCount = 0;
     else
         entryCount = this->childInfoA.size;
-    buf->SaveVariableSizedValue(entryCount, arg3, arg4);
+    buf->SaveVariableSizedValue(entryCount, packageData, saveExtra);
     if (entryCount) {
         u64 entryOffset = 0;  // src: GUESS (low)
         unsigned remaining = entryCount;  // src: GUESS (medium)
@@ -417,7 +417,7 @@ void BGSProcedureTreeSimultaneousExecState::SaveGame(BGSSaveGameBuffer* buf /* s
             if (obj) {
                 Struct_140459160_v9* nameRef = (Struct_140459160_v9*)((void* (*)(void*))(*(const IProcedureTreeExecState_vtbl**)obj)->QType)(obj);  // src: GUESS (low)
                 ((void (*)(char*, const char*, unsigned))BGSSaveGameBuffer_SaveString)((char*)buf, (const char*)nameRef->unk00, 0);
-                (*(void (**)(void*, char*, char*))(*(char**)entry->unk08 + 0x30))(entry->unk08, (char*)buf, (char*)arg3);
+                (*(void (**)(void*, char*, char*))(*(char**)entry->unk08 + 0x30))(entry->unk08, (char*)buf, (char*)packageData);
             } else {
                 ((void (*)(char*, const char*, unsigned))BGSSaveGameBuffer_SaveString)((char*)buf, str_Empty_19, 0);
             }

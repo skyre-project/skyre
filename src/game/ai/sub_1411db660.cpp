@@ -57,6 +57,7 @@ inline void point(const float* c, float s, float* p) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned char sub_1411db660(float* curve /* src: GUESS (medium) */,
                                        float* capsule /* src: GUESS (medium) */,
                                        float startParam /* src: GUESS (medium) */,
@@ -74,8 +75,8 @@ extern "C" unsigned char sub_1411db660(float* curve /* src: GUESS (medium) */,
     }
 
     float R2 = radius * radius;  // src: GUESS (medium)
-    float lo2 = (radius - tolerance) * (radius - tolerance);  // src: GUESS (medium)
-    float hi2 = (radius + tolerance) * (radius + tolerance);  // src: GUESS (medium)
+    float innerRadiusSq = (radius - tolerance) * (radius - tolerance);  // src: GUESS (medium)
+    float outerRadiusSq = (radius + tolerance) * (radius + tolerance);  // src: GUESS (medium)
     float d = kOne / fsqrt_((curve[12] * curve[12] + curve[13] * curve[13]) + curve[14] * curve[14]);  // src: GUESS (low)
     float t = d * radius;  // src: GUESS (low)
     float lo, hi;
@@ -122,12 +123,12 @@ extern "C" unsigned char sub_1411db660(float* curve /* src: GUESS (medium) */,
     float lower = lo;  // src: GUESS (low)
     bool hitFlag = false;  // src: GUESS (low)
     for (;;) {
-        bool below = !(d2Cur >= lo2);  // COMISS/JNC: unordered counts as "below"
+        bool below = !(d2Cur >= innerRadiusSq);  // COMISS/JNC: unordered counts as "below"
         bool toLabel34 = false;
         bool found = false;
         if (below && forward) {
             toLabel34 = true;
-        } else if (!(d2Cur > hi2)) {  // JBE: <= or unordered
+        } else if (!(d2Cur > outerRadiusSq)) {  // JBE: <= or unordered
             if (!below || forward)
                 found = true;
         } else if (!forward) {

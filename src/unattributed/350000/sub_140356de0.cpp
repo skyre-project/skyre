@@ -17,10 +17,10 @@ extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a9
 extern "C" char DAT_1420de278[];
 extern "C" char DAT_1420df628[];
 
-extern "C" char sub_140356de0(SCRIPT_PARAMETER* self /* src: GUESS (medium) (first arg of Script::ParseParameters) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) (second arg of Script::ParseParameters) */, TESObjectREFR* objRef /* src: GUESS (medium) (cast to Actor after success) */, TESObjectREFR* a4 /* src: GUESS (low) (forwarded to ParseParameters) */, Script* a5 /* src: GUESS (low) (forwarded to ParseParameters) */, ScriptLocals* a6 /* src: GUESS (low) (forwarded as ctx) */, double* a7 /* src: GUESS (low) (unused here) */, int* outOff /* src: GUESS (medium) (cast to unsigned* for ParseParameters) */) {
+extern "C" char sub_140356de0(SCRIPT_PARAMETER* self /* src: GUESS (medium) (first arg of Script::ParseParameters) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) (second arg of Script::ParseParameters) */, TESObjectREFR* objRef /* src: GUESS (medium) (cast to Actor after success) */, TESObjectREFR* secondRef /* src: GUESS (low) (forwarded to ParseParameters) */, Script* scriptObj /* src: GUESS (low) (forwarded to ParseParameters) */, ScriptLocals* locals /* src: GUESS (low) (forwarded as ctx) */, double* a7 /* src: GUESS (low) (unused here) */, int* outOff /* src: GUESS (medium) (cast to unsigned* for ParseParameters) */) {
     int paramOut[6];  // src: GUESS (medium) (out-slot; paramOut[0] read after parse)
     paramOut[0] = 0;
-    char parseOk = Script_ParseParameters(self, (char*)data, outOff, objRef, a4, a5, a6, paramOut);  // src: GUESS (medium) (ParseParameters success flag)
+    char parseOk = Script_ParseParameters(self, (char*)data, outOff, objRef, secondRef, scriptObj, locals, paramOut);  // src: GUESS (medium) (ParseParameters success flag)
     if (parseOk) {
         if (objRef) {
             Opaque_140356de0_actor* actor = (Opaque_140356de0_actor*)RTDynamicCast_a97da(objRef, 0, TESObjectREFR_TypeDescriptor, Actor_TypeDescriptor, 0);  // src: GUESS (medium) (RTDynamicCast to Actor)

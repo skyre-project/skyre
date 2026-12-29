@@ -12,10 +12,10 @@ extern "C" bool Script_ParseParameters(char* params /* src: GUESS (medium) */, c
 extern "C" void TaskQueueInterface_QueueForceWeather(void* queue /* src: GUESS (low) */, TESWeather* target /* src: GUESS (medium) */, char flag /* src: GUESS (medium) */);  // 140669110
 extern "C" void* DAT_143242650;
 
-extern "C" char sub_14035e4a0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* arg3 /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unusedArg7 /* src: GUESS (low) */, int* outOffset /* src: GUESS (low) */) {
+extern "C" char sub_14035e4a0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unusedArg7 /* src: GUESS (low) */, int* outOffset /* src: GUESS (low) */) {
     TESWeather* target = 0;  // src: GUESS (medium) out-param filled by ParseParameters
     int flag = 0;  // src: GUESS (medium) out-param, forwarded as bool
-    char parsed = Script_ParseParameters((char*)self, (char*)data, (unsigned*)outOffset, arg3, (long long)arg4, script, (long long)ctx, &target, &flag);  // src: GUESS (low)
+    char parsed = Script_ParseParameters((char*)self, (char*)data, (unsigned*)outOffset, reference, (long long)secondRef, script, (long long)ctx, &target, &flag);  // src: GUESS (low)
     // Only forward the parsed target when parsing succeeded.
     if (parsed) {
         TaskQueueInterface_QueueForceWeather(TaskQueueInterface_pInstance, target, flag != 0);

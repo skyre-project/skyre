@@ -879,7 +879,7 @@ float Actor::GetMovementSpeed_14068c020() {
 
 // sub_140690940  name: Actor::InitiatePickPocketWarning  // src: FO4_PDB (order: between 140690420 and 140690b20; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 482, here 464)
 // Tag-scoped dispatch on a1's component at +0xf8: sets TLS tag 0x70, runs virtual/callee sequence, restores tag.
-void** Actor::InitiatePickPocketWarning(TESObjectREFR* arg2 /* src: GUESS (low) */) {
+void** Actor::InitiatePickPocketWarning(TESObjectREFR* targetRef /* src: GUESS (low) */) {
     SKD_FN(140690940);
     ModuleTlsBlock** tlsbase = (ModuleTlsBlock**)__readgsqword(0x58);  // TLS block pointer  // src: GUESS (low)
     int* tagSlot = (int*)&tlsbase[g_tls_index]->allocTag;  // TLS tag slot (src: GUESS (low))
@@ -906,13 +906,13 @@ void** Actor::InitiatePickPocketWarning(TESObjectREFR* arg2 /* src: GUESS (low) 
         char locBuf[24];  // src: GUESS (low)
         char targBuf[72];  // src: GUESS (low)
         PackageLocation_ctor_a3370(locBuf);
-        PackageLocation_SetLocReference(locBuf, arg2);
+        PackageLocation_SetLocReference(locBuf, targetRef);
         newPkg->SetPackageLocation((PackageLocation*)locBuf);
         PackageTarget_ctor(targBuf);
         newPkg->SetPackageTarget((Struct_1404a5840*)targBuf);
         newPkg->procedureType = 0x29;
         PackageTarget_SetTargType((char*)newPkg->packTarg, 0);
-        PackageTarget_SetTargReference((char*)newPkg->packTarg, arg2);
+        PackageTarget_SetTargReference((char*)newPkg->packTarg, targetRef);
         PackageTarget_SetTargValue((char*)newPkg->packTarg, 0);
         if (compInfo) {
             // copy flag bit 21 from component info into the new package

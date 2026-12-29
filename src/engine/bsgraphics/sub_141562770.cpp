@@ -5,12 +5,12 @@
 extern "C" void sub_141562d10(long long, BSIStream*, long long);
 extern "C" long long sub_141562db0(long long, long long, long long, long long);
 
-extern "C" long long sub_141562770(Struct_141562af0* obj /* src: GUESS (low) */, BSIStream* a2 /* src: GUESS (low) */, long long a3 /* src: GUESS (low) */, long long a4 /* src: GUESS (low) */, unsigned int firstCount /* src: GUESS (medium) */, unsigned int secondCount /* src: GUESS (medium) */) {
+extern "C" long long sub_141562770(Struct_141562af0* obj /* src: GUESS (low) */, BSIStream* stream /* src: GUESS (low) */, long long context /* src: GUESS (low) */, long long a4 /* src: GUESS (low) */, unsigned int firstCount /* src: GUESS (medium) */, unsigned int secondCount /* src: GUESS (medium) */) {
     long long result;  // src: GUESS (high)
     if (firstCount) {
         unsigned long long n = firstCount;  // src: GUESS (high)
         do {
-            sub_141562d10((long long)obj, a2, a3);
+            sub_141562d10((long long)obj, stream, context);
             --n;
         } while (n);
     }
@@ -19,7 +19,7 @@ extern "C" long long sub_141562770(Struct_141562af0* obj /* src: GUESS (low) */,
         unsigned long long n = secondCount;  // src: GUESS (high)
         do {
             // second call takes obj+8 as its object pointer
-            result = sub_141562db0((long long)obj, (long long)a2, (long long)&obj->unk08, a4);
+            result = sub_141562db0((long long)obj, (long long)stream, (long long)&obj->unk08, a4);
             --n;
         } while (n);
     }

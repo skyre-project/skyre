@@ -411,12 +411,13 @@ BGSEntryPointPerkEntry* BGSEntryPointPerkEntry::DeletingDtor(unsigned int flags 
 }
 
 // sub_1403966e0  name: BGSEntryPointPerkEntry::GetID  // src: COMMONLIB (vtable slot 0x9: std::uint16_t GetID() const override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403966e0: delegates to vfunc +0x28 on member at +0x18, returning 0xFFFF if null
 uint16_t BGSEntryPointPerkEntry::GetID() {
     SKD_FN(1403966e0);
-    BGSEntryPointFunctionData* v1 = this->functionData;
-    if (v1)
-        return v1->GetID();
+    BGSEntryPointFunctionData* functionEntry = this->functionData;
+    if (functionEntry)
+        return functionEntry->GetID();
     return 0xFFFF;
 }
 

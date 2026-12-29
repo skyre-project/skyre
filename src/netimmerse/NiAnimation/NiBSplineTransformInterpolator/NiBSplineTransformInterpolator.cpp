@@ -287,6 +287,7 @@ NiBSplineTransformInterpolator* NiBSplineTransformInterpolator::Construct_140f7b
 }
 
 // sub_140f7b820  name: NiBSplineTransformInterpolator::Update1  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x25 of NiInterpolator; the name our header has for it from CommonLib)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f7b820: samples animation tracks (translation, rotation, scale) at a given time and writes out the transform
 unsigned int NiBSplineTransformInterpolator::Update1(float animTime /* src: GUESS (high) */, void* unusedArg__p, void* outTransform__p) {
     SKD_FN(140f7b820);
@@ -333,12 +334,12 @@ unsigned int NiBSplineTransformInterpolator::Update1(float animTime /* src: GUES
         float qw = quat[3];  // src: GUESS (medium) quaternion w
 
         float lenSq = ((qz * qz) + (qy * qy) + (qw * qw)) + (qx * qx);  // src: GUESS (medium) squared length
-        float c0 = kFloat_0p959066;  // src: GUESS (low) polynomial constant
-        float invLen = ((lenSq - c0) * g_NiBSplineTransformInterpolator_Update1_float_2) + g_NiBSplineTransformInterpolator_Update1_float;  // src: GUESS (low) inverse-length estimate
+        float curveConstant = kFloat_0p959066;  // src: GUESS (low) polynomial constant
+        float invLen = ((lenSq - curveConstant) * g_NiBSplineTransformInterpolator_Update1_float_2) + g_NiBSplineTransformInterpolator_Update1_float;  // src: GUESS (low) inverse-length estimate
         if (lenSq <= kFloat_0p915212) {
-            invLen = invLen * ((((invLen * invLen * lenSq) - c0) * g_NiBSplineTransformInterpolator_Update1_float_2) + g_NiBSplineTransformInterpolator_Update1_float);
+            invLen = invLen * ((((invLen * invLen * lenSq) - curveConstant) * g_NiBSplineTransformInterpolator_Update1_float_2) + g_NiBSplineTransformInterpolator_Update1_float);
             if (lenSq <= kFloat_0p6521197) {
-                invLen = invLen * ((((invLen * invLen * lenSq) - c0) * g_NiBSplineTransformInterpolator_Update1_float_2) + g_NiBSplineTransformInterpolator_Update1_float);
+                invLen = invLen * ((((invLen * invLen * lenSq) - curveConstant) * g_NiBSplineTransformInterpolator_Update1_float_2) + g_NiBSplineTransformInterpolator_Update1_float);
             }
         }
 
@@ -377,9 +378,9 @@ unsigned int NiBSplineTransformInterpolator::Update1(float animTime /* src: GUES
 
 // sub_140f7bc20  name: NiBSplineTransformInterpolator::GetDimension  // src: FO4_PDB (NiBSplineTransformInterpolator::GetDimension, Diaphora partial match (Local affinity, ratio 0.908), agrees with candidate rank 1)
 // sub_140f7bc20: maps 16-bit index (0 -> 3, 1 -> 4, 2 -> 1, default -> 0)
-unsigned int NiBSplineTransformInterpolator::GetDimension(uint16_t a2) {
+unsigned int NiBSplineTransformInterpolator::GetDimension(uint16_t typeIndex /* src: GUESS (medium) */) {
     SKD_FN(140f7bc20);
-    switch (a2) {
+    switch (typeIndex) {
     case 0:
         return 3;
     case 1:
@@ -439,11 +440,11 @@ void NiBSplineTransformInterpolator::SetControlHandle(uint32_t value, uint16_t i
 }
 
 // sub_140f7be60  name: NiBSplineTransformInterpolator::~NiBSplineTransformInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiBSplineTransformInterpolator, by order between named slots)
-// sub_140f7be60: calls sub_140f977d0(a1); if (a2 & 1) sub_1415a743c(a1, 0x60); returns a1.
-NiBSplineTransformInterpolator* NiBSplineTransformInterpolator::Destruct_140f7be60(unsigned int a2) {
+// sub_140f7be60: calls sub_140f977d0(a1); if (deleteFlags & 1) sub_1415a743c(a1, 0x60); returns a1.
+NiBSplineTransformInterpolator* NiBSplineTransformInterpolator::Destruct_140f7be60(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140f7be60);
     NiBSplineInterpolator_dtor((NiBSplineInterpolator*)this);
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x60);
     return this;
 }

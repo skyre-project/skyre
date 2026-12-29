@@ -164,7 +164,7 @@ struct BGSSaveLoadManager : public BSTEventSinkT<BSSaveDataEvent>, public BSTEve
     SKD_METHOD bool IsSaveFileNameCustom();             // sub_14159ac20
     SKD_METHOD void** Destruct();                       // sub_1406220c0
     SKD_METHOD BSEventNotifyControl ProcessSaveLoadRequest(void** request /* src: GUESS (high) */); // sub_140626380
-    SKD_METHOD void RefreshSaveFileStates(Opaque_140623590_context* a2__p /* src: GUESS (medium) list */, int32_t* a3 /* src: GUESS (medium) wantId */); // sub_1406297f0
+    SKD_METHOD void RefreshSaveFileStates(Opaque_140623590_context* a2__p /* src: GUESS (medium) list */, int32_t* characterKey /* src: GUESS (medium) wantId */); // sub_1406297f0
     SKD_METHOD bool IsSaveFileNameQuicksave();          // sub_14159abe0
     SKD_METHOD void Autosave();                         // sub_140623160
     SKD_METHOD bool IsAutosaveTimerUp();                // sub_1406233c0
@@ -185,7 +185,7 @@ struct BGSSaveLoadManager : public BSTEventSinkT<BSSaveDataEvent>, public BSTEve
     SKD_METHOD void* LoadSaveFiles();                   // sub_1406273f0
     SKD_METHOD void StartSaveGame();                    // sub_140627590
     SKD_METHOD void ResetAfterLoad(unsigned int request); // sub_140627680
-    SKD_METHOD char LoadGame(void** a2, unsigned int a3, bool a4, unsigned char a5, unsigned int a6);                // sub_140627de0
+    SKD_METHOD char LoadGame(void** saveHandle /* src: GUESS (low) */, unsigned int callbackTag /* src: GUESS (low) */, bool quietLoad /* src: GUESS (low) */, unsigned char keepOrder /* src: GUESS (low) */, unsigned int loadOptions /* src: GUESS (low) */);                // sub_140627de0
     SKD_METHOD long long ResolveFileEntryName(BSSaveDataSystemUtility__Entry* key /* src: GUESS (medium) */, void** request /* src: GUESS (low) */); // sub_140629600
     SKD_METHOD BGSSaveLoadManagerEntry* FindOrAllocateEntry(char* key /* src: GUESS (medium) */); // sub_140629e70
     SKD_METHOD BGSSaveLoadManager* DeletingDtor(unsigned int flags);       // sub_14062dd90

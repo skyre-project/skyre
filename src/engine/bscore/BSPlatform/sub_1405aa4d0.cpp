@@ -118,6 +118,7 @@ struct Obj48 {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1405aa4d0(SharedPtrArg* arg /* src: GUESS (medium) */) {
     SharedPtrArg& guard = *arg;  // src: GUESS (medium) RAII release of the shared record
     (void)guard;
@@ -153,8 +154,8 @@ extern "C" bool sub_1405aa4d0(SharedPtrArg* arg /* src: GUESS (medium) */) {
     }
 
     const char* def = &str_Empty_19;  // src: GUESS (medium) default empty string
-    const char* s0 = *reinterpret_cast<const char**>(arg->ptr + 0x28);  // src: GUESS (medium)
-    Obj48 keyHolder(s0 ? s0 : def);  // src: GUESS (medium)
+    const char* keyText = *reinterpret_cast<const char**>(arg->ptr + 0x28);  // src: GUESS (medium)
+    Obj48 keyHolder(keyText ? keyText : def);  // src: GUESS (medium)
 
     Struct_1405aa4d0_found* found = (Struct_1405aa4d0_found*)sub_1405869a0(keyHolder.buf);  // src: GUESS (medium) FindNamedEntry
     if (found) {
@@ -163,21 +164,21 @@ extern "C" bool sub_1405aa4d0(SharedPtrArg* arg /* src: GUESS (medium) */) {
         meta.d1 = *(unsigned int*)&found->unk0C;
         meta.s1.data = nullptr;
         meta.s1.len = 0;
-        const char* p10 = *reinterpret_cast<const char**>((char*)((Struct_1405aa4d0_found_2*)found)->unk10);  // src: GUESS (medium)
-        BSString_Set_0d710(&meta.s1, p10 ? p10 : def, 0);  // BSString::Set
+        const char* label = *reinterpret_cast<const char**>((char*)((Struct_1405aa4d0_found_2*)found)->unk10);  // src: GUESS (medium)
+        BSString_Set_0d710(&meta.s1, label ? label : def, 0);  // BSString::Set
 
         meta.s2.data = nullptr;
         meta.s2.len = 0;
-        const char* p20 = *reinterpret_cast<const char**>((char*)((Struct_1405aa4d0_found_2*)found)->unk20);  // src: GUESS (medium)
-        BSString_Set_0d710(&meta.s2, p20 ? p20 : def, 0);  // BSString::Set
+        const char* detailText = *reinterpret_cast<const char**>((char*)((Struct_1405aa4d0_found_2*)found)->unk20);  // src: GUESS (medium)
+        BSString_Set_0d710(&meta.s2, detailText ? detailText : def, 0);  // BSString::Set
 
-        const char* p40 = *(const char**)&found->unk40;  // src: GUESS (medium)
-        const char* c40 = p40 ? p40 : def;  // src: GUESS (medium)
-        const char* p30 = *reinterpret_cast<const char**>((char*)((Struct_1405aa4d0_found_2*)found)->unk30);  // src: GUESS (medium)
-        if (p30) {
-            def = p30;
+        const char* tagText = *(const char**)&found->unk40;  // src: GUESS (medium)
+        const char* tagOrEmpty = tagText ? tagText : def;  // src: GUESS (medium)
+        const char* altText = *reinterpret_cast<const char**>((char*)((Struct_1405aa4d0_found_2*)found)->unk30);  // src: GUESS (medium)
+        if (altText) {
+            def = altText;
         }
-        BNETRequester_StartRequest_f55d0((void*)g_pRequester, 0xde, &meta, (void*)def, (void*)c40, 0);
+        BNETRequester_StartRequest_f55d0((void*)g_pRequester, 0xde, &meta, (void*)def, (void*)tagOrEmpty, 0);
     }
 
     RefBlock* r = arg->rep;  // src: GUESS (medium)

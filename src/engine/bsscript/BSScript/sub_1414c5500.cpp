@@ -25,6 +25,7 @@ extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 extern "C" void BSTHashMap_Resize_cb850(void* self);  // 1414cb850
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_1414c5500(Map* map /* src: GUESS (medium) */, int* keyPtr /* src: GUESS (medium) */, Opaque_1414c5500_valuePtr* valuePtr /* src: GUESS (medium) */) {
     unsigned hash;  // src: GUESS (low) (hash output of CRC32 of key)
     BSCRC32_CRC_4Bytes(&hash, (unsigned)*keyPtr);
@@ -63,9 +64,9 @@ extern "C" char sub_1414c5500(Map* map /* src: GUESS (medium) */, int* keyPtr /*
                 slot = c;
             } while (!c);
             map->freeCnt = cnt - 1;
-            unsigned h2;  // src: GUESS (low) (hash of colliding key)
-            BSCRC32_CRC_4Bytes(&h2, (unsigned)head->key);
-            Node* home = base + (h2 & (unsigned)(map->size - 1));  // src: GUESS (medium) (home bucket of colliding entry)
+            unsigned headHash;  // src: GUESS (low) (hash of colliding key)
+            BSCRC32_CRC_4Bytes(&headHash, (unsigned)head->key);
+            Node* home = base + (headHash & (unsigned)(map->size - 1));  // src: GUESS (medium) (home bucket of colliding entry)
             if (head == home) {
                 Node* old = head->next;  // src: GUESS (medium) (previous chain link)
                 slot->key = *keyPtr;

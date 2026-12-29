@@ -435,6 +435,7 @@ void BGSShaderParticleGeometryData::ClearData() {
 }
 
 // sub_14029f4e0  name: BGSShaderParticleGeometryData::CreateShaderGeometry  // src: LE_MAP (?CreateShaderGeometry@BGSShaderParticleGeometryData@@QBEXMMAAV?$NiPointer@VNiGeometry@@@@@Z, matched by unique string "textures?effects?FXSmokeSoftSub.dds")
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14029f4e0: builds the precipitation (rain/snow) particle shader geometry for BGSShaderParticleGeometryData geomData:
 // a 10x10x10 grid of randomly jittered, randomly rotated quads (4 verts each, written into scrap-heap vertex/uv/
 // vec4 buffers and a 16-bit index buffer), the triangle-shape object made from them, the emitter object
@@ -491,12 +492,12 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float scale /* src: GUE
                 float sinA = _mm_cvtss_f32(_mm_shuffle_ps(rot, rot, 1));  // src: GUESS (low)
                 float negCos = -cosA;  // src: GUESS (low)
                 float offT = U2F(Rand(0xFFFFFFFFu)) * F(0x2F800000) * rangeT;  // src: GUESS (low)
-                float e0 = *(float*)((Struct_14029f4e0_DAT_1420cee1e*)g_RefHandleTable_BindSlotRef_short_2)->unk02;  // src: GUESS (low)
-                float e1 = *(float*)((Struct_14029f4e0_DAT_1420cee1e*)g_RefHandleTable_BindSlotRef_short_2)->unk06;  // src: GUESS (low)
-                float s3 = e0 * offT;  // src: GUESS (low)
-                float s2 = e1 * offT;  // src: GUESS (low)
-                float lane2 = s2 * cosA + s3 * sinA;  // src: GUESS (low)
-                float lane3 = s3 * negCos + s2 * sinA;  // src: GUESS (low)
+                float jitterScaleX = *(float*)((Struct_14029f4e0_DAT_1420cee1e*)g_RefHandleTable_BindSlotRef_short_2)->unk02;  // src: GUESS (low)
+                float jitterScaleY = *(float*)((Struct_14029f4e0_DAT_1420cee1e*)g_RefHandleTable_BindSlotRef_short_2)->unk06;  // src: GUESS (low)
+                float scaledX = jitterScaleX * offT;  // src: GUESS (low)
+                float scaledY = jitterScaleY * offT;  // src: GUESS (low)
+                float lane2 = scaledY * cosA + scaledX * sinA;  // src: GUESS (low)
+                float lane3 = scaledX * negCos + scaledY * sinA;  // src: GUESS (low)
                 unsigned rnd = Rand(totalCells);  // src: GUESS (low)
                 unsigned divisor = ((Struct_14029f4e0_data*)this->data.data)->unk1C;  // src: GUESS (low)
                 unsigned quot = rnd / divisor;  // src: GUESS (low)
@@ -634,10 +635,10 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float scale /* src: GUE
     sub_141533280(emitter, emitterObj);
     float dflt = g_HighProcessData_ctor_float_2;  // src: GUESS (low)
     __m128 rot2 = sincosf_a8050(rotAngle, 0.0f, 0.0f);  // src: GUESS (low)
-    float s0 = _mm_cvtss_f32(rot2);  // src: GUESS (low)
-    float s1 = _mm_cvtss_f32(_mm_shuffle_ps(rot2, rot2, 1));  // src: GUESS (low)
-    emitterObj->windVelocity.x = s1 * scale;
-    emitterObj->windVelocity.y = s0 * scale;
+    float windCosine = _mm_cvtss_f32(rot2);  // src: GUESS (low)
+    float windSine = _mm_cvtss_f32(_mm_shuffle_ps(rot2, rot2, 1));  // src: GUESS (low)
+    emitterObj->windVelocity.x = windSine * scale;
+    emitterObj->windVelocity.y = windCosine * scale;
     emitterObj->windVelocity.z = dflt * scale;
     float ng = -*(float*)this->data.data;  // src: GUESS (low)
     *(unsigned long long*)&emitterObj->gravityVelocity.x = 0;
@@ -646,15 +647,15 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float scale /* src: GUE
     emitterObj->cubeSize = cellSize;
     float* ptr = &emitterObj->instanceOffsets[0].z;  // src: GUESS (low)
     for (int n = 10; n; --n) {
-        unsigned r1 = Rand(0xFFFFFFFFu);
-        unsigned r2 = Rand(0xFFFFFFFFu);
-        unsigned r3 = Rand(0xFFFFFFFFu);
-        float f3 = U2F(r3) * F(0x2F800000) * cellSize;
-        float f2 = U2F(r2) * F(0x2F800000) * cellSize;
-        float f1 = U2F(r1) * F(0x2F800000) * cellSize;
-        ptr[-2] = f3;
-        ptr[-1] = f2;
-        ptr[0] = f1;
+        unsigned randomX = Rand(0xFFFFFFFFu);
+        unsigned randomY = Rand(0xFFFFFFFFu);
+        unsigned randomZ = Rand(0xFFFFFFFFu);
+        float offsetZ = U2F(randomZ) * F(0x2F800000) * cellSize;
+        float offsetY = U2F(randomY) * F(0x2F800000) * cellSize;
+        float offsetX = U2F(randomX) * F(0x2F800000) * cellSize;
+        ptr[-2] = offsetZ;
+        ptr[-1] = offsetY;
+        ptr[0] = offsetX;
         ptr += 3;
     }
     *(unsigned int*)&emitterObj->density = 0;
@@ -738,6 +739,7 @@ void BGSShaderParticleGeometryData::UpdateShaderGeometry(BSGeometry* self, NiCam
 }
 
 // sub_1402a07b0  name: BGSShaderParticleGeometryData::GetWindVector  // src: FO4_PDB (?GetWindVector@BGSShaderParticleGeometryData@@SAXMMAEAVNiPoint3@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.9, gap 10.7)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // static
 void BGSShaderParticleGeometryData::GetWindVector(float s /* src: GUESS (medium) */, float x /* src: GUESS (medium) */, float* o /* src: GUESS (medium) */) {
     SKD_FN(1402a07b0);
@@ -745,9 +747,9 @@ void BGSShaderParticleGeometryData::GetWindVector(float s /* src: GUESS (medium)
     o[1] = g_HighProcessData_ctor_float;
     float c = g_HighProcessData_ctor_float_2;  // src: GUESS (low)
     __m128 r = ((__m128(*)(float x))sincosf_a8050)(x);  // src: GUESS (medium)
-    float r0 = _mm_cvtss_f32(r);  // src: GUESS (low)
-    float r1 = _mm_cvtss_f32(_mm_shuffle_ps(r, r, 1));  // src: GUESS (low)
-    o[0] = r1 * s;
+    float cosineValue = _mm_cvtss_f32(r);  // src: GUESS (low)
+    float sineValue = _mm_cvtss_f32(_mm_shuffle_ps(r, r, 1));  // src: GUESS (low)
+    o[0] = sineValue * s;
     o[2] = s * c;
-    o[1] = r0 * s;
+    o[1] = cosineValue * s;
 }

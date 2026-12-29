@@ -51,11 +51,11 @@ unsigned MovementMessageSetStaticPath::GetClassType() {
 }
 
 // sub_14121b0d0  name: MovementMessageSetStaticPath::Write  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2 of MovementMessage; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
-// sub_14121b0d0: tail-calls a2->vfunc_0x50(*(unsigned char*)(a1 + 0x10))
-uint64_t MovementMessageSetStaticPath::Write_14121b0d0(PathingStreamSaveGame* a2) {
+// sub_14121b0d0: tail-calls writer->vfunc_0x50(*(unsigned char*)(a1 + 0x10))
+uint64_t MovementMessageSetStaticPath::Write_14121b0d0(PathingStreamSaveGame* writer /* src: GUESS (high) */) {
     SKD_FN(14121b0d0);
-    return ((uint64_t (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)a2)->DoWrite_A)(
-        a2, (unsigned char)(const char)this->staticPath[0]);
+    return ((uint64_t (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)writer)->DoWrite_A)(
+        writer, (unsigned char)(const char)this->staticPath[0]);
 }
 
 // sub_14121b0f0  name: MovementMessageSetStaticPath::Read  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of MovementMessage; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)

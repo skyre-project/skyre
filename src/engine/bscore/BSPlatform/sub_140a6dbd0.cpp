@@ -74,7 +74,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" char* sub_140a6dbd0(Struct_140a6dbd0_self* self /* src: GUESS (medium) */, Opaque_140a6dbd0_src* src /* src: GUESS (medium) */,
                                Rec* other /* src: GUESS (low) */, const char* name /* src: GUESS (medium) */,
                                Struct_140a6dbd0_list* list /* src: GUESS (medium) */,
-                               void* a6 /* src: GUESS (low) */, void* a7 /* src: GUESS (low) */,
+                               void* modTime /* src: GUESS (low) */, void* contextPtr /* src: GUESS (low) */,
                                unsigned char flags /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: other -> Rec)
     char* result = (char*)self;  // src: GUESS (medium)
     unsigned i = 0;  // src: GUESS (medium)
@@ -88,8 +88,8 @@ extern "C" char* sub_140a6dbd0(Struct_140a6dbd0_self* self /* src: GUESS (medium
     BSString_Set_0d710(&self->unk40, name, 0);
     BSTArrayHeapAllocator_ctor(&self->unk50);
     BSTArrayBase_ctor(&self->unk60);
-    self->unk68 = a6;
-    self->unk70 = a7;
+    self->unk68 = modTime;
+    self->unk70 = contextPtr;
     self->unk78 = flags;
     if (list->unk10) {
         do {
@@ -106,7 +106,7 @@ extern "C" char* sub_140a6dbd0(Struct_140a6dbd0_self* self /* src: GUESS (medium
             } else {
                 entry = str_Empty_19;
             }
-            BSFixedString_ctor_b0f90(&a6, entry);
+            BSFixedString_ctor_b0f90(&modTime, entry);
             functor.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             functor.alloc = &self->unk50;
             unsigned index = BSTArrayBase_AddUninitialized(&self->unk60, &functor,  // src: GUESS (medium)
@@ -114,8 +114,8 @@ extern "C" char* sub_140a6dbd0(Struct_140a6dbd0_self* self /* src: GUESS (medium
             functor.vtbl = BSTArrayBase_IAllocatorFunctor_vftable;
             if (index != 0xFFFFFFFFu)
                 BSFixedString_ctor_b1040(&((unsigned long long*)self->unk50)[(unsigned long long)index],
-                                         &a6);
-            BSFixedString_Release(&a6);
+                                         &modTime);
+            BSFixedString_Release(&modTime);
             if (lowered) {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

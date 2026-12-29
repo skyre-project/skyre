@@ -109,12 +109,13 @@ bool NiSearchPath::SetFilePath(const char* pcFilePath /* name src: FO4_PDB */) {
 }
 
 // sub_140eaf020  name: NiSearchPath::SetReferencePath  // src: FO4_PDB (NiSearchPath::SetReferencePath, Diaphora partial match (Local affinity, ratio 0.837), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140eaf020: copies a path into a1+0x110 (after resolving it via helpers); else clears the byte at +0x110.
 char NiSearchPath::SetReferencePath(char* pcReferencePath /* name src: FO4_PDB */) {
     SKD_FN(140eaf020);
     char* self /* src: GUESS (medium) */ = (char*)this;
     char ret;  // src: GUESS (low)
-    // ONE 0x410 path object (retail rsp0-0x418): Dir (+0x0), v5 (+0x103), Destination (+0x203); sub_140eb0090
+    // ONE 0x410 path object (retail rsp0-0x418): Dir (+0x0), pathPart (+0x103), Destination (+0x203); sub_140eb0090
     // initialises all three parts (writes +0x303)
     struct {
         char Dir[259];
@@ -123,12 +124,12 @@ char NiSearchPath::SetReferencePath(char* pcReferencePath /* name src: FO4_PDB *
     } path;
     static_assert(sizeof(path) == 0x410, "retail size");
     char(&Dir)[259] = path.Dir;
-    char(&v5)[256] = path.v5;
+    char(&pathPart)[256] = path.v5;
     char(&Destination)[525] = path.Destination;
     if (pcReferencePath && *pcReferencePath) {
         NiFilename_ctor(&path, pcReferencePath);
         strcpy_s(Destination, 0x100u, str_Empty_19);
-        strcpy_s(v5, 0x100u, str_Empty_19);
+        strcpy_s(pathPart, 0x100u, str_Empty_19);
         ((void (*)(void* pathObj /* src: GUESS (low) */, void* outPath /* src: GUESS (low) */, void* extra /* src: GUESS (low) */))NiFilename_GetFullPath)(&path, self + 0x110, (char*)0x104);
         return ((bool (*)())ReturnFalse_ad760)();
     } else {

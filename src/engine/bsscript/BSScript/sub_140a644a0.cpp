@@ -111,6 +111,7 @@ struct RetGuard {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_140a644a0(unsigned long long* result /* src: GUESS (medium) */, TESWeather* form /* src: GUESS (low) */, BSScript__IVirtualMachine* vm_obj /* src: GUESS (medium) */) {
     RetGuard ret_guard(result);
 
@@ -120,13 +121,13 @@ extern "C" unsigned long long* sub_140a644a0(unsigned long long* result /* src: 
 
     Struct_140a644a0_lookup_key* lookup_key;  // src: GUESS (low)
     {
-        RefGuard g1;
-        bool ok = vm_obj->GetScriptObjectType2(0x36, &g1.p);
-        volatile long* p1 = g1.p;
+        RefGuard lookupHolder;
+        bool ok = vm_obj->GetScriptObjectType2(0x36, &lookupHolder.p);
+        volatile long* lookupObject = lookupHolder.p;
         if (ok) {
             volatile long* tmp = nullptr;
-            if (p1) {
-                tmp = p1;
+            if (lookupObject) {
+                tmp = lookupObject;
             } else {
                 *(unsigned int*)&tmp = 1;
             }
@@ -162,13 +163,13 @@ extern "C" unsigned long long* sub_140a644a0(unsigned long long* result /* src: 
         BSScript__IObjectHandlePolicy* policy2 = (BSScript__IObjectHandlePolicy*)vm_obj->GetObjectHandlePolicy1();  // src: GUESS (low)
         unsigned int found_flags = 0;  // src: GUESS (low)
         {
-            RefGuard g2;
+            RefGuard refHolder;
             volatile long* ref_src = (volatile long*)bound_obj->object;  // src: GUESS (low)
             volatile long* ref_ptr = nullptr;  // src: GUESS (low)
             if (ref_src) {
                 ref_ptr = ref_src;
                 _InterlockedIncrement(ref_src);
-                g2.p = ref_src;
+                refHolder.p = ref_src;
             }
 
             if (vm_obj->GetTypeIDForScriptObject((void*)(ref_ptr + 2), &found_flags)) {

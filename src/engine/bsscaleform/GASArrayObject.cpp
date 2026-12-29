@@ -160,33 +160,34 @@ struct StringBuffer {
 }
 
 // sub_140d67b60  name: GASArrayObject::GAS_ArrayJoin  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.738, 3 matched callees agree; declared void GASArrayObject::GAS_ArrayJoin(GASFnCall const &))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d67b60: Scaleform GASArrayObject::Join method implementation
 void GASArrayObject::GAS_ArrayJoin() {
     SKD_FN(140d67b60);
-    GASFnCall* a1 = (GASFnCall*)this;
-    if (!GASFnCall_CheckThisPtr(a1, 7)) {
-        GASFnCall_ThisPtrError(a1, "Array", 0, 0);
+    GASFnCall* fnCall = (GASFnCall*)this;
+    if (!GASFnCall_CheckThisPtr(fnCall, 7)) {
+        GASFnCall_ThisPtrError(fnCall, "Array", 0, 0);
         return;
     }
 
-    char* pThis = (char*)a1->ThisPtr;
+    char* pThis = (char*)fnCall->ThisPtr;
     Struct_140d67b60_arrObj* arrObj = (Struct_140d67b60_arrObj*)(pThis ? (pThis - 0x20) : nullptr);
 
     long long buf[6];
-    Struct_140d5f5e0* env = (Struct_140d5f5e0*)a1->Env;
+    Struct_140d5f5e0* env = (Struct_140d5f5e0*)fnCall->Env;
     Struct_140da1da0* strMgr = env->unkF0;
     GStringBuffer_ctor_fcaa0((GStringBuffer*)buf, (GMemoryHeap*)strMgr->unk520);
 
     arrObj->unk94 = 0;
 
-    long long envVal = (long long)a1->Env;
-    if ((unsigned int)a1->NArgs == 0) {
+    long long envVal = (long long)fnCall->Env;
+    if ((unsigned int)fnCall->NArgs == 0) {
         GASArrayObject_JoinToString(arrObj, (void*)envVal, (GStringBuffer*)buf, ",");
     } else {
         Struct_140d67b60_sepStr* sepStr = 0;
-        char* arg0 = GASFnCall_Arg(a1, 0);
-        GASValue_ToStringImpl(arg0, &sepStr, (GASEnvironment*)envVal, -1, 0);
-        GASArrayObject_JoinToString(arrObj, a1->Env, (GStringBuffer*)buf, (const char*)sepStr->unk00);
+        char* firstArg = GASFnCall_Arg(fnCall, 0);
+        GASValue_ToStringImpl(firstArg, &sepStr, (GASEnvironment*)envVal, -1, 0);
+        GASArrayObject_JoinToString(arrObj, fnCall->Env, (GStringBuffer*)buf, (const char*)sepStr->unk00);
         Obj* s = (Obj*)sepStr;
         if (--s->refCount == 0) {
             GASStringNode_ReleaseNode(s);
@@ -195,13 +196,13 @@ void GASArrayObject::GAS_ArrayJoin() {
 
     Opaque_140d67b60_data* data = (Opaque_140d67b60_data*)(buf[0] ? (char*)buf[0] : str_Empty_19);
     unsigned long long len = buf[1];
-    GASEnvironment* env2 = a1->Env;
+    GASEnvironment* env2 = fnCall->Env;
     Struct_140d12200* strMgr2 = (Struct_140d12200*)(*(int64_t*)&env2->StringContext_pContext);
     Obj* resStr = (Obj*)GASStringManager_CreateStringNode_0a130(strMgr2->unk4F8, data, len);
 
     resStr->refCount++;
 
-    Struct_140d0cd70* retVal = (Struct_140d0cd70*)a1->Result;
+    Struct_140d0cd70* retVal = (Struct_140d0cd70*)fnCall->Result;
     if (retVal->unk00 >= 5u) {
         GASValue_DropRefs(retVal);
     }
@@ -218,22 +219,23 @@ void GASArrayObject::GAS_ArrayJoin() {
 }
 
 // sub_140d693f0  name: GASArrayObject::GAS_ArrayToString  // src: SCALEFORM_SDK (similar code, object vote 0.759, 4 matched callees agree; declared void GASArrayObject::GAS_ArrayToString(GASFnCall const &))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d693f0: Scaleform GASArrayObject::ToString method
 void GASArrayObject::GAS_ArrayToString() {
     SKD_FN(140d693f0);
-    GASFnCall* a1 = (GASFnCall*)this;
-    if (!GASFnCall_CheckThisPtr(a1, 7)) {
-        GASFnCall_ThisPtrError(a1, "Array", 0, 0);
+    GASFnCall* fnCall = (GASFnCall*)this;
+    if (!GASFnCall_CheckThisPtr(fnCall, 7)) {
+        GASFnCall_ThisPtrError(fnCall, "Array", 0, 0);
         return;
     }
 
-    char* pThis = (char*)a1->ThisPtr;
+    char* pThis = (char*)fnCall->ThisPtr;
     Struct_140d693f0_arr* arr = (Struct_140d693f0_arr*)(pThis ? (pThis - 0x20) : nullptr);
 
     if (++arr->unk90 >= 255) {
         GFxLogBase_GFxLog_LogScriptError(arr->unk68 + 0x18, "256 levels of recursion is reached\n");
-        Struct_140d0cd70* retVal = (Struct_140d0cd70*)a1->Result;  // src: GUESS (confidence: low) (read off the code: retVal -> Struct_140d0cd70)
-        Struct_140d693f0_env* env = (Struct_140d693f0_env*)a1->Env;
+        Struct_140d0cd70* retVal = (Struct_140d0cd70*)fnCall->Result;  // src: GUESS (confidence: low) (read off the code: retVal -> Struct_140d0cd70)
+        Struct_140d693f0_env* env = (Struct_140d693f0_env*)fnCall->Env;
         Struct_140d693f0_strCtx* strCtx = (Struct_140d693f0_strCtx*)env->unkF0;
         if (retVal->unk00 >= 5u) {
             GASValue_DropRefs(retVal);
@@ -244,18 +246,18 @@ void GASArrayObject::GAS_ArrayToString() {
         ++emptyStr->unk10;
     } else {
         Buffer buf;
-        Struct_140d693f0_env* env = (Struct_140d693f0_env*)a1->Env;
+        Struct_140d693f0_env* env = (Struct_140d693f0_env*)fnCall->Env;
         Struct_140d693f0_strCtx* strCtx = (Struct_140d693f0_strCtx*)env->unkF0;
         GStringBuffer_ctor_fcaa0((GStringBuffer*)&buf, (GMemoryHeap*)strCtx->unk520);
-        GASArrayObject_JoinToString(arr, a1->Env, (GStringBuffer*)&buf, ",");
+        GASArrayObject_JoinToString(arr, fnCall->Env, (GStringBuffer*)&buf, ",");
 
         char* cstr = buf.pData ? buf.pData : const_cast<char*>("");
-        GASEnvironment* env2 = a1->Env;
+        GASEnvironment* env2 = fnCall->Env;
         Struct_140d12200* strCtx2 = (Struct_140d12200*)(*(int64_t*)&env2->StringContext_pContext);
         Struct_140cf4d20* newStr = (Struct_140cf4d20*)GASStringManager_CreateStringNode_0a130(strCtx2->unk4F8, cstr, buf.size);
         ++newStr->unk10;
 
-        Struct_140d0cd70* retVal = (Struct_140d0cd70*)a1->Result;
+        Struct_140d0cd70* retVal = (Struct_140d0cd70*)fnCall->Result;
         if (retVal->unk00 >= 5u) {
             GASValue_DropRefs(retVal);
         }

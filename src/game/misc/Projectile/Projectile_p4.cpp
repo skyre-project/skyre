@@ -143,6 +143,7 @@ long long Projectile::CastSpell(TESObjectREFR* owner /* src: GUESS (medium) */, 
 }
 
 // sub_140801310  name: Projectile::CheckTriggerBox  // src: FO4_PDB (order: between 1408009c0 and 140803940; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 389, here 490)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140801310 -- validate that projectile can act on target (hitKind), then post a 0x18-byte
 // event record (target ref, looked-up handle ref, two ids, flags) to the global queue at +0x5d8.
 bool Projectile::CheckTriggerBox(TESObjectREFR* target /* src: GUESS (high) */, int hitKind /* src: GUESS (low) */) {
@@ -166,7 +167,7 @@ bool Projectile::CheckTriggerBox(TESObjectREFR* target /* src: GUESS (high) */, 
     _InterlockedIncrement((volatile long*)&target->_refCount);
     Hold self;
     self.p = (char*)target;
-    int id2 = this->data.objectReference->formID;
+    int projectileFormId = this->data.objectReference->formID;
     Struct_140801310_eventSource* eventSource = (Struct_140801310_eventSource*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) ScriptEventSourceHolder singleton
     Evt hitEvent;  // src: GUESS (medium) 0x18-byte queue record
     _InterlockedIncrement((volatile long*)&target->_refCount);
@@ -174,13 +175,14 @@ bool Projectile::CheckTriggerBox(TESObjectREFR* target /* src: GUESS (high) */, 
     hitEvent.b = ref.p;
     if (hitEvent.b) _InterlockedIncrement((volatile long*)&((Struct_140801310_b*)hitEvent.b)->unk28[0]);
     hitEvent.x = id;
-    hitEvent.y = id2;
+    hitEvent.y = projectileFormId;
     hitEvent.fl &= 0xF0;
     BSTEventSource_Event_SendEvent_d1330(&eventSource->unk5D8, &hitEvent);
     return true;
 }
 
 // sub_1407ff810  name: Projectile::UpdatePitchForGravity  // src: GUESS (confidence: medium) (applies gravity drop to velocity, law-of-cosines pitch angle clamped to about ±89°, then sets pitch )
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407ff810 -- per-frame pitch update for an actor/projectile: scale the velocity vector by dt,
 // derive a pitch correction from the law-of-cosines angle and clamp, then re-seat the node
 // under the object's lock.
@@ -198,10 +200,10 @@ void Projectile::UpdatePitchForGravity(float dt /* src: GUESS (medium) */) {
         float s = dt * 686.37866f * m;  // src: GUESS (low)
         this->linearVelocity.z = this->linearVelocity.z - s;
         float xy = vx * vx + vy * vy;  // src: GUESS (low)
-        float a2 = vz * vz + xy;  // src: GUESS (low)
+        float startSq = vz * vz + xy;  // src: GUESS (low)
         float dz = vz - s;  // src: GUESS (low)
-        float b2 = dz * dz + xy;  // src: GUESS (low)
-        float c = (s * s - a2 - b2) / (fsq(a2) * -2.0f * fsq(b2));  // src: GUESS (medium)
+        float endSq = dz * dz + xy;  // src: GUESS (low)
+        float c = (s * s - startSq - endSq) / (fsq(startSq) * -2.0f * fsq(endSq));  // src: GUESS (medium)
         if (c > -1.0f) {
             if (c < 1.0f) ang = acosf_a98fa(c);
         } else {

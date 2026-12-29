@@ -201,6 +201,7 @@ inline void NiRelease(char* p) {  // NiRefObject refcount at +8
 }
 
 // sub_140642960  name: BGSImpactManager::PlayImpactEffect  // src: FO4_PDB (order: between 140642610 and 140643490; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 2986, here 2848)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Retail 0x140642960 (2848 B). From the reference position (or the world translate of the node named a4), cast a
 // Havok ray (bhkPickData + hkpClosestRayHitCollector) of length `length` along `dir` (dir is transformed by the
 // reference / node rotation when `rotate`, and normalised in place). At a hit: material from the landscape (layer
@@ -368,8 +369,8 @@ bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* ref, BGSImpactDataSet* im
                 }
             } else {
                 bhkWorldObject* shape = (bhkWorldObject*)hitBody->unk00;
-                bhkShape* s10;
-                if (shape && (s10 = (bhkShape*)shape->referencedObject) != nullptr) material = bhkShape_func((char*)s10, lastKey);
+                bhkShape* collisionShape;
+                if (shape && (collisionShape = (bhkShape*)shape->referencedObject) != nullptr) material = bhkShape_func((char*)collisionShape, lastKey);
                 hitNode = bhkUtilFunctions_GetNiAVObject((char*)hitBody);
             }
             BGSMaterialType* mat;
@@ -468,10 +469,10 @@ bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* ref, BGSImpactDataSet* im
                         dp.unk90 = impact->dData.data.shininess;
                         dp.unk94 = impact->data.angleThreshold;
                         unsigned rgb = *(unsigned int*)&impact->dData.data.color.red;
-                        const float c255 = 1.0f / 255.0f;
-                        dp.colorB = (float)(int)(unsigned char)(rgb >> 16) * c255;
-                        dp.colorG = (float)(int)(unsigned char)((unsigned short)rgb >> 8) * c255;
-                        dp.colorR = (float)(int)(unsigned char)rgb * c255;
+                        const float colorScale = 1.0f / 255.0f;
+                        dp.colorB = (float)(int)(unsigned char)(rgb >> 16) * colorScale;
+                        dp.colorG = (float)(int)(unsigned char)((unsigned short)rgb >> 8) * colorScale;
+                        dp.colorR = (float)(int)(unsigned char)rgb * colorScale;
                         BGSDecalManager_AddDecal(*(char**)BGSDecalManager_pInstance, dp.pos, true, 0);
                         if (dp.node) NiRelease(dp.node);
                     }

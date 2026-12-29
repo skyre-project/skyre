@@ -422,6 +422,7 @@ void MovementHandlerArbiter::RegisterWithController_141223900(unsigned long long
 }
 
 // sub_141223dd0  name: MovementHandlerArbiter::UpdateSmallDelta  // src: FO4_PDB (?UpdateSmallDelta@MovementHandlerArbiter@@AEAAXAEAUMovementHandlerUpdateDataSmallDelta@@AEAUMovementHandlerOutputDataSmallDelta@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.4, gap 7.9)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Copies config from src into self, runs per-item virtual dispatch loop, then copies dst fields into self and returns dst[2].
 unsigned int MovementHandlerArbiter::UpdateSmallDelta_141223dd0(unsigned int* src /* src: GUESS (medium) */, unsigned int* dst /* src: GUESS (medium) */) {
     SKD_FN(141223dd0);
@@ -452,9 +453,9 @@ unsigned int MovementHandlerArbiter::UpdateSmallDelta_141223dd0(unsigned int* sr
     self->unk34 = dst[6];
     self->unk38 = dst[0];
     self->unk3C = dst[1];
-    unsigned int field2 = dst[2];  // src: GUESS (low)
-    self->unk40 = field2;
-    return field2;  // src: GUESS (low)
+    unsigned int result = dst[2];  // src: GUESS (low)
+    self->unk40 = result;
+    return result;  // src: GUESS (low)
 }
 
 // sub_141223840  name: MovementHandlerArbiter::GetSingleton  // src: GUESS (confidence: medium) (static getter for "Handler Arbiter")

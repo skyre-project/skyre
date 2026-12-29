@@ -41,7 +41,7 @@ struct BGSPrimitiveSphere : public BGSPrimitive {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* CreateMultiBoundSphere();          // sub_140213830
     SKD_METHOD BGSPrimitiveSphere* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140213a80
-    SKD_METHOD bool IsInside_1402137f0(const float* a2); // sub_1402137f0
+    SKD_METHOD bool IsInside_1402137f0(const float* point /* src: GUESS (high) */); // sub_1402137f0
     SKD_METHOD void SetRadii_140213cb0(const float* radius /* src: GUESS (medium) */); // sub_140213cb0
 };
 

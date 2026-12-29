@@ -121,17 +121,18 @@ static __forceinline char* SmallStrPtr(char* s) {
 }
 
 // sub_14136d690  name: UGCModContentUpdateRequest::UGCModContentUpdateRequest  // src: GUESS (confidence: medium) (builds "/ugcmods/v2/content/" URL with mod id and locale, sets vtables, serializes title/description)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14136d690: BNet UGC mod content update request constructor
 void* UGCModContentUpdateRequest::Construct_14136d690(void* a2__p, void* a3__p, void* a4__p) {
     SKD_FN(14136d690);
     UGCModContentUpdateRequest* self = this;
-    Struct_14136d690_a2* a2 = (Struct_14136d690_a2*)a2__p;
-    Struct_14136d690_a3* a3 = (Struct_14136d690_a3*)a3__p;
-    Struct_14136d690_a2* a4 = (Struct_14136d690_a2*)a4__p;
-    SharedPtrGuard guard(((void**)a2));
+    Struct_14136d690_a2* clientPtr = (Struct_14136d690_a2*)a2__p;
+    Struct_14136d690_a3* update = (Struct_14136d690_a3*)a3__p;
+    Struct_14136d690_a2* handler = (Struct_14136d690_a2*)a4__p;
+    SharedPtrGuard guard(((void**)clientPtr));
 
-    unsigned int localeId = a3->unk08;
-    const char* modId = *(const char**)a3;
+    unsigned int localeId = update->unk08;
+    const char* modId = *(const char**)update;
 
     char urlBuf[0xFD0];
     Struct_14136d690_url* url = (Struct_14136d690_url*)bnet_Url_ctor(urlBuf, "/ugcmods/v2/content/");
@@ -150,10 +151,10 @@ void* UGCModContentUpdateRequest::Construct_14136d690(void* a2__p, void* a3__p, 
     char* jsonWriter = (char*)self->jsonWriter;
     JsonWriter_ctor_ffec0(jsonWriter);
 
-    (((Struct_14136d690_self_3*)self)->unk23028) = a4->unk00;
-    (((Struct_14136d690_self_3*)self)->unk23030) = a4->unk08;
-    a4->unk00 = nullptr;
-    a4->unk08 = nullptr;
+    (((Struct_14136d690_self_3*)self)->unk23028) = handler->unk00;
+    (((Struct_14136d690_self_3*)self)->unk23030) = handler->unk08;
+    handler->unk00 = nullptr;
+    handler->unk08 = nullptr;
     (((Struct_14136d690_self_3*)self)->unk23038) = nullptr;
 
     bnet_Request_AddAgentHeader_4a520(self);
@@ -174,24 +175,24 @@ void* UGCModContentUpdateRequest::Construct_14136d690(void* a2__p, void* a3__p, 
     bnet_Request_AddStandardHeaders(self);
 
     SP sp = {nullptr, nullptr};
-    SharedCtrl* ctrl = (SharedCtrl*)a2->unk08;
+    SharedCtrl* ctrl = (SharedCtrl*)clientPtr->unk08;
     if (ctrl) {
         _InterlockedIncrement(&ctrl->use_count);
-        ctrl = (SharedCtrl*)a2->unk08;
+        ctrl = (SharedCtrl*)clientPtr->unk08;
     }
-    sp.p = a2->unk00;
+    sp.p = clientPtr->unk00;
     sp.ctrl = ctrl;
 
     bnet_Request_AddSessionToken((Client*)self, &sp, false);
     bnet_Request_AddHeader_d4050(self, "application/json");
 
     JsonWriter_BeginObject(jsonWriter);
-    JsonWriter_WriteTextMember(jsonWriter, "title", SmallStrPtr((char*)((Struct_14136d690_a3_2*)a3)->unk10));
-    JsonWriter_WriteTextMember(jsonWriter, "description", SmallStrPtr((char*)((Struct_14136d690_a3_2*)a3)->unk70));
-    JsonWriter_WriteTextMember(jsonWriter, "overview", SmallStrPtr((char*)((Struct_14136d690_a3_2*)a3)->unk190));
+    JsonWriter_WriteTextMember(jsonWriter, "title", SmallStrPtr((char*)((Struct_14136d690_a3_2*)update)->unk10));
+    JsonWriter_WriteTextMember(jsonWriter, "description", SmallStrPtr((char*)((Struct_14136d690_a3_2*)update)->unk70));
+    JsonWriter_WriteTextMember(jsonWriter, "overview", SmallStrPtr((char*)((Struct_14136d690_a3_2*)update)->unk190));
     JsonWriter_EndObject((Q*)jsonWriter);
 
-    SharedCtrl* releaseCtrl = (SharedCtrl*)a2->unk08;
+    SharedCtrl* releaseCtrl = (SharedCtrl*)clientPtr->unk08;
     if (releaseCtrl) {
         if (_InterlockedExchangeAdd(&releaseCtrl->use_count, -1) == 1) {
             releaseCtrl->vtbl[0](releaseCtrl);

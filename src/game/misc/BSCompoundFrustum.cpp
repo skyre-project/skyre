@@ -805,22 +805,23 @@ void BSCompoundFrustum::CopyMembers(void* dstObj__p) {
 }
 
 // sub_140ff7720  name: BSCompoundFrustum::Reset  // src: FO4_PDB (BSCompoundFrustum::Reset, Diaphora partial match (Local affinity, ratio 0.778), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ff7720: resets array counts, 3D float vector from globals, and state fields on object
 void BSCompoundFrustum::Reset() {
     SKD_FN(140ff7720);
-    Struct_140ff7720_a1* a1 = (Struct_140ff7720_a1*)this;
-    a1->unkB8 = 0;
-    a1->unkA0 = (*(float*)&NiPoint3_ZERO);
-    a1->unkA4 = g_HighProcessData_ctor_float;
-    a1->unkA8 = g_HighProcessData_ctor_float_2;
-    if (a1->unk00 != 0)
-        a1->unk10 = 0;
-    if (a1->unk18 != 0)
-        a1->unk28 = 0;
-    a1->unkC4 = 0;
+    Struct_140ff7720_a1* frustum = (Struct_140ff7720_a1*)this;
+    frustum->unkB8 = 0;
+    frustum->unkA0 = (*(float*)&NiPoint3_ZERO);
+    frustum->unkA4 = g_HighProcessData_ctor_float;
+    frustum->unkA8 = g_HighProcessData_ctor_float_2;
+    if (frustum->unk00 != 0)
+        frustum->unk10 = 0;
+    if (frustum->unk18 != 0)
+        frustum->unk28 = 0;
+    frustum->unkC4 = 0;
     _ReadWriteBarrier();
-    a1->unkC0 = 0;
-    a1->unkB0 = 0;
+    frustum->unkC0 = 0;
+    frustum->unkB0 = 0;
 }
 
 // sub_140ff79c0  name: BSCompoundFrustum::ProcessPlane  // src: FO4_PDB (BSCompoundFrustum::ProcessPlane, callerprop (fixpoint) sim 1.00)

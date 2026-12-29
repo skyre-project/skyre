@@ -149,9 +149,9 @@ NiBSplineCompPoint3Interpolator* NiBSplineCompPoint3Interpolator::CreateObject()
 }
 
 // sub_140f79590  name: NiBSplineCompPoint3Interpolator::NiBSplineCompPoint3Interpolator  // src: FO4_PDB (NiBSplineCompPoint3Interpolator::NiBSplineCompPoint3Interpolator, grow rv6 G3)
-NiBSplineCompPoint3Interpolator* NiBSplineCompPoint3Interpolator::Construct_140f79590(NiObject* arg2 /* src: GUESS (low) */, int arg3 /* src: GUESS (low) */, NiObject* arg4 /* src: GUESS (low) */) {
+NiBSplineCompPoint3Interpolator* NiBSplineCompPoint3Interpolator::Construct_140f79590(NiObject* splineData /* src: GUESS (low) */, int channelHandle /* src: GUESS (low) */, NiObject* basisData /* src: GUESS (low) */) {
     SKD_FN(140f79590);
-    ((NiBSplinePoint3Interpolator * (*)(NiBSplinePoint3Interpolator * self, NiBSplineData*, int, NiBSplineBasisData*)) NiBSplinePoint3Interpolator_ctor)((NiBSplinePoint3Interpolator*)this, (NiBSplineData*)arg2, arg3, (NiBSplineBasisData*)arg4);
+    ((NiBSplinePoint3Interpolator * (*)(NiBSplinePoint3Interpolator * self, NiBSplineData*, int, NiBSplineBasisData*)) NiBSplinePoint3Interpolator_ctor)((NiBSplinePoint3Interpolator*)this, (NiBSplineData*)splineData, channelHandle, (NiBSplineBasisData*)basisData);
     (*(void**)this) = NiBSplineCompPoint3Interpolator_vftable;
     // 0x7F7FFFFF is the bit pattern of FLT_MAX
     *(unsigned*)&this->compScalarPoint3Offset = 0x7F7FFFFF;
@@ -202,10 +202,10 @@ unsigned int NiBSplineCompPoint3Interpolator::Update3(float time /* src: GUESS (
 
 // sub_140f79850  name: NiBSplineCompPoint3Interpolator::~NiBSplineCompPoint3Interpolator  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiBSplineCompPoint3Interpolator, by order between named slots)
 // sub_140f79850: scalar deleting dtor (run sub_140f977d0 on this; if (flags&1) free(this,0x48); return this)
-NiBSplineCompPoint3Interpolator* NiBSplineCompPoint3Interpolator::Destruct_140f79850(unsigned int a2) {
+NiBSplineCompPoint3Interpolator* NiBSplineCompPoint3Interpolator::Destruct_140f79850(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140f79850);
     NiBSplineInterpolator_dtor((NiBSplineInterpolator*)this);
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x48);
     return this;
 }

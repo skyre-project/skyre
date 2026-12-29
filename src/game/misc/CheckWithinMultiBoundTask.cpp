@@ -371,6 +371,7 @@ void CheckWithinMultiBoundTask::PostProcess() {
 }
 
 // sub_1402f6d40  name: CheckWithinMultiBoundTask::DoAttachments  // src: LE_MAP (?DoAttachments@CheckWithinMultiBoundTask@@SAXXZ, matched within its source file (tools: small pool), confidence: medium: score 11.4, gap 9.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402f6d40: processes and clears the deferred reference handle map (DAT_1431df3e0)
 // static
 void CheckWithinMultiBoundTask::DoAttachments() {
@@ -393,7 +394,7 @@ void CheckWithinMultiBoundTask::DoAttachments() {
         do {
             EnsureMapInit();
             unsigned int key = item->key;
-            unsigned int k1 = key;
+            unsigned int handleKey = key;
             unsigned int itemValue = item->val;  // src: GUESS (confidence: low)
             item = item->next;
             if (!item) {
@@ -419,19 +420,19 @@ void CheckWithinMultiBoundTask::DoAttachments() {
 
             {
                 RefGuard_1402f6d40 ref1;
-                BSPointerHandleManagerInterface_GetSmartPointer(&k1, &ref1.p);
+                BSPointerHandleManagerInterface_GetSmartPointer(&handleKey, &ref1.p);
                 RefGuard_1402f6d40 ref2;
                 BSPointerHandleManagerInterface_GetSmartPointer(&itemValue, &ref2.p);
 
-                TESObjectREFR* r2 = (TESObjectREFR*)ref2.p;
-                TESObjectREFR* r1 = (TESObjectREFR*)ref1.p;
-                if (r1 && r2) {
+                TESObjectREFR* multiBoundRef = (TESObjectREFR*)ref2.p;
+                TESObjectREFR* boundRef = (TESObjectREFR*)ref1.p;
+                if (boundRef && multiBoundRef) {
                     bool needAttach = false;
-                    if (!Get3D((char*)r1)) {
+                    if (!Get3D((char*)boundRef)) {
                         needAttach = true;
                     } else {
-                        char* parent3D = ((Struct_1402f6d40_ret*)(Get3D((char*)r1)))->unk30;
-                        NiNode* cellNode = TESObjectCELL_Get3D(r1->parentCell);  // src: GUESS (medium) cell node of the ref's parent cell
+                        char* parent3D = ((Struct_1402f6d40_ret*)(Get3D((char*)boundRef)))->unk30;
+                        NiNode* cellNode = TESObjectCELL_Get3D(boundRef->parentCell);  // src: GUESS (medium) cell node of the ref's parent cell
                         char* targetNode = nullptr;
                         if (cellNode && 4u < cellNode->children.size) {
                             targetNode = *(char**)&((void**)cellNode->children.data)[4];
@@ -443,18 +444,18 @@ void CheckWithinMultiBoundTask::DoAttachments() {
 
                     if (needAttach) {
                         u32 vTmp = itemValue;
-                        NiAVObject* node = (NiAVObject*)r1->parentCell->GetMultiBoundNode(&vTmp);
+                        NiAVObject* node = (NiAVObject*)boundRef->parentCell->GetMultiBoundNode(&vTmp);
                         if (node) {
-                            if (((Struct_1402f6d40_ret*)(Get3D((char*)r1)))->unk30) {
-                                Struct_1402f6d40_curParent* curParent = (Struct_1402f6d40_curParent*)((Struct_1402f6d40_ret*)(Get3D((char*)r1)))->unk30;
+                            if (((Struct_1402f6d40_ret*)(Get3D((char*)boundRef)))->unk30) {
+                                Struct_1402f6d40_curParent* curParent = (Struct_1402f6d40_curParent*)((Struct_1402f6d40_ret*)(Get3D((char*)boundRef)))->unk30;
                                 char* vtblParent = (char*)curParent->unk00;
-                                char* child3D = Get3D((char*)r1);
+                                char* child3D = Get3D((char*)boundRef);
                                 ((void (*)(void*, char*))((const NiNode_vtbl*)vtblParent)->DetachChild2)(curParent, child3D);
                             }
                             char* vtblNode = *(char**)node;
-                            char* child3D = Get3D((char*)r1);
+                            char* child3D = Get3D((char*)boundRef);
                             ((void (*)(void*, char*, bool))((const NiNode_vtbl*)vtblNode)->AttachChild)(node, child3D, true);
-                            TESObjectREFR_SetMultiBoundRef((char*)r1, r2);
+                            TESObjectREFR_SetMultiBoundRef((char*)boundRef, multiBoundRef);
                         }
                     }
                 }

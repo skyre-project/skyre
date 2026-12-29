@@ -6,6 +6,6 @@ struct BeamProjectile;
 
 extern "C" BeamProjectile* BeamProjectile_dtor(BeamProjectile* self, char a2);  // 1407e10b0
 
-extern "C" BeamProjectile* sub_1407e104c(char* self, char a2) {
-    return BeamProjectile_dtor(reinterpret_cast<BeamProjectile*>(self - 0x1e0), a2);
+extern "C" BeamProjectile* sub_1407e104c(char* self, char deleteFlags /* src: GUESS (medium) */) {
+    return BeamProjectile_dtor(reinterpret_cast<BeamProjectile*>(self - 0x1e0), deleteFlags);
 }

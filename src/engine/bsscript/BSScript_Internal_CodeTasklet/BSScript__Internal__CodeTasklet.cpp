@@ -920,7 +920,7 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
         this->resumeReason = 0;
     }
 
-    bool v5 = true;
+    bool shouldContinue = true;
     for (unsigned i = 0; i < 0x64; ++i) {
         unsigned dataStart = *(unsigned*)&this->instructionDataStart;
         unsigned bitPosition = (unsigned)cursor.b + 8 * ((unsigned)cursor.p - dataStart);
@@ -980,11 +980,11 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
                 Op firstOp;
                 bool resultDecoded = (uint8_t)BSScript_ByteCode_Argument_ReadBitStream(&resultOp.type, (long long*)&cursor, *(uint8_t*)&this->localVarBitCount, *(uint8_t*)&this->memberVarBitCount) != 0;
                 bool argsDecoded = (uint8_t)BSScript_ByteCode_Argument_ReadBitStream(&firstOp.type, (long long*)&cursor, *(uint8_t*)&this->localVarBitCount, *(uint8_t*)&this->memberVarBitCount) && resultDecoded;
-                Variant_1414ce660 v62;
-                if (argsDecoded && (uint8_t)BSScript_Internal_CodeTasklet_ConvertArgument((long long)this, &firstOp.type, (unsigned long long)&v62)) {
-                    bool v19 = BSScript_Internal_CodeTasklet_IsTrue(this, (unsigned*)&v62);
-                    Variant_1414ce660 v68(!v19);
-                    BSScript_Internal_CodeTasklet_SetVariable_d45c0(this, (int*)&resultOp, (unsigned long long*)&v68, false, false, 0);
+                Variant_1414ce660 conditionVariant;
+                if (argsDecoded && (uint8_t)BSScript_Internal_CodeTasklet_ConvertArgument((long long)this, &firstOp.type, (unsigned long long)&conditionVariant)) {
+                    bool isConditionTrue = BSScript_Internal_CodeTasklet_IsTrue(this, (unsigned*)&conditionVariant);
+                    Variant_1414ce660 negatedCondition(!isConditionTrue);
+                    BSScript_Internal_CodeTasklet_SetVariable_d45c0(this, (int*)&resultOp, (unsigned long long*)&negatedCondition, false, false, 0);
                 }
                 break;
             }
@@ -995,35 +995,35 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
                 BSScript_Internal_CodeTasklet_HandleFNegate((char*)this, &cursor);
                 break;
             case 0xD: {
-                Op v53;
-                Op v57;
-                bool targetDecoded = (uint8_t)BSScript_ByteCode_Argument_ReadBitStream(&v53.type, (long long*)&cursor, *(uint8_t*)&this->localVarBitCount, *(uint8_t*)&this->memberVarBitCount) != 0;
-                if ((uint8_t)BSScript_ByteCode_Argument_ReadBitStream(&v57.type, (long long*)&cursor, *(uint8_t*)&this->localVarBitCount, *(uint8_t*)&this->memberVarBitCount) && targetDecoded) {
-                    Variant_1414ce660 v63;
+                Op assignTarget;
+                Op assignSource;
+                bool targetDecoded = (uint8_t)BSScript_ByteCode_Argument_ReadBitStream(&assignTarget.type, (long long*)&cursor, *(uint8_t*)&this->localVarBitCount, *(uint8_t*)&this->memberVarBitCount) != 0;
+                if ((uint8_t)BSScript_ByteCode_Argument_ReadBitStream(&assignSource.type, (long long*)&cursor, *(uint8_t*)&this->localVarBitCount, *(uint8_t*)&this->memberVarBitCount) && targetDecoded) {
+                    Variant_1414ce660 assignedVariant;
                     unsigned long long* src;
                     bool allowNone;
-                    if ((uint8_t)BSScript_Internal_CodeTasklet_ConvertArgument((long long)this, &v57.type, (unsigned long long)&v63)) {
+                    if ((uint8_t)BSScript_Internal_CodeTasklet_ConvertArgument((long long)this, &assignSource.type, (unsigned long long)&assignedVariant)) {
                         allowNone = true;
-                        src = (unsigned long long*)&v63;
+                        src = (unsigned long long*)&assignedVariant;
                     } else {
                         src = (unsigned long long*)BSScript_GetNoneVariable();
                         allowNone = false;
                     }
-                    BSScript_Internal_CodeTasklet_SetVariable_d45c0(this, (int*)&v53, src, allowNone, false, 0);
+                    BSScript_Internal_CodeTasklet_SetVariable_d45c0(this, (int*)&assignTarget, src, allowNone, false, 0);
                 }
                 break;
             }
             case 0xE: {
-                Op v54;
-                Op v58;
-                bool v23 = (uint8_t)BSScript_ByteCode_Argument_ReadBitStream(&v54.type, (long long*)&cursor, *(uint8_t*)&this->localVarBitCount, *(uint8_t*)&this->memberVarBitCount) != 0;
-                if ((uint8_t)BSScript_ByteCode_Argument_ReadBitStream(&v58.type, (long long*)&cursor, *(uint8_t*)&this->localVarBitCount, *(uint8_t*)&this->memberVarBitCount) && v23) {
-                    Variant_1414ce660 v64;
-                    if ((uint8_t)BSScript_Internal_CodeTasklet_ConvertArgument((long long)this, &v58.type, (unsigned long long)&v64)) {
-                        BSScript_Internal_CodeTasklet_CastAndSetVariable((long long*)this, &v54, &v64);
+                Op castTarget;
+                Op castSource;
+                bool isCastTargetDecoded = (uint8_t)BSScript_ByteCode_Argument_ReadBitStream(&castTarget.type, (long long*)&cursor, *(uint8_t*)&this->localVarBitCount, *(uint8_t*)&this->memberVarBitCount) != 0;
+                if ((uint8_t)BSScript_ByteCode_Argument_ReadBitStream(&castSource.type, (long long*)&cursor, *(uint8_t*)&this->localVarBitCount, *(uint8_t*)&this->memberVarBitCount) && isCastTargetDecoded) {
+                    Variant_1414ce660 castVariant;
+                    if ((uint8_t)BSScript_Internal_CodeTasklet_ConvertArgument((long long)this, &castSource.type, (unsigned long long)&castVariant)) {
+                        BSScript_Internal_CodeTasklet_CastAndSetVariable((long long*)this, &castTarget, &castVariant);
                     } else {
                         Opaque_1414ce660_defVal* defVal = (Opaque_1414ce660_defVal*)BSScript_GetNoneVariable();
-                        BSScript_Internal_CodeTasklet_SetVariable_d45c0(this, (int*)&v54, (unsigned long long*)defVal, false, false, 0);
+                        BSScript_Internal_CodeTasklet_SetVariable_d45c0(this, (int*)&castTarget, (unsigned long long*)defVal, false, false, 0);
                     }
                 }
                 break;
@@ -1044,62 +1044,62 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
                 BSScript_Internal_CodeTasklet_HandleCompareGTE((char*)this, &cursor);
                 break;
             case 0x14: {
-                uint64_t v25 = *(uint8_t*)&this->jumpBitCount;
-                uint64_t* p2 = (uint64_t*)cursor.p;
-                uint64_t v26 = p2[0] >> (uint8_t)bitInWord;
-                if (bitInWord + v25 > 0x40) {
-                    v26 += ((Struct_1414ce660_p2*)p2)->unk08 << (0x40 - (uint8_t)bitInWord);
+                uint64_t jumpBits = *(uint8_t*)&this->jumpBitCount;
+                uint64_t* jumpWordPtr = (uint64_t*)cursor.p;
+                uint64_t jumpWord = jumpWordPtr[0] >> (uint8_t)bitInWord;
+                if (bitInWord + jumpBits > 0x40) {
+                    jumpWord += ((Struct_1414ce660_p2*)jumpWordPtr)->unk08 << (0x40 - (uint8_t)bitInWord);
                 }
-                int64_t v27 = v26 & ((1ULL << (uint8_t)v25) - 1);
-                OW v69;
-                v69.p = (uint64_t)this->instructionDataStart + 8 * (v27 >> 6);
-                v69.b = v27 & 0x3F;
-                cursor = v69;
+                int64_t jumpTargetBit = jumpWord & ((1ULL << (uint8_t)jumpBits) - 1);
+                OW jumpCursor;
+                jumpCursor.p = (uint64_t)this->instructionDataStart + 8 * (jumpTargetBit >> 6);
+                jumpCursor.b = jumpTargetBit & 0x3F;
+                cursor = jumpCursor;
                 break;
             }
             case 0x15: {
-                Op v59;
-                uint8_t v28 = BSScript_ByteCode_Argument_ReadBitStream(&v59.type, (long long*)&cursor, *(uint8_t*)&this->localVarBitCount, *(uint8_t*)&this->memberVarBitCount);
-                uint64_t v29 = *(uint8_t*)&this->jumpBitCount;
-                uint64_t b2 = cursor.b;
-                u64 v30 = b2 + v29;
-                uint64_t* p2 = (uint64_t*)cursor.p;
-                uint64_t v31 = p2[0] >> (uint8_t)b2;
-                if (v30 > 0x40) {
-                    v31 += ((Struct_1414ce660_p2*)p2)->unk08 << (0x40 - (uint8_t)b2);
+                Op branchOperand;
+                uint8_t isBranchOperandDecoded = BSScript_ByteCode_Argument_ReadBitStream(&branchOperand.type, (long long*)&cursor, *(uint8_t*)&this->localVarBitCount, *(uint8_t*)&this->memberVarBitCount);
+                uint64_t branchJumpBits = *(uint8_t*)&this->jumpBitCount;
+                uint64_t cursorBitOffset = cursor.b;
+                u64 branchEndBit = cursorBitOffset + branchJumpBits;
+                uint64_t* jumpWordPtr = (uint64_t*)cursor.p;
+                uint64_t branchRawWord = jumpWordPtr[0] >> (uint8_t)cursorBitOffset;
+                if (branchEndBit > 0x40) {
+                    branchRawWord += ((Struct_1414ce660_p2*)jumpWordPtr)->unk08 << (0x40 - (uint8_t)cursorBitOffset);
                 }
-                int64_t v32 = ((1ULL << (uint8_t)v29) - 1) & v31;
-                cursor.b = v30 & 0x3F;
-                cursor.p = (unsigned long long)&((Struct_1414ce660_p2_el*)p2)[(v30 >> 6)];
-                Variant_1414ce660 v65;
-                if (v28 && (uint8_t)BSScript_Internal_CodeTasklet_ConvertArgument((long long)this, &v59.type, (unsigned long long)&v65) && BSScript_Internal_CodeTasklet_IsTrue(this, (unsigned*)&v65)) {
-                    OW v70;
-                    v70.p = (uint64_t)this->instructionDataStart + 8 * (v32 >> 6);
-                    v70.b = v32 & 0x3F;
-                    cursor = v70;
+                int64_t branchTargetBit = ((1ULL << (uint8_t)branchJumpBits) - 1) & branchRawWord;
+                cursor.b = branchEndBit & 0x3F;
+                cursor.p = (unsigned long long)&((Struct_1414ce660_p2_el*)jumpWordPtr)[(branchEndBit >> 6)];
+                Variant_1414ce660 branchVariant;
+                if (isBranchOperandDecoded && (uint8_t)BSScript_Internal_CodeTasklet_ConvertArgument((long long)this, &branchOperand.type, (unsigned long long)&branchVariant) && BSScript_Internal_CodeTasklet_IsTrue(this, (unsigned*)&branchVariant)) {
+                    OW branchCursor;
+                    branchCursor.p = (uint64_t)this->instructionDataStart + 8 * (branchTargetBit >> 6);
+                    branchCursor.b = branchTargetBit & 0x3F;
+                    cursor = branchCursor;
                 }
                 break;
             }
             case 0x16: {
-                Op v60;
-                uint8_t v33 = BSScript_ByteCode_Argument_ReadBitStream(&v60.type, (long long*)&cursor, *(uint8_t*)&this->localVarBitCount, *(uint8_t*)&this->memberVarBitCount);
-                uint64_t v34 = *(uint8_t*)&this->jumpBitCount;
-                uint64_t b2 = cursor.b;
-                u64 v35 = b2 + v34;
-                uint64_t* p2 = (uint64_t*)cursor.p;
-                uint64_t v36 = p2[0] >> (uint8_t)b2;
-                if (v35 > 0x40) {
-                    v36 += ((Struct_1414ce660_p2*)p2)->unk08 << (0x40 - (uint8_t)b2);
+                Op loopOperand;
+                uint8_t isLoopOperandDecoded = BSScript_ByteCode_Argument_ReadBitStream(&loopOperand.type, (long long*)&cursor, *(uint8_t*)&this->localVarBitCount, *(uint8_t*)&this->memberVarBitCount);
+                uint64_t loopJumpBits = *(uint8_t*)&this->jumpBitCount;
+                uint64_t cursorBitOffset = cursor.b;
+                u64 loopEndBit = cursorBitOffset + loopJumpBits;
+                uint64_t* jumpWordPtr = (uint64_t*)cursor.p;
+                uint64_t loopRawWord = jumpWordPtr[0] >> (uint8_t)cursorBitOffset;
+                if (loopEndBit > 0x40) {
+                    loopRawWord += ((Struct_1414ce660_p2*)jumpWordPtr)->unk08 << (0x40 - (uint8_t)cursorBitOffset);
                 }
-                int64_t v37 = ((1ULL << (uint8_t)v34) - 1) & v36;
-                cursor.b = v35 & 0x3F;
-                cursor.p = (unsigned long long)&((Struct_1414ce660_p2_el*)p2)[(v35 >> 6)];
-                Variant_1414ce660 v66;
-                if (v33 && (uint8_t)BSScript_Internal_CodeTasklet_ConvertArgument((long long)this, &v60.type, (unsigned long long)&v66) && !BSScript_Internal_CodeTasklet_IsTrue(this, (unsigned*)&v66)) {
-                    OW v71;
-                    v71.p = (uint64_t)this->instructionDataStart + 8 * (v37 >> 6);
-                    v71.b = v37 & 0x3F;
-                    cursor = v71;
+                int64_t loopTargetBit = ((1ULL << (uint8_t)loopJumpBits) - 1) & loopRawWord;
+                cursor.b = loopEndBit & 0x3F;
+                cursor.p = (unsigned long long)&((Struct_1414ce660_p2_el*)jumpWordPtr)[(loopEndBit >> 6)];
+                Variant_1414ce660 loopVariant;
+                if (isLoopOperandDecoded && (uint8_t)BSScript_Internal_CodeTasklet_ConvertArgument((long long)this, &loopOperand.type, (unsigned long long)&loopVariant) && !BSScript_Internal_CodeTasklet_IsTrue(this, (unsigned*)&loopVariant)) {
+                    OW loopCursor;
+                    loopCursor.p = (uint64_t)this->instructionDataStart + 8 * (loopTargetBit >> 6);
+                    loopCursor.b = loopTargetBit & 0x3F;
+                    cursor = loopCursor;
                 }
                 break;
             }
@@ -1108,39 +1108,39 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
             case 0x19:
             case 0x1C:
             case 0x1D: {
-                v5 = true;
-                unsigned v38 = (unsigned)(bitInWord - 6) + 8 * ((unsigned)nextWord - dataStart);
-                ((Struct_1414ce660_topFrame*)this->topFrame)->unk20 = v38;
-                int v39;
+                shouldContinue = true;
+                unsigned returnBitPosition = (unsigned)(bitInWord - 6) + 8 * ((unsigned)nextWord - dataStart);
+                ((Struct_1414ce660_topFrame*)this->topFrame)->unk20 = returnBitPosition;
+                int callResult;
                 {
                     SmartPtr smartPtr((char*)this);
-                    v39 = BSScript_Internal_VirtualMachine_AttemptFunctionCall((char*)this->vm, (char*)this->stack, &smartPtr, v5);
+                    callResult = BSScript_Internal_VirtualMachine_AttemptFunctionCall((char*)this->vm, (char*)this->stack, &smartPtr, shouldContinue);
                 }
-                if (v39 == 0) {
+                if (callResult == 0) {
                     BSScript_Internal_CodeTasklet_SetupFromStack((char*)this, &cursor);
-                } else if (v39 == 1) {
-                    OW v72;
-                    v72.p = (uint64_t)this->instructionDataStart + 8 * ((uint64_t)v38 >> 6);
-                    v72.b = v38 & 0x3F;
-                    cursor = v72;
+                } else if (callResult == 1) {
+                    OW returnCursor;
+                    returnCursor.p = (uint64_t)this->instructionDataStart + 8 * ((uint64_t)returnBitPosition >> 6);
+                    returnCursor.b = returnBitPosition & 0x3F;
+                    cursor = returnCursor;
                     this->ExecuteNextOpcode((unsigned long long*)&cursor);
-                } else if (v39 == 2) {
-                    v5 = false;
+                } else if (callResult == 2) {
+                    shouldContinue = false;
                 }
                 break;
             }
             case 0x1A: {
-                Op v61;
-                Variant_1414ce660 v67;
-                unsigned long long* v42;
-                if ((uint8_t)BSScript_ByteCode_Argument_ReadBitStream(&v61.type, (long long*)&cursor, *(uint8_t*)&this->localVarBitCount, *(uint8_t*)&this->memberVarBitCount) &&
-                    (uint8_t)BSScript_Internal_CodeTasklet_ConvertArgument((long long)this, &v61.type, (unsigned long long)&v67)) {
-                    v42 = (unsigned long long*)&v67;
+                Op returnOperand;
+                Variant_1414ce660 returnVariant;
+                unsigned long long* returnSource;
+                if ((uint8_t)BSScript_ByteCode_Argument_ReadBitStream(&returnOperand.type, (long long*)&cursor, *(uint8_t*)&this->localVarBitCount, *(uint8_t*)&this->memberVarBitCount) &&
+                    (uint8_t)BSScript_Internal_CodeTasklet_ConvertArgument((long long)this, &returnOperand.type, (unsigned long long)&returnVariant)) {
+                    returnSource = (unsigned long long*)&returnVariant;
                 } else {
-                    v42 = (unsigned long long*)BSScript_GetNoneVariable();
+                    returnSource = (unsigned long long*)BSScript_GetNoneVariable();
                 }
-                v5 = false;
-                BSScript_Variable_Assign(&((Struct_1414ce660_stack*)this->stack)->unk70, v42);
+                shouldContinue = false;
+                BSScript_Variable_Assign(&((Struct_1414ce660_stack*)this->stack)->unk70, returnSource);
                 Struct_14149c7d0* stack = (Struct_14149c7d0*)(this->stack);
                 BSScript__Internal__VirtualMachine* scriptInternalVirtualMachine = this->vm;
                 if (stack->unk58 <= 1) {
@@ -1148,7 +1148,7 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
                 } else if (BSScript_Internal_VirtualMachine_AttemptFunctionReturn((char*)scriptInternalVirtualMachine, (char*)stack, 1, 1)) {
                     BSScript_Internal_CodeTasklet_SetupFromStack((char*)this, &cursor);
                     this->ExecuteNextOpcode((unsigned long long*)&cursor);
-                    v5 = true;
+                    shouldContinue = true;
                 }
                 break;
             }
@@ -1193,7 +1193,7 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
                     crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
                 }
             }
-            v5 = false;
+            shouldContinue = false;
             BSScript_Variable_Assign(&((Struct_1414ce660_stack*)this->stack)->unk70, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
             Struct_14149c7d0* stack = (Struct_14149c7d0*)(this->stack);
             BSScript__Internal__VirtualMachine* scriptInternalVirtualMachine = this->vm;
@@ -1202,27 +1202,27 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
             } else if (BSScript_Internal_VirtualMachine_AttemptFunctionReturn((char*)scriptInternalVirtualMachine, (char*)stack, 1, 1)) {
                 BSScript_Internal_CodeTasklet_SetupFromStack((char*)this, &cursor);
                 this->ExecuteNextOpcode((unsigned long long*)&cursor);
-                v5 = true;
+                shouldContinue = true;
             }
         }
 
-        if (!v5) {
+        if (!shouldContinue) {
             return;
         }
     }
 
     ((Struct_1414ce660_topFrame*)this->topFrame)->unk20 = (unsigned)cursor.b + 8 * ((unsigned)cursor.p - *(unsigned*)&this->instructionDataStart);
     this->resumeReason = 1;
-    BSScript__Internal__VirtualMachine* v45 = this->vm;
-    SpinLockGuard lockGuard((unsigned*)&v45->funcQueueLock);
-    Struct_1414ce660_v47* vmTasks = (Struct_1414ce660_v47*)&v45->vmTasks;
-    unsigned v48;
+    BSScript__Internal__VirtualMachine* vmInstance = this->vm;
+    SpinLockGuard lockGuard((unsigned*)&vmInstance->funcQueueLock);
+    Struct_1414ce660_v47* vmTasks = (Struct_1414ce660_v47*)&vmInstance->vmTasks;
+    unsigned queueIndex;
     {
         IAllocatorFunctor_1414ce660 func(((char*)vmTasks));
-        v48 = BSTArrayBase_AddUninitialized((unsigned*)&vmTasks->unk10, &func, vmTasks->unk08, 8);
+        queueIndex = BSTArrayBase_AddUninitialized((unsigned*)&vmTasks->unk10, &func, vmTasks->unk08, 8);
     }
-    if (v48 != 0xFFFFFFFF) {
-        ((char**)vmTasks->unk00)[v48] = (char*)this;
+    if (queueIndex != 0xFFFFFFFF) {
+        ((char**)vmTasks->unk00)[queueIndex] = (char*)this;
     }
 }
 
@@ -1258,13 +1258,14 @@ char BSScript__Internal__CodeTasklet::SaveTasklet(BSMemStorage* stream /* src: G
 }
 
 // sub_1414cf440  name: BSScript::Internal::CodeTasklet::GetFunctionCallInfo  // src: LE_MAP (?GetFunctionCallInfo@CodeTasklet@Internal@BSScript@@UBE_NAAW4CallType@IFuncCallQuery@23@AAV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@AAVBSFixedStringCI@@AAVVariable@3@AAV?$BSScrapArray@VVariable@BSScri..., LE matcher tufill candidate, its LE name = the FO4 name (name key); FO4 side agrees: FO4 candidate rank 2)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414cf440: BSScript save-stream reader -- decodes one packed record from the bit stream held by
-// a1 (data u64* at +0x48, bit length +0x40, cursor index at *(a1+0x30)+0x20, bit widths +0x3d/+0x3e).
+// tasklet (data u64* at +0x48, bit length +0x40, cursor index at *(tasklet+0x30)+0x20, bit widths +0x3d/+0x3e).
 // A 6-bit tag selects the record kind:
-//   0x17 -> *a2 = 0, count(9 bits), 2 tokens -> sub_1414d54c0 into a5, resolves the handle against the
-//           object at a1+0x18 and stores the reference through a3;  then reads `count` elements into a6
-//   0x18 -> *a2 = 0, copies the cached Variant and rebinds a3 to the cached / parent reference
-//   0x19 -> *a2 = 1, builds a "none" Variant, looks a name up through vfunc +0x48 of a1+0x18
+//   0x17 -> *a2 = 0, count(9 bits), 2 tokens -> sub_1414d54c0 into converted, resolves the handle against the
+//           object at tasklet+0x18 and stores the reference through referenceSlot;  then reads `count` elements into a6
+//   0x18 -> *a2 = 0, copies the cached Variant and rebinds referenceSlot to the cached / parent reference
+//   0x19 -> *a2 = 1, builds a "none" Variant, looks a name up through vfunc +0x48 of tasklet+0x18
 //   0x1c -> *a2 = 2   (token pair resolved like 0x17, no element array)
 //   0x1d -> *a2 = 3   (token pair, count fixed at 1, skips the cursor realign)
 // Packed token objects are {u32 type; ptr/str at +4}; types 1 and 2 own a BSFixedString at +4.
@@ -1288,15 +1289,15 @@ unsigned char BSScript__Internal__CodeTasklet::GetFunctionCallInfo_cf440(unsigne
 
     // finishes a token-pair record: resolve the handle into outVariant and register it through outRef
     struct Pair {
-        static unsigned char run(char* a1, Cursor& cur, Tok& tmp, void* a5, char** a3, unsigned w1, unsigned w2) {
+        static unsigned char run(char* tasklet, Cursor& cur, Tok& tmp, void* converted, char** referenceSlot, unsigned primaryWidth, unsigned secondaryWidth) {
             unsigned char r = 0;
             tok_zero(tmp);
-            if (((char (*)(void* tok, void* cursor, unsigned w1, unsigned w2))BSScript_ByteCode_Argument_ReadBitStream)(&tmp, &cur, w1, w2)) {
+            if (((char (*)(void* tok, void* cursor, unsigned primaryWidth, unsigned secondaryWidth))BSScript_ByteCode_Argument_ReadBitStream)(&tmp, &cur, primaryWidth, secondaryWidth)) {
                 r = 1;
-                if (((char (*)(BSScript__Internal__CodeTasklet* a1, void* tok, void* out))BSScript_Internal_CodeTasklet_ConvertArgument)((BSScript__Internal__CodeTasklet*)a1, &tmp, a5)) {
-                    if (BSScript_Variant_IsObjectRef(a5, (void*)((BSScript__Internal__CodeTasklet*)a1)->vm) && !BSScript_Variant_IsNoneOrNullObject((unsigned long long*)a5)) {
-                        s64* p = (s64*)BSScript_Variable_AsObjectReference((unsigned*)a5);
-                        BSTSmartPointer_CopyAssign(*p, a3);
+                if (((char (*)(BSScript__Internal__CodeTasklet* tasklet, void* tok, void* out))BSScript_Internal_CodeTasklet_ConvertArgument)((BSScript__Internal__CodeTasklet*)tasklet, &tmp, converted)) {
+                    if (BSScript_Variant_IsObjectRef(converted, (void*)((BSScript__Internal__CodeTasklet*)tasklet)->vm) && !BSScript_Variant_IsNoneOrNullObject((unsigned long long*)converted)) {
+                        s64* p = (s64*)BSScript_Variable_AsObjectReference((unsigned*)converted);
+                        BSTSmartPointer_CopyAssign(*p, referenceSlot);
                     }
                 }
             }
@@ -1309,7 +1310,7 @@ unsigned char BSScript__Internal__CodeTasklet::GetFunctionCallInfo_cf440(unsigne
     case 0x17: {  // 0x17
         elemCount = read_bits(cursor, 9, 0x1ff);
         *recordKind = 0;
-        if (!((char (*)(void* tok, void* cursor, unsigned w1, unsigned w2))BSScript_ByteCode_Argument_ReadBitStream)(&head, &cursor, widthA, widthB)) {
+        if (!((char (*)(void* tok, void* cursor, unsigned primaryWidth, unsigned secondaryWidth))BSScript_ByteCode_Argument_ReadBitStream)(&head, &cursor, widthA, widthB)) {
             tok_release(head);
             return 0;
         }
@@ -1320,7 +1321,7 @@ unsigned char BSScript__Internal__CodeTasklet::GetFunctionCallInfo_cf440(unsigne
     case 0x18: {
         elemCount = read_bits(cursor, 9, 0x1ff);
         *recordKind = 0;
-        result = ((char (*)(void* tok, void* cursor, unsigned w1, unsigned w2))BSScript_ByteCode_Argument_ReadBitStream)(&head, &cursor, widthA, widthB);
+        result = ((char (*)(void* tok, void* cursor, unsigned primaryWidth, unsigned secondaryWidth))BSScript_ByteCode_Argument_ReadBitStream)(&head, &cursor, widthA, widthB);
         BSScript_Variable_Assign((u64*)outVariant, &((Struct_1414cf440_topFrame*)this->topFrame)->unk28);
         char* cachedRef = ((Struct_1414cf440_topFrame*)this->topFrame)->unk18;  // src: GUESS (medium) cached reference
         char* oldRef = *outRef;  // src: GUESS (medium) reference being replaced
@@ -1346,14 +1347,14 @@ unsigned char BSScript__Internal__CodeTasklet::GetFunctionCallInfo_cf440(unsigne
         BSScript_Variable_Assign((u64*)outVariant, (u64*)BSScript_GetNoneVariable());
         Tok nameTok;  // src: GUESS (medium) name token
         tok_zero(nameTok);
-        if (((char (*)(void* tok, void* cursor, unsigned w1, unsigned w2))BSScript_ByteCode_Argument_ReadBitStream)(&nameTok, &cursor, widthA, widthB)) {
+        if (((char (*)(void* tok, void* cursor, unsigned primaryWidth, unsigned secondaryWidth))BSScript_ByteCode_Argument_ReadBitStream)(&nameTok, &cursor, widthA, widthB)) {
             void* nameObj = InputEvent_QUserEvent_7eed0();  // src: GUESS (low) name source object
             u64 nameBuf[2];  // src: GUESS (low) name buffer
             BSFixedString_ctor_b1040(nameBuf, nameObj);
             BSScript_ByteCode_Argument_GetStringLiteral(&nameTok, nameBuf);
             BSScript__Internal__VirtualMachine* handler = this->vm;  // src: GUESS (medium) lookup object
             if (handler->GetScriptObjectType1(nameBuf, outRef))
-                result = ((char (*)(void* tok, void* cursor, unsigned w1, unsigned w2))BSScript_ByteCode_Argument_ReadBitStream)(&head, &cursor, widthA, widthB);
+                result = ((char (*)(void* tok, void* cursor, unsigned primaryWidth, unsigned secondaryWidth))BSScript_ByteCode_Argument_ReadBitStream)(&head, &cursor, widthA, widthB);
             BSFixedString_Release((clib::BSFixedString*)nameBuf);
         }
         tok_release(nameTok);
@@ -1361,7 +1362,7 @@ unsigned char BSScript__Internal__CodeTasklet::GetFunctionCallInfo_cf440(unsigne
     }
     case 0x1c: {
         *recordKind = 2;
-        if (!((char (*)(void* tok, void* cursor, unsigned w1, unsigned w2))BSScript_ByteCode_Argument_ReadBitStream)(&head, &cursor, widthA, widthB)) {
+        if (!((char (*)(void* tok, void* cursor, unsigned primaryWidth, unsigned secondaryWidth))BSScript_ByteCode_Argument_ReadBitStream)(&head, &cursor, widthA, widthB)) {
             tok_release(head);
             return 0;
         }
@@ -1373,7 +1374,7 @@ unsigned char BSScript__Internal__CodeTasklet::GetFunctionCallInfo_cf440(unsigne
         elemCount = 1;
         advanceCursor = false;
         *recordKind = 3;
-        if (!((char (*)(void* tok, void* cursor, unsigned w1, unsigned w2))BSScript_ByteCode_Argument_ReadBitStream)(&head, &cursor, widthA, widthB)) {
+        if (!((char (*)(void* tok, void* cursor, unsigned primaryWidth, unsigned secondaryWidth))BSScript_ByteCode_Argument_ReadBitStream)(&head, &cursor, widthA, widthB)) {
             tok_release(head);
             return 0;
         }
@@ -1400,8 +1401,8 @@ unsigned char BSScript__Internal__CodeTasklet::GetFunctionCallInfo_cf440(unsigne
                 break;
             Tok elemTok;  // src: GUESS (medium) per-element token
             tok_zero(elemTok);
-            result = ((char (*)(void* tok, void* cursor, unsigned w1, unsigned w2))BSScript_ByteCode_Argument_ReadBitStream)(&elemTok, &cursor, widthA, widthB) &&
-                     ((char (*)(BSScript__Internal__CodeTasklet* a1, void* tok, void* out))BSScript_Internal_CodeTasklet_ConvertArgument)(this, &elemTok, ((Struct_1414cf440_elemArray*)elemArray)->unk08 + 0x10ull * i);
+            result = ((char (*)(void* tok, void* cursor, unsigned primaryWidth, unsigned secondaryWidth))BSScript_ByteCode_Argument_ReadBitStream)(&elemTok, &cursor, widthA, widthB) &&
+                     ((char (*)(BSScript__Internal__CodeTasklet* tasklet, void* tok, void* out))BSScript_Internal_CodeTasklet_ConvertArgument)(this, &elemTok, ((Struct_1414cf440_elemArray*)elemArray)->unk08 + 0x10ull * i);
             tok_release(elemTok);
             ++i;
         } while (result);
@@ -1484,26 +1485,27 @@ label15:
 }
 
 // sub_1414d1e60  name: BSScript::Internal::CodeTasklet::HandleCompareEQ  // src: LE_MAP (?HandleCompareEQ@CodeTasklet@Internal@BSScript@@AAEXAAVBSBitReader@@@Z, LE matcher tufill candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414d1e60: Papyrus VM equality comparison instruction handler
 void BSScript__Internal__CodeTasklet::OpCompareEq(long long* frame /* src: GUESS (low) */) {
     SKD_FN(1414d1e60);
     BSScript__Internal__CodeTasklet* const self = (BSScript__Internal__CodeTasklet*)this;  // src: GUESS (high) tasklet viewed as CodeTasklet
-    Operand op1;
-    Operand op2;
-    Operand op3;
+    Operand dest;
+    Operand leftSource;
+    Operand rightSource;
 
-    bool ok1 = ((unsigned char (*)(void* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&op1, frame, *(unsigned char*)&self->localVarBitCount, *(unsigned char*)&self->memberVarBitCount) != 0;
-    bool ok2 = ((unsigned char (*)(void* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&op2, frame, *(unsigned char*)&self->localVarBitCount, *(unsigned char*)&self->memberVarBitCount) && ok1;
-    bool ok3 = ((unsigned char (*)(void* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&op3, frame, *(unsigned char*)&self->localVarBitCount, *(unsigned char*)&self->memberVarBitCount) && ok2;
+    bool isDestRead = ((unsigned char (*)(void* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&dest, frame, *(unsigned char*)&self->localVarBitCount, *(unsigned char*)&self->memberVarBitCount) != 0;
+    bool isLeftRead = ((unsigned char (*)(void* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&leftSource, frame, *(unsigned char*)&self->localVarBitCount, *(unsigned char*)&self->memberVarBitCount) && isDestRead;
+    bool isRightRead = ((unsigned char (*)(void* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&rightSource, frame, *(unsigned char*)&self->localVarBitCount, *(unsigned char*)&self->memberVarBitCount) && isLeftRead;
 
-    Variant_1414d1e60 lhs;  // src: GUESS (medium) value read from op2
-    Variant_1414d1e60 rhs;  // src: GUESS (medium) value read from op3
+    Variant_1414d1e60 lhs;  // src: GUESS (medium) value read from leftSource
+    Variant_1414d1e60 rhs;  // src: GUESS (medium) value read from rightSource
 
-    if (ok3 && ((unsigned char (*)(BSScript__Internal__CodeTasklet* param_1, void* param_2, void* param_3))BSScript_Internal_CodeTasklet_ConvertArgument)(self, &op2, &lhs) && ((unsigned char (*)(BSScript__Internal__CodeTasklet* param_1, void* param_2, void* param_3))BSScript_Internal_CodeTasklet_ConvertArgument)(self, &op3, &rhs)) {
+    if (isRightRead && ((unsigned char (*)(BSScript__Internal__CodeTasklet* param_1, void* param_2, void* param_3))BSScript_Internal_CodeTasklet_ConvertArgument)(self, &leftSource, &lhs) && ((unsigned char (*)(BSScript__Internal__CodeTasklet* param_1, void* param_2, void* param_3))BSScript_Internal_CodeTasklet_ConvertArgument)(self, &rightSource, &rhs)) {
         if (rhs.type == lhs.type) {
             int cmp = this->CompareVariants((unsigned*)&lhs, (unsigned*)&rhs);
             Variant_1414d1e60 res(cmp == 0);
-            BSScript_Internal_CodeTasklet_SetVariable_d45c0(self, (int*)&op1, (unsigned long long*)&res, false, false, 0);
+            BSScript_Internal_CodeTasklet_SetVariable_d45c0(self, (int*)&dest, (unsigned long long*)&res, false, false, 0);
         } else if (lhs.type != 0 && rhs.type != 0) {
             char serrorText[1024] /* name src: FO4_PDB */;
             BSScript_FormatError_9ab10((Struct_14149e920*)(*(long long*)&self->stack), "Cannot compare non-identical types", 2, serrorText, 0x400);
@@ -1511,7 +1513,7 @@ void BSScript__Internal__CodeTasklet::OpCompareEq(long long* frame /* src: GUESS
         } else {
             bool eq = BSScript_Variant_IsNoneOrNullObject((unsigned long long*)&lhs) && BSScript_Variant_IsNoneOrNullObject((unsigned long long*)&rhs);
             Variant_1414d1e60 res(eq);
-            BSScript_Internal_CodeTasklet_SetVariable_d45c0(self, (int*)&op1, (unsigned long long*)&res, false, false, 0);
+            BSScript_Internal_CodeTasklet_SetVariable_d45c0(self, (int*)&dest, (unsigned long long*)&res, false, false, 0);
         }
     }
 }
@@ -1771,30 +1773,31 @@ void BSScript__Internal__CodeTasklet::HandleIAdd(long long* akArgStream /* name 
 }
 
 // sub_1414d0e50  name: BSScript::Internal::CodeTasklet::HandleIDivide  // src: LE_MAP (?HandleIDivide@CodeTasklet@Internal@BSScript@@AAEXAAVBSBitReader@@@Z, LE matcher tufill candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414d0e50: BSScript::Internal::CodeTasklet integer divide opcode handler
-void BSScript__Internal__CodeTasklet::HandleIDivide(long long* a2) {
+void BSScript__Internal__CodeTasklet::HandleIDivide(long long* cursor /* src: GUESS (medium) */) {
     SKD_FN(1414d0e50);
     BSScript__Internal__CodeTasklet* pSelf = this;
-    Operand_1414d0e50 op1;
-    Operand_1414d0e50 op2;
-    Operand_1414d0e50 op3;
+    Operand_1414d0e50 dest;
+    Operand_1414d0e50 dividendSource;
+    Operand_1414d0e50 divisorSource;
 
-    bool ok1 = (uint8_t)((unsigned long long (*)(void* param_1, BSScriptBitStreamCursor* param_2, unsigned int param_3, unsigned int param_4))BSScript_ByteCode_Argument_ReadBitStream)(&op1.kind, (BSScriptBitStreamCursor*)a2, (uint8_t)pSelf->localVarBitCount, (uint8_t)pSelf->memberVarBitCount) != 0;
-    bool ok2 = (uint8_t)((unsigned long long (*)(void* param_1, BSScriptBitStreamCursor* param_2, unsigned int param_3, unsigned int param_4))BSScript_ByteCode_Argument_ReadBitStream)(&op2.kind, (BSScriptBitStreamCursor*)a2, (uint8_t)pSelf->localVarBitCount, (uint8_t)pSelf->memberVarBitCount) && ok1;
-    bool ok3 = (uint8_t)((unsigned long long (*)(void* param_1, BSScriptBitStreamCursor* param_2, unsigned int param_3, unsigned int param_4))BSScript_ByteCode_Argument_ReadBitStream)(&op3.kind, (BSScriptBitStreamCursor*)a2, (uint8_t)pSelf->localVarBitCount, (uint8_t)pSelf->memberVarBitCount) && ok2;
+    bool isDestRead = (uint8_t)((unsigned long long (*)(void* param_1, BSScriptBitStreamCursor* param_2, unsigned int param_3, unsigned int param_4))BSScript_ByteCode_Argument_ReadBitStream)(&dest.kind, (BSScriptBitStreamCursor*)cursor, (uint8_t)pSelf->localVarBitCount, (uint8_t)pSelf->memberVarBitCount) != 0;
+    bool isDividendRead = (uint8_t)((unsigned long long (*)(void* param_1, BSScriptBitStreamCursor* param_2, unsigned int param_3, unsigned int param_4))BSScript_ByteCode_Argument_ReadBitStream)(&dividendSource.kind, (BSScriptBitStreamCursor*)cursor, (uint8_t)pSelf->localVarBitCount, (uint8_t)pSelf->memberVarBitCount) && isDestRead;
+    bool isDivisorRead = (uint8_t)((unsigned long long (*)(void* param_1, BSScriptBitStreamCursor* param_2, unsigned int param_3, unsigned int param_4))BSScript_ByteCode_Argument_ReadBitStream)(&divisorSource.kind, (BSScriptBitStreamCursor*)cursor, (uint8_t)pSelf->localVarBitCount, (uint8_t)pSelf->memberVarBitCount) && isDividendRead;
 
     Variable var1;
     Variable var2;
 
-    if (ok3 &&
-        (uint8_t)this->SerializeArg(&op2.kind, (unsigned long long)&var1) &&
-        (uint8_t)this->SerializeArg(&op3.kind, (unsigned long long)&var2)) {
-        TypeInfo_1414d0e50 t1(0);
-        *(uint32_t*)&t1.raw = 3;
-        if (t1.raw == var1.type) {
-            TypeInfo_1414d0e50 t2(0);
-            *(uint32_t*)&t2.raw = 3;
-            if (t2.raw == var2.type) {
+    if (isDivisorRead &&
+        (uint8_t)this->SerializeArg(&dividendSource.kind, (unsigned long long)&var1) &&
+        (uint8_t)this->SerializeArg(&divisorSource.kind, (unsigned long long)&var2)) {
+        TypeInfo_1414d0e50 dividendType(0);
+        *(uint32_t*)&dividendType.raw = 3;
+        if (dividendType.raw == var1.type) {
+            TypeInfo_1414d0e50 divisorType(0);
+            *(uint32_t*)&divisorType.raw = 3;
+            if (divisorType.raw == var2.type) {
                 int32_t dividend = var1.GetSInt();  // src: GUESS (confidence: high)
                 uint32_t raw2 = TypeInfo_1414d0e50(var2.type).GetUnmangledRawType();
                 int32_t divisor;  // src: GUESS (confidence: high)
@@ -1804,10 +1807,10 @@ void BSScript__Internal__CodeTasklet::HandleIDivide(long long* a2) {
                     *(uint32_t*)&tr.raw = raw2;
                     res.type = tr.raw;
                     res.data = (uint32_t)(dividend / divisor);
-                    this->AssignVariable((int*)&op1.kind, (unsigned long long*)&res, false, false, 0);
+                    this->AssignVariable((int*)&dest.kind, (unsigned long long*)&res, false, false, 0);
                 } else {
                     char buf[1024];
-                    ((void (*)(void* a1, const char* a2, int a3, void* a4, unsigned int BufferCount))BSScript_FormatError_9ab10)(pSelf->stack, "Cannot divide by zero", 2, buf, 0x400u);
+                    ((void (*)(void* a1, const char* cursor, int a3, void* a4, unsigned int BufferCount))BSScript_FormatError_9ab10)(pSelf->stack, "Cannot divide by zero", 2, buf, 0x400u);
                     ((void (*)(BSScript__ErrorLogger* self, void* a, unsigned int kind))BSScript_ErrorLogger_PostError_99d90)((BSScript__ErrorLogger*)pSelf->errorLogger, buf, 2u);
                 }
                 return;
@@ -1815,23 +1818,24 @@ void BSScript__Internal__CodeTasklet::HandleIDivide(long long* a2) {
         }
 
         char buf[1024];
-        ((void (*)(void* a1, const char* a2, int a3, void* a4, unsigned int BufferCount))BSScript_FormatError_9ab10)(pSelf->stack, "Cannot do integer division on non-integers", 2, buf, 0x400u);
+        ((void (*)(void* a1, const char* cursor, int a3, void* a4, unsigned int BufferCount))BSScript_FormatError_9ab10)(pSelf->stack, "Cannot do integer division on non-integers", 2, buf, 0x400u);
         ((void (*)(BSScript__ErrorLogger* self, void* a, unsigned int kind))BSScript_ErrorLogger_PostError_99d90)((BSScript__ErrorLogger*)pSelf->errorLogger, buf, 2u);
     }
 }
 
 // sub_1414d1410  name: BSScript::Internal::CodeTasklet::HandleIMod  // src: LE_MAP (?HandleIMod@CodeTasklet@Internal@BSScript@@AAEXAAVBSBitReader@@@Z, LE matcher tufill candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 2)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414d1410: BSScript::Internal::CodeTasklet::op_IMod
-void BSScript__Internal__CodeTasklet::HandleIMod(long long* a2) {
+void BSScript__Internal__CodeTasklet::HandleIMod(long long* cursor /* src: GUESS (medium) */) {
     SKD_FN(1414d1410);
     BSScript__Internal__CodeTasklet* selfBytes = this;
     Operand_1414d1410 dest;
     Operand_1414d1410 src1;
     Operand_1414d1410 src2;
 
-    bool ok = (unsigned char)((unsigned long long (*)(void* param_1, BSScriptBitStreamCursor* param_2, unsigned int param_3, unsigned int param_4))BSScript_ByteCode_Argument_ReadBitStream)(&dest.type, (BSScriptBitStreamCursor*)a2, (unsigned char)(char)selfBytes->localVarBitCount, (unsigned char)(char)selfBytes->memberVarBitCount) != 0;
-    ok = (unsigned char)((unsigned long long (*)(void* param_1, BSScriptBitStreamCursor* param_2, unsigned int param_3, unsigned int param_4))BSScript_ByteCode_Argument_ReadBitStream)(&src1.type, (BSScriptBitStreamCursor*)a2, (unsigned char)(char)selfBytes->localVarBitCount, (unsigned char)(char)selfBytes->memberVarBitCount) && ok;
-    ok = (unsigned char)((unsigned long long (*)(void* param_1, BSScriptBitStreamCursor* param_2, unsigned int param_3, unsigned int param_4))BSScript_ByteCode_Argument_ReadBitStream)(&src2.type, (BSScriptBitStreamCursor*)a2, (unsigned char)(char)selfBytes->localVarBitCount, (unsigned char)(char)selfBytes->memberVarBitCount) && ok;
+    bool ok = (unsigned char)((unsigned long long (*)(void* param_1, BSScriptBitStreamCursor* param_2, unsigned int param_3, unsigned int param_4))BSScript_ByteCode_Argument_ReadBitStream)(&dest.type, (BSScriptBitStreamCursor*)cursor, (unsigned char)(char)selfBytes->localVarBitCount, (unsigned char)(char)selfBytes->memberVarBitCount) != 0;
+    ok = (unsigned char)((unsigned long long (*)(void* param_1, BSScriptBitStreamCursor* param_2, unsigned int param_3, unsigned int param_4))BSScript_ByteCode_Argument_ReadBitStream)(&src1.type, (BSScriptBitStreamCursor*)cursor, (unsigned char)(char)selfBytes->localVarBitCount, (unsigned char)(char)selfBytes->memberVarBitCount) && ok;
+    ok = (unsigned char)((unsigned long long (*)(void* param_1, BSScriptBitStreamCursor* param_2, unsigned int param_3, unsigned int param_4))BSScript_ByteCode_Argument_ReadBitStream)(&src2.type, (BSScriptBitStreamCursor*)cursor, (unsigned char)(char)selfBytes->localVarBitCount, (unsigned char)(char)selfBytes->memberVarBitCount) && ok;
 
     Variable_1414d1410 val1;
     Variable_1414d1410 val2;
@@ -1840,45 +1844,46 @@ void BSScript__Internal__CodeTasklet::HandleIMod(long long* a2) {
         (unsigned char)this->SerializeArg(&src1.type, (unsigned long long)&val1) &&
         (unsigned char)this->SerializeArg(&src2.type, (unsigned long long)&val2)) {
         if (TypeInfo_1414d1410(3).rawType == val1.type.rawType && TypeInfo_1414d1410(3).rawType == val2.type.rawType) {
-            int i1 = val1.GetSInt();
-            int i2 = val2.GetSInt();
-            if (i2 != 0) {
+            int dividend = val1.GetSInt();
+            int divisor = val2.GetSInt();
+            if (divisor != 0) {
                 Variable_1414d1410 res;
                 res.type = TypeInfo_1414d1410(3);
-                res.data = (unsigned int)(i1 % i2);
+                res.data = (unsigned int)(dividend % divisor);
                 this->AssignVariable((int*)&dest.type, (unsigned long long*)&res, false, false, 0);
             } else {
                 char buf[1024];
-                ((void (*)(void* a1, const char* a2, int a3, void* a4, unsigned int BufferCount))BSScript_FormatError_9ab10)(selfBytes->stack, "Cannot divide by zero", 2, buf, 0x400);
+                ((void (*)(void* a1, const char* cursor, int a3, void* a4, unsigned int BufferCount))BSScript_FormatError_9ab10)(selfBytes->stack, "Cannot divide by zero", 2, buf, 0x400);
                 ((void (*)(BSScript__ErrorLogger* self, void* a, unsigned int kind))BSScript_ErrorLogger_PostError_99d90)((BSScript__ErrorLogger*)selfBytes->errorLogger, buf, 2);
             }
         } else {
             char buf[1024];
-            ((void (*)(void* a1, const char* a2, int a3, void* a4, unsigned int BufferCount))BSScript_FormatError_9ab10)(selfBytes->stack, "Cannot do integer division on non-integers", 2, buf, 0x400);
+            ((void (*)(void* a1, const char* cursor, int a3, void* a4, unsigned int BufferCount))BSScript_FormatError_9ab10)(selfBytes->stack, "Cannot do integer division on non-integers", 2, buf, 0x400);
             ((void (*)(BSScript__ErrorLogger* self, void* a, unsigned int kind))BSScript_ErrorLogger_PostError_99d90)((BSScript__ErrorLogger*)selfBytes->errorLogger, buf, 2);
         }
     }
 }
 
 // sub_1414d1820  name: BSScript::Internal::CodeTasklet::HandleINegate  // src: LE_MAP (?HandleINegate@CodeTasklet@Internal@BSScript@@AAEXAAVBSBitReader@@@Z, matched by unique string "Cannot do integer negation on a non-integer")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // BSScript::Internal::CodeTasklet::opINeg (sub_1414d1820)
-void BSScript__Internal__CodeTasklet::HandleINegate(long long* a2) {
+void BSScript__Internal__CodeTasklet::HandleINegate(long long* cursor /* src: GUESS (medium) */) {
     SKD_FN(1414d1820);
     BSScript__Internal__CodeTasklet_1414d1820* self = (BSScript__Internal__CodeTasklet_1414d1820*)this;
     Operand_1414d1820 dst;
     Operand_1414d1820 src;
 
-    bool ok1 = (unsigned char)((unsigned long long (*)(void* param_1, BSScriptBitStreamCursor* param_2, unsigned int param_3, unsigned int param_4))BSScript_ByteCode_Argument_ReadBitStream)(&dst.type, (BSScriptBitStreamCursor*)a2, self->flag3D, self->flag3E) != 0;
-    bool ok2 = (unsigned char)((unsigned long long (*)(void* param_1, BSScriptBitStreamCursor* param_2, unsigned int param_3, unsigned int param_4))BSScript_ByteCode_Argument_ReadBitStream)(&src.type, (BSScriptBitStreamCursor*)a2, self->flag3D, self->flag3E) && ok1;
+    bool isDestRead = (unsigned char)((unsigned long long (*)(void* param_1, BSScriptBitStreamCursor* param_2, unsigned int param_3, unsigned int param_4))BSScript_ByteCode_Argument_ReadBitStream)(&dst.type, (BSScriptBitStreamCursor*)cursor, self->flag3D, self->flag3E) != 0;
+    bool isSourceRead = (unsigned char)((unsigned long long (*)(void* param_1, BSScriptBitStreamCursor* param_2, unsigned int param_3, unsigned int param_4))BSScript_ByteCode_Argument_ReadBitStream)(&src.type, (BSScriptBitStreamCursor*)cursor, self->flag3D, self->flag3E) && isDestRead;
 
     Variant_1414d1820 val;
-    if (ok2 && (unsigned char)((unsigned long long (*)(BSScript__Internal__CodeTasklet_1414d1820* param_1, void* param_2, void* param_3))BSScript_Internal_CodeTasklet_ConvertArgument)(self, &src.type, &val)) {
+    if (isSourceRead && (unsigned char)((unsigned long long (*)(BSScript__Internal__CodeTasklet_1414d1820* param_1, void* param_2, void* param_3))BSScript_Internal_CodeTasklet_ConvertArgument)(self, &src.type, &val)) {
         if (val.type == TypeInfo_1414d1820(3).data) {
             Variant_1414d1820 res(-val.GetInt());
             ((bool (*)(BSScript__Internal__CodeTasklet_1414d1820* self, void* op, void* src, bool allowNone, bool indexed, int index))BSScript_Internal_CodeTasklet_SetVariable_d45c0)(self, &dst.type, &res.type, false, false, 0);
         } else {
             char serrorText[0x400] /* name src: FO4_PDB */;
-            ((void (*)(void* a1, const char* a2, int a3, void* a4, unsigned int BufferCount))BSScript_FormatError_9ab10)((void*)self->vm, "Cannot do integer negation on a non-integer", 2, serrorText, 0x400);
+            ((void (*)(void* a1, const char* cursor, int a3, void* a4, unsigned int BufferCount))BSScript_FormatError_9ab10)((void*)self->vm, "Cannot do integer negation on a non-integer", 2, serrorText, 0x400);
             ((void (*)(BSScript__ErrorLogger* self, void* a, unsigned int kind))BSScript_ErrorLogger_PostError_99d90)((BSScript__ErrorLogger*)self->log, serrorText, 2);
         }
     }

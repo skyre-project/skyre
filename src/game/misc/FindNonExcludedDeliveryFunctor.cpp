@@ -34,12 +34,13 @@ FindNonExcludedDeliveryFunctor* FindNonExcludedDeliveryFunctor::DeletingDtor(uns
 }
 
 // sub_140153220  name: FindNonExcludedDeliveryFunctor::MatchCondition  // src: FO4_PDB (FindNonExcludedDeliveryFunctor::MatchCondition, Diaphora partial match (Same KOKA hash and MD-Index, ratio 0.953), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140153220: compares nested field at +0x10->+0xDC (default 5) against this+0x18
 bool FindNonExcludedDeliveryFunctor::MatchCondition_140153220(void* a2__p) {
     SKD_FN(140153220);
-    const Struct_140153220_a2* a2 = (const Struct_140153220_a2*)a2__p;
-    if (a2) {
-        const Struct_140153220_inner* inner = (Struct_140153220_inner*)a2->unk10;
+    const Struct_140153220_a2* candidate = (const Struct_140153220_a2*)a2__p;
+    if (candidate) {
+        const Struct_140153220_inner* inner = (Struct_140153220_inner*)candidate->unk10;
         uint32_t val = inner ? (const uint32_t)inner->unkDC : 5u;
         if (val != *(const uint32_t*)((const char*)this + 0x18))
             return true;

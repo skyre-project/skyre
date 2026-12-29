@@ -304,10 +304,10 @@ struct TagScope_140f6caa0 {
 
 // sub_140f6a130  name: NiBlendAccumTransformInterpolator::`scalar deleting destructor'  // src: LE_MAP (??_GNiBlendAccumTransformInterpolator@@UAEPAXI@Z, matched by vtable slot 0x0 of NiBlendAccumTransformInterpolator; was: NiBlendAccumTransformInterpolator::~NiBlendAccumTransformInterpolator (src: FNV_XBOX_PDB))
 // Deleting-dtor thunk: runs sub_140f6b010 on this, then frees 0x78-byte object via sub_1415a743c if (flags & 1).
-NiBlendAccumTransformInterpolator* NiBlendAccumTransformInterpolator::DeletingDtor(unsigned int a2) {
+NiBlendAccumTransformInterpolator* NiBlendAccumTransformInterpolator::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140f6a130);
     this->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x78u);
     return this;
 }
@@ -465,29 +465,30 @@ char NiBlendAccumTransformInterpolator::Update(float time /* src: GUESS (medium)
 }
 
 // sub_140f6b170  name: NiBlendAccumTransformInterpolator::GetValue  // src: FNV_XBOX_PDB (vtable slot 0x3d of NiBlendAccumTransformInterpolator, by order between named slots)
+// locals: src: GUESS (confidence: medium) (named from their use)
 char NiBlendAccumTransformInterpolator::GetValue(void* kValue /* name src: FO4_PDB */) {
     SKD_FN(140f6b170);
-    Struct_140f6b170_v3* v3 = (Struct_140f6b170_v3*)&this->accumulatedTransformValueTranslate.x;
+    Struct_140f6b170_v3* accumTransform = (Struct_140f6b170_v3*)&this->accumulatedTransformValueTranslate.x;
     unsigned negbits = 0xFF7FFFFFu;
     float neg = *(float*)&negbits;
-    if (v3->unk1C == neg && v3->unk10 == neg && v3->unk00 == neg)
+    if (accumTransform->unk1C == neg && accumTransform->unk10 == neg && accumTransform->unk00 == neg)
         return 0;
     if (this->interpCount == 1) {
         char local[40];
-        Struct_140f6b170_v6* v6 = (Struct_140f6b170_v6*)NiQuatTransform_HierApply(v3, local,
+        Struct_140f6b170_v6* hierResult = (Struct_140f6b170_v6*)NiQuatTransform_HierApply(accumTransform, local,
                                                                                   ((Struct_140f6b170_accumArray_el*)this->accumArray)[(unsigned)this->singleIdx].unk04);
-        *(int*)kValue = v6->unk00;
-        ((Struct_140f6b170_kValue*)kValue)->unk04 = v6->unk04;
-        ((Struct_140f6b170_kValue*)kValue)->unk08 = v6->unk08;
-        _mm_storeu_ps(&((Struct_140f6b170_kValue*)kValue)->unk0C, _mm_loadu_ps(&v6->unk0C));
-        ((Struct_140f6b170_kValue*)kValue)->unk1C = v6->unk1C;
+        *(int*)kValue = hierResult->unk00;
+        ((Struct_140f6b170_kValue*)kValue)->unk04 = hierResult->unk04;
+        ((Struct_140f6b170_kValue*)kValue)->unk08 = hierResult->unk08;
+        _mm_storeu_ps(&((Struct_140f6b170_kValue*)kValue)->unk0C, _mm_loadu_ps(&hierResult->unk0C));
+        ((Struct_140f6b170_kValue*)kValue)->unk1C = hierResult->unk1C;
         return 1;
     } else {
-        *(int*)kValue = *(int*)v3;
-        ((Struct_140f6b170_kValue*)kValue)->unk04 = v3->unk04;
-        ((Struct_140f6b170_kValue*)kValue)->unk08 = v3->unk08;
-        _mm_storeu_ps(&((Struct_140f6b170_kValue*)kValue)->unk0C, _mm_loadu_ps((float*)&v3->unk0C));
-        ((Struct_140f6b170_kValue*)kValue)->unk1C = v3->unk1C;
+        *(int*)kValue = *(int*)accumTransform;
+        ((Struct_140f6b170_kValue*)kValue)->unk04 = accumTransform->unk04;
+        ((Struct_140f6b170_kValue*)kValue)->unk08 = accumTransform->unk08;
+        _mm_storeu_ps(&((Struct_140f6b170_kValue*)kValue)->unk0C, _mm_loadu_ps((float*)&accumTransform->unk0C));
+        ((Struct_140f6b170_kValue*)kValue)->unk1C = accumTransform->unk1C;
         return 1;
     }
 }

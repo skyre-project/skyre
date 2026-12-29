@@ -273,10 +273,10 @@ struct ShapeObj {
 
 // sub_1403fb7d0  name: bhkTriSampledHeightFieldBvTreeShape::~bhkTriSampledHeightFieldBvTreeShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkTriSampledHeightFieldBvTreeShape, by order between named slots)
 // sub_1403fb7d0: call sub_141093430; if (flag & 1) sub_1415a743c(this, 0x28); return this.
-bhkTriSampledHeightFieldBvTreeShape* bhkTriSampledHeightFieldBvTreeShape::DeletingDtor_1403fb7d0(unsigned int a2) {
+bhkTriSampledHeightFieldBvTreeShape* bhkTriSampledHeightFieldBvTreeShape::DeletingDtor_1403fb7d0(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1403fb7d0);
     bhkTriSampledHeightFieldBvTreeShape_dtor_93430(this);
-    if (a2 & 1) operator_delete_sized(this, 0x28);
+    if (deleteFlags & 1) operator_delete_sized(this, 0x28);
     return this;
 }
 
@@ -354,6 +354,7 @@ void bhkTriSampledHeightFieldBvTreeShape::KillCinfo(bool freeBlock /* src: GUESS
 }
 
 // sub_1410937f0  name: bhkTriSampledHeightFieldBvTreeShape::Init  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2e of bhkSerializable; 6 of 6 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void** bhkTriSampledHeightFieldBvTreeShape::Init(void* src /* src: GUESS (medium) */) {
     SKD_FN(1410937f0);
     Struct_1410937f0_srcBytes* srcBytes = (Struct_1410937f0_srcBytes*)src;  // src: GUESS (medium)
@@ -367,23 +368,23 @@ void** bhkTriSampledHeightFieldBvTreeShape::Init(void* src /* src: GUESS (medium
     buf.v20 = (float)buf.v18 - kFloat_1_copy10;
     buf.v21 = srcBytes->unk48;
 
-    hkMemoryRouter* t1 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (low)
-    hkMemoryAllocator* o1 = t1->heap;  // src: GUESS (low)
-    Struct_1410937f0_f1* f1 = (Struct_1410937f0_f1*)o1->blockAlloc(0x90);  // src: GUESS (low)
-    f1->unk08 = 0x90;
-    Opaque_1410937f0_nodeA* nodeA = (Opaque_1410937f0_nodeA*)hkpCompressedSampledHeightFieldShape_ctor_48490(f1, &buf);  // src: GUESS (low)
+    hkMemoryRouter* routerA = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (low)
+    hkMemoryAllocator* heapA = routerA->heap;  // src: GUESS (low)
+    Struct_1410937f0_f1* compressedBlock = (Struct_1410937f0_f1*)heapA->blockAlloc(0x90);  // src: GUESS (low)
+    compressedBlock->unk08 = 0x90;
+    Opaque_1410937f0_nodeA* nodeA = (Opaque_1410937f0_nodeA*)hkpCompressedSampledHeightFieldShape_ctor_48490(compressedBlock, &buf);  // src: GUESS (low)
 
-    hkMemoryRouter* t2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (low)
-    hkMemoryAllocator* o2 = t2->heap;  // src: GUESS (low)
-    hkpTriSampledHeightFieldCollection* f2 = (hkpTriSampledHeightFieldCollection*)o2->blockAlloc(0x60);  // src: GUESS (low)
-    f2->memSizeAndFlags = 0x60;
-    Opaque_1410937f0_shapeB* shapeB = (Opaque_1410937f0_shapeB*)hkpTriSampledHeightFieldCollection_ctor(f2, (char*)nodeA, kFloat_0p005);  // src: GUESS (low)
+    hkMemoryRouter* routerB = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (low)
+    hkMemoryAllocator* heapB = routerB->heap;  // src: GUESS (low)
+    hkpTriSampledHeightFieldCollection* collectionBlock = (hkpTriSampledHeightFieldCollection*)heapB->blockAlloc(0x60);  // src: GUESS (low)
+    collectionBlock->memSizeAndFlags = 0x60;
+    Opaque_1410937f0_shapeB* shapeB = (Opaque_1410937f0_shapeB*)hkpTriSampledHeightFieldCollection_ctor(collectionBlock, (char*)nodeA, kFloat_0p005);  // src: GUESS (low)
 
-    hkMemoryRouter* t3 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (low)
-    hkMemoryAllocator* o3 = t3->heap;  // src: GUESS (low)
-    hkpTriSampledHeightFieldBvTreeShape* f3 = (hkpTriSampledHeightFieldBvTreeShape*)o3->blockAlloc(0x50);  // src: GUESS (low)
-    f3->memSizeAndFlags = 0x50;
-    hkReferencedObject* shapeC = (hkReferencedObject*)hkpTriSampledHeightFieldBvTreeShape_ctor(f3, (char*)shapeB, 0);  // src: GUESS (low)
+    hkMemoryRouter* routerC = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (low)
+    hkMemoryAllocator* heapC = routerC->heap;  // src: GUESS (low)
+    hkpTriSampledHeightFieldBvTreeShape* bvTreeBlock = (hkpTriSampledHeightFieldBvTreeShape*)heapC->blockAlloc(0x50);  // src: GUESS (low)
+    bvTreeBlock->memSizeAndFlags = 0x50;
+    hkReferencedObject* shapeC = (hkReferencedObject*)hkpTriSampledHeightFieldBvTreeShape_ctor(bvTreeBlock, (char*)shapeB, 0);  // src: GUESS (low)
 
     if (srcBytes->unk50)
         hkpMeshWeldingUtility_computeWeldingInfo(shapeB, shapeC, 0, 1, 0);

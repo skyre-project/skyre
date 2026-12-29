@@ -141,7 +141,7 @@ struct Icon : MMNew {
 extern "C" UI_Text3* UI_Text3_ctor(void* self, void* parent, Str* text, void* unused, const float* rect);  // 1415e8bd0: text: by-value std::string (hidden pointer, callee destroys)
 extern "C" void UI_Button3_AddCallback(void* self, Fn cb);  // 1415f1e80
 
-extern "C" void sub_1415e5de0(UI_bottomBar* menu /* src: GUESS (medium) */, const char* text /* src: GUESS (medium) */, int id /* src: GUESS (medium) */, Fn fn /* src: GUESS (medium) */, void*, void*, int p7 /* src: GUESS (low) (stored at +0x90) */) {
+extern "C" void sub_1415e5de0(UI_bottomBar* menu /* src: GUESS (medium) */, const char* text /* src: GUESS (medium) */, int id /* src: GUESS (medium) */, Fn fn /* src: GUESS (medium) */, void*, void*, int showFlag /* src: GUESS (low) (stored at +0x90) */) {
     float rc[4];  // src: GUESS (medium) (scratch rect passed to the widget setters)
     // container widget
     UI_Button3* cont = (UI_Button3*)new Cont;  // src: GUESS (medium) (container widget) [retyped member UI_Button3: GUESS (confidence: medium), read off the code]
@@ -240,7 +240,7 @@ extern "C" void sub_1415e5de0(UI_bottomBar* menu /* src: GUESS (medium) */, cons
         }
     }
     UI_Button3_AddCallback(cont, fn);
-    F_(int, cont, 0x90) = p7;
+    F_(int, cont, 0x90) = showFlag;
     void* list = F_(void*, F_(void*, menu, 0x78), 0x10);  // src: GUESS (medium) (menu child list)
     (*(void (**)(void*, void*, int, int, int))(*(char**)list + 0x78))(list, cont, 0, 0x12, 0x1e);
 }

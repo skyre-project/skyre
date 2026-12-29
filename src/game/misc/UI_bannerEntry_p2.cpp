@@ -330,6 +330,7 @@ void UI_bannerEntry::Update_141626790(float seconds /* src: GUESS (high) */) {
 }
 
 // sub_141627120  name: UI_bannerEntry::PopulateItemDetails  // src: GUESS (confidence: medium) (fills title, sale badge, author line and up to five tag widgets; comment says Creations detail view)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_141627120: populates Creation Club / Creations item detail view (title, sale badge, author, up to 5 tags)
 void UI_bannerEntry::PopulateItemDetails() {
     SKD_FN(141627120);
@@ -368,9 +369,9 @@ void UI_bannerEntry::PopulateItemDetails() {
         }
 
         Struct_141624510* info2 = self_->unk58;  // src: GUESS (medium)
-        float c8 = info2->unkC8;  // src: GUESS (medium) numerator count
+        float salePrice = info2->unkC8;  // src: GUESS (medium) numerator count
         float cc = info2->unkCC;  // src: GUESS (medium) denominator count
-        int pct = (kFloat_1_copy10 - (c8 / cc)) * hund;  // src: GUESS (medium) sale percent
+        int pct = (kFloat_1_copy10 - (salePrice / cc)) * hund;  // src: GUESS (medium) sale percent
 
         char buffer[128];  // src: GUESS (medium) formatted percent text
         crt_sprintf_s_18990(buffer, 0x80, "%d", pct);

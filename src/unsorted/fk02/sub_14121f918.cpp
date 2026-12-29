@@ -5,6 +5,6 @@
 
 extern "C" MovementAgentActorAvoider* MovementAgentActorAvoider_dtor_1f980(void* self, char a2);  // 14121f980
 
-extern "C" MovementAgentActorAvoider* sub_14121f918(IMovementPlannerAgent* self, char a2) {
-    return MovementAgentActorAvoider_dtor_1f980((char*)self - 0x18, a2);
+extern "C" MovementAgentActorAvoider* sub_14121f918(IMovementPlannerAgent* self, char deleteFlags /* src: GUESS (medium) */) {
+    return MovementAgentActorAvoider_dtor_1f980((char*)self - 0x18, deleteFlags);
 }

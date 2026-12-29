@@ -34,6 +34,7 @@ struct Table {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14086f520(Table* self) {
     uint32_t oldCap = self->capacity;  // src: GUESS (high)
     Entry* oldEntries = self->entries;  // src: GUESS (high)
@@ -69,14 +70,14 @@ extern "C" void sub_14086f520(Table* self) {
         if (!it->next)
             continue;
 
-        unsigned h1;  // src: GUESS (medium) (hash of key)
-        BSCRC32_CRC_8Bytes(&h1, it->key);
+        unsigned entryHash;  // src: GUESS (medium) (hash of key)
+        BSCRC32_CRC_8Bytes(&entryHash, it->key);
         Entry* table = self->entries;  // src: GUESS (high)
         if (!table)
             continue;
 
         uint32_t mask = self->capacity - 1;  // src: GUESS (high)
-        Entry* bucket = &table[h1 & mask];  // src: GUESS (medium) (home bucket)
+        Entry* bucket = &table[entryHash & mask];  // src: GUESS (medium) (home bucket)
         if (!bucket->next) {
             *bucket = *it;
             bucket->next = self->sentinel;
@@ -99,9 +100,9 @@ extern "C" void sub_14086f520(Table* self) {
             self->freeCount = avail - 1;
         }
 
-        unsigned h2;  // src: GUESS (medium) (hash of occupant key)
-        BSCRC32_CRC_8Bytes(&h2, bucket->key);
-        Entry* head = &table[h2 & (self->capacity - 1)];  // src: GUESS (medium) (occupant home bucket)
+        unsigned occupantHash;  // src: GUESS (medium) (hash of occupant key)
+        BSCRC32_CRC_8Bytes(&occupantHash, bucket->key);
+        Entry* head = &table[occupantHash & (self->capacity - 1)];  // src: GUESS (medium) (occupant home bucket)
         if (bucket == head) {
             if (freeSlot) {
                 *freeSlot = *it;

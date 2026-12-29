@@ -1093,13 +1093,14 @@ int DebugText::Render() {
 }
 
 // sub_141179ff0  name: DebugText::~DebugText  // src: GUESS (confidence: medium) (clears BSString at +0x18, releases refcounted object at +0x10 via InterlockedExchangeAdd and vtable )
+// locals: src: GUESS (confidence: medium) (named from their use)
 __int64 DebugText::Destruct_141179ff0() {
     SKD_FN(141179ff0);
-    Struct_141179ff0_a1* a1 = (Struct_141179ff0_a1*)this;
+    Struct_141179ff0_a1* debugText = (Struct_141179ff0_a1*)this;
     try {
-        ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&a1->unk18, nullptr, 0);
-        ((void (*)(void* pp))FreeBlockAndNull)(&a1->unk18);
-        volatile signed __int32* refObj = (volatile int*)a1->unk10;  // src: GUESS (confidence: medium)
+        ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&debugText->unk18, nullptr, 0);
+        ((void (*)(void* pp))FreeBlockAndNull)(&debugText->unk18);
+        volatile signed __int32* refObj = (volatile int*)debugText->unk10;  // src: GUESS (confidence: medium)
         if (refObj) {
             if (_InterlockedExchangeAdd((volatile long*)(refObj + 2), -1) == 1)
                 return ((long long (*)(volatile int*))(*(const NiRefObject_vtbl**)refObj)->DeleteThis)(refObj);

@@ -73,6 +73,7 @@ extern "C" void sub_14123cf20(Struct_14123d430* arr, unsigned idx, unsigned n, v
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14123d430(BSPathSmootherPOVSearch* self /* src: GUESS (low) unused */, char* entry /* src: GUESS (medium) list head */, Struct_14123d430_bufA* bufA /* src: GUESS (medium) first array */, Struct_14123d430* bufB /* src: GUESS (medium) second array */) {
     (void)((void*)self);
     if (!entry)
@@ -80,14 +81,14 @@ extern "C" void sub_14123d430(BSPathSmootherPOVSearch* self /* src: GUESS (low) 
 
     void* allocArgs[4];  // src: GUESS (medium) allocator functor args
     char scratch[0x60];  // src: GUESS (medium) temp element buffer
-    // splitlocal_fix: retail stack record rsp+0x30..0x40 {Src +0x0, v23 +0x8} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x30..0x40 {Src +0x0, arrayHolder +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_Src[0x0 + 0x10];
     using slf_Src_t0 = void**;
     slf_Src_t0& Src = *reinterpret_cast<slf_Src_t0*>(slf_Src + 0x0 + 0x0);
     static_assert(sizeof(slf_Src_t0) <= 0x8, "splitlocal_fix: Src overruns its retail slot");
     using slf_Src_t1 = void*;
-    slf_Src_t1& v23 = *reinterpret_cast<slf_Src_t1*>(slf_Src + 0x0 + 0x8);
-    static_assert(sizeof(slf_Src_t1) <= 0x8, "splitlocal_fix: v23 overruns its retail slot");
+    slf_Src_t1& arrayHolder = *reinterpret_cast<slf_Src_t1*>(slf_Src + 0x0 + 0x8);
+    static_assert(sizeof(slf_Src_t1) <= 0x8, "splitlocal_fix: arrayHolder overruns its retail slot");
     Struct_14123d430_cur* cur = (Struct_14123d430_cur*)entry;  // src: GUESS (medium) walking node pointer
     unsigned idxB = 0;  // src: GUESS (medium) index into bufB
 
@@ -104,7 +105,7 @@ extern "C" void sub_14123d430(BSPathSmootherPOVSearch* self /* src: GUESS (low) 
         unsigned needA = countA + 0x20;  // src: GUESS (medium) required capacity
         if (needA > capA) {
             Src = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-            v23 = bufA;
+            arrayHolder = bufA;
             BSTArrayBase_SetAllocSize(&bufA->unk18, &Src, capA, needA, 0x10);
         }
     }
@@ -113,7 +114,7 @@ extern "C" void sub_14123d430(BSPathSmootherPOVSearch* self /* src: GUESS (low) 
         unsigned needB = bufB->unk18 + 0x20;  // src: GUESS (medium) required capacity
         if (needB > capB) {
             Src = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-            v23 = bufB;
+            arrayHolder = bufB;
             BSTArrayBase_SetAllocSize(&bufB->unk18, &Src, capB, needB, 0x60);
         }
     }
@@ -131,7 +132,7 @@ extern "C" void sub_14123d430(BSPathSmootherPOVSearch* self /* src: GUESS (low) 
                 dst->unk08 = cur->unk10;
             }
             Src = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-            v23 = bufB;
+            arrayHolder = bufB;
             unsigned slotB = BSTArrayBase_AddUninitialized(&bufB->unk18, (IAllocatorFunctor*)&Src, bufB->unk10, 0x60);  // src: GUESS (medium) slot index
             Src = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
             if (slotB != 0xFFFFFFFFu)
@@ -176,5 +177,5 @@ extern "C" void sub_14123d430(BSPathSmootherPOVSearch* self /* src: GUESS (low) 
             }
         }
     }
-    (void)v23;
+    (void)arrayHolder;
 }

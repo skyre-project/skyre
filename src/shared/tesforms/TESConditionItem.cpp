@@ -150,6 +150,7 @@ float TESConditionItem::GetComparisonValue() {
 }
 
 // sub_1404a7b10  name: TESConditionItem::IsTrue  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404a7b10: evaluate one condition node (a1) against the condition context (a2). The node's subject/target kinds (byte +0x31)
 // pick which refs and params to resolve (handles -> ref-counted pointers, global-variable/quest-alias lookups through the story-event
 // table, form/global params through the type check), then the node's condition function (table at 0x14207ea90, +0x40) is called
@@ -175,15 +176,15 @@ unsigned char TESConditionItem::IsTrue(char* ctx /* src: GUESS (medium) */) {
     case 3: {
         TESObjectREFR* ref = subject;
         target = (char*)subject;
-        Struct_1404a7b10_v8* v8 = 0;
-        if (ref && ref->formType == 0x3e) v8 = (Struct_1404a7b10_v8*)ref;
-        if (v8) AddRef((char*)v8);
+        Struct_1404a7b10_v8* actorRef = 0;
+        if (ref && ref->formType == 0x3e) actorRef = (Struct_1404a7b10_v8*)ref;
+        if (actorRef) AddRef((char*)actorRef);
         subject = 0;
-        if (v8) {
-            unsigned h = v8->unk104;
+        if (actorRef) {
+            unsigned h = actorRef->unk104;
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h, (char**)&resolved);
             subject = resolved;
-            Release((char*)v8);
+            Release((char*)actorRef);
         }
         break;
     }
@@ -204,35 +205,35 @@ unsigned char TESConditionItem::IsTrue(char* ctx /* src: GUESS (medium) */) {
         break;
     }
     case 6: {
-        char* v62 = (char*)subject;
-        if (v62) AddRef(v62);
+        char* heldRef = (char*)subject;
+        if (heldRef) AddRef(heldRef);
         subject = 0;
         target = 0;
-        Struct_14044bcd0* v12 = (Struct_14044bcd0*)(((Struct_1404a7b10_ctx*)ctx)->unk30);
-        if (v12 && v62) {
-            long long r = BGSPackageDataList_GetByUID((long long)v12, (*(unsigned char*)&this->data.dataID));
+        Struct_14044bcd0* packageList = (Struct_14044bcd0*)(((Struct_1404a7b10_ctx*)ctx)->unk30);
+        if (packageList && heldRef) {
+            long long r = BGSPackageDataList_GetByUID((long long)packageList, (*(unsigned char*)&this->data.dataID));
             if (r) {
-                char* v14 = (char*)(r - 8);
-                if (v14) {
+                char* aiTarget = (char*)(r - 8);
+                if (aiTarget) {
                     char* sel = ((Struct_1404a7b10_ctx*)ctx)->unk20;
                     if (sel) {
                         AddRef(sel);
                     } else {
-                        sel = v62;
-                        AddRef(v62);
+                        sel = heldRef;
+                        AddRef(heldRef);
                     }
                     Release(sel);
                     char* args[2];  // src: GUESS (low)
                     args[0] = sel;
                     args[1] = ((Struct_1404a7b10_ctx*)ctx)->unk10;
                     unsigned tmp;
-                    ((IAITarget*)v14)->GetObjectA((void*)&tmp, (void*)args);
+                    ((IAITarget*)aiTarget)->GetObjectA((void*)&tmp, (void*)args);
                     BSPointerHandleManagerInterface_GetSmartPointer(&tmp, (char**)&resolved);
                     subject = resolved;
                 }
             }
         }
-        if (v62) Release(v62);
+        if (heldRef) Release(heldRef);
         break;
     }
     case 7: {

@@ -103,13 +103,14 @@ bool BGSSynchronizedAnimationInstance::ContainsCharacterRefr(int* key /* src: GU
 }
 
 // sub_14054f580  name: BGSSynchronizedAnimationInstance::characterFailedSceneImpl  // src: LE_MAP (?characterFailedSceneImpl@BGSSynchronizedAnimationInstance@@EBEXPBVhkbCharacter@@@Z, matched by vtable slot 0x9 of BGSSynchronizedAnimationInstance)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14054f580: scans small-array of 24-byte entries under read lock for DAT_143230774 and clears flag on match
 void BGSSynchronizedAnimationInstance::characterFailedSceneImpl() {
     SKD_FN(14054f580);
-    Container* a1 = (Container*)this;
-    ReadLockGuard guard(a1->lock);
+    Container* container = (Container*)this;
+    ReadLockGuard guard(container->lock);
     bool done = false;
-    for (Entry* it = a1->begin(); !done && it != EndIter(a1).ptr; ++it) {
+    for (Entry* it = container->begin(); !done && it != EndIter(container).ptr; ++it) {
         if (it->id == hPlayer) {
             if (VATS_pInstance->mode != 0) {
                 done = true;

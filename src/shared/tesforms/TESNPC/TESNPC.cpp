@@ -1284,61 +1284,62 @@ done:
 }
 
 // sub_1403be3c0  name: TESNPC::SwitchRace  // src: LE_MAP (?SwitchRace@TESNPC@@QAE_NPAVTESRace@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-char TESNPC::SwitchRace(char* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+char TESNPC::SwitchRace(char* newRace /* src: GUESS (medium) */) {
     SKD_FN(1403be3c0);
-    char* v2 = a2;
-    TESRace* v4 = this->race;
-    int v5 = this->formID;
-    if (!a2) {
-        v2 = (char*)this->originalRace;
-        if (!v2)
+    char* resolvedRace = newRace;
+    TESRace* oldRace = this->race;
+    int npcId = this->formID;
+    if (!newRace) {
+        resolvedRace = (char*)this->originalRace;
+        if (!resolvedRace)
             return 0;
     }
-    if (v2 == (char*)v4)
+    if (resolvedRace == (char*)oldRace)
         return 0;
 
     this->SetAlternateHeadPartList(nullptr, 0);
 
     float dummy_out[4];
 
-    if (g_pPlayer && v5 == 7) {
+    if (g_pPlayer && npcId == 7) {
         sub_14073f430((long long)(&g_pPlayer->tintMasks), 0);
         Struct_1403be3c0* p = (Struct_1403be3c0*)sub_14073f650((char*)&g_pPlayer->tintMasks);
         if (p->unk10 > 0) {
-            char*** v6 = (char***)sub_14073f650((char*)&g_pPlayer->tintMasks);
-            TESNPC_CalculateBodyTintColor(this, dummy_out, **v6, true, false);
+            char*** tintEntries = (char***)sub_14073f650((char*)&g_pPlayer->tintMasks);
+            TESNPC_CalculateBodyTintColor(this, dummy_out, **tintEntries, true, false);
         }
     }
 
-    if ((char*)this->originalRace == v2) {
-        *(char**)&this->race = v2;
+    if ((char*)this->originalRace == resolvedRace) {
+        *(char**)&this->race = resolvedRace;
         this->RemoveChange(0x2000000);
         this->originalRace = nullptr;
-    } else if ((((Struct_1403be3c0_v2*)v2)->unk108 & 0xC000000) == 0) {
-        *(char**)&this->race = v2;
+    } else if ((((Struct_1403be3c0_v2*)resolvedRace)->unk108 & 0xC000000) == 0) {
+        *(char**)&this->race = resolvedRace;
         this->AddChange(0x2000000);
-        if (v5 != 7 || v2 != ((char*)g_pPlayer->charGenRace)) {
+        if (npcId != 7 || resolvedRace != ((char*)g_pPlayer->charGenRace)) {
             ScrapArrayScope scope;
             sub_1403c39c0((long long)this, (void**)&scope.arr, nullptr, nullptr);
-            Opaque_1403be3c0_v7* v7 = nullptr;
+            Opaque_1403be3c0_v7* headPartList = nullptr;
             long long out_vals = 0;
-            unsigned v8 = 0;
+            unsigned headPartCount = 0;
             unsigned out_n = 0;
             if (scope.arr.size) {
                 ::TESNPC_CopyHeadPartsFrom(this, (long long)scope.arr.data, scope.arr.size, &out_vals, &out_n);
-                v7 = (Opaque_1403be3c0_v7*)out_vals;
-                v8 = out_n;
+                headPartList = (Opaque_1403be3c0_v7*)out_vals;
+                headPartCount = out_n;
             }
-            this->SetAlternateHeadPartList((void**)v7, v8);
+            this->SetAlternateHeadPartList((void**)headPartList, headPartCount);
         }
         this->AddChange(0x800);
-        char* v9 = (char*)this->originalRace;
-        if (!v9) {
-            this->originalRace = v4;
-            v9 = (char*)v4;
+        char* restoredRace = (char*)this->originalRace;
+        if (!restoredRace) {
+            this->originalRace = oldRace;
+            restoredRace = (char*)oldRace;
         }
-        if (v5 == 7 && !g_pPlayer->charGenRace) {
-            (*(char**)&g_pPlayer->charGenRace) = v9;
+        if (npcId == 7 && !g_pPlayer->charGenRace) {
+            (*(char**)&g_pPlayer->charGenRace) = restoredRace;
         }
     } else {
         ScrapArrayScope scope;
@@ -1348,85 +1349,85 @@ char TESNPC::SwitchRace(char* a2) {
         pair_ctx.b = &Pair_val;
 
         int idx = ::TESActorBase_GetSex(this);
-        Struct_1403be3c0_v10* v10 = (Struct_1403be3c0_v10*)*(char**)(v2 + 8LL * idx + 0x4A8);
-        if (v10) {
-            Struct_1403be3c0_v12* v12 = v10->unkC0;
-            if (v12) {
-                uint32_t v13 = v12->unk10;
-                if (v13) {
-                    char** v14 = (char**)v12->unk00;
-                    for (char** i = v14 + v13; v14 != i; ++v14) {
-                        if (VisitNodeTreeRecursive_cb8b0((long long*)&pair_ctx, *v14) != 1)
+        Struct_1403be3c0_v10* sexTemplate = (Struct_1403be3c0_v10*)*(char**)(resolvedRace + 8LL * idx + 0x4A8);
+        if (sexTemplate) {
+            Struct_1403be3c0_v12* headPartGroup = sexTemplate->unkC0;
+            if (headPartGroup) {
+                uint32_t headPartTotal = headPartGroup->unk10;
+                if (headPartTotal) {
+                    char** headPartArray = (char**)headPartGroup->unk00;
+                    for (char** i = headPartArray + headPartTotal; headPartArray != i; ++headPartArray) {
+                        if (VisitNodeTreeRecursive_cb8b0((long long*)&pair_ctx, *headPartArray) != 1)
                             break;
                     }
                 }
             }
         }
-        if (((((Struct_1403be3c0_v2*)v2)->unk108 >> 26) & 1) != 0) {
+        if (((((Struct_1403be3c0_v2*)resolvedRace)->unk108 >> 26) & 1) != 0) {
             this->CollectHeadParts((Opaque_1403ca2e0_visit__p*)&pair_ctx);
         }
-        *(char**)&this->race = v2;
+        *(char**)&this->race = resolvedRace;
         this->AddChange(0x2000000);
-        Opaque_1403be3c0_v16* v16 = nullptr;
+        Opaque_1403be3c0_v16* newHeadParts = nullptr;
         long long out_vals = 0;
-        unsigned v17 = 0;
+        unsigned newHeadPartCount = 0;
         unsigned out_n = 0;
         if (scope.arr.size) {
             ::TESNPC_CopyHeadPartsFrom(this, (long long)scope.arr.data, scope.arr.size, &out_vals, &out_n);
-            v16 = (Opaque_1403be3c0_v16*)out_vals;
-            v17 = out_n;
+            newHeadParts = (Opaque_1403be3c0_v16*)out_vals;
+            newHeadPartCount = out_n;
         }
-        this->SetAlternateHeadPartList((void**)v16, v17);
-        if (v16) {
+        this->SetAlternateHeadPartList((void**)newHeadParts, newHeadPartCount);
+        if (newHeadParts) {
             if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_Instance_cbuffer.Deallocate(v16, false);
+            MemoryManager_Instance_cbuffer.Deallocate(newHeadParts, false);
         }
-        if (g_pPlayer && v5 == 7 && TESRace_GetIsVampire(v2) && *(uint32_t*)(sub_14073f650((char*)&g_pPlayer->tintMasks) + 0x10) != 0) {
+        if (g_pPlayer && npcId == 7 && TESRace_GetIsVampire(resolvedRace) && *(uint32_t*)(sub_14073f650((char*)&g_pPlayer->tintMasks) + 0x10) != 0) {
             EffectHolderScope holder;
-            Struct_1403be3c0* v18 = (Struct_1403be3c0*)sub_14073f650((char*)&g_pPlayer->tintMasks);
-            BSFaceGenUtils_DuplicateFaceTintData(v18, (char*)&holder.base);
-            Struct_1403be3c0_v19* v19 = (Struct_1403be3c0_v19*)*(char**)holder.base.ptr;
-            int v20 = ::TESActorBase_GetSex(this);
+            Struct_1403be3c0* playerTintEntry = (Struct_1403be3c0*)sub_14073f650((char*)&g_pPlayer->tintMasks);
+            BSFaceGenUtils_DuplicateFaceTintData(playerTintEntry, (char*)&holder.base);
+            Struct_1403be3c0_v19* faceTintData = (Struct_1403be3c0_v19*)*(char**)holder.base.ptr;
+            int sexIndex = ::TESActorBase_GetSex(this);
             uint32_t count = 0;
-            Struct_1403be3c0_v21* v21 = nullptr;
-            Struct_1403be3c0_v22* v22 = (Struct_1403be3c0_v22*)*(char**)(v2 + 8LL * v20 + 0x4A8);
-            if (v22) {
-                Struct_1403be3c0_v12* v23 = v22->unk90;
-                if (v23) {
-                    uint32_t v24 = 0;
-                    uint32_t total = v23->unk10;
-                    while (v24 < total) {
-                        Struct_1403be3c0_item* item = (Struct_1403be3c0_item*)((char**)v23->unk00)[v24];
+            Struct_1403be3c0_v21* matchingItem = nullptr;
+            Struct_1403be3c0_v22* raceTemplate = (Struct_1403be3c0_v22*)*(char**)(resolvedRace + 8LL * sexIndex + 0x4A8);
+            if (raceTemplate) {
+                Struct_1403be3c0_v12* templateParts = raceTemplate->unk90;
+                if (templateParts) {
+                    uint32_t partIndex = 0;
+                    uint32_t total = templateParts->unk10;
+                    while (partIndex < total) {
+                        Struct_1403be3c0_item* item = (Struct_1403be3c0_item*)((char**)templateParts->unk00)[partIndex];
                         if (item->unk02 == 6) {
                             if (count != 0) {
                                 ++count;
                             } else {
-                                v21 = (Struct_1403be3c0_v21*)item;
+                                matchingItem = (Struct_1403be3c0_v21*)item;
                             }
                         }
-                        ++v24;
-                        if (v21)
+                        ++partIndex;
+                        if (matchingItem)
                             break;
                     }
                 }
             }
-            if (v19 && v21) {
-                v19->unk00 = &v21->unk08;
-                v19->unk08 = v21->unk18->unk30;
-                v19->unk0C = RaceTintingTemplateEntry_GetDefaultTintingValue((char*)v21);
-                TESNPC* v26 = (TESNPC*)Actor_GetActorBase((char*)g_pPlayer);
-                TESNPC_CalculateBodyTintColor(v26, dummy_out, (char*)v19, true, false);
+            if (faceTintData && matchingItem) {
+                faceTintData->unk00 = &matchingItem->unk08;
+                faceTintData->unk08 = matchingItem->unk18->unk30;
+                faceTintData->unk0C = RaceTintingTemplateEntry_GetDefaultTintingValue((char*)matchingItem);
+                TESNPC* actorBase = (TESNPC*)Actor_GetActorBase((char*)g_pPlayer);
+                TESNPC_CalculateBodyTintColor(actorBase, dummy_out, (char*)faceTintData, true, false);
             }
             sub_14073f430((long long)(&g_pPlayer->tintMasks), (long long)&holder.base);
         }
-        char* v27 = (char*)this->originalRace;
-        if (!v27) {
-            this->originalRace = v4;
-            v27 = (char*)v4;
+        char* fallbackRace = (char*)this->originalRace;
+        if (!fallbackRace) {
+            this->originalRace = oldRace;
+            fallbackRace = (char*)oldRace;
         }
-        if (v5 == 7 && !g_pPlayer->charGenRace) {
-            (*(char**)&g_pPlayer->charGenRace) = v27;
+        if (npcId == 7 && !g_pPlayer->charGenRace) {
+            (*(char**)&g_pPlayer->charGenRace) = fallbackRace;
         }
     }
 
@@ -1563,7 +1564,7 @@ void TESNPC::UpdateNeck(void* p__p) {
 
 // sub_1403c05c0  name: TESNPC::Activate  // src: COMMONLIB (vtable slot 0x37: bool Activate(TESObjectREFR* a_targetRef, TESObjectREFR* a_activatorRef, std::uint8_t a_arg3, TESBoundObject* a_object, std::int32_t a_targetCount) override)
 // sub_1403c05c0: actor/player interaction & activation handler
-bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opaque_1403c05c0_a4* a4, TESBoundObject* object, unsigned int a6) {
+bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opaque_1403c05c0_a4* a4, TESBoundObject* object, unsigned int itemCount /* src: GUESS (medium) */) {
     SKD_FN(1403c05c0);
     int procIndex;  // src: GUESS (low)
     int handleIdx;  // src: GUESS (low)
@@ -1697,7 +1698,7 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
             return true;
         }
         if (object && !RTDynamicCast_a97da(object, 0, desc_1420dba80, desc_1420df758, 0)) {
-            targetRef->RemoveItem((unsigned int*)removeItemOut, object, a6, 4, (long long)nullptr, (long long)activator, (long long)nullptr, (long long)nullptr);
+            targetRef->RemoveItem((unsigned int*)removeItemOut, object, itemCount, 4, (long long)nullptr, (long long)activator, (long long)nullptr, (long long)nullptr);
             return true;
         }
         return true;
@@ -1726,8 +1727,8 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
         ((char*)target != ((char*)horse_type) || !activatorPkgCur ||
          (!activatorPkgCur->IsInterruptPackage() && activatorPkgCur->packData.packType != 0 && activatorPkgCur->packData.packType != 9))) {
         if (object && !RTDynamicCast_a97da(object, 0, desc_1420dba80, desc_1420df758, 0)) {
-            ((void (*)(char*, char*, void*, unsigned int, int, void*, char*, void*, void*))(*(const Actor_vtbl**)target)->RemoveItem)((char*)target, dispatchOut, object, a6, 1, nullptr, (char*)activator, nullptr, nullptr);
-            Actor_PickpocketAlarm(activator, target, object, a6);
+            ((void (*)(char*, char*, void*, unsigned int, int, void*, char*, void*, void*))(*(const Actor_vtbl**)target)->RemoveItem)((char*)target, dispatchOut, object, itemCount, 1, nullptr, (char*)activator, nullptr, nullptr);
+            Actor_PickpocketAlarm(activator, target, object, itemCount);
             return true;
         }
         if (activatorPkgCur && activatorPkgCur->packData.packType == 2) {
@@ -1849,20 +1850,21 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
 }
 
 // sub_1403c13d0  name: TESNPC::CalculateDoFavor  // src: COMMONLIB (vtable slot 0x4d: bool CalculateDoFavor(Actor* a_activator, bool a_arg2, TESObjectREFR* a_toActivate, float a_arg3) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403c13d0: if node a4 is flagged/valid, pick a flag (0x11 or 0x13) and post via sub_1406f45c0; returns 0 on post, 1 otherwise.
-char TESNPC::CalculateDoFavor(Actor* activator, unsigned a3, TESObjectREFR* toActivate, float a5) {
+char TESNPC::CalculateDoFavor(Actor* activator, unsigned a3, TESObjectREFR* toActivate, float favorWeight /* src: GUESS (medium) */) {
     SKD_FN(1403c13d0);
-    Actor* v6 = activator;
-    unsigned v7;
+    Actor* greeter = activator;
+    unsigned greetingType;
     if (toActivate) {
-        if (toActivate->IsDead(1) || (unsigned)(v6->GetFactionFightReaction((Actor*)toActivate) + -2) <= 1u) {
-            v7 = 0x11;
+        if (toActivate->IsDead(1) || (unsigned)(greeter->GetFactionFightReaction((Actor*)toActivate) + -2) <= 1u) {
+            greetingType = 0x11;
             goto L8;
         }
-        if (Actor_GetCrimeTrackingFaction(toActivate) && a5 > 0.0f) {
-            v7 = 0x13;
+        if (Actor_GetCrimeTrackingFaction(toActivate) && favorWeight > 0.0f) {
+            greetingType = 0x13;
         L8:
-            AIProcess_ProcessGreet_f45c0((long long)v6->currentProcess, v6, 4, v7, (long long)g_pPlayer, 0, 0, 0, 1, 0);
+            AIProcess_ProcessGreet_f45c0((long long)greeter->currentProcess, greeter, 4, greetingType, (long long)g_pPlayer, 0, 0, 0, 1, 0);
             return 0;
         }
     }
@@ -1870,6 +1872,7 @@ char TESNPC::CalculateDoFavor(Actor* activator, unsigned a3, TESObjectREFR* toAc
 }
 
 // sub_1403c1570  name: TESNPC::InitItemImpl  // src: COMMONLIB (vtable slot 0x13: void InitItemImpl() override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1403c1570: TESNPC post-load fixup. Chains the form onto the pending-NPC list, runs the component
 // fixups (face/skills/spell list/...), resolves every form-ID link (outfit, class, head-part colour/texture
 // set, combat style, head-part list, default-pack, voice type, ...), derives tint data and validates the
@@ -1939,9 +1942,9 @@ void TESNPC::InitItemImpl() {
             *(void**)&this->combatStyle = ResolveAs(((char*)this), &id, desc_1420de3a8);
     }
     if (!((unsigned long long (*)(char*))(*(const TESNPC_vtbl**)this)->GetCombatStyle)(((char*)this))) {
-        void** vt2 = *(void***)this;  // src: GUESS (low) (vtable of the NPC)
+        void** vtableCopy = *(void***)this;  // src: GUESS (low) (vtable of the NPC)
         TESCombatStyle* defaultPackObj = (TESCombatStyle*)TESCombatStyle_GetDefaultCombatStyle();  // src: GUESS (low) (default object for virtual call)
-        ((void (*)(char*, void*))((const TESNPC_vtbl*)vt2)->SetCombatStyle)(((char*)this), defaultPackObj);
+        ((void (*)(char*, void*))((const TESNPC_vtbl*)vtableCopy)->SetCombatStyle)(((char*)this), defaultPackObj);
     }
     unsigned long long giftFilterBits = (unsigned long long)this->giftFilter;  // src: GUESS (low)
     if (giftFilterBits) {
@@ -2088,6 +2091,7 @@ void TESNPC::InitItemImpl() {
 }
 
 // sub_1403c26c0  name: TESNPC::Clone3D  // src: COMMONLIB (vtable slot 0x4a: NiAVObject* Clone3D(TESObjectREFR* a_ref) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void* TESNPC::Clone3D(TESObjectREFR* ref /* src: GUESS (medium) */) {
     SKD_FN(1403c26c0);
     if (TESActorBaseData_IsLeveledBase((char*)&(*(void**)&static_cast<TESActorBaseData&>(*this))) && ref && !TESObjectREFR_HasLeveledCreatureCalced((char*)ref)) {
@@ -2125,17 +2129,17 @@ void* TESNPC::Clone3D(TESObjectREFR* ref /* src: GUESS (medium) */) {
         FixedStrings* key = FixedStrings_GetSingleton();  // src: GUESS (low)  // FixedStrings::GetSingleton
         if (BSUtilities_GetObjectByName(result, key, true)) {  // TESObjectREFR::GetNodeByName
             sub_140217d90((char*)handle, result);  // BipedAnim::CacheNodeByFixedKey
-            // splitlocal_fix: retail stack record rsp+0x70..0x80 {v17 +0x0, v18 +0x4} as ONE object (were separate locals)
+            // splitlocal_fix: retail stack record rsp+0x70..0x80 {updateTime +0x0, updateFlags +0x4} as ONE object (were separate locals)
             alignas(16) unsigned char slf_v17[0x0 + 0x10];
             using slf_v17_t0 = float;
-            slf_v17_t0& v17 = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x0 + 0x0);
-            static_assert(sizeof(slf_v17_t0) <= 0x4, "splitlocal_fix: v17 overruns its retail slot");
+            slf_v17_t0& updateTime = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x0 + 0x0);
+            static_assert(sizeof(slf_v17_t0) <= 0x4, "splitlocal_fix: updateTime overruns its retail slot");
             using slf_v17_t1 = int;
-            slf_v17_t1& v18 = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x0 + 0x4);
-            static_assert(sizeof(slf_v17_t1) <= 0xc, "splitlocal_fix: v18 overruns its retail slot");
-            v17 = 0.0f;
-            v18 = 0;
-            NiAVObject_Update(result, (NiUpdateData*)&v17);  // NiAVObject::Update
+            slf_v17_t1& updateFlags = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x0 + 0x4);
+            static_assert(sizeof(slf_v17_t1) <= 0xc, "splitlocal_fix: updateFlags overruns its retail slot");
+            updateTime = 0.0f;
+            updateFlags = 0;
+            NiAVObject_Update(result, (NiUpdateData*)&updateTime);  // NiAVObject::Update
         }
         volatile long* handleTail = handle;  // src: GUESS (low)
         if (handleTail && _InterlockedExchangeAdd(handleTail, -1) == 1) {
@@ -2155,6 +2159,7 @@ void TESNPC::UnClone3D(TESObjectREFR* ref) {
 }
 
 // sub_1403c4440  name: TESNPC::InitDefaultWorn  // src: LE_MAP (?InitDefaultWorn@TESNPC@@QAEXPAVTESObjectREFR@@_N111@Z, matched within its source file (tools: small pool), confidence: medium: score 13.9, gap 11.6)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403c4440 -- (npcBase a1, ref a2, -, bool equipBest a4, -, bool noTlsFlag a6): outfits the reference a2
 // (an actor when its form type byte is 0x3e) from the NPC's default outfit / inventory.
 //  * unless a6, sets bit 0 of the module-TLS flags dword (+0x670) for the duration (restored at the end);
@@ -2299,16 +2304,16 @@ void TESNPC::InitDefaultWorn(Actor* ref /* src: GUESS (high) */, Opaque_1403c444
                 cand[i] = r;
             }
             {
-                Opaque_1403c4440_c5* c5 = (Opaque_1403c4440_c5*)cand[5];
-                Opaque_1403c4440_c6* c6 = (Opaque_1403c4440_c6*)cand[6];
-                if (c5 && c6) {
+                Opaque_1403c4440_c5* primaryCandidate = (Opaque_1403c4440_c5*)cand[5];
+                Opaque_1403c4440_c6* secondaryCandidate = (Opaque_1403c4440_c6*)cand[6];
+                if (primaryCandidate && secondaryCandidate) {
                     if (score[5] > score[6]) {
                         *(int*)&score[6] = 0;
-                        freeRec(c6);
+                        freeRec(secondaryCandidate);
                         cand[6] = 0;
                     } else {
                         *(int*)&score[5] = 0;
-                        freeRec(c5);
+                        freeRec(primaryCandidate);
                         cand[5] = 0;
                     }
                 }
@@ -2339,18 +2344,18 @@ void TESNPC::InitDefaultWorn(Actor* ref /* src: GUESS (high) */, Opaque_1403c444
                         if ((((u8)(u8)rec->unk00->unk19D - 7) & 0xfd) == 0) {
                             char** w = InventoryChanges_GetBestAmmo((char*)invChanges, this, (char*)rec->unk00);
                             if (w) {
-                                Struct_1403c4440_w1* w1 = (Struct_1403c4440_w1*)w[1];
-                                Opaque_1403c4440_wx* wx = (Opaque_1403c4440_wx*)(w1 ? (char*)w1->unk00 : 0);
+                                Struct_1403c4440_w1* ammoExtra = (Struct_1403c4440_w1*)w[1];
+                                Opaque_1403c4440_wx* wx = (Opaque_1403c4440_wx*)(ammoExtra ? (char*)ammoExtra->unk00 : 0);
                                 Opaque_1403c4440_wi* wi = (Opaque_1403c4440_wi*)*w;
                                 Struct_1403c4440_vt* vt = (Struct_1403c4440_vt*)*(char**)ref;
                                 u32 c = InventoryEntryData_GetCountDelta((char*)w);
                                 ((VF2B8)((const TESObjectREFR_vtbl*)vt)->AddWornItem)((char*)ref, wi, c, wx, 0, 0, 0);  // class: GUESS (confidence: medium) (read, not recorded)
-                                if (!w1)
+                                if (!ammoExtra)
                                     freeRec(w);
                             }
                         }
-                        char** r1 = (char**)rec->unk08;
-                        BaseExtraList* rx = (BaseExtraList*)(r1 ? *r1 : 0);
+                        char** extraSlot = (char**)rec->unk08;
+                        BaseExtraList* rx = (BaseExtraList*)(extraSlot ? *extraSlot : 0);
                         char* act = 0;
                         if ((u8)ref->formType == 0x3e)
                             act = (char*)ref;
@@ -2369,7 +2374,7 @@ void TESNPC::InitDefaultWorn(Actor* ref /* src: GUESS (high) */, Opaque_1403c444
                                 break;
                         }
                         cnt = (u8)(cnt - 1);
-                        if (!r1)
+                        if (!extraSlot)
                             freeRec(rec);
                     }
                 }
@@ -2547,6 +2552,7 @@ void TESNPC::ReplaceRefModel(Actor* reference /* src: GUESS (high) */) {
 }
 
 // sub_1403c5bd0  name: TESNPC::ChangeHeadPart  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403c5bd0 -- TESNPC: add the node a2 to the owner's list at this+0x238 (byte count at +0x240).
 // Builds a scrap-array copy A of the list plus a2 (skipping entries already referenced by the matching node's
 // child list), collects the reachable closure with sub_1403ca030 into scrap array B, frees the old list and
@@ -2559,8 +2565,8 @@ void TESNPC::ChangeHeadPart(char* headPart /* src: GUESS (medium) */) {
     unsigned count = *(unsigned char*)&this->numHeadParts;  // src: GUESS (medium)
     do {
         if (scan >= count) break;
-        Struct_1403c5bd0_match* v8 = (Struct_1403c5bd0_match*)((char**)(*listSlot))[scan];
-        if (v8 && ((Struct_1403c5bd0_headPart*)headPart)->unk6C == v8->unk6C) match = v8;
+        Struct_1403c5bd0_match* matchingPart = (Struct_1403c5bd0_match*)((char**)(*listSlot))[scan];
+        if (matchingPart && ((Struct_1403c5bd0_headPart*)headPart)->unk6C == matchingPart->unk6C) match = matchingPart;
         scan = scan + 1;
     } while (!match);
 
@@ -2571,11 +2577,11 @@ void TESNPC::ChangeHeadPart(char* headPart /* src: GUESS (medium) */) {
     A.data = 0;
     A.cap = 0;
     BSTArrayBase_ctor((char*)&A.size);
-    Functor f0;
-    f0.vtbl = vtbl_1417efb40;
-    f0.arr = &A;
-    BSTArrayBase_InitialReserve(&A.size, (void***)&f0, count, 8);
-    f0.vtbl = vtbl_1417e1408;
+    Functor reserveFunctor;
+    reserveFunctor.vtbl = vtbl_1417efb40;
+    reserveFunctor.arr = &A;
+    BSTArrayBase_InitialReserve(&A.size, (void***)&reserveFunctor, count, 8);
+    reserveFunctor.vtbl = vtbl_1417e1408;
 
     u64 i = 0;
     if (*(unsigned char*)&this->numHeadParts > 0) {
@@ -2584,32 +2590,32 @@ void TESNPC::ChangeHeadPart(char* headPart /* src: GUESS (medium) */) {
             if (!match) {
                 add = true;
             } else {
-                char* v10 = ((char**)(*listSlot))[i];
-                if ((char*)match == v10) goto next;
-                unsigned v11 = 0xFFFFFFFFu;
-                unsigned v12 = match->unk80;
-                unsigned v13 = 0;
-                if (v12) {
-                    while (v11 == 0xFFFFFFFFu) {
-                        v11 = v13;
-                        if (((char**)match->unk70)[v13] != v10) v11 = 0xFFFFFFFFu;
-                        v13 = v13 + 1;
-                        if (v13 >= v12) {
-                            if (v11 != 0xFFFFFFFFu) goto next;
+                char* existingPart = ((char**)(*listSlot))[i];
+                if ((char*)match == existingPart) goto next;
+                unsigned matchIndex = 0xFFFFFFFFu;
+                unsigned childCount = match->unk80;
+                unsigned childIndex = 0;
+                if (childCount) {
+                    while (matchIndex == 0xFFFFFFFFu) {
+                        matchIndex = childIndex;
+                        if (((char**)match->unk70)[childIndex] != existingPart) matchIndex = 0xFFFFFFFFu;
+                        childIndex = childIndex + 1;
+                        if (childIndex >= childCount) {
+                            if (matchIndex != 0xFFFFFFFFu) goto next;
                             break;
                         }
                     }
-                    if (v11 != 0xFFFFFFFFu) goto next;
+                    if (matchIndex != 0xFFFFFFFFu) goto next;
                 }
                 add = true;
             }
             if (add) {
                 s64* src = &((s64*)(*listSlot))[i];
-                Functor f1;
-                f1.vtbl = vtbl_1417efb40;
-                f1.arr = &A;
-                unsigned idx = BSTArrayBase_AddUninitialized(&A.size, &f1, A.cap, 8);
-                f1.vtbl = vtbl_1417e1408;
+                Functor appendFunctor;
+                appendFunctor.vtbl = vtbl_1417efb40;
+                appendFunctor.arr = &A;
+                unsigned idx = BSTArrayBase_AddUninitialized(&A.size, &appendFunctor, A.cap, 8);
+                appendFunctor.vtbl = vtbl_1417e1408;
                 if (idx != 0xFFFFFFFFu) *(long long*)(A.data + idx) = *src;
             }
         next:
@@ -2618,10 +2624,10 @@ void TESNPC::ChangeHeadPart(char* headPart /* src: GUESS (medium) */) {
         }
     }
     {
-        Functor f2;
-        f2.vtbl = vtbl_1417efb40;
-        f2.arr = &A;
-        unsigned idx = BSTArrayBase_AddUninitialized(&A.size, &f2, A.cap, 8);
+        Functor tailFunctor;
+        tailFunctor.vtbl = vtbl_1417efb40;
+        tailFunctor.arr = &A;
+        unsigned idx = BSTArrayBase_AddUninitialized(&A.size, &tailFunctor, A.cap, 8);
         if (idx != 0xFFFFFFFFu) A.data[idx] = headPart;
     }
     mask = 0;

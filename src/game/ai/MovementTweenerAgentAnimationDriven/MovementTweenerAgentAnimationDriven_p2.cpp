@@ -77,6 +77,7 @@ inline void Identity(Struct_1407aae50_Identity_outDelta* outDelta /* src: GUESS 
 }
 
 // sub_1407aae50  name: MovementTweenerAgentAnimationDriven::Update  // src: LE_MAP (?Update@MovementTweenerAgentAnimationDriven@@UAEXABUMovementHandlerOutputDataSmallDelta@@AAUMovementTweenerAgentOutputData@@@Z, matched by vtable slot 0x3 of MovementTweenerAgentAnimationDriven (+0x18))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407aae50 -- evaluate the animation-driven movement delta for the actor referenced by the
 // handle at state+0x18: outDelta receives a translation (3 floats @+0) and a 3x3 rotation (@+0xc, identity
 // by default).  Calls sub_1405486e0 for the actor when its +0x204 bit 8 is set, optionally yaws
@@ -106,11 +107,11 @@ void MovementTweenerAgentAnimationDriven::Update(char* ctx /* src: GUESS (low) *
                 float ang = ctrl ? ctrl->pitchAngle : 0.0f;  // src: GUESS (medium)
                 if (ctrl && fabsf(ang) >= 1.1920929e-07f) {
                     __m128 sc = sincosf_a8050(ang);  // src: GUESS (low)
-                    float sc0 = _mm_cvtss_f32(sc);  // src: GUESS (low)
-                    float sc1 = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));  // src: GUESS (low)
+                    float cosine = _mm_cvtss_f32(sc);  // src: GUESS (low)
+                    float sine = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));  // src: GUESS (low)
                     float y = outDelta->unk04, z = outDelta->unk08;  // src: GUESS (low)
-                    float ny = y * sc1 + sc0 * z;  // src: GUESS (low)
-                    float nz = sc1 * z - y * sc0;  // src: GUESS (low)
+                    float ny = y * sine + cosine * z;  // src: GUESS (low)
+                    float nz = sine * z - y * cosine;  // src: GUESS (low)
                     outDelta->unk04 = ny;
                     outDelta->unk08 = nz;
                 }
@@ -119,13 +120,13 @@ void MovementTweenerAgentAnimationDriven::Update(char* ctx /* src: GUESS (low) *
                 Identity((Struct_1407aae50_Identity_outDelta*)outDelta);
             } else if (vec[0] == 0.0f && vec[1] == 0.0f) {
                 __m128 sc = sincosf_a8050(vec[2]);  // src: GUESS (low)
-                float sc0 = _mm_cvtss_f32(sc);  // src: GUESS (low)
-                float sc1 = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));  // src: GUESS (low)
-                outDelta->unk0C = sc1;
-                outDelta->unk10 = sc0;
+                float cosine = _mm_cvtss_f32(sc);  // src: GUESS (low)
+                float sine = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));  // src: GUESS (low)
+                outDelta->unk0C = sine;
+                outDelta->unk10 = cosine;
                 outDelta->unk14 = 0.0f;
-                outDelta->unk18 = -sc0;
-                outDelta->unk1C = sc1;
+                outDelta->unk18 = -cosine;
+                outDelta->unk1C = sine;
                 outDelta->unk20 = 0;
                 outDelta->unk28 = 0;
                 outDelta->unk2C = 0x3F800000u;

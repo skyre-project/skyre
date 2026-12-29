@@ -356,6 +356,7 @@ __int64 BSScript__Internal__IFuncCallQuery::PreSave(char* obj /* src: GUESS (low
 }
 
 // sub_1414dd8f0  name: BSScript::Internal::IFuncCallQuery::WriteQuery  // src: LE_MAP (?WriteQuery@IFuncCallQuery@Internal@BSScript@@QBE_NAAVBSStorage@@ABVIVMSaveLoadInterface@3@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414dd8f0: serialize a (key, ref, payload-array) message object to the output stream a2.
 // a1 = message object (vtable slot +8 fills the pieces), a2 = stream, a3 = context (vtable slot +0x80
 // yields the writer helper). Writes: 1 type byte, a ref string, a fixed string, a header record and
@@ -365,11 +366,11 @@ bool BSScript__Internal__IFuncCallQuery::SerializeEventMessage(BSMemStorage* str
     int tmpInt = 0;  // src: GUESS (medium)
     RefHold ref;  // src: GUESS (medium)
     ref.p = 0;
-    Name19 n19;  // src: GUESS (medium)
-    BSFixedString_ctor_b1040(&n19, InputEvent_QUserEvent_7eed0());
-    Rec21 r21;  // src: GUESS (medium)
-    r21.a = 0;
-    r21.b = 0;
+    Name19 eventName;  // src: GUESS (medium)
+    BSFixedString_ctor_b1040(&eventName, InputEvent_QUserEvent_7eed0());
+    Rec21 selfVariable;  // src: GUESS (medium)
+    selfVariable.a = 0;
+    selfVariable.b = 0;
     Arr arr;  // src: GUESS (medium)
     arr.pre = 0;
     arr.data = 0;
@@ -380,7 +381,7 @@ bool BSScript__Internal__IFuncCallQuery::SerializeEventMessage(BSMemStorage* str
     bool ok = false;  // src: GUESS (medium)
     char b;  // src: GUESS (medium)
     char wrote;  // src: GUESS (medium)
-    if (this->GetFunctionCallInfo(&tmpInt, &ref.p, &n19, &r21, &arr.pre)) {
+    if (this->GetFunctionCallInfo(&tmpInt, &ref.p, &eventName, &selfVariable, &arr.pre)) {
         b = tmpInt;
         if (stream->useStreamBuffer && stream->streamBuffer) {
             if (!BSStorage_PrepareStreamBuffer(stream, 1)) {
@@ -406,7 +407,7 @@ bool BSScript__Internal__IFuncCallQuery::SerializeEventMessage(BSMemStorage* str
         if (!BSScript_Internal_WritableStringTable_WriteStringCI(helper, stream, GetEmptyUserEvent()))
             goto fail;
     }
-    if (!BSScript_Internal_WritableStringTable_WriteStringCI(helper, stream, &n19) || !BSScript_Variable_WriteVariable(&r21, stream, (const BSScript__IVMSaveLoadInterface*)ctx))
+    if (!BSScript_Internal_WritableStringTable_WriteStringCI(helper, stream, &eventName) || !BSScript_Variable_WriteVariable(&selfVariable, stream, (const BSScript__IVMSaveLoadInterface*)ctx))
         goto fail;
     {
         unsigned count = arr.size;  // src: GUESS (medium)
@@ -443,14 +444,14 @@ elems: {
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_1414ddbb0: deserializes a BSScript::Internal::RawFuncCallQuery from a stream
 // static
-bool BSScript__Internal__IFuncCallQuery::ReadQuery(SkyrimScript__Store* skyrimScriptStore, BSScript__IVMSaveLoadInterface* saveLoadInterface, BSScript__IVirtualMachine* scriptIVirtualMachine, bool* a4, void* a5__p) {
+bool BSScript__Internal__IFuncCallQuery::ReadQuery(SkyrimScript__Store* skyrimScriptStore, BSScript__IVMSaveLoadInterface* saveLoadInterface, BSScript__IVirtualMachine* scriptIVirtualMachine, bool* isTypeFound /* src: GUESS (medium) */, void* a5__p) {
     SKD_FN(1414ddbb0);
-    RawFuncCallQuery** a5 = (RawFuncCallQuery**)a5__p;  // src: GUESS (confidence: low) (read off the code: a2 -> BSScript__IVMSaveLoadInterface)
+    RawFuncCallQuery** outQuery = (RawFuncCallQuery**)a5__p;  // src: GUESS (confidence: low) (read off the code: a2 -> BSScript__IVMSaveLoadInterface)
     TagScope tagScope(0x14);
 
-    RawFuncCallQuery* oldOut = *a5;
+    RawFuncCallQuery* oldOut = *outQuery;
     if (oldOut) {
-        *a5 = nullptr;
+        *outQuery = nullptr;
         if (_InterlockedExchangeAdd(&oldOut->refCount, -1) == 1) {
             ((PolymorphicObject*)oldOut)->DeletingDtor(1);
         }
@@ -481,10 +482,10 @@ bool BSScript__Internal__IFuncCallQuery::ReadQuery(SkyrimScript__Store* skyrimSc
 
     if (fixedString.data != *(void**)((void* (*)())GetEmptyUserEvent)()) {
         if (scriptIVirtualMachine->GetScriptObjectType1(&fixedString.data, &objectTypeInfoPtr.p) &&
-            objectTypeInfoPtr.p && *a4) {
-            *a4 = true;
+            objectTypeInfoPtr.p && *isTypeFound) {
+            *isTypeFound = true;
         } else {
-            *a4 = false;
+            *isTypeFound = false;
         }
     } else {
         objectTypeInfoPtr.Release();
@@ -502,27 +503,27 @@ bool BSScript__Internal__IFuncCallQuery::ReadQuery(SkyrimScript__Store* skyrimSc
     unsigned i = 0;
     Variant_1414ddbb0 variant;
 
-    unsigned v19;
+    unsigned elementCount;
     volatile unsigned v19_slot;
     bool variable;
     unsigned storedCount;
 
-    if (variantRead && BSScript_Variable_ReadVariable(&variant, skyrimScriptStore, saveLoadInterface, scriptIVirtualMachine, a4)) {
-        v19 = 0;
+    if (variantRead && BSScript_Variable_ReadVariable(&variant, skyrimScriptStore, saveLoadInterface, scriptIVirtualMachine, isTypeFound)) {
+        elementCount = 0;
         v19_slot = 0;
         if ((unsigned)skyrimScriptStore->Read(4, &storedCount) == 0) {
-            v19 = storedCount;
+            elementCount = storedCount;
             v19_slot = storedCount;
             if (skyrimScriptStore->swapBytes) {
                 v19_slot = _byteswap_ulong(v19_slot);
-                v19 = v19_slot;
+                elementCount = v19_slot;
             }
             variable = true;
         } else {
             variable = false;
         }
     } else {
-        v19 = 0;
+        elementCount = 0;
         v19_slot = 0;
         variable = false;
     }
@@ -530,15 +531,15 @@ bool BSScript__Internal__IFuncCallQuery::ReadQuery(SkyrimScript__Store* skyrimSc
     ScrapArray_1414ddbb0 scrap;
     {
         IAllocatorFunctor fn(vtbl_1417efb40, &scrap);
-        BSTArrayBase_InitialReserve(&scrap.size, (void***)&fn, v19, 0x10);
+        BSTArrayBase_InitialReserve(&scrap.size, (void***)&fn, elementCount, 0x10);
     }
 
-    Variant_1414ddbb0 v44;
-    if (v19) {
+    Variant_1414ddbb0 elementCopy;
+    if (elementCount) {
         do {
             if (!variable)
                 goto done;
-            variable = BSScript_Variable_ReadVariable(&v44, skyrimScriptStore, saveLoadInterface, scriptIVirtualMachine, a4);
+            variable = BSScript_Variable_ReadVariable(&elementCopy, skyrimScriptStore, saveLoadInterface, scriptIVirtualMachine, isTypeFound);
             unsigned idx;
             {
                 IAllocatorFunctor fn(vtbl_1417efb40, &scrap);
@@ -548,10 +549,10 @@ bool BSScript__Internal__IFuncCallQuery::ReadQuery(SkyrimScript__Store* skyrimSc
                 Variant_1414ddbb0* elem = &scrap.data[idx];
                 elem->f0 = 0;
                 elem->f8 = 0;
-                BSScript_Variable_Assign(&elem->f0, &v44.f0);
+                BSScript_Variable_Assign(&elem->f0, &elementCopy.f0);
             }
             ++i;
-        } while (i < v19);
+        } while (i < elementCount);
     }
 
     if (variable) {
@@ -602,12 +603,12 @@ bool BSScript__Internal__IFuncCallQuery::ReadQuery(SkyrimScript__Store* skyrimSc
             q = nullptr;
         }
 
-        RawFuncCallQuery* prev = *a5;
+        RawFuncCallQuery* prev = *outQuery;
         if (q != prev) {
             if (q) {
                 _InterlockedIncrement(&q->refCount);
             }
-            *a5 = q;
+            *outQuery = q;
             if (prev && _InterlockedExchangeAdd(&prev->refCount, -1) == 1) {
                 ((PolymorphicObject*)prev)->DeletingDtor(1);
             }

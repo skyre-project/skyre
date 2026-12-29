@@ -608,11 +608,11 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
         }
         sub_14093e4f0((char*)g_pInventory3DManager, &vec, w);
 
-        GFxVal_140952080 v42;
-        v42.p0 = nullptr;
-        v42.type = 0;
+        GFxVal_140952080 listValue;
+        listValue.p0 = nullptr;
+        listValue.type = 0;
         void* view = this->uiMovie;
-        ((GFxMovieView*)view)->vtbl->Invoke((GFxMovieView*)view, (const char*)("_root.GetInventoryItemList"), (void*)&v42, nullptr, 0);  // class: GUESS (confidence: medium) (read, not recorded)
+        ((GFxMovieView*)view)->vtbl->Invoke((GFxMovieView*)view, (const char*)("_root.GetInventoryItemList"), (void*)&listValue, nullptr, 0);  // class: GUESS (confidence: medium) (read, not recorded)
 
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -637,20 +637,20 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
             oldEntryList.p0 = nullptr;
             oldEntryList.type = 0;
 
-            if (unk08 != &v42) {
+            if (unk08 != &listValue) {
                 if ((unk08->type >> 6) & 1) {
                     GFxValue_ObjectInterface_ObjectRelease(unk08->p0, (char*)unk08, (int*)unk08->val);
                     unk08->p0 = nullptr;
                 }
-                unk08->type = v42.type;
-                unk08->val = v42.val;
-                if ((v42.type >> 6) & 1) {
-                    void* p0 = v42.p0;
-                    unk08->p0 = p0;
-                    GFxValue_ObjectInterface_ObjectAddRef(p0, (char*)unk08, (int*)unk08->val);
+                unk08->type = listValue.type;
+                unk08->val = listValue.val;
+                if ((listValue.type >> 6) & 1) {
+                    void* listObject = listValue.p0;
+                    unk08->p0 = listObject;
+                    GFxValue_ObjectInterface_ObjectAddRef(listObject, (char*)unk08, (int*)unk08->val);
                 }
             }
-            GFxValue_ObjectInterface_GetMember((void**)v42.p0, (VObj*)v42.val, "entryList", (char*)&newItemList->unk20, (v42.type & 0x8F) == 8);
+            GFxValue_ObjectInterface_GetMember((void**)listValue.p0, (VObj*)listValue.val, "entryList", (char*)&newItemList->unk20, (listValue.type & 0x8F) == 8);
             if ((oldEntryList.type >> 6) & 1) {
                 GFxValue_ObjectInterface_ObjectRelease(oldEntryList.p0, (char*)&oldEntryList, (int*)oldEntryList.val);
             }
@@ -661,23 +661,23 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
 
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_140952080_v37* v37 = (Opaque_140952080_v37*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
-        void* v38 = v37 ? sub_140947110((char*)v37, &this->uiMovie) : nullptr;
-        *(void**)&this->itemCard = v38;
+        Opaque_140952080_v37* cardStorage = (Opaque_140952080_v37*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
+        void* newCard = cardStorage ? sub_140947110((char*)cardStorage, &this->uiMovie) : nullptr;
+        *(void**)&this->itemCard = newCard;
 
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MenuItemEntry* menuItemEntry = (MenuItemEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
-        MenuItemEntry* v40 = (MenuItemEntry*)(menuItemEntry ? PlayerInfoUpdater_ctor(menuItemEntry, &this->uiMovie) : nullptr);
-        *(void**)&this->bottomBar = v40;
+        MenuItemEntry* newBottomBar = (MenuItemEntry*)(menuItemEntry ? PlayerInfoUpdater_ctor(menuItemEntry, &this->uiMovie) : nullptr);
+        *(void**)&this->bottomBar = newBottomBar;
 
         this->PopulateCategoriesList();
         this->RebuildAddSpellList();
         this->UpdatePlayerInfo();
         MagicMenu_RestoreIndices(this);
 
-        if ((v42.type >> 6) & 1) {
-            GFxValue_ObjectInterface_ObjectRelease(v42.p0, (char*)&v42, (int*)v42.val);
+        if ((listValue.type >> 6) & 1) {
+            GFxValue_ObjectInterface_ObjectRelease(listValue.p0, (char*)&listValue, (int*)listValue.val);
         }
         break;
     }
@@ -686,9 +686,9 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
         MagicItemList* itemList = this->itemList;
         if (itemList) {
             MagicItemList_Clear(itemList);
-            void* p0 = itemList->view;
-            if (p0)
-                ((GFxMovieView*)p0)->vtbl->Release((GFxMovieView*)p0);  // class: GUESS (confidence: medium) (read, not recorded)
+            void* listObject = itemList->view;
+            if (listObject)
+                ((GFxMovieView*)listObject)->vtbl->Release((GFxMovieView*)listObject);  // class: GUESS (confidence: medium) (read, not recorded)
             itemList->view = nullptr;
             if (itemList->items.data) {
                 BSTArrayHeapAllocator_Deallocate((void**)&itemList->items);
@@ -705,9 +705,9 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
                 GFxValue_ObjectInterface_ObjectRelease(itemList->root.objectInterface, (char*)&itemList->root, (int*)itemList->root.value);
                 itemList->root.objectInterface = nullptr;
             }
-            p0 = itemList->view;
-            if (p0)
-                ((GFxMovieView*)p0)->vtbl->Release((GFxMovieView*)p0);  // class: GUESS (confidence: medium) (read, not recorded)
+            listObject = itemList->view;
+            if (listObject)
+                ((GFxMovieView*)listObject)->vtbl->Release((GFxMovieView*)listObject);  // class: GUESS (confidence: medium) (read, not recorded)
             operator_delete_sized(itemList, 0x58);
         }
         ItemCard* itemCard = this->itemCard;
@@ -734,10 +734,10 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
         break;
     }
     case 7: {
-        Struct_140952080_v9* v9 = (Struct_140952080_v9*)*(char**)&message->data;
-        if (!v9)
+        Struct_140952080_v9* eventInfo = (Struct_140952080_v9*)*(char**)&message->data;
+        if (!eventInfo)
             break;
-        Opaque_140952080_v10* unk18 = (Opaque_140952080_v10*)v9->unk18;
+        Opaque_140952080_v10* unk18 = (Opaque_140952080_v10*)eventInfo->unk18;
         UserEvents* strHolder = g_pUserEvents;
         if (unk18 == (void*)strHolder->yButton.data) {
             MagicFavoriteEntry* selectedItem = (MagicFavoriteEntry*)MagicItemList_GetSelectedItem((char*)this->itemList);
@@ -759,21 +759,21 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
                 TESForm* form = (TESForm*)selectedItem->unk18;
                 if (form && form->formType == 0x77) {
                     int highestKnownVariation = TESShout_GetHighestKnownVariation((char*)form);
-                    bool v16 = false;
+                    bool hasKnownVariant = false;
                     if (highestKnownVariation >= 0) {
                         char** cursor = &(*(char**)&((TESShout*)form)->variations[0].word);
                         s64 remaining = (int64_t)highestKnownVariation + 1;
                         do {
-                            Struct_140952080_v19* v19 = (Struct_140952080_v19*)*cursor;
-                            if (((bool (*)(char*))(*(const GFxMovieView_vtbl**)v19)->Invoke)((char*)v19) &&  // class: GUESS (confidence: medium) (read, not recorded)
-                                (v19->unk12 & 1) == 0) {
-                                v16 = true;
+                            Struct_140952080_v19* variant = (Struct_140952080_v19*)*cursor;
+                            if (((bool (*)(char*))(*(const GFxMovieView_vtbl**)variant)->Invoke)((char*)variant) &&  // class: GUESS (confidence: medium) (read, not recorded)
+                                (variant->unk12 & 1) == 0) {
+                                hasKnownVariant = true;
                             }
                             cursor += 3;
                             --remaining;
                         } while (remaining);
 
-                        if (v16) {
+                        if (hasKnownVariant) {
                             ActorValueOwner* avOwner = (ActorValueOwner*)(g_pPlayer + 0xb8);
                             float souls = avOwner->GetActorValue(0x85);
                             if (souls <= 0.0f) {
@@ -884,39 +884,39 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
         break;
     }
     case 8: {
-        Struct_140952080_v8* v8 = (Struct_140952080_v8*)*(char**)&message->data;
-        if (v8 && v8->unk10 == hPlayer && v8->unk18 == 0) {
+        Struct_140952080_v8* updateInfo = (Struct_140952080_v8*)*(char**)&message->data;
+        if (updateInfo && updateInfo->unk10 == hPlayer && updateInfo->unk18 == 0) {
             this->RebuildAddSpellList();
             this->UpdatePlayerInfo();
         }
         break;
     }
     case 12: {
-        char* v5 = (char*)message->data;
-        if (!v5)
+        char* uiMessageInfo = (char*)message->data;
+        if (!uiMessageInfo)
             break;
-        uint64_t v6 = ((Struct_140952080_v5*)v5)->unk10;
-        if (v6 == g_strFavorites_2) {
-            this->SelectCategory(0.0, v5 + 0x18);
-        } else if (v6 == g_strAll_4) {
-            this->SelectCategory(kDouble_1, v5 + 0x18);
-        } else if (v6 == g_strAlteration) {
-            this->SelectCategory(kDouble_2, v5 + 0x18);
-        } else if (v6 == g_strIllusion) {
-            this->SelectCategory(kDouble_3, v5 + 0x18);
-        } else if (v6 == g_strDestruction) {
-            this->SelectCategory(kDouble_4, v5 + 0x18);
-        } else if (v6 == g_strConjuration) {
-            this->SelectCategory(kDouble_5, v5 + 0x18);
-        } else if (v6 == g_strRestoration) {
-            this->SelectCategory(kDouble_6, v5 + 0x18);
-        } else if (v6 == g_strShouts) {
-            this->SelectCategory(kDouble_7, v5 + 0x18);
-        } else if (v6 == g_strPowers) {
-            this->SelectCategory(kDouble_8, v5 + 0x18);
-        } else if (v6 == g_strEffects) {
-            this->SelectCategory(kDouble_9, v5 + 0x18);
-        } else if (v6 == ((uint64_t)g_pInterfaceStrings->closeMenu.data)) {
+        uint64_t eventName = ((Struct_140952080_v5*)uiMessageInfo)->unk10;
+        if (eventName == g_strFavorites_2) {
+            this->SelectCategory(0.0, uiMessageInfo + 0x18);
+        } else if (eventName == g_strAll_4) {
+            this->SelectCategory(kDouble_1, uiMessageInfo + 0x18);
+        } else if (eventName == g_strAlteration) {
+            this->SelectCategory(kDouble_2, uiMessageInfo + 0x18);
+        } else if (eventName == g_strIllusion) {
+            this->SelectCategory(kDouble_3, uiMessageInfo + 0x18);
+        } else if (eventName == g_strDestruction) {
+            this->SelectCategory(kDouble_4, uiMessageInfo + 0x18);
+        } else if (eventName == g_strConjuration) {
+            this->SelectCategory(kDouble_5, uiMessageInfo + 0x18);
+        } else if (eventName == g_strRestoration) {
+            this->SelectCategory(kDouble_6, uiMessageInfo + 0x18);
+        } else if (eventName == g_strShouts) {
+            this->SelectCategory(kDouble_7, uiMessageInfo + 0x18);
+        } else if (eventName == g_strPowers) {
+            this->SelectCategory(kDouble_8, uiMessageInfo + 0x18);
+        } else if (eventName == g_strEffects) {
+            this->SelectCategory(kDouble_9, uiMessageInfo + 0x18);
+        } else if (eventName == ((uint64_t)g_pInterfaceStrings->closeMenu.data)) {
             MsgStruct msg;
             msg.f0 = 5;
             msg.f4 = 9;
@@ -925,7 +925,7 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
             msg.f10 = 0;
             void* view = this->uiMovie;
             ((void (*)(void*, MsgStruct*))(*(const GFxMovieView_vtbl**)view)->HandleEvent)(view, &msg);  // class: GUESS (confidence: medium) (read, not recorded)
-            Menu_SendUserEvent(v5 + 0x18, 1);
+            Menu_SendUserEvent(uiMessageInfo + 0x18, 1);
         }
         break;
     }

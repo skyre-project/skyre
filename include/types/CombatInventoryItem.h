@@ -77,7 +77,7 @@ struct CombatInventoryItem : public CombatObject {
     SKD_METHOD CombatInventoryItem* Construct_14082cbf0(TESBoundObject* obj /* src: GUESS (medium) */, float weight /* src: GUESS (medium) */); // sub_14082cbf0
     __declspec(noinline) CombatInventoryItem* Construct_14082cc90(void* src__p) throw(...); // sub_14082cc90
     SKD_METHOD void Destruct();                         // sub_14082cd30
-    SKD_METHOD CombatInventoryItem* DeletingDtor(unsigned int a2);       // sub_14082f1a0
+    SKD_METHOD CombatInventoryItem* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14082f1a0
     SKD_METHOD float GetMinEquipTime();                 // sub_14082ce60
 };
 

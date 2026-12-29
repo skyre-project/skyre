@@ -123,6 +123,7 @@ struct ScatterTable {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14054b580(Struct_14054b580_self* self /* src: GUESS (high) */, Struct_14054b580_ctxPtr* ctxPtr /* src: GUESS (low) */) {
     TagScope tag(0x3A);
     SpinLockGuard guard((volatile unsigned long*)&self->unkA0);
@@ -151,25 +152,25 @@ extern "C" void sub_14054b580(Struct_14054b580_self* self /* src: GUESS (high) *
                             if (cur->key == (uint64_t)key) {
                                 uint32_t idx = cur->value;  // src: GUESS (medium)
                                 if (idx != 0xFFFFFFFFu) {
-                                    uint8_t b0 = 0;  // src: GUESS (low)
-                                    uint8_t b1 = 0;  // src: GUESS (low)
-                                    uint8_t b2 = 0;  // src: GUESS (low)
+                                    uint8_t isSynced = 0;  // src: GUESS (low)
+                                    uint8_t isFootIkEnabled = 0;  // src: GUESS (low)
+                                    uint8_t hasLegCastResults = 0;  // src: GUESS (low)
 
                                     // Query three flags through the object's virtual getter (slot 0x90).
                                     char* vobj = (char*)(ctx->unk10)->unk38;  // src: GUESS (medium)
-                                    (*(void(__fastcall**)(void*, void*, uint8_t*))(*(char**)vobj + 0x90))(vobj, g_strbIsSynced, &b0);
+                                    (*(void(__fastcall**)(void*, void*, uint8_t*))(*(char**)vobj + 0x90))(vobj, g_strbIsSynced, &isSynced);
 
                                     vobj = (char*)(ctx->unk10)->unk38;
-                                    (*(void(__fastcall**)(void*, void*, uint8_t*))(*(char**)vobj + 0x90))(vobj, g_strFootIKEnable, &b1);
+                                    (*(void(__fastcall**)(void*, void*, uint8_t*))(*(char**)vobj + 0x90))(vobj, g_strFootIKEnable, &isFootIkEnabled);
 
                                     vobj = (char*)(ctx->unk10)->unk38;
-                                    (*(void(__fastcall**)(void*, void*, uint8_t*))(*(char**)vobj + 0x90))(vobj, g_strbLegCastResults, &b2);
+                                    (*(void(__fastcall**)(void*, void*, uint8_t*))(*(char**)vobj + 0x90))(vobj, g_strbLegCastResults, &hasLegCastResults);
 
                                     char* arr = *(char**)ctx->unk08;  // src: GUESS (medium)
                                     size_t off = (size_t)idx * 0x38;  // src: GUESS (medium)  // 0x38-byte records
-                                    *(uint8_t*)(arr + off + 0x2F) = b0;
-                                    *(uint8_t*)(arr + off + 0x30) = b1;
-                                    *(uint8_t*)(arr + off + 0x31) = b2;
+                                    *(uint8_t*)(arr + off + 0x2F) = isSynced;
+                                    *(uint8_t*)(arr + off + 0x30) = isFootIkEnabled;
+                                    *(uint8_t*)(arr + off + 0x31) = hasLegCastResults;
                                 }
                                 break;
                             }

@@ -28,11 +28,11 @@ extern "C" char DAT_14183e450[];
 extern "C" char DAT_14183e460[];
 extern "C" char DAT_14183e470[];
 
-extern "C" char sub_14034fef0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* a3 /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* a6 /* src: GUESS (low) */, double* outRef /* src: GUESS (low) */, unsigned* off /* src: GUESS (low) */) {
+extern "C" char sub_14034fef0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* outRef /* src: GUESS (low) */, unsigned* off /* src: GUESS (low) */) {
     Struct_14034fef0_scriptRef* scriptRef = 0;  // src: GUESS (medium) (out-slot filled by sub_140344ca0)
     int parseFlag = 0;  // src: GUESS (medium) (out-slot filled by sub_140344ca0)
     *outRef = 0;
-    char parsed = Script_ParseParameters((char*)self, (char*)data, off, a3, (long long)a4, a5, (long long)a6, &scriptRef, &parseFlag);  // src: GUESS (low)
+    char parsed = Script_ParseParameters((char*)self, (char*)data, off, reference, (long long)secondRef, scriptObj, (long long)locals, &scriptRef, &parseFlag);  // src: GUESS (low)
     if (parsed) {
         if (scriptRef) {
             // essential flag is derived from the parsed value; a positive value also sets bit 0x800

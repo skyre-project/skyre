@@ -91,6 +91,7 @@ struct FHandle {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
 // address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_14087db70() {
     bool result = false;  // src: GUESS (medium)
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
@@ -110,22 +111,22 @@ extern "C" unsigned int sub_14087db70() {
         FHandle handleRec;  // src: GUESS (medium)
         handleRec.kind = handleKind;
         handleRec.ptr = (char*)target;
-        // splitlocal_fix: retail stack record rsp+0x28..0x38 {v7 +0x0, v8 +0x8} as ONE object (were separate locals)
+        // splitlocal_fix: retail stack record rsp+0x28..0x38 {resolvedSlot +0x0, targetCopy +0x8} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v7[0x8 + 0x10];
         using slf_v7_t0 = char*;
-        slf_v7_t0& v7 = *reinterpret_cast<slf_v7_t0*>(slf_v7 + 0x8 + 0x0);
-        static_assert(sizeof(slf_v7_t0) <= 0x8, "splitlocal_fix: v7 overruns its retail slot");
+        slf_v7_t0& resolvedSlot = *reinterpret_cast<slf_v7_t0*>(slf_v7 + 0x8 + 0x0);
+        static_assert(sizeof(slf_v7_t0) <= 0x8, "splitlocal_fix: resolvedSlot overruns its retail slot");
         using slf_v7_t1 = char*;
-        slf_v7_t1& v8 = *reinterpret_cast<slf_v7_t1*>(slf_v7 + 0x8 + 0x8);
-        static_assert(sizeof(slf_v7_t1) <= 0x8, "splitlocal_fix: v8 overruns its retail slot");
-        v7 = 0;
+        slf_v7_t1& targetCopy = *reinterpret_cast<slf_v7_t1*>(slf_v7 + 0x8 + 0x8);
+        static_assert(sizeof(slf_v7_t1) <= 0x8, "splitlocal_fix: targetCopy overruns its retail slot");
+        resolvedSlot = 0;
         if (handleKind) {
-            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleRec.kind, &v7);
-            resolved = v7;
-            target = (Actor*)v7;
-            targetRef.p = v7;
+            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleRec.kind, &resolvedSlot);
+            resolved = resolvedSlot;
+            target = (Actor*)resolvedSlot;
+            targetRef.p = resolvedSlot;
         }
-        v8 = (char*)target;
+        targetCopy = (char*)target;
         float threshold = CombatAIFormulas_CalcAvoidThreatChance(target);  // src: GUESS (low)
         if (RollRandomChance(threshold) && IMovementState_CanStrafe(&static_cast<ActorState&>(*target))) {
             unsigned flagBits = target->actorState1.lifeState & 0x1C0000;  // src: GUESS (medium)
@@ -133,7 +134,7 @@ extern "C" unsigned int sub_14087db70() {
                 result = !CombatUtilities_IsStaggeredOrRecoiling(target);
         }
         (void)resolved;
-        (void)v8;
+        (void)targetCopy;
     }
     return (unsigned int)(bool)(result);
 }

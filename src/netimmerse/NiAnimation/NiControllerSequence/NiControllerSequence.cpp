@@ -612,6 +612,7 @@ void NiControllerSequence::CopyMembers(NiControllerSequence* dest /* src: GUESS 
 }
 
 // sub_140f544d0  name: NiControllerSequence::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f544d0: NiPSysMeshEmitter::LoadBinary
 void NiControllerSequence::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f544d0);
@@ -639,11 +640,11 @@ void NiControllerSequence::LoadBinary(NiStream* stream /* src: GUESS (medium) */
     if (this->arraySize > 0) {
         do {
             Struct_140f544d0_elem20* elem20 = (Struct_140f544d0_elem20*)((Struct_140f544d0_unk00_el*)this->interpArray.unk00)[(unsigned long long)i].unk00;  // src: GUESS (medium) (interp array element)
-            NiObject* p0 = NiStream_ResolveLinkID(stream);  // src: GUESS (low)
-            AssignSmartPtr((RefObj_140f544d0**)elem20, (RefObj_140f544d0*)p0);
+            NiObject* interpLink = NiStream_ResolveLinkID(stream);  // src: GUESS (low)
+            AssignSmartPtr((RefObj_140f544d0**)elem20, (RefObj_140f544d0*)interpLink);
 
-            NiObject* p1 = NiStream_ResolveLinkID(stream);  // src: GUESS (low)
-            AssignSmartPtr((RefObj_140f544d0**)&elem20->unk08, (RefObj_140f544d0*)p1);
+            NiObject* blendLink = NiStream_ResolveLinkID(stream);  // src: GUESS (low)
+            AssignSmartPtr((RefObj_140f544d0**)&elem20->unk08, (RefObj_140f544d0*)blendLink);
 
             StreamRead((char*)stream, &elem20->unk19, 1, 1);
 

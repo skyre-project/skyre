@@ -247,6 +247,7 @@ __forceinline void ClearTable(Table* t) {
 }
 
 // sub_140400180  name: LoadedAreaBound::Update  // src: LE_MAP (?Update@LoadedAreaBound@@QAEXPAVTESObjectCELL@@PAVGridCellArray@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140400180: Havok/bhk -- (re)attach the collision world `world` (a2) to this manager (a1) and collect, for each
 // of the 6 slots at +0x10 (refcounted, each holding an hkp world/phantom at +0x10), the overlapping bodies:
 //  * type-2 entries (+0x28 == 2) are candidate characters: when the slot is "active" (world flag bit 0 at +0x40, or
@@ -351,8 +352,8 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
             char* actor = (ref->formType == FormType::kActorCharacter) ? ((char*)ref) : 0;
             if (!actor)
                 continue;
-            Struct_140400180_p60* p60 = (Struct_140400180_p60*)((Actor*)actor)->parentCell;  // src: GUESS (confidence: medium) (read off the code: member Actor)
-            if (p60 && ((p60->unk10 >> 13) & 1))
+            Struct_140400180_p60* cellRecord = (Struct_140400180_p60*)((Actor*)actor)->parentCell;  // src: GUESS (confidence: medium) (read off the code: member Actor)
+            if (cellRecord && ((cellRecord->unk10 >> 13) & 1))
                 continue;
             struct {
                 unsigned long long a;
@@ -429,11 +430,11 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
                     bhkRigidBody_SetLinearVelocity((char*)rb, imp);
                 }
                 unsigned short value = mask;
-                unsigned h2;
-                BSCRC32_CRC_8Bytes(&h2, (unsigned long long)rb);
+                unsigned hashKey;
+                BSCRC32_CRC_8Bytes(&hashKey, (unsigned long long)rb);
                 char* lents = local.t.entries;
                 if (lents) {
-                    Struct_140400180_e* e = &((Struct_140400180_e*)lents)[(unsigned long long)(h2 & (local.t.capacity - 1))];
+                    Struct_140400180_e* e = &((Struct_140400180_e*)lents)[(unsigned long long)(hashKey & (local.t.capacity - 1))];
                     if (e->unk10) {
                         for (;;) {
                             if (*(char**)e == (char*)rb) {

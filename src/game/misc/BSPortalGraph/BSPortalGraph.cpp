@@ -231,6 +231,7 @@ struct FnObj {
 }
 
 // sub_140fd9ac0  name: BSPortalGraph::BSPortalGraph  // src: FO4_PDB (BSPortalGraph::BSPortalGraph, vtref sim 0.60)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140fd9ac0 -- BSPortalGraph constructor: NiRefObject base (vtable, refcount 0, global object counter ++),
 // then BSPortalGraph vtable, scalar fields, five (array,table) pairs at +0x40/+0x58/+0x78/+0x90/+0xA8, a
 // (cleared-then-released) smart pointer at +0x70, and two array pre-size calls (0x64 and 0x1F4 elements of 8 bytes).
@@ -259,10 +260,10 @@ BSPortalGraph* BSPortalGraph::Construct() {
     if (_InterlockedExchangeAdd((volatile long*)&sp->_refCount, -1) == 1) sp->DeleteThis();
   }
   this->cellID = 0;
-  Functor f1 = {vtbl_1417e16e8, (char*)&this->attachAlwaysRenderQueue};  // src: GUESS (low) (functor for the +0x78 pair's array)
-  BSTArrayBase_SetAllocSize(&this->attachAlwaysRenderQueue.size, &f1, this->attachAlwaysRenderQueue.capacity, 0x64, 8);
-  Functor f2 = {vtbl_1417e16e8, (char*)&this->detachAlwaysRenderQueue};  // src: GUESS (low) (functor for the +0x90 pair's array)
-  BSTArrayBase_SetAllocSize(&this->detachAlwaysRenderQueue.size, &f2, this->detachAlwaysRenderQueue.capacity, 0x1F4, 8);
+  Functor attachFunctor = {vtbl_1417e16e8, (char*)&this->attachAlwaysRenderQueue};  // src: GUESS (low) (functor for the +0x78 pair's array)
+  BSTArrayBase_SetAllocSize(&this->attachAlwaysRenderQueue.size, &attachFunctor, this->attachAlwaysRenderQueue.capacity, 0x64, 8);
+  Functor detachFunctor = {vtbl_1417e16e8, (char*)&this->detachAlwaysRenderQueue};  // src: GUESS (low) (functor for the +0x90 pair's array)
+  BSTArrayBase_SetAllocSize(&this->detachAlwaysRenderQueue.size, &detachFunctor, this->detachAlwaysRenderQueue.capacity, 0x1F4, 8);
   return this;
 }
 
@@ -736,10 +737,10 @@ void BSPortalGraph::RemoveUnboundNode(NiNode* node /* src: GUESS (high) */) {
 
 // sub_140fdb1b0  name: BSPortalGraph::~BSPortalGraph  // src: COMMONLIB (vtable slot 0x0: ~BSPortalGraph() override)
 // sub_140fdb1b0: calls sub_140fd9c70(p); if (flags & 1) sub_1415a743c(p, 0xc8); returns p
-BSPortalGraph* BSPortalGraph::DeletingDtor(unsigned int a2) {
+BSPortalGraph* BSPortalGraph::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140fdb1b0);
   this->Destruct();
-  if ((a2 & 1) != 0)
+  if ((deleteFlags & 1) != 0)
     ((void (*)(void*, int))operator_delete_sized)(this, 0xc8);
   return this;
 }

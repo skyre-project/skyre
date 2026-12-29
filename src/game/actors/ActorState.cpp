@@ -169,69 +169,71 @@ void ActorState::SaveGame(BGSSaveGameBuffer* buf) {
 }
 
 // sub_1406e17f0  name: ActorState::LoadGame  // src: LE_MAP (?LoadGame@ActorState@@AAEXPAVBGSLoadFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406e17f0: deserializes packed bitfields at +0x8 and +0xC from a BGSLoadGameBuffer
-void ActorState::LoadGame(BGSLoadGameBuffer* a2) {
+void ActorState::LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (medium) */) {
     SKD_FN(1406e17f0);
-    BitfieldTarget* a1 = (BitfieldTarget*)this;
+    BitfieldTarget* bitfieldState = (BitfieldTarget*)this;
     uint16_t v_u16;
     uint8_t v_u8;
 
-    a2->LoadDataEndian(&v_u16, 2u);
-    a1->f00 = v_u16;
+    buffer->LoadDataEndian(&v_u16, 2u);
+    bitfieldState->f00 = v_u16;
 
-    a2->LoadDataEndian(&v_u8, 1u);
-    a1->f01 = v_u8;
+    buffer->LoadDataEndian(&v_u8, 1u);
+    bitfieldState->f01 = v_u8;
 
-    a2->LoadDataEndian(&v_u8, 1u);
-    a1->f02 = v_u8;
+    buffer->LoadDataEndian(&v_u8, 1u);
+    bitfieldState->f02 = v_u8;
 
-    a2->LoadDataEndian(&v_u8, 1u);
-    a1->f03 = v_u8;
+    buffer->LoadDataEndian(&v_u8, 1u);
+    bitfieldState->f03 = v_u8;
 
-    a2->LoadDataEndian(&v_u8, 1u);
-    a1->f04 = v_u8;
+    buffer->LoadDataEndian(&v_u8, 1u);
+    bitfieldState->f04 = v_u8;
 
-    a2->LoadDataEndian(&v_u8, 1u);
-    a1->f05 = v_u8;
+    buffer->LoadDataEndian(&v_u8, 1u);
+    bitfieldState->f05 = v_u8;
 
-    a2->LoadDataEndian(&v_u8, 1u);
-    a1->f10 = v_u8;
+    buffer->LoadDataEndian(&v_u8, 1u);
+    bitfieldState->f10 = v_u8;
 
-    a2->LoadDataEndian(&v_u8, 1u);
-    a1->f11 = v_u8;
+    buffer->LoadDataEndian(&v_u8, 1u);
+    bitfieldState->f11 = v_u8;
 
-    a2->LoadDataEndian(&v_u8, 1u);
-    a1->f12 = v_u8;
+    buffer->LoadDataEndian(&v_u8, 1u);
+    bitfieldState->f12 = v_u8;
 
-    a2->LoadDataEndian(&v_u8, 1u);
-    a1->f13 = v_u8;
+    buffer->LoadDataEndian(&v_u8, 1u);
+    bitfieldState->f13 = v_u8;
 
-    a2->LoadDataEndian(&v_u8, 1u);
-    a1->f14 = v_u8;
+    buffer->LoadDataEndian(&v_u8, 1u);
+    bitfieldState->f14 = v_u8;
 
-    a2->LoadDataEndian(&v_u8, 1u);
-    a1->f15 = v_u8;
+    buffer->LoadDataEndian(&v_u8, 1u);
+    bitfieldState->f15 = v_u8;
 
-    a2->LoadDataEndian(&v_u8, 1u);
-    a1->f16 = v_u8;
+    buffer->LoadDataEndian(&v_u8, 1u);
+    bitfieldState->f16 = v_u8;
 
-    a2->LoadDataEndian(&v_u8, 1u);
-    a1->f18 = v_u8;
+    buffer->LoadDataEndian(&v_u8, 1u);
+    bitfieldState->f18 = v_u8;
 
-    a2->LoadDataEndian(&v_u8, 1u);
-    a1->f19 = v_u8;
+    buffer->LoadDataEndian(&v_u8, 1u);
+    bitfieldState->f19 = v_u8;
 
-    a2->LoadDataEndian(&v_u8, 1u);
-    a1->f1a = v_u8;
+    buffer->LoadDataEndian(&v_u8, 1u);
+    bitfieldState->f1a = v_u8;
 
-    a2->LoadDataEndian(&v_u8, 1u);
-    a1->f17 = v_u8;
+    buffer->LoadDataEndian(&v_u8, 1u);
+    bitfieldState->f17 = v_u8;
 }
 
 // sub_1406e14f0  name: ActorState::DoGetMoveMode  // src: FO4_PDB (ActorState::DoGetMoveMode; confidence: high; stands at the same place in 2 paired functions; size 1.33)
+// locals: src: GUESS (confidence: high) (named from their use)
 unsigned short ActorState::DoGetMoveMode() {
     SKD_FN(1406e14f0);
     char* a = (char*)this;
-    unsigned short t1 = *(unsigned short*)(a + 0x8);
-    return (unsigned short)((unsigned short)((unsigned int)(t1)) & (unsigned short)(0x3fffu));
+    unsigned short moveModeBits = *(unsigned short*)(a + 0x8);
+    return (unsigned short)((unsigned short)((unsigned int)(moveModeBits)) & (unsigned short)(0x3fffu));
 }

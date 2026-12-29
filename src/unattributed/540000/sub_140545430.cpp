@@ -160,6 +160,7 @@ struct ScrapArrayGuard {
 }  // namespace
 
 // Output tables are a2 (4 sub-arrays at +0, +6, +0x1C, +0xC); a3 receives one frame record.
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_140545430(NiBinaryStream* stream /* src: GUESS (high) */,
                               Struct_140545430_tables* tables /* src: GUESS (medium) */,
                               Struct_140545430_lastElem* outRec /* src: GUESS (medium) */) {
@@ -353,9 +354,9 @@ extern "C" bool sub_140545430(NiBinaryStream* stream /* src: GUESS (high) */,
 
     BSResourceNiBinaryStream_GetLine((char*)stream, buf, 0x200, 0xA);
     int count4 = atoi(buf);
-    unsigned int v44 = 0;
-    unsigned int v45 = 0;
-    unsigned int v46 = 0;
+    unsigned int extensionHash = 0;
+    unsigned int directoryHash = 0;
+    unsigned int fileHash = 0;
 
     ScrapArrayGuard scrap((unsigned int)count4);
 
@@ -364,18 +365,18 @@ extern "C" bool sub_140545430(NiBinaryStream* stream /* src: GUESS (high) */,
         do {
             BSResourceNiBinaryStream_GetLine((char*)stream, buf, 0x200, 0xA);
             if (version >= 3) {
-                v44 = strtoul(buf, nullptr, 0);
+                extensionHash = strtoul(buf, nullptr, 0);
                 BSResourceNiBinaryStream_GetLine((char*)stream, buf, 0x200, 0xA);
-                v45 = strtoul(buf, nullptr, 0);
+                directoryHash = strtoul(buf, nullptr, 0);
                 BSResourceNiBinaryStream_GetLine((char*)stream, buf, 0x200, 0xA);
-                v46 = strtoul(buf, nullptr, 0);
+                fileHash = strtoul(buf, nullptr, 0);
             }
 
             if (IsHandleEmpty(outRec)) {
                 uint32_t tmpRec[4];
-                BSResource_FileID_ctor_d3d40((char*)tmpRec, (char*)(uintptr_t)v45, (char*)(uintptr_t)v46);
-                tmpRec[2] = v44;
-                outRec->unk08 = v44;
+                BSResource_FileID_ctor_d3d40((char*)tmpRec, (char*)(uintptr_t)directoryHash, (char*)(uintptr_t)fileHash);
+                tmpRec[2] = extensionHash;
+                outRec->unk08 = extensionHash;
                 uint64_t packed = ((uint64_t)tmpRec[1] << 32) | tmpRec[0];
                 outRec->unk00 = packed;
                 outRec->unk04 = packed >> 32;
@@ -389,8 +390,8 @@ extern "C" bool sub_140545430(NiBinaryStream* stream /* src: GUESS (high) */,
 
             if (idx4 != 0xFFFFFFFFu) {
                 Struct_140545430_dst* dst = (Struct_140545430_dst*)&((Struct_140545430_scrap_arr_data_el*)scrap.arr.data)[idx4];
-                BSResource_FileID_ctor_d3d40((char*)dst, (char*)(uintptr_t)v45, (char*)(uintptr_t)v46);
-                *(uint32_t*)&dst->unk08 = v44;
+                BSResource_FileID_ctor_d3d40((char*)dst, (char*)(uintptr_t)directoryHash, (char*)(uintptr_t)fileHash);
+                *(uint32_t*)&dst->unk08 = extensionHash;
             }
 
             unsigned int curSize = scrap.arr.size;

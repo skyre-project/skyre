@@ -25,7 +25,8 @@ static_assert(sizeof(Struct_14019ca00_a1) == 0x14, "Struct_14019ca00_a1 layout")
 extern "C" char* DAT_14219dee8;
 extern "C" void BSTaskPool_QueueDeferredJob(void* self, BSResource__IEntryDB__PostFlushNotify* node, int bias);  // 140ecd500
 
-extern "C" void sub_14019ca00(Struct_14019ca00_a1* a1) {
-    uint32_t v = a1->unk10;
-    BSTaskPool_QueueDeferredJob(BSResource_EntryDB_BSModelDB_D_pInstance, (BSResource__IEntryDB__PostFlushNotify*)((Struct_14019ca00_a1_2*)a1)->unk38, (uint8_t)(v >> 16));
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_14019ca00(Struct_14019ca00_a1* entry /* src: GUESS (low) */) {
+    uint32_t v = entry->unk10;
+    BSTaskPool_QueueDeferredJob(BSResource_EntryDB_BSModelDB_D_pInstance, (BSResource__IEntryDB__PostFlushNotify*)((Struct_14019ca00_a1_2*)entry)->unk38, (uint8_t)(v >> 16));
 }

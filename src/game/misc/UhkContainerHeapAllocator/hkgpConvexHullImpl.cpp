@@ -134,32 +134,33 @@ void** hkgpConvexHullImpl::Destruct_1410f9c70() {
 }
 
 // sub_1410fff20  name: hkgpConvexHullImpl::getSpan  // src: LE_MAP (?getSpan@hkgpConvexHullImpl@@QBEMABVhkVector4@@AAM1@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1410fff20: projects a Havok shape's vertices along a direction and its negation, returning the span
-float hkgpConvexHullImpl::getSpan(void* a2__p, float* a3, float* a4) {
+float hkgpConvexHullImpl::getSpan(void* a2__p, float* spanMin /* src: GUESS (low) */, float* spanMax /* src: GUESS (low) */) {
     SKD_FN(1410fff20);
-    ShapeObj* a1 = (ShapeObj*)this;
-    const __m128* a2 = (const __m128*)a2__p;
-    __m128 negDir = _mm_xor_ps(*a2, kMask_AllS);
+    ShapeObj* shapeObj = (ShapeObj*)this;
+    const __m128* dirVec = (const __m128*)a2__p;
+    __m128 negDir = _mm_xor_ps(*dirVec, kMask_AllS);
     __m128 supPos;
     __m128 supNeg;
 
-    EvalSupport(a1, a2, &supPos);
-    EvalSupport(a1, &negDir, &supNeg);
+    EvalSupport(shapeObj, dirVec, &supPos);
+    EvalSupport(shapeObj, &negDir, &supNeg);
 
     volatile float tmp;
 
-    __m128 p0 = _mm_mul_ps(*a2, supPos);
-    __m128 s0 = _mm_add_ss(_mm_shuffle_ps(p0, p0, 0x55), p0);
-    __m128 d0 = _mm_add_ss(_mm_shuffle_ps(p0, p0, 0xaa), s0);
-    _mm_store_ss((float*)&tmp, d0);
-    *a4 = tmp;
+    __m128 projPos = _mm_mul_ps(*dirVec, supPos);
+    __m128 projPosSum = _mm_add_ss(_mm_shuffle_ps(projPos, projPos, 0x55), projPos);
+    __m128 projPosDot = _mm_add_ss(_mm_shuffle_ps(projPos, projPos, 0xaa), projPosSum);
+    _mm_store_ss((float*)&tmp, projPosDot);
+    *spanMax = tmp;
 
-    __m128 p1 = _mm_mul_ps(*a2, supNeg);
-    __m128 s1 = _mm_add_ss(_mm_shuffle_ps(p1, p1, 0x55), p1);
-    __m128 d1 = _mm_add_ss(_mm_shuffle_ps(p1, p1, 0xaa), s1);
-    _mm_store_ss((float*)&tmp, d1);
+    __m128 projNeg = _mm_mul_ps(*dirVec, supNeg);
+    __m128 projNegSum = _mm_add_ss(_mm_shuffle_ps(projNeg, projNeg, 0x55), projNeg);
+    __m128 projNegDot = _mm_add_ss(_mm_shuffle_ps(projNeg, projNeg, 0xaa), projNegSum);
+    _mm_store_ss((float*)&tmp, projNegDot);
     float minVal = tmp;
-    *a3 = minVal;
+    *spanMin = minVal;
 
-    return *a4 - minVal;
+    return *spanMax - minVal;
 }

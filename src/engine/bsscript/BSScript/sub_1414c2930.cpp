@@ -10,21 +10,21 @@ struct Opaque_1414c2930_a3;
 extern "C" void BSScript_Object_ReleaseHeld(void* pp) noexcept;  // 140383b70
 extern "C" void DeallocateFromScrapHeap(void* a, void* block);  // 140ce3f90
 
-extern "C" long long sub_1414c2930(Struct_1414c6ff0* self, u64* nodeSlot /* src: GUESS (medium) */, Opaque_1414c2930_a3* a3, bool a4 /* src: GUESS (low) */) {
+extern "C" long long sub_1414c2930(Struct_1414c6ff0* self, u64* nodeSlot /* src: GUESS (medium) */, Opaque_1414c2930_a3* a3, bool isDestroying /* src: GUESS (low) */) {
     Struct_1414c2930* node = (Struct_1414c2930*)(*nodeSlot);  // src: GUESS (medium)
     if (node) {
         int childCount = node->unk68;  // src: GUESS (medium)
         if (childCount) {
             unsigned long long child = (unsigned long long)&node->unk30;  // src: GUESS (medium)
             do {
-                sub_1414c2930(self, (u64*)child, a3, a4);
+                sub_1414c2930(self, (u64*)child, a3, isDestroying);
                 BSScript_Object_ReleaseHeld((void**)(child - 0x30));  // BSScript::Object::ReleaseHeld
                 child += 8;
                 --childCount;
             } while (childCount);
-            sub_1414c2930(self, (u64*)child, a3, a4);
+            sub_1414c2930(self, (u64*)child, a3, isDestroying);
         }
-        if (a4) {
+        if (isDestroying) {
             DeallocateFromScrapHeap(self, node);  // retail rdx = the node (free it)
             self->unk0C -= 6;
         } else {

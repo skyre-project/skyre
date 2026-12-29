@@ -40,9 +40,10 @@ struct Buf48 {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char sub_140379ce0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, char* apCompiledParams /* name src: FO4_PDB */, unsigned* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, unsigned* auiOffset /* name src: FO4_PDB */) {
     long long parsedArgs[2];  // src: GUESS (medium)
-    TESForm* v9 = 0;
+    TESForm* checkedActor = 0;
     parsedArgs[1] = 0xFFFFFFFFFFFFFFFEull;
     parsedArgs[0] = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, (TESObjectREFR*)apRefObject, apContainer, apScript, apScriptLocals, &parsedArgs[0])) {
@@ -51,8 +52,8 @@ extern "C" char sub_140379ce0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     }
     TESForm* actor = (TESForm*)parsedArgs[0];  // src: GUESS (medium)
     if (!actor) goto L9;
-    if ((char)actor->formType == 0x3e) v9 = actor;
-    if (!v9) goto L9;
+    if ((char)actor->formType == 0x3e) checkedActor = actor;
+    if (!checkedActor) goto L9;
     {
         float pathData[7];  // src: GUESS (medium) closest point, distances along path
         bool found;  // src: GUESS (medium)

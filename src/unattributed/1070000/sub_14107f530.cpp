@@ -37,34 +37,35 @@ inline void swapRec(char* a, char* b) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14107f530(char* arr /* src: GUESS (medium) */, int lo /* src: GUESS (medium) */, int hi /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */) {
     for (;;) {
         s64 i = lo;  // src: GUESS (medium)  left scan index
         s64 j = hi;  // src: GUESS (medium)  right scan index
-        int i32 = lo;  // src: GUESS (medium)  32-bit mirror of i
-        int j32 = hi;  // src: GUESS (medium)  32-bit mirror of j
+        int lowIndex = lo;  // src: GUESS (medium)  32-bit mirror of i
+        int highIndex = hi;  // src: GUESS (medium)  32-bit mirror of j
         float pivot = ((Struct_14107f530_a1_el*)arr)[((long long)(lo + hi) >> 1)].unk10;  // src: GUESS (medium)  middle record's key
         do {
             while (pivot > ((Struct_14107f530_a1_el*)arr)[i].unk10) {
                 ++i;
-                ++i32;
+                ++lowIndex;
             }
             while (pivot < ((Struct_14107f530_a1_el*)arr)[j].unk10) {
                 --j;
-                --j32;
+                --highIndex;
             }
             if (j < i) break;
             if (i != j) swapRec((char*)&((Struct_14107f530_a1_el*)arr)[j], (char*)&((Struct_14107f530_a1_el*)arr)[i]);
             --j;
-            --j32;
+            --highIndex;
             ++i;
-            ++i32;
+            ++lowIndex;
         } while (i <= j);
         // Recurse on the left part, loop on the right part.
-        if (lo < j32)
-            sub_14107f530(arr, lo, j32, flag);
-        if (i32 >= hi)
+        if (lo < highIndex)
+            sub_14107f530(arr, lo, highIndex, flag);
+        if (lowIndex >= hi)
             return;
-        lo = i32;
+        lo = lowIndex;
     }
 }

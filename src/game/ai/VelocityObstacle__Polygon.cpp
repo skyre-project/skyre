@@ -221,6 +221,7 @@ struct PolyView_141247310 {
 
 // body: MUDCRAB (unmapped/support/Polygon_1247310.cpp)
 // sub_141247310  name: VelocityObstacle::Polygon::CheckRay  // src: LE_MAP (?CheckRay@Polygon@VelocityObstacle@@QBEIABVNiPoint3@@0_NAAUCheckRayResult@12@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // 2D segment-vs-polygon-edge crossing scan: for the segment segStart -> segEnd (xy), intersects every polygon edge
 // (vertices are 12-byte records at poly+0x20, inline when the capacity word at +0x18 is negative, else a heap
 // pointer; count at +0x98) and records the smallest/largest crossing parameter t plus its edge index and the
@@ -235,14 +236,14 @@ unsigned VelocityObstacle__Polygon::CheckRay_141247310(const float* segStart /* 
     out.sideMax = 0;  // retail +0x33: mov word [r10+0x10], 1
     out.tMax = -FLT_MAX;
     for (unsigned i = 0; i < polygon->vertices.count - 1; ++i) {
-        const PolyPoint_141247310& v0 = polygon->vertices[i];
-        const PolyPoint_141247310& v1 = polygon->vertices[i + 1];
-        float s1 = (segStart[0] - v1.x) * (segEnd[1] - v1.y) - (segEnd[0] - v1.x) * (segStart[1] - v1.y);  // src: GUESS (medium)
-        float s0 = (segStart[0] - v0.x) * (segEnd[1] - v0.y) - (segEnd[0] - v0.x) * (segStart[1] - v0.y);  // src: GUESS (medium)
-        if (s0 * s1 <= 0.0f) {
-            float c = (v0.x - segStart[0]) * (v1.y - segStart[1]) - (v1.x - segStart[0]) * (v0.y - segStart[1]);  // src: GUESS (medium)
-            if (fabsf(c - (c + s0 - s1)) > 0.001f) {
-                float t = c / (c - (c + s0 - s1));  // src: GUESS (medium)
+        const PolyPoint_141247310& vertexA = polygon->vertices[i];
+        const PolyPoint_141247310& vertexB = polygon->vertices[i + 1];
+        float sideNext = (segStart[0] - vertexB.x) * (segEnd[1] - vertexB.y) - (segEnd[0] - vertexB.x) * (segStart[1] - vertexB.y);  // src: GUESS (medium)
+        float sidePrev = (segStart[0] - vertexA.x) * (segEnd[1] - vertexA.y) - (segEnd[0] - vertexA.x) * (segStart[1] - vertexA.y);  // src: GUESS (medium)
+        if (sidePrev * sideNext <= 0.0f) {
+            float c = (vertexA.x - segStart[0]) * (vertexB.y - segStart[1]) - (vertexB.x - segStart[0]) * (vertexA.y - segStart[1]);  // src: GUESS (medium)
+            if (fabsf(c - (c + sidePrev - sideNext)) > 0.001f) {
+                float t = c / (c - (c + sidePrev - sideNext));  // src: GUESS (medium)
                 if (!forwardOnly || t >= 0.0f) {
                     if (t < out.tMin) {
                         out.tMin = t;

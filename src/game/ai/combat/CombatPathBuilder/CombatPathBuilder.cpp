@@ -657,6 +657,7 @@ bool CombatPathBuilder::UpdatePathState() {
 }
 
 // sub_1408def00  name: CombatPathBuilder::FindCloseEdges  // src: FO4_PDB (order: between 1408ded50 and 1408e00c0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 913, here 937)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408def00: queries and filters ref-counted array elements by sorted exclusion list, then dispatches to sub_1411b9630
 unsigned char CombatPathBuilder::FindCloseEdges(void* query /* src: GUESS (low) */, float scale /* src: GUESS (low) */, Opaque_1408def00_out__p* out__p /* src: GUESS (medium) */) {
     clib::BSScrapArray<void>* out = (clib::BSScrapArray<void>*)out__p;
@@ -676,37 +677,37 @@ unsigned char CombatPathBuilder::FindCloseEdges(void* query /* src: GUESS (low) 
 
         Pathing_FindConnectedNavmeshes(Pathing_pInstance, this->startLocationNavMesh, (long long)&sortedExcl);
 
-        unsigned int n2 = sortedExcl.base.size;
-        if (n2 > 1) {
-            unsigned int last = n2 - 1;
+        unsigned int exclCount = sortedExcl.base.size;
+        if (exclCount > 1) {
+            unsigned int last = exclCount - 1;
             if (last != 0) {
                 unsigned int lo = 0;
                 unsigned int hi = last;
-                RefObject** d2 = sortedExcl.data;
-                RefObject** pivotPtr = d2;
+                RefObject** sortData = sortedExcl.data;
+                RefObject** pivotPtr = sortData;
                 for (;;) {
                     RefObject* pivot = *pivotPtr;
-                    while ((uintptr_t)d2[hi] > (uintptr_t)pivot) {
+                    while ((uintptr_t)sortData[hi] > (uintptr_t)pivot) {
                         --hi;
                         if (lo >= hi) {
                             goto partition_done;
                         }
                     }
-                    while ((uintptr_t)d2[lo] <= (uintptr_t)pivot) {
+                    while ((uintptr_t)sortData[lo] <= (uintptr_t)pivot) {
                         ++lo;
                         if (lo >= hi) {
                             goto partition_done;
                         }
                     }
-                    RefObject* tmp = d2[lo];
-                    d2[lo] = d2[hi];
-                    d2[hi] = tmp;
-                    d2 = sortedExcl.data;
+                    RefObject* tmp = sortData[lo];
+                    sortData[lo] = sortData[hi];
+                    sortData[hi] = tmp;
+                    sortData = sortedExcl.data;
                 }
             partition_done:
-                RefObject* first = d2[0];
-                d2[0] = d2[hi];
-                d2[hi] = first;
+                RefObject* first = sortData[0];
+                sortData[0] = sortData[hi];
+                sortData[hi] = first;
                 if (hi != 0) {
                     sub_1408e2670((__int64)&sortedExcl, (__int64)&cmpDummy, 0, hi - 1);
                 }
@@ -716,15 +717,15 @@ unsigned char CombatPathBuilder::FindCloseEdges(void* query /* src: GUESS (low) 
             }
         }
 
-        RefObject** d1 = matches.data;
-        RefObject** it = d1;
-        unsigned int n1 = matches.base.size;
-        if (!n1) {
+        RefObject** matchData = matches.data;
+        RefObject** it = matchData;
+        unsigned int matchCount = matches.base.size;
+        if (!matchCount) {
             it = nullptr;
         }
 
         for (;;) {
-            RefObject** end = n1 ? (d1 + n1) : nullptr;
+            RefObject** end = matchCount ? (matchData + matchCount) : nullptr;
             if (it == end) {
                 break;
             }
@@ -767,38 +768,38 @@ unsigned char CombatPathBuilder::FindCloseEdges(void* query /* src: GUESS (low) 
                 continue;
             }
 
-            int idx = it - d1;
-            if (n1 == 1) {
-                if (d1) {
-                    RefObject* obj = *d1;
+            int idx = it - matchData;
+            if (matchCount == 1) {
+                if (matchData) {
+                    RefObject* obj = *matchData;
                     if (obj) {
                         if (_InterlockedExchangeAdd(&obj->refCount, -1) == 1) {
                             ((PolymorphicObject*)obj)->DeletingDtor(1);
                         }
-                        d1 = matches.data;
+                        matchData = matches.data;
                     }
-                    n1 = 0;
+                    matchCount = 0;
                     matches.base.size = 0;
                     it = nullptr;
                 } else {
-                    it = d1 + (unsigned int)idx;
+                    it = matchData + (unsigned int)idx;
                 }
             } else {
                 u64 uIdx = (unsigned int)idx;
-                RefObject* obj = d1[uIdx];
+                RefObject* obj = matchData[uIdx];
                 if (obj) {
                     if (_InterlockedExchangeAdd(&obj->refCount, -1) == 1) {
                         ((PolymorphicObject*)obj)->DeletingDtor(1);
                     }
-                    d1 = matches.data;
-                    n1 = matches.base.size;
+                    matchData = matches.data;
+                    matchCount = matches.base.size;
                 }
-                BSTArrayBase_MoveItems(&matches.base, (char*)d1, idx, idx + 1, (int)n1 - idx - 1, 8);
-                n1 = matches.base.size - 1;
-                matches.base.size = n1;
-                d1 = matches.data;
-                if (n1 != 0) {
-                    it = d1 + uIdx;
+                BSTArrayBase_MoveItems(&matches.base, (char*)matchData, idx, idx + 1, (int)matchCount - idx - 1, 8);
+                matchCount = matches.base.size - 1;
+                matches.base.size = matchCount;
+                matchData = matches.data;
+                if (matchCount != 0) {
+                    it = matchData + uIdx;
                 } else {
                     it = nullptr;
                 }
@@ -968,6 +969,7 @@ unsigned char CombatPathBuilder::ConstructPath(char* search /* src: GUESS (mediu
 }
 
 // sub_1408dfd20  name: CombatPathBuilder::ConstructVirtualPath  // src: LE_MAP (?ConstructVirtualPath@CombatPathBuilder@@IAE_NABUBSScrapNavmeshInfoPath@@ABVBSPathingLocation@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408dfd20: populates a small array of 0x38-byte path segments from a node/edge list
 bool CombatPathBuilder::ConstructVirtualPath(Opaque_1408dfd20_input__p* input__p, void* outResult /* src: GUESS (low) */) {
     SKD_FN(1408dfd20);
@@ -992,9 +994,9 @@ bool CombatPathBuilder::ConstructVirtualPath(Opaque_1408dfd20_input__p* input__p
                     Struct_1408ded50* mgr = this->solution;  // src: GUESS (medium)
                     Opaque_1408dfd20_node0* node0 = (Opaque_1408dfd20_node0*)input->nodes[i];  // src: GUESS (medium)
                     SmartPtr spEdge(input->edges[i]);  // src: GUESS (medium)
-                    float x0 = elems[0].x;  // src: GUESS (low)
-                    float y0 = elems[0].y;  // src: GUESS (low)
-                    float z0 = elems[0].z;  // src: GUESS (low)
+                    float entryX = elems[0].x;  // src: GUESS (low)
+                    float entryY = elems[0].y;  // src: GUESS (low)
+                    float entryZ = elems[0].z;  // src: GUESS (low)
 
                     Struct_1408dfd20_arr* arr = (Struct_1408dfd20_arr*)&mgr->unk08;  // src: GUESS (medium)
                     unsigned idx;  // src: GUESS (medium)
@@ -1006,9 +1008,9 @@ bool CombatPathBuilder::ConstructVirtualPath(Opaque_1408dfd20_input__p* input__p
                     if (idx != 0xFFFFFFFFu) {
                         SmartPtr spArg(spEdge);  // src: GUESS (medium)
                         float pt[4];  // src: GUESS (medium)
-                        pt[0] = x0;
-                        pt[1] = y0;
-                        pt[2] = z0;
+                        pt[0] = entryX;
+                        pt[1] = entryY;
+                        pt[2] = entryZ;
                         char* base = (*(int*)arr < 0) ? (char*)&arr->unk08 : arr->unk08;  // src: GUESS (medium)
                         BSVirtualPathingNode_ctor_03890((char*)&((Struct_1404fae40_a0_el*)base)[(size_t)idx], node0, (unsigned int*)pt, &spArg);
                     }
@@ -1017,9 +1019,9 @@ bool CombatPathBuilder::ConstructVirtualPath(Opaque_1408dfd20_input__p* input__p
                 {
                     Opaque_1408dfd20_node1* node1 = (Opaque_1408dfd20_node1*)input->nodes[i + 1];  // src: GUESS (medium)
                     Struct_1408ded50* mgr = this->solution;  // src: GUESS (medium)
-                    float x1 = elems[1].x;  // src: GUESS (low)
-                    float y1 = elems[1].y;  // src: GUESS (low)
-                    float z1 = elems[1].z;  // src: GUESS (low)
+                    float exitX = elems[1].x;  // src: GUESS (low)
+                    float exitY = elems[1].y;  // src: GUESS (low)
+                    float exitZ = elems[1].z;  // src: GUESS (low)
 
                     Struct_1408dfd20_arr* arr = (Struct_1408dfd20_arr*)&mgr->unk08;  // src: GUESS (medium)
                     unsigned idx;  // src: GUESS (medium)
@@ -1030,9 +1032,9 @@ bool CombatPathBuilder::ConstructVirtualPath(Opaque_1408dfd20_input__p* input__p
                     }
                     if (idx != 0xFFFFFFFFu) {
                         float pt[4];  // src: GUESS (medium)
-                        pt[0] = x1;
-                        pt[1] = y1;
-                        pt[2] = z1;
+                        pt[0] = exitX;
+                        pt[1] = exitY;
+                        pt[2] = exitZ;
                         char* base = (*(int*)arr < 0) ? (char*)&arr->unk08 : arr->unk08;  // src: GUESS (medium)
                         BSVirtualPathingNode_ctor_03960((char*)&((Struct_1404fae40_a0_el*)base)[(size_t)idx], (unsigned*)pt, node1);
                     }
@@ -1098,35 +1100,36 @@ unsigned int CombatPathBuilder::FindCloseLocation(Struct_1408df2b0* target /* sr
 }
 
 // sub_1408df400  name: CombatPathBuilder::CheckNavmeshPath  // src: LE_MAP (?CheckNavmeshPath@CombatPathBuilder@@QAE_NAAVBSPathingLocation@@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408df400: checks line-of-sight and radius constraints between two points on navmesh
-bool CombatPathBuilder::CheckNavmeshPath(float* a2, float* a3) {
+bool CombatPathBuilder::CheckNavmeshPath(float* startPos /* src: GUESS (medium) */, float* endPos /* src: GUESS (medium) */) {
     SKD_FN(1408df400);
-    CombatPathBuilderT* a1 = (CombatPathBuilderT*)this;
-    Struct_1408df400* pathRequest = a1->request;  // src: GUESS (confidence: medium)
+    CombatPathBuilderT* builder = (CombatPathBuilderT*)this;
+    Struct_1408df400* pathRequest = builder->request;  // src: GUESS (confidence: medium)
     float maxRange = pathRequest->unkAC;  // src: GUESS (confidence: low)
     if (maxRange != kFloat_Max && maxRange > 0.0f) {
-        float dx = pathRequest->unkA0 - a3[0];
-        float dy = pathRequest->unkA4 - a3[1];
-        float dz = pathRequest->unkA8 - a3[2];
+        float dx = pathRequest->unkA0 - endPos[0];
+        float dy = pathRequest->unkA4 - endPos[1];
+        float dz = pathRequest->unkA8 - endPos[2];
         if ((dx * dx + dy * dy + dz * dz) > (maxRange * maxRange)) {
             return false;
         }
     }
 
-    ObstacleArray* v9 = (ObstacleArray*)pathRequest->unk98;
-    if (v9) {
+    ObstacleArray* obstacles = (ObstacleArray*)pathRequest->unk98;
+    if (obstacles) {
         float diff[3];
-        float dz = a3[2] - a2[2];
-        float dy = a3[1] - a2[1];
-        diff[0] = a3[0] - a2[0];
+        float dz = endPos[2] - startPos[2];
+        float dy = endPos[1] - startPos[1];
+        diff[0] = endPos[0] - startPos[0];
         diff[1] = dy;
         diff[2] = dz;
 
         LineSeg seg = {0, 0, 0};
-        MakeSegment_PointAndDelta(&seg, a2, diff);
+        MakeSegment_PointAndDelta(&seg, startPos, diff);
 
-        for (uint32_t i = 0; i < v9->count; ++i) {
-            float* entry = &v9->data[9 * i];
+        for (uint32_t i = 0; i < obstacles->count; ++i) {
+            float* entry = &obstacles->data[9 * i];
             float r = entry[6];
             Sphere sph;
             sph.tag = g_InitCollisionPairDispatchTable_index;
@@ -1135,9 +1138,9 @@ bool CombatPathBuilder::CheckNavmeshPath(float* a2, float* a3) {
             sph.z = entry[2];
             sph.r = r;
             if (sub_140565530(&seg, &sph)) {
-                float sx = sph.x - a2[0];
-                float sy = sph.y - a2[1];
-                float sz = sph.z - a2[2];
+                float sx = sph.x - startPos[0];
+                float sy = sph.y - startPos[1];
+                float sz = sph.z - startPos[2];
                 if ((sx * sx + sy * sy + sz * sz) > (sph.r * sph.r)) {
                     return false;
                 }
@@ -1147,11 +1150,11 @@ bool CombatPathBuilder::CheckNavmeshPath(float* a2, float* a3) {
 
     bool res = false;
     PathingPoint pt;
-    CheckNavmeshPathFilter filter(a1->request);
+    CheckNavmeshPathFilter filter(builder->request);
 
-    float radius = a1->request->unkC0;
-    if (((bool (*)(void* a1, void* a2, void* a3, float a4, void* a5, void* a6, void* a7))BSPathing_CheckLineOfSightRadius)(BSPathing_pInstance, a2, a3, radius, &pt, &filter, nullptr)) {
-        __m128 diffZ = _mm_set_ss(a3[2] - pt.z);
+    float radius = builder->request->unkC0;
+    if (((bool (*)(void* builder, void* startPos, void* endPos, float a4, void* a5, void* a6, void* a7))BSPathing_CheckLineOfSightRadius)(BSPathing_pInstance, startPos, endPos, radius, &pt, &filter, nullptr)) {
+        __m128 diffZ = _mm_set_ss(endPos[2] - pt.z);
         float absDiff = _mm_cvtss_f32(_mm_and_ps(diffZ, kMask_AllA));
         if (!(absDiff >= kFloat_180)) {
             res = true;

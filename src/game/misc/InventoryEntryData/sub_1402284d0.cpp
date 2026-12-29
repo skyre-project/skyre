@@ -36,24 +36,24 @@ extern "C" void ExtraDataList_dtor_57470(void* o);  // 140157470
 extern "C" void operator_delete_sized(void* o, unsigned long long sz);  // 1415a743c
 extern "C" void sub_140240a90(void* head, void* val, void*, void*);
 
-extern "C" void sub_1402284d0(Struct_1402284d0_p1* p1 /* src: GUESS (low) */, BaseExtraList* p2 /* src: GUESS (medium) */) {
-    if (p2 == nullptr) {
+extern "C" void sub_1402284d0(Struct_1402284d0_p1* listHolder /* src: GUESS (low) */, BaseExtraList* incomingExtra /* src: GUESS (medium) */) {
+    if (incomingExtra == nullptr) {
         return;
     }
     bool unmerged = true;  // cleared once a merge happens (src: GUESS (low))
-    InventoryExtraDataListNode* node = (InventoryExtraDataListNode*)p1->unk08;  // src: GUESS (low)
-    BaseExtraList* valCopy = p2;  // passed by address to the insert call below (src: GUESS (low))
+    InventoryExtraDataListNode* node = (InventoryExtraDataListNode*)listHolder->unk08;  // src: GUESS (low)
+    BaseExtraList* valCopy = incomingExtra;  // passed by address to the insert call below (src: GUESS (low))
     if (node == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         }
         InventoryExtraDataListNode* newNode = (InventoryExtraDataListNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
         if (newNode == nullptr) {
-            p1->unk08 = nullptr;
+            listHolder->unk08 = nullptr;
         } else {
             newNode->item = nullptr;
             newNode->next = nullptr;
-            p1->unk08 = newNode;
+            listHolder->unk08 = newNode;
         }
     } else {
         do {
@@ -64,12 +64,12 @@ extern "C" void sub_1402284d0(Struct_1402284d0_p1* p1 /* src: GUESS (low) */, Ba
             if (!unmerged) {
                 goto LAB_free;
             }
-            if (ExtraDataList_CompareListForContainer(p2, item /* src: GUESS (low) */, 0) == 0 && ExtraDataList_CompareListForContainer(item, p2, 0) == 0) {
+            if (ExtraDataList_CompareListForContainer(incomingExtra, item /* src: GUESS (low) */, 0) == 0 && ExtraDataList_CompareListForContainer(item, incomingExtra, 0) == 0) {
                 short sizeA = ExtraDataList_GetCount_648f0(item);  // src: GUESS (low)
-                short sizeB = ExtraDataList_GetCount_648f0(p2);  // src: GUESS (low)
+                short sizeB = ExtraDataList_GetCount_648f0(incomingExtra);  // src: GUESS (low)
                 ExtraDataList_SetCount(item, (unsigned int)(unsigned short)(sizeA + sizeB));  // src: GUESS (low)
                 if (item->data == nullptr) {
-                    InventoryExtraDataListNode* head = (InventoryExtraDataListNode*)p1->unk08;
+                    InventoryExtraDataListNode* head = (InventoryExtraDataListNode*)listHolder->unk08;
                     InventoryExtraDataListNode* headNext = head->next;  // src: GUESS (low)
                     Struct_1402284d0_cur* cur = (Struct_1402284d0_cur*)head;  // src: GUESS (low)
                     BaseExtraList* prev = (BaseExtraList*)head;  // src: GUESS (low)
@@ -129,10 +129,10 @@ extern "C" void sub_1402284d0(Struct_1402284d0_p1* p1 /* src: GUESS (low) */, Ba
         } while (node != nullptr);
         if (!unmerged) {
         LAB_free:
-            ExtraDataList_dtor_57470(p2);
-            operator_delete_sized(p2, 0x20);
+            ExtraDataList_dtor_57470(incomingExtra);
+            operator_delete_sized(incomingExtra, 0x20);
             return;
         }
     }
-    sub_140240a90(p1->unk08, &valCopy, 0, 0);  // src: GUESS (low)
+    sub_140240a90(listHolder->unk08, &valCopy, 0, 0);  // src: GUESS (low)
 }

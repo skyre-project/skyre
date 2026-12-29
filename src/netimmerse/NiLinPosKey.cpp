@@ -193,11 +193,11 @@ void NiLinPosKey::Interpolate(float t /* src: GUESS (high) */, const float* recA
 // sub_140f91330  name: NiLinPosKey::InterpolateD1  // src: FO4_PDB (NiLinPosKey::InterpolateD1, exact hash of the masked bytes, unique on both sides)
 // sub_140f91330: NiLinPosKey first derivative (key table DAT_14331e160[pos * 6 + LIN]): key1.pos - key0.pos.
 // static
-void NiLinPosKey::InterpolateD1(float /*t*/, const float* k0, const float* k1, float* out) {
+void NiLinPosKey::InterpolateD1(float /*t*/, const float* startKey /* src: GUESS (medium) */, const float* endKey /* src: GUESS (medium) */, float* out) {
     SKD_FN(140f91330);
-    float x = k1[1] - k0[1];
-    float y = k1[2] - k0[2];
-    float z = k1[3] - k0[3];
+    float x = endKey[1] - startKey[1];
+    float y = endKey[2] - startKey[2];
+    float z = endKey[3] - startKey[3];
     out[0] = x;
     out[1] = y;
     out[2] = z;

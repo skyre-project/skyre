@@ -572,6 +572,7 @@ long long DescriptionBox::Reset() {
 }
 
 // sub_1415e8ed0  name: DescriptionBox::Update  // src: GUESS (confidence: medium) (takes frame dt, updates child panels with dt, and recomputes layout rects from self dimensions)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1415e8ed0: UI panel update and layout routine
 void DescriptionBox::Update(float dt) {
     SKD_FN(1415e8ed0);
@@ -583,7 +584,7 @@ void DescriptionBox::Update(float dt) {
     float w = this->right - this->left;
     float h = this->bottom - this->top;
 
-    Struct_1415e8ed0_c60* c60 = (Struct_1415e8ed0_c60*)this->unk60;
+    Struct_1415e8ed0_c60* textPanel = (Struct_1415e8ed0_c60*)this->unk60;
     rect.x0 = 10.0f;
     rect.y0 = 10.0f;
     float w_m10 = w - 10.0f;
@@ -591,36 +592,36 @@ void DescriptionBox::Update(float dt) {
     rect.x1 = w_m10;
     rect.y1 = h_m10;
     // fast path when the child uses the stock vtable; otherwise dispatch virtually
-    if (c60->unk00 == (void*)vtbl_141b59880) {
-        c60->unk14 = w_m10;
-        c60->unk18 = h_m10;
-        c60->unk0C = 10.0f;
-        c60->unk10 = 10.0f;
+    if (textPanel->unk00 == (void*)vtbl_141b59880) {
+        textPanel->unk14 = w_m10;
+        textPanel->unk18 = h_m10;
+        textPanel->unk0C = 10.0f;
+        textPanel->unk10 = 10.0f;
     } else {
-        (*(void (**)(void*, Rect4*))(c60->unk00)->unk40)(c60, &rect);
+        (*(void (**)(void*, Rect4*))(textPanel->unk00)->unk40)(textPanel, &rect);
     }
 
-    Struct_1415e8ed0_c68* c68 = (Struct_1415e8ed0_c68*)this->unk68;
+    Struct_1415e8ed0_c68* backPanel = (Struct_1415e8ed0_c68*)this->unk68;
     rect.x1 = w;
     rect.y1 = h;
     rect.x0 = 0.0f;
     rect.y0 = 0.0f;
-    if (c68->unk00 == (void*)vtbl_141b59880) {
-        c68->unk14 = w;
-        c68->unk18 = h;
-        *(uint64_t*)((Struct_1415e8ed0_c68_2*)c68)->unk0C = 0;
+    if (backPanel->unk00 == (void*)vtbl_141b59880) {
+        backPanel->unk14 = w;
+        backPanel->unk18 = h;
+        *(uint64_t*)((Struct_1415e8ed0_c68_2*)backPanel)->unk0C = 0;
     } else {
-        (*(void (**)(void*, Rect4*))(c68->unk00)->unk40)(c68, &rect);
+        (*(void (**)(void*, Rect4*))(backPanel->unk00)->unk40)(backPanel, &rect);
     }
 
-    Struct_1415e8ed0_c58* c58 = (Struct_1415e8ed0_c58*)this->unk58;
+    Struct_1415e8ed0_c58* listBox = (Struct_1415e8ed0_c58*)this->unk58;
     float sum = 0.0f;
     float top = 60.0f - this->unkA8;
     float bot = (this->unkCC + 60.0f) - this->unkA8;
     float right = (this->right - this->left) - 55.0f;
 
-    Struct_1415e8ed0_begin* begin = c58->unk58;
-    char* end = c58->unk60;
+    Struct_1415e8ed0_begin* begin = listBox->unk58;
+    char* end = listBox->unk60;
     intptr_t count = (end - (char*)begin) / 0x58;
     if (count != 0) {
         float* p = &begin->unk08;
@@ -655,7 +656,7 @@ void DescriptionBox::Update(float dt) {
     UIElement_ArrangeRowLayout(this->unkA0);
 
     cA0 = (TagField*)this->unkA0;
-    c58 = (Struct_1415e8ed0_c58*)this->unk58;
+    listBox = (Struct_1415e8ed0_c58*)this->unk58;
     float dy = cA0->bottom - cA0->top;
     top += dy;
     bot += dy;
@@ -663,18 +664,18 @@ void DescriptionBox::Update(float dt) {
     rect.y0 = top;
     rect.x1 = right;
     rect.y1 = bot;
-    if (c58->unk00 == (void*)vtbl_141b5adc8) {
-        c58->unk10 = top;
-        c58->unk14 = right;
-        c58->unk18 = bot;
-        c58->unk0C = 45.0f;
-        (*(void (**)(void*, float))(c58->unk00)->unk18)(c58, kFloat_1em6_copy2);
+    if (listBox->unk00 == (void*)vtbl_141b5adc8) {
+        listBox->unk10 = top;
+        listBox->unk14 = right;
+        listBox->unk18 = bot;
+        listBox->unk0C = 45.0f;
+        (*(void (**)(void*, float))(listBox->unk00)->unk18)(listBox, kFloat_1em6_copy2);
     } else {
-        (*(void (**)(void*, Rect4*))(c58->unk00)->unk40)(c58, &rect);
+        (*(void (**)(void*, Rect4*))(listBox->unk00)->unk40)(listBox, &rect);
     }
 
-    c58 = (Struct_1415e8ed0_c58*)this->unk58;
-    (*(void (**)(void*, float))(c58->unk00)->unk18)(c58, dt);
+    listBox = (Struct_1415e8ed0_c58*)this->unk58;
+    (*(void (**)(void*, float))(listBox->unk00)->unk18)(listBox, dt);
 
     float w_m5 = w_m10 + 5.0f;
     ((Struct_1415e8ed0_unk68*)this->unk68)->unkA0 = Clamp01(this->unkD0);
@@ -685,33 +686,33 @@ void DescriptionBox::Update(float dt) {
     rect.y0 = h_m10 - 480.0f;
     rect.x1 = w_m5;
     rect.y1 = h_m10;
-    Struct_1415e8ed0_c70* c70 = (Struct_1415e8ed0_c70*)this->unk70;
-    if (c70->unk00 == (void*)vtbl_141b59880) {
-        c70->unk10 = rect.y0;
-        c70->unk14 = w_m5;
-        c70->unk18 = h_m10;
-        c70->unk0C = 5.0f;
+    Struct_1415e8ed0_c70* topFrame = (Struct_1415e8ed0_c70*)this->unk70;
+    if (topFrame->unk00 == (void*)vtbl_141b59880) {
+        topFrame->unk10 = rect.y0;
+        topFrame->unk14 = w_m5;
+        topFrame->unk18 = h_m10;
+        topFrame->unk0C = 5.0f;
     } else {
-        (*(void (**)(void*, Rect4*))(c70->unk00)->unk40)(c70, &rect);
+        (*(void (**)(void*, Rect4*))(topFrame->unk00)->unk40)(topFrame, &rect);
     }
 
-    Struct_1415e8ed0_c78* c78 = (Struct_1415e8ed0_c78*)this->unk78;
+    Struct_1415e8ed0_c78* bottomFrame = (Struct_1415e8ed0_c78*)this->unk78;
     rect.x0 = 5.0f;
     rect.y0 = 490.0f;
     rect.x1 = w_m5;
     rect.y1 = 10.0f;
-    if (c78->unk00 == (void*)vtbl_141b59880) {
-        c78->unk14 = w_m5;
-        c78->unk0C = 5.0f;
-        c78->unk10 = 490.0f;
-        c78->unk18 = 10.0f;
+    if (bottomFrame->unk00 == (void*)vtbl_141b59880) {
+        bottomFrame->unk14 = w_m5;
+        bottomFrame->unk0C = 5.0f;
+        bottomFrame->unk10 = 490.0f;
+        bottomFrame->unk18 = 10.0f;
     } else {
-        (*(void (**)(void*, Rect4*))(c78->unk00)->unk40)(c78, &rect);
+        (*(void (**)(void*, Rect4*))(bottomFrame->unk00)->unk40)(bottomFrame, &rect);
     }
 
-    Struct_1415e8ed0_c80* c80 = (Struct_1415e8ed0_c80*)this->unk80;
+    Struct_1415e8ed0_c80* leftButton = (Struct_1415e8ed0_c80*)this->unk80;
     _mm_storeu_ps(&rect.x0, kVec4_0_5_140_55);
-    Struct_1415e8ed0_c80_70* c80_70 = c80->unk70;
+    Struct_1415e8ed0_c80_70* c80_70 = leftButton->unk70;
     if (c80_70->unk00 == (void*)vtbl_141b59880) {
         c80_70->unk0C = 0;
         c80_70->unk10 = 0x40A00000;
@@ -723,20 +724,20 @@ void DescriptionBox::Update(float dt) {
 
     float cx = (this->right - this->left) * 0.5f;
     float cy = this->bottom - this->top;
-    c80 = (Struct_1415e8ed0_c80*)this->unk80;
+    leftButton = (Struct_1415e8ed0_c80*)this->unk80;
     rect.x0 = cx - 90.0f;
     rect.x1 = cx + 90.0f;
     rect.y0 = cy - 45.0f;
     rect.y1 = cy + 45.0f;
-    (*(void (**)(void*, Rect4*))(c80->unk00)->unk40)(c80, &rect);
+    (*(void (**)(void*, Rect4*))(leftButton->unk00)->unk40)(leftButton, &rect);
 
     if (this->unk88 != 0) {
         sub_1415f1b00(this->unk80, 70.0f, 40.0f);
     }
 
-    Struct_1415e8ed0_c90* c90 = (Struct_1415e8ed0_c90*)this->unk90;
+    Struct_1415e8ed0_c90* rightButton = (Struct_1415e8ed0_c90*)this->unk90;
     _mm_storeu_ps(&rect.x0, kVec4_0_50_140_0);
-    Struct_1415e8ed0_c90_70* c90_70 = c90->unk70;
+    Struct_1415e8ed0_c90_70* c90_70 = rightButton->unk70;
     if (c90_70->unk00 == (void*)vtbl_141b59880) {
         c90_70->unk0C = 0;
         c90_70->unk10 = 0x42480000;
@@ -745,40 +746,40 @@ void DescriptionBox::Update(float dt) {
         (*(void (**)(void*, Rect4*))(c90_70->unk00)->unk40)(c90_70, &rect);
     }
 
-    float cx2 = (this->right - this->left) * 0.5f;
-    c90 = (Struct_1415e8ed0_c90*)this->unk90;
+    float halfWidth = (this->right - this->left) * 0.5f;
+    rightButton = (Struct_1415e8ed0_c90*)this->unk90;
     rect.y1 = 70.0f;
-    rect.x1 = cx2 + 90.0f;
-    rect.x0 = (cx2 - 70.0f) - 20.0f;
+    rect.x1 = halfWidth + 90.0f;
+    rect.x0 = (halfWidth - 70.0f) - 20.0f;
     rect.y0 = -20.0f;
-    (*(void (**)(void*, Rect4*))(c90->unk00)->unk40)(c90, &rect);
+    (*(void (**)(void*, Rect4*))(rightButton->unk00)->unk40)(rightButton, &rect);
 
     if (this->unk98 != 0) {
         sub_1415f1b00(this->unk90, 70.0f, 15.0f);
     }
 
-    c90 = (Struct_1415e8ed0_c90*)this->unk90;
+    rightButton = (Struct_1415e8ed0_c90*)this->unk90;
     bool vis90 = this->unkC8 != 0;
-    if (c90->unk00 == (void*)vtbl_141b59cc8) {
-        c90->unk08 = vis90;
+    if (rightButton->unk00 == (void*)vtbl_141b59cc8) {
+        rightButton->unk08 = vis90;
     } else {
-        (*(void (**)(void*, bool))(c90->unk00)->unk28)(c90, vis90);
+        (*(void (**)(void*, bool))(rightButton->unk00)->unk28)(rightButton, vis90);
     }
 
-    c80 = (Struct_1415e8ed0_c80*)this->unk80;
+    leftButton = (Struct_1415e8ed0_c80*)this->unk80;
     bool vis80 = this->unkEC;
-    if (c80->unk00 == (void*)vtbl_141b59cc8) {
-        c80->unk08 = vis80;
+    if (leftButton->unk00 == (void*)vtbl_141b59cc8) {
+        leftButton->unk08 = vis80;
     } else {
-        (*(void (**)(void*, bool))(c80->unk00)->unk28)(c80, vis80);
+        (*(void (**)(void*, bool))(leftButton->unk00)->unk28)(leftButton, vis80);
     }
 
-    c78 = (Struct_1415e8ed0_c78*)this->unk78;
+    bottomFrame = (Struct_1415e8ed0_c78*)this->unk78;
     bool vis78 = this->unkC8 != 0;
-    if (c78->unk00 == (void*)vtbl_141b59880) {
-        c78->unk08 = vis78;
+    if (bottomFrame->unk00 == (void*)vtbl_141b59880) {
+        bottomFrame->unk08 = vis78;
     } else {
-        (*(void (**)(void*, bool))(c78->unk00)->unk28)(c78, vis78);
+        (*(void (**)(void*, bool))(bottomFrame->unk00)->unk28)(bottomFrame, vis78);
     }
 }
 
@@ -810,6 +811,7 @@ void DescriptionBox::Shutdown() {
 }
 
 // sub_1415e9f50  name: DescriptionBox::DescriptionBox  // src: GUESS (confidence: high) (copy-ctor comment)
+// locals: src: GUESS (confidence: high) (named from their use)
 DescriptionBox* DescriptionBox::Construct_1415e9f50(const DescriptionBox* other /* src: GUESS (medium) */) {
     SKD_FN(1415e9f50);
     unsigned long long i = 0;  // src: GUESS (medium) loop index over other's list
@@ -863,13 +865,13 @@ DescriptionBox* DescriptionBox::Construct_1415e9f50(const DescriptionBox* other 
         this->unk50 = other->unk50;
         this->button3 = other->button3;
         this->enabled = other->enabled;
-        float f2 = other->bottom;  // src: GUESS (low) copied float
-        float f1 = other->right;  // src: GUESS (low) copied float
-        float f0 = other->top;  // src: GUESS (low) copied float
+        float sourceBottom = other->bottom;  // src: GUESS (low) copied float
+        float sourceRight = other->right;  // src: GUESS (low) copied float
+        float sourceTop = other->top;  // src: GUESS (low) copied float
         *(unsigned int*)&this->left = *(unsigned int*)((const char*)other + 0xC);
-        this->top = f0;
-        this->right = f1;
-        this->bottom = f2;
+        this->top = sourceTop;
+        this->right = sourceRight;
+        this->bottom = sourceBottom;
         this->visible = other->visible;
         if (((*(long long*)((const char*)other + 0x40) - *(long long*)((const char*)other + 0x38)) >> 3) != 0) {
             do {
@@ -889,6 +891,7 @@ DescriptionBox* DescriptionBox::Construct_1415e9f50(const DescriptionBox* other 
 }
 
 // sub_1415eb390  name: DescriptionBox::DescriptionBox  // src: GUESS (confidence: high) (constructs base UI, sets vtable, allocates UIImage3/TagField/UIButton3 children into self offsets)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // DescriptionBox constructor: initializes UI_image3, TagField, and UI_Button3 sub-elements.
 void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */, unsigned arg3 /* src: GUESS (low) */, Opaque_1415eb390_rect__p* rect__p) {
     SKD_FN(1415eb390);
@@ -912,15 +915,15 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
     *(uint64_t*)&this->unkBC = 0;
     *(uint64_t*)&this->unkC4 = 0x437a0000;
 
-    float f18 = this->bottom;  // src: GUESS (low)
-    float f14 = this->right;  // src: GUESS (low)
-    float f10 = this->top;  // src: GUESS (low)
+    float bottomEdge = this->bottom;  // src: GUESS (low)
+    float rightEdge = this->right;  // src: GUESS (low)
+    float topEdge = this->top;  // src: GUESS (low)
     float f0c = this->left;  // src: GUESS (low)
-    float calc = ((f14 - f0c) - kFloat_100) + f0c;  // src: GUESS (low)
+    float calc = ((rightEdge - f0c) - kFloat_100) + f0c;  // src: GUESS (low)
 
     this->unk60 = new UIImage3((char*)this);
     this->unkA0 = new TagFieldObj((char*)this);
-    this->unk58 = new Obj98((char*)this, f0c, f10, calc, f18);
+    this->unk58 = new Obj98((char*)this, f0c, topEdge, calc, bottomEdge);
     this->unk78 = new UIImage3((char*)this);
     this->unk70 = new UIImage3((char*)this);
     this->unk68 = new UIImage3((char*)this);
@@ -1002,14 +1005,14 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
         float ry = this->top - kFloat_Neg10;  // src: GUESS (low)
         float rw = this->bottom - kFloat_10;  // src: GUESS (low)
         V4 r = {rx, ry, rz, rw};  // src: GUESS (low)
-        Struct_1415eb390_c60* c60 = (Struct_1415eb390_c60*)this->unk60;  // src: GUESS (medium)
-        if (c60->unk00 == vtbl_141b59880) {
-            c60->unk0C = rx;
-            c60->unk10 = ry;
-            c60->unk14 = rz;
-            c60->unk18 = rw;
+        Struct_1415eb390_c60* topImage = (Struct_1415eb390_c60*)this->unk60;  // src: GUESS (medium)
+        if (topImage->unk00 == vtbl_141b59880) {
+            topImage->unk0C = rx;
+            topImage->unk10 = ry;
+            topImage->unk14 = rz;
+            topImage->unk18 = rw;
         } else {
-            (*(void (**)(void*, V4*))((Struct_1415e8ed0_unk00*)c60->unk00)->unk40)(c60, &r);
+            (*(void (**)(void*, V4*))((Struct_1415e8ed0_unk00*)topImage->unk00)->unk40)(topImage, &r);
         }
     }
 
@@ -1019,14 +1022,14 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
         float rz = this->right;  // src: GUESS (low)
         float rw = this->bottom;  // src: GUESS (low)
         V4 r = {rx, ry, rz, rw};  // src: GUESS (low)
-        Struct_1415eb390_c68* c68 = (Struct_1415eb390_c68*)this->unk68;  // src: GUESS (medium)
-        if (c68->unk00 == vtbl_141b59880) {
-            c68->unk0C = rx;
-            c68->unk10 = ry;
-            c68->unk14 = rz;
-            c68->unk18 = rw;
+        Struct_1415eb390_c68* backgroundImage = (Struct_1415eb390_c68*)this->unk68;  // src: GUESS (medium)
+        if (backgroundImage->unk00 == vtbl_141b59880) {
+            backgroundImage->unk0C = rx;
+            backgroundImage->unk10 = ry;
+            backgroundImage->unk14 = rz;
+            backgroundImage->unk18 = rw;
         } else {
-            (*(void (**)(void*, V4*))((Struct_1415e8ed0_unk00*)c68->unk00)->unk40)(c68, &r);
+            (*(void (**)(void*, V4*))((Struct_1415e8ed0_unk00*)backgroundImage->unk00)->unk40)(backgroundImage, &r);
         }
     }
 
@@ -1046,13 +1049,13 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
     }
     UIContainer_SetContent((long long*)this->unk80, (long long)btn80_img);
     {
-        char* b80 = (char*)this->unk80;  // src: GUESS (medium)
-        (*(void (**)(void*, bool))(*(char**)b80 + 0x30))(b80, true);
+        char* firstButton = (char*)this->unk80;  // src: GUESS (medium)
+        (*(void (**)(void*, bool))(*(char**)firstButton + 0x30))(firstButton, true);
     }
     {
-        Struct_1415eb390_b80* b80 = (Struct_1415eb390_b80*)this->unk80;  // src: GUESS (medium)
+        Struct_1415eb390_b80* firstButton = (Struct_1415eb390_b80*)this->unk80;  // src: GUESS (medium)
         __m128 r = kVec4_0_0_140_50;  // src: GUESS (low)
-        Struct_1415eb390_sub70* sub70 = b80->unk70;  // src: GUESS (medium)
+        Struct_1415eb390_sub70* sub70 = firstButton->unk70;  // src: GUESS (medium)
         if (*(void**)sub70 == vtbl_141b59880) {
             *(uint64_t*)&sub70->unk0C = 0;
             sub70->unk14 = 0x430c0000;
@@ -1070,11 +1073,11 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
         UI_Button3_AddCallback((char*)this->unk80, &fn);
     }
     {
-        Struct_1415eb390_b80* b80 = (Struct_1415eb390_b80*)this->unk80;  // src: GUESS (medium)
-        if (*(void**)b80 == vtbl_141b59cc8) {
-            b80->unk08 = 1;
+        Struct_1415eb390_b80* firstButton = (Struct_1415eb390_b80*)this->unk80;  // src: GUESS (medium)
+        if (*(void**)firstButton == vtbl_141b59cc8) {
+            firstButton->unk08 = 1;
         } else {
-            (*(void (**)(void*, unsigned int))(*(char**)b80 + 0x28))(b80, true);
+            (*(void (**)(void*, unsigned int))(*(char**)firstButton + 0x28))(firstButton, true);
         }
     }
 
@@ -1094,13 +1097,13 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
     }
     UIContainer_SetContent((long long*)this->unk90, (long long)btn90_img);
     {
-        char* b90 = (char*)this->unk90;  // src: GUESS (medium)
-        (*(void (**)(void*, bool))(*(char**)b90 + 0x30))(b90, true);
+        char* secondButton = (char*)this->unk90;  // src: GUESS (medium)
+        (*(void (**)(void*, bool))(*(char**)secondButton + 0x30))(secondButton, true);
     }
     {
-        Struct_1415eb390_b80* b90 = (Struct_1415eb390_b80*)this->unk90;  // src: GUESS (medium)
+        Struct_1415eb390_b80* secondButton = (Struct_1415eb390_b80*)this->unk90;  // src: GUESS (medium)
         __m128 r = kVec4_0_50_140_0;  // src: GUESS (low)
-        Struct_1415eb390_sub70* sub70 = b90->unk70;  // src: GUESS (medium)
+        Struct_1415eb390_sub70* sub70 = secondButton->unk70;  // src: GUESS (medium)
         if (*(void**)sub70 == vtbl_141b59880) {
             sub70->unk0C = 0;
             sub70->unk10 = 0x42480000;
@@ -1118,11 +1121,11 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
         UI_Button3_AddCallback((char*)this->unk90, &fn);
     }
     {
-        Struct_1415eb390_b80* b90 = (Struct_1415eb390_b80*)this->unk90;  // src: GUESS (medium)
-        if (*(void**)b90 == vtbl_141b59cc8) {
-            b90->unk08 = 0;
+        Struct_1415eb390_b80* secondButton = (Struct_1415eb390_b80*)this->unk90;  // src: GUESS (medium)
+        if (*(void**)secondButton == vtbl_141b59cc8) {
+            secondButton->unk08 = 0;
         } else {
-            (*(void (**)(void*, unsigned int))(*(char**)b90 + 0x28))(b90, false);
+            (*(void (**)(void*, unsigned int))(*(char**)secondButton + 0x28))(secondButton, false);
         }
     }
 

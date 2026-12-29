@@ -236,6 +236,7 @@ struct AnimHandleGuard {
 }
 
 // sub_1404357a0  name: BSFaceGenModel::LoadModelMesh  // src: FO4_PDB (?LoadModelMesh@BSFaceGenModel@@AEAA_NPEBD0_N10@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_1404357a0: initializes NIF/animation data and loads optional animation handle
 bool BSFaceGenModel::LoadModelMesh(void* modelDB /* src: GUESS (medium) */, const char* animPath /* src: GUESS (medium) */, bool animFlag /* src: GUESS (low) */) {
     SKD_FN(1404357a0);
@@ -276,23 +277,23 @@ bool BSFaceGenModel::LoadModelMesh(void* modelDB /* src: GUESS (medium) */, cons
                     }
                 }
 
-                DataObj* d2 = (DataObj*)this->modelMeshData;
-                NiNode* root = (NiNode*)d2->nifRoot;
+                DataObj* meshObj = (DataObj*)this->modelMeshData;
+                NiNode* root = (NiNode*)meshObj->nifRoot;
                 if (root) {
                     unsigned int count = root->children.freeIdx;
                     unsigned int idx = 0;
                     if (count) {
                         size_t offset = 0;
                         do {
-                            volatile signed __int32** ctrlSlot = (volatile signed __int32**)&d2->controller;
+                            volatile signed __int32** ctrlSlot = (volatile signed __int32**)&meshObj->controller;
                             if (*ctrlSlot)
                                 break;
-                            char* arr = (char*)((NiNode*)d2->nifRoot)->children.data;
+                            char* arr = (char*)((NiNode*)meshObj->nifRoot)->children.data;
                             NiObject* elem = (NiObject*)*(char**)(arr + offset);
                             if (elem) {
                                 volatile signed __int32* res = (volatile signed __int32*)elem->AsTriShape();
                                 BSTSmartPointer_assign_35c70(ctrlSlot, res);
-                                d2 = (DataObj*)this->modelMeshData;
+                                meshObj = (DataObj*)this->modelMeshData;
                             }
                             ++idx;
                             offset += 8;
@@ -300,17 +301,17 @@ bool BSFaceGenModel::LoadModelMesh(void* modelDB /* src: GUESS (medium) */, cons
                         ok = true;
                     }
 
-                    if (d2->controller) {
-                        NiObjectNET_RemoveAllControllers(d2->controller);
+                    if (meshObj->controller) {
+                        NiObjectNET_RemoveAllControllers(meshObj->controller);
                         NiObjectNET_RemoveAllExtraData_eb0f0(((DataObj*)this->modelMeshData)->controller);
-                        DataObj* d3 = (DataObj*)this->modelMeshData;
-                        char* ctrl = d3->controller;
+                        DataObj* ctrlObj = (DataObj*)this->modelMeshData;
+                        char* ctrl = ctrlObj->controller;
                         Struct_1404357a0_sub130* sub130 = (Struct_1404357a0_sub130*)*(char**)&((BSGeometry*)ctrl)->skinInstance;
                         if (sub130) {
                             *(char**)&sub130->unk20 = ctrl;
-                            d3 = (DataObj*)this->modelMeshData;
+                            ctrlObj = (DataObj*)this->modelMeshData;
                         }
-                        ((NiAVObject*)d3->controller)->flags |= 2u;
+                        ((NiAVObject*)ctrlObj->controller)->flags |= 2u;
                     } else {
                         ok = false;
                     }
@@ -330,12 +331,12 @@ bool BSFaceGenModel::LoadModelMesh(void* modelDB /* src: GUESS (medium) */, cons
 
             AnimHandleGuard hguard;
             if (!BSFaceGenDB_TRI_Demand(animPath, &hguard.h, (long long)&aparams)) {
-                DataObj* d4 = (DataObj*)this->modelMeshData;
-                char* oldH = d4->handle;
+                DataObj* animObj = (DataObj*)this->modelMeshData;
+                char* oldH = animObj->handle;
                 char* newH = (char*)hguard.h;
                 if (newH != oldH) {
                     hguard.h = 0;
-                    d4->handle = newH;
+                    animObj->handle = newH;
                     BSResource_Entry_DecRef(oldH);
                 }
             }

@@ -205,6 +205,7 @@ void** TrianglePathWaterAndLedgeSplitter::Destruct() {
 }
 
 // sub_1411c0ef0  name: TrianglePathWaterAndLedgeSplitter::GetRayValidatorAndNodeGeneratorForSegment  // src: FO4_PDB (order: between 1411c0a10 and 1411c1260; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 851, here 869)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1411c0ef0: constructs a pair of physics constraint objects on the scrap heap and pushes them onto two BSScrapArrays
 bool TrianglePathWaterAndLedgeSplitter::GetRayValidatorAndNodeGeneratorForSegment(Struct_1411c0ef0* req /* src: GUESS (low) */, Opaque_1411c0ef0_a3* a3 /* src: GUESS (low) */, void** outA /* src: GUESS (medium) */, void** outB /* src: GUESS (medium) */) {
     SKD_FN(1411c0ef0);
@@ -239,18 +240,18 @@ bool TrianglePathWaterAndLedgeSplitter::GetRayValidatorAndNodeGeneratorForSegmen
 
     Struct_1411c0ef0_arr1* arr1 = (Struct_1411c0ef0_arr1*)&this->scrapAllocatedValidators;  // src: GUESS (medium)
     {
-        Functor f1(((char*)arr1));  // src: GUESS (low)
-        unsigned i1 = BSTArrayBase_AddUninitialized((unsigned*)&arr1->unk18, (IAllocatorFunctor*)&f1, arr1->unk10, 8);  // src: GUESS (low)
-        if (i1 != 0xFFFFFFFFu)
-            ((void**)(arr1->unk08))[i1] = *outA;
+        Functor validatorFunctor(((char*)arr1));  // src: GUESS (low)
+        unsigned validatorIndex = BSTArrayBase_AddUninitialized((unsigned*)&arr1->unk18, (IAllocatorFunctor*)&validatorFunctor, arr1->unk10, 8);  // src: GUESS (low)
+        if (validatorIndex != 0xFFFFFFFFu)
+            ((void**)(arr1->unk08))[validatorIndex] = *outA;
     }
 
     Struct_1411c0ef0_arr2* arr2 = (Struct_1411c0ef0_arr2*)&this->scrapAllocatedGenerators;  // src: GUESS (medium)
     {
-        Functor f2(((char*)arr2));  // src: GUESS (low)
-        unsigned i2 = BSTArrayBase_AddUninitialized((unsigned*)&arr2->unk18, (IAllocatorFunctor*)&f2, arr2->unk10, 8);  // src: GUESS (low)
-        if (i2 != 0xFFFFFFFFu)
-            ((void**)(arr2->unk08))[i2] = *outB;
+        Functor generatorFunctor(((char*)arr2));  // src: GUESS (low)
+        unsigned generatorIndex = BSTArrayBase_AddUninitialized((unsigned*)&arr2->unk18, (IAllocatorFunctor*)&generatorFunctor, arr2->unk10, 8);  // src: GUESS (low)
+        if (generatorIndex != 0xFFFFFFFFu)
+            ((void**)(arr2->unk08))[generatorIndex] = *outB;
     }
 
     return true;

@@ -131,6 +131,7 @@ bool BSFadeNode::UpdateFadeAmount(float targetFade /* src: GUESS (medium) */, Op
 }
 
 // sub_1414e6440  name: BSFadeNode::DetermineMeshLODLevel  // src: LE_MAP (?DetermineMeshLODLevel@BSFadeNode@@QAEXM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Updates object LOD fade state and transition progress at +0x14C..+0x153.
 void BSFadeNode::DetermineMeshLODLevel(float lodDistance /* src: GUESS (low) */) {
     SKD_FN(1414e6440);
@@ -150,20 +151,20 @@ void BSFadeNode::DetermineMeshLODLevel(float lodDistance /* src: GUESS (low) */)
             scale = crt_powf(g_BSFadeNode_float_2, ratio);
         }
 
-        float t0;  // src: GUESS (low)
+        float baseThreshold;  // src: GUESS (low)
         const float* thresholdPtr;  // src: GUESS (low)
         if ((newFlags153 & 0x0F) == 4 &&
             this->GetRTTI() == static_cast<void*>(BSTreeNode_ms_RTTI)) {
-            t0 = g_BSFadeNode_float_5;
+            baseThreshold = g_BSFadeNode_float_5;
             thresholdPtr = &g_BSFadeNode_float_6;
         } else {
-            t0 = g_BSFadeNode_float_4;
+            baseThreshold = g_BSFadeNode_float_4;
             thresholdPtr = &g_BSFadeNode_data;
         }
 
         float minVal = g_BSShaderManager_Initialize_float_5;  // src: GUESS (low)
-        float upperThreshold = t0 * scale;  // src: GUESS (low)
-        if (t0 > 0.0f) {
+        float upperThreshold = baseThreshold * scale;  // src: GUESS (low)
+        if (baseThreshold > 0.0f) {
             upperThreshold = (minVal > upperThreshold) ? minVal : upperThreshold;
         }
 

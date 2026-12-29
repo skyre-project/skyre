@@ -119,12 +119,12 @@ struct bhkBoxShape : public bhkConvexShape {
     SKD_METHOD bhkBoxShape* Construct_1402f7b70(void* params__p); // sub_1402f7b70
     SKD_METHOD bhkBoxShape* DeletingDtor(unsigned int flag);       // sub_1402f92c0
     SKD_METHOD void* Destruct();                        // sub_1410891e0
-    SKD_METHOD void* CreateClone(__int64 arg2 /* src: GUESS (low) */); // sub_1410892c0
-    SKD_METHOD __int64 CopyMembers(bhkBoxShape* ctx /* src: GUESS (low) */, __int64 a3 /* src: GUESS (low) */);        // sub_141089390
+    SKD_METHOD void* CreateClone(__int64 source /* src: GUESS (low) */); // sub_1410892c0
+    SKD_METHOD __int64 CopyMembers(bhkBoxShape* ctx /* src: GUESS (low) */, __int64 copySource /* src: GUESS (low) */);        // sub_141089390
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* isNull /* src: GUESS (medium) */); // sub_1410893f0
     __declspec(noinline) void KillCinfo_141089540(char release /* src: GUESS (medium) */); // sub_141089540
     SKD_METHOD void* LoadBinary(BSStream* stream /* src: GUESS (low) */);           // sub_1410896e0
-    SKD_METHOD void SaveBinary_141089770(NiStream* a2); // sub_141089770
+    SKD_METHOD void SaveBinary_141089770(NiStream* stream /* src: GUESS (high) */); // sub_141089770
     SKD_METHOD bhkBoxShape* Construct_141089910();      // sub_141089910
     SKD_METHOD uint64_t Init_1410895f0(char* desc /* src: GUESS (medium) */); // sub_1410895f0
 };

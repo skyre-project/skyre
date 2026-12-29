@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct CheckEmailRequest {
-    SKD_METHOD void* Construct_1413b85f0(const char* a2, void* email__p); // sub_1413b85f0
+    SKD_METHOD void* Construct_1413b85f0(const char* path /* src: GUESS (medium) */, void* email__p); // sub_1413b85f0
 };

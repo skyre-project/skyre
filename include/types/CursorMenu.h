@@ -45,7 +45,7 @@ struct CursorMenu : public IMenu, public MenuEventHandler {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CursorMenu* Construct();                 // sub_140929f80
-    SKD_METHOD bool CanProcess(ButtonEvent* a2);           // sub_14092a1a0
+    SKD_METHOD bool CanProcess(ButtonEvent* event /* src: GUESS (high) */);           // sub_14092a1a0
     SKD_METHOD char ProcessMouseMove(Struct_14092a1d0* delta /* src: GUESS (medium) */); // sub_14092a1d0
     SKD_METHOD char ProcessThumbstick(ButtonEvent* event);       // sub_14092a1f0
     SKD_METHOD CursorMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14092a280

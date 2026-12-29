@@ -192,6 +192,7 @@ struct Struct_1401cb7f0_fn {
     Table12_1401cb7f0* owner;           // 08
 };
 // sub_1401cb7f0  name: TESFile::SetInteriorOffsetForCell  // src: FO4_PDB (?SetInteriorOffsetForCell@TESFile@@QEAAXPEAVTESObjectCELL@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 15.6, gap 12.2)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1401cb7f0 -- set (or add) the value for a form's formID in the owner's 12-byte {key,pad,value} entry array
 // (owner+0x4C0): if an entry with key == form->formID (+0x14) exists its value (+8) is overwritten; otherwise a new
 // entry {formID, 0, value} is appended through the BSTArray grow helper.
@@ -211,9 +212,9 @@ unsigned TESFile::SetInteriorOffsetForCell(TESObjectCELL* form /* src: GUESS (hi
         if (found)
             return i;
     }
-    Key8 k8;  // src: GUESS (medium) new {formID, pad} entry
-    k8.key = form->formID;
-    k8.pad = 0;
+    Key8 entryKey;  // src: GUESS (medium) new {formID, pad} entry
+    entryKey.key = form->formID;
+    entryKey.pad = 0;
     Table12_1401cb7f0* t = (Table12_1401cb7f0*)this->interiorCellOffsetData;  // src: GUESS (medium) entry table
     unsigned idx;  // src: GUESS (medium) appended slot index
     {
@@ -223,7 +224,7 @@ unsigned TESFile::SetInteriorOffsetForCell(TESObjectCELL* form /* src: GUESS (hi
     }
     if (idx != 0xFFFFFFFFu) {
         Entry12_1401cb7f0* e = &t->entries[idx];  // src: GUESS (medium) new entry slot
-        *(Key8*)e = k8;
+        *(Key8*)e = entryKey;
         e->val = value;
     }
     return idx;

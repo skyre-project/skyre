@@ -12,9 +12,9 @@ extern "C" bool Script_ParseParameters(void* params, const char* data, void* off
 extern "C" char Script_GetIsSexConditionFunction(TESObjectREFR* a1, int a2, void* a3, void* a4);  // 140333890
 extern "C" PlayerCharacter* DAT_143230778;
 
-extern "C" char sub_140355370(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* a3, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, double* outValue /* src: GUESS (low) */, int* offset /* src: GUESS (medium) */) {
+extern "C" char sub_140355370(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (medium) */, Script* scriptObj /* src: GUESS (medium) */, ScriptLocals* locals /* src: GUESS (medium) */, double* outValue /* src: GUESS (low) */, int* offset /* src: GUESS (medium) */) {
     int parsed[6];  // src: GUESS (low)
-    char ok = Script_ParseParameters(self, (char*)data, offset, a3, a4, a5, a6, parsed);  // src: GUESS (medium)
+    char ok = Script_ParseParameters(self, (char*)data, offset, reference, secondRef, scriptObj, locals, parsed);  // src: GUESS (medium)
     // Only forward the parsed value when parsing succeeded.
     if (ok)
         return Script_GetIsSexConditionFunction((TESObjectREFR*)g_pPlayer, parsed[0], 0, outValue);

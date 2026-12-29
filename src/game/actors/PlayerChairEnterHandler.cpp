@@ -40,18 +40,19 @@ extern "C" char DAT_141937e30[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1407ccea0  name: PlayerChairEnterHandler::executeHandler  // src: LE_MAP (?executeHandler@PlayerChairEnterHandler@@MAE_NAAVActor@@ABVBSFixedStringCI@@@Z, matched by vtable slot 0x1 of PlayerChairEnterHandler)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407ccea0: updates state flags, resolves ref handle, and dispatches state transition 3
 unsigned int PlayerChairEnterHandler::executeHandler(Actor* self /* src: GUESS (high) */) {
     SKD_FN(1407ccea0);
-    unsigned h1;  // src: GUESS (low)
-    unsigned h2;  // src: GUESS (low)
+    unsigned furnitureHandle;  // src: GUESS (low)
+    unsigned buffer;  // src: GUESS (low)
     unsigned tmp;  // src: GUESS (low)
 
     sub_140cefb30(ControlMap_pInstance);
     ControlMap_SetUserEventEnabled((ControlMap*)ControlMap_pInstance, 0x40, false, false);  // Actor::ModifyFlags
     PlayerCamera_StopFurnitureMode((PlayerCamera*)PlayerCamera_pInstance, true);  // PlayerCamera::StopFurnitureMode
 
-    unsigned* pHandle = AIProcess_GetOccupiedFurniture(self->currentProcess, &h1);  // src: GUESS (low)
+    unsigned* pHandle = AIProcess_GetOccupiedFurniture(self->currentProcess, &furnitureHandle);  // src: GUESS (low)
     RefGuard guard;  // src: GUESS (medium) (RAII release of the smart pointer on every return)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(pHandle, &guard.p);  // BSPointerHandleManagerInterface::GetSmartPointer
     TESObjectREFR* obj = (TESObjectREFR*)(guard.p);  // src: GUESS (medium)
@@ -64,7 +65,7 @@ unsigned int PlayerChairEnterHandler::executeHandler(Actor* self /* src: GUESS (
         AIProcess* process = self->currentProcess;  // src: GUESS (medium)
         if (process && (int)self->Actor::GetProcessLevel() <= 1) {
             unsigned val;  // src: GUESS (low)
-            if (*AIProcess_GetOccupiedFurniture(process, &h2) != 0)
+            if (*AIProcess_GetOccupiedFurniture(process, &buffer) != 0)
                 val = process->GetCurrentFurnitureMarkerID();
             else
                 val = 0xFFFFFFFFu;

@@ -58,38 +58,39 @@ NativeFunction10* NativeFunction10::DeletingDtor(unsigned int flags) {
 }
 
 // sub_140a2b420  name: BSScript::NativeFunction10<BSScript::StaticFunctionTag,bool,TESObjectREFR *,BSFixedString const &,TESObjectREFR *,BSFixedString const &,float,float,float,float,float,float>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140a2b420: Papyrus native function binder thunk (2 forms, 2 strings, 6 floats -> bool)
 bool NativeFunction10::MarshallAndDispatch(unsigned int, void* vm /* src: GUESS (medium) */, unsigned int stackID /* src: GUESS (medium) */, unsigned long long* retVal /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a2b420);
     unsigned int frameOffset = BSScript_Stack_GetPageForFrame(frame->parent, frame);  // src: GUESS (medium)
-    unsigned long long arg0 = sub_1409fdfd0((unsigned long long*)frame, 0, frameOffset);  // src: GUESS (medium)
+    unsigned long long refOne = sub_1409fdfd0((unsigned long long*)frame, 0, frameOffset);  // src: GUESS (medium)
 
     // Optional arguments: each is read only if the frame's argument count covers its index.
-    void* arg1;  // src: GUESS (medium)
+    void* nameOne;  // src: GUESS (medium)
     if (frame->size > 1u) {
         Variant* stackVal = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, (void*)1, frameOffset);  // src: GUESS (medium)
-        arg1 = BSScript_Variable_AsStringReference(stackVal);
+        nameOne = BSScript_Variable_AsStringReference(stackVal);
     } else {
-        arg1 = InputEvent_QUserEvent_7eed0();
+        nameOne = InputEvent_QUserEvent_7eed0();
     }
 
-    unsigned long long arg2 = sub_1409fdfd0((unsigned long long*)frame, 2u, frameOffset);  // src: GUESS (medium)
+    unsigned long long refTwo = sub_1409fdfd0((unsigned long long*)frame, 2u, frameOffset);  // src: GUESS (medium)
 
-    void* arg3;  // src: GUESS (medium)
+    void* nameTwo;  // src: GUESS (medium)
     if (frame->size > 3u) {
         Variant* stackVal = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, (void*)3, frameOffset);  // src: GUESS (medium)
-        arg3 = BSScript_Variable_AsStringReference(stackVal);
+        nameTwo = BSScript_Variable_AsStringReference(stackVal);
     } else {
-        arg3 = InputEvent_QUserEvent_7eed0();
+        nameTwo = InputEvent_QUserEvent_7eed0();
     }
 
-    float arg4 = (frame->size > 4u) ? UnpackFloat((unsigned long long*)frame, 4u, frameOffset) : 0.0f;  // src: GUESS (medium)
-    float arg5 = (frame->size > 5u) ? UnpackFloat((unsigned long long*)frame, 5u, frameOffset) : 0.0f;  // src: GUESS (medium)
-    float arg6 = (frame->size > 6u) ? UnpackFloat((unsigned long long*)frame, 6u, frameOffset) : 0.0f;  // src: GUESS (medium)
-    float arg7 = (frame->size > 7u) ? UnpackFloat((unsigned long long*)frame, 7u, frameOffset) : 0.0f;  // src: GUESS (medium)
-    float arg8 = (frame->size > 8u) ? UnpackFloat((unsigned long long*)frame, 8u, frameOffset) : 0.0f;  // src: GUESS (medium)
-    float arg9 = (frame->size > 9u) ? UnpackFloat((unsigned long long*)frame, 9u, frameOffset) : 0.0f;  // src: GUESS (medium)
+    float firstFloat = (frame->size > 4u) ? UnpackFloat((unsigned long long*)frame, 4u, frameOffset) : 0.0f;  // src: GUESS (medium)
+    float secondFloat = (frame->size > 5u) ? UnpackFloat((unsigned long long*)frame, 5u, frameOffset) : 0.0f;  // src: GUESS (medium)
+    float thirdFloat = (frame->size > 6u) ? UnpackFloat((unsigned long long*)frame, 6u, frameOffset) : 0.0f;  // src: GUESS (medium)
+    float fourthFloat = (frame->size > 7u) ? UnpackFloat((unsigned long long*)frame, 7u, frameOffset) : 0.0f;  // src: GUESS (medium)
+    float fifthFloat = (frame->size > 8u) ? UnpackFloat((unsigned long long*)frame, 8u, frameOffset) : 0.0f;  // src: GUESS (medium)
+    float sixthFloat = (frame->size > 9u) ? UnpackFloat((unsigned long long*)frame, 9u, frameOffset) : 0.0f;  // src: GUESS (medium)
 
     typedef bool (*CallbackFn)(
         void*, unsigned int, void*, unsigned long long,
@@ -98,7 +99,7 @@ bool NativeFunction10::MarshallAndDispatch(unsigned int, void* vm /* src: GUESS 
 
     // Native callback stored in the binder at +0x50.
     CallbackFn cb = (CallbackFn)this->stub;  // src: GUESS (medium)
-    bool callbackResult = cb(vm, stackID, 0, arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);  // src: GUESS (medium)
+    bool callbackResult = cb(vm, stackID, 0, refOne, nameOne, refTwo, nameTwo, firstFloat, secondFloat, thirdFloat, fourthFloat, fifthFloat, sixthFloat);  // src: GUESS (medium)
 
     // Return value is a Papyrus Bool (type tag 5).
     {

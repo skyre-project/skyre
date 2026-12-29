@@ -50,7 +50,7 @@ struct TESModelDB__TESQueuedHandles : public BSModelDB__QueuedHandles {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESModelDB__TESQueuedHandles* Destruct_1401528e0(unsigned int flags /* src: GUESS (medium) */); // sub_1401528e0
     SKD_METHOD void AttachToOwner(TESModel* apTESModel /* name src: FO4_PDB */, void* arArgs__p); // sub_1401d1790
-    SKD_METHOD TESModelDB__TESQueuedHandles* Destruct_140152460(char a2); // sub_140152460
+    SKD_METHOD TESModelDB__TESQueuedHandles* Destruct_140152460(char deleteFlags /* src: GUESS (medium) */); // sub_140152460
     SKD_METHOD long long PrepareAndForward(TESModel* apTESModel /* name src: FO4_PDB */, long long apAlternateName /* name src: FO4_PDB */ /* src: GUESS (low) */, long long arArgs /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_1401d17f0
 };
 

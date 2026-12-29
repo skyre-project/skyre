@@ -178,6 +178,7 @@ struct VObj;
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, VObj* obj);  // 140854fa0
 
 // sub_140882fb0  name: CombatBehaviorAdvance::Update  // src: FO4_PDB (order: between 140882a10 and 1408832b0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 600, here 658)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void CombatBehaviorAdvance::Update() {
     SKD_FN(140882fb0);
     CombatPath* self = (CombatPath*)this;
@@ -226,9 +227,9 @@ void CombatBehaviorAdvance::Update() {
         if (pathData->unk68 != 2) {
             float val = pathData->unk60;  // src: GUESS (medium) float parameter
             Struct_140882fb0_tlsCtx* tlsCtx = (Struct_140882fb0_tlsCtx*)core5_tls6a0;  // src: GUESS (medium) TLS context
-            Struct_140882fb0_p158* p158 = tlsCtx->unk158;  // src: GUESS (low) intermediate TLS pointer
-            Struct_140882fb0_p20* p20 = p158->unk20;  // src: GUESS (low) intermediate pointer
-            Struct_140882fb0_tbl* tbl = p20->unk18;  // src: GUESS (medium) hash table
+            Struct_140882fb0_p158* threadState = tlsCtx->unk158;  // src: GUESS (low) intermediate TLS pointer
+            Struct_140882fb0_p20* hashState = threadState->unk20;  // src: GUESS (low) intermediate pointer
+            Struct_140882fb0_tbl* tbl = hashState->unk18;  // src: GUESS (medium) hash table
 
             unsigned int hash = 0;  // src: GUESS (medium) hash of DAT_1420b9ff0 key
             BSCRC32_CRC_8Bytes(&hash, (unsigned long long)TargetUnreachableDistanceKey);

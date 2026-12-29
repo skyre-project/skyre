@@ -14,11 +14,11 @@ extern "C" long long NiPSysData_CopyMembers(NiPSysData* a1, NiPSysData* a2, NiCl
 
 // sub_140fa2c80  name: NiMeshPSysData::CopyMembers  // src: FO4_PDB (order: between 140fa2b20 and 140fa30f0; bytes alike, no other candidate close, callees or strings agree; FO4 size 122, here 131)
 // Refresh a2's ref-counted slot from a1's vfunc result and copy the flag byte at +0xb0.
-__int64 NiMeshPSysData::CopyMembers(NiMeshPSysData* dst /* src: GUESS (medium) */, NiCloningProcess* arg3 /* src: GUESS (low) */) {
+__int64 NiMeshPSysData::CopyMembers(NiMeshPSysData* dst /* src: GUESS (medium) */, NiCloningProcess* cloneContext /* src: GUESS (low) */) {
     SKD_FN(140fa2c80);
-    NiPSysData_CopyMembers(this, dst, arg3);
+    NiPSysData_CopyMembers(this, dst, cloneContext);
     NiNode* meshes = this->particleMeshes;  // this: GUESS (medium)
-    NiNode* newRef = (NiNode*)meshes->CreateClone(arg3);  // this: GUESS (low)
+    NiNode* newRef = (NiNode*)meshes->CreateClone(cloneContext);  // this: GUESS (low)
     NiNode* oldRef = dst->particleMeshes;  // this: GUESS (medium)
     if ((void*)oldRef != newRef) {
         if (newRef)

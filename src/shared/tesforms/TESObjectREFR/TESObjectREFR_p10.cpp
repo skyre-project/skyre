@@ -569,14 +569,15 @@ void TESObjectREFR::KillLight(char wantSecond /* src: GUESS (low) */) {
 }
 
 // sub_1402e7a40  name: TESObjectREFR::UpdateOpenCloseState  // src: GUESS (confidence: low) (op==4 gates a save-change check and add/remove change flag 0x800000; called from BGSOpenCloseForm::S)
+// locals: src: GUESS (confidence: medium) (named from their use)
 long long TESObjectREFR::UpdateOpenCloseState(int op /* src: GUESS (medium) */) {
     SKD_FN(1402e7a40);
     if (op == 4) {
         // Save-load change check (BGSSaveLoadGame::GetChange), gates the vslot choice below
-        bool c1 = BGSSaveLoadGame_GetChange(pSaveLoadGame, this, 0x400000);  // src: GUESS (medium)
-        bool c2 = ExtraDataList_GetAction(&this->extraList, op + 4);  // src: GUESS (medium)
-        if (c1) c2 = (c2 == false);
-        if (c2 == false)
+        bool isChanged = BGSSaveLoadGame_GetChange(pSaveLoadGame, this, 0x400000);  // src: GUESS (medium)
+        bool hasAction = ExtraDataList_GetAction(&this->extraList, op + 4);  // src: GUESS (medium)
+        if (isChanged) hasAction = (hasAction == false);
+        if (hasAction == false)
             this->AddChange(0x800000);
         else
             this->RemoveChange(0x800000);
@@ -585,15 +586,16 @@ long long TESObjectREFR::UpdateOpenCloseState(int op /* src: GUESS (medium) */) 
 }
 
 // sub_1402e7ac0  name: TESObjectREFR::ClearAction  // src: FO4_PDB (TESObjectREFR::ClearAction, confidence: high; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 1.03; callees same 2, other 0)
-// sub_1402e7ac0 -- if op==4: c1=sub_140616dc0(DAT_143223e18,this,0x400000); c2=sub_140170940(this+0x70,op+4); if c1: c2 = !c2; then vslot (c2==0 ? +0x58 : +0x50) on this (arg 0x800000 as retail); finally tail sub_140170ad0(this+0x70, op).
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1402e7ac0 -- if op==4: isChanged=sub_140616dc0(DAT_143223e18,this,0x400000); hasAction=sub_140170940(this+0x70,op+4); if isChanged: hasAction = !hasAction; then vslot (hasAction==0 ? +0x58 : +0x50) on this (arg 0x800000 as retail); finally tail sub_140170ad0(this+0x70, op).
 void TESObjectREFR::UpdateChangeFlags(int op /* src: GUESS (low) */) {
     SKD_FN(1402e7ac0);
     if (op == 4) {
-        bool c1 = BGSSaveLoadGame_GetChange(pSaveLoadGame, this, 0x400000);  // src: GUESS (medium)
-        bool c2 = ExtraDataList_GetAction(&this->extraList, op + 4);  // src: GUESS (medium)
-        if (c1) c2 = (c2 == false);
+        bool isChanged = BGSSaveLoadGame_GetChange(pSaveLoadGame, this, 0x400000);  // src: GUESS (medium)
+        bool hasAction = ExtraDataList_GetAction(&this->extraList, op + 4);  // src: GUESS (medium)
+        if (isChanged) hasAction = (hasAction == false);
         // Slot 0x58 is RemoveChange, slot 0x50 is AddChange; the result is unused.
-        if (c2 == false)
+        if (hasAction == false)
             this->RemoveChange(0x800000);
         else
             this->AddChange(0x800000);
@@ -639,7 +641,7 @@ long long TESObjectREFR::AddReferenceItem(void* itemChanges__p, int count /* src
 
 // sub_1402e7c40  name: TESObjectREFR::AddBoundObjectItem  // src: LE_MAP (?AddBoundObjectItem@TESObjectREFR@@QAEXPAVTESBoundObject@@PAVExtraDataList@@HPAV1@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1402e7c40: if this->+0x40 is a typed object (type 0x1C/0x2B), call sub_14022b2e0(this) and forward to sub_14022c310.
-void TESObjectREFR::AddBoundObjectItem(TESBoundObject* item /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */, int arg4 /* src: GUESS (low) */, TESObjectREFR* arg5 /* src: GUESS (low) */) {
+void TESObjectREFR::AddBoundObjectItem(TESBoundObject* item /* src: GUESS (low) */, long long extraList /* src: GUESS (low) */, int count /* src: GUESS (low) */, TESObjectREFR* sourceRef /* src: GUESS (low) */) {
     SKD_FN(1402e7c40);
     TESBoundObject* baseForm = this->data.objectReference;  // src: GUESS (medium)
     if (baseForm) {
@@ -654,7 +656,7 @@ void TESObjectREFR::AddBoundObjectItem(TESBoundObject* item /* src: GUESS (low) 
         }
         if ((unsigned long long)baseForm + (unsigned long long)typeOffset) {
             InventoryChanges* inventoryChanges = this->MakeInventoryChanges();  // src: GUESS (medium)
-            inventoryChanges->AddItem(item, (void**)arg3, arg4, arg5);
+            inventoryChanges->AddItem(item, (void**)extraList, count, sourceRef);
         }
     }
 }

@@ -113,7 +113,7 @@ struct bhkStiffSpringConstraint : public bhkConstraint {
     // flat union member was: const bhkStiffSpringConstraint_vtbl* vtbl;    // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkStiffSpringConstraint* DeletingDtor(unsigned int a2);       // sub_141055130
+    SKD_METHOD bhkStiffSpringConstraint* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_141055130
     SKD_METHOD void** Destruct();                       // sub_1410bac70
     SKD_METHOD bhkStiffSpringConstraint* Create(void* arg /* src: GUESS (low) */); // sub_1410bad80
     SKD_METHOD bhkSerializable* GetOrCreateCinfo(bool* wasNull /* src: GUESS (medium) */); // sub_1410bae80

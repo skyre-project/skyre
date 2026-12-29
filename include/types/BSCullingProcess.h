@@ -147,10 +147,10 @@ struct BSCullingProcess {
     SKD_METHOD void Process(int mode /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */); // sub_14152b740
     SKD_METHOD void Reset();                            // sub_140fee050
     SKD_METHOD unsigned long ProcessNonRecurse(NiBackToFrontAccumulator* accumulator /* src: GUESS (medium) */); // sub_140fee1d0
-    SKD_METHOD void ProcessObjectArray(Struct_140fee650* objectArray__p, NiCamera* arg3 /* src: GUESS (low) */, unsigned char skipHidden /* src: GUESS (low) */, char queueMode /* src: GUESS (medium) */); // sub_140fee650
+    SKD_METHOD void ProcessObjectArray(Struct_140fee650* objectArray__p, NiCamera* camera /* src: GUESS (low) */, unsigned char skipHidden /* src: GUESS (low) */, char queueMode /* src: GUESS (medium) */); // sub_140fee650
     SKD_METHOD long long ClearSharedMap();              // sub_140fee8a0
     SKD_METHOD BSCullingProcess* DeletingDtor(unsigned int flags);       // sub_140feee10
-    SKD_METHOD int64_t TestBaseVisibility(BSMultiBoundOBB* a2); // sub_140feea50
+    SKD_METHOD int64_t TestBaseVisibility(BSMultiBoundOBB* bound /* src: GUESS (medium) */); // sub_140feea50
     static SKD_METHOD void GatherRenderableRoots();     // sub_14065e610
     static SKD_METHOD BSCullingProcess* TakeCachedInstance(); // sub_140feea70
     SKD_METHOD unsigned char ReserveObjectArray();      // sub_140ff5cc0

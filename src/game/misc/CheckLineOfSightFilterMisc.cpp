@@ -39,16 +39,17 @@ CheckLineOfSightFilterMisc* CheckLineOfSightFilterMisc::DeletingDtor(unsigned in
 }
 
 // sub_1412043c0  name: CheckLineOfSightFilterMisc::CanCrossEdge  // src: LE_MAP (?CanCrossEdge@CheckLineOfSightFilterMisc@@UAE_NABUBSFastNavmeshEdgeHandle@@0@Z, matched by vtable slot 0x1 of CheckLineOfSightFilterMisc)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1412043c0: checks entry flags in a table indexed by a3[4]
 unsigned int CheckLineOfSightFilterMisc::CanCrossEdge_1412043c0(void* edge__p, void* object__p) {
     SKD_FN(1412043c0);
-    const char* a1 = (const char*)this;
+    const char* filter = (const char*)this;
     Opaque_1412043c0_a2* edge /* src: GUESS (medium) */ = (Opaque_1412043c0_a2*)edge__p;
     const Ref* object /* src: GUESS (low) */ = (const Ref*)object__p;
     uint32_t flags = object->container->entries[object->index].flags;
     if (test_bit(flags, 9))
         return (unsigned int)(bool)(false);
-    if (test_bit(flags, 4) && a1[8] != 0)
+    if (test_bit(flags, 4) && filter[8] != 0)
         return (unsigned int)(bool)(false);
     if ((flags & 0x80001000u) != 0)
         return (unsigned int)(bool)(false);

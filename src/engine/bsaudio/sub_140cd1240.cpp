@@ -33,6 +33,7 @@ __forceinline unsigned* Data(unsigned* a) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140cd1240(unsigned* src /* src: GUESS (high) */, unsigned* dst /* src: GUESS (high) */) {
     unsigned* dsize = dst + 4;  // src: GUESS (medium) (size field @+0x10)
     unsigned n = src[4];  // src: GUESS (medium) (source count)
@@ -54,9 +55,9 @@ extern "C" char sub_140cd1240(unsigned* src /* src: GUESS (high) */, unsigned* d
                     if (n > cap) {
                         bool ok = cap ? BSTSmallArrayHeapAllocatorCore_Reallocate(dst, n, cur, 0, 0, 4, 8) : BSTSmallArrayHeapAllocatorCore_Allocate(dst, n, 4, 8);  // src: GUESS (medium) (grow result)
                         if (!ok) return 1;
-                        unsigned c2 = *dsize;  // src: GUESS (medium) (size after grow)
-                        unsigned cnt = n - c2;  // src: GUESS (medium) (zero-fill count)
-                        unsigned* z = Data(dst) + c2;  // src: GUESS (medium) (zero-fill cursor)
+                        unsigned oldSize = *dsize;  // src: GUESS (medium) (size after grow)
+                        unsigned cnt = n - oldSize;  // src: GUESS (medium) (zero-fill count)
+                        unsigned* z = Data(dst) + oldSize;  // src: GUESS (medium) (zero-fill cursor)
                         if (cnt) {
                             do {
                                 *z++ = 0;
@@ -82,8 +83,8 @@ extern "C" char sub_140cd1240(unsigned* src /* src: GUESS (high) */, unsigned* d
     unsigned cap = dst[0] & 0x7FFFFFFF;  // src: GUESS (medium) (capacity bits)
     char result = 0;  // src: GUESS (low) (reserve status)
     if (cap < n) {
-        Functor f0(dst);  // src: GUESS (medium) (allocator functor)
-        result = BSTArrayBase_SetAllocSize(dsize, &f0, cap, n, 4);
+        Functor allocFn(dst);  // src: GUESS (medium) (allocator functor)
+        result = BSTArrayBase_SetAllocSize(dsize, &allocFn, cap, n, 4);
     }
     if (cap >= n || result != 0) {
         unsigned size = *dsize;  // src: GUESS (medium) (dst size before append)

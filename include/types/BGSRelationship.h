@@ -116,8 +116,8 @@ struct BGSRelationship : public TESForm {
     SKD_METHOD long long InitItemImpl_1403a48c0();      // sub_1403a48c0
     SKD_METHOD unsigned long long SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */);           // sub_1403a4f30
     SKD_METHOD void InitLoadGame();                     // sub_1403a5140
-    SKD_METHOD BGSRelationship* GetRelationship(TESBoundObject* p2); // sub_1403a5290
-    SKD_METHOD BGSRelationship* DeletingDtor(unsigned int a2);       // sub_1403a5680
+    SKD_METHOD BGSRelationship* GetRelationship(TESBoundObject* otherForm /* src: GUESS (medium) */); // sub_1403a5290
+    SKD_METHOD BGSRelationship* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1403a5680
     SKD_METHOD unsigned long long GetChildAssociationLabel(); // sub_1403a4b30
     SKD_METHOD void* FindOrCreateRelationship(BGSRelationship* rhs /* src: GUESS (low) */, int mode /* src: GUESS (low) */); // sub_1403a4c00
     SKD_METHOD unsigned char Erase(unsigned long long* key /* src: GUESS (high) */); // sub_1403a59c0
@@ -128,7 +128,7 @@ struct BGSRelationship : public TESForm {
     static SKD_METHOD unsigned int GetRelationshipLevel(TESNPC* apNPC1 /* name src: FO4_PDB */, TESNPC* b); // sub_1403a4e00
     static SKD_METHOD unsigned GetRelationshipLevelValue(TESNPC* apNPC1 /* name src: FO4_PDB */, TESNPC* apNPC2 /* name src: FO4_PDB */); // sub_1403a4e30
     static SKD_METHOD int GetRelationshipFavorPointsValue(TESNPC* apNPC1 /* name src: FO4_PDB */, TESNPC* apNPC2 /* name src: FO4_PDB */); // sub_1403a4e80
-    static SKD_METHOD uint32_t GetFavorPointsValue(int a1); // sub_1403a4f10
+    static SKD_METHOD uint32_t GetFavorPointsValue(int favorIndex /* src: GUESS (high) */); // sub_1403a4f10
     SKD_METHOD uint32_t GetRelationshipLevel_1403a4a80(); // sub_1403a4a80
 };
 

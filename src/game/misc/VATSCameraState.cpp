@@ -90,6 +90,7 @@ VATSCameraState* VATSCameraState::Construct(PlayerCamera* camera /* src: GUESS (
 }
 
 // sub_1408ffac0  name: VATSCameraState::Update  // src: COMMONLIB (vtable slot 0x3: void Update(BSTSmartPointer<TESCameraState>& a_nextState) override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Reconstructed sub_1408ffac0 (FUN_1408ffac0)
 void VATSCameraState::Update() {
     SKD_FN(1408ffac0);
@@ -107,32 +108,32 @@ void VATSCameraState::Update() {
 
     PtrGuard guard;  // src: GUESS (medium) (holds the node looked up below)
     if (this->camera->GetCameraRoot((NiNode**)&guard.p)) {
-        float x2 = q.x * 2.0f;  // src: GUESS (low) (quaternion product term)
-        float y2 = q.y * 2.0f;  // src: GUESS (low) (quaternion product term)
-        float z2 = q.z * 2.0f;  // src: GUESS (low) (quaternion product term)
+        float xDouble = q.x * 2.0f;  // src: GUESS (low) (quaternion product term)
+        float yDouble = q.y * 2.0f;  // src: GUESS (low) (quaternion product term)
+        float zDouble = q.z * 2.0f;  // src: GUESS (low) (quaternion product term)
 
-        float wx2 = q.w * x2;  // src: GUESS (low) (quaternion product term)
-        float wy2 = q.w * y2;  // src: GUESS (low) (quaternion product term)
-        float wz2 = q.w * z2;  // src: GUESS (low) (quaternion product term)
+        float wxProduct = q.w * xDouble;  // src: GUESS (low) (quaternion product term)
+        float wyProduct = q.w * yDouble;  // src: GUESS (low) (quaternion product term)
+        float wzProduct = q.w * zDouble;  // src: GUESS (low) (quaternion product term)
 
-        float xx2 = q.x * x2;  // src: GUESS (low) (quaternion product term)
-        float xy2 = q.x * y2;  // src: GUESS (low) (quaternion product term)
-        float xz2 = q.x * z2;  // src: GUESS (low) (quaternion product term)
+        float xxProduct = q.x * xDouble;  // src: GUESS (low) (quaternion product term)
+        float xyProduct = q.x * yDouble;  // src: GUESS (low) (quaternion product term)
+        float xzProduct = q.x * zDouble;  // src: GUESS (low) (quaternion product term)
 
-        float yy2 = q.y * y2;  // src: GUESS (low) (quaternion product term)
-        float yz2 = q.y * z2;  // src: GUESS (low) (quaternion product term)
-        float zz2 = q.z * z2;  // src: GUESS (low) (quaternion product term)
+        float yyProduct = q.y * yDouble;  // src: GUESS (low) (quaternion product term)
+        float yzProduct = q.y * zDouble;  // src: GUESS (low) (quaternion product term)
+        float zzProduct = q.z * zDouble;  // src: GUESS (low) (quaternion product term)
 
         NiMatrix3 mat;  // src: GUESS (medium) (rotation matrix from quaternion)
-        mat.entry[0][0] = 1.0f - (zz2 + yy2);
-        mat.entry[1][0] = xy2 + wz2;
-        mat.entry[2][0] = xz2 - wy2;
-        mat.entry[0][1] = xy2 - wz2;
-        mat.entry[1][1] = 1.0f - (zz2 + xx2);
-        mat.entry[2][1] = yz2 + wx2;
-        mat.entry[0][2] = xz2 + wy2;
-        mat.entry[1][2] = yz2 - wx2;
-        mat.entry[2][2] = 1.0f - (yy2 + xx2);
+        mat.entry[0][0] = 1.0f - (zzProduct + yyProduct);
+        mat.entry[1][0] = xyProduct + wzProduct;
+        mat.entry[2][0] = xzProduct - wyProduct;
+        mat.entry[0][1] = xyProduct - wzProduct;
+        mat.entry[1][1] = 1.0f - (zzProduct + xxProduct);
+        mat.entry[2][1] = yzProduct + wxProduct;
+        mat.entry[0][2] = xzProduct + wyProduct;
+        mat.entry[1][2] = yzProduct - wxProduct;
+        mat.entry[2][2] = 1.0f - (yyProduct + xxProduct);
 
         *(NiMatrix3*)((Struct_1408ffac0_p*)guard.p)->unk48 = mat;
 

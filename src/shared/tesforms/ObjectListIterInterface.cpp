@@ -46,11 +46,12 @@ static_assert(sizeof(Struct_140451680_p) == 0x38, "Struct_140451680_p layout");
 }
 
 // sub_140451650  name: ObjectListIterInterface::Begin  // src: FO4_PDB (ObjectListIterInterface::Begin, Diaphora best match (Same cleaned assembly, ratio 1.000), agrees with candidate rank 1)
-// Returns (*a1)->ptr_20 in *a2 if (*a1)->count_30 is non-zero, otherwise 0.
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Returns (*iterator)->ptr_20 in *a2 if (*iterator)->count_30 is non-zero, otherwise 0.
 uint64_t* ObjectListIterInterface::Begin(uint64_t* out /* src: GUESS (medium) */) {
     SKD_FN(140451650);
-    ObjectListIterInterface* a1 = this;
-    Struct_140451650_p* p = (Struct_140451650_p*)a1->objList;
+    ObjectListIterInterface* iterator = this;
+    Struct_140451650_p* p = (Struct_140451650_p*)iterator->objList;
     if (p->unk30 == 0) {
         *out = 0;
         return out;

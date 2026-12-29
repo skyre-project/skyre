@@ -86,6 +86,7 @@ struct NodePair {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140bd6030(clib::BSTScatterTableBody* self, uint64_t* key /* src: GUESS (medium) (key to insert) */, Struct_140bd6030* val /* src: GUESS (medium) (value to store) */) {
     unsigned h = 0;  // src: GUESS (medium) (hash output buffer)
     BSCRC32_CRC_8Bytes(&h, *key);
@@ -139,9 +140,9 @@ extern "C" char sub_140bd6030(clib::BSTScatterTableBody* self, uint64_t* key /* 
 
         self->free = freeCount - 1;
 
-        unsigned h2 = 0;  // src: GUESS (medium) (hash output buffer for occupant key)
-        BSCRC32_CRC_8Bytes(&h2, slot->unk00);
-        Struct_140bd6030_head* head = (Struct_140bd6030_head*)(buckets + 0x28ULL * (h2 & (self->capacity - 1)));  // src: GUESS (medium) (bucket head of occupant)
+        unsigned occupantHash = 0;  // src: GUESS (medium) (hash output buffer for occupant key)
+        BSCRC32_CRC_8Bytes(&occupantHash, slot->unk00);
+        Struct_140bd6030_head* head = (Struct_140bd6030_head*)(buckets + 0x28ULL * (occupantHash & (self->capacity - 1)));  // src: GUESS (medium) (bucket head of occupant)
         if ((char*)slot == (char*)head) {
             BSScatterTableEntry_ctor(freeSlot, (uint64_t)slot->unk20, key, val);
             slot->unk20 = freeSlot;

@@ -210,6 +210,7 @@ struct Alloc3 {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned char sub_141513290(char* scene /* src: GUESS (high) */, BSLight* bsLight /* src: GUESS (high) */, clib::BSTArray<void>* outArray /* src: GUESS (medium) */, unsigned char updateFlag /* src: GUESS (low) */) {
     ShadowSceneNode* const self_ = (ShadowSceneNode*)scene;  // src: GUESS (medium)
     char isFlag = bsLight->portalStrict;  // src: GUESS (medium) portalStrict byte
@@ -337,9 +338,9 @@ extern "C" unsigned char sub_141513290(char* scene /* src: GUESS (high) */, BSLi
                         break;
                     BSMultiBoundRoom* multiBoundRoom = (BSMultiBoundRoom*)(*cursor++);
                     if (multiBoundRoom) {
-                        int v55 = ((int (*)(char*, float*))(*(BSMultiBoundRoom_vtbl**)(multiBoundRoom))->CheckBound2)((char*)multiBoundRoom, sphere);
+                        int boundHit = ((int (*)(char*, float*))(*(BSMultiBoundRoom_vtbl**)(multiBoundRoom))->CheckBound2)((char*)multiBoundRoom, sphere);
                         BSPortalGraphEntry* portalGraphEntry = parabolicCullingProcess->portalGraphEntry;
-                        if (v55)
+                        if (boundHit)
                             bsLight->AddLightToRoomAndPortals(portalGraphEntry, multiBoundRoom, true);
                         else
                             bsLight->RemoveLightFromRoomAndPortals(portalGraphEntry, multiBoundRoom);
@@ -384,9 +385,9 @@ extern "C" unsigned char sub_141513290(char* scene /* src: GUESS (high) */, BSLi
                                 ArrPush(reinterpret_cast<Arr*>(&((BSPortalSharedNode*)portal->sharedGeometry)->lights), bsLight);
                                 ArrPush(reinterpret_cast<Arr*>((char*)&bsLight->portals), portal);
                                 if (outArray) {
-                                    Struct_140ff7c60* v84 = (Struct_140ff7c60*)g_pMainShadowSceneNode->BuildSharedCompoundFrustum(parabolicCullingProcess, portal);
-                                    if (v84)
-                                        parabolicCullingProcess->portalGraphEntry->AddVisibilityToMap((BSMultiBoundRoom*)*(void**)&portal->sharedGeometry, v84);
+                                    Struct_140ff7c60* sharedFrustum = (Struct_140ff7c60*)g_pMainShadowSceneNode->BuildSharedCompoundFrustum(parabolicCullingProcess, portal);
+                                    if (sharedFrustum)
+                                        parabolicCullingProcess->portalGraphEntry->AddVisibilityToMap((BSMultiBoundRoom*)*(void**)&portal->sharedGeometry, sharedFrustum);
                                     BSTArray_NiPointer_PushBack_5fba0(reinterpret_cast<long long*>((char*)outArray), (long long)portal->sharedGeometry);
                                 } else {
                                     void* target = portal->sharedGeometry;
@@ -448,12 +449,12 @@ extern "C" unsigned char sub_141513290(char* scene /* src: GUESS (high) */, BSLi
             }
             if (scene == (char*)g_pMainShadowSceneNode) {
                 char* unk18;
-                Opaque_141513290_v111* v111;
+                Opaque_141513290_v111* rootNode;
                 if (self_->children.freeIdx > 3u && (unk18 = ((Struct_141513290_data*)self_->children.data)->unk18) != nullptr)
-                    v111 = (Opaque_141513290_v111*)(long long*)((NiObject*)unk18)->AsNode();
+                    rootNode = (Opaque_141513290_v111*)(long long*)((NiObject*)unk18)->AsNode();
                 else
-                    v111 = nullptr;
-                BSLight_AddObject(reinterpret_cast<long long*>((char*)bsLight), (long long*)v111, nullptr, updateFlag);
+                    rootNode = nullptr;
+                BSLight_AddObject(reinterpret_cast<long long*>((char*)bsLight), (long long*)rootNode, nullptr, updateFlag);
                 if (self_->children.freeIdx > 6u) {
                     char* unk30 = ((Struct_141513290_data*)self_->children.data)->unk30;
                     if (unk30) {
@@ -464,11 +465,11 @@ extern "C" unsigned char sub_141513290(char* scene /* src: GUESS (high) */, BSLi
                 }
             } else {
                 for (unsigned index = 0; index < self_->children.freeIdx; ++index) {
-                    char* v104 = ((char**)self_->children.data)[index];
-                    if (v104) {
-                        Opaque_141513290_v105* v105 = (Opaque_141513290_v105*)(long long*)((NiObject*)v104)->AsNode();
-                        if (v105)
-                            BSLight_AddObject(reinterpret_cast<long long*>((char*)bsLight), (long long*)v105, nullptr, updateFlag);
+                    char* childEntry = ((char**)self_->children.data)[index];
+                    if (childEntry) {
+                        Opaque_141513290_v105* childNode = (Opaque_141513290_v105*)(long long*)((NiObject*)childEntry)->AsNode();
+                        if (childNode)
+                            BSLight_AddObject(reinterpret_cast<long long*>((char*)bsLight), (long long*)childNode, nullptr, updateFlag);
                     }
                 }
             }

@@ -319,6 +319,7 @@ TESForm* MovementHandlerAgentSprintActionTrigger::ResolveTriggerForm() {
 }
 
 // sub_1407a5d00  name: MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta  // src: LE_MAP (?UpdateSmallDelta@MovementHandlerAgentSprintActionTrigger@@UAEXAAUMovementHandlerAgentUpdateDataSmallDelta@@@Z, matched by vtable slot 0x2 of MovementHandlerAgentSprintActionTrigger (+0x18))
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1407a5d00: evaluates furniture/package idle state and distance/angle thresholds
 void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(void** targetRef /* src: GUESS (low) */) {
     SKD_FN(1407a5d00);
@@ -341,20 +342,20 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(void** targetRef 
             MovementHandlerAgentSprintActionTrigger_DoSprintAction((char*)self - 0x18, false);
         } else {
             bool inRange = false;  // src: GUESS (medium)
-            Data70 d70;
-            if (Actor_ComputeMovementType(actorRef, (char*)5, (char*)&d70)) {
+            Data70 movementRecord;
+            if (Actor_ComputeMovementType(actorRef, (char*)5, (char*)&movementRecord)) {
                 IMovementControllerRegisterInterface* handlerAgent = (IMovementControllerRegisterInterface*)self->unk18;  // src: GUESS (medium)
                 void* agentIface = handlerAgent->GetInterface_3(IMovementQueryPathFollowing_TypeString);  // src: GUESS (low)
                 if (agentIface) {
                     float out50 = 0.0f;
                     IMovementState* controller = *(IMovementState**)&((Struct_1407a5d00_self_b*)self)[-1].unk00;  // src: GUESS (medium)
-                    float f0 = controller->DoGetRotationSpeed();
+                    float rotationSpeed = controller->DoGetRotationSpeed();
                     Struct_1407a5d00_p* rcx_a2 = (Struct_1407a5d00_p*)*targetRef;
-                    float f3 = rcx_a2->unk74;
-                    float f2 = rcx_a2->unk80;
-                    float f_xmm = *(float*)&d70.xmm;
-                    if (((bool (*)(void*, float, float, float, float, float*))(*(const IMovementQueryPathFollowing_vtbl**)agentIface)->CalculateMaximumSpeedToFollowPath)(agentIface, f0, f2, f3, f_xmm, &out50)) {
-                        float thresh = ((Struct_1407a5d00_d70*)(&d70))->unk18;
+                    float targetHeading = rcx_a2->unk74;
+                    float targetSpeed = rcx_a2->unk80;
+                    float f_xmm = *(float*)&movementRecord.xmm;
+                    if (((bool (*)(void*, float, float, float, float, float*))(*(const IMovementQueryPathFollowing_vtbl**)agentIface)->CalculateMaximumSpeedToFollowPath)(agentIface, rotationSpeed, targetSpeed, targetHeading, f_xmm, &out50)) {
+                        float thresh = ((Struct_1407a5d00_d70*)(&movementRecord))->unk18;
                         inRange = (out50 >= thresh);
                         if (inRange) {
                             if (!self->unk25) {
@@ -417,7 +418,7 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(void** targetRef 
             if (self->unk25) {
                 Struct_1407a5d00_p* p = (Struct_1407a5d00_p*)*targetRef;
                 p->unk78 = 0;
-                float f = *(float*)&d70.xmm;
+                float f = *(float*)&movementRecord.xmm;
                 p->unk7C = f;
                 p->unk80 = f * speedScale;
             }

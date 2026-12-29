@@ -165,24 +165,25 @@ struct Obj_140f81e50 {
 }
 
 // sub_140f81210  name: NiMorphData::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f81210: reads header counts/flag from stream and allocates/loads array of 0x20-byte records
 void NiMorphData::LoadBinary(NiStream* stream /* src: GUESS (low) */) {
     SKD_FN(140f81210);
     NiObject_LoadBinary();
 
-    NiBinaryStream* s1 = stream->iStr;  // src: GUESS (medium)
+    NiBinaryStream* targetCountStream = stream->iStr;  // src: GUESS (medium)
     unsigned int elemSz = 4;  // src: GUESS (medium)
-    s1->_absoluteCurrentPos += ((int (*)(Stream*, void*, unsigned int, unsigned int*, unsigned int))s1->_readFn)((Stream*)s1, &this->numTargets, 4, &elemSz, 1);
+    targetCountStream->_absoluteCurrentPos += ((int (*)(Stream*, void*, unsigned int, unsigned int*, unsigned int))targetCountStream->_readFn)((Stream*)targetCountStream, &this->numTargets, 4, &elemSz, 1);
 
-    NiBinaryStream* s2 = stream->iStr;  // src: GUESS (medium)
+    NiBinaryStream* vertexCountStream = stream->iStr;  // src: GUESS (medium)
     elemSz = 4;
     unsigned int* pSubCount = &this->numVertsPerTarget;  // src: GUESS (medium)
-    s2->_absoluteCurrentPos += ((int (*)(Stream*, void*, unsigned int, unsigned int*, unsigned int))s2->_readFn)((Stream*)s2, pSubCount, 4, &elemSz, 1);
+    vertexCountStream->_absoluteCurrentPos += ((int (*)(Stream*, void*, unsigned int, unsigned int*, unsigned int))vertexCountStream->_readFn)((Stream*)vertexCountStream, pSubCount, 4, &elemSz, 1);
 
-    NiBinaryStream* s3 = stream->iStr;  // src: GUESS (medium)
+    NiBinaryStream* relativeFlagStream = stream->iStr;  // src: GUESS (medium)
     elemSz = 1;
     char flagByte;  // src: GUESS (medium)
-    s3->_absoluteCurrentPos += ((int (*)(Stream*, void*, unsigned int, unsigned int*, unsigned int))s3->_readFn)((Stream*)s3, &flagByte, 1, &elemSz, 1);
+    relativeFlagStream->_absoluteCurrentPos += ((int (*)(Stream*, void*, unsigned int, unsigned int*, unsigned int))relativeFlagStream->_readFn)((Stream*)relativeFlagStream, &flagByte, 1, &elemSz, 1);
     this->relativeTargets = (flagByte == 1);
 
     unsigned int count = this->numTargets;  // src: GUESS (medium)
@@ -209,9 +210,9 @@ void NiMorphData::LoadBinary(NiStream* stream /* src: GUESS (low) */) {
         SubElem* subs = new SubElem[subCount];  // src: GUESS (medium)
         elem->subs = subs;
 
-        NiBinaryStream* s4 = stream->iStr;  // src: GUESS (medium)
+        NiBinaryStream* subElemStream = stream->iStr;  // src: GUESS (medium)
         elemSz = 4;
-        s4->_absoluteCurrentPos += ((int (*)(Stream*, void*, unsigned int, unsigned int*, unsigned int))s4->_readFn)((Stream*)s4, subs, subCount * 0xC, &elemSz, 1);
+        subElemStream->_absoluteCurrentPos += ((int (*)(Stream*, void*, unsigned int, unsigned int*, unsigned int))subElemStream->_readFn)((Stream*)subElemStream, subs, subCount * 0xC, &elemSz, 1);
     }
 }
 

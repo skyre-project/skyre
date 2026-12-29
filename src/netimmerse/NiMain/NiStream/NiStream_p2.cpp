@@ -325,11 +325,12 @@ unsigned NiStream::ReadUInt32(void* dst__p) {
 }
 
 // sub_1410cf600  name: NiStream::ReadHavokObject  // src: GUESS (confidence: medium) (reads 4-byte type ID from iStr, creates loader via sub_1410cf960, loads, AddReference on result)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Reads a 4-byte type ID from the stream at self+0x298, instantiates a loader via sub_1410cf960, deserializes and retains the resulting hkReferencedObject.
 hkReferencedObject* NiStream::ReadHavokObject() {
     SKD_FN(1410cf600);
-    BSStream* a1 = (BSStream*)this;
-    NiStream* const self_ = a1;
+    BSStream* bsStream = (BSStream*)this;
+    NiStream* const self_ = bsStream;
     TagScope scope(0x32);
     hkReferencedObject* result = nullptr;
     NiBinaryStream* stream = self_->iStr;
@@ -338,7 +339,7 @@ hkReferencedObject* NiStream::ReadHavokObject() {
     *(int*)&stream->_absoluteCurrentPos += ((int (*)(Stream_1410cf600*, void*, int, int*, int))stream->_readFn)((Stream_1410cf600*)stream, &id, 4, &size, 1);
     Loader* loader = (Loader*)hkConstraintCinfo_CreateOfType(id);
     if (loader) {
-        loader->vtbl->load(loader, a1);
+        loader->vtbl->load(loader, bsStream);
         result = loader->obj;
         result->AddReference();
         loader->vtbl->dtor(loader, 1);

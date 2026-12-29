@@ -193,10 +193,10 @@ char NiBSplineCompColorInterpolator::Update(float t /* src: GUESS (medium) */, v
 }
 
 // sub_140f78b30  name: NiBSplineCompColorInterpolator::~NiBSplineCompColorInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiBSplineCompColorInterpolator, by order between named slots)
-NiBSplineCompColorInterpolator* NiBSplineCompColorInterpolator::DeletingDtor(unsigned int a2) {
+NiBSplineCompColorInterpolator* NiBSplineCompColorInterpolator::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140f78b30);
     this->NiBSplineInterpolator::Destruct();
-    if (a2 & 1)
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0x50);
     return this;
 }

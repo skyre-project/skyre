@@ -106,9 +106,9 @@ void BSRotAccumTransfInterpolator::Destruct() {
 unsigned int BSRotAccumTransfInterpolator::Update1(float value /* src: GUESS (low) */, char* target /* src: GUESS (medium) */, Struct_140f8c360* transformOut /* src: GUESS (medium) */) {
     SKD_FN(140f8c360);
     __m128 rotation;
-    __m128 v36;
-    float v37[4];
-    __m128 v38;
+    __m128 sampledRotation;
+    float prevRotInverse[4];
+    __m128 pivotRotation;
     int lastTransIdx;
 
     if (this->pose) {
@@ -153,10 +153,10 @@ unsigned int BSRotAccumTransfInterpolator::Update1(float value /* src: GUESS (lo
 
     if (numPosKeys) {
         lastTransIdx = this->lastTransIdx;
-        float* v14 = NiPosKey_GenInterp((float*)&rotation, value, posKeys, posType, numPosKeys, &lastTransIdx, posSize);
-        this->transformValueTranslate.x = v14[0];
-        this->transformValueTranslate.y = v14[1];
-        this->transformValueTranslate.z = v14[2];
+        float* translateSample = NiPosKey_GenInterp((float*)&rotation, value, posKeys, posType, numPosKeys, &lastTransIdx, posSize);
+        this->transformValueTranslate.x = translateSample[0];
+        this->transformValueTranslate.y = translateSample[1];
+        this->transformValueTranslate.z = translateSample[2];
         this->lastTransIdx = lastTransIdx;
         transformData = this->data;
     }
@@ -178,34 +178,34 @@ unsigned int BSRotAccumTransfInterpolator::Update1(float value /* src: GUESS (lo
 
     if (numRotKeys) {
         lastTransIdx = this->lastRotIdx;
-        __m128 v18 = _mm_loadu_ps((const float*)NiRotKey_GenInterp(&rotation, value, rotKeys, rotType, numRotKeys, &lastTransIdx, rotSize));
-        _mm_storeu_ps((float*)&v36, v18);
+        __m128 rotationSample = _mm_loadu_ps((const float*)NiRotKey_GenInterp(&rotation, value, rotKeys, rotType, numRotKeys, &lastTransIdx, rotSize));
+        _mm_storeu_ps((float*)&sampledRotation, rotationSample);
         if (target) {
-            float* v19 = NiQuaternion_UnitInverse(v37, (const float*)&this->prevKeyRot[0]);
-            __m128* r1 = NiQuaternion_multiply_f96e0(&v36, &v38, v19);
-            _mm_storeu_ps((float*)&v36, _mm_loadu_ps((const float*)r1));
+            float* inverseRotation = NiQuaternion_UnitInverse(prevRotInverse, (const float*)&this->prevKeyRot[0]);
+            __m128* productRotation = NiQuaternion_multiply_f96e0(&sampledRotation, &pivotRotation, inverseRotation);
+            _mm_storeu_ps((float*)&sampledRotation, _mm_loadu_ps((const float*)productRotation));
             NiQuaternion_FromRotation((float*)&rotation, (const float*)(target + 0x48));
-            __m128 v20 = _mm_loadu_ps((const float*)NiQuaternion_multiply_f96e0(&rotation, &v38, (float*)&v36));
-            float v21 = _mm_cvtss_f32(_mm_shuffle_ps(v20, v20, 0x55));
-            float v22 = _mm_cvtss_f32(_mm_shuffle_ps(v20, v20, 0xAA));
-            float v23 = _mm_cvtss_f32(_mm_shuffle_ps(v20, v20, 0xFF));
-            float v20_0 = _mm_cvtss_f32(v20);
-            float lenSq = ((v21 * v21) + (v20_0 * v20_0)) + (v22 * v22) + (v23 * v23);
-            float v24 = 1.0f / _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
-            v20 = _mm_move_ss(v20, _mm_set_ss(v20_0 * v24));
-            __m128 v25 = _mm_shuffle_ps(v20, v20, 0xE1);
-            v25 = _mm_move_ss(v25, _mm_set_ss(v21 * v24));
-            __m128 v26 = _mm_shuffle_ps(v25, v25, 0xC6);
-            v26 = _mm_move_ss(v26, _mm_set_ss(v22 * v24));
-            __m128 v27 = _mm_shuffle_ps(v26, v26, 0x27);
-            v27 = _mm_move_ss(v27, _mm_set_ss(v23 * v24));
-            _mm_storeu_ps(&this->transformValueRotateW, _mm_shuffle_ps(v27, v27, 0x39));
+            __m128 relativeRotation = _mm_loadu_ps((const float*)NiQuaternion_multiply_f96e0(&rotation, &pivotRotation, (float*)&sampledRotation));
+            float secondComponent = _mm_cvtss_f32(_mm_shuffle_ps(relativeRotation, relativeRotation, 0x55));
+            float thirdComponent = _mm_cvtss_f32(_mm_shuffle_ps(relativeRotation, relativeRotation, 0xAA));
+            float fourthComponent = _mm_cvtss_f32(_mm_shuffle_ps(relativeRotation, relativeRotation, 0xFF));
+            float v20_0 = _mm_cvtss_f32(relativeRotation);
+            float lenSq = ((secondComponent * secondComponent) + (v20_0 * v20_0)) + (thirdComponent * thirdComponent) + (fourthComponent * fourthComponent);
+            float invLength = 1.0f / _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+            relativeRotation = _mm_move_ss(relativeRotation, _mm_set_ss(v20_0 * invLength));
+            __m128 reorderedVec = _mm_shuffle_ps(relativeRotation, relativeRotation, 0xE1);
+            reorderedVec = _mm_move_ss(reorderedVec, _mm_set_ss(secondComponent * invLength));
+            __m128 reorderedVecMid = _mm_shuffle_ps(reorderedVec, reorderedVec, 0xC6);
+            reorderedVecMid = _mm_move_ss(reorderedVecMid, _mm_set_ss(thirdComponent * invLength));
+            __m128 reorderedVecEnd = _mm_shuffle_ps(reorderedVecMid, reorderedVecMid, 0x27);
+            reorderedVecEnd = _mm_move_ss(reorderedVecEnd, _mm_set_ss(fourthComponent * invLength));
+            _mm_storeu_ps(&this->transformValueRotateW, _mm_shuffle_ps(reorderedVecEnd, reorderedVecEnd, 0x39));
         } else {
-            _mm_storeu_ps(&this->transformValueRotateW, v18);
+            _mm_storeu_ps(&this->transformValueRotateW, rotationSample);
         }
         this->lastRotIdx = lastTransIdx;
         transformData = this->data;
-        _mm_storeu_ps((float*)&this->prevKeyRot[0], v18);
+        _mm_storeu_ps((float*)&this->prevKeyRot[0], rotationSample);
     }
 
     if (transformData) {

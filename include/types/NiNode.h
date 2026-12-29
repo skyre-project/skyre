@@ -155,7 +155,7 @@ struct NiNode : public NiAVObject {
     SKD_METHOD void* ProcessAddonNodeList();            // sub_14025bf70
     SKD_METHOD void UpdateSelectedDownwardPass(char* ctx /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */);           // sub_140ee2680
     SKD_METHOD void UpdateRigidDownwardPass(char* updateData /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */);           // sub_140ee2a40
-    SKD_METHOD void UpdateTransformAndBounds_140ee2b70(NiUpdateData* a2 /* src: GUESS (medium) update data passed down to children */); // sub_140ee2b70
+    SKD_METHOD void UpdateTransformAndBounds_140ee2b70(NiUpdateData* updateData /* src: GUESS (medium) update data passed down to children */); // sub_140ee2b70
     SKD_METHOD unsigned int SetSelectiveUpdateFlags(unsigned char* selectiveUpdate /* src: COMMONLIB (vtable slot 0x2b signature) */, unsigned char selectiveUpdateTransforms /* src: COMMONLIB (vtable slot 0x2b signature) */, unsigned char* rigid /* src: COMMONLIB (vtable slot 0x2b signature) */);           // sub_140ee2e30
     SKD_METHOD NiNode* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140ee3330
     SKD_METHOD void UpdateCollisionTree();              // sub_140f20350

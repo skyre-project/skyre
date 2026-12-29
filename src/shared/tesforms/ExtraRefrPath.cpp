@@ -73,7 +73,7 @@ void* ExtraRefrPath::DeletingDtor(unsigned int flags) {
 
 // sub_14018b260  name: ExtraRefrPath::SetupTranslation  // src: LE_MAP (?SetupTranslation@ExtraRefrPath@@QAEXABVNiPoint3@@000MM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14018b260: fill angle-delta record (copy inputs, wrap 3 angle deltas to [-pi,pi] via fmodf, store tail fields)
-__int64 ExtraRefrPath::SetupTranslation(int* srcInts /* src: GUESS (medium) */, float* srcAngles /* src: GUESS (medium) */, int* dstInts /* src: GUESS (medium) */, float* targetAngles /* src: GUESS (medium) */, float a6 /* src: GUESS (low) */, float a7 /* src: GUESS (low) */) {
+__int64 ExtraRefrPath::SetupTranslation(int* srcInts /* src: GUESS (medium) */, float* srcAngles /* src: GUESS (medium) */, int* dstInts /* src: GUESS (medium) */, float* targetAngles /* src: GUESS (medium) */, float newSpeed /* src: GUESS (low) */, float rotationLimit /* src: GUESS (low) */) {
     SKD_FN(14018b260);
     *(int*)&this->startPos.x = srcInts[0];
     *(int*)&this->startPos.y = srcInts[1];
@@ -112,9 +112,9 @@ __int64 ExtraRefrPath::SetupTranslation(int* srcInts /* src: GUESS (medium) */, 
     this->goalEuler.x = prevX + deltaX;
     this->goalEuler.y = newY;
     this->goalEuler.z = newZ;
-    this->speed = a6;
-    // A zero a7 falls back to the default constant.
-    this->maxRotSpeed = (a7 == 0.0f) ? *(float*)kFloat_Max : a7;
+    this->speed = newSpeed;
+    // A zero rotationLimit falls back to the default constant.
+    this->maxRotSpeed = (rotationLimit == 0.0f) ? *(float*)kFloat_Max : rotationLimit;
     *(long long*)&this->currentParameter = 0;
     return 0;
 }

@@ -26,6 +26,7 @@ extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce
 extern "C" void BSTScatterTable_Grow_b7dd0(Table* self);  // 1409b7dd0
 extern "C" long long sub_1409b8f50(void* a1);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1409b6330(Table* self, const uint32_t* key, volatile long* const* val) {
     unsigned hashLo;  // src: GUESS (medium) hash output of key
     BSCRC32_CRC_4Bytes(&hashLo, *key);
@@ -77,9 +78,9 @@ extern "C" bool sub_1409b6330(Table* self, const uint32_t* key, volatile long* c
                 } while (!freeNode);
                 self->freeCount = fc - 1;
                 if (freeNode) {
-                    unsigned h2[16];  // src: GUESS (low) rehash output buffer
-                    BSCRC32_CRC_4Bytes(h2, bucket->key);
-                    Node* other = &tab[h2[0] & (self->cap - 1)];  // src: GUESS (medium) home of displaced entry
+                    unsigned occupantHash[16];  // src: GUESS (low) rehash output buffer
+                    BSCRC32_CRC_4Bytes(occupantHash, bucket->key);
+                    Node* other = &tab[occupantHash[0] & (self->cap - 1)];  // src: GUESS (medium) home of displaced entry
                     if (bucket == other) {
                         // new key belongs in the free node, chained behind the bucket
                         Node* nxt = bucket->next;  // src: GUESS (medium) saved chain link

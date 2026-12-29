@@ -341,6 +341,7 @@ void BGSOpenCloseForm::HandleActivate(TESObjectREFR* self, TESObjectREFR* activa
 }
 
 // sub_1401d99b0  name: BGSOpenCloseForm::HandleAnimEnd  // src: FO4_PDB (?HandleAnimEnd@BGSOpenCloseForm@@SAXPEAVTESObjectREFR@@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // static
 void BGSOpenCloseForm::HandleAnimEnd(TESObjectREFR* self, NiControllerSequence* evt) {
     SKD_FN(1401d99b0);
@@ -383,13 +384,13 @@ void BGSOpenCloseForm::HandleAnimEnd(TESObjectREFR* self, NiControllerSequence* 
                 *(uint32_t*)&g->openCloseActivateTimer = 0;
             }
         }
-        SP h2;  // src: GUESS (low) (smart pointer built from cur)
-        BSPointerHandleManagerInterface_GetSmartPointer(&cur, (Struct_14017be10*)&h2.p);
+        SP activatorRef;  // src: GUESS (low) (smart pointer built from cur)
+        BSPointerHandleManagerInterface_GetSmartPointer(&cur, (Struct_14017be10*)&activatorRef.p);
         unsigned unusedOut;  // src: GUESS (low) (output of sub_1402f60c0, unused here)
         void* id = self->GetHandle(&unusedOut);  // src: GUESS (low) (reference id)
-        SP h3;  // src: GUESS (low) (smart pointer built from id)
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)id, (long long*)&h3.p);
-        ScriptEventSourceHolder_SendOpenCloseEvent(ScriptEventSourceHolder::GetSingleton(), &h3.p, &h2.p, true);  // flag 1 = open
+        SP selfRef;  // src: GUESS (low) (smart pointer built from id)
+        BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)id, (long long*)&selfRef.p);
+        ScriptEventSourceHolder_SendOpenCloseEvent(ScriptEventSourceHolder::GetSingleton(), &selfRef.p, &activatorRef.p, true);  // flag 1 = open
         return;
     }
     if (Eq(name, "Close")) {
@@ -404,13 +405,13 @@ void BGSOpenCloseForm::HandleAnimEnd(TESObjectREFR* self, NiControllerSequence* 
             unsigned reset = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (medium) (default linked-ref handle)
             ExtraDataList_SetOpenCloseActivateRef(&self->extraList, &reset);
         }
-        SP h2;  // src: GUESS (low) (smart pointer built from cur)
-        BSPointerHandleManagerInterface_GetSmartPointer(&cur, (Struct_14017be10*)&h2.p);
+        SP activatorRef;  // src: GUESS (low) (smart pointer built from cur)
+        BSPointerHandleManagerInterface_GetSmartPointer(&cur, (Struct_14017be10*)&activatorRef.p);
         unsigned unusedOut;  // src: GUESS (low) (output of sub_1402f60c0, unused here)
         void* id = self->GetHandle(&unusedOut);  // src: GUESS (low) (reference id)
-        SP h3;  // src: GUESS (low) (smart pointer built from id)
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)id, (long long*)&h3.p);
-        ScriptEventSourceHolder_SendOpenCloseEvent(ScriptEventSourceHolder::GetSingleton(), &h3.p, &h2.p, false);  // flag 0 = close
+        SP selfRef;  // src: GUESS (low) (smart pointer built from id)
+        BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)id, (long long*)&selfRef.p);
+        ScriptEventSourceHolder_SendOpenCloseEvent(ScriptEventSourceHolder::GetSingleton(), &selfRef.p, &activatorRef.p, false);  // flag 0 = close
     }
 }
 

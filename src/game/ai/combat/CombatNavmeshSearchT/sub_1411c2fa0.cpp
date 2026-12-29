@@ -141,6 +141,7 @@ inline void nudge(float* p, long long nav, unsigned tri) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1411c2fa0(Struct_1411c2fa0_ctx* ctx /* src: GUESS (medium) */, long long a2, Struct_1411c2fa0_filter* filter /* src: GUESS (high) */, Struct_1411c2fa0_startRef* out /* src: GUESS (high) */) {
     Struct_1411c2fa0_startRef* startRef = ctx->unk00;  // src: GUESS (medium)
     long long startNav = startRef->unk00;  // src: GUESS (medium)
@@ -203,15 +204,15 @@ extern "C" long long sub_1411c2fa0(Struct_1411c2fa0_ctx* ctx /* src: GUESS (medi
                                     (!edgeRec || *edgeRec != 1)) {
                                     ok = 1;
                                     if (edgeRec) {
-                                        V3 e0 = {0, 0, 0};
-                                        V3 e1 = {0, 0, 0};
-                                        ok = BSNavmesh_GetEdgeVertices_df7f0(N.nav, N.tri, N.c, &e0, &e1);  // src: GUESS (low)
+                                        V3 edgeStart = {0, 0, 0};
+                                        V3 edgeEnd = {0, 0, 0};
+                                        ok = BSNavmesh_GetEdgeVertices_df7f0(N.nav, N.tri, N.c, &edgeStart, &edgeEnd);  // src: GUESS (low)
                                         if (!ok) {
                                             edge = S.c;
                                             goto LABEL_49;
                                         }
                                         t = 0.5f;
-                                        BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(&e0, &e1, cur, tgt, &t);
+                                        BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(&edgeStart, &edgeEnd, cur, tgt, &t);
                                         float tt = t;  // src: GUESS (medium)
                                         if (t <= 1.0f) {
                                             if (!(t >= 0.0f))
@@ -220,11 +221,11 @@ extern "C" long long sub_1411c2fa0(Struct_1411c2fa0_ctx* ctx /* src: GUESS (medi
                                             tt = 1.0f;
                                         }
                                         t = tt;
-                                        cur[0] = ((e1.x - e0.x) * tt) + e0.x;
-                                        cur[1] = ((e1.y - e0.y) * tt) + e0.y;
-                                        cur[2] = ((e1.z - e0.z) * tt) + e0.z;
+                                        cur[0] = ((edgeEnd.x - edgeStart.x) * tt) + edgeStart.x;
+                                        cur[1] = ((edgeEnd.y - edgeStart.y) * tt) + edgeStart.y;
+                                        cur[2] = ((edgeEnd.z - edgeStart.z) * tt) + edgeStart.z;
                                         nudge(cur, N.nav, N.tri);
-                                        if (((tgt[1] - cur[1]) * (e1.x - e0.x)) - ((tgt[0] - cur[0]) * (e1.y - e0.y)) <= 0.0f) {
+                                        if (((tgt[1] - cur[1]) * (edgeEnd.x - edgeStart.x)) - ((tgt[0] - cur[0]) * (edgeEnd.y - edgeStart.y)) <= 0.0f) {
                                             tgt[0] = cur[0];
                                             tgt[1] = cur[1];
                                             tgt[2] = cur[2];

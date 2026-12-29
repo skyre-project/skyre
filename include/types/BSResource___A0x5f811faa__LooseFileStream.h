@@ -34,7 +34,7 @@ struct BSResource___A0x5f811faa__LooseFileStream {
     SKD_METHOD unsigned Read(void* buf /* src: GUESS (medium) */, size_t size /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */); // sub_140ed6010
     SKD_METHOD unsigned Seek(ptrdiff_t off, int whence, long long* out); // sub_140ed6180
     SKD_METHOD unsigned RefreshFileSize();              // sub_140ed62b0
-    SKD_METHOD unsigned Write(long long arg2 /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */, unsigned long long* bytes /* src: GUESS (medium) */); // sub_140ed6490
+    SKD_METHOD unsigned Write(long long buffer /* src: GUESS (low) */, long long byteCount /* src: GUESS (low) */, unsigned long long* bytes /* src: GUESS (medium) */); // sub_140ed6490
 };
 
 static_assert(sizeof(BSResource___A0x5f811faa__LooseFileStream) == 0x48, "BSResource___A0x5f811faa__LooseFileStream layout");

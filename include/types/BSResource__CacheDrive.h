@@ -56,8 +56,8 @@ struct BSResource__CacheDrive : public BSResource__Location {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSResource__CacheDrive* CacheDrive(unsigned char arg /* src: GUESS (low) */); // sub_140ed7e60
     SKD_METHOD void Destruct_140ed7f20();               // sub_140ed7f20
-    SKD_METHOD int ProcessEntries(void* ctx /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_140ed9be0
-    SKD_METHOD int VisitEntries(void* ctx /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_140ed9c70
+    SKD_METHOD int ProcessEntries(void* ctx /* src: GUESS (low) */, void* firstExtra /* src: GUESS (low) */, void* secondExtra /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_140ed9be0
+    SKD_METHOD int VisitEntries(void* ctx /* src: GUESS (low) */, void* firstExtra /* src: GUESS (low) */, void* secondExtra /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_140ed9c70
     SKD_METHOD int NotifyEntries(void* apPrefix /* name src: FO4_PDB */, void* arTraverser /* name src: FO4_PDB */); // sub_140ed9d00
     SKD_METHOD int ApplyToAllEntries(void* ctx /* src: GUESS (low) */, void* extra /* src: GUESS (low) */); // sub_140ed9d70
     SKD_METHOD int FindMatchingEntry(void* apPath /* name src: FO4_PDB */, void* arResult /* name src: FO4_PDB */, char** arpLocation /* name src: FO4_PDB */); // sub_140ed9de0

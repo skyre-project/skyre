@@ -36,11 +36,12 @@ inline char* e27b_elems(char* hdr /* src: GUESS (medium) */) {
 }
 
 // sub_14017cf80  name: ExtraLinkedRef::~ExtraLinkedRef  // src: COMMONLIB (vtable slot 0x0: ~ExtraLinkedRef() override = default)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // BSExtraData-style init: optional release of +0x10 handle, zero +0x28, set vftable, conditional free if (flags & 1).
 ExtraLinkedRef* ExtraLinkedRef::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017cf80);
     void* handle;  // src: GUESS (medium) - +0x18 pointer or inline buffer address
-    char* field28;  // src: GUESS (medium) - address of the +0x28 member
+    char* arrayHeader;  // src: GUESS (medium) - address of the +0x28 member
     // Sign of the +0x10 word selects inline storage vs. heap pointer.
     if (this->linkedRefs.unk00 >= 0)
         handle = this->linkedRefs.unk08;
@@ -48,12 +49,12 @@ ExtraLinkedRef* ExtraLinkedRef::DeletingDtor(unsigned int flags /* src: GUESS (m
         handle = &this->linkedRefs.unk08;
     if (handle) {
         BSTSmallArrayHeapAllocatorCore_Deallocate(&this->linkedRefs);  // src: GUESS (low)
-        field28 = (char*)&this->linkedRefCount;
+        arrayHeader = (char*)&this->linkedRefCount;
         this->linkedRefCount = 0;
     } else {
-        field28 = (char*)&this->linkedRefCount;
+        arrayHeader = (char*)&this->linkedRefCount;
     }
-    BSTArrayBase_dtor_e0ca0(field28);
+    BSTArrayBase_dtor_e0ca0(arrayHeader);
     (*(void**)(this)) = BSExtraData_vftable;
     // Bit 0 requests the object's memory be freed (delete-style dtor).
     if (flags & 1)

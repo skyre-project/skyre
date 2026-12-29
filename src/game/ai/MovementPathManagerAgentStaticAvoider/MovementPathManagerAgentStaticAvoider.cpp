@@ -832,19 +832,21 @@ void MovementPathManagerAgentStaticAvoider::ClearPath() {
 }
 
 // sub_14121d070  name: MovementPathManagerAgentStaticAvoider::GetHadTimeToFindErrors  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of IMovementQueryStaticAvoider; the LE vtable of the class has the same number of slots and this function there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Compares sum of global float and object field +0x94 against field +0x3C
 bool MovementPathManagerAgentStaticAvoider::GetHadTimeToFindErrors_14121d070() {
     SKD_FN(14121d070);
-    Struct_14121d070_a1* a1 = (Struct_14121d070_a1*)this;
-    return (fTotalTimePadding_Pathfinding + a1->unk94) < a1->unk3C;
+    Struct_14121d070_a1* avoider = (Struct_14121d070_a1*)this;
+    return (fTotalTimePadding_Pathfinding + avoider->unk94) < avoider->unk3C;
 }
 
 // sub_14121c750  name: MovementPathManagerAgentStaticAvoider::Init  // src: FO4_PDB (order: between 14121c720 and 14121c770; same size, bytes nearly identical, no other candidate close, 2 direct neighbours paired; FO4 size 12, here 12)
+// locals: src: GUESS (confidence: low) (named from their use)
 void MovementPathManagerAgentStaticAvoider::Init() {
     SKD_FN(14121c750);
     MovementPathManagerAgentStaticAvoider* a = (MovementPathManagerAgentStaticAvoider*)this;
-    char* t1 = *(char**)&static_cast<IMovementSetStaticAvoider&>(*a);
-    ((void (*)(char*))((const IMovementSetStaticAvoider_vtbl*)t1)->ResetErrorTracker)(((char*)&static_cast<IMovementSetStaticAvoider&>(*a)));  // class: GUESS (confidence: medium) (read, not recorded)
+    char* avoider = *(char**)&static_cast<IMovementSetStaticAvoider&>(*a);
+    ((void (*)(char*))((const IMovementSetStaticAvoider_vtbl*)avoider)->ResetErrorTracker)(((char*)&static_cast<IMovementSetStaticAvoider&>(*a)));  // class: GUESS (confidence: medium) (read, not recorded)
     return;
 }
 

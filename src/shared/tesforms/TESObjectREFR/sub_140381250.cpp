@@ -131,7 +131,8 @@ __forceinline const char* FindSubstrCI(const char* hay, int haySize, const char*
 
 }  // namespace
 
-extern "C" char sub_140381250(SCRIPT_PARAMETER* params, SCRIPT_FUNCTION__ScriptData* data, TESObjectREFR* a3, TESObjectREFR* a4, Script* script, ScriptLocals* ctx, double* a7, unsigned* off) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140381250(SCRIPT_PARAMETER* params, SCRIPT_FUNCTION__ScriptData* data, TESObjectREFR* primaryBody /* src: GUESS (medium) */, TESObjectREFR* secondaryBody /* src: GUESS (medium) */, Script* script, ScriptLocals* ctx, double* a7, unsigned* off) {
     char buf1[512];
     char buf2[512];
     char buf3[512];
@@ -142,7 +143,7 @@ extern "C" char sub_140381250(SCRIPT_PARAMETER* params, SCRIPT_FUNCTION__ScriptD
     memset(buf4, 0, sizeof(buf4));
     memset(buf3, 0, sizeof(buf3));
 
-    Script_ParseParameters((char*)params, (char*)data, off, a3, (long long)a4, script, (long long)ctx, buf1, buf2, buf4, buf3);
+    Script_ParseParameters((char*)params, (char*)data, off, primaryBody, (long long)secondaryBody, script, (long long)ctx, buf1, buf2, buf4, buf3);
     ConsoleLog_PrintLine((ConsoleLog*)g_pConsoleLog, "pbgen( \"%s\", \"%s\", \"%s\", \"%s\" )", buf1, buf2, buf4, buf3);
 
     NiPoint3 playerPos;
@@ -245,10 +246,10 @@ extern "C" char sub_140381250(SCRIPT_PARAMETER* params, SCRIPT_FUNCTION__ScriptD
             }
         }
 
-        PlayerCharacter* pl2 = g_pPlayer;
+        PlayerCharacter* avatar = g_pPlayer;
         ConsoleLog* log4 = (ConsoleLog*)g_pConsoleLog;
-        double armor = pl2->CalcArmorRating();
-        unsigned dmg = ((unsigned (*)(char*))(*(PlayerCharacter_vtbl**)pl2)->CalcUnarmedDamage)((char*)pl2);
+        double armor = avatar->CalcArmorRating();
+        unsigned dmg = ((unsigned (*)(char*))(*(PlayerCharacter_vtbl**)avatar)->CalcUnarmedDamage)((char*)avatar);
         ConsoleLog_PrintLine(log4, "Attack Damage: %d, Armor Rating: %g", dmg, armor);
         return 1;
     }

@@ -21,6 +21,7 @@ extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199
 extern "C" long long BSTArray_PushBack_qword(void* a1, void* a2);  // 1406621b0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1406629f0(BSTEventSource* self, Opaque_1406629f0_ctx* ctx /* src: GUESS (low) */) {
     BSTEventSource* obj = self;  // src: GUESS (high) same object as self
     Struct_1406629f0_guardObj* lockGuard = 0;  // src: GUESS (medium) BSAutoLock storage
@@ -75,16 +76,16 @@ extern "C" int sub_1406629f0(BSTEventSource* self, Opaque_1406629f0_ctx* ctx /* 
                     break;
                 if (obj->pendingUnregisters.size && (idx = 0, 1)) {
                     unsigned int found2 = 0xFFFFFFFF;  // src: GUESS (medium) match index
-                    unsigned int n2 = obj->pendingUnregisters.size;  // src: GUESS (medium) secondary length
+                    unsigned int unregisterCount = obj->pendingUnregisters.size;  // src: GUESS (medium) secondary length
                     idx = 0;
-                    if (n2) {
+                    if (unregisterCount) {
                         while (found2 == 0xFFFFFFFF) {
                             found2 = idx;
                             result = *arr;
                             if (((__int64*)*(long long**)&obj->pendingUnregisters.data)[(unsigned int)idx] != *arr)
                                 found2 = 0xFFFFFFFF;
                             idx = (unsigned int)(idx + 1);
-                            if ((unsigned int)idx >= n2) {
+                            if ((unsigned int)idx >= unregisterCount) {
                                 if (found2 != 0xFFFFFFFF)
                                     break;
                                 goto LABEL_25;
@@ -113,24 +114,24 @@ extern "C" int sub_1406629f0(BSTEventSource* self, Opaque_1406629f0_ctx* ctx /* 
             __int64* end2 = cur2 + (unsigned int)count2;  // src: GUESS (medium) secondary end
             for (; cur2 != end2; ++cur2) {
                 unsigned int found3 = 0xFFFFFFFF;  // src: GUESS (medium) match index
-                unsigned int n3 = obj->sinks.size;  // src: GUESS (medium) array length
+                unsigned int sinkCount = obj->sinks.size;  // src: GUESS (medium) array length
                 unsigned int k = 0;  // src: GUESS (medium) probe index
-                if (n3) {
+                if (sinkCount) {
                     while (found3 == 0xFFFFFFFF) {
                         found3 = k;
                         result = *cur2;
                         if (((__int64*)*(long long**)&obj->sinks.data)[k] != *cur2)
                             found3 = 0xFFFFFFFF;
-                        if (++k >= n3) {
+                        if (++k >= sinkCount) {
                             if (found3 == 0xFFFFFFFF)
                                 goto LABEL_40;
                             break;
                         }
                     }
                     int shift = 1;  // src: GUESS (medium) element count to remove
-                    if (n3 - found3 == 1)
-                        shift = n3 - found3 - 1;
-                    BSTArrayBase_MoveItems(&obj->sinks.size, obj->sinks.data, found3, n3 - shift, shift, 8);
+                    if (sinkCount - found3 == 1)
+                        shift = sinkCount - found3 - 1;
+                    BSTArrayBase_MoveItems(&obj->sinks.size, obj->sinks.data, found3, sinkCount - shift, shift, 8);
                     --obj->sinks.size;
                 }
             LABEL_40:;

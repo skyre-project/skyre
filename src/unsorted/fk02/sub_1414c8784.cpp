@@ -6,6 +6,6 @@ struct Opaque_1414c8784_a1;
 
 extern "C" BSScript__Internal__VirtualMachine* BSScript_Internal_VirtualMachine_delete(void* a1, char a2);  // 1414c8ab0
 
-extern "C" BSScript__Internal__VirtualMachine* sub_1414c8784(Opaque_1414c8784_a1* a1, char a2) {
-    return BSScript_Internal_VirtualMachine_delete((char*)a1 - 0x20, a2);
+extern "C" BSScript__Internal__VirtualMachine* sub_1414c8784(Opaque_1414c8784_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return BSScript_Internal_VirtualMachine_delete((char*)subobject - 0x20, deleteFlags);
 }

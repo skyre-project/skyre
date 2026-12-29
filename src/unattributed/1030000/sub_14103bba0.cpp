@@ -11,6 +11,7 @@ struct Opaque_14103b290_self;
 extern "C" uint8_t DAT_1420d1513[];
 extern "C" void DirectX_D3DX_BC6H_GeneratePaletteQuantized(void* a1, const uint8_t* a2, const int* a3, int (*outPalette)[3]);  // 14103b990
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" float sub_14103bba0(Opaque_14103b290_self* ctx /* src: GUESS (low) */, const BC7BlockEncodeParams* desc /* src: GUESS (low) */, const int* points /* src: GUESS (medium) */, size_t pointCount /* src: GUESS (high) */, const int* paletteSrc /* src: GUESS (low) */) {
     int palette[16][3];  // src: GUESS (medium) interpolated palette entries
     uint8_t paletteCount = 1u << g_ComputeBlockPaletteError_data[20 * static_cast<size_t>((const uint8_t)desc->mode)];  // src: GUESS (medium)
@@ -29,10 +30,10 @@ extern "C" float sub_14103bba0(Opaque_14103b290_self* ctx /* src: GUESS (low) */
         float y = points[1];  // src: GUESS (medium)
         float z = points[2];  // src: GUESS (medium)
 
-        float dx0 = x - p0x;  // src: GUESS (medium)
-        float dy0 = y - p0y;  // src: GUESS (medium)
-        float dz0 = z - p0z;  // src: GUESS (medium)
-        float best = (dy0 * dy0 + dx0 * dx0) + dz0 * dz0;  // src: GUESS (medium) running minimum distance
+        float firstDiffX = x - p0x;  // src: GUESS (medium)
+        float firstDiffY = y - p0y;  // src: GUESS (medium)
+        float firstDiffZ = z - p0z;  // src: GUESS (medium)
+        float best = (firstDiffY * firstDiffY + firstDiffX * firstDiffX) + firstDiffZ * firstDiffZ;  // src: GUESS (medium) running minimum distance
 
         size_t n = paletteCount;  // src: GUESS (medium)
         for (size_t i = 1; i < n; ++i) {

@@ -54,7 +54,7 @@ struct Buf {
 };
 }
 
-extern "C" void sub_140a6e580(Struct_140a6eb30* a1 /* src: GUESS (low) */, Opaque_140a6e580_a2* a2 /* src: GUESS (medium) */) {
+extern "C" void sub_140a6e580(Struct_140a6eb30* a1 /* src: GUESS (low) */, Opaque_140a6e580_a2* catalogRoot /* src: GUESS (medium) */) {
     Creation creation;  // src: GUESS (medium) (JSON root object buffer)
     char nameBuf[48];  // src: GUESS (low) (scratch for key/value text)
     Buf strBuf;  // src: GUESS (medium) (ptr/len/cap string)
@@ -110,7 +110,7 @@ L19:
     Opaque_140a6e580_versionNode* versionNode = (Opaque_140a6e580_versionNode*)Json_Value_at_7d8b0(creation.d, str_Version);  // src: GUESS (low)
     Json_Value_assign(versionNode, textNode);
     JsonValueNode* mergedNode = Json_Value_ctor_7bad0((JsonValueNode*)nameBuf, creation.d);  // src: GUESS (low)
-    Opaque_140a6e580_catalogNode* catalogNode = (Opaque_140a6e580_catalogNode*)Json_Value_at_7d8b0(a2, str_ContentCatalog);  // src: GUESS (low)
+    Opaque_140a6e580_catalogNode* catalogNode = (Opaque_140a6e580_catalogNode*)Json_Value_at_7d8b0(catalogRoot, str_ContentCatalog);  // src: GUESS (low)
     Json_Value_assign(catalogNode, mergedNode);
     if (text) {
         if (MemoryManager_Instance_uiinitFence != 2)

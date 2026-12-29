@@ -52,7 +52,7 @@ struct RegSettingCollection : public SettingCollectionList {
     clib::BSSimpleList<T*> settings;          // 118  BSSimpleList<T*>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD RegSettingCollection* DeletingDtor(unsigned int a2);       // sub_140661ea0
+    SKD_METHOD RegSettingCollection* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140661ea0
     SKD_METHOD unsigned int WriteSetting(char* entry /* src: GUESS (medium) */);     // sub_140ffada0
     SKD_METHOD bool Open();                             // sub_140ffb060
     SKD_METHOD long long LoadSubKey(const char* srcKey /* src: GUESS (medium) */); // sub_140662f00

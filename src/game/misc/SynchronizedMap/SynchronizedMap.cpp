@@ -314,6 +314,7 @@ SynchronizedMap* SynchronizedMap::DeletingDtor___int64(int flags /* src: GUESS (
 }
 
 // sub_140fc4880  name: LockFreeMap<__int64,NiPointer<BSTask> >::AllocateInterface  // src: LE_MAP (?AllocateInterface@?$LockFreeMap@_JV?$NiPointer@VBSTask@@@@@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140fc4880: with the thread alloc tag set to 4, allocate and initialise a 0x48-byte cursor over bucket a2
 // of the table a1 (bucket triples at a1->+8, 3 pointers each); returns it or 0.
 void* SynchronizedMap::CreateBucketIterator(unsigned bucketIndex /* src: GUESS (medium) */) {
@@ -324,15 +325,15 @@ void* SynchronizedMap::CreateBucketIterator(unsigned bucketIndex /* src: GUESS (
     Struct_140fc4880_cursor* cursor = (Struct_140fc4880_cursor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)
     if (cursor) {
         unsigned bucketSlot = bucketIndex * 3;  // src: GUESS (medium) // 3 pointers per bucket
-        Opaque_140fc4880_p2* p2 = (Opaque_140fc4880_p2*)&((Struct_SynchronizedMap_unk08_el*)this->hazardPointers)[(bucketSlot + 2)];  // src: GUESS (medium)
-        Opaque_140fc4880_p1* p1 = (Opaque_140fc4880_p1*)&((Struct_SynchronizedMap_unk08_el*)this->hazardPointers)[(bucketSlot + 1)];  // src: GUESS (medium)
-        Opaque_140fc4880_p0* p0 = (Opaque_140fc4880_p0*)&((Struct_SynchronizedMap_unk08_el*)this->hazardPointers)[bucketSlot];  // src: GUESS (medium)
+        Opaque_140fc4880_p2* bucketThird = (Opaque_140fc4880_p2*)&((Struct_SynchronizedMap_unk08_el*)this->hazardPointers)[(bucketSlot + 2)];  // src: GUESS (medium)
+        Opaque_140fc4880_p1* bucketSecond = (Opaque_140fc4880_p1*)&((Struct_SynchronizedMap_unk08_el*)this->hazardPointers)[(bucketSlot + 1)];  // src: GUESS (medium)
+        Opaque_140fc4880_p0* bucketFirst = (Opaque_140fc4880_p0*)&((Struct_SynchronizedMap_unk08_el*)this->hazardPointers)[bucketSlot];  // src: GUESS (medium)
         cursor->unk28 = 0;
         cursor->unk30 = 0;
         cursor->unk00 = this;
-        cursor->unk08 = p0;
-        cursor->unk10 = p1;
-        cursor->unk18 = p2;
+        cursor->unk08 = bucketFirst;
+        cursor->unk10 = bucketSecond;
+        cursor->unk18 = bucketThird;
         cursor->unk20 = 0;
         cursor->unk38 = 0;
         cursor->unk40 = 0;
@@ -435,7 +436,7 @@ unsigned int SynchronizedMap::Remove(unsigned long long key /* src: GUESS (low) 
 // Opaque_140fc5f40_ctx: an object the code only passes on, never accesses (what sub_140fc4fb0 returns for the map); src: SHAPE (opaque placeholder, class not known)
 struct Opaque_140fc5f40_ctx;
 // sub_140fc5f40  name: LockFreeMap<__int64,NiPointer<BSTask> >::SetAt  // src: LE_MAP (?SetAt@?$LockFreeMap@_JV?$NiPointer@VBSTask@@@@@@UAE_NI_JABV?$NiPointer@VBSTask@@@@_N@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
-unsigned char SynchronizedMap::Lookup(int mode /* src: GUESS (low) */, __int64 a3, __int64 a4, unsigned char a5) {
+unsigned char SynchronizedMap::Lookup(int mode /* src: GUESS (low) */, __int64 keyBits /* src: GUESS (low) */, __int64 payload /* src: GUESS (low) */, unsigned char insertFlag /* src: GUESS (low) */) {
     SKD_FN(140fc5f40);
     struct Release {
         Struct_140fc5f40_v* slot;  // src: GUESS (medium)
@@ -458,7 +459,7 @@ unsigned char SynchronizedMap::Lookup(int mode /* src: GUESS (low) */, __int64 a
     } g;  // src: GUESS (low)
     BSAutoLock_BSSpinLock_ctor((void**)&g.slot, (volatile unsigned long*)&this->lock);
     Opaque_140fc5f40_ctx* ctx = (Opaque_140fc5f40_ctx*)SynchronizedMap_GetOrCreateThreadSlot(this);  // src: GUESS (low)
-    unsigned char result = LockFreeBucketInsert((unsigned long long)ctx, mode, a3, a4, a5);  // src: GUESS (low)
+    unsigned char result = LockFreeBucketInsert((unsigned long long)ctx, mode, keyBits, payload, insertFlag);  // src: GUESS (low)
     return result;
 }
 

@@ -131,16 +131,17 @@ __forceinline void DestroyFunctor(char* f) {
 }
 }
 
-extern "C" void sub_1415e8080(Struct_1415e8080_self* self /* src: GUESS (high) */, long long a2, long long a3, Opaque_1415e8080_a4* a4, Opaque_1415e8080_a5* a5) {
-    UI_panel_Init((char*)self, a2);
-    float c0 = self->unk0C;  // src: GUESS (low)
-    float c1 = self->unk10;  // src: GUESS (low)
-    float nc0 = -c0;  // src: GUESS (low)
-    float nc1 = -c1;  // src: GUESS (low)
-    float v8 = nc0 + c0;  // src: GUESS (low)
-    float v9 = nc0 + self->unk14;  // src: GUESS (low)
-    float v10 = nc1 + self->unk18;  // src: GUESS (low)
-    float v11 = (c1 + nc1) + 50.0f;  // src: GUESS (low)
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1415e8080(Struct_1415e8080_self* self /* src: GUESS (high) */, long long panelBounds /* src: GUESS (medium) */, long long labelText /* src: GUESS (medium) */, Opaque_1415e8080_a4* yesHandler /* src: GUESS (medium) */, Opaque_1415e8080_a5* noHandler /* src: GUESS (medium) */) {
+    UI_panel_Init((char*)self, panelBounds);
+    float leftEdge = self->unk0C;  // src: GUESS (low)
+    float topEdge = self->unk10;  // src: GUESS (low)
+    float negLeft = -leftEdge;  // src: GUESS (low)
+    float negTop = -topEdge;  // src: GUESS (low)
+    float leftInset = negLeft + leftEdge;  // src: GUESS (low)
+    float rightInset = negLeft + self->unk14;  // src: GUESS (low)
+    float bottomInset = negTop + self->unk18;  // src: GUESS (low)
+    float topInset = (topEdge + negTop) + 50.0f;  // src: GUESS (low)
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -148,10 +149,10 @@ extern "C" void sub_1415e8080(Struct_1415e8080_self* self /* src: GUESS (high) *
     UI_Text2* bg = (UI_Text2*)(mem ? UI_Text2_Init(mem) : 0);  // src: GUESS (medium)
     self->unkA8 = bg;
     float rect[4];  // src: GUESS (medium)
-    rect[0] = v8 + 100.0f;
-    rect[1] = v11;
-    rect[2] = v9 - 100.0f;
-    rect[3] = v10 - 300.0f;
+    rect[0] = leftInset + 100.0f;
+    rect[1] = topInset;
+    rect[2] = rightInset - 100.0f;
+    rect[3] = bottomInset - 300.0f;
     ((void (*)(char*, float*))(*(void***)bg)[8])((char*)bg, rect);
 
     Struct_1415e8080_w* w = (Struct_1415e8080_w*)self->unkA8;  // src: GUESS (medium)
@@ -174,7 +175,7 @@ extern "C" void sub_1415e8080(Struct_1415e8080_self* self /* src: GUESS (high) *
         ResetField((char*)w, 0xE0);
         w->unkE0 = 0;
     }
-    sub_141608c20((char*)self->unkA8, a3);
+    sub_141608c20((char*)self->unkA8, labelText);
     AppendChild((char*)self, (char*)self->unkA8);
 
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -195,19 +196,19 @@ extern "C" void sub_1415e8080(Struct_1415e8080_self* self /* src: GUESS (high) *
     float t = im->unk10;  // src: GUESS (low)
     float nt = -t;  // src: GUESS (low)
     float h = nt + im->unk18;  // src: GUESS (low)
-    float y0 = v10 - 360.0f;  // src: GUESS (low)
-    float y = (nt + t) + y0;  // src: GUESS (low)
-    float x2 = v9 - 80.0f;  // src: GUESS (low)
-    float y1 = y0 + h;  // src: GUESS (low)
+    float imageBaseY = bottomInset - 360.0f;  // src: GUESS (low)
+    float y = (nt + t) + imageBaseY;  // src: GUESS (low)
+    float imageRight = rightInset - 80.0f;  // src: GUESS (low)
+    float imageBottom = imageBaseY + h;  // src: GUESS (low)
     rect[0] = 80.0f;
     rect[1] = y;
-    rect[2] = x2;
-    rect[3] = y1;
+    rect[2] = imageRight;
+    rect[3] = imageBottom;
     if (im->unk00 == (void*)UI_image2_vftable) {
         im->unk0C = 80.0f;
         im->unk10 = y;
-        im->unk14 = x2;
-        im->unk18 = y1;
+        im->unk14 = imageRight;
+        im->unk18 = imageBottom;
     } else {
         ((void (*)(char*, float*))(((void**)im->unk00))[8])((char*)im, rect);
     }
@@ -218,23 +219,23 @@ extern "C" void sub_1415e8080(Struct_1415e8080_self* self /* src: GUESS (high) *
     cl.fn = (void*)&sub_1415e7ee0;
     cl.self = self;
     cl.impl = &cl;
-    Opaque_1415e8080_s1* s1 = (Opaque_1415e8080_s1*)StringInternMap_GetOrInsert(str_Yes);  // src: GUESS (medium)
-    float f1x = v8 + 220.0f;  // src: GUESS (low)
-    float f1y = v10 - 240.0f;  // src: GUESS (low)
-    sub_141607770((char*)self, f1x, f1y, 200.0f, 0, s1, &cl);
+    Opaque_1415e8080_s1* yesLabel = (Opaque_1415e8080_s1*)StringInternMap_GetOrInsert(str_Yes);  // src: GUESS (medium)
+    float f1x = leftInset + 220.0f;  // src: GUESS (low)
+    float f1y = bottomInset - 240.0f;  // src: GUESS (low)
+    sub_141607770((char*)self, f1x, f1y, 200.0f, 0, yesLabel, &cl);
 
     cl.vt = std_DialogYesNo_Ptr_void_vftable;
     cl.fn = (void*)&sub_1415e7eb0;
     cl.self = self;
     cl.impl = &cl;
-    Opaque_1415e8080_s2* s2 = (Opaque_1415e8080_s2*)StringInternMap_GetOrInsert(str_No);  // src: GUESS (medium)
-    float f2x = v9 - 420.0f;  // src: GUESS (low)
-    sub_141607770((char*)self, f2x, f1y, 200.0f, 0, s2, &cl);
+    Opaque_1415e8080_s2* noLabel = (Opaque_1415e8080_s2*)StringInternMap_GetOrInsert(str_No);  // src: GUESS (medium)
+    float f2x = rightInset - 420.0f;  // src: GUESS (low)
+    sub_141607770((char*)self, f2x, f1y, 200.0f, 0, noLabel, &cl);
 
     if (g_UIPageManager_SetPageState_flag)
         UIListMenu_SetSelectedIndex((char*)self, 0);
-    std_function_assign_2d340(&self->unkC8, a4);
-    std_function_assign_2d340(&self->unk108, a5);
-    DestroyFunctor((char*)a4);
-    DestroyFunctor((char*)a5);
+    std_function_assign_2d340(&self->unkC8, yesHandler);
+    std_function_assign_2d340(&self->unk108, noHandler);
+    DestroyFunctor((char*)yesHandler);
+    DestroyFunctor((char*)noHandler);
 }

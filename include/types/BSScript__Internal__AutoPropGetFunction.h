@@ -75,7 +75,7 @@ struct BSScript__Internal__AutoPropGetFunction : public BSScript__IFunction {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char** GetStringValue(void* unusedArg /* src: GUESS (low) */, char** dest /* src: GUESS (medium) */, void** outPtr /* src: GUESS (low) */); // sub_1414d6aa0
-    SKD_METHOD long long Run(long long* ctx /* src: GUESS (low) */, SkyrimScript__Logger* a3 /* src: GUESS (low) */); // sub_1414d6b60
+    SKD_METHOD long long Run(long long* ctx /* src: GUESS (low) */, SkyrimScript__Logger* logger /* src: GUESS (low) */); // sub_1414d6b60
     SKD_METHOD char GetPropertyName(__int64 unused2 /* src: GUESS (low) */, char** outName /* src: GUESS (medium) out-param assigned the fetched value */); // sub_1414d6d60
     SKD_METHOD BSScript__Internal__AutoPropGetFunction* Destruct_1414d7190(char deleteFlags /* src: GUESS (medium) */); // sub_1414d7190
 };

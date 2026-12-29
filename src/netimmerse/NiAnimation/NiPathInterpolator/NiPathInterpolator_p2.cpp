@@ -229,6 +229,7 @@ void* NiPathInterpolator::GenPathInterp(void* out__p, int key0 /* src: GUESS (lo
 }
 
 // sub_140f65b70  name: NiPathInterpolator::CalcRefFrame  // src: LE_MAP (?CalcRefFrame@NiPathInterpolator@@IAEXIIMAAVNiMatrix3@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f65b70: NiPathInterpolator -- compute the path reference frame (rotation, NiMatrix3) at normalized time t
 // between keys ui1/ui2. Path data at +0x28 {+0x10 numKeys, +0x18 keys, +0x20 keyType, +0x24 keySize}; flags byte +0x18
 // (0x2 open/closed curve, 0x4 follow, 0x8 bank, 0x40 flip), +0x44 max bank angle, +0x48 smoothing, +0x4c follow axis
@@ -253,8 +254,8 @@ float* NiPathInterpolator::CalcRefFrame(unsigned int keyIdx1 /* src: GUESS (medi
             float N[3] = {0.0f, 0.0f, 0.0f};
             float B[3] = {0.0f, 0.0f, 0.0f};
             float curv;
-            // matrix columns: col0 (m00,m10,m20), col1 (m01,m11,m21), col2 (m02,m12,m22)
-            float m00, m10, m20, m01, m11, m21, m02, m12, m22;
+            // matrix columns: col0 (frameXx,m10,m20), col1 (m01,m11,m21), col2 (m02,m12,m22)
+            float frameXx, m10, m20, m01, m11, m21, m02, m12, m22;
 
             if (*(unsigned char*)&this->flags & 4) {
                 NiPosKey_CoordinateFrame(t, key1, key2, keyType, T, N, B, &curv);
@@ -270,35 +271,35 @@ float* NiPathInterpolator::CalcRefFrame(unsigned int keyIdx1 /* src: GUESS (medi
                         if (!(*(unsigned char*)&this->flags & 2) && keyIdx2 == last)
                             keyIdx2 = 0;
                         if (keyIdx2 < last) {
-                            float a0 = ((1.0f - t) + s) * (0.5f / s);  // src: GUESS (low) (blend weight)
-                            float b0 = 1.0f - a0;  // src: GUESS (low) (blend weight)
+                            float nextWeight = ((1.0f - t) + s) * (0.5f / s);  // src: GUESS (low) (blend weight)
+                            float currentWeight = 1.0f - nextWeight;  // src: GUESS (low) (blend weight)
                             NiPosKey_CoordinateFrame(oneMinusS, key1, key2, keyType, sT, N, B, &curv);
                             NiPosKey_CoordinateFrame(this->smoothing, (long long)(keys + (unsigned int)(keySize * keyIdx2)),
                                                      (long long)(keys + (unsigned int)((keyIdx2 + 1) * keySize)), keyType, sT, N2,
                                                      B, &curv2);
-                            N[0] = N2[0] * b0 + N[0] * a0;
-                            N[1] = N2[1] * b0 + N[1] * a0;
-                            N[2] = N2[2] * b0 + N[2] * a0;
+                            N[0] = N2[0] * currentWeight + N[0] * nextWeight;
+                            N[1] = N2[1] * currentWeight + N[1] * nextWeight;
+                            N[2] = N2[2] * currentWeight + N[2] * nextWeight;
                             NiPoint3_Unitize(N);
-                            curv = curv2 * b0 + a0 * curv;
+                            curv = curv2 * currentWeight + nextWeight * curv;
                             smoothed = true;
                         }
                     } else if (!(t > s)) {
                         if (!(*(unsigned char*)&this->flags & 2) && keyIdx1 == 0)
                             keyIdx1 = numKeys - 1;
                         if (keyIdx1 >= 1) {
-                            float a1 = (s - t) * (0.5f / s);  // src: GUESS (low) (blend weight)
-                            float b1 = 1.0f - a1;  // src: GUESS (low) (blend weight)
+                            float prevWeight = (s - t) * (0.5f / s);  // src: GUESS (low) (blend weight)
+                            float ownWeight = 1.0f - prevWeight;  // src: GUESS (low) (blend weight)
                             NiPosKey_CoordinateFrame(s, key1, key2, keyType, sT, N, B, &curv);
                             NiPosKey_CoordinateFrame(1.0f - this->smoothing,
                                                      (long long)(keys + (unsigned int)((keyIdx1 - 1) * keySize)),
                                                      (long long)(keys + (unsigned int)(keySize * keyIdx1)), keyType, sT, N2, B,
                                                      &curv2);
-                            N[0] = N2[0] * a1 + N[0] * b1;
-                            N[1] = N2[1] * a1 + N[1] * b1;
-                            N[2] = N2[2] * a1 + N[2] * b1;
+                            N[0] = N2[0] * prevWeight + N[0] * ownWeight;
+                            N[1] = N2[1] * prevWeight + N[1] * ownWeight;
+                            N[2] = N2[2] * prevWeight + N[2] * ownWeight;
                             NiPoint3_Unitize(N);
-                            curv = curv2 * a1 + b1 * curv;
+                            curv = curv2 * prevWeight + ownWeight * curv;
                             smoothed = true;
                         }
                     }
@@ -308,7 +309,7 @@ float* NiPathInterpolator::CalcRefFrame(unsigned int keyIdx1 /* src: GUESS (medi
                     B[1] = N[0] * T[2] - N[2] * T[0];
                     B[2] = N[1] * T[0] - N[0] * T[1];
                 }
-                m00 = T[0];
+                frameXx = T[0];
                 m10 = T[1];
                 m20 = T[2];
                 m01 = -N[0];
@@ -331,7 +332,7 @@ float* NiPathInterpolator::CalcRefFrame(unsigned int keyIdx1 /* src: GUESS (medi
                     ny = inv * cy;
                     nz = inv * cz;
                 }
-                m00 = T[0];
+                frameXx = T[0];
                 m10 = T[1];
                 m20 = T[2];
                 m01 = nx;
@@ -344,7 +345,7 @@ float* NiPathInterpolator::CalcRefFrame(unsigned int keyIdx1 /* src: GUESS (medi
 
             unsigned char flags = *(unsigned char*)&this->flags;
             if (flags & 0x40) {
-                m00 = -m00;
+                frameXx = -frameXx;
                 m10 = -m10;
                 m20 = -m20;
                 m01 = -m01;
@@ -353,24 +354,24 @@ float* NiPathInterpolator::CalcRefFrame(unsigned int keyIdx1 /* src: GUESS (medi
             }
             short axis = this->followAxis;  // src: GUESS (medium) (follow axis index)
             if (axis == 1) {
-                float c0 = m00, c1 = m10, c2 = m20;
-                m00 = -m01;
+                float savedFirst = frameXx, c1 = m10, c2 = m20;
+                frameXx = -m01;
                 m10 = -m11;
                 m20 = -m21;
-                m01 = c0;
+                m01 = savedFirst;
                 m11 = c1;
                 m21 = c2;
             } else if (axis == 2) {
-                float c0 = m00, c1 = m10, c2 = m20;
-                m00 = -m02;
+                float savedFirst = frameXx, c1 = m10, c2 = m20;
+                frameXx = -m02;
                 m10 = -m12;
                 m20 = -m22;
-                m02 = c0;
+                m02 = savedFirst;
                 m12 = c1;
                 m22 = c2;
             }
 
-            M[0] = m00;
+            M[0] = frameXx;
             M[1] = m01;
             M[2] = m02;
             M[3] = m10;
@@ -403,9 +404,9 @@ float* NiPathInterpolator::CalcRefFrame(unsigned int keyIdx1 /* src: GUESS (medi
                 float q = xyC - sz;
                 float v = sx + yzC;
                 float w = yzC - sx;
-                M[0] = (m00 * a + m10 * p) + m20 * r;
-                M[3] = (m10 * b + m00 * q) + m20 * v;
-                M[6] = (m10 * w + m00 * u) + m20 * d;
+                M[0] = (frameXx * a + m10 * p) + m20 * r;
+                M[3] = (m10 * b + frameXx * q) + m20 * v;
+                M[6] = (m10 * w + frameXx * u) + m20 * d;
                 M[1] = (m01 * a + m11 * p) + m21 * r;
                 M[4] = (m11 * b + m01 * q) + m21 * v;
                 M[7] = (m11 * w + m01 * u) + m21 * d;

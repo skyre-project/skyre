@@ -163,6 +163,7 @@ CombatMagicCasterBoundItem* CombatMagicCasterBoundItem::DeletingDtor(unsigned in
 }
 
 // sub_140836c00  name: CombatMagicCasterBoundItem::CheckShouldEquip  // src: LE_MAP (?CheckShouldEquip@CombatMagicCasterBoundItem@@SA_NPBVCombatController@@PBVCombatInventoryItemMagic@@@Z, matched by call graph: the one unmatched callee of a matched caller)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140836c00: validates a candidate pair via callee checks and a float threshold test, returns bool.
 // static
 bool CombatMagicCasterBoundItem::CheckShouldEquip(CombatController* apCombatController /* name src: FO4_PDB */, CombatInventoryItemMagicT* apMagicItem /* name src: FO4_PDB */) {
@@ -182,21 +183,21 @@ bool CombatMagicCasterBoundItem::CheckShouldEquip(CombatController* apCombatCont
         unsigned handleIdCopy = handleId;  // src: GUESS (low)
         Actor* handleTargetCopy = handleTarget;  // src: GUESS (low)
         Struct_140836c00_heldRef* heldRef = 0;  // src: GUESS (medium)
-        // splitlocal_fix: retail stack record rsp+0x38..0x48 {v17 +0x0, v18 +0x8} as ONE object (were separate locals)
+        // splitlocal_fix: retail stack record rsp+0x38..0x48 {resolvedObj +0x0, targetCopy +0x8} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v17[0x8 + 0x10];
         using slf_v17_t0 = long long;
-        slf_v17_t0& v17 = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x8 + 0x0);
-        static_assert(sizeof(slf_v17_t0) <= 0x8, "splitlocal_fix: v17 overruns its retail slot");
+        slf_v17_t0& resolvedObj = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x8 + 0x0);
+        static_assert(sizeof(slf_v17_t0) <= 0x8, "splitlocal_fix: resolvedObj overruns its retail slot");
         using slf_v17_t1 = long long;
-        slf_v17_t1& v18 = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x8 + 0x8);
-        static_assert(sizeof(slf_v17_t1) <= 0x8, "splitlocal_fix: v18 overruns its retail slot");
-        v17 = 0;
+        slf_v17_t1& targetCopy = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x8 + 0x8);
+        static_assert(sizeof(slf_v17_t1) <= 0x8, "splitlocal_fix: targetCopy overruns its retail slot");
+        resolvedObj = 0;
         if (handleId) {
-            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleIdCopy, &v17);
-            heldRef = (Struct_140836c00_heldRef*)v17;
-            handleTarget = (Actor*)v17;
+            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleIdCopy, &resolvedObj);
+            heldRef = (Struct_140836c00_heldRef*)resolvedObj;
+            handleTarget = (Actor*)resolvedObj;
         }
-        v18 = (long long)handleTarget;
+        targetCopy = (long long)handleTarget;
         MagicItem* targetKey = apMagicItem->GetMagic();  // src: GUESS (low)
         if (!CombatMagicCaster_CheckAlreadyCast_338f0(handleTarget, targetKey) && CombatMagicCaster_CheckTargetValid_33780(apCombatController, handleTarget, apMagicItem)) {
             Effect* targetHolder = apMagicItem->effect;  // src: GUESS (low)

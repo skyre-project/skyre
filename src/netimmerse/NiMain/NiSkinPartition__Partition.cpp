@@ -397,6 +397,7 @@ void NiSkinPartition__Partition::SaveBinary(NiStream* stream /* src: GUESS (high
 }
 
 // sub_140f07f70  name: NiSkinPartition::Partition::IsEqual  // src: FO4_PDB (?IsEqual@Partition@NiSkinPartition@@QEAA_NAEBV12@@Z, matched within its source file (tools: small pool), confidence: medium: score 14.5, gap 14.5)
+// locals: src: GUESS (confidence: medium) (named from their use)
 bool NiSkinPartition__Partition::IsEqual(void* rhs__p) {
     SKD_FN(140f07f70);
     Struct_140f075f0* self /* src: GUESS (medium) */ = (Struct_140f075f0*)this;
@@ -404,30 +405,30 @@ bool NiSkinPartition__Partition::IsEqual(void* rhs__p) {
     // Offsets are used as raw bytes: the NiSkinPartition header layout does not match these accesses.
     unsigned short bp = self->unk38;  // src: GUESS (low)
     if (bp != rhs->unk38) return false;
-    unsigned short r14 = self->unk3A;  // src: GUESS (low)
-    if (r14 != rhs->unk3A) return false;
+    unsigned short triangleCount = self->unk3A;  // src: GUESS (low)
+    if (triangleCount != rhs->unk3A) return false;
     unsigned short ax = self->unk3C;  // src: GUESS (low)
     if (ax != rhs->unk3C) return false;
     unsigned short si = self->unk3E;  // src: GUESS (low)
     if (si != rhs->unk3E) return false;
-    unsigned short r15 = self->unk40;  // src: GUESS (low)
-    if (r15 != rhs->unk40) return false;
+    unsigned short bonesPerVertex = self->unk40;  // src: GUESS (low)
+    if (bonesPerVertex != rhs->unk40) return false;
     if (crt_memcmp((const void*)self->unk08, rhs->unk08, (size_t)ax * 2) != 0) return false;
     if (crt_memcmp((const void*)self->unk18, rhs->unk18, (size_t)bp * 2) != 0) return false;
-    if (crt_memcmp((const void*)self->unk10, rhs->unk10, (size_t)(unsigned short)r15 * bp * 4) != 0) return false;
+    if (crt_memcmp((const void*)self->unk10, rhs->unk10, (size_t)(unsigned short)bonesPerVertex * bp * 4) != 0) return false;
     if (si) {
         if (crt_memcmp((const void*)self->unk30, rhs->unk30, (size_t)si * 2) != 0) return false;
         unsigned int n = NiSkinPartition_Partition_GetStripLengthSum(self);  // src: GUESS (low)
         if (crt_memcmp((const void*)self->unk28, rhs->unk28, (size_t)n * 2) != 0) return false;
     } else {
         // Without the extra index list, compare the fixed 6-byte records instead.
-        if (crt_memcmp((const void*)self->unk28, rhs->unk28, (size_t)r14 * 6) != 0) return false;
+        if (crt_memcmp((const void*)self->unk28, rhs->unk28, (size_t)triangleCount * 6) != 0) return false;
     }
     // Optional trailing block: both must be null or both non-null, and equal when present.
     const Opaque_140f07200_ptr20* lhsTail = (Opaque_140f07200_ptr20*)*(const void**)&self->unk20;  // src: GUESS (low)
     const void* rhsTail = rhs->unk20;  // src: GUESS (low)
     return (lhsTail == nullptr) == (rhsTail == nullptr) &&
-           (!lhsTail || crt_memcmp(lhsTail, rhsTail, (size_t)bp * r15) == 0);
+           (!lhsTail || crt_memcmp(lhsTail, rhsTail, (size_t)bp * bonesPerVertex) == 0);
 }
 
 // sub_140f08160  name: NiSkinPartition::Partition::GetStripLengthSum  // src: LE_MAP (?GetStripLengthSum@Partition@NiSkinPartition@@QBEIXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

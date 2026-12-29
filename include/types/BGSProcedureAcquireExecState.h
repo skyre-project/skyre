@@ -64,7 +64,7 @@ struct BGSProcedureAcquireExecState : public BGSTypedItem {
     SKD_METHOD void InitLoadGame();                     // sub_14045e970
     SKD_METHOD BGSProcedureAcquireExecState* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_14045ec90
     SKD_METHOD void** Destruct();                       // sub_14045e1f0
-    SKD_METHOD unsigned char SetTargetIfValid(BGSPackageDataObjectList* a2, void** a3, unsigned char a4, unsigned char a5, unsigned char a6);   // sub_14045e340
+    SKD_METHOD unsigned char SetTargetIfValid(BGSPackageDataObjectList* targetList /* src: GUESS (medium) */, void** actorSlot /* src: GUESS (medium) */, unsigned char a4, unsigned char a5, unsigned char a6);   // sub_14045e340
 };
 
 static_assert(sizeof(BGSProcedureAcquireExecState) == 0x48, "BGSProcedureAcquireExecState layout");

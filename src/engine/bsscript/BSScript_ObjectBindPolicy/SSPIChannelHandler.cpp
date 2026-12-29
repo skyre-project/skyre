@@ -179,11 +179,12 @@ struct CallbackTemp {
 }
 
 // sub_1414812c0  name: SSPIChannelHandler::SSPIChannelHandler  // src: GUESS (confidence: medium) (constructor writing many vtables, sets up subobjects, fails on missing Secur32.dll)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Reconstructed sub_1414812c0: Secur32/SSPI channel handler constructor
-char* SSPIChannelHandler::Construct_1414812c0(void* a2__p, void* a3) {
+char* SSPIChannelHandler::Construct_1414812c0(void* a2__p, void* provider /* src: GUESS (low) */) {
     SKD_FN(1414812c0);
     Struct_1414812c0_self* self = (Struct_1414812c0_self*)this;
-    Struct_1414812c0_a2* a2 = (Struct_1414812c0_a2*)a2__p;
+    Struct_1414812c0_a2* options = (Struct_1414812c0_a2*)a2__p;
     bnet_TaskList_ctor((char*)self);
     self->unk00 = vtbl_141ae6418;
     self->unk18 = vtbl_141ae6468;
@@ -240,8 +241,8 @@ char* SSPIChannelHandler::Construct_1414812c0(void* a2__p, void* a3) {
     buf_obj->unk1020 = 0;
     buf_obj->unk1028 = 0;
 
-    self->unk1238 = a2->unk00;
-    (*(void (**)(void*, void*))(*(char**)a3 + 0x18))(a3, &self->unk1240);
+    self->unk1238 = options->unk00;
+    (*(void (**)(void*, void*))(*(char**)provider + 0x18))(provider, &self->unk1240);
 
     self->unk1250 = 0;
     self->unk1258 = 0;

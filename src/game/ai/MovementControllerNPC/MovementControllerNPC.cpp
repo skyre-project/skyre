@@ -1218,6 +1218,7 @@ void MovementControllerNPC::Init() {
 }
 
 // sub_140795350  name: MovementControllerNPC::SelectIdle  // src: LE_MAP (?SelectIdle@MovementControllerNPC@@UAE_NABUIdleSelectionMovementData@@AAUISelectIdleFilter@@AAUIdleResultMovementData@@@Z, matched by vtable slot 0x1 of MovementControllerNPC (+0x130))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140795350 — queries and selects furniture/marker entry points and initializes animation graph data
 unsigned int MovementControllerNPC::SelectIdle(unsigned int* selector /* src: GUESS (medium) */, ISelectIdleFilter* chooser /* src: GUESS (low) */, Opaque_140795350_outEntry* outEntry /* src: GUESS (medium) */) {
     SKD_FN(140795350);
@@ -1311,9 +1312,9 @@ unsigned int MovementControllerNPC::SelectIdle(unsigned int* selector /* src: GU
                     bool ok = sub_1403b9a20((char*)self->unk88, &subArr, &arr20, 0xFFFFFFFF);
                     if (*selector == 1) {
                         if (!ok) {
-                            BGSKeyword* s62 = (BGSKeyword*)BGSDefaultObjectManager_GetDefaultObject(0x62);
-                            char* n62 = TESIdleManager_GetIdleToPlay_b91d0(TESIdleManager_pInstance, (char*)self->unk88, 0, s62);
-                            if (!n62)
+                            BGSKeyword* fallbackKeyword = (BGSKeyword*)BGSDefaultObjectManager_GetDefaultObject(0x62);
+                            char* fallbackIdle = TESIdleManager_GetIdleToPlay_b91d0(TESIdleManager_pInstance, (char*)self->unk88, 0, fallbackKeyword);
+                            if (!fallbackIdle)
                                 goto pop_entry;
                             bool insOk;
                             {
@@ -1321,22 +1322,22 @@ unsigned int MovementControllerNPC::SelectIdle(unsigned int* selector /* src: GU
                                 insOk = BSTArrayBase_InsertUninitialized(&subArr.base.size, (void**)&fn, (char*)subArr.alloc.data, subArr.alloc.cap, 0, 8);
                             }
                             if (insOk)
-                                *(char**)subArr.alloc.data = n62;
+                                *(char**)subArr.alloc.data = fallbackIdle;
                             ok = sub_1403b9a20((char*)self->unk88, &subArr, &arr20, 0xFFFFFFFF);
                             if (!ok)
                                 goto pop_entry;
                             cur->flag60 = 1;
                         } else {
-                            BGSKeyword* s61 = (BGSKeyword*)BGSDefaultObjectManager_GetDefaultObject(0x61);
-                            char* n61 = TESIdleManager_GetIdleToPlay_b91d0(TESIdleManager_pInstance, (char*)self->unk88, 0, s61);
-                            if (n61) {
+                            BGSKeyword* primaryKeyword = (BGSKeyword*)BGSDefaultObjectManager_GetDefaultObject(0x61);
+                            char* primaryIdle = TESIdleManager_GetIdleToPlay_b91d0(TESIdleManager_pInstance, (char*)self->unk88, 0, primaryKeyword);
+                            if (primaryIdle) {
                                 bool insOk;
                                 {
                                     IAllocatorFunctor_140795350 fn(&subArr.alloc);
                                     insOk = BSTArrayBase_InsertUninitialized(&subArr.base.size, (void**)&fn, (char*)subArr.alloc.data, subArr.alloc.cap, 0, 8);
                                 }
                                 if (insOk)
-                                    *(char**)subArr.alloc.data = n61;
+                                    *(char**)subArr.alloc.data = primaryIdle;
                                 if (!sub_1403b9a20((char*)self->unk88, &subArr, &arr20, 0xFFFFFFFF))
                                     cur->flag60 = 1;
                             }
@@ -1357,18 +1358,18 @@ unsigned int MovementControllerNPC::SelectIdle(unsigned int* selector /* src: GU
                         BSFixedString_assign_b11e0(&cur->str, (char**)&nodeElem->unk50);
                         if (ecOk) {
                             float baseAngle = cur->f[18];  // src: GUESS (low)
-                            FixedStrings* g1 = FixedStrings_GetSingleton();
-                            if (!sub_1405481b0((char*)&arr20, &g1->pathTweenerStart, &cur->f[19]))
+                            FixedStrings* startNames = FixedStrings_GetSingleton();
+                            if (!sub_1405481b0((char*)&arr20, &startNames->pathTweenerStart, &cur->f[19]))
                                 cur->f[19] = 0.0f;
-                            FixedStrings* g2 = FixedStrings_GetSingleton();
-                            float v38;
-                            if (sub_1405481b0((char*)&arr20, &g2->pathTweenerEnd, &cur->f[20])) {
-                                v38 = cur->f[20];
+                            FixedStrings* endNames = FixedStrings_GetSingleton();
+                            float endTime;
+                            if (sub_1405481b0((char*)&arr20, &endNames->pathTweenerEnd, &cur->f[20])) {
+                                endTime = cur->f[20];
                             } else {
-                                v38 = baseAngle - fTweenerAnimDurationOffset_Pathfinding;
-                                cur->f[20] = v38;
+                                endTime = baseAngle - fTweenerAnimDurationOffset_Pathfinding;
+                                cur->f[20] = endTime;
                             }
-                            if (v38 <= cur->f[19]) {
+                            if (endTime <= cur->f[19]) {
                                 cur->f[19] = 0.0f;
                                 cur->f[20] = baseAngle - fTweenerAnimDurationOffset_Pathfinding;
                             }
@@ -1419,19 +1420,19 @@ done_reset:
     rb.z1 = 0;
     rb.z2 = 0;
     rb.z3 = 0;
-    float f0 = NiPoint3_ZERO;
+    float zero = NiPoint3_ZERO;
     float f1 = g_HighProcessData_ctor_float;
     float f2 = g_HighProcessData_ctor_float_2;
-    rb.f[0] = f0;
+    rb.f[0] = zero;
     rb.f[1] = f1;
     rb.f[2] = f2;
-    rb.f[3] = f0;
+    rb.f[3] = zero;
     rb.f[4] = f1;
     rb.f[5] = f2;
-    rb.f[6] = f0;
+    rb.f[6] = zero;
     rb.f[7] = f1;
     rb.f[8] = f2;
-    rb.f[9] = f0;
+    rb.f[9] = zero;
     rb.f[10] = f1;
     rb.f[11] = f2;
     sub_140702ee0(objF8, &rb);
@@ -1511,6 +1512,7 @@ long long MovementControllerNPC::UnregisterInterface() {
 }
 
 // sub_140795eb0  name: MovementControllerNPC::GetAnimationAverageRotationSpeed  // src: LE_MAP (?GetAnimationAverageRotationSpeed@MovementControllerNPC@@UBE_NABUIdleResultMovementData@@AAVNiPoint3@@@Z, matched by vtable slot 0x2 of MovementControllerNPC (+0x130))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140795eb0: sample the rigid-body path in a2 (via the scrap array filled by sub_1405477a0 and
 // sub_140547cf0) to get a quaternion, convert it to Euler angles (sub_140edf800), wrap them to [-pi, pi]
 // and write the per-second angular velocity ((euler + (a2 euler - euler)) / dt * 0.5) into a3[0..2].
@@ -1533,17 +1535,17 @@ unsigned int MovementControllerNPC::GetInterface(float* state /* src: GUESS (low
         float q[4];
         if (dt > 0.0f && (unsigned char)AnimationSystemUtils_GetAnimationDataAtTime((long long)&scrap, dt, pos, q)) {
             ok = true;
-            float q0 = q[0], q1 = q[1], q2 = q[2], q3 = q[3];
-            float t1 = q1 * 2.0f, t2 = q2 * 2.0f, t3 = q3 * 2.0f;
-            float a_01 = q0 * t1;
-            float a_02 = q0 * t2;
-            float a_03 = q0 * t3;
-            float b_11 = q1 * t1;
-            float b_12 = q1 * t2;
-            float b_13 = q1 * t3;
-            float c_22 = q2 * t2;
-            float c_23 = q2 * t3;
-            float d_33 = q3 * t3;
+            float quatW = q[0], q1 = q[1], q2 = q[2], q3 = q[3];
+            float doubleX = q1 * 2.0f, doubleY = q2 * 2.0f, doubleZ = q3 * 2.0f;
+            float a_01 = quatW * doubleX;
+            float a_02 = quatW * doubleY;
+            float a_03 = quatW * doubleZ;
+            float b_11 = q1 * doubleX;
+            float b_12 = q1 * doubleY;
+            float b_13 = q1 * doubleZ;
+            float c_22 = q2 * doubleY;
+            float c_23 = q2 * doubleZ;
+            float d_33 = q3 * doubleZ;
             float rotMat[9];  // src: GUESS (medium)
             rotMat[0] = 1.0f - (d_33 + c_22);
             rotMat[3] = b_12 + a_03;
@@ -1558,18 +1560,18 @@ unsigned int MovementControllerNPC::GetInterface(float* state /* src: GUESS (low
             float euler[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium)
             NiMatrix3_ToEulerAnglesZXY(rotMat, &euler[2], &euler[0], &euler[1]);
 
-            float w0 = wrapAngle(euler[0]);
-            float w1 = wrapAngle(euler[1]);
-            float w2 = wrapAngle(euler[2]);
+            float eulerX = wrapAngle(euler[0]);
+            float eulerY = wrapAngle(euler[1]);
+            float eulerZ = wrapAngle(euler[2]);
             float invDt = 1.0f / dt;  // src: GUESS (medium)
-            w1 = w1 * invDt;
-            w2 = w2 * invDt;
-            float d0 = wrapAngle(state[3] - euler[0]);
-            float d1 = wrapAngle(state[4] - euler[1]);
-            float d2 = wrapAngle(state[5] - euler[2]);
-            angVel[0] = ((w0 + d0) * invDt) * 0.5f;
-            angVel[1] = ((d1 * invDt) + w1) * 0.5f;
-            angVel[2] = ((d2 * invDt) + w2) * 0.5f;
+            eulerY = eulerY * invDt;
+            eulerZ = eulerZ * invDt;
+            float deltaX = wrapAngle(state[3] - euler[0]);
+            float deltaY = wrapAngle(state[4] - euler[1]);
+            float deltaZ = wrapAngle(state[5] - euler[2]);
+            angVel[0] = ((eulerX + deltaX) * invDt) * 0.5f;
+            angVel[1] = ((deltaY * invDt) + eulerY) * 0.5f;
+            angVel[2] = ((deltaZ * invDt) + eulerZ) * 0.5f;
         }
     }
 
@@ -2193,7 +2195,7 @@ void MovementControllerNPC::ClearPlannerDirectControl() {
 // sub_140798d30  name: MovementControllerNPC::PostWarpToMessage  // src: LE_MAP (?PostWarpToMessage@MovementControllerNPC@@EAEXABVBSPathingLocation@@ABVNiPoint3@@@Z, matched by vtable slot 0x1 of MovementControllerNPC (+0x120))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Lock-guarded BSTArray insert of a 64-byte record; releases the recursive guard on exit.
-unsigned MovementControllerNPC::PostWarpToMessage(void* a2, unsigned* a3) {
+unsigned MovementControllerNPC::PostWarpToMessage(void* location /* src: GUESS (medium) */, unsigned* vector /* src: GUESS (medium) */) {
     SKD_FN(140798d30);
     // `this` is the IMovementMessageInterface sub-object at +0x120 (retail: MovementControllerNPC's vtable for IMovementMessageInterface, slot 0x1); the object is `outer`
     MovementControllerNPC* outer = reinterpret_cast<MovementControllerNPC*>(reinterpret_cast<char*>(this) - 0x120);
@@ -2201,18 +2203,18 @@ unsigned MovementControllerNPC::PostWarpToMessage(void* a2, unsigned* a3) {
     GuardHolder g;
     BSAutoLock_BSSpinLock_ctor(&g.p, &outer->messageLock);
     int unk3C = outer->messagesA.size;
-    void* v10[2];
-    v10[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    v10[1] = &outer->unk170;
-    unsigned result = BSTArrayBase_AddUninitialized(&outer->unk180, (IAllocatorFunctor_140795350*)v10,
+    void* allocator[2];
+    allocator[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocator[1] = &outer->unk170;
+    unsigned result = BSTArrayBase_AddUninitialized(&outer->unk180, (IAllocatorFunctor_140795350*)allocator,
                                                     *(unsigned*)&outer->unk178, 0x40);
-    v10[0] = BSTArrayBase_IAllocatorFunctor_vftable;
+    allocator[0] = BSTArrayBase_IAllocatorFunctor_vftable;
     if (result != 0xFFFFFFFF) {
         Struct_140798d30_v8* dst = &((Struct_140798d30_v8*)outer->unk170)[(unsigned long long)result];
-        BSPathingLocation_ctor_b6600(dst, a2);
-        dst->unk30 = a3[0];
-        dst->unk34 = a3[1];
-        result = a3[2];
+        BSPathingLocation_ctor_b6600(dst, location);
+        dst->unk30 = vector[0];
+        dst->unk34 = vector[1];
+        result = vector[2];
         dst->unk38 = result;
         dst->unk3C = unk3C;
     }
@@ -2234,6 +2236,7 @@ unsigned MovementControllerNPC::PostWarpToMessage(void* a2, unsigned* a3) {
 }
 
 // sub_140798e20  name: MovementControllerNPC::PostMessageA  // src: LE_MAP (?PostMessageA@MovementControllerNPC@@EAEXABV?$BSTSmartPointer@VMovementMessage@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched by vtable slot 0x2 of MovementControllerNPC (+0x120))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Lock-guarded insert of *a2 into the BST array at a1+0x38, with a recursive-lock release on exit.
 int MovementControllerNPC::PostMessageA(unsigned long long* aspMessage /* name src: FO4_PDB */) {
     SKD_FN(140798e20);
@@ -2241,14 +2244,14 @@ int MovementControllerNPC::PostMessageA(unsigned long long* aspMessage /* name s
     MovementControllerNPC* outer = reinterpret_cast<MovementControllerNPC*>(reinterpret_cast<char*>(this) - 0x120);
     MovementControllerNPC* a1 = this;
     LockGuard_140798e20 g((volatile unsigned long*)&outer->messageLock);
-    Struct_140798e20_v4* v4 = (Struct_140798e20_v4*)&outer->messagesA.data;
+    Struct_140798e20_v4* messageList = (Struct_140798e20_v4*)&outer->messagesA.data;
     IAllocatorFunctor_140798e20 f;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    f.p = v4;
-    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&v4->unk10, (IAllocatorFunctor_140795350*)&f, v4->unk08, 8);
+    f.p = messageList;
+    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&messageList->unk10, (IAllocatorFunctor_140795350*)&f, messageList->unk08, 8);
     int r = idx;
     if (idx != 0xFFFFFFFFu) {
-        unsigned long long* arr = (unsigned long long*)v4->unk00;
+        unsigned long long* arr = (unsigned long long*)messageList->unk00;
         arr[idx] = *aspMessage;
         Opaque_140798e20_v* v = (Opaque_140798e20_v*)*aspMessage;
         if (v)
@@ -2318,10 +2321,10 @@ unsigned int MovementControllerNPC::MessageDelivered(MovementMessageMovementType
 
 // sub_14079a7b0  name: MovementControllerNPC::~MovementControllerNPC  // src: COMMONLIB (vtable slot 0x0: ~MovementControllerNPC() override)
 // sub_14079a7b0: calls sub_140794e70(this); if (flags & 1) releases this with size 0x1d0; returns this.
-MovementControllerNPC* MovementControllerNPC::DeletingDtor(unsigned int a2) {
+MovementControllerNPC* MovementControllerNPC::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14079a7b0);
     this->Shutdown();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x1d0);
     return this;
 }
@@ -2339,6 +2342,7 @@ unsigned int MovementControllerNPC::GetControlsDriven_140796ac0() {
 }
 
 // sub_140796be0  name: MovementControllerNPC::SaveGame  // src: LE_MAP (?SaveGame@MovementControllerNPC@@UBEXAAVBGSSaveFormBuffer@@@Z, matched by vtable slot 0x12 of MovementControllerNPC)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140796be0: serializes form/actor data and temporary scrap arrays to a save stream.
 void MovementControllerNPC::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medium) */) {
     SKD_FN(140796be0);
@@ -2397,10 +2401,10 @@ void MovementControllerNPC::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (m
         BSTArrayBase_InitialReserve(&arr1.size, (void***)&func1, *(unsigned int*)((char*)this + 0x168), 8);
         func1.vtbl = &(*(void**)&vtbl_1417e1408);
 
-        unsigned int n1 = *(unsigned int*)((char*)this + 0x168);
-        if (n1) {
+        unsigned int messageCount = *(unsigned int*)((char*)this + 0x168);
+        if (messageCount) {
             void** cur = *(void***)&this->messagesA;
-            void** end = cur + n1;
+            void** end = cur + messageCount;
             if (cur != end) {
                 do {
                     IAllocatorFunctor_140796be0 func2;
@@ -2431,10 +2435,10 @@ void MovementControllerNPC::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (m
         BSTArrayBase_InitialReserve(&arr2.size, (void***)&func3, *(unsigned int*)((char*)this + 0x180), 0x40);
         func3.vtbl = &(*(void**)&vtbl_1417e1408);
 
-        unsigned int n2 = *(unsigned int*)((char*)this + 0x180);
-        if (n2) {
+        unsigned int recordCount = *(unsigned int*)((char*)this + 0x180);
+        if (recordCount) {
             char* cur = (char*)this->unk170;
-            char* end = cur + ((size_t)n2 << 6);
+            char* end = cur + ((size_t)recordCount << 6);
             if (cur != end) {
                 Struct_140796be0_ptr* ptr = (Struct_140796be0_ptr*)(cur + 0x38);
                 do {
@@ -2459,11 +2463,11 @@ void MovementControllerNPC::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (m
         unsigned int arg = MovementMessagePlayIdle::GetClassType();
         sub_140799c40((char*)&arr1, arg, (char*)&arr2);
 
-        unsigned int sz1 = arr1.size;
-        WriteU32(s, sz1);
-        if (sz1) {
+        unsigned int savedMessages = arr1.size;
+        WriteU32(s, savedMessages);
+        if (savedMessages) {
             size_t offset = 0;
-            size_t rem = sz1;
+            size_t rem = savedMessages;
             do {
                 char* base = (char*)arr1.data;
                 void* elem = *(void**)(base + offset);
@@ -2480,11 +2484,11 @@ void MovementControllerNPC::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (m
             } while (rem);
         }
 
-        unsigned int sz2 = arr2.size;
-        WriteU32(s, sz2);
-        if (sz2) {
+        unsigned int savedRecords = arr2.size;
+        WriteU32(s, savedRecords);
+        if (savedRecords) {
             size_t offset = 0;
-            size_t rem = sz2;
+            size_t rem = savedRecords;
             do {
                 Struct_140796be0_elem* elem = (Struct_140796be0_elem*)((char*)arr2.data + offset);
                 BSPathingLocation_Write(elem, &s);
@@ -2541,15 +2545,15 @@ void MovementControllerNPC::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (m
     WriteU8_50(s, *(unsigned char*)((char*)this + 0x1ca));
 
     WriteU32(s, *(unsigned int*)((char*)this + 0x28));
-    unsigned int c3 = *(unsigned int*)((char*)this + 0x28);
-    if (c3) {
+    unsigned int objectCount = *(unsigned int*)((char*)this + 0x28);
+    if (objectCount) {
         uintptr_t* p = (uintptr_t*)((char*)this + 0x18);
         uintptr_t* cur = p;
         if (*(int*)((char*)this + 0x10) >= 0) {
             cur = *(uintptr_t**)p;
             p = cur;
         }
-        for (uintptr_t* end = p + c3; cur != end; ++cur) {
+        for (uintptr_t* end = p + objectCount; cur != end; ++cur) {
             void* obj = (void*)(*cur & ~(uintptr_t)1);
             unsigned char b = (*(unsigned char(__fastcall**)(void*))(*(char**)obj + 0x18))(obj);
             WriteU8_40(s, b);
@@ -2558,15 +2562,15 @@ void MovementControllerNPC::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (m
     }
 
     WriteU32(s, *(unsigned int*)((char*)this + 0x40));
-    unsigned int c4 = *(unsigned int*)((char*)this + 0x40);
-    if (c4) {
+    unsigned int controlCount = *(unsigned int*)((char*)this + 0x40);
+    if (controlCount) {
         uintptr_t* p = (uintptr_t*)((char*)this + 0x38);
         uintptr_t* cur = p;
         if (*(int*)((char*)this + 0x30) >= 0) {
             cur = *(uintptr_t**)p;
             p = cur;
         }
-        for (uintptr_t* end = p + c4; cur != end; ++cur) {
+        for (uintptr_t* end = p + controlCount; cur != end; ++cur) {
             void* obj = (void*)(*cur & ~(uintptr_t)1);
             unsigned char b = (*(unsigned char(__fastcall**)(void*))(*(char**)obj + 0x10))(obj);
             WriteU8_40(s, b);

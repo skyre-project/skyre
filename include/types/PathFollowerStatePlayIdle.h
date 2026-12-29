@@ -42,7 +42,7 @@ struct PathFollowerStatePlayIdle : public IPathFollowerState {
     SKD_METHOD PathFollowerStatePlayIdle* Construct();           // sub_141245730
     SKD_METHOD void** Destruct();                       // sub_141245760
     SKD_METHOD unsigned int IsPlayingIdle();            // sub_141245af0
-    SKD_METHOD __int64 SaveGame(PathingStreamSaveGame* a2 /* src: GUESS (medium) */); // sub_141245b10
+    SKD_METHOD __int64 SaveGame(PathingStreamSaveGame* saveStream /* src: GUESS (medium) */); // sub_141245b10
     SKD_METHOD void LoadGame(PathingStreamLoadGame* reader /* src: GUESS (medium) stream the state is read from */); // sub_141245ba0
     SKD_METHOD PathFollowerStatePlayIdle* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_141245d60
     SKD_METHOD long long Update_141245800(void* ctx__p, void** newIdle /* src: GUESS (medium) */, float* targetPos /* src: GUESS (medium) */, float radius /* src: GUESS (high) */, long long extra /* src: GUESS (low) */); // sub_141245800

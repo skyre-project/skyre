@@ -497,6 +497,7 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(BGSFootstepEvent* event, BST
 }
 
 // sub_140642140  name: BGSImpactManager::ProcessEvent  // src: COMMONLIB (vtable slot 0x1: BSEventNotifyControl ProcessEvent(const BGSCombatImpactEvent* a_event, BSTEventSource<BGSCombatImpactEvent>* a_eventSource) override)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140642140: impact-manager event handler (secondary-base thunk: this-8). Resolves the two handles in the event
 // (+0x18, +0x1c) to refs, picks a "from" key and a "to" data set depending on the event flags (+0x80), looks up the
 // impact record and forwards a built request to sub_140642610. Returns 0.
@@ -545,9 +546,9 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(void** event /* src: GUESS (
                 fromKey = r->unk138;
             else
                 fromKey = (long long)toRef->race->bloodImpactMaterial;  // src: GUESS (low)
-            TESObjectARMO* r2 = (TESObjectARMO*)Actor_GetCurrentShield((char*)fromRef);  // src: GUESS (medium)
-            if (r2) {
-                toData = (long long)r2->blockBashImpactDataSet;
+            TESObjectARMO* shieldArmor = (TESObjectARMO*)Actor_GetCurrentShield((char*)fromRef);  // src: GUESS (medium)
+            if (shieldArmor) {
+                toData = (long long)shieldArmor->blockBashImpactDataSet;
             } else {
                 Struct_140642140_target* targetAlt = (Struct_140642140_target*)((Struct_140642140_event*)(*event))->unk30;  // src: GUESS (low)
                 if (targetAlt)
@@ -565,8 +566,8 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(void** event /* src: GUESS (
                 tail = true;
         }
         if (needCa140) {
-            TESObjectWEAP* r3 = (TESObjectWEAP*)Actor_GetCurrentWeapon((char*)fromRef, 0);  // src: GUESS (medium)
-            if (r3) toData = (long long)r3->blockBashImpactDataSet;
+            TESObjectWEAP* fromWeapon = (TESObjectWEAP*)Actor_GetCurrentWeapon((char*)fromRef, 0);  // src: GUESS (medium)
+            if (fromWeapon) toData = (long long)fromWeapon->blockBashImpactDataSet;
         }
         if (tail) {
             TESRace* fromTail = fromRef->race;  // src: GUESS (low)

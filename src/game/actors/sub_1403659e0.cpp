@@ -66,6 +66,7 @@ struct Guard17 {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char sub_1403659e0(long long a1, long long a2, char* obj /* src: GUESS (medium) */) {
     Actor* ref = 0;  // src: GUESS (low)
     if (obj) {
@@ -76,7 +77,7 @@ extern "C" char sub_1403659e0(long long a1, long long a2, char* obj /* src: GUES
             Struct_1403659e0_entry_2* entry = (Struct_1403659e0_entry_2*)handle;  // src: GUESS (low)
             if (handle && ((unsigned char)(entry->unk38 >> 5) & 1)) {
                 Struct_1403659e0_childList* childList = (Struct_1403659e0_childList*)ref->data.objectReference;  // src: GUESS (low)
-                // ONE 0x410 small array (retail rsp0-0x418): header v15, inline storage v16 (+0x8), size block g
+                // ONE 0x410 small array (retail rsp0-0x418): header arrHeader, inline storage inlineStorage (+0x8), size block g
                 // (+0x408, rsp0-0x10); sub_1401dc3e0 writes it to +0x40c
                 struct {
                     int v15;
@@ -85,41 +86,41 @@ extern "C" char sub_1403659e0(long long a1, long long a2, char* obj /* src: GUES
                     Guard17 g;
                 } arr;
                 static_assert(sizeof(arr) == 0x410, "retail size");
-                int& v15 = arr.v15;
-                v15 = 0x80000000;
+                int& arrHeader = arr.v15;
+                arrHeader = 0x80000000;
                 Guard17& g = arr.g;
                 FactionUtil_CopyFactionArray(&arr, &childList->unk70);
-                unsigned long long* v7 = (unsigned long long*)*(unsigned long long*)&g;
-                unsigned long long(&v16)[128] = arr.v16;
-                v7 = (unsigned long long*)v16[0];
-                int v8 = v15;
-                u64 v9 = g.v;
-                unsigned long long* v10;
+                unsigned long long* storageStart = (unsigned long long*)*(unsigned long long*)&g;
+                unsigned long long(&inlineStorage)[128] = arr.v16;
+                storageStart = (unsigned long long*)inlineStorage[0];
+                int headerCopy = arrHeader;
+                u64 remaining = g.v;
+                unsigned long long* iterStart;
                 if (g.v) {
-                    v10 = v16;
-                    if (v15 >= 0)
-                        v10 = v7;
+                    iterStart = inlineStorage;
+                    if (arrHeader >= 0)
+                        iterStart = storageStart;
                 } else {
-                    v10 = 0;
+                    iterStart = 0;
                 }
                 for (;;) {
-                    unsigned long long* v11;
-                    if ((unsigned)v9) {
-                        unsigned long long* v12 = v16;
-                        if (v8 >= 0)
-                            v12 = v7;
-                        v11 = &v12[v9];
+                    unsigned long long* iterEnd;
+                    if ((unsigned)remaining) {
+                        unsigned long long* iterBase = inlineStorage;
+                        if (headerCopy >= 0)
+                            iterBase = storageStart;
+                        iterEnd = &iterBase[remaining];
                     } else {
-                        v11 = 0;
+                        iterEnd = 0;
                     }
-                    if (v11 == v10)
+                    if (iterEnd == iterStart)
                         break;
-                    TESActorBaseData_SetFactionRank((TESActorBaseData*)((Struct_1403659e0_entry_3*)entry)->unk30, (TESFaction*)*v10++, 0xFF);
-                    v9 = g.v;
-                    v7 = (unsigned long long*)v16[0];
-                    v8 = v15;
+                    TESActorBaseData_SetFactionRank((TESActorBaseData*)((Struct_1403659e0_entry_3*)entry)->unk30, (TESFaction*)*iterStart++, 0xFF);
+                    remaining = g.v;
+                    storageStart = (unsigned long long*)inlineStorage[0];
+                    headerCopy = arrHeader;
                 }
-                if (v8 < 0 || v7) {
+                if (headerCopy < 0 || storageStart) {
                     BSTSmallArrayHeapAllocatorCore_Deallocate(&arr);
                     g.v = 0;
                 }

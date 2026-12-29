@@ -44,7 +44,7 @@ struct MovementHandlerAgentStrafing : public MovementHandlerAgent {
     SKD_METHOD MovementHandlerAgentStrafing* Construct(); // sub_14122ca70
     SKD_METHOD void UpdateSmallDelta(float** owner /* src: GUESS (medium) */);  // sub_14122cb80
     SKD_METHOD MovementHandlerAgentStrafing* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_14122cce0
-    SKD_METHOD MovementHandlerAgentStrafing* Destruct_14122cccc(char a2); // sub_14122cccc
+    SKD_METHOD MovementHandlerAgentStrafing* Destruct_14122cccc(char deleteFlags /* src: GUESS (medium) */); // sub_14122cccc
 };
 
 static_assert(sizeof(MovementHandlerAgentStrafing) == 0x20, "MovementHandlerAgentStrafing layout");

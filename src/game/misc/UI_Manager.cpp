@@ -147,7 +147,7 @@ struct SharedGuard {
 // sub_1415f0720  name: UI_Manager::UI_Manager  // src: GUESS (confidence: high) (returns `this`, zeroes many members, allocates and wires UI_image and other UI subobjects, matches t)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1415f0720: UI_Manager constructor
-char* UI_Manager::Construct_1415f0720(int a2) {
+char* UI_Manager::Construct_1415f0720(int menuMode /* src: GUESS (low) */) {
     SKD_FN(1415f0720);
     UI_Manager* object /* src: GUESS (low) */ = this;
     object->unk00 = 0;
@@ -163,12 +163,12 @@ char* UI_Manager::Construct_1415f0720(int a2) {
     char* unkD0 = (char*)((Struct_1415f0720_a1_2*)object)->unkD0;
     void* volatile tmp56 = unkD0;
     void* volatile tmp57;
-    SubD0* d0 = new (unkD0) SubD0();
-    (void)d0;
+    SubD0* embeddedObj = new (unkD0) SubD0();
+    (void)embeddedObj;
 
-    UI_image* p0 = (UI_image*)mm_alloc(0xb8);
-    tmp56 = p0;
-    Struct_1415f0720_v6* unk78 = (Struct_1415f0720_v6*)(p0 ? p0->Construct(nullptr) : nullptr);
+    UI_image* tileImage = (UI_image*)mm_alloc(0xb8);
+    tmp56 = tileImage;
+    Struct_1415f0720_v6* unk78 = (Struct_1415f0720_v6*)(tileImage ? tileImage->Construct(nullptr) : nullptr);
     object->unk78 = (char*)unk78;
 
     UIMenuListNode* next = (UIMenuListNode*)g_pListNode_2;
@@ -187,11 +187,11 @@ char* UI_Manager::Construct_1415f0720(int a2) {
     }
 found_v8:
     unk78->unkB0 = (char*)data;
-    float f1 = kFloat_50;
-    float f2 = f1;
+    float tileWidth = kFloat_50;
+    float tileHeight = tileWidth;
     if (data) {
-        f2 = data->height;
-        f1 = data->width;
+        tileHeight = data->height;
+        tileWidth = data->width;
     }
     struct {
         uint64_t z;
@@ -199,19 +199,19 @@ found_v8:
         float y;
     } rect0;
     rect0.z = 0;
-    rect0.x = f1;
-    rect0.y = f2;
+    rect0.x = tileWidth;
+    rect0.y = tileHeight;
     ((UI_image*)unk78)->vf8(&rect0);
 
-    object->unk88 = a2;
+    object->unk88 = menuMode;
     int* unk08 = (int*)object->unk08;
-    int v55;
+    int loadOrderKind;
     char* unk18;
 
-    if (a2 == 2) {
-        v55 = 9;
+    if (menuMode == 2) {
+        loadOrderKind = 9;
         if ((int*)object->unk10 == unk08) {
-            std_vector_int_Emplace_reallocate_2fbb0((long long*)object, (char*)unk08, &v55);
+            std_vector_int_Emplace_reallocate_2fbb0((long long*)object, (char*)unk08, &loadOrderKind);
         } else {
             *unk08 = 9;
             object->unk08 += 4;
@@ -225,14 +225,14 @@ found_v8:
         object->unk28 = 0;
         object->unk58 = 0;
 
-        OfflineLoadOrder* p12 = (OfflineLoadOrder*)mm_alloc(0xb0);
-        tmp56 = p12;
-        unk18 = p12 ? (char*)p12->Construct() : nullptr;
+        OfflineLoadOrder* offlineLoadOrder = (OfflineLoadOrder*)mm_alloc(0xb0);
+        tmp56 = offlineLoadOrder;
+        unk18 = offlineLoadOrder ? (char*)offlineLoadOrder->Construct() : nullptr;
         object->unk48 = unk18;
     } else {
-        v55 = 0;
+        loadOrderKind = 0;
         if ((int*)object->unk10 == unk08) {
-            std_vector_int_Emplace_reallocate_2fbb0((long long*)object, (char*)unk08, &v55);
+            std_vector_int_Emplace_reallocate_2fbb0((long long*)object, (char*)unk08, &loadOrderKind);
         } else {
             *unk08 = 0;
             object->unk08 += 4;
@@ -419,36 +419,36 @@ found_v8:
     }
 
     {
-        FuncGuard fg((void*)&UI_DialogDownloadCC_GetSingleton, (unsigned char)v55, (char*)object);
+        FuncGuard fg((void*)&UI_DialogDownloadCC_GetSingleton, (unsigned char)loadOrderKind, (char*)object);
         tmp57 = &fg.f;
-        v55 = 2;
+        loadOrderKind = 2;
         int key = 0x16;
         ControlBlock* cb_mem = (ControlBlock*)mm_alloc(0x58);
-        ControlBlock* cb = cb_mem ? MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(cb_mem, &key, &fg.f, &v55) : nullptr;
+        ControlBlock* cb = cb_mem ? MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(cb_mem, &key, &fg.f, &loadOrderKind) : nullptr;
         SharedGuard sg(cb);
         fg.~FuncGuard();
         BSTArray_EmplaceMove(unkD0, &sg.e);
     }
 
     {
-        FuncGuard fg((void*)&sub_1415edd70, (unsigned char)v55, (char*)object);
+        FuncGuard fg((void*)&sub_1415edd70, (unsigned char)loadOrderKind, (char*)object);
         tmp57 = &fg.f;
-        v55 = 2;
+        loadOrderKind = 2;
         int key = 0x10;
         ControlBlock* cb_mem = (ControlBlock*)mm_alloc(0x58);
-        ControlBlock* cb = cb_mem ? MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(cb_mem, &key, &fg.f, &v55) : nullptr;
+        ControlBlock* cb = cb_mem ? MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(cb_mem, &key, &fg.f, &loadOrderKind) : nullptr;
         SharedGuard sg(cb);
         fg.~FuncGuard();
         BSTArray_EmplaceMove(unkD0, &sg.e);
     }
 
     if (object->unk88 == 2) {
-        FuncGuard fg((void*)&sub_1415edcf0, (unsigned char)v55, (char*)object);
+        FuncGuard fg((void*)&sub_1415edcf0, (unsigned char)loadOrderKind, (char*)object);
         tmp57 = &fg.f;
-        v55 = 0;
+        loadOrderKind = 0;
         int key = 0x35;
         ControlBlock* cb_mem = (ControlBlock*)mm_alloc(0x58);
-        ControlBlock* cb = cb_mem ? MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(cb_mem, &key, &fg.f, &v55) : nullptr;
+        ControlBlock* cb = cb_mem ? MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(cb_mem, &key, &fg.f, &loadOrderKind) : nullptr;
         SharedGuard sg(cb);
         fg.~FuncGuard();
         BSTArray_EmplaceMove(unkD0, &sg.e);

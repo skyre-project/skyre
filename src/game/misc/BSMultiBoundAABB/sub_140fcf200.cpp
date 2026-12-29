@@ -53,6 +53,7 @@ struct VolumeObj {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" bool sub_140fcf200(VolumeObj* self, const NiTransform* akWorld /* name src: FO4_PDB */) {
     NiPoint3 newCenter /* src: GUESS (medium) */ = (*akWorld) * self->center;
     // vtable slot 0x168 (index 0x2D) is SetCenter
@@ -64,17 +65,17 @@ extern "C" bool sub_140fcf200(VolumeObj* self, const NiTransform* akWorld /* nam
     self->extents.z *= s;
 
     // column sums of the rotation; a unit axis test follows
-    float c0 /* src: GUESS (medium) */ = akWorld->rot.m[0][0] + akWorld->rot.m[1][0] + akWorld->rot.m[2][0];
-    float c1 /* src: GUESS (medium) */ = akWorld->rot.m[0][1] + akWorld->rot.m[1][1] + akWorld->rot.m[2][1];
-    float c2 /* src: GUESS (medium) */ = akWorld->rot.m[0][2] + akWorld->rot.m[1][2] + akWorld->rot.m[2][2];
+    float xColumnSum /* src: GUESS (medium) */ = akWorld->rot.m[0][0] + akWorld->rot.m[1][0] + akWorld->rot.m[2][0];
+    float yColumnSum /* src: GUESS (medium) */ = akWorld->rot.m[0][1] + akWorld->rot.m[1][1] + akWorld->rot.m[2][1];
+    float zColumnSum /* src: GUESS (medium) */ = akWorld->rot.m[0][2] + akWorld->rot.m[1][2] + akWorld->rot.m[2][2];
 
     float tol /* src: GUESS (low) */ = kFloat_0p001;
     float one /* src: GUESS (low) */ = kFloat_1_copy10;
 
     // each axis sum must match one of the two reference constants within tol
-    if ((fabsf(c0 - kFloat_Neg1) <= tol || fabsf(c0 - one) <= tol) &&
-        (fabsf(c1 - kFloat_Neg1) <= tol || fabsf(c1 - one) <= tol) &&
-        (fabsf(c2 - kFloat_Neg1) <= tol || fabsf(c2 - one) <= tol)) {
+    if ((fabsf(xColumnSum - kFloat_Neg1) <= tol || fabsf(xColumnSum - one) <= tol) &&
+        (fabsf(yColumnSum - kFloat_Neg1) <= tol || fabsf(yColumnSum - one) <= tol) &&
+        (fabsf(zColumnSum - kFloat_Neg1) <= tol || fabsf(zColumnSum - one) <= tol)) {
         self->extents = akWorld->rot * self->extents;
         self->extents.x = fabsf(self->extents.x);
         self->extents.y = fabsf(self->extents.y);

@@ -283,7 +283,7 @@ struct Explosion : public TESObjectREFR {
     SKD_METHOD void PushRigidBody(bhkRefObject* rigidBody /* src: GUESS (high) */);           // sub_1407e8080
     SKD_METHOD bool StopSounds();                       // sub_1407e8540
     SKD_METHOD void CheckLimbTarget(unsigned* refHandle /* src: GUESS (medium) */, void* provider /* src: GUESS (medium) */, float score /* src: GUESS (medium) */);   // sub_1407e86d0
-    SKD_METHOD Explosion* DeletingDtor(unsigned int a2);        // sub_1407e9ca0
+    SKD_METHOD Explosion* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);        // sub_1407e9ca0
     SKD_METHOD void ApplyForces();                      // sub_1407e65b0
     SKD_METHOD bool CheckInit3D();                      // sub_1407e9090
     SKD_METHOD void* FindOrAddTargetEntry(TESObjectREFR* ref /* src: GUESS (high) */, bool setFlag1 /* src: GUESS (medium) */, bool setFlag2 /* src: GUESS (medium) */); // sub_1407e5d00

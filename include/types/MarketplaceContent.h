@@ -113,12 +113,12 @@ struct MarketplaceContent {
     SKD_METHOD bool ReleaseScrapEntries();              // sub_1415bc910
     SKD_METHOD void CopyStringsToScrapArray(clib::BSScrapArray<void>* scrapArray /* src: GUESS (medium) */); // sub_1415bcc00
     SKD_METHOD void* Construct_140586410(void* a2__p);  // sub_140586410
-    SKD_METHOD void* Construct_1405865d0(char* a2);     // sub_1405865d0
+    SKD_METHOD void* Construct_1405865d0(char* source /* src: GUESS (low) */);     // sub_1405865d0
     SKD_METHOD void PopulateScrapArray(clib::BSScrapArray<void>* scrapArray /* src: GUESS (medium) */); // sub_1415bc7b0
     SKD_METHOD void Destruct_1415bdb80() noexcept;      // sub_1415bdb80
     SKD_METHOD void* Construct_1415bde20(long long* pooled /* src: GUESS (medium) */); // sub_1415bde20
     SKD_METHOD void* Construct_1415bdf90();             // sub_1415bdf90
-    SKD_METHOD void CopyEntryFields(MarketplaceContentRecord* a2); // sub_1405898c0
+    SKD_METHOD void CopyEntryFields(MarketplaceContentRecord* source /* src: GUESS (low) */); // sub_1405898c0
 };
 
 static_assert(sizeof(MarketplaceContent) == 0xF8, "MarketplaceContent layout");

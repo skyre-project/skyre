@@ -22,13 +22,14 @@ static_assert(sizeof(Struct_141574900_a1) == 0x30, "Struct_141574900_a1 layout")
 }
 
 // sub_141574900  name: BSBezierCurve::QApproximateLength  // src: LE_MAP (matched by hand, confidence: medium: body, callers; BSBezierCurve::QApproximateLength: gives the fourth value of the curve's last sample, the length so far, 0 without samples; the flight's path follower compares its way with it)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141574900: returns float at +0xC of the last 16-byte entry in array at this+0x18, or 0.0f if empty.
 float BSBezierCurve::QApproximateLength() {
     SKD_FN(141574900);
-    const Struct_141574900_a1* a1 = (const Struct_141574900_a1*)this;
-    uint32_t count = a1->unk28;
+    const Struct_141574900_a1* curve = (const Struct_141574900_a1*)this;
+    uint32_t count = curve->unk28;
     if (count) {
-        const char* data = (const char* const)a1->unk18;
+        const char* data = (const char* const)curve->unk18;
         return ((Struct_141574900_data_el*)data)[(count - 1)].unk0C;
     }
     return 0.0f;

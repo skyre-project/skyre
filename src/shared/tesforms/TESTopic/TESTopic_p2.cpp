@@ -572,7 +572,7 @@ TESTopicInfo* TESTopic::GetBestTopicInfo(uint8_t* isRefused /* src: GUESS (low) 
 
 // sub_1403ef8f0  name: TESTopic::GetValidTopicInfos  // src: GUESS (confidence: medium) (iterates self's topicInfos, filters by quest conditions and flags, fills outArr BSTArray via Reserve)
 // sub_1403ef8f0: evaluates and collects valid entries from an object's array into an output BSTArray, using a temporary BSScrapArray for deferred items.
-bool TESTopic::GetValidTopicInfos(clib::BSTArray<void>* outArr /* src: GUESS (medium) */, bool* outFlag /* src: GUESS (medium) */, Actor* a4, Actor* a5, bool allowAll /* src: GUESS (low) */, Struct_1403ef8f0* a7, Opaque_1403ef8f0_seen__p* seen__p) {
+bool TESTopic::GetValidTopicInfos(clib::BSTArray<void>* outArr /* src: GUESS (medium) */, bool* outFlag /* src: GUESS (medium) */, Actor* viewerActor /* src: GUESS (medium) */, Actor* speakerActor /* src: GUESS (medium) */, bool allowAll /* src: GUESS (low) */, Struct_1403ef8f0* gateData /* src: GUESS (medium) */, Opaque_1403ef8f0_seen__p* seen__p) {
     SKD_FN(1403ef8f0);
     ListNode* seen /* src: GUESS (medium) */ = (ListNode*)seen__p;
     *outFlag = false;
@@ -583,7 +583,7 @@ bool TESTopic::GetValidTopicInfos(clib::BSTArray<void>* outArr /* src: GUESS (me
     if ((this->formFlags & 0x20) == 0) {
         TESQuest* ownerQuest = this->ownerQuest;
         char buf[88];
-        ConditionCheckParams_ctor_a6660((Struct_1403ba390*)buf, a4, a5, (TESPackage*)ownerQuest);
+        ConditionCheckParams_ctor_a6660((Struct_1403ba390*)buf, viewerActor, speakerActor, (TESPackage*)ownerQuest);
         Opaque_1403ef8f0_conds* conds /* src: GUESS (medium) */ = (Opaque_1403ef8f0_conds*)ownerQuest->QConditions();
         if (((TESCondition*)conds)->IsTrue((ConditionEvalContext*)buf)) {
             unsigned i = 0;
@@ -594,9 +594,9 @@ bool TESTopic::GetValidTopicInfos(clib::BSTArray<void>* outArr /* src: GUESS (me
                     if (item) {
                         float val = (float)item->unk3E * kFloat_1p525902em5;
                         if (val <= 0.0f || !(uint8_t)((unsigned long long (*)(char* a1, char* a2))sub_14075c610)(((char*)g_pPlayer), (char*)item)) {
-                            if (((TESTopicInfo*)item)->EvaluateConditions((char*)&flag, a4, a5)) {
+                            if (((TESTopicInfo*)item)->EvaluateConditions((char*)&flag, viewerActor, speakerActor)) {
                                 *outFlag = false;
-                                if (allowAll || (a7 && ((int*)g_BGSTopicSubtypeUnion_GetTopicInfo_pTopicSubtype)[10 * a7->unk32] == 0)) {
+                                if (allowAll || (gateData && ((int*)g_BGSTopicSubtypeUnion_GetTopicInfo_pTopicSubtype)[10 * gateData->unk32] == 0)) {
                                     if ((*(uint8_t*)&item->unk3C & 0x20) != 0)
                                         res = true;
                                     // skip entries already collected for this quest/topic pair
@@ -698,9 +698,9 @@ bool TESTopic::GetValidTopicInfos(clib::BSTArray<void>* outArr /* src: GUESS (me
 // sub_1403ef390  name: TESTopic::GetMatchingInfo  // src: FO4_PDB (order: between 1403ef230 and 1403efcb0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 35, here 30)
 // sub_1403ef390 -- thunk: forwards its four register args to sub_1403ef3c0 with a zeroed
 // 7-arg stack frame (a5 = 0, a6 = 0, a7 = 0).
-TESTopicInfo* TESTopic::GetMatchingInfo(uint8_t* a2, Actor* a3, Actor* a4) {
+TESTopicInfo* TESTopic::GetMatchingInfo(uint8_t* allowMask /* src: GUESS (medium) */, Actor* viewer /* src: GUESS (medium) */, Actor* speaker /* src: GUESS (medium) */) {
     SKD_FN(1403ef390);
-    return this->GetBestTopicInfo(a2, a3, a4, 0, 0, 0);
+    return this->GetBestTopicInfo(allowMask, viewer, speaker, 0, 0, 0);
 }
 
 // sub_1403efcb0  name: TESTopic::ResetTopics  // src: FO4_PDB (TESTopic::ResetTopics, Diaphora partial match (Same KOKA hash and constants, ratio 0.859), agrees with candidate rank 1)

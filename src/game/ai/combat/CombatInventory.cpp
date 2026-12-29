@@ -1699,11 +1699,12 @@ void CombatInventory::Init() {
 }
 
 // sub_140824610  name: CombatInventory::Equip  // src: FO4_PDB (?Equip@CombatInventory@@QEAAXIPEAVCombatInventoryItem@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.3, gap 9.2)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140824610: replaces conflicting mask entries and appends a refcounted item to the array at +0x178
-void CombatInventory::Equip(int a2, CombatInventoryItem* a3) {
+void CombatInventory::Equip(int slotIndex /* src: GUESS (medium) */, CombatInventoryItem* newItem /* src: GUESS (medium) */) {
     SKD_FN(140824610);
-    Struct_140824610_a1* a1 = (Struct_140824610_a1*)this;
-    Array* arr = (Array*)&a1->unk178;
+    Struct_140824610_a1* inventory = (Struct_140824610_a1*)this;
+    Array* arr = (Array*)&inventory->unk178;
     unsigned idx = 0xFFFFFFFF;
     unsigned n = arr->size;
     unsigned i = 0;
@@ -1712,7 +1713,7 @@ void CombatInventory::Equip(int a2, CombatInventoryItem* a3) {
             if (idx != 0xFFFFFFFF)
                 return;
             idx = i;
-            if (arr->data[i].ptr != (char*)a3)
+            if (arr->data[i].ptr != (char*)newItem)
                 idx = 0xFFFFFFFF;
             ++i;
         } while (i < n);
@@ -1721,10 +1722,10 @@ void CombatInventory::Equip(int a2, CombatInventoryItem* a3) {
     }
 
     unsigned mask;
-    if (a3)
-        mask = a3->itemSlot.unk08;
+    if (newItem)
+        mask = newItem->itemSlot.unk08;
     else
-        mask = 1u << (unsigned char)a2;
+        mask = 1u << (unsigned char)slotIndex;
 
     _ReadWriteBarrier();
     unsigned j = 0;
@@ -1732,7 +1733,7 @@ void CombatInventory::Equip(int a2, CombatInventoryItem* a3) {
         do {
             CombatInventoryItem* item = (CombatInventoryItem*)arr->data[j].ptr;  // src: GUESS (confidence: low) (read off the code: item -> CombatInventoryItem)
             if ((item->itemSlot.unk08 & mask) != 0) {
-                item->Unequip(a1->unk00);
+                item->Unequip(inventory->unk00);
                 BSTArray_NiPointer_EraseRange(arr, j, 1);
                 --j;
             }
@@ -1740,7 +1741,7 @@ void CombatInventory::Equip(int a2, CombatInventoryItem* a3) {
         } while (j < arr->size);
     }
 
-    if (a3) {
+    if (newItem) {
         unsigned newIdx;
         {
             IAllocatorFunctor func(vtbl_1417e16e8, arr);
@@ -1748,11 +1749,11 @@ void CombatInventory::Equip(int a2, CombatInventoryItem* a3) {
         }
         if (newIdx != 0xFFFFFFFF) {
             Elem_140824610* slot = &arr->data[newIdx];
-            slot->ptr = a3;
-            _InterlockedIncrement((volatile long*)&a3->_refCount);
+            slot->ptr = newItem;
+            _InterlockedIncrement((volatile long*)&newItem->_refCount);
             slot->val = (*(float*)&AITimer_fTimer);
         }
-        a3->Equip(a1->unk00);
+        newItem->Equip(inventory->unk00);
     }
 }
 
@@ -1993,35 +1994,36 @@ bool CombatInventory::CanChangeEquipment() {
 }
 
 // sub_140825510  name: CombatInventory::SaveGame  // src: LE_MAP (?SaveGame@CombatInventory@@QBEXPAVBGSSaveGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140825510: serializes object fields, BSTArrays, and a BSTHashMap to BGSSaveGameBuffer
-void CombatInventory::SaveGame(BGSSaveGameBuffer* a2) {
+void CombatInventory::SaveGame(BGSSaveGameBuffer* saveBuffer /* src: GUESS (medium) */) {
     SKD_FN(140825510);
-    a2->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->maxRange), 4u);
-    a2->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->optimalMinRange), 4u);
-    a2->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->optimalMaxRange), 4u);
-    a2->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->actorExtents), 4u);
-    a2->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->actorCollisionExtents), 4u);
-    a2->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->effectiveDistanceMin), 4u);
-    a2->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->effectiveDistanceMax), 4u);
-    a2->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->maximumOffensiveRange), 4u);
-    a2->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->maximumOptimalOffensiveRange), 4u);
-    a2->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->minimumRange), 4u);
-    a2->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->unk1C4), 1u);
-    a2->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->itemRestrictions), 4u);
-    AITimer_SaveGame(&((CombatInventory*)this)->updateTimer.startTime, a2);
+    saveBuffer->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->maxRange), 4u);
+    saveBuffer->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->optimalMinRange), 4u);
+    saveBuffer->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->optimalMaxRange), 4u);
+    saveBuffer->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->actorExtents), 4u);
+    saveBuffer->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->actorCollisionExtents), 4u);
+    saveBuffer->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->effectiveDistanceMin), 4u);
+    saveBuffer->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->effectiveDistanceMax), 4u);
+    saveBuffer->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->maximumOffensiveRange), 4u);
+    saveBuffer->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->maximumOptimalOffensiveRange), 4u);
+    saveBuffer->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->minimumRange), 4u);
+    saveBuffer->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->unk1C4), 1u);
+    saveBuffer->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->itemRestrictions), 4u);
+    AITimer_SaveGame(&((CombatInventory*)this)->updateTimer.startTime, saveBuffer);
 
     Struct_140825510_arr* arr = (Struct_140825510_arr*)&((CombatInventory*)this)->inventoryArray;
     char* arrCheck = (char*)&((CombatInventory*)this)->inventoryArray;
     u64 count7 = 7;
     do {
         unsigned int n = arrCheck ? arr->unk10 : 0;
-        a2->SaveVariableSizedValue(n, 0, 0);
+        saveBuffer->SaveVariableSizedValue(n, 0, 0);
         if (n) {
             uintptr_t off = 0;
             uintptr_t rem = n;
             do {
                 VObj* elem = *(VObj**)(*(char**)arr + off);
-                CombatObject_Save(a2, elem);
+                CombatObject_Save(saveBuffer, elem);
                 off += 8;
                 --rem;
             } while (rem);
@@ -2031,19 +2033,19 @@ void CombatInventory::SaveGame(BGSSaveGameBuffer* a2) {
         --count7;
     } while (count7);
 
-    CombatEquipment_SaveGame((char*)&((CombatInventory*)this)->desiredEquipment, a2, 0, 0);
-    CombatEquipment_SaveGame((char*)&((CombatInventory*)this)->currentEquipment, a2, 0, 0);
+    CombatEquipment_SaveGame((char*)&((CombatInventory*)this)->desiredEquipment, saveBuffer, 0, 0);
+    CombatEquipment_SaveGame((char*)&((CombatInventory*)this)->currentEquipment, saveBuffer, 0, 0);
 
     char* arr178 = (char*)&((CombatInventory*)this)->equippedItemArray;
-    unsigned int n178 = arr178 ? this->equippedItemArray.size : 0;
-    a2->SaveVariableSizedValue(n178, 0, 0);
-    if (n178) {
+    unsigned int equippedCount = arr178 ? this->equippedItemArray.size : 0;
+    saveBuffer->SaveVariableSizedValue(equippedCount, 0, 0);
+    if (equippedCount) {
         uintptr_t off = 0;
-        uintptr_t rem = n178;
+        uintptr_t rem = equippedCount;
         do {
             char* base = *(char**)arr178;
-            CombatObject_Save(a2, *(VObj**)(base + off));
-            AITimeStamp_SaveGame((float*)(base + 8 + off), a2);
+            CombatObject_Save(saveBuffer, *(VObj**)(base + off));
+            AITimeStamp_SaveGame((float*)(base + 8 + off), saveBuffer);
             off += 0x10;
             --rem;
         } while (rem);
@@ -2051,13 +2053,13 @@ void CombatInventory::SaveGame(BGSSaveGameBuffer* a2) {
 
     char* arrB0 = (char*)&((CombatInventory*)this)->primaryItemArray;
     unsigned int nB0 = arrB0 ? this->primaryItemArray.size : 0;
-    a2->SaveVariableSizedValue(nB0, 0, 0);
+    saveBuffer->SaveVariableSizedValue(nB0, 0, 0);
     if (nB0) {
         uintptr_t off = 0;
         uintptr_t rem = nB0;
         do {
             unsigned long long v = *(unsigned long long*)(*(char**)arrB0 + off);
-            a2->WriteTag3(v);
+            saveBuffer->WriteTag3(v);
             off += 8;
             --rem;
         } while (rem);
@@ -2065,19 +2067,19 @@ void CombatInventory::SaveGame(BGSSaveGameBuffer* a2) {
 
     char* arrC8 = (char*)&((CombatInventory*)this)->secondaryItemArray;
     unsigned int nC8 = arrC8 ? this->secondaryItemArray.size : 0;
-    a2->SaveVariableSizedValue(nC8, 0, 0);
+    saveBuffer->SaveVariableSizedValue(nC8, 0, 0);
     if (nC8) {
         uintptr_t off = 0;
         uintptr_t rem = nC8;
         do {
             unsigned long long v = *(unsigned long long*)(*(char**)arrC8 + off);
-            a2->WriteTag3(v);
+            saveBuffer->WriteTag3(v);
             off += 8;
             --rem;
         } while (rem);
     }
 
-    a2->SaveVariableSizedValue(this->itemDataMap.capacity - this->itemDataMap.free, 0, 0);
+    saveBuffer->SaveVariableSizedValue(this->itemDataMap.capacity - this->itemDataMap.free, 0, 0);
 
     HashEntry* table = (HashEntry*)this->itemDataMap.entries;
     HashEntry* cur = 0;
@@ -2097,7 +2099,7 @@ void CombatInventory::SaveGame(BGSSaveGameBuffer* a2) {
     }
 
     unsigned int valTmp;
-    unsigned long long keyTmp = (uintptr_t)a2;
+    unsigned long long keyTmp = (uintptr_t)saveBuffer;
     while (true) {
         HashEntry* t = (HashEntry*)this->itemDataMap.entries;
         HashEntry* e = t ? (t + this->itemDataMap.capacity) : 0;
@@ -2107,8 +2109,8 @@ void CombatInventory::SaveGame(BGSSaveGameBuffer* a2) {
             valTmp = cur->val;
             keyTmp = cur->key;
         }
-        a2->WriteTag3(keyTmp);
-        a2->SaveDataEndian(&valTmp, 4u);
+        saveBuffer->WriteTag3(keyTmp);
+        saveBuffer->SaveDataEndian(&valTmp, 4u);
         do {
             ++cur;
         } while (cur < end && !cur->next);
@@ -2842,6 +2844,7 @@ __int64 CombatInventory::StoreItemData(Struct_1408272b0* ctx /* src: GUESS (low)
 }
 
 // sub_140827600  name: CombatInventory::AddMeleeWeapon  // src: FO4_PDB (order: between 140825900 and 1408277f0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 399, here 479)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140827600: resolves target object/handle pair, validates it, runs dispatch chain; returns success flag.
 bool CombatInventory::AddMeleeWeapon(TESObjectWEAP* target /* src: GUESS (low) */) {
     SKD_FN(140827600);
@@ -2884,12 +2887,12 @@ bool CombatInventory::AddMeleeWeapon(TESObjectWEAP* target /* src: GUESS (low) *
         if (CombatInventory_CheckSlot(ctx, targetObj)) {
             float f = CombatInventoryItemMelee_CalculateScore_2d3c0((CombatController*)ctx->combatController, target);  // src: GUESS (medium) score from ctx vs target
             if (f > 0.0f) {
-                float f2 = CombatUtilities_CalculateItemMaxRange(targetRef, target, 0);  // src: GUESS (medium) secondary score
+                float maxRange = CombatUtilities_CalculateItemMaxRange(targetRef, target, 0);  // src: GUESS (medium) secondary score
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 CombatInventoryItemMelee* obj = (CombatInventoryItemMelee*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium) 0x38-byte allocation
                 if (obj)
-                    handle = (volatile int*)obj->Construct(target, f, f2);
+                    handle = (volatile int*)obj->Construct(target, f, maxRange);
                 result = ((bool (*)(void* self, void* a2, BGSEquipSlot* a3))CombatInventory_AddItem_269a0)(ctx, (void*)handle, targetObj);
             }
         }
@@ -2898,6 +2901,7 @@ bool CombatInventory::AddMeleeWeapon(TESObjectWEAP* target /* src: GUESS (low) *
 }
 
 // sub_1408277f0  name: CombatInventory::AddRangedWeapon  // src: LE_MAP (?AddRangedWeapon@CombatInventory@@IAE_NPAVTESObjectWEAP@@PAVTESAmmo@@@Z, grow rv6 G1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Resolves a handle on a1's object, validates via callees, and conditionally runs a threshold-gated pipeline; returns bool.
 bool CombatInventory::AddRangedWeapon(TESObjectWEAP* target /* src: GUESS (low) */, TESAmmo* ctx /* src: GUESS (low) */) {
     SKD_FN(1408277f0);
@@ -2914,24 +2918,24 @@ bool CombatInventory::AddRangedWeapon(TESObjectWEAP* target /* src: GUESS (low) 
         handleId = obj->unk28;
         refObj = 0;
     }
-    // splitlocal_fix: retail stack record rsp+0x50..0x60 {v18 +0x0, v19 +0x8} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x50..0x60 {handleKey +0x0, heldRef +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v18[0x0 + 0x10];
     using slf_v18_t0 = int;
-    slf_v18_t0& v18 = *reinterpret_cast<slf_v18_t0*>(slf_v18 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v18_t0) <= 0x8, "splitlocal_fix: v18 overruns its retail slot");
+    slf_v18_t0& handleKey = *reinterpret_cast<slf_v18_t0*>(slf_v18 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v18_t0) <= 0x8, "splitlocal_fix: handleKey overruns its retail slot");
     using slf_v18_t1 = char*;
-    slf_v18_t1& v19 = *reinterpret_cast<slf_v18_t1*>(slf_v18 + 0x0 + 0x8);
-    static_assert(sizeof(slf_v18_t1) <= 0x8, "splitlocal_fix: v19 overruns its retail slot");
-    v18 = handleId;
-    v19 = refObj;
-    (void)v19;
+    slf_v18_t1& heldRef = *reinterpret_cast<slf_v18_t1*>(slf_v18 + 0x0 + 0x8);
+    static_assert(sizeof(slf_v18_t1) <= 0x8, "splitlocal_fix: heldRef overruns its retail slot");
+    handleKey = handleId;
+    heldRef = refObj;
+    (void)heldRef;
     char* resolvedRef = 0;  // src: GUESS (medium)
     Rel guard;  // src: GUESS (medium)
     guard.p = 0;
     char* resolved[2];  // src: GUESS (medium)
     resolved[0] = 0;
     if (handleId) {
-        ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&v18, resolved);
+        ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handleKey, resolved);
         resolvedRef = resolved[0];
         guard.p = resolvedRef;
         refObj = resolved[0];

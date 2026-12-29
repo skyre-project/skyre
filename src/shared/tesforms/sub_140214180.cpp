@@ -27,7 +27,7 @@ extern "C" char DAT_1420798c0[];
 extern "C" char DAT_1420798c1[];
 extern "C" int DAT_1421a3f18;
 
-extern "C" __int64 sub_140214180(Struct_140214180* self, NiNode* a2 /* src: GUESS (low) */, bool allowInit /* src: GUESS (medium) */, unsigned char flags /* src: GUESS (low) */) {
+extern "C" __int64 sub_140214180(Struct_140214180* self, NiNode* rootNode /* src: GUESS (low) */, bool allowInit /* src: GUESS (medium) */, unsigned char flags /* src: GUESS (low) */) {
     // one-time init hook, gated by allowInit and global flags
     if (allowInit && g_TESForm_InitDataBlockAndDispatch_flag_2[0] && !g_Static_Shutdown_BSTArrayBase)
         sub_140213f10(self);
@@ -39,7 +39,7 @@ extern "C" __int64 sub_140214180(Struct_140214180* self, NiNode* a2 /* src: GUES
     self->unk30 = 0;
     self->unk38 = 0;
     self->unk40 = 0;
-    __int64 dispatchResult = sub_1402143a0(self, (long long*)a2, (char*)&*(long long*)&self->unk08, flags, 0);  // src: GUESS (low)
+    __int64 dispatchResult = sub_1402143a0(self, (long long*)rootNode, (char*)&*(long long*)&self->unk08, flags, 0);  // src: GUESS (low)
     // release path only when the global flag is set
     if (g_TESForm_InitDataBlockAndDispatch_flag[0]) {
         char* mgr = sub_1402165f0();  // src: GUESS (medium)

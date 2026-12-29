@@ -35,6 +35,7 @@ struct Table {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1409f5c80(Table* self) {
     unsigned oldSize = self->size;  // src: GUESS (medium)
     Entry* oldEntries = self->entries;  // src: GUESS (medium)
@@ -66,12 +67,12 @@ extern "C" void sub_1409f5c80(Table* self) {
         for (; oldSize; ++it) {
             --oldSize;
             if (it->next != nullptr) {
-                unsigned h1;  // src: GUESS (medium) (hash of key)
-                BSCRC32_CRC_8Bytes(&h1, it->key);
+                unsigned entryHash;  // src: GUESS (medium) (hash of key)
+                BSCRC32_CRC_8Bytes(&entryHash, it->key);
                 Entry* table = self->entries;  // src: GUESS (medium)
                 if (table) {
                     unsigned mask = self->size - 1;  // src: GUESS (high) (size - 1)
-                    Entry* target = &table[h1 & mask];  // src: GUESS (medium) (home bucket)
+                    Entry* target = &table[entryHash & mask];  // src: GUESS (medium) (home bucket)
                     if (target->next == nullptr) {
                         *target = *it;
                         target->next = self->sentinel;
@@ -91,9 +92,9 @@ extern "C" void sub_1409f5c80(Table* self) {
                             self->freeCount = fc - 1;
                         }
 
-                        unsigned h2;  // src: GUESS (medium) (hash of occupant key)
-                        BSCRC32_CRC_8Bytes(&h2, target->key);
-                        Entry* head = &table[h2 & (self->size - 1)];  // src: GUESS (medium) (occupant's home bucket)
+                        unsigned occupantHash;  // src: GUESS (medium) (hash of occupant key)
+                        BSCRC32_CRC_8Bytes(&occupantHash, target->key);
+                        Entry* head = &table[occupantHash & (self->size - 1)];  // src: GUESS (medium) (occupant's home bucket)
                         if (target == head) {
                             // Occupant is in its home chain: new entry goes into the free slot.
                             if (freeSlot) {

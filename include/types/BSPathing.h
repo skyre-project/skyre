@@ -66,8 +66,8 @@ struct BSPathing : public BSTSingletonExplicit {
     SKD_METHOD bool BuildPath(Struct_1408dc9d0* movie /* src: GUESS (medium) */, long** req /* src: GUESS (medium) */); // sub_1411b90f0
     SKD_METHOD bool CheckLineOfSightRadius(float* ptA /* src: GUESS (medium) */, float* ptB /* src: GUESS (medium) */, float offsetScale /* src: GUESS (medium) */, void* filter0 /* src: GUESS (low) */, void* filter1__p, void* filter2__p); // sub_1411bb220
     SKD_METHOD bool ComputeLineOfSightMapForLocation(Struct_1411bb8d0* target__p, Struct_141203070** areaRef /* src: GUESS (medium) */, bool clearFirst /* src: GUESS (low) */, float range /* src: GUESS (medium) */, float heading /* src: GUESS (medium) */); // sub_1411bb8d0
-    SKD_METHOD unsigned char PiecewiseSmoothPath(PathingRequest* ctx /* src: GUESS (medium) */, Struct_1411c7090* a3, PathSmootherRayCastUsePreferredTris* rayCast /* src: GUESS (medium) */, long long a5, long long a6, long long a7, long long a8, long long a9); // sub_1411bef90
-    SKD_METHOD unsigned char PiecewiseSmoothPath(PathingRequest* a2, Struct_1411c7090* a3, IPathSmootherRayCast* a4, char* a5, unsigned* a6, unsigned* a7, long long a8, void* a9__p, void* a10__p);           // sub_1411bf0c0
+    SKD_METHOD unsigned char PiecewiseSmoothPath(PathingRequest* ctx /* src: GUESS (medium) */, Struct_1411c7090* solution /* src: GUESS (low) */, PathSmootherRayCastUsePreferredTris* rayCast /* src: GUESS (medium) */, long long a5, long long a6, long long a7, long long a8, long long a9); // sub_1411bef90
+    SKD_METHOD unsigned char PiecewiseSmoothPath(PathingRequest* request /* src: GUESS (low) */, Struct_1411c7090* solution /* src: GUESS (low) */, IPathSmootherRayCast* rayCast /* src: GUESS (low) */, char* splitter /* src: GUESS (low) */, unsigned* startPos /* src: GUESS (low) */, unsigned* endPos /* src: GUESS (low) */, long long a8, void* a9__p, void* a10__p);           // sub_1411bf0c0
     SKD_METHOD bool BuildNavmeshInfoPathUsingPrecomputedPaths(PathingLockData* startA /* src: GUESS (low) */, long long goalB /* src: GUESS (low) */, long long goalB2 /* src: GUESS (low) */, long long startB /* src: GUESS (low) */, long long endA /* src: GUESS (low) */, Struct_14036d610* outPath /* src: GUESS (medium) */, int searchFlags /* src: GUESS (low) */); // sub_1411c0530
     SKD_METHOD unsigned FindClosestEdges(Struct_141207fd0* self /* src: GUESS (medium) */, int flags /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */); // sub_1411b94c0
     SKD_METHOD bool CanCreatePath(float* vecA /* src: GUESS (low) */, float* vecB /* src: GUESS (low) */, long long ctx /* src: GUESS (low) */); // sub_1411bade0
@@ -78,7 +78,7 @@ struct BSPathing : public BSTSingletonExplicit {
     SKD_METHOD unsigned int UpdateSolutionMoveToLow(long long aspRequest /* name src: FO4_PDB */, long long aspSolution /* name src: FO4_PDB */); // sub_1411b9360
     SKD_METHOD bool Pathfind(void* left__p, void* right__p); // sub_1411b9480
     SKD_METHOD bool FindClosestEdges_1411b9630(float* queryPos /* src: GUESS (medium) */, unsigned int maxResults /* src: GUESS (medium) */, void* meshes__p, float maxDist /* src: GUESS (medium) */, void* results__p); // sub_1411b9630
-    SKD_METHOD bool FindClosestOpenEdge(float* a2, float a3, void* a4__p); // sub_1411b9af0
+    SKD_METHOD bool FindClosestOpenEdge(float* position /* src: GUESS (medium) */, float searchRange /* src: GUESS (medium) */, void* a4__p); // sub_1411b9af0
     SKD_METHOD float ComputeApproxPathLengthFromInfoSearchResults(const float* startPt, const float* endPt, Struct_14036d610* path); // sub_1411b9f00
     SKD_METHOD __int64 CheckLineOfSight(float* vec /* src: GUESS (low) */, void* ctx__p, Struct_1411b6f20* out /* src: GUESS (low) */, __int64 flags /* src: GUESS (low) */); // sub_1411bae00
     SKD_METHOD unsigned int CheckLineOfSight_1411bae60(float* key /* src: GUESS (medium) */, void* context /* src: GUESS (medium) */, Struct_1411b6f20* outItem /* src: GUESS (medium) */, void* queryCtx__p); // sub_1411bae60
@@ -93,7 +93,7 @@ struct BSPathing : public BSTSingletonExplicit {
     SKD_METHOD bool FindBestActorLocationFromTriangleEdge(void* edge_ref__p, float t_mid /* src: GUESS (medium) */, float step_dist /* src: GUESS (medium) */, void* result__p); // sub_1411bfa50
     SKD_METHOD unsigned int UpdateSolution(void* aspRequest /* name src: FO4_PDB */, void* aspSolution__p, unsigned int aiCurrentVirtualNodeIndex /* name src: FO4_PDB */, clib::NiPoint3* aCurrentActorLocation__p /* src: FO4_PDB */ /* name src: FO4_PDB */); // sub_1411b92d0
     SKD_METHOD bool ComputeApproximatePathingDistance(float* startPos /* src: GUESS (high) */, float* endPos /* src: GUESS (high) */, clib::BSTArray<void>* navCache /* src: GUESS (low) */, float* outDist /* src: GUESS (high) */, void* outPath__p); // sub_1411ba150
-    SKD_METHOD unsigned char BSPathing_PathSmoother_SplitWaterAndLedges(BSPathingRequest* owner /* src: GUESS (medium) */, Struct_1411c7090* arg3 /* src: GUESS (low) */, void* arg4__p, void* arg5__p, void* arg6__p, void* arg7__p); // sub_1411becf0
+    SKD_METHOD unsigned char BSPathing_PathSmoother_SplitWaterAndLedges(BSPathingRequest* owner /* src: GUESS (medium) */, Struct_1411c7090* solution /* src: GUESS (low) */, void* arg4__p, void* arg5__p, void* arg6__p, void* arg7__p); // sub_1411becf0
     SKD_METHOD bool MakeSimplePathFromPoints(void* nodes__p, void* splineSlot__p); // sub_1411be0f0
 };
 

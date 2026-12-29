@@ -45,6 +45,7 @@ __forceinline void StoreValue(Entry* e /* src: GUESS (high) */, const Value* v /
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140bd5e60(Table* t /* src: GUESS (medium) */, void** key /* src: GUESS (medium) */, Value* value /* src: GUESS (medium) */) {
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, (long long)*key);
@@ -79,9 +80,9 @@ extern "C" bool sub_140bd5e60(Table* t /* src: GUESS (medium) */, void** key /* 
                     fresh = cand->next ? 0 : cand;
                 } while (!fresh);
                 --t->freeCount;
-                unsigned h2;  // src: GUESS (low)
-                BSCRC32_CRC_8Bytes(&h2, (long long)home->key);
-                Entry* occHome = &entries[(t->capacity - 1) & h2];  // src: GUESS (medium)
+                unsigned occupantHash;  // src: GUESS (low)
+                BSCRC32_CRC_8Bytes(&occupantHash, (long long)home->key);
+                Entry* occHome = &entries[(t->capacity - 1) & occupantHash];  // src: GUESS (medium)
                 if (home == occHome) {
                     Entry* nx = home->next;  // src: GUESS (medium)
                     BSFixedString_ctor_b1040(&fresh->key, key);

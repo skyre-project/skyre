@@ -128,7 +128,7 @@ NativeFunction5* NativeFunction5::Construct_140a29db0(const char* name /* src: G
 
 // sub_140a29f30  name: NativeFunction5::NativeFunction5  // src: GUESS (confidence: medium) (calls NativeFunctionBase ctor with isStatic=1 and 5 params, then sets vtable and param-type slots)
 // sub_140a29f30: NativeFunction5<StaticFunctionTag,TESObjectREFR*,TESForm*,float,float,float,float> ctor
-NativeFunction5* NativeFunction5::Construct_140a29f30(long long name /* src: GUESS (medium) */, long long cls /* src: GUESS (medium) */, long long a4, long long* paramArgs /* src: GUESS (low) */) {
+NativeFunction5* NativeFunction5::Construct_140a29f30(long long name /* src: GUESS (medium) */, long long cls /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */, long long* paramArgs /* src: GUESS (low) */) {
     SKD_FN(140a29f30);
     Struct_140a29f30_self* self = (Struct_140a29f30_self*)this;  // src: GUESS (medium)
     // base NativeFunctionBase ctor, isStatic = 1, 5 params
@@ -136,7 +136,7 @@ NativeFunction5* NativeFunction5::Construct_140a29f30(long long name /* src: GUE
         ((BSScript__NF_util__NativeFunctionBase*)this)->NativeFunctionBase_1414aa0f0((const char*)name, (const char*)cls, 1, 5);
     } catch (...) { throw; }
     self->unk00 = vtbl_1419a0098;
-    this->stub = a4;
+    this->stub = callback;
     unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium)
     unsigned savedTlsTag = *tlsTag;  // src: GUESS (medium)
     *tlsTag = 0x14;

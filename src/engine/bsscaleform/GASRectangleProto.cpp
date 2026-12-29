@@ -88,26 +88,26 @@ struct GFxStr {
 // sub_140da75e0  name: GASRectangleProto::ToString  // src: LE_MAP (?ToString@GASRectangleProto@@SAXABVGASFnCall@@@Z, matched by unique string ", height=")
 // sub_140da75e0: Scaleform flash.geom.Rectangle.prototype.toString
 // static
-void GASRectangleProto::ToString(GASFnCall* a1) {
+void GASRectangleProto::ToString(GASFnCall* fnCall /* src: GUESS (medium) */) {
     SKD_FN(140da75e0);
-    if (!GASFnCall_CheckThisPtr(a1, 0x11)) {
-        GASFnCall_ThisPtrError(a1, "Rectangle", 0, 0);
+    if (!GASFnCall_CheckThisPtr(fnCall, 0x11)) {
+        GASFnCall_ThisPtrError(fnCall, "Rectangle", 0, 0);
         return;
     }
 
-    uint64_t pThis = (unsigned long long)a1->ThisPtr;
+    uint64_t pThis = (unsigned long long)fnCall->ThisPtr;
     char* rectObj = pThis ? (char*)(pThis - 0x20) : nullptr;
     if (!rectObj)
         return;
 
     GFxVal params[4];
-    GASRectangleObject_GetProperties_a8f10(rectObj, (char*)((unsigned long long)a1->Env + 0xF0), params[0].bytes);
+    GASRectangleObject_GetProperties_a8f10(rectObj, (char*)((unsigned long long)fnCall->Env + 0xF0), params[0].bytes);
 
     GASStr strs[4];
-    GASValue_ToStringImpl(params[0].bytes, &strs[0].pNode, a1->Env, 6, 0);
-    GASValue_ToStringImpl(params[1].bytes, &strs[1].pNode, a1->Env, 6, 0);
-    GASValue_ToStringImpl(params[2].bytes, &strs[2].pNode, a1->Env, 6, 0);
-    GASValue_ToStringImpl(params[3].bytes, &strs[3].pNode, a1->Env, 6, 0);
+    GASValue_ToStringImpl(params[0].bytes, &strs[0].pNode, fnCall->Env, 6, 0);
+    GASValue_ToStringImpl(params[1].bytes, &strs[1].pNode, fnCall->Env, 6, 0);
+    GASValue_ToStringImpl(params[2].bytes, &strs[2].pNode, fnCall->Env, 6, 0);
+    GASValue_ToStringImpl(params[3].bytes, &strs[3].pNode, fnCall->Env, 6, 0);
 
     GFxStr s;
     s.Append("(x=");
@@ -121,11 +121,11 @@ void GASRectangleProto::ToString(GASFnCall* a1) {
     s.Append(")");
 
     Struct_140da75e0_buf* buf = (Struct_140da75e0_buf*)(s.data & ~3ULL);
-    Struct_140d091b0* mgr = (Struct_140d091b0*)*(long long*)(*(long long*)((unsigned long long)a1->Env + 0xF0) + 0x4F8);  // src: GUESS (confidence: low) (read off the code: mgr -> Struct_140d091b0)
+    Struct_140d091b0* mgr = (Struct_140d091b0*)*(long long*)(*(long long*)((unsigned long long)fnCall->Env + 0xF0) + 0x4F8);  // src: GUESS (confidence: low) (read off the code: mgr -> Struct_140d091b0)
     Obj* node = (Obj*)GASStringManager_CreateStringNode_0a130(mgr, &buf->unk0C, *(unsigned long long*)buf & 0x7FFFFFFFFFFFFFFFULL);
     ++node->refCount;
 
-    Struct_140d0cd70* res = (Struct_140d0cd70*)a1->Result;
+    Struct_140d0cd70* res = (Struct_140d0cd70*)fnCall->Result;
     if (res->unk00 >= 5u)
         GASValue_DropRefs(res);
     res->unk00 = 5;

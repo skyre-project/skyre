@@ -349,10 +349,11 @@ void UI_bannerEntry::SetSelected_141627670(bool selected /* src: GUESS (high) */
 }
 
 // sub_141627820  name: UI_bannerEntry::UI_bannerEntry  // src: GUESS (confidence: high) (placement-new wrapper builds BannerEntry, sets vtable, creates Text/Img children, looks up textures )
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_141627820: UI_bannerEntry constructor
-void* UI_bannerEntry::Construct_141627820(UI_ScrollingList* arg2 /* src: GUESS (low) */, void* arg3__p) {
+void* UI_bannerEntry::Construct_141627820(UI_ScrollingList* parentList /* src: GUESS (low) */, void* arg3__p) {
     SKD_FN(141627820);
-    Opaque_141627820_arg3* arg3 /* src: GUESS (low) */ = (Opaque_141627820_arg3*)arg3__p;  // src: GUESS (confidence: medium) (read off the code: arg2 -> UI_ScrollingList)
+    Opaque_141627820_arg3* entryData /* src: GUESS (low) */ = (Opaque_141627820_arg3*)arg3__p;  // src: GUESS (confidence: medium) (read off the code: parentList -> UI_ScrollingList)
     __assume(this != nullptr);
-    return new ((void*)this) BannerEntry(arg2, (void*)arg3);
+    return new ((void*)this) BannerEntry(parentList, (void*)entryData);
 }

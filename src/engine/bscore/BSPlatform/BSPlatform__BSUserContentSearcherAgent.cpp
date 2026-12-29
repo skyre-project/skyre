@@ -803,6 +803,7 @@ long long BSPlatform__BSUserContentSearcherAgent::sub_14132bcb0(char* holder /* 
 }
 
 // sub_14132be60  name: BSPlatform::SearchPlayerContent  // src: GUESS (confidence: medium) (Dispatches paged search when count<=12, else queues bnet::Mods::SearchPlayerContent; folder is BSPla)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14132be60: dispatches player content search (paged <= 12 or direct bnet::Mods::SearchPlayerContent)
 int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent(char* query /* src: GUESS (low) */, char* owner /* src: GUESS (low) */) {
     SKD_FN(14132be60);
@@ -887,10 +888,10 @@ int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent(char* query 
             BSStr lambdaStr1;
             lambdaStr1.data = nullptr;
             lambdaStr1.len = 0;
-            const char* s1 = defStr;
+            const char* searchText = defStr;
             if (strData)
-                s1 = strData;
-            BSString_Set_0d710(&lambdaStr1, s1, 0);
+                searchText = strData;
+            BSString_Set_0d710(&lambdaStr1, searchText, 0);
 
             CallbackObj_14132be60 cb;
             cb.vftable = vtbl_141ad18a8;
@@ -898,10 +899,10 @@ int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent(char* query 
             BSStr lambdaStr2;
             lambdaStr2.data = nullptr;
             lambdaStr2.len = 0;
-            const char* s2 = defStr;
+            const char* copiedText = defStr;
             if (lambdaStr1.data)
-                s2 = lambdaStr1.data;
-            BSString_Set_0d710(&lambdaStr2, s2, 0);
+                copiedText = lambdaStr1.data;
+            BSString_Set_0d710(&lambdaStr2, copiedText, 0);
 
             cb.callable_storage[0] = vtbl_141aefe98;
             cb.callable_storage[1] = this;
@@ -1344,17 +1345,18 @@ BSPlatform__BSUserContentSearcherAgent* BSPlatform__BSUserContentSearcherAgent::
 }
 
 // sub_14132d250  name: BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent  // src: GUESS (confidence: high) (debug string "bnet::Mods::SearchPlayerContent" passed to sub_1412b1d50; builds request with page siz)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14132d250: bnet::Mods::SearchPlayerContent
-int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent_14132d250(int a2, void* a3__p) {
+int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent_14132d250(int pageCount /* src: GUESS (medium) */, void* a3__p) {
     SKD_FN(14132d250);
-    BSPlatform__BSUserContentSearcherAgent* a1 = this;
-    Struct_14132d250_a3* a3 = (Struct_14132d250_a3*)a3__p;
+    BSPlatform__BSUserContentSearcherAgent* agent = this;
+    Struct_14132d250_a3* owner = (Struct_14132d250_a3*)a3__p;
     int64_t result = -1;
-    if (((bool (*)(void* self))BSPlatform_BSBethesdaPlatform_IsAvailable)(a1->bethesdaPlatform)) {
+    if (((bool (*)(void* self))BSPlatform_BSBethesdaPlatform_IsAvailable)(agent->bethesdaPlatform)) {
         ReqObj req;
-        ((long long (*)(void* a1))sub_14133d920)(&req);
+        ((long long (*)(void* agent))sub_14133d920)(&req);
         if (*((uint8_t*)&req.f358 + 1)) {
-            *(char*)((void* (*)(void* a1))bnet_Optional_value_841e0)(&req.f358) = 1;
+            *(char*)((void* (*)(void* agent))bnet_Optional_value_841e0)(&req.f358) = 1;
         } else {
             req.f358 = 0x101;
         }
@@ -1366,7 +1368,7 @@ int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent_14132d250(in
         if (!req.fC) {
             req.fC = 1;
         }
-        req.f30 = a2 * 4;
+        req.f30 = pageCount * 4;
         if (!req.f38) {
             req.f38 = 1;
         }
@@ -1394,8 +1396,8 @@ int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent_14132d250(in
                 int x;
                 int pad;
             } tmp;
-            tmp.p = (char*)a1;
-            tmp.x = a2;
+            tmp.p = (char*)agent;
+            tmp.x = pageCount;
             cb.capture = _mm_loadu_si128((const __m128i*)&tmp);
             cb.callable_vtbl = vtbl_141af0190;
             cb.callable_ptr = &cb.callable_vtbl;
@@ -1417,26 +1419,26 @@ int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent_14132d250(in
 
         result = resp.f8;
         if (result != -1) {
-            AllocHolder* h = new AllocHolder(&resp, (char*)a3);
+            AllocHolder* h = new AllocHolder(&resp, (char*)owner);
             ((unsigned char (*)(long long a, void* b))BSPlatform_BSAsyncRequestMap_Add)(result, h);
             BSPlatform_BSAsyncRequestMap_SetRequestName((void*)result, "bnet::Mods::SearchPlayerContent", 0, 0);
         }
     }
 
-    char* p = (char*)a3->unk38;
+    char* p = (char*)owner->unk38;
     if (p) {
-        (*(void (**)(char*, bool))(*(uint64_t*)p + 0x20))(p, p != (char*)a3);
-        a3->unk38 = nullptr;
+        (*(void (**)(char*, bool))(*(uint64_t*)p + 0x20))(p, p != (char*)owner);
+        owner->unk38 = nullptr;
     }
     return result;
 }
 
 // sub_14132e070  name: BSPlatform__BSUserContentSearcherAgent::ListAuthoredCollection  // src: GUESS (confidence: medium) (builds a stack async request, dispatches it via sub_1412e3170, and names the result with that string)
 // sub_14132e070: dispatches bnet::Mods::ListAuthoredCollection async request
-uint64_t BSPlatform__BSUserContentSearcherAgent::ListAuthoredCollection(u64 a2) {
+uint64_t BSPlatform__BSUserContentSearcherAgent::ListAuthoredCollection(u64 doneCallback /* src: GUESS (medium) */) {
     SKD_FN(14132e070);
     Struct_14132e070_owner* owner /* src: GUESS (low) */ = (Struct_14132e070_owner*)this;
-    StdFuncGuard guard{a2};
+    StdFuncGuard guard{doneCallback};
     uint64_t result = 0xFFFFFFFFFFFFFFFFULL;  // src: GUESS (medium)
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(owner->unk08)) {
         StackBlock blk;
@@ -1489,7 +1491,7 @@ uint64_t BSPlatform__BSUserContentSearcherAgent::ListAuthoredCollection(u64 a2) 
 
         result = ((Struct_14132e070_res*)blk.res)->unk08;
         if (result != 0xFFFFFFFFFFFFFFFFULL) {
-            AsyncReqAlloc* reqAlloc = new AsyncReqAlloc(blk.res, a2);  // src: GUESS (medium)
+            AsyncReqAlloc* reqAlloc = new AsyncReqAlloc(blk.res, doneCallback);  // src: GUESS (medium)
             BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)reqAlloc);
             auto set_name = reinterpret_cast<void (*)(void*, const char*)>(&BSPlatform_BSAsyncRequestMap_SetRequestName);
             set_name((void*)result, "bnet::Mods::ListAuthoredCollection");

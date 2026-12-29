@@ -15,10 +15,10 @@ extern "C" char sub_1409d9c80(void* g, long long v, int x, int y);
 extern "C" SkyrimVM* DAT_1421a36e0;
 
 // body: MUDCRAB (unmapped/support/Function_a13ae0.cpp)
-extern "C" void sub_140a13ae0(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */, BGSBaseAlias* arg3 /* src: GUESS (low) */, Actor* lhsRec /* src: GUESS (low) */, TESObjectREFR* rhsRec /* src: GUESS (low) */) {
+extern "C" void sub_140a13ae0(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */, BGSBaseAlias* alias /* src: GUESS (low) */, Actor* lhsRec /* src: GUESS (low) */, TESObjectREFR* rhsRec /* src: GUESS (low) */) {
     if (SkyrimScript_CheckRegisterLOSValid(lhsRec, rhsRec, self, flags)) {
         char* handler = (char*)self->GetObjectHandlePolicy1();  // src: GUESS (low) -- object returned by vtbl+0x168 on self
-        long long lookupResult = (*(long long (**)(void*, unsigned int, void*))(*(char**)handler + 0x20))(handler, 0x8B, arg3);  // retail mov rdx, rax: the 64-bit handle  // src: GUESS (low)
+        long long lookupResult = (*(long long (**)(void*, unsigned int, void*))(*(char**)handler + 0x20))(handler, 0x8B, alias);  // retail mov rdx, rax: the 64-bit handle  // src: GUESS (low)
         sub_1409d9c80(GameVM_pInstance, lookupResult, lhsRec->formID, rhsRec->formID);
     }
 }

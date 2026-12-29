@@ -1006,6 +1006,7 @@ bool SkyrimVM::QueuePostRenderCall(void** key /* src: GUESS (medium) */) {
 }
 
 // sub_1409dc4a0  name: SkyrimVM::ProcessEvent  // src: LE_MAP (?ProcessEvent@SkyrimVM@@UAE?AW4NotifyControl@BSEvent@@ABUTESEquipEvent@@PAV?$BSTEventSource@UTESEquipEvent@@@@@Z, matched by unique string "OnObjectUnequipped")
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1409dc4a0: Papyrus equip/unequip event dispatcher (OnObjectEquipped/Unequipped, OnEquipped/Unequipped)
 __int64 SkyrimVM::ProcessEvent(TESEquipEvent* evt__p) {
     SKD_FN(1409dc4a0);
@@ -1073,23 +1074,23 @@ __int64 SkyrimVM::ProcessEvent(TESEquipEvent* evt__p) {
             unsigned long long itemHandle = sub_1409ba460(
                 reinterpret_cast<char*>(static_cast<uintptr_t>(uid)),
                 reinterpret_cast<char*>(static_cast<uintptr_t>(actorFormId)));
-            void* vm2 = vmBase->unk1A8;  // src: GUESS (medium)
-            SingleActorArgument args(((char*)evt->actor), vm2);
-            ((BSScript__IVirtualMachine*)vm2)->SendEvent(itemHandle, (void*)&eventName2, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+            void* itemVm = vmBase->unk1A8;  // src: GUESS (medium)
+            SingleActorArgument args(((char*)evt->actor), itemVm);
+            ((BSScript__IVirtualMachine*)itemVm)->SendEvent(itemHandle, (void*)&eventName2, (void*)&args);  // class: RECORDED (receiver seen in the original game)
         }
 
         if (targetObj) {
             char* policy2 = (char*)vmBase->unk2D0;  // src: GUESS (medium)
             void* handle2 = (void*)((BSScript__IObjectHandlePolicy*)policy2)->GetHandleForObject(((Struct_1409dc4a0_targetObj*)targetObj)->unk1A, (void*)targetObj);  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
             if (uid) {
-                void* vm3 = vmBase->unk1A8;  // src: GUESS (medium)
-                SingleActorArgument args(((char*)evt->actor), vm3);
+                void* relayVm = vmBase->unk1A8;  // src: GUESS (medium)
+                SingleActorArgument args(((char*)evt->actor), relayVm);
                 SkyrimVM_RelayEvent((SkyrimVM*)((char*)vmBase - 0x68), handle2, &eventName2, &args, nullptr);
             } else {
-                void* vm3 = vmBase->unk1A8;  // src: GUESS (medium)
-                SingleActorArgument args(((char*)evt->actor), vm3);
-                void* vm4 = vmBase->unk1A8;  // src: GUESS (medium)
-                ((BSScript__IVirtualMachine*)vm4)->SendEvent((uint64_t)handle2, (void*)&eventName2, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+                void* relayVm = vmBase->unk1A8;  // src: GUESS (medium)
+                SingleActorArgument args(((char*)evt->actor), relayVm);
+                void* sendVm = vmBase->unk1A8;  // src: GUESS (medium)
+                ((BSScript__IVirtualMachine*)sendVm)->SendEvent((uint64_t)handle2, (void*)&eventName2, (void*)&args);  // class: RECORDED (receiver seen in the original game)
                 SkyrimVM_RelayEvent((SkyrimVM*)((char*)vmBase - 0x68), handle2, &eventName2, &args, nullptr);
             }
         }
@@ -1133,11 +1134,12 @@ int64_t SkyrimVM::ProcessEvent() {
 }
 
 // sub_1409ddd80  name: SkyrimVM::ProcessEvent  // src: LE_MAP (?ProcessEvent@SkyrimVM@@UAE?AW4NotifyControl@BSEvent@@ABUTESPackageEvent@@PAV?$BSTEventSource@UTESPackageEvent@@@@@Z, matched by unique string "OnPackageChange")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409ddd80: TESPackageEventHandler::ReceiveEvent (dispatches OnPackageStart/OnPackageEnd/OnPackageChange to Papyrus VM)
 __int64 SkyrimVM::ReceiveEvent(void* a2__p) {
     SKD_FN(1409ddd80);
-    Struct_1409ddd80_a1* a1 = (Struct_1409ddd80_a1*)this;
-    PackageEvent* a2 = (PackageEvent*)a2__p;
+    Struct_1409ddd80_a1* vmBase = (Struct_1409ddd80_a1*)this;
+    PackageEvent* event = (PackageEvent*)a2__p;
     if (SkyrimVM_ProcessEvent_ddd80_guard > boot_tls2a08) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_ddd80_guard);
         if (SkyrimVM_ProcessEvent_ddd80_guard == -1) {
@@ -1163,24 +1165,24 @@ __int64 SkyrimVM::ReceiveEvent(void* a2__p) {
         }
     }
 
-    FixedStr s1;
-    FixedStr s2;
-    FixedStr s3;
+    FixedStr nameText;
+    FixedStr valueText;
+    FixedStr eventName;
 
     unsigned char hasScript;
-    unsigned int type = a2->eventType;
+    unsigned int type = event->eventType;
     if (type == 0) {
-        BSFixedString_assign_b11e0(&s3.data, &g_strOnPackageStart);
-        hasScript = sub_1409b4dd0((char*)((Struct_1409ddd80_a1_2*)a1)->unk3B0, a2->pkgFormID, &s1.data, &s2.data);
+        BSFixedString_assign_b11e0(&eventName.data, &g_strOnPackageStart);
+        hasScript = sub_1409b4dd0((char*)((Struct_1409ddd80_a1_2*)vmBase)->unk3B0, event->pkgFormID, &nameText.data, &valueText.data);
     } else if (type == 1) {
-        BSFixedString_assign_b11e0(&s3.data, &g_strOnPackageEnd);
-        hasScript = sub_1409b4f30((char*)((Struct_1409ddd80_a1_2*)a1)->unk3B0, a2->pkgFormID, &s1.data, &s2.data);
+        BSFixedString_assign_b11e0(&eventName.data, &g_strOnPackageEnd);
+        hasScript = sub_1409b4f30((char*)((Struct_1409ddd80_a1_2*)vmBase)->unk3B0, event->pkgFormID, &nameText.data, &valueText.data);
     } else {
-        BSFixedString_assign_b11e0(&s3.data, &g_strOnPackageChange);
-        hasScript = sub_1409b5090((char*)((Struct_1409ddd80_a1_2*)a1)->unk3B0, a2->pkgFormID, &s1.data, &s2.data);
+        BSFixedString_assign_b11e0(&eventName.data, &g_strOnPackageChange);
+        hasScript = sub_1409b5090((char*)((Struct_1409ddd80_a1_2*)vmBase)->unk3B0, event->pkgFormID, &nameText.data, &valueText.data);
     }
 
-    TESForm* pkg = TESForm_GetFormByNumericID(a2->pkgFormID);
+    TESForm* pkg = TESForm_GetFormByNumericID(event->pkgFormID);
     if (!pkg || pkg->formType != 0x4f) {
         pkg = nullptr;
     }
@@ -1188,25 +1190,25 @@ __int64 SkyrimVM::ReceiveEvent(void* a2__p) {
     {
         TagScope_1409ddd80 tag(0x14);
         if (hasScript && pkg) {
-            BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)a1->unk138;
+            BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)vmBase->unk138;
             void* policy = vm->GetObjectHandlePolicy1();
             unsigned long long handle = ((BSScript__IObjectHandlePolicy*)policy)->GetHandleForObject(pkg->formType, pkg);
-            BSScript__IVirtualMachine* vm2 = (BSScript__IVirtualMachine*)a1->unk138;
+            BSScript__IVirtualMachine* sendVm = (BSScript__IVirtualMachine*)vmBase->unk138;
             RefPtr outObj;
             {
-                SingleActorArg actorArg(a2->actor, vm2);
-                vm2->DispatchMethodCall2(handle, &s1.data, &s2.data, &actorArg, &outObj.p);
+                SingleActorArg actorArg(event->actor, sendVm);
+                sendVm->DispatchMethodCall2(handle, &nameText.data, &valueText.data, &actorArg, &outObj.p);
             }
         }
 
-        BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)a1->unk138;
+        BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)vmBase->unk138;
         void* policy = vm->GetObjectHandlePolicy1();
-        unsigned long long actorHandle = ((BSScript__IObjectHandlePolicy*)policy)->GetHandleForObject(((Struct_1409ddd80_actor*)a2->actor)->unk1A, a2->actor);
-        BSScript__IVirtualMachine* vm3 = (BSScript__IVirtualMachine*)a1->unk138;
+        unsigned long long actorHandle = ((BSScript__IObjectHandlePolicy*)policy)->GetHandleForObject(((Struct_1409ddd80_actor*)event->actor)->unk1A, event->actor);
+        BSScript__IVirtualMachine* relayVm = (BSScript__IVirtualMachine*)vmBase->unk138;
         {
-            SinglePackageArg pkgArg(((char*)pkg), vm3);
-            vm3->SendEvent(actorHandle, &s3.data, &pkgArg);
-            SkyrimVM_RelayEvent((SkyrimVM*)((char*)a1 - 0xd8), (void*)actorHandle, &s3.data, &pkgArg, nullptr);
+            SinglePackageArg pkgArg(((char*)pkg), relayVm);
+            relayVm->SendEvent(actorHandle, &eventName.data, &pkgArg);
+            SkyrimVM_RelayEvent((SkyrimVM*)((char*)vmBase - 0xd8), (void*)actorHandle, &eventName.data, &pkgArg, nullptr);
         }
     }
 
@@ -1214,6 +1216,7 @@ __int64 SkyrimVM::ReceiveEvent(void* a2__p) {
 }
 
 // sub_1409de4c0  name: SkyrimVM::ProcessEvent  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSTEventSink<TESQuestStageEvent>; the LE vtable of the class has the same number of slots and this function there)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1409de4c0: dispatches a zero-argument Papyrus callback with an optional EventCallbackAdapter
 int SkyrimVM::ProcessEvent(TESQuestStageEvent* req__p) {
     SKD_FN(1409de4c0);
@@ -1243,12 +1246,12 @@ int SkyrimVM::ProcessEvent(TESQuestStageEvent* req__p) {
             BSScript__IObjectHandlePolicy* policy = (BSScript__IObjectHandlePolicy*)vm->GetObjectHandlePolicy1();  // src: GUESS (medium)
             u64 handle = policy->GetHandleForObject(obj->formType, obj);  // src: GUESS (medium)
 
-            BSScript__IVirtualMachine* vm2 = outer->impl;  // src: COMMONLIB (SkyrimVM::impl)
+            BSScript__IVirtualMachine* sendVm = outer->impl;  // src: COMMONLIB (SkyrimVM::impl)
             bool ok;  // src: GUESS (medium)
             {
                 ZeroArgs args;  // src: GUESS (medium)
                 ZeroArgs& argsRef = args;  // src: GUESS (medium)
-                ok = vm2->DispatchMethodCall2(handle, &str1, &str2, &argsRef, &sp);
+                ok = sendVm->DispatchMethodCall2(handle, &str1, &str2, &argsRef, &sp);
             }
 
             sp.~SmartPtr();
@@ -1267,18 +1270,19 @@ int SkyrimVM::ProcessEvent(TESQuestStageEvent* req__p) {
 }
 
 // sub_1409de930  name: SkyrimVM::ProcessEvent  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSTEventSink<TESSceneEvent>; the LE vtable of the class has the same number of slots and this function there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409de930: dispatches a zero-arg Papyrus event with optional EventCallbackAdapter
 __int64 SkyrimVM::SendEvent(void* req__p) {
     SKD_FN(1409de930);
     Req* req /* src: GUESS (high) */ = (Req*)req__p;
-    FixedStr_1409de930 s1;
-    FixedStr_1409de930 s2;
+    FixedStr_1409de930 nameText;
+    FixedStr_1409de930 valueText;
 
     bool ok;
     if (req->flag)
-        ok = sub_1409b41f0((char*)SCATTER_BODY(&this->handlePolicy.unk40), req->id, (char**)&s1, (char**)&s2);
+        ok = sub_1409b41f0((char*)SCATTER_BODY(&this->handlePolicy.unk40), req->id, (char**)&nameText, (char**)&valueText);
     else
-        ok = sub_1409b40a0((char*)SCATTER_BODY(&this->handlePolicy.unk40), req->id, &s1, &s2);
+        ok = sub_1409b40a0((char*)SCATTER_BODY(&this->handlePolicy.unk40), req->id, &nameText, &valueText);
 
     if (ok) {
         TESForm* form = TESForm_GetFormByNumericID(req->id);  // src: GUESS (medium) lookup by id
@@ -1294,11 +1298,11 @@ __int64 SkyrimVM::SendEvent(void* req__p) {
             BSScript__IVirtualMachine* vm = *(BSScript__IVirtualMachine**)&((Struct_1409de930_a0*)this)->unk108;  // src: GUESS (medium) VM pointer slot
             BSScript__IObjectHandlePolicy* policy = (BSScript__IObjectHandlePolicy*)vm->GetObjectHandlePolicy1();
             unsigned long long handle = policy->GetHandleForObject(form->formType, form);
-            BSScript__IVirtualMachine* vm2 = *(BSScript__IVirtualMachine**)&((Struct_1409de930_a0*)this)->unk108;
+            BSScript__IVirtualMachine* sendVm = *(BSScript__IVirtualMachine**)&((Struct_1409de930_a0*)this)->unk108;
             bool sent;
             {
                 ZeroArgs_1409de930 args;
-                sent = vm2->DispatchMethodCall2(handle, &s1, &s2, &args, &sp);
+                sent = sendVm->DispatchMethodCall2(handle, &nameText, &valueText, &args, &sp);
             }
             if (sent)
                 return 0;
@@ -1449,9 +1453,10 @@ __int64 SkyrimVM::ProcessEvent(TESUniqueIDChangeEvent* inputs__p) {
 }
 
 // sub_1409db4e0  name: SkyrimVM::ProcessEvent  // src: LE_MAP (?ProcessEvent@SkyrimVM@@UAE?AW4NotifyControl@BSEvent@@ABUTESBookReadEvent@@PAV?$BSTEventSource@UTESBookReadEvent@@@@@Z, matched by unique string "OnRead")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409db4e0: dispatches BSScript "OnRead" event on book read
 // Draft fk05 checked line by line against the retail asm (2026-11-26); it was a trap stub.
-BSEventNotifyControl SkyrimVM::ProcessEvent(TESBookReadEvent* a2) {
+BSEventNotifyControl SkyrimVM::ProcessEvent(TESBookReadEvent* event /* src: GUESS (medium) */) {
     SKD_FN(1409db4e0);
     if (GUARD > boot_tls2a08) {
         crt_Init_thread_header(&GUARD);
@@ -1465,26 +1470,26 @@ BSEventNotifyControl SkyrimVM::ProcessEvent(TESBookReadEvent* a2) {
     }
 
     TagScope_1409db4e0 tag(0x14);
-    uint16_t uniqueId = a2->uniqueID;  // src: GUESS (confidence: medium)
+    uint16_t uniqueId = event->uniqueID;  // src: GUESS (confidence: medium)
     if (uniqueId) {
-        unsigned long long objectHandle = sub_1409ba460((char*)(uintptr_t)uniqueId, (char*)(uintptr_t)a2->baseFormID);  // src: GUESS (confidence: medium)
+        unsigned long long objectHandle = sub_1409ba460((char*)(uintptr_t)uniqueId, (char*)(uintptr_t)event->baseFormID);  // src: GUESS (confidence: medium)
         BSScript__IVirtualMachine* virtualMachine = (BSScript__IVirtualMachine*)((SkyrimVM*)((char*)this - 0x28))->impl;  // src: GUESS (confidence: medium)
         ZeroFuncArgs args;
         virtualMachine->SendEvent(objectHandle, &g_strOnRead, &args);
     }
 
-    TESObjectREFR* obj = a2->ref;
+    TESObjectREFR* obj = event->ref;
     if (obj) {
         void* policy = &this->logger.threadErrors.allocPad;
-        Opaque_1409db4e0_v9* v9 = (Opaque_1409db4e0_v9*)(*(void* (**)(void*, uintptr_t))(*(uintptr_t*)policy + 0x20))(
+        Opaque_1409db4e0_v9* handle = (Opaque_1409db4e0_v9*)(*(void* (**)(void*, uintptr_t))(*(uintptr_t*)policy + 0x20))(
             policy, obj->formType);
         ZeroFuncArgs args;
         if (uniqueId) {
-            SkyrimVM_RelayEvent((SkyrimVM*)((char*)this - 0x28), v9, &g_strOnRead, &args, nullptr);
+            SkyrimVM_RelayEvent((SkyrimVM*)((char*)this - 0x28), handle, &g_strOnRead, &args, nullptr);
         } else {
             BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)((SkyrimVM*)((char*)this - 0x28))->impl;
-            vm->SendEvent((uint64_t)v9, &g_strOnRead, &args);
-            SkyrimVM_RelayEvent((SkyrimVM*)((char*)this - 0x28), v9, &g_strOnRead, &args, nullptr);
+            vm->SendEvent((uint64_t)handle, &g_strOnRead, &args);
+            SkyrimVM_RelayEvent((SkyrimVM*)((char*)this - 0x28), handle, &g_strOnRead, &args, nullptr);
         }
     }
 
@@ -1551,6 +1556,7 @@ BSEventNotifyControl SkyrimVM::ProcessEvent_1409e0840(TESSwitchRaceCompleteEvent
 }
 
 // sub_1409e0990  name: SkyrimVM::ProcessEvent  // src: COMMONLIB (BSTEventSink<TESAmiiboTouchEvent>::ProcessEvent, slot 1 of vtable 141991a38 by the exe's RTTI)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1409e0990: dispatches the "OnAmiiboTouch" VM event from an Amiibo touch input event
 BSEventNotifyControl SkyrimVM::ProcessEvent_1409e0990(void* ev__p) {
     SKD_FN(1409e0990);
@@ -1567,8 +1573,8 @@ BSEventNotifyControl SkyrimVM::ProcessEvent_1409e0990(void* ev__p) {
 
     TagScope_1409e0990 tag(0x14);
 
-    void* vm0 = self->unk90;
-    void* policy = (*(void* (**)(void*))(*(char**)vm0 + 0x168))(vm0);
+    void* vmRef = self->unk90;
+    void* policy = (*(void* (**)(void*))(*(char**)vmRef + 0x168))(vmRef);
     void* handle = (*(void* (**)(void*, uint32_t))(*(char**)policy + 0x20))(policy, (*(unsigned char**)&g_pPlayer)[0x1a]);
 
     void* vm = self->unk90;
@@ -1609,7 +1615,7 @@ void SkyrimVM::SendOnAnimationEvent(void* handle__p, unsigned formId /* src: GUE
 
 // sub_1409e1880  name: SkyrimVM::QueueOnLycanthropyStateChangedEvent  // src: GUESS (confidence: high) (Event name string "OnLycanthropyStateChanged" passed as event id; bool arg packed; relays via RelayE)
 // sub_1409e1880: SkyrimVM::QueueOnLycanthropyStateChangedEvent
-void SkyrimVM::QueueOnLycanthropyStateChangedEvent(void* actor, bool a3) {
+void SkyrimVM::QueueOnLycanthropyStateChangedEvent(void* actor, bool isLycanthrope /* src: GUESS (medium) */) {
     SKD_FN(1409e1880);
     if (SkyrimVM_QueueOnLycanthropyStateChangedEvent_guard > boot_tls2a08) {
         ((void (*)(void* guard))crt_Init_thread_header)(&SkyrimVM_QueueOnLycanthropyStateChangedEvent_guard);
@@ -1630,7 +1636,7 @@ void SkyrimVM::QueueOnLycanthropyStateChangedEvent(void* actor, bool a3) {
         policy, formType, actor);
 
     BSScript__IVirtualMachine* vm = this->impl;
-    SingleSimpleArgumentBool arg(a3, (void*)vm);
+    SingleSimpleArgumentBool arg(isLycanthrope, (void*)vm);
 
     vm->SendEvent((uint64_t)handle, &g_strOnLycanthropyStateChanged, &arg);
 

@@ -5,6 +5,6 @@ struct FreeCameraState;
 struct Opaque_1408fc470_a1;
 extern "C" FreeCameraState* FreeCameraState_dtor(void* a1, char a2);  // 1408fc5b0
 
-extern "C" FreeCameraState* sub_1408fc470(Opaque_1408fc470_a1* a1, char a2) {
-    return FreeCameraState_dtor((char*)a1 - 0x20, a2);
+extern "C" FreeCameraState* sub_1408fc470(Opaque_1408fc470_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return FreeCameraState_dtor((char*)subobject - 0x20, deleteFlags);
 }

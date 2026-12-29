@@ -1541,6 +1541,7 @@ struct Struct_14096c230_self_a {
 }
 
 // sub_140968010  name: RaceSexMenu::ProcessMessage  // src: COMMONLIB (vtable slot 0x4: UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 __int64 RaceSexMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) */) {
     SKD_FN(140968010);
     IMenu* const self_ = this;
@@ -1697,25 +1698,25 @@ __int64 RaceSexMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) */) {
     if (b1a0 && !((char*)this)[0x19E]) {
         ((char*)this)[0x19E] = 1;
     } else {
-        float* p1 = g_RaceSexMenu_vector_3;
-        float* p2;
-        if (p1 && (p2 = g_RaceSexMenu_ptr) != nullptr) {
-            float v33 = p2[0];
-            float v34 = p2[1];
-            float v35 = p2[2];
-            __m128 v36 = _mm_loadu_ps(p2 + 3);
-            float v1 = p1[0];
-            float v37 = p1[1];
-            float v38 = p1[2];
-            __m128 v39 = _mm_loadu_ps(p1 + 3);
-            g_RaceSexMenu_float = v1;
-            g_RaceSexMenu_float_2 = v37;
-            g_RaceSexMenu_float_3 = v38;
-            g_RaceSexMenu_vector = v39;
-            g_RaceSexMenu_float_4 = v33;
-            g_RaceSexMenu_float_5 = v34;
-            g_RaceSexMenu_float_6 = v35;
-            _mm_storeu_ps((float*)g_RaceSexMenu_vector_2, v36);
+        float* prevPosition = g_RaceSexMenu_vector_3;
+        float* nextPosition;
+        if (prevPosition && (nextPosition = g_RaceSexMenu_ptr) != nullptr) {
+            float nextX = nextPosition[0];
+            float nextY = nextPosition[1];
+            float nextZ = nextPosition[2];
+            __m128 nextRot = _mm_loadu_ps(nextPosition + 3);
+            float prevX = prevPosition[0];
+            float prevY = prevPosition[1];
+            float prevZ = prevPosition[2];
+            __m128 prevRot = _mm_loadu_ps(prevPosition + 3);
+            g_RaceSexMenu_float = prevX;
+            g_RaceSexMenu_float_2 = prevY;
+            g_RaceSexMenu_float_3 = prevZ;
+            g_RaceSexMenu_vector = prevRot;
+            g_RaceSexMenu_float_4 = nextX;
+            g_RaceSexMenu_float_5 = nextY;
+            g_RaceSexMenu_float_6 = nextZ;
+            _mm_storeu_ps((float*)g_RaceSexMenu_vector_2, nextRot);
             g_RaceSexMenu_float_8 = (float)(unsigned int)appTimer;
             g_RaceSexMenu_float_7 = g_RaceSexMenu_float_9;
             g_RaceSexMenu_flag = 0;
@@ -1730,16 +1731,16 @@ __int64 RaceSexMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) */) {
     }
 
     if (((char*)this)[0x19E] && !((char*)this)[0x1A0] && !sub_14060e990(1)) {
-        TESNPC* b1 = (TESNPC*)Actor_GetActorBase((char*)g_pPlayer);
+        TESNPC* actorBase = (TESNPC*)Actor_GetActorBase((char*)g_pPlayer);
         unsigned int maxInt = 0x7F7FFFFF;
         float fltMax = *(float*)&maxInt;
-        unsigned long long arg2;
-        if (sub_1403bf300((char*)b1, (char*)1) == fltMax) {
-            arg2 = 0;
+        unsigned long long chosenBase;
+        if (sub_1403bf300((char*)actorBase, (char*)1) == fltMax) {
+            chosenBase = 0;
         } else {
-            arg2 = Actor_GetActorBase((char*)g_pPlayer);
+            chosenBase = Actor_GetActorBase((char*)g_pPlayer);
         }
-        this->SetUpOptionSliders((TESNPC*)arg2, 0);
+        this->SetUpOptionSliders((TESNPC*)chosenBase, 0);
         RaceSexMenu_ResetPlayer3D((char*)this);
         ((char*)this)[0x19E] = 0;
         PlayerCharacter_Show1stPerson((char*)g_pPlayer, 0);
@@ -1756,19 +1757,19 @@ __int64 RaceSexMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) */) {
     ((TESObjectREFR*)pPlayer)->UpdateAnimation(g_TweenMenuCameraState_Update_float);
 
     pPlayer = g_pPlayer;
-    BSFaceGenNiNode* p308 = pPlayer->GetFaceNodeSkinned();
-    if (p308) {
-        char* p150 = (char*)p308->animationData;
-        if (p150)
-            p150[0x218] = 1;
+    BSFaceGenNiNode* faceNode = pPlayer->GetFaceNodeSkinned();
+    if (faceNode) {
+        char* faceAnimData = (char*)faceNode->animationData;
+        if (faceAnimData)
+            faceAnimData[0x218] = 1;
     }
 
     Pair64 pairArg;
     pairArg.f = fCellAppTime;
     pairArg.i = 0;
     pPlayer = g_pPlayer;
-    NiAVObject* p380 = pPlayer->Get3D2();
-    NiAVObject_Update((void**)p380, &pairArg);
+    NiAVObject* rootObject = pPlayer->Get3D2();
+    NiAVObject_Update((void**)rootObject, &pairArg);
 
     RaceSexCamera* subE8 = (RaceSexCamera*)&this->camera;  // src: GUESS (confidence: medium) (read off the code: vcall RaceSexCamera)
     subE8->Update();
@@ -1777,46 +1778,47 @@ __int64 RaceSexMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) */) {
 }
 
 // sub_140968830  name: RaceSexMenu::AdvanceMovie  // src: COMMONLIB (vtable slot 0x5: void AdvanceMovie(float a_interval, std::uint32_t a_currentTime) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140968830: updates loading menu camera/state, dispatches ThumbstickEvent and HideLoadingIcon, and tails to sub_14116ee30
 void RaceSexMenu::AdvanceMovie(double interval /* src: GUESS (medium) */, unsigned int currentTime /* src: GUESS (medium) */) {
     SKD_FN(140968830);
     if (this->sexChangePending || this->raceChangePending) {
         unsigned int i = 0;
-        unsigned int n0 = g_RaceSexMenu_ReleaseGlobalTables_BSTArrayBase;
-        for (; i < n0; ++i) {
+        unsigned int meshCount = g_RaceSexMenu_ReleaseGlobalTables_BSTArrayBase;
+        for (; i < meshCount; ++i) {
             Struct_140968830_p* p = (Struct_140968830_p*)g_QueueSlotMeshesForPreload_BSTArrayHeapAllocator[i];
             if (p) {
                 if ((((p->unk0C & 0x70000000u) + 0xF0000000u) & 0xEFFFFFFFu) == 0) {
                     IMenu_AdvanceMovie((char*)this, interval, currentTime);
                     return;
                 }
-                n0 = g_RaceSexMenu_ReleaseGlobalTables_BSTArrayBase;
+                meshCount = g_RaceSexMenu_ReleaseGlobalTables_BSTArrayBase;
             }
         }
 
         unsigned int j = 0;
-        unsigned int n1 = g_RaceSexMenu_ReleaseGlobalTables_BSTArrayBase_2;
-        for (; j < n1; ++j) {
+        unsigned int textureCount = g_RaceSexMenu_ReleaseGlobalTables_BSTArrayBase_2;
+        for (; j < textureCount; ++j) {
             Struct_140968830_p* p = (Struct_140968830_p*)g_PreloadTextureStreams_BSTArrayHeapAllocator[j];
             if (p) {
                 if ((((p->unk0C & 0x70000000u) + 0xF0000000u) & 0xEFFFFFFFu) == 0) {
                     IMenu_AdvanceMovie((char*)this, interval, currentTime);
                     return;
                 }
-                n1 = g_RaceSexMenu_ReleaseGlobalTables_BSTArrayBase_2;
+                textureCount = g_RaceSexMenu_ReleaseGlobalTables_BSTArrayBase_2;
             }
         }
 
         unsigned int k = 0;
-        unsigned int n2 = g_RaceSexMenu_BSTArrayBase;
-        for (; k < n2; ++k) {
+        unsigned int headPartCount = g_RaceSexMenu_BSTArrayBase;
+        for (; k < headPartCount; ++k) {
             Struct_140968830_p* p = (Struct_140968830_p*)g_RaceSexMenu_PrecacheHeadPartData_BSTArrayHeapAllocator[k];
             if (p) {
                 if ((((p->unk0C & 0x70000000u) + 0xF0000000u) & 0xEFFFFFFFu) == 0) {
                     IMenu_AdvanceMovie((char*)this, interval, currentTime);
                     return;
                 }
-                n2 = g_RaceSexMenu_BSTArrayBase;
+                headPartCount = g_RaceSexMenu_BSTArrayBase;
             }
         }
 
@@ -2203,6 +2205,7 @@ void RaceSexMenu::ChangeSex(FxDelegateArgs* self /* src: GUESS (high) */) {
 }
 
 // sub_140969860  name: RaceSexMenu::ChangeWeight  // src: EXE (FxDelegate callback "ChangeWeight" registered by sub_140968c50, vtable slot of that class)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructs sub_140969860 (Scaleform slider value callback with refcounted handle update)
 // static
 void RaceSexMenu::ChangeWeight(FxDelegateArgs* self /* src: GUESS (medium) */) {
@@ -2211,12 +2214,12 @@ void RaceSexMenu::ChangeWeight(FxDelegateArgs* self /* src: GUESS (medium) */) {
     if (menuData && self->_numArgs == 2) {
         Struct_140969860_sliderArgs* sliderArgs = (Struct_140969860_sliderArgs*)*(char**)&self->_args;  // src: GUESS (medium)
         uint32_t idx = (uint32_t)(int64_t)sliderArgs->unk28;  // src: GUESS (medium)
-        uint32_t i198 = menuData->unk198;
-        char* p140 = *(char**)((char*)menuData + 0x18ULL * i198 + 0x140);
-        uint32_t i188 = menuData->unk188;
-        char* p8 = *(char**)(p140 + 0x28ULL * i188 + 8);
+        uint32_t raceIndex = menuData->unk198;
+        char* raceBlock = *(char**)((char*)menuData + 0x18ULL * raceIndex + 0x140);
+        uint32_t sexIndex = menuData->unk188;
+        char* presetBlock = *(char**)(raceBlock + 0x28ULL * sexIndex + 8);
         size_t offset = 0x138ULL * idx;
-        float curVal = *(float*)(p8 + offset + 0x130);
+        float curVal = *(float*)(presetBlock + offset + 0x130);
 
         float newVal = sliderArgs->unk10;
         newVal = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(newVal), _mm_setzero_ps()));
@@ -2256,8 +2259,8 @@ void RaceSexMenu::ChangeWeight(FxDelegateArgs* self /* src: GUESS (medium) */) {
             char* p8_2 = *(char**)(p140_2 + 0x28ULL * i188_2 + 8);
             *(float*)(p8_2 + offset + 0x130) = newVal;
 
-            ImageSpaceManager* g2 = ImageSpaceManager_pInstance;
-            Struct_14101e4e0* taaShader = (Struct_14101e4e0*)g2->BSImagespaceShaderISTemporalAA;  // src: GUESS (confidence: medium)
+            ImageSpaceManager* imageSpace = ImageSpaceManager_pInstance;
+            Struct_14101e4e0* taaShader = (Struct_14101e4e0*)imageSpace->BSImagespaceShaderISTemporalAA;  // src: GUESS (confidence: medium)
             if (taaShader && taaShader->unk18 != 0) {
                 taaShader->unk30 = 8;
             }
@@ -2502,25 +2505,26 @@ long long RaceSexMenu::OnTintingDataChanged() {
 }
 
 // sub_1409713a0  name: RaceSexMenu::FindTintIndex  // src: LE_MAP (?FindTintIndex@RaceSexMenu@@IAEXPAVTESNPC@@W4TintingMaskType@@AAM2@Z, matched within its source file (tools: small pool), confidence: medium: score 13.6, gap 5.5)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409713a0: resolves preset index and option/weight index for a character customization entry
-void RaceSexMenu::FindTintIndex(TESNPC* a2, unsigned int a3, float* a4, float* a5) {
+void RaceSexMenu::FindTintIndex(TESNPC* targetNpc /* src: GUESS (medium) */, unsigned int tintType /* src: GUESS (medium) */, float* outPresetIndex /* src: GUESS (medium) */, float* outWeightIndex /* src: GUESS (medium) */) {
     SKD_FN(1409713a0);
-    void* a1 = (void*)this;
-    (void)a1;
-    *a4 = -1.0f;
+    void* menuSelf = (void*)this;
+    (void)menuSelf;
+    *outPresetIndex = -1.0f;
     bool found = false;
-    *a5 = 0.0f;
+    *outWeightIndex = 0.0f;
 
     PlayerCharacter* g = g_pPlayer;
     TESForm* mgr = (TESForm*)(*(char**)&g->race);
     int idx0 = getRaceSexIndex((char*)g);
-    Struct_1409713a0_cur* cur = (Struct_1409713a0_cur*)RaceSexMenu_FindNthEntryByByte_73930(mgr, idx0, a3, 0);
+    Struct_1409713a0_cur* cur = (Struct_1409713a0_cur*)RaceSexMenu_FindNthEntryByByte_73930(mgr, idx0, tintType, 0);
 
     int step = 1;
     while (cur) {
-        PlayerCharacter* g1 = g_pPlayer;
-        char* mgr1 = (char*)g1->race;
-        int idx1 = getRaceSexIndex((char*)g1);
+        PlayerCharacter* playerRef = g_pPlayer;
+        char* mgr1 = (char*)playerRef->race;
+        int idx1 = getRaceSexIndex((char*)playerRef);
         Struct_1409713a0_raceEntry* raceEntry = (Struct_1409713a0_raceEntry*)*(char**)(mgr1 + (int64_t)idx1 * 8 + 0x4A8);
         uint32_t entryIdx = 0xFFFFFFFFu;
         if (raceEntry) {
@@ -2541,13 +2545,13 @@ void RaceSexMenu::FindTintIndex(TESNPC* a2, unsigned int a3, float* a4, float* a
 
         uint32_t targetId;
         float targetVal;
-        if ((unsigned long long)a2 == Actor_GetActorBase((char*)g_pPlayer)) {
+        if ((unsigned long long)targetNpc == Actor_GetActorBase((char*)g_pPlayer)) {
             Struct_1403be3c0* list = ((Struct_1403be3c0 * (*)(char* self)) sub_14073f650)((char*)&g_pPlayer->tintMasks);
             Struct_1409713a0_item* item = (Struct_1409713a0_item*)((char**)list->unk00)[(uint64_t)entryIdx];
             targetId = item->unk08;
             targetVal = item->unk0C;
         } else {
-            Struct_1403c86b0* ov = TESNPC_FindTintLayerById(a2, cur->unk00);
+            Struct_1403c86b0* ov = TESNPC_FindTintLayerById(targetNpc, cur->unk00);
             if (ov) {
                 targetId = ov->unk00;
                 targetVal = (float)(ov->unk08) * 0.01f;
@@ -2568,15 +2572,15 @@ void RaceSexMenu::FindTintIndex(TESNPC* a2, unsigned int a3, float* a4, float* a
             if (opt->unk30 == targetId &&
                 targetVal == ((float*)cur->unk38)[j]) {
                 found = true;
-                *a4 = (float)step - 1.0f;
-                *a5 = (float)(int)j;
+                *outPresetIndex = (float)step - 1.0f;
+                *outWeightIndex = (float)(int)j;
             }
             ++j;
         }
 
-        PlayerCharacter* g2 = g_pPlayer;
-        char* mgr2 = (char*)g2->race;
-        int idx2 = getRaceSexIndex((char*)g2);
+        PlayerCharacter* playerNext = g_pPlayer;
+        char* mgr2 = (char*)playerNext->race;
+        int idx2 = getRaceSexIndex((char*)playerNext);
         int matchCount = 0;
         cur = nullptr;
         Struct_1409713a0_raceEntry* raceEntry2 = (Struct_1409713a0_raceEntry*)*(char**)(mgr2 + (int64_t)idx2 * 8 + 0x4A8);
@@ -2586,7 +2590,7 @@ void RaceSexMenu::FindTintIndex(TESNPC* a2, unsigned int a3, float* a4, float* a
                 uint32_t k = 0;
                 while (k < arr2->size) {
                     Struct_1409713a0_elem* elem = (Struct_1409713a0_elem*)arr2->data[k];
-                    if (elem->unk02 == a3) {
+                    if (elem->unk02 == tintType) {
                         if (matchCount == step)
                             cur = (Struct_1409713a0_cur*)elem;
                         else

@@ -101,6 +101,7 @@ struct ExtraGroupConstraint_14018c530 {
 }
 
 // sub_14018c870  name: ExtraGroupConstraint::ConfigureConstraint  // src: LE_MAP (?ConfigureConstraint@ExtraGroupConstraint@@QAEXPAVTESObjectREFR@@_N@Z, matched within its source file (tools: small pool), confidence: medium: score 13.8, gap 13.8)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14018c870 -- resolve two node handles from a constraint record, validate the pair via
 // sub_141053d20, then (forward/inverse by param_3) scale one body, derive a collision-group
 // id (walking the ref's child list for DAT_143337678 or via sub_140690be0), fold in the
@@ -134,19 +135,19 @@ void ExtraGroupConstraint::ConfigureConstraint(TESObjectREFR* rec /* src: GUESS 
 
     long long* player = rec->parentCell != nullptr ? (long long*)rec->parentCell->GetbhkWorld() : 0;  // src: GUESS (low) -- retail passes it in rcx (Hex-Rays dropped the argument, 2026-11-11)
 
-    char cVar2 = inverse;
+    char isInverse = inverse;
     if (nodeA != 0 && nodeB != 0 && rootA != 0 && rootB != 0 && player != 0 &&
         bhkUtilFunctions_CreateOrRemoveConstraint(self->constraintType, bodyA, bodyB, nodeA, nodeB,
                                                   (long long)&self->constraintOffsetA, (long long)&self->constraintOffsetB, player, inverse) != 0) {
         float scale;  // src: GUESS (medium)
-        if (cVar2 == 0)
+        if (isInverse == 0)
             scale = 1.0f / self->dynamicMassScaleB;
         else
             scale = self->dynamicMassScaleB;  // src: GUESS (low)
         bhkUtilFunctions_ScaleDynamicMass(bodyB, scale);  // src: GUESS (low)
 
         unsigned groupId = self->originalCollisionGroupB;  // src: GUESS (medium)
-        if (cVar2 != 0) {
+        if (isInverse != 0) {
             long long* groupOwner = 0;  // src: GUESS (low)
             if ((char)rec->formType == '>')
                 groupOwner = (long long*)rec;

@@ -106,9 +106,9 @@ struct BGSImpactDataSet : public TESForm, public BGSPreloadable {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSImpactDataSet* Construct();           // sub_14031e120
     SKD_METHOD unsigned int InitItemImpl_14031e5f0();   // sub_14031e5f0
-    SKD_METHOD long long GetImpactData(unsigned a2);      // sub_14031e710
-    SKD_METHOD void QueueModelsImpl(Struct_14031e890* a2, unsigned int a3, Opaque_14031e890_a4* a4);  // sub_14031e890
-    SKD_METHOD BGSImpactDataSet* DeletingDtor(unsigned int a2);       // sub_14031f620
+    SKD_METHOD long long GetImpactData(unsigned materialId /* src: GUESS (medium) */);      // sub_14031e710
+    SKD_METHOD void QueueModelsImpl(Struct_14031e890* queuedModels /* src: GUESS (medium) */, unsigned int a3, Opaque_14031e890_a4* queueContext /* src: GUESS (medium) */);  // sub_14031e890
+    SKD_METHOD BGSImpactDataSet* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14031f620
     static SKD_METHOD char CreateDefaultImpactDataSet(); // sub_14031e1e0
     SKD_METHOD long long TestHavokLayer();              // sub_14031e7a0
     SKD_METHOD void Destruct_14031e190();               // sub_14031e190

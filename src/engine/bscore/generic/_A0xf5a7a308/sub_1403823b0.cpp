@@ -82,6 +82,7 @@ struct PapCb {
 };
 
 }  // namespace
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_1403823b0(_A0xf5a7a308__PrintPapyrusObjectsOnAliasToConsole* self /* src: GUESS (low) */, BGSBaseAlias* alias /* src: GUESS (medium) */) {
     PapCb cb;  // src: GUESS (medium)
     // splitlocal_fix: retail stack record rsp+0x50..0x25c {v18 +0x0, v19 +0x200, v20 +0x208} as ONE object (were separate locals)
@@ -119,8 +120,8 @@ extern "C" long long sub_1403823b0(_A0xf5a7a308__PrintPapyrusObjectsOnAliasToCon
     ConsoleLog_PrintLine(g_pConsoleLog, (void*)label);
 
     char* obj = *(char**)&self->unk08;  // src: GUESS (low)
-    void* o2 = (*(void* (**)(void*))(*(char**)obj + 0x168))(obj);  // src: GUESS (low)
-    void* regMgr = (*(void* (**)(void*, int, void*))(*(char**)o2 + 0x20))(o2, 0x8C, alias);  // src: GUESS (low)
+    void* manager = (*(void* (**)(void*))(*(char**)obj + 0x168))(obj);  // src: GUESS (low)
+    void* regMgr = (*(void* (**)(void*, int, void*))(*(char**)manager + 0x20))(manager, 0x8C, alias);  // src: GUESS (low)
 
     interval = 0.0f;
     if (sub_1409e1f40(GameVM_pInstance, (long long)regMgr, &interval))

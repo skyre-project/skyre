@@ -18,11 +18,11 @@ struct AllocFunctorLocal {
 };
 }
 
-extern "C" unsigned sub_1407b1ef0(clib::BSTArray<void>* a1) {
+extern "C" unsigned sub_1407b1ef0(clib::BSTArray<void>* items /* src: GUESS (high) */) {
     try {
-        AllocFunctorLocal f((void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (void*)a1);
-        return BSTArrayBase_AddUninitialized((unsigned*)((__int64)a1 + 0x10), &f,
-                                             a1->capacity, 8);
+        AllocFunctorLocal f((void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (void*)items);
+        return BSTArrayBase_AddUninitialized((unsigned*)((__int64)items + 0x10), &f,
+                                             items->capacity, 8);
     } catch (...) {
         throw;
     }

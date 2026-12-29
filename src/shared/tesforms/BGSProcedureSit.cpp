@@ -184,6 +184,7 @@ bool BGSProcedureSit::ValidateExecState(BGSProcedureSitSleepExecState* obj /* sr
 }
 
 // sub_140485a50  name: BGSProcedureSit::InitActorAnimPose  // src: LE_MAP (?InitActorAnimPose@BGSProcedureSit@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0xb of BGSProcedureSit)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140485a50: package-procedure virtual (this = a1, a2 = {exec ctx, state}). Asks the state's iterator (a2[1][1]) for the next
 // candidate reference handle (vslot 4 / 8 of the iterator), resolves it through the handle table into a ref-counted pointer
 // (the BSPointerHandle smart pointer, inlined), and either starts the move/use (sub_140678b10 / sub_1407246a0) or advances the
@@ -240,8 +241,8 @@ void BGSProcedureSit::InitActorAnimPose(char*** args /* src: GUESS (low) */) {
                 // usable directly
                 unsigned t = h;
                 AIProcess_SetFurniture((char*)slot, (char*)owner, &t);
-                unsigned t2 = h;
-                slot->SetTarget(owner, &t2);
+                unsigned ownerHandle = h;
+                slot->SetTarget(owner, &ownerHandle);
                 unsigned inv = BSUntypedPointerHandle_16_10_hNull;
                 int mode = 3;
                 if (st->unk20) mode = 7;
@@ -268,8 +269,8 @@ void BGSProcedureSit::InitActorAnimPose(char*** args /* src: GUESS (low) */) {
                 (*(void (**)(char*, int))(*(char**)&static_cast<ActorState&>(*owner) + 0xa0))((char*)&static_cast<ActorState&>(*owner), 0);
                 unsigned t = h;
                 AIProcess_SetFurniture((char*)slot, (char*)owner, &t);
-                unsigned t2 = h;
-                slot->SetTarget(owner, &t2);
+                unsigned ownerHandle = h;
+                slot->SetTarget(owner, &ownerHandle);
                 Actor_PutActorInChairBedQuick((char*)owner, (char*)ref, r);
                 goto done;
             }

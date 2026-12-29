@@ -42,32 +42,33 @@ struct Obj2 {
 }
 
 // sub_1403fd980  name: HavokStream::ConvertFileForTargetPlatform  // src: FO4_PDB (?ConvertFileForTargetPlatform@HavokStream@@YA_NPEBD0W4SaveBinaryLayout@bhkStream@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.3, gap 11.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403fd980: builds two BSStream-like temporaries from path strings, runs path lookups, and conditionally releases a refcounted object; returns result flag.
 // static
 unsigned char HavokStream::ConvertFileForTargetPlatform(const char* path /* src: GUESS (medium) */, const char* savePath /* src: GUESS (medium) */, unsigned int newState /* src: GUESS (low) */) {
     SKD_FN(1403fd980);
-    Obj1 s1;  // src: GUESS (low) source-side stream temporary
-    s1.vp = (void**)BSStream_vftable;
-    s1.v22 = 0;
-    s1.v21 = 0;
+    Obj1 sourceStream;  // src: GUESS (low) source-side stream temporary
+    sourceStream.vp = (void**)BSStream_vftable;
+    sourceStream.v22 = 0;
+    sourceStream.v21 = 0;
     unsigned char result = 0;  // src: GUESS (high)
-    if (savePath && BSStream_Load3((char*)&s1, path)) {
-        NiSkinPartition* refObj = (NiSkinPartition*)(*s1.ref);  // src: GUESS (medium)
+    if (savePath && BSStream_Load3((char*)&sourceStream, path)) {
+        NiSkinPartition* refObj = (NiSkinPartition*)(*sourceStream.ref);  // src: GUESS (medium)
         volatile long* refCount = (volatile long*)&refObj->_refCount;  // src: GUESS (medium)
         if (refObj)
             _InterlockedIncrement(refCount);
         if (refObj) {
             {
-                Obj2 s2;  // src: GUESS (low) destination-side stream temporary
-                s2.vp = (void**)BSStream_vftable;
-                s2.v16 = 0;
-                s2.v15 = 0;
-                strncpy_s(s2.Destination, 0x40, s1.Source, 0x3f);
-                strncpy_s(s2.v14, 0x40, s1.v19, 0x3f);
-                NiStream_InsertObject_e3de0((NiStream*)&s2, refObj);
+                Obj2 targetStream;  // src: GUESS (low) destination-side stream temporary
+                targetStream.vp = (void**)BSStream_vftable;
+                targetStream.v16 = 0;
+                targetStream.v15 = 0;
+                strncpy_s(targetStream.Destination, 0x40, sourceStream.Source, 0x3f);
+                strncpy_s(targetStream.v14, 0x40, sourceStream.v19, 0x3f);
+                NiStream_InsertObject_e3de0((NiStream*)&targetStream, refObj);
                 unsigned int prevState = GetGlobal_94490();  // src: GUESS (low)
                 SetGlobal_94480(newState);
-                result = BSStream_Save3(&s2, savePath);
+                result = BSStream_Save3(&targetStream, savePath);
                 SetGlobal_94480(prevState);
             }
             // drop the reference taken above; release when the count hits zero

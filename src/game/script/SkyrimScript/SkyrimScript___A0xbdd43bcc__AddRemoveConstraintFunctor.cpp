@@ -69,34 +69,35 @@ char SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor::WriteFlagIfMatching
 }
 
 // sub_140a23590  name: SkyrimScript::`anonymous namespace'::AddRemoveConstraintFunctor::Load  // src: LE_MAP (?Load@AddRemoveConstraintFunctor@?A0xb57ff8e7@SkyrimScript@@MAE_NABVBSStorage@@I@Z, grow rv6 G3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Deserialize transform/flag record from reader a2 into a1; swaps refcounted ref at a1+0x40. Returns success.
 unsigned int SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor::Load(char* reader /* src: GUESS (medium) */) {
     SKD_FN(140a23590);
     unsigned char succeeded;  // src: GUESS (medium) return value in al
     unsigned char flagByte;  // src: GUESS (medium) byte read into this+0x48
-    float field10;  // src: GUESS (low) float stored at this+0x10
-    float field14;  // src: GUESS (low) float stored at this+0x14
-    float field18;  // src: GUESS (low) float stored at this+0x18
+    float refAOffsetX;  // src: GUESS (low) float stored at this+0x10
+    float refAOffsetY;  // src: GUESS (low) float stored at this+0x14
+    float refAOffsetZ;  // src: GUESS (low) float stored at this+0x18
     float field1C;  // src: GUESS (low) float stored at this+0x1C
-    float field20;  // src: GUESS (low) float stored at this+0x20
-    float field24[6];  // src: GUESS (low) floats; field24[0] goes to this+0x24
+    float refBOffsetY;  // src: GUESS (low) float stored at this+0x20
+    float refBOffsetZ[6];  // src: GUESS (low) floats; refBOffsetZ[0] goes to this+0x24
     unsigned char flagValue;  // src: GUESS (low) raw byte read from reader
 
-    if (!((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)reader) || !SkyrimScript_LoadObjectReferenceHandle(reader, &this->refAHandle[0]) || !SkyrimScript_LoadObjectReferenceHandle(reader, &this->refBHandle[0]) || ReadLengthPrefixedString_2ea70(reader, &this->refANode, 0) || ReadLengthPrefixedString_2ea70(reader, &this->refBNode, 0) || ((BSStorage*)reader)->Read(4, (void*)&field10))
+    if (!((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)reader) || !SkyrimScript_LoadObjectReferenceHandle(reader, &this->refAHandle[0]) || !SkyrimScript_LoadObjectReferenceHandle(reader, &this->refBHandle[0]) || ReadLengthPrefixedString_2ea70(reader, &this->refANode, 0) || ReadLengthPrefixedString_2ea70(reader, &this->refBNode, 0) || ((BSStorage*)reader)->Read(4, (void*)&refAOffsetX))
         goto fail;
-    this->refALocalOffset.x = field10;
+    this->refALocalOffset.x = refAOffsetX;
     if (reader[0xC])
         *(unsigned int*)&this->refALocalOffset.x = _byteswap_ulong((*(unsigned*)&this->refALocalOffset.x));
 
-    if (((BSStorage*)reader)->Read(4, (void*)&field14))
+    if (((BSStorage*)reader)->Read(4, (void*)&refAOffsetY))
         goto fail;
-    this->refALocalOffset.y = field14;
+    this->refALocalOffset.y = refAOffsetY;
     if (reader[0xC])
         *(unsigned int*)&this->refALocalOffset.y = _byteswap_ulong((*(unsigned*)&this->refALocalOffset.y));
 
-    if (((BSStorage*)reader)->Read(4, (void*)&field18))
+    if (((BSStorage*)reader)->Read(4, (void*)&refAOffsetZ))
         goto fail;
-    this->refALocalOffset.z = field18;
+    this->refALocalOffset.z = refAOffsetZ;
     if (reader[0xC])
         *(unsigned int*)&this->refALocalOffset.z = _byteswap_ulong((*(unsigned*)&this->refALocalOffset.z));
 
@@ -106,15 +107,15 @@ unsigned int SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor::Load(char* 
     if (reader[0xC])
         *(unsigned int*)&this->refBLocalOffset.x = _byteswap_ulong((*(unsigned*)&this->refBLocalOffset.x));
 
-    if (((BSStorage*)reader)->Read(4, (void*)&field20))
+    if (((BSStorage*)reader)->Read(4, (void*)&refBOffsetY))
         goto fail;
-    this->refBLocalOffset.y = field20;
+    this->refBLocalOffset.y = refBOffsetY;
     if (reader[0xC])
         *(unsigned int*)&this->refBLocalOffset.y = _byteswap_ulong((*(unsigned*)&this->refBLocalOffset.y));
 
-    if (((BSStorage*)reader)->Read(4, (void*)&field24[0]))
+    if (((BSStorage*)reader)->Read(4, (void*)&refBOffsetZ[0]))
         goto fail;
-    this->refBLocalOffset.z = field24[0];
+    this->refBLocalOffset.z = refBOffsetZ[0];
     if (reader[0xC])
         *(unsigned int*)&this->refBLocalOffset.z = _byteswap_ulong((*(unsigned*)&this->refBLocalOffset.z));
 

@@ -131,6 +131,7 @@ CombatMeleeAimController* CombatMeleeAimController::Construct(CombatController* 
 }
 
 // sub_14080b050  name: CombatMeleeAimController::Update  // src: LE_MAP (?Update@CombatMeleeAimController@@UAEXXZ, matched by vtable slot 0x8 of CombatMeleeAimController)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14080b050: updates package/procedure state and distance check using resolved ref handles
 void CombatMeleeAimController::UpdateAimRangeState() {
     SKD_FN(14080b050);
@@ -139,49 +140,49 @@ void CombatMeleeAimController::UpdateAimRangeState() {
     // Flag bit 0 at +0x3C: re-evaluate the aim distance check.
     if (*(uint8_t*)&this->ownerID & 1) {
         CombatController* ctx = this->combatController;  // src: GUESS (medium) (owner context pointer)
-        HandleOrPtr hp1;  // src: GUESS (medium) (first target handle/ptr pair)
+        HandleOrPtr attackerRef;  // src: GUESS (medium) (first target handle/ptr pair)
         if (ctx) {
             if (ctx->cacheCount != 0) {
-                hp1.ptr = ctx->cachedAttacker;
-                hp1.handle = 0;
+                attackerRef.ptr = ctx->cachedAttacker;
+                attackerRef.handle = 0;
             } else {
-                hp1.handle = ctx->attackerHandle;
-                hp1.ptr = nullptr;
+                attackerRef.handle = ctx->attackerHandle;
+                attackerRef.ptr = nullptr;
             }
         } else {
-            hp1.ptr = nullptr;
-            hp1.handle = 0;
+            attackerRef.ptr = nullptr;
+            attackerRef.handle = 0;
         }
 
-        ResolvedRef r1(hp1);  // src: GUESS (medium) (first resolved target ref)
+        ResolvedRef attackerGuard(attackerRef);  // src: GUESS (medium) (first resolved target ref)
 
-        HandleOrPtr hp2;  // src: GUESS (medium) (second target handle/ptr pair)
-        unsigned h2 = this->targetHandle;  // src: GUESS (medium) (cached target handle)
-        if (h2 != 0) {
-            hp2.handle = h2;
-            hp2.ptr = nullptr;
+        HandleOrPtr targetRef;  // src: GUESS (medium) (second target handle/ptr pair)
+        unsigned targetKey = this->targetHandle;  // src: GUESS (medium) (cached target handle)
+        if (targetKey != 0) {
+            targetRef.handle = targetKey;
+            targetRef.ptr = nullptr;
         } else {
             CombatController* ctx2 = this->combatController;  // src: GUESS (medium) (owner context pointer)
             if (ctx2) {
                 if (ctx2->cacheCount != 0) {
-                    hp2.ptr = ctx2->cachedTarget;
-                    hp2.handle = 0;
+                    targetRef.ptr = ctx2->cachedTarget;
+                    targetRef.handle = 0;
                 } else {
-                    hp2.handle = ctx2->targetHandle;
-                    hp2.ptr = nullptr;
+                    targetRef.handle = ctx2->targetHandle;
+                    targetRef.ptr = nullptr;
                 }
             } else {
-                hp2.handle = 0;
-                hp2.ptr = nullptr;
+                targetRef.handle = 0;
+                targetRef.ptr = nullptr;
             }
         }
 
-        ResolvedRef r2(hp2);  // src: GUESS (medium) (second resolved target ref)
+        ResolvedRef targetGuard(targetRef);  // src: GUESS (medium) (second resolved target ref)
 
         CombatController* ctx3 = this->combatController;  // src: GUESS (medium) (owner context pointer)
         Struct_14080abe0* subObj = (Struct_14080abe0*)ctx3->inventory;  // src: GUESS (low) (sub-object holding reach)
         float thresh = subObj->unk1A8 + this->minDistance;  // src: GUESS (low) (max reach plus margin)
-        float distSq = CombatUtilities_CalculateDistanceSquared_6a730(r1.ptr, r2.ptr);  // src: GUESS (medium) (squared distance between targets)
+        float distSq = CombatUtilities_CalculateDistanceSquared_6a730(attackerGuard.ptr, targetGuard.ptr);  // src: GUESS (medium) (squared distance between targets)
         // Compare squared distance to squared threshold; state 5 means in range.
         if (distSq < thresh * thresh) {
             this->currentPriority = 5;

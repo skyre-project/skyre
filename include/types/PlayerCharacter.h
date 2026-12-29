@@ -727,7 +727,7 @@ struct PlayerCharacter : public Character {
     SKD_METHOD void ReturnToLastKnownGoodPosition(bool defer); // sub_1407482b0
     SKD_METHOD void CheckPoisonWeapon(long long poison); // sub_140749190
     SKD_METHOD char CheckCast(MagicItem* spell /* src: GUESS (medium) */, Actor* castArg /* src: GUESS (low) */, int* outValue /* src: GUESS (medium) */);           // sub_140749510
-    SKD_METHOD long long UseSkill(int a2, float a3, TESForm* advanceObject, int a5);           // sub_1407499e0
+    SKD_METHOD long long UseSkill(int skillIndex /* src: GUESS (medium) */, float amount /* src: GUESS (medium) */, TESForm* advanceObject, int a5);           // sub_1407499e0
     SKD_METHOD char IsInvulnerable_14074a500();         // sub_14074a500
     SKD_METHOD void UpdateInstancedQuestObjective(char* objective /* src: GUESS (medium) */, unsigned int state /* src: GUESS (medium) */); // sub_14074a8a0
     SKD_METHOD void PickUpObject_14074c560(TESObjectREFR* ref, int count, bool a4, bool playSound);           // sub_14074c560
@@ -761,7 +761,7 @@ struct PlayerCharacter : public Character {
     SKD_METHOD bool ConstructAnimationGraph(void** outGraph /* src: GUESS (high) */);           // sub_140760e90
     SKD_METHOD bool InitializeAnimationGraphVariables(char** graphHandle /* src: GUESS (medium) */);           // sub_140761170
     SKD_METHOD void EffectAdded_140761690(ActiveEffect* effect /* src: COMMONLIB (a_effect) */); // sub_140761690
-    SKD_METHOD PlayerCharacter* DeletingDtor(unsigned int a2);       // sub_140769500
+    SKD_METHOD PlayerCharacter* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140769500
     SKD_METHOD char DrawWeaponMagicHands(char direction /* src: GUESS (high) */);           // sub_1407766b0
     SKD_METHOD unsigned int CheckValidTarget_140776c10(TESObjectREFR* target); // sub_140776c10
     SKD_METHOD long long UpdateAutoAimActor(float maxRange /* src: GUESS (medium) */, bool wideRange /* src: GUESS (medium) */); // sub_140776fc0
@@ -788,7 +788,7 @@ struct PlayerCharacter : public Character {
     SKD_METHOD char AddQuestStageItem(BGSQuestObjective* item /* src: GUESS (medium) */);      // sub_14074a750
     SKD_METHOD void CheckForQuestTargetUpdate(void* target /* src: GUESS (high) */); // sub_14074ad20
     SKD_METHOD void CheckBorderRegion();                // sub_1407544e0
-    SKD_METHOD void SetStolenItemValueCrime(unsigned long long a2, int a3); // sub_1407598e0
+    SKD_METHOD void SetStolenItemValueCrime(unsigned long long lookupKey /* src: GUESS (medium) */, int amount /* src: GUESS (medium) */); // sub_1407598e0
     SKD_METHOD int* GetMountAwareDataPtr();             // sub_14075dd90
     SKD_METHOD long long UpdateControllerSprint();      // sub_140761490
     static SKD_METHOD long long ResetTransientState();  // sub_140763f20
@@ -803,7 +803,7 @@ struct PlayerCharacter : public Character {
     SKD_METHOD long long AllocateStateSlot();           // sub_1407513d0
     SKD_METHOD void* SetZeroTaggedSlotValues(float fillValue /* src: GUESS (medium) */); // sub_140751460
     SKD_METHOD void RecordBowUseTimestamp();            // sub_1407514f0
-    SKD_METHOD bool GetDropPoint(const int16_t* a2, float* a3, bool a4, bool a5);      // sub_140751a50
+    SKD_METHOD bool GetDropPoint(const int16_t* boundObject /* src: GUESS (medium) */, float* dropPoint /* src: GUESS (medium) */, bool hasRotations /* src: GUESS (medium) */, bool isSweeping /* src: GUESS (medium) */);      // sub_140751a50
     SKD_METHOD bhkMouseSpringAction* CreateMouseSpring(char* ref /* src: GUESS (medium) */, int grabType /* src: GUESS (high) */, float distance /* src: GUESS (high) */, bool forceGrab /* src: GUESS (medium) */); // sub_140752630
     SKD_METHOD void HavokActivateDroppedReference();    // sub_1407549e0
     SKD_METHOD void RemovePlayerAction(int aeAction /* name src: FO4_PDB */, long long apActObject /* name src: FO4_PDB */);  // sub_140756e50
@@ -861,14 +861,14 @@ struct PlayerCharacter : public Character {
     SKD_METHOD bool IsFriendAnOwner(TESFaction* form /* src: GUESS (high) */, int minCount /* src: GUESS (high) */); // sub_14075b130
     SKD_METHOD long long YieldRequest(char abYield /* name src: FO4_PDB */);                   // sub_1407568c0
     SKD_METHOD int SetGrabbedObjectRef(void** refSlot /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */); // sub_140772a90
-    SKD_METHOD void UpdateMagnetism(float a2, void* a3, float* a4);           // sub_140776290
+    SKD_METHOD void UpdateMagnetism(float delta /* src: GUESS (medium) */, void* a3, float* output /* src: GUESS (medium) */);           // sub_140776290
     SKD_METHOD void ApplyDeferredSlotValue(int flag /* src: GUESS (medium) zero means active */, unsigned char key /* src: GUESS (medium) compared to DAT_14209a1f0 */, unsigned int** slots /* src: GUESS (medium) null-terminated array of pointers */, clib::BSTArray<void>* obj /* src: GUESS (medium) virtual-call target */); // sub_14038d2c0
     static SKD_METHOD bool StopRevertSound();           // sub_1405e9ca0
     static SKD_METHOD void SyncItemCounterToInventory(); // sub_14066f5f0
     static SKD_METHOD long long RefreshAfterCellChange(); // sub_1406e5db0
-    SKD_METHOD void GetInventoryEncumbrance(float* a2, float* a3); // sub_140742970
+    SKD_METHOD void GetInventoryEncumbrance(float* encumbrance /* src: GUESS (medium) */, float* maxCarryWeight /* src: GUESS (medium) */); // sub_140742970
     SKD_METHOD char ReleaseHeldObjects();               // sub_140743c10
-    SKD_METHOD unsigned char CanPassTime(TESObjectREFR* a2 /* src: GUESS (medium) */); // sub_140743ef0
+    SKD_METHOD unsigned char CanPassTime(TESObjectREFR* partner /* src: GUESS (medium) */); // sub_140743ef0
     SKD_METHOD void FastTravel(TESObjectREFR* apRef /* name src: FO4_PDB */, bool playFx /* src: GUESS (low) */); // sub_140744600
     SKD_METHOD void UpdateHeadingBlend();               // sub_1407466e0
     static SKD_METHOD void UpdateCamera();              // sub_1407468b0
@@ -883,7 +883,7 @@ struct PlayerCharacter : public Character {
     SKD_METHOD bool GetCanForceGreet();                 // sub_14074c380
     SKD_METHOD unsigned* QPlayerMarkerTrackingRef(unsigned* outValue /* src: GUESS (high) */); // sub_14074cbb0
     SKD_METHOD void RemovePlayerMapMarker();            // sub_14074cd90
-    SKD_METHOD void SetTelekinesis(float a2);           // sub_140751810
+    SKD_METHOD void SetTelekinesis(float distance /* src: GUESS (high) */);           // sub_140751810
     SKD_METHOD void PlayImpactBasedHitShader(float* refB /* src: GUESS (low) */);          // sub_140754870
     SKD_METHOD bool IsPlayerFollower(TESObjectREFR* form /* src: GUESS (medium) */);     // sub_140755560
     SKD_METHOD char GetLastSpaceForDoor(TESObjectDOOR* key /* src: GUESS (medium) */);         // sub_1407557c0
@@ -930,7 +930,7 @@ struct PlayerCharacter : public Character {
     SKD_METHOD bool IsConflictingObject(void* probeRef__p); // sub_140741a10
     SKD_METHOD bool IsSleepingorResting();              // sub_140741350
     SKD_METHOD void SetBusyActivatingTeleportDoor();    // sub_1407559d0
-    SKD_METHOD bool UpdateLowHealthIMod(float a2);      // sub_1407573c0
+    SKD_METHOD bool UpdateLowHealthIMod(float healthRatio /* src: GUESS (medium) */);      // sub_1407573c0
     SKD_METHOD void* GetChallengeTestInfo();            // sub_14075d370
     SKD_METHOD CombatGroup* GetCombatGroup_14076acd0(); // sub_14076acd0
     SKD_METHOD void SetCombatGroup_140772b10(unsigned long long b); // sub_140772b10
@@ -945,11 +945,11 @@ struct PlayerCharacter : public Character {
     SKD_METHOD bool IsStandingOnFurniture();            // sub_140755a60
     SKD_METHOD int GetCrimeGoldValue_1407591a0(TESFaction* faction); // sub_1407591a0
     SKD_METHOD void GoToPrison_140759e50(TESFaction* faction, char removeStolenItems /* src: GUESS (medium) */, char realJail /* src: GUESS (medium) */); // sub_140759e50
-    SKD_METHOD unsigned int GetNumTints(int a2);        // sub_14075d060
-    SKD_METHOD bool HasLOSToTarget(TESObjectREFR* a2, char* a3); // sub_14074bbe0
+    SKD_METHOD unsigned int GetNumTints(int tintType /* src: GUESS (medium) */);        // sub_14075d060
+    SKD_METHOD bool HasLOSToTarget(TESObjectREFR* target /* src: GUESS (medium) */, char* isInFrustum /* src: GUESS (medium) */); // sub_14074bbe0
     SKD_METHOD void ShowStealthMeter(float scale /* src: GUESS (medium) */); // sub_140756950
     SKD_METHOD __int64 InterruptSleep();                // sub_140741580
-    SKD_METHOD unsigned char SetBit7ReturnPrevious(unsigned char a2); // sub_1407419c0
+    SKD_METHOD unsigned char SetBit7ReturnPrevious(unsigned char bit /* src: GUESS (low) */); // sub_1407419c0
     SKD_METHOD void fk03_MarkPendingAndIncrementCounter(); // sub_14074c500
     static SKD_METHOD void DeathMenu(unsigned char button /* src: GUESS (medium) */); // sub_1407544b0
     SKD_METHOD void ResetMagicCastSound_140754690(int soundId /* src: GUESS (low) */); // sub_140754690
@@ -958,14 +958,14 @@ struct PlayerCharacter : public Character {
     SKD_METHOD bool IsTimerExpired();                   // sub_1407559b0
     SKD_METHOD bool IsImportantConversationRunning();   // sub_140756930
     SKD_METHOD bool TestAiControlledFromPos();          // sub_140756b80
-    SKD_METHOD void SetFlagBit1AndNotify(bool a2);      // sub_140756ba0
+    SKD_METHOD void SetFlagBit1AndNotify(bool isEnabled /* src: GUESS (medium) */);      // sub_140756ba0
     SKD_METHOD bool TestAiControlledFromPos_140756bf0(); // sub_140756bf0
     SKD_METHOD bool PlayerCharacter_ListContains(const void* target);   // sub_1407576d0
     SKD_METHOD char ComputeProjectedDirection(void* outVec__p, TESObjectREFR* target /* src: GUESS (low) */, bool useNodeBounds /* src: GUESS (low) */, bool zeroZ /* src: GUESS (medium) */); // sub_140757ef0
     SKD_METHOD bool TestDragonRideTargetLocked();       // sub_14075a640
     SKD_METHOD void ResetSkeletonShaderState();         // sub_14075cf20
     SKD_METHOD void fk03_SetSignFromFlag(uint8_t positive /* src: GUESS (medium) */); // sub_14075d500
-    SKD_METHOD void SetSignFromFlag(uint8_t a2);        // sub_14075d520
+    SKD_METHOD void SetSignFromFlag(uint8_t direction /* src: GUESS (medium) */);        // sub_14075d520
     SKD_METHOD void Reset();                            // sub_14075e030
     SKD_METHOD void ResetFKDefaults();                  // sub_14075e250
     SKD_METHOD char UpdateSunGlare(float deltaTime /* src: GUESS (medium) */); // sub_140761b60

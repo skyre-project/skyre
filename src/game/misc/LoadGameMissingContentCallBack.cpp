@@ -77,37 +77,38 @@ void** LoadGameMissingContentCallBack::Destruct() {
 }
 
 // sub_14062cd70  name: LoadGameMissingContentCallBack::Run  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IMessageBoxCallback; the name our header has for it from CommonLib; LE: operator())
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14062cd70: conditional lookup/dispatch on a2==1, else one-time init and tail-dispatch.
 void LoadGameMissingContentCallBack::Run(char mode /* src: GUESS (medium) */) {
     SKD_FN(14062cd70);
-    // splitlocal_fix: retail stack record rsp+0x60..0x70 {v7 +0x0, v8 +0x8} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x60..0x70 {loadRequest +0x0, allocSlot +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v7[0x0 + 0x10];
     using slf_v7_t0 = void*;
-    slf_v7_t0& v7 = *reinterpret_cast<slf_v7_t0*>(slf_v7 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v7_t0) <= 0x8, "splitlocal_fix: v7 overruns its retail slot");
+    slf_v7_t0& loadRequest = *reinterpret_cast<slf_v7_t0*>(slf_v7 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v7_t0) <= 0x8, "splitlocal_fix: loadRequest overruns its retail slot");
     using slf_v7_t1 = volatile void*;
-    slf_v7_t1& v8 = *reinterpret_cast<slf_v7_t1*>(slf_v7 + 0x0 + 0x8);
-    static_assert(sizeof(slf_v7_t1) <= 0x8, "splitlocal_fix: v8 overruns its retail slot");
+    slf_v7_t1& allocSlot = *reinterpret_cast<slf_v7_t1*>(slf_v7 + 0x0 + 0x8);
+    static_assert(sizeof(slf_v7_t1) <= 0x8, "splitlocal_fix: allocSlot overruns its retail slot");
     if (mode == 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         bgs__saveload__LoadRequest* alloc = (bgs__saveload__LoadRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium) [retyped alloc -> bgs__saveload__LoadRequest: GUESS (confidence: medium), read off the code]
-        v8 = alloc;
+        allocSlot = alloc;
         if (alloc)
             alloc = (bgs__saveload__LoadRequest*)sub_14062b950(alloc, &this->unk10, this->unk18, true, false);
-        v7 = alloc;
-        if (v7) {
-            _InterlockedIncrement((volatile long*)((Struct_14062cd70_v7*)v7)->unk08);
+        loadRequest = alloc;
+        if (loadRequest) {
+            _InterlockedIncrement((volatile long*)((Struct_14062cd70_v7*)loadRequest)->unk08);
         }
-        if (((Struct_14062cd70_v7*)v7)->unk0C >= 0) {
-            sub_14062a160(&pSaveLoadManager->saveLoadThread, &v7);
+        if (((Struct_14062cd70_v7*)loadRequest)->unk0C >= 0) {
+            sub_14062a160(&pSaveLoadManager->saveLoadThread, &loadRequest);
         } else {
             char* handler = (char*)((Struct_14062cd70_DAT_143223e60*)pSaveLoadManager)->unk3B8;  // src: GUESS (low)
-            (*(void (**)(void*, void**))(*(char**)handler + 8))(handler, &v7);
+            (*(void (**)(void*, void**))(*(char**)handler + 8))(handler, &loadRequest);
         }
-        if (v7) {
-            if (_InterlockedExchangeAdd((volatile long*)((Struct_14062cd70_v7*)v7)->unk08, -1) == 1)
-                ((PolymorphicObject*)v7)->DeletingDtor(1);
+        if (loadRequest) {
+            if (_InterlockedExchangeAdd((volatile long*)((Struct_14062cd70_v7*)loadRequest)->unk08, -1) == 1)
+                ((PolymorphicObject*)loadRequest)->DeletingDtor(1);
         }
     } else if (UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->journalMenu)) {
         return Journal_SystemTab_BackOutFromLoadGame();

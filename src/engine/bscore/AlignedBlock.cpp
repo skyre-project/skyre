@@ -4,12 +4,13 @@
 extern "C" long long MemoryManager_FreeAligned16(long long a1);
 
 // sub_141025630  name: AlignedBlock::~AlignedBlock  // src: GUESS (confidence: medium) (gives the block back through MemoryManager::FreeAligned16)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141025630: forwards its single argument to sub_141020770 and returns the result (EH-framed thunk).
 long long AlignedBlock::Destruct_141025630() {
     SKD_FN(141025630);
-    long long a1 = (long long)this;
+    long long block = (long long)this;
     try {
-        return MemoryManager_FreeAligned16(a1);
+        return MemoryManager_FreeAligned16(block);
     } catch (...) {
         throw;
     }

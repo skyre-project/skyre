@@ -121,7 +121,7 @@ struct DialoguePackage : public TESPackage {
     unsigned char _pad_FD[0x3];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD DialoguePackage* DeletingDtor(unsigned int a2);       // sub_14049e850
+    SKD_METHOD DialoguePackage* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14049e850
     SKD_METHOD DialoguePackage* Construct(unsigned* speaker /* src: GUESS (medium) */, unsigned* target /* src: GUESS (medium) */, bool flag /* src: GUESS (medium) */);           // sub_1407b8d70
     SKD_METHOD unsigned int IsPackageOwner_1407b9160(Actor* actor /* src: GUESS (high) */); // sub_1407b9160
     SKD_METHOD void SetSceneGenerated(char flag /* src: GUESS (medium) */);      // sub_1407b9340

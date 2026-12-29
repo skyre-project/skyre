@@ -88,7 +88,7 @@ struct Ref {
 };
 }
 
-extern "C" void sub_1404aaa60(BSTempEffectDebris* self, Actor* a2 /* src: GUESS (low) */, int* pos /* src: GUESS (medium) */, Struct_1404aaa60_matrix* matrix /* src: GUESS (medium) */, float* a5 /* src: GUESS (low) */, float* a6 /* src: GUESS (low) */, float scale /* src: GUESS (medium) */, char deferToCache /* src: GUESS (medium) */) {
+extern "C" void sub_1404aaa60(BSTempEffectDebris* self, Actor* actor /* src: GUESS (low) */, int* pos /* src: GUESS (medium) */, Struct_1404aaa60_matrix* matrix /* src: GUESS (medium) */, float* velocity /* src: GUESS (low) */, float* angularVelocity /* src: GUESS (low) */, float scale /* src: GUESS (medium) */, char deferToCache /* src: GUESS (medium) */) {
     Ref r;
     int flags[3] = {0, 3, 0x1010001};
     BSModelDB_Demand_c92c0(self->debrisFileName, &r.p, flags);
@@ -149,13 +149,13 @@ extern "C" void sub_1404aaa60(BSTempEffectDebris* self, Actor* a2 /* src: GUESS 
             *(__m128*)&obj3DCopy->unk58 = *(__m128*)matrix->unk10;
             F_(int, obj3DCopy, 0x68) = F_(int, matrix, 0x20);
             F_(float, *debrisSlot, 0x78) = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(scale), _mm_castsi128_ps(_mm_set1_epi32(0x7fffffff))));
-            BSTempEffectDebris_InitHavok(self, a2);
+            BSTempEffectDebris_InitHavok(self, actor);
             int flagPair[2];  // src: GUESS (medium)
             flagPair[0] = fCellAppTime;
             flagPair[1] = 1;
             NiAVObject_Update((NiAVObject*)*debrisSlot, (NiUpdateData*)flagPair);
-            TESHavokUtilities_AddVelocity((NiObject*)*debrisSlot, a5, true);
-            sub_140404f90(*debrisSlot, a6, true);
+            TESHavokUtilities_AddVelocity((NiObject*)*debrisSlot, velocity, true);
+            sub_140404f90(*debrisSlot, angularVelocity, true);
             ProcessLists_AddTempEffect(ProcessLists_pInstance, self);
             if ((*(char*)&self->useDebrisCounter)) {
                 BSTempEffectDebrisNode* node = (BSTempEffectDebrisNode*)((void* (**)(void*))g_BSList_BSTempEffectDebris_Ptr[0])[1](g_BSList_BSTempEffectDebris_Ptr);  // src: GUESS (medium)

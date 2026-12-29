@@ -159,7 +159,7 @@ struct BSProceduralLightningController : public NiInterpController {
     SKD_METHOD BSProceduralLightningController* Init(); // sub_140ffe000
     SKD_METHOD void Destruct_140ffe280();               // sub_140ffe280
     static SKD_METHOD BSProceduralLightningController* CreateObject(); // sub_140ffcbb0
-    SKD_METHOD void* GetInterpolatorID_140ffd7d0(uint16_t a2); // sub_140ffd7d0
+    SKD_METHOD void* GetInterpolatorID_140ffd7d0(uint16_t interpIndex /* src: GUESS (high) */); // sub_140ffd7d0
     SKD_METHOD void SetInterpolator_140ffd8a0(void* obj__p, uint16_t index); // sub_140ffd8a0
     SKD_METHOD BSGeometry* GetPropertyHolder();         // sub_140ffdd10
     static SKD_METHOD BSProceduralLightningController* CreateObject_140ffdf50(); // sub_140ffdf50

@@ -64,6 +64,7 @@ struct Ff {
     ~Ff() { vt = vtbl_1417e1408; }
 };
 }
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1411c8c10(BSPrecomputedNavmeshInfoSearch* self /* src: GUESS (low) */, char* head /* src: GUESS (high) */, Arr* dataArr /* src: GUESS (medium) */, Arr* refArr /* src: GUESS (medium) */) {
     if (!head) return;
     Struct_1411c8c10_cur* cur = (Struct_1411c8c10_cur*)head;  // src: GUESS (medium)
@@ -138,17 +139,17 @@ extern "C" void sub_1411c8c10(BSPrecomputedNavmeshInfoSearch* self /* src: GUESS
     }
     unsigned refN = refArr->size;  // src: GUESS (medium)
     if (refN > 1) {
-        unsigned long long hi2 = refN - 1;  // src: GUESS (medium)
-        if ((unsigned)hi2) {
+        unsigned long long refHigh = refN - 1;  // src: GUESS (medium)
+        if ((unsigned)refHigh) {
             do {
-                s64* pa2 = refArr->data + revIdx;  // src: GUESS (medium)
-                s64* pb2 = refArr->data + hi2;  // src: GUESS (medium)
-                long long tmp2 = *pa2;  // src: GUESS (medium)
-                *pa2 = *pb2;
-                *pb2 = tmp2;
+                s64* leftSlot = refArr->data + revIdx;  // src: GUESS (medium)
+                s64* rightSlot = refArr->data + refHigh;  // src: GUESS (medium)
+                long long tmp2 = *leftSlot;  // src: GUESS (medium)
+                *leftSlot = *rightSlot;
+                *rightSlot = tmp2;
                 revIdx = revIdx + 1;
-                hi2 = (unsigned)(hi2 - 1);
-            } while (revIdx < (unsigned)hi2);
+                refHigh = (unsigned)(refHigh - 1);
+            } while (revIdx < (unsigned)refHigh);
         }
     }
 }

@@ -27,12 +27,13 @@ extern "C" float DAT_143275608;
 extern "C" void TESObjectREFR_SetAngleOnReferenceY(TESObjectREFR* self, float v);  // 1402f0da0
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 
-extern "C" char sub_140350030(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* obj /* src: GUESS (medium) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* a6 /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" char sub_140350030(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* obj /* src: GUESS (medium) */, TESObjectREFR* containerRef /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (low) */) {
     char axis[4];  // src: GUESS (high) axis byte written by sub_140344ca0
     int angleDeg = 0;  // src: GUESS (medium) parsed angle, converted to radians below
     char outBuf[48];  // src: GUESS (medium) scratch output for sub_1402eedd0 (GetRotationAngles)
     angleDeg = 0;
-    char ok = Script_ParseParameters((char*)self, (char*)data, off, obj, (long long)a4, a5, (long long)a6, axis, &angleDeg);  // src: GUESS (low) ParseParameters
+    char ok = Script_ParseParameters((char*)self, (char*)data, off, obj, (long long)containerRef, script, (long long)locals, axis, &angleDeg);  // src: GUESS (low) ParseParameters
     if (ok) {
         if (obj) {
             Struct_140350030_xform* xform = (Struct_140350030_xform*)((void* (*)(void*))(*(const TESObjectREFR_vtbl**)obj)->Get3D2)(obj);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)

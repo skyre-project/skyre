@@ -124,6 +124,7 @@ extern "C" bool BSPlatform_ContentId_IsSet_AndRelease(int* rec);  // 14125b1d0
 
 // self: owner of the active list (list at +0x10, count at +0x20, flag at +0x40)
 // inRecs: incoming record array (elements of 0x38 bytes, count at +0x10)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) */, clib::BSTArray<void>* inRecs /* src: GUESS (medium) */) {
     uint8_t changed = 0;
     uint32_t inCount = inRecs->size;
@@ -157,25 +158,25 @@ extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) *
                     rec.f4 = cur->unk4C;
                     rec.s1.data = nullptr;
                     rec.s1.len = 0;
-                    const char* p1 = (const char*)cur->unk50;
-                    BSString_Set_0d710(&rec.s1, p1 ? p1 : &str_Empty_19, 0);
+                    const char* curName = (const char*)cur->unk50;
+                    BSString_Set_0d710(&rec.s1, curName ? curName : &str_Empty_19, 0);
                     rec.s2.data = nullptr;
                     rec.s2.len = 0;
-                    const char* p2 = (const char*)cur->unk60;
-                    BSString_Set_0d710(&rec.s2, p2 ? p2 : &str_Empty_19, 0);
+                    const char* curAltName = (const char*)cur->unk60;
+                    BSString_Set_0d710(&rec.s2, curAltName ? curAltName : &str_Empty_19, 0);
 
-                    const uint8_t* s1 = (const uint8_t*)(rec.s2.data ? rec.s2.data : &str_Empty_19);
-                    const uint8_t* s2 = (const uint8_t*)inElem->unk28;
-                    ptrdiff_t diff = s2 - s1;
+                    const uint8_t* leftChars = (const uint8_t*)(rec.s2.data ? rec.s2.data : &str_Empty_19);
+                    const uint8_t* rightChars = (const uint8_t*)inElem->unk28;
+                    ptrdiff_t diff = rightChars - leftChars;
                     int cmp;
-                    int c2;
+                    int rightChar;
                     do {
-                        c2 = s1[diff];
-                        cmp = (int)*s1 - c2;
+                        rightChar = leftChars[diff];
+                        cmp = (int)*leftChars - rightChar;
                         if (cmp)
                             break;
-                        ++s1;
-                    } while (c2);
+                        ++leftChars;
+                    } while (rightChar);
                     BSPlatform_ContentId_dtor((char*)&rec);
                     eq = (cmp == 0);
                 }
@@ -189,11 +190,11 @@ extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) *
         }
     }
 
-    uint32_t i2 = 0;
+    uint32_t secondIndex = 0;
     Struct_140a696a0_listPtr* listPtr = (Struct_140a696a0_listPtr*)&self->unk10;
     if (inRecs->size) {
         do {
-            Struct_140a696a0_inElem* inElem = (Struct_140a696a0_inElem*)((Struct_140a696a0_data_el*)inRecs->data)[i2].unk00;
+            Struct_140a696a0_inElem* inElem = (Struct_140a696a0_inElem*)((Struct_140a696a0_data_el*)inRecs->data)[secondIndex].unk00;
             Struct_140a762e0* found = sub_140a76dd0((char*)inElem->unk28, listPtr);
             if (found) {
                 char flag = inElem->unk30;
@@ -204,8 +205,8 @@ extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) *
                 if (!found->unkAC && found->unkA9)
                     self->unk40 = 2;
             }
-            ++i2;
-        } while (i2 < inRecs->size);
+            ++secondIndex;
+        } while (secondIndex < inRecs->size);
     }
 
     if (!changed)
@@ -222,10 +223,10 @@ extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) *
 
     BSTArrayBase_CopyAssign(listPtr, &arrOld);
 
-    uint32_t i3 = 0;
+    uint32_t rebuildIndex = 0;
     if (inRecs->size) {
         do {
-            Struct_140a696a0_inElem* inElem = (Struct_140a696a0_inElem*)((Struct_140a696a0_data_el*)inRecs->data)[i3].unk00;
+            Struct_140a696a0_inElem* inElem = (Struct_140a696a0_inElem*)((Struct_140a696a0_data_el*)inRecs->data)[rebuildIndex].unk00;
             char** item = nullptr;
             if ((uint32_t)BSFixedString_length((char* const*)&inElem->unk28))
                 item = (char**)sub_140a76dd0((char*)inElem->unk28, &arrOld);
@@ -236,12 +237,12 @@ extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) *
                 temp1.f4 = inElem->unk04;
                 temp1.s1.data = nullptr;
                 temp1.s1.len = 0;
-                const char* s1 = inElem->unk08;
-                BSString_Set_0d710(&temp1.s1, s1 ? s1 : &str_Empty_19, 0);
+                const char* leftChars = inElem->unk08;
+                BSString_Set_0d710(&temp1.s1, leftChars ? leftChars : &str_Empty_19, 0);
                 temp1.s2.data = nullptr;
                 temp1.s2.len = 0;
-                const char* s2 = inElem->unk18;
-                BSString_Set_0d710(&temp1.s2, s2 ? s2 : &str_Empty_19, 0);
+                const char* rightChars = inElem->unk18;
+                BSString_Set_0d710(&temp1.s2, rightChars ? rightChars : &str_Empty_19, 0);
 
                 if (BSPlatform_ContentId_IsSet_AndRelease((int*)&temp1)) {
                     FileEntryRec temp2;
@@ -249,12 +250,12 @@ extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) *
                     temp2.f4 = inElem->unk04;
                     temp2.s1.data = nullptr;
                     temp2.s1.len = 0;
-                    const char* t1 = inElem->unk08;
-                    BSString_Set_0d710(&temp2.s1, t1 ? t1 : &str_Empty_19, 0);
+                    const char* incomingName = inElem->unk08;
+                    BSString_Set_0d710(&temp2.s1, incomingName ? incomingName : &str_Empty_19, 0);
                     temp2.s2.data = nullptr;
                     temp2.s2.len = 0;
-                    const char* t2 = inElem->unk18;
-                    BSString_Set_0d710(&temp2.s2, t2 ? t2 : &str_Empty_19, 0);
+                    const char* incomingAltName = inElem->unk18;
+                    BSString_Set_0d710(&temp2.s2, incomingAltName ? incomingAltName : &str_Empty_19, 0);
 
                     item = (char**)FindEntryByNameAndId(&temp2, &arrOld);
                 }
@@ -297,8 +298,8 @@ extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) *
                 BSTArrayBase_dtor_e0ca0(&subArr.size);
                 BSTArrayHeapAllocator_dtor(&subArr.data);
             }
-            ++i3;
-        } while (i3 < inRecs->size);
+            ++rebuildIndex;
+        } while (rebuildIndex < inRecs->size);
     }
 
     if (arrOld.size) {

@@ -154,11 +154,11 @@ unsigned BSLightingShaderMaterialEnvmap::ComputeCRC32(int crcSeed /* src: GUESS 
 
 // sub_141524d90  name: BSLightingShaderMaterialEnvmap::OnLoadTextureSet  // src: COMMONLIB (vtable slot 0x8: void OnLoadTextureSet(std::uint64_t a_arg1, BSTextureSet* a_textureSet) override)
 // Spin-locked swap of refcounted ref at this+0x78 (guarded by this+0x98), with callee dispatch.
-long long BSLightingShaderMaterialEnvmap::OnLoadTextureSet(void* arg1 /* src: COMMONLIB (a_arg1, std::uint64_t) */, volatile long* textureSet /* src: COMMONLIB (a_textureSet, BSTextureSet*) */, void* extra /* src: GUESS (low) */) {
+long long BSLightingShaderMaterialEnvmap::OnLoadTextureSet(void* loadContext /* src: COMMONLIB (a_arg1, std::uint64_t) */, volatile long* textureSet /* src: COMMONLIB (a_textureSet, BSTextureSet*) */, void* extra /* src: GUESS (low) */) {
     SKD_FN(141524d90);
     long long result = (long long)this->diffuseTexture;  // src: GUESS (medium) (cached first field, compared against sentinel)
     if (result == 0 || result == g_pNiSourceTexture_12) {
-        this->BSLightingShaderMaterialBase::OnLoadTextureSet(arg1, (long long*)textureSet, extra);
+        this->BSLightingShaderMaterialBase::OnLoadTextureSet(loadContext, (long long*)textureSet, extra);
         volatile long* lock = (volatile long*)&this->textureSetLock;  // src: GUESS (high) (spin lock at +0x98)
         while (_InterlockedCompareExchange(lock, 1, 0))
             Sleep(0);
@@ -207,6 +207,7 @@ void BSLightingShaderMaterialEnvmap::ClearTextures() {
 }
 
 // sub_141524f10  name: BSLightingShaderMaterialEnvmap::ReceiveValuesFromRootMaterial  // src: COMMONLIB (vtable slot 0xa: void ReceiveValuesFromRootMaterial(bool a_skinned, bool a_rimLighting, bool a_softLighting, bool a_backLighting, bool a_MSN) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141524f10: forwards 8 args to sub_141523f00, then lazily caches the global singleton into this+0xA0 with an interlocked addref.
 void BSLightingShaderMaterialEnvmap::ReceiveValuesFromRootMaterial(bool a_skinned__p /* src: GUESS (medium) */, bool a_rimLighting__p /* src: GUESS (medium) */, bool a_softLighting__p /* src: GUESS (medium) */, bool a_backLighting__p /* src: GUESS (medium) */, bool a_MSN__p /* src: GUESS (medium) */, void* arg7__p /* src: GUESS (low) */, void* arg8__p /* src: GUESS (low) */) {
     SKD_FN(141524f10);
@@ -215,10 +216,10 @@ void BSLightingShaderMaterialEnvmap::ReceiveValuesFromRootMaterial(bool a_skinne
     char a_softLighting = a_softLighting__p;
     unsigned char a_backLighting = a_backLighting__p;
     char a_MSN = a_MSN__p;
-    unsigned long long arg7 = (unsigned long long)arg7__p;
-    unsigned long long arg8 = (unsigned long long)arg8__p;
+    unsigned long long extraFlags = (unsigned long long)arg7__p;
+    unsigned long long extraState = (unsigned long long)arg8__p;
     // forward all args first; the envTexture cache below is filled afterwards
-    unsigned long long ret /* src: GUESS (low) */ = BSLightingShaderMaterialBase_ReceiveValuesFromRootMaterial(this, a_skinned, a_rimLighting, a_softLighting, a_backLighting, a_MSN, arg7, arg8);
+    unsigned long long ret /* src: GUESS (low) */ = BSLightingShaderMaterialBase_ReceiveValuesFromRootMaterial(this, a_skinned, a_rimLighting, a_softLighting, a_backLighting, a_MSN, extraFlags, extraState);
     if (!this->envTexture) {
         ret = (unsigned long long)g_pNiSourceTexture_9;
         if (ret) {

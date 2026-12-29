@@ -1002,6 +1002,7 @@ bool CombatTargetLocationSearch::FindGoal(unsigned short* handle /* src: GUESS (
 }
 
 // sub_140859230  name: CombatTargetLocationSearch::CalculateGoalLocations  // src: LE_MAP (?CalculateGoalLocations@CombatTargetLocationSearch@@QAE_NPBVCombatNavmeshSearch@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140859230: evaluates navmesh cover/edge candidates and updates pathing state
 unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSearch* actor /* src: GUESS (medium) */) {
     SKD_FN(140859230);
@@ -1023,24 +1024,24 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
 
     if (refPtr && BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)posPtr) && BSPathingLocation_HasNavMeshData((char*)posPtr) && this->targetLocationSearchResult != nullptr) {
         ScrapGuard scrap;
-        unsigned int v5 = iCombatTargetLocationCount;
-        unsigned int v6 = this->actorHandle;
-        Struct_140859230* v7 = (Struct_140859230*)((Struct_140859230_DAT_143254a78*)pCombatManager)->unk38;
-        unsigned int v8 = this->targetID;
+        unsigned int maxCount = iCombatTargetLocationCount;
+        unsigned int reserveHandle = this->actorHandle;
+        Struct_140859230* poolPtr = (Struct_140859230*)((Struct_140859230_DAT_143254a78*)pCombatManager)->unk38;
+        unsigned int targetKey = this->targetID;
         bool gathered = false;  // src: GUESS (low)
 
         {
-            LockGuard lg((unsigned*)&v7->lock[0]);
+            LockGuard lg((unsigned*)&poolPtr->lock[0]);
             unsigned hash1;
-            BSCRC32_CRC_4Bytes(&hash1, v8);
-            char* table1 = (char*)v7->unk28;
+            BSCRC32_CRC_4Bytes(&hash1, targetKey);
+            char* table1 = (char*)poolPtr->unk28;
             Struct_140859230_found1* found1 = nullptr;
             if (table1) {
-                Struct_140859230_entry* entry = &((Struct_140859230_entry*)table1)[(hash1 & (v7->unk0C - 1))];
+                Struct_140859230_entry* entry = &((Struct_140859230_entry*)table1)[(hash1 & (poolPtr->unk0C - 1))];
                 if (entry->unk10 != 0) {
-                    char* sentinel = (char*)v7->unk18;
+                    char* sentinel = (char*)poolPtr->unk18;
                     do {
-                        if (*(unsigned int*)entry == v8) {
+                        if (*(unsigned int*)entry == targetKey) {
                             found1 = (Struct_140859230_found1*)entry;
                             break;
                         }
@@ -1049,12 +1050,12 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                 }
             }
             if (found1) {
-                unsigned int tmp6 = v6;
-                gathered = CombatTargetReservation_FindTargetReservations(found1->unk08, &tmp6, v5, &scrap.arr);
+                unsigned int tmp6 = reserveHandle;
+                gathered = CombatTargetReservation_FindTargetReservations(found1->unk08, &tmp6, maxCount, &scrap.arr);
             } else {
-                TempHolder th(v8);
-                unsigned int tmp6 = v6;
-                gathered = CombatTargetReservation_FindTargetReservations((__int64)&th.key, &tmp6, v5, &scrap.arr);
+                TempHolder th(targetKey);
+                unsigned int tmp6 = reserveHandle;
+                gathered = CombatTargetReservation_FindTargetReservations((__int64)&th.key, &tmp6, maxCount, &scrap.arr);
             }
         }
 
@@ -1066,23 +1067,23 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
             AngleRange_Init(spanPair, init_angle, 0.0f);  // src: GUESS (low)
 
             unsigned int targetId = ((Struct_140859230_request*)actor->request)->unk100;  // src: GUESS (low)
-            Struct_140859230* v14 = (Struct_140859230*)((Struct_140859230_DAT_143254a78*)pCombatManager)->unk38;
-            unsigned int v15 = this->targetID;
-            bool v21 = false;
+            Struct_140859230* poolRef = (Struct_140859230*)((Struct_140859230_DAT_143254a78*)pCombatManager)->unk38;
+            unsigned int lookupKey = this->targetID;
+            bool foundAngle = false;
             float curAngle = arcOut[0];  // src: GUESS (low)
 
             {
-                LockGuard lg2((unsigned*)&v14->lock[0]);
+                LockGuard lg2((unsigned*)&poolRef->lock[0]);
                 unsigned hash2;
-                BSCRC32_CRC_4Bytes(&hash2, v15);
-                char* table2 = (char*)v14->unk28;
+                BSCRC32_CRC_4Bytes(&hash2, lookupKey);
+                char* table2 = (char*)poolRef->unk28;
                 Struct_140859230_found2* found2 = nullptr;
                 if (table2) {
-                    Struct_140859230_entry* entry = &((Struct_140859230_entry*)table2)[(hash2 & (v14->unk0C - 1))];
+                    Struct_140859230_entry* entry = &((Struct_140859230_entry*)table2)[(hash2 & (poolRef->unk0C - 1))];
                     if (entry->unk10 != 0) {
-                        char* sentinel = (char*)v14->unk18;
+                        char* sentinel = (char*)poolRef->unk18;
                         do {
-                            if (*(unsigned int*)entry == v15) {
+                            if (*(unsigned int*)entry == lookupKey) {
                                 found2 = (Struct_140859230_found2*)entry;
                                 break;
                             }
@@ -1091,23 +1092,23 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                     }
                 }
                 if (found2) {
-                    Struct_140859230_v20* v20 = found2->unk08;
-                    if (v20) {
-                        unsigned int count = v20->unk18;
-                        char* arr = (char*)v20->unk08;
+                    Struct_140859230_v20* reservedList = found2->unk08;
+                    if (reservedList) {
+                        unsigned int count = reservedList->unk18;
+                        char* arr = (char*)reservedList->unk08;
                         for (unsigned int idx = 0; idx < count; ++idx) {
                             Struct_140859230_item* item = (Struct_140859230_item*)((Struct_140859230_arr_el*)arr)[idx].unk10;
                             if (item && item->unk10 == targetId) {
                                 __m128 val = _mm_loadu_ps((const float*)&((Struct_140859230_arr_el*)arr)[idx]);
                                 curAngle = _mm_cvtss_f32(val);
                                 arcOut[0] = curAngle;
-                                v21 = true;
+                                foundAngle = true;
                                 break;
                             }
                         }
                     }
                 }
-                if (!v21) {
+                if (!foundAngle) {
                     curAngle = arcOut[0];
                 }
             }
@@ -1117,21 +1118,21 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
             float spanHi;  // src: GUESS (low)
             float spanLo;  // src: GUESS (low)
 
-            if (v21) {
-                unsigned int v26 = ((Struct_140859230_request*)actor->request)->unk100;
-                Struct_140859230* v27 = (Struct_140859230*)((Struct_140859230_DAT_143254a78*)pCombatManager)->unk38;
-                unsigned int v28 = this->targetID;
-                LockGuard lg3((unsigned*)&v27->lock[0]);
+            if (foundAngle) {
+                unsigned int reqId = ((Struct_140859230_request*)actor->request)->unk100;
+                Struct_140859230* poolCopy = (Struct_140859230*)((Struct_140859230_DAT_143254a78*)pCombatManager)->unk38;
+                unsigned int lookupKeyAgain = this->targetID;
+                LockGuard lg3((unsigned*)&poolCopy->lock[0]);
                 unsigned hash3;
-                BSCRC32_CRC_4Bytes(&hash3, v28);
-                char* table3 = (char*)v27->unk28;
+                BSCRC32_CRC_4Bytes(&hash3, lookupKeyAgain);
+                char* table3 = (char*)poolCopy->unk28;
                 Struct_140859230_found2* found3 = nullptr;
                 if (table3) {
-                    Struct_140859230_entry* entry = &((Struct_140859230_entry*)table3)[(hash3 & (v27->unk0C - 1))];
+                    Struct_140859230_entry* entry = &((Struct_140859230_entry*)table3)[(hash3 & (poolCopy->unk0C - 1))];
                     if (entry->unk10 != 0) {
-                        char* sentinel = (char*)v27->unk18;
+                        char* sentinel = (char*)poolCopy->unk18;
                         do {
-                            if (*(unsigned int*)entry == v28) {
+                            if (*(unsigned int*)entry == lookupKeyAgain) {
                                 found3 = (Struct_140859230_found2*)entry;
                                 break;
                             }
@@ -1139,10 +1140,10 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                         } while ((char*)entry != sentinel);
                     }
                 }
-                Opaque_140859230_v33* v33 = (Opaque_140859230_v33*)(found3 ? (char*)found3->unk08 : nullptr);
-                if (v33) {
-                    unsigned int tmp26 = v26;
-                    CombatTargetReservation_GetUnreservedAngle((__int64)v33, &tmp26, curAngle, spanPair);  // src: GUESS (low)
+                Opaque_140859230_v33* unreservedSource = (Opaque_140859230_v33*)(found3 ? (char*)found3->unk08 : nullptr);
+                if (unreservedSource) {
+                    unsigned int tmp26 = reqId;
+                    CombatTargetReservation_GetUnreservedAngle((__int64)unreservedSource, &tmp26, curAngle, spanPair);  // src: GUESS (low)
                     spanHi = spanPair[1];
                     spanLo = spanPair[0];
                 } else {
@@ -1158,17 +1159,17 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                 spanLo = spanPair[0];
             }
 
-            float v38 = this->distance;
-            float v39 = this->actorSize;
-            float v42 = CombatTargetLocationSearch_CalculateActorWidth(v39, v38);
-            float v118 = v42;
-            float v112 = v39 + v38;
-            float v113 = v38 * fCombatTargetLocationMinDistanceMult;
+            float reachDistance = this->distance;
+            float bodySize = this->actorSize;
+            float widthAngle = CombatTargetLocationSearch_CalculateActorWidth(bodySize, reachDistance);
+            float baseWidth = widthAngle;
+            float reachRadius = bodySize + reachDistance;
+            float minRadius = reachDistance * fCombatTargetLocationMinDistanceMult;
 
             float* actorXf = (float*)actor->request;  // src: GUESS (medium)
-            float v115 = (this->targetLocation.z + actorXf[6]) - refPtr->data.location.z;
-            float v116 = (this->targetLocation.y + actorXf[5]) - refPtr->data.location.y;
-            float v117 = (this->targetLocation.x + actorXf[4]) - refPtr->data.location.x;
+            float offsetZ = (this->targetLocation.z + actorXf[6]) - refPtr->data.location.z;
+            float offsetY = (this->targetLocation.y + actorXf[5]) - refPtr->data.location.y;
+            float offsetX = (this->targetLocation.x + actorXf[4]) - refPtr->data.location.x;
 
             float best_dist = kFloat_Max;
             unsigned int best_idx = 0xFFFFFFFF;
@@ -1177,22 +1178,22 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
             best_hit.y = 0.0f;
             best_hit.z = 0.0f;
 
-            unsigned int v47 = scrap.arr.size;
-            if (v47 != 0) {
+            unsigned int candCount = scrap.arr.size;
+            if (candCount != 0) {
                 float half = kFloat_0p5_copy3;
-                for (unsigned int v46 = 0; v46 < v47; ++v46) {
-                    float* v49 = (float*)&((Struct_140859230_scrap_arr_data_el*)scrap.arr.data)[v46];
-                    if (v49[1] < v42)
+                for (unsigned int candIdx = 0; candIdx < candCount; ++candIdx) {
+                    float* candEntry = (float*)&((Struct_140859230_scrap_arr_data_el*)scrap.arr.data)[candIdx];
+                    if (candEntry[1] < widthAngle)
                         continue;
 
-                    float cur_v42 = v42;
-                    __m128 sc = sincosf_a8050(v49[0]);
+                    float cur_v42 = widthAngle;
+                    __m128 sc = sincosf_a8050(candEntry[0]);
                     float cos_a = _mm_cvtss_f32(sc);
                     float sin_a = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
 
                     Vec3 target;
-                    target.x = v112 * cos_a + pos[0];
-                    target.y = v112 * sin_a + pos[1];
+                    target.x = reachRadius * cos_a + pos[0];
+                    target.y = reachRadius * sin_a + pos[1];
                     target.z = pos[2];
 
                     float dist_step = 0.0f;
@@ -1203,11 +1204,11 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                         float dx = rg.col.x - pos[0];
                         float dy = rg.col.y - pos[1];
                         float dz = rg.col.z - pos[2];
-                        float d2 = dx * dx + dy * dy + dz * dz;
-                        if (d2 > v113 * v113) {
-                            dist_step = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(d2))) - this->actorSize;
+                        float distSq = dx * dx + dy * dy + dz * dz;
+                        if (distSq > minRadius * minRadius) {
+                            dist_step = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq))) - this->actorSize;
                             cur_v42 = CombatTargetLocationSearch_CalculateActorWidth(this->actorSize, dist_step);
-                            if (v49[1] < cur_v42) {
+                            if (candEntry[1] < cur_v42) {
                                 dist_step = 0.0f;
                             }
                         }
@@ -1224,21 +1225,21 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                         hit.y = 0.0f;
                         hit.z = 0.0f;
                         if (BSPathingLocation_GetFastNavMeshTriLocation((unsigned*)&rg.col, (long long*)&hit)) {
-                            BSNavmesh* v60 = (BSNavmesh*)hit.obj;
-                            uint32_t flags = ((Struct_140859230_data_el*)v60->triangles.data)[hit.idx].unk0C;
+                            BSNavmesh* navMesh = (BSNavmesh*)hit.obj;
+                            uint32_t flags = ((Struct_140859230_data_el*)navMesh->triangles.data)[hit.idx].unk0C;
                             if ((flags >> 9) & 1) {
                                 char* water_sys = (char*)&((Pathing*)Pathing_pInstance)->__vftable_BSPathingCellManager_;
                                 float water_h = ((BSPathingCellManager*)water_sys)->GetWaterHeight((void*)&rg.col);  // class: GUESS (confidence: medium) (read, not recorded)
                                 float char_h = ((BSPathingRequest*)actor->request)->actorAttributes.height * half;
                                 float max_z = (fCombatTargetLocationSwimmingOffset - char_h) + this->targetLocation.z;
-                                v60 = (BSNavmesh*)hit.obj;
+                                navMesh = (BSNavmesh*)hit.obj;
                                 if (max_z < water_h)
                                     hit.z = max_z;
                                 else
                                     hit.z = water_h;
                             }
 
-                            unsigned int high_id = (unsigned int)v60->QNavmeshID() << 16;
+                            unsigned int high_id = (unsigned int)navMesh->QNavmeshID() << 16;
                             unsigned int combined_id = high_id | hit.idx;
                             uint32_t key_id = combined_id;
                             UInt32Array* id_arr = (UInt32Array*)&this->goalTriangleKeyArray;
@@ -1280,7 +1281,7 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                             float hx = hit.x;
                             float hy = hit.y;
                             float hz = hit.z;
-                            float angle_val = v49[0];
+                            float angle_val = candEntry[0];
                             Struct_140859230_cand_arr* cand_arr = (Struct_140859230_cand_arr*)&this->goalLocationArray;
                             {
                                 AllocFunctorGuard afg2(((char*)cand_arr));
@@ -1295,13 +1296,13 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                                 }
                             }
 
-                            float dx = v117 - hit.x;
-                            float dy = v116 - hit.y;
-                            float dz = v115 - hit.z;
+                            float dx = offsetX - hit.x;
+                            float dy = offsetY - hit.y;
+                            float dz = offsetZ - hit.z;
                             float score = dy * dy + dx * dx + dz * dz;
 
                             if (spanHi > 0.0f) {
-                                float diff = v49[0] - spanLo;
+                                float diff = candEntry[0] - spanLo;
                                 if (diff != 0.0f) {
                                     if (diff < 0.0f) {
                                         if (diff <= kFloat_Neg3p141593)
@@ -1313,7 +1314,7 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                                 }
                                 float abs_diff = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(diff), kMask_AllA));
                                 if (abs_diff < spanHi * kFloat_0p5_copy3) {
-                                    float ad = GetShortestAngleDifference(curAngle, v49[0]);
+                                    float ad = GetShortestAngleDifference(curAngle, candEntry[0]);
                                     float abs_ad = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(ad), kMask_AllA));
                                     if (abs_ad < kFloat_1p047198) {
                                         float mult = fCombatTargetLocationCurrentReservationDistanceMult;
@@ -1334,8 +1335,8 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                             half = kFloat_0p5_copy3;
                         }
                     }
-                    v47 = scrap.arr.size;
-                    v42 = v118;
+                    candCount = scrap.arr.size;
+                    widthAngle = baseWidth;
                 }
 
                 if (best_idx != 0xFFFFFFFF && ((((Struct_140859230_request*)actor->request)->unk104 >> 1) & 1) == 0) {
@@ -1491,11 +1492,11 @@ unsigned long CombatTargetLocationSearch::ClearSearchResult() {
 }
 
 // sub_14085a0b0  name: CombatTargetLocationSearch::CalculateActorWidth  // src: FO4_PDB (order: between 14085a050 and 14085a0f0; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 61, here 49)
-// sub_14085a0b0: clamp (a1 / a2) to [DAT_1420a23b0, DAT_1420a23c8] in radians
+// sub_14085a0b0: clamp (bodyWidth / rangeDist) to [DAT_1420a23b0, DAT_1420a23c8] in radians
 // static
-float CombatTargetLocationSearch::CalculateActorWidth(float a1, float a2) {
+float CombatTargetLocationSearch::CalculateActorWidth(float bodyWidth /* src: GUESS (medium) */, float rangeDist /* src: GUESS (medium) */) {
     SKD_FN(14085a0b0);
-    float v = a1 / a2;
+    float v = bodyWidth / rangeDist;
     float hi = fCombatTargetLocationWidthMax * 0.017453292f;
     if (v > hi)
         return hi;

@@ -140,6 +140,7 @@ long long LoadOrder_SSB::Shutdown() {
 }
 
 // sub_1415f2bd0  name: ProgressBar::UpdateLayout  // src: GUESS (confidence: low) (computes split fill/remaining spans from total and part, writes two child rects via vtable-checked d)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Layout update of a UI element's rect: computes float bounds from int64 fields and writes them via vtable-checked dispatch.
 void** LoadOrder_SSB::UpdateLayout() {
     SKD_FN(1415f2bd0);
@@ -169,31 +170,31 @@ void** LoadOrder_SSB::UpdateLayout() {
     int top = *(int*)&rect->top;  // src: GUESS (medium)
     float edgeA = offsetF + left;  // src: GUESS (low)
     int bottom = *(int*)&rect->bottom;  // src: GUESS (medium)
-    // splitlocal_fix: retail stack record rsp+0x20..0x30 {v26 +0x0, v27 +0x4, v28 +0x8, v29 +0xc} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x20..0x30 {leftEdge +0x0, topEdge +0x4, rightEdge +0x8, bottomEdge +0xc} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v26[0x0 + 0x10];  // src: GUESS (low)
     using slf_v26_t0 = float;  // src: GUESS (low)
-    slf_v26_t0& v26 = *reinterpret_cast<slf_v26_t0*>(slf_v26 + 0x0 + 0x0);  // src: GUESS (low)
-    static_assert(sizeof(slf_v26_t0) <= 0x4, "splitlocal_fix: v26 overruns its retail slot");
+    slf_v26_t0& leftEdge = *reinterpret_cast<slf_v26_t0*>(slf_v26 + 0x0 + 0x0);  // src: GUESS (low)
+    static_assert(sizeof(slf_v26_t0) <= 0x4, "splitlocal_fix: leftEdge overruns its retail slot");
     using slf_v26_t1 = int;  // src: GUESS (low)
-    slf_v26_t1& v27 = *reinterpret_cast<slf_v26_t1*>(slf_v26 + 0x0 + 0x4);  // src: GUESS (low)
-    static_assert(sizeof(slf_v26_t1) <= 0x4, "splitlocal_fix: v27 overruns its retail slot");
+    slf_v26_t1& topEdge = *reinterpret_cast<slf_v26_t1*>(slf_v26 + 0x0 + 0x4);  // src: GUESS (low)
+    static_assert(sizeof(slf_v26_t1) <= 0x4, "splitlocal_fix: topEdge overruns its retail slot");
     using slf_v26_t2 = float;  // src: GUESS (low)
-    slf_v26_t2& v28 = *reinterpret_cast<slf_v26_t2*>(slf_v26 + 0x0 + 0x8);  // src: GUESS (low)
-    static_assert(sizeof(slf_v26_t2) <= 0x4, "splitlocal_fix: v28 overruns its retail slot");
+    slf_v26_t2& rightEdge = *reinterpret_cast<slf_v26_t2*>(slf_v26 + 0x0 + 0x8);  // src: GUESS (low)
+    static_assert(sizeof(slf_v26_t2) <= 0x4, "splitlocal_fix: rightEdge overruns its retail slot");
     using slf_v26_t3 = int;  // src: GUESS (low)
-    slf_v26_t3& v29 = *reinterpret_cast<slf_v26_t3*>(slf_v26 + 0x0 + 0xc);  // src: GUESS (low)
-    static_assert(sizeof(slf_v26_t3) <= 0x4, "splitlocal_fix: v29 overruns its retail slot");
-    v26 = left;
-    v27 = top;
-    v29 = bottom;
-    v28 = edgeA;
+    slf_v26_t3& bottomEdge = *reinterpret_cast<slf_v26_t3*>(slf_v26 + 0x0 + 0xc);  // src: GUESS (low)
+    static_assert(sizeof(slf_v26_t3) <= 0x4, "splitlocal_fix: bottomEdge overruns its retail slot");
+    leftEdge = left;
+    topEdge = top;
+    bottomEdge = bottom;
+    rightEdge = edgeA;
     if ((*(void**)rect) == (void*)UI_image3_vftable) {
         rect->left = left;
         *(int*)&rect->top = top;
         rect->right = edgeA;
         *(int*)&rect->bottom = bottom;
     } else {
-        rect->vf8(&v26);
+        rect->vf8(&leftEdge);
     }
     StorageSpaceBar_FormatUsage(this);
     UI_image* rect2 = this->unk60;  // src: GUESS (medium)
@@ -210,14 +211,14 @@ void** LoadOrder_SSB::UpdateLayout() {
         this->unk68->unkA8 = 0.06f;
     }
     UI_image* other = this->unk68;  // src: GUESS (medium)
-    v26 = edgeA;
-    v27 = top2;
-    v29 = bottom2;
+    leftEdge = edgeA;
+    topEdge = top2;
+    bottomEdge = bottom2;
     float edgeB = (double)edgeA + spanA;  // src: GUESS (low)
-    v28 = edgeB;
+    rightEdge = edgeB;
     Struct_1415f2bd0_unk00* ret = (Struct_1415f2bd0_unk00*)*(void***)other;  // src: GUESS (medium)
     if ((void**)ret != (void**)UI_image3_vftable) {
-        return (void**)(*(void* (**)(void*, float*))ret->unk40)(other, &v26);
+        return (void**)(*(void* (**)(void*, float*))ret->unk40)(other, &leftEdge);
     }
     other->left = edgeA;
     *(int*)&other->top = top2;

@@ -93,6 +93,7 @@ struct HandleHolder {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_1409e90e0(unsigned long long* result /* src: GUESS (medium) */,
                                              BGSBaseAlias* ref /* src: GUESS (low) */,
                                              void* obj /* src: GUESS (medium) */) {
@@ -105,9 +106,9 @@ extern "C" unsigned long long* sub_1409e90e0(unsigned long long* result /* src: 
 
     Struct_1409e90e0_propKey* propKey;  // src: GUESS (low)
     {
-        SmartPtr sp1;
-        bool found = (*(bool (**)(void*, unsigned int, RefObj**))(*(char**)obj + 0x50))(obj, 0x8C, &sp1.p);  // src: GUESS (medium)
-        RefObj* refTmp = sp1.p;  // src: GUESS (medium)
+        SmartPtr keyRef;
+        bool found = (*(bool (**)(void*, unsigned int, RefObj**))(*(char**)obj + 0x50))(obj, 0x8C, &keyRef.p);  // src: GUESS (medium)
+        RefObj* refTmp = keyRef.p;  // src: GUESS (medium)
         if (found) {
             if (refTmp)
                 propKey = (Struct_1409e90e0_propKey*)refTmp;
@@ -138,13 +139,13 @@ extern "C" unsigned long long* sub_1409e90e0(unsigned long long* result /* src: 
         void** typeInfo = (void**)(*(void* (**)(void*))(*(char**)obj + 0x168))(obj);  // src: GUESS (low)
         unsigned int index = 0;  // src: GUESS (low)
         {
-            SmartPtr sp2;
+            SmartPtr objRef;
             RefObj* rcObj = (RefObj*)((Struct_1409e90e0_h*)handle.h)->unk08;  // src: GUESS (low)
             RefObj* rcHeld = nullptr;  // src: GUESS (low)
             if (rcObj) {
                 rcHeld = rcObj;
                 _InterlockedIncrement(&rcObj->rc);
-                sp2.p = rcObj;
+                objRef.p = rcObj;
             }
             if ((*(bool (**)(void*, void*, unsigned int*))(*(char**)obj + 0x68))(
                     obj, &rcHeld->val, &index)) {

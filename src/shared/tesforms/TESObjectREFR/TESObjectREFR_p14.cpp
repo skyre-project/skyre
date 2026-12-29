@@ -160,6 +160,7 @@ __forceinline R_1402fcff0 VC(void* o, A... a) {
 }
 
 // sub_1402f2840  name: TESObjectREFR::Enable  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402f2840 -- TESObjectREFR::Enable continuation for a reference flagged disabled
 // (bit 11 of +0x10): clears the flag (vfunc 0x120), refreshes (sub_1401e6480), updates the
 // load-door/teleport state under the extra-list read lock (sub_1401573e0 type 0x36,
@@ -198,8 +199,8 @@ void TESObjectREFR::Enable() {
             DebugPrint_Stripped_1fe70(str_ActorEnableSomehowSXAlreadyHadAnAIProcess, CallSlot<const char*>(&Actor_vtbl::GetFormEditorID, actor), id);  // class: GUESS (confidence: medium) (read, not recorded)
             ProcessLists* lists = ProcessLists_pInstance;
             int lv = Actor_GetProcessLevel_af250(actor);
-            char t1[8];
-            lists->RemoveReference(((Actor*)actor)->GetActorHandle((unsigned*)t1), lv);
+            char oldHandle[8];
+            lists->RemoveReference(((Actor*)actor)->GetActorHandle((unsigned*)oldHandle), lv);
             AIProcess* proc = actor->currentProcess;
             if (proc) {
                 AIProcess_dtor(proc);
@@ -210,8 +211,8 @@ void TESObjectREFR::Enable() {
         Struct_1406e66a0* mem = (Struct_1406e66a0*)MMAlloc(0x140);
         actor->currentProcess = (AIProcess*)(mem ? AIProcess_ctor(mem) : 0);
         ProcessLists* lists = ProcessLists_pInstance;
-        char t2[8];
-        ProcessLists_AddReference(lists, ((Actor*)actor)->GetActorHandle((unsigned*)t2), 3);
+        char newHandle[8];
+        ProcessLists_AddReference(lists, ((Actor*)actor)->GetActorHandle((unsigned*)newHandle), 3);
     }
     if (self_->parentCell && TES_IsCellLoaded(g_tes, self_->parentCell, 0) && !CallSlot<void*>(&TESObjectREFR_vtbl::Get3D2, this) &&  // class: GUESS (confidence: medium) (read, not recorded)
         !ModelLoader_IsReferenceQueued(ModelLoader_pInstance, this)) {

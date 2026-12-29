@@ -285,19 +285,19 @@ long long BGSSaveLoadStatsMap::CloseFile() {
 
 // sub_140633630  name: BGSSaveLoadStatsMap::AddForm  // src: FO4_PDB (?AddForm@BGSSaveLoadStatsMap@@IEAAXIPEAVTESForm@@W4ENUM_FORM_ID@@VBGSChangeFlags@@IIIIE_N@Z, matched within its source file (tools: small pool), confidence: medium: score 14.4, gap 14.4)
 // sub_140633630: allocates a 0x22-byte entry and inserts it in descending priority order into a bucketed list map
-void BGSSaveLoadStatsMap::AddForm(int a2, TESForm* a3, unsigned int key, int a5, unsigned int a6, int a7, unsigned int a8, unsigned int a9, char a10, char a11) {
+void BGSSaveLoadStatsMap::AddForm(int itemKind /* src: GUESS (low) */, TESForm* itemForm /* src: GUESS (low) */, unsigned int key, int rawWeight /* src: GUESS (low) */, unsigned int rawCount /* src: GUESS (low) */, int rawSize /* src: GUESS (low) */, unsigned int rawOffset /* src: GUESS (low) */, unsigned int rawLimit /* src: GUESS (low) */, char flagStorage /* src: GUESS (low) */, char flagAvailable /* src: GUESS (low) */) {
     SKD_FN(140633630);
     MapObj* self = (MapObj*)this;
     QueueItem* item = new QueueItem();
-    item->f4 = a5;
-    item->f8 = a6;
-    item->fC = a7;
-    item->f10 = a8;
-    item->f14 = a9;
-    item->f20 = a10;
-    item->f21 = a11;
-    item->f0 = a2;
-    item->f18 = a3;
+    item->f4 = rawWeight;
+    item->f8 = rawCount;
+    item->fC = rawSize;
+    item->f10 = rawOffset;
+    item->f14 = rawLimit;
+    item->f20 = flagStorage;
+    item->f21 = flagAvailable;
+    item->f0 = itemKind;
+    item->f18 = itemForm;
 
     ListNode* list = nullptr;
     unsigned int idx = self->vtbl->KeyToHashIndex(self, key);

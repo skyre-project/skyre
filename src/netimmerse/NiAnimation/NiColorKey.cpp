@@ -66,6 +66,7 @@ bool NiColorKey::Equal(float* lhs /* src: GUESS (low) */, float* rhs /* src: GUE
 }
 
 // sub_140f6f150  name: NiColorKey::GenInterp  // src: FO4_PDB (NiColorKey::GenInterp, grow rv6 G1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f6f150: keyframe search and interpolation dispatch
 // static
 void* NiColorKey::GenInterp(void* out__p, float time, const char* keys, int interpType, unsigned int numKeys, unsigned int* lastIdx, unsigned char stride) {
@@ -79,26 +80,26 @@ void* NiColorKey::GenInterp(void* out__p, float time, const char* keys, int inte
 
     unsigned int s = stride;
     unsigned int idx = *lastIdx;
-    float t0 = *(const float*)(keys + s * idx);
-    float t1 = t0;
-    if (time < t0) {
-        t0 = *(const float*)keys;
+    float prevKeyTime = *(const float*)(keys + s * idx);
+    float nextKeyTime = prevKeyTime;
+    if (time < prevKeyTime) {
+        prevKeyTime = *(const float*)keys;
         idx = 0;
     }
 
     unsigned int next = idx + 1;
     for (; next < numKeys; ++idx, ++next) {
-        t1 = *(const float*)(keys + s * next);
-        if (time <= t1)
+        nextKeyTime = *(const float*)(keys + s * next);
+        if (time <= nextKeyTime)
             break;
-        t0 = t1;
+        prevKeyTime = nextKeyTime;
     }
 
     float f = 0.0f;
     unsigned int endIdx = (next < numKeys) ? next : (numKeys - 1);
     InterpFn fn = g_NiColorKey_GenInterp_data[interpType];
-    if (t1 != t0) {
-        f = (time - t0) / (t1 - t0);
+    if (nextKeyTime != prevKeyTime) {
+        f = (time - prevKeyTime) / (nextKeyTime - prevKeyTime);
     }
 
     __m128 res = _mm_setzero_ps();

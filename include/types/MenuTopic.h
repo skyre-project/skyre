@@ -14,7 +14,7 @@ struct TESObjectREFR;  // classhdr: method type
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct MenuTopic {
     SKD_METHOD DialogueResponseEntry* Construct_1405ed830(TESQuest* sourceStream /* src: GUESS (low) */, TESTopic* topic /* src: GUESS (medium) */, TESTopicInfo* animRef /* src: GUESS (low) */, TESObjectREFR* parentRec /* src: GUESS (low) */, char flagOnly /* src: GUESS (low) */); // sub_1405ed830
-    SKD_METHOD void FillResponseList(TESTopic* ctx /* src: GUESS (low) */, TESTopicInfo* arg3 /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, char* arg5 /* src: GUESS (low) */); // sub_1405edcd0
+    SKD_METHOD void FillResponseList(TESTopic* ctx /* src: GUESS (low) */, TESTopicInfo* info /* src: GUESS (low) */, TESObjectREFR* speakerRef /* src: GUESS (low) */, char* arg5 /* src: GUESS (low) */); // sub_1405edcd0
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */); // sub_1405edf30
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known

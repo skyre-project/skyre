@@ -283,10 +283,10 @@ long long BGSOutfit::InitItemImpl_140264b90() {
         if (self_->outfitItems.size) {
             do {
                 long long itemOffset = 8LL * index;
-                unsigned v11 = *(unsigned*)(itemOffset + (long long)self_->outfitItems.data);
+                unsigned itemId = *(unsigned*)(itemOffset + (long long)self_->outfitItems.data);
                 TESFile* file = TESForm_GetFile(this, -1);
-                TESForm_AddCompileIndex(&v11, (long long)file);
-                TESForm* byID = TESForm_GetFormByNumericID(v11);
+                TESForm_AddCompileIndex(&itemId, (long long)file);
+                TESForm* byID = TESForm_GetFormByNumericID(itemId);
                 if (byID && ((unsigned char)*((char*)(&byID->formType)) == 0x1a || (unsigned char)*((char*)(&byID->formType)) == 0x35)) {
                     *(void**)(itemOffset + (long long)self_->outfitItems.data) = byID;
                     size = self_->outfitItems.size;

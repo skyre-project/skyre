@@ -2193,6 +2193,7 @@ void Explosion::ApplyImpactDecals() {
 }
 
 // sub_1407e8080  name: Explosion::PushRigidBody  // src: LE_MAP (?PushRigidBody@Explosion@@QAEXPAVbhkRigidBody@@@Z, matched within its source file (tools: small pool), confidence: medium: score 16.2, gap 13.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407e8080: applies explosion linear and angular impulse to a bhkRigidBody
 void Explosion::PushRigidBody(bhkRefObject* rigidBody /* src: GUESS (high) */) {
     SKD_FN(1407e8080);
@@ -2274,16 +2275,16 @@ void Explosion::PushRigidBody(bhkRefObject* rigidBody /* src: GUESS (high) */) {
     linImpulse[3] = 0.0f;
     bhkRigidBody_SetLinearImpulse((char*)rigidBody, (char*)linImpulse);
 
-    unsigned r1 = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFFu);
-    unsigned r2 = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFFu);
-    unsigned r3 = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFFu);
+    unsigned randomZ = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFFu);
+    unsigned randomY = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFFu);
+    unsigned randomX = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFFu);
 
     float angMult = fExplosionForceMultAngular;
     float rngScale = kFloat_6p653136em12;
     __declspec(align(16)) float angImpulse[4];  // hkVector4 (retail [rsp+0x40])
-    angImpulse[0] = (((float)r3 * rngScale - invScale) * force) * angMult;
-    angImpulse[1] = (((float)r2 * rngScale - invScale) * force) * angMult;
-    angImpulse[2] = (((float)r1 * rngScale - invScale) * force) * angMult;
+    angImpulse[0] = (((float)randomX * rngScale - invScale) * force) * angMult;
+    angImpulse[1] = (((float)randomY * rngScale - invScale) * force) * angMult;
+    angImpulse[2] = (((float)randomZ * rngScale - invScale) * force) * angMult;
     angImpulse[3] = 0.0f;
     bhkRigidBody_SetAngularImpulse((char*)rigidBody, (long long)angImpulse);
 }
@@ -2427,10 +2428,10 @@ long long Explosion::Release3DRelatedData() {
 
 // sub_1407e9ca0  name: Explosion::~Explosion  // src: COMMONLIB (vtable slot 0x0: ~Explosion() override)
 // Deleting-dtor style wrapper: base teardown via sub_1407e4090, then optional free(this, 0x148) when flag bit0 is set; returns this.
-Explosion* Explosion::DeletingDtor(unsigned int a2) {
+Explosion* Explosion::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1407e9ca0);
     this->ReleaseMembers();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x148);
     return this;
 }

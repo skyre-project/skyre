@@ -83,6 +83,7 @@ void BGSImpactData::Destruct() {
 }
 
 // sub_14031d800  name: BGSImpactData::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14031d800 -- subrecord loader of a record type 0x64 form (a1 = form, a2 = load buffer): base loader,
 // pre-swap of the DATA dwords at +0x48..+0x58 when the record is big-endian, then per subrecord:
 // EDID, VMAD, OBND, MODL/MODT (+0x20), DODT (+0x88), NAM1/NAM2 (+0x78/+0x80), DNAM/ENAM/SNAM (+0x60/+0x68/
@@ -124,14 +125,14 @@ bool BGSImpactData::Load(TESFile* mod /* src: GUESS (high) */) {
                 break;
             case 0x44494445: {  // EDID
                 unsigned* p = &core1_tlsAllocTag;  // src: GUESS (medium) alloc tag pointer
-                unsigned s2 = *p;  // src: GUESS (medium) previous alloc tag
+                unsigned prevTag = *p;  // src: GUESS (medium) previous alloc tag
                 *p = 0x65;
                 unsigned long long buf;  // src: GUESS (medium) editor ID buffer
                 MemoryManager_AutoScrapBuffer_ctor(&buf, mod->actualChunkSize, 8);
                 mod->ReadData((void*)buf, 0x200);
                 this->SetFormEditorID((const char*)buf);
                 MemoryManager_AutoScrapBuffer_dtor(&buf);
-                *p = s2;
+                *p = prevTag;
                 break;
             }
             case 0x444E424F:  // OBND
@@ -257,10 +258,11 @@ BGSImpactData* BGSImpactData::DeletingDtor(unsigned int freeFlags /* src: GUESS 
 }
 
 // sub_14031def0  name: BGSImpactData::GetSoundLevelValue  // src: FO4_PDB (BGSImpactData::GetSoundLevelValue; confidence: medium; stands at the same place in 1 paired function; size 0.67)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void BGSImpactData::GetSoundLevelValue() {
     SKD_FN(14031def0);
     char* a = (char*)this;
-    unsigned int t1 = *(unsigned int*)(a + 0x58);
-    ((void (*)(unsigned long long))AIFormulas_GetSoundLevelValue)((unsigned long long)(t1));
+    unsigned int soundLevel = *(unsigned int*)(a + 0x58);
+    ((void (*)(unsigned long long))AIFormulas_GetSoundLevelValue)((unsigned long long)(soundLevel));
     return;
 }

@@ -61,7 +61,7 @@ struct TESLeveledList : public BaseFormComponent {
     SKD_METHOD void** Destruct();                       // sub_1401e8810
     SKD_METHOD void ClearEntries();                     // sub_1401e8970
     SKD_METHOD void CalculateCurrentFormListForRef(TESObjectREFR* ref /* src: GUESS (medium) */, void* outForms /* src: GUESS (low) */); // sub_1401e9530
-    SKD_METHOD void AddScriptAddedLeveledObject(TESForm* form /* src: GUESS (high) */, unsigned short arg3 /* src: GUESS (low) */, unsigned short arg4 /* src: GUESS (low) */, TESForm* arg5 /* src: GUESS (low) */); // sub_1401ea230
+    SKD_METHOD void AddScriptAddedLeveledObject(TESForm* form /* src: GUESS (high) */, unsigned short level /* src: GUESS (low) */, unsigned short quantity /* src: GUESS (low) */, TESForm* itemForm /* src: GUESS (low) */); // sub_1401ea230
     SKD_METHOD void SaveGame(char* stream /* src: GUESS (medium) */);    // sub_1401ea3a0
     SKD_METHOD void LoadGame(char* stream__p /* src: GUESS (medium) */);              // sub_1401ea490
     SKD_METHOD TESLeveledList* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401ea760

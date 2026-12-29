@@ -18,6 +18,6 @@ struct ActorValueStorage {
     SKD_METHOD void CopyFourByteArray(void* other__p);  // sub_1406e2c00
     SKD_METHOD void RemoveValue(char id /* src: GUESS (medium) */); // sub_1406e3120
     SKD_METHOD char* FindOrInsertValueRecord(char byteArg /* src: GUESS (medium) */); // sub_1406e3590
-    SKD_METHOD void RemoveSortedByteKeyEntry(char a2 /* src: GUESS (medium) */); // sub_1406e3860
+    SKD_METHOD void RemoveSortedByteKeyEntry(char keyByte /* src: GUESS (medium) */); // sub_1406e3860
     SKD_METHOD void ClearData();                        // sub_1406e3dc0
 };

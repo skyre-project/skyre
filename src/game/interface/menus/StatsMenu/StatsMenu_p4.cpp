@@ -124,6 +124,7 @@ NiNode* StatsMenu::GetSkillNode(int index /* src: GUESS (medium) */) {
 }
 
 // sub_14097f250  name: StatsMenu::SelectNode  // src: LE_MAP (?SelectNode@StatsMenu@@IAE?AV?$BSTSmartPointer@VStatsNode@@UBSTSmartPointerIntrusiveRefCount@@@@MMAAPAVNiNode@@_N@Z, matched within its source file (tools: small pool), confidence: medium: score 13.6, gap 9.3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14097f250: selects a target reference using a spatial visitor and fallback index wrapping
 long long* StatsMenu::SelectNode(int64_t* outRef /* src: GUESS (medium) */, float dirX /* src: GUESS (low) */, float dirY /* src: GUESS (low) */, long long* outResult /* src: GUESS (medium) */, char useAltSource /* src: GUESS (low) */) {
     SKD_FN(14097f250);
@@ -147,16 +148,16 @@ have_src_pos:
     long long outVal = (long long)this->GetSkillNode(this->selectedTree);
 
     StatsNode* curObj = this->statsNode;
-    RefObject* sp1 = (RefObject*)curObj;
+    RefObject* statsNodeRef = (RefObject*)curObj;
     if (curObj) {
         _InterlockedIncrement(&*(volatile long*)&curObj->_refCount);
     }
 
-    NiCamera* p40 = this->camera;
+    NiCamera* cameraNode = this->camera;
     Matrix3 mat1;
-    mat1.row0 = _mm_loadu_ps((const float*)&p40->world);
-    mat1.row1 = _mm_loadu_ps(&p40->world.rotate.entry[1][1]);
-    mat1.last = *(int*)&p40->world.rotate.entry[2][2];
+    mat1.row0 = _mm_loadu_ps((const float*)&cameraNode->world);
+    mat1.row1 = _mm_loadu_ps(&cameraNode->world.rotate.entry[1][1]);
+    mat1.last = *(int*)&cameraNode->world.rotate.entry[2][2];
 
     unsigned int idx1 = this->selectedTree;
     unsigned int defaultLayer = 0xB;
@@ -172,9 +173,9 @@ have_src_pos:
     }
 
     float diag1[4];
-    diag1[0] = p40->world.rotate.entry[0][0];
-    diag1[1] = p40->world.rotate.entry[1][0];
-    diag1[2] = p40->world.rotate.entry[2][0];
+    diag1[0] = cameraNode->world.rotate.entry[0][0];
+    diag1[1] = cameraNode->world.rotate.entry[1][0];
+    diag1[2] = cameraNode->world.rotate.entry[2][0];
 
     float origin1[4];
     origin1[0] = pX;
@@ -184,7 +185,7 @@ have_src_pos:
     u64 packedDir = _mm_cvtsi128_si64(
         _mm_castps_si128(_mm_unpacklo_ps(_mm_set_ss(dirX), _mm_set_ss(dirY))));
 
-    Visitor vis1((char*)this, packedDir, origin1, diag1, &mat1, &sp1, layer1, useAltSource);
+    Visitor vis1((char*)this, packedDir, origin1, diag1, &mat1, &statsNodeRef, layer1, useAltSource);
 
     unsigned int count1 = this->statsNodes.size;
     if (count1 != 0) {
@@ -228,7 +229,7 @@ have_src_pos:
         outVal = (long long)this->GetSkillNode(nextIdx);
 
         StatsNode* curObj2 = this->statsNode;
-        RefObject* sp2 = (RefObject*)curObj2;
+        RefObject* fallbackRef = (RefObject*)curObj2;
         if (curObj2) {
             _InterlockedIncrement(&*(volatile long*)&curObj2->_refCount);
         }
@@ -263,14 +264,14 @@ have_src_pos:
         u64 packedDir2 = _mm_cvtsi128_si64(
             _mm_castps_si128(_mm_unpacklo_ps(_mm_set_ss(dirX), _mm_set_ss(dirY))));
 
-        Visitor vis2((char*)this, packedDir2, origin2, diag2, &mat2, &sp2, layer2, useAltSource);
+        Visitor vis2((char*)this, packedDir2, origin2, diag2, &mat2, &fallbackRef, layer2, useAltSource);
 
         unsigned int count2 = this->statsNodes.size;
         if (count2 != 0) {
-            RefObject** it2 = (RefObject**)this->statsNodes.data;
-            RefObject** end2 = it2 + count2;
-            while (it2 != end2) {
-                RefObject* elem = *it2;
+            RefObject** fallbackIter = (RefObject**)this->statsNodes.data;
+            RefObject** end2 = fallbackIter + count2;
+            while (fallbackIter != end2) {
+                RefObject* elem = *fallbackIter;
                 RefObject* argSp = elem;
                 if (elem) {
                     _InterlockedIncrement(&elem->refCount);
@@ -278,7 +279,7 @@ have_src_pos:
                 if (((int (*)(void*, void*))((const _A0xd9af04ff__GetStatsNode_vtbl*)vis2.vtable)->vf0)(&vis2, &argSp) != 1) {
                     break;
                 }
-                ++it2;
+                ++fallbackIter;
             }
         }
 

@@ -72,6 +72,7 @@ struct GFxObj {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140966d10(GFxObj* gfxObj /* src: GUESS (medium) */) {
     float maxEnc;
     float curEnc;
@@ -112,9 +113,9 @@ extern "C" void sub_140966d10(GFxObj* gfxObj /* src: GUESS (medium) */) {
     val.SetNumber(avOwner->GetActorValue(0x18));
     gfxObj->SetMember("health", &val);
 
-    PlayerCharacter* p1 = (PlayerCharacter*)g_pPlayer;
-    float healthAv = (&static_cast<ActorValueOwner&>(*p1))->GetActorValue(0x18);  // src: GUESS (medium)
-    val.SetNumber(healthAv - p1->GetActorValueModifier(2, 0x18));
+    PlayerCharacter* healthActor = (PlayerCharacter*)g_pPlayer;
+    float healthAv = (&static_cast<ActorValueOwner&>(*healthActor))->GetActorValue(0x18);  // src: GUESS (medium)
+    val.SetNumber(healthAv - healthActor->GetActorValueModifier(2, 0x18));
     gfxObj->SetMember("maxHealth", &val);
 
     val.SetString(GetActorValueDiffColor(0x18));
@@ -124,9 +125,9 @@ extern "C" void sub_140966d10(GFxObj* gfxObj /* src: GUESS (medium) */) {
     val.SetNumber(avOwner->GetActorValue(0x19));
     gfxObj->SetMember("magicka", &val);
 
-    PlayerCharacter* p2 = (PlayerCharacter*)g_pPlayer;
-    float magickaAv = (&static_cast<ActorValueOwner&>(*p2))->GetActorValue(0x19);  // src: GUESS (medium)
-    val.SetNumber(magickaAv - p2->GetActorValueModifier(2, 0x19));
+    PlayerCharacter* magickaActor = (PlayerCharacter*)g_pPlayer;
+    float magickaAv = (&static_cast<ActorValueOwner&>(*magickaActor))->GetActorValue(0x19);  // src: GUESS (medium)
+    val.SetNumber(magickaAv - magickaActor->GetActorValueModifier(2, 0x19));
     gfxObj->SetMember("maxMagicka", &val);
 
     val.SetString(GetActorValueDiffColor(0x19));
@@ -136,9 +137,9 @@ extern "C" void sub_140966d10(GFxObj* gfxObj /* src: GUESS (medium) */) {
     val.SetNumber(avOwner->GetActorValue(0x1A));
     gfxObj->SetMember("stamina", &val);
 
-    PlayerCharacter* p3 = (PlayerCharacter*)g_pPlayer;
-    float staminaAv = (&static_cast<ActorValueOwner&>(*p3))->GetActorValue(0x1A);  // src: GUESS (medium)
-    val.SetNumber(staminaAv - p3->GetActorValueModifier(2, 0x1A));
+    PlayerCharacter* staminaActor = (PlayerCharacter*)g_pPlayer;
+    float staminaAv = (&static_cast<ActorValueOwner&>(*staminaActor))->GetActorValue(0x1A);  // src: GUESS (medium)
+    val.SetNumber(staminaAv - staminaActor->GetActorValueModifier(2, 0x1A));
     gfxObj->SetMember("maxStamina", &val);
 
     val.SetString(GetActorValueDiffColor(0x1A));

@@ -393,6 +393,7 @@ void MiddleHighProcessData::Destruct() {
 }
 
 // sub_1407338f0  name: MiddleHighUtil::ClearAnimationSets  // src: LE_MAP (?ClearAnimationSets@MiddleHighUtil@@YAXAAUMiddleHighProcessData@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.4, 2.3 above the next one)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1407338f0: under the object's spin lock (+0x1e8), drain the 0x20-byte-stride entry table at +0x1b8
 // (count +0x1c8): collect entries into a scrap array and hand it to DAT_1431e0b30, then drop each entry's
 // intrusive refs (queueing zero-ref objects on the deferred-delete queue), reset state, unlock.
@@ -409,16 +410,16 @@ void MiddleHighProcessData::ResetEntryTable() {
         scrap.size = 0;
         scrap.pad = 0;
         BSTArrayBase_ctor((char*)scrap.base);
-        Functor fn1 = { vtbl_1417efb40, &scrap };
-        BSTArrayBase_InitialReserve(scrap.base, &fn1, cnt, 8);
+        Functor allocOne = { vtbl_1417efb40, &scrap };
+        BSTArrayBase_InitialReserve(scrap.base, &allocOne, cnt, 8);
         unsigned i = 0;  // src: GUESS (high)
         if (this->subGraphHandles.size) {
             do {
                 char* tab = (char*)this->subGraphHandles.data;  // src: GUESS (medium)
                 unsigned long long off = (unsigned long long)i << 5;  // src: GUESS (medium)
                 if (*(long long*)(tab + off) && (!((Struct_1407338f0_tab*)((char*)tab + off))->unk18 || i == 3)) {
-                    Functor fn2 = { vtbl_1417efb40, &scrap };
-                    unsigned idx = BSTArrayBase_AddUninitialized(scrap.base, &fn2, scrap.size, 8);  // src: GUESS (medium)
+                    Functor allocTwo = { vtbl_1417efb40, &scrap };
+                    unsigned idx = BSTArrayBase_AddUninitialized(scrap.base, &allocTwo, scrap.size, 8);  // src: GUESS (medium)
                     if (idx != 0xFFFFFFFFu)
                         ((long long*)scrap.data)[idx] = *(long long*)(tab + off);
                     *(long long*)(off + (char*)this->subGraphHandles.data) = 0;

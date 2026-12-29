@@ -80,7 +80,7 @@ struct PathingStreamSaveGame : public BSPathingStreamWrite {
     SKD_METHOD char DoWritePlayIdleResult(long long* keyPtr /* src: GUESS (medium) */); // sub_1407ac8a0
     SKD_METHOD PathingStreamSaveGame* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407acaf0
     static SKD_METHOD unsigned int GetClassType();      // sub_1407ac310
-    SKD_METHOD bool DoWrite_1407ac4d0(unsigned int a2); // sub_1407ac4d0
+    SKD_METHOD bool DoWrite_1407ac4d0(unsigned int numberToWrite /* src: GUESS (medium) */); // sub_1407ac4d0
 };
 
 static_assert(sizeof(PathingStreamSaveGame) == 0x10, "PathingStreamSaveGame layout");

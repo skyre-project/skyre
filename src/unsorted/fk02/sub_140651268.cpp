@@ -4,6 +4,6 @@
 
 extern "C" PathManagerPositionPlayerAdapter* PathManagerPositionPlayerAdapter_delete_50c10(void* a1, char a2);  // 140650c10
 
-extern "C" PathManagerPositionPlayerAdapter* sub_140651268(char* a1, char a2) {
-    return PathManagerPositionPlayerAdapter_delete_50c10(a1 - 0x10, a2);
+extern "C" PathManagerPositionPlayerAdapter* sub_140651268(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return PathManagerPositionPlayerAdapter_delete_50c10(subobject - 0x10, deleteFlags);
 }

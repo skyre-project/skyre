@@ -248,6 +248,7 @@ inline unsigned arraySize(char* off) {
 }
 
 // sub_1406f72c0  name: AIProcess::SaveGame  // src: FO4_PDB (order: between 1406f6c10 and 1406f9370; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 9951, here 8362)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406f72c0: AIProcess save -- serialises the process (self) into the save buffer `buf`:
 // own fields, the middle-high data at self+8 and the high data at self+0x10. Form references
 // are written as 3-byte form ids (sub_140639b00), ref handles are resolved to NiPointers
@@ -483,9 +484,9 @@ void AIProcess::SaveGame(BGSSaveGameBuffer* buf) {
         unsigned char one = 1;
         W((char*)buf, &one, 1);
 
-        unsigned n240 = arraySize((char*)&((HighProcessData*)(HIGH))->queueofGreetings);
-        BGSSaveGameBuffer_SaveVariableSizedValue((char*)buf, n240, nullptr, nullptr);
-        for (unsigned long long off = 0, n = n240; n; off += 8, --n) {
+        unsigned queueCount = arraySize((char*)&((HighProcessData*)(HIGH))->queueofGreetings);
+        BGSSaveGameBuffer_SaveVariableSizedValue((char*)buf, queueCount, nullptr, nullptr);
+        for (unsigned long long off = 0, n = queueCount; n; off += 8, --n) {
             Struct_1406f72c0_e* e = (Struct_1406f72c0_e*)*(char**)((*(char**)&((HighProcessData*)HIGH)->queueofGreetings.data) + off);
             W((char*)buf, e, 4);
             W((char*)buf, &e->unk04, 4);
@@ -493,9 +494,9 @@ void AIProcess::SaveGame(BGSSaveGameBuffer* buf) {
             F((char*)buf, (char*)e->unk10);
         }
 
-        unsigned n220 = arraySize((char*)&((HighProcessData*)(HIGH))->knowledgeArray);
-        BGSSaveGameBuffer_SaveVariableSizedValue((char*)buf, n220, nullptr, nullptr);
-        for (unsigned long long off = 0, n = n220; n; off += 0x10, --n) {
+        unsigned knowledgeCount = arraySize((char*)&((HighProcessData*)(HIGH))->knowledgeArray);
+        BGSSaveGameBuffer_SaveVariableSizedValue((char*)buf, knowledgeCount, nullptr, nullptr);
+        for (unsigned long long off = 0, n = knowledgeCount; n; off += 0x10, --n) {
             char* arr = (*(char**)&((HighProcessData*)HIGH)->knowledgeArray.data);
             BGSSaveGameBuffer_SaveFormID_39a80((char*)buf, *(unsigned*)(arr + off), 0);
             ActorKnowledge_SaveGame(((Struct_1406f72c0_arr*)((char*)arr + off))->unk08, (char*)buf);

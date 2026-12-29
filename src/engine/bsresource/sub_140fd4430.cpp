@@ -81,16 +81,17 @@ __forceinline void ProbeInsert(unsigned** slots, unsigned cap, unsigned* e) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned* sub_140fd4430(Struct_140fd4430* self, unsigned* key) {
     volatile long* rc = (volatile long*)&self->unk1C;
-    long v2 = *rc;
+    long snapshotCount = *rc;
     unsigned spins = 0;
     unsigned* res = 0;
     do {
-        long exp = v2 & 0x7fffffff;
+        long exp = snapshotCount & 0x7fffffff;
         long got = _InterlockedCompareExchange(rc, exp + 1, exp);
         if (got != exp) {
-            v2 = got;
+            snapshotCount = got;
         backoff:
             if (spins >= 0x2710) {
                 Sleep(1);
@@ -100,7 +101,7 @@ extern "C" unsigned* sub_140fd4430(Struct_140fd4430* self, unsigned* key) {
             }
             continue;
         }
-        v2 = got;
+        snapshotCount = got;
         unsigned** slot = (unsigned**)BSResource_ConcurrentCache_FindSlot(self, key, BSResource_QTombstone_deadbeef);
         if (slot) {
             unsigned* cur = *slot;
@@ -114,7 +115,7 @@ extern "C" unsigned* sub_140fd4430(Struct_140fd4430* self, unsigned* key) {
                 continue;
             }
             if (_InterlockedCompareExchange(rc, 0x80000000, 1) != 1) {
-                v2 = _InterlockedExchangeAdd(rc, -1) - 1;
+                snapshotCount = _InterlockedExchangeAdd(rc, -1) - 1;
                 goto backoff;
             }
             res = NewEntry(key);
@@ -133,7 +134,7 @@ extern "C" unsigned* sub_140fd4430(Struct_140fd4430* self, unsigned* key) {
             continue;
         }
         if (_InterlockedCompareExchange(rc, 0x80000000, 1) != 1) {
-            v2 = _InterlockedExchangeAdd(rc, -1) - 1;
+            snapshotCount = _InterlockedExchangeAdd(rc, -1) - 1;
             goto backoff;
         }
         unsigned cap2 = 2 * self->unk08;

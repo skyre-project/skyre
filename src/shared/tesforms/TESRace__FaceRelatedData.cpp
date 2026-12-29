@@ -206,21 +206,22 @@ struct PtrArray {
 }
 
 // sub_1403e97e0  name: TESRace::FaceRelatedData::~FaceRelatedData  // src: FO4_PDB (??1FaceRelatedData@TESRace@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 14.2, gap 5.4)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403e97e0: frees the element structs and five BSTArray members at +0x90, +0x98, +0xA8, +0xB0, +0xC0
 void TESRace__FaceRelatedData::Destruct_1403e97e0() {
     SKD_FN(1403e97e0);
     Owner* self = (Owner*)this;
-    BSTArray* a90 = self->arr90;
-    if (a90) {
-        uint32_t count = a90->sz.size;
+    BSTArray* chunkArr = self->arr90;
+    if (chunkArr) {
+        uint32_t count = chunkArr->sz.size;
         if (count) {
-            Elem** it = (Elem**)a90->alloc.data;
+            Elem** it = (Elem**)chunkArr->alloc.data;
             Elem** end = it + count;
             for (; it != end; ++it) {
                 delete *it;
             }
         }
-        a90->Clear();
+        chunkArr->Clear();
         delete self->arr90;
     }
     delete self->arr98;
@@ -230,6 +231,7 @@ void TESRace__FaceRelatedData::Destruct_1403e97e0() {
 }
 
 // sub_1403e9a90  name: TESRace::FaceRelatedData::InitItem  // src: FO4_PDB (?InitItem@FaceRelatedData@TESRace@@QEAAXPEAVTESForm@@W4SEX@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403e9a90: resolves TESRace facegen form IDs (head parts, hair color, texture sets, tint layers, morphs) and counts preset bits
 void TESRace__FaceRelatedData::InitItem(TESRace* form, int isFemale) {
     SKD_FN(1403e9a90);
@@ -277,9 +279,9 @@ void TESRace__FaceRelatedData::InitItem(TESRace* form, int isFemale) {
                     }
                 }
                 bool valid = false;
-                Array* a2 = (Array*)self->headParts;
+                Array* femaleFlag = (Array*)self->headParts;
                 if (uniqueType) {
-                    Struct_1403e9a90_p* p = (Struct_1403e9a90_p*)*(char**)(a2->data + offset);
+                    Struct_1403e9a90_p* p = (Struct_1403e9a90_p*)*(char**)(femaleFlag->data + offset);
                     valid = (p != nullptr);
                     if (p) {
                         int flags = p->unk68;
@@ -294,7 +296,7 @@ void TESRace__FaceRelatedData::InitItem(TESRace* form, int isFemale) {
                     }
                 }
                 if (!valid) {
-                    RemoveAt(a2, i, nextIdx, 8);
+                    RemoveAt(femaleFlag, i, nextIdx, 8);
                     --i;
                     --nextIdx;
                 }

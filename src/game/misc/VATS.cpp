@@ -415,6 +415,7 @@ void VATS::SetMagicTimeSlowdown(float timeScale /* src: GUESS (medium) */, float
 }
 
 // sub_140805bb0  name: VATS::~VATS  // src: FO4_PDB (??1VATS@@UEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.4, gap 6.6)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140805bb0: teardown of object fields at +0x28..+0x70, +0x98..+0xB0 with refcount releases, then reset of global.
 void VATS::Destruct_140805bb0() {
     SKD_FN(140805bb0);
@@ -451,9 +452,9 @@ void VATS::Destruct_140805bb0() {
     char* node98b = (char*)self->unk98;  // src: GUESS (low)
     if (node98b)
         release_sub(node98b + 0x20);
-    NiRefObject* rc70 = (NiRefObject*)self->unk70;  // src: GUESS (low)
-    if (rc70 && _InterlockedExchangeAdd((volatile long*)&rc70->_refCount, -1) == 1)
-        rc70->DeleteThis();
+    NiRefObject* sharedObj = (NiRefObject*)self->unk70;  // src: GUESS (low)
+    if (sharedObj && _InterlockedExchangeAdd((volatile long*)&sharedObj->_refCount, -1) == 1)
+        sharedObj->DeleteThis();
     if (self->unk08) {
         BSTArrayHeapAllocator_Deallocate(&self->unk08);
         self->unk18 = 0;
@@ -464,6 +465,7 @@ void VATS::Destruct_140805bb0() {
 }
 
 // sub_140805d50  name: VATS::SetMode  // src: FO4_PDB (?SetMode@VATS@@QEAAXW4VATS_MODE_ENUM@1@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140805d50: VATS/targeting-mode state switch. Under the object's lock (a1+0xb8) and when the requested
 // mode a2 differs from the current one (a1+0x20): swaps the cached shared-data pointer (a1+0xa8), then
 // tears down / sets up per-mode state (mode 0 = off: releases refs, clears the globals at DAT_143252a30..,
@@ -574,11 +576,11 @@ void VATS::SetMode(int mode /* src: GUESS (high) */) {
         if (lightNode) {
             g_pMainShadowSceneNode->RemoveLight((NiPointLight*)lightNode->unk48);
             g_pMainShadowSceneNode->DetachChild2((NiAVObject*)(*(long long*)((long long)self->unk70 + 0x48)));
-            Struct_140805d50_v26* v26 = (Struct_140805d50_v26*)self->unk70;
-            if (v26) {
+            Struct_140805d50_v26* lightRecord = (Struct_140805d50_v26*)self->unk70;
+            if (lightRecord) {
                 self->unk70 = 0;
-                if (_InterlockedExchangeAdd((volatile long*)v26->unk08, -1) == 1)
-                    ((NiRefObject*)v26)->DeleteThis();
+                if (_InterlockedExchangeAdd((volatile long*)lightRecord->unk08, -1) == 1)
+                    ((NiRefObject*)lightRecord)->DeleteThis();
             }
         }
     }

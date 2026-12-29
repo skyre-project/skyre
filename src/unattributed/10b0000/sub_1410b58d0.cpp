@@ -19,18 +19,19 @@ struct Struct_1410b58d0_stream {
 };
 static_assert(sizeof(Struct_1410b58d0_stream) == 0x18, "Struct_1410b58d0_stream layout");
 }
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" int sub_1410b58d0(Struct_1410b58d0_self* self /* src: GUESS (high) */) {
     Struct_1410b58d0_stream* stream = (Struct_1410b58d0_stream*)self->unk298;  // src: GUESS (medium) (object at +0x298 with fn ptr at +0x10)
     int size = 4;  // src: GUESS (medium) (in/out byte count passed to reader)
     char buffer[24];  // src: GUESS (low) (scratch buffer, only shape known)
-    char field1;  // src: GUESS (low) (first read target)
-    char field2;  // src: GUESS (low) (second read target)
+    char firstField;  // src: GUESS (low) (first read target)
+    char secondField;  // src: GUESS (low) (second read target)
     typedef int (*Fn)(void*, void*, int, int*, int);
-    int readResult1 = ((Fn)(stream->unk10))(stream, &field1, 4, &size, 1);  // src: GUESS (medium) (read result)
+    int readResult1 = ((Fn)(stream->unk10))(stream, &firstField, 4, &size, 1);  // src: GUESS (medium) (read result)
     size = 4;
     stream->unk08 += readResult1;
     stream = (Struct_1410b58d0_stream*)self->unk298;
-    int readResult2 = ((Fn)(stream->unk10))(stream, &field2, 4, &size, 1);  // src: GUESS (medium) (read result)
+    int readResult2 = ((Fn)(stream->unk10))(stream, &secondField, 4, &size, 1);  // src: GUESS (medium) (read result)
     size = 4;
     stream->unk08 += readResult2;
     stream = (Struct_1410b58d0_stream*)self->unk298;

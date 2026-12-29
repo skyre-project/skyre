@@ -4,6 +4,6 @@
 
 extern "C" AutoRegisterCombatMagicCaster* AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_delete(void** a1, char a2);  // 14083ea60
 
-extern "C" AutoRegisterCombatMagicCaster* sub_1408306bc(void** a1, char a2) {
-    return AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_delete(a1 - 1, a2);
+extern "C" AutoRegisterCombatMagicCaster* sub_1408306bc(void** subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_delete(subobject - 1, deleteFlags);
 }

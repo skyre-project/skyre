@@ -56,7 +56,7 @@ struct CombatAreaReference : public CombatAreaRadius {
     SKD_METHOD void RefreshCachedReference();           // sub_14080ee90
     SKD_METHOD void Load(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_14080f0b0
     SKD_METHOD CombatAreaReference* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14080f8f0
-    SKD_METHOD CombatAreaHoldPosition* Construct_14080f690(CombatController* a2, void* a3__p, float a4); // sub_14080f690
+    SKD_METHOD CombatAreaHoldPosition* Construct_14080f690(CombatController* ownerController /* src: GUESS (medium) */, void* a3__p, float standardRadius /* src: GUESS (medium) */); // sub_14080f690
     SKD_METHOD unsigned GetObjectType_140810130();      // sub_140810130
 };
 

@@ -87,9 +87,10 @@ MovementHandlerAgentStrafing* MovementHandlerAgentStrafing::DeletingDtor(unsigne
 }
 
 // sub_14122cccc  name: MovementHandlerAgentStrafing::~MovementHandlerAgentStrafing  // src: GUESS (confidence: high) (adjustor thunk subtracting 0x18 and forwarding to the named destructor sub_14122cce0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Adjustor thunk (-0x18) forwarding to sub_14122cce0
-MovementHandlerAgentStrafing* MovementHandlerAgentStrafing::Destruct_14122cccc(char a2) {
+MovementHandlerAgentStrafing* MovementHandlerAgentStrafing::Destruct_14122cccc(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14122cccc);
-    IMovementHandlerAgent* a1 = (IMovementHandlerAgent*)this;
-    return MovementHandlerAgentStrafing_dtor_2cce0((char*)a1 - 0x18, a2);
+    IMovementHandlerAgent* agent = (IMovementHandlerAgent*)this;
+    return MovementHandlerAgentStrafing_dtor_2cce0((char*)agent - 0x18, deleteFlags);
 }

@@ -8,7 +8,7 @@
 #include "types/_nested.h"
 
 struct BSPathingSpline {
-    SKD_METHOD void SetKeys(float* p0 /* src: GUESS (medium) */, float* p1 /* src: GUESS (medium) */, float* t0 /* src: GUESS (medium) */, float* t1 /* src: GUESS (medium) */); // sub_140190410
+    SKD_METHOD void SetKeys(float* startPoint /* src: GUESS (medium) */, float* endPoint /* src: GUESS (medium) */, float* startTangent /* src: GUESS (medium) */, float* endTangent /* src: GUESS (medium) */); // sub_140190410
     SKD_METHOD float* Construct_1411dc620();            // sub_1411dc620
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known

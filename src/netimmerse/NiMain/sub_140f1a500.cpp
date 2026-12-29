@@ -53,6 +53,7 @@ struct TagScope {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140f1a500(const char* src /* src: GUESS (high) */) {
     if (!src)
         return nullptr;
@@ -125,9 +126,9 @@ extern "C" char* sub_140f1a500(const char* src /* src: GUESS (high) */) {
     Struct_140f1a500_table2* table2 = (Struct_140f1a500_table2*)g_GetOrCreateSingletonPool_ptr;  // src: GUESS (medium)
     {
         TagScope guard2(0x3D);  // src: GUESS (medium)
-        unsigned b2 = ComputeStringHashMod513((char*)table2, strPtr, strLen);  // src: GUESS (medium)
+        unsigned secondBucket = ComputeStringHashMod513((char*)table2, strPtr, strLen);  // src: GUESS (medium)
         EnterCriticalSection((LPCRITICAL_SECTION)&table2->unk3080);
-        Struct_140f1a500_slot* slot = &((Struct_140f1a500_slot*)table2)[(u64)b2];  // src: GUESS (medium)
+        Struct_140f1a500_slot* slot = &((Struct_140f1a500_slot*)table2)[(u64)secondBucket];  // src: GUESS (medium)
         if (slot->unk14 != 0)
             ++g_BSFixedString_Intern_count_2;
         NiTPrimitiveArray_T_AddFirstEmpty_1afd0(slot, &key);

@@ -196,17 +196,18 @@ BSAnimGroupSequence* BSAnimGroupSequence::Construct_14021ff10() {
 }
 
 // sub_14021ff50  name: BSAnimGroupSequence::BSAnimGroupSequence  // src: GUESS (confidence: high) (calls NiControllerSequence base ctor, writes vtable to self, initializes fields and refcounted membe)
+// locals: src: GUESS (confidence: low) (named from their use)
 // BSAnimGroupSequence ctor (sub_14021ff50): base init, vtable, two refcounted copies, local-state setup.
 BSAnimGroupSequence* BSAnimGroupSequence::Construct_14021ff50(long long sharedRef /* src: GUESS (low) */, NiControllerSequence* src__p /* src: GUESS (medium) */) {
     NiControllerSequence* src = src__p;
     SKD_FN(14021ff50);
-    // ONE 0x30 object at retail rsp0-0xa8: v9 (+0x0) and the record v10..v13 (+0x8); sub_140f59170 fills it all
-    // splitlocal_fix: retail stack record rsp+0x28..0x40 {v10 +0x0, v11 +0x4, v12 +0xc, v13 +0x10} as ONE object (were separate locals)
+    // ONE 0x30 object at retail rsp0-0xa8: v9 (+0x0) and the record cloningProcess..v13 (+0x8); sub_140f59170 fills it all
+    // splitlocal_fix: retail stack record rsp+0x28..0x40 {cloningProcess +0x0, v11 +0x4, v12 +0xc, v13 +0x10} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v10[0x8 + 0x28];
     char(&v9)[8] = *reinterpret_cast<char(*)[8]>(slf_v10);
     using slf_v10_t0 = char[4];
-    slf_v10_t0& v10 = *reinterpret_cast<slf_v10_t0*>(slf_v10 + 0x8 + 0x0);
-    static_assert(sizeof(slf_v10_t0) <= 0x4, "splitlocal_fix: v10 overruns its retail slot");
+    slf_v10_t0& cloningProcess = *reinterpret_cast<slf_v10_t0*>(slf_v10 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v10_t0) <= 0x4, "splitlocal_fix: cloningProcess overruns its retail slot");
     using slf_v10_t1 = long long;
     slf_v10_t1& v11 = *reinterpret_cast<slf_v10_t1*>(slf_v10 + 0x8 + 0x4);
     static_assert(sizeof(slf_v10_t1) <= 0x8, "splitlocal_fix: v11 overruns its retail slot");
@@ -218,11 +219,11 @@ BSAnimGroupSequence* BSAnimGroupSequence::Construct_14021ff50(long long sharedRe
     static_assert(sizeof(slf_v10_t3) <= 0x8, "splitlocal_fix: v13 overruns its retail slot");
     // recneighbour: v14 [rsp+0x48] = record slf_v10 + 0x28 (retail; sub_140f59170 writes 0x30 bytes from v9 = slf_v10); was a stand-alone local
     long long& v14 = *reinterpret_cast<long long*>(slf_v10 + 0x28);
-    // splitlocal_fix: retail stack record rsp+0x58..0x70 {v15 +0x0, v16 +0x4, v17 +0xc, v18 +0x10} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x58..0x70 {entryArray +0x0, v16 +0x4, v17 +0xc, v18 +0x10} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v15[0x8 + 0x40];
     using slf_v15_t0 = char[4];
-    slf_v15_t0& v15 = *reinterpret_cast<slf_v15_t0*>(slf_v15 + 0x8 + 0x0);
-    static_assert(sizeof(slf_v15_t0) <= 0x4, "splitlocal_fix: v15 overruns its retail slot");
+    slf_v15_t0& entryArray = *reinterpret_cast<slf_v15_t0*>(slf_v15 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v15_t0) <= 0x4, "splitlocal_fix: entryArray overruns its retail slot");
     using slf_v15_t1 = long long;
     slf_v15_t1& v16 = *reinterpret_cast<slf_v15_t1*>(slf_v15 + 0x8 + 0x4);
     static_assert(sizeof(slf_v15_t1) <= 0x8, "splitlocal_fix: v16 overruns its retail slot");
@@ -290,8 +291,8 @@ BSAnimGroupSequence* BSAnimGroupSequence::Construct_14021ff50(long long sharedRe
     v23 = 0x3F800000;
     v22 = 0x3F800000;
     src->Destruct_140f59170(this, slf_v10);
-    BSTArrayBase_ClearAndDeallocate(v15);
-    NiCloningProcess_TableType_NiObject_NiObject_dtor(v10);
+    BSTArrayBase_ClearAndDeallocate(entryArray);
+    NiCloningProcess_TableType_NiObject_NiObject_dtor(cloningProcess);
     return this;
 }
 
@@ -533,10 +534,10 @@ void BSAnimGroupSequence::LoadBinary_140220d40(BGSLoadGameBuffer* stream /* src:
 
 // sub_14021fea0  name: BSAnimGroupSequence::CopyWithRefcountedPtr  // src: GUESS (confidence: low) (calls a base copy helper, then swaps a refcounted pointer at +0xB8 with add-ref and release)
 // Refcounted pointer assign: *(a2+0xB8) = *(a1+0xB8) with add-ref on new and release on old (vcall +8 on zero).
-__int64 BSAnimGroupSequence::CopyWithRefcountedPtr(Struct_14021fea0* dst /* src: GUESS (medium) */, NiCloningProcess* arg3 /* src: GUESS (low) */) {
+__int64 BSAnimGroupSequence::CopyWithRefcountedPtr(Struct_14021fea0* dst /* src: GUESS (medium) */, NiCloningProcess* cloningProcess /* src: GUESS (low) */) {
     SKD_FN(14021fea0);
     NiControllerSequence* src /* src: GUESS (medium) */ = (NiControllerSequence*)this;
-    src->CopyMembers((NiControllerSequence*)dst, arg3);
+    src->CopyMembers((NiControllerSequence*)dst, cloningProcess);
     volatile long* oldRef = (volatile long*)dst->unkB8;  // src: GUESS (medium)
     __int64 newRef = ((Struct_14021fea0_src*)src)->unkB8;  // src: GUESS (medium)
     if ((__int64)oldRef != newRef) {

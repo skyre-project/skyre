@@ -1811,20 +1811,21 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */
 }
 
 // sub_1406ae5c0  name: PlayerCharacter::TryGetHandleData  // src: GUESS (confidence: low) (resolves a handle via self+0x38 vfunc, locks and looks up a slot, then tests the resolved object int)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1406ae5c0: fetch a ref-counted handle via vfunc[2] on a1+0x38, look up a slot in its table under a recursive
 // lock + TLS alloc tag 0x3a, release the handle, then (if the lookup flagged success) resolve and test the object.
 bool PlayerCharacter::TryGetHandleData(unsigned* outValue /* src: GUESS (low) */) {
     SKD_FN(1406ae5c0);
     bool result = false;  // src: GUESS (high)
-    HandleGuard h19;  // src: GUESS (medium)
+    HandleGuard key;  // src: GUESS (medium)
     bool ok = false;  // src: GUESS (medium)
     {
-        RefGuard_1406ae5c0 h18;  // src: GUESS (medium)
-        if (static_cast<IAnimationGraphManagerHolder&>(*this).GetAnimationGraphManagerImpl(&h18.p)) {
+        RefGuard_1406ae5c0 graphManager;  // src: GUESS (medium)
+        if (static_cast<IAnimationGraphManagerHolder&>(*this).GetAnimationGraphManagerImpl(&graphManager.p)) {
             LookupCtx ctx;  // src: GUESS (medium)
-            ctx.out = &h19.val;
+            ctx.out = &key.val;
             ctx.ok = false;
-            Struct_1406ae5c0_refObj* refObj = (Struct_1406ae5c0_refObj*)h18.p;  // src: GUESS (medium)
+            Struct_1406ae5c0_refObj* refObj = (Struct_1406ae5c0_refObj*)graphManager.p;  // src: GUESS (medium)
             {
                 // Table lookup runs under the recursive lock with tag 0x3a set.
                 TagScope_1406ae5c0 tag(0x3A);  // src: GUESS (medium)
@@ -1839,7 +1840,7 @@ bool PlayerCharacter::TryGetHandleData(unsigned* outValue /* src: GUESS (low) */
         }
     }
     if (ok) {
-        BGSMovementType* obj = BGSMovementType_FindByKey(&h19.val);  // src: GUESS (medium)
+        BGSMovementType* obj = BGSMovementType_FindByKey(&key.val);  // src: GUESS (medium)
         if (obj && sub_1406ae3e0(this, obj, outValue)) {
             result = true;
         } else {
@@ -2199,32 +2200,33 @@ void PlayerCharacter::CheckBorderRegion() {
 }
 
 // sub_1407598e0  name: PlayerCharacter::SetStolenItemValueCrime  // src: FO4_PDB (PlayerCharacter::SetStolenItemValueCrime, obj order: same position between paired neighbours, sim 0.80)
-// Hash-table lookup keyed by a2 (via sub_140ce25f0 hash), then forwards (a1+0x428, key, found value|a3<<32, hash) to sub_140766860.
-void PlayerCharacter::SetStolenItemValueCrime(unsigned long long a2, int a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Hash-table lookup keyed by lookupKey (via sub_140ce25f0 hash), then forwards (a1+0x428, key, found value|amount<<32, hash) to sub_140766860.
+void PlayerCharacter::SetStolenItemValueCrime(unsigned long long lookupKey /* src: GUESS (medium) */, int amount /* src: GUESS (medium) */) {
     SKD_FN(1407598e0);
-    if (!a2)
+    if (!lookupKey)
         return;
-    unsigned long long v9 = a2;
-    unsigned long long v8;
-    *(unsigned*)&v8 = 0;
-    unsigned v10;
-    BSCRC32_CRC_8Bytes(&v10, a2);
+    unsigned long long keyCopy = lookupKey;
+    unsigned long long storedValue;
+    *(unsigned*)&storedValue = 0;
+    unsigned hash;
+    BSCRC32_CRC_8Bytes(&hash, lookupKey);
     Opaque_1407598e0_tbl* tbl = (Opaque_1407598e0_tbl*)((Struct_1407598e0_a1*)this)->unk448;
     if (tbl) {
-        unsigned long long idx = (unsigned long long)(((Struct_1407598e0_a1*)this)->unk42C - 1) & (unsigned long long)v10;
-        Struct_1407598e0_v7* v7 = (Struct_1407598e0_v7*)((unsigned long long*)tbl + 3 * idx);
-        if (v7->unk10) {
-            while (v7->unk00 != a2) {
-                v7 = (Struct_1407598e0_v7*)v7->unk10;
-                if ((unsigned long long*)v7 == (unsigned long long*)((Struct_1407598e0_a1*)this)->unk438)
+        unsigned long long idx = (unsigned long long)(((Struct_1407598e0_a1*)this)->unk42C - 1) & (unsigned long long)hash;
+        Struct_1407598e0_v7* entry = (Struct_1407598e0_v7*)((unsigned long long*)tbl + 3 * idx);
+        if (entry->unk10) {
+            while (entry->unk00 != lookupKey) {
+                entry = (Struct_1407598e0_v7*)entry->unk10;
+                if ((unsigned long long*)entry == (unsigned long long*)((Struct_1407598e0_a1*)this)->unk438)
                     goto LABEL_8;
             }
-            v8 = v7->unk08;
+            storedValue = entry->unk08;
         }
     }
 LABEL_8:
-    *((int*)&v8 + 1) = a3;
-    BSTScatterTable_Insert_66860(&((Struct_1407598e0_a1*)this)->unk428, &v9, &v8, &v10);
+    *((int*)&storedValue + 1) = amount;
+    BSTScatterTable_Insert_66860(&((Struct_1407598e0_a1*)this)->unk428, &keyCopy, &storedValue, &hash);
 }
 
 // sub_14075dd90  name: PlayerCharacter::GetMountAwareDataPtr  // src: GUESS (confidence: low) (returns a shared global when a mount check passes, else the self+0x54 field)
@@ -2453,10 +2455,10 @@ void** PlayerCharacter::Destruct_140740690() {
             do {
                 --remaining;
                 if (*unk10) {
-                    Opaque_140740690_v13* v13 = (Opaque_140740690_v13*)RECORD_OF(HashTableSlot, next, unk10)->value;
-                    if (v13) {
-                        ClearBSTArray((char*)v13);
-                        ((void (*)(__int64 aw1))operator_delete_sized)((__int64)v13);
+                    Opaque_140740690_v13* targetList = (Opaque_140740690_v13*)RECORD_OF(HashTableSlot, next, unk10)->value;
+                    if (targetList) {
+                        ClearBSTArray((char*)targetList);
+                        ((void (*)(__int64 aw1))operator_delete_sized)((__int64)targetList);
                     }
                     *unk10 = nullptr;
                 }
@@ -2554,10 +2556,10 @@ void** PlayerCharacter::Destruct_140740690() {
     ((DWORD(*)(PlayerCharacter * self)) sub_14075b3f0)(this);
     PlayerCharacter_RemovePlayerMapMarker(this);
 
-    Struct_140740690_v22* v22 = (Struct_140740690_v22*)*(char**)&this->playerMarkerPath;
-    if (v22) {
-        TeleportPath_dtor((char*)v22);
-        ((void (*)(__int64 aw1))operator_delete_sized)((__int64)v22);
+    Struct_140740690_v22* pathData = (Struct_140740690_v22*)*(char**)&this->playerMarkerPath;
+    if (pathData) {
+        TeleportPath_dtor((char*)pathData);
+        ((void (*)(__int64 aw1))operator_delete_sized)((__int64)pathData);
     }
     this->playerMarkerPath = nullptr;
 
@@ -2628,49 +2630,49 @@ void** PlayerCharacter::Destruct_140740690() {
     this->stolenItemValueMap.free = stolenEntriesLeft;
     this->stolenItemValueMap.good = stolenEntriesLeft;
 
-    Struct_140740690_v26* v28 = (Struct_140740690_v26*)*(char**)&this->factionOwnerFriendsMap.entries;
-    int v29;
-    if (v28) {
-        v29 = this->factionOwnerFriendsMap.capacity;
-        if (v29) {
+    Struct_140740690_v26* friendEntry = (Struct_140740690_v26*)*(char**)&this->factionOwnerFriendsMap.entries;
+    int friendsLeft;
+    if (friendEntry) {
+        friendsLeft = this->factionOwnerFriendsMap.capacity;
+        if (friendsLeft) {
             do {
-                --v29;
-                if (v28->unk10) {
-                    ((void (*)(void*, void*))EmptyFunction_6b170)(v28, ((Struct_140740690_v24_2*)v28)->unk08);
-                    v28->unk10 = nullptr;
+                --friendsLeft;
+                if (friendEntry->unk10) {
+                    ((void (*)(void*, void*))EmptyFunction_6b170)(friendEntry, ((Struct_140740690_v24_2*)friendEntry)->unk08);
+                    friendEntry->unk10 = nullptr;
                 }
-                ++v28;
-            } while (v29);
-            v29 = this->factionOwnerFriendsMap.capacity;
+                ++friendEntry;
+            } while (friendsLeft);
+            friendsLeft = this->factionOwnerFriendsMap.capacity;
         }
     } else {
         this->factionOwnerFriendsMap.capacity = 0;
-        v29 = 0;
+        friendsLeft = 0;
     }
-    this->factionOwnerFriendsMap.free = v29;
-    this->factionOwnerFriendsMap.good = v29;
+    this->factionOwnerFriendsMap.free = friendsLeft;
+    this->factionOwnerFriendsMap.good = friendsLeft;
 
-    Struct_140740690_v26* v30 = (Struct_140740690_v26*)*(char**)&this->currentSayOnceInfosMap.entries;
-    int v31;
-    if (v30) {
-        v31 = this->currentSayOnceInfosMap.capacity;
-        if (v31) {
+    Struct_140740690_v26* sayOnceEntry = (Struct_140740690_v26*)*(char**)&this->currentSayOnceInfosMap.entries;
+    int sayOnceLeft;
+    if (sayOnceEntry) {
+        sayOnceLeft = this->currentSayOnceInfosMap.capacity;
+        if (sayOnceLeft) {
             do {
-                --v31;
-                if (v30->unk10) {
-                    ((void (*)(void*, void*))EmptyFunction_6b140)(v30, ((Struct_140740690_v30*)v30)->unk04);
-                    v30->unk10 = nullptr;
+                --sayOnceLeft;
+                if (sayOnceEntry->unk10) {
+                    ((void (*)(void*, void*))EmptyFunction_6b140)(sayOnceEntry, ((Struct_140740690_v30*)sayOnceEntry)->unk04);
+                    sayOnceEntry->unk10 = nullptr;
                 }
-                ++v30;
-            } while (v31);
-            v31 = this->currentSayOnceInfosMap.capacity;
+                ++sayOnceEntry;
+            } while (sayOnceLeft);
+            sayOnceLeft = this->currentSayOnceInfosMap.capacity;
         }
     } else {
         this->currentSayOnceInfosMap.capacity = 0;
-        v31 = 0;
+        sayOnceLeft = 0;
     }
-    this->currentSayOnceInfosMap.free = v31;
-    this->currentSayOnceInfosMap.good = v31;
+    this->currentSayOnceInfosMap.free = sayOnceLeft;
+    this->currentSayOnceInfosMap.good = sayOnceLeft;
 
     Struct_140740690_arr4C0* arr4C0 = (Struct_140740690_arr4C0*)&this->addedPerks;
     if (*(void**)arr4C0) {
@@ -2720,10 +2722,10 @@ void** PlayerCharacter::Destruct_140740690() {
     ReleaseRefObj((char*)this->firstPersonLight);
     ReleaseRefObj((char*)this->firstPerson3D);
 
-    char* v43 = (char*)this->largeBiped;
-    if (v43 && _InterlockedExchangeAdd((volatile long*)v43, -1) == 1) {
-        BipedAnim_dtor(v43);
-        ((void (*)(__int64 aw1))operator_delete_sized)((__int64)v43);
+    char* animSet = (char*)this->largeBiped;
+    if (animSet && _InterlockedExchangeAdd((volatile long*)animSet, -1) == 1) {
+        BipedAnim_dtor(animSet);
+        ((void (*)(__int64 aw1))operator_delete_sized)((__int64)animSet);
     }
 
     sub_14076a620((int*)&this->grabSpring, 1);

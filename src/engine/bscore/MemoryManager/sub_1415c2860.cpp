@@ -42,27 +42,28 @@ struct FuncSlotGuard {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_1415c2860() {
     void* prevSlot;  // src: GUESS (medium)
     long long result;  // src: GUESS (low) (holds the node pointer returned by sub_14012af60)
     char* newNode;  // src: GUESS (medium)
-    struct alignas(8) v5_frame {  // frame_fix: retail frame object v5 (v5,v6), class 25
+    struct alignas(8) v5_frame {  // frame_fix: retail frame object funcSlots (funcSlots,slotCursor), class 25
         void* v5[7];                    // 00
         void** v6;                      // 38
     } v5_ff;
     typedef void* v5_ff_t[7];
-    v5_ff_t& v5 = v5_ff.v5;
+    v5_ff_t& funcSlots = v5_ff.v5;
     typedef void** v6_ff_t;
-    v6_ff_t& v6 = v5_ff.v6;
+    v6_ff_t& slotCursor = v5_ff.v6;
     int prio;  // src: GUESS (low)
-    // splitlocal_fix: retail stack record rsp+0x98..0xa8 {v8 +0x0, v9 +0x8} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x98..0xa8 {eventId +0x0, slotBase +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v8[0x8 + 0x10];
     using slf_v8_t0 = int;
-    slf_v8_t0& v8 = *reinterpret_cast<slf_v8_t0*>(slf_v8 + 0x8 + 0x0);
-    static_assert(sizeof(slf_v8_t0) <= 0x8, "splitlocal_fix: v8 overruns its retail slot");
+    slf_v8_t0& eventId = *reinterpret_cast<slf_v8_t0*>(slf_v8 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v8_t0) <= 0x8, "splitlocal_fix: eventId overruns its retail slot");
     using slf_v8_t1 = void**;
-    slf_v8_t1& v9 = *reinterpret_cast<slf_v8_t1*>(slf_v8 + 0x8 + 0x8);
-    static_assert(sizeof(slf_v8_t1) <= 0x8, "splitlocal_fix: v9 overruns its retail slot");
+    slf_v8_t1& slotBase = *reinterpret_cast<slf_v8_t1*>(slf_v8 + 0x8 + 0x8);
+    static_assert(sizeof(slf_v8_t1) <= 0x8, "splitlocal_fix: slotBase overruns its retail slot");
     Opaque_1415c2860_allocated* allocated;  // src: GUESS (medium)
     g_MemoryManager_Shutdown_bb9b0_ptr = 0;
     prevSlot = g_MemoryManager_Shutdown_bb9b0_ptr_2;
@@ -71,24 +72,24 @@ extern "C" long long sub_1415c2860() {
         SharedPtrControlBlock_Decref(prevSlot);
     ReleaseRecordBlockRange(g_MenuGlobals_FreeStaticBuffer_vector, g_ClearStaticPointerRange_ptr);
     g_ClearStaticPointerRange_ptr = g_MenuGlobals_FreeStaticBuffer_vector;
-    v5[0] = std_MARKETPLACE_REQUEST_RESULT_vftable;
-    v5[1] = (void*)sub_1415c2640;
-    v6 = v5;
-    v9 = v5;
+    funcSlots[0] = std_MARKETPLACE_REQUEST_RESULT_vftable;
+    funcSlots[1] = (void*)sub_1415c2640;
+    slotCursor = funcSlots;
+    slotBase = funcSlots;
     prio = 2;
-    v8 = 0xB;
+    eventId = 0xB;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     allocated = (Opaque_1415c2860_allocated*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
     if (allocated) {
-        result = (long long)MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(allocated, &v8, v5, &prio);
+        result = (long long)MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(allocated, &eventId, funcSlots, &prio);
         newNode = (char*)result;
     } else {
         newNode = 0;
     }
     {
         // scope guard: releases the temporary func slot when it leaves scope
-        FuncSlotGuard g = {&v6, v5};
+        FuncSlotGuard g = {&slotCursor, funcSlots};
         (void)g;
     }
     g_MemoryManager_Shutdown_bb9b0_ptr = newNode + 0x10;

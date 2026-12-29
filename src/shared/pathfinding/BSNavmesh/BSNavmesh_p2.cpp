@@ -200,6 +200,7 @@ BSNavmesh* BSNavmesh::Construct() {
 }
 
 // sub_1411e7b60  name: NavMesh::CollectTrianglesOverlappingObject  // src: GUESS (confidence: medium) (walks grid cells under the object AABB, filters triangles, appends accepted u16 indices to the outpu)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1411e7b60: broad-phase triangle query on a navmesh grid (a1: cell size +0xa4/+0xa8, origin +0xac/+0xb0, grid
 // dim +0xa0, cells +0xc8 stride 0x18 {u16 tri list +0, count +0x10}, triangles +0x28 (0x10 each), vertices +0x10).
 // For every grid cell overlapped by the AABB of the object *a2, each triangle not already in the output list (a4) and
@@ -214,38 +215,38 @@ void BSNavmesh::CollectTrianglesOverlappingObject(float** objRef /* src: GUESS (
     float oy = this->meshGrid.gridBoundsMin.y;
     float invx = *(float*)kFloat_1_copy10 / this->meshGrid.columnSectionLen;
     float invy = *(float*)kFloat_1_copy10 / this->meshGrid.rowSectionLen;
-    float fx0 = invx * (obj[0x1F] - ox);
-    float fy0 = invy * (obj[0x20] - oy);
-    int x0 = floorInt(fx0);
-    int n1 = (int)this->meshGrid.gridSize - 1;
-    int y1 = n1;
-    if (x0 <= n1) {
-        if (x0 < 0)
-            x0 = 0;
+    float startFracX = invx * (obj[0x1F] - ox);
+    float startFracY = invy * (obj[0x20] - oy);
+    int startCellX = floorInt(startFracX);
+    int maxCell = (int)this->meshGrid.gridSize - 1;
+    int endCellY = maxCell;
+    if (startCellX <= maxCell) {
+        if (startCellX < 0)
+            startCellX = 0;
     } else {
-        x0 = n1;
+        startCellX = maxCell;
     }
-    int y0 = floorInt(fy0);
-    if (y0 <= n1) {
-        if (y0 < 0)
-            y0 = 0;
+    int startCellY = floorInt(startFracY);
+    if (startCellY <= maxCell) {
+        if (startCellY < 0)
+            startCellY = 0;
     } else {
-        y0 = n1;
+        startCellY = maxCell;
     }
-    float fx1 = invx * (obj[0x22] - ox);
-    float fy1 = invy * (obj[0x23] - oy);
-    int x1 = floorInt(fx1);
-    if (x1 <= n1) {
-        if (x1 < 0)
-            x1 = 0;
+    float endFracX = invx * (obj[0x22] - ox);
+    float endFracY = invy * (obj[0x23] - oy);
+    int endCellX = floorInt(endFracX);
+    if (endCellX <= maxCell) {
+        if (endCellX < 0)
+            endCellX = 0;
     } else {
-        x1 = n1;
+        endCellX = maxCell;
     }
-    int t = floorInt(fy1);
-    if (t <= n1) {
-        y1 = t;
+    int t = floorInt(endFracY);
+    if (t <= maxCell) {
+        endCellY = t;
         if (t < 0)
-            y1 = 0;
+            endCellY = 0;
     }
 
     Corners qbox;  // src: GUESS (medium) query box corners
@@ -270,15 +271,15 @@ void BSNavmesh::CollectTrianglesOverlappingObject(float** objRef /* src: GUESS (
     float fmin = *(float*)kFloat_NegMax;
     float oneThird = *(float*)kFloat_0p333333;  // src: GUESS (medium) used as centroid divisor
 
-    for (unsigned y = y0; y <= (unsigned)y1; ++y) {
-        for (unsigned x = x0; x <= (unsigned)x1; ++x) {
+    for (unsigned y = startCellY; y <= (unsigned)endCellY; ++y) {
+        for (unsigned x = startCellX; x <= (unsigned)endCellX; ++x) {
             Struct_1411e7b60_cell* cell = (Struct_1411e7b60_cell*)&((Struct_1412014f0*)this->meshGrid.gridData)[(unsigned)(this->meshGrid.gridSize * y + x)];
             if (!cell)
                 continue;
             unsigned cnt = cell->unk10;
             if (!cnt)
                 continue;
-            unsigned v38 = 0;
+            unsigned entryIndex = 0;
             do {
                 unsigned short* list = (unsigned short*)cell->unk00;
                 unsigned found = 0xFFFFFFFFu;
@@ -288,7 +289,7 @@ void BSNavmesh::CollectTrianglesOverlappingObject(float** objRef /* src: GUESS (
                     unsigned i = 0;
                     while (found == 0xFFFFFFFFu) {
                         found = i;
-                        if (outData((Struct_1411dea00_outData_a*)outList)[i] != list[v38])
+                        if (outData((Struct_1411dea00_outData_a*)outList)[i] != list[entryIndex])
                             found = 0xFFFFFFFFu;
                         if (++i >= osz)
                             break;
@@ -297,7 +298,7 @@ void BSNavmesh::CollectTrianglesOverlappingObject(float** objRef /* src: GUESS (
                         skip = true;
                 }
                 if (!skip) {
-                    unsigned short* rec = (unsigned short*)&((clib::BSNavmeshTriangle*)this->triangles.data)[(unsigned long long)list[v38]];
+                    unsigned short* rec = (unsigned short*)&((clib::BSNavmeshTriangle*)this->triangles.data)[(unsigned long long)list[entryIndex]];
                     if (!((((Struct_1411e7b60_rec*)rec)->unk0C >> 5) & 1)) {
                         alignas(16) float mn[4], mx[4];
                         mn[0] = mn[1] = mn[2] = fmax;
@@ -336,7 +337,7 @@ void BSNavmesh::CollectTrianglesOverlappingObject(float** objRef /* src: GUESS (
                             qbox.filter.vtbl = vtbl_141868420;
                             qbox.filter.dz0 = zPadHi;
                             qbox.filter.dz1 = zPadLo;
-                            unsigned short* rec2 = (unsigned short*)&((clib::BSNavmeshTriangle*)this->triangles.data)[(unsigned long long)list[v38]];
+                            unsigned short* rec2 = (unsigned short*)&((clib::BSNavmeshTriangle*)this->triangles.data)[(unsigned long long)list[entryIndex]];
                             float* vv = (float*)this->vertices.data;
                             alignas(16) float cen[4];
                             cen[0] = vv[3ull * rec2[0]];
@@ -347,16 +348,16 @@ void BSNavmesh::CollectTrianglesOverlappingObject(float** objRef /* src: GUESS (
                             cen[2] = cen[2] + vv[3ull * rec2[1] + 2];
                             cen[0] = cen[0] + vv[3ull * rec2[2]];
                             cen[1] = cen[1] + vv[3ull * rec2[2] + 1];
-                            float z2 = vv[3ull * rec2[2] + 2];
+                            float thirdZ = vv[3ull * rec2[2] + 2];
                             cen[0] = cen[0] * oneThird;
                             cen[1] = cen[1] * oneThird;
-                            cen[2] = (cen[2] + z2) * oneThird;
+                            cen[2] = (cen[2] + thirdZ) * oneThird;
                             Scratch sc;
                             sc.tri = rec;
                             bool accept = false;
                             if (sub_1411f27c0(cen, objRef, zPadHi, zPadLo)) {
                                 accept = true;
-                            } else if (this->IsPointInsideTriangle(list[v38], (unsigned*)(*(char**)objRef + 0x20), (long long*)&qbox.filter, (float*)sc.out)) {
+                            } else if (this->IsPointInsideTriangle(list[entryIndex], (unsigned*)(*(char**)objRef + 0x20), (long long*)&qbox.filter, (float*)sc.out)) {
                                 accept = true;
                             } else {
                                 unsigned short* vp = rec;
@@ -368,34 +369,34 @@ void BSNavmesh::CollectTrianglesOverlappingObject(float** objRef /* src: GUESS (
                                     float rz = vs[3ull * *vp + 2] - oo[0xA];
                                     float ry = vs[3ull * *vp + 1] - oo[9];
                                     float rx = vs[3ull * *vp] - oo[8];
-                                    alignas(16) float v113[4];
-                                    v113[2] = (ry * oo[0x15] + rx * oo[0x12]) + rz * oo[0x18];
-                                    v113[1] = (ry * oo[0x14] + rx * oo[0x11]) + rz * oo[0x17];
-                                    v113[0] = (ry * oo[0x13] + rx * oo[0x10]) + rz * oo[0x16];
+                                    alignas(16) float localVertex[4];
+                                    localVertex[2] = (ry * oo[0x15] + rx * oo[0x12]) + rz * oo[0x18];
+                                    localVertex[1] = (ry * oo[0x14] + rx * oo[0x11]) + rz * oo[0x17];
+                                    localVertex[0] = (ry * oo[0x13] + rx * oo[0x10]) + rz * oo[0x16];
                                     unsigned nxt = (e != 2) ? e + 1 : 0;
                                     unsigned short vi = rec[nxt];
                                     float sz = vs[3ull * vi + 2] - oo[0xA];
                                     float sy = vs[3ull * vi + 1] - oo[9];
                                     float sx = vs[3ull * vi] - oo[8];
-                                    alignas(16) float v112[4];
-                                    v112[2] = (sy * oo[0x15] + sx * oo[0x12]) + sz * oo[0x18];
-                                    v112[1] = (sy * oo[0x14] + sx * oo[0x11]) + sz * oo[0x17];
-                                    v112[0] = (sy * oo[0x13] + sx * oo[0x10]) + sz * oo[0x16];
+                                    alignas(16) float localNext[4];
+                                    localNext[2] = (sy * oo[0x15] + sx * oo[0x12]) + sz * oo[0x18];
+                                    localNext[1] = (sy * oo[0x14] + sx * oo[0x11]) + sz * oo[0x17];
+                                    localNext[0] = (sy * oo[0x13] + sx * oo[0x10]) + sz * oo[0x16];
                                     for (unsigned k = 0; k < 4; ++k) {
                                         if (hit)
                                             break;
                                         unsigned kn = (k != 3) ? k + 1 : 0;
-                                        alignas(16) float v106[4];
-                                        v106[0] = *(float*)NiPoint3_ZERO;
-                                        v106[1] = *(float*)g_HighProcessData_ctor_float;
-                                        v106[2] = *(float*)g_HighProcessData_ctor_float_2;
-                                        if (BSNavmeshMath_Find2DIntersection_fb320(v113, v112, &qbox.c[3 * k], &qbox.c[3 * kn], v106)) {
-                                            float* o2 = *objRef;
-                                            float v89 = ((v106[1] * o2[0x17] + v106[0] * o2[0x16]) + v106[2] * o2[0x18]) + o2[0xA];
-                                            float v90 = halfExt[2];
-                                            float lo2 = (o2[0x21] - zPadHi) - v90;
-                                            float hi2 = (zPadLo + o2[0x24]) + v90;
-                                            hit = !(v89 < lo2) && !(v89 > hi2);
+                                        alignas(16) float crossPoint[4];
+                                        crossPoint[0] = *(float*)NiPoint3_ZERO;
+                                        crossPoint[1] = *(float*)g_HighProcessData_ctor_float;
+                                        crossPoint[2] = *(float*)g_HighProcessData_ctor_float_2;
+                                        if (BSNavmeshMath_Find2DIntersection_fb320(localVertex, localNext, &qbox.c[3 * k], &qbox.c[3 * kn], crossPoint)) {
+                                            float* objectFrame = *objRef;
+                                            float localHeight = ((crossPoint[1] * objectFrame[0x17] + crossPoint[0] * objectFrame[0x16]) + crossPoint[2] * objectFrame[0x18]) + objectFrame[0xA];
+                                            float halfHeight = halfExt[2];
+                                            float lowHeight = (objectFrame[0x21] - zPadHi) - halfHeight;
+                                            float highHeight = (zPadLo + objectFrame[0x24]) + halfHeight;
+                                            hit = !(localHeight < lowHeight) && !(localHeight > highHeight);
                                         }
                                     }
                                     ++vp;
@@ -409,14 +410,14 @@ void BSNavmesh::CollectTrianglesOverlappingObject(float** objRef /* src: GUESS (
                                 unsigned r = BSTArrayBase_AddUninitialized(outSize(outList), f, outCap((Struct_1411dea00_outCap_a*)outList), 2);
                                 f[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                                 if (r != 0xFFFFFFFFu)
-                                    outData((Struct_1411dea00_outData_a*)outList)[r] = list[v38];
+                                    outData((Struct_1411dea00_outData_a*)outList)[r] = list[entryIndex];
                             }
                             qbox.filter.vtbl = vtbl_141868408;
                         }
                     }
                 }
-                ++v38;
-            } while (v38 < cell->unk10);
+                ++entryIndex;
+            } while (entryIndex < cell->unk10);
         }
     }
 }

@@ -31,6 +31,7 @@ struct LockRelease {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1409fb330(BSTEventSource* self /* src: GUESS (medium) */, BSTEventSink* item /* src: GUESS (medium) */) {
     if (item) {
         BSTEventSink* itemCopy = item;  // src: GUESS (low)
@@ -39,24 +40,24 @@ extern "C" void sub_1409fb330(BSTEventSource* self /* src: GUESS (medium) */, BS
         guard.lockWord = lockWord;
         unsigned foundIdx30;  // src: GUESS (medium)
         unsigned count30;  // src: GUESS (medium)
-        unsigned i30;  // src: GUESS (medium)
+        unsigned unregisterSlot;  // src: GUESS (medium)
         unsigned foundIdx10;  // src: GUESS (medium)
         unsigned count10;  // src: GUESS (medium)
-        unsigned i10;  // src: GUESS (medium)
+        unsigned sinkSlot;  // src: GUESS (medium)
         unsigned foundIdx18;  // src: GUESS (medium)
         unsigned count18;  // src: GUESS (medium)
-        unsigned i18;  // src: GUESS (medium)
+        unsigned registerSlot;  // src: GUESS (medium)
         BSRecursiveLock_Lock(lockWord, 0);  // src: GUESS (low)
         if (self->notifying) {
             clib::BSTArray<void>* list30 = (clib::BSTArray<void>*)&self->pendingUnregisters;  // src: GUESS (medium) [retyped list30 -> clib::BSTArray<void>: GUESS (confidence: medium), read off the code]
             foundIdx30 = 0xFFFFFFFF;
             count30 = self->pendingUnregisters.size;
-            i30 = 0;
+            unregisterSlot = 0;
             if (count30) {
                 while (foundIdx30 == 0xFFFFFFFF) {
-                    if (((void**)self->pendingUnregisters.items)[i30] == item)
-                        foundIdx30 = i30;
-                    if (++i30 >= count30) {
+                    if (((void**)self->pendingUnregisters.items)[unregisterSlot] == item)
+                        foundIdx30 = unregisterSlot;
+                    if (++unregisterSlot >= count30) {
                         if (foundIdx30 != 0xFFFFFFFF)
                             break;
                         goto LABEL_9;
@@ -69,12 +70,12 @@ extern "C" void sub_1409fb330(BSTEventSource* self /* src: GUESS (medium) */, BS
         } else {
             foundIdx10 = 0xFFFFFFFF;
             count10 = self->sinks.size;
-            i10 = 0;
+            sinkSlot = 0;
             if (count10) {
                 while (foundIdx10 == 0xFFFFFFFF) {
-                    if (((void**)self->sinks.items)[i10] == item)
-                        foundIdx10 = i10;
-                    if (++i10 >= count10) {
+                    if (((void**)self->sinks.items)[sinkSlot] == item)
+                        foundIdx10 = sinkSlot;
+                    if (++sinkSlot >= count10) {
                         if (foundIdx10 == 0xFFFFFFFF)
                             goto LABEL_17;
                         break;
@@ -86,12 +87,12 @@ extern "C" void sub_1409fb330(BSTEventSource* self /* src: GUESS (medium) */, BS
     LABEL_17:
         foundIdx18 = 0xFFFFFFFF;
         count18 = self->pendingRegisters.size;
-        i18 = 0;
+        registerSlot = 0;
         if (count18) {
             while (foundIdx18 == 0xFFFFFFFF) {
-                if (((void**)self->pendingRegisters.items)[i18] == item)
-                    foundIdx18 = i18;
-                if (++i18 >= count18) {
+                if (((void**)self->pendingRegisters.items)[registerSlot] == item)
+                    foundIdx18 = registerSlot;
+                if (++registerSlot >= count18) {
                     if (foundIdx18 == 0xFFFFFFFF)
                         goto LABEL_26;
                     break;

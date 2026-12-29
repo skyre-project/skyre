@@ -58,16 +58,17 @@ extern "C" void* DAT_1431df300;
 extern "C" int DAT_14207a958;
 extern "C" int DAT_14369ac98;
 
-extern "C" char sub_1406c82d0(Actor* a1, void** a2) {
-    Actor* self = a1;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char sub_1406c82d0(Actor* shooter /* src: GUESS (low) */, void** searchState /* src: GUESS (low) */) {
+    Actor* self = shooter;
     long long result = (long long)AIProcess_GetBothHands(self->currentProcess);
     if (result) {
         TESAmmo* owner = (TESAmmo*)*(long long*)result;  // src: GUESS (low)
-        NiAVObject* handler = sub_140721520(self->currentProcess, a2);  // src: GUESS (low)
+        NiAVObject* handler = sub_140721520(self->currentProcess, searchState);  // src: GUESS (low)
         AIProcess* userData = self->currentProcess;  // src: GUESS (high) (NiNode::userData at +0xF8)
         result = ((char)owner->data_110.flags & 4) != 0
-                     ? (long long)AIProcess_GetWeaponBone_21400(userData, a2)
-                     : (long long)AIProcess_GetQuiverBone(userData, a2);
+                     ? (long long)AIProcess_GetWeaponBone_21400(userData, searchState)
+                     : (long long)AIProcess_GetQuiverBone(userData, searchState);
         NiNode* node = (NiNode*)result;  // src: GUESS (medium)
         if (handler) {
             if (node) {
@@ -89,22 +90,22 @@ extern "C" char sub_1406c82d0(Actor* a1, void** a2) {
                                     if (arrowIndex != 1) {
                                         if (arrowIndex > iMaxArrowsInQuiver)
                                             return result;
-                                        // splitlocal_fix: retail stack record rsp+0x38..0x44 {v17 +0x0, v18 +0x8} as ONE object (were separate locals)
+                                        // splitlocal_fix: retail stack record rsp+0x38..0x44 {arrowText +0x0, arrowSlot +0x8} as ONE object (were separate locals)
                                         alignas(16) unsigned char slf_v17[0x8 + 0x10];
                                         using slf_v17_t0 = const char*;
-                                        slf_v17_t0& v17 = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x8 + 0x0);
-                                        static_assert(sizeof(slf_v17_t0) <= 0x8, "splitlocal_fix: v17 overruns its retail slot");
+                                        slf_v17_t0& arrowText = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x8 + 0x0);
+                                        static_assert(sizeof(slf_v17_t0) <= 0x8, "splitlocal_fix: arrowText overruns its retail slot");
                                         using slf_v17_t1 = int;
-                                        slf_v17_t1& v18 = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x8 + 0x8);
-                                        static_assert(sizeof(slf_v17_t1) <= 0x4, "splitlocal_fix: v18 overruns its retail slot");
-                                        v17 = nullptr;
-                                        v18 = 0;
-                                        FormatString_27190(&v17, "Arrow%d", arrowIndex - 1);
-                                        const char* formatted = v17;  // src: GUESS (medium) (formatted "Arrow%d" buffer, freed below)
-                                        const char* name = v17 ? v17 : (const char*)str_Empty_19;  // src: GUESS (medium)
-                                        char** fixedName = (char**)BSFixedString_ctor_b0f90(&a1, name);  // src: GUESS (low)
+                                        slf_v17_t1& arrowSlot = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x8 + 0x8);
+                                        static_assert(sizeof(slf_v17_t1) <= 0x4, "splitlocal_fix: arrowSlot overruns its retail slot");
+                                        arrowText = nullptr;
+                                        arrowSlot = 0;
+                                        FormatString_27190(&arrowText, "Arrow%d", arrowIndex - 1);
+                                        const char* formatted = arrowText;  // src: GUESS (medium) (formatted "Arrow%d" buffer, freed below)
+                                        const char* name = arrowText ? arrowText : (const char*)str_Empty_19;  // src: GUESS (medium)
+                                        char** fixedName = (char**)BSFixedString_ctor_b0f90(&shooter, name);  // src: GUESS (low)
                                         attachNode = handler->GetObjectByName(fixedName);
-                                        BSFixedString_Release(&a1);
+                                        BSFixedString_Release(&shooter);
                                         if (formatted) {
                                             if (MemoryManager_Instance_uiinitFence != 2)
                                                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

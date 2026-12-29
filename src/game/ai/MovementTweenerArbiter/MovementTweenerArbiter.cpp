@@ -377,6 +377,7 @@ char MovementTweenerArbiter::SetupTweenerForNextAnim(Opaque_141230e50_a2* arCorr
 }
 
 // sub_141230e70  name: MovementTweenerArbiter::ClearTweenerData  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2 of IMovementSetTweener; the LE vtable of the class has the same number of slots and this function there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 __int64 MovementTweenerArbiter::ClearTweenerData() {
     SKD_FN(141230e70);
     // `this` is the IMovementSetTweener sub-object at +0x18 (retail: MovementTweenerArbiter's vtable for IMovementSetTweener, slot 0x2); the object is `outer`
@@ -395,11 +396,11 @@ __int64 MovementTweenerArbiter::ClearTweenerData() {
     IMovementState_GetTransform(owner, (char*)&frame);
     __int64 result = frame.b;
     unsigned int i = 0;
-    __m128i x0 = _mm_loadu_si128(&frame.a[0]);
-    __m128i x1 = _mm_loadu_si128(&frame.a[1]);
-    _mm_storeu_si128((__m128i*)&outer->unk90[0], x0);
+    __m128i transformLow = _mm_loadu_si128(&frame.a[0]);
+    __m128i transformHigh = _mm_loadu_si128(&frame.a[1]);
+    _mm_storeu_si128((__m128i*)&outer->unk90[0], transformLow);
     __m128i frameCopy = _mm_loadu_si128((__m128i*)frame.c);  // src: GUESS (confidence: low)
-    _mm_storeu_si128((__m128i*)(&outer->unk90[16]), x1);  // src: GUESS (confidence: medium) (read off the code: member MovementTweenerArbiter)
+    _mm_storeu_si128((__m128i*)(&outer->unk90[16]), transformHigh);  // src: GUESS (confidence: medium) (read off the code: member MovementTweenerArbiter)
     outer->unkB0 = result;
     _mm_storeu_si128((__m128i*)&outer->unkB4, frameCopy);
     // each 0x40-byte element is updated in place by the virtual call below
@@ -583,7 +584,7 @@ long long MovementTweenerArbiter::SaveGame(PathingStreamSaveGame* sink /* src: G
 
 // sub_141232e90  name: MovementTweenerArbiter::~MovementTweenerArbiter  // src: GUESS (confidence: high) (resets vtables, releases held controller and tweeners, optional free of 0x188-byte object)
 // MovementTweenerArbiter deleting dtor (vtables reset, releases held tweeners, optional free of 0x188-byte object).
-MovementTweenerArbiter* MovementTweenerArbiter::DeletingDtor(unsigned int a2 /* src: GUESS (medium) */) {
+MovementTweenerArbiter* MovementTweenerArbiter::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(141232e90);
     Guard g{((char*)this)};
     (*(void**)this) = MovementTweenerArbiter_vftable;
@@ -607,7 +608,7 @@ MovementTweenerArbiter* MovementTweenerArbiter::DeletingDtor(unsigned int a2 /* 
     (this->__vftable_IMovementSetTweener_) = IMovementSetTweener_vftable;
     IMovementInterface_dtor_15fa0(&(this->__vftable_IMovementSetTweener_));
     MovementArbiter_dtor((void**)this);
-    if (a2 & 1) {
+    if (deleteFlags & 1) {
         operator_delete_sized(this, 0x188);
     }
     return this;

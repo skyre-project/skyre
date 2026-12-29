@@ -98,9 +98,9 @@ TESRegionDataLandscape* TESRegionDataLandscape::Construct_140250630() {
 
 // sub_140250710  name: TESRegionDataLandscape::TESRegionDataLandscape  // src: GUESS (confidence: high) (calls base init, sets vtable, allocates and constructs a TESTexture stored in a member, returns self)
 // sub_140250710: TESRegionDataLandscape-style ctor; base init, vtable, alloc member at +0x10, TLS-tagged init call.
-unsigned long long* TESRegionDataLandscape::Construct_140250710(Struct_140250710* a2 /* src: GUESS (low) */) {
+unsigned long long* TESRegionDataLandscape::Construct_140250710(Struct_140250710* ctorArgs /* src: GUESS (low) */) {
     SKD_FN(140250710);
-    TESRegionData_ctor_4fe90((char*)this, (char*)a2);
+    TESRegionData_ctor_4fe90((char*)this, (char*)ctorArgs);
     (*(const TESRegionDataLandscape_vtbl**)(this)) = (const TESRegionDataLandscape_vtbl*)TESRegionDataLandscape_vftable;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -111,7 +111,7 @@ unsigned long long* TESRegionDataLandscape::Construct_140250710(Struct_140250710
     else
         iconPtr = 0;
     this->canopyShadowTexture = iconPtr;
-    u64 strPtr = *(u64*)((u64)a2->unk10 + 8);  // src: GUESS (medium)
+    u64 strPtr = *(u64*)((u64)ctorArgs->unk10 + 8);  // src: GUESS (medium)
     // TLS slot flag is saved, set to 0x65 around the init call, then restored
     int* tlsFlag = (int*)(((char**)__readgsqword(0x58))[(g_tls_index)] + 0x768);  // src: GUESS (medium)
     int savedFlag = *tlsFlag;  // src: GUESS (medium)

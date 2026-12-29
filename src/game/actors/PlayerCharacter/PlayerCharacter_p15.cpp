@@ -381,14 +381,14 @@ __int64 PlayerCharacter::InterruptSleep() {
     return PlayerCharacter_WakeUp(this, 1);
 }
 
-// sub_1407419c0  name: PlayerCharacter::SetBit7ReturnPrevious  // src: GUESS (confidence: low) (sets bit 7 of byte +0xBEA to a2, returns old bit; folder class unknown)
+// sub_1407419c0  name: PlayerCharacter::SetBit7ReturnPrevious  // src: GUESS (confidence: low) (sets bit 7 of byte +0xBEA to bit, returns old bit; folder class unknown)
 // sub_1407419c0: sets bit 7 of byte at +0xBEA and returns its previous value
-unsigned char PlayerCharacter::SetBit7ReturnPrevious(unsigned char a2) {
+unsigned char PlayerCharacter::SetBit7ReturnPrevious(unsigned char bit /* src: GUESS (low) */) {
     SKD_FN(1407419c0);
     unsigned char v = *(char*)&this->playerFlags.aiControlledFromPos;
     unsigned char old = v >> 7;
-    if (old != a2) {
-        *(char*)&this->playerFlags.aiControlledFromPos = (v & 0x7F) | (a2 << 7);
+    if (old != bit) {
+        *(char*)&this->playerFlags.aiControlledFromPos = (v & 0x7F) | (bit << 7);
     }
     return old;
 }
@@ -493,12 +493,12 @@ bool PlayerCharacter::TestAiControlledFromPos() {
 // sub_140756ba0  name: PlayerCharacter::SetFlagBit1AndNotify  // src: GUESS (confidence: low) (sets bit 1 of byte +0xBEA from the bool, clears +0xE8 bit 16, then calls vfunc +0x528; owning class )
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140756ba0: updates flag bit 1 at +0xBEA (clearing +0xE8 bit 16 if set) and tail-calls vfunc +0x528
-void PlayerCharacter::SetFlagBit1AndNotify(bool a2) {
+void PlayerCharacter::SetFlagBit1AndNotify(bool isEnabled /* src: GUESS (medium) */) {
     SKD_FN(140756ba0);
-    if (a2)
+    if (isEnabled)
         this->boolBits &= ~0x10000u;
 
-    uint8_t controlFlags = (*(uint8_t*)&this->playerFlags.aiControlledFromPos & 0xFD) | ((uint8_t)a2 * 2);
+    uint8_t controlFlags = (*(uint8_t*)&this->playerFlags.aiControlledFromPos & 0xFD) | ((uint8_t)isEnabled * 2);
     *(uint8_t*)&this->playerFlags.aiControlledFromPos = controlFlags;
 
     void (*fn)(void*, bool) = *(void (**)(void*, bool))(*(char**)this + 0x528);
@@ -673,10 +673,10 @@ void PlayerCharacter::fk03_SetSignFromFlag(uint8_t positive /* src: GUESS (mediu
 }
 
 // sub_14075d520  name: PlayerCharacter::SetSignFromFlag  // src: GUESS (confidence: low) (maps a byte flag to -1/+1 and stores it at offset +0x9D0; owner class unclear)
-// sub_14075d520: stores 2 * a2 - 1 into field at +0x9D0
-void PlayerCharacter::SetSignFromFlag(uint8_t a2) {
+// sub_14075d520: stores 2 * direction - 1 into field at +0x9D0
+void PlayerCharacter::SetSignFromFlag(uint8_t direction /* src: GUESS (medium) */) {
     SKD_FN(14075d520);
-    *(int32_t*)&this->targetCycleDirection = 2 * (uint32_t)a2 - 1;
+    *(int32_t*)&this->targetCycleDirection = 2 * (uint32_t)direction - 1;
 }
 
 // sub_14075e030  name: PlayerCharacter::Reset  // src: GUESS (confidence: medium) (pops the "WarHorseMode" HUD mode, sets self+0x9d4 to -1, then re-registers menu data)
@@ -946,9 +946,10 @@ unsigned long long PlayerCharacter::CalculateClassCharGen() {
 }
 
 // sub_140756c90  name: PlayerCharacter::GetRecentAction  // src: FO4_PDB (PlayerCharacter::GetRecentAction; confidence: high; stands at the same place in 2 paired functions; size 1.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 unsigned int PlayerCharacter::GetRecentAction() {
     SKD_FN(140756c90);
     char* a = (char*)this;
-    unsigned int t1 = *(unsigned int*)(a + 0x8a0);
-    return (((int)(t1) >= (int)(0xfu)) ? 0 : t1);
+    unsigned int action = *(unsigned int*)(a + 0x8a0);
+    return (((int)(action) >= (int)(0xfu)) ? 0 : action);
 }

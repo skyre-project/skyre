@@ -345,18 +345,18 @@ bool TESQuestStageItem::Load(TESFile* stream /* src: GUESS (medium) */) {
 
 // sub_1403e1bd0  name: TESQuestStageItem::InitItem  // src: FO4_PDB (order: between 1403e1b10 and 1403e1cd0; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 143, here 140)
 // sub_1403e1bd0: resolve dynamic form at a1+8 (TESForm->TESQuest cast) and store fields at +0x18/+0x20.
-TESQuest* TESQuestStageItem::InitItem(TESForm* arg2 /* src: GUESS (low) */, char* arg3 /* src: GUESS (low) */) {
+TESQuest* TESQuestStageItem::InitItem(TESForm* hostObj /* src: GUESS (low) */, char* stageHolder /* src: GUESS (low) */) {
     SKD_FN(1403e1bd0);
     TESQuestStageItem* self /* src: GUESS (low) */ = (TESQuestStageItem*)this;
     if (self)
-        TESCondition_InitItem(self, arg2);
+        TESCondition_InitItem(self, hostObj);
     unsigned int formId = (*(unsigned int*)&self->nextQuest);  // src: GUESS (medium)
-    (*(char**)&self->owner) = (char*)arg2;
-    (*(char**)&self->owningStage) = arg3;
+    (*(char**)&self->owner) = (char*)hostObj;
+    (*(char**)&self->owningStage) = stageHolder;
     unsigned int id = formId;  // src: GUESS (medium)
     long long result = formId;  // src: GUESS (medium)
     if (formId) {
-        TESFile* file = ((TESFile * (*)(TESForm * form, int n)) TESForm_GetFile)(arg2, -1);  // src: GUESS (low)
+        TESFile* file = ((TESFile * (*)(TESForm * form, int n)) TESForm_GetFile)(hostObj, -1);  // src: GUESS (low)
         TESForm_AddCompileIndex((TESForm*)&id, file);  // src: GUESS (low)
         TESForm* form = TESForm_GetFormByNumericID(id);
         result = (long long)RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESQuest_TypeDescriptor, 0);

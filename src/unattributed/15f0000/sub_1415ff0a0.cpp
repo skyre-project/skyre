@@ -55,9 +55,9 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 extern "C" bool sub_1401189f0(const void* a, void* b);
 extern "C" char DAT_141b58020[];
 
-extern "C" void sub_1415ff0a0(Struct_1415ff0a0_self* mgr /* src: GUESS (medium) */, Struct_1415ff0a0_a2* a2 /* src: GUESS (medium) */) {
+extern "C" void sub_1415ff0a0(Struct_1415ff0a0_self* mgr /* src: GUESS (medium) */, Struct_1415ff0a0_a2* replacement /* src: GUESS (medium) */) {
     Struct_1415ff0a0_self* self = mgr;
-    Struct_1415ff0a0_a2* obj = a2;  // src: GUESS (medium) new name source object
+    Struct_1415ff0a0_a2* obj = replacement;  // src: GUESS (medium) new name source object
     // outer loop over the entry list at self+0xe0, count at self+0xf0
     for (unsigned entryIdx = 0 /* src: GUESS (medium) */; entryIdx < self->unkF0; ++entryIdx) {
         u64 subIdx = 0;  // src: GUESS (medium) index into sub-list

@@ -11,16 +11,16 @@ extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);
 extern "C" int DAT_14219e55c;
 
 // sub_140530880  name: BGSNewVoicePowerEvent::BGSNewVoicePowerEvent  // src: FO4_PDB (order: between 140530870 and 1405308e0; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 78, here 78)
-// Initializes a {int value; void* ptr} record: value from a2-derived lookup or global default, ptr = a3; returns a1.
-void* BGSNewVoicePowerEvent::Construct_140530880(TESObjectREFR* a2, TESShout* payload /* src: GUESS (low) */) {
+// Initializes a {int value; void* ptr} record: value from voiceSource-derived lookup or global default, ptr = a3; returns a1.
+void* BGSNewVoicePowerEvent::Construct_140530880(TESObjectREFR* voiceSource /* src: GUESS (medium) */, TESShout* payload /* src: GUESS (low) */) {
     SKD_FN(140530880);
     BGSNewVoicePowerEvent* record /* src: GUESS (medium) */ = this;
     record->actorHandle = 0;
     int value;  // src: GUESS (medium)
     // Null ref, or refCount low bits set: resolve a handle; otherwise use the global default.
-    if (!a2 || (a2->_refCount & 0x3ff) != 0) {
+    if (!voiceSource || (voiceSource->_refCount & 0x3ff) != 0) {
         unsigned refHandle;  // src: GUESS (medium)
-        CreateRefHandle(&refHandle, a2);
+        CreateRefHandle(&refHandle, voiceSource);
         value = (int)refHandle;
     } else {
         value = BSUntypedPointerHandle_16_10_hNull;

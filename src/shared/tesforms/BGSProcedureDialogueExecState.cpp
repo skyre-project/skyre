@@ -141,6 +141,7 @@ void BGSProcedureDialogueExecState::LoadGame(BGSLoadGameBuffer* stream /* src: G
 }
 
 // sub_1404620b0  name: BGSProcedureDialogueExecState::ProcessHigh  // src: FO4_PDB (order: between 140462030 and 140462510; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 655, here 641)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404620b0: updates a package/procedure state on an actor, checking dual handle refs or evaluating completion
 void BGSProcedureDialogueExecState::ProcessHigh(char*** procRef /* src: GUESS (medium) */) {
     SKD_FN(1404620b0);
@@ -159,11 +160,11 @@ void BGSProcedureDialogueExecState::ProcessHigh(char*** procRef /* src: GUESS (m
     if (state->unk0C != invalidHandle && state->unk10 != invalidHandle) {
         bool needsEnd = false;  // src: GUESS (medium)
         if (0.0f <= state->unk08) {
-            RefGuard g1;
-            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&state->unk0C, &g1.p);
-            RefGuard g2;
-            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&state->unk10, &g2.p);
-            if (g1.p && g2.p) {
+            RefGuard firstRef;
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&state->unk0C, &firstRef.p);
+            RefGuard secondRef;
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&state->unk10, &secondRef.p);
+            if (firstRef.p && secondRef.p) {
                 if (!actor->GetCurrentScene()) {
                     state->unk08 -= *(float*)((char*)(*procRef) + 0x30);
                 }

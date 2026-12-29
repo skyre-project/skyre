@@ -121,12 +121,13 @@ struct FuncBuf {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1415fcc50(SideBar* self /* src: GUESS (high) */, MenuPageHost* parent /* src: GUESS (medium) */) {
     self->unk60 = parent;
 
-    Obj90A* o1 = new Obj90A(self);
-    self->unk58 = o1;
-    sub_1415e6c50(o1, parent);
+    Obj90A* headerPanel = new Obj90A(self);
+    self->unk58 = headerPanel;
+    sub_1415e6c50(headerPanel, parent);
 
     self->vf11();
 
@@ -140,112 +141,112 @@ extern "C" void sub_1415fcc50(SideBar* self /* src: GUESS (high) */, MenuPageHos
     *(uint64_t*)&self->unk98 = 0;
     self->unkC0 = 0;
 
-    float v7 = self->unk80;
+    float savedOffset = self->unk80;
     *(uint32_t*)&self->unk80 = 0;
-    self->unk84 = v7;
+    self->unk84 = savedOffset;
     *(uint32_t*)&self->unk88 = 0;
     *(uint64_t*)&self->unk8C = 3;
     self->unk94 = 0;
 
     UIImage3* img1 = new UIImage3(self);
     self->unkA8 = img1;
-    TexNode* n1 = (TexNode*)g_pListNode_2;
-    float* d1 = nullptr;
-    if (n1) {
-        while (n1->id != 3) {
-            n1 = n1->next;
-            if (!n1) goto done1;
+    TexNode* firstIconNode = (TexNode*)g_pListNode_2;
+    float* firstIconData = nullptr;
+    if (firstIconNode) {
+        while (firstIconNode->id != 3) {
+            firstIconNode = firstIconNode->next;
+            if (!firstIconNode) goto done1;
         }
-        d1 = n1->data;
+        firstIconData = firstIconNode->data;
     }
 done1:
-    img1->tex = d1;
-    float w1 = 50.0f;
-    float h1 = 50.0f;
-    if (d1) {
-        h1 = d1[3];
-        w1 = d1[2];
+    img1->tex = firstIconData;
+    float firstIconWidth = 50.0f;
+    float firstIconHeight = 50.0f;
+    if (firstIconData) {
+        firstIconHeight = firstIconData[3];
+        firstIconWidth = firstIconData[2];
     }
     {
         float rect[4];
         *(uint64_t*)&rect[0] = 0;
-        rect[2] = w1;
-        rect[3] = h1;
+        rect[2] = firstIconWidth;
+        rect[3] = firstIconHeight;
         (*(void (**)(UIImage3*, float*))(*(uintptr_t*)img1 + 0x40))(img1, rect);
     }
 
     UIImage3* img2 = new UIImage3(self);
     self->unkB0 = (UI_image*)img2;
-    TexNode* n2 = (TexNode*)g_pListNode_2;
-    float* d2 = nullptr;
-    if (n2) {
-        while (n2->id != 4) {
-            n2 = n2->next;
-            if (!n2) goto done2;
+    TexNode* secondIconNode = (TexNode*)g_pListNode_2;
+    float* secondIconData = nullptr;
+    if (secondIconNode) {
+        while (secondIconNode->id != 4) {
+            secondIconNode = secondIconNode->next;
+            if (!secondIconNode) goto done2;
         }
-        d2 = n2->data;
+        secondIconData = secondIconNode->data;
     }
 done2:
-    img2->tex = d2;
-    float w2 = 50.0f;
-    float h2 = 50.0f;
-    if (d2) {
-        h2 = d2[3];
-        w2 = d2[2];
+    img2->tex = secondIconData;
+    float secondIconWidth = 50.0f;
+    float secondIconHeight = 50.0f;
+    if (secondIconData) {
+        secondIconHeight = secondIconData[3];
+        secondIconWidth = secondIconData[2];
     }
     {
         float rect[4];
         *(uint64_t*)&rect[0] = 0;
-        rect[2] = w2;
-        rect[3] = h2;
+        rect[2] = secondIconWidth;
+        rect[3] = secondIconHeight;
         (*(void (**)(UIImage3*, float*))(*(uintptr_t*)img2 + 0x40))(img2, rect);
     }
 
     UIImage3* img3 = new UIImage3(self);
     self->unkB8 = (UI_image*)img3;
-    TexNode* n3 = (TexNode*)g_pListNode_2;
-    float* d3 = nullptr;
-    if (n3) {
-        while (n3->id != 5) {
-            n3 = n3->next;
-            if (!n3) goto done3;
+    TexNode* barIconNode = (TexNode*)g_pListNode_2;
+    float* barIconData = nullptr;
+    if (barIconNode) {
+        while (barIconNode->id != 5) {
+            barIconNode = barIconNode->next;
+            if (!barIconNode) goto done3;
         }
-        d3 = n3->data;
+        barIconData = barIconNode->data;
     }
 done3:
-    img3->tex = d3;
-    float w3 = 50.0f;
-    float h3 = 50.0f;
-    if (d3) {
-        h3 = d3[3];
-        w3 = d3[2];
+    img3->tex = barIconData;
+    float barIconWidth = 50.0f;
+    float barIconHeight = 50.0f;
+    if (barIconData) {
+        barIconHeight = barIconData[3];
+        barIconWidth = barIconData[2];
     }
     {
         float rect[4];
         *(uint64_t*)&rect[0] = 0;
-        rect[2] = w3;
-        rect[3] = h3;
+        rect[2] = barIconWidth;
+        rect[3] = barIconHeight;
         (*(void (**)(UIImage3*, float*))(*(uintptr_t*)img3 + 0x40))(img3, rect);
     }
 
-    ArrowScroller* s1 = new ArrowScroller(self);
-    self->unkE8 = s1;
-    UIFrame_InitLayout((UI_element*)s1, 0);
-    ArrowScroller* p1 = (ArrowScroller*)self->unkE8;
-    if (p1->vptr == (void*)vtbl_141b59b80) {
-        p1->flag8 = 1;
+    ArrowScroller* upScroller = new ArrowScroller(self);
+    self->unkE8 = upScroller;
+    UIFrame_InitLayout((UI_element*)upScroller, 0);
+    ArrowScroller* upScrollerObj = (ArrowScroller*)self->unkE8;
+    if (upScrollerObj->vptr == (void*)vtbl_141b59b80) {
+        upScrollerObj->flag8 = 1;
     } else {
-        (*(void (**)(ArrowScroller*, bool))(*(uintptr_t*)p1 + 0x28))(p1, true);
+        (*(void (**)(ArrowScroller*, bool))(*(uintptr_t*)upScrollerObj + 0x28))(upScrollerObj, true);
     }
 
-    ArrowScroller* s2 = new ArrowScroller(self);
-    self->unkF0 = (UI_element*)s2;
-    UIFrame_InitLayout((UI_element*)s2, 1);
-    ArrowScroller* p2 = (ArrowScroller*)self->unkF0;
-    if (p2->vptr == (void*)vtbl_141b59b80) {
-        p2->flag8 = 1;
+    ArrowScroller* downScroller = new ArrowScroller(self);
+    self->unkF0 = (UI_element*)downScroller;
+    UIFrame_InitLayout((UI_element*)downScroller, 1);
+    ArrowScroller* downScrollerObj = (ArrowScroller*)self->unkF0;
+    if (downScrollerObj->vptr == (void*)vtbl_141b59b80) {
+        downScrollerObj->flag8 = 1;
     } else {
-        (*(void (**)(ArrowScroller*, bool))(*(uintptr_t*)p2 + 0x28))(p2, true);
+        (*(void (**)(ArrowScroller*, bool))(*(uintptr_t*)downScrollerObj + 0x28))(downScrollerObj, true);
     }
 
     FuncBuf fn;

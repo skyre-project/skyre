@@ -110,7 +110,7 @@ struct bhkUnaryAction : public bhkAction {
     // flat union member was: const bhkUnaryAction_vtbl* vtbl;              // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkUnaryAction* DeletingDtor_1403f9410(unsigned int a2); // sub_1403f9410
+    SKD_METHOD bhkUnaryAction* DeletingDtor_1403f9410(unsigned int deleteFlags /* src: GUESS (high) */); // sub_1403f9410
     SKD_METHOD long long DeletingDtor_141090bb0(long long unusedFlags /* src: GUESS (low) */); // sub_141090bb0
     SKD_METHOD unsigned int MoveToWorld_141090df0(bhkWorld* world /* src: GUESS (high) */); // sub_141090df0
     SKD_METHOD void* ProcessEntity(char* target /* src: GUESS (medium) */); // sub_141090bf0

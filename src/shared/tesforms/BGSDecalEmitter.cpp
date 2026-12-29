@@ -215,6 +215,7 @@ static_assert(sizeof(Struct_140200b40_self) == 0x18, "Struct_140200b40_self layo
 }
 
 // sub_140200bb0  name: BGSDecalEmitter::Update  // src: FO4_PDB (?Update@BGSDecalEmitter@@QEAAXXZ, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140200bb0 -- one pending decal request {int left; bool done (+4); decal data* (+8); source* (+0x10)}. Skipped while
 // the global at DAT_14219e5c0 has +0x160 set. Without a cell (+0x10 -> +0x18), a source ref (+0x30), requests left, decal
 // data, or once the source's time +0x20 passed +0x10: mark done. Otherwise: normalised source direction (+0x60), random
@@ -373,10 +374,10 @@ void BGSDecalEmitter::Update() {
         *(float*)(pr + 0x9c) = d->unk50;
         *(float*)(pr + 0xa0) = d->unk54;
         unsigned col32 = d->unkA8;  // src: GUESS (medium) (packed decal colour)
-        const float k255 = 0.003921569f;  // 1/255
-        float cr = (float)(int)(unsigned char)(col32 >> 16) * k255;  // src: GUESS (medium) (red)
-        float cg = (float)(int)((unsigned short)col32 >> 8) * k255;  // src: GUESS (medium) (green)
-        float cb = (float)(int)(unsigned char)col32 * k255;  // src: GUESS (medium) (blue)
+        const float byteScale = 0.003921569f;  // 1/255
+        float cr = (float)(int)(unsigned char)(col32 >> 16) * byteScale;  // src: GUESS (medium) (red)
+        float cg = (float)(int)((unsigned short)col32 >> 8) * byteScale;  // src: GUESS (medium) (green)
+        float cb = (float)(int)(unsigned char)col32 * byteScale;  // src: GUESS (medium) (blue)
         *(float*)(pr + 0xa4) = cb;
         *(float*)(pr + 0xa8) = cg;
         *(float*)(pr + 0xac) = cr;

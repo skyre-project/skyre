@@ -45,16 +45,17 @@ struct MemoryManager;
 extern "C" char DAT_14195b738[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" CombatPathBuilderT* sub_140891150(Struct_140891150_refHolder* refHolder /* src: GUESS (low) */, Opaque_140891150_pathContext* pathContext /* src: GUESS (low) */) {
     unsigned char releaseRefFlags = 0;  // bit 1 = ref copy must be released on exit  // src: GUESS (low)
     Struct_140891150_ref* ref = 0;  // refcounted copy of refHolder  // src: GUESS (medium)
-    RefRelease g9;
+    RefRelease releaseGuard;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     CombatPathBuilderOpen* builder = (CombatPathBuilderOpen*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xd8, 0, 0);  // 0xD8 object  // src: GUESS (medium)
     void** outPath = (void**)builder;  // src: GUESS (medium)
     if (builder) {
-        g9.p = (char*)refHolder;
+        releaseGuard.p = (char*)refHolder;
         if (refHolder)
             _InterlockedIncrement((volatile long*)&refHolder->unk08);
         ref = (Struct_140891150_ref*)refHolder;

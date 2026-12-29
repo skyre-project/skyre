@@ -16,19 +16,20 @@ struct Blk {
 }
 
 // body: MUDCRAB (unmapped/support/Owner56f510_56f510.cpp)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14056f510(float* rec /* src: GUESS (low) */, float* src /* src: GUESS (low) */) {
-    const float n0 = -rec[6];  // src: GUESS (low) negated direction component
-    const float n1 = -rec[7];  // src: GUESS (low) negated direction component
-    const float n2 = -rec[8];  // src: GUESS (low) negated direction component
+    const float negX = -rec[6];  // src: GUESS (low) negated direction component
+    const float negY = -rec[7];  // src: GUESS (low) negated direction component
+    const float negZ = -rec[8];  // src: GUESS (low) negated direction component
     Blk b;
     b.a = g_InitCollisionPairDispatchTable_index_2;
     b.f1 = src[1];
     b.f2 = src[2];
     b.f3 = src[3];
-    b.n0 = n0;
-    b.n1 = n1;
-    b.n2 = n2;
-    b.s = n1 * n1 + n0 * n0 + n2 * n2;
+    b.n0 = negX;
+    b.n1 = negY;
+    b.n2 = negZ;
+    b.s = negY * negY + negX * negX + negZ * negZ;
     b.e = src[4];
     sub_14056e3c0(rec + 1, &b);
 }

@@ -180,6 +180,7 @@ bool FutBinaryFileC::valid() {
 }
 
 // sub_14159fbf0  name: FutBinaryFileC::FutBinaryFileC  // src: FO4_PDB (FutBinaryFileC::FutBinaryFileC, Diaphora partial match (Local affinity, ratio 0.737), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14159fbf0 -- FutBinaryFileC ctor: two std::string-like members (+8, +0x28), copy 2nd from `src`, assert length 8
 FutBinaryFileC* FutBinaryFileC::Construct_14159fbf0(char* a_fileId /* name src: FO4_PDB */) {
     SKD_FN(14159fbf0);
@@ -187,21 +188,21 @@ FutBinaryFileC* FutBinaryFileC::Construct_14159fbf0(char* a_fileId /* name src: 
   this->unk18 = 0;
   this->fileNameCapacity = 0xF;
   this->fname = 0;
-  Struct_14159fbf0_s2* s2 = (Struct_14159fbf0_s2*)&this->fileId;  // src: GUESS (medium) second string member at +0x28
-  s2->unk10 = 0;
-  s2->unk18 = 0xF;
-  *(char*)s2 = 0;
-  if ((char*)s2 != a_fileId) {
+  Struct_14159fbf0_s2* fileIdStr = (Struct_14159fbf0_s2*)&this->fileId;  // src: GUESS (medium) second string member at +0x28
+  fileIdStr->unk10 = 0;
+  fileIdStr->unk18 = 0xF;
+  *(char*)fileIdStr = 0;
+  if ((char*)fileIdStr != a_fileId) {
     char* p = a_fileId;  // src: GUESS (medium) source data pointer, inline if short
     if (0xF < ((Struct_14159fbf0_a_fileId*)a_fileId)->unk18) p = *(char**)a_fileId;
-    EH(std_string_assign_0d1b0(s2, p, ((Struct_14159fbf0_a_fileId*)a_fileId)->unk10));
+    EH(std_string_assign_0d1b0(fileIdStr, p, ((Struct_14159fbf0_a_fileId*)a_fileId)->unk10));
   }
-  if (s2->unk10 != 8)
+  if (fileIdStr->unk10 != 8)
     EH(EmptyFunction_a6bb0("e:\\buildagent\\work\\f683c548f9575350\\scripts\\_workspace\\code\\facegen\\binaryfile.cpp", 0x1E));
   this->fptr = 0;
-  char* p2 = (char*)s2;  // src: GUESS (medium) data pointer of the +0x28 string, inline if short
-  if (0xF < (unsigned long long)s2->unk18) p2 = s2->unk00;
-  p2[5] = 0x30;
+  char* tailPtr = (char*)fileIdStr;  // src: GUESS (medium) data pointer of the +0x28 string, inline if short
+  if (0xF < (unsigned long long)fileIdStr->unk18) tailPtr = fileIdStr->unk00;
+  tailPtr[5] = 0x30;
   return this;
 }
 
@@ -376,6 +377,7 @@ char FutBinaryFileC::openForOverwrite(Struct_1415a0260* a_fname /* name src: FO4
 }
 
 // sub_1415a0890  name: FutBinaryFileC::readHeader  // src: LE_MAP (?readHeader@FutBinaryFileC@@UAE_NPAXII@Z, matched by vtable slot 0x6 of FutBinaryFileC)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1415a0890: fread wrapper; on short read reports error and invokes vtable slot 0x50, returns bool success
 char FutBinaryFileC::readHeader_1415a0890(void* buf__p, unsigned int size /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(1415a0890);
@@ -386,9 +388,9 @@ char FutBinaryFileC::readHeader_1415a0890(void* buf__p, unsigned int size /* src
     if (fread(buf, size, count, file) != (size_t)count) {
         uint64_t tmp[5];  // src: GUESS (low) scratch buffer for sub_14010cbc0
         uint64_t* msg = ((unsigned long long* (*)(void* self, void* other))std_string_ctor_0cbc0)(tmp, &this->fname);  // src: GUESS (low) error string
-        Opaque_1415a0890_arg3* arg3;  // src: GUESS (low) uninitialised extra argument, passed through
-        Opaque_1415a0890_arg4* arg4;  // src: GUESS (low) uninitialised extra argument, passed through
-        ((void (*)(int code, void* s, void* a3, void* a4))futSetLastError)(1, msg, arg3, arg4);
+        Opaque_1415a0890_arg3* errAux;  // src: GUESS (low) uninitialised extra argument, passed through
+        Opaque_1415a0890_arg4* errAuxSecond;  // src: GUESS (low) uninitialised extra argument, passed through
+        ((void (*)(int code, void* s, void* a3, void* a4))futSetLastError)(1, msg, errAux, errAuxSecond);
         ((void (*)(void*))(*(const FutBinaryFileC_vtbl**)(this))->close)(this);
         return 0;
     }

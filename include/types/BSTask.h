@@ -36,7 +36,7 @@ struct BSTask {
     unsigned char _pad_14[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSTask* DeletingDtor(unsigned int a2);           // sub_14019be50
+    SKD_METHOD BSTask* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);           // sub_14019be50
     SKD_METHOD __int64 DecRefHandle();                  // sub_14019c490
     SKD_METHOD __int64 QueueMe_04250();                 // sub_140204250
     SKD_METHOD void Destruct_140fc26b0();               // sub_140fc26b0

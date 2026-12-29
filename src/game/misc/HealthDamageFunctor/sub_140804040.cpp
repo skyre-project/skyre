@@ -62,11 +62,11 @@ __forceinline bool TestBit(uint32_t val, int bit) {
 
 }  // namespace
 
-extern "C" void sub_140804040(HandleArr* a1, void* /*a2*/, bool a3) {
-    uint32_t sz = a1->size;
-    unsigned int* it = sz ? a1->data : nullptr;
+extern "C" void sub_140804040(HandleArr* handleArray /* src: GUESS (medium) */, void* /*a2*/, bool preserveOrder /* src: GUESS (medium) */) {
+    uint32_t sz = handleArray->size;
+    unsigned int* it = sz ? handleArray->data : nullptr;
 
-    while (it != GetEnd(a1).p) {
+    while (it != GetEnd(handleArray).p) {
         bool remove;
         {
             RefGuard ref;
@@ -86,35 +86,35 @@ extern "C" void sub_140804040(HandleArr* a1, void* /*a2*/, bool a3) {
         }
 
         if (remove) {
-            unsigned int* base = a1->data;
+            unsigned int* base = handleArray->data;
             intptr_t idx = it - base;
-            if (a3) {
-                uint32_t curSize = a1->size;
+            if (preserveOrder) {
+                uint32_t curSize = handleArray->size;
                 uint32_t rem = curSize - (uint32_t)idx - 1;
                 uint32_t count = 1;
                 if (rem < 1) {
                     count = rem;
                 }
-                BSTArrayBase_MoveItems(&a1->size, base, idx, curSize - count, count, 4);
-                uint32_t newSize = a1->size - 1;
-                a1->size = newSize;
+                BSTArrayBase_MoveItems(&handleArray->size, base, idx, curSize - count, count, 4);
+                uint32_t newSize = handleArray->size - 1;
+                handleArray->size = newSize;
                 if (newSize != 0) {
-                    it = a1->data + (uint32_t)idx;
+                    it = handleArray->data + (uint32_t)idx;
                 } else {
                     it = nullptr;
                 }
             } else {
-                uint32_t curSize = a1->size;
+                uint32_t curSize = handleArray->size;
                 if (curSize == 1) {
                     if (base) {
-                        a1->size = 0;
+                        handleArray->size = 0;
                     }
                 } else {
-                    BSTArrayBase_MoveItems(&a1->size, base, idx, (int)idx + 1, curSize - (uint32_t)idx - 1, 4);
-                    --a1->size;
+                    BSTArrayBase_MoveItems(&handleArray->size, base, idx, (int)idx + 1, curSize - (uint32_t)idx - 1, 4);
+                    --handleArray->size;
                 }
-                if (a1->size != 0) {
-                    it = a1->data + (uint32_t)idx;
+                if (handleArray->size != 0) {
+                    it = handleArray->data + (uint32_t)idx;
                 } else {
                     it = nullptr;
                 }

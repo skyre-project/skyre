@@ -45,6 +45,7 @@ extern "C" char vtbl_1419a48f0[];
 extern "C" long long* BSScript_TypeTraits_TESFaction_QTypeInfo(void* a1, BSScript__IVirtualMachine* a2);  // 140a13080
 
 // sub_140a0c100  name: BSScript::NativeFunction3<Actor,void,TESForm * __ptr64,bool,bool>::NativeFunction3<Actor,void,TESForm * __ptr64,bool,bool>  // src: FO4_PDB (BSScript::NativeFunction3<Actor,void,TESForm * __ptr64,bool,bool>::NativeFunction3<Actor,void,TESForm * __ptr64,bool,bool>, confidence: high; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 0.73; callees same 0, other 0)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140a0c100: NativeFunction3<Actor,void,TESForm*,bool,bool> ctor
 NativeFunction3* NativeFunction3::Construct(long long name /* src: GUESS (medium) */, long long cls /* src: GUESS (medium) */, long long stored /* src: GUESS (low) */, long long* argPtr /* src: GUESS (low) */) {
     SKD_FN(140a0c100);
@@ -63,14 +64,14 @@ NativeFunction3* NativeFunction3::Construct(long long name /* src: GUESS (medium
     Struct_140a0c100_handle* handle = (Struct_140a0c100_handle*)self_->unk30;  // src: GUESS (low)
     handle->unk08 = *BSScript_TypeTraits_TESForm_QTypeInfo(&argPtr, (BSScript__IVirtualMachine*)*argPtr);
     {
-        unsigned long long t2 = 0;
-        *(unsigned*)&t2 = 5;
-        ((Struct_140a0c100_unk30*)self_->unk30)->unk18 = t2;
+        unsigned long long typeTag = 0;
+        *(unsigned*)&typeTag = 5;
+        ((Struct_140a0c100_unk30*)self_->unk30)->unk18 = typeTag;
     }
     {
-        unsigned long long t2 = 0;
-        *(unsigned*)&t2 = 5;
-        ((Struct_140a0c100_unk30*)self_->unk30)->unk28 = t2;
+        unsigned long long typeTag = 0;
+        *(unsigned*)&typeTag = 5;
+        ((Struct_140a0c100_unk30*)self_->unk30)->unk28 = typeTag;
     }
     *tlsTag = savedTag;
     return thisObj;  // src: GUESS (low)

@@ -164,6 +164,7 @@ void* LoadGameMissingContentDownloadCallBack::Destruct() {
 }
 
 // sub_14062cf00  name: LoadGameMissingContentDownloadCallBack::Run  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IMessageBoxCallback; the name our header has for it from CommonLib; LE: operator())
+// locals: src: GUESS (confidence: low) (named from their use)
 // Reconstruct sub_14062cf00: handles missing/inactive content callbacks and dialogs when loading a savegame.
 void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium) */) {
     SKD_FN(14062cf00);
@@ -279,20 +280,20 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
         s_msg.data = nullptr;
         s_msg.len_cap = 0;
         const char* def_str = str_Empty_19;
-        const char* s1 = g_ReleaseStaticGlobalBuffer_93dc0_data ? g_ReleaseStaticGlobalBuffer_93dc0_data : def_str;
-        BSString_Set_0d710(&s_msg, s1, 0);
+        const char* headerText = g_ReleaseStaticGlobalBuffer_93dc0_data ? g_ReleaseStaticGlobalBuffer_93dc0_data : def_str;
+        BSString_Set_0d710(&s_msg, headerText, 0);
         BSString_Append_497e0(&s_msg, "\n\n");
-        const char* s2 = s_list.data ? s_list.data : def_str;
-        BSString_Append_497e0(&s_msg, s2);
+        const char* listTextB = s_list.data ? s_list.data : def_str;
+        BSString_Append_497e0(&s_msg, listTextB);
         BSString_Append_497e0(&s_msg, "\n");
-        const char* s3 = g_ReleaseGlobalMMBuffer_93ee0_data ? g_ReleaseGlobalMMBuffer_93ee0_data : def_str;
-        BSString_Append_497e0(&s_msg, s3);
+        const char* footerText = g_ReleaseGlobalMMBuffer_93ee0_data ? g_ReleaseGlobalMMBuffer_93ee0_data : def_str;
+        BSString_Append_497e0(&s_msg, footerText);
 
         BSTArr btn_arr;
         BSTArrayHeapAllocator_ctor((char*)&btn_arr.data);
         BSTArrayBase_ctor((char*)&btn_arr.size);
 
-        const char* b1 = sYes;
+        const char* yesLabel = sYes;
         {
             IAllocatorFunctor func;
             func.vtbl = vtbl_1417e16e8;
@@ -303,10 +304,10 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
                 BSStr* elem = (BSStr*)((Struct_14062cf00_data_el*)btn_arr.data)[idx1].unk00;
                 elem->data = nullptr;
                 elem->len_cap = 0;
-                BSString_Set_0d710(elem, b1, 0);
+                BSString_Set_0d710(elem, yesLabel, 0);
             }
         }
-        const char* b2 = sNo;
+        const char* noLabel = sNo;
         {
             IAllocatorFunctor func;
             func.vtbl = vtbl_1417e16e8;
@@ -317,7 +318,7 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
                 BSStr* elem = (BSStr*)((Struct_14062cf00_data_el*)btn_arr.data)[idx2].unk00;
                 elem->data = nullptr;
                 elem->len_cap = 0;
-                BSString_Set_0d710(elem, b2, 0);
+                BSString_Set_0d710(elem, noLabel, 0);
             }
         }
 
@@ -375,20 +376,20 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
         s_msg.data = nullptr;
         s_msg.len_cap = 0;
         const char* def_str = str_Empty_19;
-        const char* s1 = g_ReleaseCachedGlobalBuffer_data ? g_ReleaseCachedGlobalBuffer_data : def_str;
-        BSString_Append_497e0(&s_msg, s1);
+        const char* headerText = g_ReleaseCachedGlobalBuffer_data ? g_ReleaseCachedGlobalBuffer_data : def_str;
+        BSString_Append_497e0(&s_msg, headerText);
         BSString_Append_497e0(&s_msg, "\n\n");
-        const char* s2 = s_list.data ? s_list.data : def_str;
-        BSString_Append_497e0(&s_msg, s2);
+        const char* listTextB = s_list.data ? s_list.data : def_str;
+        BSString_Append_497e0(&s_msg, listTextB);
         BSString_Append_497e0(&s_msg, "\n\n");
-        const char* s3 = g_ReleaseStaticGlobalBuffer_941e0_data ? g_ReleaseStaticGlobalBuffer_941e0_data : def_str;
-        BSString_Append_497e0(&s_msg, s3);
+        const char* footerText = g_ReleaseStaticGlobalBuffer_941e0_data ? g_ReleaseStaticGlobalBuffer_941e0_data : def_str;
+        BSString_Append_497e0(&s_msg, footerText);
 
         BSTArr btn_arr;
         BSTArrayHeapAllocator_ctor((char*)&btn_arr.data);
         BSTArrayBase_ctor((char*)&btn_arr.size);
 
-        const char* b1 = sYes;
+        const char* yesLabel = sYes;
         {
             IAllocatorFunctor func;
             func.vtbl = vtbl_1417e16e8;
@@ -399,10 +400,10 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
                 BSStr* elem = (BSStr*)((Struct_14062cf00_data_el*)btn_arr.data)[idx1].unk00;
                 elem->data = nullptr;
                 elem->len_cap = 0;
-                BSString_Set_0d710(elem, b1, 0);
+                BSString_Set_0d710(elem, yesLabel, 0);
             }
         }
-        const char* b2 = sNo;
+        const char* noLabel = sNo;
         {
             IAllocatorFunctor func;
             func.vtbl = vtbl_1417e16e8;
@@ -413,7 +414,7 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
                 BSStr* elem = (BSStr*)((Struct_14062cf00_data_el*)btn_arr.data)[idx2].unk00;
                 elem->data = nullptr;
                 elem->len_cap = 0;
-                BSString_Set_0d710(elem, b2, 0);
+                BSString_Set_0d710(elem, noLabel, 0);
             }
         }
 

@@ -134,8 +134,8 @@ struct TESTopic : public TESForm, public TESFullName {
     SKD_METHOD DialogueItem* CreateDialogueItem(Actor* apSpeaker /* name src: FO4_PDB */, Actor* apTarget /* name src: FO4_PDB */, void* item /* src: GUESS (low) */, TESTopic* apPreviousTopic /* name src: FO4_PDB */, Struct_1403ef3c0* apConversationList /* name src: FO4_PDB */); // sub_1403ef230
     SKD_METHOD TESTopicInfo* GetMatchingInfo(Actor* actor /* src: GUESS (medium) (forwarded as the callee's second object argument) */, Actor* extraArg /* src: GUESS (low) (forwarded unchanged to the callee) */);        // sub_1403ef350
     SKD_METHOD TESTopicInfo* GetBestTopicInfo(uint8_t* outHit /* src: GUESS (medium) */, Actor* pointX /* src: GUESS (low) */, Actor* pointY /* src: GUESS (low) */, char queryOnly /* src: GUESS (medium) */, TESTopic* a6, Struct_1403ef3c0* excludeChain__p); // sub_1403ef3c0
-    SKD_METHOD bool GetValidTopicInfos(clib::BSTArray<void>* outArr /* src: GUESS (medium) */, bool* outFlag /* src: GUESS (medium) */, Actor* a4, Actor* a5, bool allowAll /* src: GUESS (low) */, Struct_1403ef8f0* a7, Opaque_1403ef8f0_seen__p* seen__p); // sub_1403ef8f0
-    SKD_METHOD TESTopicInfo* GetMatchingInfo(uint8_t* a2, Actor* a3, Actor* a4);         // sub_1403ef390
+    SKD_METHOD bool GetValidTopicInfos(clib::BSTArray<void>* outArr /* src: GUESS (medium) */, bool* outFlag /* src: GUESS (medium) */, Actor* viewerActor /* src: GUESS (medium) */, Actor* speakerActor /* src: GUESS (medium) */, bool allowAll /* src: GUESS (low) */, Struct_1403ef8f0* gateData /* src: GUESS (medium) */, Opaque_1403ef8f0_seen__p* seen__p); // sub_1403ef8f0
+    SKD_METHOD TESTopicInfo* GetMatchingInfo(uint8_t* allowMask /* src: GUESS (medium) */, Actor* viewer /* src: GUESS (medium) */, Actor* speaker /* src: GUESS (medium) */);         // sub_1403ef390
     SKD_METHOD void ResetTopics();                      // sub_1403efcb0
     SKD_METHOD bool GetHasSameOwnerQuest(TESTopic* rhs /* src: FO4_PDB */ /* src: GUESS (medium) */); // sub_1403efda0
     static SKD_METHOD void* InitSDM();                  // sub_1403efe80

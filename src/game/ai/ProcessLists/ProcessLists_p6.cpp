@@ -451,6 +451,7 @@ void ProcessLists::NullOutTargetRef(TESForm* gone /* src: GUESS (high) */, bool 
 }
 
 // sub_14077f8d0  name: ProcessLists::NullOutActorInCrimeList  // src: FO4_PDB (order: between 14077ece0 and 14077fb90; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1133, here 688)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14077f8d0 -- walk the 7 intrusive singly linked lists at this+0xb0..0xe8 (each list head is an inline node
 // {item, next}; the previous-node pointer is kept so removals can relink).  For every 0x78-byte item resolve its two
 // handle fields (+0xc and +8) to ref-counted objects.  Items that reference neither `who` nor each other-side
@@ -469,13 +470,13 @@ void ProcessLists::NullOutActorInCrimeList(TESForm* who /* src: GUESS (medium) *
             while (cur->next || cur->item) {
                 Struct_14077f8d0_item* item = (Struct_14077f8d0_item*)cur->item;  // src: GUESS (medium)
                 bool removed = false;  // src: GUESS (medium)
-                unsigned h1 = item->unk0C;  // src: GUESS (medium)
-                RefGuard g1;  // src: GUESS (medium)
-                BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h1, &g1.p);
-                unsigned h2 = item->unk08;  // src: GUESS (medium)
-                RefGuard g2;  // src: GUESS (medium)
-                BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h2, &g2.p);
-                if (g1.p != ((char*)who) && g2.p != (char*)who) {
+                unsigned primaryId = item->unk0C;  // src: GUESS (medium)
+                RefGuard primaryRef;  // src: GUESS (medium)
+                BSPointerHandleManagerInterface_GetSmartPointer_676c0(&primaryId, &primaryRef.p);
+                unsigned secondaryId = item->unk08;  // src: GUESS (medium)
+                RefGuard secondaryRef;  // src: GUESS (medium)
+                BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&secondaryId, &secondaryRef.p);
+                if (primaryRef.p != ((char*)who) && secondaryRef.p != (char*)who) {
                     if (who) {
                         if (who->formType == FormType::kActorCharacter) player = (Actor*)who;
                         if (player) {
@@ -783,19 +784,21 @@ char* ProcessLists::GetAliveActorList() {
 }
 
 // sub_14077ee70  name: ProcessLists::ToggleMovement  // src: FO4_PDB (ProcessLists::ToggleMovement; confidence: medium; stands at the same place in 1 paired function; size 1.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 bool ProcessLists::ToggleMovement() {
     SKD_FN(14077ee70);
     char* a = (char*)this;
-    unsigned char t1 = *(unsigned char*)(a + 0x1e5);
-    *(unsigned char*)(a + 0x1e5) = (unsigned char)((t1 == 0));
-    return (t1 == 0);
+    unsigned char previous = *(unsigned char*)(a + 0x1e5);
+    *(unsigned char*)(a + 0x1e5) = (unsigned char)((previous == 0));
+    return (previous == 0);
 }
 
 // sub_14077ee90  name: ProcessLists::ToggleAnimation  // src: FO4_PDB (ProcessLists::ToggleAnimation; confidence: medium; stands at the same place in 1 paired function; size 1.0)
+// locals: src: GUESS (confidence: high) (named from their use)
 bool ProcessLists::ToggleAnimation() {
     SKD_FN(14077ee90);
     char* a = (char*)this;
-    unsigned char t1 = *(unsigned char*)(a + 0x1e6);
-    *(unsigned char*)(a + 0x1e6) = (unsigned char)((t1 == 0));
-    return (t1 == 0);
+    unsigned char oldState = *(unsigned char*)(a + 0x1e6);
+    *(unsigned char*)(a + 0x1e6) = (unsigned char)((oldState == 0));
+    return (oldState == 0);
 }

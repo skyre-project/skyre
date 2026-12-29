@@ -753,21 +753,21 @@ char Script::HasKeywordConditionFunction(TESObjectREFR* self, BGSKeyword* keywor
 
 // sub_14033a2c0  name: Script::LocationHasKeywordConditionFunction  // src: EXE (script command table entry 142089a30 "LocationHasKeyword": its condition function)
 // static
-char Script::LocationHasKeywordConditionFunction(TESObjectREFR* self, BGSKeyword* a2, void* a3, unsigned long long* a4) {
+char Script::LocationHasKeywordConditionFunction(TESObjectREFR* self, BGSKeyword* keyword /* src: GUESS (high) */, void* a3, unsigned long long* result /* src: GUESS (high) */) {
     SKD_FN(14033a2c0);
-    *a4 = 0;
+    *result = 0;
     if (self) {
         BGSLocation* v = self->GetCurrentLocation();
         if (v) {
-            if (a2) {
+            if (keyword) {
                 BGSKeywordForm* o = &static_cast<BGSKeywordForm&>(*v);
-                if (o->HasKeyword(a2))
-                    *a4 = 0x3FF0000000000000ULL;
+                if (o->HasKeyword(keyword))
+                    *result = 0x3FF0000000000000ULL;
             }
         }
     }
     if (*(char*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x600))
-        ConsoleLog_PrintLine(g_pConsoleLog, "LocationHasKeyword >> %0.2f", *(double*)a4);
+        ConsoleLog_PrintLine(g_pConsoleLog, "LocationHasKeyword >> %0.2f", *(double*)result);
     return 1;
 }
 
@@ -886,6 +886,7 @@ char Script::GetGraphVariableFloatConditionFunction(TESObjectREFR* self, char* q
 }
 
 // sub_140350a40  name: Script::SetAngleBase  // src: FO4_PDB (?SetAngleBase@Script@@SAXPEAVTESObjectREFR@@DM@Z, matched within its source file (tools: small pool), confidence: medium: score 17.2, gap 8.1)
+// locals: src: GUESS (confidence: low) (named from their use)
 // static
 void Script::SetAngleBase_140350a40(TESObjectREFR* self, char axis /* src: GUESS (high) */, float deg /* src: GUESS (high) */) {
     SKD_FN(140350a40);
@@ -902,16 +903,16 @@ void Script::SetAngleBase_140350a40(TESObjectREFR* self, char axis /* src: GUESS
             unsigned char matrixBuf[48];  // src: GUESS (medium)
             // copy the 9-dword matrix block from the rotated node into the child transform
             Struct_1402da3d0* matrixSrc = self->GetOrientation((Struct_1402da3d0*)matrixBuf);  // src: GUESS (medium)
-            unsigned int w1 = ((unsigned int*)matrixSrc)[1], w2 = ((unsigned int*)matrixSrc)[2], w3 = ((unsigned int*)matrixSrc)[3];  // src: GUESS (low)
+            unsigned int matrixWordA = ((unsigned int*)matrixSrc)[1], w2 = ((unsigned int*)matrixSrc)[2], w3 = ((unsigned int*)matrixSrc)[3];  // src: GUESS (low)
             child->unk48 = ((unsigned int*)matrixSrc)[0];
-            child->unk4C = w1;
+            child->unk4C = matrixWordA;
             child->unk50 = w2;
             child->unk54 = w3;
-            w1 = ((unsigned int*)matrixSrc)[5];
+            matrixWordA = ((unsigned int*)matrixSrc)[5];
             w2 = ((unsigned int*)matrixSrc)[6];
             w3 = ((unsigned int*)matrixSrc)[7];
             child->unk58 = matrixSrc->unk10;
-            child->unk5C = w1;
+            child->unk5C = matrixWordA;
             child->unk60 = w2;
             child->unk64 = w3;
             child->unk68 = matrixSrc->unk20;

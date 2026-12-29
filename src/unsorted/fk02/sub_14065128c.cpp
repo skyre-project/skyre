@@ -3,6 +3,6 @@
 #include "types/PlayerSleepWaitMovementControllerAdapter.h"
 extern "C" PlayerSleepWaitMovementControllerAdapter* PlayerSleepWaitMovementControllerAdapter_delete_50fe0(void* a1, char a2);  // 140650fe0
 
-extern "C" PlayerSleepWaitMovementControllerAdapter* sub_14065128c(char* a1, char a2) {
-    return PlayerSleepWaitMovementControllerAdapter_delete_50fe0(a1 - 8, a2);
+extern "C" PlayerSleepWaitMovementControllerAdapter* sub_14065128c(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return PlayerSleepWaitMovementControllerAdapter_delete_50fe0(subobject - 8, deleteFlags);
 }

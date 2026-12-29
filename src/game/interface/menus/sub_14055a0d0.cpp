@@ -49,6 +49,7 @@ struct OwnerRelease {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_14055a0d0() {
     int result;  // src: GUESS (high) returned value, written through ownerGuard.out
     if (g_BSAudioManager_flag) {
@@ -90,16 +91,16 @@ extern "C" int sub_14055a0d0() {
             float delta2 = *(float*)fAudioRumbleBigExponent_audio - penalty;  // src: GUESS (low)
             float clamped2 = delta2 > *(float*)kFloat_0p01_copy3 ? delta2 : *(float*)kFloat_0p01_copy3;  // src: GUESS (low)
             float pow2 = crt_powf(*(float*)g_BSAudioManager_InitAudioPlatform_data_2, clamped2);  // src: GUESS (low)
-            float x2 = 0.0f;  // src: GUESS (low) first output value
+            float smallRumble = 0.0f;  // src: GUESS (low) first output value
             if (!(pow1 < *(float*)fAudioRumbleSmallDeadZone_audio))
-                x2 = (*(float*)fAudioRumbleSmallLerpMax_audio - *(float*)fAudioRumbleSmallLerpMin_audio) * pow1 + *(float*)fAudioRumbleSmallLerpMin_audio;
-            float x6 = pow2;  // src: GUESS (low) second output value
+                smallRumble = (*(float*)fAudioRumbleSmallLerpMax_audio - *(float*)fAudioRumbleSmallLerpMin_audio) * pow1 + *(float*)fAudioRumbleSmallLerpMin_audio;
+            float bigRumble = pow2;  // src: GUESS (low) second output value
             if (pow2 < *(float*)fAudioRumbleBigDeadZone_audio)
-                x2 = 0.0f;
+                smallRumble = 0.0f;
             else
-                x6 = (*(float*)fAudioRumbleBigLerpMax_audio - *(float*)fAudioRumbleBigLerpMin_audio) * pow2 + *(float*)fAudioRumbleBigLerpMin_audio;
-            Rumble_ModifyContinuous(*(int*)g_BSAudioManager_InitAudioPlatform_int, x2);
-            Rumble_ModifyContinuous(*(int*)g_BSAudioManager_InitAudioPlatform_int_2, x6);
+                bigRumble = (*(float*)fAudioRumbleBigLerpMax_audio - *(float*)fAudioRumbleBigLerpMin_audio) * pow2 + *(float*)fAudioRumbleBigLerpMin_audio;
+            Rumble_ModifyContinuous(*(int*)g_BSAudioManager_InitAudioPlatform_int, smallRumble);
+            Rumble_ModifyContinuous(*(int*)g_BSAudioManager_InitAudioPlatform_int_2, bigRumble);
         }
     }
     return result;

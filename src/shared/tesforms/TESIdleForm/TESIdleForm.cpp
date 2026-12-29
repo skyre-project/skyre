@@ -632,10 +632,10 @@ bool TESIdleForm::SetFormEditorID(const char* str /* src: GUESS (high) */) {
 
 // sub_1403b8200  name: TESIdleForm::~TESIdleForm  // src: COMMONLIB (vtable slot 0x0: ~TESIdleForm() override)
 // sub_1403b8200: calls sub_1403b6a20(this); if (flags & 1) sub_1415a743c(this, 0x68); returns this.
-TESIdleForm* TESIdleForm::DeletingDtor(unsigned int a2) {
+TESIdleForm* TESIdleForm::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1403b8200);
     this->ReleaseMembers();
-    if (a2 & 1)
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0x68);
     return this;
 }
@@ -873,12 +873,13 @@ unsigned int TESIdleForm::GetChildCount() {
 }
 
 // sub_1403b7b80  name: TESIdleForm::GetChildByIndex  // src: FO4_PDB (TESIdleForm::GetChildByIndex; confidence: medium; stands at the same place in 1 paired function; size 1.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 unsigned int TESIdleForm::GetChildByIndex() {
     SKD_FN(1403b7b80);
     char* a = (char*)this;
-    char* t1 = *(char**)(a + 0x30);
-    if ((unsigned long long)(unsigned long long)(t1) != 0) {
-        return ((unsigned int (*)(char*))NiFormArray_GetFormAt)(t1);
+    char* childArray = *(char**)(a + 0x30);
+    if ((unsigned long long)(unsigned long long)(childArray) != 0) {
+        return ((unsigned int (*)(char*))NiFormArray_GetFormAt)(childArray);
     }
     return 0;
 }

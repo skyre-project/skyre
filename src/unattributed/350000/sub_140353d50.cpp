@@ -11,11 +11,11 @@ extern "C" bool Script_ParseParameters(void* params, const char* data, void* off
 extern "C" char Script_GetItemCountConditionFunction(TESObjectREFR* a, TESForm* b, void* c, void* d);  // 140331740
 
 // Calls sub_140344ca0 with a local out-slot; on success forwards the parsed value to sub_140331740.
-extern "C" char sub_140353d50(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* arg3 /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* script /* src: GUESS (medium) */, double* ctx /* src: GUESS (medium) */, unsigned* off /* src: GUESS (medium) */) {
+extern "C" char sub_140353d50(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* script /* src: GUESS (medium) */, double* ctx /* src: GUESS (medium) */, unsigned* off /* src: GUESS (medium) */) {
     long long parsedValue[1];  // src: GUESS (medium) out-slot filled by ParseParameters
     parsedValue[0] = 0;
-    char parsed = Script_ParseParameters(self, (char*)data, off, arg3, a4, a5, script, parsedValue);  // src: GUESS (medium)
+    char parsed = Script_ParseParameters(self, (char*)data, off, reference, secondRef, scriptObj, script, parsedValue);  // src: GUESS (medium)
     if (!parsed)
         return parsed;
-    return Script_GetItemCountConditionFunction(arg3, (TESForm*)parsedValue[0], 0, ctx);  // src: GUESS (low)
+    return Script_GetItemCountConditionFunction(reference, (TESForm*)parsedValue[0], 0, ctx);  // src: GUESS (low)
 }

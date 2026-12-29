@@ -253,10 +253,10 @@ NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr::Construct() {
 }
 
 // sub_140fc0d70  name: NiPSysModifierFloatCtlr::`scalar deleting destructor'  // src: LE_MAP (??_GNiPSysModifierFloatCtlr@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: NiPSysModifierFloatCtlr::~NiPSysModifierFloatCtlr (src: FNV_XBOX_PDB))
-NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr::DeletingDtor(unsigned int a2) {
+NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140fc0d70);
     ((NiPSysModifierCtlr*)this)->Destruct();
-    if (a2 & 1)
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0x60);
     return this;
 }

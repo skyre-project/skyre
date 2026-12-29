@@ -166,40 +166,41 @@ BSGamerProfile* BSGamerProfile::DeletingDtor(unsigned int deleteFlag /* src: GUE
 }
 
 // sub_140d02b90  name: BSGamerProfile::ProcessEvent  // src: GUESS (confidence: high) (by vtable slot: slot 0x1 of BSTEventSink<BSSaveDataEvent>; 2 of 2 other functions with a known name in this slot have it)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d02b90: handles network/BGS packet type 3 (stream payload dispatch and event enqueue)
-BSEventNotifyControl BSGamerProfile::ProcessEvent_140d02b90(char* a2) {
+BSEventNotifyControl BSGamerProfile::ProcessEvent_140d02b90(char* event /* src: GUESS (medium) */) {
     SKD_FN(140d02b90);
-    if (BSSaveDataEvent_GetKind(sub_14159b4e0(a2)) == 3) {
-        PacketHeader24 hdr = *(PacketHeader24*)sub_14159b4e0(a2);
-        unsigned short v6 = sub_14159b400(hdr.data);
-        unsigned short v8 = 0;
-        unsigned short v7 = BSSaveDataEvent_GetResult(hdr.data);
-        if (v7 == 0) {
-            v8 = 2;
-        } else if (v7 == 1) {
-            v8 = 1;
+    if (BSSaveDataEvent_GetKind(sub_14159b4e0(event)) == 3) {
+        PacketHeader24 hdr = *(PacketHeader24*)sub_14159b4e0(event);
+        unsigned short operation = sub_14159b400(hdr.data);
+        unsigned short resultCode = 0;
+        unsigned short result = BSSaveDataEvent_GetResult(hdr.data);
+        if (result == 0) {
+            resultCode = 2;
+        } else if (result == 1) {
+            resultCode = 1;
         }
 
-        unsigned short v9 = 2;
-        unsigned short v10 = sub_14159b4f0(a2);
-        if (v10 != 0) {
-            if (v10 == 1) {
-                v9 = 2;
-            } else if (v10 == 2) {
-                v9 = (sub_14159b500(a2) == 1) ? 3 : 2;
+        unsigned short eventKind = 2;
+        unsigned short subKind = sub_14159b4f0(event);
+        if (subKind != 0) {
+            if (subKind == 1) {
+                eventKind = 2;
+            } else if (subKind == 2) {
+                eventKind = (sub_14159b500(event) == 1) ? 3 : 2;
             }
-            if (BSSaveDataEvent_GetResult(hdr.data) == 0 && v9 == 3 && v6 == 3) {
+            if (BSSaveDataEvent_GetResult(hdr.data) == 0 && eventKind == 3 && operation == 3) {
                 this->vf5();
                 return BSEventNotifyControl::kContinue;
             }
         } else {
-            v9 = 1;
-            if (v8 != 1 && v8 == 2) {
-                v8 = 2;
-                StreamHolder sh(a2);
+            eventKind = 1;
+            if (resultCode != 1 && resultCode == 2) {
+                resultCode = 2;
+                StreamHolder sh(event);
                 Opaque_140d02b90_buf* buf = (Opaque_140d02b90_buf*)((BSSaveDataSystemUtilityFile*)sh.p)->QBuffer();  // class: GUESS (confidence: medium) (read, not recorded)
                 unsigned int len = ((BSSaveDataSystemUtilityFile*)sh.p)->GetSize();  // class: GUESS (confidence: medium) (read, not recorded)
-                if (v6 == 1) {
+                if (operation == 1) {
                     Opaque_140d02b90_s* s = (Opaque_140d02b90_s*)sh.p;
                     INISettingCollection* mgr = SettingT_INIPrefSettingCollection_InitCollection();
                     {
@@ -210,14 +211,14 @@ BSEventNotifyControl BSGamerProfile::ProcessEvent_140d02b90(char* a2) {
                         *(char*)&mgr->subKey = 0;
                         mgr->handle = nullptr;
                     }
-                } else if (v6 == 2) {
+                } else if (operation == 2) {
                     EmptyFunction_ef3a0(ControlMap_pInstance, buf, len);
                 }
             }
         }
 
         char evt[8];
-        sub_140cfac30(evt, (char*)(uintptr_t)v8, (char*)(uintptr_t)v6, (char*)(uintptr_t)v9);
+        sub_140cfac30(evt, (char*)(uintptr_t)resultCode, (char*)(uintptr_t)operation, (char*)(uintptr_t)eventKind);
         BSTEventSource_SendEvent_03100(&this->profileEventSource, evt);
     }
     return BSEventNotifyControl::kContinue;

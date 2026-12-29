@@ -168,22 +168,22 @@ __int64 CursorMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */)
 }
 
 // sub_14092a1a0  name: CursorMenu::CanProcess  // src: COMMONLIB (vtable slot 0x1: bool CanProcess(InputEvent* a_event) override)
-// sub_14092a1a0: vcall a2->vtbl[+0x10](a2); return *(qword*)result == *(qword*)((char*)DAT_1432048d0 + 0x180)
-bool CursorMenu::CanProcess(ButtonEvent* a2) {
+// sub_14092a1a0: vcall event->vtbl[+0x10](event); return *(qword*)result == *(qword*)((char*)DAT_1432048d0 + 0x180)
+bool CursorMenu::CanProcess(ButtonEvent* event /* src: GUESS (high) */) {
     SKD_FN(14092a1a0);
     CursorMenu* menu /* src: GUESS (low) */ = this;  // src: GUESS (confidence: low) (read off the code: menu -> CursorMenu)
     UserEvents* cursorGlobals = g_pUserEvents;  // src: GUESS (low)
-    s64* userEventStr = (s64*)a2->QUserEvent();  // src: GUESS (medium)
+    s64* userEventStr = (s64*)event->QUserEvent();  // src: GUESS (medium)
     return *userEventStr == (long long)cursorGlobals->cursor.data;
 }
 
 // sub_14092a1d0  name: CursorMenu::ProcessMouseMove  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x6 of MenuEventHandler; CommonLib's name; its number is 0x4: this build has two more slots here, the order follows from the event types the functions read)
 // sub_14092a1d0: pass the global pointer DAT_143210e38 to sub_14117a340, return 1.
 // locals: src: GUESS (confidence: medium) (named from their use)
-char CursorMenu::ProcessMouseMove(Struct_14092a1d0* a2) {
+char CursorMenu::ProcessMouseMove(Struct_14092a1d0* mouseEvent /* src: GUESS (medium) */) {
     SKD_FN(14092a1d0);
     CursorMenu* cursorMenu = this;
-    MenuCursor_UpdatePosition(g_UIManager_ctor_pMenuCursorState, a2);
+    MenuCursor_UpdatePosition(g_UIManager_ctor_pMenuCursorState, mouseEvent);
     return 1;
 }
 

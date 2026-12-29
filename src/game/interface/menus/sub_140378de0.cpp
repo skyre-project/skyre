@@ -20,9 +20,9 @@ struct Guard10 {
 };
 }
 
-extern "C" char sub_140378de0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* arg3 /* src: GUESS (low) */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* unused7 /* src: GUESS (low) */, int* auiOffset /* name src: FO4_PDB */) {
+extern "C" char sub_140378de0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* targetRef /* src: GUESS (low) */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* unused7 /* src: GUESS (low) */, int* auiOffset /* name src: FO4_PDB */) {
     char text[280];  // src: GUESS (medium) formatted-input buffer filled by the parser
-    char parsed = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, arg3, apContainer, apScript, apScriptLocals, text);  // src: GUESS (low)
+    char parsed = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, targetRef, apContainer, apScript, apScriptLocals, text);  // src: GUESS (low)
     if (parsed) {
         {
             Guard10 g;  // src: GUESS (medium) temp string holder released by its destructor

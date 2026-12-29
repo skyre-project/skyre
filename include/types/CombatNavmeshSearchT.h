@@ -173,7 +173,7 @@ struct CombatNavmeshSearchT {
     SKD_METHOD unsigned int Search_CombatPathingGoalPolicyFlee(); // sub_1408a27a0
     SKD_METHOD void* GetGoalPolicy_CombatPathingGoalPolicyFlee(int expected /* src: GUESS (low) */); // sub_1408a2890
     SKD_METHOD __int64 GetSearchPolicy_CombatPathingGoalPolicyFlee(int expected /* src: GUESS (low) */); // sub_1408a28e0
-    SKD_METHOD char GetNodeConnections_CombatPathingGoalPolicyFlee(char* a2, uint32_t* a3); // sub_1408a2930
+    SKD_METHOD char GetNodeConnections_CombatPathingGoalPolicyFlee(char* curNode /* src: GUESS (medium) */, uint32_t* openList /* src: GUESS (medium) */); // sub_1408a2930
     SKD_METHOD unsigned IsGoalNode_CombatPathingGoalPolicyFlee(char* candidate__p /* src: GUESS (medium) */); // sub_1408a3090
     SKD_METHOD CombatNavmeshSearchT* DeletingDtor_CombatPathingGoalPolicyFlee(unsigned int flags /* src: GUESS (medium) */); // sub_1408a3120
     SKD_METHOD void* AddStartNode_CombatPathingGoalPolicyFindHideCover(CombatNavSearchSource* src /* src: GUESS (medium) */, float prio /* src: GUESS (medium) */); // sub_1408a3160
@@ -241,7 +241,7 @@ struct CombatNavmeshSearchT {
     SKD_METHOD void* ResetState();                      // sub_1404f0a60
     SKD_METHOD void RebuildPathSegments();              // sub_1408e1ff0
     SKD_METHOD long long Destruct_140860940();          // sub_140860940
-    SKD_METHOD char ProcessNextSearch(NavmeshPathResult* arg2 /* src: GUESS (low) */, Struct_1404f01e0* arg3 /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_1404e8bd0
+    SKD_METHOD char ProcessNextSearch(NavmeshPathResult* pathResult /* src: GUESS (low) */, Struct_1404f01e0* hitList /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_1404e8bd0
     SKD_METHOD float* UpdateOrAddNode(long long key, CombatNavSearchSource* src, float prio, float extra); // sub_1404e9880
     SKD_METHOD char* CopyFrom(void* src__p);            // sub_1408e1f70
 };

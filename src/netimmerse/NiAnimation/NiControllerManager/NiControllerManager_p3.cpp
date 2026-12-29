@@ -1147,6 +1147,7 @@ char NiControllerManager::HasSequence(void* const* nameKey /* src: GUESS (medium
 }
 
 // sub_140f51d80  name: NiControllerManager::TransitionSequences  // src: GUESS (confidence: medium) (looks up two sequences by name in stringMap, activates source at timeA and destination at 1-timeA as)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Scatter table dual lookup and blend state transition
 bool NiControllerManager::TransitionSequences(void* const* keyA /* src: GUESS (medium) */, void* const* keyB /* src: GUESS (medium) */, float timeA /* src: GUESS (low) */, char blendFlag /* src: GUESS (low) */, float weight /* src: GUESS (low) */) {
     SKD_FN(140f51d80);
@@ -1155,35 +1156,35 @@ bool NiControllerManager::TransitionSequences(void* const* keyA /* src: GUESS (m
     bool found = false;  // src: GUESS (high)
 
     {
-        StrGuard k1(keyA);
-        unsigned h1;
-        BSCRC32_CRC_8Bytes(&h1, (unsigned long long)k1.p);
+        StrGuard firstKey(keyA);
+        unsigned firstHash;
+        BSCRC32_CRC_8Bytes(&firstHash, (unsigned long long)firstKey.p);
 
         Entry* table = (Entry*)this->stringMap.entries;
         if (table) {
-            Entry* e1 = &table[h1 & (this->stringMap.capacity - 1)];
-            if (e1->next) {
-                while (e1->key != (unsigned long long)k1.p) {
-                    e1 = e1->next;
-                    if (e1 == (Entry*)this->stringMap.sentinel)
+            Entry* firstEntry = &table[firstHash & (this->stringMap.capacity - 1)];
+            if (firstEntry->next) {
+                while (firstEntry->key != (unsigned long long)firstKey.p) {
+                    firstEntry = firstEntry->next;
+                    if (firstEntry == (Entry*)this->stringMap.sentinel)
                         goto done_lookup;
                 }
-                val1 = (NiControllerSequence*)e1->val;
+                val1 = (NiControllerSequence*)firstEntry->val;
                 {
-                    StrGuard k2(keyB);
-                    unsigned h2;
-                    BSCRC32_CRC_8Bytes(&h2, (unsigned long long)k2.p);
+                    StrGuard secondKey(keyB);
+                    unsigned secondHash;
+                    BSCRC32_CRC_8Bytes(&secondHash, (unsigned long long)secondKey.p);
 
                     Entry* table2 = (Entry*)this->stringMap.entries;
                     if (table2) {
-                        Entry* e2 = &table2[h2 & (this->stringMap.capacity - 1)];
-                        if (e2->next) {
-                            while (e2->key != (unsigned long long)k2.p) {
-                                e2 = e2->next;
-                                if (e2 == (Entry*)this->stringMap.sentinel)
+                        Entry* secondEntry = &table2[secondHash & (this->stringMap.capacity - 1)];
+                        if (secondEntry->next) {
+                            while (secondEntry->key != (unsigned long long)secondKey.p) {
+                                secondEntry = secondEntry->next;
+                                if (secondEntry == (Entry*)this->stringMap.sentinel)
                                     goto done_k2;
                             }
-                            val2 = (NiControllerSequence*)e2->val;
+                            val2 = (NiControllerSequence*)secondEntry->val;
                             found = true;
                         }
                     }
@@ -1213,6 +1214,7 @@ char NiControllerManager::StopSum(void* first /* src: GUESS (low) */, void* seco
 }
 
 // sub_140f4f760  name: NiControllerManager::IsEqual  // src: COMMONLIB (vtable slot 0x1c: bool IsEqual(NiObject* a_object) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f4f760: compares two objects (base check, hash map of BSFixedString->obj via vfunc +0xE0, and array of obj pointers at +0x50/+0x5A)
 bool NiControllerManager::IsEqual(NiObject* object) {
     SKD_FN(140f4f760);
@@ -1257,19 +1259,19 @@ bool NiControllerManager::IsEqual(NiObject* object) {
         if (!tbl2)
             return false;
 
-        MapEntry* e2 = tbl2 + (hash & (((Struct_140f4f760_object*)object)->unk7C - 1));
-        if (!e2->next)
+        MapEntry* otherEntry = tbl2 + (hash & (((Struct_140f4f760_object*)object)->unk7C - 1));
+        if (!otherEntry->next)
             return false;
 
         MapEntry* sentinel = (MapEntry*)((Struct_140f4f760_object*)object)->unk88;
-        while (e2->key != k.data) {
-            e2 = e2->next;
-            if (e2 == sentinel)
+        while (otherEntry->key != k.data) {
+            otherEntry = otherEntry->next;
+            if (otherEntry == sentinel)
                 return false;
         }
 
         typedef bool (*EqFn)(void*, void*);
-        if (!(*(EqFn*)(*(char**)val + 0xE0))(val, e2->val))
+        if (!(*(EqFn*)(*(char**)val + 0xE0))(val, otherEntry->val))
             return false;
 
         do {
@@ -1278,14 +1280,14 @@ bool NiControllerManager::IsEqual(NiObject* object) {
     }
 
     while (i < this->sequenceArray.freeIdx) {
-        Struct_140f4f760_p1* p1 = (Struct_140f4f760_p1*)((void**)*(void**)&this->sequenceArray.data)[i];
-        void* p2 = ((void**)((Struct_140f4f760_object*)object)->unk50)[i];
-        if (p1 && p2) {
+        Struct_140f4f760_p1* ownSequence = (Struct_140f4f760_p1*)((void**)*(void**)&this->sequenceArray.data)[i];
+        void* otherSequence = ((void**)((Struct_140f4f760_object*)object)->unk50)[i];
+        if (ownSequence && otherSequence) {
             typedef bool (*EqFn)(void*, void*);
-            if (!(*(EqFn*)(p1->unk00)->unkE0)(p1, p2))
+            if (!(*(EqFn*)(ownSequence->unk00)->unkE0)(ownSequence, otherSequence))
                 return false;
         } else {
-            if (p1 != p2)
+            if (ownSequence != otherSequence)
                 return false;
         }
         ++i;
@@ -1498,6 +1500,7 @@ __int64 NiControllerManager::BlendFromPose_140f51bd0(NiControllerSequence* node 
 }
 
 // sub_140f52020  name: NiControllerManager::SetSumWeight  // src: FO4_PDB (?SetSumWeight@NiControllerManager@@QEAA_NAEBVBSFixedString@@0M@Z, matched within its source file (tools: small pool), confidence: medium: score 11.9, gap 4.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Scatter table dual lookup and clamped complementary weight assignment
 char NiControllerManager::SetSumWeight(void* const* key1 /* src: GUESS (medium) */, void* const* key2 /* src: GUESS (medium) */, float weight /* src: GUESS (medium) */) {
     SKD_FN(140f52020);
@@ -1507,33 +1510,33 @@ char NiControllerManager::SetSumWeight(void* const* key1 /* src: GUESS (medium) 
     unsigned hash;  // src: GUESS (medium) (hash output of CRC32 for the key)
 
     {
-        StrGuard_140f52020 k1(key1);  // src: GUESS (medium) (first key string guard)
-        ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, (unsigned long long)k1.p);
+        StrGuard_140f52020 firstKey(key1);  // src: GUESS (medium) (first key string guard)
+        ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, (unsigned long long)firstKey.p);
 
         Entry_140f52020* table = (Entry_140f52020*)this->stringMap.entries;  // src: GUESS (medium) (bucket array of the scatter table)
         if (table) {
-            Entry_140f52020* e1 = &table[hash & (this->stringMap.capacity - 1)];  // src: GUESS (medium) (bucket walk for key1)
-            if (e1->next) {
-                while (e1->key != (unsigned long long)k1.p) {
-                    e1 = e1->next;
-                    if (e1 == (Entry_140f52020*)this->stringMap.sentinel)
+            Entry_140f52020* firstEntry = &table[hash & (this->stringMap.capacity - 1)];  // src: GUESS (medium) (bucket walk for key1)
+            if (firstEntry->next) {
+                while (firstEntry->key != (unsigned long long)firstKey.p) {
+                    firstEntry = firstEntry->next;
+                    if (firstEntry == (Entry_140f52020*)this->stringMap.sentinel)
                         goto done_lookup;
                 }
-                seq1 = (Struct_140f52020_seq1*)e1->val;
+                seq1 = (Struct_140f52020_seq1*)firstEntry->val;
                 {
-                    StrGuard_140f52020 k2(key2);  // src: GUESS (medium) (second key string guard)
-                    ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, (unsigned long long)k2.p);
+                    StrGuard_140f52020 secondKey(key2);  // src: GUESS (medium) (second key string guard)
+                    ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, (unsigned long long)secondKey.p);
 
                     Entry_140f52020* table2 = (Entry_140f52020*)this->stringMap.entries;  // src: GUESS (medium) (bucket array, second lookup)
                     if (table2) {
-                        Entry_140f52020* e2 = &table2[hash & (this->stringMap.capacity - 1)];  // src: GUESS (medium) (bucket walk for key2)
-                        if (e2->next) {
-                            while (e2->key != (unsigned long long)k2.p) {
-                                e2 = e2->next;
-                                if (e2 == (Entry_140f52020*)this->stringMap.sentinel)
+                        Entry_140f52020* secondEntry = &table2[hash & (this->stringMap.capacity - 1)];  // src: GUESS (medium) (bucket walk for key2)
+                        if (secondEntry->next) {
+                            while (secondEntry->key != (unsigned long long)secondKey.p) {
+                                secondEntry = secondEntry->next;
+                                if (secondEntry == (Entry_140f52020*)this->stringMap.sentinel)
                                     goto done_k2;
                             }
-                            seq2 = (Struct_140f52020_seq2*)e2->val;
+                            seq2 = (Struct_140f52020_seq2*)secondEntry->val;
                             found = true;
                         }
                     }
@@ -1708,6 +1711,7 @@ void NiControllerManager::RemoveSequence_140f50400(void* request__p) {
 }
 
 // sub_140f517e0  name: NiControllerManager::UpdateCumulativeInterpolator  // src: GUESS (confidence: low) (gated on the cumulative flag; finds the first sequence's owner controller, then writes sentinel-filt)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Walks handle list, resolves interface, and copies sentinel-filtered float fields from a2 into target record.
 void NiControllerManager::UpdateCumulativeInterpolator(void* record__p) {
     SKD_FN(140f517e0);
@@ -1746,17 +1750,17 @@ void NiControllerManager::UpdateCumulativeInterpolator(void* record__p) {
                         if (ok) targetRec = (Struct_140f517e0_targetRec*)interp;
                         if (targetRec) {
                             // DAT_1417f4248 is the "unset" sentinel; sentinel fields in the record are not copied.
-                            float f0 = record->unk00;  // src: GUESS (low)
-                            if (f0 != kFloat_NegMax) {
-                                targetRec->unk48 = f0;
+                            float startValue = record->unk00;  // src: GUESS (low)
+                            if (startValue != kFloat_NegMax) {
+                                targetRec->unk48 = startValue;
                                 targetRec->unk4C = record->unk04;
                                 targetRec->unk50 = record->unk08;
                             }
                             if (record->unk10 != kFloat_NegMax)
                                 _mm_storeu_ps(&((Struct_140f517e0_targetRec_2*)targetRec)->unk54, _mm_loadu_ps((float*)&record->unk0C));
-                            float f1 = record->unk1C;  // src: GUESS (low)
-                            if (f1 != kFloat_NegMax)
-                                targetRec->unk64 = f1;
+                            float weightValue = record->unk1C;  // src: GUESS (low)
+                            if (weightValue != kFloat_NegMax)
+                                targetRec->unk64 = weightValue;
                             targetRec->unk70 = 1;
                         }
                     }

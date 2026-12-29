@@ -4,6 +4,6 @@
 struct MovementPlannerAgentDirectControl;
 extern "C" MovementPlannerAgentDirectControl* MovementPlannerAgentDirectControl_delete_a7d20(MovementPlannerAgentDirectControl* a1, char a2);  // 1407a7d20
 
-extern "C" MovementPlannerAgentDirectControl* sub_1407a7d0c(char* a1, char a2) {
-    return MovementPlannerAgentDirectControl_delete_a7d20((MovementPlannerAgentDirectControl*)(a1 - 0x18), a2);
+extern "C" MovementPlannerAgentDirectControl* sub_1407a7d0c(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return MovementPlannerAgentDirectControl_delete_a7d20((MovementPlannerAgentDirectControl*)(subobject - 0x18), deleteFlags);
 }

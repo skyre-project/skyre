@@ -53,6 +53,7 @@ static_assert(sizeof(Struct_1414dd140_dst) == 0x10, "Struct_1414dd140_dst layout
 }
 
 // sub_1414dcff0  name: BSScript::Internal::VDescTable::VDescTable  // src: LE_MAP (??0VDescTable@Internal@BSScript@@QAE@II@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void* BSScript__Internal__VDescTable::VDescTable(unsigned short firstCount /* src: GUESS (medium) */, unsigned short secondCount /* src: GUESS (medium) */) {
     SKD_FN(1414dcff0);
     BSScript__Internal__VDescTable* self /* src: GUESS (medium) */ = this;
@@ -67,11 +68,11 @@ void* BSScript__Internal__VDescTable::VDescTable(unsigned short firstCount /* sr
             u64 hi;  // src: GUESS (low) high half of 16-byte multiply
             unsigned long long lo = _umul128(0x10, count, &hi);
             u64 sz = hi ? 0xFFFFFFFFFFFFFFFFULL : lo;  // src: GUESS (low) saturating byte size
-            u64 sz2 = sz + 8;  // src: GUESS (medium) size plus count header
-            if (sz2 < sz) sz2 = 0xFFFFFFFFFFFFFFFFULL;  // overflow guard
+            u64 allocBytes = sz + 8;  // src: GUESS (medium) size plus count header
+            if (allocBytes < sz) allocBytes = 0xFFFFFFFFFFFFFFFFULL;  // overflow guard
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_1414dcff0_block* block = (Struct_1414dcff0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz2, 0, 0);  // src: GUESS (medium) allocation with count header
+            Struct_1414dcff0_block* block = (Struct_1414dcff0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocBytes, 0, 0);  // src: GUESS (medium) allocation with count header
             if (block) {
                 block->unk00 = (void*)count;  // count header precedes the element array
                 data = &block->unk08;

@@ -3,6 +3,6 @@
 struct _A0x3b91968a__DejaGFxLogger;
 extern "C" void* GFxState_dtor_72460(_A0x3b91968a__DejaGFxLogger* a1, char a2);  // 141172460
 
-extern "C" void** sub_1411724dc(char* a1, char a2) {
-    return (void**)GFxState_dtor_72460((_A0x3b91968a__DejaGFxLogger*)(a1 - 0x18), a2);
+extern "C" void** sub_1411724dc(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return (void**)GFxState_dtor_72460((_A0x3b91968a__DejaGFxLogger*)(subobject - 0x18), deleteFlags);
 }

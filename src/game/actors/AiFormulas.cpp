@@ -381,19 +381,19 @@ float AiFormulas::CalcBleedoutTimer(float health /* src: GUESS (medium) */, floa
 }
 
 // sub_14041dce0  name: AiFormulas::ApplySpeechCraftFavorModifier  // src: FO4_PDB (AiFormulas::ApplySpeechCraftFavorModifier, exact hash of the masked bytes, unique on both sides)
-// sub_14041dce0: linear interpolation between DAT_1420a1438 and DAT_1420a1420 by a2 * 0.01f, scaled by a1
+// sub_14041dce0: linear interpolation between DAT_1420a1438 and DAT_1420a1420 by favorPercent * 0.01f, scaled by baseValue
 // static
-float AiFormulas::ApplySpeechCraftFavorModifier(float a1, float a2) {
+float AiFormulas::ApplySpeechCraftFavorModifier(float baseValue /* src: GUESS (medium) */, float favorPercent /* src: GUESS (medium) */) {
     SKD_FN(14041dce0);
-    return ((fSpeechcraftFavorMin - fSpeechcraftFavorMax) * (a2 * 0.01f) + fSpeechcraftFavorMax) * a1;
+    return ((fSpeechcraftFavorMin - fSpeechcraftFavorMax) * (favorPercent * 0.01f) + fSpeechcraftFavorMax) * baseValue;
 }
 
 // sub_14041d510  name: AiFormulas::GetFollowRadiusStartMoving  // src: FO4_PDB (order: between 14041d3f0 and 14041d860; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 24, here 24)
-// sub_14041d510: returns a1 + DAT_1420a0d90 * 0.5f
+// sub_14041d510: returns baseRadius + DAT_1420a0d90 * 0.5f
 // static
-float AiFormulas::GetFollowRadiusStartMoving(float a1) {
+float AiFormulas::GetFollowRadiusStartMoving(float baseRadius /* src: GUESS (high) */) {
     SKD_FN(14041d510);
-    return (fFollowMatchSpeedZoneWidth * 0.5f) + a1;
+    return (fFollowMatchSpeedZoneWidth * 0.5f) + baseRadius;
 }
 
 // sub_14041d550  name: AiFormulas::GetFollowRadiusWalk  // src: FO4_PDB (AiFormulas::GetFollowRadiusWalk, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 1.0; callees same 0, other 0)
@@ -404,16 +404,17 @@ float AiFormulas::GetFollowRadiusWalk(float scale /* src: GUESS (low) */) {
 }
 
 // sub_14041dae0  name: AiFormulas::ComputeRandomSandboxSubProcessDuration  // src: FO4_PDB (order: between 14041d990 and 14041dcb0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 104, here 104)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // static
 float AiFormulas::ComputeRandomSandboxSubProcessDuration(float scale /* src: GUESS (low) */, int idx /* src: GUESS (medium) */) {
     SKD_FN(14041dae0);
     float one = kFloat_1_copy10;  // src: GUESS (medium)
-    float f1 = fSandboxDurationRangeMult;  // src: GUESS (low)
+    float rangeMult = fSandboxDurationRangeMult;  // src: GUESS (low)
     float v = fSandboxEnergyMult * ((Struct_14041dae0_idx*)g_pSettingT_6[idx])->unk08;  // src: GUESS (low)
     float w = fSandboxDurationBase * ((Struct_14041dae0_idx_b*)g_pSettingT_5[idx])->unk08;  // src: GUESS (low)
     v = v * scale;
     v = (v + one) * w;
-    return BSRandom_Float((one - f1) * v, (f1 + one) * v);
+    return BSRandom_Float((one - rangeMult) * v, (rangeMult + one) * v);
 }
 
 // sub_14041db80  name: AiFormulas::AVDeriveRegenRate  // src: LE_MAP (?AVDeriveRegenRate@AiFormulas@@SAMPBVActorValueOwner@@W4Index@ActorValue@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.9, 2.3 above the next one)
@@ -445,9 +446,9 @@ float AiFormulas::AVDeriveRegenRate(char* subobjectPtr /* src: GUESS (medium) */
 // sub_14041d480  name: AiFormulas::GetIndexedFloatSetting  // src: GUESS (confidence: low) (switch on 0..3 index returns one of four float globals, default 1.0f; only caller is Actor::ApplyCur)
 // sub_14041d480: returns a float setting based on a 0..3 index, or 1.0f by default.
 // static
-float AiFormulas::GetIndexedFloatSetting(int a1) {
+float AiFormulas::GetIndexedFloatSetting(int settingIndex /* src: GUESS (high) */) {
     SKD_FN(14041d480);
-    switch (a1) {
+    switch (settingIndex) {
     case 0:
         return fWaterKnockdownSizeSmall;
     case 1:

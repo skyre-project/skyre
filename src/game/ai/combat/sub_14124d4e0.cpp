@@ -143,6 +143,7 @@ __forceinline IAllocatorFunctor::~IAllocatorFunctor() {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14124d4e0(Builder* self) {
     RefObj* t = self->transformObj;
     float z = t->zVal;
@@ -190,8 +191,8 @@ extern "C" void sub_14124d4e0(Builder* self) {
 
         float hitZ = wz;
         if (BSNavmesh_ComputeNavMeshZForLocation_e3bc0(self->mesh, &worldPts[i], maxRange, maxRange, &hitZ)) {
-            RefObj* tr2 = self->transformObj;
-            if (hitZ < fMaxHeightFromObstacleBoxToToNavmesh_Pathfinding + tr2->maxZ && hitZ > tr2->minZ - fMaxHeightFromNavmeshToObstacleBoxBottom_Pathfinding) {
+            RefObj* boundsXform = self->transformObj;
+            if (hitZ < fMaxHeightFromObstacleBoxToToNavmesh_Pathfinding + boundsXform->maxZ && hitZ > boundsXform->minZ - fMaxHeightFromNavmeshToObstacleBoxBottom_Pathfinding) {
                 worldPts[i].z = hitZ;
             }
         }
@@ -259,16 +260,16 @@ extern "C" void sub_14124d4e0(Builder* self) {
     }
 
     float minDistSq = kFloat_64;
-    uint16_t h16 = heightVal;
+    uint16_t heightCode = heightVal;
     for (int i = 0; i < 4; ++i) {
         EdgeNode* edge = edges[i];
         float* vbuf = self->mesh->verts;
-        size_t i0 = (size_t)edge->v0->vertIdx * 3;
-        size_t i1 = (size_t)edge->v1->vertIdx * 3;
-        float dx = vbuf[i1] - vbuf[i0];
-        float dy = vbuf[i1 + 1] - vbuf[i0 + 1];
+        size_t firstOffset = (size_t)edge->v0->vertIdx * 3;
+        size_t secondOffset = (size_t)edge->v1->vertIdx * 3;
+        float dx = vbuf[secondOffset] - vbuf[firstOffset];
+        float dy = vbuf[secondOffset + 1] - vbuf[firstOffset + 1];
         if (dy * dy + dx * dx > minDistSq) {
-            edge->field1E = h16;
+            edge->field1E = heightCode;
             edge->field20 = 0x101;
             RefObj* newObj = self->transformObj;
             RefObj* oldObj = edge->refObj;

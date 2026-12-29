@@ -16,6 +16,7 @@ static_assert(sizeof(Struct_140bae970_entry) == 0x8, "Struct_140bae970_entry lay
 extern "C" void sub_140baeaa0(void**, unsigned char*, unsigned char*, bool, unsigned char*, unsigned char*);  // a pointer (was int: truncated, 2026-11-12)
 
 // sub_140bae970: byte-shuffle pass over record array at +0x70 (count = +0x78 / +0x4A), sets +0x160 = 0x103
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" __int64 sub_140bae970(void** ctx /* src: GUESS (low) */, Struct_140bab130* self /* src: GUESS (medium) */) {
     unsigned char tmpOutB;  // src: GUESS (low)
     unsigned char tmpOutA;  // src: GUESS (low)
@@ -30,28 +31,28 @@ extern "C" __int64 sub_140bae970(void** ctx /* src: GUESS (low) */, Struct_140ba
         do {
             unsigned char* rec = recOffset + (unsigned char*)self->unk70;  // src: GUESS (medium)
             unsigned char* entries = rec + 0x20;  // src: GUESS (medium)
-            unsigned char b18 = rec[0x18];  // src: GUESS (low)
+            unsigned char tailFirst = rec[0x18];  // src: GUESS (low)
             rec[0x18] = rec[0x1B];
             unsigned char b1A = rec[0x1A];  // src: GUESS (low)
-            rec[0x1B] = b18;
-            unsigned char b19 = rec[0x19];  // src: GUESS (low)
+            rec[0x1B] = tailFirst;
+            unsigned char tailSecond = rec[0x19];  // src: GUESS (low)
             rec[0x19] = b1A;
-            rec[0x1A] = b19;
-            unsigned char b0 = *rec;  // src: GUESS (low)
+            rec[0x1A] = tailSecond;
+            unsigned char firstByte = *rec;  // src: GUESS (low)
             *rec = rec[3];
-            unsigned char b2 = rec[2];  // src: GUESS (low)
-            rec[3] = b0;
-            unsigned char b1 = rec[1];  // src: GUESS (low)
-            rec[1] = b2;
-            rec[2] = b1;
-            unsigned char b4 = rec[4];  // src: GUESS (low)
+            unsigned char thirdByte = rec[2];  // src: GUESS (low)
+            rec[3] = firstByte;
+            unsigned char secondByte = rec[1];  // src: GUESS (low)
+            rec[1] = thirdByte;
+            rec[2] = secondByte;
+            unsigned char fourthByte = rec[4];  // src: GUESS (low)
             rec[4] = rec[7];
-            unsigned char b6 = rec[6];  // src: GUESS (low)
-            rec[7] = b4;
-            unsigned char b5 = rec[5];  // src: GUESS (low)
-            rec[5] = b6;
+            unsigned char sixthByte = rec[6];  // src: GUESS (low)
+            rec[7] = fourthByte;
+            unsigned char fifthByte = rec[5];  // src: GUESS (low)
+            rec[5] = sixthByte;
             resultIdx = 0;
-            for (rec[6] = b5; (int)resultIdx < 2 * self->unk48;) {
+            for (rec[6] = fifthByte; (int)resultIdx < 2 * self->unk48;) {
                 s64 idx = (int)resultIdx;  // src: GUESS (low)
                 resultIdx = resultIdx + 1;
                 unsigned char tmp = entries[4 * idx];  // src: GUESS (low)

@@ -3,6 +3,6 @@
 #include "types/BGSImpactManager.h"
 extern "C" BGSImpactManager* BGSImpactManager_dtor(void* a1, char a2);  // 140661bd0
 
-extern "C" BGSImpactManager* sub_140661a74(char* a1, char a2) {
-    return BGSImpactManager_dtor(a1 - 8, a2);
+extern "C" BGSImpactManager* sub_140661a74(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return BGSImpactManager_dtor(subobject - 8, deleteFlags);
 }

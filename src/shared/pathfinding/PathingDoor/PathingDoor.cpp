@@ -782,17 +782,18 @@ unsigned int PathingDoor::GetNumericID() {
 }
 
 // sub_1404e0ee0  name: PathingDoor::Write  // src: LE_MAP (?Write@PathingDoor@@UBEXAAVBSPathingStreamWrite@@@Z, matched by vtable slot 0x3 of PathingDoor +1 more)
-// sub_1404e0ee0: tail-calls a2->vfunc_0x58(*(unsigned int*)(a1 + 0x10)).
-uint64_t PathingDoor::Write_1404e0ee0(PathingStreamSaveGame* a2) {
+// sub_1404e0ee0: tail-calls saveStream->vfunc_0x58(*(unsigned int*)(a1 + 0x10)).
+uint64_t PathingDoor::Write_1404e0ee0(PathingStreamSaveGame* saveStream /* src: GUESS (medium) */) {
     SKD_FN(1404e0ee0);
     uint32_t val = this->doorID;
-    return ((uint64_t (*)(void*, uint32_t))(*(PathingStreamSaveGame_vtbl**)(a2))->DoWriteNumericID)(a2, val);
+    return ((uint64_t (*)(void*, uint32_t))(*(PathingStreamSaveGame_vtbl**)(saveStream))->DoWriteNumericID)(saveStream, val);
 }
 
 // sub_1404e0f40  name: PathingDoor::FixupNumericID  // src: LE_MAP (?FixupNumericID@PathingDoor@@UAEXAAVBSPathingNumericIDVisitor@@@Z, matched by vtable slot 0x5 of PathingDoor +1 more)
-// sub_1404e0f40: forwards (a2, a1 + 0x10) to a2's vtable method at +0x8
-uint64_t PathingDoor::FixupNumericID_1404e0f40(void* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1404e0f40: forwards (visitor, doorObject + 0x10) to visitor's vtable method at +0x8
+uint64_t PathingDoor::FixupNumericID_1404e0f40(void* visitor /* src: GUESS (medium) */) {
     SKD_FN(1404e0f40);
-    PathingDoor* a1 = this;
-    return ((unsigned long long (*)(void*, void*))(*(const BSPathingNumericIDVisitor_vtbl**)a2)->FixupNumericID)(a2, &a1->doorID);
+    PathingDoor* doorObject = this;
+    return ((unsigned long long (*)(void*, void*))(*(const BSPathingNumericIDVisitor_vtbl**)visitor)->FixupNumericID)(visitor, &doorObject->doorID);
 }

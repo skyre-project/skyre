@@ -112,6 +112,7 @@ __forceinline void Read(char* zs, char* a1, char* buf, unsigned size, int fmt, i
 }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140e0bbb0(Struct_140dda710* loader /* src: GUESS (medium) */, unsigned* tagInfo /* src: GUESS (medium) */) {
     unsigned short tagId = GFxLoadProcess_ReadU16((char*)loader);  // src: GUESS (medium)
     Struct_140e0bbb0_stream* stream = (Struct_140e0bbb0_stream*)loader->unk3E8;  // src: GUESS (medium)
@@ -227,14 +228,14 @@ extern "C" void sub_140e0bbb0(Struct_140dda710* loader /* src: GUESS (medium) */
                         s64 left = remaining;  // src: GUESS (medium)
                         char* srcPtr = srcOff + srcBuf5 + 3;  // src: GUESS (medium)
                         do {
-                            char b0 = srcPtr[-1];  // src: GUESS (medium)
+                            char greenByte = srcPtr[-1];  // src: GUESS (medium)
                             dstOff += 3;
-                            char b1 = *srcPtr;  // src: GUESS (medium)
-                            char b2 = srcPtr[-2];  // src: GUESS (medium)
+                            char blueByte = *srcPtr;  // src: GUESS (medium)
+                            char redByte = srcPtr[-2];  // src: GUESS (medium)
                             srcPtr += 4;
-                            *(dstOff + dstRow - 3) = b2;
-                            *(dstOff + dstRow - 2) = b0;
-                            *(dstOff + dstRow - 1) = b1;
+                            *(dstOff + dstRow - 3) = redByte;
+                            *(dstOff + dstRow - 2) = greenByte;
+                            *(dstOff + dstRow - 1) = blueByte;
                             --left;
                         } while (left);
                     }

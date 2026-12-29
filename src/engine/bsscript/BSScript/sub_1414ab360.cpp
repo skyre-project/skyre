@@ -74,6 +74,7 @@ extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  //
 extern "C" int BSStream_WriteUInt32(void* self, unsigned int v);  // 1409b0ce0
 extern "C" int Stream_WriteU16(Stream* s, unsigned int v);  // 1409bb300
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1414ab360(unsigned int* chain /* src: GUESS (low) */, Stream* stream /* src: GUESS (medium) */) {
     Struct_1414ab360_state* state = (Struct_1414ab360_state*)*(char**)chain;  // src: GUESS (low)
     int mode = chain[4];  // src: GUESS (low)
@@ -89,23 +90,23 @@ extern "C" bool sub_1414ab360(unsigned int* chain /* src: GUESS (low) */, Stream
     }
     ok = (result == 0);
 L6:
-    Struct_1414ab360_st2* st2 = (Struct_1414ab360_st2*)*(char**)chain;  // src: GUESS (low)
-    char* end = (char*)st2->unk28;  // src: GUESS (low)
+    Struct_1414ab360_st2* chainState = (Struct_1414ab360_st2*)*(char**)chain;  // src: GUESS (low)
+    char* end = (char*)chainState->unk28;  // src: GUESS (low)
     Struct_1414ab360_block* block;  // src: GUESS (low)
     char** cur;  // src: GUESS (low)
     Struct_1414ab360_nextArr* nextArr;  // src: GUESS (low)
-    if ((char*)st2->unk30 == end) {
-        block = st2->unk18;
+    if ((char*)chainState->unk30 == end) {
+        block = chainState->unk18;
         cur = (char**)end;
         if (block && end >= (char*)&block->unk100 && block->unk100)
             cur = (char**)block->unk100;
         nextArr = nullptr;
     } else {
-        nextArr = st2->unk08;
+        nextArr = chainState->unk08;
         cur = nullptr;
-        block = st2->unk18;
+        block = chainState->unk18;
         if (nextArr)
-            cur = (char**)st2->unk30;
+            cur = (char**)chainState->unk30;
     }
     if (block && end >= (char*)&block->unk100 && block->unk100)
         end = (char*)block->unk100;

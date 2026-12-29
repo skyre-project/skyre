@@ -203,10 +203,10 @@ NiFloatExtraDataController* NiFloatExtraDataController::Construct_140f693f0() {
 
 // sub_140f694f0  name: NiFloatExtraDataController::~NiFloatExtraDataController  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiFloatExtraDataController, by order between named slots)
 // sub_140f694f0: deleting-dtor shape; calls base routine, frees 0x60-byte object if (flags & 1), returns this
-NiFloatExtraDataController* NiFloatExtraDataController::DeletingDtor(unsigned int a2) {
+NiFloatExtraDataController* NiFloatExtraDataController::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140f694f0);
     ((NiExtraDataController*)this)->Destruct_140f96f40();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x60);
     return this;
 }

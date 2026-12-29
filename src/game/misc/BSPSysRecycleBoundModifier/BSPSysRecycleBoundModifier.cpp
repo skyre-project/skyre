@@ -233,6 +233,7 @@ void BSPSysRecycleBoundModifier::Destruct_140fbf300() {
 }
 
 // sub_140fbf350  name: BSPSysRecycleBoundModifier::Update  // src: LE_MAP (?Update@BSPSysRecycleBoundModifier@@UAE_NMPAVNiPSysData@@PAVNiPoint3@@1PAVNiColorA@@@Z, LE matcher vttail_head candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140fbf350: BSPSysRecycleBoundModifier::Update(self, ?, psys, positions) — wraps particle positions into the
 // modifier's bound box (extent +0x3c/+0x40/+0x44) in the bound node's local space. self+0x48 = bound node
 // (rotation 3x3 at +0x7c, translate +0xa0..+0xa8, scale +0xac); self+0x30..+0x38 = box centre. For each of the
@@ -244,9 +245,9 @@ char BSPSysRecycleBoundModifier::Update(void* unused /* src: GUESS (high) */, Ni
     if (!node)
         return 1;
 
-    float r00 = node->world.rotate.entry[0][0], r01 = node->world.rotate.entry[0][1], r02 = node->world.rotate.entry[0][2];  // src: GUESS (medium) rotation row 0
-    float r10 = node->world.rotate.entry[1][0], r11 = node->world.rotate.entry[1][1], r12 = node->world.rotate.entry[1][2];  // src: GUESS (medium) rotation row 1
-    float r20 = node->world.rotate.entry[2][0], r21 = node->world.rotate.entry[2][1], r22 = node->world.rotate.entry[2][2];  // src: GUESS (medium) rotation row 2
+    float rotXx = node->world.rotate.entry[0][0], rotXy = node->world.rotate.entry[0][1], r02 = node->world.rotate.entry[0][2];  // src: GUESS (medium) rotation row 0
+    float rotYx = node->world.rotate.entry[1][0], rotYy = node->world.rotate.entry[1][1], r12 = node->world.rotate.entry[1][2];  // src: GUESS (medium) rotation row 1
+    float rotZx = node->world.rotate.entry[2][0], rotZy = node->world.rotate.entry[2][1], r22 = node->world.rotate.entry[2][2];  // src: GUESS (medium) rotation row 2
     float scale = node->world.scale;  // src: GUESS (medium) node scale
 
     float px = this->boundOffset.x;  // src: GUESS (medium) box centre
@@ -254,13 +255,13 @@ char BSPSysRecycleBoundModifier::Update(void* unused /* src: GUESS (high) */, Ni
     float pz = this->boundOffset.z;  // src: GUESS (medium) box centre
     float inv = 1.0f / scale;  // src: GUESS (high) reciprocal scale
 
-    float tx = ((px * r00 + py * r01) + r02 * pz) + node->world.translate.x;  // src: GUESS (medium) translated centre
-    float ty = ((px * r10 + py * r11) + r12 * pz) + node->world.translate.y;  // src: GUESS (medium) translated centre
-    float tz = ((px * r20 + py * r21) + r22 * pz) + node->world.translate.z;  // src: GUESS (medium) translated centre
+    float tx = ((px * rotXx + py * rotXy) + r02 * pz) + node->world.translate.x;  // src: GUESS (medium) translated centre
+    float ty = ((px * rotYx + py * rotYy) + r12 * pz) + node->world.translate.y;  // src: GUESS (medium) translated centre
+    float tz = ((px * rotZx + py * rotZy) + r22 * pz) + node->world.translate.z;  // src: GUESS (medium) translated centre
 
-    float w0 = (((-tx) * r00 + (-ty) * r10) + (-tz) * r20) * inv;  // src: GUESS (low) local-space offset
-    float w1 = (((-tx) * r01 + (-ty) * r11) + (-tz) * r21) * inv;  // src: GUESS (low) local-space offset
-    float w2 = (((-tx) * r02 + (-ty) * r12) + (-tz) * r22) * inv;  // src: GUESS (low) local-space offset
+    float originX = (((-tx) * rotXx + (-ty) * rotYx) + (-tz) * rotZx) * inv;  // src: GUESS (low) local-space offset
+    float originY = (((-tx) * rotXy + (-ty) * rotYy) + (-tz) * rotZy) * inv;  // src: GUESS (low) local-space offset
+    float originZ = (((-tx) * r02 + (-ty) * r12) + (-tz) * r22) * inv;  // src: GUESS (low) local-space offset
 
     unsigned short i = 0;  // src: GUESS (high) loop index
     if (!psys->active)
@@ -268,20 +269,20 @@ char BSPSysRecycleBoundModifier::Update(void* unused /* src: GUESS (high) */, Ni
     do {
         float* p = positions + 3 * (unsigned)i;  // src: GUESS (high) current vec3
         float x = p[0], y = p[1], z = p[2];  // src: GUESS (high) particle position components
-        float lx = (((r00 * x + r10 * y) + r20 * z) * inv) + w0;  // src: GUESS (medium) local-space x
-        float ly = (((r01 * x + r11 * y) + r21 * z) * inv) + w1;  // src: GUESS (medium) local-space y
-        float lz = (((r02 * x + r12 * y) + r22 * z) * inv) + w2;  // src: GUESS (medium) local-space z
+        float lx = (((rotXx * x + rotYx * y) + rotZx * z) * inv) + originX;  // src: GUESS (medium) local-space x
+        float ly = (((rotXy * x + rotYy * y) + rotZy * z) * inv) + originY;  // src: GUESS (medium) local-space y
+        float lz = (((r02 * x + r12 * y) + r22 * z) * inv) + originZ;  // src: GUESS (medium) local-space z
 
-        float e0 = this->boundExtents.x;  // src: GUESS (medium) wrap extent x
-        float t0 = crt_fmodf(crt_fmodf(lx, e0) + e0, e0);  // src: GUESS (medium) wrapped x
-        float e1 = this->boundExtents.y;  // src: GUESS (medium) wrap extent y
-        float t1 = crt_fmodf(crt_fmodf(ly, e1) + e1, e1);  // src: GUESS (medium) wrapped y
-        float e2 = this->boundExtents.z;  // src: GUESS (medium) wrap extent z
-        float t2 = crt_fmodf(crt_fmodf(lz, e2) + e2, e2);  // src: GUESS (medium) wrapped z
+        float extentX = this->boundExtents.x;  // src: GUESS (medium) wrap extent x
+        float wrappedX = crt_fmodf(crt_fmodf(lx, extentX) + extentX, extentX);  // src: GUESS (medium) wrapped x
+        float extentY = this->boundExtents.y;  // src: GUESS (medium) wrap extent y
+        float wrappedY = crt_fmodf(crt_fmodf(ly, extentY) + extentY, extentY);  // src: GUESS (medium) wrapped y
+        float extentZ = this->boundExtents.z;  // src: GUESS (medium) wrap extent z
+        float wrappedZ = crt_fmodf(crt_fmodf(lz, extentZ) + extentZ, extentZ);  // src: GUESS (medium) wrapped z
 
-        float ox = (((r01 * t1 + t0 * r00) + r02 * t2) * scale) + tx;  // src: GUESS (medium) world-space x
-        float oy = (((r11 * t1 + t0 * r10) + r12 * t2) * scale) + ty;  // src: GUESS (medium) world-space y
-        float oz = (((r21 * t1 + t0 * r20) + r22 * t2) * scale) + tz;  // src: GUESS (medium) world-space z
+        float ox = (((rotXy * wrappedY + wrappedX * rotXx) + r02 * wrappedZ) * scale) + tx;  // src: GUESS (medium) world-space x
+        float oy = (((rotYy * wrappedY + wrappedX * rotYx) + r12 * wrappedZ) * scale) + ty;  // src: GUESS (medium) world-space y
+        float oz = (((rotZy * wrappedY + wrappedX * rotZx) + r22 * wrappedZ) * scale) + tz;  // src: GUESS (medium) world-space z
         ++i;
         p[0] = ox;
         p[1] = oy;

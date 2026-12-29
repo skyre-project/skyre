@@ -181,6 +181,7 @@ extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_140884330  name: CombatBehaviorFallbackToRanged::Enter  // src: FO4_PDB (order: between 140884280 and 140884960; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 757, here 797)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140884330: AI flee/retreat target point calculation and pathing request setup
 void CombatBehaviorFallbackToRanged::Enter() {
     SKD_FN(140884330);
@@ -234,10 +235,10 @@ void CombatBehaviorFallbackToRanged::Enter() {
 
     if (!CombatUtilities_IsActorMovingToward((float*)target, (float*)&subject->data.location)) {
         if (subject->IsPointInViewCone(&target->data.location.x, kFloat_1p047198)) {
-            float z1 = subject->data.location.z;
-            float dz = z1 - target->data.location.z;
-            float y1 = subject->data.location.y;
-            float dy = y1 - target->data.location.y;
+            float subjectZ = subject->data.location.z;
+            float dz = subjectZ - target->data.location.z;
+            float subjectY = subject->data.location.y;
+            float dy = subjectY - target->data.location.y;
             float dx = subject->data.location.x - target->data.location.x;
 
             float lenSq = (dx * dx + dy * dy) + dz * dz;
@@ -261,8 +262,8 @@ void CombatBehaviorFallbackToRanged::Enter() {
             if (rem > 0.0f) {
                 float pos[4];  // src: GUESS (medium) candidate flee point
                 pos[0] = nx * rem + subject->data.location.x;
-                pos[1] = y1 + ny * rem;
-                pos[2] = z1 + nz * rem;
+                pos[1] = subjectY + ny * rem;
+                pos[2] = subjectZ + nz * rem;
 
                 float rad = CombatPath_CalculateSpeed_d9bb0((char*)subject, 1, 1);  // src: GUESS (low) search radius
                 CombatController* pathCtx = (CombatController*)(*(char**)(((Struct_140884330_ptr_tls6a0*)ptr_tls6a0)->unk158 + 0x20));  // src: GUESS (medium)
@@ -286,6 +287,7 @@ void CombatBehaviorFallbackToRanged::Enter() {
 }
 
 // sub_140884660  name: CombatBehaviorFallbackToRanged::Update  // src: FO4_PDB (order: between 140884280 and 140884960; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 782, here 753)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140884660: checks package/target movement & line-of-sight and triggers update
 void CombatBehaviorFallbackToRanged::Update() {
     SKD_FN(140884660);
@@ -309,66 +311,66 @@ void CombatBehaviorFallbackToRanged::Update() {
             Struct_140884660_ctx* ctx = (Struct_140884660_ctx*)tls_6a0;  // src: GUESS (medium)
             Struct_140884660_mgr* mgr = (Struct_140884660_mgr*)((Struct_140884660_unk158*)ctx->unk158)->unk20;  // src: GUESS (medium)
 
-            HandlePair_140884660 hp1;  // src: GUESS (low)
-            char* p1;  // src: GUESS (medium)
-            unsigned h1;  // src: GUESS (medium)
+            HandlePair_140884660 firstPair;  // src: GUESS (low)
+            char* firstActor;  // src: GUESS (medium)
+            unsigned firstId;  // src: GUESS (medium)
             if (mgr->unkC8) {
-                p1 = (char*)mgr->unkD0;
-                h1 = 0;
+                firstActor = (char*)mgr->unkD0;
+                firstId = 0;
             } else {
-                h1 = mgr->unk28;
-                p1 = nullptr;
+                firstId = mgr->unk28;
+                firstActor = nullptr;
             }
-            hp1.h = h1;
-            hp1.p = p1;
+            firstPair.h = firstId;
+            firstPair.p = firstActor;
 
-            RefGuard_140884660 g1;
+            RefGuard_140884660 firstGuard;
             char* raw1;  // src: GUESS (low)
-            if (h1) {
-                BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp1.h, &g1.p);
-                p1 = g1.p;
-                raw1 = p1;
+            if (firstId) {
+                BSPointerHandleManagerInterface_GetSmartPointer_676c0(&firstPair.h, &firstGuard.p);
+                firstActor = firstGuard.p;
+                raw1 = firstActor;
             } else {
-                raw1 = p1;
+                raw1 = firstActor;
             }
             (void)raw1;
 
-            float* f1 = (float*)p1;  // src: GUESS (medium)
-            float dz = f1[0x17] - anchor.data[2];  // src: GUESS (low)
-            float dy = f1[0x16] - anchor.data[1];  // src: GUESS (low)
-            float dx = f1[0x15] - anchor.data[0];  // src: GUESS (low)
+            float* firstCoords = (float*)firstActor;  // src: GUESS (medium)
+            float dz = firstCoords[0x17] - anchor.data[2];  // src: GUESS (low)
+            float dy = firstCoords[0x16] - anchor.data[1];  // src: GUESS (low)
+            float dx = firstCoords[0x15] - anchor.data[0];  // src: GUESS (low)
             // distance check: only proceed when the target has moved beyond the scaled bound radius
-            float r = Actor_GetBoundRadius(f1) * kFloat_1p5;  // src: GUESS (medium) bound radius scaled
+            float r = Actor_GetBoundRadius(firstCoords) * kFloat_1p5;  // src: GUESS (medium) bound radius scaled
             if ((dx * dx + dy * dy + dz * dz) > (r * r)) {
                 Struct_140877130* mgr2 = (Struct_140877130*)*(char**)(((Struct_140884660_ctx*)tls_6a0)->unk158 + 0x20);  // src: GUESS (medium)
-                HandlePair_140884660 hp2;  // src: GUESS (low)
-                Struct_140884660_p2* p2;  // src: GUESS (medium)
-                unsigned h2;  // src: GUESS (medium)
+                HandlePair_140884660 secondPair;  // src: GUESS (low)
+                Struct_140884660_p2* secondActor;  // src: GUESS (medium)
+                unsigned secondId;  // src: GUESS (medium)
                 if (mgr2->unkC8) {
-                    p2 = (Struct_140884660_p2*)mgr2->unkD8;
-                    h2 = 0;
+                    secondActor = (Struct_140884660_p2*)mgr2->unkD8;
+                    secondId = 0;
                 } else {
-                    h2 = mgr2->unk2C;
-                    p2 = nullptr;
+                    secondId = mgr2->unk2C;
+                    secondActor = nullptr;
                 }
-                hp2.h = h2;
-                hp2.p = (char*)p2;
+                secondPair.h = secondId;
+                secondPair.p = (char*)secondActor;
 
-                RefGuard_140884660 g2;
+                RefGuard_140884660 secondGuard;
                 char* raw2;  // src: GUESS (low)
-                if (h2) {
-                    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp2.h, &g2.p);
-                    p2 = (Struct_140884660_p2*)g2.p;
-                    raw2 = (char*)p2;
+                if (secondId) {
+                    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&secondPair.h, &secondGuard.p);
+                    secondActor = (Struct_140884660_p2*)secondGuard.p;
+                    raw2 = (char*)secondActor;
                 } else {
-                    raw2 = (char*)p2;
+                    raw2 = (char*)secondActor;
                 }
                 (void)raw2;
 
-                float* pos2 = &p2->unk54;  // src: GUESS (medium) target position
+                float* pos2 = &secondActor->unk54;  // src: GUESS (medium) target position
                 // line-of-sight and vertex-angle checks; failing either resets the path via Ascend
-                if (CombatUtilities_IsActorMovingToward(f1, pos2) ||
-                    !CombatUtilities_CheckMovementAngle(f1 + 0x15, anchor.data, pos2, fCombatFallbackMaxAngle * kFloat_0p01745329)) {
+                if (CombatUtilities_IsActorMovingToward(firstCoords, pos2) ||
+                    !CombatUtilities_CheckMovementAngle(firstCoords + 0x15, anchor.data, pos2, fCombatFallbackMaxAngle * kFloat_0p01745329)) {
                     CombatBehaviorThread_Ascend(tls_6a0);
                 }
             }

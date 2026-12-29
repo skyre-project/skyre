@@ -222,6 +222,7 @@ void Precipitation::SetupMask() {
 }
 
 // sub_14040f6f0  name: Precipitation::RenderMask  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14040f6f0: builds per-object transform block at transformBlock+0xED0 and runs refresh calls on self (ref-counted global at 0x128).
 __int64 Precipitation::RenderMask(void* transformBlock /* src: GUESS (medium) written at +0xED0..+0xF00 */) {
     SKD_FN(14040f6f0);
@@ -240,10 +241,10 @@ __int64 Precipitation::RenderMask(void* transformBlock /* src: GUESS (medium) wr
     __m128 vy = _mm_set_ss(diffY);  // src: GUESS (low)
     __m128 one = _mm_set_ss(kFloat_1_copy10);
     __m128 offsetRow = _mm_unpacklo_ps(_mm_unpacklo_ps(vx, vz), _mm_unpacklo_ps(vy, one));  // src: GUESS (low)
-    __m128 c0 = *(__m128*)kVec4_1_0_0_0_copy3;
-    __m128 c1 = *(__m128*)kVec4_0_1_0_0_copy2;
-    __m128 c2 = *(__m128*)kVec4_0_0_1_0_copy2;
-    Mat4HVA rows = {c0, c1, c2, offsetRow};
+    __m128 unitX = *(__m128*)kVec4_1_0_0_0_copy3;
+    __m128 unitY = *(__m128*)kVec4_0_1_0_0_copy2;
+    __m128 unitZ = *(__m128*)kVec4_0_0_1_0_copy2;
+    Mat4HVA rows = {unitX, unitY, unitZ, offsetRow};
     Mat4HVA r = DirectX_XMMatrixMultiplyTranspose(rows, g_BSGraphics_UpdatePerFrameConstants_vector_4);  // all four result rows are stored (retail xmm0-3)
     _mm_storeu_ps(&((Struct_14040f6f0_transformBlock*)transformBlock)->unkED0, r.r0);
     _mm_storeu_ps(&((Struct_14040f6f0_transformBlock*)transformBlock)->unkEE0, r.r1);

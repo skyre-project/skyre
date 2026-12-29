@@ -671,6 +671,7 @@ NiGeometryData* NiGeometryData::Construct_140efb920() {
 }
 
 // sub_140efbe60  name: NiGeometryData::~NiGeometryData  // src: COMMONLIB (vtable slot 0x0: ~NiGeometryData() override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 NiGeometryData* NiGeometryData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140efbe60);
     (*(void**)this) = NiGeometryData_vftable;
@@ -700,10 +701,10 @@ NiGeometryData* NiGeometryData::DeletingDtor(unsigned int flags /* src: GUESS (m
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     MemoryManager_Instance_cbuffer.Deallocate(textureBuf, true);
     this->texture = 0;
-    NiAdditionalGeometryData* rc2 = this->additionalGeomData;  // src: GUESS (medium)
-    if (rc2) {
-        if (_InterlockedExchangeAdd((volatile long*)&rc2->_refCount, -1) == 1)
-            rc2->DeleteThis();
+    NiAdditionalGeometryData* additionalData = this->additionalGeomData;  // src: GUESS (medium)
+    if (additionalData) {
+        if (_InterlockedExchangeAdd((volatile long*)&additionalData->_refCount, -1) == 1)
+            additionalData->DeleteThis();
     }
     (*(void**)this) = NiRefObject_vftable;
     _InterlockedDecrement(&(*(long*)&NiRefObject_ms_uiObjects));

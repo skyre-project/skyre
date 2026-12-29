@@ -293,14 +293,14 @@ TESRegionObjectList* TESRegionObjectList::Copy(TESRegionObjectList* apCopyInto /
 
 // sub_140258710  name: TESRegionObjectList::TESRegionObjectList  // src: EXE (RTTI TESRegionObjectList; stores vtbl_14180a4a8 as its own vptr)
 // TESRegionObjectList::ctor (sub_140258710)
-Struct_140258710* TESRegionObjectList::Construct_140258710(bool a2) {
+Struct_140258710* TESRegionObjectList::Construct_140258710(bool ownsFlag /* src: GUESS (high) */) {
     SKD_FN(140258710);
     Struct_140258710* self = (Struct_140258710*)this;
     TESRegionObjectList* p = (TESRegionObjectList*)self;
     self->unk08 = 0;
     self->unk10 = 0;
     *(void**)p = vtbl_14180a4a8;
-    self->unk18 = a2;
+    self->unk18 = ownsFlag;
     self->unk1C = 0;
     return self;
 }
@@ -390,6 +390,7 @@ void* TESRegionObjectList::Destruct_140259000(uint32_t flags) {
 }
 
 // sub_1402588d0  name: TESRegionObjectList::RemoveObject  // src: GUESS (confidence: medium) (unlinks node matching a2 from list at a1+8, decrements count at +0x1C, calls a2's virtual slot 0 if )
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Removes node keyed by a2 from intrusive list at a1+8; frees it; decrements count; notifies if flagged.
 char TESRegionObjectList::RemoveObject(void (***item)(void*, int) /* src: GUESS (medium) */) {
     SKD_FN(1402588d0);
@@ -423,13 +424,13 @@ char TESRegionObjectList::RemoveObject(void (***item)(void*, int) /* src: GUESS 
         if (node != head) {
             prev->next = node->next;
             node->next = 0;
-            ((void* (*)(void* p, void* (*a2)(void*, void*), void* a3))ClearSinglyLinkedList_590e0)(node, 0, 0);
+            ((void* (*)(void* p, void* (*a2)(void*, void*), void* victimSlot))ClearSinglyLinkedList_590e0)(node, 0, 0);
             operator_delete_sized(node, 16);
         } else if (first) {
             self->unk10 = first->next;
             head->key = first->key;
             first->next = 0;
-            ((void* (*)(void* p, void* (*a2)(void*, void*), void* a3))ClearSinglyLinkedList_590e0)(first, 0, 0);
+            ((void* (*)(void* p, void* (*a2)(void*, void*), void* victimSlot))ClearSinglyLinkedList_590e0)(first, 0, 0);
             operator_delete_sized(first, 16);
         } else {
             head->key = 0;
@@ -443,6 +444,7 @@ LABEL_18:
 }
 
 // sub_140258d10  name: TESRegionObjectList::FindByFormID  // src: FO4_PDB (order: between 1402589f0 and 140258d90; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 127, here 122)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140258d10: recursive search of node list (vtbl+0x10 key match on +0x14, recurse into +0x40 child list)
 long long TESRegionObjectList::FindByFormID(unsigned int key /* src: GUESS (medium) */) {
     SKD_FN(140258d10);
@@ -457,8 +459,8 @@ long long TESRegionObjectList::FindByFormID(unsigned int key /* src: GUESS (medi
         long long r = (*(long long (**)(void*))(*(char**)obj + 0x10))(obj);  // src: GUESS (low)
         if (r) {
             void* obj2 = (void*)slot->unk00;  // src: GUESS (medium)
-            Struct_140258d10_r2* r2 = (Struct_140258d10_r2*)(*(long long (**)(void*))(*(char**)obj2 + 0x10))(obj2);  // src: GUESS (low)
-            if (r2->unk14 == key)
+            Struct_140258d10_r2* lookedNode = (Struct_140258d10_r2*)(*(long long (**)(void*))(*(char**)obj2 + 0x10))(obj2);  // src: GUESS (low)
+            if (lookedNode->unk14 == key)
                 return slot->unk00;  // src: GUESS (low)
         }
         // recurse into this entry's child list at +0x40

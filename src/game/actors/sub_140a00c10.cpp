@@ -16,10 +16,10 @@ static_assert(sizeof(Struct_140a00c10_slot) == 0x8, "Struct_140a00c10_slot layou
 }
 extern "C" char* Actor_QMovementControllerNPC(Actor* a);  // 1406a51b0
 
-extern "C" char sub_140a00c10(BSScript__Internal__VirtualMachine* self, Opaque_140a00c10_a2* a2, Actor* a3) {
-    if (!*(void**)Actor_QMovementControllerNPC(a3))
+extern "C" char sub_140a00c10(BSScript__Internal__VirtualMachine* self, Opaque_140a00c10_a2* a2, Actor* actor /* src: GUESS (medium) */) {
+    if (!*(void**)Actor_QMovementControllerNPC(actor))
         return 0;
-    Struct_140a00c10_slot* slot = (Struct_140a00c10_slot*)Actor_QMovementControllerNPC(a3);  // src: GUESS (medium) pointer slot returned by the lookup
+    Struct_140a00c10_slot* slot = (Struct_140a00c10_slot*)Actor_QMovementControllerNPC(actor);  // src: GUESS (medium) pointer slot returned by the lookup
     void* obj = slot->unk00;  // src: GUESS (medium) object stored in the slot
     // vtable slot 0x78 (index 15) is called on the object
     return (*(char (**)(void*))(*(char**)obj + 0x78))(obj);

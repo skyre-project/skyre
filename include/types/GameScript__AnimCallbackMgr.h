@@ -8,5 +8,5 @@
 
 struct BSScript__Internal__VirtualMachine;  // classhdr: method type
 struct GameScript__AnimCallbackMgr {
-    SKD_METHOD unsigned char AddLatent(unsigned* entrySrc /* src: GUESS (medium) */, BSScript__Internal__VirtualMachine* a3, unsigned a4); // sub_1409af0d0
+    SKD_METHOD unsigned char AddLatent(unsigned* entrySrc /* src: GUESS (medium) */, BSScript__Internal__VirtualMachine* virtualMachine /* src: GUESS (low) */, unsigned frameId /* src: GUESS (low) */); // sub_1409af0d0
 };

@@ -2686,9 +2686,9 @@ NiAVObject* PlayerCharacter::GetCurrent3D() {
 
 // sub_140747b70  name: PlayerCharacter::Get3D1  // src: COMMONLIB (vtable slot 0x6f: virtual NiAVObject* Get3D1(bool a_firstPerson) const)
 // sub_140747b70: returns pointer at +0x900 if flag is set, otherwise tail-calls sub_1402ebce0
-NiAVObject* PlayerCharacter::Get3D1(bool a2) {
+NiAVObject* PlayerCharacter::Get3D1(bool isFirstPerson /* src: GUESS (high) */) {
     SKD_FN(140747b70);
-    if (a2)
+    if (isFirstPerson)
         return this->firstPerson3D;
     return TESObjectREFR_Get3D2(this);
 }
@@ -3017,12 +3017,12 @@ long long PlayerCharacter::InitiateGetUpPackage() {
 }
 
 // sub_1407499e0  name: PlayerCharacter::UseSkill  // src: COMMONLIB (by vtable slot, confidence: high: slot 0xf7 of Actor; the name our header has for it from CommonLib)
-// sub_1407499e0: if (a3 > 0.0f) return sub_14078dcb0(a1->[0x9C0], a2, a3, a4, a5, true, false);
-long long PlayerCharacter::UseSkill(int a2, float a3, TESForm* advanceObject, int a5) {
+// sub_1407499e0: if (amount > 0.0f) return sub_14078dcb0(a1->[0x9C0], skillIndex, amount, a4, a5, true, false);
+long long PlayerCharacter::UseSkill(int skillIndex /* src: GUESS (medium) */, float amount /* src: GUESS (medium) */, TESForm* advanceObject, int a5) {
     SKD_FN(1407499e0);
     s64 result;
-    if (a3 > 0.0f)
-        return CharacterProgression_UseSkill(this->skills, a2, a3, advanceObject, a5, true, false);
+    if (amount > 0.0f)
+        return CharacterProgression_UseSkill(this->skills, skillIndex, amount, advanceObject, a5, true, false);
     return result;
 }
 
@@ -3427,11 +3427,11 @@ void PlayerCharacter::PickUpObject_14074c560(TESObjectREFR* object /* src: COMMO
 
 // sub_14074e5c0  name: PlayerCharacter::SavePlayerChunk  // src: GUESS (confidence: low) (sub_140619400 calls it with its save chunk; writes the tint masks' part with it; CommonLib: Unk_12A)
 // sub_14074e5c0: calls sub_14073a870(a1,a2), then tail-returns sub_14073e7b0(a1+0xB20,a2,a1).
-__int64 PlayerCharacter::SavePlayerChunk(__int64 arg2 /* src: GUESS (low) */) {
+__int64 PlayerCharacter::SavePlayerChunk(__int64 buffer /* src: GUESS (low) */) {
     SKD_FN(14074e5c0);
-    ((void (*)(void*, __int64))Character_SaveGame)(this, arg2);
-    // Tail call passes the same arg2 and this; the +0xB20 sub-object is the target.
-    return sub_14073e7b0(&this->tintMasks, arg2, this);
+    ((void (*)(void*, __int64))Character_SaveGame)(this, buffer);
+    // Tail call passes the same buffer and this; the +0xB20 sub-object is the target.
+    return sub_14073e7b0(&this->tintMasks, buffer, this);
 }
 
 // sub_140750340  name: PlayerCharacter::InitLoadGame  // src: COMMONLIB (vtable slot 0x10: void InitLoadGame(BGSLoadFormBuffer* a_buf) override)
@@ -3580,6 +3580,7 @@ void PlayerCharacter::StartGrabObject() {
 }
 
 // sub_140754110  name: PlayerCharacter::DestroyMouseSprings  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Object teardown ("Unload3D"-style) helper: under alloc tag 0x31, release the children held in the
 // small-array at +0x8a8 (calling each child's vfunc 0x150, its lock/owner at +0x430, and dropping the
 // ref), clear the array and state, resolve the handle at +0x8d8 and register it with the global at
@@ -3590,30 +3591,30 @@ unsigned PlayerCharacter::DestroyMouseSprings() {
     Struct_140754110_lastOwner* lastOwner = 0;  // src: GUESS (low)
     unsigned i = 0;  // src: GUESS (medium)
     if (this->grabSpringsSize) {
-        long long* v6 = &((Struct_140754110_this*)this)->unk8B0;
+        long long* springArray = &((Struct_140754110_this*)this)->unk8B0;
         do {
-            long long* v8 = Elems(this, v6);
-            if (v8[i]) {
-                long long* v10 = Elems(this, v6);
-                ((bhkAction*)v10[i])->RemoveFromCurrentWorld();  // class: GUESS (confidence: medium) (read, not recorded)
-                long long* v11 = Elems(this, v6);
-                Struct_140754110_v12* v12 = (Struct_140754110_v12*)((Struct_140754110_i*)v11[i])->unk10;
-                Struct_140754110_v13* v13;
-                if (v12)
-                    v13 = v12->unk30;
+            long long* slots = Elems(this, springArray);
+            if (slots[i]) {
+                long long* actionSlots = Elems(this, springArray);
+                ((bhkAction*)actionSlots[i])->RemoveFromCurrentWorld();  // class: GUESS (confidence: medium) (read, not recorded)
+                long long* entrySlots = Elems(this, springArray);
+                Struct_140754110_v12* entryOwner = (Struct_140754110_v12*)((Struct_140754110_i*)entrySlots[i])->unk10;
+                Struct_140754110_v13* entity;
+                if (entryOwner)
+                    entity = entryOwner->unk30;
                 else
-                    v13 = (Struct_140754110_v13*)lastOwner;
-                if (v13) {
+                    entity = (Struct_140754110_v13*)lastOwner;
+                if (entity) {
                     Guard guard;  // src: GUESS (medium)
-                    lastOwner = v13->unk10;
+                    lastOwner = entity->unk10;
                     guard.p = (long long)lastOwner;
                     guard.st = 1;
                     if (lastOwner) {
-                        long long v14 = lastOwner->unk430;
-                        if (v14)
-                            bhkWorld_LockForWrite((void*)v14);
+                        long long world = lastOwner->unk430;
+                        if (world)
+                            bhkWorld_LockForWrite((void*)world);
                     }
-                    hkpEntity_Activate(v13);
+                    hkpEntity_Activate(entity);
                     if (lastOwner) {
                         long long v15 = lastOwner->unk430;
                         if (v15)
@@ -3623,12 +3624,12 @@ unsigned PlayerCharacter::DestroyMouseSprings() {
                         guard.st = 2;
                     }
                 }
-                long long* v16 = Elems(this, v6);
-                NiRefObject* v17 = (NiRefObject*)v16[i];
-                if (v17) {
-                    v16[i] = (long long)lastOwner;
-                    if (_InterlockedExchangeAdd((volatile long*)&v17->_refCount, -1) == 1)
-                        v17->DeleteThis();
+                long long* refSlots = Elems(this, springArray);
+                NiRefObject* refObject = (NiRefObject*)refSlots[i];
+                if (refObject) {
+                    refSlots[i] = (long long)lastOwner;
+                    if (_InterlockedExchangeAdd((volatile long*)&refObject->_refCount, -1) == 1)
+                        refObject->DeleteThis();
                 }
             }
             ++i;
@@ -3643,12 +3644,12 @@ unsigned PlayerCharacter::DestroyMouseSprings() {
     BSPointerHandleManagerInterface_GetSmartPointer(&this->grabbedObject, (Struct_14017be10*)&holder.p);
     if (holder.p) {
         if ((long long)((TESObjectREFR*)holder.p)->AsReference2()) {  // class: GUESS (confidence: medium) (read, not recorded)
-            Struct_140754110_v19* v19 = (Struct_140754110_v19*)ScriptEventSourceHolder::GetSingleton();
+            Struct_140754110_v19* eventSource = (Struct_140754110_v19*)ScriptEventSourceHolder::GetSingleton();
             _InterlockedIncrement((volatile long*)&((Struct_140754110_p*)holder.p)->unk28[0]);
             Ref refHolder;  // src: GUESS (medium)
             refHolder.p = holder.p;
             refHolder.flag = 0;
-            BSTEventSource_Event_SendEvent_6dd70(&v19->unk580, &refHolder);
+            BSTEventSource_Event_SendEvent_6dd70(&eventSource->unk580, &refHolder);
         }
     }
     this->grabbedObject = BSUntypedPointerHandle_16_10_hNull;
@@ -3692,17 +3693,18 @@ void PlayerCharacter::PlayMagicFailureSound(unsigned kind /* src: GUESS (medium)
 }
 
 // sub_140754bb0  name: PlayerCharacter::EnableTorchLight  // src: LE_MAP (?EnableTorchLight@PlayerCharacter@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140754bb0 -- for both passes (i = 0,1) fetches the object ref from vtable slot 0x3f0 for the current and the
 // opposite side flag, calls sub_14021b6f0 on each and forwards the result to the resource manager (sub_141510070);
 // finally hands the active side's +0x48 field to sub_1402e7570.
 void PlayerCharacter::EnableTorchLight() {
     SKD_FN(140754bb0);
     if (!(long long)this->firstPersonLight && !(long long)this->thirdPersonLight) return;
-    unsigned char v2 = ((Struct_140754bb0_Get3D1*)(this->Get3D1(0)))->unkF4 & 1;
-    long long v3 = 0;
+    unsigned char isFirstPerson = ((Struct_140754bb0_Get3D1*)(this->Get3D1(0)))->unkF4 & 1;
+    long long lightRef = 0;
     for (int i = 0; i < 2; ++i) {
         RefA ra;
-        ra.p = *(volatile long**)((long long* (*)(void*, unsigned int))(*(const PlayerCharacter_vtbl**)this)->GetBiped1)(this, v2);
+        ra.p = *(volatile long**)((long long* (*)(void*, unsigned int))(*(const PlayerCharacter_vtbl**)this)->GetBiped1)(this, isFirstPerson);
         if (ra.p) {
             _InterlockedIncrement(ra.p);
             RefB rb;
@@ -3710,7 +3712,7 @@ void PlayerCharacter::EnableTorchLight() {
             BipedAnim_GetTorchObject((void*)ra.p, i == 0, &rb.p);
             if (rb.p) sub_141510070((long long)g_pMainShadowSceneNode, ((Struct_140754bb0_p*)rb.p)->unk30, false, 0);
         }
-        volatile long* n = *(volatile long**)((long long* (*)(void*, unsigned int))(*(const PlayerCharacter_vtbl**)this)->GetBiped1)(this, !v2);
+        volatile long* n = *(volatile long**)((long long* (*)(void*, unsigned int))(*(const PlayerCharacter_vtbl**)this)->GetBiped1)(this, !isFirstPerson);
         if (n != ra.p) {
             volatile long* old = ra.p;
             ra.p = n;
@@ -3721,15 +3723,15 @@ void PlayerCharacter::EnableTorchLight() {
             }
         }
         if (ra.p) {
-            RefB rb2;
-            rb2.p = 0;
-            BipedAnim_GetTorchObject((void*)ra.p, i == 0, &rb2.p);
-            if (rb2.p) sub_141510070((long long)g_pMainShadowSceneNode, ((Struct_140754bb0_p*)rb2.p)->unk30, true, 0);
+            RefB torchObject;
+            torchObject.p = 0;
+            BipedAnim_GetTorchObject((void*)ra.p, i == 0, &torchObject.p);
+            if (torchObject.p) sub_141510070((long long)g_pMainShadowSceneNode, ((Struct_140754bb0_p*)torchObject.p)->unk30, true, 0);
         }
     }
-    Struct_140754bb0_v14* v14 = (Struct_140754bb0_v14*)(v2 ? *(long long*)&this->firstPersonLight : *(long long*)&this->thirdPersonLight);
-    if (v14) v3 = v14->unk48;
-    TESObjectREFR_SetLight(this, v3);
+    Struct_140754bb0_v14* lightObject = (Struct_140754bb0_v14*)(isFirstPerson ? *(long long*)&this->firstPersonLight : *(long long*)&this->thirdPersonLight);
+    if (lightObject) lightRef = lightObject->unk48;
+    TESObjectREFR_SetLight(this, lightRef);
 }
 
 // sub_140754de0  name: PlayerCharacter::UpdateRefLight  // src: COMMONLIB (vtable slot 0x55: virtual void UpdateRefLight())
@@ -4175,6 +4177,7 @@ int PlayerCharacter::ModCrimeGoldValue(TESFaction* faction /* src: GUESS (high) 
 }
 
 // sub_140759040  name: PlayerCharacter::RemoveCrimeGoldValue  // src: COMMONLIB (vtable slot 0xb7: virtual void RemoveCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::int32_t a_amount))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140759040: looks the faction up in the crime-gold map at this+0x3F8 (value = 4 ints), adds `amount` to the
 // violent pair (ints 0 and 3) or the non-violent pair (ints 1 and 2), clamping each at 0, writes the entry back with
 // sub_1407664b0 and sends {faction, int0+int1 (new), int0+int1 (old)} to the event source from sub_14076e8e0.
@@ -4185,7 +4188,7 @@ void PlayerCharacter::RemoveCrimeGoldValue(TESFaction* faction /* src: GUESS (hi
     TESFaction* key = faction;  // src: GUESS (medium) map key copy
     int vals[4] = {0, 0, 0, 0};  // src: GUESS (medium) crime-gold pair values
     char* crimeMap = (char*)SCATTER_BODY(&this->crimeGoldMap);  // src: GUESS (medium) crime-gold map
-    int v0 = 0, v1 = 0, v2 = 0;  // src: GUESS (low) cached pair values
+    int violentGold = 0, v1 = 0, v2 = 0;  // src: GUESS (low) cached pair values
     unsigned hash;  // src: GUESS (low) hash of faction key
     char inserted;  // src: GUESS (low) out flag from map insert
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)faction);
@@ -4201,7 +4204,7 @@ void PlayerCharacter::RemoveCrimeGoldValue(TESFaction* faction /* src: GUESS (hi
                     vals[3] = entry->v[3];
                     v2 = vals[2];
                     v1 = vals[1];
-                    v0 = vals[0];
+                    violentGold = vals[0];
                     break;
                 }
                 entry = entry->next;
@@ -4210,13 +4213,13 @@ void PlayerCharacter::RemoveCrimeGoldValue(TESFaction* faction /* src: GUESS (hi
             }
         }
     }
-    int oldTotal = vals[1] + v0;  // src: GUESS (medium) total before change
+    int oldTotal = vals[1] + violentGold;  // src: GUESS (medium) total before change
     if (violent) {
-        int newV0 = v0 + amount;  // src: GUESS (low) violent pair, int0
-        v0 = 0;
-        if (newV0 > 0) v0 = newV0;
+        int newV0 = violentGold + amount;  // src: GUESS (low) violent pair, int0
+        violentGold = 0;
+        if (newV0 > 0) violentGold = newV0;
         int newV3 = vals[3] + amount;  // src: GUESS (low) violent pair, int3
-        vals[0] = v0;
+        vals[0] = violentGold;
         vals[3] = newV3 > 0 ? newV3 : 0;
     } else {
         int newV1 = v1 + amount;  // src: GUESS (low) non-violent pair, int1
@@ -4229,7 +4232,7 @@ void PlayerCharacter::RemoveCrimeGoldValue(TESFaction* faction /* src: GUESS (hi
     BSScatterTable_Insert_664b0(crimeMap, (unsigned long long*)&key, vals, &inserted);
     CrimeEvent ev;  // src: GUESS (medium) event payload
     ev.faction = (unsigned long long)faction;
-    ev.newTotal = v0 + v1;
+    ev.newTotal = violentGold + v1;
     ev.oldTotal = oldTotal;
     BSTEventSource_Dispatch_6b6d0(sub_14076e8e0(), &ev);
 }
@@ -4327,6 +4330,7 @@ L7:
 }
 
 // sub_14075a390  name: PlayerCharacter::ServePrisonTime  // src: COMMONLIB (vtable slot 0xba: virtual void ServePrisonTime())
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14075a390: per-frame actor/time update; gated freeze path with vtable dispatch, timer math and cleanup.
 void PlayerCharacter::ServePrisonTime() {
     SKD_FN(14075a390);
@@ -4347,25 +4351,25 @@ void PlayerCharacter::ServePrisonTime() {
         sub_140530c90(msgBuf, (char*)(u64)serveResult, (char*)*(long long*)&this->currentPrisonFaction, (char*)curLocation, this->jailSentence);
         BGSStoryEventManager* storyMgr = (BGSStoryEventManager*)BGSStoryEventManager_func();  // src: GUESS (medium) (BGSStoryEventManager::func)
         storyMgr->AddEvent_Impl(BGSServedTime_uiIndex, msgBuf);
-        // splitlocal_fix: retail stack record rsp+0xf0..0xf8 {v27 +0x0, v28 +0x4} as ONE object (were separate locals)
+        // splitlocal_fix: retail stack record rsp+0xf0..0xf8 {startTime +0x0, endTime +0x4} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v27[0x0 + 0x10];
         using slf_v27_t0 = float;
-        slf_v27_t0& v27 = *reinterpret_cast<slf_v27_t0*>(slf_v27 + 0x0 + 0x0);
-        static_assert(sizeof(slf_v27_t0) <= 0x4, "splitlocal_fix: v27 overruns its retail slot");
+        slf_v27_t0& startTime = *reinterpret_cast<slf_v27_t0*>(slf_v27 + 0x0 + 0x0);
+        static_assert(sizeof(slf_v27_t0) <= 0x4, "splitlocal_fix: startTime overruns its retail slot");
         using slf_v27_t1 = float;
-        slf_v27_t1& v28 = *reinterpret_cast<slf_v27_t1*>(slf_v27 + 0x0 + 0x4);
-        static_assert(sizeof(slf_v27_t1) <= 0x4, "splitlocal_fix: v28 overruns its retail slot");
-        *(unsigned*)&v27 = this->jailSentence;
+        slf_v27_t1& endTime = *reinterpret_cast<slf_v27_t1*>(slf_v27 + 0x0 + 0x4);
+        static_assert(sizeof(slf_v27_t1) <= 0x4, "splitlocal_fix: endTime overruns its retail slot");
+        *(unsigned*)&startTime = this->jailSentence;
         Opaque_14075a390_uiData* uiData = (Opaque_14075a390_uiData*)sub_14076e9d0();  // src: GUESS (low) (UI data singleton)
-        BSTEventSource_Event_SendEvent_6b910(uiData, &v27);
+        BSTEventSource_Event_SendEvent_6b910(uiData, &startTime);
         int hoursLeft = 0x18 * this->jailSentence;  // src: GUESS (medium) (days * 24)
         if (bSaveOnWait != 0)
             BGSSaveLoadManager_Autosave(pSaveLoadManager);
         float gameHour = Calendar_GetDaysPassedExact(Calendar_pInstance);  // src: GUESS (low) (float from game clock)
         Struct_14075a390_calendarMgr* calendarMgr = (Struct_14075a390_calendarMgr*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (low) (ScriptEventSourceHolder::GetSingleton)
-        v27 = gameHour;
-        v28 = (float)hoursLeft * kFloat_0p04166667 + gameHour;
-        BSTEventSource_Event_SendEvent_6e430((char*)&calendarMgr->unk1130, &v27);
+        startTime = gameHour;
+        endTime = (float)hoursLeft * kFloat_0p04166667 + gameHour;
+        BSTEventSource_Event_SendEvent_6e430((char*)&calendarMgr->unk1130, &startTime);
         Struct_14073b010* pendingObj = this->skills;  // src: GUESS (low) (field unk9C0)
         int secondsLeft = 0xE10 * hoursLeft;  // src: GUESS (medium) (3600 seconds per hour)
         g_PlayerCharacter_flag_8 = 0;
@@ -4387,11 +4391,11 @@ void PlayerCharacter::ServePrisonTime() {
         *(int*)&sky2->flags |= 0x20;
         TESObjectREFR* actorProcess = (TESObjectREFR*)*(char**)((char*)*(long long*)&this->currentPrisonFaction + 0x78);  // src: GUESS (low) (field at +0x78)
         if (actorProcess) {
-            InventoryChanges* ai1 = (InventoryChanges*)ExtraDataList_GetSeedIndex(&actorProcess->extraList);  // src: GUESS (low) (sub-object at +0x70)
-            if (ai1) {
-                sub_14023b540((long long)ai1, (long long)actorProcess, (long long)g_pPlayer);
-                InventoryChanges* ai2 = (InventoryChanges*)ExtraDataList_GetSeedIndex(&this->extraList);  // src: GUESS (low) (sub-object at a1+0x70)
-                InventoryChanges_Redress(ai2, this);
+            InventoryChanges* ownerInventory = (InventoryChanges*)ExtraDataList_GetSeedIndex(&actorProcess->extraList);  // src: GUESS (low) (sub-object at +0x70)
+            if (ownerInventory) {
+                sub_14023b540((long long)ownerInventory, (long long)actorProcess, (long long)g_pPlayer);
+                InventoryChanges* playerInventory = (InventoryChanges*)ExtraDataList_GetSeedIndex(&this->extraList);  // src: GUESS (low) (sub-object at a1+0x70)
+                InventoryChanges_Redress(playerInventory, this);
             }
         }
         this->GoToOutsidePrisonMarker(1);
@@ -4528,27 +4532,28 @@ long long PlayerCharacter::WeaponSwingCallBack_14075ac60() {
 }
 
 // sub_14075ad40  name: PlayerCharacter::GetLookingAtLocation  // src: COMMONLIB (vtable slot 0x5b: NiPoint3 GetLookingAtLocation() const override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14075ad40: init out float[3] from constants; if vcall(0x388) false and sub_1408f89b0 true, add const to [2]; else copy 12-byte record from sub_140692c20.
-float* PlayerCharacter::GetLookingAtLocation(float* a2) {
+float* PlayerCharacter::GetLookingAtLocation(float* position /* src: GUESS (medium) */) {
     SKD_FN(14075ad40);
     char tmp[0x18];
     unsigned long long u3, u4;
-    a2[0] = NiPoint3_ZERO;
-    a2[1] = g_HighProcessData_ctor_float;
-    a2[2] = g_HighProcessData_ctor_float_2;
+    position[0] = NiPoint3_ZERO;
+    position[1] = g_HighProcessData_ctor_float;
+    position[2] = g_HighProcessData_ctor_float_2;
     if (this->Is3rdPersonVisible() ||
-        !(unsigned char)PlayerCamera_GetCameraPosition_f89b0((long long)(*(void**)&PlayerCamera_pInstance), a2, u3, u4)) {
+        !(unsigned char)PlayerCamera_GetCameraPosition_f89b0((long long)(*(void**)&PlayerCamera_pInstance), position, u3, u4)) {
         unsigned int* p = (unsigned int*)this->Actor::GetLookingAtLocation((float*)tmp);
-        unsigned int v0 = p[0];
-        unsigned int v1 = p[1];
-        unsigned int v2 = p[2];
-        ((unsigned int*)a2)[0] = v0;
-        ((unsigned int*)a2)[1] = v1;
-        ((unsigned int*)a2)[2] = v2;
-        return a2;
+        unsigned int lookX = p[0];
+        unsigned int lookY = p[1];
+        unsigned int lookZ = p[2];
+        ((unsigned int*)position)[0] = lookX;
+        ((unsigned int*)position)[1] = lookY;
+        ((unsigned int*)position)[2] = lookZ;
+        return position;
     } else {
-        a2[2] = fFirstPersonLookAtVertOffset + a2[2];
-        return a2;
+        position[2] = fFirstPersonLookAtVertOffset + position[2];
+        return position;
     }
 }
 
@@ -5320,11 +5325,11 @@ void PlayerCharacter::EffectAdded_140761690(ActiveEffect* effect /* src: COMMONL
 }
 
 // sub_140769500  name: PlayerCharacter::~PlayerCharacter  // src: COMMONLIB (vtable slot 0x0: ~PlayerCharacter() override)
-// sub_140769500: calls sub_140740690(a1); if (a2 & 1) sub_1415a743c(a1, 0xbf0); returns a1
-PlayerCharacter* PlayerCharacter::DeletingDtor(unsigned int a2) {
+// sub_140769500: calls sub_140740690(a1); if (deleteFlags & 1) sub_1415a743c(a1, 0xbf0); returns a1
+PlayerCharacter* PlayerCharacter::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140769500);
     PlayerCharacter_dtor_40690(this);
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0xbf0u);
     return this;
 }
@@ -5413,20 +5418,21 @@ unsigned int PlayerCharacter::CheckValidTarget_140776c10(TESObjectREFR* target) 
 
 // sub_140776c90  name: PlayerCharacter::UseAmmo  // src: COMMONLIB (vtable slot 0xd2: virtual std::uint32_t UseAmmo(std::uint32_t a_shotCount))
 // sub_140776c90: guarded dispatch on a1+0xF8 object; returns 0, 0x64, or sub_1406c8a80 result (calls sub_140776d10 on zero).
-unsigned int PlayerCharacter::UseAmmo(int a2) {
+unsigned int PlayerCharacter::UseAmmo(int shotCount /* src: GUESS (medium) */) {
     SKD_FN(140776c90);
     AIProcess* aiProcess = (AIProcess*)(*(long long*)&this->currentProcess);  // src: GUESS (confidence: medium)
     if (!aiProcess || !((long long (*)(AIProcess* a1))AIProcess_GetBothHands)(aiProcess))
         return 0;
     if ((unsigned char)GetGlobal_4a4d0())
         return 0x64;
-    unsigned int ammoUsed = this->Actor::UseAmmo(a2);  // src: GUESS (confidence: medium)
+    unsigned int ammoUsed = this->Actor::UseAmmo(shotCount);  // src: GUESS (confidence: medium)
     if (!ammoUsed)
         PlayerCharacter_AutoAmmo(this);
     return ammoUsed;
 }
 
 // sub_140776fc0  name: PlayerCharacter::UpdateAutoAimActor  // src: FO4_PDB (order: between 140776c90 and 140778bb0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 4485, here 2891)
+// locals: src: GUESS (confidence: low) (named from their use)
 // PlayerCharacter crosshair/pick-target update: scan the nearby-actor list ((char*)DAT_14219e570) for the best candidate
 // within range (maxRange, or the default), cast the camera pick ray, store the hit position (+0x494), the pick ref
 // (+0x9d8), the target handle (+0x9c8) and ease the two blend values at +0x6f0 / +0x6f8.
@@ -5474,17 +5480,17 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
                             float vecB[4] = {0, 0, 0, 0};
                             float vecC[4] = {0, 0, 0, 0};
                             float vecD[4] = {0, 0, 0, 0};
-                            float v86[4];
-                            Struct_140776fc0_v22* v22 = (Struct_140776fc0_v22*)(char*)cand->Get3D2();
-                            v86[0] = v22->unkE4;
-                            v86[1] = v22->unkE8;
-                            v86[2] = v22->unkEC;
-                            v86[3] = v22->unkF0;
-                            camera->ScreenSpaceBoundBound(v86, vecC, vecD, 0.0000099999997f);
-                            unsigned char v109[16];
+                            float bounds[4];
+                            Struct_140776fc0_v22* candidateNode = (Struct_140776fc0_v22*)(char*)cand->Get3D2();
+                            bounds[0] = candidateNode->unkE4;
+                            bounds[1] = candidateNode->unkE8;
+                            bounds[2] = candidateNode->unkEC;
+                            bounds[3] = candidateNode->unkF0;
+                            camera->ScreenSpaceBoundBound(bounds, vecC, vecD, 0.0000099999997f);
+                            unsigned char boundBuffer[16];
                             typedef float* (*V3a0)(char*, unsigned char*);
-                            v86[3] = *(float*)cand->GetBoundMax((void*)v109);
-                            camera->ScreenSpaceBoundBound(v86, vecA, vecB, 0.0000099999997f);
+                            bounds[3] = *(float*)cand->GetBoundMax((void*)boundBuffer);
+                            camera->ScreenSpaceBoundBound(bounds, vecA, vecB, 0.0000099999997f);
                             float A = vecA[0], B = vecB[0], C = vecC[1], D = vecD[1];
                             if ((bAutoAimBasedOnDistance || fabsf(A + B) < bestBlendA || fabsf(C + D) < bestBlendB) &&
                                 (A != -1.0f || B != 1.0f) &&
@@ -5513,20 +5519,20 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
         } while (i < ProcessLists_pInstance->highActorHandles.size);
     }
 
-    unsigned v23;
+    unsigned bestHandle;
     if (bestRef && (bestRef->_refCount & 0x3ff) == 0) {
-        v23 = (BSUntypedPointerHandle_16_10_hNull);
+        bestHandle = (BSUntypedPointerHandle_16_10_hNull);
     } else {
-        unsigned v115;
-        BSPointerHandleManager_GetHandle(&v115, bestRef);
-        v23 = v115;
+        unsigned handleBuffer;
+        BSPointerHandleManager_GetHandle(&handleBuffer, bestRef);
+        bestHandle = handleBuffer;
     }
-    this->currentCombatTarget = v23;
+    this->currentCombatTarget = bestHandle;
 
     // pick ray / query struct (retail rbp-0x20 .. rbp+0xa8)
     alignas(16) unsigned char ray[0xd0];
     memset(ray, 0, sizeof(ray));
-    char v113[288];
+    char collector[288];
     ((Struct_140776fc0_ray*)ray)->unk20 = 0;
     ((Struct_140776fc0_ray*)ray)->unk24 = 0;
     ((Struct_140776fc0_ray*)ray)->unk40 = 1.0f;
@@ -5539,17 +5545,17 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
     ((unsigned long long*)&((Struct_140776fc0_ray*)ray)->unkB0[0])[0] = 0;
     ((unsigned long long*)&((Struct_140776fc0_ray*)ray)->unkB0[0])[1] = 0;
     ((Struct_140776fc0_ray*)ray)->unkC0 = 0;
-    SpecificItemCollector_ctor(v113, 0x29, (long long)bestRef);
-    char* filterObj = bestRef ? v113 : ((Struct_140776fc0_ray*)ray)->unkA8;
+    SpecificItemCollector_ctor(collector, 0x29, (long long)bestRef);
+    char* filterObj = bestRef ? collector : ((Struct_140776fc0_ray*)ray)->unkA8;
     ((Struct_140776fc0_ray*)ray)->unkA8 = filterObj;
 
     float p[3];  // v73, v74, v75
     typedef float* (*V458)(char*);
-    float* v25 = (float*)this->GetFireNode();
-    if (v25) {
-        p[0] = ((NiAVObject*)v25)->world.translate.x;
-        p[1] = ((NiAVObject*)v25)->world.translate.y;
-        p[2] = ((NiAVObject*)v25)->world.translate.z;
+    float* fireNode = (float*)this->GetFireNode();
+    if (fireNode) {
+        p[0] = ((NiAVObject*)fireNode)->world.translate.x;
+        p[1] = ((NiAVObject*)fireNode)->world.translate.y;
+        p[2] = ((NiAVObject*)fireNode)->world.translate.z;
     } else {
         p[0] = this->data.location.x;
         p[1] = this->data.location.y;
@@ -5557,7 +5563,7 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
         p[2] = p[2] + Actor_GetHeight(this);
     }
 
-    float v45, v43, v41;
+    float endX, v43, v41;
     if (PlayerCamera_QFreeRotationMode(PlayerCamera_pInstance)) {
         p[2] = p[2] + this->eyeHeight;
         float ang1;
@@ -5565,31 +5571,31 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
             ang1 = Actor_GetAimHeading(this);
         else
             ang1 = this->GetHeading(0);
-        __m128 sc1 = sincosf_a8050(ang1);
-        float v31 = _mm_cvtss_f32(sc1);
-        float v32 = _mm_cvtss_f32(_mm_shuffle_ps(sc1, sc1, 1));
+        __m128 headingSinCos = sincosf_a8050(ang1);
+        float headingSin = _mm_cvtss_f32(headingSinCos);
+        float headingCos = _mm_cvtss_f32(_mm_shuffle_ps(headingSinCos, headingSinCos, 1));
         float ang2 = Actor_GetAngleX((char*)this);
-        __m128 sc2 = sincosf_a8050(ang2);
-        float s2a = _mm_cvtss_f32(sc2);
-        float s2b = _mm_cvtss_f32(_mm_shuffle_ps(sc2, sc2, 1));
-        float t8 = s2b * v31;
-        float t10 = s2b * v32;
-        float t11 = -s2a;
-        t11 = t11 * rayLen;
-        t10 = t10 * rayLen;
-        v41 = t11 + p[2];
-        v43 = t10 + p[1];
-        v45 = t8 * rayLen + p[0];
+        __m128 pitchSinCos = sincosf_a8050(ang2);
+        float s2a = _mm_cvtss_f32(pitchSinCos);
+        float s2b = _mm_cvtss_f32(_mm_shuffle_ps(pitchSinCos, pitchSinCos, 1));
+        float forwardX = s2b * headingSin;
+        float forwardY = s2b * headingCos;
+        float forwardZ = -s2a;
+        forwardZ = forwardZ * rayLen;
+        forwardY = forwardY * rayLen;
+        v41 = forwardZ + p[2];
+        v43 = forwardY + p[1];
+        endX = forwardX * rayLen + p[0];
     } else {
-        __m128 v110 = _mm_loadu_ps((const float*)&camera->world);
-        __m128 v111 = _mm_loadu_ps(&camera->world.rotate.entry[1][1]);
+        __m128 cameraRowTop = _mm_loadu_ps((const float*)&camera->world);
+        __m128 cameraRowMid = _mm_loadu_ps(&camera->world.rotate.entry[1][1]);
         ((unsigned long long (*)(long long param_1, float* param_2))PlayerCamera_GetCameraPosition_f89b0)((long long)PlayerCamera_pInstance, p);
-        float l2 = _mm_cvtss_f32(_mm_shuffle_ps(v111, v111, 0xaa));
-        float l3 = _mm_cvtss_f32(_mm_shuffle_ps(v110, v110, 0xff));
-        float l0 = _mm_cvtss_f32(v110);
-        v41 = l2 * rayLen + p[2];
-        v43 = l3 * rayLen + p[1];
-        v45 = l0 * rayLen + p[0];
+        float dirZ = _mm_cvtss_f32(_mm_shuffle_ps(cameraRowMid, cameraRowMid, 0xaa));
+        float dirY = _mm_cvtss_f32(_mm_shuffle_ps(cameraRowTop, cameraRowTop, 0xff));
+        float dirX = _mm_cvtss_f32(cameraRowTop);
+        v41 = dirZ * rayLen + p[2];
+        v43 = dirY * rayLen + p[1];
+        endX = dirX * rayLen + p[0];
     }
 
     const float k = 0.0142875f;
@@ -5599,43 +5605,43 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
     start[2] = p[2] * k;
     start[3] = 0.0f;
     float* end = (float*)&((Struct_140776fc0_ray*)ray)->unk10[0];
-    end[0] = v45 * k;
+    end[0] = endX * k;
     end[1] = v43 * k;
     end[2] = v41 * k;
     end[3] = 0.0f;
     _mm_store_ps((float*)&((Struct_140776fc0_ray*)ray)->unk90[0], _mm_load_ps((const float*)kVec4_Zero_copy2));
-    unsigned v76[2];
-    this->GetCollisionFilter(v76);
-    ((Struct_140776fc0_ray*)ray)->unk24 = (v76[0] & 0xffff0000u) | 0x29;
-    unsigned char v49 = g_SetGlobal_4df40_flag;
+    unsigned collisionFilter[2];
+    this->GetCollisionFilter(collisionFilter);
+    ((Struct_140776fc0_ray*)ray)->unk24 = (collisionFilter[0] & 0xffff0000u) | 0x29;
+    unsigned char globalFlag = g_SetGlobal_4df40_flag;
     SetGlobal_4df40(1);
-    TESObjectREFR* v51 = (TESObjectREFR*)g_tes->Pick(ray);
-    SetGlobal_4df40(v49);
-    TESObjectREFR* v54 = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D((char*)v51);
-    if (v54)
-        _InterlockedIncrement((volatile long*)&v54->_refCount);
-    NiAVObject* v55 = this->targeted3D;
-    if ((char*)v55 != (char*)v51) {
-        if (v51)
-            _InterlockedIncrement((volatile long*)&v51->sourceFiles);
-        *(char**)&this->targeted3D = (char*)v51;
-        if (v55 && _InterlockedExchangeAdd((volatile long*)&v55->_refCount, -1) == 1)
-            ((NiRefObject*)v55)->DeleteThis();
+    TESObjectREFR* pickedRef = (TESObjectREFR*)g_tes->Pick(ray);
+    SetGlobal_4df40(globalFlag);
+    TESObjectREFR* hitRef = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D((char*)pickedRef);
+    if (hitRef)
+        _InterlockedIncrement((volatile long*)&hitRef->_refCount);
+    NiAVObject* previousTarget = this->targeted3D;
+    if ((char*)previousTarget != (char*)pickedRef) {
+        if (pickedRef)
+            _InterlockedIncrement((volatile long*)&pickedRef->sourceFiles);
+        *(char**)&this->targeted3D = (char*)pickedRef;
+        if (previousTarget && _InterlockedExchangeAdd((volatile long*)&previousTarget->_refCount, -1) == 1)
+            ((NiRefObject*)previousTarget)->DeleteThis();
     }
     if ((unsigned char)this->playerFlags.attemptedYieldInCurrentCombat & 1) {
         float frac = ((Struct_140776fc0_ray*)ray)->unk40;
-        float v56 = (v41 - p[2]) * frac + p[2];
-        float v57 = (v43 - p[1]) * frac + p[1];
-        float v58x = (v45 - p[0]) * frac + p[0];
+        float hitZ = (v41 - p[2]) * frac + p[2];
+        float hitY = (v43 - p[1]) * frac + p[1];
+        float v58x = (endX - p[0]) * frac + p[0];
         this->bulletAutoAim.x = v58x;
-        this->bulletAutoAim.y = v57;
-        this->bulletAutoAim.z = v56;
+        this->bulletAutoAim.y = hitY;
+        this->bulletAutoAim.z = hitZ;
     } else {
         this->bulletAutoAim.x = NiPoint3_ZERO;
         this->bulletAutoAim.y = g_HighProcessData_ctor_float;
         this->bulletAutoAim.z = g_HighProcessData_ctor_float_2;
     }
-    if (v54 && ((char*)v54) == (char*)bestRef && self->GetCurrentWeapon(0) &&
+    if (hitRef && ((char*)hitRef) == (char*)bestRef && self->GetCurrentWeapon(0) &&
         (unsigned)(((Struct_140776fc0_GetCurrentWeapon*)(self->GetCurrentWeapon(0)))->unk19D + 1) > 7)
         *(unsigned char*)&self->playerFlags.escaping |= 4;
     else
@@ -5649,77 +5655,77 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
         newHandle = (BSUntypedPointerHandle_16_10_hNull);
     }
     this->autoAimActor = newHandle;
-    if (v54) {
-        float ex = v54->data.location.x - p[0];
-        float ey = v54->data.location.y - p[1];
-        float ez = v54->data.location.z - p[2];
-        float v60 = ex * ex + ey * ey + ez * ez;
+    if (hitRef) {
+        float ex = hitRef->data.location.x - p[0];
+        float ey = hitRef->data.location.y - p[1];
+        float ez = hitRef->data.location.z - p[2];
+        float hitDistSq = ex * ex + ey * ey + ez * ez;
         *(unsigned char*)&this->playerFlags.attemptedYieldInCurrentCombat &= 0xef;
-        if (v60 > 1000000.0f)
+        if (hitDistSq > 1000000.0f)
             distFlags = 0x10;
         *(unsigned char*)&this->playerFlags.attemptedYieldInCurrentCombat |= distFlags;
     }
     if (newHandle != oldHandle) {
-        unsigned v77 = newHandle;
-        HUDData_SetHUDPickRef(&v77);
+        unsigned pickHandle = newHandle;
+        HUDData_SetHUDPickRef(&pickHandle);
     }
 
-    ImageSpaceModifierInstanceDOF* v61 = this->ironsightsDOFInstance;
-    if (!v61) {
-        v61 = (ImageSpaceModifierInstanceDOF*)BSTempEffectManager_CreateTempEffect(fIronSightsDOFDistance, fIronSightsDOFRange, 1, 0.0f, 0.0f);
-        this->ironsightsDOFInstance = v61;
-        if (v61) {
-            v61->flags |= 1u;
-            v61 = this->ironsightsDOFInstance;
+    ImageSpaceModifierInstanceDOF* ironsightsEffect = this->ironsightsDOFInstance;
+    if (!ironsightsEffect) {
+        ironsightsEffect = (ImageSpaceModifierInstanceDOF*)BSTempEffectManager_CreateTempEffect(fIronSightsDOFDistance, fIronSightsDOFRange, 1, 0.0f, 0.0f);
+        this->ironsightsDOFInstance = ironsightsEffect;
+        if (ironsightsEffect) {
+            ironsightsEffect->flags |= 1u;
+            ironsightsEffect = this->ironsightsDOFInstance;
         }
     }
-    float v62 = v61->strength;
+    float ironsightsStrength = ironsightsEffect->strength;
     g_PlayerCharacter_flag_9 = 0;
-    if (v62 != 0.0f) {
+    if (ironsightsStrength != 0.0f) {
         float step = (*(float*)&appTimer_2) / fIronSightsDOFSwitchSeconds;
-        float v64 = (v62 >= 0.0f) ? v62 - step : v62 + step;
-        if (v64 <= fIronSightsDOFStrengthCap)
-            v62 = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(v64), _mm_setzero_ps()));
+        float nextStrength = (ironsightsStrength >= 0.0f) ? ironsightsStrength - step : ironsightsStrength + step;
+        if (nextStrength <= fIronSightsDOFStrengthCap)
+            ironsightsStrength = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(nextStrength), _mm_setzero_ps()));
         else
-            v62 = fIronSightsDOFStrengthCap;
+            ironsightsStrength = fIronSightsDOFStrengthCap;
     }
-    this->ironsightsDOFInstance->strength = v62;
+    this->ironsightsDOFInstance->strength = ironsightsStrength;
 
-    float v65 = 0.0f;
-    ImageSpaceModifierInstanceDOF* v66 = this->vatsDOFInstance;
-    if (!v66) {
-        v66 = (ImageSpaceModifierInstanceDOF*)BSTempEffectManager_CreateTempEffect(0.0f, fVATSDOFRange, 0, 0.0f, 0.0f);
-        this->vatsDOFInstance = v66;
-        if (v66) {
-            v66->flags |= 1u;
-            v66 = this->vatsDOFInstance;
+    float vatsDistance = 0.0f;
+    ImageSpaceModifierInstanceDOF* vatsEffect = this->vatsDOFInstance;
+    if (!vatsEffect) {
+        vatsEffect = (ImageSpaceModifierInstanceDOF*)BSTempEffectManager_CreateTempEffect(0.0f, fVATSDOFRange, 0, 0.0f, 0.0f);
+        this->vatsDOFInstance = vatsEffect;
+        if (vatsEffect) {
+            vatsEffect->flags |= 1u;
+            vatsEffect = this->vatsDOFInstance;
         }
     }
-    float v68 = 0.0f;
-    float v69 = v66->strength;
+    float vatsTargetStrength = 0.0f;
+    float vatsStrength = vatsEffect->strength;
     if (((Struct_140776fc0_DAT_1431a5720*)VATS_pInstance)->unk20 - 2 <= 1) {
-        float* v70 = (float*)((Struct_140776fc0_DAT_1431a5720*)VATS_pInstance)->unk98;
-        if (v70) {
-            v68 = fVATSDOFStrengthCap;
-            float gx = ((TESObjectREFR*)v70)->data.location.x - this->data.location.x;
-            float gy = ((TESObjectREFR*)v70)->data.location.y - this->data.location.y;
-            float gz = ((TESObjectREFR*)v70)->data.location.z - this->data.location.z;
-            v65 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(gx * gx + gy * gy + gz * gz)));
+        float* vatsTarget = (float*)((Struct_140776fc0_DAT_1431a5720*)VATS_pInstance)->unk98;
+        if (vatsTarget) {
+            vatsTargetStrength = fVATSDOFStrengthCap;
+            float gx = ((TESObjectREFR*)vatsTarget)->data.location.x - this->data.location.x;
+            float gy = ((TESObjectREFR*)vatsTarget)->data.location.y - this->data.location.y;
+            float gz = ((TESObjectREFR*)vatsTarget)->data.location.z - this->data.location.z;
+            vatsDistance = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(gx * gx + gy * gy + gz * gz)));
         }
     }
-    if (v68 != v69) {
-        float v71 = (*(float*)&appTimer_2) / fVATSDOFSwitchSeconds;
-        float v72 = (v68 <= v69) ? v69 - v71 : v69 + v71;
-        if (v72 <= fVATSDOFStrengthCap)
-            v69 = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(v72), _mm_setzero_ps()));
+    if (vatsTargetStrength != vatsStrength) {
+        float vatsStep = (*(float*)&appTimer_2) / fVATSDOFSwitchSeconds;
+        float vatsNextStrength = (vatsTargetStrength <= vatsStrength) ? vatsStrength - vatsStep : vatsStrength + vatsStep;
+        if (vatsNextStrength <= fVATSDOFStrengthCap)
+            vatsStrength = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(vatsNextStrength), _mm_setzero_ps()));
         else
-            v69 = fVATSDOFStrengthCap;
+            vatsStrength = fVATSDOFStrengthCap;
     }
-    v66->strength = v69;
+    vatsEffect->strength = vatsStrength;
     ImageSpaceModifierInstanceDOF* res = this->vatsDOFInstance;
-    res->data.data[14] = v65;
-    if (v54)
-        releaseRef((char*)v54);
+    res->data.data[14] = vatsDistance;
+    if (hitRef)
+        releaseRef((char*)hitRef);
     return (long long)res;
 }
 

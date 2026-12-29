@@ -163,175 +163,176 @@ __forceinline void relNi1(long long* p) {
 }
 
 // sub_1402ca230  name: TESObjectCELL::TestObjectAgainstMultibounds  // src: LE_MAP (?TestObjectAgainstMultibounds@TESObjectCELL@@QAEXPAVTESObjectREFR@@_N1@Z, matched within its source file (tools: small pool), confidence: medium: score 21.0, gap 19.1)
-// sub_1402ca230 -- re-evaluate the multibound/room membership of the reference param_2 within the
-// manager param_1 (param_3 = allow-async, param_4 = force). Under module-TLS tag 0x6a: resolves the
+// locals: src: GUESS (confidence: low) (named from their use)
+// sub_1402ca230 -- re-evaluate the multibound/room membership of the reference targetRef within the
+// manager param_1 (allowAsync = allow-async, forceRecheck = force). Under module-TLS tag 0x6a: resolves the
 // ref's multibound (vfunc 0x468), and for each candidate room gathers the set of overlapping bounds
 // into a local BSScrapMap (vtable @0x141824590) keyed by handle, running sub_1402c9b90 per node. It
 // then walks the room's bound list (sub_1402d45c0), and for the matching bound either enters it
 // directly, or (async) spawns a CheckWithinMultiBoundTask (vtables @0x1417eeea8/@0x141824040, under
 // the global lock DAT_1431df130) and queues it on DAT_14331f570. Falls back to the default room when
 // nothing matched. All temporaries are intrusively released; the scrap map is destroyed before return.
-void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* param_2, char param_3, char param_4) {
+void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* targetRef /* src: GUESS (low) */, char allowAsync /* src: GUESS (low) */, char forceRecheck /* src: GUESS (low) */) {
     SKD_FN(1402ca230);
     unsigned saved = core1_tlsAllocTag;
     core1_tlsAllocTag = 0x6a;
 
-    NiAVObject* lVar10;
-    if (param_2 == 0 ||
-        (lVar10 = (NiAVObject*)((long long)param_2->GetCurrent3D())) == 0 ||
+    NiAVObject* targetObject;
+    if (targetRef == 0 ||
+        (targetObject = (NiAVObject*)((long long)targetRef->GetCurrent3D())) == 0 ||
         this->loadedData == nullptr ||  // no lighting template -> nothing to check
-        (long long)param_2->data.objectReference == pPortalMarker || (long long)param_2->data.objectReference == pRoomMarker ||
-        (long long)lVar10->parent == TESObjectCELL_GetCellNodeChild4((long long)this))
+        (long long)targetRef->data.objectReference == pPortalMarker || (long long)targetRef->data.objectReference == pRoomMarker ||
+        (long long)targetObject->parent == TESObjectCELL_GetCellNodeChild4((long long)this))
         goto end;
 
     {
-        NiAVObject* local_128 = lVar10;
-        char local_136 = 0, local_138 = 0, local_137 = 0;
-        unsigned char bVar19 = param_2->data.objectReference->formType - 0x2b;
-        if (bUseMultibounds_General == 0 || ExtraDataList_GetMultiBoundRef((long long*)&param_2->extraList) != 0 ||
-            (bVar19 < 0x2d && ((0x100000000183ULL >> (bVar19 & 0x3f)) & 1) != 0)) {
-            if (param_3 == 0) goto afterGather;
+        NiAVObject* originalNode = targetObject;
+        char skipRoomCheck = 0, local_138 = 0, local_137 = 0;
+        unsigned char formTypeOffset = targetRef->data.objectReference->formType - 0x2b;
+        if (bUseMultibounds_General == 0 || ExtraDataList_GetMultiBoundRef((long long*)&targetRef->extraList) != 0 ||
+            (formTypeOffset < 0x2d && ((0x100000000183ULL >> (formTypeOffset & 0x3f)) & 1) != 0)) {
+            if (allowAsync == 0) goto afterGather;
         } else {
-            local_136 = 1;
+            skipRoomCheck = 1;
         }
 
         {
             MemoryManager* uVar12b = (MemoryManager*)MemoryManager_func_0b9b0();
             ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(uVar12b, 0);
-            long long* plVar17 = 0;
-            char local_c8[0x30];
-            *(void**)local_c8 = vtbl_141824590;
-            ((Struct_1402ca230_local_c8*)local_c8)->unk08 = 0x25;
+            long long* queuedTask = 0;
+            char gatherMap[0x30];
+            *(void**)gatherMap = vtbl_141824590;
+            ((Struct_1402ca230_local_c8*)gatherMap)->unk08 = 0x25;
             Opaque_1402ca230_data* data = (Opaque_1402ca230_data*)heap->Allocate(0x128, 8);
-            ((Struct_1402ca230_local_c8*)local_c8)->unk10 = data;
-            ((Struct_1402ca230_local_c8*)local_c8)->unk18 = 0;
-            ((Struct_1402ca230_local_c8*)local_c8)->unk20 = heap;  // the scrap heap the map frees through (dtor sub_1402d0cf0)
+            ((Struct_1402ca230_local_c8*)gatherMap)->unk10 = data;
+            ((Struct_1402ca230_local_c8*)gatherMap)->unk18 = 0;
+            ((Struct_1402ca230_local_c8*)gatherMap)->unk20 = heap;  // the scrap heap the map frees through (dtor sub_1402d0cf0)
             for (int z = 0; z < 0x128; ++z) ((char*)data)[z] = 0;
 
-            TESObjectREFR* lVar11 = ExtraDataList_GetMultiBoundRef((long long*)&param_2->extraList);
-            if (lVar11 != nullptr && param_4 == 0) {
-                char local_8c[4], local_90[4], local_94[4], local_98[4], local_9c[4];
-                int* k = (int*)lVar11->GetHandle((unsigned*)local_8c);
-                NiTMap_SetAt(local_c8, k, 1);
-                local_138 = TESObjectCELL_TestObjectAgainstRoom((long long)this, param_2, lVar10, lVar11, &local_137, 0);
+            TESObjectREFR* multiboundRef = ExtraDataList_GetMultiBoundRef((long long*)&targetRef->extraList);
+            if (multiboundRef != nullptr && forceRecheck == 0) {
+                char handleBuffer[4], local_90[4], local_94[4], local_98[4], local_9c[4];
+                int* k = (int*)multiboundRef->GetHandle((unsigned*)handleBuffer);
+                NiTMap_SetAt(gatherMap, k, 1);
+                local_138 = TESObjectCELL_TestObjectAgainstRoom((long long)this, targetRef, targetObject, multiboundRef, &local_137, 0);
                 if (local_138 == 0) {
-                    Struct_1402ca230_it* it = (Struct_1402ca230_it*)sub_14016b6b0((unsigned long long)&lVar11->extraList);
+                    Struct_1402ca230_it* it = (Struct_1402ca230_it*)sub_14016b6b0((unsigned long long)&multiboundRef->extraList);
                     while (it != 0) {
-                        long long local_e0 = 0;
-                        BSPointerHandleManagerInterface_GetSmartPointer_7ed00((long long)it, &local_e0);
-                        if (local_e0 != 0) {
-                            BaseExtraList* base = (BaseExtraList*)(local_e0 + 0x70);
+                        long long itemRef = 0;
+                        BSPointerHandleManagerInterface_GetSmartPointer_7ed00((long long)it, &itemRef);
+                        if (itemRef != 0) {
+                            BaseExtraList* base = (BaseExtraList*)(itemRef + 0x70);
                             long long u = ExtraDataList_GetPortalLinkedRoomRef(base, local_90, 0);
-                            TESObjectREFR* local_110 = 0;
-                            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(u, (long long*)&local_110);
-                            TESObjectREFR* lVar20 = local_110;
-                            if (local_110 != 0) {
-                                int* k2 = (int*)local_110->GetHandle((unsigned*)local_94);
-                                NiTMap_SetAt(local_c8, k2, 1);
-                                local_138 = TESObjectCELL_TestObjectAgainstRoom((long long)this, param_2, lVar10, lVar20, &local_137, 0);
+                            TESObjectREFR* portalRef = 0;
+                            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(u, (long long*)&portalRef);
+                            TESObjectREFR* lastPortalRef = portalRef;
+                            if (portalRef != 0) {
+                                int* portalKey = (int*)portalRef->GetHandle((unsigned*)local_94);
+                                NiTMap_SetAt(gatherMap, portalKey, 1);
+                                local_138 = TESObjectCELL_TestObjectAgainstRoom((long long)this, targetRef, targetObject, lastPortalRef, &local_137, 0);
                             }
                             if (local_138 == 0) {
-                                long long u2 = ExtraDataList_GetPortalLinkedRoomRef(base, local_98, 1);
-                                long long local_d0 = 0;
-                                BSPointerHandleManagerInterface_GetSmartPointer_7ed00(u2, &local_d0);
-                                long long lVar16 = local_d0;
-                                if (local_d0 != 0) {
-                                    local_138 = TESObjectCELL_TestObjectAgainstRoom((long long)this, param_2, lVar10, (TESObjectREFR*)local_d0, &local_137, 0);
-                                    int* k3 = (int*)((TESObjectREFR*)lVar16)->GetHandle((unsigned*)local_9c);
-                                    NiTMap_SetAt(local_c8, k3, 1);  // retail: LOBYTE(r8) = 1 like the other two inserts
-                                    RelRef(lVar16);
-                                    lVar20 = local_110;
+                                long long secondRoomHandle = ExtraDataList_GetPortalLinkedRoomRef(base, local_98, 1);
+                                long long secondRoomRef = 0;
+                                BSPointerHandleManagerInterface_GetSmartPointer_7ed00(secondRoomHandle, &secondRoomRef);
+                                long long secondRoom = secondRoomRef;
+                                if (secondRoomRef != 0) {
+                                    local_138 = TESObjectCELL_TestObjectAgainstRoom((long long)this, targetRef, targetObject, (TESObjectREFR*)secondRoomRef, &local_137, 0);
+                                    int* secondRoomKey = (int*)((TESObjectREFR*)secondRoom)->GetHandle((unsigned*)local_9c);
+                                    NiTMap_SetAt(gatherMap, secondRoomKey, 1);  // retail: LOBYTE(r8) = 1 like the other two inserts
+                                    RelRef(secondRoom);
+                                    lastPortalRef = portalRef;
                                 }
                             }
-                            if (lVar20 != 0) RelRef((long long)lVar20);
+                            if (lastPortalRef != 0) RelRef((long long)lastPortalRef);
                         }
                         long long nxt = it->unk08;
-                        if (local_e0 != 0) RelRef(local_e0);
+                        if (itemRef != 0) RelRef(itemRef);
                         it = (Struct_1402ca230_it*)nxt;
                     }
                 }
             }
 
-            Struct_1402ca230_plVar23* plVar23;
+            Struct_1402ca230_plVar23* multiboundMap;
             if ((*(unsigned char*)&this->cellFlags & 1) == 0)
-                plVar23 = (Struct_1402ca230_plVar23*)*(long long**)&this->worldSpace->multiboundRefMap;
+                multiboundMap = (Struct_1402ca230_plVar23*)*(long long**)&this->worldSpace->multiboundRefMap;
             else
-                plVar23 = (Struct_1402ca230_plVar23*)&this->loadedData->multiboundRefMap[0];
-            long long* local_108 = (long long*)plVar23;
-            long long* plVar13 = (long long*)NiTObjectArray_FindFirstNonNull((long long*)plVar23);
+                multiboundMap = (Struct_1402ca230_plVar23*)&this->loadedData->multiboundRefMap[0];
+            long long* savedMap = (long long*)multiboundMap;
+            long long* roomEntry = (long long*)NiTObjectArray_FindFirstNonNull((long long*)multiboundMap);
 
-            while (plVar13 != 0 && local_138 == 0) {
-                long long* local_130 = 0;
-                long long* plVar14 = plVar13 + 1;
-                unsigned local_134 = *plVar14;
-                Struct_1402ca230_plVar21* plVar21 = (Struct_1402ca230_plVar21*)((Struct_1402ca230_capacity*)plVar13)->unk10;
-                if ((long long*)plVar21 != 0) {
-                    _InterlockedExchangeAdd((long*)((long long*)plVar21 + 1), 1);
-                    local_130 = (long long*)plVar21;
+            while (roomEntry != 0 && local_138 == 0) {
+                long long* heldRoom = 0;
+                long long* handleSlot = roomEntry + 1;
+                unsigned roomHandle = *handleSlot;
+                Struct_1402ca230_plVar21* roomNode = (Struct_1402ca230_plVar21*)((Struct_1402ca230_capacity*)roomEntry)->unk10;
+                if ((long long*)roomNode != 0) {
+                    _InterlockedExchangeAdd((long*)((long long*)roomNode + 1), 1);
+                    heldRoom = (long long*)roomNode;
                 }
-                plVar21 = (Struct_1402ca230_plVar21*)local_130;
-                plVar13 = (long long*)*plVar13;
-                if (plVar13 == 0) {
-                    unsigned local_100 = *plVar14;
-                    int iVar7 = ((int (*)(long long*, unsigned int*))(*(NiTMapBase_vtbl**)plVar23)->KeyToHashIndex)((long long*)plVar23, &local_100);
-                    unsigned uVar8 = iVar7 + 1;
-                    if (uVar8 < plVar23->unk08) {
+                roomNode = (Struct_1402ca230_plVar21*)heldRoom;
+                roomEntry = (long long*)*roomEntry;
+                if (roomEntry == 0) {
+                    unsigned boundKey = *handleSlot;
+                    int hashIndex = ((int (*)(long long*, unsigned int*))(*(NiTMapBase_vtbl**)multiboundMap)->KeyToHashIndex)((long long*)multiboundMap, &boundKey);
+                    unsigned scanIndex = hashIndex + 1;
+                    if (scanIndex < multiboundMap->unk08) {
                         do {
-                            plVar13 = ((long long**)(*(long long*)&((NiTObjectArray*)plVar23)->_capacity))[(unsigned long long)uVar8];
-                            if (plVar13 != 0) break;
-                            uVar8 = uVar8 + 1;
-                        } while (uVar8 < plVar23->unk08);
+                            roomEntry = ((long long**)(*(long long*)&((NiTObjectArray*)multiboundMap)->_capacity))[(unsigned long long)scanIndex];
+                            if (roomEntry != 0) break;
+                            scanIndex = scanIndex + 1;
+                        } while (scanIndex < multiboundMap->unk08);
                     }
-                    if (plVar13 != 0 && ((long long**)(*(long long*)&((NiTObjectArray*)plVar23)->_capacity))[(unsigned long long)uVar8] == 0) plVar13 = 0;
+                    if (roomEntry != 0 && ((long long**)(*(long long*)&((NiTObjectArray*)multiboundMap)->_capacity))[(unsigned long long)scanIndex] == 0) roomEntry = 0;
                 }
 
-                s64 local_118 = 0;
-                BSPointerHandleManagerInterface_GetSmartPointer(&local_134, &local_118);
-                lVar10 = (NiAVObject*)local_118;
-                unsigned uVar22 = local_134;
-                if (local_118 != 0 && plVar21 != 0) {
-                    unsigned local_fc = local_134;
-                    unsigned hidx = ((unsigned int (*)(char*, unsigned int*))(*(NiTMapBase_vtbl**)local_c8)->KeyToHashIndex)(local_c8, &local_fc);
+                s64 boundRef = 0;
+                BSPointerHandleManagerInterface_GetSmartPointer(&roomHandle, &boundRef);
+                targetObject = (NiAVObject*)boundRef;
+                unsigned boundHandle = roomHandle;
+                if (boundRef != 0 && roomNode != 0) {
+                    unsigned lookupHandle = roomHandle;
+                    unsigned hidx = ((unsigned int (*)(char*, unsigned int*))(*(NiTMapBase_vtbl**)gatherMap)->KeyToHashIndex)(gatherMap, &lookupHandle);
                     bool found = false;
-                    for (Struct_1402ca230_pe* pe = (Struct_1402ca230_pe*)((long long**)(((Struct_1402ca230_local_c8*)local_c8)->unk10))[(unsigned long long)hidx];
+                    for (Struct_1402ca230_pe* pe = (Struct_1402ca230_pe*)((long long**)(((Struct_1402ca230_local_c8*)gatherMap)->unk10))[(unsigned long long)hidx];
                          pe != 0; pe = (Struct_1402ca230_pe*)pe->unk00) {
-                        unsigned local_f8 = pe->unk08;
-                        unsigned local_f4 = uVar22;
-                        char cv = ((char (*)(char*, unsigned int*, unsigned int*))(*(const BSMapBase_vtbl**)local_c8)->IsKeysEqual)(local_c8, &local_f4, &local_f8);
+                        unsigned entryKey = pe->unk08;
+                        unsigned probeKey = boundHandle;
+                        char cv = ((char (*)(char*, unsigned int*, unsigned int*))(*(const BSMapBase_vtbl**)gatherMap)->IsKeysEqual)(gatherMap, &probeKey, &entryKey);
                         if (cv != 0) {
                             found = true;
                             break;
                         }
                     }
                     if (!found) {
-                        if (local_136 == 0 && param_3 != 0 &&
-                            (long long)((BSMultiBoundNode*)plVar21)->GetMultiBoundRoom() == 0) {
-                            RelRef((long long)lVar10);
-                            relNi1(local_130);
+                        if (skipRoomCheck == 0 && allowAsync != 0 &&
+                            (long long)((BSMultiBoundNode*)roomNode)->GetMultiBoundRoom() == 0) {
+                            RelRef((long long)targetObject);
+                            relNi1(heldRoom);
                             goto afterSlot;
                         }
-                        long long lVar11b = plVar21->unk128;
+                        long long lVar11b = roomNode->unk128;
                         if (lVar11b != 0) {
-                            if (param_3 == 0 && TESObjectREFR_QBoundInsideMultibound(param_2, lVar11b) != 0) {
-                                unsigned local_f0 = uVar22;
-                                NiNode* pp = (NiNode*)param_2->parentCell->GetMultiBoundNode(&local_f0);
+                            if (allowAsync == 0 && TESObjectREFR_QBoundInsideMultibound(targetRef, lVar11b) != 0) {
+                                unsigned roomKey = boundHandle;
+                                NiNode* pp = (NiNode*)targetRef->parentCell->GetMultiBoundNode(&roomKey);
                                 if (pp != 0) {
-                                    ((void (*)(long long*, long long, int))(*(const NiNode_vtbl**)pp)->AttachChild)((long long*)pp, (long long)local_128, 1);
+                                    ((void (*)(long long*, long long, int))(*(const NiNode_vtbl**)pp)->AttachChild)((long long*)pp, (long long)originalNode, 1);
                                     local_138 = 1;
-                                    TESObjectREFR_SetMultiBoundRef(param_2, (long long)lVar10);
+                                    TESObjectREFR_SetMultiBoundRef(targetRef, (long long)targetObject);
                                 }
                             } else {
-                                long long lVar16 = (long long)((BSMultiBoundNode*)plVar21)->GetMultiBoundRoom();
-                                if (lVar16 == 0) {
-                                    if (TESObjectREFR_QCenterInsideMultibound(param_2, lVar11b) != 0) {
-                                        char local_78[8], local_88[4];
-                                        char local_120[8];
+                                long long secondRoom = (long long)((BSMultiBoundNode*)roomNode)->GetMultiBoundRoom();
+                                if (secondRoom == 0) {
+                                    if (TESObjectREFR_QCenterInsideMultibound(targetRef, lVar11b) != 0) {
+                                        char handleScratch[8], local_88[4];
+                                        char insertOutput[8];
                                         // retail +0x6f0: only the spin lock DAT_1431df130 is taken (an extra sub_1401b4d80 on the map
                                         // DAT_14207bb10 itself spun on its vtable bytes)
                                         BSRecursiveLock_Lock(&g_BSTHashMap_Remove_c99d0_lock, 0);
-                                        int* kk = (int*)TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)lVar10, (unsigned*)local_78);
-                                        int* kk2 = (int*)param_2->GetHandle((unsigned*)local_88);
-                                        BSTScatterTable_Insert_d0380(g_TESObjectCELL_TestObjectAgainstMultibounds_data, (long long)kk2, (long long)kk, local_120);
+                                        int* kk = (int*)TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)targetObject, (unsigned*)handleScratch);
+                                        int* targetKey = (int*)targetRef->GetHandle((unsigned*)local_88);
+                                        BSTScatterTable_Insert_d0380(g_TESObjectCELL_TestObjectAgainstMultibounds_data, (long long)targetKey, (long long)kk, insertOutput);
                                         _mm_lfence();
                                         if (g_BSTHashMap_Remove_c99d0_lock == (long)GetCurrentThreadId()) {
                                             if (g_BSTHashMap_Remove_c99d0_int == 1) {
@@ -342,7 +343,7 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* param_2, char pa
                                                 _InterlockedDecrement(&g_BSTHashMap_Remove_c99d0_int);
                                         }
                                         CheckWithinMultiBoundTask* task = (CheckWithinMultiBoundTask*)MemoryManager_Allocate_0b9f0(0x38);
-                                        long long* queueArg = plVar17;
+                                        long long* queueArg = queuedTask;
                                         if (task != 0) {
                                             ((long long*)task)[0] = (long long)vtbl_1417eeea8;
                                             task->refCount = 0;
@@ -351,13 +352,13 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* param_2, char pa
                                             _InterlockedExchangeAdd((long*)&_DAT_14331f568, 1);
                                             *(long long*)&task->unk10 = (*(long long*)&task->unk10 & 0xffffffffff00ffffULL) + 0x40000;
                                             ((long long*)task)[0] = (long long)vtbl_141824040;
-                                            task->refHandle = local_134;
-                                            task->sp3D = local_128;
-                                            _InterlockedExchangeAdd((long*)&local_128->_refCount, 1);
+                                            task->refHandle = roomHandle;
+                                            task->sp3D = originalNode;
+                                            _InterlockedExchangeAdd((long*)&originalNode->_refCount, 1);
                                             task->bound = 0;
                                             task->within = 0;
-                                            unsigned local_ec = local_134;
-                                            long long* pg = TESObjectREFR_GetMultiBound(&local_ec);
+                                            unsigned boundRefHandle = roomHandle;
+                                            long long* pg = TESObjectREFR_GetMultiBound(&boundRefHandle);
                                             long long* old5 = (long long*)task->bound;
                                             queueArg = (long long*)task;
                                             if (old5 != pg) {
@@ -368,13 +369,13 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* param_2, char pa
                                         }
                                         ((IOManager*)pIOManager)->AddTask((void*)queueArg);  // class: GUESS (confidence: medium) (read, not recorded)
                                         BSPortalGraph* rt = (BSPortalGraph*)TESObjectCELL_GetPortalGraph((long long)this);
-                                        BSPortalGraph_DetachAlwaysRenderChild(rt, (long long)local_128);
+                                        BSPortalGraph_DetachAlwaysRenderChild(rt, (long long)originalNode);
                                     }
                                 } else {
-                                    char cv = TESObjectCELL_TestObjectAgainstRoom((long long)this, param_2, local_128, (TESObjectREFR*)lVar10, &local_137, param_4);
+                                    char cv = TESObjectCELL_TestObjectAgainstRoom((long long)this, targetRef, originalNode, (TESObjectREFR*)targetObject, &local_137, forceRecheck);
                                     if (cv != 0) {
-                                        RelRef((long long)lVar10);
-                                        relNi1(local_130);
+                                        RelRef((long long)targetObject);
+                                        relNi1(heldRoom);
                                         goto afterLoop;
                                     }
                                 }
@@ -383,20 +384,20 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* param_2, char pa
                     }
                 }
                 // LAB_1402ca9fe
-                if (lVar10 != 0) RelRef((long long)lVar10);
-                if ((long long*)plVar21 != 0) relNi1((long long*)plVar21);
+                if (targetObject != 0) RelRef((long long)targetObject);
+                if ((long long*)roomNode != 0) relNi1((long long*)roomNode);
             afterSlot:
-                plVar23 = (Struct_1402ca230_plVar23*)local_108;
-                if (plVar13 == 0) break;
+                multiboundMap = (Struct_1402ca230_plVar23*)savedMap;
+                if (roomEntry == 0) break;
             }
 
             // LAB_1402caa54 fallback
             if (local_138 == 0 && local_137 == 0) {
                 long long* room = (long long*)TESObjectCELL_GetPortalGraph((long long)this);
-                local_108 = room;
-                lVar10 = local_128;
+                savedMap = room;
+                targetObject = originalNode;
                 Struct_1402ca230_chain* chain = (Struct_1402ca230_chain*)((Struct_1402ca230_room*)room)->unk28;
-                bool bVar4 = false, bVar5 = false;
+                bool multipleHits = false, bVar5 = false;
                 TESObjectCELL* plVar13b = 0;
                 if (chain == 0) {
                     goto defaultRoom;
@@ -404,10 +405,10 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* param_2, char pa
                     do {
                         Opaque_1402ca230_nx* nx = (Opaque_1402ca230_nx*)chain->unk00;
                         TESObjectCELL* entry = (TESObjectCELL*)chain->unk10;
-                        char cv = BSOcclusionPlane_TestIntersection((long long*)entry, (long long)&lVar10->worldBound);
+                        char cv = BSOcclusionPlane_TestIntersection((long long*)entry, (long long)&targetObject->worldBound);
                         if (cv != 0) {
                             if (bVar5) {
-                                bVar4 = true;
+                                multipleHits = true;
                                 plVar13b = 0;
                             } else {
                                 bVar5 = true;
@@ -415,41 +416,41 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* param_2, char pa
                             }
                         }
                         chain = (Struct_1402ca230_chain*)nx;
-                        if (bVar4) break;
+                        if (multipleHits) break;
                     } while (chain != 0);
-                    lVar10 = local_128;
+                    targetObject = originalNode;
                     if (plVar13b == 0) {
-                        if (!bVar4) goto defaultRoom;
+                        if (!multipleHits) goto defaultRoom;
                         long long room2 = TESObjectCELL_GetCellNodeChild4((long long)this);
-                        if ((long long)local_128->parent != room2) {
+                        if ((long long)originalNode->parent != room2) {
                             long long* pl = 0;
-                            if ((char)param_2->formType == '>') pl = (long long*)param_2;
+                            if ((char)targetRef->formType == '>') pl = (long long*)targetRef;
                             if (pl == 0) {
                                 long long rr = TESObjectCELL_GetPortalGraph((long long)this);
-                                BSPortalGraph_AttachAlwaysRenderChild(rr, (long long)local_128);
-                                if (local_128->parent != 0) {
+                                BSPortalGraph_AttachAlwaysRenderChild(rr, (long long)originalNode);
+                                if (originalNode->parent != 0) {
                                     if (TaskQueueInterface_ShouldUseTaskQueue() == 0)
-                                        local_128->parent->DetachChild2(local_128);
+                                        originalNode->parent->DetachChild2(originalNode);
                                     else
-                                        TESObjectCELL::QueueAttachChild(param_2, 0);
+                                        TESObjectCELL::QueueAttachChild(targetRef, 0);
                                 }
                             }
                         }
                     } else {
                         // ONE attach to the room (retail +0x8b5); a second sub_140fda4e0 on the same room was a duplicate
-                        BSPortalGraph_DetachAlwaysRenderChild((BSPortalGraph*)(local_108 ? (long long)room : 0), (long long)local_128);
+                        BSPortalGraph_DetachAlwaysRenderChild((BSPortalGraph*)(savedMap ? (long long)room : 0), (long long)originalNode);
                         if (TaskQueueInterface_ShouldUseTaskQueue() == 0)
-                            ((void (*)(long long*, long long, int))(*(const NiNode_vtbl**)plVar13b->worldSpace)->AttachChild)((long long*)plVar13b->worldSpace, (long long)lVar10, 1);
+                            ((void (*)(long long*, long long, int))(*(const NiNode_vtbl**)plVar13b->worldSpace)->AttachChild)((long long*)plVar13b->worldSpace, (long long)targetObject, 1);
                         else
-                            TESObjectCELL::QueueAttachChild(param_2, (NiNode*)plVar13b->worldSpace);
+                            TESObjectCELL::QueueAttachChild(targetRef, (NiNode*)plVar13b->worldSpace);
                     }
                     goto afterLoop;
                 }
             defaultRoom: {
-                long long lVar11b = (long long)local_128;
-                long long cur = (long long)local_128->parent;
+                long long lVar11b = (long long)originalNode;
+                long long cur = (long long)originalNode->parent;
                 long long* pl = 0;
-                if ((char)param_2->formType == '>') pl = (long long*)param_2;
+                if ((char)targetRef->formType == '>') pl = (long long*)targetRef;
                 if (pl == 0) {
                     long long rr = sub_1402d6610((long long)this);
                     if (cur != rr) {
@@ -458,7 +459,7 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* param_2, char pa
                             ((void (*)(long long*, long long, int))(*(const NiNode_vtbl**)t)->AttachChild)(t, lVar11b, 1);
                         } else {
                             long long u = sub_1402d6610((long long)this);
-                            TESObjectCELL::QueueAttachChild(param_2, (NiNode*)u);
+                            TESObjectCELL::QueueAttachChild(targetRef, (NiNode*)u);
                         }
                     }
                 } else {
@@ -466,7 +467,7 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* param_2, char pa
                     if (cur != rr) {
                         if (TaskQueueInterface_ShouldUseTaskQueue() != 0) {
                             long long u = TESObjectCELL_ActorNode(this);
-                            TESObjectCELL::QueueAttachChild(param_2, (NiNode*)u);
+                            TESObjectCELL::QueueAttachChild(targetRef, (NiNode*)u);
                         } else {
                             long long* t = (long long*)TESObjectCELL_ActorNode(this);
                             ((void (*)(long long*, long long, int))(*(const NiNode_vtbl**)t)->AttachChild)(t, lVar11b, 1);
@@ -481,14 +482,14 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* param_2, char pa
             }
 
         afterLoop:
-            BSScrapMap_dtor_d0cf0(local_c8);
+            BSScrapMap_dtor_d0cf0(gatherMap);
         }
 
     afterGather: {
-        long long lVar10b = ExtraDataList_GetOcclusionShape((long long*)&param_2->extraList);
-        if (lVar10b != 0 && param_2->data.objectReference->formType != 0x1f) {
+        long long lVar10b = ExtraDataList_GetOcclusionShape((long long*)&targetRef->extraList);
+        if (lVar10b != 0 && targetRef->data.objectReference->formType != 0x1f) {
             long long rr = TESObjectCELL_GetPortalGraph((long long)this);
-            long long u = ExtraDataList_GetOcclusionShape((long long*)&param_2->extraList);
+            long long u = ExtraDataList_GetOcclusionShape((long long*)&targetRef->extraList);
             BSPortalGraph_AddOccluder(rr, u);
         }
     }

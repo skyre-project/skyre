@@ -1677,6 +1677,7 @@ struct Provider_1409790a0 {
 }
 
 // sub_140975ff0  name: StatsMenu::StatsMenu  // src: LE_MAP (??0StatsMenu@@QAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 24.1, gap 15.5)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140975ff0: StatsMenu constructor
 StatsMenu* StatsMenu::Construct() {
     SKD_FN(140975ff0);
@@ -1805,26 +1806,26 @@ StatsMenu* StatsMenu::Construct() {
     *(uint64_t*)&this->skyCameraPosition = 0;
     this->unk1E8 = 0;
 
-    float f0 = fStatsSkillsLookAtX;
-    float f1 = fStatsSkillsLookAtY;
-    float f2 = fStatsSkillsLookAtZ;
-    this->skillsLookAt.x = f0;
-    this->skillsLookAt.y = f1;
-    this->skillsLookAt.z = f2;
+    float skillsX = fStatsSkillsLookAtX;
+    float skillsY = fStatsSkillsLookAtY;
+    float skillsZ = fStatsSkillsLookAtZ;
+    this->skillsLookAt.x = skillsX;
+    this->skillsLookAt.y = skillsY;
+    this->skillsLookAt.z = skillsZ;
 
-    float f3 = fStatsStarCameraOffsetX;
-    float f4 = fStatsStarCameraOffsetY;
-    float f5 = fStatsStarCameraOffsetZ;
-    this->starCameraOffset.x = f3;
-    this->starCameraOffset.y = f4;
-    this->starCameraOffset.z = f5;
+    float starOffsetX = fStatsStarCameraOffsetX;
+    float starOffsetY = fStatsStarCameraOffsetY;
+    float starOffsetZ = fStatsStarCameraOffsetZ;
+    this->starCameraOffset.x = starOffsetX;
+    this->starCameraOffset.y = starOffsetY;
+    this->starCameraOffset.z = starOffsetZ;
 
-    float f6 = fStatsStarLookAtX;
-    float f7 = fStatsStarLookAtY;
-    float f8 = fStatsStarLookAtZ;
-    this->starLookAt.x = f6;
-    this->starLookAt.y = f7;
-    this->starLookAt.z = f8;
+    float starLookX = fStatsStarLookAtX;
+    float starLookY = fStatsStarLookAtY;
+    float starLookZ = fStatsStarLookAtZ;
+    this->starLookAt.x = starLookX;
+    this->starLookAt.y = starLookY;
+    this->starLookAt.z = starLookZ;
 
     InitStatsTreeRotations();
     this->InitOrderedSkills();
@@ -1860,15 +1861,15 @@ StatsMenu* StatsMenu::Construct() {
     }
     this->inputContext = 8;
 
-    TESForm* v13 = BGSDefaultObjectManager_GetDefaultObject(0x8F);
-    if (v13) {
-        InitPointerHolder((char*)&tmp_slot, (char*)((Struct_140975ff0_v13*)v13)->unk30);
+    TESForm* muteMusicForm = BGSDefaultObjectManager_GetDefaultObject(0x8F);
+    if (muteMusicForm) {
+        InitPointerHolder((char*)&tmp_slot, (char*)((Struct_140975ff0_v13*)muteMusicForm)->unk30);
         BSSoundCategoryHandle_Pause(&tmp_slot, uiMuteMusicPauseTime);
     }
 
-    TESForm* v14 = BGSDefaultObjectManager_GetDefaultObject(0x90);
+    TESForm* musicEventForm = BGSDefaultObjectManager_GetDefaultObject(0x90);
     EventArgs eargs;
-    eargs.ptr = v14 ? ((char*)((Struct_140975ff0_v14*)v14)->unk20) : nullptr;
+    eargs.ptr = musicEventForm ? ((char*)((Struct_140975ff0_v14*)musicEventForm)->unk20) : nullptr;
     eargs.val = 0;
 
     BSMusicManager* mgr = g_pBSMusicManager;
@@ -1981,55 +1982,55 @@ char StatsMenu::ProcessThumbstick(ButtonEvent* event /* src: GUESS (high) */) {
 // StatsMenu input event handler (skill/star selection and confirmation dialogs)
 char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
     SKD_FN(140978580);
-    float v4 = 0.0f;
-    float v7 = 0.0f;
+    float moveX = 0.0f;
+    float moveY = 0.0f;
 
     UserEvents* userEvents = g_pUserEvents;
-    const void** r1 = (const void**)((const void***)((InputEvent*)inputEvent)->QUserEvent());  // class: RECORDED (receiver seen in the original game)
-    if (*r1 == (const void*)userEvents->zoomIn.data && inputEvent[10] != 0.0f && inputEvent[11] == 0.0f) {
-        v7 = str_Fff;
-        StatsMenu_HandleMovement((StatsMenu*)&((Struct_140978580_this*)this)[-1].unk00[0], v4, v7);
+    const void** zoomInId = (const void**)((const void***)((InputEvent*)inputEvent)->QUserEvent());  // class: RECORDED (receiver seen in the original game)
+    if (*zoomInId == (const void*)userEvents->zoomIn.data && inputEvent[10] != 0.0f && inputEvent[11] == 0.0f) {
+        moveY = str_Fff;
+        StatsMenu_HandleMovement((StatsMenu*)&((Struct_140978580_this*)this)[-1].unk00[0], moveX, moveY);
         return 1;
     }
 
     UserEvents* events = g_pUserEvents;
-    const void** r2 = (const void**)((const void***)((InputEvent*)inputEvent)->QUserEvent());  // class: RECORDED (receiver seen in the original game)
-    if (*r2 == (const void*)events->zoomOut.data && inputEvent[10] != 0.0f && inputEvent[11] == 0.0f) {
-        v7 = kFloat_Neg0p9;
-        StatsMenu_HandleMovement((StatsMenu*)&((Struct_140978580_this*)this)[-1].unk00[0], v4, v7);
+    const void** zoomOutId = (const void**)((const void***)((InputEvent*)inputEvent)->QUserEvent());  // class: RECORDED (receiver seen in the original game)
+    if (*zoomOutId == (const void*)events->zoomOut.data && inputEvent[10] != 0.0f && inputEvent[11] == 0.0f) {
+        moveY = kFloat_Neg0p9;
+        StatsMenu_HandleMovement((StatsMenu*)&((Struct_140978580_this*)this)[-1].unk00[0], moveX, moveY);
         return 1;
     }
 
     if (sub_140223650() && !(g_StatsMenu_flag)) {
         UserEvents* v7_ptr = g_pUserEvents;
-        const void** r3 = (const void**)((const void***)((InputEvent*)inputEvent)->QUserEvent());  // class: RECORDED (receiver seen in the original game)
-        bool match = (*r3 == (const void*)v7_ptr->jump.data);
+        const void** jumpId = (const void**)((const void***)((InputEvent*)inputEvent)->QUserEvent());  // class: RECORDED (receiver seen in the original game)
+        bool match = (*jumpId == (const void*)v7_ptr->jump.data);
         if (!match) {
             UserEvents* v8_ptr = g_pUserEvents;
-            const void** r4 = (const void**)((const void***)((InputEvent*)inputEvent)->QUserEvent());  // class: RECORDED (receiver seen in the original game)
-            match = (*r4 == (const void*)v8_ptr->yButton.data);
+            const void** yButtonId = (const void**)((const void***)((InputEvent*)inputEvent)->QUserEvent());  // class: RECORDED (receiver seen in the original game)
+            match = (*yButtonId == (const void*)v8_ptr->yButton.data);
         }
         if (match) {
             if (*(unsigned int*)&this->unk098[15].unk00 == 0 && *(uint64_t*)&((Struct_140978580_this*)this)[-1].unk10 != 0) {
                 PlayerCharacter* playerCharacter = (PlayerCharacter*)(*(char**)&g_pPlayer);
                 char* menuBase = (char*)&((Struct_140978580_this*)this)[-1].unk00[0];  // src: GUESS (medium) (object at ((char*)this)-0x30 passed to helpers)
-                uintptr_t v10 = *(uintptr_t*)&static_cast<ActorValueOwner&>(*playerCharacter);
+                uintptr_t avVtable = *(uintptr_t*)&static_cast<ActorValueOwner&>(*playerCharacter);
                 unsigned int tabId = StatsMenu_GetTreeActorValue(menuBase, *(unsigned int*)&this->unk098[15].state);
-                float skillVal = ((float (*)(char*, unsigned int))((const ActorValueOwner_vtbl*)v10)->GetBaseActorValue)((char*)&static_cast<ActorValueOwner&>(*playerCharacter), tabId);
+                float skillVal = ((float (*)(char*, unsigned int))((const ActorValueOwner_vtbl*)avVtable)->GetBaseActorValue)((char*)&static_cast<ActorValueOwner&>(*playerCharacter), tabId);
                 if (skillVal >= kFloat_100) {
-                    BSStr_140978580 v58;
-                    v58.data = nullptr;
-                    v58.len = 0;
-                    BSString_Set_0d710((BSStr*)&v58, sLegendaryResetConfirm, 0);
+                    BSStr_140978580 resetText;
+                    resetText.data = nullptr;
+                    resetText.len = 0;
+                    BSString_Set_0d710((BSStr*)&resetText, sLegendaryResetConfirm, 0);
 
                     BSTArrayTemp arr1;
                     BSTArrayHeapAllocator_ctor(arr1.alloc);
                     BSTArrayBase_ctor(arr1.base);
-                    void* v80[2];
-                    v80[0] = vtbl_1417e16e8;
-                    v80[1] = arr1.alloc;
-                    BSTArrayBase_InitialReserve(arr1.base, (void***)v80, 2, 0x10);
-                    v80[0] = vtbl_1417e1408;
+                    void* choiceFunctor[2];
+                    choiceFunctor[0] = vtbl_1417e16e8;
+                    choiceFunctor[1] = arr1.alloc;
+                    BSTArrayBase_InitialReserve(arr1.base, (void***)choiceFunctor, 2, 0x10);
+                    choiceFunctor[0] = vtbl_1417e1408;
 
                     BSTArray_AppendStringSlot((long long*)arr1.alloc, (void*)sNo);
                     BSTArray_AppendStringSlot((long long*)arr1.alloc, (void*)sYes);
@@ -2051,7 +2052,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
                         _InterlockedIncrement((volatile long*)&savedMemory->unk08);
                     }
 
-                    MessageBoxMenu_Create_62940((const char**)&v58, (char**)&savedMemory, false, 0x19, 0xA, arr1.alloc);
+                    MessageBoxMenu_Create_62940((const char**)&resetText, (char**)&savedMemory, false, 0x19, 0xA, arr1.alloc);
 
                     if (savedMemory && _InterlockedExchangeAdd((volatile long*)&savedMemory->unk08, -1) == 1) {
                         ((PolymorphicObject*)savedMemory)->DeletingDtor(1);
@@ -2059,7 +2060,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
 
                     BSTArray_BSString_dtor(arr1.alloc);
 
-                    Opaque_140978580_v15* data = (Opaque_140978580_v15*)v58.data;
+                    Opaque_140978580_v15* data = (Opaque_140978580_v15*)resetText.data;
                     if (data) {
                         if (MemoryManager_Instance_uiinitFence != 2) {
                             MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2067,41 +2068,41 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
                         MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, data, false);
                     }
                 }
-                StatsMenu_HandleMovement((StatsMenu*)&((Struct_140978580_this*)this)[-1].unk00[0], v4, v7);
+                StatsMenu_HandleMovement((StatsMenu*)&((Struct_140978580_this*)this)[-1].unk00[0], moveX, moveY);
                 return 1;
             }
         }
     }
 
-    UserEvents* v16 = g_pUserEvents;
-    const void** r5 = (const void**)((const void***)((InputEvent*)inputEvent)->QUserEvent());  // class: RECORDED (receiver seen in the original game)
-    if (*r5 != (const void*)v16->click.data) {
+    UserEvents* uiEvents = g_pUserEvents;
+    const void** clickId = (const void**)((const void***)((InputEvent*)inputEvent)->QUserEvent());  // class: RECORDED (receiver seen in the original game)
+    if (*clickId != (const void*)uiEvents->click.data) {
         if (inputEvent[10] > 0.0f) {
-            UserEvents* v49 = g_pUserEvents;
-            const void** r6 = (const void**)((const void***)((InputEvent*)inputEvent)->QUserEvent());  // class: RECORDED (receiver seen in the original game)
-            if (*r6 == (const void*)v49->up.data) {
-                v7 = str_Fff;
+            UserEvents* upEvents = g_pUserEvents;
+            const void** upId = (const void**)((const void***)((InputEvent*)inputEvent)->QUserEvent());  // class: RECORDED (receiver seen in the original game)
+            if (*upId == (const void*)upEvents->up.data) {
+                moveY = str_Fff;
             } else {
-                UserEvents* v50 = g_pUserEvents;
-                const void** r7 = (const void**)((const void***)((InputEvent*)inputEvent)->QUserEvent());  // class: RECORDED (receiver seen in the original game)
-                if (*r7 == (const void*)v50->down.data) {
-                    v7 = kFloat_Neg0p9;
+                UserEvents* downEvents = g_pUserEvents;
+                const void** downId = (const void**)((const void***)((InputEvent*)inputEvent)->QUserEvent());  // class: RECORDED (receiver seen in the original game)
+                if (*downId == (const void*)downEvents->down.data) {
+                    moveY = kFloat_Neg0p9;
                 } else {
-                    UserEvents* v51 = g_pUserEvents;
-                    const void** r8 = (const void**)((const void***)((InputEvent*)inputEvent)->QUserEvent());  // class: RECORDED (receiver seen in the original game)
-                    if (*r8 == (const void*)v51->left.data) {
-                        v4 = kFloat_Neg0p9;
+                    UserEvents* leftEvents = g_pUserEvents;
+                    const void** leftId = (const void**)((const void***)((InputEvent*)inputEvent)->QUserEvent());  // class: RECORDED (receiver seen in the original game)
+                    if (*leftId == (const void*)leftEvents->left.data) {
+                        moveX = kFloat_Neg0p9;
                     } else {
-                        UserEvents* v52 = g_pUserEvents;
-                        const void** r9 = (const void**)((const void***)((InputEvent*)inputEvent)->QUserEvent());  // class: RECORDED (receiver seen in the original game)
-                        if (*r9 == (const void*)v52->right.data) {
-                            v4 = str_Fff;
+                        UserEvents* rightEvents = g_pUserEvents;
+                        const void** rightId = (const void**)((const void***)((InputEvent*)inputEvent)->QUserEvent());  // class: RECORDED (receiver seen in the original game)
+                        if (*rightId == (const void*)rightEvents->right.data) {
+                            moveX = str_Fff;
                         }
                     }
                 }
             }
         }
-        StatsMenu_HandleMovement((StatsMenu*)&((Struct_140978580_this*)this)[-1].unk00[0], v4, v7);
+        StatsMenu_HandleMovement((StatsMenu*)&((Struct_140978580_this*)this)[-1].unk00[0], moveX, moveY);
         return 1;
     }
 
@@ -2133,38 +2134,38 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
             StatsMenu_HandleMovement((StatsMenu*)&((Struct_140978580_this*)this)[-1].unk00[0], kFloat_Neg0p9, 0.0f);
             return 1;
         }
-        v4 = str_Fff;
-        StatsMenu_HandleMovement((StatsMenu*)&((Struct_140978580_this*)this)[-1].unk00[0], v4, v7);
+        moveX = str_Fff;
+        StatsMenu_HandleMovement((StatsMenu*)&((Struct_140978580_this*)this)[-1].unk00[0], moveX, moveY);
         return 1;
     }
 
     if (inputEvent[10] != 0.0f && inputEvent[11] == 0.0f && (selIdx != 0 || ((Struct_140978580_a0*)this)->unk2EC == 0)) {
         unsigned int curIdx = *(unsigned int*)&this->unk098[15].state;  // src: GUESS (medium) (current selection index)
         int innerIndex = curIdx + 1;
-        int v20 = *(int*)&this->unk2D8.capacity;
-        if (v20 > 0) {
+        int trayCapacity = *(int*)&this->unk2D8.capacity;
+        if (trayCapacity > 0) {
             if (innerIndex < 0) {
-                innerIndex = v20 - (~innerIndex % v20) - 1;
-            } else if (innerIndex >= v20) {
-                innerIndex %= v20;
+                innerIndex = trayCapacity - (~innerIndex % trayCapacity) - 1;
+            } else if (innerIndex >= trayCapacity) {
+                innerIndex %= trayCapacity;
             }
         }
-        int v21 = curIdx - 1;
-        if (v20 > 0) {
-            if (v21 < 0) {
-                v21 = v20 - (~v21 % v20) - 1;
-            } else if (v21 >= v20) {
-                v21 %= v20;
+        int prevIndex = curIdx - 1;
+        if (trayCapacity > 0) {
+            if (prevIndex < 0) {
+                prevIndex = trayCapacity - (~prevIndex % trayCapacity) - 1;
+            } else if (prevIndex >= trayCapacity) {
+                prevIndex %= trayCapacity;
             }
         }
         MenuCursorState* menuCursorState = (MenuCursorState*)g_UIManager_ctor_pMenuCursorState;
         char* menuBase = (char*)&((Struct_140978580_this*)this)[-1].unk00[0];  // src: GUESS (medium) (object at ((char*)this)-0x30 passed to helpers)
-        int tabId = StatsMenu_GetTreeActorValue(menuBase, v21);
-        int v24 = StatsMenu_GetTreeActorValue(menuBase, innerIndex);
-        int v25 = StatsMenu_GetTreeActorValue(menuBase, curIdx);
+        int tabId = StatsMenu_GetTreeActorValue(menuBase, prevIndex);
+        int nextTab = StatsMenu_GetTreeActorValue(menuBase, innerIndex);
+        int currentTab = StatsMenu_GetTreeActorValue(menuBase, curIdx);
 
-        float v27 = (((Struct_140978580_a0*)this)->unk2E4 - menuCursorState->cursorY) / ((Struct_140978580_a0*)this)->unk2E4;
-        float v28 = menuCursorState->cursorX / *(float*)&this->unk2D8.size;
+        float cursorRatioY = (((Struct_140978580_a0*)this)->unk2E4 - menuCursorState->cursorY) / ((Struct_140978580_a0*)this)->unk2E4;
+        float cursorRatioX = menuCursorState->cursorX / *(float*)&this->unk2D8.size;
 
         StatsStarSelectorPC sel;
         sel.vftable = vtbl_141980540;
@@ -2173,11 +2174,11 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
         float bestDist = kFloat_Max;
         sel.bestDist = bestDist;
         sel.b34 = g_StatsMenu_flag;
-        sel.s0 = v25;
-        sel.s1 = v24;
+        sel.s0 = currentTab;
+        sel.s1 = nextTab;
         sel.s2 = tabId;
-        sel.f28 = v28;
-        sel.f2c = v27;
+        sel.f28 = cursorRatioX;
+        sel.f2c = cursorRatioY;
 
         unsigned int starCount = *(unsigned int*)&this->idle;  // src: GUESS (medium) (star entry count)
         if (starCount != 0) {
@@ -2185,13 +2186,13 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
             void** starEnd = starIt + starCount;  // src: GUESS (low)
             if (starIt != starEnd) {
                 do {
-                    Opaque_140978580_v34* v34 = (Opaque_140978580_v34*)*starIt;
-                    Opaque_140978580_v34* v84 = v34;
-                    if (v34) {
-                        _InterlockedIncrement((volatile long*)((Struct_140975ff0_v14*)v34)->unk20);
+                    Opaque_140978580_v34* starEntry = (Opaque_140978580_v34*)*starIt;
+                    Opaque_140978580_v34* starRef = starEntry;
+                    if (starEntry) {
+                        _InterlockedIncrement((volatile long*)((Struct_140975ff0_v14*)starEntry)->unk20);
                     }
                     StatsStarSelectorPC& selRef = sel;
-                    if ((*(unsigned int(__fastcall**)(StatsStarSelectorPC*, void**))(*(uintptr_t*)selRef.vftable))(&selRef, (void**)&v84) != 1) {
+                    if ((*(unsigned int(__fastcall**)(StatsStarSelectorPC*, void**))(*(uintptr_t*)selRef.vftable))(&selRef, (void**)&starRef) != 1) {
                         break;
                     }
                     ++starIt;
@@ -2212,86 +2213,86 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
 
         if (this->unk098[16].unk00 != sel.selected) {
             SmartPtr_Assign_82010((long long*)&this->unk098[16].unk00, (long long*)&sel.selected);
-            Struct_140978580_v85* v85 = 0;
-            long long v82[25];
-            StatsMenu_GetNodeInfo(menuBase, (long long*)&v85, v82, (long long**)&this->unk098[16].unk00);
-            if (v85 != 0) {
-                Struct_140978580_v35* v35 = (Struct_140978580_v35*)*(char**)&this->unk098[16].unk00;
-                if (v35 != nullptr) {
-                    vec.x = v85->unkA0;
-                    vec.y = v85->unkA4;
-                    vec.z = v85->unkA8;
-                    float* unk50 = (float*)v35->unk50;
-                    float v37 = vec.z - (this->unk1D4.z + unk50[0x2a]);
-                    float v38 = vec.y - (this->unk1D4.y + unk50[0x29]);
+            Struct_140978580_v85* nodeInfo = 0;
+            long long nodeSlots[25];
+            StatsMenu_GetNodeInfo(menuBase, (long long*)&nodeInfo, nodeSlots, (long long**)&this->unk098[16].unk00);
+            if (nodeInfo != 0) {
+                Struct_140978580_v35* selectedStar = (Struct_140978580_v35*)*(char**)&this->unk098[16].unk00;
+                if (selectedStar != nullptr) {
+                    vec.x = nodeInfo->unkA0;
+                    vec.y = nodeInfo->unkA4;
+                    vec.z = nodeInfo->unkA8;
+                    float* unk50 = (float*)selectedStar->unk50;
+                    float offsetZ = vec.z - (this->unk1D4.z + unk50[0x2a]);
+                    float offsetY = vec.y - (this->unk1D4.y + unk50[0x29]);
                     vector.x = vec.x - (this->unk1D4.x + unk50[0x28]);
-                    vector.y = v38;
-                    vector.z = v37;
+                    vector.y = offsetY;
+                    vector.z = offsetZ;
                 }
             }
             StatsMenu_UpdateDescriptionCard((StatsMenu*)menuBase);  // UpdateDescriptionCard
             NiPoint3_Unitize(&vector.x);
-            Vec3 v62;
-            UnitCross_6f9e0((float*)&this->unk098[16].unk0C, &v62.x, &vector.x);
-            float v39 = (v62.y * vector.x) - (v62.x * vector.y);
-            float v40 = (v62.x * vector.z) - (v62.z * vector.x);
-            float v41 = (v62.z * vector.y) - (v62.y * vector.z);
-            float v42 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(((v41 * v41) + (v40 * v40)) + (v39 * v39))));
+            Vec3 crossVec;
+            UnitCross_6f9e0((float*)&this->unk098[16].unk0C, &crossVec.x, &vector.x);
+            float crossX = (crossVec.y * vector.x) - (crossVec.x * vector.y);
+            float crossY = (crossVec.x * vector.z) - (crossVec.z * vector.x);
+            float crossZ = (crossVec.z * vector.y) - (crossVec.y * vector.z);
+            float crossLength = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(((crossZ * crossZ) + (crossY * crossY)) + (crossX * crossX))));
             float copy, v44;
-            if (v42 <= kFloat_1em6_copy2) {
-                v44 = v4;
-                copy = v4;
+            if (crossLength <= kFloat_1em6_copy2) {
+                v44 = moveX;
+                copy = moveX;
             } else {
-                float inv = kFloat_1_copy10 / v42;
-                copy = inv * v39;
-                v44 = inv * v40;
-                v4 = inv * v41;
+                float inv = kFloat_1_copy10 / crossLength;
+                copy = inv * crossX;
+                v44 = inv * crossY;
+                moveX = inv * crossZ;
             }
-            float v79[9];
-            v79[0] = -vector.x;
-            v79[3] = -vector.y;
-            v79[6] = -vector.z;
-            v79[1] = v4;
-            v79[4] = v44;
-            v79[7] = copy;
-            v79[2] = v62.x;
-            v79[5] = v62.y;
-            v79[8] = v62.z;
-            StatsMenu_StartCameraAnimating((StatsMenu*)menuBase, (Opaque_140980280_a2*)v79, (unsigned int*)&vec.x, kFloat_1000);
+            float cameraMatrix[9];
+            cameraMatrix[0] = -vector.x;
+            cameraMatrix[3] = -vector.y;
+            cameraMatrix[6] = -vector.z;
+            cameraMatrix[1] = moveX;
+            cameraMatrix[4] = v44;
+            cameraMatrix[7] = copy;
+            cameraMatrix[2] = crossVec.x;
+            cameraMatrix[5] = crossVec.y;
+            cameraMatrix[8] = crossVec.z;
+            StatsMenu_StartCameraAnimating((StatsMenu*)menuBase, (Opaque_140980280_a2*)cameraMatrix, (unsigned int*)&vec.x, kFloat_1000);
         } else {
-            float xm4 = menuCursorState->cursorY;
-            float xm2 = ((Struct_140978580_a0*)this)->unk2E4;
-            if ((double)xm4 > (double)xm2 * kDouble_0p85) {
+            float cursorTop = menuCursorState->cursorY;
+            float cursorOffsetY = ((Struct_140978580_a0*)this)->unk2E4;
+            if ((double)cursorTop > (double)cursorOffsetY * kDouble_0p85) {
                 ((Struct_140978580_a0*)this)->unk2ED = 1;
-                StatsMenu_HandleMovement((StatsMenu*)menuBase, v4, kFloat_Neg0p9);
+                StatsMenu_HandleMovement((StatsMenu*)menuBase, moveX, kFloat_Neg0p9);
             } else if (bestDist > kFloat_0p075) {
-                float xm3 = menuCursorState->cursorX;
-                xm2 = (xm2 * kFloat_0p5_copy3) - xm4;
-                xm3 = xm3 - (*(float*)&this->unk2D8.size * kFloat_0p5_copy3);
-                float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((xm2 * xm2) + (xm3 * xm3))));
+                float cursorOffsetX = menuCursorState->cursorX;
+                cursorOffsetY = (cursorOffsetY * kFloat_0p5_copy3) - cursorTop;
+                cursorOffsetX = cursorOffsetX - (*(float*)&this->unk2D8.size * kFloat_0p5_copy3);
+                float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((cursorOffsetY * cursorOffsetY) + (cursorOffsetX * cursorOffsetX))));
                 if (len <= kFloat_1em6_copy2) {
-                    xm2 = v4;
+                    cursorOffsetY = moveX;
                 } else {
                     float inv = kFloat_1_copy10 / len;
-                    v4 = inv * xm3;
-                    xm2 = xm2 * inv;
+                    moveX = inv * cursorOffsetX;
+                    cursorOffsetY = cursorOffsetY * inv;
                 }
                 ((Struct_140978580_a0*)this)->unk2ED = 1;
-                StatsMenu_HandleMovement((StatsMenu*)menuBase, v4, xm2);
+                StatsMenu_HandleMovement((StatsMenu*)menuBase, moveX, cursorOffsetY);
             } else if (StatsMenu_GetAvailablePerkCount((StatsMenu*)menuBase) && sub_14097f8b0(menuBase)) {
-                BSStr_140978580 v60;
-                v60.data = nullptr;
-                v60.len = 0;
-                BSString_Set_0d710((BSStr*)&v60, sStatsPerkConfirm, 0);
+                BSStr_140978580 perkPromptText;
+                perkPromptText.data = nullptr;
+                perkPromptText.len = 0;
+                BSString_Set_0d710((BSStr*)&perkPromptText, sStatsPerkConfirm, 0);
 
                 BSTArrayTemp arr2;
                 BSTArrayHeapAllocator_ctor(arr2.alloc);
                 BSTArrayBase_ctor(arr2.base);
-                void* v81[2];
-                v81[0] = vtbl_1417e16e8;
-                v81[1] = arr2.alloc;
-                BSTArrayBase_InitialReserve(arr2.base, (void***)v81, 2, 0x10);
-                v81[0] = vtbl_1417e1408;
+                void* perkChoiceSlots[2];
+                perkChoiceSlots[0] = vtbl_1417e16e8;
+                perkChoiceSlots[1] = arr2.alloc;
+                BSTArrayBase_InitialReserve(arr2.base, (void***)perkChoiceSlots, 2, 0x10);
+                perkChoiceSlots[0] = vtbl_1417e1408;
 
                 BSTArray_AppendStringSlot((long long*)arr2.alloc, (void*)sOk);
                 BSTArray_AppendStringSlot((long long*)arr2.alloc, (void*)sCancel);
@@ -2310,7 +2311,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
                     _InterlockedIncrement((volatile long*)&savedMemory->unk08);
                 }
 
-                MessageBoxMenu_Create_62940((const char**)&v60, (char**)&savedMemory, false, 0x19, 0xA, arr2.alloc);
+                MessageBoxMenu_Create_62940((const char**)&perkPromptText, (char**)&savedMemory, false, 0x19, 0xA, arr2.alloc);
 
                 if (savedMemory && _InterlockedExchangeAdd((volatile long*)&savedMemory->unk08, -1) == 1) {
                     ((PolymorphicObject*)savedMemory)->DeletingDtor(1);
@@ -2318,7 +2319,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
 
                 BSTArray_BSString_dtor(arr2.alloc);
 
-                Opaque_140978580_v47* data = (Opaque_140978580_v47*)v60.data;
+                Opaque_140978580_v47* data = (Opaque_140978580_v47*)perkPromptText.data;
                 if (data) {
                     if (MemoryManager_Instance_uiinitFence != 2) {
                         MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2626,6 +2627,7 @@ void StatsMenu::HandleMovement(float right, float up) {
 }
 
 // sub_14097da30  name: StatsMenu::SetPlayerInfo  // src: LE_MAP (?SetPlayerInfo@StatsMenu@@IAEXXZ, matched by unique string "SetPlayerInfo")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14097da30: populates FxResponseArgs<13> and invokes "SetPlayerInfo" on the Scaleform movie
 void StatsMenu::UpdatePlayerInfo() {
     SKD_FN(14097da30);
@@ -2654,10 +2656,10 @@ void StatsMenu::UpdatePlayerInfo() {
 
     args.Add_14097da30(GFxValue_14097da30((double)fast_floorf(max_zero(get_av((char*)g_pPlayer, 0x19)))));
 
-    PlayerCharacter* p1 = g_pPlayer;  // src: GUESS (medium)
-    float h1 = get_av((char*)p1, 0x19);  // src: GUESS (medium)
-    float h2 = p1->GetActorValueModifier(2, 0x19);  // src: GUESS (medium)
-    args.Add_14097da30(GFxValue_14097da30((double)fast_floorf(h1 - h2)));
+    PlayerCharacter* healthPlayer = g_pPlayer;  // src: GUESS (medium)
+    float healthBase = get_av((char*)healthPlayer, 0x19);  // src: GUESS (medium)
+    float healthModifier = healthPlayer->GetActorValueModifier(2, 0x19);  // src: GUESS (medium)
+    args.Add_14097da30(GFxValue_14097da30((double)fast_floorf(healthBase - healthModifier)));
 
     GFxValue_14097da30 colorVal;  // src: GUESS (medium)
     colorVal = GetActorValueDiffColor(0x19);
@@ -2665,20 +2667,20 @@ void StatsMenu::UpdatePlayerInfo() {
 
     args.Add_14097da30(GFxValue_14097da30((double)fast_floorf(max_zero(get_av((char*)g_pPlayer, 0x18)))));
 
-    PlayerCharacter* p2 = g_pPlayer;  // src: GUESS (medium)
-    float m1 = get_av((char*)p2, 0x18);  // src: GUESS (medium)
-    float m2 = p2->GetActorValueModifier(2, 0x18);  // src: GUESS (medium)
-    args.Add_14097da30(GFxValue_14097da30((double)fast_floorf(m1 - m2)));
+    PlayerCharacter* magickaPlayer = g_pPlayer;  // src: GUESS (medium)
+    float magickaBase = get_av((char*)magickaPlayer, 0x18);  // src: GUESS (medium)
+    float magickaModifier = magickaPlayer->GetActorValueModifier(2, 0x18);  // src: GUESS (medium)
+    args.Add_14097da30(GFxValue_14097da30((double)fast_floorf(magickaBase - magickaModifier)));
 
     colorVal = GetActorValueDiffColor(0x18);
     args.Add_14097da30(colorVal);
 
     args.Add_14097da30(GFxValue_14097da30((double)fast_floorf(max_zero(get_av((char*)g_pPlayer, 0x1A)))));
 
-    PlayerCharacter* p3 = g_pPlayer;  // src: GUESS (medium)
-    float s1 = get_av((char*)p3, 0x1A);  // src: GUESS (medium)
-    float s2 = p3->GetActorValueModifier(2, 0x1A);  // src: GUESS (medium)
-    args.Add_14097da30(GFxValue_14097da30((double)fast_floorf(s1 - s2)));
+    PlayerCharacter* staminaPlayer = g_pPlayer;  // src: GUESS (medium)
+    float staminaBase = get_av((char*)staminaPlayer, 0x1A);  // src: GUESS (medium)
+    float staminaModifier = staminaPlayer->GetActorValueModifier(2, 0x1A);  // src: GUESS (medium)
+    args.Add_14097da30(GFxValue_14097da30((double)fast_floorf(staminaBase - staminaModifier)));
 
     colorVal = GetActorValueDiffColor(0x1A);
     args.Add_14097da30(colorVal);
@@ -2687,6 +2689,7 @@ void StatsMenu::UpdatePlayerInfo() {
 }
 
 // sub_14097eef0  name: StatsMenu::AddConstellationStage  // src: GUESS (confidence: medium) (called from StatsMenu::ProcessMessage; picks an actor value per stage, builds a visitor, appends sta)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_14097eef0: constructs a visitor context on the stack, invokes sub_140981530, and appends collected refcounted items to the array at +0x2C0.
 void StatsMenu::AddConstellationStage() {
     SKD_FN(14097eef0);
@@ -2711,18 +2714,18 @@ void StatsMenu::AddConstellationStage() {
         if (collected) {
             BSFadeNode* obj90 = this->linesNode;
             BSFadeNode* obj88 = this->starsNode;
-            float v10 = this->unk1D4.x;
-            float v11 = this->unk1D4.y;
-            float v12 = this->unk1D4.z;
-            float v13 = this->starCameraOffset.x;
-            float v14 = this->starCameraOffset.y;
-            float v15 = this->starCameraOffset.z;
-            float v16 = *(float*)&avInfo->perkTreeWidth;
+            float originX = this->unk1D4.x;
+            float originY = this->unk1D4.y;
+            float originZ = this->unk1D4.z;
+            float offsetX = this->starCameraOffset.x;
+            float offsetY = this->starCameraOffset.y;
+            float offsetZ = this->starCameraOffset.z;
+            float treeWidth = *(float*)&avInfo->perkTreeWidth;
 
-            NiNode* v17 = obj90->AsNode();
-            NiNode* v18 = obj88->AsNode();
+            NiNode* linesRoot = obj90->AsNode();
+            NiNode* starsRoot = obj88->AsNode();
 
-            FullVisitor vis(actorValueId, collected, (long long)v18, (long long)v17, v13, v14, v15, v10, v11, v12, v16);  // src: GUESS (medium)
+            FullVisitor vis(actorValueId, collected, (long long)starsRoot, (long long)linesRoot, offsetX, offsetY, offsetZ, originX, originY, originZ, treeWidth);  // src: GUESS (medium)
             sub_140981530((char*)avInfoNode, vis.pad);
 
             Struct_14097eef0_targetArr* targetArr = (Struct_14097eef0_targetArr*)&this->statsNodes;  // src: GUESS (medium) (array at +0x2C0)
@@ -2843,7 +2846,7 @@ void StatsMenu::InitOrderedSkills() {
 // sub_140980280  name: StatsMenu::StartCameraAnimating  // src: LE_MAP (?StartCameraAnimating@StatsMenu@@IAEXABVNiMatrix3@@ABVNiPoint3@@M@Z, matched within its source file (tools: small pool), confidence: medium: score 17.5, gap 8.2)
 // sub_140980280: sets scale/param fields, normalizes two 4-float vectors at +0x240/+0x25C, flips +0x25C if dot<0, then tail-calls sub_1409781d0.
 // locals: src: GUESS (confidence: medium) (named from their use)
-void StatsMenu::StartCameraAnimating(Opaque_140980280_a2* a2, unsigned int* blendColor /* src: GUESS (medium) */, float value /* src: GUESS (low) */) {
+void StatsMenu::StartCameraAnimating(Opaque_140980280_a2* rotationMatrix /* src: GUESS (medium) */, unsigned int* blendColor /* src: GUESS (medium) */, float value /* src: GUESS (low) */) {
     SKD_FN(140980280);
     this->cameraAnimDuration = value;
     float* startRotation = &this->cameraStartRotation;
@@ -2854,7 +2857,7 @@ void StatsMenu::StartCameraAnimating(Opaque_140980280_a2* a2, unsigned int* blen
     this->cameraStartPos.x = camera->world.translate.x;
     this->cameraStartPos.y = camera->world.translate.y;
     this->cameraStartPos.z = camera->world.translate.z;
-    NiQuaternion_FromRotation(&this->cameraEndRotation, (const float*)a2);
+    NiQuaternion_FromRotation(&this->cameraEndRotation, (const float*)rotationMatrix);
     *(unsigned int*)&this->cameraEndPos.x = blendColor[0];
     *(unsigned int*)&this->cameraEndPos.y = blendColor[1];
     *(unsigned int*)&this->cameraEndPos.z = blendColor[2];

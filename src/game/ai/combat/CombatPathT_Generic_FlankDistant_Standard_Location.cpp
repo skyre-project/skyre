@@ -191,20 +191,21 @@ long long CombatPathT_Generic_FlankDistant_Standard_Location::LoadGame_140893f40
     return 0;
 }
 // sub_1408940d0  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlankDistant,CombatPathingSearchPolicyStandard>,CombatPathDestinationLocation>::StartRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0x9 of CombatPath; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 unsigned int CombatPathT_Generic_FlankDistant_Standard_Location::TryRefreshTarget() {
     SKD_FN(1408940d0);
     ObjRel g;  // src: GUESS (medium) owns a ref on the looked-up object, released at exit
     g.p = 0;
     char didLookup = 0;  // src: GUESS (medium) set once the handle lookup succeeds
-    // splitlocal_fix: retail stack record rsp+0x60..0x6c {v8 +0x0, v9 +0x8} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x60..0x6c {v8 +0x0, lookupFlag +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v8[0x0 + 0x10];  // src: GUESS (low) stack record holding handleKey and the flag
     using slf_v8_t0 = unsigned;
     slf_v8_t0& handleKey = *reinterpret_cast<slf_v8_t0*>(slf_v8 + 0x0 + 0x0);  // src: GUESS (medium) handle id copied from this+0x10
     static_assert(sizeof(slf_v8_t0) <= 0x8, "splitlocal_fix: v8 overruns its retail slot");
     using slf_v8_t1 = volatile int;
-    slf_v8_t1& v9 = *reinterpret_cast<slf_v8_t1*>(slf_v8 + 0x0 + 0x8);  // src: GUESS (low) volatile flag set when lookup succeeds
-    static_assert(sizeof(slf_v8_t1) <= 0x4, "splitlocal_fix: v9 overruns its retail slot");
-    v9 = 0;
+    slf_v8_t1& lookupFlag = *reinterpret_cast<slf_v8_t1*>(slf_v8 + 0x0 + 0x8);  // src: GUESS (low) volatile flag set when lookup succeeds
+    static_assert(sizeof(slf_v8_t1) <= 0x4, "splitlocal_fix: lookupFlag overruns its retail slot");
+    lookupFlag = 0;
     handleKey = this->actor;
     char* resolved = 0;  // src: GUESS (medium) object returned by the handle lookup
     char* extra = 0;  // src: GUESS (low) reference taken from this+0x38
@@ -217,7 +218,7 @@ unsigned int CombatPathT_Generic_FlankDistant_Standard_Location::TryRefreshTarge
             _InterlockedIncrement((volatile long*)(extra + 8));
         obj = resolved;
         didLookup = 1;
-        v9 = 1;
+        lookupFlag = 1;
         if (Actor_SetPathfindingGoal_a56b0(obj, &extra))
             result = true;
     }

@@ -127,6 +127,7 @@ struct Entry {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1407d85a0(Struct_1407d7ce0* queue /* src: GUESS (medium) */, QueuedAnimationObject* target /* src: GUESS (medium) */) {
     Struct_1407d7dc0* const self_ = (Struct_1407d7dc0*)queue;
     TagScope tagScope(0x68);
@@ -193,8 +194,8 @@ extern "C" void sub_1407d85a0(Struct_1407d7ce0* queue /* src: GUESS (medium) */,
                 }
 
                 Entry* arr2 = (Entry*)self_->unk08;
-                TESModel* u8 = (TESModel*)arr2[idx].unk08;  // src: GUESS (low)
-                TESModel* modelArg = (TESModel*)(u8 ? (char*)&u8->numTextures : nullptr);  // src: GUESS (low)
+                TESModel* addOnRecord = (TESModel*)arr2[idx].unk08;  // src: GUESS (low)
+                TESModel* modelArg = (TESModel*)(addOnRecord ? (char*)&addOnRecord->numTextures : nullptr);  // src: GUESS (low)
                 NiAVObject* newNode = (NiAVObject*)BipedAnim_LoadAndAttachAddOn(modelArg, -1, refGuard.ptr, &biped.ptr, nullptr);  // src: GUESS (low) [retyped newNode -> NiAVObject: GUESS (confidence: medium), read off the code]
 
                 NiRefObject* oldNode = (NiRefObject*)arr2[idx].node10;  // src: GUESS (medium)

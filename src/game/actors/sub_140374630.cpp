@@ -66,6 +66,7 @@ struct Functor {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
 // address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned int sub_140374630(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */ /* src: GUESS (low) */, double* afReturnValue /* name src: FO4_PDB */, unsigned* auiOffset /* name src: FO4_PDB */) {
     unsigned char parsed;  // src: GUESS (medium) result of ParseParameters
     volatile BSScript__IVirtualMachine* vmIface;  // src: GUESS (medium) DAT_1421a36e0->debugInterface
@@ -73,22 +74,22 @@ extern "C" unsigned int sub_140374630(SCRIPT_PARAMETER* apParameters /* name src
     Struct_140374630_pquest* pquest /* name src: FO4_PDB */ = 0;  // name was: parsedRef (GUESS low) object filled in by ParseParameters
     void* fixedName;  // src: GUESS (medium) BSFixedString built from the parsed name
     void* fixedRef;  // src: GUESS (low) BSFixedString copy of the global
-    // splitlocal_fix: retail stack record rsp+0x88..0x9c {v27 +0x0, v28 +0x10} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x88..0x9c {recordPair +0x0, recordFlag +0x10} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v27[0x8 + 0x20];
     using slf_v27_t0 = void* [2];
-    slf_v27_t0& v27 = *reinterpret_cast<slf_v27_t0*>(slf_v27 + 0x8 + 0x0);
-    static_assert(sizeof(slf_v27_t0) <= 0x10, "splitlocal_fix: v27 overruns its retail slot");
+    slf_v27_t0& recordPair = *reinterpret_cast<slf_v27_t0*>(slf_v27 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v27_t0) <= 0x10, "splitlocal_fix: recordPair overruns its retail slot");
     using slf_v27_t1 = int;
-    slf_v27_t1& v28 = *reinterpret_cast<slf_v27_t1*>(slf_v27 + 0x8 + 0x10);
-    static_assert(sizeof(slf_v27_t1) <= 0x4, "splitlocal_fix: v28 overruns its retail slot");
+    slf_v27_t1& recordFlag = *reinterpret_cast<slf_v27_t1*>(slf_v27 + 0x8 + 0x10);
+    static_assert(sizeof(slf_v27_t1) <= 0x4, "splitlocal_fix: recordFlag overruns its retail slot");
     char Str[512];
-    char v31[512];
+    char fieldName[512];
     Functor fn;
 
     crt_memset(Str, 0, 512);
-    crt_memset(v31, 0, 512);
-    parsed = Script_ParseParameters((char*)apParameters, (char*)apCompiledParams, auiOffset, apRefObject, (long long)apContainer, apScript, (long long)apScriptLocals, (long long*)&pquest, Str, v31);
-    if (parsed && pquest && Str[0] && v31[0]) {
+    crt_memset(fieldName, 0, 512);
+    parsed = Script_ParseParameters((char*)apParameters, (char*)apCompiledParams, auiOffset, apRefObject, (long long)apContainer, apScript, (long long)apScriptLocals, (long long*)&pquest, Str, fieldName);
+    if (parsed && pquest && Str[0] && fieldName[0]) {
         vmIface = nullptr;
         dispatchObj = nullptr;
         BSScript__IVirtualMachine* debugIface = GameVM_pInstance->impl;  // src: GUESS (medium) debug interface, null-checked below
@@ -105,9 +106,9 @@ extern "C" unsigned int sub_140374630(SCRIPT_PARAMETER* apParameters /* name src
         _InterlockedIncrement((volatile long*)&*(volatile int*)&vmIface->_refCount);
         void* globalFixedString = InputEvent_QUserEvent_7eed0();  // src: GUESS (medium) GetGlobalBSFixedString
         BSFixedString_ctor_b1040(&fixedRef, (void* const*)globalFixedString);
-        v27[0] = nullptr;
-        v27[1] = v31;
-        v28 = 1;
+        recordPair[0] = nullptr;
+        recordPair[1] = fieldName;
+        recordFlag = 1;
         char* varSuffix = crt_strstr_a97e6(Str, "_var");  // src: GUESS (high) finds the "_var" suffix
         if (varSuffix)
             *varSuffix = 0;
@@ -115,7 +116,7 @@ extern "C" unsigned int sub_140374630(SCRIPT_PARAMETER* apParameters /* name src
         BSFixedString_assign_b11e0((char**)&fixedRef, (char**)&fixedName);
         BSFixedString_Release((BSStringPool__Entry*)&fixedName);
         dispatchObj->ForEachBoundObject(objHandle, &fn);
-        BSScript_Object_ReleaseHeld(v27);
+        BSScript_Object_ReleaseHeld(recordPair);
         BSFixedString_Release((BSStringPool__Entry*)&fixedRef);
         volatile Struct_140374630_functorPtr* functorPtr = (Struct_140374630_functorPtr*)fn.p;  // src: GUESS (medium) functor's refcounted object
         if (functorPtr && _InterlockedExchangeAdd((volatile long*)&functorPtr->unk08, -1) == 1)

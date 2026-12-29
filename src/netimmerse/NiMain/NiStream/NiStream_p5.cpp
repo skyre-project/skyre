@@ -85,6 +85,7 @@ void NiStream::FreeLoadData() {
 }
 
 // sub_140ee7560  name: NiStream::SaveRTTI  // src: FO4_PDB (order: between 140ee6f60 and 140ee7a20; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1298, here 1205)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ee7560 -- NiStream class-name table save. Builds a temporary name->index map (NiTStringPointerMap,
 // 0x25 buckets) from the RTTI name (object vtable slot 0x100) of every object in the table, assigning indices in
 // first-seen order; flattens it to an index-ordered array; writes the name count (u16), then every name
@@ -162,9 +163,9 @@ void NiStream::SaveRTTI() {
         arr[val] = key;
     }
 
-    unsigned c0 = 2;
-    Wr(s->out, &count16, 2, &c0);
-    unsigned v42;
+    unsigned countSize = 2;
+    Wr(s->out, &count16, 2, &countSize);
+    unsigned nameLength;
     for (unsigned j = 0; j < count16; ++j) {
         const char* p = arr[j];
         if (p) {
@@ -172,15 +173,15 @@ void NiStream::SaveRTTI() {
             do
                 ++n;
             while (p[n]);
-            v42 = n;
+            nameLength = n;
         } else {
-            v42 = 0;
+            nameLength = 0;
         }
-        unsigned c1 = 4;
-        Wr(s->out, &v42, 4, &c1);
-        if (v42) {
-            unsigned c2 = 1;
-            Wr(s->out, p, v42, &c2);
+        unsigned lengthSize = 4;
+        Wr(s->out, &nameLength, 4, &lengthSize);
+        if (nameLength) {
+            unsigned byteSize = 1;
+            Wr(s->out, p, nameLength, &byteSize);
         }
     }
     crt_NiFree(arr);
@@ -190,9 +191,9 @@ void NiStream::SaveRTTI() {
         const char* name = *CallSlot<const char**>(&NiObject_vtbl::GetStreamableRTTI, o);  // class: GUESS (confidence: medium) (read, not recorded)
         Node* n = m.buckets[m.Hash(name)];
         while (n && !m.Equals(name, n->key)) n = n->next;
-        if (n) *(unsigned short*)&v42 = *(unsigned short*)&n->val;
-        if (CallSlot<bool>(&NiObject_vtbl::StreamCanSkip, o)) *(unsigned short*)&v42 |= 0x8000;  // class: GUESS (confidence: medium) (read, not recorded)
-        unsigned c3 = 2;
-        Wr(s->out, &v42, 2, &c3);
+        if (n) *(unsigned short*)&nameLength = *(unsigned short*)&n->val;
+        if (CallSlot<bool>(&NiObject_vtbl::StreamCanSkip, o)) *(unsigned short*)&nameLength |= 0x8000;  // class: GUESS (confidence: medium) (read, not recorded)
+        unsigned indexSize = 2;
+        Wr(s->out, &nameLength, 2, &indexSize);
     }
 }

@@ -236,13 +236,13 @@ BSEventNotifyControl SkyrimScript__Internal__AnimationCallbacks::DispatchCallbac
 
 // sub_1409ae710  name: SkyrimScript::Internal::AnimationCallbacks::AddLatent  // src: LE_MAP (?AddLatent@AnimationCallbacks@Internal@SkyrimScript@@QAEXABVBSFixedStringCI@@ABV?$BSTSmartPointer@VLatentAnimationCallback@Internal@SkyrimScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.2, gap 4.5)
 // sub_1409ae710: TLS-tag-guarded lookup/create of a 0x70-byte object, then sub_1409b1290 on the result with refcount release.
-__int64 SkyrimScript__Internal__AnimationCallbacks::RegisterScriptCallback(__int64 a2 /* src: GUESS (medium) */, __int64 a3 /* src: GUESS (medium) */) {
+__int64 SkyrimScript__Internal__AnimationCallbacks::RegisterScriptCallback(__int64 eventName /* src: GUESS (medium) */, __int64 callbackRef /* src: GUESS (medium) */) {
     SKD_FN(1409ae710);
     long long refSlot[2];  // src: GUESS (medium) holds cached ptr and -2 sentinel
     refSlot[1] = -2;
     refSlot[0] = 0;
     __int64 created = 0;  // src: GUESS (low)
-    bool found = BSTHashMap_FindAndAssignRef((char*)&this->eventCallbacks, (unsigned long long*)a2, refSlot);  // src: GUESS (low)
+    bool found = BSTHashMap_FindAndAssignRef((char*)&this->eventCallbacks, (unsigned long long*)eventName, refSlot);  // src: GUESS (low)
     Struct_1409ae710_cached* cached = (Struct_1409ae710_cached*)refSlot[0];  // src: GUESS (medium)
     __int64 result = 0;
     if (!found || !refSlot[0]) {
@@ -253,7 +253,7 @@ __int64 SkyrimScript__Internal__AnimationCallbacks::RegisterScriptCallback(__int
         SkyrimScript__Internal__CallbackList* obj = (SkyrimScript__Internal__CallbackList*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70, 0, 0);  // src: GUESS (medium)
         long long objSlot = (long long)obj;  // src: GUESS (low)
         if (obj)
-            created = SkyrimScript_Internal_CallbackList_ctor(obj, this->handlePolicy, this->targetFormID, a2);
+            created = SkyrimScript_Internal_CallbackList_ctor(obj, this->handlePolicy, this->targetFormID, eventName);
         if (created != (__int64)cached) {
             __int64 prev = (__int64)cached;  // src: GUESS (medium)
             if (created)
@@ -269,11 +269,11 @@ __int64 SkyrimScript__Internal__AnimationCallbacks::RegisterScriptCallback(__int
                 cached = (Struct_1409ae710_cached*)refSlot[0];
             }
         }
-        sub_1409b08e0((char*)&this->eventCallbacks.pad08, (unsigned long long*)a2, (void**)refSlot, &objSlot);
+        sub_1409b08e0((char*)&this->eventCallbacks.pad08, (unsigned long long*)eventName, (void**)refSlot, &objSlot);
     }
     {
         TagScope tg2((volatile int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768), 0x14);
-        result = sub_1409b1290((char*)&cached->unk28, (long**)a3);
+        result = sub_1409b1290((char*)&cached->unk28, (long**)callbackRef);
     }
     if (cached) {
         if (_InterlockedExchangeAdd((volatile long*)&cached->unk08, -1) == 1) {
@@ -497,10 +497,10 @@ long long SkyrimScript__Internal__AnimationCallbacks::AddEvent(void* key__p, voi
 
 // sub_1409aeb20  name: SkyrimScript::Internal::AnimationCallbacks::ReceivedEvent  // src: LE_MAP (?ReceivedEvent@AnimationCallbacks@Internal@SkyrimScript@@QAEXABVBSFixedStringCI@@@Z, grow rv6 G1)
 // sub_1409aeb20: clears or removes scatter-table entry by key (or all entries if key matches empty/wildcard string)
-void SkyrimScript__Internal__AnimationCallbacks::ReceivedEvent(BSAnimationGraphEvent* a2) {
-    SKD_FN(1409aeb20);  // src: GUESS (confidence: low) (read off the code: a2 -> BSAnimationGraphEvent)
+void SkyrimScript__Internal__AnimationCallbacks::ReceivedEvent(BSAnimationGraphEvent* graphEvent /* src: GUESS (medium) */) {
+    SKD_FN(1409aeb20);  // src: GUESS (confidence: low) (read off the code: graphEvent -> BSAnimationGraphEvent)
     FixedStrings* strHolder = FixedStrings_GetSingleton();
-    if ((unsigned long long)a2->tag.data == *(unsigned long long*)&strHolder->graphDeleting) {
+    if ((unsigned long long)graphEvent->tag.data == *(unsigned long long*)&strHolder->graphDeleting) {
         Struct_1409aeb20_cur* cur = nullptr;
         char* end = nullptr;
         char* table = ((char*)this->eventCallbacks.entries);
@@ -541,14 +541,14 @@ void SkyrimScript__Internal__AnimationCallbacks::ReceivedEvent(BSAnimationGraphE
     } else {
         RefPtr ptr;
         char* map = (char*)&this->eventCallbacks;
-        bool ok = ((bool (*)(void* self, void* a2, void* a3))BSTHashMap_FindAndAssignRef)(map, a2, &ptr.p);
+        bool ok = ((bool (*)(void* self, void* graphEvent, void* a3))BSTHashMap_FindAndAssignRef)(map, graphEvent, &ptr.p);
         RefObj* obj = ptr.p;
         if (ok && obj) {
             SkyrimScript_Internal_CallbackList_ReceivedEvent(obj);
             if (((SkyrimScript__Internal__CallbackList*)obj)->pendingLatentReturns.size == 0) {
                 if (((SkyrimScript__Internal__CallbackList*)obj)->registeredHandles.capacity == ((SkyrimScript__Internal__CallbackList*)obj)->registeredHandles.free) {
                     TagScope_1409aeb20 tag(0x14);
-                    BSTHashMap_erase(map, a2);
+                    BSTHashMap_erase(map, graphEvent);
                 }
             }
         }

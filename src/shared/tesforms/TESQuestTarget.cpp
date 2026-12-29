@@ -72,6 +72,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 extern "C" unsigned* ExtraDataList_GetContainerReferenceHandle(BaseExtraList* self, unsigned* out);  // 140164c80
 
 // sub_1403e2be0  name: TESQuestTarget::GetTargetRef  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403e2be0 -- resolve a handle id: out = default id; if a source is given map it via sub_1403d8590;
 // if resolve flag set, look the handle up (sub_14017ebe0); if the object has flag bit5 re-resolve its +0x70 id and
 // adopt it only if that id also resolves. Objects released on scope exit.
@@ -90,15 +91,15 @@ unsigned* TESQuestTarget::GetTargetRef(unsigned* out /* src: GUESS (medium) */, 
         g.p = resolved;
         Struct_1403e2be0_obj_v* obj = (Struct_1403e2be0_obj_v*)resolved;  // src: GUESS (medium)
         if (obj && Bit_(obj->unk10, 5)) {
-            unsigned id2;  // src: GUESS (low)
-            ExtraDataList_GetContainerReferenceHandle((BaseExtraList*)obj->unk70, &id2);
+            unsigned containerId;  // src: GUESS (low)
+            ExtraDataList_GetContainerReferenceHandle((BaseExtraList*)obj->unk70, &containerId);
             Opaque_1403e2be0_b* b = 0;  // src: GUESS (low)
             {
-                BSPointerHandleManagerInterface_GetSmartPointer(&id2, (Struct_14017be10*)&b);
+                BSPointerHandleManagerInterface_GetSmartPointer(&containerId, (Struct_14017be10*)&b);
                 RefGuard gb;  // scope guard releasing the re-resolved ref (src: GUESS (low))
                 gb.p = b;
             }
-            if (b) *out = id2;
+            if (b) *out = containerId;
         }
     }
     return out;

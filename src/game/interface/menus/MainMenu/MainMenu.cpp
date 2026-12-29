@@ -930,6 +930,7 @@ MainMenu* MainMenu::StartMenu() {
 }
 
 // sub_140957fd0  name: MainMenu::~MainMenu  // src: GUESS (confidence: high) (resets vtables first, releases globals, tail-calls base dtor sub_14116ed80; comment says MainMenu de)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // MainMenu destructor: reset vtables, release ScaleForm/event globals, tail-call base dtor.
 void MainMenu::Destruct() {
     SKD_FN(140957fd0);
@@ -937,8 +938,8 @@ void MainMenu::Destruct() {
     ((void**)this)[6] = MainMenu_vftable_BSTEventSink;
     ((void**)this)[7] = MainMenu_vftable_BSTEventSink_2;
     ((void**)this)[8] = MainMenu_vftable_GFxFunctionHandler;
-    void* v2 = ((void**)this)[2];
-    if (v2 && (*(unsigned char (**)(void*, const char*))(*(char**)v2 + 0x50))(v2, str_RootCodeObj)) {
+    void* movie = ((void**)this)[2];
+    if (movie && (*(unsigned char (**)(void*, const char*))(*(char**)movie + 0x50))(movie, str_RootCodeObj)) {
         void* o = ((void**)this)[2];
         (*(void (**)(void*, const char*, int, int, int))(*(char**)o + 0xb8))(o, str_RootReleaseCodeObject, 0, 0, 0);
     }
@@ -1047,6 +1048,7 @@ void MainMenu::Accept(FxDelegateHandler__CallbackProcessor* a2__p) {
 }
 
 // sub_140959f90  name: MainMenu::ProcessMessage  // src: COMMONLIB (vtable slot 0x4: UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140959f90: main-menu (press-start / login) UI message handler, switch on the message type (msg+8).
 unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) */) {
     SKD_FN(140959f90);
@@ -1115,74 +1117,74 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
     case 1: {
         if (msg->data) {
             UISaveLoadManager_assign_MenuName(((char*)UISaveLoadManager_pInstance), (char*)&g_pInterfaceStrings->mainMenu);
-            Opaque_140959f90_v6* v6 = (Opaque_140959f90_v6*)(((char*)UISaveLoadManager_pInstance) + 8);
-            if (!UISaveLoadManager_pInstance) v6 = 0;
-            sub_1405b9680((char*)&pSaveLoadManager->sinks, (char*)v6);
+            Opaque_140959f90_v6* saveLoadSink = (Opaque_140959f90_v6*)(((char*)UISaveLoadManager_pInstance) + 8);
+            if (!UISaveLoadManager_pInstance) saveLoadSink = 0;
+            sub_1405b9680((char*)&pSaveLoadManager->sinks, (char*)saveLoadSink);
             MistMenu_Show(1);
-            char v8 = *(char*)((BSUIMessageData*)msg->data)->data;
-            this->unk6C = v8;
-            this->isPressStartStateShown = v8;
+            char pressStartShown = *(char*)((BSUIMessageData*)msg->data)->data;
+            this->unk6C = pressStartShown;
+            this->isPressStartStateShown = pressStartShown;
             MainMenu_SendMenuProperties(this);
             if (!bFreebiesSeen_General && !sub_140611be0((MainMenu*)(*(char**)&g_ReleaseHeldObjectAndClearGlobal_pMainMenu))) MainMenu_ShowAnniversaryEditionMessage();
             if (sub_140611540(g_Main_Init_ptr_3)) {
-                Opaque_140959f90_v9* v9 = (Opaque_140959f90_v9*)MemoryManager_Allocate_0b9f0(0x50);
-                Struct_140959f90_v10* v10;
-                if (v9)
-                    v10 = (Struct_140959f90_v10*)MessageBoxData_ctor_821b0((void**)v9);
+                Opaque_140959f90_v9* messageBoxStorage = (Opaque_140959f90_v9*)MemoryManager_Allocate_0b9f0(0x50);
+                Struct_140959f90_v10* messageBox;
+                if (messageBoxStorage)
+                    messageBox = (Struct_140959f90_v10*)MessageBoxData_ctor_821b0((void**)messageBoxStorage);
                 else
-                    v10 = 0;
-                unsigned v11 = 0x16;
-                char* v12 = v10->unk10;
-                unsigned capNow = v10->unk1A;
-                char* v14 = v12;
-                char* v15 = v12;
-                unsigned v16 = 0x17;
-                if ((unsigned short)v16 > (unsigned short)capNow) {
+                    messageBox = 0;
+                unsigned copyLen = 0x16;
+                char* oldText = messageBox->unk10;
+                unsigned capNow = messageBox->unk1A;
+                char* textPtr = oldText;
+                char* newText = oldText;
+                unsigned allocLen = 0x17;
+                if ((unsigned short)allocLen > (unsigned short)capNow) {
                     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    char* v17 = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x17, 0, false);
-                    v10->unk10 = v17;
-                    capNow = v17 ? 0x17u : 0u;
-                    v10->unk1A = capNow;
-                    if (capNow < v16) v16 = capNow;
-                    v14 = v10->unk10;
-                    v15 = v14;
-                    if (v16 <= v11) v11 = v16 - 1;
+                    char* allocBuf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x17, 0, false);
+                    messageBox->unk10 = allocBuf;
+                    capNow = allocBuf ? 0x17u : 0u;
+                    messageBox->unk1A = capNow;
+                    if (capNow < allocLen) allocLen = capNow;
+                    textPtr = messageBox->unk10;
+                    newText = textPtr;
+                    if (allocLen <= copyLen) copyLen = allocLen - 1;
                 }
-                if (v14) {
+                if (textPtr) {
                     if ((unsigned short)capNow == 0) {
-                        v10->unk18 = 0;
+                        messageBox->unk18 = 0;
                     } else {
                         const char* src = "$SKY10_UPDATE_REQUIRED";
-                        if (v14 <= src) {
-                            if (v14 != src) crt_memcpy_s_0c240(v14, (unsigned short)capNow, src, v11);
-                        } else if (v14 > src + v11) {
-                            crt_memcpy_s_0c240(v14, (unsigned short)capNow, src, v11);
+                        if (textPtr <= src) {
+                            if (textPtr != src) crt_memcpy_s_0c240(textPtr, (unsigned short)capNow, src, copyLen);
+                        } else if (textPtr > src + copyLen) {
+                            crt_memcpy_s_0c240(textPtr, (unsigned short)capNow, src, copyLen);
                         } else {
-                            crt_memmove_s_0c1d0(v14, (unsigned short)capNow, src, v11);
+                            crt_memmove_s_0c1d0(textPtr, (unsigned short)capNow, src, copyLen);
                         }
-                        *(char*)(v11 + v10->unk10) = 0;
-                        unsigned short v20 = 0xFFFF;
-                        if (v11 <= 0xFFFF) v20 = v11;
-                        v10->unk18 = v20;
-                        v15 = v10->unk10;
+                        *(char*)(copyLen + messageBox->unk10) = 0;
+                        unsigned short clampedLen = 0xFFFF;
+                        if (copyLen <= 0xFFFF) clampedLen = copyLen;
+                        messageBox->unk18 = clampedLen;
+                        newText = messageBox->unk10;
                     }
-                    if (v12 != v15 && v12) {
+                    if (oldText != newText && oldText) {
                         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Instance_cbuffer.Deallocate(v12, false);
+                        MemoryManager_Instance_cbuffer.Deallocate(oldText, false);
                     }
                 }
-                BSTArray_AppendStringSlot((long long*)&v10->unk20, "$CONTINUE");
-                v10->unk38 = 0x19;
-                v10->unk48 = 0xA;
-                IMessageBoxCallback* v21 = (IMessageBoxCallback*)MemoryManager_Allocate_0b9f0(0x10);  // src: GUESS (confidence: medium) (read off the code: v21 -> IMessageBoxCallback)
-                if (v21) {
-                    v21->_refCount = 0;
-                    *(void**)v21 = vtbl_14197b7f0;
+                BSTArray_AppendStringSlot((long long*)&messageBox->unk20, "$CONTINUE");
+                messageBox->unk38 = 0x19;
+                messageBox->unk48 = 0xA;
+                IMessageBoxCallback* callback = (IMessageBoxCallback*)MemoryManager_Allocate_0b9f0(0x10);  // src: GUESS (confidence: medium) (read off the code: callback -> IMessageBoxCallback)
+                if (callback) {
+                    callback->_refCount = 0;
+                    *(void**)callback = vtbl_14197b7f0;
                 } else {
-                    v21 = 0;
+                    callback = 0;
                 }
-                BSTSmartPointer_IMessageBoxCallback_assign((void**)&v10->unk40, v21);
-                MessageBoxMenu_QueueMessage((long long)v10);
+                BSTSmartPointer_IMessageBoxCallback_assign((void**)&messageBox->unk40, callback);
+                MessageBoxMenu_QueueMessage((long long)messageBox);
             }
             if (sub_140611be0((MainMenu*)(*(char**)&g_ReleaseHeldObjectAndClearGlobal_pMainMenu))) {
                 StdFunc f;
@@ -1195,14 +1197,14 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
                 installFunc(f);
             }
         }
-        BSWin32GamerProfile* v31 = (BSWin32GamerProfile*)((long long* (*)())BSWin32GamerProfile_GetSingleton)();
-        ((void (*)(long long*, int, char*))(*(const BSGamerProfile_vtbl**)v31)->SaveControls)((long long*)v31, 0, ((char*)sPresenceInMenu));
+        BSWin32GamerProfile* gamerProfile = (BSWin32GamerProfile*)((long long* (*)())BSWin32GamerProfile_GetSingleton)();
+        ((void (*)(long long*, int, char*))(*(const BSGamerProfile_vtbl**)gamerProfile)->SaveControls)((long long*)gamerProfile, 0, ((char*)sPresenceInMenu));
         return 0;
     }
     case 3: {
-        BSTEventSink* v32 = (BSTEventSink*)(((char*)UISaveLoadManager_pInstance) + 8);
-        if (!UISaveLoadManager_pInstance) v32 = 0;
-        BSTEventSource_UnregisterSink_b9a40((char*)&pSaveLoadManager->sinks, v32);
+        BSTEventSink* sinkToRemove = (BSTEventSink*)(((char*)UISaveLoadManager_pInstance) + 8);
+        if (!UISaveLoadManager_pInstance) sinkToRemove = 0;
+        BSTEventSource_UnregisterSink_b9a40((char*)&pSaveLoadManager->sinks, sinkToRemove);
         BSSoundHandle_FadeOutAndRelease((int*)hMainMenuMusicHandle, uMainMenuMusicFadeTimeMS_General);
         return 0;
     }
@@ -1236,15 +1238,15 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
                 const char** end = p + A.size;
                 if (p != end) {
                     do {
-                        TESFile* v54 = (TESFile*)TESDataHandler_GetListFile(g_pTESDataHandler, *p);
-                        if (v54) {
-                            TESFile_SetChecked((char*)v54, 0);
-                            unsigned v56;
+                        TESFile* masterFile = (TESFile*)TESDataHandler_GetListFile(g_pTESDataHandler, *p);
+                        if (masterFile) {
+                            TESFile_SetChecked((char*)masterFile, 0);
+                            unsigned slotIndex;
                             {
                                 AllocFunctor fn(&B);
-                                v56 = BSTArrayBase_AddUninitialized(&B.size, &fn, B.cap, 8);
+                                slotIndex = BSTArrayBase_AddUninitialized(&B.size, &fn, B.cap, 8);
                             }
-                            if (v56 != 0xFFFFFFFFu) ((char**)B.data)[v56] = (char*)v54;
+                            if (slotIndex != 0xFFFFFFFFu) ((char**)B.data)[slotIndex] = (char*)masterFile;
                         }
                         ++p;
                     } while (p != end);
@@ -1336,8 +1338,9 @@ void MainMenu::ProcessStartButtonPress() {
 }
 
 // sub_14095e400  name: MainMenu::~MainMenu  // src: COMMONLIB (vtable slot 0x0: ~MainMenu() override)
+// locals: src: GUESS (confidence: high) (named from their use)
 // MainMenu ctor (sub_14095e400): vtable setup, global teardown, sink registration, optional init by flags.
-MainMenu* MainMenu::DeletingDtor(unsigned int a2) {
+MainMenu* MainMenu::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14095e400);
     *(char**)this = MainMenu_vftable;
     *(char**)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*this) = MainMenu_vftable_BSTEventSink;
@@ -1372,8 +1375,8 @@ MainMenu* MainMenu::DeletingDtor(unsigned int a2) {
     sub_140610430(g_InitGlobalManager_ptr);
     BSWin32SaveDataSystemUtility* saveDataUtil = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (confidence: high)
     BSTEventSource_UnregisterSink_309a0(&saveDataUtil->sinks, (char*)&static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*this));
-    BSWin32SystemUtility* v8 = BSWin32SystemUtility_func();
-    BSTEventSource_RemoveEventSink_b5f10((EventSource*)(&v8->sinks), (BSTEventSink*)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*this));
+    BSWin32SystemUtility* sysUtil = BSWin32SystemUtility_func();
+    BSTEventSource_RemoveEventSink_b5f10((EventSource*)(&sysUtil->sinks), (BSTEventSink*)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*this));
     pMainMenu_G = 0;
     sub_14098f390(UISaveLoadManager_pInstance);
     AppResourceCaching_Pause();
@@ -1384,8 +1387,8 @@ MainMenu* MainMenu::DeletingDtor(unsigned int a2) {
     *(char**)&static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*this) = BSTEventSink_BSSaveDataEvent_vftable;
     *(char**)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*this) = BSTEventSink_BSSystemEvent_vftable;
     this->IMenu::Destruct();
-    if (a2 & 1) {
-        if (a2 & 4)
+    if (deleteFlags & 1) {
+        if (deleteFlags & 4)
             crt_global_delete(this, 0x70);
         else
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, this);
@@ -1550,39 +1553,40 @@ void MainMenu::LoadLogoMovie() {
 }
 
 // sub_140959310  name: MainMenu::LoadDLC  // src: EXE (FxDelegate callback "LoadDLC" registered by sub_140958690, vtable slot of that class)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140959310: populates DLC ESM names into Scaleform array and sends FxResponseArgs<2>
 void MainMenu::LoadDLC() {
     SKD_FN(140959310);
-    Struct_14117a8a0* a1 = (Struct_14117a8a0*)this;
-    GFxValue_140959310 v19(*(const GFxValue_140959310**)((int64_t)a1 + 0x28));
+    Struct_14117a8a0* delegateArgs = (Struct_14117a8a0*)this;
+    GFxValue_140959310 dlcList(*(const GFxValue_140959310**)((int64_t)delegateArgs + 0x28));
     FxResponseArgs2_140959310 resp;
     ScrapHash hash;
-    GFxValue_140959310 v16;
-    GFxValue_140959310 v22;
+    GFxValue_140959310 dlcEntry;
+    GFxValue_140959310 nameText;
 
-    GFxMovieView_140959310* view = (GFxMovieView_140959310*)a1->unk20;
-    view->CreateObject(&v16, nullptr, nullptr, 0);
-    view = (GFxMovieView_140959310*)a1->unk20;
-    view->CreateString(&v22, str_DAWNGUARDESMName);
-    GFxValue_ObjectInterface_SetMember(v16.obj, v16.val, str_text, &v22, (v16.type & 0x8F) == 8);
-    GFxValue_ObjectInterface_PushBack(v19.obj, v19.val, &v16);
+    GFxMovieView_140959310* view = (GFxMovieView_140959310*)delegateArgs->unk20;
+    view->CreateObject(&dlcEntry, nullptr, nullptr, 0);
+    view = (GFxMovieView_140959310*)delegateArgs->unk20;
+    view->CreateString(&nameText, str_DAWNGUARDESMName);
+    GFxValue_ObjectInterface_SetMember(dlcEntry.obj, dlcEntry.val, str_text, &nameText, (dlcEntry.type & 0x8F) == 8);
+    GFxValue_ObjectInterface_PushBack(dlcList.obj, dlcList.val, &dlcEntry);
 
-    view = (GFxMovieView_140959310*)a1->unk20;
-    view->CreateObject(&v16, nullptr, nullptr, 0);
-    view = (GFxMovieView_140959310*)a1->unk20;
-    view->CreateString(&v22, str_HEARTHFIRESESMName);
-    GFxValue_ObjectInterface_SetMember(v16.obj, v16.val, str_text, &v22, (v16.type & 0x8F) == 8);
-    GFxValue_ObjectInterface_PushBack(v19.obj, v19.val, &v16);
+    view = (GFxMovieView_140959310*)delegateArgs->unk20;
+    view->CreateObject(&dlcEntry, nullptr, nullptr, 0);
+    view = (GFxMovieView_140959310*)delegateArgs->unk20;
+    view->CreateString(&nameText, str_HEARTHFIRESESMName);
+    GFxValue_ObjectInterface_SetMember(dlcEntry.obj, dlcEntry.val, str_text, &nameText, (dlcEntry.type & 0x8F) == 8);
+    GFxValue_ObjectInterface_PushBack(dlcList.obj, dlcList.val, &dlcEntry);
 
-    view = (GFxMovieView_140959310*)a1->unk20;
-    view->CreateObject(&v16, nullptr, nullptr, 0);
-    view = (GFxMovieView_140959310*)a1->unk20;
-    view->CreateString(&v22, str_DRAGONBORNESMName);
-    GFxValue_ObjectInterface_SetMember(v16.obj, v16.val, str_text, &v22, (v16.type & 0x8F) == 8);
-    GFxValue_ObjectInterface_PushBack(v19.obj, v19.val, &v16);
+    view = (GFxMovieView_140959310*)delegateArgs->unk20;
+    view->CreateObject(&dlcEntry, nullptr, nullptr, 0);
+    view = (GFxMovieView_140959310*)delegateArgs->unk20;
+    view->CreateString(&nameText, str_DRAGONBORNESMName);
+    GFxValue_ObjectInterface_SetMember(dlcEntry.obj, dlcEntry.val, str_text, &nameText, (dlcEntry.type & 0x8F) == 8);
+    GFxValue_ObjectInterface_PushBack(dlcList.obj, dlcList.val, &dlcEntry);
 
     resp.Add_140959310(GFxValue_140959310(false));
     resp.Add_140959310(GFxValue_140959310(false));
 
-    FxDelegateArgs_Respond((FxDelegateArgs*)a1, &resp);
+    FxDelegateArgs_Respond((FxDelegateArgs*)delegateArgs, &resp);
 }

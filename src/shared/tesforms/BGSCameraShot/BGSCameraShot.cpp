@@ -261,6 +261,7 @@ bool BGSCameraShot::IsInitialized() {
 }
 
 // sub_1403194c0  name: BGSCameraShot::SetCameraLocation  // src: LE_MAP (?SetCameraLocation@BGSCameraShot@@QAEXPAVNiAVObject@@@Z, matched by unique string "Don't follow location, '%s'")
+// locals: src: GUESS (confidence: low) (named from their use)
 // Sets the "location" link of a node; builds a placeholder object when following is not allowed.
 void BGSCameraShot::SetCameraLocation(NiNode* apLocation /* name src: FO4_PDB */) {
     SKD_FN(1403194c0);
@@ -288,59 +289,60 @@ void BGSCameraShot::SetCameraLocation(NiNode* apLocation /* name src: FO4_PDB */
             *(__m128*)((Struct_1403194c0_d*)d)->unk58 = *(__m128*)s->unk10;
             d->targetHandle = s->unk20;
         }
-        BGSCameraShotTarget* d2 = this->locationNode;
-        d2->target.x = apLocation->world.translate.x;
-        d2->target.y = apLocation->world.translate.y;
-        d2->target.z = apLocation->world.translate.z;
+        BGSCameraShotTarget* locationTarget = this->locationNode;
+        locationTarget->target.x = apLocation->world.translate.x;
+        locationTarget->target.y = apLocation->world.translate.y;
+        locationTarget->target.z = apLocation->world.translate.z;
     }
 }
 
 // sub_140319f60  name: BGSCameraShot::GetTargetPos  // src: FO4_PDB (?GetTargetPos@BGSCameraShot@@QEAA?AVNiPoint3@@XZ, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
-// sub_140319f60: fills 12-byte out-struct (a2) from globals / a1 fields, runs sub_140eddc30 and sub_1408f9310.
-char* BGSCameraShot::GetTargetPos(char* a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+// sub_140319f60: fills 12-byte out-struct (outPosition) from globals / a1 fields, runs sub_140eddc30 and sub_1408f9310.
+char* BGSCameraShot::GetTargetPos(char* outPosition /* src: GUESS (low) */) {
     SKD_FN(140319f60);
-    float v3 = this->data.targetPercentBetweenActors;
-    *(float*)a2 = NiPoint3_ZERO;
-    *(float*)&((Struct_140319f60_a2*)a2)->unk08 = g_HighProcessData_ctor_float_2;
-    *(float*)&((Struct_140319f60_a2*)a2)->unk04 = g_HighProcessData_ctor_float;
-    if (v3 > 0.0f) {
+    float targetPercent = this->data.targetPercentBetweenActors;
+    *(float*)outPosition = NiPoint3_ZERO;
+    *(float*)&((Struct_140319f60_a2*)outPosition)->unk08 = g_HighProcessData_ctor_float_2;
+    *(float*)&((Struct_140319f60_a2*)outPosition)->unk04 = g_HighProcessData_ctor_float;
+    if (targetPercent > 0.0f) {
         char tmp[16];
-        unsigned* p = (unsigned*)VATS_GetTargetPercentagePos(VATS_pInstance, tmp, v3);
-        unsigned e0 = p[0];
-        unsigned e1 = p[1];
-        unsigned e2 = p[2];
-        *(unsigned*)a2 = e0;
-        ((Struct_140319f60_a2*)a2)->unk08 = e2;
-        ((Struct_140319f60_a2*)a2)->unk04 = e1;
+        unsigned* p = (unsigned*)VATS_GetTargetPercentagePos(VATS_pInstance, tmp, targetPercent);
+        unsigned percentX = p[0];
+        unsigned percentY = p[1];
+        unsigned percentZ = p[2];
+        *(unsigned*)outPosition = percentX;
+        ((Struct_140319f60_a2*)outPosition)->unk08 = percentZ;
+        ((Struct_140319f60_a2*)outPosition)->unk04 = percentY;
     } else {
         NiNode* p = this->targetNode;
         if (p) {
-            *(unsigned*)a2 = (*(unsigned*)&p->world.translate.x);
-            ((Struct_140319f60_a2*)a2)->unk04 = (*(unsigned*)&p->world.translate.y);
-            ((Struct_140319f60_a2*)a2)->unk08 = (*(unsigned*)&p->world.translate.z);
+            *(unsigned*)outPosition = (*(unsigned*)&p->world.translate.x);
+            ((Struct_140319f60_a2*)outPosition)->unk04 = (*(unsigned*)&p->world.translate.y);
+            ((Struct_140319f60_a2*)outPosition)->unk08 = (*(unsigned*)&p->world.translate.z);
         }
     }
-    float v12 = 0.0f;
-    float v13 = 0.0f;
-    float v14 = 0.0f;
-    v13 = 0.0f;
-    v14 = 0.0f;
-    v12 = 0.0f;
+    float rotX = 0.0f;
+    float rotY = 0.0f;
+    float rotZ = 0.0f;
+    rotY = 0.0f;
+    rotZ = 0.0f;
+    rotX = 0.0f;
     if (this->hasAnimatedRotation == 1) {
         NiNode* p = this->cameraNode;
         if (p)
-            NiMatrix3_ToEulerAnglesXYZ((float*)&p->local, &v12, &v13, &v14);
+            NiMatrix3_ToEulerAnglesXYZ((float*)&p->local, &rotX, &rotY, &rotZ);
     }
-    sub_1408f9310(PlayerCamera_pInstance, v12, v13, v14);  // retail xmm1-3 = the three floats
-    return a2;
+    sub_1408f9310(PlayerCamera_pInstance, rotX, rotY, rotZ);  // retail xmm1-3 = the three floats
+    return outPosition;
 }
 
 // sub_14031a0c0  name: BGSCameraShot::~BGSCameraShot  // src: COMMONLIB (vtable slot 0x0: ~BGSCameraShot() override)
 // sub_14031a0c0: calls sub_1403189e0(this, flags); if (flags & 1) calls sub_1415a743c(this, 0xC0); returns this.
-BGSCameraShot* BGSCameraShot::DeletingDtor(unsigned int a2) {
+BGSCameraShot* BGSCameraShot::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14031a0c0);
-    BGSCameraShot_dtor_189e0(this, a2);
-    if (a2 & 1)
+    BGSCameraShot_dtor_189e0(this, deleteFlags);
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0xc0);
     return this;
 }

@@ -78,7 +78,7 @@ extern "C" char* CombatPathRequestFlyingAttack_ctor_db720(void* a, void* b);
 // sub_1408eca50  name: CombatPathUtilities::CreatePath  // src: LE_MAP (?CreatePath@CombatPathUtilities@@SAPAVCombatPath@@PAVActor@@ABVNiPoint3@@MW4SPEED@2@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1408eca50: copies float triple into a local record with sub_1402f3d30(a1) result, forwards to sub_1408ecad0
 // static
-CombatPathT* CombatPathUtilities::CreatePath(Actor* self /* src: GUESS (high) */, float* pos /* src: GUESS (medium) */, float f, unsigned a4) {
+CombatPathT* CombatPathUtilities::CreatePath(Actor* self /* src: GUESS (high) */, float* pos /* src: GUESS (medium) */, float f, unsigned speedMode /* src: GUESS (medium) */) {
     SKD_FN(1408eca50);
     Rec rec;  // src: GUESS (medium)  // position triple plus base ref, passed on as one record
     char* baseRef = (char*)self->GetSpace();  // src: GUESS (high) (sub_1402f3d30 is TESObjectREFR::GetBaseRef)
@@ -86,16 +86,16 @@ CombatPathT* CombatPathUtilities::CreatePath(Actor* self /* src: GUESS (high) */
     rec.v[2] = pos[2];
     rec.v[1] = pos[1];
     rec.p = baseRef;
-    return (CombatPathT*)CombatPathUtilities_CreatePath_ecad0(self, &rec, f, a4);
+    return (CombatPathT*)CombatPathUtilities_CreatePath_ecad0(self, &rec, f, speedMode);
 }
 
 // sub_1408ecc80  name: CombatPathUtilities::CreatePath  // src: LE_MAP (?CreatePath@CombatPathUtilities@@SAPAVCombatPath@@PAVActor@@PAVTESObjectREFR@@MW4SPEED@2@@Z, matched within its source file (tools: small pool), confidence: medium: score 17.7, gap 8.4)
-// Builds a CombatPath request object (flight or standard variant) from a1/a2/a3 and applies a4.
+// Builds a CombatPath request object (flight or standard variant) from a1/a2/searchRange and applies a4.
 // static
-CombatPathT* CombatPathUtilities::CreatePath_1408ecc80(Actor* actor /* src: GUESS (medium) */, Actor* target /* src: GUESS (low) */, float a3, int value /* src: GUESS (low) */) {
+CombatPathT* CombatPathUtilities::CreatePath_1408ecc80(Actor* actor /* src: GUESS (medium) */, Actor* target /* src: GUESS (low) */, float searchRange /* src: GUESS (medium) */, int value /* src: GUESS (low) */) {
     SKD_FN(1408ecc80);
     OutArgs out;  // src: GUESS (medium)
-    CombatPathDestinationRef_ctor(&out, target, a3);
+    CombatPathDestinationRef_ctor(&out, target, searchRange);
     unsigned flags = actor->actorState1.lifeState & 0x1c0000;  // src: GUESS (medium)
     char* result;  // src: GUESS (medium)
     if (flags == 0 || flags == 0x140000) {

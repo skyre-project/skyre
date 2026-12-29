@@ -119,6 +119,7 @@ static_assert(sizeof(GlyphIter) == 0x98, "GlyphIter size");
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140e763a0(
     uint64_t textRoot /* src: GUESS (low) */,
     char* drawTarget /* src: GUESS (medium) */,
@@ -214,27 +215,27 @@ LABEL_2:
                     uint64_t extra1 = GFxTextLineBuffer_Line_GetFormatData(line);
 
                     xAccum = 0;
-                    GlyphIter gi1;
-                    gi1.f30 = 0xFFFFFFFFFFFFFFFFULL;
-                    gi1.f38 = 0;
-                    gi1.f40 = 0xFFFFFFFFFFFFFFFFULL;
-                    gi1.f48 = 0;
-                    gi1.f50 = 0;
-                    gi1.end = glyphs1 + 8ULL * count1;
-                    gi1.f58 = 0;
-                    gi1.f60 = 0;
-                    gi1.f68 = 0;
-                    gi1.sub_end = 0;
-                    gi1.sub_pos = 0;
-                    gi1.f70 = 0;
-                    gi1.f78 = 0;
-                    gi1.p80 = nullptr;
-                    gi1.p88 = nullptr;
-                    gi1.f90 = 0;
-                    gi1.step = 0;
-                    gi1.cur = glyphs1;
-                    gi1.extra = extra1;
-                    GFxTextLineBuffer_GlyphIterator_UpdateDesc((char*)&gi1);
+                    GlyphIter skipIter;
+                    skipIter.f30 = 0xFFFFFFFFFFFFFFFFULL;
+                    skipIter.f38 = 0;
+                    skipIter.f40 = 0xFFFFFFFFFFFFFFFFULL;
+                    skipIter.f48 = 0;
+                    skipIter.f50 = 0;
+                    skipIter.end = glyphs1 + 8ULL * count1;
+                    skipIter.f58 = 0;
+                    skipIter.f60 = 0;
+                    skipIter.f68 = 0;
+                    skipIter.sub_end = 0;
+                    skipIter.sub_pos = 0;
+                    skipIter.f70 = 0;
+                    skipIter.f78 = 0;
+                    skipIter.p80 = nullptr;
+                    skipIter.p88 = nullptr;
+                    skipIter.f90 = 0;
+                    skipIter.step = 0;
+                    skipIter.cur = glyphs1;
+                    skipIter.extra = extra1;
+                    GFxTextLineBuffer_GlyphIterator_UpdateDesc((char*)&skipIter);
 
                     skipGlyphs = 0;
                     uint32_t rawOff = line->unk08;
@@ -246,33 +247,33 @@ LABEL_2:
                     int64_t toSkip = startPos - (uint64_t)rawOff;
                     if (toSkip > 0) {
                         do {
-                            Struct_140e763a0_g* g = (Struct_140e763a0_g*)gi1.cur;
-                            if (!g || (uintptr_t)g >= gi1.end)
+                            Struct_140e763a0_g* g = (Struct_140e763a0_g*)skipIter.cur;
+                            if (!g || (uintptr_t)g >= skipIter.end)
                                 break;
-                            uint16_t w4 = g->unk04;
-                            if (w4 >= 0x1000u) {
-                                toSkip -= (uint64_t)w4 >> 12;
+                            uint16_t glyphWord = g->unk04;
+                            if (glyphWord >= 0x1000u) {
+                                toSkip -= (uint64_t)glyphWord >> 12;
                                 ++skipGlyphs;
                             }
-                            uint32_t st = gi1.step;
+                            uint32_t st = skipIter.step;
                             if (!st) {
-                                st = w4 >> 12;
-                                gi1.step = st;
+                                st = glyphWord >> 12;
+                                skipIter.step = st;
                             }
                             ++g;
-                            gi1.cur = (uintptr_t)g;
-                            if ((g->unk04 & 0xF000u) != 0 && st && gi1.sub_pos < gi1.sub_end) {
-                                gi1.sub_pos += st;
-                                Scaleform_Render_Text_HighlighterPosIterator_InitCurDesc((char*)&gi1.sub_base);
-                                gi1.step = 0;
+                            skipIter.cur = (uintptr_t)g;
+                            if ((g->unk04 & 0xF000u) != 0 && st && skipIter.sub_pos < skipIter.sub_end) {
+                                skipIter.sub_pos += st;
+                                Scaleform_Render_Text_HighlighterPosIterator_InitCurDesc((char*)&skipIter.sub_base);
+                                skipIter.step = 0;
                             }
-                            GFxTextLineBuffer_GlyphIterator_UpdateDesc((char*)&gi1);
+                            GFxTextLineBuffer_GlyphIterator_UpdateDesc((char*)&skipIter);
                         } while (toSkip > 0);
                     }
-                    if (gi1.p88)
-                        GRefCountNTSImpl_Release(gi1.p88);
-                    if (gi1.p80)
-                        sub_140d4fb80(gi1.p80);
+                    if (skipIter.p88)
+                        GRefCountNTSImpl_Release(skipIter.p88);
+                    if (skipIter.p80)
+                        sub_140d4fb80(skipIter.p80);
                     flags0 = line->unk00;
                 }
 
@@ -281,27 +282,27 @@ LABEL_2:
                 uintptr_t glyphs2 = (uintptr_t)line + (isShort2 ? 0x1E : 0x2A);
                 uint64_t extra2 = GFxTextLineBuffer_Line_GetFormatData(line);
 
-                GlyphIter gi2;
-                gi2.f30 = 0xFFFFFFFFFFFFFFFFULL;
-                gi2.f38 = 0;
-                gi2.f40 = 0xFFFFFFFFFFFFFFFFULL;
-                gi2.f48 = 0;
-                gi2.f50 = 0;
-                gi2.end = glyphs2 + 8ULL * count2;
-                gi2.f58 = 0;
-                gi2.f60 = 0;
-                gi2.f68 = 0;
-                gi2.sub_end = 0;
-                gi2.sub_pos = 0;
-                gi2.f70 = 0;
-                gi2.f78 = 0;
-                gi2.p80 = nullptr;
-                gi2.p88 = nullptr;
-                gi2.f90 = 0;
-                gi2.step = 0;
-                gi2.cur = glyphs2;
-                gi2.extra = extra2;
-                GFxTextLineBuffer_GlyphIterator_UpdateDesc((char*)&gi2);
+                GlyphIter drawIter;
+                drawIter.f30 = 0xFFFFFFFFFFFFFFFFULL;
+                drawIter.f38 = 0;
+                drawIter.f40 = 0xFFFFFFFFFFFFFFFFULL;
+                drawIter.f48 = 0;
+                drawIter.f50 = 0;
+                drawIter.end = glyphs2 + 8ULL * count2;
+                drawIter.f58 = 0;
+                drawIter.f60 = 0;
+                drawIter.f68 = 0;
+                drawIter.sub_end = 0;
+                drawIter.sub_pos = 0;
+                drawIter.f70 = 0;
+                drawIter.f78 = 0;
+                drawIter.p80 = nullptr;
+                drawIter.p88 = nullptr;
+                drawIter.f90 = 0;
+                drawIter.step = 0;
+                drawIter.cur = glyphs2;
+                drawIter.extra = extra2;
+                GFxTextLineBuffer_GlyphIterator_UpdateDesc((char*)&drawIter);
 
                 uint32_t gIdx = 0;
                 float minX = 0.0f;
@@ -310,55 +311,55 @@ LABEL_2:
                 float maxY = 0.0f;
 
                 while (true) {
-                    Struct_140e763a0_g* g = (Struct_140e763a0_g*)gi2.cur;
-                    if (!g || (uintptr_t)g >= gi2.end || !curRem)
+                    Struct_140e763a0_g* g = (Struct_140e763a0_g*)drawIter.cur;
+                    if (!g || (uintptr_t)g >= drawIter.end || !curRem)
                         break;
                     if ((uint64_t)gIdx >= skipGlyphs) {
                         int32_t adv = g->unk02;
                         if ((g->unk06 >> 6) & 1)
                             adv = -adv;
                         float curX = xAccum;
-                        float x0 = curX + 0.0f;
-                        float x1 = (float)adv + curX;
-                        int h1 = sub_140e33200((uintptr_t)line);
-                        int h2 = sub_140e76fb0((uintptr_t)line);
+                        float glyphLeft = curX + 0.0f;
+                        float glyphRight = (float)adv + curX;
+                        int lineAscent = sub_140e33200((uintptr_t)line);
+                        int lineDescent = sub_140e76fb0((uintptr_t)line);
                         rem -= (uint64_t)(g->unk04) >> 12;
-                        float y1 = (float)(h1 + h2) + 0.0f;
+                        float glyphBottom = (float)(lineAscent + lineDescent) + 0.0f;
                         if ((uint64_t)gIdx == skipGlyphs) {
                             minY = 0.0f;
-                            maxX = x1;
-                            maxY = y1;
+                            maxX = glyphRight;
+                            maxY = glyphBottom;
                         } else {
-                            x0 = (x0 < minX) ? x0 : minX;
+                            glyphLeft = (glyphLeft < minX) ? glyphLeft : minX;
                             float z = 0.0f;
                             minY = (z < minY) ? z : minY;
-                            maxX = (maxX > x1) ? maxX : x1;
-                            maxY = (maxY > y1) ? maxY : y1;
+                            maxX = (maxX > glyphRight) ? maxX : glyphRight;
+                            maxY = (maxY > glyphBottom) ? maxY : glyphBottom;
                         }
-                        minX = x0;
+                        minX = glyphLeft;
                     }
                     int32_t adv2 = g->unk02;
                     if ((g->unk06 >> 6) & 1)
                         adv2 = -adv2;
-                    uint16_t w4 = g->unk04;
+                    uint16_t glyphWord = g->unk04;
                     uint32_t nextIdx = gIdx + 1;
                     xAccum += adv2;
-                    if ((w4 & 0xF000u) == 0)
+                    if ((glyphWord & 0xF000u) == 0)
                         nextIdx = gIdx;
                     gIdx = nextIdx;
-                    uint32_t st = gi2.step;
+                    uint32_t st = drawIter.step;
                     if (!st) {
-                        st = w4 >> 12;
-                        gi2.step = st;
+                        st = glyphWord >> 12;
+                        drawIter.step = st;
                     }
                     ++g;
-                    gi2.cur = (uintptr_t)g;
-                    if ((g->unk04 & 0xF000u) != 0 && st && gi2.sub_pos < gi2.sub_end) {
-                        gi2.sub_pos += st;
-                        Scaleform_Render_Text_HighlighterPosIterator_InitCurDesc((char*)&gi2.sub_base);
-                        gi2.step = 0;
+                    drawIter.cur = (uintptr_t)g;
+                    if ((g->unk04 & 0xF000u) != 0 && st && drawIter.sub_pos < drawIter.sub_end) {
+                        drawIter.sub_pos += st;
+                        Scaleform_Render_Text_HighlighterPosIterator_InitCurDesc((char*)&drawIter.sub_base);
+                        drawIter.step = 0;
                     }
-                    GFxTextLineBuffer_GlyphIterator_UpdateDesc((char*)&gi2);
+                    GFxTextLineBuffer_GlyphIterator_UpdateDesc((char*)&drawIter);
                     curRem = rem;
                 }
 
@@ -371,25 +372,25 @@ LABEL_2:
                 boxY1 = (negA7 + minY) + lineY + rY1;
                 boxY2 = (negA7 + maxY) + lineY + rY1;
                 float negA6 = -offsetX;
-                float px2 = prevX2;
+                float clipRight = prevX2;
                 boxX1 = (minX + negA6) + lineX + rX1;
                 boxX2 = (maxX + negA6) + lineX + rX1;
 
-                if (!(prevX1 >= px2) && !(prevY1 >= prevY2)) {
-                    if (boxY1 > prevY2 && (prevY2 + 20.0f) >= boxY1 && boxX2 >= prevX1 && px2 >= boxX1)
+                if (!(prevX1 >= clipRight) && !(prevY1 >= prevY2)) {
+                    if (boxY1 > prevY2 && (prevY2 + 20.0f) >= boxY1 && boxX2 >= prevX1 && clipRight >= boxX1)
                         prevY2 = boxY1;
                     float rX2 = rect[2];
                     float rY2 = rect[3];
-                    if (prevY2 >= rY1 && rY2 >= prevY1 && rX2 >= prevX1 && px2 >= rX1) {
+                    if (prevY2 >= rY1 && rY2 >= prevY1 && rX2 >= prevX1 && clipRight >= rX1) {
                         if (!(prevX1 > rX1))
                             prevX1 = rX1;
-                        if (px2 > rX2)
-                            px2 = rX2;
+                        if (clipRight > rX2)
+                            clipRight = rX2;
                         if (!(prevY1 > rY1))
                             prevY1 = rY1;
                         if (prevY2 > rY2)
                             prevY2 = rY2;
-                        if (!(prevX1 >= px2) && !(prevY1 >= prevY2)) {
+                        if (!(prevX1 >= clipRight) && !(prevY1 >= prevY2)) {
                             int col;
                             if (it.flags & 8) {
                                 col = it.color;
@@ -402,8 +403,8 @@ LABEL_2:
                                 GFxDrawingContext_SetFill(canvas, col);
                             }
                             GFxDrawingContext_MoveTo(canvas, prevX1, prevY1);
-                            GFxDrawingContext_LineTo(canvas, px2, prevY1);
-                            GFxDrawingContext_LineTo(canvas, px2, prevY2);
+                            GFxDrawingContext_LineTo(canvas, clipRight, prevY1);
+                            GFxDrawingContext_LineTo(canvas, clipRight, prevY2);
                             GFxDrawingContext_LineTo(canvas, prevX1, prevY2);
                             GFxDrawingContext_LineTo(canvas, prevX1, prevY1);
                             sub_140e06d70(canvas);
@@ -422,10 +423,10 @@ LABEL_2:
                 prevY1 = boxY1;
                 prevY2 = boxY2;
 
-                if (gi2.p88)
-                    GRefCountNTSImpl_Release(gi2.p88);
-                if (gi2.p80)
-                    sub_140d4fb80(gi2.p80);
+                if (drawIter.p88)
+                    GRefCountNTSImpl_Release(drawIter.p88);
+                if (drawIter.p80)
+                    sub_140d4fb80(drawIter.p80);
                 startPos = it.startPos;
             }
             arr = (Struct_140e763a0_arr*)lc.arr;

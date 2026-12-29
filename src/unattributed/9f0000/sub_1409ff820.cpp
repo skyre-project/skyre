@@ -13,13 +13,13 @@ extern "C" void TaskQueueInterface_QueueRemoveSpell(void* p, unsigned* v, SpellI
 extern "C" unsigned DAT_14219e55c;
 extern "C" void* DAT_143242650;
 
-extern "C" char sub_1409ff820(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, Opaque_1409ff820_unused2* unused2 /* src: GUESS (low) */, Actor* ref /* src: GUESS (medium) */, SpellItem* arg4 /* src: GUESS (low) */) {
+extern "C" char sub_1409ff820(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, Opaque_1409ff820_unused2* unused2 /* src: GUESS (low) */, Actor* ref /* src: GUESS (medium) */, SpellItem* removedSpell /* src: GUESS (low) */) {
     unsigned value;  // src: GUESS (medium)
     // Refs with a non-zero low-bit field in _refCount take the fill path; otherwise use the global default.
     if (!ref || (ref->_refCount & 0x3ff) != 0)
         BSPointerHandleManager_GetHandle(&value, ref);  // BSPointerHandleManager::GetHandle fills the value for this ref
     else
         value = BSUntypedPointerHandle_16_10_hNull;
-    TaskQueueInterface_QueueRemoveSpell(TaskQueueInterface_pInstance, &value, arg4);
+    TaskQueueInterface_QueueRemoveSpell(TaskQueueInterface_pInstance, &value, removedSpell);
     return 1;
 }

@@ -96,6 +96,7 @@ __forceinline void LookupHandle(unsigned int* slot, RefPtr& out) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int* sub_140764760(unsigned int* outHandle /* src: GUESS (high) */, bool forward /* src: GUESS (medium) */) {
     *outHandle = BSUntypedPointerHandle_16_10_hNull;
     if (g_TargetLockList_count <= g_PlayerCharacter_UpdateHighSpeedLoadingFlag_count) {
@@ -118,12 +119,12 @@ extern "C" unsigned int* sub_140764760(unsigned int* outHandle /* src: GUESS (hi
                 Actor_IsInSittingSleepingState(cur, 0)) {
                 skip = true;
             } else {
-                TESObjectCELL* p60 = cur->parentCell;
-                if (!p60 || (char)p60->cellDetached != 0) {
+                TESObjectCELL* targetCell = cur->parentCell;
+                if (!targetCell || (char)targetCell->cellDetached != 0) {
                     skip = true;
                 } else {
-                    AIProcess* pf8 = cur->currentProcess;
-                    if (!pf8 || (char)pf8->processLevel != 0) {
+                    AIProcess* targetProcess = cur->currentProcess;
+                    if (!targetProcess || (char)targetProcess->processLevel != 0) {
                         skip = true;
                     }
                 }

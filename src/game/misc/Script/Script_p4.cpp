@@ -1414,6 +1414,7 @@ bool Script::ToggleLODLandFunction(SCRIPT_PARAMETER* apParameters /* name src: F
 }
 
 // sub_14036efb0  name: Script::HelpFunction  // src: LE_MAP (?HelpFunction@Script@@SA_NPBUSCRIPT_PARAMETER@@PBDPAVTESObjectREFR@@2PAV1@PAVScriptLocals@@AANAAI@Z, matched by unique string "----CONSOLE COMMANDS--------------------"; was: Cmd_Help_Execute (src: FNV_DECOMP))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14036efb0: Console "help" command implementation
 // static
 bool Script::HelpFunction(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, unsigned* auiOffset /* name src: FO4_PDB */) {
@@ -1504,9 +1505,9 @@ bool Script::HelpFunction(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */
                         if (qlen64 > 0) {
                             ptrdiff_t off = diff + pos;
                             do {
-                                int c1 = tolower(helpSearchString[j + off]);
-                                int c2 = tolower(helpSearchString[j]);
-                                if (c1 != c2) break;
+                                int haystackChar = tolower(helpSearchString[j + off]);
+                                int needleChar = tolower(helpSearchString[j]);
+                                if (haystackChar != needleChar) break;
                                 ++matched;
                                 ++j;
                             } while (j < qlen64);
@@ -1539,9 +1540,9 @@ bool Script::HelpFunction(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */
                         if (qlen64 > 0) {
                             ptrdiff_t off = diff + pos;
                             do {
-                                int c1 = tolower(helpSearchString[j + off]);
-                                int c2 = tolower(helpSearchString[j]);
-                                if (c1 != c2) break;
+                                int haystackChar = tolower(helpSearchString[j + off]);
+                                int needleChar = tolower(helpSearchString[j]);
+                                if (haystackChar != needleChar) break;
                                 ++matched;
                                 ++j;
                             } while (j < qlen64);
@@ -1575,9 +1576,9 @@ bool Script::HelpFunction(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */
                         if (qlen64 > 0) {
                             ptrdiff_t off = diff + pos;
                             do {
-                                int c1 = tolower(helpSearchString[j + off]);
-                                int c2 = tolower(helpSearchString[j]);
-                                if (c1 != c2) break;
+                                int haystackChar = tolower(helpSearchString[j + off]);
+                                int needleChar = tolower(helpSearchString[j]);
+                                if (haystackChar != needleChar) break;
                                 ++matched;
                                 ++j;
                             } while (j < qlen64);
@@ -1645,8 +1646,8 @@ bool Script::HelpFunction(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */
                 if (BSstristr((char*)id, helpSearchString)) {
                     ConsoleLog* con = (ConsoleLog*)g_pConsoleLog;
                     double val = glob->unk34;
-                    Opaque_14036efb0_id2* id2 = (Opaque_14036efb0_id2*)(*(char* (**)(void*))(*(char**)glob + 0x190))(glob);
-                    ((float (*)(void* a, void* b, ...))ConsoleLog_PrintLine)(con, "%s = %0.2f", (char*)id2, val);
+                    Opaque_14036efb0_id2* globalName = (Opaque_14036efb0_id2*)(*(char* (**)(void*))(*(char**)glob + 0x190))(glob);
+                    ((float (*)(void* a, void* b, ...))ConsoleLog_PrintLine)(con, "%s = %0.2f", (char*)globalName, val);
                 }
                 ++it;
             }
@@ -1714,9 +1715,9 @@ bool Script::HelpFunction(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */
                                     if (qlen64 > 0) {
                                         ptrdiff_t off = diff + pos;
                                         do {
-                                            int c1 = tolower(helpSearchString[j + off]);
-                                            int c2 = tolower(helpSearchString[j]);
-                                            if (c1 != c2) break;
+                                            int haystackChar = tolower(helpSearchString[j + off]);
+                                            int needleChar = tolower(helpSearchString[j]);
+                                            if (haystackChar != needleChar) break;
                                             ++matched;
                                             ++j;
                                         } while (j < qlen64);

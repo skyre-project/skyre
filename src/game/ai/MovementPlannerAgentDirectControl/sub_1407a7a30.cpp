@@ -23,7 +23,7 @@ struct MemberGuard {
 };
 }
 
-extern "C" char* sub_1407a7a30(Struct_1407a7a30_a1* a1) {
-    MemberGuard g((char*)&a1->unk28);
-    return (char*)&a1->unk30;
+extern "C" char* sub_1407a7a30(Struct_1407a7a30_a1* state /* src: GUESS (low) */) {
+    MemberGuard g((char*)&state->unk28);
+    return (char*)&state->unk30;
 }

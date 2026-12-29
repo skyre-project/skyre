@@ -542,6 +542,7 @@ unsigned BSScript__ByteCode__Argument::GetBitStreamSize(int width6 /* src: GUESS
 }
 
 // sub_1414a2b60  name: BSScript::ByteCode::Argument::WriteToStorage  // src: LE_MAP (?WriteToStorage@Argument@ByteCode@BSScript@@QBE_NABVWritableStringTable@Internal@3@AAVBSStorage@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414a2b60: serializes a tagged variant value (types 0..5) into a stream
 bool BSScript__ByteCode__Argument::WriteToStorage(Struct_1414ab550* ctx /* src: GUESS (low) */, void* stream__p) {
     SKD_FN(1414a2b60);
@@ -555,17 +556,17 @@ bool BSScript__ByteCode__Argument::WriteToStorage(Struct_1414ab550* ctx /* src: 
     case 0:
         return ok;
     case 1: {
-        ScopedStr s1;  // src: GUESS (low)
+        ScopedStr nameText;  // src: GUESS (low)
         char** src = (variant->type == 1) ? (char**)&variant->valBuffer : (char**)GetEmptyUserEvent();  // src: GUESS (low)
-        BSFixedString_assign_b11e0(&s1.ptr, src);
-        ok = (err == 0) && BSScript_Internal_WritableStringTable_WriteStringCI(ctx, stream, &s1.ptr);
+        BSFixedString_assign_b11e0(&nameText.ptr, src);
+        ok = (err == 0) && BSScript_Internal_WritableStringTable_WriteStringCI(ctx, stream, &nameText.ptr);
         return ok;
     }
     case 2: {
-        ScopedStr s2;  // src: GUESS (low)
+        ScopedStr literalText;  // src: GUESS (low)
         char** src = (variant->type == 2) ? (char**)&variant->valBuffer : (char**)GetEmptyUserEvent();  // src: GUESS (low)
-        BSFixedString_assign_b11e0(&s2.ptr, src);
-        ok = (err == 0) && (BSScript_Internal_WritableStringTable_WriteString_ab620(ctx, stream, &s2.ptr) != 0);
+        BSFixedString_assign_b11e0(&literalText.ptr, src);
+        ok = (err == 0) && (BSScript_Internal_WritableStringTable_WriteString_ab620(ctx, stream, &literalText.ptr) != 0);
         return ok;
     }
     case 3: {

@@ -3,6 +3,6 @@
 #include "types/IAnimationGraphManagerLoadingTask.h"
 extern "C" IAnimationGraphManagerLoadingTask* IAnimationGraphManagerLoadingTask_delete_55dc0(void* a1, char a2);  // 140555dc0
 
-extern "C" IAnimationGraphManagerLoadingTask* sub_140555d78(char* a1, char a2) {
-    return IAnimationGraphManagerLoadingTask_delete_55dc0(a1 - 0x38, a2);
+extern "C" IAnimationGraphManagerLoadingTask* sub_140555d78(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return IAnimationGraphManagerLoadingTask_delete_55dc0(subobject - 0x38, deleteFlags);
 }

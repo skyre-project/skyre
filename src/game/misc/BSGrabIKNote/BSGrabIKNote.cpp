@@ -220,10 +220,10 @@ char BSGrabIKNote::ParseTextKey(Struct_140f8b410* tag /* src: GUESS (high) */) {
 
 // sub_140f8b820  name: BSGrabIKNote::~BSGrabIKNote  // src: FNV_XBOX_PDB (vtable slot 0x0 of BSGrabIKNote, by order between named slots)
 // sub_140f8b820: scalar deleting destructor (dtor, then optional sized delete when flags&1; returns this)
-BSGrabIKNote* BSGrabIKNote::DeletingDtor(unsigned int a2) {
+BSGrabIKNote* BSGrabIKNote::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140f8b820);
     NiRefObject_dtor_8a7f0(this);
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x28);
     return this;
 }

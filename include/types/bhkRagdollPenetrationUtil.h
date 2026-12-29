@@ -42,7 +42,7 @@ struct bhkRagdollPenetrationUtil : public hkaRagdollRaycastInterface, public BSI
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkRagdollPenetrationUtil* Construct();           // sub_14105e7b0
-    SKD_METHOD char* castRay(char* out /* src: GUESS (medium) */, char* target /* src: GUESS (low) */, const float* posA /* src: GUESS (low) */, const float* posB /* src: GUESS (low) */, void* a6 /* src: GUESS (low) */, void* a7 /* src: GUESS (low) */);                  // sub_1410600b0
+    SKD_METHOD char* castRay(char* out /* src: GUESS (medium) */, char* target /* src: GUESS (low) */, const float* posA /* src: GUESS (low) */, const float* posB /* src: GUESS (low) */, void* rayFilterA /* src: GUESS (low) */, void* rayFilterB /* src: GUESS (low) */);                  // sub_1410600b0
     SKD_METHOD void Clear();                            // sub_141060190
     SKD_METHOD bhkRagdollPenetrationUtil* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141061a80
     SKD_METHOD void** Destruct();                       // sub_14105e870

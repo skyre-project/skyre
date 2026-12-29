@@ -74,6 +74,7 @@ __forceinline U32 Count(const U8* pIn, const U8* pMatch, const U8* pInLimit) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1415aef60(Opaque_1415aeea0_state* ctx, const U8* src, U8* dst, int* srcSizePtr, int targetDstSize, unsigned tableType) {
     const U8* ip = src;
     const U8* anchor = src;
@@ -182,9 +183,9 @@ extern "C" int sub_1415aef60(Opaque_1415aeea0_state* ctx, const U8* src, U8* dst
                     goto last_literals;
 
                 PutPos((char*)ctx, Hash(ip - 2, tableType), ip - 2, tableType, src);
-                U32 h2 = Hash(ip, tableType);
-                match = GetPos((char*)ctx, h2, tableType, src);
-                PutPos((char*)ctx, h2, ip, tableType, src);
+                U32 nextHash = Hash(ip, tableType);
+                match = GetPos((char*)ctx, nextHash, tableType, src);
+                PutPos((char*)ctx, nextHash, ip, tableType, src);
                 if (match + 0xFFFF < ip || rd32(match) != rd32(ip)) {
                     ip++;
                     h = Hash(ip, tableType);

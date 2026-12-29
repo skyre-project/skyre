@@ -23,12 +23,12 @@ extern "C" void bhkWorld_DoObjectRec(void*, void*, void*);
 
 // sub_14104d6b0  name: bhkWorld::DoObjects  // src: LE_MAP (?DoObjects@bhkWorld@@SA_NPAVNiAVObject@@AAUObjectRecData@bhkWorldNS@@P6AXPAVbhkNiCollisionObject@@1@Z@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // static
-bool bhkWorld::DoObjects(NiAVObject* self, void* p2 /* src: GUESS (low) */, void* p3 /* src: GUESS (low) */) {
+bool bhkWorld::DoObjects(NiAVObject* self, void* recordData /* src: GUESS (low) */, void* callback /* src: GUESS (low) */) {
     SKD_FN(14104d6b0);
     if (self != 0) {
         char* ctx = (char*)NiObjectNET_GetTypedExtraData((NiNode*)self);  // src: GUESS (medium) -- context returned for obj
         if (ctx != 0 && (ctx[0x18] & 2) != 0) {  // flag bit1 gates forwarding
-            bhkWorld_DoObjectRec(self, p2, p3);
+            bhkWorld_DoObjectRec(self, recordData, callback);
             return true;
         }
     }

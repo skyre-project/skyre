@@ -464,10 +464,10 @@ void PlayerCamera::ResetToFirstPersonState() {
 
 // sub_1408f8e30  name: PlayerCamera::InitFirstPersonState  // src: GUESS (confidence: low) (called from PlayerCharacter::Load3D; forwards to first-person state at cameraStates[0], copies its c)
 // sub_1408f8e30: forwards to sub_1408f5370 on this->[0xb8], then stores obj->[0x58] into this->[0xd8]->[0x20].
-NiAVObject* PlayerCamera::InitFirstPersonState(BSFadeNode* arg2 /* src: GUESS (low) */) {
+NiAVObject* PlayerCamera::InitFirstPersonState(BSFadeNode* node /* src: GUESS (low) */) {
     SKD_FN(1408f8e30);
     FirstPersonState* firstPersonState = (FirstPersonState*)(this->cameraStates[0]);  // src: GUESS (medium)
-    firstPersonState->InitializeNodes(arg2);
+    firstPersonState->InitializeNodes(node);
     NiAVObject* objPtr = firstPersonState->firstPersonCameraObj;  // src: COMMONLIB (FirstPersonState::firstPersonCameraObj)
     *(NiAVObject**)&((Struct_PlayerCamera_currentState*)this->cameraStates[4])->unk20 = objPtr;
     return objPtr;  // src: GUESS (low)

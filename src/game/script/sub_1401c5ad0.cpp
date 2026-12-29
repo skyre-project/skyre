@@ -87,6 +87,7 @@ static_assert(sizeof(Struct_1401c5ad0_valuePtr) == 0x8, "Struct_1401c5ad0_valueP
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" void BSTScatterTable_Resize_c85f0(void* self);  // 1401c85f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_1401c5ad0(clib::BSTScatterTableBody* table /* src: GUESS (medium) */, unsigned int* keyPtr /* src: GUESS (high) */, Struct_1401c5ad0_valuePtr* valuePtr /* src: GUESS (high) */) {
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, *keyPtr);
@@ -132,9 +133,9 @@ extern "C" char sub_1401c5ad0(clib::BSTScatterTableBody* table /* src: GUESS (me
             freeEnt = (Struct_1401c5ad0_freeEnt_2*)cand;
         } while (!freeEnt);
         table->free = freeCount - 1;
-        unsigned h2;  // src: GUESS (low)
-        BSCRC32_CRC_4Bytes(&h2, slot->unk00);
-        Struct_1401c5ad0_mainPos* mainPos = (Struct_1401c5ad0_mainPos*)&((Struct_TES_interiorCell_el_2*)entries)[((unsigned long long)(unsigned)(table->capacity - 1) & h2)];  // src: GUESS (medium)
+        unsigned slotHash;  // src: GUESS (low)
+        BSCRC32_CRC_4Bytes(&slotHash, slot->unk00);
+        Struct_1401c5ad0_mainPos* mainPos = (Struct_1401c5ad0_mainPos*)&((Struct_TES_interiorCell_el_2*)entries)[((unsigned long long)(unsigned)(table->capacity - 1) & slotHash)];  // src: GUESS (medium)
         if ((char*)slot == (char*)mainPos) {
             // the occupant is in its own main slot: new key goes to the free entry, chained after it
             char* next = (char*)slot->unk08;  // src: GUESS (medium)

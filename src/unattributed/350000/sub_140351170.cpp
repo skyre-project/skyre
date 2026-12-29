@@ -11,12 +11,13 @@ extern "C" void TaskQueueInterface_QueueScriptFunctionCall(void* a, int id, ...)
 extern "C" void* DAT_143242650;
 
 // Zeroes float out-param, calls sub_140344ca0; on success logs result via sub_1406675a0 and returns 1.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140351170(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, unsigned* auiOffset /* name src: FO4_PDB */) {
-    float v11[6];
-    v11[0] = 0.0f;
-    char result = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, v11);
+    float resultSlots[6];
+    resultSlots[0] = 0.0f;
+    char result = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, resultSlots);
     if (result) {
-        TaskQueueInterface_QueueScriptFunctionCall(TaskQueueInterface_pInstance, 0x113C, (long long)apRefObject, (double)v11[0]);
+        TaskQueueInterface_QueueScriptFunctionCall(TaskQueueInterface_pInstance, 0x113C, (long long)apRefObject, (double)resultSlots[0]);
         return 1;
     }
     return result;

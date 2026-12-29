@@ -120,10 +120,10 @@ bool CompressedArchiveFile::Open() {
 
 // sub_140eb9f70  name: CompressedArchiveFile::CompressedArchiveFile  // src: LE_MAP (??0CompressedArchiveFile@@IAE@PBDPAVArchive@@III@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140eb9f70 -- CompressedArchiveFile ctor: base ctor, vtable, clear +0x190..0x1a8, install two callbacks, prime the first 4 bytes of the read buffer, allocate a buffer of min(size@+0x1a0, global cap).
-CompressedArchiveFile* CompressedArchiveFile::Construct(void* a2, Archive* a3, void* a4, int a5, int a6) {
+CompressedArchiveFile* CompressedArchiveFile::Construct(void* fileName /* src: GUESS (medium) */, Archive* archive /* src: GUESS (medium) */, void* a4, int a5, int a6) {
     SKD_FN(140eb9f70);
     try {
-        this->ArchiveFile::Construct((const char*)a2, a3, (unsigned)a4, a5, a6);
+        this->ArchiveFile::Construct((const char*)fileName, archive, (unsigned)a4, a5, a6);
     } catch (...) { throw; }
     *(void**)this = vtbl_141a42548;
     this->zStream = nullptr;

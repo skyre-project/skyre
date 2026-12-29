@@ -119,19 +119,21 @@ u64* BGSMessageIcon::SetMessageIconTextureName(const char* str /* src: GUESS (me
 }
 
 // sub_1401d9200  name: BGSMessageIcon::InitializeDataComponent  // src: FO4_PDB (order: between 1401d9150 and 1401d9250; same size, bytes nearly identical, several like it, taken in order, 2 direct neighbours paired; FO4 size 12, here 12)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void BGSMessageIcon::InitializeDataComponent() {
     SKD_FN(1401d9200);
     BGSMessageIcon* a = (BGSMessageIcon*)this;
-    char* t1 = (char*)a->icon.unk00;
-    ((void (*)(char*))((const BaseFormComponent_vtbl*)t1)->InitializeDataComponent)(((char*)&a->icon));  // class: GUESS (confidence: medium) (read, not recorded)
+    char* component = (char*)a->icon.unk00;
+    ((void (*)(char*))((const BaseFormComponent_vtbl*)component)->InitializeDataComponent)(((char*)&a->icon));  // class: GUESS (confidence: medium) (read, not recorded)
     return;
 }
 
 // sub_1401d9220  name: BGSMessageIcon::ClearDataComponent  // src: FO4_PDB (order: between 1401d9150 and 1401d9250; same size, bytes nearly identical, several like it, taken in order, 2 direct neighbours paired; FO4 size 12, here 12)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void BGSMessageIcon::ClearDataComponent() {
     SKD_FN(1401d9220);
     BGSMessageIcon* a = (BGSMessageIcon*)this;
-    char* t1 = (char*)a->icon.unk00;
-    ((void (*)(char*))((const BaseFormComponent_vtbl*)t1)->ClearDataComponent)(((char*)&a->icon));  // class: GUESS (confidence: medium) (read, not recorded)
+    char* component = (char*)a->icon.unk00;
+    ((void (*)(char*))((const BaseFormComponent_vtbl*)component)->ClearDataComponent)(((char*)&a->icon));  // class: GUESS (confidence: medium) (read, not recorded)
     return;
 }

@@ -112,7 +112,7 @@ struct bhkCartTether : public bhkCollisionObject {
     SKD_METHOD void* Destruct();                        // sub_1403f7ee0
     SKD_METHOD void Update(long long ctx /* src: GUESS (low) */); // sub_1403f7f80
     SKD_METHOD bhkCartTether* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1403f9290
-    static SKD_METHOD void Create(TESObjectREFR* a1, TESObjectREFR* a2); // sub_1403f83c0
+    static SKD_METHOD void Create(TESObjectREFR* cartRef /* src: GUESS (high) */, TESObjectREFR* horseRef /* src: GUESS (high) */); // sub_1403f83c0
 };
 
 static_assert(sizeof(bhkCartTether) == 0x38, "bhkCartTether layout");

@@ -131,6 +131,7 @@ extern "C" long long BSNavmesh_ComputeTriangleZForLocation(long long p1, unsigne
 extern "C" int CombatNavmeshSearchT_TestTriangleEdgeCrossing(long long param_1, unsigned short param_2, int param_3, void* param_4, void* param_5, void* param_6, char* param_7, char* param_8);  // 1411e52c0
 extern "C" void BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(V3_1411df7f0* p1, V3_1411df7f0* p2, V3_1411df7f0* p3, V3_1411df7f0* p4, float* p5);  // 1411fb290
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_1411c2030(Struct_1411c2030_pathEnds* pathEnds /* src: GUESS (medium) */, Struct_1411c2030_filterRef* pathCache /* src: GUESS (medium) */, Struct_1411c2030_filterRef* filterRef /* src: GUESS (medium) */, NavPos* outPos /* src: GUESS (high) */) {
     NavPos* start = (NavPos*)pathEnds->unk00;
     long long mesh0 = start->mesh;
@@ -164,12 +165,12 @@ extern "C" bool sub_1411c2030(Struct_1411c2030_pathEnds* pathEnds /* src: GUESS 
         if (retryFlag) {
             unsigned short* triPtr = (unsigned short*)&((Struct_1411c2030_unk28_el*)(((Struct_1411c2030_mesh*)curPos.mesh)->unk28))[curPos.tri];
             float* verts = (float*)((Struct_1411c2030_mesh*)curPos.mesh)->unk10;
-            long long i0 = 3LL * triPtr[0];
-            long long i1 = 3LL * triPtr[1];
-            long long i2 = 3LL * triPtr[2];
-            float dz = (((verts[i1 + 2] + verts[i0 + 2]) + verts[i2 + 2]) * 0.33333299f - curPt.z) * 0.0099999998f;
-            float dy = (((verts[i1 + 1] + verts[i0 + 1]) + verts[i2 + 1]) * 0.33333299f - curPt.y) * 0.0099999998f;
-            float dx = (((verts[i0] + verts[i1]) + verts[i2]) * 0.33333299f - curPt.x) * 0.0099999998f;
+            long long firstVertex = 3LL * triPtr[0];
+            long long secondVertex = 3LL * triPtr[1];
+            long long thirdVertex = 3LL * triPtr[2];
+            float dz = (((verts[secondVertex + 2] + verts[firstVertex + 2]) + verts[thirdVertex + 2]) * 0.33333299f - curPt.z) * 0.0099999998f;
+            float dy = (((verts[secondVertex + 1] + verts[firstVertex + 1]) + verts[thirdVertex + 1]) * 0.33333299f - curPt.y) * 0.0099999998f;
+            float dx = (((verts[firstVertex] + verts[secondVertex]) + verts[thirdVertex]) * 0.33333299f - curPt.x) * 0.0099999998f;
             curPt.x = curPt.x + dx;
             curPt.y = curPt.y + dy;
             curPt.z = curPt.z + dz;
@@ -251,15 +252,15 @@ extern "C" bool sub_1411c2030(Struct_1411c2030_pathEnds* pathEnds /* src: GUESS 
 
         res = true;
         if (portalInfo) {
-            V3_1411df7f0 p1 = {0.0f, 0.0f, 0.0f};
-            V3_1411df7f0 p2 = {0.0f, 0.0f, 0.0f};
-            res = BSNavmesh_GetEdgeVertices_df7f0((char*)nextPos.mesh, nextPos.tri, nextPos.edge, &p1, &p2);
+            V3_1411df7f0 edgeStart = {0.0f, 0.0f, 0.0f};
+            V3_1411df7f0 edgeEnd = {0.0f, 0.0f, 0.0f};
+            res = BSNavmesh_GetEdgeVertices_df7f0((char*)nextPos.mesh, nextPos.tri, nextPos.edge, &edgeStart, &edgeEnd);
             if (!res) {
                 edge = curPos.edge;
                 break;
             }
             float t = 0.5f;
-            BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(&p1, &p2, &curPt, &endPt, &t);
+            BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(&edgeStart, &edgeEnd, &curPt, &endPt, &t);
             float tc = t;
             if (tc > 1.0f) {
                 tc = 1.0f;
@@ -269,29 +270,29 @@ extern "C" bool sub_1411c2030(Struct_1411c2030_pathEnds* pathEnds /* src: GUESS 
                 t = tc;
             }
 
-            float dx = p2.x - p1.x;
-            float dy = p2.y - p1.y;
-            curPt.x = dx * tc + p1.x;
-            curPt.y = dy * tc + p1.y;
-            curPt.z = (p2.z - p1.z) * tc + p1.z;
+            float dx = edgeEnd.x - edgeStart.x;
+            float dy = edgeEnd.y - edgeStart.y;
+            curPt.x = dx * tc + edgeStart.x;
+            curPt.y = dy * tc + edgeStart.y;
+            curPt.z = (edgeEnd.z - edgeStart.z) * tc + edgeStart.z;
 
             unsigned short* triPtr = (unsigned short*)&((clib::BSNavmeshTriangle*)(((BSNavmesh*)nextPos.mesh)->triangles.data))[nextPos.tri];
             float* verts = (float*)((BSNavmesh*)nextPos.mesh)->vertices.data;
-            long long i0 = 3LL * triPtr[0];
-            float y0 = verts[i0 + 1];
-            float z0 = verts[i0 + 2];
-            long long i1 = 3LL * triPtr[1];
-            long long i2 = 3LL * triPtr[2];
-            float y1 = verts[i1 + 1];
-            float y2 = verts[i2 + 1];
-            float z1 = verts[i1 + 2];
-            float z2 = verts[i2 + 2];
+            long long firstVertex = 3LL * triPtr[0];
+            float startY = verts[firstVertex + 1];
+            float startZ = verts[firstVertex + 2];
+            long long secondVertex = 3LL * triPtr[1];
+            long long thirdVertex = 3LL * triPtr[2];
+            float secondY = verts[secondVertex + 1];
+            float thirdY = verts[thirdVertex + 1];
+            float secondZ = verts[secondVertex + 2];
+            float thirdZ = verts[thirdVertex + 2];
 
-            float nx = (((verts[i0] + verts[i1]) + verts[i2]) * 0.33333299f - curPt.x) * 0.0099999998f + curPt.x;
+            float nx = (((verts[firstVertex] + verts[secondVertex]) + verts[thirdVertex]) * 0.33333299f - curPt.x) * 0.0099999998f + curPt.x;
             curPt.x = nx;
-            float ny = (((y0 + y1) + y2) * 0.33333299f - curPt.y) * 0.0099999998f + curPt.y;
+            float ny = (((startY + secondY) + thirdY) * 0.33333299f - curPt.y) * 0.0099999998f + curPt.y;
             curPt.y = ny;
-            float nz = (((z1 + z0) + z2) * 0.33333299f - curPt.z) * 0.0099999998f + curPt.z;
+            float nz = (((secondZ + startZ) + thirdZ) * 0.33333299f - curPt.z) * 0.0099999998f + curPt.z;
             curPt.z = nz;
 
             if ((endPt.y - ny) * dx - (endPt.x - nx) * dy <= 0.0f) {
@@ -304,12 +305,12 @@ extern "C" bool sub_1411c2030(Struct_1411c2030_pathEnds* pathEnds /* src: GUESS 
         if (nudgeEndFlag) {
             unsigned short* triPtr = (unsigned short*)&((Struct_1411c2030_unk28_el*)(((Struct_1411c2030_mesh*)nextPos.mesh)->unk28))[nextPos.tri];
             float* verts = (float*)((Struct_1411c2030_mesh*)nextPos.mesh)->unk10;
-            long long i0 = 3LL * triPtr[0];
-            long long i1 = 3LL * triPtr[1];
-            long long i2 = 3LL * triPtr[2];
-            float dx = (((verts[i1] + verts[i0]) + verts[i2]) * 0.33333299f - endPt.x) * 0.0099999998f;
-            float dy = (((verts[i1 + 1] + verts[i0 + 1]) + verts[i2 + 1]) * 0.33333299f - endPt.y) * 0.0099999998f;
-            float dz = (((verts[i1 + 2] + verts[i0 + 2]) + verts[i2 + 2]) * 0.33333299f - endPt.z) * 0.0099999998f;
+            long long firstVertex = 3LL * triPtr[0];
+            long long secondVertex = 3LL * triPtr[1];
+            long long thirdVertex = 3LL * triPtr[2];
+            float dx = (((verts[secondVertex] + verts[firstVertex]) + verts[thirdVertex]) * 0.33333299f - endPt.x) * 0.0099999998f;
+            float dy = (((verts[secondVertex + 1] + verts[firstVertex + 1]) + verts[thirdVertex + 1]) * 0.33333299f - endPt.y) * 0.0099999998f;
+            float dz = (((verts[secondVertex + 2] + verts[firstVertex + 2]) + verts[thirdVertex + 2]) * 0.33333299f - endPt.z) * 0.0099999998f;
             endPt.x = endPt.x + dx;
             endPt.y = endPt.y + dy;
             endPt.z = endPt.z + dz;

@@ -54,10 +54,10 @@ struct TESReactionForm : public BaseFormComponent {
     SKD_METHOD void* SetFightReaction(TESFaction* key /* src: GUESS (medium) */, int value /* src: GUESS (medium) */); // sub_1401f03b0
     SKD_METHOD void SaveGame(char* apSaveGameBuffer /* name src: FO4_PDB */); // sub_1401f0510
     SKD_METHOD long long GetLowestReaction(unsigned long long* outValue /* src: GUESS (medium) */, unsigned char (*predicate)(unsigned long long, long long) /* src: GUESS (medium) */, long long predicateArg /* src: GUESS (low) */); // sub_1401efd70
-    SKD_METHOD void SetReaction(void* a2, int a3);      // sub_1401efe90
+    SKD_METHOD void SetReaction(void* reactTarget /* src: GUESS (medium) */, int reactValue /* src: GUESS (medium) */);      // sub_1401efe90
     SKD_METHOD uint32_t GetReaction(void* key__p);      // sub_1401f00f0
     SKD_METHOD void* RemoveReactionItem(void* key__p);  // sub_1401f0780
-    SKD_METHOD void ModReaction(void* a2, int a3);      // sub_1401f0130
+    SKD_METHOD void ModReaction(void* modTarget /* src: GUESS (medium) */, int modDelta /* src: GUESS (medium) */);      // sub_1401f0130
 };
 
 static_assert(sizeof(TESReactionForm) == 0x20, "TESReactionForm layout");

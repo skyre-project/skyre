@@ -120,10 +120,11 @@ int NiParticleInfo::SaveBinary(NiStream* niStream /* src: GUESS (medium) */) {
 }
 
 // sub_140fc15e0  name: NiParticleInfo::IsEqual  // src: FO4_PDB (NiParticleInfo::IsEqual, exact hash of the masked bytes, unique on both sides)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Compares two 0x1C-byte records (6 floats + 2 uint16s) for equality.
 bool NiParticleInfo::IsEqual(void* a2__p) {
     SKD_FN(140fc15e0);
-    const Record1C* a1 = (const Record1C*)this;
-    const Record1C* a2 = (const Record1C*)a2__p;
-    return a1->f0 == a2->f0 && a1->f1 == a2->f1 && a1->f2 == a2->f2 && a1->f3 == a2->f3 && a1->f4 == a2->f4 && a1->f5 == a2->f5 && a1->w0 == a2->w0 && a1->w1 == a2->w1;
+    const Record1C* leftRecord = (const Record1C*)this;
+    const Record1C* rightRecord = (const Record1C*)a2__p;
+    return leftRecord->f0 == rightRecord->f0 && leftRecord->f1 == rightRecord->f1 && leftRecord->f2 == rightRecord->f2 && leftRecord->f3 == rightRecord->f3 && leftRecord->f4 == rightRecord->f4 && leftRecord->f5 == rightRecord->f5 && leftRecord->w0 == rightRecord->w0 && leftRecord->w1 == rightRecord->w1;
 }

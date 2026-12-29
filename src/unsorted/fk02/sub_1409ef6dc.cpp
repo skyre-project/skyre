@@ -6,6 +6,6 @@ struct Opaque_1409ef6dc_a1;
 
 extern "C" SkyrimVM* SkyrimVM_dtor_f0d90(void* a1, char a2);  // 1409f0d90
 
-extern "C" SkyrimVM* sub_1409ef6dc(Opaque_1409ef6dc_a1* a1, char a2) {
-    return SkyrimVM_dtor_f0d90((char*)a1 - 0x10, a2);
+extern "C" SkyrimVM* sub_1409ef6dc(Opaque_1409ef6dc_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return SkyrimVM_dtor_f0d90((char*)subobject - 0x10, deleteFlags);
 }

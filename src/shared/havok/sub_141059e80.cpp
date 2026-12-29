@@ -148,15 +148,16 @@ struct HeapFunctor : IAllocatorFunctor {
 };
 }
 
-extern "C" void sub_141059e80(Struct_141059e80_a1* a1, bool a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_141059e80(Struct_141059e80_a1* worldObject /* src: GUESS (medium) */, bool isActive /* src: GUESS (medium) */) {
     TagScope tag(0x33);
 
-    if (((a1->unk20 >> 2) & 1) != 0)
+    if (((worldObject->unk20 >> 2) & 1) != 0)
         return;
 
-    ahkpWorld* v5 = (ahkpWorld*)bhkWorldObject_GetWorld1(a1);
-    bhkWorld* v6 = (bhkWorld*)(v5 ? (void*)v5->userData : nullptr);
-    if (!v6)
+    ahkpWorld* havokWorld = (ahkpWorld*)bhkWorldObject_GetWorld1(worldObject);
+    bhkWorld* world = (bhkWorld*)(havokWorld ? (void*)havokWorld->userData : nullptr);
+    if (!world)
         return;
 
     ScrapArray arr;
@@ -164,11 +165,11 @@ extern "C" void sub_141059e80(Struct_141059e80_a1* a1, bool a2) {
         IAllocatorFunctor f;
         f.vftable = vtbl_1417efb40;
         f.allocator = &arr;
-        BSTArrayBase_SetAllocSize(&arr.size, (void***)&f, arr.cap, a1->unk38, 8);
+        BSTArrayBase_SetAllocSize(&arr.size, (void***)&f, arr.cap, worldObject->unk38, 8);
     }
 
-    for (unsigned i = 0; i < a1->unk38; ++i) {
-        void** list = (void**)a1->unk28;
+    for (unsigned i = 0; i < worldObject->unk38; ++i) {
+        void** list = (void**)worldObject->unk28;
         void* item = list[i];
         if (!item)
             continue;
@@ -188,10 +189,10 @@ extern "C" void sub_141059e80(Struct_141059e80_a1* a1, bool a2) {
             continue;
 
         float fval = kFloat_1_copy10;
-        Struct_141059e80_p10* p10 = (Struct_141059e80_p10*)a1->unk10;
-        Struct_141059e80_p30* p30 = (Struct_141059e80_p30*)(p10 ? (char*)&p10->unk20 : nullptr);
-        if (p10 && p30) {
-            unsigned flags = p30->unk2C;
+        Struct_141059e80_p10* shapeInfo = (Struct_141059e80_p10*)worldObject->unk10;
+        Struct_141059e80_p30* shapeRecord = (Struct_141059e80_p30*)(shapeInfo ? (char*)&shapeInfo->unk20 : nullptr);
+        if (shapeInfo && shapeRecord) {
+            unsigned flags = shapeRecord->unk2C;
             unsigned lo = flags & 0x7F;
             if (lo == 8 || (lo - 0x20) <= 1) {
                 unsigned hi = (flags >> 8) & 0x1F;
@@ -201,7 +202,7 @@ extern "C" void sub_141059e80(Struct_141059e80_a1* a1, bool a2) {
             }
         }
 
-        void* cloned = sub_1410b8620(target, fval, a2);
+        void* cloned = sub_1410b8620(target, fval, isActive);
         if (cloned) {
             unsigned idx;
             {
@@ -212,21 +213,21 @@ extern "C" void sub_141059e80(Struct_141059e80_a1* a1, bool a2) {
                 arr.data[idx] = cloned;
             }
             ((bhkSerializable*)target)->RemoveFromCurrentWorld();
-            (*(void (**)(void*, void*))(*(uintptr_t*)cloned + 0x148))(cloned, v6);
+            (*(void (**)(void*, void*))(*(uintptr_t*)cloned + 0x148))(cloned, world);
         }
     }
 
-    *(unsigned short*)&a1->unk20 |= 4u;
+    *(unsigned short*)&worldObject->unk20 |= 4u;
 
     for (unsigned j = 0; j < arr.size; ++j) {
         Opaque_141059e80_elem* elem = (Opaque_141059e80_elem*)arr.data[j];
         unsigned idx;
         {
-            HeapFunctor hf(((char*)&a1->unk28));
-            idx = BSTArrayBase_AddUninitialized(&a1->unk38, &hf, a1->unk30, 8);
+            HeapFunctor hf(((char*)&worldObject->unk28));
+            idx = BSTArrayBase_AddUninitialized(&worldObject->unk38, &hf, worldObject->unk30, 8);
         }
         if (idx != 0xFFFFFFFF) {
-            ((void**)a1->unk28)[idx] = elem;
+            ((void**)worldObject->unk28)[idx] = elem;
             if (elem) {
                 _InterlockedIncrement((volatile long*)((Struct_141059e80_elem*)elem)->unk08);
             }

@@ -36,9 +36,9 @@ struct Guard {
 };
 }
 
-extern "C" __int64 sub_140ffa730(_A0x75def1f1__LogWriteThread* a1) {
-    _A0x75def1f1__LogWriteThread* const self_ = a1;
-    _A0x75def1f1__LogWriteThread* self = a1;
+extern "C" __int64 sub_140ffa730(_A0x75def1f1__LogWriteThread* thread /* src: GUESS (low) */) {
+    _A0x75def1f1__LogWriteThread* const self_ = thread;
+    _A0x75def1f1__LogWriteThread* self = thread;
     if (self->isRunning) {
         do {
             DWORD threadId = GetCurrentThreadId();  // src: GUESS (medium)

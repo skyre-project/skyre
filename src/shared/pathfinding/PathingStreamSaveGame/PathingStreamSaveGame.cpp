@@ -449,9 +449,9 @@ unsigned int PathingStreamSaveGame::GetClassType() {
 
 // sub_1407ac4d0  name: PathingStreamSaveGame::DoWrite  // src: FO4_PDB (PathingStreamSaveGame::DoWrite, grow rv6 G2)
 // sub_1407ac4d0: writes a 32-bit value to the underlying BGSSaveGameBuffer at +0x8
-bool PathingStreamSaveGame::DoWrite_1407ac4d0(unsigned int a2) {
+bool PathingStreamSaveGame::DoWrite_1407ac4d0(unsigned int numberToWrite /* src: GUESS (medium) */) {
     SKD_FN(1407ac4d0);
     typedef void (*SaveDataEndianFn)(BGSSaveGameBuffer*, const void*, unsigned, unsigned, unsigned);
-    ((SaveDataEndianFn)BGSSaveGameBuffer_SaveDataEndian)(this->saveGameBuffer, &a2, 4, 4, 0);
+    ((SaveDataEndianFn)BGSSaveGameBuffer_SaveDataEndian)(this->saveGameBuffer, &numberToWrite, 4, 4, 0);
     return true;
 }

@@ -56,24 +56,24 @@ struct Event2 {
     char* f10;
 };
 
-extern "C" bool sub_1409ee860(Event2* a1, Arr* a2) throw(...) {
+extern "C" bool sub_1409ee860(Event2* event /* src: GUESS (medium) */, Arr* output /* src: GUESS (medium) */) throw(...) {
     TagScope scope(0x14);  // src: GUESS (low) RAII tag save/restore
     TESForm* form = nullptr;  // src: GUESS (medium) form matching type 0x12
-    unsigned int key = a1->inner->formId;  // src: GUESS (medium) form lookup key
+    unsigned int key = event->inner->formId;  // src: GUESS (medium) form lookup key
     if (key) {
         TESForm* res = TESForm_GetFormByNumericID(key);  // src: GUESS (medium) looked-up form
         if (res->formType == 0x12) {
             form = res;
         }
     }
-    BSTArray_T_SetSize(a2, 2u);
+    BSTArray_T_SetSize(output, 2u);
     {
-        TempVar tmp(a1->inner->f8, a1->f10, 0);  // src: GUESS (low) temporary variant
-        BSScript_Variable_Assign(a2->data, &tmp.v.w0);
+        TempVar tmp(event->inner->f8, event->f10, 0);  // src: GUESS (low) temporary variant
+        BSScript_Variable_Assign(output->data, &tmp.v.w0);
     }
     {
-        TempVar tmp(form, a1->f10);  // src: GUESS (low) temporary variant
-        BSScript_Variable_Assign(a2->data + 2, &tmp.v.w0);
+        TempVar tmp(form, event->f10);  // src: GUESS (low) temporary variant
+        BSScript_Variable_Assign(output->data + 2, &tmp.v.w0);
     }
     return true;
 }

@@ -1118,6 +1118,7 @@ bool TESPackage::IsActorAtSecondLocation(Actor* actor /* src: GUESS (medium) */,
 }
 
 // sub_14049bc80  name: TESPackage::IsActorAtRefTarget  // src: COMMONLIB (vtable slot 0x3d: virtual bool IsActorAtRefTarget(Actor* a_actor, std::int32_t a_arg2))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14049bc80: checks if an actor/reference is within interaction range of its target reference
 bool TESPackage::IsActorAtRefTarget(Actor* actor /* src: GUESS (high) */, int rangeBonus /* src: GUESS (medium) */) {
     SKD_FN(14049bc80);
@@ -1155,12 +1156,12 @@ bool TESPackage::IsActorAtRefTarget(Actor* actor /* src: GUESS (high) */, int ra
         } else if (targetTransform) {
             NiMatrix3 mat;
             float* rotMatrix = (float*)targetRef->GetOrientation((Struct_1402da3d0*)&mat);  // src: GUESS (low)
-            float t6 = targetTransform[6];  // src: GUESS (low)
-            float t7 = targetTransform[7];  // src: GUESS (low)
-            float t8 = targetTransform[8];  // src: GUESS (low)
-            float z_add = (t6 * rotMatrix[6]) + (t7 * rotMatrix[7]) + (t8 * rotMatrix[8]);
-            float y_add = (t6 * rotMatrix[3]) + (t7 * rotMatrix[4]) + (t8 * rotMatrix[5]);
-            float x_add = (t7 * rotMatrix[1]) + (t6 * rotMatrix[0]) + (t8 * rotMatrix[2]);
+            float localX = targetTransform[6];  // src: GUESS (low)
+            float localY = targetTransform[7];  // src: GUESS (low)
+            float localZ = targetTransform[8];  // src: GUESS (low)
+            float z_add = (localX * rotMatrix[6]) + (localY * rotMatrix[7]) + (localZ * rotMatrix[8]);
+            float y_add = (localX * rotMatrix[3]) + (localY * rotMatrix[4]) + (localZ * rotMatrix[5]);
+            float x_add = (localY * rotMatrix[1]) + (localX * rotMatrix[0]) + (localZ * rotMatrix[2]);
             pos.x += x_add;
             pos.y += y_add;
             pos.z += z_add;
@@ -1243,6 +1244,7 @@ bool TESPackage::IsActorAtRefTarget(Actor* actor /* src: GUESS (high) */, int ra
 }
 
 // sub_14049c070  name: TESPackage::IsTargetAtLocation  // src: COMMONLIB (vtable slot 0x3e: virtual bool IsTargetAtLocation(Actor* a_actor, std::int32_t a_arg2))
+// locals: src: GUESS (confidence: medium) (named from their use)
 char TESPackage::IsTargetAtLocation(Actor* actor) {
     SKD_FN(14049c070);
     unsigned char pointBuf[16];  // src: GUESS (medium) output buffer for sub_14049a190
@@ -1254,8 +1256,8 @@ char TESPackage::IsTargetAtLocation(Actor* actor) {
     TESObjectCELL* otherTarget;  // src: GUESS (low) result of sub_140499f50
     PackageLocation* packLoc;  // src: GUESS (medium) this->packLoc
     unsigned* pointOut;  // src: GUESS (medium) 2D point returned by sub_14049a190
-    long long r14;  // src: GUESS (low) resolved form from sub_1402f3e00
-    long long r15;  // src: GUESS (low) result of sub_140499cf0
+    long long frameRoot;  // src: GUESS (low) resolved form from sub_1402f3e00
+    long long frameOther;  // src: GUESS (low) result of sub_140499cf0
     long long rr;  // src: GUESS (low) result of sub_14049a590
     int dist;  // src: GUESS (low) integer distance from sub_14049a4b0
     float maxDist;  // src: GUESS (low) tolerance used in the 2D check
@@ -1268,13 +1270,13 @@ char TESPackage::IsTargetAtLocation(Actor* actor) {
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(Actor_GetCurrentTarget(actor, (unsigned*)refHandle), (long long*)&targetPtr);
     targetRef = targetPtr;
     if (!targetRef) goto L10;
-    r14 = (long long)targetRef->GetWorldSpace();
+    frameRoot = (long long)targetRef->GetWorldSpace();
     curTarget = targetRef->parentCell;
     if (curTarget && !(*(char*)&curTarget->cellFlags & 1)) curTarget = 0;
-    r15 = TESPackage_GetLocationWorld(this, actor);
+    frameOther = TESPackage_GetLocationWorld(this, actor);
     otherTarget = (TESObjectCELL*)TESPackage_GetLocationCell(this, actor);
     if (!otherTarget || !(*(char*)&otherTarget->cellFlags & 1)) {
-        if (curTarget || r15 != r14) goto L10;
+        if (curTarget || frameOther != frameRoot) goto L10;
         goto L17;
     }
     if (otherTarget == curTarget) goto L17;
@@ -1336,31 +1338,32 @@ unsigned char TESPackage::IsInterruptPackage() {
 }
 
 // sub_14049c530  name: TESPackage::CalculateProcedureType  // src: LE_MAP (?CalculateProcedureType@TESPackage@@QAEXPAVTESObjectREFR@@@Z, matched by unique string "Package '%s' is not a valid package because it i...")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14049c530 -- recompute a package's resolved objective/target state code (stored @+0xd8)
 void TESPackage::CalculateProcedureType(char* apLinkedRef /* name src: FO4_PDB */) {
     SKD_FN(14049c530);
     switch ((signed char)this->packData.packType) {
     case 0: {
-        PackageTargetCriteria* v5 = (PackageTargetCriteria*)this->packTarg;
-        if (!v5) {
-            PackageLocation* v38 = this->packLoc;
-            if (!v38 || !v38->rad) {
+        PackageTargetCriteria* criteriaSet = (PackageTargetCriteria*)this->packTarg;
+        if (!criteriaSet) {
+            PackageLocation* locHolder = this->packLoc;
+            if (!locHolder || !locHolder->rad) {
                 this->procedureType = 0;
                 break;
             }
             this->procedureType = 1;
             break;
         }
-        bool v6 = false;
-        unsigned v23;
-        if (!*PackageTarget_GetTargReference(v5, &v23) && !PackageTarget_GetTargObject((char*)this->packTarg)) {
+        bool hasObject = false;
+        unsigned refHandle;
+        if (!*PackageTarget_GetTargReference(criteriaSet, &refHandle) && !PackageTarget_GetTargObject((char*)this->packTarg)) {
             if (!PackageTarget_GetTargObjectType((char*)this->packTarg))
                 break;
         }
-        unsigned int v7 = PackageTarget_GetTargType((char*)this->packTarg);
-        if (v7 == 0) {
-            unsigned v24;
-            unsigned* h = PackageTarget_GetTargReference((PackageTargetCriteria*)this->packTarg, &v24);
+        unsigned int targetKind = PackageTarget_GetTargType((char*)this->packTarg);
+        if (targetKind == 0) {
+            unsigned altHandle;
+            unsigned* h = PackageTarget_GetTargReference((PackageTargetCriteria*)this->packTarg, &altHandle);
             RefGuard_14049c530 g;
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, (long long*)&g.p);
             if (g.p) {
@@ -1374,7 +1377,7 @@ void TESPackage::CalculateProcedureType(char* apLinkedRef /* name src: FO4_PDB *
                 case 0x26:
                 case 0x27:
                 case 0x28:
-                    v6 = true;
+                    hasObject = true;
                     break;
                 case 0x2B:
                     this->procedureType = 0x14;
@@ -1383,7 +1386,7 @@ void TESPackage::CalculateProcedureType(char* apLinkedRef /* name src: FO4_PDB *
                     break;
                 }
             }
-        } else if (v7 == 1) {
+        } else if (targetKind == 1) {
             Struct_14049b7d0_base* f = (Struct_14049b7d0_base*)PackageTarget_GetTargObject((char*)this->packTarg);
             switch (f->unk1A) {
             case 0x18:
@@ -1402,7 +1405,7 @@ void TESPackage::CalculateProcedureType(char* apLinkedRef /* name src: FO4_PDB *
                 this->procedureType = 0x18;
                 return;
             }
-        } else if (v7 == 2) {
+        } else if (targetKind == 2) {
             switch (PackageTarget_GetTargObjectType((char*)this->packTarg) - 1) {
             case 0:
             case 4:
@@ -1419,7 +1422,7 @@ void TESPackage::CalculateProcedureType(char* apLinkedRef /* name src: FO4_PDB *
                 this->procedureType = 0x18;
                 return;
             }
-        } else if (v7 == 3 && apLinkedRef) {
+        } else if (targetKind == 3 && apLinkedRef) {
             Struct_14049b7d0_base* f = (Struct_14049b7d0_base*)((Struct_14049c530_p*)apLinkedRef)->unk40;
             switch (f->unk1A) {
             case 0x18:
@@ -1444,7 +1447,7 @@ void TESPackage::CalculateProcedureType(char* apLinkedRef /* name src: FO4_PDB *
             this->procedureType = 3;
             break;
         }
-        if (v6) {
+        if (hasObject) {
             this->procedureType = 2;
         } else {
             this->procedureType = 3;
@@ -1456,9 +1459,9 @@ void TESPackage::CalculateProcedureType(char* apLinkedRef /* name src: FO4_PDB *
             *(int*)&this->procedureType = -1;
             break;
         }
-        PackageLocation* v12 = (PackageLocation*)TESPackage_GetPackageSecondLocation((char*)this);
-        if (v12 && (PackageLocation_GetLocType((char*)v12) == 6 || v12->GetLocReference() != 0 ||
-                    PackageLocation_GetLocObject((char*)v12) != 0 || PackageLocation_GetLocObjectType((char*)v12) != 0)) {
+        PackageLocation* segment = (PackageLocation*)TESPackage_GetPackageSecondLocation((char*)this);
+        if (segment && (PackageLocation_GetLocType((char*)segment) == 6 || segment->GetLocReference() != 0 ||
+                    PackageLocation_GetLocObject((char*)segment) != 0 || PackageLocation_GetLocObjectType((char*)segment) != 0)) {
             this->procedureType = 7;
         } else {
             this->procedureType = 0x2B;
@@ -1466,40 +1469,40 @@ void TESPackage::CalculateProcedureType(char* apLinkedRef /* name src: FO4_PDB *
         break;
     }
     case 2: {
-        bool v13 = false;
-        char* v14 = (char*)this->packTarg;
-        if (v14) {
-            unsigned int v15 = PackageTarget_GetTargType(v14);
-            if (v15 == 0) {
-                unsigned v25;
-                unsigned* h = PackageTarget_GetTargReference((PackageTargetCriteria*)this->packTarg, &v25);
+        bool isOwned = false;
+        char* linkHolder = (char*)this->packTarg;
+        if (linkHolder) {
+            unsigned int kindCode = PackageTarget_GetTargType(linkHolder);
+            if (kindCode == 0) {
+                unsigned spareHandle;
+                unsigned* h = PackageTarget_GetTargReference((PackageTargetCriteria*)this->packTarg, &spareHandle);
                 RefGuard_14049c530 g;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, (long long*)&g.p);
                 if (g.p) {
-                    char* v18 = ((Struct_14049c530_p*)g.p)->unk40;
-                    if (v18 && ((TESNPC*)v18)->formType == 0x2B) {
-                        v13 = true;
+                    char* ownerGroup = ((Struct_14049c530_p*)g.p)->unk40;
+                    if (ownerGroup && ((TESNPC*)ownerGroup)->formType == 0x2B) {
+                        isOwned = true;
                     }
                 }
-                if (v13) {
+                if (isOwned) {
                     this->procedureType = 8;
                 } else {
                     this->procedureType = 9;
                 }
-            } else if (v15 == 1) {
+            } else if (kindCode == 1) {
                 if (PackageTarget_GetTargObject((char*)this->packTarg) &&
                     ((Struct_14049c530_packTarg*)(PackageTarget_GetTargObject((char*)this->packTarg)))->unk1A == 0x2B) {
                     this->procedureType = 8;
                 } else {
                     this->procedureType = 9;
                 }
-            } else if (v15 == 2) {
+            } else if (kindCode == 2) {
                 if (PackageTarget_GetTargObjectType((char*)this->packTarg) == 0x19) {
                     this->procedureType = 8;
                 } else {
                     this->procedureType = 9;
                 }
-            } else if (v15 == 3 && apLinkedRef && ((Struct_14049c530_p*)apLinkedRef)->unk40 &&
+            } else if (kindCode == 3 && apLinkedRef && ((Struct_14049c530_p*)apLinkedRef)->unk40 &&
                        ((Struct_14049c530_unk40*)(((Struct_14049c530_p*)apLinkedRef)->unk40))->unk1A == 0x2B) {
                 this->procedureType = 8;
             } else {
@@ -1802,10 +1805,10 @@ unsigned long TESPackage::InitializeChosenPackage(Actor* actor /* src: GUESS (me
 
 // sub_14049e890  name: TESPackage::~TESPackage  // src: COMMONLIB (vtable slot 0x0: ~TESPackage() override)
 // Calls sub_140496dd0((TESPackage*)this); if (flag & 1) calls sub_1415a743c(this, 0xe0); returns this.
-TESPackage* TESPackage::DeletingDtor(unsigned int a2) {
+TESPackage* TESPackage::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14049e890);
     this->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0xe0);
     return this;
 }
@@ -2092,43 +2095,45 @@ unsigned TESPackage::GetPackageSecondLocation() {
 }
 
 // sub_140497530  name: TESPackage::GetPackageSecondLocation  // src: FO4_PDB (TESPackage::GetPackageSecondLocation; confidence: high; stands at the same place in 3 paired functions; size 0.6)
+// locals: src: GUESS (confidence: medium) (named from their use)
 unsigned long long TESPackage::GetPackageSecondLocation_140497530() {
     SKD_FN(140497530);
     char* a = (char*)this;
-    char* t1 = *(char**)(a + 0x30);
-    if ((unsigned long long)(unsigned long long)(t1) == 0) {
+    char* locData = *(char**)(a + 0x30);
+    if ((unsigned long long)(unsigned long long)(locData) == 0) {
         return (unsigned long long)(0);
     }
-    unsigned char t2 = *(unsigned char*)(a + 0x24);
-    if ((unsigned char)((unsigned int)(t2)) == 0xfu) {
-        char* t3 = *(char**)(t1 + 0x18);
-        return (unsigned long long)(unsigned long long)(t3);
+    unsigned char packKind = *(unsigned char*)(a + 0x24);
+    if ((unsigned char)((unsigned int)(packKind)) == 0xfu) {
+        char* coordTarget = *(char**)(locData + 0x18);
+        return (unsigned long long)(unsigned long long)(coordTarget);
     }
-    if ((unsigned char)((unsigned int)(t2)) == 0x1cu) {
-        char* t4 = *(char**)(t1 + 0x18);
-        return (unsigned long long)(unsigned long long)(t4);
+    if ((unsigned char)((unsigned int)(packKind)) == 0x1cu) {
+        char* coordOther = *(char**)(locData + 0x18);
+        return (unsigned long long)(unsigned long long)(coordOther);
     }
-    if ((unsigned char)((unsigned char)((unsigned int)(unsigned long long)(((char*)((unsigned long long)((unsigned int)(t2))) - 0x1)))) <= (unsigned char)(0x2u)) {
-        char* t5 = *(char**)(t1 + 0x8);
-        return (unsigned long long)(unsigned long long)(t5);
+    if ((unsigned char)((unsigned char)((unsigned int)(unsigned long long)(((char*)((unsigned long long)((unsigned int)(packKind))) - 0x1)))) <= (unsigned char)(0x2u)) {
+        char* linkedObject = *(char**)(locData + 0x8);
+        return (unsigned long long)(unsigned long long)(linkedObject);
     }
-    if ((unsigned char)((unsigned char)((unsigned int)(unsigned long long)(((char*)((unsigned long long)((unsigned int)(t2))) - 0x8)))) <= (unsigned char)(0x1u)) {
-        char* t6 = *(char**)(t1 + 0x8);
-        return (unsigned long long)(unsigned long long)(t6);
+    if ((unsigned char)((unsigned char)((unsigned int)(unsigned long long)(((char*)((unsigned long long)((unsigned int)(packKind))) - 0x8)))) <= (unsigned char)(0x1u)) {
+        char* linkedOther = *(char**)(locData + 0x8);
+        return (unsigned long long)(unsigned long long)(linkedOther);
     }
-    if ((unsigned char)((unsigned int)(t2)) != 0x10u) {
+    if ((unsigned char)((unsigned int)(packKind)) != 0x10u) {
         return (unsigned long long)(0);
     }
-    char* t7 = *(char**)(t1 + 0x10);
-    return (unsigned long long)(unsigned long long)(t7);
+    char* finalTarget = *(char**)(locData + 0x10);
+    return (unsigned long long)(unsigned long long)(finalTarget);
 }
 
 // sub_14049e730  name: TESPackage::RebuildProcedureTypeIfNecessary  // src: FO4_PDB (TESPackage::RebuildProcedureTypeIfNecessary; confidence: medium; stands at the same place in 1 paired function; size 1.0)
+// locals: src: GUESS (confidence: high) (named from their use)
 void TESPackage::RebuildProcedureTypeIfNecessary() {
     SKD_FN(14049e730);
     char* a = (char*)this;
-    unsigned int t1 = *(unsigned int*)(a + 0xd8);
-    if (t1 == 0xffffffffu) {
+    unsigned int stateCode = *(unsigned int*)(a + 0xd8);
+    if (stateCode == 0xffffffffu) {
         ((void (*)())TESPackage_CalculateProcedureType)();
         return;
     }

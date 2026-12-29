@@ -2,6 +2,6 @@
 // sub_1415a9876: CRT _stricmp import thunk
 #include <string.h>
 
-extern "C" int sub_1415a9876(const char* s1, const char* s2) {
-    return _stricmp(s1, s2);
+extern "C" int sub_1415a9876(const char* leftStr /* src: GUESS (high) */, const char* rightStr /* src: GUESS (high) */) {
+    return _stricmp(leftStr, rightStr);
 }

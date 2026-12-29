@@ -165,6 +165,7 @@ inline void addRef(u64 p) {
 }
 
 // sub_1411f1030  name: BSPrecomputedNavmeshInfoPathUtils::ReversePath  // src: LE_MAP (?ReversePath@BSPrecomputedNavmeshInfoPathUtils@@YA_NABUBSScrapNavmeshInfoPath@@AAU2@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1411f1030 -- deep-copies two scrap arrays from `a1` into `a2`: first clears a2 (size 0, releasing each
 // ref-counted element of the second array), then reserves and copies the raw pointer array (a1+8, count at
 // +0x18) back-to-front into a2's first array (sub_140ce0c10 reserve, sub_140ce0a20 grow-to-index), and finally
@@ -190,10 +191,10 @@ bool BSPrecomputedNavmeshInfoPathUtils::ReversePath(Struct_14036d610* self /* sr
         }
         dstObj->unk38 = 0;
     }
-    Functor f1;  // src: GUESS (medium) -- functor for first array reserve
-    f1.vt = vtbl_1417efb40;
-    f1.arr = dstObj;
-    BSTArrayBase_SetAllocSize(&dstObj->unk18, &f1, dstObj->unk10, self->unk18, 8);
+    Functor firstFunctor;  // src: GUESS (medium) -- functor for first array reserve
+    firstFunctor.vt = vtbl_1417efb40;
+    firstFunctor.arr = dstObj;
+    BSTArrayBase_SetAllocSize(&dstObj->unk18, &firstFunctor, dstObj->unk10, self->unk18, 8);
     unsigned idx = self->unk18 - 1;  // src: GUESS (medium) -- back-to-front index
     if (idx != 0xFFFFFFFFu) {
         do {
@@ -209,10 +210,10 @@ bool BSPrecomputedNavmeshInfoPathUtils::ReversePath(Struct_14036d610* self /* sr
         ok = true;
         dstSecond = (Struct_1411f1030_dstSecond*)&dstObj->unk20;
     }
-    Functor f2;  // src: GUESS (medium) -- functor for second array reserve
-    f2.vt = vtbl_1417efb40;
-    f2.arr = dstSecond;
-    BSTArrayBase_SetAllocSize(&dstSecond->unk18, &f2, dstSecond->unk10, self->unk38, 8);
+    Functor secondFunctor;  // src: GUESS (medium) -- functor for second array reserve
+    secondFunctor.vt = vtbl_1417efb40;
+    secondFunctor.arr = dstSecond;
+    BSTArrayBase_SetAllocSize(&dstSecond->unk18, &secondFunctor, dstSecond->unk10, self->unk38, 8);
     unsigned srcCount = self->unk38;  // src: GUESS (medium) -- object count of source second array
     unsigned i = srcCount - 1;  // src: GUESS (medium) -- back-to-front index
     if (srcCount) {

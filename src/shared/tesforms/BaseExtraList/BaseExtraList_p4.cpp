@@ -530,6 +530,7 @@ void BaseExtraList::RemoveExtraByType(unsigned long long type /* src: GUESS (med
 }
 
 // sub_140167990  name: BaseExtraList::NotifyLinkedRefsOnDestroy  // src: GUESS (confidence: medium) (called from Predestroy; walks ExtraLinkedRef pair arrays 0x50/0x51, notifies targets, clears links a)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140167990 -- broadcast over the ExtraLinkedRef pair-arrays (holder 0x50, and 0x51
 // when param_3 set): forward each live target, releasing the NiPointer locals.
 void BaseExtraList::NotifyLinkedRefsOnDestroy(TESObjectREFR* ctx /* src: GUESS (low) */, s64 notifyRefs /* src: GUESS (medium) */, long long param4 /* src: GUESS (low) */) {
@@ -552,14 +553,14 @@ void BaseExtraList::NotifyLinkedRefsOnDestroy(TESObjectREFR* ctx /* src: GUESS (
         if ((char)notifyRefs != 0) {
             Struct_140167990_pairs* pairs2 = (Struct_140167990_pairs*)this->GetExtraByType(0x51);  // src: GUESS (medium)
             if (pairs2 != 0 && pairs2->unk28 != 0) {
-                long long* it2 = (long long*)&pairs2->unk18[0];  // src: GUESS (medium)
-                if (pairs2->unk10 >= 0) it2 = *(long long**)it2;
-                long long* pairEnd2 = it2 + (unsigned long long)pairs2->unk28 * 2;  // src: GUESS (medium)
-                for (; it2 != pairEnd2; it2 += 2) {
+                long long* entry = (long long*)&pairs2->unk18[0];  // src: GUESS (medium)
+                if (pairs2->unk10 >= 0) entry = *(long long**)entry;
+                long long* pairEnd2 = entry + (unsigned long long)pairs2->unk28 * 2;  // src: GUESS (medium)
+                for (; entry != pairEnd2; entry += 2) {
                     long long refObj = 0;  // src: GUESS (medium)
-                    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(it2 + 1, &refObj);
+                    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(entry + 1, &refObj);
                     if (refObj != 0) {
-                        ExtraDataList_SetLinkedRef(refObj + 0x70, 0, *it2);
+                        ExtraDataList_SetLinkedRef(refObj + 0x70, 0, *entry);
                         Struct_140167990_refBase* refBase = (Struct_140167990_refBase*)(refObj + 0x20);  // src: GUESS (medium)
                         // release the smart-pointer ref held on the target
                         long oldRefCount = _InterlockedExchangeAdd((long*)&refBase->unk08, -1);  // src: GUESS (medium)

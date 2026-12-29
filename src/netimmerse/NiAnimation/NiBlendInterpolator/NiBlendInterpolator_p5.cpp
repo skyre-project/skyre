@@ -68,6 +68,7 @@ typedef bool (*BlendFn)(void* self, float time, void* target, float* out);
 }
 
 // sub_140f68010  name: NiBlendTransformInterpolator::BlendValues  // src: LE_MAP (?BlendValues@NiBlendTransformInterpolator@@IAE_NMPAVNiObjectNET@@AAVNiQuatTransform@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f68010: NiBlendInterpolator::BlendValues(time, target, NiQuatTransform* out) -- weighted blend of the
 // active interpolator entries (0x20-byte records at +0x20, count u8 at +0x19, flags +0x18: bit0 = per-entry time at
 // rec+0x18; weight = rec+0xc). Each entry's vslot 0x128 fills a NiQuatTransform {t[3], q[4], s} (INVALID = -FLT_MAX);
@@ -85,10 +86,10 @@ bool NiBlendInterpolator::BlendValues(float time /* src: GUESS (medium) */, NiNo
     float tx = ((Struct_140f68010_DAT_14331c458*)NiPoint3_ZERO)->unk00;
     float ty = ((Struct_140f68010_DAT_14331c458*)NiPoint3_ZERO)->unk04;
     float tz = ((Struct_140f68010_DAT_14331c458*)NiPoint3_ZERO)->unk08;
-    float q0 = ((Struct_140f68010_DAT_14331d790*)g_MapCamera_Init_float)->unk00;
-    float q1 = ((Struct_140f68010_DAT_14331d790*)g_MapCamera_Init_float)->unk04;
-    float q2 = ((Struct_140f68010_DAT_14331d790*)g_MapCamera_Init_float)->unk08;
-    float q3 = ((Struct_140f68010_DAT_14331d790*)g_MapCamera_Init_float)->unk0C;
+    float accumQuatA = ((Struct_140f68010_DAT_14331d790*)g_MapCamera_Init_float)->unk00;
+    float accumQuatB = ((Struct_140f68010_DAT_14331d790*)g_MapCamera_Init_float)->unk04;
+    float accumQuatC = ((Struct_140f68010_DAT_14331d790*)g_MapCamera_Init_float)->unk08;
+    float accumQuatD = ((Struct_140f68010_DAT_14331d790*)g_MapCamera_Init_float)->unk0C;
 
     unsigned char count = this->arraySize;
     if (count) {
@@ -131,7 +132,7 @@ bool NiBlendInterpolator::BlendValues(float time /* src: GUESS (medium) */, NiNo
                                 float a = o[3], b = o[4], c = o[5], d = o[6];
                                 if (first) {
                                     first = false;
-                                } else if (a * q0 + b * q1 + c * q2 + d * q3 < 0.0f) {
+                                } else if (a * accumQuatA + b * accumQuatB + c * accumQuatC + d * accumQuatD < 0.0f) {
                                     __m128 in = _mm_loadu_ps(&o[3]);
                                     __m128 tmp;
                                     __m128 r = *NiQuaternion_Conjugate(&in, &tmp);
@@ -144,10 +145,10 @@ bool NiBlendInterpolator::BlendValues(float time /* src: GUESS (medium) */, NiNo
                                     d = tq[3];
                                 }
                                 rotationSeen = 1;
-                                q2 += c * w;
-                                q3 += d * w;
-                                q0 += a * w;
-                                q1 += b * w;
+                                accumQuatC += c * w;
+                                accumQuatD += d * w;
+                                accumQuatA += a * w;
+                                accumQuatB += b * w;
                             }
                             if (o[7] == INVALID) {
                                 wScale -= w;
@@ -182,11 +183,11 @@ bool NiBlendInterpolator::BlendValues(float time /* src: GUESS (medium) */, NiNo
             result = out[7];
         }
         if (rotationSeen) {
-            float inv = 1.0f / sqrtf(q0 * q0 + q1 * q1 + q2 * q2 + q3 * q3);
-            out[3] = q0 * inv;
-            out[4] = q1 * inv;
-            out[5] = q2 * inv;
-            out[6] = q3 * inv;
+            float inv = 1.0f / sqrtf(accumQuatA * accumQuatA + accumQuatB * accumQuatB + accumQuatC * accumQuatC + accumQuatD * accumQuatD);
+            out[3] = accumQuatA * inv;
+            out[4] = accumQuatB * inv;
+            out[5] = accumQuatC * inv;
+            out[6] = accumQuatD * inv;
         }
         if (scaleOk) {
             result = scaleSum / wScale;

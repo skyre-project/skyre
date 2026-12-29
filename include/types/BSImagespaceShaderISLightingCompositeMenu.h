@@ -52,7 +52,7 @@ struct BSImagespaceShaderISLightingCompositeMenu : public BSImagespaceShader {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderISLightingCompositeMenu* Construct();           // sub_1414fe2d0
     SKD_METHOD BSImagespaceShaderISLightingCompositeMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141508b10
-    SKD_METHOD void** GetShaderMacros_14150a7e0(void** a2); // sub_14150a7e0
+    SKD_METHOD void** GetShaderMacros_14150a7e0(void** macroTable /* src: GUESS (high) */); // sub_14150a7e0
 };
 
 static_assert(sizeof(BSImagespaceShaderISLightingCompositeMenu) == 0x1A8, "BSImagespaceShaderISLightingCompositeMenu layout");

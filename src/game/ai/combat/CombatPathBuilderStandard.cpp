@@ -842,30 +842,32 @@ unsigned long long* CombatPathBuilderStandard::DeletingDtor(unsigned int flags /
 }
 
 // sub_1408e0250  name: CombatPathBuilderStandard::BuildPathStep  // src: LE_MAP (?BuildPathStep@CombatPathBuilderStandard@@MAEXXZ, matched by vtable slot 0x3 of ?$CombatPathBuilderT@VCombatPathBuilderStandard@@VCombatPathingGoalPolicyFindTargetLocation@@VCombatPathingSearchPolicyStandard@@ +4 more)
-// sub_1408e0250: dispatches on *(int*)(a1 + 0x4c) for values 0..4.
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1408e0250: dispatches on *(int*)(pathBuilder + 0x4c) for values 0..4.
 void CombatPathBuilderStandard::BuildPathStep() {
     SKD_FN(1408e0250);
-    CombatPathBuilderT* a1 = (CombatPathBuilderT*)this;
-    switch (a1->stage) {
+    CombatPathBuilderT* pathBuilder = (CombatPathBuilderT*)this;
+    switch (pathBuilder->stage) {
     case 0:
-        CombatPathBuilderStandard_BuildHighLevelPath(a1);
+        CombatPathBuilderStandard_BuildHighLevelPath(pathBuilder);
         break;
     case 1:
-        CombatPathBuilderStandard_BuildStraightRaycastPath(a1);
+        CombatPathBuilderStandard_BuildStraightRaycastPath(pathBuilder);
         break;
     case 2:
-        CombatPathBuilderStandard_ValidateStartAndGoal(a1);
+        CombatPathBuilderStandard_ValidateStartAndGoal(pathBuilder);
         break;
     case 3:
-        CombatPathBuilderStandard_BuildStraightPath(a1);
+        CombatPathBuilderStandard_BuildStraightPath(pathBuilder);
         break;
     case 4:
-        CombatPathBuilderStandard_BuildDetailedPath(a1);
+        CombatPathBuilderStandard_BuildDetailedPath(pathBuilder);
         break;
     }
 }
 
 // sub_1408e0290  name: CombatPathBuilderStandard::BuildHighLevelPath  // src: LE_MAP (?BuildHighLevelPath@CombatPathBuilderStandard@@IAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408e0290: resolves and validates pathing route between start/goal points, falling back to nearby candidates
 void CombatPathBuilderStandard::BuildHighLevelPath() {
     SKD_FN(1408e0290);
@@ -890,8 +892,8 @@ void CombatPathBuilderStandard::BuildHighLevelPath() {
         {
             PathSolution sol;
             PathContext ctx;
-            PathingLockData* p2 = (PathingLockData*)(*(int64_t*)&self->request->unkC8);
-            if (BSNavmeshInfoSearch_Pathfind((char*)&ctx, p2, (unsigned*)startPos, startKey, (unsigned*)goalPos, goalKey, (char*)&sol, 0, 0) &&
+            PathingLockData* pathLock = (PathingLockData*)(*(int64_t*)&self->request->unkC8);
+            if (BSNavmeshInfoSearch_Pathfind((char*)&ctx, pathLock, (unsigned*)startPos, startKey, (unsigned*)goalPos, goalKey, (char*)&sol, 0, 0) &&
                 CombatPathBuilder_ConstructVirtualPath((CombatPathBuilder*)self, &sol, goalPos)) {
                 found = true;
             } else {
@@ -908,9 +910,9 @@ void CombatPathBuilderStandard::BuildHighLevelPath() {
                             CandidateElem* candidate = &candidates.data[i];  // src: GUESS (medium) (current fallback candidate)
                             if (CombatUtils_IsWithinCylinder(goalPos, candidate->pos, cfg->unkC4, radius)) {
                                 ctx.Reset();
-                                PathingLockData* c8 = (PathingLockData*)(*(int64_t*)&self->request->unkC8);
+                                PathingLockData* lockCopy = (PathingLockData*)(*(int64_t*)&self->request->unkC8);
                                 CandidateElem* elem2 = &candidates.data[i];
-                                if (BSNavmeshInfoSearch_Pathfind((char*)&ctx, c8, (unsigned*)&self->startLocation[0], startKey, (unsigned*)elem2->pos, elem2->f0, (char*)&sol, 0, 0)) {
+                                if (BSNavmeshInfoSearch_Pathfind((char*)&ctx, lockCopy, (unsigned*)&self->startLocation[0], startKey, (unsigned*)elem2->pos, elem2->f0, (char*)&sol, 0, 0)) {
                                     if (CombatPathBuilder_ConstructVirtualPath((CombatPathBuilder*)self, &sol, goalPos)) {
                                         CandidateElem* win = &candidates.data[i];
                                         {
@@ -937,8 +939,8 @@ void CombatPathBuilderStandard::BuildHighLevelPath() {
         }
     }
 
-    Struct_1408e0290_p70* p70 = (Struct_1408e0290_p70*)BSPathingLocation_GetCell((char*)startPos);  // src: GUESS (low) (resolved start handle)
-    BSPathingCell* obj = (BSPathingCell*)p70->unk00;
+    Struct_1408e0290_p70* cellHolder = (Struct_1408e0290_p70*)BSPathingLocation_GetCell((char*)startPos);  // src: GUESS (low) (resolved start handle)
+    BSPathingCell* obj = (BSPathingCell*)cellHolder->unk00;
     if (obj && obj->QAttached()) {
         Struct_1408e0290_arr* arr = (Struct_1408e0290_arr*)self->solution;  // src: GUESS (medium) (element array of the route)
         uint32_t count = arr->unk80;  // src: GUESS (medium) (element count)
@@ -983,53 +985,54 @@ void CombatPathBuilderStandard::BuildHighLevelPath() {
 }
 
 // sub_1408e0760  name: CombatPathBuilderStandard::BuildStraightRaycastPath  // src: LE_MAP (?BuildStraightRaycastPath@CombatPathBuilderStandard@@IAEXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.7, 4.4 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408e0760: pathing request state update and waypoint array population
 void CombatPathBuilderStandard::BuildStraightRaycastPath() {
     SKD_FN(1408e0760);
-    Struct_1408e0760_a1* a1 = (Struct_1408e0760_a1*)this;
-    if (a1->unk48 != 1) {
-        unsigned char b1 = BSPathingLocation_HasNavMeshData((char*)&a1->unk18);
-        BSPathingLocation_HasNavMeshData((char*)&a1->unk50);
-        if (!b1) {
+    Struct_1408e0760_a1* rayState = (Struct_1408e0760_a1*)this;
+    if (rayState->unk48 != 1) {
+        unsigned char hasNavData = BSPathingLocation_HasNavMeshData((char*)&rayState->unk18);
+        BSPathingLocation_HasNavMeshData((char*)&rayState->unk50);
+        if (!hasNavData) {
             float maxd = fCombatPathingStraightRayCastPathDistance;
-            float dx = a1->unk18 - a1->unk50;
-            float dy = a1->unk1C - a1->unk54;
-            float dz = a1->unk20 - a1->unk58;
+            float dx = rayState->unk18 - rayState->unk50;
+            float dy = rayState->unk1C - rayState->unk54;
+            float dz = rayState->unk20 - rayState->unk58;
             if ((dy * dy + dx * dx + dz * dz) <= (maxd * maxd)) {
-                bool ok = sub_1408de1d0((char*)&a1->unk90, (const Rec_1408e0760*)&a1->unk18, (const Rec_1408e0760*)&a1->unk50);
-                a1->unk48 = ok ? 1u : 2u;
+                bool ok = sub_1408de1d0((char*)&rayState->unk90, (const Rec_1408e0760*)&rayState->unk18, (const Rec_1408e0760*)&rayState->unk50);
+                rayState->unk48 = ok ? 1u : 2u;
             }
         }
         return;
     }
 
-    unsigned int status = a1->unkF8;
+    unsigned int status = rayState->unkF8;
     unsigned int i = 0;
     if (!status) {
         ScrapTemp arr;
         {
-            RefPtr ref(a1->unk90);
+            RefPtr ref(rayState->unk90);
             Struct_140650a90* mgr = sub_1404d45c0();
-            a1->unkF8 = sub_1411f3580(
+            rayState->unkF8 = sub_1411f3580(
                 (long long*)mgr,
                 (unsigned long long*)&ref.p,
-                (long long)(&a1->unk98),
-                (long long)(&a1->unkC8),
+                (long long)(&rayState->unk98),
+                (long long)(&rayState->unkC8),
                 (long long)&arr.s);
         }
-        BSTArray_CopyTo_f3240(&arr.s, &a1->unk100);
+        BSTArray_CopyTo_f3240(&arr.s, &rayState->unk100);
     }
 
-    if (a1->unkF8 == 1) {
-        if (a1->unk110 > 0) {
+    if (rayState->unkF8 == 1) {
+        if (rayState->unk110 > 0) {
             char tmp1[0x30];
             char tmp2[0x30];
             do {
-                Struct_1408e0760_subObj* subObj = a1->unk10;
-                Struct_1411b6ab0* p1 = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(tmp1, (a1->unk100)[i].unk00);
-                float f0 = NiPoint3_ZERO;
-                float f1 = g_HighProcessData_ctor_float;
-                float f2 = g_HighProcessData_ctor_float_2;
+                Struct_1408e0760_subObj* subObj = rayState->unk10;
+                Struct_1411b6ab0* startLoc = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(tmp1, (rayState->unk100)[i].unk00);
+                float vecX = NiPoint3_ZERO;
+                float vecY = g_HighProcessData_ctor_float;
+                float vecZ = g_HighProcessData_ctor_float_2;
                 Struct_1408e0760_arrBase* arrBase = (Struct_1408e0760_arrBase*)&subObj->unk90;
                 unsigned int idx;
                 {
@@ -1037,19 +1040,19 @@ void CombatPathBuilderStandard::BuildStraightRaycastPath() {
                     idx = BSTArrayBase_AddUninitialized(&((Struct_1408e0760_arrBase_2*)arrBase)->unk10, &fg.f, arrBase->unk08, 0x48);
                 }
                 if (idx != 0xFFFFFFFFu) {
-                    Struct_1411b6ab0* p2 = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(tmp2, p1);
+                    Struct_1411b6ab0* goalLoc = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(tmp2, startLoc);
                     float vec[4];
-                    vec[0] = f0;
-                    vec[1] = f1;
-                    vec[2] = f2;
-                    BSPathBuilder_ctor_03cd0((char*)&((Struct_1408e0760_arrBase_el*)(*(char**)arrBase))[idx], p2, (unsigned int*)vec);
-                    ((void (*)(Struct_1411b6ab0* self))BSPathingLocation_dtor_b6ab0)(p2);
+                    vec[0] = vecX;
+                    vec[1] = vecY;
+                    vec[2] = vecZ;
+                    BSPathBuilder_ctor_03cd0((char*)&((Struct_1408e0760_arrBase_el*)(*(char**)arrBase))[idx], goalLoc, (unsigned int*)vec);
+                    ((void (*)(Struct_1411b6ab0* self))BSPathingLocation_dtor_b6ab0)(goalLoc);
                 }
-                ((void (*)(Struct_1411b6ab0* self))BSPathingLocation_dtor_b6ab0)(p1);
+                ((void (*)(Struct_1411b6ab0* self))BSPathingLocation_dtor_b6ab0)(startLoc);
                 ++i;
-            } while (i < a1->unk110);
+            } while (i < rayState->unk110);
         }
-        a1->unk48 = 3;
+        rayState->unk48 = 3;
     }
 }
 
@@ -1131,35 +1134,37 @@ char CombatPathBuilderStandard::ValidateStartAndGoal() {
 }
 
 // sub_1408e0c90  name: CombatPathBuilderStandard::BuildStraightPath  // src: LE_MAP (?BuildStraightPath@CombatPathBuilderStandard@@IAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.2, gap 3.7)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408e0c90: populates path/segment entries and updates state to 3
 void CombatPathBuilderStandard::BuildStraightPath() {
     SKD_FN(1408e0c90);
-    CombatPathBuilderT* a1 = (CombatPathBuilderT*)this;
-    Struct_1408df400* pathRequest = a1->request;  // src: GUESS (confidence: medium)
+    CombatPathBuilderT* pathBuilder = (CombatPathBuilderT*)this;
+    Struct_1408df400* pathRequest = pathBuilder->request;  // src: GUESS (confidence: medium)
     if ((pathRequest->unk104 & 6) == 0) {
-        if (CombatPathBuilder_CheckNavmeshPath(a1, &a1->startLocation[0], ((Struct_1408e0c90_a1_2*)a1)->unk50)) {
+        if (CombatPathBuilder_CheckNavmeshPath(pathBuilder, &pathBuilder->startLocation[0], ((Struct_1408e0c90_a1_2*)pathBuilder)->unk50)) {
             int i = 0;
-            if ((((Struct_1408e0c90_a1_2*)a1)->unk110) - 1 > 0) {
+            if ((((Struct_1408e0c90_a1_2*)pathBuilder)->unk110) - 1 > 0) {
                 do {
-                    char* mgr = (char*)a1->solution;
-                    const Obj48* src = (const Obj48*)&((Struct_1408e0c90_unk188_el*)(((Struct_1408e0c90_a1_2*)a1)->unk100))[i];
+                    char* mgr = (char*)pathBuilder->solution;
+                    const Obj48* src = (const Obj48*)&((Struct_1408e0c90_unk188_el*)(((Struct_1408e0c90_a1_2*)pathBuilder)->unk100))[i];
                     PushEntry(mgr, *src);
                     ++i;
-                } while (i < (((Struct_1408e0c90_a1_2*)a1)->unk110) - 1);
+                } while (i < (((Struct_1408e0c90_a1_2*)pathBuilder)->unk110) - 1);
             }
-            BSTArray_Add_f9830(a1->solution, &a1->startLocation[0], &NiPoint3_ZERO);
-            BSTArray_Add_f9830(a1->solution, ((Struct_1408e0c90_a1_2*)a1)->unk50, &NiPoint3_ZERO);
-            for (int j = (((Struct_1408e0c90_a1_2*)a1)->unk198) - 2; j >= 0; --j) {
-                char* mgr = (char*)a1->solution;
-                const Obj48* src = (const Obj48*)&((Struct_1408e0c90_unk188_el*)(((Struct_1408e0c90_a1_2*)a1)->unk188))[j];
+            BSTArray_Add_f9830(pathBuilder->solution, &pathBuilder->startLocation[0], &NiPoint3_ZERO);
+            BSTArray_Add_f9830(pathBuilder->solution, ((Struct_1408e0c90_a1_2*)pathBuilder)->unk50, &NiPoint3_ZERO);
+            for (int j = (((Struct_1408e0c90_a1_2*)pathBuilder)->unk198) - 2; j >= 0; --j) {
+                char* mgr = (char*)pathBuilder->solution;
+                const Obj48* src = (const Obj48*)&((Struct_1408e0c90_unk188_el*)(((Struct_1408e0c90_a1_2*)pathBuilder)->unk188))[j];
                 PushEntry(mgr, *src);
             }
-            a1->state = 3;
+            pathBuilder->state = 3;
         }
     }
 }
 
 // sub_1408e0f50  name: CombatPathBuilderStandard::BuildDetailedPath  // src: LE_MAP (?BuildDetailedPath@CombatPathBuilderStandard@@IAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 14.0, gap 3.1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408e0f50: pathfinding solver iteration and waypoint array builder
 void CombatPathBuilderStandard::BuildDetailedPath() {
     SKD_FN(1408e0f50);
@@ -1249,10 +1254,10 @@ void CombatPathBuilderStandard::BuildDetailedPath() {
                     for (int i = 0; i < nodeCount - 1; ++i) {
                         Struct_1408e0f50_outObj* outObj = self->unk10;
                         TempObj tmp1;
-                        void* pt1 = BSPathingLocation_ctor_b6600(&tmp1, (self->unk100)[(size_t)(uint32_t)i].unk00);  // src: GUESS (low)
-                        float f0 = NiPoint3_ZERO;
-                        float f1 = g_HighProcessData_ctor_float;
-                        float f2 = g_HighProcessData_ctor_float_2;
+                        void* nodeLoc = BSPathingLocation_ctor_b6600(&tmp1, (self->unk100)[(size_t)(uint32_t)i].unk00);  // src: GUESS (low)
+                        float vecX = NiPoint3_ZERO;
+                        float vecY = g_HighProcessData_ctor_float;
+                        float vecZ = g_HighProcessData_ctor_float_2;
                         Struct_1408e0f50_arr90* arr90 = (Struct_1408e0f50_arr90*)(&outObj->unk90);
                         IAllocatorFunctor_1408e0f50 func;
                         func.vtbl = vtbl_1417e16e8;
@@ -1261,15 +1266,15 @@ void CombatPathBuilderStandard::BuildDetailedPath() {
                         func.vtbl = vtbl_1417e1408;
                         if (idx != 0xFFFFFFFFu) {
                             TempObj tmp2;
-                            Struct_1411b6ab0* pt2 = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp2, pt1);  // src: GUESS (low)
+                            Struct_1411b6ab0* nodeLocCopy = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp2, nodeLoc);  // src: GUESS (low)
                             float vec[4];
-                            vec[0] = f0;
-                            vec[1] = f1;
-                            vec[2] = f2;
-                            ((Struct_1411b6600 * (*)(void* a1, void* a2, unsigned int* a3)) BSPathBuilder_ctor_03cd0)((char*)&((Struct_1408e0f50_arr90_el*)(*(char**)arr90))[(size_t)idx], pt2, (unsigned int*)vec);
-                            BSPathingLocation_dtor_b6ab0(pt2);
+                            vec[0] = vecX;
+                            vec[1] = vecY;
+                            vec[2] = vecZ;
+                            ((Struct_1411b6600 * (*)(void* a1, void* a2, unsigned int* a3)) BSPathBuilder_ctor_03cd0)((char*)&((Struct_1408e0f50_arr90_el*)(*(char**)arr90))[(size_t)idx], nodeLocCopy, (unsigned int*)vec);
+                            BSPathingLocation_dtor_b6ab0(nodeLocCopy);
                         }
-                        BSPathingLocation_dtor_b6ab0(pt1);
+                        BSPathingLocation_dtor_b6ab0(nodeLoc);
                         nodeCount = self->unk110;
                     }
 
@@ -1280,10 +1285,10 @@ void CombatPathBuilderStandard::BuildDetailedPath() {
                             do {
                                 Struct_1408e0f50_outObj* outObj = self->unk10;
                                 TempObj tmp1;
-                                void* pt1 = BSPathingLocation_ctor_b6600(&tmp1, (self->unk188)[(intptr_t)j].unk00);  // src: GUESS (low)
-                                float f0 = NiPoint3_ZERO;
-                                float f1 = g_HighProcessData_ctor_float;
-                                float f2 = g_HighProcessData_ctor_float_2;
+                                void* nodeLoc = BSPathingLocation_ctor_b6600(&tmp1, (self->unk188)[(intptr_t)j].unk00);  // src: GUESS (low)
+                                float vecX = NiPoint3_ZERO;
+                                float vecY = g_HighProcessData_ctor_float;
+                                float vecZ = g_HighProcessData_ctor_float_2;
                                 Struct_1408e0f50_arr90* arr90 = (Struct_1408e0f50_arr90*)(&outObj->unk90);
                                 IAllocatorFunctor_1408e0f50 func;
                                 func.vtbl = vtbl_1417e16e8;
@@ -1292,15 +1297,15 @@ void CombatPathBuilderStandard::BuildDetailedPath() {
                                 func.vtbl = vtbl_1417e1408;
                                 if (idx != 0xFFFFFFFFu) {
                                     TempObj tmp2;
-                                    Struct_1411b6ab0* pt2 = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp2, pt1);  // src: GUESS (low)
+                                    Struct_1411b6ab0* nodeLocCopy = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp2, nodeLoc);  // src: GUESS (low)
                                     float vec[4];
-                                    vec[0] = f0;
-                                    vec[1] = f1;
-                                    vec[2] = f2;
-                                    ((Struct_1411b6600 * (*)(void* a1, void* a2, unsigned int* a3)) BSPathBuilder_ctor_03cd0)((char*)&((Struct_1408e0f50_arr90_el*)(*(char**)arr90))[(size_t)idx], pt2, (unsigned int*)vec);
-                                    BSPathingLocation_dtor_b6ab0(pt2);
+                                    vec[0] = vecX;
+                                    vec[1] = vecY;
+                                    vec[2] = vecZ;
+                                    ((Struct_1411b6600 * (*)(void* a1, void* a2, unsigned int* a3)) BSPathBuilder_ctor_03cd0)((char*)&((Struct_1408e0f50_arr90_el*)(*(char**)arr90))[(size_t)idx], nodeLocCopy, (unsigned int*)vec);
+                                    BSPathingLocation_dtor_b6ab0(nodeLocCopy);
                                 }
-                                BSPathingLocation_dtor_b6ab0(pt1);
+                                BSPathingLocation_dtor_b6ab0(nodeLoc);
                                 --j;
                             } while (j >= 0);
                         }

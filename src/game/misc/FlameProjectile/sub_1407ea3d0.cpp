@@ -93,12 +93,13 @@ extern char* DAT_1431a5478;
 extern char* DAT_1431df300;
 extern PlayerCharacter* DAT_143230778;
 
-void sub_1407ea3d0(FlameProjectile* a1, float a2) {
-    if (((a1->formFlags >> 5) & 1) != 0) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+void sub_1407ea3d0(FlameProjectile* projectile /* src: GUESS (medium) */, float frameTime /* src: GUESS (medium) */) {
+    if (((projectile->formFlags >> 5) & 1) != 0) {
         return;
     }
 
-    unsigned handle = a1->shooter;
+    unsigned handle = projectile->shooter;
     Actor* actor = nullptr;  // src: GUESS (confidence: medium) (read off the code: actor -> Actor)
     RefGuard guard;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &guard.p);
@@ -106,36 +107,36 @@ void sub_1407ea3d0(FlameProjectile* a1, float a2) {
     NiAVObject* node = nullptr;
 
     if (ref) {
-        node = a1->Get3D2();  // src: GUESS (confidence: medium) (read off the code: vcall none)
+        node = projectile->Get3D2();  // src: GUESS (confidence: medium) (read off the code: vcall none)
         if (node) {
-            NiNode* projNode = a1->GetFireNode();
+            NiNode* projNode = projectile->GetFireNode();
             if (projNode) {
                 Mat3 mat = NiMatrix3_IDENTITY;
-                a1->GetRotation((char*)&mat, (char*)projNode);
+                projectile->GetRotation((char*)&mat, (char*)projNode);
                 if (ref->formType == 0x3E) {
                     actor = (Actor*)ref;
                 }
                 if (actor) {
                     Struct_1407ea3d0_proc* proc = (Struct_1407ea3d0_proc*)actor->race;
                     if ((proc && (proc->unk10A & 1) != 0) ||
-                        a1->ShouldUseDesiredTarget()) {
-                        a1->SetProjectileOrientation((float*)&mat);
+                        projectile->ShouldUseDesiredTarget()) {
+                        projectile->SetProjectileOrientation((float*)&mat);
                     } else {
                         float aimHeading = Actor_GetAimHeading((char*)actor);  // src: GUESS (confidence: high)
-                        TESObjectREFR_SetAngleOnReferenceZ_Thunk((char*)a1, aimHeading);
+                        TESObjectREFR_SetAngleOnReferenceZ_Thunk((char*)projectile, aimHeading);
                         float aimLooking = Actor_GetAimLooking((char*)actor);  // src: GUESS (confidence: high)
-                        Projectile_SetLooking((char*)a1, aimLooking);
+                        Projectile_SetLooking((char*)projectile, aimLooking);
                     }
                     Mat3 rotMat;
-                    NiMatrix3_FromEulerAnglesZYX((unsigned int*)&rotMat, a1->data.angle.z, 0.0f, a1->data.angle.x);
+                    NiMatrix3_FromEulerAnglesZYX((unsigned int*)&rotMat, projectile->data.angle.z, 0.0f, projectile->data.angle.x);
                     (*(Mat3*)&(*(unsigned char(*)[36])(&node->local.rotate.entry[0]))) = rotMat;
                 } else {
                     Mat3 tmp1;
-                    float* m1 = NiMatrix3_times((const float*)&a1->followOffset, (float*)&tmp1, (const float*)&mat);
-                    (*(Mat3*)&(*(unsigned char(*)[36])(&node->local.rotate.entry[0]))) = *(const Mat3*)m1;
+                    float* orientedA = NiMatrix3_times((const float*)&projectile->followOffset, (float*)&tmp1, (const float*)&mat);
+                    (*(Mat3*)&(*(unsigned char(*)[36])(&node->local.rotate.entry[0]))) = *(const Mat3*)orientedA;
                     Mat3 tmp2;
-                    float* m2 = NiMatrix3_times((const float*)&a1->followOffset, (float*)&tmp2, (const float*)&mat);
-                    a1->SetProjectileOrientation(m2);
+                    float* orientedB = NiMatrix3_times((const float*)&projectile->followOffset, (float*)&tmp2, (const float*)&mat);
+                    projectile->SetProjectileOrientation(orientedB);
                 }
 
                 float px = projNode->world.translate.x;
@@ -154,18 +155,18 @@ void sub_1407ea3d0(FlameProjectile* a1, float a2) {
                 node->local.translate.x = px;
                 node->local.translate.y = py;
                 node->local.translate.z = pz;
-                TESObjectREFR_SetLocationOnReference((Obj*)a1, &projNode->world.translate.x);
+                TESObjectREFR_SetLocationOnReference((Obj*)projectile, &projNode->world.translate.x);
             }
         }
     }
 
-    if (a1->expirationTimer == 0.0f) {
-        a1->RunTargetPick();
-        a1->CheckExplosion(a2);
+    if (projectile->expirationTimer == 0.0f) {
+        projectile->RunTargetPick();
+        projectile->CheckExplosion(frameTime);
     }
 
     if (node) {
-        float t = a1->expirationTimer;
+        float t = projectile->expirationTimer;
         if (t == 0.0f) {
             NiNode* p = (NiNode*)(char*)node->AsNode();  // src: GUESS (confidence: medium) (read off the code: p -> NiNode)
             TESObjectREFR_AddMasterParticleAddonNodes(p);
@@ -177,13 +178,13 @@ void sub_1407ea3d0(FlameProjectile* a1, float a2) {
         }
     }
 
-    float newTime = a2 + a1->expirationTimer;
-    a1->expirationTimer = newTime;
+    float newTime = frameTime + projectile->expirationTimer;
+    projectile->expirationTimer = newTime;
     if (newTime > kFloat_1_copy10 &&
-        ((a1->impacts.next == nullptr && a1->impacts.item == nullptr) ||
-         ((a1->flags >> 22) & 1) != 0) &&
-        !a1->ShouldUseDesiredTarget()) {
-        a1->Kill();
+        ((projectile->impacts.next == nullptr && projectile->impacts.item == nullptr) ||
+         ((projectile->flags >> 22) & 1) != 0) &&
+        !projectile->ShouldUseDesiredTarget()) {
+        projectile->Kill();
     }
 }
 

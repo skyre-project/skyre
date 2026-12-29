@@ -227,19 +227,21 @@ long long QueuedPromoteLargeReferencesTask::Finish_140293f50() {
 }
 
 // sub_1402940a0  name: QueuedPromoteLargeReferencesTask::GetDescription  // src: LE_MAP (?GetDescription@QueuedPromoteLargeReferencesTask@@UBE_NPADI@Z, matched by vtable slot 0x4 of QueuedPromoteLargeReferencesTask)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Formats the QueuedPromoteLargeReferencesTask debug string into dst (cap a3) and returns 1.
 char QueuedPromoteLargeReferencesTask::GetDebugString(char* dst /* src: GUESS (high) */, unsigned int cap /* src: GUESS (high) */) {
     SKD_FN(1402940a0);
     TESObjectCELL* obj = this->owner;  // src: GUESS (medium) (object held in unk48)
     int flags = obj->formID;  // src: GUESS (low) (printed as %08X)
     const char* description = ((const char* (*)(void*))(*(const TESObjectCELL_vtbl**)obj)->GetFormEditorID)(obj);  // src: GUESS (medium) (string from vtable slot 0x190)
-    unsigned int id1 = TESObjectCELL_GetDataY((char*)obj);  // src: GUESS (low) (second printed value)
-    unsigned int id0 = TESObjectCELL_GetDataX((char*)obj);  // src: GUESS (low) (first printed value)
-    crt_sprintf_s_18990(dst, cap, "QueuedPromoteLargeReferencesTask for (%i, %i) '%s' (%08X)", id0, id1, description, flags);
+    unsigned int cellDataY = TESObjectCELL_GetDataY((char*)obj);  // src: GUESS (low) (second printed value)
+    unsigned int cellDataX = TESObjectCELL_GetDataX((char*)obj);  // src: GUESS (low) (first printed value)
+    crt_sprintf_s_18990(dst, cap, "QueuedPromoteLargeReferencesTask for (%i, %i) '%s' (%08X)", cellDataX, cellDataY, description, flags);
     return 1;
 }
 
 // sub_1402942a0  name: QueuedPromoteLargeReferencesTask::PostProcess  // src: LE_MAP (?PostProcess@QueuedPromoteLargeReferencesTask@@UAEXXZ, matched by vtable slot 0x6 of QueuedPromoteLargeReferencesTask)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402942a0: processes cell reference list, updates exterior cell water/state scatter table, and removes entry
 void QueuedPromoteLargeReferencesTask::PostProcess_1402942a0() {
     SKD_FN(1402942a0);
@@ -283,9 +285,9 @@ void QueuedPromoteLargeReferencesTask::PostProcess_1402942a0() {
                                             *(unsigned int*)&val = (unsigned int)(BSFadeNode_fFadeInTime * kFloat_1000) + appTimer;
                                             *((unsigned int*)&val + 1) = 0xFFFFFFFF;
                                         }
-                                        unsigned int k2 = sub_140294130(extra);  // src: GUESS (low) re-hashed key
+                                        unsigned int scatterKey = sub_140294130(extra);  // src: GUESS (low) re-hashed key
                                         char dummy[8];
-                                        BSTScatterTable_InsertOrAssign_93460((char*)SCATTER_BODY(&world->largeRefOwnerCounts), &k2, &val, dummy);
+                                        BSTScatterTable_InsertOrAssign_93460((char*)SCATTER_BODY(&world->largeRefOwnerCounts), &scatterKey, &val, dummy);
                                     }
                                     break;
                                 }

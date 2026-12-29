@@ -94,6 +94,7 @@ struct RecGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_1409e9640(unsigned long long* out /* src: GUESS (medium) */, Opaque_1409e9640_key* key /* src: GUESS (low) */, void* mgr /* src: GUESS (medium) */) {
     *out = 0;
     *(unsigned int*)out = 0;
@@ -138,18 +139,18 @@ extern "C" unsigned long long* sub_1409e9640(unsigned long long* out /* src: GUE
         {
             RefObj* raw = (RefObj*)rec->unk08;
             RefObj* refObj = nullptr;  // src: GUESS (low)
-            RefPtr h2;
+            RefPtr rawHolder;
             if (raw) {
                 refObj = raw;
                 _InterlockedIncrement(&raw->rc);
-                h2.p = raw;
+                rawHolder.p = raw;
             }
             if ((*(bool (**)(void*, void*, unsigned int*))(*(char**)mgr + 0x68))(mgr, &refObj->payload, &flags)) {
-                void* v15 = (*(void* (**)(void*, unsigned int, void*))((char*)*mgr2 + 0x20))(mgr2, 0x16, key);
-                if ((*(bool (**)(void*, unsigned int, void*))((char*)*mgr2 + 0x8))(mgr2, flags, v15) ||
-                    v15 == (*(void* (**)(void*))((char*)*mgr2 + 0x18))(mgr2)) {
-                    BSScript__ObjectBindPolicy* v16 = (BSScript__ObjectBindPolicy*)(*(char* (**)(void*))(*(char**)mgr + 0x178))(mgr);
-                    v16->BindObject(&rec, v15);
+                void* lookupHandle = (*(void* (**)(void*, unsigned int, void*))((char*)*mgr2 + 0x20))(mgr2, 0x16, key);
+                if ((*(bool (**)(void*, unsigned int, void*))((char*)*mgr2 + 0x8))(mgr2, flags, lookupHandle) ||
+                    lookupHandle == (*(void* (**)(void*))((char*)*mgr2 + 0x18))(mgr2)) {
+                    BSScript__ObjectBindPolicy* bindPolicy = (BSScript__ObjectBindPolicy*)(*(char* (**)(void*))(*(char**)mgr + 0x178))(mgr);
+                    bindPolicy->BindObject(&rec, lookupHandle);
                 }
             }
         }

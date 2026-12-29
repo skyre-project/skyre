@@ -69,7 +69,7 @@ struct CombatState {
     SKD_METHOD void UpdateThreatRatio();                // sub_140856b90
     SKD_METHOD unsigned int CheckShouldFlee();          // sub_140856ce0
     SKD_METHOD char UpdateDetection(Actor* target /* src: GUESS (medium) */, DetectionState* record /* src: GUESS (medium) */); // sub_140857030
-    SKD_METHOD void SaveGame(BGSSaveGameBuffer* a2);    // sub_140857130
+    SKD_METHOD void SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medium) */);    // sub_140857130
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_140857470
     SKD_METHOD long long UpdateLow();                   // sub_140856070
     SKD_METHOD void RegisterTrackedReference(TESObjectREFR* ref /* src: GUESS (medium) */); // sub_140856190

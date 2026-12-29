@@ -493,17 +493,18 @@ void ImageSpaceEffectDepthOfField::Render(BSTriShape* shape /* src: GUESS (high)
 }
 
 // sub_141550d20  name: ImageSpaceEffectDepthOfField::Setup  // src: COMMONLIB (vtable slot 0x2: void Setup(ImageSpaceManager* a_manager, ImageSpaceEffectParam* a_param) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141550d20: builds the 5-attachment render pass / render target set: for each attachment allocates a
-// 0x80-byte target description (sub_14152ae10), sizes it from the source texture entry (a2->+0x28 table)
+// 0x80-byte target description (sub_14152ae10), sizes it from the source texture entry (manager->+0x28 table)
 // and registers it in the pass object a1 (slot array at +0x30, slot count +0x3A, live count +0x3C),
 // together with its subpass descriptors.
 void ImageSpaceEffectDepthOfField::Setup(ImageSpaceManager* a2__p, ImageSpaceEffectParam* param) {
     SKD_FN(141550d20);
-    long long a2 = (long long)a2__p;
+    long long manager = (long long)a2__p;
     sub_141553df0(this, 5);
     ImageSpaceShaderParam* target = (ImageSpaceShaderParam*)NewTarget();  // src: GUESS (medium)
     ImageSpaceShaderParam_SetBlurClearMode(target);
-    s64 srcEntry = Entry((Struct_1415504c0_Entry_a2*)a2, 58);  // src: GUESS (medium)
+    s64 srcEntry = Entry((Struct_1415504c0_Entry_a2*)manager, 58);  // src: GUESS (medium)
     Struct_141550d20_rec* rec = (Struct_141550d20_rec*)(srcEntry - 0x90);  // src: GUESS (medium)
     if (!srcEntry) rec = 0;
     target->AllocateConstantGroups(rec->unk148 - 1, rec->unk160);
@@ -533,10 +534,10 @@ void ImageSpaceEffectDepthOfField::Setup(ImageSpaceManager* a2__p, ImageSpaceEff
     }
     *(long long*)&((Struct_14153d860*)this->effectParams.data)->unk08 = 0;
     this->SetEffectInputs(1, 2, 3, 0, 0);
-    ImageSpaceEffect_SetEffect(this, 1, Entry((Struct_1415504c0_Entry_a2*)a2, 11), 0, 2);
+    ImageSpaceEffect_SetEffect(this, 1, Entry((Struct_1415504c0_Entry_a2*)manager, 11), 0, 2);
 
     ImageSpaceShaderParam* target2 = (ImageSpaceShaderParam*)NewTarget();  // src: GUESS (medium)
-    s64 srcEntry2 = Entry((Struct_1415504c0_Entry_a2*)a2, 45);  // src: GUESS (medium)
+    s64 srcEntry2 = Entry((Struct_1415504c0_Entry_a2*)manager, 45);  // src: GUESS (medium)
     Struct_141550d20_rec2* rec2 = (Struct_141550d20_rec2*)(srcEntry2 - 0x90);  // src: GUESS (medium)
     if (!srcEntry2) rec2 = 0;
     target2->AllocateConstantGroups(rec2->unk148 - 1, rec2->unk160);
@@ -558,7 +559,7 @@ void ImageSpaceEffectDepthOfField::Setup(ImageSpaceManager* a2__p, ImageSpaceEff
     ImageSpaceEffect_SetEffect(this, 2, texEntry2, target2, 0);
 
     ImageSpaceShaderParam* target3 = (ImageSpaceShaderParam*)NewTarget();  // src: GUESS (medium)
-    s64 srcEntry3 = Entry((Struct_1415504c0_Entry_a2*)a2, 46);  // src: GUESS (medium)
+    s64 srcEntry3 = Entry((Struct_1415504c0_Entry_a2*)manager, 46);  // src: GUESS (medium)
     Struct_141550d20_rec3* rec3 = (Struct_141550d20_rec3*)(srcEntry3 - 0x90);  // src: GUESS (medium)
     if (!srcEntry3) rec3 = 0;
     target3->AllocateConstantGroups(rec3->unk148 - 1, rec3->unk160);
@@ -582,7 +583,7 @@ void ImageSpaceEffectDepthOfField::Setup(ImageSpaceManager* a2__p, ImageSpaceEff
     this->SetEffect(3, texEntry3, target3, 0);
 
     ImageSpaceShaderParam* target4 = (ImageSpaceShaderParam*)NewTarget();  // src: GUESS (medium)
-    s64 srcEntry4 = Entry((Struct_1415504c0_Entry_a2*)a2, 47);  // src: GUESS (medium)
+    s64 srcEntry4 = Entry((Struct_1415504c0_Entry_a2*)manager, 47);  // src: GUESS (medium)
     Struct_141550d20_rec4* rec4 = (Struct_141550d20_rec4*)(srcEntry4 - 0x90);  // src: GUESS (medium)
     if (!srcEntry4) rec4 = 0;
     target4->AllocateConstantGroups(rec4->unk148 - 1, rec4->unk160);

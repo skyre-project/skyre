@@ -72,6 +72,7 @@ extern "C" void* BSString_Append_497e0(void* param_1_, const char* param_2);  //
 extern "C" unsigned int BSString_GetLength_49ae0(BSStr* self);  // 140149ae0
 extern "C" unsigned int DAT_14369a278;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_141172780(Struct_141172780_self* self /* src: GUESS (medium) */, BSStr* outToken /* src: GUESS (medium) */, const char* addChars /* src: GUESS (medium) */) {
     bool found = false;  // src: GUESS (medium)
     const char* removeChars = addChars;  // src: GUESS (medium)
@@ -117,18 +118,18 @@ LABEL_7:
                 c = *cursor;
                 if (!*cursor) goto LABEL_7;
             }
-            char c2 = *cursor;  // src: GUESS (medium)
-            if (c2) {
+            char nextChar = *cursor;  // src: GUESS (medium)
+            if (nextChar) {
                 char* setBits = (char*)tlsSetPtr->unk00;  // src: GUESS (medium)
                 char* scan = cursor;  // src: GUESS (medium)
                 for (;;) {
-                    long bits2 = *ARRAY_ELEMENT(long, ((Struct_141172780_setBits_h*)setBits)->unkA00, (((unsigned)(int)c2 >> 5) & 7));  // src: GUESS (medium)
-                    if (_bittest(&bits2, c2 & 0x1f)) break;
+                    long bits2 = *ARRAY_ELEMENT(long, ((Struct_141172780_setBits_h*)setBits)->unkA00, (((unsigned)(int)nextChar >> 5) & 7));  // src: GUESS (medium)
+                    if (_bittest(&bits2, nextChar & 0x1f)) break;
                     self->unk100 = ++scan;
-                    c2 = *scan;
+                    nextChar = *scan;
                     if (!*scan) goto LABEL_21;
                 }
-                if (c2) {
+                if (nextChar) {
                     *scan = 0;
                     ++*(char**)&self->unk100;
                     if (found)

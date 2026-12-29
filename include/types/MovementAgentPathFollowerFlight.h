@@ -94,9 +94,9 @@ struct MovementAgentPathFollowerFlight : public MovementAgent {
     SKD_METHOD void NextCurve(const float* pos /* src: GUESS (medium) */, const float* dir /* src: GUESS (medium) */);           // sub_141228b80
     SKD_METHOD void** Destruct_141227d80();             // sub_141227d80
     SKD_METHOD void* GetPipelineStageInterface_141227ed0(const unsigned long long* key); // sub_141227ed0
-    SKD_METHOD bool GetDistanceToCurrentGoal(float* a2); // sub_141228840
+    SKD_METHOD bool GetDistanceToCurrentGoal(float* remaining /* src: GUESS (medium) */); // sub_141228840
     SKD_METHOD void ProcessUpdate(float* scale /* src: GUESS (medium) */, void* out__p); // sub_141228eb0
-    SKD_METHOD void ProcessFollowingVirtualPath(float* a2); // sub_141229100
+    SKD_METHOD void ProcessFollowingVirtualPath(float* deltaTime /* src: GUESS (medium) */); // sub_141229100
     static SKD_METHOD char** GetName();                 // sub_141227ff0
     SKD_METHOD char* Construct_1415741d0();             // sub_1415741d0
 };

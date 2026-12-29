@@ -1384,7 +1384,7 @@ struct TagScope_140a65770 {
 //   if (!item) sub_140eb11e0(&name, &dflt);  else { x = r->vfn[0x20](r, item->+0x1a, item); r->vfn[0x58](r, x, &name); }
 //   sub_1409d55a0(name, a2, obj, a4, a5);  ~name (sub_140eb1100).
 // static
-void SkyrimScript::LogFormError(TESForm* self, void* ctx__p, BSScript__Internal__VirtualMachine* obj, int arg4 /* src: GUESS (low) */, unsigned arg5 /* src: GUESS (low) */) {
+void SkyrimScript::LogFormError(TESForm* self, void* ctx__p, BSScript__Internal__VirtualMachine* obj, int stackId /* src: GUESS (low) */, unsigned severity /* src: GUESS (low) */) {
     SKD_FN(1409cf6e0);
     Opaque_1409cf6e0_ctx* ctx /* src: GUESS (low) */ = (Opaque_1409cf6e0_ctx*)ctx__p;
     TagScope tag(0x14);
@@ -1406,7 +1406,7 @@ void SkyrimScript::LogFormError(TESForm* self, void* ctx__p, BSScript__Internal_
     } else {
         BSFixedString_assign_b11e0(&name, g_strNone_2);
     }
-    SkyrimScript_LogObjectError((const char*)name.p, (const char*)ctx, obj, arg4, arg5);
+    SkyrimScript_LogObjectError((const char*)name.p, (const char*)ctx, obj, stackId, severity);
 }
 
 // sub_1409cf840  name: SkyrimScript::LogAliasError  // src: LE_MAP (?LogAliasError@SkyrimScript@@YAXPBVBGSBaseAlias@@PBDPAVIVirtualMachine@BSScript@@IW4Severity@ErrorLogger@4@@Z, grow rv6 G1+G3)
@@ -2217,6 +2217,7 @@ long long SkyrimScript::BindBGSMusicTypeToScript(void** objSlot /* src: GUESS (l
 }
 
 // sub_140a1d240  name: SkyrimScript::BindBGSSceneToScript  // src: LE_MAP (?BindBGSSceneToScript@SkyrimScript@@YAXABV?$BSTSmartPointer@VIVirtualMachine@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched by unique string "IsActionComplete")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // BGSScene native script function registration (ForceStart/GetOwningQuest/IsActionComplete/IsPlaying/Start/Stop); returns saved TLS tag.
 // static
 unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low) */) {
@@ -2250,23 +2251,23 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
         getOwningQuestFn->unk50 = (void*)sub_140a1df50;
         unsigned savedTag2 = *tlsTag;  // src: GUESS (medium)
         *tlsTag = 0x14;
-        volatile long* v27 = 0;
-        unsigned char typeFound = ((BSScript__IVirtualMachine*)(*owner))->GetScriptObjectType2(0x4D, &v27);  // src: GUESS (confidence: medium)
-        volatile long* v10 = v27;
-        unsigned long long v11;
+        volatile long* typeInfo = 0;
+        unsigned char typeFound = ((BSScript__IVirtualMachine*)(*owner))->GetScriptObjectType2(0x4D, &typeInfo);  // src: GUESS (confidence: medium)
+        volatile long* typeInfoCopy = typeInfo;
+        unsigned long long handleRef;
         if (typeFound) {
-            if (v27)
-                v11 = (unsigned long long)v27;
+            if (typeInfo)
+                handleRef = (unsigned long long)typeInfo;
             else
-                v11 = 1;
+                handleRef = 1;
         } else {
-            v11 = 1;
+            handleRef = 1;
         }
-        if (v27 && _InterlockedExchangeAdd(v27, -1) == 1) {
-            BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)v10);
-            operator_delete_sized((void*)v10, 0x38);
+        if (typeInfo && _InterlockedExchangeAdd(typeInfo, -1) == 1) {
+            BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)typeInfoCopy);
+            operator_delete_sized((void*)typeInfoCopy, 0x38);
         }
-        getOwningQuestFn->unk28 = (void*)v11;
+        getOwningQuestFn->unk28 = (void*)handleRef;
         *tlsTag = savedTag2;
     } else {
         getOwningQuestFn = 0;

@@ -59,20 +59,20 @@ struct Rel {
 };
 }
 
-extern "C" __int64 sub_140992b80(Struct_140992a70* a1 /* src: GUESS (low) lock object */) {
+extern "C" __int64 sub_140992b80(Struct_140992a70* messageQueue /* src: GUESS (low) lock object */) {
     __int64 outerGuard;  // src: GUESS (medium) guard for the outer lock
     __int64 innerGuard;  // src: GUESS (medium) guard for each iteration
-    BSAutoLock_BSSpinLock_ctor(&outerGuard, a1);
+    BSAutoLock_BSSpinLock_ctor(&outerGuard, messageQueue);
     {
         Rel g = {(LockRef*)outerGuard};  // src: GUESS (medium) scope guard releasing the outer lock
         while (1) {
-            BSAutoLock_BSSpinLock_ctor(&innerGuard, a1);
-            Struct_140992b80* head = a1->unk08;  // src: GUESS (medium) list head at +8
+            BSAutoLock_BSSpinLock_ctor(&innerGuard, messageQueue);
+            Struct_140992b80* head = messageQueue->unk08;  // src: GUESS (medium) list head at +8
             bool listEmpty = !head || head->unk00 == (void*)head;  // src: GUESS (medium) head self-linked means empty
             Release((LockRef*)innerGuard);
             if (listEmpty)
                 break;
-            UIMessageQueueNode* item = UIMessageQueue_PopMessage(a1);  // src: GUESS (medium) node returned by sub_140992a70
+            UIMessageQueueNode* item = UIMessageQueue_PopMessage(messageQueue);  // src: GUESS (medium) node returned by sub_140992a70
             if (item) {
                 Struct_1409928f0* holder = item->next;  // src: GUESS (low) refcounted holder at +8
                 if (holder) {
@@ -88,5 +88,5 @@ extern "C" __int64 sub_140992b80(Struct_140992a70* a1 /* src: GUESS (low) lock o
             }
         }
     }
-    return FreeCircularListNodes(&a1->unk08);
+    return FreeCircularListNodes(&messageQueue->unk08);
 }

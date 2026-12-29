@@ -49,17 +49,17 @@ struct ByteTriple {
 
 }  // namespace
 
-extern "C" bool sub_14120b910(Struct_14120b910_ctx* ctx /* src: GUESS (low) */, Opaque_14120b910_a2* a2 /* src: GUESS (low) */, Opaque_14120b910_a3* a3 /* src: GUESS (low) */, BSNavmesh* a4 /* src: GUESS (low) */) {
+extern "C" bool sub_14120b910(Struct_14120b910_ctx* ctx /* src: GUESS (low) */, Opaque_14120b910_a2* firstItem /* src: GUESS (low) */, Opaque_14120b910_a3* secondItem /* src: GUESS (low) */, BSNavmesh* navmesh /* src: GUESS (low) */) {
     Struct_14120b910_obj* obj = (Struct_14120b910_obj*)ctx->unk00;  // src: GUESS (medium) object pointed to by first argument
     PtrPair pair;  // src: GUESS (medium) pointer pair passed by address
     Opaque_14120b910_out* out;  // src: GUESS (medium) output slot, left uninitialised
     ByteTriple flags;  // src: GUESS (medium) three flag bytes copied from obj+4..6
 
-    pair.p0 = a2;
-    pair.p1 = a3;
+    pair.p0 = firstItem;
+    pair.p1 = secondItem;
     flags.b0 = obj->unk04;
     flags.b1 = obj->unk05;
     flags.b2 = obj->unk06;
     // forwards to CombatNavmeshSearch::WalkStraightAcrossNavmesh (sub_14120c9e0)
-    return CombatNavmeshSearch_WalkStraightAcrossNavmesh(&pair, &out, &flags, a4);
+    return CombatNavmeshSearch_WalkStraightAcrossNavmesh(&pair, &out, &flags, navmesh);
 }

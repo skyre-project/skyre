@@ -97,11 +97,12 @@ void GFxDrawingContext::ForwardPendingSubObjectUpdate() {
 }
 
 // sub_140e06f20  name: GFxDrawingContext::DispatchPendingCommand  // src: GUESS (confidence: low) (builds a 0x58-byte arg block from two vectors, then forwards to sub_140e271e0 only when the held obj)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140e06f20: init-and-dispatch helper; builds a 0x58-byte arg block and forwards to sub_140e271e0 when a1->0x10 has a pending object.
-char GFxDrawingContext::DispatchPendingCommand(Struct_140e323a0* arg /* src: GUESS (low) */, void* a3__p, void* a4__p, int a5 /* src: GUESS (low) */, unsigned char a6 /* src: GUESS (low) */) {
+char GFxDrawingContext::DispatchPendingCommand(Struct_140e323a0* arg /* src: GUESS (low) */, void* a3__p, void* a4__p, int a5 /* src: GUESS (low) */, unsigned char displayFlags /* src: GUESS (low) */) {
     SKD_FN(140e06f20);
     Struct_140e06ae0* self /* src: GUESS (high) */ = (Struct_140e06ae0*)this;
-    __m128i* a3 /* src: GUESS (low) */ = (__m128i*)a3__p;
+    __m128i* source /* src: GUESS (low) */ = (__m128i*)a3__p;
     __m128i* a4 /* src: GUESS (low) */ = (__m128i*)a4__p;
     // the matrix is at +0x18 and the last qword at +0x54 in retail's frame: packed, with byte-wise vectors
 #pragma pack(push, 4)
@@ -129,10 +130,10 @@ char GFxDrawingContext::DispatchPendingCommand(Struct_140e323a0* arg /* src: GUE
             obj = (Struct_140e06f20_obj*)self->unk10;
         }
         alignas(16) Blk blk;  // src: GUESS (medium)
-        int a3Hi = *((int*)a3 + 5);  // src: GUESS (low)
-        blk.v17 = *a3;
+        int a3Hi = *((int*)source + 5);  // src: GUESS (low)
+        blk.v17 = *source;
         blk.v16[1] = 0;
-        blk.v18 = *((int*)a3 + 4);
+        blk.v18 = *((int*)source + 4);
         __m128i a4Lo = *a4;  // src: GUESS (low)
         blk.v16[2] = 0;
         blk.v19 = a3Hi;
@@ -143,7 +144,7 @@ char GFxDrawingContext::DispatchPendingCommand(Struct_140e323a0* arg /* src: GUE
         blk.v21 = a4Hi;
         blk.v22 = a5;
         (*(void (**)(char*, void**))(obj->unk00)->unk58)((char*)obj, blk.v16);
-        return GFxShapeBase_Display_271e0(self->unk10, blk.v16, a6, 0);
+        return GFxShapeBase_Display_271e0(self->unk10, blk.v16, displayFlags, 0);
     }
     return initResult;  // src: GUESS (low)
 }
@@ -158,27 +159,30 @@ void GFxDrawingContext::LineTo(float x /* src: GUESS (low) */, float y /* src: G
 }
 
 // sub_140e070a0  name: GFxDrawingContext::MoveTo  // src: LE_MAP (matched by hand, confidence: medium: body, callers; GFxDrawingContext::MoveTo: starts a new path at a point in the drawing's path packer; the drawing functions of a sprite call it)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e070a0: offsets pointer by +0x18, truncates two floats to int, and tail-calls sub_140e2b620
 void GFxDrawingContext::MoveTo(float x /* src: GUESS (medium) */, float y /* src: GUESS (medium) */) {
     SKD_FN(140e070a0);
-    Struct_140e06d70* a1 = (Struct_140e06d70*)this;
-    GFxPathPacker_SetMoveTo(&a1->unk18, x, y, 0);
+    Struct_140e06d70* context = (Struct_140e06d70*)this;
+    GFxPathPacker_SetMoveTo(&context->unk18, x, y, 0);
 }
 
 // sub_140e07220  name: GFxDrawingContext::GRenderer_ClearPointer18_Stub  // src: GUESS (confidence: low) (clears the pointer at +0x18 and returns 0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Clears offset +0x18 of the passed object and returns 0.
 uint64_t GFxDrawingContext::GRenderer_ClearPointer18_Stub() {
     SKD_FN(140e07220);
-    void* a1 = (void*)this;
-    *reinterpret_cast<uint64_t*>(static_cast<char*>(a1) + 0x18) = 0;
+    void* object = (void*)this;
+    *reinterpret_cast<uint64_t*>(static_cast<char*>(object) + 0x18) = 0;
     return 0;
 }
 
 // sub_140e074e0  name: GFxDrawingContext::fk09_ClearQword18  // src: GUESS (confidence: low) (zeroes a 64-bit field at +0x18 and returns 0; owning class unknown)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Clears the 64-bit field at +0x18 and returns 0.
 uint64_t GFxDrawingContext::fk09_ClearQword18() {
     SKD_FN(140e074e0);
-    Struct_140e074e0_a1* a1 = (Struct_140e074e0_a1*)this;
-    a1->unk18 = 0;
+    Struct_140e074e0_a1* object = (Struct_140e074e0_a1*)this;
+    object->unk18 = 0;
     return 0;
 }

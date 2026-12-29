@@ -32,7 +32,7 @@ struct BSTaskletData {
     uint8_t pad09[7];                         // 09  std::uint8_t [7]
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSTaskletData* DeletingDtor(unsigned int a2);       // sub_1403fb670
+    SKD_METHOD BSTaskletData* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1403fb670
 };
 
 static_assert(sizeof(BSTaskletData) == 0x10, "BSTaskletData layout");

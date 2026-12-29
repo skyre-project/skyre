@@ -36,6 +36,7 @@ __forceinline void CopyEntry(Entry* dst /* src: GUESS (medium) */, const Entry* 
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141096030(Table* t /* src: GUESS (high) */) {
     unsigned oldCap = t->capacity;  // src: GUESS (medium)
     Entry* old = t->entries;  // src: GUESS (medium)
@@ -83,9 +84,9 @@ extern "C" void sub_141096030(Table* t /* src: GUESS (high) */) {
                         } while (!fr);
                         t->freeCount = fc - 1;
                     }
-                    unsigned h2;  // src: GUESS (medium)
-                    BSCRC32_CRC_8Bytes(&h2, slot->key);
-                    Entry* home = &ents[h2 & (t->capacity - 1)];  // src: GUESS (medium)
+                    unsigned homeHash;  // src: GUESS (medium)
+                    BSCRC32_CRC_8Bytes(&homeHash, slot->key);
+                    Entry* home = &ents[homeHash & (t->capacity - 1)];  // src: GUESS (medium)
                     if (slot == home) {
                         CopyEntry(fr, old);
                         fr->next = slot->next;

@@ -73,6 +73,7 @@ struct alignas(16) FuncPtr {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_1405a9220(Struct_140575800* entry /* src: GUESS (medium) */, unsigned char useAltCallback /* src: GUESS (medium) */) {
     Struct_140593320* nodeData = entry->unk00;  // src: GUESS (medium)
     int nodeType = nodeData->unk18;  // src: GUESS (medium)
@@ -94,24 +95,24 @@ extern "C" char sub_1405a9220(Struct_140575800* entry /* src: GUESS (medium) */,
         const void* s = nodeData->unk08;  // src: GUESS (medium)
         if (!s)
             s = def;
-        StrObj s1(s);  // src: GUESS (medium)
-        FuncPtr fp1;  // src: GUESS (medium)
-        FuncPtr fp2;  // src: GUESS (medium)
-        fp1.zero = 0;
+        StrObj nameStr(s);  // src: GUESS (medium)
+        FuncPtr callbackFn;  // src: GUESS (medium)
+        FuncPtr callbackCopy;  // src: GUESS (medium)
+        callbackFn.zero = 0;
         void* cb;  // src: GUESS (medium)
         unsigned code;  // src: GUESS (medium)
         if (useAltCallback) {
-            fp1.fn = (void*)&BSPlatform_BSBethesdaPlatform_UpdateContentPreference_552b0;
-            cb = &fp1;
+            callbackFn.fn = (void*)&BSPlatform_BSBethesdaPlatform_UpdateContentPreference_552b0;
+            cb = &callbackFn;
             code = 0xCF;
         } else {
-            fp1.fn = (void*)&BSPlatform_BSBethesdaPlatform_UpdateContentPreference_55380;
-            fp2 = fp1;
-            cb = &fp2;
+            callbackFn.fn = (void*)&BSPlatform_BSBethesdaPlatform_UpdateContentPreference_55380;
+            callbackCopy = callbackFn;
+            cb = &callbackCopy;
             code = 0xD0;
         }
-        if (s1.str)
-            def = s1.str;
+        if (nameStr.str)
+            def = nameStr.str;
         BNETRequester_StartRequest_f4380((void*)g_pRequester, code, def, cb);
     } else {
         // Collect the converted string id into a vector and report it through sub_1415bb460.
@@ -120,8 +121,8 @@ extern "C" char sub_1405a9220(Struct_140575800* entry /* src: GUESS (medium) */,
         if (!s)
             s = str_Empty_19;
         {
-            StrObj s2(s);  // src: GUESS (medium)
-            vec.push_back((unsigned long long)sub_1405869a0(&s2));
+            StrObj idStr(s);  // src: GUESS (medium)
+            vec.push_back((unsigned long long)sub_1405869a0(&idStr));
             sub_1415bb460(3, &vec, 0xFFFFFFF8u);
         }
     }

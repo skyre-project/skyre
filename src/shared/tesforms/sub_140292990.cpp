@@ -128,6 +128,7 @@ __forceinline bool bit_test(unsigned v, int shift) {
 }  // namespace
 
 // self is the cell's raw grid/hash state; offsets below index into it directly
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140292990(Struct_140291f50* self /* src: GUESS (medium) */, short gridX /* src: GUESS (medium) */, unsigned short gridY /* src: GUESS (medium) */) {
     char dummy_a8;
     TagScope tag(0x6B);
@@ -138,21 +139,21 @@ extern "C" void sub_140292990(Struct_140291f50* self /* src: GUESS (medium) */, 
         int key_slot = key;
         NiPointer sp;
 
-        unsigned h1;
-        BSCRC32_CRC_4Bytes(&h1, key);
-        Entry24* t1 = (Entry24*)self->unkC0;
-        if (t1) {
-            Entry24* e = t1 + (h1 & (self->unkA4 - 1));
+        unsigned taskHash;
+        BSCRC32_CRC_4Bytes(&taskHash, key);
+        Entry24* taskBuckets = (Entry24*)self->unkC0;
+        if (taskBuckets) {
+            Entry24* e = taskBuckets + (taskHash & (self->unkA4 - 1));
             if (e->next != nullptr) {
                 Entry24* sentinel1 = (Entry24*)self->unkB0;
                 for (;;) {
                     if (e->key == key) {
-                        IOTask* v13 = (IOTask*)e->val;
-                        if (v13) {
-                            _InterlockedIncrement((volatile long*)&v13->refCount);
-                            sp.p = v13;
+                        IOTask* ioTask = (IOTask*)e->val;
+                        if (ioTask) {
+                            _InterlockedIncrement((volatile long*)&ioTask->refCount);
+                            sp.p = ioTask;
                             BSTHashMap_Erase_951b0((char*)&self->unk98[0], &key_slot);
-                            BSTaskManager_CancelTask(pIOManager, (long long*)v13, 0, 0);
+                            BSTaskManager_CancelTask(pIOManager, (long long*)ioTask, 0, 0);
                             key = key_slot;
                         }
                         break;
@@ -166,11 +167,11 @@ extern "C" void sub_140292990(Struct_140291f50* self /* src: GUESS (medium) */, 
 
         LockGuard lg((volatile unsigned long*)&self->unk90[0]);
 
-        unsigned h2;
-        BSCRC32_CRC_4Bytes(&h2, key);
-        Entry24* t2 = (Entry24*)self->unkF0;
-        if (t2) {
-            Entry24* e = t2 + (h2 & (self->unkD4 - 1));
+        unsigned gridHash;
+        BSCRC32_CRC_4Bytes(&gridHash, key);
+        Entry24* gridBuckets = (Entry24*)self->unkF0;
+        if (gridBuckets) {
+            Entry24* e = gridBuckets + (gridHash & (self->unkD4 - 1));
             if (e->next != nullptr) {
                 Entry24* prev = nullptr;
                 while (e->key != key) {
@@ -201,15 +202,15 @@ extern "C" void sub_140292990(Struct_140291f50* self /* src: GUESS (medium) */, 
                 }
                 ++self->unkD8;
 
-                unsigned h3;
-                BSCRC32_CRC_4Bytes(&h3, key);
-                Entry24* t3 = (Entry24*)self->unk88;
-                if (t3) {
-                    Entry24* e3 = t3 + (h3 & (self->unk6C - 1));
-                    if (e3->next != nullptr) {
+                unsigned refListHash;
+                BSCRC32_CRC_4Bytes(&refListHash, key);
+                Entry24* refListBuckets = (Entry24*)self->unk88;
+                if (refListBuckets) {
+                    Entry24* entry = refListBuckets + (refListHash & (self->unk6C - 1));
+                    if (entry->next != nullptr) {
                         for (;;) {
-                            if (e3->key == key) {
-                                unsigned* arr = (unsigned*)e3->val;
+                            if (entry->key == key) {
+                                unsigned* arr = (unsigned*)entry->val;
                                 if (arr) {
                                     SubScope ss(&dummy_a8);
                                     TESObjectCELL* skyCell = worldSpace->GetSkyCell();  // src: GUESS (high) (callee name GetSkyCell)
@@ -242,8 +243,8 @@ extern "C" void sub_140292990(Struct_140291f50* self /* src: GUESS (medium) */, 
                                 }
                                 break;
                             }
-                            e3 = e3->next;
-                            if (e3 == (Entry24*)self->unk78)
+                            entry = entry->next;
+                            if (entry == (Entry24*)self->unk78)
                                 break;
                         }
                     }

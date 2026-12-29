@@ -69,7 +69,7 @@ struct BSEventOnDeactivateModifier : public hkbModifier {
     SKD_METHOD void Deactivate(Struct_140bb75c0* arContext /* name src: FO4_PDB */);     // sub_140bb75c0
     SKD_METHOD void* Clone();                           // sub_140bb7690
     SKD_METHOD bool isValid(Opaque_140bb76e0_warnSink* warnSink /* src: GUESS (low) */, void* warnMsg /* src: GUESS (low) */, Opaque_140bb76e0_extra* extra /* src: GUESS (low) */);          // sub_140bb76e0
-    SKD_METHOD BSEventOnDeactivateModifier* DeletingDtor(unsigned int a2);       // sub_140bb77a0
+    SKD_METHOD BSEventOnDeactivateModifier* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140bb77a0
     SKD_METHOD BSEventOnDeactivateModifier* Construct_140bb7720(BSEventOnDeactivateModifier* arToCopy /* name src: FO4_PDB */); // sub_140bb7720
 };
 

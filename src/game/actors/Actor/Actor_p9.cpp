@@ -930,6 +930,7 @@ float Actor::ComputeClampedActorValueCurve(float x /* src: GUESS (medium) */) {
 }
 
 // sub_1405606e0  name: CombatController::CheckShouldUpdate  // src: LE_MAP (?CheckShouldUpdate@CombatController@@QAE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1405606e0: validity predicate over a1's cached object; releases a temp ref on exit.
 unsigned char Actor::IsValidForAIProcessing() {
     SKD_FN(1405606e0);
@@ -937,22 +938,22 @@ unsigned char Actor::IsValidForAIProcessing() {
     char* heldRef = 0;  // src: GUESS (medium) (temp ref released by RefRel on exit)
     Actor* obj;  // src: GUESS (medium) (object whose state is checked)
     unsigned refCount;  // src: GUESS (medium) (handle value or 0)
-    // splitlocal_fix: retail stack record rsp+0x28..0x38 {v8 +0x0, v9 +0x8} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x28..0x38 {tempRef +0x0, resolvedPtr +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v8[0x8 + 0x10];
     using slf_v8_t0 = char*;
-    slf_v8_t0& v8 = *reinterpret_cast<slf_v8_t0*>(slf_v8 + 0x8 + 0x0);
-    static_assert(sizeof(slf_v8_t0) <= 0x8, "splitlocal_fix: v8 overruns its retail slot");
+    slf_v8_t0& tempRef = *reinterpret_cast<slf_v8_t0*>(slf_v8 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v8_t0) <= 0x8, "splitlocal_fix: tempRef overruns its retail slot");
     using slf_v8_t1 = char*;
-    slf_v8_t1& v9 = *reinterpret_cast<slf_v8_t1*>(slf_v8 + 0x8 + 0x8);
-    static_assert(sizeof(slf_v8_t1) <= 0x8, "splitlocal_fix: v9 overruns its retail slot");
-    // splitlocal_fix: retail stack record rsp+0x38..0x48 {v10 +0x0, v11 +0x8} as ONE object (were separate locals)
+    slf_v8_t1& resolvedPtr = *reinterpret_cast<slf_v8_t1*>(slf_v8 + 0x8 + 0x8);
+    static_assert(sizeof(slf_v8_t1) <= 0x8, "splitlocal_fix: resolvedPtr overruns its retail slot");
+    // splitlocal_fix: retail stack record rsp+0x38..0x48 {handleBits +0x0, directPtr +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v10[0x8 + 0x10];
     using slf_v10_t0 = unsigned;
-    slf_v10_t0& v10 = *reinterpret_cast<slf_v10_t0*>(slf_v10 + 0x8 + 0x0);
-    static_assert(sizeof(slf_v10_t0) <= 0x8, "splitlocal_fix: v10 overruns its retail slot");
+    slf_v10_t0& handleBits = *reinterpret_cast<slf_v10_t0*>(slf_v10 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v10_t0) <= 0x8, "splitlocal_fix: handleBits overruns its retail slot");
     using slf_v10_t1 = char*;
-    slf_v10_t1& v11 = *reinterpret_cast<slf_v10_t1*>(slf_v10 + 0x8 + 0x8);
-    static_assert(sizeof(slf_v10_t1) <= 0x8, "splitlocal_fix: v11 overruns its retail slot");
+    slf_v10_t1& directPtr = *reinterpret_cast<slf_v10_t1*>(slf_v10 + 0x8 + 0x8);
+    static_assert(sizeof(slf_v10_t1) <= 0x8, "splitlocal_fix: directPtr overruns its retail slot");
     unsigned flags;  // src: GUESS (low) (object flag word at +0xC8)
 
     // Non-zero flag at +0xC8 selects the directly cached object at +0xD0; otherwise resolve via the handle.
@@ -963,16 +964,16 @@ unsigned char Actor::IsValidForAIProcessing() {
         refCount = this->_refCount;
         obj = 0;
     }
-    v10 = refCount;
-    v11 = (char*)obj;
-    v8 = 0;
+    handleBits = refCount;
+    directPtr = (char*)obj;
+    tempRef = 0;
     if (refCount) {
-        ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&v10, &v8);  // resolve handle; v8 receives a temp ref
-        heldRef = v8;
-        obj = (Actor*)v8;
-        v9 = v8;
+        ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handleBits, &tempRef);  // resolve handle; tempRef receives a temp ref
+        heldRef = tempRef;
+        obj = (Actor*)tempRef;
+        resolvedPtr = tempRef;
     } else {
-        v9 = (char*)obj;
+        resolvedPtr = (char*)obj;
     }
 
     // Any failed check below marks the object as not valid for AI processing.
@@ -1016,6 +1017,7 @@ void Actor::RefreshPendingReevaluation() {
 }
 
 // sub_140562bb0  name: CombatController::CheckAim  // src: LE_MAP (?CheckAim@CombatController@@QBE_NABVNiPoint3@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 5.2)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140562bb0: resolve two ref-counted handles from object fields, call sub_1408689e0, release refs, return bool.
 bool Actor::HasLineOfSightToCombatTarget(long long unkArg /* src: GUESS (low) */) {
     SKD_FN(140562bb0);
@@ -1034,12 +1036,12 @@ bool Actor::HasLineOfSightToCombatTarget(long long unkArg /* src: GUESS (low) */
         firstCount = this->_refCount;
         firstObj = 0;
     }
-    Handle_140562bb0 h1 = {firstCount, (char*)firstObj};  // src: GUESS (medium)
-    RefGuard_140562bb0 g14 = {0};  // src: GUESS (medium)
+    Handle_140562bb0 firstHandle = {firstCount, (char*)firstObj};  // src: GUESS (medium)
+    RefGuard_140562bb0 firstGuard = {0};  // src: GUESS (medium)
     if (firstCount) {
         // BSPointerHandle::get: resolves the first handle to a ref-counted object.
-        ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)((unsigned*)&h1, &g14.p);
-        firstObj = (Actor*)g14.p;
+        ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)((unsigned*)&firstHandle, &firstGuard.p);
+        firstObj = (Actor*)firstGuard.p;
         isPtrMode = this->actorState1.lifeState;
     }
 
@@ -1052,10 +1054,10 @@ bool Actor::HasLineOfSightToCombatTarget(long long unkArg /* src: GUESS (low) */
         secondCount = *(uint32_t*)&this->unk0C;
         secondObj = 0;
     }
-    Handle_140562bb0 h2 = {secondCount, (char*)secondObj};  // src: GUESS (medium)
+    Handle_140562bb0 secondHandle = {secondCount, (char*)secondObj};  // src: GUESS (medium)
     char* secondOut = 0;  // src: GUESS (medium)
     if (secondCount) {
-        ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)((unsigned*)&h2, &secondOut);
+        ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)((unsigned*)&secondHandle, &secondOut);
         secondRef = secondOut;
         secondObj = (Struct_140562bb0_secondObj*)secondOut;
     }

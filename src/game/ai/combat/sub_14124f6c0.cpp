@@ -24,24 +24,25 @@ extern "C" bool sub_1411f27c0(void* a1, void* a2, float a3, float a4);
 extern "C" float DAT_1420d4d68;  // setting values (128.0 / -16.0)
 extern "C" float DAT_1420d4d80;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_14124f6c0(Struct_14124b080* ctx /* src: GUESS (low) */, unsigned short* idxA /* src: GUESS (medium) */, unsigned short* idxB /* src: GUESS (medium) */, unsigned short* idxC /* src: GUESS (medium) */) {
     float* vertBase = (float*)ctx->navmesh->vertices.data;  // src: GUESS (medium) vertex array base
     float vA[3], vB[3], vC[3], recPos[3], centroid[4];  // src: GUESS (medium) triangle corners, record vertex, centroid
     float dz;  // src: GUESS (medium) height offset from sub_1411fa5f0
-    unsigned vi0 = *idxA;  // src: GUESS (low)
-    vA[0] = vertBase[3 * vi0];
-    vA[1] = vertBase[3 * vi0 + 1];
-    vA[2] = vertBase[3 * vi0 + 2];
+    unsigned vertIdxA = *idxA;  // src: GUESS (low)
+    vA[0] = vertBase[3 * vertIdxA];
+    vA[1] = vertBase[3 * vertIdxA + 1];
+    vA[2] = vertBase[3 * vertIdxA + 2];
     vertBase = (float*)ctx->navmesh->vertices.data;
-    unsigned vi1 = *idxB;  // src: GUESS (low)
-    vB[0] = vertBase[3 * vi1];
-    vB[1] = vertBase[3 * vi1 + 1];
-    vB[2] = vertBase[3 * vi1 + 2];
+    unsigned vertIdxB = *idxB;  // src: GUESS (low)
+    vB[0] = vertBase[3 * vertIdxB];
+    vB[1] = vertBase[3 * vertIdxB + 1];
+    vB[2] = vertBase[3 * vertIdxB + 2];
     vertBase = (float*)ctx->navmesh->vertices.data;
-    unsigned vi2 = *idxC;  // src: GUESS (low)
-    vC[0] = vertBase[3 * vi2];
-    vC[1] = vertBase[3 * vi2 + 1];
-    vC[2] = vertBase[3 * vi2 + 2];
+    unsigned vertIdxC = *idxC;  // src: GUESS (low)
+    vC[0] = vertBase[3 * vertIdxC];
+    vC[1] = vertBase[3 * vertIdxC + 1];
+    vC[2] = vertBase[3 * vertIdxC + 2];
     centroid[0] = ((vB[0] + vA[0]) + vC[0]) * 0.33333001f;
     centroid[1] = ((vB[1] + vA[1]) + vC[1]) * 0.33333001f;
     centroid[2] = ((vB[2] + vA[2]) + vC[2]) * 0.33333001f;

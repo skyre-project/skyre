@@ -62,7 +62,7 @@ struct MainMenu : public IMenu, public BSTEventSinkT<BSSystemEvent>, public BSTE
     SKD_METHOD void Destruct();                         // sub_140957fd0
     SKD_METHOD unsigned ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) */); // sub_140959f90
     SKD_METHOD void ProcessStartButtonPress();          // sub_14095c490
-    SKD_METHOD MainMenu* DeletingDtor(unsigned int a2);       // sub_14095e400
+    SKD_METHOD MainMenu* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14095e400
     static SKD_METHOD void DoLoadDLCPlugins();          // sub_140959770
     virtual SKD_METHOD BSEventNotifyControl ProcessEvent(const BSSystemEvent* event_ /* src: GUESS (medium) */, BSTEventSourceT<BSSystemEvent>* a_eventSource) override; // base BSTEventSink<BSSystemEvent> at 30, slot 001  sub_140958340
     SKD_METHOD long long Call(Struct_14095b130* params /* src: GUESS (medium) */); // sub_14095b130

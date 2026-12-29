@@ -119,9 +119,9 @@ struct StructArrayImplementation__Object {
     SKD_METHOD long long ForwardToChild(void* key /* src: GUESS (low) */, Opaque_140c5ff50_extra* extra /* src: GUESS (low) */); // sub_140c5ff50
     SKD_METHOD int ContainsKey(__int64 context /* src: GUESS (low) */); // sub_140c611c0
     SKD_METHOD long long ForEachElement(long long value /* src: GUESS (low) */, Opaque_140c61780_ctx* ctx /* src: GUESS (low) */); // sub_140c61780
-    SKD_METHOD long long assign_140c5ff00(void* a2__p, volatile uint16_t a3); // sub_140c5ff00
+    SKD_METHOD long long assign_140c5ff00(void* a2__p, volatile uint16_t inFlags /* src: GUESS (low) */); // sub_140c5ff00
     SKD_METHOD void getClass();                         // sub_140c60930
-    SKD_METHOD uint64_t getMemberName(int a2);          // sub_140c60e20
+    SKD_METHOD uint64_t getMemberName(int memberIndex /* src: GUESS (medium) */);          // sub_140c60e20
 };
 
 static_assert(sizeof(StructArrayImplementation__Object) == 0x20, "StructArrayImplementation__Object layout");

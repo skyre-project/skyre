@@ -1037,7 +1037,7 @@ long long CombatBehaviorTreeCreateContextNodeBase::Exit_CombatBehaviorContextBlo
 }
 
 // sub_140881ca0  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextBlock>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatBehaviorTreeCreateContextNodeBase@VCombatBehaviorContextBlock@@@@UBEXPAVCombatBehaviorThread@@PAVBGSLoadFormBuffer@@@Z, matched by vtable slot 0x7 of ?$CombatBehaviorTreeCreateContextNodeBase@VCombatBehaviorContextBlock@@)
-__int64 CombatBehaviorTreeCreateContextNodeBase::LoadGame(__int64 a2, BGSLoadGameBuffer* a3) {
+__int64 CombatBehaviorTreeCreateContextNodeBase::LoadGame(__int64 thread /* src: GUESS (low) */, BGSLoadGameBuffer* stream /* src: GUESS (low) */) {
     SKD_FN(140881ca0);
     union {
         __m128i x;
@@ -1048,16 +1048,16 @@ __int64 CombatBehaviorTreeCreateContextNodeBase::LoadGame(__int64 a2, BGSLoadGam
     } ref;  // src: GUESS (medium)
     __m128i saved;  // src: GUESS (medium)
     char buf[24];  // src: GUESS (medium)
-    Struct_140881ca0_self* self = (Struct_140881ca0_self*)a2;
-    ByteBuffer_ReserveAdvance((void**)a2, (void**)&ref, 0x48);
+    Struct_140881ca0_self* self = (Struct_140881ca0_self*)thread;
+    ByteBuffer_ReserveAdvance((void**)thread, (void**)&ref, 0x48);
     unsigned off = ref.s.off;  // src: GUESS (medium)
     sub_1408b79e0(*(char**)self + off);
     CellRefRecordEntry* base = 0;  // src: GUESS (medium)
     if (ref.s.p)
         base = (CellRefRecordEntry*)(*(char**)ref.s.p + off);
-    CombatBehaviorContextMelee_LoadGame((char*)base, a3);
+    CombatBehaviorContextMelee_LoadGame((char*)base, stream);
     saved = _mm_loadu_si128((__m128i*)&self->unk128);
-    Struct_14055f110* result = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)a2, (void**)buf, 0x10);  // src: GUESS (medium)
+    Struct_14055f110* result = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)thread, (void**)buf, 0x10);  // src: GUESS (medium)
     char* dst = 0;  // src: GUESS (medium)
     if (result->unk00)
         dst = *(char**)result->unk00 + result->unk08;
@@ -1296,6 +1296,7 @@ CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase
 }
 
 // sub_1408a75f0  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextFlee>::Exit  // src: LE_MAP (?Exit@?$CombatBehaviorTreeCreateContextNodeBase@VCombatBehaviorContextFlee@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x3 of ?$CombatBehaviorTreeCreateContextNodeBase@VCombatBehaviorContextFlee@@ +1 more)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1408a75f0: pops a 16-byte state and a refcounted pointer from the stream buffer.
 void CombatBehaviorTreeCreateContextNodeBase::Exit_CombatBehaviorContextFlee(CombatBehaviorThread* buffer__p /* src: GUESS (medium) */) {
     CombatBehaviorThread* buffer = buffer__p;
@@ -1308,10 +1309,10 @@ void CombatBehaviorTreeCreateContextNodeBase::Exit_CombatBehaviorContextFlee(Com
 
         Struct_1408a75f0_tls* tls = (Struct_1408a75f0_tls*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
         Struct_1408a75f0_ctx* ctx = tls->unk6A0;  // src: GUESS (low)
-        Struct_1408a75f0_p1* p1 = ctx->unk158;  // src: GUESS (low)
-        Struct_1408a75f0_p2* p2 = p1->unk20;  // src: GUESS (low)
-        Struct_1408a75f0_p3* p3 = p2->unk08;  // src: GUESS (low)
-        p3->unk04 = 0;
+        Struct_1408a75f0_p1* contextRecord = ctx->unk158;  // src: GUESS (low)
+        Struct_1408a75f0_p2* recordOwner = contextRecord->unk20;  // src: GUESS (low)
+        Struct_1408a75f0_p3* ownerSlot = recordOwner->unk08;  // src: GUESS (low)
+        ownerSlot->unk04 = 0;
 
         uint32_t refOffset = buffer->stack.size - 8;  // src: GUESS (medium)
         NiRefObject* rc = (NiRefObject*)*(char**)(buffer->stack.buffer + refOffset);  // src: GUESS (medium) refcounted object
@@ -1821,17 +1822,17 @@ CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase
 }
 
 // sub_1408d1f20  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextShout>::Exit  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of CombatBehaviorTreeNode; 69 of 69 other functions with a known name in this slot have it; the LE vtable of the class too)
-long long CombatBehaviorTreeCreateContextNodeBase::Exit(long long* a2 /* src: GUESS (low) */) {
+long long CombatBehaviorTreeCreateContextNodeBase::Exit(long long* thread /* src: GUESS (low) */) {
     SKD_FN(1408d1f20);
     // Pops a 0x28-byte record: the 16 bytes at the top are saved, the callee runs, then the record is written back at +0x128.
-    unsigned int offset = ((Struct_1408d1f20_a2*)a2)->unk0C - 0x10;  // src: GUESS (medium)
-    char* buffer = (char*)a2[0];  // src: GUESS (medium)
+    unsigned int offset = ((Struct_1408d1f20_a2*)thread)->unk0C - 0x10;  // src: GUESS (medium)
+    char* buffer = (char*)thread[0];  // src: GUESS (medium)
     __m128 saved = _mm_loadu_ps((float*)(buffer + offset));  // src: GUESS (medium)
-    ((Struct_1408d1f20_a2*)a2)->unk0C = offset;
+    ((Struct_1408d1f20_a2*)thread)->unk0C = offset;
     // Callee is CombatBehaviorTreeCreateContextNodeBase::ReleaseReferences (sub_1408b4260).
     long long status = CombatBehaviorTreeCreateContextNodeBase_ReleaseReferences(buffer + (unsigned long long)(unsigned int)(offset - 0x28));  // src: GUESS (medium)
-    ((Struct_1408d1f20_a2*)a2)->unk0C -= 0x28;
-    _mm_storeu_ps(&((Struct_1408d1f20_a2*)a2)->unk128, saved);
+    ((Struct_1408d1f20_a2*)thread)->unk0C -= 0x28;
+    _mm_storeu_ps(&((Struct_1408d1f20_a2*)thread)->unk128, saved);
     return status;  // src: GUESS (low)
 }
 

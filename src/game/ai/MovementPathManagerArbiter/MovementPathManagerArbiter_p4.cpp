@@ -129,6 +129,7 @@ void MovementPathManagerArbiter::Update_1411d4650(Opaque_1411d4650_arg* arg /* s
 }
 
 // sub_1411d4a80  name: MovementPathManagerArbiter::SetCurrentPath  // src: FO4_PDB (order: between 1411d45f0 and 1411d59a0; position, no other candidate close, 1 direct neighbour paired; FO4 size 477, here 419)
+// locals: src: GUESS (confidence: low) (named from their use)
 long long MovementPathManagerArbiter::SetCurrentPath(volatile long** pathRef /* src: GUESS (medium) */) {
     SKD_FN(1411d4a80);
     volatile long* newRef = *pathRef;  // src: GUESS (medium)
@@ -166,31 +167,31 @@ long long MovementPathManagerArbiter::SetCurrentPath(volatile long** pathRef /* 
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             volatile Struct_1411d4a80_msg* msg = (Struct_1411d4a80_msg*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
-            // splitlocal_fix: retail stack record rsp+0x60..0x70 {v15 +0x0, v16 +0x8} as ONE object (were separate locals)
+            // splitlocal_fix: retail stack record rsp+0x60..0x70 {postRef +0x0, msgSlot +0x8} as ONE object (were separate locals)
             alignas(16) unsigned char slf_v15[0x0 + 0x10];  // src: GUESS (low)
             using slf_v15_t0 = volatile long*;
-            slf_v15_t0& v15 = *reinterpret_cast<slf_v15_t0*>(slf_v15 + 0x0 + 0x0);  // src: GUESS (low)
-            static_assert(sizeof(slf_v15_t0) <= 0x8, "splitlocal_fix: v15 overruns its retail slot");
+            slf_v15_t0& postRef = *reinterpret_cast<slf_v15_t0*>(slf_v15 + 0x0 + 0x0);  // src: GUESS (low)
+            static_assert(sizeof(slf_v15_t0) <= 0x8, "splitlocal_fix: postRef overruns its retail slot");
             using slf_v15_t1 = volatile long*;
-            slf_v15_t1& v16 = *reinterpret_cast<slf_v15_t1*>(slf_v15 + 0x0 + 0x8);  // src: GUESS (low)
-            static_assert(sizeof(slf_v15_t1) <= 0x8, "splitlocal_fix: v16 overruns its retail slot");
-            v16 = &msg->unk00;
+            slf_v15_t1& msgSlot = *reinterpret_cast<slf_v15_t1*>(slf_v15 + 0x0 + 0x8);  // src: GUESS (low)
+            static_assert(sizeof(slf_v15_t1) <= 0x8, "splitlocal_fix: msgSlot overruns its retail slot");
+            msgSlot = &msg->unk00;
             if (msg) {
                 MovementMessagePathEvent_ctor((void*)msg, &this->request);
                 *(void**)msg = MovementMessageNewPath_vftable;
             } else {
                 msg = nullptr;
             }
-            v16 = &msg->unk00;
+            msgSlot = &msg->unk00;
             if (msg)
                 _InterlockedIncrement((volatile long*)&msg->unk08);
-            v15 = &msg->unk00;
+            postRef = &msg->unk00;
             if (msg)
                 _InterlockedIncrement((volatile long*)&msg->unk08);
-            ret = ((long long (*)(void*, volatile long**))(*(const IMovementMessageInterface_vtbl**)driver)->PostMessage)(driver, &v15);
-            volatile long* sent = v15;  // src: GUESS (low)
-            if (v15) {
-                ret = _InterlockedExchangeAdd((volatile long*)((Struct_1411d4a80_v15*)v15)->unk08, -1);
+            ret = ((long long (*)(void*, volatile long**))(*(const IMovementMessageInterface_vtbl**)driver)->PostMessage)(driver, &postRef);
+            volatile long* sent = postRef;  // src: GUESS (low)
+            if (postRef) {
+                ret = _InterlockedExchangeAdd((volatile long*)((Struct_1411d4a80_v15*)postRef)->unk08, -1);
                 if ((int)ret == 1)
                     ((PolymorphicObject*)sent)->DeletingDtor(1);
             }

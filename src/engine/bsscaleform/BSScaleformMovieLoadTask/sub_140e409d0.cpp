@@ -31,6 +31,7 @@ static __forceinline bool More(char* parser /* src: GUESS (medium) */) {
     return (unsigned long long)((ScaleformXmlLexerState*)parser)->buffer < ((ScaleformXmlLexerState*)parser)->unk20;
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_140e409d0(ScaleformXmlLexerState* parser /* src: GUESS (medium) */) {
     int state = parser->unk08;  // src: GUESS (medium) current state code
     if (state == 1)
@@ -139,10 +140,10 @@ LABEL_23:
                                     n = cdataMatch;
                                 cdataMatch = n;
                             } else if (c == 0x3E) {
-                                int n2 = 3;  // src: GUESS (low)
+                                int newMatch = 3;  // src: GUESS (low)
                                 if (cdataMatch != 2)
-                                    n2 = cdataMatch;
-                                cdataMatch = n2;
+                                    newMatch = cdataMatch;
+                                cdataMatch = newMatch;
                             } else {
                                 cdataMatch = 0;
                                 if (!c)

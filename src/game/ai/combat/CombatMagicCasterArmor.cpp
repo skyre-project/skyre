@@ -320,25 +320,26 @@ bool CombatMagicCasterArmor::CheckShouldEquip(CombatController* apCombatControll
 }
 
 // sub_1408371b0  name: CombatMagicCasterArmor::CheckStopCast  // src: COMMONLIB (slot 0x7 of CombatMagicCaster: virtual bool CheckStopCast(CombatController* a_combatController); class CombatMagicCasterArmor by the exe's RTTI, vtbl_14194bcf0+0x38)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408371b0: are the two targets of the combat record too close together (surface distance <= 0) or farther apart than the
 // setting 0x1420a2f08 plus that distance. From the retail asm (2026-11-25); it was a trap stub (entry of the table 0x14194bd28).
 bool CombatMagicCasterArmor::CheckStopCast(CombatController* rec /* src: GUESS (low) */) {
     SKD_FN(1408371b0);  // src: GUESS (confidence: medium) (read off the code: class CombatMagicCasterArmor)
     int byPointer = rec->cacheCount;  // src: GUESS (medium) the record holds pointers (+0xd0, +0xd8) instead of handles (+0x28, +0x2c)
 
-    unsigned h1 = byPointer ? 0 : rec->attackerHandle;
+    unsigned firstHandle = byPointer ? 0 : rec->attackerHandle;
     Actor* first = (Actor*)(byPointer ? (char*)rec->cachedAttacker : nullptr);  // src: GUESS (medium)
     RefGuard_1408371b0 ref1;
-    if (h1) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h1, &ref1.p);
+    if (firstHandle) {
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&firstHandle, &ref1.p);
         first = (Actor*)ref1.p;
     }
 
-    unsigned h2 = byPointer ? 0 : rec->targetHandle;
+    unsigned secondHandle = byPointer ? 0 : rec->targetHandle;
     Actor* second = (Actor*)(byPointer ? (char*)rec->cachedTarget : nullptr);  // src: GUESS (medium)
     RefGuard_1408371b0 ref2;
-    if (h2) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h2, &ref2.p);
+    if (secondHandle) {
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&secondHandle, &ref2.p);
         second = (Actor*)ref2.p;
     }
 

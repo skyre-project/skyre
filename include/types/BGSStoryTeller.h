@@ -57,7 +57,7 @@ struct BGSStoryTeller : public BSTSingletonSDM, public BSTEventSink {
     SKD_METHOD int BeginStartUpQuest(TESQuest* apQuest /* name src: FO4_PDB */); // sub_14053aa50
     SKD_METHOD unsigned long UpdateRunningQuests(char* a2); // sub_14053ad40
     SKD_METHOD void* ShutDownQuestHelper(void* obj /* src: GUESS (medium) */); // sub_14053c260
-    SKD_METHOD BGSStoryTeller* DeletingDtor(unsigned int a2);       // sub_14053d110
+    SKD_METHOD BGSStoryTeller* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14053d110
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (high) */);     // sub_14053b7b0
     static SKD_METHOD void* StartUpQuests();            // sub_14053bcf0
     __declspec(noinline) void AddStoryEvent(Struct_14053a2a0* aStoryEvent /* name src: FO4_PDB */);      // sub_14053a2a0
@@ -69,7 +69,7 @@ struct BGSStoryTeller : public BSTSingletonSDM, public BSTEventSink {
     SKD_METHOD void Destruct();                         // sub_14053a0c0
     SKD_METHOD BGSStoryTeller* Construct_140539f70();   // sub_140539f70
     SKD_METHOD void BeginShutDownQuest(void* obj);      // sub_14053ab80
-    SKD_METHOD void SaveGame(BGSSaveGameBuffer* a2);    // sub_14053b480
+    SKD_METHOD void SaveGame(BGSSaveGameBuffer* buffer /* src: GUESS (high) */);    // sub_14053b480
     SKD_METHOD void Revert();                           // sub_14053baf0
     SKD_METHOD long long AddWaitingStageForQuest(unsigned stageKey /* src: GUESS (medium) */, unsigned waitFirst /* src: GUESS (medium) */, unsigned waitSecond /* src: GUESS (medium) */); // sub_14053c0c0
     SKD_METHOD void RemoveWaitingStageForQuest(unsigned int auiQuestID /* name src: FO4_PDB */, int auiStageID /* name src: FO4_PDB */, int auiStageItemID /* name src: FO4_PDB */); // sub_14053c370

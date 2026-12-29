@@ -28,6 +28,7 @@ extern "C" char BSFaceGenKeyframeMultiple_SetTimer(BSFaceGenKeyframeMultiple* se
 extern "C" void sub_140426ca0(float time /* src: GUESS (low) */, const void* self /* src: GUESS (medium) */, const void* containerA2 /* src: GUESS (low) */, void* entry /* src: GUESS (medium) */);
 extern "C" void BSFaceGenKeyframeList_Insert(float time /* src: GUESS (low) */, const void* self /* src: GUESS (medium) */, void* containerA3 /* src: GUESS (low) */, void* keyframe /* src: GUESS (medium) */);  // 140426df0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140422e90(BSFaceGenKeyframeMultiple* self, Struct_140422e90_containerA2* containerA2 /* src: GUESS (low) */, Struct_140422e90_containerA2* containerA3 /* src: GUESS (low) */) {
     if (!self || !containerA2->unk10)
         return 0;
@@ -52,19 +53,19 @@ extern "C" char sub_140422e90(BSFaceGenKeyframeMultiple* self, Struct_140422e90_
         it++;
     }
     BSFaceGenKeyframeMultiple_SetTimer(self, savedTimer);
-    char** it2;  // src: GUESS (low)
+    char** secondIt;  // src: GUESS (low)
     if (containerA2->unk10)
-        it2 = (char**)containerA2->unk00;
+        secondIt = (char**)containerA2->unk00;
     else
-        it2 = 0;
+        secondIt = 0;
     float accumTime = self->timer;  // src: GUESS (low)
     // pass 2: accumulate over containerA2 and dispatch through each entry's keyframe vfuncs
     for (;;) {
         unsigned count = containerA2->unk10;  // src: GUESS (low)
         char** end2 = count ? (char**)containerA2->unk00 + count : 0;  // src: GUESS (low)
-        if (it2 == end2)
+        if (secondIt == end2)
             break;
-        Struct_140422e90_entry* entry = (Struct_140422e90_entry*)*it2;  // src: GUESS (medium)
+        Struct_140422e90_entry* entry = (Struct_140422e90_entry*)*secondIt;  // src: GUESS (medium)
         if (entry) {
             char* keyframe = (char*)(*(void* (**)(char*))(*(char**)entry + 0x28))((char*)entry);  // src: GUESS (low)
             if (keyframe) {
@@ -73,7 +74,7 @@ extern "C" char sub_140422e90(BSFaceGenKeyframeMultiple* self, Struct_140422e90_
                 (*(void (**)(char*, char*, float, bool, bool))(*(char**)keyframe + 0x18))(keyframe, (char*)entry, 1.0f, true, false);
             }
         }
-        it2++;
+        secondIt++;
     }
     return 1;
 }

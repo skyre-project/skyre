@@ -128,13 +128,13 @@ struct bhkListShape : public bhkShapeCollection {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkRefObject* Construct(void* initArg /* src: GUESS (low) */);           // sub_141068c80
-    SKD_METHOD bhkListShape* DeletingDtor(unsigned int a2);       // sub_141069ad0
+    SKD_METHOD bhkListShape* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_141069ad0
     SKD_METHOD long long LoadBinary_1410b44e0(NiStream* stream /* src: GUESS (high) */); // sub_1410b44e0
     SKD_METHOD long long RegisterStreamables_1410b4730(NiStream* stream /* src: GUESS (high) */); // sub_1410b4730
     SKD_METHOD long long SaveBinary_1410b47c0(NiStream* stream); // sub_1410b47c0
     SKD_METHOD void* ScalarDeletingDtor(long long unused /* src: GUESS (low) */); // sub_1410b4ac0
     SKD_METHOD void Init_1410b4e40(char* ctorArgs /* src: GUESS (low) */);   // sub_1410b4e40
-    SKD_METHOD void CopyMembers(bhkListShape* arg2 /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */);      // sub_1410b5190
+    SKD_METHOD void CopyMembers(bhkListShape* otherList /* src: GUESS (low) */, void* cloneContext /* src: GUESS (low) */);      // sub_1410b5190
     SKD_METHOD unsigned int QSubMaterial(unsigned int index /* src: GUESS (medium) */);     // sub_1410b5310
     SKD_METHOD unsigned int ReleaseChildren();          // sub_1410b53c0
     static SKD_METHOD void* Create();                   // sub_1410b49d0

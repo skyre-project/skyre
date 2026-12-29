@@ -50,6 +50,7 @@ struct Struct_1414e9930_fn {
     void* vtbl;                         // 00
     BArr* owner;                        // 08
 };
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_1414e9930(BArr* src /* src: GUESS (high) */, BArr* dst /* src: GUESS (high) */) {
     unsigned count = src->size;  // src: GUESS (medium)
     if (dst->size >= count) {
@@ -102,8 +103,8 @@ extern "C" char sub_1414e9930(BArr* src /* src: GUESS (high) */, BArr* dst /* sr
     char ok;  // src: GUESS (medium)
     if (dstCapInit < src->size) {
         // the functor is ONE {vtable, array} pair (retail stores dst at functor+8; the halves were separate locals)
-        Struct_1414e9930_fn vt0 = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, dst};
-        ok = BSTArrayBase_SetAllocSize(&dst->size, &vt0, dstCapInit, src->size, 8);  // src: GUESS (low)
+        Struct_1414e9930_fn allocFunctor = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, dst};
+        ok = BSTArrayBase_SetAllocSize(&dst->size, &allocFunctor, dstCapInit, src->size, 8);  // src: GUESS (low)
         if (!ok)
             return ok;  // src: GUESS (low)
     }

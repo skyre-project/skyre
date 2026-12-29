@@ -41,7 +41,7 @@ struct Pkg {
 
 // sub_141562690  name: BSShaderPackageManager::LoadAllPackages  // src: LE_MAP (?LoadAllPackages@BSShaderPackageManager@@QAEXPBDIAAU?$MapType@PAVBSVertexShader@@@BSShaderTechniqueIDMap@@AAU?$MapType@PAVBSPixelShader@@@3@0@Z, matched by unique string "shadersfx?%s?%03d?P0%s.fxp")
 // sub_141562690: builds P0/V0 shader .fxp paths and forwards each to sub_141562920.
-__int64 BSShaderPackageManager::LoadAllPackages(const char* dirName /* src: GUESS (medium) */, int index /* src: GUESS (medium) */, __int64 arg4 /* src: GUESS (low) */, __int64 arg5 /* src: GUESS (low) */, const char* suffix /* src: GUESS (medium) */) {
+__int64 BSShaderPackageManager::LoadAllPackages(const char* dirName /* src: GUESS (medium) */, int index /* src: GUESS (medium) */, __int64 loadFlags /* src: GUESS (low) */, __int64 loadState /* src: GUESS (low) */, const char* suffix /* src: GUESS (medium) */) {
     SKD_FN(141562690);
     Struct_141562af0* self /* src: GUESS (low) */ = (Struct_141562af0*)this;
     const char* suffixStr = str_Empty_19;  // src: GUESS (medium) default suffix when none given
@@ -49,9 +49,9 @@ __int64 BSShaderPackageManager::LoadAllPackages(const char* dirName /* src: GUES
         suffixStr = suffix;
     char Buffer[272];  // src: GUESS (high) path buffer passed to sprintf_s and the loader
     crt_sprintf_s_18990(Buffer, 0x104, "shadersfx\\%s\\%03d\\P0%s.fxp", dirName, index, suffixStr);
-    BSShaderPackageManager_LoadPackage((__int64)self, Buffer, arg4, arg5);
+    BSShaderPackageManager_LoadPackage((__int64)self, Buffer, loadFlags, loadState);
     crt_sprintf_s_18990(Buffer, 0x104, "shadersfx\\%s\\%03d\\V0%s.fxp", dirName, index, suffixStr);
-    return BSShaderPackageManager_LoadPackage((__int64)self, Buffer, arg4, arg5);
+    return BSShaderPackageManager_LoadPackage((__int64)self, Buffer, loadFlags, loadState);
 }
 
 // sub_141562920  name: BSShaderPackageManager::LoadPackage  // src: LE_MAP (?LoadPackage@BSShaderPackageManager@@QAEIPBDAAU?$MapType@PAVBSVertexShader@@@BSShaderTechniqueIDMap@@AAU?$MapType@PAVBSPixelShader@@@3@@Z, matched by unique string "invalid package file : %s")
@@ -116,9 +116,9 @@ unsigned int BSShaderPackageManager::LoadPackage(const char* path /* src: GUESS 
 // sub_1415628c0  name: BSShaderPackageManager::LoadShaderFile  // src: GUESS (confidence: medium) (formats "shadersfx\%s/%03d/%s" path with variant index, then passes it to a loader)
 // Builds "shadersfx\<dir>/<index>/<name>" into a local buffer and passes it on.
 // body: MUDCRAB (unmapped/support/Obj15628c0.cpp)
-void BSShaderPackageManager::LoadShaderFile(const char* shaderDir /* src: GUESS (medium) */, const char* shaderName /* src: GUESS (medium) */, int variant /* src: GUESS (medium) */, __int64 arg4 /* src: GUESS (low) */, __int64 arg5 /* src: GUESS (low) */) {
+void BSShaderPackageManager::LoadShaderFile(const char* shaderDir /* src: GUESS (medium) */, const char* shaderName /* src: GUESS (medium) */, int variant /* src: GUESS (medium) */, __int64 loadFlags /* src: GUESS (low) */, __int64 loadState /* src: GUESS (low) */) {
     SKD_FN(1415628c0);
     char path[0x104];  // src: GUESS (medium) (full shader path buffer)
     crt_sprintf_s_18990(path, 0x104, "shadersfx\\%s/%03d/%s", shaderDir, variant, shaderName);
-    BSShaderPackageManager_LoadPackage((__int64)this, path, arg4, arg5);
+    BSShaderPackageManager_LoadPackage((__int64)this, path, loadFlags, loadState);
 }

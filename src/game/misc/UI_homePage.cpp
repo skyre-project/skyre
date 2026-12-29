@@ -407,6 +407,7 @@ struct Rect4 {
 }
 
 // sub_1415fd270  name: UI_Component::HitTest  // src: GUESS (confidence: medium) (bounding-box point test on self, UI_Button3 child fast path, two-pass child-array dispatch)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1415fd270: UI hit-test with UI_Button3 fast path and child-array dispatch (returns bool in al)
 char UI_homePage::HitTest(float* point /* src: GUESS (medium) */, Opaque_1415fd270_hit__p* hit__p /* src: GUESS (medium) */) {
     clib::BSTArray<void>* hit = (clib::BSTArray<void>*)hit__p;
@@ -423,8 +424,8 @@ char UI_homePage::HitTest(float* point /* src: GUESS (medium) */, Opaque_1415fd2
             if (((char*)child)[9]) {
                 if (((char*)child)[0xA]) {
                     if (point[0] <= child->unk14 && point[0] >= child->unk0C) {
-                        float y2 = point[1];  // src: GUESS (medium)
-                        if (y2 <= child->unk18 && y2 >= child->unk10) {
+                        float pointY = point[1];  // src: GUESS (medium)
+                        if (pointY <= child->unk18 && pointY >= child->unk10) {
                             sub_1415f2070((char*)this->unkB0, 1);
                             hit->data = child;
                             hit->pad14 = child->unk50;
@@ -536,6 +537,7 @@ void UI_homePage::ProcessStateRequest(unsigned* request /* src: GUESS (medium) r
 }
 
 // sub_1415fd800  name: ListMenu::ProcessPendingInput  // src: GUESS (confidence: medium) (consumes and clears per-request input flags OK, cancel, scroll and dispatches to list-entry handlers)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1415fd800: processes input state flags and scroll counters for a UI list view
 void UI_homePage::ProcessPendingInput(Struct_1415fd800* state /* src: GUESS (medium) */) {
     SKD_FN(1415fd800);
@@ -564,7 +566,7 @@ void UI_homePage::ProcessPendingInput(Struct_1415fd800* state /* src: GUESS (med
         } else {
             Struct_1415fd800_listEntry2* listEntry2 = (Struct_1415fd800_listEntry2*)((char**)this->scrollingLists.data)[this->unk68];  // src: GUESS (medium)
             Struct_1415fd800_vtbl2* vtbl2 = listEntry2->unk00;  // src: GUESS (high)
-            void*(__fastcall * fn88)(char*) = *(void*(__fastcall**)(char*))vtbl2->unk88;  // src: GUESS (medium)
+            void*(__fastcall * stringGetter)(char*) = *(void*(__fastcall**)(char*))vtbl2->unk88;  // src: GUESS (medium)
             void* strPtr;  // src: GUESS (medium)
             if (vtbl2 == (void*)vtbl_141b5b570) {
                 Struct_1415fd800_s* s = (Struct_1415fd800_s*)&listEntry2->unkB8->unk58;  // src: GUESS (medium)
@@ -573,10 +575,10 @@ void UI_homePage::ProcessPendingInput(Struct_1415fd800* state /* src: GUESS (med
                 }
                 strPtr = s;
             } else {
-                strPtr = fn88((char*)listEntry2);
+                strPtr = stringGetter((char*)listEntry2);
             }
             *(uint8_t*)&state = 0;
-            sub_1415f12d0(this->unk60, (unsigned)(uintptr_t)fn88, strPtr, state);
+            sub_1415f12d0(this->unk60, (unsigned)(uintptr_t)stringGetter, strPtr, state);
         }
         sub_1415c1cc0(3, "UIMenuOK", nullptr, nullptr);
     }
@@ -676,6 +678,7 @@ void UI_homePage::ProcessPendingInput(Struct_1415fd800* state /* src: GUESS (med
 }
 
 // sub_1415fdb30  name: UIScrollingList::Render  // src: GUESS (confidence: low) (iterates list items at +0xE0 calling vtable+0x10 on visible ones, then box sizers, arrow scrollers a)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1415fdb30: renders UI scrolling lists, box sizers, arrow scrollers, and bottom bar
 void UI_homePage::Render() {
     SKD_FN(1415fdb30);
@@ -797,12 +800,12 @@ void UI_homePage::Render() {
                     void(__fastcall * s1Fn)(char*) = *(void(__fastcall**)(char*))s1Vtbl->unk10;
                     if (s1Vtbl == (void*)vtbl_141b59b80) {
                         if (scroller1->unk8C) {
-                            char* c68 = (char*)scroller1->unk68;  // src: GUESS (low) scroller child
-                            (*(void(__fastcall**)(char*))(*(uint64_t*)c68 + 0x10))(c68);
+                            char* upperChild = (char*)scroller1->unk68;  // src: GUESS (low) scroller child
+                            (*(void(__fastcall**)(char*))(*(uint64_t*)upperChild + 0x10))(upperChild);
                         }
                         if (scroller1->unk08) {
-                            char* c60 = (char*)scroller1->unk60;  // src: GUESS (low) scroller child
-                            (*(void(__fastcall**)(char*))(*(uint64_t*)c60 + 0x10))(c60);
+                            char* lowerChild = (char*)scroller1->unk60;  // src: GUESS (low) scroller child
+                            (*(void(__fastcall**)(char*))(*(uint64_t*)lowerChild + 0x10))(lowerChild);
                         }
                     } else {
                         s1Fn((char*)scroller1);
@@ -813,12 +816,12 @@ void UI_homePage::Render() {
                     void(__fastcall * s2Fn)(char*) = *(void(__fastcall**)(char*))s2Vtbl->unk10;
                     if (s2Vtbl == (void*)vtbl_141b59b80) {
                         if (scroller2->unk8C) {
-                            char* c68 = (char*)scroller2->unk68;  // src: GUESS (low) scroller child
-                            (*(void(__fastcall**)(char*))(*(uint64_t*)c68 + 0x10))(c68);
+                            char* upperChild = (char*)scroller2->unk68;  // src: GUESS (low) scroller child
+                            (*(void(__fastcall**)(char*))(*(uint64_t*)upperChild + 0x10))(upperChild);
                         }
                         if (scroller2->unk08) {
-                            char* c60 = (char*)scroller2->unk60;  // src: GUESS (low) scroller child
-                            (*(void(__fastcall**)(char*))(*(uint64_t*)c60 + 0x10))(c60);
+                            char* lowerChild = (char*)scroller2->unk60;  // src: GUESS (low) scroller child
+                            (*(void(__fastcall**)(char*))(*(uint64_t*)lowerChild + 0x10))(lowerChild);
                         }
                     } else {
                         s2Fn((char*)scroller2);
@@ -852,6 +855,7 @@ void UI_homePage::Render() {
 }
 
 // sub_1415fdfb0  name: ScrollingListContainer::UpdateLayout  // src: GUESS (confidence: low) (positions two arrow buttons and child scrolling lists in a vertical stack, then updates each child)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1415fdfb0: updates UI scrolling list container layout, arrow buttons, and child scrolling lists
 void UI_homePage::UpdateLayout(float deltaTime /* src: GUESS (low) */) {
     SKD_FN(1415fdfb0);
@@ -879,21 +883,21 @@ void UI_homePage::UpdateLayout(float deltaTime /* src: GUESS (low) */) {
 
     Struct_1415fdfb0_btnB0* btnB0 = (Struct_1415fdfb0_btnB0*)this->unkB0;
     Struct_1415fdfb0_imgC0* imgB0 = btnB0->unk70;
-    float iy1 = (y1_b - y1_a) * 0.5f - 35.0f;
-    float ix1 = (x1_b - x1_a) * 0.5f - 80.0f;
-    float iy2 = iy1 + 70.0f;
-    float ix2 = ix1 + 160.0f;
+    float iconTop = (y1_b - y1_a) * 0.5f - 35.0f;
+    float iconLeft = (x1_b - x1_a) * 0.5f - 80.0f;
+    float iconBottom = iconTop + 70.0f;
+    float iconRight = iconLeft + 160.0f;
 
     Rect4 rect;
-    rect.y1 = iy1;
-    rect.x1 = ix1;
-    rect.y2 = iy2;
-    rect.x2 = ix2;
+    rect.y1 = iconTop;
+    rect.x1 = iconLeft;
+    rect.y2 = iconBottom;
+    rect.x2 = iconRight;
     if ((void**)imgB0->unk00 == vtbl_141b59880) {
-        imgB0->unk0C = ix1;
-        imgB0->unk10 = iy1;
-        imgB0->unk14 = ix2;
-        imgB0->unk18 = iy2;
+        imgB0->unk0C = iconLeft;
+        imgB0->unk10 = iconTop;
+        imgB0->unk14 = iconRight;
+        imgB0->unk18 = iconBottom;
     } else {
         (*(void(__fastcall**)(void*, Rect4*))(imgB0->unk00)->unk40)(imgB0, &rect);
     }
@@ -917,20 +921,20 @@ void UI_homePage::UpdateLayout(float deltaTime /* src: GUESS (low) */) {
 
     Struct_1415fdfb0_btnC0* btnC0 = (Struct_1415fdfb0_btnC0*)this->unkC0;
     Struct_1415fdfb0_imgC0* imgC0 = btnC0->unk70;
-    float jy1 = (y2_b - y2_a) * 0.5f - 35.0f;
-    float jx1 = (x2_b - x2_a) * 0.5f - 80.0f;
-    float jy2 = jy1 + 70.0f;
-    float jx2 = jx1 + 160.0f;
+    float altIconTop = (y2_b - y2_a) * 0.5f - 35.0f;
+    float altIconLeft = (x2_b - x2_a) * 0.5f - 80.0f;
+    float altIconBottom = altIconTop + 70.0f;
+    float altIconRight = altIconLeft + 160.0f;
 
-    rect.y2 = jy1;
-    rect.x1 = jx1;
-    rect.y1 = jy2;
-    rect.x2 = jx2;
+    rect.y2 = altIconTop;
+    rect.x1 = altIconLeft;
+    rect.y1 = altIconBottom;
+    rect.x2 = altIconRight;
     if ((void**)imgC0->unk00 == vtbl_141b59880) {
-        imgC0->unk0C = jx1;
-        imgC0->unk10 = jy2;
-        imgC0->unk14 = jx2;
-        imgC0->unk18 = jy1;
+        imgC0->unk0C = altIconLeft;
+        imgC0->unk10 = altIconBottom;
+        imgC0->unk14 = altIconRight;
+        imgC0->unk18 = altIconTop;
     } else {
         (*(void(__fastcall**)(void*, Rect4*))(imgC0->unk00)->unk40)(imgC0, &rect);
     }

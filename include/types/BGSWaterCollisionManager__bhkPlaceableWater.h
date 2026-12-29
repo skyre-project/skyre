@@ -66,7 +66,7 @@ struct BGSWaterCollisionManager__bhkPlaceableWater {
     SKD_METHOD float GetWaterCollisionFloat();          // sub_140525f40
     SKD_METHOD void ProcessCollisionEntries();          // sub_140525fa0
     SKD_METHOD void Update(float timeStep /* src: GUESS (medium) */); // sub_140526190
-    SKD_METHOD BGSWaterCollisionManager__bhkPlaceableWater* sub_1402f8c0c(unsigned int a2); // sub_1402f8c0c
+    SKD_METHOD BGSWaterCollisionManager__bhkPlaceableWater* sub_1402f8c0c(unsigned int deleteFlags /* src: GUESS (high) */); // sub_1402f8c0c
 };
 
 static_assert(sizeof(BGSWaterCollisionManager__bhkPlaceableWater) == 0x60, "BGSWaterCollisionManager__bhkPlaceableWater layout");

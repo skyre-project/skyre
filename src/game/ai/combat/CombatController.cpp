@@ -521,19 +521,20 @@ bool CombatController::fk03_HasNonZeroCountAt0xD8() {
 }
 
 // sub_140561330  name: CombatController::CheckTargetValidity  // src: GUESS (confidence: low) (resolves two handles via BSPointerHandle::get, sets a1+0x41 flag on failure, called from UpdateComba)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140561330: checks quest/alias condition on target and reference handles
 bool CombatController::CheckTargetValidity() {
     SKD_FN(140561330);
     if (this->stoppedCombat)
         return true;
 
-    HandleOrPtr hp1 = GetRef1((char*)this);
-    RefGuard_140561330 g1(hp1);
+    HandleOrPtr firstRef = GetRef1((char*)this);
+    RefGuard_140561330 firstGuard(firstRef);
     bool result;
-    if (!g1.ptr) {
-        HandleOrPtr hp2 = GetRef2((char*)this);
-        RefGuard_140561330 g2(hp2);
-        if (sub_1406cb9d0(g2.ptr) || Actor_IsAttackState6(g2.ptr)) {
+    if (!firstGuard.ptr) {
+        HandleOrPtr secondRef = GetRef2((char*)this);
+        RefGuard_140561330 secondGuard(secondRef);
+        if (sub_1406cb9d0(secondGuard.ptr) || Actor_IsAttackState6(secondGuard.ptr)) {
             this->stoppingCombat = 1;
             result = false;
         } else {
@@ -547,6 +548,7 @@ bool CombatController::CheckTargetValidity() {
 }
 
 // sub_1405614a0  name: CombatController::SetCombatTarget  // src: GUESS (confidence: medium) (swaps a stored target handle/ref pair, then notifies ScriptEventSourceHolder with both refs and the )
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1405614a0: updates target actor/ref handle and notifies combat/dialogue systems
 void CombatController::SetCombatTarget(Actor* newRef /* src: GUESS (medium) */) {
     SKD_FN(1405614a0);
@@ -565,13 +567,13 @@ void CombatController::SetCombatTarget(Actor* newRef /* src: GUESS (medium) */) 
     pair1.h = curTargetHandle;
     pair1.p = (char*)curTarget;
 
-    RefGuard_1405614a0 g1;
+    RefGuard_1405614a0 targetGuard;
     if (curTargetHandle) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&pair1.h, &g1.p);
-        curTarget = (TESObjectREFR*)g1.p;
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&pair1.h, &targetGuard.p);
+        curTarget = (TESObjectREFR*)targetGuard.p;
         useSmartPtrs = (this->cacheCount);
     }
-    g1.copy = (char*)curTarget;
+    targetGuard.copy = (char*)curTarget;
 
     Actor* curOther;  // src: GUESS (medium) second target ref [retyped curOther -> Actor: GUESS (confidence: medium), read off the code]
     unsigned int curOtherHandle;  // src: GUESS (medium) handle of second target
@@ -587,12 +589,12 @@ void CombatController::SetCombatTarget(Actor* newRef /* src: GUESS (medium) */) 
     pair2.h = curOtherHandle;
     pair2.p = (char*)curOther;
 
-    RefGuard_1405614a0 g2;
+    RefGuard_1405614a0 otherGuard;
     if (curOtherHandle) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&pair2.h, &g2.p);
-        curOther = (Actor*)g2.p;
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&pair2.h, &otherGuard.p);
+        curOther = (Actor*)otherGuard.p;
     }
-    g2.copy = (char*)curOther;
+    otherGuard.copy = (char*)curOther;
 
     if (((char*)newRef) != (char*)curOther) {
         if (curOther && this->combatGroup) {
@@ -625,14 +627,14 @@ void CombatController::SetCombatTarget(Actor* newRef /* src: GUESS (medium) */) 
             if ((char*)oldRef != (char*)newRef) {
                 if (newRef) {
                     _InterlockedIncrement(refCountPtr);
-                    curTarget = (TESObjectREFR*)g1.copy;
-                    curOther = (Actor*)g2.copy;
+                    curTarget = (TESObjectREFR*)targetGuard.copy;
+                    curOther = (Actor*)otherGuard.copy;
                 }
                 this->cachedTarget = newRef;
                 if (oldRef) {
                     ReleaseRef((char*)oldRef);
-                    curOther = (Actor*)g2.copy;
-                    curTarget = (TESObjectREFR*)g1.copy;
+                    curOther = (Actor*)otherGuard.copy;
+                    curTarget = (TESObjectREFR*)targetGuard.copy;
                 }
             }
         }
@@ -650,17 +652,17 @@ void CombatController::SetCombatTarget(Actor* newRef /* src: GUESS (medium) */) 
 
                 unsigned int targetOut;  // src: GUESS (low) out-param for curOther handle
                 unsigned int* targetHandle = curOther->GetHandle(&targetOut);  // src: GUESS (low)
-                SimpleGuard sg1;
-                BSPointerHandleManagerInterface_GetSmartPointer_7ed00(targetHandle, &sg1.p);  // src: GUESS (low)
+                SimpleGuard otherPtrGuard;
+                BSPointerHandleManagerInterface_GetSmartPointer_7ed00(targetHandle, &otherPtrGuard.p);  // src: GUESS (low)
 
                 unsigned int otherOut;  // src: GUESS (low) out-param for curTarget handle
                 unsigned int* otherHandle = TESObjectREFR_GetHandle_f60c0((char*)curTarget, &otherOut);  // src: GUESS (low)
-                SimpleGuard sg2;
-                BSPointerHandleManagerInterface_GetSmartPointer_7ed00(otherHandle, &sg2.p);  // src: GUESS (low)
+                SimpleGuard targetPtrGuard;
+                BSPointerHandleManagerInterface_GetSmartPointer_7ed00(otherHandle, &targetPtrGuard.p);  // src: GUESS (low)
 
                 int playerArg = Actor_GetCombatState(curTarget);  // src: GUESS (low) passed to sub_1405651c0
                 HighProcessData* manager = (HighProcessData*)(ScriptEventSourceHolder::GetSingleton());  // src: GUESS (medium) ScriptEventSourceHolder singleton
-                sub_1405651c0(manager, &sg2.p, &sg1.p, playerArg);
+                sub_1405651c0(manager, &targetPtrGuard.p, &otherPtrGuard.p, playerArg);
             }
         }
 
@@ -803,10 +805,11 @@ void CombatController::AddCombatArea(CombatAreaStandard* obj) {
 }
 
 // sub_140561300  name: CombatController::IsFleeing  // src: FO4_PDB (CombatController::IsFleeing; confidence: high; stands at the same place in 10 paired functions; size 1.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 unsigned int CombatController::IsFleeing() {
     SKD_FN(140561300);
     char* a = (char*)this;
-    char* t1 = *(char**)(a + 0x8);
-    unsigned char t2 = *(unsigned char*)(t1 + 0x4);
-    return (unsigned int)(t2);
+    char* stateBlock = *(char**)(a + 0x8);
+    unsigned char fleeingFlag = *(unsigned char*)(stateBlock + 0x4);
+    return (unsigned int)(fleeingFlag);
 }

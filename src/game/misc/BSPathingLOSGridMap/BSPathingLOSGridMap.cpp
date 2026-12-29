@@ -167,11 +167,12 @@ long long BSPathingLOSGridMap::Destruct() {
 }
 
 // sub_1412002f0  name: BSPathingLOSGridMap::Initialize  // src: FO4_PDB (order: between 141200230 and 141200410; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 205, here 280)
-void BSPathingLOSGridMap::Initialize(Opaque_1412002f0_a2* a2, float a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+void BSPathingLOSGridMap::Initialize(Opaque_1412002f0_a2* sourceLocation /* src: GUESS (medium) */, float searchRadius /* src: GUESS (medium) */) {
     SKD_FN(1412002f0);
     BSReadWriteLock_LockForWrite((volatile unsigned long*)&this->lock);
-    BSPathingLocation_assign((Rec*)&this->center[0], (const Rec*)a2);
-    this->radius = a3;
+    BSPathingLocation_assign((Rec*)&this->center[0], (const Rec*)sourceLocation);
+    this->radius = searchRadius;
     // retail rsp+0x28..0x44 is ONE BSScrapArray<BSTSmartPointer<BSNavmesh>>: allocator {+0, data +8}, capacity +0x10,
     // size +0x18 (initialised by sub_140ce0970). The callee (Pathing slot 7) and sub_1412010e0 read size at +0x18,
     // so the size must live inside the same object (a separate local left +0x18 uninitialised -> null-data crash).
@@ -188,30 +189,30 @@ void BSPathingLOSGridMap::Initialize(Opaque_1412002f0_a2* a2, float a3) {
     arr.data = 0;
     arr.cap = 0;
     BSTArrayBase_ctor((char*)&arr.size);
-    int* v11 = &arr.size;
+    int* navmeshCount = &arr.size;
     BSPathingCellManager* obj = (BSPathingCellManager*)BSPathingCellManager_pInstance;
-    ((void (*)(void*, void*, float, void*))(*(const BSPathingCellManager_vtbl**)obj)->FindConnectedNavmeshesForLocation5)(obj, &this->center[0], a3, &arr);
-    if (v11[0])
+    ((void (*)(void*, void*, float, void*))(*(const BSPathingCellManager_vtbl**)obj)->FindConnectedNavmeshesForLocation5)(obj, &this->center[0], searchRadius, &arr);
+    if (navmeshCount[0])
         BSPathingLOSGridMap_Setup((char*)this, &arr);
     else
         *(int*)&this->radius = 0;
     BSReadWriteLock_UnlockForWrite((char*)&this->lock);
-    void** v6 = arr.data;
+    void** navmeshCursor = arr.data;
     if (arr.data) {
-        if (v11[0]) {
-            int v7 = v11[0];
+        if (navmeshCount[0]) {
+            int remainingNavmeshes = navmeshCount[0];
             do {
-                Struct_1412002f0_v8* v8 = (Struct_1412002f0_v8*)*v6;
-                if (v8 && _InterlockedExchangeAdd((volatile long*)&v8->unk08, -1) == 1)
-                    ((PolymorphicObject*)v8)->DeletingDtor(1);
-                ++v6;
-                --v7;
-            } while (v7);
+                Struct_1412002f0_v8* navmeshRef = (Struct_1412002f0_v8*)*navmeshCursor;
+                if (navmeshRef && _InterlockedExchangeAdd((volatile long*)&navmeshRef->unk08, -1) == 1)
+                    ((PolymorphicObject*)navmeshRef)->DeletingDtor(1);
+                ++navmeshCursor;
+                --remainingNavmeshes;
+            } while (remainingNavmeshes);
         }
         BSScrapArrayAllocator_Deallocate((ScrapArray*)&arr);
-        v11[0] = 0;
+        navmeshCount[0] = 0;
     }
-    BSTArrayBase_dtor_e0ca0(v11);
+    BSTArrayBase_dtor_e0ca0(navmeshCount);
 }
 
 // sub_141200e20  name: BSPathingLOSGridMap::Read  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSPathingLOSGridMap; the LE vtable of the class has the same number of slots and this function there)

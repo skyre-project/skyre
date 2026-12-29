@@ -10363,10 +10363,10 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementAgentActorState() {
 }
 
 // sub_1411ca440  name: BSTDerivedCreator<MovementAgentActorState,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementAgentActorState,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementAgentActorState(unsigned int a2 /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementAgentActorState(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1411ca440);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 8);
     return this;
 }

@@ -197,6 +197,7 @@ NiPSysDragModifier* NiPSysDragModifier::Construct_140facb40(const char* name /* 
 }
 
 // sub_140facbf0  name: NiPSysDragModifier::Update  // src: FO4_PDB (NiPSysDragModifier::Update, obj order: same position between paired neighbours, sim 0.68)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140facbf0 -- particle modifier update: pushes particles (a3 data, positions a4) away from a point derived
 // from two object transforms. Inverts the transform of the object at +0x20 (R^T, 1/s, -(R^T t)/s), composes it
 // with the transform of the object at +0x30 (sub_1403059a0), rotates the direction at +0x38 and nudges the
@@ -249,7 +250,7 @@ char NiPSysDragModifier::Update(float currentTime /* src: GUESS (medium) */, NiP
         nz = 0.0f;
     }
     float span = this->falloff - this->range;  // src: GUESS (medium) -- falloff band width
-    float n2 = (ny * ny + nx * nx) + nz * nz;  // src: GUESS (low)
+    float normalSquared = (ny * ny + nx * nx) + nz * nz;  // src: GUESS (low)
 
     for (unsigned short i = 0; i < particleData->active; i++) {  // src: GUESS (high) -- particle index
         float ex = positions[i * 3] - composed[9];  // src: GUESS (medium) -- offset from drag point
@@ -269,7 +270,7 @@ char NiPSysDragModifier::Update(float currentTime /* src: GUESS (medium) */, NiP
             continue;
         }
         float scaled = (ageFactor * strength) * 30.000029f;  // src: GUESS (low)
-        float impulse = ((ny * p[1] + p[0] * nx) + nz * p[2]) * (-1.0f / n2);  // src: GUESS (low)
+        float impulse = ((ny * p[1] + p[0] * nx) + nz * p[2]) * (-1.0f / normalSquared);  // src: GUESS (low)
         if (!(scaled > 1.0f)) impulse = impulse * scaled;
         p[0] = impulse * nx + p[0];
         float py = ny * impulse + p[1];  // src: GUESS (low)

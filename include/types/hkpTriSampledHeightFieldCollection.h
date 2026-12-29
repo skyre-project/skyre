@@ -56,8 +56,8 @@ struct hkpTriSampledHeightFieldCollection : public hkpShapeCollection {
 
     // ---- class methods ----
     SKD_METHOD hkpSampledHeightFieldShape* GetHeightfield(); // sub_140b4a980
-    SKD_METHOD uint32_t getNextKey_140b4a4d0(uint32_t a2); // sub_140b4a4d0
-    SKD_METHOD void SetWeldingInfo_140b4a820(unsigned int a2, uint16_t a3); // sub_140b4a820
+    SKD_METHOD uint32_t getNextKey_140b4a4d0(uint32_t key /* src: GUESS (medium) */); // sub_140b4a4d0
+    SKD_METHOD void SetWeldingInfo_140b4a820(unsigned int packedIndex /* src: GUESS (medium) */, uint16_t weldInfo /* src: GUESS (medium) */); // sub_140b4a820
 };
 
 static_assert(sizeof(hkpTriSampledHeightFieldCollection) == 0x60, "hkpTriSampledHeightFieldCollection layout");

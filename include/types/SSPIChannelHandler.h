@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct SSPIChannelHandler {
-    SKD_METHOD char* Construct_1414812c0(void* a2__p, void* a3); // sub_1414812c0
+    SKD_METHOD char* Construct_1414812c0(void* a2__p, void* provider /* src: GUESS (low) */); // sub_1414812c0
 };

@@ -125,11 +125,12 @@ struct ObjF8 {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14058c5e0(Struct_14058c5e0_self* self /* src: GUESS (medium) (object whose fields at 0xD0..0xE8 and 0x259 are read) */) {
     MarketplaceContent* result;  // src: GUESS (medium) (returned object, found or newly created)
     {
-        KeyObj k1(((char*)self));
-        result = (MarketplaceContent*)sub_1405869a0((char*)&k1);
+        KeyObj lookupKey(((char*)self));
+        result = (MarketplaceContent*)sub_1405869a0((char*)&lookupKey);
     }
     if (result) {
         sub_14058a1c0(result, self);
@@ -153,10 +154,10 @@ extern "C" void* sub_14058c5e0(Struct_14058c5e0_self* self /* src: GUESS (medium
                 result = nullptr;
         }
         {
-            KeyObj k2(((char*)self));
+            KeyObj insertKey(((char*)self));
             const char* s = str_141b58020;  // src: GUESS (medium) (key string, empty if unset)
-            if (k2.s2.s.data)
-                s = k2.s2.s.data;
+            if (insertKey.s2.s.data)
+                s = insertKey.s2.s.data;
             Struct_14058c5e0_node* node = (Struct_14058c5e0_node*)MemoryManager_AllocAligned_0ec50(0x48);  // src: GUESS (medium) (0x48-byte tree node)
             node->unk00 = g_pNode;
             node->unk08 = g_pNode;

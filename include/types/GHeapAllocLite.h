@@ -36,7 +36,7 @@ struct GHeapAllocLite {
     SKD_METHOD BSFreeBlockTreeNode* Extend(Struct_1411b0af0* block /* src: GUESS (medium) */, size_t bytesIn /* src: GUESS (low) */); // sub_1411b0af0
     SKD_METHOD uint64_t* Free(uint64_t key /* src: GUESS (low) */, BSFreeBlockTreeNode* freeBlock /* src: GUESS (medium) */, unsigned long long requestSize /* src: GUESS (low) */, unsigned long long alignArg /* src: GUESS (low) */); // sub_1411b0ed0
     SKD_METHOD int ReallocInPlace(Struct_1411b0af0* region /* src: GUESS (low) */, uint64_t base /* src: GUESS (low) */, unsigned long long oldStart /* src: GUESS (low) */, unsigned long long oldEnd /* src: GUESS (low) */, unsigned long long alignArg /* src: GUESS (medium) */); // sub_1411b1190
-    SKD_METHOD long long VisitMem(long long arg2 /* src: GUESS (low) */, int arg3 /* src: GUESS (low) */); // sub_1411b16a0
+    SKD_METHOD long long VisitMem(long long memVisitor /* src: GUESS (low) */, int category /* src: GUESS (low) */); // sub_1411b16a0
     SKD_METHOD void splitNode(Struct_1411b1340* node /* src: GUESS (medium) */, Struct_1411b1340* boundary /* src: GUESS (medium) */, size_t length /* src: GUESS (medium) */); // sub_1411b18a0
     SKD_METHOD long long TraverseSceneGraph(void* node__p, void* state__p, void* visitor /* src: GUESS (low) */, int flags /* src: GUESS (low) */); // sub_1411b1a00
     SKD_METHOD unsigned long long visitUnusedInTree(void* node__p, void* visitor /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */); // sub_1411b1ab0

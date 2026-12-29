@@ -78,17 +78,18 @@ struct ScrapAllocFunctor {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1403dd6b0(BGSQuestObjective* self /* src: GUESS (medium) */, Arg2* args /* src: GUESS (medium) */) {
     unsigned int index = 0;  // src: GUESS (medium)
     unsigned int count = self->numTargets;  // src: GUESS (medium)
     if (!count)
         return;
 
-    Opaque_1403dd6b0_field10* field10 = (Opaque_1403dd6b0_field10*)args->field10;  // src: GUESS (low)
+    Opaque_1403dd6b0_field10* conditionBlock = (Opaque_1403dd6b0_field10*)args->field10;  // src: GUESS (low)
     do {
         TESQuestTarget* entry = (TESQuestTarget*)(((char**)self->targets)[index]);  // src: GUESS (medium)
         unsigned int nextCount = count;  // src: GUESS (low)
-        if (entry && field10) {
+        if (entry && conditionBlock) {
             LocalContext condCtx;  // src: GUESS (low)
             ConditionCheckParams_ctor(&condCtx);
 
@@ -160,8 +161,8 @@ extern "C" void sub_1403dd6b0(BGSQuestObjective* self /* src: GUESS (medium) */,
             nextCount = self->numTargets;
         }
         count = nextCount;
-        field10 = (Opaque_1403dd6b0_field10*)args->field10;
-        if (field10)
+        conditionBlock = (Opaque_1403dd6b0_field10*)args->field10;
+        if (conditionBlock)
             nextCount = index;
         index = nextCount + 1;
     } while (index < count);

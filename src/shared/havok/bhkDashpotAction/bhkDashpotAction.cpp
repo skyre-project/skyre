@@ -382,33 +382,34 @@ bhkDashpotAction* bhkDashpotAction::DeletingDtor(unsigned int flags /* src: GUES
 }
 
 // sub_1410bd5b0  name: bhkDashpotAction::Init  // src: LE_MAP (?Init@bhkDashpotAction@@UAEXABVhkSerializableCinfo@@@Z, grow rv6 G1)
-// sub_1410bd5b0: allocates a 0x80-byte Havok object, initializes its transform vectors from a2, and dispatches vtable +0x128 and +0x188
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1410bd5b0: allocates a 0x80-byte Havok object, initializes its transform vectors from info, and dispatches vtable +0x128 and +0x188
 void bhkDashpotAction::Init_1410bd5b0(void* a2__p) {
     SKD_FN(1410bd5b0);
-    Struct_1410bd5b0_a2* a2 = (Struct_1410bd5b0_a2*)a2__p;
+    Struct_1410bd5b0_a2* info = (Struct_1410bd5b0_a2*)a2__p;
     TagScope_1410bd5b0 scope(0x31);
 
-    HkObj* obj = new HkObj(a2->unk08, a2->unk10, nullptr);
+    HkObj* obj = new HkObj(info->unk08, info->unk10, nullptr);
 
     __m128 vHigh = _mm_set_ps(
-        a2->unk3C,
-        a2->unk38,
-        a2->unk34,
-        a2->unk30);
+        info->unk3C,
+        info->unk38,
+        info->unk34,
+        info->unk30);
     __m128 vLow = _mm_set_ps(
-        a2->unk2C,
-        a2->unk28,
-        a2->unk24,
-        a2->unk20);
+        info->unk2C,
+        info->unk28,
+        info->unk24,
+        info->unk20);
 
     _mm_storeu_ps(&((Struct_1410bd5b0_obj*)obj)->unk40, vLow);
     _mm_storeu_ps(&((Struct_1410bd5b0_obj*)obj)->unk50, vHigh);
-    ((Struct_1410bd5b0_obj*)obj)->unk60 = a2->unk40;
-    ((Struct_1410bd5b0_obj*)obj)->unk64 = a2->unk44;
+    ((Struct_1410bd5b0_obj*)obj)->unk60 = info->unk40;
+    ((Struct_1410bd5b0_obj*)obj)->unk64 = info->unk44;
 
     this->SetReferencedObject((hkReferencedObject*)obj);
     hkReferencedObject_RemoveReference((hkReferencedObject*)obj);
-    this->PostInit((char*)a2);
+    this->PostInit((char*)info);
 }
 
 // sub_1410bd1d0  name: bhkDashpotAction::Create  // src: GUESS (confidence: medium) (allocates 0x20-byte object, runs bhkRefObject base ctor, sets vtable chain, returns object or null)

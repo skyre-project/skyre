@@ -93,22 +93,23 @@ void* MovementPlannerAgentHorseControls::GetAgentType_1407a7fa0() {
 }
 
 // sub_1407a8060  name: MovementPlannerAgentHorseControls::UpdateSmallDelta  // src: LE_MAP (?UpdateSmallDelta@MovementPlannerAgentHorseControls@@UAEXABUMovementPlannerUpdateDataSmallDelta@@AAVMovementPlannerAgentReturnDataSmallDelta@@@Z, matched by vtable slot 0x2 of MovementPlannerAgentHorseControls (+0x18))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407a8060: planner agent of the player's own controls (table 0x141931588): writes the wanted heading, speed and rotation from the movement
 // input (PlayerControls 0x1431a5698 +0x24 / +0x28). Draft fk05 checked line by line against the retail asm (2026-11-26); it was a trap stub.
-void MovementPlannerAgentHorseControls::UpdateSmallDelta(void* a2, float* a3) {
+void MovementPlannerAgentHorseControls::UpdateSmallDelta(void* a2, float* output /* src: GUESS (medium) */) {
     SKD_FN(1407a8060);
-    char* a1 = (char*)this;
+    char* agent = (char*)this;
     (void)a2;
     PlayerControls* g = PlayerControls_pInstance;
     if (!g->data.fovSlideMode) {
-        void* obj = *(void**)(a1 - 8);
+        void* obj = *(void**)(agent - 8);
         Vec3 rot = {0.0f, 0.0f, 0.0f};
         (*(void (**)(void*, Vec3*))(*(char**)obj + 0x20))(obj, &rot);
 
-        PlayerControls* g2 = PlayerControls_pInstance;
+        PlayerControls* controls = PlayerControls_pInstance;
         Vec3 dir;
-        float dx = g2->data.moveInputVec.x;
-        float dy = g2->data.moveInputVec.y;
+        float dx = controls->data.moveInputVec.x;
+        float dy = controls->data.moveInputVec.y;
         dir.y = dy;
         dir.x = dx;
         dir.z = 0.0f;
@@ -139,13 +140,13 @@ void MovementPlannerAgentHorseControls::UpdateSmallDelta(void* a2, float* a3) {
 
         float rx = rot.x;
         float ry = rot.y;
-        *(unsigned long long*)&a3[0] = 0x3F800000ULL;
-        a3[3] = z;
-        *(unsigned int*)&a3[2] = 0;
-        a3[4] = scale * factor;
-        a3[5] = 1.0f;
-        a3[6] = rx;
-        a3[8] = rot.z;
-        a3[7] = ry;
+        *(unsigned long long*)&output[0] = 0x3F800000ULL;
+        output[3] = z;
+        *(unsigned int*)&output[2] = 0;
+        output[4] = scale * factor;
+        output[5] = 1.0f;
+        output[6] = rx;
+        output[8] = rot.z;
+        output[7] = ry;
     }
 }

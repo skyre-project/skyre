@@ -68,7 +68,7 @@ struct BGSSynchronizedAnimationInstance {
     SKD_METHOD void removeCharacterFromSceneImpl();     // sub_14054f110
     SKD_METHOD BGSSynchronizedAnimationInstance* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140551850
     SKD_METHOD void** Destruct();                       // sub_14054cfb0
-    SKD_METHOD char AddCharacter(unsigned* a2, long long a3);           // sub_14054d0f0
+    SKD_METHOD char AddCharacter(unsigned* handle /* src: GUESS (medium) */, long long animEvent /* src: GUESS (medium) */);           // sub_14054d0f0
     SKD_METHOD void SetEntryOwners();                   // sub_14054d400
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (high) */); // sub_14054db70
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_14054dd10
@@ -76,7 +76,7 @@ struct BGSSynchronizedAnimationInstance {
     SKD_METHOD void MarkAllTargetsDirty();              // sub_14054e0d0
     SKD_METHOD void addCharacterToSceneImpl();          // sub_14054e9c0
     SKD_METHOD bool ContainsCharacterRefr(int* key /* src: GUESS (medium) */); // sub_14054d4c0
-    SKD_METHOD void PrintDebugText(void* a2);           // sub_14054d7a0
+    SKD_METHOD void PrintDebugText(void* output /* src: GUESS (medium) */);           // sub_14054d7a0
     SKD_METHOD float getLocalSceneTimeOffsetImpl();     // sub_1405525b0
     SKD_METHOD bool AreCharacterMarksValid();           // sub_14054e170
     SKD_METHOD void characterFailedSceneImpl();         // sub_14054f580

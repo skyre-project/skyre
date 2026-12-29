@@ -19,6 +19,7 @@ extern "C" void sub_140ce2220(void* a);
 extern "C" void* BSResource_EntryDB_GetSingleton(void);
 
 // sub_140ed3d50  name: BSResource::FileID::FileID  // src: FO4_PDB (BSResource::FileID::FileID, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.834), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ed3d50: CRC-hash the dot-separated path segments of a key string into *a1 and pack up to 4 trailing bytes (mapped) into a1+4.
 long long BSResource__FileID::FileID(char* path /* src: GUESS (medium) */) {
     SKD_FN(140ed3d50);
@@ -50,21 +51,21 @@ long long BSResource__FileID::FileID(char* path /* src: GUESS (medium) */) {
     *(unsigned int*)hashOut = crc;
     if (segStart < path) {
         char nextCh = *segStart;  // src: GUESS (medium) first byte after last dot
-        char* p1 = segStart + 1;  // src: GUESS (medium)
-        if (nextCh == 0x2e && p1 < path) {
-            long long b0 = *p1;  // src: GUESS (medium) trailing byte 0
-            char* p2 = p1 + 1;  // src: GUESS (medium)
-            packed = charMap[b0];
-            if (p2 < path) {
-                long long b1 = *p2;  // src: GUESS (medium) trailing byte 1
-                char* p3 = p2 + 1;  // src: GUESS (medium)
-                packed |= charMap[b1] << 8;
-                if (p3 < path) {
-                    long long b2 = *p3;  // src: GUESS (medium) trailing byte 2
-                    char* p4 = p3 + 1;  // src: GUESS (medium)
-                    packed |= charMap[b2] << 0x10;
-                    if (p4 < path)
-                        packed |= charMap[*p4] << 0x18;
+        char* firstByteAt = segStart + 1;  // src: GUESS (medium)
+        if (nextCh == 0x2e && firstByteAt < path) {
+            long long firstByteCode = *firstByteAt;  // src: GUESS (medium) trailing byte 0
+            char* secondByteAt = firstByteAt + 1;  // src: GUESS (medium)
+            packed = charMap[firstByteCode];
+            if (secondByteAt < path) {
+                long long secondByteCode = *secondByteAt;  // src: GUESS (medium) trailing byte 1
+                char* thirdByteAt = secondByteAt + 1;  // src: GUESS (medium)
+                packed |= charMap[secondByteCode] << 8;
+                if (thirdByteAt < path) {
+                    long long thirdByteCode = *thirdByteAt;  // src: GUESS (medium) trailing byte 2
+                    char* fourthByteAt = thirdByteAt + 1;  // src: GUESS (medium)
+                    packed |= charMap[thirdByteCode] << 0x10;
+                    if (fourthByteAt < path)
+                        packed |= charMap[*fourthByteAt] << 0x18;
                 }
             }
         }

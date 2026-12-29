@@ -27,7 +27,7 @@ struct TagScope {
 }
 
 // name: ValueAndConditionsEffect::Create  // src: GUESS (confidence: medium) (TLS-tagged 0xA0 alloc then ctor call)
-extern "C" ValueAndConditionsEffect* sub_1405e6b60(Actor* a1 /* src: GUESS (low) */, MagicItem* a2 /* src: GUESS (low) */, long long a3 /* src: GUESS (low) */) {
+extern "C" ValueAndConditionsEffect* sub_1405e6b60(Actor* caster /* src: GUESS (low) */, MagicItem* spell /* src: GUESS (low) */, long long effectItem /* src: GUESS (low) */) {
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) (TLS slot index global)
     unsigned* tagSlot = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (medium) (per-thread tag word)
     TagScope scope(tagSlot, 0x5F);  // src: GUESS (low)
@@ -36,7 +36,7 @@ extern "C" ValueAndConditionsEffect* sub_1405e6b60(Actor* a1 /* src: GUESS (low)
     ValueAndConditionsEffect* effect = (ValueAndConditionsEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, 0);  // src: GUESS (medium) (0xA0-byte allocation)
     ValueAndConditionsEffect* result = 0;  // src: GUESS (high) (returned, null on alloc failure)
     if (effect) {
-        effect->ValueModifierEffect::Construct(a1, a2, a3);
+        effect->ValueModifierEffect::Construct(caster, spell, effectItem);
         *(void**)effect = ValueAndConditionsEffect_vftable;  // vtable pointer
         effect->actorValue_98.unk00 = -1;
         result = effect;

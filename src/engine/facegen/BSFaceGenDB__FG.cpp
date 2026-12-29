@@ -105,9 +105,9 @@ extern "C" char unk_1420B06A0[];
 extern "C" int sub_14042f9c0(void* mgr, char* path, Struct_1404291e0* out, bool flag, int prio, char* extra);
 
 // sub_1404286e0  name: BSFaceGenDB::FG::Demand  // src: FO4_PDB (order: between 1404286d0 and 140428a20; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 731, here 821)
-// sub_1404286e0: looks up/loads a mesh resource entry and assigns its refcounted data to *a2
+// sub_1404286e0: looks up/loads a mesh resource entry and assigns its refcounted data to *refSlot
 // static
-unsigned int BSFaceGenDB__FG::Demand(char* Source, volatile long** a2 /* src: GUESS (medium) out ref slot */) {
+unsigned int BSFaceGenDB__FG::Demand(char* Source, volatile long** refSlot /* src: GUESS (medium) out ref slot */) {
     SKD_FN(1404286e0);
     if (!Source || !*Source)
         return 1;
@@ -188,10 +188,10 @@ unsigned int BSFaceGenDB__FG::Demand(char* Source, volatile long** a2 /* src: GU
             status = BSResource_EntryDB_LoadEntry_2c980(manager + 0xD0, path, node2, (void**)&entry.ptr, &flagB);  // src: GUESS (low)
     }
 
-    volatile Struct_1404286e0_oldRef* oldRef = (Struct_1404286e0_oldRef*)*a2;  // src: GUESS (medium)
+    volatile Struct_1404286e0_oldRef* oldRef = (Struct_1404286e0_oldRef*)*refSlot;  // src: GUESS (medium)
     if (status) {
         if (oldRef) {
-            *a2 = nullptr;
+            *refSlot = nullptr;
             if (oldRef && _InterlockedExchangeAdd(&oldRef->unk00, -1) == 1) {
                 FanFgFileDataS_dtor((char*)&oldRef->unk10);
                 BSFixedString_Release((char*)&oldRef->unk08);
@@ -203,7 +203,7 @@ unsigned int BSFaceGenDB__FG::Demand(char* Source, volatile long** a2 /* src: GU
         if (newRef != &oldRef->unk00) {
             if (newRef)
                 _InterlockedIncrement(newRef);
-            *a2 = newRef;
+            *refSlot = newRef;
             if (oldRef && _InterlockedExchangeAdd(&oldRef->unk00, -1) == 1) {
                 FanFgFileDataS_dtor((char*)&oldRef->unk10);
                 BSFixedString_Release((char*)&oldRef->unk08);

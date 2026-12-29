@@ -5,6 +5,6 @@
 struct TESRace;
 extern "C" TESRace* TESRace_dtor_eb840(TESRace* a1, char a2);  // 1403eb840
 
-extern "C" TESRace* sub_1403eb73c(BGSSkinForm* a1, char a2) {
-    return TESRace_dtor_eb840((TESRace*)((char*)a1 - 0x50), a2);
+extern "C" TESRace* sub_1403eb73c(BGSSkinForm* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return TESRace_dtor_eb840((TESRace*)((char*)subobject - 0x50), deleteFlags);
 }

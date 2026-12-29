@@ -32,7 +32,7 @@ struct InventoryEntryData {
     SKD_METHOD char* DeepCopy(Struct_140464aa0* src /* src: GUESS (high) */); // sub_140227f70
     SKD_METHOD int GetValue();                          // sub_1402289c0
     SKD_METHOD void* GetFavoriteExtraList();            // sub_140228c60
-    SKD_METHOD unsigned char IsOwnedBy_Impl(char* actor /* src: GUESS (low) */, char* target /* src: GUESS (low) */, unsigned char a4); // sub_140229900
+    SKD_METHOD unsigned char IsOwnedBy_Impl(char* actor /* src: GUESS (low) */, char* target /* src: GUESS (low) */, unsigned char fallbackResult /* src: GUESS (medium) */); // sub_140229900
     SKD_METHOD void PoisonObject(void* ctx /* src: GUESS (low) */, int flags /* src: GUESS (low) */); // sub_14022a1c0
     SKD_METHOD unsigned NormalizeAndCountNonStackableExtraLists(); // sub_14022ad60
     SKD_METHOD char LogDiagnostic(Opaque_140764ab0_logSink* logSink /* src: GUESS (low) */); // sub_140764ab0

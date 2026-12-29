@@ -137,6 +137,7 @@ struct alignas(16) Mat4x4 {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) */, Struct_140d90880_pass* pass /* src: GUESS (low) */) {
     Struct_140d90880_c68* ctx68 = (Struct_140d90880_c68*)pass->unk68;
     GRenderer* renderer = (GRenderer*)ctx68->unk18;
@@ -158,10 +159,10 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
     }
 
     const __m128* srcCx = (const __m128*)pass->unk00;
-    Cxform cx43;
-    cx43.r0 = _mm_loadu_ps((const float*)&srcCx[0]);
-    cx43.r1 = _mm_loadu_ps((const float*)&srcCx[1]);
-    GRenderer_Cxform_Concatenate((float*)&cx43, &((Struct_140d90880_self*)self)->unk38);
+    Cxform colorTransform;
+    colorTransform.r0 = _mm_loadu_ps((const float*)&srcCx[0]);
+    colorTransform.r1 = _mm_loadu_ps((const float*)&srcCx[1]);
+    GRenderer_Cxform_Concatenate((float*)&colorTransform, &((Struct_140d90880_self*)self)->unk38);
 
     float* boundsObj = ((float* (*)(char*))(*(const GFxEditTextCharacter_vtbl**)self)->GetMovieRoot)((char*)self);
     if (!boundsObj)
@@ -197,21 +198,21 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
         mat39.m[4] = g_MapMenu_GetVisibleRect_float;
         mat39.m[5] = g_MapMenu_GetVisibleRect_float_2;
     } else if (!pMat3D) {
-        float* v12 = (float*)GFxTextDocView_GetViewRect((long long)self->unk118);
+        float* viewRect = (float*)GFxTextDocView_GetViewRect((long long)self->unk118);
         _mm_storeu_ps(rect54.f, _mm_setzero_ps());
-        GMatrix2D_EncloseTransform(mat39.m, rect54.f, v12);
+        GMatrix2D_EncloseTransform(mat39.m, rect54.f, viewRect);
         if (((GFxMovieRoot*)boundsObj)->VisibleFrameRect_Bottom < rect54.f[1] ||
             rect54.f[3] < ((GFxMovieRoot*)boundsObj)->VisibleFrameRect_Top ||
             rect54.f[2] < ((GFxMovieRoot*)boundsObj)->VisibleFrameRect ||
             ((GFxMovieRoot*)boundsObj)->VisibleFrameRect_Right < rect54.f[0]) {
-            Struct_140d90880_c68* c68 = (Struct_140d90880_c68*)pass->unk68;
-            if ((c68->unk24 & 0x100) == 0)
+            Struct_140d90880_c68* context = (Struct_140d90880_c68*)pass->unk68;
+            if ((context->unk24 & 0x100) == 0)
                 return;
         }
     }
 
-    const float* cx1 = (const float*)&cx43.r1;
-    if (fabs(cx1[2]) < 0.001000000047497451 && fabs(cx1[3]) < 1.0)
+    const float* alphaRow = (const float*)&colorTransform.r1;
+    if (fabs(alphaRow[2]) < 0.001000000047497451 && fabs(alphaRow[3]) < 1.0)
         return;
 
     union {
@@ -220,44 +221,44 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
     } v41;
 
     if (((Struct_140d90880_self*)self)->unk133 > 0 || ((Struct_140d90880_self*)self)->unk12F > 0) {
-        renderer->vtbl->SetCxform(renderer, &cx43);
+        renderer->vtbl->SetCxform(renderer, &colorTransform);
         _mm_storeu_ps((float*)&mat45.r[0], _mm_loadu_ps(&mat39.m[0]));
         ((float*)&mat45.r[1])[0] = mat39.m[4];
         ((float*)&mat45.r[1])[1] = mat39.m[5];
 
-        float v38[4];
-        _mm_storeu_ps(v38, _mm_setzero_ps());
-        long long v15 = GFxTextDocView_GetViewRect((long long)self->unk118);
-        GFx_RecalculateRectToFit16Bit(&mat45, v15, v38);
+        float fitRect[4];
+        _mm_storeu_ps(fitRect, _mm_setzero_ps());
+        long long viewRectHandle = GFxTextDocView_GetViewRect((long long)self->unk118);
+        GFx_RecalculateRectToFit16Bit(&mat45, viewRectHandle, fitRect);
         renderer->vtbl->SetMatrix(renderer, &mat45);
 
-        int16_t y1 = (int16_t)(int)v38[3];
-        rect54.w[5] = y1;
-        rect54.w[7] = y1;
-        v41.w[5] = y1;
-        v41.w[7] = y1;
+        int16_t bottomY = (int16_t)(int)fitRect[3];
+        rect54.w[5] = bottomY;
+        rect54.w[7] = bottomY;
+        v41.w[5] = bottomY;
+        v41.w[7] = bottomY;
 
         uint32_t col = self->unk12C;
 
-        int16_t y0 = (int16_t)(int)v38[1];
-        rect54.w[1] = y0;
-        rect54.w[3] = y0;
-        v41.w[1] = y0;
-        v41.w[3] = y0;
-        v41.w[9] = y0;
+        int16_t topY = (int16_t)(int)fitRect[1];
+        rect54.w[1] = topY;
+        rect54.w[3] = topY;
+        v41.w[1] = topY;
+        v41.w[3] = topY;
+        v41.w[9] = topY;
 
-        int16_t x1 = (int16_t)(int)v38[2];
-        rect54.w[2] = x1;
-        rect54.w[6] = x1;
-        v41.w[2] = x1;
-        v41.w[4] = x1;
+        int16_t rightX = (int16_t)(int)fitRect[2];
+        rect54.w[2] = rightX;
+        rect54.w[6] = rightX;
+        v41.w[2] = rightX;
+        v41.w[4] = rightX;
 
-        int16_t x0 = (int16_t)(int)v38[0];
-        rect54.w[0] = x0;
-        rect54.w[4] = x0;
-        v41.w[0] = x0;
-        v41.w[6] = x0;
-        v41.w[8] = x0;
+        int16_t leftX = (int16_t)(int)fitRect[0];
+        rect54.w[0] = leftX;
+        rect54.w[4] = leftX;
+        v41.w[0] = leftX;
+        v41.w[6] = leftX;
+        v41.w[8] = leftX;
 
         ((void (*)(void*, unsigned int*))renderer->vtbl->FillStyleColor)(renderer, &col);
         ((void (*)(void*, void*, int, int, void*))renderer->vtbl->SetVertexData)(renderer, &rect54, 4, 1, nullptr);
@@ -277,7 +278,7 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
     char bit6 = (flags160 >> 6) & 1;
 
     char hasMask = GFxMovieRoot_IsFocused((char*)boundsObj, (char*)self);
-    sub_140e4f800((char*)self->unk118, (char*)pass, (char*)&mat39, (char*)&cx43, hasMask);
+    sub_140e4f800((char*)self->unk118, (char*)pass, (char*)&mat39, (char*)&colorTransform, hasMask);
 
     Struct_140d8e180* filterInfo = (Struct_140d8e180*)self->unk198;
     if (filterInfo) {
@@ -287,24 +288,24 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
             do {
                 Struct_140d90880_fi* fi = (Struct_140d90880_fi*)self->unk198;
                 float* dstCx = (float*)&mat45;
-                _mm_storeu_ps(&dstCx[0], cx43.r0);
+                _mm_storeu_ps(&dstCx[0], colorTransform.r0);
                 dstCx[2] = 0.0f;
-                _mm_storeu_ps(&dstCx[4], cx43.r1);
+                _mm_storeu_ps(&dstCx[4], colorTransform.r1);
                 dstCx[4] = 0.0f;
 
-                float m0 = mat39.m[0];
-                float m1 = mat39.m[1];
-                float m2 = mat39.m[2];
-                float m3 = mat39.m[3];
-                float m4 = mat39.m[4];
-                float m5 = mat39.m[5];
+                float scaleX = mat39.m[0];
+                float skewX = mat39.m[1];
+                float transX = mat39.m[2];
+                float skewY = mat39.m[3];
+                float scaleY = mat39.m[4];
+                float transY = mat39.m[5];
 
-                v41.mat.m[0] = m0;
-                v41.mat.m[3] = m3;
-                v41.mat.m[1] = m1;
-                v41.mat.m[2] = m2;
-                v41.mat.m[4] = m4;
-                v41.mat.m[5] = m5;
+                v41.mat.m[0] = scaleX;
+                v41.mat.m[3] = skewY;
+                v41.mat.m[1] = skewX;
+                v41.mat.m[2] = transX;
+                v41.mat.m[4] = scaleY;
+                v41.mat.m[5] = transY;
 
                 dstCx[0] = 0.0f;
                 dstCx[1] = fi->unk02;
@@ -312,14 +313,14 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
                 dstCx[5] = ((uint8_t*)fi)[0];
 
                 const float* pts = (const float*)fi->unk10;
-                void* p118 = self->unk118;
+                void* docView = self->unk118;
                 float py = pts[idx * 2 + 1];
                 float px = pts[idx * 2];
 
-                v41.mat.m[2] = (m0 * px + m1 * py) + m2;
-                v41.mat.m[5] = (m3 * px + m4 * py) + m5;
+                v41.mat.m[2] = (scaleX * px + skewX * py) + transX;
+                v41.mat.m[5] = (skewY * px + scaleY * py) + transY;
 
-                GFxTextDocView_Display(p118, pass, &v41.mat, dstCx, bit6);
+                GFxTextDocView_Display(docView, pass, &v41.mat, dstCx, bit6);
                 filterInfo = (Struct_140d8e180*)self->unk198;
                 ++i;
                 idx = i;
@@ -330,44 +331,44 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
             uint32_t j = 0;
             uint64_t idx = 0;
             do {
-                float m0 = mat39.m[0];
-                float m1 = mat39.m[1];
-                float m2 = mat39.m[2];
-                float m3 = mat39.m[3];
-                float m4 = mat39.m[4];
-                float m5 = mat39.m[5];
+                float scaleX = mat39.m[0];
+                float skewX = mat39.m[1];
+                float transX = mat39.m[2];
+                float skewY = mat39.m[3];
+                float scaleY = mat39.m[4];
+                float transY = mat39.m[5];
 
                 Struct_140d90880_fi* fi = (Struct_140d90880_fi*)self->unk198;
-                v41.mat.m[0] = m0;
-                v41.mat.m[3] = m3;
-                v41.mat.m[1] = m1;
-                v41.mat.m[2] = m2;
-                v41.mat.m[4] = m4;
-                v41.mat.m[5] = m5;
+                v41.mat.m[0] = scaleX;
+                v41.mat.m[3] = skewY;
+                v41.mat.m[1] = skewX;
+                v41.mat.m[2] = transX;
+                v41.mat.m[4] = scaleY;
+                v41.mat.m[5] = transY;
 
                 const float* pts = (const float*)fi->unk28;
                 float py = pts[idx * 2 + 1];
                 float px = pts[idx * 2];
-                void* p118 = self->unk118;
+                void* docView = self->unk118;
 
-                v41.mat.m[2] = (m0 * px + m1 * py) + m2;
-                v41.mat.m[5] = (m3 * px + m4 * py) + m5;
+                v41.mat.m[2] = (scaleX * px + skewX * py) + transX;
+                v41.mat.m[5] = (skewY * px + scaleY * py) + transY;
 
-                GFxTextDocView_Display(p118, pass, &v41.mat, &cx43, bit6);
+                GFxTextDocView_Display(docView, pass, &v41.mat, &colorTransform, bit6);
                 ++j;
                 idx = j;
             } while (idx < ((Struct_140d90880_unk198*)self->unk198)->unk30);
         } else {
-            GFxTextDocView_Display(self->unk118, pass, &mat39, &cx43, bit6);
+            GFxTextDocView_Display(self->unk118, pass, &mat39, &colorTransform, bit6);
         }
     } else {
         pass->unk78 = (char*)self;
-        GFxTextDocView_Display(self->unk118, pass, &mat39, &cx43, bit6);
+        GFxTextDocView_Display(self->unk118, pass, &mat39, &colorTransform, bit6);
     }
 
-    Struct_140d90880_p118* p118 = (Struct_140d90880_p118*)self->unk118;
-    if (p118->unk180 != nullptr && GFxMovieRoot_IsFocused((char*)boundsObj, (char*)self)) {
-        sub_140e515e0(((Struct_140d90880_p118*)self->unk118)->unk180, pass, &mat39, &cx43);
+    Struct_140d90880_p118* docView = (Struct_140d90880_p118*)self->unk118;
+    if (docView->unk180 != nullptr && GFxMovieRoot_IsFocused((char*)boundsObj, (char*)self)) {
+        sub_140e515e0(((Struct_140d90880_p118*)self->unk118)->unk180, pass, &mat39, &colorTransform);
     }
 
     if (pass->unk28) {
@@ -380,5 +381,5 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
     ((void (*)(char*))(*(const GFxEditTextCharacter_vtbl**)self)->DoDisplayCallback)((char*)self);
 
     auto endPass = (void (*)(char*, char*, void*, void*, char))&sub_140e4f7f0;
-    endPass((char*)self->unk118, (char*)pass, &mat39, &cx43, hasMask);
+    endPass((char*)self->unk118, (char*)pass, &mat39, &colorTransform, hasMask);
 }

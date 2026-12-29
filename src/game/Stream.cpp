@@ -70,6 +70,7 @@ static_assert(sizeof(Struct_1409ebe00_base) == 0x20, "Struct_1409ebe00_base layo
 }
 
 // sub_1402fedf0  name: Stream::WriteStringWithLength  // src: GUESS (confidence: medium) (writes strlen-sized prefix 16- or 32-bit, byte-swapped if flagged, then string bytes via vtbl slot 5)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402fedf0: writes a length-prefixed string (16-bit or 32-bit length) to a stream.
 int Stream::WriteStringWithLength(const char* str /* src: GUESS (high) */, bool isShortLen /* src: GUESS (high) */) {
     SKD_FN(1402fedf0);
@@ -90,8 +91,8 @@ int Stream::WriteStringWithLength(const char* str /* src: GUESS (high) */, bool 
             StreamBuf* buf = s->buf;  // src: GUESS (medium)
             unsigned int bodyLen;  // src: GUESS (low)
             if (str) {
-                size_t l2 = strlen(str);  // src: GUESS (low)
-                bodyLen = l2;
+                size_t bodyLength = strlen(str);  // src: GUESS (low)
+                bodyLen = bodyLength;
             } else {
                 bodyLen = 0;
             }

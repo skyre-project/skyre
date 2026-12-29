@@ -5,10 +5,10 @@ extern "C" void sub_140a6b4e0(void*, const void*, void*);
 extern "C" long long sub_140a6ae80(void*, void*);
 extern "C" long long sub_140a6aac0(void*, void*, unsigned char, unsigned char, bool);
 
-extern "C" long long sub_140a683f0(char* self /* src: GUESS (medium) */, Struct_140a6b4e0* arg2 /* src: GUESS (low) */, unsigned char useAltPath /* src: GUESS (medium) */, unsigned char arg4 /* src: GUESS (low) */) {
-    sub_140a6b4e0(self, arg2, self + 0x28);
-    sub_140a6b4e0(self, arg2, self + 0x10);
+extern "C" long long sub_140a683f0(char* self /* src: GUESS (medium) */, Struct_140a6b4e0* searchKey /* src: GUESS (low) */, unsigned char useAltPath /* src: GUESS (medium) */, unsigned char mergeFlag /* src: GUESS (low) */) {
+    sub_140a6b4e0(self, searchKey, self + 0x28);
+    sub_140a6b4e0(self, searchKey, self + 0x10);
     if (useAltPath)
-        return sub_140a6ae80(self, arg2);
-    return sub_140a6aac0(self, arg2, 1, arg4, 0);
+        return sub_140a6ae80(self, searchKey);
+    return sub_140a6aac0(self, searchKey, 1, mergeFlag, 0);
 }

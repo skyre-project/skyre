@@ -59,9 +59,9 @@ static_assert(sizeof(BSRotAccumTransfInterpolator_140f8c170) == 0x58, "retail al
 
 // sub_140f8c250  name: BSRotAccumTransfInterpolator::CopyMembers  // src: FO4_PDB (order: between 140f8c040 and 140f8c750; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 56, here 40)
 // sub_140f8c250: Copy-assigns the base transform interpolator state, then copies the derived class's extra 16-byte block to the destination.
-long long BSRotAccumTransfInterpolator::CopyMembers(BSRotAccumTransfInterpolator* dst /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */) {
+long long BSRotAccumTransfInterpolator::CopyMembers(BSRotAccumTransfInterpolator* dst /* src: GUESS (low) */, long long cloningProcess /* src: GUESS (low) */) {
     SKD_FN(140f8c250);
-    long long ret = NiTransformInterpolator_CopyMembers(this, dst, arg3);  // src: GUESS (low)
+    long long ret = NiTransformInterpolator_CopyMembers(this, dst, cloningProcess);  // src: GUESS (low)
     // copy 16 bytes at +0x48 (beyond the known header prefix) from this to dst
     _mm_storeu_si128((__m128i*)&dst->prevKeyRot[0], _mm_loadu_si128((__m128i*)&this->prevKeyRot[0]));
     return ret;  // src: GUESS (low)
@@ -69,12 +69,12 @@ long long BSRotAccumTransfInterpolator::CopyMembers(BSRotAccumTransfInterpolator
 
 // sub_140f8c170  name: BSRotAccumTransfInterpolator::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
 // sub_140f8c170: BSRotAccumTransfInterpolator::CreateClone
-void* BSRotAccumTransfInterpolator::CreateClone_140f8c170(long long a2) {
+void* BSRotAccumTransfInterpolator::CreateClone_140f8c170(long long cloningProcess /* src: GUESS (high) */) {
     SKD_FN(140f8c170);
     BSRotAccumTransfInterpolator_140f8c170* self = (BSRotAccumTransfInterpolator_140f8c170*)this;
     TagScope scope(0x3f);
     BSRotAccumTransfInterpolator_140f8c170* clone = new BSRotAccumTransfInterpolator_140f8c170();
-    ((unsigned int (*)(NiTransformInterpolator* a1, NiTransformInterpolator* a2, NiCloningProcess* a3))NiTransformInterpolator_CopyMembers)((NiTransformInterpolator*)self, (NiTransformInterpolator*)clone, (NiCloningProcess*)a2);
+    ((unsigned int (*)(NiTransformInterpolator* a1, NiTransformInterpolator* cloningProcess, NiCloningProcess* a3))NiTransformInterpolator_CopyMembers)((NiTransformInterpolator*)self, (NiTransformInterpolator*)clone, (NiCloningProcess*)cloningProcess);
     _mm_storeu_ps(clone->field48, _mm_loadu_ps(self->field48));
     return clone;
 }

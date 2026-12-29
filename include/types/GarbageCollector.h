@@ -47,7 +47,7 @@ struct GarbageCollector : public BSTSingletonSDM, public BSTEventSink {
     SKD_METHOD void* Construct();                       // sub_14064fe10
     SKD_METHOD void QueueRefForDeferredRelease(char** refSlot /* src: GUESS (medium) */); // sub_14064e660
     SKD_METHOD void QueueDeferredRelease_14064e780(char** pp /* src: GUESS (medium) */); // sub_14064e780
-    SKD_METHOD void QueueRelease(void** p2 /* src: GUESS (medium) */); // sub_14064e070
+    SKD_METHOD void QueueRelease(void** refPointer /* src: GUESS (medium) */); // sub_14064e070
     SKD_METHOD char HasInvalidHandles();                // sub_14064f140
 };
 

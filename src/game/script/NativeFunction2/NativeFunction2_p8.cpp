@@ -84,6 +84,7 @@ struct Guard {
 }
 
 // sub_140a3c830  name: BSScript::NativeFunction2<TESLevSpell,void,TESForm *,unsigned int>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140a3c830: invokes virtual method callback with parsed Scaleform/script arguments and copies empty result variant
 unsigned int NativeFunction2::MarshallAndDispatch_TESLevSpell(int* parsed /* src: GUESS (low) */, void* callbackCtx /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, unsigned long long* resultOut /* src: GUESS (medium) */, void** stackArgs /* src: GUESS (medium) */) {
     SKD_FN(140a3c830);
@@ -99,15 +100,15 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESLevSpell(int* parsed /* src
             if (name0 != nullptr) {
                 SkyrimScript__HandlePolicy* mgr = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
                 SkyrimScript__HandlePolicy_vtbl* vtbl = *(SkyrimScript__HandlePolicy_vtbl**)mgr;  // src: GUESS (low)
-                u64 p0 = (u64)name0->GetHandle();  // src: GUESS (low) (the object's handle)
-                if (((bool (*)(void*, void*, u64))vtbl->HandleIsType)(BSScript_Object_pHandlePolicy, nullptr, p0)) {
+                u64 firstHandle = (u64)name0->GetHandle();  // src: GUESS (low) (the object's handle)
+                if (((bool (*)(void*, void*, u64))vtbl->HandleIsType)(BSScript_Object_pHandlePolicy, nullptr, firstHandle)) {
                     BSScript__Object* name1 = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(arg0Var);  // src: GUESS (low)
                     if (name1 != nullptr) {
-                        u64 p1 = (u64)name1->GetHandle();  // src: GUESS (low) (the object's handle)
+                        u64 secondHandle = (u64)name1->GetHandle();  // src: GUESS (low) (the object's handle)
                         SkyrimScript__HandlePolicy* mgr2 = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
-                        if (mgr2->IsHandleLoaded(p1)) {
+                        if (mgr2->IsHandleLoaded(secondHandle)) {
                             SkyrimScript__HandlePolicy* mgr3 = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
-                            arg0Obj = (Opaque_140a3c830_arg0Obj*)((void* (*)(void*, void*, u64))(*(SkyrimScript__HandlePolicy_vtbl**)(mgr3))->GetObjectForHandle)(mgr3, nullptr, p1);
+                            arg0Obj = (Opaque_140a3c830_arg0Obj*)((void* (*)(void*, void*, u64))(*(SkyrimScript__HandlePolicy_vtbl**)(mgr3))->GetObjectForHandle)(mgr3, nullptr, secondHandle);
                         }
                     }
                 }

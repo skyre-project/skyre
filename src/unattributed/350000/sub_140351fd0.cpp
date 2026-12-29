@@ -12,9 +12,9 @@ extern "C" void TESAudio_ScriptedMusicState_Add(void* a, void* b);  // 1405e9f70
 extern "C" void* DAT_1431dfd80;
 
 // Script::ParseParameters wrapper: parses the argument list and forwards the first parsed value.
-extern "C" char sub_140351fd0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* scriptLocals /* src: GUESS (low) */, double* unusedArg /* src: GUESS (low) */, unsigned* off /* src: GUESS (low) */) {
+extern "C" char sub_140351fd0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* scriptLocals /* src: GUESS (low) */, double* unusedArg /* src: GUESS (low) */, unsigned* off /* src: GUESS (low) */) {
     void* parsed[3];  // src: GUESS (low) - out-array filled by ParseParameters
-    if (Script_ParseParameters(self, (char*)data, off, reference, a4, script, scriptLocals, parsed))
+    if (Script_ParseParameters(self, (char*)data, off, reference, secondRef, script, scriptLocals, parsed))
         TESAudio_ScriptedMusicState_Add(g_TESAudio_pTESAudio_ScriptedMusicState, parsed[0]);
     return 1;
 }

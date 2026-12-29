@@ -264,6 +264,7 @@ bool MarketplaceDataProducer::sub_140593a00(void* refs__p) {
 }
 
 // sub_140594480  name: ReleaseTaggedObjectHandle  // src: GUESS (confidence: low) (switch on type tag at obj+0x18 returns a flag, then decrements a shared refcount block pair[1] and f)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140594480: type-tag flag lookup, optional sub_140587640 call for tag 0, then release of a3[1] refcount block.
 __int64 MarketplaceDataProducer::sub_140594480(unsigned int flags /* src: GUESS (low) */, void* pair__p, char flag /* src: GUESS (low) */) {
     SKD_FN(140594480);
@@ -300,8 +301,8 @@ __int64 MarketplaceDataProducer::sub_140594480(unsigned int flags /* src: GUESS 
             void** vt = *(void***)refBlock;
             ((void (*)(void*))vt[0])((void*)refBlock);
             if (_InterlockedExchangeAdd(refBlock + 3, -1) == 1) {
-                void** vt2 = *(void***)refBlock;  // src: GUESS (medium) vtable for free slot
-                ((void (*)(void*))vt2[1])((void*)refBlock);
+                void** releaseVtbl = *(void***)refBlock;  // src: GUESS (medium) vtable for free slot
+                ((void (*)(void*))releaseVtbl[1])((void*)refBlock);
             }
         }
     }

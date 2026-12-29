@@ -349,22 +349,23 @@ int CombatPathingGoalPolicyFindTargetLocation::GetClassType() {
 
 // sub_14085d150  name: CombatPathingGoalPolicyFindTargetLocation::IsGoal  // src: FO4_PDB (order: between 14085a9d0 and 14085d260; same size, bytes alike, no other candidate close; FO4 size 45, here 45)
 // sub_14085d150: delegates comparison to sub_140858f30 if +0x20 is set, else compares 10-byte key at +0.
-bool CombatPathingGoalPolicyFindTargetLocation::IsGoal(unsigned short* a2) {
+bool CombatPathingGoalPolicyFindTargetLocation::IsGoal(unsigned short* goalKey /* src: GUESS (medium) */) {
     SKD_FN(14085d150);
     Struct_140896bd0* object /* src: GUESS (low) */ = (Struct_140896bd0*)this;
     CombatTargetLocationSearch* p = (CombatTargetLocationSearch*)object->unk20;
     if (p)
-        return CombatTargetLocationSearch_FindGoal(p, a2, object->unk28);
-    if (*(uint64_t*)a2 == object->unk00 && a2[4] == object->unk08)
+        return CombatTargetLocationSearch_FindGoal(p, goalKey, object->unk28);
+    if (*(uint64_t*)goalKey == object->unk00 && goalKey[4] == object->unk08)
         return true;
     return false;
 }
 
 // sub_14085d1f0  name: CombatPathingGoalPolicyFindTargetLocation::SaveGame  // src: FO4_PDB (CombatPathingGoalPolicyFindTargetLocation::SaveGame; confidence: medium; stands at the same place in 1 paired function; size 1.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void CombatPathingGoalPolicyFindTargetLocation::SaveGame(char* b) {
     SKD_FN(14085d1f0);
     char* a = (char*)this;
-    char* t1 = *(char**)(a + 0x20);
-    ((void (*)(char*, char*))CombatObject_Save)(b, t1);
+    char* targetRef = *(char**)(a + 0x20);
+    ((void (*)(char*, char*))CombatObject_Save)(b, targetRef);
     return;
 }

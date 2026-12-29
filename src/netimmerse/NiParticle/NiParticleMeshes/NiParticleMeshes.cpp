@@ -188,10 +188,10 @@ NiParticleMeshes* NiParticleMeshes::Construct_140f15eb0() {
 }
 
 // sub_140f15fb0  name: NiParticleMeshes::~NiParticleMeshes  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiParticleMeshes, by order between named slots)
-NiParticleMeshes* NiParticleMeshes::DeletingDtor(unsigned int a2) {
+NiParticleMeshes* NiParticleMeshes::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140f15fb0);
     this->Destruct();
-    if (a2 & 1)
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0x170);
     return this;
 }

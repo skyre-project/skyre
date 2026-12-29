@@ -282,6 +282,7 @@ BSLagBoneController* BSLagBoneController::Construct_1410042e0() {
 }
 
 // sub_141004350  name: BSLagBoneController::Update  // src: COMMONLIB (NiTimeController vtable slot 0x27 Update; class from RTTI, vtbl_141a73658)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141004350: let the target bone trail behind its animated place. a1: +0x28 last update time, +0x38 target node,
 // +0x48 rest rotation (quaternion), +0x58 rest local translation, +0x64 position lag rate, +0x68 rotation lag rate,
 // +0x6C maximum distance. First call (last time == -FLT_MAX): sub_141004a70. Otherwise, with dt > 0 and a parented target:
@@ -357,15 +358,15 @@ void BSLagBoneController::Update(void* arUpdateData /* name src: FO4_PDB */) {
     bool posLag = rate > 0.0f;
     if (posLag) {
         float step = rate * dt;
-        float d2 = (dy * dy + dx * dx) + dz * dz;
-        if (step * step <= d2) {
+        float deltaSquared = (dy * dy + dx * dx) + dz * dz;
+        if (step * step <= deltaSquared) {
             float maxDist = this->maxDistance;
-            if (d2 <= maxDist * maxDist) {
+            if (deltaSquared <= maxDist * maxDist) {
                 dx = dx * step;
                 dy = dy * step;
                 dz = dz * step;
             } else {
-                float len = sqrtf(d2);
+                float len = sqrtf(deltaSquared);
                 float over = len - maxDist;
                 float inv = 1.0f / len;
                 float ox = (dx * inv) * over;
@@ -382,23 +383,23 @@ void BSLagBoneController::Update(void* arUpdateData /* name src: FO4_PDB */) {
     }
 
     // tmp = inverse of the parent world transform: transposed rotation, -R^T * t / s, 1 / s
-    const float m0 = par.rot[0], m1 = par.rot[1], m2 = par.rot[2], m3 = par.rot[3], m4 = par.rot[4];
-    const float m5 = par.rot[5], m6 = par.rot[6], m7 = par.rot[7], m8 = par.rot[8];
+    const float parentXx = par.rot[0], m1 = par.rot[1], m2 = par.rot[2], m3 = par.rot[3], m4 = par.rot[4];
+    const float parentYz = par.rot[5], m6 = par.rot[6], m7 = par.rot[7], m8 = par.rot[8];
     const float tx = par.pos[0], ty = par.pos[1], tz = par.pos[2];
-    tmp.rot[0] = m0;
+    tmp.rot[0] = parentXx;
     tmp.rot[1] = m3;
     tmp.rot[2] = m6;
     tmp.rot[3] = m1;
     tmp.rot[4] = m4;
     tmp.rot[5] = m7;
     tmp.rot[6] = m2;
-    tmp.rot[7] = m5;
+    tmp.rot[7] = parentYz;
     tmp.rot[8] = m8;
     float invS = 1.0f / par.scale;
     tmp.scale = invS;
-    tmp.pos[0] = ((m3 * -ty + m0 * -tx) + m6 * -tz) * invS;
+    tmp.pos[0] = ((m3 * -ty + parentXx * -tx) + m6 * -tz) * invS;
     tmp.pos[1] = ((m4 * -ty + m1 * -tx) + m7 * -tz) * invS;
-    tmp.pos[2] = ((m5 * -ty + m2 * -tx) + m8 * -tz) * invS;
+    tmp.pos[2] = ((parentYz * -ty + m2 * -tx) + m8 * -tz) * invS;
 
     NiTransform_times(tmp.rot, par.rot, wld.rot);  // par = new local transform of the target
 
@@ -427,20 +428,20 @@ void BSLagBoneController::Update(void* arUpdateData /* name src: FO4_PDB */) {
     NiQuaternion_Slerp(&blended, t, q, &((Struct_141003e20_clone*)this)->unk48);
     float r[4];
     _mm_storeu_ps(r, blended);
-    const float q0 = r[0], q1 = r[1], q2 = r[2], q3 = r[3];
+    const float scalarPart = r[0], q1 = r[1], q2 = r[2], q3 = r[3];
 
-    float s3 = q3 * 2.0f;
-    float s2 = q2 * 2.0f;
-    float s1 = q1 * 2.0f;
-    float zz = q3 * s3;
-    float yy = q2 * s2;
-    float xx = q1 * s1;
-    float xy = q1 * s2;
-    float xz = q1 * s3;
-    float yz = q2 * s3;
-    float wz = q0 * s3;
-    float wx = q0 * s1;
-    float wy = q0 * s2;
+    float doubleZ = q3 * 2.0f;
+    float doubleY = q2 * 2.0f;
+    float doubleX = q1 * 2.0f;
+    float zz = q3 * doubleZ;
+    float yy = q2 * doubleY;
+    float xx = q1 * doubleX;
+    float xy = q1 * doubleY;
+    float xz = q1 * doubleZ;
+    float yz = q2 * doubleZ;
+    float wz = scalarPart * doubleZ;
+    float wx = scalarPart * doubleX;
+    float wy = scalarPart * doubleY;
 
     node->unk48 = 1.0f - (zz + yy);
     node->unk4C = xy - wz;

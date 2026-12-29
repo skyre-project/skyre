@@ -81,14 +81,14 @@ void SimpleAnimationGraphManagerHolder::Destruct() {
             unsigned index = 0;
             if (unk2C8 != 3) {
                 do {
-                    DWORD v6;
+                    DWORD waitMillis;
                     if (index >= 0x2710) {
-                        v6 = 1;
+                        waitMillis = 1;
                     } else {
                         ++index;
-                        v6 = 0;
+                        waitMillis = 0;
                     }
-                    Sleep(v6);
+                    Sleep(waitMillis);
                     managerLoadingTask = (SimpleAnimationGraphManagerLoadingTask*)this->loadingTask;
                 } while ((int)managerLoadingTask->loadState != 3);
             }

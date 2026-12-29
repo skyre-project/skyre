@@ -49,6 +49,7 @@ static __forceinline __m128 Dot3Splat(__m128 v) {
 }
 
 // sub_141088ce0  name: bhkCapsuleShape::PointCapsuleDistance  // src: GUESS (confidence: low) (point vs. capsule segment distance, radius at +0x20)
+// locals: src: GUESS (confidence: medium) (named from their use)
 bool bhkCapsuleShape::PointCapsuleDistance(float* point /* src: GUESS (medium) */, float* matrix /* src: GUESS (medium) */, float* outData /* src: GUESS (medium) */) {
     SKD_FN(141088ce0);
     bhkRefObject* self = (bhkRefObject*)this;
@@ -68,22 +69,22 @@ bool bhkCapsuleShape::PointCapsuleDistance(float* point /* src: GUESS (medium) *
         } else {
             __m128 V1 = *(__m128*)kVec4_1_copy3;
             __m128 e = _mm_sub_ps(endB, endA);  // src: GUESS (low)
-            __m128 e1 = _mm_shuffle_ps(e, e, 0xd2);
-            __m128 e2 = _mm_shuffle_ps(e, e, 0xc9);
-            __m128 c1 = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(V1, V1, 0xd2), e2), _mm_mul_ps(_mm_shuffle_ps(V1, V1, 0xc9), e1));
+            __m128 edgeShuffleX = _mm_shuffle_ps(e, e, 0xd2);
+            __m128 edgeShuffleY = _mm_shuffle_ps(e, e, 0xc9);
+            __m128 crossFirst = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(V1, V1, 0xd2), edgeShuffleY), _mm_mul_ps(_mm_shuffle_ps(V1, V1, 0xc9), edgeShuffleX));
             __m128 V2 = *(__m128*)kVec4_1_0_0_0_copy2;
-            __m128 c2 = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(V2, V2, 0xd2), e2), _mm_mul_ps(_mm_shuffle_ps(V2, V2, 0xc9), e1));
-            __m128 l1 = Dot3Splat(c1);
-            __m128 l2 = Dot3Splat(c2);
-            __m128 mask = _mm_cmplt_ps(l1, l2);
-            n = _mm_or_ps(_mm_and_ps(mask, c2), _mm_andnot_ps(mask, c1));
+            __m128 crossSecond = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(V2, V2, 0xd2), edgeShuffleY), _mm_mul_ps(_mm_shuffle_ps(V2, V2, 0xc9), edgeShuffleX));
+            __m128 lenSqFirst = Dot3Splat(crossFirst);
+            __m128 lenSqSecond = Dot3Splat(crossSecond);
+            __m128 mask = _mm_cmplt_ps(lenSqFirst, lenSqSecond);
+            n = _mm_or_ps(_mm_and_ps(mask, crossSecond), _mm_andnot_ps(mask, crossFirst));
             dist2 = Dot3Splat(n);
         }
         __m128 rs = _mm_rsqrt_ss(dist2);
         __m128 isz = _mm_cmpeq_ss(dist2, _mm_setzero_ps());
         __m128 val = _mm_mul_ss(_mm_set_ss(0.5f), rs);
-        __m128 x2 = _mm_mul_ss(_mm_mul_ss(dist2, rs), rs);
-        val = _mm_mul_ss(val, _mm_sub_ss(_mm_set_ss(3.0f), x2));
+        __m128 scaledSq = _mm_mul_ss(_mm_mul_ss(dist2, rs), rs);
+        val = _mm_mul_ss(val, _mm_sub_ss(_mm_set_ss(3.0f), scaledSq));
         val = _mm_andnot_ps(isz, val);
         val = _mm_shuffle_ps(val, val, 0x00);
         n = _mm_mul_ps(n, val);

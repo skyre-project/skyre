@@ -16,11 +16,11 @@ extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a9
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420de220[];
 
-extern "C" bool sub_1403dd4b0(BGSLoadGameBuffer* str /* src: GUESS (medium) */, Struct_1403dd4b0_a2* a2 /* src: GUESS (medium) */) {
+extern "C" bool sub_1403dd4b0(BGSLoadGameBuffer* str /* src: GUESS (medium) */, Struct_1403dd4b0_a2* output /* src: GUESS (medium) */) {
     int key = 0;  // src: GUESS (medium) -- out value of sub_140637ab0
     bool ok = str->ReadTag3(&key);  // src: GUESS (low)
     TESForm* form = TESForm_GetFormByNumericID((unsigned)key);  // src: GUESS (medium)
     // RTDynamicCast of the looked-up form; result goes to the caller's out slot
-    a2->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSLocationRefType_TypeDescriptor, 0);
+    output->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSLocationRefType_TypeDescriptor, 0);
     return ok;  // src: GUESS (low)
 }

@@ -111,6 +111,7 @@ long long BSPlatform::PopulateMarketplaceContent_Jump() {
 }
 
 // sub_140595b40  name: BSPlatform::PopulateMarketplaceContent  // src: GUESS (confidence: medium) (builds MarketplaceContent objects per record, then dispatches event 0x35 to listeners)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140595b40: builds 0x170-byte per-record objects from an 0x88-stride table, then tears down the vectors.
 // static
 long long BSPlatform::PopulateMarketplaceContent() {
@@ -140,9 +141,9 @@ long long BSPlatform::PopulateMarketplaceContent() {
         do {
             Struct_140595b40_r* r = (Struct_140595b40_r*)((char*)objs[0] + (size_t)i * 0x88);
             fillKey(&k, (char*)r);
-            bool b4 = BSPlatform_ContentId_IsEmpty(&k);
+            bool keyEmpty = BSPlatform_ContentId_IsEmpty(&k);
             BSPlatform_ContentId_dtor(&k);
-            if (!b4) {
+            if (!keyEmpty) {
                 tmpStr.p = nullptr;
                 tmpStr.n = 0;
                 BSString_Clear(&tmpStr);
@@ -156,29 +157,29 @@ long long BSPlatform::PopulateMarketplaceContent() {
                     BSString_Set_0d710(&keyStr, s, 0);
                 }
                 MarketplaceContent_ctor_bde20(obj, (long long*)&keyStr, nullptr, nullptr);
-                bool b8 = sub_14057fb10();
-                void* r9 = r->unk40;
-                if (b8) {
-                    void* r10 = (void*)sub_140a68c40(g_Main_Init_ptr, (const char*)r9);
-                    void* r11 = r10 ? r10 : r9;
-                    BSStringT_Assign((MarketplaceContentEntry*)obj, (const char*)r11);
-                    void* r12 = sub_140a68e60(g_Main_Init_ptr, &k, r9);
-                    MarketplaceContent_SetFileRecord(obj, r12);
+                bool useLookup = sub_14057fb10();
+                void* rawName = r->unk40;
+                if (useLookup) {
+                    void* resolvedName = (void*)sub_140a68c40(g_Main_Init_ptr, (const char*)rawName);
+                    void* finalName = resolvedName ? resolvedName : rawName;
+                    BSStringT_Assign((MarketplaceContentEntry*)obj, (const char*)finalName);
+                    void* fileRecord = sub_140a68e60(g_Main_Init_ptr, &k, rawName);
+                    MarketplaceContent_SetFileRecord(obj, fileRecord);
                 } else {
-                    BSStringT_Assign((MarketplaceContentEntry*)obj, (const char*)r9);
-                    Rec* r12 = (Rec*)Rec_ctor_e7ac0(&k, &r->unk28);
-                    MarketplaceContent_SetFileRecord(obj, r12);
+                    BSStringT_Assign((MarketplaceContentEntry*)obj, (const char*)rawName);
+                    Rec* fileRecord = (Rec*)Rec_ctor_e7ac0(&k, &r->unk28);
+                    MarketplaceContent_SetFileRecord(obj, fileRecord);
                 }
                 BSString_Assign_0d190(obj + 0x60, (const char*)r->unk78);
                 sub_1415bd7c0((MarketplaceContentEntry*)obj, r->unk48);
                 sub_1415bd850(obj, r->unk81);
-                unsigned char c13 = (r->unk80 == 0 || r->unk81 != 0) ? 0 : 1;
-                sub_1415bd860(obj, c13);
+                unsigned char enabled = (r->unk80 == 0 || r->unk81 != 0) ? 0 : 1;
+                sub_1415bd860(obj, enabled);
                 fillKey(&k, (char*)r);
-                bool b16 = BSPlatform_ContentId_IsSet_AndRelease(&k);
-                char c17 = obj[0xE6];
-                if (!b16) c17 = 1;
-                obj[0xE6] = c17;
+                bool keyIsSet = BSPlatform_ContentId_IsSet_AndRelease(&k);
+                char flagByte = obj[0xE6];
+                if (!keyIsSet) flagByte = 1;
+                obj[0xE6] = flagByte;
                 if (recs[2] == recs[1]) {
                     vector_Emplace_reallocate_1de30(recs, (MarketplaceContent*)recs[1], (MarketplaceContent*)obj);
                 } else {

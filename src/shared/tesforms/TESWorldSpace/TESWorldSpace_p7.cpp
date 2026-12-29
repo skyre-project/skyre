@@ -90,6 +90,7 @@ extern "C" void TESRegionPoint_ctor(void*, float, float);  // 140259200
 extern "C" char TESRegionPointList_IsInsideRegion(long long, void*);  // 14025ad80
 
 // sub_1403117f0  name: TESWorldSpace::SaveAllSkyCellIDs  // src: FO4_PDB (order: between 140311640 and 140311c40; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 484, here 475)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // static
 void TESWorldSpace::SaveAllSkyCellIDs(BGSSaveGameBuffer* self) {
     SKD_FN(1403117f0);
@@ -110,11 +111,11 @@ void TESWorldSpace::SaveAllSkyCellIDs(BGSSaveGameBuffer* self) {
     BSTArrayBase_ctor((char*)hdr);
     hdr[0] = 0;
     HdrGuard guard = {hdr};  // src: GUESS (medium) RAII reset of header on scope exit
-    Fn f1;
-    f1.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    f1.arr = buf;  // src: GUESS (medium) allocator functor for reserve
-    char ok = BSTArrayBase_InitialReserve(hdr, (void***)&f1, recCount, 0x10);  // src: GUESS (medium) success flag of resize
-    f1.vt = BSTArrayBase_IAllocatorFunctor_vftable;
+    Fn firstFunc;
+    firstFunc.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    firstFunc.arr = buf;  // src: GUESS (medium) allocator functor for reserve
+    char ok = BSTArrayBase_InitialReserve(hdr, (void***)&firstFunc, recCount, 0x10);  // src: GUESS (medium) success flag of resize
+    firstFunc.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     if (ok && recCount) {
         Struct_1403117f0_p* p = (Struct_1403117f0_p*)buf[1];  // src: GUESS (medium) write cursor into record storage
         unsigned long long c = recCount;  // src: GUESS (medium) remaining record count
@@ -138,11 +139,11 @@ void TESWorldSpace::SaveAllSkyCellIDs(BGSSaveGameBuffer* self) {
             Rec rec;  // src: GUESS (medium) (obj, formID) record being emitted
             rec.p = entry;
             rec.d = skyCell->formID;
-            Fn f2;
-            f2.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-            f2.arr = buf;  // src: GUESS (medium) allocator functor for slot reservation
-            unsigned idx = BSTArrayBase_AddUninitialized(hdr, (IAllocatorFunctor*)&f2, cap, 0x10);  // src: GUESS (medium) reserved slot index
-            f2.vt = BSTArrayBase_IAllocatorFunctor_vftable;
+            Fn secondFunc;
+            secondFunc.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+            secondFunc.arr = buf;  // src: GUESS (medium) allocator functor for slot reservation
+            unsigned idx = BSTArrayBase_AddUninitialized(hdr, (IAllocatorFunctor*)&secondFunc, cap, 0x10);  // src: GUESS (medium) reserved slot index
+            secondFunc.vt = BSTArrayBase_IAllocatorFunctor_vftable;
             if (idx != 0xFFFFFFFF)
                 *(Rec*)((char*)buf[1] + 16ull * idx) = rec;
         }

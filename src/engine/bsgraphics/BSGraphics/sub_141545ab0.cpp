@@ -64,6 +64,7 @@ __forceinline float TruncU32(float x) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_141545ab0(Struct_14101e4e0* owner /* src: GUESS (high) */, float* out /* src: GUESS (high) */,
                               int rtIndex /* src: GUESS (high) */, float jitterX /* src: GUESS (high) */,
                               float jitterY /* src: GUESS (high) */) {
@@ -78,23 +79,23 @@ extern "C" void sub_141545ab0(Struct_14101e4e0* owner /* src: GUESS (high) */, f
     float stepY = (CeilQ(jitterY) > 0.5f) ? kFloat_Neg1 : 1.0f;  // src: GUESS (medium)
 
     float scale = g_ConfigureTAA_Execute_float;  // src: GUESS (medium)
-    float h2 = desc[1];  // +0x128: height read again  // src: GUESS (medium)
+    float heightAgain = desc[1];  // +0x128: height read again  // src: GUESS (medium)
     float halfX = jitterX * 0.5f;  // [rbp+0x77]  // src: GUESS (medium)
     float halfY = jitterY * 0.5f;  // src: GUESS (medium)
     float px = w * halfX;  // src: GUESS (medium)
-    float py = h2 * halfY;  // src: GUESS (medium)
+    float py = heightAgain * halfY;  // src: GUESS (medium)
 
-    float u0 = px * scale * 0.5f;       // +0x166  // src: GUESS (medium)
-    float v0 = scale * py * 0.5f;       // +0x19c  // src: GUESS (medium)
-    float w0 = Tent(v0) * Tent(u0);     // +0x1ce  // src: GUESS (medium)
-    float py1 = py + stepY;             // +0x1d3  // src: GUESS (medium)
-    float v1 = scale * py1 * 0.5f;      // +0x1fb  // src: GUESS (medium)
-    float w1 = Tent(v1) * Tent(u0);     // +0x229  // src: GUESS (medium)
-    float px1 = px + stepX;             // +0x234  // src: GUESS (medium)
-    float u1 = px1 * scale * 0.5f;      // +0x242  // src: GUESS (medium)
-    float w2 = Tent(v0) * Tent(u1);     // +0x290  // src: GUESS (medium)
-    float w3 = Tent(v1) * Tent(u1);     // +0x2dd  // src: GUESS (medium)
-    float sum = ((w0 + w1) + w2) + w3;  // src: GUESS (medium)
+    float uNear = px * scale * 0.5f;       // +0x166  // src: GUESS (medium)
+    float vNear = scale * py * 0.5f;       // +0x19c  // src: GUESS (medium)
+    float weightNearNear = Tent(vNear) * Tent(uNear);     // +0x1ce  // src: GUESS (medium)
+    float shiftedY = py + stepY;             // +0x1d3  // src: GUESS (medium)
+    float vFar = scale * shiftedY * 0.5f;      // +0x1fb  // src: GUESS (medium)
+    float weightFarNear = Tent(vFar) * Tent(uNear);     // +0x229  // src: GUESS (medium)
+    float shiftedX = px + stepX;             // +0x234  // src: GUESS (medium)
+    float uFar = shiftedX * scale * 0.5f;      // +0x242  // src: GUESS (medium)
+    float weightNearFar = Tent(vNear) * Tent(uFar);     // +0x290  // src: GUESS (medium)
+    float weightFarFar = Tent(vFar) * Tent(uFar);     // +0x2dd  // src: GUESS (medium)
+    float sum = ((weightNearNear + weightFarNear) + weightNearFar) + weightFarFar;  // src: GUESS (medium)
 
     int locked = g_DynamicResolution_Execute_int;  // src: GUESS (medium)
 
@@ -102,7 +103,7 @@ extern "C" void sub_141545ab0(Struct_14101e4e0* owner /* src: GUESS (high) */, f
     __m128 s = _mm_set1_ps(sum);
     __m128 r = _mm_rcp_ps(s);
     __m128 inv = _mm_sub_ps(_mm_add_ps(r, r), _mm_mul_ps(_mm_mul_ps(r, r), s));
-    __m128 weights = _mm_mul_ps(_mm_setr_ps(w0, w1, w2, w3), inv);
+    __m128 weights = _mm_mul_ps(_mm_setr_ps(weightNearNear, weightFarNear, weightNearFar, weightFarFar), inv);
 
     float sx = TruncU32(w * (locked ? 1.0f : g_DynamicResolution_Execute_float)) * invW;  // +0x315  // src: GUESS (medium)
     float sy = TruncU32(h * (locked ? 1.0f : g_DynamicResolution_Execute_float_2)) * invH;  // +0x33f  // src: GUESS (medium)

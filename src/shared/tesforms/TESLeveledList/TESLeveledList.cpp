@@ -321,10 +321,10 @@ void TESLeveledList::CopyComponent(BaseFormComponent* rhs) {
 
 // sub_1401ea230  name: TESLeveledList::AddScriptAddedLeveledObject  // src: LE_MAP (?AddScriptAddedLeveledObject@TESLeveledList@@QAEXPAVTESForm@@GG0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1401ea230: creates an item via sub_1401e8a60, appends it to array at a1+0x18, and notifies a2 vfunc +0x50
-void TESLeveledList::AddScriptAddedLeveledObject(TESForm* form /* src: GUESS (high) */, unsigned short arg3 /* src: GUESS (low) */, unsigned short arg4 /* src: GUESS (low) */, TESForm* arg5 /* src: GUESS (low) */) {
+void TESLeveledList::AddScriptAddedLeveledObject(TESForm* form /* src: GUESS (high) */, unsigned short level /* src: GUESS (low) */, unsigned short quantity /* src: GUESS (low) */, TESForm* itemForm /* src: GUESS (low) */) {
     SKD_FN(1401ea230);
     TagScope_1401ea230 scope(0x65);  // src: GUESS (medium) -- tag for item allocations
-    char* item = ::TESLeveledList_AddLeveledObject(this, arg3, arg4, (long long)arg5, 0);  // src: GUESS (medium)
+    char* item = ::TESLeveledList_AddLeveledObject(this, level, quantity, (long long)itemForm, 0);  // src: GUESS (medium)
     if (item) {
         PtrSlot* oldArr = (PtrSlot*)this->scriptAddedEntries;  // src: GUESS (medium)
         size_t newCount = (size_t)this->scriptAddedCount + 1;  // src: GUESS (medium)

@@ -43,6 +43,7 @@ typedef int(__fastcall* CreateTexFn)(void* dev, const void* desc, const void* in
 typedef int(__fastcall* CreateSrvFn)(void* dev, void* res, const void* desc, void** out);
 typedef void(__fastcall* ReleaseFn)(void* obj);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_14101f230(long long* device /* src: GUESS (high) */,
                              int dimension /* src: GUESS (medium) */,
                              int width /* src: GUESS (medium) */,
@@ -55,7 +56,7 @@ extern "C" int sub_14101f230(long long* device /* src: GUESS (high) */,
                              s64 initData /* src: GUESS (medium) */,
                              Struct_14101f230_outHolder* outHolder /* src: GUESS (medium) */) {
     if (device) {
-        long long v12 = initData;
+        long long initialData = initData;
         if (initData) {
             int hr = 0x80004005;  // src: GUESS (low)
             unsigned texDesc[11];  // src: GUESS (low)
@@ -92,7 +93,7 @@ extern "C" int sub_14101f230(long long* device /* src: GUESS (high) */,
                     }
                     Struct_14101f230_vtable* vtable = (Struct_14101f230_vtable*)*device;
                     texture = 0;
-                    hr = ((CreateTexFn)((const ID3D11Device_vtbl*)vtable)->CreateTexture2D)(device, texDesc, (void*)v12, &texture);  // class: GUESS (confidence: medium) (read, not recorded)
+                    hr = ((CreateTexFn)((const ID3D11Device_vtbl*)vtable)->CreateTexture2D)(device, texDesc, (void*)initialData, &texture);  // class: GUESS (confidence: medium) (read, not recorded)
                     *holder = texture;
                     if (hr < 0 || !texture)
                         return hr;  // src: GUESS (low)
@@ -140,7 +141,7 @@ extern "C" int sub_14101f230(long long* device /* src: GUESS (high) */,
                     }
                     Struct_14101f230_vtable* vtable = (Struct_14101f230_vtable*)*device;
                     texture = 0;
-                    hr = ((CreateTexFn)((const ID3D11Device_vtbl*)vtable)->CreateTexture3D)(device, texDesc, (void*)v12, &texture);  // class: GUESS (confidence: medium) (read, not recorded)
+                    hr = ((CreateTexFn)((const ID3D11Device_vtbl*)vtable)->CreateTexture3D)(device, texDesc, (void*)initialData, &texture);  // class: GUESS (confidence: medium) (read, not recorded)
                     *holder = texture;
                     if (hr < 0)
                         return hr;  // src: GUESS (low)
@@ -177,7 +178,7 @@ extern "C" int sub_14101f230(long long* device /* src: GUESS (high) */,
                 }
                 Struct_14101f230_vtable* vtable = (Struct_14101f230_vtable*)*device;
                 texture = 0;
-                hr = ((CreateTexFn)((const ID3D11Device_vtbl*)vtable)->CreateTexture1D)(device, texDesc, (void*)v12, &texture);  // class: GUESS (confidence: medium) (read, not recorded)
+                hr = ((CreateTexFn)((const ID3D11Device_vtbl*)vtable)->CreateTexture1D)(device, texDesc, (void*)initialData, &texture);  // class: GUESS (confidence: medium) (read, not recorded)
                 *holder = texture;
                 if (hr < 0)
                     return hr;  // src: GUESS (low)

@@ -25,7 +25,7 @@ struct StrGuard {
 };
 }
 
-extern "C" char sub_140375440(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* a3, TESObjectREFR* a4, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* a7, unsigned* off /* src: GUESS (high) */) {
+extern "C" char sub_140375440(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* reference /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (medium) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* a7, unsigned* off /* src: GUESS (high) */) {
     char parseResult;  // src: GUESS (high) (result of the parse call)
     unsigned playerId;  // src: GUESS (high) (hex value of the player ID)
     unsigned filterArgs[2];  // src: GUESS (medium) (ID and zero pad passed to the filter setter)
@@ -33,7 +33,7 @@ extern "C" char sub_140375440(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SC
     char hexText[520];  // src: GUESS (high) (parsed hex string buffer)
     endPtr[1] = (char*)(long long)-2;
     hexText[0] = 0;
-    if (!self || (parseResult = Script_ParseParameters(self, (char*)data, off, a3, a4, script, ctx, hexText)) != 0) {
+    if (!self || (parseResult = Script_ParseParameters(self, (char*)data, off, reference, secondRef, script, ctx, hexText)) != 0) {
         endPtr[0] = nullptr;
         playerId = strtoul(hexText, endPtr, 16);
         filterArgs[0] = playerId;

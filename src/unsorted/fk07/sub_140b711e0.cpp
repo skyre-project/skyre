@@ -27,10 +27,10 @@ struct HashTable {
 };
 }  // namespace
 
-extern "C" uint64_t sub_140b711e0(HashTable* self, Opaque_140b711e0_a2* a2, const Key128* key, u64 val) {
+extern "C" uint64_t sub_140b711e0(HashTable* self, Opaque_140b711e0_a2* allocator /* src: GUESS (medium) */, const Key128* key, u64 val) {
     int32_t mask = self->mask;
     if (2 * (self->count & 0x7FFFFFFF) > mask) {
-        hkpPairCollisionFilter_ResizePairTable(self, a2, 2 * mask + 2);
+        hkpPairCollisionFilter_ResizePairTable(self, allocator, 2 * mask + 2);
     }
 
     __m128i kVec = _mm_loadu_si128((const __m128i*)key);

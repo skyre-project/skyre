@@ -80,7 +80,7 @@ struct InventoryMenu {
     SKD_METHOD void FlushPendingUpdates();              // sub_1409458f0
     SKD_METHOD InventoryMenu* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_140946460
     SKD_METHOD long long PerformPartialUpdate();        // sub_1409457b0
-    SKD_METHOD void DoItemSelect(long long a2);         // sub_140945bf0
+    SKD_METHOD void DoItemSelect(long long equipSlot /* src: GUESS (medium) */);         // sub_140945bf0
     SKD_METHOD void RefreshItemList_140945fe0(InventoryChanges* changes /* src: GUESS (medium) */); // sub_140945fe0
     static SKD_METHOD long long ItemSelect(FxDelegateArgs* self /* src: GUESS (low) */); // sub_140943f20
     static SKD_METHOD void ItemDrop(FxDelegateArgs* self /* src: GUESS (medium) */); // sub_140943fb0

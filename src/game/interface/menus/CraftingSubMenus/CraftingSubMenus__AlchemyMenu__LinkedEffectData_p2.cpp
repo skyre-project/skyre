@@ -48,16 +48,17 @@ __forceinline bool TestObjBit(void* obj, uint32_t bitIdx) {
 }
 
 // sub_140922f90  name: CraftingSubMenus::AlchemyMenu::LinkedEffectData::GetHasKnownMatchedEffect  // src: LE_MAP (?GetHasKnownMatchedEffect@LinkedEffectData@AlchemyMenu@CraftingSubMenus@@AAE_NI@Z, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 4.2)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140922f90: checks bit flag on an indexed node and walks its linked chain for any matching set bit
-bool CraftingSubMenus__AlchemyMenu__LinkedEffectData::GetHasKnownMatchedEffect(uint32_t a2) {
+bool CraftingSubMenus__AlchemyMenu__LinkedEffectData::GetHasKnownMatchedEffect(uint32_t index /* src: GUESS (medium) */) {
     SKD_FN(140922f90);
-    Context* a1 = (Context*)this;
+    Context* linkedData = (Context*)this;
     bool res = false;
-    if (a2 < a1->count) {
-        Entry* entries = a1->entries;
-        ObjTable* table = a1->table;
+    if (index < linkedData->count) {
+        Entry* entries = linkedData->entries;
+        ObjTable* table = linkedData->table;
         uint32_t tableCount = table->count;
-        Entry* e = &entries[a2];
+        Entry* e = &entries[index];
         Opaque_140922f90_obj* obj = (Opaque_140922f90_obj*)(GetObj(table, e->objIdx, tableCount));
         if (TestObjBit(obj, e->bitIdx)) {
             uint32_t cur = e->nextIdx;

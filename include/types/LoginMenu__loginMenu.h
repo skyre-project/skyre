@@ -44,7 +44,7 @@ struct LoginMenu__loginMenu : public IMenu {
     SKD_METHOD void HandleGFxFunction(Opaque_14057b4a0_params__p* params__p); // sub_14057b4a0
     SKD_METHOD LoginMenu__loginMenu* Destruct_14057b830(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_14057b830
     SKD_METHOD void Destruct_14057def0();               // sub_14057def0
-    SKD_METHOD LoginMenu__loginMenu* Destruct_14057b484(char a2); // sub_14057b484
+    SKD_METHOD LoginMenu__loginMenu* Destruct_14057b484(char deleteFlags /* src: GUESS (high) */); // sub_14057b484
 };
 
 static_assert(sizeof(LoginMenu__loginMenu) == 0x40, "LoginMenu__loginMenu layout");

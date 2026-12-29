@@ -474,25 +474,26 @@ void CombatBehaviorThread::Destruct_140872c20() {
 }
 
 // sub_1408730d0  name: CombatBehaviorThread::CheckRelated  // src: FO4_PDB (CombatBehaviorThread::CheckRelated, exact hash of the masked bytes, unique on both sides)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Checks if either node is in the +0x160 parent chain of the other.
-bool CombatBehaviorThread::CheckRelated(const void* a2) {
+bool CombatBehaviorThread::CheckRelated(const void* other /* src: GUESS (high) */) {
     SKD_FN(1408730d0);
-    const void* a1 = (const void*)this;
-    if (a2 == a1)
+    const void* self = (const void*)this;
+    if (other == self)
         return true;
 
-    const Struct_1408730d0_p* p = (Struct_1408730d0_p*)*(const void* const*)((const char*)a1 + 0x160);
-    while (p && p != a2)
+    const Struct_1408730d0_p* p = (Struct_1408730d0_p*)*(const void* const*)((const char*)self + 0x160);
+    while (p && p != other)
         p = (Struct_1408730d0_p*)p->unk160;
 
-    if (p == a2)
+    if (p == other)
         return true;
 
-    const Struct_1408730d0_p* q = (Struct_1408730d0_p*)*(const void* const*)((const char*)a2 + 0x160);
-    while (q && q != a1)
+    const Struct_1408730d0_p* q = (Struct_1408730d0_p*)*(const void* const*)((const char*)other + 0x160);
+    while (q && q != self)
         q = (Struct_1408730d0_p*)q->unk160;
 
-    if (q == a1)
+    if (q == self)
         return true;
 
     return false;

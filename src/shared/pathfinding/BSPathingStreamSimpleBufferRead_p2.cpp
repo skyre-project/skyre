@@ -83,16 +83,17 @@ unsigned int BSPathingStreamSimpleBufferRead::DoRead_1411eb680(uint16_t* out) {
 }
 
 // sub_1411eb710  name: BSPathingStreamSimpleBufferRead::DoRead  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x3 of BSPathingStreamRead; 1 of 1 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1411eb710: reads a 64-bit value from a buffer cursor if within bounds
-unsigned int BSPathingStreamSimpleBufferRead::DoRead_1411eb710(u64* a2) {
+unsigned int BSPathingStreamSimpleBufferRead::DoRead_1411eb710(u64* dest /* src: GUESS (medium) */) {
     SKD_FN(1411eb710);
-    BufferCursor* a1 = (BufferCursor*)this;
-    u64* cur = a1->cur;
-    uintptr_t limit = a1->base + (uintptr_t)a1->size - 8;
+    BufferCursor* cursor = (BufferCursor*)this;
+    u64* cur = cursor->cur;
+    uintptr_t limit = cursor->base + (uintptr_t)cursor->size - 8;
     bool ok = (uintptr_t)cur <= limit;
     if (ok) {
-        *a2 = *cur;
-        a1->cur = &((Struct_1411eb710_cur*)a1->cur)->unk08;
+        *dest = *cur;
+        cursor->cur = &((Struct_1411eb710_cur*)cursor->cur)->unk08;
     }
     return (unsigned int)(bool)(ok);
 }

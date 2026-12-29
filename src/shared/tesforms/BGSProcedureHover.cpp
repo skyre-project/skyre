@@ -337,23 +337,23 @@ struct InitData {
 }
 
 // sub_140474830  name: BGSProcedureHover::InitExecState  // src: FO4_PDB (order: between 140474810 and 1404748b0; same size, bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 111, here 111)
-// sub_140474830: dispatch on a2->+8->+8 virtual predicate; fallback calls sub_14045c070 then sub_140496600.
-char BGSProcedureHover::InitExecState(char* a2 /* src: GUESS (low) */) {
+// sub_140474830: dispatch on context->+8->+8 virtual predicate; fallback calls sub_14045c070 then sub_140496600.
+char BGSProcedureHover::InitExecState(char* context /* src: GUESS (low) */) {
     SKD_FN(140474830);
-    // a2 -> +8 -> +8 is the predicate object chain
-    Struct_140462800* node = (Struct_140462800*)((Struct_140474830_a2*)a2)->unk08;  // src: GUESS (medium)
+    // context -> +8 -> +8 is the predicate object chain
+    Struct_140462800* node = (Struct_140462800*)((Struct_140474830_a2*)context)->unk08;  // src: GUESS (medium)
     IAIWorldLocation* pred = node->unk08;  // src: GUESS (medium)
     char ok = 0;  // src: GUESS (high)
     if (!pred || (ok = ((char (*)(char*))(*(IAIWorldLocation_vtbl**)pred)->IsValid)((char*)pred), !ok)) {
-        this->AllocateLocation((Struct_1404696e0*)a2, 0, (s64*)&node->unk08);
+        this->AllocateLocation((Struct_1404696e0*)context, 0, (s64*)&node->unk08);
         IAIWorldLocation* next = node->unk08;  // src: GUESS (medium)
         if (!next) {
-            BGSProcessContext_SetNodeFailed(a2);
+            BGSProcessContext_SetNodeFailed(context);
             return ok;  // src: GUESS (low)
         }
         ok = ((char (*)(char*))(*(IAIWorldLocation_vtbl**)next)->IsValid)((char*)next);
         if (!ok) {
-            BGSProcessContext_SetNodeFailed(a2);
+            BGSProcessContext_SetNodeFailed(context);
             return ok;  // src: GUESS (low)
         }
     }
@@ -527,18 +527,19 @@ int BGSProcedureHover::InitSDM() {
 }
 
 // sub_140474d60  name: BGSProcedureHover::ProcessHigh  // src: LE_MAP (?ProcessHigh@BGSProcedureHover@@IBEXAAVBGSProcessContext@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // 2026-11-16 fix: the virtual calls written `(*(R (**)(A))obj->vtbl[N])(..)` / `(*(R (**)(A))(*(void***)obj)[N])(..)` cast the
 // slot VALUE to a pointer-to-function-pointer and dereferenced it once more (call [[vtbl+8N]]); now &slot.
 // retail releases: mov rax,[rcx]; mov edx,1; call [rax]; the interface query is call [rax+0x18].
 // Reconstructed sub_140474d60: Actor magic/detection effect update handler
-void BGSProcedureHover::ProcessHigh(Struct_140474b30* a2) {
+void BGSProcedureHover::ProcessHigh(Struct_140474b30* hoverContext /* src: GUESS (medium) */) {
     SKD_FN(140474d60);
-    Actor* hoverActor = (Actor*)*(char**)(a2->unk00);  // src: GUESS (confidence: high)
-    Struct_140474d60* v6 = a2->unk08;
+    Actor* hoverActor = (Actor*)*(char**)(hoverContext->unk00);  // src: GUESS (confidence: high)
+    Struct_140474d60* hoverState = hoverContext->unk08;
     if (!hoverActor->currentProcess)
         return;
 
-    ((void (*)(void*, void*))(*(const BGSProcedureBase_vtbl**)this)->InitExecState)(this, a2);  // class: GUESS (confidence: medium) (read, not recorded)
+    ((void (*)(void*, void*))(*(const BGSProcedureBase_vtbl**)this)->InitExecState)(this, hoverContext);  // class: GUESS (confidence: medium) (read, not recorded)
     if (!Actor_CanFly(hoverActor))
         return;
 
@@ -548,17 +549,17 @@ void BGSProcedureHover::ProcessHigh(Struct_140474b30* a2) {
         return;
     }
 
-    char* v7 = (char*)v6->unk08;
-    float* posPtr = (float*)((IAIWorldLocation*)v7)->GetLocationCoord();  // class: GUESS (confidence: medium) (read, not recorded)
+    char* hoverTarget = (char*)hoverState->unk08;
+    float* posPtr = (float*)((IAIWorldLocation*)hoverTarget)->GetLocationCoord();  // class: GUESS (confidence: medium) (read, not recorded)
     Vec3 pos;
     pos.x = posPtr[0];
     pos.y = posPtr[1];
     pos.z = posPtr[2];
 
-    Struct_140474d60_v9* v9 = (Struct_140474d60_v9*)((long long (*)(char* a1, unsigned a2, long long a3))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 1u, ((Struct_140474d60_unk00*)a2->unk00)->unk10);
+    Struct_140474d60_v9* offsetInput = (Struct_140474d60_v9*)((long long (*)(char* a1, unsigned hoverContext, long long a3))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 1u, ((Struct_140474d60_unk00*)hoverContext->unk00)->unk10);
     float offsetZ = 0.0f;
-    if (v9)
-        offsetZ = v9->unk10;
+    if (offsetInput)
+        offsetZ = offsetInput->unk10;
     pos.z = offsetZ + pos.z;
 
     bool inRange = false;
@@ -567,13 +568,13 @@ void BGSProcedureHover::ProcessHigh(Struct_140474b30* a2) {
         float dy = hoverActor->data.location.y - pos.y;
         float dz = hoverActor->data.location.z - pos.z;
         float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));
-        float maxDist = ((float (*)(char*))(*(const IAIWorldLocation_vtbl**)v7)->GetRadius)(v7);  // class: GUESS (confidence: medium) (read, not recorded)
+        float maxDist = ((float (*)(char*))(*(const IAIWorldLocation_vtbl**)hoverTarget)->GetRadius)(hoverTarget);  // class: GUESS (confidence: medium) (read, not recorded)
         if (dist <= maxDist)
             inRange = true;
     }
 
     bool shouldUpdate = true;
-    if (v6->unk10) {
+    if (hoverState->unk10) {
         RefObj* mgr = *(RefObj**)Actor_QMovementControllerNPC((char*)hoverActor);
         SmartPtr1 mgrGuard(mgr);
         if (mgrGuard.p) {
@@ -581,15 +582,15 @@ void BGSProcedureHover::ProcessHigh(Struct_140474b30* a2) {
             if (iface) {
                 RefObj* curObj = nullptr;
                 iface->GetCurrentRequest(&curObj);
-                if (curObj && (RefObj*)v6->unk10 == curObj) {
+                if (curObj && (RefObj*)hoverState->unk10 == curObj) {
                     int st = ((int (*)(void*, RefObj**))(*(const IMovementQueryPathingState_vtbl**)iface)->DidRequestComplete)(iface, &curObj);
                     if (st == 1) {
                         shouldUpdate = false;
                         if (inRange)
-                            BGSProcessContext_SetNodeSucceeded((char*)a2);
+                            BGSProcessContext_SetNodeSucceeded((char*)hoverContext);
                     } else {
-                        int st2 = ((int (*)(void*, RefObj**))(*(const IMovementQueryPathingState_vtbl**)iface)->DidRequestFail)(iface, &curObj);
-                        shouldUpdate = (st2 == 1);
+                        int failState = ((int (*)(void*, RefObj**))(*(const IMovementQueryPathingState_vtbl**)iface)->DidRequestFail)(iface, &curObj);
+                        shouldUpdate = (failState == 1);
                     }
                 }
                 ReleaseRef1(curObj);
@@ -603,7 +604,7 @@ void BGSProcedureHover::ProcessHigh(Struct_140474b30* a2) {
         return;
 
     if (inRange) {
-        BGSProcessContext_SetNodeSucceeded((char*)a2);
+        BGSProcessContext_SetNodeSucceeded((char*)hoverContext);
         return;
     }
 
@@ -617,22 +618,22 @@ void BGSProcedureHover::ProcessHigh(Struct_140474b30* a2) {
 
         {
             SmartPtr1 argObj(((RefObj*)newObj));
-            float f50 = ((float (*)(char*))(*(const IAIWorldLocation_vtbl**)v7)->GetRadius)(v7);  // class: GUESS (confidence: medium) (read, not recorded)
-            TESForm* p48 = (TESForm*)((void* (*)(char*))(*(const IAIWorldLocation_vtbl**)v7)->GetWorldSpace)(v7);  // class: GUESS (confidence: medium) (read, not recorded)
-            TESObjectCELL* p40 = (TESObjectCELL*)(((IAIWorldLocation*)v7)->GetParentCell());  // class: GUESS (confidence: medium) (read, not recorded)
-            hoverActor->BuildRequest(&argObj.p, &pos, p40, p48, f50, nullptr);
+            float pathRadius = ((float (*)(char*))(*(const IAIWorldLocation_vtbl**)hoverTarget)->GetRadius)(hoverTarget);  // class: GUESS (confidence: medium) (read, not recorded)
+            TESForm* worldSpace = (TESForm*)((void* (*)(char*))(*(const IAIWorldLocation_vtbl**)hoverTarget)->GetWorldSpace)(hoverTarget);  // class: GUESS (confidence: medium) (read, not recorded)
+            TESObjectCELL* cell = (TESObjectCELL*)(((IAIWorldLocation*)hoverTarget)->GetParentCell());  // class: GUESS (confidence: medium) (read, not recorded)
+            hoverActor->BuildRequest(&argObj.p, &pos, cell, worldSpace, pathRadius, nullptr);
         }
 
         unsigned handleTmp;
         newObj->refHandle = *hoverActor->GetHandle(&handleTmp);
 
-        float f30 = ((float (*)(char*))(*(const IAIWorldLocation_vtbl**)v7)->GetOrientation)(v7);  // class: GUESS (confidence: medium) (read, not recorded)
+        float orientation = ((float (*)(char*))(*(const IAIWorldLocation_vtbl**)hoverTarget)->GetOrientation)(hoverTarget);  // class: GUESS (confidence: medium) (read, not recorded)
         EffectInitData initData;
         initData.type = 1;
         initData.f1 = NiPoint3_INFINITY_POINT3;
         initData.f2 = g_ConstructElem34Range_float;
         initData.f3 = g_ConstructElem34Range_float_2;
-        initData.f4 = f30;
+        initData.f4 = orientation;
         initData.zero = 0;
         BSPathingGoal_SetFaceTarget((char*)&(*(unsigned char(*)[184])(&newObj->goal.targetPoint.x)), (int*)&initData);
 
@@ -643,10 +644,10 @@ void BGSProcedureHover::ProcessHigh(Struct_140474b30* a2) {
         }
 
         if (added) {
-            RefObj* oldObj = (RefObj*)v6->unk10;
+            RefObj* oldObj = (RefObj*)hoverState->unk10;
             if (newObj)
                 _InterlockedIncrement((volatile long*)&newObj->_refCount);
-            v6->unk10 = newObj;
+            hoverState->unk10 = newObj;
             ReleaseRef1(oldObj);
         }
     } else {
@@ -655,6 +656,7 @@ void BGSProcedureHover::ProcessHigh(Struct_140474b30* a2) {
 }
 
 // sub_1404751f0  name: BGSProcedureHover::ProcessLow  // src: LE_MAP (?ProcessLow@BGSProcedureHover@@IBEXAAVBGSProcessContext@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // 2026-11-16 fix: the virtual calls written `(*(R (**)(A))obj->vtbl[N])(..)` / `(*(R (**)(A))(*(void***)obj)[N])(..)` cast the
 // slot VALUE to a pointer-to-function-pointer and dereferenced it once more (call [[vtbl+8N]]); now &slot.
 // retail +0x1eb: mov rax,[rcx]; mov edx,1; call [rax].
@@ -756,13 +758,13 @@ void BGSProcedureHover::ProcessLow(Struct_140474b30* args /* src: GUESS (low) */
     unsigned tmpOut;
     obj->unk100 = *actor->GetHandle(&tmpOut);
 
-    float f30 = (*(float (**)(char*))(*(void***)target + 6))(target);
+    float orientation = (*(float (**)(char*))(*(void***)target + 6))(target);
     InitData initData;
     initData.type = 1;
     initData.f1 = NiPoint3_INFINITY_POINT3;
     initData.f2 = g_ConstructElem34Range_float;
     initData.f3 = g_ConstructElem34Range_float_2;
-    initData.f4 = f30;
+    initData.f4 = orientation;
     initData.zero = 0;
     ((void (*)(void* a1, void* a2))BSPathingGoal_SetFaceTarget)(&obj->unk48, &initData);
 

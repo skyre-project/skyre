@@ -22,6 +22,7 @@ static_assert(sizeof(Struct_140d05b60_p) == 0x8, "Struct_140d05b60_p layout");
 // (0xd800..0xdfff) and 0xfffe/0xffff are rejected by the 3-byte validity test.
 extern "C" long long Scaleform_UTF8Util_DecodeNextChar_Advance0(void* pp);  // 140d048a0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d05b60(const unsigned char* s, s64 maxBytes) {
     s64 count = 0;
     if (maxBytes == -1) {
@@ -33,49 +34,49 @@ extern "C" long long sub_140d05b60(const unsigned char* s, s64 maxBytes) {
     } else {
         const Struct_140d05b60_p* p = (Struct_140d05b60_p*)s;
         if (0 < maxBytes) {
-            unsigned char b1;
-            while (b1 = *(const unsigned char*)p, b1 != 0) {
+            unsigned char leadByte;
+            while (leadByte = *(const unsigned char*)p, leadByte != 0) {
                 const unsigned char* q = (const unsigned char*)&p->unk01;
                 unsigned v;
                 bool small;
-                if ((char)b1 < 0) {
-                    if ((b1 & 0xe0) == 0xc0) {
-                        unsigned char b2 = *q;
-                        if (b2 == 0) return count;
-                        if ((b2 & 0xc0) == 0x80) {
+                if ((char)leadByte < 0) {
+                    if ((leadByte & 0xe0) == 0xc0) {
+                        unsigned char secondByte = *q;
+                        if (secondByte == 0) return count;
+                        if ((secondByte & 0xc0) == 0x80) {
                             q = (const unsigned char*)&p->unk02;
-                            v = ((int)(char)b1 & 0x1fU) << 6 | (int)(char)b2 & 0x3fU;
+                            v = ((int)(char)leadByte & 0x1fU) << 6 | (int)(char)secondByte & 0x3fU;
                             small = v < 0x80;
                         lab_c1:
                             if (!small) goto lab_c3;
                         }
-                    } else if ((b1 & 0xf0) == 0xe0) {
-                        unsigned char b2 = *q;
-                        if (b2 == 0) return count;
-                        if ((b2 & 0xc0) == 0x80) {
+                    } else if ((leadByte & 0xf0) == 0xe0) {
+                        unsigned char secondByte = *q;
+                        if (secondByte == 0) return count;
+                        if ((secondByte & 0xc0) == 0x80) {
                             q = (const unsigned char*)&p->unk02;
-                            unsigned char b3 = *q;
-                            if (b3 == 0) return count;
-                            if ((b3 & 0xc0) == 0x80) {
+                            unsigned char thirdByte = *q;
+                            if (thirdByte == 0) return count;
+                            if ((thirdByte & 0xc0) == 0x80) {
                                 q = (const unsigned char*)&p->unk03;
-                                v = ((int)(char)b1 & 0xfU) << 12 | ((int)(char)b2 & 0x3fU) << 6 | (int)(char)b3 & 0x3fU;
+                                v = ((int)(char)leadByte & 0xfU) << 12 | ((int)(char)secondByte & 0x3fU) << 6 | (int)(char)thirdByte & 0x3fU;
                                 if (0x7ff < v && 0x7ff < v - 0xd800 && 1 < v - 0xfffe) goto lab_c3;
                             }
                         }
-                    } else if ((b1 & 0xf8) == 0xf0) {
-                        unsigned char b2 = *q;
-                        if (b2 == 0) return count;
-                        if ((b2 & 0xc0) == 0x80) {
+                    } else if ((leadByte & 0xf8) == 0xf0) {
+                        unsigned char secondByte = *q;
+                        if (secondByte == 0) return count;
+                        if ((secondByte & 0xc0) == 0x80) {
                             q = (const unsigned char*)&p->unk02;
-                            unsigned char b3 = *q;
-                            if (b3 == 0) return count;
-                            if ((b3 & 0xc0) == 0x80) {
+                            unsigned char thirdByte = *q;
+                            if (thirdByte == 0) return count;
+                            if ((thirdByte & 0xc0) == 0x80) {
                                 q = (const unsigned char*)&p->unk03;
-                                unsigned char b4 = *q;
-                                if (b4 == 0) return count;
-                                if ((b4 & 0xc0) == 0x80) {
-                                    v = ((int)(char)b1 & 7U) << 18 | ((int)(char)b2 & 0x3fU) << 12 |
-                                        ((int)(char)b3 & 0x3fU) << 6 | (int)(char)b4 & 0x3fU;
+                                unsigned char fourthByte = *q;
+                                if (fourthByte == 0) return count;
+                                if ((fourthByte & 0xc0) == 0x80) {
+                                    v = ((int)(char)leadByte & 7U) << 18 | ((int)(char)secondByte & 0x3fU) << 12 |
+                                        ((int)(char)thirdByte & 0x3fU) << 6 | (int)(char)fourthByte & 0x3fU;
                                     small = v < 0x10000;
                                 lab_bd:
                                     q = q + 1;
@@ -83,54 +84,54 @@ extern "C" long long sub_140d05b60(const unsigned char* s, s64 maxBytes) {
                                 }
                             }
                         }
-                    } else if ((b1 & 0xfc) == 0xf8) {
-                        unsigned char b2 = *q;
-                        if (b2 == 0) return count;
-                        if ((b2 & 0xc0) == 0x80) {
+                    } else if ((leadByte & 0xfc) == 0xf8) {
+                        unsigned char secondByte = *q;
+                        if (secondByte == 0) return count;
+                        if ((secondByte & 0xc0) == 0x80) {
                             q = (const unsigned char*)&p->unk02;
-                            unsigned char b3 = *q;
-                            if (b3 == 0) return count;
-                            if ((b3 & 0xc0) == 0x80) {
+                            unsigned char thirdByte = *q;
+                            if (thirdByte == 0) return count;
+                            if ((thirdByte & 0xc0) == 0x80) {
                                 q = (const unsigned char*)&p->unk03;
-                                unsigned char b4 = *q;
-                                if (b4 == 0) return count;
-                                if ((b4 & 0xc0) == 0x80) {
+                                unsigned char fourthByte = *q;
+                                if (fourthByte == 0) return count;
+                                if ((fourthByte & 0xc0) == 0x80) {
                                     q = (const unsigned char*)&p->unk04;
-                                    unsigned char b5 = *q;
-                                    if (b5 == 0) return count;
-                                    if ((b5 & 0xc0) == 0x80) {
+                                    unsigned char fifthByte = *q;
+                                    if (fifthByte == 0) return count;
+                                    if ((fifthByte & 0xc0) == 0x80) {
                                         q = (const unsigned char*)&p->unk05;
-                                        v = ((int)(char)b1 & 3U) << 24 | ((int)(char)b2 & 0x3fU) << 18 |
-                                            ((int)(char)b3 & 0x3fU) << 12 | ((int)(char)b4 & 0x3fU) << 6 | (int)(char)b5 & 0x3fU;
+                                        v = ((int)(char)leadByte & 3U) << 24 | ((int)(char)secondByte & 0x3fU) << 18 |
+                                            ((int)(char)thirdByte & 0x3fU) << 12 | ((int)(char)fourthByte & 0x3fU) << 6 | (int)(char)fifthByte & 0x3fU;
                                         small = v < 0x200000;
                                         goto lab_c1;
                                     }
                                 }
                             }
                         }
-                    } else if ((b1 & 0xfe) == 0xfc) {
-                        unsigned char b2 = *q;
-                        if (b2 == 0) return count;
-                        if ((b2 & 0xc0) == 0x80) {
+                    } else if ((leadByte & 0xfe) == 0xfc) {
+                        unsigned char secondByte = *q;
+                        if (secondByte == 0) return count;
+                        if ((secondByte & 0xc0) == 0x80) {
                             q = (const unsigned char*)&p->unk02;
-                            unsigned char b3 = *q;
-                            if (b3 == 0) return count;
-                            if ((b3 & 0xc0) == 0x80) {
+                            unsigned char thirdByte = *q;
+                            if (thirdByte == 0) return count;
+                            if ((thirdByte & 0xc0) == 0x80) {
                                 q = (const unsigned char*)&p->unk03;
-                                unsigned char b4 = *q;
-                                if (b4 == 0) return count;
-                                if ((b4 & 0xc0) == 0x80) {
+                                unsigned char fourthByte = *q;
+                                if (fourthByte == 0) return count;
+                                if ((fourthByte & 0xc0) == 0x80) {
                                     q = (const unsigned char*)&p->unk04;
-                                    unsigned char b5 = *q;
-                                    if (b5 == 0) return count;
-                                    if ((b5 & 0xc0) == 0x80) {
+                                    unsigned char fifthByte = *q;
+                                    if (fifthByte == 0) return count;
+                                    if ((fifthByte & 0xc0) == 0x80) {
                                         q = (const unsigned char*)&p->unk05;
-                                        unsigned char b6 = *q;
-                                        if (b6 == 0) return count;
-                                        if ((b6 & 0xc0) == 0x80) {
-                                            v = ((int)(char)b1 & 1U) << 30 | ((int)(char)b2 & 0x3fU) << 24 |
-                                                ((int)(char)b3 & 0x3fU) << 18 | ((int)(char)b4 & 0x3fU) << 12 |
-                                                ((int)(char)b5 & 0x3fU) << 6 | (int)(char)b6 & 0x3fU;
+                                        unsigned char sixthByte = *q;
+                                        if (sixthByte == 0) return count;
+                                        if ((sixthByte & 0xc0) == 0x80) {
+                                            v = ((int)(char)leadByte & 1U) << 30 | ((int)(char)secondByte & 0x3fU) << 24 |
+                                                ((int)(char)thirdByte & 0x3fU) << 18 | ((int)(char)fourthByte & 0x3fU) << 12 |
+                                                ((int)(char)fifthByte & 0x3fU) << 6 | (int)(char)sixthByte & 0x3fU;
                                             small = v < 0x4000000;
                                             goto lab_bd;
                                         }
@@ -140,7 +141,7 @@ extern "C" long long sub_140d05b60(const unsigned char* s, s64 maxBytes) {
                         }
                     }
                 } else {
-                    v = (unsigned)(char)b1;
+                    v = (unsigned)(char)leadByte;
                 lab_c3:
                     if (v == 0) return count;
                 }

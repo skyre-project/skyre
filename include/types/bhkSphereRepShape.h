@@ -107,7 +107,7 @@ struct bhkSphereRepShape : public bhkShape {
     // flat union member was: const bhkSphereRepShape_vtbl* vtbl;           // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkSphereRepShape* DeletingDtor_1402f9620(unsigned int a2); // sub_1402f9620
+    SKD_METHOD bhkSphereRepShape* DeletingDtor_1402f9620(unsigned int deleteFlags /* src: GUESS (high) */); // sub_1402f9620
     SKD_METHOD void** DeletingDtor_141083b90(long long unused /* src: GUESS (low) */); // sub_141083b90
 };
 

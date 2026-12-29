@@ -1518,6 +1518,7 @@ unsigned long long* BSGraphics__Renderer::DrawInstancedTriShape(s64 handle /* sr
 }
 
 // sub_14100c720  name: BSGraphics::Renderer::MapDynamicTriShapeDynamicData  // src: FO4_PDB (?MapDynamicTriShapeDynamicData@Renderer@BSGraphics@@QEAAPEAXPEAVBSDynamicTriShape@@PEAVDynamicTriShape@2@AEAVDynamicTriShapeDrawData@2@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 14.7, 2.1 above the next one)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Updates cached state globals, issues vtable calls on the singleton, and returns the final vcall result.
 long long BSGraphics__Renderer::MapDynamicTriShapeDynamicData(Struct_14100c6d0* params /* src: GUESS (medium) */, long long arg3 /* src: GUESS (low) */, unsigned int mode /* src: GUESS (low) */, int count /* src: GUESS (low) */) {
     SKD_FN(14100c720);
@@ -1537,15 +1538,15 @@ long long BSGraphics__Renderer::MapDynamicTriShapeDynamicData(Struct_14100c6d0* 
     }
     BSGraphics_State_FlushDeferredState(0);
     ((void (*)(void*, long long, int, int))(*(ID3D11DeviceContext_vtbl**)(*(void**)&BSGraphics_pContext))->IASetIndexBuffer)((*(void**)&BSGraphics_pContext), secondWord, 0x39, 0);
-    // splitlocal_fix: retail stack record rsp+0x78..0x80 {v14 +0x0, v15 +0x4} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x78..0x80 {stride +0x0, v15 +0x4} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v14[0x8 + 0x10];
     using slf_v14_t0 = int;
-    slf_v14_t0& v14 = *reinterpret_cast<slf_v14_t0*>(slf_v14 + 0x8 + 0x0);
-    static_assert(sizeof(slf_v14_t0) <= 0x4, "splitlocal_fix: v14 overruns its retail slot");
+    slf_v14_t0& stride = *reinterpret_cast<slf_v14_t0*>(slf_v14 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v14_t0) <= 0x4, "splitlocal_fix: stride overruns its retail slot");
     using slf_v14_t1 = int;
     slf_v14_t1& v15 = *reinterpret_cast<slf_v14_t1*>(slf_v14 + 0x8 + 0x4);
     static_assert(sizeof(slf_v14_t1) <= 0x4, "splitlocal_fix: v15 overruns its retail slot");
-    v14 = 0;
+    stride = 0;
     v15 = flagBits;
     unsigned int offsets[2];  // src: GUESS (low)
     unsigned long long ranges[6];  // src: GUESS (low)
@@ -1554,7 +1555,7 @@ long long BSGraphics__Renderer::MapDynamicTriShapeDynamicData(Struct_14100c6d0* 
     ranges[1] = g_BSGraphics_DispatchCurrentTableEntry_data[g_AllocateDynamicBufferRange_index];
     offsets[1] = (unsigned int)(stateKey >> 2) & 0x3c;
     ((void (*)(void*, int, int, unsigned long long*, unsigned int*, int*))(*(ID3D11DeviceContext_vtbl**)(*(void**)&BSGraphics_pContext))->IASetVertexBuffers)(
-        (*(void**)&BSGraphics_pContext), 0, 2, ranges, offsets, &v14);
+        (*(void**)&BSGraphics_pContext), 0, 2, ranges, offsets, &stride);
     return ((long long (*)(void*, unsigned, unsigned, int))(*(ID3D11DeviceContext_vtbl**)(*(void**)&BSGraphics_pContext))->DrawIndexed)(
         (*(void**)&BSGraphics_pContext), 3 * count, mode, 0);
 }

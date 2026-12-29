@@ -371,8 +371,8 @@ void MagicMenu::UpdatePlayerInfo() {
 // Rebuilds the MagicMenuAddSpell list: visitor walk, sort/trim, and InvalidateListData notify.
 void MagicMenu::RebuildAddSpellList() {
     SKD_FN(1409542f0);
-    void* v19[3];
-    // ONE FxResponseArgs<0> (retail rsp+48h): vtable v20 (+0x0), GFxValue[1] v21 (+0x8), count v22 (+0x20);
+    void* spellVisitor[3];
+    // ONE FxResponseArgs<0> (retail rsp+48h): vtable v20 (+0x0), GFxValue[1] slotArray (+0x8), count slotCount (+0x20);
     // sub_14117a9d0 reads the array and count through &fx (they were separate locals)
     struct {
         void** v20;
@@ -382,9 +382,9 @@ void MagicMenu::RebuildAddSpellList() {
     static_assert(offsetof(decltype(fx), v21) == 0x8 && offsetof(decltype(fx), v22) == 0x20 && sizeof(fx) == 0x28,
                   "FxResponseArgs<0> layout");
     void**& handlerTable = fx.v20;
-    char(&v21)[24] = fx.v21;
+    char(&slotArray)[24] = fx.v21;
     int& handlerState = fx.v22;
-    // ONE 0x90 object (retail rsp0-0xa8): v23 (+0x0), v24 (+0x8), v25 (+0x28), v26 (+0x58); sub_1409555c0 builds it
+    // ONE 0x90 object (retail rsp0-0xa8): v23 (+0x0), v24 (+0x8), effectStore (+0x28), v26 (+0x58); sub_1409555c0 builds it
     // to +0x88 and the parts are destroyed separately below (they were separate locals)
     struct {
         char v23[8];
@@ -395,22 +395,22 @@ void MagicMenu::RebuildAddSpellList() {
     static_assert(sizeof(o) == 0x90, "retail size");
     char(&tempStorage)[8] = o.v23;
     void*(&effectHolder)[4] = o.v24;
-    char(&v25)[48] = o.v25;
+    char(&effectStore)[48] = o.v25;
     char(&itemStorage)[56] = o.v26;
     char buffer[8];
-    unsigned v28;
+    unsigned playerHandle;
     Opaque_1409542f0_v17* spellEntry;
 
     PtrGuard g24 = {effectHolder};
 
-    v19[2] = (void*)0xFFFFFFFFFFFFFFFEull;
+    spellVisitor[2] = (void*)0xFFFFFFFFFFFFFFFEull;
     MagicItemList* itemList = this->itemList;
-    v19[0] = MagicMenuAddSpellVisitor_vftable;
-    v19[1] = itemList;
+    spellVisitor[0] = MagicMenuAddSpellVisitor_vftable;
+    spellVisitor[1] = itemList;
     Struct_1409542f0_v3* playerBase = (Struct_1409542f0_v3*)*(char**)&g_pPlayer->data.objectReference;
     MagicItemList_Clear(itemList);
-    g_pPlayer->VisitSpells((Actor__ForEachSpellVisitor*)v19);
-    g_pPlayer->GetHandle(&v28);
+    g_pPlayer->VisitSpells((Actor__ForEachSpellVisitor*)spellVisitor);
+    g_pPlayer->GetHandle(&playerHandle);
 
     unsigned i = 0;
     for (;;) {
@@ -419,7 +419,7 @@ void MagicMenu::RebuildAddSpellList() {
             break;
         SpellItem* spellItem = (SpellItem*)((void**)unkA8->unk10)[(unsigned long long)i];
         if (spellItem)
-            MagicItemData_Create(this->itemList, spellItem, &v28);
+            MagicItemData_Create(this->itemList, spellItem, &playerHandle);
         i = i + 1;
     }
 
@@ -432,13 +432,13 @@ void MagicMenu::RebuildAddSpellList() {
 
     unsigned size = reloadedItemList->items.size;
     if (size > 1) {
-        unsigned v10 = size - 1;
-        unsigned pivot = QuickSortPartition_54a20(&reloadedItemList->items, buffer, 0, v10);
+        unsigned lastIndex = size - 1;
+        unsigned pivot = QuickSortPartition_54a20(&reloadedItemList->items, buffer, 0, lastIndex);
         if (pivot)
             sub_140954b80(&reloadedItemList->items, buffer, 0, pivot - 1);
         size = reloadedItemList->items.size;
         if (pivot < size - 1) {
-            sub_140954b80(&reloadedItemList->items, buffer, pivot + 1, v10);
+            sub_140954b80(&reloadedItemList->items, buffer, pivot + 1, lastIndex);
             size = reloadedItemList->items.size;
         }
     }
@@ -456,50 +456,51 @@ void MagicMenu::RebuildAddSpellList() {
 
     MagicItemList* magicItemList = this->itemList;
     handlerTable = (void**)FxResponseArgs_0_vftable;
-    EHVectorConstructorIterator(v21, 0x18, 1, GFxValue_ctor_75550, GFxValue_Release);
+    EHVectorConstructorIterator(slotArray, 0x18, 1, GFxValue_ctor_75550, GFxValue_Release);
     handlerState = 1;
     FxValue_AssignAndInvokeCall(magicItemList->view, str_InvalidateListData, (Provider*)&fx, spellEntry);
-    CRT_EHVectorDestructorIterator(v21, 0x18, 1, GFxValue_Release);
+    CRT_EHVectorDestructorIterator(slotArray, 0x18, 1, GFxValue_Release);
     sub_1409558d0(itemStorage);
-    sub_140955990(v25);
+    sub_140955990(effectStore);
 }
 
 // sub_140953070  name: MagicMenu::RequestItemCardInfo  // src: EXE (FxDelegate callback "RequestItemCardInfo" registered by sub_140952d10, vtable slot of that class)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140953070: populates active effect card GFxValue fields (name, effects, negativeEffect, timeRemaining) and dispatches FxResponseArgs<1>
 // static
 void MagicMenu::RequestItemCardInfo(FxDelegateArgs* self) {
     SKD_FN(140953070);
-    SubObj* v3 = *(SubObj**)&self->_handler;
-    if (v3) {
+    SubObj* cardContext = *(SubObj**)&self->_handler;
+    if (cardContext) {
         FxResponseArgs1 args;
-        EntryObj* v5 = (EntryObj*)MagicItemList_GetSelectedItem(v3->unk30);
-        if (v5) {
-            ItemCard_SetForm(v3->unk38, v5->form);
+        EntryObj* selectedItem = (EntryObj*)MagicItemList_GetSelectedItem(cardContext->unk30);
+        if (selectedItem) {
+            ItemCard_SetForm(cardContext->unk38, selectedItem->form);
             GFxVal v12;
-            const char* key = (v5->form[0x1A] == 0x12) ? "cardName" : "text";
-            v5->val.GetMember(key, &v12);
-            v3->unk38->SetMember("name", &v12);
+            const char* key = (selectedItem->form[0x1A] == 0x12) ? "cardName" : "text";
+            selectedItem->val.GetMember(key, &v12);
+            cardContext->unk38->SetMember("name", &v12);
 
-            uint32_t len = v5->len;
+            uint32_t len = selectedItem->len;
             if ((uint16_t)len == 0xFFFF) {
-                len = strlen(v5->str);
+                len = strlen(selectedItem->str);
             }
             if (len) {
-                BSStringGuard str(v5->str);
+                BSStringGuard str(selectedItem->str);
                 ItemCard_ExpandSurvivalTags(&str.s);
-                GFxVal v17;
+                GFxVal effectsText;
                 const char* cstr = str.s.data ? str.s.data : str_141b58020;
-                GFxMovieView_CreateString((GFxMovieView*)v3->unk10, &v17, cstr);
-                v3->unk38->SetMember("effects", &v17);
+                GFxMovieView_CreateString((GFxMovieView*)cardContext->unk10, &effectsText, cstr);
+                cardContext->unk38->SetMember("effects", &effectsText);
             }
 
-            v5->val.GetMember("negativeEffect", &v12);
-            v3->unk38->SetMember("negativeEffect", &v12);
+            selectedItem->val.GetMember("negativeEffect", &v12);
+            cardContext->unk38->SetMember("negativeEffect", &v12);
 
-            v5->val.GetMember("timeRemaining", &v12);
-            v3->unk38->SetMember("timeRemaining", &v12);
+            selectedItem->val.GetMember("timeRemaining", &v12);
+            cardContext->unk38->SetMember("timeRemaining", &v12);
 
-            args.Add(v3->unk38);
+            args.Add(cardContext->unk38);
             FxDelegateArgs_Respond(self, &args);
         }
     }

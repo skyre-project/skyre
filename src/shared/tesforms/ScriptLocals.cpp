@@ -509,21 +509,22 @@ void ScriptLocals::ClearVariableList() {
 }
 
 // sub_140342340  name: ScriptLocals::SetVariable  // src: FO4_PDB (ScriptLocals::SetVariable, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.851), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140342340: updates item timestamp in list and invalidates thread-local cache if active
-void ScriptLocals::SetVariable(uint32_t a2, double a3) {
+void ScriptLocals::SetVariable(uint32_t variableId /* src: GUESS (medium) */, double amount /* src: GUESS (medium) */) {
     SKD_FN(140342340);
-    ScriptLocals* a1 = this;
-    Node_140342340* cur = (Node_140342340*)a1->localList;
+    ScriptLocals* locals = this;
+    Node_140342340* cur = (Node_140342340*)locals->localList;
     while (cur) {
         Entry* item = cur->item;
         if (!item)
             break;
         cur = cur->next;
-        if (item->id == a2) {
-            item->value = a3;
-            if (tls_slot_tls628 == a1) {
+        if (item->id == variableId) {
+            item->value = amount;
+            if (tls_slot_tls628 == locals) {
                 Struct_140342340_active* active = (Struct_140342340_active*)tls_slot_tls618;
-                if (active && active->unk18 == a2) {
+                if (active && active->unk18 == variableId) {
                     tls_slot_tls628 = nullptr;
                     tls_slot_tls618 = nullptr;
                     tls_slot_tls608 = nullptr;
@@ -686,11 +687,12 @@ void ScriptLocals::ClearOptimizations() {
 }
 
 // sub_140341a60  name: ScriptLocals::ClearActionFlags  // src: FO4_PDB (order: between 1403419f0 and 140341a90; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 38, here 37)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140341a60: clears the +0x8 dword of each item in the linked list at this+0x10
 void ScriptLocals::ClearActionFlags() {
     SKD_FN(140341a60);
-    ListOwner* a1 = (ListOwner*)this;
-    for (Node_140341a60* cur = a1->head; cur; cur = cur->next) {
+    ListOwner* locals = (ListOwner*)this;
+    for (Node_140341a60* cur = locals->head; cur; cur = cur->next) {
         Item* item = cur->item;
         if (!item)
             break;

@@ -555,21 +555,22 @@ long long LoadedAreaBound::Clear() {
 }
 
 // sub_140402570  name: LoadedAreaBound::WarpActor  // src: LE_MAP (?WarpActor@LoadedAreaBound@@IAEXPAVActor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Clears bit 0x20 at +0x218 of the object returned by sub_140675310 after a vtable notify on a2.
 long long LoadedAreaBound::WarpActor(TESForm* ref /* src: GUESS (medium) */) {
     SKD_FN(140402570);
-    // splitlocal_fix: retail stack record rsp+0x20..0x2c {v5 +0x0, v6 +0x8} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x20..0x2c {warpPosition +0x0, component +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v5[0x0 + 0x10];
     using slf_v5_t0 = long long;
-    slf_v5_t0& v5 = *reinterpret_cast<slf_v5_t0*>(slf_v5 + 0x0 + 0x0);  // src: GUESS (low) (notify argument record, stack slot +0x0)
-    static_assert(sizeof(slf_v5_t0) <= 0x8, "splitlocal_fix: v5 overruns its retail slot");
+    slf_v5_t0& warpPosition = *reinterpret_cast<slf_v5_t0*>(slf_v5 + 0x0 + 0x0);  // src: GUESS (low) (notify argument record, stack slot +0x0)
+    static_assert(sizeof(slf_v5_t0) <= 0x8, "splitlocal_fix: warpPosition overruns its retail slot");
     using slf_v5_t1 = int;
-    slf_v5_t1& v6 = *reinterpret_cast<slf_v5_t1*>(slf_v5 + 0x0 + 0x8);  // src: GUESS (low) (flag word in notify record, stack slot +0x8)
-    static_assert(sizeof(slf_v5_t1) <= 0x4, "splitlocal_fix: v6 overruns its retail slot");
-    v5 = 0;
-    v6 = 0;
-    LoadedAreaBound_FindWarpLocation(this, ref, ((Struct_140402570_ref*)ref)->unk54, &v5);
-    ((Actor*)ref)->SetPosition((unsigned*)&v5, true);  // notify ref via vtable slot 0x548
+    slf_v5_t1& component = *reinterpret_cast<slf_v5_t1*>(slf_v5 + 0x0 + 0x8);  // src: GUESS (low) (flag word in notify record, stack slot +0x8)
+    static_assert(sizeof(slf_v5_t1) <= 0x4, "splitlocal_fix: component overruns its retail slot");
+    warpPosition = 0;
+    component = 0;
+    LoadedAreaBound_FindWarpLocation(this, ref, ((Struct_140402570_ref*)ref)->unk54, &warpPosition);
+    ((Actor*)ref)->SetPosition((unsigned*)&warpPosition, true);  // notify ref via vtable slot 0x548
     Struct_140402570_notifyTarget* notifyTarget = (Struct_140402570_notifyTarget*)Actor_GetCharController((Actor*)ref);  // object returned by sub_140675310, cleared below if non-null (src: GUESS (low))
     if (notifyTarget) {
         notifyTarget = (Struct_140402570_notifyTarget*)Actor_GetCharController((Actor*)ref);  // src: GUESS (low)
@@ -579,6 +580,7 @@ long long LoadedAreaBound::WarpActor(TESForm* ref /* src: GUESS (medium) */) {
 }
 
 // sub_1404025e0  name: LoadedAreaBound::FindWarpLocation  // src: LE_MAP (?FindWarpLocation@LoadedAreaBound@@IAEXPAVTESObjectREFR@@ABVNiPoint3@@AAV3@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1404025e0: resolve a placement position for `ref` near point `in` and store it in `out` (a3 -> a4), then
 // unless the scaled position (x/70 units, 0.0142875) lies inside the union of the two bounding boxes
 // (self+0x20)->+0x10 +0x100 and (self+0x38)->+0x10 +0xF0 (min/max seeded with the 0x141867480/490 vectors),
@@ -596,7 +598,7 @@ void LoadedAreaBound::FindWarpLocation(TESForm* ref, const float* in, float* out
     TESObjectCELL* cell = (TESObjectCELL*)(this->currentCell);  // src: GUESS (medium)
     Actor* actor = 0;  // src: GUESS (medium) -- ref when it is a Character
     Opaque_1404025e0_out5* out5 = 0;  // rbp+0x38  // src: GUESS (low)
-    float z0;  // rbp+0x30  // src: GUESS (low)
+    float groundZ;  // rbp+0x30  // src: GUESS (low)
     if (ref && ref->formType == FormType::kActorCharacter)
         actor = (Actor*)ref;
 
@@ -612,9 +614,9 @@ void LoadedAreaBound::FindWarpLocation(TESForm* ref, const float* in, float* out
     float x, y, z;  // src: GUESS (medium)
     if (ref) {
         TESWorldSpace* ws = (TESWorldSpace*)((*(unsigned char*)&cell->cellFlags & 1) ? 0 : (void*)cell->worldSpace);  // src: GUESS (medium)
-        if (Pathing_GetNavMeshZForLocation(Pathing_pInstance, &pos.x, cell, ws, &z0)) {
-            pos.z = z0;
-            z = z0;
+        if (Pathing_GetNavMeshZForLocation(Pathing_pInstance, &pos.x, cell, ws, &groundZ)) {
+            pos.z = groundZ;
+            z = groundZ;
             y = pos.y;
             x = pos.x;
             goto have_pos;
@@ -651,12 +653,12 @@ have_pos: {
     out[2] = z;
     float s = kFloat_0p0142875;  // src: GUESS (high) -- 1/70 scale
     __m128 v = _mm_set_ps(0.0f, z * s, y * s, x * s);  // src: GUESS (medium) -- scaled position
-    Struct_1404025e0_b1* b1 = (Struct_1404025e0_b1*)*(char**)((char*)this->minYPhantom + 0x10);  // src: GUESS (medium) -- bounding box A
-    Struct_1404025e0_b2* b2 = (Struct_1404025e0_b2*)*(char**)((char*)this->maxYPhantom + 0x10);  // src: GUESS (medium) -- bounding box B
-    __m128 a = _mm_loadu_ps(&b1->unk100);  // src: GUESS (medium)
+    Struct_1404025e0_b1* minBoundsBlock = (Struct_1404025e0_b1*)*(char**)((char*)this->minYPhantom + 0x10);  // src: GUESS (medium) -- bounding box A
+    Struct_1404025e0_b2* maxBoundsBlock = (Struct_1404025e0_b2*)*(char**)((char*)this->maxYPhantom + 0x10);  // src: GUESS (medium) -- bounding box B
+    __m128 a = _mm_loadu_ps(&minBoundsBlock->unk100);  // src: GUESS (medium)
     __m128 mn = _mm_min_ps(kVec4_3p40282e38, a);  // src: GUESS (medium) -- running min
     __m128 mx = _mm_max_ps(kVec4_Neg3p40282e38, a);  // src: GUESS (medium) -- running max
-    __m128 b = _mm_loadu_ps(&b2->unkF0);  // src: GUESS (medium)
+    __m128 b = _mm_loadu_ps(&maxBoundsBlock->unkF0);  // src: GUESS (medium)
     mn = _mm_min_ps(mn, b);
     mx = _mm_max_ps(mx, b);
     if ((_mm_movemask_ps(_mm_and_ps(_mm_cmple_ps(v, mx), _mm_cmple_ps(mn, v))) & 7) == 7)

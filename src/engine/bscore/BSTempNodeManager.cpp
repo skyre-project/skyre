@@ -52,10 +52,10 @@ struct Guard {
 
 // sub_1401b4570  name: BSTempNodeManager::`scalar deleting destructor'  // src: LE_MAP (??_GBSTempNodeManager@@UAEPAXI@Z, matched by vtable slot 0x0 of BSTempNodeManager; was: BSTempNodeManager::~BSTempNodeManager (src: FNV_XBOX_PDB))
 // sub_1401b4570: call sub_140fd8fa0(this); if (flags & 1) sub_1415a743c(this, 0x130); return this
-BSTempNodeManager* BSTempNodeManager::DeletingDtor(unsigned int a2) {
+BSTempNodeManager* BSTempNodeManager::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1401b4570);
     BSTempNodeManager_dtor(this);
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         ((void (*)(void*, unsigned int))operator_delete_sized)(this, 0x130);
     return this;
 }
@@ -87,11 +87,12 @@ void BSTempNodeManager::UpdateRigidDownwardPass(NiUpdateData* upd /* src: GUESS 
 }
 
 // sub_140fd90b0  name: BSTempNodeManager::DecayWeights  // src: GUESS (confidence: low) (subtracts a weight delta from entries in the array at self+0x118, clamps at zero, releases refcounte)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140fd90b0: decays float weights over refcounted entries at a1+0x118, then releases temporaries.
 long long BSTempNodeManager::DecayWeights(float weight /* src: GUESS (medium) */) {
     SKD_FN(140fd90b0);
-    Guard g17;
-    g17.p = nullptr;
+    Guard weightGuard;
+    weightGuard.p = nullptr;
     Obj* heldRef = nullptr;  // src: GUESS (medium) keeps one entry alive across the loop
     long long result = 0;
     float prevWeight = this->lastUpdateTime;  // src: GUESS (medium)
@@ -141,7 +142,7 @@ long long BSTempNodeManager::DecayWeights(float weight /* src: GUESS (medium) */
                             if (prevEntry)
                                 release(prevEntry);
                         }
-                        this->DetachChildAt1(index, &g17.p);
+                        this->DetachChildAt1(index, &weightGuard.p);
                         result = sub_140eec430(&heldRef);
                     }
                 }

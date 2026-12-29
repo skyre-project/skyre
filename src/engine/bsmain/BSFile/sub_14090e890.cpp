@@ -106,6 +106,7 @@ struct Entry {
 }
 
 // Parses the INI file; the first section fills the macro array, [Hotkeys] fills the hotkey array.
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned int sub_14090e890(const char* iniName /* src: GUESS (high) */, char flag /* src: GUESS (low) */) {
     unsigned int count = 0;
     BSFileScope f(iniName);
@@ -133,10 +134,10 @@ extern "C" unsigned int sub_14090e890(const char* iniName /* src: GUESS (high) *
                         idx = BSTArray_AllocateEntry(&ConsoleHotkeyArray);
                     Entry tmp(key, val, flag, 0);
                     Struct_14090e890_dst* dst = (Struct_14090e890_dst*)(ConsoleHotkeyArray + 0x30ULL * idx);
-                    const char* s1 = (const char*)tmp.s1.data;
-                    BSString_Set_0d710(dst, s1 ? s1 : str_Empty_19, 0);
-                    const char* s2 = (const char*)tmp.s2.data;
-                    BSString_Set_0d710(&dst->unk10, s2 ? s2 : str_Empty_19, 0);
+                    const char* keyText = (const char*)tmp.s1.data;
+                    BSString_Set_0d710(dst, keyText ? keyText : str_Empty_19, 0);
+                    const char* commandText = (const char*)tmp.s2.data;
+                    BSString_Set_0d710(&dst->unk10, commandText ? commandText : str_Empty_19, 0);
                     dst->unk20 = tmp.d0;
                     dst->unk24 = tmp.d1;
                     dst->unk28 = tmp.d2;

@@ -11,16 +11,17 @@ extern "C" void hkgpConvexHullImpl_getOrientedBoundingBox(void*, void*, void*); 
 extern "C" void hkgpConvexHullImpl_splitByPlane();  // 1410f9090
 
 // sub_1410f3d30  name: hkgpConvexHull::getMinimumDistanceFromPlane  // src: LE_MAP (?getMinimumDistanceFromPlane@hkgpConvexHull@@QBEMABVhkVector4@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.3, gap 4.4)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1410f3d30: Havok shape plane support distance query
 float hkgpConvexHull::getMinimumDistanceFromPlane(void* a2__p) {
     SKD_FN(1410f3d30);
-    Opaque_1410f3d30_a1* a1 = (Opaque_1410f3d30_a1*)this;
-    __m128* a2 = (__m128*)a2__p;
-    __m128 dir = _mm_xor_ps(*a2, kMask_AllS);
+    Opaque_1410f3d30_a1* convexHull = (Opaque_1410f3d30_a1*)this;
+    __m128* planeVec = (__m128*)a2__p;
+    __m128 dir = _mm_xor_ps(*planeVec, kMask_AllS);
     __m128 vtx;
-    hkgpConvexHull_getSupportingVertex(a1, &dir, &vtx);
+    hkgpConvexHull_getSupportingVertex(convexHull, &dir, &vtx);
 
-    __m128 p = *a2;
+    __m128 p = *planeVec;
     __m128 w = _mm_shuffle_ps(p, p, 0xFF);
     __m128 prod = _mm_mul_ps(p, vtx);
     w = _mm_shuffle_ps(w, w, 0x00);

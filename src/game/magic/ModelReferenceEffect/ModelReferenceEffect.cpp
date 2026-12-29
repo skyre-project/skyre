@@ -407,8 +407,9 @@ unsigned int ModelReferenceEffect::Init_1405d6a50() {
 }
 
 // sub_1405d6b70  name: ModelReferenceEffect::Update  // src: COMMONLIB (vtable slot 0x28: bool Update(float a_arg1) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405d6b70: updates hit-effect shader/animation state and checks completion timer
-unsigned int ModelReferenceEffect::Update_1405d6b70(float a2) {
+unsigned int ModelReferenceEffect::Update_1405d6b70(float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(1405d6b70);
     RefGuard guard;
     BSPointerHandleManagerInterface_GetSmartPointer(&this->target, &guard.p);
@@ -434,7 +435,7 @@ unsigned int ModelReferenceEffect::Update_1405d6b70(float a2) {
         return (unsigned int)(bool)(true);
     }
 
-    if (!(unsigned char)this->ReferenceEffect::Update_1405db4e0(a2)) {
+    if (!(unsigned char)this->ReferenceEffect::Update_1405db4e0(deltaTime)) {
         return (unsigned int)(bool)(false);
     }
 
@@ -449,7 +450,7 @@ unsigned int ModelReferenceEffect::Update_1405d6b70(float a2) {
         this->UpdatePosition();
 
         UpdateParams params;
-        params.f0 = a2;
+        params.f0 = deltaTime;
         params.q8 = 0;
         params.q10 = 0;
         params.q18 = 0;
@@ -459,8 +460,8 @@ unsigned int ModelReferenceEffect::Update_1405d6b70(float a2) {
         params.b2e = keepAlive ? 1 : 0;
 
         if (!IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53fc0(&static_cast<SimpleAnimationGraphManagerHolder&>(*this), &params)) {
-            NiAVObject* c8 = this->artObject3D;
-            NiObject* controllerChain = c8->controllers;  // src: GUESS (medium) (controllers list of art object)
+            NiAVObject* artNode = this->artObject3D;
+            NiObject* controllerChain = artNode->controllers;  // src: GUESS (medium) (controllers list of art object)
             if (controllerChain) {
                 NiControllerManager* graphMgr = controllerChain->AsNiControllerManager();  // src: GUESS (low)
                 if (graphMgr) {
@@ -750,16 +751,16 @@ void ModelReferenceEffect::Shutdown() {
             void* v9[5];
             char v10[40];
         } lb;
-        void*(&v9)[5] = lb.v9;
+        void*(&loadBuffer)[5] = lb.v9;
         char(&callbackStorage)[40] = lb.v10;
         void* visitor[3];
-        BGSLoadGameBuffer_ctor(v9);
-        FormGuard g(v9);
+        BGSLoadGameBuffer_ctor(loadBuffer);
+        FormGuard g(loadBuffer);
         BGSLoadFormData_ctor(callbackStorage);
-        v9[0] = BGSLoadFormBuffer_vftable;
+        loadBuffer[0] = BGSLoadFormBuffer_vftable;
         BGSLoadGameSubBuffer_CreateLoadFormData(unkB0, &lb, 0);
         visitor[0] = AnimationStreamLoadGame_vftable;
-        visitor[1] = v9;
+        visitor[1] = loadBuffer;
         if (!IAnimationGraphManagerHolder_LoadAnimationGraphManager_53160((IAnimationGraphManagerHolder*)&object->unk48, (IAnimationStreamRead*)visitor)) {
             Struct_1405d83b0_v3* unkC8 = (Struct_1405d83b0_v3*)object->unkC8;
             if (unkC8) {
@@ -773,9 +774,9 @@ void ModelReferenceEffect::Shutdown() {
         }
         IAnimationStreamRead_dtor(visitor);
     }
-    Opaque_1405d83b0_v6* v6 = (Opaque_1405d83b0_v6*)*unkB0;
+    Opaque_1405d83b0_v6* block = (Opaque_1405d83b0_v6*)*unkB0;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(v6, false);
+    MemoryManager_Instance_cbuffer.Deallocate(block, false);
     *unkB0 = 0;
 }

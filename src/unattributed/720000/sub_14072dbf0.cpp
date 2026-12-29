@@ -203,6 +203,7 @@ struct HolderGuard {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14072dbf0(AIProcess* self /* src: GUESS (medium) process base pointer */,
                               Actor* apActor /* name src: FO4_PDB */) {
     long long pkg = (long long)self->GetPackageThatIsRunning();
@@ -265,9 +266,9 @@ extern "C" void sub_14072dbf0(AIProcess* self /* src: GUESS (medium) process bas
     }
 
     unsigned int handleOut;  // src: GUESS (low) out-param only
-    unsigned* h2 = FleePackage_GetClosestAvoidedRef((char*)fleePkg, &handleOut, &refHandle);
+    unsigned* closestHandle = FleePackage_GetClosestAvoidedRef((char*)fleePkg, &handleOut, &refHandle);
     RefHandlePtr fleeTarget;  // src: GUESS (low)
-    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h2, &fleeTarget.p);  // src: GUESS (low)
+    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(closestHandle, &fleeTarget.p);  // src: GUESS (low)
 
     if (!fleeTarget.p) {
         fleePkg->unk112 = 1;
@@ -307,19 +308,19 @@ extern "C" void sub_14072dbf0(AIProcess* self /* src: GUESS (medium) process bas
                     void* res = Pathing_MakePathingLocation_d71a0(Pathing_pInstance, &tmpRec, (char*)apActor);  // src: GUESS (low)
                     BSPathingLocation_assign(newProc.p + 0x10, res);
                 }
-                Struct_14072dbf0_p50* p50 = (Struct_14072dbf0_p50*)newProc.p;
-                p50->unk40 = apActor->GetHeading(0);
-                p50->unk3B = 1;
+                Struct_14072dbf0_p50* fleeRequest = (Struct_14072dbf0_p50*)newProc.p;
+                fleeRequest->unk40 = apActor->GetHeading(0);
+                fleeRequest->unk3B = 1;
                 TESRace* raceData = apActor->race;  // src: GUESS (medium)
                 unsigned int bit = ((~(raceData->data.flags >> 20)) & 1) * 4 + 8;
-                p50->unkD0 = (p50->unkD0 & 0xFFFFFFF3) | bit;
+                fleeRequest->unkD0 = (fleeRequest->unkD0 & 0xFFFFFFF3) | bit;
 
-                int i32 = TESPackage_GetLocationRadius((long long)fleePkg, apActor);
-                float speed = (float)(unsigned int)i32;  // src: GUESS (low)
+                int fleeRadius = TESPackage_GetLocationRadius((long long)fleePkg, apActor);
+                float speed = (float)(unsigned int)fleeRadius;  // src: GUESS (low)
                 if (speed <= 0.0f) {
                     speed = kFloat_Max;
                 }
-                p50->unk8C = speed;
+                fleeRequest->unk8C = speed;
 
                 {
                     Struct_1407bb190* holder = (Struct_1407bb190*)FleePackage_CreateAvoidNodeArray((char*)fleePkg);  // src: GUESS (medium) [retyped holder -> Struct_1407bb190: GUESS (confidence: low), read off the code]

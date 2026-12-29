@@ -172,6 +172,7 @@ __forceinline void FreeStr(char* s) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140a762e0(
     const char* lookup_name /* src: GUESS (medium) */,
     const char* category /* src: GUESS (low) */,
@@ -198,58 +199,58 @@ extern "C" void sub_140a762e0(
     Rec tmp70;
     Rec tmp74;
 
-    Rec* v10 = BSPlatform_ContentId_ContentId_Copy(&tmp72, ref_rec);
-    bool is_valid = BSPlatform_ContentId_IsSet_AndRelease((int*)v10);
+    Rec* refCopy = BSPlatform_ContentId_ContentId_Copy(&tmp72, ref_rec);
+    bool is_valid = BSPlatform_ContentId_IsSet_AndRelease((int*)refCopy);
     const char* fallback = str_Empty_19;  // src: GUESS (low)
 
     if (is_valid) {
-        Rec* v12 = BSPlatform_ContentId_ContentId_Copy(&tmp72, ref_rec);
-        unsigned int v13 = 0;
+        Rec* idCopy = BSPlatform_ContentId_ContentId_Copy(&tmp72, ref_rec);
+        unsigned int index = 0;
         if (arr->size > 0) {
             while (true) {
-                Struct_140a762e0_v15* v15 = (Struct_140a762e0_v15*)arr->data[v13];
-                const char* v16 = (const char*)v15->unk50;
-                if (!v16) v16 = fallback;
-                const char* v17 = ((Struct_140a762e0_v12*)v12)->unk08;
-                const char* v18 = v17 ? v17 : fallback;
+                Struct_140a762e0_v15* element = (Struct_140a762e0_v15*)arr->data[index];
+                const char* elemName = (const char*)element->unk50;
+                if (!elemName) elemName = fallback;
+                const char* refName = ((Struct_140a762e0_v12*)idCopy)->unk08;
+                const char* refNameText = refName ? refName : fallback;
 
                 bool str_eq;
-                if (v16) {
-                    str_eq = (_stricmp(v18, v16) == 0);
+                if (elemName) {
+                    str_eq = (_stricmp(refNameText, elemName) == 0);
                 } else {
-                    str_eq = (v17 == nullptr);
+                    str_eq = (refName == nullptr);
                 }
 
-                if (str_eq && *(uint32_t*)v12 == v15->unk48) {
-                    Struct_140a762e0_v61* v61 = (Struct_140a762e0_v61*)arr->data[v13];
-                    BSPlatform_ContentId_dtor((char*)v12);
-                    if (v61) {
-                        Rec* v64 = BSPlatform_ContentId_ContentId_Copy(&tmp70, ref_rec);
-                        bool v25 = sub_14125b020((char*)v64);
-                        BSPlatform_ContentId_dtor((char*)v64);
+                if (str_eq && *(uint32_t*)idCopy == element->unk48) {
+                    Struct_140a762e0_v61* existing = (Struct_140a762e0_v61*)arr->data[index];
+                    BSPlatform_ContentId_dtor((char*)idCopy);
+                    if (existing) {
+                        Rec* refPairCopy = BSPlatform_ContentId_ContentId_Copy(&tmp70, ref_rec);
+                        bool v25 = sub_14125b020((char*)refPairCopy);
+                        BSPlatform_ContentId_dtor((char*)refPairCopy);
                         if (v25) {
-                            const char* v26 = name_lc ? name_lc : fallback;
-                            const char* v27_raw = (const char*)v61->unk00;
-                            const char* v27 = v27_raw ? v27_raw : fallback;
-                            bool v28 = v26 ? (_stricmp(v27, v26) == 0) : (v27_raw == nullptr);
-                            if (v28) {
-                                if (sub_140ce8230((char*)&v61->unk78, (char*)new_rec)) {
-                                    sub_14010c5f0(&v61->unk78, new_rec);
+                            const char* lowerName = name_lc ? name_lc : fallback;
+                            const char* v27_raw = (const char*)existing->unk00;
+                            const char* storedName = v27_raw ? v27_raw : fallback;
+                            bool namesEqual = lowerName ? (_stricmp(storedName, lowerName) == 0) : (v27_raw == nullptr);
+                            if (namesEqual) {
+                                if (sub_140ce8230((char*)&existing->unk78, (char*)new_rec)) {
+                                    sub_14010c5f0(&existing->unk78, new_rec);
                                 }
                                 FreeStr(name_lc);
                                 return;
                             }
                         } else {
-                            if (sub_140ce8230((char*)&v61->unk78, (char*)new_rec)) {
-                                sub_14010c5f0(&v61->unk78, new_rec);
+                            if (sub_140ce8230((char*)&existing->unk78, (char*)new_rec)) {
+                                sub_14010c5f0(&existing->unk78, new_rec);
                                 const char* name = name_lc ? name_lc : fallback;
-                                TESFile* v31 = (TESFile*)TESDataHandler_GetListFile(g_pTESDataHandler, name);
-                                if (v31) {
-                                    v61->unkA9 = TESFile_GetChecked((char*)v31);
+                                TESFile* listFile = (TESFile*)TESDataHandler_GetListFile(g_pTESDataHandler, name);
+                                if (listFile) {
+                                    existing->unkA9 = TESFile_GetChecked((char*)listFile);
                                     bool found = false;
                                     char** node = (char**)&((TESDataHandler*)g_pTESDataHandler)->files.item;
                                     while (node) {
-                                        if (*node == (char*)v31) {
+                                        if (*node == (char*)listFile) {
                                             found = true;
                                         } else {
                                             ++sorted_idx;
@@ -257,9 +258,9 @@ extern "C" void sub_140a762e0(
                                         node = (char**)node[1];
                                         if (found) break;
                                     }
-                                    v61->unk90 = sorted_idx;
-                                    v61->unkAA = enabled;
-                                    v61->unkA9 = (uint8_t)enabled ^ 1;
+                                    existing->unk90 = sorted_idx;
+                                    existing->unkAA = enabled;
+                                    existing->unkA9 = (uint8_t)enabled ^ 1;
                                 }
                             }
                             FreeStr(name_lc);
@@ -269,18 +270,18 @@ extern "C" void sub_140a762e0(
                     goto label_16;
                 }
 
-                if (++v13 >= arr->size) {
+                if (++index >= arr->size) {
                     break;
                 }
             }
         }
-        BSPlatform_ContentId_dtor((char*)v12);
+        BSPlatform_ContentId_dtor((char*)idCopy);
     }
 
 label_16:
-    const char* v19 = name_lc ? name_lc : fallback;
-    TESFile* entry = (TESFile*)TESDataHandler_GetListFile(g_pTESDataHandler, v19);  // src: GUESS (low)
-    unsigned int v22 = 0;
+    const char* normalizedName = name_lc ? name_lc : fallback;
+    TESFile* entry = (TESFile*)TESDataHandler_GetListFile(g_pTESDataHandler, normalizedName);  // src: GUESS (low)
+    unsigned int fileIndex = 0;
     if (entry && (uint8_t)TESFile_CheckMastersPresent((char*)entry)) {
         bool found = false;
         char** node = (char**)&((TESDataHandler*)g_pTESDataHandler)->files.item;
@@ -288,7 +289,7 @@ label_16:
             if (*node == (char*)entry) {
                 found = true;
             } else {
-                ++v22;
+                ++fileIndex;
             }
             node = (char**)node[1];
             if (found) break;
@@ -299,40 +300,40 @@ label_16:
     str2.data = nullptr;
     *(uint32_t*)&str2.len = 0;
 
-    Rec* v35 = Rec_ctor_e7ac0(&tmp70, new_rec);
-    Rec* v36 = BSPlatform_ContentId_ContentId_Copy(&tmp72, ref_rec);
+    Rec* newCopy = Rec_ctor_e7ac0(&tmp70, new_rec);
+    Rec* refIdCopy = BSPlatform_ContentId_ContentId_Copy(&tmp72, ref_rec);
 
-    const char* v38 = name_lc ? name_lc : fallback;
-    const char* v39_raw = ((Struct_140a762e0_v12*)v35)->unk08;
-    const char* v39 = v39_raw ? v39_raw : fallback;
-    uint32_t v35_id = *(uint32_t*)v35;
-    const char* v40 = ((Struct_140a762e0_v36*)v36)->unk18;
-    const char* v41 = v40 ? v40 : fallback;
+    const char* lowerText = name_lc ? name_lc : fallback;
+    const char* v39_raw = ((Struct_140a762e0_v12*)newCopy)->unk08;
+    const char* newText = v39_raw ? v39_raw : fallback;
+    uint32_t v35_id = *(uint32_t*)newCopy;
+    const char* refSecondary = ((Struct_140a762e0_v36*)refIdCopy)->unk18;
+    const char* refSecondaryText = refSecondary ? refSecondary : fallback;
 
-    FormatString_27190(&str2, "%s|%s|%d|%s|%d", v38, v41, v35_id, v39, v22);
-    BSPlatform_ContentId_dtor((char*)v36);
-    FreeBlockAndNull_Member08((char*)v35);
+    FormatString_27190(&str2, "%s|%s|%d|%s|%d", lowerText, refSecondaryText, v35_id, newText, fileIndex);
+    BSPlatform_ContentId_dtor((char*)refIdCopy);
+    FreeBlockAndNull_Member08((char*)newCopy);
 
-    const char* v42 = str2.data ? str2.data : fallback;
-    unsigned int v43 = 0;
+    const char* formatted = str2.data ? str2.data : fallback;
+    unsigned int scanIndex = 0;
     if (arr->size > 0) {
         while (true) {
-            Struct_140a762e0_elem* elem = (Struct_140a762e0_elem*)arr->data[v43];
-            const char* v44 = (const char*)elem->unk98;
-            const char* v45 = v44 ? v44 : fallback;
+            Struct_140a762e0_elem* elem = (Struct_140a762e0_elem*)arr->data[scanIndex];
+            const char* elemKey = (const char*)elem->unk98;
+            const char* elemKeyText = elemKey ? elemKey : fallback;
             bool match;
-            if (v42) {
-                match = (_stricmp(v45, v42) == 0);
+            if (formatted) {
+                match = (_stricmp(elemKeyText, formatted) == 0);
             } else {
-                match = (v44 == nullptr);
+                match = (elemKey == nullptr);
             }
             if (match) {
-                if (arr->data[v43] != nullptr) {
+                if (arr->data[scanIndex] != nullptr) {
                     goto label_106;
                 }
                 break;
             }
-            if (++v43 >= arr->size) {
+            if (++scanIndex >= arr->size) {
                 break;
             }
         }
@@ -343,42 +344,42 @@ label_16:
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         }
         Opaque_140a75a40_dst* v46 = (Opaque_140a75a40_dst*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, false);
-        Struct_140a762e0* v50 = nullptr;
+        Struct_140a762e0* record = nullptr;
         if (v46) {
-            Rec* v47 = Rec_ctor_e7ac0(&tmp72, new_rec);
-            Rec* v48 = BSPlatform_ContentId_ContentId_Copy(&tmp74, ref_rec);
-            const char* v49 = name_lc ? name_lc : fallback;
-            v50 = (Struct_140a762e0*)sub_140a75a40(v46, v49, category, v48, v47);
+            Rec* newIdCopy = Rec_ctor_e7ac0(&tmp72, new_rec);
+            Rec* refStored = BSPlatform_ContentId_ContentId_Copy(&tmp74, ref_rec);
+            const char* entryName = name_lc ? name_lc : fallback;
+            record = (Struct_140a762e0*)sub_140a75a40(v46, entryName, category, refStored, newIdCopy);
         }
 
-        v50->unkAC = pinned;
+        record->unkAC = pinned;
         if (entry) {
             if ((uint8_t)TESFile_CheckMastersPresent((char*)entry)) {
-                v50->unkA9 = TESFile_GetChecked((char*)entry);
-                v50->unkAA = 0;
+                record->unkA9 = TESFile_GetChecked((char*)entry);
+                record->unkAA = 0;
             } else {
-                *(uint16_t*)&v50->unkA9 = 0x100;
+                *(uint16_t*)&record->unkA9 = 0x100;
             }
         } else {
-            v50->unkA9 = 1;
+            record->unkA9 = 1;
         }
 
-        Rec* v51 = BSPlatform_ContentId_ContentId_Copy(&tmp70, ref_rec);
-        Opaque_14058b1d0_res_f30* v52 = (Opaque_14058b1d0_res_f30*)sub_140a68f30(g_Main_Init_ptr, v51);
-        v50->unk70 = v52;
-        if (!v52) {
-            const char* v53 = name_lc ? name_lc : fallback;
-            *(long long*)&v50->unk70 = TESDataHandler_GetModFileSize(g_pTESDataHandler, v53);
+        Rec* refLookup = BSPlatform_ContentId_ContentId_Copy(&tmp70, ref_rec);
+        Opaque_14058b1d0_res_f30* resource = (Opaque_14058b1d0_res_f30*)sub_140a68f30(g_Main_Init_ptr, refLookup);
+        record->unk70 = resource;
+        if (!resource) {
+            const char* modName = name_lc ? name_lc : fallback;
+            *(long long*)&record->unk70 = TESDataHandler_GetModFileSize(g_pTESDataHandler, modName);
         }
 
-        v50->unk90 = v22;
+        record->unk90 = fileIndex;
         const char* str2_c = str2.data ? str2.data : fallback;
-        BSString_Set_0d710((BSStr*)((Struct_140a762e0_v50*)v50)->unk98, str2_c, 0);
+        BSString_Set_0d710((BSStr*)((Struct_140a762e0_v50*)record)->unk98, str2_c, 0);
 
-        unsigned int v55 = arr->size;
-        if (v55) {
-            while (((Struct_140a762e0_data*)arr->data[sorted_idx])->unk90 <= v22) {
-                if (++sorted_idx >= v55) {
+        unsigned int arraySize = arr->size;
+        if (arraySize) {
+            while (((Struct_140a762e0_data*)arr->data[sorted_idx])->unk90 <= fileIndex) {
+                if (++sorted_idx >= arraySize) {
                     goto label_103;
                 }
             }
@@ -386,17 +387,17 @@ label_16:
             func.vtbl = vtbl_1417e16e8;
             func.array = arr;
             if (BSTArrayBase_InsertUninitialized(&arr->size, (void**)&func, (char*)arr->data, arr->cap, sorted_idx, 8)) {
-                arr->data[sorted_idx] = v50;
+                arr->data[sorted_idx] = record;
             }
         }
     label_103:
-        if (v55 == arr->size) {
+        if (arraySize == arr->size) {
             IAllocatorFunctor func;
             func.vtbl = vtbl_1417e16e8;
             func.array = arr;
-            unsigned int v58 = BSTArrayBase_AddUninitialized(&arr->size, &func, arr->cap, 8);
-            if (v58 != 0xFFFFFFFFU) {
-                arr->data[v58] = v50;
+            unsigned int insertIndex = BSTArrayBase_AddUninitialized(&arr->size, &func, arr->cap, 8);
+            if (insertIndex != 0xFFFFFFFFU) {
+                arr->data[insertIndex] = record;
             }
         }
     }

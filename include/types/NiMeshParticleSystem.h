@@ -228,8 +228,8 @@ struct NiMeshParticleSystem {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiMeshParticleSystem* Construct();           // sub_140f9e890
-    SKD_METHOD NiMeshParticleSystem* DeletingDtor(unsigned int a2);       // sub_140f9eb30
-    SKD_METHOD long long CopyMembers(NiMeshParticleSystem* dst /* src: GUESS (medium) */, NiCloningProcess* arg3 /* src: GUESS (low) */); // sub_140f9e4d0
+    SKD_METHOD NiMeshParticleSystem* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140f9eb30
+    SKD_METHOD long long CopyMembers(NiMeshParticleSystem* dst /* src: GUESS (medium) */, NiCloningProcess* cloneContext /* src: GUESS (low) */); // sub_140f9e4d0
     static SKD_METHOD void* CreateObject();             // sub_140f9e560
     static SKD_METHOD void* Create();                   // sub_140f9e9d0
 };

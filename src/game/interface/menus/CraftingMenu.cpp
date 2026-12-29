@@ -354,9 +354,9 @@ __int64 CraftingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
             Struct_1409161c0_heldRef* heldRef = 0;  // src: GUESS (medium)
             Struct_1409161c0_heldRef* savedRef = 0;  // src: GUESS (medium)
             if (process) {
-                int v66;
+                int furnitureHandle;
                 Struct_1409161c0_heldRef* furnitureRef;
-                Opaque_1409161c0_v13* occupiedFurniture = (Opaque_1409161c0_v13*)AIProcess_GetOccupiedFurniture(process, (unsigned*)&v66);
+                Opaque_1409161c0_v13* occupiedFurniture = (Opaque_1409161c0_v13*)AIProcess_GetOccupiedFurniture(process, (unsigned*)&furnitureHandle);
                 furnitureRef = 0;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)occupiedFurniture, (char**)&furnitureRef);
                 Struct_1409161c0_refObj* refObj = (Struct_1409161c0_refObj*)furnitureRef;  // src: GUESS (medium)
@@ -374,51 +374,51 @@ __int64 CraftingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                                     TESFurniture* handlerCopy = (TESFurniture*)*handlerSlot;  // src: GUESS (medium)
                                     switch ((signed char)handlerCopy->workBenchData.benchType) {
                                     case 1: {
-                                        CraftingSubMenus__ConstructibleObjectMenu* v18 = (CraftingSubMenus__ConstructibleObjectMenu*)((void* (*)(void*, unsigned int, int))(*(const GMemoryHeap_vtbl**)GMemory_pGlobalHeap)->Alloc_A)(GMemory_pGlobalHeap, 0x160u, 0);
+                                        CraftingSubMenus__ConstructibleObjectMenu* newConstructible = (CraftingSubMenus__ConstructibleObjectMenu*)((void* (*)(void*, unsigned int, int))(*(const GMemoryHeap_vtbl**)GMemory_pGlobalHeap)->Alloc_A)(GMemory_pGlobalHeap, 0x160u, 0);
                                         char* constructibleObjectMenu;
-                                        if (v18)
-                                            constructibleObjectMenu = v18->ConstructibleObjectMenu((long long*)(&this->uiMovie), handlerCopy);
+                                        if (newConstructible)
+                                            constructibleObjectMenu = newConstructible->ConstructibleObjectMenu((long long*)(&this->uiMovie), handlerCopy);
                                         else
                                             constructibleObjectMenu = 0;
                                         IMenu* reloadedSubMenu = this->subMenu;
                                         if (reloadedSubMenu) RefCountImpl_Release(reloadedSubMenu);
                                         *(char**)&this->subMenu = constructibleObjectMenu;
-                                        Struct_1409161c0_v21* v21 = (Struct_1409161c0_v21*)BGSDefaultObjectManager_func();
+                                        Struct_1409161c0_v21* defaultObjects = (Struct_1409161c0_v21*)BGSDefaultObjectManager_func();
                                         long long unk768;
-                                        if (v21->unkCA9)
-                                            unk768 = v21->unk768;
+                                        if (defaultObjects->unkCA9)
+                                            unk768 = defaultObjects->unk768;
                                         else
                                             unk768 = 0;
                                         BGSKeywordForm* keywordForm = &static_cast<BGSKeywordForm&>(*handlerCopy);
-                                        long long v24;
+                                        long long tutorialId;
                                         if (keywordForm->HasKeyword((BGSKeyword*)unk768)) {
-                                            v24 = 0xEF;
+                                            tutorialId = 0xEF;
                                         } else {
-                                            Struct_1409161c0_v25* v25 = (Struct_1409161c0_v25*)BGSDefaultObjectManager_func();
+                                            Struct_1409161c0_v25* defaultObjectsAgain = (Struct_1409161c0_v25*)BGSDefaultObjectManager_func();
                                             long long unk770 = 0;
-                                            if (v25->unkCAA) unk770 = v25->unk770;
+                                            if (defaultObjectsAgain->unkCAA) unk770 = defaultObjectsAgain->unk770;
                                             if (keywordForm->HasKeyword((BGSKeyword*)unk770)) {
-                                                v24 = 0xF0;
+                                                tutorialId = 0xF0;
                                             } else {
-                                                Struct_1409161c0_v27* v27 = (Struct_1409161c0_v27*)BGSDefaultObjectManager_func();
+                                                Struct_1409161c0_v27* defaultObjectsThen = (Struct_1409161c0_v27*)BGSDefaultObjectManager_func();
                                                 long long unk778 = 0;
-                                                if (v27->unkCAB) unk778 = v27->unk778;
+                                                if (defaultObjectsThen->unkCAB) unk778 = defaultObjectsThen->unk778;
                                                 if (keywordForm->HasKeyword((BGSKeyword*)unk778)) {
-                                                    v24 = 0xF1;
+                                                    tutorialId = 0xF1;
                                                 } else {
-                                                    Struct_1409161c0_v29* v29 = (Struct_1409161c0_v29*)BGSDefaultObjectManager_func();
+                                                    Struct_1409161c0_v29* defaultObjectsLast = (Struct_1409161c0_v29*)BGSDefaultObjectManager_func();
                                                     long long unk780 = 0;
-                                                    if (v29->unkCAC) unk780 = v29->unk780;
+                                                    if (defaultObjectsLast->unkCAC) unk780 = defaultObjectsLast->unk780;
                                                     if (keywordForm->HasKeyword((BGSKeyword*)unk780)) {
                                                         g_CraftingMenu_ProcessMessage_flag = 0;
-                                                        v24 = 0xF2;
+                                                        tutorialId = 0xF2;
                                                     } else {
-                                                        v24 = 0xF3;
+                                                        tutorialId = 0xF3;
                                                     }
                                                 }
                                             }
                                         }
-                                        TutorialMenu_OpenTutorialMenu(v24);
+                                        TutorialMenu_OpenTutorialMenu(tutorialId);
                                         break;
                                     }
                                     case 2: {
@@ -436,10 +436,10 @@ __int64 CraftingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                                     }
                                     case 3:
                                     case 4: {
-                                        CraftingSubMenus__EnchantConstructMenu* v36 = (CraftingSubMenus__EnchantConstructMenu*)((void* (*)(void*, unsigned int, int))(*(const GMemoryHeap_vtbl**)GMemory_pGlobalHeap)->Alloc_A)(GMemory_pGlobalHeap, 0x220u, 0);
+                                        CraftingSubMenus__EnchantConstructMenu* newEnchantMenu = (CraftingSubMenus__EnchantConstructMenu*)((void* (*)(void*, unsigned int, int))(*(const GMemoryHeap_vtbl**)GMemory_pGlobalHeap)->Alloc_A)(GMemory_pGlobalHeap, 0x220u, 0);
                                         char* enchantConstructMenu;
-                                        if (v36)
-                                            enchantConstructMenu = (char*)v36->EnchantConstructMenu((long long*)(&this->uiMovie), handlerCopy);
+                                        if (newEnchantMenu)
+                                            enchantConstructMenu = (char*)newEnchantMenu->EnchantConstructMenu((long long*)(&this->uiMovie), handlerCopy);
                                         else
                                             enchantConstructMenu = 0;
                                         IMenu* reloadedSubMenu = this->subMenu;
@@ -503,20 +503,20 @@ __int64 CraftingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
             long long formType = msgData->unk18;  // src: GUESS (medium)
             if (formType == g_strVirtualKeyboardCancelled || formType == g_strVirtualKeyboardDone) {
                 Struct_1409161c0_q* unk10 = msgData->unk10;
-                const char* v44 = nullptr;
-                bool v45 = false;
+                const char* itemName = nullptr;
+                bool isValid = false;
                 if (unk10) {
                     const char* unk00 = (char*)unk10->unk00;
-                    v44 = unk00 ? unk00 : str_Empty_19;
-                    v45 = BSScaleformManager_pInstance->IsValidName((char*)v44) != 0;
+                    itemName = unk00 ? unk00 : str_Empty_19;
+                    isValid = BSScaleformManager_pInstance->IsValidName((char*)itemName) != 0;
                 }
-                bool v46 = (msgData->unk18 == g_strVirtualKeyboardCancelled);
-                bool v47 = v45 && !v46;
+                bool isCancelled = (msgData->unk18 == g_strVirtualKeyboardCancelled);
+                bool isRenameAccepted = isValid && !isCancelled;
                 Struct_1409161c0_subMenu* subMenu = (Struct_1409161c0_subMenu*)this->subMenu;  // src: GUESS (medium)
-                const char* v49 = nullptr;
-                if (v47) v49 = v44;
-                CraftingSubMenus_EnchantConstructMenu_RenameItem(subMenu, v49);
-                if (!v46 && !v45) {
+                const char* renameText = nullptr;
+                if (isRenameAccepted) renameText = itemName;
+                CraftingSubMenus_EnchantConstructMenu_RenameItem(subMenu, renameText);
+                if (!isCancelled && !isValid) {
                     ControlMap_SetTextEntryMode(ControlMap_pInstance, true);
                     BSWin32SystemUtility* p = BSWin32SystemUtility_func();
                     if (*(unsigned char*)&p->isRunningOnSteamDeck != (unsigned char)result) {

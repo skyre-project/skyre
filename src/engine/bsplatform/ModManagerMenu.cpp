@@ -466,6 +466,7 @@ long long ModManagerMenu::ProcessMessage(UIMessage* message /* src: GUESS (mediu
 }
 
 // sub_1405b01f0  name: ModManagerMenu::Call  // src: COMMONLIB (vtable slot 0x1: void Call(Params& a_params) override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1405b01f0: ModManager GFxFunctionHandler::Call dispatch (39 cases)
 void ModManagerMenu::Call(void* params__p) {
     SKD_FN(1405b01f0);
@@ -473,32 +474,32 @@ void ModManagerMenu::Call(void* params__p) {
     switch (params->funcId) {
     case 0: {
         GFxVal* args = params->args;
-        GFxVal* arg2 = args + 2;
-        GFxVal* arg1 = args + 1;
-        GFxVal* g0 = (GFxVal*)&g_ModManagerMenu_Call_pGFxVal;
-        if (g0 != args) {
+        GFxVal* thirdInput = args + 2;
+        GFxVal* secondInput = args + 1;
+        GFxVal* storedFirst = (GFxVal*)&g_ModManagerMenu_Call_pGFxVal;
+        if (storedFirst != args) {
             if ((g_ModManagerMenu_Call_int_2 >> 6) & 1) {
-                GFxValue_ObjectInterface_ObjectRelease(g_ModManagerMenu_Call_pGFxVal, (GFxValue*)g0, (int*)g_ModManagerMenu_Call_ptr);
+                GFxValue_ObjectInterface_ObjectRelease(g_ModManagerMenu_Call_pGFxVal, (GFxValue*)storedFirst, (int*)g_ModManagerMenu_Call_ptr);
                 g_ModManagerMenu_Call_pGFxVal = nullptr;
             }
             g_ModManagerMenu_Call_int_2 = args->type;
             g_ModManagerMenu_Call_ptr = args->val;
             if ((args->type >> 6) & 1) {
                 g_ModManagerMenu_Call_pGFxVal = args->obj;
-                GFxValue_ObjectInterface_ObjectAddRef(g_ModManagerMenu_Call_pGFxVal, (char*)g0, (int*)g_ModManagerMenu_Call_ptr);
+                GFxValue_ObjectInterface_ObjectAddRef(g_ModManagerMenu_Call_pGFxVal, (char*)storedFirst, (int*)g_ModManagerMenu_Call_ptr);
             }
         }
-        GFxVal* g1 = (GFxVal*)&g_ModManagerMenu_Call_pGFxVal_2;
-        if (g1 != arg1) {
+        GFxVal* storedSecond = (GFxVal*)&g_ModManagerMenu_Call_pGFxVal_2;
+        if (storedSecond != secondInput) {
             if ((g_ModManagerMenu_Call_int_3 >> 6) & 1) {
-                GFxValue_ObjectInterface_ObjectRelease(g_ModManagerMenu_Call_pGFxVal_2, (GFxValue*)g1, (int*)g_ModManagerMenu_Call_ptr_2);
+                GFxValue_ObjectInterface_ObjectRelease(g_ModManagerMenu_Call_pGFxVal_2, (GFxValue*)storedSecond, (int*)g_ModManagerMenu_Call_ptr_2);
                 g_ModManagerMenu_Call_pGFxVal_2 = nullptr;
             }
-            g_ModManagerMenu_Call_int_3 = arg1->type;
-            g_ModManagerMenu_Call_ptr_2 = arg1->val;
-            if ((arg1->type >> 6) & 1) {
-                g_ModManagerMenu_Call_pGFxVal_2 = arg1->obj;
-                GFxValue_ObjectInterface_ObjectAddRef(g_ModManagerMenu_Call_pGFxVal_2, (char*)g1, (int*)g_ModManagerMenu_Call_ptr_2);
+            g_ModManagerMenu_Call_int_3 = secondInput->type;
+            g_ModManagerMenu_Call_ptr_2 = secondInput->val;
+            if ((secondInput->type >> 6) & 1) {
+                g_ModManagerMenu_Call_pGFxVal_2 = secondInput->obj;
+                GFxValue_ObjectInterface_ObjectAddRef(g_ModManagerMenu_Call_pGFxVal_2, (char*)storedSecond, (int*)g_ModManagerMenu_Call_ptr_2);
             }
         }
         g_ModManagerMenu_Call_int = 0;
@@ -508,7 +509,7 @@ void ModManagerMenu::Call(void* params__p) {
             p = (GRefCountImplCore*)g_pMovieView;
         }
         long long tmp = (long long)p;
-        ContentMenu_InitLogin(g_ContentMenu, &tmp, (long long*)args, (long long*)arg1, (long long*)arg2);
+        ContentMenu_InitLogin(g_ContentMenu, &tmp, (long long*)args, (long long*)secondInput, (long long*)thirdInput);
         break;
     }
     case 1:
@@ -625,9 +626,9 @@ void ModManagerMenu::Call(void* params__p) {
         break;
     case 20: {
         GFxVal* args = params->args;
-        Opaque_1405b01f0_s2* s2 = (Opaque_1405b01f0_s2*)(((args[1].type >> 6) & 1) ? *(void**)args[1].val : args[1].val);
-        Opaque_1405b01f0_s1* s1 = (Opaque_1405b01f0_s1*)(((args[0].type >> 6) & 1) ? *(void**)args[0].val : args[0].val);
-        ContentMenu_LogIn(g_ContentMenu, s1, s2);
+        Opaque_1405b01f0_s2* secondText = (Opaque_1405b01f0_s2*)(((args[1].type >> 6) & 1) ? *(void**)args[1].val : args[1].val);
+        Opaque_1405b01f0_s1* firstText = (Opaque_1405b01f0_s1*)(((args[0].type >> 6) & 1) ? *(void**)args[0].val : args[0].val);
+        ContentMenu_LogIn(g_ContentMenu, firstText, secondText);
         break;
     }
     case 21:
@@ -734,6 +735,7 @@ void ModManagerMenu::Call(void* params__p) {
 }
 
 // sub_1405b0cc0  name: ModManagerMenu::AdvanceMovie  // src: COMMONLIB (vtable slot 0x5: void AdvanceMovie(float a_interval, std::uint32_t a_currentTime) override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1405b0cc0: VKB text-entry state update; conditionally dispatches onVKBTextEntered and related hooks.
 char ModManagerMenu::AdvanceMovie_1405b0cc0(float interval, unsigned int currentTime) {
     SKD_FN(1405b0cc0);
@@ -769,25 +771,25 @@ char ModManagerMenu::AdvanceMovie_1405b0cc0(float interval, unsigned int current
             const char* hookName = str_Empty_19;  // src: GUESS (low) (defaults to DAT_141b58020 unless DAT_1432111f8 is set)
             if (g_ReleaseStaticBuffer_pBSStr)
                 hookName = g_ReleaseStaticBuffer_pBSStr;
-            // splitlocal_fix: retail stack record rsp+0x48..0x54 {v3 +0x0, v4 +0x8} as ONE object (were separate locals)
-            alignas(16) unsigned char slf_v3[0x8 + 0x18];  // src: GUESS (low) (stack record backing v3 and v4)
+            // splitlocal_fix: retail stack record rsp+0x48..0x54 {gfxSlot +0x0, gfxFlags +0x8} as ONE object (were separate locals)
+            alignas(16) unsigned char slf_v3[0x8 + 0x18];  // src: GUESS (low) (stack record backing gfxSlot and gfxFlags)
             using slf_v3_t0 = long long;
-            slf_v3_t0& v3 = *reinterpret_cast<slf_v3_t0*>(slf_v3 + 0x8 + 0x0);  // src: GUESS (low) (dispatch record head, passed as target)
-            static_assert(sizeof(slf_v3_t0) <= 0x8, "splitlocal_fix: v3 overruns its retail slot");
+            slf_v3_t0& gfxSlot = *reinterpret_cast<slf_v3_t0*>(slf_v3 + 0x8 + 0x0);  // src: GUESS (low) (dispatch record head, passed as target)
+            static_assert(sizeof(slf_v3_t0) <= 0x8, "splitlocal_fix: gfxSlot overruns its retail slot");
             using slf_v3_t1 = unsigned int;
-            slf_v3_t1& v4 = *reinterpret_cast<slf_v3_t1*>(slf_v3 + 0x8 + 0x8);  // src: GUESS (low) (dispatch flags, bits 6-7 select the hook)
-            static_assert(sizeof(slf_v3_t1) <= 0x4, "splitlocal_fix: v4 overruns its retail slot");
-            v3 = 0;
-            v4 = 4;
+            slf_v3_t1& gfxFlags = *reinterpret_cast<slf_v3_t1*>(slf_v3 + 0x8 + 0x8);  // src: GUESS (low) (dispatch flags, bits 6-7 select the hook)
+            static_assert(sizeof(slf_v3_t1) <= 0x4, "splitlocal_fix: gfxFlags overruns its retail slot");
+            gfxSlot = 0;
+            gfxFlags = 4;
             // GFxValue member +0x10 (retail keeps it in the record; as a separate local the callee read garbage and wrote past the record)
             const char*& dispatchName = *reinterpret_cast<const char**>(slf_v3 + 0x8 + 0x10);  // src: GUESS (low) (copy of hookName passed to the dispatcher)
             dispatchName = hookName;
-            GFxValue_ObjectInterface_Invoke((void**)g_ModManagerMenu_Call_pGFxVal, ((char*)g_ModManagerMenu_Call_ptr), 0, str_onVKBTextEntered, (char*)&v3, 1,
+            GFxValue_ObjectInterface_Invoke((void**)g_ModManagerMenu_Call_pGFxVal, ((char*)g_ModManagerMenu_Call_ptr), 0, str_onVKBTextEntered, (char*)&gfxSlot, 1,
                                             (g_ModManagerMenu_Call_int_2 & 0x8f) == 8);
             ModManager_ClearStateFlags(g_ContentMenu, (char*)8);
-            result = v4 >> 6;
-            if ((v4 >> 6) & 1)
-                GFxValue_ObjectInterface_ObjectRelease((void*)v3, (GFxValue*)&v3, (int*)dispatchName);
+            result = gfxFlags >> 6;
+            if ((gfxFlags >> 6) & 1)
+                GFxValue_ObjectInterface_ObjectRelease((void*)gfxSlot, (GFxValue*)&gfxSlot, (int*)dispatchName);
         }
     }
     return result;

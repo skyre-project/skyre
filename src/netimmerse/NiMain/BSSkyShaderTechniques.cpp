@@ -176,6 +176,7 @@ struct LoadParams {
 }
 
 // sub_14055abc0  name: BSSkyShaderTechniques::GetString  // src: LE_MAP (?GetString@BSSkyShaderTechniques@@YAPBDI@Z, matched by unique string "Clouds")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14055abc0: initializes clouds geometry/node from Nif resource
 // static
 void BSSkyShaderTechniques::GetString(Struct_14055a900* auiIndex /* name src: FO4_PDB */) {
@@ -204,24 +205,24 @@ void BSSkyShaderTechniques::GetString(Struct_14055a900* auiIndex /* name src: FO
         g->unk70 = g_HighProcessData_ctor_float;
         g->unk74 = g_HighProcessData_ctor_float_2;
 
-        BSMultiStreamInstanceTriShape* g2 = auiIndex->unk60;  // src: GUESS (low)
-        _mm_storeu_ps((float*)&g2->local, _mm_loadu_ps((const float*)NiMatrix3_IDENTITY));
-        _mm_storeu_ps(&g2->local.rotate.entry[1][1], _mm_loadu_ps((const float*)g_Sun_Update_float));
-        *(unsigned int*)&g2->local.rotate.entry[2][2] = g_Sun_Update_float_2;
+        BSMultiStreamInstanceTriShape* cloudTriA = auiIndex->unk60;  // src: GUESS (low)
+        _mm_storeu_ps((float*)&cloudTriA->local, _mm_loadu_ps((const float*)NiMatrix3_IDENTITY));
+        _mm_storeu_ps(&cloudTriA->local.rotate.entry[1][1], _mm_loadu_ps((const float*)g_Sun_Update_float));
+        *(unsigned int*)&cloudTriA->local.rotate.entry[2][2] = g_Sun_Update_float_2;
 
-        BSMultiStreamInstanceTriShape* g3 = auiIndex->unk60;  // src: GUESS (low)
-        g3->local.scale = 1.0f;
+        BSMultiStreamInstanceTriShape* cloudTriB = auiIndex->unk60;  // src: GUESS (low)
+        cloudTriB->local.scale = 1.0f;
 
         Struct_14055abc0_src* src = (Struct_14055abc0_src*)spGeomSrc.p;  // src: GUESS (medium)
-        BSMultiStreamInstanceTriShape* g4 = auiIndex->unk60;  // src: GUESS (low)
-        g4->AttachProperty((NiAlphaProperty*)(src->unk120));
+        BSMultiStreamInstanceTriShape* cloudTriC = auiIndex->unk60;  // src: GUESS (low)
+        cloudTriC->AttachProperty((NiAlphaProperty*)(src->unk120));
 
         BSShaderProperty* prop = (BSShaderProperty*)src->unk128;  // src: GUESS (medium)
-        BSMultiStreamInstanceTriShape* g5 = auiIndex->unk60;  // src: GUESS (low)
+        BSMultiStreamInstanceTriShape* cloudTriD = auiIndex->unk60;  // src: GUESS (low)
         if (prop) {
-            prop->SetupGeometry(g5);
+            prop->SetupGeometry(cloudTriD);
         }
-        ((NiPtr<char>*)&g5->shaderProperty)->reset((char*)prop);
+        ((NiPtr<char>*)&cloudTriD->shaderProperty)->reset((char*)prop);
 
         prop->fadeNode = nullptr;
         BSShaderProperty_SetFlags(prop, 0x20, false);

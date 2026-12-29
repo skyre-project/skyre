@@ -378,12 +378,13 @@ int TESShout::GetHighestVariation() {
 }
 
 // sub_140387e60  name: TESShout::GetLowestVariation  // src: FO4_PDB (TESShout::GetLowestVariation, Diaphora partial match (Local affinity, ratio 0.949), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Scans 3 24-byte slots at this+0x60 and returns the index of the first slot with non-null [0] and [1], or 3.
 unsigned int TESShout::GetLowestVariation() {
     SKD_FN(140387e60);
-    const char* a1 = (const char*)this;
+    const char* varHolder = (const char*)this;
     unsigned int idx = 0;
-    const uint64_t* p = reinterpret_cast<const uint64_t*>((const uint64_t*)&((TESShout*)a1)->variations[0].word);
+    const uint64_t* p = reinterpret_cast<const uint64_t*>((const uint64_t*)&((TESShout*)varHolder)->variations[0].word);
     for (s64 i = 0; i < 3; ++i) {
         if (p[0] && ((Struct_140387e60_140387e60*)p)->unk08)
             break;
@@ -412,31 +413,32 @@ void* TESShout::GetSpell(TESWordOfPower* key) {
 }
 
 // sub_1403880c0  name: TESShout::Rumble  // src: FO4_PDB (order: between 140388020 and 140388620; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 261, here 243)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403880c0: select float table row by a1, clamp to [0,1], conditionally dispatch sub_140cee260(0|1, ...)
 // static
 void TESShout::Rumble(int row /* src: GUESS (medium) */) {
     SKD_FN(1403880c0);
     // row 0 = default table, 1 and 2 = alternate rows; anything else leaves zeros
-    float x0 = 0.0f, y1 = 0.0f, y0 = 0.0f, x1 = 0.0f;  // src: GUESS (medium)
+    float bigMotorFreq = 0.0f, y1 = 0.0f, y0 = 0.0f, x1 = 0.0f;  // src: GUESS (medium)
     if (row) {
         if (row == 1) {
-            x0 = fShoutRumbleBigMotorFrequencyV2;
+            bigMotorFreq = fShoutRumbleBigMotorFrequencyV2;
             y0 = fShoutRumbleBigMotorDurationV2;
             x1 = fShoutRumbleSmallMotorFrequencyV2;
             y1 = fShoutRumbleSmallMotorDurationV2;
         } else if (row == 2) {
-            x0 = fShoutRumbleBigMotorFrequencyV3;
+            bigMotorFreq = fShoutRumbleBigMotorFrequencyV3;
             y0 = fShoutRumbleBigMotorDurationV3;
             x1 = fShoutRumbleSmallMotorFrequencyV3;
             y1 = fShoutRumbleSmallMotorDurationV3;
         }
     } else {
-        x0 = fShoutRumbleBigMotorFrequencyV1;
+        bigMotorFreq = fShoutRumbleBigMotorFrequencyV1;
         y0 = fShoutRumbleBigMotorDurationV1;
         x1 = fShoutRumbleSmallMotorFrequencyV1;
         y1 = fShoutRumbleSmallMotorDurationV1;
     }
-    float clampedX0 = x0 > 0.0f ? x0 : 0.0f;  // src: GUESS (medium)
+    float clampedX0 = bigMotorFreq > 0.0f ? bigMotorFreq : 0.0f;  // src: GUESS (medium)
     clampedX0 = clampedX0 < kFloat_1_copy10 ? clampedX0 : kFloat_1_copy10;
     float clampedX1 = x1 > 0.0f ? x1 : 0.0f;  // src: GUESS (medium)
     clampedX1 = clampedX1 < kFloat_1_copy10 ? clampedX1 : kFloat_1_copy10;

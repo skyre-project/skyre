@@ -962,31 +962,31 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
 
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_14090ff70_v45* v45 = (Opaque_14090ff70_v45*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
-        curNewItemList = v45;
-        void* v46 = v45 ? sub_140947110((char*)v45, &this->uiMovie) : 0;
-        *(void**)&this->itemCard = v46;
+        Opaque_14090ff70_v45* cardStorage = (Opaque_14090ff70_v45*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
+        curNewItemList = cardStorage;
+        void* newCard = cardStorage ? sub_140947110((char*)cardStorage, &this->uiMovie) : 0;
+        *(void**)&this->itemCard = newCard;
 
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MenuItemEntry* menuItemEntry = (MenuItemEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
         curNewItemList = menuItemEntry;
-        MenuItemEntry* v48 = (MenuItemEntry*)(menuItemEntry ? PlayerInfoUpdater_ctor(menuItemEntry, &this->uiMovie) : 0);
-        *(void**)&this->bottomBar = v48;
+        MenuItemEntry* newBottomBar = (MenuItemEntry*)(menuItemEntry ? PlayerInfoUpdater_ctor(menuItemEntry, &this->uiMovie) : 0);
+        *(void**)&this->bottomBar = newBottomBar;
 
-        GFxVal v59;
-        v59.obj = 0;
+        GFxVal npcModeFlag;
+        npcModeFlag.obj = 0;
         bool npcMode = (uint32_t)((ContainerMenu_eMode)-2) <= 1;
-        v59.type = 2;
-        *(uint8_t*)&v59.val = npcMode;
-        GFxValue_ObjectInterface_SetMember((void**)this->root.objectInterface, (char*)this->root.value, "bNPCMode", &v59, (this->root.type & 0x8F) == 8);
+        npcModeFlag.type = 2;
+        *(uint8_t*)&npcModeFlag.val = npcMode;
+        GFxValue_ObjectInterface_SetMember((void**)this->root.objectInterface, (char*)this->root.value, "bNPCMode", &npcModeFlag, (this->root.type & 0x8F) == 8);
         ContainerMenu_SetCategoriesList(this);
         ContainerMenu_RefreshItemList_12a80(this);
         this->UpdatePlayerInfo();
         if (*(uint8_t*)&this->pcControlsReady) {
             GFxValue_ObjectInterface_Invoke((void**)this->root.objectInterface, (char*)this->root.value, 0, "ShowItemsList", 0, 0, (this->root.type & 0x8F) == 8);
         }
-        v59.Clear();
+        npcModeFlag.Clear();
         listValue.ReleaseDtor();
         break;
     }
@@ -995,20 +995,20 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
             char* arrayField = 0;
             BSPointerHandleManagerInterface_GetSmartPointer(&(ContainerMenu_hContainerRef), &arrayField);
             Struct_14090ff70_v30* savedArrayField = (Struct_14090ff70_v30*)arrayField;
-            char* v31 = 0;
+            char* targetRef = 0;
             if (savedArrayField && savedArrayField->unk1A == 0x3E)
-                v31 = (char*)savedArrayField;
+                targetRef = (char*)savedArrayField;
             for (uint32_t i = 0; i < this->plantedPoisons.size; ++i) {
                 char** arr = (char**)this->plantedPoisons.data;
-                Struct_14090ff70_v30* v34 = (Struct_14090ff70_v30*)arr[i];
-                if (v34 && v34->unk1A == 0x2E && v31 &&
-                    ((unsigned char (*)(char*))(*(const AlchemyItem_vtbl**)((char*)v34))->IsPoison)((char*)v34)) {  // class: GUESS (confidence: medium) (read, not recorded)
+                Struct_14090ff70_v30* poisonItem = (Struct_14090ff70_v30*)arr[i];
+                if (poisonItem && poisonItem->unk1A == 0x2E && targetRef &&
+                    ((unsigned char (*)(char*))(*(const AlchemyItem_vtbl**)((char*)poisonItem))->IsPoison)((char*)poisonItem)) {  // class: GUESS (confidence: medium) (read, not recorded)
                     PlayerCharacter* player = (PlayerCharacter*)g_pPlayer;
-                    Opaque_14090ff70_v35* v35 = (Opaque_14090ff70_v35*)((long long* (*)(char*, uint32_t))(*(const PlayerCharacter_vtbl**)(player))->GetMagicCaster)((char*)player, 3);
-                    MagicCaster_ProcessQuickRelease((long long*)v35, (long long*)v34, (long long*)v31, 0, 0);
-                    uint64_t v90;
+                    Opaque_14090ff70_v35* magicCaster = (Opaque_14090ff70_v35*)((long long* (*)(char*, uint32_t))(*(const PlayerCharacter_vtbl**)(player))->GetMagicCaster)((char*)player, 3);
+                    MagicCaster_ProcessQuickRelease((long long*)magicCaster, (long long*)poisonItem, (long long*)targetRef, 0, 0);
+                    uint64_t removeResult;
                     ((void (*)(char*, unsigned long long*, char*, unsigned int, unsigned int, void*, void*, void*, void*))(*(const TESObjectREFR_vtbl**)((char*)savedArrayField))->RemoveItem)(  // class: GUESS (confidence: medium) (read, not recorded)
-                        (char*)savedArrayField, &v90, (char*)v34, 1, 0, 0, 0, 0, 0);
+                        (char*)savedArrayField, &removeResult, (char*)poisonItem, 1, 0, 0, 0, 0, 0);
                 }
             }
             if (savedArrayField) {
@@ -1039,9 +1039,9 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
         }
         ItemCard* itemCard = this->itemCard;
         if (itemCard) {
-            uint64_t v39 = (uint64_t)itemCard->view;
-            if (v39)
-                ((GFxMovieView*)v39)->vtbl->Release((GFxMovieView*)v39);  // class: GUESS (confidence: medium) (read, not recorded)
+            uint64_t cardView = (uint64_t)itemCard->view;
+            if (cardView)
+                ((GFxMovieView*)cardView)->vtbl->Release((GFxMovieView*)cardView);  // class: GUESS (confidence: medium) (read, not recorded)
             FreeBlockAndNull((void**)&itemCard->shoutRecoveryText);
             FreeBlockAndNull((void**)&itemCard->infoText);
             ((GFxVal*)itemCard)->Clear();
@@ -1055,13 +1055,13 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
         break;
     }
     case 7: {
-        Struct_14090ff70_v20* v20 = (Struct_14090ff70_v20*)*(char**)&msg->data;
-        if (v20) {
-            uint64_t v21 = v20->unk18;
+        Struct_14090ff70_v20* eventInfo = (Struct_14090ff70_v20*)*(char**)&msg->data;
+        if (eventInfo) {
+            uint64_t eventId = eventInfo->unk18;
             Inventory3DManager* mgr = g_pInventory3DManager;
             UserEvents* idata = (UserEvents*)g_pUserEvents;
-            if (v21 == (uint64_t)idata->itemZoom.data ||
-                (v21 == (uint64_t)idata->cancel.data && mgr->zoomDistance == 0.0f && mgr->zoomProgress == kFloat_1_copy10)) {
+            if (eventId == (uint64_t)idata->itemZoom.data ||
+                (eventId == (uint64_t)idata->cancel.data && mgr->zoomDistance == 0.0f && mgr->zoomProgress == kFloat_1_copy10)) {
                 if (Inventory3DManager_ToggleItemZoom((char*)mgr)) {
                     FxArgs0 args;
                     args.vtbl = vtbl_14196f560;
@@ -1073,8 +1073,8 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
                 }
                 idata = (UserEvents*)g_pUserEvents;
             }
-            uint64_t v24 = v20->unk18;
-            if (v24 == (uint64_t)idata->leftEquip.data) {
+            uint64_t eventKey = eventInfo->unk18;
+            if (eventKey == (uint64_t)idata->leftEquip.data) {
                 FxArgs1 args;
                 args.vtbl = vtbl_14196f5d8;
                 EHVectorConstructorIterator(args.vals, 0x18, 2, (void(__cdecl*)(void*))GFxValue_ctor_75550, (void(__cdecl*)(void*))GFxValue_Release);
@@ -1093,7 +1093,7 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
                 tmp.ReleaseDtor();
                 FxValue_AssignAndInvokeCall(this->uiMovie, "AttemptEquip", (Provider*)&args, 0);
                 CRT_EHVectorDestructorIterator(args.vals, 0x18, 2, (void (*)(void*))GFxValue_Release);
-            } else if (v24 == (uint64_t)idata->rightEquip.data) {
+            } else if (eventKey == (uint64_t)idata->rightEquip.data) {
                 FxArgs1 args;
                 args.vtbl = vtbl_14196f5d8;
                 EHVectorConstructorIterator(args.vals, 0x18, 2, (void(__cdecl*)(void*))GFxValue_ctor_75550, (void(__cdecl*)(void*))GFxValue_Release);
@@ -1112,14 +1112,14 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
                 tmp.ReleaseDtor();
                 FxValue_AssignAndInvokeCall(this->uiMovie, "AttemptEquip", (Provider*)&args, 0);
                 CRT_EHVectorDestructorIterator(args.vals, 0x18, 2, (void (*)(void*))GFxValue_Release);
-            } else if (v24 == (uint64_t)idata->xButton.data) {
+            } else if (eventKey == (uint64_t)idata->xButton.data) {
                 FxArgs0 args;
                 args.vtbl = vtbl_14196f560;
                 EHVectorConstructorIterator(args.vals, 0x18, 1, (void(__cdecl*)(void*))GFxValue_ctor_75550, (void(__cdecl*)(void*))GFxValue_Release);
                 args.count = 1;
                 FxValue_AssignAndInvokeCall(this->uiMovie, "XButtonPress", (Provider*)&args, 0);
                 CRT_EHVectorDestructorIterator(args.vals, 0x18, 1, (void (*)(void*))GFxValue_Release);
-            } else if (v24 == (uint64_t)idata->yButton.data) {
+            } else if (eventKey == (uint64_t)idata->yButton.data) {
                 GFxVal presult;
                 presult.obj = 0;
                 presult.type = 0;
@@ -1132,17 +1132,17 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
         break;
     }
     case 8: {
-        Struct_14090ff70_v8* v8 = (Struct_14090ff70_v8*)*(char**)&msg->data;
-        if (!v8)
+        Struct_14090ff70_v8* updateInfo = (Struct_14090ff70_v8*)*(char**)&msg->data;
+        if (!updateInfo)
             break;
-        uint32_t unk10 = v8->unk10;
+        uint32_t unk10 = updateInfo->unk10;
         if (unk10 != hPlayer && unk10 != (ContainerMenu_hContainerRef))
             break;
-        uint64_t unk18 = (uint64_t)v8->unk18;
+        uint64_t unk18 = (uint64_t)updateInfo->unk18;
         if (!unk18) {
             ContainerMenu_RefreshItemList_12a80(this);
             this->UpdatePlayerInfo();
-            if (v8->unk10 == hPlayer) {
+            if (updateInfo->unk10 == hPlayer) {
                 if (AIProcess_GetUpdate3DModelFlag((long long)((PlayerCharacter*)g_pPlayer)->currentProcess)) {
                     AIProcess_Update3DModel_Impl((long long)((PlayerCharacter*)g_pPlayer)->currentProcess, (long long*)(*(PlayerCharacter**)&g_pPlayer));
                     if (strTakeAllTheThings)
@@ -1152,29 +1152,29 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
             }
             break;
         }
-        u64 v65 = unk18;
+        u64 updatedForm = unk18;
         Struct_14090ff70_v11* unk60 = (Struct_14090ff70_v11*)&this->updatedObjects;
-        if (!BSTArray_BinarySearch_U64(unk60, &v65)) {
+        if (!BSTArray_BinarySearch_U64(unk60, &updatedForm)) {
             uint32_t innerIndex = 0xFFFFFFFF;
-            int v13 = unk60->unk10;
-            if (!v13) {
+            int itemCount = unk60->unk10;
+            if (!itemCount) {
                 innerIndex = 0;
                 goto insert_item;
             }
-            int v14 = 0;
-            int v15 = v13 - 1;
-            if (v15 >= 0) {
+            int low = 0;
+            int high = itemCount - 1;
+            if (high >= 0) {
                 while (innerIndex == 0xFFFFFFFF) {
-                    int v16 = v14 + ((v15 - v14) >> 1);
-                    uint64_t elem = ((uint64_t*)unk60->unk00)[v16];
+                    int mid = low + ((high - low) >> 1);
+                    uint64_t elem = ((uint64_t*)unk60->unk00)[mid];
                     if (unk18 > elem) {
-                        v14 = v16 + 1;
+                        low = mid + 1;
                     } else if (unk18 >= elem) {
-                        innerIndex = v16;
+                        innerIndex = mid;
                     } else {
-                        v15 = v16 - 1;
+                        high = mid - 1;
                     }
-                    if (v14 > v15) {
+                    if (low > high) {
                         if (innerIndex != 0xFFFFFFFF)
                             goto insert_item;
                         goto check_v14;
@@ -1183,23 +1183,23 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
                 goto insert_item;
             }
         check_v14:
-            innerIndex = v14;
-            if (v14 != -1) {
+            innerIndex = low;
+            if (low != -1) {
             insert_item:
-                void* v82[2];
-                v82[0] = vtbl_1417e16e8;
-                v82[1] = unk60;
-                if (BSTArrayBase_InsertUninitialized((unsigned*)&unk60->unk10, v82, (char*)unk60->unk00, unk60->unk08, innerIndex, 8)) {
+                void* allocFunctor[2];
+                allocFunctor[0] = vtbl_1417e16e8;
+                allocFunctor[1] = unk60;
+                if (BSTArrayBase_InsertUninitialized((unsigned*)&unk60->unk10, allocFunctor, (char*)unk60->unk00, unk60->unk08, innerIndex, 8)) {
                     ((uint64_t*)unk60->unk00)[innerIndex] = unk18;
                 }
             }
         }
-        if (v8->unk10 == hPlayer) {
-            TESForm* form = (TESForm*)v8->unk18;
+        if (updateInfo->unk10 == hPlayer) {
+            TESForm* form = (TESForm*)updateInfo->unk18;
             if (form->formType == FormType::kArmor) {
-                unsigned int v18 = TESObjectREFR_GetRaceShieldBipedObject((char*)(*(PlayerCharacter**)&g_pPlayer));
+                unsigned int shieldSlot = TESObjectREFR_GetRaceShieldBipedObject((char*)(*(PlayerCharacter**)&g_pPlayer));
                 BGSBipedObjectForm* bipedModel = form->GetBipedModel();
-                if (bipedModel->FillsBipedSlot(v18)) {
+                if (bipedModel->FillsBipedSlot(shieldSlot)) {
                     if ((((PlayerCharacter*)(*(PlayerCharacter**)&g_pPlayer))->actorState2.weaponState & 0xE0u) >= 0x60)
                         strTakeAllTheThings = 1;
                 }
@@ -1208,64 +1208,64 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
         break;
     }
     case 12: {
-        BSUIMessageData* v4 = (BSUIMessageData*)msg->data;
-        if (v4) {
-            double userEventIndex = sub_140942450(&v4->str);
-            uint8_t v7 = 1;
-            uint64_t v6 = ((Struct_14090ff70_v4*)v4)->unk10;
-            if (v6 == g_strAll) {
-                v7 = ItemMenu_InvokeSelectCategory(&this->root, 0.0);
-                Menu_SendUserEvent(&v4->fixedStr, v7);
+        BSUIMessageData* uiMessageInfo = (BSUIMessageData*)msg->data;
+        if (uiMessageInfo) {
+            double userEventIndex = sub_140942450(&uiMessageInfo->str);
+            uint8_t isHandled = 1;
+            uint64_t eventName = ((Struct_14090ff70_v4*)uiMessageInfo)->unk10;
+            if (eventName == g_strAll) {
+                isHandled = ItemMenu_InvokeSelectCategory(&this->root, 0.0);
+                Menu_SendUserEvent(&uiMessageInfo->fixedStr, isHandled);
             } else if (userEventIndex >= kDouble_1 && userEventIndex <= kDouble_9) {
                 double arg = ((ContainerMenu_eMode) == 3) ? userEventIndex : 0.0;
-                v7 = ItemMenu_InvokeSelectCategory(&this->root, arg);
-                Menu_SendUserEvent(&v4->fixedStr, v7);
+                isHandled = ItemMenu_InvokeSelectCategory(&this->root, arg);
+                Menu_SendUserEvent(&uiMessageInfo->fixedStr, isHandled);
             } else if (userEventIndex >= kDouble_11 && userEventIndex <= kDouble_20) {
                 double arg = ((ContainerMenu_eMode) == 3) ? 0.0 : (userEventIndex + kDouble_Neg9);
-                v7 = ItemMenu_InvokeSelectCategory(&this->root, arg);
-                Menu_SendUserEvent(&v4->fixedStr, v7);
-            } else if (v6 == ((uint64_t)g_pInterfaceStrings->closeMenu.data)) {
+                isHandled = ItemMenu_InvokeSelectCategory(&this->root, arg);
+                Menu_SendUserEvent(&uiMessageInfo->fixedStr, isHandled);
+            } else if (eventName == ((uint64_t)g_pInterfaceStrings->closeMenu.data)) {
                 g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->containerMenu, 3, 0);
-                Menu_SendUserEvent(&v4->fixedStr, v7);
-            } else if (v6 == g_strSortABC_2) {
+                Menu_SendUserEvent(&uiMessageInfo->fixedStr, isHandled);
+            } else if (eventName == g_strSortABC_2) {
                 this->sortType = (this->sortType == 1) + 1;
                 ContainerMenu_RefreshItemList_12a80(this);
-                Menu_SendUserEvent(&v4->fixedStr, v7);
-            } else if (v6 == g_strSortWeight_2) {
+                Menu_SendUserEvent(&uiMessageInfo->fixedStr, isHandled);
+            } else if (eventName == g_strSortWeight_2) {
                 this->sortType = (this->sortType != 4) + 3;
                 ContainerMenu_RefreshItemList_12a80(this);
-                Menu_SendUserEvent(&v4->fixedStr, v7);
-            } else if (v6 == g_strSortValue_2) {
+                Menu_SendUserEvent(&uiMessageInfo->fixedStr, isHandled);
+            } else if (eventName == g_strSortValue_2) {
                 this->sortType = (this->sortType != 6) + 5;
                 ContainerMenu_RefreshItemList_12a80(this);
-                Menu_SendUserEvent(&v4->fixedStr, v7);
+                Menu_SendUserEvent(&uiMessageInfo->fixedStr, isHandled);
             } else {
-                u64 c0 = g_strLoot;
-                if (v6 == (uint64_t)((UserEvents*)g_pUserEvents)->takeAll.data || v6 == c0) {
+                u64 lootName = g_strLoot;
+                if (eventName == (uint64_t)((UserEvents*)g_pUserEvents)->takeAll.data || eventName == lootName) {
                     if ((ContainerMenu_eMode) != 2) {
-                        this->TransferAllItems(v6 == c0);
+                        this->TransferAllItems(eventName == lootName);
                     }
-                    Menu_SendUserEvent(&v4->fixedStr, v7);
-                } else if (v6 == g_strLootLimit0) {
+                    Menu_SendUserEvent(&uiMessageInfo->fixedStr, isHandled);
+                } else if (eventName == g_strLootLimit0) {
                     fPackratRatio_Interface = kFloat_Max;
-                    Menu_SendUserEvent(&v4->fixedStr, v7);
-                } else if (v6 == g_strLootLimit5) {
+                    Menu_SendUserEvent(&uiMessageInfo->fixedStr, isHandled);
+                } else if (eventName == g_strLootLimit5) {
                     fPackratRatio_Interface = kFloat_5_copy2;
-                    Menu_SendUserEvent(&v4->fixedStr, v7);
-                } else if (v6 == g_strLootLimit10) {
+                    Menu_SendUserEvent(&uiMessageInfo->fixedStr, isHandled);
+                } else if (eventName == g_strLootLimit10) {
                     fPackratRatio_Interface = kFloat_10;
-                    Menu_SendUserEvent(&v4->fixedStr, v7);
-                } else if (v6 == g_strLootLimit25) {
+                    Menu_SendUserEvent(&uiMessageInfo->fixedStr, isHandled);
+                } else if (eventName == g_strLootLimit25) {
                     fPackratRatio_Interface = kFloat_25;
-                    Menu_SendUserEvent(&v4->fixedStr, v7);
-                } else if (v6 == g_strLootLimit50) {
+                    Menu_SendUserEvent(&uiMessageInfo->fixedStr, isHandled);
+                } else if (eventName == g_strLootLimit50) {
                     fPackratRatio_Interface = kFloat_50;
-                    Menu_SendUserEvent(&v4->fixedStr, v7);
-                } else if (v6 == g_strLootLimit100) {
+                    Menu_SendUserEvent(&uiMessageInfo->fixedStr, isHandled);
+                } else if (eventName == g_strLootLimit100) {
                     fPackratRatio_Interface = kFloat_100;
-                    Menu_SendUserEvent(&v4->fixedStr, v7);
+                    Menu_SendUserEvent(&uiMessageInfo->fixedStr, isHandled);
                 } else {
-                    Menu_SendUserEvent(&v4->fixedStr, v7);
+                    Menu_SendUserEvent(&uiMessageInfo->fixedStr, isHandled);
                 }
             }
         }
@@ -1485,12 +1485,13 @@ long long ContainerMenu::QuantitySliderOpen(FxDelegateArgs* self /* src: GUESS (
 }
 
 // sub_1409120d0  name: ContainerMenu::TransferItem  // src: LE_MAP (?TransferItem@ContainerMenu@@QAE_NPBVItemChange@@I_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409120d0: container item transfer / equip handler
 bool ContainerMenu::TransferItem(ContainerItemEntry* entry /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */, bool fromContainer /* src: GUESS (low) */) {
     SKD_FN(1409120d0);
-    RefGuard_1409120d0 g1{nullptr};
-    BSPointerHandleManagerInterface_GetSmartPointer(&ContainerMenu_hContainerRef, &g1.p);
-    TESObjectREFR* refr = (TESObjectREFR*)(g1.p);  // src: GUESS (medium) (target ref from handle)
+    RefGuard_1409120d0 refGuard{nullptr};
+    BSPointerHandleManagerInterface_GetSmartPointer(&ContainerMenu_hContainerRef, &refGuard.p);
+    TESObjectREFR* refr = (TESObjectREFR*)(refGuard.p);  // src: GUESS (medium) (target ref from handle)
     bool result = refr != nullptr;  // src: GUESS (medium) (success flag returned)
     bool resultSaved = result;  // src: GUESS (low) (copy of result for later paths)
     if (!refr)
@@ -1608,11 +1609,11 @@ bool ContainerMenu::TransferItem(ContainerItemEntry* entry /* src: GUESS (medium
                         void* entryCopy = entry->boundObject;  // src: GUESS (low) (saved entry for list insert)
                         void* entryCopyPtr = entryCopy;  // src: GUESS (low) (alias of entryCopy)
                         if (entryCopy) {
-                            RefGuard_1409120d0 g2{nullptr};
-                            BSPointerHandleManagerInterface_GetSmartPointer(&ContainerMenu_hContainerRef, &g2.p);
+                            RefGuard_1409120d0 handlerGuard{nullptr};
+                            BSPointerHandleManagerInterface_GetSmartPointer(&ContainerMenu_hContainerRef, &handlerGuard.p);
                             float damage = 0.0f;  // src: GUESS (low) (float out-param)
-                            Opaque_1409120d0_v38* v38 = (Opaque_1409120d0_v38*)g2.p;
-                            BGSEntryPoint_HandleEntryPoint(0x54, (Obj*)((*(PlayerCharacter**)&g_pPlayer)), (char*)v38, entryCopy, &damage);
+                            Opaque_1409120d0_v38* containerRef = (Opaque_1409120d0_v38*)handlerGuard.p;
+                            BGSEntryPoint_HandleEntryPoint(0x54, (Obj*)((*(PlayerCharacter**)&g_pPlayer)), (char*)containerRef, entryCopy, &damage);
                             if (damage > 0.0f) {
                                 unsigned int slot;  // src: GUESS (low) (allocated slot index)
                                 {
@@ -1723,12 +1724,13 @@ void ContainerMenu::UpdateItem3D() {
 }
 
 // sub_140912a80  name: ContainerMenu::RefreshItemList  // src: GUESS (confidence: medium) (rebuilds item list from player and container, sorts by sortType, invokes InvalidateListData on movie)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140912a80: BarterMenu item list refresh, sort, and Scaleform InvalidateListData invoke
 void ContainerMenu::RefreshItemList() {
     SKD_FN(140912a80);
-    ContainerMenu* a1 = (ContainerMenu*)this;
-    if (a1->updatedObjects.size != 0) {
-        sub_140913150(a1);
+    ContainerMenu* menu = (ContainerMenu*)this;
+    if (menu->updatedObjects.size != 0) {
+        sub_140913150(menu);
     } else {
         RefGuard_140912a80 refGuard;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer(&ContainerMenu_hContainerRef, &refGuard.p);
@@ -1755,32 +1757,32 @@ void ContainerMenu::RefreshItemList() {
             ctx.invFlag = 0;
         }
 
-        ItemList_ClearItems((char*)a1->itemList);
+        ItemList_ClearItems((char*)menu->itemList);
         ctx.isContainer = 0;
         Opaque_140912a80_pPlayer* pPlayer = (Opaque_140912a80_pPlayer*)TESObjectREFR_GetInventoryChanges(g_pPlayer);  // src: GUESS (medium)
-        sub_140913eb0((*(void**)&a1->itemList), (void**)pPlayer, &ctx);
+        sub_140913eb0((*(void**)&menu->itemList), (void**)pPlayer, &ctx);
         ctx.isContainer = 1;
         InventoryChanges* pCont = TESObjectREFR_MakeInventoryChanges((long long)refForm);  // src: GUESS (medium)
-        sub_140913eb0((*(void**)&a1->itemList), pCont, &ctx);
+        sub_140913eb0((*(void**)&menu->itemList), pCont, &ctx);
     }
 
-    ContainerMenu_UpdateDroppedItems(a1);
-    if (a1->updatedObjects.data != nullptr) {
-        BSTArrayHeapAllocator_Deallocate(&a1->updatedObjects.data);
-        a1->updatedObjects.size = 0;
+    ContainerMenu_UpdateDroppedItems(menu);
+    if (menu->updatedObjects.data != nullptr) {
+        BSTArrayHeapAllocator_Deallocate(&menu->updatedObjects.data);
+        menu->updatedObjects.size = 0;
     }
 
-    int sortType = (*(int*)&a1->sortType);  // src: GUESS (medium)
+    int sortType = (*(int*)&menu->sortType);  // src: GUESS (medium)
     switch (sortType) {
     case 0: {
         Temp56 temp56;  // src: GUESS (low)
-        ItemList_Update_ByFilter((*(void**)&a1->itemList), temp56.buf);
+        ItemList_Update_ByFilter((*(void**)&menu->itemList), temp56.buf);
         break;
     }
     case 1:
     case 2: {
         bool sortDesc = (sortType != 2);  // src: GUESS (low)
-        ItemList_140912a80* itemList = (ItemList_140912a80*)a1->itemList;  // src: GUESS (medium)
+        ItemList_140912a80* itemList = (ItemList_140912a80*)menu->itemList;  // src: GUESS (medium)
         GFxValue_ObjectInterface_RemoveElements(itemList->unk20, itemList->unk30, 0, -1);
         unsigned int n = itemList->count;  // src: GUESS (low)
         if (n > 1) {
@@ -1802,7 +1804,7 @@ void ContainerMenu::RefreshItemList() {
     case 3:
     case 4: {
         bool sortDesc = (sortType != 4);  // src: GUESS (low)
-        ItemList_140912a80* itemList = (ItemList_140912a80*)a1->itemList;  // src: GUESS (medium)
+        ItemList_140912a80* itemList = (ItemList_140912a80*)menu->itemList;  // src: GUESS (medium)
         GFxValue_ObjectInterface_RemoveElements(itemList->unk20, itemList->unk30, 0, -1);
         unsigned int n = itemList->count;  // src: GUESS (low)
         char** first = n ? itemList->items : nullptr;  // src: GUESS (low)
@@ -1838,7 +1840,7 @@ void ContainerMenu::RefreshItemList() {
     case 5:
     case 6: {
         bool sortDescAlt = (sortType != 6);  // src: GUESS (low)
-        ItemList_140912a80* itemList = (ItemList_140912a80*)a1->itemList;  // src: GUESS (medium)
+        ItemList_140912a80* itemList = (ItemList_140912a80*)menu->itemList;  // src: GUESS (medium)
         GFxValue_ObjectInterface_RemoveElements(itemList->unk20, itemList->unk30, 0, -1);
         unsigned int n = itemList->count;  // src: GUESS (low)
         char** first = n ? itemList->items : nullptr;  // src: GUESS (low)
@@ -1883,11 +1885,11 @@ void ContainerMenu::RefreshItemList() {
     filterArg.isMode3 = (ContainerMenu_eMode == 3);
     filterArg.handle = ContainerMenu_hContainerRef;
 
-    ItemList_140912a80* v32 = (ItemList_140912a80*)a1->itemList;  // src: GUESS (low)
-    if (!v32->flag50) {
-        unsigned int n = v32->count;
+    ItemList_140912a80* enabledList = (ItemList_140912a80*)menu->itemList;  // src: GUESS (low)
+    if (!enabledList->flag50) {
+        unsigned int n = enabledList->count;
         if (n) {
-            char** it = v32->items;
+            char** it = enabledList->items;
             for (char** end = it + n; it != end; ++it) {
                 if ((unsigned int)ItemList_SetEntryEnabled((char*)&visitor, *it) != 1)
                     break;
@@ -1895,17 +1897,17 @@ void ContainerMenu::RefreshItemList() {
         }
     }
 
-    ItemList_140912a80* v36 = (ItemList_140912a80*)a1->itemList;  // src: GUESS (low)
-    if (!v36->flag50) {
-        ItemList_SetStealingFlags((char*)&v36->items, (char*)&filterArg);
+    ItemList_140912a80* stealList = (ItemList_140912a80*)menu->itemList;  // src: GUESS (low)
+    if (!stealList->flag50) {
+        ItemList_SetStealingFlags((char*)&stealList->items, (char*)&filterArg);
     }
 
     Temp57 temp57;  // src: GUESS (low)
-    ItemList_140912a80* v37 = (ItemList_140912a80*)a1->itemList;  // src: GUESS (low)
-    if (!v37->flag50) {
-        unsigned int n = v37->count;
+    ItemList_140912a80* classList = (ItemList_140912a80*)menu->itemList;  // src: GUESS (low)
+    if (!classList->flag50) {
+        unsigned int n = classList->count;
         if (n) {
-            char** it = v37->items;
+            char** it = classList->items;
             for (char** end = it + n; it != end; ++it) {
                 if ((unsigned int)BestInClass_AddItem((long long)temp57.buf, (long long)*it) != 1)
                     break;
@@ -1914,11 +1916,11 @@ void ContainerMenu::RefreshItemList() {
     }
     BestInClassEquipment_MarkItems(temp57.buf);
 
-    if (!(*(unsigned char*)&a1->pcControlsReady)) {
-        ItemList_FindSelectedItem(&a1->rememberedSelection, &a1->uiMovie, (*(void**)&a1->itemList));
+    if (!(*(unsigned char*)&menu->pcControlsReady)) {
+        ItemList_FindSelectedItem(&menu->rememberedSelection, &menu->uiMovie, (*(void**)&menu->itemList));
     }
 
-    ItemList_140912a80* v41 = (ItemList_140912a80*)a1->itemList;  // src: GUESS (low)
+    ItemList_140912a80* refreshList = (ItemList_140912a80*)menu->itemList;  // src: GUESS (low)
     Provider_140912a80 prov;  // src: GUESS (medium)
     prov.vtbl = vtbl_14196f560;
     EHVectorConstructorIterator(
@@ -1928,7 +1930,7 @@ void ContainerMenu::RefreshItemList() {
         (void(__cdecl*)(void*))GFxValue_ctor_75550,
         (void(__cdecl*)(void*))GFxValue_Release);
     prov.count = 1;
-    ((void (*)(void* ctx, const char* val, Provider_140912a80* prov, void* unused))FxValue_AssignAndInvokeCall)(v41->movieView, "InvalidateListData", &prov, nullptr);
+    ((void (*)(void* ctx, const char* val, Provider_140912a80* prov, void* unused))FxValue_AssignAndInvokeCall)(refreshList->movieView, "InvalidateListData", &prov, nullptr);
     CRT_EHVectorDestructorIterator(prov.args, 0x18, 1, (void (*)(void*))GFxValue_Release);
 }
 
@@ -1974,21 +1976,22 @@ long long ContainerMenu::AttemptPickpocket() {
 }
 
 // sub_140913150  name: ContainerMenu::UpdatePickpocketItems  // src: GUESS (confidence: low) (both inventories of the menu: refresh each item sub_140903920, then sub_140913fe0 for the player's and the container's entry with the detection level of the owner)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140913150: for every list of the menu (+0x60, count +0x70): sub_140903920, then sub_140913fe0 with the entry of the
 // player (flag 0) and of the target reference DAT_143256180 (flag 1).
 // Read line by line against the retail asm (2026-11-25); it was a trap stub.
 void ContainerMenu::UpdatePickpocketItems() {
     SKD_FN(140913150);
     uint32_t count0 = this->updatedObjects.size;
-    __int64* it0 = count0 ? (long long*)this->updatedObjects.data : nullptr;
+    __int64* removeCursor = count0 ? (long long*)this->updatedObjects.data : nullptr;
     for (;;) {
         uint32_t c = this->updatedObjects.size;
         __int64* end = c ? ((long long*)this->updatedObjects.data + c) : nullptr;
-        if (it0 == end)
+        if (removeCursor == end)
             break;
-        __int64 val = *it0;
+        __int64 val = *removeCursor;
         ItemList_RemoveItems(this->itemList, &val);
-        ++it0;
+        ++removeCursor;
     }
 
     TESObjectREFR* rawRef = nullptr;
@@ -2020,18 +2023,18 @@ void ContainerMenu::UpdatePickpocketItems() {
     }
 
     uint32_t count1 = this->updatedObjects.size;
-    void** it1 = count1 ? this->updatedObjects.items : nullptr;
+    void** entryCursor = count1 ? this->updatedObjects.items : nullptr;
     for (;;) {
         uint32_t c = this->updatedObjects.size;
         void** end = c ? (this->updatedObjects.items + c) : nullptr;
-        if (it1 == end)
+        if (entryCursor == end)
             break;
         ctx.flag0 = 0;
-        InventoryChanges* id0 = (InventoryChanges*)((void* (*)(char* a))TESObjectREFR_GetInventoryChanges)(g_pPlayer);  // src: GUESS (low)
-        ProcessFilteredOwnerEntries(this->itemList, id0, *it1, &ctx);
+        InventoryChanges* playerChanges = (InventoryChanges*)((void* (*)(char* a))TESObjectREFR_GetInventoryChanges)(g_pPlayer);  // src: GUESS (low)
+        ProcessFilteredOwnerEntries(this->itemList, playerChanges, *entryCursor, &ctx);
         ctx.flag0 = 1;
-        InventoryChanges* id1 = (InventoryChanges*)((void* (*)(char* a))TESObjectREFR_GetInventoryChanges)((char*)ref);  // src: GUESS (low)
-        ProcessFilteredOwnerEntries(this->itemList, id1, *it1, &ctx);
-        ++it1;
+        InventoryChanges* refChanges = (InventoryChanges*)((void* (*)(char* a))TESObjectREFR_GetInventoryChanges)((char*)ref);  // src: GUESS (low)
+        ProcessFilteredOwnerEntries(this->itemList, refChanges, *entryCursor, &ctx);
+        ++entryCursor;
     }
 }

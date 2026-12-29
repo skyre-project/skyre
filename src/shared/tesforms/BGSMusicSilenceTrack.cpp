@@ -41,16 +41,17 @@ char BGSMusicSilenceTrack::Load_1403259f0(TESFile* mod) {
 }
 
 // sub_140325a90  name: BGSMusicSilenceTrack::DoUpdate  // src: COMMONLIB (vtable slot 0x1: void DoUpdate(void) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140325a90: poll vfunc[8]; if it returns 1 and GetTickCount()-stamp(+0x28) > timeout(+0x20*1000), set state(+8)=4.
 __int64 BGSMusicSilenceTrack::DoUpdate_140325a90() {
     SKD_FN(140325a90);
-    unsigned v2 = (unsigned)(long long)(this->duration * 1000.0f);
+    unsigned timeoutMs = (unsigned)(long long)(this->duration * 1000.0f);
     int r = ((int (*)(void*))(*(const BGSMusicSilenceTrack_vtbl**)this)->GetMusicStatus)(this);
     if (r == 1) {
-        u64 v4 = (unsigned long long)GetTickCount() - this->playTime;
-        if (v4 > v2)
+        u64 elapsedMs = (unsigned long long)GetTickCount() - this->playTime;
+        if (elapsedMs > timeoutMs)
             this->trackStatus = 4;
-        return v2;
+        return timeoutMs;
     }
     return r;
 }
@@ -94,10 +95,10 @@ unsigned BGSMusicSilenceTrack::GetType() {
 
 // sub_140325bd0  name: BGSMusicSilenceTrack::~BGSMusicSilenceTrack  // src: COMMONLIB (vtable slot 0x0: ~BGSMusicSilenceTrack() override)
 // sub_140325bd0: call sub_140326d50(this); if (flag & 1) sub_1415a743c(this, 0x38); return this.
-BGSMusicSilenceTrack* BGSMusicSilenceTrack::DeletingDtor(unsigned int a2) {
+BGSMusicSilenceTrack* BGSMusicSilenceTrack::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140325bd0);
     this->Destruct();
-    if (a2 & 1)
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0x38);
     return this;
 }

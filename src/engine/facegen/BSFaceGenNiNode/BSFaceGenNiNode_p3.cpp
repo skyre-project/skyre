@@ -221,7 +221,7 @@ unsigned int BSFaceGenNiNode::DecRef() {
 }
 
 // sub_14043aac0  name: BSFaceGenNiNode::RemoveFaceGenExtraData  // src: GUESS (confidence: medium) (recurses over child nodes; on geometry removes two extra-data keys via RemoveExtraDataByKey)
-unsigned int BSFaceGenNiNode::RemoveFaceGenExtraData(BSFaceGenNiNode* a2 /* src: GUESS (low) */) {
+unsigned int BSFaceGenNiNode::RemoveFaceGenExtraData(BSFaceGenNiNode* targetNode /* src: GUESS (low) */) {
     SKD_FN(14043aac0);
     unsigned int result = 0;  // src: GUESS (medium)
     if (!this) return 0;
@@ -241,7 +241,7 @@ unsigned int BSFaceGenNiNode::RemoveFaceGenExtraData(BSFaceGenNiNode* a2 /* src:
     if (childCount) {
         size_t offset = 0;  // src: GUESS (medium)
         while (result != 1) {  // a child returning 1 stops the walk
-            result = ((BSFaceGenNiNode*)*(char**)((char*)node->children.data + offset))->RemoveFaceGenExtraData(a2);
+            result = ((BSFaceGenNiNode*)*(char**)((char*)node->children.data + offset))->RemoveFaceGenExtraData(targetNode);
             visited++;
             offset += 8;
             if (visited >= childCount) break;

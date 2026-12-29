@@ -217,8 +217,9 @@ __forceinline bool IsKindOf(void* obj, const void* targetRtti) {
 
 }  // namespace
 
-extern "C" intptr_t sub_14109e250(Struct_14109e250_a1* a1, Struct_14109e250_a2* a2) {
-    char* sceneNode = a2->unk40;  // src: GUESS (medium) (object at a2+0x40 used as scene node)
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" intptr_t sub_14109e250(Struct_14109e250_a1* collector /* src: GUESS (medium) */, Struct_14109e250_a2* nodeInfo /* src: GUESS (medium) */) {
+    char* sceneNode = nodeInfo->unk40;  // src: GUESS (medium) (object at nodeInfo+0x40 used as scene node)
     if (!sceneNode)
         return 0;
 
@@ -249,7 +250,7 @@ extern "C" intptr_t sub_14109e250(Struct_14109e250_a1* a1, Struct_14109e250_a2* 
     Struct_14109e250_matchData* matchData = refMatch->unk10;  // src: GUESS (low) (data of matched child)
     entry = (Struct_14109e250_entry*)new Obj60();
 
-    BSFixedString_assign_b11e0(&((Struct_14109e250_entry_2*)entry)->unk10, (char**)&a2->unk10);
+    BSFixedString_assign_b11e0(&((Struct_14109e250_entry_2*)entry)->unk10, (char**)&nodeInfo->unk10);
     entry->unk48 = xform->unkD0;
     entry->unk4C = xform->unkEC;
     entry->unk50 = xform->unkE4;
@@ -274,8 +275,8 @@ extern "C" intptr_t sub_14109e250(Struct_14109e250_a1* a1, Struct_14109e250_a2* 
                     {
                         TagScope tag1(0x36);
                         {
-                            AllocFunctor fn1(((char*)&entry->unk18));
-                            unsigned idx1 = BSTArrayBase_AddUninitialized(&((Struct_14109e250_entry_2*)entry)->unk28, (IAllocatorFunctor*)&fn1, entry->unk20, 8u);
+                            AllocFunctor shapeAlloc(((char*)&entry->unk18));
+                            unsigned idx1 = BSTArrayBase_AddUninitialized(&((Struct_14109e250_entry_2*)entry)->unk28, (IAllocatorFunctor*)&shapeAlloc, entry->unk20, 8u);
                             if (idx1 != 0xFFFFFFFF)
                                 *(char**)(entry->unk18 + 8ULL * idx1) = (char*)shape;
                         }
@@ -287,8 +288,8 @@ extern "C" intptr_t sub_14109e250(Struct_14109e250_a1* a1, Struct_14109e250_a2* 
                     {
                         TagScope tag2(0x36);
                         {
-                            AllocFunctor fn2(((char*)&entry->unk30));
-                            unsigned idx2 = BSTArrayBase_AddUninitialized(&((Struct_14109e250_entry_2*)entry)->unk40, (IAllocatorFunctor*)&fn2, entry->unk38, 4u);
+                            AllocFunctor keyAlloc(((char*)&entry->unk30));
+                            unsigned idx2 = BSTArrayBase_AddUninitialized(&((Struct_14109e250_entry_2*)entry)->unk40, (IAllocatorFunctor*)&keyAlloc, entry->unk38, 4u);
                             if (idx2 != 0xFFFFFFFF)
                                 *(uint32_t*)(entry->unk30 + 4ULL * idx2) = shapeValue;
                         }
@@ -301,15 +302,15 @@ extern "C" intptr_t sub_14109e250(Struct_14109e250_a1* a1, Struct_14109e250_a2* 
         } while (i < rigidBody->constraints.size);
     }
 
-    Struct_14109e250_manager* manager = (Struct_14109e250_manager*)a1->unk00;  // src: GUESS (medium) (node manager from a1)
-    AllocFunctorNoDtor fn3;
-    fn3.vt = &vtbl_1417e16e8;
-    fn3.alloc = manager;
-    unsigned idx3 = BSTArrayBase_AddUninitialized((unsigned*)&manager->unk10, (IAllocatorFunctor*)&fn3, manager->unk08, 8u);
+    Struct_14109e250_manager* manager = (Struct_14109e250_manager*)collector->unk00;  // src: GUESS (medium) (node manager from collector)
+    AllocFunctorNoDtor listAlloc;
+    listAlloc.vt = &vtbl_1417e16e8;
+    listAlloc.alloc = manager;
+    unsigned idx3 = BSTArrayBase_AddUninitialized((unsigned*)&manager->unk10, (IAllocatorFunctor*)&listAlloc, manager->unk08, 8u);
     if (idx3 != 0xFFFFFFFF) {
         ((char**)manager->unk00)[idx3] = (char*)entry;
         _InterlockedIncrement((volatile long*)((Struct_14109e250_entry_2*)entry)->unk08);
     }
-    a1->unk08 = 1;
+    collector->unk08 = 1;
     return 0;
 }

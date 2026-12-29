@@ -33,7 +33,7 @@ extern "C" bool CombatNavmeshSearchT_AdvanceSearch(void* self);  // 1404ea080
 extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec3870
 extern "C" void AStarSearch_GetPathToNode(void* self, void* p, void* a, void* b);  // 1404efcf0
 
-extern "C" char sub_1404eff30(NavMeshSearchContext* self /* src: GUESS (medium) */, Opaque_1404eff30_arg2* arg2 /* src: GUESS (low) */, Opaque_1404eff30_arg3* arg3 /* src: GUESS (low) */, char allowFallback /* src: GUESS (medium) */) {
+extern "C" char sub_1404eff30(NavMeshSearchContext* self /* src: GUESS (medium) */, Opaque_1404eff30_arg2* outPoints /* src: GUESS (low) */, Opaque_1404eff30_arg3* outSegments /* src: GUESS (low) */, char allowFallback /* src: GUESS (medium) */) {
     BSWin32TaskletManager* tlsObj = BSTaskletManager_QInstance();  // src: GUESS (low)
     DWORD tid = GetCurrentThreadId();  // src: GUESS (high)
     char threadOk = tlsObj->IsTaskletThread(tid);  // src: GUESS (low)
@@ -88,6 +88,6 @@ LABEL_9:
     }
     // dispatch to NavMeshSearchLOS::BuildPathRecordArrays (sub_1404efcf0)
     if (target)
-        AStarSearch_GetPathToNode(self, target, arg2, arg3);
+        AStarSearch_GetPathToNode(self, target, outPoints, outSegments);
     return result;
 }

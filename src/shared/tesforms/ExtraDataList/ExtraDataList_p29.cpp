@@ -52,13 +52,13 @@ void ExtraDataList::SetExtraAmmo(long long ptr /* src: GUESS (low) */, int cnt /
 }
 
 // sub_140171ee0  name: ExtraDataList::SetUniqueID  // src: FO4_PDB (?SetUniqueID@ExtraDataList@@QEAAXGI@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.9, 4.7 above the next one)
-// ExtraUniqueID setter (id32 at +0x10, word at +0x14).
-void ExtraDataList::SetUniqueID(short word /* src: GUESS (medium) */, int id32 /* src: GUESS (medium) */) {
+// ExtraUniqueID setter (identifier at +0x10, word at +0x14).
+void ExtraDataList::SetUniqueID(short word /* src: GUESS (medium) */, int identifier /* src: GUESS (medium) */) {
     SKD_FN(140171ee0);
     BaseExtraList* self = (BaseExtraList*)this;
     TagScope tag(0x61);  // src: GUESS (low) (scope guard tag, value 0x61)
     LockA lk((char*)&((ExtraDataList*)self)->_lock);  // src: GUESS (low) (lock guard on the list's lock field)
-    if (word == 0 && id32 == 0) {
+    if (word == 0 && identifier == 0) {
         // Both fields zero: drop the ExtraUniqueID entirely.
         self->RemoveExtraByType(0x9f);
     } else {
@@ -75,6 +75,6 @@ void ExtraDataList::SetUniqueID(short word /* src: GUESS (medium) */, int id32 /
             ExtraDataList_Add(self, extra);
         }
         extra->uniqueID = word;
-        extra->baseID = id32;
+        extra->baseID = identifier;
     }
 }

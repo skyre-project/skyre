@@ -748,30 +748,30 @@ unsigned long long CompactingStore__Store::QSizePinned(char* userPtr /* src: GUE
 int CompactingStore__Store::GetHeapStats(void* a2__p, char walkBlocks /* src: GUESS (medium) */) {
     SKD_FN(140ce5a50);
     Struct_140ce5a50_a1* object /* src: GUESS (low) */ = (Struct_140ce5a50_a1*)this;
-    HeapStats* a2 = (HeapStats*)a2__p;
+    HeapStats* heapInfo = (HeapStats*)a2__p;
     unsigned int handleCount = object->unk290 + object->unk280;
     long long unk278 = object->unk278;
     long long unk288 = object->unk288;
     unsigned long long committedSize = ((unsigned int)(object->unk28 - object->unk258) + 0xFFFFu) & 0xFFFF0000u;
     unsigned long long reservedSize = object->unk20 + committedSize - object->unk10;
-    a2->heapName = "Compacting Store";
-    a2->memHeapSize = (unsigned int)((unsigned int)object->unk28 - *(unsigned int*)&object->unk10);
-    a2->numBlocks = handleCount;
-    a2->memHeapCommitted = (unsigned int)reservedSize;
-    a2->memAllocatedToBlocks = (long long)(int)((int)unk288 + (int)unk278);
-    a2->numFreeBlocks = object->unk290;
-    a2->heapOverhead = 0x2A0;
+    heapInfo->heapName = "Compacting Store";
+    heapInfo->memHeapSize = (unsigned int)((unsigned int)object->unk28 - *(unsigned int*)&object->unk10);
+    heapInfo->numBlocks = handleCount;
+    heapInfo->memHeapCommitted = (unsigned int)reservedSize;
+    heapInfo->memAllocatedToBlocks = (long long)(int)((int)unk288 + (int)unk278);
+    heapInfo->numFreeBlocks = object->unk290;
+    heapInfo->heapOverhead = 0x2A0;
     unsigned long long unk290 = object->unk290;
     unsigned long long chunkOverhead = 0x20ULL * object->unk280;
-    a2->smallestFreeBlock = 0xFFFFFFFULL;
-    a2->largestFreeBlock = 0;
+    heapInfo->smallestFreeBlock = 0xFFFFFFFULL;
+    heapInfo->largestFreeBlock = 0;
     unsigned long long result = chunkOverhead + 0x18ULL * unk290;
     u64 unk50 = committedSize - result;
-    a2->blockOverhead = result;
-    a2->memFreeInBlocks = (long long)(int)unk288;
+    heapInfo->blockOverhead = result;
+    heapInfo->memFreeInBlocks = (long long)(int)unk288;
     result = (unsigned int)unk278;
-    a2->memUsedInBlocks = (long long)(int)unk278;
-    a2->freeListOverhead = unk50;
+    heapInfo->memUsedInBlocks = (long long)(int)unk278;
+    heapInfo->freeListOverhead = unk50;
     if (walkBlocks) {
         result = (unsigned int)_InterlockedCompareExchange((volatile long*)&object->unk08, 1, 0);
         bool storeEmpty = (unsigned int)result == 0;
@@ -782,8 +782,8 @@ int CompactingStore__Store::GetHeapStats(void* a2__p, char walkBlocks /* src: GU
         } else {
             _mm_mfence();
         }
-        a2->memFreeInBlocks = 0;
-        a2->memUsedInBlocks = 0;
+        heapInfo->memFreeInBlocks = 0;
+        heapInfo->memUsedInBlocks = 0;
         if (storeEmpty) {
             unsigned long long unk20 = object->unk20;
             unsigned long long* unk10 = (unsigned long long*)object->unk10;
@@ -793,12 +793,12 @@ int CompactingStore__Store::GetHeapStats(void* a2__p, char walkBlocks /* src: GU
                     u64 header = *unk10;
                     result = header & 0xFFFFFFFCULL;
                     sum += result;
-                    a2->memUsedInBlocks = sum;
+                    heapInfo->memUsedInBlocks = sum;
                     if ((header & 1) == 0) {
-                        if (result < a2->smallestFreeBlock)
-                            a2->smallestFreeBlock = result;
-                        if (result > a2->largestFreeBlock)
-                            a2->largestFreeBlock = result;
+                        if (result < heapInfo->smallestFreeBlock)
+                            heapInfo->smallestFreeBlock = result;
+                        if (result > heapInfo->largestFreeBlock)
+                            heapInfo->largestFreeBlock = result;
                     }
                     unk10 = (unsigned long long*)((char*)unk10 + result);
                 } while ((unsigned long long)unk10 < unk20);
@@ -1465,29 +1465,29 @@ unsigned long long* CompactingStore__Store::MergeBlockList(void* head__p, unsign
 bool CompactingStore__Store::QBlockIsValid(void* a2__p) {
     SKD_FN(140ce6fd0);
     Struct_140ce70a0* object /* src: GUESS (low) */ = (Struct_140ce70a0*)this;
-    Struct_140ce6fd0_a2* a2 = (Struct_140ce6fd0_a2*)a2__p;
-    uint64_t unk00 = a2->unk00;
+    Struct_140ce6fd0_a2* block = (Struct_140ce6fd0_a2*)a2__p;
+    uint64_t unk00 = block->unk00;
     uint64_t unk10 = object->unk10;
     if ((unk00 & 1) != 0) {
-        if ((uint64_t)a2 < unk10)
+        if ((uint64_t)block < unk10)
             return false;
         uint64_t unk20 = (uint64_t)object->unk20;
-        if ((uint64_t)a2 > unk20)
+        if ((uint64_t)block > unk20)
             return false;
-        uint64_t unk08 = a2->unk08;
+        uint64_t unk08 = block->unk08;
         uint64_t unk258 = object->unk258;
         if ((((uint8_t)unk08 - (uint8_t)unk258) & 0xF) != 0 || unk08 < unk258 || unk08 >= object->unk28)
             return false;
-        if (*(uint64_t*)unk08 - 0x10 != (uint64_t)a2)
+        if (*(uint64_t*)unk08 - 0x10 != (uint64_t)block)
             return false;
-        if ((uint64_t)a2 + (unk00 & 0xFFFFFFFCu) > unk20)
+        if ((uint64_t)block + (unk00 & 0xFFFFFFFCu) > unk20)
             return false;
         return true;
     } else {
-        if ((uint64_t)a2 < unk10)
+        if ((uint64_t)block < unk10)
             return false;
         uint64_t unk20 = (uint64_t)object->unk20;
-        if ((uint64_t)a2 > unk20)
+        if ((uint64_t)block > unk20)
             return false;
         if ((unk00 & 3) != 0)
             return false;
@@ -1495,21 +1495,21 @@ bool CompactingStore__Store::QBlockIsValid(void* a2__p) {
             return false;
         if (unk00 > object->unk288)
             return false;
-        Struct_140ce6fd0_v8* nextFree = (Struct_140ce6fd0_v8*)a2->unk10;
+        Struct_140ce6fd0_v8* nextFree = (Struct_140ce6fd0_v8*)block->unk10;
         if ((uint64_t)nextFree < unk10 || (uint64_t)nextFree > unk20)
             return false;
-        Struct_140ce6fd0_v9* unk08 = (Struct_140ce6fd0_v9*)a2->unk08;
+        Struct_140ce6fd0_v9* unk08 = (Struct_140ce6fd0_v9*)block->unk08;
         if ((uint64_t)unk08 < unk10 || (uint64_t)unk08 > unk20)
             return false;
-        if ((uint64_t*)nextFree->unk08 != (uint64_t*)a2)
+        if ((uint64_t*)nextFree->unk08 != (uint64_t*)block)
             return false;
-        if ((uint64_t*)unk08->unk10 != (uint64_t*)a2)
+        if ((uint64_t*)unk08->unk10 != (uint64_t*)block)
             return false;
         if ((*(uint8_t*)unk08 & 1) != 0)
             return false;
         if ((*(uint8_t*)nextFree & 1) != 0)
             return false;
-        if ((uint64_t)a2 + (unk00 & 0xFFFFFFFCu) > unk20)
+        if ((uint64_t)block + (unk00 & 0xFFFFFFFCu) > unk20)
             return false;
         return true;
     }

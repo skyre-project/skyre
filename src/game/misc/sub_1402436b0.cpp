@@ -9,7 +9,7 @@ extern "C" BSOStream* BSOStream_ctor_e4900(void* dst, const char* src, void* obj
 extern "C" long long BSOStream_dtor(void* p);  // 140fe4af0
 extern "C" unsigned char sub_140243f50(Struct_140243f50* self, void* path, unsigned char a4, int a3, unsigned char a5);
 
-extern "C" unsigned char sub_1402436b0(Struct_140243f50* self /* src: GUESS (medium) */, char* refName /* src: GUESS (low) */, int a3, unsigned char a4, unsigned char a5) {
+extern "C" unsigned char sub_1402436b0(Struct_140243f50* self /* src: GUESS (medium) */, char* refName /* src: GUESS (low) */, int flagBits /* src: GUESS (low) */, unsigned char a4, unsigned char a5) {
     struct Str32 {
         char d[32];
         ~Str32() { BSOStream_dtor(d); }
@@ -28,6 +28,6 @@ extern "C" unsigned char sub_1402436b0(Struct_140243f50* self /* src: GUESS (med
     Str32 soundFile;  // src: GUESS (low) (resolved sound file)
     BSOStream_ctor_e4900(soundFile.d, soundPath, holder.p);
     if (soundFile.d[0x10])
-        result = sub_140243f50(self, soundFile.d, a4, a3, a5);
+        result = sub_140243f50(self, soundFile.d, a4, flagBits, a5);
     return result;
 }

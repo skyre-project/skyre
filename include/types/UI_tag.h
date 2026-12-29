@@ -54,7 +54,7 @@ struct UI_tag : public UI_element {
     SKD_METHOD void SetText(const char* text /* src: GUESS (high) */); // sub_141620eb0
     SKD_METHOD void MoveTo(float x /* src: GUESS (high) */, float y /* src: GUESS (high) */); // sub_141620ce0
     SKD_METHOD void* Construct_141621210(UI_element* parent /* src: GUESS (medium) */); // sub_141621210
-    SKD_METHOD void SetRect(void* in__p);               // sub_141621100
+    SKD_METHOD void SetRect(void* rectInput /* src: GUESS (medium) */);               // sub_141621100
 };
 
 static_assert(sizeof(UI_tag) == 0x68, "UI_tag layout");

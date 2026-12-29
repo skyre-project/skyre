@@ -380,15 +380,16 @@ void* JournalMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
 }
 
 // sub_1409abe30  name: JournalMenu::ProcessMessage  // src: COMMONLIB (vtable slot 0x4: UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409abe30: JournalMenu::ProcessMessage
-unsigned int JournalMenu::ProcessMessage_1409abe30(UIMessage* a2) {
+unsigned int JournalMenu::ProcessMessage_1409abe30(UIMessage* message /* src: GUESS (medium) */) {
     SKD_FN(1409abe30);
     unsigned int result = 0;
-    unsigned int msgType = a2->type;
+    unsigned int msgType = message->type;
 
     switch (msgType) {
     case 0: {
-        BSUIMessageData* msgData = (BSUIMessageData*)*(char**)&a2->data;
+        BSUIMessageData* msgData = (BSUIMessageData*)*(char**)&message->data;
         if (msgData) {
             void* str = msgData->fixedStr.data;
             InterfaceStrings* uiStr = g_pInterfaceStrings;
@@ -416,13 +417,13 @@ unsigned int JournalMenu::ProcessMessage_1409abe30(UIMessage* a2) {
     }
     case 1: {
         UISaveLoadManager_assign_MenuName(UISaveLoadManager_pInstance, (__int64)(&g_pInterfaceStrings->journalMenu));
-        char* p140 = UISaveLoadManager_pInstance;
-        sub_1405b9680((char*)&pSaveLoadManager->sinks, p140 ? (p140 + 8) : nullptr);
-        if (a2->data) {
+        char* saveLoad = UISaveLoadManager_pInstance;
+        sub_1405b9680((char*)&pSaveLoadManager->sinks, saveLoad ? (saveLoad + 8) : nullptr);
+        if (message->data) {
             FxResponseArgs<2> resp(vtbl_14196f548);
-            int v15 = *(unsigned char*)((BSUIMessageData*)a2->data)->data ? g_JournalMenu_ProcessMessage_int : 0;
+            int savedSetting = *(unsigned char*)((BSUIMessageData*)message->data)->data ? g_JournalMenu_ProcessMessage_int : 0;
             {
-                GFxValue tmp(GFxValue::Raw{}, (double)(unsigned int)v15);
+                GFxValue tmp(GFxValue::Raw{}, (double)(unsigned int)savedSetting);
                 resp.Add(tmp);
                 tmp.ReleaseRaw();
             }
@@ -457,8 +458,8 @@ unsigned int JournalMenu::ProcessMessage_1409abe30(UIMessage* a2) {
             FxValue_AssignAndInvokeCall(this->uiMovie, (int*)"StartCloseMenu", (Provider*)&resp);
             result = 1;
         }
-        char* p140 = UISaveLoadManager_pInstance;
-        BSTEventSource_UnregisterSink_b9a40((char*)&pSaveLoadManager->sinks, p140 ? (p140 + 8) : nullptr);
+        char* saveLoad = UISaveLoadManager_pInstance;
+        BSTEventSource_UnregisterSink_b9a40((char*)&pSaveLoadManager->sinks, saveLoad ? (saveLoad + 8) : nullptr);
         return result;
     }
     case 7:
@@ -467,14 +468,14 @@ unsigned int JournalMenu::ProcessMessage_1409abe30(UIMessage* a2) {
         g_Main_Swap_flag = 0;
         return result;
     default:
-        return ((IMenu*)this)->IMenu::ProcessMessage(a2);
+        return ((IMenu*)this)->IMenu::ProcessMessage(message);
     }
 }
 
 // sub_1409ac8b0  name: JournalMenu::RequestPlayerInfo  // src: EXE (FxDelegate callback "RequestPlayerInfo" registered by sub_1409ac4d0, vtable slot of that class)
 // sub_1409ac8b0: populates FxResponseArgs<3> with calendar date string, player level, and XP progress percentage
 // static
-void JournalMenu::RequestPlayerInfo(Struct_14117a8a0* a1) {
+void JournalMenu::RequestPlayerInfo(Struct_14117a8a0* delegateArgs /* src: GUESS (medium) */) {
     SKD_FN(1409ac8b0);
     FxResponseArgs3 args;
     char dateBuf[0x200];
@@ -499,7 +500,7 @@ void JournalMenu::RequestPlayerInfo(Struct_14117a8a0* a1) {
     }
     args.Add_1409ac8b0(GFxValue_1409ac8b0(static_cast<double>(progress)));
 
-    FxDelegateArgs_Respond((FxDelegateArgs*)a1, &args);
+    FxDelegateArgs_Respond((FxDelegateArgs*)delegateArgs, &args);
 }
 
 // sub_1409ad160  name: JournalMenu::ProcessEvent  // src: COMMONLIB (vtable slot 0x1: BSEventNotifyControl ProcessEvent(const BSSystemEvent* a_event, BSTEventSource<BSSystemEvent>* a_eventSource) override)

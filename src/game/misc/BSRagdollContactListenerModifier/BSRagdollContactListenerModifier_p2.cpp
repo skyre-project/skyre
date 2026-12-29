@@ -343,19 +343,20 @@ BSRagdollContactListenerModifier* BSRagdollContactListenerModifier::Construct_14
 
 // sub_140bb1fa0  name: BSRagdollContactListenerModifier::Activate  // src: COMMONLIB (slot 0x4 of hkbModifier: virtual void Activate(const hkbContext& a_context); class BSRagdollContactListenerModifier by the exe's RTTI, vtbl_141a03038+0x20)
 // sub_140bb1fa0: argument-swapping wrapper that forwards to sub_140bb1c50 with r8b = 1
-long long BSRagdollContactListenerModifier::Activate(RagdollContactModifierHolder* a2) {
+long long BSRagdollContactListenerModifier::Activate(RagdollContactModifierHolder* holder /* src: GUESS (high) */) {
     SKD_FN(140bb1fa0);
-    return BSRagdollContactListenerModifier_UpdateContactListeners(a2, this, true);
+    return BSRagdollContactListenerModifier_UpdateContactListeners(holder, this, true);
 }
 
 // sub_140bb1fe0  name: BSRagdollContactListenerModifier::isValid  // src: LE_MAP (?isValid@BSRagdollContactListenerModifier@@UBE_NAAVhkStringPtr@@@Z, matched by vtable slot 0xa of BSRagdollContactListenerModifier)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Validates contact modifier event and checks bone indices for unspecified or duplicate entries.
 bool BSRagdollContactListenerModifier::isValid(void* a2__p) {
     SKD_FN(140bb1fe0);
-    Opaque_140bb1fe0_a2* a2 = (Opaque_140bb1fe0_a2*)a2__p;
+    Opaque_140bb1fe0_a2* errorOut = (Opaque_140bb1fe0_a2*)a2__p;
     bool ok = true;
     if (this->contactEventId == -1) {
-        hkStringPtr_ctor_a77f0((unsigned long long*)a2, (unsigned long long)"No Event specified for contact.", 0);
+        hkStringPtr_ctor_a77f0((unsigned long long*)errorOut, (unsigned long long)"No Event specified for contact.", 0);
         return false;
     }
 
@@ -437,11 +438,11 @@ bool BSRagdollContactListenerModifier::isValid(void* a2__p) {
                     break;
                 }
                 if (*(int16_t*)((char*)arr.data + byteOff) == -1) {
-                    hkStringPtr_ctor_a77f0((unsigned long long*)a2, (unsigned long long)"Unspecified bone index.", 0);
+                    hkStringPtr_ctor_a77f0((unsigned long long*)errorOut, (unsigned long long)"Unspecified bone index.", 0);
                     ok = false;
                 }
                 if ((int32_t)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&map, *(int16_t*)((char*)arr.data + byteOff), ~0ULL) != -1) {
-                    hkStringPtr_ctor_a77f0((unsigned long long*)a2, (unsigned long long)"Duplicate bone index.", 0);
+                    hkStringPtr_ctor_a77f0((unsigned long long*)errorOut, (unsigned long long)"Duplicate bone index.", 0);
                     ok = false;
                 } else if (ok) {
                     hkMapBase_insert_a6a60(&map, &hkContainerHeapAllocator_s_alloc, *(int16_t*)((char*)arr.data + byteOff), 1);

@@ -153,26 +153,27 @@ struct SimpleShapePhantomAlloc {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140557e40(SimpleShapePhantomAlloc** phantoms /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */) {
     PhantomCinfo cinfo1;
     PhantomCinfo cinfo2;
 
     bhkCollisionFilter* mgr = bhkCollisionFilter_pInstance;  // src: GUESS (medium)
-    uint32_t id1 = (uint16_t)(mgr->nextSystemGroup + 1);
-    mgr->nextSystemGroup = id1;
+    uint32_t firstGroup = (uint16_t)(mgr->nextSystemGroup + 1);
+    mgr->nextSystemGroup = firstGroup;
     uint32_t defId = 10;
     // a wrapped (zero) group id falls back to the default
-    if (!id1) {
+    if (!firstGroup) {
         mgr->nextSystemGroup = defId;
-        id1 = defId;
+        firstGroup = defId;
     }
-    uint32_t filter1 = (id1 << 16) | 0x27;
+    uint32_t filter1 = (firstGroup << 16) | 0x27;
 
     bhkCollisionFilter* mgr2 = bhkCollisionFilter_pInstance;  // src: GUESS (medium)
-    uint32_t id2 = (uint16_t)(mgr2->nextSystemGroup + 1);
-    mgr2->nextSystemGroup = id2;
-    if (id2)
-        defId = id2;
+    uint32_t secondGroup = (uint16_t)(mgr2->nextSystemGroup + 1);
+    mgr2->nextSystemGroup = secondGroup;
+    if (secondGroup)
+        defId = secondGroup;
     else
         mgr2->nextSystemGroup = defId;
     uint32_t filter2 = (defId << 16) | 0x27;

@@ -34,6 +34,7 @@ struct Table {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14082c030(Table* self) {
     uint32_t oldSize = self->size;  // src: GUESS (medium)
     Node* oldTable = self->table;  // src: GUESS (medium)
@@ -65,12 +66,12 @@ extern "C" void sub_14082c030(Table* self) {
         for (; oldSize; ++cur) {
             --oldSize;
             if (cur->next != nullptr) {
-                unsigned h1;  // src: GUESS (medium)
-                BSCRC32_CRC_8Bytes(&h1, cur->key);
+                unsigned entryHash;  // src: GUESS (medium)
+                BSCRC32_CRC_8Bytes(&entryHash, cur->key);
                 Node* tbl = self->table;  // src: GUESS (high)
                 if (tbl) {
                     uint32_t mask = self->size - 1;  // src: GUESS (high)
-                    Node* target = &tbl[h1 & mask];  // src: GUESS (medium)
+                    Node* target = &tbl[entryHash & mask];  // src: GUESS (medium)
                     if (target->next == nullptr) {
                         *target = *cur;
                         target->next = self->sentinel;
@@ -91,9 +92,9 @@ extern "C" void sub_14082c030(Table* self) {
                             self->freeCount = fc - 1;
                         }
 
-                        unsigned h2;  // src: GUESS (medium)
-                        BSCRC32_CRC_8Bytes(&h2, target->key);
-                        Node* head = &tbl[h2 & (self->size - 1)];  // src: GUESS (medium)
+                        unsigned occupantHash;  // src: GUESS (medium)
+                        BSCRC32_CRC_8Bytes(&occupantHash, target->key);
+                        Node* head = &tbl[occupantHash & (self->size - 1)];  // src: GUESS (medium)
                         if (target == head) {
                             if (freeNode) {
                                 *freeNode = *cur;

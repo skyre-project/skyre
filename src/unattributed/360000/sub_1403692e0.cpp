@@ -22,8 +22,8 @@ extern "C" char str_14183ef38[];
 extern "C" char str_141839840[];
 extern "C" char str_141839848[];
 
-extern "C" __int64 sub_1403692e0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* a2 /* src: GUESS (low) */, TESObjectREFR* a3 /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* a6 /* src: GUESS (low) */, double* smallBumpValue /* src: GUESS (medium) */) {
-    unsigned char result = IsSmallBump_Condition(a3, 0, 0, smallBumpValue);  // src: GUESS (medium)
+extern "C" __int64 sub_1403692e0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* a2 /* src: GUESS (low) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* a6 /* src: GUESS (low) */, double* smallBumpValue /* src: GUESS (medium) */) {
+    unsigned char result = IsSmallBump_Condition(reference, 0, 0, smallBumpValue);  // src: GUESS (medium)
     // Only log when the per-thread debug flag at +0x600 is set.
     if (((char*)((char**)__readgsqword(0x58))[g_tls_index])[0x600]) {
         const char* bumpText = str_141839848;  // src: GUESS (medium)

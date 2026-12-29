@@ -51,19 +51,20 @@ struct SmartPtr {
 }
 
 // sub_140864dd0  name: CombatThreatMap::SaveGame  // src: LE_MAP (?SaveGame@CombatThreatMap@@QBEXPAVBGSSaveGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140864dd0: serializes a scatter table of refcounted objects and a trailing sub-object into a save buffer
-void CombatThreatMap::SaveGame(BGSSaveGameBuffer* a2, void* a3__p, void* a4__p) {
+void CombatThreatMap::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medium) */, void* a3__p, void* a4__p) {
     SKD_FN(140864dd0);
-    Table* a1 = (Table*)this;
-    Opaque_140864dd0_a3* a3 = (Opaque_140864dd0_a3*)a3__p;
-    Opaque_140864dd0_a4* a4 = (Opaque_140864dd0_a4*)a4__p;
-    a2->SaveVariableSizedValue(a1->cap - a1->freeCount, a3, a4);
+    Table* scatter = (Table*)this;
+    Opaque_140864dd0_a3* sizeWriter = (Opaque_140864dd0_a3*)a3__p;
+    Opaque_140864dd0_a4* elemWriter = (Opaque_140864dd0_a4*)a4__p;
+    saveBuf->SaveVariableSizedValue(scatter->cap - scatter->freeCount, sizeWriter, elemWriter);
 
     Entry* cur = nullptr;
     Entry* end = nullptr;
-    Entry* table = a1->entries;
+    Entry* table = scatter->entries;
     if (table) {
-        end = table + a1->cap;
+        end = table + scatter->cap;
         bool found = false;
         cur = table;
         do {
@@ -78,8 +79,8 @@ void CombatThreatMap::SaveGame(BGSSaveGameBuffer* a2, void* a3__p, void* a4__p) 
 
     unsigned int key;
     while (true) {
-        Entry* t = a1->entries;
-        Entry* e = t ? (t + a1->cap) : nullptr;
+        Entry* t = scatter->entries;
+        Entry* e = t ? (t + scatter->cap) : nullptr;
         if (cur == e)
             break;
 
@@ -95,13 +96,13 @@ void CombatThreatMap::SaveGame(BGSSaveGameBuffer* a2, void* a3__p, void* a4__p) 
             }
         }
 
-        a2->BGSSaveGameBuffer::WriteNumericID(key);
-        CombatObject_Save(a2, raw);
+        saveBuf->BGSSaveGameBuffer::WriteNumericID(key);
+        CombatObject_Save(saveBuf, raw);
 
         do {
             ++cur;
         } while (cur < end && !cur->next);
     }
 
-    AITimeStamp_SaveGame(a1->subObj, a2);
+    AITimeStamp_SaveGame(scatter->subObj, saveBuf);
 }

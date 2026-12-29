@@ -32,6 +32,7 @@ RemoveCallbackVisitor* RemoveCallbackVisitor::DeletingDtor(unsigned int flags /*
 }
 
 // sub_14117b510  name: RemoveCallbackVisitor::Process  // src: LE_MAP (?Process@RemoveCallbackVisitor@@UAEXABVGString@@P6AXABVFxDelegateArgs@@@Z@Z, matched by vtable slot 0x1 of RemoveCallbackVisitor)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Erase a string-keyed entry from a chained hash table (djb2-seeded hash 0x1505); decrements count on success.
 void RemoveCallbackVisitor::Process(GString* nameHandle /* src: GUESS (low) (handle deref'd as string pointer + 0xc) */) {
     SKD_FN(14117b510);
@@ -52,15 +53,15 @@ void RemoveCallbackVisitor::Process(GString* nameHandle /* src: GUESS (low) (han
             for (;;) {
                 if (entry->unk08 == matchIndex) {
                     unsigned char* entryStr = (unsigned char*)((entry->unk10 & ~3ull) + 0xc);  // src: GUESS (medium) (stored key string)
-                    int c1;  // src: GUESS (medium) (char of stored key)
+                    int keyChar;  // src: GUESS (medium) (char of stored key)
                     int diff;  // src: GUESS (medium) (char difference)
                     do {
-                        c1 = entryStr[(*((unsigned long long*)nameHandle) & ~3ull) - (entry->unk10 & ~3ull)];
-                        diff = *entryStr - c1;
+                        keyChar = entryStr[(*((unsigned long long*)nameHandle) & ~3ull) - (entry->unk10 & ~3ull)];
+                        diff = *entryStr - keyChar;
                         if (diff)
                             break;
                         ++entryStr;
-                    } while (c1);
+                    } while (keyChar);
                     if (!diff)
                         break;
                 }

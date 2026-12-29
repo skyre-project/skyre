@@ -58,10 +58,10 @@ struct RefRelease {
 };
 }
 
-extern "C" char sub_14035a810(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* formRef /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* script /* src: GUESS (low) */, double* flags /* src: GUESS (low) */, int* offset /* src: GUESS (low) */) {
+extern "C" char sub_14035a810(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* formRef /* src: GUESS (low) */, TESObjectREFR* sourceRef /* src: GUESS (low) */, Script* activeScript /* src: GUESS (low) */, ScriptLocals* script /* src: GUESS (low) */, double* flags /* src: GUESS (low) */, int* offset /* src: GUESS (low) */) {
     long long matchedRef = 0;  // src: GUESS (medium) (ref found by the matched-ref check)
     Struct_14035a810_scriptRef* scriptRef = 0;  // src: GUESS (medium) (out param of sub_140344ca0)
-    char parsed = Script_ParseParameters(self, (char*)data, offset, formRef, a4, a5, script, &scriptRef);  // src: GUESS (medium) (parse success flag)
+    char parsed = Script_ParseParameters(self, (char*)data, offset, formRef, sourceRef, activeScript, script, &scriptRef);  // src: GUESS (medium) (parse success flag)
     if (parsed) {
         Actor* actor = (Actor*)RTDynamicCast_a97da(formRef, 0, TESObjectREFR_TypeDescriptor, Actor_TypeDescriptor, 0);  // src: GUESS (medium) (RTTI cast to Actor)
         if (actor) {

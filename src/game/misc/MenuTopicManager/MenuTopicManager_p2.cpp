@@ -205,6 +205,7 @@ void MenuTopicManager::sub_1405eec80(long long* l__p, bool flag) {
 }
 
 // sub_1405ef4c0  name: MenuTopicManager::Initialize  // src: LE_MAP (?Initialize@MenuTopicManager@@QAE_NPAVTESObjectREFR@@_NPAVTESTopicInfo@@1@Z, matched within its source file (tools: small pool), confidence: medium: score 16.0, gap 8.3)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1405ef4c0 -- MenuTopicManager: start/queue a conversation (self = a1, speaker form a2, target a4, flag a5).
 //   Under the manager's critical section (a1+0x40): resolve the current speaker handle (+0x68) and the global dialogue
 //   target ((char*)DAT_1431df408), end a previous speaker's conversation (sub_1405f0ad0) and reset (sub_1405ee910); take the
@@ -217,33 +218,33 @@ void MenuTopicManager::sub_1405eec80(long long* l__p, bool flag) {
 bool MenuTopicManager::Initialize(TESObjectREFR* speakerRef /* src: GUESS (medium) */, long long a3, TESTopicInfo* topic /* src: GUESS (medium) */, char flag /* src: GUESS (low) */) {
     SKD_FN(1405ef4c0);
     CsGuard cs((char*)&this->criticalSection);
-    Ref v49;
-    Ref v48;
-    Struct_1405ef4c0_v9* v9;
-    bool v10 = false;
-    unsigned v54, v55, v56;
+    Ref prevSpeaker;
+    Ref lastSpeakerRef;
+    Struct_1405ef4c0_v9* speakerActor;
+    bool started = false;
+    unsigned lastSpeakerHandle, v55, v56;
     char tmp[8];
-    TESTopic* v22;
-    unsigned char v37;
+    TESTopic* topicFamily;
+    unsigned char flagCopy;
     ActivateTextBuffer* t;
-    N16* v24;
+    N16* topNode;
 
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (long long*)&v49.p);
-    v9 = (Struct_1405ef4c0_v9*)((speakerRef && ((char*)speakerRef)[0x1a] == 0x3e) ? ((char*)speakerRef) : 0);
-    v54 = MenuTopicManager_pInstance->lastSpeaker;
-    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&v54, (long long*)&v48.p);
-    if (v48.p) {
-        TESObjectREFR* v11 = (TESObjectREFR*)((v48.p[0x1a] == 0x3e) ? v48.p : 0);
-        if (((char*)v11) != (char*)v9) {
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (long long*)&prevSpeaker.p);
+    speakerActor = (Struct_1405ef4c0_v9*)((speakerRef && ((char*)speakerRef)[0x1a] == 0x3e) ? ((char*)speakerRef) : 0);
+    lastSpeakerHandle = MenuTopicManager_pInstance->lastSpeaker;
+    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&lastSpeakerHandle, (long long*)&lastSpeakerRef.p);
+    if (lastSpeakerRef.p) {
+        TESObjectREFR* lastSpeakerActor = (TESObjectREFR*)((lastSpeakerRef.p[0x1a] == 0x3e) ? lastSpeakerRef.p : 0);
+        if (((char*)lastSpeakerActor) != (char*)speakerActor) {
             TESTopicInfo* b = (TESTopicInfo*)(*(char**)&MenuTopicManager_pInstance->lastTopicInfo);
             if (b) {
-                v55 = *((Actor*)v11)->GetActorHandle((unsigned*)tmp);
+                v55 = *((Actor*)lastSpeakerActor)->GetActorHandle((unsigned*)tmp);
                 b->NotifyTopicInfoChanged(1, (Opaque_1403f2bb0_topicKey*)&v55, true);
                 MenuTopicManager_pInstance->lastTopicInfo = 0;
             }
         }
     }
-    if (v49.p && v49.p != (char*)speakerRef) MenuTopicManager_SpeakerShutMenu(this, v49.p, false);
+    if (prevSpeaker.p && prevSpeaker.p != (char*)speakerRef) MenuTopicManager_SpeakerShutMenu(this, prevSpeaker.p, false);
     MenuTopicManager_ClearData(this);
 
     {  // acquire the reentrant spin lock DAT_143211af0 (owner) / DAT_143211af4 (count)
@@ -252,16 +253,16 @@ bool MenuTopicManager::Initialize(TESObjectREFR* speakerRef /* src: GUESS (mediu
         if ((unsigned)g_MenuTopicManager_data == tid) {
             _InterlockedIncrement(&g_MenuTopicManager_int);
         } else {
-            unsigned v8 = 0;
+            unsigned spinRetries = 0;
             if (_InterlockedCompareExchange(&g_MenuTopicManager_int, 1, 0) != 0) {
                 _mm_pause();
                 if (_InterlockedCompareExchange(&g_MenuTopicManager_int, 1, 0) != 0) {
                 L17:
-                    v8++;
+                    spinRetries++;
                     for (unsigned i = 0;; i = 1) {
                         Sleep(i);
                         if (_InterlockedCompareExchange(&g_MenuTopicManager_int, 1, 0) == 0) break;
-                        if (v8 < 0x2710) goto L17;
+                        if (spinRetries < 0x2710) goto L17;
                     }
                 }
                 _mm_lfence();
@@ -316,33 +317,33 @@ bool MenuTopicManager::Initialize(TESObjectREFR* speakerRef /* src: GUESS (mediu
         }
     }
 
-    v22 = (TESTopic*)(topic ? (char*)topic->parentTopic : 0);
-    if (v22) {
-        DialogueResponseEntry* v17 = 0;
+    topicFamily = (TESTopic*)(topic ? (char*)topic->parentTopic : 0);
+    if (topicFamily) {
+        DialogueResponseEntry* firstEntry = 0;
         DialogueResponseEntry* m = (DialogueResponseEntry*)MMAlloc(0x58);
-        if (m) v17 = (DialogueResponseEntry*)MenuTopic_ctor(m, v22->ownerQuest, v22, topic, speakerRef, false);
-        v17->currentResponse = &v17->responses;
-        v24 = (N16*)this->dialogueList;
-        if (v24) {
-            if (v24->a != 0) {
+        if (m) firstEntry = (DialogueResponseEntry*)MenuTopic_ctor(m, topicFamily->ownerQuest, topicFamily, topic, speakerRef, false);
+        firstEntry->currentResponse = &firstEntry->responses;
+        topNode = (N16*)this->dialogueList;
+        if (topNode) {
+            if (topNode->a != 0) {
                 N16* c = (N16*)MMAlloc(0x10);
                 if (c) {
-                    c->a = v24->a;
+                    c->a = topNode->a;
                     c->b = 0;
                 }
-                c->b = v24->b;
-                v24->b = (long long)c;
+                c->b = topNode->b;
+                topNode->b = (long long)c;
             }
-            v24->a = (long long)v17;
+            topNode->a = (long long)firstEntry;
         }
-        DialogueResponseEntry* v28 = 0;
-        DialogueResponseEntry* m2 = (DialogueResponseEntry*)MMAlloc(0x58);
-        if (m2) v28 = (DialogueResponseEntry*)MenuTopic_ctor(m2, v22->ownerQuest, v22, topic, speakerRef, false);
-        *(char**)&this->lastSelectedDialogue = (char*)v28;
-        v28->currentResponse = &v28->responses;
+        DialogueResponseEntry* secondEntry = 0;
+        DialogueResponseEntry* secondAlloc = (DialogueResponseEntry*)MMAlloc(0x58);
+        if (secondAlloc) secondEntry = (DialogueResponseEntry*)MenuTopic_ctor(secondAlloc, topicFamily->ownerQuest, topicFamily, topic, speakerRef, false);
+        *(char**)&this->lastSelectedDialogue = (char*)secondEntry;
+        secondEntry->currentResponse = &secondEntry->responses;
         g_MenuTopicManager_flag_3 = 0;
-        v10 = (((char*)topic)[0x3c] & 1) == 0;
-        if (v10) {
+        started = (((char*)topic)[0x3c] & 1) == 0;
+        if (started) {
             // walk the topic chain: stop at the first entry whose type slot is not "1"
             long long* it = (long long*)this->dialogueList;
             *(long long**)&this->selectedResponseNode = it;
@@ -370,10 +371,10 @@ L82:
     {
         Struct_1405ee6d0* top = (Struct_1405ee6d0*)this->dialogueList;
         if (top && top->unk00) {
-            v10 = true;
+            started = true;
             goto L97;
         }
-        v10 = false;
+        started = false;
     }
 L86:
     MenuTopicManager_ClearData(this);
@@ -383,52 +384,52 @@ L97:
     t = (ActivateTextBuffer*)speakerRef->GetDisplayFullName();
     QueueUIStringMessage(t);
     this->menuOpen = 1;
-    v37 = flag;
+    flagCopy = flag;
     {
-        DialogueSpeakerRecord* v36 = this->lastSelectedDialogue;
-        if (v36) {
-            if (!v9) {
-                TESTopic* v38 = (TESTopic*)v36->topic;
-                speakerRef->SetSayToTopic(v38);
-                DialogueItem* r = v38->CreateDialogueItem((Actor*)speakerRef, (Actor*)g_pPlayer, 0, 0, 0);
+        DialogueSpeakerRecord* selectedRecord = this->lastSelectedDialogue;
+        if (selectedRecord) {
+            if (!speakerActor) {
+                TESTopic* sayTopic = (TESTopic*)selectedRecord->topic;
+                speakerRef->SetSayToTopic(sayTopic);
+                DialogueItem* r = sayTopic->CreateDialogueItem((Actor*)speakerRef, (Actor*)g_pPlayer, 0, 0, 0);
                 speakerRef->SetSayToTopicInfo(r);
             }
-            if (!v37) {
+            if (!flagCopy) {
                 g_MenuTopicManager_flag_2 = 1;
                 *(char**)&this->lastSelectedDialogue->topicRecord = (char*)((Struct_1405ef4c0_lastSelectedDialogue*)this->lastSelectedDialogue)->unk18;
                 MenuTopicManager_AdvanceDialogue(this);
-                g_MenuTopicManager_flag_2 = v37;
+                g_MenuTopicManager_flag_2 = flagCopy;
             }
         }
     }
     {
         char* p = 0;
-        if (v9 && (p = sub_1406f4030(v9->unkF8)) != 0 && *p) {
-            DialogueMenuUtils_ShowDialogueText(sub_1406f4030(v9->unkF8));
-            if (v37) goto L117;
+        if (speakerActor && (p = sub_1406f4030(speakerActor->unkF8)) != 0 && *p) {
+            DialogueMenuUtils_ShowDialogueText(sub_1406f4030(speakerActor->unkF8));
+            if (flagCopy) goto L117;
             goto L115;
         }
-        if (!v37) {
-            DialogueSpeakerRecord* v43 = this->lastSelectedDialogue;
-            if (v43) {
-                DialogueSoundQueueNode* v44 = v43->topicRecord;
-                if (v44 && v44->unk00) {
-                    const char* s = (const char*)v44->unk00->unk00;
+        if (!flagCopy) {
+            DialogueSpeakerRecord* currentRecord = this->lastSelectedDialogue;
+            if (currentRecord) {
+                DialogueSoundQueueNode* soundNode = currentRecord->topicRecord;
+                if (soundNode && soundNode->unk00) {
+                    const char* s = (const char*)soundNode->unk00->unk00;
                     DialogueMenuUtils_ShowDialogueText(s ? s : "");
                     goto L115;
                 }
             }
         }
         SendDialogueMenuUpdate();
-        if (v37) goto L117;
+        if (flagCopy) goto L117;
     }
 L115:
-    if (v22 && sub_1403efe60(v22)) goto L119;
+    if (topicFamily && sub_1403efe60(topicFamily)) goto L119;
 L117:
     sub_14098e4e0(this->rootTopicInfo != nullptr);
-    if (v37) SendDialogueMenuUpdate();
+    if (flagCopy) SendDialogueMenuUpdate();
 L119:
     PlayerCharacter_StartDialogueRotation(g_pPlayer);
 done:
-    return v10;
+    return started;
 }

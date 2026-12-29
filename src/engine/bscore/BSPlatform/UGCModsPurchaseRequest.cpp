@@ -68,60 +68,61 @@ extern "C" void sub_1413d4070(void* a1);
 extern "C" void bnet_Request_AddSessionToken(Client* self, SP* sp, bool flag);
 
 // sub_141372c80  name: UGCModsPurchaseRequest::UGCModsPurchaseRequest  // src: GUESS (confidence: medium) (builds the "/ugcmods/v2/purchase" request, sets vtables twice, fills a JSON body with catalog_id and)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141372c80: constructs a "/ugcmods/v2/purchase" JSON request object
-uint64_t* UGCModsPurchaseRequest::Construct_141372c80(void* a2__p, uint64_t* a3, uint64_t* a4) {
+uint64_t* UGCModsPurchaseRequest::Construct_141372c80(void* a2__p, uint64_t* entry /* src: GUESS (medium) */, uint64_t* handler /* src: GUESS (medium) */) {
     SKD_FN(141372c80);
-    uint64_t* a1 = (uint64_t*)this;
-    Struct_141372c80_a2* a2 = (Struct_141372c80_a2*)a2__p;
-    bnet_Request_ctor_d39a0(a1, 10, "/ugcmods/v2/purchase", 1, 0, 0);
-    *a1 = (uint64_t)vtbl_141afa730;
+    uint64_t* owner = (uint64_t*)this;
+    Struct_141372c80_a2* clientPtr = (Struct_141372c80_a2*)a2__p;
+    bnet_Request_ctor_d39a0(owner, 10, "/ugcmods/v2/purchase", 1, 0, 0);
+    *owner = (uint64_t)vtbl_141afa730;
 
-    char* body = (char*)((Struct_141372c80_a1*)a1)->unk21FB8;
+    char* body = (char*)((Struct_141372c80_a1*)owner)->unk21FB8;
     JsonWriter_ctor_ffec0(body);
 
-    a1[0x4605] = a4[0];
-    a1[0x4606] = a4[1];
-    a4[0] = 0;
-    a4[1] = 0;
-    a1[0x4607] = 0;
+    owner[0x4605] = handler[0];
+    owner[0x4606] = handler[1];
+    handler[0] = 0;
+    handler[1] = 0;
+    owner[0x4607] = 0;
 
-    bnet_Request_AddAgentHeader_73540(a1);
+    bnet_Request_AddAgentHeader_73540(owner);
 
     void* acceptVal = L"application/json";
-    bnet_Request_AddHeader_49740(a1, L"Accept", &acceptVal);
+    bnet_Request_AddHeader_49740(owner, L"Accept", &acceptVal);
 
-    *a1 = (uint64_t)vtbl_141afa7b8;
-    bnet_Request_AddStandardHeaders(a1);
+    *owner = (uint64_t)vtbl_141afa7b8;
+    bnet_Request_AddStandardHeaders(owner);
 
-    SP sp1 = {nullptr, nullptr};
-    uint64_t c1 = a2->unk08;
-    if (c1) {
-        _InterlockedIncrement((volatile long*)(c1 + 8));
-        c1 = a2->unk08;
+    SP sessionPtr = {nullptr, nullptr};
+    uint64_t sessionCtrl = clientPtr->unk08;
+    if (sessionCtrl) {
+        _InterlockedIncrement((volatile long*)(sessionCtrl + 8));
+        sessionCtrl = clientPtr->unk08;
     }
-    sp1.p = (void*)a2->unk00;
-    sp1.ctrl = (void*)c1;
-    bnet_Request_AddSessionToken((Client*)a1, &sp1, false);
+    sessionPtr.p = (void*)clientPtr->unk00;
+    sessionPtr.ctrl = (void*)sessionCtrl;
+    bnet_Request_AddSessionToken((Client*)owner, &sessionPtr, false);
 
-    sub_1413d4070(a1);
-    bnet_Request_AddNumberHeader(a1);
-    sub_1413d3e40(a1);
+    sub_1413d4070(owner);
+    bnet_Request_AddNumberHeader(owner);
+    sub_1413d3e40(owner);
 
-    SP sp2 = {nullptr, nullptr};
-    uint64_t c2 = a2->unk08;
-    if (c2) {
-        _InterlockedIncrement((volatile long*)(c2 + 8));
-        c2 = a2->unk08;
+    SP sessionRef = {nullptr, nullptr};
+    uint64_t refCtrl = clientPtr->unk08;
+    if (refCtrl) {
+        _InterlockedIncrement((volatile long*)(refCtrl + 8));
+        refCtrl = clientPtr->unk08;
     }
-    sp2.p = (void*)a2->unk00;
-    sp2.ctrl = (void*)c2;
-    sub_1413d3f00(a1, &sp2);
+    sessionRef.p = (void*)clientPtr->unk00;
+    sessionRef.ctrl = (void*)refCtrl;
+    sub_1413d3f00(owner, &sessionRef);
 
-    bnet_Request_AddHeader_d4050(a1, "application/json");
+    bnet_Request_AddHeader_d4050(owner, "application/json");
     JsonWriter_BeginObject(body);
 
-    if (*(uint32_t*)a3 != 0) {
-        uint64_t catId = a3[0];
+    if (*(uint32_t*)entry != 0) {
+        uint64_t catId = entry[0];
         JsonWriter_BeginMember(body);
         JsonWriter_WriteKey(body, "catalog_id");
 
@@ -155,27 +156,27 @@ uint64_t* UGCModsPurchaseRequest::Construct_141372c80(void* a2__p, uint64_t* a3,
             g_bnet_ModDetails_dtor_ptr(sb.data);
         }
     } else {
-        if (a3[1]) {
-            JsonWriter_WriteTextMember(body, "catalog_external_id", (void*)a3[1]);
+        if (entry[1]) {
+            JsonWriter_WriteTextMember(body, "catalog_external_id", (void*)entry[1]);
         }
     }
 
     const char* def = "";
-    const char* preview = a3[3] ? (const char*)a3[3] : def;
+    const char* preview = entry[3] ? (const char*)entry[3] : def;
     JsonWriter_WriteTextMember(body, "preview_token", preview);
 
-    const char* itemExt = a3[2] ? (const char*)a3[2] : def;
+    const char* itemExt = entry[2] ? (const char*)entry[2] : def;
     JsonWriter_WriteTextMember(body, "catalog_item_external_id", itemExt);
 
-    if (a3[4]) {
-        JsonWriter_WriteTextMember(body, "annotation", (void*)a3[4]);
+    if (entry[4]) {
+        JsonWriter_WriteTextMember(body, "annotation", (void*)entry[4]);
     }
 
     Opaque_141372c80_ctx* ctx = (Opaque_141372c80_ctx*)bnet_GetLibrarySettings();
     sub_1412fe180(ctx);
     JsonWriter_EndObject(body);
 
-    volatile long* rc = (volatile long*)a2->unk08;
+    volatile long* rc = (volatile long*)clientPtr->unk08;
     if (rc) {
         if (_InterlockedExchangeAdd(rc + 2, -1) == 1) {
             (*(void (**)(volatile long*))(*(uint64_t*)rc))(rc);
@@ -185,5 +186,5 @@ uint64_t* UGCModsPurchaseRequest::Construct_141372c80(void* a2__p, uint64_t* a3,
         }
     }
 
-    return a1;
+    return owner;
 }

@@ -5,6 +5,6 @@
 struct Character;
 extern "C" void* Character_dtor(Character* a1, char a2);  // 14073abc0
 
-extern "C" Actor* sub_14073aad8(ActorState* a1, char a2) {
-    return (Actor*)Character_dtor((Character*)((char*)a1 - 0xC0), a2);
+extern "C" Actor* sub_14073aad8(ActorState* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return (Actor*)Character_dtor((Character*)((char*)subobject - 0xC0), deleteFlags);
 }

@@ -102,11 +102,12 @@ struct RectF {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) */, float dt /* src: GUESS (low) */, Struct_1415c41f0_listData* listData /* src: GUESS (low) */) {
-    RectF r0;
-    RectF r1;
-    RectF r2;
-    __m128 r3;
+    RectF outerRect;
+    RectF imageRect;
+    RectF boxRect;
+    __m128 sizeVec;
 
     AnimatedFloat_Update((char*)&self->unk74, dt);
     int entryCount = self->unk68;  // src: GUESS (medium)
@@ -165,17 +166,17 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
             sub_1415f5aa0(*(void**)(((char**)self->unk58)[curIdx] + 0x58), (void*)texHandle);
 
             float* rectObj2 = *(float**)(((char**)self->unk58)[self->unk90] + 0x58);  // src: GUESS (medium)
-            r0.x1 = boxX1;
-            r0.y1 = boxY1;
-            r0.x2 = boxX2;
-            r0.y2 = boxY2;
+            outerRect.x1 = boxX1;
+            outerRect.y1 = boxY1;
+            outerRect.x2 = boxX2;
+            outerRect.y2 = boxY2;
             if (*(void**)rectObj2 == (void*)vtbl_141b59880) {
                 rectObj2[3] = boxX1;
                 rectObj2[4] = boxY1;
                 rectObj2[5] = boxX2;
                 rectObj2[6] = boxY2;
             } else {
-                (*(void (**)(void*, RectF*))(*(char**)rectObj2 + 0x40))(rectObj2, &r0);
+                (*(void (**)(void*, RectF*))(*(char**)rectObj2 + 0x40))(rectObj2, &outerRect);
             }
 
             sub_1415c40a0(((void**)self->unk58)[self->unk90], 0);
@@ -216,19 +217,19 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
                         imgW = texObj->width;
                     }
 
-                    *(uint64_t*)&r0.x1 = 0;
-                    r0.x2 = imgW;
-                    r0.y2 = imgH;
-                    (*(void (**)(void*, RectF*))(imgObj->unk00)->unk40)(imgObj, &r0);
+                    *(uint64_t*)&outerRect.x1 = 0;
+                    outerRect.x2 = imgW;
+                    outerRect.y2 = imgH;
+                    (*(void (**)(void*, RectF*))(imgObj->unk00)->unk40)(imgObj, &outerRect);
 
                     Struct_1415c41f0_imgObjB* imgObjB = (Struct_1415c41f0_imgObjB*)*(char**)(((char**)self->unk58)[entIdx] + 0x58);  // src: GUESS (medium)
-                    _mm_storeu_ps((float*)&r3, kVec4_0_0_670_370);
+                    _mm_storeu_ps((float*)&sizeVec, kVec4_0_0_670_370);
                     if (imgObjB->unk00 == (void*)vtbl_141b59880) {
                         (*(uint64_t*)&imgObjB->unk0C) = 0;
                         imgObjB->unk14 = 670.0f;
                         imgObjB->unk18 = 370.0f;
                     } else {
-                        (*(void (**)(void*, __m128*))(imgObjB->unk00)->unk40)(imgObjB, &r3);
+                        (*(void (**)(void*, __m128*))(imgObjB->unk00)->unk40)(imgObjB, &sizeVec);
                     }
 
                     sub_1415c4ed0(self, *(void**)(((char**)self->unk58)[entIdx] + 0x58));
@@ -237,16 +238,16 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
                     float targetX = ((float)(unsigned int)entIdx * self->unk70) + self->unk74 + 400.0f;  // src: GUESS (medium)
                     float targetY = 195.0f;  // src: GUESS (medium)
                     if (*(void**)posObj == (void*)vtbl_141b59880) {
-                        float cx1 = posObj[3];
-                        float cy1 = posObj[4];
-                        float cx2 = posObj[5];
-                        float cy2 = posObj[6];
-                        float dx = targetX - ((cx1 + cx2) * 0.5f);
-                        float dy = targetY - ((cy1 + cy2) * 0.5f);
-                        posObj[3] = cx1 + dx;
-                        posObj[5] = cx2 + dx;
-                        posObj[4] = cy1 + dy;
-                        posObj[6] = cy2 + dy;
+                        float leftEdge = posObj[3];
+                        float topEdge = posObj[4];
+                        float rightEdge = posObj[5];
+                        float bottomEdge = posObj[6];
+                        float dx = targetX - ((leftEdge + rightEdge) * 0.5f);
+                        float dy = targetY - ((topEdge + bottomEdge) * 0.5f);
+                        posObj[3] = leftEdge + dx;
+                        posObj[5] = rightEdge + dx;
+                        posObj[4] = topEdge + dy;
+                        posObj[6] = bottomEdge + dy;
                     } else {
                         (*(void (**)(void*, float, float))(*(char**)posObj + 0x38))(posObj, targetX, targetY);
                     }
@@ -266,31 +267,31 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
                         newX1 = shift + newX1;
                     }
 
-                    r1.x1 = newX1;
-                    r1.y1 = newY1;
-                    r1.x2 = newX2;
-                    r1.y2 = newY2;
+                    imageRect.x1 = newX1;
+                    imageRect.y1 = newY1;
+                    imageRect.x2 = newX2;
+                    imageRect.y2 = newY2;
                     if (*(void**)imgD == (void*)vtbl_141b59880) {
                         imgD[3] = newX1;
                         imgD[4] = newY1;
                         imgD[5] = newX2;
                         imgD[6] = newY2;
                     } else {
-                        (*(void (**)(void*, RectF*))(*(char**)imgD + 0x40))(imgD, &r1);
+                        (*(void (**)(void*, RectF*))(*(char**)imgD + 0x40))(imgD, &imageRect);
                     }
 
                     float* imgE = (float*)curEntry->unk60;  // src: GUESS (medium)
-                    r2.x1 = newX1;
-                    r2.y1 = newY1;
-                    r2.x2 = newX2;
-                    r2.y2 = newY2;
+                    boxRect.x1 = newX1;
+                    boxRect.y1 = newY1;
+                    boxRect.x2 = newX2;
+                    boxRect.y2 = newY2;
                     if (*(void**)imgE == (void*)vtbl_141b59880) {
                         imgE[3] = newX1;
                         imgE[4] = newY1;
                         imgE[5] = newX2;
                         imgE[6] = newY2;
                     } else {
-                        (*(void (**)(void*, RectF*))(*(char**)imgE + 0x40))(imgE, &r2);
+                        (*(void (**)(void*, RectF*))(*(char**)imgE + 0x40))(imgE, &boxRect);
                     }
 
                     ++entIdx;

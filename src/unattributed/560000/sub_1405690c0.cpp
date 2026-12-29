@@ -12,8 +12,8 @@ static_assert(sizeof(Struct_1405690c0_a2) == 0x14, "Struct_1405690c0_a2 layout")
 }
 extern "C" float GetSquaredConeDistance(float* a1, float* a2);  // 140566020
 
-extern "C" bool sub_1405690c0(float* a1 /* src: GUESS (low) */, Struct_1405690c0_a2* sphere /* src: GUESS (low) */) {
-    float limit = GetSquaredConeDistance(a1, (float*)&sphere->unk04);  // src: GUESS (low) returned threshold from helper
+extern "C" bool sub_1405690c0(float* cone /* src: GUESS (low) */, Struct_1405690c0_a2* sphere /* src: GUESS (low) */) {
+    float limit = GetSquaredConeDistance(cone, (float*)&sphere->unk04);  // src: GUESS (low) returned threshold from helper
     float radius = sphere->unk10;  // src: GUESS (medium) squared-compare operand at +0x10
     return radius * radius > limit;
 }

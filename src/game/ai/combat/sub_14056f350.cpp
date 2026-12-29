@@ -38,17 +38,18 @@ struct Blk {
 }  // namespace
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
 // address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_14056f350(Struct_14056f350_state* state /* src: GUESS (low) */, float* target /* src: GUESS (low) */) {
     Blk b;  // src: GUESS (medium) (block passed to the predicate)
     float dx = state->unk18 - target[0xB];  // src: GUESS (medium) (delta of position fields)
     float dy = state->unk1C - target[0xC];  // src: GUESS (medium) (delta of position fields)
     float dz = state->unk20 - target[0xD];  // src: GUESS (medium) (delta of position fields)
-    float f2 = state->unk0C;  // src: GUESS (low) (copied field)
+    float boundRadius = state->unk0C;  // src: GUESS (low) (copied field)
     b.dy = dy;
     b.tag = g_InitCollisionPairDispatchTable_index_2;
     b.f1 = state->unk08;
     b.f3 = state->unk10;
-    b.f2 = f2;
+    b.f2 = boundRadius;
     b.last = state->unk14;
     b.dx = dx;
     b.dz = dz;

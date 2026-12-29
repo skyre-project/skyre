@@ -207,7 +207,8 @@ struct FixedStr {
 
 }  // namespace
 
-extern "C" void sub_14021f3b0(NiNode* self /* src: GUESS (low) */, BSFadeNode* nodeIn /* src: GUESS (low) */, BSFadeNode* altNode /* src: GUESS (low) */, Struct_14021f3b0_slotMgr* slotTable /* src: GUESS (low) */, int a5) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_14021f3b0(NiNode* self /* src: GUESS (low) */, BSFadeNode* nodeIn /* src: GUESS (low) */, BSFadeNode* altNode /* src: GUESS (low) */, Struct_14021f3b0_slotMgr* slotTable /* src: GUESS (low) */, int equipSlot /* src: GUESS (low) */) {
     NiAVObject* node = (NiAVObject*)nodeIn;  // src: GUESS (medium) the 3D node being set up
     char* ownerCopy = (char*)self;  // src: GUESS (low)
     int equipKind = 0;  // src: GUESS (low)
@@ -217,7 +218,7 @@ extern "C" void sub_14021f3b0(NiNode* self /* src: GUESS (low) */, BSFadeNode* n
     Struct_14021f3b0_slotMgr* slotMgr = (Struct_14021f3b0_slotMgr*)((void***)g_pPlayer->GetBiped1(true));  // src: GUESS (low)
     char* prevHandle = (char*)slotTable->unk00;  // src: GUESS (low)
     void* defaultHandle = slotMgr->unk00;  // src: GUESS (low)
-    intptr_t slotIdx = a5;  // src: GUESS (low)
+    intptr_t slotIdx = equipSlot;  // src: GUESS (low)
 
     char* extraObj = nullptr;  // src: GUESS (low)
     if ((((char*)altNode) && (extraObj = (char*)altNode->GetExtraData((long long*)(char*)(char*)&FixedStrings_GetSingleton()->prn)) != nullptr) ||  // src: GUESS (low)
@@ -236,16 +237,16 @@ extern "C" void sub_14021f3b0(NiNode* self /* src: GUESS (low) */, BSFadeNode* n
         if (typedObj) {
             Struct_14021f3b0_equipRef* equipRef = nullptr;  // src: GUESS (low)
             if ((char*)slotTable->unk00) {
-                a5 = ((Struct_14021f3b0_unk00*)slotTable->unk00)->unk2770;
+                equipSlot = ((Struct_14021f3b0_unk00*)slotTable->unk00)->unk2770;
                 HandlePtr handleA;  // src: GUESS (low)
-                BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&a5, &handleA.p);  // src: GUESS (low)
+                BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&equipSlot, &handleA.p);  // src: GUESS (low)
                 if (handleA.p && ((Struct_14021f3b0_p*)handleA.p)->unk1A == 0x3E) {
                     equipRef = (Struct_14021f3b0_equipRef*)handleA.p;
                 }
             }
             if ((int)slotIdx == 0x20) {
-                char* f10 = ((Struct_14021f3b0_unk00*)slotTable->unk00)->unkF10;
-                if (f10 && ((TESObjectLIGH*)f10)->formType == 0x1F) {
+                char* lightForm = ((Struct_14021f3b0_unk00*)slotTable->unk00)->unkF10;
+                if (lightForm && ((TESObjectLIGH*)lightForm)->formType == 0x1F) {
                     void* key = (char*)(char*)&FixedStrings_GetSingleton()->weapon;
                     ownerCopy = (char*)self;
                     slotNode = BSUtilities_GetObjectByName((Obj*)self, key, true);
@@ -315,10 +316,10 @@ LABEL_49:
         if (prevHandle == defaultHandle) {
             bhkWorld_KillHavok((char*)node, 1, 1);
         }
-        float v66[2];
-        v66[0] = (float)(unsigned int)appTimer;
-        v66[1] = 0.0f;
-        node->UpdateDownwardPass((NiUpdateData*)v66, 0);
+        float updateTime[2];
+        updateTime[0] = (float)(unsigned int)appTimer;
+        updateTime[1] = 0.0f;
+        node->UpdateDownwardPass((NiUpdateData*)updateTime, 0);
         {
             NiPtr nodeRef((char*)node);  // src: GUESS (low)
             g_pMainShadowSceneNode->ProcessQueuedRemovals((RefObj*)node);

@@ -320,6 +320,7 @@ unsigned int AbstractHeap::GetPageSize() {
 }
 
 // sub_140cec380  name: AbstractHeap::BaseAllocate  // src: FO4_PDB (AbstractHeap::BaseAllocate, tufill sim 0.76)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140cec380 -- MemoryHeap large-block allocator: allocate `size` bytes aligned to `align`
 // (min 16) from the heap block chain (address ordered, 0x20-byte headers).
 //
@@ -424,10 +425,10 @@ u64 AbstractHeap::BaseAllocate(u64 size, u64 align, bool exact) {
                     if (exact || tail < (u64)this->minFreeBlockSize) {
                         u64 score = lead - 0x20;  // src: GUESS (low) (fit score)
                         if (lead < (u64)this->minFreeBlockSize) score = lead;
-                        u64 s2 = score + 1;  // src: GUESS (low) (adjusted fit score)
-                        if (p != cand) s2 = score;
-                        if (s2 < best) {
-                            best = s2;
+                        u64 candidateScore = score + 1;  // src: GUESS (low) (adjusted fit score)
+                        if (p != cand) candidateScore = score;
+                        if (candidateScore < best) {
+                            best = candidateScore;
                             blk = p;
                         }
                     }
@@ -456,9 +457,9 @@ u64 AbstractHeap::BaseAllocate(u64 size, u64 align, bool exact) {
             } else {
                 cur = this->memAllocated;
                 u64 top = cur + (u64)this->memHeap;  // src: GUESS (medium) (current top address)
-                u64 t2 = amask & (top + 0x20 + al - 1);  // src: GUESS (low) (aligned payload after top)
-                if (t2 != top + 0x20) t2 = amask & (top + (u64)this->minFreeBlockSize + al + 0x1F);
-                grow = t2 + want - top;
+                u64 alignedTop = amask & (top + 0x20 + al - 1);  // src: GUESS (low) (aligned payload after top)
+                if (alignedTop != top + 0x20) alignedTop = amask & (top + (u64)this->minFreeBlockSize + al + 0x1F);
+                grow = alignedTop + want - top;
             }
             newTop = cur + grow;
             if (this->pageSize) {

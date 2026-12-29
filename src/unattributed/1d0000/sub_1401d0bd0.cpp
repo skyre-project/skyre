@@ -13,13 +13,13 @@ struct AllocFunctorLocal {
 };
 }
 
-extern "C" long long sub_1401d0bd0(clib::BSTArray<void>* a1) {
+extern "C" long long sub_1401d0bd0(clib::BSTArray<void>* arrayObj /* src: GUESS (medium) */) {
     AllocFunctorLocal allocFunctor;  // src: GUESS (medium) stack functor passed to the array allocator
     try {
         allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocFunctor.owner = (char*)a1;
-        return BSTArrayBase_AddUninitialized(&a1->size, &allocFunctor,
-                                             a1->capacity, 0xC);
+        allocFunctor.owner = (char*)arrayObj;
+        return BSTArrayBase_AddUninitialized(&arrayObj->size, &allocFunctor,
+                                             arrayObj->capacity, 0xC);
     } catch (...) {
         throw;
     }

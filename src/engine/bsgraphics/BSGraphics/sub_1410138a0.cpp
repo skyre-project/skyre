@@ -13,6 +13,7 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(void*, unsigned long long);  //
 extern "C" void* BSFixedString_ctor_b1040(void*, void*);  // 140eb1040
 extern "C" void BSScatterTable_Grow_14c00(void*);  // 141014c00
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1410138a0(clib::BSTScatterTableBody* map /* src: GUESS (high) */, u64* key /* src: GUESS (high) */, u64* val /* src: GUESS (high) */, Opaque_1410138a0_unused* unused /* src: GUESS (medium) */) {
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, *key);
@@ -48,9 +49,9 @@ extern "C" int sub_1410138a0(clib::BSTScatterTableBody* map /* src: GUESS (high)
                 freeSlot = cand;
             } while (!freeSlot);
             map->free = freeCount - 1;
-            unsigned h2;  // src: GUESS (medium) hash of the occupant key
-            BSCRC32_CRC_8Bytes(&h2, *home);
-            u64* homeOfOcc = entries + 3ull * (h2 & (map->capacity - 1));  // src: GUESS (medium) occupant's home bucket
+            unsigned homeHash;  // src: GUESS (medium) hash of the occupant key
+            BSCRC32_CRC_8Bytes(&homeHash, *home);
+            u64* homeOfOcc = entries + 3ull * (homeHash & (map->capacity - 1));  // src: GUESS (medium) occupant's home bucket
             if (home == homeOfOcc) {
                 u64 next = home[2];  // src: GUESS (medium) chain link to keep
                 BSFixedString_ctor_b1040(freeSlot, key);

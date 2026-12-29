@@ -62,17 +62,18 @@ extern "C" void sub_1415c55a0(void* self);
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn(void);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1415c6000(Struct_1415c6000_owner* owner /* src: GUESS (medium) */) {
     long long result;  // src: GUESS (medium)
     UI_DialogYesNo* dialogSlot;  // src: GUESS (low)
-    // ONE 0x20 std::string (retail rsp0-0xc8): buffer/ptr Src (+0x0) and {size, capacity} si128 (+0x10);
+    // ONE 0x20 std::string (retail rsp0-0xc8): buffer/ptr Src (+0x0) and {size, capacity} sizeCapacity (+0x10);
     // sub_14010d1b0 / sub_140114530 read and write size/capacity
     struct {
         const void* Src[2];
         __m128i si128;
     } str;  // src: GUESS (medium)
     const void*(&Src)[2] = str.Src;  // src: GUESS (medium)
-    __m128i& si128 = str.si128;  // src: GUESS (medium)
+    __m128i& sizeCapacity = str.si128;  // src: GUESS (medium)
     __m128i dialogPos;  // src: GUESS (low)
     void* yesCallbacks[8];  // src: GUESS (low)
     void* noCallbacks[9];  // src: GUESS (low)
@@ -97,7 +98,7 @@ extern "C" long long sub_1415c6000(Struct_1415c6000_owner* owner /* src: GUESS (
     owner->unk200 = yesNoDialog;
 
     u64* nameStr = StringInternMap_GetOrInsert("CreationsSurePromptUpdate");  // src: GUESS (high)
-    si128 = _mm_load_si128((const __m128i*)kInt4_0_0_f_0);
+    sizeCapacity = _mm_load_si128((const __m128i*)kInt4_0_0_f_0);
     *(char*)Src = 0;
     u64 len = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (medium)
     u64 nameLen = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (medium)
@@ -135,7 +136,7 @@ extern "C" long long sub_1415c6000(Struct_1415c6000_owner* owner /* src: GUESS (
     noCallbacks[7] = noCallbacks;
 
     const void* arg = Src;  // src: GUESS (medium)
-    if (si128.m128i_i64[1] >= 0x10)
+    if (sizeCapacity.m128i_i64[1] >= 0x10)
         arg = Src[0];
     result = UI_DialogYesNo_InitChildWidgets(owner->unk200, &dialogPos, arg, noCallbacks, yesCallbacks);
 
@@ -150,9 +151,9 @@ extern "C" long long sub_1415c6000(Struct_1415c6000_owner* owner /* src: GUESS (
         *(long long*)&listVec->unk08 += 8;
     }
 
-    if (si128.m128i_i64[1] >= 0x10) {
+    if (sizeCapacity.m128i_i64[1] >= 0x10) {
         const void* buf = Src[0];  // src: GUESS (medium)
-        if (si128.m128i_i64[1] + 1 >= 0x1000) {
+        if (sizeCapacity.m128i_i64[1] + 1 >= 0x1000) {
             buf = *(const void**)((char*)Src[0] - 8);
             if ((unsigned long long)((char*)Src[0] - (char*)buf - 8) > 0x1F)
                 _invalid_parameter_noinfo_noreturn();

@@ -694,6 +694,7 @@ BGSDistantTreeBlock* BGSDistantTreeBlock::Construct(Opaque_14050abd0_node* node 
 }
 
 // sub_14050b050  name: BGSDistantTreeBlock::ClearTrees  // src: LE_MAP (?ClearTrees@BGSDistantTreeBlock@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: BGSDistantTreeBlock::Detach)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14050b050: tear down the chunk list at a1 (data +0, cap +8, size +0x10; alloc tag 0x57): for each 0x28-byte
 // node call its first member's vslot 0x1e8, free its record array, detach from the global manager, release its
 // ref and sized-delete it; then free the list and clear the map at +0x1c..+0x2c.
@@ -716,14 +717,14 @@ void BGSDistantTreeBlock::ClearTrees() {
             }
             NiNode* mgr = NiPointer_NiNode_BGSTerrainManager_spTreeNode;  // src: GUESS (medium) global manager
             if (mgr) {
-                Struct_14050b050_n2* n2 = (Struct_14050b050_n2*)*(char**)(*(char**)this + off);  // src: GUESS (low) node reloaded
-                NiAVObject* f2 = (NiAVObject*)n2->unk00;  // src: GUESS (low) node's first member
-                if (f2) {
-                    mgr->DetachChild2(f2);
-                    Struct_14050b050_n2* n3 = (Struct_14050b050_n2*)*(char**)(*(char**)this + off);  // src: GUESS (low) node reloaded
-                    char* c = (char*)n3->unk00;  // src: GUESS (medium) refcounted object held by node
+                Struct_14050b050_n2* treeNodeA = (Struct_14050b050_n2*)*(char**)(*(char**)this + off);  // src: GUESS (low) node reloaded
+                NiAVObject* treeObject = (NiAVObject*)treeNodeA->unk00;  // src: GUESS (low) node's first member
+                if (treeObject) {
+                    mgr->DetachChild2(treeObject);
+                    Struct_14050b050_n2* treeNodeB = (Struct_14050b050_n2*)*(char**)(*(char**)this + off);  // src: GUESS (low) node reloaded
+                    char* c = (char*)treeNodeB->unk00;  // src: GUESS (medium) refcounted object held by node
                     if (c) {
-                        n3->unk00 = 0;
+                        treeNodeB->unk00 = 0;
                         if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)c)->_refCount, -1) == 1)
                             ((NiRefObject*)c)->DeleteThis();
                     }
@@ -830,6 +831,7 @@ void BGSDistantTreeBlock::Attach() {
 }
 
 // sub_14050c100  name: BGSDistantTreeBlock::AllocateStaticData  // src: LE_MAP (?AllocateStaticData@BGSDistantTreeBlock@@SAXPAVTESWorldSpace@@@Z, matched by call graph: the one unmatched caller of a matched callee)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_14050c100
 // static
 void BGSDistantTreeBlock::AllocateStaticData(TESForm* form /* src: GUESS (high) */) {
@@ -838,15 +840,15 @@ void BGSDistantTreeBlock::AllocateStaticData(TESForm* form /* src: GUESS (high) 
 
     char buf1[0x110];  // src: GUESS (medium) scratch buffer for the editor ID
     memset(buf1, 0, 0x104);
-    const char* s1 = form->GetFormEditorID();
-    BuildTerrainTreeLSTPath(buf1, 0x104, s1);
+    const char* treeEditorId = form->GetFormEditorID();
+    BuildTerrainTreeLSTPath(buf1, 0x104, treeEditorId);
 
     StreamGuard stream;
     if (BSResource_OpenFileAtLocation(buf1 + 5, &stream.p, false, nullptr) == 0) {
         char buf2[0x110];  // src: GUESS (medium) scratch buffer for the editor ID
         memset(buf2, 0, 0x104);
-        const char* s2 = form->GetFormEditorID();
-        FormatTerrainTreeLODPath(buf2, 0x104, s2);
+        const char* lodEditorId = form->GetFormEditorID();
+        FormatTerrainTreeLODPath(buf2, 0x104, lodEditorId);
 
         NiPtrGuard tex;  // src: GUESS (medium) holds the looked-up alpha prop
         BSTextureDB_Demand(buf2, (long long*)&tex.p, 1, 0, 3, 0, 0);
@@ -916,6 +918,7 @@ void BGSDistantTreeBlock::Destruct_14050ac70() {
 }
 
 // sub_14050b8b0  name: BGSDistantTreeBlock::ReadTypes  // src: FO4_PDB (order: between 14050b2b0 and 14050bc00; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 706, here 841)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_14050b8b0: deserialize global array at 0x1431f4e10 from stream
 // static
 void BGSDistantTreeBlock::ReadTypes(void* stream__p) {
@@ -949,23 +952,23 @@ void BGSDistantTreeBlock::ReadTypes(void* stream__p) {
         do {
             PtrGuard item;  // src: GUESS (medium) (staging element read from stream)
 
-            int s1 = 4;  // src: GUESS (low) (read size argument)
-            stream->totalRead += stream->read(stream, &item.f0, 4, &s1, 1);
-            int s2 = 4;  // src: GUESS (low) (read size argument)
-            stream->totalRead += stream->read(stream, &item.f1, 4, &s2, 1);
-            int s3 = 4;  // src: GUESS (low) (read size argument)
-            stream->totalRead += stream->read(stream, &item.f2, 4, &s3, 1);
-            int s4 = 4;  // src: GUESS (low) (read size argument)
-            stream->totalRead += stream->read(stream, &item.f3, 4, &s4, 1);
-            int s5 = 4;  // src: GUESS (low) (read size argument)
-            stream->totalRead += stream->read(stream, &item.f4, 4, &s5, 1);
-            int s6 = 4;  // src: GUESS (low) (read size argument)
-            stream->totalRead += stream->read(stream, &item.f5, 4, &s6, 1);
-            int s7 = 4;  // src: GUESS (low) (read size argument)
-            stream->totalRead += stream->read(stream, &item.f6, 4, &s7, 1);
-            int s8 = 4;  // src: GUESS (low) (read size argument)
+            int readSizeA = 4;  // src: GUESS (low) (read size argument)
+            stream->totalRead += stream->read(stream, &item.f0, 4, &readSizeA, 1);
+            int readSizeB = 4;  // src: GUESS (low) (read size argument)
+            stream->totalRead += stream->read(stream, &item.f1, 4, &readSizeB, 1);
+            int readSizeC = 4;  // src: GUESS (low) (read size argument)
+            stream->totalRead += stream->read(stream, &item.f2, 4, &readSizeC, 1);
+            int readSizeD = 4;  // src: GUESS (low) (read size argument)
+            stream->totalRead += stream->read(stream, &item.f3, 4, &readSizeD, 1);
+            int readSizeE = 4;  // src: GUESS (low) (read size argument)
+            stream->totalRead += stream->read(stream, &item.f4, 4, &readSizeE, 1);
+            int readSizeF = 4;  // src: GUESS (low) (read size argument)
+            stream->totalRead += stream->read(stream, &item.f5, 4, &readSizeF, 1);
+            int readSizeG = 4;  // src: GUESS (low) (read size argument)
+            stream->totalRead += stream->read(stream, &item.f6, 4, &readSizeG, 1);
+            int readSizeH = 4;  // src: GUESS (low) (read size argument)
             int dummy;  // src: GUESS (low) (field read and discarded)
-            stream->totalRead += stream->read(stream, &dummy, 4, &s8, 1);
+            stream->totalRead += stream->read(stream, &dummy, 4, &readSizeH, 1);
 
             item.p = nullptr;
 
@@ -1254,6 +1257,7 @@ unsigned BGSDistantTreeBlock::AllocateStaticDataForTreeType(void* extents__p) {
 }
 
 // sub_14050acd0  name: BGSDistantTreeBlock::AddTree  // src: FO4_PDB (order: between 14050aab0 and 14050b050; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 770, here 594)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14050acd0: add a 0x14-byte record (*record) under key recordKey to the chunk node for that key in self's map (+0x40:
 // buckets +0x70, mask +0x54, sentinel +0x60), creating a new 0x28-byte node (capacity 75 records) when the
 // existing one is missing or full; then index the record in the map at self+0x20 by its low 24 bits.
@@ -1309,13 +1313,13 @@ void BGSDistantTreeBlock::AddTree(unsigned recordKey /* src: GUESS (medium) */, 
         node->unk24 = 0;
     }
     char* arr = (char*)&node->unk08;  // src: GUESS (medium)
-    AllocFunctor f2;  // src: GUESS (medium)
-    f2.vtbl = vtbl_1417e16e8;
-    f2.arr = arr;
-    unsigned at2 = ((unsigned (*)(unsigned* size, IAllocatorFunctor_14050acd0* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&node->unk18, (IAllocatorFunctor_14050acd0*)&f2, node->unk10, 0x14);  // src: GUESS (low)
-    if (at2 != 0xFFFFFFFFu) {
+    AllocFunctor recordAllocator;  // src: GUESS (medium)
+    recordAllocator.vtbl = vtbl_1417e16e8;
+    recordAllocator.arr = arr;
+    unsigned recordIndex = ((unsigned (*)(unsigned* size, IAllocatorFunctor_14050acd0* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&node->unk18, (IAllocatorFunctor_14050acd0*)&recordAllocator, node->unk10, 0x14);  // src: GUESS (low)
+    if (recordIndex != 0xFFFFFFFFu) {
         char* data = *(char**)arr;  // src: GUESS (medium)
-        Struct_14050acd0_dst* dst = (Struct_14050acd0_dst*)&((Struct_14050acd0_data_el*)data)[at2];  // src: GUESS (medium)
+        Struct_14050acd0_dst* dst = (Struct_14050acd0_dst*)&((Struct_14050acd0_data_el*)data)[recordIndex];  // src: GUESS (medium)
         ((unsigned long long*)dst)[0] = ((unsigned long long*)record)[0];
         dst->unk08 = record->unk08;
         dst->unk10 = record->unk10;
@@ -1349,6 +1353,7 @@ void BGSDistantTreeBlock::CompressInstance(void* src__p, void* dst__p) {
 }
 
 // sub_14050b5f0  name: BGSDistantTreeBlock::ExpandInstance  // src: FO4_PDB (order: between 14050b2b0 and 14050bc00; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 108, here 115)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14050b5f0: convert five u16 fields to floats, copy a 24-bit int and a flag byte into the output record.
 // static
 char BGSDistantTreeBlock::ExpandInstance(void* src__p, void* dst__p) {
@@ -1356,12 +1361,12 @@ char BGSDistantTreeBlock::ExpandInstance(void* src__p, void* dst__p) {
     Struct_14050b5f0_src* src /* src: GUESS (medium) */ = (Struct_14050b5f0_src*)src__p;
     Struct_14050b5f0_dst* dst /* src: GUESS (medium) */ = (Struct_14050b5f0_dst*)dst__p;
     // Stores are not in source-field order: the fifth value goes to dst+0xC, not dst+0xA.
-    float f0 = Float16ToFloat32(src->unk04);  // src: GUESS (low)
-    dst->unk00 = f0;
-    float f1 = Float16ToFloat32(src->unk06);  // src: GUESS (low)
-    dst->unk04 = f1;
-    float f2 = Float16ToFloat32(src->unk08);  // src: GUESS (low)
-    dst->unk08 = f2;
+    float posX = Float16ToFloat32(src->unk04);  // src: GUESS (low)
+    dst->unk00 = posX;
+    float posY = Float16ToFloat32(src->unk06);  // src: GUESS (low)
+    dst->unk04 = posY;
+    float posZ = Float16ToFloat32(src->unk08);  // src: GUESS (low)
+    dst->unk08 = posZ;
     float f3 = Float16ToFloat32(src->unk0C);  // src: GUESS (low)
     dst->unk10 = f3;
     float f4 = Float16ToFloat32(src->unk0A);  // src: GUESS (low)

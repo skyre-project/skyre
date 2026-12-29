@@ -13,7 +13,7 @@ struct Tgt {
 // sub_140ed12d0 -- BSResource prefix-location forwarder: for each prefix string in the array at +0x18 (count +0x28) build
 // prefix+name in a 0x104 buffer (strcpy_s/strcat_s) and call the inner location's vtable slot 0x20 on it; stops at the first
 // non-zero result. If every prefix returned non-zero (or there are none) it finally tries the bare name (returns 2 if null).
-int BSResource___A0xac99f91c__GlobalPaths::Lookup(const char* name, long long arg3 /* src: GUESS (low) forwarded to inner lookup */, long long arg4 /* src: GUESS (low) forwarded to inner lookup */, unsigned char arg5 /* src: GUESS (low) forwarded to inner lookup */) {
+int BSResource___A0xac99f91c__GlobalPaths::Lookup(const char* name, long long firstExtra /* src: GUESS (low) forwarded to inner lookup */, long long secondExtra /* src: GUESS (low) forwarded to inner lookup */, unsigned char flag /* src: GUESS (low) forwarded to inner lookup */) {
     SKD_FN(140ed12d0);
     typedef int (*Fn)(void*, const char*, long long, long long, unsigned char);
     char fullName[0x104];  // src: GUESS (medium) prefix+name scratch buffer
@@ -24,7 +24,7 @@ int BSResource___A0xac99f91c__GlobalPaths::Lookup(const char* name, long long ar
             strcpy_s(fullName, 0x104u, *(const char**)((char*)(*(void**)&this->names) + 8ull * prefixIdx));
             strcat_s(fullName, 0x104u, name);
             void* innerLoc = this->rootLocation;  // src: GUESS (medium) inner location object
-            result = (*(Fn*)(*(char**)innerLoc + 0x20))(innerLoc, fullName, arg3, arg4, arg5);
+            result = (*(Fn*)(*(char**)innerLoc + 0x20))(innerLoc, fullName, firstExtra, secondExtra, flag);
             prefixIdx++;
             if (prefixIdx >= this->names.size) {
                 if (!result) return result;
@@ -36,7 +36,7 @@ int BSResource___A0xac99f91c__GlobalPaths::Lookup(const char* name, long long ar
         // Every prefixed attempt failed (or there were none): try the bare name.
         if (name) {
             void* innerLoc = this->rootLocation;  // src: GUESS (medium) inner location object
-            return (*(Fn*)(*(char**)innerLoc + 0x20))(innerLoc, name, arg3, arg4, arg5);
+            return (*(Fn*)(*(char**)innerLoc + 0x20))(innerLoc, name, firstExtra, secondExtra, flag);
         }
         return 2;
     }
@@ -137,7 +137,7 @@ int BSResource___A0xac99f91c__GlobalPaths::TryPrefixedOpen(const char* name /* s
 // sub_140ed1b00  name: BSResource::`anonymous namespace'::GlobalPaths::DoGetInfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of BSResource::Location; 1 of 1 other functions with a known name in this slot have it; the LE vtable of the class too)
 // sub_140ed1b00 -- same prefix-merging forwarder as sub_140ed1a50 but with a 4-argument target call (vslot 6, +0x30):
 // target(buf, a3, a4) for each prefix+name until one fails, then target(name, a3, a4).
-int BSResource___A0xac99f91c__GlobalPaths::OpenResource(const char* name /* src: GUESS (medium) resource name */, long long arg3 /* src: GUESS (low) forwarded arg */, long long arg4 /* src: GUESS (low) forwarded arg */) {
+int BSResource___A0xac99f91c__GlobalPaths::OpenResource(const char* name /* src: GUESS (medium) resource name */, long long firstExtra /* src: GUESS (low) forwarded arg */, long long secondExtra /* src: GUESS (low) forwarded arg */) {
     SKD_FN(140ed1b00);
     unsigned i = 0;  // src: GUESS (low) prefix index
     int result = 1;  // src: GUESS (medium) last call status
@@ -147,7 +147,7 @@ int BSResource___A0xac99f91c__GlobalPaths::OpenResource(const char* name /* src:
             strcpy_s(buf, 0x104u, ((const char**)(*(void**)&this->names))[i]);
             strcat_s(buf, 0x104u, name);
             Tgt* t = (Tgt*)this->rootLocation;  // src: GUESS (medium) call target
-            result = ((int (*)(Tgt*, const char*, long long, long long))(*(const BSResource__Location_vtbl**)t)->DoGetInfo1)(t, buf, arg3, arg4);  // class: RECORDED (receiver seen in the original game)
+            result = ((int (*)(Tgt*, const char*, long long, long long))(*(const BSResource__Location_vtbl**)t)->DoGetInfo1)(t, buf, firstExtra, secondExtra);  // class: RECORDED (receiver seen in the original game)
             i++;
             if (i >= this->names.size) {
                 if (!result) return result;
@@ -157,7 +157,7 @@ int BSResource___A0xac99f91c__GlobalPaths::OpenResource(const char* name /* src:
         if (!result) return result;
     }
     Tgt* t = (Tgt*)this->rootLocation;
-    return ((int (*)(Tgt*, const char*, long long, long long))(*(const BSResource__Location_vtbl**)t)->DoGetInfo1)(t, name, arg3, arg4);  // class: RECORDED (receiver seen in the original game)
+    return ((int (*)(Tgt*, const char*, long long, long long))(*(const BSResource__Location_vtbl**)t)->DoGetInfo1)(t, name, firstExtra, secondExtra);  // class: RECORDED (receiver seen in the original game)
 }
 
 // sub_140ed1e70  name: BSResource::`anonymous namespace'::GlobalPaths::DoTraversePrefix  // src: LE_MAP (by vtable slot, confidence: high: slot 0x5 of BSResource::Location; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)

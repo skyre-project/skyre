@@ -90,16 +90,17 @@ struct CondEvalParams {
 }
 
 // sub_140459080  name: BGSProcedureTreeSequence::~BGSProcedureTreeSequence  // src: COMMONLIB (vtable slot 0x0: ~BGSProcedureTreeSequence() override)
-// sub_140459080: calls sub_14048a880; if (a2 & 1) calls sub_1415a743c(this, 0x30); returns this.
-BGSProcedureTreeSequence* BGSProcedureTreeSequence::DeletingDtor(unsigned int a2) {
+// sub_140459080: calls sub_14048a880; if (deleteFlags & 1) calls sub_1415a743c(this, 0x30); returns this.
+BGSProcedureTreeSequence* BGSProcedureTreeSequence::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140459080);
     BGSProcedureTreeBranch_dtor(this);
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x30);
     return this;
 }
 
 // sub_14048b360  name: BGSProcedureTreeSequence::Process  // src: LE_MAP (?Process@BGSProcedureTreeSequence@@EBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0x4 of BGSProcedureTreeSequence)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14048b360: evaluates and advances package/procedure tree child node state
 void BGSProcedureTreeSequence::Process(uint64_t** arContext /* name src: FO4_PDB */) {
     SKD_FN(14048b360);
@@ -116,13 +117,13 @@ void BGSProcedureTreeSequence::Process(uint64_t** arContext /* name src: FO4_PDB
     } else {
         CondEvalParams params;  // src: GUESS (medium)
         ConditionCheckParams_ctor((char*)&params);
-        u64* p0 = *arContext;  // src: GUESS (low)
+        u64* rootContext = *arContext;  // src: GUESS (low)
         params.f[0] = actor;
-        ConditionCheckParams_InitFromForm((char*)&params, ((Struct_BGSProcedureTreeSequence_quest*)((Struct_BGSProcedureTreeSequence_context*)p0)->unk18)->unk08);
-        u64* p1 = *arContext;  // src: GUESS (low)
+        ConditionCheckParams_InitFromForm((char*)&params, ((Struct_BGSProcedureTreeSequence_quest*)((Struct_BGSProcedureTreeSequence_context*)rootContext)->unk18)->unk08);
+        u64* subjectContext = *arContext;  // src: GUESS (low)
         uint32_t rem = count;  // src: GUESS (low)
-        params.f[6] = ((Struct_14048b360_p1*)p1)->unk10;
-        params.f[4] = p1[0];
+        params.f[6] = ((Struct_14048b360_p1*)subjectContext)->unk10;
+        params.f[4] = subjectContext[0];
         uint32_t idx = ((unsigned int (*)(char*))(*(const BGSProcedureTreeOneChildExecState_vtbl**)state)->QNodeIndex)((char*)state);  // src: GUESS (low)
         if (count != 0) {
             while (true) {
@@ -168,12 +169,12 @@ void BGSProcedureTreeSequence::Process(uint64_t** arContext /* name src: FO4_PDB
     }
 
     u64 curSubState = state->execState;  // src: GUESS (low)
-    uint8_t c40 = ((uint8_t (*)(char*))(*(const IProcedureTreeItem_vtbl**)node)->GetSuccessCompletesPackage)((char*)node);  // src: GUESS (low)
+    uint8_t successCompletes = ((uint8_t (*)(char*))(*(const IProcedureTreeItem_vtbl**)node)->GetSuccessCompletesPackage)((char*)node);  // src: GUESS (low)
     StepArgs stepArgs;  // src: GUESS (medium)
     stepArgs.unk00 = *arContext;
     stepArgs.unk08 = curSubState;
     stepArgs.unk10 = 0;
-    stepArgs.unk12 = c40;
+    stepArgs.unk12 = successCompletes;
     ((void (*)(char*, StepArgs*))(*(const IProcedureTreeItem_vtbl**)node)->Process)((char*)node, &stepArgs);
 
     PackageProcedureNodeState* pkgInfoAfter = (PackageProcedureNodeState*)AIProcess_GetActorPackage(((Struct_14048b360_arContext_b*)(**arContext))->unkF8);  // src: GUESS (low)

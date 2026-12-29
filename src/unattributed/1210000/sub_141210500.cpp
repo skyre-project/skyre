@@ -43,6 +43,7 @@ __forceinline float NegLane0(__m128 v) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141210500(float* src /* src: GUESS (medium) */, Struct_141210500_dst* dst /* src: GUESS (medium) */) {
     float x = src[0];  // src: GUESS (medium)
     float y = src[1];  // src: GUESS (medium)
@@ -50,13 +51,13 @@ extern "C" void sub_141210500(float* src /* src: GUESS (medium) */, Struct_14121
     if (y == 0.0f) {
         // y == 0: build the basis directly from the sin/cos of z
         __m128 s = sincosf_a8050(z);  // src: GUESS (low)
-        float s0 = _mm_cvtss_f32(s);  // src: GUESS (low)
-        float s1 = _mm_cvtss_f32(_mm_shuffle_ps(s, s, 1));  // src: GUESS (low)
+        float sinZ = _mm_cvtss_f32(s);  // src: GUESS (low)
+        float cosZ = _mm_cvtss_f32(_mm_shuffle_ps(s, s, 1));  // src: GUESS (low)
         if (x == 0.0f) {
-            dst->unk04 = s0;
+            dst->unk04 = sinZ;
             dst->unk0C = NegLane0(s);
-            dst->unk00 = s1;
-            dst->unk10 = s1;
+            dst->unk00 = cosZ;
+            dst->unk10 = cosZ;
             dst->unk08 = 0;
             (*(unsigned long long*)&dst->unk14) = 0;
             dst->unk1C = 0;
@@ -64,21 +65,21 @@ extern "C" void sub_141210500(float* src /* src: GUESS (medium) */, Struct_14121
         } else {
             // x != 0: compose a second basis from x and multiply the two
             float basisA[9];  // src: GUESS (low)
-            basisA[1] = s0;
+            basisA[1] = sinZ;
             basisA[3] = NegLane0(s);
-            basisA[0] = s1;
-            basisA[4] = s1;
+            basisA[0] = cosZ;
+            basisA[4] = cosZ;
             _mm_storeu_ps(&basisA[5], *(const __m128*)kVec4_0_0_0_1);
             basisA[2] = 0.0f;
             __m128 t = sincosf_a8050(x);  // src: GUESS (low)
             float basisB[9];  // src: GUESS (low)
             _mm_storeu_ps(&basisB[0], *(const __m128*)kVec4_1_0_0_0);
-            float t0 = _mm_cvtss_f32(t);  // src: GUESS (low)
-            float t1 = _mm_cvtss_f32(_mm_shuffle_ps(t, t, 1));  // src: GUESS (low)
-            basisB[5] = t0;
+            float sinX = _mm_cvtss_f32(t);  // src: GUESS (low)
+            float cosX = _mm_cvtss_f32(_mm_shuffle_ps(t, t, 1));  // src: GUESS (low)
+            basisB[5] = sinX;
             basisB[7] = NegLane0(t);
-            basisB[4] = t1;
-            basisB[8] = t1;
+            basisB[4] = cosX;
+            basisB[8] = cosX;
             basisB[6] = 0.0f;
             char product[48];  // src: GUESS (low)
             Struct_141210500_result* result = (Struct_141210500_result*)NiMatrix3_times(basisA, product, basisB);  // src: GUESS (low)

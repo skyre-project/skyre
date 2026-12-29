@@ -39,52 +39,53 @@ MovementHandlerAgentDirectionPassThrough* MovementHandlerAgentDirectionPassThrou
 }
 
 // sub_14122c610  name: MovementHandlerAgentDirectionPassThrough::UpdateSmallDelta  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2 of IMovementHandlerAgent; the LE vtable of the class has the same number of slots and this function there; 10 of 11 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14122c610: transforms rotation Euler angles by an inverse/transposed 3x3 matrix
 bool MovementHandlerAgentDirectionPassThrough::UpdateSmallDelta(Struct_14122c610* pair /* src: GUESS (medium) */) {
     SKD_FN(14122c610);
     IMovementHandlerAgent* self /* src: GUESS (low) */ = (IMovementHandlerAgent*)this;
-    M3 m1;  // src: GUESS (high) (matrix filled by sub_1411d66a0)
-    M3 m2;  // src: GUESS (high) (matrix filled by sub_14120e350)
-    M3 m3;  // src: GUESS (high) (product m2 * m1)
+    M3 currentRotation;  // src: GUESS (high) (matrix filled by sub_1411d66a0)
+    M3 desiredRotation;  // src: GUESS (high) (matrix filled by sub_14120e350)
+    M3 resultRotation;  // src: GUESS (high) (product desiredRotation * currentRotation)
 
-    IMovementState_GetRotation(((Struct_14122c610_self*)self)[-1].unk00, &m1);
+    IMovementState_GetRotation(((Struct_14122c610_self*)self)[-1].unk00, &currentRotation);
 
-    float m1_0 = m1.m[0];  // src: GUESS (medium)
-    float m1_1 = m1.m[1];  // src: GUESS (medium)
-    float m1_2 = m1.m[2];  // src: GUESS (medium)
-    float m1_3 = m1.m[3];  // src: GUESS (medium)
-    float m1_4 = m1.m[4];  // src: GUESS (medium)
-    float m1_5 = m1.m[5];  // src: GUESS (medium)
-    float m1_6 = m1.m[6];  // src: GUESS (medium)
-    float m1_7 = m1.m[7];  // src: GUESS (medium)
-    float m1_8 = m1.m[8];  // src: GUESS (medium)
+    float m1_0 = currentRotation.m[0];  // src: GUESS (medium)
+    float m1_1 = currentRotation.m[1];  // src: GUESS (medium)
+    float m1_2 = currentRotation.m[2];  // src: GUESS (medium)
+    float m1_3 = currentRotation.m[3];  // src: GUESS (medium)
+    float m1_4 = currentRotation.m[4];  // src: GUESS (medium)
+    float m1_5 = currentRotation.m[5];  // src: GUESS (medium)
+    float m1_6 = currentRotation.m[6];  // src: GUESS (medium)
+    float m1_7 = currentRotation.m[7];  // src: GUESS (medium)
+    float m1_8 = currentRotation.m[8];  // src: GUESS (medium)
 
     float* src = (float*)pair->unk00;  // src: GUESS (medium) (first input angle block)
-    MovementUtils_ComputeRotationFromEulerAngles(src[18], src[16], src[17], &m2);
+    MovementUtils_ComputeRotationFromEulerAngles(src[18], src[16], src[17], &desiredRotation);
 
-    float m2_0 = m2.m[0];  // src: GUESS (medium)
-    float m2_3 = m2.m[3];  // src: GUESS (medium)
-    float m2_6 = m2.m[6];  // src: GUESS (medium)
-    m3.m[0] = (m2_3 * m1_3 + m2_0 * m1_0) + m2_6 * m1_6;
-    m3.m[3] = (m2_3 * m1_4 + m2_0 * m1_1) + m2_6 * m1_7;
-    m3.m[6] = (m2_3 * m1_5 + m2_0 * m1_2) + m2_6 * m1_8;
+    float m2_0 = desiredRotation.m[0];  // src: GUESS (medium)
+    float m2_3 = desiredRotation.m[3];  // src: GUESS (medium)
+    float m2_6 = desiredRotation.m[6];  // src: GUESS (medium)
+    resultRotation.m[0] = (m2_3 * m1_3 + m2_0 * m1_0) + m2_6 * m1_6;
+    resultRotation.m[3] = (m2_3 * m1_4 + m2_0 * m1_1) + m2_6 * m1_7;
+    resultRotation.m[6] = (m2_3 * m1_5 + m2_0 * m1_2) + m2_6 * m1_8;
 
-    float m2_1 = m2.m[1];  // src: GUESS (medium)
-    float m2_4 = m2.m[4];  // src: GUESS (medium)
-    float m2_7 = m2.m[7];  // src: GUESS (medium)
-    m3.m[1] = (m2_4 * m1_3 + m2_1 * m1_0) + m2_7 * m1_6;
-    m3.m[4] = (m2_4 * m1_4 + m2_1 * m1_1) + m2_7 * m1_7;
-    m3.m[7] = (m2_4 * m1_5 + m2_1 * m1_2) + m2_7 * m1_8;
+    float m2_1 = desiredRotation.m[1];  // src: GUESS (medium)
+    float m2_4 = desiredRotation.m[4];  // src: GUESS (medium)
+    float m2_7 = desiredRotation.m[7];  // src: GUESS (medium)
+    resultRotation.m[1] = (m2_4 * m1_3 + m2_1 * m1_0) + m2_7 * m1_6;
+    resultRotation.m[4] = (m2_4 * m1_4 + m2_1 * m1_1) + m2_7 * m1_7;
+    resultRotation.m[7] = (m2_4 * m1_5 + m2_1 * m1_2) + m2_7 * m1_8;
 
-    float m2_2 = m2.m[2];  // src: GUESS (medium)
-    float m2_5 = m2.m[5];  // src: GUESS (medium)
-    float m2_8 = m2.m[8];  // src: GUESS (medium)
+    float m2_2 = desiredRotation.m[2];  // src: GUESS (medium)
+    float m2_5 = desiredRotation.m[5];  // src: GUESS (medium)
+    float m2_8 = desiredRotation.m[8];  // src: GUESS (medium)
     float* dst = (float*)pair->unk08;  // src: GUESS (medium) (output angle block)
-    m3.m[2] = (m2_5 * m1_3 + m2_2 * m1_0) + m2_8 * m1_6;
-    m3.m[5] = (m2_5 * m1_4 + m2_2 * m1_1) + m2_8 * m1_7;
-    m3.m[8] = (m2_5 * m1_5 + m2_2 * m1_2) + m2_8 * m1_8;
+    resultRotation.m[2] = (m2_5 * m1_3 + m2_2 * m1_0) + m2_8 * m1_6;
+    resultRotation.m[5] = (m2_5 * m1_4 + m2_2 * m1_1) + m2_8 * m1_7;
+    resultRotation.m[8] = (m2_5 * m1_5 + m2_2 * m1_2) + m2_8 * m1_8;
 
-    return NiMatrix3_ToEulerAnglesZXY(m3.m, dst + 2, dst, dst + 1);
+    return NiMatrix3_ToEulerAnglesZXY(resultRotation.m, dst + 2, dst, dst + 1);
 }
 
 // sub_14122c8d0  name: MovementHandlerAgentDirectionPassThrough::~MovementHandlerAgentDirectionPassThrough  // src: GUESS (confidence: high) (scalar deleting dtor: calls base dtor, frees 0x20 bytes when flag bit 0 set, returns this)

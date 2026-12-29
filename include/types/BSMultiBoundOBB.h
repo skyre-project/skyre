@@ -119,7 +119,7 @@ struct BSMultiBoundOBB : public BSMultiBoundAABB {
     SKD_METHOD BSMultiBoundOBB* DeletingDtor(unsigned int flags);       // sub_140213af0
     SKD_METHOD BSMultiBoundOBB* Construct();            // sub_140fcf800
     SKD_METHOD void GetVertices(float* corners /* src: GUESS (medium) */); // sub_140fcf840
-    SKD_METHOD unsigned CheckBound(float* a2);           // sub_140fcfb20
+    SKD_METHOD unsigned CheckBound(float* sphere /* src: GUESS (high) */);           // sub_140fcfb20
     SKD_METHOD long long CheckBound_140fcfd90(BSMultiBound* other /* src: GUESS (medium) */); // sub_140fcfd90
     SKD_METHOD unsigned int WithinFrustum(char* planes /* src: GUESS (medium) */);           // sub_140fd02b0
     SKD_METHOD char CompletelyWithinFrustum_140fd0410(void* frustum /* src: GUESS (medium) */); // sub_140fd0410

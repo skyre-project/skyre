@@ -394,10 +394,11 @@ extern "C" void AITimer_LoadGame(void* self /* src: GUESS (medium) */, BGSLoadGa
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream /* src: GUESS (medium) */);  // 140855090
 
 // sub_1408c69a0  name: CombatBehaviorSearch::Enter  // src: LE_MAP (?Enter@CombatBehaviorSearch@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408c69a0: updates combat search target / lock data and initializes search controller
 void CombatBehaviorSearch::Enter() {
     SKD_FN(1408c69a0);
-    Struct_1408c7060* a1 = (Struct_1408c7060*)this;
+    Struct_1408c7060* searchBase = (Struct_1408c7060*)this;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
     Struct_1408c69a0_tls6a0* tls6a0 = (Struct_1408c69a0_tls6a0*)tls->unk6A0;
     // per-thread combat search context
@@ -425,7 +426,7 @@ void CombatBehaviorSearch::Enter() {
         tls6a0 = (Struct_1408c69a0_tls6a0*)tls->unk6A0;
     }
 
-    Struct_1408c69a0* r14 = (Struct_1408c69a0*)*(char**)tls6a0->unk158->unk20;
+    Struct_1408c69a0* groupState = (Struct_1408c69a0*)*(char**)tls6a0->unk158->unk20;
 
     float posBuf[36];
     targetRef->GetWorldLocation(posBuf);
@@ -435,18 +436,18 @@ void CombatBehaviorSearch::Enter() {
         uint64_t extra;
     } sphere;
 
-    if (r14->unkE0 != nullptr &&
-        (sphere.x = r14->unk100,
-         sphere.y = r14->unk104,
-         sphere.z = r14->unk108,
-         sphere.extra = r14->unk110,
+    if (groupState->unkE0 != nullptr &&
+        (sphere.x = groupState->unk100,
+         sphere.y = groupState->unk104,
+         sphere.z = groupState->unk108,
+         sphere.extra = groupState->unk110,
          BGSWorldLocation_GetDistanceSquared(posBuf, &sphere.x) <= kFloat_6p710886e7)) {
-        if (r14->searchingMemberHandle == 0) {
+        if (groupState->searchingMemberHandle == 0) {
             float vx = NiPoint3_ZERO;
             float vy = g_HighProcessData_ctor_float;
             float vz = g_HighProcessData_ctor_float_2;
 
-            Struct_1408c78c0* found = (Struct_1408c78c0*)CombatGroup_FindSearchLocation((char*)r14, (char*)targetRef, 0, kFloat_NegMax);
+            Struct_1408c78c0* found = (Struct_1408c78c0*)CombatGroup_FindSearchLocation((char*)groupState, (char*)targetRef, 0, kFloat_NegMax);
             if (found != nullptr) {
                 char* fowner = (char*)found->unk10;
                 if (fowner == (char*)targetRef->GetSpace()) {
@@ -459,10 +460,10 @@ void CombatBehaviorSearch::Enter() {
             unsigned int tmpId;
             SearchAreaRAII sa;
             sa.data.unk0 = *((Actor*)targetRef)->GetActorHandle(&tmpId);
-            Opaque_1408c69a0_e0* e0 = (Opaque_1408c69a0_e0*)r14->unkE0;
-            sa.data.ptr8 = e0;
-            if (e0 != nullptr) {
-                _InterlockedIncrement((volatile long*)((Struct_1408c69a0_e0*)e0)->unk80);
+            Opaque_1408c69a0_e0* groupTable = (Opaque_1408c69a0_e0*)groupState->unkE0;
+            sa.data.ptr8 = groupTable;
+            if (groupTable != nullptr) {
+                _InterlockedIncrement((volatile long*)((Struct_1408c69a0_e0*)groupTable)->unk80);
             }
             BSTArrayHeapAllocator_ctor((char*)&sa.data.arrData);
             BSTArrayBase_ctor((char*)sa.data.arrBase);
@@ -471,13 +472,13 @@ void CombatBehaviorSearch::Enter() {
             sa.data.z = vz;
             sa.data.unk38 = 0;
 
-            uint32_t count = r14->unk30;
+            uint32_t count = groupState->unk30;
             for (uint32_t i = 0; i < count; ++i) {
                 float pt[3];
                 *(uint64_t*)&pt[0] = 0;
                 pt[2] = 0.0f;
 
-                unsigned int elemHandle = ARRAY_ELEMENT(Struct_1408c69a0_unk20_el, r14->unk20, i)->unk00;
+                unsigned int elemHandle = ARRAY_ELEMENT(Struct_1408c69a0_unk20_el, groupState->unk20, i)->unk00;
                 Actor* elemRef = nullptr;
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(&elemHandle, (char**)&elemRef);
                 if (elemRef != nullptr) {
@@ -554,12 +555,12 @@ void CombatBehaviorSearch::Enter() {
             CombatPath_BuildRequest((long long*)obj1, nullptr, nullptr, nullptr);
             CombatPath_SetSpeed_d95e0(obj1, 1);
 
-            NiRefObject* oldObj = a1->unk00;
+            NiRefObject* oldObj = searchBase->unk00;
             if (((char*)oldObj) != (char*)obj1) {
                 if (obj1 != nullptr) {
                     _InterlockedIncrement((volatile long*)&obj1->unk08);
                 }
-                a1->unk00 = (CombatPath*)obj1;
+                searchBase->unk00 = (CombatPath*)obj1;
                 if (oldObj != nullptr) {
                     if (_InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1) {
                         oldObj->DeleteThis();
@@ -567,18 +568,18 @@ void CombatBehaviorSearch::Enter() {
                 }
             }
 
-            PathingLockData* v70 = nullptr;
-            Struct_1408c69a0_v68* v68 = nullptr;
-            Struct_1408c69a0_v60* v60 = nullptr;
-            Struct_1408c69a0_v58* v58 = nullptr;
+            PathingLockData* lockHolder = nullptr;
+            Struct_1408c69a0_v68* lockPrimary = nullptr;
+            Struct_1408c69a0_v60* lockSecondary = nullptr;
+            Struct_1408c69a0_v58* lockTertiary = nullptr;
             char** lockArg = nullptr;
 
             TESRace* actorProcess = targetRef->race;
             if ((actorProcess->data.flags >> 20) & 1) {
-                v60 = nullptr;
+                lockSecondary = nullptr;
                 ehFlags |= 4;
-                v58 = nullptr;
-                lockArg = (char**)&v58;
+                lockTertiary = nullptr;
+                lockArg = (char**)&lockTertiary;
                 ehFlags |= 8;
             } else {
                 if (MemoryManager_Instance_uiinitFence != 2) {
@@ -594,62 +595,62 @@ void CombatBehaviorSearch::Enter() {
                 } else {
                     lockData = nullptr;
                 }
-                v70 = lockData;
+                lockHolder = lockData;
                 if (lockData != nullptr) {
                     _InterlockedIncrement((volatile long*)&lockData->_refCount);
                 }
                 ehFlags |= 1;
-                v68 = (Struct_1408c69a0_v68*)lockData;
+                lockPrimary = (Struct_1408c69a0_v68*)lockData;
                 if (lockData != nullptr) {
                     _InterlockedIncrement((volatile long*)&lockData->_refCount);
                 }
-                lockArg = (char**)&v68;
+                lockArg = (char**)&lockPrimary;
                 ehFlags |= 2;
             }
 
-            CombatPath* curObj = a1->unk00;
+            CombatPath* curObj = searchBase->unk00;
             BSPathingRequest* res28 = (BSPathingRequest*)curObj->GetRequest();
             res28->SetActorLockData((Struct_1411cbe20*)lockArg);
 
             if (ehFlags & 8) {
                 ehFlags &= ~8u;
-                if (v58 != nullptr) {
-                    if (_InterlockedExchangeAdd((volatile long*)&v58->unk08, -1) == 1) {
-                        ((PolymorphicObject*)v58)->DeletingDtor(1);
+                if (lockTertiary != nullptr) {
+                    if (_InterlockedExchangeAdd((volatile long*)&lockTertiary->unk08, -1) == 1) {
+                        ((PolymorphicObject*)lockTertiary)->DeletingDtor(1);
                     }
                 }
             }
             if (ehFlags & 4) {
                 ehFlags &= ~4u;
-                if (v60 != nullptr) {
-                    if (_InterlockedExchangeAdd((volatile long*)&v60->unk08, -1) == 1) {
-                        ((PolymorphicObject*)v60)->DeletingDtor(1);
+                if (lockSecondary != nullptr) {
+                    if (_InterlockedExchangeAdd((volatile long*)&lockSecondary->unk08, -1) == 1) {
+                        ((PolymorphicObject*)lockSecondary)->DeletingDtor(1);
                     }
                 }
             }
             if (ehFlags & 2) {
                 ehFlags &= ~2u;
-                if (v68 != nullptr) {
-                    if (_InterlockedExchangeAdd((volatile long*)&v68->unk08, -1) == 1) {
-                        ((PolymorphicObject*)v68)->DeletingDtor(1);
+                if (lockPrimary != nullptr) {
+                    if (_InterlockedExchangeAdd((volatile long*)&lockPrimary->unk08, -1) == 1) {
+                        ((PolymorphicObject*)lockPrimary)->DeletingDtor(1);
                     }
                 }
             }
             if (ehFlags & 1) {
-                if (v70 != nullptr) {
-                    if (_InterlockedExchangeAdd((volatile long*)&v70->_refCount, -1) == 1) {
-                        ((PolymorphicObject*)v70)->DeletingDtor(1);
+                if (lockHolder != nullptr) {
+                    if (_InterlockedExchangeAdd((volatile long*)&lockHolder->_refCount, -1) == 1) {
+                        ((PolymorphicObject*)lockHolder)->DeletingDtor(1);
                     }
                 }
             }
 
             // CombatPath::Start on the controller's path object
-            a1->unk00->Start();
-            CombatGroup_SetSearchingMember(r14, (long long)targetRef);
-            float f1 = fCombatSearchCheckDestinationTime;
-            float f0 = AITimer_fTimer;
-            a1->unk08 = f0;
-            a1->unk0C = f1;
+            searchBase->unk00->Start();
+            CombatGroup_SetSearchingMember(groupState, (long long)targetRef);
+            float checkTime = fCombatSearchCheckDestinationTime;
+            float stampTime = AITimer_fTimer;
+            searchBase->unk08 = stampTime;
+            searchBase->unk0C = checkTime;
         }
     } else {
         // no valid search target: reset the combat thread

@@ -890,7 +890,7 @@ void MagicCaster::Update(float deltaTime /* src: GUESS (medium) */) {
 // sub_1405ca500  name: MagicCaster::CastSpellImmediate  // src: COMMONLIB (vtable slot 0x1: virtual void CastSpellImmediate(MagicItem* a_spell, bool a_noHitEffectArt, TESObjectREFR* a_target, float a_effectiveness, bool a_hostileEffectivenessOnly, float a_magnitudeOverride, Actor* a_blameActor))
 // sub_1405ca500: object init helper; fills fields at +0x20..+0x40, virtual dispatch, then calls sub_1405caca0 and clears +0x3c.
 // body: MUDCRAB (unmapped/support/MagicCaster_5ca500.cpp)
-long long MagicCaster::CastSpellImmediate(MagicItem* spell, char a3, TESObjectREFR* target, float a5, char a6, float a7) {
+long long MagicCaster::CastSpellImmediate(MagicItem* spell, char noHitEffectArt /* src: GUESS (high) */, TESObjectREFR* target, float effectiveness /* src: GUESS (high) */, char hostileEffectivenessOnly /* src: GUESS (high) */, float overrideMagnitude /* src: GUESS (high) */) {
     SKD_FN(1405ca500);
     if (target) {
         unsigned targetHandle;  // src: GUESS (confidence: high)
@@ -911,9 +911,9 @@ long long MagicCaster::CastSpellImmediate(MagicItem* spell, char a3, TESObjectRE
     }
     this->state = 0;
     this->SetCurrentSpellImpl(spell);
-    this->magnitudeOverride = a7;
-    *(unsigned*)&a7 = 0;
-    s64 result = MagicCaster_FindTargets_caca0((char*)this, a5, (unsigned*)&a7, 0, a3, a6);
+    this->magnitudeOverride = overrideMagnitude;
+    *(unsigned*)&overrideMagnitude = 0;
+    s64 result = MagicCaster_FindTargets_caca0((char*)this, effectiveness, (unsigned*)&overrideMagnitude, 0, noHitEffectArt, hostileEffectivenessOnly);
     *(unsigned*)&this->magnitudeOverride = 0;
     return result;
 }
@@ -1368,6 +1368,7 @@ long long MagicCaster::FinishLoadGame() {
 }
 
 // sub_1405cd6b0  name: MagicCaster::FinishCast  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405cd6b0 -- detach/reset the attachment state of param_1. When a target (+0x28) exists and the
 // subsystem DAT_1421a36d0 is live and the target is of kind 2/2 (vfuncs 0x2a8/0x2b8), it builds a
 // query descriptor (sub_1405d0030 + fields from vfuncs 0x68/0xb0/0xa8 and sub_14014b6a0), scans the
@@ -1420,9 +1421,9 @@ void MagicCaster::FinishCast() {
             if (count != 0) {
                 do {
                     if (matchIdx != 0xffffffff) break;
-                    char ok1 = sub_1407f71c0(matchOut, (long long)mgr->limited.data + idx2 * 4, queryDesc);  // src: GUESS (low) match flag
+                    char isMatch = sub_1407f71c0(matchOut, (long long)mgr->limited.data + idx2 * 4, queryDesc);  // src: GUESS (low) match flag
                     matchIdx = selIdx;
-                    if (ok1 != 0) {
+                    if (isMatch != 0) {
                         selIdx = idx2;
                         matchIdx = idx2;
                     }
@@ -1436,9 +1437,9 @@ void MagicCaster::FinishCast() {
             }
         }
 
-        char ok2 = Projectile_Manager_Find(chosenId, &resolvedRef);  // src: GUESS (low) resolve success flag
+        char isFound = Projectile_Manager_Find(chosenId, &resolvedRef);  // src: GUESS (low) resolve success flag
         Struct_1405cd6b0_refHeld* refHeld = (Struct_1405cd6b0_refHeld*)resolvedRef;  // src: GUESS (medium) resolved intrusive ref
-        if (ok2 != 0 && resolvedRef != 0) Projectile_Kill(resolvedRef);
+        if (isFound != 0 && resolvedRef != 0) Projectile_Kill(resolvedRef);
         Projectile_LaunchData_dtor(queryDesc);
         if (refHeld != 0) {
             int oldRefCount = refHeld->unk28;  // src: GUESS (medium) intrusive refcount
@@ -1519,7 +1520,7 @@ void MagicCaster::AdjustActiveEffect(ActiveEffect* activeEffect, float power /* 
 
 // sub_1405cef10  name: MagicCaster::FindPickTarget  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_1405cef10: reads self->+0x28 object, vtable dispatch + optional sub_14038cff0, then forwards to sub_1405cefc0.
-long long MagicCaster::FindPickTarget(long long a2, void* a3, void* a4) {
+long long MagicCaster::FindPickTarget(long long outPos /* src: GUESS (medium) */, void* outCell /* src: GUESS (medium) */, void* rayInput /* src: GUESS (medium) */) {
     SKD_FN(1405cef10);
     MagicItem* spell = this->currentSpell;  // src: GUESS (medium)
     unsigned char useFlag;  // src: GUESS (low)
@@ -1537,10 +1538,11 @@ long long MagicCaster::FindPickTarget(long long a2, void* a3, void* a4) {
         rangeOut = 0.0f;
         useFlag = 0;
     }
-    return ::MagicCaster_FindPickTarget(this, useFlag, rangeOut, a2, a3, a4);
+    return ::MagicCaster_FindPickTarget(this, useFlag, rangeOut, outPos, outCell, rayInput);
 }
 
 // sub_1405cefc0  name: MagicCaster::FindPickTarget  // src: LE_MAP (?FindPickTarget@MagicCaster@@IAEPAVMagicTarget@@AAVNiPoint3@@PAPAVTESObjectCELL@@AAVbhkPickData@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405cefc0: caster = MagicCaster (vfunc +0x60 caster actor, +0x70 casting node), outPos = out position, outCell = out cell,
 // rayInput = caller's ray-cast input record (+0x24 filter info, +0x90 direction, +0xa8..+0xb8 collector slots).
 // The collector's destructor (sub_140202480) runs as retail's EH state does; reference release order kept (the
@@ -1609,19 +1611,19 @@ long long MagicCaster::FindPickTarget(bool useCrosshair /* src: GUESS (medium) *
         else
             range = kFloat_5000;
         float ang1 = ((float (*)(char*, int))VT(g_pPlayer)[0x520 / 8])((char*)(*(PlayerCharacter**)&g_pPlayer), 0);
-        __m128 sc1 = sincosf_a8050(ang1);
-        float s0 = sc1.m128_f32[0];
-        float s1 = sc1.m128_f32[1];
+        __m128 headingSinCos = sincosf_a8050(ang1);
+        float headingSin = headingSinCos.m128_f32[0];
+        float headingCos = headingSinCos.m128_f32[1];
         float ang2 = Actor_GetAngleX((char*)(*(PlayerCharacter**)&g_pPlayer));
-        __m128 sc2 = sincosf_a8050(ang2);
-        float c0 = _mm_xor_ps(sc2, *(const __m128*)kMask_AllS_copy3).m128_f32[0];
-        float c1 = sc2.m128_f32[1];
+        __m128 pitchSinCos = sincosf_a8050(ang2);
+        float verticalDirection = _mm_xor_ps(pitchSinCos, *(const __m128*)kMask_AllS_copy3).m128_f32[0];
+        float pitchCos = pitchSinCos.m128_f32[1];
 
         float k = kFloat_0p0142875;
         _mm_storeu_ps((float*)in, Vec3(eye[0] * k, eye[1] * k, eye[2] * k));
-        float dx = ((c1 * s0) * range) * k;
-        float dy = ((c1 * s1) * range) * k;
-        float dz = (c0 * range) * k;
+        float dx = ((pitchCos * headingSin) * range) * k;
+        float dy = ((pitchCos * headingCos) * range) * k;
+        float dz = (verticalDirection * range) * k;
         _mm_storeu_ps((float*)&in->rayVector, Vec3(dx, dy, dz));
 
         TESObjectCELL_Pick((char*)((PlayerCharacter*)g_pPlayer)->parentCell, in);
@@ -1755,7 +1757,7 @@ void MagicCaster::ExplodeActor(void** avOwner /* src: GUESS (low) */, float* off
 }
 
 // sub_1405cccf0  name: MagicCaster::ApplyKnockbackImpulse  // src: GUESS (confidence: low) (direction-scaled impulse applied to physics controller at +0x150)
-void MagicCaster::ApplyKnockbackImpulse(void* obj__p, float* pt, Effect* p4, float arg5) {
+void MagicCaster::ApplyKnockbackImpulse(void* obj__p, float* pt, Effect* effect /* src: GUESS (low) */, float strength /* src: GUESS (low) */) {
     SKD_FN(1405cccf0);
     Struct_1405cccf0_obj* obj = (Struct_1405cccf0_obj*)obj__p;
     float scale = (fMagicUnitsPerFoot);
@@ -1775,8 +1777,8 @@ void MagicCaster::ApplyKnockbackImpulse(void* obj__p, float* pt, Effect* p4, flo
         dx = 0.0f;
         dy = 0.0f;
     }
-    int n = EffectItem_GetArea(p4);
-    float r = MagicFormulas_CheckExplosionStrength(arg5, (float)n * scale, len, 0, 0);
+    int n = EffectItem_GetArea(effect);
+    float r = MagicFormulas_CheckExplosionStrength(strength, (float)n * scale, len, 0, 0);
     if (r > 0.0f) {
         float cap = fMagicExplosionPowerMax;
         if (r <= cap) cap = r;
@@ -2024,13 +2026,14 @@ void MagicCaster::PrepareCastingSounds(MagicItem* apSpell /* name src: FO4_PDB *
 }
 
 // sub_1405cee30  name: MagicCaster::TestProjectilePlacement  // src: FO4_PDB (MagicCaster::TestProjectilePlacement, Diaphora partial match (Local affinity, ratio 0.769), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1405cee30: checks state and target properties for masked type values 1, 13, or 17
 // static
 bool MagicCaster::TestProjectilePlacement(void* a1__p, void* object__p) {
     SKD_FN(1405cee30);
-    const Struct_1405cee30_a1* a1 = (const Struct_1405cee30_a1*)a1__p;
+    const Struct_1405cee30_a1* context = (const Struct_1405cee30_a1*)a1__p;
     const Struct_1405cee30_a2* object /* src: GUESS (low) */ = (const Struct_1405cee30_a2*)object__p;
-    const Struct_1405cee30_v2* unk10 = (Struct_1405cee30_v2*)a1->unk10;
+    const Struct_1405cee30_v2* unk10 = (Struct_1405cee30_v2*)context->unk10;
     if ((const uint32_t)unk10->unkDC == 4 && (const uint64_t)unk10->unkC8 != 0) {
         if ((const uint8_t)object->unkC0 != 0)
             return false;

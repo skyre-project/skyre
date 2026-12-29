@@ -91,11 +91,12 @@ TESPatrolPackageData* TESPatrolPackageData::DeletingDtor(unsigned int deleteFlag
 }
 
 // sub_1404a1070  name: TESPatrolPackageData::TESPatrolPackageData  // src: FO4_PDB (TESPatrolPackageData::TESPatrolPackageData, Diaphora best match (Equal assembly, ratio 1.000), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1404a1070: TESPatrolPackageData ctor
 TESPatrolPackageData* TESPatrolPackageData::Construct_1404a1070() {
     SKD_FN(1404a1070);
-    void* a1 = (void*)this;
-    *reinterpret_cast<uint16_t*>(static_cast<char*>(a1) + 8) = 1;
-    *reinterpret_cast<void**>(a1) = vtbl_1418d5bc8;
-    return (TESPatrolPackageData*)a1;
+    void* dataPtr = (void*)this;
+    *reinterpret_cast<uint16_t*>(static_cast<char*>(dataPtr) + 8) = 1;
+    *reinterpret_cast<void**>(dataPtr) = vtbl_1418d5bc8;
+    return (TESPatrolPackageData*)dataPtr;
 }

@@ -57,7 +57,7 @@ void ActorValue::FreeActorValues() {
 
 // sub_140445550  name: ActorValue::RegisterActorValue  // src: LE_MAP (?RegisterActorValue@ActorValue@@AAAPAVActorValueInfo@@W4Index@1@PADW4Section@1@IP6AMPBVActorValueOwner@@0@ZHZZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Allocates and initialises a 0x128-byte record into slot a2 of a1 (returns 0 if the slot is already set).
-ActorValueInfo* ActorValue::RegisterActorValue(int slot /* src: GUESS (medium) */, long long arg3 /* src: GUESS (low) */, int kind /* src: GUESS (medium) */, int flags /* src: GUESS (medium) */, s64 value /* src: GUESS (medium) */, int count /* src: GUESS (medium) */) {
+ActorValueInfo* ActorValue::RegisterActorValue(int slot /* src: GUESS (medium) */, long long actorValueName /* src: GUESS (low) */, int kind /* src: GUESS (medium) */, int flags /* src: GUESS (medium) */, s64 value /* src: GUESS (medium) */, int count /* src: GUESS (medium) */) {
     SKD_FN(140445550);
     char* slotTable /* src: GUESS (medium) */ = (char*)this;
     long long slotIdx = slot;  // src: GUESS (medium)
@@ -69,7 +69,7 @@ ActorValueInfo* ActorValue::RegisterActorValue(int slot /* src: GUESS (medium) *
     ActorValueInfo* rawMem = (ActorValueInfo*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128, 0, 0);  // src: GUESS (medium)
     ActorValueInfo* rec;  // src: GUESS (medium)
     if (rawMem)
-        rec = (ActorValueInfo*)rawMem->Construct(slot, (const char*)arg3);
+        rec = (ActorValueInfo*)rawMem->Construct(slot, (const char*)actorValueName);
     else
         rec = 0;
     rec->type = kind;

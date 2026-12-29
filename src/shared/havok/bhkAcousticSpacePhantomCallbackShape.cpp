@@ -97,16 +97,16 @@ bhkAcousticSpacePhantomCallbackShape* bhkAcousticSpacePhantomCallbackShape::Dele
 }
 
 // sub_141083b00  name: bhkAcousticSpacePhantomCallbackShape::phantomEnterEvent  // src: LE_MAP (?phantomEnterEvent@bhkAcousticSpacePhantomCallbackShape@@UAEXPBVhkpCollidable@@0ABUhkpCollisionInput@@@Z, matched by vtable slot 0xb of bhkAcousticSpacePhantomCallbackShape; was: bhkAcousticSpacePhantomCallbackShape::phantomEnterEvent (src: FNV_XBOX_PDB))
-// Reads a sub-object via a3 + signed byte offset, then calls vfunc+0x38 on the nested manager with a stack out-buffer.
-long long bhkAcousticSpacePhantomCallbackShape::phantomEnterEvent(long long a2 /* src: GUESS (low) */, long long a3 /* src: GUESS (low) */) {
+// Reads a sub-object via enterSource + signed byte offset, then calls vfunc+0x38 on the nested manager with a stack out-buffer.
+long long bhkAcousticSpacePhantomCallbackShape::phantomEnterEvent(long long enterInput /* src: GUESS (low) */, long long enterSource /* src: GUESS (low) */) {
     SKD_FN(141083b00);
-    // retail stack record rsp+0x20..0x58 passed to vfunc +0x38: {buf +0x0 .. +0x20, a2 +0x20, a3 +0x30} as ONE object
+    // retail stack record rsp+0x20..0x58 passed to vfunc +0x38: {buf +0x0 .. +0x20, enterInput +0x20, enterSource +0x30} as ONE object
     alignas(16) unsigned char rec[0x38];  // src: GUESS (medium)
     char* buf = (char*)rec;  // src: GUESS (medium)
-    long long delta = ((Struct_141083b00_a3*)a3)->unk20;  // src: GUESS (medium)
-    ((Struct_141083b00_rec*)rec)->unk20 = a2;
-    ((Struct_141083b00_rec*)rec)->unk30 = a3;
-    Struct_141083b00_child* child = (Struct_141083b00_child*)((Struct_141083b00_a3_b*)((char*)a3 + delta))->unk10;  // src: GUESS (low)
+    long long delta = ((Struct_141083b00_a3*)enterSource)->unk20;  // src: GUESS (medium)
+    ((Struct_141083b00_rec*)rec)->unk20 = enterInput;
+    ((Struct_141083b00_rec*)rec)->unk30 = enterSource;
+    Struct_141083b00_child* child = (Struct_141083b00_child*)((Struct_141083b00_a3_b*)((char*)enterSource + delta))->unk10;  // src: GUESS (low)
     if (child)
         child = child->unk430;
     char* manager = (char*)child->unkC5C8;  // src: GUESS (low)

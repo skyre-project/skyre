@@ -374,6 +374,7 @@ unsigned long long HorseCameraState::Init() {
 }
 
 // sub_1408f71e0  name: HorseCameraState::HandleLookInput  // src: COMMONLIB (vtable slot 0xf: void HandleLookInput(const NiPoint2& a_input) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408f71e0: updates a1 angles (+0xd4/+0xd8/+0x88) from a2 vector, releases ref obtained from sub_1408fb240.
 void HorseCameraState::HandleLookInput(clib::NiPoint2* input /* src: GUESS (high) */) {
     SKD_FN(1408f71e0);
@@ -392,9 +393,9 @@ void HorseCameraState::HandleLookInput(clib::NiPoint2* input /* src: GUESS (high
             float x = _mm_cvtss_f32(xy);  // src: GUESS (medium)
             float y = _mm_cvtss_f32(_mm_shuffle_ps(xy, xy, 0x55));  // src: GUESS (medium)
             float k = fFreeRotationSpeed_Camera;  // src: GUESS (low)
-            float t3 = (k * y) * g_TweenMenuCameraState_Update_float;  // src: GUESS (low)
+            float pitchStep = (k * y) * g_TweenMenuCameraState_Update_float;  // src: GUESS (low)
             this->freeRotation.x = ((k * x) * g_TweenMenuCameraState_Update_float) + this->freeRotation.x;
-            this->freeRotation.y = t3 + this->freeRotation.y;
+            this->freeRotation.y = pitchStep + this->freeRotation.y;
             pitch = -Actor_GetAngleX(g.p);
         }
         this->freeRotation.y = pitch;
@@ -417,15 +418,16 @@ void HorseCameraState::HandleLookInput(clib::NiPoint2* input /* src: GUESS (high
 }
 
 // sub_1408f7360  name: HorseCameraState::UpdateRotation  // src: COMMONLIB (vtable slot 0xe: void UpdateRotation() override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void HorseCameraState::UpdateRotation_1408f7360() {
     SKD_FN(1408f7360);
-    RefGuard_1408f7360 g1;  // src: GUESS (medium) guard for camera object
-    RefGuard_1408f7360 g2;  // src: GUESS (medium) guard for resolved target
+    RefGuard_1408f7360 cameraTargetGuard;  // src: GUESS (medium) guard for camera object
+    RefGuard_1408f7360 horseGuard;  // src: GUESS (medium) guard for resolved target
     char* target = nullptr;  // src: GUESS (medium) out-handle result
-    if (((bool (*)(char* a, __int64 aw2))PlayerCamera_GetCameraTarget)((char*)this->camera, (__int64)&g1.p)) {
+    if (((bool (*)(char* a, __int64 aw2))PlayerCamera_GetCameraTarget)((char*)this->camera, (__int64)&cameraTargetGuard.p)) {
         bool ok = BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->horseRefHandle, &target);  // src: GUESS (medium)
         Actor* obj = (Actor*)target;  // src: GUESS (medium) resolved object
-        g2.p = target;
+        horseGuard.p = target;
         if (ok) {
             float ang = obj->GetHeading(0);  // src: GUESS (medium) target yaw
             if (Actor_GetCurrentMovementSpeed_Process((char*)obj) != 0.0f && sub_1406ab930(obj)) {

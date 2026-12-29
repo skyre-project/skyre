@@ -525,6 +525,7 @@ void MissileProjectile::Process3D() {
 }
 
 // sub_1407f2310  name: MissileProjectile::UpdateImpl  // src: COMMONLIB (vtable slot 0xab: void UpdateImpl(float a_delta) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407f2310 -- MissileProjectile::Update(dt): per-frame step.  Handles the deferred 3D
 // load flag (+0x1e4), the lifetime/impact check, then depending on the projectile state
 // (+0x1e0 == 4 / 3 / other) either follows the launching reference (re-deriving the node's
@@ -542,14 +543,14 @@ void MissileProjectile::UpdateImpl(float dt) {
     NiRefObject* node = (NiRefObject*)Node(self);  // src: GUESS (medium) -- node of the projectile
     if (bProjectileOnReflection_Display) {
         if (!((unsigned char (*)(char*))(*(const MissileProjectile_vtbl**)self)->Unk_C2)(self)) {  // class: GUESS (confidence: medium) (read, not recorded)
-            Opaque_1407f2310_v3* v3 = (Opaque_1407f2310_v3*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderReflectionsRayTracing);
-            if (v3) {
+            Opaque_1407f2310_v3* reflectionList = (Opaque_1407f2310_v3*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderReflectionsRayTracing);
+            if (reflectionList) {
                 NiRefObject* ref = node;
                 if (node) _InterlockedIncrement((volatile long*)&node->_refCount);
-                BSTArrayBase_InsertRefCounted(v3, (void**)&ref);
-                NiRefObject* v4 = ref;
-                if (v4 && _InterlockedExchangeAdd((volatile long*)&v4->_refCount, -1) == 1)
-                    v4->DeleteThis();
+                BSTArrayBase_InsertRefCounted(reflectionList, (void**)&ref);
+                NiRefObject* heldNode = ref;
+                if (heldNode && _InterlockedExchangeAdd((volatile long*)&heldNode->_refCount, -1) == 1)
+                    heldNode->DeleteThis();
             }
         }
     }
@@ -573,10 +574,10 @@ void MissileProjectile::UpdateImpl(float dt) {
             if (!Node((char*)launchRef)) {
                 expire = true;
             } else {
-                unsigned v10 = launchRef->unk10;
-                if (v10 & 0x820) {
+                unsigned launchRefFlags = launchRef->unk10;
+                if (launchRefFlags & 0x820) {
                     expire = true;
-                } else if ((v10 & 0x1000000) && ExtraDataList_GetObjectHealth(&launchRef->unk70) <= 0.0f) {
+                } else if ((launchRefFlags & 0x1000000) && ExtraDataList_GetObjectHealth(&launchRef->unk70) <= 0.0f) {
                     expire = true;
                 }
             }
@@ -584,30 +585,30 @@ void MissileProjectile::UpdateImpl(float dt) {
         if (expire) {
             Projectile_Kill(self);
         } else if (this->flags & 0x80) {
-            Struct_1407f2310_v12* v12 = (Struct_1407f2310_v12*)launcher->hitHavokObject;
-            if (v12) {
-                Struct_1407f2310* v13 = (Struct_1407f2310*)v12->unk10;
-                if (v13 && v13->unk430) {
-                    bhkWorld_LockForRead((char*)v13->unk430);
-                    v12 = (Struct_1407f2310_v12*)launcher->hitHavokObject;
+            Struct_1407f2310_v12* havokObject = (Struct_1407f2310_v12*)launcher->hitHavokObject;
+            if (havokObject) {
+                Struct_1407f2310* worldHolder = (Struct_1407f2310*)havokObject->unk10;
+                if (worldHolder && worldHolder->unk430) {
+                    bhkWorld_LockForRead((char*)worldHolder->unk430);
+                    havokObject = (Struct_1407f2310_v12*)launcher->hitHavokObject;
                 }
-                xformSrc = (NiAVObject*)TESHavokUtilities_FindCollidableObject((char*)&v12->unk20);
-                if (v13) {
-                    Opaque_1407f2310_v14* v14 = (Opaque_1407f2310_v14*)v13->unk430;
-                    if (v14) bhkWorld_UnlockForRead((char*)v14);
+                xformSrc = (NiAVObject*)TESHavokUtilities_FindCollidableObject((char*)&havokObject->unk20);
+                if (worldHolder) {
+                    Opaque_1407f2310_v14* lockedWorld = (Opaque_1407f2310_v14*)worldHolder->unk430;
+                    if (lockedWorld) bhkWorld_UnlockForRead((char*)lockedWorld);
                 }
             }
-            Struct_1407f2310_v17* v17 = (Struct_1407f2310_v17*)Node(self);
-            if (xformSrc && v17) {
+            Struct_1407f2310_v17* nodeTransform = (Struct_1407f2310_v17*)Node(self);
+            if (xformSrc && nodeTransform) {
                 XformTmp t;
                 NiTransform_times((float*)&xformSrc->world, t.m, (float*)&((MissileProjectile*)self)->followOffset.rotate.entry[0][0]);
-                (*(__m128*)&v17->unk48) = *(__m128*)&t.m[0];
-                (*(__m128*)&v17->unk58) = *(__m128*)&t.m[4];
-                v17->unk68 = t.m[8];
+                (*(__m128*)&nodeTransform->unk48) = *(__m128*)&t.m[0];
+                (*(__m128*)&nodeTransform->unk58) = *(__m128*)&t.m[4];
+                nodeTransform->unk68 = t.m[8];
                 Projectile_SetProjectileOrientation(self, (char*)&t);
-                v17->unk6C = t.pos[0];
-                v17->unk70 = t.pos[1];
-                v17->unk74 = t.pos[2];
+                nodeTransform->unk6C = t.pos[0];
+                nodeTransform->unk70 = t.pos[1];
+                nodeTransform->unk74 = t.pos[2];
                 TESObjectREFR_SetLocationOnReference(self, t.pos);
             }
             ((Projectile*)self)->Sync3DWithReference(1, 0, 0);
@@ -621,21 +622,21 @@ void MissileProjectile::UpdateImpl(float dt) {
         Actor* target = 0;  // src: GUESS (medium) -- target node if type 0x3E
         if (hitOut && hitOut->formType == 0x3E) target = hitOut;
         bool noLifetime = !(this->livingTime > 0.0f);  // src: GUESS (medium) -- timer expired
-        unsigned char v21 = ((unsigned char (*)(char*))(*(const MissileProjectile_vtbl**)self)->ShouldReorient)(self);
-        float v42[3];
-        v42[0] = 0.0f;
-        v42[1] = 0.0f;
-        v42[2] = 0.0f;
-        Opaque_1407f2310_v22* v22 = (Opaque_1407f2310_v22*)this->aimTarget;
-        if (v22) {
-            Actor_GetLOSPosition(v22, (char*)target, v42);
-            Projectile_AimAtPoint(self, v42);
+        unsigned char isReorienting = ((unsigned char (*)(char*))(*(const MissileProjectile_vtbl**)self)->ShouldReorient)(self);
+        float aimPoint[3];
+        aimPoint[0] = 0.0f;
+        aimPoint[1] = 0.0f;
+        aimPoint[2] = 0.0f;
+        Opaque_1407f2310_v22* aimedObject = (Opaque_1407f2310_v22*)this->aimTarget;
+        if (aimedObject) {
+            Actor_GetLOSPosition(aimedObject, (char*)target, aimPoint);
+            Projectile_AimAtPoint(self, aimPoint);
         }
         if (noLifetime) {
             if (target) {
-                unsigned v23 = target->actorState1.lifeState;
+                unsigned targetLifeState = target->actorState1.lifeState;
                 bool doIt = false;
-                if (!(v23 & 0x3C000) && (v23 & 0x1C0000) != 0x140000) {
+                if (!(targetLifeState & 0x3C000) && (targetLifeState & 0x1C0000) != 0x140000) {
                     doIt = true;
                 } else if (!(target->boolFlags & 2)) {
                     char* lock = (char*)&target->extraList._lock;
@@ -645,35 +646,35 @@ void MissileProjectile::UpdateImpl(float dt) {
                     if (r) doIt = true;
                 }
                 if (doIt) {
-                    float v44[3];
-                    v44[0] = hitRef->data.location.x;
-                    v44[1] = hitRef->data.location.y;
-                    v44[2] = hitRef->data.location.z;
-                    if (v44[2] < this->data.location.z) v44[2] = this->data.location.z;
-                    Projectile_Move_ffb90(self, v44, (const float*)&((MissileProjectile*)self)->data.location.x);
+                    float hitPosition[3];
+                    hitPosition[0] = hitRef->data.location.x;
+                    hitPosition[1] = hitRef->data.location.y;
+                    hitPosition[2] = hitRef->data.location.z;
+                    if (hitPosition[2] < this->data.location.z) hitPosition[2] = this->data.location.z;
+                    Projectile_Move_ffb90(self, hitPosition, (const float*)&((MissileProjectile*)self)->data.location.x);
                 }
             }
         } else {
             if (this->aimTarget) {
-                Actor_GetLOSPosition(this->aimTarget, (char*)target, v42);
+                Actor_GetLOSPosition(this->aimTarget, (char*)target, aimPoint);
                 float az = this->data.location.z;
                 float ay = this->data.location.y;
-                float dz = v42[2] - az;
-                float dy = v42[1] - ay;
-                float dx = v42[0] - this->data.location.x;
+                float dz = aimPoint[2] - az;
+                float dy = aimPoint[1] - ay;
+                float dx = aimPoint[0] - this->data.location.x;
                 Struct_14067d590* mgr = (Struct_14067d590*)VATS_pInstance;
-                unsigned char v35 = 1;
+                unsigned char isReorientAllowed = 1;
                 int st = mgr->unk20;
                 if (st != 0 && st == 4 && (self == (char*)mgr->unk48 || self == (char*)mgr->unk50)) {
-                    BGSCameraShot* v36 = (BGSCameraShot*)mgr->unk30;
-                    unsigned r8 = this->flags;
-                    if (!((r8 >> 0x18) & 1)) {
-                        float v37 = v36 ? v36->data.nearTargetDistance : 0.0f;
-                        if (v37 > 0.0f) {
+                    BGSCameraShot* cameraShot = (BGSCameraShot*)mgr->unk30;
+                    unsigned projectileFlags = this->flags;
+                    if (!((projectileFlags >> 0x18) & 1)) {
+                        float nearDistance = cameraShot ? cameraShot->data.nearTargetDistance : 0.0f;
+                        if (nearDistance > 0.0f) {
                             float d = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dy * dy + dx * dx) + dz * dz)));
-                            if (d < v37) {
-                                r8 |= 0x1000000;
-                                this->flags = r8;
+                            if (d < nearDistance) {
+                                projectileFlags |= 0x1000000;
+                                this->flags = projectileFlags;
                                 az = this->data.location.z;
                                 ay = this->data.location.y;
                                 mgr = (Struct_14067d590*)VATS_pInstance;
@@ -682,32 +683,32 @@ void MissileProjectile::UpdateImpl(float dt) {
                     }
                     float rz = target->data.location.z, ry = target->data.location.y, rx = target->data.location.x;
                     float e2z = rz - az, e2y = ry - ay, e2x = rx - this->data.location.x;
-                    float e1z = rz - v42[2], e1y = ry - v42[1], e1x = rx - v42[0];
+                    float e1z = rz - aimPoint[2], e1y = ry - aimPoint[1], e1x = rx - aimPoint[0];
                     float D1 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((e2x * e2x + e2y * e2y) + e2z * e2z)));
                     float D2 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((e1x * e1x + e1y * e1y) + e1z * e1z)));
-                    v35 = 1;
+                    isReorientAllowed = 1;
                     if (D1 > D2) {
-                        float lim = (v36 && (int)v36->data.cameraAction == 2) ? 600.0f : 300.0f;
-                        v35 = 0;
+                        float lim = (cameraShot && (int)cameraShot->data.cameraAction == 2) ? 600.0f : 300.0f;
+                        isReorientAllowed = 0;
                         float d = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dy * dy + dx * dx) + dz * dz)));
                         if (d > lim) {
                             VATS_QuitVATSPlayback((char*)mgr, true, true, true);
-                            v35 = 0;
+                            isReorientAllowed = 0;
                         }
                     }
                 }
                 float dd = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dy * dy + dx * dx) + dz * dz)));
-                if (dd > fProjectileReorientTracerMin) v21 = v35;
+                if (dd > fProjectileReorientTracerMin) isReorienting = isReorientAllowed;
             }
             Projectile_UpdatePitchForGravity(self, dt);
         }
         if (this->impacts.next || this->impacts.item) {
-            MissileImpactRecord* v39 = (MissileImpactRecord*)this->impacts.item;
-            if (!v39->settled &&
+            MissileImpactRecord* impactEntry = (MissileImpactRecord*)this->impacts.item;
+            if (!impactEntry->settled &&
                 (!((*(unsigned char*)&this->flags) & 1) || this->distanceMoved > this->range))
-                TESObjectREFR_SetLocationOnReference(self, (const float*)v39);
+                TESObjectREFR_SetLocationOnReference(self, (const float*)impactEntry);
         }
-        ((Projectile*)self)->Sync3DWithReference(v21, !noLifetime, 0);
+        ((Projectile*)self)->Sync3DWithReference(isReorienting, !noLifetime, 0);
         if (Node(self)) NiAVObject_UpdateWorldLoc(Node(self));
         if (hitRef) ReleaseObj((char*)hitRef);
     }
@@ -903,6 +904,7 @@ void* MissileProjectile::DeletingDtor(unsigned int flag /* src: GUESS (medium) *
 }
 
 // sub_1407f2c00  name: MissileProjectile::ProcessBounce  // src: LE_MAP (?ProcessBounce@MissileProjectile@@QAE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 bool MissileProjectile::ProcessBounce() {
     SKD_FN(1407f2c00);
     void* (*get380)(char*) = ((void* (*)(char*))(*(const MissileProjectile_vtbl**)((Projectile*)this))->Get3D2);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -921,8 +923,8 @@ bool MissileProjectile::ProcessBounce() {
                 *(uint32_t*)&avObj->local.translate.x = srcVec->unk00;
                 *(uint32_t*)&avObj->local.translate.y = srcVec->unk04;
                 *(uint32_t*)&avObj->local.translate.z = srcVec->unk08;
-                Opaque_1407f2c00_v43* v43 = nullptr;
-                NiAVObject_Update(avObj, &v43);
+                Opaque_1407f2c00_v43* updateOutput = nullptr;
+                NiAVObject_Update(avObj, &updateOutput);
             }
             bhkWorld::SetMotion(avObj, 1, 1, 0, 1);
 

@@ -153,6 +153,7 @@ void* BSInvMarker::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
 }
 
 // sub_140ffed40  name: BSInvMarker::CopyMembers  // src: FO4_PDB (BSInvMarker::CopyMembers, Diaphora partial match (Same low complexity and names, ratio 0.891), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: high) (named from their use)
 __int64 BSInvMarker::CopyMembers(void* pDest__p, NiCloningProcess* arCloneData /* name src: FO4_PDB */) {
     SKD_FN(140ffed40);
     BSInvMarker* src /* src: GUESS (medium) */ = this;
@@ -161,11 +162,11 @@ __int64 BSInvMarker::CopyMembers(void* pDest__p, NiCloningProcess* arCloneData /
     NiExtraData_CopyMembers((NiExtraData*)src, (NiExtraData*)pDest, arCloneData);
     unsigned short field1C = src->rotationX;  // src: GUESS (low)
     unsigned short field1E = src->rotationY;  // src: GUESS (low)
-    unsigned short field20 = src->rotationZ;  // src: GUESS (low)
+    unsigned short zRotation = src->rotationZ;  // src: GUESS (low)
     pDest->zoom = src->zoom;
     pDest->rotationX = field1C;
     pDest->rotationY = field1E;
-    pDest->rotationZ = field20;
+    pDest->rotationZ = zRotation;
     return field1C;
 }
 

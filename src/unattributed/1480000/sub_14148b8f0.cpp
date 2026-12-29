@@ -50,6 +50,7 @@ extern "C" char BSScript_BoundScript_SimpleValue_AsArray(void* a, ScriptVariable
 extern "C" void BSScript_SimpleValue_dtor(void* a);  // 141497120
 extern "C" void SerializeVMValue(void* a, void* b);  // 14148bb00
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_14148b8f0(Struct_14148b8f0* streamRef /* src: GUESS (medium) */, void* const* src /* src: GUESS (medium) */, char* rec /* src: GUESS (medium) */) {
     Guard g;
     Opaque_14148b8f0_r* r = (Opaque_14148b8f0_r*)BSFixedString_ctor_b1040(g.p, (void*)src);
@@ -69,16 +70,16 @@ extern "C" long long sub_14148b8f0(Struct_14148b8f0* streamRef /* src: GUESS (me
         o->Write(1, &byteVal);  // src: GUESS (confidence: low) (read off the code: vcall SaveStorageWrapper)
     }
     char byteVal2 = rec[2];  // src: GUESS (medium) second byte field
-    SaveStorageWrapper* o2 = (SaveStorageWrapper*)streamRef->unk00;  // src: GUESS (medium) output stream
-    if (o2->useStreamBuffer && o2->streamBuffer) {
-        if (!BSStorage_PrepareStreamBuffer(o2, 1)) {  // BufferedWriter::EnsureWriteSpace
-            SaveBufferedWriter* ws = (SaveBufferedWriter*)(o2->streamBuffer);  // src: GUESS (low) write-cursor owner
+    SaveStorageWrapper* secondStorage = (SaveStorageWrapper*)streamRef->unk00;  // src: GUESS (medium) output stream
+    if (secondStorage->useStreamBuffer && secondStorage->streamBuffer) {
+        if (!BSStorage_PrepareStreamBuffer(secondStorage, 1)) {  // BufferedWriter::EnsureWriteSpace
+            SaveBufferedWriter* ws = (SaveBufferedWriter*)(secondStorage->streamBuffer);  // src: GUESS (low) write-cursor owner
             char* dst = ((char*)ws->cursor);  // src: GUESS (low) write position
             *dst = byteVal2;
             ++(*(char**)&ws->cursor);
         }
     } else {
-        o2->Write(1, &byteVal2);
+        secondStorage->Write(1, &byteVal2);
     }
     unsigned kind = (unsigned)*(unsigned short*)rec - 0xB;  // src: GUESS (medium) record type code
     if (kind > 4) {
@@ -92,18 +93,18 @@ extern "C" long long sub_14148b8f0(Struct_14148b8f0* streamRef /* src: GUESS (me
     BSTArrayBase_ctor(&arr.count);
     BSScript_BoundScript_SimpleValue_AsArray(rec, (ScriptVariableRange*)&arr);  // BSScript_ConvertTypedArrayToVariableArray
     unsigned count = arr.count;  // src: GUESS (medium) child count
-    SaveStorageWrapper* o3 = (SaveStorageWrapper*)streamRef->unk00;  // src: GUESS (medium) output stream
-    if (o3->swapBytes)
+    SaveStorageWrapper* arrayStorage = (SaveStorageWrapper*)streamRef->unk00;  // src: GUESS (medium) output stream
+    if (arrayStorage->swapBytes)
         count = _byteswap_ulong(count);
-    if (o3->useStreamBuffer && o3->streamBuffer) {
-        if (!BSStorage_PrepareStreamBuffer(o3, 4)) {  // BufferedWriter::EnsureWriteSpace
-            SaveBufferedWriter* ws = (SaveBufferedWriter*)(o3->streamBuffer);  // src: GUESS (low) write-cursor owner
+    if (arrayStorage->useStreamBuffer && arrayStorage->streamBuffer) {
+        if (!BSStorage_PrepareStreamBuffer(arrayStorage, 4)) {  // BufferedWriter::EnsureWriteSpace
+            SaveBufferedWriter* ws = (SaveBufferedWriter*)(arrayStorage->streamBuffer);  // src: GUESS (low) write-cursor owner
             unsigned* dst = ((unsigned int*)ws->cursor);  // src: GUESS (low) write position
             *dst = count;
             (*(char**)&ws->cursor) += 4;
         }
     } else {
-        o3->Write(4, &count);  // src: GUESS (confidence: low) (read off the code: vcall none)
+        arrayStorage->Write(4, &count);  // src: GUESS (confidence: low) (read off the code: vcall none)
     }
     for (unsigned k = 0; k < arr.count; ++k)  // src: GUESS (high) loop over child records
         SerializeVMValue(streamRef, (char*)arr.data + 0x18 * k);

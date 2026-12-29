@@ -82,6 +82,7 @@ CombatTrackTargetAimController* CombatTrackTargetAimController::Construct(Combat
 }
 
 // sub_14080abe0  name: CombatTrackTargetAimController::Update  // src: LE_MAP (?Update@CombatTrackTargetAimController@@UAEXXZ, matched by vtable slot 0x8 of CombatTrackTargetAimController)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14080abe0: updates target position and timers from paired handle/pointer references
 void CombatTrackTargetAimController::UpdateTargetPosition() {
     SKD_FN(14080abe0);
@@ -97,17 +98,17 @@ void CombatTrackTargetAimController::UpdateTargetPosition() {
         }
     }
 
-    HandlePair hp1;
-    hp1.handle = handle1;
-    hp1.ptr = (char*)target1;
+    HandlePair attackerPair;
+    attackerPair.handle = handle1;
+    attackerPair.ptr = (char*)target1;
 
-    RefGuard g1;
+    RefGuard attackerGuard;
     if (handle1 != 0) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp1.handle, &g1.ref);
-        target1 = (Actor*)g1.ref;
-        g1.ptr = g1.ref;
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&attackerPair.handle, &attackerGuard.ref);
+        target1 = (Actor*)attackerGuard.ref;
+        attackerGuard.ptr = attackerGuard.ref;
     } else {
-        g1.ptr = (char*)target1;
+        attackerGuard.ptr = (char*)target1;
     }
 
     unsigned handle2 = this->targetHandle;  // src: GUESS (medium)
@@ -124,17 +125,17 @@ void CombatTrackTargetAimController::UpdateTargetPosition() {
         }
     }
 
-    HandlePair hp2;
-    hp2.handle = handle2;
-    hp2.ptr = (char*)target2;
+    HandlePair targetPair;
+    targetPair.handle = handle2;
+    targetPair.ptr = (char*)target2;
 
-    RefGuard g2;
+    RefGuard targetGuard;
     if (handle2 != 0) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp2.handle, &g2.ref);
-        target2 = (Actor*)g2.ref;
-        g2.ptr = g2.ref;
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&targetPair.handle, &targetGuard.ref);
+        target2 = (Actor*)targetGuard.ref;
+        targetGuard.ptr = targetGuard.ref;
     } else {
-        g2.ptr = (char*)target2;
+        targetGuard.ptr = (char*)target2;
     }
 
     bool flag = (*(uint8_t*)&this->ownerID & 1) != 0;  // src: GUESS (medium)
@@ -170,9 +171,9 @@ void CombatTrackTargetAimController::UpdateTargetPosition() {
     }
 
     // every path ends here (retail +0x1c1 falls into +0x1c5): the interval is restarted on success too
-    float t1 = fCombatAimTrackTargetUpdateTime;  // src: GUESS (low)
+    float updateInterval = fCombatAimTrackTargetUpdateTime;  // src: GUESS (low)
     this->updateTimer.startTime = AITimer_fTimer;
-    this->updateTimer.targetTime = t1;
+    this->updateTimer.targetTime = updateInterval;
 }
 
 // sub_14080ae40  name: CombatTrackTargetAimController::Clone  // src: LE_MAP (?Clone@CombatTrackTargetAimController@@UBEPAV1@XZ, matched by vtable slot 0x9 of CombatTrackTargetAimController)

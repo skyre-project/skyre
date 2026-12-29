@@ -169,6 +169,7 @@ void NiBezPosKey::SaveBinary(NiStream* stream /* name src: FO4_PDB */, char* pkK
 }
 
 // sub_140f8e860  name: NiBezPosKey::Insert  // src: LE_MAP (?Insert@NiBezPosKey@@KA_NMAAPAVNiAnimationKey@@AAI@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f8e860: insert 64-byte keyframe into spline key array and recompute tangents
 // static
 bool NiBezPosKey::Insert(float keyT /* src: GUESS (medium) */, void* arrPtr__p, unsigned int* countPtr /* src: GUESS (medium) */) {
@@ -209,13 +210,13 @@ bool NiBezPosKey::Insert(float keyT /* src: GUESS (medium) */, void* arrPtr__p, 
         float p0x = prev->val.x;
         float p0y = prev->val.y;
         float p0z = prev->val.z;
-        float t0 = prev->t;
+        float prevTime = prev->t;
         Vec3 prevOut = prev->outTan;
 
         float p1x = cur->val.x;
         float p1y = cur->val.y;
         float p1z = cur->val.z;
-        float t1 = keyT;
+        float curTime = keyT;
         Vec3 curIn = {0.0f, 0.0f, 0.0f};
         Vec3 curOut = {0.0f, 0.0f, 0.0f};
 
@@ -223,13 +224,13 @@ bool NiBezPosKey::Insert(float keyT /* src: GUESS (medium) */, void* arrPtr__p, 
         float p2x = next->val.x;
         float p2y = next->val.y;
         float p2z = next->val.z;
-        float t2 = next->t;
+        float nextTime = next->t;
         Vec3 nextIn = next->inTan;
 
         // tangent solve per axis
-        NiInterpScalar_AdjustBezier(p0x, t0, &prevOut.x, p2x, t2, &nextIn.x, t1, p1x, &curIn.x, &curOut.x);
-        NiInterpScalar_AdjustBezier(p0y, t0, &prevOut.y, p2y, t2, &nextIn.y, t1, p1y, &curIn.y, &curOut.y);
-        NiInterpScalar_AdjustBezier(p0z, t0, &prevOut.z, p2z, t2, &nextIn.z, t1, p1z, &curIn.z, &curOut.z);
+        NiInterpScalar_AdjustBezier(p0x, prevTime, &prevOut.x, p2x, nextTime, &nextIn.x, curTime, p1x, &curIn.x, &curOut.x);
+        NiInterpScalar_AdjustBezier(p0y, prevTime, &prevOut.y, p2y, nextTime, &nextIn.y, curTime, p1y, &curIn.y, &curOut.y);
+        NiInterpScalar_AdjustBezier(p0z, prevTime, &prevOut.z, p2z, nextTime, &nextIn.z, curTime, p1z, &curIn.z, &curOut.z);
 
         prev->outTan = prevOut;
         cur->inTan = curIn;

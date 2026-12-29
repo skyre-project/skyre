@@ -662,7 +662,7 @@ unsigned long long BSScript__LinkerProcessor::ConvertInitialValues(BSScript__Unl
     }
 
     // --- scrap array of variable names ---
-    unsigned v18 = scriptUnlinkedTypesObject->variables.capacity - scriptUnlinkedTypesObject->variables.free;
+    unsigned variableCount = scriptUnlinkedTypesObject->variables.capacity - scriptUnlinkedTypesObject->variables.free;
     ScrapStrArray names;
     names.alloc = 0;
     names.data = 0;
@@ -671,7 +671,7 @@ unsigned long long BSScript__LinkerProcessor::ConvertInitialValues(BSScript__Unl
     AllocFunctor fn;
     fn.vtbl = vtbl_1417efb40;
     fn.holder = &names;
-    BSTArrayBase_InitialReserve(&names.size, &fn, v18, 8);
+    BSTArrayBase_InitialReserve(&names.size, &fn, variableCount, 8);
     fn.vtbl = vtbl_1417e1408;
 
     unsigned char succeeded = 1;
@@ -694,27 +694,27 @@ unsigned long long BSScript__LinkerProcessor::ConvertInitialValues(BSScript__Unl
         if ((char*)cursor == end)
             break;
 
-        const char* v47;
-        BSFixedString_ctor_b1040((void**)&v47, (void* const*)InputEvent_QUserEvent_7eed0());
-        void* v52;
-        BSFixedString_ctor_b1040(&v52, (void* const*)InputEvent_QUserEvent_7eed0());
+        const char* variableName;
+        BSFixedString_ctor_b1040((void**)&variableName, (void* const*)InputEvent_QUserEvent_7eed0());
+        void* typeName;
+        BSFixedString_ctor_b1040(&typeName, (void* const*)InputEvent_QUserEvent_7eed0());
         int valueType = 0;
         TypedValue typedValue;
         typedValue.kind = 0;
         typedValue.data = 0;
         if (cursor) {
-            BSFixedString_assign_b11e0((char**)&v47, (char**)cursor);
-            BSFixedString_assign_b11e0((char**)&v52, &((Struct_1414df610_v22_2*)cursor)->unk08);
+            BSFixedString_assign_b11e0((char**)&variableName, (char**)cursor);
+            BSFixedString_assign_b11e0((char**)&typeName, &((Struct_1414df610_v22_2*)cursor)->unk08);
             valueType = cursor->unk10;
         }
         unsigned hash;
-        u64 v59 = 0;
-        BSCRC32_CRC_8Bytes(&hash, (unsigned long long)v47);
+        u64 linkedType = 0;
+        BSCRC32_CRC_8Bytes(&hash, (unsigned long long)variableName);
         char* t = (char*)scriptUnlinkedTypesObject->initialVariableValues.entries;
         if (t) {
             Struct_1414df610_node* node = &((Struct_1414df610_node*)t)[(unsigned long long)(hash & (scriptUnlinkedTypesObject->initialVariableValues.capacity - 1))];
             if (node->unk18) {
-                while ((const char*)node->unk00 != v47) {
+                while ((const char*)node->unk00 != variableName) {
                     node = node->unk18;
                     if ((char*)node == (char*)scriptUnlinkedTypesObject->initialVariableValues.sentinel)
                         goto notFound;
@@ -723,37 +723,37 @@ unsigned long long BSScript__LinkerProcessor::ConvertInitialValues(BSScript__Unl
             }
         }
     notFound:
-        if (!this->ResolveTypeName(&v52, (long long*)&v59)) {
-            crt_sprintf_s_18990(Buffer, 0x400, "Error: Unable to link type of variable \"%s\" on object \"%s\"", v47,
+        if (!this->ResolveTypeName(&typeName, (long long*)&linkedType)) {
+            crt_sprintf_s_18990(Buffer, 0x400, "Error: Unable to link type of variable \"%s\" on object \"%s\"", variableName,
                                 (const char*)scriptUnlinkedTypesObject->className.data);
             BSScript_ErrorLogger_PostError_99d90((char*)this->errorHandler, Buffer, 2);
             succeeded = 0;
         }
 
-        unsigned long long v49[2] = {0, 0};
+        unsigned long long initialVariant[2] = {0, 0};
         switch (typedValue.kind) {
         case 0:
             break;
         case 2: {
-            void* v58;
-            BSFixedString_ctor_b1040(&v58, (void* const*)InputEvent_QUserEvent_7eed0());
-            BSScript_ByteCode_Argument_GetStringLiteral(&typedValue, &v58);
+            void* literalCopy;
+            BSFixedString_ctor_b1040(&literalCopy, (void* const*)InputEvent_QUserEvent_7eed0());
+            BSScript_ByteCode_Argument_GetStringLiteral(&typedValue, &literalCopy);
             void* nameCopy;
-            BSFixedString_ctor_b1040(&nameCopy, (void* const*)&v58);
-            unsigned long long v61[2] = {2, 0};
-            BSScript_Variable_FromString(v61, &nameCopy);
+            BSFixedString_ctor_b1040(&nameCopy, (void* const*)&literalCopy);
+            unsigned long long stringVariant[2] = {2, 0};
+            BSScript_Variable_FromString(stringVariant, &nameCopy);
             BSFixedString_Release(&nameCopy);
-            BSScript_Variable_Assign(v49, v61);
-            BSScript_Variable_Cleanup(v61);
-            BSFixedString_Release(&v58);
+            BSScript_Variable_Assign(initialVariant, stringVariant);
+            BSScript_Variable_Cleanup(stringVariant);
+            BSFixedString_Release(&literalCopy);
             break;
         }
         case 3: {
             unsigned out = 0;
             BSScript_Variable_GetInt(&typedValue, &out);
-            unsigned long long v65[2] = {3, out};
-            BSScript_Variable_Assign(v49, v65);
-            BSScript_Variable_Cleanup(v65);
+            unsigned long long intVariant[2] = {3, out};
+            BSScript_Variable_Assign(initialVariant, intVariant);
+            BSScript_Variable_Cleanup(intVariant);
             break;
         }
         case 4: {
@@ -761,34 +761,34 @@ unsigned long long BSScript__LinkerProcessor::ConvertInitialValues(BSScript__Unl
             BSScript_GetVariableFloat(&typedValue, &out);
             unsigned bits;
             memcpy(&bits, &out, 4);
-            unsigned long long v64[2] = {4, bits};
-            BSScript_Variable_Assign(v49, v64);
-            BSScript_Variable_Cleanup(v64);
+            unsigned long long floatVariant[2] = {4, bits};
+            BSScript_Variable_Assign(initialVariant, floatVariant);
+            BSScript_Variable_Cleanup(floatVariant);
             break;
         }
         case 5: {
             unsigned char out = 0;
             BSScript_ByteCode_Argument_GetBoolLiteral(&typedValue, &out);
-            unsigned long long v63[2] = {5, (unsigned long long)(out != 0)};
-            BSScript_Variable_Assign(v49, v63);
-            BSScript_Variable_Cleanup(v63);
+            unsigned long long boolVariant[2] = {5, (unsigned long long)(out != 0)};
+            BSScript_Variable_Assign(initialVariant, boolVariant);
+            BSScript_Variable_Cleanup(boolVariant);
             break;
         }
         default:
             crt_sprintf_s_18990(Buffer, 0x400, "Error: Unable to convert the initial value for variable \"%s\" on object \"%s\"",
-                                v47, (const char*)scriptUnlinkedTypesObject->className.data);
+                                variableName, (const char*)scriptUnlinkedTypesObject->className.data);
             BSScript_ErrorLogger_PostError_99d90((char*)this->errorHandler, Buffer, 2);
             succeeded = 0;
             break;
         }
 
-        unsigned vt = v49[0];
+        unsigned vt = initialVariant[0];
         if (VariantClass(vt) != 0) {
-            if (!(VariantHasPtr(vt) && v49[1] == 0)) {
-                if (v59 != v49[0]) {
+            if (!(VariantHasPtr(vt) && initialVariant[1] == 0)) {
+                if (linkedType != initialVariant[0]) {
                     crt_sprintf_s_18990(Buffer, 0x400,
                                         "Error: Initial value for variable \"%s\" on object \"%s\" does not match variable's type",
-                                        v47, (const char*)scriptUnlinkedTypesObject->className.data);
+                                        variableName, (const char*)scriptUnlinkedTypesObject->className.data);
                     BSScript_ErrorLogger_PostError_99d90((char*)this->errorHandler, Buffer, 2);
                     succeeded = 0;
                     if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
@@ -800,44 +800,44 @@ unsigned long long BSScript__LinkerProcessor::ConvertInitialValues(BSScript__Unl
                             crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
                         }
                     }
-                    BSScript_Variable_Assign(v49, (unsigned long long*)BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+                    BSScript_Variable_Assign(initialVariant, (unsigned long long*)BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
                 }
             }
         }
 
         int junk;
-        BSTScatterTable_InsertOrAssign_e28e0((char*)&savedA3__p->unk60, &v47, &v59, &junk);
+        BSTScatterTable_InsertOrAssign_e28e0((char*)&savedA3__p->unk60, &variableName, &linkedType, &junk);
         if (valueType)
-            BSScript_HashMap_u64_u32_InsertOrUpdate((char*)&savedA3__p->unk90, &v47, &valueType);
+            BSScript_HashMap_u64_u32_InsertOrUpdate((char*)&savedA3__p->unk90, &variableName, &valueType);
 
-        vt = v49[0];
+        vt = initialVariant[0];
         if (VariantClass(vt) != 0) {
-            if (!(VariantHasPtr(vt) && v49[1] == 0))
-                BSTScatterTable_Insert_bf8f0((char*)&savedA3__p->unk1B8, &v47, v49, &junk);
+            if (!(VariantHasPtr(vt) && initialVariant[1] == 0))
+                BSTScatterTable_Insert_bf8f0((char*)&savedA3__p->unk1B8, &variableName, initialVariant, &junk);
         }
 
-        AllocFunctor fn2;
-        fn2.vtbl = vtbl_1417efb40;
-        fn2.holder = &names;
-        unsigned idx = BSTArrayBase_AddUninitialized(&names.size, &fn2, names.cap, 8);
-        fn2.vtbl = vtbl_1417e1408;
+        AllocFunctor appendFunctor;
+        appendFunctor.vtbl = vtbl_1417efb40;
+        appendFunctor.holder = &names;
+        unsigned idx = BSTArrayBase_AddUninitialized(&names.size, &appendFunctor, names.cap, 8);
+        appendFunctor.vtbl = vtbl_1417e1408;
         if (idx != 0xFFFFFFFFu)
-            BSFixedString_ctor_b1040((void**)(names.data + idx /* char** arithmetic: retail data + 8*idx (was scaled by 8 twice) */), (void* const*)&v47);
-        BSScript_Variable_Cleanup(v49);
+            BSFixedString_ctor_b1040((void**)(names.data + idx /* char** arithmetic: retail data + 8*idx (was scaled by 8 twice) */), (void* const*)&variableName);
+        BSScript_Variable_Cleanup(initialVariant);
         if (typedValue.kind - 1 <= 1)
             BSFixedString_Release((char*)&typedValue + 4);
-        BSFixedString_Release(&v52);
-        BSFixedString_Release(&v47);
+        BSFixedString_Release(&typeName);
+        BSFixedString_Release(&variableName);
         do
             ++cursor;
         while ((char*)cursor < variablesEnd && !cursor->unk18);
     }
 
     Opaque_1414df610_v39* unk10 = (Opaque_1414df610_v39*)savedA3__p->unk10;
-    unsigned v40 = 0;
+    unsigned baseIndex = 0;
     if (unk10)
-        v40 = BSScript_ObjectTypeInfo_GetVariableCount((char*)unk10);
-    sub_1414e4b40((char*)&savedA3__p->unkB8, scriptUnlinkedTypesObject->variables.capacity - scriptUnlinkedTypesObject->variables.free + v40);
+        baseIndex = BSScript_ObjectTypeInfo_GetVariableCount((char*)unk10);
+    sub_1414e4b40((char*)&savedA3__p->unkB8, scriptUnlinkedTypesObject->variables.capacity - scriptUnlinkedTypesObject->variables.free + baseIndex);
     if (unk10)
         BSScript_ObjectTypeInfo_GetVariableHash((char*)unk10, (char*)&savedA3__p->unkB8, true);
 
@@ -850,17 +850,17 @@ unsigned long long BSScript__LinkerProcessor::ConvertInitialValues(BSScript__Unl
     unsigned index = 0;
     if (size) {
         do {
-            unsigned idxv = index + v40;
+            unsigned idxv = index + baseIndex;
             BSScript_HashMap_u64_u32_InsertOrUpdate((char*)&savedA3__p->unkC0, names.data + index, &idxv);
             ++index;
             size = names.size;
         } while (index < names.size);
     }
-    char** p44 = names.data;
-    if (p44) {
+    char** nameCursor = names.data;
+    if (nameCursor) {
         for (unsigned i = 0; i < size; ++i) {
-            BSFixedString_Release(p44);
-            ++p44;
+            BSFixedString_Release(nameCursor);
+            ++nameCursor;
         }
         BSScrapArrayAllocator_Deallocate(&names);
         names.size = 0;
@@ -1106,6 +1106,7 @@ unsigned char BSScript__LinkerProcessor::ConvertStaticFunctions(Struct_1414dff80
 }
 
 // sub_1414e0a70  name: BSScript::LinkerProcessor::ConvertState  // src: LE_MAP (?ConvertState@LinkerProcessor@BSScript@@IAE_NAAUObject@UnlinkedTypes@2@ABVBSFixedStringCI@@AAULinkedType@Internal@2@@Z, matched by unique string "Error: Unable to link types associated with func...")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414e0a70: links functions of a state on an unlinked script class into the target class
 unsigned char BSScript__LinkerProcessor::ConvertState(Struct_1414dff80* classInfo /* src: GUESS (medium) */, const char** stateNameArg /* src: GUESS (medium) */, long long ctx /* src: GUESS (low) */) {
     SKD_FN(1414e0a70);
@@ -1371,9 +1372,9 @@ unsigned char BSScript__LinkerProcessor::ConvertState(Struct_1414dff80* classInf
                 Struct_1414e0a70_nextChain* nextChain = (Struct_1414e0a70_nextChain*)cur->unk10;
                 if (nextChain) {
                     if ((void*)nextChain == localTable.sentinel) {
-                        unsigned int h2 = 0;
-                        BSCRC32_CRC_8Bytes(&h2, *(unsigned long long*)cur);
-                        Struct_1414e0a70_head* head = &((Struct_1414e0a70_head*)savedEntries)[(h2 & (savedCap - 1))];
+                        unsigned int nextHash = 0;
+                        BSCRC32_CRC_8Bytes(&nextHash, *(unsigned long long*)cur);
+                        Struct_1414e0a70_head* head = &((Struct_1414e0a70_head*)savedEntries)[(nextHash & (savedCap - 1))];
                         if ((unsigned long long)head != (unsigned long long)cur) {
                             for (Struct_1414e0a70_j* j = (Struct_1414e0a70_j*)head->unk10; (unsigned long long)j != (unsigned long long)cur; j = (Struct_1414e0a70_j*)j->unk10)
                                 head = (Struct_1414e0a70_head*)j;

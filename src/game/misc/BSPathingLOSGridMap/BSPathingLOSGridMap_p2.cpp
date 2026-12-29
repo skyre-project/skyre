@@ -307,7 +307,7 @@ void BSPathingLOSGridMap::Clear() {
 // sub_141200650  name: BSPathingLOSGridMap::SetLOSMapFromSeenTriangles  // src: LE_MAP (?SetLOSMapFromSeenTriangles@BSPathingLOSGridMap@@QAE_NAAV?$BSTSmartPointer@VBSPathingLOSMap@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_141200650: under the lock at +0x78, collects the live refs from the hash entries (0x18-byte buckets at +0x30) into a
 // scrap array, hands the array to sub_141202cb0, then calls sub_1412014f0 for each entry with a live ref; releases refs.
-char BSPathingLOSGridMap::SetLOSMapFromSeenTriangles(void** a2) {
+char BSPathingLOSGridMap::SetLOSMapFromSeenTriangles(void** losMapOut /* src: GUESS (medium) */) {
     SKD_FN(141200650);
     EH(BSReadWriteLock_LockForRead((char*)&this->lock));
     unsigned want = this->navMeshToLOSGridMap.capacity - (unsigned)(*(int32_t*)&this->navMeshToLOSGridMap.free);  // src: GUESS (medium) live entries to collect
@@ -369,7 +369,7 @@ char BSPathingLOSGridMap::SetLOSMapFromSeenTriangles(void** a2) {
         }
     }
 
-    void** out = a2;  // src: GUESS (low) output handle passed in
+    void** out = losMapOut;  // src: GUESS (low) output handle passed in
     EH(BSPathingLOSMap_Setup(*out, &blk));
     it = 0;
     end = 0;
@@ -422,12 +422,13 @@ char BSPathingLOSGridMap::SetLOSMapFromSeenTriangles(void** a2) {
 }
 
 // sub_141200960  name: BSPathingLOSGridMap::SetSeenTrianglesFromLOSMap  // src: FO4_PDB (?SetSeenTrianglesFromLOSMap@BSPathingLOSGridMap@@QEAA_NAEAV?$BSTSmartPointer@VBSPathingLOSMap@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141200960: populates/updates BSPathingLOSGrid map entries and updates ratio at +0x38
-char BSPathingLOSGridMap::SetSeenTrianglesFromLOSMap(Struct_141203070** a2) {
+char BSPathingLOSGridMap::SetSeenTrianglesFromLOSMap(Struct_141203070** losMapHolder /* src: GUESS (medium) */) {
     SKD_FN(141200960);
     LockGuard lock((char*)&this->lock._writerThread);
     unsigned int i = 0;
-    Struct_141203070* rec = *a2;  // src: GUESS (low) record held in *a2
+    Struct_141203070* rec = *losMapHolder;  // src: GUESS (low) record held in *losMapHolder
     if (rec->unk48 > 0) {
         do {
             char* raw = (char*)((unsigned long long*)rec->unk38)[i];
@@ -459,23 +460,23 @@ char BSPathingLOSGridMap::SetSeenTrianglesFromLOSMap(Struct_141203070** a2) {
                 BSPathingLOSGrid* g = new BSPathingLOSGrid(BSNavmesh_QNavmeshInfo(obj));
                 gridVal = reinterpret_cast<unsigned long long>(g);
                 obj = item.p;
-                unsigned int k2 = ((unsigned int (*)(char *))(*(const BSNavmesh_vtbl**)obj)->QNavmeshID)(obj);  // class: RECORDED (receiver seen in the original game)
+                unsigned int reloadedKey = ((unsigned int (*)(char *))(*(const BSNavmesh_vtbl**)obj)->QNavmeshID)(obj);  // class: RECORDED (receiver seen in the original game)
                 char dummy;
-                BSTScatterTable_Insert_022c0((char*)&this->navMeshToLOSGridMap.pad08, &k2, &gridVal, &dummy);
+                BSTScatterTable_Insert_022c0((char*)&this->navMeshToLOSGridMap.pad08, &reloadedKey, &gridVal, &dummy);
             }
 
         found:
-            BSPathingLOSGrid_SetSeenTrianglesFromLOSMap(reinterpret_cast<char*>(gridVal), (char**)a2);
+            BSPathingLOSGrid_SetSeenTrianglesFromLOSMap(reinterpret_cast<char*>(gridVal), (char**)losMapHolder);
             ++i;
-            rec = *a2;
+            rec = *losMapHolder;
         } while (i < rec->unk48);
     }
 
-    int c1 = rec->unk54;
-    int c2 = rec->unk58 + c1;
+    int seenCount = rec->unk54;
+    int totalCount = rec->unk58 + seenCount;
     float ratio;
-    if (c2 != 0)
-        ratio = static_cast<float>(static_cast<unsigned int>(c1)) / static_cast<float>(static_cast<unsigned int>(c2));
+    if (totalCount != 0)
+        ratio = static_cast<float>(static_cast<unsigned int>(seenCount)) / static_cast<float>(static_cast<unsigned int>(totalCount));
     else
         ratio = 1.0f;
     this->percentSeen = ratio;

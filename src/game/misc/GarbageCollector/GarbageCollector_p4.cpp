@@ -32,8 +32,8 @@ struct TagScope {
 }
 
 // sub_14064e070  name: GarbageCollector::QueueRelease  // src: GUESS (confidence: medium) (locks the collector, appends a NiPointer's object to a deferred array, increments its refcount, then)
-// sub_14064e070 -- with alloc tag 0x59: lock this->+0x10; if thread flag, append NiPointer *p2 to its array (+8); unlock; restore tag
-void GarbageCollector::QueueRelease(void** p2 /* src: GUESS (medium) */) {
+// sub_14064e070 -- with alloc tag 0x59: lock this->+0x10; if thread flag, append NiPointer *refPointer to its array (+8); unlock; restore tag
+void GarbageCollector::QueueRelease(void** refPointer /* src: GUESS (medium) */) {
     SKD_FN(14064e070);
     // the flag lives at module-TLS +0x678 of the REAL TLS block (not a private thread_local, which was never set)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);  // src: GUESS (medium)
@@ -48,8 +48,8 @@ void GarbageCollector::QueueRelease(void** p2 /* src: GUESS (medium) */) {
         } fn = {vtbl_1417e16e8, arr};  // src: GUESS (low)
         unsigned idx = BSTArrayBase_AddUninitialized(&gc->queuedObjects.size, &fn, gc->queuedObjects.capacity, 8);  // src: GUESS (low)
         if (idx != 0xFFFFFFFFu) {
-            ((char**)*arr)[idx] = (char*)*p2;
-            if ((*p2)) _InterlockedIncrement((long*)&((Struct_14064e070_p2*)(*p2))->unk08[0]);
+            ((char**)*arr)[idx] = (char*)*refPointer;
+            if ((*refPointer)) _InterlockedIncrement((long*)&((Struct_14064e070_p2*)(*refPointer))->unk08[0]);
         }
     }
     unsigned* lock = (unsigned*)this->garbageCollection;  // src: GUESS (medium)

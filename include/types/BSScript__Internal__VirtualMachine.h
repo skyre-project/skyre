@@ -246,12 +246,12 @@ struct BSScript__Internal__VirtualMachine : public BSScript__IVirtualMachine, pu
     SKD_METHOD unsigned int TryHandleEvent(void* asObjectTypeName /* name src: FO4_PDB */, void* arNewObj /* name src: FO4_PDB */); // sub_1414b1cc0
     SKD_METHOD unsigned int CreateObject_b1d20(void* ctx /* src: GUESS (low) */, char* range /* src: GUESS (medium) */, void* out /* src: GUESS (low) */); // sub_1414b1d20
     SKD_METHOD unsigned int ResolveHandleAndDispatch(unsigned int selector /* src: GUESS (low) */, long long handle /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, volatile int** out /* src: GUESS (medium) */); // sub_1414b1de0
-    SKD_METHOD unsigned int LookupWithKeyLocked(unsigned long long* keyPtr /* src: GUESS (low) */, unsigned a3, void* a4); // sub_1414b1f00
+    SKD_METHOD unsigned int LookupWithKeyLocked(unsigned long long* keyPtr /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, void* a4); // sub_1414b1f00
     SKD_METHOD unsigned long long GetOrCreateHandleRecord(volatile long* obj /* src: GUESS (medium) */); // sub_1414b1ff0
     SKD_METHOD long long SetCallableFromTasklets(void* ctx /* src: GUESS (low) */, void* extra /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_1414b2260
     SKD_METHOD void SetFunctionCallableFromTasklets(const char* typeName /* src: GUESS (high) */, const char* stateName /* src: GUESS (high) */, const char* fnName /* src: GUESS (high) */, unsigned char flag /* src: GUESS (low) */); // sub_1414b2290
     SKD_METHOD void ForEachBoundObject_b2600(unsigned long long key /* src: GUESS (low) */, void* visitor /* src: GUESS (low) */); // sub_1414b2600
-    SKD_METHOD unsigned CallFunctionLocked(__int64 objectHandle /* src: GUESS (medium) */, __int64 typeName /* src: GUESS (medium) */, __int64 a4); // sub_1414b2710
+    SKD_METHOD unsigned CallFunctionLocked(__int64 objectHandle /* src: GUESS (medium) */, __int64 typeName /* src: GUESS (medium) */, __int64 foundObject /* src: GUESS (medium) */); // sub_1414b2710
     SKD_METHOD void RemapTaggedEntries(unsigned long long srcId /* src: GUESS (low) */, unsigned long long dstId /* src: GUESS (low) */); // sub_1414b27c0
     SKD_METHOD void UnregisterObjectNodes(unsigned long long expected /* src: GUESS (low) */); // sub_1414b2a80
     SKD_METHOD unsigned int FindOrBindObjectHandle(void** holder /* src: GUESS (low) */, void** tail /* src: GUESS (low) */, void** outHandle /* src: GUESS (medium) */); // sub_1414b2c00
@@ -260,11 +260,11 @@ struct BSScript__Internal__VirtualMachine : public BSScript__IVirtualMachine, pu
     SKD_METHOD unsigned int GetIndexedElement(uintptr_t* arrayRef /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */); // sub_1414b3730
     SKD_METHOD unsigned DispatchToLiveEntries(__int64 dispatchArg1 /* src: GUESS (low) forwarded to vslot+0x120 */, __int64 dispatchArg2 /* src: GUESS (low) forwarded to vslot+0x120 */); // sub_1414b3b50
     SKD_METHOD unsigned int DispatchStaticCall_1414b3ca0(void** className /* src: GUESS (low) */, void** funcName /* src: GUESS (medium) */, void* argSource /* src: GUESS (low) */, void** callbackSlot /* src: GUESS (low) */); // sub_1414b3ca0
-    SKD_METHOD unsigned int LookupAndReleaseObject(void* lookupKey /* src: GUESS (low) */, void** keyPtr /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */, void* arg5 /* src: GUESS (low) */, void* arg6 /* src: GUESS (low) */); // sub_1414b3ff0
+    SKD_METHOD unsigned int LookupAndReleaseObject(void* lookupKey /* src: GUESS (low) */, void** keyPtr /* src: GUESS (low) */, void* funcName /* src: GUESS (low) */, void* callArgs /* src: GUESS (low) */, void* handler /* src: GUESS (low) */); // sub_1414b3ff0
     SKD_METHOD char FindOrCreateObject(void* handle /* src: GUESS (low) */, char** inRef /* src: GUESS (low) */, void* ctx1 /* src: GUESS (low) */, void* ctx2 /* src: GUESS (low) */, void** outObj /* src: GUESS (medium) */); // sub_1414b4460
     SKD_METHOD __int64 ReleaseStackHandle(int mode /* src: GUESS (low) value passed by pointer to sub_1414c9f60 */); // sub_1414b4770
     SKD_METHOD void ReceiveLatentReturn(int stackId /* src: GUESS (high) */, unsigned long long* retValue /* src: GUESS (low) */); // sub_1414b4840
-    SKD_METHOD long long sub_1414b4c30(void* arg2 /* src: GUESS (low) */); // sub_1414b4c30
+    SKD_METHOD long long sub_1414b4c30(void* logMessage /* src: GUESS (low) */); // sub_1414b4c30
     SKD_METHOD long long CallWithTlsTag(void* arg /* src: GUESS (medium) */); // sub_1414b4ca0
     __declspec(noinline) int64_t sub_1414b4d70(void* arg /* src: GUESS (low) */); // sub_1414b4d70
     SKD_METHOD unsigned int DispatchEventToHandlers(char* key /* src: GUESS (low) */, char* target /* src: GUESS (medium) */); // sub_1414b4e00
@@ -277,7 +277,7 @@ struct BSScript__Internal__VirtualMachine : public BSScript__IVirtualMachine, pu
     SKD_METHOD void InitializeFields();                 // sub_1414b7d10
     SKD_METHOD void ResetState();                       // sub_1414b7d90
     SKD_METHOD __int64 FindObjectByHandle(__int64 key /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */); // sub_1414b8b80
-    SKD_METHOD unsigned int FindObjectByHandle_1414b8c60(__int64 a2 /* src: GUESS (low) */, __int64* out /* src: GUESS (medium) */); // sub_1414b8c60
+    SKD_METHOD unsigned int FindObjectByHandle_1414b8c60(__int64 handle /* src: GUESS (low) */, __int64* out /* src: GUESS (medium) */); // sub_1414b8c60
     SKD_METHOD bool ReadVersionedInt(BSMemStorage* stream /* src: GUESS (high) */, unsigned long long* outValue /* src: GUESS (high) */); // sub_1414b8d20
     SKD_METHOD unsigned int ReleaseHandleAndRelookup(int lookupKey /* src: GUESS (low) */, volatile long** handle /* src: GUESS (medium) */); // sub_1414b8dd0
     __declspec(noinline) bool CreateCodeTasklet(char* src /* src: GUESS (low) */, void** outPtr /* src: GUESS (medium) */); // sub_1414b8eb0
@@ -287,7 +287,7 @@ struct BSScript__Internal__VirtualMachine : public BSScript__IVirtualMachine, pu
     SKD_METHOD unsigned SetLoader_cd4a0(BSScript__CompiledScriptLoader* arg /* src: GUESS (low) */); // sub_1414cd4a0
     SKD_METHOD void CalculateFullReloadList_1414b1a80(char* a2__p, char* a3); // sub_1414b1a80
     SKD_METHOD unsigned int SetPropertyValue_1414b2de0(unsigned long long* objVar /* src: GUESS (medium) */, const char* propName /* src: GUESS (medium) */, unsigned long long* valueIn /* src: GUESS (medium) */); // sub_1414b2de0
-    SKD_METHOD void SendEventToRegisteredObjects(unsigned long long key /* src: GUESS (medium) */, unsigned long long arg3 /* src: GUESS (low) */, unsigned long long arg4 /* src: GUESS (low) */); // sub_1414b3800
+    SKD_METHOD void SendEventToRegisteredObjects(unsigned long long key /* src: GUESS (medium) */, unsigned long long eventPayload /* src: GUESS (low) */, unsigned long long eventContext /* src: GUESS (low) */); // sub_1414b3800
     SKD_METHOD unsigned int DispatchMethodCall(long long* src /* src: GUESS (medium) */, void* const* funcName /* src: GUESS (low) */, void* argsSrc /* src: GUESS (low) */, void** handler /* src: GUESS (low) */); // sub_1414b40e0
     SKD_METHOD void RemoveHandlerEntryScoped(void* payload /* src: GUESS (low) */); // sub_1414b4d10
     SKD_METHOD void MoveObjectBinding(unsigned long long* tagged /* src: GUESS (high) */, unsigned long long key /* src: GUESS (high) */, unsigned char flag /* src: GUESS (high) */); // sub_1414b5160
@@ -309,7 +309,7 @@ struct BSScript__Internal__VirtualMachine : public BSScript__IVirtualMachine, pu
     SKD_METHOD char RefreshBoundObjectSlot(void** key /* src: GUESS (low) */, volatile long** slot /* src: GUESS (medium) */); // sub_1414bc440
     SKD_METHOD unsigned char SuspendStack(volatile long* stackRef /* src: GUESS (medium) */, void** queryHolder /* src: GUESS (medium) */); // sub_1414bc7c0
     SKD_METHOD bool PopPendingEvent(char* out /* src: GUESS (medium) */); // sub_1414bc9d0
-    SKD_METHOD void CreateStack(int a2, void** a3, void* a4); // sub_1414bcb20
+    SKD_METHOD void CreateStack(int stackType /* src: GUESS (medium) */, void** callbackFunctor /* src: GUESS (medium) */, void* stackRef /* src: GUESS (medium) */); // sub_1414bcb20
     SKD_METHOD int GetOrCreateStack(int keyIndex /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, void** userData /* src: GUESS (low) */, volatile long** outRef /* src: GUESS (medium) */); // sub_1414bcd00
     SKD_METHOD void CleanupStackRequest(char* cleanupReq /* src: GUESS (medium) */); // sub_1414bcf80
     SKD_METHOD void SendOnInitEvent(ScriptBoundObjectRef** src /* src: GUESS (medium) */); // sub_1414bd180

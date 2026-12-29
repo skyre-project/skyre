@@ -328,6 +328,7 @@ struct TagScope {
 }
 
 // sub_1405c7e80  name: GuideEffect::Start  // src: COMMONLIB (vtable slot 0x14: virtual void Start() override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405c7e80: selects and activates closest target reference for player interaction
 void GuideEffect::Start() {
     SKD_FN(1405c7e80);
@@ -378,18 +379,18 @@ void GuideEffect::Start() {
             } else {
                 PlayerCharacter* playerRef = g_pPlayer;  // src: GUESS (medium)
                 float pz = playerRef->data.location.z;
-                float dz1 = pz - target1->unk5C;
+                float firstDeltaZ = pz - target1->unk5C;
                 float py = playerRef->data.location.y;
-                float dy1 = py - target1->unk58;
+                float firstDeltaY = py - target1->unk58;
                 float px = playerRef->data.location.x;
-                float dx1 = px - target1->unk54;
+                float firstDeltaX = px - target1->unk54;
 
-                float dz2 = pz - target2->data.location.z;
-                float dy2 = py - target2->data.location.y;
-                float dx2 = px - target2->data.location.x;
+                float secondDeltaZ = pz - target2->data.location.z;
+                float secondDeltaY = py - target2->data.location.y;
+                float secondDeltaX = px - target2->data.location.x;
 
-                float dist1 = (dx1 * dx1 + dy1 * dy1) + dz1 * dz1;
-                float dist2 = (dx2 * dx2 + dy2 * dy2) + dz2 * dz2;
+                float dist1 = (firstDeltaX * firstDeltaX + firstDeltaY * firstDeltaY) + firstDeltaZ * firstDeltaZ;
+                float dist2 = (secondDeltaX * secondDeltaX + secondDeltaY * secondDeltaY) + secondDeltaZ * secondDeltaZ;
                 if (dist1 > dist2) {
                     chosen = target2;
                 }
@@ -455,6 +456,7 @@ GuideEffect* GuideEffect::DeletingDtor(unsigned int freeMemory /* src: GUESS (me
 }
 
 // sub_1405c8580  name: GuideEffect::CreateGuide  // src: LE_MAP (?CreateGuide@GuideEffect@@AAE_NPAVTESObjectREFR@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405c8580: samples points along a path and spawns hazards, appending their handles to an array
 bool GuideEffect::CreateGuide(void** ctx /* src: GUESS (low) */) {
     SKD_FN(1405c8580);
@@ -466,43 +468,43 @@ bool GuideEffect::CreateGuide(void** ctx /* src: GUESS (low) */) {
 
         {
             Ptr1 p1_arg(raw1);
-            TESObjectCELL* arg4 = (TESObjectCELL*)ctx[0xC];
+            TESObjectCELL* cell = (TESObjectCELL*)ctx[0xC];
             PlayerCharacter* playerObj = g_pPlayer;  // src: GUESS (medium)
             TESWorldSpace* ctxRef = TESObjectREFR_GetWorldSpace(ctx);  // src: GUESS (low)
-            playerObj->BuildRequest(&p1_arg.p, ((Struct_1405c8580_ctx*)ctx)->unk54, arg4, ctxRef, kFloat_Neg1, nullptr);
+            playerObj->BuildRequest(&p1_arg.p, ((Struct_1405c8580_ctx*)ctx)->unk54, cell, ctxRef, kFloat_Neg1, nullptr);
         }
 
         RefObj2* raw2 = new RefObj2();
-        Ptr2 p2(raw2);
+        Ptr2 pathHolder(raw2);
 
         {
             Ptr1 p1_arg2(raw1);
-            BSPathing_BuildPath(Pathing_pInstance, (char**)&p1_arg2.p, (long**)&p2.p);
+            BSPathing_BuildPath(Pathing_pInstance, (char**)&p1_arg2.p, (long**)&pathHolder.p);
         }
 
-        RefObj2* pathList = p2.p;  // src: GUESS (low)
+        RefObj2* pathList = pathHolder.p;  // src: GUESS (low)
         if (pathList->count > 1u) {
-            float x0 = NiPoint3_ZERO;
-            float prevX = x0;
-            float y0 = g_HighProcessData_ctor_float;
-            float prevY = y0;
-            float z0 = g_HighProcessData_ctor_float_2;
-            float prevZ = z0;
+            float startX = NiPoint3_ZERO;
+            float prevX = startX;
+            float startY = g_HighProcessData_ctor_float;
+            float prevY = startY;
+            float startZ = g_HighProcessData_ctor_float_2;
+            float prevZ = startZ;
             float step = 0.0f;  // src: GUESS (low)
             unsigned int i = 0;
             if (iMagicGuideWaypoints > 0) {
                 while (true) {
                     NiPoint3 pos;
-                    pos.x = x0;
-                    pos.y = y0;
-                    pos.z = z0;
+                    pos.x = startX;
+                    pos.y = startY;
+                    pos.z = startZ;
                     BSPathingSolution_FindPointOnPath(pathList, step, fMagicGuideSpacing, true, (long long)&step, (long long)&pos, kFloat_1_copy10);
 
                     NiPoint3 vel;
                     vel.x = NiPoint3_ZERO;
                     vel.y = g_HighProcessData_ctor_float;
                     vel.z = g_HighProcessData_ctor_float_2;
-                    BSPathingSolution_FindTangentOnPath((char*)p2.p, step, (char*)&vel);
+                    BSPathingSolution_FindTangentOnPath((char*)pathHolder.p, step, (char*)&vel);
 
                     float curZ = pos.z;
                     float curY = pos.y;
@@ -578,13 +580,13 @@ bool GuideEffect::CreateGuide(void** ctx /* src: GUESS (low) */) {
                     }
 
                     ++i;
-                    pathList = p2.p;
+                    pathList = pathHolder.p;
                     if (i >= iMagicGuideWaypoints) {
                         break;
                     }
-                    z0 = g_HighProcessData_ctor_float_2;
-                    y0 = g_HighProcessData_ctor_float;
-                    x0 = NiPoint3_ZERO;
+                    startZ = g_HighProcessData_ctor_float_2;
+                    startY = g_HighProcessData_ctor_float;
+                    startX = NiPoint3_ZERO;
                 }
             }
             success = true;

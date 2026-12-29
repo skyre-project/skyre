@@ -167,6 +167,7 @@ BGSLensFlare* BGSLensFlare::Construct() {
 }
 
 // sub_140262a70  name: BGSLensFlare::~BGSLensFlare  // src: GUESS (confidence: high) (puts the vtable back, releases the sprites and frees their array, then destroys the base)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140262a70: BGSLensFlare-style dtor body; releases array elements at +0x28 (count +0x38), then base dtor tail-call
 void BGSLensFlare::Destruct() {
     SKD_FN(140262a70);
@@ -175,14 +176,14 @@ void BGSLensFlare::Destruct() {
     if (arr) {
         unsigned int n = this->sprites.size;
         if (n) {
-            s64 v4 = n;
+            s64 remaining = n;
             do {
                 volatile long* p = *arr;
                 if (p && _InterlockedExchangeAdd(p + 2, -1) == 1)
                     ((void (*)(volatile long*))(*(const NiRefObject_vtbl**)p)->DeleteThis)(p);
                 ++arr;
-                --v4;
-            } while (v4);
+                --remaining;
+            } while (remaining);
         }
         BSTArrayHeapAllocator_Deallocate(&this->sprites.data);
         this->sprites.size = 0;
@@ -198,39 +199,39 @@ bool BGSLensFlare::Load(TESFile* mod) {
     SKD_FN(140262b20);
     TESForm_LoadForm((char*)this, (char*)mod);
     TESForm_SetInitialized((char*)this, 0);
-    unsigned v4 = mod->GetCurrentSubRecordType();
-    if (!v4)
+    unsigned recordType = mod->GetCurrentSubRecordType();
+    if (!recordType)
         return 0;
 
     while (true) {
-        if ((int)v4 <= 0x4D414E43) {
-            if ((int)v4 == 0x4D414E43) {
+        if ((int)recordType <= 0x4D414E43) {
+            if ((int)recordType == 0x4D414E43) {
                 mod->ReadData(&this->colorInfluence, 4u);
                 if (*(unsigned char*)&mod->isBigEndian)
                     *(unsigned int*)&this->colorInfluence = _byteswap_ulong((*(unsigned*)&this->colorInfluence));
-            } else if ((int)v4 == 0x44414D56) {
+            } else if ((int)recordType == 0x44414D56) {
                 this->LoadVMData(mod);
-            } else if ((int)v4 == 0x44494445) {
+            } else if ((int)recordType == 0x44494445) {
                 TagScope ts(0x65);
                 ScrapBuf sb(mod->actualChunkSize, 8);
                 unsigned long long p = sb.ptr;
                 mod->ReadData((void*)p, 0x200u);
                 this->SetFormEditorID((const char*)p);
-            } else if ((int)v4 == 0x444E424F) {
+            } else if ((int)recordType == 0x444E424F) {
                 this->LoadObjectBound(mod);
             }
-        } else if ((int)v4 == 0x4D414E44) {
+        } else if ((int)recordType == 0x4D414E44) {
             mod->ReadData(&this->fadeDistRadiusScale, 4u);
             if (*(unsigned char*)&mod->isBigEndian)
                 *(unsigned int*)&this->fadeDistRadiusScale = _byteswap_ulong((*(unsigned*)&this->fadeDistRadiusScale));
-        } else if ((int)v4 == 0x5053464C) {
+        } else if ((int)recordType == 0x5053464C) {
             break;
         }
 
         if (!mod->NextChunk())
             return 0;
-        v4 = mod->GetCurrentSubRecordType();
-        if (!v4)
+        recordType = mod->GetCurrentSubRecordType();
+        if (!recordType)
             return 0;
     }
 

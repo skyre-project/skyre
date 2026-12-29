@@ -132,6 +132,7 @@ extern "C" void* DAT_1421a05b8;
 extern "C" void sub_1407ebe00(void* a, void* b);
 
 // sub_1403fc0f0  name: FOCollisionListener::DealObjectDamage  // src: FO4_PDB (order: between 1403fbb80 and 1403fc7a0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 370, here 469)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403fc0f0: processes and clears a 24-byte-entry array on self
 void FOCollisionListener::DealObjectDamage() {
     SKD_FN(1403fc0f0);
@@ -144,14 +145,14 @@ void FOCollisionListener::DealObjectDamage() {
 
         Struct_1403fc0f0_handle* handle = (Struct_1403fc0f0_handle*)it->a;  // src: GUESS (low) entry handle
         if (handle && it->f > 0.0f) {
-            hkpRigidBody* v9 = (hkpRigidBody*)(handle->unk10);
-            Struct_1403fc0f0_v10* v10;
-            TESObjectREFR* v11 = (TESObjectREFR*)((v9 && (v10 = (Struct_1403fc0f0_v10*)sub_1403fca90(v9)) != 0) ? v10->unk10 : nullptr);
+            hkpRigidBody* rigidBody = (hkpRigidBody*)(handle->unk10);
+            Struct_1403fc0f0_v10* collisionObj;
+            TESObjectREFR* hitRef = (TESObjectREFR*)((rigidBody && (collisionObj = (Struct_1403fc0f0_v10*)sub_1403fca90(rigidBody)) != 0) ? collisionObj->unk10 : nullptr);
 
             RefGuard guard;
-            if (v11) {
+            if (hitRef) {
                 // resolve the 3D reference and hold a ref for the duration of the call
-                TESObjectREFR* form = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D((char*)v11);  // src: GUESS (medium) form behind the 3D node
+                TESObjectREFR* form = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D((char*)hitRef);  // src: GUESS (medium) form behind the 3D node
                 if (form) {
                     _InterlockedIncrement((volatile long*)&form->_refCount);
                     guard.p = (char*)form;
@@ -221,6 +222,7 @@ void FOCollisionListener::ClearDamageImpacts() {
 }
 
 // sub_1403fc3c0  name: FOCollisionListener::StoreObjectDamageHelper  // src: FO4_PDB (?StoreObjectDamageHelper@FOCollisionListener@@IEAAXMPEAVbhkNPCollisionObject@@0PEAVTESObjectREFR@@1@Z, matched within its source file (tools: small pool), confidence: medium: score 15.4, gap 9.7)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1403fc3c0: conditional refcounted insert of (ref, float, ref) triple into a BSTArray-like container at self+0x10.
 void FOCollisionListener::StoreObjectDamageHelper(float f /* src: GUESS (low) */, Struct_1403fc3c0* srcRef /* src: GUESS (low) */, char* owner /* src: GUESS (low) */, unsigned* collidable /* src: GUESS (low) */, TESObjectREFR* otherRef /* src: GUESS (low) */) {
     SKD_FN(1403fc3c0);
@@ -238,42 +240,42 @@ void FOCollisionListener::StoreObjectDamageHelper(float f /* src: GUESS (low) */
 
             Struct_1403fc3c0_refA* refA = 0;  // src: GUESS (low) (first ref of the triple)
             ActorCause* refB = 0;  // src: GUESS (low) (second ref of the triple)
-            // splitlocal_fix: retail stack record rsp+0x28..0x44 {v19 +0x0, v20 +0x10, v21 +0x18} as ONE object (were separate locals)
+            // splitlocal_fix: retail stack record rsp+0x28..0x44 {allocatorFunctor +0x0, retainedRef +0x10, damageCopy +0x18} as ONE object (were separate locals)
             alignas(16) unsigned char slf_v19[0x8 + 0x20];
             using slf_v19_t0 = void* [2];
-            slf_v19_t0& v19 = *reinterpret_cast<slf_v19_t0*>(slf_v19 + 0x8 + 0x0);
-            static_assert(sizeof(slf_v19_t0) <= 0x10, "splitlocal_fix: v19 overruns its retail slot");
+            slf_v19_t0& allocatorFunctor = *reinterpret_cast<slf_v19_t0*>(slf_v19 + 0x8 + 0x0);
+            static_assert(sizeof(slf_v19_t0) <= 0x10, "splitlocal_fix: allocatorFunctor overruns its retail slot");
             using slf_v19_t1 = char*;
-            slf_v19_t1& v20 = *reinterpret_cast<slf_v19_t1*>(slf_v19 + 0x8 + 0x10);
-            static_assert(sizeof(slf_v19_t1) <= 0x8, "splitlocal_fix: v20 overruns its retail slot");
+            slf_v19_t1& retainedRef = *reinterpret_cast<slf_v19_t1*>(slf_v19 + 0x8 + 0x10);
+            static_assert(sizeof(slf_v19_t1) <= 0x8, "splitlocal_fix: retainedRef overruns its retail slot");
             using slf_v19_t2 = float;
-            slf_v19_t2& v21 = *reinterpret_cast<slf_v19_t2*>(slf_v19 + 0x8 + 0x18);
-            static_assert(sizeof(slf_v19_t2) <= 0x4, "splitlocal_fix: v21 overruns its retail slot");
-            v20 = 0;
+            slf_v19_t2& damageCopy = *reinterpret_cast<slf_v19_t2*>(slf_v19 + 0x8 + 0x18);
+            static_assert(sizeof(slf_v19_t2) <= 0x4, "splitlocal_fix: damageCopy overruns its retail slot");
+            retainedRef = 0;
             ActorCause* refBSaved = 0;  // src: GUESS (low) (keeps the second ref alive across calls)
             if (srcRef) {
                 char* t = (char*)srcRef->unk18;
                 if (t) {
                     _InterlockedIncrement((volatile long*)(t + 8));
                     refA = (Struct_1403fc3c0_refA*)t;
-                    v20 = t;
+                    retainedRef = t;
                     refB = refBSaved;
                 }
             }
-            v21 = damage;
+            damageCopy = damage;
             if (otherRef) {
                 char* t = (char*)otherRef->GetActorCause();
                 if (t) {
                     _InterlockedIncrement((volatile long*)(t + 0x14));
                     refB = (ActorCause*)t;
                     refBSaved = (ActorCause*)t;
-                    refA = (Struct_1403fc3c0_refA*)v20;
+                    refA = (Struct_1403fc3c0_refA*)retainedRef;
                 }
             }
             char* arrayPtr = (char*)&this->damageImpacts;  // src: GUESS (medium) (address of damageImpacts)
-            v19[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-            v19[1] = arrayPtr;
-            unsigned insertIdx = BSTArrayBase_AddUninitialized(&this->damageImpacts.size, (IAllocatorFunctor*)v19,  // src: GUESS (low)
+            allocatorFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+            allocatorFunctor[1] = arrayPtr;
+            unsigned insertIdx = BSTArrayBase_AddUninitialized(&this->damageImpacts.size, (IAllocatorFunctor*)allocatorFunctor,  // src: GUESS (low)
                                                                this->damageImpacts.capacity, 0x18);
             if (insertIdx != 0xFFFFFFFFu) {
                 char* d = *(char**)arrayPtr;
@@ -282,7 +284,7 @@ void FOCollisionListener::StoreObjectDamageHelper(float f /* src: GUESS (low) */
                 if (refA) {
                     _InterlockedIncrement((volatile long*)&refA->unk08);
                     refB = refBSaved;
-                    refA = (Struct_1403fc3c0_refA*)v20;
+                    refA = (Struct_1403fc3c0_refA*)retainedRef;
                 }
                 e->unk00 = refA;
                 e->unk08 = damage;
@@ -290,16 +292,16 @@ void FOCollisionListener::StoreObjectDamageHelper(float f /* src: GUESS (low) */
                 if (refB) {
                     _InterlockedIncrement((volatile long*)&refB->refCount);
                     refB = refBSaved;
-                    refA = (Struct_1403fc3c0_refA*)v20;
+                    refA = (Struct_1403fc3c0_refA*)retainedRef;
                 }
                 e->unk10 = refB;
             }
-            (void)v21;
+            (void)damageCopy;
             if (refB)
                 refB->DecRefCount();
             if (refA) {
                 if (_InterlockedExchangeAdd((volatile long*)&refA->unk08, -1) == 1)
-                    (*(void (**)(char*))(*(char**)v20 + 8))(v20);
+                    (*(void (**)(char*))(*(char**)retainedRef + 8))(retainedRef);
             }
         }
     }

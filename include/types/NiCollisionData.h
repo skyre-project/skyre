@@ -134,7 +134,7 @@ struct NiCollisionData : public NiCollisionObject {
     SKD_METHOD long long CopyMembers(NiCollisionData* dst /* src: GUESS (medium) */, long long kCloning /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_140f23380
     SKD_METHOD void SetModelSpaceABV(void* collisionObject /* src: GUESS (medium) */);   // sub_140f23b00
     SKD_METHOD __int64 FindCollisionProcessing(NiCollisionContactRecord* kIntr /* name src: FO4_PDB */, unsigned int ePropagationMode1 /* name src: FO4_PDB */, unsigned int ePropagationMode2 /* name src: FO4_PDB */); // sub_140f23b90
-    SKD_METHOD void* CreateClone_140f23290(__int64 a2); // sub_140f23290
+    SKD_METHOD void* CreateClone_140f23290(__int64 cloneContext /* src: GUESS (medium) */); // sub_140f23290
     static SKD_METHOD void* CreateObject();             // sub_140f236a0
     SKD_METHOD void DestroyWorldVertices();             // sub_140f23920
     SKD_METHOD void DestroyWorldNormals();              // sub_140f239b0

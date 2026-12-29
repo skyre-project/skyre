@@ -299,6 +299,7 @@ void BSMultiTargetTreadTransfController::Destruct() {
 }
 
 // sub_140f5ed30  name: BSMultiTargetTreadTransfController::Update  // src: FNV_XBOX_PDB (vtable slot 0x27 of BSMultiTargetTreadTransfController, by order between named slots)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140f5ed30: updates interpolated node transforms (translation + quaternion slerp to 3x3 matrix)
 void BSMultiTargetTreadTransfController::Update(void* time__p /* src: GUESS (medium) */) {
     SKD_FN(140f5ed30);
@@ -354,31 +355,31 @@ void BSMultiTargetTreadTransfController::Update(void* time__p /* src: GUESS (med
                             float qy = slerpQuat.m128_f32[2];
                             float qz = slerpQuat.m128_f32[3];
 
-                            float x2 = qx * two;
-                            float y2 = qy * two;
-                            float z2 = qz * two;
+                            float doubleX = qx * two;
+                            float doubleY = qy * two;
+                            float doubleZ = qz * two;
 
                             float* rotDst = (float*)(((TargetEntry**)this->linksA)[linkIndex]->node);  // src: GUESS (medium)
 
-                            float xy2 = qx * y2;
-                            float wy2 = qw * y2;
-                            float wx2 = qw * x2;
-                            float xx2 = qx * x2;
-                            float yy2 = qy * y2;
-                            float zz2 = qz * z2;
-                            float xz2 = qx * z2;
-                            float wz2 = qw * z2;
-                            float yz2 = qy * z2;
+                            float xyProduct = qx * doubleY;
+                            float wyProduct = qw * doubleY;
+                            float wxProduct = qw * doubleX;
+                            float xxProduct = qx * doubleX;
+                            float yyProduct = qy * doubleY;
+                            float zzProduct = qz * doubleZ;
+                            float xzProduct = qx * doubleZ;
+                            float wzProduct = qw * doubleZ;
+                            float yzProduct = qy * doubleZ;
 
-                            rotDst[0x12] = one - (zz2 + yy2);
-                            rotDst[0x15] = xy2 + wz2;
-                            rotDst[0x13] = xy2 - wz2;
-                            rotDst[0x18] = xz2 - wy2;
-                            rotDst[0x19] = yz2 + wx2;
-                            rotDst[0x16] = one - (zz2 + xx2);
-                            rotDst[0x14] = xz2 + wy2;
-                            rotDst[0x17] = yz2 - wx2;
-                            rotDst[0x1A] = one - (yy2 + xx2);
+                            rotDst[0x12] = one - (zzProduct + yyProduct);
+                            rotDst[0x15] = xyProduct + wzProduct;
+                            rotDst[0x13] = xyProduct - wzProduct;
+                            rotDst[0x18] = xzProduct - wyProduct;
+                            rotDst[0x19] = yzProduct + wxProduct;
+                            rotDst[0x16] = one - (zzProduct + xxProduct);
+                            rotDst[0x14] = xzProduct + wyProduct;
+                            rotDst[0x17] = yzProduct - wxProduct;
+                            rotDst[0x1A] = one - (yyProduct + xxProduct);
                         }
                     }
                 }
@@ -475,15 +476,16 @@ BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController::CreateOb
 }
 
 // sub_140f5ebc0  name: BSMultiTargetTreadTransfController::SetInterpolatorTarget  // src: LE_MAP (?SetInterpolatorTarget@BSMultiTargetTreadTransfController@@QAEXGPAVNiAVObject@@GPAULinkInfo@BSTreadTransfInterpolator@@@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140f5ebc0: populate slot entry at *(this+0x58)[idx] and mark flag 0x80 on a3+0xF4
 void BSMultiTargetTreadTransfController::SetInterpolatorTarget(uint16_t index /* src: GUESS (low) */, NiAVObject* avObject, uint16_t interpolatorIndex /* src: GUESS (medium) */, void* a5__p) {
     SKD_FN(140f5ebc0);
     Owner* object /* src: GUESS (low) */ = (Owner*)this;
-    Opaque_140f5ebc0_a5* a5 = (Opaque_140f5ebc0_a5*)a5__p;
+    Opaque_140f5ebc0_a5* linkInfo = (Opaque_140f5ebc0_a5*)a5__p;
     size_t idx = index;
     object->entries[idx]->f8 = avObject;
     _ReadWriteBarrier();
-    object->entries[idx]->f10 = a5;
+    object->entries[idx]->f10 = linkInfo;
     _ReadWriteBarrier();
     object->entries[idx]->f0 = interpolatorIndex;
     if (avObject) {

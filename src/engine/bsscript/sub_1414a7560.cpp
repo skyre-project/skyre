@@ -79,6 +79,7 @@ struct Struct_1414a7560_val {
 static_assert(sizeof(Struct_1414a7560_val) == 0x10, "Struct_1414a7560_val layout");
 }
 extern "C" void BSTScatterTable_Grow_a90c0(void*);  // 1414a90c0
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_1414a7560(clib::BSTScatterTableBody* tbl /* src: GUESS (medium) scatter table */, unsigned long long* key /* src: GUESS (medium) key */, Struct_1414a7560_val* val /* src: GUESS (medium) entry value */, void*) {
     unsigned hash;  // src: GUESS (medium) hash of the key, filled by CRC32Calculator::SizeOf64
     BSCRC32_CRC_8Bytes(&hash, *key);
@@ -125,10 +126,10 @@ retry:
         } else {
             // home slot holds a foreign entry: move it to the free slot and relink its predecessor
             for (unsigned long long* walk = (unsigned long long*)((Struct_1414a7560_prevSlot*)prevSlot)->unk18; walk != (unsigned long long*)homeSlot; walk = (unsigned long long*)((Struct_1414a7560_walk*)walk)->unk18) prevSlot = walk;  // src: GUESS (medium)
-            __m128i v0 = _mm_loadu_si128((const __m128i*)homeSlot);
-            _mm_storeu_si128((__m128i*)freeSlot, v0);
-            __m128i v1 = _mm_loadu_si128((const __m128i*)&homeSlot->unk10);
-            _mm_storeu_si128((__m128i*)&freeSlot->unk10, v1);
+            __m128i homeCopy = _mm_loadu_si128((const __m128i*)homeSlot);
+            _mm_storeu_si128((__m128i*)freeSlot, homeCopy);
+            __m128i homeCopyTail = _mm_loadu_si128((const __m128i*)&homeSlot->unk10);
+            _mm_storeu_si128((__m128i*)&freeSlot->unk10, homeCopyTail);
             ((Struct_1414a7560_prevSlot*)prevSlot)->unk18 = (unsigned long long)freeSlot;
             unsigned long long nextLink = (unsigned long long)tbl->sentinel;  // src: GUESS (medium)
             BSFixedString_ctor_b1040(homeSlot, key);

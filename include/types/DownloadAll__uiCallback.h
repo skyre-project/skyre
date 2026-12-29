@@ -29,7 +29,7 @@ struct DownloadAll__uiCallback : public IMessageBoxCallback {
     // flat union member was: const DownloadAll__uiCallback_vtbl* vtbl;     // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long FinishDownloadAll(char a2);    // sub_140607170
+    SKD_METHOD long long FinishDownloadAll(char confirmed /* src: GUESS (low) */);    // sub_140607170
     SKD_METHOD DownloadAll__uiCallback* Destruct_1406072c0(char flag /* src: GUESS (high) */); // sub_1406072c0
 };
 

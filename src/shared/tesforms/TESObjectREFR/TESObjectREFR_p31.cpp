@@ -796,6 +796,7 @@ unsigned char TESObjectREFR::IsLightActive() {
 }
 
 // sub_140303010  name: TESObjectREFR::CheckEnableParentLoop  // src: LE_MAP (?CheckEnableParentLoop@TESObjectREFR@@QAE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140303010: TESObjectREFR parent/linked-ref cycle check via BSScrapMap
 uint8_t TESObjectREFR::CheckEnableParentLoop() {
     SKD_FN(140303010);
@@ -807,10 +808,10 @@ uint8_t TESObjectREFR::CheckEnableParentLoop() {
     {
         ScrapMap map;
 
-        unsigned h1;
-        ExtraDataList_GetEnableStateParent((BaseExtraList*)(&this->extraList), &h1);
+        unsigned parentHandle;
+        ExtraDataList_GetEnableStateParent((BaseExtraList*)(&this->extraList), &parentHandle);
         Struct_140303010_initialRef* initialRef = nullptr;
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h1, (char**)&initialRef);
+        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&parentHandle, (char**)&initialRef);
         if (initialRef) {
             _InterlockedIncrement((volatile long*)&initialRef->unk28);
         }
@@ -845,10 +846,10 @@ uint8_t TESObjectREFR::CheckEnableParentLoop() {
                     uint32_t flags = ((TESForm*)cur)->formFlags;
                     BaseExtraList* extraList = (BaseExtraList*)(cur + 0x70);
                     if (((flags >> 3) & 1) != 0) {
-                        unsigned h2;
-                        ExtraDataList_GetEnableStateParent(extraList, &h2);
+                        unsigned nextHandle;
+                        ExtraDataList_GetEnableStateParent(extraList, &nextHandle);
                         char* nextRef = nullptr;
-                        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h2, &nextRef);
+                        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&nextHandle, &nextRef);
                         char* nr = nextRef;
                         if (cur != nr) {
                             char* oldCur = cur;

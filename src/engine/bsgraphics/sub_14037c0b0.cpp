@@ -51,7 +51,8 @@ extern "C" bool DAT_1434364c9;
 extern "C" bool DAT_143435f44;
 extern "C" ImageSpaceManager* DAT_1433d40a0;  // class: ImageSpaceManager (te: EVID1: alloc 0x220 + ctor 0x1414ed370 stored here; COMMONLIB ImageSpaceManager::GetSingleton, sizeof 0x220)
 
-extern "C" bool sub_14037c0b0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* arg3 /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* arg7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_14037c0b0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* container /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* arg7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
     char str[0x200];
     float val0;  // src: GUESS (medium)
     float val1;  // src: GUESS (medium)
@@ -63,7 +64,7 @@ extern "C" bool sub_14037c0b0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
     val1 = 0.0f;
     val2 = 0.0f;
 
-    if (!Script_ParseParameters((char*)self, (char*)data, off, arg3, (long long)arg4, script, (long long)ctx, str, &val0, &val1, &val2))
+    if (!Script_ParseParameters((char*)self, (char*)data, off, reference, (long long)container, script, (long long)ctx, str, &val0, &val1, &val2))
         return false;
 
     if (str[0]) {
@@ -80,16 +81,16 @@ extern "C" bool sub_14037c0b0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             unsigned int q = (unsigned int)(long long)val0;  // src: GUESS (medium)
             if (q < 3) {
                 sub_141530d90((char*)BSGraphics_GetVolumetricLightingDefaults(), q);
-                int d0 = BSGraphics_GetVolumetricLightingDefaults()[12];
-                int d1 = BSGraphics_GetVolumetricLightingDefaults()[13];
-                int d2 = BSGraphics_GetVolumetricLightingDefaults()[14];
+                int width = BSGraphics_GetVolumetricLightingDefaults()[12];
+                int height = BSGraphics_GetVolumetricLightingDefaults()[13];
+                int depth = BSGraphics_GetVolumetricLightingDefaults()[14];
                 ConsoleLog_PrintLine(
                     g_pConsoleLog,
                     "Set volumetric lighting texture quality to %s (%dx%dx%d)",
                     g_strlow[q],
-                    d0,
-                    d1,
-                    d2);
+                    width,
+                    height,
+                    depth);
             } else {
                 ConsoleLog_PrintLine(
                     g_pConsoleLog,

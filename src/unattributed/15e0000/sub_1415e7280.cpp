@@ -35,8 +35,8 @@ static_assert(sizeof(Struct_1415e7280_vec) == 0x18, "Struct_1415e7280_vec layout
 extern "C" void* std_vector_void_Reallocate_insert_2cb60(void* vec, void* pos, void* val);  // 14012cb60
 extern "C" void* crt_memmove(void* dst, const void* src, size_t size);  // 1415a97f2
 
-extern "C" void sub_1415e7280(Struct_1415e7280_parent* parent /* src: GUESS (high) */, u64 a2, Struct_1415e7280_child* child /* src: GUESS (high) */) {
-    (void)a2;
+extern "C" void sub_1415e7280(Struct_1415e7280_parent* parent /* src: GUESS (high) */, u64 unusedKey /* src: GUESS (medium) */, Struct_1415e7280_child* child /* src: GUESS (high) */) {
+    (void)unusedKey;
     child->unk30 = (uint64_t)parent;  // child stores its parent link at +0x30
     char* last = parent->unk40;  // src: GUESS (medium) (end of parent's vector)
     Struct_1415e7280_vec* vec = (Struct_1415e7280_vec*)&parent->unk38;  // src: GUESS (high) (vector at parent+0x38 per header comment)

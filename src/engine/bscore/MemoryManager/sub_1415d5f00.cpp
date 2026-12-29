@@ -21,21 +21,22 @@ extern "C" int stbi_parse_png_file(void* z, int scan, int req_comp);  // 1415d60
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
-extern "C" long long sub_1415d5f00(MemoryManager* self, int* out /* src: GUESS (medium) */, int* a3, int* a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" long long sub_1415d5f00(MemoryManager* self, int* out /* src: GUESS (medium) */, int* height /* src: GUESS (low) */, int* components /* src: GUESS (low) */) {
     long long heap = 0;
-    if (stbi_parse_png_file(self, (int)(intptr_t)out, (int)(intptr_t)a3)) {
+    if (stbi_parse_png_file(self, (int)(intptr_t)out, (int)(intptr_t)height)) {
         Struct_1415d5f00_rcx* rcx = (Struct_1415d5f00_rcx*)*(char**)self;
         heap = ((long long)self->heapsByContext[0]);
         self->heapsByContext[0] = nullptr;
         *out = rcx->unk00;
-        *a3 = rcx->unk04;
-        if (a4)
-            *a4 = rcx->unk0C;
+        *height = rcx->unk04;
+        if (components)
+            *components = rcx->unk0C;
     }
-    void* v10 = self->heapsByContext[0];
+    void* staleHeap = self->heapsByContext[0];
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(v10, 0);
+    MemoryManager_Instance_cbuffer.Deallocate(staleHeap, 0);
     bool initialized = MemoryManager_Instance_uiinitFence == 2;
     void* allowOtherContextAllocs = self->allowOtherContextAllocs;
     *(void**)((char*)self + offsetof(MemoryManager, heapsByContext[0])) = 0;

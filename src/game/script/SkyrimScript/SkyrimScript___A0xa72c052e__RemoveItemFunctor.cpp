@@ -86,18 +86,19 @@ extern "C" void SkyrimScript_DelayFunctor_dtor_b2650(void** a);  // 1409b2650
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_140a418e0  name: SkyrimScript::`anonymous namespace'::AddItemFunctor::operator()  // src: FO4_PDB (??RAddItemFunctor@?A0x4e78afc4@GameScript@@UEAA?AVVariable@BSScript@@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.6, gap 3.9)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140a418e0: Papyrus RemoveItem latent task execution body
 unsigned long long* SkyrimScript___A0xa72c052e__RemoveItemFunctor::RemoveItemLatentTask(unsigned long long* outVar /* src: GUESS (medium) */) {
     SKD_FN(140a418e0);
-    RefGuard g1((unsigned*)&this->containerHandle[0]);
-    char* container = g1.p;  // src: GUESS (medium) container ref handle
+    RefGuard containerGuard((unsigned*)&this->containerHandle[0]);
+    char* container = containerGuard.p;  // src: GUESS (medium) container ref handle
     if (container) {
         TESForm* item = TESForm_GetFormByNumericID(this->itemFormID);  // src: GUESS (medium)
         if (item) {
             {
-                RefGuard g2((unsigned*)&this->destContainerHandle[0]);
+                RefGuard destGuard((unsigned*)&this->destContainerHandle[0]);
                 TESObjectREFR* ref = item->AsReference2();  // src: GUESS (medium)
-                Actor* destContainer = (Actor*)g2.p;  // src: GUESS (medium)
+                Actor* destContainer = (Actor*)destGuard.p;  // src: GUESS (medium)
                 if (ref) {
                     if (this->count != 1) {
                         void* vm = this->vm;
@@ -141,7 +142,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__RemoveItemFunctor::RemoveItemLat
                         this->vm);
                 }
             }
-            container = g1.p;
+            container = containerGuard.p;
             SendUIMessage_SendInventoryUpdateMessage(container, nullptr);
         } else {
             void* vm = this->vm;

@@ -224,35 +224,36 @@ struct RefPair {
 }
 
 // sub_1405898c0  name: MarketplaceContent::CopyEntryFields  // src: GUESS (confidence: low) (copies strings, Rec, handle array, and flags from source offsets into dest; the owning class is unkn)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1405898c0: copies/initializes UI/quest entry fields, BSString members, and ref-counted handle array from source object
-void MarketplaceContent::CopyEntryFields(MarketplaceContentRecord* a2) {
+void MarketplaceContent::CopyEntryFields(MarketplaceContentRecord* source /* src: GUESS (low) */) {
     SKD_FN(1405898c0);
     {
-        TempBlock tb(((char*)a2));
+        TempBlock tb(((char*)source));
         BSPlatform_ContentId_assign((int*)&this->unk08, &tb.d0);  // src: GUESS (confidence: low) (read off the code: member none)
     }
     {
-        const char* s = (const char*)a2->unk260;
+        const char* s = (const char*)source->unk260;
         BSStrGuard tmp(s);
         BSString_Set_0d710((BSStr*)&this->unk30, tmp.s.data ? tmp.s.data : str_141b58020, 0);
     }
     {
-        const char* s = (const char*)a2->unk270;
+        const char* s = (const char*)source->unk270;
         BSStrGuard tmp(s);
         BSString_Set_0d710((BSStr*)&this->unk40, tmp.s.data ? tmp.s.data : str_141b58020, 0);
     }
     {
-        RecGuard rg((const Rec*)((Struct_1405898c0_a2_2*)a2)->unk98);
+        RecGuard rg((const Rec*)((Struct_1405898c0_a2_2*)source)->unk98);
         this->unk50 = rg.r.v0;
         BSString_Set_0d710((BSStr*)&this->unk58, rg.r.str ? rg.r.str : str_141b58020, 0);
     }
 
-    this->unk68 = a2->unk290;
-    (this->unk70) = a2->unk138;
-    (this->unk8D) = a2->unkF8 != nullptr;
-    (this->unk8E) = (a2->unk10F != 0 && a2->unk101 == 0) ? 1 : 0;
-    (this->unk8F) = a2->unk112;
-    this->unk90 = a2->unk109;
+    this->unk68 = source->unk290;
+    (this->unk70) = source->unk138;
+    (this->unk8D) = source->unkF8 != nullptr;
+    (this->unk8E) = (source->unk10F != 0 && source->unk101 == 0) ? 1 : 0;
+    (this->unk8F) = source->unk112;
+    this->unk90 = source->unk109;
 
     char* oldData = (char*)this->unk78;
     uint16_t cap = this->unk82;
@@ -296,50 +297,50 @@ void MarketplaceContent::CopyEntryFields(MarketplaceContentRecord* a2) {
         }
     }
 
-    RefPair v52;
-    sub_14125e360((char*)a2, &v52.ptr);
-    if (v52.ptr) {
-        const char* s = ((Struct_1405898c0_ptr*)v52.ptr)->unk98;
+    RefPair resultPair;
+    sub_14125e360((char*)source, &resultPair.ptr);
+    if (resultPair.ptr) {
+        const char* s = ((Struct_1405898c0_ptr*)resultPair.ptr)->unk98;
         BSString_Set_0d710((BSStr*)&this->unk78, s ? s : str_141b58020, 0);
     }
 
-    this->unk8B = a2->unk298 ? a2->unk105 : a2->unk104;
-    this->unk8A = a2->unk104;
-    this->unk89 = a2->unk10C;
+    this->unk8B = source->unk298 ? source->unk105 : source->unk104;
+    this->unk8A = source->unk104;
+    this->unk89 = source->unk10C;
 
-    const char* s88 = (const char*)a2->unk88;
-    BSString_Set_0d710((BSStr*)&this->unk98, s88 ? s88 : str_141b58020, 0);
+    const char* textField = (const char*)source->unk88;
+    BSString_Set_0d710((BSStr*)&this->unk98, textField ? textField : str_141b58020, 0);
 
     {
-        RefObj* r1 = (RefObj*)a2->unk198;
-        if (r1) {
-            _InterlockedIncrement(&r1->ref1);
-            r1 = (RefObj*)a2->unk198;
+        RefObj* firstHolder = (RefObj*)source->unk198;
+        if (firstHolder) {
+            _InterlockedIncrement(&firstHolder->ref1);
+            firstHolder = (RefObj*)source->unk198;
         }
-        RefPair p1;
-        p1.ptr = a2->unk190;
-        p1.ref = r1;
-        std_shared_ptr_assign_8eec0(&this->unkA8, &p1.ptr);
+        RefPair firstPair;
+        firstPair.ptr = source->unk190;
+        firstPair.ref = firstHolder;
+        std_shared_ptr_assign_8eec0(&this->unkA8, &firstPair.ptr);
     }
 
     {
-        RefObj* r2 = (RefObj*)a2->unk1A8;
-        if (r2) {
-            _InterlockedIncrement(&r2->ref1);
-            r2 = (RefObj*)a2->unk1A8;
+        RefObj* secondHolder = (RefObj*)source->unk1A8;
+        if (secondHolder) {
+            _InterlockedIncrement(&secondHolder->ref1);
+            secondHolder = (RefObj*)source->unk1A8;
         }
-        RefPair p2;
-        p2.ptr = a2->unk1A0;
-        p2.ref = r2;
-        std_shared_ptr_assign_8eec0(&this->unkB8, &p2.ptr);
+        RefPair secondPair;
+        secondPair.ptr = source->unk1A0;
+        secondPair.ref = secondHolder;
+        std_shared_ptr_assign_8eec0(&this->unkB8, &secondPair.ptr);
     }
 
     Struct_1405898c0_arr* arr = (Struct_1405898c0_arr*)&this->unkC8;
     BSTArray_ReleaseRefEntries(arr, true);
-    uint32_t count = a2->unk1C0;
+    uint32_t count = source->unk1C0;
     for (uint32_t i = 0; i < count; ++i) {
         RefPair item;
-        uint64_t* srcPair = (uint64_t*)sub_14125dfb0((char*)a2, (unsigned long long*)&item.ptr, i);
+        uint64_t* srcPair = (uint64_t*)sub_14125dfb0((char*)source, (unsigned long long*)&item.ptr, i);
         IAllocatorFunctor fn;
         fn.vtbl = &vtbl_1417e16e8;
         fn.ctx = arr;

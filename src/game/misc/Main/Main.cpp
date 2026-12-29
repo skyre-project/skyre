@@ -1053,6 +1053,7 @@ __forceinline void release_ref(long* rc /* src: GUESS (high) */, void* obj /* sr
 }
 
 // sub_1406514e0  name: Main::Main  // src: LE_MAP (??0Main@@QAE@PAUHWND__@@PAUHINSTANCE__@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406514e0 -- Main::Main(this, a2, a3): sets up the two scrap-heap packed-task queues, the
 // render-pass objects (qword_1434362xx), the culling processes, accumulators and the renderer init.
 Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInstance /* src: GUESS (medium) */) {
@@ -1145,9 +1146,9 @@ Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInsta
     ((Struct_1406514e0_DAT_143436048*)g_pVirtualReleaseObj)->unk30190 = NewSub140();
     ((Struct_1406514e0_DAT_143436048*)g_pVirtualReleaseObj)->unk301F8 = 0;
     ((Struct_1406514e0_DAT_143436048*)g_pVirtualReleaseObj)->unk11D = 1;
-    Struct_1406514e0_p40* p40 = (Struct_1406514e0_p40*)NewProc();
-    g_pBSGeometryListCullingProcess = (char*)p40;
-    p40->unk301F8 = 0;
+    Struct_1406514e0_p40* geometryCullProc = (Struct_1406514e0_p40*)NewProc();
+    g_pBSGeometryListCullingProcess = (char*)geometryCullProc;
+    geometryCullProc->unk301F8 = 0;
     ((Struct_1406514e0_DAT_143436040*)g_pBSGeometryListCullingProcess)->unk11C = 1;
     ((Struct_1406514e0_DAT_143436230*)g_pBSShaderAccumulator_3)->unk160 = 0xFFFF;
 
@@ -1169,19 +1170,19 @@ Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInsta
         RefSwap(g_pNiCamera_2, p ? (char*)NiCamera_ctor(p) : 0);
     }
     {
-        FS n1("SceneListAccumCulling");
+        FS cullingLabel("SceneListAccumCulling");
         void* p = MMAlloc(8);
         char* r = 0;
         if (p) {
-            CreateTaskGroup((void**)p, &n1, 0, g_BSCullingProcess_GatherRenderableRoots_index, g_BSCullingProcess_GatherRenderableRoots_index, 0, 1, 0, 0LL, 0);
+            CreateTaskGroup((void**)p, &cullingLabel, 0, g_BSCullingProcess_GatherRenderableRoots_index, g_BSCullingProcess_GatherRenderableRoots_index, 0, 1, 0, 0LL, 0);
             r = (char*)p;
         }
         g_pHeapHolder = r;
-        FS n2("SceneListAccumRegister");
+        FS registerLabel("SceneListAccumRegister");
         p = MMAlloc(8);
         r = 0;
         if (p) {
-            CreateTaskGroup((void**)p, &n2, 0, 2, 2, 0, 1, 0, 0LL, 0);
+            CreateTaskGroup((void**)p, &registerLabel, 0, 2, 2, 0, 1, 0, 0LL, 0);
             r = (char*)p;
         }
         g_pHeapHolder_2 = r;
@@ -1304,12 +1305,12 @@ Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInsta
         BSFixedString_Release((clib::BSFixedString*)&cfg.str103);
         BSFixedString_Release((clib::BSFixedString*)&cfg);
     }
-    long long v80 = g_pBSMusicManager;
-    if (!v80) {
-        v80 = BSMusicManager_InitSDM(g_BSMusicManager);
-        g_pBSMusicManager = v80;
+    long long musicManager = g_pBSMusicManager;
+    if (!musicManager) {
+        musicManager = BSMusicManager_InitSDM(g_BSMusicManager);
+        g_pBSMusicManager = musicManager;
     }
-    sub_1406632b0((char*)BGSPlayerMusicChanger::GetSingleton() + 0x10, v80);
+    sub_1406632b0((char*)BGSPlayerMusicChanger::GetSingleton() + 0x10, musicManager);
     BSAudioManager_InitAudioPlatform();
     core1_tlsAllocTag = tag3;
     ::sub_1405b9800(BSWin32GamerProfile_GetSingleton() + 8, &(*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)));
@@ -1317,8 +1318,9 @@ Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInsta
 }
 
 // sub_140655580  name: TESDataHandler::Init  // src: GUESS (confidence: medium) (builds the "DATA\\" handler, activates plugins listed by name, calls LoadScripts, and sets the frame)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140655580: initializes game data managers, plugin list, and frame timer step
-unsigned int Main::Init(Opaque_140655580_a2* a2) {
+unsigned int Main::Init(Opaque_140655580_a2* sceneRoot /* src: GUESS (medium) */) {
     SKD_FN(140655580);
     (void)((void*)this);
     sub_140611380();
@@ -1331,9 +1333,9 @@ unsigned int Main::Init(Opaque_140655580_a2* a2) {
         Struct_140655580_arg3Ptr* arg3Ptr = (Struct_140655580_arg3Ptr*)Main_pLandLOD;  // src: GUESS (low)
         if (arg3Ptr) {
             if (arg3Ptr->unk122 != 0) {
-                NiObject* v9 = (NiObject*)*(void**)arg3Ptr->unk118;
-                if (v9) {
-                    arg3Ptr = (Struct_140655580_arg3Ptr*)v9->AsNode();
+                NiObject* lodNode = (NiObject*)*(void**)arg3Ptr->unk118;
+                if (lodNode) {
+                    arg3Ptr = (Struct_140655580_arg3Ptr*)lodNode->AsNode();
                 } else {
                     arg3Ptr = nullptr;
                 }
@@ -1380,7 +1382,7 @@ unsigned int Main::Init(Opaque_140655580_a2* a2) {
     unsigned int old3 = core1_tlsAllocTag;
     core1_tlsAllocTag = 0x6B;
     void* listHandle = nullptr;  // src: GUESS (low)
-    NiAVObject_Update((void**)a2, &listHandle);
+    NiAVObject_Update((void**)sceneRoot, &listHandle);
     core1_tlsAllocTag = old3;
 
     bool found = false;
@@ -1421,14 +1423,14 @@ unsigned int Main::Init(Opaque_140655580_a2* a2) {
     InstalledContent_Init(g_pInstalledContent);
     EmptyFunction_0dfa0();
 
-    const char* s1 = sSaveGameOutOfDiskSpace;
-    BSSystemUtilitiesStrings_SetString((char*)sub_14159db80(), 5, s1);
+    const char* outOfSpaceMsg = sSaveGameOutOfDiskSpace;
+    BSSystemUtilitiesStrings_SetString((char*)sub_14159db80(), 5, outOfSpaceMsg);
 
-    const char* s2 = sGamepadDisconnectedMessage;
-    BSSystemUtilitiesStrings_SetString((char*)sub_14159db80(), 0x11, s2);
+    const char* gamepadMsg = sGamepadDisconnectedMessage;
+    BSSystemUtilitiesStrings_SetString((char*)sub_14159db80(), 0x11, gamepadMsg);
 
-    const char* s3 = sGamepadDisconnectedTitle;
-    BSSystemUtilitiesStrings_SetString((char*)sub_14159db80(), 0x10, s3);
+    const char* gamepadTitle = sGamepadDisconnectedTitle;
+    BSSystemUtilitiesStrings_SetString((char*)sub_14159db80(), 0x10, gamepadTitle);
 
     BSWin32SystemUtility_func();
 
@@ -1782,6 +1784,7 @@ __int64 Main::DrawWorldStandard(unsigned int target, unsigned char isMainMenuOpe
 }
 
 // sub_140658870  name: Main::OnIdle  // src: LE_MAP (?OnIdle@Main@@QAEXXZ, matched by unique string "Hitched from shader compile")
+// locals: src: GUESS (confidence: medium) (named from their use)
 short Main::OnIdle() {
     SKD_FN(140658870);
     BSThreadStagesManager_Reset(BSTSingletonSDMBase_QInstancePtr_pinstanceS_2);
@@ -1806,12 +1809,12 @@ main_body:
     ResortPendingEntries_On();
     sub_1406e4a90(1);
 
-    int v9 = ((UI*)UI_pInstance)->numPausesGame;
-    Main_bInMenuMode = (v9 != 0);
-    bool v10 = (v9 == 0 && this->freezeTime == 0);
+    int menuPauseCount = ((UI*)UI_pInstance)->numPausesGame;
+    Main_bInMenuMode = (menuPauseCount != 0);
+    bool advanceTime = (menuPauseCount == 0 && this->freezeTime == 0);
 
     if (bEnableFileCaching_General) {
-        if (!v9 ||
+        if (!menuPauseCount ||
             (!UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->mapMenu) &&
              !UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->lockpickingMenu) &&
              !UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->raceSexMenu) &&
@@ -1827,7 +1830,7 @@ main_body:
         }
     }
 
-    if (v10) {
+    if (advanceTime) {
         g_Main_OnIdle_index ^= 1u;
     }
 
@@ -1837,7 +1840,7 @@ main_body:
         BGSImpactManager_CleanCollisionSoundHistory(((char*)BGSImpactManager_pInstance), appTimer);
     }
 
-    if (v10) {
+    if (advanceTime) {
         AITimer_fTimer = AITimer_fTimer + appTimer_2;
         sub_14060ebd0();
         sub_14060eaf0();
@@ -1845,10 +1848,10 @@ main_body:
 
     this->OnIdle_UpdatePlayer();
     UIMessageQueue_CaptureSharedState(Main_spWorldRoot->camera);
-    char v11 = (Main_bInMenuMode || this->freezeTime) ? 1 : 0;
-    BSTreeManager_Update(BSTSingletonSDMBase_QInstancePtr_pinstanceS, *((char**)g_pBSCullingProcess), v11);
+    char pauseState = (Main_bInMenuMode || this->freezeTime) ? 1 : 0;
+    BSTreeManager_Update(BSTSingletonSDMBase_QInstancePtr_pinstanceS, *((char**)g_pBSCullingProcess), pauseState);
 
-    if (v10) {
+    if (advanceTime) {
         BSThreadStagesManager_WaitOnThreadStage(nullptr, (char*)0x18);
         sub_1407f7ce0(Projectile_Manager_pInstance);
         sub_1407ed390(Hazard_Manager_pInstance);
@@ -1859,60 +1862,60 @@ main_body:
     if (!UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->mapMenu)) {
         ImageSpaceModifierInstanceForm_UpdateCrossFade(0, 0);
         ImageSpaceManager_ResetToBaseData_eec10((char*)ImageSpaceManager_pInstance);
-        if (v10) {
+        if (advanceTime) {
             g_Main_OnIdle_float = g_Main_OnIdle_float + appTimer_2;
         }
-        LNode* v15 = (LNode*)&((TES*)(*(TES**)&g_tes))->activeImageSpaceModifiers.item;
-        if (v15) {
+        LNode* imageNode = (LNode*)&((TES*)(*(TES**)&g_tes))->activeImageSpaceModifiers.item;
+        if (imageNode) {
             do {
-                volatile signed __int32* v16 = v15->item;
-                if (v16) {
-                    if (((ImageSpaceModifierInstance*)v16)->IsExpired()) {
-                        _InterlockedIncrement((volatile long*)(v16 + 2));
-                        LNode* v17 = v15->next;
-                        if (v17 || v15->item) {
-                            LNode* v18 = v15;
-                            LNode* v19 = v15;
-                            while (v18->item != v16) {
-                                v19 = v18;
-                                v18 = v18->next;
-                                if (!v18) {
+                volatile signed __int32* modifierInst = imageNode->item;
+                if (modifierInst) {
+                    if (((ImageSpaceModifierInstance*)modifierInst)->IsExpired()) {
+                        _InterlockedIncrement((volatile long*)(modifierInst + 2));
+                        LNode* nextModNode = imageNode->next;
+                        if (nextModNode || imageNode->item) {
+                            LNode* walkNode = imageNode;
+                            LNode* prevNode = imageNode;
+                            while (walkNode->item != modifierInst) {
+                                prevNode = walkNode;
+                                walkNode = walkNode->next;
+                                if (!walkNode) {
                                     goto release_v16;
                                 }
                             }
-                            if (v18 == v15) {
-                                if (v17) {
-                                    v15->next = v17->next;
-                                    NiPointer_ImageSpaceModifierInstance_assign((volatile signed __int32**)v15, (volatile signed __int32**)v17);
-                                    v17->next = nullptr;
-                                    BSSimpleList_delete_a5460(v17, 1);
+                            if (walkNode == imageNode) {
+                                if (nextModNode) {
+                                    imageNode->next = nextModNode->next;
+                                    NiPointer_ImageSpaceModifierInstance_assign((volatile signed __int32**)imageNode, (volatile signed __int32**)nextModNode);
+                                    nextModNode->next = nullptr;
+                                    BSSimpleList_delete_a5460(nextModNode, 1);
                                 } else {
-                                    volatile signed __int32* v20 = v15->item;
-                                    if (v20) {
-                                        v15->item = nullptr;
-                                        if (_InterlockedExchangeAdd((volatile long*)(v20 + 2), -1) == 1) {
-                                            ((NiRefObject*)v20)->DeleteThis();
+                                    volatile signed __int32* lastModifier = imageNode->item;
+                                    if (lastModifier) {
+                                        imageNode->item = nullptr;
+                                        if (_InterlockedExchangeAdd((volatile long*)(lastModifier + 2), -1) == 1) {
+                                            ((NiRefObject*)lastModifier)->DeleteThis();
                                         }
                                     }
                                 }
                             } else {
-                                v19->next = v18->next;
-                                v18->next = nullptr;
-                                BSSimpleList_delete_a5460(v18, 1);
+                                prevNode->next = walkNode->next;
+                                walkNode->next = nullptr;
+                                BSSimpleList_delete_a5460(walkNode, 1);
                             }
                         }
                     release_v16:
-                        if (_InterlockedExchangeAdd((volatile long*)(v16 + 2), -1) == 1) {
-                            ((NiRefObject*)v16)->DeleteThis();
+                        if (_InterlockedExchangeAdd((volatile long*)(modifierInst + 2), -1) == 1) {
+                            ((NiRefObject*)modifierInst)->DeleteThis();
                         }
                         continue;
                     }
                     if (TESImageSpaceModifier_bEnable) {
-                        ((ImageSpaceModifierInstance*)v16)->Apply();
+                        ((ImageSpaceModifierInstance*)modifierInst)->Apply();
                     }
                 }
-                v15 = v15->next;
-            } while (v15);
+                imageNode = imageNode->next;
+            } while (imageNode);
         }
         ImageSpaceManager_FinishApplyModifiers((char*)ImageSpaceManager_pInstance);
     }
@@ -1946,7 +1949,7 @@ main_body:
 
     g_TESObjectCELL_TestRenderCostAt_float = g_TESObjectCELL_TestRenderCostAt_float + g_BSFadeNode_UpdateFadeAmount_float_2;
 
-    if (!v10) {
+    if (!advanceTime) {
         g_Main_OnIdle_flag_3 = 0;
         g_Main_OnIdle_float_2 = 0;
         ((void(__fastcall*)(char*))Main_OnIdle_UpdateTimer)((char*)this);
@@ -1992,7 +1995,7 @@ main_body:
         g_Main_float_3 = 1.0f;
     }
 
-    if (v10) {
+    if (advanceTime) {
         ScreenSplatter_Update(g_ScreenSplatter_Init_pScreenSplatter);
     }
     ProcessLists_UpdateInterfaceTempEffects(ProcessLists_pInstance, appTimer_2);
@@ -2008,11 +2011,11 @@ main_body:
     }
 
     if (!Main_bInMenuMode && !this->freezeTime) {
-        TESWorldSpace* v29 = (TESWorldSpace*)*(char**)&((TES*)(*(TES**)&g_tes))->worldSpace;
-        if (v29) {
-            TESObjectCELL* v30 = v29->GetSkyCell();
-            if (v30) {
-                v30->CheckSkyCellActorsProcessLevel();
+        TESWorldSpace* worldSpaceRef = (TESWorldSpace*)*(char**)&((TES*)(*(TES**)&g_tes))->worldSpace;
+        if (worldSpaceRef) {
+            TESObjectCELL* skyCellRef = worldSpaceRef->GetSkyCell();
+            if (skyCellRef) {
+                skyCellRef->CheckSkyCellActorsProcessLevel();
             }
         }
         ProcessLists_ChangeProcessLevelTempList(ProcessLists_pInstance);
@@ -2025,8 +2028,8 @@ main_body:
     Main_OnIdle_MemoryCleanup((char*)this);
 
     if (!Main_bInMenuMode && !this->freezeTime) {
-        float* v31 = (float*)sub_14075dd90(((PlayerCharacter*)g_pPlayer));
-        TES_UpdateCurrentGridCell(((TES*)g_tes), v31, 1);
+        float* playerPos = (float*)sub_14075dd90(((PlayerCharacter*)g_pPlayer));
+        TES_UpdateCurrentGridCell(((TES*)g_tes), playerPos, 1);
     }
 
     BSThreadStagesManager_SetThreadStage(1);
@@ -2051,13 +2054,13 @@ main_body:
 
     {
         TagScope_140658870 tagScope1(0x20);
-        NiCamera* v34 = (NiCamera*)(*(char**)&Main_spWorldRoot->camera);
+        NiCamera* cameraNode = (NiCamera*)(*(char**)&Main_spWorldRoot->camera);
         TES_ResetAllMultiBoundNodes(((TES*)g_tes), *((char**)g_pBSCullingProcess), (char*)1, true);
-        ShadowSceneNode_UpdateOcclusionPlaneVisibility((char*)g_pMainShadowSceneNode, v34);
-        ((Struct_140658870_g_pBSCullingProcess*)(*((char**)g_pBSCullingProcess)))->unk18 = (char*)v34;
-        NiCullingProcess_SetFrustum(*((char**)g_pBSCullingProcess), &v34->viewFrustum);
-        ((Struct_140658870_DAT_143436048*)g_pVirtualReleaseObj)->unk18 = (char*)v34;
-        NiCullingProcess_SetFrustum(g_pVirtualReleaseObj, &v34->viewFrustum);
+        ShadowSceneNode_UpdateOcclusionPlaneVisibility((char*)g_pMainShadowSceneNode, cameraNode);
+        ((Struct_140658870_g_pBSCullingProcess*)(*((char**)g_pBSCullingProcess)))->unk18 = (char*)cameraNode;
+        NiCullingProcess_SetFrustum(*((char**)g_pBSCullingProcess), &cameraNode->viewFrustum);
+        ((Struct_140658870_DAT_143436048*)g_pVirtualReleaseObj)->unk18 = (char*)cameraNode;
+        NiCullingProcess_SetFrustum(g_pVirtualReleaseObj, &cameraNode->viewFrustum);
         BSCompoundFrustum_bAllocateFromCache = 1;
         ((TES*)g_tes)->UpdateMultiBoundVisibility((BSGeometryListCullingProcess*)*((char**)g_pBSCullingProcess));
         BSCompoundFrustum_bAllocateFromCache = 0;
@@ -2068,8 +2071,8 @@ main_body:
 
     if (g_Main_OnIdle_flag_2) {
         EmptyFunction_83e40();
-        void*** v37 = sub_14159de50();
-        if (((unsigned char (*)(void***))(*(const PlatformService_vtbl**)v37)->Slot_04)(v37)) {  // class: GUESS (confidence: low) (placeholder: class not known)
+        void*** platformSvc = sub_14159de50();
+        if (((unsigned char (*)(void***))(*(const PlatformService_vtbl**)platformSvc)->Slot_04)(platformSvc)) {  // class: GUESS (confidence: low) (placeholder: class not known)
             EmptyFunction_83e30();
             sub_14095a8f0(1);
             ((UI*)UI_pInstance)->menuSystemVisible = true;
@@ -2092,7 +2095,7 @@ main_body:
     Console_ExecuteQueuedCommand();
     this->Swap();
 
-    if (v10) {
+    if (advanceTime) {
         ((void(__fastcall*)(char*))Main_OnIdle_UpdateTimer)(appMain);
     }
 
@@ -2103,7 +2106,7 @@ main_body:
     }
     ScrapHeap_SetKeepPages((char*)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr));
 
-    if (!v10) {
+    if (!advanceTime) {
         UI_AdvanceMenus(UI_pInstance);
         sub_1409928f0(sub_140992740());
     }
@@ -2112,7 +2115,7 @@ main_body:
         (*(PlayerCharacter**)&g_pPlayer)->ServePrisonTime();
     }
 
-    if (!v10) {
+    if (!advanceTime) {
         BSMusicManager_Update(((void*)g_pBSMusicManager));
         sub_1405e8a50();
         sub_14055a0d0();
@@ -2131,8 +2134,8 @@ main_body:
             SemaphoreHolder_Release(TaskQueueInterface_pInstance);
         }
         if (UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->raceSexMenu)) {
-            BSFaceGenNiNode* v44 = (BSFaceGenNiNode*)((*(PlayerCharacter**)&g_pPlayer)->GetFaceNodeSkinned());
-            v44->UpdateAllChildrenMorphData(1);
+            BSFaceGenNiNode* faceNode = (BSFaceGenNiNode*)((*(PlayerCharacter**)&g_pPlayer)->GetFaceNodeSkinned());
+            faceNode->UpdateAllChildrenMorphData(1);
         }
     }
 
@@ -2148,6 +2151,7 @@ main_body:
 }
 
 // sub_140659ea0  name: Main::OnIdle_UpdatePlayer  // src: LE_MAP (order: between 140659d10 and 14065b6c0, callees or strings agree)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140659ea0: updates player cell/position state, weather, and sky on cell transition or fast-travel
 void Main::OnIdle_UpdatePlayer() {
     SKD_FN(140659ea0);
@@ -2182,9 +2186,9 @@ void Main::OnIdle_UpdatePlayer() {
                     u8 refType = found->cellState;  // src: GUESS (low) type byte at 0x44
                     if (refType != 4 && refType != 7) {
                         RefPtrGuard ref;
-                        Actor* p2 = (Actor*)g_pPlayer;
-                        if (((p2->boolFlags >> 1) & 1) == 0) {
-                            BaseExtraList* lockedBase = (BaseExtraList*)(&p2->extraList);  // src: GUESS (medium) embedded base at 0x70
+                        Actor* occupantActor = (Actor*)g_pPlayer;
+                        if (((occupantActor->boolFlags >> 1) & 1) == 0) {
+                            BaseExtraList* lockedBase = (BaseExtraList*)(&occupantActor->extraList);  // src: GUESS (medium) embedded base at 0x70
                             bool ok;  // src: GUESS (medium) result of locked check
                             {
                                 ReadLockGuard guard((unsigned*)&((ExtraDataList*)lockedBase)->_lock);
@@ -2310,10 +2314,10 @@ char Main::IsRoomVisible(char* apRoom /* name src: FO4_PDB */) {
 
 // sub_140661e20  name: Main::~Main  // src: COMMONLIB (vtable slot 0x0: ~Main() override)
 // sub_140661e20: call sub_140652600(obj); if (flags & 1) release obj with size 0x270; return obj.
-Main* Main::DeletingDtor(unsigned int a2) {
+Main* Main::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140661e20);
     Main_dtor_52600(this);
-    if ((a2 & 1) != 0) {
+    if ((deleteFlags & 1) != 0) {
         operator_delete_sized(this, 0x270u);
     }
     return this;

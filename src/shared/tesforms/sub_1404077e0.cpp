@@ -42,14 +42,14 @@ struct RefGuard {
 };
 }
 
-extern "C" bool sub_1404077e0(Struct_1404077e0_a1* object /* src: GUESS (low) */, unsigned* a2) {
+extern "C" bool sub_1404077e0(Struct_1404077e0_a1* object /* src: GUESS (low) */, unsigned* refHandle /* src: GUESS (medium) */) {
     RefGuard g;
-    BSPointerHandleManagerInterface_GetSmartPointer(a2, &g.p);
+    BSPointerHandleManagerInterface_GetSmartPointer(refHandle, &g.p);
     if (!g.p)
         return false;
     bool r = false;
     Struct_1404077e0_v12* reference = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer(a2, &reference);
+    BSPointerHandleManagerInterface_GetSmartPointer(refHandle, &reference);
     int unk14 = reference->unk14;
     char* handleObject = (char*)&reference->unk20;
     if (((_InterlockedExchangeAdd((volatile long*)&reference->unk28, -1) - 1) & 0x3ff) == 0)

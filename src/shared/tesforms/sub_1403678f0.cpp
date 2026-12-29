@@ -37,9 +37,9 @@ extern "C" unsigned int PlayerCharacter_RequestPositionPlayer(void* a, void* b);
 extern "C" int DAT_14219e55c;
 extern "C" char* DAT_143230778;
 
-extern "C" char sub_1403678f0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* arg3 /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* scriptText /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unusedArg /* src: GUESS (low) */, unsigned* offsets /* src: GUESS (medium) */) {
+extern "C" char sub_1403678f0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptText /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unusedArg /* src: GUESS (low) */, unsigned* offsets /* src: GUESS (medium) */) {
     TESObjectREFR* record = 0;  // src: GUESS (medium) (out-param of Script::ParseParameters)
-    if (!Script_ParseParameters(self, (char*)data, offsets, arg3, arg4, scriptText, ctx, &record))
+    if (!Script_ParseParameters(self, (char*)data, offsets, reference, secondRef, scriptText, ctx, &record))
         return 0;
     TESObjectREFR* ref = record;  // src: GUESS (medium) (record fields read at 0x40-0x60)
     char blob[0x43];  // src: GUESS (medium) (snapshot passed to sub_140743e50)

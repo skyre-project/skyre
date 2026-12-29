@@ -140,14 +140,14 @@ void ExtraDataList::SetRadius(float value /* src: GUESS (medium) */) {
 }
 
 // sub_14016fc20  name: ExtraDataList::SetNavMeshPortal  // src: FO4_PDB (?SetNavMeshPortal@ExtraDataList@@QEAAXPEAVExtraNavMeshPortal@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.9, gap 3.1)
-void ExtraDataList::SetNavMeshPortal(BSExtraData* p2 /* src: GUESS (medium) */) {
+void ExtraDataList::SetNavMeshPortal(BSExtraData* source /* src: GUESS (medium) */) {
     SKD_FN(14016fc20);
     BaseExtraList* self = (BaseExtraList*)this;
     TagScope tag(0x61);  // src: GUESS (low) -- scope tag for the add
     ListLock lk((char*)&((ExtraDataList*)self)->_lock);  // src: GUESS (medium) -- lock on the extra list
     BSExtraData* existing = self->GetExtraByType(0x57);  // src: GUESS (medium) -- lookup of an existing portal
     if (existing == 0) {
-        ExtraNavMeshPortal* e = new ExtraNavMeshPortal((Struct_14016a0d0_ExtraNavMeshPortal_src*)p2);  // src: GUESS (medium) -- new portal copied from p2
+        ExtraNavMeshPortal* e = new ExtraNavMeshPortal((Struct_14016a0d0_ExtraNavMeshPortal_src*)source);  // src: GUESS (medium) -- new portal copied from source
         ExtraDataList_Add(self, (BSExtraData*)e);
     }
 }

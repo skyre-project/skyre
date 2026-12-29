@@ -13,13 +13,13 @@ struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" void Actor_SetPlayerTeammate(Actor* obj, char flag, char b);  // 1406a01c0
 
-extern "C" char sub_140363aa0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* form /* src: GUESS (medium) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unused7 /* src: GUESS (low) */, int* off /* src: GUESS (medium) */) {
+extern "C" char sub_140363aa0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* form /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unused7 /* src: GUESS (low) */, int* off /* src: GUESS (medium) */) {
     Character* notifyTarget = 0;  // src: GUESS (medium)
     char ok;  // src: GUESS (high)
     int outFlags[6];  // src: GUESS (medium)
     outFlags[0] = 0;
     // the callee fills outFlags; only outFlags[0] is consumed below
-    ok = Script_ParseParameters(self, (char*)data, off, form, arg4, script, ctx, outFlags);  // src: GUESS (low)
+    ok = Script_ParseParameters(self, (char*)data, off, form, secondRef, script, ctx, outFlags);  // src: GUESS (low)
     if (ok) {
         if (form) {
             // type byte 0x3E marks the object that should receive the notification

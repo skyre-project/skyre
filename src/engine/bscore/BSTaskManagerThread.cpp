@@ -76,6 +76,7 @@ extern "C" char DAT_141a68a38[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140fc39d0  name: BSTaskManagerThread::ThreadProc  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSThread; 5 of 5 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140fc39d0: BSTaskManagerThread worker loop
 uint32_t BSTaskManagerThread::ThreadProc() {
     SKD_FN(140fc39d0);
@@ -88,9 +89,9 @@ uint32_t BSTaskManagerThread::ThreadProc() {
         SyncMapIter iter;  // src: GUESS (medium) sync-map iterator passed to the task-fetch call
         WaitForSingleObject(this->taskEventEventHandle, 0xFFFFFFFF);
         bool didWork = false;  // src: GUESS (medium) set once a task was executed this pass
-        float f1 = fBSTaskTime_General;  // src: GUESS (low) time-budget scale factor
-        long long t0 = BSPrecisionTimer_GetTimer();  // src: GUESS (medium) timestamp at start of budget window
-        long long limit = BSPrecisionTimer_fFrequencyMS * f1;  // src: GUESS (medium) time budget in ticks
+        float timeSlice = fBSTaskTime_General;  // src: GUESS (low) time-budget scale factor
+        long long startTicks = BSPrecisionTimer_GetTimer();  // src: GUESS (medium) timestamp at start of budget window
+        long long limit = BSPrecisionTimer_fFrequencyMS * timeSlice;  // src: GUESS (medium) time budget in ticks
 
         while ((iter.flags & 2) == 0 && !*(bool*)&this->exit) {
             if (WaitForSingleObject(this->semaphoreHandle, 0) == 0x102) {
@@ -113,11 +114,11 @@ uint32_t BSTaskManagerThread::ThreadProc() {
                     _mm_mfence();
                     if (exchanged) {
                         didWork = true;
-                        BSTaskManager* m1 = this->askManager;  // src: GUESS (low) manager for the first task hook
+                        BSTaskManager* runManager = this->askManager;  // src: GUESS (low) manager for the first task hook
                         Task* t = task.p;  // src: GUESS (medium) claimed task
-                        ((void (*)(void*, Task*))(*(BSTaskManager_vtbl**)m1)->RunTask)(m1, t);
-                        BSTaskManager* m2 = this->askManager;  // src: GUESS (low) manager for the second task hook
-                        ((void (*)(void*, Task*))(*(BSTaskManager_vtbl**)m2)->FinishTask)(m2, t);
+                        ((void (*)(void*, Task*))(*(BSTaskManager_vtbl**)runManager)->RunTask)(runManager, t);
+                        BSTaskManager* finishManager = this->askManager;  // src: GUESS (low) manager for the second task hook
+                        ((void (*)(void*, Task*))(*(BSTaskManager_vtbl**)finishManager)->FinishTask)(finishManager, t);
                         if (iter.idx >= 4) {
                             int sum = 0;  // src: GUESS (low) sum of four ints in a manager table
                             char* base = ((char*)this->askManager->unkB0);  // src: GUESS (low) table base
@@ -138,10 +139,10 @@ uint32_t BSTaskManagerThread::ThreadProc() {
 
             task.clear();
 
-            if (BSPrecisionTimer_GetTimer() - t0 > limit) {
-                float f2 = fBSTaskTime_General;  // src: GUESS (low) time-budget scale factor
-                t0 = BSPrecisionTimer_GetTimer();
-                limit = BSPrecisionTimer_fFrequencyMS * f2;
+            if (BSPrecisionTimer_GetTimer() - startTicks > limit) {
+                float sliceRefresh = fBSTaskTime_General;  // src: GUESS (low) time-budget scale factor
+                startTicks = BSPrecisionTimer_GetTimer();
+                limit = BSPrecisionTimer_fFrequencyMS * sliceRefresh;
             }
 
             ReleaseSemaphore(this->semaphoreHandle, 1, nullptr);

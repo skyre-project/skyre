@@ -21,9 +21,9 @@ extern "C" bool Script_ParseParameters(void* params, const char* data, void* off
 extern "C" TESForm* BGSDestructibleObjectForm_GetDestructionForm(TESForm*);  // 1401d3490
 extern "C" void TESForm_SetVATSTargetOverride(TESObjectREFR* p, bool b);  // 1401e6590
 
-extern "C" char sub_140364a10(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* state /* src: GUESS (low) */, TESObjectREFR* a4, Script* a5, ScriptLocals* ctx /* src: GUESS (low) */, double* a7, int* offset /* src: GUESS (medium) */) {
+extern "C" char sub_140364a10(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* state /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (medium) */, Script* scriptObj /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (low) */, double* a7, int* offset /* src: GUESS (medium) */) {
     int parsedFlag = 0;  // src: GUESS (medium)
-    char ok = Script_ParseParameters(self, (char*)data, offset, state, a4, a5, ctx, &parsedFlag);  // src: GUESS (low)
+    char ok = Script_ParseParameters(self, (char*)data, offset, state, secondRef, scriptObj, ctx, &parsedFlag);  // src: GUESS (low)
     if (ok) {
         if ((*((unsigned char*)state + 0x13) & 1) != 0) {
             bool wantFlag = parsedFlag != 0;  // src: GUESS (medium)

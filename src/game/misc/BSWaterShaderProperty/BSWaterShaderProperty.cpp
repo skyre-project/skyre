@@ -551,10 +551,10 @@ BSWaterShaderProperty* BSWaterShaderProperty::DeletingDtor(unsigned int deleteFl
 
 // sub_14152c1d0  name: BSWaterShaderProperty::CopyMembers  // src: FO4_PDB (BSWaterShaderProperty::CopyMembers, grow rv6 G3)
 // Copies state block 0x88..0x9c and swaps the refcounted pointer at +0xb0 from a1 into a2.
-__int64 BSWaterShaderProperty::CopyMembers_14152c1d0(BSWaterShaderProperty* dst /* src: GUESS (medium) copy target */, NiCloningProcess* arg3 /* src: GUESS (low) forwarded to base copy */) {
+__int64 BSWaterShaderProperty::CopyMembers_14152c1d0(BSWaterShaderProperty* dst /* src: GUESS (medium) copy target */, NiCloningProcess* cloneProcess /* src: GUESS (low) forwarded to base copy */) {
     SKD_FN(14152c1d0);
     // Base class copy (BSShaderProperty::CopyMembers) runs before the water-specific fields.
-    this->CopyMembers((char*)dst, arg3);
+    this->CopyMembers((char*)dst, cloneProcess);
     dst->waterFlags = (int)this->waterFlags;
     dst->stencilMask = (int)this->stencilMask;
     dst->cellX = this->cellX;

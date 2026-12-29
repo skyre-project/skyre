@@ -207,13 +207,14 @@ unsigned int NiVectorExtraData::CopyMembers_140f19f90(NiVectorExtraData* pDest /
 }
 
 // sub_140f1a1d0  name: NiVectorExtraData::IsEqual  // src: FO4_PDB (NiVectorExtraData::IsEqual, Diaphora best match (Same cleaned assembly, ratio 1.000), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140f1a1d0: compares float4 at +0x18 between two objects (with null check on rdx)
-bool NiVectorExtraData::IsEqual_140f1a1d0(const float* a2) {
+bool NiVectorExtraData::IsEqual_140f1a1d0(const float* other /* src: GUESS (high) */) {
     SKD_FN(140f1a1d0);
-    const float* a1 = (const float*)this;
-    if (!a2)
+    const float* selfFloats = (const float*)this;
+    if (!other)
         return false;
-    return a2[6] == a1[6] && a2[7] == a1[7] && a2[8] == a1[8] && a2[9] == a1[9];
+    return other[6] == selfFloats[6] && other[7] == selfFloats[7] && other[8] == selfFloats[8] && other[9] == selfFloats[9];
 }
 
 // sub_140f1a210  name: NiVectorExtraData::Create  // src: GUESS (confidence: medium) (allocates 0x28-byte object under tag 0x3e, runs base ctor, sets vtable, zeroes fields)

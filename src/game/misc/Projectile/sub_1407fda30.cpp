@@ -152,6 +152,7 @@ struct alignas(16) RayHit {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" TESObjectREFR* sub_1407fda30(__m128* ray /* src: GUESS (medium) */, Projectile* self /* src: GUESS (high) */, TESBoundObject* owner /* src: GUESS (medium) */, void* a4, float maxFraction /* src: GUESS (medium) */) {
     (void)a4;
     if (!owner && self) {
@@ -166,24 +167,24 @@ extern "C" TESObjectREFR* sub_1407fda30(__m128* ray /* src: GUESS (medium) */, P
         return nullptr;
     }
 
-    __m128 v9 = _mm_loadu_ps((float*)ray);  // movups
+    __m128 rayStart = _mm_loadu_ps((float*)ray);  // movups
     float scale = kFloat_69p99125;
 
-    float x0 = _mm_cvtss_f32(_mm_shuffle_ps(v9, v9, 0x00));
-    float sx0 = x0 * scale;
-    __m128 v9_y = _mm_shuffle_ps(v9, v9, 0x55);
-    float y0 = _mm_cvtss_f32(_mm_shuffle_ps(v9_y, v9_y, 0x00));
-    float sy0 = y0 * scale;
-    float z0 = _mm_cvtss_f32(_mm_shuffle_ps(v9, v9, 0xAA));
-    float sz0 = z0 * scale;
+    float startX = _mm_cvtss_f32(_mm_shuffle_ps(rayStart, rayStart, 0x00));
+    float scaledStartX = startX * scale;
+    __m128 v9_y = _mm_shuffle_ps(rayStart, rayStart, 0x55);
+    float startY = _mm_cvtss_f32(_mm_shuffle_ps(v9_y, v9_y, 0x00));
+    float scaledStartY = startY * scale;
+    float startZ = _mm_cvtss_f32(_mm_shuffle_ps(rayStart, rayStart, 0xAA));
+    float scaledStartZ = startZ * scale;
 
-    __m128 v14 = _mm_loadu_ps((float*)ray + 0x24);  // movups [ray+0x90]
-    float dx = _mm_cvtss_f32(_mm_shuffle_ps(v14, v14, 0x00));
+    __m128 rayDelta = _mm_loadu_ps((float*)ray + 0x24);  // movups [ray+0x90]
+    float dx = _mm_cvtss_f32(_mm_shuffle_ps(rayDelta, rayDelta, 0x00));
     float sdx = dx * scale;
-    __m128 v14_y = _mm_shuffle_ps(v14, v14, 0x55);
+    __m128 v14_y = _mm_shuffle_ps(rayDelta, rayDelta, 0x55);
     float dy = _mm_cvtss_f32(_mm_shuffle_ps(v14_y, v14_y, 0x00));
     float sdy = dy * scale;
-    float dz = _mm_cvtss_f32(_mm_shuffle_ps(v14, v14, 0xAA));
+    float dz = _mm_cvtss_f32(_mm_shuffle_ps(rayDelta, rayDelta, 0xAA));
     float sdz = dz * scale;
 
     int count = sub_141048960(ray);
@@ -243,9 +244,9 @@ extern "C" TESObjectREFR* sub_1407fda30(__m128* ray /* src: GUESS (medium) */, P
                         float vec[3] = {vx, vy, vz};
 
                         float hitPos[4];
-                        hitPos[0] = vx + sx0;
-                        hitPos[1] = vy + sy0;
-                        hitPos[2] = vz + sz0;
+                        hitPos[0] = vx + scaledStartX;
+                        hitPos[1] = vy + scaledStartY;
+                        hitPos[2] = vz + scaledStartZ;
 
                         __m128 n = hit.normal;
                         float nx = _mm_cvtss_f32(_mm_shuffle_ps(n, n, 0x00));
@@ -270,8 +271,8 @@ extern "C" TESObjectREFR* sub_1407fda30(__m128* ray /* src: GUESS (medium) */, P
                         bool isHit = false;
                         if (ref && self->spell != nullptr) {
                             BGSMaterialType* r = (BGSMaterialType*)Projectile_GetMaterialAtImpact(ref, hitPos, (long long*)hit.body, lastKey);
-                            u32 arg6 = r ? (u32)r->materialID : 0;
-                            self->HandleSpellCollision(ref, hitPos, hitNorm, colLayer, arg6, &isHit);
+                            u32 materialKey = r ? (u32)r->materialID : 0;
+                            self->HandleSpellCollision(ref, hitPos, hitNorm, colLayer, materialKey, &isHit);
                         }
 
                         // virtual slot 0x5E8 (beyond the Projectile_vtbl shown)
@@ -321,9 +322,9 @@ extern "C" TESObjectREFR* sub_1407fda30(__m128* ray /* src: GUESS (medium) */, P
     }
 
     if (self) {
-        TESBoundObject* p40 = self->data.objectReference;
-        if (p40) {
-            r13_ptr = (Struct_1407fda30_r13_ptr*)((Struct_1407fda30_p40*)p40)->unkB8;
+        TESBoundObject* baseObject = self->data.objectReference;
+        if (baseObject) {
+            r13_ptr = (Struct_1407fda30_r13_ptr*)((Struct_1407fda30_p40*)baseObject)->unkB8;
         }
     }
 

@@ -1140,62 +1140,63 @@ bool CombatBehaviorContextMelee::CheckAttack(void* query__p) {
 }
 
 // sub_1408b89a0  name: CombatBehaviorContextMelee::CheckAttackRange  // src: FO4_PDB (?CheckAttackRange@CombatBehaviorContextMelee@@QEBA_NXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.2, 3.6 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408b89a0: compares squared combined bound radius against distance-squared between two TLS-context refs
 bool CombatBehaviorContextMelee::CheckAttackRange() {
     SKD_FN(1408b89a0);
     float* radius /* src: GUESS (medium) */ = (float*)this;
     CombatThreadContext* ctx1 = (CombatThreadContext*)((Struct_1408b89a0_unk158*)(((Struct_1408b89a0_ptr_tls6a0*)ptr_tls6a0)->unk158))->unk20;  // src: GUESS (medium)
-    HandleEntry h1;  // src: GUESS (low)
-    Actor* p1;  // src: GUESS (low) [retyped p1 -> Actor: GUESS (confidence: medium), read off the code]
-    unsigned id1;  // src: GUESS (medium)
+    HandleEntry attackerPair;  // src: GUESS (low)
+    Actor* attackerActor;  // src: GUESS (low) [retyped attackerActor -> Actor: GUESS (confidence: medium), read off the code]
+    unsigned attackerId;  // src: GUESS (medium)
     // Flag at +0xC8 selects between a direct pointer and a handle that must be resolved.
     if (ctx1->useActorPointers) {
-        p1 = (Actor*)ctx1->actor;
-        id1 = 0;
+        attackerActor = (Actor*)ctx1->actor;
+        attackerId = 0;
     } else {
-        id1 = ctx1->actorHandle;
-        p1 = nullptr;
+        attackerId = ctx1->actorHandle;
+        attackerActor = nullptr;
     }
-    h1.handle = id1;
-    h1.ptr = (char*)p1;
+    attackerPair.handle = attackerId;
+    attackerPair.ptr = (char*)attackerActor;
 
-    RefPair g1;  // src: GUESS (low)
-    if (id1) {
-        ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&h1.handle, &g1.ref);
-        p1 = (Actor*)g1.ref;
-        g1.ptr = (char*)p1;
+    RefPair attackerGuard;  // src: GUESS (low)
+    if (attackerId) {
+        ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&attackerPair.handle, &attackerGuard.ref);
+        attackerActor = (Actor*)attackerGuard.ref;
+        attackerGuard.ptr = (char*)attackerActor;
     } else {
-        g1.ptr = (char*)p1;
+        attackerGuard.ptr = (char*)attackerActor;
     }
 
     CombatThreadContext* ctx2 = (CombatThreadContext*)((Struct_1408b89a0_unk158*)(((Struct_1408b89a0_ptr_tls6a0*)ptr_tls6a0)->unk158))->unk20;  // src: GUESS (medium)
-    HandleEntry h2;  // src: GUESS (low)
-    char* p2;  // src: GUESS (low)
-    unsigned id2;  // src: GUESS (medium)
+    HandleEntry targetPair;  // src: GUESS (low)
+    char* targetActor;  // src: GUESS (low)
+    unsigned targetId;  // src: GUESS (medium)
     // Same resolve pattern as the first ref, using the second context offsets.
     if (ctx2->useActorPointers) {
-        p2 = (char*)ctx2->target;
-        id2 = 0;
+        targetActor = (char*)ctx2->target;
+        targetId = 0;
     } else {
-        id2 = ctx2->targetHandle;
-        p2 = nullptr;
+        targetId = ctx2->targetHandle;
+        targetActor = nullptr;
     }
-    h2.handle = id2;
-    h2.ptr = p2;
+    targetPair.handle = targetId;
+    targetPair.ptr = targetActor;
 
-    RefPair g2;  // src: GUESS (low)
-    if (id2) {
-        ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&h2.handle, &g2.ref);
-        p2 = g2.ref;
-        g2.ptr = p2;
+    RefPair targetGuard;  // src: GUESS (low)
+    if (targetId) {
+        ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&targetPair.handle, &targetGuard.ref);
+        targetActor = targetGuard.ref;
+        targetGuard.ptr = targetActor;
     } else {
-        g2.ptr = p2;
+        targetGuard.ptr = targetActor;
     }
 
-    float r = CombatUtilities_GetAttackerTargetExtents(p1, (Actor*)p2);  // src: GUESS (medium)
-    float d2 = CombatUtilities_CalculateDistanceSquared_6a730((const TESObjectREFR*)p1, (const TESObjectREFR*)p2);  // src: GUESS (medium)
+    float r = CombatUtilities_GetAttackerTargetExtents(attackerActor, (Actor*)targetActor);  // src: GUESS (medium)
+    float centerDistSq = CombatUtilities_CalculateDistanceSquared_6a730((const TESObjectREFR*)attackerActor, (const TESObjectREFR*)targetActor);  // src: GUESS (medium)
     float sum = r + *radius;  // src: GUESS (medium)
-    return (sum * sum) >= d2;
+    return (sum * sum) >= centerDistSq;
 }
 
 // sub_1408b8c30  name: CombatBehaviorContextMelee::SaveGame  // src: LE_MAP (?SaveGame@CombatBehaviorContextMelee@@QBEXPAVBGSSaveFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -1267,12 +1268,13 @@ void CombatBehaviorContextMelee::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
 }
 
 // sub_1408b8e30  name: CombatBehaviorContextMelee::GatherAttackData  // src: FO4_PDB (?GatherAttackData@CombatBehaviorContextMelee@@IEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.5, gap 5.3)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1408b8e30: collect the entries of the current world's object table whose flag bits (+0x28 bit1/bit3)
-// match the mode a1->+4 (1 / 2) into an inplace pointer array, then append one 0x30-byte record per entry
-// (entry ptr + two default float triples) to the array at a1+0x18 and post-process via sub_1408b9200.
+// match the mode attackState->+4 (1 / 2) into an inplace pointer array, then append one 0x30-byte record per entry
+// (entry ptr + two default float triples) to the array at attackState+0x18 and post-process via sub_1408b9200.
 void CombatBehaviorContextMelee::GatherAttackData() {
     SKD_FN(1408b8e30);
-    CellRefRecordEntry* a1 = (CellRefRecordEntry*)this;  // src: GUESS (confidence: medium) (read off the code: a1 -> CellRefRecordEntry)
+    CellRefRecordEntry* attackState = (CellRefRecordEntry*)this;  // src: GUESS (confidence: medium) (read off the code: attackState -> CellRefRecordEntry)
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (thread-local base)
     Struct_1408b8e30_table* table = (Struct_1408b8e30_table*)((Struct_1408b8e30_unk158*)(((Struct_1408b8e30_unk6A0*)tls->unk6A0)->unk158))->unk20;  // src: GUESS (medium) (object table holder)
     Struct_1408b8e30_curList* curList;  // src: GUESS (low) (list head or inline source)
@@ -1296,7 +1298,7 @@ void CombatBehaviorContextMelee::GatherAttackData() {
         curList = (Struct_1408b8e30_curList*)ptrPair[0];
     }
     ptrPair[1] = (char*)curList;
-    int filter = a1->attackFilterMode;  // src: GUESS (high) (mode compared against 1 / 2)
+    int filter = attackState->attackFilterMode;  // src: GUESS (high) (mode compared against 1 / 2)
 
     // inplace array of entry pointers: cap/flags, storage (inline or heap ptr), then count and the filter value
     // ONE BSTSmallArray (retail rsp0-0x488, functor vtbl 0x1417f8c68): cap|local flag +0, inline buffer +8, size
@@ -1353,32 +1355,32 @@ void CombatBehaviorContextMelee::GatherAttackData() {
         heldRef = (Struct_1408b8e30_heldRef*)ptrPair[0];
     }
     {
-        Functor f(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)&a1->attackRecords);
-        STEP(BSTArrayBase_SetAllocSize(&a1->attackRecords.size, &f, a1->attackRecords.capacity, sizeField, 0x30));
+        Functor f(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)&attackState->attackRecords);
+        STEP(BSTArrayBase_SetAllocSize(&attackState->attackRecords.size, &f, attackState->attackRecords.capacity, sizeField, 0x30));
     }
     for (unsigned j = 0; j < sizeField; ++j) {
         unsigned long long* arr = (capField & 0x80000000) ? buf : (unsigned long long*)buf[0];  // src: GUESS (medium) (active storage)
         unsigned long long elem = arr[j];  // src: GUESS (medium) (entry pointer)
-        float f8 = NiPoint3_ZERO;  // src: GUESS (low) (default triple)
-        float f7 = g_HighProcessData_ctor_float;  // src: GUESS (low) (default triple)
-        float f6 = g_HighProcessData_ctor_float_2;  // src: GUESS (low) (default triple)
+        float defaultFirst = NiPoint3_ZERO;  // src: GUESS (low) (default triple)
+        float defaultSecond = g_HighProcessData_ctor_float;  // src: GUESS (low) (default triple)
+        float defaultThird = g_HighProcessData_ctor_float_2;  // src: GUESS (low) (default triple)
         unsigned idx;  // src: GUESS (medium) (record index)
         {
-            Functor f(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)&a1->attackRecords);
-            idx = BSTArrayBase_AddUninitialized(&a1->attackRecords.size, &f, a1->attackRecords.capacity, 0x30);
+            Functor f(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)&attackState->attackRecords);
+            idx = BSTArrayBase_AddUninitialized(&attackState->attackRecords.size, &f, attackState->attackRecords.capacity, 0x30);
         }
-        Struct_1408b8e30_base* base = &((Struct_1408b8e30_base*)a1->attackRecords.data)[idx];  // src: GUESS (medium) (new 0x30-byte record)
+        Struct_1408b8e30_base* base = &((Struct_1408b8e30_base*)attackState->attackRecords.data)[idx];  // src: GUESS (medium) (new 0x30-byte record)
         base->unk00 = elem;
-        base->unk08 = f8;
-        base->unk0C = f7;
-        base->unk10 = f6;
-        base->unk14 = f8;
-        base->unk18 = f7;
-        base->unk1C = f6;
+        base->unk08 = defaultFirst;
+        base->unk0C = defaultSecond;
+        base->unk10 = defaultThird;
+        base->unk14 = defaultFirst;
+        base->unk18 = defaultSecond;
+        base->unk1C = defaultThird;
         base->unk20 = 0;
         base->unk28 = 0;
     }
-    STEP(CombatBehaviorContextMelee_CalculateAnimationData((char*)a1));
+    STEP(CombatBehaviorContextMelee_CalculateAnimationData((char*)attackState));
     if (capField < 0 || buf[0]) {
         STEP(BSTSmallArrayHeapAllocatorCore_Deallocate(&capField));
         sizeField = 0;

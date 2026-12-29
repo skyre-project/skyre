@@ -50,17 +50,18 @@ BSImagespaceShaderDistantBlurFogged* BSImagespaceShaderDistantBlurFogged::Deleti
 }
 
 // sub_14150a110  name: BSImagespaceShaderDistantBlurFogged::GetShaderMacros  // src: COMMONLIB (by vtable slot, confidence: high: slot 0xd of BSImagespaceShader; the name our header has for it from CommonLib)
-// Populates shader macro pairs ("DISTANT"="", "FOGGED"="", NULL, NULL) into a2 and returns a2.
-const char** BSImagespaceShaderDistantBlurFogged::GetShaderMacros_14150a110(const char** a2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+// Populates shader macro pairs ("DISTANT"="", "FOGGED"="", NULL, NULL) into macroTable and returns macroTable.
+const char** BSImagespaceShaderDistantBlurFogged::GetShaderMacros_14150a110(const char** macroTable /* src: GUESS (high) */) {
     SKD_FN(14150a110);
-    void* a1 = (void*)this;
-    (void)a1;
+    void* owner = (void*)this;
+    (void)owner;
     const char* empty = str_Empty_19;
-    a2[0] = str_DISTANT;
-    a2[1] = empty;
-    a2[2] = str_FOGGED;
-    a2[3] = empty;
-    a2[4] = 0;
-    a2[5] = 0;
-    return a2;
+    macroTable[0] = str_DISTANT;
+    macroTable[1] = empty;
+    macroTable[2] = str_FOGGED;
+    macroTable[3] = empty;
+    macroTable[4] = 0;
+    macroTable[5] = 0;
+    return macroTable;
 }

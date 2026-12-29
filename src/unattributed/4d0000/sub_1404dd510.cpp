@@ -37,6 +37,7 @@ struct Guard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1404dd510(Struct_1404dd070* table /* src: GUESS (medium) */, Opaque_1404dd510_ctxA* ctxA /* src: GUESS (low) */, Opaque_1404dd510_ctxB* ctxB /* src: GUESS (low) */, void** filter /* src: GUESS (low) */) {
     bool result = table != 0;  // src: GUESS (medium)
     if (table && AddUniqueRefToArray_dec50(filter, table) == 1) {
@@ -59,28 +60,28 @@ extern "C" bool sub_1404dd510(Struct_1404dd070* table /* src: GUESS (medium) */,
                 } else {
                     BSNavmesh* sub = 0;  // src: GUESS (low)
                     if (BSNavmeshInfo_GetNavMesh(match, &sub)) {
-                        // splitlocal_fix: retail stack record rsp+0x48..0x54 {v21 +0x0, v22 +0x8} as ONE object (were separate locals)
+                        // splitlocal_fix: retail stack record rsp+0x48..0x54 {boundsA +0x0, v22 +0x8} as ONE object (were separate locals)
                         alignas(16) unsigned char slf_v21[0x8 + 0x10];
                         using slf_v21_t0 = long long;
-                        slf_v21_t0& v21 = *reinterpret_cast<slf_v21_t0*>(slf_v21 + 0x8 + 0x0);
-                        static_assert(sizeof(slf_v21_t0) <= 0x8, "splitlocal_fix: v21 overruns its retail slot");
+                        slf_v21_t0& boundsA = *reinterpret_cast<slf_v21_t0*>(slf_v21 + 0x8 + 0x0);
+                        static_assert(sizeof(slf_v21_t0) <= 0x8, "splitlocal_fix: boundsA overruns its retail slot");
                         using slf_v21_t1 = int;
                         slf_v21_t1& v22 = *reinterpret_cast<slf_v21_t1*>(slf_v21 + 0x8 + 0x8);
                         static_assert(sizeof(slf_v21_t1) <= 0x4, "splitlocal_fix: v22 overruns its retail slot");
-                        v21 = 0;
+                        boundsA = 0;
                         v22 = 0;
-                        // splitlocal_fix: retail stack record rsp+0x38..0x44 {v19 +0x0, v20 +0x8} as ONE object (were separate locals)
+                        // splitlocal_fix: retail stack record rsp+0x38..0x44 {boundsB +0x0, v20 +0x8} as ONE object (were separate locals)
                         alignas(16) unsigned char slf_v19[0x8 + 0x10];
                         using slf_v19_t0 = long long;
-                        slf_v19_t0& v19 = *reinterpret_cast<slf_v19_t0*>(slf_v19 + 0x8 + 0x0);
-                        static_assert(sizeof(slf_v19_t0) <= 0x8, "splitlocal_fix: v19 overruns its retail slot");
+                        slf_v19_t0& boundsB = *reinterpret_cast<slf_v19_t0*>(slf_v19 + 0x8 + 0x0);
+                        static_assert(sizeof(slf_v19_t0) <= 0x8, "splitlocal_fix: boundsB overruns its retail slot");
                         using slf_v19_t1 = int;
                         slf_v19_t1& v20 = *reinterpret_cast<slf_v19_t1*>(slf_v19 + 0x8 + 0x8);
                         static_assert(sizeof(slf_v19_t1) <= 0x4, "splitlocal_fix: v20 overruns its retail slot");
-                        v19 = 0;
+                        boundsB = 0;
                         v20 = 0;
-                        if (BSNavmesh_GetBounds(sub, &v21, &v19)) {
-                            if (BSPathing_DoAABBsOverlap(BSPathing_pInstance, &v21, &v19, ctxA, ctxB)) {
+                        if (BSNavmesh_GetBounds(sub, &boundsA, &boundsB)) {
+                            if (BSPathing_DoAABBsOverlap(BSPathing_pInstance, &boundsA, &boundsB, ctxA, ctxB)) {
                                 if (result)
                                     result = sub_1404dd510((Struct_1404dd070*)match, ctxA, ctxB, filter);
                             }

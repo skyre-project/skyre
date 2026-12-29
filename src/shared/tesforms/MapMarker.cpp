@@ -166,6 +166,7 @@ char MapMarker::CreatePlayerMarker() {
 }
 
 // sub_140999990  name: MapMarker::AddPlayerLocationMarker  // src: LE_MAP (?AddPlayerLocationMarker@MapMarker@@SAXAAV?$BSTArray@VMapMarker@@VBSTArrayHeapAllocator@@@@ABVNiPoint3@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.1, 3.4 above the next one)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140999990: appends a player-addressed dialog entry (TESFullName copy) into a 0x38-stride BSTArray
 // static
 void MapMarker::AddPlayerLocationMarker(void* arr__p, const float* pos /* src: GUESS (medium) */) {
@@ -176,12 +177,12 @@ void MapMarker::AddPlayerLocationMarker(void* arr__p, const float* pos /* src: G
     BSPointerHandleManagerInterface_GetSmartPointer(&MapMarker_hPlayerMarkerLoc_S, &ref.p);
     TESObjectREFR* refObj = (TESObjectREFR*)(ref.p);  // src: GUESS (medium)
     if (refObj) {
-        FullName fn0;  // src: GUESS (low)
+        FullName marker;  // src: GUESS (low)
         TESObjectREFR_SetLocationOnReference(refObj, pos);
-        MapMarkerData_SetMarkerType(&fn0, (char*)(uintptr_t)0x42);
-        MapMarkerData_SetVisible(&fn0, 1);
-        MapMarkerData_SetLocationName((__int64)&fn0, sCurrentLocation);
-        FullName fn1(fn0);  // src: GUESS (low)
+        MapMarkerData_SetMarkerType(&marker, (char*)(uintptr_t)0x42);
+        MapMarkerData_SetVisible(&marker, 1);
+        MapMarkerData_SetLocationName((__int64)&marker, sCurrentLocation);
+        FullName markerCopy(marker);  // src: GUESS (low)
 
         unsigned int handle = MapMarker_hPlayerMarkerLoc_S;  // src: GUESS (medium)
         unsigned int idx;  // src: GUESS (medium)
@@ -192,7 +193,7 @@ void MapMarker::AddPlayerLocationMarker(void* arr__p, const float* pos /* src: G
         }
         if (idx != 0xFFFFFFFFu) {
             alignas(8) char tmpBuf[sizeof(FullName)];  // src: GUESS (low)
-            FullName* fn2 = (FullName*)TESFullName_ctor_95970(tmpBuf, &fn1);  // src: GUESS (low)
+            FullName* placedName = (FullName*)TESFullName_ctor_95970(tmpBuf, &markerCopy);  // src: GUESS (low)
             Entry* e = &arr->data[idx];  // src: GUESS (medium)
             // tag allocations made during the copy below, then restore the previous tag
             unsigned int* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (low)
@@ -204,9 +205,9 @@ void MapMarker::AddPlayerLocationMarker(void* arr__p, const float* pos /* src: G
             e->unk30 = 1;
             unsigned int oldTag = *tlsSlot;  // src: GUESS (low)
             *tlsSlot = 0x46;
-            e->fn = new FullName(*fn2);
+            e->fn = new FullName(*placedName);
             *tlsSlot = oldTag;
-            fn2->~FullName();
+            placedName->~FullName();
         }
     }
 }

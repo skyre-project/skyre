@@ -419,13 +419,14 @@ void Hazard::FinishLoadGame(BGSLoadFormBuffer* changeBuf__p /* src: GUESS (high)
 }
 
 // sub_1407ee680  name: Hazard::Revert  // src: COMMONLIB (vtable slot 0x12: void Revert(BGSLoadFormBuffer* a_buf) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407ee680: init/reset object fields at +0xA8..+0xDC, release refcounted ptr at +0xC8, tail-call sub_140cc96a0(this+0xD0)
 void Hazard::Revert(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1407ee680);
-    TESObjectREFR* a1 = this;
-    Struct_1407ee680_self* self = (Struct_1407ee680_self*)a1;
+    TESObjectREFR* hazard = this;
+    Struct_1407ee680_self* self = (Struct_1407ee680_self*)hazard;
     // Base TESObjectREFR::Revert runs first, then this class resets its own fields.
-    a1->TESObjectREFR::Revert(apLoadGameBuffer);
+    hazard->TESObjectREFR::Revert(apLoadGameBuffer);
     self->unkA8 = BSUntypedPointerHandle_16_10_hNull;
     (*(unsigned long long*)&self->unkAC) = 0;
     (*(unsigned long long*)&self->unkB4) = 0;
@@ -485,13 +486,13 @@ void* Hazard::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
 
 // sub_1407ee740  name: Hazard::SetActorCause  // src: COMMONLIB (vtable slot 0x50: void SetActorCause(ActorCause* a_cause) override)
 // Sets field at +0xA8 from the optional dword pointer or default global, then tail-calls sub_140300c90.
-void Hazard::SetActorCause_1407ee740(unsigned int* a2) {
+void Hazard::SetActorCause_1407ee740(unsigned int* causeHandle /* src: GUESS (medium) */) {
     SKD_FN(1407ee740);
-    if (a2)
-        this->ownerActor = *a2;
+    if (causeHandle)
+        this->ownerActor = *causeHandle;
     else
         this->ownerActor = (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull);
-    this->TESObjectREFR::SetActorCause_140300c90((ActorCause*)a2);
+    this->TESObjectREFR::SetActorCause_140300c90((ActorCause*)causeHandle);
 }
 
 // sub_1407ee770  name: Hazard::AttachLight  // src: FO4_PDB (Hazard::AttachLight, Diaphora partial match (Same rare KOKA hash, ratio 0.821), agrees with candidate rank 1)

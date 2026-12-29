@@ -162,14 +162,14 @@ struct TagScope_141096ee0 {
 
 // sub_141096400  name: bhkCachingShapePhantom::~bhkCachingShapePhantom  // src: GUESS (confidence: high) (sets the class vtable, runs base cleanup, decrements a counter, then tail-calls ~bhkShapePhantom)
 // sub_141096400: bhkCachingShapePhantom deleting-chain dtor: set vptr, base dtor, --DAT_143338730, tail-call next.
-void* bhkCachingShapePhantom::DeletingDtor_141096400(long long a2 /* src: GUESS (low) */) {
+void* bhkCachingShapePhantom::DeletingDtor_141096400(long long deleteFlags /* src: GUESS (low) */) {
     SKD_FN(141096400);
     (*(const bhkCachingShapePhantom_vtbl**)this) = (const bhkCachingShapePhantom_vtbl*)bhkCachingShapePhantom_vftable;
     {
         CountGuard g = {this};
         this->bhkSerializable::Kill();
     }
-    return this->Destruct(a2);
+    return this->Destruct(deleteFlags);
 }
 
 // sub_141096520  name: bhkCachingShapePhantom::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)

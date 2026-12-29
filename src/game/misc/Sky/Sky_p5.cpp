@@ -247,6 +247,7 @@ extern "C" float DAT_1431e0d98;
 extern "C" float DAT_1431e0d9c;
 
 // sub_140411970  name: Sky::Initialize  // src: FO4_PDB (order: between 140410cd0 and 140411ec0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1266, here 1343)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140411970: initializes scene camera, sub-managers, node, and alpha property
 void Sky::Initialize(Opaque_140411970_rootOverride__p* rootOverride__p, NiFogProperty* renderCtx /* src: GUESS (low) */) {
     SKD_FN(140411970);
@@ -259,11 +260,11 @@ void Sky::Initialize(Opaque_140411970_rootOverride__p* rootOverride__p, NiFogPro
         void* sub = cur->unk30;
         if (sub)
             ((NiNode*)sub)->DetachChild2((NiAVObject*)cur);
-        RefObj* c2 = (RefObj*)this->root;
-        if (c2) {
+        RefObj* oldRootRef = (RefObj*)this->root;
+        if (oldRootRef) {
             this->root = nullptr;
-            if (_InterlockedExchangeAdd(&c2->refCount, -1) == 1)
-                ((NiRefObject*)c2)->DeleteThis();
+            if (_InterlockedExchangeAdd(&oldRootRef->refCount, -1) == 1)
+                ((NiRefObject*)oldRootRef)->DeleteThis();
         }
     }
 
@@ -284,22 +285,22 @@ void Sky::Initialize(Opaque_140411970_rootOverride__p* rootOverride__p, NiFogPro
     cam->local.translate.z = g_HighProcessData_ctor_float_2;
 
     DeleteV0(this->atmosphere);
-    Atmosphere* p70 = (Atmosphere*)new Obj38A();  // src: GUESS (confidence: medium) (read off the code: p70 -> Atmosphere)
-    this->atmosphere = p70;
-    ((void (*)(void*, void*, void*))(*(const Atmosphere_vtbl**)p70)->Initialize)(p70, this->root, renderCtx);
+    Atmosphere* atmosphereNew = (Atmosphere*)new Obj38A();  // src: GUESS (confidence: medium) (read off the code: atmosphereNew -> Atmosphere)
+    this->atmosphere = atmosphereNew;
+    ((void (*)(void*, void*, void*))(*(const Atmosphere_vtbl**)atmosphereNew)->Initialize)(atmosphereNew, this->root, renderCtx);
 
     DeleteV0(this->stars);
-    SkyObject* p78 = (SkyObject*)(new Obj20());
-    *(void**)&this->stars = p78;
-    p78->Init((NiNode*)(*(void**)&this->root));
+    SkyObject* starsNew = (SkyObject*)(new Obj20());
+    *(void**)&this->stars = starsNew;
+    starsNew->Init((NiNode*)(*(void**)&this->root));
 
     DeleteV0(this->sun);
-    SkyObject* p80 = (SkyObject*)(new Obj58());
-    *(void**)&this->sun = p80;
-    p80->Init((NiNode*)(*(void**)&this->root));
+    SkyObject* sunNew = (SkyObject*)(new Obj58());
+    *(void**)&this->sun = sunNew;
+    sunNew->Init((NiNode*)(*(void**)&this->root));
 
-    RefObj* p10 = (RefObj*)new Obj128();
-    RefAssign(*(RefObj**)&this->moonsRoot, p10);
+    RefObj* moonsRootNew = (RefObj*)new Obj128();
+    RefAssign(*(RefObj**)&this->moonsRoot, moonsRootNew);
     this->root->AttachChild((NiAVObject*)this->moonsRoot, true);
 
     DeleteV0(this->precip);
@@ -310,9 +311,9 @@ void Sky::Initialize(Opaque_140411970_rootOverride__p* rootOverride__p, NiFogPro
     }
 
     DeleteV0(this->clouds);
-    SkyObject* p88 = (SkyObject*)(new Obj520());
-    *(void**)&this->clouds = p88;
-    p88->Init((NiNode*)(*(void**)&this->root));
+    SkyObject* cloudsNew = (SkyObject*)(new Obj520());
+    *(void**)&this->clouds = cloudsNew;
+    cloudsNew->Init((NiNode*)(*(void**)&this->root));
 
     AlphaProp* alpha = new AlphaProp();
     {

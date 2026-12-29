@@ -116,6 +116,7 @@ extern "C" __declspec(dllimport) int strcat_s(char* dst, size_t n, const char* s
 extern "C" char DAT_1418245e0[];
 
 // sub_1403ec130  name: TESResponse::KillSDM  // src: FO4_PDB (?KillSDM@TESResponse@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.3, 2.6 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403ec130: BSTScatterTable (24-byte entry, 64-bit key) grow and rehash
 void TESResponse::KillSDM() {
     SKD_FN(1403ec130);
@@ -150,12 +151,12 @@ void TESResponse::KillSDM() {
         for (Entry* it = oldTable; oldSize; ++it) {
             --oldSize;
             if (it->next != nullptr) {
-                unsigned h1;
-                BSCRC32_CRC_8Bytes(&h1, it->key);
+                unsigned hashFirst;
+                BSCRC32_CRC_8Bytes(&hashFirst, it->key);
                 Entry* tbl = self->table;
                 if (tbl) {
                     uint32_t mask = self->size - 1;
-                    Entry* slot = &tbl[h1 & mask];
+                    Entry* slot = &tbl[hashFirst & mask];
                     if (slot->next != nullptr) {
                         // collision: find a free slot, scanning down from lastFree
                         uint32_t fc = self->freeCount;
@@ -172,9 +173,9 @@ void TESResponse::KillSDM() {
                             self->freeCount = fc - 1;
                         }
 
-                        unsigned h2;
-                        BSCRC32_CRC_8Bytes(&h2, slot->key);
-                        Entry* head = &tbl[h2 & (self->size - 1)];
+                        unsigned hashSecond;
+                        BSCRC32_CRC_8Bytes(&hashSecond, slot->key);
+                        Entry* head = &tbl[hashSecond & (self->size - 1)];
                         if (slot == head) {
                             memcpy_s(freeSlot, sizeof(Entry), it, sizeof(Entry));
                             freeSlot->next = slot->next;
@@ -330,6 +331,7 @@ TESIdleForm* TESResponse::InitItem(TESTopicInfo* nameArg /* src: GUESS (low) */)
 }
 
 // sub_1403ecd00  name: TESResponse::GetAudioQuestTopicCombined  // src: LE_MAP (?GetAudioQuestTopicCombined@TESResponse@@SAXPAVTESTopic@@PADI@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (name key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // static
 void TESResponse::GetAudioQuestTopicCombined(void** apTopic /* name src: FO4_PDB */, char* apOutBuffer /* name src: FO4_PDB */, unsigned int auiBufferSize /* name src: FO4_PDB */) {
     SKD_FN(1403ecd00);
@@ -339,7 +341,7 @@ void TESResponse::GetAudioQuestTopicCombined(void** apTopic /* name src: FO4_PDB
     char ch;  // src: GUESS (high) byte being copied
     long long rightSrc;  // src: GUESS (medium) name string of *obj
     char* rightDst;  // src: GUESS (medium) write cursor into rightBuf
-    char ch2;  // src: GUESS (high) byte being copied
+    char trailChar;  // src: GUESS (high) byte being copied
     u64 rightLen;  // src: GUESS (medium) strlen of rightBuf
     u64 leftLen;  // src: GUESS (medium) strlen of leftBuf
     char* trunc;  // src: GUESS (medium) terminator position when names are too long
@@ -360,10 +362,10 @@ void TESResponse::GetAudioQuestTopicCombined(void** apTopic /* name src: FO4_PDB
                 rightSrc = (long long)((TESTopic*)apTopic)->GetFormEditorID();
                 rightDst = &rightBuf[-rightSrc];
                 do {
-                    ch2 = *(char*)rightSrc;
+                    trailChar = *(char*)rightSrc;
                     rightDst[rightSrc] = *(char*)rightSrc;
                     ++rightSrc;
-                } while (ch2);
+                } while (trailChar);
                 rightLen = 0xFFFFFFFFFFFFFFFFULL;
                 leftLen = 0xFFFFFFFFFFFFFFFFULL;
                 do

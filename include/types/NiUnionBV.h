@@ -69,7 +69,7 @@ struct NiUnionBV : public NiBoundingVolume {
     static SKD_METHOD bool UnionUnionTestIntersect(float t /* src: GUESS (medium) */, void* listA__p, void* ctx__p, void* listB__p, char* extra /* src: GUESS (low) */); // sub_140f3dd60
     static SKD_METHOD char UnionTriTestIntersect(float query /* src: GUESS (low) */, void* self__p, void* arg3__p, void* arg4__p, void* arg5__p, void* arg6__p, void* arg7__p); // sub_140f3de30
     static SKD_METHOD char UnionUnionFindIntersect(float fTime /* src: GUESS (high) */, void* listA__p, long long sharedCtx /* src: GUESS (low) */, void* listB__p, __int64 extra5 /* src: GUESS (low) */, __int64 extra6 /* src: GUESS (low) */, __int64 extra7 /* src: GUESS (low) */, char flagArg /* src: GUESS (low) */, __int64 extra9 /* src: GUESS (low) */, __int64 extra10 /* src: GUESS (low) */); // sub_140f3dfd0
-    static SKD_METHOD char UnionTriFindIntersect(float f /* src: GUESS (low) */, void* self__p, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8, __int64 a9, char a10, __int64 a11, __int64 a12); // sub_140f3e0f0
+    static SKD_METHOD char UnionTriFindIntersect(float f /* src: GUESS (low) */, void* self__p, __int64 queryPoint /* src: GUESS (low) */, __int64 queryRadius /* src: GUESS (low) */, __int64 queryNormal /* src: GUESS (low) */, __int64 queryNear /* src: GUESS (low) */, __int64 queryFar /* src: GUESS (low) */, __int64 querySpeed /* src: GUESS (low) */, __int64 queryOrigin /* src: GUESS (low) */, char queryFlag /* src: GUESS (low) */, __int64 resultPoint /* src: GUESS (low) */, __int64 resultNormal /* src: GUESS (low) */); // sub_140f3e0f0
     SKD_METHOD unsigned int WhichObjectIntersect_140f3e470(); // sub_140f3e470
 };
 

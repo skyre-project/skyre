@@ -198,57 +198,58 @@ LABEL_20:
 }
 
 // sub_1406e0b40  name: ActorPackage::InitLoadGame  // src: FO4_PDB (ActorPackage::InitLoadGame, obj order: same position between paired neighbours, sim 0.84)
-// sub_1406e0b40: resolve/refresh cached ref at a1+8 (lock-guarded), invoke vfunc hook, release guard
+// locals: src: GUESS (confidence: low) (named from their use)
+// sub_1406e0b40: resolve/refresh cached ref at packageSelf+8 (lock-guarded), invoke vfunc hook, release guard
 int ActorPackage::InitLoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1406e0b40);
-    clib::ActorPackage* a1 = (clib::ActorPackage*)this;
-    Struct_1406e0b40_v8* v11;
-    char v10[32];
+    clib::ActorPackage* packageSelf = (clib::ActorPackage*)this;
+    Struct_1406e0b40_v8* lockGuard;
+    char outputBuffer[32];
     int r;
-    ((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&v11, (volatile unsigned long*)a1);
-    if ((((char*)a1)[0x2a] & 1) != 0) {
-        unsigned k = BGSSaveLoadGame_GetChangedFormID((char*)(*(BGSSaveLoadGame**)&pSaveLoadGame), *(unsigned*)&(*(void**)&a1->package));
+    ((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&lockGuard, (volatile unsigned long*)packageSelf);
+    if ((((char*)packageSelf)[0x2a] & 1) != 0) {
+        unsigned k = BGSSaveLoadGame_GetChangedFormID((char*)(*(BGSSaveLoadGame**)&pSaveLoadGame), *(unsigned*)&(*(void**)&packageSelf->package));
         TESForm* p = TESForm_GetFormByNumericID(k);
         if (p && p->formType == FormType::kPackage) {
-            (*(void**)&a1->package) = p;
+            (*(void**)&packageSelf->package) = p;
             _InterlockedIncrement((volatile long*)((char*)p + 0xDC));
         } else {
-            (*(void**)&a1->package) = 0;
+            (*(void**)&packageSelf->package) = 0;
         }
     } else {
-        Struct_1406e0b40_q* q = (Struct_1406e0b40_q*)a1->package;
+        Struct_1406e0b40_q* q = (Struct_1406e0b40_q*)packageSelf->package;
         if (q && TESDataHandler_IsFormIDCreated((char*)(*(TESDataHandler**)&g_pTESDataHandler), (char*)(unsigned long long)q->unk14)) {
-            ((TESForm*)a1->package)->InitLoadGame((BGSLoadFormBuffer*)apLoadGameBuffer);
+            ((TESForm*)packageSelf->package)->InitLoadGame((BGSLoadFormBuffer*)apLoadGameBuffer);
         }
     }
-    Struct_1406e0b40_q* v7 = (Struct_1406e0b40_q*)a1->package;
-    if (v7) {
-        if (v7->unkD8 == -1) {
-            TESPackage_CalculateProcedureType((long long*)(*(void**)&a1->package), 0);
-            v7 = (Struct_1406e0b40_q*)a1->package;
+    Struct_1406e0b40_q* currentPackage = (Struct_1406e0b40_q*)packageSelf->package;
+    if (currentPackage) {
+        if (currentPackage->unkD8 == -1) {
+            TESPackage_CalculateProcedureType((long long*)(*(void**)&packageSelf->package), 0);
+            currentPackage = (Struct_1406e0b40_q*)packageSelf->package;
         }
-        r = sub_140779d70(v7->unkD8);
-        if (a1->currentProcedureIndex >= r) {
+        r = sub_140779d70(currentPackage->unkD8);
+        if (packageSelf->currentProcedureIndex >= r) {
             r = r - 1;
-            a1->currentProcedureIndex = r;
+            packageSelf->currentProcedureIndex = r;
         }
     }
-    if ((*(void**)&a1->data)) {
-        sub_1406e13b0(v10, (char*)apLoadGameBuffer, (char*)a1->package);
-        void* obj = (*(void**)&a1->data);
-        r = (*(int (**)(void*, void*))(*(char**)obj + 0x38))(obj, v10);
+    if ((*(void**)&packageSelf->data)) {
+        sub_1406e13b0(outputBuffer, (char*)apLoadGameBuffer, (char*)packageSelf->package);
+        void* obj = (*(void**)&packageSelf->data);
+        r = (*(int (**)(void*, void*))(*(char**)obj + 0x38))(obj, outputBuffer);
     }
-    Struct_1406e0b40_v8* v8 = v11;
-    if (v8) {
+    Struct_1406e0b40_v8* lockRecord = lockGuard;
+    if (lockRecord) {
         _mm_lfence();
         r = GetCurrentThreadId();
-        if (v8->unk00 == r) {
-            if (v8->unk04 == 1) {
-                v8->unk00 = 0;
+        if (lockRecord->unk00 == r) {
+            if (lockRecord->unk04 == 1) {
+                lockRecord->unk00 = 0;
                 _mm_mfence();
-                r = _InterlockedCompareExchange((volatile long*)&v8->unk04, 0, 1);
+                r = _InterlockedCompareExchange((volatile long*)&lockRecord->unk04, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&v8->unk04);
+                _InterlockedDecrement((volatile long*)&lockRecord->unk04);
             }
         }
     }

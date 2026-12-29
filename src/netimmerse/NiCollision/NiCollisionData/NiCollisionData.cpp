@@ -371,6 +371,7 @@ long long NiCollisionData::Initialize(void* src /* src: GUESS (low) */) {
 }
 
 // sub_140f23db0  name: NiCollisionData::UpdateWorldData  // src: FO4_PDB (?UpdateWorldData@NiCollisionData@@UEAAXAEAVNiUpdateData@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.4, gap 12.4)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // transforms local vector at +0x18 by parent matrix (+0x7c) into +0x24, adds offset, sets flags
 void NiCollisionData::UpdateWorldData() {
     SKD_FN(140f23db0);
@@ -392,13 +393,13 @@ void NiCollisionData::UpdateWorldData() {
                 float x = this->localVelocity.x;  // src: GUESS (high) (local vector x)
                 float y = this->localVelocity.y;  // src: GUESS (high) (local vector y)
                 float z = this->localVelocity.z;  // src: GUESS (high) (local vector z)
-                float r0 = (y * parentNode->unk80 + x * parentNode->unk7C) + z * parentNode->unk84;  // src: GUESS (medium) (transformed x)
-                float r1 = (x * parentNode->unk88 + y * parentNode->unk8C) + z * parentNode->unk90;  // src: GUESS (medium) (transformed y)
-                float r2 = (x * parentNode->unk94 + y * parentNode->unk98) + z * parentNode->unk9C;  // src: GUESS (medium) (transformed z)
-                this->worldVelocity.x = r0;
-                this->worldVelocity.y = r1;
-                this->worldVelocity.z = r2;
-                this->worldVelocity.x = r0 + parentWorld[9];
+                float worldX = (y * parentNode->unk80 + x * parentNode->unk7C) + z * parentNode->unk84;  // src: GUESS (medium) (transformed x)
+                float worldY = (x * parentNode->unk88 + y * parentNode->unk8C) + z * parentNode->unk90;  // src: GUESS (medium) (transformed y)
+                float worldZ = (x * parentNode->unk94 + y * parentNode->unk98) + z * parentNode->unk9C;  // src: GUESS (medium) (transformed z)
+                this->worldVelocity.x = worldX;
+                this->worldVelocity.y = worldY;
+                this->worldVelocity.z = worldZ;
+                this->worldVelocity.x = worldX + parentWorld[9];
                 this->worldVelocity.y = parentWorld[10] + this->worldVelocity.y;
                 this->worldVelocity.z = parentWorld[11] + this->worldVelocity.z;
             } else {
@@ -406,12 +407,12 @@ void NiCollisionData::UpdateWorldData() {
                 float x = this->localVelocity.x;  // src: GUESS (high) (local vector x)
                 float y = this->localVelocity.y;  // src: GUESS (high) (local vector y)
                 float z = this->localVelocity.z;  // src: GUESS (high) (local vector z)
-                float r0 = (y * parentNode->unk80 + x * parentNode->unk7C) + z * parentNode->unk84;  // src: GUESS (medium) (transformed x)
-                float r1 = (x * parentNode->unk88 + y * parentNode->unk8C) + z * parentNode->unk90;  // src: GUESS (medium) (transformed y)
-                float r2 = (x * parentNode->unk94 + y * parentNode->unk98) + z * parentNode->unk9C;  // src: GUESS (medium) (transformed z)
-                this->worldVelocity.x = r0;
-                this->worldVelocity.y = r1;
-                this->worldVelocity.z = r2;
+                float worldX = (y * parentNode->unk80 + x * parentNode->unk7C) + z * parentNode->unk84;  // src: GUESS (medium) (transformed x)
+                float worldY = (x * parentNode->unk88 + y * parentNode->unk8C) + z * parentNode->unk90;  // src: GUESS (medium) (transformed y)
+                float worldZ = (x * parentNode->unk94 + y * parentNode->unk98) + z * parentNode->unk9C;  // src: GUESS (medium) (transformed z)
+                this->worldVelocity.x = worldX;
+                this->worldVelocity.y = worldY;
+                this->worldVelocity.z = worldZ;
             }
         } else {
             // no parent: copy the local offset straight into the scene-space slot
@@ -496,18 +497,18 @@ NiCollisionData* NiCollisionData::DeletingDtor(unsigned int freeMemory /* src: G
 
 // sub_140f23290  name: NiCollisionData::CreateClone  // src: FO4_PDB (NiCollisionData::CreateClone, vttail_end sim 0.73)
 // Clones a 0x78-byte object via MemoryManager (alloc tag 0x3D) and copies fields +0x30..+0x38.
-void* NiCollisionData::CreateClone_140f23290(__int64 a2) {
+void* NiCollisionData::CreateClone_140f23290(__int64 cloneContext /* src: GUESS (medium) */) {
     SKD_FN(140f23290);
     ClonedObj* self = (ClonedObj*)this;
     TagScope tag(0x3D);
     ClonedObj* clone = new ClonedObj();
-    NiCollisionObject_CopyMembers(self, clone, (void*)a2);
+    NiCollisionObject_CopyMembers(self, clone, (void*)cloneContext);
     clone->field30 = self->field30;
     clone->field34 = self->field34;
     void* subObj = self->field38;
     if (subObj) {
         Opaque_140f23290_res* res = (Opaque_140f23290_res*)(*(void* (**)(void*))(*(char**)subObj + 0x38))(subObj);
-        ((void (*)(NiCollisionData* self, void* a2))NiCollisionData_SetModelSpaceABV)((NiCollisionData*)clone, res);
+        ((void (*)(NiCollisionData* self, void* cloneContext))NiCollisionData_SetModelSpaceABV)((NiCollisionData*)clone, res);
     }
     return clone;
 }

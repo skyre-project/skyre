@@ -127,6 +127,7 @@ __forceinline void setParent(Block* c, Block* p) {
 }
 
 // sub_140cdf660  name: ScrapHeap::Allocate  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140cdf660 -- boundary-tag heap Allocate (MemoryHeap::Allocate(size, align)).
 //   Heap : +0x38 size-ordered free tree root, +0x40 last block, +0x50 heap hi, +0x58 commit end,
 //          +0x70 bytes used, +0x80 small-bin enable, +0x84 live count, +0x88 reentrancy depth,
@@ -150,14 +151,14 @@ unsigned long long* ScrapHeap::Allocate(size_t size /* src: GUESS (medium) */, u
     char hooked = 0;  // reclaim-hook flag  // src: GUESS (medium)
     u64 a = align > 8 ? align : 8;  // src: GUESS (medium)
     u64 al = (a + 7) & ~7ULL;  // alignment, rounded  // src: GUESS (medium)
-    u64 sz16 = size > 0x10 ? size : 0x10;  // src: GUESS (medium)
-    u64 szr = (sz16 + 7) & ~7ULL;  // block payload size wanted  // src: GUESS (high)
+    u64 minPayload = size > 0x10 ? size : 0x10;  // src: GUESS (medium)
+    u64 szr = (minPayload + 7) & ~7ULL;  // block payload size wanted  // src: GUESS (high)
     unsigned hookArg = 0;  // hook argument  // src: GUESS (low)
 
     for (;;) {
         // ---- 1. small bins ----
         if ((int)this->freeSmallBlocks != 0) {
-            unsigned k = (unsigned)((sz16 + 7) >> 3) - 1;  // src: GUESS (medium)
+            unsigned k = (unsigned)((minPayload + 7) >> 3) - 1;  // src: GUESS (medium)
             if (k < 6) {
                 i64* bin = (i64*)(&((unsigned long long*)this)[((u64)k + 1)]);  // src: GUESS (medium)
                 do {
@@ -189,11 +190,11 @@ unsigned long long* ScrapHeap::Allocate(size_t size /* src: GUESS (medium) */, u
             last = (u64*)this->lastBlock;
             lastHdr = *last;
             if ((i64)lastHdr >= 0) {
-                u64* p9 = (u64*)(((u64)last + al + 0xf) & ~(al - 1));  // src: GUESS (low)
-                if (p9 != last + 2)
-                    p9 = (u64*)(((u64)last + al + 0x2f) & ~(al - 1));
-                if ((i64)p9 + szr <= (i64)last + (i64)(lastHdr & SZMASK) + 0x10 &&
-                    (pos = p9, found = last, last != 0))
+                u64* alignedPos = (u64*)(((u64)last + al + 0xf) & ~(al - 1));  // src: GUESS (low)
+                if (alignedPos != last + 2)
+                    alignedPos = (u64*)(((u64)last + al + 0x2f) & ~(al - 1));
+                if ((i64)alignedPos + szr <= (i64)last + (i64)(lastHdr & SZMASK) + 0x10 &&
+                    (pos = alignedPos, found = last, last != 0))
                     goto take_unlink;
             }
 

@@ -1109,6 +1109,7 @@ void CombatState::Update() {
 }
 
 // sub_1408564d0  name: CombatState::TargetChanged  // src: LE_MAP (?TargetChanged@CombatState@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408564d0: updates crime/package target state and location from resolved handle refs
 void CombatState::TargetChanged() {
     SKD_FN(1408564d0);
@@ -1126,30 +1127,30 @@ void CombatState::TargetChanged() {
     self->unk0C = 0;
 
     Struct_1408564d0_ownerState* ownerState = (Struct_1408564d0_ownerState*)self->unk98;  // src: GUESS (medium)
-    HandleEntry e1;  // src: GUESS (medium)
+    HandleEntry ownerEntry;  // src: GUESS (medium)
     if (ownerState->unkC8) {
-        e1.ptr = (char*)ownerState->unkD8;
-        e1.handle = 0;
+        ownerEntry.ptr = (char*)ownerState->unkD8;
+        ownerEntry.handle = 0;
     } else {
-        e1.handle = ownerState->unk2C;
-        e1.ptr = 0;
+        ownerEntry.handle = ownerState->unk2C;
+        ownerEntry.ptr = 0;
     }
 
-    RefGuard_1408564d0 g1(e1);  // src: GUESS (medium)
-    Actor* targetRef = (Actor*)(g1.ptr);  // src: GUESS (medium)
+    RefGuard_1408564d0 targetGuard(ownerEntry);  // src: GUESS (medium)
+    Actor* targetRef = (Actor*)(targetGuard.ptr);  // src: GUESS (medium)
     if (targetRef) {
         Struct_1408564d0_ownerState* ownerState2 = (Struct_1408564d0_ownerState*)self->unk98;  // src: GUESS (medium)
-        HandleEntry e2;  // src: GUESS (medium)
+        HandleEntry targetEntry;  // src: GUESS (medium)
         if (ownerState2->unkC8) {
-            e2.ptr = (char*)ownerState2->unkD0;
-            e2.handle = 0;
+            targetEntry.ptr = (char*)ownerState2->unkD0;
+            targetEntry.handle = 0;
         } else {
-            e2.handle = ownerState2->unk28;
-            e2.ptr = 0;
+            targetEntry.handle = ownerState2->unk28;
+            targetEntry.ptr = 0;
         }
 
-        RefGuard_1408564d0 g2(e2);  // src: GUESS (medium)
-        Actor* targetBase = (Actor*)(g2.ptr);  // src: GUESS (low)
+        RefGuard_1408564d0 baseGuard(targetEntry);  // src: GUESS (medium)
+        Actor* targetBase = (Actor*)(baseGuard.ptr);  // src: GUESS (low)
         DetectionState* stateEntry = targetBase->RequestDetectionState(targetRef, 3);  // src: GUESS (medium)
         if (stateEntry) {
             unsigned ownerHandle = self->unk98->unk2C;  // src: GUESS (medium)
@@ -1347,56 +1348,56 @@ char CombatState::UpdateDetection(Actor* target /* src: GUESS (medium) */, Detec
 
 // sub_140857130  name: CombatState::SaveGame  // src: LE_MAP (?SaveGame@CombatState@@QBEXPAVBGSSaveFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140857130: saves object fields and two BSTArray sequences into BGSSaveGameBuffer
-void CombatState::SaveGame(BGSSaveGameBuffer* a2) {
+void CombatState::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medium) */) {
     SKD_FN(140857130);
-    SaveData(a2, ((char*)this) + 0x05, 1, 1);
-    SaveData(a2, ((char*)this) + 0x06, 1, 1);
-    SaveData(a2, ((char*)this) + 0x07, 1, 1);
-    SaveData(a2, ((char*)this) + 0x08, 1, 1);
-    SaveData(a2, ((char*)this) + 0x09, 1, 1);
-    SaveData(a2, ((char*)this) + 0x0A, 1, 1);
-    SaveData(a2, ((char*)this) + 0x0C, 4, 4);
-    SaveData(a2, ((char*)this) + 0x10, 0xC, 4);
-    SaveData(a2, ((char*)this) + 0x4C, 4, 4);
-    SaveData(a2, ((char*)this) + 0x6C, 1, 1);
-    SaveData(a2, ((char*)this) + 0x6D, 1, 1);
-    SaveData(a2, ((char*)this) + 0x70, 4, 4);
-    SaveData(a2, ((char*)this) + 0x74, 4, 4);
-    SaveData(a2, ((char*)this) + 0x78, 4, 4);
-    SaveData(a2, ((char*)this) + 0x00, 4, 4);
-    SaveData(a2, ((char*)this) + 0x04, 1, 1);
+    SaveData(saveBuf, ((char*)this) + 0x05, 1, 1);
+    SaveData(saveBuf, ((char*)this) + 0x06, 1, 1);
+    SaveData(saveBuf, ((char*)this) + 0x07, 1, 1);
+    SaveData(saveBuf, ((char*)this) + 0x08, 1, 1);
+    SaveData(saveBuf, ((char*)this) + 0x09, 1, 1);
+    SaveData(saveBuf, ((char*)this) + 0x0A, 1, 1);
+    SaveData(saveBuf, ((char*)this) + 0x0C, 4, 4);
+    SaveData(saveBuf, ((char*)this) + 0x10, 0xC, 4);
+    SaveData(saveBuf, ((char*)this) + 0x4C, 4, 4);
+    SaveData(saveBuf, ((char*)this) + 0x6C, 1, 1);
+    SaveData(saveBuf, ((char*)this) + 0x6D, 1, 1);
+    SaveData(saveBuf, ((char*)this) + 0x70, 4, 4);
+    SaveData(saveBuf, ((char*)this) + 0x74, 4, 4);
+    SaveData(saveBuf, ((char*)this) + 0x78, 4, 4);
+    SaveData(saveBuf, ((char*)this) + 0x00, 4, 4);
+    SaveData(saveBuf, ((char*)this) + 0x04, 1, 1);
 
-    AITimeStamp_SaveGame(((char*)this) + 0x1C, a2);
-    AITimeStamp_SaveGame(((char*)this) + 0x20, a2);
-    AITimeStamp_SaveGame(((char*)this) + 0x24, a2);
-    AITimeStamp_SaveGame(((char*)this) + 0x28, a2);
+    AITimeStamp_SaveGame(((char*)this) + 0x1C, saveBuf);
+    AITimeStamp_SaveGame(((char*)this) + 0x20, saveBuf);
+    AITimeStamp_SaveGame(((char*)this) + 0x24, saveBuf);
+    AITimeStamp_SaveGame(((char*)this) + 0x28, saveBuf);
 
-    AITimer_SaveGame(((char*)this) + 0x2C, a2);
-    AITimer_SaveGame(((char*)this) + 0x34, a2);
-    AITimer_SaveGame(((char*)this) + 0x3C, a2);
-    AITimer_SaveGame(((char*)this) + 0x44, a2);
+    AITimer_SaveGame(((char*)this) + 0x2C, saveBuf);
+    AITimer_SaveGame(((char*)this) + 0x34, saveBuf);
+    AITimer_SaveGame(((char*)this) + 0x3C, saveBuf);
+    AITimer_SaveGame(((char*)this) + 0x44, saveBuf);
 
     auto* arr80 = reinterpret_cast<BSTArray<Array80Elem>*>(((char*)this) + 0x80);
     uint32_t count80 = GetArraySize(arr80);
-    a2->SaveVariableSizedValue(count80, nullptr, nullptr);
+    saveBuf->SaveVariableSizedValue(count80, nullptr, nullptr);
     for (uint32_t i = 0; i < count80; ++i) {
         Array80Elem* elem = &arr80->data[i];
-        BGSWorldLocation_SaveGame(elem, a2);
-        AITimeStamp_SaveGame(&elem->f18, a2);
+        BGSWorldLocation_SaveGame(elem, saveBuf);
+        AITimeStamp_SaveGame(&elem->f18, saveBuf);
     }
 
     auto* arr50 = reinterpret_cast<BSTArray<Array50Target*>*>(((char*)this) + 0x50);
     uint32_t count50 = GetArraySize(arr50);
-    a2->SaveVariableSizedValue(count50, nullptr, nullptr);
+    saveBuf->SaveVariableSizedValue(count50, nullptr, nullptr);
     for (uint32_t i = 0; i < count50; ++i) {
-        SaveFormID(a2, arr50->data[i]->formID);
+        SaveFormID(saveBuf, arr50->data[i]->formID);
     }
 
-    SaveData(a2, ((char*)this) + 0xA0, 1, 1);
-    AITimer_SaveGame(((char*)this) + 0xAC, a2);
-    AITimer_SaveGame(((char*)this) + 0xA4, a2);
-    AITimer_SaveGame(((char*)this) + 0xB4, a2);
-    AITimeStamp_SaveGame(((char*)this) + 0x68, a2);
+    SaveData(saveBuf, ((char*)this) + 0xA0, 1, 1);
+    AITimer_SaveGame(((char*)this) + 0xAC, saveBuf);
+    AITimer_SaveGame(((char*)this) + 0xA4, saveBuf);
+    AITimer_SaveGame(((char*)this) + 0xB4, saveBuf);
+    AITimeStamp_SaveGame(((char*)this) + 0x68, saveBuf);
 }
 
 // sub_140857470  name: CombatState::LoadGame  // src: LE_MAP (?LoadGame@CombatState@@QAEXPAVBGSLoadFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -1680,17 +1681,18 @@ long long CombatState::InitializeCachedFloatSlots() {
 }
 
 // sub_140856750  name: CombatState::IsCastBlocked  // src: GUESS (confidence: low) (Two callers are CheckStartCast gates; tests a recent-time window, state flags, and a nested-object b)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140856750: checks elapsed time threshold, state flags, or nested object bitmask
 bool CombatState::IsCastBlocked() {
     SKD_FN(140856750);
-    Struct_140856750_a1* a1 = (Struct_140856750_a1*)this;
-    if (AITimer_fTimer - a1->unk1C < fCombatTargetEngagedLastSeenTime)
+    Struct_140856750_a1* castState = (Struct_140856750_a1*)this;
+    if (AITimer_fTimer - castState->unk1C < fCombatTargetEngagedLastSeenTime)
         return true;
 
-    if (a1->unk07 != 0 && a1->unk0A == 0)
+    if (castState->unk07 != 0 && castState->unk0A == 0)
         return true;
 
-    Struct_140856750_p* p = (Struct_140856750_p*)a1->unk98;
+    Struct_140856750_p* p = (Struct_140856750_p*)castState->unk98;
     Struct_140856750_q* q = p->unk18;
     return (g_CombatMagicCaster_IsCastBlocked_int & q->unk40) > 0;
 }

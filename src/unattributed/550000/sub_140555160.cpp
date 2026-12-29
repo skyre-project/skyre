@@ -66,7 +66,7 @@ struct Guard {
 };
 }
 
-extern "C" unsigned char sub_140555160(void* self /* src: GUESS (medium) */, Opaque_140555160_a2* a2 /* src: GUESS (low) */, Opaque_140555160_a3* a3 /* src: GUESS (low) */) {
+extern "C" unsigned char sub_140555160(void* self /* src: GUESS (medium) */, Opaque_140555160_a2* variableName /* src: GUESS (low) */, Opaque_140555160_a3* value /* src: GUESS (low) */) {
     unsigned char result = 0;  // src: GUESS (medium) return value of callback
     Struct_140555160_obj* obj = 0;  // src: GUESS (low) out-param filled by vtable slot 0x10
     if ((*(unsigned char (**)(void*, void**))(*(char**)self + 0x10))(self, (void**)&obj)) {
@@ -85,7 +85,7 @@ extern "C" unsigned char sub_140555160(void* self /* src: GUESS (medium) */, Opa
                 Opaque_140555160_base* base = (Opaque_140555160_base*)((owner->unk40 >= 0) ? owner->unk48 : (char*)&owner->unk48);  // src: GUESS (low) array base, inline or heap
                 BShkbAnimationGraph* entry = (BShkbAnimationGraph*)(((void**)base)[index]);  // src: GUESS (low)
                 if (entry)
-                    result = BShkbAnimationGraph_GetGraphVariableFloat(entry, a2, a3);
+                    result = BShkbAnimationGraph_GetGraphVariableFloat(entry, variableName, value);
             }
         }
         *threadFlag = savedFlag;  // restore the TLS flag saved above

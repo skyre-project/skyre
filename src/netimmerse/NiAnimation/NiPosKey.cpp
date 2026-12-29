@@ -256,21 +256,22 @@ float* NiPosKey::GenInterpDefault(float* out /* src: GUESS (high) (float3 destin
 }
 
 // sub_140f81c20  name: NiPosKey::Equal  // src: GAMEBRYO_SRC (CoreLibs/NiAnimation/NiBezPosKey.cpp)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // NiPosKey::Equal / array comparison helper
 // static
 bool NiPosKey::Equal_140f81c20(void* a1__p, void* a2__p, unsigned int count) {
     SKD_FN(140f81c20);
-    const KeyContainer* a1 = (const KeyContainer*)a1__p;
-    const KeyContainer* a2 = (const KeyContainer*)a2__p;
+    const KeyContainer* firstContainer = (const KeyContainer*)a1__p;
+    const KeyContainer* secondContainer = (const KeyContainer*)a2__p;
     unsigned int i = 0;
     if (count) {
-        const Vec3* p2 = a2->keys;
-        const Vec3* p1 = a1->keys;
+        const Vec3* secondKeys = secondContainer->keys;
+        const Vec3* firstKeys = firstContainer->keys;
         do {
-            if (p2[i].x != p1[i].x || p1[i].y != p2[i].y || p1[i].z != p2[i].z)
+            if (secondKeys[i].x != firstKeys[i].x || firstKeys[i].y != secondKeys[i].y || firstKeys[i].z != secondKeys[i].z)
                 return false;
             ++i;
         } while (i < count);
     }
-    return a1->unk08 == a2->unk08;
+    return firstContainer->unk08 == secondContainer->unk08;
 }

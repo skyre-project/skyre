@@ -786,6 +786,7 @@ TESFile* TESFile::Construct(const char* dir /* src: GUESS (medium) */, const cha
 }
 
 // sub_1401c9d00  name: TESFile::~TESFile  // src: FO4_PDB (??1TESFile@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 20.0, gap 14.8)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1401c9d00 -- destructor body of a 0x4c8-byte hierarchical record (tree node with a child hash
 // table), compiled noexcept (nop after every call).  Under alloc-tag scope 100 (TLS slot pointer kept):
 //  frees the owned buffer +0x18 (when owner flag +0x28), resets +0x18/+0x20, sub_1401cac40(self,true);
@@ -808,32 +809,32 @@ void TESFile::Destruct_1401c9d00() noexcept {
     (*(void**)&this->memoryBufferSize) = 0;
     (*(void**)&this->memoryBuffer) = 0;
     this->CloseTES(true);
-    Node* l1 = (Node*)&this->masters;  // src: GUESS (medium)
-    for (Node* n = l1; n; n = n->next)  // src: GUESS (medium)
+    Node* masterList = (Node*)&this->masters;  // src: GUESS (medium)
+    for (Node* n = masterList; n; n = n->next)  // src: GUESS (medium)
         if (n->item) Free(n->item);
-    while (Node* n = l1->next) {  // src: GUESS (medium)
+    while (Node* n = masterList->next) {  // src: GUESS (medium)
         Node* nx = n->next;  // src: GUESS (medium)
         n->next = 0;
-        if (Node* d = l1->next) {  // src: GUESS (medium)
+        if (Node* d = masterList->next) {  // src: GUESS (medium)
             sub_1401d07f0(d);
             operator_delete_sized(d, 0x10);
         }
-        l1->next = nx;
+        masterList->next = nx;
     }
-    l1->item = 0;
-    Node* l2 = (Node*)&this->mastersData;  // src: GUESS (medium)
-    for (Node* n = l2; n; n = n->next)
+    masterList->item = 0;
+    Node* masterDataList = (Node*)&this->mastersData;  // src: GUESS (medium)
+    for (Node* n = masterDataList; n; n = n->next)
         if (n->item) operator_delete_sized(n->item, 8);
-    while (Node* n = l2->next) {
+    while (Node* n = masterDataList->next) {
         Node* nx = n->next;
         n->next = 0;
-        if (Node* d = l2->next) {
+        if (Node* d = masterDataList->next) {
             sub_1401d0870(d);
             operator_delete_sized(d, 0x10);
         }
-        l2->next = nx;
+        masterDataList->next = nx;
     }
-    l2->item = 0;
+    masterDataList->item = 0;
     Free(this->buffer);
     Free(this->masterPtrs);
     this->masterPtrs = nullptr;
@@ -1099,12 +1100,12 @@ bool TESFile::TESRewindChunk() {
 }
 
 // sub_1401cd780  name: TESFile::ClearChunkStateIfNoForm  // src: GUESS (confidence: medium) (checks currentform, calls ReadFormHeader, clears chunk state)
-// sub_1401cd780: if field+0x284 is zero and sub_1401cf0f0 succeeds, clear qword+0x29c and call sub_1401cf2e0 unless a2 is set.
-void TESFile::ClearChunkStateIfNoForm(char a2 /* src: GUESS (low) */) {
+// sub_1401cd780: if field+0x284 is zero and sub_1401cf0f0 succeeds, clear qword+0x29c and call sub_1401cf2e0 unless skipChunkHeader is set.
+void TESFile::ClearChunkStateIfNoForm(char skipChunkHeader /* src: GUESS (low) */) {
     SKD_FN(1401cd780);
     if ((int)this->currentform.form == 0 && (unsigned char)this->ReadFormHeader()) {
         *(unsigned long long*)&this->currentchunkID = 0;
-        if (!a2)
+        if (!skipChunkHeader)
             this->ReadChunkHeader();
     }
 }
@@ -1163,10 +1164,10 @@ char TESFile::SetFilename(const char* name /* src: GUESS (medium) */) {
 
 // sub_1401ce010  name: TESFile::StartForm  // src: FO4_PDB (order: between 1401cdf40 and 1401ce0d0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 234, here 183)
 // sub_1401ce010: init a1's 0x2b4..0x2d0 block from a2 record, virtual dispatch, tail-call sub_1401cfe50
-int TESFile::StartForm(TESForm* record /* src: GUESS (high) (record block read at 0x10, 0x14, 0x1a) */, Opaque_1401ce010_a3* a3, Opaque_1401ce010_a4* a4) {
+int TESFile::StartForm(TESForm* record /* src: GUESS (high) (record block read at 0x10, 0x14, 0x1a) */, Opaque_1401ce010_a3* startGroup /* src: GUESS (medium) */, Opaque_1401ce010_a4* endGroup /* src: GUESS (medium) */) {
     SKD_FN(1401ce010);
     TESFile* const self = this;  // src: GUESS (high) (this cast to TESFile, saveform block at 0x2b4)
-    TESFile_StartAndEndGroupsForForm(self, record, a3, a4);
+    TESFile_StartAndEndGroupsForForm(self, record, startGroup, endGroup);
     BSFile* file = self->file;
     self->saveform.flags = record->formFlags & 0x10032be0;
     self->saveform.form = g_TESForm_data[6 * (unsigned char)(char)record->formType];
@@ -2396,47 +2397,48 @@ char TESFile::ReadHeaderPair(unsigned int* outPair /* src: GUESS (medium) */) {
 }
 
 // sub_1401ce180  name: TESFile::AddChunk  // src: FO4_PDB (?AddChunk@TESFile@@QEAA?AW4TES_RETURN_CODE@@W4CHUNK_ID@@PEAXI@Z, matched within its source file (tools: small pool), confidence: medium: score 14.5, gap 7.9)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Stream write helper: header/size-word framing via stream vtable, then sub_1401cfe50 payload write; errno=10 on short write.
-int TESFile::AddChunk(int a2, void* a3, unsigned a4) {
+int TESFile::AddChunk(int chunkId /* src: GUESS (medium) */, void* chunkData /* src: GUESS (medium) */, unsigned dataSize /* src: GUESS (medium) */) {
     SKD_FN(1401ce180);
-    unsigned short v7 = a4;
-    int v16;
-    // splitlocal_fix: retail stack record rsp+0x34..0x3a {v17 +0x0, v18 +0x4} as ONE object (were separate locals)
+    unsigned short truncatedSize = dataSize;
+    int itemCount;
+    // splitlocal_fix: retail stack record rsp+0x34..0x3a {headerId +0x0, headerSize +0x4} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v17[0x4 + 0x10];
     using slf_v17_t0 = int;
-    slf_v17_t0& v17 = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x4 + 0x0);
-    static_assert(sizeof(slf_v17_t0) <= 0x4, "splitlocal_fix: v17 overruns its retail slot");
+    slf_v17_t0& headerId = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x4 + 0x0);
+    static_assert(sizeof(slf_v17_t0) <= 0x4, "splitlocal_fix: headerId overruns its retail slot");
     using slf_v17_t1 = unsigned short;
-    slf_v17_t1& v18 = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x4 + 0x4);
-    static_assert(sizeof(slf_v17_t1) <= 0x2, "splitlocal_fix: v18 overruns its retail slot");
-    if (a4 > 0xFFFF) {
-        Struct_1401ce180_v10* v8 = (Struct_1401ce180_v10*)((Struct_1401ce180_a1*)this)->unk38;
+    slf_v17_t1& headerSize = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x4 + 0x4);
+    static_assert(sizeof(slf_v17_t1) <= 0x2, "splitlocal_fix: headerSize overruns its retail slot");
+    if (dataSize > 0xFFFF) {
+        Struct_1401ce180_v10* largeHeaderStream = (Struct_1401ce180_v10*)((Struct_1401ce180_a1*)this)->unk38;
         ((Struct_1401ce180_a1*)this)->unk2D0 += 0xa;
-        v17 = 0x58585858;
-        v18 = 4;
-        v16 = 1;
-        unsigned v9 = (((StreamWriteFn)v8->unk18))(v8, &v17, 6, &v16, 1);
-        v8->unk08 += v9;
-        if (v9 < 6) goto fail;
-        Struct_1401ce180_v10* v10 = (Struct_1401ce180_v10*)((Struct_1401ce180_a1*)this)->unk38;
+        headerId = 0x58585858;
+        headerSize = 4;
+        itemCount = 1;
+        unsigned largeHeaderWritten = (((StreamWriteFn)largeHeaderStream->unk18))(largeHeaderStream, &headerId, 6, &itemCount, 1);
+        largeHeaderStream->unk08 += largeHeaderWritten;
+        if (largeHeaderWritten < 6) goto fail;
+        Struct_1401ce180_v10* largePayloadStream = (Struct_1401ce180_v10*)((Struct_1401ce180_a1*)this)->unk38;
         ((Struct_1401ce180_a1*)this)->lastError = 0;
-        v16 = 1;
-        unsigned v11 = (((StreamWriteFn)v10->unk18))(v10, &a4, 4, &v16, 1);
-        v10->unk08 += v11;
-        if (v11 < 4) goto fail;
-        v7 = 0;
+        itemCount = 1;
+        unsigned largePayloadWritten = (((StreamWriteFn)largePayloadStream->unk18))(largePayloadStream, &dataSize, 4, &itemCount, 1);
+        largePayloadStream->unk08 += largePayloadWritten;
+        if (largePayloadWritten < 4) goto fail;
+        truncatedSize = 0;
         ((Struct_1401ce180_a1*)this)->lastError = 0;
     }
-    Struct_1401ce180_v10* v12 = (Struct_1401ce180_v10*)((Struct_1401ce180_a1*)this)->unk38;
-    v18 = v7;
-    v17 = a2;
-    ((Struct_1401ce180_a1*)this)->unk2D0 += a4 + 6;
-    v16 = 1;
-    unsigned v13 = (((StreamWriteFn)v12->unk18))(v12, &v17, 6, &v16, 1);
-    v12->unk08 += v13;
-    if (v13 < 6) goto fail;
+    Struct_1401ce180_v10* headerStream = (Struct_1401ce180_v10*)((Struct_1401ce180_a1*)this)->unk38;
+    headerSize = truncatedSize;
+    headerId = chunkId;
+    ((Struct_1401ce180_a1*)this)->unk2D0 += dataSize + 6;
+    itemCount = 1;
+    unsigned headerWritten = (((StreamWriteFn)headerStream->unk18))(headerStream, &headerId, 6, &itemCount, 1);
+    headerStream->unk08 += headerWritten;
+    if (headerWritten < 6) goto fail;
     ((Struct_1401ce180_a1*)this)->lastError = 0;
-    return TESFile_EasyWrite((TESFile*)((Struct_1401ce180_a1*)this), a3, a4);
+    return TESFile_EasyWrite((TESFile*)((Struct_1401ce180_a1*)this), chunkData, dataSize);
 fail:
     ((void (*)())_errno)();
     ((Struct_1401ce180_a1*)this)->lastError = 0xa;

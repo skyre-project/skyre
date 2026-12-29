@@ -3,6 +3,6 @@
 #include "types/hkpShapeCollectionFilter.h"
 extern "C" void* hkpPairCollisionFilter_dtor_52200(void* a1, char a2);  // 140b52200
 
-extern "C" void* sub_140b518cc(hkpShapeCollectionFilter* a1, char a2) {
-    return hkpPairCollisionFilter_dtor_52200((char*)a1 - 0x18, a2);
+extern "C" void* sub_140b518cc(hkpShapeCollectionFilter* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return hkpPairCollisionFilter_dtor_52200((char*)subobject - 0x18, deleteFlags);
 }

@@ -25,6 +25,7 @@ struct Map {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140640b30(Map* m, const unsigned* key, const Value* val) {
     unsigned h;
     BSCRC32_CRC_4Bytes(&h, *key);
@@ -63,9 +64,9 @@ extern "C" bool sub_140640b30(Map* m, const unsigned* key, const Value* val) {
             freeE = c->next ? 0 : c;
         } while (!freeE);
         m->freeCount = fc - 1;
-        unsigned h2;
-        BSCRC32_CRC_4Bytes(&h2, slot->key);
-        Entry* home = &tbl[h2 & (m->capacity - 1)];
+        unsigned homeHash;
+        BSCRC32_CRC_4Bytes(&homeHash, slot->key);
+        Entry* home = &tbl[homeHash & (m->capacity - 1)];
         if (slot == home) {
             Entry* n = slot->next;
             freeE->key = *key;

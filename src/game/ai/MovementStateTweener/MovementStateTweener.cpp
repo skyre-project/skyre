@@ -366,6 +366,7 @@ float MovementStateTweener::GetAdjustedValue() {
 }
 
 // sub_141233ae0  name: MovementStateTweener::DoGetMovementRotation  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of IMovementState; 2 of 2 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Dispatch on a1->[+8] interface: either accumulate transform via callees, or fallback vcall on a2.
 void MovementStateTweener::DoGetMovementRotation(char* out /* src: GUESS (low) */) {
     SKD_FN(141233ae0);
@@ -378,26 +379,26 @@ void MovementStateTweener::DoGetMovementRotation(char* out /* src: GUESS (low) *
         transformObj = 0;
     IMovementState* ctrl = (IMovementState*)((Struct_141233ae0_owner_b*)owner)[-1].unk00;  // src: GUESS (low)
     if (transformObj) {
-        // splitlocal_fix: retail stack record rsp+0x20..0x2c {v11 +0x0, v12 +0x8} as ONE object (were separate locals)
+        // splitlocal_fix: retail stack record rsp+0x20..0x2c {eulerAngles +0x0, angleX +0x8} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v11[0x0 + 0x10];  // src: GUESS (low)
         using slf_v11_t0 = long long;
-        slf_v11_t0& v11 = *reinterpret_cast<slf_v11_t0*>(slf_v11 + 0x0 + 0x0);  // src: GUESS (low)
-        static_assert(sizeof(slf_v11_t0) <= 0x8, "splitlocal_fix: v11 overruns its retail slot");
+        slf_v11_t0& eulerAngles = *reinterpret_cast<slf_v11_t0*>(slf_v11 + 0x0 + 0x0);  // src: GUESS (low)
+        static_assert(sizeof(slf_v11_t0) <= 0x8, "splitlocal_fix: eulerAngles overruns its retail slot");
         using slf_v11_t1 = int;
-        slf_v11_t1& v12 = *reinterpret_cast<slf_v11_t1*>(slf_v11 + 0x0 + 0x8);  // src: GUESS (low)
-        static_assert(sizeof(slf_v11_t1) <= 0x4, "splitlocal_fix: v12 overruns its retail slot");
-        v11 = 0;
-        v12 = 0;
-        ctrl->DoGetMovementRotation((clib::NiPoint3*)&v11);
-        char v16[0x28];  // src: GUESS (low)
-        MovementUtils_ComputeRotationFromEulerAngles(*(float*)&v12, *(float*)&v11, ((Struct_141233ae0_v11*)(&v11))->unk04, (M3*)v16);
+        slf_v11_t1& angleX = *reinterpret_cast<slf_v11_t1*>(slf_v11 + 0x0 + 0x8);  // src: GUESS (low)
+        static_assert(sizeof(slf_v11_t1) <= 0x4, "splitlocal_fix: angleX overruns its retail slot");
+        eulerAngles = 0;
+        angleX = 0;
+        ctrl->DoGetMovementRotation((clib::NiPoint3*)&eulerAngles);
+        char rotation[0x28];  // src: GUESS (low)
+        MovementUtils_ComputeRotationFromEulerAngles(*(float*)&angleX, *(float*)&eulerAngles, ((Struct_141233ae0_v11*)(&eulerAngles))->unk04, (M3*)rotation);
         char* vt = (char*)transformObj->unk00;  // src: GUESS (medium)
         char xform[0x30];  // src: GUESS (low)
         *(long long*)((Struct_141233ae0_xform*)xform)->unk24 = 0;
         ((Struct_141233ae0_xform*)xform)->unk2C = 0;
         ((void (*)(void*, void*))(*(const IMovementQueryTweener_vtbl**)transformObj)->GetTransform)(transformObj, xform);
         char euler[0x30];  // src: GUESS (low)
-        NiMatrix3_times((const float*)xform, (float*)euler, (const float*)v16);
+        NiMatrix3_times((const float*)xform, (float*)euler, (const float*)rotation);
         NiMatrix3_ToEulerAnglesZXY((float*)euler, (float*)&((NiPoint3*)out)->z, (float*)out, (float*)&((NiPoint3*)out)->y);
     } else {
         ((void (*)(void*, void*))(*(const IMovementState_vtbl**)ctrl)->DoGetMovementRotation)(ctrl, out);

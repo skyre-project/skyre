@@ -108,7 +108,7 @@ struct NiPSysColliderManager : public NiPSysModifier {
     SKD_METHOD NiPSysColliderManager* Construct_140fa9da0(const char* desc /* src: GUESS (medium) */, void* colliderManager /* src: GUESS (medium) */); // sub_140fa9da0
     SKD_METHOD char UpdateParticles(float time /* src: GUESS (medium) */, NiPSysData* pSysData /* src: GUESS (medium) */, void* collisionTimes /* src: GUESS (medium) */, void* arg4 /* src: GUESS (medium) */, void* arg5 /* src: GUESS (medium) */); // sub_140fa9e10
     SKD_METHOD NiPSysColliderManager* Construct_140faa030(); // sub_140faa030
-    __declspec(noinline) NiPSysColliderManager* DeletingDtor(unsigned int a2) noexcept;       // sub_140faa120
+    __declspec(noinline) NiPSysColliderManager* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) noexcept;       // sub_140faa120
     SKD_METHOD __int64 CopyFrom(NiPSysColliderManager* dst /* src: GUESS (high) */, void* kCloning /* name src: FO4_PDB */); // sub_140fa9ae0
     static SKD_METHOD NiPSysColliderManager* CreateObject(); // sub_140fa9ce0
     static __declspec(noinline) NiPSysColliderManager* Create();  // sub_140faa060

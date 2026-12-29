@@ -225,9 +225,10 @@ void BShkbHkxDB__QueuedHandles::GenerateKey() {
 }
 
 // sub_140bc6adc  name: BShkbHkxDB::QueuedHandles::~QueuedHandles`adjustor{56}'  // src: GUESS (confidence: medium) (slot 0 of BShkbHkxDB::QueuedHandles's vtable for its +0x38 subobject (RTTI); adjustor thunk: this-0x38 then jmp sub_140bc6f40 = BShkbHkxDB::QueuedHandles::~QueuedHandles)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Adjustor thunk (-0x38) forwarding to sub_140bc6f40
-BShkbHkxDB__QueuedHandles* BShkbHkxDB__QueuedHandles::Destruct_140bc6adc(char a2) {
+BShkbHkxDB__QueuedHandles* BShkbHkxDB__QueuedHandles::Destruct_140bc6adc(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140bc6adc);
-    long long a1 = (long long)this;
-    return (BShkbHkxDB__QueuedHandles*)BShkbHkxDB_QueuedHandles_dtor((BShkbHkxDB__QueuedHandles*)(a1 - 0x38), a2);
+    long long subobject = (long long)this;
+    return (BShkbHkxDB__QueuedHandles*)BShkbHkxDB_QueuedHandles_dtor((BShkbHkxDB__QueuedHandles*)(subobject - 0x38), deleteFlags);
 }

@@ -337,6 +337,7 @@ bhkCharacterControllerCinfo* bhkCharacterControllerCinfo::Construct(char createS
 }
 
 // sub_1410629a0  name: bhkCharacterControllerCinfo::Init  // src: LE_MAP (?Init@bhkCharacterControllerCinfo@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410629a0 -- character-controller shape (re)build: from the owner's Havok shape AABB (when a shape list
 // exists) or from the bound / default extents, choose upright vs. horizontal capsules, build the hkp capsule
 // shapes (a 3-capsule list shape for the wide case), wrap them (sub_141069be0) and store them in the shape slots
@@ -373,9 +374,9 @@ unsigned bhkCharacterControllerCinfo::Init() {
     char** slots = (char**)&self->unk90;  // src: GUESS (high) shape slot array
 
     if (f.sSize != 0) {
-        Struct_1410629a0_e0* e0 = (Struct_1410629a0_e0*)*f.sData;  // src: GUESS (medium) first list entry
-        Struct_1410629a0_p10* p10 = (Struct_1410629a0_p10*)e0->unk10;  // src: GUESS (low)
-        char** pp = p10 ? (char**)&p10->unk20 : 0;  // src: GUESS (low)
+        Struct_1410629a0_e0* firstEntry = (Struct_1410629a0_e0*)*f.sData;  // src: GUESS (medium) first list entry
+        Struct_1410629a0_p10* entryOwner = (Struct_1410629a0_p10*)firstEntry->unk10;  // src: GUESS (low)
+        char** pp = entryOwner ? (char**)&entryOwner->unk20 : 0;  // src: GUESS (low)
         Struct_1410629a0_r* r = 0;  // src: GUESS (low)
         if (pp && *pp) r = (Struct_1410629a0_r*)((Struct_1410629a0_pp*)(*pp))->unk10;
         bhkRefObject* shape = (bhkRefObject*)r->unk10;  // src: GUESS (medium) Havok shape
@@ -399,10 +400,10 @@ unsigned bhkCharacterControllerCinfo::Init() {
             self->unk74 &= 0xfffffffe;
         unsigned fl = self->unk74;  // src: GUESS (medium) flags
         if (!(fl & 1)) {
-            float z2 = z * 2.0f;  // src: GUESS (medium) doubled z
-            self->unk64 = z2;
+            float doubledDepth = z * 2.0f;  // src: GUESS (medium) doubled z
+            self->unk64 = doubledDepth;
             self->unk68 = (y > x) ? y : x;
-            self->unk50 = z2 * 0.25f;
+            self->unk50 = doubledDepth * 0.25f;
             __m128 v = _mm_mul_ps(ctr, _mm_setr_ps(1.0f, 1.0f, 0.0f, 0.0f));  // src: GUESS (low)
             float s = _mm_cvtss_f32(_mm_shuffle_ps(v, v, 0x55)) + _mm_cvtss_f32(v);  // src: GUESS (low)
             s = _mm_cvtss_f32(_mm_shuffle_ps(v, v, 0xaa)) + s;
@@ -428,112 +429,112 @@ unsigned bhkCharacterControllerCinfo::Init() {
         self->unk70 = *(unsigned int*)&self->unk64;
     } else {
         float scale = self->unk54;  // src: GUESS (medium) scale
-        float e7 = scale * 25.0f;  // src: GUESS (low) xmm7 (E0)
-        float x10 = gf(NiPoint3_ZERO);  // src: GUESS (low)
-        f.A[0] = x10;
-        float x11 = gf(g_HighProcessData_ctor_float);  // src: GUESS (low)
-        f.A[1] = x11;
-        float x8 = gf(g_HighProcessData_ctor_float_2);  // src: GUESS (low)
-        f.A[2] = x8;
-        f.B[0] = x10;
-        f.B[1] = x11;
-        f.B[2] = x8;
-        f.E[0] = e7;
-        float e6 = e7;  // src: GUESS (low) xmm6 (E1)
-        f.E[1] = e7;
-        f.E[2] = e7;
-        float e2 = scale;  // src: GUESS (low) xmm0 (E2)
-        float a0, a1;  // src: GUESS (low)
+        float longExtent = scale * 25.0f;  // src: GUESS (low) xmm7 (E0)
+        float centerX = gf(NiPoint3_ZERO);  // src: GUESS (low)
+        f.A[0] = centerX;
+        float centerY = gf(g_HighProcessData_ctor_float);  // src: GUESS (low)
+        f.A[1] = centerY;
+        float centerZ = gf(g_HighProcessData_ctor_float_2);  // src: GUESS (low)
+        f.A[2] = centerZ;
+        f.B[0] = centerX;
+        f.B[1] = centerY;
+        f.B[2] = centerZ;
+        f.E[0] = longExtent;
+        float midExtent = longExtent;  // src: GUESS (low) xmm6 (E1)
+        f.E[1] = longExtent;
+        f.E[2] = longExtent;
+        float shortExtent = scale;  // src: GUESS (low) xmm0 (E2)
+        float baseX, a1;  // src: GUESS (low)
         bhkRefObject* ref = (bhkRefObject*)(f.sRef);  // src: GUESS (medium) r12
         BSFadeNode* obj = (BSFadeNode*)self->unk10;  // src: GUESS (medium) bound owner
-        char* fl2 = (char*)&self->unkA2;  // src: GUESS (medium) flag byte
-        if (obj && !*fl2) {
+        char* noSizeFlag = (char*)&self->unkA2;  // src: GUESS (medium) flag byte
+        if (obj && !*noSizeFlag) {
             float* bb = BSBound_Find(obj);  // src: GUESS (medium) bound extents
             if (bb) {
                 float s = self->unk54;  // src: GUESS (low)
-                e2 = s * bb[0xb];
-                float b10 = bb[0xa];  // src: GUESS (low)
-                e6 = s * b10;
-                float b9 = bb[9];  // src: GUESS (low)
-                e7 = s * b9;
-                f.E[0] = e7;
-                f.E[1] = e6;
-                f.E[2] = e2;
+                shortExtent = s * bb[0xb];
+                float boundsMidExt = bb[0xa];  // src: GUESS (low)
+                midExtent = s * boundsMidExt;
+                float boundsLongExt = bb[9];  // src: GUESS (low)
+                longExtent = s * boundsLongExt;
+                f.E[0] = longExtent;
+                f.E[1] = midExtent;
+                f.E[2] = shortExtent;
                 if (self->unkA2[2]) {
-                    f.E[0] = b9;
-                    e6 = b10;
-                    f.E[1] = b10;
-                    e7 = b9;
+                    f.E[0] = boundsLongExt;
+                    midExtent = boundsMidExt;
+                    f.E[1] = boundsMidExt;
+                    longExtent = boundsLongExt;
                 }
-                x11 = s * bb[7];
-                x10 = bb[6];
-                a0 = gf(NiPoint3_ZERO);
+                centerY = s * bb[7];
+                centerX = bb[6];
+                baseX = gf(NiPoint3_ZERO);
                 a1 = gf(g_HighProcessData_ctor_float);
-                x8 = gf(g_HighProcessData_ctor_float_2);
-                x10 = x10 * s;
+                centerZ = gf(g_HighProcessData_ctor_float_2);
+                centerX = centerX * s;
             } else {
                 Struct_1410629a0_o* o = (Struct_1410629a0_o*)self->unk10;  // src: GUESS (medium) owner
                 if (*(unsigned char*)&self->unk74 & 1) {
-                    e6 = o->unkF0;
-                    f.E[1] = e6;
-                    e2 = e7;
+                    midExtent = o->unkF0;
+                    f.E[1] = midExtent;
+                    shortExtent = longExtent;
                 } else {
-                    e2 = o->unkF0;
-                    f.E[2] = e2;
+                    shortExtent = o->unkF0;
+                    f.E[2] = shortExtent;
                 }
-                a0 = gf(NiPoint3_ZERO);
+                baseX = gf(NiPoint3_ZERO);
                 a1 = gf(g_HighProcessData_ctor_float);
-                x8 = gf(g_HighProcessData_ctor_float_2);
-                x10 = a0;
-                x11 = a1;
+                centerZ = gf(g_HighProcessData_ctor_float_2);
+                centerX = baseX;
+                centerY = a1;
             }
         } else {
-            if (*fl2) e2 = 1.0f;
-            e7 = e2 * 23.0f;
-            f.E[0] = e7;
-            e6 = e2 * 17.5f;
-            f.E[1] = e6;
-            e2 = e2 * 64.0f;
-            f.E[2] = e2;
-            a0 = x10;
-            a1 = x11;
+            if (*noSizeFlag) shortExtent = 1.0f;
+            longExtent = shortExtent * 23.0f;
+            f.E[0] = longExtent;
+            midExtent = shortExtent * 17.5f;
+            f.E[1] = midExtent;
+            shortExtent = shortExtent * 64.0f;
+            f.E[2] = shortExtent;
+            baseX = centerX;
+            a1 = centerY;
         }
-        f.A[0] = a0;
+        f.A[0] = baseX;
         f.A[1] = a1;
-        if (e7 > e2 || e6 > f.E[2])
+        if (longExtent > shortExtent || midExtent > f.E[2])
             self->unk74 |= 1;
         else
             self->unk74 &= 0xfffffffe;
 
-        float r7;  // src: GUESS (medium) xmm7 after the branch: capsule radius
-        float x13;  // src: GUESS (low)
+        float radiusHalf;  // src: GUESS (medium) xmm7 after the branch: capsule radius
+        float fullHeight;  // src: GUESS (low)
         if (self->unk74 & 1) {
-            f.A[0] = x10;
-            f.A[1] = x11;
+            f.A[0] = centerX;
+            f.A[1] = centerY;
             f.A[2] = 0.0f;
             s64 big = 1, small = 0;  // src: GUESS (low) long axis / short axis indices
-            if (e7 > e6) {
+            if (longExtent > midExtent) {
                 big = 0;
                 small = 1;
             }
             float L = f.E[big];  // src: GUESS (low) long extent
-            x13 = L + L;
-            float s4 = f.E[small];  // src: GUESS (low)
-            float mn = (s4 < f.E[2]) ? s4 : f.E[2];  // src: GUESS (low) min extent
-            float mx = (s4 > f.E[2]) ? s4 : f.E[2];  // src: GUESS (low) max extent
+            fullHeight = L + L;
+            float smallExtent = f.E[small];  // src: GUESS (low)
+            float mn = (smallExtent < f.E[2]) ? smallExtent : f.E[2];  // src: GUESS (low) min extent
+            float mx = (smallExtent > f.E[2]) ? smallExtent : f.E[2];  // src: GUESS (low) max extent
             f.A[big] = (L - mn) + f.A[big];
             f.B[0] = f.A[0];
             f.B[1] = f.A[1];
             f.B[2] = f.A[2];
             f.B[big] = -f.B[big];
-            r7 = mn;
+            radiusHalf = mn;
             if ((double)mn >= (double)mx * 0.75) {
-                x8 = f.A[2];
+                centerZ = f.A[2];
             } else {
                 float d = mx - mn;  // src: GUESS (low) span
-                float a2 = f.A[2] + (d + mx);  // src: GUESS (low)
-                f.A[2] = a2;
-                f.B[2] = a2;
+                float midOffset = f.A[2] + (d + mx);  // src: GUESS (low)
+                f.A[2] = midOffset;
+                f.B[2] = midOffset;
                 float hh = CallSlot<float>(&bhkCharacterControllerCinfo_vtbl::GetKeepDistanceImpl, (char*)self);  // src: GUESS (low) height; class: GUESS (confidence: medium) (read, not recorded)
                 self->unk60 = hh;
                 self->unk88 = hh + self->unk88;
@@ -546,69 +547,69 @@ unsigned bhkCharacterControllerCinfo::Init() {
                 f.bCap = 0x80000000u;
 
                 ensureMM();
-                bhkCapsuleShape* m1 = (bhkCapsuleShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (low) capsule alloc
-                bhkShape* c1 = m1 ? m1->Construct_141088a70(f.A, f.B, mn) : 0;  // src: GUESS (low) capsule 1
+                bhkCapsuleShape* capsuleTop = (bhkCapsuleShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (low) capsule alloc
+                bhkShape* topCapsule = capsuleTop ? capsuleTop->Construct_141088a70(f.A, f.B, mn) : 0;  // src: GUESS (low) capsule 1
                 float a1v = f.A[1] + -8.0f;  // src: GUESS (low)
                 f.A[1] = a1v;
                 f.C[0] = f.A[0];
                 f.C[1] = a1v;
-                float p8 = d + 1.0f;  // src: GUESS (low)
-                f.A[2] = p8;
-                float p9 = d - 1.0f;  // src: GUESS (low)
-                f.C[2] = p9;
+                float topCapOffset = d + 1.0f;  // src: GUESS (low)
+                f.A[2] = topCapOffset;
+                float bottomCapOffset = d - 1.0f;  // src: GUESS (low)
+                f.C[2] = bottomCapOffset;
                 ensureMM();
-                bhkCapsuleShape* m2 = (bhkCapsuleShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (low) capsule alloc
-                bhkShape* c2 = m2 ? m2->Construct_141088a70(f.A, f.C, d) : 0;  // src: GUESS (low) capsule 2
+                bhkCapsuleShape* midCapsule = (bhkCapsuleShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (low) capsule alloc
+                bhkShape* midShape = midCapsule ? midCapsule->Construct_141088a70(f.A, f.C, d) : 0;  // src: GUESS (low) capsule 2
                 float b1v = f.B[1] + 8.0f;  // src: GUESS (low)
                 f.B[1] = b1v;
                 f.D[0] = f.B[0];
                 f.D[1] = b1v;
-                f.B[2] = p8;
-                f.D[2] = p9;
+                f.B[2] = topCapOffset;
+                f.D[2] = bottomCapOffset;
                 ensureMM();
-                bhkCapsuleShape* m3 = (bhkCapsuleShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (low) capsule alloc
-                bhkShape* c3 = m3 ? m3->Construct_141088a70(f.B, f.D, d) : 0;  // src: GUESS (low) capsule 3
+                bhkCapsuleShape* lowCapsule = (bhkCapsuleShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (low) capsule alloc
+                bhkShape* lowShape = lowCapsule ? lowCapsule->Construct_141088a70(f.B, f.D, d) : 0;  // src: GUESS (low) capsule 3
 
-                pushPtr(f, (char*)c1->referencedObject);
-                pushPtr(f, (char*)c2->referencedObject);
-                pushPtr(f, (char*)c3->referencedObject);
+                pushPtr(f, (char*)topCapsule->referencedObject);
+                pushPtr(f, (char*)midShape->referencedObject);
+                pushPtr(f, (char*)lowShape->referencedObject);
                 pushZero(f);
                 pushZero(f);
                 pushZero(f);
 
                 self->unk58 = 0;
                 ensureMM();
-                bhkListShape* m4 = (bhkListShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium) list shape alloc
-                bhkRefObject* lst = m4 ? m4->Construct(&f.tH) : 0;  // src: GUESS (medium) list shape
-                int i1 = self->unk40 ? 0 : self->unk58;  // src: GUESS (low) slot index
-                slotAssign(&slots[i1], (char*)lst);
+                bhkListShape* listShapeObj = (bhkListShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium) list shape alloc
+                bhkRefObject* lst = listShapeObj ? listShapeObj->Construct(&f.tH) : 0;  // src: GUESS (medium) list shape
+                int listSlot = self->unk40 ? 0 : self->unk58;  // src: GUESS (low) slot index
+                slotAssign(&slots[listSlot], (char*)lst);
                 self->unk74 |= 0x80000;
-                Opaque_1410629a0_p40* p40 = (Opaque_1410629a0_p40*)self->unk40;  // src: GUESS (low)
-                int i2 = p40 ? 0 : self->unk58;  // src: GUESS (low) slot index
-                int i3 = p40 ? 0 : self->unk58;  // src: GUESS (low) slot index
-                char* w = sub_141069be0(ref, slots[i2], &self->unk80);  // src: GUESS (low) wrapped shape
-                slotAssign(&slots[i3], w);
+                Opaque_1410629a0_p40* altOwner = (Opaque_1410629a0_p40*)self->unk40;  // src: GUESS (low)
+                int matchSlot = altOwner ? 0 : self->unk58;  // src: GUESS (low) slot index
+                int coverSlot = altOwner ? 0 : self->unk58;  // src: GUESS (low) slot index
+                char* w = sub_141069be0(ref, slots[matchSlot], &self->unk80);  // src: GUESS (low) wrapped shape
+                slotAssign(&slots[coverSlot], w);
                 ClearAndFreeArrayPair(&f.tH);
-                x8 = f.A[2];
+                centerZ = f.A[2];
             }
         } else {
-            float ee2 = f.E[2];  // src: GUESS (low)
-            x13 = ee2 * 2.0f;
-            r7 = (e7 + e6) * 0.5f;
-            x8 = x8 + (ee2 - r7);
-            f.A[2] = x8;
-            f.B[0] = a0;
+            float heightExtent = f.E[2];  // src: GUESS (low)
+            fullHeight = heightExtent * 2.0f;
+            radiusHalf = (longExtent + midExtent) * 0.5f;
+            centerZ = centerZ + (heightExtent - radiusHalf);
+            f.A[2] = centerZ;
+            f.B[0] = baseX;
             f.B[1] = a1;
-            f.B[2] = -x8;
-            float t = r7 * 0.010715624317526817f;  // src: GUESS (low)
+            f.B[2] = -centerZ;
+            float t = radiusHalf * 0.010715624317526817f;  // src: GUESS (low)
             if (t > self->unk50) self->unk50 = t;
         }
 
         const float k = 0.014287499710917473f;  // src: GUESS (low) unit scale
-        self->unk80 = x10 * k;
-        self->unk84 = x11 * k;
+        self->unk80 = centerX * k;
+        self->unk84 = centerY * k;
         if (slots[0] == 0) {
-            float add = (x8 + r7) * k;  // src: GUESS (low)
+            float add = (centerZ + radiusHalf) * k;  // src: GUESS (low)
             float hh = CallSlot<float>(&bhkCharacterControllerCinfo_vtbl::GetKeepDistanceImpl, (char*)self) * 2.0f + add;  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
             self->unk60 = hh;
             self->unk88 = hh + self->unk88;
@@ -616,7 +617,7 @@ unsigned bhkCharacterControllerCinfo::Init() {
                 self->unk58 = 0;
                 ensureMM();
                 void* m = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (low) capsule alloc
-                char* c = m ? (char*)((bhkCapsuleShape*)m)->Construct_141088a70(f.A, f.B, r7) : 0;  // src: GUESS (low) capsule
+                char* c = m ? (char*)((bhkCapsuleShape*)m)->Construct_141088a70(f.A, f.B, radiusHalf) : 0;  // src: GUESS (low) capsule
                 int i = 0;  // src: GUESS (low) slot index
                 if (!self->unk40) i = self->unk58;
                 char* w = sub_141069be0(ref, c, &self->unk80);  // src: GUESS (low) wrapped shape
@@ -624,7 +625,7 @@ unsigned bhkCharacterControllerCinfo::Init() {
             } else {
                 ensureMM();
                 void* m = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (low) capsule alloc
-                char* c = m ? (char*)((bhkCapsuleShape*)m)->Construct_141088a70(f.A, f.B, r7) : 0;  // src: GUESS (low) capsule
+                char* c = m ? (char*)((bhkCapsuleShape*)m)->Construct_141088a70(f.A, f.B, radiusHalf) : 0;  // src: GUESS (low) capsule
                 char* w = sub_141069be0(ref, c, &self->unk80);  // src: GUESS (low) wrapped shape
                 slotAssign(&slots[0], w);
                 bhkShape* sh;  // src: GUESS (low) cached shape
@@ -632,17 +633,17 @@ unsigned bhkCharacterControllerCinfo::Init() {
                     sh = (bhkShape*)*(char**)g_pRefObject_2;
                     if (!sh) {
                         char b = self->unkA2[3];  // src: GUESS (low)
-                        float s50 = self->unk50;  // src: GUESS (low)
-                        float g = CallSlot<float>(&bhkCharacterControllerCinfo_vtbl::GetStepHeightMultiplier, (char*)self) * s50;  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-                        bhkShape* nsh = (bhkShape*)CharacterController_BuildCapsuleHullVertices(f.A, f.B, r7, g, b);  // src: GUESS (low) new shape
+                        float stepScale = self->unk50;  // src: GUESS (low)
+                        float g = CallSlot<float>(&bhkCharacterControllerCinfo_vtbl::GetStepHeightMultiplier, (char*)self) * stepScale;  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
+                        bhkShape* nsh = (bhkShape*)CharacterController_BuildCapsuleHullVertices(f.A, f.B, radiusHalf, g, b);  // src: GUESS (low) new shape
                         slotAssign((char**)g_pRefObject_2, (char*)nsh);
                         sh = (bhkShape*)*(char**)g_pRefObject_2;
                     }
                 } else {
                     char b = self->unkA2[3];  // src: GUESS (low)
-                    float s50 = self->unk50;  // src: GUESS (low)
-                    float g = CallSlot<float>(&bhkCharacterControllerCinfo_vtbl::GetStepHeightMultiplier, (char*)self) * s50;  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-                    sh = (bhkShape*)CharacterController_BuildCapsuleHullVertices(f.A, f.B, r7, g, b);
+                    float stepScale = self->unk50;  // src: GUESS (low)
+                    float g = CallSlot<float>(&bhkCharacterControllerCinfo_vtbl::GetStepHeightMultiplier, (char*)self) * stepScale;  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
+                    sh = (bhkShape*)CharacterController_BuildCapsuleHullVertices(f.A, f.B, radiusHalf, g, b);
                 }
                 NiPointer_assign(&self->unk98, sub_141069be0(ref, (char*)sh, &self->unk80));
             }
@@ -651,10 +652,10 @@ unsigned bhkCharacterControllerCinfo::Init() {
             self->unk74 |= 0x40000000;
             self->unkA2[1] = 1;
         }
-        float rr = r7 * k;  // src: GUESS (low) scaled radius
+        float rr = radiusHalf * k;  // src: GUESS (low) scaled radius
         self->unk68 = rr;
         *(float*)&self->unk6C = rr;
-        self->unk64 = x13 * k;
+        self->unk64 = fullHeight * k;
         *(float*)&self->unk70 = f.E[2] * 2.0f * k;
     }
 

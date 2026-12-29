@@ -259,51 +259,52 @@ struct AutoPtrVec {
 };
 }
 
-extern "C" void sub_140587e10(unsigned int a1, Struct_140587e10_a2* a2, int a3) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140587e10(unsigned int eventCode /* src: GUESS (low) */, Struct_140587e10_a2* recordList /* src: GUESS (low) */, int kind /* src: GUESS (low) */) {
     AutoVec vec;
 
-    unsigned int count = a2->unk10;
-    Struct_140587e10_base* base = (Struct_140587e10_base*)(count ? (char*)a2->unk00 : nullptr);
+    unsigned int count = recordList->unk10;
+    Struct_140587e10_base* base = (Struct_140587e10_base*)(count ? (char*)recordList->unk00 : nullptr);
 
     for (Struct_140587e10_i* i = (Struct_140587e10_i*)&base->unkB8;; ++i) {
-        unsigned int c = a2->unk10;
-        char* end = c ? (char*)(a2->unk00)[c].unk00 : nullptr;
+        unsigned int c = recordList->unk10;
+        char* end = c ? (char*)(recordList->unk00)[c].unk00 : nullptr;
         Struct_140588720* item = (Struct_140588720*)((char*)i - 0xB8);  // src: GUESS (confidence: low) (read off the code: item -> Struct_140588720)
         if ((char*)item == end)
             break;
 
-        Struct_140587e10_v9* v9 = (Struct_140587e10_v9*)sub_14058c8b0(item);
+        Struct_140587e10_v9* resolved = (Struct_140587e10_v9*)sub_14058c8b0(item);
 
-        Rec v31;
-        v31.d0 = *(unsigned int*)((char*)i - 8);
-        v31.d1 = *(unsigned int*)((char*)i - 4);
-        v31.s1.data = nullptr;
-        v31.s1.size = 0;
+        Rec entryRecord;
+        entryRecord.d0 = *(unsigned int*)((char*)i - 8);
+        entryRecord.d1 = *(unsigned int*)((char*)i - 4);
+        entryRecord.s1.data = nullptr;
+        entryRecord.s1.size = 0;
         const char* src1 = *(const char**)i ? *(const char**)i : str_Empty_19;
-        BSString_Set_0d710(&v31.s1, src1, 0);
+        BSString_Set_0d710(&entryRecord.s1, src1, 0);
 
-        v31.s2.data = nullptr;
-        v31.s2.size = 0;
+        entryRecord.s2.data = nullptr;
+        entryRecord.s2.size = 0;
         const char* src2 = i->unk10 ? (const char*)i->unk10 : str_Empty_19;
-        BSString_Set_0d710(&v31.s2, src2, 0);
+        BSString_Set_0d710(&entryRecord.s2, src2, 0);
 
-        AutoBSStr v29(v31.s2.data);
-        BSPlatform_ContentId_dtor(&v31);
+        AutoBSStr nameCopy(entryRecord.s2.data);
+        BSPlatform_ContentId_dtor(&entryRecord);
 
-        BSStr v27;
-        v27.data = nullptr;
-        v27.size = 0;
-        BSString_Set_0d710(&v27, v29.s.data ? v29.s.data : str_Empty_19, 0);
+        BSStr copyStr;
+        copyStr.data = nullptr;
+        copyStr.size = 0;
+        BSString_Set_0d710(&copyStr, nameCopy.s.data ? nameCopy.s.data : str_Empty_19, 0);
 
-        EntryObj v44(&v27.data);
-        sub_14058bd60(item, v44.buf);
+        EntryObj entryHolder(&copyStr.data);
+        sub_14058bd60(item, entryHolder.buf);
 
-        RefBlock* r14_ref = (RefBlock*)v9->unkC0;
+        RefBlock* r14_ref = (RefBlock*)resolved->unkC0;
         if (r14_ref) {
             _InterlockedIncrement(&r14_ref->uses);
-            r14_ref = (RefBlock*)v9->unkC0;
+            r14_ref = (RefBlock*)resolved->unkC0;
         }
-        SharedCheck chk1{*(unsigned char (****)(void*))((long long)v9 + 0xB8), r14_ref};
+        SharedCheck chk1{*(unsigned char (****)(void*))((long long)resolved + 0xB8), r14_ref};
 
         if (chk1.ptr && (**chk1.ptr)(chk1.ptr)) {
             RefBlock* rsi_ref = (RefBlock*)i->unk60;
@@ -315,34 +316,34 @@ extern "C" void sub_140587e10(unsigned int a1, Struct_140587e10_a2* a2, int a3) 
 
             if (!chk2.ptr || !(**chk2.ptr)(chk2.ptr)) {
                 StdStr str;
-                TempRec v43;
-                BSPlatform_ContentId_ContentId_Copy(&v43.r, (char*)i - 8);
-                sub_14058a840(&v43.r, 0x42, &str.s);
+                TempRec recordCopy;
+                BSPlatform_ContentId_ContentId_Copy(&recordCopy.r, (char*)i - 8);
+                sub_14058a840(&recordCopy.r, 0x42, &str.s);
                 Opaque_140587e10_pstr* pstr = (Opaque_140587e10_pstr*)((str.s.cap >= 0x10) ? (void*)str.s.u.ptr : (void*)&str.s);
-                sub_1415bf520(v44.buf, pstr);
+                sub_1415bf520(entryHolder.buf, pstr);
             }
         }
 
         if (vec.v.end == vec.v.last) {
-            std_vector_Emplace_reallocate_1db90(&vec.v, vec.v.last, v44.buf);
+            std_vector_Emplace_reallocate_1db90(&vec.v, vec.v.last, entryHolder.buf);
         } else {
-            sub_14011e180(vec.v.last, v44.buf);
+            sub_14011e180(vec.v.last, entryHolder.buf);
             vec.v.last += 0xF8;
         }
     }
 
     AutoPtrVec ptrVec;
-    u64 v45 = (unsigned int)a3;
-    vector_void_ptr_Emplace_reallocate(&ptrVec.v, nullptr, &v45);
+    u64 widenedKind = (unsigned int)kind;
+    vector_void_ptr_Emplace_reallocate(&ptrVec.v, nullptr, &widenedKind);
 
-    unsigned long long v47 = (unsigned long long)&vec.v;
+    unsigned long long vecPointer = (unsigned long long)&vec.v;
     if (ptrVec.v.end == ptrVec.v.last) {
-        vector_void_ptr_Emplace_reallocate(&ptrVec.v, ptrVec.v.last, &v47);
+        vector_void_ptr_Emplace_reallocate(&ptrVec.v, ptrVec.v.last, &vecPointer);
     } else {
-        *ptrVec.v.last = v47;
+        *ptrVec.v.last = vecPointer;
         ptrVec.v.last += 1;
     }
 
     // BSPlatform::DispatchListenerEvent (known name, comment only)
-    sub_1415bb460(a1, &ptrVec.v, 0);
+    sub_1415bb460(eventCode, &ptrVec.v, 0);
 }

@@ -397,6 +397,7 @@ void* BSLimbIKModifier::Clone() {
 }
 
 // sub_140bb8930  name: BSLimbIKModifier::modify_140bb8930  // src: EXE (hkMonitorStream timer string "TtBSLimbIKModifier" at 0x141a047b0 opens this function; modify = the hkbModifier slot it fills)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140bb8930 -- (this, hkbContext* ctx, hkbGeneratorOutput* out). Limb ground IK: for the chain bones
 // +0x58..+0x5a of the pose in `out` (needs a raycast interface DAT_1432664f8 and the bone count from the output
 // tracks): build an hkaPose on the LIFO stack, take each chain bone's model position into world space (arr1), add
@@ -473,8 +474,8 @@ void BSLimbIKModifier::modify_140bb8930(hkbContext* ctx /* src: FO4_PDB */ /* sr
         }
         void* handle = 0;
         if (BSILimbIKModifierSingleton_pInstanceS) {
-            bool r0;
-            if (*((bool* (*)(char*, bool*, void**, void*, __m128*, __m128*))(*(const BSILimbIKModifierSingleton_vtbl**)BSILimbIKModifierSingleton_pInstanceS)->ConstructPickCacheImpl)(BSILimbIKModifierSingleton_pInstanceS, &r0, &handle, ctx, &bmin, &bmax)) {
+            bool pickStatus;
+            if (*((bool* (*)(char*, bool*, void**, void*, __m128*, __m128*))(*(const BSILimbIKModifierSingleton_vtbl**)BSILimbIKModifierSingleton_pInstanceS)->ConstructPickCacheImpl)(BSILimbIKModifierSingleton_pInstanceS, &pickStatus, &handle, ctx, &bmin, &bmax)) {
                 float best = -3.40282e+38f;  // 0xff7fffee
                 short bestBone = -1;
                 alignas(16) __m128 bestTo, bestHit;
@@ -485,9 +486,9 @@ void BSLimbIKModifier::modify_140bb8930(hkbContext* ctx /* src: FO4_PDB */ /* sr
                         float frac;
                         *(unsigned*)&frac = 0x7f7fffee;
                         if (BSILimbIKModifierSingleton_pInstanceS) {
-                            bool r1;
+                            bool castStatus;
                             alignas(16) __m128 hitOut;
-                            if (*((bool* (*)(char*, bool*, void*, __m128*, __m128*, float*, __m128*))(*(const BSILimbIKModifierSingleton_vtbl**)BSILimbIKModifierSingleton_pInstanceS)->CastRayImpl)(BSILimbIKModifierSingleton_pInstanceS, &r1, handle, &a2w.data[o], &a3w.data[o], &frac, &hitOut)) {
+                            if (*((bool* (*)(char*, bool*, void*, __m128*, __m128*, float*, __m128*))(*(const BSILimbIKModifierSingleton_vtbl**)BSILimbIKModifierSingleton_pInstanceS)->CastRayImpl)(BSILimbIKModifierSingleton_pInstanceS, &castStatus, handle, &a2w.data[o], &a3w.data[o], &frac, &hitOut)) {
                                 float hz = a2w.data[o].m128_f32[2] - frac * vs;
                                 float pen = hz - a3w.data[o].m128_f32[2];
                                 if (pen > best) {
@@ -507,10 +508,10 @@ void BSLimbIKModifier::modify_140bb8930(hkbContext* ctx /* src: FO4_PDB */ /* sr
                     alignas(16) __m128 to, hit;
                     hkQuaternion_RotatePointAboutAxis(&to, (char*)*out + ((Struct_140bb8930_out*)(*out))->unk14, &bestTo);
                     hkQuaternion_RotatePointAboutAxis(&hit, (char*)*out + ((Struct_140bb8930_out*)(*out))->unk14, &bestHit);
-                    __m128 d1 = _mm_sub_ps(to, root[0]);
-                    __m128 n1 = _mm_mul_ps(InvLenSplat(Sum3(_mm_mul_ps(d1, d1)), 0.5f, 3.0f), d1);
-                    __m128 d2 = _mm_sub_ps(hit, root[0]);
-                    __m128 p = _mm_mul_ps(_mm_mul_ps(InvLenSplat(Sum3(_mm_mul_ps(d2, d2)), 0.5f, 3.0f), d2), n1);
+                    __m128 targetDir = _mm_sub_ps(to, root[0]);
+                    __m128 targetUnit = _mm_mul_ps(InvLenSplat(Sum3(_mm_mul_ps(targetDir, targetDir)), 0.5f, 3.0f), targetDir);
+                    __m128 hitDir = _mm_sub_ps(hit, root[0]);
+                    __m128 p = _mm_mul_ps(_mm_mul_ps(InvLenSplat(Sum3(_mm_mul_ps(hitDir, hitDir)), 0.5f, 3.0f), hitDir), targetUnit);
                     float dot = Sum3(p);
                     float ac;
                     if (fabsf(dot) < 1.0f)
@@ -536,8 +537,8 @@ void BSLimbIKModifier::modify_140bb8930(hkbContext* ctx /* src: FO4_PDB */ /* sr
                     chain.data = 0;
                     chain.size = 0;
                     chain.cap = 0x80000000;
-                    bool r2;
-                    if (*hkaSkeletonUtils_getBoneChain(&r2, skel, this->startBoneIndex, this->startBoneIndex, &chain)) {
+                    bool chainStatus;
+                    if (*hkaSkeletonUtils_getBoneChain(&chainStatus, skel, this->startBoneIndex, this->startBoneIndex, &chain)) {
                         long long cn = chain.size;
                         __m128 q = Ld(kVec4_0_0_0_1_copy3);
                         int par = ((short*)skel->unk18)[(long long)(short)this->startBoneIndex];
@@ -545,7 +546,7 @@ void BSLimbIKModifier::modify_140bb8930(hkbContext* ctx /* src: FO4_PDB */ /* sr
                             q = ModelXf(&pose, par)[1];
                         float step = this->currentAngle / (float)(int)cn;
                         const __m128 X = Ld(kVec4_Neg1_0_0_0);
-                        for (s64 k2 = 0; k2 < cn; ++k2) {
+                        for (s64 chainIndex = 0; chainIndex < cn; ++chainIndex) {
                             // axis = 2 * rotate(conj(q), X), normalised
                             __m128 qc = _mm_xor_ps(q, Ld(kMask_SSS0));
                             __m128 qw = SH(qc, 0xff);
@@ -559,7 +560,7 @@ void BSLimbIKModifier::modify_140bb8930(hkbContext* ctx /* src: FO4_PDB */ /* sr
                             alignas(16) __m128 axis = _mm_mul_ps(ax, InvLenSplat(Sum3(_mm_mul_ps(ax, ax)), 0.5f, 3.0f));
                             alignas(16) __m128 rq;
                             hkQuaternion_setAxisAngle(&rq, &axis, step);
-                            int b = chain.data[k2];
+                            int b = chain.data[chainIndex];
                             Struct_140bb8930_lx* lx;
                             if (pose.flags[b] & 1) {
                                 long long ob = (long long)b * 0x30;
@@ -590,11 +591,11 @@ void BSLimbIKModifier::modify_140bb8930(hkbContext* ctx /* src: FO4_PDB */ /* sr
                                     nt = _mm_xor_ps(_mm_add_ps(nt, nt), Ld(kMask_AllS));
                                     // rotate(conj Q, T_bone) * 2 + nt
                                     __m128 T2 = *(__m128*)(mb);
-                                    __m128 c2 = _mm_mul_ps(_mm_sub_ps(_mm_mul_ps(SH(T2, 0xd2), qiyzx), _mm_mul_ps(SH(T2, 0xc9), qizxy)),
+                                    __m128 conjRotated = _mm_mul_ps(_mm_sub_ps(_mm_mul_ps(SH(T2, 0xd2), qiyzx), _mm_mul_ps(SH(T2, 0xc9), qizxy)),
                                                            qiw);
-                                    __m128 e2 = _mm_add_ps(_mm_mul_ps(_mm_add_ps(_mm_mul_ps(qiw, qiw), Ld(kVec4_Neg0p5)), T2),
+                                    __m128 parallelTerm = _mm_add_ps(_mm_mul_ps(_mm_add_ps(_mm_mul_ps(qiw, qiw), Ld(kVec4_Neg0p5)), T2),
                                                            _mm_mul_ps(_mm_set1_ps(Sum3(_mm_mul_ps(qi, T2))), qi));
-                                    __m128 lt = _mm_add_ps(c2, e2);
+                                    __m128 lt = _mm_add_ps(conjRotated, parallelTerm);
                                     *(__m128*)(pose.local + ob) = _mm_add_ps(_mm_add_ps(lt, lt), nt);
                                     // conj(Q) * Q_bone
                                     __m128 Q2 = *(__m128*)mb->unk10;
@@ -619,7 +620,7 @@ void BSLimbIKModifier::modify_140bb8930(hkbContext* ctx /* src: FO4_PDB */ /* sr
                             v = _mm_add_ps(v, _mm_mul_ps(R, SH(Ql, 0xff)));
                             __m128 pr = _mm_mul_ps(R, Ql);
                             __m128 nq = SetXYZ(v, _mm_sub_ps(pr, _mm_set1_ps(Sum3(pr))));
-                            Struct_140bb8930_lx* acc = (Struct_140bb8930_lx*)hkaPose_accessBoneLocalSpace(&pose, chain.data[k2]);
+                            Struct_140bb8930_lx* acc = (Struct_140bb8930_lx*)hkaPose_accessBoneLocalSpace(&pose, chain.data[chainIndex]);
                             *(__m128*)acc->unk10 = nq;
                             // q = q * nq
                             __m128 u = _mm_sub_ps(_mm_mul_ps(SH(q, 0xc9), SH(nq, 0xd2)), _mm_mul_ps(SH(q, 0xd2), SH(nq, 0xc9)));

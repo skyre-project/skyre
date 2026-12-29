@@ -110,6 +110,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" char DAT_141937e30[];
 
 // sub_1407ce470  name: AddRagdollHandler::executeHandler  // src: LE_MAP (?executeHandler@AddRagdollHandler@@MAE_NAAVActor@@ABVBSFixedStringCI@@@Z, matched by vtable slot 0x1 of AddRagdollHandler)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407ce470: dispatches form/reference callbacks and queues or notifies manager on a2
 char AddRagdollHandler::executeHandler(void** refr /* src: GUESS (medium) */) {
     SKD_FN(1407ce470);
@@ -132,10 +133,10 @@ char AddRagdollHandler::executeHandler(void** refr /* src: GUESS (medium) */) {
     if (world && dispatchObj) {
         {
             unsigned char visitFlag /* src: GUESS (medium) */ = 0;
-            RefGuard g1;
+            RefGuard graphGuard;
             IAnimationGraphManagerHolder* lockField /* src: GUESS (medium) */ = (IAnimationGraphManagerHolder*)((Struct_1407ce470_refr*)refr)->unk38;  // src: GUESS (confidence: medium) (read off the code: vcall IAnimationGraphManagerHolder)
-            if (lockField->GetAnimationGraphManagerImpl(&g1.p)) {
-                Struct_1407ce470_b* b = (Struct_1407ce470_b*)g1.p;
+            if (lockField->GetAnimationGraphManagerImpl(&graphGuard.p)) {
+                Struct_1407ce470_b* b = (Struct_1407ce470_b*)graphGuard.p;
                 TagScope ts(0x3A);
                 SpinLockGuard lg((volatile unsigned long*)((Struct_1407ce470_b_2*)b)->unkA0);
                 int res = 1;
@@ -154,10 +155,10 @@ char AddRagdollHandler::executeHandler(void** refr /* src: GUESS (medium) */) {
         } else {
             {
                 char visitFlag2 /* src: GUESS (medium) */ = 0;
-                RefGuard g2;
+                RefGuard directGraphGuard;
                 IAnimationGraphManagerHolder* lockField /* src: GUESS (medium) */ = (IAnimationGraphManagerHolder*)((Struct_1407ce470_refr*)refr)->unk38;
-                if (lockField->GetAnimationGraphManagerImpl(&g2.p)) {
-                    Struct_1407ce470_b* b = (Struct_1407ce470_b*)g2.p;
+                if (lockField->GetAnimationGraphManagerImpl(&directGraphGuard.p)) {
+                    Struct_1407ce470_b* b = (Struct_1407ce470_b*)directGraphGuard.p;
                     TagScope ts(0x3A);
                     SpinLockGuard lg((volatile unsigned long*)((Struct_1407ce470_b_2*)b)->unkA0);
                     int res = 1;

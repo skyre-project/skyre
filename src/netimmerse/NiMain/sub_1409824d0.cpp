@@ -119,6 +119,7 @@ inline void releaseNi(char* p) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_1409824d0(Struct_1409824d0_b* b /* src: GUESS (medium) (constellation builder, a1) */, BGSSkillPerkTreeNode* rec /* src: GUESS (medium) (perk-grid record) */) {
     if (!rec || !(*(uint64_t*)&rec->perk))
         return 1;
@@ -143,12 +144,12 @@ extern "C" unsigned int sub_1409824d0(Struct_1409824d0_b* b /* src: GUESS (mediu
     char* ni = mem ? NiNode_Ctor(mem, 0) : nullptr;
     mem = mmAlloc(0x68);
     StatsNode* node1 = (StatsNode*)(mem ? StatsNode_ctor(mem, U((char*)b, 0x48), 1, U((char*)rec, 8) + U((char*)b, 0x48), ni, nullptr) : nullptr);
-    NiAVObject* o1 = (NiAVObject*)*(char**)&node1->node3D;
-    o1->local.translate.x = px + F((char*)b, 0x68);
-    o1->local.translate.y = py + F((char*)b, 0x6c);
-    o1->local.translate.z = pz + F((char*)b, 0x70);
+    NiAVObject* secondNode = (NiAVObject*)*(char**)&node1->node3D;
+    secondNode->local.translate.x = px + F((char*)b, 0x68);
+    secondNode->local.translate.y = py + F((char*)b, 0x6c);
+    secondNode->local.translate.z = pz + F((char*)b, 0x70);
     BSIntrusiveRefCounted* parent = (BSIntrusiveRefCounted*)b->unk50;
-    ((VAttach)vfn(parent, 0x1a8))((char*)parent, o1, true);
+    ((VAttach)vfn(parent, 0x1a8))((char*)parent, secondNode, true);
     BSTArrayBase_AppendAddRef(&b->unk30, node1);
 
     for (unsigned i = 0; i < U((char*)rec, 0x20); ++i) {
@@ -176,26 +177,26 @@ extern "C" unsigned int sub_1409824d0(Struct_1409824d0_b* b /* src: GUESS (mediu
                 nz = 0.0f;
             }
             float ux = F((char*)b, 0x74), uy = F((char*)b, 0x78), uz = F((char*)b, 0x7c);
-            float c2 = ux * ny - uy * nx;
-            float c1 = uz * nx - ux * nz;
-            float c0 = uy * nz - uz * ny;
-            float B = c1 * nx - c0 * ny;
-            float C = c0 * nz - c2 * nx;
+            float crossZ = ux * ny - uy * nx;
+            float crossY = uz * nx - ux * nz;
+            float crossX = uy * nz - uz * ny;
+            float B = crossY * nx - crossX * ny;
+            float C = crossX * nz - crossZ * nx;
             line->local.scale = fabsf(len * fStatsLineScale);
             float s = kFloat_1_copy10 / (len * fStatsLineScale);
             B *= s;
             C *= s;
-            float A = (c2 * ny - c1 * nz) * s;
+            float A = (crossZ * ny - crossY * nz) * s;
             float* m = (float*)&line->local;
             m[0] = A;
             m[1] = nx;
-            m[2] = s * c0;
+            m[2] = s * crossX;
             m[3] = C;
             m[4] = ny;
-            m[5] = s * c1;
+            m[5] = s * crossY;
             m[6] = B;
             m[7] = nz;
-            m[8] = s * c2;
+            m[8] = s * crossZ;
 
             Struct_1409824d0_ln* ln = (Struct_1409824d0_ln*)mmAlloc(0x38);
             if (ln) {

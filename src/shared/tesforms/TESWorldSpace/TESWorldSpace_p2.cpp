@@ -697,6 +697,7 @@ void TESWorldSpace::FreeLoadedWorldData() {
 }
 
 // sub_14030efb0  name: TESWorldSpace::AddMultiBoundRef  // src: FO4_PDB (?AddMultiBoundRef@TESWorldSpace@@QEAAXPEAVTESObjectREFR@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14030efb0 -- TESObjectCELL (a1): register a reference (a2) that sticks out of its own grid cell in every
 // neighbouring grid cell its bounding sphere touches. Under alloc-tag 0x6b, for refs whose base form is one of the
 // two form descriptors DAT_1431df240/50:
@@ -763,12 +764,12 @@ void TESWorldSpace::AddMultiBoundRef(TESObjectREFR* ref /* src: GUESS (high) */)
                         nl->unk00 = 0;
                         nl->unk08 = 0;
                     }
-                    Struct_14030efb0_m2* m2 /* src: GUESS (low) */ = (Struct_14030efb0_m2*)this->overlappedMultiboundMap;
-                    unsigned i2 /* src: GUESS (low) */ = CallSlot<unsigned>(&NiTMapBase_vtbl::KeyToHashIndex, m2, key);  // class: GUESS (confidence: medium) (read, not recorded)
-                    Node* f /* src: GUESS (low) */ = ((Node**)m2->unk10)[i2];
+                    Struct_14030efb0_m2* tableRec /* src: GUESS (low) */ = (Struct_14030efb0_m2*)this->overlappedMultiboundMap;
+                    unsigned slotIndex /* src: GUESS (low) */ = CallSlot<unsigned>(&NiTMapBase_vtbl::KeyToHashIndex, tableRec, key);  // class: GUESS (confidence: medium) (read, not recorded)
+                    Node* f /* src: GUESS (low) */ = ((Node**)tableRec->unk10)[slotIndex];
                     bool found /* src: GUESS (medium) */ = false;
                     for (; f; f = f->next) {
-                        if (VC<SlotOf(NiTMapBase, IsKeysEqual), char, unsigned, unsigned>(m2, key, f->key)) {
+                        if (VC<SlotOf(NiTMapBase, IsKeysEqual), char, unsigned, unsigned>(tableRec, key, f->key)) {
                             found = true;
                             break;
                         }  // class: GUESS (confidence: medium) (read, not recorded)
@@ -776,22 +777,22 @@ void TESWorldSpace::AddMultiBoundRef(TESObjectREFR* ref /* src: GUESS (high) */)
                     if (found) {
                         f->val = nl;
                     } else {
-                        Node* n /* src: GUESS (low) */ = CallSlot<Node*>(&NiTMapBase_vtbl::NewItem, m2);  // class: GUESS (confidence: medium) (read, not recorded)
-                        VC<SlotOf(NiTMapBase, SetValue), void, void*, unsigned, void*>(m2, n, key, nl);  // class: GUESS (confidence: medium) (read, not recorded)
-                        n->next = ((Node**)m2->unk10)[i2];
-                        ((Node**)m2->unk10)[i2] = n;
-                        ++m2->unk18;
+                        Node* n /* src: GUESS (low) */ = CallSlot<Node*>(&NiTMapBase_vtbl::NewItem, tableRec);  // class: GUESS (confidence: medium) (read, not recorded)
+                        VC<SlotOf(NiTMapBase, SetValue), void, void*, unsigned, void*>(tableRec, n, key, nl);  // class: GUESS (confidence: medium) (read, not recorded)
+                        n->next = ((Node**)tableRec->unk10)[slotIndex];
+                        ((Node**)tableRec->unk10)[slotIndex] = n;
+                        ++tableRec->unk18;
                     }
                     list = nl;
                 }
                 if (list->unk00) {
-                    Struct_14030efb0_list* n2 /* src: GUESS (low) */ = (Struct_14030efb0_list*)MMAlloc(0x10);
-                    if (n2) {
-                        n2->unk00 = list->unk00;
-                        n2->unk08 = 0;
+                    Struct_14030efb0_list* spareLink /* src: GUESS (low) */ = (Struct_14030efb0_list*)MMAlloc(0x10);
+                    if (spareLink) {
+                        spareLink->unk00 = list->unk00;
+                        spareLink->unk08 = 0;
                     }
-                    n2->unk08 = list->unk08;
-                    list->unk08 = n2;
+                    spareLink->unk08 = list->unk08;
+                    list->unk08 = spareLink;
                 }
                 list->unk00 = ref;
             }
@@ -845,6 +846,7 @@ TESObjectCELL* TESWorldSpace::GetSkyCell() {
 }
 
 // sub_14030f620  name: TESWorldSpace::CreatePortalGraph  // src: FO4_PDB (TESWorldSpace::CreatePortalGraph, Diaphora partial match (Same rare constant, ratio 0.550) below 0.7, agrees with candidate rank 1+Haiku, and the LE name triangle closes (SE -> LE -> FO4 by Bethesda name))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14030f620: lazy-initializes the cell's BSPortalGraph, multi-bound maps, and portal/multibound root nodes.
 BSPortalGraph* TESWorldSpace::CreatePortalGraph() {
     SKD_FN(14030f620);
@@ -861,23 +863,23 @@ BSPortalGraph* TESWorldSpace::CreatePortalGraph() {
         *(Map1**)&this->multiboundRefMap = new Map1();
         *(Map2**)&this->refMultiboundMap = new Map2();
 
-        char* n1 = (char*)new Node_14030f620();  // src: GUESS (medium)
-        assign_ref((char**)&this->multiBoundNode, n1);
+        char* multiHolder = (char*)new Node_14030f620();  // src: GUESS (medium)
+        assign_ref((char**)&this->multiBoundNode, multiHolder);
         {
-            FixedStr s1("MultiBoundNode Node");
-            NiObjectNET_SetName((char*)this->multiBoundNode, &s1);
+            FixedStr multiLabel("MultiBoundNode Node");
+            NiObjectNET_SetName((char*)this->multiBoundNode, &multiLabel);
         }
-        ShadowSceneNode* g1 = g_pMainShadowSceneNode;  // src: GUESS (medium)
-        g1->SetAt2((void*)(8), this->multiBoundNode);
+        ShadowSceneNode* shadowFirst = g_pMainShadowSceneNode;  // src: GUESS (medium)
+        shadowFirst->SetAt2((void*)(8), this->multiBoundNode);
 
-        char* n2 = (char*)new Node_14030f620();  // src: GUESS (medium)
-        assign_ref((char**)&this->portalSharedNode, n2);
+        char* sharedHolder = (char*)new Node_14030f620();  // src: GUESS (medium)
+        assign_ref((char**)&this->portalSharedNode, sharedHolder);
         {
-            FixedStr s2("Portal-shared Node");
-            NiObjectNET_SetName((char*)this->portalSharedNode, &s2);
+            FixedStr sharedLabel("Portal-shared Node");
+            NiObjectNET_SetName((char*)this->portalSharedNode, &sharedLabel);
         }
-        ShadowSceneNode* g2 = g_pMainShadowSceneNode;  // src: GUESS (medium)
-        g2->SetAt2((void*)(9), this->portalSharedNode);
+        ShadowSceneNode* shadowSecond = g_pMainShadowSceneNode;  // src: GUESS (medium)
+        shadowSecond->SetAt2((void*)(9), this->portalSharedNode);
 
         assign_ref((char**)&this->portalGraph->portalSharedNode, (char*)this->portalSharedNode);
     }
@@ -985,14 +987,15 @@ TESObjectCELL* TESWorldSpace::GetPersistentCell() {
 }
 
 // sub_14030e0c0  name: TESWorldSpace::GetWorldMapData  // src: FO4_PDB (order: between 14030e090 and 14030e100; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 54, here 54)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14030e0c0: walks the mount/parent chain (+0x158 while bit 2 of +0xA2 is set) and returns +0x188.
 void* TESWorldSpace::GetWorldMapData() {
     SKD_FN(14030e0c0);
-    Obj* a1 = (Obj*)this;
-    while (a1->GetParent()) {
-        a1 = a1->GetParent();
+    Obj* chainTop = (Obj*)this;
+    while (chainTop->GetParent()) {
+        chainTop = chainTop->GetParent();
     }
-    return ((Struct_14030e0c0_a1*)a1)->unk188;
+    return ((Struct_14030e0c0_a1*)chainTop)->unk188;
 }
 
 // sub_14030e320  name: TESWorldSpace::TESObject  // src: GUESS (confidence: low) (constructor-style init zeroing fields, embedded TESModel at +0x30, default float values)
@@ -1109,15 +1112,16 @@ bool TESWorldSpace::IsFixedRef(TESObjectREFR* self) {
 }
 
 // sub_140310800  name: TESWorldSpace::RemovePersistentRef  // src: FO4_PDB (TESWorldSpace::RemovePersistentRef; confidence: medium; stands at the same place in 1 paired function; size 1.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void TESWorldSpace::RemovePersistentRef(char* b) {
     SKD_FN(140310800);
     char* a = (char*)this;
     if ((unsigned long long)(unsigned long long)(b) == 0) {
         return;
     }
-    char* t1 = *(char**)(a + 0x88);
-    if ((unsigned long long)(unsigned long long)(t1) != 0) {
-        ((void (*)(char*))TESObjectCELL_RemoveReference_bfe20)(t1);
+    char* entryHolder = *(char**)(a + 0x88);
+    if ((unsigned long long)(unsigned long long)(entryHolder) != 0) {
+        ((void (*)(char*))TESObjectCELL_RemoveReference_bfe20)(entryHolder);
         return;
     }
     return;

@@ -26,6 +26,7 @@ struct KeyData {
 }
 
 // sub_140f62a10  name: NiColorInterpolator::Collapse  // src: COMMONLIB (vtable slot 0x31: void Collapse() override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f62a10: collapse constant 4-float key data into inline value at +0x18 and release +0x28
 void NiColorInterpolator::Collapse() {
     SKD_FN(140f62a10);
@@ -61,13 +62,13 @@ void NiColorInterpolator::Collapse() {
 
         bool allSame = true;  // src: GUESS (medium) (set false on first mismatch)
         unsigned int i = 1;  // src: GUESS (medium) (key loop index)
-        float f3 = f[3];  // src: GUESS (low) (component of first key)
-        float f2 = f[2];  // src: GUESS (low) (component of first key)
-        float f1 = f[1];  // src: GUESS (low) (component of first key)
-        float f0 = f[0];  // src: GUESS (low) (component of first key)
+        float keyRed = f[3];  // src: GUESS (low) (component of first key)
+        float keyGreen = f[2];  // src: GUESS (low) (component of first key)
+        float keyBlue = f[1];  // src: GUESS (low) (component of first key)
+        float keyAlpha = f[0];  // src: GUESS (low) (component of first key)
         while (i < numKeys) {
             const float* k = (const float*)(keys + (unsigned int)keySize * i + 4);  // src: GUESS (medium) (value of key i)
-            bool eq = (f0 == k[0]) && (f1 == k[1]) && (f2 == k[2]) && (f3 == k[3]);  // src: GUESS (medium) (key i equals first key)
+            bool eq = (keyAlpha == k[0]) && (keyBlue == k[1]) && (keyGreen == k[2]) && (keyRed == k[3]);  // src: GUESS (medium) (key i equals first key)
             allSame = eq ? allSame : false;
             ++i;
             if (!allSame)

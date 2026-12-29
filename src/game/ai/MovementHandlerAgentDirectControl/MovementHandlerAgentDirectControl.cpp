@@ -236,6 +236,7 @@ void MovementHandlerAgentDirectControl::RefreshCachedAgentState() {
 }
 
 // sub_1407a2bc0  name: MovementHandlerAgentDirectControl::UpdateSmallDelta  // src: LE_MAP (?UpdateSmallDelta@MovementHandlerAgentDirectControl@@UAEXAAUMovementHandlerAgentUpdateDataSmallDelta@@@Z, matched by vtable slot 0x2 of MovementHandlerAgentDirectControl (+0x18))
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1407a2bc0: lock a1+0x38, update interpolated vec state, fill a2 outputs, unlock on scope exit.
 void MovementHandlerAgentDirectControl::UpdateSmallDelta(Struct_1407a2bc0* io /* src: GUESS (medium) */) {
     SKD_FN(1407a2bc0);
@@ -244,20 +245,20 @@ void MovementHandlerAgentDirectControl::UpdateSmallDelta(Struct_1407a2bc0* io /*
     BSReadWriteLock_LockForRead((unsigned*)&self->unk38);
     Unlock g{(char*)&self->unk38};
     float dir[3];  // src: GUESS (medium)
-    // splitlocal_fix: retail stack record rsp+0x38..0x64 {v16 +0x0, v17 +0x28} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x38..0x64 {outRecord +0x0, v17 +0x28} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v16[0x8 + 0x30];
     using slf_v16_t0 = unsigned long long[5];
-    slf_v16_t0& v16 = *reinterpret_cast<slf_v16_t0*>(slf_v16 + 0x8 + 0x0);
-    static_assert(sizeof(slf_v16_t0) <= 0x28, "splitlocal_fix: v16 overruns its retail slot");
+    slf_v16_t0& outRecord = *reinterpret_cast<slf_v16_t0*>(slf_v16 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v16_t0) <= 0x28, "splitlocal_fix: outRecord overruns its retail slot");
     using slf_v16_t1 = volatile int;
     slf_v16_t1& v17 = *reinterpret_cast<slf_v16_t1*>(slf_v16 + 0x8 + 0x28);
     static_assert(sizeof(slf_v16_t1) <= 0x4, "splitlocal_fix: v17 overruns its retail slot");
-    unsigned long long* cursor = v16;  // src: GUESS (low)
+    unsigned long long* cursor = outRecord;  // src: GUESS (low)
     int count = 5;  // src: GUESS (low)
     do { *cursor++ = 0; } while (--count);
     v17 = 0;
     void* owner = *(void**)((char*)self - 8);  // src: GUESS (medium)
-    if ((*(bool (**)(void*, void*))(*(char**)owner + 0x40))(owner, v16)) {
+    if ((*(bool (**)(void*, void*))(*(char**)owner + 0x40))(owner, outRecord)) {
         float dt = ((Struct_1407a2bc0_unk00*)io->unk00)->unk6C;  // src: GUESS (medium)
         RampValueAndDecrementTimer_NiPoint3(&this->_refCount, &self->unk40, &self->unk24, dt);
         float timeLeft = this->unk28;  // src: GUESS (medium)
@@ -284,12 +285,12 @@ void MovementHandlerAgentDirectControl::UpdateSmallDelta(Struct_1407a2bc0* io /*
         dir[0] = dir[0] * scale;
         dir[1] = dir[1] * scale;
         dir[2] = dir[2] * scale;
-        float dot = MovementUtils_DenormalizeRotationSpeed(dir, v16);  // src: GUESS (low)
+        float dot = MovementUtils_DenormalizeRotationSpeed(dir, outRecord);  // src: GUESS (low)
         ((Struct_1407a2bc0_unk08*)io->unk08)->unk0C = dot;
         int i = 0;
         do {
             char* outBase = (char*)io->unk08;  // src: GUESS (low)
-            float val = sub_14120f6f0(((float*)(((char*)self) + 0x18))[i], v16);  // src: GUESS (low)
+            float val = sub_14120f6f0(((float*)(((char*)self) + 0x18))[i], outRecord);  // src: GUESS (low)
             *(float*)(outBase + i * 4 + 0x10) = val;
             i++;
         } while (i < 3);
@@ -336,14 +337,14 @@ void* MovementHandlerAgentDirectControl::GetAgentType_1407a2b00() {
 
 // sub_1407a2f40  name: MovementHandlerAgentDirectControl::SetMovementSpeed  // src: FO4_PDB (order: between 1407a2ec0 and 1407a2fa0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 79, here 90)
 // Sets float fields at +0x2c/+0x64, clears int at +0x40, and calls lock helpers on this+0x50.
-void MovementHandlerAgentDirectControl::SetMovementSpeed(float a2) {
+void MovementHandlerAgentDirectControl::SetMovementSpeed(float speed /* src: GUESS (high) */) {
     SKD_FN(1407a2f40);
     Struct_1407a2f40_self* self = (Struct_1407a2f40_self*)this;
     try {
         clib::BSReadWriteLock* p = (clib::BSReadWriteLock*)&self->unk50;
         BSReadWriteLock_LockForWrite(p);
-        self->unk2C = a2;
-        self->unk64 = a2;
+        self->unk2C = speed;
+        self->unk64 = speed;
         self->unk40 = 0;
         if (p)
             BSReadWriteLock_UnlockForWrite(p);
@@ -353,26 +354,27 @@ void MovementHandlerAgentDirectControl::SetMovementSpeed(float a2) {
 }
 
 // sub_1407a3020  name: MovementHandlerAgentDirectControl::RampToMovementDirection  // src: FO4_PDB (order: between 1407a2bc0 and 1407a33d0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 522, here 561)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407a3020: updates smoothed Euler angles (wraps delta into [-pi, pi]) under spinlock
 // Draft fk05 checked line by line against the retail asm (2026-11-26); it was a trap stub.
-void MovementHandlerAgentDirectControl::RampToMovementDirection(void* a2__p, float a3) {
+void MovementHandlerAgentDirectControl::RampToMovementDirection(void* a2__p, float rampTime /* src: GUESS (medium) */) {
     SKD_FN(1407a3020);
-    MovementHandlerAgentDirectControl* a1 = (MovementHandlerAgentDirectControl*)this;
-    const Vec3* a2 = (const Vec3*)a2__p;
-    SpinLockGuard guard((char*)&a1->lock);
-    if (!(a3 >= 0.0099999998f)) {
-        SetImmediate((char*)a1, a2);
+    MovementHandlerAgentDirectControl* handler = (MovementHandlerAgentDirectControl*)this;
+    const Vec3* direction = (const Vec3*)a2__p;
+    SpinLockGuard guard((char*)&handler->lock);
+    if (!(rampTime >= 0.0099999998f)) {
+        SetImmediate((char*)handler, direction);
     } else {
-        float dx = WrapAngleDelta(a2->x - a1->stateMovementDirectionEulerX);
-        float dy = WrapAngleDelta(a2->y - a1->stateMovementDirectionEulerY);
-        float dz = WrapAngleDelta(a2->z - a1->unk28);
+        float dx = WrapAngleDelta(direction->x - handler->stateMovementDirectionEulerX);
+        float dy = WrapAngleDelta(direction->y - handler->stateMovementDirectionEulerY);
+        float dz = WrapAngleDelta(direction->z - handler->unk28);
 
-        Vec3* dst = (Vec3*)&a1->targetMovementDirectionEuler;
-        *dst = *(const Vec3*)&a1->stateMovementDirectionEulerX;
+        Vec3* dst = (Vec3*)&handler->targetMovementDirectionEuler;
+        *dst = *(const Vec3*)&handler->stateMovementDirectionEulerX;
         dst->x += dx;
         dst->y += dy;
         dst->z += dz;
-        (*(float*)&a1->stateMovementDirectionEulerTimeLeft) = a3;
+        (*(float*)&handler->stateMovementDirectionEulerTimeLeft) = rampTime;
     }
 }
 
@@ -401,23 +403,23 @@ void MovementHandlerAgentDirectControl::RampToMovementSpeed(float value /* src: 
 
 // sub_1407a3300  name: MovementHandlerAgentDirectControl::RampToRotationSpeed  // src: FO4_PDB (order: between 1407a2bc0 and 1407a33d0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 119, here 188)
 // Set target 3D vector with lock guard
-void MovementHandlerAgentDirectControl::RampToRotationSpeed(const uint32_t* a2, float value /* src: GUESS (low) */) {
+void MovementHandlerAgentDirectControl::RampToRotationSpeed(const uint32_t* multiplier /* src: GUESS (medium) */, float value /* src: GUESS (low) */) {
     SKD_FN(1407a3300);
     MovementHandlerAgentDirectControl* object /* src: GUESS (low) */ = (MovementHandlerAgentDirectControl*)this;
     ReadWriteLockGuard outerGuard(((char*)&object->lock));
     if (value < 0.01f) {
         ReadWriteLockGuard innerGuard(((char*)&object->lock));
-        (*(unsigned int*)&object->stateMovementRotationSpeedMult.x) = a2[0];
-        (*(unsigned int*)&object->stateMovementRotationSpeedMult.y) = a2[1];
-        (*(unsigned int*)&object->stateMovementRotationSpeedMult.z) = a2[2];
-        (*(unsigned int*)&object->targetMovementRotationSpeedMult.x) = a2[0];
-        (*(unsigned int*)&object->targetMovementRotationSpeedMult.y) = a2[1];
-        (*(unsigned int*)&object->targetMovementRotationSpeedMult.z) = a2[2];
+        (*(unsigned int*)&object->stateMovementRotationSpeedMult.x) = multiplier[0];
+        (*(unsigned int*)&object->stateMovementRotationSpeedMult.y) = multiplier[1];
+        (*(unsigned int*)&object->stateMovementRotationSpeedMult.z) = multiplier[2];
+        (*(unsigned int*)&object->targetMovementRotationSpeedMult.x) = multiplier[0];
+        (*(unsigned int*)&object->targetMovementRotationSpeedMult.y) = multiplier[1];
+        (*(unsigned int*)&object->targetMovementRotationSpeedMult.z) = multiplier[2];
         (*(float*)&object->stateMovementRotationSpeedMultTimeLeft) = 0.0f;
     } else {
-        (*(unsigned int*)&object->targetMovementRotationSpeedMult.x) = a2[0];
-        (*(unsigned int*)&object->targetMovementRotationSpeedMult.y) = a2[1];
-        (*(unsigned int*)&object->targetMovementRotationSpeedMult.z) = a2[2];
+        (*(unsigned int*)&object->targetMovementRotationSpeedMult.x) = multiplier[0];
+        (*(unsigned int*)&object->targetMovementRotationSpeedMult.y) = multiplier[1];
+        (*(unsigned int*)&object->targetMovementRotationSpeedMult.z) = multiplier[2];
         (*(float*)&object->stateMovementRotationSpeedMultTimeLeft) = value;
     }
 }

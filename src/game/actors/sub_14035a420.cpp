@@ -36,9 +36,9 @@ extern "C" void* DAT_1431dfb70;
 extern "C" unsigned DAT_14369a278;
 extern "C" char str_14183e408[];
 
-extern "C" char sub_14035a420(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* p3 /* src: GUESS (low) */, TESObjectREFR* p4 /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unused7 /* src: GUESS (low) */, int* offset /* src: GUESS (medium) */) {
+extern "C" char sub_14035a420(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* targetRef /* src: GUESS (low) */, TESObjectREFR* sourceRef /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unused7 /* src: GUESS (low) */, int* offset /* src: GUESS (medium) */) {
     Struct_14035a420_foundObj* foundObj = 0;  // src: GUESS (medium) (out-param of sub_140344ca0)
-    if (!Script_ParseParameters(self, (char*)data, offset, p3, p4, script, ctx, &foundObj) || !foundObj)
+    if (!Script_ParseParameters(self, (char*)data, offset, targetRef, sourceRef, script, ctx, &foundObj) || !foundObj)
         return 0;
     g_pPlayer->UnlockWord(foundObj);  // retail 0x14035a45e: rdx = v11 (found obj)
     if (((char*)((char**)__readgsqword(0x58))[g_tls_index])[0x600]) {

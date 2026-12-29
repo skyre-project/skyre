@@ -946,6 +946,7 @@ bhkSphereShape* MemoryManager::AllocTaggedObject0x28() {
 }
 
 // sub_1415bb9b0  name: MemoryManager::Shutdown  // src: GUESS (confidence: medium) (tears down many global arrays, vectors, and refcounted objects; calls MemoryManager::Deallocate and )
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1415bb9b0: shuts down and frees subsystem globals, arrays, vectors, and refcounted objects
 // static
 void MemoryManager::Shutdown_1415bb9b0() {
@@ -1067,11 +1068,11 @@ void MemoryManager::Shutdown_1415bb9b0() {
     for (uint32_t slotLimit = g_MemoryManager_Shutdown_bb9b0_count; slotIdx < slotLimit; ++slotIdx) {  // src: GUESS (medium)
         Slot18* slot = (Slot18*)g_MemoryManager_Shutdown_bb9b0_pSlot18[slotIdx];  // src: GUESS (medium)
         if (slot) {
-            Opaque_1415bb9b0_p0* p0 = (Opaque_1415bb9b0_p0*)slot->p0;
+            Opaque_1415bb9b0_p0* block = (Opaque_1415bb9b0_p0*)slot->p0;
             if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
                 (*(MemoryManager*)&MemoryManager_Instance_cbuffer).OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
             }
-            (*(MemoryManager*)&MemoryManager_Instance_cbuffer).Deallocate(p0, false);
+            (*(MemoryManager*)&MemoryManager_Instance_cbuffer).Deallocate(block, false);
             delete slot;
             slotLimit = g_MemoryManager_Shutdown_bb9b0_count;
         }
@@ -1227,12 +1228,13 @@ bool MemoryManager::QPoolExists(unsigned int limit /* src: GUESS (low) */) {
 }
 
 // sub_140cdd6b0  name: MemoryManager::CleanPools  // src: FO4_PDB (MemoryManager::CleanPools; confidence: high; stands at the same place in 3 paired functions; size 1.0)
+// locals: src: GUESS (confidence: high) (named from their use)
 void MemoryManager::CleanPools() {
     SKD_FN(140cdd6b0);
     char* a = (char*)this;
-    char* t1 = *(char**)(a + 0x430);
-    if ((unsigned long long)(unsigned long long)(t1) != 0) {
-        ((void (*)(char*))BSSmallBlockAllocator_RequestDecommit)(t1);
+    char* allocator = *(char**)(a + 0x430);
+    if ((unsigned long long)(unsigned long long)(allocator) != 0) {
+        ((void (*)(char*))BSSmallBlockAllocator_RequestDecommit)(allocator);
         return;
     }
     return;

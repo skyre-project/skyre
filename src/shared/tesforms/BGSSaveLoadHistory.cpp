@@ -296,23 +296,24 @@ int BGSSaveLoadHistory::AppendFormatted(const char* fmt /* src: GUESS (high) */,
 }
 
 // sub_14061fef0  name: BGSSaveLoadHistory::SwapEntries  // src: GUESS (confidence: low) (swaps u64 at +0x00 and u32s at +0x08/+0x10 between two records; pure exchange helper)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Swaps the +0x10 (u32), +0x08 (u32), and +0x00 (u64) fields of two structures.
 void BGSSaveLoadHistory::SwapEntries(void* a2__p) {
     SKD_FN(14061fef0);
-    Struct_14061fef0_a1* a1 = (Struct_14061fef0_a1*)this;
-    Struct_14061fef0_a1* a2 = (Struct_14061fef0_a1*)a2__p;
-    uint32_t t10 = a2->unk10;
-    a2->unk10 = a1->unk10;
-    a1->unk10 = t10;
+    Struct_14061fef0_a1* entryA = (Struct_14061fef0_a1*)this;
+    Struct_14061fef0_a1* entryB = (Struct_14061fef0_a1*)a2__p;
+    uint32_t savedStamp = entryB->unk10;
+    entryB->unk10 = entryA->unk10;
+    entryA->unk10 = savedStamp;
 
-    uint32_t t08 = a2->unk08;
-    a2->unk08 = a1->unk08;
-    a1->unk08 = t08;
+    uint32_t savedIndex = entryB->unk08;
+    entryB->unk08 = entryA->unk08;
+    entryA->unk08 = savedIndex;
 
-    uint64_t t00_a1 = a1->unk00;
-    uint64_t t00_a2 = a2->unk00;
-    a2->unk00 = t00_a1;
-    a1->unk00 = t00_a2;
+    uint64_t t00_a1 = entryA->unk00;
+    uint64_t t00_a2 = entryB->unk00;
+    entryB->unk00 = t00_a1;
+    entryA->unk00 = t00_a2;
 }
 
 // sub_140620040  name: BGSSaveLoadHistory::~BGSSaveLoadHistory  // src: FO4_PDB (??1BGSSaveLoadHistory@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: low: score 7.6, 2.2 above the next one)

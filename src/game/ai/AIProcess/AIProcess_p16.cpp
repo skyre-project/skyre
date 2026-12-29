@@ -264,6 +264,7 @@ struct TESActionData : BGSActionData {
 }
 
 // sub_1406e9350  name: AIProcess::CreateFollowforEscort  // src: FO4_PDB (order: between 1406e8440 and 1406e9670; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 526, here 781)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406e9350 -- hand a follower/escort package to the actor referenced by self+0x114: when it
 //   resolves to an Actor other than `actor` and the player, (optionally stop `actor`'s combat via
 //   vfunc +0x6f0), create a new package (sub_140496a80(1)) copied from the procedure data
@@ -301,8 +302,8 @@ void AIProcess::CreateFollowforEscort(Actor* actor /* src: GUESS (medium) */, TE
     *(int*)&proc->dateLastProcessed = (((g_ProcessLists_UpdateProcessLists_int_2 << 4) | g_ProcessLists_UpdateProcessLists_int) << 9) | (int)g_ProcessLists_UpdateProcessLists_flag;  // src: GUESS (confidence: medium) (read off the code: member none)
     TESPackage* cur = proc->currentPackage.package;  // src: GUESS (medium) -- current package
     if (cur && !TESPackage_GetIsCreated(cur)) {
-        RefPtr r2;  // src: GUESS (low)
-        BSPointerHandleManagerInterface_GetSmartPointer(&proc->target, (Struct_14017be10*)&r2);
+        RefPtr targetGuard;  // src: GUESS (low)
+        BSPointerHandleManagerInterface_GetSmartPointer(&proc->target, (Struct_14017be10*)&targetGuard);
         ProcFlags f = *(ProcFlags*)&proc->lowProcessFlags;  // src: GUESS (low) -- process flag bits
         unsigned h = proc->target;  // src: GUESS (low)
         ExtraDataList_SetPackageExtra(&t->extraList, proc->currentPackage.package, proc->currentPackage.currentProcedureIndex, &h, f.b1, f.b0, f.b5);

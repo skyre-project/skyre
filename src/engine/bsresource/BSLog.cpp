@@ -245,6 +245,7 @@ char BSLog::WriteEntry(const char* msg /* src: GUESS (medium) */, unsigned char 
 }
 
 // sub_140ffa3f0  name: BSLog::WriteData  // src: FO4_PDB (order: between 140ffa1a0 and 140ffaba0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 484, here 468)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Buffer write/commit helper: optional commit path (a4) or ring-buffer write of a3 bytes from a2 into a1.
 char BSLog::WriteData(char* input /* src: GUESS (medium) */, unsigned int size /* src: GUESS (medium) */, bool commit /* src: GUESS (medium) */) {
     SKD_FN(140ffa3f0);
@@ -287,9 +288,9 @@ char BSLog::WriteData(char* input /* src: GUESS (medium) */, unsigned int size /
                 bufSize = self->bufferSizeC;
             }
         } else {
-            char ok1 = BSLog_FlushBufferToFile((ScriptLogRingBuffer*)self, bufSize, 0);  // src: GUESS (low)
+            char flushOk = BSLog_FlushBufferToFile((ScriptLogRingBuffer*)self, bufSize, 0);  // src: GUESS (low)
             unsigned int overflow = count - self->bufferSizeC;  // src: GUESS (low)
-            if (ok1 && WriteToFile_fad10(&self->unk48, cursor, overflow)) {
+            if (flushOk && WriteToFile_fad10(&self->unk48, cursor, overflow)) {
                 ok = 1;
             } else {
                 ok = 0;

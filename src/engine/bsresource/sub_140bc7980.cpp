@@ -90,12 +90,13 @@ struct Out36 {
 typedef bool (*VF50)(void*, void*);
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned sub_140bc7980(Struct_140bc7980_mgr* mgr /* src: GUESS (medium) (offset 0x160 pool, 0x168 handle table) */,
                                   Opaque_140bc7980_target* target /* src: GUESS (medium) (may be null, passed on as result source) */,
                                   BSResourceCacheEntry* slot /* src: GUESS (medium) (+0xC state word, +0x10 handle, +0x20 ref) */,
                                   Struct_140bc6940** cur /* src: GUESS (medium) (slot currently published here) */,
                                   Struct_140546ee0* ctx /* src: GUESS (low) (forwarded to sub_140bc4800) */) {
-    Opaque_140bc7980_target* v6 = target;
+    Opaque_140bc7980_target* currentTarget = target;
     int state = slot->refCount;  // src: GUESS (medium) (status word read from slot)
     unsigned r = 0;
     unsigned spins = 0;  // src: GUESS (medium) (spin counter before Sleep backoff)
@@ -118,17 +119,17 @@ extern "C" unsigned sub_140bc7980(Struct_140bc7980_mgr* mgr /* src: GUESS (mediu
                     Sleep(0);
                 }
                 state = slot->refCount;
-                v6 = target;
+                currentTarget = target;
             }
             _ReadWriteBarrier();
         }
         {
-            RC* v12 = (RC*)slot->stream;
-            RC* v13 = g.p;
-            if (v13 != v12) {
-                if (v13) addref(v13);
-                slot->stream = v13;
-                if (v12) release(v12);
+            RC* oldStream = (RC*)slot->stream;
+            RC* newStream = g.p;
+            if (newStream != oldStream) {
+                if (newStream) addref(newStream);
+                slot->stream = newStream;
+                if (oldStream) release(oldStream);
             }
         }
         if (!g.p) {
@@ -141,28 +142,28 @@ extern "C" unsigned sub_140bc7980(Struct_140bc7980_mgr* mgr /* src: GUESS (mediu
         claimWord = (state & 0x7FFFFFF) | 0xA0000000;
         {
             int cmp = state & 0x7FFFFFFF;
-            int v21 = _InterlockedCompareExchange((volatile long*)&slot->refCount, claimWord, cmp);
-            bool ok = (cmp == v21);
-            state = v21;
+            int casObserved = _InterlockedCompareExchange((volatile long*)&slot->refCount, claimWord, cmp);
+            bool ok = (cmp == casObserved);
+            state = casObserved;
             if (ok) break;
         }
     }
     {
-        Out36 v36;
+        Out36 nameHolder;
         u64 prevHandle = (u64)slot->unk10;  // src: GUESS (medium) (handle previously held by slot)
         if (prevHandle) {
             slot->unk10 = 0;
             u64 poolBase = (u64)((Struct_140bc7980_mgr_2*)mgr)->unk168;  // src: GUESS (medium) (handle table base)
             if (prevHandle >= poolBase && prevHandle < poolBase + 0x6000) {
                 BSFixedString_Release((void*)&((Struct_140546ee0*)prevHandle)->unk10);
-                unsigned v24 = 0;
-                u64 v25 = poolBase + 8ull * (unsigned)_InterlockedExchangeAdd((volatile long*)&((Struct_140bc7980_unk168*)poolBase)->unk8000[0], 1);
-                while (_InterlockedCompareExchange64((volatile long long*)&((Struct_140bc7980_poolBase*)v25)->unk6000[0], prevHandle, 0)) {
+                unsigned releaseSpins = 0;
+                u64 poolSlotAddr = poolBase + 8ull * (unsigned)_InterlockedExchangeAdd((volatile long*)&((Struct_140bc7980_unk168*)poolBase)->unk8000[0], 1);
+                while (_InterlockedCompareExchange64((volatile long long*)&((Struct_140bc7980_poolBase*)poolSlotAddr)->unk6000[0], prevHandle, 0)) {
                     unsigned long s;
-                    if (v24 >= 0x2710)
+                    if (releaseSpins >= 0x2710)
                         s = 1;
                     else {
-                        ++v24;
+                        ++releaseSpins;
                         s = 0;
                     }
                     Sleep(s);
@@ -170,24 +171,24 @@ extern "C" unsigned sub_140bc7980(Struct_140bc7980_mgr* mgr /* src: GUESS (mediu
                 _mm_mfence();
             }
         }
-        void* v27 = target;
-        if (!target && ((bool (*)(void*, void*))(*(const BSResource__Stream_vtbl**)g.p)->DoGetName)(g.p, &v36.v))  // class: RECORDED (receiver seen in the original game)
-            v27 = v36.v;
-        BShkbHkxDB_DBTraits_Create(&g.p, v27, ctx, &slot->havokObject, &slot->unk10);
-        unsigned v28 = 0x38000000;
+        void* resolvedTarget = target;
+        if (!target && ((bool (*)(void*, void*))(*(const BSResource__Stream_vtbl**)g.p)->DoGetName)(g.p, &nameHolder.v))  // class: RECORDED (receiver seen in the original game)
+            resolvedTarget = nameHolder.v;
+        BShkbHkxDB_DBTraits_Create(&g.p, resolvedTarget, ctx, &slot->havokObject, &slot->unk10);
+        unsigned finalState = 0x38000000;
         if (((stateBits - 0x10000000) & 0xEFFFFFFF) != 0)
-            v28 = 0x30000000;
-        unsigned v29, vv = claimWord;
+            finalState = 0x30000000;
+        unsigned priorState, vv = claimWord;
         do {
-            v29 = vv;
-            vv = _InterlockedCompareExchange((volatile long*)&slot->refCount, v28 | (vv & 0x7FFFFFF), vv);
-        } while (vv != v29);
+            priorState = vv;
+            vv = _InterlockedCompareExchange((volatile long*)&slot->refCount, finalState | (vv & 0x7FFFFFF), vv);
+        } while (vv != priorState);
     }
 L42: {
-    Struct_140bc6940* v30 = *cur;  // src: GUESS (confidence: low) (read off the code: v30 -> Struct_140bc6940)
-    if ((void*)slot != v30) {
+    Struct_140bc6940* previousCurrent = *cur;  // src: GUESS (confidence: low) (read off the code: previousCurrent -> Struct_140bc6940)
+    if ((void*)slot != previousCurrent) {
         *(void**)cur = slot;
-        BSResource_DecRefAndRelease(v30);
+        BSResource_DecRefAndRelease(previousCurrent);
     }
 }
     return r;

@@ -15,13 +15,13 @@ static_assert(sizeof(Struct_140be37e0_self) == 0x10, "Struct_140be37e0_self layo
 
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" long long sub_140be37e0(Struct_140be37e0_self* self /* src: GUESS (low) */, unsigned int a2 /* src: GUESS (medium) */) {
+extern "C" long long sub_140be37e0(Struct_140be37e0_self* self /* src: GUESS (low) */, unsigned int defaultValue /* src: GUESS (medium) */) {
     try {
-        unsigned int width = self->unk08;  // src: GUESS (medium) 16-bit field at +8, 0xFFFF means "keep a2"
+        unsigned int width = self->unk08;  // src: GUESS (medium) 16-bit field at +8, 0xFFFF means "keep defaultValue"
         char* target = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium) per-thread object at TLS +0x58
         if ((unsigned short)width != 0xFFFF)
-            a2 = width;
-        return (*(long long (**)(void*, void*, unsigned int))(*(char**)target + 0x10))(target, self, a2);
+            defaultValue = width;
+        return (*(long long (**)(void*, void*, unsigned int))(*(char**)target + 0x10))(target, self, defaultValue);
     } catch (...) {
         throw;
     }

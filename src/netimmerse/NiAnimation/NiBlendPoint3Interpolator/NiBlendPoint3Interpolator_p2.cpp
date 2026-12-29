@@ -44,6 +44,7 @@ unsigned char NiBlendPoint3Interpolator::CopyMembers(NiBlendPoint3Interpolator* 
 }
 
 // sub_140f74110  name: NiBlendPoint3Interpolator::StoreSingleValue  // src: FO4_PDB (NiBlendPoint3Interpolator::StoreSingleValue, Diaphora partial match (Same rare KOKA hash, ratio 0.842), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f74110 -- NiBlendPoint3Interpolator single-interpolator Update(time, target, out): fixed time +0x34 when flag 1
 // (+0x18) is set, else the incoming time; -FLT_MAX = no value. The child (+0x28, vfunc 0x138) is updated into the cached
 // point (+0x48) and that is copied to *out; on failure both get the invalid point DAT_1420cf2c0..c8.
@@ -65,10 +66,10 @@ char NiBlendPoint3Interpolator::StoreSingleValue(float time /* src: GUESS (mediu
         return 1;
     }
     this->point3Value.x = NiInterpolator_INVALID_POINT3;
-    unsigned v8 /* src: GUESS (low) */ = *(unsigned*)&this->point3Value.x;
+    unsigned invalidBits /* src: GUESS (low) */ = *(unsigned*)&this->point3Value.x;
     this->point3Value.y = g_NiBlendPoint3Interpolator_Update3_float;
     this->point3Value.z = g_NiBlendPoint3Interpolator_Update3_float_2;
-    out[0] = v8;
+    out[0] = invalidBits;
     out[1] = *(unsigned*)&this->point3Value.y;
     out[2] = *(unsigned*)&this->point3Value.z;
     return 0;

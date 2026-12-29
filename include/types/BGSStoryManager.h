@@ -43,7 +43,7 @@ struct BGSStoryManager : public BSTSingletonSDM {
     SKD_METHOD long long AddLogEntry(int aeType /* name src: FO4_PDB */, int* apEvent /* name src: FO4_PDB */, TESForm* apForm /* name src: FO4_PDB */, long long apParentForm /* name src: FO4_PDB */, char abConsumedEvent /* name src: FO4_PDB */, float afTimePassed /* name src: FO4_PDB */, float afTimeUntilReset /* name src: FO4_PDB */);     // sub_1405346c0
     SKD_METHOD long long AddEventNode(long long registeredEvent /* src: GUESS (medium) */, BGSStoryManagerEventNode* eventNode /* src: GUESS (medium) */);      // sub_140534ae0
     SKD_METHOD void Destruct_1405340e0();               // sub_1405340e0
-    SKD_METHOD void GetQuestsForEvent(unsigned int* event /* src: GUESS (medium) */, long long arg3 /* src: GUESS (low) */, void* handled__p, void* outState0__p, void* outState1__p, long long arg7 /* src: GUESS (low) */); // sub_140534150
+    SKD_METHOD void GetQuestsForEvent(unsigned int* event /* src: GUESS (medium) */, long long eventTimer /* src: GUESS (low) */, void* handled__p, void* outState0__p, void* outState1__p, long long foundQuestList /* src: GUESS (low) */); // sub_140534150
     SKD_METHOD long long Revert();                      // sub_140534690
     SKD_METHOD long long RemoveEventNode(unsigned long long key); // sub_140534b50
     SKD_METHOD void ClearData();                        // sub_140534d30

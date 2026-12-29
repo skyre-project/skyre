@@ -25,8 +25,8 @@ __forceinline unsigned long long keyOf(void** n /* src: GUESS (medium) list node
 }
 }
 
-extern "C" void** sub_1405068c0(void* a1 /* src: GUESS (low) unused */, void*** listHead /* src: GUESS (high) list head pointer from *a2 */) {
-    (void)a1;
+extern "C" void** sub_1405068c0(void* ignoredOwner /* src: GUESS (low) unused */, void*** listHead /* src: GUESS (high) list head pointer from *a2 */) {
+    (void)ignoredOwner;
     void** left = *listHead;  // src: GUESS (medium) start of the current input list
     if (!left) return nullptr;
     int runSize = 1;  // src: GUESS (medium) run length being merged, doubles each pass

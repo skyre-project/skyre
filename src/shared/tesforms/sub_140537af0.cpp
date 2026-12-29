@@ -34,6 +34,7 @@ struct Table {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140537af0(Table* self) {
     uint32_t oldSize = self->size;  // src: GUESS (medium)
     Entry* oldEntries = self->entries;  // src: GUESS (medium)
@@ -72,15 +73,15 @@ extern "C" void sub_140537af0(Table* self) {
             continue;
         }
 
-        unsigned h1;  // src: GUESS (medium)
-        BSCRC32_CRC_8Bytes(&h1, cur->key);
+        unsigned keyHash;  // src: GUESS (medium)
+        BSCRC32_CRC_8Bytes(&keyHash, cur->key);
         Entry* table = self->entries;  // src: GUESS (medium)
         if (!table) {
             continue;
         }
 
         uint32_t mask = self->size - 1;  // src: GUESS (medium)
-        Entry* target = &table[h1 & mask];  // src: GUESS (medium)
+        Entry* target = &table[keyHash & mask];  // src: GUESS (medium)
         if (!target->next) {
             *(__m128i*)target = _mm_loadu_si128((const __m128i*)cur);
             target->next = self->sentinel;
@@ -105,9 +106,9 @@ extern "C" void sub_140537af0(Table* self) {
             self->freeCount = freeCnt - 1;
         }
 
-        unsigned h2;  // src: GUESS (medium)
-        BSCRC32_CRC_8Bytes(&h2, target->key);
-        Entry* head = &table[h2 & (self->size - 1)];  // src: GUESS (medium)
+        unsigned homeHash;  // src: GUESS (medium)
+        BSCRC32_CRC_8Bytes(&homeHash, target->key);
+        Entry* head = &table[homeHash & (self->size - 1)];  // src: GUESS (medium)
         if (target == head) {
             if (freeSlot) {
                 *(__m128i*)freeSlot = _mm_loadu_si128((const __m128i*)cur);

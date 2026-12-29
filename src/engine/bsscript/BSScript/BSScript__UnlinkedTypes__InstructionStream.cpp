@@ -587,44 +587,45 @@ unsigned long long BSScript__UnlinkedTypes__InstructionStream::LookupVariables(v
 }
 
 // sub_1414d7d00  name: BSScript::UnlinkedTypes::InstructionStream::BuildLinkedStreamAndClearSelf  // src: FO4_PDB (order: between 1414d79f0 and 1414d8750; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1976, here 1773)
+// locals: src: GUESS (confidence: medium) (named from their use)
 unsigned* BSScript__UnlinkedTypes__InstructionStream::BuildLinkedStreamAndClearSelf(BSScript__ByteCode__PackedInstructionStream* out /* src: GUESS (medium) */) {
     SKD_FN(1414d7d00);
     Struct_1414d7570* self /* src: GUESS (medium) */ = (Struct_1414d7570*)this;
     unsigned* tag = &core1_tlsAllocTag;
     unsigned savedTls = *tag;  // src: GUESS (high) restored before return
     *tag = 0x17;
-    int v4 = self->memberVarBitCount;
-    int v5 = self->localVarBitCount;
+    int memberBits = self->memberVarBitCount;
+    int localBits = self->localVarBitCount;
     CountInfo ci;
     ci.vtbl = vtbl_141b2d220;
     ci.a = 0;
     ci.b = 0;
     ci.c = 0;
-    ci.d = v5;
-    ci.e = v4;
+    ci.d = localBits;
+    ci.e = memberBits;
     BSScript_UnlinkedTypes_InstructionStream_ForEachInstruction(self, &ci);
     unsigned fixupCap = ci.b;  // src: GUESS (low) capacity for the fixup array
     unsigned fixupCount = ci.b;  // src: GUESS (medium) number of fixups to patch
     unsigned selBits = 1;  // src: GUESS (low) bit width of an entry index
     if (ci.b + ci.a >= 2) {
-        unsigned v7 = 1, v10 = 2, v11 = ci.b + ci.a;
+        unsigned selWidth = 1, v10 = 2, v11 = ci.b + ci.a;
         do {
-            ++v7;
+            ++selWidth;
             v11 += ci.b;
             v10 = _rotl(v10, 1);
         } while (v10 <= v11);
-        selBits = v7;
+        selBits = selWidth;
     }
-    unsigned v12 = 1;
+    unsigned widthFactor = 1;
     if (ci.b + ci.a >= 2) {
-        unsigned v9 = 2, v13 = ci.b + ci.a;
+        unsigned shiftProbe = 2, v13 = ci.b + ci.a;
         do {
-            ++v12;
+            ++widthFactor;
             v13 += ci.b;
-            v9 = _rotl(v9, 1);
-        } while (v9 <= v13);
+            shiftProbe = _rotl(shiftProbe, 1);
+        } while (shiftProbe <= v13);
     }
-    unsigned totalBits = ci.a + v12 * ci.b;  // src: GUESS (medium) total bit count of the packed stream
+    unsigned totalBits = ci.a + widthFactor * ci.b;  // src: GUESS (medium) total bit count of the packed stream
     unsigned byteCount = ((totalBits + 0x1F) >> 3) & 0x1FFFFFFC;  // src: GUESS (medium) 4-byte aligned size
     char* buf = 0;
     i64 bufBase = 0;  // src: GUESS (low)
@@ -664,18 +665,18 @@ unsigned* BSScript__UnlinkedTypes__InstructionStream::BuildLinkedStreamAndClearS
             u64 opcode = *ent & 0x3F;  // src: GUESS (high) 6-bit opcode field
             put(w, opcode, 6, 0x3F);
             int* entryPtr = ent;  // src: GUESS (low) entry pointer used after the loop
-            short v26 = 0;
-            bool do9 = false;
+            short encodedCount = 0;
+            bool hasEncodedCount = false;
             if (((*ent - 0x17) & 0xFFFFFFFD) == 0) {
-                v26 = opCount - 3;
-                do9 = true;
+                encodedCount = opCount - 3;
+                hasEncodedCount = true;
             } else if (*ent == 0x18) {
-                v26 = opCount - 2;
-                do9 = true;
+                encodedCount = opCount - 2;
+                hasEncodedCount = true;
             }
-            if (do9) {
-                u64 v27 = v26 & 0x1FF;
-                put(w, v27, 9, 0x1FF);
+            if (hasEncodedCount) {
+                u64 countBits = encodedCount & 0x1FF;
+                put(w, countBits, 9, 0x1FF);
             }
             if (opCount) {
                 do {
@@ -689,35 +690,35 @@ unsigned* BSScript__UnlinkedTypes__InstructionStream::BuildLinkedStreamAndClearS
                         opCursor = (int*)chunk->unk18;
                         chunkLeft = chunk->unk10;
                     }
-                    unsigned v30 = chunkLeft;
-                    if (opCount < chunkLeft) v30 = opCount;
-                    unsigned v31 = 0;
-                    if (v30) {
-                        unsigned v32 = opCount - 1;
+                    unsigned chunkOps = chunkLeft;
+                    if (opCount < chunkLeft) chunkOps = opCount;
+                    unsigned opIndex = 0;
+                    if (chunkOps) {
+                        unsigned lastIndex = opCount - 1;
                         do {
-                            if (v31 == v32 && (unsigned)(*entryPtr - 0x14) <= 2) {
-                                int v53 = 0;
-                                BSScript_Variable_GetInt(opCursor, &v53);
-                                int v33 = idx + v53;
-                                int v34 = w.bit + 8 * ((int)(i64)w.p - (int)bufBase);  // src: GUESS (low)
+                            if (opIndex == lastIndex && (unsigned)(*entryPtr - 0x14) <= 2) {
+                                int fixupIndex = 0;
+                                BSScript_Variable_GetInt(opCursor, &fixupIndex);
+                                int fixupTarget = idx + fixupIndex;
+                                int fixupOffset = w.bit + 8 * ((int)(i64)w.p - (int)bufBase);  // src: GUESS (low)
                                 Functor f(vtbl_1417efb40, &arr);
-                                unsigned v35 = ((unsigned int (*)(void* arr, void* functor, unsigned int cap, unsigned int elem))BSTArrayBase_AddUninitialized)(&arr.size, &f, arr.cap, 4);
-                                ((int*)arr.data)[v35] = v34;
-                                u64 v37 = (1ll << selBits) - 1;
-                                put(w, (unsigned)v37 & v33, selBits, v37);
+                                unsigned fixupSlot = ((unsigned int (*)(void* arr, void* functor, unsigned int cap, unsigned int elem))BSTArrayBase_AddUninitialized)(&arr.size, &f, arr.cap, 4);
+                                ((int*)arr.data)[fixupSlot] = fixupOffset;
+                                u64 fixupMask = (1ll << selBits) - 1;
+                                put(w, (unsigned)fixupMask & fixupTarget, selBits, fixupMask);
                                 entryPtr = ent;
                             } else {
                                 BSScript_ByteCode_Argument_WriteBitStream(&w, opCursor, self->localVarBitCount, self->memberVarBitCount);
                             }
                             if ((unsigned)(*opCursor - 1) <= 1) BSFixedString_Release(opCursor + 1);
-                            ++v31;
+                            ++opIndex;
                             opCursor += 3;
-                        } while (v31 < v30);
+                        } while (opIndex < chunkOps);
                         opCount = opCountKeep;
                     }
-                    opCount -= v30;
+                    opCount -= chunkOps;
                     opCountKeep = opCount;
-                    chunkLeft -= v30;
+                    chunkLeft -= chunkOps;
                 } while (opCount);
                 buf = (char*)bufBase;
             }
@@ -726,43 +727,43 @@ unsigned* BSScript__UnlinkedTypes__InstructionStream::BuildLinkedStreamAndClearS
             if (idx >= self->unk08) break;
         }
     }
-    u64 v38 = w.bit & 0x1F;
-    if (v38) {
-        u64 v39 = w.bit + 0x20 - v38;
-        *w.p &= ~(((1ll << (0x20 - (unsigned char)v38)) - 1) << w.bit);
-        if (v39 > 0x40) w.p[1] &= ~((u64)((1ll << (0x20 - (unsigned char)v38)) - 1) >> (0x40 - (unsigned char)w.bit));
-        w.bit = v39 & 0x3F;
-        w.p += v39 >> 6;
+    u64 bitRemainder = w.bit & 0x1F;
+    if (bitRemainder) {
+        u64 alignedBit = w.bit + 0x20 - bitRemainder;
+        *w.p &= ~(((1ll << (0x20 - (unsigned char)bitRemainder)) - 1) << w.bit);
+        if (alignedBit > 0x40) w.p[1] &= ~((u64)((1ll << (0x20 - (unsigned char)bitRemainder)) - 1) >> (0x40 - (unsigned char)w.bit));
+        w.bit = alignedBit & 0x3F;
+        w.p += alignedBit >> 6;
     }
     if (chunk) ((void (*)(ScrapHeap* alloc, void* p))ScrapHeap_Deallocate)((ScrapHeap*)*(void**)self, chunk);
     if (fixupCount) {
         u64 selMask = (1ll << selBits) - 1;  // src: GUESS (low)
-        i64 v41 = 0;
-        unsigned v42 = fixupCount;
+        i64 fixupByteOffset = 0;
+        unsigned fixupRemaining = fixupCount;
         do {
             // patch one recorded fixup: replace its stored index with the final operand value
-            unsigned off = *(unsigned*)(v41 + arr.data);
-            u64* v44 = &((u64*)bufBase)[((i64)off >> 6)];  // src: GUESS (low)
-            u64 v45 = off & 0x3F;
-            u64 v46 = *v44 >> (off & 0x3F);
-            if (v45 + (u64)selBits > 0x40) v46 += ((Struct_1414d7d00_bufBase_el*)v44)->unk08 << (0x40 - (off & 0x3F));
-            int v47;
-            if ((v46 & selMask) >= self->unk08)
-                v47 = totalBits;
+            unsigned off = *(unsigned*)(fixupByteOffset + arr.data);
+            u64* fixupWord = &((u64*)bufBase)[((i64)off >> 6)];  // src: GUESS (low)
+            u64 fixupBit = off & 0x3F;
+            u64 fixupRaw = *fixupWord >> (off & 0x3F);
+            if (fixupBit + (u64)selBits > 0x40) fixupRaw += ((Struct_1414d7d00_bufBase_el*)fixupWord)->unk08 << (0x40 - (off & 0x3F));
+            int resolvedTarget;
+            if ((fixupRaw & selMask) >= self->unk08)
+                resolvedTarget = totalBits;
             else
-                v47 = ((Struct_1414d7d00_unk20_el*)self->unk20)[(v46 & selMask)].unk08;  // src: GUESS (low)
-            u64 v48 = (unsigned)selMask & v47;  // src: GUESS (low)
-            *v44 = (v48 << (off & 0x3F)) | (*v44 & ~(selMask << (off & 0x3F)));
-            if (v45 + (u64)selBits > 0x40) ((Struct_1414d7d00_bufBase_el*)v44)->unk08 = (v48 >> (0x40 - (unsigned char)v45)) | (((Struct_1414d7d00_bufBase_el*)v44)->unk08 & ~(selMask >> (0x40 - (unsigned char)v45)));
-            v41 += 4;
-            --v42;
-        } while (v42);
+                resolvedTarget = ((Struct_1414d7d00_unk20_el*)self->unk20)[(fixupRaw & selMask)].unk08;  // src: GUESS (low)
+            u64 encodedTarget = (unsigned)selMask & resolvedTarget;  // src: GUESS (low)
+            *fixupWord = (encodedTarget << (off & 0x3F)) | (*fixupWord & ~(selMask << (off & 0x3F)));
+            if (fixupBit + (u64)selBits > 0x40) ((Struct_1414d7d00_bufBase_el*)fixupWord)->unk08 = (encodedTarget >> (0x40 - (unsigned char)fixupBit)) | (((Struct_1414d7d00_bufBase_el*)fixupWord)->unk08 & ~(selMask >> (0x40 - (unsigned char)fixupBit)));
+            fixupByteOffset += 4;
+            --fixupRemaining;
+        } while (fixupRemaining);
     }
-    char v73[16];
-    BSScript_ByteCode_PackedInstructionStream_ctor(v73, bufBase, totalBits, selBits, self->localVarBitCount, self->memberVarBitCount);  // src: GUESS (low)
-    BSScript_ByteCode_PackedInstructionStream_Adopt(out, v73);
+    char packedStream[16];
+    BSScript_ByteCode_PackedInstructionStream_ctor(packedStream, bufBase, totalBits, selBits, self->localVarBitCount, self->memberVarBitCount);  // src: GUESS (low)
+    BSScript_ByteCode_PackedInstructionStream_Adopt(out, packedStream);
     BSScript_UnlinkedTypes_InstructionStream_Clear(self);
-    BSScript_ByteCode_PackedInstructionStream_dtor((BSScript__ByteCode__PackedInstructionStream*)v73);
+    BSScript_ByteCode_PackedInstructionStream_dtor((BSScript__ByteCode__PackedInstructionStream*)packedStream);
     if (arr.data) {
         BSScrapArrayAllocator_Deallocate(&arr);
         arr.size = 0;

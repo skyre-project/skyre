@@ -371,13 +371,14 @@ char TESRegionList::HasData(int key /* src: GUESS (low) */, char checkFlag /* sr
 }
 
 // sub_1402558b0  name: TESRegionList::GetDerivedData  // src: LE_MAP (?GetDerivedData@TESRegionList@@QAEPAVTESRegionData@@W4REGION_DATA_ID@@PAVTESRegionPoint@@PBVTESWorldSpace@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402558b0: builds/caches blended TESRegionData for a given type, point, and worldspace
-void* TESRegionList::GetDerivedData(int a2, float* a3, TESWorldSpace* a4) {
+void* TESRegionList::GetDerivedData(int typeCode /* src: GUESS (medium) */, float* queryPoint /* src: GUESS (medium) */, TESWorldSpace* areaSpace /* src: GUESS (medium) */) {
     SKD_FN(1402558b0);
-    TESRegionList* a1 = this;
-    ListNode* node = a1 ? (ListNode*)&a1->_listHead : nullptr;
+    TESRegionList* listSelf = this;
+    ListNode* node = listSelf ? (ListNode*)&listSelf->_listHead : nullptr;
     bool hasOverride = false;
-    int typeId = a2;
+    int typeId = typeCode;
     RegionData* result = nullptr;
 
     RegionList* newList = new RegionList();
@@ -387,14 +388,14 @@ void* TESRegionList::GetDerivedData(int a2, float* a3, TESWorldSpace* a4) {
         if (!region) {
             break;
         }
-        if (((region->formFlags >> 5) & 1) == 0 && (!a4 || a4 == (void*)region->worldSpace)) {
-            RegionData* rdata = (RegionData*)((TESRegionData * (*)(void* a1, int a2)) TESRegionDataList_Find)(region->dataList, typeId);
+        if (((region->formFlags >> 5) & 1) == 0 && (!areaSpace || areaSpace == (void*)region->worldSpace)) {
+            RegionData* rdata = (RegionData*)((TESRegionData * (*)(void* listSelf, int typeCode)) TESRegionDataList_Find)(region->dataList, typeId);
             if (rdata && !rdata->bIgnore) {
-                if (a3) {
+                if (queryPoint) {
                     ListNode* areaNode = (ListNode*)region->pointLists;
                     if (areaNode) {
                         while (areaNode->item) {
-                            if (TESRegionPointList_IsInsideRegion((long long*)areaNode->item, a3)) {
+                            if (TESRegionPointList_IsInsideRegion((long long*)areaNode->item, queryPoint)) {
                                 TESRegionList_Add((char*)newList, region);
                                 break;
                             }
@@ -404,7 +405,7 @@ void* TESRegionList::GetDerivedData(int a2, float* a3, TESWorldSpace* a4) {
                             }
                         }
                     }
-                    typeId = a2;
+                    typeId = typeCode;
                 } else {
                     TESRegionList_Add((char*)newList, region);
                 }
@@ -417,14 +418,14 @@ void* TESRegionList::GetDerivedData(int a2, float* a3, TESWorldSpace* a4) {
     RegionData* cachedData = slot->data;
 
     if (cachedData && slot->list) {
-        ListNode* n1 = &slot->list->m_listHead;
-        ListNode* n2 = newList ? &newList->m_listHead : nullptr;
-        if (n1 && n2) {
-            while (n1->item == n2->item) {
-                n1 = n1->next;
-                n2 = n2->next;
-                if (!n1) {
-                    if (n2) {
+        ListNode* cachedNode = &slot->list->m_listHead;
+        ListNode* freshNode = newList ? &newList->m_listHead : nullptr;
+        if (cachedNode && freshNode) {
+            while (cachedNode->item == freshNode->item) {
+                cachedNode = cachedNode->next;
+                freshNode = freshNode->next;
+                if (!cachedNode) {
+                    if (freshNode) {
                         break;
                     }
                     ClearNodes(&newList->m_listHead);
@@ -433,7 +434,7 @@ void* TESRegionList::GetDerivedData(int a2, float* a3, TESWorldSpace* a4) {
                     }
                     return slot->data;
                 }
-                if (!n2) {
+                if (!freshNode) {
                     break;
                 }
             }
@@ -462,7 +463,7 @@ void* TESRegionList::GetDerivedData(int a2, float* a3, TESWorldSpace* a4) {
             if (!reg) {
                 break;
             }
-            RegionData* rdata = (RegionData*)((TESRegionData * (*)(void* a1, int a2)) TESRegionDataList_Find)(reg->unk20, a2);
+            RegionData* rdata = (RegionData*)((TESRegionData * (*)(void* listSelf, int typeCode)) TESRegionDataList_Find)(reg->unk20, typeCode);
             if (rdata) {
                 if (rdata->bOverride) {
                     hasOverride = true;

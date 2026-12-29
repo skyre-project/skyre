@@ -33,49 +33,50 @@ __forceinline __m128 rsqrtBcast(float x) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1411033f0(__m128* ctx /* src: GUESS (high) */, __m128* outPoint /* src: GUESS (medium) */) {
-    __m128 r0 = ctx[0], r1 = ctx[1];
-    __m128 v4 = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(r1, r1, 0xD2), _mm_shuffle_ps(r0, r0, 0xC9)),
-                           _mm_mul_ps(_mm_shuffle_ps(r1, r1, 0xC9), _mm_shuffle_ps(r0, r0, 0xD2)));
-    float len2 = sum3(_mm_mul_ps(v4, v4));
+    __m128 basisX = ctx[0], r1 = ctx[1];
+    __m128 crossRaw = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(r1, r1, 0xD2), _mm_shuffle_ps(basisX, basisX, 0xC9)),
+                           _mm_mul_ps(_mm_shuffle_ps(r1, r1, 0xC9), _mm_shuffle_ps(basisX, basisX, 0xD2)));
+    float len2 = sum3(_mm_mul_ps(crossRaw, crossRaw));
     if (!(len2 >= kFloat_1p192093em7))
         return;
 
-    __m128 v14 = _mm_mul_ps(v4, rsqrtBcast(len2));
-    __m128 r2 = ctx[2];
-    __m128 v15 = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(v14, v14, 0xC9), _mm_shuffle_ps(r2, r2, 0xD2)),
-                            _mm_mul_ps(_mm_shuffle_ps(v14, v14, 0xD2), _mm_shuffle_ps(r2, r2, 0xC9)));
-    __m128 v24 = _mm_mul_ps(v15, rsqrtBcast(sum3(_mm_mul_ps(v15, v15))));
-    r2 = ctx[2];
-    __m128 v25 = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(r2, r2, 0xD2), _mm_shuffle_ps(v24, v24, 0xC9)),
-                            _mm_mul_ps(_mm_shuffle_ps(r2, r2, 0xC9), _mm_shuffle_ps(v24, v24, 0xD2)));
-    __m128 v34 = _mm_mul_ps(rsqrtBcast(sum3(_mm_mul_ps(v25, v25))), v25);
+    __m128 unitNormal = _mm_mul_ps(crossRaw, rsqrtBcast(len2));
+    __m128 basisZ = ctx[2];
+    __m128 tangentRaw = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(unitNormal, unitNormal, 0xC9), _mm_shuffle_ps(basisZ, basisZ, 0xD2)),
+                            _mm_mul_ps(_mm_shuffle_ps(unitNormal, unitNormal, 0xD2), _mm_shuffle_ps(basisZ, basisZ, 0xC9)));
+    __m128 tangent = _mm_mul_ps(tangentRaw, rsqrtBcast(sum3(_mm_mul_ps(tangentRaw, tangentRaw))));
+    basisZ = ctx[2];
+    __m128 bitangentRaw = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(basisZ, basisZ, 0xD2), _mm_shuffle_ps(tangent, tangent, 0xC9)),
+                            _mm_mul_ps(_mm_shuffle_ps(basisZ, basisZ, 0xC9), _mm_shuffle_ps(tangent, tangent, 0xD2)));
+    __m128 bitangent = _mm_mul_ps(rsqrtBcast(sum3(_mm_mul_ps(bitangentRaw, bitangentRaw))), bitangentRaw);
 
     __declspec(align(16)) __m128 rot[3];
-    rot[0] = v24;
-    rot[1] = v34;
+    rot[0] = tangent;
+    rot[1] = bitangent;
     rot[2] = ctx[2];
-    __m128 v32 = _mm_sub_ps(ctx[3], ctx[5]);
+    __m128 offset = _mm_sub_ps(ctx[3], ctx[5]);
 
-    __m128 t0 = _mm_unpacklo_ps(v24, v34);
-    __m128 t1 = _mm_unpackhi_ps(v24, v34);
-    __m128 t2 = _mm_movelh_ps(t0, rot[2]);
-    __m128 v38 = _mm_add_ps(
-        _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(_mm_movehl_ps(t2, t0), rot[2], 0xD4), _mm_shuffle_ps(v32, v32, 0x55)),
-                   _mm_mul_ps(_mm_shuffle_ps(v32, v32, 0x00), t2)),
-        _mm_mul_ps(_mm_shuffle_ps(v32, v32, 0xAA), _mm_shuffle_ps(t1, rot[2], 0xE4)));
+    __m128 pairLo = _mm_unpacklo_ps(tangent, bitangent);
+    __m128 pairHi = _mm_unpackhi_ps(tangent, bitangent);
+    __m128 pairVec = _mm_movelh_ps(pairLo, rot[2]);
+    __m128 localOffset = _mm_add_ps(
+        _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(_mm_movehl_ps(pairVec, pairLo), rot[2], 0xD4), _mm_shuffle_ps(offset, offset, 0x55)),
+                   _mm_mul_ps(_mm_shuffle_ps(offset, offset, 0x00), pairVec)),
+        _mm_mul_ps(_mm_shuffle_ps(offset, offset, 0xAA), _mm_shuffle_ps(pairHi, rot[2], 0xE4)));
 
-    float f0 = ctx[6].m128_f32[0];
-    float f1 = ctx[6].m128_f32[1];
-    __m128 v40 = _mm_sub_ps(ctx[4], v38);
-    float d2 = sum3(_mm_mul_ps(v40, v40));
+    float minScale = ctx[6].m128_f32[0];
+    float maxScale = ctx[6].m128_f32[1];
+    __m128 deltaVec = _mm_sub_ps(ctx[4], localOffset);
+    float deltaSq = sum3(_mm_mul_ps(deltaVec, deltaVec));
     float scale;
-    if (!(((f0 * d2) * f0) > f1 * f1))
-        scale = f0;
+    if (!(((minScale * deltaSq) * minScale) > maxScale * maxScale))
+        scale = minScale;
     else
-        scale = (kFloat_1_copy10 / _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(d2)))) * f1;
+        scale = (kFloat_1_copy10 / _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(deltaSq)))) * maxScale;
 
-    __declspec(align(16)) __m128 pt = _mm_add_ps(v38, _mm_mul_ps(v40, _mm_set1_ps(scale)));
+    __declspec(align(16)) __m128 pt = _mm_add_ps(localOffset, _mm_mul_ps(deltaVec, _mm_set1_ps(scale)));
     hkVector4_setRotatedDir(outPoint, rot, &pt);
     *outPoint = _mm_add_ps(*outPoint, ctx[5]);
 }

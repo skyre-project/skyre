@@ -54,6 +54,7 @@ __forceinline float GetFloat(Variant* v) {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned int sub_140a5bed0(
     NativeFunction5* self,  // src: GUESS (medium) (callback table read at +0x50)
     unsigned* target,  // src: GUESS (low) (passed to sub_140a56b20)
@@ -65,46 +66,46 @@ extern "C" unsigned int sub_140a5bed0(
     unsigned int argBase = BSScript_Stack_GetPageForFrame(frame->parent, frame);  // src: GUESS (medium) (base index of args)
     unsigned int argCount = frame->size;  // src: GUESS (medium) (number of args)
 
-    long long arg0;  // src: GUESS (medium) (first Papyrus arg)
+    long long objectArg;  // src: GUESS (medium) (first Papyrus arg)
     if (argCount) {
         Variant* argVar = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, nullptr, argBase);  // src: GUESS (low)
-        arg0 = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable((unsigned*)argVar);
+        objectArg = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable((unsigned*)argVar);
         argCount = frame->size;
     } else {
-        arg0 = 0;
+        objectArg = 0;
     }
 
-    void* arg1;  // src: GUESS (medium) (second Papyrus arg)
+    void* text;  // src: GUESS (medium) (second Papyrus arg)
     if (argCount > 1) {
         Variant* argVar = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, (void*)1, argBase);  // src: GUESS (low)
-        arg1 = BSScript_Variable_AsStringReference(argVar);
+        text = BSScript_Variable_AsStringReference(argVar);
     } else {
-        arg1 = InputEvent_QUserEvent_7eed0();
+        text = InputEvent_QUserEvent_7eed0();
     }
 
     unsigned int argCount2 = frame->size;  // src: GUESS (medium) (re-read arg count)
-    float arg2;  // src: GUESS (medium) (third Papyrus arg, float)
+    float firstFloat;  // src: GUESS (medium) (third Papyrus arg, float)
     if (argCount2 > 2) {
         Variant* argVar = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, (void*)2, argBase);  // src: GUESS (low)
-        arg2 = GetFloat(argVar);
+        firstFloat = GetFloat(argVar);
         argCount2 = frame->size;
     } else {
-        arg2 = 0.0f;
+        firstFloat = 0.0f;
     }
 
-    float arg3;  // src: GUESS (medium) (fourth Papyrus arg, float)
+    float secondFloat;  // src: GUESS (medium) (fourth Papyrus arg, float)
     if (argCount2 > 3) {
         Variant* argVar = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, (void*)3, argBase);  // src: GUESS (low)
-        arg3 = GetFloat(argVar);
+        secondFloat = GetFloat(argVar);
         argCount2 = frame->size;
     } else {
-        arg3 = 0.0f;
+        secondFloat = 0.0f;
     }
 
-    float arg4 = 0.0f;  // src: GUESS (medium) (fifth Papyrus arg, float)
+    float thirdFloat = 0.0f;  // src: GUESS (medium) (fifth Papyrus arg, float)
     if (argCount2 > 4) {
         Variant* argVar = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, (void*)4, argBase);  // src: GUESS (low)
-        arg4 = GetFloat(argVar);
+        thirdFloat = GetFloat(argVar);
     }
 
     typedef void (*Callback)(void*, unsigned int, long long, long long, void*, float, float, float);
@@ -112,7 +113,7 @@ extern "C" unsigned int sub_140a5bed0(
     bool res = true;  // src: GUESS (medium) (success flag)
     long long obj = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(target);  // src: GUESS (medium) (resolved target object)
     if (obj) {
-        cb(ctx, id, obj, arg0, arg1, arg2, arg3, arg4);
+        cb(ctx, id, obj, objectArg, text, firstFloat, secondFloat, thirdFloat);
     } else {
         res = false;
     }

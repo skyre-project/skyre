@@ -175,6 +175,7 @@ struct TagGuard {
 }
 
 // sub_14109c4c0  name: bhkRagdollTemplateData::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14109c4c0: loads constraint group fields, type array, and instantiates/loads hkConstraintCinfo items
 void bhkRagdollTemplateData::LoadBinary(NiStream* stream /* src: GUESS (high) (NiStream* arg, +0x298 holds Stream*) */) {
     SKD_FN(14109c4c0);
@@ -192,38 +193,38 @@ void bhkRagdollTemplateData::LoadBinary(NiStream* stream /* src: GUESS (high) (N
     unsigned count = 0;
     ((Stream*)stream->iStr)->Read32(&count);
 
-    unsigned n1 = count;
-    if (n1 != 0) {
-        unsigned sz1 = this->constraintCinfos.size;
-        if (n1 != sz1) {
+    unsigned cinfoCount = count;
+    if (cinfoCount != 0) {
+        unsigned cinfoOldSize = this->constraintCinfos.size;
+        if (cinfoCount != cinfoOldSize) {
             unsigned cap1 = this->constraintCinfos.capacity;
-            if (n1 > cap1) {
+            if (cinfoCount > cap1) {
                 bool ok = (cap1 == 0)
-                              ? BSTArrayHeapAllocator_Allocate((void**)&this->constraintCinfos, n1, 8)
-                              : BSTArrayHeapAllocator_Reallocate((void**)&this->constraintCinfos, n1, sz1, 0, 0, 8);
+                              ? BSTArrayHeapAllocator_Allocate((void**)&this->constraintCinfos, cinfoCount, 8)
+                              : BSTArrayHeapAllocator_Reallocate((void**)&this->constraintCinfos, cinfoCount, cinfoOldSize, 0, 0, 8);
                 if (!ok)
                     goto after_arr1;
             }
         }
     }
-    this->constraintCinfos.size = n1;
+    this->constraintCinfos.size = cinfoCount;
 after_arr1:
 
-    unsigned n2 = count;
-    if (n2 != 0) {
-        unsigned sz2 = this->constraintTypes.size;
-        if (n2 != sz2) {
+    unsigned typeCount = count;
+    if (typeCount != 0) {
+        unsigned typeOldSize = this->constraintTypes.size;
+        if (typeCount != typeOldSize) {
             unsigned cap2 = this->constraintTypes.capacity;
-            if (n2 > cap2) {
+            if (typeCount > cap2) {
                 bool ok = (cap2 == 0)
-                              ? BSTArrayHeapAllocator_Allocate((void**)&this->constraintTypes, n2, 4)
-                              : BSTArrayHeapAllocator_Reallocate((void**)&this->constraintTypes, n2, sz2, 0, 0, 4);
+                              ? BSTArrayHeapAllocator_Allocate((void**)&this->constraintTypes, typeCount, 4)
+                              : BSTArrayHeapAllocator_Reallocate((void**)&this->constraintTypes, typeCount, typeOldSize, 0, 0, 4);
                 if (!ok)
                     goto after_arr2;
             }
         }
     }
-    this->constraintTypes.size = n2;
+    this->constraintTypes.size = typeCount;
 after_arr2:
 
     unsigned i = 0;

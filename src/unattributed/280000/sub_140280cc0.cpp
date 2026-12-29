@@ -33,16 +33,17 @@ struct LockRel {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140280cc0(BSTEventSource* list /* src: GUESS (low) */, Opaque_14027f4c0_self* item /* src: GUESS (medium) */) {
     unsigned foundIdx18;  // src: GUESS (medium)
     unsigned count18;  // src: GUESS (medium)
-    unsigned i18;  // src: GUESS (medium)
+    unsigned registerScan;  // src: GUESS (medium)
     unsigned foundIdx0;  // src: GUESS (medium)
     unsigned count0;  // src: GUESS (medium)
-    unsigned i0;  // src: GUESS (medium)
+    unsigned sinkScan;  // src: GUESS (medium)
     unsigned foundIdx30;  // src: GUESS (medium)
     unsigned count30;  // src: GUESS (medium)
-    unsigned i30;  // src: GUESS (medium)
+    unsigned unregScan;  // src: GUESS (medium)
     unsigned moveCount;  // src: GUESS (medium)
     char* self;  // src: GUESS (medium)
     if (!item)
@@ -54,12 +55,12 @@ extern "C" void sub_140280cc0(BSTEventSource* list /* src: GUESS (low) */, Opaqu
         self = (char*)&list->pendingRegisters;
         foundIdx18 = 0xFFFFFFFF;
         count18 = list->pendingRegisters.size;
-        i18 = 0;
+        registerScan = 0;
         if (count18) {
             while (foundIdx18 == 0xFFFFFFFF) {
-                if ((list->pendingRegisters.items)[i18] == item)
-                    foundIdx18 = i18;
-                if (++i18 >= count18) {
+                if ((list->pendingRegisters.items)[registerScan] == item)
+                    foundIdx18 = registerScan;
+                if (++registerScan >= count18) {
                     if (foundIdx18 != 0xFFFFFFFF)
                         goto L18;
                     goto L17;
@@ -70,12 +71,12 @@ extern "C" void sub_140280cc0(BSTEventSource* list /* src: GUESS (low) */, Opaqu
     } else {
         foundIdx0 = 0xFFFFFFFF;
         count0 = list->sinks.size;
-        i0 = 0;
+        sinkScan = 0;
         if (count0) {
             while (foundIdx0 == 0xFFFFFFFF) {
-                if ((list->sinks.items)[i0] == item)
-                    foundIdx0 = i0;
-                if (++i0 >= count0) {
+                if ((list->sinks.items)[sinkScan] == item)
+                    foundIdx0 = sinkScan;
+                if (++sinkScan >= count0) {
                     if (foundIdx0 != 0xFFFFFFFF)
                         goto L18;
                     goto L16;
@@ -91,12 +92,12 @@ L17:
 L18:
     foundIdx30 = 0xFFFFFFFF;
     count30 = list->pendingUnregisters.size;
-    i30 = 0;
+    unregScan = 0;
     if (count30) {
         while (foundIdx30 == 0xFFFFFFFF) {
-            if ((list->pendingUnregisters.items)[i30] == item)
-                foundIdx30 = i30;
-            if (++i30 >= count30) {
+            if ((list->pendingUnregisters.items)[unregScan] == item)
+                foundIdx30 = unregScan;
+            if (++unregScan >= count30) {
                 if (foundIdx30 == 0xFFFFFFFF)
                     goto L27;
                 break;

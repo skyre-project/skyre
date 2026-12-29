@@ -1319,6 +1319,7 @@ LABEL_10:
 }
 
 // sub_1404c18a0  name: NavMesh::InitItemImpl  // src: COMMONLIB (vtable slot 0x13: void InitItemImpl() override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1404c18a0: updates cell/navmesh edge links, sorts indices, and notifies listeners
 void NavMesh::InitItemImpl() {
     SKD_FN(1404c18a0);
@@ -1341,13 +1342,13 @@ void NavMesh::InitItemImpl() {
                 unsigned int i = 0;
                 if (arr1.tail.size > 0) {
                     do {
-                        unsigned short* p1 = (unsigned short*)&((Struct_1404c18a0_data_el*)arr1.data)[(unsigned long long)i].unk04[0];
-                        if (*p1 != 0xFFFF) {
-                            NavMesh_FindOrAddWordIndex((char*)&arr2, p1);
+                        unsigned short* edgeWordA = (unsigned short*)&((Struct_1404c18a0_data_el*)arr1.data)[(unsigned long long)i].unk04[0];
+                        if (*edgeWordA != 0xFFFF) {
+                            NavMesh_FindOrAddWordIndex((char*)&arr2, edgeWordA);
                         }
-                        unsigned short* p2 = (unsigned short*)&((Struct_1404c18a0_data_el*)arr1.data)[(unsigned long long)i].unk06[0];
-                        if (*p2 != 0xFFFF) {
-                            NavMesh_FindOrAddWordIndex((char*)&arr2, p2);
+                        unsigned short* edgeWordB = (unsigned short*)&((Struct_1404c18a0_data_el*)arr1.data)[(unsigned long long)i].unk06[0];
+                        if (*edgeWordB != 0xFFFF) {
+                            NavMesh_FindOrAddWordIndex((char*)&arr2, edgeWordB);
                         }
                         ++i;
                     } while (i < arr1.tail.size);
@@ -1359,9 +1360,9 @@ void NavMesh::InitItemImpl() {
                         unsigned int low = 0;
                         unsigned int j = high;
                         unsigned short* d = arr2.data;
-                        unsigned short* d0 = d;
+                        unsigned short* pivotSlot = d;
                         for (;;) {
-                            unsigned short pivot = *d0;
+                            unsigned short pivot = *pivotSlot;
                             while (d[j] > pivot) {
                                 --j;
                                 if (low >= j)
@@ -1492,6 +1493,7 @@ char NavMesh::TouchAdjacentCellRefs() {
 }
 
 // sub_1404b91d0  name: NavMesh::DeleteTriangle  // src: FO4_PDB (order: between 1404b9170 and 1404bdd00; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1520, here 1107)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404b91d0: remove triangle t (a2) from an indexed triangle mesh. Triangles live at a1+0x50 (count +0x60,
 // 0x10 bytes each: edge links u16 at +6/+8/+0xA, link flags u32 at +0xC with bits 0..2). Releases its edges
 // (array at +0x68, count +0x78, 0xC bytes each) with compaction fix-ups, swap-removes the triangle, re-points
@@ -1501,7 +1503,7 @@ long long NavMesh::DeleteTriangle(unsigned short t) {
     unsigned key = (unsigned short)t;    // sub_1404e1d00 stores a dword through rdx
     long long tri = t;
     long long triOff = 0x10ll * t;
-    long long v6 = 0;
+    long long triOffset = 0;
     if ((*(unsigned char*)(triOff + (long long)this->triangles.data + 0xC) & 7) != 0) {
         long long i = 0;
         int bit = 1;
@@ -1518,7 +1520,7 @@ long long NavMesh::DeleteTriangle(unsigned short t) {
                 unsigned n = this->triangles.size;
                 if (e != last && n != 0) {
                     long long off = 0;
-                    long long k3 = 3;
+                    long long linkBase = 3;
                     long long cnt = n;
                     do {
                         long long base = (long long)this->triangles.data;
@@ -1528,7 +1530,7 @@ long long NavMesh::DeleteTriangle(unsigned short t) {
                             int k = 0;
                             int kb = 1;
                             long long ki = 0;
-                            while (!_bittest((const long*)&fl, k) || *(unsigned short*)(base + 2 * (k3 + ki)) != last) {
+                            while (!_bittest((const long*)&fl, k) || *(unsigned short*)(base + 2 * (linkBase + ki)) != last) {
                                 ++k;
                                 kb = _rotl(kb, 1);
                                 ++ki;
@@ -1539,7 +1541,7 @@ long long NavMesh::DeleteTriangle(unsigned short t) {
                             *(unsigned short*)((long long)p + 2 * ki + 6) = *(unsigned short*)(base + 2 * (i + 8 * tri) + 6);
                         }
                     next_tri:
-                        k3 += 8;
+                        linkBase += 8;
                         off += 0x10;
                         --cnt;
                     } while (cnt);
@@ -1552,27 +1554,27 @@ long long NavMesh::DeleteTriangle(unsigned short t) {
     }
     if ((*(unsigned*)(triOff + (long long)this->triangles.data + 0xC) & 0x400) != 0)
         STEP(NavMesh_DeleteDoorPortalFromArray_b9640(this, t));
-    int c2 = 1;
+    int moveCount = 1;
     if ((int)this->triangles.size - t == 1)
-        c2 = (int)this->triangles.size - t - 1;
-    BSTArrayBase_MoveItems(&this->triangles.size, this->triangles.data, t, (int)this->triangles.size - c2, c2, 0x10);
-    long long v29 = (unsigned)--*(int*)&this->triangles.size;
-    unsigned n2 = this->doorPortals.size;
-    if (n2) {
+        moveCount = (int)this->triangles.size - t - 1;
+    BSTArrayBase_MoveItems(&this->triangles.size, this->triangles.data, t, (int)this->triangles.size - moveCount, moveCount, 0x10);
+    long long lastTri = (unsigned)--*(int*)&this->triangles.size;
+    unsigned portalCount = this->doorPortals.size;
+    if (portalCount) {
         long long off = 0;
-        long long cnt = n2;
+        long long cnt = portalCount;
         do {
             char* arr = (char*)this->doorPortals.data;
-            if (*(unsigned short*)(arr + off + 8) == (int)v29) {
+            if (*(unsigned short*)(arr + off + 8) == (int)lastTri) {
                 *(unsigned short*)(arr + off + 8) = t;
-                int* v34 = ((int* (*)(void* obj, unsigned* key))PathingDoor_QDoor)(*(void**)(off + (long long)this->doorPortals.data), &key);
-                long long v56 = 0;
-                STEP(((void (*)(int* a, long long* out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(v34, &v56));
-                Struct_1404b91d0_obj* obj = (Struct_1404b91d0_obj*)v56;
+                int* doorHandle = ((int* (*)(void* obj, unsigned* key))PathingDoor_QDoor)(*(void**)(off + (long long)this->doorPortals.data), &key);
+                long long doorRef = 0;
+                STEP(((void (*)(int* a, long long* out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(doorHandle, &doorRef));
+                Struct_1404b91d0_obj* obj = (Struct_1404b91d0_obj*)doorRef;
                 if (obj) {
-                    Struct_1404b91d0_v36* v36 = (Struct_1404b91d0_v36*)((char* (*)(long long p))BaseExtraList_GetExtraByType_0x57)((long long)&obj->unk70);
-                    if (v36)
-                        v36->unk18 = t;
+                    Struct_1404b91d0_v36* extraInfo = (Struct_1404b91d0_v36*)((char* (*)(long long p))BaseExtraList_GetExtraByType_0x57)((long long)&obj->unk70);
+                    if (extraInfo)
+                        extraInfo->unk18 = t;
                 }
                 if (obj && (_InterlockedDecrement((volatile long*)&obj->unk28) & 0x3FF) == 0)
                     ((NiRefObject*)&obj->unk20)->DeleteThis();
@@ -1581,60 +1583,60 @@ long long NavMesh::DeleteTriangle(unsigned short t) {
             --cnt;
         } while (cnt);
     }
-    if ((int)v29) {
+    if ((int)lastTri) {
         long long off = 0;
         long long nb = 0xA;
-        long long cnt = v29;
+        long long cnt = lastTri;
         do {
             long long base = (long long)this->triangles.data;
-            int f0 = *(int*)(off + base + 0xC);
-            if ((f0 & 1) == 0 && *(unsigned short*)(nb + base - 4) == t) {
-                *(int*)(off + base + 0xC) = f0 & ~1;
+            int flagsA = *(int*)(off + base + 0xC);
+            if ((flagsA & 1) == 0 && *(unsigned short*)(nb + base - 4) == t) {
+                *(int*)(off + base + 0xC) = flagsA & ~1;
                 *(unsigned short*)(off + base + 6) = 0xFFFF;
                 base = (long long)this->triangles.data;
             }
-            int f1 = *(int*)(base + off + 0xC);
-            long long b1 = base;
-            if ((f1 & 2) == 0 && *(unsigned short*)(nb + base - 2) == t) {
-                *(int*)(base + off + 0xC) = f1 & ~2;
+            int flagsB = *(int*)(base + off + 0xC);
+            long long triBaseB = base;
+            if ((flagsB & 2) == 0 && *(unsigned short*)(nb + base - 2) == t) {
+                *(int*)(base + off + 0xC) = flagsB & ~2;
                 *(unsigned short*)(base + off + 8) = 0xFFFF;
-                b1 = (long long)this->triangles.data;
+                triBaseB = (long long)this->triangles.data;
             }
-            int f2 = *(int*)(b1 + off + 0xC);
-            if ((f2 & 4) == 0 && *(unsigned short*)(nb + b1) == t) {
-                *(int*)(b1 + off + 0xC) = f2 & ~4;
-                *(unsigned short*)(b1 + off + 0xA) = 0xFFFF;
+            int flagsC = *(int*)(triBaseB + off + 0xC);
+            if ((flagsC & 4) == 0 && *(unsigned short*)(nb + triBaseB) == t) {
+                *(int*)(triBaseB + off + 0xC) = flagsC & ~4;
+                *(unsigned short*)(triBaseB + off + 0xA) = 0xFFFF;
             }
             off += 0x10;
             nb += 0x10;
             --cnt;
         } while (cnt);
-        long long nb2 = 0xA;
-        cnt = v29;
+        long long linkOffset = 0xA;
+        cnt = lastTri;
         do {
             long long base = (long long)this->triangles.data;
-            int f0 = *(int*)(v6 + base + 0xC);
-            long long b0 = base;
-            if ((f0 & 1) == 0 && *(unsigned short*)(base + nb2 - 4) == (int)v29) {
-                *(int*)(v6 + base + 0xC) = f0 & ~1;
-                *(unsigned short*)(v6 + base + 6) = t;
-                b0 = (long long)this->triangles.data;
+            int flagsA = *(int*)(triOffset + base + 0xC);
+            long long triBaseA = base;
+            if ((flagsA & 1) == 0 && *(unsigned short*)(base + linkOffset - 4) == (int)lastTri) {
+                *(int*)(triOffset + base + 0xC) = flagsA & ~1;
+                *(unsigned short*)(triOffset + base + 6) = t;
+                triBaseA = (long long)this->triangles.data;
             }
-            unsigned f1 = *(unsigned*)(v6 + b0 + 0xC);
-            long long b1 = b0;
-            if ((f1 & 2) == 0 && *(unsigned short*)(b0 + nb2 - 2) == (int)v29) {
-                f1 &= ~2u;
-                *(unsigned*)(v6 + b0 + 0xC) = f1;
-                *(unsigned short*)(v6 + b0 + 8) = t;
-                b1 = (long long)this->triangles.data;
+            unsigned flagsB = *(unsigned*)(triOffset + triBaseA + 0xC);
+            long long triBaseB = triBaseA;
+            if ((flagsB & 2) == 0 && *(unsigned short*)(triBaseA + linkOffset - 2) == (int)lastTri) {
+                flagsB &= ~2u;
+                *(unsigned*)(triOffset + triBaseA + 0xC) = flagsB;
+                *(unsigned short*)(triOffset + triBaseA + 8) = t;
+                triBaseB = (long long)this->triangles.data;
             }
-            int f2 = *(int*)(v6 + b1 + 0xC);
-            if ((f2 & 4) == 0 && *(unsigned short*)(nb2 + b1) == (int)v29) {
-                *(int*)(v6 + b1 + 0xC) = f2 & ~4;
-                *(unsigned short*)(v6 + b1 + 0xA) = t;
+            int flagsC = *(int*)(triOffset + triBaseB + 0xC);
+            if ((flagsC & 4) == 0 && *(unsigned short*)(linkOffset + triBaseB) == (int)lastTri) {
+                *(int*)(triOffset + triBaseB + 0xC) = flagsC & ~4;
+                *(unsigned short*)(triOffset + triBaseB + 0xA) = t;
             }
-            v6 += 0x10;
-            nb2 += 0x10;
+            triOffset += 0x10;
+            linkOffset += 0x10;
             --cnt;
         } while (cnt);
     }
@@ -1856,25 +1858,26 @@ bool NavMesh::IsValidVertexLocation(float* aLocation /* name src: FO4_PDB */) {
 }
 
 // sub_1404be7f0  name: NavMesh::CheckCollinear  // src: FO4_PDB (?CheckCollinear@NavMesh@@QEAA_NGGG@Z, matched within its source file (tools: small pool), confidence: medium: score 15.5, gap 7.5)
-// sub_1404be7f0: tests whether a mesh triangle (i0, i1, i2) is degenerate by squared area / max squared edge length
-bool NavMesh::CheckCollinear(uint16_t i0, uint16_t i1, uint16_t i2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1404be7f0: tests whether a mesh triangle (indexA, indexB, indexC) is degenerate by squared area / max squared edge length
+bool NavMesh::CheckCollinear(uint16_t indexA /* src: GUESS (medium) */, uint16_t indexB /* src: GUESS (medium) */, uint16_t indexC /* src: GUESS (medium) */) {
     SKD_FN(1404be7f0);
     const Vec3* verts = (const Vec3*)this->vertices.data;
-    const Vec3& p0 = verts[i0];
-    const Vec3& p1 = verts[i1];
-    const Vec3& p2 = verts[i2];
+    const Vec3& vertA = verts[indexA];
+    const Vec3& vertB = verts[indexB];
+    const Vec3& vertC = verts[indexC];
 
-    float e1x = p1.x - p0.x;
-    float e1y = p1.y - p0.y;
-    float e1z = p1.z - p0.z;
+    float e1x = vertB.x - vertA.x;
+    float e1y = vertB.y - vertA.y;
+    float e1z = vertB.z - vertA.z;
 
-    float e2x = p2.x - p0.x;
-    float e2y = p2.y - p0.y;
-    float e2z = p2.z - p0.z;
+    float e2x = vertC.x - vertA.x;
+    float e2y = vertC.y - vertA.y;
+    float e2z = vertC.z - vertA.z;
 
-    float e3x = p2.x - p1.x;
-    float e3y = p2.y - p1.y;
-    float e3z = p2.z - p1.z;
+    float e3x = vertC.x - vertB.x;
+    float e3y = vertC.y - vertB.y;
+    float e3z = vertC.z - vertB.z;
 
     float cx = e1y * e2z - e2y * e1z;
     float cy = e2x * e1z - e1x * e2z;

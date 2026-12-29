@@ -11,12 +11,12 @@ struct TESShout;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" char GetEquippedShout_Condition(TESObjectREFR* a1, TESShout* a2, void* a3, void* a4);  // 14033b490
 
-extern "C" char sub_14035a180(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* a3 /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* out /* src: GUESS (medium) */, int* offset /* src: GUESS (medium) */) {
+extern "C" char sub_14035a180(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* targetRef /* src: GUESS (low) */, TESObjectREFR* sourceRef /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* out /* src: GUESS (medium) */, int* offset /* src: GUESS (medium) */) {
     TESForm* parsed[3];  // src: GUESS (medium) out slot filled by the parser (the shout form); only [0] is read
     parsed[0] = 0;
     // Parser fills parsed[0]; sub_14033b490 (TESShout::IsShoutMatch) only runs when parsing succeeds.
-    if (Script_ParseParameters(self, (char*)data, offset, a3, a4, script, ctx, parsed)) {
-        GetEquippedShout_Condition(a3, (TESShout*)parsed[0], 0, out);
+    if (Script_ParseParameters(self, (char*)data, offset, targetRef, sourceRef, script, ctx, parsed)) {
+        GetEquippedShout_Condition(targetRef, (TESShout*)parsed[0], 0, out);
     }
     return 1;
 }

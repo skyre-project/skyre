@@ -11,10 +11,11 @@ struct Blob {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d91110(char* rcx, Blob* rdx) {
     Blob tmp;
     memcpy(tmp.d, rdx->d, sizeof(tmp.d));
-    GFxEditTextCharacter* v1 = (GFxEditTextCharacter*)(rcx - 0x180);
+    GFxEditTextCharacter* editChar = (GFxEditTextCharacter*)(rcx - 0x180);
     GFxEditTextCharacter_UpdateVariable(rcx - 0x180);
-    return GFxEditTextCharacter_NotifyChanged(v1);
+    return GFxEditTextCharacter_NotifyChanged(editChar);
 }

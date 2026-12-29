@@ -496,6 +496,7 @@ NiOBBNode* NiOBBNode::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
 }
 
 // sub_140f3e700  name: NiOBBNode::NiOBBNode  // src: FO4_PDB (??0NiOBBNode@@QEAA@PEAVNiOBBRoot@@GPEBGPEBVNiPoint3@@2H@Z, matched within its source file (tools: small pool), confidence: medium: score 27.9, gap 27.9)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f3e700: NiOBBNode constructor (computes triangle areas/centroids and builds OBB hierarchy)
 NiOBBNode* NiOBBNode::Construct_140f3e700(void* root__p, uint16_t numTris, const uint16_t* tris, const clib::NiPoint3* verts__p, const clib::NiPoint3* worldVerts__p, int binSize) {
     SKD_FN(140f3e700);
@@ -544,36 +545,36 @@ NiOBBNode* NiOBBNode::Construct_140f3e700(void* root__p, uint16_t numTris, const
 
     uint16_t idx = 0;
     for (uint16_t i = 0; i < numTris; ++i) {
-        uint16_t i0 = tris[idx++];
-        uint16_t i1 = tris[idx++];
-        uint16_t i2 = tris[idx++];
+        uint16_t indexA = tris[idx++];
+        uint16_t indexB = tris[idx++];
+        uint16_t indexC = tris[idx++];
 
-        float dx1 = verts[i1].x - verts[i0].x;
-        float dy1 = verts[i1].y - verts[i0].y;
-        float dz1 = verts[i1].z - verts[i0].z;
+        float edgeOneX = verts[indexB].x - verts[indexA].x;
+        float edgeOneY = verts[indexB].y - verts[indexA].y;
+        float edgeOneZ = verts[indexB].z - verts[indexA].z;
 
-        float dx2 = verts[i2].x - verts[i0].x;
-        float dy2 = verts[i2].y - verts[i0].y;
-        float dz2 = verts[i2].z - verts[i0].z;
+        float edgeTwoX = verts[indexC].x - verts[indexA].x;
+        float edgeTwoY = verts[indexC].y - verts[indexA].y;
+        float edgeTwoZ = verts[indexC].z - verts[indexA].z;
 
-        float cx = dy1 * dz2 - dz1 * dy2;
-        float cy = dz1 * dx2 - dx1 * dz2;
-        float cz = dx1 * dy2 - dy1 * dx2;
+        float cx = edgeOneY * edgeTwoZ - edgeOneZ * edgeTwoY;
+        float cy = edgeOneZ * edgeTwoX - edgeOneX * edgeTwoZ;
+        float cz = edgeOneX * edgeTwoY - edgeOneY * edgeTwoX;
 
         float lenSq = cx * cx + cy * cy + cz * cz;
         areas[i] = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq))) * 0.5f;
 
-        centroids[i].x = verts[i0].x;
-        centroids[i].y = verts[i0].y;
-        centroids[i].z = verts[i0].z;
+        centroids[i].x = verts[indexA].x;
+        centroids[i].y = verts[indexA].y;
+        centroids[i].z = verts[indexA].z;
 
-        centroids[i].x += verts[i1].x;
-        centroids[i].y += verts[i1].y;
-        centroids[i].z += verts[i1].z;
+        centroids[i].x += verts[indexB].x;
+        centroids[i].y += verts[indexB].y;
+        centroids[i].z += verts[indexB].z;
 
-        centroids[i].x += verts[i2].x;
-        centroids[i].y += verts[i2].y;
-        centroids[i].z += verts[i2].z;
+        centroids[i].x += verts[indexC].x;
+        centroids[i].y += verts[indexC].y;
+        centroids[i].z += verts[indexC].z;
 
         centroids[i].x *= 0.33333334f;
         centroids[i].y *= 0.33333334f;
@@ -711,11 +712,12 @@ int NiOBBNode::BoxBoxCollision(void* other__p, NiAVObject* root0 /* src: FO4_PDB
 }
 
 // sub_140f408f0  name: NiOBBNode::NiOBBNode  // src: FO4_PDB (order: between 140f40680 and 140f409d0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 175, here 210)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f408f0: NiOBBNode default constructor
 void* NiOBBNode::Construct_140f408f0() {
     SKD_FN(140f408f0);
-    Opaque_140f408f0_a1* a1 = (Opaque_140f408f0_a1*)this;
-    NiOBBNode* p = (NiOBBNode*)a1;
+    Opaque_140f408f0_a1* selfBase = (Opaque_140f408f0_a1*)this;
+    NiOBBNode* p = (NiOBBNode*)selfBase;
     *(void**)p = vtbl_141a513e0;
     p->box.unk00 = (*(float*)&NiPoint3_ZERO);
     p->box.unk04 = g_HighProcessData_ctor_float;
@@ -728,7 +730,7 @@ void* NiOBBNode::Construct_140f408f0() {
     _ReadWriteBarrier();
     p->box.unk3C = (*(float*)&NiPoint3_ZERO);
     p->box.unk40 = g_HighProcessData_ctor_float;
-    float z2 = g_HighProcessData_ctor_float_2;
+    float boxExtent = g_HighProcessData_ctor_float_2;
     p->box.unk78 = 0;
     _ReadWriteBarrier();
     *(uint64_t*)((Struct_140f408f0_p_2*)p)->unk14 = 0;
@@ -741,7 +743,7 @@ void* NiOBBNode::Construct_140f408f0() {
     p->box.unk48 = 0;
     p->box.unk50 = 0;
     p->box.unk58 = 0;
-    p->box.unk44 = z2;
+    p->box.unk44 = boxExtent;
     p->box.unk60 = 0;
     *(uint64_t*)((Struct_140f408f0_p_2*)p)->unk54 = 0;
     p->box.unk68 = 0;
@@ -753,5 +755,5 @@ void* NiOBBNode::Construct_140f408f0() {
     (*(unsigned long long*)&p->left) = 0;
     (*(unsigned long long*)&p->right) = 0;
     p->changeStamp = 0;
-    return a1;
+    return selfBase;
 }

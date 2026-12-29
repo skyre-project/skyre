@@ -11,7 +11,7 @@ namespace {
 __forceinline unsigned Clamp255(unsigned v) { return (unsigned char)(v > 0xff ? 0xff : v); }
 }
 
-extern "C" void sub_140a3ee00(BSScript__Internal__VirtualMachine*, unsigned /*stackId*/, TESObjectCELL* self, unsigned r1, unsigned g1, unsigned b1, unsigned r2, unsigned g2, unsigned b2) {
-    sub_1402bc2d0(self, Clamp255(r1) | Clamp255(g1) << 8 | Clamp255(b1) << 16);
-    sub_1402bc2f0(self, Clamp255(r2) | Clamp255(g2) << 8 | Clamp255(b2) << 16);
+extern "C" void sub_140a3ee00(BSScript__Internal__VirtualMachine*, unsigned /*stackId*/, TESObjectCELL* self, unsigned firstRed /* src: GUESS (medium) */, unsigned firstGreen /* src: GUESS (medium) */, unsigned firstBlue /* src: GUESS (medium) */, unsigned secondRed /* src: GUESS (medium) */, unsigned secondGreen /* src: GUESS (medium) */, unsigned secondBlue /* src: GUESS (medium) */) {
+    sub_1402bc2d0(self, Clamp255(firstRed) | Clamp255(firstGreen) << 8 | Clamp255(firstBlue) << 16);
+    sub_1402bc2f0(self, Clamp255(secondRed) | Clamp255(secondGreen) << 8 | Clamp255(secondBlue) << 16);
 }

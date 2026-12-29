@@ -191,6 +191,7 @@ void BSScript__ObjectBindPolicy::Teardown() {
 }
 
 // sub_141489930  name: BSScript::ObjectBindPolicy::ClearDiskLoadedBoundInfo  // src: LE_MAP (?ClearDiskLoadedBoundInfo@ObjectBindPolicy@BSScript@@QAEX_K@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Locked hash-table lookup and erase of a keyed node with TLS-tagged recursion guard (sub_141489930).
 __int64 BSScript__ObjectBindPolicy::RemoveAttachedScript_141489930(unsigned long long handle /* src: GUESS (low) */) {
     SKD_FN(141489930);
@@ -200,8 +201,8 @@ __int64 BSScript__ObjectBindPolicy::RemoveAttachedScript_141489930(unsigned long
     unsigned char ok = ((unsigned char (*)(void**))(*(BSScript__ObjectBindPolicy_vtbl**)(self_))->Unk_08)((void**)this);
     result = ok;
     if (!ok) {
-        BSScript__IVirtualMachine* o1 = self_->vm;
-        BSScript__IObjectHandlePolicy* vmSub = (BSScript__IObjectHandlePolicy*)o1->GetObjectHandlePolicy1();  // src: GUESS (low)
+        BSScript__IVirtualMachine* vmInterface = self_->vm;
+        BSScript__IObjectHandlePolicy* vmSub = (BSScript__IObjectHandlePolicy*)vmInterface->GetObjectHandlePolicy1();  // src: GUESS (low)
         result = vmSub->EmptyHandle();
         if (handle != (unsigned long long)result) {
             // per-thread depth counter used as a recursion guard
@@ -212,8 +213,8 @@ __int64 BSScript__ObjectBindPolicy::RemoveAttachedScript_141489930(unsigned long
             Opaque_141489930_lockGuard* lockGuard;  // src: GUESS (medium)
             BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, (volatile unsigned long*)&((BSScript__ObjectBindPolicy*)((void**)this))->attachedScriptsLock.owningThread);
             {
-                BSScript__IVMObjectBindInterface* o2 = self_->bindInterface;
-                o2->RemoveAllDiskLoadedBoundObjects(handle);
+                BSScript__IVMObjectBindInterface* bindHandler = self_->bindInterface;
+                bindHandler->RemoveAllDiskLoadedBoundObjects(handle);
             }
             long long guardSlot[8];  // src: GUESS (low)
             guardSlot[0] = 0;

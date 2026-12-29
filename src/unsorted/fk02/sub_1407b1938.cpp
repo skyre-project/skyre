@@ -5,6 +5,6 @@ struct PlayerControls;
 
 extern "C" PlayerControls* PlayerControls_dtor_b1c40(void* a1, char a2);  // 1407b1c40
 
-extern "C" PlayerControls* sub_1407b1938(char* a1, char a2) {
-    return PlayerControls_dtor_b1c40(a1 - 8, a2);
+extern "C" PlayerControls* sub_1407b1938(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return PlayerControls_dtor_b1c40(subobject - 8, deleteFlags);
 }

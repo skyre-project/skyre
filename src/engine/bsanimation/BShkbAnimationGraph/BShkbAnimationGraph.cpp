@@ -1599,11 +1599,11 @@ struct LocalArray_140bd3fe0 {
 }
 
 // sub_140ba4310  name: BShkbAnimationGraph::SetGraphVariableFloat  // src: COMMONLIB (CommonLibSSE-NG)
-// sub_140ba4310: calls sub_140b59140(a2, a1 ? a1+0x18 : 0) then tail-calls sub_140b5c5c0(a2).
-void BShkbAnimationGraph::SetGraphVariableFloat(ahkpWorld* a2) {
+// sub_140ba4310: calls sub_140b59140(world, a1 ? a1+0x18 : 0) then tail-calls sub_140b5c5c0(world).
+void BShkbAnimationGraph::SetGraphVariableFloat(ahkpWorld* world /* src: GUESS (high) */) {
     SKD_FN(140ba4310);
-    hkpWorld_addWorldPostSimulationListener(a2, this ? (void*)&this->sinks.capacity : nullptr);
-    hkpWorldExtension_requireExtension_hkpCollisionCallbackUtil(a2);
+    hkpWorld_addWorldPostSimulationListener(world, this ? (void*)&this->sinks.capacity : nullptr);
+    hkpWorldExtension_requireExtension_hkpCollisionCallbackUtil(world);
 }
 
 // sub_140ba4350  name: BShkbAnimationGraph::SetGraphVariableInt  // src: COMMONLIB (CommonLibSSE-NG)
@@ -2117,14 +2117,15 @@ bool BShkbAnimationGraph::HasRagdoll() {
 }
 
 // sub_140bd36a0  name: BShkbAnimationGraph::AddRagdollToWorld  // src: COMMONLIB (vtable slot 0x2: bool AddRagdollToWorld() override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_140bd36a0: updates character/actor transforms across a scrap array and switches state
 bool BShkbAnimationGraph::AddRagdollToWorld() {
     SKD_FN(140bd36a0);
     int savedBytes;
 
     if (this->physicsWorld) {
-        char* f0 = (char*)this->characterInstance.unk30;
-        if (f0 && hkbRagdollDriver_getRagdoll(f0)) {
+        char* ragdollDriver = (char*)this->characterInstance.unk30;
+        if (ragdollDriver && hkbRagdollDriver_getRagdoll(ragdollDriver)) {
             BShkbAnimationGraph_ResetRagdollState(this);
             *(uint16_t*)(*(char**)this->generatorOutputs[0] + 0x32) = 0;
             *(uint32_t*)(*(char**)this->generatorOutputs[0] + 0x38) = 0x3F800000;
@@ -2180,8 +2181,8 @@ bool BShkbAnimationGraph::AddRagdollToWorld() {
         }
     }
 
-    char* f0 = (char*)this->characterInstance.unk30;
-    if (f0 && hkbRagdollDriver_getRagdoll(f0)) {
+    char* ragdollDriver = (char*)this->characterInstance.unk30;
+    if (ragdollDriver && hkbRagdollDriver_getRagdoll(ragdollDriver)) {
         Struct_140bd36a0_cur0* sub3 = (Struct_140bd36a0_cur0*)GetSubObj((char*)this);
         Struct_140bd36a0_cur0* p = (Struct_140bd36a0_cur0*)*(char**)sub3->unk10;
         if (p && p->unk10) {
@@ -2229,6 +2230,7 @@ bool BShkbAnimationGraph::RemoveRagdollFromWorld() {
 }
 
 // sub_140bd3d20  name: BShkbAnimationGraph::SetRagdollConstraintsFromBhkConstraints  // src: COMMONLIB (vtable slot 0x7: void SetRagdollConstraintsFromBhkConstraints() override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140bd3d20: iterates node array and updates associated entries from matching child controllers
 void BShkbAnimationGraph::SetRagdollConstraintsFromBhkConstraints() {
     SKD_FN(140bd3d20);
@@ -2238,20 +2240,20 @@ void BShkbAnimationGraph::SetRagdollConstraintsFromBhkConstraints() {
     DataObj* base = GetObj((char*)this);  // src: GUESS (medium)
     for (int i = 0; i < base->count18; ++i) {
         Struct_140bd3d20_elemPtr* elemPtr = (Struct_140bd3d20_elemPtr*)&base->arr10[i];  // src: GUESS (low)
-        DataObj* d1 = GetObj((char*)this);  // src: GUESS (medium)
+        DataObj* lookup = GetObj((char*)this);  // src: GUESS (medium)
 
         int idx1 = 0;
-        s64 k1 = 0;
-        intptr_t n1 = d1->count18;
-        if (n1 <= 0)
+        s64 scanCount = 0;
+        intptr_t lookupCount = lookup->count18;
+        if (lookupCount <= 0)
             continue;
-        void** p1 = d1->arr10;  // src: GUESS (low)
+        void** cursor = lookup->arr10;  // src: GUESS (low)
         Opaque_140bd3d20_target* target = (Opaque_140bd3d20_target*)elemPtr->unk00;  // src: GUESS (low)
-        while (*p1 != target) {
+        while (*cursor != target) {
             ++idx1;
-            ++k1;
-            ++p1;
-            if (k1 >= n1) {
+            ++scanCount;
+            ++cursor;
+            if (scanCount >= lookupCount) {
                 idx1 = -1;
                 break;
             }
@@ -2259,15 +2261,15 @@ void BShkbAnimationGraph::SetRagdollConstraintsFromBhkConstraints() {
         if (idx1 == -1)
             continue;
 
-        intptr_t n2 = d1->count38;
+        intptr_t indexCount = lookup->count38;
         s64 idx2 = 0;
-        if (n2 <= 0)
+        if (indexCount <= 0)
             continue;
-        int* p2 = d1->arr30;  // src: GUESS (low)
-        while (*p2 != idx1) {
+        int* indexCursor = lookup->arr30;  // src: GUESS (low)
+        while (*indexCursor != idx1) {
             ++idx2;
-            ++p2;
-            if (idx2 >= n2) {
+            ++indexCursor;
+            if (idx2 >= indexCount) {
                 idx2 = -1;
                 break;
             }
@@ -2275,9 +2277,9 @@ void BShkbAnimationGraph::SetRagdollConstraintsFromBhkConstraints() {
         if (idx2 == -1)
             continue;
 
-        DataObj* d2 = GetObj((char*)this);  // src: GUESS (medium)
-        intptr_t val = d2->arr30[idx2];  // src: GUESS (low)
-        char* curItem = ((int)val - 1 >= 0) ? d2->arr20[val - 1] : nullptr;  // src: GUESS (low)
+        DataObj* secondary = GetObj((char*)this);  // src: GUESS (medium)
+        intptr_t val = secondary->arr30[idx2];  // src: GUESS (low)
+        char* curItem = ((int)val - 1 >= 0) ? secondary->arr20[val - 1] : nullptr;  // src: GUESS (low)
 
         Struct_140bd3d20_elem* elem = (Struct_140bd3d20_elem*)base->arr10[i];  // src: GUESS (low)
         if (!elem)
@@ -2415,21 +2417,22 @@ void BShkbAnimationGraph::ToggleSyncOnUpdate(bool disable /* src: GUESS (medium)
 }
 
 // sub_140bd4870  name: BShkbAnimationGraph::EaseInConstraintsImpl  // src: LE_MAP (by vtable slot, confidence: high: slot 0xb of BSIRagdollDriver; the LE vtable of the class has the same number of slots and this function there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Allocator DAT_1420bce08 called through ONE dereference (vtable = qword at the symbol), as retail.
 // Reconstruct sub_140bd4870 - Havok physics entities/constraints world registration and action setup
 void BShkbAnimationGraph::EaseInConstraintsImpl(float dt /* src: GUESS (low) */) {
     SKD_FN(140bd4870);
-    char* v2 = (char*)this->characterInstance.unk30;
-    Struct_140bd4870_v3* ragdoll = (Struct_140bd4870_v3*)(v2 ? (char*)hkbRagdollDriver_getRagdoll(v2) : nullptr);  // src: GUESS (confidence: high)
+    char* driverPtr = (char*)this->characterInstance.unk30;
+    Struct_140bd4870_v3* ragdoll = (Struct_140bd4870_v3*)(driverPtr ? (char*)hkbRagdollDriver_getRagdoll(driverPtr) : nullptr);  // src: GUESS (confidence: high)
 
     bhkWorld* world = this->physicsWorld;  // src: GUESS (high)
-    ahkpWorld* v5 = (ahkpWorld*)(world ? (char*)world->GetWorld2() : nullptr);  // src: GUESS (medium)
+    ahkpWorld* havokWorld = (ahkpWorld*)(world ? (char*)world->GetWorld2() : nullptr);  // src: GUESS (medium)
 
-    if (!ragdoll || !v5)
+    if (!ragdoll || !havokWorld)
         return;
 
-    Struct_140bd36a0_cur0* v6 = (Struct_140bd36a0_cur0*)*(char**)ragdoll->unk10;
-    if (!v6 || !v6->unk10)
+    Struct_140bd36a0_cur0* firstBody = (Struct_140bd36a0_cur0*)*(char**)ragdoll->unk10;
+    if (!firstBody || !firstBody->unk10)
         return;
 
     WorldLockGuard lock((char*)this);
@@ -2437,33 +2440,33 @@ void BShkbAnimationGraph::EaseInConstraintsImpl(float dt /* src: GUESS (low) */)
     int count = ragdoll->unk18;
     LocalArray arr(count);
 
-    s64 v18 = count;
+    s64 bodyCount = count;
     if (count > 0) {
-        intptr_t v19 = 0;
+        intptr_t bodyIndex = 0;
         int cap = arr.capAndFlags;
         while (true) {
-            char* item = ((char**)ragdoll->unk10)[v19];
+            char* item = ((char**)ragdoll->unk10)[bodyIndex];
             if (arr.size == (cap & 0x3FFFFFFF)) {
                 hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &arr, 8);
             }
             arr.data[arr.size++] = item;
 
-            Struct_140bd36a0_cur0* elem = (Struct_140bd36a0_cur0*)arr.data[v19];
+            Struct_140bd36a0_cur0* elem = (Struct_140bd36a0_cur0*)arr.data[bodyIndex];
             char* owner = (char*)elem->unk10;
-            if (((char*)v5) != owner) {
+            if (((char*)havokWorld) != owner) {
                 if (owner) {
                     unsigned char tmpOut[8];
                     hkpWorld_RemoveEntity(owner, tmpOut, (char*)elem);
                 }
-                v5->addEntity((long long*)arr.data[v19], 1);
+                havokWorld->addEntity((long long*)arr.data[bodyIndex], 1);
             }
 
             Opaque_140bd4870_raw58* raw58 = (Opaque_140bd4870_raw58*)Obj58::operator new(0x58);
-            Opaque_140bd4870_obj58* obj58 = (Opaque_140bd4870_obj58*)hkpEasePenetrationAction_ctor((char*)raw58, arr.data[v19], dt);
-            hkpWorld_addAction(v5, (long long*)obj58);
+            Opaque_140bd4870_obj58* obj58 = (Opaque_140bd4870_obj58*)hkpEasePenetrationAction_ctor((char*)raw58, arr.data[bodyIndex], dt);
+            hkpWorld_addAction(havokWorld, (long long*)obj58);
             hkReferencedObject_RemoveReference((RefObj*)obj58);
 
-            if (++v19 >= v18)
+            if (++bodyIndex >= bodyCount)
                 break;
             cap = arr.capAndFlags;
         }
@@ -2475,32 +2478,32 @@ void BShkbAnimationGraph::EaseInConstraintsImpl(float dt /* src: GUESS (low) */)
             char** cList = (char**)ragdoll->unk20;
             Struct_140bd36a0_cur0* cItem = (Struct_140bd36a0_cur0*)cList[i];
             if (!cItem->unk10) {
-                hkpWorld_addConstraint(v5, (char*)cItem);
+                hkpWorld_addConstraint(havokWorld, (char*)cItem);
                 cList = (char**)ragdoll->unk20;
             }
             Opaque_140bd4870_target* target = (Opaque_140bd4870_target*)((Struct_140bd4870_i*)cList[i])->unk28;
             int idx1 = 0;
             s64 j = 0;
-            intptr_t n1 = ragdoll->unk18;
+            intptr_t searchCount = ragdoll->unk18;
             intptr_t foundIdx = -1;
-            if (n1 > 0) {
-                void** p1 = (void**)ragdoll->unk10;
-                while (*p1 != target) {
+            if (searchCount > 0) {
+                void** bodyCursor = (void**)ragdoll->unk10;
+                while (*bodyCursor != target) {
                     ++idx1;
                     ++j;
-                    ++p1;
-                    if (j >= n1)
+                    ++bodyCursor;
+                    if (j >= searchCount)
                         goto not_found;
                 }
                 if (idx1 != -1) {
-                    intptr_t n2 = ragdoll->unk38;
-                    if (n2 > 0) {
+                    intptr_t indexCount = ragdoll->unk38;
+                    if (indexCount > 0) {
                         foundIdx = 0;
-                        int* p2 = (int*)ragdoll->unk30;
-                        while (*p2 != idx1) {
+                        int* indexCursor = (int*)ragdoll->unk30;
+                        while (*indexCursor != idx1) {
                             ++foundIdx;
-                            ++p2;
-                            if (foundIdx >= n2) {
+                            ++indexCursor;
+                            if (foundIdx >= indexCount) {
                                 foundIdx = -1;
                                 break;
                             }
@@ -2520,7 +2523,7 @@ void BShkbAnimationGraph::EaseInConstraintsImpl(float dt /* src: GUESS (low) */)
 
     Opaque_140bd4870_raw70* raw70 = (Opaque_140bd4870_raw70*)Obj70::operator new(0x70);
     Opaque_140bd4870_obj70* obj70 = (Opaque_140bd4870_obj70*)hkpSafeEaseConstraintsAction_ctor(raw70, &arr, 0);
-    hkpWorld_addAction(v5, (long long*)obj70);
+    hkpWorld_addAction(havokWorld, (long long*)obj70);
     sub_140c40e30((char*)obj70);
     sub_140c40e50((char*)obj70, dt);
     hkReferencedObject_RemoveReference((RefObj*)obj70);
@@ -2767,13 +2770,13 @@ char BShkbAnimationGraph::SetVariableInt(unsigned long long* key /* src: GUESS (
 
 // sub_140bd9970  name: BShkbAnimationGraph::~BShkbAnimationGraph  // src: COMMONLIB (vtable slot 0x0: ~BShkbAnimationGraph() override)
 // sub_140bd9970: flag-driven release/dispatch on object a1 (calls via mm singleton at DAT_14369a810)
-BShkbAnimationGraph* BShkbAnimationGraph::DeletingDtor(unsigned int a2) {
+BShkbAnimationGraph* BShkbAnimationGraph::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140bd9970);
     try {
         this->Destruct();
-        if ((a2 & 1) == 0)
+        if ((deleteFlags & 1) == 0)
             return this;
-        if ((a2 & 4) != 0) {
+        if ((deleteFlags & 4) != 0) {
             crt_global_delete(this, 0x250);
             return this;
         }
@@ -2787,11 +2790,12 @@ BShkbAnimationGraph* BShkbAnimationGraph::DeletingDtor(unsigned int a2) {
 }
 
 // sub_140bd0690  name: BShkbAnimationGraph::SaveImpl  // src: FO4_PDB (?SaveImpl@BShkbAnimationGraph@@AEBA_NAEAVIAnimationStreamWrite@@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140bd0690: serializes animation graph / behavior state and variable tables to a stream visitor
 // fkmwfix: in the last (e[11]) loop the 3rd visitor call used vtable slot `+0xc + off` (a garbage slot that
 // moves with the element index) instead of retail `call [r8+0x48]` on elem+0xc.
 // flags: /MD
-char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* a2, uint8_t a3) {
+char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* stream /* src: GUESS (medium) */, uint8_t a3) {
     SKD_FN(140bd0690);
     int stateBits = 0;
     uint64_t tmp200 = 0;
@@ -2803,105 +2807,105 @@ char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* a2, uint8_t a3) {
 
     uint32_t count0 = cont.e[0].size;
     *(uint32_t*)&tmp208 = count0;
-    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_A)(a2, &tmp208);
+    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_A)(stream, &tmp208);
     for (uint32_t i = 0; i < cont.e[0].size; ++i) {
         uint64_t off = (uint64_t)i << 5;
         tmp208 = *(uint64_t*)(cont.e[0].data + off);
-        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_B)(a2, &tmp208);
-        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_9)(a2, cont.e[0].data + 0x10 + off);
+        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_B)(stream, &tmp208);
+        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_9)(stream, cont.e[0].data + 0x10 + off);
         tmp208 = *(uint64_t*)&((Struct_140bd0690_off*)((char*)off + cont.e[0].data))->unk08;
-        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_B)(a2, &tmp208);
-        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_A)(a2, cont.e[0].data + 0x14 + off);
-        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_A)(a2, cont.e[0].data + 0x18 + off);
+        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_B)(stream, &tmp208);
+        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_A)(stream, cont.e[0].data + 0x14 + off);
+        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_A)(stream, cont.e[0].data + 0x18 + off);
     }
 
     *(uint32_t*)&tmp208 = cont.e[1].size;
-    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_A)(a2, &tmp208);
+    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_A)(stream, &tmp208);
     for (uint32_t i = 0; i < cont.e[1].size; ++i) {
         uint64_t off = (uint64_t)i << 4;
         tmp208 = *(uint64_t*)(cont.e[1].data + off);
-        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_B)(a2, &tmp208);
-        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_5)(a2, cont.e[1].data + 8 + off);
+        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_B)(stream, &tmp208);
+        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_5)(stream, cont.e[1].data + 8 + off);
     }
 
     *(uint32_t*)&tmp208 = cont.e[2].size;
-    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_A)(a2, &tmp208);
+    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_A)(stream, &tmp208);
     for (uint32_t i = 0; i < cont.e[2].size; ++i) {
         uint64_t off = (uint64_t)i << 4;
         tmp208 = *(uint64_t*)(cont.e[2].data + off);
-        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_B)(a2, &tmp208);
-        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_5)(a2, cont.e[2].data + 8 + off);
+        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_B)(stream, &tmp208);
+        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_5)(stream, cont.e[2].data + 8 + off);
     }
 
-    hkbBehaviorGraph* p41 = this->behaviorGraph;
-    if (p41) {
-        hkbBehaviorGraphData* p88 = p41->data;
-        if (p88 && p88->variableInitialValues && p41->variableValueSet.unk00) {
-            void* pair[2] = {(void*)p41, ((void*)a2)};
+    hkbBehaviorGraph* graph = this->behaviorGraph;
+    if (graph) {
+        hkbBehaviorGraphData* graphData = graph->data;
+        if (graphData && graphData->variableInitialValues && graph->variableValueSet.unk00) {
+            void* pair[2] = {(void*)graph, ((void*)stream)};
             SaveGraphVariables((char*)&this->projectDBData->variableIndexMap[0], pair);
         }
     }
 
     tmp208 = g_strNoMoreVariables;
-    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_B)(a2, &tmp208);
+    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_B)(stream, &tmp208);
 
     *(uint32_t*)&tmp208 = cont.e[3].size;
-    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_A)(a2, &tmp208);
+    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_A)(stream, &tmp208);
     for (uint32_t i = 0; i < cont.e[3].size; ++i) {
         uint64_t off = (uint64_t)i << 4;
         tmp208 = *(uint64_t*)(cont.e[3].data + off);
-        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_B)(a2, &tmp208);
-        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_6)(a2, cont.e[3].data + 8 + off);
+        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_B)(stream, &tmp208);
+        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_6)(stream, cont.e[3].data + 8 + off);
     }
 
     *(uint32_t*)&tmp208 = cont.e[4].size;
-    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_A)(a2, &tmp208);
+    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_A)(stream, &tmp208);
     for (uint32_t i = 0; i < cont.e[4].size; ++i) {
         uint64_t off = (uint64_t)i * 0x28;
         tmp208 = *(uint64_t*)(cont.e[4].data + off);
-        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_B)(a2, &tmp208);
+        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_B)(stream, &tmp208);
         tmp208 = *(uint64_t*)&((Struct_140bd0690_off_b*)((char*)off + cont.e[4].data))->unk08;
-        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_B)(a2, &tmp208);
+        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_B)(stream, &tmp208);
         tmp208 = *(uint64_t*)&((Struct_140bd0690_off_b*)((char*)off + cont.e[4].data))->unk10;
-        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_B)(a2, &tmp208);
-        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_5)(a2, cont.e[4].data + 0x1c + off);
-        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_9)(a2, cont.e[4].data + 0x18 + off);
-        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_7)(a2, cont.e[4].data + 0x20 + off);
-        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_7)(a2, cont.e[4].data + 0x24 + off);
-        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_8)(a2, cont.e[4].data + 0x22 + off);
-        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_6)(a2, cont.e[4].data + 0x26 + off);
-        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_6)(a2, cont.e[4].data + 0x27 + off);
+        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_B)(stream, &tmp208);
+        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_5)(stream, cont.e[4].data + 0x1c + off);
+        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_9)(stream, cont.e[4].data + 0x18 + off);
+        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_7)(stream, cont.e[4].data + 0x20 + off);
+        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_7)(stream, cont.e[4].data + 0x24 + off);
+        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_8)(stream, cont.e[4].data + 0x22 + off);
+        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_6)(stream, cont.e[4].data + 0x26 + off);
+        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_6)(stream, cont.e[4].data + 0x27 + off);
     }
 
     *(uint32_t*)&tmp208 = cont.e[5].size;
-    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_A)(a2, &tmp208);
+    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_A)(stream, &tmp208);
     for (uint32_t i = 0; i < cont.e[5].size; ++i) {
         uint64_t off = (uint64_t)i << 4;
         tmp208 = *(uint64_t*)(cont.e[5].data + off);
-        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_B)(a2, &tmp208);
-        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_5)(a2, cont.e[5].data + 8 + off);
+        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_B)(stream, &tmp208);
+        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_5)(stream, cont.e[5].data + 8 + off);
     }
 
     *(uint32_t*)&tmp208 = cont.e[6].size;
-    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_A)(a2, &tmp208);
+    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_A)(stream, &tmp208);
     for (uint32_t i = 0; i < cont.e[6].size; ++i) {
         uint64_t off = (uint64_t)i << 4;
         tmp208 = *(uint64_t*)(cont.e[6].data + off);
-        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_B)(a2, &tmp208);
-        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_5)(a2, cont.e[6].data + 8 + off);
+        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_B)(stream, &tmp208);
+        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_5)(stream, cont.e[6].data + 8 + off);
     }
 
     *(uint32_t*)&tmp208 = cont.e[7].size;
-    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_A)(a2, &tmp208);
+    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_A)(stream, &tmp208);
     for (uint32_t i = 0; i < cont.e[7].size; ++i) {
         uint64_t off = (uint64_t)i * 0x48;
         uint64_t base = cont.e[7].data;
         uint64_t tmp30 = *(uint64_t*)(base + off);
-        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_B)(a2, &tmp30);
+        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_B)(stream, &tmp30);
         *(uint32_t*)&tmp208 = *(uint32_t*)&((Struct_140bd0690_off_c*)((char*)off + cont.e[7].data))->unk20;
-        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_A)(a2, &tmp208);
+        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_A)(stream, &tmp208);
         *(uint32_t*)&tmp218 = *(uint32_t*)&((Struct_140bd0690_off_c*)((char*)off + cont.e[7].data))->unk40;
-        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_A)(a2, &tmp218);
+        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_A)(stream, &tmp218);
 
         for (uint32_t j = 0; j < *(uint32_t*)&((Struct_140bd0690_off_c*)((char*)off + cont.e[7].data))->unk20; ++j) {
             __m128i v;
@@ -2913,7 +2917,7 @@ char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* a2, uint8_t a3) {
                 *_errno() = 0x16;
                 _invalid_parameter_noinfo();
             }
-            ((void (*)(void*, __m128i*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_3)(a2, &v);
+            ((void (*)(void*, __m128i*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_3)(stream, &v);
         }
 
         for (uint32_t j = 0; j < *(uint32_t*)&((Struct_140bd0690_off_c*)((char*)off + cont.e[7].data))->unk40; ++j) {
@@ -2926,25 +2930,25 @@ char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* a2, uint8_t a3) {
                 *_errno() = 0x16;
                 _invalid_parameter_noinfo();
             }
-            ((void (*)(void*, __m128i*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_3)(a2, &v);
+            ((void (*)(void*, __m128i*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_3)(stream, &v);
         }
     }
 
     *(uint32_t*)&tmp208 = cont.e[8].size;
-    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_A)(a2, &tmp208);
+    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_A)(stream, &tmp208);
     for (uint32_t i = 0; i < cont.e[8].size; ++i) {
         uint64_t off = (uint64_t)i << 4;
         tmp208 = *(uint64_t*)(cont.e[8].data + off);
-        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_B)(a2, &tmp208);
-        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_6)(a2, cont.e[8].data + 8 + off);
+        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_B)(stream, &tmp208);
+        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_6)(stream, cont.e[8].data + 8 + off);
     }
 
     *(uint32_t*)&tmp208 = cont.e[9].size;
-    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_A)(a2, &tmp208);
+    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_A)(stream, &tmp208);
     for (uint32_t i = 0; i < cont.e[9].size; ++i) {
         uint64_t off = (uint64_t)i << 6;
         tmp208 = *(uint64_t*)(cont.e[9].data + off);
-        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_B)(a2, &tmp208);
+        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_B)(stream, &tmp208);
         Block48 blk;
         const Block48* src = (const Block48*)(cont.e[9].data + 8 + off);
         if (src) {
@@ -2954,17 +2958,17 @@ char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* a2, uint8_t a3) {
             *_errno() = 0x16;
             _invalid_parameter_noinfo();
         }
-        ((void (*)(void*, Block48*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl)(a2, &blk);
-        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_5)(a2, cont.e[9].data + 0x38 + off);
-        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_5)(a2, cont.e[9].data + 0x3c + off);
+        ((void (*)(void*, Block48*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl)(stream, &blk);
+        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_5)(stream, cont.e[9].data + 0x38 + off);
+        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_5)(stream, cont.e[9].data + 0x3c + off);
     }
 
     *(uint32_t*)&tmp208 = cont.e[10].size;
-    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_A)(a2, &tmp208);
+    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_A)(stream, &tmp208);
     for (uint32_t i = 0; i < cont.e[10].size; ++i) {
         uint64_t off = (uint64_t)i * 0xA0;
         tmp208 = *(uint64_t*)(cont.e[10].data + off);
-        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_B)(a2, &tmp208);
+        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_B)(stream, &tmp208);
 
         Block48 blk;
         const Block48* src1 = (const Block48*)(cont.e[10].data + 8 + off);
@@ -2975,7 +2979,7 @@ char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* a2, uint8_t a3) {
             *_errno() = 0x16;
             _invalid_parameter_noinfo();
         }
-        ((void (*)(void*, Block48*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl)(a2, &blk);
+        ((void (*)(void*, Block48*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl)(stream, &blk);
 
         const Block48* src2 = (const Block48*)(cont.e[10].data + 0x38 + off);
         if (src2) {
@@ -2985,7 +2989,7 @@ char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* a2, uint8_t a3) {
             *_errno() = 0x16;
             _invalid_parameter_noinfo();
         }
-        ((void (*)(void*, Block48*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl)(a2, &blk);
+        ((void (*)(void*, Block48*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl)(stream, &blk);
 
         const Block48* src3 = (const Block48*)(cont.e[10].data + 0x68 + off);
         if (src3) {
@@ -2995,14 +2999,14 @@ char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* a2, uint8_t a3) {
             *_errno() = 0x16;
             _invalid_parameter_noinfo();
         }
-        ((void (*)(void*, Block48*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl)(a2, &blk);
+        ((void (*)(void*, Block48*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl)(stream, &blk);
 
-        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_5)(a2, cont.e[10].data + 0x98 + off);
-        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_6)(a2, cont.e[10].data + 0x9c + off);
-        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_6)(a2, cont.e[10].data + 0x9d + off);
+        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_5)(stream, cont.e[10].data + 0x98 + off);
+        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_6)(stream, cont.e[10].data + 0x9c + off);
+        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_6)(stream, cont.e[10].data + 0x9d + off);
     }
 
-    Struct_140bd0690_p28* p28 = (Struct_140bd0690_p28*)((*(unsigned long long*)&this->characterInstance.unk80));
+    Struct_140bd0690_p28* eventSource = (Struct_140bd0690_p28*)((*(unsigned long long*)&this->characterInstance.unk80));
     ScrapPairArray scrapArr;
     {
         IAllocatorFunctor func;
@@ -3012,7 +3016,7 @@ char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* a2, uint8_t a3) {
         func.vtbl = vtbl_1417e1408;
     }
 
-    if (p28 && p28->unk14 && this->projectDBData) {
+    if (eventSource && eventSource->unk14 && this->projectDBData) {
         QueueBuf q;
         q.data = 0;
         q.cap = 0;
@@ -3021,13 +3025,13 @@ char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* a2, uint8_t a3) {
         q.count = 0;
         q.mapPtr = 0;
         q.flag = 0;
-        hkbEventQueue_enqueueAll((char*)&q, (char*)p28, 0);
+        hkbEventQueue_enqueueAll((char*)&q, (char*)eventSource, 0);
 
-        BShkbHkxDB__ProjectDBData* p40 = this->projectDBData;
-        void* s1 = 0;
-        void* s2 = 0;
-        BSFixedString_ctor_b1040(&s1, (void* const*)InputEvent_QUserEvent_7eed0());
-        BSFixedString_ctor_b1040(&s2, (void* const*)InputEvent_QUserEvent_7eed0());
+        BShkbHkxDB__ProjectDBData* projectData = this->projectDBData;
+        void* eventKey = 0;
+        void* eventText = 0;
+        BSFixedString_ctor_b1040(&eventKey, (void* const*)InputEvent_QUserEvent_7eed0());
+        BSFixedString_ctor_b1040(&eventText, (void* const*)InputEvent_QUserEvent_7eed0());
 
         if (q.count) {
             uint32_t h = q.head;
@@ -3062,8 +3066,8 @@ char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* a2, uint8_t a3) {
                     mappedId = item.id;
                 }
 
-                if (mappedId > 0 && (uint32_t)mappedId < p40->eventNames.size) {
-                    BSFixedString_assign_b11e0((char**)&s1, &((char**)p40->eventNames.data)[(uint32_t)mappedId]);
+                if (mappedId > 0 && (uint32_t)mappedId < projectData->eventNames.size) {
+                    BSFixedString_assign_b11e0((char**)&eventKey, &((char**)projectData->eventNames.data)[(uint32_t)mappedId]);
 
                     u64 handleTmp1;
                     unsigned long long* hPtr;
@@ -3081,7 +3085,7 @@ char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* a2, uint8_t a3) {
                     if (!rawStr) {
                         BSFixedString_assign_b11e0((char**)&tmp208, (char**)InputEvent_QUserEvent_7eed0());
                     }
-                    BSFixedString_assign_b11e0((char**)&s2, (char**)&tmp208);
+                    BSFixedString_assign_b11e0((char**)&eventText, (char**)&tmp208);
                     ((void (*)(char** str))BSFixedString_Release)((char**)&tmp208);
 
                     if (stateBits & 2) {
@@ -3103,8 +3107,8 @@ char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* a2, uint8_t a3) {
 
                     if (idx != 0xFFFFFFFF) {
                         void** slot = (void**)(scrapArr.data + ((uint64_t)idx << 4));
-                        BSFixedString_ctor_b1040(slot, &s1);
-                        BSFixedString_ctor_b1040(slot + 1, &s2);
+                        BSFixedString_ctor_b1040(slot, &eventKey);
+                        BSFixedString_ctor_b1040(slot + 1, &eventText);
                     }
                     h = q.head;
                 }
@@ -3112,8 +3116,8 @@ char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* a2, uint8_t a3) {
             } while (q.count);
         }
 
-        ((void (*)(char** str))BSFixedString_Release)((char**)&s2);
-        ((void (*)(char** str))BSFixedString_Release)((char**)&s1);
+        ((void (*)(char** str))BSFixedString_Release)((char**)&eventText);
+        ((void (*)(char** str))BSFixedString_Release)((char**)&eventKey);
 
         q.mapPtr = 0;
         q.flag = 0;
@@ -3125,27 +3129,27 @@ char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* a2, uint8_t a3) {
     }
 
     *(uint32_t*)&tmp200 = scrapArr.size;
-    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_A)(a2, &tmp200);
+    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_A)(stream, &tmp200);
     for (uint32_t i = 0; i < scrapArr.size; ++i) {
         uint64_t off = (uint64_t)i << 4;
         tmp200 = *(uint64_t*)(scrapArr.data + off);
-        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_B)(a2, &tmp200);
+        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_B)(stream, &tmp200);
         tmp200 = *(uint64_t*)&((Struct_140bd0690_off_d*)((char*)off + scrapArr.data))->unk08;
-        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_B)(a2, &tmp200);
+        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_B)(stream, &tmp200);
     }
 
     *(uint32_t*)&tmp200 = cont.e[11].size;
-    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_A)(a2, &tmp200);
+    ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_A)(stream, &tmp200);
     for (uint32_t i = 0; i < cont.e[11].size; ++i) {
         uint64_t off = (uint64_t)i << 5;
         tmp200 = *(uint64_t*)(cont.e[11].data + off);
-        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_B)(a2, &tmp200);
-        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_7)(a2, cont.e[11].data + 0x18 + off);
-        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_9)(a2, cont.e[11].data + 0xc + off);
-        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_9)(a2, cont.e[11].data + 8 + off);
-        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_5)(a2, cont.e[11].data + 0x14 + off);
-        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_6)(a2, cont.e[11].data + 0x1a + off);
-        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(a2))->WriteImpl_5)(a2, cont.e[11].data + 0x10 + off);
+        ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_B)(stream, &tmp200);
+        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_7)(stream, cont.e[11].data + 0x18 + off);
+        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_9)(stream, cont.e[11].data + 0xc + off);
+        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_9)(stream, cont.e[11].data + 8 + off);
+        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_5)(stream, cont.e[11].data + 0x14 + off);
+        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_6)(stream, cont.e[11].data + 0x1a + off);
+        ((void (*)(void*, uint64_t))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_5)(stream, cont.e[11].data + 0x10 + off);
     }
 
     return 1;
@@ -3181,12 +3185,13 @@ void BShkbAnimationGraph::SetWorld_140bd3b40(unsigned long long b) {
 }
 
 // sub_140bd3fe0  name: BShkbAnimationGraph::SetMotionType  // src: COMMONLIB (vtable slot 0x8: void SetMotionType(hkpMotion::MotionType a_motionType) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_140bd3fe0: Havok rigid body / character proxy activation and velocity update over world entities
-void BShkbAnimationGraph::SetMotionType_140bd3fe0(int a2) {
+void BShkbAnimationGraph::SetMotionType_140bd3fe0(int motionKind /* src: GUESS (medium) */) {
     SKD_FN(140bd3fe0);
     BShkbAnimationGraph* const self_ = this;
-    char* p0 = ((char*)this->characterInstance.unk30);
-    if (!p0 || !hkbRagdollDriver_getRagdoll(p0))
+    char* ragdollDriver = ((char*)this->characterInstance.unk30);
+    if (!ragdollDriver || !hkbRagdollDriver_getRagdoll(ragdollDriver))
         return;
 
     WorldLock mainLock;
@@ -3194,8 +3199,8 @@ void BShkbAnimationGraph::SetMotionType_140bd3fe0(int a2) {
 
     CollectHavokRefObjectsRecursive_53330((NiAVObject*)self_->rootNode, (char*)&arr);
 
-    char* p1 = ((char*)this->characterInstance.unk30);
-    Struct_140bd3fe0_listObj* listObj = (Struct_140bd3fe0_listObj*)(p1 ? (char*)hkbRagdollDriver_getRagdoll(p1) : nullptr);
+    char* driverPtr = ((char*)this->characterInstance.unk30);
+    Struct_140bd3fe0_listObj* listObj = (Struct_140bd3fe0_listObj*)(driverPtr ? (char*)hkbRagdollDriver_getRagdoll(driverPtr) : nullptr);
 
     for (int i = 0; i < arr.size; ++i) {
         int listCount = listObj->unk18;
@@ -3243,9 +3248,9 @@ void BShkbAnimationGraph::SetMotionType_140bd3fe0(int a2) {
 
             if (matchedObj) {
                 int flagVal = *(unsigned char*)(arr.data[i] + 0x160);
-                bool ok = IsDynamicMotionType(&flagVal) && IsDynamicMotionType(&a2);
+                bool ok = IsDynamicMotionType(&flagVal) && IsDynamicMotionType(&motionKind);
                 (*(void(__fastcall**)(char*, int, __int64, __int64))(*(char**)matchedObj + 0x170))(
-                    (char*)matchedObj, a2, 0, 0);
+                    (char*)matchedObj, motionKind, 0, 0);
                 if (!ok)
                     matchedObj->unk18 |= 0x40;
                 (*(void(__fastcall**)(char*))(*(char**)matchedObj + 0x158))((char*)matchedObj);
@@ -3256,10 +3261,10 @@ void BShkbAnimationGraph::SetMotionType_140bd3fe0(int a2) {
                     tempLock2.clearAfterAssign();
                 }
             } else {
-                hkpRigidBody_setMotionType(arr.data[i], a2, 1, 0);
+                hkpRigidBody_setMotionType(arr.data[i], motionKind, 1, 0);
             }
 
-            if (a2 == 1) {
+            if (motionKind == 1) {
                 int flagVal2 = *(unsigned char*)(arr.data[i] + 0x160);
                 if (IsDynamicMotionType(&flagVal2)) {
                     Struct_140bd3fe0_ent* ent = (Struct_140bd3fe0_ent*)arr.data[i];

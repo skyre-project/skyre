@@ -44,14 +44,14 @@ struct BSPathingLOSGridMap {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSPathingLOSGridMap* Construct();           // sub_141200230
     SKD_METHOD long long Destruct();                    // sub_1412002b0
-    SKD_METHOD void Initialize(Opaque_1412002f0_a2* a2, float a3);             // sub_1412002f0
+    SKD_METHOD void Initialize(Opaque_1412002f0_a2* sourceLocation /* src: GUESS (medium) */, float searchRadius /* src: GUESS (medium) */);             // sub_1412002f0
     SKD_METHOD __int64 Read(char* stream /* src: GUESS (medium) */); // sub_141200e20
     SKD_METHOD long long Write(PathingStreamSaveGame* visitor /* src: GUESS (low) */); // sub_141200fc0
     SKD_METHOD char Setup(Struct_1412010e0* refs /* src: GUESS (medium) */);      // sub_1412010e0
     SKD_METHOD BSPathingLOSGridMap* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1412027a0
     SKD_METHOD void Clear();                            // sub_141200410
-    SKD_METHOD char SetLOSMapFromSeenTriangles(void** a2); // sub_141200650
-    SKD_METHOD char SetSeenTrianglesFromLOSMap(Struct_141203070** a2); // sub_141200960
+    SKD_METHOD char SetLOSMapFromSeenTriangles(void** losMapOut /* src: GUESS (medium) */); // sub_141200650
+    SKD_METHOD char SetSeenTrianglesFromLOSMap(Struct_141203070** losMapHolder /* src: GUESS (medium) */); // sub_141200960
     SKD_METHOD char IsLocationSeen(Struct_141200bc0* keyRef /* src: GUESS (low) */);      // sub_141200bc0
     SKD_METHOD void ClearAndReleaseRefs();              // sub_141200530
 };

@@ -113,6 +113,7 @@ struct TempVar {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_140a09810(unsigned long long* result /* src: GUESS (medium) */,
                                              Opaque_140a09810_key* key /* src: GUESS (low) */,
                                              void** source /* src: GUESS (low) */) {
@@ -126,12 +127,12 @@ extern "C" unsigned long long* sub_140a09810(unsigned long long* result /* src: 
 
     Struct_140a09810_entryHandle* entryHandle;  // src: GUESS (medium) type-0x16 entry handle
     {
-        RefPtr sp1;
-        bool ok = ((BSScript__IVirtualMachine*)source)->GetScriptObjectType2(0x16, &sp1.p);
+        RefPtr typeHolder;
+        bool ok = ((BSScript__IVirtualMachine*)source)->GetScriptObjectType2(0x16, &typeHolder.p);
         if (ok) {
             unsigned long long tmp = 0;
-            if (sp1.p) {
-                tmp = (unsigned long long)sp1.p;
+            if (typeHolder.p) {
+                tmp = (unsigned long long)typeHolder.p;
             } else {
                 *(unsigned int*)&tmp = 1;
             }
@@ -164,11 +165,11 @@ extern "C" unsigned long long* sub_140a09810(unsigned long long* result /* src: 
             void** lookupTable2 = (void**)(*(void* (**)(void*))((char*)*source + 0x168))(source);  // src: GUESS (low)
             unsigned int typeIndex = 0;  // src: GUESS (low)
             {
-                RefPtr sp2;
+                RefPtr refHolder;
                 RefObj* r = (RefObj*)((Struct_140a09810_p*)rec.p)->unk08;
                 if (r) {
                     _InterlockedIncrement(&r->rc);
-                    sp2.p = r;
+                    refHolder.p = r;
                 }
                 if (((BSScript__IVirtualMachine*)source)->GetTypeIDForScriptObject((void*)&r->val, (void*)&typeIndex)) {
                     void* entry = (*(void* (**)(void*, unsigned int, void*))((char*)*lookupTable2 + 0x20))(lookupTable2, 0x16, key);  // src: GUESS (low)

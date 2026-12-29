@@ -66,9 +66,9 @@ struct BSFaceGenKeyframeMultiple : public BSFaceGenKeyframe {
     SKD_METHOD BSFaceGenKeyframeMultiple* Construct_140431080(int typeId /* src: GUESS (medium) */, unsigned count /* src: GUESS (high) */, unsigned* src /* src: GUESS (high) */); // sub_140431080
     SKD_METHOD BSFaceGenKeyframeMultiple* Construct_140431230(BSFaceGenKeyframeMultiple* src /* src: GUESS (medium) */); // sub_140431230
     SKD_METHOD bool Interpolate(BSFaceGenKeyframe* keyframe__p, float k /* src: GUESS (medium) */, bool ignoreSmall /* src: GUESS (medium) */, bool copyBig /* src: GUESS (medium) */);           // sub_140431670
-    SKD_METHOD long long Reset(unsigned char a2);           // sub_140431ad0
+    SKD_METHOD long long Reset(unsigned char initToZero /* src: GUESS (medium) */);           // sub_140431ad0
     SKD_METHOD BSFaceGenKeyframeMultiple* DeletingDtor(unsigned int flags);       // sub_1404323a0
-    SKD_METHOD unsigned int Interpolate(BSFaceGenKeyframe* a2__p, BSFaceGenKeyframe* a3__p, float a4);           // sub_140431880
+    SKD_METHOD unsigned int Interpolate(BSFaceGenKeyframe* a2__p, BSFaceGenKeyframe* a3__p, float blendAmount /* src: GUESS (medium) */);           // sub_140431880
     SKD_METHOD void* Destruct();                        // sub_140431310
     SKD_METHOD void SetU32Array(unsigned typeValue /* src: GUESS (low) */, unsigned newCount /* src: GUESS (medium) */, unsigned* srcValues /* src: GUESS (medium) */); // sub_140431400
     SKD_METHOD char SetTimer(float value /* src: GUESS (high) */); // sub_140430870

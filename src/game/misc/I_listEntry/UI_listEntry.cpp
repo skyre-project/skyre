@@ -453,6 +453,7 @@ long long UI_listEntry::SetSelected(bool active /* src: GUESS (medium) */) {
 }
 
 // sub_141624510  name: I_listEntry::UpdateEntryText  // src: GUESS (confidence: medium) (formats price/owned text into child nodes, updates gauge, truncates title with "...")
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_141624510: UI_listEntry price/status display and title truncation with "..."
 void UI_listEntry::UpdateEntryText() {
     SKD_FN(141624510);
@@ -524,9 +525,9 @@ void UI_listEntry::UpdateEntryText() {
 
     {
         __m128 col = kVec4_0_0_864_190;
-        Str_141624510* s58 = (Str_141624510*)this->unk58;
+        Str_141624510* entryText = (Str_141624510*)this->unk58;
         (*(void(__fastcall**)(char*, void*, const char*, int, __m128*, int))(*(u64*)this + 0x80))(
-            (char*)this, this->unk90, s58->c_str(), 0x3F, &col, 0);
+            (char*)this, this->unk90, entryText->c_str(), 0x3F, &col, 0);
     }
 
     Struct_141626380* textNode = this->unk90;  // src: GUESS (medium) title text node
@@ -567,8 +568,8 @@ void UI_listEntry::UpdateEntryText() {
                 break;
 
             u64 sz = workStr.size;
-            char* p1 = workStr.c_str() + sz - 1;
-            u64 off = p1 - workStr.c_str();
+            char* lastChar = workStr.c_str() + sz - 1;
+            u64 off = lastChar - workStr.c_str();
             if (sz < off)
                 std_String_base_Xran();
             u64 rem = sz - off;
@@ -591,11 +592,11 @@ void UI_listEntry::UpdateEntryText() {
 
         u64 sz = workStr.size;
         char* endPtr = workStr.c_str() + sz;
-        Str_141624510* s98 = (Str_141624510*)&this->unk98->unk58;
-        char* p98 = s98->c_str();
+        Str_141624510* labelText = (Str_141624510*)&this->unk98->unk58;
+        char* labelChars = labelText->c_str();
         char* base1 = workStr.c_str();
         u64 len98 = -1;
-        do { ++len98; } while (p98[len98]);
+        do { ++len98; } while (labelChars[len98]);
 
         char* cutPtr = base1 + (sz - len98) - (u64)(unsigned int)extra - 4;
         u64 off = cutPtr - workStr.c_str();
@@ -700,6 +701,7 @@ void UI_listEntry::Deactivate() {
 }
 
 // sub_141623cc0  name: UI_listEntry::LayoutChildren  // src: GUESS (confidence: medium) (positions three child controls at self+0x90/0x98/0xa0 via SetRect, then offsets two caller rects by )
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_141623cc0: layouts three child UI controls (+0x90, +0x98, +0xa0) and adjusts two bounding rects
 void UI_listEntry::LayoutChildren(float* bounds /* src: GUESS (medium) */, float* outA /* src: GUESS (low) */, float* outB /* src: GUESS (low) */) {
     SKD_FN(141623cc0);
@@ -725,13 +727,13 @@ void UI_listEntry::LayoutChildren(float* bounds /* src: GUESS (medium) */, float
     rc.bottom = bottom;
     ctrl98->SetRect(rc);
 
-    float h1 = -(((Control*)this->unk98))->GetTextHeight();  // src: GUESS (low)
+    float textOffset = -(((Control*)this->unk98))->GetTextHeight();  // src: GUESS (low)
     Control* ctrlA0 = (Control*)this->unkA0;  // src: GUESS (low)
-    left += h1;
+    left += textOffset;
     rc.top = top;
     rc.bottom = bottom;
     rc.left = left;
-    rc.right = right + h1;
+    rc.right = right + textOffset;
     ctrlA0->SetRect(rc);
 
     float dy = top + 10.0f;  // src: GUESS (medium)
@@ -744,13 +746,13 @@ void UI_listEntry::LayoutChildren(float* bounds /* src: GUESS (medium) */, float
         (((Control*)this->unkA0))->GetTextHeight();
     }
 
-    float h2 = (((Control*)this->unk98))->GetTextHeight();  // src: GUESS (low)
-    float dx4 = (right - h2) - (outB[2] - outB[0]);  // src: GUESS (low)
-    outB[2] = dx4 + outB[2];
-    outB[0] = dx4 + outB[0];
+    float textHeight = (((Control*)this->unk98))->GetTextHeight();  // src: GUESS (low)
+    float shiftB = (right - textHeight) - (outB[2] - outB[0]);  // src: GUESS (low)
+    outB[2] = shiftB + outB[2];
+    outB[0] = shiftB + outB[0];
 
-    float h3 = (((Control*)this->unk98))->GetTextHeight();  // src: GUESS (low)
-    float dx3 = (right - h3) - (outA[2] - outA[0]);  // src: GUESS (low)
-    outA[2] = dx3 + outA[2];
-    outA[0] = dx3 + outA[0];
+    float measuredHeight = (((Control*)this->unk98))->GetTextHeight();  // src: GUESS (low)
+    float shiftA = (right - measuredHeight) - (outA[2] - outA[0]);  // src: GUESS (low)
+    outA[2] = shiftA + outA[2];
+    outA[0] = shiftA + outA[0];
 }

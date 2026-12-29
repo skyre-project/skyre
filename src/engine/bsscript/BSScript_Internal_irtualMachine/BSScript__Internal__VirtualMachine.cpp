@@ -2076,6 +2076,7 @@ struct LockGuard_1414bb1c0 {
 extern "C" void BSScript_Internal_VirtualMachine_dtor(BSScript__Internal__VirtualMachine*);  // 1414afeb0
 
 // sub_1414b0220  name: BSScript::Internal::VirtualMachine::Update  // src: FO4_PDB (order: between 1414afeb0 and 1414b1a80; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1780, here 1630)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414b0220: Papyrus VirtualMachine update tick, freeze/thaw transition, and pending cleanup queue processing
 void BSScript__Internal__VirtualMachine::Update(float delta /* src: GUESS (medium) */) {
     SKD_FN(1414b0220);
@@ -2217,31 +2218,31 @@ void BSScript__Internal__VirtualMachine::Update(float delta /* src: GUESS (mediu
                                         BSCRC32_CRC_8Bytes(&hash2, curItem->unk08);
                                         ScatterEntry* table2 = (ScatterEntry*)this->objectTypeMap.entries;  // src: GUESS (medium) lookup table
                                         if (table2) {
-                                            ScatterEntry* e2 = &table2[hash2 & (this->objectTypeMap.capacity - 1)];
-                                            if (e2->next) {
+                                            ScatterEntry* mapEntry = &table2[hash2 & (this->objectTypeMap.capacity - 1)];
+                                            if (mapEntry->next) {
                                                 ScatterEntry* prev = nullptr;  // src: GUESS (medium) predecessor in chain
                                                 ScatterEntry* sentinel2 = (ScatterEntry*)this->objectTypeMap.sentinel;  // src: GUESS (medium) chain end sentinel
-                                                while (e2->key != curItem->unk08) {
-                                                    prev = e2;
-                                                    e2 = e2->next;
-                                                    if (e2 == sentinel2)
+                                                while (mapEntry->key != curItem->unk08) {
+                                                    prev = mapEntry;
+                                                    mapEntry = mapEntry->next;
+                                                    if (mapEntry == sentinel2)
                                                         goto remove_array_elem;
                                                 }
-                                                ScatterEntry* nextEntry = e2->next;  // src: GUESS (medium) successor being moved up
+                                                ScatterEntry* nextEntry = mapEntry->next;  // src: GUESS (medium) successor being moved up
                                                 ScatterEntry* sent = (ScatterEntry*)this->objectTypeMap.sentinel;  // src: GUESS (medium) chain end sentinel
                                                 if (nextEntry == sent) {
                                                     if (prev)
                                                         prev->next = sent;
-                                                    sub_1414c9b60((char*)e2);
+                                                    sub_1414c9b60((char*)mapEntry);
                                                 } else {
-                                                    sub_1414c9b60((char*)e2);
+                                                    sub_1414c9b60((char*)mapEntry);
                                                     if (nextEntry) {
-                                                        *(__m128i*)e2 = _mm_loadu_si128((const __m128i*)nextEntry);
-                                                        e2->next = nextEntry->next;
+                                                        *(__m128i*)mapEntry = _mm_loadu_si128((const __m128i*)nextEntry);
+                                                        mapEntry->next = nextEntry->next;
                                                     } else {
-                                                        e2->key = 0;
-                                                        e2->val = nullptr;
-                                                        e2->next = nullptr;
+                                                        mapEntry->key = 0;
+                                                        mapEntry->val = nullptr;
+                                                        mapEntry->next = nullptr;
                                                         *_errno() = 0x16;
                                                         _invalid_parameter_noinfo();
                                                     }
@@ -2821,7 +2822,7 @@ unsigned int BSScript__Internal__VirtualMachine::ResolveHandleAndDispatch(unsign
 
 // sub_1414b1f00  name: BSScript::Internal::VirtualMachine::CreateArray  // src: FO4_PDB (order: between 1414b1cc0 and 1414b2260; position, no other candidate close, 1 direct neighbour paired; FO4 size 183, here 224)
 // sub_1414b1f00: acquire lock at this+0x93F8, normalize *a2 into a local, call sub_1414bd670, release lock.
-unsigned int BSScript__Internal__VirtualMachine::LookupWithKeyLocked(unsigned long long* keyPtr /* src: GUESS (low) */, unsigned a3, void* a4) {
+unsigned int BSScript__Internal__VirtualMachine::LookupWithKeyLocked(unsigned long long* keyPtr /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, void* a4) {
     SKD_FN(1414b1f00);
     char* lockWord = (char*)&this->arraysLock;  // src: GUESS (medium) lock at this+0x93F8
     BSRecursiveLock_Lock((unsigned*)lockWord, 0);
@@ -2849,7 +2850,7 @@ L5f:
         normalized = keyValue & 0xFFFFFFFFFFFFFFFEull;
     }
 L8:
-    unsigned char result = ((unsigned char (*)(void* self, unsigned long long* v, unsigned a3, void* a4))::BSScript_Internal_VirtualMachine_CreateArrayImpl)(this, &normalized, a3, a4);  // src: GUESS (medium) callee return value
+    unsigned char result = ((unsigned char (*)(void* self, unsigned long long* v, unsigned flags, void* a4))::BSScript_Internal_VirtualMachine_CreateArrayImpl)(this, &normalized, flags, a4);  // src: GUESS (medium) callee return value
     return (unsigned int)(unsigned char)(result);
 }
 
@@ -3033,12 +3034,12 @@ void BSScript__Internal__VirtualMachine::ForEachBoundObject_b2600(unsigned long 
 
 // sub_1414b2710  name: BSScript::Internal::VirtualMachine::FindBoundObject  // src: FO4_PDB (order: between 1414b2290 and 1414b2c00; position, no other candidate close, 1 direct neighbour paired; FO4 size 157, here 158)
 // sub_1414b2710: take recursive lock at this+0x93a0, call sub_1414bda90, release lock (owner-checked) via RAII guard.
-unsigned BSScript__Internal__VirtualMachine::CallFunctionLocked(__int64 objectHandle /* src: GUESS (medium) */, __int64 a3, __int64 a4) {
+unsigned BSScript__Internal__VirtualMachine::CallFunctionLocked(__int64 objectHandle /* src: GUESS (medium) */, __int64 scriptName /* src: GUESS (medium) */, __int64 foundObject /* src: GUESS (medium) */) {
     SKD_FN(1414b2710);
     Rel g;
     g.p = (char*)&this->attachedScriptsLock;  // recursive lock field inside the object
     BSRecursiveLock_Lock((unsigned*)g.p, 0);
-    unsigned char result = this->GetObjectByName((void*)objectHandle, (const char*)a3, 0, (void**)a4);  // result: GUESS (medium)
+    unsigned char result = this->GetObjectByName((void*)objectHandle, (const char*)scriptName, 0, (void**)foundObject);  // result: GUESS (medium)
     return result;
 }
 
@@ -3480,14 +3481,14 @@ unsigned int BSScript__Internal__VirtualMachine::DispatchStaticCall_1414b3ca0(vo
 
 // sub_1414b3ff0  name: BSScript::Internal::VirtualMachine::DispatchMethodCall  // src: FO4_PDB (order: between 1414b3ca0 and 1414b4bd0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 345, here 221)
 // sub_1414b3ff0: virtual-dispatch lookup into out-param, optional second virtual call, then release/refcount helper sequence on the result.
-unsigned int BSScript__Internal__VirtualMachine::LookupAndReleaseObject(void* lookupKey /* src: GUESS (low) */, void** keyPtr /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */, void* arg5 /* src: GUESS (low) */, void* arg6 /* src: GUESS (low) */) {
+unsigned int BSScript__Internal__VirtualMachine::LookupAndReleaseObject(void* lookupKey /* src: GUESS (low) */, void** keyPtr /* src: GUESS (low) */, void* funcName /* src: GUESS (low) */, void* callArgs /* src: GUESS (low) */, void* handler /* src: GUESS (low) */) {
     SKD_FN(1414b3ff0);
     unsigned char result = 0;  // src: GUESS (medium) (set only by the optional second virtual call)
     BSScript__Object* outObj = nullptr;  // src: GUESS (medium) (out-param filled by the first virtual call)
     char found = this->FindBoundObject((uint64_t)lookupKey, (const char*)(*keyPtr), &outObj);  // src: GUESS (medium) (boolean-like return)
     BSScript__Object* obj = outObj;  // src: GUESS (medium) (object handed to release sequence)
     if (found && outObj) {
-        result = this->DispatchMethodCall1(&outObj, arg4, arg5, arg6);
+        result = this->DispatchMethodCall1(&outObj, funcName, callArgs, handler);
         obj = outObj;
     }
     // release only when the object is not still referenced (DecRef returns zero)
@@ -3588,23 +3589,24 @@ __int64 BSScript__Internal__VirtualMachine::ReleaseStackHandle(int mode /* src: 
 }
 
 // sub_1414b4840  name: BSScript::Internal::VirtualMachine::ReturnFromLatent  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2b of BSScript::IVirtualMachine; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414b4840: handles latent return for a Papyrus VM stack
 void BSScript__Internal__VirtualMachine::ReceiveLatentReturn(int stackId /* src: GUESS (high) */, unsigned long long* retValue /* src: GUESS (low) */) {
     SKD_FN(1414b4840);
     SpinLockGuard_1414b4840 lockGuard((unsigned*)&this->runningStacksLock);
-    StackPtr_1414b4840 s1;
-    if ((unsigned char)((long long (*)(char* a1, int* a2, volatile long** a3))BSTHashMap_GetAt_c9f60)((char*)&this->allRunningStacks, &stackId, &s1.p)) {
-        StackPtr_1414b4840 s2;
-        if ((unsigned char)((long long (*)(char* a1, int* a2, volatile long** a3))BSTHashMap_GetAt_c9f60)((char*)&this->waitingLatentReturns, &stackId, &s2.p)) {
+    StackPtr_1414b4840 runningStack;
+    if ((unsigned char)((long long (*)(char* a1, int* a2, volatile long** a3))BSTHashMap_GetAt_c9f60)((char*)&this->allRunningStacks, &stackId, &runningStack.p)) {
+        StackPtr_1414b4840 waitingEntry;
+        if ((unsigned char)((long long (*)(char* a1, int* a2, volatile long** a3))BSTHashMap_GetAt_c9f60)((char*)&this->waitingLatentReturns, &stackId, &waitingEntry.p)) {
             BSTScatterTable_Remove_ccc00((char*)&this->waitingLatentReturns, &stackId);
-            Struct_14149c7d0* stack = (Struct_14149c7d0*)s1.p;  // src: GUESS (medium)
+            Struct_14149c7d0* stack = (Struct_14149c7d0*)runningStack.p;  // src: GUESS (medium)
             BSScript__StackFrame* waitFrame = stack->unk60;  // src: GUESS (medium)
             Struct_1414b4840_waitedOn* waitedOn = (Struct_1414b4840_waitedOn*)*(char**)&waitFrame->previousFrame;  // src: GUESS (low)
             if (waitedOn) {
                 unsigned* ownerSlot = &((Struct_1414b4840_waitFrame*)waitFrame)->unk28;  // src: GUESS (low)
-                ObjPtr_1414b4840 p1(*(char**)BSScript_Variable_AsObjectReference(ownerSlot));
-                ObjPtr_1414b4840 p2(*(char**)BSScript_Variable_AsObjectReference(&waitedOn->unk28));
-                if (p1.p && p2.p && p1.p == p2.p) {
+                ObjPtr_1414b4840 ownerObject(*(char**)BSScript_Variable_AsObjectReference(ownerSlot));
+                ObjPtr_1414b4840 waitedObject(*(char**)BSScript_Variable_AsObjectReference(&waitedOn->unk28));
+                if (ownerObject.p && waitedObject.p && ownerObject.p == waitedObject.p) {
                     BSScript_Variable_Assign((unsigned long long*)ownerSlot, (unsigned long long*)BSScript_GetNoneVariable());
                 }
             }
@@ -3616,7 +3618,7 @@ void BSScript__Internal__VirtualMachine::ReceiveLatentReturn(int stackId /* src:
             char buf1[1024];
             char buf2[1024];
             crt_sprintf_s_18990(buf1, 0x400, "Received a latent return for stack %d, but stack is not waiting on a latent - ignoring.", stackId);
-            BSScript_FormatError_9ab10((long long)s1.p, buf1, 2, buf2, 0x400);
+            BSScript_FormatError_9ab10((long long)runningStack.p, buf1, 2, buf2, 0x400);
             this->errorLogger->RecordError(buf2, 2);
         }
     } else {
@@ -3629,10 +3631,10 @@ void BSScript__Internal__VirtualMachine::ReceiveLatentReturn(int stackId /* src:
 
 // sub_1414b4c30  name: BSScript_Internal_VirtualMachine_CallWithAllocTag  // src: GUESS (confidence: low) (sets TLS alloc tag 0x14 via RAII scope, forwards self+0x80 member to sub_1414cb0a0)
 // sub_1414b4c30: sets TLS tag word to 0x14 around call to sub_1414cb0a0(a1->+0x80 + 8), restores on exit.
-long long BSScript__Internal__VirtualMachine::sub_1414b4c30(void* arg2 /* src: GUESS (low) */) {
+long long BSScript__Internal__VirtualMachine::sub_1414b4c30(void* logMessage /* src: GUESS (low) */) {
     SKD_FN(1414b4c30);
     TagScope_1414b4c30 t(0x14);
-    return sub_1414cb0a0(&this->errorLogger->sinks, arg2);
+    return sub_1414cb0a0(&this->errorLogger->sinks, logMessage);
 }
 
 // sub_1414b4ca0  name: VirtualMachine::CallWithTlsTag  // src: GUESS (confidence: low) (saves and sets TLS word +0x768 to 0x14, forwards call to sub_1414cda10 on self+0x80 member, restores)
@@ -3969,6 +3971,7 @@ unsigned int BSScript__Internal__VirtualMachine::CreateObject(void* request /* s
 }
 
 // sub_1414b7160  name: BSScript::Internal::VirtualMachine::LoadGame  // src: FO4_PDB (order: between 1414b3ca0 and 1414b9b10; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 3531, here 2840)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414b7160: BSScript::Internal::VirtualMachine save data loader
 unsigned int BSScript__Internal__VirtualMachine::Load(BSMemStorage* reader /* src: GUESS (medium) */, void* ctx /* src: GUESS (low) */, bool* dataOk /* src: GUESS (medium) */, bool* abortLoad /* src: GUESS (medium) */) {
     SKD_FN(1414b7160);
@@ -4210,12 +4213,12 @@ unsigned int BSScript__Internal__VirtualMachine::Load(BSMemStorage* reader /* sr
                 for (uint32_t i = 0; i < vis.arr.size; ++i) {
                     Struct_1414b7160_elem* elem = (Struct_1414b7160_elem*)(vis.arr.data + 0x10ULL * i);
                     BSScript_Internal_VirtualMachine_SuspendStack(vmbase, (volatile long*)elem->unk00, (void**)&elem->unk08);
-                    Opaque_1414b7160_t0* t0 = (Opaque_1414b7160_t0*)(*(void**)&vm->suspendQueueLock.owningThread);
+                    Opaque_1414b7160_t0* suspendQueue = (Opaque_1414b7160_t0*)(*(void**)&vm->suspendQueueLock.owningThread);
                     (*(void**)&vm->suspendQueueLock.owningThread) = (*(void**)&vm->overflowSuspendArray2.capacity);
-                    (*(void**)&vm->overflowSuspendArray2.capacity) = t0;
-                    Opaque_1414b7160_t1* t1 = (Opaque_1414b7160_t1*)vm->stacksToResume;
+                    (*(void**)&vm->overflowSuspendArray2.capacity) = suspendQueue;
+                    Opaque_1414b7160_t1* resumeQueue = (Opaque_1414b7160_t1*)vm->stacksToResume;
                     *(void**)&vm->stacksToResume = (*(void**)&vm->overflowSuspendArray2.size);
-                    (*(void**)&vm->overflowSuspendArray2.size) = t1;
+                    (*(void**)&vm->overflowSuspendArray2.size) = resumeQueue;
                 }
             }
         }
@@ -4300,11 +4303,11 @@ __int64 BSScript__Internal__VirtualMachine::FindObjectByHandle(__int64 key /* sr
 
 // sub_1414b8c60  name: BSScript::Internal::VirtualMachine::FindObjectByHandle  // src: GUESS (confidence: low) (takes a recursive lock at self+0x9428, releases the old *out object, then looks up a key in the self)
 // sub_1414b8c60: acquire recursive lock at a1+0x9428, release *a3 and call sub_1414ca3b0, then unlock.
-unsigned int BSScript__Internal__VirtualMachine::FindObjectByHandle_1414b8c60(__int64 a2 /* src: GUESS (low) */, __int64* out /* src: GUESS (medium) */) {
+unsigned int BSScript__Internal__VirtualMachine::FindObjectByHandle_1414b8c60(__int64 handle /* src: GUESS (low) */, __int64* out /* src: GUESS (medium) */) {
     SKD_FN(1414b8c60);
     // `this` is the BSScript__IVMSaveLoadInterface sub-object at +0x18 (retail: BSScript__Internal__VirtualMachine's vtable for BSScript__IVMSaveLoadInterface, slot 0xd); the object is `outer`
     BSScript__Internal__VirtualMachine* outer = reinterpret_cast<BSScript__Internal__VirtualMachine*>(reinterpret_cast<char*>(this) - 0x18);
-    s64 key = a2;  // src: GUESS (medium)  // local copy: its address is passed to the lookup
+    s64 key = handle;  // src: GUESS (medium)  // local copy: its address is passed to the lookup
     unsigned* lock = (unsigned*)(((char*)this) + 0x9428);  // src: GUESS (medium)
     try {
         BSRecursiveLock_Lock(lock, 0);
@@ -4461,6 +4464,7 @@ bool BSScript__Internal__VirtualMachine::CreateCodeTasklet(char* src /* src: GUE
 }
 
 // sub_1414b8fa0  name: BSScript::Internal::VirtualMachine::DumpRunningStacksToLog  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSScript::IVMDebugInterface; the LE vtable of the class has the same number of slots and this function there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414b8fa0: collects active IDs from queues/tables into a temporary set and purges unreferenced entries
 void BSScript__Internal__VirtualMachine::PurgeUnreferencedHandles() {
     SKD_FN(1414b8fa0);
@@ -4507,10 +4511,10 @@ void BSScript__Internal__VirtualMachine::PurgeUnreferencedHandles() {
         SpinLockGuard_1414b8fa0 lock2((unsigned int*)&((Struct_1414b8fa0_self_2*)self)->unk92D0);  // src: GUESS (medium) lock for queue pair
         sub_1414c3070(self->unk92D8, pair);
         Array16* arr1 = (Array16*)self->unk92E0;  // src: GUESS (medium) first queue array
-        unsigned int n1 = arr1->size;  // src: GUESS (medium) first queue size
-        if (n1) {
+        unsigned int firstCount = arr1->size;  // src: GUESS (medium) first queue size
+        if (firstCount) {
             Elem16* cur = arr1->data;  // src: GUESS (medium) first queue cursor
-            Elem16* end = cur + n1;  // src: GUESS (medium) first queue end
+            Elem16* end = cur + firstCount;  // src: GUESS (medium) first queue end
             for (; cur != end; ++cur) {
                 if (cur->ptr->unk58 == 0) {
                     unsigned int id = cur->ptr->unk80;  // src: GUESS (medium) object ID
@@ -4522,10 +4526,10 @@ void BSScript__Internal__VirtualMachine::PurgeUnreferencedHandles() {
 
         sub_1414c3070(self->unk92E8, pair);
         Array16* arr2 = (Array16*)self->unk92F0;  // src: GUESS (medium) second queue array
-        unsigned int n2 = arr2->size;  // src: GUESS (medium) second queue size
-        if (n2) {
+        unsigned int secondCount = arr2->size;  // src: GUESS (medium) second queue size
+        if (secondCount) {
             Elem16* cur = arr2->data;  // src: GUESS (medium) second queue cursor
-            Elem16* end = cur + n2;  // src: GUESS (medium) second queue end
+            Elem16* end = cur + secondCount;  // src: GUESS (medium) second queue end
             for (; cur != end; ++cur) {
                 if (cur->ptr->unk58 == 0) {
                     unsigned int id = cur->ptr->unk80;  // src: GUESS (medium) object ID

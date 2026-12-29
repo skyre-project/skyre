@@ -1037,69 +1037,70 @@ int BGSProcedurePatrol::InitActorLocation(Struct_140479480* ctx /* src: GUESS (l
 }
 
 // sub_140479550  name: BGSProcedurePatrol::InitActorAnimPose  // src: LE_MAP (?InitActorAnimPose@BGSProcedurePatrol@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0xb of BGSProcedurePatrol)
-unsigned char BGSProcedurePatrol::InitActorAnimPose(Struct_140479550* a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+unsigned char BGSProcedurePatrol::InitActorAnimPose(Struct_140479550* context /* src: GUESS (low) */) {
     SKD_FN(140479550);
     RelGuard g;
     g.p = 0;
-    Struct_140479550_v4* v4 = (Struct_140479550_v4*)a2->unk08;
-    Actor* v5 = (Actor*)(((long long*)a2->unk00)[0]);
-    unsigned v26;  // sub_1407bc520 stores a dword handle
-    unsigned v27;  // sub_140725300 stores a dword handle
-    TESObjectREFR* v28 = 0;
-    if (!PatrolActorPackageData_QHasPatrolPoints((char*)v4->unk10)) {
-        ((void (*)(char*, long long**))(*(const BGSProcedurePatrol_vtbl**)this)->InitExecState)((char*)this, (long long**)a2);
+    Struct_140479550_v4* patrolState = (Struct_140479550_v4*)context->unk08;
+    Actor* patrolActor = (Actor*)(((long long*)context->unk00)[0]);
+    unsigned patrolRefHandle;  // sub_1407bc520 stores a dword handle
+    unsigned furnitureHandle;  // sub_140725300 stores a dword handle
+    TESObjectREFR* patrolRef = 0;
+    if (!PatrolActorPackageData_QHasPatrolPoints((char*)patrolState->unk10)) {
+        ((void (*)(char*, long long**))(*(const BGSProcedurePatrol_vtbl**)this)->InitExecState)((char*)this, (long long**)context);
     }
-    char* v6 = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 4u, (Struct_14044bcd0*)((Struct_1404792c0_unk00*)a2->unk00)->unk10);
-    if (v6 && (v6[8] & 2) && Actor_CanUseMount(v5)) {
-        Actor_FindHorsetoRideOnLoad(v5);
+    char* mountInput = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 4u, (Struct_14044bcd0*)((Struct_1404792c0_unk00*)context->unk00)->unk10);
+    if (mountInput && (mountInput[8] & 2) && Actor_CanUseMount(patrolActor)) {
+        Actor_FindHorsetoRideOnLoad(patrolActor);
     }
-    v4->unk52 = 0;
-    unsigned int* v7 = ((PatrolActorPackageData*)v4->unk10)->GetCurrentReference(&v26);
-    unsigned char r = BSPointerHandleManagerInterface_GetSmartPointer_7ed00(v7, (char**)&v28);
-    TESObjectREFR* v10 = v28;
-    g.p = (char*)v10;
-    if (v10) {
-        AIProcess* v11 = (AIProcess*)(*(char**)&v5->currentProcess);
-        TESObjectCELL* v12 = v5->parentCell;
-        bool v13 = Actor_DoesFly((char*)v5) && v12 && (v12->formFlags & 0x2000);
-        bool v16 = Actor_DoesFly((char*)v5) && v11 && ([&]() -> bool {
-                       unsigned* v14 = AIProcess_GetOccupiedFurniture(v11, &v27);
-                       unsigned idx = *v14 & 0xFFFFF;
+    patrolState->unk52 = 0;
+    unsigned int* refHandleSlot = ((PatrolActorPackageData*)patrolState->unk10)->GetCurrentReference(&patrolRefHandle);
+    unsigned char r = BSPointerHandleManagerInterface_GetSmartPointer_7ed00(refHandleSlot, (char**)&patrolRef);
+    TESObjectREFR* patrolTarget = patrolRef;
+    g.p = (char*)patrolTarget;
+    if (patrolTarget) {
+        AIProcess* patrolProcess = (AIProcess*)(*(char**)&patrolActor->currentProcess);
+        TESObjectCELL* patrolCell = patrolActor->parentCell;
+        bool flyingInCell = Actor_DoesFly((char*)patrolActor) && patrolCell && (patrolCell->formFlags & 0x2000);
+        bool occupiesSpot = Actor_DoesFly((char*)patrolActor) && patrolProcess && ([&]() -> bool {
+                       unsigned* occupiedSlot = AIProcess_GetOccupiedFurniture(patrolProcess, &furnitureHandle);
+                       unsigned idx = *occupiedSlot & 0xFFFFF;
                        Struct_140479550_ent* ent = &((Struct_140479550_ent*)BSPointerHandleManager_5_HandleEntries)[(unsigned long long)idx];
                        if (!(ent->unk00 & 0x4000000)) return false;
-                       if ((ent->unk00 & 0x3F00000) != (*v14 & 0x3F00000)) return false;
+                       if ((ent->unk00 & 0x3F00000) != (*occupiedSlot & 0x3F00000)) return false;
                        return (ent->unk08->unk08 >> 0xB) == idx;
                    })();
-        if ((v10->formFlags & 0x2000) != 0 || (v13 && !v16)) {
-            v4->unk52 = 1;
-            v5->StartFlight(2);
+        if ((patrolTarget->formFlags & 0x2000) != 0 || (flyingInCell && !occupiesSpot)) {
+            patrolState->unk52 = 1;
+            patrolActor->StartFlight(2);
         } else {
-            r = TESObjectREFR_IsFurniture_ffa40((char*)v10);
+            r = TESObjectREFR_IsFurniture_ffa40((char*)patrolTarget);
             if (r) {
-                r = v5->IsPathing();  // retail 0x1404796c4: rcx = rdi = ((char*)v5)
+                r = patrolActor->IsPathing();  // retail 0x1404796c4: rcx = rdi = ((char*)patrolActor)
                 if (!r) {
-                    unsigned int v17 = TESObjectREFR_SetFirstFreeMarkerReserved_ff890(v10, v5, true);
-                    r = v17;
-                    if (v17 != 0xFFFFFFFFu) {
-                        BGSProcedureTreeExecStateFactory_DestroySafe(v4->unk20);  // retail [rsi+0x20]: a qword, not the byte v4[4]
-                        TESFurniture* v18 = (TESFurniture*)(*(long long*)&v10->data.objectReference);
-                        Opaque_140479550_v19* v19 = (Opaque_140479550_v19*)sub_14045adc0();
-                        BSTDerivedCreator* v20 = (BSTDerivedCreator*)BSTScatterTable_Lookup_5d070((char*)v19, (unsigned long long*)BGSTypedItem_BGSProcedureSitSleepExecState_IProcedureTreeExecState_TypeName);
-                        long long v8 = 0;
-                        if (v20)
-                            v8 = (long long)v20->CreateImpl();
-                        *(long long*)&v4->unk20 = v8;
-                        Opaque_140479550_v21* v21 = (Opaque_140479550_v21*)v4->unk40;
-                        PackageTarget_SetTargType((unsigned char*)v21, 0);
-                        PackageTarget_SetTargReference((char*)v21, v10);
-                        bool v22 = TESFurniture_CanSleepOn(v18);
-                        char* v23 = (char*)&v4->unk28;
-                        BGSProcedureSitSleepExecState* v24 = (BGSProcedureSitSleepExecState*)v4->unk20;
-                        if (v22)
-                            v24->InitSleep((unsigned long long)v23);
+                    unsigned int markerIndex = TESObjectREFR_SetFirstFreeMarkerReserved_ff890(patrolTarget, patrolActor, true);
+                    r = markerIndex;
+                    if (markerIndex != 0xFFFFFFFFu) {
+                        BGSProcedureTreeExecStateFactory_DestroySafe(patrolState->unk20);  // retail [rsi+0x20]: a qword, not the byte patrolState[4]
+                        TESFurniture* furniture = (TESFurniture*)(*(long long*)&patrolTarget->data.objectReference);
+                        Opaque_140479550_v19* procTable = (Opaque_140479550_v19*)sub_14045adc0();
+                        BSTDerivedCreator* stateCreator = (BSTDerivedCreator*)BSTScatterTable_Lookup_5d070((char*)procTable, (unsigned long long*)BGSTypedItem_BGSProcedureSitSleepExecState_IProcedureTreeExecState_TypeName);
+                        long long newState = 0;
+                        if (stateCreator)
+                            newState = (long long)stateCreator->CreateImpl();
+                        *(long long*)&patrolState->unk20 = newState;
+                        Opaque_140479550_v21* targetHolder = (Opaque_140479550_v21*)patrolState->unk40;
+                        PackageTarget_SetTargType((unsigned char*)targetHolder, 0);
+                        PackageTarget_SetTargReference((char*)targetHolder, patrolTarget);
+                        bool canSleep = TESFurniture_CanSleepOn(furniture);
+                        char* stateBuf = (char*)&patrolState->unk28;
+                        BGSProcedureSitSleepExecState* sitSleepState = (BGSProcedureSitSleepExecState*)patrolState->unk20;
+                        if (canSleep)
+                            sitSleepState->InitSleep((unsigned long long)stateBuf);
                         else
-                            v24->InitSit((unsigned long long)v23);
-                        r = Actor_PutActorInChairBedQuick((char*)((long long*)a2->unk00)[0], v10, v17);
+                            sitSleepState->InitSit((unsigned long long)stateBuf);
+                        r = Actor_PutActorInChairBedQuick((char*)((long long*)context->unk00)[0], patrolTarget, markerIndex);
                     }
                 }
             }
@@ -1135,6 +1136,7 @@ char BGSProcedurePatrol::Process(long long** args /* src: GUESS (low) */) {
 }
 
 // sub_14047a550  name: BGSProcedurePatrol::TravelingToNextRef  // src: LE_MAP (?TravelingToNextRef@BGSProcedurePatrol@@IBEXAAVBGSProcessContext@@_N@Z, LE matcher callerprop pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14047a550: updates package target / combat state and evaluates distance/LOS conditions
 void BGSProcedurePatrol::TravelingToNextRef(__int64** pkgData /* src: GUESS (low) */, bool forceFlag /* src: GUESS (low) */) {
     SKD_FN(14047a550);
@@ -1176,8 +1178,8 @@ void BGSProcedurePatrol::TravelingToNextRef(__int64** pkgData /* src: GUESS (low
         pkgHandle->SetActorsAnimation(actor, code, bDistOk);
 
         if (objGuard.p) {
-            TESForm* r13 = (TESForm*)((Struct_14047a550_p*)objGuard.p)->unk40;
-            if (r13->formType == FormType::kFurniture && state->unk20 == nullptr) {
+            TESForm* furniture = (TESForm*)((Struct_14047a550_p*)objGuard.p)->unk40;
+            if (furniture->formType == FormType::kFurniture && state->unk20 == nullptr) {
                 Opaque_14047a550_mgr* mgr = (Opaque_14047a550_mgr*)sub_14045adc0();
                 u64 fac = BSTScatterTable_Lookup_5d070((char*)mgr, &(*(u64*)&BGSTypedItem_BGSProcedureSitSleepExecState_IProcedureTreeExecState_TypeName));
                 __int64 created = 0;
@@ -1188,13 +1190,13 @@ void BGSProcedurePatrol::TravelingToNextRef(__int64** pkgData /* src: GUESS (low
                 Opaque_14047a550_subObj* subObj = (Opaque_14047a550_subObj*)state->unk40;
                 PackageTarget_SetTargType((unsigned char*)subObj, 0);
                 PackageTarget_SetTargReference((char*)subObj, (TESObjectREFR*)objGuard.p);
-                bool isType = TESFurniture_CanSleepOn((TESFurniture*)r13);
-                u64 arg2 = (u64)((__int64*)state + 5);
-                BGSProcedureSitSleepExecState* arg1 = (BGSProcedureSitSleepExecState*)state->unk20;
+                bool isType = TESFurniture_CanSleepOn((TESFurniture*)furniture);
+                u64 initBuf = (u64)((__int64*)state + 5);
+                BGSProcedureSitSleepExecState* sitSleepState = (BGSProcedureSitSleepExecState*)state->unk20;
                 if (isType) {
-                    arg1->InitSleep(arg2);
+                    sitSleepState->InitSleep(initBuf);
                 } else {
-                    arg1->InitSit(arg2);
+                    sitSleepState->InitSit(initBuf);
                 }
             }
         }
@@ -1340,10 +1342,11 @@ void BGSProcedurePatrol::StartTravelToRefLow(char** ctx /* src: GUESS (low) */, 
 }
 
 // sub_14047b250  name: BGSProcedurePatrol::TravelingToNextRefLow  // src: FO4_PDB (order: between 14047a550 and 14047be40; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 917, here 874)
-float BGSProcedurePatrol::TravelingToNextRefLow(char** a2 /* src: GUESS (low) */, unsigned char mode /* src: GUESS (low) */, float timeBudget /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+float BGSProcedurePatrol::TravelingToNextRefLow(char** context /* src: GUESS (low) */, unsigned char mode /* src: GUESS (low) */, float timeBudget /* src: GUESS (medium) */) {
     SKD_FN(14047b250);
-    BGSProcedurePatrolExecState* moveData = (BGSProcedurePatrolExecState*)(a2[1]);  // src: GUESS (medium) second element of the pair, holds the target handle at +0x10
-    Actor* actor = (Actor*)(*(char**)*a2);
+    BGSProcedurePatrolExecState* moveData = (BGSProcedurePatrolExecState*)(context[1]);  // src: GUESS (medium) second element of the pair, holds the target handle at +0x10
+    Actor* actor = (Actor*)(*(char**)*context);
     AIProcess* proc = actor->currentProcess;
     if (!proc) return 0.0f;
 
@@ -1353,7 +1356,7 @@ float BGSProcedurePatrol::TravelingToNextRefLow(char** a2 /* src: GUESS (low) */
     BSPointerHandleManagerInterface_GetSmartPointer(&hnd, (char**)&target);
     float result = timeBudget;
     if (!target) {
-        BGSProcessContext_SetNodeFailed((char*)a2);
+        BGSProcessContext_SetNodeFailed((char*)context);
         result = 0.0f;
     } else {
         bool trackPath = false;
@@ -1361,7 +1364,7 @@ float BGSProcedurePatrol::TravelingToNextRefLow(char** a2 /* src: GUESS (low) */
         if (PlayerCharacter_IsSleepingorResting(g_pPlayer)) {
             trackPath = true;
         } else if (Actor_DidPathingFail(actor)) {
-            BGSProcedurePatrol_StartTravelToRefLow(this, a2, mode);
+            BGSProcedurePatrol_StartTravelToRefLow(this, context, mode);
             result = 0.0f;
             cont = false;
         }
@@ -1373,8 +1376,8 @@ float BGSProcedurePatrol::TravelingToNextRefLow(char** a2 /* src: GUESS (low) */
                 flag = d > 4096.0f;
                 if (flag) {
                     float r = BGSProcedurePatrolExecState_GetPatrolPointRadius((char*)moveData);
-                    float r2 = r * r;
-                    code = ((unsigned (*)(char* p1, char* p2, float p3, float p4, float p5, char p6, char p7))AIProcess_CalculateMoveMode)((char*)proc, (char*)actor, d, r2, r2 * 4.0f, 0, 0);
+                    float radiusSq = r * r;
+                    code = ((unsigned (*)(char* p1, char* p2, float p3, float p4, float p5, char p6, char p7))AIProcess_CalculateMoveMode)((char*)proc, (char*)actor, d, radiusSq, radiusSq * 4.0f, 0, 0);
                 }
             }
             proc->SetActorsAnimation(actor, code, flag);

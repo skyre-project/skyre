@@ -17,6 +17,6 @@ struct NiTCBRotKey {
     static SKD_METHOD void* CreateArray(unsigned int n); // sub_140f96110
     static SKD_METHOD char Insert(float key /* src: GUESS (medium) */, long long* arrayPtr /* src: GUESS (medium) */, unsigned int* count /* src: GUESS (medium) */); // sub_140f96220
     static SKD_METHOD void Interpolate(float weight /* src: GUESS (low) */, void* srcBlock__p, void* dstBlock__p, void* ctx__p); // sub_140f96400
-    SKD_METHOD void CalculateDVals(float* a2, float* a3); // sub_140f96930
+    SKD_METHOD void CalculateDVals(float* prevKey /* src: GUESS (medium) */, float* nextKey /* src: GUESS (medium) */); // sub_140f96930
     static SKD_METHOD bool Equal(float* lhs /* src: GUESS (medium) */, float* rhs /* src: GUESS (medium) */); // sub_140f96440
 };

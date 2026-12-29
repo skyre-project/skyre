@@ -232,28 +232,28 @@ extern "C" void crt_global_delete();  // 141177a80
 void bhkCharRigidBodyController::SetPositionImpl(void* pos__p, bool applyCenterOffset /* src: GUESS (high) */, bool forceWarp /* src: GUESS (high) */) {
     SKD_FN(14109ab10);
     __m128* pos /* src: GUESS (high) */ = (__m128*)pos__p;
-    ahkpCharacterRigidBody* p350 = this->charRigidBodyCharRigidObject;
-    hkpWorldObject* bodyObject = (hkpWorldObject*)(p350 ? (char*)hkpCharacterRigidBody_getRigidBody((char*)p350) : nullptr);
+    ahkpCharacterRigidBody* rigidObj = this->charRigidBodyCharRigidObject;
+    hkpWorldObject* bodyObject = (hkpWorldObject*)(rigidObj ? (char*)hkpCharacterRigidBody_getRigidBody((char*)rigidObj) : nullptr);
     WorldLockGuard lock1((char*)bodyObject->world);
 
-    __m128 v13 = kVec4_Zero_copy2;
-    __m128 centerOffset = v13;
-    __m128 rotatedOffset = v13;
+    __m128 zeroVec = kVec4_Zero_copy2;
+    __m128 centerOffset = zeroVec;
+    __m128 rotatedOffset = zeroVec;
 
     if (applyCenterOffset) {
         ahkpCharacterRigidBody* p = this->charRigidBodyCharRigidObject;
         Struct_14109ab10_v16* rotationBody = (Struct_14109ab10_v16*)(p ? (char*)hkpCharacterRigidBody_getRigidBody((char*)p) : nullptr);
         hkVector4_setRotatedDir(&rotatedOffset, &rotationBody->unk170, this->direction);
         centerOffset = rotatedOffset;
-        v13 = kVec4_Zero_copy2;
+        zeroVec = kVec4_Zero_copy2;
     }
 
     __m128 targetPosition = _mm_add_ps(*pos, centerOffset);
     __m128 position = targetPosition;
-    __m128 newVel = v13;
+    __m128 newVel = zeroVec;
 
-    ahkpCharacterRigidBody* p2 = this->charRigidBodyCharRigidObject;
-    Struct_14109ab10_v19* positionBody = (Struct_14109ab10_v19*)(p2 ? (char*)hkpCharacterRigidBody_getRigidBody((char*)p2) : nullptr);
+    ahkpCharacterRigidBody* positionObj = this->charRigidBodyCharRigidObject;
+    Struct_14109ab10_v19* positionBody = (Struct_14109ab10_v19*)(positionObj ? (char*)hkpCharacterRigidBody_getRigidBody((char*)positionObj) : nullptr);
 
     __m128 diff = _mm_sub_ps(targetPosition, *(__m128*)positionBody->unk1A0);
     __m128 abs_diff = _mm_and_ps(diff, kMask_AllA_copy2);
@@ -283,43 +283,43 @@ void bhkCharRigidBodyController::SetPositionImpl(void* pos__p, bool applyCenterO
                 reloadedCharacterRigidBody = nullptr;
             }
 
-            __m128 v25 = *(__m128*)&res_ptr->motion.motionState.sweptTransform.rotation1.x;
-            __m128 v26 = _mm_shuffle_ps(v25, v25, 0xff);
-            __m128 v5 = _mm_add_ps(_mm_mul_ps(v26, v26), kVec4_Neg0p5);
-            __m128 v6 = *(__m128*)&entity->motion.motionState.sweptTransform.centerOfMassLocal;
-            __m128 v27 = _mm_mul_ps(v6, v25);
-            __m128 v28 = _mm_add_ss(_mm_shuffle_ps(v27, v27, 0x55), v27);
-            __m128 v29 = _mm_add_ss(_mm_shuffle_ps(v27, v27, 0xaa), v28);
-            __m128 v2 = _mm_mul_ps(v25, _mm_shuffle_ps(v29, v29, 0x00));
+            __m128 rotQuat = *(__m128*)&res_ptr->motion.motionState.sweptTransform.rotation1.x;
+            __m128 rotW = _mm_shuffle_ps(rotQuat, rotQuat, 0xff);
+            __m128 wTerm = _mm_add_ps(_mm_mul_ps(rotW, rotW), kVec4_Neg0p5);
+            __m128 comVec = *(__m128*)&entity->motion.motionState.sweptTransform.centerOfMassLocal;
+            __m128 productVec = _mm_mul_ps(comVec, rotQuat);
+            __m128 partialDot = _mm_add_ss(_mm_shuffle_ps(productVec, productVec, 0x55), productVec);
+            __m128 dotSum = _mm_add_ss(_mm_shuffle_ps(productVec, productVec, 0xaa), partialDot);
+            __m128 axisTerm = _mm_mul_ps(rotQuat, _mm_shuffle_ps(dotSum, dotSum, 0x00));
 
-            __m128 c1 = _mm_mul_ps(_mm_shuffle_ps(v25, v25, 0xc9), _mm_shuffle_ps(v6, v6, 0xd2));
-            __m128 c2 = _mm_mul_ps(_mm_shuffle_ps(v25, v25, 0xd2), _mm_shuffle_ps(v6, v6, 0xc9));
-            __m128 v1 = _mm_mul_ps(_mm_sub_ps(c1, c2), v26);
+            __m128 crossA = _mm_mul_ps(_mm_shuffle_ps(rotQuat, rotQuat, 0xc9), _mm_shuffle_ps(comVec, comVec, 0xd2));
+            __m128 crossB = _mm_mul_ps(_mm_shuffle_ps(rotQuat, rotQuat, 0xd2), _mm_shuffle_ps(comVec, comVec, 0xc9));
+            __m128 crossTerm = _mm_mul_ps(_mm_sub_ps(crossA, crossB), rotW);
 
-            __m128 v30 = _mm_add_ps(_mm_add_ps(_mm_mul_ps(v6, v5), v2), v1);
-            __m128 v31 = _mm_add_ps(_mm_add_ps(v30, v30), position);
+            __m128 sumTerms = _mm_add_ps(_mm_add_ps(_mm_mul_ps(comVec, wTerm), axisTerm), crossTerm);
+            __m128 predictedPos = _mm_add_ps(_mm_add_ps(sumTerms, sumTerms), position);
 
-            Struct_14109ab10_v9* v9 = (Struct_14109ab10_v9*)(reloadedCharacterRigidBody ? (char*)hkpCharacterRigidBody_getRigidBody(reloadedCharacterRigidBody) : nullptr);
+            Struct_14109ab10_v9* warpBody = (Struct_14109ab10_v9*)(reloadedCharacterRigidBody ? (char*)hkpCharacterRigidBody_getRigidBody(reloadedCharacterRigidBody) : nullptr);
 
             __m128 inv_dt = _mm_set_ss(kFloat_1_copy10 / warpDistance);
             inv_dt = _mm_shuffle_ps(inv_dt, inv_dt, 0x00);
-            newVel = _mm_mul_ps(_mm_sub_ps(v31, *(__m128*)v9->unk1C0), inv_dt);
+            newVel = _mm_mul_ps(_mm_sub_ps(predictedPos, *(__m128*)warpBody->unk1C0), inv_dt);
         } else {
             Struct_14109ab10_rcx_340* rcx_340 = (Struct_14109ab10_rcx_340*)&this->charRigidBody;
             Opaque_14109ab10_v33* unk10 = (Opaque_14109ab10_v33*)rcx_340->unk10;
             if (unk10) {
-                Struct_14109ab10_v34* v34 = (Struct_14109ab10_v34*)(char*)((bhkCharacterRigidBody*)rcx_340)->GetWorld1();  // class: RECORDED (receiver seen in the original game)
-                char* v35 = v34 ? (char*)v34->unk430 : nullptr;
-                VirtualLockGuard lock2(v35);
-                Opaque_14109ab10_v38* v38 = (Opaque_14109ab10_v38*)hkpCharacterRigidBody_getRigidBody((char*)unk10);
-                hkpRigidBody_setPosition_4ce90((hkpRigidBody*)v38, &position);
+                Struct_14109ab10_v34* warpWorld = (Struct_14109ab10_v34*)(char*)((bhkCharacterRigidBody*)rcx_340)->GetWorld1();  // class: RECORDED (receiver seen in the original game)
+                char* warpWorldPtr = warpWorld ? (char*)warpWorld->unk430 : nullptr;
+                VirtualLockGuard lock2(warpWorldPtr);
+                Opaque_14109ab10_v38* pendingBody = (Opaque_14109ab10_v38*)hkpCharacterRigidBody_getRigidBody((char*)unk10);
+                hkpRigidBody_setPosition_4ce90((hkpRigidBody*)pendingBody, &position);
             }
         }
     }
 
-    ahkpCharacterRigidBody* v40 = this->charRigidBodyCharRigidObject;
-    if (v40) {
-        hkpCharacterRigidBody_setLinearVelocity((char*)v40, &newVel, this->stepInfo.unk08);
+    ahkpCharacterRigidBody* velocityObj = this->charRigidBodyCharRigidObject;
+    if (velocityObj) {
+        hkpCharacterRigidBody_setLinearVelocity((char*)velocityObj, &newVel, this->stepInfo.unk08);
     }
 }
 
@@ -347,6 +347,7 @@ void bhkCharRigidBodyController::GetTransformImpl(void* outTransform__p) {
 }
 
 // sub_14109bb50  name: bhkCharRigidBodyController::RotateImpl  // src: COMMONLIB (vtable slot 0x13: virtual void RotateImpl(hkTransform& a_tranform) = 0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14109bb50: computes angular velocity from target rotation and applies it or falls back to vfunc +0x28
 void bhkCharRigidBodyController::RotateImpl(void* targetTransform__p /* src: GUESS (medium) */) {
     SKD_FN(14109bb50);
@@ -368,40 +369,40 @@ void bhkCharRigidBodyController::RotateImpl(void* targetTransform__p /* src: GUE
     hkQuaternion_set((unsigned*)&currentQuat, currentTransform);
     hkQuaternion_set((unsigned*)&targetQuat, targetTransform);
 
-    __m128 v8 = _mm_xor_ps(currentQuat, kMask_SSS0);
-    __m128 v9 = _mm_shuffle_ps(targetQuat, targetQuat, 0xFF);
-    __m128 v10 = _mm_shuffle_ps(v8, v8, 0xFF);
-    __m128 v11 = _mm_add_ps(
+    __m128 conjCurrent = _mm_xor_ps(currentQuat, kMask_SSS0);
+    __m128 targetW = _mm_shuffle_ps(targetQuat, targetQuat, 0xFF);
+    __m128 conjW = _mm_shuffle_ps(conjCurrent, conjCurrent, 0xFF);
+    __m128 crossSum = _mm_add_ps(
         _mm_add_ps(
             _mm_sub_ps(
-                _mm_mul_ps(_mm_shuffle_ps(targetQuat, targetQuat, 0xC9), _mm_shuffle_ps(v8, v8, 0xD2)),
-                _mm_mul_ps(_mm_shuffle_ps(targetQuat, targetQuat, 0xD2), _mm_shuffle_ps(v8, v8, 0xC9))),
-            _mm_mul_ps(_mm_shuffle_ps(v9, v9, 0), v8)),
-        _mm_mul_ps(_mm_shuffle_ps(v10, v10, 0), targetQuat));
+                _mm_mul_ps(_mm_shuffle_ps(targetQuat, targetQuat, 0xC9), _mm_shuffle_ps(conjCurrent, conjCurrent, 0xD2)),
+                _mm_mul_ps(_mm_shuffle_ps(targetQuat, targetQuat, 0xD2), _mm_shuffle_ps(conjCurrent, conjCurrent, 0xC9))),
+            _mm_mul_ps(_mm_shuffle_ps(targetW, targetW, 0), conjCurrent)),
+        _mm_mul_ps(_mm_shuffle_ps(conjW, conjW, 0), targetQuat));
 
-    __m128 v12 = _mm_mul_ps(targetQuat, v8);
-    __m128 v12_y = _mm_add_ss(_mm_shuffle_ps(v12, v12, 0x55), v12);
-    __m128 v13 = _mm_add_ss(_mm_shuffle_ps(v12, v12, 0xAA), v12_y);
-    __m128 v14 = _mm_shuffle_ps(v11, _mm_unpackhi_ps(v11, _mm_sub_ps(v12, _mm_shuffle_ps(v13, v13, 0))), 0xC4);
+    __m128 quatProduct = _mm_mul_ps(targetQuat, conjCurrent);
+    __m128 v12_y = _mm_add_ss(_mm_shuffle_ps(quatProduct, quatProduct, 0x55), quatProduct);
+    __m128 wSum = _mm_add_ss(_mm_shuffle_ps(quatProduct, quatProduct, 0xAA), v12_y);
+    __m128 errorQuat = _mm_shuffle_ps(crossSum, _mm_unpackhi_ps(crossSum, _mm_sub_ps(quatProduct, _mm_shuffle_ps(wSum, wSum, 0))), 0xC4);
 
     __m128 half = _mm_set_ss(kFloat_0p5_copy3);
     __m128 three = _mm_set_ss(kFloat_3_copy2);
     __m128 zero = _mm_setzero_ps();
 
-    __m128 v17 = _mm_mul_ps(v14, v14);
-    __m128 v18 = _mm_add_ps(v17, _mm_shuffle_ps(v17, v17, 0x4E));
-    __m128 v19 = _mm_add_ps(_mm_shuffle_ps(v18, v18, 0xB1), v18);
-    __m128 v20 = _mm_shuffle_ps(v19, v19, 0);
-    __m128 eq0 = _mm_cmpeq_ss(v20, zero);
-    __m128 rsq = _mm_rsqrt_ss(v20);
-    __m128 v22 = _mm_mul_ss(_mm_mul_ss(half, rsq), _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(v20, rsq), rsq)));
-    __m128 v23 = _mm_andnot_ps(eq0, v22);
-    __m128 v24 = _mm_mul_ps(v14, _mm_shuffle_ps(v23, v23, 0));
+    __m128 errorSq = _mm_mul_ps(errorQuat, errorQuat);
+    __m128 errorSqSum = _mm_add_ps(errorSq, _mm_shuffle_ps(errorSq, errorSq, 0x4E));
+    __m128 errorSqTotal = _mm_add_ps(_mm_shuffle_ps(errorSqSum, errorSqSum, 0xB1), errorSqSum);
+    __m128 errorLenSq = _mm_shuffle_ps(errorSqTotal, errorSqTotal, 0);
+    __m128 lenIsZero = _mm_cmpeq_ss(errorLenSq, zero);
+    __m128 rsq = _mm_rsqrt_ss(errorLenSq);
+    __m128 invLenEst = _mm_mul_ss(_mm_mul_ss(half, rsq), _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(errorLenSq, rsq), rsq)));
+    __m128 invLenMasked = _mm_andnot_ps(lenIsZero, invLenEst);
+    __m128 axisScaled = _mm_mul_ps(errorQuat, _mm_shuffle_ps(invLenMasked, invLenMasked, 0));
 
     __m128 angularVel = kVec4_Zero_copy2;  // src: GUESS (medium) (angular velocity, zero unless the angle is large enough)
     __m128 angularVelSnapshot = angularVel;  // src: GUESS (low) (copy handed to the apply call)
-    __m128 v26 = _mm_and_ps(_mm_shuffle_ps(v24, v24, 0xFF), kMask_AllA);
-    float w_abs = _mm_cvtss_f32(v26);
+    __m128 wAbsVec = _mm_and_ps(_mm_shuffle_ps(axisScaled, axisScaled, 0xFF), kMask_AllA);
+    float w_abs = _mm_cvtss_f32(wAbsVec);
     if (w_abs < kFloat_1_copy10) {
         angle2 = _mm_set_ss(acosf(w_abs));
     } else if (w_abs <= 0.0f) {
@@ -410,26 +411,26 @@ void bhkCharRigidBodyController::RotateImpl(void* targetTransform__p /* src: GUE
 
     angle2 = _mm_add_ss(angle2, angle2);
     if (_mm_cvtss_f32(angle2) > kFloat_0p001) {
-        __m128 v27 = _mm_mul_ps(v24, v24);
-        __m128 v28 = _mm_add_ss(_mm_shuffle_ps(v27, v27, 0x55), v27);
-        __m128 v29 = _mm_add_ss(_mm_shuffle_ps(v27, v27, 0xAA), v28);
-        __m128 v30 = _mm_shuffle_ps(v29, v29, 0);
-        __m128 eq0_2 = _mm_cmpeq_ss(v30, zero);
-        __m128 rsq2 = _mm_rsqrt_ss(v30);
-        __m128 v31 = _mm_mul_ss(_mm_mul_ss(half, rsq2), _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(v30, rsq2), rsq2)));
-        __m128 v32 = _mm_andnot_ps(eq0_2, v31);
-        __m128 v33 = _mm_mul_ps(v24, _mm_shuffle_ps(v32, v32, 0));
-        if ((_mm_movemask_ps(_mm_cmplt_ps(v24, _mm_setzero_ps())) & 8) != 0) {
-            v33 = _mm_xor_ps(v33, kMask_AllS);
+        __m128 axisSq = _mm_mul_ps(axisScaled, axisScaled);
+        __m128 axisSqSum = _mm_add_ss(_mm_shuffle_ps(axisSq, axisSq, 0x55), axisSq);
+        __m128 axisSqTotal = _mm_add_ss(_mm_shuffle_ps(axisSq, axisSq, 0xAA), axisSqSum);
+        __m128 axisLenSq = _mm_shuffle_ps(axisSqTotal, axisSqTotal, 0);
+        __m128 eq0_2 = _mm_cmpeq_ss(axisLenSq, zero);
+        __m128 rsq2 = _mm_rsqrt_ss(axisLenSq);
+        __m128 axisInvEst = _mm_mul_ss(_mm_mul_ss(half, rsq2), _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(axisLenSq, rsq2), rsq2)));
+        __m128 axisInvMasked = _mm_andnot_ps(eq0_2, axisInvEst);
+        __m128 axisUnit = _mm_mul_ps(axisScaled, _mm_shuffle_ps(axisInvMasked, axisInvMasked, 0));
+        if ((_mm_movemask_ps(_mm_cmplt_ps(axisScaled, _mm_setzero_ps())) & 8) != 0) {
+            axisUnit = _mm_xor_ps(axisUnit, kMask_AllS);
         }
         angle2 = _mm_div_ss(angle2, _mm_set_ss(deltaTime));
-        angularVel = _mm_mul_ps(_mm_shuffle_ps(angle2, angle2, 0), v33);
+        angularVel = _mm_mul_ps(_mm_shuffle_ps(angle2, angle2, 0), axisUnit);
         angularVelSnapshot = angularVel;
     }
 
-    __m128 v34 = _mm_mul_ps(angularVel, angularVel);
-    __m128 sum_xy = _mm_add_ss(_mm_shuffle_ps(v34, v34, 0x55), v34);
-    float volatile speedSq = _mm_cvtss_f32(_mm_add_ss(_mm_shuffle_ps(v34, v34, 0xAA), sum_xy));  // src: GUESS (medium) (squared angular speed)
+    __m128 angularSq = _mm_mul_ps(angularVel, angularVel);
+    __m128 sum_xy = _mm_add_ss(_mm_shuffle_ps(angularSq, angularSq, 0x55), angularSq);
+    float volatile speedSq = _mm_cvtss_f32(_mm_add_ss(_mm_shuffle_ps(angularSq, angularSq, 0xAA), sum_xy));  // src: GUESS (medium) (squared angular speed)
 
     char* charBody = (char*)this->charRigidBodyCharRigidObject;  // src: GUESS (medium) (character body used for the speed limit lookup)
     Struct_14109bb50_charInfo* charInfo = (Struct_14109bb50_charInfo*)(charBody ? hkpCharacterRigidBody_getRigidBody(charBody) : 0ULL);  // src: GUESS (low)

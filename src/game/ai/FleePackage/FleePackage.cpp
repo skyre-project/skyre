@@ -372,10 +372,10 @@ extern "C" unsigned char FleePackage_EvaluateReferenceforGuardorFriend(TESForm* 
 // sub_1407b9ad0 -- FleePackage constructor (this, target form, a3, a4): base ctor, member containers at +0xe0/+0xf0, then
 // (when a target is given) builds the package's two data helper objects from the target / a3 / a4 and attaches them, finally sets
 // the default flee parameters.
-FleePackage* FleePackage::Construct(TESForm* target /* src: GUESS (high) */, Opaque_1407b9ad0_arg3* arg3 /* src: GUESS (low) */, Opaque_1407b9ad0_arg4* arg4 /* src: GUESS (low) */) {
+FleePackage* FleePackage::Construct(TESForm* target /* src: GUESS (high) */, Opaque_1407b9ad0_arg3* cell /* src: GUESS (low) */, Opaque_1407b9ad0_arg4* destinationCell /* src: GUESS (low) */) {
     SKD_FN(1407b9ad0);
     __assume((void*)this);
-    new ((void*)this) Flee(target, (void*)arg3, (void*)arg4);
+    new ((void*)this) Flee(target, (void*)cell, (void*)destinationCell);
     return this;
 }
 
@@ -413,6 +413,7 @@ long long FleePackage::SetTeleportDoor(TESObjectREFR* ref /* src: GUESS (medium)
 }
 
 // sub_1407bb190  name: FleePackage::CreateAvoidNodeArray  // src: LE_MAP (?CreateAvoidNodeArray@FleePackage@@QAEPAVBSPathingAvoidNodeArray@@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 char* FleePackage::CreateAvoidNodeArray() {
     SKD_FN(1407bb190);
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
@@ -462,9 +463,9 @@ char* FleePackage::CreateAvoidNodeArray() {
                 remaining = --*countPtr;
             }
             if (remaining) {
-                char* b2 = (char*)this->avoidRefs.data;
-                cur = &((unsigned*)b2)[(unsigned)handleIdx];
-                end = &((unsigned*)b2)[remaining];
+                char* avoidArray = (char*)this->avoidRefs.data;
+                cur = &((unsigned*)avoidArray)[(unsigned)handleIdx];
+                end = &((unsigned*)avoidArray)[remaining];
             } else {
                 cur = 0;
                 end = 0;
@@ -857,6 +858,7 @@ unsigned* FleePackage::GetClosestAvoidedRef(unsigned* outHandle /* src: GUESS (m
 }
 
 // sub_1407ba090  name: FleePackage::CalculateFleePointExterior  // src: FO4_PDB (?CalculateFleePointExterior@FleePackage@@QEAA?AVNiPoint3@@PEAVActor@@PEAVTESObjectREFR@@_N@Z, matched within its source file (tools: small pool), confidence: medium: score 22.8, gap 16.4)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407ba090: computes target 3D position via spatial search or raycast fallback
 void* FleePackage::CalculateFleePointExterior(clib::NiPoint3* outPos__p /* src: GUESS (high) */, TESObjectREFR* refr /* src: GUESS (medium) */, void* otherRef__p, bool useSpatialSearch /* src: GUESS (medium) */) {
     SKD_FN(1407ba090);
@@ -916,17 +918,17 @@ void* FleePackage::CalculateFleePointExterior(clib::NiPoint3* outPos__p /* src: 
             dir1.z = refr->data.location.z - otherRef->unk5C;
             NiPoint3_Unitize(&dir1.x);
 
-            float px1 = dir1.x * scale1 + refr->data.location.x;
-            float py1 = dir1.y * scale1 + refr->data.location.y;
-            float pz1 = dir1.z * scale1 + refr->data.location.z;
-            outPos->x = px1;
-            dir1.x = px1;
-            outPos->y = py1;
-            dir1.y = py1;
-            outPos->z = pz1;
+            float firstX = dir1.x * scale1 + refr->data.location.x;
+            float firstY = dir1.y * scale1 + refr->data.location.y;
+            float firstZ = dir1.z * scale1 + refr->data.location.z;
+            outPos->x = firstX;
+            dir1.x = firstX;
+            outPos->y = firstY;
+            dir1.y = firstY;
+            outPos->z = firstZ;
             TESObjectCELL* cell1 = (TESObjectCELL*)(*(void**)&refr->parentCell);
             Pathing* mgr1 = Pathing_pInstance;
-            dir1.z = pz1;
+            dir1.z = firstZ;
             TESWorldSpace* arg2_1 = refr->GetWorldSpace();
             float rad = kFloat_200;
             mgr1->FindPointOnNavMesh(arg2_1, cell1, &dir1.x, rad, &outPos->x);  // src: GUESS (low)
@@ -941,16 +943,16 @@ void* FleePackage::CalculateFleePointExterior(clib::NiPoint3* outPos__p /* src: 
                 NiPoint3_Unitize(&dir2.x);
 
                 TESObjectCELL* cell2 = (TESObjectCELL*)(*(void**)&refr->parentCell);
-                float px2 = dir2.x * scale2 + refr->data.location.x;
-                float py2 = dir2.y * scale2 + refr->data.location.y;
-                float pz2 = dir2.z * scale2 + refr->data.location.z;
-                outPos->x = px2;
-                dir2.x = px2;
-                outPos->y = py2;
-                dir2.y = py2;
-                outPos->z = pz2;
+                float secondX = dir2.x * scale2 + refr->data.location.x;
+                float secondY = dir2.y * scale2 + refr->data.location.y;
+                float secondZ = dir2.z * scale2 + refr->data.location.z;
+                outPos->x = secondX;
+                dir2.x = secondX;
+                outPos->y = secondY;
+                dir2.y = secondY;
+                outPos->z = secondZ;
                 Pathing* mgr2 = Pathing_pInstance;
-                dir2.z = pz2;
+                dir2.z = secondZ;
                 TESWorldSpace* arg2_2 = refr->GetWorldSpace();
                 mgr2->FindPointOnNavMesh(arg2_2, cell2, &dir2.x, rad, &outPos->x);  // src: GUESS (low)
             }

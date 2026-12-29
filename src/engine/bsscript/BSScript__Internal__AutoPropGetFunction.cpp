@@ -64,7 +64,7 @@ char** BSScript__Internal__AutoPropGetFunction::GetStringValue(void* unusedArg /
 // a non-null payload (+0x30), copies element (a1[0x28] + 3) of the object's property array
 // (sub_141490780) into the result slot at *a2 + 0x70.  Otherwise, under alloc tag 0x14, sets the result
 // to None and logs "Missing object for getting property" (error buffers 1 KB, severity 2).  Returns 0.
-long long BSScript__Internal__AutoPropGetFunction::Run(long long* ctx /* src: GUESS (low) */, SkyrimScript__Logger* a3 /* src: GUESS (low) */) {
+long long BSScript__Internal__AutoPropGetFunction::Run(long long* ctx /* src: GUESS (low) */, SkyrimScript__Logger* logger /* src: GUESS (low) */) {
     SKD_FN(1414d6b60);
     bool found = false;  // src: GUESS (medium) set once the property element is copied
     Struct_1414d6b60_selfRecord* selfRecord = (Struct_1414d6b60_selfRecord*)*(char**)&((Struct_14149e920*)(*ctx))->unk60;  // src: GUESS (medium) frame's this record
@@ -87,7 +87,7 @@ long long BSScript__Internal__AutoPropGetFunction::Run(long long* ctx /* src: GU
         char out[1024];  // src: GUESS (low) formatted error with stack
         crt_sprintf_s_18990(buf, 0x400, "Missing object for getting property");
         BSScript_FormatError_9ab10((void*)*ctx, buf, 2, out, 0x400);
-        a3->RecordError(out, 2);
+        logger->RecordError(out, 2);
     }
     core1_tlsAllocTag = savedTag;
     return 0;

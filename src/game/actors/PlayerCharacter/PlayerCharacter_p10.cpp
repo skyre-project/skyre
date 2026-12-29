@@ -470,27 +470,28 @@ bool PlayerCharacter::HandlePositionPlayerRequest() {
 }
 
 // sub_14074bbe0  name: PlayerCharacter::HasLOSToTarget  // src: FO4_PDB (order: between 14074a6f0 and 14074bf70; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1270, here 896)
-// sub_14074bbe0 -- line of sight from the camera to a reference (a1 = the looking actor, a2 = the target, a3 = out:
-// "in the camera frustum"). *a3 = the target (its 3D through vfunc +0x380 -> +0x18, else its position when a2+0x40
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_14074bbe0 -- line of sight from the camera to a reference (a1 = the looking actor, target = the target, isInFrustum = out:
+// "in the camera frustum"). *isInFrustum = the target (its 3D through vfunc +0x380 -> +0x18, else its position when target+0x40
 // answers vfunc +0x210) is inside the main camera's frustum (sub_140224640 / sub_140224660 with the camera's
 // culling data at cam+0x128). If so, up to three Havok rays (TES pick, layer 0x29 with a1's collision group,
 // all-hits collector sub_140404230 that ignores the target if it is an actor) go from the camera position to the
 // target at 0.75 / 0.5 / 0.25 of its height (vfunc +0x3a0 minus +0x398); the target is visible as soon as a ray
-// hits nothing or hits the target itself. If no ray sees it and the target is an actor, sub_1406a2400(a1, a2, 3)
+// hits nothing or hits the target itself. If no ray sees it and the target is an actor, sub_1406a2400(a1, target, 3)
 // decides. The pick data is NOT reset between rays (retail). Written from the retail asm.
-bool PlayerCharacter::HasLOSToTarget(TESObjectREFR* a2, char* a3) {
+bool PlayerCharacter::HasLOSToTarget(TESObjectREFR* target /* src: GUESS (medium) */, char* isInFrustum /* src: GUESS (medium) */) {
     SKD_FN(14074bbe0);
-    *a3 = 0;
+    *isInFrustum = 0;
     bool seen = false;
-    if (!a2)
+    if (!target)
         return seen;
     BSSceneGraph* cam = (BSSceneGraph*)Main_spWorldRoot;
     float* camNode = cam->children.freeIdx ? *(float**)cam->children.data : 0;
     NiCamera* cull = cam->camera;
     bool inFrustum = false;
     bool decided = false;
-    if (a2->Get3D2()) {
-        NiAVObject* holder = a2->Get3D2();
+    if (target->Get3D2()) {
+        NiAVObject* holder = target->Get3D2();
         NiNode* obj = holder->AsNode();
         if (obj) {
             inFrustum = NodeInFrustum((char*)obj, (char*)cull);
@@ -498,24 +499,24 @@ bool PlayerCharacter::HasLOSToTarget(TESObjectREFR* a2, char* a3) {
         }
     }
     if (!decided) {
-        TESBoundObject* p40 = a2->data.objectReference;
-        if (!p40 || !p40->IsMarker())
+        TESBoundObject* baseObject = target->data.objectReference;
+        if (!baseObject || !baseObject->IsMarker())
             return seen;
         float pos[4];
-        pos[0] = a2->data.location.x;
-        pos[1] = a2->data.location.y;
-        pos[2] = a2->data.location.z;
+        pos[0] = target->data.location.x;
+        pos[1] = target->data.location.y;
+        pos[2] = target->data.location.z;
         pos[3] = 1.0f;
         inFrustum = NiCamera_BoundInFrustum(pos, (char*)cull);
     }
-    *a3 = inFrustum;
-    if (!*a3)
+    *isInFrustum = inFrustum;
+    if (!*isInFrustum)
         return seen;
 
     float cx = camNode[0x1b];
     float cy = camNode[0x1c];
     float cz = camNode[0x1d];
-    Actor* actor = (Actor*)(a2->formType == 0x3e ? (char*)a2 : 0);
+    Actor* actor = (Actor*)(target->formType == 0x3e ? (char*)target : 0);
     PickData pick;
     pick.enableShapeCollectionFilter = 0;
     pick.hitFraction = 1.0f;
@@ -537,12 +538,12 @@ bool PlayerCharacter::HasLOSToTarget(TESObjectREFR* a2, char* a3) {
     ((Actor*)this)->GetCollisionFilter(&group);
     pick.filterInfo = (group & 0xffff0000) | 0x29;
     float top[3], bottom[3];
-    float* t = (float*)a2->GetBoundMax(top);
-    float* b = a2->GetBoundMin(bottom);
+    float* t = (float*)target->GetBoundMax(top);
+    float* b = target->GetBoundMin(bottom);
     float h = t[2] - b[2];
-    float x = a2->data.location.x;
-    float y = a2->data.location.y;
-    float z = a2->data.location.z;
+    float x = target->data.location.x;
+    float y = target->data.location.y;
+    float z = target->data.location.z;
     float zs[3];
     zs[0] = h * kFloat_0p75 + z;
     zs[1] = h * kFloat_0p5_copy3 + z;
@@ -559,7 +560,7 @@ bool PlayerCharacter::HasLOSToTarget(TESObjectREFR* a2, char* a3) {
         TESObjectREFR* ref = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D(hit);  // src: GUESS (confidence: medium) (read off the code: ref -> TESObjectREFR)
         if (ref)
             _InterlockedIncrement((volatile long*)&ref->_refCount);
-        seen = !hit || ref == a2;
+        seen = !hit || ref == target;
         if (ref)
             ReleaseRef((char*)ref);
         if (++i >= 3)

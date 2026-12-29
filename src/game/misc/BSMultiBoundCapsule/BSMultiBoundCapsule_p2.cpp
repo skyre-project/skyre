@@ -8,9 +8,9 @@ struct NiCloningProcess;
 extern "C" long long BSMultiBoundShape_CopyMembers(BSMultiBoundShape* a, BSMultiBoundShape* b, NiCloningProcess* c);  // 140fe4f80
 
 // sub_141002480  name: BSMultiBoundCapsule::CopyMembers  // src: FO4_PDB (BSMultiBoundCapsule::CopyMembers, exact hash of the masked bytes, unique on both sides)
-unsigned int BSMultiBoundCapsule::CopyMembers(BSMultiBoundCapsule* pDest /* name src: FO4_PDB */, NiCloningProcess* r8) {
+unsigned int BSMultiBoundCapsule::CopyMembers(BSMultiBoundCapsule* pDest /* name src: FO4_PDB */, NiCloningProcess* cloneProcess /* src: GUESS (medium) */) {
     SKD_FN(141002480);
-    BSMultiBoundShape_CopyMembers(this, pDest, r8);
+    BSMultiBoundShape_CopyMembers(this, pDest, cloneProcess);
     pDest->pointA.x = this->pointA.x;
     pDest->pointA.y = this->pointA.y;
     pDest->pointA.z = this->pointA.z;

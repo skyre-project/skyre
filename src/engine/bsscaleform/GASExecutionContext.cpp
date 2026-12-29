@@ -66,7 +66,7 @@ extern "C" unsigned int GFxSprite_GetLoadingFrame(GFxSprite* self);
 
 // sub_140d2f210  name: GASExecutionContext::WaitForFrameOpCode  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.619, 2 matched callees agree; declared void GASExecutionContext::WaitForFrameOpCode(GASActionBuffer *,int))
 // sub_140d2f210: GFx ActionWaitForFrame / ActionWaitForFrame2 opcode handler
-void GASExecutionContext::WaitForFrameOpCode(Struct_140d1e1b0* a2, int a3) {
+void GASExecutionContext::WaitForFrameOpCode(Struct_140d1e1b0* actionBuffer /* src: GUESS (medium) */, int opcode /* src: GUESS (medium) */) {
     SKD_FN(140d2f210);
     uint32_t frame = 0;
     Struct_140d2f210_env2* env = (Struct_140d2f210_env2*)this->environment;
@@ -78,14 +78,14 @@ void GASExecutionContext::WaitForFrameOpCode(Struct_140d1e1b0* a2, int a3) {
 
     bool ok;
     uint32_t skipCount;
-    if (a3 == 0x8A) {
+    if (opcode == 0x8A) {
         ok = true;
         Struct_140d2f210_p* p = (Struct_140d2f210_p*)((uint8_t*)this->actionData + this->unk28);
         frame = (uint32_t)p->unk03 | ((uint32_t)p->unk04 << 8);
         skipCount = p->unk05;
     } else {
         GASEnvironment* e = (GASEnvironment*)this->environment;  // src: GUESS (confidence: low) (read off the code: e -> GASEnvironment)
-        ok = GASActionBuffer_ResolveFrameNumber(a2, e, (GASValue*)(*(void**)&e->Stack), nullptr, &frame);
+        ok = GASActionBuffer_ResolveFrameNumber(actionBuffer, e, (GASValue*)(*(void**)&e->Stack), nullptr, &frame);
         uint8_t* code = (uint8_t*)this->actionData;
         int64_t off = this->unk28;
         Struct_140d2f210_env2* env2 = (Struct_140d2f210_env2*)this->environment;
@@ -102,7 +102,7 @@ void GASExecutionContext::WaitForFrameOpCode(Struct_140d1e1b0* a2, int a3) {
         if (totalFrames && frame >= totalFrames)
             frame = totalFrames - 1;
         if (frame >= GFxSprite_GetLoadingFrame(target)) {
-            uint32_t bufLen = ((Struct_140d2f210_unk10*)a2->unk10)->unk18;
+            uint32_t bufLen = ((Struct_140d2f210_unk10*)actionBuffer->unk10)->unk18;
             uint32_t pos = this->nextPC;
             uint32_t i = 0;
             if (skipCount) {

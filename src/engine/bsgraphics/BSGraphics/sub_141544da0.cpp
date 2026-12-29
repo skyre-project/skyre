@@ -105,6 +105,7 @@ extern "C" float DAT_1433363ec;
 extern "C" float DAT_1433363f0;
 extern "C" NiSourceTexture* DAT_143336410;  // class: NiSourceTexture (te: heap scan)
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" int sub_141544da0(Struct_14101e4e0* self /* src: GUESS (medium) */, int startIdx /* src: GUESS (low) */, unsigned int param3 /* src: GUESS (low) */) {
     ptrdiff_t idx = startIdx;  // src: GUESS (low)
     if (!self->unk18)
@@ -207,30 +208,30 @@ extern "C" int sub_141544da0(Struct_14101e4e0* self /* src: GUESS (medium) */, i
 
     if (self->unk2C == 1) {
         int64_t cIdx = (int)ImageSpaceEffectTemporalAA_GetHistoryTarget();  // src: GUESS (low)
-        uint32_t m4 = g_BSGraphics_Renderer_Init_07b70_index;
+        uint32_t branchMask = g_BSGraphics_Renderer_Init_07b70_index;
         uint64_t srv5 = *(uint64_t*)&((Struct_141544da0_poolBase_el*)((Struct_141544da0_poolBase_h*)poolBase)->unkA70)[cIdx].unk00;
         if (g_BSGraphics_Renderer_Init_07b70_ptr_6 != srv5) {
-            m4 |= 0x20;
+            branchMask |= 0x20;
             g_BSGraphics_Renderer_Init_07b70_ptr_6 = srv5;
-            g_BSGraphics_Renderer_Init_07b70_index = m4;
+            g_BSGraphics_Renderer_Init_07b70_index = branchMask;
         }
-        uint32_t m8 = g_BSGraphics_Renderer_Init_07b70_int;
+        uint32_t branchFlags = g_BSGraphics_Renderer_Init_07b70_int;
         if (g_BSGraphics_Renderer_Init_07b70_int_25 != 0) {
-            m8 |= 0x20;
+            branchFlags |= 0x20;
             g_BSGraphics_Renderer_Init_07b70_int_25 = 0;
-            g_BSGraphics_Renderer_Init_07b70_int = m8;
+            g_BSGraphics_Renderer_Init_07b70_int = branchFlags;
         }
         if (self->unk3C) {
             uint64_t srv6 = *(uint64_t*)&((Struct_141544da0_poolBase_el_c*)((Struct_141544da0_poolBase_h*)poolBase)->unk1A90)[(int64_t)(*pToggle)].unk00;
             if (g_BSGraphics_Renderer_Init_07b70_ptr_7 != srv6) {
-                m4 |= 0x40;
+                branchMask |= 0x40;
                 g_BSGraphics_Renderer_Init_07b70_ptr_7 = srv6;
-                g_BSGraphics_Renderer_Init_07b70_index = m4;
+                g_BSGraphics_Renderer_Init_07b70_index = branchMask;
             }
             if (g_BSGraphics_Renderer_Init_07b70_int_26 != 1) {
-                m8 |= 0x40;
+                branchFlags |= 0x40;
                 g_BSGraphics_Renderer_Init_07b70_int_26 = 1;
-                g_BSGraphics_Renderer_Init_07b70_int = m8;
+                g_BSGraphics_Renderer_Init_07b70_int = branchFlags;
             }
         }
     } else {
@@ -259,14 +260,14 @@ extern "C" int sub_141544da0(Struct_14101e4e0* self /* src: GUESS (medium) */, i
         sub_14158c720((BSImagespaceShaderISTemporalAA_UI*)self->unk08, buf);
         passObj = (BSImagespaceShader*)self->unk08;
     } else {
-        float f4 = g_BSImagespaceEffect_RenderPass_float;  // src: GUESS (low)
-        float f5 = g_BSImagespaceEffect_RenderPass_float_2;  // src: GUESS (low)
+        float jitterX = g_BSImagespaceEffect_RenderPass_float;  // src: GUESS (low)
+        float jitterY = g_BSImagespaceEffect_RenderPass_float_2;  // src: GUESS (low)
         if (self->unk3C) {
-            sub_141545fa0(self, buf, param3, f4, f5);
+            sub_141545fa0(self, buf, param3, jitterX, jitterY);
             sub_14158c820(self->unk10, buf);
             passObj = (BSImagespaceShader*)self->unk10;
         } else {
-            BSGraphics_ComputeJitterConstants(self, buf, param3, f4, f5);
+            BSGraphics_ComputeJitterConstants(self, buf, param3, jitterX, jitterY);
             sub_14158c620((BSImagespaceShader*)self->unk00, buf);
             passObj = (BSImagespaceShader*)self->unk00;
         }

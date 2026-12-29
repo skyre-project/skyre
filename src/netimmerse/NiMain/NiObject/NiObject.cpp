@@ -1009,7 +1009,7 @@ long long NiObject::AddVelocity(float* pos /* src: GUESS (medium) */, bool flag 
 // sub_140404ea0 -- recursive transform: for each node in the tree, if it resolves through
 // sub_1401900a0 + sub_1402fa190 to a sub-object, build a 4-float vector {x,y,z,0} from *param_2
 // (plus the node's +0x240 offset vector when !flag) and apply it via sub_141058e40; recurse over children.
-void NiObject::ApplyVelocityToCollisionTree(float* p2 /* src: GUESS (medium) (source offset vector) */, unsigned char flag /* src: GUESS (medium) (skip node offset when nonzero) */) {
+void NiObject::ApplyVelocityToCollisionTree(float* velocity /* src: GUESS (medium) (source offset vector) */, unsigned char flag /* src: GUESS (medium) (skip node offset when nonzero) */) {
     SKD_FN(140404ea0);
     BSFadeNode* self /* src: GUESS (high) */ = (BSFadeNode*)this;
     if (self == 0) return;
@@ -1018,9 +1018,9 @@ void NiObject::ApplyVelocityToCollisionTree(float* p2 /* src: GUESS (medium) (so
         linked = (bhkRigidBody*)bhkCollisionObject_func((bhkCollisionObject*)linked);
         if (linked != 0) {
             float offsetVec[4];  // src: GUESS (medium) (4-float {x,y,z,0} vector applied to the sub-object)
-            offsetVec[0] = p2[0];
-            offsetVec[1] = p2[1];
-            offsetVec[2] = p2[2];
+            offsetVec[0] = velocity[0];
+            offsetVec[1] = velocity[1];
+            offsetVec[2] = velocity[2];
             offsetVec[3] = 0.0f;
             if (flag == 0) {
                 float* nodeOffset;  // src: GUESS (medium) (node's +0x240 offset vector, or the global default)
@@ -1041,7 +1041,7 @@ void NiObject::ApplyVelocityToCollisionTree(float* p2 /* src: GUESS (medium) (so
         unsigned int i = 0;  // src: GUESS (high) (child loop index)
         do {
             BSFadeNode* child = (BSFadeNode*)((void**)node->children.data)[(unsigned long long)i];  // src: GUESS (high) (child array entry)
-            child->ApplyVelocityToCollisionTree(p2, flag);
+            child->ApplyVelocityToCollisionTree(velocity, flag);
             ++i;
         } while (i < node->children.freeIdx);
     }
@@ -1169,7 +1169,7 @@ unsigned long long NiObject::VisitWaterNodes(void** ctx /* src: GUESS (medium) *
 // DAT_1421a05e8; a leaf (vt[9]()==0) is looked up/acted on through the manager at DAT_143203fe0 when
 // sub_140524050 approves. Then the child array (vt[3]() node, count word +0x122, array +0x118) is walked
 // recursively; early out on a child result of 1; returns the last recursion result.
-unsigned int NiObject::UnregisterRecursive(void* p2) {
+unsigned int NiObject::UnregisterRecursive(void* visitContext /* src: GUESS (medium) */) {
     SKD_FN(14052e790);
     BSFadeNode* self = (BSFadeNode*)this;
     if (self == 0) return 0;
@@ -1189,7 +1189,7 @@ unsigned int NiObject::UnregisterRecursive(void* p2) {
         do {
             if (ret == 1) return ret;
             BSFadeNode* child = (BSFadeNode*)*(void**)((char*)node->unk118 + off);
-            ret = BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(child, p2);
+            ret = BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(child, visitContext);
             off += 8;
             ++i;
         } while (i < n);
@@ -1231,6 +1231,7 @@ unsigned int NiObject::TraverseScenegraphObjects_1406b8b20(void* ctx /* src: GUE
 }
 
 // sub_140edc7e0  name: NiObject::IsEqual  // src: COMMONLIB (vtable slot 0x1c: virtual bool IsEqual(NiObject* a_object))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140edc7e0: string-equality predicate. Returns false for a null rhs; otherwise obtains
 // both C-string pointers through the vtable slot 2 accessor and compares them byte-by-byte.
 bool NiObject::IsEqual(NiObject* object /* src: COMMONLIB (vtable slot 0x1c IsEqual(NiObject* a_object)) */) {
@@ -1240,15 +1241,15 @@ bool NiObject::IsEqual(NiObject* object /* src: COMMONLIB (vtable slot 0x1c IsEq
     char* rhsName = *(char**)object->GetRTTI();  // src: GUESS (medium)
     char* selfName = *(char**)this->GetRTTI();  // src: GUESS (medium)
     long long nameDelta = rhsName - selfName;  // src: GUESS (medium)
-    unsigned int ch1, ch2;  // src: GUESS (medium)
+    unsigned int selfChar, ch2;  // src: GUESS (medium)
     do {
-        ch1 = (unsigned char)*selfName;
+        selfChar = (unsigned char)*selfName;
         ch2 = (unsigned char)selfName[nameDelta];
-        if (ch1 != ch2)
+        if (selfChar != ch2)
             break;
         ++selfName;
     } while (ch2 != 0);
-    return ch1 == ch2;  // src: GUESS (low)
+    return selfChar == ch2;  // src: GUESS (low)
 }
 
 // sub_140edca00  name: NiObject::ProcessClone  // src: COMMONLIB (CommonLibSSE-po3)
@@ -1597,13 +1598,13 @@ unsigned NiObject::SetShaderPropertyValueRecursive(long long* value /* src: GUES
 
 // sub_141516ee0  name: TESForm::CallWithArgs  // src: GUESS (confidence: low) (packs three trailing args into a stack array and forwards ctx, array to sub_141517ec0; callers are u)
 // Variadic-style thunk: packs a2..a4 into a stack array and forwards (a1, &array) to sub_141517ec0.
-int NiObject::CallWithArgs(long long arg0 /* src: GUESS (low) */, long long arg1 /* src: GUESS (low) */, long long arg2 /* src: GUESS (low) */) {
+int NiObject::CallWithArgs(long long firstOperand /* src: GUESS (low) */, long long secondOperand /* src: GUESS (low) */, long long thirdOperand /* src: GUESS (low) */) {
     SKD_FN(141516ee0);
     BSFadeNode* self /* src: GUESS (low) */ = (BSFadeNode*)this;
     long long args[3];  // src: GUESS (medium) packed varargs array
-    args[0] = arg0;
-    args[1] = arg1;
-    args[2] = arg2;
+    args[0] = firstOperand;
+    args[1] = secondOperand;
+    args[2] = thirdOperand;
     return ::sub_141517ec0(self, args);  // implicit BSFadeNode* -> void* is the same conversion
 }
 

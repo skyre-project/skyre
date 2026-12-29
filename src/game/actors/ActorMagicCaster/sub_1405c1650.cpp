@@ -14,9 +14,9 @@ extern "C" unsigned DAT_1420b4890;
 extern "C" int DAT_1420b4880;
 extern "C" char DAT_1420b4888[];
 
-extern "C" void sub_1405c1650(BGSSaveGameBuffer* self /* src: GUESS (medium) */, Opaque_1405c1650_unused2* unused2 /* src: GUESS (low) */, void* a3 /* src: GUESS (low) */, void* a4 /* src: GUESS (low) */) {
+extern "C" void sub_1405c1650(BGSSaveGameBuffer* self /* src: GUESS (medium) */, Opaque_1405c1650_unused2* unused2 /* src: GUESS (low) */, void* listPtr /* src: GUESS (low) */, void* auxPtr /* src: GUESS (low) */) {
     uint32_t count = g_ActorMagicCaster_LoadHandleList_BSTArrayBase;  // src: GUESS (medium) global dword count
-    self->SaveVariableSizedValue(count, a3, a4);
+    self->SaveVariableSizedValue(count, listPtr, auxPtr);
     if (count) {
         size_t byteOffset = 0;  // src: GUESS (medium) offset into the global buffer
         do {

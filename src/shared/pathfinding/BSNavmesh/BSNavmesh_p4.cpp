@@ -43,7 +43,7 @@ static __forceinline float centroidDist2(char* verts /* src: GUESS (medium) */, 
 // sub_1411e38d0 (point-in-tri + height delta), preferring the smallest |height delta| (stopping early under 40.0), and
 // otherwise remember the triangle whose centroid is nearest.  With no candidate list scan every triangle for
 // the nearest centroid.  Writes the winning triangle index and "was a hit" flag; returns whether one was found.
-bool BSNavmesh::FindClosestTriangleForLocation(float* pos /* src: GUESS (medium) */, FindTriangleForLocationFilterCheckDeltaZ* p3 /* src: GUESS (low) */, unsigned short* outIdx /* src: GUESS (medium) */, char* outFlag /* src: GUESS (medium) */) {
+bool BSNavmesh::FindClosestTriangleForLocation(float* pos /* src: GUESS (medium) */, FindTriangleForLocationFilterCheckDeltaZ* filter /* src: GUESS (low) */, unsigned short* outIdx /* src: GUESS (medium) */, char* outFlag /* src: GUESS (medium) */) {
     SKD_FN(1411e3200);
     unsigned fmaxBits = 0x7f7fffff;  // src: GUESS (high)
     float fBestC = *(float*)&fmaxBits;  // src: GUESS (high)
@@ -76,7 +76,7 @@ bool BSNavmesh::FindClosestTriangleForLocation(float* pos /* src: GUESS (medium)
         unsigned short idx = list[k];  // src: GUESS (medium)
         if (((F_(unsigned, tris, 0xc + (unsigned long long)idx * 0x10) >> 5) & 1) != 0) continue;
         float dh;  // src: GUESS (medium)
-        if (::BSNavmesh_IsPointInsideTriangle_e38d0(this, idx, pos, p3, &dh) != 0) {
+        if (::BSNavmesh_IsPointInsideTriangle_e38d0(this, idx, pos, filter, &dh) != 0) {
             anyHit = 1;
             unsigned bits = *(unsigned*)&dh & 0x7fffffffu;  // src: GUESS (high)
             dh = *(float*)&bits;

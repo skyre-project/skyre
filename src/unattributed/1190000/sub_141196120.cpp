@@ -33,10 +33,11 @@ static_assert(sizeof(Struct_141196120_self) == 0x880, "Struct_141196120_self lay
 extern "C" int inflateReset(void* z);  // 140a97380
 extern "C" int inflate_95710(void* z, int flush);  // 140a95710
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_141196120(Struct_141196120* self /* src: GUESS (medium) */, int targetPos /* src: GUESS (medium) */) {
     unsigned char Src[4096];
     int outEnd = self->unk64;  // src: GUESS (medium)
-    int v3 = targetPos;
+    int goalPos = targetPos;
     if (targetPos >= outEnd) {
         if (targetPos > outEnd)
             self->unk70 = outEnd;
@@ -64,15 +65,15 @@ extern "C" long long sub_141196120(Struct_141196120* self /* src: GUESS (medium)
         }
     }
     long long result = (unsigned int)self->unk70;
-    if ((int)result < v3) {
+    if ((int)result < goalPos) {
         int pos = self->unk70;  // src: GUESS (medium)
         do {
             int bufEnd = self->unk64;  // src: GUESS (medium)
             unsigned char* dst = Src;  // src: GUESS (medium)
             int chunkLen = 0x1000;  // src: GUESS (medium)
             unsigned char* dstCur = Src;  // src: GUESS (medium)
-            if (v3 - pos < 0x1000)
-                chunkLen = v3 - pos;
+            if (goalPos - pos < 0x1000)
+                chunkLen = goalPos - pos;
             int produced = 0;  // src: GUESS (medium)
             if (pos < bufEnd) {
                 int winPos = self->unk74;  // src: GUESS (medium)
@@ -170,7 +171,7 @@ extern "C" long long sub_141196120(Struct_141196120* self /* src: GUESS (medium)
             result = (unsigned)pos;
             if (!produced)
                 break;
-            v3 = targetPos;
+            goalPos = targetPos;
         } while (pos < targetPos);
     }
     return result;

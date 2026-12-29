@@ -62,16 +62,17 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 
 // sub_140f262f0  name: TriTriContext::TriTriContext  // src: GUESS (confidence: medium) (zeroes a 0x260-byte struct, stores two triangles and their edge vectors, returns self)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f262f0: initializes a 0x260-byte triangle-pair collision/distance context
 void* TriTriContext::Construct_140f262f0(void* a2__p, void* a3__p, void* triangleB__p, void* a5__p) {
     SKD_FN(140f262f0);
     TriContext* self = (TriContext*)this;
-    const TriPtrs* a2 = (const TriPtrs*)a2__p;
-    const Vec3* a3 = (const Vec3*)a3__p;
+    const TriPtrs* triPtrsA = (const TriPtrs*)a2__p;
+    const Vec3* pointA = (const Vec3*)a3__p;
     const TriPtrs* triangleB /* src: GUESS (medium) */ = (const TriPtrs*)triangleB__p;
-    const Vec3* a5 = (const Vec3*)a5__p;
-    self->pA = a3;
-    self->pB = a5;
+    const Vec3* pointB = (const Vec3*)a5__p;
+    self->pA = pointA;
+    self->pB = pointB;
 
     *(uint64_t*)&self->diffTri0.x = 0;
     *(uint64_t*)&self->diffTri0.z = 0;
@@ -111,10 +112,10 @@ void* TriTriContext::Construct_140f262f0(void* a2__p, void* a3__p, void* triangl
 
     _ReadWriteBarrier();
 
-    self->triA = *a2;
+    self->triA = *triPtrsA;
     self->triB = *triangleB;
 
-    self->diffP = SubVec(a5, a3);
+    self->diffP = SubVec(pointB, pointA);
     self->arrE0[0] = SubVec(self->triA.v[1], self->triA.v[0]);
     self->arrE0[1] = SubVec(self->triA.v[2], self->triA.v[0]);
     self->arr17C[0] = SubVec(self->triB.v[1], self->triB.v[0]);

@@ -18,7 +18,7 @@ extern "C" void Actor_SetSelectedSpell(Actor* s, int idx, MagicItem* p);  // 140
 extern "C" unsigned char Actor_DualCastSpell(Actor* self, TESObjectREFR* v);  // 1406d6930
 extern "C" long long DAT_1431df300;
 
-extern "C" char sub_1403686c0(SCRIPT_PARAMETER* self /* src: GUESS (medium) params */, SCRIPT_FUNCTION__ScriptData* scriptfunctionScriptData /* src: GUESS (medium) data */, TESObjectREFR* reference /* src: GUESS (medium) ref */, TESObjectREFR* a4 /* src: GUESS (low) arg4 */, Script* script /* src: GUESS (medium) script */, ScriptLocals* scriptLocals /* src: GUESS (medium) ctx */, double* unusedArg /* src: GUESS (low) */, int* a8 /* src: GUESS (medium) off */) {
+extern "C" char sub_1403686c0(SCRIPT_PARAMETER* self /* src: GUESS (medium) params */, SCRIPT_FUNCTION__ScriptData* scriptfunctionScriptData /* src: GUESS (medium) data */, TESObjectREFR* reference /* src: GUESS (medium) ref */, TESObjectREFR* sourceRef /* src: GUESS (low) arg4 */, Script* script /* src: GUESS (medium) script */, ScriptLocals* scriptLocals /* src: GUESS (medium) ctx */, double* unusedArg /* src: GUESS (low) */, int* parseOffset /* src: GUESS (medium) off */) {
     long long target = 0;  // src: GUESS (medium) object of type 0x3E
     if (reference->formType == 0x3e)
         target = (long long)reference;
@@ -27,7 +27,7 @@ extern "C" char sub_1403686c0(SCRIPT_PARAMETER* self /* src: GUESS (medium) para
     SpellItem* pspell /* name src: FO4_PDB */ = 0;  // name was: handle (GUESS low) out param, passed to sub_1406d6d40
     long long ptargetRef /* name src: FO4_PDB */ = 0;  // name was: value (GUESS low) out param, passed to sub_1406d6930
     int slot = 0;  // src: GUESS (low) out param, unused after parse
-    if (Script_ParseParameters((char*)self, (char*)scriptfunctionScriptData, (unsigned*)a8, target, (long long)a4, script, (long long)scriptLocals, (void*)&pspell, (void*)&slot, (void*)&ptargetRef)) {
+    if (Script_ParseParameters((char*)self, (char*)scriptfunctionScriptData, (unsigned*)parseOffset, target, (long long)sourceRef, script, (long long)scriptLocals, (void*)&pspell, (void*)&slot, (void*)&ptargetRef)) {
         Actor_InterruptCast((Actor*)target, 0);
         Actor_SetSelectedSpell((Actor*)target, 0, pspell);
         Actor_SetSelectedSpell((Actor*)target, 1, pspell);

@@ -382,6 +382,7 @@ long long ActorValueInfo::ClearData_140445b30() {
 }
 
 // sub_140445ca0  name: ActorValueInfo::InitItemImpl  // src: COMMONLIB (vtable slot 0x13: void InitItemImpl() override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140445ca0: if flags bit 3 clear and field +0x118 non-null, run the 0x118 update sequence, then call sub_1401e60b0(self, 1).
 unsigned int ActorValueInfo::InitItemImpl_140445ca0() {
     SKD_FN(140445ca0);
@@ -394,35 +395,35 @@ unsigned int ActorValueInfo::InitItemImpl_140445ca0() {
             struct alignas(8) {
                 unsigned char v8[0x8];
                 unsigned char v9[0x30];
-            } v8_ff;  // frame_fix: retail frame object v8 (v8,v9), class 14
+            } v8_ff;  // frame_fix: retail frame object visitorBuffer (visitorBuffer,visitorTail), class 14
             typedef char v8_ff_t[8];
-            v8_ff_t& v8 = *reinterpret_cast<v8_ff_t*>(v8_ff.v8);
+            v8_ff_t& visitorBuffer = *reinterpret_cast<v8_ff_t*>(v8_ff.v8);
             typedef char v9_ff_t[40];
-            v9_ff_t& v9 = *reinterpret_cast<v9_ff_t*>(v8_ff.v9);
-            struct alignas(8) v4_frame {  // frame_fix: retail frame object v4 (v4,v5,v6,v7), class 14
+            v9_ff_t& visitorTail = *reinterpret_cast<v9_ff_t*>(v8_ff.v9);
+            struct alignas(8) v4_frame {  // frame_fix: retail frame object nodeBuffer (nodeBuffer,nodeTail,nodeFirst,nodeSecond), class 14
                 char v4[8];             // 00
                 char v5[40];            // 08
                 int v6;                 // 30
                 int v7;                 // 34
             } v4_ff;
             typedef char v4_ff_t[8];
-            v4_ff_t& v4 = v4_ff.v4;
+            v4_ff_t& nodeBuffer = v4_ff.v4;
             typedef char v5_ff_t[40];
-            v5_ff_t& v5 = v4_ff.v5;
+            v5_ff_t& nodeTail = v4_ff.v5;
             typedef int v6_ff_t;
-            v6_ff_t& v6 = v4_ff.v6;
+            v6_ff_t& nodeFirst = v4_ff.v6;
             typedef int v7_ff_t;
-            v7_ff_t& v7 = v4_ff.v7;
-            sub_1404469c0((clib::BSTScatterTable*)v8);
-            ((Struct_140445ca0_v8_ff*)&v8_ff)->unk30 = this;  // the visitor's skill form (retail [rsp+0x90] = v8+0x30)
-            this->perkTree->TraverseTree((Struct_1404466b0*)v8);
-            sub_1404469c0((clib::BSTScatterTable*)v4);
-            v6 = 0xFFFF;
-            v7 = 0xFFFF;
-            this->perkTree->VisitNodeRecursive((Struct_140446460*)v4);
-            this->perkTreeWidth = v7;
-            ActorValueInfo_FreeEntryArray(v5);
-            ActorValueInfo_FreeEntryArray(v9);
+            v7_ff_t& nodeSecond = v4_ff.v7;
+            sub_1404469c0((clib::BSTScatterTable*)visitorBuffer);
+            ((Struct_140445ca0_v8_ff*)&v8_ff)->unk30 = this;  // the visitor's skill form (retail [rsp+0x90] = visitorBuffer+0x30)
+            this->perkTree->TraverseTree((Struct_1404466b0*)visitorBuffer);
+            sub_1404469c0((clib::BSTScatterTable*)nodeBuffer);
+            nodeFirst = 0xFFFF;
+            nodeSecond = 0xFFFF;
+            this->perkTree->VisitNodeRecursive((Struct_140446460*)nodeBuffer);
+            this->perkTreeWidth = nodeSecond;
+            ActorValueInfo_FreeEntryArray(nodeTail);
+            ActorValueInfo_FreeEntryArray(visitorTail);
         }
         return TESForm_SetInitialized((char*)this, (char*)1);
     }

@@ -1,5 +1,5 @@
 // name: SetTreeBranchFlexibility_Execute  // src: EXE (script command table entry 1420917d0 "SetTreeBranchFlexibility": its execute function)
-// Calls sub_140344ca0 with a zeroed float out-slot; on success, dynamic-casts a3->+0x40 to TESObjectTREE and forwards it to sub_14043fb20.
+// Calls sub_140344ca0 with a zeroed float out-slot; on success, dynamic-casts reference->+0x40 to TESObjectTREE and forwards it to sub_14043fb20.
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
 #include "types/ScriptLocals.h"
 #include "types/Script.h"
@@ -17,14 +17,14 @@ extern "C" char DAT_1420dba80[];
 extern "C" char DAT_1420e40e8[];
 extern "C" void* DAT_14219e5d8;
 
-extern "C" char sub_140379340(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* dataRaw /* src: GUESS (medium) */, TESObjectREFR* a3 /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* reserved /* src: GUESS (low) */, int* offsetOut /* src: GUESS (medium) */) {
+extern "C" char sub_140379340(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* dataRaw /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* reserved /* src: GUESS (low) */, int* offsetOut /* src: GUESS (medium) */) {
     float outFloats[6];  // outFloats[0] is the parsed float out-slot (src: GUESS (low))
     outFloats[0] = 0.0f;
-    char parsed = Script_ParseParameters(self, (char*)dataRaw, offsetOut, a3, a4, a5, ctx, outFloats);  // src: GUESS (medium)
+    char parsed = Script_ParseParameters(self, (char*)dataRaw, offsetOut, reference, secondRef, scriptObj, ctx, outFloats);  // src: GUESS (medium)
     if (parsed) {
-        if (a3) {
-            // RTDynamicCast of a3's referenced object to the TESObjectTREE type descriptor
-            Opaque_140379340_tree* tree = (Opaque_140379340_tree*)RTDynamicCast_a97da(a3->data.objectReference, 0, TESBoundObject_TypeDescriptor, TESObjectTREE_TypeDescriptor, 0);  // src: GUESS (medium)
+        if (reference) {
+            // RTDynamicCast of reference's referenced object to the TESObjectTREE type descriptor
+            Opaque_140379340_tree* tree = (Opaque_140379340_tree*)RTDynamicCast_a97da(reference->data.objectReference, 0, TESBoundObject_TypeDescriptor, TESObjectTREE_TypeDescriptor, 0);  // src: GUESS (medium)
             if (tree) {
                 BSTreeManager_SetTreeFlexibility(BSTSingletonSDMBase_QInstancePtr_pinstanceS, tree, outFloats[0], 1);  // xmm2 = the parsed float out-slot [rsp+40h] (src: GUESS (low))
             }

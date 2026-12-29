@@ -477,40 +477,41 @@ float BSPathingSolution::ComputeDetailedPathLength() {
 }
 
 // sub_1411d7440  name: BSPathingSolution::Read  // src: FO4_PDB (?Read@BSPathingSolution@@QEAAXAEAVBSPathingStreamRead@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.5, 2.6 above the next one)
-// sub_1411d7440: deserializes array members and a temporary scrap array from stream a2 into a1
-void BSPathingSolution::Read(PathingStreamLoadGame* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1411d7440: deserializes array members and a temporary scrap array from stream stream into solution
+void BSPathingSolution::Read(PathingStreamLoadGame* stream /* src: GUESS (medium) */) {
     SKD_FN(1411d7440);
-    Struct_1411d7440_a1* a1 = (Struct_1411d7440_a1*)this;
+    Struct_1411d7440_a1* solution = (Struct_1411d7440_a1*)this;
     TagScope_1411d7440 tag(0x4E);
     unsigned count;
 
-    ((void (*)(void*, unsigned*))(*(PathingStreamLoadGame_vtbl**)(a2))->DoRead_4)(a2, &count);
-    BSTSmallArray_SetSize_dd000((char*)&a1->unk08, count);
+    ((void (*)(void*, unsigned*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_4)(stream, &count);
+    BSTSmallArray_SetSize_dd000((char*)&solution->unk08, count);
     for (unsigned i = 0; i < count; ++i) {
-        char* base = (char*)&a1->unk10;
-        if (a1->unk08 >= 0) {
-            base = (char*)a1->unk10;
+        char* base = (char*)&solution->unk10;
+        if (solution->unk08 >= 0) {
+            base = (char*)solution->unk10;
         }
-        BSVirtualPathingNode_Read(base + (uint64_t)i * 0x38, a2);
+        BSVirtualPathingNode_Read(base + (uint64_t)i * 0x38, stream);
     }
 
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(a2))->DoRead_5)(a2, (char*)&a1->unk88);
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(a2))->DoRead_5)(a2, (char*)&a1->unk8C);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_5)(stream, (char*)&solution->unk88);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_5)(stream, (char*)&solution->unk8C);
 
-    ((void (*)(void*, unsigned*))(*(PathingStreamLoadGame_vtbl**)(a2))->DoRead_4)(a2, &count);
-    BSTArray_SetCount_dcf10((char*)&a1->unk90, count);
+    ((void (*)(void*, unsigned*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_4)(stream, &count);
+    BSTArray_SetCount_dcf10((char*)&solution->unk90, count);
     for (unsigned i = 0; i < count; ++i) {
-        BSPathingNode_Read((char*)(a1->unk90)[(uint64_t)i].unk00, a2);
+        BSPathingNode_Read((char*)(solution->unk90)[(uint64_t)i].unk00, stream);
     }
 
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(a2))->DoRead_A)(a2, (char*)&a1->unkA8);
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(a2))->DoRead_A)(a2, (char*)&a1->unkA9);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_A)(stream, (char*)&solution->unkA8);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_A)(stream, (char*)&solution->unkA9);
 
     ScrapArr arr;
-    ((void (*)(void*, unsigned*))(*(PathingStreamLoadGame_vtbl**)(a2))->DoRead_4)(a2, &count);
+    ((void (*)(void*, unsigned*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_4)(stream, &count);
     arr.resize(count);
     for (unsigned i = 0; i < count; ++i) {
-        BSPathingNode_Read(arr.data + (uint64_t)i * 0x48, a2);
+        BSPathingNode_Read(arr.data + (uint64_t)i * 0x48, stream);
     }
 }
 
@@ -613,6 +614,7 @@ int BSPathingSolution::FindPointOnPath(float sampleParam /* src: GUESS (medium) 
 }
 
 // sub_1411d9b70  name: BSPathingSolution::FindPointOnVirtualPath  // src: FO4_PDB (order: between 1411d9970 and 1411da000; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 925, here 969)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1411d9b70: walk a path (0x38-byte records at +0x10, count at +0x80) forward (a4) or backward from
 // parameter t (a2), consuming `len` (a3) of path length per segment; when the length runs out inside a
 // segment, build the point there (sub_1411b6950), store it into *a6 (sub_1411b6ae0) and the parameter into *a5.
@@ -652,20 +654,20 @@ bool BSPathingSolution::FindPointOnVirtualPath(float segPos /* src: GUESS (mediu
             return done;
         }
         int cap = self->unk08;  // src: GUESS (medium)
-        char* b0 = (char*)&self->unk10;  // src: GUESS (medium)
-        char* base = (cap >= 0) ? *(char**)&self->unk10 : b0;  // src: GUESS (medium)
+        char* inlineBuffer = (char*)&self->unk10;  // src: GUESS (medium)
+        char* base = (cap >= 0) ? *(char**)&self->unk10 : inlineBuffer;  // src: GUESS (medium)
         float* s = (float*)&((Struct_1411d9b70_a2_el*)base)[startIdx];  // segment start record // src: GUESS (medium)
-        char* base2 = (cap >= 0) ? *(char**)&self->unk10 : b0;  // src: GUESS (medium)
+        char* base2 = (cap >= 0) ? *(char**)&self->unk10 : inlineBuffer;  // src: GUESS (medium)
         float* e = (float*)&((Struct_1411d9b70_base2_el*)base2)[(unsigned int)endIdx];  // segment end record // src: GUESS (medium)
         {
-            Ref r1(*(char**)((char* (*)(void* a))BSPathingLocation_GetCell)(s));
-            Ref r2(*(char**)((char* (*)(void* a))BSPathingLocation_GetCell)(e));
-            Opaque_1411d9b70_r2p* r2p = (Opaque_1411d9b70_r2p*)r2.p;  // src: GUESS (medium)
-            if (r1.p && r2p &&
-                ((BSPathingCell*)r1.p)->IsInSameSpace(&r2p)) {
-                float x7 = e[0], y8 = e[1], z9 = e[2];  // src: GUESS (medium)
-                float x10 = s[0], y11 = s[1], z12 = s[2];  // src: GUESS (medium)
-                float dx = x7 - x10;  // src: GUESS (medium)
+            Ref startCell(*(char**)((char* (*)(void* a))BSPathingLocation_GetCell)(s));
+            Ref endCell(*(char**)((char* (*)(void* a))BSPathingLocation_GetCell)(e));
+            Opaque_1411d9b70_r2p* r2p = (Opaque_1411d9b70_r2p*)endCell.p;  // src: GUESS (medium)
+            if (startCell.p && r2p &&
+                ((BSPathingCell*)startCell.p)->IsInSameSpace(&r2p)) {
+                float endX = e[0], y8 = e[1], z9 = e[2];  // src: GUESS (medium)
+                float startX = s[0], y11 = s[1], z12 = s[2];  // src: GUESS (medium)
+                float dx = endX - startX;  // src: GUESS (medium)
                 float dy = y8 - y11;  // src: GUESS (medium)
                 float dz = z9 - z12;  // src: GUESS (medium)
                 if (!forward) {
@@ -674,33 +676,33 @@ bool BSPathingSolution::FindPointOnVirtualPath(float segPos /* src: GUESS (mediu
                     dz = -dz;
                 }
                 float len = sqrtf(dx * dx + dy * dy + dz * dz);  // src: GUESS (medium)
-                float v27 = (1.0f - frac) * len;  // remaining length in segment // src: GUESS (medium)
-                if (v27 > budget) {
-                    float fracHit = (budget / v27) + frac;  // src: GUESS (medium)
+                float segmentRemain = (1.0f - frac) * len;  // remaining length in segment // src: GUESS (medium)
+                if (segmentRemain > budget) {
+                    float fracHit = (budget / segmentRemain) + frac;  // src: GUESS (medium)
                     float px = dx * fracHit;  // src: GUESS (medium)
                     float py = dy * fracHit;  // src: GUESS (medium)
                     float pz = dz * fracHit;  // src: GUESS (medium)
                     if (forward) {
-                        px += x10;
+                        px += startX;
                         py += y11;
                         pz += z12;
                     } else {
-                        px += x7;
+                        px += endX;
                         py += y8;
                         pz += z9;
                     }
-                    float v39[4];  // src: GUESS (medium)
-                    v39[2] = pz;
-                    v39[1] = py;
-                    v39[0] = px;
+                    float pointOut[4];  // src: GUESS (medium)
+                    pointOut[2] = pz;
+                    pointOut[1] = py;
+                    pointOut[0] = px;
                     alignas(16) char tmp[0x30];  // src: GUESS (medium)
-                    unsigned* rec = BSPathingLocation_ctor_b6950(tmp, v39, s, 0);  // src: GUESS (medium)
+                    unsigned* rec = BSPathingLocation_ctor_b6950(tmp, pointOut, s, 0);  // src: GUESS (medium)
                     BSPathingLocation_assign(outPoint, rec);
                     BSPathingLocation_dtor_b6ab0(tmp);
                     *outParam = (float)(int)startIdx + fracHit;
                     done = true;
                 } else {
-                    budget = budget - v27;
+                    budget = budget - segmentRemain;
                 }
             }
             frac = 0.0f;

@@ -162,10 +162,11 @@ struct StrGuard {
 }
 
 // sub_141621a00  name: MissingContent::PopulateList  // src: GUESS (confidence: medium) (clears a1+0x80 array, rebuilds concatenated text at a1+0x98 from string list, truncates long entries)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructs sub_141621a00: populates array and concatenated string from string list.
 void MissingContent::PopulateList(void* a2, Opaque_141621a00_a3__p* a3__p, int a4) {
     SKD_FN(141621a00);
-    Str**** a3 = (Str****)a3__p;
+    Str**** source = (Str****)a3__p;
     (void)a2;
     if (a4 != 0)
         return;
@@ -180,7 +181,7 @@ void MissingContent::PopulateList(void* a2, Opaque_141621a00_a3__p* a3__p, int a
         p = dstStr->ptr;
     *p = 0;
 
-    Str** vec = **a3;
+    Str** vec = **source;
     if (vec) {
         u64 idx = 0;
         Str* begin = vec[0];
@@ -239,6 +240,7 @@ void MissingContent::PopulateList(void* a2, Opaque_141621a00_a3__p* a3__p, int a
 }
 
 // sub_141621fb0  name: MissingContent::SetupUI  // src: GUESS (confidence: medium) (sets up two text elements, event callbacks and save-game label)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructed sub_141621fb0: MissingContent UI element setup and event registration
 void MissingContent::SetupUI(MenuPageHost* parent /* src: GUESS (low) */) {
     SKD_FN(141621fb0);
@@ -307,8 +309,8 @@ void MissingContent::SetupUI(MenuPageHost* parent /* src: GUESS (low) */) {
         tex = node->data;
     }
 no_tex:
-    UI_image* p68 = this->unk68;
-    p68->unkB0 = tex;
+    UI_image* imageWidget = this->unk68;
+    imageWidget->unkB0 = tex;
     float w = kFloat_50;
     float h = w;
     if (tex) {
@@ -323,11 +325,11 @@ no_tex:
     box.zero = 0;
     box.w = w;
     box.h = h;
-    p68->vf8(&box);
+    imageWidget->vf8(&box);
 
     _mm_storeu_ps((float*)&rect, kVec4_470_1145_3370_1895);
-    p68 = this->unk68;
-    p68->vf8(&rect);
+    imageWidget = this->unk68;
+    imageWidget->vf8(&rect);
 
     this->unkE4 = 470.0f;
     this->unkE8 = 1145.0f;
@@ -346,70 +348,70 @@ no_tex:
 
     UI_Text_SetText(this->unk70, (Str*)&s);
 
-    UI_Text* p70 = this->unk70;
-    if (p70->fontSize != kFloat_80) {
-        DebugText* d8 = p70->debugText;
-        if (d8) GRefCountNTSImpl_Release(d8);
-        p70->debugText = nullptr;
-        p70->fontSize = 80.0f;
+    UI_Text* headerText = this->unk70;
+    if (headerText->fontSize != kFloat_80) {
+        DebugText* releasedText = headerText->debugText;
+        if (releasedText) GRefCountNTSImpl_Release(releasedText);
+        headerText->debugText = nullptr;
+        headerText->fontSize = 80.0f;
     }
-    p70 = this->unk70;
-    if (p70->unk98 != 0xffffffff) {
-        DebugText* d8 = p70->debugText;
-        if (d8) GRefCountNTSImpl_Release(d8);
-        p70->debugText = nullptr;
-        p70->unk98 = 0xffffffff;
+    headerText = this->unk70;
+    if (headerText->unk98 != 0xffffffff) {
+        DebugText* releasedText = headerText->debugText;
+        if (releasedText) GRefCountNTSImpl_Release(releasedText);
+        headerText->debugText = nullptr;
+        headerText->unk98 = 0xffffffff;
     }
-    p70 = this->unk70;
-    if (p70->unkE0 != 0) {
-        DebugText* d8 = p70->debugText;
-        if (d8) GRefCountNTSImpl_Release(d8);
-        p70->debugText = nullptr;
-        p70->unkE0 = 0;
+    headerText = this->unk70;
+    if (headerText->unkE0 != 0) {
+        DebugText* releasedText = headerText->debugText;
+        if (releasedText) GRefCountNTSImpl_Release(releasedText);
+        headerText->debugText = nullptr;
+        headerText->unkE0 = 0;
     }
-    p70 = this->unk70;
-    void (*fn28)(char*, uint8_t) = *(void (**)(char*, uint8_t))(*(char**)p70 + 0x28);
+    headerText = this->unk70;
+    void (*fn28)(char*, uint8_t) = *(void (**)(char*, uint8_t))(*(char**)headerText + 0x28);
     if ((void*)fn28 == (void*)&sub_1415e7770) {
-        p70->visible = 1;
+        headerText->visible = 1;
     } else {
-        fn28((char*)p70, 1);
+        fn28((char*)headerText, 1);
     }
-    p70 = this->unk70;
+    headerText = this->unk70;
     _mm_storeu_ps((float*)&rect, kVec4_500_1165_2850_1315);
-    p70->vf8(&rect);
+    headerText->vf8(&rect);
 
     UIComponent_SetLabelText(this->unk78, "");
-    UI_Text* p78 = this->unk78;
-    if (p78->unk98 != 0x89ffffff) {
-        DebugText* d8 = p78->debugText;
-        if (d8) GRefCountNTSImpl_Release(d8);
-        p78->debugText = nullptr;
-        p78->unk98 = 0x89ffffff;
+    UI_Text* listText = this->unk78;
+    if (listText->unk98 != 0x89ffffff) {
+        DebugText* releasedText = listText->debugText;
+        if (releasedText) GRefCountNTSImpl_Release(releasedText);
+        listText->debugText = nullptr;
+        listText->unk98 = 0x89ffffff;
     }
-    p78 = this->unk78;
-    if (p78->fontSize != kFloat_60) {
-        DebugText* d8 = p78->debugText;
-        if (d8) GRefCountNTSImpl_Release(d8);
-        p78->debugText = nullptr;
-        p78->fontSize = 60.0f;
+    listText = this->unk78;
+    if (listText->fontSize != kFloat_60) {
+        DebugText* releasedText = listText->debugText;
+        if (releasedText) GRefCountNTSImpl_Release(releasedText);
+        listText->debugText = nullptr;
+        listText->fontSize = 60.0f;
     }
-    p78 = this->unk78;
-    if (p78->unkE0 != 0) {
-        DebugText* d8 = p78->debugText;
-        if (d8) GRefCountNTSImpl_Release(d8);
-        p78->debugText = nullptr;
-        p78->unkE0 = 0;
+    listText = this->unk78;
+    if (listText->unkE0 != 0) {
+        DebugText* releasedText = listText->debugText;
+        if (releasedText) GRefCountNTSImpl_Release(releasedText);
+        listText->debugText = nullptr;
+        listText->unkE0 = 0;
     }
-    p78 = this->unk78;
-    fn28 = *(void (**)(char*, uint8_t))(*(char**)p78 + 0x28);
+    listText = this->unk78;
+    fn28 = *(void (**)(char*, uint8_t))(*(char**)listText + 0x28);
     if ((void*)fn28 == (void*)&sub_1415e7770) {
-        p78->visible = 1;
+        listText->visible = 1;
     } else {
-        fn28((char*)p78, 1);
+        fn28((char*)listText, 1);
     }
-    p78 = this->unk78;
+    listText = this->unk78;
     _mm_storeu_ps((float*)&rect, kVec4_510_1265_2860_2465);
-    p78->vf8(&rect);
+    listText->vf8(&rect);
 
     BSTArray_ClearOwnedEntries((char**)(&this->unk80[0]));
     this->unkA8 = 0;

@@ -80,6 +80,7 @@ void TweenMenuCameraState::Begin() {
 }
 
 // sub_1408ff3a0  name: TweenMenuCameraState::Update  // src: COMMONLIB (vtable slot 0x3: void Update(BSTSmartPointer<TESCameraState>& a_nextState) override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1408ff3a0: per-frame float step of a1 fields (+0x34..0x4c), then update of a refcounted sub-object via sub_140558e10 / sub_140ee0930 with RAII release.
 void TweenMenuCameraState::Update() {
     SKD_FN(1408ff3a0);
@@ -91,15 +92,15 @@ void TweenMenuCameraState::Update() {
     if (curX != tgtX || this->targetAddedRot.y != this->currentAddedRot.y) {
         float dX = tgtX - curX;  // src: GUESS (medium) rot delta X
         float dY = this->targetAddedRot.y - this->currentAddedRot.y;  // src: GUESS (medium) rot delta Y
-        float s4 = dX * g_TweenMenuCameraState_Update_float;
-        float s5 = dY * g_TweenMenuCameraState_Update_float;
+        float rotDeltaX = dX * g_TweenMenuCameraState_Update_float;
+        float rotDeltaY = dY * g_TweenMenuCameraState_Update_float;
         float rate;  // src: GUESS (medium) ease rate depends on ending state
         if (*(char*)&this->endingState)
             rate = fTweenCamRotClosingSpeed_Camera;
         else
             rate = fTweenCamRotSpeed_Camera;
-        float stepX = s4 * rate;  // src: GUESS (medium) scaled step X
-        float stepY = s5 * rate;  // src: GUESS (medium) scaled step Y
+        float stepX = rotDeltaX * rate;  // src: GUESS (medium) scaled step X
+        float stepY = rotDeltaY * rate;  // src: GUESS (medium) scaled step Y
         if ((stepY * stepY + stepX * stepX) <= (dX * dX + dY * dY)) {
             this->currentAddedRot.x = stepX + curX;
             this->currentAddedRot.y = stepY + this->currentAddedRot.y;
@@ -146,6 +147,7 @@ void TweenMenuCameraState::Update() {
 }
 
 // sub_1408ff5b0  name: TweenMenuCameraState::GetRotation  // src: COMMONLIB (vtable slot 0x4: void GetRotation(NiQuaternion& a_rotation) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408ff5b0: builds a rotation quaternion from angles at +0x34/+0x38 and multiplies with quaternion at +0x20.
 void TweenMenuCameraState::GetRotation(void* a_rotation__p) {
     SKD_FN(1408ff5b0);
@@ -155,21 +157,21 @@ void TweenMenuCameraState::GetRotation(void* a_rotation__p) {
     NiQuaternion_FromEulerAnglesXYZ(eulerQuat, self->currentAddedRot.x, 0.0f, self->currentAddedRot.y);
 
     __m128 storedQuat = _mm_loadu_ps((const float*)&self->intialRotation);  // src: GUESS (medium) (quat at +0x20)
-    float e0 = eulerQuat[0];  // src: GUESS (medium)
-    float e1 = eulerQuat[1];  // src: GUESS (medium)
-    float e2 = eulerQuat[2];  // src: GUESS (medium)
-    float e3 = eulerQuat[3];  // src: GUESS (medium)
+    float quatW = eulerQuat[0];  // src: GUESS (medium)
+    float quatX = eulerQuat[1];  // src: GUESS (medium)
+    float quatY = eulerQuat[2];  // src: GUESS (medium)
+    float quatZ = eulerQuat[3];  // src: GUESS (medium)
 
-    float s0 = _mm_cvtss_f32(storedQuat);  // src: GUESS (medium)
-    float s1 = _mm_cvtss_f32(_mm_shuffle_ps(storedQuat, storedQuat, 0x55));  // src: GUESS (medium)
-    float s2 = _mm_cvtss_f32(_mm_shuffle_ps(storedQuat, storedQuat, 0xAA));  // src: GUESS (medium)
-    float s3 = _mm_cvtss_f32(_mm_shuffle_ps(storedQuat, storedQuat, 0xFF));  // src: GUESS (medium)
+    float storedW = _mm_cvtss_f32(storedQuat);  // src: GUESS (medium)
+    float storedX = _mm_cvtss_f32(_mm_shuffle_ps(storedQuat, storedQuat, 0x55));  // src: GUESS (medium)
+    float storedY = _mm_cvtss_f32(_mm_shuffle_ps(storedQuat, storedQuat, 0xAA));  // src: GUESS (medium)
+    float storedZ = _mm_cvtss_f32(_mm_shuffle_ps(storedQuat, storedQuat, 0xFF));  // src: GUESS (medium)
 
     // quaternion product: eulerQuat * storedQuat
-    float prod0 = ((e0 * s0) - (e1 * s1) - (e2 * s2)) - (e3 * s3);  // src: GUESS (medium)
-    float prod1 = ((e1 * s0) + (e0 * s1) + (e3 * s2)) - (s3 * e2);  // src: GUESS (medium)
-    float prod2 = ((e2 * s0) + (s2 * e0) + (s3 * e1)) - (e3 * s1);  // src: GUESS (medium)
-    float prod3 = ((s3 * e0) + (e3 * s0) + (e2 * s1)) - (e1 * s2);  // src: GUESS (medium)
+    float prod0 = ((quatW * storedW) - (quatX * storedX) - (quatY * storedY)) - (quatZ * storedZ);  // src: GUESS (medium)
+    float prod1 = ((quatX * storedW) + (quatW * storedX) + (quatZ * storedY)) - (storedZ * quatY);  // src: GUESS (medium)
+    float prod2 = ((quatY * storedW) + (storedY * quatW) + (storedZ * quatX)) - (quatZ * storedX);  // src: GUESS (medium)
+    float prod3 = ((storedZ * quatW) + (quatZ * storedW) + (quatY * storedX)) - (quatX * storedY);  // src: GUESS (medium)
 
     // repack the four scalars into one __m128 for the output
     __m128 packed0 = _mm_set_ss(prod0);  // src: GUESS (low)
@@ -242,12 +244,12 @@ TweenMenuCameraState* TweenMenuCameraState::DeletingDtor(unsigned int flags /* s
 
 // sub_1408ff2a0  name: TweenMenuCameraState::TweenMenuCameraState  // src: GUESS (confidence: high) (constructor initializing vtable pointer, owner and fields, returns self; caller is PlayerCamera::Set)
 // sub_1408ff2a0: TweenMenuCameraState constructor
-TweenMenuCameraState* TweenMenuCameraState::Construct_1408ff2a0(PlayerCamera* owner /* src: GUESS (low) (stored at +0x10, pointer-sized) */, int field18 /* src: GUESS (low) (stored at +0x18, 32-bit) */) {
+TweenMenuCameraState* TweenMenuCameraState::Construct_1408ff2a0(PlayerCamera* owner /* src: GUESS (low) (stored at +0x10, pointer-sized) */, int stateId /* src: GUESS (low) (stored at +0x18, 32-bit) */) {
     SKD_FN(1408ff2a0);
     this->_refCount = 0;
     (*(void**)this) = vtbl_14196e9e0;
     this->camera = owner;
-    this->id = field18;
+    this->id = stateId;
     (*(__m128*)&this->intialRotation.w) = NiQuaternion_IDENTITY;
     *(uint32_t*)&this->initialFOV = 0;
     // barrier separates the two float pairs; they are written in a fixed order

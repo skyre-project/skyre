@@ -195,6 +195,7 @@ static_assert(offsetof(PickData, bC0) == 0xC0, "bC0");
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned int* sub_140362ab0(unsigned int* outRef /* src: GUESS (medium) */, TESObjectREFR* srcRef /* src: GUESS (medium) */, TESForm* baseForm /* src: GUESS (medium) */, int maxCount /* src: GUESS (medium) */, int offsetDist /* src: GUESS (low) */, int axisMode /* src: GUESS (low) */, float scale /* src: GUESS (low) */, unsigned char flags /* src: GUESS (low) */) {
     unsigned int outHandle = 0;
     RefGuard ref1;
@@ -245,10 +246,10 @@ extern "C" unsigned int* sub_140362ab0(unsigned int* outRef /* src: GUESS (mediu
                 vy = m[4];
                 vz = m[7];
             }
-            float f5 = offsetDist;
-            float dx = f5 * vx;
-            float dy = f5 * vy;
-            float dz = f5 * vz;
+            float offsetAmount = offsetDist;
+            float dx = offsetAmount * vx;
+            float dy = offsetAmount * vy;
+            float dz = offsetAmount * vz;
             if ((unsigned int)(axisMode - 1) <= 1) {
                 pos[0] = nx - dx;
                 pos[1] = ny - dy;
@@ -279,12 +280,12 @@ extern "C" unsigned int* sub_140362ab0(unsigned int* outRef /* src: GUESS (mediu
     float angle = (float)(int64_t)rval * kFloat_1p828648em10;
     float baseZ = pos[2];
 
-    __m128 sc0 = sincosf_a8050(angle);
+    __m128 sinCosPair = sincosf_a8050(angle);
     float radius = kFloat_100;
     float baseX = pos[0];
     float baseY = pos[1];
-    pts[3] = _mm_cvtss_f32(_mm_shuffle_ps(sc0, sc0, 1)) * radius + baseX;
-    pts[4] = _mm_cvtss_f32(sc0) * radius + baseY;
+    pts[3] = _mm_cvtss_f32(_mm_shuffle_ps(sinCosPair, sinCosPair, 1)) * radius + baseX;
+    pts[4] = _mm_cvtss_f32(sinCosPair) * radius + baseY;
     pts[5] = baseZ;
 
     float step = kFloat_0p7853982;
@@ -323,10 +324,10 @@ extern "C" unsigned int* sub_140362ab0(unsigned int* outRef /* src: GUESS (mediu
                     do {
                         void* unk60 = t->unk60;
                         uint64_t mgr = g_pTESDataHandler;
-                        void* p7 = ((TESObjectREFR*)ref2.p)->GetWorldSpace();
+                        void* worldSpace = ((TESObjectREFR*)ref2.p)->GetWorldSpace();
                         unsigned int hTmp;
                         unsigned int hRes = *TESDataHandler_CreateReferenceAtLocation(
-                            mgr, &hTmp, elem->unk00, pos, rot, unk60, p7, nullptr, 0, 0, flags, 1);
+                            mgr, &hTmp, elem->unk00, pos, rot, unk60, worldSpace, nullptr, 0, 0, flags, 1);
                         outHandle = hRes;
                         if (hRes) {
                             unsigned int slotIdx = hRes & 0xFFFFF;
@@ -441,10 +442,10 @@ extern "C" unsigned int* sub_140362ab0(unsigned int* outRef /* src: GUESS (mediu
 
                     void* unk60 = ((Struct_140362ab0_p_2*)ref2.p)->unk60;
                     uint64_t mgr = g_pTESDataHandler;
-                    void* p7 = ((TESObjectREFR*)ref2.p)->GetWorldSpace();
+                    void* worldSpace = ((TESObjectREFR*)ref2.p)->GetWorldSpace();
                     unsigned int hTmp;
                     outHandle = *TESDataHandler_CreateReferenceAtLocation(
-                        mgr, &hTmp, baseForm, pos, rot, unk60, p7, nullptr, 0, 0, flags, 1);
+                        mgr, &hTmp, baseForm, pos, rot, unk60, worldSpace, nullptr, 0, 0, flags, 1);
                     BSPointerHandleManagerInterface_GetSmartPointer(&outHandle, &ref1.p);
                     if (!ref1.p) {
                         *outRef = BSUntypedPointerHandle_16_10_hNull;

@@ -45,6 +45,7 @@ MultiBoundMarkerData* MultiBoundMarkerData::DeletingDtor(unsigned int flags /* s
 }
 
 // sub_1401912a0  name: MultiBoundMarkerData::MultiBoundIntersectsCell  // src: FO4_PDB (?MultiBoundIntersectsCell@MultiBoundMarkerData@@SA_NV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@HH@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1401912a0 -- for a decal-type ref, build the 8 world-space corners of its oriented box
 // from the ref transform (sub_1402eedd0) and extents, then test the 12 box edges (a 16-byte
 // edge-index table) against a cell rectangle (cellX/cellY scaled by 0x1000) via
@@ -82,14 +83,14 @@ unsigned long long MultiBoundMarkerData::MultiBoundIntersectsCell(long long hand
         b[2] = z * b[2];
         b[5] = z * b[5];
         z = z * b[8];
-        float t6 = x * b[6] + pz;  // src: GUESS (low) axis offset term
-        float t3 = x * b[3] + py;  // src: GUESS (low) axis offset term
-        float t0 = x * b[0] + px;  // src: GUESS (low) axis offset term
+        float baseZ = x * b[6] + pz;  // src: GUESS (low) axis offset term
+        float baseY = x * b[3] + py;  // src: GUESS (low) axis offset term
+        float baseX = x * b[0] + px;  // src: GUESS (low) axis offset term
 
         float c[24];  // src: GUESS (medium) 8 box corners, xyz each
-        float u = y + t6;  // src: GUESS (low) corner intermediate
-        float v = b[4] + t3;  // src: GUESS (low) corner intermediate
-        float w = t0 + b[1];  // src: GUESS (low) corner intermediate
+        float u = y + baseZ;  // src: GUESS (low) corner intermediate
+        float v = b[4] + baseY;  // src: GUESS (low) corner intermediate
+        float w = baseX + b[1];  // src: GUESS (low) corner intermediate
         c[0] = w + b[2];
         c[1] = b[5] + v;
         c[2] = z + u;
@@ -144,7 +145,7 @@ unsigned long long MultiBoundMarkerData::MultiBoundIntersectsCell(long long hand
         edgeTable[13] = 2;
         edgeTable[14] = 4;
         edgeTable[15] = 7;
-        for (int z0 = 0x10; z0 < 0x20; ++z0) edgeTable[z0] = 0;  // src: GUESS (low) loop index zeroing unused tail
+        for (int index = 0x10; index < 0x20; ++index) edgeTable[index] = 0;  // src: GUESS (low) loop index zeroing unused tail
 
         char acc[16] = {0};  // src: GUESS (low) scratch output for the segment test
         float corner0[3];  // src: GUESS (medium) first edge endpoint
@@ -152,16 +153,16 @@ unsigned long long MultiBoundMarkerData::MultiBoundIntersectsCell(long long hand
         s64 e = 0;  // src: GUESS (medium) outer group index
         signed char* p = edgeTable;  // src: GUESS (medium) cursor into edge table
         do {
-            unsigned i0 = (unsigned)(int)p[0];  // src: GUESS (medium) first corner index
-            corner0[0] = c[i0 * 3];
-            corner0[1] = c[i0 * 3 + 1];
-            corner0[2] = c[i0 * 3 + 2];
+            unsigned fromCorner = (unsigned)(int)p[0];  // src: GUESS (medium) first corner index
+            corner0[0] = c[fromCorner * 3];
+            corner0[1] = c[fromCorner * 3 + 1];
+            corner0[2] = c[fromCorner * 3 + 2];
             s64 k = 1;  // src: GUESS (medium) inner edge index
             do {
-                unsigned i1 = (unsigned)(int)p[k];  // src: GUESS (medium) second corner index
-                corner1[0] = c[i1 * 3];
-                corner1[1] = c[i1 * 3 + 1];
-                corner1[2] = c[i1 * 3 + 2];
+                unsigned toCorner = (unsigned)(int)p[k];  // src: GUESS (medium) second corner index
+                corner1[0] = c[toCorner * 3];
+                corner1[1] = c[toCorner * 3 + 1];
+                corner1[2] = c[toCorner * 3 + 2];
                 if (ClipSegmentToRect(cellRect, corner0, corner1, acc) != 0) {
                     result = 1;
                     goto done;

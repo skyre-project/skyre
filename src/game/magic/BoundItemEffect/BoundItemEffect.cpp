@@ -393,11 +393,12 @@ bool BoundItemEffect::CanFinish() {
 }
 
 // sub_1405c39e0  name: BoundItemEffect::Update  // src: COMMONLIB (vtable slot 0x4: virtual void Update(float a_delta) override)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1405c39e0: updates/initializes attachment and effect state on target actor
 void BoundItemEffect::Update() {
     SKD_FN(1405c39e0);
-    MagicTarget* p50 = this->target;
-    Actor* targetActor = (Actor*)(p50 ? (char*)MagicTarget_GetTargetAsActor(p50) : nullptr);  // src: GUESS (medium) (result of target lookup)
+    MagicTarget* effectTarget = this->target;
+    Actor* targetActor = (Actor*)(effectTarget ? (char*)MagicTarget_GetTargetAsActor(effectTarget) : nullptr);  // src: GUESS (medium) (result of target lookup)
 
     if (!*(unsigned char*)&this->hasBoundItem) {
         EffectSetting* owner = (EffectSetting*)ActiveEffect_QEffectSetting((char*)this);  // src: GUESS (low) (helper returns owning record)

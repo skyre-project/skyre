@@ -441,11 +441,11 @@ float CombatFormulas::CalcBashStagger(ActorValueOwner* attacker /* src: GUESS (m
 // sub_14041f4d0  name: CombatFormulas::CalcBlock  // src: LE_MAP (?CalcBlock@CombatFormulas@@SAMMMM_N00@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
 // sub_14041f4d0: computes scaled formula value from game setting floats and boolean flags
 // static
-float CombatFormulas::CalcBlock(float baseAmount /* src: GUESS (medium) */, float blockSkill /* src: GUESS (medium) */, float perkBonus /* src: GUESS (medium) */, bool a4, bool a5, bool isPowerAttack /* src: GUESS (medium) */) {
+float CombatFormulas::CalcBlock(float baseAmount /* src: GUESS (medium) */, float blockSkill /* src: GUESS (medium) */, float perkBonus /* src: GUESS (medium) */, bool hasShield /* src: GUESS (low) */, bool isWeaponBlock /* src: GUESS (low) */, bool isPowerAttack /* src: GUESS (medium) */) {
     SKD_FN(14041f4d0);
     float v = ((fArmorRatingMax - fArmorRatingBase) * blockSkill) * 0.01f + fArmorRatingBase;
     float res;
-    if (!a5 && !a4) {
+    if (!isWeaponBlock && !hasShield) {
         res = (((v + perkBonus) * baseAmount) * fShieldScalingFactor) * 0.01f + fShieldBaseFactor;
     } else {
         res = ((v * baseAmount) * fBlockWeaponScaling) * 0.01f + fBlockWeaponBase;
@@ -515,13 +515,14 @@ bool CombatFormulas::CheckKnockdown(char* self /* src: GUESS (high) */, int coun
 }
 
 // sub_14041f9e0  name: CombatFormulas::GetKnockbackSpeed  // src: FO4_PDB (?GetKnockbackSpeed@CombatFormulas@@SAMPEAVActorValueOwner@@H@Z, matched within its source file (tools: small pool), confidence: medium: score 10.7, gap 9.6)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14041f9e0: computes a scaled float value from an integer parameter and global float settings.
 // static
-float CombatFormulas::GetKnockbackSpeed(void* a1__p, int a2) {
+float CombatFormulas::GetKnockbackSpeed(void* a1__p, int damage /* src: GUESS (low) */) {
     SKD_FN(14041f9e0);
-    Opaque_14041f9e0_a1* a1 = (Opaque_14041f9e0_a1*)a1__p;
-    (void)a1;
-    return (fKnockbackAgilMult * 50.0f + fKnockbackAgilBase) * ((float)a2 * fKnockbackDamageMult + fKnockbackDamageBase);
+    Opaque_14041f9e0_a1* owner = (Opaque_14041f9e0_a1*)a1__p;
+    (void)owner;
+    return (fKnockbackAgilMult * 50.0f + fKnockbackAgilBase) * ((float)damage * fKnockbackDamageMult + fKnockbackDamageBase);
 }
 
 // sub_14041faf0  name: CombatFormulas::CalcArrowPower  // src: FO4_PDB (?CalcArrowPower@CombatFormulas@@SAMMM@Z, matched within its source file (tools: small pool), confidence: medium: score 12.1, gap 4.7)
@@ -545,9 +546,9 @@ float CombatFormulas::CalcArrowPower(float drawTime /* src: GUESS (medium) */, f
 // sub_14041fb60  name: CombatFormulas::GetArrowPowerSpeedMult  // src: FO4_PDB (CombatFormulas::GetArrowPowerSpeedMult, exact hash of the masked bytes, unique on both sides)
 // Remaps float from [DAT_1420a7430, 1.0] to [DAT_1420a7448, 1.0]
 // static
-float CombatFormulas::GetArrowPowerSpeedMult(float a1) {
+float CombatFormulas::GetArrowPowerSpeedMult(float power /* src: GUESS (medium) */) {
     SKD_FN(14041fb60);
-    return ((a1 - fArrowMinPower) / (1.0f - fArrowMinPower)) * (1.0f - fArrowMinVelocity) + fArrowMinVelocity;
+    return ((power - fArrowMinPower) / (1.0f - fArrowMinPower)) * (1.0f - fArrowMinVelocity) + fArrowMinVelocity;
 }
 
 // sub_14041fc60  name: CombatFormulas::GetDeathForce  // src: FO4_PDB (?GetDeathForce@CombatFormulas@@SAMM_N@Z, best candidate within its source file (tools: small pool), confidence: medium: score 10.4, 2.8 above the next one)

@@ -551,8 +551,8 @@ void IMovementState::GetTransform(void* out__p) {
 }
 
 // sub_1411d6a50  name: IMovementState::NormalizeSpeed  // src: LE_MAP (?NormalizeSpeed@IMovementState@@QBEMM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1411d6a50: zero 44-byte local via loop, call vtbl+0x40 predicate; if true forward a2 and buf to sub_14120f5a0 else return 0.0
-float IMovementState::NormalizeSpeed(double a2 /* src: GUESS (low) */) {
+// sub_1411d6a50: zero 44-byte local via loop, call vtbl+0x40 predicate; if true forward speed and buf to sub_14120f5a0 else return 0.0
+float IMovementState::NormalizeSpeed(double speed /* src: GUESS (low) */) {
     SKD_FN(1411d6a50);
     Buf buf;  // src: GUESS (medium) zeroed scratch passed to predicate and callee
     volatile unsigned long long* cursor = buf.q;  // src: GUESS (medium) write cursor over buf.q
@@ -565,7 +565,7 @@ float IMovementState::NormalizeSpeed(double a2 /* src: GUESS (low) */) {
     // vtbl slot 0x40 is a predicate on this; its result gates the forward call
     if (!this->DoGetCurrentMaxSpeeds(&buf))
         return 0.0f;
-    return sub_14120f5a0(a2, &buf);
+    return sub_14120f5a0(speed, &buf);
 }
 
 // sub_1411d6c10  name: IMovementState::NormalizeAcceleration  // src: LE_MAP (?NormalizeAcceleration@IMovementState@@QBEMM@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.3, 6.6 above the next one)

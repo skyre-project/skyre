@@ -193,7 +193,7 @@ struct TESWorldSpace : public TESForm, public TESFullName, public TESModel {
     SKD_METHOD void RemoveFromSky(TESObjectREFR* obj /* src: GUESS (medium) */);             // sub_140311510
     SKD_METHOD char GetMaxHeightAtPoint(float* coord /* src: GUESS (medium) */, float* outHeight /* src: GUESS (medium) */); // sub_1403121d0
     SKD_METHOD char* GetOffsetData(char* start /* src: GUESS (medium) */);    // sub_140313020
-    SKD_METHOD TESWorldSpace* DeletingDtor(unsigned int a2);       // sub_140314930
+    SKD_METHOD TESWorldSpace* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140314930
     SKD_METHOD __int64 ForEachFixedPersistentRef(Opaque_1403dbec0_filter* filter /* src: GUESS (low) */, int packedCoords /* src: GUESS (medium) */);        // sub_1403dbec0
     SKD_METHOD char* LookupFormByID_e08c0(unsigned id /* src: GUESS (high) */); // sub_1404e08c0
     SKD_METHOD unsigned RegisterDuplicateTarget(TESWorldSpace* target /* src: GUESS (low) */); // sub_1402c26c0

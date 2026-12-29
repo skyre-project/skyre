@@ -344,6 +344,7 @@ unsigned BGSGrassManager::ProcessAttachQueue() {
 }
 
 // sub_140206d40  name: BGSGrassManager::AddCellGrass  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140206d40: BGSGrassManager per-cell grass generation (a1 = manager, a2 = cell, a3 = cancel flag byte).
 // Under alloc tag 0x22 and two cell locks (a2+0x30, a2+0x38): if grass is enabled, for each of the 4 quadrants walks the
 // 16x16 (step 2*a1+0x70) sample grid, asks the cell for up to 16 grass entries per sample (sub_1402afb20), finds/creates
@@ -356,26 +357,26 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
     unsigned saved = core1_tlsAllocTag;
     core1_tlsAllocTag = 0x22;
     if (!abCancel->unk00) {
-        Opaque_140206d40_g1* g1 = 0;
-        BSAutoLock_BSSpinLock_ctor((void**)&g1, (volatile unsigned long*)&arCell->grassCreateLock);
-        unsigned v8 = 0;
-        unsigned char v7 = abCancel->unk00;
+        Opaque_140206d40_g1* createGuard = 0;
+        BSAutoLock_BSSpinLock_ctor((void**)&createGuard, (volatile unsigned long*)&arCell->grassCreateLock);
+        unsigned quadrant = 0;
+        unsigned char loaded = abCancel->unk00;
         if (!abCancel->unk00) {
             if (((Struct_140206b80*)this)->enabled) {
                 if (bAllowLoadGrass_Grass) {
-                    v7 = BGSGrassManager_AddCellGrassFromBuffer(((Struct_140206b80*)this), arCell);
-                    if (!v7)
-                        v7 = BGSGrassManager_AddCellGrassFromFile(((Struct_140206b80*)this), arCell);
+                    loaded = BGSGrassManager_AddCellGrassFromBuffer(((Struct_140206b80*)this), arCell);
+                    if (!loaded)
+                        loaded = BGSGrassManager_AddCellGrassFromFile(((Struct_140206b80*)this), arCell);
                 }
             }
-            if (((Struct_140206b80*)this)->enabled && !v7 && bAllowCreateGrass_Grass) {
-                int v70 = 0, v69 = 0;
-                TESObjectCELL_GetDataXandY((char*)arCell, (char*)&v70, (char*)&v69);
-                int cx = v70 / 12;
+            if (((Struct_140206b80*)this)->enabled && !loaded && bAllowCreateGrass_Grass) {
+                int cellX = 0, v69 = 0;
+                TESObjectCELL_GetDataXandY((char*)arCell, (char*)&cellX, (char*)&v69);
+                int cx = cellX / 12;
                 int cy = v69 / 12;
                 int step = 2 * ((Struct_140206b80*)this)->unk70;
-                TESObjectLAND* v9 = arCell->GetLand();
-                CellGrassArray* v11 = ExtraDataList_GetGrassHandleArray((char*)&arCell->extraList, 1);
+                TESObjectLAND* land = arCell->GetLand();
+                CellGrassArray* grassArray = ExtraDataList_GetGrassHandleArray((char*)&arCell->extraList, 1);
                 char arr[16 * 0x50];
                 {
                     char* p = arr;
@@ -384,14 +385,14 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                         p += 0x50;
                     }
                 }
-                BSRandom_Seed(GetSharedRandomGenerator(), v69 * v70);
-                v8 = 0;
+                BSRandom_Seed(GetSharedRandomGenerator(), v69 * cellX);
+                quadrant = 0;
                 do {
                     if (abCancel->unk00)
                         break;
                     if (arCell->GetLand()) {
-                        TESObjectLAND* c2 = arCell->GetLand();
-                        if (TESObjectLAND_GetGeometry_b0fc0(c2, v8)) {
+                        TESObjectLAND* landRef = arCell->GetLand();
+                        if (TESObjectLAND_GetGeometry_b0fc0(landRef, quadrant)) {
                             int gx = ((Struct_140206b80*)this)->unk70;
                             if (gx < 0x10) {
                                 do {
@@ -400,19 +401,19 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                                     int gy = ((Struct_140206b80*)this)->unk70;
                                     if (gy < 0x10) {
                                         int stride = 0x11 * step;
-                                        int v21 = gx + 0x11 * gy;
+                                        int vertexIndex = gx + 0x11 * gy;
                                         do {
                                             if (abCancel->unk00)
                                                 break;
                                             float pos[3];
                                             ((unsigned long long*)pos)[0] = 0;
                                             pos[2] = 0.0f;
-                                            TESObjectLAND_GetVertexLocation(v9, v8, v21, 0, 0, pos);
+                                            TESObjectLAND_GetVertexLocation(land, quadrant, vertexIndex, 0, 0, pos);
                                             pos[2] = 0.0f;
                                             float fs = (float)(long long)((Struct_140206b80*)this)->unk78;
                                             pos[0] = pos[0] - fs;
                                             pos[1] = pos[1] - fs;
-                                            int cnt = v9->GetGrassParameters(v8, v21, arr, 0x10);
+                                            int cnt = land->GetGrassParameters(quadrant, vertexIndex, arr, 0x10);
                                             if (cnt > 0) {
                                                 s64 left = cnt;
                                                 int i = 0;
@@ -421,40 +422,40 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                                                     char* str;
                                                     BSFixedString_ctor_b1040((void**)&str, (void* const*)InputEvent_QUserEvent_7eed0());
                                                     long long off = 0x50ll * i;
-                                                    u64 v106;
-                                                    BSMultiStreamInstanceTriShape* v29 = BGSGrassManager_LoadGrassType(((Struct_140206b80*)this), arr + off, cx, cy, &v106, &str);
-                                                    if (v29) {
-                                                        if (!v29->GetIsAddingInstances())
-                                                            v29->BeginAddingInstances((*(unsigned*)&NUM_FLOATS_PER_INSTANCE));
-                                                        if (!arCell->GetGrassData(v29)) {
+                                                    u64 grassKey;
+                                                    BSMultiStreamInstanceTriShape* grassShape = BGSGrassManager_LoadGrassType(((Struct_140206b80*)this), arr + off, cx, cy, &grassKey, &str);
+                                                    if (grassShape) {
+                                                        if (!grassShape->GetIsAddingInstances())
+                                                            grassShape->BeginAddingInstances((*(unsigned*)&NUM_FLOATS_PER_INSTANCE));
+                                                        if (!arCell->GetGrassData(grassShape)) {
                                                             if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
                                                                 (*(MemoryManager*)&MemoryManager_Instance_cbuffer).OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
                                                             Struct_140206d40* m = (Struct_140206d40*)MemoryManager_Allocate_size_align_aligned(&(*(MemoryManager*)&MemoryManager_Instance_cbuffer), 0x48, 0, false);
-                                                            Struct_140206d40* v31 = (Struct_140206d40*)(m ? (char*)sub_14020a990(m) : 0);
-                                                            NiRefObject* v32 = (NiRefObject*)v31->unk10;
-                                                            if (((char*)v32) != (char*)v29) {
-                                                                _InterlockedIncrement((volatile long*)&v29->_refCount);
-                                                                v31->unk10 = v29;
-                                                                if (v32) {
-                                                                    if (_InterlockedExchangeAdd((volatile long*)&v32->_refCount, -1) == 1)
-                                                                        v32->DeleteThis();
+                                                            Struct_140206d40* grassEntry = (Struct_140206d40*)(m ? (char*)sub_14020a990(m) : 0);
+                                                            NiRefObject* oldShape = (NiRefObject*)grassEntry->unk10;
+                                                            if (((char*)oldShape) != (char*)grassShape) {
+                                                                _InterlockedIncrement((volatile long*)&grassShape->_refCount);
+                                                                grassEntry->unk10 = grassShape;
+                                                                if (oldShape) {
+                                                                    if (_InterlockedExchangeAdd((volatile long*)&oldShape->_refCount, -1) == 1)
+                                                                        oldShape->DeleteThis();
                                                                 }
                                                             }
-                                                            v31->unk00 = v106;
-                                                            BSFixedString_assign_b11e0((char**)&v31->unk08, &str);
+                                                            grassEntry->unk00 = grassKey;
+                                                            BSFixedString_assign_b11e0((char**)&grassEntry->unk08, &str);
                                                             IAllocatorFunctor_140206d40 f;
                                                             f.vtbl = vtbl_1417e16e8;
-                                                            f.alloc = v11;
-                                                            unsigned idx = BSTArrayBase_AddUninitialized(&v11->capacity, &f, v11->count, 8);
+                                                            f.alloc = grassArray;
+                                                            unsigned idx = BSTArrayBase_AddUninitialized(&grassArray->capacity, &f, grassArray->count, 8);
                                                             if (idx != 0xFFFFFFFFu)
-                                                                ((char**)v11->data)[idx] = (char*)v31;
+                                                                ((char**)grassArray->data)[idx] = (char*)grassEntry;
                                                         }
                                                         // parameter block for sub_140209020
                                                         char sb[0x48];
-                                                        *(int*)(sb + 0x00) = v70;
+                                                        *(int*)(sb + 0x00) = cellX;
                                                         *(int*)(sb + 0x04) = v69;
-                                                        *(unsigned*)(sb + 0x08) = v8;
-                                                        *(void**)(sb + 0x10) = v9;
+                                                        *(unsigned*)(sb + 0x08) = quadrant;
+                                                        *(void**)(sb + 0x10) = land;
                                                         *(float**)(sb + 0x18) = pos;
                                                         *(char**)(sb + 0x20) = arr + off;
                                                         *(char**)(sb + 0x28) = arr + 0x28 + off;
@@ -475,7 +476,7 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                                                         *(float*)(sb + 0x30) = 1.0f;
                                                         unsigned n = BGSGrassManager_CreateGrass(((Struct_140206b80*)this), sb);
                                                         if (n)
-                                                            v29->AddInstances(n, ((Struct_140206b80*)this)->unk80);
+                                                            grassShape->AddInstances(n, ((Struct_140206b80*)this)->unk80);
                                                     }
                                                     BSFixedString_Release(&str);
                                                     ++i;
@@ -484,7 +485,7 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                                                 } while (left);
                                             }
                                             gy += step;
-                                            v21 += stride;
+                                            vertexIndex += stride;
                                         } while (gy < 0x10);
                                     }
                                     gx += step;
@@ -498,30 +499,30 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                             t = 0;
                         BSMultiStreamInstanceTriShape_bQueuedGroupAttach = t;
                     }
-                    if (v11->capacity) {
+                    if (grassArray->capacity) {
                         unsigned k = 0;
                         do {
-                            Struct_140206d40_e* e = (Struct_140206d40_e*)((char**)v11->data)[k];
+                            Struct_140206d40_e* e = (Struct_140206d40_e*)((char**)grassArray->data)[k];
                             BSInstanceTriShape* r = (BSInstanceTriShape*)e->unk10;
                             if (r->GetIsAddingInstances()) {
-                                Struct_140206d40_e2* e2 = (Struct_140206d40_e2*)((char**)v11->data)[k];
-                                BSInstanceTriShape* r2 = (BSInstanceTriShape*)e2->unk10;
-                                r2->DoneAddingInstances(&e2->unk18);
+                                Struct_140206d40_e2* arrayEntry = (Struct_140206d40_e2*)((char**)grassArray->data)[k];
+                                BSInstanceTriShape* instanceShape = (BSInstanceTriShape*)arrayEntry->unk10;
+                                instanceShape->DoneAddingInstances(&arrayEntry->unk18);
                             }
                             ++k;
-                        } while (k < v11->capacity);
+                        } while (k < grassArray->capacity);
                     }
-                    ++v8;
-                } while (v8 < 4);
+                    ++quadrant;
+                } while (quadrant < 4);
 
-                if (((Struct_140206b80*)this)->unk01 && v11->capacity) {
+                if (((Struct_140206b80*)this)->unk01 && grassArray->capacity) {
                     // ---- Grass\<name>x####y####.gid (little endian)
                     char Buffer[0x110];
                     TESWorldSpace* nameObj = 0;
                     if ((*(unsigned char*)&arCell->cellFlags & 1) == 0)
                         nameObj = arCell->worldSpace;
                     const char* nm = nameObj->GetFormEditorID();
-                    crt_sprintf_s_18990(Buffer, 0x104, "Grass\\%sx%04dy%04d.gid", nm, v70, v69);
+                    crt_sprintf_s_18990(Buffer, 0x104, "Grass\\%sx%04dy%04d.gid", nm, cellX, v69);
                     LooseLoc loc;
                     loc.b8 = 0;
                     loc.vtbl = vtbl_1417ff6e0;
@@ -529,49 +530,49 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                     loc.d18 = 0x10000;
                     loc.b1c = 0;
                     BSResource_LooseFileLocation_DeleteFileA((char*)&loc, Buffer);
-                    char w1[0x20];
-                    BSOStream_ctor_e4900(w1, Buffer, 0);
-                    if (w1[0x10]) {
-                        unsigned cnt = v11->capacity;
-                        wr(w1, &cnt, 4);
+                    char writer[0x20];
+                    BSOStream_ctor_e4900(writer, Buffer, 0);
+                    if (writer[0x10]) {
+                        unsigned cnt = grassArray->capacity;
+                        wr(writer, &cnt, 4);
                         unsigned k = 0;
-                        if (v11->capacity) {
+                        if (grassArray->capacity) {
                             do {
-                                Struct_140206d40_e* e = (Struct_140206d40_e*)((char**)v11->data)[k];
+                                Struct_140206d40_e* e = (Struct_140206d40_e*)((char**)grassArray->data)[k];
                                 char* sname = e->unk08;
                                 unsigned long long len = -1;
                                 do
                                     ++len;
                                 while (sname[len + 7]);
-                                unsigned n1 = (unsigned)len + 1;
-                                Struct_140206d40_ref* ref = (Struct_140206d40_ref*)*(char**)(((char**)v11->data)[k] + 0x10);
+                                unsigned nameLength = (unsigned)len + 1;
+                                Struct_140206d40_ref* ref = (Struct_140206d40_ref*)*(char**)(((char**)grassArray->data)[k] + 0x10);
                                 Struct_140206d40_rb* rb = (Struct_140206d40_rb*)ref->unk128;
-                                wr(w1, &n1, 4);
-                                BSIOStreamTraits_Write(w1 + 8, (long long)(sname + 7), n1);
+                                wr(writer, &nameLength, 4);
+                                BSIOStreamTraits_Write(writer + 8, (long long)(sname + 7), nameLength);
                                 unsigned f184 = rb->unk184;
-                                wr(w1, &f184, 4);
-                                unsigned id = *(unsigned*)((char**)v11->data)[k];
-                                wr(w1, &id, 4);
+                                wr(writer, &f184, 4);
+                                unsigned id = *(unsigned*)((char**)grassArray->data)[k];
+                                wr(writer, &id, 4);
                                 unsigned long long fl = rb->unk38;
                                 unsigned char b1 = (fl & 0x100000000000ull) != 0;
-                                wr(w1, &b1, 1);
+                                wr(writer, &b1, 1);
                                 unsigned char b2 = (fl & 0x80000000000ull) != 0;
-                                wr(w1, &b2, 1);
+                                wr(writer, &b2, 1);
                                 unsigned char b3 = (fl & 0x40000000000ull) != 0;
-                                wr(w1, &b3, 1);
-                                unsigned c28 = *(unsigned*)(((char**)v11->data)[k] + 0x28);
-                                wr(w1, &c28, 4);
+                                wr(writer, &b3, 1);
+                                unsigned groupCount = *(unsigned*)(((char**)grassArray->data)[k] + 0x28);
+                                wr(writer, &groupCount, 4);
                                 unsigned q = 0;
-                                while (q < *(unsigned*)(((char**)v11->data)[k] + 0x28)) {
-                                    unsigned el = (*(unsigned**)(((char**)v11->data)[k] + 0x18))[q];
+                                while (q < *(unsigned*)(((char**)grassArray->data)[k] + 0x28)) {
+                                    unsigned el = (*(unsigned**)(((char**)grassArray->data)[k] + 0x18))[q];
                                     ++q;
-                                    BSMultiStreamInstanceTriShape_SaveGroup((char*)ref, el, w1, (*(unsigned*)&NUM_FLOATS_PER_INSTANCE), 0);
+                                    BSMultiStreamInstanceTriShape_SaveGroup((char*)ref, el, writer, (*(unsigned*)&NUM_FLOATS_PER_INSTANCE), 0);
                                 }
                                 ++k;
-                            } while (k < v11->capacity);
+                            } while (k < grassArray->capacity);
                         }
                     }
-                    BSOStream_dtor(w1);
+                    BSOStream_dtor(writer);
                     loc.vtbl = vtbl_1417ff6e0;
                     BSFixedString_Release(&loc.str);
                     loc.vtbl = vtbl_1417ff5b8;
@@ -584,7 +585,7 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                     if ((*(unsigned char*)&arCell->cellFlags & 1) == 0)
                         nameObj = arCell->worldSpace;
                     nm = nameObj->GetFormEditorID();
-                    crt_sprintf_s_18990(Buffer2, 0x104, "GrassConsole\\%sx%04dy%04d.gid", nm, v70, v69);
+                    crt_sprintf_s_18990(Buffer2, 0x104, "GrassConsole\\%sx%04dy%04d.gid", nm, cellX, v69);
                     LooseLoc loc2;
                     loc2.b8 = 0;
                     loc2.vtbl = vtbl_1417ff6e0;
@@ -592,50 +593,50 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                     loc2.d18 = 0x10000;
                     loc2.b1c = 0;
                     BSResource_LooseFileLocation_DeleteFileA((char*)&loc2, Buffer2);
-                    char w2[0x20];
-                    BSOStream_ctor_e4900(w2, Buffer2, 0);
-                    if (w2[0x10]) {
-                        unsigned t = _byteswap_ulong(v11->capacity);
-                        wr(w2, &t, 4);
+                    char bigEndianWriter[0x20];
+                    BSOStream_ctor_e4900(bigEndianWriter, Buffer2, 0);
+                    if (bigEndianWriter[0x10]) {
+                        unsigned t = _byteswap_ulong(grassArray->capacity);
+                        wr(bigEndianWriter, &t, 4);
                         unsigned k = 0;
-                        if (v11->capacity) {
+                        if (grassArray->capacity) {
                             do {
-                                Struct_140206d40_e* e = (Struct_140206d40_e*)((char**)v11->data)[k];
+                                Struct_140206d40_e* e = (Struct_140206d40_e*)((char**)grassArray->data)[k];
                                 char* sname = e->unk08;
                                 unsigned long long len = -1;
                                 do
                                     ++len;
                                 while (sname[len + 7]);
-                                unsigned n1 = (unsigned)len + 1;
+                                unsigned nameLength = (unsigned)len + 1;
                                 Struct_140206d40_ref* ref = (Struct_140206d40_ref*)*(char**)&e->unk10;
                                 Struct_140206d40_rb* rb = (Struct_140206d40_rb*)ref->unk128;
-                                t = _byteswap_ulong(n1);
-                                wr(w2, &t, 4);
-                                BSIOStreamTraits_Write(w2 + 8, (long long)(sname + 7), n1);
+                                t = _byteswap_ulong(nameLength);
+                                wr(bigEndianWriter, &t, 4);
+                                BSIOStreamTraits_Write(bigEndianWriter + 8, (long long)(sname + 7), nameLength);
                                 unsigned f184 = _byteswap_ulong(rb->unk184);
-                                wr(w2, &f184, 4);
-                                t = _byteswap_ulong(*(unsigned*)((char**)v11->data)[k]);
-                                wr(w2, &t, 4);
+                                wr(bigEndianWriter, &f184, 4);
+                                t = _byteswap_ulong(*(unsigned*)((char**)grassArray->data)[k]);
+                                wr(bigEndianWriter, &t, 4);
                                 unsigned long long fl = rb->unk38;
                                 unsigned char b1 = (fl & 0x100000000000ull) != 0;
-                                wr(w2, &b1, 1);
+                                wr(bigEndianWriter, &b1, 1);
                                 unsigned char b2 = (fl & 0x80000000000ull) != 0;
-                                wr(w2, &b2, 1);
+                                wr(bigEndianWriter, &b2, 1);
                                 unsigned char b3 = (fl & 0x40000000000ull) != 0;
-                                wr(w2, &b3, 1);
-                                t = _byteswap_ulong(*(unsigned*)(((char**)v11->data)[k] + 0x28));
-                                wr(w2, &t, 4);
+                                wr(bigEndianWriter, &b3, 1);
+                                t = _byteswap_ulong(*(unsigned*)(((char**)grassArray->data)[k] + 0x28));
+                                wr(bigEndianWriter, &t, 4);
                                 unsigned q = 0;
-                                while (q < *(unsigned*)(((char**)v11->data)[k] + 0x28)) {
-                                    unsigned el = (*(unsigned**)(((char**)v11->data)[k] + 0x18))[q];
+                                while (q < *(unsigned*)(((char**)grassArray->data)[k] + 0x28)) {
+                                    unsigned el = (*(unsigned**)(((char**)grassArray->data)[k] + 0x18))[q];
                                     ++q;
-                                    BSMultiStreamInstanceTriShape_SaveGroup((char*)ref, el, w2, (*(unsigned*)&NUM_FLOATS_PER_INSTANCE), 1);
+                                    BSMultiStreamInstanceTriShape_SaveGroup((char*)ref, el, bigEndianWriter, (*(unsigned*)&NUM_FLOATS_PER_INSTANCE), 1);
                                 }
                                 ++k;
-                            } while (k < v11->capacity);
+                            } while (k < grassArray->capacity);
                         }
                     }
-                    BSOStream_dtor(w2);
+                    BSOStream_dtor(bigEndianWriter);
                     loc2.vtbl = vtbl_1417ff6e0;
                     BSFixedString_Release(&loc2.str);
                     loc2.vtbl = vtbl_1417ff5b8;
@@ -643,12 +644,12 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                         ((void (*)(void*))vtbl_1417ff5b8[2])(&loc2);
                 }
             }
-            Opaque_140206d40_g2* g2 = 0;
-            BSAutoLock_BSSpinLock_ctor((void**)&g2, (volatile unsigned long*)&arCell->grassTaskLock);
+            Opaque_140206d40_g2* taskGuard = 0;
+            BSAutoLock_BSSpinLock_ctor((void**)&taskGuard, (volatile unsigned long*)&arCell->grassTaskLock);
             sub_1402cb6d0((char*)arCell, 0);
-            unlockGuard(g2);
+            unlockGuard(taskGuard);
         }
-        unlockGuard(g1);
+        unlockGuard(createGuard);
     }
     core1_tlsAllocTag = saved;
     return saved;

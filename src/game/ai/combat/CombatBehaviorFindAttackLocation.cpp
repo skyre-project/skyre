@@ -212,63 +212,64 @@ static_assert(offsetof(PosData, u0) == 0xc && offsetof(PosData, f1) == 0x18, "re
 }
 
 // sub_14088e140  name: CombatBehaviorFindAttackLocation::Enter  // src: LE_MAP (?Enter@CombatBehaviorFindAttackLocation@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_14088e140: spawns and initializes a projectile/actor from TLS script context.
 void CombatBehaviorFindAttackLocation::Enter() {
     SKD_FN(14088e140);
-    CombatPath** a1 = (CombatPath**)this;  // src: GUESS (confidence: low) (read off the code: a1 -> CombatPath)
+    CombatPath** pathSlot = (CombatPath**)this;  // src: GUESS (confidence: low) (read off the code: pathSlot -> CombatPath)
     Struct_14088e140_tls_base* tls_base = (Struct_14088e140_tls_base*)((char**)__readgsqword(0x58))[_tls_index];
     Struct_14088e140_c2* ctx = tls_base->unk6A0;
-    Struct_14088e140_r8* r8 = (ctx->unk158)->unk20;
+    Struct_14088e140_r8* combatCtx = (ctx->unk158)->unk20;
 
     char* obj1_ptr;
-    unsigned h1;
-    if (r8->unkC8) {
-        obj1_ptr = (char*)r8->unkD0;
-        h1 = 0;
+    unsigned firstId;
+    if (combatCtx->unkC8) {
+        obj1_ptr = (char*)combatCtx->unkD0;
+        firstId = 0;
     } else {
-        h1 = r8->unk28;
+        firstId = combatCtx->unk28;
         obj1_ptr = nullptr;
     }
 
-    HandlePair hp1;
-    hp1.h = h1;
-    hp1.ptr = obj1_ptr;
+    HandlePair firstPair;
+    firstPair.h = firstId;
+    firstPair.ptr = obj1_ptr;
 
-    HandleGuard g1;
-    if (h1) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp1.h, &g1.p);
-        obj1_ptr = g1.p;
+    HandleGuard firstGuard;
+    if (firstId) {
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&firstPair.h, &firstGuard.p);
+        obj1_ptr = firstGuard.p;
         ctx = tls_base->unk6A0;
     }
-    Opaque_14088e140_v28* v28 = (Opaque_14088e140_v28*)obj1_ptr;
+    Opaque_14088e140_v28* firstRef = (Opaque_14088e140_v28*)obj1_ptr;
 
     Struct_14088e140_r8* rcx_ctx = (ctx->unk158)->unk20;
     char* obj2_ptr;
-    unsigned h2;
+    unsigned secondId;
     if (rcx_ctx->unkC8) {
         obj2_ptr = (char*)rcx_ctx->unkD8;
-        h2 = 0;
+        secondId = 0;
     } else {
-        h2 = rcx_ctx->unk2C;
+        secondId = rcx_ctx->unk2C;
         obj2_ptr = nullptr;
     }
 
-    HandlePair hp2;
-    hp2.h = h2;
-    hp2.ptr = obj2_ptr;
+    HandlePair secondPair;
+    secondPair.h = secondId;
+    secondPair.ptr = obj2_ptr;
 
-    HandleGuard g2;
-    Actor* v26;
-    if (h2) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp2.h, &g2.p);
-        v26 = (Actor*)g2.p;
+    HandleGuard secondGuard;
+    Actor* secondActor;
+    if (secondId) {
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&secondPair.h, &secondGuard.p);
+        secondActor = (Actor*)secondGuard.p;
         ctx = tls_base->unk6A0;
     } else {
-        v26 = (Actor*)obj2_ptr;
+        secondActor = (Actor*)obj2_ptr;
     }
 
-    Struct_14088e140_r8* r13 = (ctx->unk158)->unk20;
-    char* factory = (char*)r13->unk70;
+    Struct_14088e140_r8* threadCtx = (ctx->unk158)->unk20;
+    char* factory = (char*)threadCtx->unk70;
     if (factory) {
         char* rbx = ((char* (*)(char*))(*(const CombatAimController_vtbl**)factory)->Clone)(factory);  // class: GUESS (confidence: medium) (read, not recorded)
         NiPtrGuard g_rbx(rbx);
@@ -278,22 +279,22 @@ void CombatBehaviorFindAttackLocation::Enter() {
         ((Struct_14088e140_rbx*)rbx)->unk3C |= 2u;
         CombatAimController_ClearAim(rbx);
 
-        float xmm2 = r13->unk10->unk19C;
-        SpawnData sd(rbx, v26->data.location.x, v26->data.location.y, v26->data.location.z, xmm2);
+        float xmm2 = threadCtx->unk10->unk19C;
+        SpawnData sd(rbx, secondActor->data.location.x, secondActor->data.location.y, secondActor->data.location.z, xmm2);
 
-        Arg3Struct a3;
-        a3.a = 0;
-        a3.b = 0;
-        a3.c = 0;
+        Arg3Struct spawnArgs;
+        spawnArgs.a = 0;
+        spawnArgs.b = 0;
+        spawnArgs.c = 0;
 
-        char v54;
-        Struct_14088e140_res* res = (Struct_14088e140_res*)CombatPath_Create_91370((char*)v28, &sd, &a3, &v54, 2);
-        CombatPath* old = *a1;
+        char resultFlag;
+        Struct_14088e140_res* res = (Struct_14088e140_res*)CombatPath_Create_91370((char*)firstRef, &sd, &spawnArgs, &resultFlag, 2);
+        CombatPath* old = *pathSlot;
         if (((char*)old) != (char*)res) {
             if (res) {
                 _InterlockedIncrement((volatile long*)&res->unk08);
             }
-            *a1 = (CombatPath*)res;
+            *pathSlot = (CombatPath*)res;
             if (old) {
                 if (_InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1) {
                     ((NiRefObject*)old)->DeleteThis();
@@ -301,30 +302,30 @@ void CombatBehaviorFindAttackLocation::Enter() {
             }
         }
 
-        CombatPath_SetSearchRadius(*a1, fCombatFindAttackLocationDistance);
-        Struct_14088e140_v20* v20 = (Struct_14088e140_v20*)(char*)(*a1)->GetRequest();
-        v20->unkBA |= 0x10u;
+        CombatPath_SetSearchRadius(*pathSlot, fCombatFindAttackLocationDistance);
+        Struct_14088e140_v20* request = (Struct_14088e140_v20*)(char*)(*pathSlot)->GetRequest();
+        request->unkBA |= 0x10u;
 
         float f_add = fCombatFindAttackLocationAvoidTargetRadius;
-        float f_val = v26->GetBoundRadius();
+        float f_val = secondActor->GetBoundRadius();
 
         PosData pd;
-        pd.x = v26->data.location.x;
-        pd.y = v26->data.location.y;
-        pd.z = v26->data.location.z;
+        pd.x = secondActor->data.location.x;
+        pd.y = secondActor->data.location.y;
+        pd.z = secondActor->data.location.z;
         pd.u0 = 0;
         pd.u1 = 0;
         pd.f1 = f_val + f_add;
         pd.f2 = kFloat_Max;
         pd.u2 = 0;
 
-        CombatPath_AddPathRecord((char*)*a1, (unsigned*)&pd);
-        CombatPath_Start((long long*)*a1);
+        CombatPath_AddPathRecord((char*)*pathSlot, (unsigned*)&pd);
+        CombatPath_Start((long long*)*pathSlot);
     }
 
-    if (!(*a1)) {
-        Struct_14088e140_c2* c2 = tls_base->unk6A0;
-        CombatBehaviorThread_SetStatus((char*)c2, (char*)1);
-        CombatBehaviorThread_Ascend((char*)c2);
+    if (!(*pathSlot)) {
+        Struct_14088e140_c2* threadState = tls_base->unk6A0;
+        CombatBehaviorThread_SetStatus((char*)threadState, (char*)1);
+        CombatBehaviorThread_Ascend((char*)threadState);
     }
 }

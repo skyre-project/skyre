@@ -110,7 +110,7 @@ struct bhkCachingShapePhantom : public bhkShapePhantom {
     // flat union member was: const bhkCachingShapePhantom_vtbl* vtbl;      // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor_141096400(long long a2 /* src: GUESS (low) */); // sub_141096400
+    SKD_METHOD void* DeletingDtor_141096400(long long deleteFlags /* src: GUESS (low) */); // sub_141096400
     __declspec(noinline) void** DeletingDtor_141097020(unsigned int flags /* src: GUESS (high) */) noexcept; // sub_141097020
     static SKD_METHOD bhkCachingShapePhantom* Create_141096440(); // sub_141096440
     static __declspec(noinline) bhkWorldObject* Create_141096ee0(); // sub_141096ee0

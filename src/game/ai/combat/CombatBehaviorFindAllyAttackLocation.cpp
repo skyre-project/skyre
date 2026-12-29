@@ -218,6 +218,7 @@ inline char* tlsCur() {
 }
 
 // sub_14088e5b0  name: CombatBehaviorFindAllyAttackLocation::Enter  // src: FO4_PDB (?Enter@CombatBehaviorFindAllyAttackLocation@@QEAAXXZ, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14088e5b0: evaluates nearby candidates into a BSScrapArray and updates target pathing/action state
 void CombatBehaviorFindAllyAttackLocation::Enter() {
     SKD_FN(14088e5b0);
@@ -244,10 +245,10 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
     pair1.h = h1_val;
     pair1.p = (char*)primaryRef;
 
-    RefGuard g1;
+    RefGuard attackerGuard;
     if (h1_val != 0) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&pair1.h, &g1.ptr);
-        primaryRef = (Actor*)g1.ptr;
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&pair1.h, &attackerGuard.ptr);
+        primaryRef = (Actor*)attackerGuard.ptr;
         tls_obj = (Struct_14088e5b0_t*)tls_base->unk6A0;
     }
     Actor* primaryRef_copy = primaryRef;  // src: GUESS (medium)
@@ -271,10 +272,10 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
     pair2.h = h2_val;
     pair2.p = secondaryRef;
 
-    RefGuard g2;
+    RefGuard allyGuard;
     if (h2_val != 0) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&pair2.h, &g2.ptr);
-        secondaryRef = g2.ptr;
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&pair2.h, &allyGuard.ptr);
+        secondaryRef = allyGuard.ptr;
     }
     Actor* secondaryRef_copy = (Actor*)secondaryRef;  // src: GUESS (medium)
 
@@ -303,14 +304,14 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
                 if (candidateRef) {
                     PosData item_pos;
                     candidateRef->GetWorldLocation(item_pos.coords);
-                    float d1 = BGSWorldLocation_GetDistanceSquared(&pos1, &item_pos);  // src: GUESS (low)
+                    float allyDistSq = BGSWorldLocation_GetDistanceSquared(&pos1, &item_pos);  // src: GUESS (low)
                     float min_d = fCombatFindAllyAttackLocationDistanceMin;  // src: GUESS (low)
                     float max_d;  // src: GUESS (low)
-                    if (d1 < min_d * min_d || (max_d = fCombatFindAllyAttackLocationDistanceMax, d1 > max_d * max_d)) {
+                    if (allyDistSq < min_d * min_d || (max_d = fCombatFindAllyAttackLocationDistanceMax, allyDistSq > max_d * max_d)) {
                         ReleaseRef((char*)candidateRef);
                     } else {
-                        float d2 = BGSWorldLocation_GetDistanceSquared_Thunk(&item_pos, &pos2);  // src: GUESS (low)
-                        if (d2 <= max_dist * max_dist) {
+                        float attackDistSq = BGSWorldLocation_GetDistanceSquared_Thunk(&item_pos, &pos2);  // src: GUESS (low)
+                        if (attackDistSq <= max_dist * max_dist) {
                             if ((candidateRef->combatController != nullptr && ((char*)ctxChain->unk08)[9] != 0) ||
                                 Actor_Request360LOS(candidateRef, secondaryRef_copy, 1) != 0) {
                                 CombatController* cur_ctx = (CombatController*)(*(char**)(((Struct_14088e5b0_unk6A0*)tls_base->unk6A0)->unk158 + 0x20));  // src: GUESS (medium)

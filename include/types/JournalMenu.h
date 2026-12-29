@@ -70,8 +70,8 @@ struct JournalMenu : public IMenu, public MenuEventHandler, public BSTEventSinkT
     SKD_METHOD JournalMenu* Construct();                // sub_1409abaf0
     SKD_METHOD void Destruct();                         // sub_1409abcb0
     static SKD_METHOD void* LoadGame(BGSLoadGameBuffer* self); // sub_1409ad110
-    SKD_METHOD unsigned int ProcessMessage_1409abe30(UIMessage* a2); // sub_1409abe30
-    static SKD_METHOD void RequestPlayerInfo(Struct_14117a8a0* a1); // sub_1409ac8b0
+    SKD_METHOD unsigned int ProcessMessage_1409abe30(UIMessage* message /* src: GUESS (medium) */); // sub_1409abe30
+    static SKD_METHOD void RequestPlayerInfo(Struct_14117a8a0* delegateArgs /* src: GUESS (medium) */); // sub_1409ac8b0
     SKD_METHOD BSEventNotifyControl ProcessEvent_1409ad160(BSSystemEvent* event /* src: GUESS (medium) */); // sub_1409ad160
     static SKD_METHOD void* SaveGame(BGSSaveGameBuffer* self /* src: GUESS (medium) */); // sub_1409ad0e0
     static SKD_METHOD __int64 Create();                 // sub_1409ad5a0

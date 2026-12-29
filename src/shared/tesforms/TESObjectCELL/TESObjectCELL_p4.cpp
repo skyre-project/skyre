@@ -568,6 +568,7 @@ unsigned TESObjectCELL::Unlock() {
 }
 
 // sub_1402cc340  name: TESObjectCELL::FreeLoadedData  // src: FO4_PDB (order: between 1402cb090 and 1402cc620; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 910, here 715)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402cc340 -- tear down the state object at a1+0x130 under lock a1+0x120 and alloc-tag 0x6a:
 // free the node list at +0xf8, walk every entry of the hash table at +0xb0 (take a ref on its value,
 // look the key up, notify the match if the value is in state 2, drop refs), then run the owner
@@ -611,17 +612,17 @@ void TESObjectCELL::FreeLoadedData() {
                 HNode* cur = nd;
                 nd = nd->next;
                 if (!nd) {
-                    unsigned k2 = cur->key;
-                    unsigned long long idx = (unsigned long long)((HT*)&o->multiboundRefMap)->Hash(&k2) + 1;
-                    unsigned c2 = o->multiboundRefMapSize;
-                    if ((unsigned)idx >= c2) {
+                    unsigned nodeKey = cur->key;
+                    unsigned long long idx = (unsigned long long)((HT*)&o->multiboundRefMap)->Hash(&nodeKey) + 1;
+                    unsigned tableSize = o->multiboundRefMapSize;
+                    if ((unsigned)idx >= tableSize) {
                         nd = 0;
                     } else {
                         for (;;) {
                             nd = ((HNode**)o->multiboundRefMapTable)[idx];
                             if (nd) break;
                             idx = (unsigned)(idx + 1);
-                            if ((unsigned)idx >= c2) {
+                            if ((unsigned)idx >= tableSize) {
                                 nd = 0;
                                 break;
                             }

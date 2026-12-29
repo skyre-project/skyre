@@ -278,8 +278,8 @@ struct SkyrimVM : public BSTSingletonSDM, public BSScript__IFreezeQuery, public 
     SKD_METHOD char LoadStackCallback(BSMemStorage* source /* src: GUESS (low) */, void* extra /* src: GUESS (low) */, void* outRef /* src: GUESS (medium) */); // sub_1409d7250
     SKD_METHOD unsigned Update(float dt /* src: GUESS (medium) */); // sub_1409d7450
     SKD_METHOD bool GetOrCreateScriptLogger(const char** key /* src: GUESS (medium) */); // sub_1409d8910
-    SKD_METHOD void UnregisterEventKey(unsigned long long a2 /* src: GUESS (medium) */); // sub_1409da280
-    SKD_METHOD unsigned int QueueRenderSafeCall(void** a2); // sub_1409dad40
+    SKD_METHOD void UnregisterEventKey(unsigned long long eventKey /* src: GUESS (medium) */); // sub_1409da280
+    SKD_METHOD unsigned int QueueRenderSafeCall(void** functor /* src: GUESS (medium) */); // sub_1409dad40
     SKD_METHOD long long ProcessEvent(TESActivateEvent* eventArgs /* src: GUESS (low) */);           // sub_1409db090
     SKD_METHOD long long ProcessEvent(TESActiveEffectApplyRemoveEvent* event /* src: GUESS (low) */);         // sub_1409db230
     SKD_METHOD long long ProcessEvent(TESActorLocationChangeEvent* eventArgs /* src: GUESS (medium) */);              // sub_1409db370
@@ -292,7 +292,7 @@ struct SkyrimVM : public BSTSingletonSDM, public BSScript__IFreezeQuery, public 
     SKD_METHOD unsigned long long ProcessEvent(TESFormDeleteEvent* handleRef /* src: GUESS (medium) */);        // sub_1409dc950
     SKD_METHOD int ProcessEvent(TESGrabReleaseEvent* ev /* src: GUESS (high) */, BSTEventSource* source /* src: GUESS (medium) */);           // sub_1409dcc60
     SKD_METHOD int ProcessEvent(TESHitEvent* event /* src: GUESS (medium) */); // sub_1409dce00
-    SKD_METHOD long long ProcessEvent(TESInitScriptEvent* a2 /* src: GUESS (low) */);              // sub_1409dcf60
+    SKD_METHOD long long ProcessEvent(TESInitScriptEvent* event /* src: GUESS (low) */);              // sub_1409dcf60
     SKD_METHOD long long ProcessEvent(TESLockChangedEvent* targetRef /* src: GUESS (medium) */);           // sub_1409dd110
     SKD_METHOD long long ProcessEvent(TESMagicEffectApplyEvent* objSlot /* src: GUESS (low) */);              // sub_1409dd260
     SKD_METHOD long long SendWardHitEvent(void** a2 /* src: GUESS (medium) (event args, *a2 is the hit form) */); // sub_1409dd3c0
@@ -313,13 +313,13 @@ struct SkyrimVM : public BSTSingletonSDM, public BSScript__IFreezeQuery, public 
     SKD_METHOD long long ProcessEvent(TESPlayerBowShotEvent* shotData /* src: GUESS (low) */);    // sub_1409e0e80
     SKD_METHOD int ProcessEvent(TESFastTravelEndEvent* value /* src: GUESS (medium) */);                 // sub_1409e0ff0
     SKD_METHOD void DumpRunningStacksToLog();           // sub_1409e1ce0
-    SKD_METHOD void RelayEvent(void* handleArg /* src: GUESS (low) */, void* relayCtx /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */, void* arg5 /* src: GUESS (low) */); // sub_1409e3580
+    SKD_METHOD void RelayEvent(void* handleArg /* src: GUESS (low) */, void* relayCtx /* src: GUESS (low) */, void* firstPayload /* src: GUESS (low) */, void* secondPayload /* src: GUESS (low) */); // sub_1409e3580
     SKD_METHOD unsigned int ReleaseRecursiveLock_1409e37f0(); // sub_1409e37f0
     SKD_METHOD long long FindOrInsertEntry(void* keyOwner /* src: GUESS (medium) */, int keyA /* src: GUESS (medium) */, int keyB /* src: GUESS (medium) */, unsigned value /* src: GUESS (medium) */); // sub_1409e3d70
     SKD_METHOD void ClearAll();                         // sub_1409e3fb0
     SKD_METHOD bool SaveVMState(void* ctx /* src: GUESS (low) */, SaveStorageWrapper* out /* src: GUESS (medium) */); // sub_1409e4c90
     SKD_METHOD bool LoadGameImpl(BSMemStorage* stream /* src: GUESS (medium) */, char* outFlag /* src: GUESS (medium) */); // sub_1409e5840
-    SKD_METHOD SkyrimVM* DeletingDtor(unsigned int a2);         // sub_1409f0d90
+    SKD_METHOD SkyrimVM* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);         // sub_1409f0d90
     SKD_METHOD bool SaveStackCallback(void* stream__p, void** callbackSlot /* src: GUESS (medium) */); // sub_1409d7080
     SKD_METHOD bool QueuePostRenderCall(void** key /* src: GUESS (medium) */); // sub_1409dae10
     SKD_METHOD __int64 ProcessEvent(TESEquipEvent* evt__p);       // sub_1409dc4a0
@@ -328,7 +328,7 @@ struct SkyrimVM : public BSTSingletonSDM, public BSScript__IFreezeQuery, public 
     SKD_METHOD int ProcessEvent(TESQuestStageEvent* req__p);     // sub_1409de4c0
     SKD_METHOD __int64 SendEvent(void* req__p);         // sub_1409de930
     SKD_METHOD __int64 ProcessEvent(TESUniqueIDChangeEvent* inputs__p);            // sub_1409e04e0
-    SKD_METHOD BSEventNotifyControl ProcessEvent(TESBookReadEvent* a2);           // sub_1409db4e0
+    SKD_METHOD BSEventNotifyControl ProcessEvent(TESBookReadEvent* event /* src: GUESS (medium) */);           // sub_1409db4e0
     SKD_METHOD BSEventNotifyControl ProcessEvent(TESResetEvent* obj /* src: GUESS (medium) */);           // sub_1409de760
     SKD_METHOD long long DispatchRenderSafeCalls(float seconds /* src: GUESS (low) */);    // sub_1409d8440
     SKD_METHOD void ProcessQueuesWithinBudget(float timeBudget /* src: GUESS (medium) */); // sub_1409d8600
@@ -367,7 +367,7 @@ struct SkyrimVM : public BSTSingletonSDM, public BSScript__IFreezeQuery, public 
     SKD_METHOD long long TimedWaitOnWaiter(float timeoutSec /* src: GUESS (medium) */, unsigned tag /* src: GUESS (low) */, volatile long* waiter /* src: GUESS (medium) */); // sub_1409d8fb0
     SKD_METHOD unsigned ReleaseObjectHandle_1409d9990(__int64 handle /* src: GUESS (low) */); // sub_1409d9990
     SKD_METHOD void FindOrInsertScriptEventEntry(void* a2__p, int a3, int a4); // sub_1409d9a80
-    SKD_METHOD unsigned ExecuteWithOwnerLock(long long a2, int a3, int a4); // sub_1409d9b80
+    SKD_METHOD unsigned ExecuteWithOwnerLock(long long eventKey /* src: GUESS (low) */, int a3, int a4); // sub_1409d9b80
     SKD_METHOD void FindOrInsertScriptEvent(void* keyOwner__p, int keyA, int keyB); // sub_1409d9c80
     SKD_METHOD void UnregisterForLOSEvents(unsigned long long handle /* src: GUESS (high) */, unsigned int viewerID /* src: GUESS (medium) */, unsigned int targetID /* src: GUESS (medium) */); // sub_1409d9d80
     SKD_METHOD int FindRegisteredEventAndNotify(unsigned long long key /* src: GUESS (medium) lookup key */); // sub_1409da4d0
@@ -376,7 +376,7 @@ struct SkyrimVM : public BSTSingletonSDM, public BSScript__IFreezeQuery, public 
     SKD_METHOD BSEventNotifyControl ProcessEvent(TESFurnitureEvent* eventArgs /* src: GUESS (low) */);           // sub_1409dc9b0
     SKD_METHOD BSEventNotifyControl ProcessEvent_1409debc0(void* request__p); // sub_1409debc0
     SKD_METHOD BSEventNotifyControl ProcessEvent(clib::BSTArray<void>* eventArgs /* src: GUESS (low) */);           // sub_1409df100
-    SKD_METHOD BSEventNotifyControl ProcessEvent_1409df470(const TESSleepStopEvent* a2); // sub_1409df470
+    SKD_METHOD BSEventNotifyControl ProcessEvent_1409df470(const TESSleepStopEvent* event /* src: GUESS (medium) */); // sub_1409df470
     SKD_METHOD BSEventNotifyControl ProcessEvent_1409dfc80(void* a2__p); // sub_1409dfc80
     SKD_METHOD BSEventNotifyControl ProcessEvent_1409e0000(void* args__p); // sub_1409e0000
     SKD_METHOD BSEventNotifyControl ProcessEvent_1409e01a0(void* args__p); // sub_1409e01a0
@@ -388,26 +388,26 @@ struct SkyrimVM : public BSTSingletonSDM, public BSScript__IFreezeQuery, public 
     SKD_METHOD bool CanDispatchEvent(BSMemStorage* context /* src: GUESS (low) */, unsigned short key /* src: GUESS (low) */); // sub_1409e64c0
     SKD_METHOD bool Load(BSScript__IHandleReaderWriter* reader /* src: GUESS (low) */, BSMemStorage* stream /* src: GUESS (medium) */); // sub_1409e6610
     SKD_METHOD bool LoadWaitingTimer(BSMemStorage* stream /* src: GUESS (medium) */, unsigned int currentTime /* src: GUESS (medium) */, unsigned int maxOffset /* src: GUESS (medium) */, void* queue__p); // sub_1409e6fe0
-    SKD_METHOD void SendAnimationEventUnregisteredEvent(uint64_t a2, unsigned int a3, void* const* a4); // sub_1409e12d0
+    SKD_METHOD void SendAnimationEventUnregisteredEvent(uint64_t handle /* src: GUESS (medium) */, unsigned int formId /* src: GUESS (medium) */, void* const* eventArgs /* src: GUESS (medium) */); // sub_1409e12d0
     SKD_METHOD long long StartSaveLoad();               // sub_1409e19e0
-    SKD_METHOD long long SaveGame(SaveStorageWrapper* a2 /* src: GUESS (low) */); // sub_1409e1b20
+    SKD_METHOD long long SaveGame(SaveStorageWrapper* stream /* src: GUESS (low) */); // sub_1409e1b20
     SKD_METHOD Struct_1409c33f0* GetProfiler();         // sub_1409e21c0
     SKD_METHOD BSEventNotifyControl ProcessEvent_1409e0840(TESSwitchRaceCompleteEvent* event); // sub_1409e0840
     SKD_METHOD BSEventNotifyControl ProcessEvent_1409e0990(void* ev__p); // sub_1409e0990
     SKD_METHOD void SendVampireFeedEvent(BGSScene* form /* src: GUESS (medium) */, char* actor /* src: GUESS (medium) */); // sub_1409e1560
     SKD_METHOD void DispatchVampirismStateChanged(void* form__p, bool isVampire /* src: GUESS (low) */); // sub_1409e1720
-    SKD_METHOD void* Destruct_1409ef718(char a2);       // sub_1409ef718
-    SKD_METHOD void* Destruct_1409ef7b4(char a2);       // sub_1409ef7b4
-    SKD_METHOD void* Destruct_1409ef7e4(char a2);       // sub_1409ef7e4
-    SKD_METHOD void* Destruct_1409ef814(char a2);       // sub_1409ef814
-    SKD_METHOD void* Destruct_1409ef868(char a2);       // sub_1409ef868
-    SKD_METHOD void* Destruct_1409ef8a4(char a2);       // sub_1409ef8a4
-    SKD_METHOD void* Destruct_1409ef8f8(char a2);       // sub_1409ef8f8
-    SKD_METHOD void* Destruct_1409ef910(char a2);       // sub_1409ef910
-    SKD_METHOD void* Destruct_1409ef934(char a2);       // sub_1409ef934
+    SKD_METHOD void* Destruct_1409ef718(char deleteFlags /* src: GUESS (high) */);       // sub_1409ef718
+    SKD_METHOD void* Destruct_1409ef7b4(char deleteFlags /* src: GUESS (high) */);       // sub_1409ef7b4
+    SKD_METHOD void* Destruct_1409ef7e4(char deleteFlags /* src: GUESS (high) */);       // sub_1409ef7e4
+    SKD_METHOD void* Destruct_1409ef814(char deleteFlags /* src: GUESS (high) */);       // sub_1409ef814
+    SKD_METHOD void* Destruct_1409ef868(char deleteFlags /* src: GUESS (high) */);       // sub_1409ef868
+    SKD_METHOD void* Destruct_1409ef8a4(char deleteFlags /* src: GUESS (high) */);       // sub_1409ef8a4
+    SKD_METHOD void* Destruct_1409ef8f8(char deleteFlags /* src: GUESS (high) */);       // sub_1409ef8f8
+    SKD_METHOD void* Destruct_1409ef910(char deleteFlags /* src: GUESS (high) */);       // sub_1409ef910
+    SKD_METHOD void* Destruct_1409ef934(char deleteFlags /* src: GUESS (high) */);       // sub_1409ef934
     SKD_METHOD void SendOnAnimationEvent(void* handle__p, unsigned formId /* src: GUESS (medium) */, void* const* eventNameStr /* src: GUESS (low) */); // sub_1409e1160
-    SKD_METHOD void QueueOnLycanthropyStateChangedEvent(void* actor, bool a3); // sub_1409e1880
-    SKD_METHOD void UpdateDebugInterface(float a2);     // sub_1409d8410
+    SKD_METHOD void QueueOnLycanthropyStateChangedEvent(void* actor, bool isLycanthrope /* src: GUESS (medium) */); // sub_1409e1880
+    SKD_METHOD void UpdateDebugInterface(float budget /* src: GUESS (medium) */);     // sub_1409d8410
     SKD_METHOD void FinishLoad(BSMemStorage* loadArgs /* src: GUESS (low) */); // sub_1409e1c00
     SKD_METHOD unsigned int RevertGame();               // sub_1409e1ca0
     SKD_METHOD void DumpRegisteredObjects();            // sub_1409e1dd0

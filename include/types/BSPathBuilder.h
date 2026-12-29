@@ -52,7 +52,7 @@ struct BSPathBuilder : public IPathBuilder {
     SKD_METHOD char BuildDetailedPath(unsigned pathFlags /* src: GUESS (low) */);       // sub_1412054a0
     SKD_METHOD unsigned char BuildDetailedPathForLoadedVirtualNodes(); // sub_1412055e0
     SKD_METHOD unsigned char FindVirtualNodeSegments(void* outSpans__p); // sub_141205880
-    SKD_METHOD unsigned char BuildNavMeshPathForVirtualNodes(unsigned a2, unsigned a3); // sub_141205d20
+    SKD_METHOD unsigned char BuildNavMeshPathForVirtualNodes(unsigned startNode /* src: GUESS (medium) */, unsigned goalNode /* src: GUESS (medium) */); // sub_141205d20
     SKD_METHOD unsigned BuildPathToNavMeshSearchStart(unsigned int nodeIndex /* src: GUESS (medium) */, Struct_141207b30* outNode /* src: GUESS (medium) */, __int64 ctx /* src: GUESS (low) */); // sub_141207650
     SKD_METHOD char GetStartLocation(void* apPrevNode /* name src: FO4_PDB */, void* apCurrentNode /* name src: FO4_PDB */, Opaque_141207fd0_extra* apRetPathingLocation /* name src: FO4_PDB */);    // sub_141207fd0
     SKD_METHOD bool CheckClosestEdgeToGoal(unsigned int pointIndex /* src: GUESS (medium) */, char* request /* src: GUESS (medium) */, char* outPoints /* src: GUESS (medium) */);    // sub_141208400
@@ -71,7 +71,7 @@ struct BSPathBuilder : public IPathBuilder {
     SKD_METHOD unsigned char TryBuildStraightPath(float* from /* src: GUESS (medium) */, float* to /* src: GUESS (medium) */); // sub_141209920
     SKD_METHOD unsigned char RunPathSmoother(void* extra2__p, void* extra3__p, void* extra4__p, void* extra5__p, void* extra6__p); // sub_141209dd0
     SKD_METHOD int UpdatePathMoveToHigh(unsigned int index /* src: GUESS (medium) */); // sub_141204c80
-    SKD_METHOD bool FindNearestOpenEdge(char* a2, float* a3, void* a4__p, char a5); // sub_141209550
+    SKD_METHOD bool FindNearestOpenEdge(char* location /* src: GUESS (medium) */, float* queryPoint /* src: GUESS (medium) */, void* a4__p, char a5); // sub_141209550
     SKD_METHOD int UpdatePathStartingAtVirtualNode(unsigned int startNodeIdx /* src: GUESS (medium) */, unsigned* outRec /* src: GUESS (low) */); // sub_141204a20
 };
 

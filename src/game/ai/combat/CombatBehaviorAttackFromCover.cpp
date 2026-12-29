@@ -292,26 +292,27 @@ void CombatBehaviorAttackFromCover::Enter() {
 }
 
 // sub_1408d3e80  name: CombatBehaviorAttackFromCover::Update  // src: LE_MAP (matched by hand, confidence: high: object order, vtable slot of the function that jumps to it; CombatBehaviorAttackFromCover::Update: slot 4, Update, of CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackFromCover> jumps to it)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408d3e80: dialogue/combat topic timer & speaker/target range check
-void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* a2) {
+void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* behaviorThread /* src: GUESS (medium) */) {
     SKD_FN(1408d3e80);
-    CombatBehaviorAttackFromCover* a1 = this;  // src: GUESS (confidence: low) (read off the code: a2 -> CombatBehaviorThread)
-    CombatPath* s = (CombatPath*)a1->path;
+    CombatBehaviorAttackFromCover* coverNode = this;  // src: GUESS (confidence: low) (read off the code: behaviorThread -> CombatBehaviorThread)
+    CombatPath* s = (CombatPath*)coverNode->path;
     if (s) {
         s->Update();
-        Struct_1408d3e80_s2* s2 = (Struct_1408d3e80_s2*)a1->path;
-        int state = s2->unk14;
+        Struct_1408d3e80_s2* pathRef = (Struct_1408d3e80_s2*)coverNode->path;
+        int state = pathRef->unk14;
         if (state == 5) {
             char* mgr = tls_tls6a0;
             CombatBehaviorThread_SetStatus(mgr, (char*)1);
             CombatBehaviorThread_Ascend(mgr);
             return;
         }
-        if ((unsigned)(state - 1) > 2 && s2) {
-            a1->path = nullptr;
-            if (s2) {
-                if (_InterlockedExchangeAdd((volatile long*)((Struct_1408d3e80_s2_2*)s2)->unk08, -1) == 1) {
-                    ((NiRefObject*)s2)->DeleteThis();
+        if ((unsigned)(state - 1) > 2 && pathRef) {
+            coverNode->path = nullptr;
+            if (pathRef) {
+                if (_InterlockedExchangeAdd((volatile long*)((Struct_1408d3e80_s2_2*)pathRef)->unk08, -1) == 1) {
+                    ((NiRefObject*)pathRef)->DeleteThis();
                 }
             }
         }
@@ -319,13 +320,13 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* a2) {
     }
 
     float now = AITimer_fTimer;
-    float dur = a1->attackTimer.targetTime;
+    float dur = coverNode->attackTimer.targetTime;
     if (dur != 0.0f) {
-        if (now - a1->attackTimer.startTime <= dur) {
+        if (now - coverNode->attackTimer.startTime <= dur) {
             return;
         }
-        a1->attackTimer.startTime = now;
-        *(uint32_t*)&a1->attackTimer.targetTime = 0x3E800000u;
+        coverNode->attackTimer.startTime = now;
+        *(uint32_t*)&coverNode->attackTimer.targetTime = 0x3E800000u;
 
         Struct_1408d3e80_mgr* mgr = (Struct_1408d3e80_mgr*)tls_tls6a0;
         Struct_1408d3e80_ctx* ctx = (Struct_1408d3e80_ctx*)((Struct_1408d3e80_unk158*)mgr->unk158)->unk20;
@@ -337,54 +338,54 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* a2) {
             return;
         }
 
-        HandlePair hp1;
+        HandlePair speakerPair;
         if (ctx->unkC8 != 0) {
-            hp1.cached = ctx->unkD0;
-            hp1.handle = 0;
+            speakerPair.cached = ctx->unkD0;
+            speakerPair.handle = 0;
         } else {
-            hp1.handle = ctx->unk28;
-            hp1.cached = nullptr;
+            speakerPair.handle = ctx->unk28;
+            speakerPair.cached = nullptr;
         }
 
-        RefGuard g1;
-        TESObjectREFR* p1 = (TESObjectREFR*)hp1.cached;  // src: GUESS (confidence: low) (read off the code: p1 -> TESObjectREFR)
-        if (hp1.handle) {
-            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp1.handle, &g1.ref);
-            p1 = (TESObjectREFR*)g1.ref;
-            g1.ptr = (char*)p1;
+        RefGuard speakerGuard;
+        TESObjectREFR* speakerRef = (TESObjectREFR*)speakerPair.cached;  // src: GUESS (confidence: low) (read off the code: speakerRef -> TESObjectREFR)
+        if (speakerPair.handle) {
+            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&speakerPair.handle, &speakerGuard.ref);
+            speakerRef = (TESObjectREFR*)speakerGuard.ref;
+            speakerGuard.ptr = (char*)speakerRef;
             mgr = (Struct_1408d3e80_mgr*)tls_tls6a0;
         } else {
-            g1.ptr = (char*)p1;
+            speakerGuard.ptr = (char*)speakerRef;
         }
 
         Struct_1408d3e80_ctx2* ctx2 = (Struct_1408d3e80_ctx2*)((Struct_1408d3e80_unk158*)mgr->unk158)->unk20;
-        HandlePair hp2;
+        HandlePair targetPair;
         if (ctx2->unkC8 != 0) {
-            hp2.cached = (char*)ctx2->unkD8;
-            hp2.handle = 0;
+            targetPair.cached = (char*)ctx2->unkD8;
+            targetPair.handle = 0;
         } else {
-            hp2.handle = ctx2->unk2C;
-            hp2.cached = nullptr;
+            targetPair.handle = ctx2->unk2C;
+            targetPair.cached = nullptr;
         }
 
-        RefGuard g2;
-        Actor* p2 = (Actor*)hp2.cached;  // src: GUESS (confidence: low) (read off the code: p2 -> Actor)
-        if (hp2.handle) {
-            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp2.handle, &g2.ref);
-            p2 = (Actor*)g2.ref;
-            g2.ptr = (char*)p2;
+        RefGuard targetGuard;
+        Actor* targetActor = (Actor*)targetPair.cached;  // src: GUESS (confidence: low) (read off the code: targetActor -> Actor)
+        if (targetPair.handle) {
+            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&targetPair.handle, &targetGuard.ref);
+            targetActor = (Actor*)targetGuard.ref;
+            targetGuard.ptr = (char*)targetActor;
         } else {
-            g2.ptr = (char*)p2;
+            targetGuard.ptr = (char*)targetActor;
         }
 
-        if (p2->IsPointInViewCone(&p1->data.location.x, kFloat_2p094395) &&
-            CombatUtilities_IsInAttackRange(p2, (char*)p1, 0.0f)) {
+        if (targetActor->IsPointInViewCone(&speakerRef->data.location.x, kFloat_2p094395) &&
+            CombatUtilities_IsInAttackRange(targetActor, (char*)speakerRef, 0.0f)) {
             CombatBehaviorThread_Ascend(tls_tls6a0);
         }
     } else {
-        float elapsed = now - a1->waitTimer.startTime;
-        if (elapsed > a1->waitTimer.targetTime) {
-            sub_1408728f0((char*)a1, (char*)a2);
+        float elapsed = now - coverNode->waitTimer.startTime;
+        if (elapsed > coverNode->waitTimer.targetTime) {
+            sub_1408728f0((char*)coverNode, (char*)behaviorThread);
             return;
         }
         Struct_1408d3e80_mgr* mgr = (Struct_1408d3e80_mgr*)tls_tls6a0;
@@ -394,28 +395,28 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* a2) {
             return;
         }
 
-        HandlePair hp3;
+        HandlePair waitPair;
         if (ctx->unkC8 != 0) {
-            hp3.cached = ctx->unkD0;
-            hp3.handle = 0;
+            waitPair.cached = ctx->unkD0;
+            waitPair.handle = 0;
         } else {
-            hp3.handle = ctx->unk28;
-            hp3.cached = nullptr;
+            waitPair.handle = ctx->unk28;
+            waitPair.cached = nullptr;
         }
 
-        RefGuard g3;
-        Actor* p3 = (Actor*)hp3.cached;  // src: GUESS (confidence: low) (read off the code: p3 -> Actor)
-        if (hp3.handle) {
-            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp3.handle, &g3.ref);
-            p3 = (Actor*)g3.ref;
-            g3.ptr = (char*)p3;
+        RefGuard waitGuard;
+        Actor* waitActor = (Actor*)waitPair.cached;  // src: GUESS (confidence: low) (read off the code: waitActor -> Actor)
+        if (waitPair.handle) {
+            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&waitPair.handle, &waitGuard.ref);
+            waitActor = (Actor*)waitGuard.ref;
+            waitGuard.ptr = (char*)waitActor;
         } else {
-            g3.ptr = (char*)p3;
+            waitGuard.ptr = (char*)waitActor;
         }
 
-        float res = _mm_cvtss_f32(sub_1408f2280(p3));
-        a1->attackTimer.startTime = AITimer_fTimer;
-        a1->attackTimer.targetTime = res;
+        float res = _mm_cvtss_f32(sub_1408f2280(waitActor));
+        coverNode->attackTimer.startTime = AITimer_fTimer;
+        coverNode->attackTimer.targetTime = res;
     }
 }
 

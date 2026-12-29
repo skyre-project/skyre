@@ -254,6 +254,7 @@ extern "C" unsigned int BSPathingLocation_ClearTriangleData(void* a);
 extern "C" void BSVirtualPathingNode_UpdateNode(char* a);
 
 // sub_141206750  name: BSPathBuilder::AddNodesFromNavMesh  // src: LE_MAP (?AddNodesFromNavMesh@BSPathBuilder@@AAE?AW4ADD_NODES_FROM_NAVMESH_RESULT@1@AAVBSPathingLocation@@0IIABV?$BSTScrapHashMap@IV?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@@@@Z, matched by unique string "Last triangle center is NOT within goal radius, ...")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141206750: BSPathBuilder -- build a navmesh path for request this (+0x08 BSPathingRequest, +0x10 BSPathingSolution
 // with the node array {data, capacity, size} at +0x90 (0x48-byte nodes)). Args: start/goal locations (a2, a3), a4, a5
 // (goal mode / radius index, passed to the radius tests), a6.
@@ -400,11 +401,11 @@ int BSPathBuilder::AddNodesFromNavMesh(float* start, float* goal, unsigned int a
             ((BSPathingRequest*)this->request)->FillPathingRecord((Struct_1411cbfd0*)tmp);
             Obj16 x;  // src: GUESS (low) (smoother context)
             PathSmootherRayCastUsePreferredTris_ctor((char*)&x, tmp);
-            unsigned char ok2 = BSPathing_PiecewiseSmoothPath((long long)*(char**)BSPathing_pInstance, (long long)this->request,  // src: GUESS (medium) (smoother result)
+            unsigned char smoothOk = BSPathing_PiecewiseSmoothPath((long long)*(char**)BSPathing_pInstance, (long long)this->request,  // src: GUESS (medium) (smoother result)
                                                               (long long)this->solution, (long long)&x, (long long)&s,
                                                               (long long)&g, (long long)&A, (long long)&C, (long long)&D);
             IPathSmootherRayCast_dtor_0aaa0(&x);
-            if (ok2) {
+            if (smoothOk) {
                 IPathBuilderTracker_Message((NullPathBuilderTracker*)(this->GetNullPathTracker()), "Path Smoothing completed");
             } else {
                 unsigned bad = A.size;  // src: GUESS (medium) (bad node count)
@@ -415,7 +416,7 @@ int BSPathBuilder::AddNodesFromNavMesh(float* start, float* goal, unsigned int a
                 if (CheckEndLocationAgainstHighLevelPath(this->request, (char*)pr, aiLastVirtualNodeIndex, LastNode((char*)pr), 0.0f) == 2) {
                     result = 0;
                     done = 1;
-                    if (!ok2)
+                    if (!smoothOk)
                         IPathBuilderTracker_Message((NullPathBuilderTracker*)(this->GetNullPathTracker()), "End of smoothed path is within goal radius, path completed");
                 } else if (done || (pass != 0 && A.size <= badBefore)) {
                     done = 1;

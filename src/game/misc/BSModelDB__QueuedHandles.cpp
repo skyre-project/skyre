@@ -59,11 +59,12 @@ void** BSModelDB__QueuedHandles::Destruct_140fc9870() {
 }
 
 // sub_140152448  name: BSModelDB::QueuedHandles::`vector deleting destructor'  // src: LE_MAP (??_EQueuedHandles@BSModelDB@@WCI@AEPAXI@Z, matched by vtable slot 0x0 of BSModelDB::QueuedHandles (+0x38))
+// locals: src: GUESS (confidence: high) (named from their use)
 // Adjustor thunk (offset -0x38) forwarding to scalar deleting destructor sub_1401527f0.
-BSModelDB__QueuedHandles* BSModelDB__QueuedHandles::sub_140152448(char a2) {
+BSModelDB__QueuedHandles* BSModelDB__QueuedHandles::sub_140152448(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140152448);
-    BSResource__IEntryDB__PostFlushNotify* a1 = (BSResource__IEntryDB__PostFlushNotify*)this;
-    return BSModelDB_QueuedHandles_delete_527f0((char*)a1 - 0x38, a2);
+    BSResource__IEntryDB__PostFlushNotify* subobject = (BSResource__IEntryDB__PostFlushNotify*)this;
+    return BSModelDB_QueuedHandles_delete_527f0((char*)subobject - 0x38, deleteFlags);
 }
 
 // sub_140fc9cb0  name: BSModelDB::QueuedHandles::AddRequestList  // src: FO4_PDB (BSModelDB::QueuedHandles::AddRequestList, Diaphora partial match (Local affinity, ratio 0.950), agrees with candidate rank 1)

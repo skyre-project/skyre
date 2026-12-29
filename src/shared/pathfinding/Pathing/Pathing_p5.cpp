@@ -486,6 +486,7 @@ struct ReleaseGuard {
 }
 
 // sub_1404d7ac0  name: Pathing::FindPointOnNavMesh  // src: FO4_PDB (order: between 1404d79f0 and 1404d7d70; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 600, here 671)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404d7ac0 -- pick a random navigable point within `radius` of `pos` (out), for a ref/cell context.
 // Resolves the navmesh info for the position (sub_1404db070 -> intrusive ptr), builds a navmesh query
 // context (sub_1411b6810 / dtor sub_1411b6ab0) and, when valid (sub_1411b70b0) and a navmesh is found
@@ -507,12 +508,12 @@ bool Pathing::FindPointOnNavMesh(TESWorldSpace* auxA /* src: GUESS (low) */, TES
         if (ok) {
             u16* t = (u16*)(F_(char*, nav.p, 0x28) + (u64)tri * 0x10);  // src: GUESS (medium)
             float* v = F_(float*, nav.p, 0x10);  // src: GUESS (medium)
-            float* p0 = v + (u64)t[0] * 3;  // src: GUESS (medium)
-            float* p1 = v + (u64)t[1] * 3;  // src: GUESS (medium)
-            float* p2 = v + (u64)t[2] * 3;  // src: GUESS (medium)
-            float x = (p1[0] + p0[0] + p2[0]) * 0.333333f;  // src: GUESS (medium)
-            float y = (p1[1] + p0[1] + p2[1]) * 0.333333f;  // src: GUESS (medium)
-            float z = (p1[2] + p0[2] + p2[2]) * 0.333333f;  // src: GUESS (medium)
+            float* cornerA = v + (u64)t[0] * 3;  // src: GUESS (medium)
+            float* cornerB = v + (u64)t[1] * 3;  // src: GUESS (medium)
+            float* cornerC = v + (u64)t[2] * 3;  // src: GUESS (medium)
+            float x = (cornerB[0] + cornerA[0] + cornerC[0]) * 0.333333f;  // src: GUESS (medium)
+            float y = (cornerB[1] + cornerA[1] + cornerC[1]) * 0.333333f;  // src: GUESS (medium)
+            float z = (cornerB[2] + cornerA[2] + cornerC[2]) * 0.333333f;  // src: GUESS (medium)
             out[0] = x;
             out[1] = y;
             out[2] = z;
@@ -525,10 +526,10 @@ bool Pathing::FindPointOnNavMesh(TESWorldSpace* auxA /* src: GUESS (low) */, TES
         float x = radius * 4.656613e-10f * (float)u - radius;  // src: GUESS (medium)
         float ext = sqrtf(radius * radius - x * x);  // src: GUESS (medium)
         float lo = -ext;  // src: GUESS (medium)
-        u32 u2 = BSRandom_UnsignedInt(GetSharedRandomGenerator(), 0xffffffff);  // src: GUESS (medium)
+        u32 randomBits = BSRandom_UnsignedInt(GetSharedRandomGenerator(), 0xffffffff);  // src: GUESS (medium)
         float z = pos[2];  // src: GUESS (medium)
         out[0] = x + pos[0];
-        out[1] = (ext - lo) * (float)u2 * 2.3283064e-10f + lo + pos[1];
+        out[1] = (ext - lo) * (float)randomBits * 2.3283064e-10f + lo + pos[1];
         out[2] = z;
     }
     return ok;
@@ -640,18 +641,19 @@ Struct_1411b6600* Pathing::FindClosestReachableLocation(Struct_1411b6600* outVec
 }
 
 // sub_1404d8cc0  name: Pathing::GetCoverPoints  // src: FO4_PDB (order: between 1404d7d70 and 1404da620; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 3346, here 3067)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1404d8cc0: searches navigation mesh triangles for pathing cover locations and inserts sorted PathingCoverLocation results
-unsigned int Pathing::GetCoverPoints(float** a2, clib::BSScrapArray<void>* a3) {
+unsigned int Pathing::GetCoverPoints(float** requestHolder /* src: GUESS (low) */, clib::BSScrapArray<void>* coverOutput /* src: GUESS (low) */) {
     SKD_FN(1404d8cc0);
-    Pathing* a1 = this;
-    float** v4 = a2;
+    Pathing* pathingManager = this;
+    float** requestSlot = requestHolder;
     unsigned int count = 0;
-    Struct_1404d8cc0_req* req = (Struct_1404d8cc0_req*)*a2;
+    Struct_1404d8cc0_req* req = (Struct_1404d8cc0_req*)*requestHolder;
 
     void* func_init[2];
     func_init[0] = vtbl_1417efb40;
-    func_init[1] = a3;
-    BSTArrayBase_SetAllocSize(&a3->size, (void***)func_init, a3->capacity, req->unk118, 0x68);
+    func_init[1] = coverOutput;
+    BSTArrayBase_SetAllocSize(&coverOutput->size, (void***)func_init, coverOutput->capacity, req->unk118, 0x68);
 
     ScrapArray_1404d8cc0 distArr;
     distArr.unk0 = nullptr;
@@ -667,7 +669,7 @@ unsigned int Pathing::GetCoverPoints(float** a2, clib::BSScrapArray<void>* a3) {
     BSTArrayBase_InitialReserve(&distArr.size, (void***)func_dist_init, 0x20, 4);
     func_dist_init[0] = vtbl_1417e1408;
 
-    float* p = *v4;
+    float* p = *requestSlot;
     float refX = p[0x4C];
     float savedRefX = refX;
     float refY = p[0x4D];
@@ -704,9 +706,9 @@ unsigned int Pathing::GetCoverPoints(float** a2, clib::BSScrapArray<void>* a3) {
     float diffX = refX - threatX;
 
     unsigned int val110 = QuantizeNavcutCoord(p[0x44], 0, true);
-    p = *v4;
+    p = *requestSlot;
     unsigned int valC4 = QuantizeNavcutCoord(p[0x31], 0, true);
-    p = *v4;
+    p = *requestSlot;
     float maxDistSq = p[0x43] * p[0x43];
 
     ScrapArray_1404d8cc0 meshArr;
@@ -723,13 +725,13 @@ unsigned int Pathing::GetCoverPoints(float** a2, clib::BSScrapArray<void>* a3) {
     BSTArrayBase_InitialReserve(&meshArr.size, (void***)func_mesh_init, 8, 8);
     func_mesh_init[0] = vtbl_1417e1408;
 
-    p = *v4;
-    char* mgr = (char*)&a1->__vftable_BSPathingCellManager_;
+    p = *requestSlot;
+    char* mgr = (char*)&pathingManager->__vftable_BSPathingCellManager_;
     (*(void (**)(char*, float*, float, ScrapArray_1404d8cc0*))(*(void***)mgr + 7))(mgr, p + 4, p[0x43], &meshArr);
 
     Pt coverPt = {0.0f, 0.0f, 0.0f};
     BSNavmesh* curMesh = nullptr;
-    p = *v4;
+    p = *requestSlot;
     unsigned char flag11C = *((unsigned char*)((Struct_1404d8cc0_p*)p)->unk11C);
     unsigned char flag121 = *((unsigned char*)((Struct_1404d8cc0_p*)p)->unk121);
 
@@ -763,13 +765,13 @@ unsigned int Pathing::GetCoverPoints(float** a2, clib::BSScrapArray<void>* a3) {
 
                     if ((*(unsigned int*)(triBase + triOff + 0xC) & 0xFBE0000) != 0) {
                         float* verts = (float*)curMesh->vertices.data;
-                        unsigned short v0 = *(unsigned short*)(triBase + triOff);
-                        unsigned short v1 = *(unsigned short*)(triBase + triOff + 2);
-                        unsigned short v2 = *(unsigned short*)(triBase + triOff + 4);
+                        unsigned short cornerA = *(unsigned short*)(triBase + triOff);
+                        unsigned short cornerB = *(unsigned short*)(triBase + triOff + 2);
+                        unsigned short cornerC = *(unsigned short*)(triBase + triOff + 4);
 
-                        float cx = (verts[v1 * 3] + verts[v0 * 3] + verts[v2 * 3]) * third;
-                        float cy = (verts[v1 * 3 + 1] + verts[v0 * 3 + 1] + verts[v2 * 3 + 1]) * third;
-                        float cz = (verts[v1 * 3 + 2] + verts[v0 * 3 + 2] + verts[v2 * 3 + 2]) * third;
+                        float cx = (verts[cornerB * 3] + verts[cornerA * 3] + verts[cornerC * 3]) * third;
+                        float cy = (verts[cornerB * 3 + 1] + verts[cornerA * 3 + 1] + verts[cornerC * 3 + 1]) * third;
+                        float cz = (verts[cornerB * 3 + 2] + verts[cornerA * 3 + 2] + verts[cornerC * 3 + 2]) * third;
 
                         float dz = refZ - cz;
                         float dy = refY - cy;
@@ -787,7 +789,7 @@ unsigned int Pathing::GetCoverPoints(float** a2, clib::BSScrapArray<void>* a3) {
                         }
 
                         if (withinRange) {
-                            Struct_1404d8cc0_reqPtr* reqPtr = (Struct_1404d8cc0_reqPtr*)*v4;
+                            Struct_1404d8cc0_reqPtr* reqPtr = (Struct_1404d8cc0_reqPtr*)*requestSlot;
                             float dirX = ((float*)reqPtr)[0x49];
                             float dirY = ((float*)reqPtr)[0x4A];
                             float dirZ = ((float*)reqPtr)[0x4B];
@@ -837,10 +839,10 @@ unsigned int Pathing::GetCoverPoints(float** a2, clib::BSScrapArray<void>* a3) {
 
                                         bool validEdge = false;
                                         unsigned short reqVal = val110;
-                                        unsigned char f121 = flag121;
+                                        unsigned char coverFlagCopy = flag121;
 
                                         if (coverVal < 4) {
-                                            if (coverVal == 2 && !f121) {
+                                            if (coverVal == 2 && !coverFlagCopy) {
                                                 validEdge = true;
                                             }
                                         } else {
@@ -851,20 +853,20 @@ unsigned int Pathing::GetCoverPoints(float** a2, clib::BSScrapArray<void>* a3) {
                                         }
 
                                         if (validEdge) {
-                                            if ((edgeData & 0x10) != 0 || (edgeData & 0x20) != 0 || coverVal <= reqVal || f121) {
+                                            if ((edgeData & 0x10) != 0 || (edgeData & 0x20) != 0 || coverVal <= reqVal || coverFlagCopy) {
                                                 EdgePts edgePts;
                                                 BSNavmesh_GetEdgeVertices_df780(curMesh, (long long*)&edgePts, tri, edgeIdx);
-                                                float* p0 = edgePts.p0;
-                                                float* p1 = edgePts.p1;
+                                                float* edgeStart = edgePts.p0;
+                                                float* edgeEnd = edgePts.p1;
 
-                                                float ez = p1[2] - p0[2];
-                                                float ey = p1[1] - p0[1];
-                                                float ex = p1[0] - p0[0];
+                                                float ez = edgeEnd[2] - edgeStart[2];
+                                                float ey = edgeEnd[1] - edgeStart[1];
+                                                float ex = edgeEnd[0] - edgeStart[0];
 
                                                 float half = kFloat_0p5_copy3;
-                                                float midZ = (ez * half) + p0[2];
-                                                float midY = (ey * half) + p0[1];
-                                                float midX = (ex * half) + p0[0];
+                                                float midZ = (ez * half) + edgeStart[2];
+                                                float midY = (ey * half) + edgeStart[1];
+                                                float midX = (ex * half) + edgeStart[0];
 
                                                 float orthoY = (ez * nx) - (nz * ex);
                                                 float orthoX = (ey * nz) - (ez * ny);
@@ -880,7 +882,7 @@ unsigned int Pathing::GetCoverPoints(float** a2, clib::BSScrapArray<void>* a3) {
                                                     orthoY *= invLen;
                                                 }
 
-                                                float offsetRadius = (*a2)[0x30];
+                                                float offsetRadius = (*requestHolder)[0x30];
                                                 midY -= offsetRadius * orthoY;
                                                 midX -= offsetRadius * orthoX;
 
@@ -889,8 +891,8 @@ unsigned int Pathing::GetCoverPoints(float** a2, clib::BSScrapArray<void>* a3) {
                                                 coverPt.z = midZ;
 
                                                 float segA0[2] = {midX, midY};
-                                                float segB0[2] = {p0[0], p0[1]};
-                                                float segB1[2] = {p1[0], p1[1]};
+                                                float segB0[2] = {edgeStart[0], edgeStart[1]};
+                                                float segB1[2] = {edgeEnd[0], edgeEnd[1]};
 
                                                 if (BSNavmeshMath_Find2DIntersection_facd0(segA0, threatXY, segB0, segB1)) {
                                                     unsigned long long navHandle = BSNavmesh_QNavmeshInfo((char*)curMesh);
@@ -910,15 +912,15 @@ unsigned int Pathing::GetCoverPoints(float** a2, clib::BSScrapArray<void>* a3) {
 
                                                     unsigned int insIdx = 0;
                                                     float* distData = (float*)distArr.data;
-                                                    v4 = a2;
+                                                    requestSlot = requestHolder;
                                                     if (count != 0) {
-                                                        unsigned char sortDesc = *((unsigned char*)(*v4) + 0x11F);
+                                                        unsigned char sortDesc = *((unsigned char*)(*requestSlot) + 0x11F);
                                                         do {
                                                             bool stop = sortDesc ? (distSq > distData[insIdx]) : !(distSq >= distData[insIdx]);
                                                             if (stop) break;
                                                             ++insIdx;
                                                         } while (insIdx < count);
-                                                        v4 = a2;
+                                                        requestSlot = requestHolder;
                                                     }
 
                                                     void* func_dist_ins[2];
@@ -932,11 +934,11 @@ unsigned int Pathing::GetCoverPoints(float** a2, clib::BSScrapArray<void>* a3) {
 
                                                     void* func_res_ins[2];
                                                     func_res_ins[0] = vtbl_1417efb40;
-                                                    func_res_ins[1] = a3;
-                                                    bool resOk = BSTArrayBase_InsertUninitialized(&a3->size, func_res_ins, (char*)a3->data, a3->capacity, insIdx, 0x68);
+                                                    func_res_ins[1] = coverOutput;
+                                                    bool resOk = BSTArrayBase_InsertUninitialized(&coverOutput->size, func_res_ins, (char*)coverOutput->data, coverOutput->capacity, insIdx, 0x68);
                                                     func_res_ins[0] = vtbl_1417e1408;
                                                     if (resOk) {
-                                                        CoverLoc* dst = (CoverLoc*)((Struct_1404d8cc0_data_el*)a3->data)[insIdx].unk00;
+                                                        CoverLoc* dst = (CoverLoc*)((Struct_1404d8cc0_data_el*)coverOutput->data)[insIdx].unk00;
                                                         ((void (*)(void* dst, void* src))BSPathingLocation_ctor_b6600)(dst->inner, tempLoc.inner);
                                                         dst->vftable = vtbl_1418dce98;
                                                         dst->f38 = tempLoc.f38;
@@ -959,7 +961,7 @@ unsigned int Pathing::GetCoverPoints(float** a2, clib::BSScrapArray<void>* a3) {
 
                                                     ++count;
                                                     tempLoc.vftable = vtbl_1418dce98;
-                                                    if (count >= *(unsigned int*)((char*)(*v4) + 0x118)) {
+                                                    if (count >= *(unsigned int*)((char*)(*requestSlot) + 0x118)) {
                                                         BSPathingLocation_dtor_b6ab0(tempLoc.inner);
                                                         goto DONE;
                                                     }
@@ -968,7 +970,7 @@ unsigned int Pathing::GetCoverPoints(float** a2, clib::BSScrapArray<void>* a3) {
                                             }
                                         }
 
-                                        v4 = a2;
+                                        requestSlot = requestHolder;
                                         ++edgeIdx;
                                         if (edgeIdx >= 2) {
                                             threatX = savedThreatX;
@@ -1077,7 +1079,7 @@ struct Vec3_1404da860 {
 // sub_1404da860  name: Pathing::FindConnectedNavmeshesForLocation  // src: LE_MAP (?FindConnectedNavmeshesForLocation@Pathing@@UBEXAAVBSPathingLocation@@MAAV?$BSTArray@PBVBSNavmeshInfo@@VBSTArrayHeapAllocator@@@@@Z, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: Pathing::FindConnectedNavmeshesForLocation4)
 // sub_1404da860: build a +/-radius float AABB around (x,y) and forward to sub_1404dd910 if sub_1411b70b0 succeeds
 // body: MUDCRAB (unmapped/support/Function_4da860.cpp)
-void Pathing::FindConnectedNavmeshesForLocation_1404da860(void* location__p, float radius /* src: GUESS (high) */, long long a4) {
+void Pathing::FindConnectedNavmeshesForLocation_1404da860(void* location__p, float radius /* src: GUESS (high) */, long long navMeshOutput /* src: GUESS (low) */) {
     SKD_FN(1404da860);
     Struct_1404da860_location* location /* src: GUESS (high) */ = (Struct_1404da860_location*)location__p;
     Vec3_1404da860 minCorner;
@@ -1088,7 +1090,7 @@ void Pathing::FindConnectedNavmeshesForLocation_1404da860(void* location__p, flo
     maxCorner.x = location->unk00 + radius;
     maxCorner.y = location->unk04 + radius;
     maxCorner.z = kFloat_Max;
-    void* navMeshes = (void*)a4;
+    void* navMeshes = (void*)navMeshOutput;
     if (BSPathingLocation_ResolveNavMeshInfo_b70b0(location))
         ForEachConnectedNavmeshWithinRadiusRecursive_dd910(location->unk10, &minCorner, &maxCorner, &navMeshes);
 }
@@ -1232,13 +1234,13 @@ long long Pathing::GetPotentialNavMeshInfoForLocation_1404d77c0(TESObjectCELL* a
 // sub_1404dab30: compares two wrapped objects via sub_1404df3e0 using a 32-entry BSScrapArray.
 bool Pathing::CompareWrappedObjects(void* a2__p, void* a3__p) {
     SKD_FN(1404dab30);
-    Struct_1404dab30_a2* a2 = (Struct_1404dab30_a2*)a2__p;
-    Struct_1404dab30_a3* a3 = (Struct_1404dab30_a3*)a3__p;  // src: GUESS (confidence: low) (read off the code: class Pathing)
-    if (!((bool (*)(char* a))BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)a2) || !((bool (*)(char* a))BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)a3))
+    Struct_1404dab30_a2* leftObject = (Struct_1404dab30_a2*)a2__p;
+    Struct_1404dab30_a3* rightObject = (Struct_1404dab30_a3*)a3__p;  // src: GUESS (confidence: low) (read off the code: class Pathing)
+    if (!((bool (*)(char* a))BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)leftObject) || !((bool (*)(char* a))BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)rightObject))
         return false;
 
-    Struct_1404dab30_v6_2* unk10 = (Struct_1404dab30_v6_2*)a3->unk10;
-    Struct_1404dab30_v6_2* locationForm = (Struct_1404dab30_v6_2*)a2->unk10;
+    Struct_1404dab30_v6_2* unk10 = (Struct_1404dab30_v6_2*)rightObject->unk10;
+    Struct_1404dab30_v6_2* locationForm = (Struct_1404dab30_v6_2*)leftObject->unk10;
     bool containsFormIdRecursive = false;
     if (locationForm == unk10) {
         containsFormIdRecursive = true;

@@ -214,7 +214,7 @@ struct NiPSysEmitterCtlr {
     SKD_METHOD int CopyMembers(NiPSysEmitterCtlr* ctlr /* src: GUESS (medium) */, NiCloningProcess* context /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_140f9a3f0
     SKD_METHOD void EmitParticles(float time /* src: GUESS (medium) */, float intervalEnd /* src: GUESS (low) */, float intervalStart /* src: GUESS (low) */, float windowStart /* src: GUESS (low) */, float windowEnd /* src: GUESS (low) */, float rateScale /* src: GUESS (low) */);            // sub_140f9bcf0
     static SKD_METHOD NiPSysEmitterCtlr* CreateObject(); // sub_140f9a970
-    SKD_METHOD void* GetInterpolatorID_140f9b770(short a2); // sub_140f9b770
+    SKD_METHOD void* GetInterpolatorID_140f9b770(short index /* src: GUESS (high) */); // sub_140f9b770
     SKD_METHOD void SetInterpolator_140f9b820(void* obj__p, unsigned short index); // sub_140f9b820
     static SKD_METHOD NiPSysEmitterCtlr* Create();      // sub_140f9bf90
 };

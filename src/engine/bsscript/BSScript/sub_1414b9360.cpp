@@ -65,7 +65,7 @@ static inline void assignRef(RefObj*& dst, RefObj* src) {
 }
 
 extern "C" char sub_1414b9360(BSScript__Internal__VirtualMachine* ctx /* src: GUESS (low) */, Owner** owner /* src: GUESS (medium) */,
-                              const char* memberName /* src: GUESS (medium) */, Opaque_1414b9360_a4* a4 /* src: GUESS (low) */,
+                              const char* memberName /* src: GUESS (medium) */, Opaque_1414b9360_a4* ownerOut /* src: GUESS (low) */,
                               Rec* outRec /* src: GUESS (medium) */) {
     if (!*owner)
         return 0;
@@ -92,7 +92,7 @@ extern "C" char sub_1414b9360(BSScript__Internal__VirtualMachine* ctx /* src: GU
         kindVal = odd ? 0xb : 1;
     }
     if (kindVal) {
-        BSTSmartPointer_BSScript_ObjectTypeInfo_assign(a4, owner);
+        BSTSmartPointer_BSScript_ObjectTypeInfo_assign(ownerOut, owner);
         return 1;
     }
     // kind 0: retry on the parent object, holding a reference across the call
@@ -100,7 +100,7 @@ extern "C" char sub_1414b9360(BSScript__Internal__VirtualMachine* ctx /* src: GU
     if (parent)
         _InterlockedIncrement(parent);
     Owner* parentOwner = (Owner*)parent;  // src: GUESS (medium)
-    char res = sub_1414b9360(ctx, &parentOwner, memberName, a4, outRec);  // src: GUESS (medium)
+    char res = sub_1414b9360(ctx, &parentOwner, memberName, ownerOut, outRec);  // src: GUESS (medium)
     if (parent && _InterlockedExchangeAdd(parent, -1) == 1) {
         BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)parent);
         operator_delete_sized((void*)parent, 0x38);

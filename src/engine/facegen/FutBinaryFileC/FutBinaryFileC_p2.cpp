@@ -72,28 +72,29 @@ struct Vec {
 }
 
 // sub_1415a0620  name: FutBinaryFileC::openForAppend  // src: LE_MAP (?openForAppend@FutBinaryFileC@@UAE_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z, matched by vtable slot 0x4 of FutBinaryFileC +1 more)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1415a0620: opens archive/log file in "a+b" mode, validates header magic, and stores path
 bool FutBinaryFileC::openForAppend_1415a0620(void* a2__p) {
     SKD_FN(1415a0620);
-    u64* a1 = (u64*)this;
-    StdStr* a2 = (StdStr*)a2__p;
-    (*(void (**)(u64*))(*a1 + 0x50))(a1);
+    u64* fileRecord = (u64*)this;
+    StdStr* newPath = (StdStr*)a2__p;
+    (*(void (**)(u64*))(*fileRecord + 0x50))(fileRecord);
 
-    void* fp = fopen(a2->c_str(), "a+b");
-    a1[9] = (u64)fp;
+    void* fp = fopen(newPath->c_str(), "a+b");
+    fileRecord[9] = (u64)fp;
     if (!fp) {
         u64 tmp[4];
-        u64* s = std_string_ctor_0cbc0(tmp, a2);
+        u64* s = std_string_ctor_0cbc0(tmp, newPath);
         futSetLastError(4, s, nullptr, nullptr);
         return false;
     }
 
-    Vec v(a1[7] + 1);
+    Vec v(fileRecord[7] + 1);
     char* buf = v.first;
 
-    if ((*(bool (**)(u64*, char*, unsigned int, unsigned int))(*a1 + 0x30))(
-            a1, buf, a1[7], 1)) {
-        StdStr* hdr = (StdStr*)(a1 + 5);
+    if ((*(bool (**)(u64*, char*, unsigned int, unsigned int))(*fileRecord + 0x30))(
+            fileRecord, buf, fileRecord[7], 1)) {
+        StdStr* hdr = (StdStr*)(fileRecord + 5);
         v.first[5] = hdr->c_str()[5];
 
         u64 len = -1;
@@ -102,19 +103,19 @@ bool FutBinaryFileC::openForAppend_1415a0620(void* a2__p) {
         } while (buf[len] != 0);
 
         const char* hdr_ptr = hdr->c_str();
-        u64 hdr_len = a1[7];
+        u64 hdr_len = fileRecord[7];
         if (hdr_len == len && crt_memcmp(hdr_ptr, buf, hdr_len) == 0) {
-            StdStr* dst = (StdStr*)(a1 + 1);
-            if (dst != a2) {
-                std_string_assign_0d1b0(dst, a2->c_str(), a2->size);
+            StdStr* dst = (StdStr*)(fileRecord + 1);
+            if (dst != newPath) {
+                std_string_assign_0d1b0(dst, newPath->c_str(), newPath->size);
             }
             return true;
         }
 
         u64 tmp2[4];
-        u64* s = std_string_ctor_0cbc0(tmp2, a2);
+        u64* s = std_string_ctor_0cbc0(tmp2, newPath);
         futSetLastError(2, s, nullptr, nullptr);
-        (*(void (**)(u64*))(*a1 + 0x50))(a1);
+        (*(void (**)(u64*))(*fileRecord + 0x50))(fileRecord);
     }
 
     return false;

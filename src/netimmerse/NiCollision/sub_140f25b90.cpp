@@ -20,16 +20,16 @@ __forceinline int vcall18(NiBoundingVolume* obj) {
 }
 
 // body: MUDCRAB (gamebryo/nimain/NiBoundingVolume_f25b90.cpp)
-extern "C" __int64 sub_140f25b90(float f /* src: GUESS (low) */, NiBoundingVolume* leftObj /* src: GUESS (medium) (6x6 type-pair dispatch table, NiCollision) */, Opaque_140f25b90_a3* a3 /* src: GUESS (low) */, NiBoundingVolume* rightObj /* src: GUESS (medium) */, Opaque_140f25b90_a5* a5 /* src: GUESS (low) */) {
+extern "C" __int64 sub_140f25b90(float f /* src: GUESS (low) */, NiBoundingVolume* leftObj /* src: GUESS (medium) (6x6 type-pair dispatch table, NiCollision) */, Opaque_140f25b90_a3* leftData /* src: GUESS (low) */, NiBoundingVolume* rightObj /* src: GUESS (medium) */, Opaque_140f25b90_a5* rightData /* src: GUESS (low) */) {
     // the table row is the left type, the column the right type
     s64 leftIndex = 6 * (s64)vcall18(leftObj);  // src: GUESS (medium)
     s64 tableIndex = leftIndex + (s64)vcall18(rightObj);  // src: GUESS (medium)
     TableFn handler = ((TableFn*)g_NiCollisionSDM_pTableFn)[tableIndex];  // src: GUESS (medium)
     if (handler)
-        return handler(f, (__int64)leftObj, (__int64)a3, (__int64)rightObj, (__int64)a5);  // src: GUESS (low)
+        return handler(f, (__int64)leftObj, (__int64)leftData, (__int64)rightObj, (__int64)rightData);  // src: GUESS (low)
     // Table miss: the opposite order has the test, so the volumes trade places.
     s64 swappedBase = 6 * (s64)vcall18(rightObj);  // src: GUESS (medium)
     s64 swappedIndex = swappedBase + (s64)vcall18(leftObj);  // src: GUESS (medium)
     handler = ((TableFn*)g_NiCollisionSDM_pTableFn)[swappedIndex];
-    return handler(f, (__int64)rightObj, (__int64)a5, (__int64)leftObj, (__int64)a3);  // src: GUESS (low)
+    return handler(f, (__int64)rightObj, (__int64)rightData, (__int64)leftObj, (__int64)leftData);  // src: GUESS (low)
 }

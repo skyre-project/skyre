@@ -108,6 +108,7 @@ MovementHandlerAgentAngleGain* MovementHandlerAgentAngleGain::Construct() {
 }
 
 // sub_14122b6a0  name: MovementHandlerAgentAngleGain::UpdateSmallDelta  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2 of IMovementHandlerAgent; the LE vtables of the classes with this slot have it there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Retail 0x14122b6a0 (1520 B). Angle-gain movement handler: slerp-like blend (normalised lerp) of the current
 // orientation (from the owner's vf+0x20 euler angles) toward the desired one (input +0x40..+0x48), the blend weight
 // being the owner's progress (vf+0x28 / gain range +0x14 of vf+0x40's record) * 9 * dt, clamped to [0,1]; the
@@ -126,10 +127,10 @@ void MovementHandlerAgentAngleGain::UpdateSmallDelta(Struct_14122b6a0* io /* src
     Owner* owner = *(Owner**)&((Struct_14122b6a0_this*)this)[-1].unk00;  // src: GUESS (high)
     float cur[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium)
     ((GetVec3Fn)(*(const IMovementState_vtbl**)owner)->DoGetEulerAngles)(owner, cur);
-    float q1[4];  // src: GUESS (medium)
-    NiQuaternion_FromEulerAnglesXYZ(q1, cur[0], cur[1], cur[2]);
-    float q2[4];  // src: GUESS (medium)
-    NiQuaternion_FromEulerAnglesXYZ(q2, in->unk40, in->unk44, in->unk48);
+    float currentQuat[4];  // src: GUESS (medium)
+    NiQuaternion_FromEulerAnglesXYZ(currentQuat, cur[0], cur[1], cur[2]);
+    float desiredQuat[4];  // src: GUESS (medium)
+    NiQuaternion_FromEulerAnglesXYZ(desiredQuat, in->unk40, in->unk44, in->unk48);
     Rec2C rec;  // src: GUESS (high)
     for (int i = 0; i < 5; ++i) rec.q[i] = 0;  // src: GUESS (high)
     rec.tail = 0;
@@ -143,7 +144,7 @@ void MovementHandlerAgentAngleGain::UpdateSmallDelta(Struct_14122b6a0* io /* src
         gain = Clamp01(p / range) * 9.0f;
     }
     float t = Clamp01(gain * ((Struct_14122b6a0_unk00*)io->unk00)->unk6C);  // src: GUESS (medium)
-    float dot = q1[0] * q2[0] + q1[1] * q2[1] + q1[2] * q2[2] + q1[3] * q2[3];  // src: GUESS (high)
+    float dot = currentQuat[0] * desiredQuat[0] + currentQuat[1] * desiredQuat[1] + currentQuat[2] * desiredQuat[2] + currentQuat[3] * desiredQuat[3];  // src: GUESS (high)
     float sign = 1.0f;  // src: GUESS (high)
     if (dot < 0.0f) sign = -1.0f;
     float s = sign * t;  // src: GUESS (medium)
@@ -151,8 +152,8 @@ void MovementHandlerAgentAngleGain::UpdateSmallDelta(Struct_14122b6a0* io /* src
     float qa[4];  // src: GUESS (medium)
     float qb[4];  // src: GUESS (medium)
     float qs[4];  // src: GUESS (medium)
-    NiQuaternion_ctor_f8a30((char*)qa, q2[0] * s, q2[1] * s, q2[2] * s, q2[3] * s);
-    NiQuaternion_ctor_f8a30((char*)qb, q1[0] * omt, q1[1] * omt, q1[2] * omt, q1[3] * omt);
+    NiQuaternion_ctor_f8a30((char*)qa, desiredQuat[0] * s, desiredQuat[1] * s, desiredQuat[2] * s, desiredQuat[3] * s);
+    NiQuaternion_ctor_f8a30((char*)qb, currentQuat[0] * omt, currentQuat[1] * omt, currentQuat[2] * omt, currentQuat[3] * omt);
     float* r = sub_140ef8ad0(qb, qs, qa);  // src: GUESS (medium)
     float w = r[0];  // src: GUESS (medium)
     float x = r[1];  // src: GUESS (medium)
@@ -163,18 +164,18 @@ void MovementHandlerAgentAngleGain::UpdateSmallDelta(Struct_14122b6a0* io /* src
     y *= inv;
     w *= inv;
     z *= inv;
-    float x2 = x + x;  // src: GUESS (low)
-    float y2 = y + y;  // src: GUESS (low)
-    float z2 = z + z;  // src: GUESS (low)
-    float wx = x2 * w;  // src: GUESS (low)
-    float xy = y2 * x;  // src: GUESS (low)
-    float xx = x2 * x;  // src: GUESS (low)
-    float wy = y2 * w;  // src: GUESS (low)
-    float wz = z2 * w;  // src: GUESS (low)
-    float xz = z2 * x;  // src: GUESS (low)
-    float yz = z2 * y;  // src: GUESS (low)
-    float zz = z2 * z;  // src: GUESS (low)
-    float yy = y2 * y;  // src: GUESS (low)
+    float twiceX = x + x;  // src: GUESS (low)
+    float twiceY = y + y;  // src: GUESS (low)
+    float twiceZ = z + z;  // src: GUESS (low)
+    float wx = twiceX * w;  // src: GUESS (low)
+    float xy = twiceY * x;  // src: GUESS (low)
+    float xx = twiceX * x;  // src: GUESS (low)
+    float wy = twiceY * w;  // src: GUESS (low)
+    float wz = twiceZ * w;  // src: GUESS (low)
+    float xz = twiceZ * x;  // src: GUESS (low)
+    float yz = twiceZ * y;  // src: GUESS (low)
+    float zz = twiceZ * z;  // src: GUESS (low)
+    float yy = twiceY * y;  // src: GUESS (low)
     float Ra = 1.0f - (zz + yy);  // src: GUESS (low)
     float Rb = xy + wz;  // src: GUESS (low)
     float Rc = xz - wy;  // src: GUESS (low)

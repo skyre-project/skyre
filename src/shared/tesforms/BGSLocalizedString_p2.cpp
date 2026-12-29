@@ -44,22 +44,23 @@ void* BGSLocalizedString::Construct_14020d060(const char* name /* src: GUESS (me
 }
 
 // sub_14020d3d0  name: BGSLocalizedString::GetEquals  // src: FO4_PDB (BGSLocalizedString::GetEquals, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 1.0; callees same 0, other 0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14020d3d0 (SkyrimSE.exe 1.7.104.0): compare *p1 (skipping a leading "<ID=" 13-byte prefix) against p2 string-by-string at the same offset; returns whether the strings are equal
 bool BGSLocalizedString::GetEquals(char* target /* src: GUESS (medium) */) {
     SKD_FN(14020d3d0);
     Struct_14020d3d0_srcSlot* srcSlot /* src: GUESS (medium) */ = (Struct_14020d3d0_srcSlot*)this;
     if (target == 0) return false;
-    Struct_14020d3d0_s1* s1 = (Struct_14020d3d0_s1*)srcSlot->unk00;  // src: GUESS (medium) first slot entry is the string pointer
-    bool hasIdPrefix = false;  // src: GUESS (high) prefix test is the only branch on s1
-    if (s1 != 0) hasIdPrefix = strncmp((char*)s1, "<ID=", 4) == 0;
-    char* cur = hasIdPrefix ? (char*)&s1->unk0D : (char*)s1;  // src: GUESS (medium) skip the 13-byte "<ID=...>" header
+    Struct_14020d3d0_s1* localString = (Struct_14020d3d0_s1*)srcSlot->unk00;  // src: GUESS (medium) first slot entry is the string pointer
+    bool hasIdPrefix = false;  // src: GUESS (high) prefix test is the only branch on localString
+    if (localString != 0) hasIdPrefix = strncmp((char*)localString, "<ID=", 4) == 0;
+    char* cur = hasIdPrefix ? (char*)&localString->unk0D : (char*)localString;  // src: GUESS (medium) skip the 13-byte "<ID=...>" header
     long long delta = target - cur;  // src: GUESS (low) offset used to walk both strings in step
-    char c1, c2;  // src: GUESS (medium) current characters of each string
+    char srcChar, c2;  // src: GUESS (medium) current characters of each string
     do {
-        c1 = *cur;
+        srcChar = *cur;
         c2 = cur[delta];
-        if (c1 != c2) break;
+        if (srcChar != c2) break;
         cur++;
     } while (c2 != 0);
-    return c1 == c2;
+    return srcChar == c2;
 }

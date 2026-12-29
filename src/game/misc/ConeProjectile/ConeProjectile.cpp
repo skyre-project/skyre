@@ -636,6 +636,7 @@ __int64 ConeProjectile::AddImpact(TESObjectREFR* ref, void* targetLoc /* src: GU
 }
 
 // sub_1407e20a0  name: ConeProjectile::HandleHits  // src: COMMONLIB (vtable slot 0xbe: bool HandleHits(hkpCollidable* a_collidable) override; retail's argument is the hit list, entries +0x10, count +0x18)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // For every 0x40-byte hit entry (position +0, normal +0x10 in Havok units, collidable +0x30): non-actor
 // references go through sub_140801310 and the already-hit rigid body list (+0x208); a new rigid body is added to
 // that list and, when it is movable (or on layer 0x14) and inside the cone (sub_1407e2920), gets a linear impulse
@@ -649,8 +650,8 @@ char ConeProjectile::HandleHits(char* hitList /* src: GUESS (medium) */) {
     const float scale = kFloat_69p99125;
     const float eps = kFloat_1em6_copy2;
     const float one = kFloat_1_copy10;
-    const float k15 = kFloat_0p0142875;
-    const float k11 = kFloat_Neg1;
+    const float inverseScale = kFloat_0p0142875;
+    const float negativeOne = kFloat_Neg1;
     long long off = 0;
     int i = 0;
     do {
@@ -752,9 +753,9 @@ char ConeProjectile::HandleHits(char* hitList /* src: GUESS (medium) */) {
             motionType = 5;
         bool movable = IsDynamicMotionType(&motionType);
         if (!movable) {
-            Struct_1407e20a0_hk2* hk2 = (Struct_1407e20a0_hk2*)rigidBody->unk10;
-            Struct_1407e20a0_cd* cd = (Struct_1407e20a0_cd*)(hk2 ? (char*)&hk2->unk20 : (char*)0);
-            unsigned l = (hk2 && cd) ? (cd->unk2C & 0x7f) : 0;
+            Struct_1407e20a0_hk2* bodyInfo = (Struct_1407e20a0_hk2*)rigidBody->unk10;
+            Struct_1407e20a0_cd* cd = (Struct_1407e20a0_cd*)(bodyInfo ? (char*)&bodyInfo->unk20 : (char*)0);
+            unsigned l = (bodyInfo && cd) ? (cd->unk2C & 0x7f) : 0;
             movable = (unsigned char)l == 0x14;
         }
         if (movable && this->CheckLOS(0, cellWorld, (float*)&hit)) {
@@ -794,19 +795,19 @@ char ConeProjectile::HandleHits(char* hitList /* src: GUESS (medium) */) {
             float mag = TESHavokUtilities_ScaleGameplayImpulseForce(force, (char*)rigidBody, true);
             float kLin = ((Struct_1407e20a0_DAT_1420a9d98*)Setting_fConeProjectileForceMultLinear)->unk08;
             alignas(16) float lin[4];  // hkVector4: the impulse is read with movaps (16-byte aligned as in retail)
-            lin[0] = ((nx * mag) * kLin) * k15;
-            lin[1] = ((ny * mag) * kLin) * k15;
-            lin[2] = ((nz * mag) * kLin) * k15;
+            lin[0] = ((nx * mag) * kLin) * inverseScale;
+            lin[1] = ((ny * mag) * kLin) * inverseScale;
+            lin[2] = ((nz * mag) * kLin) * inverseScale;
             lin[3] = 0.0f;
             bhkRigidBody_SetLinearImpulse((char*)rigidBody, (char*)lin);
-            float r1 = BSRandom_Float(k11, one);
-            float r2 = BSRandom_Float(k11, one);
-            float r3 = BSRandom_Float(k11, one);
+            float randomZ = BSRandom_Float(negativeOne, one);
+            float randomY = BSRandom_Float(negativeOne, one);
+            float randomX = BSRandom_Float(negativeOne, one);
             float kAng = ((Struct_1407e20a0_DAT_1420a9d98*)Setting_fConeProjectileForceMultAngular)->unk08;
             float ang[4];
-            ang[0] = ((r3 * mag) * kAng) * k15;
-            ang[1] = ((r2 * mag) * kAng) * k15;
-            ang[2] = ((r1 * mag) * kAng) * k15;
+            ang[0] = ((randomX * mag) * kAng) * inverseScale;
+            ang[1] = ((randomY * mag) * kAng) * inverseScale;
+            ang[2] = ((randomZ * mag) * kAng) * inverseScale;
             ang[3] = 0.0f;
             bhkRigidBody_SetAngularImpulse((char*)rigidBody, (char*)ang);
         }
@@ -819,7 +820,7 @@ char ConeProjectile::HandleHits(char* hitList /* src: GUESS (medium) */) {
             if (!this->CheckLOS(baseRef, cellWorld, (float*)&hit))
                 continue;
         }
-        this->CastSpell(baseRef, (Opaque_140800e00_hitData*)&hit, k11, k11);
+        this->CastSpell(baseRef, (Opaque_140800e00_hitData*)&hit, negativeOne, negativeOne);
     } while (++i, off += 0x40, i < ((Struct_1407e20a0_hitList*)hitList)->unk18);
     return true;
 }

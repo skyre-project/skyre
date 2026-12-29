@@ -108,18 +108,19 @@ struct ScatterTable {
 }
 
 // sub_140fec7b0  name: NiBSBoneLODController::ProcessClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1d of NiObject; 49 of 49 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140fec7b0: clones particle sub-arrays through the link map and finalizes the target object
 unsigned int NiBSBoneLODController::ProcessClone(NiCloningProcess* a2__p) {
     SKD_FN(140fec7b0);
-    NiCloningProcess* a2 = a2__p;
-    this->NiTimeController::ProcessClone((long long)a2);
+    NiCloningProcess* cloneProcess = a2__p;
+    this->NiTimeController::ProcessClone((long long)cloneProcess);
 
     NiBSBoneLODController* target = nullptr;  // src: GUESS (medium) (object found in link map)
     unsigned hash0;
     BSCRC32_CRC_8Bytes(&hash0, (uint64_t)this);
-    ScatterEntry* buckets = (ScatterEntry*)a2->cloneMap.entries;
+    ScatterEntry* buckets = (ScatterEntry*)cloneProcess->cloneMap.entries;
     if (buckets) {
-        ScatterEntry* entry = &buckets[hash0 & (a2->cloneMap.capacity - 1)];
+        ScatterEntry* entry = &buckets[hash0 & (cloneProcess->cloneMap.capacity - 1)];
         if (entry->next != nullptr) {
             while (true) {
                 if (entry->key == (uint64_t)this) {
@@ -127,7 +128,7 @@ unsigned int NiBSBoneLODController::ProcessClone(NiCloningProcess* a2__p) {
                     break;
                 }
                 entry = entry->next;
-                if (entry == (ScatterEntry*)a2->cloneMap.sentinel)
+                if (entry == (ScatterEntry*)cloneProcess->cloneMap.sentinel)
                     break;
             }
         }
@@ -148,17 +149,17 @@ unsigned int NiBSBoneLODController::ProcessClone(NiCloningProcess* a2__p) {
                         if (elemKey) {
                             unsigned hash1;
                             BSCRC32_CRC_8Bytes(&hash1, elemKey);
-                            ScatterEntry* b2 = (ScatterEntry*)a2->cloneMap.entries;
-                            if (b2) {
-                                ScatterEntry* e2 = &b2[hash1 & (a2->cloneMap.capacity - 1)];
-                                if (e2->next != nullptr) {
+                            ScatterEntry* cloneBuckets = (ScatterEntry*)cloneProcess->cloneMap.entries;
+                            if (cloneBuckets) {
+                                ScatterEntry* cloneEntry = &cloneBuckets[hash1 & (cloneProcess->cloneMap.capacity - 1)];
+                                if (cloneEntry->next != nullptr) {
                                     while (true) {
-                                        if (e2->key == elemKey) {
-                                            dstSub->Push(e2->value);
+                                        if (cloneEntry->key == elemKey) {
+                                            dstSub->Push(cloneEntry->value);
                                             goto next_elem;
                                         }
-                                        e2 = e2->next;
-                                        if (e2 == (ScatterEntry*)a2->cloneMap.sentinel)
+                                        cloneEntry = cloneEntry->next;
+                                        if (cloneEntry == (ScatterEntry*)cloneProcess->cloneMap.sentinel)
                                             break;
                                     }
                                 }

@@ -805,8 +805,9 @@ bool BSMultiStreamInstanceTriShape::GetIsAddingInstances() {
 }
 
 // sub_140fe2c80  name: BSMultiStreamInstanceTriShape::AddGroup  // src: COMMONLIB (vtable slot 0x3c: std::uint32_t AddGroup(std::uint32_t a_numInstances, std::uint16_t& a_instanceData, std::uint32_t a_arg3, float a_arg4) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140fe2c80: computes an AABB over half-float vertex data, allocates a BSMultiBoundAABB, and inserts it into the array at +0x160.
-__int64 BSMultiStreamInstanceTriShape::AddGroup_140fe2c80(unsigned int numInstances /* src: GUESS (high) */, unsigned short* instanceData /* src: GUESS (high) */, int arg3 /* src: GUESS (medium) */, float arg4 /* src: GUESS (medium) */) {
+__int64 BSMultiStreamInstanceTriShape::AddGroup_140fe2c80(unsigned int numInstances /* src: GUESS (high) */, unsigned short* instanceData /* src: GUESS (high) */, int stride /* src: GUESS (medium) */, float inflate /* src: GUESS (medium) */) {
     SKD_FN(140fe2c80);
     unsigned int posBits = 0x7F7FFFFFu;  // src: GUESS (high) (FLT_MAX bit pattern as init for min)
     unsigned int negBits = 0xFF7FFFFFu;  // src: GUESS (high) (-FLT_MAX bit pattern as init for max)
@@ -819,41 +820,41 @@ __int64 BSMultiStreamInstanceTriShape::AddGroup_140fe2c80(unsigned int numInstan
 
     unsigned short* cursor = instanceData;  // src: GUESS (medium) (walks half-float vertex stream)
     if (numInstances != 0) {
-        ptrdiff_t step = 2 + (ptrdiff_t)(unsigned int)(arg3 - 3) * 2;  // src: GUESS (medium) (per-element stride)
+        ptrdiff_t step = 2 + (ptrdiff_t)(unsigned int)(stride - 3) * 2;  // src: GUESS (medium) (per-element stride)
         u64 count = numInstances;  // src: GUESS (medium) (loop counter)
         do {
-            float x0 = Float16ToFloat32(cursor[0]) + this->local.translate.x;  // src: GUESS (low)
-            minX = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(x0), _mm_set_ss(minX)));
+            float minCandidateX = Float16ToFloat32(cursor[0]) + this->local.translate.x;  // src: GUESS (low)
+            minX = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(minCandidateX), _mm_set_ss(minX)));
 
-            float x1 = Float16ToFloat32(cursor[0]) + this->local.translate.x;  // src: GUESS (low)
-            maxX = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(x1), _mm_set_ss(maxX)));
+            float maxCandidateX = Float16ToFloat32(cursor[0]) + this->local.translate.x;  // src: GUESS (low)
+            maxX = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(maxCandidateX), _mm_set_ss(maxX)));
 
-            float y0 = Float16ToFloat32(cursor[1]) + this->local.translate.y;  // src: GUESS (low)
-            minY = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(y0), _mm_set_ss(minY)));
+            float minCandidateY = Float16ToFloat32(cursor[1]) + this->local.translate.y;  // src: GUESS (low)
+            minY = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(minCandidateY), _mm_set_ss(minY)));
 
-            float y1 = Float16ToFloat32(cursor[1]) + this->local.translate.y;  // src: GUESS (low)
-            maxY = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(y1), _mm_set_ss(maxY)));
+            float maxCandidateY = Float16ToFloat32(cursor[1]) + this->local.translate.y;  // src: GUESS (low)
+            maxY = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(maxCandidateY), _mm_set_ss(maxY)));
 
             cursor += 2;
-            float z0 = Float16ToFloat32(cursor[0]);  // src: GUESS (low)
-            if (minZ >= z0) {
-                minZ = z0;
+            float minCandidateZ = Float16ToFloat32(cursor[0]);  // src: GUESS (low)
+            if (minZ >= minCandidateZ) {
+                minZ = minCandidateZ;
             }
-            float z1 = Float16ToFloat32(cursor[0]);  // src: GUESS (low)
-            if (maxZ <= z1) {
-                maxZ = z1;
+            float maxCandidateZ = Float16ToFloat32(cursor[0]);  // src: GUESS (low)
+            if (maxZ <= maxCandidateZ) {
+                maxZ = maxCandidateZ;
             }
             cursor = (unsigned short*)((char*)cursor + step);
             --count;
         } while (count != 0);
     }
 
-    minX -= arg4;
-    minY -= arg4;
-    minZ -= arg4;
-    maxX += arg4;
-    maxY += arg4;
-    maxZ += arg4;
+    minX -= inflate;
+    minY -= inflate;
+    minZ -= inflate;
+    maxX += inflate;
+    maxY += inflate;
+    maxZ += inflate;
 
     float midZ = minZ + (maxZ - minZ) * 0.5f;  // src: GUESS (medium) (AABB center Z)
     float midY = minY + (maxY - minY) * 0.5f;  // src: GUESS (medium) (AABB center Y)
@@ -863,7 +864,7 @@ __int64 BSMultiStreamInstanceTriShape::AddGroup_140fe2c80(unsigned int numInstan
         midX, midY, midZ,
         maxX - midX, maxY - midY, maxZ - midZ,
         (this->meshTriCount) * numInstances,
-        numInstances, instanceData, arg3);
+        numInstances, instanceData, stride);
 
     unsigned int idx;  // src: GUESS (high) (index into instance-group array)
     {

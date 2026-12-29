@@ -421,7 +421,7 @@ void Actor::InitiateImmediateWarningGuardPackage(unsigned* formId /* src: GUESS 
 
 // sub_140680b40  name: Actor::InitiateBumpReactionPackage  // src: FO4_PDB (order: between 14067fc60 and 140681de0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 660, here 606)
 // sub_140680b40: actor package/dialogue action handler with TLS alloc tag 0x70
-void Actor::InitiateBumpReactionPackage(TESObjectREFR* a2, bool a3, unsigned char a4) {
+void Actor::InitiateBumpReactionPackage(TESObjectREFR* bumpTarget /* src: GUESS (medium) */, bool playIdle /* src: GUESS (medium) */, unsigned char skipGreet /* src: GUESS (medium) */) {
     SKD_FN(140680b40);
     TagScope_140680b40 tag(0x70);
 
@@ -463,7 +463,7 @@ void Actor::InitiateBumpReactionPackage(TESObjectREFR* a2, bool a3, unsigned cha
     newPackage->SetPackageTarget((Struct_1404a5840*)scratch19.data);
 
     PackageTarget_SetTargType((unsigned char*)(*(void**)&newPackage->packTarg), 0);
-    PackageTarget_SetTargReference((char*)newPackage->packTarg, a2);
+    PackageTarget_SetTargReference((char*)newPackage->packTarg, bumpTarget);
     newPackage->CalculateProcedureType(0);
 
     TESPackage* processTarget = this->currentProcess->currentPackage.package;  // src: GUESS (low) (unnamed field 0x20 of process)
@@ -471,16 +471,16 @@ void Actor::InitiateBumpReactionPackage(TESObjectREFR* a2, bool a3, unsigned cha
         newPackage->CopyAllFlags(processTarget);
     }
 
-    ((void (*)(char*, char*, unsigned char, bool))(*(const Actor_vtbl**)(this))->PutCreatedPackage)((char*)this, (char*)newPackage, a4 ^ 1u, true);
+    ((void (*)(char*, char*, unsigned char, bool))(*(const Actor_vtbl**)(this))->PutCreatedPackage)((char*)this, (char*)newPackage, skipGreet ^ 1u, true);
 
-    if (a3) {
+    if (playIdle) {
         reinterpret_cast<void (*)(long long, float)>(&Actor_StopMoving)((long long)this, kFloat_1_copy10);
         AIProcess_SetPickNewIdle(this->currentProcess, true);
         AIProcess_SetupSpecialIdle((long long)this->currentProcess, this, 0x5A, 0, 1, 0, 0);
     }
 
-    if (!a4) {
-        AIProcess_ProcessGreet_f45c0((long long)this->currentProcess, this, 7, 0x62, (long long)a2, 0, 0, 0, 0, 0);
+    if (!skipGreet) {
+        AIProcess_ProcessGreet_f45c0((long long)this->currentProcess, this, 7, 0x62, (long long)bumpTarget, 0, 0, 0, 0, 0);
     }
 
     AIProcess_SetHigh_PlayerActionReaction((char*)this->currentProcess, 0);

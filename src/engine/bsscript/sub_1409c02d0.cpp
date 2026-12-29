@@ -230,6 +230,7 @@ __forceinline uint32_t getRawType(uint32_t t, uint8_t b) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" int sub_1409c02d0(PropertyBindContext* binding /* src: GUESS (low) */,
                              void** propName /* src: GUESS (medium) */,
                              uint32_t* value /* src: GUESS (low) */) {
@@ -324,8 +325,8 @@ extern "C" int sub_1409c02d0(PropertyBindContext* binding /* src: GUESS (low) */
                     } else {
                         FixedStr errObjName;
                         errObjName.data = nullptr;
-                        BSScript__IVirtualMachine* vm2 = (BSScript__IVirtualMachine*)binding->virtualMachine;  // src: GUESS (medium)
-                        BSScript__IObjectHandlePolicy* policy = (BSScript__IObjectHandlePolicy*)(*(BSScript__IVirtualMachine_vtbl**)vm2)->GetObjectHandlePolicy1(vm2);  // src: GUESS (medium)
+                        BSScript__IVirtualMachine* scriptVm = (BSScript__IVirtualMachine*)binding->virtualMachine;  // src: GUESS (medium)
+                        BSScript__IObjectHandlePolicy* policy = (BSScript__IObjectHandlePolicy*)(*(BSScript__IVirtualMachine_vtbl**)scriptVm)->GetObjectHandlePolicy1(scriptVm);  // src: GUESS (medium)
                         (*(BSScript__IObjectHandlePolicy_vtbl**)policy)->ConvertHandleToString(policy, binding->objectHandle, &errObjName.data);
                         char buf1[0x200];
                         crt_sprintf_s_18990(
@@ -335,8 +336,8 @@ extern "C" int sub_1409c02d0(PropertyBindContext* binding /* src: GUESS (low) */
                             *(const char**)propName,
                             *(const char**)&((BSScript__ObjectTypeInfo*)binding->objectTypeInfo)->name,
                             errObjName.data);
-                        BSScript__IVirtualMachine* vm3 = (BSScript__IVirtualMachine*)binding->virtualMachine;  // src: GUESS (medium)
-                        ((void (*)(BSScript__IVirtualMachine*, char*, uint32_t))(*(BSScript__IVirtualMachine_vtbl**)vm3)->PostErrorToLogger_3)(vm3, buf1, 2);
+                        BSScript__IVirtualMachine* logVm = (BSScript__IVirtualMachine*)binding->virtualMachine;  // src: GUESS (medium)
+                        ((void (*)(BSScript__IVirtualMachine*, char*, uint32_t))(*(BSScript__IVirtualMachine_vtbl**)logVm)->PostErrorToLogger_3)(logVm, buf1, 2);
                     }
                 }
             } else {
@@ -353,8 +354,8 @@ extern "C" int sub_1409c02d0(PropertyBindContext* binding /* src: GUESS (low) */
                     *(const char**)propName,
                     *(const char**)&((BSScript__ObjectTypeInfo*)binding->objectTypeInfo)->name,
                     errObjName.data);
-                BSScript__IVirtualMachine* vm2 = (BSScript__IVirtualMachine*)binding->virtualMachine;  // src: GUESS (medium)
-                ((void (*)(BSScript__IVirtualMachine*, char*, uint32_t))(*(BSScript__IVirtualMachine_vtbl**)vm2)->PostErrorToLogger_3)(vm2, buf2, 2);
+                BSScript__IVirtualMachine* scriptVm = (BSScript__IVirtualMachine*)binding->virtualMachine;  // src: GUESS (medium)
+                ((void (*)(BSScript__IVirtualMachine*, char*, uint32_t))(*(BSScript__IVirtualMachine_vtbl**)scriptVm)->PostErrorToLogger_3)(scriptVm, buf2, 2);
                 ++binding->flags;
             }
         } else {
@@ -371,8 +372,8 @@ extern "C" int sub_1409c02d0(PropertyBindContext* binding /* src: GUESS (low) */
                 *(const char**)propName,
                 *(const char**)&((BSScript__ObjectTypeInfo*)binding->objectTypeInfo)->name,
                 errObjName.data);
-            BSScript__IVirtualMachine* vm2 = (BSScript__IVirtualMachine*)binding->virtualMachine;  // src: GUESS (medium)
-            ((void (*)(BSScript__IVirtualMachine*, char*, uint32_t))(*(BSScript__IVirtualMachine_vtbl**)vm2)->PostErrorToLogger_3)(vm2, buf3, 1);
+            BSScript__IVirtualMachine* scriptVm = (BSScript__IVirtualMachine*)binding->virtualMachine;  // src: GUESS (medium)
+            ((void (*)(BSScript__IVirtualMachine*, char*, uint32_t))(*(BSScript__IVirtualMachine_vtbl**)scriptVm)->PostErrorToLogger_3)(scriptVm, buf3, 1);
             ++binding->flags;
         }
     }

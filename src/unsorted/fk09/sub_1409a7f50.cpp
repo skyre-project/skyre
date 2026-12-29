@@ -4,6 +4,6 @@
 struct Journal_SystemTab;
 extern "C" Journal_SystemTab* Journal_SystemTab_dtor_a7f90(Journal_SystemTab* a1, char a2);  // 1409a7f90
 
-extern "C" Journal_SystemTab* sub_1409a7f50(void** a1, char a2) {
-    return Journal_SystemTab_dtor_a7f90((Journal_SystemTab*)((char*)a1 - 0x30), a2);
+extern "C" Journal_SystemTab* sub_1409a7f50(void** subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return Journal_SystemTab_dtor_a7f90((Journal_SystemTab*)((char*)subobject - 0x30), deleteFlags);
 }

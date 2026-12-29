@@ -197,18 +197,18 @@ long long BSGraphics__RenderTargetManager::CreateRenderTargets() {
     unsigned width = *(unsigned*)(g_BSGraphics_Renderer_Init_07b70_int_33);  // src: GUESS (medium) (screen width)
     unsigned height = ((Struct_14153b680_DAT_1433363c4*)g_BSGraphics_Renderer_Init_07b70_int_33)->unk04;  // src: GUESS (medium) (screen height)
     unsigned scale = iShadowMaskQuarter_Display;  // src: GUESS (low) (resolution scale setting)
-    unsigned v2 = 0x1A;
-    if (bUse64bitsHDRRenderTarget_Display) v2 = 0xA;
+    unsigned hdrFormat = 0x1A;
+    if (bUse64bitsHDRRenderTarget_Display) hdrFormat = 0xA;
 
-    Set(mainDesc, width, height, v2);
+    Set(mainDesc, width, height, hdrFormat);
     Set(scaledDesc, (width * scale) >> 2, (height * scale) >> 2, 0x1C);
     unsigned quarterHeight = height >> 2;
-    unsigned savedFormat = v2;
+    unsigned savedFormat = hdrFormat;
     Set(colorDesc, width, height, 0x1C);
-    Set(mainMipDesc, width, height, v2, 1);
+    Set(mainMipDesc, width, height, hdrFormat, 1);
     previousMainDesc = mainDesc;
-    Set(quarterDesc, width >> 2, height >> 2, v2);
-    Set(quarterMipDesc, width >> 2, height >> 2, v2, 0, 1);
+    Set(quarterDesc, width >> 2, height >> 2, hdrFormat);
+    Set(quarterMipDesc, width >> 2, height >> 2, hdrFormat, 0, 1);
     Set(depthDesc, width, height, 0x36, 0, 1);
     Set(quarterColorDesc, width >> 2, height >> 2, 0x1C, 0, 1);
     Set(lutDesc, 0x10, 1, 0x1C);
@@ -282,30 +282,30 @@ long long BSGraphics__RenderTargetManager::CreateRenderTargets() {
     }
     unsigned index = 0;
     if (height) {
-        unsigned v6 = 1;
+        unsigned heightPower = 1;
         do {
             ++index;
-            v6 = _rotl(v6, 1);
-        } while (height >= v6);
+            heightPower = _rotl(heightPower, 1);
+        } while (height >= heightPower);
     }
     unsigned innerIndex = 0;
     if (width) {
-        unsigned v8 = 1;
+        unsigned widthPower = 1;
         do {
             ++innerIndex;
-            v8 = _rotl(v8, 1);
-        } while (width >= v8);
+            widthPower = _rotl(widthPower, 1);
+        } while (width >= widthPower);
     }
-    unsigned v9 = 0;
+    unsigned mipIndex = 0;
     if (innerIndex > index) index = innerIndex;
     if (index > 0xC) index = 0xC;
     g_BSGraphics_RenderTargetManager_CreateRenderTargets_int = index;
     if (index) {
         for (;;) {
-            unsigned v10 = width >> v9;
-            unsigned v11 = height >> v9;
-            if (!v11 && !v10) {
-                g_BSGraphics_RenderTargetManager_CreateRenderTargets_int = v9;
+            unsigned mipWidth = width >> mipIndex;
+            unsigned mipHeight = height >> mipIndex;
+            if (!mipHeight && !mipWidth) {
+                g_BSGraphics_RenderTargetManager_CreateRenderTargets_int = mipIndex;
                 break;
             }
             defaultDesc.fmt = 0x29;
@@ -315,19 +315,19 @@ long long BSGraphics__RenderTargetManager::CreateRenderTargets() {
             defaultDesc.b0f = 0;
             defaultDesc.f14 = 0x31;
             defaultDesc.f18 = 1;
-            defaultDesc.w = v10 ? v10 : 1;
-            defaultDesc.f10 = v9;
-            defaultDesc.h = v11 ? v11 : 1;
-            BSGraphics_CreateRenderTarget(tbl, v9 + 0x32, &defaultDesc);
-            if (++v9 >= g_BSGraphics_RenderTargetManager_CreateRenderTargets_int) break;
+            defaultDesc.w = mipWidth ? mipWidth : 1;
+            defaultDesc.f10 = mipIndex;
+            defaultDesc.h = mipHeight ? mipHeight : 1;
+            BSGraphics_CreateRenderTarget(tbl, mipIndex + 0x32, &defaultDesc);
+            if (++mipIndex >= g_BSGraphics_RenderTargetManager_CreateRenderTargets_int) break;
         }
     }
     SetB(savedDesc, width, height, 1, 1, 1, 0);
     BSGraphics_RenderTargetManager_CreateDepthStencilTarget(tbl, 0, &savedDesc);
     BSGraphics_RenderTargetManager_CreateDepthStencilTarget(tbl, 1, &savedDesc);
-    unsigned v12 = BSShadowLight_uiPrimaryResolution;
-    copyDesc.w = v12;
-    copyDesc.h = v12;
+    unsigned shadowResolution = BSShadowLight_uiPrimaryResolution;
+    copyDesc.w = shadowResolution;
+    copyDesc.h = shadowResolution;
     copyDesc.fmt = iNumSplits_Display;
     copyDesc.b0c = 0;
     copyDesc.b0d = 0;
@@ -335,8 +335,8 @@ long long BSGraphics__RenderTargetManager::CreateRenderTargets() {
     BSGraphics_RenderTargetManager_CreateDepthStencilTarget(tbl, 2, &copyDesc);
     desc.fmt = iNumSplits_Display;
     desc.b0e = bUse16BitsDepthTarget_Display;
-    desc.w = v12 >> 3;
-    desc.h = v12 >> 3;
+    desc.w = shadowResolution >> 3;
+    desc.h = shadowResolution >> 3;
     desc.b0c = 0;
     desc.b0d = 0;
     BSGraphics_RenderTargetManager_CreateDepthStencilTarget(tbl, 3, &desc);
@@ -358,49 +358,49 @@ long long BSGraphics__RenderTargetManager::CreateRenderTargets() {
     BSGraphics_CreateRenderTarget(tbl, 0xC, &defaultDesc);
     BSGraphics_CreateRenderTarget(tbl, 0x19, &quarterColorDesc);
 
-    unsigned v13 = width;
+    unsigned chainWidth = width;
     unsigned curHeight = height;
-    int v15 = 0x1A;
-    while (v13 > 2 || curHeight > 2) {
+    int targetId = 0x1A;
+    while (chainWidth > 2 || curHeight > 2) {
         defaultDesc.b0d = 1;
         defaultDesc.b0c = 0;
         defaultDesc.b0e = 0;
         defaultDesc.b0f = 0;
-        bool z13 = (v13 & 3) == 0;
+        bool widthAligned = (chainWidth & 3) == 0;
         defaultDesc.f10 = 0xFFFFFFFFu;
-        v13 >>= 2;
+        chainWidth >>= 2;
         defaultDesc.f14 = 0;
         defaultDesc.f18 = 1;
-        unsigned v17 = curHeight;
-        if (!z13) ++v13;
-        if (v13 < 2) v13 = 2;
-        bool z14 = (curHeight & 3) == 0;
-        defaultDesc.w = v13;
+        unsigned previousHeight = curHeight;
+        if (!widthAligned) ++chainWidth;
+        if (chainWidth < 2) chainWidth = 2;
+        bool heightAligned = (curHeight & 3) == 0;
+        defaultDesc.w = chainWidth;
         curHeight >>= 2;
-        if (!z14) curHeight = (v17 >> 2) + 1;
+        if (!heightAligned) curHeight = (previousHeight >> 2) + 1;
         defaultDesc.fmt = mainDesc.fmt;
         if (curHeight < 2) curHeight = 2;
         defaultDesc.h = curHeight;
-        BSGraphics_CreateRenderTarget(tbl, v15, &defaultDesc);
-        if (curHeight == 2 && v13 == 2) BSGraphics_CreateRenderTarget(tbl, v15 + 2, &defaultDesc);
-        if (v15 == 0x1C && (bDecalOcclusionQuery_Decals || bForceCreateTarget_Display)) {
-            SetB(desc, v13, curHeight, 1, 0, 1, 0);
+        BSGraphics_CreateRenderTarget(tbl, targetId, &defaultDesc);
+        if (curHeight == 2 && chainWidth == 2) BSGraphics_CreateRenderTarget(tbl, targetId + 2, &defaultDesc);
+        if (targetId == 0x1C && (bDecalOcclusionQuery_Decals || bForceCreateTarget_Display)) {
+            SetB(desc, chainWidth, curHeight, 1, 0, 1, 0);
             BSGraphics_RenderTargetManager_CreateDepthStencilTarget(tbl, 5, &desc);
         }
-        ++v15;
+        ++targetId;
     }
     Set(v64, 1, 1, mainDesc.fmt);
     v64.f10 = 0xFFFFFFFFu;
-    BSGraphics_CreateRenderTarget(tbl, v15, &v64);
-    BSGraphics_CreateRenderTarget(tbl, v15 + 2, &v64);
+    BSGraphics_CreateRenderTarget(tbl, targetId, &v64);
+    BSGraphics_CreateRenderTarget(tbl, targetId + 2, &v64);
 
-    unsigned v18 = iSaveGameScreenShotWidth_Display;
-    unsigned v19 = iSaveGameScreenShotHeight_Display;
+    unsigned screenshotWidth = iSaveGameScreenShotWidth_Display;
+    unsigned screenshotHeight = iSaveGameScreenShotHeight_Display;
     if (!((float)(unsigned int)height / (float)(unsigned int)width >= 0.75f)) {
-        v18 = iSaveGameScreenShotWidthWS_Display;
-        v19 = iSaveGameScreenShotHeighWSt_Display;
+        screenshotWidth = iSaveGameScreenShotWidthWS_Display;
+        screenshotHeight = iSaveGameScreenShotHeighWSt_Display;
     }
-    Set(v111, v18, v19, 0x1C, 1, 0, 0, 1);
+    Set(v111, screenshotWidth, screenshotHeight, 0x1C, 1, 0, 0, 1);
     BSGraphics_CreateRenderTarget(tbl, 0x4B, &v111);
     Set(defaultDesc, width, height, 0x1C, 0, 0, 0, 1);
     defaultDesc.f18 = 0x101;

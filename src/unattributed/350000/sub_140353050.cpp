@@ -13,9 +13,9 @@ extern "C" void Script_AddPendingEnabledReference(long long item);  // 140345aa0
 extern "C" void Script_RemoveDelayedScriptActionReference(TESObjectREFR* item);  // 140345da0
 extern "C" long long TES_GetLODMult(void* x);  // 1401aa120
 
-extern "C" char sub_140353050(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* dataIn /* src: GUESS (low) */, TESObjectREFR* item /* src: GUESS (medium) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* arg5 /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* unusedArg /* src: GUESS (low) */, int* off /* src: GUESS (low) */) {
+extern "C" char sub_140353050(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* dataIn /* src: GUESS (low) */, TESObjectREFR* item /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* unusedArg /* src: GUESS (low) */, int* off /* src: GUESS (low) */) {
     int outFlag = 1;  // src: GUESS (medium)
-    bool parsed = Script_ParseParameters(self, (char*)dataIn, off, item, arg4, arg5, ctx, &outFlag);  // src: GUESS (low)
+    bool parsed = Script_ParseParameters(self, (char*)dataIn, off, item, secondRef, scriptObj, ctx, &outFlag);  // src: GUESS (low)
     if (parsed) {
         // out-flag clear means the parse produced a deferred result; mark the item
         if (!outFlag)

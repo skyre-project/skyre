@@ -135,6 +135,7 @@ void ExtraDataList::AddAttachRefChild(const unsigned* handle /* src: GUESS (high
 }
 
 // sub_140166310  name: ExtraDataList::AddDroppedItem  // src: FO4_PDB (order: between 140166140 and 1401669d0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 355, here 435)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140166310 -- ExtraDataList "add dropped item" for kDroppedItemList (0x39): takes the
 // ref's handle (sub_1402f60c0 = TESObjectREFR::GetHandle(out)) and pushes it onto the
 // embedded BSSimpleList<ObjectRefHandle> unless already present / null. TLS tag 0x61 + lock.
@@ -156,6 +157,6 @@ void ExtraDataList::AddDroppedItem(TESObjectREFR* refr /* src: GUESS (high) */) 
             if (n->item == h) return;
     }
     unsigned tmp2;
-    const unsigned& h2 = *refr->GetHandle(&tmp2);
-    if (h2) head->PushFront(h2);
+    const unsigned& handle = *refr->GetHandle(&tmp2);
+    if (handle) head->PushFront(handle);
 }

@@ -498,13 +498,14 @@ void BSParticleShaderProperty::RemoveRefItemFromArray(void* item__p) {
 }
 
 // sub_141533870  name: BSParticleShaderProperty::FillParticleVertexBuffer  // src: GUESS (confidence: medium) (iterates particle pages at a1+0x150, skips dead entries by sentinel float, expands each 0x30 entry i)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141533870: expands 0x30-byte particle entries across pages into 4-vertex (0xc0-byte) quad vertex data.
-void BSParticleShaderProperty::FillParticleVertexBuffer(void* a2__p, unsigned int a3) {
+void BSParticleShaderProperty::FillParticleVertexBuffer(void* a2__p, unsigned int particleCount /* src: GUESS (medium) */) {
     SKD_FN(141533870);
-    __m128i* a2 = (__m128i*)a2__p;
-    __m128i c0 = _mm_load_si128(&kInt4_0_0_0_10001);
+    __m128i* vertexOut = (__m128i*)a2__p;
+    __m128i indexStepA = _mm_load_si128(&kInt4_0_0_0_10001);
     unsigned int pageIdx = 0;
-    __m128i c1 = _mm_load_si128(&kInt4_0_0_0_1000100);
+    __m128i indexStepB = _mm_load_si128(&kInt4_0_0_0_1000100);
 
     if (this->particleEmitters.size <= 0)
         return;
@@ -512,44 +513,44 @@ void BSParticleShaderProperty::FillParticleVertexBuffer(void* a2__p, unsigned in
     float skipVal = kFloat_Max;
 
     do {
-        if (!a3)
+        if (!particleCount)
             break;
 
         Struct_141533870_page* page = (Struct_141533870_page*)((uintptr_t*)this->particleEmitters.data)[(uintptr_t)pageIdx];
         unsigned int pageCount = page->unk1A;
         const __m128i* src = (const __m128i*)((uintptr_t)page + 0x30);
 
-        unsigned int n = a3;
-        if (pageCount < a3)
+        unsigned int n = particleCount;
+        if (pageCount < particleCount)
             n = pageCount;
-        a3 -= n;
+        particleCount -= n;
 
         while (n) {
             if (skipVal != *(const float*)src) {
-                __m128i v2 = _mm_loadu_si128(src + 2);
-                __m128i v0 = _mm_loadu_si128(src);
-                __m128i v1 = _mm_loadu_si128(src + 1);
+                __m128i indexLanes = _mm_loadu_si128(src + 2);
+                __m128i posLanes = _mm_loadu_si128(src);
+                __m128i colorLanes = _mm_loadu_si128(src + 1);
 
-                _mm_storeu_si128(a2 + 0, v0);
-                _mm_storeu_si128(a2 + 1, v1);
-                _mm_storeu_si128(a2 + 2, v2);
+                _mm_storeu_si128(vertexOut + 0, posLanes);
+                _mm_storeu_si128(vertexOut + 1, colorLanes);
+                _mm_storeu_si128(vertexOut + 2, indexLanes);
 
-                _mm_storeu_si128(a2 + 3, v0);
-                _mm_storeu_si128(a2 + 4, v1);
-                v2 = _mm_add_epi32(v2, c0);
-                _mm_storeu_si128(a2 + 5, v2);
+                _mm_storeu_si128(vertexOut + 3, posLanes);
+                _mm_storeu_si128(vertexOut + 4, colorLanes);
+                indexLanes = _mm_add_epi32(indexLanes, indexStepA);
+                _mm_storeu_si128(vertexOut + 5, indexLanes);
 
-                _mm_storeu_si128(a2 + 6, v0);
-                _mm_storeu_si128(a2 + 7, v1);
-                v2 = _mm_add_epi32(v2, c1);
-                _mm_storeu_si128(a2 + 8, v2);
+                _mm_storeu_si128(vertexOut + 6, posLanes);
+                _mm_storeu_si128(vertexOut + 7, colorLanes);
+                indexLanes = _mm_add_epi32(indexLanes, indexStepB);
+                _mm_storeu_si128(vertexOut + 8, indexLanes);
 
-                _mm_storeu_si128(a2 + 9, v0);
-                _mm_storeu_si128(a2 + 10, v1);
-                v2 = _mm_sub_epi32(v2, c0);
-                _mm_storeu_si128(a2 + 11, v2);
+                _mm_storeu_si128(vertexOut + 9, posLanes);
+                _mm_storeu_si128(vertexOut + 10, colorLanes);
+                indexLanes = _mm_sub_epi32(indexLanes, indexStepA);
+                _mm_storeu_si128(vertexOut + 11, indexLanes);
 
-                a2 += 12;
+                vertexOut += 12;
                 --n;
             }
             src += 3;

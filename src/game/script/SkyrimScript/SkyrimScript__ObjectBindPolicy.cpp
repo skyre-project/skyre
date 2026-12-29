@@ -817,20 +817,21 @@ int SkyrimScript__ObjectBindPolicy::RegisterBoundHandle(long long handleId /* sr
 }
 
 // sub_1409bc980  name: SkyrimScript::ObjectBindPolicy::ClearBoundInfoImpl  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2 of BSScript::ObjectBindPolicy; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409bc980: TLS-tagged lock-guard routine (set tag 0x18, lookup/remove key in array, release guard, restore tag).
 void SkyrimScript__ObjectBindPolicy::RemoveHandle(void* handle /* src: GUESS (medium) */) {
     SKD_FN(1409bc980);
     void* guard[2];  // src: GUESS (medium)
     long long keyVal;  // src: GUESS (medium)
     unsigned crcKey;  // src: GUESS (medium)
-    // splitlocal_fix: retail stack record rsp+0x40..0x98 {v12 +0x0, v13 +0x8} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x40..0x98 {refCount +0x0, heldObjects +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v12[0x0 + 0x60];
     using slf_v12_t0 = long long;
-    slf_v12_t0& v12 = *reinterpret_cast<slf_v12_t0*>(slf_v12 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v12_t0) <= 0x8, "splitlocal_fix: v12 overruns its retail slot");
+    slf_v12_t0& refCount = *reinterpret_cast<slf_v12_t0*>(slf_v12 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v12_t0) <= 0x8, "splitlocal_fix: refCount overruns its retail slot");
     using slf_v12_t1 = void* [10];
-    slf_v12_t1& v13 = *reinterpret_cast<slf_v12_t1*>(slf_v12 + 0x0 + 0x8);
-    static_assert(sizeof(slf_v12_t1) <= 0x50, "splitlocal_fix: v13 overruns its retail slot");
+    slf_v12_t1& heldObjects = *reinterpret_cast<slf_v12_t1*>(slf_v12 + 0x0 + 0x8);
+    static_assert(sizeof(slf_v12_t1) <= 0x50, "splitlocal_fix: heldObjects overruns its retail slot");
     Opaque_1409bc980_slotRef* slotRef;  // src: GUESS (low)
     unsigned foundIdx;  // src: GUESS (medium)
     unsigned count;  // src: GUESS (medium)
@@ -851,15 +852,15 @@ void SkyrimScript__ObjectBindPolicy::RemoveHandle(void* handle /* src: GUESS (me
 
     if (handle != (void*)owner->EmptyHandle() &&
         !owner->HasParent((uint64_t)handle)) {
-        v12 = 0;
+        refCount = 0;
         BSCRC32_CRC_8Bytes(&crcKey, (unsigned long long)handle);
-        slotRef = (Opaque_1409bc980_slotRef*)&v12;
+        slotRef = (Opaque_1409bc980_slotRef*)&refCount;
         if (BSScatterTable_Erase(&this->waitingScripts.pad08, (char*)this->waitingScripts.entries, crcKey, (void**)&keyVal, (void**)&slotRef))
-            ClearRefCountedEntryArray((char*)&v12);
-        if ((int)v12 == 1) {
-            sub_140630200((int*)v13[2]);
-            sub_140630200((int*)v13[1]);
-            BSScript_Object_ReleaseHeld(v13);
+            ClearRefCountedEntryArray((char*)&refCount);
+        if ((int)refCount == 1) {
+            sub_140630200((int*)heldObjects[2]);
+            sub_140630200((int*)heldObjects[1]);
+            BSScript_Object_ReleaseHeld(heldObjects);
         }
     }
 
@@ -1125,12 +1126,12 @@ long long SkyrimScript__ObjectBindPolicy::DispatchEvent(long long eventId /* src
 
 // sub_1409bd300  name: SkyrimScript__ObjectBindPolicy::BindObjectToHandle  // src: GUESS (confidence: low) (resolves id, calls virtual Unk_0B, then virtual binds guard to handle, finalizes buffer)
 // sub_1409bd300: resolves a 32-bit id, then dispatches two virtual calls and finalizes a 48-byte buffer.
-long long SkyrimScript__ObjectBindPolicy::BindObjectToHandle(long long a2 /* src: GUESS (low) */, long long handle /* src: GUESS (low) */, long long id /* src: GUESS (medium) */) {
+long long SkyrimScript__ObjectBindPolicy::BindObjectToHandle(long long source /* src: GUESS (low) */, long long handle /* src: GUESS (low) */, long long id /* src: GUESS (medium) */) {
     SKD_FN(1409bd300);
     unsigned int resolvedId = BSScript_MergedBoundScript_GetMaxPropertyCount(id);  // src: GUESS (medium)
     Guard8 guard(resolvedId);  // src: GUESS (low)
     unsigned int flags = 0;  // src: GUESS (low)
-    ((void (*)(void*, long long, long long, void*, unsigned int*))(*(const SkyrimScript__ObjectBindPolicy_vtbl**)this)->Unk_0B)(this, a2, id, &guard, &flags);
+    ((void (*)(void*, long long, long long, void*, unsigned int*))(*(const SkyrimScript__ObjectBindPolicy_vtbl**)this)->Unk_0B)(this, source, id, &guard, &flags);
     BSScript__IVMObjectBindInterface* obj = this->bindInterface;
     ((void (*)(void*, long long, void*, unsigned int))(*(const BSScript__IVMObjectBindInterface_vtbl**)obj)->InitObjectProperties)(obj, handle, &guard, flags);
     return SkyrimScript_ObjectBindPolicy_ClearAttachedTable(guard.d + 8);  // src: GUESS (low)
@@ -1274,6 +1275,7 @@ unsigned long long SkyrimScript__ObjectBindPolicy::LoadRegistrationRecords(unsig
 }
 
 // sub_1409be250  name: BSScript::Internal::VirtualMachine::LoadUnregisterRecord  // src: GUESS (confidence: low) (reads flags and BSFixedString names from a stream, removes a matching ref-counted list entry, then d)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1409be250: read a function-call record (flags byte + BSFixedString names) from a script stream and dispatch it
 // to the VM object at (char*)DAT_1421a36e0 + 0x488 (sub_1409b3140), removing the matching entry from a ref-counted array.
 void SkyrimScript__ObjectBindPolicy::LoadUnregisterRecord(unsigned int dispatchArg /* src: GUESS (low) */, BSMemStorage* stream /* src: GUESS (high) */, char* entryList /* src: GUESS (medium) */) {
@@ -1303,8 +1305,8 @@ void SkyrimScript__ObjectBindPolicy::LoadUnregisterRecord(unsigned int dispatchA
     if (recordFlags & 1) {
         unsigned saved = core1_tlsAllocTag;
         core1_tlsAllocTag = 0x18;
-        char b1;
-        stream->Read(1, &b1);
+        char kindByte;
+        stream->Read(1, &kindByte);
         ReadNameInto_1409be250((char*)stream, &name1);
         ReadNameInto_1409be250((char*)stream, &name2);
         core1_tlsAllocTag = saved;
@@ -1312,8 +1314,8 @@ void SkyrimScript__ObjectBindPolicy::LoadUnregisterRecord(unsigned int dispatchA
     if (recordFlags & 2) {
         unsigned saved = core1_tlsAllocTag;
         core1_tlsAllocTag = 0x18;
-        char b2[8];
-        stream->Read(1, b2);
+        char buffer[8];
+        stream->Read(1, buffer);
         ReadNameInto_1409be250((char*)stream, &name3);
         ReadNameInto_1409be250((char*)stream, &name4);
         core1_tlsAllocTag = saved;
@@ -1364,6 +1366,7 @@ void SkyrimScript__ObjectBindPolicy::LoadUnregisterRecord(unsigned int dispatchA
 }
 
 // sub_1409be660  name: LoadScriptBindings  // src: GUESS (confidence: low) (reads flags, name pairs and a counted typed record list from a stream, then registers each with the )
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409be660: read a flags byte (two optional name-pair records) and a counted list of typed {u8 kind, u32 value,
 // name, name} records from a script stream and register them with the VM object at (char*)DAT_1421a36e0 + 0x488.
 unsigned long long SkyrimScript__ObjectBindPolicy::sub_1409be660(unsigned int sourceId /* src: GUESS (low) */, BSMemStorage* stream /* src: GUESS (medium) */) {
@@ -1374,8 +1377,8 @@ unsigned long long SkyrimScript__ObjectBindPolicy::sub_1409be660(unsigned int so
     Opaque_1409b3640_self* vm = (Opaque_1409b3640_self*)&GameVM_pInstance->fragmentSystem;  // src: GUESS (medium) VM object
 
     char flags = 0;  // src: GUESS (high) bit 0: first record, bit 1: second record
-    char b0;  // src: GUESS (low) raw flags byte
-    if (!stream->Read(1, &b0)) flags = b0;
+    char flagByte;  // src: GUESS (low) raw flags byte
+    if (!stream->Read(1, &flagByte)) flags = flagByte;
 
     char* name0;  // src: GUESS (medium) header name
     BSFixedString_ctor_b1040((void**)&name0, (void* const*)InputEvent_QUserEvent_7eed0());
@@ -1408,10 +1411,10 @@ unsigned long long SkyrimScript__ObjectBindPolicy::sub_1409be660(unsigned int so
     }
 
     unsigned short count = 0;  // src: GUESS (medium) number of list records
-    unsigned short c16;  // src: GUESS (medium) raw 16-bit count
-    if (!stream->Read(2, &c16)) {
-        count = c16;
-        if (stream->swapBytes) count = _rotr16(c16, 8);  // byte-swap when the stream is big-endian
+    unsigned short rawCount;  // src: GUESS (medium) raw 16-bit count
+    if (!stream->Read(2, &rawCount)) {
+        count = rawCount;
+        if (stream->swapBytes) count = _rotr16(rawCount, 8);  // byte-swap when the stream is big-endian
     }
     char kind = 0;  // src: GUESS (medium) record kind, 0/1/2
     unsigned value = 0;  // src: GUESS (medium) record value
@@ -1451,6 +1454,7 @@ unsigned long long SkyrimScript__ObjectBindPolicy::sub_1409be660(unsigned int so
 }
 
 // sub_1409beb10  name: BSScript_ReadSlotStringPairs  // src: GUESS (confidence: low) (reads a flag byte then string pairs from stream, dispatches each flagged pair to three handlers with)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409beb10: reads flag byte and string pairs from stream into manager at (char*)DAT_1421a36e0 + 0x488
 void SkyrimScript__ObjectBindPolicy::sub_1409beb10(unsigned int slot /* src: GUESS (low) */, BSMemStorage* stream /* src: GUESS (high) */) {
     SKD_FN(1409beb10);
@@ -1464,40 +1468,40 @@ void SkyrimScript__ObjectBindPolicy::sub_1409beb10(unsigned int slot /* src: GUE
         flags = tmpByte;
     }
 
-    FixedStr s1((void* const*)InputEvent_QUserEvent_7eed0());  // src: GUESS (low) string temp, first read
-    ReadStreamString(stream, s1);
+    FixedStr leadName((void* const*)InputEvent_QUserEvent_7eed0());  // src: GUESS (low) string temp, first read
+    ReadStreamString(stream, leadName);
 
-    FixedStr s2((void* const*)InputEvent_QUserEvent_7eed0());  // src: GUESS (low) string pair first
-    FixedStr s3((void* const*)InputEvent_QUserEvent_7eed0());  // src: GUESS (low) string pair second
+    FixedStr firstName((void* const*)InputEvent_QUserEvent_7eed0());  // src: GUESS (low) string pair first
+    FixedStr secondName((void* const*)InputEvent_QUserEvent_7eed0());  // src: GUESS (low) string pair second
 
     if (flags & 1) {
         {
             TagScope_1409beb10 innerTag;  // src: GUESS (medium) RAII tag save/restore
             stream->Read(1, &tmpByte);
-            ReadStreamString(stream, s2);
-            ReadStreamString(stream, s3);
+            ReadStreamString(stream, firstName);
+            ReadStreamString(stream, secondName);
         }
-        sub_1409b48c0(mgr, slot, &s2.data, &s3.data);
+        sub_1409b48c0(mgr, slot, &firstName.data, &secondName.data);
     }
 
     if (flags & 2) {
         {
             TagScope_1409beb10 innerTag;  // src: GUESS (medium) RAII tag save/restore
             stream->Read(1, &tmpByte);
-            ReadStreamString(stream, s2);
-            ReadStreamString(stream, s3);
+            ReadStreamString(stream, firstName);
+            ReadStreamString(stream, secondName);
         }
-        sub_1409b4a70(mgr, slot, &s2.data, &s3.data);
+        sub_1409b4a70(mgr, slot, &firstName.data, &secondName.data);
     }
 
     if (flags & 4) {
         {
             TagScope_1409beb10 innerTag;  // src: GUESS (medium) RAII tag save/restore
             stream->Read(1, &tmpByte);
-            ReadStreamString(stream, s2);
-            ReadStreamString(stream, s3);
+            ReadStreamString(stream, firstName);
+            ReadStreamString(stream, secondName);
         }
-        sub_1409b4c20(mgr, slot, &s2.data, &s3.data);
+        sub_1409b4c20(mgr, slot, &firstName.data, &secondName.data);
     }
 }
 

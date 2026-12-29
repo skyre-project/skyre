@@ -42,6 +42,7 @@ struct LockGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1409f1940(BSTEventSource* self /* src: GUESS (medium) */, Opaque_1409f1940_context* context /* src: GUESS (low) */) {
     int result = 0;  // src: GUESS (high) returned value
     {
@@ -116,16 +117,16 @@ extern "C" int sub_1409f1940(BSTEventSource* self /* src: GUESS (medium) */, Opa
             unsigned count40 = self->pendingUnregisters.size;  // src: GUESS (medium) secondary list count
             result = count40;
             if (count40) {
-                void** it2 = self->pendingUnregisters.items;  // src: GUESS (medium) secondary list cursor
-                void** end2 = it2 + count40;  // src: GUESS (medium) end of secondary list
-                for (; it2 != end2; ++it2) {
+                void** unregisterCursor = self->pendingUnregisters.items;  // src: GUESS (medium) secondary list cursor
+                void** end2 = unregisterCursor + count40;  // src: GUESS (medium) end of secondary list
+                for (; unregisterCursor != end2; ++unregisterCursor) {
                     unsigned matchIdx3 = 0xFFFFFFFF;  // src: GUESS (medium) index of match in main list
                     unsigned count10b = self->sinks.size;  // src: GUESS (medium) main list count
                     unsigned j = 0;  // src: GUESS (medium) scan index
                     if (count10b) {
                         while (matchIdx3 == 0xFFFFFFFF) {
                             matchIdx3 = j;
-                            if (((void**)(self->sinks.items))[j] != *it2) matchIdx3 = 0xFFFFFFFF;
+                            if (((void**)(self->sinks.items))[j] != *unregisterCursor) matchIdx3 = 0xFFFFFFFF;
                             if (++j >= count10b) {
                                 if (matchIdx3 == 0xFFFFFFFF) goto LABEL_40;
                                 break;

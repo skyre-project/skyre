@@ -1168,22 +1168,23 @@ char PlayerCamera::TryQueueFeedTarget(char* unusedArg /* src: GUESS (low) */, bo
 }
 
 // sub_1408fa5d0  name: PlayerCamera::ApplyCameraCaster  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1408fa5d0: updates camera collision/target position and water/cell transition state
-bool PlayerCamera::ApplyCameraCaster(float* a2, bool a3) {
+bool PlayerCamera::ApplyCameraCaster(float* cameraPos /* src: GUESS (low) */, bool allowFade /* src: GUESS (low) */) {
     SKD_FN(1408fa5d0);
-    RefPtr h1;
+    RefPtr cameraTargetRef;
     bool res = false;
     char* p1_raw = nullptr;
     if (BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->cameraTarget, &p1_raw)) {
-        h1.p = p1_raw;
+        cameraTargetRef.p = p1_raw;
         TESCameraState* state = this->currentState;
         if ((char*)state != (char*)this->cameraStates[6]) {
             Vec3 pos2;
-            float a2_x = a2[0];
+            float a2_x = cameraPos[0];
             pos2.x = a2_x;
-            float a2_y = a2[1];
+            float a2_y = cameraPos[1];
             pos2.y = a2_y;
-            float a2_z = a2[2];
+            float a2_z = cameraPos[2];
             pos2.z = a2_z;
 
             Vec3 pos1;
@@ -1192,44 +1193,44 @@ bool PlayerCamera::ApplyCameraCaster(float* a2, bool a3) {
             pos1.z = g_HighProcessData_ctor_float_2;
 
             char* hitRef = nullptr;  // src: GUESS (medium) (out-param of collision cast, compared to player later)
-            TESObjectREFR* playerRef = (TESObjectREFR*)(h1.p);  // src: GUESS (medium) (camera target ref)
+            TESObjectREFR* playerRef = (TESObjectREFR*)(cameraTargetRef.p);  // src: GUESS (medium) (camera target ref)
 
-            Struct_14067d590* g1 = (Struct_14067d590*)VATS_pInstance;
-            if ((unsigned int)g1->unk20 != 0) {
-                VATSCameraPlaybackState* v12 = g1->unk30;
-                Struct_1408fa5d0_v13* v13;
-                if (v12 && (v13 = (Struct_1408fa5d0_v13*)v12->unk88) != nullptr) {
-                    NiObject* v14 = (NiObject*)v13->unk40;
-                    if (!v14)
+            Struct_14067d590* vatsState = (Struct_14067d590*)VATS_pInstance;
+            if ((unsigned int)vatsState->unk20 != 0) {
+                VATSCameraPlaybackState* vatsPlayback = vatsState->unk30;
+                Struct_1408fa5d0_v13* vatsRoot;
+                if (vatsPlayback && (vatsRoot = (Struct_1408fa5d0_v13*)vatsPlayback->unk88) != nullptr) {
+                    NiObject* vatsNode = (NiObject*)vatsRoot->unk40;
+                    if (!vatsNode)
                         goto LABEL_25;
-                    Struct_1408fa5d0_rtti1* rtti1 = (Struct_1408fa5d0_rtti1*)v14->GetRTTI();
-                    bool ok1 = false;
+                    Struct_1408fa5d0_rtti1* rtti1 = (Struct_1408fa5d0_rtti1*)vatsNode->GetRTTI();
+                    bool isScaleNode = false;
                     while (rtti1) {
                         if ((char*)rtti1 == fBS2HkScaleSC) {
-                            ok1 = true;
+                            isScaleNode = true;
                             break;
                         }
                         rtti1 = rtti1->unk08;
                     }
-                    Struct_1408fa5d0_v17* v17 = (Struct_1408fa5d0_v17*)(ok1 ? (char*)v14 : nullptr);
-                    if (!v17)
+                    Struct_1408fa5d0_v17* scaleHolder = (Struct_1408fa5d0_v17*)(isScaleNode ? (char*)vatsNode : nullptr);
+                    if (!scaleHolder)
                         goto LABEL_25;
-                    NiObject* v18 = (NiObject*)v17->unk20;
-                    if (!v18)
+                    NiObject* holderObj = (NiObject*)scaleHolder->unk20;
+                    if (!holderObj)
                         goto LABEL_25;
-                    Struct_1408fa5d0_rtti2* rtti2 = (Struct_1408fa5d0_rtti2*)v18->GetRTTI();
-                    bool ok2 = false;
+                    Struct_1408fa5d0_rtti2* rtti2 = (Struct_1408fa5d0_rtti2*)holderObj->GetRTTI();
+                    bool isRigidBody = false;
                     while (rtti2) {
                         if ((char*)rtti2 == bhkRigidBody_ms_RTTI) {
-                            ok2 = true;
+                            isRigidBody = true;
                             break;
                         }
                         rtti2 = rtti2->unk08;
                     }
-                    char* v21 = ok2 ? (char*)v18 : nullptr;
-                    if (v21) {
+                    char* rigidBodyPtr = isRigidBody ? (char*)holderObj : nullptr;
+                    if (rigidBodyPtr) {
                         __m128 bounds[2];
-                        ((bhkRigidBody*)v21)->GetAabbWorldspace((void*)bounds);  // class: GUESS (confidence: medium) (read, not recorded)
+                        ((bhkRigidBody*)rigidBodyPtr)->GetAabbWorldspace((void*)bounds);  // class: GUESS (confidence: medium) (read, not recorded)
                         __m128 center = _mm_mul_ps(_mm_add_ps(bounds[0], bounds[1]), hkQuadRealHalf);
                         float cx = _mm_cvtss_f32(center);
                         float scale = kFloat_69p99125;
@@ -1240,9 +1241,9 @@ bool PlayerCamera::ApplyCameraCaster(float* a2, bool a3) {
                         pos1.z = cz * scale;
                     } else {
                     LABEL_25:
-                        pos1.x = v13->unkA0;
-                        pos1.y = v13->unkA4;
-                        pos1.z = v13->unkA8;
+                        pos1.x = vatsRoot->unkA0;
+                        pos1.y = vatsRoot->unkA4;
+                        pos1.z = vatsRoot->unkA8;
                     }
                 } else {
                     pos1.x = a2_x;
@@ -1250,16 +1251,16 @@ bool PlayerCamera::ApplyCameraCaster(float* a2, bool a3) {
                     pos1.z = a2_z;
                 }
             } else {
-                TESCameraState* s110 = this->cameraStates[11];
-                if ((char*)state == (char*)s110) {
-                    BleedoutCameraState_GetTargetPos((char*)s110, &pos1.x);
+                TESCameraState* bleedoutState = this->cameraStates[11];
+                if ((char*)state == (char*)bleedoutState) {
+                    BleedoutCameraState_GetTargetPos((char*)bleedoutState, &pos1.x);
                 } else {
                     Struct_1408fa5d0_sB8* sB8 = (Struct_1408fa5d0_sB8*)this->cameraStates[0];
-                    Struct_1408fa5d0_v24* v24;
-                    if ((char*)state == (char*)sB8 && (v24 = (Struct_1408fa5d0_v24*)sB8->unk58) != nullptr) {
-                        pos1.x = v24->unkA0;
-                        pos1.y = v24->unkA4;
-                        pos1.z = v24->unkA8;
+                    Struct_1408fa5d0_v24* anchorData;
+                    if ((char*)state == (char*)sB8 && (anchorData = (Struct_1408fa5d0_v24*)sB8->unk58) != nullptr) {
+                        pos1.x = anchorData->unkA0;
+                        pos1.y = anchorData->unkA4;
+                        pos1.z = anchorData->unkA8;
                     } else {
                         pos1.x = playerRef->data.location.x;
                         pos1.y = playerRef->data.location.y;
@@ -1287,88 +1288,88 @@ bool PlayerCamera::ApplyCameraCaster(float* a2, bool a3) {
                 }
             }
 
-            float cur_x = a2[0];
-            if (cur_x != pos2.x || pos2.y != a2[1] || pos2.z != a2[2]) {
+            float cur_x = cameraPos[0];
+            if (cur_x != pos2.x || pos2.y != cameraPos[1] || pos2.z != cameraPos[2]) {
                 float p1z = pos1.z;
-                float dz1 = p1z - a2[2];
+                float firstDeltaZ = p1z - cameraPos[2];
                 float p1y = pos1.y;
-                float dy1 = p1y - a2[1];
+                float firstDeltaY = p1y - cameraPos[1];
                 float p1x = pos1.x;
-                float dx1 = p1x - cur_x;
+                float firstDeltaX = p1x - cur_x;
 
                 float p2z = pos2.z;
-                float dz2 = p1z - p2z;
+                float secondDeltaZ = p1z - p2z;
                 float p2y = pos2.y;
-                float dy2 = p1y - p2y;
+                float secondDeltaY = p1y - p2y;
                 float p2x = pos2.x;
-                float dx2 = p1x - p2x;
+                float secondDeltaX = p1x - p2x;
 
-                float dist1_sq = dx1 * dx1 + dy1 * dy1 + dz1 * dz1;
-                float dist2_sq = dx2 * dx2 + dy2 * dy2 + dz2 * dz2;
+                float dist1_sq = firstDeltaX * firstDeltaX + firstDeltaY * firstDeltaY + firstDeltaZ * firstDeltaZ;
+                float dist2_sq = secondDeltaX * secondDeltaX + secondDeltaY * secondDeltaY + secondDeltaZ * secondDeltaZ;
                 if (dist2_sq < dist1_sq) {
-                    float d2z = p2z - a2[2];
-                    float d2y = p2y - a2[1];
+                    float d2z = p2z - cameraPos[2];
+                    float d2y = p2y - cameraPos[1];
                     float d2x = p2x - cur_x;
                     float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dist1_sq)));
                     if (len > kFloat_1em6_copy2) {
                         float inv = kFloat_1_copy10 / len;
-                        dx1 *= inv;
-                        dy1 *= inv;
-                        dz1 *= inv;
+                        firstDeltaX *= inv;
+                        firstDeltaY *= inv;
+                        firstDeltaZ *= inv;
                     } else {
-                        dx1 = 0.0f;
-                        dy1 = 0.0f;
-                        dz1 = 0.0f;
+                        firstDeltaX = 0.0f;
+                        firstDeltaY = 0.0f;
+                        firstDeltaZ = 0.0f;
                     }
-                    float dot = d2x * dx1 + d2y * dy1 + d2z * dz1;
-                    float nz = dot * dz1 + a2[2];
-                    float ny = dot * dy1 + a2[1];
-                    a2[0] = dot * dx1 + cur_x;
-                    a2[1] = ny;
-                    a2[2] = nz;
+                    float dot = d2x * firstDeltaX + d2y * firstDeltaY + d2z * firstDeltaZ;
+                    float nz = dot * firstDeltaZ + cameraPos[2];
+                    float ny = dot * firstDeltaY + cameraPos[1];
+                    cameraPos[0] = dot * firstDeltaX + cur_x;
+                    cameraPos[1] = ny;
+                    cameraPos[2] = nz;
                     res = true;
                 }
             }
 
-            float v41 = fCharControllerCheckHeightOffset_Camera;
-            float v42 = fCameraCasterTargetSize_Camera;
-            float v43 = Actor_GetHeight((void**)playerRef);
-            if (CameraCaster_KeepOutOfCharacter(this->cameraCaster, playerRef, &pos2.x, v42 * kFloat_0p0142875, v43 - v41)) {
-                char* v44 = hitRef;
+            float heightOffset = fCharControllerCheckHeightOffset_Camera;
+            float keepOutRadius = fCameraCasterTargetSize_Camera;
+            float characterHeight = Actor_GetHeight((void**)playerRef);
+            if (CameraCaster_KeepOutOfCharacter(this->cameraCaster, playerRef, &pos2.x, keepOutRadius * kFloat_0p0142875, characterHeight - heightOffset)) {
+                char* hitRefCopy = hitRef;
                 if (!hitRef)
-                    v44 = (char*)(g_pPlayer);
-                hitRef = v44;
+                    hitRefCopy = (char*)(g_pPlayer);
+                hitRef = hitRefCopy;
             }
 
-            RefPtr h2;
+            RefPtr fadeRef;
             unsigned* h_slot = &this->objectFadeHandle;
             char* p2_raw = nullptr;
             BSPointerHandleManagerInterface_GetSmartPointer_8ff80(h_slot, &p2_raw);
-            h2.p = p2_raw;
+            fadeRef.p = p2_raw;
 
-            Struct_1408fa5d0_v46* v46 = (Struct_1408fa5d0_v46*)h2.p;
-            Struct_1408fa5d0_v47* v47 = (Struct_1408fa5d0_v47*)hitRef;
-            if ((char*)v46 == (char*)v47) {
-                PlayerCamera* g2 = PlayerCamera_pInstance;
-                if ((char*)g2->currentState == (char*)g2->cameraStates[0] &&
-                    (char*)v47 == ((char*)(g_pPlayer)) &&
+            Struct_1408fa5d0_v46* fadePrevRef = (Struct_1408fa5d0_v46*)fadeRef.p;
+            Struct_1408fa5d0_v47* fadeCurrentRef = (Struct_1408fa5d0_v47*)hitRef;
+            if ((char*)fadePrevRef == (char*)fadeCurrentRef) {
+                PlayerCamera* cameraInstance = PlayerCamera_pInstance;
+                if ((char*)cameraInstance->currentState == (char*)cameraInstance->cameraStates[0] &&
+                    (char*)fadeCurrentRef == ((char*)(g_pPlayer)) &&
                     ((AIProcess*)*(void**)&(g_pPlayer)->currentProcess)->GetFadeState() == 2) {
                     Actor_FadeIn((char*)(g_pPlayer));
                 }
             } else {
-                if (v46) {
-                    AIProcess* v48 = (AIProcess*)v46->unkF8;
-                    if (v48) {
-                        if (v48->GetFadeState() == 2)
-                            Actor_FadeIn((char*)v46);
-                        v47 = (Struct_1408fa5d0_v47*)hitRef;
+                if (fadePrevRef) {
+                    AIProcess* fadeProcess = (AIProcess*)fadePrevRef->unkF8;
+                    if (fadeProcess) {
+                        if (fadeProcess->GetFadeState() == 2)
+                            Actor_FadeIn((char*)fadePrevRef);
+                        fadeCurrentRef = (Struct_1408fa5d0_v47*)hitRef;
                     }
                 }
-                if (v47 && a3 && ((AIProcess*)v47->unkF8)->GetFadeState() == 0) {
-                    RefPtr h3;
+                if (fadeCurrentRef && allowFade && ((AIProcess*)fadeCurrentRef->unkF8)->GetFadeState() == 0) {
+                    RefPtr mountRef;
                     char* p3_raw = nullptr;
-                    if (!Actor_GetMountedBy(hitRef, &p3_raw) || (h3.p = p3_raw, p3_raw != (char*)(g_pPlayer))) {
-                        h3.p = p3_raw;
+                    if (!Actor_GetMountedBy(hitRef, &p3_raw) || (mountRef.p = p3_raw, p3_raw != (char*)(g_pPlayer))) {
+                        mountRef.p = p3_raw;
                         Actor_FadeOut(hitRef);
                         unsigned new_h;
                         if (!hitRef || (((Struct_1408fa5d0_hitRef*)hitRef)->unk28 & 0x3FF) == 0) {
@@ -1424,10 +1425,10 @@ __int64 PlayerCamera::UpdateThirdPerson(unsigned char arg /* src: GUESS (low) */
 
 // sub_1408fc670  name: PlayerCamera::~PlayerCamera  // src: COMMONLIB (vtable slot 0x0: ~PlayerCamera() override)
 // sub_1408fc670: call sub_1408f7b20(this); if (flag & 1) sub_1415a743c(this, 0x168); return this.
-PlayerCamera* PlayerCamera::DeletingDtor(unsigned int a2) {
+PlayerCamera* PlayerCamera::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1408fc670);
     this->ReleaseMembers();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x168);
     return this;
 }
@@ -1548,11 +1549,12 @@ void PlayerCamera::StartIronSightsMode() {
 }
 
 // sub_1408f9fd0  name: PlayerCamera::StartAnimatedMode  // src: LE_MAP (?StartAnimatedMode@PlayerCamera@@QAEXABVBSFixedStringCI@@_N@Z, matched by call graph: the one unmatched callee of a matched caller)
+// locals: src: GUESS (confidence: low) (named from their use)
 // 2026-11-16 fix: the virtual calls written `(*(R (**)(A))obj->vtbl[N])(..)` / `(*(R (**)(A))(*(void***)obj)[N])(..)` cast the
 // slot VALUE to a pointer-to-function-pointer and dereferenced it once more (call [[vtbl+8N]]); now &slot.
 // retail +0x145: mov rax,[rcx]; mov edx,1; call [rax].
 // Reconstruct sub_1408f9fd0: looks up a handle by fixed string and transitions or updates the state at +0x28/+0xE8.
-void PlayerCamera::StartAnimatedMode(void* const* a2, bool a3) {
+void PlayerCamera::StartAnimatedMode(void* const* boneName /* src: GUESS (low) */, bool instantMode /* src: GUESS (low) */) {
     SKD_FN(1408f9fd0);
     TESCameraState* cur = this->currentState;
     if ((char*)cur == (char*)this->cameraStates[6] || (char*)cur == (char*)this->cameraStates[3]) {
@@ -1562,31 +1564,31 @@ void PlayerCamera::StartAnimatedMode(void* const* a2, bool a3) {
     PlayerCharacter* mgr = g_pPlayer;
     NiAVObject* provider = mgr->Get3D1(0);
     char* target = provider
-                       ? ((char* (*)(void*, const FixedStrTemp&))(*(const NiAVObject_vtbl**)provider)->GetObjectByName)(provider, FixedStrTemp(a2))
+                       ? ((char* (*)(void*, const FixedStrTemp&))(*(const NiAVObject_vtbl**)provider)->GetObjectByName)(provider, FixedStrTemp(boneName))
                        : nullptr;
 
     if (!target) {
         return;
     }
 
-    if (!a3) {
-        Struct_1408f9fd0_v13* v13 = (Struct_1408f9fd0_v13*)this->cameraStates[6];
+    if (!instantMode) {
+        Struct_1408f9fd0_v13* transitionState = (Struct_1408f9fd0_v13*)this->cameraStates[6];
         RefObj_1408f9fd0* thirdPersonState = (RefObj_1408f9fd0*)this->cameraStates[8];  // src: GUESS (confidence: high)
         ThirdPersonState_SetAnimatedBone((char*)thirdPersonState, target, 0);
         RefPtr_1408f9fd0 guard(thirdPersonState);
-        PlayerCameraTransitionState_SetTargets((char*)v13, (char**)&this->currentState, (char**)&guard.p, iAnimatedTransitionMillis_Camera, 0);
-        v13->unk3C = 0x100;
+        PlayerCameraTransitionState_SetTargets((char*)transitionState, (char**)&this->currentState, (char**)&guard.p, iAnimatedTransitionMillis_Camera, 0);
+        transitionState->unk3C = 0x100;
         ((TESCameraState*)thirdPersonState)->Begin();
         this->PushState(6);
         *(uint8_t*)&this->allowAutoVanityMode = 0;
     } else {
-        TESCameraState* v16 = this->currentState;
+        TESCameraState* activeState = this->currentState;
         bool ok = false;
-        if (v16) {
-            ok = v16->id >= 9u;
+        if (activeState) {
+            ok = activeState->id >= 9u;
         }
         if (ok) {
-            ThirdPersonState_SetAnimatedBone((char*)v16, target, 1);
+            ThirdPersonState_SetAnimatedBone((char*)activeState, target, 1);
         }
     }
 }
@@ -1704,13 +1706,14 @@ void* PlayerCamera::GetTargetPosition(void* out__p) {
 }
 
 // sub_1408f8eb0  name: PlayerCamera::SetSittingRotation  // src: FO4_PDB (PlayerCamera::SetSittingRotation; confidence: medium; stands at the same place in 1 paired function; size 1.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void PlayerCamera::SetSittingRotation(float b) {
     SKD_FN(1408f8eb0);
     char* a = (char*)this;
-    char* t1 = *(char**)(a + 0xb8);
-    if ((unsigned long long)(unsigned long long)(t1) == 0) {
+    char* cameraNode = *(char**)(a + 0xb8);
+    if ((unsigned long long)(unsigned long long)(cameraNode) == 0) {
         return;
     }
-    *(float*)(t1 + 0x68) = b;
+    *(float*)(cameraNode + 0x68) = b;
     return;
 }

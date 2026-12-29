@@ -45,6 +45,7 @@ unsigned int NiBSplineData::InsertControlPoints(const void* newData /* src: GUES
 }
 
 // sub_140f77110  name: NiBSplineData::GetValueDegree3  // src: FO4_PDB (order: between 140f76eb0 and 140f77460; position, no other candidate close, 1 direct neighbour paired; FO4 size 514, here 835)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // NiBSplineData: evaluates a B-spline curve of `a4` float channels at parameter a2. Looks up the basis
 // object (a5) to get the basis weights w[] and the active control-point span [first, last] for parameter t,
 // then accumulates  out[i] = sum_k w[k] * ctrl[(first + k) * a4 + a6 + i]  into the output a3.
@@ -56,9 +57,9 @@ void NiBSplineData::GetValueDegree3(float t /* src: GUESS (medium) */, float* ou
     NiBSplineBasis_float_3_Compute(basis, t, &first, &last);
     // control points are a float array owned by the object (offset 0x10)
     const float* src = (const float*)this->pafControlPoints + (unsigned long long)(channelCount * (unsigned)first) + channelOffset;
-    float w0 = basis[1];  // src: GUESS (medium)
+    float firstWeight = basis[1];  // src: GUESS (medium)
     for (unsigned i = 0; i < channelCount; i++)
-        out[i] = w0 * src[i];
+        out[i] = firstWeight * src[i];
     src += channelCount;
     if (first + 1 <= (int)last) {
         u64 spanCount = last - (first + 1) + 1;  // src: GUESS (medium)

@@ -54,8 +54,8 @@ __forceinline uint32_t zreceive(ZBuf* a, int n) {
 
 }  // namespace
 
-extern "C" int sub_1405a1040(Struct_1405a1040_a1* a1) {
-    ZBuf* a = (ZBuf*)a1;  // src: GUESS (low) bit reader state lives at the start of a1
+extern "C" int sub_1405a1040(Struct_1405a1040_a1* decoder /* src: GUESS (medium) */) {
+    ZBuf* a = (ZBuf*)decoder;  // src: GUESS (low) bit reader state lives at the start of decoder
     uint8_t len_codes[455];
     uint8_t lencodes[19];
     uint16_t z_codelength[1004];
@@ -88,7 +88,7 @@ extern "C" int sub_1405a1040(Struct_1405a1040_a1* a1) {
             a->num_bits -= s;
             c = b & 0x1FF;
         } else {
-            c = DecodeHuffmanSymbol_a7680(a1, z_codelength);
+            c = DecodeHuffmanSymbol_a7680(decoder, z_codelength);
         }
 
         if ((uint32_t)c > 18) {
@@ -120,9 +120,9 @@ extern "C" int sub_1405a1040(Struct_1405a1040_a1* a1) {
     }
 
     // Build the literal/length and distance Huffman tables into the output state.
-    if (!stbi_zhuffman_build(&a1->unk34, len_codes, hlit))
+    if (!stbi_zhuffman_build(&decoder->unk34, len_codes, hlit))
         return 0;
-    if (!stbi_zhuffman_build(&a1->unk818, len_codes + hlit, hdist))
+    if (!stbi_zhuffman_build(&decoder->unk818, len_codes + hlit, hdist))
         return 0;
     return 1;
 }

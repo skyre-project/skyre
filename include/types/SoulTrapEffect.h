@@ -64,7 +64,7 @@ struct SoulTrapEffect : public ActiveEffect {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long Update();                      // sub_1405e2a10
-    SKD_METHOD SoulTrapEffect* DeletingDtor(unsigned int a2);       // sub_1405e2b80
+    SKD_METHOD SoulTrapEffect* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1405e2b80
     static SKD_METHOD SoulTrapEffect* Instantiate(TESObjectREFR* initArg1 /* src: GUESS (low) */, MagicItem* initArg2 /* src: GUESS (low) */, long long initArg3 /* src: GUESS (low) */); // sub_1405e2820
     static SKD_METHOD unsigned int CheckTarget(void* args__p); // sub_1405e2900
 };

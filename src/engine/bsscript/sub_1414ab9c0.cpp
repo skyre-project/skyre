@@ -212,6 +212,7 @@ struct EntryPtr {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1414ab9c0(u64** tableOut /* src: GUESS (medium) */, BSMemStorage* aInput /* name src: FO4_PDB */, void* arSaveLoadInterface /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */) {
     unsigned int totalCount = 0;
     unsigned int tempCount;
@@ -323,7 +324,7 @@ extern "C" bool sub_1414ab9c0(u64** tableOut /* src: GUESS (medium) */, BSMemSto
                     if (vIdx >= varCount) {
                         if (ok && hasValidType) {
                             EntryObj* obj = new EntryObj();
-                            EntryPtr p1(obj);
+                            EntryPtr entryRef(obj);
                             {
                                 EntryPtr p2(obj);
                             }
@@ -345,7 +346,7 @@ extern "C" bool sub_1414ab9c0(u64** tableOut /* src: GUESS (medium) */, BSMemSto
                             obj->arrAlloc.cap = varIndices.alloc.cap;
                             varIndices.alloc.cap = tmpCap;
 
-                            BSTScrapHashMap_InsertOrAssign((char*)(table + 1), (unsigned long long*)&typeName.data, (volatile long**)&p1.p, &dummyOut);
+                            BSTScrapHashMap_InsertOrAssign((char*)(table + 1), (unsigned long long*)&typeName.data, (volatile long**)&entryRef.p, &dummyOut);
                         }
                         break;
                     }

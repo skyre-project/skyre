@@ -681,6 +681,7 @@ void LoadOrder::Destruct() {
 }
 
 // sub_1415f7f10  name: LoadOrder::LoadOrder  // src: GUESS (confidence: high) (sets object vtable at +0x00, builds child UI widgets and listeners, returns self; folder constructor)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1415f7f10: LoadOrder constructor
 LoadOrder* LoadOrder::Construct() {
     SKD_FN(1415f7f10);
@@ -713,27 +714,27 @@ LoadOrder* LoadOrder::Construct() {
     this->unk78 = obj78;
 
     if ((int)obj78->unk9C != 1) {
-        DebugText* d8 = obj78->debugText;  // src: GUESS (low)
-        if (d8)
-            GRefCountNTSImpl_Release(d8);
+        DebugText* priorText = obj78->debugText;  // src: GUESS (low)
+        if (priorText)
+            GRefCountNTSImpl_Release(priorText);
         obj78->debugText = nullptr;
         obj78->unk9C = 1;
     }
 
     obj78 = this->unk78;
     if (obj78->fontSize != kFloat_57) {
-        DebugText* d8 = obj78->debugText;
-        if (d8)
-            GRefCountNTSImpl_Release(d8);
+        DebugText* priorText = obj78->debugText;
+        if (priorText)
+            GRefCountNTSImpl_Release(priorText);
         obj78->debugText = nullptr;
         obj78->fontSize = 57.0f;
     }
 
     obj78 = this->unk78;
     if ((char)obj78->unkE0 != 0) {
-        DebugText* d8 = obj78->debugText;
-        if (d8)
-            GRefCountNTSImpl_Release(d8);
+        DebugText* priorText = obj78->debugText;
+        if (priorText)
+            GRefCountNTSImpl_Release(priorText);
         obj78->debugText = nullptr;
         obj78->unkE0 = 0;
     }

@@ -11,10 +11,10 @@ extern "C" int DAT_14333acb0;
 
 // sub_1410b1b30  name: bhkHeightFieldShape::~bhkHeightFieldShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkHeightFieldShape, by order between named slots)
 // sub_1410b1b30: call sub_1410ec530(p); if (flags & 1) sub_1415a743c(p, 0x28); return p
-bhkHeightFieldShape* bhkHeightFieldShape::DeletingDtor(unsigned int a2) {
+bhkHeightFieldShape* bhkHeightFieldShape::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1410b1b30);
     this->Destruct_1410ec530();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x28);
     return this;
 }

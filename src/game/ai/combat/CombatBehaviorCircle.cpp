@@ -335,6 +335,7 @@ void CombatBehaviorCircle::Enter() {
 }
 
 // sub_1408850a0  name: CombatBehaviorCircle::Update  // src: FO4_PDB (order: between 140884a10 and 1408854b0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 810, here 862)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructs sub_1408850a0 (0x1408850a0): updates pathing/movement state and checks target/goal distances.
 void CombatBehaviorCircle::Update() {
     SKD_FN(1408850a0);
@@ -361,49 +362,49 @@ void CombatBehaviorCircle::Update() {
         Struct_1408850a0_sub* sub = (Struct_1408850a0_sub*)((Struct_1408850a0_unk158*)tlsObj->unk158)->unk20;  // src: GUESS (low)
 
         RefPair pair1;
-        TESObjectREFR* p1;  // src: GUESS (confidence: medium) (read off the code: p1 -> TESObjectREFR)
-        unsigned h1;
+        TESObjectREFR* primaryRef;  // src: GUESS (confidence: medium) (read off the code: primaryRef -> TESObjectREFR)
+        unsigned primaryId;
         if (sub->unkC8 != 0) {
-            p1 = (TESObjectREFR*)sub->unkD0;
-            h1 = 0;
+            primaryRef = (TESObjectREFR*)sub->unkD0;
+            primaryId = 0;
         } else {
-            h1 = sub->unk28;
-            p1 = nullptr;
+            primaryId = sub->unk28;
+            primaryRef = nullptr;
         }
-        pair1.h = h1;
-        pair1.p = (char*)p1;
+        pair1.h = primaryId;
+        pair1.p = (char*)primaryRef;
 
-        HandleGuard g1;
-        if (h1 != 0) {
-            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&pair1.h, &g1.ref);
-            p1 = (TESObjectREFR*)g1.ref;
+        HandleGuard primaryGuard;
+        if (primaryId != 0) {
+            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&pair1.h, &primaryGuard.ref);
+            primaryRef = (TESObjectREFR*)primaryGuard.ref;
             tlsObj = (Struct_1408850a0_tlsObj*)tls_6a0_tls6a0;
         }
-        g1.ptr = (char*)p1;
+        primaryGuard.ptr = (char*)primaryRef;
 
         Struct_1408850a0_sub2* sub2 = (Struct_1408850a0_sub2*)((Struct_1408850a0_unk158*)tlsObj->unk158)->unk20;  // src: GUESS (low)
         RefPair pair2;
-        char* p2;
-        unsigned h2;
+        char* secondaryRef;
+        unsigned secondaryId;
         if (sub2->unkC8 != 0) {
-            p2 = (char*)sub2->unkD8;
-            h2 = 0;
+            secondaryRef = (char*)sub2->unkD8;
+            secondaryId = 0;
         } else {
-            h2 = sub2->unk2C;
-            p2 = nullptr;
+            secondaryId = sub2->unk2C;
+            secondaryRef = nullptr;
         }
-        pair2.h = h2;
-        pair2.p = p2;
+        pair2.h = secondaryId;
+        pair2.p = secondaryRef;
 
-        HandleGuard g2;
-        if (h2 != 0) {
-            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&pair2.h, &g2.ref);
-            p2 = g2.ref;
+        HandleGuard secondaryGuard;
+        if (secondaryId != 0) {
+            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&pair2.h, &secondaryGuard.ref);
+            secondaryRef = secondaryGuard.ref;
         }
-        g2.ptr = p2;
+        secondaryGuard.ptr = secondaryRef;
 
         // Distance between the two resolved refs, compared against a per-config reach.
-        float goalDist = CombatNavmeshSearchT_Distance((char*)p1, p2, fCombatAnticipateTime);  // src: GUESS (medium)
+        float goalDist = CombatNavmeshSearchT_Distance((char*)primaryRef, secondaryRef, fCombatAnticipateTime);  // src: GUESS (medium)
         Struct_1408850a0_cfg* cfg = (Struct_1408850a0_cfg*)((Struct_1408850a0_x20*)(((Struct_1408850a0_unk158_c*)(((Struct_1408850a0_tlsObj*)tls_6a0_tls6a0)->unk158))->unk20))->unk10;  // src: GUESS (low)
         float reachScale = cfg->unk1A0;  // src: GUESS (low)
         if (goalDist > fCombatCircleDistanceMax + cfg->unk19C) {
@@ -414,32 +415,32 @@ void CombatBehaviorCircle::Update() {
             if ((uint8_t)CombatPath_GetPathDestination(((Struct_1408850a0_ctx*)this)->unk00, &pt)) {
                 Struct_1408c85a0* sub3 = (Struct_1408c85a0*)((Struct_1408850a0_unk158_b*)(((Struct_1408850a0_tlsObj*)tls_6a0_tls6a0)->unk158))->unk20;  // src: GUESS (low)
                 RefPair pair3;
-                Struct_1408850a0_p3* p3;
-                unsigned h3;
+                Struct_1408850a0_p3* pointRef;
+                unsigned pointId;
                 if (sub3->unkC8 != 0) {
-                    p3 = (Struct_1408850a0_p3*)sub3->unkD8;
-                    h3 = 0;
+                    pointRef = (Struct_1408850a0_p3*)sub3->unkD8;
+                    pointId = 0;
                 } else {
-                    h3 = sub3->unk2C;
-                    p3 = nullptr;
+                    pointId = sub3->unk2C;
+                    pointRef = nullptr;
                 }
-                pair3.h = h3;
-                pair3.p = (char*)p3;
+                pair3.h = pointId;
+                pair3.p = (char*)pointRef;
 
-                HandleGuard g3;
-                if (h3 != 0) {
-                    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&pair3.h, &g3.ref);
-                    p3 = (Struct_1408850a0_p3*)g3.ref;
-                    g3.ptr = (char*)p3;
+                HandleGuard pointGuard;
+                if (pointId != 0) {
+                    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&pair3.h, &pointGuard.ref);
+                    pointRef = (Struct_1408850a0_p3*)pointGuard.ref;
+                    pointGuard.ptr = (char*)pointRef;
                 } else {
-                    g3.ptr = (char*)p3;
+                    pointGuard.ptr = (char*)pointRef;
                 }
 
                 // Squared-distance test against the target point, with threshold scaled by reach.
                 float threshold = fCombatCircleMinDistanceMult * reachScale;  // src: GUESS (medium)
-                float dz = p3->unk5C - pt.z;  // src: GUESS (medium)
-                float dy = p3->unk58 - pt.y;  // src: GUESS (medium)
-                float dx = p3->unk54 - pt.x;  // src: GUESS (medium)
+                float dz = pointRef->unk5C - pt.z;  // src: GUESS (medium)
+                float dy = pointRef->unk58 - pt.y;  // src: GUESS (medium)
+                float dx = pointRef->unk54 - pt.x;  // src: GUESS (medium)
                 if (dx * dx + dy * dy + dz * dz < threshold * threshold) {
                     CombatPath_Stop((long long*)((Struct_1408850a0_ctx*)this)->unk00);
                     ((void (*)(char* a))CombatBehaviorThread_Ascend)(tls_6a0_tls6a0);

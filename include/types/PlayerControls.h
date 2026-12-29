@@ -96,9 +96,9 @@ struct PlayerControls : public BSTEventSinkT<InputEvent*>, public BSTEventSinkT<
     SKD_METHOD BSEventNotifyControl ProcessEvent(void** inputEvents /* src: GUESS (medium) */); // sub_1407ad900
     SKD_METHOD BSEventNotifyControl ProcessEvent(MenuOpenCloseEvent* event /* src: GUESS (medium) */);           // sub_1407ade90
     SKD_METHOD BSEventNotifyControl ProcessEvent(char* ctx /* src: GUESS (low) */);      // sub_1407adfc0
-    SKD_METHOD void* UpdateHandlerList(char* a2 /* src: GUESS (medium) handler pointer being removed or appended */); // sub_1407af3e0
+    SKD_METHOD void* UpdateHandlerList(char* inputHandler /* src: GUESS (medium) handler pointer being removed or appended */); // sub_1407af3e0
     SKD_METHOD void UnregisterHandlers();               // sub_1407b1000
-    SKD_METHOD PlayerControls* DeletingDtor(unsigned int a2);       // sub_1407b1c40
+    SKD_METHOD PlayerControls* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1407b1c40
     SKD_METHOD BSEventNotifyControl ProcessEvent(TESFurnitureEvent* entry /* src: GUESS (low) */);           // sub_1407ae010
     SKD_METHOD bool IsFirstPersonViewAllowed();         // sub_1407ae030
     SKD_METHOD char ResetCastingState();                // sub_1407aea30
@@ -123,7 +123,7 @@ struct PlayerControls : public BSTEventSinkT<InputEvent*>, public BSTEventSinkT<
     SKD_METHOD float GetLerpGraphValue(int useAltPairs /* src: GUESS (medium) */, float x /* src: GUESS (medium) */); // sub_1407ae280
     SKD_METHOD void SetupHeldStatesForForceRelease();   // sub_1407ae8b0
     SKD_METHOD bool ShouldProcessPlayerInput();         // sub_1407b0010
-    SKD_METHOD void NotifyHandlers(InputEvent* a2);     // sub_1407b0130
+    SKD_METHOD void NotifyHandlers(InputEvent* inputEvent /* src: GUESS (high) */);     // sub_1407b0130
     SKD_METHOD unsigned char IsActivateDisabled();      // sub_1407ae170
     SKD_METHOD void ResetLerpGraph(int graphID /* src: FO4_PDB */); // sub_1407ae190
     SKD_METHOD float GetLookHandlerSpeed();             // sub_1407ae110

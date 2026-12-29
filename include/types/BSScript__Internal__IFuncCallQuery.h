@@ -38,7 +38,7 @@ struct BSScript__Internal__IFuncCallQuery : public BSIntrusiveRefCounted {
     SKD_METHOD BSScript__Internal__IFuncCallQuery* Destruct_1414c8960(char freeFlag /* src: GUESS (medium) */); // sub_1414c8960
     SKD_METHOD __int64 PreSave(char* obj /* src: GUESS (low) */); // sub_1414dd760
     SKD_METHOD bool SerializeEventMessage(BSMemStorage* stream /* src: GUESS (high) */, char* ctx /* src: GUESS (high) */); // sub_1414dd8f0
-    static SKD_METHOD bool ReadQuery(SkyrimScript__Store* skyrimScriptStore, BSScript__IVMSaveLoadInterface* saveLoadInterface, BSScript__IVirtualMachine* scriptIVirtualMachine, bool* a4, void* a5__p); // sub_1414ddbb0
+    static SKD_METHOD bool ReadQuery(SkyrimScript__Store* skyrimScriptStore, BSScript__IVMSaveLoadInterface* saveLoadInterface, BSScript__IVirtualMachine* scriptIVirtualMachine, bool* isTypeFound /* src: GUESS (medium) */, void* a5__p); // sub_1414ddbb0
 };
 
 static_assert(sizeof(BSScript__Internal__IFuncCallQuery) == 0x10, "BSScript__Internal__IFuncCallQuery layout");

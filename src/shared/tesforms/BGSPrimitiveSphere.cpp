@@ -63,23 +63,24 @@ BGSPrimitiveSphere* BGSPrimitiveSphere::DeletingDtor(unsigned int flags /* src: 
 }
 
 // sub_1402137f0  name: BGSPrimitiveSphere::IsInside  // src: LE_MAP (?IsInside@BGSPrimitiveSphere@@UBE_NABVNiPoint3@@@Z, matched by vtable slot 0x3 of BGSPrimitiveSphere)
-// sub_1402137f0: returns true if squared radius at a1+0xC exceeds squared length of 3D vector a2
-bool BGSPrimitiveSphere::IsInside_1402137f0(const float* a2) {
+// sub_1402137f0: returns true if squared radius at a1+0xC exceeds squared length of 3D vector point
+bool BGSPrimitiveSphere::IsInside_1402137f0(const float* point /* src: GUESS (high) */) {
     SKD_FN(1402137f0);
     float r = this->sphereRadius;
-    float x = a2[0];
-    float y = a2[1];
-    float z = a2[2];
+    float x = point[0];
+    float y = point[1];
+    float z = point[2];
     return (r * r) > (x * x + y * y + z * z);
 }
 
 // sub_140213cb0  name: BGSPrimitiveSphere::SetRadii  // src: LE_MAP (?SetRadii@BGSPrimitiveSphere@@UAEXAAVNiPoint3@@@Z, matched by vtable slot 0x2 of BGSPrimitiveSphere)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140213cb0: sets floats at +0x14, +0x10, +0xC to fabsf(*a2)
 void BGSPrimitiveSphere::SetRadii_140213cb0(const float* radius /* src: GUESS (medium) */) {
     SKD_FN(140213cb0);
-    float* a1 = (float*)this;
+    float* radii = (float*)this;
     float v = fabsf(*radius);
-    a1[5] = v;
-    a1[4] = v;
-    a1[3] = v;
+    radii[5] = v;
+    radii[4] = v;
+    radii[3] = v;
 }

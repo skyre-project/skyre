@@ -17,6 +17,6 @@ struct NiTCBFloatKey {
     static SKD_METHOD void Interpolate(float passthrough /* src: GUESS (low) */, float* inA /* src: GUESS (low) */, float* inB /* src: GUESS (low) */, float* out /* src: GUESS (medium) */); // sub_140f94550
     static SKD_METHOD bool Equal(float* recordA /* src: GUESS (medium) */, float* recordB /* src: GUESS (medium) */); // sub_140f94590
     static SKD_METHOD void FillDerivedVals(void* keys__p, unsigned int count, unsigned char /*stride*/); // sub_140f94600
-    static SKD_METHOD void CalculateDVals(float* a1, float a2, float a3, float a4, float a5); // sub_140f94710
+    static SKD_METHOD void CalculateDVals(float* keyData /* src: GUESS (medium) */, float prevValue /* src: GUESS (medium) */, float nextValue /* src: GUESS (medium) */, float prevSpan /* src: GUESS (medium) */, float nextSpan /* src: GUESS (medium) */); // sub_140f94710
     static SKD_METHOD void* CreateArray(unsigned int elementCount /* src: GUESS (high) */); // sub_140f94270
 };

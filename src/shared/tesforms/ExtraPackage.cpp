@@ -23,16 +23,17 @@ void* ExtraPackage::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
 }
 
 // sub_1401819e0  name: ExtraPackage::ExtraPackage  // src: GUESS (confidence: high) (sets vtable, zeroes fields at +0x08/+0x10, initializes flags; source comment says default constructo)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1401819e0: ExtraPackage default constructor
 void* ExtraPackage::Construct_1401819e0() {
     SKD_FN(1401819e0);
-    void* a1 = (void*)this;
-    ExtraPackage* p = (ExtraPackage*)a1;
+    void* extra = (void*)this;
+    ExtraPackage* p = (ExtraPackage*)extra;
     *reinterpret_cast<void**>(p) = vtbl_1417ed3d0;
     p->next = 0;
     p->package = 0;
     p->index = BSUntypedPointerHandle_16_10_hNull;
     p->target |= 0xFFFFu;
     *(uint8_t*)&p->actionComplete &= 0xF8u;
-    return a1;
+    return extra;
 }

@@ -928,16 +928,17 @@ unsigned int CombatBehaviorThread::Load(BGSLoadGameBuffer* apLoadGameBuffer /* n
 }
 
 // sub_140873750  name: CombatBehaviorThread::LoadGame  // src: LE_MAP (?LoadGame@CombatBehaviorThread@@IAEXPAVBGSLoadFormBuffer@@@Z, matched by unique string "Could not find child node '%s' of node '%s'")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140873750: Deserializes node header fields and child node references from stream
 void CombatBehaviorThread::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (high) */) {
     SKD_FN(140873750);
     CombatBehaviorThread* self /* src: GUESS (medium) */ = this;
     BGSLoadGameBuffer_LoadDataEndian(stream, ((uint8_t*)&self->threadID), 4u, 4u);
-    unsigned* field148 = (unsigned*)((uint8_t*)&self->status);  // src: GUESS (low) header flags word
-    BGSLoadGameBuffer_LoadDataEndian(stream, field148, 4u, 4u);
+    unsigned* statusWord = (unsigned*)((uint8_t*)&self->status);  // src: GUESS (low) header flags word
+    BGSLoadGameBuffer_LoadDataEndian(stream, statusWord, 4u, 4u);
     BGSLoadGameBuffer_LoadDataEndian(stream, (uint32_t*)&self->state, 4u, 4u);
-    unsigned* field150 = (uint32_t*)&self->flags;  // src: GUESS (low) header flags word
-    BGSLoadGameBuffer_LoadDataEndian(stream, field150, 4u, 4u);
+    unsigned* flagWord = (uint32_t*)&self->flags;  // src: GUESS (low) header flags word
+    BGSLoadGameBuffer_LoadDataEndian(stream, flagWord, 4u, 4u);
 
     unsigned saved14c = (*(uint32_t*)&self->state);
     unsigned childCount = stream->ReadVarCount();  // src: GUESS (medium) count read from stream
@@ -1022,11 +1023,11 @@ void CombatBehaviorThread::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (hig
 
     unsigned count118 = self->stackFrames.size;  // src: GUESS (low)
     if (count118 != childCount) {
-        if (*field148 <= 1u)
-            *field148 = 1;
-        if (*(unsigned char*)field150 & 1) {
-            unsigned flags = *field150 & 0xfffffffe;  // src: GUESS (low)
-            *field150 = flags;
+        if (*statusWord <= 1u)
+            *statusWord = 1;
+        if (*(unsigned char*)flagWord & 1) {
+            unsigned flags = *flagWord & 0xfffffffe;  // src: GUESS (low)
+            *flagWord = flags;
             if (((flags >> 1) & 1) == 0) {
                 CombatBehaviorController_QueueThread((char*)self->controller, (long long)self);
                 count118 = self->stackFrames.size;
@@ -1046,6 +1047,7 @@ void CombatBehaviorThread::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (hig
 }
 
 // sub_140875d90  name: CombatBehaviorContextAcquireObject::Enter  // src: FO4_PDB (?Enter@CombatBehaviorContextAcquireObject@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 11.4, gap 5.8)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140875d90: checks target actor state, scatter-table timers, and distance to trigger a state reset on TLS +0x6a0
 // static
 void CombatBehaviorThread::ValidateCombatTarget() {
@@ -1053,9 +1055,9 @@ void CombatBehaviorThread::ValidateCombatTarget() {
     Struct_140882010* tlsSys = (Struct_140882010*)tls_6a0;  // src: GUESS (medium)
     char* mgr1 = ((Struct_140875d90_unk158*)tlsSys->unk158)->unk20;  // src: GUESS (medium)
 
-    HandlePair hp1 = GetHandle1((CombatController*)mgr1);
-    RefGuard g1(hp1);
-    Actor* target = (Actor*)(g1.ptr);  // src: GUESS (medium)
+    HandlePair targetHandle = GetHandle1((CombatController*)mgr1);
+    RefGuard targetGuard(targetHandle);
+    Actor* target = (Actor*)(targetGuard.ptr);  // src: GUESS (medium)
 
     TESRace* raceForm = (TESRace*)(*(void**)&target->race);  // src: GUESS (low)
     if (!TESRace_QCanUseWeapons(raceForm) ||
@@ -1134,9 +1136,9 @@ found_2:
         Opaque_140875d90_mgr3* mgr3 = (Opaque_140875d90_mgr3*)((Struct_140875d90_unk158_b*)(((Struct_140875d90_tls_6a0*)tls_6a0)->unk158))->unk20;  // src: GUESS (medium)
         bool outOfRange;  // src: GUESS (medium)
         {
-            HandlePair hp2 = GetHandle2((CombatController*)mgr3);
-            RefGuard g2(hp2);
-            Actor* otherRef = (Actor*)(g2.ptr);  // src: GUESS (medium)
+            HandlePair otherHandle = GetHandle2((CombatController*)mgr3);
+            RefGuard otherGuard(otherHandle);
+            Actor* otherRef = (Actor*)(otherGuard.ptr);  // src: GUESS (medium)
 
             if (CombatUtilities_IsActorUsingUnarmed(target)) {
                 outOfRange = true;
@@ -1324,6 +1326,7 @@ void CombatBehaviorThread::UpdateCurrentTargetState() {
 }
 
 // sub_1408d1150  name: CombatBehaviorCastShout::Enter  // src: LE_MAP (?Enter@CombatBehaviorCastShout@@QAEXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.6, 4.2 above the next one)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1408d1150: validates actor/target state from TLS +0x6a0, computes clamped float param, and triggers fallback cleanup on failure.
 // static
 void CombatBehaviorThread::Update() {
@@ -1332,25 +1335,25 @@ void CombatBehaviorThread::Update() {
     Struct_1408d1150_tlsSlot* tlsSlot = (Struct_1408d1150_tlsSlot*)tlsBase[(_tls_index)];  // src: GUESS (medium)
     Opaque_1408d1150_curObj* tlsObj = (Opaque_1408d1150_curObj*)tlsSlot->unk6A0;  // src: GUESS (medium)
 
-    HandleEntry e1 = GetHandleEntry((Struct_1408731b0_GetHandleEntry_tlsObj*)tlsObj);  // src: GUESS (medium)
-    RefPair g1(e1);  // src: GUESS (medium)
+    HandleEntry ownerEntry = GetHandleEntry((Struct_1408731b0_GetHandleEntry_tlsObj*)tlsObj);  // src: GUESS (medium)
+    RefPair ownerGuard(ownerEntry);  // src: GUESS (medium)
 
-    if (Actor_CanSpeakVoiceLine(g1.ptr)) {
+    if (Actor_CanSpeakVoiceLine(ownerGuard.ptr)) {
         ArraySlice slice = *(ArraySlice*)(tlsSlot->unk6A0)->unk128;  // src: GUESS (medium)
         CombatBehaviorTreeNodeObjectBase* target = (CombatBehaviorTreeNodeObjectBase*)(slice.base ? (*slice.base + slice.offset) : nullptr);  // src: GUESS (medium)
 
         if (CombatBehaviorContextMagic_CheckRange((char*)target) && CombatBehaviorContextMagic_CheckDetection(target)) {
             unsigned char ok = 0;  // src: GUESS (medium)
             {
-                HandleEntry e2 = GetHandleEntry((Struct_1408731b0_GetHandleEntry_tlsObj*)tlsSlot->unk6A0);  // src: GUESS (medium)
-                RefPair g2(e2);  // src: GUESS (medium)
-                if (!sub_1406d9250(g2.ptr)) {
+                HandleEntry helperEntry = GetHandleEntry((Struct_1408731b0_GetHandleEntry_tlsObj*)tlsSlot->unk6A0);  // src: GUESS (medium)
+                RefPair helperGuard(helperEntry);  // src: GUESS (medium)
+                if (!sub_1406d9250(helperGuard.ptr)) {
                     ok = CombatBehaviorContextMagic_CheckStartCast(target);
                 }
             }
             if (ok) {
                 float val = fCombatMagicProjectileFiringArc;  // src: GUESS (low)
-                Actor* actor = (Actor*)(g1.ptr);  // src: GUESS (medium)
+                Actor* actor = (Actor*)(ownerGuard.ptr);  // src: GUESS (medium)
                 Struct_1408d1150_subObj* subObj = (Struct_1408d1150_subObj*)*(char**)&actor->race;  // src: GUESS (low)
                 if ((subObj->unk10A & 1) != 0) {
                     float f = Actor_GetHeadTrackConeAngle(actor);  // src: GUESS (low)
@@ -1539,16 +1542,17 @@ bool CombatBehaviorThread::CheckParent(void* target__p) {
 }
 
 // sub_140872ff0  name: CombatBehaviorThread::Descend  // src: FO4_PDB (CombatBehaviorThread::Descend; confidence: high; stands at the same place in 15 paired functions; size 0.9)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void CombatBehaviorThread::Descend(char* b) {
     SKD_FN(140872ff0);
     char* a = (char*)this;
-    char* t1 = *(char**)(a + 0x138);
-    if ((unsigned long long)(unsigned long long)(t1) == 0) {
+    char* currentNode = *(char**)(a + 0x138);
+    if ((unsigned long long)(unsigned long long)(currentNode) == 0) {
         return;
     }
-    char* t2 = *(char**)(t1 + 0x18);
-    char* t3 = *(char**)(t2 + ((long long)((unsigned long long)((unsigned int)(unsigned long long)(b)))) * 8);
-    *(char**)(a + 0x138) = t3;
+    char* children = *(char**)(currentNode + 0x18);
+    char* nextNode = *(char**)(children + ((long long)((unsigned long long)((unsigned int)(unsigned long long)(b)))) * 8);
+    *(char**)(a + 0x138) = nextNode;
     *(unsigned int*)(a + 0x14c) = 0x2u;
     return;
 }

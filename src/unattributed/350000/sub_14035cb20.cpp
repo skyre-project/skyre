@@ -20,10 +20,10 @@ extern "C" char DAT_1420de278[];
 extern "C" char DAT_1420df628[];
 extern "C" float DAT_1417e2820;
 
-extern "C" char sub_14035cb20(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* refr /* src: GUESS (medium) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unusedArg /* src: GUESS (low) */, int* off /* src: GUESS (medium) */) {
+extern "C" char sub_14035cb20(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* refr /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unusedArg /* src: GUESS (low) */, int* off /* src: GUESS (medium) */) {
     int parsed[6];  // src: GUESS (low) parse output; [0] holds a success flag
     parsed[0] = 0;
-    bool ok = Script_ParseParameters(self, (char*)data, off, refr, a4, a5, ctx, parsed);  // src: GUESS (low)
+    bool ok = Script_ParseParameters(self, (char*)data, off, refr, secondRef, scriptObj, ctx, parsed);  // src: GUESS (low)
     if (!ok)
         return ok;  // src: GUESS (low)
     if (refr) {

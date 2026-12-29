@@ -169,7 +169,7 @@ struct bhkWorld : public bhkSerializable {
     unsigned char _pad_C708[0x8];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkWorld* Construct(char* a2);           // sub_141048b60
+    SKD_METHOD bhkWorld* Construct(char* worldCinfo /* src: GUESS (medium) */);           // sub_141048b60
     SKD_METHOD void Destruct();                         // sub_141048e80
     SKD_METHOD void ProcessBatchAdds(char mode /* src: GUESS (medium) */, long long payload /* src: GUESS (low) */); // sub_14104dfe0
     SKD_METHOD __int64 Teardown();                      // sub_14104e760
@@ -177,7 +177,7 @@ struct bhkWorld : public bhkSerializable {
     SKD_METHOD void ProcessDeferredQueue(void* reservedArg2 /* src: GUESS (low) */, void* reservedArg3 /* src: GUESS (low) */, BSLightingShaderProperty* queueArg /* src: GUESS (low) */); // sub_14104ea60
     SKD_METHOD void FlushPendingRemovals();             // sub_14104eca0
     SKD_METHOD bool RemoveEntity(void* entry__p);       // sub_14104f7f0
-    SKD_METHOD bhkWorld* DeletingDtor(unsigned int a2);         // sub_141051590
+    SKD_METHOD bhkWorld* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);         // sub_141051590
     SKD_METHOD void Add(hkpWorldObject* entity /* src: GUESS (medium) */);              // sub_141049c00
     SKD_METHOD void SetOrigin(float* vec /* src: GUESS (high) */);  // sub_141049300
     SKD_METHOD void Add(hkpConstraintInstance* obj /* src: GUESS (medium) */);           // sub_141049ef0
@@ -199,7 +199,7 @@ struct bhkWorld : public bhkSerializable {
     static SKD_METHOD char RemoveObjects(NiAVObject* self_14104ca70, unsigned char b /* src: GUESS (medium) */, unsigned char force /* src: GUESS (medium) */); // sub_14104ca70
     static SKD_METHOD bool SetMotion(NiAVObject* self, int value /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (medium) */, char force /* src: GUESS (medium) */, unsigned char extra /* src: GUESS (medium) */); // sub_14104cb90
     static SKD_METHOD bool SetDisabled(NiAVObject* self_14104d300, unsigned char value, unsigned char flag, char force); // sub_14104d300
-    static SKD_METHOD bool DoObjects(NiAVObject* self, void* p2 /* src: GUESS (low) */, void* p3 /* src: GUESS (low) */); // sub_14104d6b0
+    static SKD_METHOD bool DoObjects(NiAVObject* self, void* recordData /* src: GUESS (low) */, void* callback /* src: GUESS (low) */); // sub_14104d6b0
     SKD_METHOD char* GetGravity();                      // sub_141049b50
     SKD_METHOD hkReferencedObject* GetWorld1_14104b470(); // sub_14104b470
     SKD_METHOD hkReferencedObject* GetWorld2_14104b480(); // sub_14104b480

@@ -64,18 +64,19 @@ BSImagespaceShaderHDRDownSample16LightAdapt* BSImagespaceShaderHDRDownSample16Li
 }
 
 // sub_14150a220  name: BSImagespaceShaderHDRDownSample16LightAdapt::GetShaderMacros  // src: COMMONLIB (by vtable slot, confidence: high: slot 0xd of BSImagespaceShader; the name our header has for it from CommonLib)
-// Populates shader macro definitions for downsample/downadapt/lum into out-buffer a2.
-void** BSImagespaceShaderHDRDownSample16LightAdapt::GetShaderMacros_14150a220(void** a2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+// Populates shader macro definitions for downsample/downadapt/lum into out-buffer macroTable.
+void** BSImagespaceShaderHDRDownSample16LightAdapt::GetShaderMacros_14150a220(void** macroTable /* src: GUESS (high) */) {
     SKD_FN(14150a220);
-    void* a1 = (void*)this;
-    (void)a1;
-    a2[0] = "DOWNSAMPLE";
-    a2[1] = str_16_2;
-    a2[2] = "DOWNADAPT";
-    a2[3] = str_Empty_19;
-    a2[4] = "LUM";
-    a2[5] = str_Empty_19;
-    a2[6] = nullptr;
-    a2[7] = nullptr;
-    return a2;
+    void* owner = (void*)this;
+    (void)owner;
+    macroTable[0] = "DOWNSAMPLE";
+    macroTable[1] = str_16_2;
+    macroTable[2] = "DOWNADAPT";
+    macroTable[3] = str_Empty_19;
+    macroTable[4] = "LUM";
+    macroTable[5] = str_Empty_19;
+    macroTable[6] = nullptr;
+    macroTable[7] = nullptr;
+    return macroTable;
 }

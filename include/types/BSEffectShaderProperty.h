@@ -153,7 +153,7 @@ struct BSEffectShaderProperty : public BSShaderProperty {
     static SKD_METHOD BSEffectShaderProperty* CreateObject(); // sub_141529900
     static SKD_METHOD int SetBaseColorAlphaRecurse(BSFadeNode* self /* src: GUESS (low) */, float value /* src: GUESS (medium) */); // sub_14152a290
     SKD_METHOD uint32_t DetermineTechniqueID(BSGeometry* object /* src: GUESS (low) */, NiAlphaProperty* alphaProp /* src: GUESS (medium) */); // sub_14152a2b0
-    SKD_METHOD void* CopyMembers_141529390(BSEffectShaderProperty* dest /* src: GUESS (medium) */, NiCloningProcess* arg3 /* src: GUESS (low) */); // sub_141529390
+    SKD_METHOD void* CopyMembers_141529390(BSEffectShaderProperty* dest /* src: GUESS (medium) */, NiCloningProcess* cloningProcess /* src: GUESS (low) */); // sub_141529390
     static SKD_METHOD BSEffectShaderProperty* Create(); // sub_14152a910
     static SKD_METHOD __int64 SetBaseColorRecurse(__int64 self /* src: GUESS (low) (folder name suggests BSEffectShaderProperty) */, long long value /* src: GUESS (medium) (copied and passed by address) */); // sub_14152a270
     SKD_METHOD unsigned int UpdateMaterialDataRecursive(void* src__p); // sub_14152aa80

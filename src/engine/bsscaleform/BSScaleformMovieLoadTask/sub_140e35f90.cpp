@@ -30,16 +30,17 @@ struct SkyEnt {
 // BSScaleform::ParseFloat
 extern "C" long long BSScaleform_ParseFloat(float* out, long long a, long long b);  // 140e36e10
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_140e35f90(long long unusedCtx /* src: GUESS (low) */, SkyArr* targets /* src: GUESS (medium) */, SkyArr* entries /* src: GUESS (medium) */) {
     u64 i = 0;  // src: GUESS (high) loop index over targets
     SkyEnt* ents = (SkyEnt*)entries->data;  // src: GUESS (low)
     long long ret = 0;
     if (ents[0].type != 2 || (ret = 1, entries->count >= 2)) {
         if (ents[ret].type == 3) {
-            long long arg2 = ents[ret].p16;  // src: GUESS (medium) callee's second argument
-            long long arg1 = ents[ret].p8;  // src: GUESS (medium) callee's first argument
+            long long textEnd = ents[ret].p16;  // src: GUESS (medium) callee's second argument
+            long long textBegin = ents[ret].p8;  // src: GUESS (medium) callee's first argument
             float scale = 0.0f;  // src: GUESS (medium) callee output, scales the short
-            ret = BSScaleform_ParseFloat(&scale, arg1, arg2);  // src: GUESS (low)
+            ret = BSScaleform_ParseFloat(&scale, textBegin, textEnd);  // src: GUESS (low)
             if (scale != 0.0f) {
                 if (targets->count) {
                     int scaledShort = scale * 20.0f;  // src: GUESS (medium) value written to +0x3C

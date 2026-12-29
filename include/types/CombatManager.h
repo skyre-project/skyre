@@ -22,7 +22,7 @@ struct CombatManager {
     SKD_METHOD void* AddCombatant(Actor* actor /* src: GUESS (high) */, Actor* checkParam /* src: GUESS (low) */); // sub_140852060
     SKD_METHOD long long* AddGroupMember(Actor* self /* src: GUESS (high) */, void* key /* src: GUESS (medium) */); // sub_1408521a0
     SKD_METHOD void StopCombatWithActor(TESObjectREFR* apActor /* name src: FO4_PDB */); // sub_1408522a0
-    SKD_METHOD bool GetWanttoHelpGroup(Actor* a2, Actor* a3); // sub_140852560
+    SKD_METHOD bool GetWanttoHelpGroup(Actor* actor /* src: GUESS (medium) */, Actor* groupOwner /* src: GUESS (medium) */); // sub_140852560
     SKD_METHOD bool GetWantToHelpTarget(Actor* filter /* src: GUESS (low) */, Actor* actor /* src: GUESS (medium) */); // sub_140852730
     SKD_METHOD bool GetHostileToActorsTargets(Actor* obj, Actor* owner /* src: GUESS (medium) */); // sub_140852840
     SKD_METHOD void NotifyCombatGroupAddedMember(Struct_140818d00* a, Actor* b); // sub_140852b90

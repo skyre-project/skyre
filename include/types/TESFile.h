@@ -123,11 +123,11 @@ struct TESFile {
     SKD_METHOD char FindForm(TESForm* target /* src: GUESS (medium) */);           // sub_1401ccd50
     SKD_METHOD void StartAndEndGroupsForForm(TESForm* reader /* src: GUESS (low) */); // sub_1401ccf10
     SKD_METHOD bool TESRewindChunk();                   // sub_1401cd390
-    SKD_METHOD void ClearChunkStateIfNoForm(char a2 /* src: GUESS (low) */); // sub_1401cd780
+    SKD_METHOD void ClearChunkStateIfNoForm(char skipChunkHeader /* src: GUESS (low) */); // sub_1401cd780
     SKD_METHOD unsigned long long GetFormAtOffset(ptrdiff_t offset /* src: GUESS (medium) */);       // sub_1401cdb10
     SKD_METHOD unsigned CopyCurrentFormToBuffer(char* dst /* src: GUESS (medium) */, unsigned maxSize /* src: GUESS (medium) */); // sub_1401cdb50
     SKD_METHOD char SetFilename(const char* name /* src: GUESS (medium) */); // sub_1401cdf40
-    SKD_METHOD int StartForm(TESForm* record /* src: GUESS (high) (record block read at 0x10, 0x14, 0x1a) */, Opaque_1401ce010_a3* a3, Opaque_1401ce010_a4* a4);     // sub_1401ce010
+    SKD_METHOD int StartForm(TESForm* record /* src: GUESS (high) (record block read at 0x10, 0x14, 0x1a) */, Opaque_1401ce010_a3* startGroup /* src: GUESS (medium) */, Opaque_1401ce010_a4* endGroup /* src: GUESS (medium) */);     // sub_1401ce010
     SKD_METHOD unsigned long long LoadForm(TESForm* form /* src: GUESS (medium) */);           // sub_1401ce0d0
     SKD_METHOD int CloseForm();                         // sub_1401ce2d0
     SKD_METHOD bool ReadRecordHeader(Struct_1401cac40* buf /* src: GUESS (high) */, unsigned flags /* src: GUESS (low) */); // sub_1401ce330
@@ -219,7 +219,7 @@ struct TESFile {
     SKD_METHOD void AddMaster(const char* path /* src: GUESS (medium) */); // sub_1401cbd60
     SKD_METHOD void* OpenGroup(void* payload__p);       // sub_1401ccb40
     static SKD_METHOD void SetTypeForTransientFormID(unsigned key /* src: GUESS (medium) */, TESFile* file /* src: GUESS (medium) */); // sub_1401cff50
-    SKD_METHOD int AddChunk(int a2, void* a3, unsigned a4); // sub_1401ce180
+    SKD_METHOD int AddChunk(int chunkId /* src: GUESS (medium) */, void* chunkData /* src: GUESS (medium) */, unsigned dataSize /* src: GUESS (medium) */); // sub_1401ce180
     SKD_METHOD TESFile* GetMasterByIndex(unsigned n);   // sub_1401cbc90
     SKD_METHOD unsigned int GetMasterCount();           // sub_1401cbd00
     SKD_METHOD unsigned int GetCompileIndex();          // sub_1401cc6b0

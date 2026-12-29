@@ -77,6 +77,7 @@ struct RefGuard {
 extern "C" void AITimer_SaveGame(float* self, BGSSaveGameBuffer* stream);  // 140736e90
 
 // sub_1408a0ec0  name: CombatBehaviorHide::Update  // src: LE_MAP (?Update@CombatBehaviorHide@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408a0ec0: updates combat target distance/timer state and triggers path/combat refresh
 void CombatBehaviorHide::Update() {
     SKD_FN(1408a0ec0);
@@ -100,19 +101,19 @@ void CombatBehaviorHide::Update() {
             target1 = nullptr;
         }
 
-        HandleOrPtr hp1;  // src: GUESS (medium)
-        hp1.handle = handle1;
-        hp1.ptr = (char*)target1;
+        HandleOrPtr firstPair;  // src: GUESS (medium)
+        firstPair.handle = handle1;
+        firstPair.ptr = (char*)target1;
 
-        RefGuard g1;  // src: GUESS (medium)
-        g1.ref = nullptr;
+        RefGuard firstGuard;  // src: GUESS (medium)
+        firstGuard.ref = nullptr;
         if (handle1 != 0) {
-            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp1.handle, &g1.ref);
-            target1 = (Character*)g1.ref;
-            g1.ptr = g1.ref;
+            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&firstPair.handle, &firstGuard.ref);
+            target1 = (Character*)firstGuard.ref;
+            firstGuard.ptr = firstGuard.ref;
             combatMgr = (Struct_140898650*)combat_tls6a0;
         } else {
-            g1.ptr = (char*)target1;
+            firstGuard.ptr = (char*)target1;
         }
 
         CombatBehaviorContext* ctx2 = (CombatBehaviorContext*)((Struct_1408a0ec0_unk158*)combatMgr->unk158)->unk20;  // src: GUESS (medium)
@@ -126,18 +127,18 @@ void CombatBehaviorHide::Update() {
             target2 = nullptr;
         }
 
-        HandleOrPtr hp2;  // src: GUESS (medium)
-        hp2.handle = handle2;
-        hp2.ptr = target2;
+        HandleOrPtr secondPair;  // src: GUESS (medium)
+        secondPair.handle = handle2;
+        secondPair.ptr = target2;
 
-        RefGuard g2;  // src: GUESS (medium)
-        g2.ref = nullptr;
+        RefGuard secondGuard;  // src: GUESS (medium)
+        secondGuard.ref = nullptr;
         if (handle2 != 0) {
-            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp2.handle, &g2.ref);
-            target2 = g2.ref;
+            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&secondPair.handle, &secondGuard.ref);
+            target2 = secondGuard.ref;
             combatMgr = (Struct_140898650*)combat_tls6a0;
         }
-        g2.ptr = target2;
+        secondGuard.ptr = target2;
 
         Struct_1408a0ec0_targetInfo* targetInfo = (Struct_1408a0ec0_targetInfo*)((Struct_1408a0ec0_unk20*)(((Struct_1408a0ec0_unk158*)combatMgr->unk158)->unk20))->unk08;  // src: GUESS (low)
         if (target2 != nullptr) {

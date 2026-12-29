@@ -16,8 +16,8 @@ extern "C" unsigned char sub_140346ba0(void* list /* src: GUESS (low) list being
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void ClearLinkedList_46dd0(void* node /* src: GUESS (low) node being detached */, void* a2, long long);  // 140346dd0: ClearLinkedList
 
-extern "C" void sub_140347860(long long a1 /* src: GUESS (medium) owner object whose +0x50 slot holds the list head */) {
-    Struct_140347860_listHead* listHead = (Struct_140347860_listHead*)(a1 + 0x50);  // src: GUESS (medium) head slot of the list
+extern "C" void sub_140347860(long long base /* src: GUESS (medium) owner object whose +0x50 slot holds the list head */) {
+    Struct_140347860_listHead* listHead = (Struct_140347860_listHead*)(base + 0x50);  // src: GUESS (medium) head slot of the list
     if (listHead == 0)
         return;
     while (!sub_140346ba0(listHead)) {

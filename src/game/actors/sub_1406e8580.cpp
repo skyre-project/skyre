@@ -69,6 +69,7 @@ struct RefPtr {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char* sub_1406e8580(AIProcess* self /* src: GUESS (high) */, Struct_1406e8580_package* package /* src: GUESS (medium) */, bool skipResolve /* src: GUESS (medium) */) {
     // self+0x20 holds the package's current target ref
     TESPackage* targetRef = self->currentPackage.package;  // src: GUESS (medium)
@@ -117,9 +118,9 @@ extern "C" char* sub_1406e8580(AIProcess* self /* src: GUESS (high) */, Struct_1
         case 0x29:
         case 0x2B:
         case 0x31: {
-            PackageLocation* v16 = targetRef->packLoc;  // src: GUESS (low)
-            if (v16) {
-                result = v16->GetLocReference();
+            PackageLocation* pkgLocation = targetRef->packLoc;  // src: GUESS (low)
+            if (pkgLocation) {
+                result = pkgLocation->GetLocReference();
             }
             resultRef.assign(result);
             if (!resultRef.p) {
@@ -139,10 +140,10 @@ extern "C" char* sub_1406e8580(AIProcess* self /* src: GUESS (high) */, Struct_1
                     result = resultRef.p;
                 }
                 if (result) {
-                    TESPackage* v13 = Actor_GetCurrentPackage_a15c0((Actor*)result);  // src: GUESS (low)
-                    if (v13) {
-                        Character* v14 = v13->GetLocationReference((Actor*)result);  // src: GUESS (low)
-                        resultRef.assign((char*)v14);
+                    TESPackage* currentPkg = Actor_GetCurrentPackage_a15c0((Actor*)result);  // src: GUESS (low)
+                    if (currentPkg) {
+                        Character* locationRef = currentPkg->GetLocationReference((Actor*)result);  // src: GUESS (low)
+                        resultRef.assign((char*)locationRef);
                     }
                 }
             }
@@ -150,10 +151,10 @@ extern "C" char* sub_1406e8580(AIProcess* self /* src: GUESS (high) */, Struct_1
         }
         case 0x2E: {
             if ((*(unsigned char*)&targetRef->packData.packageSpecificFlags & 4) == 0) {
-                PackageLocation* v17 = targetRef->packLoc;  // src: GUESS (low)
-                if (v17) {
-                    Actor* v18 = (Actor*)v17->GetLocReference();  // src: GUESS (low)
-                    resultRef.assign((char*)v18);
+                PackageLocation* scanLocation = targetRef->packLoc;  // src: GUESS (low)
+                if (scanLocation) {
+                    Actor* scanActor = (Actor*)scanLocation->GetLocReference();  // src: GUESS (low)
+                    resultRef.assign((char*)scanActor);
                     break;
                 }
             }
@@ -170,10 +171,10 @@ extern "C" char* sub_1406e8580(AIProcess* self /* src: GUESS (high) */, Struct_1
             break;
         }
         case 0x36: {
-            PackageLocation* v19 = targetRef->packLoc;  // src: GUESS (low)
-            if (v19) {
-                Actor* v20 = (Actor*)v19->GetLocReference();  // src: GUESS (low)
-                resultRef.assign((char*)v20);
+            PackageLocation* pickedLocation = targetRef->packLoc;  // src: GUESS (low)
+            if (pickedLocation) {
+                Actor* pickedActor = (Actor*)pickedLocation->GetLocReference();  // src: GUESS (low)
+                resultRef.assign((char*)pickedActor);
             }
             if (!resultRef.p) {
                 if (fallbackRef.p) {

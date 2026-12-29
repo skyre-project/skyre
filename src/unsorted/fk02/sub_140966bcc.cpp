@@ -6,6 +6,6 @@ struct Opaque_140966bcc_a1;
 
 extern "C" MistMenu* MistMenu_dtor_66be0(MistMenu* a1, char a2);  // 140966be0
 
-extern "C" MistMenu* sub_140966bcc(Opaque_140966bcc_a1* a1, char a2) {
-    return MistMenu_dtor_66be0((MistMenu*)((char*)a1 - 0x48), a2);
+extern "C" MistMenu* sub_140966bcc(Opaque_140966bcc_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return MistMenu_dtor_66be0((MistMenu*)((char*)subobject - 0x48), deleteFlags);
 }

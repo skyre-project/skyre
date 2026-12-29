@@ -78,39 +78,40 @@ struct FaceTargetData {
 };
 }
 
-extern "C" bool sub_14036fbe0(SCRIPT_PARAMETER* params /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* self /* src: GUESS (medium) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* unused7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (high) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_14036fbe0(SCRIPT_PARAMETER* params /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* self /* src: GUESS (medium) */, TESObjectREFR* containerRef /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* unused7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (high) */) {
     float* target = nullptr;  // src: GUESS (medium) (filled by the parser with a position block)
     // Only actors (form type byte 0x3e at +0x1a) can face a target
     Opaque_14036fbe0_actor* actor = (Opaque_14036fbe0_actor*)(((char)self->formType == 0x3e) ? ((char*)self) : nullptr);  // src: GUESS (medium)
     if (actor) {
-        if (Script_ParseParameters(params, (char*)data, off, self, a4, script, ctx, &target)) {
+        if (Script_ParseParameters(params, (char*)data, off, self, containerRef, script, ctx, &target)) {
             SmartPtr ctrl((RefObj**)Actor_QMovementControllerNPC((Actor*)self));  // src: GUESS (medium) (movement controller, refcounted)
             if (ctrl.p) {
                 void* iface = (*(void* (**)(RefObj*, void*))(ctrl.p->vtbl)->unk18)(ctrl.p, IMovementSetState_TypeString);  // src: GUESS (medium) (SetStateInterface)
                 if (iface) {
                     if (target) {
-                        FaceTargetData d1;  // src: GUESS (medium) (mode plus target position)
+                        FaceTargetData faceRequest;  // src: GUESS (medium) (mode plus target position)
                         // Flag bits 0x1c0000 select the facing mode
                         unsigned int flags = ((Struct_14036fbe0_self*)self)->unkC8 & 0x1c0000;  // src: GUESS (medium)
                         int mode = 3;  // src: GUESS (medium)
                         if (flags == 0 || flags == 0x140000) {
                             mode = 2;
                         }
-                        d1.mode = mode;
-                        d1.x = target[0x15];
-                        d1.y = target[0x16];
-                        d1.z = target[0x17];
-                        *(long long*)&d1.u1 = 0;
-                        (*(void (**)(void*, FaceTargetData*))(*(char**)iface + 0x10))(iface, &d1);
+                        faceRequest.mode = mode;
+                        faceRequest.x = target[0x15];
+                        faceRequest.y = target[0x16];
+                        faceRequest.z = target[0x17];
+                        *(long long*)&faceRequest.u1 = 0;
+                        (*(void (**)(void*, FaceTargetData*))(*(char**)iface + 0x10))(iface, &faceRequest);
                     } else {
-                        FaceTargetData d2;  // src: GUESS (medium) (fallback target from globals)
-                        d2.mode = 0;
-                        d2.x = NiPoint3_INFINITY_POINT3;
-                        d2.y = g_ConstructElem34Range_float;
-                        d2.z = g_ConstructElem34Range_float_2;
-                        d2.u1 = 0.0f;
-                        d2.u2 = kFloat_Max;
-                        (*(void (**)(void*, FaceTargetData*))(*(char**)iface + 0x10))(iface, &d2);
+                        FaceTargetData faceReset;  // src: GUESS (medium) (fallback target from globals)
+                        faceReset.mode = 0;
+                        faceReset.x = NiPoint3_INFINITY_POINT3;
+                        faceReset.y = g_ConstructElem34Range_float;
+                        faceReset.z = g_ConstructElem34Range_float_2;
+                        faceReset.u1 = 0.0f;
+                        faceReset.u2 = kFloat_Max;
+                        (*(void (**)(void*, FaceTargetData*))(*(char**)iface + 0x10))(iface, &faceReset);
                     }
                 } else {
                     ConsoleLog_PrintLine(g_pConsoleLog, "SetFaceTarget - There is currently no SetStateInterface.");

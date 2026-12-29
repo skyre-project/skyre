@@ -4,6 +4,6 @@
 #include "types/IMovementTweenerAgent.h"
 extern "C" MovementTweenerAgentAnimationDriven* MovementTweenerAgentAnimationDriven_delete_ab220(void* p, char a2);  // 1407ab220
 
-extern "C" MovementTweenerAgentAnimationDriven* sub_1407ab20c(IMovementTweenerAgent* p, char a2) {
-    return MovementTweenerAgentAnimationDriven_delete_ab220((char*)p - 0x18, a2);
+extern "C" MovementTweenerAgentAnimationDriven* sub_1407ab20c(IMovementTweenerAgent* p, char deleteFlags /* src: GUESS (medium) */) {
+    return MovementTweenerAgentAnimationDriven_delete_ab220((char*)p - 0x18, deleteFlags);
 }

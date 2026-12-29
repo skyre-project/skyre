@@ -36,9 +36,9 @@ void PlayerCharacter::SetBusyActivatingTeleportDoor() {
 
 // sub_1407573c0  name: PlayerCharacter::UpdateLowHealthIMod  // src: FO4_PDB (PlayerCharacter::UpdateLowHealthIMod, Diaphora partial match (Same rare KOKA hash, ratio 0.739), agrees with candidate rank 1)
 // sub_1407573c0: updates cached threshold state and resets DAT_1420b7164 on rising edge
-bool PlayerCharacter::UpdateLowHealthIMod(float a2) {
+bool PlayerCharacter::UpdateLowHealthIMod(float healthRatio /* src: GUESS (medium) */) {
     SKD_FN(1407573c0);
-    bool res = bLowHealthIModEnabled_Display && (a2 <= fPlayerHealthHeartbeatSlow);
+    bool res = bLowHealthIModEnabled_Display && (healthRatio <= fPlayerHealthHeartbeatSlow);
     if (res != g_PlayerCharacter_flag_4) {
         g_PlayerCharacter_flag_4 = res;
         if (res) {

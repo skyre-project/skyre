@@ -471,6 +471,7 @@ bool TESObjectLAND::LoadVerticesIntoArrays() {
 }
 
 // sub_1402b1b70  name: TESObjectLAND::GetLandNormal  // src: LE_MAP (?GetLandNormal@TESObjectLAND@@QAE_NABUCOORD_DATA@@AAVNiPoint3@@1@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402b1b70 -- PARTIAL. Terrain normal lookup for a grid cell record p2: resolve the cell centre (+0x49b8/+0x49bc or
 // sub_1402bc620/sub_1402bc640); if the sample point sits on the cell centre use sub_1402b3950 directly. Otherwise
 // bilinear-blend the packed signed-byte normals (3 bytes per entry at base 0x3ad4 of the grid object, 0x121 entries per
@@ -483,46 +484,46 @@ bool TESObjectLAND::GetLandNormal(Struct_1402aeef0* cellRec /* src: GUESS (low) 
     unsigned int vertIndex = cellRec->vertidx;  // src: GUESS (low)
     LandTextureLayerData* g = this->loadedData;
 
-    int iVar4 = 0;
-    int iVar5 = 0;
+    int cellColumn = 0;
+    int cellRow = 0;
     if (g) {
-        iVar4 = g->cellX;
+        cellColumn = g->cellX;
     } else if (this->parentCell) {
-        iVar4 = ((int (*)(void* o))TESObjectCELL_GetDataX)(this->parentCell);
+        cellColumn = ((int (*)(void* o))TESObjectCELL_GetDataX)(this->parentCell);
         g = this->loadedData;
     }
     if (!g) {
         if (this->parentCell)
-            iVar5 = ((int (*)(void* o))TESObjectCELL_GetDataY)(this->parentCell);
+            cellRow = ((int (*)(void* o))TESObjectCELL_GetDataY)(this->parentCell);
     } else {
-        iVar5 = g->cellY;
+        cellRow = g->cellY;
     }
 
-    float fVar16 = (float)((vertIndex % 0x11) * 0x80) + (float)((quadIndex & 1) << 11) + (float)(iVar4 << 12);
-    float fVar17 = (float)((vertIndex / 0x11) << 7) + (float)((quadIndex & 2) << 10) + (float)(iVar5 << 12);
+    float worldX = (float)((vertIndex % 0x11) * 0x80) + (float)((quadIndex & 1) << 11) + (float)(cellColumn << 12);
+    float worldY = (float)((vertIndex / 0x11) << 7) + (float)((quadIndex & 2) << 10) + (float)(cellRow << 12);
 
     float base0[3] = {0.0f, 0.0f, 0.0f};
     this->GetVertex(quadIndex, vertIndex, base0);
 
-    int iVar6 = 0;
-    int iVar7 = 0;
+    int baseRow = 0;
+    int baseColumn = 0;
     g = this->loadedData;
     if (!g) {
         if (this->parentCell)
-            iVar6 = ((int (*)(void* o))TESObjectCELL_GetDataY)(this->parentCell);
+            baseRow = ((int (*)(void* o))TESObjectCELL_GetDataY)(this->parentCell);
         g = this->loadedData;
     } else {
-        iVar6 = g->cellY;
+        baseRow = g->cellY;
     }
     if (!g) {
         if (this->parentCell)
-            iVar7 = ((int (*)(void* o))TESObjectCELL_GetDataX)(this->parentCell);
+            baseColumn = ((int (*)(void* o))TESObjectCELL_GetDataX)(this->parentCell);
     } else {
-        iVar7 = g->cellX;
+        baseColumn = g->cellX;
     }
 
-    if ((float)(iVar7 << 12) + 2048.0f + base0[0] == fVar16 &&
-        (float)(iVar6 << 12) + 2048.0f + base0[1] == fVar17) {
+    if ((float)(baseColumn << 12) + 2048.0f + base0[0] == worldX &&
+        (float)(baseRow << 12) + 2048.0f + base0[1] == worldY) {
         this->GetNormal(quadIndex, vertIndex, normalOut);
         tangentOut[0] = normalOut[0];
         tangentOut[1] = normalOut[1];
@@ -530,13 +531,13 @@ bool TESObjectLAND::GetLandNormal(Struct_1402aeef0* cellRec /* src: GUESS (low) 
         return true;
     }
 
-    fVar16 = fmodf(fVar16, 128.0f) * 0.0078125f;
-    fVar17 = fmodf(fVar17, 128.0f) * 0.0078125f;
+    worldX = fmodf(worldX, 128.0f) * 0.0078125f;
+    worldY = fmodf(worldY, 128.0f) * 0.0078125f;
     g = this->loadedData;
 
-    float fVar23, fVar24, fVar15, fVar21, fVar20, fVar22, fVar18, fVar19, fVar14, fVar12, fVar13;
+    float sampleX, fVar24, fVar15, fVar21, fVar20, fVar22, fVar18, fVar19, inverseV, fVar12, inverseU;
     if (!g) {
-        fVar23 = 0.0f;
+        sampleX = 0.0f;
         fVar12 = 1.0f;
         fVar24 = 0.0f;
         fVar20 = 0.0f;
@@ -546,28 +547,28 @@ bool TESObjectLAND::GetLandNormal(Struct_1402aeef0* cellRec /* src: GUESS (low) 
         fVar19 = 0.0f;
         fVar18 = 0.0f;
     } else {
-        long long lVar11 = (long long)quadIndex * 0x121;
-        long long lVar10 = (long long)cellRec->unk40 + lVar11;
-        fVar23 = (float)(int)((signed char*)g)[lVar10 * 3 + 0x3ad4];
-        fVar24 = (float)(int)((signed char*)g)[lVar10 * 3 + 0x3ad5];
-        fVar15 = (float)(int)((signed char*)g)[lVar10 * 3 + 0x3ad6];
-        fVar21 = fsqrt((fVar24 * fVar24 + fVar23 * fVar23 + fVar15 * fVar15) * 6.200012e-05f);
+        long long rowOffset = (long long)quadIndex * 0x121;
+        long long entryIndex = (long long)cellRec->unk40 + rowOffset;
+        sampleX = (float)(int)((signed char*)g)[entryIndex * 3 + 0x3ad4];
+        fVar24 = (float)(int)((signed char*)g)[entryIndex * 3 + 0x3ad5];
+        fVar15 = (float)(int)((signed char*)g)[entryIndex * 3 + 0x3ad6];
+        fVar21 = fsqrt((fVar24 * fVar24 + sampleX * sampleX + fVar15 * fVar15) * 6.200012e-05f);
         if (fVar21 <= 1e-6f) {
-            fVar23 = 0.0f;
+            sampleX = 0.0f;
             fVar24 = 0.0f;
             fVar21 = 0.0f;
         } else {
             fVar21 = 1.0f / fVar21;
-            fVar23 = fVar23 * 0.007874016f * fVar21;
+            sampleX = sampleX * 0.007874016f * fVar21;
             fVar24 = fVar24 * 0.007874016f * fVar21;
             fVar21 = fVar15 * 0.007874016f * fVar21;
         }
 
-        lVar10 = (long long)cellRec->unk44 + lVar11;
-        fVar20 = (float)(int)((signed char*)g)[lVar10 * 3 + 0x3ad4];
-        fVar22 = (float)(int)((signed char*)g)[lVar10 * 3 + 0x3ad5];
-        fVar14 = (float)(int)((signed char*)g)[lVar10 * 3 + 0x3ad6];
-        fVar15 = fsqrt((fVar22 * fVar22 + fVar20 * fVar20 + fVar14 * fVar14) * 6.200012e-05f);
+        entryIndex = (long long)cellRec->unk44 + rowOffset;
+        fVar20 = (float)(int)((signed char*)g)[entryIndex * 3 + 0x3ad4];
+        fVar22 = (float)(int)((signed char*)g)[entryIndex * 3 + 0x3ad5];
+        inverseV = (float)(int)((signed char*)g)[entryIndex * 3 + 0x3ad6];
+        fVar15 = fsqrt((fVar22 * fVar22 + fVar20 * fVar20 + inverseV * inverseV) * 6.200012e-05f);
         if (fVar15 <= 1e-6f) {
             fVar20 = 0.0f;
             fVar22 = 0.0f;
@@ -576,14 +577,14 @@ bool TESObjectLAND::GetLandNormal(Struct_1402aeef0* cellRec /* src: GUESS (low) 
             fVar15 = 1.0f / fVar15;
             fVar20 = fVar20 * 0.007874016f * fVar15;
             fVar22 = fVar22 * 0.007874016f * fVar15;
-            fVar15 = fVar15 * fVar14 * 0.007874016f;
+            fVar15 = fVar15 * inverseV * 0.007874016f;
         }
 
-        lVar11 = (long long)cellRec->unk48 + lVar11;
-        fVar18 = (float)(int)((signed char*)g)[lVar11 * 3 + 0x3ad4];
-        fVar19 = (float)(int)((signed char*)g)[lVar11 * 3 + 0x3ad5];
-        fVar14 = (float)(int)((signed char*)g)[lVar11 * 3 + 0x3ad6];
-        fVar12 = fsqrt((fVar19 * fVar19 + fVar18 * fVar18 + fVar14 * fVar14) * 6.200012e-05f);
+        rowOffset = (long long)cellRec->unk48 + rowOffset;
+        fVar18 = (float)(int)((signed char*)g)[rowOffset * 3 + 0x3ad4];
+        fVar19 = (float)(int)((signed char*)g)[rowOffset * 3 + 0x3ad5];
+        inverseV = (float)(int)((signed char*)g)[rowOffset * 3 + 0x3ad6];
+        fVar12 = fsqrt((fVar19 * fVar19 + fVar18 * fVar18 + inverseV * inverseV) * 6.200012e-05f);
         if (fVar12 <= 1e-6f) {
             fVar12 = 0.0f;
             fVar18 = 0.0f;
@@ -592,46 +593,46 @@ bool TESObjectLAND::GetLandNormal(Struct_1402aeef0* cellRec /* src: GUESS (low) 
             fVar12 = 1.0f / fVar12;
             fVar18 = fVar12 * fVar18 * 0.007874016f;
             fVar19 = fVar12 * fVar19 * 0.007874016f;
-            fVar12 = fVar12 * fVar14 * 0.007874016f;
+            fVar12 = fVar12 * inverseV * 0.007874016f;
         }
     }
 
-    fVar14 = 1.0f - fVar17;
+    inverseV = 1.0f - worldY;
     if (!cellRec->unk4C) {
         if (cellRec->unk4D) {
-            fVar13 = 1.0f - fVar16;
-            fVar23 = fVar18 * fVar16 + fVar23 * fVar13;
-            fVar24 = fVar19 * fVar16 + fVar24 * fVar13;
-            fVar16 = fVar12 * fVar16 + fVar21 * fVar13;
-            fVar16 = fVar16 * fVar17 + fVar15 * fVar14;
-            fVar24 = fVar24 * fVar17 + fVar22 * fVar14;
-            fVar20 = fVar23 * fVar17 + fVar20 * fVar14;
+            inverseU = 1.0f - worldX;
+            sampleX = fVar18 * worldX + sampleX * inverseU;
+            fVar24 = fVar19 * worldX + fVar24 * inverseU;
+            worldX = fVar12 * worldX + fVar21 * inverseU;
+            worldX = worldX * worldY + fVar15 * inverseV;
+            fVar24 = fVar24 * worldY + fVar22 * inverseV;
+            fVar20 = sampleX * worldY + fVar20 * inverseV;
         } else {
-            fVar20 = (fVar23 * fVar16 + fVar20 * (1.0f - fVar16)) * fVar14 + fVar18 * fVar17;
-            fVar24 = (fVar24 * fVar16 + fVar22 * (1.0f - fVar16)) * fVar14 + fVar19 * fVar17;
-            fVar23 = fVar21;
+            fVar20 = (sampleX * worldX + fVar20 * (1.0f - worldX)) * inverseV + fVar18 * worldY;
+            fVar24 = (fVar24 * worldX + fVar22 * (1.0f - worldX)) * inverseV + fVar19 * worldY;
+            sampleX = fVar21;
             fVar21 = fVar15;
-            fVar16 = (fVar23 * fVar16 + fVar21 * (1.0f - fVar16)) * fVar14 + fVar12 * fVar17;
+            worldX = (sampleX * worldX + fVar21 * (1.0f - worldX)) * inverseV + fVar12 * worldY;
         }
     } else {
         if (!cellRec->unk4D) {
-            fVar20 = (fVar20 * fVar16 + fVar23 * (1.0f - fVar16)) * fVar14 + fVar18 * fVar17;
-            fVar24 = (fVar22 * fVar16 + fVar24 * (1.0f - fVar16)) * fVar14 + fVar19 * fVar17;
-            fVar23 = fVar15;
-            fVar16 = (fVar23 * fVar16 + fVar21 * (1.0f - fVar16)) * fVar14 + fVar12 * fVar17;
+            fVar20 = (fVar20 * worldX + sampleX * (1.0f - worldX)) * inverseV + fVar18 * worldY;
+            fVar24 = (fVar22 * worldX + fVar24 * (1.0f - worldX)) * inverseV + fVar19 * worldY;
+            sampleX = fVar15;
+            worldX = (sampleX * worldX + fVar21 * (1.0f - worldX)) * inverseV + fVar12 * worldY;
         } else {
-            fVar13 = 1.0f - fVar16;
-            fVar23 = fVar23 * fVar16 + fVar18 * fVar13;
-            fVar24 = fVar24 * fVar16 + fVar19 * fVar13;
-            fVar16 = fVar21 * fVar16 + fVar12 * fVar13;
-            fVar16 = fVar16 * fVar17 + fVar15 * fVar14;
-            fVar24 = fVar24 * fVar17 + fVar22 * fVar14;
-            fVar20 = fVar23 * fVar17 + fVar20 * fVar14;
+            inverseU = 1.0f - worldX;
+            sampleX = sampleX * worldX + fVar18 * inverseU;
+            fVar24 = fVar24 * worldX + fVar19 * inverseU;
+            worldX = fVar21 * worldX + fVar12 * inverseU;
+            worldX = worldX * worldY + fVar15 * inverseV;
+            fVar24 = fVar24 * worldY + fVar22 * inverseV;
+            fVar20 = sampleX * worldY + fVar20 * inverseV;
         }
     }
     normalOut[0] = fVar20;
     normalOut[1] = fVar24;
-    normalOut[2] = fVar16;
+    normalOut[2] = worldX;
     NiPoint3_Unitize(normalOut);
 
     // Tangent deltas: A - B from +0x40 / +0x44 samples, and C - D from +0x40 / +0x48 samples.

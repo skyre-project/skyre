@@ -139,6 +139,7 @@ static __forceinline void DestroyArray(ArrayData* arr) {
     BSTArrayHeapAllocator_dtor(&arr->data);
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_1405a9cb0(Struct_140575800* req /* src: GUESS (medium) */) {
     Guard ehGuard;
 
@@ -216,10 +217,10 @@ extern "C" bool sub_1405a9cb0(Struct_140575800* req /* src: GUESS (medium) */) {
         tmpRec.f4 = mainRec.f4;
         tmpRec.s1.data = nullptr;
         tmpRec.s1.len = 0;
-        const char* p1 = defStr;  // src: GUESS (low)
+        const char* nameText = defStr;  // src: GUESS (low)
         if (mainRec.s1.data)
-            p1 = mainRec.s1.data;
-        BSString_Set_0d710(&tmpRec.s1, p1, 0);
+            nameText = mainRec.s1.data;
+        BSString_Set_0d710(&tmpRec.s1, nameText, 0);
 
         tmpRec.s2.data = nullptr;
         tmpRec.s2.len = 0;

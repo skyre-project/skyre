@@ -149,7 +149,7 @@ struct ModelReferenceEffect : public ReferenceEffect, public SimpleAnimationGrap
     SKD_METHOD ModelReferenceEffect* Construct_1405d6890(long long* target /* src: GUESS (medium) */); // sub_1405d6890
     SKD_METHOD void* Destruct_1405d6970();              // sub_1405d6970
     SKD_METHOD unsigned int Init_1405d6a50();           // sub_1405d6a50
-    SKD_METHOD unsigned int Update_1405d6b70(float a2); // sub_1405d6b70
+    SKD_METHOD unsigned int Update_1405d6b70(float deltaTime /* src: GUESS (medium) */); // sub_1405d6b70
     virtual SKD_METHOD BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent* event_ /* src: GUESS (medium) */, BSTEventSourceT<BSAnimationGraphEvent>* a_eventSource) override; // base BSTEventSink<BSAnimationGraphEvent> at 60, slot 001  sub_1405d7770
     SKD_METHOD void PostChangeAnimationManager(char** oldGraph /* src: GUESS (medium) */, char** newGraph /* src: GUESS (medium) */);           // sub_1405d80a0
     SKD_METHOD unsigned int CreateAnimationChannels(char* animGraphChannels__p /* src: GUESS (high) */);           // sub_1405d8150

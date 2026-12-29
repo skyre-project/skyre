@@ -57,6 +57,7 @@ struct KeyGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140a78760(Struct_140a78760_owner* owner /* src: GUESS (medium) */, Struct_140a78760_query* query /* src: GUESS (medium) */) {
     unsigned index = 0;  // src: GUESS (high)
     if (owner->unk28 != 0) {
@@ -67,16 +68,16 @@ extern "C" void* sub_140a78760(Struct_140a78760_owner* owner /* src: GUESS (medi
                 // Copy the entry's two id dwords into a local so KeyGuard can release it.
                 int ids[2] = {entry->unk10, entry->unk14};  // src: GUESS (medium)
                 KeyGuard g = {(char*)ids};  // src: GUESS (medium)
-                Str s2 = {nullptr, 0};  // src: GUESS (medium)
+                Str firstName = {nullptr, 0};  // src: GUESS (medium)
                 const char* name1 = str_Empty_19;  // src: GUESS (medium)
                 if (entry->unk18) name1 = (char*)entry->unk18;
-                BSString_Set_0d710(&s2, name1, 0);
-                Str s3 = {nullptr, 0};  // src: GUESS (medium)
+                BSString_Set_0d710(&firstName, name1, 0);
+                Str secondName = {nullptr, 0};  // src: GUESS (medium)
                 const char* name2 = str_Empty_19;  // src: GUESS (medium)
                 if (entry->unk28) name2 = (char*)entry->unk28;
-                BSString_Set_0d710(&s3, name2, 0);
+                BSString_Set_0d710(&secondName, name2, 0);
                 const char* entryName = str_Empty_19;  // src: GUESS (medium)
-                if (s2.p) entryName = s2.p;
+                if (firstName.p) entryName = firstName.p;
                 const char* queryName = (char*)query->unk08;  // src: GUESS (medium)
                 const char* queryStr = str_Empty_19;  // src: GUESS (medium)
                 if (queryName) queryStr = queryName;

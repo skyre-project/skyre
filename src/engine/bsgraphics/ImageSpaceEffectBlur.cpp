@@ -150,6 +150,7 @@ __int64 ImageSpaceEffectBlur::Destruct() {
 }
 
 // sub_141583400  name: ImageSpaceEffectBlur::Setup  // src: FNV_XBOX_PDB (vtable slot 0x2 of ImageSpaceEffectBlur, by order between named slots)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141583400: set up a two-slot render-pass description at self, creating a shared data object (sub_14152ae10 + sub_14150b630
 // + sub_14152b1e0) for each of the two source render targets chosen from the table at srcTargets->+0x28.
 void ImageSpaceEffectBlur::Setup(ImageSpaceManager* srcTargets__p /* src: GUESS (low) */, ImageSpaceEffectParam* param) {
@@ -168,9 +169,9 @@ void ImageSpaceEffectBlur::Setup(ImageSpaceManager* srcTargets__p /* src: GUESS 
     u64 slotIdx1 = (unsigned)(idxBase + baseIdx - 1);  // src: GUESS (low)
 
     Shared* pass0 = new Shared;  // src: GUESS (medium) first shared data object
-    ImageSpaceEffect* rt0 = srcTargets->effects.data[slotIdx0];  // src: GUESS (low)
-    Struct_141583400_desc* desc0 = (Struct_141583400_desc*)((char*)rt0 - 0x90);  // src: GUESS (low)
-    if (!rt0) desc0 = 0;
+    ImageSpaceEffect* firstTarget = srcTargets->effects.data[slotIdx0];  // src: GUESS (low)
+    Struct_141583400_desc* desc0 = (Struct_141583400_desc*)((char*)firstTarget - 0x90);  // src: GUESS (low)
+    if (!firstTarget) desc0 = 0;
     ImageSpaceShaderParam_AllocateConstantGroups(pass0, desc0->unk148 - 1, desc0->unk160);
     ImageSpaceShaderParam_SetBlurClearMode(pass0);
     Struct_14153d860* paramSlots;  // src: GUESS (low) effectParams slot pointer
@@ -194,9 +195,9 @@ void ImageSpaceEffectBlur::Setup(ImageSpaceManager* srcTargets__p /* src: GUESS 
     this->SetEffect(0, (__int64)(desc0 ? (void*)&desc0->unk90 : (void*)0), (ImageSpaceShaderParam*)pass0, 2);
 
     Shared* pass1 = new Shared;  // src: GUESS (medium) second shared data object
-    ImageSpaceEffect* rt1 = srcTargets->effects.data[slotIdx1];  // src: GUESS (low)
-    Struct_141583400_desc* desc1 = (Struct_141583400_desc*)((char*)rt1 - 0x90);  // src: GUESS (low)
-    if (!rt1) desc1 = 0;
+    ImageSpaceEffect* secondTarget = srcTargets->effects.data[slotIdx1];  // src: GUESS (low)
+    Struct_141583400_desc* desc1 = (Struct_141583400_desc*)((char*)secondTarget - 0x90);  // src: GUESS (low)
+    if (!secondTarget) desc1 = 0;
     ImageSpaceShaderParam_AllocateConstantGroups(pass1, desc1->unk148 - 1, desc1->unk160);
     ImageSpaceShaderParam_SetBlurClearMode(pass1);
     Struct_14153d860* paramSlots1;  // src: GUESS (low) second effectParams slot
@@ -218,6 +219,7 @@ void ImageSpaceEffectBlur::Setup(ImageSpaceManager* srcTargets__p /* src: GUESS 
 }
 
 // sub_1415836d0  name: ImageSpaceEffectBlur::UpdateParams  // src: FO4_PDB (order: between 141583400 and 141583e00; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 2031, here 1823)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1415836d0 -- build the 15-tap sample-offset tables (DAT_143698f20: x offsets, DAT_143699010: y offsets; vec3 at
 // 16-byte stride, z = interpolated tap weight between two weight rows of DAT_1420d7558) for the blur/bloom pass of
 // this (+0x90 = blur level) and upload the used part of both tables into the two constant buffers of *(this+0x30).
@@ -234,9 +236,9 @@ char ImageSpaceEffectBlur::UpdateParams() {
     if (level - 1 >= rowA)
         rowA = level - 1;
     float blurFraction = (float)level - ImageSpaceEffectBlur_fBlurRadius;  // src: GUESS (low)
-    float fv13 = 1.0f - blurFraction;  // src: GUESS (low)
-    if (fv13 == 0.0f)
-        fv13 = 1.0f;
+    float lerpWeight = 1.0f - blurFraction;  // src: GUESS (low)
+    if (lerpWeight == 0.0f)
+        lerpWeight = 1.0f;
     float invW = 1.0f / (float)wSlot[0];  // src: GUESS (medium)
     float invH = 1.0f / (float)hSlot[0];  // src: GUESS (medium)
     int tblOff = (7 - rowB) * 4;  // src: GUESS (medium)
@@ -245,15 +247,15 @@ char ImageSpaceEffectBlur::UpdateParams() {
     const char* srcA = (char*)&((Struct_1415836d0_DAT_1420d7558_el*)g_ImageSpaceEffectBlur_UpdateParams_data)[(long long)rowA];  // src: GUESS (medium)
     const char* srcB = (char*)&((Struct_1415836d0_DAT_1420d7558_el*)g_ImageSpaceEffectBlur_UpdateParams_data)[(long long)rowB];  // src: GUESS (medium)
 
-    int r9 = 2;  // src: GUESS (low)
+    int tapCenter = 2;  // src: GUESS (low)
     for (int iter = 0; iter < 3; iter++) {  // src: GUESS (medium)
         for (int j = 0; j < 5; j++) {  // src: GUESS (medium)
-            float c = (float)(r9 - 2 + j) - seven;  // src: GUESS (low)
+            float c = (float)(tapCenter - 2 + j) - seven;  // src: GUESS (low)
             float* ta = (float*)&((float(*)[5][4])g_ImageSpaceEffectBlur_UpdateParams_data_2)[iter][j];  // src: GUESS (medium)
             float* tb = (float*)&((float(*)[5][4])g_ImageSpaceEffectBlur_UpdateParams_data_3)[iter][j];  // src: GUESS (medium)
             float a = *(const float*)&((float(*)[5][4])srcA)[iter][j];  // src: GUESS (low)
             float b = *(const float*)&((float(*)[5][4])srcB)[iter][j];  // src: GUESS (low)
-            float lerp = (b - a) * fv13 + a;  // src: GUESS (medium)
+            float lerp = (b - a) * lerpWeight + a;  // src: GUESS (medium)
             ta[1] = 0.0f;
             tb[0] = 0.0f;
             tb[1] = c * invH;
@@ -261,35 +263,35 @@ char ImageSpaceEffectBlur::UpdateParams() {
             ta[2] = lerp;
             tb[2] = lerp;
         }
-        r9 += 5;
+        tapCenter += 5;
     }
 
     Struct_14153d860* cbs = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (medium)
-    ImageSpaceShaderParam* o1 = (ImageSpaceShaderParam*)(cbs->unk00);  // src: GUESS (medium)
+    ImageSpaceShaderParam* firstBuffer = (ImageSpaceShaderParam*)(cbs->unk00);  // src: GUESS (medium)
     int nextIdx;  // src: GUESS (medium)
     if (this->brightPass == 0) {
-        ((bool (*)(char* constBuffer /* src: GUESS (low) */))ImageSpaceShaderParam_SetBlurClearMode)((char*)o1);
+        ((bool (*)(char* constBuffer /* src: GUESS (low) */))ImageSpaceShaderParam_SetBlurClearMode)((char*)firstBuffer);
         float x = *(unsigned char*)&this->unk88 ? 0.0f : 1.0f;  // src: GUESS (low)
         float f = g_SetFramebufferRange_Execute_float;  // src: GUESS (low)
-        o1->SetPixelConstant(0, x, 0.0f, f, 1.0f / f);
+        firstBuffer->SetPixelConstant(0, x, 0.0f, f, 1.0f / f);
         nextIdx = 1;
     } else {
-        ((bool (*)(char* constBuffer /* src: GUESS (low) */))ImageSpaceShaderParam_SetBlurClearMode)((char*)o1);
-        o1->SetPixelConstant(0, g_ImageSpaceEffectHDR_Render_float, g_ImageSpaceEffectHDR_Render_float_2, 0.0f, 0.0f);
+        ((bool (*)(char* constBuffer /* src: GUESS (low) */))ImageSpaceShaderParam_SetBlurClearMode)((char*)firstBuffer);
+        firstBuffer->SetPixelConstant(0, g_ImageSpaceEffectHDR_Render_float, g_ImageSpaceEffectHDR_Render_float_2, 0.0f, 0.0f);
         float x = *(unsigned char*)&this->unk88 ? 0.0f : 1.0f;  // src: GUESS (low)
         float f = g_SetFramebufferRange_Execute_float;  // src: GUESS (low)
-        o1->SetPixelConstant(1, x, 0.0f, f, 1.0f / f);
+        firstBuffer->SetPixelConstant(1, x, 0.0f, f, 1.0f / f);
         nextIdx = 2;
     }
     int bytes = (rowB << 5) + 0x10;  // src: GUESS (medium)
-    ImageSpaceShaderParam_SetPixelConstant_2b1b0(o1, nextIdx, (char*)&((Struct_g_ImageSpaceEffectHDR_Setup_data_el*)g_ImageSpaceEffectBlur_UpdateParams_data_3)[(long long)tblOff], bytes);
+    ImageSpaceShaderParam_SetPixelConstant_2b1b0(firstBuffer, nextIdx, (char*)&((Struct_g_ImageSpaceEffectHDR_Setup_data_el*)g_ImageSpaceEffectBlur_UpdateParams_data_3)[(long long)tblOff], bytes);
 
-    ImageSpaceShaderParam* o2 = (ImageSpaceShaderParam*)((Struct_1415836d0_data_2*)this->effectParams.data)->unk08;  // src: GUESS (medium)
-    ((bool (*)(char* constBuffer /* src: GUESS (low) */))ImageSpaceShaderParam_SetBlurClearMode)((char*)o2);
+    ImageSpaceShaderParam* secondBuffer = (ImageSpaceShaderParam*)((Struct_1415836d0_data_2*)this->effectParams.data)->unk08;  // src: GUESS (medium)
+    ((bool (*)(char* constBuffer /* src: GUESS (low) */))ImageSpaceShaderParam_SetBlurClearMode)((char*)secondBuffer);
     float x2 = *(unsigned char*)&this->unk88 ? 0.0f : 1.0f;  // src: GUESS (low)
-    float f2 = g_SetFramebufferRange_Execute_float;  // src: GUESS (low)
-    o2->SetPixelConstant(0, x2, 0.0f, f2, 1.0f / f2);
-    ImageSpaceShaderParam_SetPixelConstant_2b1b0(o2, 1, (char*)&((Struct_g_ImageSpaceEffectHDR_Setup_data_el*)g_ImageSpaceEffectBlur_UpdateParams_data_2)[(long long)tblOff], bytes);
+    float framebufferRange = g_SetFramebufferRange_Execute_float;  // src: GUESS (low)
+    secondBuffer->SetPixelConstant(0, x2, 0.0f, framebufferRange, 1.0f / framebufferRange);
+    ImageSpaceShaderParam_SetPixelConstant_2b1b0(secondBuffer, 1, (char*)&((Struct_g_ImageSpaceEffectHDR_Setup_data_el*)g_ImageSpaceEffectBlur_UpdateParams_data_2)[(long long)tblOff], bytes);
     return 0;
 }
 

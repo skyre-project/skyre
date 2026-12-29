@@ -28,12 +28,13 @@ struct LockGuard {
 };
 }
 
-extern "C" void sub_14016d7e0(Struct_14016d7e0_a1* a1) {
-    char* v2 = (char*)&a1->unk18;
-    LockGuard g{v2};
-    BSReadWriteLock_LockForWrite(v2);
-    long long* r = (long long*)BaseExtraList_GetExtraByType(a1, 0x67);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_14016d7e0(Struct_14016d7e0_a1* owner /* src: GUESS (medium) */) {
+    char* monitorAddr = (char*)&owner->unk18;
+    LockGuard g{monitorAddr};
+    BSReadWriteLock_LockForWrite(monitorAddr);
+    long long* r = (long long*)BaseExtraList_GetExtraByType(owner, 0x67);
     if (r) {
-        ExtraDataList_RemoveExtra(a1, r, true);
+        ExtraDataList_RemoveExtra(owner, r, true);
     }
 }

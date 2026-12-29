@@ -250,17 +250,17 @@ long long NiMeshParticleSystem::UpdateSelectedDownwardPass(unsigned* data /* src
 }
 
 // sub_140f9e7b0  name: NiMeshParticleSystem::UpdateRigidDownwardPass  // src: COMMONLIB (vtable slot 0x2e: void UpdateRigidDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2) override)
-// sub_140f9e7b0: if a2[1] bit1 set, set bit8 and return a2[1]>>1; else call sub_140f99b20, store *a2 to a1+0x198.
-__int64 NiMeshParticleSystem::UpdateRigidDownwardPass(unsigned int* a2, int a3) {
+// sub_140f9e7b0: if updateData[1] bit1 set, set bit8 and return updateData[1]>>1; else call sub_140f99b20, store *updateData to a1+0x198.
+__int64 NiMeshParticleSystem::UpdateRigidDownwardPass(unsigned int* updateData /* src: GUESS (medium) */, int a3) {
     SKD_FN(140f9e7b0);
-    unsigned int f = a2[1];
+    unsigned int f = updateData[1];
     unsigned int r = f >> 1;
     if (f & 2) {
-        a2[1] = f | 0x100u;
+        updateData[1] = f | 0x100u;
         return r;
     }
-    NiParticleSystem_UpdateRigidDownwardPass((NiParticleSystem*)this, a2, a3);
-    r = a2[0];
+    NiParticleSystem_UpdateRigidDownwardPass((NiParticleSystem*)this, updateData, a3);
+    r = updateData[0];
     *(unsigned int*)&this->time = r;
     return r;
 }
@@ -329,10 +329,10 @@ unsigned int NiMeshParticleSystem::UpdateWorldBound() {
 
 // sub_140f9eb30  name: NiMeshParticleSystem::~NiMeshParticleSystem  // src: COMMONLIB (vtable slot 0x0: ~NiMeshParticleSystem() override)
 // sub_140f9eb30: calls sub_140f9ea90((NiMeshParticleSystem*)p); if (flags & 1) sub_1415a743c(p, 0x1a0); returns p.
-NiMeshParticleSystem* NiMeshParticleSystem::DeletingDtor(unsigned int a2) {
+NiMeshParticleSystem* NiMeshParticleSystem::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140f9eb30);
     NiMeshParticleSystem_ClearParticleList(this);
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x1a0);
     return this;
 }

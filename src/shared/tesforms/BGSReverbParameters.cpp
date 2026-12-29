@@ -168,11 +168,12 @@ BGSReverbParameters* BGSReverbParameters::DeletingDtor(unsigned int deleteFlag /
 }
 
 // sub_140328e80  name: BGSReverbParameters::DoGetDecayTime  // src: COMMONLIB (vtable slot 0x2: float DoGetDecayTime() const override)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140328e80: returns uint16 field at +0x8 scaled by 0.001f
 float BGSReverbParameters::DoGetDecayTime() {
     SKD_FN(140328e80);
-    const Struct_140328e80_a1* a1 = (const Struct_140328e80_a1*)this;
-    return (float)(const uint16_t)a1->unk08 * 0.001f;
+    const Struct_140328e80_a1* reverbParams = (const Struct_140328e80_a1*)this;
+    return (float)(const uint16_t)reverbParams->unk08 * 0.001f;
 }
 
 // sub_140328ea0  name: BGSReverbParameters::DoGetDecayHFRatio  // src: COMMONLIB (vtable slot 0x3: float DoGetDecayHFRatio() const override)
@@ -190,51 +191,57 @@ float BGSReverbParameters::DoGetDensity() {
 }
 
 // sub_140328e60  name: BGSReverbParameters::DoGetRoomLevel  // src: COMMONLIB (vtable slot 0x0: std::int32_t DoGetRoomLevel() const override)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140328e60: returns 100 * *(signed char*)(this + 0xC)
 int BGSReverbParameters::DoGetRoomLevel() {
     SKD_FN(140328e60);
-    const char* a1 = (const char*)this;
-    return 100 * a1[0xC];
+    const char* reverbParams = (const char*)this;
+    return 100 * reverbParams[0xC];
 }
 
 // sub_140328e70  name: BGSReverbParameters::DoGetRoomHFLevel  // src: COMMONLIB (vtable slot 0x1: std::int32_t DoGetRoomHFLevel() const override)
-// sub_140328e70: returns 100 * *(signed char*)(a1 + 0xD)
+// locals: src: GUESS (confidence: high) (named from their use)
+// sub_140328e70: returns 100 * *(signed char*)(reverbParams + 0xD)
 int BGSReverbParameters::DoGetRoomHFLevel() {
     SKD_FN(140328e70);
-    const char* a1 = (const char*)this;
-    return 100 * (signed char)a1[0xD];
+    const char* reverbParams = (const char*)this;
+    return 100 * (signed char)reverbParams[0xD];
 }
 
 // sub_140328ec0  name: BGSReverbParameters::DoGetReflectionLevel  // src: COMMONLIB (vtable slot 0x4: std::int32_t DoGetReflectionLevel() const override)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140328ec0: returns 100 * *(signed char*)(this + 0xE)
 int BGSReverbParameters::DoGetReflectionLevel() {
     SKD_FN(140328ec0);
-    Struct_140328ec0_a1* a1 = (Struct_140328ec0_a1*)this;
-    return 100 * static_cast<int>(a1->unk0E);
+    Struct_140328ec0_a1* reverbParams = (Struct_140328ec0_a1*)this;
+    return 100 * static_cast<int>(reverbParams->unk0E);
 }
 
 // sub_140328ed0  name: BGSReverbParameters::DoGetReflectionDelay  // src: COMMONLIB (vtable slot 0x5: float DoGetReflectionDelay() const override)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140328ed0: converts byte field at +0x11 to float scaled by 0.0012f.
 float BGSReverbParameters::DoGetReflectionDelay() {
     SKD_FN(140328ed0);
-    const Struct_140328ed0_a1* a1 = (const Struct_140328ed0_a1*)this;
-    return (float)(const unsigned char)a1->unk11 * 0.0012000001f;
+    const Struct_140328ed0_a1* reverbParams = (const Struct_140328ed0_a1*)this;
+    return (float)(const unsigned char)reverbParams->unk11 * 0.0012000001f;
 }
 
 // sub_140328ef0  name: BGSReverbParameters::DoGetReverbLevel  // src: COMMONLIB (vtable slot 0x6: std::int32_t DoGetReverbLevel() const override)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Reads signed byte at +0xF and returns it multiplied by 100.
 int BGSReverbParameters::DoGetReverbLevel() {
     SKD_FN(140328ef0);
-    Struct_140328ef0_a1* a1 = (Struct_140328ef0_a1*)this;
-    return a1->unk0F * 100;
+    Struct_140328ef0_a1* reverbParams = (Struct_140328ef0_a1*)this;
+    return reverbParams->unk0F * 100;
 }
 
 // sub_140328f00  name: BGSReverbParameters::DoGetReverbDelay  // src: COMMONLIB (vtable slot 0x7: float DoGetReverbDelay() const override)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140328f00: scales byte at +0x12 by 0.001f
 float BGSReverbParameters::DoGetReverbDelay() {
     SKD_FN(140328f00);
-    const Struct_140328f00_a1* a1 = (const Struct_140328f00_a1*)this;
-    return (float)(const uint8_t)a1->unk12 * 0.001f;
+    const Struct_140328f00_a1* reverbParams = (const Struct_140328f00_a1*)this;
+    return (float)(const uint8_t)reverbParams->unk12 * 0.001f;
 }
 
 // sub_140328f20  name: BGSReverbParameters::DoGetDiffusion  // src: COMMONLIB (vtable slot 0x8: float DoGetDiffusion() const override)
@@ -246,9 +253,10 @@ float BGSReverbParameters::DoGetDiffusion() {
 }
 
 // sub_140328f60  name: BGSReverbParameters::DoGetHFReference  // src: COMMONLIB (vtable slot 0xa: [[nodiscard]] float DoGetHFReference() const override)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140328f60: returns uint16 field at +0xA converted to float
 float BGSReverbParameters::DoGetHFReference() {
     SKD_FN(140328f60);
-    const Struct_140328f60_a1* a1 = (const Struct_140328f60_a1*)this;
-    return (float)(const uint16_t)a1->unk0A;
+    const Struct_140328f60_a1* reverbParams = (const Struct_140328f60_a1*)this;
+    return (float)(const uint16_t)reverbParams->unk0A;
 }

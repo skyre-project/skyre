@@ -1373,41 +1373,43 @@ void TESObjectREFR::SetLeveledCreature(TESNPC* a, TESNPC* b) {
 }
 
 // sub_140301a20  name: TESObjectREFR::GetMultiBoundData  // src: FO4_PDB (order: between 140301960 and 140301b00; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 40, here 34)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140301a20: returns sub_14016a760(this + 0x70) if *(this + 0x40) matches either of two globals, else 0.
 void* TESObjectREFR::GetMultiBoundData() {
     SKD_FN(140301a20);
-    TESBoundObject* v1 = this->data.objectReference;
-    if (v1 == pBoundMarker || v1 == pRoomMarker)
+    TESBoundObject* baseObject = this->data.objectReference;
+    if (baseObject == pBoundMarker || baseObject == pRoomMarker)
         return ((void* (*)(char*))BaseExtraList_GetExtraByType_0x5f)((char*)&this->extraList);
     return 0;
 }
 
 // sub_140301e10  name: TESObjectREFR::SetSpawnContainer  // src: FO4_PDB (?SetSpawnContainer@TESObjectREFR@@QEAAXV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 6.9)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140301e10: gated lookup via sub_14017ebe0, conditional int snapshot pushed to list at self+0x70, then refcount release of the handle.
-int TESObjectREFR::SetSpawnContainer(int* a2) {
+int TESObjectREFR::SetSpawnContainer(int* containerHandle /* src: GUESS (medium) */) {
     SKD_FN(140301e10);
     Struct_140301e10_self* self = (Struct_140301e10_self*)this;
     char* rec = self->unk40;
     if (!TESContainer_ContainerCanHoldType(rec[0x1a]))
         return 0;
     TESObjectREFR* out = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer(a2, &out);
-    TESObjectREFR* v5 = out;
-    int v8;
-    int v9;
+    BSPointerHandleManagerInterface_GetSmartPointer(containerHandle, &out);
+    TESObjectREFR* sourceRef = out;
+    int handleValue;
+    int nullHandle;
     int* p;
-    if (v5 && v5->GetCalcLevel()) {
-        v8 = *a2;
-        p = &v8;
+    if (sourceRef && sourceRef->GetCalcLevel()) {
+        handleValue = *containerHandle;
+        p = &handleValue;
     } else {
-        v9 = BSUntypedPointerHandle_16_10_hNull;
-        p = &v9;
+        nullHandle = BSUntypedPointerHandle_16_10_hNull;
+        p = &nullHandle;
     }
     ExtraDataList_SetSpawnContainer((ExtraDataList*)&self->unk70, p);
-    if (v5) {
-        long old = _InterlockedExchangeAdd((volatile long*)&v5->_refCount, -1);
+    if (sourceRef) {
+        long old = _InterlockedExchangeAdd((volatile long*)&sourceRef->_refCount, -1);
         if (((old - 1) & 0x3FF) == 0)
-            static_cast<BSHandleRefObject&>(*v5).DeleteThis();
+            static_cast<BSHandleRefObject&>(*sourceRef).DeleteThis();
     }
     return 0;
 }
@@ -1478,11 +1480,12 @@ bool TESObjectREFR::GetQuestObject() {
 }
 
 // sub_1402e6600  name: TESObjectREFR::Is3DCritical  // src: FO4_PDB (TESObjectREFR::Is3DCritical; confidence: high; stands at the same place in 2 paired functions; size 1.0)
+// locals: src: GUESS (confidence: high) (named from their use)
 bool TESObjectREFR::Is3DCritical() {
     SKD_FN(1402e6600);
     char* a = (char*)this;
-    unsigned char t1 = *(unsigned char*)(a + 0x1a);
-    return (((t1 == 0x3eu) ? (unsigned long long)(unsigned long long)(a) : (unsigned long long)(0)) == 0);
+    unsigned char formType = *(unsigned char*)(a + 0x1a);
+    return (((formType == 0x3eu) ? (unsigned long long)(unsigned long long)(a) : (unsigned long long)(0)) == 0);
 }
 
 // sub_1402e7a20  name: TESObjectREFR::GetAction  // src: FO4_PDB (TESObjectREFR::GetAction; confidence: high; stands at the same place in 5 paired functions; size 1.0)
@@ -1500,15 +1503,16 @@ unsigned long long TESObjectREFR::GetActionRef() {
 }
 
 // sub_1402eeba0  name: TESObjectREFR::GetModelBoundSize  // src: FO4_PDB (TESObjectREFR::GetModelBoundSize; confidence: high; stands at the same place in 3 paired functions; size 1.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 float TESObjectREFR::GetModelBoundSize() {
     SKD_FN(1402eeba0);
     char* a = (char*)this;
-    char* t1 = *(char**)(a + 0x40);
-    if ((unsigned long long)(unsigned long long)(t1) != 0) {
-        return ((float (*)(char*))TESBoundObject_GetBoundSize)(t1);
+    char* baseObject = *(char**)(a + 0x40);
+    if ((unsigned long long)(unsigned long long)(baseObject) != 0) {
+        return ((float (*)(char*))TESBoundObject_GetBoundSize)(baseObject);
     }
-    float t2 = *(float*)(DAT_141b5be28);
-    return t2;
+    float fallbackSize = *(float*)(DAT_141b5be28);
+    return fallbackSize;
 }
 
 // sub_140301410  name: TESObjectREFR::GetMyLock  // src: FO4_PDB (TESObjectREFR::GetMyLock; confidence: medium; stands at the same place in 1 paired function; size 1.0)

@@ -18,9 +18,9 @@ unsigned BSAudioUtil::ClampFadeTimeSeconds(float x) {
 // sub_140cd48c0  name: BSAudioUtil::ClampAttenDecibels  // src: FO4_PDB (?ClampAttenDecibels@BSAudioUtil@@YAGM@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.5, 6.0 above the next one)
 // Scales a float by 100.0f and clamps the unsigned 16-bit integer result to 10000.
 // static
-uint16_t BSAudioUtil::ClampAttenDecibels(float a1) {
+uint16_t BSAudioUtil::ClampAttenDecibels(float decibels /* src: GUESS (medium) */) {
     SKD_FN(140cd48c0);
-    uint16_t v = (uint16_t)(int)(a1 * 100.0f);
+    uint16_t v = (uint16_t)(int)(decibels * 100.0f);
     if (v > 0x2710u)
         v = 0x2710u;
     return v;
@@ -44,7 +44,7 @@ unsigned short BSAudioUtil::ClampFadeTimeMS(char* a) {
 // sub_140cd4820  name: BSAudioUtil::SecondsToMilliseconds  // src: GUESS (confidence: high) (multiplies float by 1000 and truncates to int; a pure unit conversion called from music track update)
 // Converts seconds (float) to milliseconds (int).
 // static
-int BSAudioUtil::BSAudioUtil_SecondsToMilliseconds(float a1) {
+int BSAudioUtil::BSAudioUtil_SecondsToMilliseconds(float seconds /* src: GUESS (high) */) {
     SKD_FN(140cd4820);
-    return (int)(a1 * 1000.0f);
+    return (int)(seconds * 1000.0f);
 }

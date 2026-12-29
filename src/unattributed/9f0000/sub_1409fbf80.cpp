@@ -10,10 +10,10 @@ struct Opaque_1409fbf80_unused_a2;
 extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" void* SkyrimVM_RegisterStatsEvent(SkyrimVM*, void*);  // 1409da3a0
 
-extern "C" void* sub_1409fbf80(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, Opaque_1409fbf80_unused_a2* unused_a2 /* src: GUESS (low) */, ActiveEffect* arg3 /* src: GUESS (low) */) {
+extern "C" void* sub_1409fbf80(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, Opaque_1409fbf80_unused_a2* unused_a2 /* src: GUESS (low) */, ActiveEffect* source /* src: GUESS (low) */) {
     void* subObj = self->GetObjectHandlePolicy1();  // src: GUESS (medium)
     SkyrimVM* globalObj = GameVM_pInstance;  // src: GUESS (medium)
-    void* result = (*(void* (**)(void*, int, void*))(*(char**)subObj + 0x20))(subObj, 0x8e, arg3);  // src: GUESS (low)
+    void* result = (*(void* (**)(void*, int, void*))(*(char**)subObj + 0x20))(subObj, 0x8e, source);  // src: GUESS (low)
     // sub_1409da3a0 is SkyrimVM::RegisterStatsEvent (known name, comment only)
     return SkyrimVM_RegisterStatsEvent(globalObj, result);
 }

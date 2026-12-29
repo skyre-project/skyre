@@ -41,11 +41,11 @@ extern "C" void* DAT_14219dec8;
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1431dfb70;
 
-extern "C" char sub_14034fd70(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* actor /* src: GUESS (medium) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
+extern "C" char sub_14034fd70(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* actor /* src: GUESS (medium) */, TESObjectREFR* sourceRef /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
     int avInfoPair[2];  // src: GUESS (medium) [0]=AV index, [1]=new value bits
     avInfoPair[0] = 0;
     avInfoPair[1] = 0;
-    char result = Script_ParseParameters((char*)self, (char*)data, offset, actor, (long long)a4, script, (long long)ctx, &avInfoPair[0], &avInfoPair[1]);  // src: GUESS (medium)
+    char result = Script_ParseParameters((char*)self, (char*)data, offset, actor, (long long)sourceRef, script, (long long)ctx, &avInfoPair[0], &avInfoPair[1]);  // src: GUESS (medium)
     if (result) {
         Opaque_14034fd70_actorObj* actorObj = (Opaque_14034fd70_actorObj*)RTDynamicCast_a97da(actor, 0, TESObjectREFR_TypeDescriptor, Actor_TypeDescriptor, 0);  // dyn-cast to Actor (src: GUESS (low))
         if (actorObj) {

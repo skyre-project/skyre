@@ -91,7 +91,7 @@ struct ExtraDataList {
     SKD_METHOD BSExtraData* SetAnimationGraphManager(void** initArg /* src: GUESS (low) */); // sub_14015f380
     SKD_METHOD void SetLinkedRef(TESObjectREFR* value /* src: GUESS (medium) */, long long key /* src: GUESS (medium) */); // sub_1401675c0
     SKD_METHOD void SetActivateParent(TESObjectREFR* key /* src: GUESS (low) */, float value /* src: GUESS (medium) */, long long unused /* src: GUESS (low) */); // sub_140168780
-    SKD_METHOD void AddActivateRefChild(long long* param_2); // sub_140168b30
+    SKD_METHOD void AddActivateRefChild(long long* reference /* src: GUESS (medium) */); // sub_140168b30
     SKD_METHOD void SetExtraFlag(unsigned flags /* src: GUESS (medium) */, char set /* src: GUESS (medium) */);  // sub_1401726c0
     SKD_METHOD void SetEnchantmentData(unsigned long long data /* src: GUESS (medium) */, unsigned short flags /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */); // sub_140173170
     __declspec(noinline) void* Add(BSExtraData* arg);             // sub_14017e0e0
@@ -126,7 +126,7 @@ struct ExtraDataList {
     SKD_METHOD void SetNorthRotation(float rotation /* src: GUESS (high) */); // sub_14016e470
     __declspec(noinline) void RemoveExtraDataByType();            // sub_14016e9f0
     SKD_METHOD void SetCellHfCollision(long long* payload /* src: GUESS (medium) (new value stored into node+0x18) */); // sub_14016f200
-    SKD_METHOD void SetCanTalkToPlayer(char a2);        // sub_1401701c0
+    SKD_METHOD void SetCanTalkToPlayer(char isTalkAllowed /* src: GUESS (medium) */);        // sub_1401701c0
     SKD_METHOD long long AddFactionChangesExtra();      // sub_140170f10
     SKD_METHOD void SetExtra5BValue(TESFaction* val /* src: GUESS (medium) */); // sub_140171180
     SKD_METHOD bool IsIgnoredBySandbox();               // sub_140171b40
@@ -188,8 +188,8 @@ struct ExtraDataList {
     SKD_METHOD void SetOcclusionPlaneLinkedRefData(Opaque_14016af10_table* ref /* src: GUESS (medium) (stored into ref field) */); // sub_14016b0a0
     SKD_METHOD void SetAshPileRef(unsigned int* valueIn /* src: GUESS (low) */); // sub_1401672e0
     SKD_METHOD void* SetSpellEffectLightPtr(long long lightRef /* src: GUESS (medium) */); // sub_140169df0
-    SKD_METHOD void SetCell3DRef(long long* param_2 /* src: GUESS (medium) */); // sub_14016ee60
-    SKD_METHOD unsigned int AddAttachedArrow3D(__int64* src /* src: GUESS (low) */, BGSProjectile* arg3 /* src: GUESS (low) */);          // sub_140172460
+    SKD_METHOD void SetCell3DRef(long long* cellRef /* src: GUESS (medium) */); // sub_14016ee60
+    SKD_METHOD unsigned int AddAttachedArrow3D(__int64* src /* src: GUESS (low) */, BGSProjectile* projectile /* src: GUESS (low) */);          // sub_140172460
     SKD_METHOD void SetPoison(AlchemyItem* source /* src: GUESS (low) */, int count /* src: GUESS (medium) */); // sub_140169c60
     SKD_METHOD void SetSpawnContainer(int* newId /* src: GUESS (medium) */); // sub_140169f70
     SKD_METHOD void SetPatrolRefData(long long val /* src: GUESS (medium) */); // sub_14016d880
@@ -235,7 +235,7 @@ struct ExtraDataList {
     SKD_METHOD float GetHeadTrackingWeight();           // sub_140171cf0
     SKD_METHOD float GetFavorCost();                    // sub_140171e60
     SKD_METHOD unsigned* GetForcedLandingMarker(unsigned* outValue /* src: GUESS (medium) */); // sub_1401722a0
-    SKD_METHOD void AddAliasToExtraInstanceArray(TESQuest* arg2 /* src: GUESS (low) */, BGSRefAlias* arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */); // sub_1401728e0
+    SKD_METHOD void AddAliasToExtraInstanceArray(TESQuest* quest /* src: GUESS (low) */, BGSRefAlias* refAlias /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */); // sub_1401728e0
     SKD_METHOD void RemoveAliasFromExtraInstanceArray(BGSRefAlias* data /* src: GUESS (low) */); // sub_140172a00
     SKD_METHOD bool HasAlias();                         // sub_140172e00
     SKD_METHOD unsigned char IsEssentialFromAlias();    // sub_140172ec0
@@ -252,7 +252,7 @@ struct ExtraDataList {
     SKD_METHOD void SetLocationRefType(BGSKeyword* val /* src: GUESS (medium) */); // sub_140166d20
     SKD_METHOD void SetEnableStateParent(int* parentValue /* src: GUESS (low) */); // sub_140165660
     SKD_METHOD void SetActorPackageData(CustomActorPackageData* pkgData /* src: GUESS (medium) */); // sub_14016da20
-    SKD_METHOD void NotifyGuardsAboutActivation(TESObjectREFR* p2 /* src: GUESS (low) */, TESObjectREFR* p3 /* src: GUESS (low) */); // sub_1401719a0
+    SKD_METHOD void NotifyGuardsAboutActivation(TESObjectREFR* activator /* src: GUESS (low) */, TESObjectREFR* activatedRef /* src: GUESS (low) */); // sub_1401719a0
     SKD_METHOD void* GetLock();                         // sub_140164480
     SKD_METHOD void* GetMapMarkerData();                // sub_1401644e0
     SKD_METHOD TESForm* GetOwner();                     // sub_140164570
@@ -366,7 +366,7 @@ struct ExtraDataList {
     SKD_METHOD void ClearWaterCurrentActionArray();     // sub_140174460
     SKD_METHOD void SetEncounterZone(BGSEncounterZone* encounterZone /* src: GUESS (medium) */); // sub_14016a0d0
     SKD_METHOD void SetRadius(float value /* src: GUESS (medium) */); // sub_14016c1f0
-    SKD_METHOD void SetNavMeshPortal(BSExtraData* p2 /* src: GUESS (medium) */); // sub_14016fc20
+    SKD_METHOD void SetNavMeshPortal(BSExtraData* source /* src: GUESS (medium) */); // sub_14016fc20
     SKD_METHOD bool RestoreSavedHavokData(TESObjectREFR* ref /* src: GUESS (medium) */); // sub_1401700f0
     SKD_METHOD void SetStartingWorldOrCellForRef(TESObjectREFR* form /* src: GUESS (medium) */); // sub_140170840
     SKD_METHOD float GetTimeLeft();                     // sub_140164920
@@ -432,7 +432,7 @@ struct ExtraDataList {
     SKD_METHOD void MoveExtraTypes(BaseExtraList* src /* src: GUESS (high) */, bool removeFromSrc /* src: GUESS (high) */); // sub_14015a2f0
     SKD_METHOD Struct_1402e6e50* GetExtraDataByType();  // sub_1401692e0
     SKD_METHOD void SetExtraFlags(unsigned flags /* src: GUESS (medium) */); // sub_140170a50
-    SKD_METHOD void SetUniqueID(short word /* src: GUESS (medium) */, int id32 /* src: GUESS (medium) */); // sub_140171ee0
+    SKD_METHOD void SetUniqueID(short word /* src: GUESS (medium) */, int identifier /* src: GUESS (medium) */); // sub_140171ee0
     SKD_METHOD ExtraMissingLinkedRefIDs* GetOrCreateExtraMissingLinkedRefIDs(); // sub_1401670e0
     SKD_METHOD long long SetOrCreateVector3Extra(float* vec /* src: GUESS (medium) */); // sub_1401744c0
     SKD_METHOD long long SetOrCreatePosition(float* pos /* src: GUESS (medium) */); // sub_1401745c0

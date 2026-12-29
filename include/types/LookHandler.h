@@ -53,7 +53,7 @@ struct LookHandler : public PlayerInputHandler {
     SKD_METHOD void ProcessSixaxis(MouseMoveEvent* ev /* src: GUESS (medium) */, PlayerControlsData* data /* src: GUESS (medium) */);           // sub_1407b32a0
     SKD_METHOD void ProcessMouseMove_1407b3270(const MouseMoveEvent* mouseMoveEvent, float* out /* src: GUESS (medium) */); // sub_1407b3270
     SKD_METHOD bool Actor_CanCastCurrentSpell(int handle /* src: GUESS (low) */); // sub_1407b4490
-    SKD_METHOD long long BuildSixaxisLookSample(int arg2 /* src: GUESS (low) */, int arg3 /* src: GUESS (low) */, int arg4 /* src: GUESS (low) */); // sub_1407b4d10
+    SKD_METHOD long long BuildSixaxisLookSample(int sourceDevice /* src: GUESS (low) */, int sourceKind /* src: GUESS (low) */, int sourceIndex /* src: GUESS (low) */); // sub_1407b4d10
 };
 
 static_assert(sizeof(LookHandler) == 0xB8, "LookHandler layout");

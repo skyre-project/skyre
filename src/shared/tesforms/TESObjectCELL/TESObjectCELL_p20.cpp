@@ -461,11 +461,12 @@ void TESObjectCELL::SetWaterType(void* value /* src: GUESS (medium) */) {
 }
 
 // sub_1402bf600  name: TESObjectCELL::IsCrimeFlagSet  // src: GUESS (confidence: low) (returns true if bit 5 or 6 of a 16-bit flags field at +0x40 is set; its only caller is IsCrimeToActi)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402bf600: tests bits 5 and 6 of the 16-bit flags field at +0x40
 bool TESObjectCELL::IsCrimeFlagSet() {
     SKD_FN(1402bf600);
-    Struct_1402bf600_a1* a1 = (Struct_1402bf600_a1*)this;
-    uint16_t v = a1->unk40;
+    Struct_1402bf600_a1* cell = (Struct_1402bf600_a1*)this;
+    uint16_t v = cell->unk40;
     if ((uint8_t)((uint8_t)v >> 5) & 1)
         return true;
     if ((uint8_t)((uint8_t)v >> 6) & 1)
@@ -787,11 +788,12 @@ bool TESObjectCELL::AddDecalRef(int* handle /* src: GUESS (low) */) {
 }
 
 // sub_1402da3b0  name: TESObjectCELL::GetWaterRefList  // src: FO4_PDB (?GetWaterRefList@TESObjectCELL@@QEAAPEAV?$BSSimpleList@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@@XZ, best candidate within its source file (tools: small pool), confidence: low: score 7.1, 7.1 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402da3b0: returns field +0x130 offset by +0x100 if non-null
 HandleListNode* TESObjectCELL::GetWaterRefList() {
     SKD_FN(1402da3b0);
-    Struct_1402da3b0* a1 = (Struct_1402da3b0*)this;
-    Struct_1402da3b0_p* p = (Struct_1402da3b0_p*)a1->unk130;
+    Struct_1402da3b0* cell = (Struct_1402da3b0*)this;
+    Struct_1402da3b0_p* p = (Struct_1402da3b0_p*)cell->unk130;
     if (p)
         return (HandleListNode*)&p->unk100;
     return nullptr;

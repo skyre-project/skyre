@@ -176,8 +176,8 @@ struct AllocObj {
 }
 
 // sub_1407fc080  name: Projectile::GetImpactData  // src: LE_MAP (?GetImpactData@Projectile@@QAEPAVImpactData@1@PAVTESObjectREFR@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1407fc080 -- walk the intrusive list at self+0xa0; return the node whose handle (at node+0x18) resolves to p2.
-Struct_1407f1040* Projectile::GetImpactData(Actor* p2 /* src: GUESS (medium) */) {
+// sub_1407fc080 -- walk the intrusive list at self+0xa0; return the node whose handle (at node+0x18) resolves to targetActor.
+Struct_1407f1040* Projectile::GetImpactData(Actor* targetActor /* src: GUESS (medium) */) {
     SKD_FN(1407fc080);
     Opaque_1407fc080_res* res = 0;  // src: GUESS (high) matched list node
     Struct_1407fc080_n* n = (Struct_1407fc080_n*)&this->impacts;  // src: GUESS (high) list cursor
@@ -187,7 +187,7 @@ Struct_1407f1040* Projectile::GetImpactData(Actor* p2 /* src: GUESS (medium) */)
         Struct_1407fc080_val* val = (Struct_1407fc080_val*)n->unk00;  // src: GUESS (high) current node
         RefGuard g(0);
         BSPointerHandleManagerInterface_GetSmartPointer(&val->unk18, &g.p);
-        if (g.p == (char*)p2) res = (Opaque_1407fc080_res*)val;
+        if (g.p == (char*)targetActor) res = (Opaque_1407fc080_res*)val;
         n = (Struct_1407fc080_n*)next;
         if (res != 0) break;
     }

@@ -23,7 +23,7 @@ extern "C" unsigned long long DAT_1433301a0[];
 extern "C" unsigned int DAT_1433301b8;
 extern "C" unsigned int BSGraphics_State_FlushDeferredState(char);  // 141010de0
 
-extern "C" long long sub_14100d520(Opaque_14100d520_context* context /* src: GUESS (low) */, Struct_14100d520_state* state /* src: GUESS (medium) */, int stateValue /* src: GUESS (low) */, unsigned int arg4 /* src: GUESS (low) */, int scale /* src: GUESS (low) */) {
+extern "C" long long sub_14100d520(Opaque_14100d520_context* context /* src: GUESS (low) */, Struct_14100d520_state* state /* src: GUESS (medium) */, int stateValue /* src: GUESS (low) */, unsigned int startIndex /* src: GUESS (low) */, int scale /* src: GUESS (low) */) {
     int flagsCache;  // src: GUESS (medium)
     int offsets[2];  // src: GUESS (medium)
     long long handles[2];  // src: GUESS (medium)
@@ -60,5 +60,5 @@ extern "C" long long sub_14100d520(Opaque_14100d520_context* context /* src: GUE
     ((void (*)(void*, int, int, long long*, int*, int*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->IASetVertexBuffers)(
         BSGraphics_pContext, 0, 2, handles, offsets, &zeroField);
     return ((long long (*)(void*, unsigned int, unsigned int, int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->DrawIndexed)(
-        BSGraphics_pContext, 2 * scale, arg4, 0);
+        BSGraphics_pContext, 2 * scale, startIndex, 0);
 }

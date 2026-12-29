@@ -55,6 +55,7 @@ static unsigned long long CountSet(LNode* n /* src: GUESS (medium) */) {
     return c;
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140342d90(Script* self /* src: GUESS (medium) */, Struct_140342d90_other* other /* src: GUESS (medium) */) {
     // Re-entrancy guard around the editor-name lookup (vtbl slot 0x32 = GetFormEditorID).
     if (g_BGSBipedModelList_ResolveListFormRef_flag == 0) {
@@ -65,10 +66,10 @@ extern "C" unsigned long long sub_140342d90(Script* self /* src: GUESS (medium) 
             unsigned long long len = other->unk18;  // src: GUESS (medium)
             if (len == 0xffff) len = strlen(other->unk10);
             if ((int)len != 0) {
-                const char* s2 = "";  // src: GUESS (low)
-                if (other->unk10) s2 = other->unk10;
-                const char* s1 = self->GetFormEditorID();  // src: GUESS (low)
-                if (_stricmp(s1, s2) != 0) return 1;
+                const char* otherEditorId = "";  // src: GUESS (low)
+                if (other->unk10) otherEditorId = other->unk10;
+                const char* editorId = self->GetFormEditorID();  // src: GUESS (low)
+                if (_stricmp(editorId, otherEditorId) != 0) return 1;
             }
         }
     }

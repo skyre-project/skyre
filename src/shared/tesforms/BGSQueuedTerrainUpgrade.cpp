@@ -322,29 +322,31 @@ BGSQueuedTerrainUpgrade* BGSQueuedTerrainUpgrade::DeletingDtor(unsigned int dele
 }
 
 // sub_14051a930  name: BGSQueuedTerrainUpgrade::QReady  // src: LE_MAP (?QReady@BGSQueuedTerrainUpgrade@@UAE_NXZ, matched by vtable slot 0x1 of BGSQueuedTerrainUpgrade)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_14051a930: check four sub-object type fields at +0x18..+0x30
 // body: MUDCRAB (leaves/ItemQueries.cpp)
 bool BGSQueuedTerrainUpgrade::QReady_14051a930() {
     SKD_FN(14051a930);
-    Obj* a1 = (Obj*)this;
-    return check(a1->s0) && check(a1->s1) && check(a1->s2) && check(a1->s3);
+    Obj* queueObject = (Obj*)this;
+    return check(queueObject->s0) && check(queueObject->s1) && check(queueObject->s2) && check(queueObject->s3);
 }
 
 // sub_14051c6c0  name: BGSQueuedTerrainUpgrade::CheckValid  // src: LE_MAP (?CheckValid@BGSQueuedTerrainUpgrade@@UAE_NXZ, matched by vtable slot 0x3 of BGSQueuedTerrainUpgrade)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Checks readiness flags on the owner (+0x8) and its 4 sub-entries (+0x30, stride 0x50), plus byte at +0x14.
 unsigned int BGSQueuedTerrainUpgrade::CheckValid_14051c6c0() {
     SKD_FN(14051c6c0);
-    Self* a1 = (Self*)this;
-    Owner* v1 = a1->owner;
-    if (test_bit(v1->flags, 2)) {
+    Self* upgradeSelf = (Self*)this;
+    Owner* upgradeOwner = upgradeSelf->owner;
+    if (test_bit(upgradeOwner->flags, 2)) {
         uint32_t i = 0;
         do {
-            SubEntry* e = get_entry(v1, i);
+            SubEntry* e = get_entry(upgradeOwner, i);
             if (!test_bit(e->flags, 1))
                 return (unsigned int)(bool)(false);
             ++i;
         } while (i < 4);
-        if (a1->byte14 == 0)
+        if (upgradeSelf->byte14 == 0)
             return (unsigned int)(bool)(true);
     }
     return (unsigned int)(bool)(false);

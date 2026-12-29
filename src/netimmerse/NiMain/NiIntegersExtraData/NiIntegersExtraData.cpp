@@ -135,6 +135,7 @@ void NiIntegersExtraData::Destruct_1410022f0() {
 }
 
 // sub_140f12710  name: NiIntegersExtraData::IsEqual  // src: COMMONLIB (vtable slot 0x1c: bool IsEqual(NiObject* a_object) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Compares two objects' uint32_t array buffers (count at +0x18, data pointer at +0x20) for equality.
 bool NiIntegersExtraData::IsEqual(NiObject* object) {
     SKD_FN(140f12710);
@@ -145,20 +146,20 @@ bool NiIntegersExtraData::IsEqual(NiObject* object) {
     if (count != *(const uint32_t*)((const char*)object + 0x18))
         return false;
 
-    const uint32_t* p1 = (const uint32_t* const)this->value;
-    const uint32_t* p2 = *(const uint32_t* const*)((const char*)object + 0x20);
-    if (p1) {
-        if (!p2)
+    const uint32_t* ownItems = (const uint32_t* const)this->value;
+    const uint32_t* otherItems = *(const uint32_t* const*)((const char*)object + 0x20);
+    if (ownItems) {
+        if (!otherItems)
             return false;
 
         for (uint32_t i = 0; i < count; ++i) {
-            if (p1[i] != p2[i])
+            if (ownItems[i] != otherItems[i])
                 return false;
         }
         return true;
     }
 
-    if (!p2)
+    if (!otherItems)
         return true;
 
     return false;

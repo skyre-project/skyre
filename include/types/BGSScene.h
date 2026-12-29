@@ -136,16 +136,16 @@ struct BGSScene : public TESForm {
     SKD_METHOD void Update();                           // sub_1403a76b0
     SKD_METHOD void RunScene();                         // sub_1403a7970
     SKD_METHOD char CanActorsRunScene();                // sub_1403a7b50
-    SKD_METHOD void SetSceneActive(char enable /* src: GUESS (high) */, BGSScene* arg2 /* src: GUESS (low) */, TESQuest* quest /* src: GUESS (low) */); // sub_1403a8060
+    SKD_METHOD void SetSceneActive(char enable /* src: GUESS (high) */, BGSScene* otherScene /* src: GUESS (low) */, TESQuest* quest /* src: GUESS (low) */); // sub_1403a8060
     SKD_METHOD long long ForceSceneStart();             // sub_1403a8320
     SKD_METHOD void UpdateRandomScene();                // sub_1403a8540
     SKD_METHOD unsigned char GetSceneActionComplete(unsigned int key /* src: GUESS (medium) */); // sub_1403a89b0
     SKD_METHOD unsigned ExecuteActionsForRef(Actor* target /* src: GUESS (medium) */, int* outFlag /* src: GUESS (medium) */); // sub_1403a8aa0
     SKD_METHOD unsigned char IsScenePackageActionActive(TESPackage* visitorData /* src: GUESS (low) */, Actor* visitorExtra /* src: GUESS (low) */); // sub_1403a8bb0
     SKD_METHOD void ForEachAction(unsigned char flag /* src: GUESS (medium) */); // sub_1403a93c0
-    SKD_METHOD long long DeletingDtor(unsigned int a2);         // sub_1403aa560
+    SKD_METHOD long long DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);         // sub_1403aa560
     SKD_METHOD int RestartActiveActionForAlias(unsigned key); // sub_1403a8830
-    SKD_METHOD void PostEvent(Actor* param_2, unsigned int param_3); // sub_1403a8980
+    SKD_METHOD void PostEvent(Actor* eventActor /* src: GUESS (medium) */, unsigned int eventKind /* src: GUESS (medium) */); // sub_1403a8980
     SKD_METHOD long long RefreshAliasRefCache(unsigned* request /* src: GUESS (low) */); // sub_1403a9c70
     SKD_METHOD int UpdateActionCompletion(clib::BSTArray<void>* ref /* src: GUESS (low) */); // sub_1403a9d90
     SKD_METHOD bool LoadFromFile(void* file__p);        // sub_1403a9e40

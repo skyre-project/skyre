@@ -545,7 +545,7 @@ int GHeapAllocLite::ReallocInPlace(Struct_1411b0af0* region /* src: GUESS (low) 
 
 // sub_1411b16a0  name: GHeapAllocLite::VisitMem  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.844; declared void GHeapAllocLite::VisitMem(GHeapMemVisitor *,GHeapMemVisitor::Category)const)
 // sub_1411b16a0: builds a local 9-qword record (fields [2],[3],[4..7] set), then forwards to sub_1411b1a00 with a3 as 5th stack arg.
-long long GHeapAllocLite::VisitMem(long long arg2 /* src: GUESS (low) */, int arg3 /* src: GUESS (low) */) {
+long long GHeapAllocLite::VisitMem(long long memVisitor /* src: GUESS (low) */, int category /* src: GUESS (low) */) {
     SKD_FN(1411b16a0);
     Struct_1411b16a0* self /* src: GUESS (medium) */ = (Struct_1411b16a0*)this;
     long long record[9];  // src: GUESS (medium) local record passed to sub_1411b1a00
@@ -553,7 +553,7 @@ long long GHeapAllocLite::VisitMem(long long arg2 /* src: GUESS (low) */, int ar
     Opaque_1411b16a0_target* target = (Opaque_1411b16a0_target*)self->unk18;  // src: GUESS (low) pointer read from self+0x18
     memset(&record[4], 0, 0x20);  // zero record[4..7]
     record[3] = 0x10;
-    return GHeapAllocLite_TraverseSceneGraph(self, target, record, arg2, arg3);
+    return GHeapAllocLite_TraverseSceneGraph(self, target, record, memVisitor, category);
 }
 
 // sub_1411b18a0  name: GHeapAllocLite::splitNode  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.663; declared void GHeapAllocLite::splitNode(GHeapDualTNode *,unsigned char *,unsigned __int64))

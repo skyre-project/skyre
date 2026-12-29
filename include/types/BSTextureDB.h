@@ -9,7 +9,7 @@
 
 // a namespace in the original
 struct BSTextureDB {
-    static SKD_METHOD int Request(const char* name /* src: GUESS (high) */, int64_t* out /* src: GUESS (high) */, bool reuseCache /* src: GUESS (low) */, char fmt /* src: GUESS (medium) */, unsigned optA /* src: GUESS (medium) */, unsigned p6 /* src: GUESS (low) */, unsigned char optC /* src: GUESS (medium) */); // sub_140fd3840
+    static SKD_METHOD int Request(const char* name /* src: GUESS (high) */, int64_t* out /* src: GUESS (high) */, bool reuseCache /* src: GUESS (low) */, char fmt /* src: GUESS (medium) */, unsigned optA /* src: GUESS (medium) */, unsigned loadFlags /* src: GUESS (low) */, unsigned char optC /* src: GUESS (medium) */); // sub_140fd3840
     static SKD_METHOD unsigned int Demand(char* Source /* src: GUESS (high) */, volatile long** refHolder /* src: GUESS (medium) */, bool locked /* src: GUESS (medium) */, char paramFlag /* src: GUESS (low) */, int paramInt /* src: GUESS (low) */, unsigned char paramByte /* src: GUESS (low) */, char useLoader /* src: GUESS (medium) */); // sub_140fd39a0
     static SKD_METHOD char GetDBID(const char* Source /* src: GUESS (high) */, unsigned* outKey /* src: GUESS (medium) */); // sub_140fd3e10
     static SKD_METHOD bool GetCached(char* base_dir /* src: GUESS (low) */, long long* out_handle /* src: GUESS (medium) */); // sub_140fd4010

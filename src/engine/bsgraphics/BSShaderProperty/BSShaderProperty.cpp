@@ -428,10 +428,10 @@ bool BSShaderProperty::QCanBeAffectedByLight(BSLight* light /* src: GUESS (mediu
 
 // sub_1414e8580  name: BSShaderProperty::~BSShaderProperty  // src: COMMONLIB (vtable slot 0x0: ~BSShaderProperty() override)
 // sub_1414e8580: calls sub_1414e7640(self); if (flag & 1) sub_1415a743c(self, 0x88); returns self.
-BSShaderProperty* BSShaderProperty::DeletingDtor(unsigned int a2) {
+BSShaderProperty* BSShaderProperty::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1414e8580);
     this->DestroyMembers();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         ((void (*)(void*, int))operator_delete_sized)(this, 0x88);
     return this;
 }
@@ -525,14 +525,15 @@ long long BSShaderProperty::LoadBinary_1414e74e0(NiStream* stream /* src: GUESS 
 }
 
 // sub_1414e7ec0  name: BSShaderProperty::CanMerge  // src: COMMONLIB (vtable slot 0x30: virtual bool CanMerge(const BSShaderProperty* a_other))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414e7ec0: compare +0x38 and delegate equality check to vfunc +0x18 on +0x78
 bool BSShaderProperty::CanMerge(BSShaderProperty* other) {
     SKD_FN(1414e7ec0);
     if (this->flags != other->flags)
         return false;
-    void* p1 = *(void* const*)((const char*)this + 0x78);
-    void* p2 = *(void* const*)((const char*)other + 0x78);
-    return (*(bool (**)(void*, void*))(*(char**)p1 + 0x18))(p1, p2);
+    void* ownMaterial = *(void* const*)((const char*)this + 0x78);
+    void* otherMaterial = *(void* const*)((const char*)other + 0x78);
+    return (*(bool (**)(void*, void*))(*(char**)ownMaterial + 0x18))(ownMaterial, otherMaterial);
 }
 
 // sub_1414e7f80  name: BSShaderProperty::SetFadeNodeRecurse  // src: LE_MAP (?SetFadeNodeRecurse@BSShaderProperty@@SAXPAVNiAVObject@@PAVBSFadeNode@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.9, 4.7 above the next one)

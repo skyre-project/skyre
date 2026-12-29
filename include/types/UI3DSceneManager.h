@@ -62,7 +62,7 @@ struct UI3DSceneManager {
     SKD_METHOD void AddImageSpaceMod(void* valueSlot__p); // sub_14098b320
     SKD_METHOD void PopLightScheme_14098b3f0(void* itemHandle__p); // sub_14098b3f0
     SKD_METHOD unsigned CreateUICamera();               // sub_1409894d0
-    SKD_METHOD void DrawUIElements(int a2, NiCamera* a3, bool a4); // sub_1409899c0
+    SKD_METHOD void DrawUIElements(int requestedScheme /* src: GUESS (medium) */, NiCamera* renderCamera /* src: GUESS (medium) */, bool secondPass /* src: GUESS (medium) */); // sub_1409899c0
     SKD_METHOD char* UpdateShadowLights(float* cam /* src: GUESS (medium) */); // sub_14098a670
     __declspec(noinline) void AdvanceSlotMovie(NiNode* flags /* src: GUESS (low) */); // sub_14098aa30
     SKD_METHOD void SyncTransformFromNode();            // sub_14098af00

@@ -55,6 +55,7 @@ struct TagScope {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_141094b10(NiStream* self, MoppCode** outCode /* src: GUESS (medium) */) {
     TagScope scope(0x39);  // src: GUESS (low) RAII tag scope for the allocation
 
@@ -71,21 +72,21 @@ extern "C" __int64 sub_141094b10(NiStream* self, MoppCode** outCode /* src: GUES
     *outCode = mopp;
 
     int codeSize = 0;  // src: GUESS (high) size read from stream
-    NiBinaryStream* s1 = self->iStr;  // src: GUESS (low) stream handle for size read
+    NiBinaryStream* countStream = self->iStr;  // src: GUESS (low) stream handle for size read
     int step4 = 4;  // src: GUESS (low) byte count argument
-    *(int*)&s1->_absoluteCurrentPos += (*(int(__fastcall**)(char*, int*, __int64, int*, int))(&s1->_readFn))(
-        (char*)s1, &codeSize, 4, &step4, 1);
+    *(int*)&countStream->_absoluteCurrentPos += (*(int(__fastcall**)(char*, int*, __int64, int*, int))(&countStream->_readFn))(
+        (char*)countStream, &codeSize, 4, &step4, 1);
 
-    NiBinaryStream* s2 = self->iStr;  // src: GUESS (low) stream handle for info read
-    *(int*)&s2->_absoluteCurrentPos += (*(int(__fastcall**)(char*, __m128*, __int64, void*, int))(&s2->_readFn))(
-        (char*)s2, &(*outCode)->info, 0x10, nullptr, 0);
+    NiBinaryStream* infoStream = self->iStr;  // src: GUESS (low) stream handle for info read
+    *(int*)&infoStream->_absoluteCurrentPos += (*(int(__fastcall**)(char*, __m128*, __int64, void*, int))(&infoStream->_readFn))(
+        (char*)infoStream, &(*outCode)->info, 0x10, nullptr, 0);
 
     if (self->header.version >= 0x51u) {
         int8_t bt = 0;  // src: GUESS (medium) build type read from stream
-        NiBinaryStream* s3 = self->iStr;  // src: GUESS (low) stream handle for build type
+        NiBinaryStream* typeStream = self->iStr;  // src: GUESS (low) stream handle for build type
         int step1 = 1;  // src: GUESS (low) byte count argument
-        *(int*)&s3->_absoluteCurrentPos += (*(int(__fastcall**)(char*, int8_t*, __int64, int*, int))(&s3->_readFn))(
-            (char*)s3, &bt, 1, &step1, 1);
+        *(int*)&typeStream->_absoluteCurrentPos += (*(int(__fastcall**)(char*, int8_t*, __int64, int*, int))(&typeStream->_readFn))(
+            (char*)typeStream, &bt, 1, &step1, 1);
         (*outCode)->buildType = bt;
     } else {
         (*outCode)->buildType = 1;
@@ -101,9 +102,9 @@ extern "C" __int64 sub_141094b10(NiStream* self, MoppCode** outCode /* src: GUES
             hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &m->data, reqCap, 1);
         }
         m->data.size = count;
-        NiBinaryStream* s4 = self->iStr;  // src: GUESS (low) stream handle for data read
-        *(int*)&s4->_absoluteCurrentPos += (*(int(__fastcall**)(char*, char*, unsigned int, void*, int))(&s4->_readFn))(
-            (char*)s4, (*outCode)->data.data, codeSize, nullptr, 0);
+        NiBinaryStream* bodyStream = self->iStr;  // src: GUESS (low) stream handle for data read
+        *(int*)&bodyStream->_absoluteCurrentPos += (*(int(__fastcall**)(char*, char*, unsigned int, void*, int))(&bodyStream->_readFn))(
+            (char*)bodyStream, (*outCode)->data.data, codeSize, nullptr, 0);
     }
 
     if (self->sourceIsLittleEndian != 1) {

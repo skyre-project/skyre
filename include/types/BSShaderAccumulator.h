@@ -162,7 +162,7 @@ struct BSShaderAccumulator : public NiAlphaAccumulator {
     SKD_METHOD char ProcessShaderPasses(BSGeometry* geometry /* src: GUESS (high) */, BSShaderProperty* shaderProp /* src: GUESS (high) */); // sub_14151ec10
     SKD_METHOD long long sub_141520f70();               // sub_141520f70
     SKD_METHOD long long RenderFirstPersonView_End(bool forced /* src: GUESS (medium) */); // sub_1415212d0
-    SKD_METHOD BSShaderAccumulator* DeletingDtor(unsigned int a2);       // sub_141521db0
+    SKD_METHOD BSShaderAccumulator* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_141521db0
     SKD_METHOD long long sub_14151ee60(unsigned int value /* src: GUESS (low) */); // sub_14151ee60
     SKD_METHOD void RenderBatches(unsigned int renderFlags /* src: GUESS (medium) */); // sub_14151ef40
     SKD_METHOD long long RenderPostComposite(unsigned passFlags /* src: GUESS (medium) */); // sub_14151f540

@@ -714,9 +714,9 @@ L20:
 // sub_14026f7c0  name: TESFurniture::CalculateDoFavor  // src: COMMONLIB (vtable slot 0x4d: bool CalculateDoFavor(Actor* a_activator, bool a_arg2, TESObjectREFR* a_toActivate, float a_arg3) override)
 // sub_14026f7c0: conditional dispatch on a1+0xE4 flag; falls back to probes, then sub_1406f45c0 report call
 // body: MUDCRAB (skyrim_shared/forms/TESFurniture_26f7c0.cpp)
-char TESFurniture::CalculateDoFavor(Actor* activator, char a3, TESObjectREFR* toActivate, float a5) {
+char TESFurniture::CalculateDoFavor(Actor* activator, char countsAsFavor /* src: GUESS (medium) */, TESObjectREFR* toActivate, float a5) {
     SKD_FN(14026f7c0);
-    if (a3 && (furnFlags & 0x80000000) > 0) {
+    if (countsAsFavor && (furnFlags & 0x80000000) > 0) {
         AIProcess_ProcessGreet_f45c0(*(long long*)((char*)activator + 0xF8), activator, 4, 0x13, (long long)g_pPlayer, 0, 0, 0, 1, 0);
         return 0;
     }
@@ -761,6 +761,7 @@ TESFurniture* TESFurniture::DeletingDtor(unsigned int flags /* src: GUESS (mediu
 }
 
 // sub_140303cc0  name: TESFurniture::FindOccupiedEntryPoint  // src: GUESS (confidence: low) (loops 0x19 slots, checks owner form type 0x28 furniture, resolves handles, records matching slot in )
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140303cc0 -- (self, ctx): for slot i in [0,0x19) with sub_14026e720(self, i) true, resolve the slot's handle:
 //   ctx = {target* @0, owner @8, int slot @0x10, source @0x18}. Under owner's read lock (owner+0x88, taken recursively) the
 //   handle comes from owner+0x70 lookup id 0x12 (result, then id 0x7e looked up and ignored) via sub_1401820a0 when the
@@ -805,15 +806,15 @@ TESFurniture* TESFurniture::FindOccupiedEntryPoint(Struct_140303cc0* ctx) {
                 ExtraReservedMarkers* sourceObj = (ExtraReservedMarkers*)(ctx->unk18);  // src: GUESS (high)
                 if (sourceObj) {
                     unsigned tmp;  // src: GUESS (low)
-                    char* o2 = nullptr;  // src: GUESS (low)
-                    BSPointerHandleManagerInterface_GetSmartPointer_676c0(sub_1401824d0(sourceObj, &tmp, slot), &o2);
-                    if (o2) {
+                    char* sourceRef = nullptr;  // src: GUESS (low)
+                    BSPointerHandleManagerInterface_GetSmartPointer_676c0(sub_1401824d0(sourceObj, &tmp, slot), &sourceRef);
+                    if (sourceRef) {
                         got = true;
-                        if (o2 == (char*)ctx->unk00) {
+                        if (sourceRef == (char*)ctx->unk00) {
                             ctx->unk10 = slot;
                             keepScanning = 0;
                         }
-                        release(o2);
+                        release(sourceRef);
                     }
                 }
                 if (!got) {

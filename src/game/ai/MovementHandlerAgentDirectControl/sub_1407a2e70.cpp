@@ -13,8 +13,8 @@ static_assert(sizeof(Struct_1407a2e70_a1) == 0x58, "Struct_1407a2e70_a1 layout")
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 
-extern "C" void* sub_1407a2e70(Struct_1407a2e70_a1* a1) {
-    char* lockObj = (char*)&a1->unk50;  // src: GUESS (confidence: medium)
+extern "C" void* sub_1407a2e70(Struct_1407a2e70_a1* state /* src: GUESS (low) */) {
+    char* lockObj = (char*)&state->unk50;  // src: GUESS (confidence: medium)
     try {
         BSReadWriteLock_LockForRead(lockObj);
         if (lockObj)
@@ -22,5 +22,5 @@ extern "C" void* sub_1407a2e70(Struct_1407a2e70_a1* a1) {
     } catch (...) {
         throw;
     }
-    return &a1->unk30;
+    return &state->unk30;
 }

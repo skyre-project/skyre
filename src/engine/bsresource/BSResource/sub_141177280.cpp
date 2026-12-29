@@ -55,9 +55,9 @@ void AcquireTableLock_141177280(Struct_1411758a0* table) {
 }
 
 // body: MUDCRAB (bssystem/DBTraits_246ef0.cpp)
-extern "C" int sub_141177280(Struct_141177280_owner* owner /* src: GUESS (low) */, Struct_140ec9c20* key /* src: GUESS (low) */, Opaque_141177280_a3* a3) throw(...) {
+extern "C" int sub_141177280(Struct_141177280_owner* owner /* src: GUESS (low) */, Struct_140ec9c20* key /* src: GUESS (low) */, Opaque_141177280_a3* recordOut /* src: GUESS (low) */) throw(...) {
     RecordPath_141177280 path;  // src: GUESS (medium) 192-byte scope object
-    BSResource_Table_FindOrCreateRecord(&path, key, a3);
+    BSResource_Table_FindOrCreateRecord(&path, key, recordOut);
     Struct_1411758a0* lockTable = (Struct_1411758a0*)&owner->unk110;  // src: GUESS (medium) spin-lock table
     AcquireTableLock_141177280(lockTable);
     void** slot = BSResource_EntryDB_FindSlot(lockTable, key, g_BSResource_QTombstone_deadbeef);  // src: GUESS (medium) table slot for key

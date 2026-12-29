@@ -39,6 +39,7 @@ extern "C" char DAT_143220b70[];
 extern "C" char DAT_143220c70[];
 extern "C" char DAT_143220d70[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140610670(void* ctx /* src: GUESS (low) */, Struct_140610670_query* query /* src: GUESS (medium) */, int* outRec /* src: GUESS (medium) */) {
     int tableIds[3];  // src: GUESS (medium) (table order 7, 6, 3)
     tableIds[0] = 7;
@@ -84,11 +85,11 @@ extern "C" char sub_140610670(void* ctx /* src: GUESS (low) */, Struct_140610670
             char* key1 = str_Empty_19;  // src: GUESS (medium)
             if (query->unk08) key1 = (char*)query->unk08;
             BSString_Set_0d710(&String1, key1, 0);
-            auto& s3 = rec.s3;  // src: GUESS (medium)
-            s3.a = 0;
-            s3.b = 0;
-            long long& s3a = s3.a;  // src: GUESS (low)
-            int& s3b = s3.b;  // src: GUESS (low)
+            auto& secondKey = rec.s3;  // src: GUESS (medium)
+            secondKey.a = 0;
+            secondKey.b = 0;
+            long long& s3a = secondKey.a;  // src: GUESS (low)
+            int& s3b = secondKey.b;  // src: GUESS (low)
             char* key2 = str_Empty_19;  // src: GUESS (medium)
             if (query->unk18) key2 = (char*)query->unk18;
             BSString_Set_0d710(&s3a, key2, 0);

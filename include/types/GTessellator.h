@@ -101,7 +101,7 @@ struct GTessellator {
     uint64_t LeftCoherence;                   // 360  // src: SCALEFORM_SDK +0x360 (old: unk360)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bool TryAddTriangle(uint32_t i0, uint32_t i1, uint32_t i2); // sub_140e8ea00
+    SKD_METHOD bool TryAddTriangle(uint32_t vertexA /* src: GUESS (medium) */, uint32_t vertexB /* src: GUESS (medium) */, uint32_t vertexC /* src: GUESS (medium) */); // sub_140e8ea00
 };
 
 static_assert(sizeof(GTessellator) == 0x368, "GTessellator layout");

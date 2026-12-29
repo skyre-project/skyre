@@ -69,9 +69,9 @@ BGSQueuedObjectDowngrade* BGSQueuedObjectDowngrade::Construct(BGSTerrainNode* fo
 
 // sub_14051b320  name: BGSQueuedObjectDowngrade::Perform  // src: LE_MAP (?Perform@BGSQueuedObjectDowngrade@@UAEXXZ, matched by vtable slot 0x2 of BGSQueuedObjectDowngrade)
 // Flush/reset helper: forwards to sub_140505710, updates flags, loops sub_1405188b0 over 4 records.
-__int64 BGSQueuedObjectDowngrade::Perform(__int64 arg2 /* src: GUESS (low) */, __int64 arg3 /* src: GUESS (low) */) {
+__int64 BGSQueuedObjectDowngrade::Perform(__int64 attachFirst /* src: GUESS (low) */, __int64 attachSecond /* src: GUESS (low) */) {
     SKD_FN(14051b320);
-    BGSDistantObjectBlock_Attach(((Struct_14051b320_newBlock*)this->newBlock)->data, arg2, arg3);
+    BGSDistantObjectBlock_Attach(((Struct_14051b320_newBlock*)this->newBlock)->data, attachFirst, attachSecond);
     Struct_14051b280* state = this->node;  // src: GUESS (low) object at node holding flags and record slots
     __int64 newRecord = (long long)this->newBlock;  // src: GUESS (medium) value swapped into state+0x10
     __int64 oldRecord = state->unk10;  // src: GUESS (medium) previous record, released below

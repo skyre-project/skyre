@@ -23,7 +23,7 @@ extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_14183de10[];
 
 // KillAllHostiles: iterate the hostile list, notify each hostile, log the count.
-extern "C" char sub_14034f8c0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* a3 /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* a6 /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, int* offsets /* src: GUESS (medium) */) {
+extern "C" char sub_14034f8c0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* targetRef /* src: GUESS (low) */, TESObjectREFR* sourceRef /* src: GUESS (low) */, Script* activeScript /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, int* offsets /* src: GUESS (medium) */) {
     Actor* handle;  // src: GUESS (medium)
     ScriptParseSlots out;  // src: GUESS (medium)
     int hostileCount;  // src: GUESS (high)
@@ -37,7 +37,7 @@ extern "C" char sub_14034f8c0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
     out.slot[1] = -2;
     hostileCount = 0;
     out.slot[0] = 0;
-    parsed = Script_ParseParameters(self, (char*)data, offsets, a3, a4, a5, a6, out.slot);  // src: GUESS (low)
+    parsed = Script_ParseParameters(self, (char*)data, offsets, targetRef, sourceRef, activeScript, locals, out.slot);  // src: GUESS (low)
     if (parsed) {
         hostileList = ProcessLists_pInstance;
         count = hostileList->highActorHandles.size;

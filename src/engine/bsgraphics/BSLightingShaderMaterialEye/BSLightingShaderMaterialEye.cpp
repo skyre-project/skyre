@@ -200,11 +200,11 @@ unsigned BSLightingShaderMaterialEye::ComputeCRC32(int seed /* src: GUESS (low) 
 
 // sub_1415254c0  name: BSLightingShaderMaterialEye::OnLoadTextureSet  // src: COMMONLIB (vtable slot 0x8: void OnLoadTextureSet(std::uint64_t a_arg1, BSTextureSet* a_textureSet) override)
 // sub_1415254c0: guarded spinlock section that swaps a refcounted object at this+0x78 and notifies it via vtable slot 0x130.
-long long BSLightingShaderMaterialEye::OnLoadTextureSet(void* arg1 /* src: GUESS (low) */, volatile long* newTextureSet /* src: GUESS (medium) */) {
+long long BSLightingShaderMaterialEye::OnLoadTextureSet(void* loadContext /* src: GUESS (low) */, volatile long* newTextureSet /* src: GUESS (medium) */) {
     SKD_FN(1415254c0);
     long long diffuseTexBits = (long long)this->diffuseTexture;  // src: GUESS (high)
     if (!diffuseTexBits || diffuseTexBits == g_pNiSourceTexture_12) {
-        BSLightingShaderMaterialBase_LoadTextureSet(this, arg1, (void*)newTextureSet);
+        BSLightingShaderMaterialBase_LoadTextureSet(this, loadContext, (void*)newTextureSet);
         // spin until the texture-set lock is acquired
         volatile long* lock = (volatile long*)&this->textureSetLock;  // src: GUESS (high)
         while (_InterlockedCompareExchange(lock, 1, 0)) {

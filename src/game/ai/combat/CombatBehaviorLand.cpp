@@ -202,10 +202,11 @@ extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_1408ab2d0  name: CombatBehaviorLand::Enter  // src: FO4_PDB (order: between 1408ab1d0 and 1408ac0e0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 908, here 852)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408ab2d0: resolves target actor/object reference for AI package/dialogue state and updates smart pointers
 void CombatBehaviorLand::Enter() {
     SKD_FN(1408ab2d0);
-    CombatBehaviorLand* a1 = this;
+    CombatBehaviorLand* landState = this;
     if (unsigned_int_CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount <= 1 && unsigned_CombatBehaviorGroundAttack_uiActiveCount <= 1) {
         Struct_1408ab2d0_tlsBase* tlsBase = (Struct_1408ab2d0_tlsBase*)((char**)__readgsqword(0x58))[_tls_index];
         Struct_1408ab2d0_mgr* mgr = (Struct_1408ab2d0_mgr*)*(char**)(((Struct_1408ab2d0_unk6A0*)tlsBase->unk6A0)->unk158 + 0x20);
@@ -244,14 +245,14 @@ void CombatBehaviorLand::Enter() {
 
         if (!target) {
             player = g_pPlayer;
-            float maxDist = a1->distance;
+            float maxDist = landState->distance;
             if (maxDist == kFloat_Max || !flag || actor->IsMountedBy(player)) {
                 target = (TESObjectREFR*)Actor_FindClosestLandingZone((char*)actor, posPtr, true, flag != 0);
                 if (!target)
                     goto cleanup;
                 float dy = target->data.location.y - posPtr->unk04;
                 float dx = target->data.location.x - posPtr->unk00;
-                float r = a1->distance;
+                float r = landState->distance;
                 if ((dx * dx + dy * dy) >= (r * r))
                     goto cleanup;
             } else {
@@ -263,7 +264,7 @@ void CombatBehaviorLand::Enter() {
                 if (target) {
                     float dy = target->data.location.y - posPtr->unk04;
                     float dx = target->data.location.x - posPtr->unk00;
-                    float r = a1->distance;
+                    float r = landState->distance;
                     if ((dx * dx + dy * dy) < (r * r))
                         useB = true;
                 }
@@ -273,7 +274,7 @@ void CombatBehaviorLand::Enter() {
                         goto cleanup;
                     float dy = target->data.location.y - posPtr->unk04;
                     float dx = target->data.location.x - posPtr->unk00;
-                    float r = a1->distance;
+                    float r = landState->distance;
                     if ((dx * dx + dy * dy) >= (r * r))
                         goto cleanup;
                 }
@@ -283,13 +284,13 @@ void CombatBehaviorLand::Enter() {
         if (target) {
             unsigned char c = TESObjectREFR_IsDragonCrashMarker((char*)target);
             Struct_1408ab2d0_newObj* newObj = (Struct_1408ab2d0_newObj*)CombatPathUtilities_CreateLandingPath_ed8d0((char*)actor, (char*)target, c ? 2u : 0u, 3);
-            NiRefObject* oldObj = (NiRefObject*)a1->path;
+            NiRefObject* oldObj = (NiRefObject*)landState->path;
             if (((char*)oldObj) != (char*)newObj) {
                 if (newObj) {
                     _InterlockedIncrement((volatile long*)&newObj->unk08);
                     actor = savedActor;
                 }
-                a1->path = newObj;
+                landState->path = newObj;
                 if (oldObj) {
                     if (_InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1) {
                         oldObj->DeleteThis();
@@ -298,19 +299,19 @@ void CombatBehaviorLand::Enter() {
                 }
             }
 
-            CombatPath_Start((long long*)a1->path);
+            CombatPath_Start((long long*)landState->path);
 
             CombatDisableActionController* mem = (CombatDisableActionController*)(HeapObj::operator new(0x18));
             Struct_1408ab2d0_newSub* newSub = nullptr;
             if (mem) {
                 newSub = (Struct_1408ab2d0_newSub*)mem->Construct(actor);
             }
-            NiRefObject* oldSub = (NiRefObject*)a1->disableActionController;
+            NiRefObject* oldSub = (NiRefObject*)landState->disableActionController;
             if (((char*)oldSub) != (char*)newSub) {
                 if (newSub) {
                     _InterlockedIncrement((volatile long*)&newSub->unk08);
                 }
-                a1->disableActionController = newSub;
+                landState->disableActionController = newSub;
                 if (oldSub) {
                     if (_InterlockedExchangeAdd((volatile long*)&oldSub->_refCount, -1) == 1) {
                         oldSub->DeleteThis();
@@ -321,7 +322,7 @@ void CombatBehaviorLand::Enter() {
     cleanup:;
     }
 
-    if (!a1->path) {
+    if (!landState->path) {
         Struct_1408ab2d0_tlsBase* tlsBase = (Struct_1408ab2d0_tlsBase*)((char**)__readgsqword(0x58))[_tls_index];
         Opaque_1408ab2d0_p* p = (Opaque_1408ab2d0_p*)tlsBase->unk6A0;
         CombatBehaviorThread_SetStatus((char*)p, (char*)1);

@@ -160,6 +160,7 @@ __forceinline void ReleaseRef(void*& p) {
 }
 
 // sub_1411c0a10  name: TrianglePathWaterAndLedgeSplitter::ShouldSplit  // src: FO4_PDB (TrianglePathWaterAndLedgeSplitter::ShouldSplit, vtable sim 0.63)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1411c0a10: navmesh edge portal link computation
 unsigned int TrianglePathWaterAndLedgeSplitter::ShouldSplit(Opaque_1411c0a10_tri1__p* tri1__p, Struct_1411e0100* edgeDesc__p, Opaque_1411c0a10_tri2__p* tri2__p, Opaque_1411c0a10_link__p* link__p) {
     SKD_FN(1411c0a10);
@@ -170,13 +171,13 @@ unsigned int TrianglePathWaterAndLedgeSplitter::ShouldSplit(Opaque_1411c0a10_tri
     Struct_1411c0a10_mesh1* mesh1 = (Struct_1411c0a10_mesh1*)tri1->mesh;
     char* tris1 = (char*)mesh1->unk28;
     uint16_t triIdx1 = tri1->tri;
-    Struct_1411c0a10_t1* t1 = &((Struct_1411c0a10_t1*)tris1)[triIdx1];
-    Struct_1411c0a10_t2* t2 = (Struct_1411c0a10_t2*)&((clib::BSNavmeshTriangle*)(((BSNavmesh*)tri2->mesh)->triangles.data))[tri2->tri];
+    Struct_1411c0a10_t1* firstTri = &((Struct_1411c0a10_t1*)tris1)[triIdx1];
+    Struct_1411c0a10_t2* secondTri = (Struct_1411c0a10_t2*)&((clib::BSNavmeshTriangle*)(((BSNavmesh*)tri2->mesh)->triangles.data))[tri2->tri];
     int64_t edgeIdx = (int32_t)edgeDesc->unk10;
     uint32_t* edgeInfo = nullptr;
 
     if ((uint32_t)edgeIdx <= 2) {
-        int32_t flags = t1->unk0C;
+        int32_t flags = firstTri->unk0C;
         if (_bittest((const long*)&flags, edgeIdx)) {
             uint32_t idx = ((uint16_t*)((Struct_1411c0a10_tris1_h*)tris1)->unk06)[(edgeIdx + 8LL * triIdx1)];
             if (idx < mesh1->unk50) {
@@ -185,13 +186,13 @@ unsigned int TrianglePathWaterAndLedgeSplitter::ShouldSplit(Opaque_1411c0a10_tri
         }
     }
 
-    if (!t1 || !t2)
+    if (!firstTri || !secondTri)
         return (unsigned int)(bool)(false);
 
     if (!edgeInfo || *edgeInfo != 2) {
-        uint32_t f2 = t2->unk0C >> 9;
-        uint32_t f1 = (uint32_t)t1->unk0C >> 9;
-        if (((uint8_t)(f2 ^ f1) & 1) == 0)
+        uint32_t secondFlags = secondTri->unk0C >> 9;
+        uint32_t firstFlags = (uint32_t)firstTri->unk0C >> 9;
+        if (((uint8_t)(secondFlags ^ firstFlags) & 1) == 0)
             return (unsigned int)(bool)(false);
     }
 
@@ -200,60 +201,60 @@ unsigned int TrianglePathWaterAndLedgeSplitter::ShouldSplit(Opaque_1411c0a10_tri
 
     bool res = BSNavmesh_GetEdgeVertices_df7f0((char*)edgeDesc->unk00, edgeDesc->unk08, edgeIdx, &edgeStartA, &edgeStartB);
     if (res) {
-        Struct_1411c0a10_m1* m1 = (Struct_1411c0a10_m1*)tri1->mesh;
-        uint16_t* p1 = (uint16_t*)(m1->unk28)[tri1->tri].unk00;
-        float* verts1 = (float*)m1->unk10;
-        uint64_t i1_0 = 3ULL * p1[0];
-        V3_1411df7f0 c1;
-        c1.x = verts1[i1_0];
-        c1.y = verts1[i1_0 + 1];
-        c1.z = verts1[i1_0 + 2];
+        Struct_1411c0a10_m1* firstMesh = (Struct_1411c0a10_m1*)tri1->mesh;
+        uint16_t* firstIndices = (uint16_t*)(firstMesh->unk28)[tri1->tri].unk00;
+        float* verts1 = (float*)firstMesh->unk10;
+        uint64_t i1_0 = 3ULL * firstIndices[0];
+        V3_1411df7f0 firstCentroid;
+        firstCentroid.x = verts1[i1_0];
+        firstCentroid.y = verts1[i1_0 + 1];
+        firstCentroid.z = verts1[i1_0 + 2];
 
-        verts1 = (float*)m1->unk10;
-        uint64_t i1_1 = 3ULL * p1[1];
-        c1.x += verts1[i1_1];
-        c1.y += verts1[i1_1 + 1];
-        c1.z += verts1[i1_1 + 2];
+        verts1 = (float*)firstMesh->unk10;
+        uint64_t i1_1 = 3ULL * firstIndices[1];
+        firstCentroid.x += verts1[i1_1];
+        firstCentroid.y += verts1[i1_1 + 1];
+        firstCentroid.z += verts1[i1_1 + 2];
 
-        verts1 = (float*)m1->unk10;
-        uint64_t i1_2 = 3ULL * p1[2];
-        c1.x += verts1[i1_2];
-        c1.y += verts1[i1_2 + 1];
+        verts1 = (float*)firstMesh->unk10;
+        uint64_t i1_2 = 3ULL * firstIndices[2];
+        firstCentroid.x += verts1[i1_2];
+        firstCentroid.y += verts1[i1_2 + 1];
         float z1_2 = verts1[i1_2 + 2];
 
         float third = kFloat_0p333333;
-        c1.x *= third;
-        c1.y *= third;
-        c1.z = (z1_2 + c1.z) * third;
+        firstCentroid.x *= third;
+        firstCentroid.y *= third;
+        firstCentroid.z = (z1_2 + firstCentroid.z) * third;
 
-        Struct_1411c0a10_m1* m2 = (Struct_1411c0a10_m1*)tri2->mesh;
-        uint16_t* p2 = (uint16_t*)(m2->unk28)[tri2->tri].unk00;
-        float* verts2 = (float*)m2->unk10;
-        uint64_t i2_0 = 3ULL * p2[0];
-        V3_1411df7f0 c2;
-        c2.x = verts2[i2_0];
-        c2.y = verts2[i2_0 + 1];
-        c2.z = verts2[i2_0 + 2];
+        Struct_1411c0a10_m1* secondMesh = (Struct_1411c0a10_m1*)tri2->mesh;
+        uint16_t* secondIndices = (uint16_t*)(secondMesh->unk28)[tri2->tri].unk00;
+        float* verts2 = (float*)secondMesh->unk10;
+        uint64_t i2_0 = 3ULL * secondIndices[0];
+        V3_1411df7f0 secondCentroid;
+        secondCentroid.x = verts2[i2_0];
+        secondCentroid.y = verts2[i2_0 + 1];
+        secondCentroid.z = verts2[i2_0 + 2];
 
-        verts2 = (float*)m2->unk10;
-        uint64_t i2_1 = 3ULL * p2[1];
-        c2.x += verts2[i2_1];
-        c2.y += verts2[i2_1 + 1];
-        c2.z += verts2[i2_1 + 2];
+        verts2 = (float*)secondMesh->unk10;
+        uint64_t i2_1 = 3ULL * secondIndices[1];
+        secondCentroid.x += verts2[i2_1];
+        secondCentroid.y += verts2[i2_1 + 1];
+        secondCentroid.z += verts2[i2_1 + 2];
 
-        verts2 = (float*)m2->unk10;
-        uint64_t i2_2 = 3ULL * p2[2];
-        c2.x += verts2[i2_2];
-        c2.y += verts2[i2_2 + 1];
+        verts2 = (float*)secondMesh->unk10;
+        uint64_t i2_2 = 3ULL * secondIndices[2];
+        secondCentroid.x += verts2[i2_2];
+        secondCentroid.y += verts2[i2_2 + 1];
         float z2_2 = verts2[i2_2 + 2];
 
-        c2.x *= third;
-        c2.y *= third;
-        c2.z = (z2_2 + c2.z) * third;
+        secondCentroid.x *= third;
+        secondCentroid.y *= third;
+        secondCentroid.z = (z2_2 + secondCentroid.z) * third;
 
         uint32_t fltMaxBits = 0x7f7fffff;
         float t_val1 = *(float*)&fltMaxBits;
-        if (!BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(&edgeStartA, &edgeStartB, &c1, &c2, &t_val1))
+        if (!BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(&edgeStartA, &edgeStartB, &firstCentroid, &secondCentroid, &t_val1))
             t_val1 = 0.5f;
 
         EdgeDesc oppEdge;
@@ -264,24 +265,24 @@ unsigned int TrianglePathWaterAndLedgeSplitter::ShouldSplit(Opaque_1411c0a10_tri
             res = BSNavmesh_GetEdgeVertices_df7f0(oppEdge.mesh, oppEdge.tri, oppEdge.edge, &oppStartA, &oppStartB);
             if (res) {
                 float t_val2 = *(float*)&fltMaxBits;
-                if (!BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(&oppStartA, &oppStartB, &c1, &c2, &t_val2))
+                if (!BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(&oppStartA, &oppStartB, &firstCentroid, &secondCentroid, &t_val2))
                     t_val2 = 0.5f;
 
-                PortalPoint pp1;
-                pp1.pt.x = 0.0f;
-                pp1.pt.y = 0.0f;
-                pp1.pt.z = 0.0f;
-                PortalPoint pp2;
-                pp2.pt.x = 0.0f;
-                pp2.pt.y = 0.0f;
-                pp2.pt.z = 0.0f;
+                PortalPoint startPoint;
+                startPoint.pt.x = 0.0f;
+                startPoint.pt.y = 0.0f;
+                startPoint.pt.z = 0.0f;
+                PortalPoint endPoint;
+                endPoint.pt.x = 0.0f;
+                endPoint.pt.y = 0.0f;
+                endPoint.pt.z = 0.0f;
 
-                if (BSPathing_FindBestActorLocationFromTriangleEdge(BSPathing_pInstance, edgeDesc, t_val1, this->actorRadius, &pp1) &&
-                    BSPathing_FindBestActorLocationFromTriangleEdge(BSPathing_pInstance, &oppEdge, t_val2, this->actorRadius, &pp2)) {
+                if (BSPathing_FindBestActorLocationFromTriangleEdge(BSPathing_pInstance, edgeDesc, t_val1, this->actorRadius, &startPoint) &&
+                    BSPathing_FindBestActorLocationFromTriangleEdge(BSPathing_pInstance, &oppEdge, t_val2, this->actorRadius, &endPoint)) {
                     res = true;
-                    link->mesh1 = pp1.mesh;
-                    link->tri1 = pp1.tri;
-                    link->pt1 = pp1.pt;
+                    link->mesh1 = startPoint.mesh;
+                    link->tri1 = startPoint.tri;
+                    link->pt1 = startPoint.pt;
 
                     if (edgeInfo && *edgeInfo == 2) {
                         Obj20* o = new Obj20(fLedgeJumpHeightBuffer_Pathfinding);
@@ -290,9 +291,9 @@ unsigned int TrianglePathWaterAndLedgeSplitter::ShouldSplit(Opaque_1411c0a10_tri
                         ReleaseRef(link->obj1);
                     }
 
-                    link->mesh2 = pp2.mesh;
-                    link->tri2 = pp2.tri;
-                    link->pt2 = pp2.pt;
+                    link->mesh2 = endPoint.mesh;
+                    link->tri2 = endPoint.tri;
+                    link->pt2 = endPoint.pt;
                     ReleaseRef(link->obj2);
                     return (unsigned int)(bool)(res);
                 }

@@ -199,6 +199,7 @@ void* CombatBehaviorContextCloseMovement::Enter() {
 }
 
 // sub_140882580  name: CombatBehaviorContextCloseMovement::CheckOutOfRange  // src: LE_MAP (?CheckOutOfRange@CombatBehaviorContextCloseMovement@@QBE_NXZ, matched within its source file (tools: small pool), confidence: medium: score 10.2, gap 4.3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_140882580: checks condition via sub_140858be0 on two resolved TLS handle objects
 unsigned int CombatBehaviorContextCloseMovement::CheckOutOfRange() {
     SKD_FN(140882580);
@@ -209,52 +210,53 @@ unsigned int CombatBehaviorContextCloseMovement::CheckOutOfRange() {
     Struct_140882580* tlsObj = (Struct_140882580*)ptr_tls6a0;
     CombatThreadContext* ctx1 = (CombatThreadContext*)((Struct_140882580_unk158*)tlsObj->unk158)->unk20;  // src: GUESS (low)
 
-    HandleEntry e1;
+    HandleEntry firstEntry;
     if (ctx1->useActorPointers) {
-        e1.ptr = (char*)ctx1->actor;
-        e1.handle = 0;
+        firstEntry.ptr = (char*)ctx1->actor;
+        firstEntry.handle = 0;
     } else {
-        e1.handle = ctx1->actorHandle;
-        e1.ptr = nullptr;
+        firstEntry.handle = ctx1->actorHandle;
+        firstEntry.ptr = nullptr;
     }
 
-    RefGuard g1;
-    if (e1.handle) {
+    RefGuard firstGuard;
+    if (firstEntry.handle) {
         // resolve the handle to a ref; the guard releases it at scope exit
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&e1.handle, &g1.ref);
-        e1.ptr = g1.ref;
-        g1.ptr = g1.ref;
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&firstEntry.handle, &firstGuard.ref);
+        firstEntry.ptr = firstGuard.ref;
+        firstGuard.ptr = firstGuard.ref;
         tlsObj = (Struct_140882580*)ptr_tls6a0;
     } else {
-        g1.ptr = e1.ptr;
+        firstGuard.ptr = firstEntry.ptr;
     }
 
     CombatThreadContext* ctx2 = (CombatThreadContext*)((Struct_140882580_unk158*)tlsObj->unk158)->unk20;  // src: GUESS (low)
 
-    HandleEntry e2;
+    HandleEntry secondEntry;
     if (ctx2->useActorPointers) {
-        e2.ptr = (char*)ctx2->target;
-        e2.handle = 0;
+        secondEntry.ptr = (char*)ctx2->target;
+        secondEntry.handle = 0;
     } else {
-        e2.handle = ctx2->targetHandle;
-        e2.ptr = nullptr;
+        secondEntry.handle = ctx2->targetHandle;
+        secondEntry.ptr = nullptr;
     }
 
-    RefGuard g2;
-    if (e2.handle) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&e2.handle, &g2.ref);
-        e2.ptr = g2.ref;
+    RefGuard secondGuard;
+    if (secondEntry.handle) {
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&secondEntry.handle, &secondGuard.ref);
+        secondEntry.ptr = secondGuard.ref;
     }
-    g2.ptr = e2.ptr;
+    secondGuard.ptr = secondEntry.ptr;
 
     return (unsigned int)(bool)(!CombatTargetLocation_CheckAngle(
         (char*)owner->targetLocation,
-        (float*)(e2.ptr + 0x54),
-        (float*)(e1.ptr + 0x54),
+        (float*)(secondEntry.ptr + 0x54),
+        (float*)(firstEntry.ptr + 0x54),
         fCombatTargetLocationRepositionAngleMult));
 }
 
 // sub_140882730  name: CombatBehaviorContextCloseMovement::CheckShouldStop  // src: LE_MAP (?CheckShouldStop@CombatBehaviorContextCloseMovement@@QAE_NM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140882730: checks actor distance and line-of-sight/visibility conditions between two TLS-cached handles
 bool CombatBehaviorContextCloseMovement::CheckShouldStop(float maxDist /* src: GUESS (medium) */) {
     SKD_FN(140882730);
@@ -265,31 +267,31 @@ bool CombatBehaviorContextCloseMovement::CheckShouldStop(float maxDist /* src: G
         Struct_140882580* tlsData = (Struct_140882580*)ptr_tls6a0;  // src: GUESS (medium) // TLS base pointer
         CombatThreadContext* ctx1 = (CombatThreadContext*)((Struct_140882730_unk158*)tlsData->unk158)->unk20;  // src: GUESS (low) // context object from TLS chain
 
-        HandlePair hp1;  // src: GUESS (medium) // first handle/pointer pair from ctx1
+        HandlePair firstPair;  // src: GUESS (medium) // first handle/pointer pair from ctx1
         if (ctx1->useActorPointers) {
-            hp1.ptr = (char*)ctx1->actor;
-            hp1.handle = 0;
+            firstPair.ptr = (char*)ctx1->actor;
+            firstPair.handle = 0;
         } else {
-            hp1.handle = ctx1->actorHandle;
-            hp1.ptr = nullptr;
+            firstPair.handle = ctx1->actorHandle;
+            firstPair.ptr = nullptr;
         }
 
-        RefPair g1_holder{hp1};  // src: GUESS (medium) // holds resolved ref for hp1
+        RefPair g1_holder{firstPair};  // src: GUESS (medium) // holds resolved ref for firstPair
         Actor* ptr1 = (Actor*)(g1_holder.ptr);  // src: GUESS (medium) // resolved first actor
 
         tlsData = (Struct_140882580*)ptr_tls6a0;
         CombatThreadContext* ctx2 = (CombatThreadContext*)((Struct_140882730_unk158*)tlsData->unk158)->unk20;  // src: GUESS (low) // context object from TLS chain
 
-        HandlePair hp2;  // src: GUESS (medium) // second handle/pointer pair from ctx2
+        HandlePair secondPair;  // src: GUESS (medium) // second handle/pointer pair from ctx2
         if (ctx2->useActorPointers) {
-            hp2.ptr = (char*)ctx2->target;
-            hp2.handle = 0;
+            secondPair.ptr = (char*)ctx2->target;
+            secondPair.handle = 0;
         } else {
-            hp2.handle = ctx2->targetHandle;
-            hp2.ptr = nullptr;
+            secondPair.handle = ctx2->targetHandle;
+            secondPair.ptr = nullptr;
         }
 
-        RefPair g2_holder{hp2};  // src: GUESS (medium) // holds resolved ref for hp2
+        RefPair g2_holder{secondPair};  // src: GUESS (medium) // holds resolved ref for secondPair
         Actor* ptr2 = (Actor*)(g2_holder.ptr);  // src: GUESS (medium) // resolved second actor
 
         if (!ptr2->IsMoving() && CombatUtilities_CalculateDistanceSquared_6a730(ptr1, ptr2) < (maxDist * maxDist)) {

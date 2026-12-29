@@ -376,6 +376,7 @@ BSParticleShaderGeometryEmitter* BSParticleShaderGeometryEmitter::DeletingDtor(u
 }
 
 // sub_141535650  name: BSParticleShaderGeometryEmitter::CollectObjects  // src: LE_MAP (?CollectObjects@BSParticleShaderGeometryEmitter@@UAEXPAVNiAVObject@@GGP6A_NABVBSFixedString@@@Z@Z, matched by vtable slot 0x4 of BSParticleShaderGeometryEmitter)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141535650: collects geometry/partition data from a scene graph subtree into this+0xEE0
 void BSParticleShaderGeometryEmitter::CollectObjects(NiObject* sceneObj /* src: GUESS (medium) */, uint16_t maxDepth /* src: GUESS (low) */, uint16_t depth /* src: GUESS (low) */, bool (*filter)(void*) /* src: GUESS (low) */) {
     SKD_FN(141535650);
@@ -442,28 +443,28 @@ void BSParticleShaderGeometryEmitter::CollectObjects(NiObject* sceneObj /* src: 
                     entry1.idx = *(int16_t*)&((Struct_141535650_table_el*)table)[(int64_t)entry0.idx].unk68;
                     entry1.ptr = entry0.ptr;
                 } else {
-                    Opaque_141535650_p30* p30 = (Opaque_141535650_p30*)((Struct_141535650_ptr*)entry0.ptr)->unk30;  // src: GUESS (low)
-                    entry1.ptr = p30;
-                    if (!p30)
+                    Opaque_141535650_p30* fallbackPtr = (Opaque_141535650_p30*)((Struct_141535650_ptr*)entry0.ptr)->unk30;  // src: GUESS (low)
+                    entry1.ptr = fallbackPtr;
+                    if (!fallbackPtr)
                         continue;
                 }
 
                 __m128i entryCopy = _mm_loadu_si128((const __m128i*)&entry0);  // src: GUESS (low)
                 unsigned subIdx;
                 {
-                    AllocFunctorScope af2(((char*)partitionArr));  // src: GUESS (low)
-                    subIdx = BSTArrayBase_AddUninitialized((unsigned*)&partitionArr->unk10, &af2.f, partitionArr->unk08, 0x20u);  // src: GUESS (low)
+                    AllocFunctorScope partitionScope(((char*)partitionArr));  // src: GUESS (low)
+                    subIdx = BSTArrayBase_AddUninitialized((unsigned*)&partitionArr->unk10, &partitionScope.f, partitionArr->unk08, 0x20u);  // src: GUESS (low)
                 }
                 if (subIdx != 0xFFFFFFFFu) {
                     Struct_141535650_dst* dst = (Struct_141535650_dst*)&((Struct_141535650_partitionArr_el*)(*(char**)partitionArr))[(size_t)subIdx];  // src: GUESS (low)
                     _mm_storeu_si128((__m128i*)dst, _mm_loadu_si128((const __m128i*)&entry1));
-                    Opaque_141535650_p0* p0 = (Opaque_141535650_p0*)dst->unk00;
-                    if (p0)
-                        _InterlockedIncrement((volatile long*)((Struct_141535650_p0*)p0)->unk08);
+                    Opaque_141535650_p0* firstRef = (Opaque_141535650_p0*)dst->unk00;
+                    if (firstRef)
+                        _InterlockedIncrement((volatile long*)((Struct_141535650_p0*)firstRef)->unk08);
                     _mm_storeu_si128((__m128i*)&dst->unk10, entryCopy);
-                    Opaque_141535650_p1* p1 = (Opaque_141535650_p1*)dst->unk10;
-                    if (p1)
-                        _InterlockedIncrement((volatile long*)((Struct_141535650_p0*)p1)->unk08);
+                    Opaque_141535650_p1* secondRef = (Opaque_141535650_p1*)dst->unk10;
+                    if (secondRef)
+                        _InterlockedIncrement((volatile long*)((Struct_141535650_p0*)secondRef)->unk08);
                 }
             }
         }

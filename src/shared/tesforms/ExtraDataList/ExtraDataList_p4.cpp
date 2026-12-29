@@ -717,7 +717,7 @@ void ExtraDataList::SetCellHfCollision(long long* payload /* src: GUESS (medium)
 }
 // sub_1401701c0  name: TESObjectREFR::SetCanTalkToPlayer  // src: GUESS (confidence: medium) (locks a1+0x18, finds extra type 0x54, sets its flag byte at +0x10 or allocates a 0x18-byte extra and)
 // sub_1401701c0: TLS-tagged lock section; set byte +0x10 on sub-record 0x54 or allocate a 0x18-byte ExtraCanTalkToPlayer and attach it.
-void ExtraDataList::SetCanTalkToPlayer(char a2) {
+void ExtraDataList::SetCanTalkToPlayer(char isTalkAllowed /* src: GUESS (medium) */) {
     SKD_FN(1401701c0);
     unsigned idx = (g_tls_index);
     ModuleTlsBlock** tlsp = (ModuleTlsBlock**)__readgsqword(0x58);
@@ -726,7 +726,7 @@ void ExtraDataList::SetCanTalkToPlayer(char a2) {
     BSReadWriteLock_LockForWrite((void*)lock);
     Struct_1401701c0_r* r = (Struct_1401701c0_r*)((BaseExtraList*)this)->GetExtraByType(0x54);
     if (r) {
-        *((char*)r->unk10) = a2;
+        *((char*)r->unk10) = isTalkAllowed;
     } else {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -734,7 +734,7 @@ void ExtraDataList::SetCanTalkToPlayer(char a2) {
         if (extraData) {
             extraData->next = nullptr;
             *(void**)extraData = ExtraCanTalkToPlayer_vftable;
-            ((char*)extraData)[0x10] = a2;
+            ((char*)extraData)[0x10] = isTalkAllowed;
         }
         this->Add(extraData);
     }

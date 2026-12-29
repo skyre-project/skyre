@@ -109,7 +109,7 @@ struct hkbBehaviorGraph : public hkbGenerator {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Activate(hkbContext* ctx /* src: FO4_PDB */ /* src: GUESS (medium) */);           // sub_140acbb50
-    SKD_METHOD void Deactivate(hkbContext* a2 /* src: FO4_PDB */);           // sub_140acc340
+    SKD_METHOD void Deactivate(hkbContext* evalContext /* src: FO4_PDB */);           // sub_140acc340
     SKD_METHOD __int64 getChildren(char flags /* src: GUESS (medium) */, char* record /* src: GUESS (medium) */);      // sub_140acc490
     SKD_METHOD hkbBehaviorGraph* cloneNode_140acc530(); // sub_140acc530
     SKD_METHOD void calcContentStatistics(char* ar /* src: GUESS (high) */);           // sub_140acc5e0
@@ -117,9 +117,9 @@ struct hkbBehaviorGraph : public hkbGenerator {
     SKD_METHOD void Destruct_140acb5a0();               // sub_140acb5a0
     SKD_METHOD void handleEvent_140acc300(Struct_140acfc70* context /* name src: FO4_PDB */, void* e__p); // sub_140acc300
     SKD_METHOD void UpdateSync_140acc590(char*** graphHolder /* src: GUESS (medium) */, void* self__p); // sub_140acc590
-    SKD_METHOD int getMirroredExternalEventId(int a2);  // sub_140acd8d0
+    SKD_METHOD int getMirroredExternalEventId(int externalId /* src: GUESS (medium) */);  // sub_140acd8d0
     SKD_METHOD void* getGlobalTransitionData();         // sub_140ace8d0
-    SKD_METHOD __int64 startEchoOnSubgraph(int a2);     // sub_140b31ef0
+    SKD_METHOD __int64 startEchoOnSubgraph(int byteCount /* src: GUESS (medium) */);     // sub_140b31ef0
 };
 
 static_assert(sizeof(hkbBehaviorGraph) == 0x130, "hkbBehaviorGraph layout");

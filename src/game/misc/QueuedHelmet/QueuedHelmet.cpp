@@ -143,6 +143,7 @@ bool QueuedHelmet::GetDescription(char* buf /* src: GUESS (high) */, unsigned in
 }
 
 // sub_140192900  name: QueuedHelmet::DoRequestHandles  // src: LE_MAP (?DoRequestHandles@QueuedHelmet@@EAEXXZ, matched by vtable slot 0xe of QueuedHelmet)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140192900 -- iterate 0x2a animation/effect slots of a process (param_1+0x308); for each
 // active slot build an object (sub_1401d15a0), append its handle into the BSTSmallArray at
 // param_1+0x300, release the transient reference via the BSHandleRefObject CAS protocol
@@ -152,7 +153,7 @@ void QueuedHelmet::DoRequestHandles() {
     // ONE 12-byte record (retail [rbp-0x38..-0x30] = {3, 3, 0x01010101}); sub_1401d15a0 reads all of it
     // through its 4th argument, so it must stay contiguous.
     unsigned rec70[3] = {3, 3, 0x1010101};  // src: GUESS (medium) record passed to sub_1401d15a0
-    unsigned& local_70 = rec70[0];  // src: GUESS (medium) alias of rec70 used as 4th arg
+    unsigned& requestRecord = rec70[0];  // src: GUESS (medium) alias of rec70 used as 4th arg
     long long res10[2] = {0, 0};  // src: GUESS (medium) out-handle pair from sub_1401d15a0
     long long off = 0;  // src: GUESS (high) byte offset of slot, stride 0x78
     unsigned i = 0;  // src: GUESS (high) slot index, loops to 0x2a
@@ -163,7 +164,7 @@ void QueuedHelmet::DoRequestHandles() {
             TESModel* slot = (TESModel*)*(long long*)(off + 0x20 + (long long)this->bipedAnim);  // src: GUESS (medium) slot entry
             if (slot != nullptr)
                 TESModel_QueueChildData((long long)slot, (long long)this, boot_tls5d4);
-            TESModelDB_Request(slot, res10, (long long)this, &local_70);
+            TESModelDB_Request(slot, res10, (long long)this, &requestRecord);
             res10[1] = 0;
             if (res10[0] != 0) {
                 unsigned flags = *(unsigned*)(res10[0] + 0xc);  // src: GUESS (medium) handle refcount word

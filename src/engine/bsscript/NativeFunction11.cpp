@@ -75,6 +75,7 @@ NativeFunction11* NativeFunction11::DeletingDtor(unsigned int flags /* src: GUES
 }
 
 // sub_140a57e90  name: BSScript::NativeFunction11<TESObjectREFR,void,TESObjectREFR *,float,float,float,float,float,float,float,float,int,float>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Unpacks 11 script arguments and invokes a bound native function with 14 parameters.
 unsigned int NativeFunction11::MarshallAndDispatch(unsigned* targetRef /* src: GUESS (medium) object resolved to the bound self argument */, void* nativeCtx /* src: GUESS (low) first argument forwarded to the native fn */, unsigned callFlags /* src: GUESS (low) second argument forwarded to the native fn */, unsigned long long* outVar /* src: GUESS (medium) receives a copy of the default variant */, char** frame /* src: GUESS (high) stack frame passed to the script stack helpers */) {
     SKD_FN(140a57e90);
@@ -89,122 +90,122 @@ unsigned int NativeFunction11::MarshallAndDispatch(unsigned* targetRef /* src: G
         objArg = 0;
     }
 
-    float arg1;
-    float arg10;
+    float firstFloat;
+    float lastFloat;
     if (argCount > 1) {
         RawVar* argPtr = (RawVar*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, (void*)1, argBaseIdx);  // src: GUESS (low)
         unsigned t = GetRawType(argPtr);  // src: GUESS (low)
-        arg10 = 0.0f;
+        lastFloat = 0.0f;
         if (t == 4)
-            arg1 = argPtr->f;
+            firstFloat = argPtr->f;
         else
-            arg1 = 0.0f;
+            firstFloat = 0.0f;
         argCount = ((Struct_140a57e90_frame*)frame)->unk38;
     } else {
-        arg10 = 0.0f;
-        arg1 = 0.0f;
+        lastFloat = 0.0f;
+        firstFloat = 0.0f;
     }
 
-    float arg2;
+    float secondFloat;
     if (argCount > 2) {
         RawVar* argPtr = (RawVar*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, (void*)2, argBaseIdx);  // src: GUESS (low)
         if (GetRawType(argPtr) == 4)
-            arg2 = argPtr->f;
+            secondFloat = argPtr->f;
         else
-            arg2 = 0.0f;
+            secondFloat = 0.0f;
         argCount = ((Struct_140a57e90_frame*)frame)->unk38;
     } else {
-        arg2 = 0.0f;
+        secondFloat = 0.0f;
     }
 
-    float arg3;
+    float thirdFloat;
     if (argCount > 3) {
         RawVar* argPtr = (RawVar*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, (void*)3, argBaseIdx);  // src: GUESS (low)
         if (GetRawType(argPtr) == 4)
-            arg3 = argPtr->f;
+            thirdFloat = argPtr->f;
         else
-            arg3 = 0.0f;
+            thirdFloat = 0.0f;
         argCount = ((Struct_140a57e90_frame*)frame)->unk38;
     } else {
-        arg3 = 0.0f;
+        thirdFloat = 0.0f;
     }
 
-    float arg4;
+    float fourthFloat;
     if (argCount > 4) {
         RawVar* argPtr = (RawVar*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, (void*)4, argBaseIdx);  // src: GUESS (low)
         if (GetRawType(argPtr) == 4)
-            arg4 = argPtr->f;
+            fourthFloat = argPtr->f;
         else
-            arg4 = 0.0f;
+            fourthFloat = 0.0f;
         argCount = ((Struct_140a57e90_frame*)frame)->unk38;
     } else {
-        arg4 = 0.0f;
+        fourthFloat = 0.0f;
     }
 
-    float arg5;
+    float fifthFloat;
     if (argCount > 5) {
         RawVar* argPtr = (RawVar*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, (void*)5, argBaseIdx);  // src: GUESS (low)
         if (GetRawType(argPtr) == 4)
-            arg5 = argPtr->f;
+            fifthFloat = argPtr->f;
         else
-            arg5 = 0.0f;
+            fifthFloat = 0.0f;
         argCount = ((Struct_140a57e90_frame*)frame)->unk38;
     } else {
-        arg5 = 0.0f;
+        fifthFloat = 0.0f;
     }
 
-    float arg6;
+    float sixthFloat;
     if (argCount > 6) {
         RawVar* argPtr = (RawVar*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, (void*)6, argBaseIdx);  // src: GUESS (low)
         if (GetRawType(argPtr) == 4)
-            arg6 = argPtr->f;
+            sixthFloat = argPtr->f;
         else
-            arg6 = 0.0f;
+            sixthFloat = 0.0f;
         argCount = ((Struct_140a57e90_frame*)frame)->unk38;
     } else {
-        arg6 = 0.0f;
+        sixthFloat = 0.0f;
     }
 
-    float arg7;
+    float seventhFloat;
     if (argCount > 7) {
         RawVar* argPtr = (RawVar*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, (void*)7, argBaseIdx);  // src: GUESS (low)
         if (GetRawType(argPtr) == 4)
-            arg7 = argPtr->f;
+            seventhFloat = argPtr->f;
         else
-            arg7 = 0.0f;
+            seventhFloat = 0.0f;
         argCount = ((Struct_140a57e90_frame*)frame)->unk38;
     } else {
-        arg7 = 0.0f;
+        seventhFloat = 0.0f;
     }
 
-    float arg8;
+    float eighthFloat;
     if (argCount > 8) {
         RawVar* argPtr = (RawVar*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, (void*)8, argBaseIdx);  // src: GUESS (low)
         if (GetRawType(argPtr) == 4)
-            arg8 = argPtr->f;
+            eighthFloat = argPtr->f;
         else
-            arg8 = 0.0f;
+            eighthFloat = 0.0f;
         argCount = ((Struct_140a57e90_frame*)frame)->unk38;
     } else {
-        arg8 = 0.0f;
+        eighthFloat = 0.0f;
     }
 
-    int arg9;
+    int wholeNumber;
     if (argCount > 9) {
         RawVar* argPtr = (RawVar*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, (void*)9, argBaseIdx);  // src: GUESS (low)
         if (GetRawType(argPtr) == 3)
-            arg9 = argPtr->i;
+            wholeNumber = argPtr->i;
         else
-            arg9 = 0;
+            wholeNumber = 0;
         argCount = ((Struct_140a57e90_frame*)frame)->unk38;
     } else {
-        arg9 = 0;
+        wholeNumber = 0;
     }
 
     if (argCount > 10) {
         RawVar* argPtr = (RawVar*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, (void*)10, argBaseIdx);  // src: GUESS (low)
         if (GetRawType(argPtr) == 4)
-            arg10 = argPtr->f;
+            lastFloat = argPtr->f;
     }
 
     typedef void (*FuncType)(
@@ -214,7 +215,7 @@ unsigned int NativeFunction11::MarshallAndDispatch(unsigned* targetRef /* src: G
     bool callOk = true;  // src: GUESS (low)
     long long selfObj = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(targetRef);  // src: GUESS (medium) bound this object
     if (selfObj) {
-        nativeFn(nativeCtx, callFlags, selfObj, objArg, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10);
+        nativeFn(nativeCtx, callFlags, selfObj, objArg, firstFloat, secondFloat, thirdFloat, fourthFloat, fifthFloat, sixthFloat, seventhFloat, eighthFloat, wholeNumber, lastFloat);
     } else {
         callOk = false;
     }

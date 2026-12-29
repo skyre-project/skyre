@@ -60,29 +60,30 @@ extern "C" void MovementUtils_ComputeDirectionFromEulerAngles(void* a, void* b);
 extern "C" void MovementUtils_ComputeHeadingFromVector(const NiPoint3* a);  // 14120e4a0
 extern "C" float crt_fmodf(float a, float b);  // 1415a988e
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_141236ad0(Struct_141236ad0_self* self /* src: GUESS (medium) */, Struct_141236ad0_out* out /* src: GUESS (medium) */) {
     out->unk00 = 0;
     IMovementState* obj = (IMovementState*)self->unk00;
-    // splitlocal_fix: retail stack record rsp+0x30..0x3c {v15 +0x0, v16 +0x8} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x30..0x3c {movementRotation +0x0, movementRotationZ +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v15[0x0 + 0x10];
     using slf_v15_t0 = long long;
-    slf_v15_t0& v15 = *reinterpret_cast<slf_v15_t0*>(slf_v15 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v15_t0) <= 0x8, "splitlocal_fix: v15 overruns its retail slot");
+    slf_v15_t0& movementRotation = *reinterpret_cast<slf_v15_t0*>(slf_v15 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v15_t0) <= 0x8, "splitlocal_fix: movementRotation overruns its retail slot");
     using slf_v15_t1 = int;
-    slf_v15_t1& v16 = *reinterpret_cast<slf_v15_t1*>(slf_v15 + 0x0 + 0x8);
-    static_assert(sizeof(slf_v15_t1) <= 0x4, "splitlocal_fix: v16 overruns its retail slot");
-    v15 = 0;
-    v16 = 0;
-    ((void (*)(void*, void*))(*(IMovementState_vtbl**)obj)->DoGetMovementRotation)(obj, &v15);
-    MovementUtils_ComputeDirectionFromEulerAngles(&v15, &out->unk04);
+    slf_v15_t1& movementRotationZ = *reinterpret_cast<slf_v15_t1*>(slf_v15 + 0x0 + 0x8);
+    static_assert(sizeof(slf_v15_t1) <= 0x4, "splitlocal_fix: movementRotationZ overruns its retail slot");
+    movementRotation = 0;
+    movementRotationZ = 0;
+    ((void (*)(void*, void*))(*(IMovementState_vtbl**)obj)->DoGetMovementRotation)(obj, &movementRotation);
+    MovementUtils_ComputeDirectionFromEulerAngles(&movementRotation, &out->unk04);
     IMovementState* o = (IMovementState*)self->unk00;
     float scale = o->DoGetMovementSpeed();  // src: GUESS (medium)
-    float m1 = scale * out->unk04;
-    float m2 = scale * out->unk08;
-    float m3 = scale * out->unk0C;
-    out->unk04 = m1;
-    out->unk08 = m2;
-    out->unk0C = m3;
+    float scaledX = scale * out->unk04;
+    float scaledY = scale * out->unk08;
+    float scaledZ = scale * out->unk0C;
+    out->unk04 = scaledX;
+    out->unk08 = scaledY;
+    out->unk0C = scaledZ;
     o = (IMovementState*)self->unk00;
     float t = o->DoGetRotationSpeed();
     out->unk10 = 0;
@@ -97,38 +98,38 @@ extern "C" char sub_141236ad0(Struct_141236ad0_self* self /* src: GUESS (medium)
     out->unk20 = ((Struct_141236ad0_DAT_14331c458*)NiPoint3_ZERO)->unk04;
     out->unk24 = ((Struct_141236ad0_DAT_14331c458*)NiPoint3_ZERO)->unk08;
     char* node = (char*)self->unk08;  // src: GUESS (low)
-    // splitlocal_fix: retail stack record rsp+0x50..0x5c {v19 +0x0, v20 +0x8} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x50..0x5c {closestPoint +0x0, closestPointZ +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v19[0x0 + 0x10];
     using slf_v19_t0 = long long;
-    slf_v19_t0& v19 = *reinterpret_cast<slf_v19_t0*>(slf_v19 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v19_t0) <= 0x8, "splitlocal_fix: v19 overruns its retail slot");
+    slf_v19_t0& closestPoint = *reinterpret_cast<slf_v19_t0*>(slf_v19 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v19_t0) <= 0x8, "splitlocal_fix: closestPoint overruns its retail slot");
     using slf_v19_t1 = int;
-    slf_v19_t1& v20 = *reinterpret_cast<slf_v19_t1*>(slf_v19 + 0x0 + 0x8);
-    static_assert(sizeof(slf_v19_t1) <= 0x4, "splitlocal_fix: v20 overruns its retail slot");
-    v19 = 0;
-    v20 = 0;
-    // splitlocal_fix: retail stack record rsp+0x40..0x4c {v17 +0x0, v18 +0x8} as ONE object (were separate locals)
+    slf_v19_t1& closestPointZ = *reinterpret_cast<slf_v19_t1*>(slf_v19 + 0x0 + 0x8);
+    static_assert(sizeof(slf_v19_t1) <= 0x4, "splitlocal_fix: closestPointZ overruns its retail slot");
+    closestPoint = 0;
+    closestPointZ = 0;
+    // splitlocal_fix: retail stack record rsp+0x40..0x4c {pathTangent +0x0, pathTangentZ +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v17[0x0 + 0x10];
     using slf_v17_t0 = long long;
-    slf_v17_t0& v17 = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v17_t0) <= 0x8, "splitlocal_fix: v17 overruns its retail slot");
+    slf_v17_t0& pathTangent = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v17_t0) <= 0x8, "splitlocal_fix: pathTangent overruns its retail slot");
     using slf_v17_t1 = int;
-    slf_v17_t1& v18 = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x0 + 0x8);
-    static_assert(sizeof(slf_v17_t1) <= 0x4, "splitlocal_fix: v18 overruns its retail slot");
-    v17 = 0;
-    v18 = 0;
-    int v21 = 0;
-    char ok = ((IMovementQueryPathFollowing*)node)->FindClosestPointOnPath(&self->unk10, (float*)&v21, &v19, &v17);
+    slf_v17_t1& pathTangentZ = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x0 + 0x8);
+    static_assert(sizeof(slf_v17_t1) <= 0x4, "splitlocal_fix: pathTangentZ overruns its retail slot");
+    pathTangent = 0;
+    pathTangentZ = 0;
+    int pathParam = 0;
+    char ok = ((IMovementQueryPathFollowing*)node)->FindClosestPointOnPath(&self->unk10, (float*)&pathParam, &closestPoint, &pathTangent);
     if (ok) {
-        float g = ((float (*)(char*))MovementUtils_ComputeHeadingFromVector)((char*)&v17);
+        float g = ((float (*)(char*))MovementUtils_ComputeHeadingFromVector)((char*)&pathTangent);
         out->unk30 = g;
         *(long long*)&out->unk28 = 0;  // src: GUESS (confidence: medium) (read off the code: member long long)
-        float x0 = -self->unk1C;
-        out->unk28 = x0;
-        float x1 = out->unk2C - self->unk20;
-        out->unk2C = x1;
-        float x2 = out->unk30 - self->unk24;
-        out->unk30 = x2;
+        float negOffsetX = -self->unk1C;
+        out->unk28 = negOffsetX;
+        float adjustedY = out->unk2C - self->unk20;
+        out->unk2C = adjustedY;
+        float adjustedHeading = out->unk30 - self->unk24;
+        out->unk30 = adjustedHeading;
         *(unsigned int*)&out->unk28 = 0;
         float angle = out->unk30;  // src: GUESS (medium)
         float wrapped;  // src: GUESS (medium)

@@ -118,21 +118,22 @@ void** BGSProcedureAcquireExecState::Destruct() {
 }
 
 // sub_14045e340  name: BGSProcedureAcquireExecState::SetTargetIfValid  // src: FO4_PDB (order: between 14045e2b0 and 14045e700; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1027, here 948)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14045e340 -- BGSProcedureAcquireExecState: decide whether the acquire target is still valid
 // (checks owner/crime factions) and record the result on success.
-unsigned char BGSProcedureAcquireExecState::SetTargetIfValid(BGSPackageDataObjectList* a2, void** a3, unsigned char a4, unsigned char a5, unsigned char a6) {
+unsigned char BGSProcedureAcquireExecState::SetTargetIfValid(BGSPackageDataObjectList* targetList /* src: GUESS (medium) */, void** actorSlot /* src: GUESS (medium) */, unsigned char a4, unsigned char a5, unsigned char a6) {
     SKD_FN(14045e340);
-    unsigned v8 = 0;
+    unsigned emptyFlag = 0;
     unsigned char valid = 0;  // src: GUESS (medium) -- result returned to caller
     unsigned formId = 0;  // src: GUESS (medium) -- value stored to this->unk0C
-    ((void (*)(char*, unsigned*))(*(BGSPackageDataObjectList_vtbl**)(a2))->vf4)((char*)a2, &formId);
+    ((void (*)(char*, unsigned*))(*(BGSPackageDataObjectList_vtbl**)(targetList))->vf4)((char*)targetList, &formId);
     TESObjectREFR* target = nullptr;  // src: GUESS (low) -- ref looked up from formId, refcounted below
     BSPointerHandleManagerInterface_GetSmartPointer(&formId, (char**)&target);
-    unsigned mode = 0;  // src: GUESS (low) -- mode returned by a2 vfunc 0x30
+    unsigned mode = 0;  // src: GUESS (low) -- mode returned by targetList vfunc 0x30
     bool finish = false;  // true -> go to LABEL_63 (record), false -> cleanup only
 
     if (target) {
-        mode = ((unsigned (*)(char*))(*(BGSPackageDataObjectList_vtbl**)(a2))->vf6)((char*)a2);
+        mode = ((unsigned (*)(char*))(*(BGSPackageDataObjectList_vtbl**)(targetList))->vf6)((char*)targetList);
         bool proceed;
         if (mode <= 2) {
             valid = 1;
@@ -150,22 +151,22 @@ unsigned char BGSProcedureAcquireExecState::SetTargetIfValid(BGSPackageDataObjec
         }
         if (proceed) {
             valid = 1;
-            Actor* v13 = (Actor*)*a3;
-            if (v13->formType != 0x3e) v13 = nullptr;
-            if (!v13) {
+            Actor* actor = (Actor*)*actorSlot;
+            if (actor->formType != 0x3e) actor = nullptr;
+            if (!actor) {
                 finish = true;
             } else {
-                Actor* v14 = (Actor*)((target->formType == 0x3e) ? (char*)target : nullptr);
-                if (v14 && !v14->IsDead(0)) {
-                    valid = v13->IsHostileToActorWithThreshold(v14, 0xff);  // src: GUESS (low)
+                Actor* targetActor = (Actor*)((target->formType == 0x3e) ? (char*)target : nullptr);
+                if (targetActor && !targetActor->IsDead(0)) {
+                    valid = actor->IsHostileToActorWithThreshold(targetActor, 0xff);  // src: GUESS (low)
                     finish = valid != 0;
                 } else {
-                    TESForm* v16 = target->GetOwner();  // src: GUESS (confidence: medium) (read off the code: v16 -> TESForm)
-                    if (!v16) {
+                    TESForm* owner = target->GetOwner();  // src: GUESS (confidence: medium) (read off the code: owner -> TESForm)
+                    if (!owner) {
                         finish = true;
                     } else {
-                        Struct_14045e340_v17* v17 = (Struct_14045e340_v17*)v13->data.objectReference;
-                        Struct_14045e340_v18* v18 = (Struct_14045e340_v18*)ExtraDataList_GetFactionChangesExtra((char*)&v13->extraList);
+                        Struct_14045e340_v17* actorBase = (Struct_14045e340_v17*)actor->data.objectReference;
+                        Struct_14045e340_v18* factionChanges = (Struct_14045e340_v18*)ExtraDataList_GetFactionChangesExtra((char*)&actor->extraList);
                         SmallArr arr;
                         arr.cap = 0x80000000u;
                         BSTArrayBase_ctor(&arr.size);
@@ -174,22 +175,22 @@ unsigned char BGSProcedureAcquireExecState::SetTargetIfValid(BGSPackageDataObjec
                         fn.arr = &arr.cap;
                         BSTArrayBase_InitialReserve(&arr.size, &fn, 0x80, 8);
                         fn.vtbl = vtbl_1417e1408;
-                        if (v18)
-                            FactionUtil_IntegrateFactionArrays(&arr.cap, &v17->unk70, &v18->unk10);
+                        if (factionChanges)
+                            FactionUtil_IntegrateFactionArrays(&arr.cap, &actorBase->unk70, &factionChanges->unk10);
                         else
-                            FactionUtil_CopyFactionArray(&arr.cap, &v17->unk70);
-                        unsigned char t = v16->formType;
+                            FactionUtil_CopyFactionArray(&arr.cap, &actorBase->unk70);
+                        unsigned char t = owner->formType;
                         if (t == 0x2b) {
                             void** it = arrBegin(arr);
                             for (;;) {
-                                v8 |= 1;
+                                emptyFlag |= 1;
                                 void** e = arrEnd(arr);
                                 if (e == it || !valid) break;
-                                v8 &= ~1u;
-                                char* base = ((TESNPC*)v16)->factions.size ? ((char*)((TESNPC*)v16)->factions.data) : nullptr;
+                                emptyFlag &= ~1u;
+                                char* base = ((TESNPC*)owner)->factions.size ? ((char*)((TESNPC*)owner)->factions.data) : nullptr;
                                 for (;;) {
-                                    unsigned c = ((TESNPC*)v16)->factions.size;
-                                    char* end = c ? (char*)&((Struct_14045e340_factions_data_el*)(((TESNPC*)v16)->factions.data))[c] : nullptr;
+                                    unsigned c = ((TESNPC*)owner)->factions.size;
+                                    char* end = c ? (char*)&((Struct_14045e340_factions_data_el*)(((TESNPC*)owner)->factions.data))[c] : nullptr;
                                     if (base == end) break;
                                     valid = (TESReactionForm_GetFactionCombatRelation((char*)*it + 0x30, *(void**)base) - 2) > 1;  // src: GUESS (low)
                                     base += 0x10;
@@ -201,7 +202,7 @@ unsigned char BGSProcedureAcquireExecState::SetTargetIfValid(BGSPackageDataObjec
                             for (;;) {
                                 void** e = arrEnd(arr);
                                 if (e == it) break;
-                                valid = (TESReactionForm_GetFactionCombatRelation((char*)*it + 0x30, v16) - 2) > 1;  // src: GUESS (low)
+                                valid = (TESReactionForm_GetFactionCombatRelation((char*)*it + 0x30, owner) - 2) > 1;  // src: GUESS (low)
                                 ++it;
                             }
                         }
@@ -218,12 +219,12 @@ unsigned char BGSProcedureAcquireExecState::SetTargetIfValid(BGSPackageDataObjec
         if (finish) {
             // LABEL_63: record the result on the this object
             this->acquireRefHandle = formId;
-            this->acquireObject = (TESBoundObject*)((void* (*)(char*, char**))(*(BGSPackageDataObjectList_vtbl**)(a2))->vf5)((char*)a2, (char**)a3);
+            this->acquireObject = (TESBoundObject*)((void* (*)(char*, char**))(*(BGSPackageDataObjectList_vtbl**)(targetList))->vf5)((char*)targetList, (char**)actorSlot);
             this->acquireType = mode;
-            char* v35 = (char*)this->targetWrapperPointer;
-            PackageTarget_SetTargType(v35, 0);
+            char* targetWrapper = (char*)this->targetWrapperPointer;
+            PackageTarget_SetTargType(targetWrapper, 0);
             unsigned tmp = formId;
-            PackageTarget_SetTargReferenceHandle(v35, &tmp);
+            PackageTarget_SetTargReferenceHandle(targetWrapper, &tmp);
         }
     }
     if (target) {

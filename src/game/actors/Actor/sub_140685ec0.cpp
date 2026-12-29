@@ -20,8 +20,8 @@ extern "C" float DAT_1420a03e8;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_1420a0400;
 
-extern "C" float sub_140685ec0(Struct_140685ec0_a1* a1) {
-    IMovementInterface* moveIface = (IMovementInterface*)&a1->unkC0;  // src: GUESS (confidence: medium)
+extern "C" float sub_140685ec0(Struct_140685ec0_a1* actorHost /* src: GUESS (low) */) {
+    IMovementInterface* moveIface = (IMovementInterface*)&actorHost->unkC0;  // src: GUESS (confidence: medium)
     if (ActorState_DoGetMoveModeBits((ActorState*)moveIface, (char*)0x80))
         return IMovementState_DenormalizeSpeed((IMovementState*)moveIface, kFloat_2_copy2);
     if (ActorState_DoGetMoveModeBits((ActorState*)moveIface, (char*)0x1000))

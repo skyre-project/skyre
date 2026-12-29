@@ -258,49 +258,50 @@ extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);
 
 // sub_140bdd870  name: BSSpeedSamplerDBManager::QuerySpeedImpl  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSISpeedSamplerDB; the LE vtable of the class has the same number of slots and this function there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140bdd870: curve lookup. a2 -> object whose +0x58 -> +0x30 -> record holds a 64-bit key at +0x1F0; looks it up in the
 // map at a1+0x10 (sub_140bddec0 returns a ref-counted table through v; released at the end by sub_140bde200).
 // The table is a sorted array (data +8, count +0x18) of 0x20-byte records keyed by the int at +0 (a3, exact match);
 // each record holds a sorted array of 0x20-byte entries keyed by the float at +0 (a4; lower bound, wrapping to 0 when
-// past the end); each entry holds an array of 8-byte {value, key} points sorted by the float key at +4 (a5; lower
-// bound). Returns the value linearly interpolated between the previous point and the found one, or a5 unchanged
-// when any lookup fails or the debug flag DAT_1420c5ca8 is clear. a5 is the 5th (stack) argument.
-float BSSpeedSamplerDBManager::QuerySpeedImpl(void** objRef /* src: GUESS (medium) */, int recKey /* src: GUESS (medium) */, float entKey /* src: GUESS (medium) */, float a5 /* src: GUESS (low) */) {
+// past the end); each entry holds an array of 8-byte {value, key} points sorted by the float key at +4 (queryValue; lower
+// bound). Returns the value linearly interpolated between the previous point and the found one, or queryValue unchanged
+// when any lookup fails or the debug flag DAT_1420c5ca8 is clear. queryValue is the 5th (stack) argument.
+float BSSpeedSamplerDBManager::QuerySpeedImpl(void** objRef /* src: GUESS (medium) */, int recKey /* src: GUESS (medium) */, float entKey /* src: GUESS (medium) */, float queryValue /* src: GUESS (low) */) {
     SKD_FN(140bdd870);
     Holder h;  // src: GUESS (medium)
     Struct_140bdd870_o* o = (Struct_140bdd870_o*)*objRef;  // src: GUESS (medium)
     Struct_140bdd870_v* v = o->unk58;  // src: GUESS (medium)
-    if (!v) return a5;
+    if (!v) return queryValue;
     Struct_140bdd870_q* q = v->unk30;  // src: GUESS (medium)
-    if (!q) return a5;
-    if (!BSTHashMap_Lookup_ddec0(&this->speedSampleMap, &q->unk1F0, &h.p) || !bUseSpeedSampler_Animation) return a5;
+    if (!q) return queryValue;
+    if (!BSTHashMap_Lookup_ddec0(&this->speedSampleMap, &q->unk1F0, &h.p) || !bUseSpeedSampler_Animation) return queryValue;
 
     Struct_140bdd870_rec* tab = (Struct_140bdd870_rec*)h.p;  // src: GUESS (medium)
     unsigned idx = FindInt((char*)tab->unk08, tab->unk18, recKey);  // src: GUESS (medium)
-    if (idx == 0xFFFFFFFFu || idx >= tab->unk18) return a5;
+    if (idx == 0xFFFFFFFFu || idx >= tab->unk18) return queryValue;
 
     Struct_140bdd870_rec* rec = &tab->unk08[(unsigned long long)idx];  // src: GUESS (medium)
-    unsigned n2 = rec->unk18;  // src: GUESS (medium)
-    unsigned i2 = FindFloat<0x20, 0>((char*)rec->unk08, n2, entKey);  // src: GUESS (medium)
-    if (i2 == 0xFFFFFFFFu || i2 == n2) i2 = 0;
-    if (i2 >= n2) return a5;
+    unsigned entryCount = rec->unk18;  // src: GUESS (medium)
+    unsigned entryIndex = FindFloat<0x20, 0>((char*)rec->unk08, entryCount, entKey);  // src: GUESS (medium)
+    if (entryIndex == 0xFFFFFFFFu || entryIndex == entryCount) entryIndex = 0;
+    if (entryIndex >= entryCount) return queryValue;
 
-    Struct_140bdd870_rec* ent = &rec->unk08[(unsigned long long)i2];  // src: GUESS (medium)
-    unsigned n3 = ent->unk18;  // src: GUESS (medium)
+    Struct_140bdd870_rec* ent = &rec->unk08[(unsigned long long)entryIndex];  // src: GUESS (medium)
+    unsigned pointCount = ent->unk18;  // src: GUESS (medium)
     char* pts = (char*)ent->unk08;  // src: GUESS (medium)
-    unsigned i3 = FindFloat<8, 4>(pts, n3, a5);  // src: GUESS (medium)
-    if (i3 == 0xFFFFFFFFu) return a5;
-    if (i3 >= ent->unk18) return a5;
+    unsigned pointIndex = FindFloat<8, 4>(pts, pointCount, queryValue);  // src: GUESS (medium)
+    if (pointIndex == 0xFFFFFFFFu) return queryValue;
+    if (pointIndex >= ent->unk18) return queryValue;
 
     pts = (char*)ent->unk08;
-    float k = ((Struct_140bdd870_pts_el*)pts)[(unsigned long long)i3].unk04;  // src: GUESS (medium)
-    float kprev = i3 ? ((Struct_140bdd870_pts_el*)pts)[(unsigned long long)(i3 - 1)].unk04 : 0.0f;  // src: GUESS (medium)
+    float k = ((Struct_140bdd870_pts_el*)pts)[(unsigned long long)pointIndex].unk04;  // src: GUESS (medium)
+    float kprev = pointIndex ? ((Struct_140bdd870_pts_el*)pts)[(unsigned long long)(pointIndex - 1)].unk04 : 0.0f;  // src: GUESS (medium)
     float t = 1.0f;  // src: GUESS (medium)
     float d = k - kprev;  // src: GUESS (medium)
     float ad = d < 0 ? -d : d;  // src: GUESS (medium)
-    if (ad > 1.1920928955078125e-07f) t = (k - a5) / d;
-    float vprev = i3 ? ((Struct_140bdd870_pts_el*)pts)[(unsigned long long)(i3 - 1)].unk00 : 0.0f;  // src: GUESS (medium)
-    return (1.0f - t) * ((Struct_140bdd870_pts_el*)pts)[(unsigned long long)i3].unk00 + vprev * t;
+    if (ad > 1.1920928955078125e-07f) t = (k - queryValue) / d;
+    float vprev = pointIndex ? ((Struct_140bdd870_pts_el*)pts)[(unsigned long long)(pointIndex - 1)].unk00 : 0.0f;  // src: GUESS (medium)
+    return (1.0f - t) * ((Struct_140bdd870_pts_el*)pts)[(unsigned long long)pointIndex].unk00 + vprev * t;
 }
 
 // sub_140bdde60  name: BSSpeedSamplerDBManager::~BSSpeedSamplerDBManager  // src: GUESS (confidence: medium) (resets vftable, tears down sub-object at +0x18, conditionally frees 0x48 bytes on flag&1)
@@ -318,6 +319,7 @@ void* BSSpeedSamplerDBManager::DeletingDtor(unsigned int flag /* src: GUESS (med
 }
 
 // sub_140bdd260  name: BSSpeedSamplerDBManager::BSSpeedSamplerDBManager  // src: EXE (stores the vtables BSISpeedSamplerDB -> BSSpeedSamplerDBManager into its object in this order (RTTI))
+// locals: src: GUESS (confidence: medium) (named from their use)
 BSISpeedSamplerDB* BSSpeedSamplerDBManager::Construct() {
     SKD_FN(140bdd260);
     BSISpeedSamplerDB* self = (BSISpeedSamplerDB*)this;
@@ -375,9 +377,9 @@ BSISpeedSamplerDB* BSSpeedSamplerDBManager::Construct() {
                 do {
                     BSResourceNiBinaryStream_GetLine((char*)reader, lineBuf, 0x104, 0xA);
                     SplitPathAtLastSeparator((long long)lineBuf, (char*)&str2, (char*)&str1);
-                    const char* p1 = str1.data ? str1.data : str_Empty_19;  // src: GUESS (low)
-                    SplitPathExtension(p1, &str1, &str2);
-                    const char* p2 = str1.data ? str1.data : str_Empty_19;  // src: GUESS (low)
+                    const char* fileNameWithExt = str1.data ? str1.data : str_Empty_19;  // src: GUESS (low)
+                    SplitPathExtension(fileNameWithExt, &str1, &str2);
+                    const char* baseName = str1.data ? str1.data : str_Empty_19;  // src: GUESS (low)
 
                     IAllocatorFunctor funcPush;  // src: GUESS (medium)
                     funcPush.vtbl = vtbl_1417efb40;
@@ -385,7 +387,7 @@ BSISpeedSamplerDB* BSSpeedSamplerDBManager::Construct() {
                     unsigned int idx = BSTArrayBase_AddUninitialized(&arrSize, &funcPush, scrap.cap, 8);  // src: GUESS (medium)
                     funcPush.vtbl = vtbl_1417e1408;
                     if (idx != 0xFFFFFFFFu) {
-                        BSFixedString_ctor_b0f90((char**)(scrap.data + idx), p2);
+                        BSFixedString_ctor_b0f90((char**)(scrap.data + idx), baseName);
                     }
                     --rem;
                 } while (rem != 0);

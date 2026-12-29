@@ -884,6 +884,7 @@ TESForm* TESObjectLAND::CreateDuplicateForm(bool unusedArg /* src: GUESS (high) 
 }
 
 // sub_1402a9170  name: TESObjectLAND::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402a9170 -- TESObjectLAND::Load: parse the LAND record sub-records (DATA flags, VHGT heights, VNML normals, VCLR colours,
 // BTXT/ATXT/VTXT texture layers, MPCD cached data) into the loaded-data block at land+0x40. Based on the earlier one-shot
 // draft, re-verified against the asm: alloc tag 0x6c held, TLS bytes +0x5d9 (read) / +0x5da (set) are boot_tls5d9 / boot_tls5da.
@@ -898,16 +899,16 @@ bool TESObjectLAND::Load(TESFile* mod) {
     }
 
     TESForm_LoadForm((char*)this, (char*)mod);
-    int v7 = -1;
-    int v8 = -1;
+    int textureLayer = -1;
+    int quadrant = -1;
     unsigned char v9 = boot_tls5d9;
-    bool v10 = false;
+    bool hasLandscape = false;
     if ((TESFile_GetActive((char*)mod) || TESObjectCELL_GetLoadingTempData() || v9 != 0) && (*(unsigned int*)((char*)this + offsetof(TESObjectLAND, data.flags)) & 0x400) == 0) {
-        v10 = true;
+        hasLandscape = true;
         this->CreateLandscape();
     }
 
-    bool v11 = false;
+    bool needsAdjust = false;
 
     VhgtData vhgt;
     float unpHeights[1089];
@@ -915,87 +916,87 @@ bool TESObjectLAND::Load(TESFile* mod) {
     unsigned char vnml[3267];
 
     do {
-        unsigned v13 = mod->GetCurrentSubRecordType();
-        if ((int)v13 > 0x54474856) {
-            if (v13 == 0x54585441) {  // ATXT
-                if (v10) {
-                    unsigned long long v88 = 0;
-                    mod->ReadData(&v88, 8u);
+        unsigned chunkType = mod->GetCurrentSubRecordType();
+        if ((int)chunkType > 0x54474856) {
+            if (chunkType == 0x54585441) {  // ATXT
+                if (hasLandscape) {
+                    unsigned long long layerRecord = 0;
+                    mod->ReadData(&layerRecord, 8u);
                     if (*(unsigned char*)&mod->isBigEndian) {
-                        *(unsigned*)&v88 = _byteswap_ulong(*(unsigned*)&v88);
-                        *((unsigned short*)&v88 + 3) = _rotr16(*((unsigned short*)&v88 + 3), 8);
+                        *(unsigned*)&layerRecord = _byteswap_ulong(*(unsigned*)&layerRecord);
+                        *((unsigned short*)&layerRecord + 3) = _rotr16(*((unsigned short*)&layerRecord + 3), 8);
                     }
-                    if (*((unsigned short*)&v88 + 3) > 5u) {
-                        *((unsigned short*)&v88 + 3) = 5;
-                        v11 = true;
+                    if (*((unsigned short*)&layerRecord + 3) > 5u) {
+                        *((unsigned short*)&layerRecord + 3) = 5;
+                        needsAdjust = true;
                     }
-                    TESLandTexture* v84;
-                    if ((unsigned)v88 != 0) {
-                        TESForm_AddCompileIndex((unsigned*)&v88, mod);
-                        TESForm* v83 = TESForm_GetFormByNumericID(v88);
-                        v84 = (TESLandTexture*)RTDynamicCast_a97da(v83, 0, desc_1420db9f8, desc_1420e2358, 0);
-                        if (!v84) {
-                            v11 = true;
+                    TESLandTexture* landTexture;
+                    if ((unsigned)layerRecord != 0) {
+                        TESForm_AddCompileIndex((unsigned*)&layerRecord, mod);
+                        TESForm* layerForm = TESForm_GetFormByNumericID(layerRecord);
+                        landTexture = (TESLandTexture*)RTDynamicCast_a97da(layerForm, 0, desc_1420db9f8, desc_1420e2358, 0);
+                        if (!landTexture) {
+                            needsAdjust = true;
                         }
                     } else {
-                        v84 = (TESLandTexture*)pDefText;
+                        landTexture = (TESLandTexture*)pDefText;
                     }
-                    unsigned char quad = ((Struct_1402a9170_v88*)(&v88))->unk04;
-                    unsigned short layer = *((unsigned short*)&v88 + 3);
-                    ((void**)((Struct_1402a9170_loadedData_h*)this->loadedData)->unk48B0)[(layer + 6ULL * quad)] = v84;
-                    if (v84) {
-                        QueuedFile* v85 = this->queuedTextures;
-                        if (!v85) {
+                    unsigned char quad = ((Struct_1402a9170_v88*)(&layerRecord))->unk04;
+                    unsigned short layer = *((unsigned short*)&layerRecord + 3);
+                    ((void**)((Struct_1402a9170_loadedData_h*)this->loadedData)->unk48B0)[(layer + 6ULL * quad)] = landTexture;
+                    if (landTexture) {
+                        QueuedFile* layerQueue = this->queuedTextures;
+                        if (!layerQueue) {
                             void* q = newQueuedTexObj();
                             IntrusivePtr_Assign((long long*)&this->queuedTextures, (long long*)q);
-                            v85 = this->queuedTextures;
+                            layerQueue = this->queuedTextures;
                         }
-                        TESLandTexture_QueueTexture(v84, 5, v85);
+                        TESLandTexture_QueueTexture(landTexture, 5, layerQueue);
                     }
-                    v8 = ((Struct_1402a9170_v88*)(&v88))->unk04;
-                    v7 = *((unsigned short*)&v88 + 3);
+                    quadrant = ((Struct_1402a9170_v88*)(&layerRecord))->unk04;
+                    textureLayer = *((unsigned short*)&layerRecord + 3);
                 }
-            } else if (v13 == 0x54585442) {  // BTXT
-                if (v10) {
-                    unsigned long long v89 = 0;
-                    mod->ReadData(&v89, 8u);
+            } else if (chunkType == 0x54585442) {  // BTXT
+                if (hasLandscape) {
+                    unsigned long long baseRecord = 0;
+                    mod->ReadData(&baseRecord, 8u);
                     if (*(unsigned char*)&mod->isBigEndian) {
-                        *(unsigned*)&v89 = _byteswap_ulong(*(unsigned*)&v89);
-                        *((unsigned short*)&v89 + 3) = _rotr16(*((unsigned short*)&v89 + 3), 8);
+                        *(unsigned*)&baseRecord = _byteswap_ulong(*(unsigned*)&baseRecord);
+                        *((unsigned short*)&baseRecord + 3) = _rotr16(*((unsigned short*)&baseRecord + 3), 8);
                     }
-                    TESForm_AddCompileIndex((unsigned*)&v89, mod);
-                    TESForm* v77 = TESForm_GetFormByNumericID(v89);
-                    Opaque_1402a9170_v78* v78 = (Opaque_1402a9170_v78*)RTDynamicCast_a97da(v77, 0, desc_1420db9f8, desc_1420e2358, 0);
-                    unsigned char quad = ((Struct_1402a9170_v89*)(&v89))->unk04;
-                    ((void**)((Struct_1402a9170_loadedData_h*)this->loadedData)->unk4890)[quad] = v78;
-                    char* d40 = ((char*)this->loadedData);
-                    if (((void**)((Struct_1402a9170_d40_h*)d40)->unk4890)[quad]) {
-                        QueuedFile* v81 = this->queuedTextures;
-                        if (!v81) {
+                    TESForm_AddCompileIndex((unsigned*)&baseRecord, mod);
+                    TESForm* baseForm = TESForm_GetFormByNumericID(baseRecord);
+                    Opaque_1402a9170_v78* baseTexture = (Opaque_1402a9170_v78*)RTDynamicCast_a97da(baseForm, 0, desc_1420db9f8, desc_1420e2358, 0);
+                    unsigned char quad = ((Struct_1402a9170_v89*)(&baseRecord))->unk04;
+                    ((void**)((Struct_1402a9170_loadedData_h*)this->loadedData)->unk4890)[quad] = baseTexture;
+                    char* loadedBlock = ((char*)this->loadedData);
+                    if (((void**)((Struct_1402a9170_d40_h*)loadedBlock)->unk4890)[quad]) {
+                        QueuedFile* baseQueue = this->queuedTextures;
+                        if (!baseQueue) {
                             void* q = newQueuedTexObj();
                             IntrusivePtr_Assign((long long*)&this->queuedTextures, (long long*)q);
-                            d40 = (char*)this->loadedData;
-                            v81 = this->queuedTextures;
-                            quad = ((Struct_1402a9170_v89*)(&v89))->unk04;
+                            loadedBlock = (char*)this->loadedData;
+                            baseQueue = this->queuedTextures;
+                            quad = ((Struct_1402a9170_v89*)(&baseRecord))->unk04;
                         }
-                        TESLandTexture_QueueTexture(((void**)((Struct_1402a9170_d40_h*)d40)->unk4890)[quad], 5, v81);
+                        TESLandTexture_QueueTexture(((void**)((Struct_1402a9170_d40_h*)loadedBlock)->unk4890)[quad], 5, baseQueue);
                     } else {
-                        v11 = true;
+                        needsAdjust = true;
                     }
                 }
-            } else if (v13 == 0x54585456) {  // VTXT
-                if (v10) {
-                    if (v8 >= 0 && v7 >= 0) {
-                        unsigned v72 = mod->actualChunkSize;
-                        if ((v72 & 7) != 0) {
-                            v11 = true;
+            } else if (chunkType == 0x54585456) {  // VTXT
+                if (hasLandscape) {
+                    if (quadrant >= 0 && textureLayer >= 0) {
+                        unsigned chunkSize = mod->actualChunkSize;
+                        if ((chunkSize & 7) != 0) {
+                            needsAdjust = true;
                         } else {
-                            ScrapBuf buf(v72, 8);
-                            unsigned char* v73 = (unsigned char*)buf.ptr;
-                            mod->ReadData(v73, v72);
-                            unsigned v74 = v72 >> 3;
-                            for (unsigned i = 0; i < v74; ++i) {
-                                Struct_1402a9170_entry* entry = ARRAY_ELEMENT(Struct_1402a9170_entry, v73, i);
+                            ScrapBuf buf(chunkSize, 8);
+                            unsigned char* buffer = (unsigned char*)buf.ptr;
+                            mod->ReadData(buffer, chunkSize);
+                            unsigned entryCount = chunkSize >> 3;
+                            for (unsigned i = 0; i < entryCount; ++i) {
+                                Struct_1402a9170_entry* entry = ARRAY_ELEMENT(Struct_1402a9170_entry, buffer, i);
                                 if (*(unsigned char*)&mod->isBigEndian) {
                                     *(unsigned short*)entry = _rotr16(*(unsigned short*)entry, 8);
                                     entry->unk04 = _byteswap_ulong(entry->unk04);
@@ -1005,23 +1006,23 @@ bool TESObjectLAND::Load(TESFile* mod) {
                                     val = val * 0.01f;
                                     *(float*)&entry->unk04 = val;
                                 }
-                                this->SetTexturePercent(v8, *(unsigned short*)entry, v7, val);
+                                this->SetTexturePercent(quadrant, *(unsigned short*)entry, textureLayer, val);
                             }
                         }
                     }
-                    v8 = -1;
-                    v7 = -1;
+                    quadrant = -1;
+                    textureLayer = -1;
                 }
             }
-        } else if (v13 == 0x54474856) {  // VHGT
-            if (v10 && (*(unsigned char*)((char*)this + offsetof(TESObjectLAND, data.flags)) & 1) != 0) {
+        } else if (chunkType == 0x54474856) {  // VHGT
+            if (hasLandscape && (*(unsigned char*)((char*)this + offsetof(TESObjectLAND, data.flags)) & 1) != 0) {
                 mod->ReadData(&vhgt, 0x448u);
                 if (*(unsigned char*)&mod->isBigEndian) {
                     *(unsigned*)&vhgt.offset = _byteswap_ulong(*(unsigned*)&vhgt.offset);
                 }
-                Struct_1402a9170_d40* d40 = ((Struct_1402a9170_d40*)this->loadedData);
-                d40->unk4888 = 0x7F7FFFFFu;
-                d40->unk488C = 0xFF7FFFFFu;
+                Struct_1402a9170_d40* loadedBlock = ((Struct_1402a9170_d40*)this->loadedData);
+                loadedBlock->unk4888 = 0x7F7FFFFFu;
+                loadedBlock->unk488C = 0xFF7FFFFFu;
 
                 float cur = vhgt.offset;
                 for (int i = 0; i < 1089; ++i) {
@@ -1038,18 +1039,18 @@ bool TESObjectLAND::Load(TESFile* mod) {
                     for (int j = 0; j < 289; ++j) {
                         int idx = base + (j % 17) + 33 * (j / 17);
                         float h = 8 * (int)unpHeights[idx];
-                        Struct_1402a9170_p40* p40 = ((Struct_1402a9170_p40*)this->loadedData);
-                        if (h < p40->unk4888) {
-                            p40->unk4888 = h;
-                        } else if (h > p40->unk488C) {
-                            p40->unk488C = h;
+                        Struct_1402a9170_p40* heightBlock = ((Struct_1402a9170_p40*)this->loadedData);
+                        if (h < heightBlock->unk4888) {
+                            heightBlock->unk4888 = h;
+                        } else if (h > heightBlock->unk488C) {
+                            heightBlock->unk488C = h;
                         }
                         dst[j] = h;
                     }
                 }
 
-                Struct_1402a9170_p40* p40 = ((Struct_1402a9170_p40*)this->loadedData);
-                p40->unk49C0 = (p40->unk488C + p40->unk4888) * 0.5f;
+                Struct_1402a9170_p40* heightBlock = ((Struct_1402a9170_p40*)this->loadedData);
+                heightBlock->unk49C0 = (heightBlock->unk488C + heightBlock->unk4888) * 0.5f;
 
                 for (int q = 0; q < 4; ++q) {
                     for (int j = 0; j < 289; ++j) {
@@ -1059,7 +1060,7 @@ bool TESObjectLAND::Load(TESFile* mod) {
                     }
                 }
             }
-        } else if (v13 == 0x41544144) {  // DATA
+        } else if (chunkType == 0x41544144) {  // DATA
             bool bit10 = (*(unsigned*)((char*)this + offsetof(TESObjectLAND, data.flags)) & 0x400) != 0;
             mod->ReadData(&this->data, 4u);
             if (*(unsigned char*)&mod->isBigEndian) {
@@ -1072,48 +1073,48 @@ bool TESObjectLAND::Load(TESFile* mod) {
                 flags &= ~0x400u;
             }
             this->data.flags = flags;
-        } else if (v13 == 0x4443504D) {  // MPCD
+        } else if (chunkType == 0x4443504D) {  // MPCD
             unsigned oldTag2 = core1_tlsAllocTag;
             core1_tlsAllocTag = 0x39;
-            if (v10) {
-                unsigned v24 = mod->actualChunkSize;
+            if (hasLandscape) {
+                unsigned moppSize = mod->actualChunkSize;
                 if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
                     MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
                 }
                 ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
-                u64* v26 = heap->Allocate(v24, 8);
-                mod->ReadData(v26, v24);
-                char* d40 = ((char*)this->loadedData);
-                char* v28 = d40 ? (d40 + 0x4970) : 0;
-                if (this->ReadMoppCodeFromBuffer((const char*)v26, v24, v28)) {
+                u64* moppBuffer = heap->Allocate(moppSize, 8);
+                mod->ReadData(moppBuffer, moppSize);
+                char* loadedBlock = ((char*)this->loadedData);
+                char* moppTarget = loadedBlock ? (loadedBlock + 0x4970) : 0;
+                if (this->ReadMoppCodeFromBuffer((const char*)moppBuffer, moppSize, moppTarget)) {
                     *(unsigned*)((char*)this + offsetof(TESObjectLAND, data.flags)) |= 0x800u;
                 }
                 if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
                     MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
                 }
                 ScrapHeap* heap2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
-                heap2->Deallocate((u64)v26);
+                heap2->Deallocate((u64)moppBuffer);
                 core1_tlsAllocTag = oldTag2;
             } else {
                 core1_tlsAllocTag = oldTag2;
             }
-        } else if (v13 == 0x4C4D4E56) {  // VNML
-            if (v10 && ((*(unsigned char*)&this->data.flags) & 1) != 0) {
+        } else if (chunkType == 0x4C4D4E56) {  // VNML
+            if (hasLandscape && ((*(unsigned char*)&this->data.flags) & 1) != 0) {
                 mod->ReadData(vnml, 0xCC3u);
                 size_t off = 0x3AD4;
                 for (int q = 0; q < 4; ++q) {
                     int base = 16 * ((q & 1) + 33 * ((unsigned)q >> 1));
                     for (int i = 0; i < 289; ++i) {
                         int idx = base + (i % 17) + 33 * (i / 17);
-                        char* d40 = ((char*)this->loadedData);
-                        *(unsigned short*)(d40 + off) = *(unsigned short*)&vnml[3 * idx];
-                        ((Struct_1402a9170_d40_b*)((char*)d40 + off))->unk02 = vnml[3 * idx + 2];
+                        char* loadedBlock = ((char*)this->loadedData);
+                        *(unsigned short*)(loadedBlock + off) = *(unsigned short*)&vnml[3 * idx];
+                        ((Struct_1402a9170_d40_b*)((char*)loadedBlock + off))->unk02 = vnml[3 * idx + 2];
                         off += 3;
                     }
                 }
             }
-        } else if (v13 == 0x524C4356) {  // VCLR
-            if (v10 && ((*(unsigned char*)&this->data.flags) & 2) != 0) {
+        } else if (chunkType == 0x524C4356) {  // VCLR
+            if (hasLandscape && ((*(unsigned char*)&this->data.flags) & 2) != 0) {
                 mod->ReadData(vclr, 0xCC3u);
                 size_t off = 0;
                 for (int q = 0; q < 4; ++q) {
@@ -1130,14 +1131,14 @@ bool TESObjectLAND::Load(TESFile* mod) {
         }
     } while (mod->NextChunk());
 
-    if (v11 || v9 != 0) {
+    if (needsAdjust || v9 != 0) {
         this->AdjustTextureArrays();
         if (v9 != 0) {
             boot_tls5da = 1;
         }
     }
 
-    if (v10) {
+    if (hasLandscape) {
         *(unsigned*)((char*)this + offsetof(TESObjectLAND, data.flags)) |= 8u;
     } else {
         *(unsigned*)((char*)this + offsetof(TESObjectLAND, data.flags)) &= ~8u;
@@ -1150,10 +1151,10 @@ bool TESObjectLAND::Load(TESFile* mod) {
 
 // sub_1402aa2e0  name: TESObjectLAND::SetAltered  // src: COMMONLIB (vtable slot 0x24: void SetAltered(bool a_set) override)
 // sub_1402aa2e0: call sub_1401e60d0((TESForm*)form, set); if set and form->+0x30 is non-null, virtual call slot 0x120 with true.
-void TESObjectLAND::SetAltered(bool a2) {
+void TESObjectLAND::SetAltered(bool isAltered /* src: GUESS (high) */) {
     SKD_FN(1402aa2e0);
-    unsigned r = TESForm_SetAltered(this, a2);
-    if (a2) {
+    unsigned r = TESForm_SetAltered(this, isAltered);
+    if (isAltered) {
         TESObjectCELL* v = this->parentCell;
         if (v)
             return (void)(((unsigned (*)(void*, bool))(*(const TESObjectCELL_vtbl**)(v))->SetAltered)(v, true));
@@ -1598,6 +1599,7 @@ struct Struct_1402afb20_e_a {
 }
 
 // sub_1402afb20  name: TESObjectLAND::GetGrassParameters  // src: LE_MAP (?GetGrassParameters@TESObjectLAND@@QBEHHHPAVTESGrassAreaParam@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402afb20: builds the list of 0x50-byte per-vertex landscape texture-layer records for one cell quadrant.
 // For quadrant (x=a2, y=a3) of the landscape object a1 it walks the layer list at [a1+0x40]+0x4890+8*x
 // (sub_1402b6f90 -> linked nodes {obj, next}) and then the six per-layer lists at +0x48b0+0x30*x+8*q, filling
@@ -1628,11 +1630,11 @@ unsigned TESObjectLAND::GetGrassParameters(int quadX /* src: GUESS (high) */, in
                 char* e = (char*)&((Struct_1402afb20_records_el*)records)[count];  // src: GUESS (high) current record
                 unsigned char wb;  // src: GUESS (medium) layer weight byte
                 fillLayer(e, obj, wb);
-                float v17 = (float)wb * 0.01f;  // src: GUESS (medium)
+                float layerWeight = (float)wb * 0.01f;  // src: GUESS (medium)
                 static const int offs[9] = {-0x12, -0x11, -0x10, -1, 0, 1, 0x10, 0x11, 0x12};
                 for (int k = 0; k < 9; ++k) {
                     float w = this->GetDefaultTexturePercent(quadX, quadY + offs[k]);  // src: GUESS (medium)
-                    ((Struct_1402afb20_e_a*)e)->unk28[k] = (w > weightCutoff) ? v17 : 0.0f;
+                    ((Struct_1402afb20_e_a*)e)->unk28[k] = (w > weightCutoff) ? layerWeight : 0.0f;
                 }
                 cutoff(e, weightCutoff);
                 ++n;
@@ -1648,11 +1650,11 @@ unsigned TESObjectLAND::GetGrassParameters(int quadX /* src: GUESS (high) */, in
         Opaque_1402afb20_list* list = (Opaque_1402afb20_list*)*(char**)(base + rowOff);  // src: GUESS (medium)
         if (!list)
             continue;
-        long long v31 = 0x121 * x;  // src: GUESS (low) row stride in the weight table
+        long long quadrantOffset = 0x121 * x;  // src: GUESS (low) row stride in the weight table
         static const int widx[9] = {0x2f6, 0x2f7, 0x2f8, 0x307, 0x308, 0x309, 0x318, 0x319, 0x31a};
         bool any = false;  // src: GUESS (medium) any neighbour weight above 0x19
         for (int k = 0; k < 9; ++k) {
-            if (((unsigned char(*)[6])base)[v31 + y + widx[k]][q] > 0x19) {
+            if (((unsigned char(*)[6])base)[quadrantOffset + y + widx[k]][q] > 0x19) {
                 any = true;
                 break;
             }
@@ -1670,13 +1672,13 @@ unsigned TESObjectLAND::GetGrassParameters(int quadX /* src: GUESS (high) */, in
             unsigned char wb;  // src: GUESS (medium) layer weight byte
             fillLayer(e, obj, wb);
             unsigned thr = (unsigned)(long long)(weightCutoff * 255.0f);  // src: GUESS (medium) cut-off in byte units
-            float v38 = (float)wb * 0.01f;  // src: GUESS (medium)
+            float layerAlpha = (float)wb * 0.01f;  // src: GUESS (medium)
             // destination slot -> source weight index (order as in the original)
             static const int dst[9] = {0x30, 0x2c, 0x28, 0x3c, 0x38, 0x34, 0x48, 0x44, 0x40};
             static const int src[9] = {0x2f8, 0x2f7, 0x2f6, 0x309, 0x308, 0x307, 0x31a, 0x319, 0x318};
             for (int k = 0; k < 9; ++k) {
-                unsigned char b = ((unsigned char(*)[6])this->loadedData)[v31 + y + src[k]][q];  // src: GUESS (medium)
-                *(float*)(e + dst[k]) = (b <= thr) ? 0.0f : v38;
+                unsigned char b = ((unsigned char(*)[6])this->loadedData)[quadrantOffset + y + src[k]][q];  // src: GUESS (medium)
+                *(float*)(e + dst[k]) = (b <= thr) ? 0.0f : layerAlpha;
             }
             cutoff(e, weightCutoff);
             ++n;
@@ -1849,6 +1851,7 @@ unsigned long long TESObjectLAND::GetGeometry(long long position /* src: GUESS (
 }
 
 // sub_1402b1000  name: TESObjectLAND::GetLandData  // src: LE_MAP (?GetLandData@TESObjectLAND@@QBEXABUCOORD_DATA@@AAMAAVNiPoint3@@2AAVNiColorA@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402b1000: terrain sample for one triangle of a landscape quadrant. `query` is the triangle query record
 // (quadrant index +0x18, vertex index +0x3c for the sample vertex, the three triangle vertex indices at
 // +0x40/+0x44/+0x48, in-triangle coordinates u,v at +0x1c/+0x20 in 0..128, orientation flags at +0x4c/+0x4d).
@@ -1878,16 +1881,16 @@ void* TESObjectLAND::GetLandData(char* query /* src: GUESS (high) */, float* out
     TESObjectLAND_GetVertex(this, ((Struct_1402b1000_query*)query)->block, ((Struct_1402b1000_query*)query)->unk48, P2);
     unsigned char f4c = ((Struct_1402b1000_query*)query)->unk4C;
     unsigned char f4d = ((Struct_1402b1000_query*)query)->unk4D;
-    float h0 = P0[2];
-    float h1 = P1[2];
-    float h2 = P2[2];
+    float firstHeight = P0[2];
+    float secondHeight = P1[2];
+    float thirdHeight = P2[2];
     float u = ((Struct_1402b1000_query*)query)->unk1C;
     float v = ((Struct_1402b1000_query*)query)->unk20;
 
     float H;
     if (!f4c) {
-        float A = (h2 - h0) * 0.0078125f;
-        float B = (h0 - h1) * 0.0078125f;
+        float A = (thirdHeight - firstHeight) * 0.0078125f;
+        float B = (firstHeight - secondHeight) * 0.0078125f;
         float t1, t2;
         if (!f4d) {
             t1 = B * u;
@@ -1896,14 +1899,14 @@ void* TESObjectLAND::GetLandData(char* query /* src: GUESS (high) */, float* out
             t1 = B * v;
             t2 = A * u;
         }
-        H = (t1 + h1) + t2;
+        H = (t1 + secondHeight) + t2;
     } else if (!f4d) {
-        float a = (h1 - h0) * 0.0078125f;
-        float b = (h2 - h0) * 0.0078125f;
-        H = ((a * u) + h0) + (b * v);
+        float a = (secondHeight - firstHeight) * 0.0078125f;
+        float b = (thirdHeight - firstHeight) * 0.0078125f;
+        H = ((a * u) + firstHeight) + (b * v);
     } else {
-        float s = (((h0 - h1) * (128.0f - v)) + ((h0 - h2) * (128.0f - u))) * 0.0078125f;
-        H = h0 - s;
+        float s = (((firstHeight - secondHeight) * (128.0f - v)) + ((firstHeight - thirdHeight) * (128.0f - u))) * 0.0078125f;
+        H = firstHeight - s;
     }
     *outHeight = H;
 
@@ -1918,10 +1921,10 @@ void* TESObjectLAND::GetLandData(char* query /* src: GUESS (high) */, float* out
     float V[4] = {0, 0, 0, 0};
     TESObjectLAND_GetVertex(this, ((Struct_1402b1000_query*)query)->block, ((Struct_1402b1000_query*)query)->vertidx, V);
     float px = ((float)(originX((char*)this) << 12) + V[0]) + 2048.0f;
-    int cy2 = originY((char*)this);
+    int gridRow = originY((char*)this);
     bool same = false;
     if (px == X1) {
-        float py = ((float)(cy2 << 12) + V[1]) + 2048.0f;
+        float py = ((float)(gridRow << 12) + V[1]) + 2048.0f;
         same = (py == Y1);
     }
 
@@ -1989,37 +1992,37 @@ void* TESObjectLAND::GetLandData(char* query /* src: GUESS (high) */, float* out
 
         // face normal of the triangle (P0, P1, P2)
         float d10x = P0[0] - P1[0];  // v84
-        float d10h = h0 - h1;  // v85
+        float d10h = firstHeight - secondHeight;  // v85
         float d20x = P0[0] - P2[0];  // v86
-        float d20h = h0 - h2;  // v87
+        float d20h = firstHeight - thirdHeight;  // v87
         float d10y = P0[1] - P1[1];  // v89
         float d20y = P0[1] - P2[1];  // v90
         float nx, ny, nz;
         if (f4c == f4d) {
-            float n0 = (d20y * d10h) - (d20h * d10y);
-            float n1 = (d20h * d10x) - (d20x * d10h);
-            float n2 = (d20x * d10y) - (d20y * d10x);
-            float len = sqrtss(((n1 * n1) + (n0 * n0)) + (n2 * n2));
+            float normalX = (d20y * d10h) - (d20h * d10y);
+            float normalY = (d20h * d10x) - (d20x * d10h);
+            float normalZ = (d20x * d10y) - (d20y * d10x);
+            float len = sqrtss(((normalY * normalY) + (normalX * normalX)) + (normalZ * normalZ));
             if (len > 0.000001f) {
                 float inv = 1.0f / len;
-                nx = n0 * inv;
-                ny = n1 * inv;
-                nz = n2 * inv;
+                nx = normalX * inv;
+                ny = normalY * inv;
+                nz = normalZ * inv;
             } else {
                 nx = ny = nz = 0.0f;
             }
             outFaceNormal[1] = ny;
             outFaceNormal[0] = nx;
         } else {
-            float c1 = (d20y * d10x) - (d20x * d10y);
-            float c2 = (d20h * d10y) - (d20y * d10h);
-            float c3 = (d20x * d10h) - (d20h * d10x);
-            float len = sqrtss(((c3 * c3) + (c2 * c2)) + (c1 * c1));
+            float windingZ = (d20y * d10x) - (d20x * d10y);
+            float windingX = (d20h * d10y) - (d20y * d10h);
+            float windingY = (d20x * d10h) - (d20h * d10x);
+            float len = sqrtss(((windingY * windingY) + (windingX * windingX)) + (windingZ * windingZ));
             if (len > 0.000001f) {
                 float inv = 1.0f / len;
-                nx = c2 * inv;
-                outFaceNormal[1] = c3 * inv;
-                nz = c1 * inv;
+                nx = windingX * inv;
+                outFaceNormal[1] = windingY * inv;
+                nz = windingZ * inv;
             } else {
                 nx = 0.0f;
                 nz = 0.0f;

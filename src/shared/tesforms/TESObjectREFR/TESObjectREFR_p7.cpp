@@ -309,6 +309,7 @@ __forceinline char* HkAlloc(unsigned n) {
 }
 
 // sub_1402edbb0  name: TESObjectREFR::InitHavokForWaterfall  // src: LE_MAP (?InitHavokForWaterfall@TESObjectREFR@@QAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 23.9, gap 10.3)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1402edbb0 -- TESObjectREFR (a waterfall reference): build its Havok phantom + rigid body.
 //   obj3 = vslot 0x380(this) (the water form); needs this->+0x60 (cell). Collects the water form's plane refs
 //   (sub_1402f7610 into a BSTArray), then, for a valid cell (sub_1402be9b0) and shape source
@@ -384,9 +385,9 @@ void TESObjectREFR::InitHavokForWaterfall() {
                     if (idx != 0xFFFFFFFFu)
                         ((char**)cellPh->unk00)[idx] = (char*)phantom;
 
-                    NiObjectNET* v19 = (NiObjectNET*)(CallSlot<char*>(&NiObjectNET_vtbl::AsNode, obj3));  // class: GUESS (confidence: medium) (read, not recorded)
+                    NiObjectNET* node = (NiObjectNET*)(CallSlot<char*>(&NiObjectNET_vtbl::AsNode, obj3));  // class: GUESS (confidence: medium) (read, not recorded)
                     alignas(16) float q[4];
-                    NiQuaternion_FromRotation(q, ((Struct_1402edbb0_v19*)v19)->unk48);
+                    NiQuaternion_FromRotation(q, ((Struct_1402edbb0_v19*)node)->unk48);
                     const float scale = 0.0142875f;
                     alignas(16) float posf[4];
                     posf[0] = this->data.location.x * scale;
@@ -415,11 +416,11 @@ void TESObjectREFR::InitHavokForWaterfall() {
 
                     Struct_1402edbb0_hmem* rbShape = (Struct_1402edbb0_hmem*)HkAlloc(0x38);
                     rbShape->unk08 = 0x38;
-                    hkpBvShape* v32 = hkpBvShape_ctor(rbShape, boxShape, phantom);
+                    hkpBvShape* bvShape = hkpBvShape_ctor(rbShape, boxShape, phantom);
 
                     alignas(16) char cinfo[0x110];
                     bhkRigidBodyCinfo_ctor(cinfo);
-                    ((Struct_1402edbb0_cinfo*)cinfo)->unk08 = v32;
+                    ((Struct_1402edbb0_cinfo*)cinfo)->unk08 = bvShape;
                     cinfo[0xfc] = 5;
                     _mm_store_ps((float*)&((Struct_1402edbb0_cinfo*)cinfo)->unk50[0], pos);
                     _mm_store_ps((float*)&((Struct_1402edbb0_cinfo*)cinfo)->unk60[0], quat);
@@ -441,11 +442,11 @@ void TESObjectREFR::InitHavokForWaterfall() {
                     phantom->unk60 = bmem;
                     core1_tlsAllocTag = oldTag33;
 
-                    hkReferencedObject_RemoveReference(v32);
+                    hkReferencedObject_RemoveReference(bvShape);
                     NiNode* rmem = (NiNode*)MemoryManager_Allocate_0b9f0(0x128);
                     NiNode* rig = rmem ? rmem->Ctor(0) : 0;
                     NiObjectNET_SetName(rig, cWaterfallCollisionNodeName);
-                    VC<SlotOf(NiNode, AttachChild), void, void*, char>(v19, rig, 1);  // class: GUESS (confidence: medium) (read, not recorded)
+                    VC<SlotOf(NiNode, AttachChild), void, void*, char>(node, rig, 1);  // class: GUESS (confidence: medium) (read, not recorded)
 
                     unsigned oldTag45 = core1_tlsAllocTag;
                     core1_tlsAllocTag = 0x45;
@@ -460,13 +461,13 @@ void TESObjectREFR::InitHavokForWaterfall() {
                     co->SetBody(bodyRef);
                     core1_tlsAllocTag = oldTag45;
 
-                    Struct_1402edbb0_item* item = (Struct_1402edbb0_item*)v19->GetExtraData((long long*)BSXFlags_TagS);
+                    Struct_1402edbb0_item* item = (Struct_1402edbb0_item*)node->GetExtraData((long long*)BSXFlags_TagS);
                     if (!item) {
                         unsigned oldTag3e = core1_tlsAllocTag;
                         core1_tlsAllocTag = 0x3e;
                         BSXFlags* imem = (BSXFlags*)MemoryManager_Allocate_0b9f0(0x20);
                         item = (Struct_1402edbb0_item*)(imem ? (char*)imem->Construct_140fd2ec0() : 0);
-                        NiObjectNET_AddExtraData_ead40(v19, item);
+                        NiObjectNET_AddExtraData_ead40(node, item);
                         core1_tlsAllocTag = oldTag3e;
                     }
                     item->unk18 |= 2;
@@ -511,35 +512,35 @@ void TESObjectREFR::InitHavokForWaterfall() {
                             if (p) {
                                 float A = p[0x28] * scale;
                                 float B = p[0x29] * scale;
-                                float f37 = p[0x25], f38 = p[0x26], f39 = p[0x27];
-                                float v102 = ((f38 * g_BSCubeMapCamera_SetFace_float_7) + (f37 * g_BSCubeMapCamera_SetFace_float_6)) + (f39 * g_BSCubeMapCamera_SetFace_float_8);
-                                float f34 = p[0x22], f35 = p[0x23], f36 = p[0x24];
-                                float v55 = ((f35 * g_BSCubeMapCamera_SetFace_float_7) + (f34 * g_BSCubeMapCamera_SetFace_float_6)) + (f36 * g_BSCubeMapCamera_SetFace_float_8);
-                                float f32 = p[0x20], f31 = p[0x1f], f33 = p[0x21];
-                                float v56 = ((f31 * g_BSCubeMapCamera_SetFace_float_6) + (f32 * g_BSCubeMapCamera_SetFace_float_7)) + (f33 * g_BSCubeMapCamera_SetFace_float_8);
-                                float f60 = p[0x3c];
-                                float v58 = ((f38 * loc[1]) + (f37 * loc[0])) + (f39 * loc[2]);
-                                float v59 = ((f35 * loc[1]) + (f34 * loc[0])) + (f36 * loc[2]);
-                                float v80x = ((f32 * loc[1]) + (f31 * loc[0])) + (f33 * loc[2]);
-                                alignas(16) float plane[4] = {v80x, v59, v58, 0.0f};
+                                float axisX = p[0x25], f38 = p[0x26], f39 = p[0x27];
+                                float projectedZ = ((f38 * g_BSCubeMapCamera_SetFace_float_7) + (axisX * g_BSCubeMapCamera_SetFace_float_6)) + (f39 * g_BSCubeMapCamera_SetFace_float_8);
+                                float altX = p[0x22], f35 = p[0x23], f36 = p[0x24];
+                                float projectedY = ((f35 * g_BSCubeMapCamera_SetFace_float_7) + (altX * g_BSCubeMapCamera_SetFace_float_6)) + (f36 * g_BSCubeMapCamera_SetFace_float_8);
+                                float thirdX = p[0x20], f31 = p[0x1f], f33 = p[0x21];
+                                float projectedX = ((f31 * g_BSCubeMapCamera_SetFace_float_6) + (thirdX * g_BSCubeMapCamera_SetFace_float_7)) + (f33 * g_BSCubeMapCamera_SetFace_float_8);
+                                float extraOffset = p[0x3c];
+                                float dotFirst = ((f38 * loc[1]) + (axisX * loc[0])) + (f39 * loc[2]);
+                                float dotSecond = ((f35 * loc[1]) + (altX * loc[0])) + (f36 * loc[2]);
+                                float v80x = ((thirdX * loc[1]) + (f31 * loc[0])) + (f33 * loc[2]);
+                                alignas(16) float plane[4] = {v80x, dotSecond, dotFirst, 0.0f};
                                 alignas(16) float ext[4];
                                 ext[0] = A;
                                 ext[1] = B;
                                 ext[2] = (p[0x2a] * scale) + 0.5f;
                                 *(unsigned*)&ext[3] = 0x40400000u;
                                 alignas(16) float off[4];
-                                off[0] = v56;
-                                off[1] = v55;
-                                off[2] = v102;
-                                off[3] = f60 * scale;
+                                off[0] = projectedX;
+                                off[1] = projectedY;
+                                off[2] = projectedZ;
+                                off[3] = extraOffset * scale;
                                 BSCurrent_ActionArray_Add_cc700(blk, plane, dir, ext, off, 3);
                             } else {
-                                TESObjectCELL* c2 = this->parentCell;
+                                TESObjectCELL* cell = this->parentCell;
                                 unsigned cid;
                                 const char* cname;
-                                if (c2) {
-                                    cid = c2->formID;
-                                    cname = CallSlot<const char*>(&TESObjectCELL_vtbl::GetFormEditorID, c2);  // class: GUESS (confidence: medium) (read, not recorded)
+                                if (cell) {
+                                    cid = cell->formID;
+                                    cname = CallSlot<const char*>(&TESObjectCELL_vtbl::GetFormEditorID, cell);  // class: GUESS (confidence: medium) (read, not recorded)
                                 } else {
                                     cid = 0;
                                     cname = str_Unknown;

@@ -78,6 +78,7 @@ struct Stream;
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
 extern "C" bool BSScript_Internal_IFuncCallQuery_WriteQuery(BSScript__Internal__IFuncCallQuery* a, void* b, void* c);  // 1414dd8f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_1414c3d80(BSTCommonStaticMessageQueue* table /* src: GUESS (medium) */, Struct_1414c3d80_saveState* stream /* src: GUESS (medium) */) {
     Struct_1414c3d80_saveState* saveState = stream;  // src: GUESS (low) state block: serializer ptr, event ctx, carry flag
     int entriesLeft;  // src: GUESS (medium) entry count, decremented per entry
@@ -110,10 +111,10 @@ extern "C" unsigned int sub_1414c3d80(BSTCommonStaticMessageQueue* table /* src:
             if (serializer->useStreamBuffer && serializer->streamBuffer) {
                 writeErr = BSStorage_PrepareStreamBuffer(serializer, 4);
                 if (!writeErr) {
-                    BSMemStorage* r8 = (BSMemStorage*)serializer->streamBuffer;
-                    unsigned int* p = (unsigned int*)r8->streamBuffer;
+                    BSMemStorage* streamWriter = (BSMemStorage*)serializer->streamBuffer;
+                    unsigned int* p = (unsigned int*)streamWriter->streamBuffer;
                     *p = entryValue;
-                    *(char**)&r8->streamBuffer += 4;
+                    *(char**)&streamWriter->streamBuffer += 4;
                 }
             } else {
                 writeErr = serializer->Write(4, &entryValue);

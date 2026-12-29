@@ -84,7 +84,7 @@ struct Inner : Base {
 };
 }
 
-extern "C" void sub_14050f770(Struct_14050f770_self* self, Struct_14050f770_node* node /* src: GUESS (medium) */, int a3 /* src: GUESS (medium) */) {
+extern "C" void sub_14050f770(Struct_14050f770_self* self, Struct_14050f770_node* node /* src: GUESS (medium) */, int retryDepth /* src: GUESS (medium) */) {
     int state;  // src: GUESS (medium)
     if (_InterlockedCompareExchange((volatile long*)&self->unk5C, 0x80000000, 0) != 0) goto fallback;
     state = 2;
@@ -110,7 +110,7 @@ extern "C" void sub_14050f770(Struct_14050f770_self* self, Struct_14050f770_node
     if (state &&
         (state != 3 || _InterlockedCompareExchange(&node->unk0C, 0x70000000, 0x40000000) != 0x40000000)) {
     fallback:
-        BSResource_PushDeferredRelease(&self->unk128, node, a3 + 1);
+        BSResource_PushDeferredRelease(&self->unk128, node, retryDepth + 1);
     } else {
         Inner* in = (Inner*)node->unk28;  // src: GUESS (low)
         if (in) delete in;

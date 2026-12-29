@@ -347,6 +347,7 @@ void MovementStateFollowPath::DoGetEulerAngles(float* outAngles /* src: GUESS (h
 }
 
 // sub_141234530  name: MovementStateFollowPath::DoGetMovementSpeed  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x5 of IMovementState; 1 of 1 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Calls a vtable method on a sub-object, builds a 3x3 matrix via sub_14120e350, and returns the length of a transformed offset vector (or forwards a virtual call's float result).
 float MovementStateFollowPath::GetDistanceToPathTarget() {
     SKD_FN(141234530);
@@ -375,13 +376,13 @@ float MovementStateFollowPath::GetDistanceToPathTarget() {
         ((IMovementQueryTweener*)query)->GetSpeeds(&target, (float*)&outCount);
         IMovementState* p = *(IMovementState**)&((Struct_141234530_self_b*)self)[-1].unk00;  // src: GUESS (low)
         float scale = p->DoGetMovementSpeed();  // src: GUESS (medium)
-        float c1 = NiPoint3_UNIT_Y;
+        float unitY = NiPoint3_UNIT_Y;
         float c2 = g_BSCubeMapCamera_SetFace_float_4;
         float c3 = g_BSCubeMapCamera_SetFace_float_5;
         float* f = mtx.m;  // src: GUESS (medium)
-        float A = (f[0] * c1 + f[1] * c2 + f[2] * c3) * scale - target.x;  // src: GUESS (low)
-        float B = (f[3] * c1 + f[4] * c2 + f[5] * c3) * scale - target.y;  // src: GUESS (low)
-        float C = (f[6] * c1 + f[7] * c2 + f[8] * c3) * scale - target.z;  // src: GUESS (low)
+        float A = (f[0] * unitY + f[1] * c2 + f[2] * c3) * scale - target.x;  // src: GUESS (low)
+        float B = (f[3] * unitY + f[4] * c2 + f[5] * c3) * scale - target.y;  // src: GUESS (low)
+        float C = (f[6] * unitY + f[7] * c2 + f[8] * c3) * scale - target.z;  // src: GUESS (low)
         float d = (B * B + A * A) + C * C;  // src: GUESS (medium)
         // Length of the transformed offset vector.
         return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(d)));

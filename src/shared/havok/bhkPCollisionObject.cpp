@@ -132,10 +132,10 @@ struct TagScope_1410855d0 {
 
 // sub_1402f93c0  name: bhkPCollisionObject::~bhkPCollisionObject  // src: COMMONLIB (vtable slot 0x0: ~bhkPCollisionObject() override)
 // sub_1402f93c0: scalar deleting-dtor shape (base dtor call, conditional free, returns this)
-bhkPCollisionObject* bhkPCollisionObject::DeletingDtor(unsigned int a2) {
+bhkPCollisionObject* bhkPCollisionObject::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402f93c0);
     this->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x28);
     return this;
 }

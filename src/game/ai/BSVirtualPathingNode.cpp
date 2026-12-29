@@ -211,7 +211,7 @@ Struct_1411b6600* BSVirtualPathingNode::Construct_1412037e0(Struct_1411b6f20* ba
 
 // sub_141203890  name: BSVirtualPathingNode::BSVirtualPathingNode  // src: FO4_PDB (order: between 141203770 and 1412039f0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 182, here 187)
 // sub_141203890: init object at a1 (ref-counted sub-object at +0x30, copy 3 dwords from a3, tag byte at +0x2B)
-HandleRefRecord* BSVirtualPathingNode::Construct_141203890(Struct_1411b6b80* owner /* src: GUESS (low) */, unsigned int* src /* src: GUESS (high) */, void** arg4 /* src: GUESS (low) */) {
+HandleRefRecord* BSVirtualPathingNode::Construct_141203890(Struct_1411b6b80* owner /* src: GUESS (low) */, unsigned int* src /* src: GUESS (high) */, void** context /* src: GUESS (low) */) {
     SKD_FN(141203890);
     HandleRefRecord* obj /* src: GUESS (medium) */ = (HandleRefRecord*)this;
     unsigned char tag;  // src: GUESS (medium) (flag stored at +0x2B: 6 = no owner, 7 = owner set)
@@ -221,7 +221,7 @@ HandleRefRecord* BSVirtualPathingNode::Construct_141203890(Struct_1411b6b80* own
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     MovementMessageActivateDoor* subObj = (MovementMessageActivateDoor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) (32-byte ref-counted sub-object)
     if (subObj)
-        subObj = subObj->Construct((Struct_1412040c0*)arg4);
+        subObj = subObj->Construct((Struct_1412040c0*)context);
     obj->refCountedObject = subObj;
     if (subObj)
         _InterlockedIncrement((volatile long*)&subObj->_refCount);

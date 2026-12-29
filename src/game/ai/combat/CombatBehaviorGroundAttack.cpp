@@ -334,6 +334,7 @@ extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_1408aa950  name: CombatBehaviorGroundAttack::Enter  // src: FO4_PDB (order: between 1408aa8e0 and 1408ab1d0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1179, here 1267)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408aa950: initializes pathing/avoidance obstacle data and avoidance handler for an actor/command
 void CombatBehaviorGroundAttack::Enter() {
     SKD_FN(1408aa950);
@@ -360,13 +361,13 @@ void CombatBehaviorGroundAttack::Enter() {
         actor = nullptr;
     }
 
-    HandlePair hp1;
-    hp1.h = actorHandle;
-    hp1.p = (char*)actor;
-    RefGuard g1;
+    HandlePair actorPair;
+    actorPair.h = actorHandle;
+    actorPair.p = (char*)actor;
+    RefGuard actorGuard;
     if (actorHandle != 0) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp1.h, &g1.p);
-        actor = (Actor*)g1.p;
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&actorPair.h, &actorGuard.p);
+        actor = (Actor*)actorGuard.p;
         mgr = (Struct_1408aa950_mgr*)tls->unk6A0;
     }
     Actor* actorSaved = actor;  // src: GUESS (medium)
@@ -383,13 +384,13 @@ void CombatBehaviorGroundAttack::Enter() {
         target = nullptr;
     }
 
-    HandlePair hp2;
-    hp2.h = targetHandle;
-    hp2.p = target;
-    RefGuard g2;
+    HandlePair targetPair;
+    targetPair.h = targetHandle;
+    targetPair.p = target;
+    RefGuard targetGuard;
     if (targetHandle != 0) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp2.h, &g2.p);
-        target = g2.p;
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&targetPair.h, &targetGuard.p);
+        target = targetGuard.p;
     }
     char* targetSaved = target;  // src: GUESS (medium)
 

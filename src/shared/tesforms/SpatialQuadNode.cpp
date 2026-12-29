@@ -70,6 +70,7 @@ static_assert(sizeof(Struct_140519b20_base) == 0xF8, "Struct_140519b20_base layo
 }
 
 // sub_140519b20  name: BGSTerrainNode::CreateChildren  // src: FO4_PDB (order: between 1405196a0 and 14051a6e0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 238, here 229)
+// locals: src: GUESS (confidence: low) (named from their use)
 void* SpatialQuadNode::QuadNode_Subdivide(unsigned int span /* src: GUESS (low) */) {
     SKD_FN(140519b20);
     SpatialQuadNode* node = this;  // src: GUESS (medium)
@@ -80,10 +81,10 @@ void* SpatialQuadNode::QuadNode_Subdivide(unsigned int span /* src: GUESS (low) 
     Struct_140519b20_base* base = (Struct_140519b20_base*)firstChild;  // src: GUESS (medium)
     if (firstChild) {
         SpatialQuadNode* childAt30 = ((BGSTerrainNode*)firstChild)->Construct((Struct_1405175a0*)node->terrainManager, node, node->depth, node->flags, halfSpan);  // src: GUESS (low)
-        unsigned short x0 = node->depth;  // src: GUESS (low)
+        unsigned short parentDepth = node->depth;  // src: GUESS (low)
         Struct_1405175a0* owner = (Struct_1405175a0*)node->terrainManager;  // src: GUESS (low)
         node->children = childAt30;  // cache first child at +0x30
-        ((SpatialQuadNode * (*)(void* p, void* q, SpatialQuadNode* self, unsigned int a4, unsigned short a5, unsigned int a6)) BGSTerrainNode_ctor)(&base->unk50, owner, node, x0, coordB, halfSpan);
+        ((SpatialQuadNode * (*)(void* p, void* q, SpatialQuadNode* self, unsigned int a4, unsigned short a5, unsigned int a6)) BGSTerrainNode_ctor)(&base->unk50, owner, node, parentDepth, coordB, halfSpan);
         ((SpatialQuadNode * (*)(void* p, void* q, SpatialQuadNode* self, unsigned int a4, unsigned short a5, unsigned int a6)) BGSTerrainNode_ctor)(&base->unkA0, node->terrainManager, node, coordA, node->flags, halfSpan);
         return ((SpatialQuadNode * (*)(void* p, void* q, SpatialQuadNode* self, unsigned int a4, unsigned short a5, unsigned int a6)) BGSTerrainNode_ctor)(&base->unkF0, node->terrainManager, node, coordA, coordB, halfSpan);
     }

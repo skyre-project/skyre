@@ -113,6 +113,7 @@ struct alignas(16) RayOut {  // hkpShapeRayCastOutput
 static_assert(sizeof(RayOut) == 0x50, "RayOut");
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned long long sub_140804930(Req* req /* src: GUESS (high) */, BSFadeNode* ref /* src: GUESS (high) */) {
     if (ref == 0) return 0;
     NiObject* obj = ref->GetBhkCollisionObject();  // src: GUESS (medium)
@@ -133,8 +134,8 @@ extern "C" unsigned long long sub_140804930(Req* req /* src: GUESS (high) */, BS
     float* s = req->start;  // src: GUESS (medium)
     float* d = req->dir;  // src: GUESS (medium)
     float len = req->length;  // src: GUESS (medium)
-    alignas(16) float p0[4] = {s[0] * k, s[1] * k, s[2] * k, 0};  // src: GUESS (medium)
-    alignas(16) float p1[4] = {(len * d[0] + s[0]) * k, (d[1] * len + s[1]) * k, (d[2] * len + s[2]) * k, 0};  // src: GUESS (medium)
+    alignas(16) float scaledStart[4] = {s[0] * k, s[1] * k, s[2] * k, 0};  // src: GUESS (medium)
+    alignas(16) float scaledEnd[4] = {(len * d[0] + s[0]) * k, (d[1] * len + s[1]) * k, (d[2] * len + s[2]) * k, 0};  // src: GUESS (medium)
     RayIn in;  // src: GUESS (medium)
     in.filterInfo = 0;
     in.collector = 0;
@@ -145,8 +146,8 @@ extern "C" unsigned long long sub_140804930(Req* req /* src: GUESS (high) */, BS
     out.keyIndex = 0;
     alignas(16) __m128 xf[4];  // src: GUESS (medium) (world transform)
     bhkBlendCollisionObject* scale = obj->AsBhkBlendCollisionObject();  // src: GUESS (medium)
-    Struct_140804930_c2* c2 = (Struct_140804930_c2*)*(char**)&body->referencedObject;  // src: GUESS (low)
-    if (scale != 0 && (c2 == 0 || c2->unk10 == 0 || scale->heirGain == 1.0f)) {
+    Struct_140804930_c2* shapeInfo = (Struct_140804930_c2*)*(char**)&body->referencedObject;  // src: GUESS (low)
+    if (scale != 0 && (shapeInfo == 0 || shapeInfo->unk10 == 0 || scale->heirGain == 1.0f)) {
         NiTransform_ToHavokMatrix(xf, &ref->world);
         for (Struct_140804930_t* t = (Struct_140804930_t*)body->GetRTTI(); t != 0; t = (Struct_140804930_t*)t->unk08) {  // src: GUESS (medium)
             if ((char*)t == bhkRigidBodyT_ms_RTTI) {
@@ -164,8 +165,8 @@ extern "C" unsigned long long sub_140804930(Req* req /* src: GUESS (high) */, BS
     } else {
         ((bhkRigidBody*)body)->GetTransform((char*)xf);
     }
-    hkVector4_setTransformedInversePos(&in.from, xf, p0);
-    hkVector4_setTransformedInversePos(&in.to, xf, p1);
+    hkVector4_setTransformedInversePos(&in.from, xf, scaledStart);
+    hkVector4_setTransformedInversePos(&in.to, xf, scaledEnd);
     hkpShape* shape = (hkpShape*)shapeHolder->unk10;  // src: GUESS (medium)
     char hit;  // src: GUESS (low) (cast result, unused afterwards)
     ((void (*)(void*, char*, RayIn*, RayOut*))(*(const hkpShape_vtbl**)shape)->castRayImpl)(shape, &hit, &in, &out);

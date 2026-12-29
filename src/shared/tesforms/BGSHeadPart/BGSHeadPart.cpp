@@ -307,6 +307,7 @@ inline void pushMorph(long long* h) {  // src: GUESS (medium)
 }
 extern "C" void RaceSexMenu_PrecacheHeadPartData(BGSHeadPart* headPart /* src: GUESS (medium) */);  // 14096a860
 extern "C" void sub_140972500(BGSHeadPart*, long long* ctx /* src: GUESS (low) */);
+// locals: src: GUESS (confidence: medium) (named from their use)
 #pragma optimize("t", on)
 
 // sub_14038ff30  name: BGSHeadPart::BGSHeadPart  // src: LE_MAP (??0BGSHeadPart@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -325,8 +326,8 @@ BGSHeadPart* BGSHeadPart::Construct() {
     *(void**)this = vtbl_1418554a8;
     *(void**)&static_cast<TESFullName&>(*this) = vtbl_141855688;
     *(void**)&static_cast<TESModelTextureSwap&>(*this) = vtbl_1418556c0;
-    Arr70* a70 = new ((char*)&this->extraParts) Arr70();  // src: GUESS (medium)
-    (void)a70;
+    Arr70* partList = new ((char*)&this->extraParts) Arr70();  // src: GUESS (medium)
+    (void)partList;
     char* tris = (char*)&this->morphs;  // src: GUESS (medium)
     size_t count = 3;  // src: GUESS (high)
     EHVectorConstructorIterator(tris, 0x28, count, (void(__cdecl*)(void*))TESModelTri_ctor, (void(__cdecl*)(void*))TESModel_dtor_90db0);

@@ -552,20 +552,21 @@ bool SubtitleManager::DisplayNextSubtitle() {
 }
 
 // sub_1409847c0  name: SubtitleManager::ApplyDistanceCheck  // src: FO4_PDB (?ApplyDistanceCheck@SubtitleManager@@IEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 16.8, gap 15.3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409847c0: updates distances or removes expired/disabled entries from a tracked actor handle array
 void SubtitleManager::ApplyDistanceCheck() {
     SKD_FN(1409847c0);
-    Struct_1409843b0* a1 = (Struct_1409843b0*)this;
-    SpinLockGuard_1409847c0 lockGuard((volatile unsigned long*)&a1->unk20);  // src: GUESS (confidence: low) (read off the code: member none)
+    Struct_1409843b0* subtitles = (Struct_1409843b0*)this;
+    SpinLockGuard_1409847c0 lockGuard((volatile unsigned long*)&subtitles->unk20);  // src: GUESS (confidence: low) (read off the code: member none)
 
     Struct_1409847c0_it* it = 0;
-    if (a1->unk18 != 0) {
-        it = (Struct_1409847c0_it*)a1->unk08;
+    if (subtitles->unk18 != 0) {
+        it = (Struct_1409847c0_it*)subtitles->unk08;
     }
 
     while (true) {
-        unsigned int count = a1->unk18;
-        char* end = count ? ((char*)&((Struct_1409843b0_unk08_el*)a1->unk08)[(uint64_t)count]) : 0;
+        unsigned int count = subtitles->unk18;
+        char* end = count ? ((char*)&((Struct_1409843b0_unk08_el*)subtitles->unk08)[(uint64_t)count]) : 0;
         if ((char*)it == end) {
             break;
         }
@@ -576,16 +577,16 @@ void SubtitleManager::ApplyDistanceCheck() {
         ref.p = (char*)ptr;
 
         if (ptr && (test_bit(ptr->formFlags, 11) || test_bit(ptr->formFlags, 5))) {
-            if (*(unsigned int*)it == a1->currentSpeakerHandle) {
+            if (*(unsigned int*)it == subtitles->currentSpeakerHandle) {
                 InterfaceStrings* rsi_val = g_pInterfaceStrings;
                 UIMessageQueue* rbp_val = g_pUIMessageQueue;
                 HUDData* ev = HUDData_CreateHUDData_8dab0(6, 0);
                 rbp_val->AddMessage(&rsi_val->hudMenu, 0, ev);
-                a1->currentSpeakerHandle = BSUntypedPointerHandle_16_10_hNull;
+                subtitles->currentSpeakerHandle = BSUntypedPointerHandle_16_10_hNull;
             }
             Struct_1409847c0_cur* cur = (Struct_1409847c0_cur*)it;
             Opaque_1409847c0_outIt* outIt;
-            it = (Struct_1409847c0_it*)*((char** (*)(void* arr, char** out, char** it))BSTArray_EraseIter)(&a1->unk08, (char**)&outIt, (char**)&cur);
+            it = (Struct_1409847c0_it*)*((char** (*)(void* arr, char** out, char** it))BSTArray_EraseIter)(&subtitles->unk08, (char**)&outIt, (char**)&cur);
         } else {
             if (ptr) {
                 union {
@@ -596,9 +597,9 @@ void SubtitleManager::ApplyDistanceCheck() {
                     unsigned pos2[4];
                     char pos2_room[0x20];
                 };  // stackobj: retail rsp0-0x70 next 0x18 room 0x38; sub_1402f0b70 touches 0x18 through it
-                const float* p1 = (const float*)((TESObjectREFR*)g_pPlayer)->GetWorldLocation(pos1);
-                const float* p2 = (const float*)ptr->GetWorldLocation(pos2);
-                it->unk18 = BGSWorldLocation_GetDistanceSquared(p2, p1);
+                const float* playerPos = (const float*)((TESObjectREFR*)g_pPlayer)->GetWorldLocation(pos1);
+                const float* speakerPos = (const float*)ptr->GetWorldLocation(pos2);
+                it->unk18 = BGSWorldLocation_GetDistanceSquared(speakerPos, playerPos);
             } else {
                 *(unsigned int*)&it->unk18 = 0x7F7FFFFF;
             }

@@ -88,6 +88,7 @@ struct FunctorGuard {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned int sub_141248700(float* xform /* src: GUESS (medium) */, clib::BSScrapArray<void>* poly /* src: GUESS (medium) */, ScrapArray* out /* src: GUESS (medium) */) {
     unsigned int count = 0;  // src: GUESS (high)
     LocalScrapArray arr;  // src: GUESS (medium)
@@ -99,23 +100,23 @@ extern "C" unsigned int sub_141248700(float* xform /* src: GUESS (medium) */, cl
             unsigned int j = 0;  // src: GUESS (high)
             if (curve->unk98 != 1) {
                 do {
-                    float* p0 = (float*)&curve->unk20;  // src: GUESS (medium)
-                    float* p1 = p0;  // src: GUESS (medium)
+                    float* firstPoints = (float*)&curve->unk20;  // src: GUESS (medium)
+                    float* secondPoints = firstPoints;  // src: GUESS (medium)
                     if (curve->unk18 >= 0) {
-                        p1 = *(float**)p0;
-                        p0 = (float*)curve->unk20;
+                        secondPoints = *(float**)firstPoints;
+                        firstPoints = (float*)curve->unk20;
                     }
                     unsigned int next_j = j + 1;  // src: GUESS (high)
                     size_t idx0 = 3ULL * j;  // src: GUESS (high)
                     size_t idx1 = 3ULL * next_j;  // src: GUESS (high)
 
                     float seg[6];  // src: GUESS (medium)
-                    seg[0] = p0[idx0];
-                    seg[1] = p0[idx0 + 1];
-                    seg[2] = p0[idx0 + 2];
-                    seg[3] = p1[idx1];
-                    seg[4] = p1[idx1 + 1];
-                    seg[5] = p1[idx1 + 2];
+                    seg[0] = firstPoints[idx0];
+                    seg[1] = firstPoints[idx0 + 1];
+                    seg[2] = firstPoints[idx0 + 2];
+                    seg[3] = secondPoints[idx1];
+                    seg[4] = secondPoints[idx1 + 1];
+                    seg[5] = secondPoints[idx1 + 2];
 
                     int res[10];  // src: GUESS (medium)
                     if (BSNavmeshMath_CircleSegmentIntersection(xform, seg, res) && res[0] > 0) {

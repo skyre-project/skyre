@@ -1592,6 +1592,7 @@ char TESNPC::Load_1403bc130(TESFile* mod) {
 }
 
 // sub_1403c7b10  name: TESNPC::LoadGame  // src: COMMONLIB (vtable slot 0xf: void LoadGame(BGSLoadFormBuffer* a_buf) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403c7b10: deserializes TESNPC state (class, race, head parts, facegen morphs, outfits) from BGSLoadFormBuffer
 void TESNPC::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (high) */) {
     SKD_FN(1403c7b10);
@@ -1614,20 +1615,20 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (high) */) {
     unsigned char dirty = (((*(unsigned char*)&buf->flags) >> 3) & 1) ? 0x3b : 0;  // src: GUESS (medium) change-mask bits
     Struct_1403c7b10_newRace* newRace = nullptr;  // src: GUESS (medium) race read from save, cleared if unchanged
     if ((flags >> 25) & 1) {
-        int id1 = 0;
-        buf->ReadTag3(&id1);
-        TESForm* f1 = TESForm_GetFormByNumericID(id1);
-        newRace = (Struct_1403c7b10_newRace*)RTDynamicCast_a97da(f1, 0, desc_1420db9f8, desc_1420e0550, 0);
+        int newRaceId = 0;
+        buf->ReadTag3(&newRaceId);
+        TESForm* newRaceForm = TESForm_GetFormByNumericID(newRaceId);
+        newRace = (Struct_1403c7b10_newRace*)RTDynamicCast_a97da(newRaceForm, 0, desc_1420db9f8, desc_1420e0550, 0);
         if ((char*)newRace == (char*)this->race) {
             newRace = nullptr;
         } else {
             this->SetAlternateHeadPartList(nullptr, 0);
             dirty |= 0x3b;
         }
-        int id2 = 0;
-        buf->ReadTag3(&id2);
-        TESForm* f2 = TESForm_GetFormByNumericID(id2);
-        *(void**)&this->originalRace = RTDynamicCast_a97da(f2, 0, desc_1420db9f8, desc_1420e0550, 0);
+        int originalRaceId = 0;
+        buf->ReadTag3(&originalRaceId);
+        TESForm* originalRaceForm = TESForm_GetFormByNumericID(originalRaceId);
+        *(void**)&this->originalRace = RTDynamicCast_a97da(originalRaceForm, 0, desc_1420db9f8, desc_1420e0550, 0);
     }
     if (this->height == 0.0f)
         this->height = 1.0f;
@@ -1777,15 +1778,15 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (high) */) {
     if ((flags >> 12) & 1) {
         int oid1 = 0;
         buf->ReadTag3(&oid1);
-        TESForm* of1 = TESForm_GetFormByNumericID(oid1);
-        *(void**)&this->defaultOutfit = RTDynamicCast_a97da(of1, 0, desc_1420db9f8, desc_1420e2e70, 0);
+        TESForm* defaultOutfitForm = TESForm_GetFormByNumericID(oid1);
+        *(void**)&this->defaultOutfit = RTDynamicCast_a97da(defaultOutfitForm, 0, desc_1420db9f8, desc_1420e2e70, 0);
         flags = buf->changeFlags;
     }
     if ((flags >> 13) & 1) {
         int oid2 = 0;
         buf->ReadTag3(&oid2);
-        TESForm* of2 = TESForm_GetFormByNumericID(oid2);
-        *(void**)&this->sleepOutfit = RTDynamicCast_a97da(of2, 0, desc_1420db9f8, desc_1420e2e70, 0);
+        TESForm* sleepOutfitForm = TESForm_GetFormByNumericID(oid2);
+        *(void**)&this->sleepOutfit = RTDynamicCast_a97da(sleepOutfitForm, 0, desc_1420db9f8, desc_1420e2e70, 0);
     }
 
     if (dirty & 8)
@@ -2166,19 +2167,20 @@ bool TESNPC::AddHeadPart(BGSHeadPart* headPart, bool addExtraParts /* src: GUESS
 
     TESNPC_ClearHeadParts_c5850((TESNPC*)((Struct_14043d490*)this));
     if (vec.base.size) {
-        unsigned int v22 = ((Struct_14043d490*)this)->unk240;
-        TESNPC_CopyHeadPartsFrom((TESNPC*)((Struct_14043d490*)this), vec.alloc.data, vec.base.size, &((Struct_14043d490*)this)->unk238, &v22);
-        ((Struct_14043d490*)this)->unk240 = v22;
+        unsigned int headPartCount = ((Struct_14043d490*)this)->unk240;
+        TESNPC_CopyHeadPartsFrom((TESNPC*)((Struct_14043d490*)this), vec.alloc.data, vec.base.size, &((Struct_14043d490*)this)->unk238, &headPartCount);
+        ((Struct_14043d490*)this)->unk240 = headPartCount;
     }
 
     return changed;
 }
 
 // sub_1403bfa30  name: TESNPC::RemoveHeadPart  // src: FO4_PDB (?RemoveHeadPart@TESNPC@@QEAAXPEAVBGSHeadPart@@_N@Z, matched within its source file (tools: small pool), confidence: medium: score 16.3, gap 4.8)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403bfa30: remove a head-part pointer from TESNPC's headparts array using a scrap array temp
 void TESNPC::RemoveHeadPart(void* a2__p) {
     SKD_FN(1403bfa30);
-    Opaque_1403bfa30_a2* a2 = (Opaque_1403bfa30_a2*)a2__p;
+    Opaque_1403bfa30_a2* headPart = (Opaque_1403bfa30_a2*)a2__p;
     unsigned int initCount = (unsigned char)this->numHeadParts;
     LocalScrapArray arr(initCount);
 
@@ -2187,7 +2189,7 @@ void TESNPC::RemoveHeadPart(void* a2__p) {
     if (count) {
         do {
             Struct_1403bfa30_elem* elem = &((Struct_1403bfa30_elem*)this->headParts)[i];
-            if (a2 != elem->unk00) {
+            if (headPart != elem->unk00) {
                 arr.push_back_1403bfa30(elem->unk00);
             }
             ++i;
@@ -2279,68 +2281,69 @@ long long TESNPC::FillCharGenPresetList(TESRace* baseForm /* src: GUESS (low) */
 }
 
 // sub_1403c6bd0  name: TESNPC::ExportChargenData  // src: LE_MAP (?ExportChargenData@TESNPC@@SAXPBD@Z, matched within its source file (tools: small pool), confidence: medium: score 12.2, gap 11.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403c6bd0: exports player character customization preset to a BSFile
 // static
-void TESNPC::ExportChargenData(const char* a1) {
+void TESNPC::ExportChargenData(const char* filePath /* src: GUESS (medium) */) {
     SKD_FN(1403c6bd0);
-    TESNPC* v1 = (TESNPC*)(*reinterpret_cast<char**>((char*)&g_pPlayer->data));
-    BSFileScope file(a1);
+    TESNPC* playerNpc = (TESNPC*)(*reinterpret_cast<char**>((char*)&g_pPlayer->data));
+    BSFileScope file(filePath);
     NiFile* fp = (NiFile*)(&file);
 
     BSFile_Open((char*)fp, nullptr, 0);
 
     char Buffer[256];
-    int sex = ((int (*)(const uint8_t* a1))::TESActorBase_GetSex)(reinterpret_cast<const uint8_t*>((char*)v1));
+    int sex = ((int (*)(const uint8_t* filePath))::TESActorBase_GetSex)(reinterpret_cast<const uint8_t*>((char*)playerNpc));
     crt_sprintf_s_18990(Buffer, 0x100u, "Sex:%s\r\n", sex ? "F" : "M");
     BSFile_WriteF((char*)fp, Buffer, strlen(Buffer));
 
-    Struct_1403c6bd0_race* race = (Struct_1403c6bd0_race*)*reinterpret_cast<char**>((char*)&v1->race);
+    Struct_1403c6bd0_race* race = (Struct_1403c6bd0_race*)*reinterpret_cast<char**>((char*)&playerNpc->race);
     unsigned int idx = 0;
     unsigned int raceId = race ? *(unsigned int*)&race->unk14 : 0;
     crt_sprintf_s_18990(Buffer, 0x100u, "Race:%08X\r\n", raceId);
     BSFile_WriteF((char*)fp, Buffer, strlen(Buffer));
 
     for (int i = 0; i < 0x13; ++i) {
-        float* sliders = (float*)v1->faceData;
+        float* sliders = (float*)playerNpc->faceData;
         crt_sprintf_s_18990(Buffer, 0x100u, "Slider%d:%f\r\n", i, static_cast<double>(sliders[i]));
         BSFile_WriteF((char*)fp, Buffer, strlen(Buffer));
     }
 
     for (int j = 0; j < 4; ++j) {
-        char* presets = (char*)v1->faceData;
+        char* presets = (char*)playerNpc->faceData;
         int presetVal = *reinterpret_cast<int*>(presets + j * 4 + 0x4C);
         crt_sprintf_s_18990(Buffer, 0x100u, "Preset%d:%d\r\n", j, presetVal);
         BSFile_WriteF((char*)fp, Buffer, strlen(Buffer));
     }
 
-    char** hairData = (char**)v1->headRelatedData;
+    char** hairData = (char**)playerNpc->headRelatedData;
     unsigned int hairColorId = (hairData && *hairData) ? *reinterpret_cast<unsigned int*>(*hairData + 0x14) : 0;
     crt_sprintf_s_18990(Buffer, 0x100u, "HairColor:%08X\r\n", hairColorId);
     BSFile_WriteF((char*)fp, Buffer, strlen(Buffer));
 
-    float weight = v1->weight;
+    float weight = playerNpc->weight;
     crt_sprintf_s_18990(Buffer, 0x100u, "Weight:%f\r\n", static_cast<double>(weight));
     BSFile_WriteF((char*)fp, Buffer, strlen(Buffer));
 
     float hDenom = 1.0f;
     float hNum = 1.0f;
-    char* race1 = (char*)v1->race;
+    char* race1 = (char*)playerNpc->race;
     if (race1) {
-        unsigned int s1 = ((int (*)(const uint8_t* a1))::TESActorBase_GetSex)(reinterpret_cast<const uint8_t*>((char*)v1));
-        if (s1 > 1)
+        unsigned int heightNumSex = ((int (*)(const uint8_t* filePath))::TESActorBase_GetSex)(reinterpret_cast<const uint8_t*>((char*)playerNpc));
+        if (heightNumSex > 1)
             hNum = 0.0f;
         else
-            hNum = *reinterpret_cast<float*>(race1 + static_cast<int>(s1) * 4 + 0xF8);
+            hNum = *reinterpret_cast<float*>(race1 + static_cast<int>(heightNumSex) * 4 + 0xF8);
     }
-    hNum = hNum * v1->height;
+    hNum = hNum * playerNpc->height;
 
-    char* race2 = (char*)v1->race;
+    char* race2 = (char*)playerNpc->race;
     if (race2) {
-        unsigned int s2 = ((int (*)(const uint8_t* a1))::TESActorBase_GetSex)(reinterpret_cast<const uint8_t*>((char*)v1));
-        if (s2 > 1)
+        unsigned int heightDenomSex = ((int (*)(const uint8_t* filePath))::TESActorBase_GetSex)(reinterpret_cast<const uint8_t*>((char*)playerNpc));
+        if (heightDenomSex > 1)
             hDenom = 0.0f;
         else
-            hDenom = *reinterpret_cast<float*>(race2 + static_cast<int>(s2) * 4 + 0xF8);
+            hDenom = *reinterpret_cast<float*>(race2 + static_cast<int>(heightDenomSex) * 4 + 0xF8);
     }
     crt_sprintf_s_18990(Buffer, 0x100u, "Height:%f\r\n", static_cast<double>(hNum / hDenom));
     BSFile_WriteF((char*)fp, Buffer, strlen(Buffer));
@@ -2350,16 +2353,16 @@ void TESNPC::ExportChargenData(const char* a1) {
     crt_sprintf_s_18990(Buffer, 0x100u, "Complexion:%08X\r\n", compId);
     BSFile_WriteF((char*)fp, Buffer, strlen(Buffer));
 
-    char** headParts = (char**)v1->headParts;
-    unsigned int numHeadParts = *reinterpret_cast<uint8_t*>((char*)&v1->numHeadParts);
-    if (v1->HasOverlays()) {
+    char** headParts = (char**)playerNpc->headParts;
+    unsigned int numHeadParts = *reinterpret_cast<uint8_t*>((char*)&playerNpc->numHeadParts);
+    if (playerNpc->HasOverlays()) {
         headParts = nullptr;
-        unsigned int h1;
-        BSCRC32_CRC_8Bytes(&h1, reinterpret_cast<unsigned long long>((char*)v1));
+        unsigned int headPartsCrc;
+        BSCRC32_CRC_8Bytes(&headPartsCrc, reinterpret_cast<unsigned long long>((char*)playerNpc));
         if (g_TESNPC_ptr_2) {
-            ScatterEntry* e = reinterpret_cast<ScatterEntry*>(g_TESNPC_ptr_2) + (h1 & (g_TESNPC_int - 1));
+            ScatterEntry* e = reinterpret_cast<ScatterEntry*>(g_TESNPC_ptr_2) + (headPartsCrc & (g_TESNPC_int - 1));
             if (e->next) {
-                while (e->key != (char*)v1) {
+                while (e->key != (char*)playerNpc) {
                     e = e->next;
                     if (e == g_TESNPC_ptr)
                         goto find_count;
@@ -2371,12 +2374,12 @@ void TESNPC::ExportChargenData(const char* a1) {
         }
     find_count:
         numHeadParts = 0;
-        unsigned int h2;
-        BSCRC32_CRC_8Bytes(&h2, reinterpret_cast<unsigned long long>((char*)v1));
+        unsigned int headCountCrc;
+        BSCRC32_CRC_8Bytes(&headCountCrc, reinterpret_cast<unsigned long long>((char*)playerNpc));
         if (g_TESNPC_ptr_2) {
-            ScatterEntry* e = reinterpret_cast<ScatterEntry*>(g_TESNPC_ptr_2) + (h2 & (g_TESNPC_int - 1));
+            ScatterEntry* e = reinterpret_cast<ScatterEntry*>(g_TESNPC_ptr_2) + (headCountCrc & (g_TESNPC_int - 1));
             if (e->next) {
-                while (e->key != (char*)v1) {
+                while (e->key != (char*)playerNpc) {
                     e = e->next;
                     if (e == g_TESNPC_ptr)
                         goto after_lookup;
@@ -2420,25 +2423,26 @@ after_lookup:
 }
 
 // sub_1403c7460  name: TESNPC::SetActorValue  // src: COMMONLIB (vtable slot 0x7: void SetActorValue(ActorValue a_akValue, float a_value) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403c7460: sets byte at +0xA8 + (a2 - 6) and notifies base (-0xE8) vfunc +0x50, or forwards to vfunc +0x20
 long long TESNPC::SetActorValue_1403c7460(int actorValue /* src: GUESS (medium) */, float amount /* src: GUESS (medium) */) {
     SKD_FN(1403c7460);
-    char* a1 = (char*)this;
+    char* owner = (char*)this;
     if ((unsigned int)(actorValue - 6) <= 0x11) {
-        a1[(unsigned int)(actorValue - 6) + 0xA8] = static_cast<char>(static_cast<int>(amount));
-        char* base = a1 - 0xE8;
+        owner[(unsigned int)(actorValue - 6) + 0xA8] = static_cast<char>(static_cast<int>(amount));
+        char* base = owner - 0xE8;
         return (*(long long (**)(void*, unsigned int))(*(char**)base + 0x50))(base, 0x200);
     }
-    return ((long long (*)(void*, int, float))(*(const ActorValueOwner_vtbl**)a1)->SetBaseActorValue)(a1, actorValue, amount);
+    return ((long long (*)(void*, int, float))(*(const ActorValueOwner_vtbl**)owner)->SetBaseActorValue)(owner, actorValue, amount);
 }
 
 // sub_1403c7640  name: TESNPC::SaveGame  // src: COMMONLIB (vtable slot 0xe: void SaveGame(BGSSaveFormBuffer* a_buf) override)
 // sub_1403c7640: TESNPC::SaveGame
-void TESNPC::SaveGame_1403c7640(BGSSaveGameBuffer* a2) {
+void TESNPC::SaveGame_1403c7640(BGSSaveGameBuffer* buffer /* src: GUESS (high) */) {
     SKD_FN(1403c7640);
-    this->TESActorBase::SaveGame((BGSSaveFormBuffer*)a2);
+    this->TESActorBase::SaveGame((BGSSaveFormBuffer*)buffer);
 
-    if (TestChangeFlag(a2, 9)) {
+    if (TestChangeFlag(buffer, 9)) {
         NPCSkillsSaveData data;
         data.health = this->playerSkills.health;
         data.magicka = this->playerSkills.magicka;
@@ -2451,69 +2455,69 @@ void TESNPC::SaveGame_1403c7640(BGSSaveGameBuffer* a2) {
             data.offsets[i] = *reinterpret_cast<uint8_t*>((char*)&this->playerSkills.offsets[0] + i);
         }
 
-        SaveData(a2, &data, 0x34, 1, 0);
+        SaveData(buffer, &data, 0x34, 1, 0);
     }
 
-    if (TestChangeFlag(a2, 10)) {
-        SaveFormID(a2, (unsigned long long)this->npcClass, 0);
+    if (TestChangeFlag(buffer, 10)) {
+        SaveFormID(buffer, (unsigned long long)this->npcClass, 0);
     }
 
-    if (TestChangeFlag(a2, 25)) {
-        SaveFormID(a2, (unsigned long long)this->race, 0);
-        SaveFormID(a2, (unsigned long long)this->originalRace, 0);
+    if (TestChangeFlag(buffer, 25)) {
+        SaveFormID(buffer, (unsigned long long)this->race, 0);
+        SaveFormID(buffer, (unsigned long long)this->originalRace, 0);
     }
 
-    if (TestChangeFlag(a2, 11)) {
+    if (TestChangeFlag(buffer, 11)) {
         unsigned long long* headRelated = (unsigned long long*)this->headRelatedData;
         if (headRelated != nullptr) {
             bool hasHeadData = true;
-            SaveData(a2, &hasHeadData, 1, 1, 0);
-            SaveFormID(a2, headRelated[0], 0);
+            SaveData(buffer, &hasHeadData, 1, 1, 0);
+            SaveFormID(buffer, headRelated[0], 0);
             uint32_t hairColor = static_cast<uint32_t>(*reinterpret_cast<uint8_t*>((char*)&this->bodyTintColor)) |
                                  (static_cast<uint32_t>(this->bodyTintColor.green) << 8) |
                                  (static_cast<uint32_t>(this->bodyTintColor.blue) << 16);
-            SaveData(a2, &hairColor, 4, 4, 0);
-            SaveFormID(a2, headRelated[1], 0);
+            SaveData(buffer, &hairColor, 4, 4, 0);
+            SaveFormID(buffer, headRelated[1], 0);
         } else {
             bool hasHeadData = false;
-            SaveData(a2, &hasHeadData, 1, 1, 0);
+            SaveData(buffer, &hasHeadData, 1, 1, 0);
         }
 
-        SaveVarInt(a2, *reinterpret_cast<uint8_t*>((char*)&this->numHeadParts));
+        SaveVarInt(buffer, *reinterpret_cast<uint8_t*>((char*)&this->numHeadParts));
         for (unsigned i = 0; i < *reinterpret_cast<uint8_t*>((char*)&this->numHeadParts); ++i) {
             unsigned long long* parts = (unsigned long long*)this->headParts;
-            SaveFormID(a2, parts[i], 0);
+            SaveFormID(buffer, parts[i], 0);
         }
 
         char* faceData = (char*)this->faceData;
         bool hasFaceData = (faceData != nullptr && faceData != g_TESNPC_data_2);
-        SaveData(a2, &hasFaceData, 1, 1, 0);
+        SaveData(buffer, &hasFaceData, 1, 1, 0);
         if (hasFaceData) {
             uint32_t numMorphs = 0x13;
-            SaveData(a2, &numMorphs, 4, 4, 0);
+            SaveData(buffer, &numMorphs, 4, 4, 0);
             for (size_t offset = 0; offset < 0x13 * 4; offset += 4) {
-                SaveData(a2, (char*)this->faceData + offset, 4, 4, 0);
+                SaveData(buffer, (char*)this->faceData + offset, 4, 4, 0);
             }
 
             uint32_t numParts = 4;
-            SaveData(a2, &numParts, 4, 4, 0);
+            SaveData(buffer, &numParts, 4, 4, 0);
             for (size_t offset = 0; offset < 4 * 4; offset += 4) {
-                SaveData(a2, (char*)this->faceData + 0x4C + offset, 4, 4, 0);
+                SaveData(buffer, (char*)this->faceData + 0x4C + offset, 4, 4, 0);
             }
         }
     }
 
-    if (TestChangeFlag(a2, 24)) {
+    if (TestChangeFlag(buffer, 24)) {
         uint8_t gender = *reinterpret_cast<uint8_t*>((char*)&this->actorData) & 1;
-        SaveData(a2, &gender, 1, 1, 0);
+        SaveData(buffer, &gender, 1, 1, 0);
     }
 
-    if (TestChangeFlag(a2, 12)) {
-        SaveFormID(a2, (unsigned long long)this->defaultOutfit, 0);
+    if (TestChangeFlag(buffer, 12)) {
+        SaveFormID(buffer, (unsigned long long)this->defaultOutfit, 0);
     }
 
-    if (TestChangeFlag(a2, 13)) {
-        SaveFormID(a2, (unsigned long long)this->sleepOutfit, 0);
+    if (TestChangeFlag(buffer, 13)) {
+        SaveFormID(buffer, (unsigned long long)this->sleepOutfit, 0);
     }
 }
 

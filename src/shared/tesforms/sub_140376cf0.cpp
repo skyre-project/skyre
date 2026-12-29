@@ -54,9 +54,9 @@ struct RecList {
 };
 }
 
-extern "C" char sub_140376cf0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* a3, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, double* a7, int* off /* src: GUESS (medium) */) {
+extern "C" char sub_140376cf0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (medium) */, Script* scriptObj /* src: GUESS (medium) */, ScriptLocals* locals /* src: GUESS (medium) */, double* a7, int* off /* src: GUESS (medium) */) {
     int matchCount = 0;  // src: GUESS (low)
-    char ok = Script_ParseParameters(self, (char*)data, off, a3, a4, a5, a6, &matchCount);  // src: GUESS (low)
+    char ok = Script_ParseParameters(self, (char*)data, off, reference, secondRef, scriptObj, locals, &matchCount);  // src: GUESS (low)
     if (ok) {
         bool hasMatches = matchCount != 0;  // src: GUESS (medium)
         RecList recList = {0, 0};  // src: GUESS (medium)

@@ -553,6 +553,7 @@ long long MovementHandlerAgentPlayerControls::Init(BSPathingStreamSimpleBufferRe
 }
 
 // sub_1407a3fd0  name: MovementHandlerAgentPlayerControls::UpdateSmallDelta  // src: LE_MAP (?UpdateSmallDelta@MovementHandlerAgentPlayerControls@@UAEXAAUMovementHandlerAgentUpdateDataSmallDelta@@@Z, matched by vtable slot 0x2 of MovementHandlerAgentPlayerControls (+0x18))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407a3fd0: per-frame steering update of the player-controlled movement handler (a1 = handler sub-object, a1-8 = movement agent,
 // a1+0x10 = interface owner, a1+0x18 = lock, a1+0x20 = mode 0/1, a1+0x28 = path/steering object, a1+0x34 = flag).
 // a2 = {params*, output*}.  Reads the player's input direction (settings object at (char*)DAT_1431a5698), turns it into a heading
@@ -713,31 +714,31 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
                         if (firstIdx != 0xffffffffu) {
                             unsigned secondIdx = path->unk20C;  // src: GUESS (low)
                             if (secondIdx != 0xffffffffu) {
-                                float wx0 = ((Struct_1407a3fd0_path_el*)path)[firstIdx].unk00;  // src: GUESS (low)
-                                float wy0 = ((Struct_1407a3fd0_path_el*)path)[firstIdx].unk04;  // src: GUESS (low)
-                                float wx1 = ((Struct_1407a3fd0_path_el*)path)[secondIdx].unk00;  // src: GUESS (low)
-                                float wy1 = ((Struct_1407a3fd0_path_el*)path)[secondIdx].unk04;  // src: GUESS (low)
+                                float firstX = ((Struct_1407a3fd0_path_el*)path)[firstIdx].unk00;  // src: GUESS (low)
+                                float firstY = ((Struct_1407a3fd0_path_el*)path)[firstIdx].unk04;  // src: GUESS (low)
+                                float secondX = ((Struct_1407a3fd0_path_el*)path)[secondIdx].unk00;  // src: GUESS (low)
+                                float secondY = ((Struct_1407a3fd0_path_el*)path)[secondIdx].unk04;  // src: GUESS (low)
                                 float axis[3];  // src: GUESS (low)
                                 axis[0] = NiPoint3_ZERO;
                                 axis[1] = g_HighProcessData_ctor_float;
                                 axis[2] = g_HighProcessData_ctor_float_2;
                                 float tvec[3];  // src: GUESS (low)
                                 ((long long*)tvec)[0] = 0;
-                                tvec[2] = wx1;
-                                MovementUtils_ComputeDirectionFromEulerAngles((long long)tvec, axis, wx1);
-                                axis[0] = axis[0] * wy1;
-                                axis[1] = axis[1] * wy1;
-                                axis[2] = axis[2] * wy1;
+                                tvec[2] = secondX;
+                                MovementUtils_ComputeDirectionFromEulerAngles((long long)tvec, axis, secondX);
+                                axis[0] = axis[0] * secondY;
+                                axis[1] = axis[1] * secondY;
+                                axis[2] = axis[2] * secondY;
                                 float axis2[3];  // src: GUESS (low)
                                 axis2[0] = NiPoint3_ZERO;
                                 axis2[1] = g_HighProcessData_ctor_float;
                                 axis2[2] = g_HighProcessData_ctor_float_2;
                                 ((long long*)tvec)[0] = 0;
-                                tvec[2] = wx0;
-                                MovementUtils_ComputeDirectionFromEulerAngles((long long)tvec, axis2, wx1);
-                                axis2[0] = axis2[0] * wy0;
-                                axis2[1] = axis2[1] * wy0;
-                                axis2[2] = axis2[2] * wy0;
+                                tvec[2] = firstX;
+                                MovementUtils_ComputeDirectionFromEulerAngles((long long)tvec, axis2, secondX);
+                                axis2[0] = axis2[0] * firstY;
+                                axis2[1] = axis2[1] * firstY;
+                                axis2[2] = axis2[2] * firstY;
                                 float zvec[3];  // src: GUESS (low)
                                 ((long long*)zvec)[0] = 0;
                                 zvec[2] = 0.0f;

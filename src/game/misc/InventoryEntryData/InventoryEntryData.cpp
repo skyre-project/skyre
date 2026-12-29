@@ -363,12 +363,12 @@ void* InventoryEntryData::GetFavoriteExtraList() {
 }
 
 // sub_140229900  name: InventoryEntryData::IsOwnedBy_Impl  // src: COMMONLIB (CommonLibSSE-po3)
-// Visibility/transform check: returns 1 if a3 is reachable from a2 via vtable 0x2f8/0x7c8 and float compare, else a4 cleared.
-unsigned char InventoryEntryData::IsOwnedBy_Impl(char* actor /* src: GUESS (low) */, char* target /* src: GUESS (low) */, unsigned char a4) {
+// Visibility/transform check: returns 1 if a3 is reachable from a2 via vtable 0x2f8/0x7c8 and float compare, else fallbackResult cleared.
+unsigned char InventoryEntryData::IsOwnedBy_Impl(char* actor /* src: GUESS (low) */, char* target /* src: GUESS (low) */, unsigned char fallbackResult /* src: GUESS (medium) */) {
     SKD_FN(140229900);
     if (!target || !actor)
-        return a4;
-    a4 = 0;
+        return fallbackResult;
+    fallbackResult = 0;
     // vtable slot 0x2f8 yields the root node of the owner
     TESActorBase* root = (TESActorBase*)((TESObjectREFR*)actor)->GetTemplateActorBase();  // src: GUESS (medium)
     if (!root)
@@ -382,7 +382,7 @@ unsigned char InventoryEntryData::IsOwnedBy_Impl(char* actor /* src: GUESS (low)
     int valueInt;  // src: GUESS (low)
     if ((char)(signed char)((TESForm*)target)->formType != 0xb || !candidate) {
         if (actor != TESObjectREFR_pPlayerRefr)
-            return a4;
+            return fallbackResult;
         PlayerCharacter* globalObj = g_pPlayer;  // src: GUESS (low)
         threshold = this->GetRoundedValue();
         TESNPC* resolved = (TESNPC*)Actor_GetActorBase((char*)globalObj);  // src: GUESS (low)
@@ -391,14 +391,14 @@ unsigned char InventoryEntryData::IsOwnedBy_Impl(char* actor /* src: GUESS (low)
         if (((Actor*)actor)->IsInFaction((TESFaction*)target))
             return 1;
         if (actor != TESObjectREFR_pPlayerRefr)
-            return a4;
+            return fallbackResult;
         PlayerCharacter* globalRef = g_pPlayer;  // src: GUESS (low)
         threshold = this->GetRoundedValue();
         valueInt = PlayerCharacter_GetOwnerFactionFriendshipValue(globalRef, target);
     }
     if (threshold <= (float)valueInt)
         return 1;
-    return a4;
+    return fallbackResult;
 }
 
 // sub_14022a1c0  name: InventoryEntryData::PoisonObject  // src: COMMONLIB (CommonLibSSE-po3)

@@ -100,16 +100,17 @@ __forceinline HandleEntry GetEntryB() {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140896ce0() {
     Struct_14088d9d0* ctx = (Struct_14088d9d0*)((Struct_140896ce0_unk158*)(((Struct_140896ce0_ptr_tls6a0*)ptr_tls6a0)->unk158))->unk20;  // src: GUESS (medium) per-thread context
     float thresh = fCombatFlankingStalkRange + ((Struct_140896ce0_unk10*)ctx->unk10)->unk19C;  // src: GUESS (medium) base threshold plus offset
 
-    HandleEntry e1 = GetEntryA();  // src: GUESS (medium) first handle entry
-    RefPair p1(e1);  // src: GUESS (medium) resolved first object
+    HandleEntry handleEntryA = GetEntryA();  // src: GUESS (medium) first handle entry
+    RefPair refPairA(handleEntryA);  // src: GUESS (medium) resolved first object
 
-    HandleEntry e2 = GetEntryB();  // src: GUESS (medium) second handle entry
-    RefPair p2(e2);  // src: GUESS (medium) resolved second object
+    HandleEntry handleEntryB = GetEntryB();  // src: GUESS (medium) second handle entry
+    RefPair refPairB(handleEntryB);  // src: GUESS (medium) resolved second object
 
-    float dist = CombatUtilities_CalculateDistanceSquared_6a730((const TESObjectREFR*)p1.ptr, (const TESObjectREFR*)p2.ptr);  // src: GUESS (medium) distance between the two objects
+    float dist = CombatUtilities_CalculateDistanceSquared_6a730((const TESObjectREFR*)refPairA.ptr, (const TESObjectREFR*)refPairB.ptr);  // src: GUESS (medium) distance between the two objects
     return (thresh * thresh) > dist;
 }

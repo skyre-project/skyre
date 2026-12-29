@@ -92,6 +92,7 @@ static_assert(sizeof(Struct_14123f6f0_out) == 0x8, "Struct_14123f6f0_out layout"
 extern "C" unsigned int BSNavmeshMath_ComputeTangentPoints(void* a, void* b, unsigned int n, void* out);  // 1411fc8b0
 extern "C" char DAT_1420d4b58[];
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned int sub_14123f6f0(Struct_14123f6f0* src /* src: GUESS (medium) */, Struct_14123f6f0_pt* pt /* src: GUESS (low) */, unsigned int* filter /* src: GUESS (medium) */, Struct_14123f6f0_out_2* out /* src: GUESS (medium) */) {
     unsigned int* head = (unsigned int*)src->POV;  // src: GUESS (medium)
     unsigned int emitted = 0;  // src: GUESS (medium)
@@ -128,15 +129,15 @@ extern "C" unsigned int sub_14123f6f0(Struct_14123f6f0* src /* src: GUESS (mediu
                     if ((ey * c - ex * s) >= 0.0f) slot = 0;
                     int side = slot ^ 1;  // src: GUESS (low)
                     if ((ey * s + ex * c) >= 0.0f) side = slot;
-                    bool f2, f3;  // src: GUESS (low)
+                    bool takeFirst, f3;  // src: GUESS (low)
                     if (src->dir == 1) {
-                        f2 = side == 2;
+                        takeFirst = side == 2;
                         f3 = side == 3;
                     } else {
-                        f2 = side == 0;
+                        takeFirst = side == 0;
                         f3 = side == 1;
                     }
-                    if (!(f2 || f3)) goto next;
+                    if (!(takeFirst || f3)) goto next;
                 }
             emit: {
                 int tag = ((Struct_14123f6f0_rp*)rp)[-1].unk0C;  // src: GUESS (low)

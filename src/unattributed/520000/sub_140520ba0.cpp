@@ -46,6 +46,7 @@ struct Struct_140520ba0_prevOut {
 static_assert(sizeof(Struct_140520ba0_prevOut) == 0x18, "Struct_140520ba0_prevOut layout");
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140520ba0(Struct_14051faa0* owner /* src: GUESS (medium) */, s64* newPtr /* src: GUESS (medium) */, s64* outPtr /* src: GUESS (medium) */) {
     Struct_140520ba0_oldPtr* oldPtr = (Struct_140520ba0_oldPtr*)owner->unk20;  // src: GUESS (medium)
     Struct_140520ba0_prevPtr* prevPtr = (Struct_140520ba0_prevPtr*)_InterlockedCompareExchange64((volatile long long*)&owner->unk20, *newPtr, (long long)oldPtr);  // src: GUESS (medium)
@@ -80,22 +81,22 @@ extern "C" char sub_140520ba0(Struct_14051faa0* owner /* src: GUESS (medium) */,
     Struct_140520ba0_newVal* newVal = (Struct_140520ba0_newVal*)(*newPtr);  // src: GUESS (medium)
     if ((long long)oldPtr != *newPtr) {
         if (newVal) {
-            long rc2 = newVal->unk10;  // src: GUESS (low)
+            long newRefCount = newVal->unk10;  // src: GUESS (low)
             long expRc2;  // src: GUESS (low)
             do {
-                expRc2 = rc2;
-                rc2 = _InterlockedCompareExchange((volatile long*)&newVal->unk10, rc2 + 0x1000, rc2);
-            } while (rc2 != expRc2);
+                expRc2 = newRefCount;
+                newRefCount = _InterlockedCompareExchange((volatile long*)&newVal->unk10, newRefCount + 0x1000, newRefCount);
+            } while (newRefCount != expRc2);
         }
         if (oldPtr) {
-            long rc3 = oldPtr->unk10;  // src: GUESS (low)
+            long oldRefCount = oldPtr->unk10;  // src: GUESS (low)
             long expRc3;  // src: GUESS (low)
             long newRc3;  // src: GUESS (low)
             do {
-                expRc3 = rc3;
-                newRc3 = rc3 - 0x1000;
-                rc3 = _InterlockedCompareExchange((volatile long*)&oldPtr->unk10, rc3 - 0x1000, rc3);
-            } while (rc3 != expRc3);
+                expRc3 = oldRefCount;
+                newRc3 = oldRefCount - 0x1000;
+                oldRefCount = _InterlockedCompareExchange((volatile long*)&oldPtr->unk10, oldRefCount - 0x1000, oldRefCount);
+            } while (oldRefCount != expRc3);
             if ((newRc3 & 0xFFFFF000) == 0)
                 ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
         }

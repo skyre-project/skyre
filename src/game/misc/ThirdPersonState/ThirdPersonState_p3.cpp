@@ -147,6 +147,7 @@ void ThirdPersonState::UpdateOffsets() {
 }
 
 // sub_1408fee70  name: ThirdPersonState::UpdateAnimationDelta  // src: LE_MAP (?UpdateAnimationDelta@ThirdPersonState@@IAEXAAVNiPoint3@@AAVNiMatrix3@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408fee70: blends a node-driven camera offset into (pos, rot).
 //   blend = clamp(blend + 2 * (dt * rate), 0, 1)                       (+0xCC, rate +0xD0)
 //   if (node && blend > 0): cache node->local.rotate as a quaternion (+0xB0) and
@@ -187,12 +188,12 @@ void ThirdPersonState::UpdateAnimationDelta(float* pos /* src: GUESS (high) */, 
     float m20 = rot[6];  // src: GUESS (low)
     float m21 = rot[7];  // src: GUESS (low)
     float m22 = rot[8];  // src: GUESS (low)
-    float p0 = (ty * m01 + tx * m00) + tz * m02;  // src: GUESS (low)
-    float p1 = (ty * m11 + tx * m10) + tz * m12;  // src: GUESS (low)
-    float p2 = (tx * m20 + ty * m21) + tz * m22;  // src: GUESS (low)
-    pos[0] = p0 + pos[0];
-    pos[2] = p2 + pos[2];
-    pos[1] = p1 + pos[1];
+    float deltaX = (ty * m01 + tx * m00) + tz * m02;  // src: GUESS (low)
+    float deltaY = (ty * m11 + tx * m10) + tz * m12;  // src: GUESS (low)
+    float deltaZ = (tx * m20 + ty * m21) + tz * m22;  // src: GUESS (low)
+    pos[0] = deltaX + pos[0];
+    pos[2] = deltaZ + pos[2];
+    pos[1] = deltaY + pos[1];
 
     float q[4];  // src: GUESS (medium)
     float r[9];  // src: GUESS (medium)

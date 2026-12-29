@@ -182,22 +182,23 @@ struct NF {
 
 typedef void (*RegFn)(void*, void*);
 typedef void (*FlagFn)(void*, const char*, const char*, unsigned char);
+// locals: src: GUESS (confidence: medium) (named from their use)
 #define REG(OBJ) ((RegFn)(*(const BSScript__IVirtualMachine_vtbl**)*vm)->BindNativeMethod)((void*)*vm, OBJ)
 #define FLAG(NAME) ((FlagFn)(*(const BSScript__IVirtualMachine_vtbl**)*vm)->SetCallableFromTasklets2)((void*)*vm, "Spell", NAME, 1)
 
 extern "C" unsigned sub_140a33140(unsigned long long* vm /* src: GUESS (high) */) {
-    s64 v29;
-    long long v30[3];
-    s64 v31;
-    long long v32[9];
+    s64 castReturnSlot;
+    long long castParamSlots[3];
+    s64 remoteReturnSlot;
+    long long remoteParamSlots[9];
     TagScope outer;
     outer.old = core1_tlsAllocTag;
     core1_tlsAllocTag = 0x19;
     NF* f;
-    f = new NF(vm, &v29, v30);
+    f = new NF(vm, &castReturnSlot, castParamSlots);
     REG(f);
     FLAG("Cast");
-    f = new NF(vm, &v31, v32, 0);
+    f = new NF(vm, &remoteReturnSlot, remoteParamSlots, 0);
     REG(f);
     FLAG("RemoteCast");
     f = new NF("IsHostile", vtbl_1419a35a0, (void*)sub_140a33f30, 5u);

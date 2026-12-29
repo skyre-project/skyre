@@ -419,6 +419,7 @@ struct TagScope {
 }
 
 // sub_1409644d0  name: MistMenu::MistMenu  // src: LE_MAP (??0MistMenu@@QAE@XZ, matched by unique string "Interface/INTMenuFogParticles.nif")
+// locals: src: GUESS (confidence: medium) (named from their use)
 MistMenu* MistMenu::Construct() {
     SKD_FN(1409644d0);
     __assume(this != nullptr);
@@ -505,35 +506,35 @@ MistMenu* MistMenu::Construct() {
 
     float scale = kFloat_0p003921569;  // src: GUESS (low) (colour scale factor)
 
-    uint32_t c0 = rUIMistMenu_AmbientXNegRGB_Interface;
-    this->ambientColors[0].red = (float)(uint64_t)(uint8_t)c0 * scale;
-    this->ambientColors[0].green = (float)(uint64_t)(uint8_t)(c0 >> 8) * scale;
-    this->ambientColors[0].blue = (float)(uint64_t)(uint8_t)(c0 >> 16) * scale;
+    uint32_t colorXNeg = rUIMistMenu_AmbientXNegRGB_Interface;
+    this->ambientColors[0].red = (float)(uint64_t)(uint8_t)colorXNeg * scale;
+    this->ambientColors[0].green = (float)(uint64_t)(uint8_t)(colorXNeg >> 8) * scale;
+    this->ambientColors[0].blue = (float)(uint64_t)(uint8_t)(colorXNeg >> 16) * scale;
 
-    uint32_t c1 = rUIMistMenu_AmbientXPosRGB_Interface;
-    this->ambientColors[1].red = (float)(uint64_t)(uint8_t)c1 * scale;
-    this->ambientColors[1].green = (float)(uint64_t)(uint8_t)(c1 >> 8) * scale;
-    this->ambientColors[1].blue = (float)(uint64_t)(uint8_t)(c1 >> 16) * scale;
+    uint32_t colorXPos = rUIMistMenu_AmbientXPosRGB_Interface;
+    this->ambientColors[1].red = (float)(uint64_t)(uint8_t)colorXPos * scale;
+    this->ambientColors[1].green = (float)(uint64_t)(uint8_t)(colorXPos >> 8) * scale;
+    this->ambientColors[1].blue = (float)(uint64_t)(uint8_t)(colorXPos >> 16) * scale;
 
-    uint32_t c2 = rUIMistMenu_AmbientYNegRGB_Interface;
-    this->ambientColors[2].red = (float)(uint64_t)(uint8_t)c2 * scale;
-    this->ambientColors[2].green = (float)(uint64_t)(uint8_t)(c2 >> 8) * scale;
-    this->ambientColors[2].blue = (float)(uint64_t)(uint8_t)(c2 >> 16) * scale;
+    uint32_t colorYNeg = rUIMistMenu_AmbientYNegRGB_Interface;
+    this->ambientColors[2].red = (float)(uint64_t)(uint8_t)colorYNeg * scale;
+    this->ambientColors[2].green = (float)(uint64_t)(uint8_t)(colorYNeg >> 8) * scale;
+    this->ambientColors[2].blue = (float)(uint64_t)(uint8_t)(colorYNeg >> 16) * scale;
 
-    uint32_t c3 = rUIMistMenu_AmbientYPosRGB_Interface;
-    this->ambientColors[3].red = (float)(uint64_t)(uint8_t)c3 * scale;
-    this->ambientColors[3].green = (float)(uint64_t)(uint8_t)(c3 >> 8) * scale;
-    this->ambientColors[3].blue = (float)(uint64_t)(uint8_t)(c3 >> 16) * scale;
+    uint32_t colorYPos = rUIMistMenu_AmbientYPosRGB_Interface;
+    this->ambientColors[3].red = (float)(uint64_t)(uint8_t)colorYPos * scale;
+    this->ambientColors[3].green = (float)(uint64_t)(uint8_t)(colorYPos >> 8) * scale;
+    this->ambientColors[3].blue = (float)(uint64_t)(uint8_t)(colorYPos >> 16) * scale;
 
-    uint32_t c4 = rUIMistMenu_AmbientZNegRGB_Interface;
-    this->ambientColors[4].red = (float)(uint64_t)(uint8_t)c4 * scale;
-    this->ambientColors[4].green = (float)(uint64_t)(uint8_t)(c4 >> 8) * scale;
-    this->ambientColors[4].blue = (float)(uint64_t)(uint8_t)(c4 >> 16) * scale;
+    uint32_t colorZNeg = rUIMistMenu_AmbientZNegRGB_Interface;
+    this->ambientColors[4].red = (float)(uint64_t)(uint8_t)colorZNeg * scale;
+    this->ambientColors[4].green = (float)(uint64_t)(uint8_t)(colorZNeg >> 8) * scale;
+    this->ambientColors[4].blue = (float)(uint64_t)(uint8_t)(colorZNeg >> 16) * scale;
 
-    uint32_t c5 = rUIMistMenu_AmbientZPosRGB_Interface;
-    this->ambientColors[5].red = (float)(uint64_t)(uint8_t)c5 * scale;
-    this->ambientColors[5].green = (float)(uint64_t)(uint8_t)(c5 >> 8) * scale;
-    this->ambientColors[5].blue = (float)(uint64_t)(uint8_t)(c5 >> 16) * scale;
+    uint32_t colorZPos = rUIMistMenu_AmbientZPosRGB_Interface;
+    this->ambientColors[5].red = (float)(uint64_t)(uint8_t)colorZPos * scale;
+    this->ambientColors[5].green = (float)(uint64_t)(uint8_t)(colorZPos >> 8) * scale;
+    this->ambientColors[5].blue = (float)(uint64_t)(uint8_t)(colorZPos >> 16) * scale;
 
     MistMenu_pMenu = this;
     uint8_t flag = bWaitToInitModel;  // src: GUESS (low) (global menu-active flag)
@@ -822,11 +823,12 @@ unsigned char MistMenu::InitLogo(float scale /* src: GUESS (high) */, float* rot
 }
 
 // sub_140966320  name: MistMenu::InitCamera  // src: LE_MAP (?InitCamera@MistMenu@@IAEXPBD@Z, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 3.6)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140966320: initializes 3D model / camera controller state and loads NIF node + animation controller
-void MistMenu::InitCamera(char* a2) {
+void MistMenu::InitCamera(char* pathName /* src: GUESS (medium) */) {
     SKD_FN(140966320);
-    MistMenu* a1 = this;
-    MistMenu* const self_ = a1;
+    MistMenu* menuSelf = this;
+    MistMenu* const self_ = menuSelf;
     float cameraRot[3];  // src: GUESS (medium)
     cameraRot[0] = fUIMistMenu_CameraX_G_Interface;
     cameraRot[1] = fUIMistMenu_CameraY_G_Interface;
@@ -844,19 +846,19 @@ void MistMenu::InitCamera(char* a2) {
 
     NiCamera* rootNode = UI3DSceneManager_pInstance->camera;  // src: GUESS (low)
     if (rootNode) {
-        _mm_storeu_ps((float*)&a1->cameraRotate, _mm_loadu_ps((const float*)&rootNode->world));
-        _mm_storeu_ps(&a1->cameraRotate.entry[1][1], _mm_loadu_ps(&rootNode->world.rotate.entry[1][1]));
-        a1->cameraRotate.entry[2][2] = rootNode->world.rotate.entry[2][2];
+        _mm_storeu_ps((float*)&menuSelf->cameraRotate, _mm_loadu_ps((const float*)&rootNode->world));
+        _mm_storeu_ps(&menuSelf->cameraRotate.entry[1][1], _mm_loadu_ps(&rootNode->world.rotate.entry[1][1]));
+        menuSelf->cameraRotate.entry[2][2] = rootNode->world.rotate.entry[2][2];
     }
 
     self_->useCameraPath = 0;
-    if (a2 && *a2) {
+    if (pathName && *pathName) {
         NiNode* nodeRef = nullptr;  // src: GUESS (medium)
         int params[3];  // src: GUESS (medium)
         params[0] = 0;
         params[1] = 3;
         params[2] = 0x1010001;
-        BSModelDB_Demand_c92c0(a2, (char**)&a1->cameraPath, params);
+        BSModelDB_Demand_c92c0(pathName, (char**)&menuSelf->cameraPath, params);
 
         BSFadeNode* pathObj = self_->cameraPath;  // src: GUESS (medium)
         if (pathObj) {
@@ -949,7 +951,7 @@ void MistMenu::InitCamera(char* a2) {
                 UI3DSceneManager_pInstance->SetCameraPosition((int*)offsetPos);
 
                 float mat3[9];  // src: GUESS (low)
-                float* mtx = NiMatrix3_times((const float*)&mat, mat3, (const float*)&a1->cameraRotate);  // src: GUESS (low)
+                float* mtx = NiMatrix3_times((const float*)&mat, mat3, (const float*)&menuSelf->cameraRotate);  // src: GUESS (low)
                 UI3DSceneManager_pInstance->SetCameraRotate((Struct_14098b180*)mtx);
                 self_->isCameraPathRestartPending = 1;
             }
@@ -981,7 +983,7 @@ MistMenu* MistMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
 // sub_140965490  name: MistMenu::SetLogoNIF  // src: LE_MAP (?SetLogoNIF@MistMenu@@SAXPBVTESModel@@MVNiPoint3@@1PBDMM@Z, matched within its source file (tools: small pool), confidence: medium: score 13.2, gap 13.2)
 // sub_140965490: guarded state update of the global object at DAT_143258430 (handle relink, float commit).
 // static
-void* MistMenu::SetLogoNIF(TESModelTextureSwap* a1 /* src: GUESS (low) */, float blend /* src: GUESS (low) */, float* fromPos /* src: GUESS (low) */, float* toPos /* src: GUESS (low) */, void* altTarget__p, float extraX /* src: GUESS (low) */, float extraY /* src: GUESS (low) */) {
+void* MistMenu::SetLogoNIF(TESModelTextureSwap* sourceModel /* src: GUESS (low) */, float blend /* src: GUESS (low) */, float* fromPos /* src: GUESS (low) */, float* toPos /* src: GUESS (low) */, void* altTarget__p, float extraX /* src: GUESS (low) */, float extraY /* src: GUESS (low) */) {
     SKD_FN(140965490);
     Opaque_140965490_altTarget* altTarget /* src: GUESS (low) */ = (Opaque_140965490_altTarget*)altTarget__p;
     Struct_140965490_result* result /* src: GUESS (low) */ = (Struct_140965490_result*)(*(char**)&MistMenu_pMenu);
@@ -989,8 +991,8 @@ void* MistMenu::SetLogoNIF(TESModelTextureSwap* a1 /* src: GUESS (low) */, float
         // Global is re-read after each call, so every access goes through the global directly.
         if (!result->unk135 || (result = (Struct_140965490_result*)DefaultLogoNIF, MistMenu_LogoNIF == (char*)result)) {
             char* srcRef;  // src: GUESS (low)
-            if (a1)
-                srcRef = (char*)&a1->model;
+            if (sourceModel)
+                srcRef = (char*)&sourceModel->model;
             else
                 srcRef = (char*)InputEvent_QUserEvent_7eed0();
             BSFixedString_assign_b11e0(&MistMenu_LogoNIF, srcRef);
@@ -1007,8 +1009,8 @@ void* MistMenu::SetLogoNIF(TESModelTextureSwap* a1 /* src: GUESS (low) */, float
                 ((Struct_140965490_DAT_143258430*)(*(char**)&MistMenu_pMenu))->unkC0 = 0;
                 sub_14020c650(staleNode);
             }
-            if (a1 && MistMenu_LogoNIF != *(char**)GetEmptyUserEvent()) {
-                TESModel_QueueChildData(a1, 0, *(unsigned int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x5d4));
+            if (sourceModel && MistMenu_LogoNIF != *(char**)GetEmptyUserEvent()) {
+                TESModel_QueueChildData(sourceModel, 0, *(unsigned int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x5d4));
                 int arr[3] = {0, 3, 0x1010001};  // src: GUESS (low) (load request descriptor)
                 ((int (*)(const char* param_1, void* param_2, const void* param_3))BSModelDB_Demand_c8fe0)(MistMenu_LogoNIF, (*(char**)&MistMenu_pMenu) + 0xc0, arr);
             }

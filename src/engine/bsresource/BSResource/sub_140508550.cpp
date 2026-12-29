@@ -65,6 +65,7 @@ struct FixedStr {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140508550(int64_t ioManager /* src: GUESS (medium) */, Struct_140508550_taskEntry* taskEntry /* src: GUESS (medium) */) {
     int64_t mgr = ioManager;  // src: GUESS (medium)
     long stateWord = taskEntry->unk0C;  // src: GUESS (medium)
@@ -112,12 +113,12 @@ extern "C" void sub_140508550(int64_t ioManager /* src: GUESS (medium) */, Struc
             RefObj* ref = (RefObj*)taskEntry->unk20;  // src: GUESS (low)
             RefObj* refCopy = ref;  // src: GUESS (low)
             if (ref) {
-                long v17 = ref->refCount;
-                long v18;
+                long observedCount = ref->refCount;
+                long lastSeenCount;
                 do {
-                    v18 = v17;
-                    v17 = _InterlockedCompareExchange(&ref->refCount, v17 + 0x1000, v17);
-                } while (v17 != v18);
+                    lastSeenCount = observedCount;
+                    observedCount = _InterlockedCompareExchange(&ref->refCount, observedCount + 0x1000, observedCount);
+                } while (observedCount != lastSeenCount);
                 ref = refCopy;
             }
             BSTSmartPointer_CompareExchange_51e20(
@@ -125,15 +126,15 @@ extern "C" void sub_140508550(int64_t ioManager /* src: GUESS (medium) */, Struc
                 &refCopy,
                 &held.p);
             if (ref) {
-                long v19 = ref->refCount;
-                long v20;
-                long v21;
+                long liveCount = ref->refCount;
+                long lastLiveCount;
+                long releasedCount;
                 do {
-                    v20 = v19;
-                    v21 = v19 - 0x1000;
-                    v19 = _InterlockedCompareExchange(&ref->refCount, v21, v19);
-                } while (v19 != v20);
-                if ((v21 & 0xFFFFF000) == 0) {
+                    lastLiveCount = liveCount;
+                    releasedCount = liveCount - 0x1000;
+                    liveCount = _InterlockedCompareExchange(&ref->refCount, releasedCount, liveCount);
+                } while (liveCount != lastLiveCount);
+                if ((releasedCount & 0xFFFFF000) == 0) {
                     (*refCopy->vtbl)(refCopy, 1);
                 }
             }

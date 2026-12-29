@@ -174,10 +174,10 @@ L6:
 
 // sub_140fb2b90  name: NiPSysInitialRotSpeedVarCtlr::~NiPSysInitialRotSpeedVarCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysInitialRotSpeedVarCtlr, by order between named slots)
 // sub_140fb2b90: scalar deleting destructor (base dtor; if (flags & 1) free(this, 0x60); return this)
-NiPSysInitialRotSpeedVarCtlr* NiPSysInitialRotSpeedVarCtlr::DeletingDtor(unsigned int a2) {
+NiPSysInitialRotSpeedVarCtlr* NiPSysInitialRotSpeedVarCtlr::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140fb2b90);
     ((NiPSysModifierCtlr*)this)->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x60);
     return this;
 }

@@ -20,7 +20,7 @@ struct BSVirtualPathingNode {
     SKD_METHOD Struct_1411b6600* Construct_141203710(Struct_1411b6ab0* initArg /* src: GUESS (low) */); // sub_141203710
     SKD_METHOD HandleRefRecord* Construct_141203770(unsigned int* apNavMeshInfo /* name src: FO4_PDB */); // sub_141203770
     SKD_METHOD Struct_1411b6600* Construct_1412037e0(Struct_1411b6f20* baseArg /* src: GUESS (low) */, void** initArg /* src: GUESS (low) */); // sub_1412037e0
-    SKD_METHOD HandleRefRecord* Construct_141203890(Struct_1411b6b80* owner /* src: GUESS (low) */, unsigned int* src /* src: GUESS (high) */, void** arg4 /* src: GUESS (low) */); // sub_141203890
+    SKD_METHOD HandleRefRecord* Construct_141203890(Struct_1411b6b80* owner /* src: GUESS (low) */, unsigned int* src /* src: GUESS (high) */, void** context /* src: GUESS (low) */); // sub_141203890
     SKD_METHOD HandleRefRecord* Construct_141203960(unsigned* record /* src: GUESS (medium) */, Struct_1411b6b80* subInit /* src: GUESS (low) */); // sub_141203960
     SKD_METHOD char Read(PathingStreamLoadGame* arStream /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_1412039f0
     SKD_METHOD long long Write(PathingStreamSaveGame* arStream /* name src: FO4_PDB */); // sub_141203a30

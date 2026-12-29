@@ -9,5 +9,5 @@
 // a namespace in the original
 struct TESScript {
     static SKD_METHOD unsigned char IsAnInteger(void* str__p); // sub_14032e0f0
-    static SKD_METHOD bool IsAFloat(const char* a1);    // sub_14032e150
+    static SKD_METHOD bool IsAFloat(const char* numString /* src: GUESS (medium) */);    // sub_14032e150
 };

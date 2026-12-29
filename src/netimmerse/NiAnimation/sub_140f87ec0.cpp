@@ -4,9 +4,10 @@
 extern "C" void* crt_NiMalloc(long long size);  // 140eac790: NiAlloc
 extern "C" void crt_NiFree(const char* a);  // 140eaca30
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140f87ec0(clib::NiTArray<void>* self /* src: GUESS (medium) */, unsigned int newCount /* src: GUESS (high) */) {
     long long oldCount = self->capacity;  // src: GUESS (high)
-    unsigned int v4 = newCount;
+    unsigned int requestedCount = newCount;
     if (newCount != (unsigned int)oldCount) {
         unsigned short capacity = self->freeIdx;  // src: GUESS (medium)
         if (newCount < capacity) {
@@ -21,13 +22,13 @@ extern "C" long long sub_140f87ec0(clib::NiTArray<void>* self /* src: GUESS (med
                     i++;
                 } while (i < self->freeIdx);
             }
-            self->freeIdx = v4;
+            self->freeIdx = requestedCount;
         }
         char* oldSlots = (char*)self->data;  // src: GUESS (medium)
-        self->capacity = v4;
-        if (v4) {
+        self->capacity = requestedCount;
+        if (requestedCount) {
             // the new slot table is stored back into self->slots (+0x8)
-            self->data = crt_NiMalloc(8LL * (unsigned short)v4);
+            self->data = crt_NiMalloc(8LL * (unsigned short)requestedCount);
             char* newSlots = (char*)self->data;  // src: GUESS (medium)
             unsigned short filled = self->freeIdx;  // src: GUESS (medium)
             unsigned short k = 0;  // src: GUESS (low)

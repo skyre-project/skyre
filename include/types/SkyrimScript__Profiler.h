@@ -50,12 +50,12 @@ struct SkyrimScript__Profiler : public BSScript__IProfilePolicy {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct_1409c3200();               // sub_1409c3200
     SKD_METHOD void LogQueuePushProfileQuery(unsigned int queryId /* src: GUESS (low) */, int depth /* src: GUESS (low) */, void* refSrc__p); // sub_1409c4030
-    SKD_METHOD void PushProfileCall(int argA /* src: GUESS (low) */, int argB /* src: GUESS (low) */, void* arg4 /* src: GUESS (medium) */, void* arg5 /* src: GUESS (low) */, void* arg6 /* src: GUESS (low) */, void* arg7 /* src: GUESS (low) */); // sub_1409c4190
+    SKD_METHOD void PushProfileCall(int argA /* src: GUESS (low) */, int argB /* src: GUESS (low) */, void* scriptValue /* src: GUESS (medium) */, void* scriptName /* src: GUESS (low) */, void* objectName /* src: GUESS (low) */, void* functionName /* src: GUESS (low) */); // sub_1409c4190
     SKD_METHOD void QueuePop(int argA /* src: GUESS (low) */, int argB /* src: GUESS (low) */, unsigned long long* queryArgs /* src: GUESS (low) */, void* const* srcA /* src: GUESS (low) */, void* const* srcB /* src: GUESS (low) */, void* const* srcC /* src: GUESS (low) */); // sub_1409c42c0
-    SKD_METHOD long long EndProfileCall(unsigned id /* src: GUESS (medium) */, int skipRemove /* src: GUESS (low) */, void* a4, void* a5, void* a6, void* a7); // sub_1409c43f0
+    SKD_METHOD long long EndProfileCall(unsigned id /* src: GUESS (medium) */, int skipRemove /* src: GUESS (low) */, void* scriptValue /* src: GUESS (low) */, void* scriptName /* src: GUESS (low) */, void* objectName /* src: GUESS (low) */, void* functionName /* src: GUESS (low) */); // sub_1409c43f0
     SKD_METHOD SkyrimScript__Profiler* Destruct_1409c55a0(char flags /* src: GUESS (medium) */); // sub_1409c55a0
     SKD_METHOD void Clear();                            // sub_1409c3260
-    SKD_METHOD long long DispatchEvent(long long a2, unsigned a3, int a4, void*** a5); // sub_1409c4590
+    SKD_METHOD long long DispatchEvent(long long eventName /* src: GUESS (medium) */, unsigned stackId /* src: GUESS (medium) */, int skipRemove /* src: GUESS (medium) */, void*** query /* src: GUESS (medium) */); // sub_1409c4590
     SKD_METHOD void FormatDiagnosticString(const char* sourceName /* src: GUESS (low) */, unsigned int line /* src: GUESS (low) */, unsigned int column /* src: GUESS (low) */, unsigned* refKey /* src: GUESS (low) */, const char** owner /* src: GUESS (low) */, const char** scriptName /* src: GUESS (low) */, const char** functionName /* src: GUESS (low) */, char** outBuf /* src: GUESS (medium) */); // sub_1409c49f0
     SKD_METHOD void ClearEntries() noexcept;            // sub_1409c5280
     SKD_METHOD void Clear_1409c5340();                  // sub_1409c5340

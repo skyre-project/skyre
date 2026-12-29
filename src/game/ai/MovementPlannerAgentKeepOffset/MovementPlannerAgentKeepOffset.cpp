@@ -218,12 +218,13 @@ MovementPlannerAgentKeepOffset* MovementPlannerAgentKeepOffset::DeletingDtor(uns
 }
 
 // sub_1407a8610  name: MovementPlannerAgentKeepOffset::RegisterWithController  // src: LE_MAP (?RegisterWithController@MovementPlannerAgentKeepOffset@@UAEXAAVIMovementControllerRegisterInterface@@@Z, matched by vtable slot 0x4 of MovementPlannerAgentKeepOffset)
-// sub_1407a8610: stores a2 at a1+0x28 and dispatches vfunc +0x8 on a2 with DAT_14324fe48 and a1+0x20.
-int64_t MovementPlannerAgentKeepOffset::RegisterWithController_1407a8610(MovementControllerAI* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1407a8610: stores controller at agent+0x28 and dispatches vfunc +0x8 on controller with DAT_14324fe48 and agent+0x20.
+int64_t MovementPlannerAgentKeepOffset::RegisterWithController_1407a8610(MovementControllerAI* controller /* src: GUESS (medium) */) {
     SKD_FN(1407a8610);
-    MovementPlannerAgentKeepOffset* a1 = this;
-    a1->movementController = a2;
-    return ((int64_t (*)(void*, void*, void*))(*(MovementControllerAI_vtbl**)a2)->RegisterInterface)(a2, IMovementSetKeepOffsetFromActor_TypeString, ((Struct_1407a8610_a1_2*)a1)->unk20);
+    MovementPlannerAgentKeepOffset* agent = this;
+    agent->movementController = controller;
+    return ((int64_t (*)(void*, void*, void*))(*(MovementControllerAI_vtbl**)controller)->RegisterInterface)(controller, IMovementSetKeepOffsetFromActor_TypeString, ((Struct_1407a8610_a1_2*)agent)->unk20);
 }
 
 // sub_1407a8690  name: MovementPlannerAgentKeepOffset::GetAgentType  // src: LE_MAP (?GetAgentType@MovementPlannerAgentKeepOffset@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x1 of MovementPlannerAgentKeepOffset)

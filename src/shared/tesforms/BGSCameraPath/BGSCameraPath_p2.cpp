@@ -172,6 +172,7 @@ unsigned char BGSCameraPath::InitParents() {
 }
 
 // sub_140316d50  name: BGSCameraPath::CheckParents  // src: FO4_PDB (order: between 140316780 and 140317c40; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 374, here 237)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140316d50: recursive visitor over form child list; refreshes via vfunc+0xB0 on mismatch, RTTI-casts children and recurses.
 char BGSCameraPath::CheckParents(NiTLargePrimitiveArray* parent /* src: GUESS (low) */) {
     SKD_FN(140316d50);
@@ -189,8 +190,8 @@ char BGSCameraPath::CheckParents(NiTLargePrimitiveArray* parent /* src: GUESS (l
         Refresh(this, buf);
         ok = 0;
     }
-    char* v8 = (char*)this->prevPath;
-    if (v8 && (!childIndex || *(char**)((char*)parent->_data + 8 * (unsigned)(childIndex - 1)) != v8)) {
+    char* previousPath = (char*)this->prevPath;
+    if (previousPath && (!childIndex || *(char**)((char*)parent->_data + 8 * (unsigned)(childIndex - 1)) != previousPath)) {
         Refresh(this, buf);
         ok = 0;
         *(char**)&this->prevPath = *(char**)((char*)parent->_data + 8 * (unsigned)(childIndex - 1));

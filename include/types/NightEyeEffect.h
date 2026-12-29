@@ -77,7 +77,7 @@ struct NightEyeEffect : public ValueModifierEffect {
     SKD_METHOD NightEyeEffect* Construct(Actor* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, void* apEffect /* name src: FO4_PDB */);           // sub_1405d8b30
     SKD_METHOD long long Start_1405d8c60();             // sub_1405d8c60
     SKD_METHOD __int64 Finish_1405d8ca0();              // sub_1405d8ca0
-    SKD_METHOD NightEyeEffect* DeletingDtor(unsigned int a2);       // sub_1405d8ce0
+    SKD_METHOD NightEyeEffect* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1405d8ce0
     static SKD_METHOD ValueModifierEffect* Instantiate_1405d8b60(Actor* initArg0 /* src: GUESS (low) */, MagicItem* initArg1 /* src: GUESS (low) */, Struct_1405baa30* initArg2 /* src: GUESS (low) */); // sub_1405d8b60
 };
 

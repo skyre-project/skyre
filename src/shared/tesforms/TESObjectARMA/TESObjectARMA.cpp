@@ -313,6 +313,7 @@ void TESObjectARMA::ClearData() {
 }
 
 // sub_14027c210  name: TESObjectARMA::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // TESObjectARMO::Load (sub_14027c210)
 bool TESObjectARMA::Load(TESFile* mod /* src: GUESS (medium) */) {
     SKD_FN(14027c210);
@@ -524,10 +525,10 @@ bool TESObjectARMA::Load(TESFile* mod /* src: GUESS (medium) */) {
             if (*(unsigned char*)&mod->isBigEndian)
                 d.hi = _byteswap_ulong(d.hi);
             Data12 dst;  // src: GUESS (medium) (byte-spread copy of DATA)
-            unsigned char b0 = d.lo;  // src: GUESS (low) (low byte of DATA)
+            unsigned char lowByte = d.lo;  // src: GUESS (low) (low byte of DATA)
             Struct_14027c210_p* p = (Struct_14027c210_p*)&dst.lo;  // src: GUESS (low) (byte cursor into dst)
-            p->unk00 = b0;
-            p->unk01 = b0;
+            p->unk00 = lowByte;
+            p->unk01 = lowByte;
             p->unk02 = d.lo >> 8;
             p->unk03 = d.lo >> 16;
             p->unk04 = d.lo >> 24;
@@ -696,12 +697,13 @@ void* TESObjectARMA::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) 
 }
 
 // sub_14027cf80  name: TESObjectARMA::GetBipedTESModel  // src: FO4_PDB (?GetBipedTESModel@TESObjectARMA@@SAPEAVTESModel@@PEAVTESForm@@PEAVTESObjectREFR@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.4, 8.4 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14027cf80: RTDynamicCast TESForm->TESObjectARMA, then indexed 0x38-stride entry lookup at +0x50/+0x58.
 TESObjectARMA* TESObjectARMA::GetEntryForReference(TESObjectREFR* ref /* src: GUESS (medium) */) {
     SKD_FN(14027cf80);
     TESForm* self /* src: GUESS (high) */ = this;
     TESObjectARMA* arma = (TESObjectARMA*)((void* (*)(void* obj, long long offset, void* from, void* to, int canBeNull))RTDynamicCast_a97da)(self, 0, TESForm_TypeDescriptor, TESObjectARMA_TypeDescriptor, 0);  // src: GUESS (low)
-    TESObjectARMA* v4 = arma;  // src: GUESS (low)
+    TESObjectARMA* cachedArma = arma;  // src: GUESS (low)
     if (!arma)
         return arma;  // src: GUESS (low)
     if (!ref)
@@ -710,9 +712,9 @@ TESObjectARMA* TESObjectARMA::GetEntryForReference(TESObjectREFR* ref /* src: GU
     int npcIndex = 0;  // src: GUESS (medium)
     if (form && form->formType == FormType::kNPC)
         npcIndex = TESActorBase_GetSex((char*)form);  // src: GUESS (low)
-    if (!BSFixedString_length((char* const*)((char*)&v4->bipedModels[0].model.data + 0x38LL * npcIndex)) && npcIndex == 1)
+    if (!BSFixedString_length((char* const*)((char*)&cachedArma->bipedModels[0].model.data + 0x38LL * npcIndex)) && npcIndex == 1)
         npcIndex = 0;
-    return (TESObjectARMA*)((char*)&v4->bipedModels[0] + 0x38LL * npcIndex);
+    return (TESObjectARMA*)((char*)&cachedArma->bipedModels[0] + 0x38LL * npcIndex);
 }
 
 // sub_14027d100  name: TESObjectARMA::UpdateRangeValues  // src: FO4_PDB (TESObjectARMA::UpdateRangeValues, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.917), agrees with candidate rank 1)

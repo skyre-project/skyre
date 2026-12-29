@@ -400,70 +400,71 @@ void TESObjectACTI::InitItemImpl() {
 }
 
 // sub_140279d20  name: TESObjectACTI::InitActivatorData  // src: FO4_PDB (order: between 140279ce0 and 14027a130; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 432, here 529)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140279d20: cache form lookups into object slots, then hash-table keyword dispatch
 BGSKeyword* TESObjectACTI::InitActivatorData() {
     SKD_FN(140279d20);
     long long result;
-    BGSKeyword* v14;
-    int v11;
-    int v13;
-    unsigned v12;
-    unsigned v6;
+    BGSKeyword* keyword;
+    int crcHash;
+    int entryFormId;
+    unsigned compileId;
+    unsigned objectId;
 
     ((void (*)(char*, char*))BGSKeywordForm_InitComponent)((char*)&(*(void**)&static_cast<BGSKeywordForm&>(*this)), (char*)this);
     BGSDestructibleObjectForm_ResolveDestructionStages((char*)&(*(void**)&static_cast<BGSDestructibleObjectForm&>(*this)), (char*)this);
     TESModelTextureSwap_InitItem((char*)&static_cast<TESModelTextureSwap&>(*this), (char*)this);
 
-    v12 = *(unsigned*)&this->__vftable_TESMagicTargetForm_;
-    if (v12 && this) {
-        TESFile* v2 = TESForm_GetFile((char*)this, -1);
-        TESForm_AddCompileIndex(&v12, v2);
-        *(void**)&this->__vftable_TESMagicTargetForm_ = BGSAudio_GetSoundDescriptor_59a10(v12);
+    compileId = *(unsigned*)&this->__vftable_TESMagicTargetForm_;
+    if (compileId && this) {
+        TESFile* firstFile = TESForm_GetFile((char*)this, -1);
+        TESForm_AddCompileIndex(&compileId, firstFile);
+        *(void**)&this->__vftable_TESMagicTargetForm_ = BGSAudio_GetSoundDescriptor_59a10(compileId);
     }
-    v12 = *(unsigned*)&this->soundActivate;
-    if (v12 && this) {
-        TESFile* v3 = TESForm_GetFile((char*)this, -1);
-        TESForm_AddCompileIndex(&v12, v3);
-        *(void**)&this->soundActivate = BGSAudio_GetSoundDescriptor_59a10(v12);
+    compileId = *(unsigned*)&this->soundActivate;
+    if (compileId && this) {
+        TESFile* soundFile = TESForm_GetFile((char*)this, -1);
+        TESForm_AddCompileIndex(&compileId, soundFile);
+        *(void**)&this->soundActivate = BGSAudio_GetSoundDescriptor_59a10(compileId);
     }
-    v12 = *(unsigned*)&this->waterForm;
-    if (v12 && this) {
-        TESFile* v4 = TESForm_GetFile((char*)this, -1);
-        TESForm_AddCompileIndex(&v12, v4);
-        TESForm* v5 = TESForm_GetFormByNumericID(v12);
-        *(void**)&this->waterForm = RTDynamicCast_a97da(v5, 0, TESForm_TypeDescriptor, TESWaterForm_TypeDescriptor, 0);
+    compileId = *(unsigned*)&this->waterForm;
+    if (compileId && this) {
+        TESFile* waterFile = TESForm_GetFile((char*)this, -1);
+        TESForm_AddCompileIndex(&compileId, waterFile);
+        TESForm* resolvedWater = TESForm_GetFormByNumericID(compileId);
+        *(void**)&this->waterForm = RTDynamicCast_a97da(resolvedWater, 0, TESForm_TypeDescriptor, TESWaterForm_TypeDescriptor, 0);
     }
 
-    v6 = this->formID;
-    result = ((long long (*)(int*, unsigned long long))BSCRC32_CRC_4Bytes)(&v11, v6);
+    objectId = this->formID;
+    result = ((long long (*)(int*, unsigned long long))BSCRC32_CRC_4Bytes)(&crcHash, objectId);
     if (g_FormRegistry_Shutdown_ptr) {
-        unsigned long long idx = (unsigned long long)(unsigned)v11 & (unsigned long long)(g_FormRegistry_Shutdown_qword - 1);
+        unsigned long long idx = (unsigned long long)(unsigned)crcHash & (unsigned long long)(g_FormRegistry_Shutdown_qword - 1);
         result = 3 * idx;
-        Struct_140279d20_v8* v8 = &((Struct_140279d20_v8*)g_FormRegistry_Shutdown_ptr)[idx];
-        if (v8->unk10) {
+        Struct_140279d20_v8* hashEntry = &((Struct_140279d20_v8*)g_FormRegistry_Shutdown_ptr)[idx];
+        if (hashEntry->unk10) {
             result = (long long)g_TESObjectACTI_ptr_3;
-            while (v8->unk00 != v6) {
-                v8 = (Struct_140279d20_v8*)v8->unk10;
-                if ((void*)v8 == g_TESObjectACTI_ptr_3)
+            while (hashEntry->unk00 != objectId) {
+                hashEntry = (Struct_140279d20_v8*)hashEntry->unk10;
+                if ((void*)hashEntry == g_TESObjectACTI_ptr_3)
                     return (BGSKeyword*)(result);
             }
-            result = v8->unk08;
-            v14 = (BGSKeyword*)result;
+            result = hashEntry->unk08;
+            keyword = (BGSKeyword*)result;
             if (result) {
-                v12 = result;
+                compileId = result;
                 if ((unsigned)result) {
-                    TESFile* v9 = TESForm_GetFile((char*)this, -1);
-                    TESForm_AddCompileIndex(&v12, v9);
-                    TESForm* v10 = TESForm_GetFormByNumericID(v12);
-                    result = (long long)RTDynamicCast_a97da(v10, 0, TESForm_TypeDescriptor, BGSKeyword_TypeDescriptor, 0);
-                    v14 = (BGSKeyword*)result;
+                    TESFile* keywordFile = TESForm_GetFile((char*)this, -1);
+                    TESForm_AddCompileIndex(&compileId, keywordFile);
+                    TESForm* keywordCandidate = TESForm_GetFormByNumericID(compileId);
+                    result = (long long)RTDynamicCast_a97da(keywordCandidate, 0, TESForm_TypeDescriptor, BGSKeyword_TypeDescriptor, 0);
+                    keyword = (BGSKeyword*)result;
                 }
                 if (result) {
-                    v13 = this->formID;
-                    return (BGSKeyword*)(BSTHashMap_u32_u64_insert_or_assign_7a850(g_TESObjectACTI_data, &v13, (long long*)&v14, &v11));
+                    entryFormId = this->formID;
+                    return (BGSKeyword*)(BSTHashMap_u32_u64_insert_or_assign_7a850(g_TESObjectACTI_data, &entryFormId, (long long*)&keyword, &crcHash));
                 } else {
-                    v11 = this->formID;
-                    return (BGSKeyword*)(BSTScatterTable_Remove_7b300(g_TESObjectACTI_InitActivatorData_data, &v11, (long long*)&v14));
+                    crcHash = this->formID;
+                    return (BGSKeyword*)(BSTScatterTable_Remove_7b300(g_TESObjectACTI_InitActivatorData_data, &crcHash, (long long*)&keyword));
                 }
             }
         }
@@ -472,25 +473,26 @@ BGSKeyword* TESObjectACTI::InitActivatorData() {
 }
 
 // sub_14027a130  name: TESObjectACTI::Activate  // src: COMMONLIB (vtable slot 0x37: bool Activate(TESObjectREFR* a_targetRef, TESObjectREFR* a_activatorRef, std::uint8_t a_arg3, TESBoundObject* a_object, std::int32_t a_targetCount) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14027a130: resolves target/bone transform, runs the guarded virtual dispatch chain and returns 1.
-bool TESObjectACTI::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, uint8_t a4, TESBoundObject* object, int32_t a6) {
+bool TESObjectACTI::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, uint8_t a4, TESBoundObject* object, int32_t targetCount /* src: GUESS (medium) */) {
     SKD_FN(14027a130);
-    BSFadeNode* v10 = 0;
-    char* v11 = 0;
+    BSFadeNode* soundNode = 0;
+    char* activatorActor = 0;
     if (activatorRef && activatorRef->formType == 0x3e)
-        v11 = (char*)activatorRef;
-    NiAVObject* v13 = targetRef->Get3D2();
-    int v20 = 1;
-    if (v11) {
-        if (!targetRef->IsAnOwner((long long*)v11, 1, 0) &&
-            ProcessLists_pInstance->RequestHighestDetectionLevelAgainstActor((TESObjectREFR*)v11, &v20) > 0) {
-            TESForm* v14 = targetRef->GetOwner();
-            Actor_TrespassAlarm(v11, targetRef, (char*)v14, -1);
+        activatorActor = (char*)activatorRef;
+    NiAVObject* targetNode = targetRef->Get3D2();
+    int detectionLevel = 1;
+    if (activatorActor) {
+        if (!targetRef->IsAnOwner((long long*)activatorActor, 1, 0) &&
+            ProcessLists_pInstance->RequestHighestDetectionLevelAgainstActor((TESObjectREFR*)activatorActor, &detectionLevel) > 0) {
+            TESForm* trespassOwner = targetRef->GetOwner();
+            Actor_TrespassAlarm(activatorActor, targetRef, (char*)trespassOwner, -1);
         }
     }
-    BGSSoundDescriptorForm* v15 = this->soundActivate;
-    if (v15) {
-        if (v13) {
+    BGSSoundDescriptorForm* activateSound = this->soundActivate;
+    if (activateSound) {
+        if (targetNode) {
             if (StatsMenu_InitSkills_guard > *(int*)(*(char**)((char*)__readgsqword(0x58) + g_tls_index * 8) + 0x2A08)) {
                 crt_Init_thread_header(&StatsMenu_InitSkills_guard);
                 if (StatsMenu_InitSkills_guard == -1) {
@@ -499,25 +501,26 @@ bool TESObjectACTI::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorR
                     crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
                 }
             }
-            v10 = (BSFadeNode*)v13->GetObjectByName(g_TESObjectACTI_Activate_data);
-            v15 = this->soundActivate;
+            soundNode = (BSFadeNode*)targetNode->GetObjectByName(g_TESObjectACTI_Activate_data);
+            activateSound = this->soundActivate;
         }
-        char* v16 = (char*)&v10->world.translate.x;
-        if (!v10)
-            v16 = (char*)&targetRef->data.location.x;
-        float v19[3];
-        memcpy(v19, v16, 12);
-        BGSAudio_PlayOneShot_598c0((char*)v15, 0, v19, (char*)v10);
+        char* positionSource = (char*)&soundNode->world.translate.x;
+        if (!soundNode)
+            positionSource = (char*)&targetRef->data.location.x;
+        float soundPosition[3];
+        memcpy(soundPosition, positionSource, 12);
+        BGSAudio_PlayOneShot_598c0((char*)activateSound, 0, soundPosition, (char*)soundNode);
     }
-    TESWaterForm* v17 = this->waterForm;
-    if (v17) {
-        ((void (*)(void*, long long*, char*, unsigned char, long long, int, unsigned long long))(*(const TESWaterForm_vtbl**)(v17))->Activate)(v17, (long long*)targetRef, (char*)activatorRef, a4, (long long)object, a6, 0xFFFFFFFFFFFFFFFEull);
+    TESWaterForm* waterEffect = this->waterForm;
+    if (waterEffect) {
+        ((void (*)(void*, long long*, char*, unsigned char, long long, int, unsigned long long))(*(const TESWaterForm_vtbl**)(waterEffect))->Activate)(waterEffect, (long long*)targetRef, (char*)activatorRef, a4, (long long)object, targetCount, 0xFFFFFFFFFFFFFFFEull);
     }
     BGSOpenCloseForm_HandleActivate((long long*)targetRef, activatorRef);
     return 1;
 }
 
 // sub_14027a320  name: TESObjectACTI::GetActivateText  // src: COMMONLIB (vtable slot 0x4c: bool GetActivateText(TESObjectREFR* a_activator, BSString& a_dst) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_14027a320: formats activation/door prompt text for a reference.
 char TESObjectACTI::GetActivateText(TESObjectREFR* activator, void* dst /* src: GUESS (high) (vtable slot 0x4c a_dst) */) {
     SKD_FN(14027a320);
@@ -549,23 +552,23 @@ after_lookup:
         unsigned int res = TESObjectREFR_GetInventoryItemCount(ref.p, 0, 0);  // src: GUESS (medium)
         flag = (res == 0);
         if (!res) {
-            RefrPtr x1;  // src: GUESS (low)
-            RefrPtr x2;  // src: GUESS (low)
+            RefrPtr droppedRef;  // src: GUESS (low)
+            RefrPtr firstDroppedRef;  // src: GUESS (low)
             Struct_14027a320_xowner* xowner = (Struct_14027a320_xowner*)((ref.p[0x1A] == 0x3E) ? ref.p : nullptr);  // src: GUESS (medium)
             if (xowner) {
                 BaseExtraList* xlist = (BaseExtraList*)&xowner->unk70;  // src: GUESS (medium)
-                xlist->GetDroppedItemRef(&x1);
-                xlist->GetFirstValidDroppedItem(&x2);
-                if (x1.p || x2.p)
+                xlist->GetDroppedItemRef(&droppedRef);
+                xlist->GetFirstValidDroppedItem(&firstDroppedRef);
+                if (droppedRef.p || firstDroppedRef.p)
                     flag = false;
             }
         }
         if (flag) {
-            const char* s4 = sEmpty;  // src: GUESS (medium)
-            const char* s3 = g_pInterfaceStrings->diamondMarker.data;  // src: GUESS (medium)
-            const char* s1 = sSearch;  // src: GUESS (medium)
-            long long s2 = activator->GetDisplayFullName();  // src: GUESS (low)
-            FormatString_27190(dst, "%s\n%s\n%s%s", s1, s2, s3, s4);
+            const char* emptySuffix = sEmpty;  // src: GUESS (medium)
+            const char* markerText = g_pInterfaceStrings->diamondMarker.data;  // src: GUESS (medium)
+            const char* searchPrefix = sSearch;  // src: GUESS (medium)
+            long long displayName = activator->GetDisplayFullName();  // src: GUESS (low)
+            FormatString_27190(dst, "%s\n%s\n%s%s", searchPrefix, displayName, markerText, emptySuffix);
         } else {
             const char* prefix = sSearch;  // src: GUESS (medium)
             long long name = activator->GetDisplayFullName();  // src: GUESS (medium)

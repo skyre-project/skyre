@@ -60,7 +60,7 @@ struct BGSWaterCollisionManager__bhkWaterfall {
     SKD_METHOD BGSWaterCollisionManager__bhkWaterfall* Destruct_1402f96a0(char flags /* src: GUESS (medium) */); // sub_1402f96a0
     SKD_METHOD void ProcessCollisionEntries(float f /* src: GUESS (low) */); // sub_140526290
     SKD_METHOD void** bhkWaterfall();                   // sub_1405261e0
-    SKD_METHOD BGSWaterCollisionManager__bhkWaterfall* Destruct_1402f8c18(char a2); // sub_1402f8c18
+    SKD_METHOD BGSWaterCollisionManager__bhkWaterfall* Destruct_1402f8c18(char deleteFlags /* src: GUESS (high) */); // sub_1402f8c18
 };
 
 static_assert(sizeof(BGSWaterCollisionManager__bhkWaterfall) == 0x60, "BGSWaterCollisionManager__bhkWaterfall layout");

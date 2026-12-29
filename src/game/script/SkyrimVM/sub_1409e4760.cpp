@@ -114,6 +114,7 @@ __forceinline int WriteU32(Stream* s, unsigned int* pVal) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned char sub_1409e4760(SkyrimVM* vm /* src: GUESS (medium) */, Stream* stream /* src: GUESS (medium) */, bool calcSizeOnly /* src: GUESS (high) */) {
     BSScript_ErrorLogger_PostError_99d90((char*)&vm->logger, (void*)(calcSizeOnly ? "Calculating save size..." : "Saving game..."), 0);
 
@@ -124,70 +125,70 @@ extern "C" unsigned char sub_1409e4760(SkyrimVM* vm /* src: GUESS (medium) */, S
     TagScope tag(0x14);
 
     if (initOk && Stream_WriteU16(stream, 5) == 0 && vm->SaveVMState(&rw, (SaveStorageWrapper*)stream)) {
-        bool ok1;
+        bool logSaved;
         {
             SpinLockGuard g1((volatile unsigned*)&vm->userLogMapLock);
             unsigned int saveSize = vm->userLogMap.capacity - vm->userLogMap.free;  // src: GUESS (low)
             int err = WriteU32(stream, &saveSize);
-            ok1 = (err == 0);
+            logSaved = (err == 0);
             if (!err) {
                 Visitor1 vis;
                 vis.ok = 1;
                 vis.stream = stream;
                 sub_1409eb170((char*)SCATTER_BODY(&vm->userLogMap), &vis);
-                ok1 = vis.ok != 0;
+                logSaved = vis.ok != 0;
             }
         }
-        if (ok1) {
-            bool ok2;
+        if (logSaved) {
+            bool renderQueuesSaved;
             {
                 SpinLockGuard g2((volatile unsigned*)&vm->renderSafeQueueLock);
-                ok2 = sub_1409e7bb0(vm, stream, (char*)vm->renderSafeQueueToReadFrom) &&
+                renderQueuesSaved = sub_1409e7bb0(vm, stream, (char*)vm->renderSafeQueueToReadFrom) &&
                       sub_1409e7bb0(vm, stream, (char*)vm->renderSafeQueueToWriteTo);
             }
-            bool ok3;
+            bool postQueuesSaved;
             {
                 SpinLockGuard g3((volatile unsigned*)&vm->postRenderQueueLock);
-                ok3 = ok2 &&
+                postQueuesSaved = renderQueuesSaved &&
                       sub_1409e7bb0(vm, stream, (char*)vm->postRenderQueueToReadFrom) &&
                       sub_1409e7bb0(vm, stream, (char*)(*(clib::BSTScatterTable*)&vm->postRenderQueueToWriteTo).pad00);
             }
-            if (ok3) {
-                bool ok4;
+            if (postQueuesSaved) {
+                bool losChecksSaved;
                 {
                     SpinLockGuard g4((volatile unsigned*)&vm->queuedLOSEventCheckLock);
                     unsigned int lockCount = ((*(clib::BSSpinLock*)&vm->queuedLOSEventChecks.pad0C)).lockCount;  // src: GUESS (medium)
                     int err = WriteU32(stream, &lockCount);
-                    ok4 = (err == 0);
+                    losChecksSaved = (err == 0);
                     if (!err) {
                         Visitor vis;
                         vis.ok = 1;
                         vis.stream = stream;
                         vis.rw = &rw;
                         sub_1409ea660(&vm->queuedLOSEventChecks, &vis);
-                        ok4 = vis.ok != 0;
+                        losChecksSaved = vis.ok != 0;
                     }
                 }
-                if (ok4 &&
+                if (losChecksSaved &&
                     vm->SaveStatsEvents((BSScript__IHandleReaderWriter*)&rw, (BSMemStorage*)stream) &&
                     sub_1409e5540(vm, (__int64)&rw, (__int64)stream)) {
-                    bool ok5;
+                    bool filterSaved;
                     {
                         SpinLockGuard g5((volatile unsigned*)&vm->InventoryEventFilterMapLock);
                         Table* tbl = (Table*)((char*)SCATTER_BODY(&vm->InventoryEventFilterMap));  // src: GUESS (low)
                         unsigned int sizeDelta = vm->InventoryEventFilterMap.capacity - vm->InventoryEventFilterMap.free;  // src: GUESS (low)
                         int err = WriteU32(stream, &sizeDelta);
-                        ok5 = (err == 0);
+                        filterSaved = (err == 0);
                         if (!err) {
                             Visitor vis;
                             vis.ok = 1;
                             vis.stream = stream;
                             vis.rw = &rw;
                             sub_1409eae70(tbl, &vis);
-                            ok5 = vis.ok != 0;
+                            filterSaved = vis.ok != 0;
                         }
                     }
-                    if (ok5 &&
+                    if (filterSaved &&
                         ((bool(__fastcall*)(Stream*))sub_140a329b0)(stream) &&
                         sub_1409af850((char*)GameScript_AnimCallbackMgr_pInstance, &rw, stream) &&
                         SkyrimScript_PathingCallbackMgr_Save(GameScript_PathingCallbackMgr_pInstance, stream) &&

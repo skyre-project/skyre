@@ -1694,6 +1694,7 @@ __int64 Actor::HandleMustStopTrigger() {
 }
 
 // sub_1406d7160  name: Actor::WouldSpellKill  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; Actor::WouldSpellKill: adds the spell's damage up and compares it with the target's health, false for essential actors; the killing camera asks before the spell is cast)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406d7160 -- accumulates a weighted total over a container's entry array (count @+0x68, data @+0x58):
 // for each entry whose item (entry+0x10) has flag bit 2 set, type (+0xc4)==0x18 and passes sub_14014b890,
 // take a per-entry magnitude (zero if the optional distance gate p7 trips), scale by a per-entry weight from the
@@ -1729,11 +1730,11 @@ bool Actor::WouldSpellKill(TESObjectREFR* tgt /* src: GUESS (medium) */, MagicIt
                     int n = EffectItem_GetArea(e);  // src: GUESS (low)
                     if (n > 0) {
                         float k = fMagicUnitsPerFoot;  // src: GUESS (low)
-                        int n2 = EffectItem_GetArea(e);  // src: GUESS (low)
+                        int areaUnits = EffectItem_GetArea(e);  // src: GUESS (low)
                         float dy = tgt->data.location.y - self->data.location.y;  // src: GUESS (low)
                         float dx = tgt->data.location.x - self->data.location.x;  // src: GUESS (low)
                         float dz = tgt->data.location.z - self->data.location.z;  // src: GUESS (low)
-                        float r = (float)n2 * k;  // src: GUESS (low) -- gate radius
+                        float r = (float)areaUnits * k;  // src: GUESS (low) -- gate radius
                         if (dy * dy + dx * dx + dz * dz > r * r) skip = true;
                     }
                 }
@@ -1744,8 +1745,8 @@ bool Actor::WouldSpellKill(TESObjectREFR* tgt /* src: GUESS (medium) */, MagicIt
                     if (((fl >> 0x16) & 1) != 0) w = w * scale;
                     if (((fl >> 0x15) & 1) != 0) mag = mag * scale;
                 }
-                float f12 = ((MagicTarget*)((Struct_1406d7160_self*)self)->unkA0)->CheckResistance(cont, (Effect*)e, nullptr);  // src: GUESS (low) -- per-entry weight from sub-object; class: GUESS (confidence: medium) (read, not recorded)
-                float t = mag * f12;  // src: GUESS (medium) -- weighted magnitude
+                float resistance = ((MagicTarget*)((Struct_1406d7160_self*)self)->unkA0)->CheckResistance(cont, (Effect*)e, nullptr);  // src: GUESS (low) -- per-entry weight from sub-object; class: GUESS (confidence: medium) (read, not recorded)
+                float t = mag * resistance;  // src: GUESS (medium) -- weighted magnitude
                 sumA = sumA + t;
                 if (0.0f < w) {
                     float m = w;  // src: GUESS (low) -- running max candidate
@@ -1935,11 +1936,11 @@ void Actor::PostReanimate() {
 // sub_1406d9c70  name: Actor::HandleKillBlowRecharge  // src: LE_MAP (?HandleKillBlowRecharge@Actor@@QAEXPAV1@PAVTESBoundObject@@PAVMagicItem@@W4CastingSource@MagicSystem@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1406d9c70 -- compute a weighted float from the record p2 (sub_14038cff0 out-param, sub_1405d51c0
 // index) and, when positive and valid, hand it to the handler at self+0xb8 through its slot +0x30.
-void Actor::HandleKillBlowRecharge(Actor* record /* src: GUESS (medium) */, TESBoundObject* p3, MagicItem* resourceRecord /* src: GUESS (low) */, int resourceValue /* src: GUESS (low) */) {
+void Actor::HandleKillBlowRecharge(Actor* record /* src: GUESS (medium) */, TESBoundObject* sourceObject /* src: GUESS (medium) */, MagicItem* resourceRecord /* src: GUESS (low) */, int resourceValue /* src: GUESS (low) */) {
     SKD_FN(1406d9c70);
     if (record == 0) return;
-    float weight = 0.0f;  // out-param filled by ((void (*)(unsigned int a, void* self, void* p2, void* p3, float* out))sub_14038cff0)(src: GUESS (low))
-    ((void (*)(unsigned int a, void* self, void* p2, void* p3, float* out))BGSEntryPoint_HandleEntryPoint)(0x4e, this, record, p3, &weight);  // src: GUESS (low)
+    float weight = 0.0f;  // out-param filled by ((void (*)(unsigned int a, void* self, void* p2, void* sourceObject, float* out))sub_14038cff0)(src: GUESS (low))
+    ((void (*)(unsigned int a, void* self, void* p2, void* sourceObject, float* out))BGSEntryPoint_HandleEntryPoint)(0x4e, this, record, sourceObject, &weight);  // src: GUESS (low)
     int resourceIndex = MagicUtilities_GetAssociatedResource(resourceRecord, resourceValue);  // src: GUESS (medium)
     if (weight > 0.0f && resourceIndex != -1) {
         Struct_1406d9c70_handler* handler = (Struct_1406d9c70_handler*)*(char**)&static_cast<ActorValueOwner&>(*this);  // src: GUESS (medium)

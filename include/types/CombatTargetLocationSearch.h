@@ -64,7 +64,7 @@ struct CombatTargetLocationSearch : public CombatObject {
     SKD_METHOD bool ReserveGoalLocation(unsigned int nodeIndex /* src: GUESS (medium) */); // sub_140859e80
     SKD_METHOD unsigned GetObjectType_140861240();      // sub_140861240
     SKD_METHOD unsigned long ClearSearchResult();       // sub_140859fe0
-    static SKD_METHOD float CalculateActorWidth(float a1, float a2); // sub_14085a0b0
+    static SKD_METHOD float CalculateActorWidth(float bodyWidth /* src: GUESS (medium) */, float rangeDist /* src: GUESS (medium) */); // sub_14085a0b0
 };
 
 static_assert(sizeof(CombatTargetLocationSearch) == 0x78, "CombatTargetLocationSearch layout");

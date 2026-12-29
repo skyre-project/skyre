@@ -5,6 +5,6 @@ struct MovementHandlerAgentAnglePassThrough;
 struct Opaque_14122c34c_a1;
 extern "C" MovementHandlerAgentAnglePassThrough* MovementHandlerAgentAnglePassThrough_dtor(void* a1, char a2);  // 14122c360
 
-extern "C" MovementHandlerAgentAnglePassThrough* sub_14122c34c(Opaque_14122c34c_a1* a1, char a2) {
-    return MovementHandlerAgentAnglePassThrough_dtor((char*)a1 - 0x18, a2);
+extern "C" MovementHandlerAgentAnglePassThrough* sub_14122c34c(Opaque_14122c34c_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return MovementHandlerAgentAnglePassThrough_dtor((char*)subobject - 0x18, deleteFlags);
 }

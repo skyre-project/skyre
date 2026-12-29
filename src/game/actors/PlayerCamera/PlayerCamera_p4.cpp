@@ -330,11 +330,12 @@ void PlayerCamera::RefreshCameraState_1408fa270() {
 }
 
 // sub_1408fa2b0  name: PlayerCamera::ApplyCameraShake  // src: LE_MAP (?ApplyCameraShake@PlayerCamera@@QAE?AVNiQuaternion@@ABV2@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408fa2b0 -- (unused a1, out quaternion out, rotation quaternion rot): start out from the identity-ish constant at
 // DAT_1420cf010; when sub_140558600(DAT_14219e5f0, &m) yields a positive angle, build a rotation from the 3x3 matrix m
 // (sub_140eddc30 -> three axis values, scaled by the angle, sub_140ef9110 writes the quaternion into out); then
 // out = out * rot (Hamilton product, components stored (x, y, z, w)) and return out.
-// NOTE: the result lanes are stored (D, A, B, C) = (x*r0 - y*ry - z*rz - w*rw, ...), matching retail's shuffle chain.
+// NOTE: the result lanes are stored (D, A, B, C) = (x*rotX - y*ry - z*rz - w*rw, ...), matching retail's shuffle chain.
 float* PlayerCamera::ApplyCameraShake(float* out /* src: GUESS (high) */, float* rot /* src: GUESS (high) */) {
     SKD_FN(1408fa2b0);
     (void)((char*)this);
@@ -350,12 +351,12 @@ float* PlayerCamera::ApplyCameraShake(float* out /* src: GUESS (high) */, float*
         NiMatrix3_ToEulerAnglesXYZ(m, &axisX, &axisY, &axisZ);
         NiQuaternion_FromEulerAnglesXYZ(out, axisX * angle, axisY * angle, axisZ * angle);
     }
-    float r0 = rot[0], r1 = rot[1], r2 = rot[2], r3 = rot[3];
+    float rotX = rot[0], rotY = rot[1], rotZ = rot[2], rotW = rot[3];
     float qx = out[0], qy = out[1], qz = out[2], qw = out[3];
-    float D = qx * r0 - qy * r1 - qz * r2 - qw * r3;
-    float A = qx * r1 + qy * r0 + qw * r2 - qz * r3;
-    float B = qz * r0 + qx * r2 + qy * r3 - qw * r1;
-    float C = qw * r0 + qx * r3 + qz * r1 - qy * r2;
+    float D = qx * rotX - qy * rotY - qz * rotZ - qw * rotW;
+    float A = qx * rotY + qy * rotX + qw * rotZ - qz * rotW;
+    float B = qz * rotX + qx * rotZ + qy * rotW - qw * rotY;
+    float C = qw * rotX + qx * rotW + qz * rotY - qy * rotZ;
     out[0] = D;
     out[1] = A;
     out[2] = B;

@@ -10,9 +10,10 @@ extern "C" float DAT_141a79c48[];
 extern "C" float DAT_141a79c60[];
 extern "C" float DAT_141a79c80[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141035ab0(float* outMin /* src: GUESS (medium) */, float* outMax /* src: GUESS (medium) */, const float* values /* src: GUESS (medium) */, size_t steps /* src: GUESS (medium) */) {
-    const float* w0 = (steps == 6) ? FloatTable_1_6 : FloatTable_1_7;  // src: GUESS (medium) per-step weights, table chosen by palette size
-    const float* w1 = (steps == 6) ? FloatTable_0_3 : FloatTable_0_4;  // src: GUESS (medium) per-step weights, table chosen by palette size
+    const float* weightMin = (steps == 6) ? FloatTable_1_6 : FloatTable_1_7;  // src: GUESS (medium) per-step weights, table chosen by palette size
+    const float* weightMax = (steps == 6) ? FloatTable_0_3 : FloatTable_0_4;  // src: GUESS (medium) per-step weights, table chosen by palette size
 
     float minVal = 1.0f;  // src: GUESS (medium) endpoint low
     float maxVal = 0.0f;  // src: GUESS (medium) endpoint high
@@ -46,7 +47,7 @@ extern "C" void sub_141035ab0(float* outMin /* src: GUESS (medium) */, float* ou
         float palette[8];  // src: GUESS (medium) reconstructed palette
 
         for (size_t s = 0; s < steps; ++s) {  // src: GUESS (high) palette fill
-            palette[s] = w0[s] * minVal + w1[s] * maxVal;
+            palette[s] = weightMin[s] * minVal + weightMax[s] * maxVal;
         }
         if (steps == 6) {
             palette[6] = 0.0f;  // special entries of the 6-step palette
@@ -55,8 +56,8 @@ extern "C" void sub_141035ab0(float* outMin /* src: GUESS (medium) */, float* ou
 
         float sumW0D = 0.0f;  // src: GUESS (medium) least-squares accumulator for minVal
         float sumW1D = 0.0f;  // src: GUESS (medium) least-squares accumulator for maxVal
-        float sumW00 = 0.0f;  // src: GUESS (medium) normal-equation term w0*w0
-        float sumW11 = 0.0f;  // src: GUESS (medium) normal-equation term w1*w1
+        float sumW00 = 0.0f;  // src: GUESS (medium) normal-equation term weightMin*weightMin
+        float sumW11 = 0.0f;  // src: GUESS (medium) normal-equation term weightMax*weightMax
 
         for (size_t j = 0; j < 16; ++j) {  // src: GUESS (high) per-sample pass
             float v = values[j];  // src: GUESS (medium) sample
@@ -76,8 +77,8 @@ extern "C" void sub_141035ab0(float* outMin /* src: GUESS (medium) */, float* ou
 
             if (idx < steps) {
                 float d = palette[idx] - v;  // src: GUESS (medium) reconstruction error
-                float a = w0[idx];  // src: GUESS (medium) weight for minVal
-                float b = w1[idx];  // src: GUESS (medium) weight for maxVal
+                float a = weightMin[idx];  // src: GUESS (medium) weight for minVal
+                float b = weightMax[idx];  // src: GUESS (medium) weight for maxVal
                 sumW00 += a * a;
                 sumW0D += a * d;
                 sumW1D += b * d;

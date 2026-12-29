@@ -160,6 +160,7 @@ void Sizing__mpBoxSizer::UpdateChildren() {
 }
 
 // sub_1415fa780  name: Sizing__mpBoxSizer::RecalcSizes  // src: GUESS (confidence: medium) (Orientation branch at unk78 splits weighted space among items and places each via sub_1415f9df0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1415fa780: box sizer layout pass (horizontal / vertical item bounds calculation)
 void Sizing__mpBoxSizer::RecalcSizes() {
     SKD_FN(1415fa780);
@@ -196,15 +197,15 @@ void Sizing__mpBoxSizer::RecalcSizes() {
                 if (!item->IsHidden()) {
                     int32_t weight = item->weight;  // src: GUESS (medium)
                     float fullHeight = this->bottom - this->top;  // src: GUESS (medium)
-                    float w1;  // src: GUESS (medium)
-                    float w2;  // src: GUESS (medium)
+                    float itemWidth;  // src: GUESS (medium)
+                    float advance;  // src: GUESS (medium)
                     if (weight) {
-                        w1 = (float)weight * unitWidth;
-                        w2 = w1;
+                        itemWidth = (float)weight * unitWidth;
+                        advance = itemWidth;
                     } else {
-                        w1 = CalcItemWidth(item);
+                        itemWidth = CalcItemWidth(item);
                         begin = (SizerItem**)this->unk58;
-                        w2 = CalcItemWidth(begin[i]);
+                        advance = CalcItemWidth(begin[i]);
                         begin = (SizerItem**)this->unk58;
                     }
                     RectF rect;  // src: GUESS (medium)
@@ -212,10 +213,10 @@ void Sizing__mpBoxSizer::RecalcSizes() {
                     SizerItem* target = begin[i];  // src: GUESS (medium)
                     rect.x1 = pos;
                     rect.y1 = 0.0f;
-                    rect.x2 = pos + w1;
+                    rect.x2 = pos + itemWidth;
                     rect.y2 = fullHeight;
                     Sizing_PlaceChildInRect(target, &rect, flag);
-                    pos += w2;
+                    pos += advance;
                 }
                 begin = (SizerItem**)this->unk58;
                 ++i;
@@ -248,19 +249,19 @@ void Sizing__mpBoxSizer::RecalcSizes() {
                 SizerItem* item = begin[i];  // src: GUESS (medium)
                 if (!item->IsHidden()) {
                     int32_t weight = item->weight;  // src: GUESS (medium)
-                    float h1;  // src: GUESS (medium)
-                    float h2;  // src: GUESS (medium)
+                    float itemHeight;  // src: GUESS (medium)
+                    float advanceHeight;  // src: GUESS (medium)
                     float fullWidth;  // src: GUESS (medium)
                     if (weight) {
                         fullWidth = this->right - this->left;
-                        h1 = (float)weight * unitHeight;
-                        h2 = h1;
+                        itemHeight = (float)weight * unitHeight;
+                        advanceHeight = itemHeight;
                     } else {
-                        h1 = CalcItemHeight(item);
+                        itemHeight = CalcItemHeight(item);
                         begin = (SizerItem**)this->unk58;
                         SizerItem* item2 = begin[i];  // src: GUESS (medium)
                         fullWidth = this->right - this->left;
-                        h2 = CalcItemHeight(item2);
+                        advanceHeight = CalcItemHeight(item2);
                         begin = (SizerItem**)this->unk58;
                     }
                     RectF rect;  // src: GUESS (medium)
@@ -269,9 +270,9 @@ void Sizing__mpBoxSizer::RecalcSizes() {
                     rect.x1 = 0.0f;
                     rect.y1 = pos;
                     rect.x2 = fullWidth;
-                    rect.y2 = pos + h1;
+                    rect.y2 = pos + itemHeight;
                     Sizing_PlaceChildInRect(target, &rect, flag);
-                    pos += h2;
+                    pos += advanceHeight;
                 }
                 begin = (SizerItem**)this->unk58;
                 ++i;

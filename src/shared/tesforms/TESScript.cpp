@@ -39,22 +39,22 @@ unsigned char TESScript::IsAnInteger(void* str__p) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14032e150: numeric string validation (leading '-'/'0'-'9'/'.', digits and non-consecutive '.')
 // static
-bool TESScript::IsAFloat(const char* a1) {
+bool TESScript::IsAFloat(const char* numString /* src: GUESS (medium) */) {
     SKD_FN(14032e150);
-    if (!a1)
+    if (!numString)
         return false;
 
-    char ch = *a1;
+    char ch = *numString;
     if ((ch < '0' || ch > '9') && ch != '-' && ch != '.')
         return false;
 
-    char digit = a1[1];
+    char digit = numString[1];
     if (!digit && (ch == '-' || ch == '.'))
         return false;
 
     bool valid = true;
     bool hasDot = (ch == '.');
-    const char* p = a1 + 2;
+    const char* p = numString + 2;
 
     while (digit && valid) {
         if ((digit >= '0' && digit <= '9') || (digit == '.' && !hasDot)) {

@@ -294,6 +294,7 @@ bool CombatPathingRequestMultiGoal::SetupSearch(void* apSearch /* name src: FO4_
 }
 
 // sub_1408e5530  name: CombatPathingRequestMultiGoal::StartSearch  // src: LE_MAP (?StartSearch@CombatPathingRequestMultiGoal@@UAE_NPAVCombatNavmeshSearch@@@Z, matched by vtable slot 0x8 of CombatPathingRequestMultiGoal)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408e5530: resets target state, resizes the 32-byte entry array at +0x130, and populates entries from +0x118
 bool CombatPathingRequestMultiGoal::StartSearch(AStarSearch* apSearch /* name src: FO4_PDB */) {
     AStarSearch* state = apSearch;
@@ -395,15 +396,15 @@ bool CombatPathingRequestMultiGoal::StartSearch(AStarSearch* apSearch /* name sr
                     if (reinterpret_cast<bool(__fastcall*)(char*)>(BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)elem) &&
                         BSPathingLocation_GetFastNavMeshTriLocation(reinterpret_cast<unsigned*>(*reinterpret_cast<char**>((void**)&this->goalArray) + offset),
                                                                     reinterpret_cast<long long*>(&item))) {
-                        float arg3 = *reinterpret_cast<float*>(*reinterpret_cast<char**>((void**)&this->goalArray) + offset + 0x38);
-                        (*reinterpret_cast<void(__fastcall**)(uint64_t*, Entry32*, float)>(*(uint64_t*)state + 0x18))((uint64_t*)state, &item, arg3);
+                        float goalCost = *reinterpret_cast<float*>(*reinterpret_cast<char**>((void**)&this->goalArray) + offset + 0x38);
+                        (*reinterpret_cast<void(__fastcall**)(uint64_t*, Entry32*, float)>(*(uint64_t*)state + 0x18))((uint64_t*)state, &item, goalCost);
                     } else {
                         TempObj tmp;
                         Struct_1408df2b0* elem2 = (Struct_1408df2b0*)(*reinterpret_cast<char**>((void**)&this->goalArray) + offset);
                         if (CombatPathBuilder_FindCloseLocation(((uint64_t*)state)[0x2C], elem2, elem2->unk30, &tmp) &&
                             BSPathingLocation_GetFastNavMeshTriLocation(reinterpret_cast<unsigned*>(&tmp), reinterpret_cast<long long*>(&item))) {
-                            float arg3 = *reinterpret_cast<float*>(*reinterpret_cast<char**>((void**)&this->goalArray) + offset + 0x38);
-                            (*reinterpret_cast<void(__fastcall**)(uint64_t*, Entry32*, float)>(*(uint64_t*)state + 0x18))((uint64_t*)state, &item, arg3);
+                            float goalCost = *reinterpret_cast<float*>(*reinterpret_cast<char**>((void**)&this->goalArray) + offset + 0x38);
+                            (*reinterpret_cast<void(__fastcall**)(uint64_t*, Entry32*, float)>(*(uint64_t*)state + 0x18))((uint64_t*)state, &item, goalCost);
                         }
                     }
                 }

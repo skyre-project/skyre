@@ -64,7 +64,7 @@ struct Main : public BSTEventSinkT<PositionPlayerEvent>, public BSTEventSinkT<BS
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD Main* Construct(long long hwnd /* src: GUESS (medium) */, long long hInstance /* src: GUESS (medium) */);           // sub_1406514e0
-    SKD_METHOD unsigned int Init(Opaque_140655580_a2* a2); // sub_140655580
+    SKD_METHOD unsigned int Init(Opaque_140655580_a2* sceneRoot /* src: GUESS (medium) */); // sub_140655580
     SKD_METHOD long long DrawWorld(unsigned flags /* src: GUESS (low) */, unsigned unused, int extra /* src: GUESS (low) */);             // sub_140656d10
     SKD_METHOD __int64 DrawWorldStandard(unsigned int target, unsigned char isMainMenuOpen);     // sub_140656e60
     SKD_METHOD short OnIdle();                          // sub_140658870
@@ -72,7 +72,7 @@ struct Main : public BSTEventSinkT<PositionPlayerEvent>, public BSTEventSinkT<BS
     SKD_METHOD void UpdateNonRenderSafeAITasks();       // sub_14065b1f0
     SKD_METHOD long long SetActive(unsigned char activeFlag /* src: GUESS (medium) */); // sub_14065c310
     SKD_METHOD char IsRoomVisible(char* apRoom /* name src: FO4_PDB */); // sub_14065c910
-    SKD_METHOD Main* DeletingDtor(unsigned int a2);             // sub_140661e20
+    SKD_METHOD Main* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);             // sub_140661e20
     SKD_METHOD long long OnIdle_UpdateProcessLists(void* unused__p); // sub_140659e50
     SKD_METHOD Sun* DrawWorld_Init();                   // sub_140657c90
     SKD_METHOD int Swap();                              // sub_1406565b0

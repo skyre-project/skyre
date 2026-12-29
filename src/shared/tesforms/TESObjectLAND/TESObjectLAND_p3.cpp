@@ -732,6 +732,7 @@ TESLandTexture* TESObjectLAND::GetMainTexture(unsigned char quadrant /* src: GUE
 }
 
 // sub_1402aafe0  name: TESObjectLAND::AdjustTextureArrays  // src: FO4_PDB (TESObjectLAND::AdjustTextureArrays, Diaphora partial match (Same rare constant, ratio 0.466) below 0.7, agrees with candidate rank 1+Haiku, and the LE name triangle closes (SE -> LE -> FO4 by Bethesda name))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402aafe0 -- per-block (4 blocks) post-processing of the grid object's weight tables (object +0x40):
 // prune slots whose summed byte weights (x1/255) average under 0.001, compact empty slots via sub_1402b5d50,
 // accumulate per-slot float totals into a temp heap buffer, then swap the dominant slot into slot 0 and
@@ -746,39 +747,39 @@ void TESObjectLAND::AdjustTextureArrays() {
     long long dataOffset = 0x4890;  // src: GUESS (low)
     long long slotPtrOffset = 0x48b0;  // src: GUESS (low) (first slot pointer)
     do {
-        unsigned short v6 = 0;
-        long long v7 = 0;
+        unsigned short slotCounter = 0;
+        long long slotIndex = 0;
         do {
-            char* v8 = (char*)this->loadedData;
-            if (*(long long*)(slotPtrOffset + v8 + 8 * v7)) {
-                float v9 = 0.0f;
-                if (v8) {
+            char* loadedBlock = (char*)this->loadedData;
+            if (*(long long*)(slotPtrOffset + loadedBlock + 8 * slotIndex)) {
+                float weightSum = 0.0f;
+                if (loadedBlock) {
                     for (unsigned short i = 0; i < 0x121u; ++i) {
-                        float v11 = (float)*(unsigned char*)(v8 + 6 * (weightOffset + i + 0x308LL) + v7) * 0.0039215689f;
-                        v9 = v9 + v11;
+                        float weight = (float)*(unsigned char*)(loadedBlock + 6 * (weightOffset + i + 0x308LL) + slotIndex) * 0.0039215689f;
+                        weightSum = weightSum + weight;
                     }
                 }
-                if ((float)(v9 * 0.0034602077f) < 0.001f)
-                    *(long long*)(v8 + slotOffset + 8 * v7 + 0x48b0) = 0;
+                if ((float)(weightSum * 0.0034602077f) < 0.001f)
+                    *(long long*)(loadedBlock + slotOffset + 8 * slotIndex + 0x48b0) = 0;
             }
-            ++v6;
-            ++v7;
-        } while (v6 < 5u);
+            ++slotCounter;
+            ++slotIndex;
+        } while (slotCounter < 5u);
 
-        unsigned short v12 = 0;
-        char* v13 = (char*)this->loadedData;
+        unsigned short compactIndex = 0;
+        char* currentBlock = (char*)this->loadedData;
         unsigned short activeSlots = 5;  // src: GUESS (medium) (slot count, shrinks as empties compact)
         do {
-            long long j = slotBase + v12;
-            while (!*(long long*)(v13 + 8 * j + 0x48b0)) {
-                if (v12 >= activeSlots)
+            long long j = slotBase + compactIndex;
+            while (!*(long long*)(currentBlock + 8 * j + 0x48b0)) {
+                if (compactIndex >= activeSlots)
                     break;
-                TESObjectLAND_RemoveTextureFromArrays(block, v12, v13);
-                v13 = (char*)this->loadedData;
+                TESObjectLAND_RemoveTextureFromArrays(block, compactIndex, currentBlock);
+                currentBlock = (char*)this->loadedData;
                 --activeSlots;
             }
-            ++v12;
-        } while (v12 < activeSlots);
+            ++compactIndex;
+        } while (compactIndex < activeSlots);
 
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -786,74 +787,74 @@ void TESObjectLAND::AdjustTextureArrays() {
         float* sums = (float*)allocHeap->Allocate(4LL * activeSlots + 4, 8);  // src: GUESS (medium) (per-slot float totals)
         memset(sums, 0, 4LL * activeSlots + 4);
         for (unsigned short k = 0; k < 0x121u; ++k) {
-            float v19 = 0.0f;
-            unsigned short v20 = 0;
+            float texelTotal = 0.0f;
+            unsigned short innerSlot = 0;
             if (activeSlots) {
-                long long v21 = 0;
-                float* v22 = sums;
+                long long channelIndex = 0;
+                float* sumCursor = sums;
                 do {
-                    float v23 = 0.0f;
-                    if (v20 < 5u) {
-                        char* v24 = (char*)this->loadedData;
-                        if (v24)
-                            v23 = (float)*(unsigned char*)(v24 + 6 * (weightOffset + k + 0x308LL) + v21) * 0.0039215689f;
+                    float slotWeight = 0.0f;
+                    if (innerSlot < 5u) {
+                        char* landBlock = (char*)this->loadedData;
+                        if (landBlock)
+                            slotWeight = (float)*(unsigned char*)(landBlock + 6 * (weightOffset + k + 0x308LL) + channelIndex) * 0.0039215689f;
                     }
-                    v19 = v19 + v23;
-                    ++v20;
-                    ++v21;
-                    *v22 = v23 + *v22;
-                    ++v22;
-                } while (v20 < activeSlots);
+                    texelTotal = texelTotal + slotWeight;
+                    ++innerSlot;
+                    ++channelIndex;
+                    *sumCursor = slotWeight + *sumCursor;
+                    ++sumCursor;
+                } while (innerSlot < activeSlots);
             }
-            if (!(v19 >= 1.0f))
-                sums[activeSlots] = (1.0f - v19) + sums[activeSlots];
+            if (!(texelTotal >= 1.0f))
+                sums[activeSlots] = (1.0f - texelTotal) + sums[activeSlots];
         }
-        float v26 = sums[activeSlots];
-        unsigned short v27 = 0;
-        s64 v28 = slotBase;
-        unsigned short v29 = 0xFFFF;
+        float bestSum = sums[activeSlots];
+        unsigned short scanIndex = 0;
+        s64 savedSlotBase = slotBase;
+        unsigned short prevBestSlot = 0xFFFF;
         unsigned short bestSlot = 0;  // src: GUESS (medium) (index of dominant slot)
-        long long v34 = dataOffset;
+        long long startOffset = dataOffset;
         if (activeSlots) {
             do {
-                float v30 = sums[v27];
-                bestSlot = v27;
-                bool v32 = !(v30 > v26);
-                float v33 = v32 ? v26 : v30;
-                if (v32)
-                    bestSlot = v29;
-                ++v27;
-                v29 = bestSlot;
-                v26 = v33;
-            } while (v27 < activeSlots);
+                float candidateSum = sums[scanIndex];
+                bestSlot = scanIndex;
+                bool isNotBetter = !(candidateSum > bestSum);
+                float newBestSum = isNotBetter ? bestSum : candidateSum;
+                if (isNotBetter)
+                    bestSlot = prevBestSlot;
+                ++scanIndex;
+                prevBestSlot = bestSlot;
+                bestSum = newBestSum;
+            } while (scanIndex < activeSlots);
             if (bestSlot != 0xFFFF && bestSlot < 5u) {
-                char* v35 = (char*)this->loadedData;
-                if (v35) {
-                    long long v36 = *(long long*)(dataOffset + v35);
-                    s64 v37 = tableOffset;
-                    long long v38 = bestSlot + slotBase;
-                    long long v39 = 0;
-                    *(long long*)(dataOffset + v35) = *(long long*)(v35 + 8 * v38 + 0x48b0);
-                    unsigned short v40 = 0;
-                    *(long long*)((char*)this->loadedData + 8 * v38 + 0x48b0) = v36;
+                char* swapBlock = (char*)this->loadedData;
+                if (swapBlock) {
+                    long long displacedSlot = *(long long*)(dataOffset + swapBlock);
+                    s64 tableCursor = tableOffset;
+                    long long absoluteSlot = bestSlot + slotBase;
+                    long long weightIndex = 0;
+                    *(long long*)(dataOffset + swapBlock) = *(long long*)(swapBlock + 8 * absoluteSlot + 0x48b0);
+                    unsigned short texelIndex = 0;
+                    *(long long*)((char*)this->loadedData + 8 * absoluteSlot + 0x48b0) = displacedSlot;
                     do {
-                        float v41 = 0.0f;
+                        float totalWeight = 0.0f;
                         for (unsigned short m = 0; m < 5u; ++m) {
-                            float v43 = 0.0f;
-                            char* v44 = (char*)this->loadedData;
-                            if (v44)
-                                v43 = (float)*(unsigned char*)(m + v44 + 6 * (weightOffset + v39 + 0x308)) * 0.0039215689f;
-                            v41 = v41 + v43;
+                            float sampleWeight = 0.0f;
+                            char* sampleBlock = (char*)this->loadedData;
+                            if (sampleBlock)
+                                sampleWeight = (float)*(unsigned char*)(m + sampleBlock + 6 * (weightOffset + weightIndex + 0x308)) * 0.0039215689f;
+                            totalWeight = totalWeight + sampleWeight;
                         }
-                        long long v45 = bestSlot + v37;
-                        ++v40;
-                        ++v39;
-                        v37 += 6;
-                        float r = 1.0f - v41;
+                        long long destOffset = bestSlot + tableCursor;
+                        ++texelIndex;
+                        ++weightIndex;
+                        tableCursor += 6;
+                        float r = 1.0f - totalWeight;
                         float rr = (r > 0.0f) ? r : 0.0f;
-                        *(unsigned char*)(v45 + (char*)this->loadedData) = (unsigned char)(int)(rr * 255.0f);
-                    } while (v40 < 0x121u);
-                    v28 = slotBase;
+                        *(unsigned char*)(destOffset + (char*)this->loadedData) = (unsigned char)(int)(rr * 255.0f);
+                    } while (texelIndex < 0x121u);
+                    savedSlotBase = slotBase;
                 }
             }
         }
@@ -863,15 +864,16 @@ void TESObjectLAND::AdjustTextureArrays() {
         freeHeap->Deallocate((unsigned long long)sums);  // src: GUESS (low)
         slotPtrOffset += 0x30;
         tableOffset += 0x6c6;
-        dataOffset = v34 + 8;
+        dataOffset = startOffset + 8;
         ++block;
-        slotBase = v28 + 6;
+        slotBase = savedSlotBase + 6;
         slotOffset += 0x30;
         weightOffset += 0x121;
     } while (block < 4u);
 }
 
 // sub_1402ab6c0  name: TESObjectLAND::AddTexturePercent  // src: FO4_PDB (?AddTexturePercent@TESObjectLAND@@QEAAXEGPEAVTESLandTexture@@M@Z, matched within its source file (tools: small pool), confidence: medium: score 13.1, gap 12.4)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402ab6c0: blends and normalizes land texture alpha layer weights for a cell quadrant and vertex index
 void TESObjectLAND::AddTexturePercent(unsigned char quadrant /* src: GUESS (medium) */, unsigned short vertexIndex /* src: GUESS (medium) */, Opaque_1402ab6c0_texture* texture /* src: GUESS (medium) */, float weight /* src: GUESS (medium) */) {
     SKD_FN(1402ab6c0);
@@ -944,10 +946,10 @@ void TESObjectLAND::AddTexturePercent(unsigned char quadrant /* src: GUESS (medi
 
     // Renormalize the six layer weights so they sum to at most 0xFF.
     LandData* cur /* src: GUESS (high) */ = (LandData*)this->loadedData;
-    unsigned int b0 /* src: GUESS (medium) */ = cur->alphas[quadrant][vertexIndex][0];
-    unsigned int sum /* src: GUESS (high) */ = b0 + cur->alphas[quadrant][vertexIndex][1] + cur->alphas[quadrant][vertexIndex][2] + cur->alphas[quadrant][vertexIndex][3] + cur->alphas[quadrant][vertexIndex][4] + cur->alphas[quadrant][vertexIndex][5];
+    unsigned int firstAlpha /* src: GUESS (medium) */ = cur->alphas[quadrant][vertexIndex][0];
+    unsigned int sum /* src: GUESS (high) */ = firstAlpha + cur->alphas[quadrant][vertexIndex][1] + cur->alphas[quadrant][vertexIndex][2] + cur->alphas[quadrant][vertexIndex][3] + cur->alphas[quadrant][vertexIndex][4] + cur->alphas[quadrant][vertexIndex][5];
     if (sum > 0xFFu) {
-        cur->alphas[quadrant][vertexIndex][0] = (b0 * 0xFFu) / sum;
+        cur->alphas[quadrant][vertexIndex][0] = (firstAlpha * 0xFFu) / sum;
         ((LandData*)this->loadedData)->alphas[quadrant][vertexIndex][1] = (((LandData*)this->loadedData)->alphas[quadrant][vertexIndex][1] * 0xFFu) / sum;
         ((LandData*)this->loadedData)->alphas[quadrant][vertexIndex][2] = (((LandData*)this->loadedData)->alphas[quadrant][vertexIndex][2] * 0xFFu) / sum;
         ((LandData*)this->loadedData)->alphas[quadrant][vertexIndex][3] = (((LandData*)this->loadedData)->alphas[quadrant][vertexIndex][3] * 0xFFu) / sum;
@@ -1414,6 +1416,7 @@ LandTextureLayerData* TESObjectLAND::GetPooledLoadedData() {
 }
 
 // sub_1402b3000  name: TESObjectLAND::MergeMatchingTextures  // src: FO4_PDB (?MergeMatchingTextures@TESObjectLAND@@SAXPEAVTESLandTexture@@PEAPEAV2@QEAY0BCB@E@Z, matched within its source file (tools: small pool), confidence: medium: score 15.9, gap 15.8)
+// locals: src: GUESS (confidence: low) (named from their use)
 // static
 void TESObjectLAND::MergeMatchingTextures(TESLandTexture* self, TESLandTexture** textures /* src: GUESS (low) */, uint8_t (*weights)[0x121] /* src: GUESS (low) */) {
     SKD_FN(1402b3000);
@@ -1462,20 +1465,20 @@ void TESObjectLAND::MergeMatchingTextures(TESLandTexture* self, TESLandTexture**
     }
 
     for (int64_t v = 0; v < 0x121; ++v) {
-        int w5 = weights[5][v];  // src: GUESS (low)
-        weights[6][v] = w5;
-        int w4 = weights[4][v];  // src: GUESS (low)
-        weights[5][v] = w4;
-        int w3 = weights[3][v];  // src: GUESS (low)
-        weights[4][v] = w3;
-        int w2 = weights[2][v];  // src: GUESS (low)
-        weights[3][v] = w2;
-        int w1 = weights[1][v];  // src: GUESS (low)
-        weights[2][v] = w1;
-        int w0 = weights[0][v];  // src: GUESS (low)
-        weights[1][v] = w0;
+        int fifthWeight = weights[5][v];  // src: GUESS (low)
+        weights[6][v] = fifthWeight;
+        int fourthWeight = weights[4][v];  // src: GUESS (low)
+        weights[5][v] = fourthWeight;
+        int thirdWeight = weights[3][v];  // src: GUESS (low)
+        weights[4][v] = thirdWeight;
+        int secondWeight = weights[2][v];  // src: GUESS (low)
+        weights[3][v] = secondWeight;
+        int firstWeight = weights[1][v];  // src: GUESS (low)
+        weights[2][v] = firstWeight;
+        int baseWeight = weights[0][v];  // src: GUESS (low)
+        weights[1][v] = baseWeight;
 
-        int rem = 0xFF - w0 - w1 - w2 - w3 - w4 - w5;  // src: GUESS (low)
+        int rem = 0xFF - baseWeight - firstWeight - secondWeight - thirdWeight - fourthWeight - fifthWeight;  // src: GUESS (low)
         if (rem < 0)
             rem = 0;
         uint8_t res = rem;  // src: GUESS (low)
@@ -1598,16 +1601,16 @@ void TESObjectLAND::RemoveTextureFromArrays(unsigned char group /* src: GUESS (l
 }
 
 // sub_1402aad90  name: TESObjectLAND::FindFreeLayerSlot  // src: GUESS (confidence: medium) (scans a 0x30-byte table in loadedData for a null slot, returns index or -1)
-// sub_1402aad90: find free slot (0..4) in a2-th 0x30-byte table at *(this+0x40)+0x48b0
-unsigned int TESObjectLAND::FindFreeLayerSlot(uint8_t a2) {
+// sub_1402aad90: find free slot (0..4) in quadrant-th 0x30-byte table at *(this+0x40)+0x48b0
+unsigned int TESObjectLAND::FindFreeLayerSlot(uint8_t quadrant /* src: GUESS (medium) */) {
     SKD_FN(1402aad90);
-    if (a2 >= 4u)
+    if (quadrant >= 4u)
         return 0xFFFFFFFFu;
     LandTextureLayerData* layerData = this->loadedData;  // src: GUESS (confidence: high)
     if (!layerData)
         return 0xFFFFFFFFu;
     unsigned int result = 0;
-    for (uint64_t* i = (uint64_t*)((char*)&layerData->quadLayerTextures[0] + 0x30ull * a2); *i; ++i) {
+    for (uint64_t* i = (uint64_t*)((char*)&layerData->quadLayerTextures[0] + 0x30ull * quadrant); *i; ++i) {
         ++result;
         if (result >= 5u)
             return 0xFFFFFFFFu;

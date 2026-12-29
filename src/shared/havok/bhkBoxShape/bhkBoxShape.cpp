@@ -175,7 +175,7 @@ void* bhkBoxShape::Destruct() {
 
 // sub_1410892c0  name: bhkBoxShape::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
 // sub_1410892c0: TLS-tagged scope; lazy-init MM alloc(0x28), init via vfunc+0x190, returns the new object.
-void* bhkBoxShape::CreateClone(__int64 arg2 /* src: GUESS (low) */) {
+void* bhkBoxShape::CreateClone(__int64 source /* src: GUESS (low) */) {
     SKD_FN(1410892c0);
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
     int* tagSlot = (int*)(((char**)__readgsqword(0x58))[tlsIndex] + 0x768);  // src: GUESS (medium)
@@ -190,24 +190,24 @@ void* bhkBoxShape::CreateClone(__int64 arg2 /* src: GUESS (low) */) {
     else
         clone = 0;
     SpinLock_Acquire();
-    this->CopyMembers(clone, (void*)arg2);
+    this->CopyMembers(clone, (void*)source);
     SpinLock_Release();
     return clone;  // src: GUESS (low)
 }
 
 // sub_141089390  name: bhkBoxShape::CopyMembers  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x32 of bhkShape; the LE vtable of the class has 50 slots, here 54; between two slots with known names the same number is open, and this is the function there)
-// sub_141089390: call vfunc+0x178 for a __m128 block, multiply it by broadcast float a3->0x68, then tail-call sub_141082e70.
-__int64 bhkBoxShape::CopyMembers(bhkBoxShape* ctx /* src: GUESS (low) */, __int64 a3 /* src: GUESS (low) */) {
+// sub_141089390: call vfunc+0x178 for a __m128 block, multiply it by broadcast float copySource->0x68, then tail-call sub_141082e70.
+__int64 bhkBoxShape::CopyMembers(bhkBoxShape* ctx /* src: GUESS (low) */, __int64 copySource /* src: GUESS (low) */) {
     SKD_FN(141089390);
     char flag;  // src: GUESS (low) out-param of the vfunc
     typedef __m128* (*VFn)(void*, char*);
     // vfunc slot 0x178 / 8 = 0x2F (Unk_2F in bhkShape_vtbl, signature unknown)
     __m128* block = (__m128*)this->CreateCinfo((bool*)&flag);  // src: GUESS (medium)
-    // broadcast the float at a3+0x68 into all four lanes
-    __m128 scale = _mm_shuffle_ps(_mm_load_ss(&((Struct_141089390_a3*)a3)->unk68),  // src: GUESS (low)
-                                  _mm_load_ss(&((Struct_141089390_a3*)a3)->unk68), 0);  // src: GUESS (medium)
+    // broadcast the float at copySource+0x68 into all four lanes
+    __m128 scale = _mm_shuffle_ps(_mm_load_ss(&((Struct_141089390_a3*)copySource)->unk68),  // src: GUESS (low)
+                                  _mm_load_ss(&((Struct_141089390_a3*)copySource)->unk68), 0);  // src: GUESS (medium)
     block[1] = _mm_mul_ps(scale, block[1]);
-    return bhkShape_CopyMembers(this, ctx, a3);
+    return bhkShape_CopyMembers(this, ctx, copySource);
 }
 
 // sub_1410893f0  name: bhkBoxShape::CreateCinfo  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2f of bhkSerializable; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
@@ -279,21 +279,21 @@ void* bhkBoxShape::LoadBinary(BSStream* stream /* src: GUESS (low) */) {
 
 // sub_141089770  name: bhkBoxShape::SaveBinary  // src: FNV_XBOX_PDB (vtable slot 0x1b of bhkBoxShape, by order between named slots)
 // body: MUDCRAB (unmapped/support/Obj1089770.cpp)
-void bhkBoxShape::SaveBinary_141089770(NiStream* a2) {
+void bhkBoxShape::SaveBinary_141089770(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(141089770);
     char outFlag;  // src: GUESS (low)
     // Unk_2F returns a block pointer and writes a flag through outFlag
     unsigned int* block = (unsigned int*)this->CreateCinfo((bool*)&outFlag);  // src: GUESS (low)
     // swap the block words to the stream's byte order when the flag at 0x20C is not 1
-    if (*((unsigned char*)a2 + 0x20C) != 1) {
+    if (*((unsigned char*)stream + 0x20C) != 1) {
         block[4] = _byteswap_ulong(block[4]);
         block[5] = _byteswap_ulong(block[5]);
         block[6] = _byteswap_ulong(block[6]);
         block[7] = _byteswap_ulong(block[7]);
     }
-    this->SaveBinary_141083c90(a2);
+    this->SaveBinary_141083c90(stream);
     // restore byte order after the base SaveBinary call
-    if (*((unsigned char*)a2 + 0x20C) != 1) {
+    if (*((unsigned char*)stream + 0x20C) != 1) {
         block[4] = _byteswap_ulong(block[4]);
         block[5] = _byteswap_ulong(block[5]);
         block[6] = _byteswap_ulong(block[6]);

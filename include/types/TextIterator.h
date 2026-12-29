@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct TextIterator {
-    SKD_METHOD int64_t* Construct_140e3ac60(int64_t a2, int a3); // sub_140e3ac60
+    SKD_METHOD int64_t* Construct_140e3ac60(int64_t styledText /* src: GUESS (medium) */, int charIndex /* src: GUESS (medium) */); // sub_140e3ac60
 };

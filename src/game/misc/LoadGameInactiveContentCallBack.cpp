@@ -242,10 +242,11 @@ void** LoadGameInactiveContentCallBack::Destruct() {
 }
 
 // sub_14062c7e0  name: LoadGameInactiveContentCallBack::Run  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IMessageBoxCallback; the name our header has for it from CommonLib; LE: operator())
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14062c7e0: handles missing content confirmation callback and prompt generation on save load
-void LoadGameInactiveContentCallBack::Run(uint8_t a2) {
+void LoadGameInactiveContentCallBack::Run(uint8_t buttonIndex /* src: GUESS (medium) */) {
     SKD_FN(14062c7e0);
-    if (a2 == 1) {
+    if (buttonIndex == 1) {
         if (pSaveLoadManager->mustResetBeforeContentChange) {
             // Reset the three cached string/array globals before rebuilding them from this.
             g_LoadGameDifferentLoadOrderCallBack_Run_int = 0;
@@ -313,33 +314,33 @@ void LoadGameInactiveContentCallBack::Run(uint8_t a2) {
             }
         }
     } else {
-        BSStringHolder s1;
-        sub_140630bb0(&this->inactiveContent, &s1, true);
-        BSStringHolder s2;
+        BSStringHolder contentList;
+        sub_140630bb0(&this->inactiveContent, &contentList, true);
+        BSStringHolder messageBuf;
         const char* dflt = str_Empty_19;
-        const char* p1 = dflt;
+        const char* promptBase = dflt;
         if (g_ReleaseCachedGlobalBuffer_data)
-            p1 = g_ReleaseCachedGlobalBuffer_data;
-        BSString_Append_497e0(&s2, p1);
-        BSString_Append_497e0(&s2, "\n\n");
-        const char* p2 = dflt;
-        if (s1.data)
-            p2 = s1.data;
-        BSString_Append_497e0(&s2, p2);
+            promptBase = g_ReleaseCachedGlobalBuffer_data;
+        BSString_Append_497e0(&messageBuf, promptBase);
+        BSString_Append_497e0(&messageBuf, "\n\n");
+        const char* listText = dflt;
+        if (contentList.data)
+            listText = contentList.data;
+        BSString_Append_497e0(&messageBuf, listText);
         if (this->missingContent.size > 0) {
-            sub_140630bb0(&this->missingContent, &s1, true);
-            const char* p3 = dflt;
-            if (s1.data)
-                p3 = s1.data;
-            BSString_Append_497e0(&s2, p3);
+            sub_140630bb0(&this->missingContent, &contentList, true);
+            const char* tailText = dflt;
+            if (contentList.data)
+                tailText = contentList.data;
+            BSString_Append_497e0(&messageBuf, tailText);
         }
-        BSString_Append_497e0(&s2, "\n");
+        BSString_Append_497e0(&messageBuf, "\n");
         if (g_ReleaseStaticGlobalBuffer_941e0_data)
             dflt = g_ReleaseStaticGlobalBuffer_941e0_data;
-        BSString_Append_497e0(&s2, dflt);
+        BSString_Append_497e0(&messageBuf, dflt);
 
         BSStringArray btns;
-        const char* b1 = sYes;
+        const char* yesLabel = sYes;
         {
             AllocFunctorScope func(&btns.data);
             uint32_t idx = BSTArrayBase_AddUninitialized(&btns.size, &func, btns.cap, 0x10);
@@ -347,10 +348,10 @@ void LoadGameInactiveContentCallBack::Run(uint8_t a2) {
                 BSStr* elem = (BSStr*)(btns.data)[idx].unk00;
                 elem->data = nullptr;
                 *(uint32_t*)&elem->len = 0;
-                BSString_Set_0d710(elem, b1, 0);
+                BSString_Set_0d710(elem, yesLabel, 0);
             }
         }
-        const char* b2 = sNo;
+        const char* noLabel = sNo;
         {
             AllocFunctorScope func(&btns.data);
             uint32_t idx = BSTArrayBase_AddUninitialized(&btns.size, &func, btns.cap, 0x10);
@@ -358,12 +359,12 @@ void LoadGameInactiveContentCallBack::Run(uint8_t a2) {
                 BSStr* elem = (BSStr*)(btns.data)[idx].unk00;
                 elem->data = nullptr;
                 *(uint32_t*)&elem->len = 0;
-                BSString_Set_0d710(elem, b2, 0);
+                BSString_Set_0d710(elem, noLabel, 0);
             }
         }
 
         SmartPtr cb(new CallbackObj((char*)this));
-        MessageBoxMenu_Create_62940((const char**)&s2, (char**)&cb.p, true, 0x19, 0xA, (char*)&btns.data);
+        MessageBoxMenu_Create_62940((const char**)&messageBuf, (char**)&cb.p, true, 0x19, 0xA, (char*)&btns.data);
     }
 }
 

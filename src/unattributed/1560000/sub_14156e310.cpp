@@ -17,7 +17,7 @@ struct Opaque_14156e310_input;
 extern "C" void* NiString_AllocateAndCopy(void* a);  // 14156e4f0
 extern "C" void NiString_Concatenate_6ca50(void* a, void* b);  // 14156ca50
 
-extern "C" char** sub_14156e310(char** out /* src: GUESS (medium) */, Opaque_14156e310_input* input /* src: GUESS (low) */, Struct_14156e310_a3* a3 /* src: GUESS (low) */) {
+extern "C" char** sub_14156e310(char** out /* src: GUESS (medium) */, Opaque_14156e310_input* input /* src: GUESS (low) */, Struct_14156e310_a3* suffixHolder /* src: GUESS (low) */) {
     try {
         char* str = (char*)NiString_AllocateAndCopy(input);  // src: GUESS (medium)
         *out = str;
@@ -29,7 +29,7 @@ extern "C" char** sub_14156e310(char** out /* src: GUESS (medium) */, Opaque_141
             } while (str[len]);
             *(unsigned long long*)(str - 8) = len;
         }
-        NiString_Concatenate_6ca50(out, a3->unk00);  // src: GUESS (low)
+        NiString_Concatenate_6ca50(out, suffixHolder->unk00);  // src: GUESS (low)
     } catch (...) {
         throw;
     }

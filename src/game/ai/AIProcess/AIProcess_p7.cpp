@@ -1269,6 +1269,7 @@ void AIProcess::ProcessMountHorse_High(Actor* actor /* src: GUESS (high) */, Act
 }
 
 // sub_1407170b0  name: AIProcess::UpdateMountPathPackage  // src: GUESS (confidence: low) (gets mount via GetMount, builds path package nodes with flags, else clears procedure via AddToProced)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407170b0: updates or creates actor package / location procedure state
 void AIProcess::UpdateMountPathPackage(Actor* actor /* src: GUESS (high) */) {
     SKD_FN(1407170b0);
@@ -1313,9 +1314,9 @@ void AIProcess::UpdateMountPathPackage(Actor* actor /* src: GUESS (high) */) {
                         ((Struct_1407170b0_p_3*)pkgNode.p)->unk100 = *((TESObjectREFR*)mountRef.p)->GetHandle(&tmp1);
                         ((Struct_1407170b0_p_3*)pkgNode.p)->unk128 = *targetRef->GetHandle(&tmp2);
                         ((Struct_1407170b0_p_3*)pkgNode.p)->unk138 = pathFlags;
-                        float f50 = targetRef->data.angle.z;
+                        float heading = targetRef->data.angle.z;
                         ((Struct_1407170b0_p_3*)pkgNode.p)->unk83 = (((Struct_1407170b0_p_3*)pkgNode.p)->unk83 & 0xF7u) | 4u;
-                        ((Struct_1407170b0_p_3*)pkgNode.p)->unk48 = f50;
+                        ((Struct_1407170b0_p_3*)pkgNode.p)->unk48 = heading;
                         ((Struct_1407170b0_p_3*)pkgNode.p)->unk54 = 0;
                         {
                             NiPtr pkgRef(pkgNode.p);  // src: GUESS (low)
@@ -2055,6 +2056,7 @@ void AIProcess::UpdateAnimGraphEventTimeout(Actor* target /* src: GUESS (medium)
 }
 
 // sub_14072b3f0  name: AIProcess::SetupCharacterControllerForSitSleep  // src: LE_MAP (?SetupCharacterControllerForSitSleep@AIProcess@@AAEXAAVActor@@PAVTESObjectREFR@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14072b3f0 -- apply "wear/attach" state to the 3D node of obj (this->+8 = owner state).  Works out the
 // target form (form of type 0x3e, with bit 1 of +0x204) and the model flags, computes the u16 variant key (from
 // sub_140690be0(obj) or from the target's tint list via sub_1410520c0(..,6)), notifies the manager at
@@ -2064,20 +2066,20 @@ void AIProcess::SetupCharacterControllerForSitSleep(TESObjectREFR* obj /* src: G
     SKD_FN(14072b3f0);
     if (this->middleHigh == nullptr) return;
     Opaque_14072b3f0_null13* null13 = 0;
-    unsigned u12 = 0;
+    unsigned baseKey = 0;
     unsigned char wornFlag;  // src: GUESS (low) -- form is an actor character with bit 1 set
     bool targetOk;  // src: GUESS (low) -- form present and sub_1407361e0 accepts obj
     if (form == 0) {
         wornFlag = 0;
         goto L4e2;
     } else {
-        char* p7 = 0;
-        if ((form->formType) == FormType::kActorCharacter) p7 = (char*)form;
-        if (p7 == 0) {
+        char* characterBody = 0;
+        if ((form->formType) == FormType::kActorCharacter) characterBody = (char*)form;
+        if (characterBody == 0) {
             wornFlag = 0;
             goto L4e2;
         }
-        unsigned u = ((Struct_14072b3f0_p7*)p7)->unk204 >> 1;
+        unsigned u = ((Struct_14072b3f0_p7*)characterBody)->unk204 >> 1;
         wornFlag = u & 1;
         if ((u & 1) == 0) goto L4e2;
         targetOk = false;
@@ -2095,8 +2097,8 @@ L45d:
         if (this->middleHigh == nullptr) return;
         if (form == 0) return;
         char c = TESObjectREFR_IsFurniture_ffa60(form);
-        BSFadeNode* u5 = (BSFadeNode*)((TESObjectREFR*)form)->Get3D2();  // class: RECORDED (receiver seen in the original game)
-        if (c == 0 && sub_14026eb30(u5, flags) == 0) return;
+        BSFadeNode* formNode = (BSFadeNode*)((TESObjectREFR*)form)->Get3D2();  // class: RECORDED (receiver seen in the original game)
+        if (c == 0 && sub_14026eb30(formNode, flags) == 0) return;
     }
     char altPath = sub_14060e990(0);  // src: GUESS (low) -- selects the two manager code paths
     struct {
@@ -2108,32 +2110,32 @@ L45d:
         cellWorld = 0;
     else
         cellWorld = (bhkWorld*)TESObjectCELL_GetbhkWorld(obj->parentCell);  // src: GUESS (low)
-    char* p7 = 0;
+    char* characterBody = 0;
     if (this->middleHigh != nullptr) {
         bhkCharacterController* s = (bhkCharacterController*)(this->middleHigh->charController);
-        if (s != 0) p7 = (char*)s->GetBodyImpl();
+        if (s != 0) characterBody = (char*)s->GetBodyImpl();
     }
-    char t54[4];
-    unsigned variantKey = ((Struct_14018c870*)(Actor_GetCollisionFilter(obj, t54)))->unk02;  // src: GUESS (medium) -- u16 variant key
+    char filterBuffer[4];
+    unsigned variantKey = ((Struct_14018c870*)(Actor_GetCollisionFilter(obj, filterBuffer)))->unk02;  // src: GUESS (medium) -- u16 variant key
     if (wornFlag == 0) {
         if (targetOk && (long long)((TESObjectREFR*)form)->Get3D2() != 0) {  // class: RECORDED (receiver seen in the original game)
-            BSFadeNode* u5 = (BSFadeNode*)((TESObjectREFR*)form)->Get3D2();  // class: RECORDED (receiver seen in the original game)
-            Struct_14072b3f0_l6* l6 = (Struct_14072b3f0_l6*)sub_1410520c0(u5, 6);
-            if (l6 != 0) {
-                long long* p11 = (long long*)l6->unk20;
-                if (p11 != 0) {
+            BSFadeNode* formNode = (BSFadeNode*)((TESObjectREFR*)form)->Get3D2();  // class: RECORDED (receiver seen in the original game)
+            Struct_14072b3f0_l6* bodyObject = (Struct_14072b3f0_l6*)sub_1410520c0(formNode, 6);
+            if (bodyObject != 0) {
+                long long* shapeObject = (long long*)bodyObject->unk20;
+                if (shapeObject != 0) {
                     bool found = false;
-                    for (Struct_14072b3f0_e* e = (Struct_14072b3f0_e*)((long long*)((NiObject*)p11)->GetRTTI()); e != 0; e = (Struct_14072b3f0_e*)e->unk08) {  // class: GUESS (confidence: medium) (read, not recorded)
+                    for (Struct_14072b3f0_e* e = (Struct_14072b3f0_e*)((long long*)((NiObject*)shapeObject)->GetRTTI()); e != 0; e = (Struct_14072b3f0_e*)e->unk08) {  // class: GUESS (confidence: medium) (read, not recorded)
                         if ((char*)e == bhkRigidBody_ms_RTTI) {
                             found = true;
                             break;
                         }
                     }
-                    Struct_14072b3f0_p9* p9 = 0;
-                    if (found) p9 = (Struct_14072b3f0_p9*)p11;
-                    if (p9 != 0) {
-                        long long l6b = p9->unk10;
-                        variantKey = u12;
+                    Struct_14072b3f0_p9* rigidBody = 0;
+                    if (found) rigidBody = (Struct_14072b3f0_p9*)shapeObject;
+                    if (rigidBody != 0) {
+                        long long l6b = rigidBody->unk10;
+                        variantKey = baseKey;
                         if (l6b != 0 && l6b != -0x20) variantKey = ((Struct_14072b3f0_l6b*)l6b)->unk4C;
                         variantKey = variantKey >> 0x10;
                     }
@@ -2141,9 +2143,9 @@ L45d:
             }
         }
     } else {
-        char* p11 = 0;
-        if ((form->formType) == FormType::kActorCharacter) p11 = (char*)form;
-        variantKey = ((Struct_14018c870*)(Actor_GetCollisionFilter(p11, t54)))->unk02;
+        char* shapeObject = 0;
+        if ((form->formType) == FormType::kActorCharacter) shapeObject = (char*)form;
+        variantKey = ((Struct_14018c870*)(Actor_GetCollisionFilter(shapeObject, filterBuffer)))->unk02;
     }
     if (node != 0) RagdollFurnitureListener_AddListenerToScene(g_pRagdollFurnitureListener, node);
     rec.a = 0;
@@ -2153,34 +2155,34 @@ L45d:
         TaskQueueInterface_QueueHavokMotionChange(TaskQueueInterface_pInstance, node, 4, 0);  // retail r9d = 0
     else
         bhkWorld_SetMotion(node, 4, 1, 0, 1);
-    if (p7 == 0 || ((Struct_14072b3f0_p7*)p7)->unk18 == 0) {
+    if (characterBody == 0 || ((Struct_14072b3f0_p7*)characterBody)->unk18 == 0) {
     L6cd:
         if (altPath != 0) {
             bhkUtilFunctions::SetLayerAndGroup(node, 0x21, variantKey);
             goto L70e;
         }
     } else {
-        char* l6 = (char*)((Struct_14072b3f0_p7*)p7)->unk18;
-        long long l10 = (long long)((bhkWorldObject*)l6)->referencedObject;
-        if (l10 != 0 && l10 != -0x20) u12 = ((Struct_14072b3f0_l6b*)l10)->unk4C;
-        unsigned u1 = u12 | 0x8000;
-        if ((u12 & 0x7f) != 0x1e) u1 = u12;
+        char* bodyObject = (char*)((Struct_14072b3f0_p7*)characterBody)->unk18;
+        long long layerRecord = (long long)((bhkWorldObject*)bodyObject)->referencedObject;
+        if (layerRecord != 0 && layerRecord != -0x20) baseKey = ((Struct_14072b3f0_l6b*)layerRecord)->unk4C;
+        unsigned filterKey = baseKey | 0x8000;
+        if ((baseKey & 0x7f) != 0x1e) filterKey = baseKey;
         if (altPath != 0) {
-            HavokCollidableRecord* l10p = (HavokCollidableRecord*)bhkWorldObject_GetCollidable(l6);
-            if (l10p != 0) l10p->collisionFilterInfo = u1;
-            bhkWorldObject_UpdateCFilter(l6);
+            HavokCollidableRecord* l10p = (HavokCollidableRecord*)bhkWorldObject_GetCollidable(bodyObject);
+            if (l10p != 0) l10p->collisionFilterInfo = filterKey;
+            bhkWorldObject_UpdateCFilter(bodyObject);
             goto L6cd;
         }
-        TaskQueueInterface_QueueHavokCollisionFilterChange(TaskQueueInterface_pInstance, l6, u1);
+        TaskQueueInterface_QueueHavokCollisionFilterChange(TaskQueueInterface_pInstance, bodyObject, filterKey);
     }
     TaskQueueInterface_QueueHavokCollisionLayerGroupChange(TaskQueueInterface_pInstance, node, 0x21, variantKey);
 L70e:
     TaskQueueInterface_QueueHavokAdd(TaskQueueInterface_pInstance, node, cellWorld, 0);  // src: GUESS (low)
     if (Actor_IsLimbGone(obj, 1) != 0) {
-        BSFadeNode* p13 = (BSFadeNode*)null13;  // src: GUESS (confidence: medium) (read off the code: p13 -> BSFadeNode)
-        if (this->middleHigh != nullptr) p13 = (BSFadeNode*)this->middleHigh->damageRootNode[1];
-        TaskQueueInterface_QueueHavokMotionChange(TaskQueueInterface_pInstance, p13, 1, 1);
-        TaskQueueInterface_QueueReferenceTask_0x23(TaskQueueInterface_pInstance, p13, 0x20);
+        BSFadeNode* limbNode = (BSFadeNode*)null13;  // src: GUESS (confidence: medium) (read off the code: limbNode -> BSFadeNode)
+        if (this->middleHigh != nullptr) limbNode = (BSFadeNode*)this->middleHigh->damageRootNode[1];
+        TaskQueueInterface_QueueHavokMotionChange(TaskQueueInterface_pInstance, limbNode, 1, 1);
+        TaskQueueInterface_QueueReferenceTask_0x23(TaskQueueInterface_pInstance, limbNode, 0x20);
     }
 }
 
@@ -2282,25 +2284,25 @@ void AIProcess::ProcessBuyObject_MiddleHigh(Actor* actor /* src: GUESS (high) */
 // sub_140732460  name: AIProcess::ProcessDialogue_MiddleHigh  // src: LE_MAP (?ProcessDialogue_MiddleHigh@AIProcess@@AAEXPAVActor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140732460 - per-actor target tracking update.
 // Looks up the tracked handle at a1+0x114. If it matches the current handle id, either calls
-// a2's vfuncs (0x6d0/0x208) or, when the global flag is set, forwards the tracked position to
+// actor's vfuncs (0x6d0/0x208) or, when the global flag is set, forwards the tracked position to
 // sub_1406a5bf0. Otherwise resolves the owner (sub_1406e9a80), gets two refs and a float, and
 // decides between clearing the controller's +0xb2 flag or calling vfunc 0x6d0.
-void AIProcess::ProcessDialogue_MiddleHigh(Actor* a2) {
+void AIProcess::ProcessDialogue_MiddleHigh(Actor* actor /* src: GUESS (medium) */) {
     SKD_FN(140732460);
     Ref trackedRef;  // src: GUESS (medium) - handle stored at this+0x114
     ((void (*)(void*, void*))BSPointerHandleManagerInterface_GetSmartPointer)((void*)((long long)this + 0x114), &trackedRef.p);
 
     if (this->target == dword_143230774) {
         if (!((Struct_140732460_qword_1431DF408*)qword_1431DF408)->unkB1) {
-            ((long long (*)(long long))(*(const Actor_vtbl**)(a2))->EndDialogue)((long long)a2);
-            ((long long (*)(long long, bool, bool, int))(*(const Actor_vtbl**)(a2))->SetDialogueWithPlayer)((long long)a2, true, true, 0);
-        } else if (Actor_CanRotate(a2)) {
+            ((long long (*)(long long))(*(const Actor_vtbl**)(actor))->EndDialogue)((long long)actor);
+            ((long long (*)(long long, bool, bool, int))(*(const Actor_vtbl**)(actor))->SetDialogueWithPlayer)((long long)actor, true, true, 0);
+        } else if (Actor_CanRotate(actor)) {
             if (trackedRef.p) {
                 float pos[3];  // src: GUESS (medium) - tracked position copy
                 pos[0] = ((Struct_140732460_p*)trackedRef.p)->unk54;
                 pos[1] = ((Struct_140732460_p*)trackedRef.p)->unk58;
                 pos[2] = ((Struct_140732460_p*)trackedRef.p)->unk5C;
-                Actor_RequestRotate_a5bf0(a2, pos, kFloat_Neg1);
+                Actor_RequestRotate_a5bf0(actor, pos, kFloat_Neg1);
             }
         }
     } else {
@@ -2313,7 +2315,7 @@ void AIProcess::ProcessDialogue_MiddleHigh(Actor* a2) {
             Ref targetRef;  // src: GUESS (low)
             ((void (*)(long long, void*))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(DialoguePackage_GetActorStartedConversation((long long)owner, tmp2), &targetRef.p);
             float range = TESPackage_GetPackageRadiusActorToRefTarget(owner, targetRef.p, 0);  // src: GUESS (low)
-            BGSScene* scene = a2->GetCurrentScene();  // src: GUESS (medium) - current scene of a2
+            BGSScene* scene = actor->GetCurrentScene();  // src: GUESS (medium) - current scene of actor
             bool done = false;  // src: GUESS (medium) - set once the controller branch has run
             if (targetRef.p) {
                 Struct_140732460_otherData* targetData = ((Struct_140732460_p_2*)targetRef.p)->unkF8;  // src: GUESS (low)
@@ -2321,13 +2323,13 @@ void AIProcess::ProcessDialogue_MiddleHigh(Actor* a2) {
                     Struct_140732460_otherData* otherData = ((Struct_140732460_p_2*)otherRef.p)->unkF8;  // src: GUESS (low)
                     if (otherData) {
                         Struct_140732460_controller* controller;  // src: GUESS (low)
-                        if (targetRef.p == (long long)a2)
+                        if (targetRef.p == (long long)actor)
                             controller = otherData->unk20;
                         else
                             controller = targetData->unk20;
                         if (!controller || controller->unk24 == 0x1C) {
                             if (scene && scene->isPaused && !Actor_IsPathing(targetRef.p) &&
-                                ((float (*)(long long, TESObjectREFR*, int, int))TESObjectREFR_GetDistanceSqFromReference)(targetRef.p, a2, 0, 0) < range * range)
+                                ((float (*)(long long, TESObjectREFR*, int, int))TESObjectREFR_GetDistanceSqFromReference)(targetRef.p, actor, 0, 0) < range * range)
                                 scene->isPaused = 0;
                             done = true;
                         } else if (scene && *(char*)((long long)scene + 0xB5) && scene->isPaused) {
@@ -2337,7 +2339,7 @@ void AIProcess::ProcessDialogue_MiddleHigh(Actor* a2) {
                 }
             }
             if (!done)
-                ((long long (*)(long long))(*(const Actor_vtbl**)(a2))->EndDialogue)((long long)a2);
+                ((long long (*)(long long))(*(const Actor_vtbl**)(actor))->EndDialogue)((long long)actor);
         }
     }
 }

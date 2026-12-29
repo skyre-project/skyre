@@ -10,10 +10,10 @@ struct Opaque_1409fc3f0_arg2;
 extern "C" long long sub_1409da280(SkyrimVM* a, void* b);
 extern "C" SkyrimVM* DAT_1421a36e0;
 
-extern "C" long long sub_1409fc3f0(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, Opaque_1409fc3f0_arg2* arg2 /* src: GUESS (low) */, ActiveEffect* arg3 /* src: GUESS (low) */) {
+extern "C" long long sub_1409fc3f0(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, Opaque_1409fc3f0_arg2* arg2 /* src: GUESS (low) */, ActiveEffect* source /* src: GUESS (low) */) {
     void* owner = self->GetObjectHandlePolicy1();  // src: GUESS (medium) (returned object used as vcall receiver)
     SkyrimVM* globalObj = GameVM_pInstance;  // src: GUESS (medium) (global passed as first arg to tail call)
-    void* result = (*(void* (**)(void*, int, long long))(*(char**)owner + 0x20))(owner, 0x8E, (long long)arg3);  // src: GUESS (medium) (vcall result forwarded to tail call)
+    void* result = (*(void* (**)(void*, int, long long))(*(char**)owner + 0x20))(owner, 0x8E, (long long)source);  // src: GUESS (medium) (vcall result forwarded to tail call)
     // Tail call; sub_1409da280 is known as SkyrimVM::UnregisterEventKey (comment only).
     return sub_1409da280(globalObj, result);
 }

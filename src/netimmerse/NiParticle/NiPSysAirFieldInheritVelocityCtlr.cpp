@@ -168,10 +168,10 @@ L6:
 
 // sub_140fa4950  name: NiPSysAirFieldInheritVelocityCtlr::~NiPSysAirFieldInheritVelocityCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysAirFieldInheritVelocityCtlr, by order between named slots)
 // sub_140fa4950: scalar deleting-dtor shape: dtor via sub_140fa0ab0, free(this, 0x60) if flag bit0 set, return this.
-NiPSysAirFieldInheritVelocityCtlr* NiPSysAirFieldInheritVelocityCtlr::DeletingDtor(unsigned int a2) {
+NiPSysAirFieldInheritVelocityCtlr* NiPSysAirFieldInheritVelocityCtlr::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140fa4950);
     ((NiPSysModifierCtlr*)this)->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x60);
     return this;
 }

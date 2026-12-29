@@ -12,10 +12,10 @@ extern "C" bool Script_ParseParameters(void* params, const char* data, void* off
 extern "C" void sub_1407419c0(void* obj, bool flag);
 extern "C" PlayerCharacter* DAT_143230778;
 
-extern "C" bool sub_140364860(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* a3 /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* extra /* src: GUESS (low) */, unsigned* outOffset /* src: GUESS (low) */) {
+extern "C" bool sub_140364860(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* extra /* src: GUESS (low) */, unsigned* outOffset /* src: GUESS (low) */) {
     int outSlot[6];  // src: GUESS (low)
     outSlot[0] = 0;
-    bool ok = Script_ParseParameters(self, (char*)data, outOffset, a3, a4, script, ctx, outSlot);  // src: GUESS (low)
+    bool ok = Script_ParseParameters(self, (char*)data, outOffset, reference, secondRef, script, ctx, outSlot);  // src: GUESS (low)
     if (ok) {
         sub_1407419c0(g_pPlayer, outSlot[0] != 0);
         return true;

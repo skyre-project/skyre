@@ -28,14 +28,15 @@ extern "C" unsigned DAT_14369a278;
 extern "C" void* DAT_1431dfb70;
 extern "C" char DAT_14183e318[];
 
-extern "C" char sub_140358c70(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* form /* src: GUESS (high) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* a6 /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, int* offset /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" char sub_140358c70(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* form /* src: GUESS (high) */, TESObjectREFR* containerRef /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, int* offset /* src: GUESS (medium) */) {
     int iCount /* name src: FO4_PDB */;  // name was: lockLevel (GUESS medium) (parsed lock level, written to lock obj and logged)
     int extraCount;  // src: GUESS (low) (positive value triggers extra notify)
     if (!form)
         return 0;
     iCount = 0;
     extraCount = 0;
-    if (!Script_ParseParameters((char*)self, (char*)data, (unsigned*)offset, form, (long long)a4, a5, (long long)a6, &iCount, &extraCount))
+    if (!Script_ParseParameters((char*)self, (char*)data, (unsigned*)offset, form, (long long)containerRef, script, (long long)locals, &iCount, &extraCount))
         return 0;
     if (((unsigned char (*)(char*, int))TESObjectREFR_GetAction)((char*)form, 4))
         BGSOpenCloseForm_SetOpenState(form, 0, 1);

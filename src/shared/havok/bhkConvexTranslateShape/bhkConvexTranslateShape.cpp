@@ -423,6 +423,7 @@ void* bhkConvexTranslateShape::Clone(void* cloning /* src: GUESS (medium) */) {
 }
 
 // sub_1410ada00  name: bhkConvexTranslateShape::CreateCinfo  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2f of bhkSerializable; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Lazy-init getter for a1+0x18 (0x20-byte record), TLS tag 0x35 guarded at module TLS +0x768.
 long long bhkConvexTranslateShape::GetOrCreateTranslateRecord(bool* isNull /* src: GUESS (medium) */) {
     SKD_FN(1410ada00);
@@ -449,11 +450,11 @@ long long bhkConvexTranslateShape::GetOrCreateTranslateRecord(bool* isNull /* sr
         *(char**)&this->serializable = (char*)record;
         if (this->referencedObject) {
             bhkConvexShape_GetCinfo(this, (char*)record);
-            u64 field30 = 0;  // src: GUESS (low)
+            u64 refFieldValue = 0;  // src: GUESS (low)
             hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (low)
             if (refObj)
-                field30 = ((Struct_1410ada00_refObj*)refObj)->unk30;
-            record->unk08 = field30;
+                refFieldValue = ((Struct_1410ada00_refObj*)refObj)->unk30;
+            record->unk08 = refFieldValue;
             Struct_1410ada00_refObj2* refObj2 = (Struct_1410ada00_refObj2*)this->referencedObject;  // src: GUESS (low)
             const char* src = refObj2 ? (char*)&refObj2->unk40 : kVec4_Zero_copy2;  // src: GUESS (low)
             _mm_storeu_ps(&record->unk10, _mm_loadu_ps((const float*)src));
@@ -507,7 +508,7 @@ void bhkConvexTranslateShape::InitFromShapeInfo(char* shapeInfo /* src: GUESS (l
 
 // sub_1410add10  name: bhkConvexTranslateShape::CopyMembers  // src: LE_MAP (by vtable slot, confidence: high: slot 0x32 of bhkShape; 6 of 6 other sourced functions in this slot have the name)
 // sub_1410add10: fetch node via vfunc 0x178, optionally scale its xmm at +0x10 by a3->[0x68], relink ptr at +8, tail-call sub_141082e70.
-long long bhkConvexTranslateShape::GetCollisionBounds(bhkShape* arg2 /* src: GUESS (low) */, void* transform /* src: GUESS (low) */) {
+long long bhkConvexTranslateShape::GetCollisionBounds(bhkShape* targetShape /* src: GUESS (low) */, void* transform /* src: GUESS (low) */) {
     SKD_FN(1410add10);
     char outBuf;  // src: GUESS (low) out-param for vfunc 0x178
     Struct_1410add10_node* node = (Struct_1410add10_node*)this->CreateCinfo((bool*)&outBuf);  // src: GUESS (medium)
@@ -523,13 +524,13 @@ long long bhkConvexTranslateShape::GetCollisionBounds(bhkShape* arg2 /* src: GUE
     }
     if (child && !(*(bool (**)(void*, void*))(child->unk00)->unk1A8)(child, transform))
         goto L7;
-    return bhkShape_CopyMembers(this, arg2, transform);
+    return bhkShape_CopyMembers(this, targetShape, transform);
 L7: {
     // relink node->+8 to the child's +0x10 pointer after the child's virtual call
     Struct_1410ad740_subObj* relinked = (Struct_1410ad740_subObj*)(*(void* (**)(void*, void*))(child->unk00)->unkB8)(child, transform);  // src: GUESS (low)
     nodeAlias->unk08 = relinked->unk10;
 }
-    return bhkShape_CopyMembers(this, arg2, transform);
+    return bhkShape_CopyMembers(this, targetShape, transform);
 }
 
 // sub_1410addc0  name: bhkConvexTranslateShape::CanShare  // src: LE_MAP (by vtable slot, confidence: high: slot 0x35 of bhkShape; 4 of 4 other sourced functions in this slot have the name)

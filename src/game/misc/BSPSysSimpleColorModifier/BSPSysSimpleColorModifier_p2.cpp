@@ -84,6 +84,7 @@ struct NiParticlesData {
 }
 
 // sub_14157d420  name: BSPSysSimpleColorModifier::Update  // src: LE_MAP (by vtable slot, confidence: high: slot 0x25 of NiPSysModifier; 28 of 28 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14157d420: NiPSysColorModifier::Update
 bool BSPSysSimpleColorModifier::Update(float time /* src: GUESS (medium) */, NiPSysData* data__p, void* position, void* radii, void* rotation) {
     SKD_FN(14157d420);
@@ -96,33 +97,33 @@ bool BSPSysSimpleColorModifier::Update(float time /* src: GUESS (medium) */, NiP
             self->dirty = 0;
         }
         uint16_t count = data->activeCount;  // src: GUESS (high) active particle count
-        float dt1 = self->colorTime1 - self->colorTime0;  // src: GUESS (medium) first color segment length
-        float dt2 = self->colorTime3 - self->colorTime2;  // src: GUESS (medium) second color segment length
+        float rampInSpan = self->colorTime1 - self->colorTime0;  // src: GUESS (medium) first color segment length
+        float rampOutSpan = self->colorTime3 - self->colorTime2;  // src: GUESS (medium) second color segment length
         for (uint16_t i = 0; i < count; ++i) {  // src: GUESS (high) particle index
             float ratio = data->info[i].age / data->info[i].lifeSpan;  // src: GUESS (high) normalised particle age
-            if (dt1 != 0.0f && ratio < self->colorTime1) {
-                float t0 = self->colorTime0;  // src: GUESS (medium) segment start time
-                float r0 = self->color0.r;  // src: GUESS (medium) segment start red
-                if (ratio < t0) {
-                    colors[i].r = r0;
+            if (rampInSpan != 0.0f && ratio < self->colorTime1) {
+                float rampInStart = self->colorTime0;  // src: GUESS (medium) segment start time
+                float earlyRed = self->color0.r;  // src: GUESS (medium) segment start red
+                if (ratio < rampInStart) {
+                    colors[i].r = earlyRed;
                     colors[i].g = self->color0.g;
                     colors[i].b = self->color0.b;
                 } else {
-                    float f = (ratio - t0) / dt1;  // src: GUESS (medium) lerp factor
-                    colors[i].r = (self->color1.r - r0) * f + r0;
+                    float f = (ratio - rampInStart) / rampInSpan;  // src: GUESS (medium) lerp factor
+                    colors[i].r = (self->color1.r - earlyRed) * f + earlyRed;
                     colors[i].g = (self->color1.g - self->color0.g) * f + self->color0.g;
                     colors[i].b = (self->color1.b - self->color0.b) * f + self->color0.b;
                 }
-            } else if (dt2 != 0.0f && ratio > self->colorTime2) {
-                float t2 = self->colorTime2;  // src: GUESS (medium) segment start time
-                float r2 = self->color2.r;  // src: GUESS (medium) segment start red
+            } else if (rampOutSpan != 0.0f && ratio > self->colorTime2) {
+                float rampOutStart = self->colorTime2;  // src: GUESS (medium) segment start time
+                float lateRed = self->color2.r;  // src: GUESS (medium) segment start red
                 if (ratio > self->colorTime3) {
-                    colors[i].r = r2;
+                    colors[i].r = lateRed;
                     colors[i].g = self->color2.g;
                     colors[i].b = self->color2.b;
                 } else {
-                    float f = (ratio - t2) / dt2;  // src: GUESS (medium) lerp factor
-                    colors[i].r = (r2 - self->color1.r) * f + self->color1.r;
+                    float f = (ratio - rampOutStart) / rampOutSpan;  // src: GUESS (medium) lerp factor
+                    colors[i].r = (lateRed - self->color1.r) * f + self->color1.r;
                     colors[i].g = (self->color2.g - self->color1.g) * f + self->color1.g;
                     colors[i].b = (self->color2.b - self->color1.b) * f + self->color1.b;
                 }

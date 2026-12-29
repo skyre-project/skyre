@@ -198,6 +198,7 @@ int NiTCBRotKey::LoadBinary(NiStream* ctx /* src: GUESS (low) */) {
 }
 
 // sub_140f95f10  name: NiTCBRotKey::SaveToStream  // src: FO4_PDB (?SaveToStream@NiTCBRotKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 11.9, gap 4.3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Loop a3 times over 0x40-byte records: sub_140f6f580 then three 4-byte transfers via obj->fn(+0x18), accumulating counts into obj+8.
 // static
 void NiTCBRotKey::SaveToStream(Struct_140f60230* self /* src: GUESS (high) */, void* record__p, unsigned int count /* src: GUESS (high) */) {
@@ -210,13 +211,13 @@ void NiTCBRotKey::SaveToStream(Struct_140f60230* self /* src: GUESS (high) */, v
             NiRotKey_SaveBinary(self, cursor - 0x18);
             Struct_140f6ebf0* stream = self->unk2A0;  // src: GUESS (medium) transfer object
             int xferSize = 4;  // src: GUESS (medium) in/out size argument
-            int n1 = ((int (*)(void*, void*, int, int*, int))(stream->unk18))(stream, cursor - 4, 4, &xferSize, 1);  // src: GUESS (medium) transferred bytes
+            int firstWritten = ((int (*)(void*, void*, int, int*, int))(stream->unk18))(stream, cursor - 4, 4, &xferSize, 1);  // src: GUESS (medium) transferred bytes
             xferSize = 4;
-            stream->unk08 += n1;
+            stream->unk08 += firstWritten;
             Struct_140f6ebf0* stream2 = self->unk2A0;  // src: GUESS (medium) transfer object
-            int n2 = ((int (*)(void*, void*, int, int*, int))(stream2->unk18))(stream2, cursor, 4, &xferSize, 1);  // src: GUESS (medium) transferred bytes
+            int secondWritten = ((int (*)(void*, void*, int, int*, int))(stream2->unk18))(stream2, cursor, 4, &xferSize, 1);  // src: GUESS (medium) transferred bytes
             xferSize = 4;
-            stream2->unk08 += n2;
+            stream2->unk08 += secondWritten;
             Struct_140f6ebf0* stream3 = self->unk2A0;  // src: GUESS (medium) transfer object
             stream3->unk08 += ((int (*)(void*, void*, int, int*, int))(stream3->unk18))(stream3, cursor + 4, 4, &xferSize, 1);
             cursor += 0x40;
@@ -332,10 +333,11 @@ void NiTCBRotKey::Interpolate(float weight /* src: GUESS (low) */, void* srcBloc
 }
 
 // sub_140f96930  name: NiTCBRotKey::CalculateDVals  // src: LE_MAP (?CalculateDVals@NiTCBRotKey@@IAEXPBV1@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f96930: quaternion TCB key: incoming / outgoing tangents at +0x20 / +0x30 from the previous and next keys (asm-checked).
-void NiTCBRotKey::CalculateDVals(float* a2, float* a3) {
+void NiTCBRotKey::CalculateDVals(float* prevKey /* src: GUESS (medium) */, float* nextKey /* src: GUESS (medium) */) {
     SKD_FN(140f96930);
-    float* a1 = (float*)this;
+    float* selfKey = (float*)this;
     Quat qNextDiff;
     Quat qPrevDiff;
     Quat tmp50;
@@ -345,20 +347,20 @@ void NiTCBRotKey::CalculateDVals(float* a2, float* a3) {
     Quat expTmp;
     Quat tmpA0;
 
-    __m128* invPrev = (__m128*)NiQuaternion_UnitInverse(&tmp60, a2 + 1);
-    __m128* relPrev = (__m128*)NiQuaternion_multiply_f96e0(invPrev, &tmp50, a1 + 1);
+    __m128* invPrev = (__m128*)NiQuaternion_UnitInverse(&tmp60, prevKey + 1);
+    __m128* relPrev = (__m128*)NiQuaternion_multiply_f96e0(invPrev, &tmp50, selfKey + 1);
     NiQuaternion_Log(&qPrevDiff, (const NiQuaternion*)relPrev);
 
-    __m128* invCur = (__m128*)NiQuaternion_UnitInverse(&tmp60, a1 + 1);
-    __m128* relNext = (__m128*)NiQuaternion_multiply_f96e0(invCur, &tmp50, a3 + 1);
+    __m128* invCur = (__m128*)NiQuaternion_UnitInverse(&tmp60, selfKey + 1);
+    __m128* relNext = (__m128*)NiQuaternion_multiply_f96e0(invCur, &tmp50, nextKey + 1);
     NiQuaternion_Log(&qNextDiff, (const NiQuaternion*)relNext);
 
     float one = 1.0f;
-    float invDt = one / (a3[0] - a2[0]);
-    float tPrev = a1[0] - a2[0];
-    float oneMinusT = one - a1[5];
-    float c = a1[6];
-    float b = a1[7];
+    float invDt = one / (nextKey[0] - prevKey[0]);
+    float tPrev = selfKey[0] - prevKey[0];
+    float oneMinusT = one - selfKey[5];
+    float c = selfKey[6];
+    float b = selfKey[7];
     float oneMinusC = one - c;
     float onePlusC = c + one;
     float oneMinusB = one - b;
@@ -394,15 +396,15 @@ void NiTCBRotKey::CalculateDVals(float* a2, float* a3) {
         diff1->w * half);
 
     float* exp1 = (float*)NiQuaternion_Exp(&expTmp, &tmp60);
-    __m128* res1 = (__m128*)NiQuaternion_multiply_f96e0(a1 + 1, &tmpA0, exp1);
-    _mm_storeu_ps(a1 + 8, _mm_loadu_ps((const float*)res1));
+    __m128* res1 = (__m128*)NiQuaternion_multiply_f96e0(selfKey + 1, &tmpA0, exp1);
+    _mm_storeu_ps(selfKey + 8, _mm_loadu_ps((const float*)res1));
 
     float prevX = qPrevDiff.x;
     float prevY = qPrevDiff.y;
     float prevZ = qPrevDiff.z;
     float prevW = qPrevDiff.w;
 
-    float baseNext = ((a3[0] - a1[0]) * invDt) * oneMinusT;
+    float baseNext = ((nextKey[0] - selfKey[0]) * invDt) * oneMinusT;
     float wNextA = (baseNext * oneMinusC) * onePlusB;
     float wNextB = (baseNext * onePlusC) * oneMinusB;
 
@@ -431,8 +433,8 @@ void NiTCBRotKey::CalculateDVals(float* a2, float* a3) {
         diff2->w * half);
 
     float* exp2 = (float*)NiQuaternion_Exp(&expTmp, &tmp60);
-    __m128* res2 = (__m128*)NiQuaternion_multiply_f96e0(a1 + 1, &tmp50, exp2);
-    _mm_storeu_ps(a1 + 12, _mm_loadu_ps((const float*)res2));
+    __m128* res2 = (__m128*)NiQuaternion_multiply_f96e0(selfKey + 1, &tmp50, exp2);
+    _mm_storeu_ps(selfKey + 12, _mm_loadu_ps((const float*)res2));
 }
 
 // sub_140f96440  name: NiTCBRotKey::Equal  // src: FO4_PDB (?Equal@NiTCBRotKey@@KA_NAEBVNiAnimationKey@@0@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.8, 3.4 above the next one)

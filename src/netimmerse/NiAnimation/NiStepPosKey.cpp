@@ -130,10 +130,10 @@ char NiStepPosKey::Insert(float head /* src: GUESS (medium) */, s64* arrayRef /*
 // sub_140f934a0  name: NiStepPosKey::Interpolate  // src: FO4_PDB (?Interpolate@NiStepPosKey@@KAXMPEBVNiAnimationKey@@0PEAX@Z, matched within its source file (tools: small pool), confidence: medium: score 12.3, gap 7.0)
 // sub_140f934a0: NiStepPosKey interpolate (key table DAT_14331e040[pos * 6 + STEP]).
 // static
-void NiStepPosKey::Interpolate(float t /* src: GUESS (medium) */, const float* k0 /* src: GUESS (low) */, const float* k1 /* src: GUESS (low) */, float* out /* src: GUESS (medium) */) {
+void NiStepPosKey::Interpolate(float t /* src: GUESS (medium) */, const float* startKey /* src: GUESS (low) */, const float* endKey /* src: GUESS (low) */, float* out /* src: GUESS (medium) */) {
     SKD_FN(140f934a0);
     // Step keys: pick the end key once t reaches 1.0, otherwise the start key.
-    const float* key = t >= 1.0f ? k1 : k0;  // src: GUESS (medium)
+    const float* key = t >= 1.0f ? endKey : startKey;  // src: GUESS (medium)
     out[0] = key[1];
     out[1] = key[2];
     out[2] = key[3];
@@ -143,11 +143,11 @@ void NiStepPosKey::Interpolate(float t /* src: GUESS (medium) */, const float* k
 // sub_140f934f0: NiStepPosKey first derivative (key table DAT_14331e160[pos * 6 + STEP]): key0.pos - key1.pos
 // (retail subtracts in this order: +0 `movss xmm2,[rdx+4]`, +f `subss xmm2,[r8+4]`).
 // static
-void NiStepPosKey::InterpolateD1(float /*t*/, const float* k0 /* src: GUESS (medium) */, const float* k1 /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */) {
+void NiStepPosKey::InterpolateD1(float /*t*/, const float* firstKey /* src: GUESS (medium) */, const float* secondKey /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */) {
     SKD_FN(140f934f0);
-    float x = k0[1] - k1[1];  // src: GUESS (medium)
-    float y = k0[2] - k1[2];  // src: GUESS (medium)
-    float z = k0[3] - k1[3];  // src: GUESS (medium)
+    float x = firstKey[1] - secondKey[1];  // src: GUESS (medium)
+    float y = firstKey[2] - secondKey[2];  // src: GUESS (medium)
+    float z = firstKey[3] - secondKey[3];  // src: GUESS (medium)
     out[0] = x;
     out[1] = y;
     out[2] = z;

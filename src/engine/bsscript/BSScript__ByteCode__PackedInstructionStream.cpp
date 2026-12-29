@@ -93,12 +93,13 @@ static_assert(sizeof(Struct_1414a3750_self) == 0x10, "Struct_1414a3750_self layo
 extern "C" unsigned int BSCRC32_GenerateCRC_e2510(void* out /* src: GUESS (low) */, const char* data /* src: GUESS (low) */, unsigned int bits /* src: GUESS (low) */);  // 140ce2510
 
 // sub_1414a3150  name: BSScript::ByteCode::PackedInstructionStream::~PackedInstructionStream  // src: LE_MAP (??1PackedInstructionStream@ByteCode@BSScript@@QAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.5, gap 10.5)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414a3150: EH-framed forwarding thunk to sub_1414a39c0 (returns its result unchanged).
 void BSScript__ByteCode__PackedInstructionStream::Destruct_1414a3150() {
     SKD_FN(1414a3150);
-    BSScript__ByteCode__PackedInstructionStream* a1 = this;
+    BSScript__ByteCode__PackedInstructionStream* instructionStream = this;
     try {
-        BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(a1);
+        BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(instructionStream);
     } catch (...) {
         throw;
     }
@@ -218,6 +219,7 @@ uint32_t BSScript__ByteCode__PackedInstructionStream::GetOffsetForInstructionNum
 }
 
 // sub_1414a3410  name: BSScript::ByteCode::PackedInstructionStream::ForEachInstruction  // src: FO4_PDB (BSScript::ByteCode::PackedInstructionStream::ForEachInstruction, tufill sim 0.71)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414a3410: walk a packed bytecode stream a1 {u32 bitLen; u16 immBits@+4; u8 w1@+6; u8 w2@+7; u64* bits@+8}
 // and feed it to the visitor functor a2: per instruction a 6-bit opcode, the argument count from the opcode
 // (call-style ops 0x17/0x18/0x19 carry a 9-bit extra count), then vfunc +0x10 (op, bitPos, nArgs); when that
@@ -302,15 +304,15 @@ unsigned long long BSScript__ByteCode__PackedInstructionStream::ForEachInstructi
             extra = 1;
             // fallthrough
         case 0x18: {
-            u64 nb9 = bitPos + 9;  // src: GUESS (medium) end bit of the 9-bit count
-            uint64_t w9 = words[0] >> bitPos;  // src: GUESS (medium) count window
-            if (nb9 > 0x40)
-                w9 += words[1] << (0x40 - bitPos);
-            bitPos = nb9 & 0x3f;
+            u64 bitAfterCount = bitPos + 9;  // src: GUESS (medium) end bit of the 9-bit count
+            uint64_t countWord = words[0] >> bitPos;  // src: GUESS (medium) count window
+            if (bitAfterCount > 0x40)
+                countWord += words[1] << (0x40 - bitPos);
+            bitPos = bitAfterCount & 0x3f;
             cursor.bit = bitPos;
-            words += nb9 >> 6;
+            words += bitAfterCount >> 6;
             cursor.p = words;
-            nArgs = (uint32_t)(w9 & 0x1ff) + 2 + extra;
+            nArgs = (uint32_t)(countWord & 0x1ff) + 2 + extra;
             break;
         }
         case 0x1A:

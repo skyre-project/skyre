@@ -5,6 +5,6 @@
 struct BGSTalkingActivator;
 extern "C" BGSTalkingActivator* BGSTalkingActivator_dtor_675e0(BGSTalkingActivator* a1, char a2);  // 1402675e0
 
-extern "C" BGSTalkingActivator* sub_1402675d4(BGSKeywordForm* a1, char a2) {
-    return BGSTalkingActivator_dtor_675e0((BGSTalkingActivator*)((char*)a1 - 0x90), a2);
+extern "C" BGSTalkingActivator* sub_1402675d4(BGSKeywordForm* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return BGSTalkingActivator_dtor_675e0((BGSTalkingActivator*)((char*)subobject - 0x90), deleteFlags);
 }

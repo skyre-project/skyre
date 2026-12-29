@@ -377,7 +377,7 @@ struct Projectile : public TESObjectREFR {
     SKD_METHOD void Update(float dt);                   // sub_1407fa5d0
     SKD_METHOD unsigned Revert(char* buf /* src: GUESS (medium) */);           // sub_1407fbcf0
     SKD_METHOD bool TestProjectileInTriggerZone();      // sub_1407fcab0
-    SKD_METHOD void ApplyDecals(float* a2, float* a3, unsigned int a4, char a5, char* a6, char* a7, bool a8);       // sub_1407fe850
+    SKD_METHOD void ApplyDecals(float* hitPoint /* src: GUESS (medium) */, float* hitNormal /* src: GUESS (medium) */, unsigned int materialId /* src: GUESS (medium) */, char a5, char* impactOverride /* src: GUESS (medium) */, char* decalExtra /* src: GUESS (medium) */, bool forceDecal /* src: GUESS (medium) */);       // sub_1407fe850
     SKD_METHOD char AddInitialVelocity();               // sub_140801510
     SKD_METHOD __int64 GetRotation(char* outRecord /* src: GUESS (medium) */, char* cachedObj /* src: GUESS (medium) */);     // sub_1408018c0
     SKD_METHOD char* CheckExplosion(float deltaTime /* src: GUESS (high) */); // sub_140802580
@@ -414,7 +414,7 @@ struct Projectile : public TESObjectREFR {
     SKD_METHOD bool IsEditorCreated();                  // sub_1407fc410
     SKD_METHOD void SetSpell(MagicItem* spell /* src: GUESS (high) */); // sub_1407fe1a0
     SKD_METHOD float GetSpeed();                        // sub_1407fbfa0
-    SKD_METHOD Struct_1407f1040* GetImpactData(Actor* p2 /* src: GUESS (medium) */);      // sub_1407fc080
+    SKD_METHOD Struct_1407f1040* GetImpactData(Actor* targetActor /* src: GUESS (medium) */);      // sub_1407fc080
     SKD_METHOD bool HandleNew3D(BSFadeNode* target /* src: GUESS (low) */);        // sub_1407fe510
     SKD_METHOD BGSMaterialType* GetMaterialAtImpact(Projectile__ImpactData* unused /* src: GUESS (low) */, ProjectileImpactRecord* record /* src: GUESS (medium) */, int overrideIndex /* src: GUESS (medium) */); // sub_1407ff170
     static SKD_METHOD unsigned int InitGlobalFloatObjects(); // sub_1407ff230
@@ -429,7 +429,7 @@ struct Projectile : public TESObjectREFR {
     static SKD_METHOD NiAVObject* PickSceneGraph(BSFadeNode* self, void* b__p, void* c__p, float* valuePtr /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (medium) */); // sub_1407fc980
     SKD_METHOD void SetLooking(float v);                // sub_1407fe3c0
     static SKD_METHOD bool IsValidImpact(TESObjectREFR* self /* src: GUESS (medium) */, Struct_1408002d0* effect /* src: GUESS (medium) */, Projectile* projectile /* src: GUESS (medium) */, BGSProjectile* vetoArg /* src: GUESS (low) */); // sub_1408002d0
-    SKD_METHOD void SpawnCollisionEffects(TESObjectREFR* a2, float* a3, float* a4, int a5, bool a6); // sub_140801a50
+    SKD_METHOD void SpawnCollisionEffects(TESObjectREFR* hitRef /* src: GUESS (medium) */, float* hitPoint /* src: GUESS (medium) */, float* hitNormal /* src: GUESS (medium) */, int materialId /* src: GUESS (medium) */, bool useRotationMatrix /* src: GUESS (medium) */); // sub_140801a50
     SKD_METHOD void SpawnMuzzleFlash();                 // sub_140802230
     SKD_METHOD int CombatHit(Actor* context /* src: GUESS (low) */); // sub_140802f40
     SKD_METHOD bool StopCountdownSound();               // sub_140803030

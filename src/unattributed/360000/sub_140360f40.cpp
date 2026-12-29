@@ -8,10 +8,10 @@
 struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 
-extern "C" char sub_140360f40(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* a3, TESObjectREFR* a4, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* a7, unsigned* off /* src: GUESS (high) */) {
+extern "C" char sub_140360f40(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* reference /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (medium) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* a7, unsigned* off /* src: GUESS (high) */) {
     int typeInfo[6];  // src: GUESS (medium) (format code array passed to ParseParameters)
     // single format code: 3 for the one parameter being parsed
     typeInfo[0] = 3;
-    Script_ParseParameters(self, (char*)data, off, a3, a4, script, ctx, typeInfo);
+    Script_ParseParameters(self, (char*)data, off, reference, secondRef, script, ctx, typeInfo);
     return 1;
 }

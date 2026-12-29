@@ -272,6 +272,7 @@ void BSNavmeshBounds::Clear() {
 }
 
 // sub_1411ec460  name: BSNavmeshBounds::DistanceFromPointToBounds  // src: LE_MAP (?DistanceFromPointToBounds@BSNavmeshBounds@@QBE?AVNiPoint3@@ABV2@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1411ec460 - vector from point a3 to the nearest point of a navmesh-like shape a1, written to a2 (returned).
 //   a1+0x20 != 0: triangle soup (vertices at +0x20, u16 index triples at +0x18, count u16 at +0x28, z extent from
 //                 +8/+0x14). If the point lies over a triangle the result is (0, 0, dz); otherwise the closest
@@ -294,18 +295,18 @@ float* BSNavmeshBounds::DistanceFromPointToBounds(float* out /* src: GUESS (medi
             for (;;) {
                 float* vertBase = (float*)self->vertices;  // src: GUESS (low)
                 unsigned short* triIndices = (unsigned short*)self->triangles + 3ull * triIdx;  // src: GUESS (low)
-                float* v0 = vertBase + 3ull * triIndices[0];  // src: GUESS (low)
-                float* v1 = vertBase + 3ull * triIndices[1];  // src: GUESS (low)
-                float* v2 = vertBase + 3ull * triIndices[2];  // src: GUESS (low)
-                triVerts[0] = v0[0];
-                triVerts[1] = v0[1];
-                triVerts[2] = v0[2];
-                triVerts[3] = v1[0];
-                triVerts[4] = v1[1];
-                triVerts[5] = v1[2];
-                triVerts[6] = v2[0];
-                triVerts[7] = v2[1];
-                triVerts[8] = v2[2];
+                float* vertexA = vertBase + 3ull * triIndices[0];  // src: GUESS (low)
+                float* vertexB = vertBase + 3ull * triIndices[1];  // src: GUESS (low)
+                float* vertexC = vertBase + 3ull * triIndices[2];  // src: GUESS (low)
+                triVerts[0] = vertexA[0];
+                triVerts[1] = vertexA[1];
+                triVerts[2] = vertexA[2];
+                triVerts[3] = vertexB[0];
+                triVerts[4] = vertexB[1];
+                triVerts[5] = vertexB[2];
+                triVerts[6] = vertexC[0];
+                triVerts[7] = vertexC[1];
+                triVerts[8] = vertexC[2];
                 float zExtent = self->unk14 - self->unk08;  // src: GUESS (medium)
                 float dz;  // src: GUESS (medium)
                 if (BSNavmeshMath_IsPointInsideTriangle(&triVerts[0], &triVerts[3], &triVerts[6], point, &dz, zExtent, zExtent)) {
@@ -323,15 +324,15 @@ float* BSNavmeshBounds::DistanceFromPointToBounds(float* out /* src: GUESS (medi
                     closestPt[2] = g_ConstructElem34Range_float_2;
                     float prevBest = bestDist2;  // src: GUESS (medium)
                     BSNavmeshMath_ProjectPointOntoSegment_f8f00(point, &triVerts[3 * edge], &triVerts[3 * nextVert], closestPt);
-                    float d2 = (point[1] - closestPt[1]) * (point[1] - closestPt[1]) +
+                    float distSq = (point[1] - closestPt[1]) * (point[1] - closestPt[1]) +
                                (point[0] - closestPt[0]) * (point[0] - closestPt[0]) +
                                (point[2] - closestPt[2]) * (point[2] - closestPt[2]);
-                    if (d2 < bestDist2) {
+                    if (distSq < bestDist2) {
                         closestX = closestPt[0];
                         closestY = closestPt[1];
                         closestZ = closestPt[2];
                     }
-                    bestDist2 = d2 < prevBest ? d2 : prevBest;
+                    bestDist2 = distSq < prevBest ? distSq : prevBest;
                     edge = nextEdge;
                 } while (edge < 3);
                 ++triIdx;

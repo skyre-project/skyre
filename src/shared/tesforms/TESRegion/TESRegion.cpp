@@ -187,47 +187,48 @@ long long TESRegion::Construct() {
 }
 
 // sub_14024f070  name: TESRegion::~TESRegion  // src: FO4_PDB (order: between 14024ef80 and 14024f1a0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 380, here 292)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // TESRegion destructor body: resets vtable, releases owned objects and child list, tail-calls base cleanup.
 void TESRegion::Destruct() {
     SKD_FN(14024f070);
     typedef void (*FreeFn)(void*, unsigned int);
     FreeFn release = (FreeFn)operator_delete_sized;
     *((void**)this) = TESRegion_vftable;
-    Struct_140250e80* v2 = (Struct_140250e80*)((void**)this)[4];
-    if (v2) {
-        TESRegion_ClearEntryList(v2);
-        release(v2, 0x18);
+    Struct_140250e80* pointGroup = (Struct_140250e80*)((void**)this)[4];
+    if (pointGroup) {
+        TESRegion_ClearEntryList(pointGroup);
+        release(pointGroup, 0x18);
     }
-    Struct_14024edc0* v3 = (Struct_14024edc0*)((void**)this)[5];
-    if (v3) {
-        for (Opaque_14024f070_i* i = (Opaque_14024f070_i*)v3->unk00; v3->unk00; i = (Opaque_14024f070_i*)v3->unk00) {
-            Struct_14024edc0* v5 = v3->unk08;
-            if (v5) {
-                v3->unk08 = v5->unk08;
-                v3->unk00 = v5->unk00;
-                v5->unk08 = 0;
-                v5->unk00 = 0;
-                release(v5, 0x10);
+    Struct_14024edc0* groupHead = (Struct_14024edc0*)((void**)this)[5];
+    if (groupHead) {
+        for (Opaque_14024f070_i* i = (Opaque_14024f070_i*)groupHead->unk00; groupHead->unk00; i = (Opaque_14024f070_i*)groupHead->unk00) {
+            Struct_14024edc0* groupNode = groupHead->unk08;
+            if (groupNode) {
+                groupHead->unk08 = groupNode->unk08;
+                groupHead->unk00 = groupNode->unk00;
+                groupNode->unk08 = 0;
+                groupNode->unk00 = 0;
+                release(groupNode, 0x10);
             } else {
-                v3->unk00 = 0;
+                groupHead->unk00 = 0;
             }
             if (i) {
                 TESRegionPointList_dtor((TESRegionDataNode*)i);
                 release(i, 0x38);
             }
-            v3 = (Struct_14024edc0*)((void**)this)[5];
+            groupHead = (Struct_14024edc0*)((void**)this)[5];
         }
-        if (v3) {
-            for (Struct_14024f070_j* j = (Struct_14024f070_j*)v3->unk08; j; *(void**)& v3->unk08 = j) {
-                void** v7 = (void**)&j->unk08;
-                j = (Struct_14024f070_j*)*v7;
-                *v7 = 0;
-                Struct_14024edc0* v8 = v3->unk08;
-                if (v8)
-                    TESRegion_DestroyDataList((void**)v8, 1);
+        if (groupHead) {
+            for (Struct_14024f070_j* j = (Struct_14024f070_j*)groupHead->unk08; j; *(void**)& groupHead->unk08 = j) {
+                void** nextSlot = (void**)&j->unk08;
+                j = (Struct_14024f070_j*)*nextSlot;
+                *nextSlot = 0;
+                Struct_14024edc0* dataGroup = groupHead->unk08;
+                if (dataGroup)
+                    TESRegion_DestroyDataList((void**)dataGroup, 1);
             }
-            v3->unk00 = 0;
-            release(v3, 0x10);
+            groupHead->unk00 = 0;
+            release(groupHead, 0x10);
         }
     }
     this->TESForm::Destruct();

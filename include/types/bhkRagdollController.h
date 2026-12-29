@@ -164,7 +164,7 @@ struct bhkRagdollController : public hkaRaycastInterface {
     SKD_METHOD bhkRagdollController* Construct_141073930(void* src /* src: GUESS (medium) */, unsigned short value /* src: GUESS (low) */); // sub_141073930
     SKD_METHOD void SetFullyDynamic(unsigned char mode /* src: GUESS (medium) */); // sub_141074bc0
     SKD_METHOD void UpdateConstraintsWorld(char enable /* src: GUESS (medium) */); // sub_141076180
-    SKD_METHOD unsigned int Init(NiNode* a2, const char* a3); // sub_141076280
+    SKD_METHOD unsigned int Init(NiNode* ownerNode /* src: GUESS (medium) */, const char* shareKey /* src: GUESS (medium) */); // sub_141076280
     SKD_METHOD void ResetConstraintMotors();            // sub_1410778d0
     SKD_METHOD unsigned char InitGrabIK();              // sub_1410792c0
     SKD_METHOD void DoRagdollAnimPostPhysics();         // sub_14106ce30
@@ -180,7 +180,7 @@ struct bhkRagdollController : public hkaRaycastInterface {
     SKD_METHOD bool* castRay_141071ad0(bool* result /* src: GUESS (high) */, const clib::hkVector4f* from /* src: HAVOK_SDK */, const clib::hkVector4f* to /* src: HAVOK_SDK */, float* hitFraction /* src: HAVOK_SDK */, clib::hkVector4f* normal /* src: HAVOK_SDK */); // sub_141071ad0
     SKD_METHOD void DoGrabIK(const clib::hkQsTransformf* root); // sub_141072160
     SKD_METHOD void UpdateConstraintsWorld_14106d290(bool enable /* src: GUESS (low) */); // sub_14106d290
-    SKD_METHOD void Update(const char* a2, float a3);   // sub_141075be0
+    SKD_METHOD void Update(const char* poseOverride /* src: GUESS (medium) */, float deltaTime /* src: GUESS (medium) */);   // sub_141075be0
 };
 
 static_assert(sizeof(bhkRagdollController) == 0x398, "bhkRagdollController layout");

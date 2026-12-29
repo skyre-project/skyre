@@ -126,14 +126,14 @@ long long hkpMeshWeldingUtility::computeWeldingInfo(hkpTriSampledHeightFieldColl
 // Quantizes an angle in [-pi, pi] into a 0..30 bin index (step pi/15).
 // static
 // body: MUDCRAB (unmapped/support/Ownerb388e0_b388e0.cpp)
-int hkpMeshWeldingUtility::calcEdgeAngleBitcode(float a1) {
+int hkpMeshWeldingUtility::calcEdgeAngleBitcode(float angle /* src: GUESS (high) */) {
     SKD_FN(140b388e0);
     int i;
     for (i = 0; i < 31; ++i) {
         const float v = i * 0.20943952f - 3.1415927f;
-        if (a1 > v)
+        if (angle > v)
             continue;
-        if (a1 > 0.0f && a1 != v)
+        if (angle > 0.0f && angle != v)
             return i - 1;
         return i;
     }

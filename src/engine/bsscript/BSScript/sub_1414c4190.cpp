@@ -69,6 +69,7 @@ struct TagScope {
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1414c4190(Struct_1414c4190* self /* src: GUESS (low) */, Struct_1414c4190_writer* writer /* src: GUESS (medium) */) {
     Struct_1414c4190_cur* cur = nullptr;  // src: GUESS (medium)
     char* end = nullptr;  // src: GUESS (medium)
@@ -97,7 +98,7 @@ extern "C" bool sub_1414c4190(Struct_1414c4190* self /* src: GUESS (low) */, Str
             uint32_t stackId = *(uint32_t*)cur;  // src: GUESS (medium)
             res = true;
 
-            bool ok1 = false;  // src: GUESS (medium)
+            bool isStackWritten = false;  // src: GUESS (medium)
             if (writer->unk10) {
                 uint32_t val = stackId;  // src: GUESS (medium)
                 Stream* s = (Stream*)writer->unk00;  // src: GUESS (medium)
@@ -109,18 +110,18 @@ extern "C" bool sub_1414c4190(Struct_1414c4190* self /* src: GUESS (low) */, Str
                         Struct_1414c4190_b* b = s->buf;  // src: GUESS (medium)
                         *(uint32_t*)b->unk10 = val;
                         *(char**)&b->unk10 += 4;
-                        ok1 = true;
+                        isStackWritten = true;
                     }
                 } else {
                     if ((*(int (**)(Stream*, uint32_t, uint32_t*))(s->vtbl)->unk28)(s, 4, &val) == 0) {
-                        ok1 = true;
+                        isStackWritten = true;
                     }
                 }
             }
-            writer->unk10 = ok1;
+            writer->unk10 = isStackWritten;
 
-            bool ok2 = false;  // src: GUESS (medium)
-            if (ok1) {
+            bool isFlagWritten = false;  // src: GUESS (medium)
+            if (isStackWritten) {
                 void* helper = writer->unk08;  // src: GUESS (medium)
                 bool flag = ((BSScript__IVirtualMachine*)helper)->IsWaitingOnLatent(stackId);  // src: GUESS (medium)
                 Stream* s = (Stream*)writer->unk00;  // src: GUESS (medium)
@@ -129,17 +130,17 @@ extern "C" bool sub_1414c4190(Struct_1414c4190* self /* src: GUESS (low) */, Str
                         Struct_1414c4190_b* b = s->buf;  // src: GUESS (medium)
                         *(bool*)b->unk10 = flag;
                         *(char**)&b->unk10 += 1;
-                        ok2 = true;
+                        isFlagWritten = true;
                     }
                 } else {
                     if ((*(int (**)(Stream*, uint32_t, bool*))(s->vtbl)->unk28)(s, 1, &flag) == 0) {
-                        ok2 = true;
+                        isFlagWritten = true;
                     }
                 }
             }
-            writer->unk10 = ok2;
+            writer->unk10 = isFlagWritten;
 
-            if (!ok2) {
+            if (!isFlagWritten) {
                 TagScope tag(0x14);  // src: GUESS (medium)
                 char buffer[0x400];  // src: GUESS (medium)
                 crt_sprintf_s_18990(buffer, 0x400, "Failed to write stack table entry for stack %u to save game", stackId);

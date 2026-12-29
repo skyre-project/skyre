@@ -47,6 +47,7 @@ extern "C" char NiCollisionUtils_BoundingVolumeTestIntersect(float a1, NiAVObjec
 extern "C" long long sub_140f24aa0(float f, void* a2, NiCollisionTarget* a3, void* a4);
 extern "C" char sub_140f24da0(float a1, NiCollisionRecord* a2, void* a3, void* a4);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Struct_140f20b20* contactA /* src: GUESS (medium) */, Struct_140f20b20* contactB /* src: GUESS (medium) */, Struct_140f20b20* hitFlag /* src: GUESS (medium) */) {
     Struct_140f21120_nodeA* nodeA = (Struct_140f21120_nodeA*)*(char**)&contactA->unk10;  // src: GUESS (medium)
     NiCollisionTarget* nodeB = (NiCollisionTarget*)*(char**)&contactB->unk10;  // src: GUESS (medium)
@@ -101,12 +102,12 @@ extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Str
     case 9u: {
         if (NiCollisionUtils_BoundingVolumeTestIntersect(distance, (NiAVObject*)nodeA, (NiAVObject*)nodeB)) {
             hitFlag->unk00 = 1;
-            Struct_140f21120_c1* c1 = (Struct_140f21120_c1*)nodeA->unk40;  // src: GUESS (medium)
-            CollisionPairContext* c2 = nodeB->listNode;  // src: GUESS (medium)
+            Struct_140f21120_c1* shapeNode = (Struct_140f21120_c1*)nodeA->unk40;  // src: GUESS (medium)
+            CollisionPairContext* pairContext = nodeB->listNode;  // src: GUESS (medium)
             unsigned int res = NiCollisionData_TestCollisionProcessing(
-                (NiCollisionData*)c1,
-                (char*)(uintptr_t)(c1->unk30),
-                (char*)(uintptr_t)(c2->propagationMode));
+                (NiCollisionData*)shapeNode,
+                (char*)(uintptr_t)(shapeNode->unk30),
+                (char*)(uintptr_t)(pairContext->propagationMode));
             if (res == 1)
                 return res;
         }
@@ -130,12 +131,12 @@ extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Str
         if (!NiCollisionUtils_BoundingVolumeTestIntersect(distance, (NiAVObject*)nodeA, (NiAVObject*)nodeB))
             return 0;
         hitFlag->unk00 = 1;
-        Struct_140f21120_c1* c1 = (Struct_140f21120_c1*)nodeA->unk40;  // src: GUESS (medium)
-        CollisionPairContext* c2 = nodeB->listNode;  // src: GUESS (medium)
+        Struct_140f21120_c1* shapeNode = (Struct_140f21120_c1*)nodeA->unk40;  // src: GUESS (medium)
+        CollisionPairContext* pairContext = nodeB->listNode;  // src: GUESS (medium)
         if (NiCollisionData_TestCollisionProcessing(
-                (NiCollisionData*)c1,
-                (char*)(uintptr_t)(c1->unk30),
-                (char*)(uintptr_t)(c2->propagationMode)) != 1)
+                (NiCollisionData*)shapeNode,
+                (char*)(uintptr_t)(shapeNode->unk30),
+                (char*)(uintptr_t)(pairContext->propagationMode)) != 1)
             return 0;
         return 1;
     }

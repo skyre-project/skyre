@@ -248,23 +248,25 @@ void* FixedString::Construct_1413cede0(void* rhs__p) {
 }
 
 // sub_1413f9a70  name: FixedString::FixedString  // src: GUESS (confidence: medium) (placement-new wrapper building a FixedString from rhs, stealing heap buffer and nulling rhs; "BNet F)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1413f9a70: BNet FixedString move constructor
 void* FixedString::Construct_1413f9a70(void* a2__p) {
     SKD_FN(1413f9a70);
-    void* a1 = (void*)this;
-    Opaque_1413f9a70_a2* a2 = (Opaque_1413f9a70_a2*)a2__p;
-    __assume(a1 != nullptr);
-    return new (a1) FixedString_1413f9a70((FixedString_1413f9a70*)a2);
+    void* target = (void*)this;
+    Opaque_1413f9a70_a2* source = (Opaque_1413f9a70_a2*)a2__p;
+    __assume(target != nullptr);
+    return new (target) FixedString_1413f9a70((FixedString_1413f9a70*)source);
 }
 
 // sub_14142e4f0  name: FixedString::FixedString  // src: GUESS (confidence: medium) (placement-new move-constructs a small-buffer string from src; callee is FixedString::Append)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14142e4f0: move-constructs a small-buffer string/array object at rdx from r8
 void FixedString::Construct_14142e4f0(void* dst__p, void* src__p) {
     SKD_FN(14142e4f0);
-    void* a1 = (void*)this;
+    void* target = (void*)this;
     SmallStr* dst = (SmallStr*)dst__p;
     SmallStr* src = (SmallStr*)src__p;
-    (void)a1;
+    (void)target;
     __assume(dst != nullptr);
     ::new ((void*)dst) SmallStr(*src);
 }

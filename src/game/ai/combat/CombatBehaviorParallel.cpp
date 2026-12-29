@@ -123,6 +123,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorParallel::Create() {
 }
 
 // sub_140870250  name: CombatBehaviorParallel::Enter  // src: FO4_PDB (order: between 1408701a0 and 1408706b0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 284, here 292)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140870250: grow BSTArray-style slot array to TLS count, fill slots, notify owner, set flag bit 0.
 __int64 CombatBehaviorParallel::Enter() {
     SKD_FN(140870250);
@@ -132,14 +133,14 @@ __int64 CombatBehaviorParallel::Enter() {
     int count = combatData->unk20;  // src: GUESS (medium)
     unsigned capacity = array->capacity;
     unsigned required = (unsigned)count + array->size;  // src: GUESS (medium)
-    // splitlocal_fix: retail stack record rsp+0x38..0x48 {v12 +0x0, v13 +0x8} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x38..0x48 {functorSlot +0x0, arrayOwner +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v12[0x8 + 0x10];
     using slf_v12_t0 = void**;
-    slf_v12_t0& v12 = *reinterpret_cast<slf_v12_t0*>(slf_v12 + 0x8 + 0x0);
-    static_assert(sizeof(slf_v12_t0) <= 0x8, "splitlocal_fix: v12 overruns its retail slot");
+    slf_v12_t0& functorSlot = *reinterpret_cast<slf_v12_t0*>(slf_v12 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v12_t0) <= 0x8, "splitlocal_fix: functorSlot overruns its retail slot");
     using slf_v12_t1 = void*;
-    slf_v12_t1& v13 = *reinterpret_cast<slf_v12_t1*>(slf_v12 + 0x8 + 0x8);
-    static_assert(sizeof(slf_v12_t1) <= 0x8, "splitlocal_fix: v13 overruns its retail slot");
+    slf_v12_t1& arrayOwner = *reinterpret_cast<slf_v12_t1*>(slf_v12 + 0x8 + 0x8);
+    static_assert(sizeof(slf_v12_t1) <= 0x8, "splitlocal_fix: arrayOwner overruns its retail slot");
     unsigned i;  // src: GUESS (high)
     void* child;  // src: GUESS (medium)
     unsigned slot;  // src: GUESS (medium)
@@ -147,19 +148,19 @@ __int64 CombatBehaviorParallel::Enter() {
     __int64 notifyResult;  // src: GUESS (low)
 
     if (required > capacity) {
-        v12 = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        v13 = array;
-        BSTArrayBase_SetAllocSize(&array->size, &v12, capacity, required, 8);
+        functorSlot = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        arrayOwner = array;
+        BSTArrayBase_SetAllocSize(&array->size, &functorSlot, capacity, required, 8);
         count = combatData->unk20;
     }
     i = 0;
     if (count) {
         do {
             child = CombatBehavior_CreateChildThread(array, i, 0);
-            v12 = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-            v13 = array;
-            slot = BSTArrayBase_AddUninitialized(&array->size, &v12, array->capacity, 8);
-            v12 = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
+            functorSlot = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+            arrayOwner = array;
+            slot = BSTArrayBase_AddUninitialized(&array->size, &functorSlot, array->capacity, 8);
+            functorSlot = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
             if (slot != 0xFFFFFFFF)
                 ((void**)array->data)[(__int64)slot] = child;
             ++i;

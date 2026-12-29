@@ -85,6 +85,7 @@ __forceinline float dist2(Struct_1402ce880_dist2_o* o /* src: GUESS (medium) */,
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1402ce880(Struct_1402ce880_self* self /* src: GUESS (medium) */, char*** ctxp /* src: GUESS (medium) */) {
     const float kMax = FLT_MAX;  // src: GUESS (high) "no test" radius sentinel
     char* base = (char*)self->unk20;  // src: GUESS (medium) entry table
@@ -114,17 +115,17 @@ extern "C" long long sub_1402ce880(Struct_1402ce880_self* self /* src: GUESS (me
             Struct_1402ce880_ctx* ctx = (Struct_1402ce880_ctx*)*ctxp;  // src: GUESS (medium) query context
             bool pass = false;  // src: GUESS (medium) both sphere tests passed
             if (obj) {
-                float r1 = *(float*)ctx->unk00;  // src: GUESS (medium) first radius
+                float firstRadius = *(float*)ctx->unk00;  // src: GUESS (medium) first radius
                 pass = true;
-                if (r1 != kMax && dist2((Struct_1402ce880_dist2_o*)obj, (float*)ctx->unk08) >= r1 * r1)
+                if (firstRadius != kMax && dist2((Struct_1402ce880_dist2_o*)obj, (float*)ctx->unk08) >= firstRadius * firstRadius)
                     pass = false;
                 if (pass) {
-                    float r2 = *(float*)ctx->unk10;  // src: GUESS (medium) second radius
-                    if (r2 != kMax) {
-                        const float* c1 = (const float*)ctx->unk08;  // src: GUESS (medium) first centre
-                        const float* c2 = (const float*)ctx->unk18;  // src: GUESS (medium) second centre
-                        if (r1 != r2 || c2[0] != c1[0] || c2[1] != c1[1] || c2[2] != c1[2]) {
-                            if (dist2((Struct_1402ce880_dist2_o*)obj, c2) >= r2 * r2)
+                    float secondRadius = *(float*)ctx->unk10;  // src: GUESS (medium) second radius
+                    if (secondRadius != kMax) {
+                        const float* firstCentre = (const float*)ctx->unk08;  // src: GUESS (medium) first centre
+                        const float* secondCentre = (const float*)ctx->unk18;  // src: GUESS (medium) second centre
+                        if (firstRadius != secondRadius || secondCentre[0] != firstCentre[0] || secondCentre[1] != firstCentre[1] || secondCentre[2] != firstCentre[2]) {
+                            if (dist2((Struct_1402ce880_dist2_o*)obj, secondCentre) >= secondRadius * secondRadius)
                                 pass = false;
                         }
                     }

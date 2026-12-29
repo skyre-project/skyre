@@ -4,6 +4,6 @@
 
 extern "C" MarketplaceMenu* MarketplaceMenu_dtor_82410(void* a1, char a2);  // 140582410
 
-extern "C" MarketplaceMenu* sub_140582334(void* a1, char a2) {
-    return MarketplaceMenu_dtor_82410((char*)a1 - 0x30, a2);
+extern "C" MarketplaceMenu* sub_140582334(void* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return MarketplaceMenu_dtor_82410((char*)subobject - 0x30, deleteFlags);
 }

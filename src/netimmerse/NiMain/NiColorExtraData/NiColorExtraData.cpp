@@ -157,11 +157,12 @@ NiColorExtraData* NiColorExtraData::DeletingDtor(unsigned int freeMemory /* src:
 }
 
 // sub_140f10ab0  name: NiColorExtraData::IsEqual  // src: FO4_PDB (NiColorExtraData::IsEqual, Diaphora best match (Same cleaned assembly, ratio 1.000), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f10ab0: compares four float fields (+0x18..+0x24) between two objects when rhs is non-null.
-bool NiColorExtraData::IsEqual_140f10ab0(const float* a2) {
+bool NiColorExtraData::IsEqual_140f10ab0(const float* other /* src: GUESS (medium) */) {
     SKD_FN(140f10ab0);
-    const float* a1 = (const float*)this;
-    if (a2 && a2[6] == a1[6] && a2[7] == a1[7] && a2[8] == a1[8] && a2[9] == a1[9])
+    const float* selfFloats = (const float*)this;
+    if (other && other[6] == selfFloats[6] && other[7] == selfFloats[7] && other[8] == selfFloats[8] && other[9] == selfFloats[9])
         return true;
     return false;
 }

@@ -903,11 +903,11 @@ long long Scaleform__Render__Text__ParagraphFormatter::FinalizeLine() {
         layout->unk78 = sum;
         unk1A = ((Struct_140e49670_v10*)unk10)->unk1A;
     }
-    float v15;
+    float lineHeight;
     if (unk1A & 8)
-        v15 = 0x14 * ((Struct_140e49670_v10*)unk10)->unk14;
+        lineHeight = 0x14 * ((Struct_140e49670_v10*)unk10)->unk14;
     else
-        v15 = layout->unk8C;
+        lineHeight = layout->unk8C;
     float lineWidth = layout->unk88 + layout->unk84;
     unsigned unk16 = rnd(lineWidth);
     int unk7C = layout->unk7C;
@@ -916,7 +916,7 @@ long long Scaleform__Render__Text__ParagraphFormatter::FinalizeLine() {
     if (sum < 0)
         sum = 0;
     layout->unk78 = sum;
-    int unk1D = rnd(v15);
+    int unk1D = rnd(lineHeight);
     if (unk7C < 0)
         unk7C = 0;
     layout->unk7C = unk7C;
@@ -938,17 +938,17 @@ long long Scaleform__Render__Text__ParagraphFormatter::FinalizeLine() {
     }
     ++unk6F8[4];
     i64 newLine = allocRec;  // src: GUESS (medium)
-    int v31 = ((Struct_140e49670_unk70*)layout->unk70)->unk40;
+    int lineIndent = ((Struct_140e49670_unk70*)layout->unk70)->unk40;
     int isLongLine = *(int*)allocRec >> 0x1F;
     if (*(int*)allocRec >= 0)
-        ((Struct_140e49670_allocRec*)allocRec)->unk1C = v31;
+        ((Struct_140e49670_allocRec*)allocRec)->unk1C = lineIndent;
     else
-        ((Struct_140e49670_allocRec*)allocRec)->unk04 = v31;
-    short v33 = ((Struct_140e49670_unk70*)layout->unk70)->unk44;
+        ((Struct_140e49670_allocRec*)allocRec)->unk04 = lineIndent;
+    short rightIndent = ((Struct_140e49670_unk70*)layout->unk70)->unk44;
     if ((char)isLongLine)
-        ((Struct_140e49670_allocRec*)allocRec)->unk18 = v33;
+        ((Struct_140e49670_allocRec*)allocRec)->unk18 = rightIndent;
     else
-        ((Struct_140e49670_allocRec*)allocRec)->unk24 = v33;
+        ((Struct_140e49670_allocRec*)allocRec)->unk24 = rightIndent;
     int* unk18 = (int*)layout->unk18;
     i64 dstOffset = 0x1E;
     i64 srcOffset = 0x1E;
@@ -961,44 +961,44 @@ long long Scaleform__Render__Text__ParagraphFormatter::FinalizeLine() {
     const void* alignedEnd = GFxTextLineBuffer_Line_GetFormatData((i64)layout->unk18);
     void* destination = GFxTextLineBuffer_Line_GetFormatData(newLine);
     memcpy(destination, alignedEnd, 8 * styleCount);
-    int* v40 = (int*)layout->unk18;
-    unsigned v41 = v40[2];
-    if (*v40 < 0) {
-        v41 &= 0xFFFFFFu;
-        if (v41 == 0xFFFFFFu)
-            v41 = 0xFFFFFFFFu;
+    int* sourceLine = (int*)layout->unk18;
+    unsigned baseOffset = sourceLine[2];
+    if (*sourceLine < 0) {
+        baseOffset &= 0xFFFFFFu;
+        if (baseOffset == 0xFFFFFFu)
+            baseOffset = 0xFFFFFFFFu;
     }
-    int v42;
+    int newBase;
     if (*(int*)newLine >= 0)
-        v42 = v41;
+        newBase = baseOffset;
     else
-        v42 = *(int*)((Struct_140e49670_newLine*)newLine)->unk08 ^ (v41 ^ *(int*)((Struct_140e49670_newLine*)newLine)->unk08) & 0xFFFFFF;
-    *(int*)((Struct_140e49670_newLine*)newLine)->unk08 = v42;
-    int v43 = *(int*)newLine;
+        newBase = *(int*)((Struct_140e49670_newLine*)newLine)->unk08 ^ (baseOffset ^ *(int*)((Struct_140e49670_newLine*)newLine)->unk08) & 0xFFFFFF;
+    *(int*)((Struct_140e49670_newLine*)newLine)->unk08 = newBase;
+    int newLineFlags = *(int*)newLine;
     int unk80 = layout->unk80;
     if (*(int*)newLine >= 0)
         ((Struct_140e49670_newLine*)newLine)->unk20 = unk80;
     else
         ((Struct_140e49670_newLine*)newLine)->unk0B = unk80;
     int unk84 = layout->unk84;
-    if (v43 >= 0)
+    if (newLineFlags >= 0)
         ((Struct_140e49670_newLine*)newLine)->unk26 = unk84;
     else
         ((Struct_140e49670_newLine*)newLine)->unk1A = unk84;
     if (!layout->unk125 && (((Struct_140e49670_unk00*)layout->unk00)->unk1C6 & 8) != 0) {
-        unsigned v46 = layout->unk118 - layout->unk11C;
-        if (v46) {
-            i64 v47 = layout->unk10;
-            if ((((Struct_140e49670_v47*)v47)->unk1A & 1) != 0 && (*(unsigned short*)&((Struct_140e49670_v47*)v47)->unk1A & 0x600) == 0x400) {
-                int v48 = (int)(layout->unk490 - 30.0f) - layout->unkF0 - layout->unkEC - layout->unkE8 - layout->unk7C;
-                if (v48 > 0) {
-                    int v49 = v48 / (int)v46;
+        unsigned gapCount = layout->unk118 - layout->unk11C;
+        if (gapCount) {
+            i64 paraStyle = layout->unk10;
+            if ((((Struct_140e49670_v47*)paraStyle)->unk1A & 1) != 0 && (*(unsigned short*)&((Struct_140e49670_v47*)paraStyle)->unk1A & 0x600) == 0x400) {
+                int extraSpace = (int)(layout->unk490 - 30.0f) - layout->unkF0 - layout->unkEC - layout->unkE8 - layout->unk7C;
+                if (extraSpace > 0) {
+                    int gapShare = extraSpace / (int)gapCount;
                     LineIter it;
                     GFxTextLineBuffer_Line_Begin(newLine, &it);
                     for (;;) {
                         i64 current = it.cur;
                         if (!it.cur || it.cur >= it.end) {
-                            layout->unk78 += v48;
+                            layout->unk78 += extraSpace;
                             if (it.v81)
                                 ((void (*)(i64 p))GRefCountNTSImpl_Release)(it.v81);
                             if (it.v80)
@@ -1010,12 +1010,12 @@ long long Scaleform__Render__Text__ParagraphFormatter::FinalizeLine() {
                             int unk02 = ((Struct_140e49670_cur*)it.cur)->unk02;
                             if ((unk06 & 0x40) != 0)
                                 unk02 = -((Struct_140e49670_cur*)it.cur)->unk02;
-                            int v53 = v49 + unk02;
-                            if (v53 < 0) {
-                                ((Struct_140e49670_cur*)it.cur)->unk02 = (short)abs(v53);
+                            int adjustedDelta = gapShare + unk02;
+                            if (adjustedDelta < 0) {
+                                ((Struct_140e49670_cur*)it.cur)->unk02 = (short)abs(adjustedDelta);
                                 ((Struct_140e49670_v50*)current)->unk06 = unk06 | 0x40;
                             } else {
-                                ((Struct_140e49670_cur*)it.cur)->unk02 = (short)v53;
+                                ((Struct_140e49670_cur*)it.cur)->unk02 = (short)adjustedDelta;
                                 ((Struct_140e49670_v50*)current)->unk06 = unk06 & 0xFFBF;
                             }
                         }
@@ -1025,79 +1025,79 @@ long long Scaleform__Render__Text__ParagraphFormatter::FinalizeLine() {
             }
         }
     }
-    int v54 = layout->unkE8 + layout->unkEC;
+    int lineAscent = layout->unkE8 + layout->unkEC;
     int unkB08 = layout->unkB08;
-    ((Struct_140e49670_newLine*)newLine)->unk0C = v54;
+    ((Struct_140e49670_newLine*)newLine)->unk0C = lineAscent;
     ((Struct_140e49670_newLine*)newLine)->unk10 = unkB08;
-    int v56 = *(int*)newLine;
+    int newLineBits = *(int*)newLine;
     if (*(int*)newLine >= 0)
         ((Struct_140e49670_newLine*)newLine)->unk28 = unk1D;
     else
         ((Struct_140e49670_newLine*)newLine)->unk1D = unk1D;
-    int v66;
-    bool v65;
+    int verticalOffset;
+    bool isClamped;
     if (((((Struct_140e49670_unk10*)layout->unk10)->unk1A >> 9) & 3) == 1) {
-        int v67 = v56 & 0xCFFFFFFF | 0x10000000;
-        *(int*)newLine = v67;
-        int v68 = layout->unk7C;
-        if (v67 >= 0) {
-            *(int*)&((Struct_140e49670_newLine*)newLine)->unk14 = v68;
+        int modeFlags = newLineBits & 0xCFFFFFFF | 0x10000000;
+        *(int*)newLine = modeFlags;
+        int totalExtra = layout->unk7C;
+        if (modeFlags >= 0) {
+            *(int*)&((Struct_140e49670_newLine*)newLine)->unk14 = totalExtra;
             *(int*)((Struct_140e49670_newLine*)newLine)->unk18 = unk16;
         } else {
-            ((Struct_140e49670_newLine*)newLine)->unk14 = v68;
+            ((Struct_140e49670_newLine*)newLine)->unk14 = totalExtra;
             ((Struct_140e49670_newLine*)newLine)->unk16 = unk16;
         }
         float unk490 = layout->unk490;
-        int v71 = rnd(unk490);
-        v65 = v71 - layout->unk7C < 0;
-        v66 = v71 - layout->unk7C;
+        int availableWidth = rnd(unk490);
+        isClamped = availableWidth - layout->unk7C < 0;
+        verticalOffset = availableWidth - layout->unk7C;
     } else {
         if (((((Struct_140e49670_unk10*)layout->unk10)->unk1A >> 9) & 3) != 3) {
-            int v57 = v56 & 0xCFFFFFFF;
-            *(int*)newLine = v57;
-            int v58 = layout->unk78;
-            if (v57 >= 0) {
-                *(int*)&((Struct_140e49670_newLine*)newLine)->unk14 = v58;
+            int plainFlags = newLineBits & 0xCFFFFFFF;
+            *(int*)newLine = plainFlags;
+            int runningHeight = layout->unk78;
+            if (plainFlags >= 0) {
+                *(int*)&((Struct_140e49670_newLine*)newLine)->unk14 = runningHeight;
                 *(int*)((Struct_140e49670_newLine*)newLine)->unk18 = unk16;
             } else {
-                ((Struct_140e49670_newLine*)newLine)->unk14 = v58;
+                ((Struct_140e49670_newLine*)newLine)->unk14 = runningHeight;
                 ((Struct_140e49670_newLine*)newLine)->unk16 = unk16;
             }
             goto LABEL_110;
         }
-        int v59 = v56 & 0xCFFFFFFF | 0x20000000;
-        *(int*)newLine = v59;
-        int v60 = layout->unk7C;
-        if (v59 >= 0) {
-            *(int*)&((Struct_140e49670_newLine*)newLine)->unk14 = v60;
+        int centerFlags = newLineBits & 0xCFFFFFFF | 0x20000000;
+        *(int*)newLine = centerFlags;
+        int remainingExtra = layout->unk7C;
+        if (centerFlags >= 0) {
+            *(int*)&((Struct_140e49670_newLine*)newLine)->unk14 = remainingExtra;
             *(int*)((Struct_140e49670_newLine*)newLine)->unk18 = unk16;
         } else {
-            ((Struct_140e49670_newLine*)newLine)->unk14 = v60;
+            ((Struct_140e49670_newLine*)newLine)->unk14 = remainingExtra;
             ((Struct_140e49670_newLine*)newLine)->unk16 = unk16;
         }
         int unkEC = layout->unkEC;
-        float v62 = (float)((float)(layout->unk490 - (float)unkEC) * 0.5f) - (float)(layout->unk7C / 2);
-        int v64 = rnd(v62);
-        v65 = unkEC + v64 < 0;
-        v66 = unkEC + v64;
+        float centeredOffset = (float)((float)(layout->unk490 - (float)unkEC) * 0.5f) - (float)(layout->unk7C / 2);
+        int roundedOffset = rnd(centeredOffset);
+        isClamped = unkEC + roundedOffset < 0;
+        verticalOffset = unkEC + roundedOffset;
     }
-    if (v65)
-        v66 = 0;
-    ((Struct_140e49670_newLine*)newLine)->unk0C = v66;
+    if (isClamped)
+        verticalOffset = 0;
+    ((Struct_140e49670_newLine*)newLine)->unk0C = verticalOffset;
     if ((((Struct_140e49670_unk00*)layout->unk00)->unk1C6 & 1) != 0 || (((Struct_140e49670_unk00*)layout->unk00)->unk1C4 & 0x30) != 0)
         layout->unkB24 = 1;
 LABEL_110:
-    int v72 = v54 + layout->unk78;
-    if (v72 < layout->unkB18)
-        v72 = layout->unkB18;
-    unsigned v73 = unk16 - layout->unkB0C;
-    layout->unkB18 = v72;
-    int v74 = layout->unkB08;
-    layout->unkB1C = v74 + v73;
-    double v75 = (double)(int)(unk16 + unk1D);
-    double v76 = v75 <= 0.0 ? v75 - 0.5 : v75 + 0.5;
+    int blockBottom = lineAscent + layout->unk78;
+    if (blockBottom < layout->unkB18)
+        blockBottom = layout->unkB18;
+    unsigned baselineShift = unk16 - layout->unkB0C;
+    layout->unkB18 = blockBottom;
+    int previousBottom = layout->unkB08;
+    layout->unkB1C = previousBottom + baselineShift;
+    double roundedSum = (double)(int)(unk16 + unk1D);
+    double roundedTotal = roundedSum <= 0.0 ? roundedSum - 0.5 : roundedSum + 0.5;
     layout->unkE8 = 0;
-    i64 result = (unsigned)(v74 + (int)v76);
+    i64 result = (unsigned)(previousBottom + (int)roundedTotal);
     layout->unkB08 = result;
     layout->unk110 = 0;
     layout->unk108 = 0;

@@ -178,10 +178,11 @@ struct HeapNode {
 }
 
 // sub_14132b910  name: BSPlatform::RequestListBookmarkedContent  // src: GUESS (confidence: medium) (builds request and callback, dispatches via sub_1412e3590, tags handle with "bnet::Mods::ListBookmar)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14132b910: initiates bnet::Mods::ListBookmarkedContent request and binds response callback
 int64_t BSPlatform__BSUserContentSearcherAgent::RequestListBookmarkedContent(char* callback /* src: GUESS (medium) */) {
     SKD_FN(14132b910);
-    IncomingCallable* in_cb = (IncomingCallable*)callback;  // src: GUESS (medium)
+    IncomingCallable* incoming = (IncomingCallable*)callback;  // src: GUESS (medium)
     int64_t result = -1;
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(this->bethesdaPlatform)) {
         FullRequest req;
@@ -199,6 +200,6 @@ int64_t BSPlatform__BSUserContentSearcherAgent::RequestListBookmarkedContent(cha
             BSPlatform_BSAsyncRequestMap_SetRequestName((void*)result, "bnet::Mods::ListBookmarkedContent", 0, 0);
         }
     }
-    in_cb->~IncomingCallable();
+    incoming->~IncomingCallable();
     return result;
 }

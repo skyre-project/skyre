@@ -1758,6 +1758,7 @@ bool ProcessLists::IsCrimeinGlobalCrimeList(TESObjectREFR* victim /* src: GUESS 
 }
 
 // sub_140782350  name: ProcessLists::RemoveAllCrimesforAnActor  // src: FO4_PDB (order: between 1407820d0 and 140782610; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 785, here 497)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140782350 -- drop every entry that belongs to `owner` from the seven simple lists at +0xB0..+0xE0.
 // An entry (list item) carries two handles (+0x8, +0xC) and an object at +0x60. For each entry whose +0xC handle
 // resolves to `owner`: unless sub_140782550 still claims the +0x60 object, sub_1403b4b40(obj, 0); if the +0x8 handle
@@ -1781,9 +1782,9 @@ void ProcessLists::RemoveAllCrimesforAnActor(char* owner /* src: GUESS (medium) 
                 TESFaction* obj = (TESFaction*)e->unk60;  // src: GUESS (medium) object at +0x60
                 if (obj && !ProcessLists_IsEnemyFactionofOtherCrime(ProcessLists_pInstance, (char*)obj, (char*)e))
                     TESFaction_SetPCAnEnemy(obj, 0);
-                unsigned h2 = e->unk08;  // src: GUESS (medium) handle at +0x8 (form handle)
+                unsigned linkedHandle = e->unk08;  // src: GUESS (medium) handle at +0x8 (form handle)
                 HandleRef_140782350 ref;  // src: GUESS (medium) resolved form reference
-                ((void (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(&h2, &ref.p);
+                ((void (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(&linkedHandle, &ref.p);
                 if (ref.p) {
                     Actor* actor = (Actor*)(((Struct_140782350_p*)ref.p)->unk1A == 0x3E ? ref.p : 0);  // src: GUESS (medium) actor-type form
                     if (actor)

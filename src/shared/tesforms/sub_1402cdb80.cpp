@@ -66,6 +66,7 @@ struct RefGuard {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned int sub_1402cdb80(clib::BSTScatterTableBody* self, char*** filter /* src: GUESS (medium) */) {
     Entry* tableEnd = 0;  // src: GUESS (low)
     Entry* it = 0;  // src: GUESS (low)
@@ -94,12 +95,12 @@ extern "C" unsigned int sub_1402cdb80(clib::BSTScatterTableBody* self, char*** f
             if (ref && ref->parentCell == nullptr) {
                 Struct_1402cdb80_mgr* mgr = (Struct_1402cdb80_mgr*)*(char**)filterCtx->unk00;  // src: GUESS (medium)
                 unsigned int flags = mgr->unk10;  // src: GUESS (medium)
-                bool(__fastcall * vf218)(char*) = ((bool(__fastcall*)(char*))(*(const TESObjectREFR_vtbl**)ref)->GetFullLODRef);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
+                bool(__fastcall * fullLodCheck)(char*) = ((bool(__fastcall*)(char*))(*(const TESObjectREFR_vtbl**)ref)->GetFullLODRef);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
                 // flags bit 13 selects the vfunc-gated path
                 if ((flags >> 13) & 1) {
-                    if (vf218((char*)ref))
+                    if (fullLodCheck((char*)ref))
                         BSTArray_NiPointer_T_push_back(filterCtx->unk08, &g.p);
-                } else if (!vf218((char*)ref)) {
+                } else if (!fullLodCheck((char*)ref)) {
                     ref = (TESObjectREFR*)g.p;
                     float x = ref->data.location.x;  // src: GUESS (low)
                     float ix = (float)(int)x;  // src: GUESS (low)

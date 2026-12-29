@@ -37,7 +37,7 @@ struct GroundPathPathingNodeGenerator : public IPathingNodeGenerator {
     float actorHeight;                        // 1C  // src: FO4_PDB (confidence: high) GroundPathPathingNodeGenerator::fActorHeight (float read just before the radius in GenerateNodesForSegment in both games)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long GenerateNodesForArc(char* a2, char* a3, Struct_141243470* a4, long long a5); // sub_1412419a0
+    SKD_METHOD long long GenerateNodesForArc(char* startPoint /* src: GUESS (low) */, char* endPoint /* src: GUESS (low) */, Struct_141243470* a4, long long a5); // sub_1412419a0
     SKD_METHOD bool GenerateNodesForSegment(float* startLoc /* src: GUESS (medium) */, float* endLoc /* src: GUESS (medium) */); // sub_141241b70
     SKD_METHOD GroundPathPathingNodeGenerator* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141243b70
 };

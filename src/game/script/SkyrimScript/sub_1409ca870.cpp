@@ -37,6 +37,7 @@ struct Table {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1409ca870(Table* table /* src: GUESS (high) */, const unsigned int* key /* src: GUESS (high) */, volatile long* const* valueRef /* src: GUESS (high) */) {
     unsigned int keyHash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&keyHash, *key);
@@ -95,9 +96,9 @@ extern "C" bool sub_1409ca870(Table* table /* src: GUESS (high) */, const unsign
                 } while (!freeSlot);
                 table->freeCount = freeCount - 1;
                 if (freeSlot) {
-                    unsigned int h2;  // src: GUESS (low)
-                    BSCRC32_CRC_4Bytes(&h2, slot->key);
-                    Entry* head = &entries[h2 & (table->capacity - 1)];  // src: GUESS (medium)
+                    unsigned int slotHash;  // src: GUESS (low)
+                    BSCRC32_CRC_4Bytes(&slotHash, slot->key);
+                    Entry* head = &entries[slotHash & (table->capacity - 1)];  // src: GUESS (medium)
                     if (slot == head) {
                         // colliding entry sits in its home bucket: chain the new one after it
                         Entry* oldNext = slot->next;

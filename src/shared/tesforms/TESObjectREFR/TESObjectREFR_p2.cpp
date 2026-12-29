@@ -1313,15 +1313,16 @@ void TESObjectREFR::CreateGroupData(FORM* outRecord__p /* src: GUESS (medium) */
 }
 
 // sub_1402e02d0  name: TESObjectREFR::UpdateSoundCallBack  // src: COMMONLIB (vtable slot 0x40: virtual void UpdateSoundCallBack(bool a_endSceneAction))
-// sub_1402e02d0 -- Per-tick update of an actor's pending state record (lVar3 = sub_1401692e0(p1+0x70)).
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1402e02d0 -- Per-tick update of an actor's pending state record (speechState = sub_1401692e0(p1+0x70)).
 // With no record: optional notify through the global manager DAT_1431df408, then the vtbl[74] path. With a record
 // flagged at +0x18 the global dirty/refresh logic runs; otherwise the countdown at +0x1c (DAT_143275608 step, 0.001 per
 // tick by sub_140cc9990) decides whether to post a message via sub_140983e80. Control flow follows the decompile;
 // several helper-level side effects are opaque here.
 void TESObjectREFR::UpdateSoundCallBack() {
     SKD_FN(1402e02d0);
-    Struct_1402e6e50* lVar3 = (Struct_1402e6e50*)ExtraDataList_GetExtraDataByType(&this->extraList);
-    if (!lVar3) {
+    Struct_1402e6e50* speechState = (Struct_1402e6e50*)ExtraDataList_GetExtraDataByType(&this->extraList);
+    if (!speechState) {
         if (!MenuTopicManager_pInstance[0xbb] && MenuTopicManager_pInstance[0xb3])
             MenuTopicManager_SpeakerShutMenu(MenuTopicManager_pInstance, this, 1);
         BGSScene* o = (BGSScene*)this->GetCurrentScene();
@@ -1331,25 +1332,25 @@ void TESObjectREFR::UpdateSoundCallBack() {
         return;
     }
 
-    if (lVar3->unk18) {
-        int iVar2 = *(int*)BSUntypedPointerHandle_16_10_hNull;
+    if (speechState->unk18) {
+        int speakerHandle = *(int*)BSUntypedPointerHandle_16_10_hNull;
         if (!this || (this->_refCount & 0x3ff)) {
             int id = 0;
             CreateRefHandle((unsigned*)&id, this);
-            iVar2 = id;
+            speakerHandle = id;
         }
-        if (MenuTopicManager_pInstance[0xb1] && ((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->unk68 == iVar2) {
+        if (MenuTopicManager_pInstance[0xb1] && ((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->unk68 == speakerHandle) {
             if (!MenuTopicManager_pInstance[0xb9]) {
                 MenuTopicManager_pInstance[0xb5] = 1;
                 sub_1405efdf0(MenuTopicManager_pInstance, 0);
                 SubtitleManager_HideSubtitle(SubtitleManager_pInstance, this);
             }
             MenuTopicManager_pInstance[0xb9] = 0;
-            Opaque_1402e02d0_a4* a4 = (Opaque_1402e02d0_a4*)ExtraSayToTopicInfo_GetTopic(lVar3);
-            if (a4) {
-                DialogueItem* u5 = (DialogueItem*)ExtraSayToTopicInfo_GetTopic(lVar3);
-                if (DialogueItem_GetCurrentResponse(u5)) {
-                    lVar3->unk18 = 0;
+            Opaque_1402e02d0_a4* topicInfo = (Opaque_1402e02d0_a4*)ExtraSayToTopicInfo_GetTopic(speechState);
+            if (topicInfo) {
+                DialogueItem* dialogueItem = (DialogueItem*)ExtraSayToTopicInfo_GetTopic(speechState);
+                if (DialogueItem_GetCurrentResponse(dialogueItem)) {
+                    speechState->unk18 = 0;
                     return;
                 }
             }
@@ -1359,12 +1360,12 @@ void TESObjectREFR::UpdateSoundCallBack() {
         }
         DialogueItem* r = (DialogueItem*)(sub_14016e0c0((BaseExtraList*)&this->extraList));
         if (r) {
-            Struct_14068ddc0* r2 = (Struct_14068ddc0*)DialogueItem_GetCurrentResponse(r);
-            if (r2) {
-                Struct_14068ddc0* r3 = (Struct_14068ddc0*)DialogueItem_GetCurrentResponse(r);
-                if (!r3)
+            Struct_14068ddc0* response = (Struct_14068ddc0*)DialogueItem_GetCurrentResponse(r);
+            if (response) {
+                Struct_14068ddc0* responseAgain = (Struct_14068ddc0*)DialogueItem_GetCurrentResponse(r);
+                if (!responseAgain)
                     return;
-                lVar3->unk18 = 0;
+                speechState->unk18 = 0;
                 SubtitleManager_HideSubtitle(SubtitleManager_pInstance, this);
                 unsigned char rec[12] = {0};
                 *(int*)rec = -1;
@@ -1379,44 +1380,44 @@ void TESObjectREFR::UpdateSoundCallBack() {
         this->SetSayToTopic(0);
         sub_14016edb0(&this->extraList);
         SubtitleManager_HideSubtitle(SubtitleManager_pInstance, this);
-        if (!MenuTopicManager_pInstance[0xb1] && ((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->unk68 == iVar2)
+        if (!MenuTopicManager_pInstance[0xb1] && ((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->unk68 == speakerHandle)
             MenuTopicManager_SetLastSpeaker(MenuTopicManager_pInstance, 0);
         return;
     }
 
-    if (0.0f <= lVar3->unk1C) {
-        float v = lVar3->unk1C - *(float*)appTimer_2;
-        lVar3->unk1C = v;
+    if (0.0f <= speechState->unk1C) {
+        float v = speechState->unk1C - *(float*)appTimer_2;
+        speechState->unk1C = v;
         if (v > 0.0f)
             return;
-        lVar3->unk18 = 1;
+        speechState->unk18 = 1;
         return;
     }
 
-    int iVar2 = BSSoundHandle_GetDuration(&lVar3->unk28);
-    if (iVar2 == 0 || lVar3->unk1C != -1.0f) {
-        if (BSSoundHandle_IsValid(&lVar3->unk28))
+    int speakerHandle = BSSoundHandle_GetDuration(&speechState->unk28);
+    if (speakerHandle == 0 || speechState->unk1C != -1.0f) {
+        if (BSSoundHandle_IsValid(&speechState->unk28))
             return;
-        if (lVar3->unk18)
+        if (speechState->unk18)
             return;
     }
 
     if (((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->unk38) {
-        DialogueSoundQueueNode* puVar7 = (DialogueSoundQueueNode*)sub_1405edf10(((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->unk38);
-        if (puVar7) {
+        DialogueSoundQueueNode* soundNode = (DialogueSoundQueueNode*)sub_1405edf10(((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->unk38);
+        if (soundNode) {
             const char* name = str_Empty_19;
-            if (puVar7->unk00)
-                name = (const char*)puVar7->unk00;
+            if (soundNode->unk00)
+                name = (const char*)soundNode->unk00;
             SubtitleManager_ShowSubtitle(SubtitleManager_pInstance, this, name, 1);
         }
     }
-    float fVar9 = *(float*)fGameplayVoiceFilePadding;
-    iVar2 = BSSoundHandle_GetDuration(&lVar3->unk28);
-    fVar9 = (float)iVar2 * 0.001f + fVar9;
-    lVar3->unk1C = fVar9;
-    if (fVar9 > 0.0f)
+    float countdown = *(float*)fGameplayVoiceFilePadding;
+    speakerHandle = BSSoundHandle_GetDuration(&speechState->unk28);
+    countdown = (float)speakerHandle * 0.001f + countdown;
+    speechState->unk1C = countdown;
+    if (countdown > 0.0f)
         return;
-    *(unsigned int*)&lVar3->unk1C = 0x40000000u;
+    *(unsigned int*)&speechState->unk1C = 0x40000000u;
 }
 
 // sub_1402e6780  name: TESObjectREFR::RestoreRagDollData  // src: FO4_PDB (TESObjectREFR::RestoreRagDollData, Diaphora partial match (Same rare MD Index, ratio 0.852), agrees with candidate rank 1)
@@ -2147,9 +2148,10 @@ void* TESObjectREFR::GetAITargetRef() {
 }
 
 // sub_1406bd530  name: `anonymous namespace'::CalcFallingDamage  // src: LE_MAP (matched by hand, confidence: medium: body, callers; `anonymous namespace'::CalcFallingDamage: computes the damage of a fall from its height and speed by the game settings, none in deep water; OnHardLanding and TakeRagdollFallDamage call it)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406bd530 -- float scaling helper: if a>0 and the state value sub_140685c30((TESObjectREFR*)this, f@+0x5c, p@+0x60)
 // is below 0.7, pick one of two tuning triples (a different set for the special global actor
-// DAT_1431df300) and when a exceeds k0*b compute powf((a-k0*b)*k1, k2), publish it through
+// DAT_1431df300) and when a exceeds minHeight*b compute powf((a-minHeight*b)*k1, k2), publish it through
 // sub_14038cff0(0x3a, this, &out) (which may rewrite it) and return it; otherwise return 0 / the
 // untouched out value.
 float TESObjectREFR::ComputeExcessScaledValue(float value /* src: GUESS (low) */, float baseValue /* src: GUESS (low) */) {
@@ -2157,18 +2159,18 @@ float TESObjectREFR::ComputeExcessScaledValue(float value /* src: GUESS (low) */
     float out = 0.0f;  // src: GUESS (medium)
     if (0.0f < value) {
         if (Actor_IsPointDeepUnderWater(this, this->data.location.z, this->parentCell) < kFloat_0p7) {
-            float k0, k1, k2;  // src: GUESS (low)
+            float minHeight, k1, k2;  // src: GUESS (low)
             if (((char*)this) == ((void*)TESObjectREFR_pPlayerRefr)) {
-                k0 = fJumpFallHeightMin;
+                minHeight = fJumpFallHeightMin;
                 k1 = fJumpFallHeightMult;
                 k2 = fJumpFallHeightExponent;
             } else {
-                k0 = fJumpFallHeightMinNPC;
+                minHeight = fJumpFallHeightMinNPC;
                 k1 = fJumpFallHeightMultNPC;
                 k2 = fJumpFallHeightExponentNPC;
             }
-            if (k0 * baseValue < value) {
-                out = crt_powf((value - k0 * baseValue) * k1, k2);
+            if (minHeight * baseValue < value) {
+                out = crt_powf((value - minHeight * baseValue) * k1, k2);
                 BGSEntryPoint_HandleEntryPoint(0x3a, this, &out);
             }
         }
@@ -2917,12 +2919,13 @@ LABEL_34:
 }
 
 // sub_140a5d370  name: SkyrimScript::`anonymous namespace'::MoveObjectTo  // src: LE_MAP (?MoveObjectTo@?A0xfa5e5c7d@SkyrimScript@@YAXAAVTESObjectREFR@@ABV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BA@$09@@@@PAVTESObjectCELL@@PAVTESWorldSpace@@ABVNiPoint3@@4@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: TESObjectREFR::MoveTo_Impl)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140a5d370: moves/teleports a reference (player, actor, or generic TESObjectREFR) to a target cell/worldspace and position.
-void TESObjectREFR::MoveTo_Impl(unsigned int* a2, TESObjectCELL* a3, TESWorldSpace* a4, float* a5, float* a6) {
+void TESObjectREFR::MoveTo_Impl(unsigned int* destHandle /* src: GUESS (medium) */, TESObjectCELL* targetCell /* src: GUESS (medium) */, TESWorldSpace* targetWorldSpace /* src: GUESS (medium) */, float* position /* src: GUESS (medium) */, float* rotation /* src: GUESS (medium) */) {
     SKD_FN(140a5d370);
-    TESObjectREFR* v9 = nullptr;
+    TESObjectREFR* actorRef = nullptr;
     if (this->formType == FormType::kActorCharacter)
-        v9 = this;
+        actorRef = this;
 
     bool isPlayer = (((char*)this) == TESObjectREFR_pPlayerRefr);
 
@@ -2930,7 +2933,7 @@ void TESObjectREFR::MoveTo_Impl(unsigned int* a2, TESObjectCELL* a3, TESWorldSpa
     LockGuard_140a5d370 lockGuard;
     UnkGuard unkGuard((char*)this);
 
-    if (!v9 && ((this->formFlags >> 11) & 1) == 0) {
+    if (!actorRef && ((this->formFlags >> 11) & 1) == 0) {
         TES_LockHavokUpdateMT(g_tes, 1);
         lockGuard.locked = true;
         if (((this->formFlags >> 11) & 1) == 0) {
@@ -2941,15 +2944,15 @@ void TESObjectREFR::MoveTo_Impl(unsigned int* a2, TESObjectCELL* a3, TESWorldSpa
 
     unsigned int handleTmp;
     unsigned int* h = ExtraDataList_GetContainerReferenceHandle(&this->extraList, &handleTmp);
-    char* v26 = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, &v26);
-    refGuard.p = v26;
-    if (v26) {
-        Opaque_140a5d370_v15* v15 = (Opaque_140a5d370_v15*)((long long** (*)(char* a))TESObjectREFR_GetInventoryChanges)(v26);
-        if (v15) {
-            InventoryChanges_RemoveReference((long long**)v15, this, 0, 1);
+    char* containerRef = nullptr;
+    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, &containerRef);
+    refGuard.p = containerRef;
+    if (containerRef) {
+        Opaque_140a5d370_v15* changes = (Opaque_140a5d370_v15*)((long long** (*)(char* a))TESObjectREFR_GetInventoryChanges)(containerRef);
+        if (changes) {
+            InventoryChanges_RemoveReference((long long**)changes, this, 0, 1);
         }
-        SendUIMessage_SendInventoryUpdateMessage(v26, nullptr);
+        SendUIMessage_SendInventoryUpdateMessage(containerRef, nullptr);
     }
 
     if (isPlayer) {
@@ -2963,46 +2966,46 @@ void TESObjectREFR::MoveTo_Impl(unsigned int* a2, TESObjectCELL* a3, TESWorldSpa
         md.f3c = (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull);
         md.f41 = 1;
         md.f42 = 1;
-        md.x = a5[0];
-        md.y = a5[1];
-        md.z = a5[2];
-        md.rz = a6[2];
+        md.x = position[0];
+        md.y = position[1];
+        md.z = position[2];
+        md.rz = rotation[2];
         md.f40 = 1;
-        if (a4) {
-            md.f0 = (long long)a4;
-        } else if (a3) {
+        if (targetWorldSpace) {
+            md.f0 = (long long)targetWorldSpace;
+        } else if (targetCell) {
             long long c = md.f8;
-            if ((*(unsigned char*)&a3->cellFlags & 1) != 0)
-                c = (long long)a3;
+            if ((*(unsigned char*)&targetCell->cellFlags & 1) != 0)
+                c = (long long)targetCell;
             md.f8 = c;
         }
-        md.f38 = *a2;
+        md.f38 = *destHandle;
         PlayerCharacter_RequestPositionPlayer((char*)g_pPlayer, (char*)&md);
-    } else if (v9) {
-        ((Actor*)v9)->StopInteractingQuick(1);
-        Actor_WarpTo((long long*)v9, (long long)a5, a6[2], 0.0f, (long long)a3, (long long)a4, 1);
+    } else if (actorRef) {
+        ((Actor*)actorRef)->StopInteractingQuick(1);
+        Actor_WarpTo((long long*)actorRef, (long long)position, rotation[2], 0.0f, (long long)targetCell, (long long)targetWorldSpace, 1);
     } else {
-        TESObjectREFR_SetLocationOnReference(this, a5);
-        if (a3 && TES_IsCellLoaded((long long)g_tes, a3, 0)) {
-            this->SetAngle(a6);
-            NiAVObject* v21 = this->Get3D2();
-            if (v21) {
-                v21->local.translate.x = this->data.location.x;
-                v21->local.translate.y = this->data.location.y;
-                v21->local.translate.z = this->data.location.z;
-                char v42[56];
-                Struct_1402da3d0* v22 = this->GetOrientation((Struct_1402da3d0*)v42);  // src: GUESS (confidence: low) (read off the code: v22 -> Struct_1402da3d0)
-                _mm_storeu_ps((float*)&v21->local, _mm_loadu_ps((const float*)v22));
-                _mm_storeu_ps(&v21->local.rotate.entry[1][1], _mm_loadu_ps((const float*)&v22->unk10));
-                *(unsigned int*)&v21->local.rotate.entry[2][2] = v22->unk20;
-                bhkNiCollisionObject_ResetSim(v21, 1);
+        TESObjectREFR_SetLocationOnReference(this, position);
+        if (targetCell && TES_IsCellLoaded((long long)g_tes, targetCell, 0)) {
+            this->SetAngle(rotation);
+            NiAVObject* targetNode = this->Get3D2();
+            if (targetNode) {
+                targetNode->local.translate.x = this->data.location.x;
+                targetNode->local.translate.y = this->data.location.y;
+                targetNode->local.translate.z = this->data.location.z;
+                char orientBuffer[56];
+                Struct_1402da3d0* orientation = this->GetOrientation((Struct_1402da3d0*)orientBuffer);  // src: GUESS (confidence: low) (read off the code: orientation -> Struct_1402da3d0)
+                _mm_storeu_ps((float*)&targetNode->local, _mm_loadu_ps((const float*)orientation));
+                _mm_storeu_ps(&targetNode->local.rotate.entry[1][1], _mm_loadu_ps((const float*)&orientation->unk10));
+                *(unsigned int*)&targetNode->local.rotate.entry[2][2] = orientation->unk20;
+                bhkNiCollisionObject_ResetSim(targetNode, 1);
                 Vec2 zeroVec;
                 zeroVec.x = 0.0f;
                 zeroVec.y = 0;
-                NiAVObject_Update(v21, &zeroVec);
+                NiAVObject_Update(targetNode, &zeroVec);
             }
         }
-        this->MoveRefToNewSpace((long long*)a3, (long long*)a4);
+        this->MoveRefToNewSpace((long long*)targetCell, (long long*)targetWorldSpace);
         TESObjectCELL* parentCell = this->parentCell;
         if (parentCell && TES_IsCellLoaded((long long)g_tes, parentCell, 0)) {
             this->InitHavok();

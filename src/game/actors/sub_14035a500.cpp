@@ -42,10 +42,10 @@ extern "C" void TESObjectREFR_MarkAsPickedUp(TESObjectREFR* self);  // 1402f38a0
 extern "C" long long TESObjectREFR_AddReferenceItem(TESObjectREFR* h, TESObjectREFR* self, int n, unsigned char a, char b);  // 1402e7b60
 extern "C" long long DAT_1431df300;
 
-extern "C" bool sub_14035a500(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* scriptData /* src: GUESS (low) */, TESObjectREFR* refr /* src: GUESS (medium) */, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, double* a7, int* offset /* src: GUESS (low) */) {
+extern "C" bool sub_14035a500(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* scriptData /* src: GUESS (low) */, TESObjectREFR* refr /* src: GUESS (medium) */, TESObjectREFR* sourceRef /* src: GUESS (medium) */, Script* activeScript /* src: GUESS (medium) */, ScriptLocals* locals /* src: GUESS (medium) */, double* a7, int* offset /* src: GUESS (low) */) {
     int suppressMsg = 0;  // src: GUESS (low) -- the 2nd extracted argument (retail [rsp+0x50], passed as stack slot 4)
     long long newOwner = 0;  // src: GUESS (medium) -- resolved handle, compared against DAT_1431df300
-    if (!Script_ParseParameters((char*)self, (char*)scriptData, (unsigned*)offset, refr, (long long)a4, a5, (long long)a6, &newOwner, &suppressMsg))
+    if (!Script_ParseParameters((char*)self, (char*)scriptData, (unsigned*)offset, refr, (long long)sourceRef, activeScript, (long long)locals, &newOwner, &suppressMsg))
         return false;
     if (refr && TESContainer_ContainerCanHoldType(*(char*)((char*)refr->data.objectReference + 0x1a)) && newOwner && TESObjectREFR_GetCalcLevel_e8660((TESObjectREFR*)newOwner)) {
         unsigned handle;  // src: GUESS (medium) -- +0x70 handle of refr

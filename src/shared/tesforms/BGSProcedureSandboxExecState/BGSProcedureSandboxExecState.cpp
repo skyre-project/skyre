@@ -676,6 +676,7 @@ extern "C" unsigned int Calendar_GetMidnightsPassed(void* a);  // 1406460a0
 extern "C" void AiFormulas_ComputeRandomSandboxActivityStartAndDuration(int idx, void* out1, void* out2);  // 14041da40
 
 // sub_14047dd90  name: BGSProcedureSandboxExecState::BGSProcedureSandboxExecState  // src: LE_MAP (??0BGSProcedureSandboxExecState@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14047dd90: BGSProcedureSandboxExecState constructor
 BGSProcedureSandboxExecState* BGSProcedureSandboxExecState::Construct() {
     SKD_FN(14047dd90);
@@ -695,8 +696,8 @@ BGSProcedureSandboxExecState* BGSProcedureSandboxExecState::Construct() {
     subobj->unk08 = vtbl_1418c5d70;
     subobj->unk18 = 0;
 
-    void* mm18 = new MM18();  // src: GUESS (medium)
-    *(void**)&subobj->unk18 = mm18;
+    void* helperObject = new MM18();  // src: GUESS (medium)
+    *(void**)&subobj->unk18 = helperObject;
     subobj->unk00 = vtbl_1418c5de0;
     subobj->unk08 = vtbl_1418c5e50;
 
@@ -824,7 +825,8 @@ unsigned long long BGSProcedureSandboxExecState::RecycleChildren() {
 }
 
 // sub_14047e230  name: BGSProcedureSandboxExecState::ProcessHigh  // src: FO4_PDB (order: between 14047e1a0 and 14047fff0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 5112, here 3240)
-// sub_14047e230: BGSProcedureSandboxExecState (a1) main update for the actor **a2.
+// locals: src: GUESS (confidence: low) (named from their use)
+// sub_14047e230: BGSProcedureSandboxExecState (a1) main update for the actor **context.
 // a1+0x30 holds the actor's current path/move-to request (refcounted, +8) -- dropped when the actor's own request
 // (sub_1406a5bc0) differs and is not one of the "keep" kinds; a1+0x28 is the sandbox anchor (vslots 7/8/9/10: position,
 // space, key, radius), +0x6C / +0x80 handles of the anchor ref and the current spot ref. If the request is gone or the
@@ -833,89 +835,89 @@ unsigned long long BGSProcedureSandboxExecState::RecycleChildren() {
 // must be re-picked (sub_14047fff0), and the per-kind (+0x3C) completion check (sub_140486b40 / 140464a40 / 140494ec0 /
 // 14048d930 on a {actor ref, a1+0x40, flag} context) ends or keeps the request. Resolved references are released through
 // their refcount at +8 (vslot 0) or +0x28 (vslot 1 of the +0x20 base).
-void BGSProcedureSandboxExecState::ProcessHigh(unsigned long long** a2) {
+void BGSProcedureSandboxExecState::ProcessHigh(unsigned long long** context /* src: GUESS (low) */) {
     SKD_FN(14047e230);
-    Actor* actor = (Actor*)(**a2);  // src: GUESS (high) (*a2 deref, passed as actor everywhere)
+    Actor* actor = (Actor*)(**context);  // src: GUESS (high) (*context deref, passed as actor everywhere)
     AIProcess* process = (AIProcess*)(*(char**)&actor->currentProcess);  // src: GUESS (medium) (currentProcess of the actor)
-    AIProcess* v5 = process;  // src: GUESS (low) (copy of process, updated after re-check)
+    AIProcess* activeProcess = process;  // src: GUESS (low) (copy of process, updated after re-check)
     void** reqSlot = (void**)&this->pathRequest;  // src: GUESS (high) (a1+0x30 request slot)
     TESObjectREFR* pathRef = 0;  // src: GUESS (medium) (ref from a1+0x6C handle)
     Opaque_14047e230_spotRef* spotRef = 0;  // src: GUESS (medium) (ref from a1+0x80 handle)
-    Opaque_14047e230_v88* v88 = 0;
-    bool v13;
-    unsigned v43;
+    Opaque_14047e230_v88* currentTarget = 0;
+    bool needsRepath;
+    unsigned stateCode;
     int v49;
     unsigned h;
-    unsigned h2;
-    char v113;
-    float v11;
+    unsigned spotHandle;
+    char isAtLocation;
+    float anchorRadius;
 
     if (*reqSlot) {
-        char* v83 = 0;
-        Actor_GetCurrentPathingRequest(actor, &v83);
-        if (*reqSlot != v83 && !Actor_IsWaitingOnPath(actor)) {
-            if (v83 && actor->IsPathing()) {
-                int t = ((BSPathingRequest*)v83)->GetType();
+        char* currentReq = 0;
+        Actor_GetCurrentPathingRequest(actor, &currentReq);
+        if (*reqSlot != currentReq && !Actor_IsWaitingOnPath(actor)) {
+            if (currentReq && actor->IsPathing()) {
+                int t = ((BSPathingRequest*)currentReq)->GetType();
                 if (t != (int)PathingRequestClosePoint_GetClassType() && t != PathingRequestStopMoving_GetClassType())
                     dropReq(reqSlot);
-                v5 = process;
+                activeProcess = process;
             } else {
                 dropReq(reqSlot);
             }
         }
-        if (v83)
-            relobj((Struct_14047dd90_relobj_o*)v83);
+        if (currentReq)
+            relobj((Struct_14047dd90_relobj_o*)currentReq);
     }
-    if (!v5) {
-        BGSProcessContext_SetNodeFailed((char*)a2);
+    if (!activeProcess) {
+        BGSProcessContext_SetNodeFailed((char*)context);
         return;
     }
 
     {
         IAIWorldLocation* anchor = this->location;
-        v11 = ((float (*)(void*))(*(const IAIWorldLocation_vtbl**)anchor)->GetRadius)(anchor);  // class: RECORDED (receiver seen in the original game)
+        anchorRadius = ((float (*)(void*))(*(const IAIWorldLocation_vtbl**)anchor)->GetRadius)(anchor);  // class: RECORDED (receiver seen in the original game)
     }
     if (!AIProcess_GetSandboxLocation(actor->currentProcess))
         AIProcess_SetSandboxLocation((char*)actor->currentProcess, (char*)this->location);
-    v113 = this->UpdateIsActorAtLocation(actor, v11);
+    isAtLocation = this->UpdateIsActorAtLocation(actor, anchorRadius);
     h = this->centerRefHandle;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h, (char**)&pathRef);
-    h2 = this->currentTargetObjectHandle;
-    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h2, (char**)&spotRef);
+    spotHandle = this->currentTargetObjectHandle;
+    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&spotHandle, (char**)&spotRef);
 
     Struct_14047e230_req* req = (Struct_14047e230_req*)*reqSlot;
     if (req) {
         if (!pathRef && !this->location) {
-            v13 = false;
+            needsRepath = false;
             goto L59;
         }
         float* pt = &req->unk58;
-        Opaque_14047e230_v87* v87 = (Opaque_14047e230_v87*)*BSPathingLocation_GetCell((char*)pt);
-        if (v87)
-            _InterlockedIncrement((volatile long*)((Struct_14047e230_v87*)v87)->unk08);
-        Struct_14047e230_v17* v17 = (Struct_14047e230_v17*)Pathing_GetCell(Pathing_pInstance, &v87);
-        void* v91 = Pathing_GetWorldSpace(Pathing_pInstance, &v87);
-        if (v17 && !(v17->unk40 & 1))
-            v17 = 0;
-        Struct_14047e230_v20* v20;
-        TESWorldSpace* v19;
+        Opaque_14047e230_v87* pathCell = (Opaque_14047e230_v87*)*BSPathingLocation_GetCell((char*)pt);
+        if (pathCell)
+            _InterlockedIncrement((volatile long*)((Struct_14047e230_v87*)pathCell)->unk08);
+        Struct_14047e230_v17* cellData = (Struct_14047e230_v17*)Pathing_GetCell(Pathing_pInstance, &pathCell);
+        void* pathWorldSpace = Pathing_GetWorldSpace(Pathing_pInstance, &pathCell);
+        if (cellData && !(cellData->unk40 & 1))
+            cellData = 0;
+        Struct_14047e230_v20* anchorCell;
+        TESWorldSpace* anchorWorldSpace;
         if (pathRef) {
-            v19 = pathRef->GetWorldSpace();
-            v20 = (Struct_14047e230_v20*)pathRef->parentCell;
+            anchorWorldSpace = pathRef->GetWorldSpace();
+            anchorCell = (Struct_14047e230_v20*)pathRef->parentCell;
         } else {
             IAIWorldLocation* anchor = this->location;
-            v19 = (TESWorldSpace*)((void* (*)(void*))(*(const IAIWorldLocation_vtbl**)anchor)->GetWorldSpace)(anchor);
-            v20 = (Struct_14047e230_v20*)(char*)anchor->GetParentCell();
+            anchorWorldSpace = (TESWorldSpace*)((void* (*)(void*))(*(const IAIWorldLocation_vtbl**)anchor)->GetWorldSpace)(anchor);
+            anchorCell = (Struct_14047e230_v20*)(char*)anchor->GetParentCell();
         }
-        if (v20 && !(v20->unk40 & 1))
-            v20 = 0;
+        if (anchorCell && !(anchorCell->unk40 & 1))
+            anchorCell = 0;
         bool same = false;
-        if (v20)
-            same = (char*)v20 == (char*)v17;
-        else if (!v17)
-            same = v19 == v91;
-        float lim = *(float*)fSandBoxRadiusHysteresis + v11;
-        if (same && !(v11 < 0.0f)) {
+        if (anchorCell)
+            same = (char*)anchorCell == (char*)cellData;
+        else if (!cellData)
+            same = anchorWorldSpace == pathWorldSpace;
+        float lim = *(float*)fSandBoxRadiusHysteresis + anchorRadius;
+        if (same && !(anchorRadius < 0.0f)) {
             float x = pt[0];
             float y = pt[1];
             float z = pt[2];
@@ -929,17 +931,17 @@ void BGSProcedureSandboxExecState::ProcessHigh(unsigned long long** a2) {
             float dy = y - p[1];
             float dx = x - p[0];
             float dz = z - p[2];
-            v13 = (dy * dy + dx * dx + dz * dz) > lim * lim;
+            needsRepath = (dy * dy + dx * dx + dz * dz) > lim * lim;
         } else {
-            v13 = false;
+            needsRepath = false;
         }
-        if (v87)
-            relobj((Struct_14047dd90_relobj_o*)v87);
+        if (pathCell)
+            relobj((Struct_14047dd90_relobj_o*)pathCell);
     } else {
-        v13 = v113 == 0;
+        needsRepath = isAtLocation == 0;
     }
 
-    if (v13) {
+    if (needsRepath) {
         if (!Actor_IsWaitingOnPath(actor) && BGSAIOperationsMeter_CheckAndLogPermissionForPathing(BGSAIOperationsMeter_pInstance)) {
             unsigned oldTag = core1_tlsAllocTag;
             core1_tlsAllocTag = 0x4E;
@@ -951,14 +953,14 @@ void BGSProcedureSandboxExecState::ProcessHigh(unsigned long long** a2) {
                 nw = PathingRequest_ctor_e3260((void**)nw);
             BSTSmartPointer_assign_sub(reqSlot, nw);
             if (pathRef) {
-                TESObjectCELL* v32 = pathRef->parentCell;
-                TESWorldSpace* v33 = pathRef->GetWorldSpace();
-                actor->BuildRequest(reqSlot, &pathRef->data.location.x, v32, v33, rad, 0);
+                TESObjectCELL* spotCell = pathRef->parentCell;
+                TESWorldSpace* spotWorldSpace = pathRef->GetWorldSpace();
+                actor->BuildRequest(reqSlot, &pathRef->data.location.x, spotCell, spotWorldSpace, rad, 0);
             } else {
-                TESForm* s9 = (TESForm*)((void* (*)(void*))(*(const IAIWorldLocation_vtbl**)anchor)->GetWorldSpace)(anchor);
-                TESObjectCELL* s8 = (TESObjectCELL*)(((IAIWorldLocation*)anchor)->GetParentCell());
-                Opaque_14047e230_s7* s7 = (Opaque_14047e230_s7*)((IAIWorldLocation*)anchor)->GetLocationCoord();
-                actor->BuildRequest(&this->pathRequest, s7, s8, s9, rad, 0);
+                TESForm* anchorSpace = (TESForm*)((void* (*)(void*))(*(const IAIWorldLocation_vtbl**)anchor)->GetWorldSpace)(anchor);
+                TESObjectCELL* anchorParentCell = (TESObjectCELL*)(((IAIWorldLocation*)anchor)->GetParentCell());
+                Opaque_14047e230_s7* anchorPoint = (Opaque_14047e230_s7*)((IAIWorldLocation*)anchor)->GetLocationCoord();
+                actor->BuildRequest(&this->pathRequest, anchorPoint, anchorParentCell, anchorSpace, rad, 0);
             }
             char* nr = (char*)*reqSlot;
             ((Struct_14047e230_nr*)nr)->unk83 = (((Struct_14047e230_nr*)nr)->unk83 & 0xFE) | 2;
@@ -976,7 +978,7 @@ L59:
         goto L65;
     }
 
-    v43 = (actor->actorState1.lifeState >> 14) & 0xF;
+    stateCode = (actor->actorState1.lifeState >> 14) & 0xF;
     {
         int state = this->state;
         bool toL88 = false;
@@ -985,11 +987,11 @@ L59:
             if (state == 0)
                 this->state = 1;
             this->lastTimeChanged = Calendar_GetHour((const Struct_140645ef0*)Calendar_pInstance);
-            if ((unsigned)(this->procedure - 2) <= 1 && v43 == 3) {
-                this->state = (int)v43;
+            if ((unsigned)(this->procedure - 2) <= 1 && stateCode == 3) {
+                this->state = (int)stateCode;
                 toL88 = true;
             } else if (!Actor_IsInSittingSleepingState(actor, 0)) {
-                if (v43 && v43 != 2 && v43 != 6)
+                if (stateCode && stateCode != 2 && stateCode != 6)
                     goto L156;
                 if (!sub_140480d80((char*)this, actor, 1))
                     goto L156;
@@ -1018,14 +1020,14 @@ L59:
                 case 3:
                 case 6:
                     this->lastTimeChanged = Calendar_GetHour((const Struct_140645ef0*)Calendar_pInstance);
-                    fin = v43 == 3;
+                    fin = stateCode == 3;
                     break;
                 case 1:
                     this->lastTimeChanged = Calendar_GetHour((const Struct_140645ef0*)Calendar_pInstance);
-                    fin = v43 == 7;
+                    fin = stateCode == 7;
                     break;
                 case 2:
-                    fin = v43 >= 1 && v43 <= 3;
+                    fin = stateCode >= 1 && stateCode <= 3;
                     break;
                 case 4:
                     this->state = 3;
@@ -1047,19 +1049,19 @@ L59:
     {
         char v49c = 1;
         bool gotoL113 = false;
-        if (this->procedure == 3 && v43 == 3) {
+        if (this->procedure == 3 && stateCode == 3) {
             int hv = this->currentTargetObjectHandle;
-            this->SetProcedureAndTarget(a2, 2, &hv);
+            this->SetProcedureAndTarget(context, 2, &hv);
             gotoL113 = true;
         } else if (BGSAIOperationsMeter_CheckPermissionForPathing(BGSAIOperationsMeter_pInstance) && BGSProcedureSandboxExecState_ShouldPickNewProcedure((char*)this, (char*)actor)) {
             if (!this->MoveToNextLocation()) {
-                this->PickProcedure(a2, actor, 0);
+                this->PickProcedure(context, actor, 0);
                 gotoL113 = true;
             } else {
                 unsigned hh = this->centerRefHandle;
-                TESObjectREFR* v51 = 0;
-                BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&hh, (char**)&v51);
-                if (v51) {
+                TESObjectREFR* nextSpot = 0;
+                BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&hh, (char**)&nextSpot);
+                if (nextSpot) {
                     unsigned oldTag = core1_tlsAllocTag;
                     core1_tlsAllocTag = 0x4E;
                     IAIWorldLocation* anchor = this->location;
@@ -1070,9 +1072,9 @@ L59:
                     if (nw)
                         nw = PathingRequest_ctor_e3260((void**)nw);
                     BSTSmartPointer_assign_sub(reqSlot, nw);
-                    TESObjectCELL* v56 = v51->parentCell;
-                    TESWorldSpace* v57 = v51->GetWorldSpace();
-                    actor->BuildRequest(reqSlot, &v51->data.location.x, v56, v57, rad, 0);
+                    TESObjectCELL* nextCell = nextSpot->parentCell;
+                    TESWorldSpace* nextWorldSpace = nextSpot->GetWorldSpace();
+                    actor->BuildRequest(reqSlot, &nextSpot->data.location.x, nextCell, nextWorldSpace, rad, 0);
                     char* nr = (char*)*reqSlot;
                     ((Struct_14047e230_nr*)nr)->unk83 = (((Struct_14047e230_nr*)nr)->unk83 & 0xFE) | 2;
                     Actor_SetPathfindingGoal_a56b0(actor, (char**)reqSlot);
@@ -1082,8 +1084,8 @@ L59:
                     v49c = 0;
                     core1_tlsAllocTag = oldTag;
                 }
-                if (v51)
-                    rel(v51);
+                if (nextSpot)
+                    rel(nextSpot);
                 if (!v49c)
                     goto L156;
                 gotoL113 = true;
@@ -1097,9 +1099,9 @@ L59:
     // L113
     {
         unsigned hv = this->currentTargetObjectHandle;
-        v88 = 0;
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&hv, (char**)&v88);
-        bool doSwitch = v88 || ((this->procedure - 2) & 0xFFFFFFFD) == 0;
+        currentTarget = 0;
+        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&hv, (char**)&currentTarget);
+        bool doSwitch = currentTarget || ((this->procedure - 2) & 0xFFFFFFFD) == 0;
         bool toDefault = true;  // fall to the "re-pick" part unless a case finishes
         if (doSwitch) {
             long long k = this->procedure;
@@ -1111,7 +1113,7 @@ L59:
                 case 3:
                 case 6:
                 case 1:
-                    c.actor = (unsigned long long)*a2;  // retail: v[0] = *a2 = the package execution record (actor at +0), not the actor
+                    c.actor = (unsigned long long)*context;  // retail: v[0] = *context = the package execution record (actor at +0), not the actor
                     c.owner = (unsigned long long)this->procedureExecState;
                     c.w = 0;
                     c.c = 0;
@@ -1121,7 +1123,7 @@ L59:
                 case 2:
                     if ((actor->actorState1.lifeState & 0x3C000) != 0xC000 && actor->IsPathing())
                         goto L142;
-                    c.actor = (unsigned long long)*a2;  // retail: v[0] = *a2 = the package execution record (actor at +0), not the actor
+                    c.actor = (unsigned long long)*context;  // retail: v[0] = *context = the package execution record (actor at +0), not the actor
                     c.owner = (unsigned long long)this->procedureExecState;
                     c.w = 0;
                     c.c = 0;
@@ -1130,35 +1132,35 @@ L59:
                     flag = (unsigned char)c.w == 0;
                     goto L141;
                 case 4: {
-                    if (!v113)
+                    if (!isAtLocation)
                         break;
-                    c.actor = (unsigned long long)*a2;  // retail: v[0] = *a2 = the package execution record (actor at +0), not the actor
+                    c.actor = (unsigned long long)*context;  // retail: v[0] = *context = the package execution record (actor at +0), not the actor
                     c.owner = (unsigned long long)this->procedureExecState;
                     c.w = 0;
                     c.c = 0;
                     BGSProcedureWanderExecState_Process(c.owner, &c, 0);
-                    Struct_14047e230_v81* v81 = 0;
-                    Actor_GetCurrentPathingRequest(actor, &v81);
-                    if (v81) {
-                        int t = ((BSPathingRequest*)v81)->GetType();
+                    Struct_14047e230_v81* requestCopy = 0;
+                    Actor_GetCurrentPathingRequest(actor, &requestCopy);
+                    if (requestCopy) {
+                        int t = ((BSPathingRequest*)requestCopy)->GetType();
                         unsigned id = PathingRequestClosePoint_GetClassType();
                         if (t != (int)id) {
                             char* old = (char*)*reqSlot;
-                            if ((char*)v81 != old) {
-                                _InterlockedIncrement((volatile long*)&v81->unk08);
-                                *reqSlot = v81;
+                            if ((char*)requestCopy != old) {
+                                _InterlockedIncrement((volatile long*)&requestCopy->unk08);
+                                *reqSlot = requestCopy;
                                 if (old)
                                     relobj((Struct_14047dd90_relobj_o*)old);
                             }
                         }
                     }
                     flag = (unsigned char)c.w == 0;
-                    if (v81)
-                        relobj((Struct_14047dd90_relobj_o*)v81);
+                    if (requestCopy)
+                        relobj((Struct_14047dd90_relobj_o*)requestCopy);
                     goto L141;
                 }
                 case 5:
-                    c.actor = (unsigned long long)*a2;  // retail: v[0] = *a2 = the package execution record (actor at +0), not the actor
+                    c.actor = (unsigned long long)*context;  // retail: v[0] = *context = the package execution record (actor at +0), not the actor
                     c.owner = (unsigned long long)this->procedureExecState;
                     c.w = 0;
                     c.c = 0;
@@ -1186,10 +1188,10 @@ L59:
         }
     Ldefault:
         if (toDefault) {
-            Opaque_14047e230_v70* v93 = 0;
-            BSPointerHandleManagerInterface_GetSmartPointer(&this->currentTargetObjectHandle, (char**)&v93);
-            Opaque_14047e230_v70* v70 = v93;
-            if (v70) {
+            Opaque_14047e230_v70* targetHolder = 0;
+            BSPointerHandleManagerInterface_GetSmartPointer(&this->currentTargetObjectHandle, (char**)&targetHolder);
+            Opaque_14047e230_v70* targetObj = targetHolder;
+            if (targetObj) {
                 int n = this->potentialTargets.size;
                 if (n > 0) {
                     long long off = 0;
@@ -1200,12 +1202,12 @@ L59:
                     }
                 }
             }
-            this->PickProcedure(a2, actor, 0);
-            if (v70)
-                rel((TESObjectREFR*)v70);
+            this->PickProcedure(context, actor, 0);
+            if (targetObj)
+                rel((TESObjectREFR*)targetObj);
         }
-        if (v88)
-            rel((TESObjectREFR*)v88);
+        if (currentTarget)
+            rel((TESObjectREFR*)currentTarget);
     }
 
 L156:
@@ -1221,6 +1223,7 @@ L65:
 }
 
 // sub_14047eee0  name: BGSProcedureSandboxExecState::ProcessLow  // src: FO4_PDB (order: between 14047e230 and 14047f820; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 849, here 1153)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14047eee0: AI process / package procedure target evaluation & movement dispatch
 void BGSProcedureSandboxExecState::ProcessLow(char*** targetHolder /* src: GUESS (medium) */) {
     SKD_FN(14047eee0);
@@ -1294,33 +1297,33 @@ void BGSProcedureSandboxExecState::ProcessLow(char*** targetHolder /* src: GUESS
         BSPathingLocation_GetNavMeshInfos(stackObj.buf, &scratch);  // src: GUESS (low)
 
         unsigned int flags;
-        TESObjectCELL* c60;
-        if (scratch.size != 0 || ((flags = (actor->actorState1.lifeState & 0x1C0000)) != 0 && flags != 0x140000) || Actor_IsOnFlyingMount(actor) || ((c60 = actor->parentCell) != nullptr && (*(char*)&c60->cellFlags & 1) != 0)) {
+        TESObjectCELL* ownCell;
+        if (scratch.size != 0 || ((flags = (actor->actorState1.lifeState & 0x1C0000)) != 0 && flags != 0x140000) || Actor_IsOnFlyingMount(actor) || ((ownCell = actor->parentCell) != nullptr && (*(char*)&ownCell->cellFlags & 1) != 0)) {
             if (sameCell) {
-                IAIWorldLocation* p28 = this->location;
-                float f6;
-                if (((unsigned char (*)(char*))(*(IAIWorldLocation_vtbl**)p28)->GetPathingShouldOrientAtEnd)((char*)p28)) {
-                    p28 = this->location;
-                    f6 = ((float (*)(char*))(*(IAIWorldLocation_vtbl**)p28)->GetOrientation)((char*)p28);
+                IAIWorldLocation* spotLocation = this->location;
+                float facing;
+                if (((unsigned char (*)(char*))(*(IAIWorldLocation_vtbl**)spotLocation)->GetPathingShouldOrientAtEnd)((char*)spotLocation)) {
+                    spotLocation = this->location;
+                    facing = ((float (*)(char*))(*(IAIWorldLocation_vtbl**)spotLocation)->GetOrientation)((char*)spotLocation);
                 } else {
-                    f6 = actor->GetHeading(0);
+                    facing = actor->GetHeading(0);
                 }
                 IAIWorldLocation* ownerObj = this->location;  // src: GUESS (low)
-                TESWorldSpace* v24 = (TESWorldSpace*)((void* (*)(char*))(*(IAIWorldLocation_vtbl**)ownerObj)->GetWorldSpace)((char*)ownerObj);  // src: GUESS (low)
-                Opaque_14047eee0_v25* v25 = (Opaque_14047eee0_v25*)ownerObj->GetLocationCoord();  // src: GUESS (low)
-                Actor_WarpTo(actor, (long long)v25, f6, 0.0f, (long long)ownerCell, (long long)v24, 0);  // src: GUESS (low)
+                TESWorldSpace* ownerSpace = (TESWorldSpace*)((void* (*)(char*))(*(IAIWorldLocation_vtbl**)ownerObj)->GetWorldSpace)((char*)ownerObj);  // src: GUESS (low)
+                Opaque_14047eee0_v25* ownerPoint = (Opaque_14047eee0_v25*)ownerObj->GetLocationCoord();  // src: GUESS (low)
+                Actor_WarpTo(actor, (long long)ownerPoint, facing, 0.0f, (long long)ownerCell, (long long)ownerSpace, 0);  // src: GUESS (low)
             } else {
                 TagScope tag(0x4E);
                 AllocObj* obj = new AllocObj();
                 BSTSmartPointer_assign_sub((void**)heldRef, obj);
                 IAIWorldLocation* owner3 = this->location;  // src: GUESS (low)
                 Struct_14047eee0* vtblPtr = (Struct_14047eee0*)*(uintptr_t*)owner3;  // src: GUESS (low)
-                TESForm* v35 = (TESForm*)((void* (*)(char*))(*(const IAIWorldLocation_vtbl**)owner3)->GetWorldSpace)((char*)owner3);  // src: GUESS (low)
+                TESForm* newSpace = (TESForm*)((void* (*)(char*))(*(const IAIWorldLocation_vtbl**)owner3)->GetWorldSpace)((char*)owner3);  // src: GUESS (low)
                 TESObjectCELL* res = (TESObjectCELL*)(((void* (*)(char*))((const IAIWorldLocation_vtbl*)vtblPtr)->GetParentCell)((char*)owner3));  // src: GUESS (low)
-                Opaque_14047eee0_v36* v36 = (Opaque_14047eee0_v36*)owner3->GetLocationCoord();  // src: GUESS (low)
-                actor->BuildRequest(heldRef, v36, res, v35, dist, nullptr);  // src: GUESS (low)
-                Struct_14047eee0_b83* b83 = (Struct_14047eee0_b83*)((unsigned char*)*heldRef + 0x83);
-                b83->unk00 = (b83->unk00 & 0xFE) | 2;
+                Opaque_14047eee0_v36* newPoint = (Opaque_14047eee0_v36*)owner3->GetLocationCoord();  // src: GUESS (low)
+                actor->BuildRequest(heldRef, newPoint, res, newSpace, dist, nullptr);  // src: GUESS (low)
+                Struct_14047eee0_b83* requestFlags = (Struct_14047eee0_b83*)((unsigned char*)*heldRef + 0x83);
+                requestFlags->unk00 = (requestFlags->unk00 & 0xFE) | 2;
                 Actor_SetPathfindingGoal_a56b0(actor, (char**)heldRef);
             }
         } else {
@@ -1423,6 +1426,7 @@ void BGSProcedureSandboxExecState::SetProcedureAndTarget(uint64_t** srcPair /* s
 }
 
 // sub_14047fb20  name: BGSProcedureSandboxExecState::UpdateIsActorAtLocation  // src: LE_MAP (?UpdateIsActorAtLocation@BGSProcedureSandboxExecState@@IAE_NAAVActor@@M@Z, matched within its source file (tools: small pool), confidence: medium: score 17.9, gap 15.8)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14047fb20: checks target / mount proximity, cell/worldspace match, and height bounds
 bool BGSProcedureSandboxExecState::UpdateIsActorAtLocation(Actor* actor /* src: GUESS (high) */, float radiusIn /* src: GUESS (medium) */) {
     SKD_FN(14047fb20);
@@ -1528,9 +1532,9 @@ bool BGSProcedureSandboxExecState::UpdateIsActorAtLocation(Actor* actor /* src: 
         }
 
         if (this->mightHaveNextLocation != 0) {
-            BaseExtraList* p70 = (BaseExtraList*)(&target->extraList);
-            if (p70 && ((ExtraDataList*)p70)->GetLinkedRef(0)) {
-                float* fptr = (float*)ExtraDataList_GetPatrolRefData(p70);
+            BaseExtraList* targetExtras = (BaseExtraList*)(&target->extraList);
+            if (targetExtras && ((ExtraDataList*)targetExtras)->GetLinkedRef(0)) {
+                float* fptr = (float*)ExtraDataList_GetPatrolRefData(targetExtras);
                 if (fptr) {
                     this->nextTimeToChangeLocations = *fptr + AITimer_fTimer;
                     unsigned int mode = this->procedure;
@@ -1782,6 +1786,7 @@ int BGSProcedureSandboxExecState::SelectNextProcedure(Actor* actor) {
 }
 
 // sub_140481630  name: BGSProcedureSandboxExecState::SaveGame  // src: LE_MAP (?SaveGame@BGSProcedureSandboxExecState@@MAEXPAVBGSSaveFormBuffer@@PAVCustomActorPackageData@@@Z, matched by vtable slot 0x6 of BGSProcedureSandboxExecState)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140481630 -- BGSProcedureSandboxExecState save-game serialisation (virtual Save).
 void BGSProcedureSandboxExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */, CustomActorPackageData* actorPkg /* src: GUESS (low) */) {
     SKD_FN(140481630);
@@ -1808,10 +1813,10 @@ void BGSProcedureSandboxExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS
 
     unsigned field6C = this->centerRefHandle;  // src: GUESS (low)
     BGSSaveGameBuffer_WriteRefHandle(buf, &field6C, 0);
-    unsigned field80 = this->currentTargetObjectHandle;  // src: GUESS (low)
-    BGSSaveGameBuffer_WriteRefHandle(buf, &field80, 0);
-    unsigned field88 = this->prevTargetObjectHandle;  // src: GUESS (low)
-    BGSSaveGameBuffer_WriteRefHandle(buf, &field88, 0);
+    unsigned currentHandle = this->currentTargetObjectHandle;  // src: GUESS (low)
+    BGSSaveGameBuffer_WriteRefHandle(buf, &currentHandle, 0);
+    unsigned prevHandle = this->prevTargetObjectHandle;  // src: GUESS (low)
+    BGSSaveGameBuffer_WriteRefHandle(buf, &prevHandle, 0);
 
     char* entries = (char*)&this->potentialTargets;  // src: GUESS (medium)
     unsigned entryCount = entries ? this->potentialTargets.size : 0;  // src: GUESS (medium)
@@ -1825,13 +1830,13 @@ void BGSProcedureSandboxExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS
             buf->SaveDataEndian(&e->unk08, 4);
             buf->SaveDataEndian(&e->unk0C, 4);
             unsigned handle = e->unk00;  // src: GUESS (medium)
-            char* v20 = nullptr;
-            BSPointerHandleManagerInterface_GetSmartPointer(&handle, &v20);
-            Struct_140481630_v10* v10 = (Struct_140481630_v10*)v20;
-            BGSSaveGameBuffer_SaveFormID_39b00(buf, v10, 0);
-            if (v10) {
-                if ((_InterlockedExchangeAdd((volatile long*)&v10->unk28, -1) - 1 & 0x3ff) == 0) {
-                    BGSAIWorldLocationInteriorCell* o = (BGSAIWorldLocationInteriorCell*)&v10->unk20;  // src: GUESS (confidence: medium) (read off the code: o -> BGSAIWorldLocationInteriorCell)
+            char* resolvedRef = nullptr;
+            BSPointerHandleManagerInterface_GetSmartPointer(&handle, &resolvedRef);
+            Struct_140481630_v10* resolvedObj = (Struct_140481630_v10*)resolvedRef;
+            BGSSaveGameBuffer_SaveFormID_39b00(buf, resolvedObj, 0);
+            if (resolvedObj) {
+                if ((_InterlockedExchangeAdd((volatile long*)&resolvedObj->unk28, -1) - 1 & 0x3ff) == 0) {
+                    BGSAIWorldLocationInteriorCell* o = (BGSAIWorldLocationInteriorCell*)&resolvedObj->unk20;  // src: GUESS (confidence: medium) (read off the code: o -> BGSAIWorldLocationInteriorCell)
                     o->vf1();
                 }
             }
@@ -1858,21 +1863,22 @@ void BGSProcedureSandboxExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS
         BGSSaveGameBuffer_SaveString(buf, str_Empty_19, 0);
     }
     buf->SaveDataEndian(&this->bitFlag, 4);
-    void* v22[10];
-    PathingStreamSaveGame_ctor((char*)v22, (char*)buf);
+    void* streamBuf[10];
+    PathingStreamSaveGame_ctor((char*)streamBuf, (char*)buf);
     PathingRequest* req = this->pathRequest;  // src: GUESS (medium)
     if (req) _InterlockedIncrement((volatile long*)&req->_refCount);
-    (*(void (**)(void**, char**))((char*)v22[0] + 0x60))(v22, (char**)&req);
+    (*(void (**)(void**, char**))((char*)streamBuf[0] + 0x60))(streamBuf, (char**)&req);
     buf->SaveDataEndian(&this->minWanderDist, 4);
     buf->SaveDataEndian(&this->reservationWasStolen, 1);
     if (req) {
         if (_InterlockedExchangeAdd((volatile long*)&req->_refCount, -1) == 1)
             ((PolymorphicObject*)req)->DeletingDtor(1);
     }
-    PathingStreamSaveGame_dtor(v22);
+    PathingStreamSaveGame_dtor(streamBuf);
 }
 
 // sub_140481b10  name: BGSProcedureSandboxExecState::LoadGame  // src: LE_MAP (?LoadGame@BGSProcedureSandboxExecState@@MAEXPAVBGSLoadFormBuffer@@PAVCustomActorPackageData@@@Z, matched by vtable slot 0x7 of BGSProcedureSandboxExecState)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140481b10 -- BGSProcedureSandboxExecState load-game deserialisation (virtual Load).
 void BGSProcedureSandboxExecState::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (high) */, CustomActorPackageData* ctx /* src: GUESS (low) */) {
     SKD_FN(140481b10);
@@ -1957,9 +1963,9 @@ void BGSProcedureSandboxExecState::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS
     char* formKey = nullptr;  // src: GUESS (medium)
     buf->LoadStringA_140637c30(&formKey);
     Opaque_140481b10_tbl2* tbl2 = (Opaque_140481b10_tbl2*)sub_14045adc0();
-    unsigned h2;
-    BSCRC32_CRC_8Bytes(&h2, (unsigned long long)formKey);
-    BSTDerivedCreator* hit2 = (BSTDerivedCreator*)lookup((char*)tbl2, 0x1820, (unsigned long long)formKey, h2);
+    unsigned formHash;
+    BSCRC32_CRC_8Bytes(&formHash, (unsigned long long)formKey);
+    BSTDerivedCreator* hit2 = (BSTDerivedCreator*)lookup((char*)tbl2, 0x1820, (unsigned long long)formKey, formHash);
     if (hit2) {
         char* handler = (char*)hit2->CreateImpl();  // src: GUESS (medium)
         if (handler) {
@@ -1980,6 +1986,7 @@ void BGSProcedureSandboxExecState::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS
 }
 
 // sub_140482090  name: BGSProcedureSandboxExecState::InitLoadGame  // src: LE_MAP (?InitLoadGame@BGSProcedureSandboxExecState@@MAEXPAVBGSLoadFormBuffer@@@Z, matched by vtable slot 0x8 of BGSProcedureSandboxExecState)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_140482090: updates package/target handle state, prunes entries, and syncs extra data.
 void BGSProcedureSandboxExecState::InitLoadGame(char* ctx /* src: GUESS (low) */) {
     SKD_FN(140482090);
@@ -2011,9 +2018,9 @@ void BGSProcedureSandboxExecState::InitLoadGame(char* ctx /* src: GUESS (low) */
     }
 
     char* out1 = nullptr;
-    RefGuard_140482090 g1;
+    RefGuard_140482090 heldRefGuard;
     BSPointerHandleManagerInterface_GetSmartPointer(&this->currentTargetObjectHandle, &out1);
-    g1.p = out1;
+    heldRefGuard.p = out1;
 
     BGSLoadFormBuffer* loadBuf = (BGSLoadFormBuffer*)ctx;  // src: GUESS (confidence: medium) (read off the code: member BGSLoadFormBuffer)
     unsigned char flagByte = *(unsigned char*)&loadBuf->flags;
@@ -2024,10 +2031,10 @@ void BGSProcedureSandboxExecState::InitLoadGame(char* ctx /* src: GUESS (low) */
         unsigned int hCopy = hTmp;
 
         char* out2 = nullptr;
-        RefGuard_140482090 g2;
+        RefGuard_140482090 resolvedGuard;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&hCopy, &out2);
         char* resolved = out2;  // src: GUESS (medium) (handle resolved from hCopy)
-        g2.p = resolved;
+        resolvedGuard.p = resolved;
 
         if (resolved) {
             if (resolved != (char*)target) {
@@ -2044,7 +2051,7 @@ void BGSProcedureSandboxExecState::InitLoadGame(char* ctx /* src: GUESS (low) */
         }
     }
 
-    ref = (TESObjectREFR*)g1.p;
+    ref = (TESObjectREFR*)heldRefGuard.p;
     char* syncTarget = (char*)this->targetWrapperPointer;  // src: GUESS (medium) (object synced with extra data)
     PackageTarget_SetTargType((unsigned char*)syncTarget, (unsigned int)nullptr);
     unsigned int hVal = this->currentTargetObjectHandle;
@@ -2066,9 +2073,9 @@ void BGSProcedureSandboxExecState::InitLoadGame(char* ctx /* src: GUESS (low) */
         }
     }
 
-    void** p28 = (void**)this->location;
-    if (p28) {
-        if (!((uintptr_t (*)(void**))(*(IAIWorldLocation_vtbl**)p28)->GetWorldSpace)(p28)) {
+    void** locationPtr = (void**)this->location;
+    if (locationPtr) {
+        if (!((uintptr_t (*)(void**))(*(IAIWorldLocation_vtbl**)locationPtr)->GetWorldSpace)(locationPtr)) {
             void** p28_2 = (void**)this->location;
             if (!((IAIWorldLocation*)p28_2)->GetParentCell()) {
                 IAIWorldLocation_Destroy((void**)this->location);
@@ -2079,6 +2086,7 @@ void BGSProcedureSandboxExecState::InitLoadGame(char* ctx /* src: GUESS (low) */
 }
 
 // sub_1404823e0  name: BGSProcedureSandboxExecState::ScanWorld  // src: FO4_PDB (order: between 140482090 and 140482a80; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1393, here 1127)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404823e0: updates sound/detection event state, queries spatial target handlers, and cleans up handle references
 void BGSProcedureSandboxExecState::ScanWorld(Actor* userData /* src: GUESS (low) */, bool forceRecord /* src: GUESS (medium) */) {
     SKD_FN(1404823e0);
@@ -2171,33 +2179,33 @@ void BGSProcedureSandboxExecState::ScanWorld(Actor* userData /* src: GUESS (low)
     }
 
     if ((*(uint8_t*)&self->bitFlag & 1) != 0) {
-        HandlePair hp1;
-        hp1.h0 = (BSUntypedPointerHandle_16_10_hNull);
-        hp1.h1 = 2;
-        hp1.h2 = 1;
+        HandlePair primaryHandlePair;
+        primaryHandlePair.h0 = (BSUntypedPointerHandle_16_10_hNull);
+        primaryHandlePair.h1 = 2;
+        primaryHandlePair.h2 = 1;
         {
             RefGuard_1404823e0 ref1;
-            BSPointerHandleManagerInterface_GetSmartPointer(&hp1.h0, &ref1.p);
+            BSPointerHandleManagerInterface_GetSmartPointer(&primaryHandlePair.h0, &ref1.p);
             if (ref1.p) {
                 TESObjectREFR_SetTargeted(ref1.p, true);
             }
         }
-        FindOrAppendKeyedElement(&self->potentialTargets, &hp1);
+        FindOrAppendKeyedElement(&self->potentialTargets, &primaryHandlePair);
     }
 
     if (((this->bitFlag >> 5) & 1) != 0) {
-        HandlePair hp2;
-        hp2.h0 = (BSUntypedPointerHandle_16_10_hNull);
-        hp2.h1 = 4;
-        hp2.h2 = 1;
+        HandlePair secondaryHandlePair;
+        secondaryHandlePair.h0 = (BSUntypedPointerHandle_16_10_hNull);
+        secondaryHandlePair.h1 = 4;
+        secondaryHandlePair.h2 = 1;
         {
             RefGuard_1404823e0 ref2;
-            BSPointerHandleManagerInterface_GetSmartPointer(&hp2.h0, &ref2.p);
+            BSPointerHandleManagerInterface_GetSmartPointer(&secondaryHandlePair.h0, &ref2.p);
             if (ref2.p) {
                 TESObjectREFR_SetTargeted(ref2.p, true);
             }
         }
-        FindOrAppendKeyedElement(&self->potentialTargets, &hp2);
+        FindOrAppendKeyedElement(&self->potentialTargets, &secondaryHandlePair);
     }
 }
 

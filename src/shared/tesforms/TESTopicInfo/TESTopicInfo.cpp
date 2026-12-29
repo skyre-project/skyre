@@ -705,41 +705,42 @@ void TESTopicInfo::ClearData() {
 }
 
 // sub_1403f2490  name: TESTopicInfo::SetAltered  // src: COMMONLIB (vtable slot 0x24: void SetAltered(bool a_set) override)
-// sub_1403f2490: flag-gated virtual notify on a1+0x20, then tail-call sub_1401e60d0((TESForm*)a1, a2)
-void TESTopicInfo::SetAltered(bool a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1403f2490: flag-gated virtual notify on a1+0x20, then tail-call sub_1401e60d0((TESForm*)a1, setFlag)
+void TESTopicInfo::SetAltered(bool setFlag /* src: GUESS (medium) */) {
     SKD_FN(1403f2490);
-    unsigned v2 = this->formFlags;
-    if (!(v2 & 0x4000)) {
-        if (a2) {
-            if (v2 & 8) {
-                TESTopic* v5 = this->parentTopic;
-                if (v5) {
-                    v5->SetAltered(true);
+    unsigned oldFlags = this->formFlags;
+    if (!(oldFlags & 0x4000)) {
+        if (setFlag) {
+            if (oldFlags & 8) {
+                TESTopic* parentRec = this->parentTopic;
+                if (parentRec) {
+                    parentRec->SetAltered(true);
                 }
             }
         }
     }
-    return (void)(TESForm_SetAltered(this, a2));
+    return (void)(TESForm_SetAltered(this, setFlag));
 }
 
 // sub_1403f24f0  name: TESTopicInfo::BelongsInGroup  // src: COMMONLIB (vtable slot 0x30: bool BelongsInGroup(FORM* a_form, bool a_allowParentGroups, bool a_currentOnly) override)
-// sub_1403f24f0: type-tagged lookup on a2 with optional virtual probe on this->+0x20, then sub_1401e6bb0 check.
-unsigned int TESTopicInfo::BelongsInGroup(int* a2, bool a3) {
+// sub_1403f24f0: type-tagged lookup on groupForm with optional virtual probe on this->+0x20, then sub_1401e6bb0 check.
+unsigned int TESTopicInfo::BelongsInGroup(int* groupForm /* src: GUESS (medium) */, bool allowParents /* src: GUESS (medium) */) {
     SKD_FN(1403f24f0);
     unsigned char bl = 0;
-    if (!a2 || *a2 != g_TESObjectCELL_CreateGroupData_int)
+    if (!groupForm || *groupForm != g_TESObjectCELL_CreateGroupData_int)
         return 0;
     TESTopic* rsi = this->parentTopic;
     if (!rsi)
         return (unsigned int)(unsigned char)(bl);
-    if (a3) {
-        bl = ((unsigned char (*)(void*, int*, bool))(*(const TESTopic_vtbl**)(rsi))->BelongsInGroup)(rsi, a2, a3);
+    if (allowParents) {
+        bl = ((unsigned char (*)(void*, int*, bool))(*(const TESTopic_vtbl**)(rsi))->BelongsInGroup)(rsi, groupForm, allowParents);
         if (bl)
             return (unsigned int)(unsigned char)(bl);
     }
-    if (a2[3] != 7)
+    if (groupForm[3] != 7)
         return (unsigned int)(unsigned char)(bl);
-    bool r = TESForm_FormIDMatchesWithoutIndex((char*)rsi, (char*)(unsigned long long)(unsigned int)a2[2]);
+    bool r = TESForm_FormIDMatchesWithoutIndex((char*)rsi, (char*)(unsigned long long)(unsigned int)groupForm[2]);
     return (unsigned int)(unsigned char)(r ? 1 : bl);
 }
 

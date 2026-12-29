@@ -32,10 +32,10 @@ BSImagespaceShaderISVolumetricLightingBlurHCS* BSImagespaceShaderISVolumetricLig
 
 // sub_141509250  name: BSImagespaceShaderISVolumetricLightingBlurHCS::~BSImagespaceShaderISVolumetricLightingBlurHCS  // src: GUESS (confidence: medium) (finalizes object, frees 0x1a8 bytes when flag bit 0 is set, like a deleting dtor)
 // sub_141509250: conditional-free wrapper: finalize object, optionally release with size 0x1a8, return this.
-BSImagespaceShaderISVolumetricLightingBlurHCS* BSImagespaceShaderISVolumetricLightingBlurHCS::DeletingDtor(unsigned int a2) {
+BSImagespaceShaderISVolumetricLightingBlurHCS* BSImagespaceShaderISVolumetricLightingBlurHCS::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(141509250);
     this->Destruct_1415647f0();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x1a8u);
     return this;
 }

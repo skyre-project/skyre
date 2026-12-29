@@ -82,6 +82,7 @@ struct InvChanges {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_14023e550(
     InvChanges* self,
     bool (*callback)(Owner*, void*),
@@ -171,10 +172,10 @@ extern "C" unsigned int sub_14023e550(
         {
             Struct_14023e550_filter* filter = (Struct_14023e550_filter*)vtbl_141805880;
             TESObjectREFR* own2 = (TESObjectREFR*)(self->owner);
-            TESContainer* c2;
+            TESContainer* calcContainer;
             int total;
-            if (own2 && (c2 = own2->GetCalcLevel()) != 0) {
-                total = abs(TESContainer_GetObjectCount(c2, item));
+            if (own2 && (calcContainer = own2->GetCalcLevel()) != 0) {
+                total = abs(TESContainer_GetObjectCount(calcContainer, item));
             } else {
                 total = 0;
             }

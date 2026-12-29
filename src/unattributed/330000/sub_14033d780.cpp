@@ -24,6 +24,7 @@ __forceinline float sse_sqrt(float x) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_14033d780(TESObjectREFR* self /* src: GUESS (medium) */, unsigned int axis /* src: GUESS (high) */, void* unusedArg /* src: GUESS (high) */, double* outAngle /* src: GUESS (medium) */) {
     (void)unusedArg;
     if (self) {
@@ -37,8 +38,8 @@ extern "C" bool sub_14033d780(TESObjectREFR* self /* src: GUESS (medium) */, uns
                 case 'X': {
                     float* v = sub_140702fb0(proc);  // src: GUESS (medium)
                     float z = v[2];  // src: GUESS (medium)
-                    float xy2 = v[0] * v[0] + v[1] * v[1];  // src: GUESS (medium)
-                    float cosAngle = (1.0f / sse_sqrt(z * z + xy2)) * sse_sqrt(xy2);  // src: GUESS (medium)
+                    float horizontalSq = v[0] * v[0] + v[1] * v[1];  // src: GUESS (medium)
+                    float cosAngle = (1.0f / sse_sqrt(z * z + horizontalSq)) * sse_sqrt(horizontalSq);  // src: GUESS (medium)
                     if (cosAngle <= -1.0f) {
                         rad = kFloat_3p141593;
                     } else if (cosAngle >= 1.0f) {

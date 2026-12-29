@@ -69,6 +69,7 @@ struct WorldLock {
 }
 
 // sub_141059430  name: bhkRigidBody::ApplyKeyframe  // src: LE_MAP (?ApplyKeyframe@bhkRigidBody@@QAEXABVhkVector4@@ABVhkQuaternion@@MM@Z, matched within its source file (tools: small pool), confidence: medium: score 12.3, gap 10.1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Linear: (rotate(local COM (vf +0x1c0), a3) + a2 - world COM (vf +0x1c8)) * a4, clamped to the max-linear-velocity
 // table entry DAT_1419ba8c0[motion+0xca] (or body+0x21a without a motion). Angular: rel = a3 * conj(rotation (vf
 // +0x1a0)), normalised; angle = 2 acos|w| (0 / DAT_141b5be64 outside the range); axis * angle * a4 (negated for
@@ -121,8 +122,8 @@ void bhkRigidBody::ApplyKeyframe(void* targetPos /* src: GUESS (medium) */, void
     ab = _mm_sub_ps(ab, Splat0(d));
     __m128 hi = _mm_unpackhi_ps(rv, ab);
     __m128 rel = _mm_shuffle_ps(rv, hi, 0xc4);
-    __m128 r2 = _mm_mul_ps(rel, rel);
-    __m128 s = _mm_add_ps(_mm_shuffle_ps(r2, r2, 0x4e), r2);
+    __m128 relSq = _mm_mul_ps(rel, rel);
+    __m128 s = _mm_add_ps(_mm_shuffle_ps(relSq, relSq, 0x4e), relSq);
     s = _mm_add_ps(_mm_shuffle_ps(s, s, 0xb1), s);
     rel = _mm_mul_ps(InvSqrtNR(Splat0(s)), rel);
 

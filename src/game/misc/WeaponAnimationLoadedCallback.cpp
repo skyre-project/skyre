@@ -17,13 +17,13 @@ extern "C" char vtbl_141922868[];
 
 // sub_1407342c0  name: WeaponAnimationLoadedCallback::DoAnimationSetLoadedCallback  // src: LE_MAP (?DoAnimationSetLoadedCallback@WeaponAnimationLoadedCallback@@EAEXIAAV?$BSTArray@V?$BSTSmartPointer@V?$Entry@PAVDBData@BShkbHkxDB@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSRes..., matched by vtable slot 0x1 of WeaponAnimationLoadedCallback)
 // sub_1407342c0: calls sub_14072a2c0, optionally sub_1406bd610, zeroes *(a1+0x20), then tail-dispatches vfunc+0x590 on a1+0x18 with a flag.
-long long WeaponAnimationLoadedCallback::DoAnimationSetLoadedCallback(Opaque_1407342c0_ctx* ctx /* src: GUESS (low) */, clib::BSTArray<void>* a3) {
+long long WeaponAnimationLoadedCallback::DoAnimationSetLoadedCallback(Opaque_1407342c0_ctx* ctx /* src: GUESS (low) */, clib::BSTArray<void>* resultArray /* src: GUESS (low) */) {
     SKD_FN(1407342c0);
     // AIProcess::SwapMiddleHighEntry
-    this->aiProcess->SwapMiddleHighEntry((unsigned int)ctx, (Struct_14072a2c0*)a3);
+    this->aiProcess->SwapMiddleHighEntry((unsigned int)ctx, (Struct_14072a2c0*)resultArray);
     // ReturnObjectArrayToPool, only when the array is non-empty
-    if (a3->size != 0)
-        ReturnObjectArrayToPool(a3, 1);
+    if (resultArray->size != 0)
+        ReturnObjectArrayToPool(resultArray, 1);
     *(long long*)*(char**)&this->unk20 = 0;
     Actor* target = this->actor;  // src: GUESS (medium) object whose vtable is dispatched
     unsigned flags = target->actorState2.weaponState;  // src: GUESS (medium) type/flag word
@@ -45,14 +45,15 @@ WeaponAnimationLoadedCallback* WeaponAnimationLoadedCallback::DeletingDtor(unsig
 }
 
 // sub_140734270  name: WeaponAnimationLoadedCallback::WeaponAnimationLoadedCallback  // src: GUESS (confidence: high) (installs vtable at offset 0, stores three captured args at 0x10-0x20, returns self; source comment n)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140734270: WeaponAnimationLoadedCallback ctor
 WeaponAnimationLoadedCallback* WeaponAnimationLoadedCallback::Construct_140734270(AIProcess* aiProcess, Actor* actor, void* a4__p) {
     SKD_FN(140734270);
-    Opaque_140734270_a4* a4 = (Opaque_140734270_a4*)a4__p;
+    Opaque_140734270_a4* ownerRef = (Opaque_140734270_a4*)a4__p;
     this->_refCount = 0;
     *(void**)this = vtbl_141922868;
     this->aiProcess = aiProcess;
     this->actor = actor;
-    this->unk20 = a4;
+    this->unk20 = ownerRef;
     return this;
 }

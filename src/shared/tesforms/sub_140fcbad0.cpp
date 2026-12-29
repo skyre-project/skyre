@@ -33,6 +33,7 @@ inline __m128 signs_140fcbad0() { return _mm_set_ps(1.0f, 1.0f, -1.0f, 1.0f); }
 inline __m128 ones_140fcbad0() { return _mm_set1_ps(1.0f); }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_140fcbad0(const Struct_140fcbad0_entry* entry /* src: GUESS (medium) */,
                               void* ctx /* src: GUESS (low) */,
                               float* acc /* src: GUESS (medium) */) {
@@ -44,11 +45,11 @@ extern "C" bool sub_140fcbad0(const Struct_140fcbad0_entry* entry /* src: GUESS 
     case 2: ok = FindCapsulePush(entry, ctx, &tmp); break;
     case 3: ok = BSCurrent_Action_PlaneVsPoint(entry, ctx, &tmp); break;
     default: {
-        __m128 e1 = _mm_loadu_ps((const float*)&entry->unk10);  // src: GUESS (medium) second entry vector
-        __m128 s0 = _mm_add_ps(_mm_loadu_ps(acc), _mm_loadu_ps((const float*)entry));  // src: GUESS (low) sum for acc[0]
-        __m128 s1 = _mm_add_ps(e1, _mm_loadu_ps(acc + 4));  // src: GUESS (low) sum for acc[1]
-        _mm_storeu_ps(acc, s0);
-        _mm_storeu_ps(acc + 4, s1);
+        __m128 endPoint = _mm_loadu_ps((const float*)&entry->unk10);  // src: GUESS (medium) second entry vector
+        __m128 sumStart = _mm_add_ps(_mm_loadu_ps(acc), _mm_loadu_ps((const float*)entry));  // src: GUESS (low) sum for acc[0]
+        __m128 sumEnd = _mm_add_ps(endPoint, _mm_loadu_ps(acc + 4));  // src: GUESS (low) sum for acc[1]
+        _mm_storeu_ps(acc, sumStart);
+        _mm_storeu_ps(acc + 4, sumEnd);
         return true;
     }
     }
@@ -56,25 +57,25 @@ extern "C" bool sub_140fcbad0(const Struct_140fcbad0_entry* entry /* src: GUESS 
         __m128 v = tmp;  // src: GUESS (medium) evaluated vector
         __m128 xy = _mm_and_ps(maskXY_140fcbad0(), v);  // (x, y, 0, 0)
         __m128 yx = _mm_shuffle_ps(xy, xy, _MM_SHUFFLE(3, 2, 0, 1));  // (y, x, 0, 0)
-        __m128 e0 = _mm_loadu_ps((const float*)entry);  // src: GUESS (medium) first entry vector
-        __m128 e1 = _mm_loadu_ps((const float*)&entry->unk10);  // src: GUESS (medium) second entry vector
-        __m128 e1w = _mm_shuffle_ps(e1, e1, 0xff);  // src: GUESS (medium) broadcast of e1.w
+        __m128 startPoint = _mm_loadu_ps((const float*)entry);  // src: GUESS (medium) first entry vector
+        __m128 endPoint = _mm_loadu_ps((const float*)&entry->unk10);  // src: GUESS (medium) second entry vector
+        __m128 e1w = _mm_shuffle_ps(endPoint, endPoint, 0xff);  // src: GUESS (medium) broadcast of endPoint.w
         __m128 one = ones_140fcbad0();  // src: GUESS (medium) splat 1.0
         __m128 mask = _mm_or_ps(maskZ_140fcbad0(),
-                                _mm_cmpeq_ps(_mm_shuffle_ps(e0, e0, 0xff), *(const __m128*)kVec4_Zero_copy3));  // src: GUESS (medium) select mask
+                                _mm_cmpeq_ps(_mm_shuffle_ps(startPoint, startPoint, 0xff), *(const __m128*)kVec4_Zero_copy3));  // src: GUESS (medium) select mask
         __m128 rot = _mm_mul_ps(yx, signs_140fcbad0());  // (y, -x, 0, 0)
         __m128 t = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(one, e1w), v), e1w);  // src: GUESS (low) blend intermediate
         __m128 w = _mm_shuffle_ps(t, t, 0xaa);  // src: GUESS (medium) broadcast of lane z (weight)
-        __m128 s = _mm_mul_ps(e0, w);  // src: GUESS (medium) weighted entry
+        __m128 s = _mm_mul_ps(startPoint, w);  // src: GUESS (medium) weighted entry
         __m128 inv = _mm_sub_ps(one, w);  // src: GUESS (medium) 1 - w
         __m128 sx = _mm_shuffle_ps(s, s, 0x00);  // src: GUESS (medium) broadcast of s.x
         __m128 sy = _mm_shuffle_ps(s, s, 0x55);  // src: GUESS (medium) broadcast of s.y
-        __m128 a0 = _mm_mul_ps(_mm_loadu_ps(acc), inv);  // src: GUESS (low) scaled acc[0]
-        __m128 a1 = _mm_add_ps(_mm_mul_ps(w, e1), _mm_mul_ps(inv, _mm_loadu_ps(acc + 4)));  // src: GUESS (low) new acc[1]
-        _mm_storeu_ps(acc + 4, a1);
+        __m128 scaledAcc = _mm_mul_ps(_mm_loadu_ps(acc), inv);  // src: GUESS (low) scaled acc[0]
+        __m128 blendedEnd = _mm_add_ps(_mm_mul_ps(w, endPoint), _mm_mul_ps(inv, _mm_loadu_ps(acc + 4)));  // src: GUESS (low) new acc[1]
+        _mm_storeu_ps(acc + 4, blendedEnd);
         __m128 term = _mm_add_ps(_mm_mul_ps(sx, rot), _mm_mul_ps(sy, xy));  // src: GUESS (low) rotated term
         __m128 sel = _mm_or_ps(_mm_andnot_ps(mask, term), _mm_and_ps(mask, s));  // src: GUESS (low) masked select
-        _mm_storeu_ps(acc, _mm_add_ps(sel, a0));
+        _mm_storeu_ps(acc, _mm_add_ps(sel, scaledAcc));
     }
     return ok;
 }

@@ -64,6 +64,7 @@ extern "C" long long DAT_143242650;
 extern "C" char DAT_143350b10[];
 
 // sub_140677370  name: Actor::WarpTo  // src: FO4_PDB (order: between 140677330 and 140677920; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 888, here 873)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140677370 - move a reference to a new cell + position/rotation (873 bytes).
 // Under the ref's move-lock (+0x284), snapshots the old cell/worldspace, sets the
 // new position/rotation/angle (sub_1402f0ef0/e20/d20), resolves the destination
@@ -86,8 +87,8 @@ unsigned Actor::WarpTo(ptrdiff_t pos /* src: GUESS (medium) */, float heading /*
     if ((long long)this->currentProcess != 0)
         AIProcess_ClearKnockState((long long)this->currentProcess, this);
 
-    long long lVar3 = (long long)this->GetWorldSpace();
-    long long lVar4 = (long long)this->GetCurrentLocation();
+    long long oldWorldspace = (long long)this->GetWorldSpace();
+    long long oldLocation = (long long)this->GetCurrentLocation();
     TESObjectREFR_SetLocationOnReference(this, pos);
 
     long long destCell_;  // src: GUESS (medium) resolved destination cell
@@ -111,14 +112,14 @@ unsigned Actor::WarpTo(ptrdiff_t pos /* src: GUESS (medium) */, float heading /*
     this->MoveRefToNewSpace((long long*)destCell, (long long*)destWorldspace);
 
     long long cellAfter;  // src: GUESS (medium)
-    if (lVar3 != 0 && (cellAfter = (long long)this->GetWorldSpace(), cellAfter == lVar3) &&
-        (lVar3 = (long long)this->GetCurrentLocation(), lVar4 != lVar3)) {
+    if (oldWorldspace != 0 && (cellAfter = (long long)this->GetWorldSpace(), cellAfter == oldWorldspace) &&
+        (oldWorldspace = (long long)this->GetCurrentLocation(), oldLocation != oldWorldspace)) {
         _InterlockedExchangeAdd((long*)&this->_refCount, 1);
         long long newWorldspace = (long long)this->GetCurrentLocation();  // src: GUESS (medium)
         long long lv = (long long)ScriptEventSourceHolder::GetSingleton();
         _InterlockedExchangeAdd((long*)&this->_refCount, 1);
         ev.ref = (long long*)this;
-        ev.oldLoc = lVar4;
+        ev.oldLoc = oldLocation;
         ev.newLoc = newWorldspace;
         BSTEventSource_SendEvent_fabd0(lv + 0x108, (long long**)&ev);
         if (ev.ref != 0) {

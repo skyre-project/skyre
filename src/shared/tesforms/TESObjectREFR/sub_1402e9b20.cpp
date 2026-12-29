@@ -59,6 +59,7 @@ extern "C" char DAT_1433379b0[];
 extern "C" char DAT_1433379d8[];
 extern "C" char DAT_143337998[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1402e9b20(unsigned long long ctx /* src: GUESS (low) */, NiAVObject* node /* src: GUESS (medium) */) {
     if (!node)
         return;
@@ -90,9 +91,9 @@ extern "C" void sub_1402e9b20(unsigned long long ctx /* src: GUESS (low) */, NiA
     char* altRef = nullptr;  // fallback result from sub_1402fa220; assigned but unused (src: GUESS (low))
     unsigned int chainIdx = 0;
     if (refObj) {
-        bhkRefObject* o2 = (bhkRefObject*)bhkCollisionObject_func(refObj);
-        if (o2) {
-            Struct_1402e9b20* chain = (Struct_1402e9b20*)(o2->referencedObject ? (char*)o2->referencedObject + 0x20 : nullptr);  // src: GUESS (low)
+        bhkRefObject* colliderEntry = (bhkRefObject*)bhkCollisionObject_func(refObj);
+        if (colliderEntry) {
+            Struct_1402e9b20* chain = (Struct_1402e9b20*)(colliderEntry->referencedObject ? (char*)colliderEntry->referencedObject + 0x20 : nullptr);  // src: GUESS (low)
             if (chain && chain->unk00) {
                 chain = (Struct_1402e9b20*)((Struct_1402e9b20_unk00*)chain->unk00)->unk10;
                 if (chain) {

@@ -306,13 +306,13 @@ void AlarmPackage::LoadGame(BGSLoadFormBuffer* stream /* src: GUESS (medium) */)
 }
 
 // sub_1407b82d0  name: AlarmPackage::IsCrimeInList  // src: FO4_PDB (?IsCrimeInList@AlarmPackage@@QEAA_NPEAVCrime@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.3, 4.8 above the next one)
-// Searches embedded singly-linked list at +0xE0 for a2.
-bool AlarmPackage::IsCrimeInList(Struct_14074cec0* a2) {
+// Searches embedded singly-linked list at +0xE0 for crime.
+bool AlarmPackage::IsCrimeInList(Struct_14074cec0* crime /* src: GUESS (high) */) {
     SKD_FN(1407b82d0);
     ListNode* volatile head = reinterpret_cast<ListNode*>((char*)&this->crimes);
     ListNode* cur = head;
     while (cur) {
-        if (cur->item == a2)
+        if (cur->item == crime)
             break;
         cur = cur->next;
     }

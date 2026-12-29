@@ -258,21 +258,22 @@ struct OutArg {
 }
 
 // sub_1407246a0  name: SitSleepIdleHandlerHelper::SetActorSitSleepState  // src: LE_MAP (?SetActorSitSleepState@SitSleepIdleHandlerHelper@@YA_NAAVActor@@ABW4SIT_SLEEP_STATE@@_N@Z, LE matcher callgraph2 pair, its LE name = the FO4 name (name key); FO4 side agrees: none (LE pair already landed))
+// locals: src: GUESS (confidence: low) (named from their use)
 void SitSleepIdleHandlerHelper::SetActorSitSleepState(Actor* actor /* src: GUESS (medium) */, int newState /* src: GUESS (medium) */, unsigned* handle /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */) {
     SKD_FN(1407246a0);
     AIProcess* self = (AIProcess*)this;
     if (!self->middleHigh) return;
 
-    NiNode* v11;
-    int v12;
+    NiNode* actorNode;
+    int oldState;
     if (actor) {
-        v11 = TESObjectREFR_Get3D2(actor);
-        v12 = (actor->actorState1.lifeState >> 0xE) & 0xF;
+        actorNode = TESObjectREFR_Get3D2(actor);
+        oldState = (actor->actorState1.lifeState >> 0xE) & 0xF;
     } else {
-        v11 = 0;
-        v12 = 0;
+        actorNode = 0;
+        oldState = 0;
     }
-    BSFadeNode* v93 = (BSFadeNode*)v11;
+    BSFadeNode* fadeNode = (BSFadeNode*)actorNode;
 
     TESObjectREFR* handleRef = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer(handle, &handleRef);
@@ -283,21 +284,21 @@ void SitSleepIdleHandlerHelper::SetActorSitSleepState(Actor* actor /* src: GUESS
     char* actorRef = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, &actorRef);
 
-    const bool oldInRange = (((unsigned)v12 - 3u) & 0xFFFFFFFBu) == 0;  // src: GUESS (low)
+    const bool oldInRange = (((unsigned)oldState - 3u) & 0xFFFFFFFBu) == 0;  // src: GUESS (low)
     const bool newInRange = (((unsigned)newState - 3u) & 0xFFFFFFFBu) == 0;  // src: GUESS (low)
 
     bool handleSuppressed = false;  // src: GUESS (low)
-    Struct_1407246a0_v16* v16 = 0;
-    if (handleRef && handleRef->formType == 0x3E) v16 = (Struct_1407246a0_v16*)handleRef;
-    if (v16) handleSuppressed = (v16->unk204 & 2) != 0;
+    Struct_1407246a0_v16* furnitureObj = 0;
+    if (handleRef && handleRef->formType == 0x3E) furnitureObj = (Struct_1407246a0_v16*)handleRef;
+    if (furnitureObj) handleSuppressed = (furnitureObj->unk204 & 2) != 0;
     bool actorBusy = false;  // src: GUESS (low)
     if (!handleSuppressed && handleRef && Actor_IsHandleValid(actor)) actorBusy = true;
 
-    if (v11 && ((char*)actor) != TESObjectREFR_pPlayerRefr && newInRange && !oldInRange && handleRef && !handleSuppressed && !actorBusy)
+    if (actorNode && ((char*)actor) != TESObjectREFR_pPlayerRefr && newInRange && !oldInRange && handleRef && !handleSuppressed && !actorBusy)
         TESObjectREFR_SetMarkerUsed((long long*)handleRef, flags, (void**)actor, 1, 1);
 
     if (actor) {
-        if (newState != v12) {
+        if (newState != oldState) {
             switch (newState) {
             case 0: {
                 if (stateRef) {
@@ -315,13 +316,13 @@ void SitSleepIdleHandlerHelper::SetActorSitSleepState(Actor* actor /* src: GUESS
                 Actor_HideShield(actor, 0);
                 if (stateRef) {
                     BGSDefaultObjectManager_func();
-                    Struct_1407246a0_v36* v36 = (Struct_1407246a0_v36*)BGSDefaultObjectManager_func();
-                    BGSKeyword* v37 = (BGSKeyword*)(v36->unkCA7 ? (char*)v36->unk758 : 0);
-                    if (((TESObjectREFR*)stateRef)->HasKeywordHelper(v37)) {
-                        float f1 = sub_1401649b0(&actor->extraList);
-                        Actor_StartFurnitureScaleAnim(actor, f1);
-                        float f2 = sub_1401649e0(&actor->extraList);
-                        float x = f2 * 100.0f;
+                    Struct_1407246a0_v36* defaultObject = (Struct_1407246a0_v36*)BGSDefaultObjectManager_func();
+                    BGSKeyword* furnitureKeyword = (BGSKeyword*)(defaultObject->unkCA7 ? (char*)defaultObject->unk758 : 0);
+                    if (((TESObjectREFR*)stateRef)->HasKeywordHelper(furnitureKeyword)) {
+                        float scaleStart = sub_1401649b0(&actor->extraList);
+                        Actor_StartFurnitureScaleAnim(actor, scaleStart);
+                        float scaleEnd = sub_1401649e0(&actor->extraList);
+                        float x = scaleEnd * 100.0f;
                         int t = x;
                         actor->refScale = t + ((x - (float)t) >= 0.5f ? 1 : 0);
                         ExtraDataList_SetCachedScale(&actor->extraList, 0.0f, 0.0f);
@@ -354,10 +355,10 @@ void SitSleepIdleHandlerHelper::SetActorSitSleepState(Actor* actor /* src: GUESS
                         ReleaseH(s.b);
                         ReleaseH(s.a);
                     }
-                    TESBoundObject* v30 = handleRef->data.objectReference;
-                    if (v30 && v30->formType == 0x28) {
-                        TESForm* v31 = (TESForm*)((*(char**)&((TESFurniture*)v30)->associatedForm));
-                        if (v31) Actor_ApplySpell(actor, v31, actor);
+                    TESBoundObject* handleObject = handleRef->data.objectReference;
+                    if (handleObject && handleObject->formType == 0x28) {
+                        TESForm* linkedForm = (TESForm*)((*(char**)&((TESFurniture*)handleObject)->associatedForm));
+                        if (linkedForm) Actor_ApplySpell(actor, linkedForm, actor);
                     }
                 }
                 self->middleHigh->animGraphEventTimeout = 0.0f;
@@ -368,100 +369,100 @@ void SitSleepIdleHandlerHelper::SetActorSitSleepState(Actor* actor /* src: GUESS
             }
 
             if ((!handleSuppressed && !actorBusy && (((unsigned)newState - 1u) & 0xFFFFFFFBu) == 0) ||
-                (!v12 && (((unsigned)newState - 3u) & 0xFFFFFFFBu) == 0)) {
-                Opaque_1407246a0_v87* v87 = 0;
-                Opaque_1407246a0_v86* v86 = 0;
-                if (handleRef && Vc10((char*)&static_cast<IAnimationGraphManagerHolder&>(*handleRef), &v87) && Vc10((char*)&static_cast<IAnimationGraphManagerHolder&>(*actor), &v86))
-                    BSAnimationGraphManager_AddDependentManager_c0e60(v86, &v87, (char*)1);
-                ReleaseN((char*)v86);
-                ReleaseN((char*)v87);
+                (!oldState && (((unsigned)newState - 3u) & 0xFFFFFFFBu) == 0)) {
+                Opaque_1407246a0_v87* graphRef = 0;
+                Opaque_1407246a0_v86* actorGraph = 0;
+                if (handleRef && Vc10((char*)&static_cast<IAnimationGraphManagerHolder&>(*handleRef), &graphRef) && Vc10((char*)&static_cast<IAnimationGraphManagerHolder&>(*actor), &actorGraph))
+                    BSAnimationGraphManager_AddDependentManager_c0e60(actorGraph, &graphRef, (char*)1);
+                ReleaseN((char*)actorGraph);
+                ReleaseN((char*)graphRef);
             }
             if (!handleSuppressed && !actorBusy && !newState) {
-                Opaque_1407246a0_v89* v89 = 0;
-                Opaque_1407246a0_v88* v88 = 0;
-                if (stateRef && Vc10((char*)&stateRef->unk38, &v89) && Vc10((char*)&static_cast<IAnimationGraphManagerHolder&>(*actor), &v88))
-                    BSAnimationGraphManager_RemoveDependentManager_c0fb0(v88, &v89);
-                ReleaseN((char*)v88);
-                ReleaseN((char*)v89);
+                Opaque_1407246a0_v89* stateGraphRef = 0;
+                Opaque_1407246a0_v88* actorGraphRef = 0;
+                if (stateRef && Vc10((char*)&stateRef->unk38, &stateGraphRef) && Vc10((char*)&static_cast<IAnimationGraphManagerHolder&>(*actor), &actorGraphRef))
+                    BSAnimationGraphManager_RemoveDependentManager_c0fb0(actorGraphRef, &stateGraphRef);
+                ReleaseN((char*)actorGraphRef);
+                ReleaseN((char*)stateGraphRef);
             }
-            char* v83 = 0;
-            if (sub_1406bdf20(actor) && (!newState || newState == 3) && TESObjectREFR_GetInteraction(actor, &v83)) {
-                Actor* v91 = 0;
-                Actor* v90 = 0;
-                if (RefrInteraction_GetActor(v83, &v91) && RefrInteraction_GetTargetAsActor((RefrInteraction*)v83, &v90)) {
-                    Actor_SetMountDismount(v91, 0);
-                    Actor_SetMountDismount(v90, 0);
+            char* interaction = 0;
+            if (sub_1406bdf20(actor) && (!newState || newState == 3) && TESObjectREFR_GetInteraction(actor, &interaction)) {
+                Actor* sourceActor = 0;
+                Actor* targetActor = 0;
+                if (RefrInteraction_GetActor(interaction, &sourceActor) && RefrInteraction_GetTargetAsActor((RefrInteraction*)interaction, &targetActor)) {
+                    Actor_SetMountDismount(sourceActor, 0);
+                    Actor_SetMountDismount(targetActor, 0);
                 }
-                ReleaseH((char*)v90);
-                ReleaseH((char*)v91);
+                ReleaseH((char*)targetActor);
+                ReleaseH((char*)sourceActor);
             }
-            if (v12 == 7) actor->boolFlags |= 0x100;
-            ReleaseN(v83);
+            if (oldState == 7) actor->boolFlags |= 0x100;
+            ReleaseN(interaction);
         }
 
-        bhkCharacterController* v42 = (bhkCharacterController*)self->middleHigh->charController;
-        if (v42) {
-            bhkWorld* v43 = 0;
-            if (actor->parentCell) v43 = TESObjectCELL_GetbhkWorld(actor->parentCell);
-            if ((((unsigned)newState - 1u) & 0xFFFFFFFBu) != 0 && (v12 || !newInRange)) {
-                if (!newState && v12) {
-                    hkpWorldObject* v44 = v42->GetBodyImpl();
-                    if (v44) {
-                        bhkRefObject* v45 = (bhkRefObject*)v44->userData;
-                        if (v45) {
-                            hkpWorldObject* v46 = (hkpWorldObject*)v45->referencedObject;
-                            unsigned v48 = 0;
-                            if (v46) v48 = ((Struct_1407246a0_collidable*)(&v46->collidable))->unk2C;
-                            unsigned v49 = v48;
-                            if ((v48 & 0x7F) == 0x1E) v49 = v48 & 0xFFFF7FFFu;
-                            TaskQueueInterface_QueueHavokCollisionFilterChange(TaskQueueInterface_pInstance, (long long)v45, v49);
+        bhkCharacterController* controller = (bhkCharacterController*)self->middleHigh->charController;
+        if (controller) {
+            bhkWorld* cellWorld = 0;
+            if (actor->parentCell) cellWorld = TESObjectCELL_GetbhkWorld(actor->parentCell);
+            if ((((unsigned)newState - 1u) & 0xFFFFFFFBu) != 0 && (oldState || !newInRange)) {
+                if (!newState && oldState) {
+                    hkpWorldObject* bodyObject = controller->GetBodyImpl();
+                    if (bodyObject) {
+                        bhkRefObject* bodyRef = (bhkRefObject*)bodyObject->userData;
+                        if (bodyRef) {
+                            hkpWorldObject* worldObject = (hkpWorldObject*)bodyRef->referencedObject;
+                            unsigned collisionInfo = 0;
+                            if (worldObject) collisionInfo = ((Struct_1407246a0_collidable*)(&worldObject->collidable))->unk2C;
+                            unsigned filterInfo = collisionInfo;
+                            if ((collisionInfo & 0x7F) == 0x1E) filterInfo = collisionInfo & 0xFFFF7FFFu;
+                            TaskQueueInterface_QueueHavokCollisionFilterChange(TaskQueueInterface_pInstance, (long long)bodyRef, filterInfo);
                         }
                     }
-                    if (v93) sub_140403de0(g_pRagdollFurnitureListener, v93);
+                    if (fadeNode) sub_140403de0(g_pRagdollFurnitureListener, fadeNode);
                     if (!actor->ShouldBeRagdolled()) {
-                        *(unsigned int*)&v42->fallStartHeight = 0;
-                        TESRace* v51 = actor->race;
-                        int v52 = 8;
-                        if (v51 && ((v51->data.flags >> 0x12) & 1)) v52 = 0x21;
-                        if (!g_TES_ctor_flag && v52 != 0x21) TaskQueueInterface_QueueHavokRemove(TaskQueueInterface_pInstance, v93);
+                        *(unsigned int*)&controller->fallStartHeight = 0;
+                        TESRace* actorRace = actor->race;
+                        int layerGroup = 8;
+                        if (actorRace && ((actorRace->data.flags >> 0x12) & 1)) layerGroup = 0x21;
+                        if (!g_TES_ctor_flag && layerGroup != 0x21) TaskQueueInterface_QueueHavokRemove(TaskQueueInterface_pInstance, fadeNode);
                         unsigned tmpB[2];
-                        unsigned* v53 = actor->GetCollisionFilter(tmpB);
-                        TaskQueueInterface_QueueHavokCollisionLayerGroupChange(TaskQueueInterface_pInstance, v93, v52, *((unsigned short*)v53 + 1));
-                        if (v52 == 0x21) TaskQueueInterface_QueueHavokAdd(TaskQueueInterface_pInstance, v93, v43, 0);
-                        unsigned char v77 = 0;
-                        BSAnimationGraphManager* v92 = 0;
-                        if (Vc10((char*)&static_cast<IAnimationGraphManagerHolder&>(*actor), &v92)) {
-                            Struct_1407246a0_v54* v54 = (Struct_1407246a0_v54*)v92;
+                        unsigned* filterPtr = actor->GetCollisionFilter(tmpB);
+                        TaskQueueInterface_QueueHavokCollisionLayerGroupChange(TaskQueueInterface_pInstance, fadeNode, layerGroup, *((unsigned short*)filterPtr + 1));
+                        if (layerGroup == 0x21) TaskQueueInterface_QueueHavokAdd(TaskQueueInterface_pInstance, fadeNode, cellWorld, 0);
+                        unsigned char outFlag = 0;
+                        BSAnimationGraphManager* graphManager = 0;
+                        if (Vc10((char*)&static_cast<IAnimationGraphManagerHolder&>(*actor), &graphManager)) {
+                            Struct_1407246a0_v54* graphState = (Struct_1407246a0_v54*)graphManager;
                             unsigned oldTag = core1_tlsAllocTag;
                             core1_tlsAllocTag = 0x3A;
-                            unsigned* v56 = &v54->unkA0;
-                            BSRecursiveLock_Lock(v56, 0);
-                            int v57 = 1;
-                            for (unsigned i = 0; i < v54->unk50;) {
-                                if (v57 != 1) break;
-                                char* v59 = (char*)&v54->unk48;
-                                if (v54->unk40 >= 0) v59 = (char*)v54->unk48;
-                                v57 = sub_140556050(&v77, (char*)&((Struct_1407246a0_a1_el*)v59)[i]);
+                            unsigned* graphLock = &graphState->unkA0;
+                            BSRecursiveLock_Lock(graphLock, 0);
+                            int found = 1;
+                            for (unsigned i = 0; i < graphState->unk50;) {
+                                if (found != 1) break;
+                                char* slotBase = (char*)&graphState->unk48;
+                                if (graphState->unk40 >= 0) slotBase = (char*)graphState->unk48;
+                                found = sub_140556050(&outFlag, (char*)&((Struct_1407246a0_a1_el*)slotBase)[i]);
                                 ++i;
                             }
-                            if (v56) {
+                            if (graphLock) {
                                 _mm_lfence();
-                                if (*v56 == GetCurrentThreadId()) {
-                                    if (v54->unkA4 == 1) {
-                                        *v56 = 0;
+                                if (*graphLock == GetCurrentThreadId()) {
+                                    if (graphState->unkA4 == 1) {
+                                        *graphLock = 0;
                                         _mm_mfence();
-                                        _InterlockedCompareExchange((volatile long*)&v54->unkA4, 0, 1);
+                                        _InterlockedCompareExchange((volatile long*)&graphState->unkA4, 0, 1);
                                     } else {
-                                        _InterlockedDecrement((volatile long*)&v54->unkA4);
+                                        _InterlockedDecrement((volatile long*)&graphState->unkA4);
                                     }
                                 }
                             }
                             core1_tlsAllocTag = oldTag;
                         }
-                        ReleaseN((char*)v92);
+                        ReleaseN((char*)graphManager);
                     }
                     OutArg oa;
-                    oa.p = v43;
+                    oa.p = cellWorld;
                     oa.f = 0;
                     sub_1406b7e60(&static_cast<IAnimationGraphManagerHolder&>(*actor), &oa);
                     self->ClearFurniture(actor);
@@ -479,30 +480,30 @@ L154:
     }
     if (actor) {
         ((void (*)(char*, int))(*(const ActorState_vtbl**)&static_cast<ActorState&>(*actor))->DoSetSitSleepState)((char*)&static_cast<ActorState&>(*actor), newState);
-        actor->UpdateAwakeSound(v93);
+        actor->UpdateAwakeSound(fadeNode);
     }
     if (newInRange && !oldInRange &&
         (((char*)actor) != TESObjectREFR_pPlayerRefr || (((PlayerCharacter*)g_pPlayer)->playerFlags.aiControlledFromPos & 8) != 0 || (((Struct_1407246a0_DAT_1431a5690*)ControlMap_pInstance)->unk120 & 4) == 0) &&
         !handleSuppressed && !actorBusy) {
-        char* v84 = 0;
-        BSPointerHandleManagerInterface_GetSmartPointer(handle, &v84);
-        if (v84) {
+        char* resolvedRef = 0;
+        BSPointerHandleManagerInterface_GetSmartPointer(handle, &resolvedRef);
+        if (resolvedRef) {
             unsigned tmpC[2];
-            unsigned* h2 = actor->GetHandle(tmpC);
-            char* v81 = 0;
-            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h2, &v81);
+            unsigned* actorHandleCopy = actor->GetHandle(tmpC);
+            char* actorResolved = 0;
+            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(actorHandleCopy, &actorResolved);
             Struct_1407246a0_q* q = (Struct_1407246a0_q*)ScriptEventSourceHolder::GetSingleton();
             RefPair s;
-            s.a = v84;
-            AddRefH(v84);
-            s.b = v81;
-            if (v81) AddRefH(v81);
+            s.a = resolvedRef;
+            AddRefH(resolvedRef);
+            s.b = actorResolved;
+            if (actorResolved) AddRefH(actorResolved);
             sub_1402fa990(q->unk58, &s);
             ReleaseH(s.b);
             ReleaseH(s.a);
-            ReleaseH(v81);
+            ReleaseH(actorResolved);
         }
-        ReleaseH(v84);
+        ReleaseH(resolvedRef);
     }
     ReleaseH(actorRef);
     ReleaseH((char*)stateRef);

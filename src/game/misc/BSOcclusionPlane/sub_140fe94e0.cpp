@@ -44,6 +44,7 @@ extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 extern "C" void* NiPlane_ctor_f74f0(void*, void*, void*, void*);  // 140ef74f0
 extern "C" unsigned char BSOcclusionShape_TestQuadVisible(void*, void*, void*);  // 140fdb980
 extern "C" char DAT_14332e268[];
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140fe94e0(BSPortal* occ /* src: GUESS (medium) */, float* boxPlane /* src: GUESS (medium) */, float* queryPt /* src: GUESS (medium) */) {
     BSOcclusionPlane* const self = occ;
     self->UpdateVertices();
@@ -60,12 +61,12 @@ extern "C" char sub_140fe94e0(BSPortal* occ /* src: GUESS (medium) */, float* bo
         *_errno() = 0x16;
         _invalid_parameter_noinfo();
     } else {
-        __m128 v0 = _mm_loadu_ps((float*)src);
-        __m128 v1 = _mm_loadu_ps(&src->unk10);
-        __m128 v2 = _mm_loadu_ps(&src->unk20);
-        _mm_storeu_ps(c, v0);
-        _mm_storeu_ps(c + 4, v1);
-        _mm_storeu_ps(c + 8, v2);
+        __m128 firstRow = _mm_loadu_ps((float*)src);
+        __m128 secondRow = _mm_loadu_ps(&src->unk10);
+        __m128 thirdRow = _mm_loadu_ps(&src->unk20);
+        _mm_storeu_ps(c, firstRow);
+        _mm_storeu_ps(c + 4, secondRow);
+        _mm_storeu_ps(c + 8, thirdRow);
     }
     float n[4];  // src: GUESS (low)
     NiPlane_ctor_f74f0(n, c, ((Struct_140fe94e0_c*)c)->unk0C, ((Struct_140fe94e0_c*)c)->unk18);
@@ -81,17 +82,17 @@ extern "C" char sub_140fe94e0(BSPortal* occ /* src: GUESS (medium) */, float* bo
         float dy = y - self->translation.y;  // src: GUESS (low)
         float t = fabsf(dy * self->rotation.entry[1][1] + (x - self->translation.x) * self->rotation.entry[1][0] + (z - self->translation.z) * self->rotation.entry[1][2]);  // src: GUESS (low)
         if (t <= self->size.x) {
-            float t2 = fabsf(self->rotation.entry[2][1] * dy + self->rotation.entry[2][0] * (x - self->translation.x) + self->rotation.entry[2][2] * (z - self->translation.z));  // src: GUESS (low)
-            if (t2 <= self->size.y) {
+            float localYDist = fabsf(self->rotation.entry[2][1] * dy + self->rotation.entry[2][0] * (x - self->translation.x) + self->rotation.entry[2][2] * (z - self->translation.z));  // src: GUESS (low)
+            if (localYDist <= self->size.y) {
                 // GetRTTI slot: identity check against the expected RTTI symbol
                 return self->GetRTTI() == (void*)BSPortal_ms_RTTI;
             }
         }
     }
     self->UpdateVertices();
-    float c2[12];  // src: GUESS (low)
+    float quadCopy[12];  // src: GUESS (low)
     if (src == 0) {
-        unsigned long long* zz = (unsigned long long*)c2;
+        unsigned long long* zz = (unsigned long long*)quadCopy;
         zz[0] = 0;
         zz[1] = 0;
         zz[2] = 0;
@@ -101,20 +102,20 @@ extern "C" char sub_140fe94e0(BSPortal* occ /* src: GUESS (medium) */, float* bo
         *_errno() = 0x16;
         _invalid_parameter_noinfo();
     } else {
-        __m128 v0 = _mm_loadu_ps((float*)src);
-        __m128 v1 = _mm_loadu_ps(&src->unk10);
-        __m128 v2 = _mm_loadu_ps(&src->unk20);
-        _mm_storeu_ps(c2, v0);
-        _mm_storeu_ps(c2 + 4, v1);
-        _mm_storeu_ps(c2 + 8, v2);
+        __m128 firstRow = _mm_loadu_ps((float*)src);
+        __m128 secondRow = _mm_loadu_ps(&src->unk10);
+        __m128 thirdRow = _mm_loadu_ps(&src->unk20);
+        _mm_storeu_ps(quadCopy, firstRow);
+        _mm_storeu_ps(quadCopy + 4, secondRow);
+        _mm_storeu_ps(quadCopy + 8, thirdRow);
     }
-    char r = BSOcclusionShape_TestQuadVisible(boxPlane, c2, &occ->disabledPlanes[0]);  // src: GUESS (low)
+    char r = BSOcclusionShape_TestQuadVisible(boxPlane, quadCopy, &occ->disabledPlanes[0]);  // src: GUESS (low)
     if (r == 0 && (x * boxPlane[0] + y * boxPlane[1] + z * boxPlane[2]) - boxPlane[3] > s) {
-        float dy2 = y - self->translation.y;  // src: GUESS (low)
-        float u = fabsf(dy2 * self->rotation.entry[1][1] + (x - self->translation.x) * self->rotation.entry[1][0] + (z - self->translation.z) * self->rotation.entry[1][2]);  // src: GUESS (low)
+        float yOffset = y - self->translation.y;  // src: GUESS (low)
+        float u = fabsf(yOffset * self->rotation.entry[1][1] + (x - self->translation.x) * self->rotation.entry[1][0] + (z - self->translation.z) * self->rotation.entry[1][2]);  // src: GUESS (low)
         if (self->size.x < u) return 0;
-        float u2 = fabsf(dy2 * self->rotation.entry[2][1] + (x - self->translation.x) * self->rotation.entry[2][0] + (z - self->translation.z) * self->rotation.entry[2][2]);  // src: GUESS (low)
-        if (self->size.y < u2) return 0;
+        float localYDistFinal = fabsf(yOffset * self->rotation.entry[2][1] + (x - self->translation.x) * self->rotation.entry[2][0] + (z - self->translation.z) * self->rotation.entry[2][2]);  // src: GUESS (low)
+        if (self->size.y < localYDistFinal) return 0;
         return 1;
     }
     return r;

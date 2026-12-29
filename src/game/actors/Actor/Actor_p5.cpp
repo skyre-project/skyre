@@ -511,6 +511,7 @@ typedef void (*Vf5b0)(void*, void*, bool, unsigned);
 }
 
 // sub_140683c70  name: Actor::TrespassAlarm  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140683c70 -- report a crime committed by the player (mount riders resolve to the
 // player).  Requires the player singleton, crime reporting enabled (player +0xbec bit 2) and a
 // process.  Creates a 0x78-byte crime record (sub_1407b6d60 type 2 with criminal/target
@@ -536,8 +537,8 @@ void Actor::TrespassAlarm(TESObjectREFR* target /* src: GUESS (medium) */, char*
         Struct_1407b6d60* mem = (Struct_1407b6d60*)MemoryManager_Allocate_0b9f0(0x78);  // src: GUESS (medium)
         crime = 0;
         if (mem) {
-            char t1[4], t2[4];  // src: GUESS (low)
-            crime = (Struct_14068fb70*)Crime_ctor_b6d60(mem, 2, BSPointerHandleManagerInterface_GetHandle(t2, target), TESObjectREFR_GetHandle_6d8a0(t1, actor), 0, 0, 0);
+            char actorHandle[4], t2[4];  // src: GUESS (low)
+            crime = (Struct_14068fb70*)Crime_ctor_b6d60(mem, 2, BSPointerHandleManagerInterface_GetHandle(t2, target), TESObjectREFR_GetHandle_6d8a0(actorHandle, actor), 0, 0, 0);
         }
         ProcessLists_AddtoGlobalCrimeList(ProcessLists_pInstance, crime);
         if (ExtraDataList_GetTrespassPackage(&actor->extraList)) {
@@ -832,6 +833,7 @@ unsigned int Actor::CalculateLOS(Actor* target /* src: GUESS (high) */, float ma
 }
 
 // sub_1406a2e20  name: Actor::CalculateLOS  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406a2e20: Actor line-of-sight / FOV check with Havok raycast (bhkPickData)
 void* Actor::CalculateLOS(float* dir /* src: GUESS (medium) */, float* hitPos /* src: GUESS (medium) */, float fov /* src: GUESS (medium) */) {
     SKD_FN(1406a2e20);
@@ -930,9 +932,9 @@ have_pos:
         __m128 fraction = _mm_set_ss(pick.hitFraction);  // src: GUESS (low)
         fraction = _mm_shuffle_ps(fraction, fraction, 0);
         __m128 inverse = _mm_sub_ps(*(const __m128*)kOnes, fraction);  // src: GUESS (low)
-        __m128 p1 = _mm_mul_ps(pick.to, fraction);  // src: GUESS (low)
-        __m128 p0 = _mm_mul_ps(pick.from, inverse);  // src: GUESS (low)
-        __m128 hitVec = _mm_add_ps(p0, p1);  // src: GUESS (low)
+        __m128 pickEnd = _mm_mul_ps(pick.to, fraction);  // src: GUESS (low)
+        __m128 pickStart = _mm_mul_ps(pick.from, inverse);  // src: GUESS (low)
+        __m128 hitVec = _mm_add_ps(pickStart, pickEnd);  // src: GUESS (low)
         const float invScale = 69.991249f;
         hitPos[0] = _mm_cvtss_f32(hitVec) * invScale;
         hitPos[1] = _mm_cvtss_f32(_mm_shuffle_ps(hitVec, hitVec, 0x55)) * invScale;

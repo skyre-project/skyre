@@ -58,6 +58,7 @@ struct ParamBlock {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_141235850(Struct_141235850_ctrl* ctrl /* src: GUESS (medium) */, IMovementSelectIdle* handler /* src: GUESS (low) */, float* dir /* src: GUESS (low) */, Opaque_141234bd0_extra* outXform /* src: GUESS (low) */) {
     ParamBlock pb;  // src: GUESS (low) (parameter block passed to handler vfn)
     pb.v1.x = 0.0f;
@@ -95,19 +96,19 @@ extern "C" bool sub_141235850(Struct_141235850_ctrl* ctrl /* src: GUESS (medium)
     pb.v1.y *= s;
     pb.v1.z *= s;
 
-    float f30 = ((IMovementState*)obj0)->DoGetRotationSpeed();  // src: GUESS (low) (owner query, stored as f_18)
+    float rotationSpeed = ((IMovementState*)obj0)->DoGetRotationSpeed();  // src: GUESS (low) (owner query, stored as f_18)
 
-    float g0 = NiPoint3_ZERO;
-    float g1 = g_HighProcessData_ctor_float;
+    float originX = NiPoint3_ZERO;
+    float originY = g_HighProcessData_ctor_float;
     void* obj1 = ctrl->unk08;  // src: GUESS (medium) (target object)
-    pb.f_18 = f30;
-    float g2 = g_HighProcessData_ctor_float_2;
-    pb.v4.z = g2;
-    pb.v2.z = g2;
-    pb.v4.x = g0;
-    pb.v4.y = g1;
-    pb.v2.x = g0;
-    pb.v2.y = g1;
+    pb.f_18 = rotationSpeed;
+    float originZ = g_HighProcessData_ctor_float_2;
+    pb.v4.z = originZ;
+    pb.v2.z = originZ;
+    pb.v4.x = originX;
+    pb.v4.y = originY;
+    pb.v2.x = originX;
+    pb.v2.y = originY;
     pb.zero1 = 0;
     pb.zero2 = 0;
     pb.zero3 = 0;
@@ -155,15 +156,15 @@ extern "C" bool sub_141235850(Struct_141235850_ctrl* ctrl /* src: GUESS (medium)
     float tz = (ax * mat[6] + ay * mat[7] + az * mat[8]) + ctrl->unk18;  // src: GUESS (medium) (world-space Z)
 
     float radius;  // src: GUESS (low) (attenuation radius out)
-    void* o1 = ctrl->unk08;  // src: GUESS (medium) (target object)
+    void* pathQuery = ctrl->unk08;  // src: GUESS (medium) (target object)
     bool res;  // src: GUESS (high) (result flag returned to caller)
-    if (((bool (*)(void*, Vec3*, float*))((const IMovementQueryPathFollowing_vtbl*)(*(char**)o1))->GetCurrentGoalAndRadius)(o1, &pos2, &radius) &&
+    if (((bool (*)(void*, Vec3*, float*))((const IMovementQueryPathFollowing_vtbl*)(*(char**)pathQuery))->GetCurrentGoalAndRadius)(pathQuery, &pos2, &radius) &&
         ((bool (*)(void*, Vec3*))((const IMovementQueryPathFollowing_vtbl*)(*(char**)ctrl->unk08))->GetCurrentGoalAngle)(ctrl->unk08, &rot2)) {
         res = true;
-        float dx2 = tx - pos2.x;  // src: GUESS (low) (offset from target)
-        float dy2 = ty - pos2.y;
-        float dz2 = tz - pos2.z;
-        if (radius * radius < (dy2 * dy2 + dx2 * dx2 + dz2 * dz2)) {  // outside radius: fall back to controller origin
+        float goalDeltaX = tx - pos2.x;  // src: GUESS (low) (offset from target)
+        float goalDeltaY = ty - pos2.y;
+        float goalDeltaZ = tz - pos2.z;
+        if (radius * radius < (goalDeltaY * goalDeltaY + goalDeltaX * goalDeltaX + goalDeltaZ * goalDeltaZ)) {  // outside radius: fall back to controller origin
             tmp1.x = ctrl->unk10;
             tmp1.z = ctrl->unk18;
             tmp1.y = ctrl->unk14;

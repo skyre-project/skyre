@@ -23,11 +23,12 @@ FlightActionGrabHandler* FlightActionGrabHandler::DeletingDtor(unsigned int dele
 }
 
 // sub_1407cd8c0  name: FlightActionGrabHandler::executeHandler  // src: LE_MAP (?executeHandler@FlightActionGrabHandler@@MAE_NAAVActor@@ABVBSFixedStringCI@@@Z, matched by vtable slot 0x1 of FlightActionGrabHandler)
-// sub_1407cd8c0: tail-call wrapper forwarding (a2, a3, true) to sub_1407cf6d0.
+// locals: src: GUESS (confidence: low) (named from their use)
+// sub_1407cd8c0: tail-call wrapper forwarding (a2, constraint, true) to sub_1407cf6d0.
 uint64_t FlightActionGrabHandler::executeHandler_1407cd8c0(TESObjectREFR* reference, void* a3__p) {
     SKD_FN(1407cd8c0);
     Opaque_1407cd8c0_a1* unusedArg /* src: GUESS (low) */ = (Opaque_1407cd8c0_a1*)this;
-    Opaque_1407cd8c0_a3* a3 = (Opaque_1407cd8c0_a3*)a3__p;
+    Opaque_1407cd8c0_a3* constraint = (Opaque_1407cd8c0_a3*)a3__p;
     (void)unusedArg;
-    return FlightActionHelper_ConfigureConstraint(reference, a3, true);
+    return FlightActionHelper_ConfigureConstraint(reference, constraint, true);
 }

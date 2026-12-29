@@ -20,15 +20,15 @@ AttackWinEndHandler* AttackWinEndHandler::DeletingDtor(unsigned int flags /* src
 }
 
 // sub_1407cc610  name: AttackWinEndHandler::executeHandler  // src: LE_MAP (?executeHandler@AttackWinEndHandler@@MAE_NAAVActor@@ABVBSFixedStringCI@@@Z, matched by vtable slot 0x1 of AttackWinEndHandler)
-// sub_1407cc610: normalizes the upper 4-bit nibble of the flags dword at a2 + 0xC8.
+// sub_1407cc610: normalizes the upper 4-bit nibble of the flags dword at actor + 0xC8.
 // body: MUDCRAB (unmapped/wrappers/FreeFunction_7cc610.cpp)
-bool AttackWinEndHandler::executeHandler_1407cc610(Actor* a2) {
+bool AttackWinEndHandler::executeHandler_1407cc610(Actor* actor /* src: GUESS (high) */) {
     SKD_FN(1407cc610);
-    uint32_t raw = a2->actorState1.lifeState;
+    uint32_t raw = actor->actorState1.lifeState;
     uint32_t hi = raw >> 28;
     if (hi != 0) {
         uint32_t next = hi > 8u ? 14u : 5u;
-        a2->actorState1.lifeState = (raw & 0x0FFFFFFFu) | (next << 28);
+        actor->actorState1.lifeState = (raw & 0x0FFFFFFFu) | (next << 28);
     }
     return true;
 }

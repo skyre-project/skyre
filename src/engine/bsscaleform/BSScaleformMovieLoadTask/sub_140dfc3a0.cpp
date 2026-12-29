@@ -84,6 +84,7 @@ static_assert(sizeof(Struct_140dfc3a0_src) == 0x28, "Struct_140dfc3a0_src layout
 }
 extern "C" unsigned long long GString_BernsteinHashFunctionCIS(const void*, unsigned long long, unsigned long long);  // 140cfe240
 extern "C" bool GFxFontManager_NodePtr_equals(void*, void*);  // 140dfa210
+// locals: src: GUESS (confidence: medium) (named from their use)
 #define VT(obj, off) ((*(void***)(obj))[(off) / 8])
 extern "C" void sub_140dfc3a0(GFxFontManager* self, Struct_140d4fb80* task /* src: GUESS (medium) */) {
     if (((char*)task) != (char*)self->pEmptyFont && self->CreatedFonts != nullptr) {
@@ -119,9 +120,9 @@ extern "C" void sub_140dfc3a0(GFxFontManager* self, Struct_140d4fb80* task /* sr
                 cur = ent[0];
                 if (idx == curIdx) {
                     if (cur != 0xffffffffffffffffULL) {
-                        long long t2 = (long long)self->CreatedFonts;  // src: GUESS (low)
+                        long long tableBase = (long long)self->CreatedFonts;  // src: GUESS (low)
                         ent[0] = 0xfffffffffffffffeULL;
-                        Struct_140dfc3a0_src* src = (Struct_140dfc3a0_src*)&((Struct_GFxFontManager_CreatedFonts_el*)t2)[cur];  // src: GUESS (low)
+                        Struct_140dfc3a0_src* src = (Struct_140dfc3a0_src*)&((Struct_GFxFontManager_CreatedFonts_el*)tableBase)[cur];  // src: GUESS (low)
                         ent[0] = src->unk10;
                         ((Struct_140dfc3a0_ent*)ent)->unk08 = src->unk18;
                         ((Struct_140dfc3a0_ent*)ent)->unk10 = src->unk20;

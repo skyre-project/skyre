@@ -276,14 +276,15 @@ NiPSysGrowFadeModifier* NiPSysGrowFadeModifier::DeletingDtor(unsigned int flags)
 }
 
 // sub_140fb1420  name: NiPSysGrowFadeModifier::CreateClone  // src: FO4_PDB (NiPSysGrowFadeModifier::CreateClone, vttail_end sim 0.81)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140fb1420: NiPSysGrowFadeModifier::CreateClone
 void* NiPSysGrowFadeModifier::CreateClone_140fb1420(void* a2__p) {
     SKD_FN(140fb1420);
     NiPSysGrowFadeModifier_140fb1420* self = (NiPSysGrowFadeModifier_140fb1420*)this;
-    Opaque_140fb1420_a2* a2 = (Opaque_140fb1420_a2*)a2__p;
+    Opaque_140fb1420_a2* cloneContext = (Opaque_140fb1420_a2*)a2__p;
     TagScope scope(0x42);
     NiPSysGrowFadeModifier_140fb1420* clone = new NiPSysGrowFadeModifier_140fb1420();
-    ((NiPSysModifier*)self)->CopyMembers((NiPSysModifier*)clone, a2);
+    ((NiPSysModifier*)self)->CopyMembers((NiPSysModifier*)clone, cloneContext);
     clone->f30 = self->f30;
     clone->f34 = self->f34;
     clone->f38 = self->f38;

@@ -177,12 +177,12 @@ struct BSLightingShaderProperty : public BSShaderProperty {
     SKD_METHOD __int64 RegisterFlagVariants(unsigned int flags /* src: GUESS (medium) */); // sub_14151d0d0
     static SKD_METHOD void* FindPerPixelLighting(NiNode* self); // sub_1415199b0
     static SKD_METHOD long long* FindPerPixelLighting_Recurse(NiNode* self_141519a90); // sub_141519a90
-    static SKD_METHOD void SetRefractionRecurse(NiAVObject* self, unsigned char a2, float power /* src: GUESS (medium) */, unsigned char setAlpha /* src: GUESS (medium) */); // sub_141519b70
-    SKD_METHOD unsigned int CopyMembers_141518700(BSLightingShaderProperty* dst /* src: GUESS (medium) */, NiCloningProcess* a3); // sub_141518700
+    static SKD_METHOD void SetRefractionRecurse(NiAVObject* self, unsigned char flagBits /* src: GUESS (medium) */, float power /* src: GUESS (medium) */, unsigned char setAlpha /* src: GUESS (medium) */); // sub_141519b70
+    SKD_METHOD unsigned int CopyMembers_141518700(BSLightingShaderProperty* dst /* src: GUESS (medium) */, NiCloningProcess* cloningProcess /* src: GUESS (medium) */); // sub_141518700
     static SKD_METHOD BSLightingShaderProperty* CreateObject(); // sub_1415187c0
     static SKD_METHOD void InitINISettings();           // sub_141519140
     SKD_METHOD void MakeValidForRendering(BSGeometry* geom /* src: GUESS (high) */); // sub_141519430
-    SKD_METHOD long long LoadTextureSet(long long arg2 /* src: GUESS (low) */); // sub_141519980
+    SKD_METHOD long long LoadTextureSet(long long textureSetHandle /* src: GUESS (low) */); // sub_141519980
     SKD_METHOD __int64 GetRenderPasses_Occlusion_14151bf00(BSGeometry* geometry); // sub_14151bf00
     SKD_METHOD BSRenderPass* GetRenderDepthPass_14151c0e0(BSGeometry* geometry); // sub_14151c0e0
     static SKD_METHOD unsigned long long AddToDebugTintTable(void* vec__p); // sub_14151c2c0

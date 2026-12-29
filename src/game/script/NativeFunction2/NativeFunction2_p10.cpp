@@ -352,6 +352,7 @@ inline bool UnpackBoolArgument(BSScript__StackFrame* frame, unsigned index, unsi
 }
 
 // sub_140a112f0  name: BSScript::NativeFunction2<Actor,void,float,bool>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction2@VActor@@XM_N@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction2@VActor@@XM_N@BSScript)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Papyrus NativeFunction2<TESObjectREFR, void, float, bool>::UnpackAndCall
 // body: MUDCRAB (bsscript/NativeFunction2_a112f0.cpp)
 bool NativeFunction2::MarshallAndDispatch_Actor_FloatBool(unsigned* type, char* vm, unsigned stackId, unsigned long long* retVal, char** frame) {
@@ -359,13 +360,13 @@ bool NativeFunction2::MarshallAndDispatch_Actor_FloatBool(unsigned* type, char* 
     BSScript__StackFrame* stackFrame = (BSScript__StackFrame*)frame;
     unsigned page = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)stackFrame->parent, (unsigned long long)stackFrame);
     float arg0 = UnpackFloatArgument(stackFrame, 0, page);
-    bool arg1 = UnpackBoolArgument(stackFrame, 1, page);
+    bool flag = UnpackBoolArgument(stackFrame, 1, page);
     typedef void (*Stub)(void*, unsigned, void*, float, bool);
     Stub callback = (Stub)this->stub;
     bool success = true;
     void* base = (void*)((long long (*)(unsigned*, void*))BSScript_TypeTraits_Actor_ExtractFromVariable)((unsigned*)type, (void*)vm);
     if (base) {
-        callback(vm, stackId, base, arg0, arg1);
+        callback(vm, stackId, base, arg0, flag);
     } else {
         success = false;
     }
@@ -375,33 +376,34 @@ bool NativeFunction2::MarshallAndDispatch_Actor_FloatBool(unsigned* type, char* 
 }
 
 // sub_140a11c10  name: BSScript::NativeFunction2<Actor,void,bool,bool>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction2@VActor@@X_N_N@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction2@VActor@@X_N_N@BSScript)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140a11c10: Papyrus native function binder dispatch (void return, bool + bool args)
 unsigned int NativeFunction2::MarshallAndDispatch_Actor_BoolBool(unsigned* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, void* frame__p) {
     SKD_FN(140a11c10);
     Frame* frame /* src: GUESS (high) */ = (Frame*)frame__p;
     unsigned firstArgIdx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->v2, (unsigned long long)frame);  // src: GUESS (medium)
     unsigned argCount = frame->count;  // src: GUESS (high)
-    bool arg0;  // src: GUESS (medium)
+    bool firstFlag;  // src: GUESS (medium)
     if (argCount) {
         Struct_140a11c10_argVar* argVar = (Struct_140a11c10_argVar*)((BSScript__Stack*)frame->v2)->GetStackFrameVariable(frame, nullptr, firstArgIdx);  // src: GUESS (medium)
         if (GetVarType((unsigned*)argVar) == 5)
-            arg0 = argVar->unk08 != 0;
+            firstFlag = argVar->unk08 != 0;
         else
-            arg0 = false;
+            firstFlag = false;
         argCount = frame->count;
     } else {
-        arg0 = false;
+        firstFlag = false;
     }
 
-    bool arg1;  // src: GUESS (medium)
+    bool secondFlag;  // src: GUESS (medium)
     if (argCount > 1) {
         Struct_140a11c10_argVar* argVar = (Struct_140a11c10_argVar*)((BSScript__Stack*)frame->v2)->GetStackFrameVariable(frame, (void*)1, firstArgIdx);  // src: GUESS (medium)
         if (GetVarType((unsigned*)argVar) == 5)
-            arg1 = argVar->unk08 != 0;
+            secondFlag = argVar->unk08 != 0;
         else
-            arg1 = false;
+            secondFlag = false;
     } else {
-        arg1 = false;
+        secondFlag = false;
     }
 
     typedef void (*Callback)(void*, unsigned, long long, unsigned int, bool);
@@ -410,7 +412,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_Actor_BoolBool(unsigned* arSel
     bool ok = true;  // src: GUESS (medium)
     long long handleVal = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf);  // src: GUESS (low)
     if (handleVal)
-        callback(arVM, auiStackID, handleVal, arg0, arg1);
+        callback(arVM, auiStackID, handleVal, firstFlag, secondFlag);
     else
         ok = false;
 

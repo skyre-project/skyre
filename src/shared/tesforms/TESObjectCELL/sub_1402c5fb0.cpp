@@ -118,12 +118,13 @@ __forceinline char* getFirstElem(char* mgr) {
 
 }  // namespace
 
-extern "C" void sub_1402c5fb0(TESObjectCELL* a1, const void* a2, const Opaque_1402c5fb0_a3* a3) {
-    if (!a1)
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1402c5fb0(TESObjectCELL* cell /* src: GUESS (medium) */, const void* renderParams /* src: GUESS (medium) */, const Opaque_1402c5fb0_a3* testPoint /* src: GUESS (medium) */) {
+    if (!cell)
         return;
 
-    BGSLightingTemplate* p130 = (BGSLightingTemplate*)a1->loadedData;
-    if (!p130 || !p130->sourceFiles.array)
+    BGSLightingTemplate* lightingTemplate = (BGSLightingTemplate*)cell->loadedData;
+    if (!lightingTemplate || !lightingTemplate->sourceFiles.array)
         return;
 
     DefaultParams defParams;
@@ -135,7 +136,7 @@ extern "C" void sub_1402c5fb0(TESObjectCELL* a1, const void* a2, const Opaque_14
     defParams.fn = &TESObjectCELL_SaveRenderFailureData_Thunk;
     defParams.f28 = 0;
 
-    const Opaque_1402c5fb0_a2* params = (Opaque_1402c5fb0_a2*)(a2 ? a2 : &defParams);
+    const Opaque_1402c5fb0_a2* params = (Opaque_1402c5fb0_a2*)(renderParams ? renderParams : &defParams);
 
     SceneGraph* mgr = Main_spWorldRoot;
     Struct_1402c5fb0_elem0* elem0 = (Struct_1402c5fb0_elem0*)getFirstElem((char*)mgr);
@@ -148,10 +149,10 @@ extern "C" void sub_1402c5fb0(TESObjectCELL* a1, const void* a2, const Opaque_14
     __m128 u58 = _mm_loadu_ps((const float*)&elem1->unk58);
     uint32_t u68 = elem1->unk68;
 
-    if (a3) {
-        TESObjectCELL_TestRenderCostAt(a1, a3, params);
+    if (testPoint) {
+        TESObjectCELL_TestRenderCostAt(cell, testPoint, params);
     } else {
-        Struct_1402c5890* arr = (Struct_1402c5890*)*(char**)&(*(clib::BSTScatterTable*)&a1->navMeshes).pad00;
+        Struct_1402c5890* arr = (Struct_1402c5890*)*(char**)&(*(clib::BSTScatterTable*)&cell->navMeshes).pad00;
         if (arr && arr->unk10) {
             uint32_t i = 0;
             uint32_t count = 0;
@@ -193,16 +194,16 @@ extern "C" void sub_1402c5fb0(TESObjectCELL* a1, const void* a2, const Opaque_14
                             do {
                                 uint8_t* triBase = (uint8_t*)obj->tris;
                                 float* verts = obj->verts;
-                                uintptr_t i0 = 3u * (uintptr_t)*(uint16_t*)(triBase + triByteOff);
-                                uintptr_t i1 = 3u * (uintptr_t)*(uint16_t*)(triBase + triByteOff + 2);
-                                uintptr_t i2 = 3u * (uintptr_t)*(uint16_t*)(triBase + triByteOff + 4);
+                                uintptr_t firstVertex = 3u * (uintptr_t)*(uint16_t*)(triBase + triByteOff);
+                                uintptr_t secondVertex = 3u * (uintptr_t)*(uint16_t*)(triBase + triByteOff + 2);
+                                uintptr_t thirdVertex = 3u * (uintptr_t)*(uint16_t*)(triBase + triByteOff + 4);
 
                                 float pt[4];
-                                pt[0] = (verts[i0] + verts[i1] + verts[i2]) * third;
-                                pt[1] = (verts[i0 + 1] + verts[i1 + 1] + verts[i2 + 1]) * third;
-                                pt[2] = (verts[i0 + 2] + verts[i1 + 2] + verts[i2 + 2]) * third + zOff;
+                                pt[0] = (verts[firstVertex] + verts[secondVertex] + verts[thirdVertex]) * third;
+                                pt[1] = (verts[firstVertex + 1] + verts[secondVertex + 1] + verts[thirdVertex + 1]) * third;
+                                pt[2] = (verts[firstVertex + 2] + verts[secondVertex + 2] + verts[thirdVertex + 2]) * third + zOff;
 
-                                TESObjectCELL_TestRenderCostAt(a1, pt, params);
+                                TESObjectCELL_TestRenderCostAt(cell, pt, params);
                                 triByteOff += 0x10;
                                 --rem;
                             } while (rem);
@@ -213,10 +214,10 @@ extern "C" void sub_1402c5fb0(TESObjectCELL* a1, const void* a2, const Opaque_14
             }
         } else {
             Visitor vis;
-            vis.a1 = a1;
+            vis.a1 = cell;
             vis.params = params;
             vis.flag = 1;
-            TESObjectCELL_RenderTestPos(a1, &vis);
+            TESObjectCELL_RenderTestPos(cell, &vis);
         }
     }
 

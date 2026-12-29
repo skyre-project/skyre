@@ -191,12 +191,13 @@ extern "C" void crt_Init_thread_footer(void* guard);
 extern "C" void crt_Init_thread_header(void* guard);
 
 // sub_1408e61a0  name: CombatPathingDebugData::LoadGame  // src: COMMONLIB (slot 0x4 of CombatObject: virtual void LoadGame(BGSLoadGameBuffer* a_buf); class CombatPathingDebugData by the exe's RTTI, vtbl_1419690c8+0x20)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408e61a0: Load counterpart of sub_1408e5ef0: three arrays and a trailing 4-byte field from a load-game buffer.
 // Draft fk05 checked line by line against the retail asm (2026-11-25; missing 4th argument added); it was a trap stub.
-void CombatPathingDebugData::LoadGame(BGSLoadGameBuffer* a2) {
+void CombatPathingDebugData::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */) {
     SKD_FN(1408e61a0);
     CombatObject_LoadGame();
-    StreamGuard stream((char*)a2);
+    StreamGuard stream((char*)loadBuffer);
     RefGuard refGuard;
 
     (*(void (**)(void**, RefObj**))((char*)stream.data[0] + 0x68))(stream.data, &refGuard.p);
@@ -218,7 +219,7 @@ void CombatPathingDebugData::LoadGame(BGSLoadGameBuffer* a2) {
         ((PolymorphicObject*)p)->DeletingDtor(1);
     }
 
-    unsigned count1 = a2->ReadVarCount();
+    unsigned count1 = loadBuffer->ReadVarCount();
     clib::BSTArray<void>* arr1 = &this->unk10;  // src: GUESS (confidence: medium) (read off the code: arr1 -> clib::BSTArray<void>)
     if (!count1) {
         goto set_size_1;
@@ -247,13 +248,13 @@ void CombatPathingDebugData::LoadGame(BGSLoadGameBuffer* a2) {
             }
             goto set_size_1;
         }
-        bool ok1;
+        bool firstOk;
         if (cap1 == 0) {
-            ok1 = BSTArrayHeapAllocator_Allocate(arr1, count1, 0x40);
+            firstOk = BSTArrayHeapAllocator_Allocate(arr1, count1, 0x40);
         } else {
-            ok1 = BSTArrayHeapAllocator_Reallocate(arr1, count1, curSize1, 0, 0, 0x40);
+            firstOk = BSTArrayHeapAllocator_Reallocate(arr1, count1, curSize1, 0, 0, 0x40);
         }
-        if (ok1) {
+        if (firstOk) {
             unsigned s = this->unk10.size;
             sub_1408e7890(arr1, s, count1 - s);
         set_size_1:
@@ -266,11 +267,11 @@ void CombatPathingDebugData::LoadGame(BGSLoadGameBuffer* a2) {
         u64 rem1 = count1;
         do {
             char* base = (char*)*(void**)arr1;
-            unsigned id1 = 0;
-            (*(void (**)(void**, unsigned*))((char*)stream.data[0] + 0x60))(stream.data, &id1);
-            if (id1) {
+            unsigned firstFormId = 0;
+            (*(void (**)(void**, unsigned*))((char*)stream.data[0] + 0x60))(stream.data, &firstFormId);
+            if (firstFormId) {
                 void* mgr = BSNavmeshInfoMap_pInstance;
-                *(void**)(base + off1) = ((BSNavmeshInfoMap*)mgr)->GetNavmeshInfo(id1);
+                *(void**)(base + off1) = ((BSNavmeshInfoMap*)mgr)->GetNavmeshInfo(firstFormId);
             } else {
                 *(void**)(base + off1) = nullptr;
             }
@@ -279,11 +280,11 @@ void CombatPathingDebugData::LoadGame(BGSLoadGameBuffer* a2) {
             (*(void (**)(void**, char*))((char*)stream.data[0] + 0x8))(stream.data, base + off1 + 0x14);
             (*(void (**)(void**, char*))((char*)stream.data[0] + 0x8))(stream.data, base + off1 + 0x18);
 
-            unsigned id2 = 0;
-            (*(void (**)(void**, unsigned*))((char*)stream.data[0] + 0x60))(stream.data, &id2);
-            if (id2) {
+            unsigned secondFormId = 0;
+            (*(void (**)(void**, unsigned*))((char*)stream.data[0] + 0x60))(stream.data, &secondFormId);
+            if (secondFormId) {
                 void* mgr = BSNavmeshInfoMap_pInstance;
-                *(void**)(base + off1 + 0x20) = ((BSNavmeshInfoMap*)mgr)->GetNavmeshInfo(id2);
+                *(void**)(base + off1 + 0x20) = ((BSNavmeshInfoMap*)mgr)->GetNavmeshInfo(secondFormId);
             } else {
                 *(void**)(base + off1 + 0x20) = nullptr;
             }
@@ -297,7 +298,7 @@ void CombatPathingDebugData::LoadGame(BGSLoadGameBuffer* a2) {
         } while (rem1);
     }
 
-    unsigned count2 = a2->ReadVarCount();
+    unsigned count2 = loadBuffer->ReadVarCount();
     void** arr2 = (void**)&this->unk28;
     if (!count2) {
         goto set_size_2;
@@ -324,16 +325,16 @@ void CombatPathingDebugData::LoadGame(BGSLoadGameBuffer* a2) {
             }
             goto set_size_2;
         }
-        bool ok2;
+        bool secondOk;
         if (cap2 == 0) {
-            ok2 = BSTArrayHeapAllocator_Allocate((clib::BSTArray<void>*)arr2, count2, 0x20);
+            secondOk = BSTArrayHeapAllocator_Allocate((clib::BSTArray<void>*)arr2, count2, 0x20);
         } else {
-            ok2 = BSTArrayHeapAllocator_Reallocate((clib::BSTArray<void>*)arr2, count2, curSize2, 0, 0, 0x20);
+            secondOk = BSTArrayHeapAllocator_Reallocate((clib::BSTArray<void>*)arr2, count2, curSize2, 0, 0, 0x20);
         }
-        if (ok2) {
-            unsigned s2 = this->unk28.size;
-            unsigned diff = count2 - s2;
-            uintptr_t off = ((uintptr_t)s2 << 5) + 0x18;
+        if (secondOk) {
+            unsigned secondSize = this->unk28.size;
+            unsigned diff = count2 - secondSize;
+            uintptr_t off = ((uintptr_t)secondSize << 5) + 0x18;
             if (diff) {
                 char* ptr = (char*)*arr2 + off;
                 do {
@@ -371,8 +372,8 @@ void CombatPathingDebugData::LoadGame(BGSLoadGameBuffer* a2) {
         } while (rem2);
     }
 
-    if (a2->GetVersion() >= 3u) {
-        unsigned count3 = a2->ReadVarCount();
+    if (loadBuffer->GetVersion() >= 3u) {
+        unsigned count3 = loadBuffer->ReadVarCount();
         void** arr3 = (void**)&this->pathDataArray;
         if (!count3) {
             goto set_size_3;
@@ -386,13 +387,13 @@ void CombatPathingDebugData::LoadGame(BGSLoadGameBuffer* a2) {
             if (count3 <= cap3) {
                 goto set_size_3;
             }
-            bool ok3;
+            bool thirdOk;
             if (cap3 == 0) {
-                ok3 = BSTArrayHeapAllocator_Allocate((clib::BSTArray<void>*)arr3, count3, 0x18);
+                thirdOk = BSTArrayHeapAllocator_Allocate((clib::BSTArray<void>*)arr3, count3, 0x18);
             } else {
-                ok3 = BSTArrayHeapAllocator_Reallocate((clib::BSTArray<void>*)arr3, count3, curSize3, 0, 0, 0x18);
+                thirdOk = BSTArrayHeapAllocator_Reallocate((clib::BSTArray<void>*)arr3, count3, curSize3, 0, 0, 0x18);
             }
-            if (ok3) {
+            if (thirdOk) {
             set_size_3:
                 this->pathDataArray.size = count3;
             }
@@ -419,10 +420,11 @@ void CombatPathingDebugData::LoadGame(BGSLoadGameBuffer* a2) {
         }
     }
 
-    BGSLoadGameBuffer_LoadDataEndian(a2, &this->flags, 4u, 4u);
+    BGSLoadGameBuffer_LoadDataEndian(loadBuffer, &this->flags, 4u, 4u);
 }
 
 // sub_1408e5ef0  name: CombatPathingDebugData::SaveGame  // src: LE_MAP (?SaveGame@CombatPathingDebugData@@UBEXPAVBGSSaveGameBuffer@@@Z, matched by vtable slot 0x3 of CombatPathingDebugData)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408e5ef0: serializes three BSTArray lists and a trailing 4-byte field to BGSSaveGameBuffer
 void CombatPathingDebugData::SaveGame(BGSSaveGameBuffer* buf) {
     SKD_FN(1408e5ef0);
@@ -434,24 +436,24 @@ void CombatPathingDebugData::SaveGame(BGSSaveGameBuffer* buf) {
     StreamWrapper& s = stream;
     s.vtbl->WriteObjRef(&s, &sp);
 
-    BSTArray<Entry1>* a1 = &self->arr1;
-    unsigned int n1 = GetArraySize(a1);
-    buf->SaveVariableSizedValue(n1, 0, 0);
-    if (n1) {
+    BSTArray<Entry1>* firstList = &self->arr1;
+    unsigned int firstCount = GetArraySize(firstList);
+    buf->SaveVariableSizedValue(firstCount, 0, 0);
+    if (firstCount) {
         uintptr_t off = 0;
-        size_t cnt = n1;
+        size_t cnt = firstCount;
         do {
-            Entry1* base = a1->data;
+            Entry1* base = firstList->data;
             Entry1* e = (Entry1*)((char*)base + off);
-            unsigned int id1 = e->form ? *e->form : 0;
-            s.vtbl->WriteRefID(&s, id1);
+            unsigned int firstFormId = e->form ? *e->form : 0;
+            s.vtbl->WriteRefID(&s, firstFormId);
             s.vtbl->WriteUInt16(&s, e->unk08);
             s.vtbl->WriteFloat(&s, e->x);
             s.vtbl->WriteFloat(&s, e->y);
             s.vtbl->WriteFloat(&s, e->z);
 
-            unsigned int id2 = e->form2 ? *e->form2 : 0;
-            s.vtbl->WriteRefID(&s, id2);
+            unsigned int secondFormId = e->form2 ? *e->form2 : 0;
+            s.vtbl->WriteRefID(&s, secondFormId);
             s.vtbl->WriteUInt16(&s, e->unk28);
             s.vtbl->WriteFloat(&s, e->x2);
             s.vtbl->WriteFloat(&s, e->y2);
@@ -462,17 +464,17 @@ void CombatPathingDebugData::SaveGame(BGSSaveGameBuffer* buf) {
         } while (cnt);
     }
 
-    BSTArray<Entry2>* a2 = &self->arr2;
-    unsigned int n2 = GetArraySize(a2);
-    buf->SaveVariableSizedValue(n2, 0, 0);
-    if (n2) {
+    BSTArray<Entry2>* secondList = &self->arr2;
+    unsigned int secondCount = GetArraySize(secondList);
+    buf->SaveVariableSizedValue(secondCount, 0, 0);
+    if (secondCount) {
         uintptr_t off = 0;
-        uint64_t cnt = n2;
+        uint64_t cnt = secondCount;
         do {
-            Entry2* base = a2->data;
+            Entry2* base = secondList->data;
             Entry2* e = (Entry2*)((char*)base + off);
-            unsigned int id1 = e->form ? *e->form : 0;
-            s.vtbl->WriteRefID(&s, id1);
+            unsigned int firstFormId = e->form ? *e->form : 0;
+            s.vtbl->WriteRefID(&s, firstFormId);
             s.vtbl->WriteUInt16(&s, e->unk08);
             s.vtbl->WriteFloat(&s, e->x);
             s.vtbl->WriteFloat(&s, e->y);
@@ -483,17 +485,17 @@ void CombatPathingDebugData::SaveGame(BGSSaveGameBuffer* buf) {
         } while (cnt);
     }
 
-    BSTArray<Entry3>* a3 = &self->arr3;
-    unsigned int n3 = GetArraySize(a3);
-    buf->SaveVariableSizedValue(n3, 0, 0);
-    if (n3) {
+    BSTArray<Entry3>* thirdList = &self->arr3;
+    unsigned int thirdCount = GetArraySize(thirdList);
+    buf->SaveVariableSizedValue(thirdCount, 0, 0);
+    if (thirdCount) {
         uintptr_t off = 0;
-        uint64_t cnt = n3;
+        uint64_t cnt = thirdCount;
         do {
-            Entry3* base = a3->data;
+            Entry3* base = thirdList->data;
             Entry3* e = (Entry3*)((char*)base + off);
-            unsigned int id1 = e->form ? *e->form : 0;
-            s.vtbl->WriteRefID(&s, id1);
+            unsigned int firstFormId = e->form ? *e->form : 0;
+            s.vtbl->WriteRefID(&s, firstFormId);
             s.vtbl->WriteUInt16(&s, e->unk08);
             s.vtbl->WriteUInt32(&s, e->val10);
 

@@ -214,13 +214,14 @@ BSLightingShaderPropertyUShortController* BSLightingShaderPropertyUShortControll
 }
 
 // sub_14157b440  name: BSLightingShaderPropertyUShortController::GetTargetFloatValue  // src: FO4_PDB (order: between 14157b390 and 14157b520; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 39, here 39)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14157b440: lookup uint16 via index table DAT_143698c90 and store as float
 void BSLightingShaderPropertyUShortController::GetTargetFloatValue_14157b440(float* out) {
     SKD_FN(14157b440);
     uint32_t idx = this->type;
     uint32_t mapped = g_BSLightingShaderPropertyUShortController_GetTargetFloatValue_data[idx];
-    Struct_14157b440_p1* p1 = (Struct_14157b440_p1*)this->target;
-    uint16_t* arr = (uint16_t*)p1->unk78;
+    Struct_14157b440_p1* targetHolder = (Struct_14157b440_p1*)this->target;
+    uint16_t* arr = (uint16_t*)targetHolder->unk78;
     *out = arr[mapped];
 }
 

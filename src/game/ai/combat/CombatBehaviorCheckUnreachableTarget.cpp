@@ -195,6 +195,7 @@ __forceinline void ReleaseActorRef(char* p) {
 }
 
 // sub_1408bbb40  name: CombatBehaviorCheckUnreachableTarget::Update  // src: LE_MAP (matched by hand, confidence: high: object order, vtable slot of the function that jumps to it; CombatBehaviorCheckUnreachableTarget::Update: slot 4, Update, of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCheckUnreachableTarget> jumps to it)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408bbb40: updates actor movement/detection path state using TLS actor context and ref-counted handles.
 void CombatBehaviorCheckUnreachableTarget::Update() {
     SKD_FN(1408bbb40);
@@ -249,36 +250,36 @@ found_val:
         if (state == 4) {
             if (CombatPathManager_GetPath_dcdd0(CombatPathManager_pInstance, (unsigned long long)cur2, &obj28, &obj20)) {
                 Struct_1408bbb40_sub20* sub20 = (Struct_1408bbb40_sub20*)((Struct_1408bbb40_unk158_b*)(((Struct_1408bbb40_unk6A0*)tls->unk6A0)->unk158))->unk20;
-                char* p12;
-                unsigned int h1;
+                char* pathActor;
+                unsigned int pathActorId;
                 if (sub20->unkC8 != 0) {
-                    p12 = (char*)sub20->unkD0;
-                    h1 = 0;
+                    pathActor = (char*)sub20->unkD0;
+                    pathActorId = 0;
                 } else {
-                    h1 = sub20->unk28;
-                    p12 = nullptr;
+                    pathActorId = sub20->unk28;
+                    pathActor = nullptr;
                 }
-                HandlePair hp1;
-                hp1.h = h1;
-                hp1.ptr = p12;
-                RefPair rp1;
-                rp1.p0 = nullptr;
-                char* r15 = nullptr;
-                if (h1 != 0) {
-                    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp1.h, &rp1.p0);
-                    r15 = rp1.p0;
-                    p12 = r15;
-                    rp1.p1 = r15;
+                HandlePair pathActorPair;
+                pathActorPair.h = pathActorId;
+                pathActorPair.ptr = pathActor;
+                RefPair pathActorRef;
+                pathActorRef.p0 = nullptr;
+                char* heldActor = nullptr;
+                if (pathActorId != 0) {
+                    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&pathActorPair.h, &pathActorRef.p0);
+                    heldActor = pathActorRef.p0;
+                    pathActor = heldActor;
+                    pathActorRef.p1 = heldActor;
                 } else {
-                    rp1.p1 = p12;
+                    pathActorRef.p1 = pathActor;
                 }
 
                 unsigned int count = obj20->count;
                 if (count != 0) {
-                    Obj16* b28 = obj28;
+                    Obj16* pathPoint = obj28;
                     char* arr = obj20->arr;
-                    float r = Actor_GetHeight((void**)p12);
-                    if (CombatUtils_IsWithinCylinder((char*)&((Struct_1408bbb40_arr_el*)arr)[(count - 1)], &b28->x, r, val)) {
+                    float r = Actor_GetHeight((void**)pathActor);
+                    if (CombatUtils_IsWithinCylinder((char*)&((Struct_1408bbb40_arr_el*)arr)[(count - 1)], &pathPoint->x, r, val)) {
                         unsigned int count2 = obj20->count;
                         float* pt = count2 ? (float*)&((Struct_1408bbb40_arr_el*)obj20->arr)[(count2 - 1)] : nullptr;
                         float dy = obj28->y - pt[1];
@@ -286,33 +287,33 @@ found_val:
                         float distSq = dx * dx + dy * dy;
 
                         Struct_1408bbb40_sub20* sub20_b = (Struct_1408bbb40_sub20*)((Struct_1408bbb40_unk158_b*)(((Struct_1408bbb40_unk6A0*)tls->unk6A0)->unk158))->unk20;
-                        char* p20;
-                        unsigned int h2;
+                        char* otherActor;
+                        unsigned int otherActorId;
                         if (sub20_b->unkC8 != 0) {
-                            p20 = (char*)sub20_b->unkD8;
-                            h2 = 0;
+                            otherActor = (char*)sub20_b->unkD8;
+                            otherActorId = 0;
                         } else {
-                            h2 = sub20_b->unk2C;
-                            p20 = nullptr;
+                            otherActorId = sub20_b->unk2C;
+                            otherActor = nullptr;
                         }
-                        HandlePair hp2;
-                        hp2.h = h2;
-                        hp2.ptr = p20;
-                        RefPair rp2;
-                        rp2.p0 = nullptr;
+                        HandlePair otherActorPair;
+                        otherActorPair.h = otherActorId;
+                        otherActorPair.ptr = otherActor;
+                        RefPair otherActorRef;
+                        otherActorRef.p0 = nullptr;
                         char* rbx = nullptr;
-                        if (h2 != 0) {
-                            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp2.h, &rp2.p0);
-                            rbx = rp2.p0;
-                            p20 = rbx;
-                            rp2.p1 = rbx;
+                        if (otherActorId != 0) {
+                            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&otherActorPair.h, &otherActorRef.p0);
+                            rbx = otherActorRef.p0;
+                            otherActor = rbx;
+                            otherActorRef.p1 = rbx;
                         } else {
-                            rp2.p1 = p20;
+                            otherActorRef.p1 = otherActor;
                         }
 
-                        float f1 = Actor_GetBoundRadius(p20);
-                        float f2 = Actor_GetBoundRadius(p12);
-                        float sum = f1 + f2;
+                        float otherRadius = Actor_GetBoundRadius(otherActor);
+                        float pathRadius = Actor_GetBoundRadius(pathActor);
+                        float sum = otherRadius + pathRadius;
                         float threshSq = sum * sum;
 
                         Struct_1408bbb40_tbl2* tbl2 = (Struct_1408bbb40_tbl2*)((Struct_1408bbb40_x20*)(((Struct_1408bbb40_unk158_c*)(((Struct_1408bbb40_unk6A0*)tls->unk6A0)->unk158))->unk20))->unk18;
@@ -327,12 +328,12 @@ found_val:
 
                         if (rbx) {
                             ReleaseActorRef(rbx);
-                            r15 = rp1.p0;
+                            heldActor = pathActorRef.p0;
                         }
                     }
                 }
-                if (r15) {
-                    ReleaseActorRef(r15);
+                if (heldActor) {
+                    ReleaseActorRef(heldActor);
                 }
             }
         }
@@ -344,9 +345,9 @@ found_val:
                 oldCur->DeleteThis();
             }
         }
-        float t1 = fCombatUnreachableTargetCheckTime;
+        float waitLimit = fCombatUnreachableTargetCheckTime;
         this->waitTimer.startTime = AITimer_fTimer;
-        this->waitTimer.targetTime = t1;
+        this->waitTimer.targetTime = waitLimit;
 
         if (obj20) {
             if (_InterlockedExchangeAdd(&obj20->refCount, -1) == 1) {
@@ -361,64 +362,64 @@ found_val:
         }
     } else {
         if ((AITimer_fTimer - this->waitTimer.startTime) > this->waitTimer.targetTime) {
-            Struct_1408bbb40_c* c1 = (Struct_1408bbb40_c*)tls->unk6A0;
-            Struct_1408bbb40_sub20* sub20_c = (Struct_1408bbb40_sub20*)(c1->unk158)->unk20;
-            char* p31;
-            unsigned int h3;
+            Struct_1408bbb40_c* tlsCurrent = (Struct_1408bbb40_c*)tls->unk6A0;
+            Struct_1408bbb40_sub20* sub20_c = (Struct_1408bbb40_sub20*)(tlsCurrent->unk158)->unk20;
+            char* waitActor;
+            unsigned int waitActorId;
             if (sub20_c->unkC8 != 0) {
-                p31 = (char*)sub20_c->unkD0;
-                h3 = 0;
+                waitActor = (char*)sub20_c->unkD0;
+                waitActorId = 0;
             } else {
-                h3 = sub20_c->unk28;
-                p31 = nullptr;
+                waitActorId = sub20_c->unk28;
+                waitActor = nullptr;
             }
-            HandlePair hp3;
-            hp3.h = h3;
-            hp3.ptr = p31;
-            RefPair rp3;
-            rp3.p0 = nullptr;
+            HandlePair waitActorPair;
+            waitActorPair.h = waitActorId;
+            waitActorPair.ptr = waitActor;
+            RefPair waitActorRef;
+            waitActorRef.p0 = nullptr;
             char* rdi = nullptr;
-            if (h3 != 0) {
-                BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp3.h, &rp3.p0);
-                rdi = rp3.p0;
-                p31 = rdi;
-                rp3.p1 = rdi;
-                c1 = (Struct_1408bbb40_c*)tls->unk6A0;
+            if (waitActorId != 0) {
+                BSPointerHandleManagerInterface_GetSmartPointer_676c0(&waitActorPair.h, &waitActorRef.p0);
+                rdi = waitActorRef.p0;
+                waitActor = rdi;
+                waitActorRef.p1 = rdi;
+                tlsCurrent = (Struct_1408bbb40_c*)tls->unk6A0;
             } else {
-                rp3.p1 = p31;
+                waitActorRef.p1 = waitActor;
             }
 
-            Struct_1408bbb40_sub20* sub20_d = (Struct_1408bbb40_sub20*)(c1->unk158)->unk20;
-            char* p35;
-            unsigned int h4;
+            Struct_1408bbb40_sub20* sub20_d = (Struct_1408bbb40_sub20*)(tlsCurrent->unk158)->unk20;
+            char* moveTarget;
+            unsigned int moveTargetId;
             if (sub20_d->unkC8 != 0) {
-                p35 = (char*)sub20_d->unkD8;
-                h4 = 0;
+                moveTarget = (char*)sub20_d->unkD8;
+                moveTargetId = 0;
             } else {
-                h4 = sub20_d->unk2C;
-                p35 = nullptr;
+                moveTargetId = sub20_d->unk2C;
+                moveTarget = nullptr;
             }
-            HandlePair hp4;
-            hp4.h = h4;
-            hp4.ptr = p35;
-            RefPair rp4;
-            rp4.p0 = nullptr;
-            char* r13 = nullptr;
-            if (h4 != 0) {
-                BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp4.h, &rp4.p0);
-                r13 = rp4.p0;
-                p35 = r13;
-                rp4.p1 = r13;
-                c1 = (Struct_1408bbb40_c*)tlsSave->unk6A0;
+            HandlePair moveTargetPair;
+            moveTargetPair.h = moveTargetId;
+            moveTargetPair.ptr = moveTarget;
+            RefPair moveTargetRef;
+            moveTargetRef.p0 = nullptr;
+            char* heldMoveTarget = nullptr;
+            if (moveTargetId != 0) {
+                BSPointerHandleManagerInterface_GetSmartPointer_676c0(&moveTargetPair.h, &moveTargetRef.p0);
+                heldMoveTarget = moveTargetRef.p0;
+                moveTarget = heldMoveTarget;
+                moveTargetRef.p1 = heldMoveTarget;
+                tlsCurrent = (Struct_1408bbb40_c*)tlsSave->unk6A0;
             } else {
-                rp4.p1 = p35;
+                moveTargetRef.p1 = moveTarget;
             }
 
-            CombatController* sub20_e = (CombatController*)(c1->unk158)->unk20;
+            CombatController* sub20_e = (CombatController*)(tlsCurrent->unk158)->unk20;
             unsigned int outBuf[16];
-            unsigned int* pos = TESObjectREFR_GetWorldLocation(p35, outBuf);
+            unsigned int* pos = TESObjectREFR_GetWorldLocation(moveTarget, outBuf);
             if (sub20_e->CheckMovement((Struct_1408c78c0*)pos, 0.0f)) {
-                long long res = CombatPathUtilities_CreatePath_ecc80(p31, (long long)p35, val, 3);
+                long long res = CombatPathUtilities_CreatePath_ecc80(waitActor, (long long)moveTarget, val, 3);
                 BSTSmartPointer_CombatPath_Set((volatile long**)this, (volatile long*)res);
                 CombatPath* newCur = (CombatPath*)this->path;
                 Struct_1408bbb40_subObj* subObj = (Struct_1408bbb40_subObj*)newCur->GetRequest();
@@ -426,14 +427,14 @@ found_val:
                 CombatPath_Queue(this->path);
                 *(unsigned int*)&this->waitTimer.targetTime = 0;
             } else {
-                float t1 = fCombatUnreachableTargetCheckTime;
+                float waitLimit = fCombatUnreachableTargetCheckTime;
                 this->waitTimer.startTime = AITimer_fTimer;
-                this->waitTimer.targetTime = t1;
+                this->waitTimer.targetTime = waitLimit;
             }
 
-            if (r13) {
-                ReleaseActorRef(r13);
-                rdi = rp3.p0;
+            if (heldMoveTarget) {
+                ReleaseActorRef(heldMoveTarget);
+                rdi = waitActorRef.p0;
             }
             if (rdi) {
                 ReleaseActorRef(rdi);

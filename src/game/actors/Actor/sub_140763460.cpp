@@ -41,9 +41,9 @@ struct RefGuard {
 };
 }
 
-extern "C" void sub_140763460(long long a1 /* src: GUESS (low) */) {
+extern "C" void sub_140763460(long long loadedActor /* src: GUESS (low) */) {
     if (g_PlayerCharacter_LoadGame_data == 1) {
-        sub_140762a20((Actor*)a1);
+        sub_140762a20((Actor*)loadedActor);
         g_PlayerCharacter_LoadGame_data = 0;
     } else if (g_PlayerCharacter_LoadGame_data == 2) {
         g_PlayerCharacter_LoadGame_data = 0;

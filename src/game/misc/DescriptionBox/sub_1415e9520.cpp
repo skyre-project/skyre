@@ -242,7 +242,8 @@ __forceinline void set_img_tex(void* img, void* tex, float def_size) {
 
 }  // namespace
 
-extern "C" uint64_t sub_1415e9520(Struct_1415e9520_self* self /* src: GUESS (high) */, void* parent /* src: GUESS (low) */, int arg3 /* src: GUESS (low) */, const uint32_t* rect /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" uint64_t sub_1415e9520(Struct_1415e9520_self* self /* src: GUESS (high) */, void* parent /* src: GUESS (low) */, int slotIndex /* src: GUESS (low) */, const uint32_t* rect /* src: GUESS (medium) */) {
     (void)parent;
     uint32_t oldD0 = self->unkD0;  // src: GUESS (medium) saved old value of 0xD0
     self->unkD0 = 0x3f19999a;
@@ -260,7 +261,7 @@ extern "C" uint64_t sub_1415e9520(Struct_1415e9520_self* self /* src: GUESS (hig
     *(uint32_t*)&self->unk10 = rect1;
     *(uint32_t*)&self->unk14 = rect2;
     *(uint32_t*)&self->unk18 = rect3;
-    self->unk28 = arg3;
+    self->unk28 = slotIndex;
 
     uint32_t oldA8 = self->unkA8;  // src: GUESS (medium) saved old value of 0xA8
     self->unkA8 = 0;
@@ -270,15 +271,15 @@ extern "C" uint64_t sub_1415e9520(Struct_1415e9520_self* self /* src: GUESS (hig
     (*(uint64_t*)&self->unkBC) = 0;
     (*(uint64_t*)&self->unkC4) = 0x437a0000ULL;
 
-    float f18 = self->unk18;
-    float f14 = self->unk14;
-    float f10 = self->unk10;
+    float bottomEdge = self->unk18;
+    float rightEdge = self->unk14;
+    float topEdge = self->unk10;
     float f0c = self->unk0C;
-    float f_w = f0c + ((f14 - f0c) - kFloat_100);  // src: GUESS (low) width from rect edges
+    float f_w = f0c + ((rightEdge - f0c) - kFloat_100);  // src: GUESS (low) width from rect edges
 
     self->unk60 = new UIImage3(((char*)self));
     self->unkA0 = new TagFieldObj(((char*)self));
-    self->unk58 = new Obj98(((char*)self), f0c, f10, f_w, f18);
+    self->unk58 = new Obj98(((char*)self), f0c, topEdge, f_w, bottomEdge);
     self->unk78 = new UIImage3(((char*)self));
     self->unk70 = new UIImage3(((char*)self));
     self->unk68 = new UIImage3(((char*)self));
@@ -308,13 +309,13 @@ extern "C" uint64_t sub_1415e9520(Struct_1415e9520_self* self /* src: GUESS (hig
 
     {
         __m128 r = _mm_sub_ps(_mm_loadu_ps(&self->unk0C), kVec4_Neg10_Neg10_10_10);
-        void* p60 = self->unk60;
-        (*(void (**)(void*, __m128*))(*(char**)p60 + 0x40))(p60, &r);
+        void* topImage = self->unk60;
+        (*(void (**)(void*, __m128*))(*(char**)topImage + 0x40))(topImage, &r);
     }
     {
         __m128 r = _mm_loadu_ps(&self->unk0C);
-        void* p68 = self->unk68;
-        (*(void (**)(void*, __m128*))(*(char**)p68 + 0x40))(p68, &r);
+        void* backgroundImage = self->unk68;
+        (*(void (**)(void*, __m128*))(*(char**)backgroundImage + 0x40))(backgroundImage, &r);
     }
 
     UI_Button3_SetText((char*)self->unk80, str_141b58020);
@@ -322,13 +323,13 @@ extern "C" uint64_t sub_1415e9520(Struct_1415e9520_self* self /* src: GUESS (hig
     set_img_tex(btn_img1, find_tex(0x1c), def_sz);
     UIContainer_SetContent((long long*)self->unk80, (long long)btn_img1);
     {
-        void* p80 = self->unk80;
-        (*(void (**)(void*, bool))(*(char**)p80 + 0x30))(p80, true);
+        void* firstButton = self->unk80;
+        (*(void (**)(void*, bool))(*(char**)firstButton + 0x30))(firstButton, true);
     }
     {
-        Struct_1415e9520_p80* p80 = (Struct_1415e9520_p80*)self->unk80;
+        Struct_1415e9520_p80* firstButton = (Struct_1415e9520_p80*)self->unk80;
         __m128 r = kVec4_0_0_140_50;
-        Struct_1415e9520_c* c = p80->unk70;
+        Struct_1415e9520_c* c = firstButton->unk70;
         if (*(void***)c == vtbl_141b59880) {
             *(uint64_t*)&c->unk0C = 0;
             c->unk14 = 0x430c0000;
@@ -338,12 +339,12 @@ extern "C" uint64_t sub_1415e9520(Struct_1415e9520_self* self /* src: GUESS (hig
         }
     }
     {
-        Fn fn1;
-        fn1.vft = vtbl_141b59b28;
-        fn1.fn = (void*)&ScrollBar_StepForward;
-        fn1.obj = self;
-        fn1.self = &fn1;
-        UI_Button3_AddCallback((char*)self->unk80, fn1);
+        Fn firstCallback;
+        firstCallback.vft = vtbl_141b59b28;
+        firstCallback.fn = (void*)&ScrollBar_StepForward;
+        firstCallback.obj = self;
+        firstCallback.self = &firstCallback;
+        UI_Button3_AddCallback((char*)self->unk80, firstCallback);
     }
 
     UI_Button3_SetText((char*)self->unk90, str_141b58020);
@@ -351,13 +352,13 @@ extern "C" uint64_t sub_1415e9520(Struct_1415e9520_self* self /* src: GUESS (hig
     set_img_tex(btn_img2, find_tex(0x1c), def_sz);
     UIContainer_SetContent((long long*)self->unk90, (long long)btn_img2);
     {
-        void* p90 = self->unk90;
-        (*(void (**)(void*, bool))(*(char**)p90 + 0x30))(p90, true);
+        void* secondButton = self->unk90;
+        (*(void (**)(void*, bool))(*(char**)secondButton + 0x30))(secondButton, true);
     }
     {
         __m128 r = kVec4_0_50_140_0;
-        Struct_1415e9520_p80* p90 = (Struct_1415e9520_p80*)self->unk90;
-        Struct_1415e9520_c* c = p90->unk70;
+        Struct_1415e9520_p80* secondButton = (Struct_1415e9520_p80*)self->unk90;
+        Struct_1415e9520_c* c = secondButton->unk70;
         if (*(void***)c == vtbl_141b59880) {
             c->unk0C = 0;
             c->unk10 = 0x42480000;
@@ -367,14 +368,14 @@ extern "C" uint64_t sub_1415e9520(Struct_1415e9520_self* self /* src: GUESS (hig
         }
     }
     {
-        Fn fn2;
-        fn2.vft = vtbl_141b59b28;
-        fn2.fn = (void*)&I_detailsPage_StepToPrevIndex;
-        fn2.obj = self;
-        fn2.self = &fn2;
-        UI_Button3_AddCallback((char*)self->unk90, fn2);
+        Fn secondCallback;
+        secondCallback.vft = vtbl_141b59b28;
+        secondCallback.fn = (void*)&I_detailsPage_StepToPrevIndex;
+        secondCallback.obj = self;
+        secondCallback.self = &secondCallback;
+        UI_Button3_AddCallback((char*)self->unk90, secondCallback);
     }
 
-    void* p90 = self->unk90;
-    return (*(uint64_t (**)(void*, bool))(*(char**)p90 + 0x28))(p90, false);
+    void* secondButton = self->unk90;
+    return (*(uint64_t (**)(void*, bool))(*(char**)secondButton + 0x28))(secondButton, false);
 }

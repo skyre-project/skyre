@@ -101,39 +101,40 @@ bhkCharacterController* bhkCharacterController::Destruct_141069680(unsigned int 
 }
 
 // sub_141066c60  name: bhkCharacterController::ProcessHurtfulBody  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141066c60: scales and projects a Havok rigid-body velocity vector and inserts a record into table +0x2D8.
-void bhkCharacterController::ProcessHurtfulBody(hkpWorldObject* a2, void* a3__p) {
+void bhkCharacterController::ProcessHurtfulBody(hkpWorldObject* hurtBody /* src: GUESS (medium) */, void* a3__p) {
     SKD_FN(141066c60);
-    const __m128* a3 = (const __m128*)a3__p;
-    RefObj* obj = a2 ? (RefObj*)a2->userData : nullptr;
+    const __m128* impactPoints = (const __m128*)a3__p;
+    RefObj* obj = hurtBody ? (RefObj*)hurtBody->userData : nullptr;
     uint64_t key = (uint64_t)obj;
     if (!obj) {
         return;
     }
 
-    Struct_141066c60_p10* p10 = (Struct_141066c60_p10*)obj->pad10;
-    const __m128* srcVec = p10 ? (const __m128*)&p10->unk230 : &kVec4_Zero_copy2;
-    __m128 v9 = *srcVec;
+    Struct_141066c60_p10* ownerState = (Struct_141066c60_p10*)obj->pad10;
+    const __m128* srcVec = ownerState ? (const __m128*)&ownerState->unk230 : &kVec4_Zero_copy2;
+    __m128 srcVel = *srcVec;
 
-    volatile float s0, s1, s2;
-    volatile float d0, d1, d2;
+    volatile float savedX, s1, s2;
+    volatile float savedDirY, d1, d2;
     volatile float a0x, a0y, a0z;
     volatile float a1x, a1y, a1z;
 
     float scale = kFloat_69p99125;
 
-    float x0 = _mm_cvtss_f32(_mm_shuffle_ps(v9, v9, 0x00));
-    s0 = x0;
-    float vx = x0 * scale;
+    float velX = _mm_cvtss_f32(_mm_shuffle_ps(srcVel, srcVel, 0x00));
+    savedX = velX;
+    float vx = velX * scale;
 
-    __m128 v9_y = _mm_shuffle_ps(v9, v9, 0x55);
-    float y0 = _mm_cvtss_f32(_mm_shuffle_ps(v9_y, v9_y, 0x00));
-    s1 = y0;
-    float vy = y0 * scale;
+    __m128 v9_y = _mm_shuffle_ps(srcVel, srcVel, 0x55);
+    float velY = _mm_cvtss_f32(_mm_shuffle_ps(v9_y, v9_y, 0x00));
+    s1 = velY;
+    float vy = velY * scale;
 
-    float z0 = _mm_cvtss_f32(_mm_shuffle_ps(v9, v9, 0xAA));
-    s2 = z0;
-    float vz = z0 * scale;
+    float velZ = _mm_cvtss_f32(_mm_shuffle_ps(srcVel, srcVel, 0xAA));
+    s2 = velZ;
+    float vz = velZ * scale;
 
     float lenSq = (vy * vy + vx * vx) + vz * vz;
     if (lenSq <= 0.0f) {
@@ -149,7 +150,7 @@ void bhkCharacterController::ProcessHurtfulBody(hkpWorldObject* a2, void* a3__p)
     float dx = _mm_cvtss_f32(dir);
     float dz = _mm_cvtss_f32(_mm_shuffle_ps(dir, dir, 0xAA));
 
-    d0 = dy;
+    savedDirY = dy;
     float dot = dy * scale * vy;
     d1 = dx;
     dot += dx * scale * vx;
@@ -178,29 +179,29 @@ void bhkCharacterController::ProcessHurtfulBody(hkpWorldObject* a2, void* a3__p)
     }
     val.sp.ptr = obj;
 
-    __m128 v19 = a3[0];
-    float f0x = _mm_cvtss_f32(v19);
+    __m128 firstPoint = impactPoints[0];
+    float f0x = _mm_cvtss_f32(firstPoint);
     a0x = f0x;
     val.p0x = f0x * scale;
 
-    float f0y = _mm_cvtss_f32(_mm_shuffle_ps(v19, v19, 0x55));
+    float f0y = _mm_cvtss_f32(_mm_shuffle_ps(firstPoint, firstPoint, 0x55));
     a0y = f0y;
     val.p0y = f0y * scale;
 
-    float f0z = _mm_cvtss_f32(_mm_shuffle_ps(v19, v19, 0xAA));
+    float f0z = _mm_cvtss_f32(_mm_shuffle_ps(firstPoint, firstPoint, 0xAA));
     a0z = f0z;
     val.p0z = f0z * scale;
 
-    __m128 v20 = a3[1];
-    float f1x = _mm_cvtss_f32(v20);
+    __m128 secondPoint = impactPoints[1];
+    float f1x = _mm_cvtss_f32(secondPoint);
     a1x = f1x;
     val.p1x = f1x * scale;
 
-    float f1y = _mm_cvtss_f32(_mm_shuffle_ps(v20, v20, 0x55));
+    float f1y = _mm_cvtss_f32(_mm_shuffle_ps(secondPoint, secondPoint, 0x55));
     a1y = f1y;
     val.p1y = f1y * scale;
 
-    float f1z = _mm_cvtss_f32(_mm_shuffle_ps(v20, v20, 0xAA));
+    float f1z = _mm_cvtss_f32(_mm_shuffle_ps(secondPoint, secondPoint, 0xAA));
     a1z = f1z;
     val.p1z = f1z * scale;
 

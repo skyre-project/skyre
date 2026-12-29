@@ -122,6 +122,7 @@ NewInventoryMenuItemLoadTask* NewInventoryMenuItemLoadTask::DeletingDtor(unsigne
 }
 
 // sub_14093f990  name: NewInventoryMenuItemLoadTask::DoRequestHandles  // src: LE_MAP (?DoRequestHandles@NewInventoryMenuItemLoadTask@@MAEXXZ, matched by vtable slot 0xe of NewInventoryMenuItemLoadTask)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Reconstructs sub_14093f990: queries an item and appends the resulting smart-pointer/string pair to a small array.
 void NewInventoryMenuItemLoadTask::DoRequestHandles() {
     SKD_FN(14093f990);
@@ -134,11 +135,11 @@ void NewInventoryMenuItemLoadTask::DoRequestHandles() {
     }
 
     SmartPtr sp;  // src: GUESS (medium)
-    Arg4 arg4;  // src: GUESS (low)
-    arg4.v0 = out.val;
-    arg4.v1 = 7;
-    arg4.v2 = 0x1010001;
-    TESModelDB_Request(str_slot, &sp.p, (QueuedFile*)this, &arg4);
+    Arg4 requestOptions;  // src: GUESS (low)
+    requestOptions.v0 = out.val;
+    requestOptions.v1 = 7;
+    requestOptions.v2 = 0x1010001;
+    TESModelDB_Request(str_slot, &sp.p, (QueuedFile*)this, &requestOptions);
 
     FixedStr fs;  // src: GUESS (medium)
     if (sp.p) {

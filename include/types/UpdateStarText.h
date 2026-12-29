@@ -28,7 +28,7 @@ struct UpdateStarText {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct();                         // sub_140981f30
-    SKD_METHOD void* Construct_140981940(void* a2__p, void* const* a3); // sub_140981940
+    SKD_METHOD void* Construct_140981940(void* a2__p, void* const* targetPtrs /* src: GUESS (low) */); // sub_140981940
 };
 
 static_assert(sizeof(UpdateStarText) == 0x50, "UpdateStarText layout");

@@ -17,16 +17,17 @@ struct Node {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_14027a9e0(clib::BSTScatterTableBody* self /* src: GUESS (high) */, unsigned* keyPtr /* src: GUESS (high) */, Opaque_14027a9e0_valuePtr* valuePtr /* src: GUESS (high) */) {
     unsigned long long hash64;  // src: GUESS (medium)
-    // splitlocal_fix: retail stack record rsp+0x20..0x30 {v25 +0x0, v26 +0x8} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x20..0x30 {homeHash +0x0, bucketSlot +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v25[0x0 + 0x10];
     using slf_v25_t0 = unsigned;
-    slf_v25_t0& v25 = *reinterpret_cast<slf_v25_t0*>(slf_v25 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v25_t0) <= 0x8, "splitlocal_fix: v25 overruns its retail slot");
+    slf_v25_t0& homeHash = *reinterpret_cast<slf_v25_t0*>(slf_v25 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v25_t0) <= 0x8, "splitlocal_fix: homeHash overruns its retail slot");
     using slf_v25_t1 = void*;
-    slf_v25_t1& v26 = *reinterpret_cast<slf_v25_t1*>(slf_v25 + 0x0 + 0x8);
-    static_assert(sizeof(slf_v25_t1) <= 0x8, "splitlocal_fix: v26 overruns its retail slot");
+    slf_v25_t1& bucketSlot = *reinterpret_cast<slf_v25_t1*>(slf_v25 + 0x0 + 0x8);
+    static_assert(sizeof(slf_v25_t1) <= 0x8, "splitlocal_fix: bucketSlot overruns its retail slot");
     BSCRC32_CRC_4Bytes(&hash64, *keyPtr);
     int hash = hash64;  // src: GUESS (medium)
     Node* buckets;  // src: GUESS (medium)
@@ -68,8 +69,8 @@ extern "C" char sub_14027a9e0(clib::BSTScatterTableBody* self /* src: GUESS (hig
                 freeNode = cand;
             } while (!freeNode);
             self->free = freeCount - 1;
-            BSCRC32_CRC_4Bytes(&v25, bucket->key);
-            Node* prev = buckets + (v25 & (unsigned)(self->capacity - 1));  // src: GUESS (medium)
+            BSCRC32_CRC_4Bytes(&homeHash, bucket->key);
+            Node* prev = buckets + (homeHash & (unsigned)(self->capacity - 1));  // src: GUESS (medium)
             if (bucket == prev) {
                 Node* bucketNext = bucket->next;  // src: GUESS (medium)
                 unsigned keyCopy = *keyPtr;  // src: GUESS (medium)
@@ -86,14 +87,14 @@ extern "C" char sub_14027a9e0(clib::BSTScatterTableBody* self /* src: GUESS (hig
                 prev->next = freeNode;
                 Node* headNext = (Node*)self->sentinel;  // src: GUESS (medium)
                 unsigned keyCopy2 = *keyPtr;  // src: GUESS (medium)
-                v26 = &bucket->val;
+                bucketSlot = &bucket->val;
                 bucket->key = keyCopy2;
                 BSFixedString_ctor_b1040(&bucket->val, valuePtr);
                 bucket->next = headNext;
             }
         } else {
             Node* headNext2 = (Node*)self->sentinel;  // src: GUESS (medium)
-            v26 = &bucket->val;
+            bucketSlot = &bucket->val;
             bucket->key = keyVal;
             BSFixedString_ctor_b1040(&bucket->val, valuePtr);
             bucket->next = headNext2;

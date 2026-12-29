@@ -29,6 +29,7 @@ extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned key);  // 140ce2570
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1404f3bd0(Table* self /* src: GUESS (high) */) {
     unsigned oldCap = self->capacity;  // src: GUESS (medium)
     Node* old = self->buckets;  // src: GUESS (medium)
@@ -80,9 +81,9 @@ extern "C" long long sub_1404f3bd0(Table* self /* src: GUESS (high) */) {
                             } while (!slot);
                             self->freeCount = free - 1;
                         }
-                        unsigned h2;  // src: GUESS (low)
-                        BSCRC32_CRC_4Bytes(&h2, home->key);
-                        Node* main = &buckets[h2 & (self->capacity - 1)];  // src: GUESS (medium)
+                        unsigned slotHash;  // src: GUESS (low)
+                        BSCRC32_CRC_4Bytes(&slotHash, home->key);
+                        Node* main = &buckets[slotHash & (self->capacity - 1)];  // src: GUESS (medium)
                         if (home == main) {
                             if (slot) {
                                 *slot = *old;

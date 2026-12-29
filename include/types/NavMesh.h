@@ -198,7 +198,7 @@ struct NavMesh {
     static SKD_METHOD unsigned long long FixPortalsFromNavMeshDeletion(void* holder__p); // sub_1404bb8f0
     SKD_METHOD __int64 GetMatchingEdge(int argA /* src: GUESS (low) */, int argB /* src: GUESS (low) */, long long* slot /* src: GUESS (medium) */, long long argC /* src: GUESS (low) */, long long argD /* src: GUESS (low) */); // sub_1404bc0f0
     static SKD_METHOD bool IsValidVertexLocation(float* aLocation /* name src: FO4_PDB */); // sub_1404bdd00
-    SKD_METHOD bool CheckCollinear(uint16_t i0, uint16_t i1, uint16_t i2); // sub_1404be7f0
+    SKD_METHOD bool CheckCollinear(uint16_t indexA /* src: GUESS (medium) */, uint16_t indexB /* src: GUESS (medium) */, uint16_t indexC /* src: GUESS (medium) */); // sub_1404be7f0
     static SKD_METHOD void FixPortalsFromNavMeshDeletion_1404bb920(uint32_t* targetFormId /* src: GUESS (medium) compared against resolved form id and dereferenced as the id */); // sub_1404bb920
     SKD_METHOD TESForm* GetParentSpace();               // sub_1404b9090
     SKD_METHOD void ExtractTriangleSubset(void* tri_list__p, Struct_1404b9ca0** target_ref /* src: GUESS (medium) */); // sub_1404bacb0

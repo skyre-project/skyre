@@ -15,7 +15,7 @@ struct BGSPackageDataNameMap {
     SKD_METHOD __int64 Copy(void* src__p);              // sub_14044cc70
     SKD_METHOD unsigned long long* SetName(char key /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */); // sub_14044cf40
     SKD_METHOD __int64 Load(TESFile* file /* src: GUESS (medium) */); // sub_14044cfe0
-    SKD_METHOD const char* GetName(unsigned char a2);   // sub_14044ce20
+    SKD_METHOD const char* GetName(unsigned char byteKey /* src: GUESS (medium) */);   // sub_14044ce20
     SKD_METHOD void* SetPublic(char key /* src: GUESS (low) */, char val /* src: GUESS (low) */); // sub_14044cea0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known

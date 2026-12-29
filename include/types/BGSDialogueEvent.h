@@ -9,7 +9,7 @@
 struct BGSLocation;  // classhdr: method type
 struct TESObjectREFR;  // classhdr: method type
 struct BGSDialogueEvent {
-    SKD_METHOD long long* Construct_140530450(BGSLocation* initial /* src: GUESS (low) */, TESObjectREFR* o1, TESObjectREFR* o2); // sub_140530450
+    SKD_METHOD long long* Construct_140530450(BGSLocation* initial /* src: GUESS (low) */, TESObjectREFR* firstActorRef /* src: GUESS (medium) */, TESObjectREFR* secondActorRef /* src: GUESS (medium) */); // sub_140530450
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];

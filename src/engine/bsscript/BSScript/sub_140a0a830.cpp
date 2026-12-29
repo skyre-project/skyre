@@ -100,6 +100,7 @@ struct InnerGuard {
 }  // namespace
 
 // Writes a tagged value for key into result; returns early when key is null.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint64_t* sub_140a0a830(uint64_t* result /* src: GUESS (medium) */, TESPackage* key /* src: GUESS (low) */, void** host /* src: GUESS (low) */) {
     *result = 0;
     *reinterpret_cast<uint32_t*>(result) = 0;
@@ -164,11 +165,11 @@ extern "C" uint64_t* sub_140a0a830(uint64_t* result /* src: GUESS (medium) */, T
             }
             if (((bool (*)(void*, unsigned long long*, unsigned int*))(*(const BSScript__IVirtualMachine_vtbl**)host)->GetTypeIDForScriptObject)(
                     host, &ref->val, &flags)) {
-                void* id2 = ((void* (*)(void*, unsigned int, void*))(*(const BSScript__IObjectHandlePolicy_vtbl**)h)->GetHandleForObject)(h, 0x4F, key);  // src: GUESS (low)
-                if (((bool (*)(void*, unsigned int, void*))(*(const BSScript__IObjectHandlePolicy_vtbl**)h)->HandleIsType)(h, flags, id2) ||
-                    id2 == ((void* (*)(void*))(*(const BSScript__IObjectHandlePolicy_vtbl**)h)->EmptyHandle)(h)) {  // class: GUESS (confidence: medium) (read, not recorded)
+                void* altHandle = ((void* (*)(void*, unsigned int, void*))(*(const BSScript__IObjectHandlePolicy_vtbl**)h)->GetHandleForObject)(h, 0x4F, key);  // src: GUESS (low)
+                if (((bool (*)(void*, unsigned int, void*))(*(const BSScript__IObjectHandlePolicy_vtbl**)h)->HandleIsType)(h, flags, altHandle) ||
+                    altHandle == ((void* (*)(void*))(*(const BSScript__IObjectHandlePolicy_vtbl**)h)->EmptyHandle)(h)) {  // class: GUESS (confidence: medium) (read, not recorded)
                     BSScript__ObjectBindPolicy* target = (BSScript__ObjectBindPolicy*)((char* (*)(void*))(*(const BSScript__IVirtualMachine_vtbl**)host)->GetObjectBindPolicy1)(host);  // src: GUESS (low)
-                    target->BindObject(&guard.p, id2);
+                    target->BindObject(&guard.p, altHandle);
                 }
             }
         }

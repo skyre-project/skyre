@@ -679,11 +679,12 @@ bool BGSGrassManager::AddCellGrassFromBuffer(TESObjectCELL* cellData /* src: GUE
 }
 
 // sub_1402081a0  name: BGSGrassManager::AddCellGrassFromFile  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1402081a0: loads Grass\%sx%04dy%04d.gid stream and populates grass instance data for a cell
-unsigned char BGSGrassManager::AddCellGrassFromFile(TESObjectCELL* a2) {
+unsigned char BGSGrassManager::AddCellGrassFromFile(TESObjectCELL* targetCell /* src: GUESS (high) */) {
     SKD_FN(1402081a0);
-    Struct_140206b80* a1 = (Struct_140206b80*)this;
-    TESObjectCELL* cell = a2;
+    Struct_140206b80* manager = (Struct_140206b80*)this;
+    TESObjectCELL* cell = targetCell;
     unsigned int idx = 0;
     int x = 0;
     int y = 0;
@@ -744,7 +745,7 @@ unsigned char BGSGrassManager::AddCellGrassFromFile(TESObjectCELL* a2) {
 
                 FixedStrScoped fs((void* const*)InputEvent_QUserEvent_7eed0());
                 u64 outVal = 0;
-                volatile BSMultiStreamInstanceTriShape* grassObj = BGSGrassManager_LoadGrassType(a1, &desc, gx, gy, &outVal, &fs.ptr);
+                volatile BSMultiStreamInstanceTriShape* grassObj = BGSGrassManager_LoadGrassType(manager, &desc, gx, gy, &outVal, &fs.ptr);
                 if (grassObj) {
                     Struct_1402081a0_entry* entry = (Struct_1402081a0_entry*)TESObjectCELL_GetGrassData(cell, (char*)grassObj);
                     if (!entry) {
@@ -1041,82 +1042,83 @@ L26:
 }
 
 // sub_140209020  name: BGSGrassManager::CreateGrass  // src: FO4_PDB (order: between 140208cc0 and 14020b230; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 2584, here 2912)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140209020: BGSGrassManager grass-instance generation for one 12x12 cell block. Samples a height/density field
-// (a2+0x28 float table, bilinear), and for every accepted candidate position picks a random jitter, quantises it
+// (settings+0x28 float table, bilinear), and for every accepted candidate position picks a random jitter, quantises it
 // through half-float helpers (sub_140fde800 float->u16, sub_140fde8b0 u16->float), queries the terrain
 // (sub_1402aeef0/sub_1402b1000 or TES::sub_1401a53d0/5510/5650: height h, normal vA, vB, vertex colour vC),
-// filters by the slope/height rule (a2+0x38 mode, +0x34/+0x3c thresholds) and appends a 16-ushort record
-// {x, y, h, shade, 9-value rotation basis stream, random scale, 0, 0} to the u16 buffer at a1+0x80.
+// filters by the slope/height rule (settings+0x38 mode, +0x34/+0x3c thresholds) and appends a 16-ushort record
+// {x, y, h, shade, 9-value rotation basis stream, random scale, 0, 0} to the u16 buffer at manager+0x80.
 // Returns (record ushorts written) / dword_142079394. Runs under alloc tag 0x22.
 unsigned BGSGrassManager::CreateGrass(void* a2__p) {
     SKD_FN(140209020);
-    Struct_140206b80* a1 = (Struct_140206b80*)this;
-    Struct_140209020_a2* a2 = (Struct_140209020_a2*)a2__p;
+    Struct_140206b80* manager = (Struct_140206b80*)this;
+    Struct_140209020_a2* settings = (Struct_140209020_a2*)a2__p;
     unsigned saved = core1_tlsAllocTag;
     core1_tlsAllocTag = 0x22;
-    Struct_140209020_X* X = (Struct_140209020_X*)a2->unk20;
-    float* table = (float*)a2->unk28;
-    TESObjectLAND* ctx = (TESObjectLAND*)a2->land;
+    Struct_140209020_X* X = (Struct_140209020_X*)settings->unk20;
+    float* table = (float*)settings->unk28;
+    TESObjectLAND* ctx = (TESObjectLAND*)settings->land;
 
-    float cnt = (float)(long long)a1->unk78;
-    float v6 = cnt + cnt;
-    unsigned t1 = (unsigned)(long long)(v6 / X->unk0C);
-    unsigned t2 = (unsigned)(long long)(v6 / (float)iMinGrassSize_Grass);
-    unsigned N = (t1 <= t2) ? t1 : t2;
-    float v9 = kFloat_1_copy10 / (float)(long long)N;
-    float lim82 = g_UpdateBranchAnimations_Impl_data[(int)((float)(long long)a2->unk40 * kFloat_1p422222) & 0x1ff];
-    float lim81 = g_UpdateBranchAnimations_Impl_data[(int)((float)(long long)a2->unk44 * kFloat_1p422222) & 0x1ff];
-    float v10 = 12 * (a2->unk00 / 12);
-    float v80 = 12 * (a2->unk04 / 12);
-    float v11 = (v6 * v9) * kFloat_0p5_copy3;
+    float cnt = (float)(long long)manager->unk78;
+    float extent = cnt + cnt;
+    unsigned stepCount = (unsigned)(long long)(extent / X->unk0C);
+    unsigned minSizeCount = (unsigned)(long long)(extent / (float)iMinGrassSize_Grass);
+    unsigned N = (stepCount <= minSizeCount) ? stepCount : minSizeCount;
+    float step = kFloat_1_copy10 / (float)(long long)N;
+    float lim82 = g_UpdateBranchAnimations_Impl_data[(int)((float)(long long)settings->unk40 * kFloat_1p422222) & 0x1ff];
+    float lim81 = g_UpdateBranchAnimations_Impl_data[(int)((float)(long long)settings->unk44 * kFloat_1p422222) & 0x1ff];
+    float originX = 12 * (settings->unk00 / 12);
+    float originY = 12 * (settings->unk04 / 12);
+    float jitterRange = (extent * step) * kFloat_0p5_copy3;
 
-    unsigned v12 = 0;
+    unsigned outCount = 0;
     if (N) {
-        float v14 = kFloat_0p5_copy3;
+        float rowCoord = kFloat_0p5_copy3;
         unsigned j = 0;
         do {
-            float v17 = kFloat_0p5_copy3;
-            float v84 = (v11 + v11) * v14;
-            float v18 = v9 + v9;
-            float v19 = v18 * v14;
-            int v20 = v19;
-            float v21 = v19 - (float)v20;
-            float v22 = kFloat_1_copy10 - v21;
-            unsigned v16 = 0;
+            float colCoord = kFloat_0p5_copy3;
+            float gridOffset = (jitterRange + jitterRange) * rowCoord;
+            float doubleStep = step + step;
+            float tableX = doubleStep * rowCoord;
+            int tableCol = tableX;
+            float fracX = tableX - (float)tableCol;
+            float invFracX = kFloat_1_copy10 - fracX;
+            unsigned column = 0;
             do {
-                float* base = (float*)a2->unk18;
-                float px = v84 + base[0];
-                float t = v17 * v11;
+                float* base = (float*)settings->unk18;
+                float px = gridOffset + base[0];
+                float t = colCoord * jitterRange;
                 t = t + t;
                 float py = t + base[1];
-                float yy = v18 * v17;
-                int v23 = yy;
-                int idx = v20 + 3 * v23;
-                float fy = yy - (float)v23;
-                float e0 = table[idx], e1 = table[idx + 1], e3 = table[idx + 3], e4 = table[idx + 4];
-                float s0 = (v22 * e0 + e1 * v21) * (kFloat_1_copy10 - fy);
-                float s1 = (v22 * e3 + e4 * v21) * fy;
-                long long v25 = ((s0 + s1) * kFloat_32768) * a2->unk30;
+                float yy = doubleStep * colCoord;
+                int tableRow = yy;
+                int idx = tableCol + 3 * tableRow;
+                float fy = yy - (float)tableRow;
+                float cornerSample = table[idx], e1 = table[idx + 1], e3 = table[idx + 3], e4 = table[idx + 4];
+                float blendLow = (invFracX * cornerSample + e1 * fracX) * (kFloat_1_copy10 - fy);
+                float blendHigh = (invFracX * e3 + e4 * fracX) * fy;
+                long long threshold = ((blendLow + blendHigh) * kFloat_32768) * settings->unk30;
                 bool go = false;
-                if ((int)v25 != 0) {
+                if ((int)threshold != 0) {
                     Opaque_140209020_rng* rng = (Opaque_140209020_rng*)GetSharedRandomGenerator();
-                    go = (int)BSRandom_UnsignedInt(rng, 0x7fff) < (int)v25;
+                    go = (int)BSRandom_UnsignedInt(rng, 0x7fff) < (int)threshold;
                 }
                 if (go) {
                     unsigned rA = BSRandom_UnsignedInt(GetSharedRandomGenerator(), 0xffffffffu);
                     unsigned rB = BSRandom_UnsignedInt(GetSharedRandomGenerator(), 0xffffffffu);
                     float fB = (float)(long long)rB * kFloat_4p656613em10 - kFloat_1_copy10;
-                    float ox = v10 * kFloat_4096;
+                    float ox = originX * kFloat_4096;
                     float fA = (float)(long long)rA * kFloat_4p656613em10 - kFloat_1_copy10;
-                    float xarg = ((fA * v11) + px) - ox;
-                    float oy = v80 * kFloat_4096;
-                    float yarg = ((fB * v11) + py) - oy;
-                    float dq0 = Float16ToFloat32(ConvertFloatToHalfFloat(xarg));
-                    float dq1 = Float16ToFloat32(ConvertFloatToHalfFloat(yarg));
+                    float xarg = ((fA * jitterRange) + px) - ox;
+                    float oy = originY * kFloat_4096;
+                    float yarg = ((fB * jitterRange) + py) - oy;
+                    float snappedX = Float16ToFloat32(ConvertFloatToHalfFloat(xarg));
+                    float snappedY = Float16ToFloat32(ConvertFloatToHalfFloat(yarg));
                     float pos[3];
                     pos[2] = 0.0f;
-                    pos[0] = ox + dq0;
-                    pos[1] = oy + dq1;
+                    pos[0] = ox + snappedX;
+                    pos[1] = oy + snappedY;
                     float vA[3] = {0.0f, 0.0f, 0.0f};
                     float vB[3] = {0.0f, 0.0f, 0.0f};
                     float vC[4] = {0.0f, 0.0f, 0.0f, 0.0f};
@@ -1140,36 +1142,36 @@ unsigned BGSGrassManager::CreateGrass(void* a2__p) {
                     }
                     bool reject = !ok;
                     if (ok) {
-                        float v37 = a2->unk3C;
-                        float v38 = a2->unk34;
-                        int sw = a2->unk38;
+                        float heightMid = settings->unk3C;
+                        float heightSpan = settings->unk34;
+                        int sw = settings->unk38;
                         if ((unsigned long long)(long long)sw > 5) {
                             reject = false;
                         } else {
                             switch (sw) {
                             case 0:
-                                reject = !(h >= v37 - v38);
+                                reject = !(h >= heightMid - heightSpan);
                                 break;
                             case 1:
-                                reject = !(h >= v37) || (h > (v38 + v37));
+                                reject = !(h >= heightMid) || (h > (heightSpan + heightMid));
                                 break;
                             case 2:
-                                reject = (h > v37 - v38);
+                                reject = (h > heightMid - heightSpan);
                                 break;
                             case 3:
-                                reject = (h > v37) || !(h >= v37 - v38);
+                                reject = (h > heightMid) || !(h >= heightMid - heightSpan);
                                 break;
                             case 4:
-                                if (h >= (v38 + v37))
+                                if (h >= (heightSpan + heightMid))
                                     reject = false;
                                 else
-                                    reject = (h > v37 - v38);
+                                    reject = (h > heightMid - heightSpan);
                                 break;
                             default:  // 5
-                                if (h > (v38 + v37))
+                                if (h > (heightSpan + heightMid))
                                     reject = true;
                                 else
-                                    reject = !(h >= v37 - v38);
+                                    reject = !(h >= heightMid - heightSpan);
                                 break;
                             }
                         }
@@ -1195,10 +1197,10 @@ unsigned BGSGrassManager::CreateGrass(void* a2__p) {
                             } else {
                                 shade = kFloat_0p99;
                             }
-                            put((char*)a1, v12, dq0);
-                            put((char*)a1, v12, dq1);
-                            put((char*)a1, v12, h);
-                            put((char*)a1, v12, shade);
+                            put((char*)manager, outCount, snappedX);
+                            put((char*)manager, outCount, snappedY);
+                            put((char*)manager, outCount, h);
+                            put((char*)manager, outCount, shade);
 
                             unsigned rD = BSRandom_UnsignedInt(GetSharedRandomGenerator(), 0xffffffffu);
                             float cc = (float)(long long)rD * kFloat_4p656613em10 - kFloat_1_copy10;
@@ -1243,51 +1245,51 @@ unsigned BGSGrassManager::CreateGrass(void* a2__p) {
                                     b = 0.0f;
                                     c = 0.0f;
                                 }
-                                float x5 = ny * a - nx * b;
-                                float x4 = nx * c - nz * a;
-                                float x2 = nz * b - ny * c;
-                                float r0 = s * a + cc * x2;
-                                float r3 = s * b + cc * x4;
-                                float r6 = s * c + cc * x5;
-                                float r1 = cc * a - s * x2;
-                                float r4 = cc * b - s * x4;
-                                float r7 = cc * c - s * x5;
-                                M[0] = r0;
-                                M[1] = r1;
+                                float crossA = ny * a - nx * b;
+                                float crossB = nx * c - nz * a;
+                                float crossC = nz * b - ny * c;
+                                float rotMainX = s * a + cc * crossC;
+                                float rotMainY = s * b + cc * crossB;
+                                float rotMainZ = s * c + cc * crossA;
+                                float rotSideX = cc * a - s * crossC;
+                                float rotSideY = cc * b - s * crossB;
+                                float rotSideZ = cc * c - s * crossA;
+                                M[0] = rotMainX;
+                                M[1] = rotSideX;
                                 M[2] = nx;
-                                M[3] = r3;
-                                M[4] = r4;
+                                M[3] = rotMainY;
+                                M[4] = rotSideY;
                                 M[5] = ny;
-                                M[6] = r6;
-                                M[7] = r7;
+                                M[6] = rotMainZ;
+                                M[7] = rotSideZ;
                                 M[8] = nz;
                             }
-                            put((char*)a1, v12, M[0]);
-                            put((char*)a1, v12, M[1]);
-                            put((char*)a1, v12, M[2]);
-                            put((char*)a1, v12, M[7]);
-                            put((char*)a1, v12, M[3]);
-                            put((char*)a1, v12, M[4]);
-                            put((char*)a1, v12, M[5]);
-                            put((char*)a1, v12, M[8]);
-                            put((char*)a1, v12, M[6]);
+                            put((char*)manager, outCount, M[0]);
+                            put((char*)manager, outCount, M[1]);
+                            put((char*)manager, outCount, M[2]);
+                            put((char*)manager, outCount, M[7]);
+                            put((char*)manager, outCount, M[3]);
+                            put((char*)manager, outCount, M[4]);
+                            put((char*)manager, outCount, M[5]);
+                            put((char*)manager, outCount, M[8]);
+                            put((char*)manager, outCount, M[6]);
                             unsigned rE = BSRandom_UnsignedInt(GetSharedRandomGenerator(), 0xffffffffu);
                             float sc = ((float)(long long)rE * kFloat_4p656613em10 - kFloat_1_copy10) * X->unk10;
-                            put((char*)a1, v12, sc);
-                            (((unsigned short*)a1->unk80))[v12] = 0;
-                            (((unsigned short*)a1->unk80))[v12 + 1] = 0;
-                            v12 += 2;
+                            put((char*)manager, outCount, sc);
+                            (((unsigned short*)manager->unk80))[outCount] = 0;
+                            (((unsigned short*)manager->unk80))[outCount + 1] = 0;
+                            outCount += 2;
                         }
                     }
                 }
-                v17 = v17 + kFloat_1_copy10;
-                ++v16;
-            } while (v16 < N);
-            v14 = v14 + kFloat_1_copy10;
+                colCoord = colCoord + kFloat_1_copy10;
+                ++column;
+            } while (column < N);
+            rowCoord = rowCoord + kFloat_1_copy10;
             ++j;
         } while (j < N);
     }
-    unsigned result = v12 / NUM_FLOATS_PER_INSTANCE;
+    unsigned result = outCount / NUM_FLOATS_PER_INSTANCE;
     core1_tlsAllocTag = saved;
     return result;
 }

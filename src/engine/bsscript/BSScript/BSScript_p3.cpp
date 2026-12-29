@@ -96,6 +96,7 @@ static inline void release_obj(volatile long* p) {
 }
 
 // sub_1402fec90  name: BSScript::ReadLengthPrefixedString  // src: GUESS (confidence: medium) (IStore read with length prefix, interned into BSFixedString)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402fec90 -- BSScript read of a length-prefixed string from an IStore into a BSFixedString.
 //   store: IStore (vslot 4 +0x20 = Read(n, dst) -> 0 ok; byte at +0xC = byte-swap flag), out: BSFixedString*,
 //   wide: true -> u16 length prefix, false -> u32 length prefix. Length 0xFFFFFFFF -> error 1; length 0 -> Empty();
@@ -108,17 +109,17 @@ unsigned BSScript::ReadLengthPrefixedString(SkyrimScript__Store* self /* src: GU
     unsigned readErr;  // src: GUESS (high) (return value of IStore::Read)
     typedef unsigned (*RdFn)(void*, unsigned, void*);
     RdFn readFn = ((RdFn)(*(const SkyrimScript__Store_vtbl**)self)->Read);  // src: GUESS (high) (vslot 4 = Read)
-    volatile unsigned w4 = 0;  // src: GUESS (low) (scratch holding the byte-swapped u32 prefix)
+    volatile unsigned longLength = 0;  // src: GUESS (low) (scratch holding the byte-swapped u32 prefix)
     if (wide) {
         unsigned short prefix16;  // src: GUESS (high) (u16 length prefix read from store)
         readErr = readFn(self, 2, &prefix16);
-        volatile unsigned short w2;  // src: GUESS (low) (scratch holding the u16 prefix)
+        volatile unsigned short shortLength;  // src: GUESS (low) (scratch holding the u16 prefix)
         if (!readErr) {
-            w2 = prefix16;
+            shortLength = prefix16;
             len = prefix16;
             if (self->swapBytes) {
-                w2 = _rotr16(w2, 8);
-                len = w2;
+                shortLength = _rotr16(shortLength, 8);
+                len = shortLength;
             }
         }
         len = (unsigned short)len;
@@ -126,11 +127,11 @@ unsigned BSScript::ReadLengthPrefixedString(SkyrimScript__Store* self /* src: GU
         unsigned prefix32;  // src: GUESS (high) (u32 length prefix read from store)
         readErr = readFn(self, 4, &prefix32);
         if (!readErr) {
-            w4 = prefix32;
+            longLength = prefix32;
             len = prefix32;
             if (self->swapBytes) {
-                w4 = _byteswap_ulong(w4);
-                len = w4;
+                longLength = _byteswap_ulong(longLength);
+                len = longLength;
             }
         }
     }

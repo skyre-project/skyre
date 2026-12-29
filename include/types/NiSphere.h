@@ -10,5 +10,5 @@ struct NiStream;  // classhdr: method type
 struct NiSphere {
     SKD_METHOD int LoadBinary(NiStream* ctx /* src: GUESS (medium) */); // sub_140f49c80
     SKD_METHOD int SaveBinary(NiStream* nifStream /* src: GUESS (medium) */); // sub_140f49ce0
-    SKD_METHOD bool NiSphere_Vector4_IsEqual(const float* a2);   // sub_140f49c00
+    SKD_METHOD bool NiSphere_Vector4_IsEqual(const float* otherVec /* src: GUESS (medium) */);   // sub_140f49c00
 };

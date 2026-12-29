@@ -96,6 +96,7 @@ struct TempVariant {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" Variant* sub_1409ea100(Variant* out /* src: GUESS (medium) */, TESForm* obj /* src: GUESS (medium) */, BSScript__Internal__VirtualMachine* handler /* src: GUESS (medium) */) {
     out->f0 = 0;
     *(unsigned*)&out->f0 = 0;
@@ -108,11 +109,11 @@ extern "C" Variant* sub_1409ea100(Variant* out /* src: GUESS (medium) */, TESFor
     {
         RefPtr sp;
         bool ok = handler->GetScriptObjectType2(0x29, &sp.p);
-        RefObj* v7 = sp.p;
+        RefObj* candidateRef = sp.p;
         if (ok) {
             unsigned long long tmp = 0;
-            if (v7) {
-                boundRef = (Struct_1409ea100_boundRef*)v7;
+            if (candidateRef) {
+                boundRef = (Struct_1409ea100_boundRef*)candidateRef;
             } else {
                 *(unsigned*)&tmp = 1;
                 boundRef = (Struct_1409ea100_boundRef*)tmp;
@@ -127,22 +128,22 @@ extern "C" Variant* sub_1409ea100(Variant* out /* src: GUESS (medium) */, TESFor
     if ((unsigned)(unsigned long long)boundRef < 0x10 || (unsigned)((unsigned long long)boundRef - 0xB) <= 4 || ((unsigned long long)boundRef & 1) != 0)
         boundRef = 0;
 
-    RecGuard v23;
+    RecGuard resultRef;
     void* policy = handler->GetObjectHandlePolicy1();  // src: GUESS (medium) policy object from handler
-    void* v10 = (*(void* (**)(void*, unsigned, void*))(*(char**)policy + 0x20))(policy, 0x29, obj);
-    if (!handler->FindBoundObject((uint64_t)v10, (const char*)(boundRef->unk08), &v23.p)) {
-        if (handler->CreateObject2(&boundRef->unk08, &v23.p)) {
-            if (v23.p) {
+    void* ownerHandle = (*(void* (**)(void*, unsigned, void*))(*(char**)policy + 0x20))(policy, 0x29, obj);
+    if (!handler->FindBoundObject((uint64_t)ownerHandle, (const char*)(boundRef->unk08), &resultRef.p)) {
+        if (handler->CreateObject2(&boundRef->unk08, &resultRef.p)) {
+            if (resultRef.p) {
                 void** resolver = (void**)handler->GetObjectHandlePolicy1();  // src: GUESS (low) resolver
                 unsigned flags = 0;  // src: GUESS (low) out flags for lookup
-                RefObj* raw = (RefObj*)((Struct_1409ea100_p*)v23.p)->unk08;
+                RefObj* raw = (RefObj*)((Struct_1409ea100_p*)resultRef.p)->unk08;
                 RefPtr sp2(raw);
                 if (handler->GetTypeIDForScriptObject(&raw->val, &flags)) {
                     void* target = (*(void* (**)(void*, unsigned, void*))((char*)*resolver + 0x20))(resolver, 0x29, obj);  // src: GUESS (low) target object
                     if ((*(bool (**)(void*, unsigned, void*))((char*)*resolver + 0x8))(resolver, flags, target) ||
                         target == (*(void* (**)(void*))((char*)*resolver + 0x18))(resolver)) {
                         BSScript__ObjectBindPolicy* binder = (BSScript__ObjectBindPolicy*)handler->GetObjectBindPolicy1();  // src: GUESS (low) binding helper
-                        binder->BindObject(&v23.p, target);
+                        binder->BindObject(&resultRef.p, target);
                     }
                 }
             } else {
@@ -151,12 +152,12 @@ extern "C" Variant* sub_1409ea100(Variant* out /* src: GUESS (medium) */, TESFor
         }
     }
 
-    if (v23.p) {
+    if (resultRef.p) {
         {
             TempVariant tv(((unsigned long long)boundRef), 0);
             BSScript_Variable_Assign(out, &tv.v);  // src: GUESS (low)
         }
-        BSScript_Variable_FromObject_90830(out, &v23.p);  // src: GUESS (low)
+        BSScript_Variable_FromObject_90830(out, &resultRef.p);  // src: GUESS (low)
     }
 
     return out;  // src: GUESS (low)

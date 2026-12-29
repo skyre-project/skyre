@@ -49,7 +49,7 @@ struct BGSProcedureEatExecState : public BGSTypedItem {
     unsigned char _pad_16[0x2];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSProcedureEatExecState* DeletingDtor(unsigned int a2);       // sub_140458d30
+    SKD_METHOD BGSProcedureEatExecState* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140458d30
     SKD_METHOD void CleanUp(long long* arContext /* name src: FO4_PDB */);    // sub_1404649d0
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_140464ba0
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (medium) */); // sub_140464c30

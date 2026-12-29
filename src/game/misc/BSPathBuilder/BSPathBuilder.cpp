@@ -1601,7 +1601,8 @@ done:
 }
 
 // sub_141205d20  name: BSPathBuilder::BuildNavMeshPathForVirtualNodes  // src: LE_MAP (?BuildNavMeshPathForVirtualNodes@BSPathBuilder@@AAE_NII@Z, matched by unique string "Trying Raycast search to build path")
-unsigned char BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned a2, unsigned a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+unsigned char BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned startNode /* src: GUESS (medium) */, unsigned goalNode /* src: GUESS (medium) */) {
     SKD_FN(141205d20);
     char tracker[8];
     ExpiredNavmeshesAutoReadLock_ctor(tracker);
@@ -1654,15 +1655,15 @@ unsigned char BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned a2, unsign
     ScrapArr_141205d20 A, B, C, D;
     InitArr(A);
     InitArr(B);
-    unsigned r2 = BSPathBuilder_BuildPathToNavMeshSearchStart((char*)this, a2, &B, &A);
+    unsigned startStatus = BSPathBuilder_BuildPathToNavMeshSearchStart((char*)this, startNode, &B, &A);
     InitArr(C);
     InitArr(D);
-    unsigned r3 = BSPathBuilder_BuildPathFromNavMeshSearchGoal(this, a3, &D, &C);
+    unsigned goalStatus = BSPathBuilder_BuildPathFromNavMeshSearchGoal(this, goalNode, &D, &C);
     unsigned char ret;
     SearchBuf E;
-    float v28 = 0.0f;
+    float straightDist = 0.0f;
 
-    if (!r2 || !r3) {
+    if (!startStatus || !goalStatus) {
         this->solution->unkA8 = 0;
         ret = 0;
         goto done;
@@ -1671,39 +1672,39 @@ unsigned char BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned a2, unsign
         float dA = 0.0f, dC = 0.0f;
         if (A.size) {
             float* ap = (float*)(A.data + 0x18);
-            float* np = (float*)&((Struct_1408e0290_a1_el*)(NodeBase(this)))[a2];
+            float* np = (float*)&((Struct_1408e0290_a1_el*)(NodeBase(this)))[startNode];
             float dy = ap[1] - np[1];
             float dx = ap[0] - np[0];
             dA = Sqrt(dx * dx + dy * dy);
         }
         if (C.size) {
             float* cp = (float*)(C.data + 0x18);
-            float* np = (float*)&((Struct_1408e0290_a1_el*)(NodeBase(this)))[a3];
+            float* np = (float*)&((Struct_1408e0290_a1_el*)(NodeBase(this)))[goalNode];
             float dy = cp[1] - np[1];
             float dx = cp[0] - np[0];
             dC = Sqrt(dx * dx + dy * dy);
         }
-        float* pa = (float*)&((Struct_1408e0290_a1_el*)(NodeBase(this)))[a2];
-        float* pc = (float*)&((Struct_1408e0290_a1_el*)(NodeBase(this)))[a3];
+        float* pa = (float*)&((Struct_1408e0290_a1_el*)(NodeBase(this)))[startNode];
+        float* pc = (float*)&((Struct_1408e0290_a1_el*)(NodeBase(this)))[goalNode];
         float ey = pa[1] - pc[1];
         float ex = pa[0] - pc[0];
-        v28 = Sqrt(ex * ex + ey * ey);
-        float v29 = (dC + dC) + (dA + dA);
+        straightDist = Sqrt(ex * ex + ey * ey);
+        float detourEstimate = (dC + dC) + (dA + dA);
         bool skipRay;
-        if (r2 == 2 || r3 == 2) {
-            if (!(v28 >= 512.0f))
+        if (startStatus == 2 || goalStatus == 2) {
+            if (!(straightDist >= 512.0f))
                 skipRay = false;
             else
-                skipRay = !(v29 > v28);
+                skipRay = !(detourEstimate > straightDist);
         } else {
-            skipRay = !(v29 > v28);
+            skipRay = !(detourEstimate > straightDist);
         }
 
         if (!skipRay) {
             Log((char*)this, "Trying Raycast search to build path");
             InitArr(E.arr);
             char* nb = NodeBase(this);
-            int rc = BSPathBuilder_BuildStraightPathUsingRayCasts(this, (char*)&((Struct_1408e0290_a1_el*)nb)[a2], (char*)&((Struct_1408e0290_a1_el*)nb)[a3], &E);
+            int rc = BSPathBuilder_BuildStraightPathUsingRayCasts(this, (char*)&((Struct_1408e0290_a1_el*)nb)[startNode], (char*)&((Struct_1408e0290_a1_el*)nb)[goalNode], &E);
             if (!rc) {
                 this->solution->unkA8 = 0;
                 ret = 0;
@@ -1714,19 +1715,19 @@ unsigned char BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned a2, unsign
                 Log((char*)this, "Raycast search succeeded");
                 for (unsigned i = 0; i < E.arr.size; ++i)
                     BSTArray_Add_f9830((char*)this->solution, E.arr.data + 0x30ULL * i, &NiPoint3_ZERO);
-                char* node = NodeBase(this) + 0x38ULL * a3;
+                char* node = NodeBase(this) + 0x38ULL * goalNode;
                 if (BSVirtualPathingNode_IsVirtualTeleportDoorNode(node)) {
                     BSPathingNode_SetActionAtNode(LastSeg(this->solution), node + 0x30);
                     ret = 1;
                     FreeElems(E.arr);
                     goto done;
                 }
-                if (a3 < this->solution->unk80 - 1) {
-                    char** o1 = (char**)*((char** (*)(char* a))BSPathingLocation_GetCell)(node);
-                    unsigned long long next = 0x38ULL * (a3 + 1);
-                    char* vt = *(char**)o1;
-                    char** o2 = ((char** (*)(char* a))BSPathingLocation_GetCell)(NodeBase(this) + next);
-                    if (((unsigned char(__fastcall*)(char**, char**))((const BSPathingCell_vtbl*)vt)->IsInSameSpace)(o1, o2)) {  // class: GUESS (confidence: medium) (read, not recorded)
+                if (goalNode < this->solution->unk80 - 1) {
+                    char** goalCell = (char**)*((char** (*)(char* a))BSPathingLocation_GetCell)(node);
+                    unsigned long long next = 0x38ULL * (goalNode + 1);
+                    char* vt = *(char**)goalCell;
+                    char** nextCell = ((char** (*)(char* a))BSPathingLocation_GetCell)(NodeBase(this) + next);
+                    if (((unsigned char(__fastcall*)(char**, char**))((const BSPathingCell_vtbl*)vt)->IsInSameSpace)(goalCell, nextCell)) {  // class: GUESS (confidence: medium) (read, not recorded)
                         BSTArray_Add_f9830((char*)this->solution, NodeBase(this) + next, &NiPoint3_ZERO);
                         Struct_141205d20_seg* seg = (Struct_141205d20_seg*)LastSeg(this->solution);
                         seg->unk2B |= 4;
@@ -1747,20 +1748,20 @@ unsigned char BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned a2, unsign
     {
         // LABEL_36 in the decompiler output
         Struct_141204a20* req = this->solution;
-        if (r2 == 2) {
+        if (startStatus == 2) {
             req->unkA8 = 0;
             ret = 0;
             goto done;
         }
-        unsigned char v40 = req->unkA8;
-        if (r3 == 2) {
+        unsigned char priorFlag = req->unkA8;
+        if (goalStatus == 2) {
             if (!C.size) {
                 req->unkA8 = 0;
                 ret = 0;
                 goto done;
             }
-            if (!this->CheckClosestEdgeToGoal(a3, (char*)&C, (char*)&D))
-                v40 = 1;
+            if (!this->CheckClosestEdgeToGoal(goalNode, (char*)&C, (char*)&D))
+                priorFlag = 1;
             BSPathingLocation_ctor_b6900(E.elem, (unsigned*)(C.data + 0x18), *(char**)C.data, ((Struct_141205d20_data*)C.data)->unk08);
             AllocFunctor_141205d20 f;
             f.vtbl = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -1778,7 +1779,7 @@ unsigned char BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned a2, unsign
                 ++k;
             } while (k < B.size - 1);
         }
-        int rc = this->AddNodesFromNavMesh((float*)&((Struct_141205d20_data_el*)B.data)[(B.size - 1)], (float*)&((Struct_141205d20_data_el_b*)D.data)[(D.size - 1)], a2, a3, (char*)&outer);
+        int rc = this->AddNodesFromNavMesh((float*)&((Struct_141205d20_data_el*)B.data)[(B.size - 1)], (float*)&((Struct_141205d20_data_el_b*)D.data)[(D.size - 1)], startNode, goalNode, (char*)&outer);
         if (rc == 0) {
             if (D.size) {
                 int k = (int)D.size - 2;
@@ -1789,45 +1790,45 @@ unsigned char BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned a2, unsign
                     } while (k >= 0);
                 }
             }
-            char* node = NodeBase(this) + 0x38ULL * a3;
+            char* node = NodeBase(this) + 0x38ULL * goalNode;
             if (BSVirtualPathingNode_IsVirtualTeleportDoorNode(node)) {
                 BSPathingNode_SetActionAtNode(LastSeg(this->solution), node + 0x30);
-            } else if (a3 < this->solution->unk80 - 1) {
-                char** o1 = (char**)*((char** (*)(char* a))BSPathingLocation_GetCell)(node);
-                char* vt = *(char**)o1;
-                unsigned long long next = 0x38ULL * (a3 + 1);
-                char** o2 = ((char** (*)(char* a))BSPathingLocation_GetCell)(NodeBase(this) + next);
-                if (((unsigned char(__fastcall*)(char**, char**))((const BSPathingCell_vtbl*)vt)->IsInSameSpace)(o1, o2)) {  // class: GUESS (confidence: medium) (read, not recorded)
+            } else if (goalNode < this->solution->unk80 - 1) {
+                char** goalCell = (char**)*((char** (*)(char* a))BSPathingLocation_GetCell)(node);
+                char* vt = *(char**)goalCell;
+                unsigned long long next = 0x38ULL * (goalNode + 1);
+                char** nextCell = ((char** (*)(char* a))BSPathingLocation_GetCell)(NodeBase(this) + next);
+                if (((unsigned char(__fastcall*)(char**, char**))((const BSPathingCell_vtbl*)vt)->IsInSameSpace)(goalCell, nextCell)) {  // class: GUESS (confidence: medium) (read, not recorded)
                     BSTArray_Add_f9830((char*)this->solution, NodeBase(this) + next, &NiPoint3_ZERO);
                     Struct_141205d20_seg* seg = (Struct_141205d20_seg*)LastSeg(this->solution);
                     seg->unk2B |= 4;
                 }
             }
-            this->solution->unkA8 = v40;
-            ret = (v40 == 0);
+            this->solution->unkA8 = priorFlag;
+            ret = (priorFlag == 0);
         } else if (rc == 1) {
             this->solution->unkA8 = 1;
             ret = 0;
         } else if (rc == 2) {
             PathingRequest* mgr = this->request;
-            if (v28 >= 512.0f || mgr->actorAttributes.radius >= fPathingLargeActorRadius_Pathfinding) {
+            if (straightDist >= 512.0f || mgr->actorAttributes.radius >= fPathingLargeActorRadius_Pathfinding) {
                 this->solution->unkA8 = 0;
                 ret = 0;
             } else {
                 char* nb = NodeBase(this);
-                if (BSPathing_CheckLineOfSight_bae00((long long)(*(char**)&BSPathing_pInstance), (long long)((char*)&((Struct_1408e0290_a1_el*)nb)[a2]), (long long)((char*)&((Struct_1408e0290_a1_el*)nb)[a3]), 0, 0)) {
+                if (BSPathing_CheckLineOfSight_bae00((long long)(*(char**)&BSPathing_pInstance), (long long)((char*)&((Struct_1408e0290_a1_el*)nb)[startNode]), (long long)((char*)&((Struct_1408e0290_a1_el*)nb)[goalNode]), 0, 0)) {
                     this->solution->unkA8 = 0;
                     ret = 0;
                 } else {
                     Log((char*)this, "Trying raycast search");
                     InitArr(E.arr);
-                    char* nb2 = NodeBase(this);
-                    if (BSPathBuilder_BuildStraightPathUsingRayCasts(this, (char*)&((Struct_1408e0290_a1_el*)nb2)[a2], (char*)&((Struct_1408e0290_a1_el*)nb2)[a3], &E) == 1) {
+                    char* nodeBaseCopy = NodeBase(this);
+                    if (BSPathBuilder_BuildStraightPathUsingRayCasts(this, (char*)&((Struct_1408e0290_a1_el*)nodeBaseCopy)[startNode], (char*)&((Struct_1408e0290_a1_el*)nodeBaseCopy)[goalNode], &E) == 1) {
                         Log((char*)this, "Raycast search succeeded");
                         for (unsigned j = 0; j < E.arr.size; ++j)
                             BSTArray_Add_f9830((char*)this->solution, E.arr.data + 0x30ULL * j, &NiPoint3_ZERO);
-                        this->solution->unkA8 = v40;
-                        ret = (v40 == 0);
+                        this->solution->unkA8 = priorFlag;
+                        ret = (priorFlag == 0);
                     } else {
                         Log((char*)this, "Raycast search failed");
                         this->solution->unkA8 = 0;
@@ -1951,29 +1952,30 @@ char BSPathBuilder::GetStartLocation(void* apPrevNode /* name src: FO4_PDB */, v
 }
 
 // sub_141208400  name: BSPathBuilder::CheckClosestEdgeToGoal  // src: FO4_PDB (order: between 1412081e0 and 141208bf0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 713, here 700)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141208400: validates triangle proximity, lerps toward triangle centroid, and resets/appends entry
 bool BSPathBuilder::CheckClosestEdgeToGoal(unsigned int pointIndex /* src: GUESS (medium) */, char* request /* src: GUESS (medium) */, char* outPoints /* src: GUESS (medium) */) {
     SKD_FN(141208400);
-    Struct_141208400_v7* v7 = ((Struct_141208400_request*)request)->unk08;
-    Struct_141208400* v8 = (Struct_141208400*)v7->unk00;
-    unsigned short v9 = v7->unk08;
-    unsigned int v10 = v7->unk10;
+    Struct_141208400_v7* searchInfo = ((Struct_141208400_request*)request)->unk08;
+    Struct_141208400* navQuery = (Struct_141208400*)searchInfo->unk00;
+    unsigned short triIndex = searchInfo->unk08;
+    unsigned int edgeIndex = searchInfo->unk10;
 
     V3_1411df7f0 nearPos = (*(V3_1411df7f0*)&NiPoint3_ZERO);  // src: GUESS (low)
     V3_1411df7f0 farPos = nearPos;  // src: GUESS (low)
 
-    CombatNavmeshSearchT* v32 = nullptr;
-    if (!BSPathingQueue_GetFirst((char*)v8, (char*)&v32))
+    CombatNavmeshSearchT* navmeshSearch = nullptr;
+    if (!BSPathingQueue_GetFirst((char*)navQuery, (char*)&navmeshSearch))
         return false;
 
-    BSNavmesh_GetEdgeVertices_df7f0((char*)v32, v9, v10, &nearPos, &farPos);  // src: GUESS (low)
+    BSNavmesh_GetEdgeVertices_df7f0((char*)navmeshSearch, triIndex, edgeIndex, &nearPos, &farPos);  // src: GUESS (low)
 
-    Struct_141204a20* v11 = this->solution;
-    char* v12 = (char*)&v11->unk10;
-    if (v11->unk08 >= 0)
-        v12 = (char*)v11->unk10;
+    Struct_141204a20* solutionRef = this->solution;
+    char* elemBase = (char*)&solutionRef->unk10;
+    if (solutionRef->unk08 >= 0)
+        elemBase = (char*)solutionRef->unk10;
 
-    Struct_141208400_elem* elem = (Struct_141208400_elem*)&((Struct_1408e0290_a1_el*)v12)[(size_t)pointIndex];
+    Struct_141208400_elem* elem = (Struct_141208400_elem*)&((Struct_1408e0290_a1_el*)elemBase)[(size_t)pointIndex];
     V3_1411df7f0 start;  // src: GUESS (low)
     start.x = elem->unk00;
     start.y = elem->unk04;
@@ -1993,17 +1995,17 @@ bool BSPathBuilder::CheckClosestEdgeToGoal(unsigned int pointIndex /* src: GUESS
     if (dz <= kFloat_Neg64 || dz >= kFloat_180)
         return false;
 
-    unsigned short* tri = (unsigned short*)&((Struct_CombatNavmeshSearchT_unk28_el_2*)v32->unk28)[(size_t)v9];
-    float* verts = (float*)v32->unk10;
+    unsigned short* tri = (unsigned short*)&((Struct_CombatNavmeshSearchT_unk28_el_2*)navmeshSearch->unk28)[(size_t)triIndex];
+    float* verts = (float*)navmeshSearch->unk10;
 
-    size_t i0 = (size_t)tri[0] * 3;
-    size_t i1 = (size_t)tri[1] * 3;
-    size_t i2 = (size_t)tri[2] * 3;
+    size_t firstVertOffset = (size_t)tri[0] * 3;
+    size_t secondVertOffset = (size_t)tri[1] * 3;
+    size_t thirdVertOffset = (size_t)tri[2] * 3;
 
     float third = kFloat_0p333333;
-    float cx = (verts[i1] + verts[i0] + verts[i2]) * third;
-    float cy = (verts[i1 + 1] + verts[i0 + 1] + verts[i2 + 1]) * third;
-    float cz = (verts[i1 + 2] + verts[i0 + 2] + verts[i2 + 2]) * third;
+    float cx = (verts[secondVertOffset] + verts[firstVertOffset] + verts[thirdVertOffset]) * third;
+    float cy = (verts[secondVertOffset + 1] + verts[firstVertOffset + 1] + verts[thirdVertOffset + 1]) * third;
+    float cz = (verts[secondVertOffset + 2] + verts[firstVertOffset + 2] + verts[thirdVertOffset + 2]) * third;
 
     float scale = kFloat_0p1;
     float stepZ = (cz - closest.z) * scale;  // src: GUESS (low)
@@ -2029,7 +2031,7 @@ bool BSPathBuilder::CheckClosestEdgeToGoal(unsigned int pointIndex /* src: GUESS
     }
 
     {
-        Item_1411b6900 item(closest, (char*)v8, v9);  // src: GUESS (low)
+        Item_1411b6900 item(closest, (char*)navQuery, triIndex);  // src: GUESS (low)
         sub_14120a020(outPoints, &item);
     }
 
@@ -2338,10 +2340,11 @@ unsigned char BSPathBuilder::RunPathSmoother(void* extra2__p, void* extra3__p, v
 }
 
 // sub_141209550  name: BSPathBuilder::FindNearestOpenEdge  // src: GUESS (confidence: medium) (scans navmesh triangles for minimum-distance open edge to a point, writes BSPathingLocation record, )
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141209550: finds the closest open navmesh edge near a point and outputs an edge record
-bool BSPathBuilder::FindNearestOpenEdge(char* a2, float* a3, void* a4__p, char a5) {
+bool BSPathBuilder::FindNearestOpenEdge(char* location /* src: GUESS (medium) */, float* queryPoint /* src: GUESS (medium) */, void* a4__p, char a5) {
     SKD_FN(141209550);
-    Rec_141209550* a4 = (Rec_141209550*)a4__p;
+    Rec_141209550* outRecord = (Rec_141209550*)a4__p;
     unsigned int fltMaxBits = 0x7F7FFFFFu;
     float minDistSq = *(float*)&fltMaxBits;
     unsigned int bestIdx = 0xFFFFFFFFu;
@@ -2352,7 +2355,7 @@ bool BSPathBuilder::FindNearestOpenEdge(char* a2, float* a3, void* a4__p, char a
     bestPt.y = g_HighProcessData_ctor_float;
     bestPt.z = g_HighProcessData_ctor_float_2;
 
-    Helper44 tempLoc /* name src: FO4_PDB */ (a3, (char**)((char* (*)(void* a))BSPathingLocation_GetCell)(a2));
+    Helper44 tempLoc /* name src: FO4_PDB */ (queryPoint, (char**)((char* (*)(void* a))BSPathingLocation_GetCell)(location));
     ScrapArray_141209550 arr;
     BSPathingLocation_GetNavMeshInfos(tempLoc.buf, &arr);
 
@@ -2364,36 +2367,36 @@ bool BSPathBuilder::FindNearestOpenEdge(char* a2, float* a3, void* a4__p, char a
             unsigned short tri;
             unsigned int edgeIdx;
             if (((bool (*)(void* a, void* b))BSPathingQueue_GetFirst)(arr.data[idx], &mesh) &&
-                BSNavmesh_FindClosestOpenEdgeForLocation(mesh, a3, *(float*)((char*)this->request + 0x8C), &tri, &edgeIdx, a5)) {
+                BSNavmesh_FindClosestOpenEdgeForLocation(mesh, queryPoint, *(float*)((char*)this->request + 0x8C), &tri, &edgeIdx, a5)) {
                 long long edgePts[2];
                 BSNavmesh_GetEdgeVertices_df780(mesh, edgePts, tri, edgeIdx);
 
                 unsigned short* triPtr = (unsigned short*)((Struct_141209550_data_el*)mesh->triangles.data)[tri].unk00;
                 float* verts = (float*)mesh->vertices.data;
-                size_t i0 = 3ULL * triPtr[0];
+                size_t firstVertOffset = 3ULL * triPtr[0];
                 Vec3 center;
-                center.x = verts[i0];
-                center.y = verts[i0 + 1];
-                center.z = verts[i0 + 2];
+                center.x = verts[firstVertOffset];
+                center.y = verts[firstVertOffset + 1];
+                center.z = verts[firstVertOffset + 2];
 
                 verts = (float*)mesh->vertices.data;
-                size_t i1 = 3ULL * triPtr[1];
-                center.x += verts[i1];
-                center.y += verts[i1 + 1];
-                center.z += verts[i1 + 2];
+                size_t secondVertOffset = 3ULL * triPtr[1];
+                center.x += verts[secondVertOffset];
+                center.y += verts[secondVertOffset + 1];
+                center.z += verts[secondVertOffset + 2];
 
                 verts = (float*)mesh->vertices.data;
-                size_t i2 = 3ULL * triPtr[2];
-                center.x += verts[i2];
-                center.y += verts[i2 + 1];
-                float z2 = verts[i2 + 2];
+                size_t thirdVertOffset = 3ULL * triPtr[2];
+                center.x += verts[thirdVertOffset];
+                center.y += verts[thirdVertOffset + 1];
+                float thirdZ = verts[thirdVertOffset + 2];
 
                 center.x *= 0.333333f;
                 center.y *= 0.333333f;
-                center.z = (center.z + z2) * 0.333333f;
+                center.z = (center.z + thirdZ) * 0.333333f;
 
                 Vec3 pt = center;
-                char ok = BSNavmeshMath_Find2DIntersection_fb320(a3, &center.x, (float*)edgePts[0], (float*)edgePts[1], &pt.x);
+                char ok = BSNavmeshMath_Find2DIntersection_fb320(queryPoint, &center.x, (float*)edgePts[0], (float*)edgePts[1], &pt.x);
                 float pz = pt.z;
                 float py = pt.y;
                 float px = pt.x;
@@ -2406,9 +2409,9 @@ bool BSPathBuilder::FindNearestOpenEdge(char* a2, float* a3, void* a4__p, char a
                     pt.z = pz;
                 }
 
-                float dx = px - a3[0];
-                float dy = py - a3[1];
-                float dz = pz - a3[2];
+                float dx = px - queryPoint[0];
+                float dy = py - queryPoint[1];
+                float dz = pz - queryPoint[2];
                 float distSq = dx * dx + dy * dy + dz * dz;
                 if (distSq < minDistSq) {
                     minDistSq = distSq;
@@ -2424,12 +2427,12 @@ bool BSPathBuilder::FindNearestOpenEdge(char* a2, float* a3, void* a4__p, char a
 
         if (bestIdx != 0xFFFFFFFFu) {
             Helper45 tmp(&bestPt, arr.data[bestIdx], bestTri);
-            BSPathingLocation_assign(a4, tmp.buf);
+            BSPathingLocation_assign(outRecord, tmp.buf);
             return true;
         }
     }
 
     NullPathBuilderTracker* ctx = (NullPathBuilderTracker*)this->GetNullPathTracker();  // src: GUESS (confidence: low) (read off the code: ctx -> NullPathBuilderTracker)
-    ((__int64 (*)(void* a1, void* a2, ...))IPathBuilderTracker_Error)(ctx, "Could not find any open edges nearby");
+    ((__int64 (*)(void* a1, void* location, ...))IPathBuilderTracker_Error)(ctx, "Could not find any open edges nearby");
     return false;
 }

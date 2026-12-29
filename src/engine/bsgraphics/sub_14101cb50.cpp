@@ -96,7 +96,7 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_14101cb50(char* owner /* src: GUESS (medium) */, NiCamera* key /* src: GUESS (low) */, unsigned char keyByte /* src: GUESS (medium) */, unsigned char a4 /* src: GUESS (low) */) {
+extern "C" unsigned sub_14101cb50(char* owner /* src: GUESS (medium) */, NiCamera* key /* src: GUESS (low) */, unsigned char keyByte /* src: GUESS (medium) */, unsigned char secondByte /* src: GUESS (low) */) {
     Struct_14101cb50_self* self = (Struct_14101cb50_self*)owner;
     char* match = 0;  // src: GUESS (medium) found record, or null on a miss
     Struct_14101cb50_arr* arr = (Struct_14101cb50_arr*)&self->unkB8;
@@ -133,5 +133,5 @@ extern "C" unsigned sub_14101cb50(char* owner /* src: GUESS (medium) */, NiCamer
         match = (char*)((Struct_14101cb50_unk00_el*)arr->unk00)[resultIndex].unk00;
     }
     // sub_14101e4e0 is BSGraphics::State::FillCameraTransformRecord
-    return BSGraphics_State_FillCameraTransformRecord((BSGraphics__State*)owner, match, key, keyByte, a4);
+    return BSGraphics_State_FillCameraTransformRecord((BSGraphics__State*)owner, match, key, keyByte, secondByte);
 }

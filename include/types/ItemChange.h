@@ -29,7 +29,7 @@ struct ItemChange {
     SKD_METHOD void SetWorn(bool add /* src: GUESS (high) */, bool flag /* src: GUESS (low) */, bool destroy /* src: GUESS (high) */); // sub_14022a2c0
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_14022a570
     SKD_METHOD int GetExtraTotalDefaultCount();         // sub_14022af40
-    SKD_METHOD void SetItemCurrentCharge(float a2, void* a3__p, BaseExtraList* a4); // sub_140229a20
+    SKD_METHOD void SetItemCurrentCharge(float newCharge /* src: GUESS (low) */, void* a3__p, BaseExtraList* targetExtra /* src: GUESS (low) */); // sub_140229a20
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     int64_t unk00;                           // 00

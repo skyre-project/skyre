@@ -104,7 +104,7 @@ struct NiTexture : public NiObject {
     NiTexture* next;                          // 38
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiTexture* DeletingDtor(unsigned int a2);       // sub_140ef3ea0
+    SKD_METHOD NiTexture* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140ef3ea0
     SKD_METHOD void** Destruct_140ef3d50();             // sub_140ef3d50
 };
 

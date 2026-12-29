@@ -281,6 +281,7 @@ bool BGSConstructibleObject::Load(TESFile* mod) {
 }
 
 // sub_14025e2c0  name: BGSConstructibleObject::InitItemImpl  // src: COMMONLIB (vtable slot 0x13: void InitItemImpl() override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14025e2c0: conditionally resolves two cached form pointers (+0x40 TESBoundObject, +0x48 BGSKeyword) via RTTI casts, then calls sub_1401e60b0.
 unsigned int BGSConstructibleObject::InitItemImpl_14025e2c0() {
     SKD_FN(14025e2c0);
@@ -289,32 +290,32 @@ unsigned int BGSConstructibleObject::InitItemImpl_14025e2c0() {
         return s;
     TESContainer_InitItem((char*)&this->requiredItems, this);
     TESCondition_InitItem((char*)&this->conditions, this);
-    unsigned v7 = *(unsigned*)&this->createdItem;
-    if (v7) {
-        TESFile* v3 = TESForm_GetFile((char*)this, -1);
-        TESForm_AddCompileIndex(&v7, (long long)v3);
-        TESForm* v4 = TESForm_GetFormByNumericID(v7);
-        *(void**)&this->createdItem = RTDynamicCast_a97da(v4, 0, TESForm_TypeDescriptor, TESBoundObject_TypeDescriptor, 0);
+    unsigned formIdKey = *(unsigned*)&this->createdItem;
+    if (formIdKey) {
+        TESFile* createdFile = TESForm_GetFile((char*)this, -1);
+        TESForm_AddCompileIndex(&formIdKey, (long long)createdFile);
+        TESForm* createdForm = TESForm_GetFormByNumericID(formIdKey);
+        *(void**)&this->createdItem = RTDynamicCast_a97da(createdForm, 0, TESForm_TypeDescriptor, TESBoundObject_TypeDescriptor, 0);
     }
-    v7 = *(unsigned*)&this->benchKeyword;
-    if (v7) {
-        TESFile* v5 = TESForm_GetFile((char*)this, -1);
-        TESForm_AddCompileIndex(&v7, (long long)v5);
-        TESForm* v6 = TESForm_GetFormByNumericID(v7);
-        *(void**)&this->benchKeyword = RTDynamicCast_a97da(v6, 0, TESForm_TypeDescriptor, BGSKeyword_TypeDescriptor, 0);
+    formIdKey = *(unsigned*)&this->benchKeyword;
+    if (formIdKey) {
+        TESFile* benchFile = TESForm_GetFile((char*)this, -1);
+        TESForm_AddCompileIndex(&formIdKey, (long long)benchFile);
+        TESForm* benchForm = TESForm_GetFormByNumericID(formIdKey);
+        *(void**)&this->benchKeyword = RTDynamicCast_a97da(benchForm, 0, TESForm_TypeDescriptor, BGSKeyword_TypeDescriptor, 0);
     }
     return TESForm_SetInitialized((char*)this, (char*)1);
 }
 
 // sub_14025e3b0  name: BGSConstructibleObject::CanBeCreatedOnWorkbench  // src: FO4_PDB (?CanBeCreatedOnWorkbench@BGSConstructibleObject@@QEBA_NPEAVTESFurniture@@_N@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 6.1 above the next one)
-// Conditional vtable predicate on a2+0x90; tail-calls sub_1404a6e20(a1+0x38, g, g) when a3 is set.
-char BGSConstructibleObject::CanBeCreatedOnWorkbench(char* a2, char a3) {
+// Conditional vtable predicate on furnitureObject+0x90; tail-calls sub_1404a6e20(a1+0x38, g, g) when checkConditions is set.
+char BGSConstructibleObject::CanBeCreatedOnWorkbench(char* furnitureObject /* src: GUESS (medium) */, char checkConditions /* src: GUESS (medium) */) {
     SKD_FN(14025e3b0);
-    if (!a2)
+    if (!furnitureObject)
         return 0;
-    char r = ((BGSKeywordForm*)(a2 + 0x90))->HasKeyword(this->benchKeyword);
+    char r = ((BGSKeywordForm*)(furnitureObject + 0x90))->HasKeyword(this->benchKeyword);
     if (r && this->conditions.head) {
-        if (a3)
+        if (checkConditions)
             return ((TESCondition*)&this->conditions)->IsTrue((TESObjectREFR*)g_pPlayer, (TESObjectREFR*)g_pPlayer);
     }
     return r;

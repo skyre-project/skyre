@@ -619,11 +619,11 @@ void ExtraDataList::SetActivateParent(TESObjectREFR* key /* src: GUESS (low) */,
 // sub_140168b30  name: ExtraDataList::AddActivateRefChild  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_140168b30 -- insert/refresh a child activate-ref record (holder 0x53), pruning stale
 // (dead-ref) entries from the list first, with a float-threshold from holder 0x52 on self+0x70.
-void ExtraDataList::AddActivateRefChild(long long* param_2) {
+void ExtraDataList::AddActivateRefChild(long long* reference /* src: GUESS (medium) */) {
     SKD_FN(140168b30);
     TagScope tag(0x61);
     LockGuard lock((char*)&this->_lock);  // src: GUESS (medium) scoped read/write lock on this+0x18
-    if (param_2 == 0) return;
+    if (reference == 0) return;
 
     Struct_140168b30_holder* holder = (Struct_140168b30_holder*)((BaseExtraList*)this)->GetExtraByType(0x53);  // src: GUESS (medium) child-record holder
     BSExtraData* kept = 0;  // src: GUESS (medium) last entry kept while pruning
@@ -634,8 +634,8 @@ void ExtraDataList::AddActivateRefChild(long long* param_2) {
     }
 
     bool matched = false;  // src: GUESS (medium) set when a record with the same key exists
-    int key[2];  // src: GUESS (medium) key pair built from param_2
-    ((TESObjectREFR*)param_2)->GetHandle((unsigned*)key);
+    int key[2];  // src: GUESS (medium) key pair built from reference
+    ((TESObjectREFR*)reference)->GetHandle((unsigned*)key);
 
     Struct_140168b30_kept* cur = (Struct_140168b30_kept*)((long long*)holder + 2);  // src: GUESS (medium) current list node
     Struct_140168b30_kept* next;  // src: GUESS (medium) next list node to visit
@@ -733,7 +733,7 @@ void ExtraDataList::AddActivateRefChild(long long* param_2) {
     Rec* r = new Rec();  // src: GUESS (medium) new child record
     Struct_140168b30_out* out = (Struct_140168b30_out*)r;  // src: GUESS (medium) record as raw pointer
     out->unk00 = key[0];
-    BSExtraData* thr = ((BaseExtraList*)((Struct_140168b30_param_2*)param_2)->unk70)->GetExtraByType(0x52);  // src: GUESS (medium) threshold holder
+    BSExtraData* thr = ((BaseExtraList*)((Struct_140168b30_param_2*)reference)->unk70)->GetExtraByType(0x52);  // src: GUESS (medium) threshold holder
     if (thr != 0 && ((Struct_140168b30_thr*)thr)->unk10 != 0) {
         float fv = ((Struct_140168b30_unk10*)(((Struct_140168b30_thr*)thr)->unk10))->unk04;  // src: GUESS (medium) threshold value
         if (holder->unk20 <= fv && fv != holder->unk20)

@@ -34,9 +34,10 @@ struct FStr {
 }
 
 // Two actor refs; formType 0x3E (ACHR) marks the player-side actor. Second-actor check is the outer branch.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140a478c0(VObj* vm /* src: GUESS (low) */, unsigned int stackId /* src: GUESS (low) */, TESObjectREFR* refA /* src: GUESS (medium) */, void* const* name1 /* src: GUESS (low) */, TESObjectREFR* refB /* src: GUESS (medium) */, void* const* name2 /* src: GUESS (low) */) {
-    FStr s1(name1);  // src: GUESS (medium)
-    FStr s2(name2);  // src: GUESS (medium)
+    FStr leftClip(name1);  // src: GUESS (medium)
+    FStr rightClip(name2);  // src: GUESS (medium)
     bool result = false;  // src: GUESS (medium)
     if (refB) {
         TESObjectREFR* actorA = (refA->formType == 0x3E) ? refA : nullptr;  // src: GUESS (medium)
@@ -48,8 +49,8 @@ extern "C" bool sub_140a478c0(VObj* vm /* src: GUESS (low) */, unsigned int stac
                 SkyrimScript_LogFormError((const TESForm*)refB, str_IsAnActorAndShouldNotBePassedTo, (BSScript__IVirtualMachine*)vm, stackId, 2);
             } else {
                 // Sub-object at +0x38 is the animation graph manager holder; slot 1 is queried for each side.
-                result = ((bool (*)(char*, FStr*))((const IAnimationGraphManagerHolder_vtbl*)(*(uint64_t*)&static_cast<IAnimationGraphManagerHolder&>(*refA)))->NotifyAnimationGraph)((char*)&static_cast<IAnimationGraphManagerHolder&>(*refA), &s1);
-                if (((bool (*)(char*, FStr*))((const IAnimationGraphManagerHolder_vtbl*)(*(uint64_t*)&static_cast<IAnimationGraphManagerHolder&>(*refB)))->NotifyAnimationGraph)((char*)&static_cast<IAnimationGraphManagerHolder&>(*refB), &s2) || result) {
+                result = ((bool (*)(char*, FStr*))((const IAnimationGraphManagerHolder_vtbl*)(*(uint64_t*)&static_cast<IAnimationGraphManagerHolder&>(*refA)))->NotifyAnimationGraph)((char*)&static_cast<IAnimationGraphManagerHolder&>(*refA), &leftClip);
+                if (((bool (*)(char*, FStr*))((const IAnimationGraphManagerHolder_vtbl*)(*(uint64_t*)&static_cast<IAnimationGraphManagerHolder&>(*refB)))->NotifyAnimationGraph)((char*)&static_cast<IAnimationGraphManagerHolder&>(*refB), &rightClip) || result) {
                     result = true;
                 }
             }

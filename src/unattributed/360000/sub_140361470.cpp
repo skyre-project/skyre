@@ -24,13 +24,13 @@ struct Vec3 {
 };
 }
 
-extern "C" bool sub_140361470(SCRIPT_PARAMETER* self /* src: GUESS (high) command parameter string */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) script data block */, TESObjectREFR* arg3 /* src: GUESS (low) passed through to parser */, TESObjectREFR* arg4 /* src: GUESS (low) passed through to parser */, Script* script /* src: GUESS (medium) script context */, ScriptLocals* ctx /* src: GUESS (medium) script context */, double* arg7 /* src: GUESS (low) passed through to parser */, unsigned* off /* src: GUESS (medium) parse offset in/out */) {
+extern "C" bool sub_140361470(SCRIPT_PARAMETER* self /* src: GUESS (high) command parameter string */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) script data block */, TESObjectREFR* reference /* src: GUESS (low) passed through to parser */, TESObjectREFR* secondRef /* src: GUESS (low) passed through to parser */, Script* script /* src: GUESS (medium) script context */, ScriptLocals* ctx /* src: GUESS (medium) script context */, double* arg7 /* src: GUESS (low) passed through to parser */, unsigned* off /* src: GUESS (medium) parse offset in/out */) {
     char buf[512];  // src: GUESS (high) text buffer filled by the parser
     memset(buf, 0, sizeof(buf));
 
     unsigned int colorIdx = 0;  // src: GUESS (medium) color palette index
     float x, y, z;  // src: GUESS (medium) parsed position components
-    if (!Script_ParseParameters((char*)self, (char*)data, off, arg3, (long long)arg4, script, (char*)ctx, &x, &y, &z, buf, &colorIdx))
+    if (!Script_ParseParameters((char*)self, (char*)data, off, reference, (long long)secondRef, script, (char*)ctx, &x, &y, &z, buf, &colorIdx))
         return false;
 
     TESObjectCELL* mgr = g_pPlayer->parentCell;  // src: GUESS (medium) manager reached from the player's cell

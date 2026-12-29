@@ -43,8 +43,8 @@ struct Struct_140199a40_entry {
 static_assert(sizeof(Struct_140199a40_entry) == 0x18, "Struct_140199a40_entry layout");
 }
 
-extern "C" void sub_140199a40(clib::BSTScatterTableBody* self, void* visitor /* src: GUESS (medium) */, bool freeArray /* src: GUESS (high) */, u64 a4) {
-    (void)a4;
+extern "C" void sub_140199a40(clib::BSTScatterTableBody* self, void* visitor /* src: GUESS (medium) */, bool freeArray /* src: GUESS (high) */, u64 ignoredKey /* src: GUESS (medium) */) {
+    (void)ignoredKey;
     char* entries = (char*)self->entries;  // src: GUESS (medium)
     if (entries == nullptr) {
         *(unsigned long long*)((Struct_140199a40_self*)self)->unk04 = 0;

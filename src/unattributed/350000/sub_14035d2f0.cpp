@@ -11,11 +11,11 @@ struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" PlayerCharacter* DAT_143230778;  // class: PlayerCharacter (te: singleton (methods retail calls on it + heap scan))
 
-extern "C" char sub_14035d2f0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* arg3 /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* arg5 /* src: GUESS (low) */, ScriptLocals* arg6 /* src: GUESS (low) */, double* arg7 /* src: GUESS (low) */, unsigned* parseOffset /* src: GUESS (medium) */) {
+extern "C" char sub_14035d2f0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* arg7 /* src: GUESS (low) */, unsigned* parseOffset /* src: GUESS (medium) */) {
     unsigned flagOut[6];  // src: GUESS (medium) out-slot filled by the parser
     flagOut[0] = 0;
     // sub_140344ca0 is Script::ParseParameters (comment only)
-    bool parsed = Script_ParseParameters(self, (char*)data, parseOffset, arg3, arg4, arg5, arg6, flagOut);  // src: GUESS (medium)
+    bool parsed = Script_ParseParameters(self, (char*)data, parseOffset, reference, secondRef, scriptObj, locals, flagOut);  // src: GUESS (medium)
     if (parsed) {
         // mirror the parser's out-flag into bit 0x10 of the global flags byte
         if (flagOut[0])

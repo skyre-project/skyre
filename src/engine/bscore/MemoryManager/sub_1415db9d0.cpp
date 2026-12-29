@@ -67,6 +67,7 @@ __forceinline void stbi_reset(stbi_jpeg* j) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1415db9d0(stbi_jpeg* z) {
     stbi_reset(z);
     if (!z->progressive) {
@@ -101,12 +102,12 @@ extern "C" int sub_1415db9d0(stbi_jpeg* z) {
                         int n = z->order[k];
                         for (y = 0; y < z->img_comp[n].v; ++y) {
                             for (x = 0; x < z->img_comp[n].h; ++x) {
-                                int x2 = (i * z->img_comp[n].h + x) * 8;
-                                int y2 = (j * z->img_comp[n].v + y) * 8;
+                                int offsetX = (i * z->img_comp[n].h + x) * 8;
+                                int offsetY = (j * z->img_comp[n].v + y) * 8;
                                 int ha = z->img_comp[n].ha;
                                 if (!DecodeJPEGBlock(z, data, z->huff_dc + z->img_comp[n].hd, z->huff_ac + ha, z->fast_ac[ha], n, z->dequant[z->img_comp[n].tq]))
                                     return 0;
-                                z->idct_block_kernel(z->img_comp[n].data + z->img_comp[n].w2 * y2 + x2, z->img_comp[n].w2, data);
+                                z->idct_block_kernel(z->img_comp[n].data + z->img_comp[n].w2 * offsetY + offsetX, z->img_comp[n].w2, data);
                             }
                         }
                     }
@@ -156,9 +157,9 @@ extern "C" int sub_1415db9d0(stbi_jpeg* z) {
                         int n = z->order[k];
                         for (y = 0; y < z->img_comp[n].v; ++y) {
                             for (x = 0; x < z->img_comp[n].h; ++x) {
-                                int x2 = (i * z->img_comp[n].h + x);
-                                int y2 = (j * z->img_comp[n].v + y);
-                                short* data = z->img_comp[n].coeff + 64 * (x2 + y2 * z->img_comp[n].coeff_w);
+                                int offsetX = (i * z->img_comp[n].h + x);
+                                int offsetY = (j * z->img_comp[n].v + y);
+                                short* data = z->img_comp[n].coeff + 64 * (offsetX + offsetY * z->img_comp[n].coeff_w);
                                 if (!JPEGDecoder_DecodeProgressiveDC(z, data, &z->huff_dc[z->img_comp[n].hd], n))
                                     return 0;
                             }

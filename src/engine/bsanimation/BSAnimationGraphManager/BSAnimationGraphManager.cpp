@@ -1053,9 +1053,9 @@ unsigned int BSAnimationGraphManager::sub_140549d10(char* ctx /* src: GUESS (low
 
 // sub_14054baf0  name: ProcessTypedEntriesIntoLookupTable  // src: GUESS (confidence: low) (locks self+0xa0, loops self+0x48 array, type-checks entries, inserts missing keys into a hash table)
 // sub_14054baf0: under the object's recursive lock (guard of self+0xa0) and alloc tag 0x3a, for each entry in the array at self+0x48
-// whose type (sub_140bd2ff0(entry)[0]) matches DAT_14326fb50: look up entry+0xc0 in table **a2; if missing insert {value from
-// sub_1402f60c0(a2[0][1]), -1} via sub_14054bf10(table+8, &key, &val, &scratch).
-int BSAnimationGraphManager::sub_14054baf0(char*** a2 /* src: GUESS (medium) */) {
+// whose type (sub_140bd2ff0(entry)[0]) matches DAT_14326fb50: look up entry+0xc0 in table **ownerSlot; if missing insert {value from
+// sub_1402f60c0(ownerSlot[0][1]), -1} via sub_14054bf10(table+8, &key, &val, &scratch).
+int BSAnimationGraphManager::sub_14054baf0(char*** ownerSlot /* src: GUESS (medium) */) {
     SKD_FN(14054baf0);
     void* guard[2];  // src: GUESS (medium) recursive lock guard
     guard[1] = (void*)0xFFFFFFFFFFFFFFFEull;
@@ -1077,7 +1077,7 @@ int BSAnimationGraphManager::sub_14054baf0(char*** a2 /* src: GUESS (medium) */)
                 result = (Struct_14054baf0_result*)BShkbAnimationGraph_GetClassID(entrySlot->unk00);
                 if (result->unk00 == *(unsigned long long*)BShkbAnimationGraph_GraphTypeName) {
                     Struct_14054baf0_entry* entry = (Struct_14054baf0_entry*)entrySlot->unk00;  // src: GUESS (medium) matching entry object
-                    Struct_14054baf0_owner* owner = (Struct_14054baf0_owner*)*a2;  // src: GUESS (medium) table owner
+                    Struct_14054baf0_owner* owner = (Struct_14054baf0_owner*)*ownerSlot;  // src: GUESS (medium) table owner
                     unsigned val[2];  // src: GUESS (medium) one 8-byte record at rsp+0x28
                     val[0] = 0;
                     unsigned long long key = (unsigned long long)&entry->unkC0;  // src: GUESS (medium) lookup key
@@ -1789,19 +1789,20 @@ unsigned char BSAnimationGraphManager::Load(AnimationStreamLoadGame* visitor /* 
 
 // sub_140bc15e0  name: BSAnimationGraphManager::ProcessEvent  // src: FO4_PDB (BSAnimationGraphManager::ProcessEvent, vtable sim 0.91)
 // sub_140bc15e0: forwards (a1, a2) to sub_140bc1600 and returns 0.
-BSEventNotifyControl BSAnimationGraphManager::ProcessEvent(BSAnimationGraphEvent* arg2 /* src: GUESS (low) */) {
+BSEventNotifyControl BSAnimationGraphManager::ProcessEvent(BSAnimationGraphEvent* event /* src: GUESS (low) */) {
     SKD_FN(140bc15e0);
-    BSAnimationGraphManager_SendEventToSubManagers((BSAnimationGraphManager*)this, (unsigned long long*)arg2);
+    BSAnimationGraphManager_SendEventToSubManagers((BSAnimationGraphManager*)this, (unsigned long long*)event);
     return BSEventNotifyControl::kContinue;
 }
 
 // sub_140bc1600  name: BSAnimationGraphManager::SendEventToSubManagers  // src: FO4_PDB (?SendEventToSubManagers@BSAnimationGraphManager@@QEAA_NAEBVBSFixedString@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Recursively walks tagged child-node list under per-node recursive locks, counts sub_140bcf690 matches, returns whether any matched.
 unsigned char BSAnimationGraphManager::SendEventToSubManagers(unsigned long long* visitCtx /* src: GUESS (low) */) {
     SKD_FN(140bc1600);
     BSAnimationGraphManager* const self = (BSAnimationGraphManager*)((unsigned long long*)this);
-    Guard_140bc1600 g16;  // src: GUESS (medium) (scope guard for self->activeGraph lock)
-    BSAutoLock_BSSpinLock_ctor((void**)&g16.p, (void*)((volatile unsigned long*)&self->dependentManagerLock));
+    Guard_140bc1600 managerLock;  // src: GUESS (medium) (scope guard for self->activeGraph lock)
+    BSAutoLock_BSSpinLock_ctor((void**)&managerLock.p, (void*)((volatile unsigned long*)&self->dependentManagerLock));
     unsigned char result = 0;  // src: GUESS (medium) (set when any child matched)
     unsigned int subCount = self->subManagers.size;  // src: GUESS (low)
     Struct_140bc1600_child** it = 0;  // src: GUESS (medium) (iterator over subManagers)
@@ -1815,8 +1816,8 @@ unsigned char BSAnimationGraphManager::SendEventToSubManagers(unsigned long long
         if (child) {
             int matchCount = 0;  // src: GUESS (medium) (count of sub_140bcf690 matches)
             {
-                Guard_140bc1600 g15;  // src: GUESS (medium) (scope guard for child lock)
-                BSAutoLock_BSSpinLock_ctor((void**)&g15.p, (void*)((volatile unsigned long*)&child->unkA0));
+                Guard_140bc1600 childLock;  // src: GUESS (medium) (scope guard for child lock)
+                BSAutoLock_BSSpinLock_ctor((void**)&childLock.p, (void*)((volatile unsigned long*)&child->unkA0));
                 for (unsigned int i = 0; i < child->unk50; ++i) {  // src: GUESS (high) (child entry index)
                     unsigned long long** list = (unsigned long long**)&child->unk48;  // src: GUESS (low) (inline or heap child array)
                     if (child->unk40 >= 0)
@@ -2151,10 +2152,11 @@ bool BSAnimationGraphManager::RevertManager() {
 }
 
 // sub_140bc2df0  name: BSAnimationGraphManager::AddDependentManager  // src: FO4_PDB (?AddDependentManager@BSAnimationGraphManager@@QEAA_NAEBV?$BSTSmartPointer@VBSAnimationGraphManager@@UBSTSmartPointerIntrusiveRefCount@@@@AEBV?$BSTArray@V?$BSTSmartPointer@VBSAnimationGraphChannel@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.9, gap 3.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140bc2df0: keyed lookup in a 0x58-based table, then guarded scrap-array rebuild and per-entry release; returns found flag
-unsigned char BSAnimationGraphManager::AddDependentManager_140bc2df0(unsigned long long* a2, void* a3__p) {
+unsigned char BSAnimationGraphManager::AddDependentManager_140bc2df0(unsigned long long* managerRef /* src: GUESS (medium) */, void* a3__p) {
     SKD_FN(140bc2df0);
-    Struct_140bc2df0_a3* a3 = (Struct_140bc2df0_a3*)a3__p;
+    Struct_140bc2df0_a3* source = (Struct_140bc2df0_a3*)a3__p;
     Struct_140bc2df0_innerGuardPtr* outerGuard;  // src: GUESS (medium)
     Struct_140bc2df0_innerGuardPtr* innerGuard;  // src: GUESS (medium)
     char* subMgrSlot;  // src: GUESS (low)
@@ -2164,24 +2166,24 @@ unsigned char BSAnimationGraphManager::AddDependentManager_140bc2df0(unsigned lo
     unsigned char result;  // src: GUESS (medium)
     char matchFlags;  // src: GUESS (low)
     unsigned int entryCount;  // src: GUESS (medium)
-    unsigned int v13;
-    void** v14;
-    void** v15;
-    u64 v16;
-    Struct_140bc2df0_v17* v17;
+    unsigned int resultCount;
+    void** cursor;
+    void** end;
+    u64 remaining;
+    Struct_140bc2df0_v17* element;
     Struct_140bc2df0_innerGuardPtr* innerGuardPtr;  // src: GUESS (low)
     Struct_140bc2df0_innerGuardPtr* outerGuardPtr;  // src: GUESS (low)
-    void* v21[2];
-    // splitlocal_fix: retail stack record rsp+0x38..0x4c {v22 +0x0, v23 +0x10} as ONE object (were separate locals)
+    void* allocator[2];
+    // splitlocal_fix: retail stack record rsp+0x38..0x4c {scrapBuf +0x0, v23 +0x10} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v22[0x8 + 0x20];
     using slf_v22_t0 = unsigned long long[2];
-    slf_v22_t0& v22 = *reinterpret_cast<slf_v22_t0*>(slf_v22 + 0x8 + 0x0);
-    static_assert(sizeof(slf_v22_t0) <= 0x10, "splitlocal_fix: v22 overruns its retail slot");
+    slf_v22_t0& scrapBuf = *reinterpret_cast<slf_v22_t0*>(slf_v22 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v22_t0) <= 0x10, "splitlocal_fix: scrapBuf overruns its retail slot");
     using slf_v22_t1 = int;
     slf_v22_t1& v23 = *reinterpret_cast<slf_v22_t1*>(slf_v22 + 0x8 + 0x10);
     static_assert(sizeof(slf_v22_t1) <= 0x4, "splitlocal_fix: v23 overruns its retail slot");
     // the size block is the array's +0x18 field (retail passes array+0x18 to 0970/09f0/0ca0); it was a separate local
-    unsigned int* v24 = reinterpret_cast<unsigned int*>(slf_v22 + 0x8 + 0x18);
+    unsigned int* arrayBase = reinterpret_cast<unsigned int*>(slf_v22 + 0x8 + 0x18);
 
     ((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&outerGuard, (volatile unsigned long*)&this->dependentManagerLock);
     subMgrSlot = (char*)&this->subManagers;
@@ -2191,7 +2193,7 @@ unsigned char BSAnimationGraphManager::AddDependentManager_140bc2df0(unsigned lo
         if (matchIdx != 0xFFFFFFFFu)
             break;
         matchIdx = i;
-        if (*a2 != (((Struct_140bc2df0_subMgrSlot_el*)(*(char**)subMgrSlot))[(size_t)i].unk00 & 0xFFFFFFFFFFFFFFFEull))
+        if (*managerRef != (((Struct_140bc2df0_subMgrSlot_el*)(*(char**)subMgrSlot))[(size_t)i].unk00 & 0xFFFFFFFFFFFFFFFEull))
             matchIdx = 0xFFFFFFFFu;
     }
     result = 0;
@@ -2199,45 +2201,45 @@ unsigned char BSAnimationGraphManager::AddDependentManager_140bc2df0(unsigned lo
         matchFlags = *(char*)&((Struct_140bc2df0_subMgrSlot_el*)(*(char**)subMgrSlot))[(size_t)matchIdx].unk00;
         BSTArray_Remove_c40b0(subMgrSlot, matchIdx, 1);
         if ((matchFlags & 1) != 0) {
-            ((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&innerGuard, (volatile unsigned long*)&((BSAnimationGraphManager*)(*a2))->updateLock.owningThread);
-            entryCount = a3->unk10;
-            v22[0] = 0;
-            v22[1] = 0;
+            ((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&innerGuard, (volatile unsigned long*)&((BSAnimationGraphManager*)(*managerRef))->updateLock.owningThread);
+            entryCount = source->unk10;
+            scrapBuf[0] = 0;
+            scrapBuf[1] = 0;
             v23 = 0;
-            BSTArrayBase_ctor((char*)v24);
-            v21[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-            v21[1] = v22;
-            ((char (*)(void* /*unused*/, void*** obj, unsigned int n, unsigned int a))BSTArrayBase_InitialReserve)(v24, (void***)v21, entryCount, 8);
-            v21[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-            sub_140bc3410((void*)*a2, a3, v22);
-            v13 = v24[0];
-            v14 = (void**)v22[1];
-            if (v24[0]) {
-                v15 = &((void**)v22[1])[(size_t)v24[0]];
-                if ((void**)v22[1] != v15) {
+            BSTArrayBase_ctor((char*)arrayBase);
+            allocator[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+            allocator[1] = scrapBuf;
+            ((char (*)(void* /*unused*/, void*** obj, unsigned int n, unsigned int a))BSTArrayBase_InitialReserve)(arrayBase, (void***)allocator, entryCount, 8);
+            allocator[0] = BSTArrayBase_IAllocatorFunctor_vftable;
+            sub_140bc3410((void*)*managerRef, source, scrapBuf);
+            resultCount = arrayBase[0];
+            cursor = (void**)scrapBuf[1];
+            if (arrayBase[0]) {
+                end = &((void**)scrapBuf[1])[(size_t)arrayBase[0]];
+                if ((void**)scrapBuf[1] != end) {
                     do {
-                        ((BShkbAnimationGraph*)(*v14))->AddRagdollToWorld();  // class: GUESS (confidence: medium) (read, not recorded)
-                        ++v14;
-                    } while (v14 != v15);
-                    v13 = v24[0];
-                    v14 = (void**)v22[1];
+                        ((BShkbAnimationGraph*)(*cursor))->AddRagdollToWorld();  // class: GUESS (confidence: medium) (read, not recorded)
+                        ++cursor;
+                    } while (cursor != end);
+                    resultCount = arrayBase[0];
+                    cursor = (void**)scrapBuf[1];
                 }
             }
-            if (v14) {
-                if (v13) {
-                    v16 = v13;
+            if (cursor) {
+                if (resultCount) {
+                    remaining = resultCount;
                     do {
-                        v17 = (Struct_140bc2df0_v17*)*v14;
-                        if (*v14 && _InterlockedDecrement((volatile long*)&v17->unk08) == 0)
-                            ((PolymorphicObject*)v17)->DeletingDtor(1);
-                        ++v14;
-                        --v16;
-                    } while (v16);
+                        element = (Struct_140bc2df0_v17*)*cursor;
+                        if (*cursor && _InterlockedDecrement((volatile long*)&element->unk08) == 0)
+                            ((PolymorphicObject*)element)->DeletingDtor(1);
+                        ++cursor;
+                        --remaining;
+                    } while (remaining);
                 }
-                ((void (*)(ScrapArray* arr))BSScrapArrayAllocator_Deallocate)((ScrapArray*)v22);
-                v24[0] = 0;
+                ((void (*)(ScrapArray* arr))BSScrapArrayAllocator_Deallocate)((ScrapArray*)scrapBuf);
+                arrayBase[0] = 0;
             }
-            BSTArrayBase_dtor_e0ca0(v24);
+            BSTArrayBase_dtor_e0ca0(arrayBase);
             innerGuardPtr = innerGuard;
             if (innerGuardPtr) {
                 _mm_lfence();

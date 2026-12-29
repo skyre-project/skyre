@@ -36,12 +36,12 @@ __forceinline unsigned char Call_2e7a20(char* a, __int64 b) {
 }
 }
 
-extern "C" bool sub_14034ddd0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, int parsedFlag /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
+extern "C" bool sub_14034ddd0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, int parsedFlag /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
     char* target = nullptr;  // src: GUESS (medium) (ref resolved by parser)
     parsedFlag = 0;
     if (g_pPlayer == (char*)ref)
         return false;
-    if (!Script_ParseParameters((char*)self, (char*)data, off, ref, (long long)a4, script, (char*)ctx, &target, &parsedFlag))
+    if (!Script_ParseParameters((char*)self, (char*)data, off, ref, (long long)secondRef, script, (char*)ctx, &target, &parsedFlag))
         return false;
     if (ref) {
         uint32_t* depth = &tls_depth_660;  // src: GUESS (high) (thread-local recursion counter)

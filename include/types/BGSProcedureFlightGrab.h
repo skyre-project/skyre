@@ -73,7 +73,7 @@ struct BGSProcedureFlightGrab : public BGSProcedureTyped {
     SKD_METHOD BGSProcedureFlightGrab* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_14046e740
     static SKD_METHOD void InitSDM();                   // sub_14046d710
     SKD_METHOD long long UpdateExecState(Struct_14045c070* args /* src: GUESS (low) */);        // sub_14046d870
-    SKD_METHOD void Process_14046d6e0(Struct_14045c070* a2); // sub_14046d6e0
+    SKD_METHOD void Process_14046d6e0(Struct_14045c070* context /* src: GUESS (medium) */); // sub_14046d6e0
     SKD_METHOD void ProcessHigh(Struct_14045c070* args /* src: GUESS (low) */); // sub_14046da20
     SKD_METHOD void ProcessLow(Struct_14045c070* args /* src: GUESS (low) */); // sub_14046de80
 };

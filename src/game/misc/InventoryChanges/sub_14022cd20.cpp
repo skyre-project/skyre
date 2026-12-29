@@ -85,6 +85,7 @@ static __forceinline void Remove(Node<T>* head, T v, void (*del)(void*, int)) {
 }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14022cd20(Changes* self, Entry* entry /* src: GUESS (medium) */, bool deleteEntry /* src: GUESS (high) */) {
     TagScope tag(0x62);
     if (!entry) return;
@@ -123,8 +124,8 @@ extern "C" void sub_14022cd20(Changes* self, Entry* entry /* src: GUESS (medium)
                 bool add = true;
                 char tmp[8];
                 if (*ExtraDataList_GetContainerReferenceHandle(xl, tmp) != 0 && self->owner) {
-                    char t2[4];
-                    ExtraDataList_SetReferenceHandle(xl, TESObjectREFR_GetHandle_f60c0(self->owner, t2));
+                    char handleOut[4];
+                    ExtraDataList_SetReferenceHandle(xl, TESObjectREFR_GetHandle_f60c0(self->owner, handleOut));
                 }
                 for (Node<char*>* e = ex; e && e->item; e = e->next) {
                     if (!add) break;

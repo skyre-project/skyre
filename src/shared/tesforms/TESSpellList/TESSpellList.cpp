@@ -498,6 +498,7 @@ void TESSpellList::CopyComponent(BaseFormComponent* rhs) {
 }
 
 // sub_1401f0e80  name: TESSpellList::InitComponent  // src: FO4_PDB (order: between 1401f0af0 and 1401f2280; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1430, here 1457)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1401f0e80: resolves TESSpellList::SpellData form IDs into SpellItem, TESLevSpell, and TESShout pointer arrays
 void TESSpellList::InitComponent(TESForm* form) {
     SKD_FN(1401f0e80);
@@ -509,17 +510,17 @@ void TESSpellList::InitComponent(TESForm* form) {
 
     TESFile* ctx = (TESFile*)(form ? (long long)TESForm_GetFile(form, -1) : 0);
 
-    unsigned int n0 = self->spellData->numSpells;
+    unsigned int spellCount = self->spellData->numSpells;
     BSScrapArray spells;
-    spells.reserve(n0);
+    spells.reserve(spellCount);
 
-    unsigned int n1 = self->spellData->numSpells;
+    unsigned int levCount = self->spellData->numSpells;
     BSScrapArray levSpells;
-    levSpells.reserve(n1);
+    levSpells.reserve(levCount);
 
-    unsigned int n2 = self->spellData->numSpells;
+    unsigned int shoutCount = self->spellData->numSpells;
     BSScrapArray shouts;
-    shouts.reserve(n2);
+    shouts.reserve(shoutCount);
 
     unsigned int i = 0;
     SpellData_1401f0e80* cur = self->spellData;

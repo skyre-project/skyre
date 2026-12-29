@@ -107,11 +107,11 @@ struct SearchResultsPage : public UI_page {
     SKD_METHOD void RefreshListItems();                 // sub_1416157d0
     SKD_METHOD void InitLayout(MenuPageHost* parent /* src: GUESS (medium) */); // sub_141616410
     SKD_METHOD void MoveSelectionRight();               // sub_141613ba0
-    SKD_METHOD void UpdateLayout(float a2);             // sub_1416149c0
+    SKD_METHOD void UpdateLayout(float frameDelta /* src: GUESS (medium) */);             // sub_1416149c0
     SKD_METHOD void FillBottomBar();                    // sub_141615120
     SKD_METHOD void ShowSearch(const char* title /* src: GUESS (high) */, int order /* src: GUESS (medium) */, int direction /* src: GUESS (medium) */); // sub_141615e40
     SKD_METHOD void ShowCategory(void* category__p, int order /* src: GUESS (medium) */, int direction /* src: GUESS (medium) */); // sub_141616190
-    SKD_METHOD unsigned char* SetSortCriteria(unsigned a2, unsigned a3); // sub_141614ee0
+    SKD_METHOD unsigned char* SetSortCriteria(unsigned sortCriteria /* src: GUESS (medium) */, unsigned sortOrder /* src: GUESS (medium) */); // sub_141614ee0
     SKD_METHOD long long Reset();                       // sub_141615940
 };
 

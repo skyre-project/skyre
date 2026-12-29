@@ -74,8 +74,8 @@ extern "C" char DAT_14331c458[];
 extern "C" char DAT_14331c45c[];
 extern "C" char DAT_14331c460[];
 
-extern "C" __int64 sub_140f98d00(NiParticleSystem* src /* src: GUESS (high) */, Struct_140f98d00_dst* dst /* src: GUESS (high) */, NiCloningProcess* arg3 /* src: GUESS (low) */) {
-    NiParticles_CopyMembers(src, dst, arg3);
+extern "C" __int64 sub_140f98d00(NiParticleSystem* src /* src: GUESS (high) */, Struct_140f98d00_dst* dst /* src: GUESS (high) */, NiCloningProcess* cloneContext /* src: GUESS (low) */) {
+    NiParticles_CopyMembers(src, dst, cloneContext);
     dst->unk192 = src->isWorldspace;
     if (src->isWorldspace)
         NiTransform_MakeIdentity(&src->world);
@@ -86,7 +86,7 @@ extern "C" __int64 sub_140f98d00(NiParticleSystem* src /* src: GUESS (high) */, 
         unsigned long long* nodeEntry = node + 2;  // src: GUESS (medium)
         node = (unsigned long long*)*node;
         NiObject* target = (NiObject*)*nodeEntry;  // src: GUESS (medium)
-        NiObject* newRef = target->CreateClone(arg3);  // src: GUESS (medium)
+        NiObject* newRef = target->CreateClone(cloneContext);  // src: GUESS (medium)
         NiObject* newRefObj = newRef;  // src: GUESS (medium)
         if (newRef)
             _InterlockedIncrement((volatile long*)&newRef->_refCount);
@@ -126,7 +126,7 @@ extern "C" __int64 sub_140f98d00(NiParticleSystem* src /* src: GUESS (high) */, 
 
     // Replace the object at +0x158 with a fresh reference from the source.
     NiParticlesData* srcRef = src->particleData;  // src: GUESS (medium)
-    NiObject* newObj = srcRef->CreateClone(arg3);  // src: GUESS (medium)
+    NiObject* newObj = srcRef->CreateClone(cloneContext);  // src: GUESS (medium)
     NiRefObject* dstOld = (NiRefObject*)dst->unk158;  // src: GUESS (medium)
     if ((char*)dstOld != (char*)newObj) {
         if (newObj)

@@ -251,13 +251,13 @@ struct Opaque_1404f08d0_b;
 extern "C" unsigned char BSNavmeshSearch_IsGoalNode(BSNavmeshSearch* a, void* b);  // 1411fff80
 
 // sub_1404f0140  name: NavMeshSearchMaxCost::NavMeshSearchMaxCost  // src: FO4_PDB (order: between 1404f0050 and 1404f08d0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 113, here 113)
-NavMeshSearchMaxCost* NavMeshSearchMaxCost::Construct_1404f0140(void* a2 /* src: GUESS (low) */, void* a3 /* src: GUESS (low) */, void* a4 /* src: GUESS (low) */) {
+NavMeshSearchMaxCost* NavMeshSearchMaxCost::Construct_1404f0140(void* pathRequest /* src: GUESS (low) */, void* solutionRef /* src: GUESS (low) */, void* badNodeList /* src: GUESS (low) */) {
     SKD_FN(1404f0140);
     this->Construct();
-    this->currentRequest = a2;
+    this->currentRequest = pathRequest;
     (*(void**)this) = NavMeshSearchMaxCost_vftable;
-    this->badNodes = a4;
-    this->highLevelSolution = a3;
+    this->badNodes = badNodeList;
+    this->highLevelSolution = solutionRef;
     // reset the two trailing scalar fields
     this->maxDist = 0;
     this->hasGoalNode = 0;
@@ -276,8 +276,9 @@ NavMeshSearchMaxCost* NavMeshSearchMaxCost::DeletingDtor(unsigned int flags /* s
 }
 
 // sub_1404f01e0  name: NavMeshSearchMaxCost::BuildNodePath  // src: FO4_PDB (order: between 1404f0050 and 1404f08d0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 853, here 827)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1404f01e0 — navmesh pathing search setup and execution
-uint8_t NavMeshSearchMaxCost::BuildNodePath_1404f01e0(void* startPoint__p, Struct_1411b6f20* refr /* src: GUESS (medium) */, NavmeshPathResult* a4 /* src: GUESS (low) */, Struct_1404f01e0* triOut /* src: GUESS (low) */) {
+uint8_t NavMeshSearchMaxCost::BuildNodePath_1404f01e0(void* startPoint__p, Struct_1411b6f20* refr /* src: GUESS (medium) */, NavmeshPathResult* pathOutput /* src: GUESS (low) */, Struct_1404f01e0* triOut /* src: GUESS (low) */) {
     SKD_FN(1404f01e0);
     Struct_1404f01e0_self* self /* src: GUESS (high) */ = (Struct_1404f01e0_self*)this;
     Struct_1404f01e0_startPoint* startPoint /* src: GUESS (low) */ = (Struct_1404f01e0_startPoint*)startPoint__p;
@@ -287,8 +288,8 @@ uint8_t NavMeshSearchMaxCost::BuildNodePath_1404f01e0(void* startPoint__p, Struc
     *(uint32_t*)&self->unk174 = startPoint->unk14;
     *(uint32_t*)&self->unk178 = startPoint->unk18;
 
-    if ((uint64_t)a4->nodes.data != 0) {
-        a4->nodes.size = 0;
+    if ((uint64_t)pathOutput->nodes.data != 0) {
+        pathOutput->nodes.size = 0;
     }
     Struct_1404f01e0* resultB = triOut;  // src: GUESS (low) (same pointer as triOut)
     if ((uint64_t)resultB->unk08 != 0) {
@@ -335,13 +336,13 @@ uint8_t NavMeshSearchMaxCost::BuildNodePath_1404f01e0(void* startPoint__p, Struc
             self->unk188 = triIdx;
             uint16_t* tri = (uint16_t*)((char*)navRef->triangles + ((size_t)triIdx << 4));
             float* verts = navRef->vertices;
-            size_t i0 = (size_t)tri[0] * 3;
-            size_t i1 = (size_t)tri[1] * 3;
-            size_t i2 = (size_t)tri[2] * 3;
+            size_t cornerA = (size_t)tri[0] * 3;
+            size_t cornerB = (size_t)tri[1] * 3;
+            size_t cornerC = (size_t)tri[2] * 3;
             const float third = 0.33333299f;
-            float cx = (verts[i1] + verts[i0] + verts[i2]) * third;
-            float cy = (verts[i1 + 1] + verts[i0 + 1] + verts[i2 + 1]) * third;
-            float cz = (verts[i1 + 2] + verts[i0 + 2] + verts[i2 + 2]) * third;
+            float cx = (verts[cornerB] + verts[cornerA] + verts[cornerC]) * third;
+            float cy = (verts[cornerB + 1] + verts[cornerA + 1] + verts[cornerC + 1]) * third;
+            float cz = (verts[cornerB + 2] + verts[cornerA + 2] + verts[cornerC + 2]) * third;
             self->unk190 = cx;
             self->unk194 = cy;
             self->unk198 = cz;
@@ -371,7 +372,7 @@ uint8_t NavMeshSearchMaxCost::BuildNodePath_1404f01e0(void* startPoint__p, Struc
     uint8_t ret;
     if (pathResult) {
         ret = 1;
-        CombatNavmeshSearchT_FlattenHitList((long long)self, pathResult, a4, resultB);
+        CombatNavmeshSearchT_FlattenHitList((long long)self, pathResult, pathOutput, resultB);
     } else {
         ret = 0;
     }
@@ -381,6 +382,7 @@ uint8_t NavMeshSearchMaxCost::BuildNodePath_1404f01e0(void* startPoint__p, Struc
 }
 
 // sub_1404f0530  name: NavMeshSearchMaxCost::FindClosestPoint  // src: FO4_PDB (order: between 1404f0050 and 1404f08d0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1099, here 912)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1404f0530: BSNavmeshSearch max-cost search step
 uint32_t* NavMeshSearchMaxCost::FindClosestPoint(uint32_t* outVec /* src: GUESS (medium) */, void* a3, void* fromRef__p, uint32_t* srcVec /* src: GUESS (medium) */, void* toRef__p, float maxCost /* src: GUESS (medium) */) {
     SKD_FN(1404f0530);
@@ -393,16 +395,16 @@ uint32_t* NavMeshSearchMaxCost::FindClosestPoint(uint32_t* outVec /* src: GUESS 
     uint16_t fromTri = fromRef->tri;  // src: GUESS (medium)
     self->unk168 = fromTri;
 
-    uint16_t* t1 = (uint16_t*)((char*)fromMesh->unk28 + ((uint64_t)fromTri << 4));
+    uint16_t* fromCornerList = (uint16_t*)((char*)fromMesh->unk28 + ((uint64_t)fromTri << 4));
     float* verts1 = (float*)fromMesh->unk10;
-    uint64_t i0 = (uint64_t)t1[0] * 3;
-    uint64_t i1 = (uint64_t)t1[1] * 3;
-    uint64_t i2 = (uint64_t)t1[2] * 3;
+    uint64_t fromCornerA = (uint64_t)fromCornerList[0] * 3;
+    uint64_t fromCornerB = (uint64_t)fromCornerList[1] * 3;
+    uint64_t fromCornerC = (uint64_t)fromCornerList[2] * 3;
 
     float scale = kFloat_0p333333;
-    float cx = (verts1[i1] + verts1[i0] + verts1[i2]) * scale;
-    float cy = (verts1[i1 + 1] + verts1[i0 + 1] + verts1[i2 + 1]) * scale;
-    float cz = (verts1[i1 + 2] + verts1[i0 + 2] + verts1[i2 + 2]) * scale;
+    float cx = (verts1[fromCornerB] + verts1[fromCornerA] + verts1[fromCornerC]) * scale;
+    float cy = (verts1[fromCornerB + 1] + verts1[fromCornerA + 1] + verts1[fromCornerC + 1]) * scale;
+    float cz = (verts1[fromCornerB + 2] + verts1[fromCornerA + 2] + verts1[fromCornerC + 2]) * scale;
 
     self->unk170 = cx;
     self->unk174 = cy;
@@ -413,8 +415,8 @@ uint32_t* NavMeshSearchMaxCost::FindClosestPoint(uint32_t* outVec /* src: GUESS 
     float dz = cz - self->unk198;
     float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));  // src: GUESS (medium) distance from previous centroid
 
-    void* m1 = self->unk160;
-    uint32_t vret = (*(uint32_t (**)(void*))(*(char**)m1 + 8))(m1);
+    void* fromMeshObject = self->unk160;
+    uint32_t vret = (*(uint32_t (**)(void*))(*(char**)fromMeshObject + 8))(fromMeshObject);
     uint64_t packed = (uint64_t)(vret << 16) | self->unk168;
     AStarSearch_AddNode(self, packed, &self->unk160, dist);
 
@@ -425,21 +427,21 @@ uint32_t* NavMeshSearchMaxCost::FindClosestPoint(uint32_t* outVec /* src: GUESS 
         uint16_t toTri = toRef->tri;  // src: GUESS (medium)
         self->unk188 = toTri;
 
-        uint16_t* t2 = (uint16_t*)((char*)toMesh->unk28 + ((uint64_t)toTri << 4));
+        uint16_t* toCornerList = (uint16_t*)((char*)toMesh->unk28 + ((uint64_t)toTri << 4));
         float* verts2 = (float*)toMesh->unk10;
-        uint64_t j0 = (uint64_t)t2[0] * 3;
-        float y0 = verts2[j0 + 1];
-        float z0 = verts2[j0 + 2];
-        uint64_t j1 = (uint64_t)t2[1] * 3;
-        float y1 = verts2[j1 + 1];
-        float z1 = verts2[j1 + 2];
-        uint64_t j2 = (uint64_t)t2[2] * 3;
-        float y2 = verts2[j2 + 1];
-        float z2 = verts2[j2 + 2];
+        uint64_t toOffsetA = (uint64_t)toCornerList[0] * 3;
+        float toYA = verts2[toOffsetA + 1];
+        float toZA = verts2[toOffsetA + 2];
+        uint64_t toOffsetB = (uint64_t)toCornerList[1] * 3;
+        float toYB = verts2[toOffsetB + 1];
+        float toZB = verts2[toOffsetB + 2];
+        uint64_t toOffsetC = (uint64_t)toCornerList[2] * 3;
+        float toYC = verts2[toOffsetC + 1];
+        float toZC = verts2[toOffsetC + 2];
 
-        self->unk190 = (verts2[j1] + verts2[j0] + verts2[j2]) * scale;
-        self->unk194 = (y1 + y0 + y2) * scale;
-        self->unk198 = (z0 + z1 + z2) * scale;
+        self->unk190 = (verts2[toOffsetB] + verts2[toOffsetA] + verts2[toOffsetC]) * scale;
+        self->unk194 = (toYB + toYA + toYC) * scale;
+        self->unk198 = (toZA + toZB + toZC) * scale;
     } else {
         self->hasGoalNode = 0;
     }

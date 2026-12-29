@@ -856,6 +856,7 @@ char* BGSLocation::Construct() {
 }
 
 // sub_1402984e0  name: BGSLocation::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402984e0 -- subrecord loader of a record type 0x68 form (a1 = form, a2 = load buffer), alloc tag 0x6B.
 // If the form carries flag 8 the entries of its array at +0x88 are first re-pointed (slot +0x10 -> the id read
 // from the object it points at, +0x14). Then, per subrecord: EDID, VMAD, OBND, FULL (+0x20), KSIZ (+0x30),
@@ -918,14 +919,14 @@ bool BGSLocation::Load(TESFile* mod) {
             break;
         case 0x44494445: {  // EDID
             unsigned* p = &core1_tlsAllocTag;
-            unsigned s2 = *p;
+            unsigned prevTag = *p;
             *p = 0x65;
             unsigned long long buf;
             MemoryManager_AutoScrapBuffer_ctor(&buf, mod->actualChunkSize, 8);
             mod->ReadData((void*)buf, 0x200);
             this->SetFormEditorID((const char*)buf);
             MemoryManager_AutoScrapBuffer_dtor(&buf);
-            *p = s2;
+            *p = prevTag;
             break;
         }
         case 0x444E424F:  // OBND
@@ -1381,10 +1382,11 @@ float BGSLocation::GetKeywordData(BGSKeyword* key /* src: GUESS (medium) */) {
 }
 
 // sub_14029a870  name: BGSLocation::GetRefTypeFlagValueCount  // src: LE_MAP (?GetRefTypeFlagValueCount@BGSLocation@@QAEIPAVBGSLocationRefType@@W4FLAG@SpecialRefMetaData@@_NPAI2I@Z, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 9.4)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14029a870 -- scan entry table (p1->+0x70, count +0x80, entry stride 0x18): for entries whose
 // key == key (and not filtered by sub_14029ade0 when checkSub6), query sub_14029b0b0 for a bitmask;
 // count matches (total -> *outTotal). Returns number of matches.
-int BGSLocation::GetRefTypeFlagValueCount(void* key, int bit, unsigned char flag4, int* outTotal, char checkSub6, int p7) {
+int BGSLocation::GetRefTypeFlagValueCount(void* key, int bit, unsigned char flag4, int* outTotal, char checkSub6, int cellId /* src: GUESS (medium) */) {
     SKD_FN(14029a870);
     int matched = 0;
     int total = 0;
@@ -1403,10 +1405,10 @@ int BGSLocation::GetRefTypeFlagValueCount(void* key, int bit, unsigned char flag
                     unsigned int lo = info;
                     unsigned int hi = info >> 32;
                     unsigned int m = (1u << (bit & 0x1f)) & lo;
-                    bool bv9 = m != 0;
-                    if (m != 0 && bit == 0 && p7 != 0 && hi != 0)
-                        bv9 = !TESObjectCELL_CheckShouldReset(p7, hi, *(unsigned char*)&this->cleared);
-                    b = ((flag4 ^ (unsigned)bv9 ^ 1) & 1) != 0;
+                    bool isBitSet = m != 0;
+                    if (m != 0 && bit == 0 && cellId != 0 && hi != 0)
+                        isBitSet = !TESObjectCELL_CheckShouldReset(cellId, hi, *(unsigned char*)&this->cleared);
+                    b = ((flag4 ^ (unsigned)isBitSet ^ 1) & 1) != 0;
                 }
                 total++;
                 if (b)
@@ -1422,72 +1424,73 @@ int BGSLocation::GetRefTypeFlagValueCount(void* key, int bit, unsigned char flag
 }
 
 // sub_14029a9c0  name: BGSLocation::CheckLocationCleared  // src: LE_MAP (?CheckLocationCleared@BGSLocation@@QAE_NI_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14029a9c0: cached state recompute over 0x18-stride table at this+0x70; conditional notify; returns flag at this+0xEC.
-unsigned char BGSLocation::CheckLocationCleared(unsigned int a2, bool a3) {
+unsigned char BGSLocation::CheckLocationCleared(unsigned int checkKey /* src: GUESS (medium) */, bool forceRecheck /* src: GUESS (medium) */) {
     SKD_FN(14029a9c0);
-    if (!a3 && a2 == this->lastChecked)
+    if (!forceRecheck && checkKey == this->lastChecked)
         return *(unsigned char*)&this->cleared;
-    char v25 = *(unsigned char*)&this->cleared;
-    this->lastChecked = a2;
-    TESForm* v7 = BGSDefaultObjectManager_GetDefaultObject(0x22);
-    unsigned int v8 = this->specialRefs.size;
-    unsigned int v9 = 0;
-    unsigned int v10 = 0;
-    TESForm* v26 = v7;
-    unsigned char v16;
-    if (v8) {
-        u64 n = v8;
+    char wasCleared = *(unsigned char*)&this->cleared;
+    this->lastChecked = checkKey;
+    TESForm* keyForm = BGSDefaultObjectManager_GetDefaultObject(0x22);
+    unsigned int entryCount = this->specialRefs.size;
+    unsigned int passCount = 0;
+    unsigned int matchCount = 0;
+    TESForm* savedKeyForm = keyForm;
+    unsigned char newCleared;
+    if (entryCount) {
+        u64 n = entryCount;
         unsigned long long off = 0;
         do {
             char* base = (char*)this->specialRefs.data;
-            if (*(void**)(base + off) == v7) {
-                bool v14 = false;
+            if (*(void**)(base + off) == keyForm) {
+                bool isPassing = false;
                 if (BGSLocation_IsRefDisabled(((Struct_14029a9c0_base*)((char*)base + off))->unk08)) {
-                    v7 = v26;
+                    keyForm = savedKeyForm;
                 } else {
                     int id = ((Struct_14029a9c0_base*)((char*)base + off))->unk08;
-                    long long v24 = 0;
-                    if (BGSLocation_TryGetLocationPair(id, (int*)&v24)) {
-                        v14 = (v24 & 1) != 0;
-                        if ((v24 & 1) && a2 && (v24 >> 32))
-                            v14 = !TESObjectCELL_CheckShouldReset(a2, v24 >> 32, *(unsigned char*)&this->cleared);
+                    long long locationInfo = 0;
+                    if (BGSLocation_TryGetLocationPair(id, (int*)&locationInfo)) {
+                        isPassing = (locationInfo & 1) != 0;
+                        if ((locationInfo & 1) && checkKey && (locationInfo >> 32))
+                            isPassing = !TESObjectCELL_CheckShouldReset(checkKey, locationInfo >> 32, *(unsigned char*)&this->cleared);
                     }
-                    v7 = v26;
-                    ++v10;
-                    if (v14) ++v9;
+                    keyForm = savedKeyForm;
+                    ++matchCount;
+                    if (isPassing) ++passCount;
                 }
             }
             off += 0x18;
             --n;
         } while (n);
     }
-    if (v10) {
-        v16 = v9 >= v10;
-        *(unsigned char*)&this->cleared = v16;
+    if (matchCount) {
+        newCleared = passCount >= matchCount;
+        *(unsigned char*)&this->cleared = newCleared;
     } else {
-        v16 = *(unsigned char*)&this->cleared;
+        newCleared = *(unsigned char*)&this->cleared;
     }
-    if (v25 != (char)v16 && v16) {
+    if (wasCleared != (char)newCleared && newCleared) {
         char* d = *(char**)&static_cast<BGSKeywordForm&>(*this);
         TESForm* r = BGSDefaultObjectManager_GetDefaultObject(0xd5);
         if (((unsigned char (*)(void*, void*))((const BGSKeywordForm_vtbl*)d)->HasKeyword)(&static_cast<BGSKeywordForm&>(*this), r)) {
             TESForm* q = BGSDefaultObjectManager_GetDefaultObject(0xd);
             if (q) {
-                // splitlocal_fix: retail stack record rsp+0x20..0x2c {v22 +0x0, v23 +0x8} as ONE object (were separate locals)
+                // splitlocal_fix: retail stack record rsp+0x20..0x2c {musicType +0x0, eventFlags +0x8} as ONE object (were separate locals)
                 alignas(16) unsigned char slf_v22[0x0 + 0x10];
                 using slf_v22_t0 = void*;
-                slf_v22_t0& v22 = *reinterpret_cast<slf_v22_t0*>(slf_v22 + 0x0 + 0x0);
-                static_assert(sizeof(slf_v22_t0) <= 0x8, "splitlocal_fix: v22 overruns its retail slot");
+                slf_v22_t0& musicType = *reinterpret_cast<slf_v22_t0*>(slf_v22 + 0x0 + 0x0);
+                static_assert(sizeof(slf_v22_t0) <= 0x8, "splitlocal_fix: musicType overruns its retail slot");
                 using slf_v22_t1 = int;
-                slf_v22_t1& v23 = *reinterpret_cast<slf_v22_t1*>(slf_v22 + 0x0 + 0x8);
-                static_assert(sizeof(slf_v22_t1) <= 0x4, "splitlocal_fix: v23 overruns its retail slot");
-                v22 = &static_cast<BSIMusicType&>(*(BGSMusicType*)q);
-                v23 = 0;
-                ((void (*)(void*, void*, void*))(*(const BSMusicManager_vtbl**)g_pBSMusicManager)->ProcessEvent)(g_pBSMusicManager, &v22, 0);
-                (void)v23;
+                slf_v22_t1& eventFlags = *reinterpret_cast<slf_v22_t1*>(slf_v22 + 0x0 + 0x8);
+                static_assert(sizeof(slf_v22_t1) <= 0x4, "splitlocal_fix: eventFlags overruns its retail slot");
+                musicType = &static_cast<BSIMusicType&>(*(BGSMusicType*)q);
+                eventFlags = 0;
+                ((void (*)(void*, void*, void*))(*(const BSMusicManager_vtbl**)g_pBSMusicManager)->ProcessEvent)(g_pBSMusicManager, &musicType, 0);
+                (void)eventFlags;
             }
             void* o = LocationCleared_GetEventSource();
-            BSTEventSource_Event_SendEvent_9d060(o, &v25);
+            BSTEventSource_Event_SendEvent_9d060(o, &wasCleared);
         }
         Struct_14029a9c0_vt* vt = (Struct_14029a9c0_vt*)*(void**)this;
         *(unsigned char*)&this->everCleared = 1;
@@ -1498,26 +1501,26 @@ unsigned char BGSLocation::CheckLocationCleared(unsigned int a2, bool a3) {
 
 // sub_14029b860  name: BGSLocation::SaveGame  // src: COMMONLIB (vtable slot 0xe: void SaveGame(BGSSaveFormBuffer* a_buf) override)
 // sub_14029b860: serialize object and optional array fields to save buffer
-void BGSLocation::SaveGame(BGSSaveFormBuffer* a2) {
+void BGSLocation::SaveGame(BGSSaveFormBuffer* saveBuffer /* src: GUESS (high) */) {
     SKD_FN(14029b860);
-    this->TESForm::SaveGame(a2);
-    int32_t flags = *(int32_t*)&a2->headerChangeFlags;
+    this->TESForm::SaveGame(saveBuffer);
+    int32_t flags = *(int32_t*)&saveBuffer->headerChangeFlags;
     if (flags < 0) {
-        a2->SaveDataEndian(&this->cleared, 1);
-        a2->SaveDataEndian(&this->everCleared, 1);
-        flags = *(int32_t*)&a2->headerChangeFlags;
+        saveBuffer->SaveDataEndian(&this->cleared, 1);
+        saveBuffer->SaveDataEndian(&this->everCleared, 1);
+        flags = *(int32_t*)&saveBuffer->headerChangeFlags;
     }
     if (((uint32_t)flags >> 30) & 1) {
         char* arr = (char*)&this->keywordData;
         uint32_t count = arr ? this->keywordData.size : 0;
-        a2->SaveVariableSizedValue(count, 0, 0);
+        saveBuffer->SaveVariableSizedValue(count, 0, 0);
         if (count != 0) {
             uintptr_t offset = 0;
             u64 rem = count;
             do {
                 char* data = *(char**)arr;
-                a2->WriteTag3(*(unsigned long long*)(data + offset));
-                a2->SaveDataEndian(data + offset + 8, 4);
+                saveBuffer->WriteTag3(*(unsigned long long*)(data + offset));
+                saveBuffer->SaveDataEndian(data + offset + 8, 4);
                 offset += 0x10;
                 --rem;
             } while (rem != 0);
@@ -1595,15 +1598,16 @@ void BGSLocation::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_
 
 // sub_14029cd00  name: BGSLocation::~BGSLocation  // src: COMMONLIB (vtable slot 0x0: ~BGSLocation() override)
 // sub_14029cd00: calls sub_140298250(this); if (flags & 1) sub_1415a743c(this, 0xf0); returns this.
-BGSLocation* BGSLocation::DeletingDtor(unsigned int a2) {
+BGSLocation* BGSLocation::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14029cd00);
     this->Destruct();
-    if (a2 & 1)
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0xf0);
     return this;
 }
 
 // sub_1403dd210  name: `anonymous namespace'::FindUnloadedUniqueNPCRefsForAliasVisitor::operator()  // src: FO4_PDB (??RFindUnloadedUniqueNPCRefsForAliasVisitor@?A0xe4c011d0@@QEAA?AW4ForEachResult@BSContainer@@AEBUUniqueNPCData@@@Z, matched within its source file (tools: small pool), confidence: medium: score 19.3, gap 9.5)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Iterates entries on a1 and appends matching 0x20-byte records into the BSTArray at *a2.
 void BGSLocation::AppendUniqueNPCRecords(Struct_1403dd210* ctx /* src: GUESS (low) */) {
     SKD_FN(1403dd210);
@@ -1615,10 +1619,10 @@ void BGSLocation::AppendUniqueNPCRecords(Struct_1403dd210* ctx /* src: GUESS (lo
     uintptr_t left = count;  // src: GUESS (medium) (remaining entries)
     do {
         char* base = (char*)this->uniqueNPCs.data;  // src: GUESS (medium) (uniqueNPCs element storage)
-        TESNPC* p0 = (TESNPC*)*(void**)(base + off);  // src: GUESS (medium) (entry first pointer)
-        if (p0) {
+        TESNPC* npc = (TESNPC*)*(void**)(base + off);  // src: GUESS (medium) (entry first pointer)
+        if (npc) {
             Struct_1403dd210_cfg* cfg = (Struct_1403dd210_cfg*)ctx->unk08;  // src: GUESS (medium) (config block from ctx)
-            if (test_bit(cfg->unk1C, 4) || !TES_GetDeadCount(g_tes, p0)) {
+            if (test_bit(cfg->unk1C, 4) || !TES_GetDeadCount(g_tes, npc)) {
                 cfg = (Struct_1403dd210_cfg*)ctx->unk08;
                 if (test_bit(cfg->unk1C, 7) || !BGSLocation_IsRefDisabled(*(unsigned*)&((Struct_1403dd210_base*)((char*)base + off))->unk08)) {
                     cfg = (Struct_1403dd210_cfg*)ctx->unk08;
@@ -2082,14 +2086,14 @@ void BGSLocation::KillSDM() {
 
 // sub_14029bb50  name: BGSLocation::Revert  // src: COMMONLIB (vtable slot 0x12: void Revert(BGSLoadFormBuffer* a_buf) override)
 // sub_14029bb50: form/object post-load cleanup with TLS alloc tag 0x6B
-void BGSLocation::Revert_14029bb50(const BGSLoadFormBuffer* arg2) {
+void BGSLocation::Revert_14029bb50(const BGSLoadFormBuffer* loadBuffer /* src: GUESS (high) */) {
     SKD_FN(14029bb50);
     TagScope_14029bb50 scope(0x6B);
     TESForm_Revert(this);
-    if ((const int)arg2->oldChangeFlags < 0) {
+    if ((const int)loadBuffer->oldChangeFlags < 0) {
         *(uint16_t*)&this->cleared = 0;
     }
-    if (TestBit30(arg2->oldChangeFlags) && this->keywordData.data != nullptr) {
+    if (TestBit30(loadBuffer->oldChangeFlags) && this->keywordData.data != nullptr) {
         ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&this->keywordData);
         this->keywordData.size = 0;
     }
@@ -2097,13 +2101,13 @@ void BGSLocation::Revert_14029bb50(const BGSLoadFormBuffer* arg2) {
 
 // sub_140299c40  name: BGSLocation::SetLocationCleared  // src: FO4_PDB (?SetLocationCleared@BGSLocation@@QEAAX_N@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.9, 3.4 above the next one)
 // sub_140299c40: updates flags at +0xEC/+0xED and notifies vfunc +0x50(0x80000000) when enabled
-void BGSLocation::SetLocationCleared(bool a2) {
+void BGSLocation::SetLocationCleared(bool isCleared /* src: GUESS (high) */) {
     SKD_FN(140299c40);
     TESForm* self = (TESForm*)this;
     bool* flags = (bool*)self;
-    flags[0xEC] = a2;
-    flags[0xED] = flags[0xED] || a2;
-    if (a2) {
+    flags[0xEC] = isCleared;
+    flags[0xED] = flags[0xED] || isCleared;
+    if (isCleared) {
         self->AddChange(0x80000000u);
     }
 }

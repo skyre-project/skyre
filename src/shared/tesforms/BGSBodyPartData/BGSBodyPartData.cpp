@@ -297,7 +297,7 @@ void* BGSBodyPartData::GetBodyPart(unsigned idx) {
 
 // sub_14038c210  name: BGSBodyPartData::QueueModelsImpl  // src: LE_MAP (?QueueModelsImpl@BGSBodyPartData@@EAEXAAV?$BSAutoQueuedResourceCollection@VTESQueuedHandles@TESModelDB@@@@W4IO_TASK_PRIORITY@@PAVQueuedFile@@@Z, matched by vtable slot 0x4 of BGSBodyPartData (+0x48))
 // sub_14038c210: for 6 slots at a1+8, if non-null call sub_14038aca0(slot, a2, a3, a4); returns last result.
-__int64 BGSBodyPartData::QueueModelsImpl(__int64 ctx /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, QueuedFile* arg4 /* src: GUESS (low) */) {
+__int64 BGSBodyPartData::QueueModelsImpl(__int64 ctx /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, QueuedFile* queueFileArg /* src: GUESS (low) */) {
     SKD_FN(14038c210);
     BGSBodyPartData* whole = (BGSBodyPartData*)((char*)this - 0x48);  // `this` is the BGSPreloadable part
     BGSBodyPartData* self = this;
@@ -306,7 +306,7 @@ __int64 BGSBodyPartData::QueueModelsImpl(__int64 ctx /* src: GUESS (low) */, uns
     ptrdiff_t remaining = 6;  // src: GUESS (high)
     do {
         if (*slot)
-            lastResult = BGSBodyPart_QueueModels(*slot, ctx, flags, arg4);  // src: GUESS (low)
+            lastResult = BGSBodyPart_QueueModels(*slot, ctx, flags, queueFileArg);  // src: GUESS (low)
         ++slot;
         --remaining;
     } while (remaining);

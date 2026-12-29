@@ -85,9 +85,9 @@ struct BSScript__Internal__CodeTasklet : public BSScript__Internal__IFuncCallQue
     SKD_METHOD char QueryResumeReason(BSMemStorage* queryObj /* src: GUESS (low) */); // sub_1414cf3e0
     SKD_METHOD char ReturnFromFunction(unsigned long long* arReturnValue /* name src: FO4_PDB */, void* arOutNextInstruction /* name src: FO4_PDB */); // sub_1414cfa90
     SKD_METHOD void HandleIAdd(long long* akArgStream /* name src: FO4_PDB */); // sub_1414cfd70
-    SKD_METHOD void HandleIDivide(long long* a2);       // sub_1414d0e50
-    SKD_METHOD void HandleIMod(long long* a2);          // sub_1414d1410
-    SKD_METHOD void HandleINegate(long long* a2);       // sub_1414d1820
+    SKD_METHOD void HandleIDivide(long long* cursor /* src: GUESS (medium) */);       // sub_1414d0e50
+    SKD_METHOD void HandleIMod(long long* cursor /* src: GUESS (medium) */);          // sub_1414d1410
+    SKD_METHOD void HandleINegate(long long* cursor /* src: GUESS (medium) */);       // sub_1414d1820
     SKD_METHOD unsigned long long HandleJump(void* akArgStream__p); // sub_1414d2c90
     SKD_METHOD bool HandleCall(int* akArgStream /* name src: FO4_PDB */); // sub_1414d2fa0
     SKD_METHOD long long HandleReturn(long long akArgStream /* name src: FO4_PDB */); // sub_1414d3090

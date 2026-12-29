@@ -59,6 +59,7 @@ void SkyrimScript__Store::Destruct_1409ce8f0() {
 }
 
 // sub_1409ceac0  name: SkyrimScript::Store::Open  // src: LE_MAP (?Open@Store@SkyrimScript@@UAE_NPBD@Z, matched by vtable slot 0x6 of SkyrimScript::Store)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409ceac0 -- SkyrimScript::Store vslot 6: Open(name) -> ok byte (+0x39). Already open -> returns ok. Otherwise under
 // allocation tag 0x14: path = sprintf_s("%s%s%s", "Scripts/", name, ".pex"); BSResource open sub_140ecec80(path, &stream
 // (+0x28), 0, 0) == 0 -> set stream flag bits 0x0E, stream vslot 1 (DoOpen) == 0 -> take the stream's name (vslot 10 writes a
@@ -80,8 +81,8 @@ unsigned int SkyrimScript__Store::Open_1409ceac0(const char* name) {
             }
             if (!((int (*)(void*))(*(const BSResource__ArchiveStream_vtbl**)s)->DoOpen)(s)) {
                 FS0 nm;
-                RCObj* s2 = (RCObj*)this->stream;
-                if (((bool (*)(void*, void*))(*(const BSResource__Stream_vtbl**)s2)->DoGetName)(s2, &nm.p)) {  // class: RECORDED (receiver seen in the original game)
+                RCObj* streamObject = (RCObj*)this->stream;
+                if (((bool (*)(void*, void*))(*(const BSResource__Stream_vtbl**)streamObject)->DoGetName)(streamObject, &nm.p)) {  // class: RECORDED (receiver seen in the original game)
                     FST t;
                     BSFixedString_ctor_b1040(&t.p, &nm.p);
                     BSFixedString_assign_b11e0(&this->relPath, &t.p);

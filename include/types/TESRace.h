@@ -178,8 +178,8 @@ struct TESRace : public TESForm, public TESFullName, public TESDescription, publ
     SKD_METHOD void LoadArmorAddonMorphNodes(int slotIndex /* src: GUESS (medium) */); // sub_1403e7930
     SKD_METHOD void StripFacegenTextures(void* node /* src: GUESS (medium) */); // sub_1403e7bd0
     SKD_METHOD long long LookupSlotHashValue(int slot /* src: GUESS (medium) */, unsigned int key /* src: GUESS (medium) */); // sub_1403e8b50
-    SKD_METHOD TESRace* DeletingDtor(unsigned int a2);          // sub_1403eb840
-    SKD_METHOD long long GetModel(int a2);                 // sub_1403e3650
+    SKD_METHOD TESRace* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);          // sub_1403eb840
+    SKD_METHOD long long GetModel(int modelIndex /* src: GUESS (medium) */);                 // sub_1403e3650
     SKD_METHOD int GetBipedObjectCount();               // sub_1403e85c0
     SKD_METHOD bool GetHasDefaultHeadPart(int sex /* src: GUESS (high) */, const BGSHeadPart* headPart /* src: GUESS (high) */); // sub_1403e6c80
     SKD_METHOD bool HasDecapitateArmor(int index /* src: GUESS (medium) */);  // sub_1403e7cb0
@@ -200,7 +200,7 @@ struct TESRace : public TESForm, public TESFullName, public TESDescription, publ
     SKD_METHOD bool QCanUseWeapons();                   // sub_1403e82e0
     SKD_METHOD void SetFaceDetailsTextureSet(int slotIndex /* src: GUESS (medium) */, uint32_t index /* src: GUESS (high) */, void* value__p); // sub_1403e8650
     SKD_METHOD unsigned char GetMovementTypeSpeedOverrides(__int64 key /* src: GUESS (medium) */, void* dst__p); // sub_1403e9510
-    SKD_METHOD long long GetModelLength(int a2);        // sub_1403e35f0
+    SKD_METHOD long long GetModelLength(int modelIndex /* src: GUESS (medium) */);        // sub_1403e35f0
     SKD_METHOD char* FindEntryByIdInSlot(int slotIndex /* src: GUESS (medium) */, int id /* src: GUESS (medium) */); // sub_1403e6620
     SKD_METHOD __int64 RemoveDefaultHeadPart(int slotIndex /* src: GUESS (medium) */, void* key__p); // sub_1403e6b80
     SKD_METHOD bool QCanUseMeleeWeapons();              // sub_1403e8300

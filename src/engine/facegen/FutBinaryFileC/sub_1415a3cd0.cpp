@@ -21,6 +21,7 @@ struct Matrix {
 typedef void (*AssertFunc)(const char*, int);
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" Matrix* sub_1415a3cd0(const Matrix* lhs /* src: GUESS (medium) */, Matrix* out /* src: GUESS (medium) */, const Matrix* rhs /* src: GUESS (medium) */) {
     if (lhs->cols != rhs->rows) {
         EmptyFunction_a6bb0(
@@ -48,13 +49,13 @@ extern "C" Matrix* sub_1415a3cd0(const Matrix* lhs /* src: GUESS (medium) */, Ma
                 unsigned int k = 0;  // src: GUESS (medium) (inner dot-product index)
                 unsigned int inner = lhs->cols;
                 if (inner != 0) {
-                    const float* d1 = lhs->first;  // src: GUESS (medium) (lhs data pointer)
-                    const float* d3 = rhs->first;  // src: GUESS (medium) (rhs data pointer)
+                    const float* lhsValues = lhs->first;  // src: GUESS (medium) (lhs data pointer)
+                    const float* rhsValues = rhs->first;  // src: GUESS (medium) (rhs data pointer)
                     do {
                         uint64_t outIdx = (uint64_t)i * out->cols + j;  // src: GUESS (low)
                         u64 idx1 = (uint64_t)i * inner + k;
                         uint64_t idx3 = (uint64_t)k * rhs->cols + j;
-                        outData[outIdx] = (d1[idx1] * d3[idx3]) + outData[outIdx];
+                        outData[outIdx] = (lhsValues[idx1] * rhsValues[idx3]) + outData[outIdx];
                         ++k;
                         inner = lhs->cols;
                     } while (k < inner);

@@ -67,10 +67,10 @@ __int64 MovementMessageMovementTypeChange::Write(__int64 flags /* src: GUESS (lo
 
 // sub_1407a74c0  name: MovementMessageMovementTypeChange::Read  // src: LE_MAP (?Read@MovementMessageMovementTypeChange@@UAEXAAVBSPathingStreamRead@@@Z, matched by vtable slot 0x3 of MovementMessageMovementTypeChange)
 // sub_1407a74c0: calls sub_141237b70 on this+0x10, then tail-calls it on this+0x50 with the same second arg.
-long long MovementMessageMovementTypeChange::Read(long long a2) {
+long long MovementMessageMovementTypeChange::Read(long long reader /* src: GUESS (medium) */) {
     SKD_FN(1407a74c0);
-    sub_141237b70(&this->oldTypeName, (void*)a2);
-    return sub_141237b70(&this->newTypeName, (void*)a2);
+    sub_141237b70(&this->oldTypeName, (void*)reader);
+    return sub_141237b70(&this->newTypeName, (void*)reader);
 }
 
 // sub_1407a7570  name: MovementMessageMovementTypeChange::`scalar deleting destructor'  // src: LE_MAP (??_GMovementMessageMovementTypeChange@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementMessageMovementTypeChange)

@@ -32,14 +32,14 @@ struct Struct_141007a40_a2 {
 static_assert(sizeof(Struct_141007a40_a2) == 0x8, "Struct_141007a40_a2 layout");
 }
 
-extern "C" unsigned int sub_141007a40(NiObject* self, Struct_141007a40_a2* a2) {
+extern "C" unsigned int sub_141007a40(NiObject* self, Struct_141007a40_a2* context /* src: GUESS (low) */) {
     unsigned int res = 0;
     if (!self)
         return 0;
 
     char* vtable = *(char**)self;
     Struct_141007a40_subObj* subObj = nullptr;
-    if (a2->unk00 != 0) {
+    if (context->unk00 != 0) {
         Struct_141007a40_tmp* tmp = (Struct_141007a40_tmp*)(*(char*(__fastcall**)(char*))(vtable + 0x38))((char*)self);
         if (tmp)
             subObj = (Struct_141007a40_subObj*)tmp->unk130;
@@ -66,7 +66,7 @@ extern "C" unsigned int sub_141007a40(NiObject* self, Struct_141007a40_a2* a2) {
         if (res == 1)
             break;
         NiObject* child = (NiObject*)*(char**)((char*)node->children.data + offset);
-        res = sub_141007a40(child, a2);
+        res = sub_141007a40(child, context);
         ++i;
         offset += 8;
     } while (i < count);

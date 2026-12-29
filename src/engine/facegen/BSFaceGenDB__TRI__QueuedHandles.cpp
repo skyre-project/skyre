@@ -252,11 +252,12 @@ long long BSFaceGenDB__TRI__QueuedHandles::AddRequest(TESModel* model /* src: GU
 }
 
 // sub_140434934  name: BSFaceGenDB::TRI::QueuedHandles::`vector deleting destructor'  // src: LE_MAP (??_EQueuedHandles@TRI@BSFaceGenDB@@WCI@AEPAXI@Z, matched by vtable slot 0x0 of BSFaceGenDB::TRI::QueuedHandles (+0x38))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140434934: adjustor thunk (-0x38) to QueuedHandles scalar deleting destructor (sub_140434a40)
-void* BSFaceGenDB__TRI__QueuedHandles::sub_140434934(unsigned int a2) {
+void* BSFaceGenDB__TRI__QueuedHandles::sub_140434934(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140434934);
-    Opaque_140434934_a1* a1 = (Opaque_140434934_a1*)this;
-    return BSFaceGenDB_TRI_QueuedHandles_delete_34a40((BSFaceGenDB__TRI__QueuedHandles*)((char*)a1 - 0x38), a2);
+    Opaque_140434934_a1* subobject = (Opaque_140434934_a1*)this;
+    return BSFaceGenDB_TRI_QueuedHandles_delete_34a40((BSFaceGenDB__TRI__QueuedHandles*)((char*)subobject - 0x38), deleteFlags);
 }
 
 // sub_14042bf50  name: BSFaceGenDB::TRI::QueuedHandles::AddTRIEntry  // src: GUESS (confidence: low) (appends {handle, name copy} pairs to a 16-byte-element array at self+0x58, transferring ownership an)

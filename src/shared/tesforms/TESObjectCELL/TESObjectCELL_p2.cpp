@@ -2422,8 +2422,9 @@ void TESObjectCELL::InitItemImpl() {
 }
 
 // sub_1402b9750  name: TESObjectCELL::UpdateLightingAndProximity  // src: GUESS (confidence: medium) (scene node update, handle array walk)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructs sub_1402b9750: updates scene node state and processes proximity handle array.
-void TESObjectCELL::UpdateLightingAndProximity(float a2) {
+void TESObjectCELL::UpdateLightingAndProximity(float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(1402b9750);
     TagScope_1402b9750 tag(0x6a);
 
@@ -2447,7 +2448,7 @@ void TESObjectCELL::UpdateLightingAndProximity(float a2) {
             NiAVObject* nodeObj = (NiAVObject*)arr->unk20;  // src: GUESS (medium) (node passed to ref-tracked list)
             if (nodeObj) {
                 UpdateData upd;
-                upd.dt = a2;
+                upd.dt = deltaTime;
                 upd.flags = 2;
                 ((void (*)(void*, UpdateData*, void*))(*(const NiAVObject_vtbl**)(nodeObj))->UpdateSelectedDownwardPass)(nodeObj, &upd, nullptr);
                 TaskQueueInterface_QueueCellTransformChildTask(TaskQueueInterface_pInstance, nodeObj, 0);
@@ -2481,20 +2482,20 @@ void TESObjectCELL::UpdateLightingAndProximity(float a2) {
                     float dz = p->unk5C - playerPos[0x17];  // src: GUESS (medium) (offset delta)
                     if ((dy * dy + dx * dx + dz * dz) < radiusSq) {
                         auto fn = (char* (*)(char*))sub_1402e7560;
-                        Opaque_1402b9750_v18* v18 = (Opaque_1402b9750_v18*)fn((char*)p);  // src: GUESS (low) (helper result)
-                        sub_140274bc0((char*)owner, (char*)v18, (char*)p);
+                        Opaque_1402b9750_v18* proximityNode = (Opaque_1402b9750_v18*)fn((char*)p);  // src: GUESS (low) (helper result)
+                        sub_140274bc0((char*)owner, (char*)proximityNode, (char*)p);
                     }
                     ++i;
                 } else {
-                    LOADED_CELL_DATA* s2 = this->loadedData;
-                    unsigned* pCount = &s2->flickeringLightRefs.size;  // src: GUESS (medium) (handle count pointer)
+                    LOADED_CELL_DATA* cellLoaded = this->loadedData;
+                    unsigned* pCount = &cellLoaded->flickeringLightRefs.size;  // src: GUESS (medium) (handle count pointer)
                     unsigned curCount = *pCount;  // src: GUESS (medium) (current handle count)
                     unsigned rem = curCount - i - 1;  // src: GUESS (low) (remaining after index)
                     unsigned moveCnt = 1;  // src: GUESS (low) (elements to shift)
                     if (rem < 1) {
                         moveCnt = rem;
                     }
-                    BSTArrayBase_MoveItems(pCount, (char*)s2->flickeringLightRefs.data, i, curCount - moveCnt, moveCnt, 4);
+                    BSTArrayBase_MoveItems(pCount, (char*)cellLoaded->flickeringLightRefs.data, i, curCount - moveCnt, moveCnt, 4);
                     --*pCount;
                     --handleCount;
                 }
@@ -2504,6 +2505,7 @@ void TESObjectCELL::UpdateLightingAndProximity(float a2) {
 }
 
 // sub_1402ba8b0  name: TESObjectCELL::RunReferenceMovement  // src: LE_MAP (?RunReferenceMovement@TESObjectCELL@@QAEXAAV?$BSScrapArray@V?$NiPointer@VTESObjectREFR@@@@@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.9, 2.5 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402ba8b0 -- (cell, scrapArray): for an exterior cell (byte +0x44 == 7) walks the cell's u32 handle array
 // (cell+0x130: data +0x118, count +0x128), resolving each to a ref. Refs that no longer resolve, or whose
 // extra-data list (+0x70) has no entry of type 0xa1, are dropped from the handle array. Otherwise the ref's
@@ -2518,11 +2520,11 @@ void TESObjectCELL::RunReferenceMovement(char* arr /* src: GUESS (high) */) {
     SKD_FN(1402ba8b0);
     if (this->cellState != 7)
         return;
-    LOADED_CELL_DATA* ex0 = this->loadedData;  // src: GUESS (medium) handle array owner
-    if (!ex0)
+    LOADED_CELL_DATA* cellData = this->loadedData;  // src: GUESS (medium) handle array owner
+    if (!cellData)
         return;
     float lim = appTimer_2;  // src: GUESS (low) resolver radius
-    u32* it = ex0->movingRefs.size ? (u32*)ex0->movingRefs.data : 0;  // src: GUESS (medium) iterator
+    u32* it = cellData->movingRefs.size ? (u32*)cellData->movingRefs.data : 0;  // src: GUESS (medium) iterator
     for (;;) {
         LOADED_CELL_DATA* ex = this->loadedData;  // src: GUESS (medium) handle array owner
         u32 n = ex->movingRefs.size;  // src: GUESS (medium) handle count
@@ -2801,6 +2803,7 @@ bool TESObjectCELL::ReplaceNavmesh(void** formRef /* src: GUESS (low) */, void**
 }
 
 // sub_1402bcef0  name: TESObjectCELL::AttachToWorld  // src: FO4_PDB (order: between 1402bbf30 and 1402be530; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 895, here 912)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1402bcef0: attaches a TESObjectCELL, processes its actor references, and sends attach events
 void TESObjectCELL::AttachToWorld(NiNode* parentNode /* src: GUESS (medium) */) {
     SKD_FN(1402bcef0);
@@ -2925,10 +2928,10 @@ void TESObjectCELL::AttachToWorld(NiNode* parentNode /* src: GUESS (medium) */) 
     *(unsigned char*)&this->cellDetached = 0;
 
     if (g_pTES) {
-        CellAttachEvent ev2;
-        ev2.cell = (char*)this;
-        ev2.attached = 1;
-        sub_1402d49e0((Obj*)(g_pTES + 8), &ev2);
+        CellAttachEvent attachEvent;
+        attachEvent.cell = (char*)this;
+        attachEvent.attached = 1;
+        sub_1402d49e0((Obj*)(g_pTES + 8), &attachEvent);
     }
 
     if ((*(unsigned char*)&this->cellFlags & 1) == 0) {
@@ -3411,12 +3414,13 @@ TESRegionList* TESObjectCELL::GetRegionList(bool create /* src: GUESS (medium) *
 }
 
 // sub_1402bee50  name: TESObjectCELL::GetWaterHeight  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402bee50: queries water/trigger height over a cell's handle list at a 3D point
 bool TESObjectCELL::GetWaterHeight(const float* pos /* src: GUESS (medium) */, float* outHeight /* src: GUESS (medium) */) {
     SKD_FN(1402bee50);
     bool result = false;
-    uint8_t f0 = *(uint8_t*)&this->cellFlags & 1;
-    if (f0 && ((*(uint8_t*)&this->cellFlags >> 1) & 1) == 0) {
+    uint8_t isInterior = *(uint8_t*)&this->cellFlags & 1;
+    if (isInterior && ((*(uint8_t*)&this->cellFlags >> 1) & 1) == 0) {
         uint32_t neg_max = 0xFF7FFFFF;
         *outHeight = *(float*)&neg_max;
         return false;
@@ -3424,7 +3428,7 @@ bool TESObjectCELL::GetWaterHeight(const float* pos /* src: GUESS (medium) */, f
 
     uint32_t neg_max = 0xFF7FFFFF;
     float h = *(float*)&neg_max;
-    if (((*(uint8_t*)&this->cellFlags >> 1) & 1) != 0 && !f0) {
+    if (((*(uint8_t*)&this->cellFlags >> 1) & 1) != 0 && !isInterior) {
         float v = this->waterHeight;
         uint32_t limit_bits = 0x4F000000;
         if (v < *(float*)&limit_bits) {
@@ -3682,6 +3686,7 @@ void TESObjectCELL::VisitLightingRefs(void* visitor /* src: GUESS (medium) */) {
 }
 
 // sub_1402bfe20  name: TESObjectCELL::RemoveReference  // src: FO4_PDB (order: between 1402bf3e0 and 1402c03b0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1053, here 935)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402bfe20 -- detach actor (param_2) from process manager (param_1), firing observer and combat-group cleanup
 void TESObjectCELL::RemoveReference(TESObjectREFR* ref /* src: GUESS (medium) */) {
     SKD_FN(1402bfe20);
@@ -3723,23 +3728,23 @@ void TESObjectCELL::RemoveReference(TESObjectREFR* ref /* src: GUESS (medium) */
 
     if (this->loadedData != nullptr) {
         if (TESObjectREFR_IsActivatingChildren(ref)) {
-            int k1 = handle;
-            this->RemoveActivatingRef(&k1);
+            int activatingKey = handle;
+            this->RemoveActivatingRef(&activatingKey);
         }
-        int k2 = handle;
-        TESObjectCELL_RemoveEmittanceRef(this, &k2);
-        int k3 = handle;
-        this->RemoveReferenceFromMaps(&k3);
-        int k4 = handle;
-        TESObjectCELL_RemoveMovingRef(this, &k4);
+        int emittanceKey = handle;
+        TESObjectCELL_RemoveEmittanceRef(this, &emittanceKey);
+        int referenceKey = handle;
+        this->RemoveReferenceFromMaps(&referenceKey);
+        int movingKey = handle;
+        TESObjectCELL_RemoveMovingRef(this, &movingKey);
 
         TESObjectREFR* isref = (TESObjectREFR*)((ref->formType == FormType::kActorCharacter) ? (char*)ref : 0);
         if (isref && ((this->formFlags >> 13) & 1) != 0)
             TESObjectCELL_RemoveSkyActorRef(this, isref);
 
         if (TESObjectREFR_IsDecalRef(ref) && !TESForm_IsCreated((char*)ref)) {
-            int k5 = handle;
-            TESObjectCELL_RemoveDecalRef(this, &k5);
+            int decalKey = handle;
+            TESObjectCELL_RemoveDecalRef(this, &decalKey);
         }
     }
 
@@ -4067,6 +4072,7 @@ unsigned long TESObjectCELL::AttachLights(char flag /* src: GUESS (medium) */) {
 }
 
 // sub_1402c1be0  name: TESObjectCELL::UpdateReferences3DandProcess  // src: LE_MAP (?UpdateReferences3DandProcess@TESObjectCELL@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1402c1be0: iterates and processes entries on object +0x90 scatter table under lock
 void TESObjectCELL::UpdateReferences3DandProcess() {
     SKD_FN(1402c1be0);
@@ -4128,9 +4134,9 @@ void TESObjectCELL::UpdateReferences3DandProcess() {
     }
 
     if (flag && (*(char*)&this->cellFlags & 1) == 0) {
-        TESWorldSpace* p128 = this->worldSpace;  // src: GUESS (medium)
-        if (p128) {
-            BGSTerrainManager* mgr = (BGSTerrainManager*)TESWorldSpace_GetTerrainManager((char*)p128);  // src: GUESS (medium)
+        TESWorldSpace* cellWorldSpace = this->worldSpace;  // src: GUESS (medium)
+        if (cellWorldSpace) {
+            BGSTerrainManager* mgr = (BGSTerrainManager*)TESWorldSpace_GetTerrainManager((char*)cellWorldSpace);  // src: GUESS (medium)
             mgr->RegisterCellGridEntries(this);
         }
     }
@@ -4311,7 +4317,7 @@ void TESObjectCELL::UpdateActivateParents() {
 
 // sub_1402c3060  name: BSScatterTable::Visit  // src: GUESS (confidence: medium) (iterates pairs at +0xb0 with count at +0x94, skipping empty slots, calling a visitor under a thread-)
 // Visits valid entries in the scatter table at +0x90 with sub_1402d1e70 under TLS tag 0x67.
-void TESObjectCELL::Visit(long long arg2 /* src: GUESS (low) */) {
+void TESObjectCELL::Visit(long long visitContext /* src: GUESS (low) */) {
     SKD_FN(1402c3060);
     TagScope_1402c3060 tag(0x67);  // src: GUESS (medium)
 
@@ -4319,7 +4325,7 @@ void TESObjectCELL::Visit(long long arg2 /* src: GUESS (low) */) {
     unsigned* ownerLock = (unsigned*)&this->spinLock;  // src: GUESS (medium)
     BSRecursiveLock_Lock(ownerLock, 0);
 
-    s64 ctxArg = arg2;  // src: GUESS (medium)
+    s64 ctxArg = visitContext;  // src: GUESS (medium)
     uint64_t* cursor = nullptr;  // src: GUESS (medium)
     uint64_t* tableEnd = nullptr;  // src: GUESS (medium)
     uint64_t* tableStop = nullptr;  // src: GUESS (medium)
@@ -5259,6 +5265,7 @@ void TESObjectCELL::AttachToWorldRefHelper(unsigned* handle /* src: GUESS (mediu
 }
 
 // sub_1402cbf50  name: TESObjectCELL::CreateLoadedData  // src: FO4_PDB (order: between 1402cb090 and 1402cc340; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1258, here 994)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402cbf50: processes pending refs/handles, updates parent links, and syncs state under lock
 void TESObjectCELL::CreateLoadedData() {
     SKD_FN(1402cbf50);
@@ -5324,19 +5331,19 @@ void TESObjectCELL::CreateLoadedData() {
         sp.p = (char*)item;
         if (item) {
             TESObjectREFR* parent = (TESObjectREFR*)TESObjectREFR_GetMultiBoundRef((char*)item);
-            u32 h1;
+            u32 itemHandle;
             if ((item->_refCount & 0x3FF) != 0)
-                CreateRefHandle(&h1, item);
+                CreateRefHandle(&itemHandle, item);
             else
-                h1 = BSUntypedPointerHandle_16_10_hNull;
-            NiAVObject* res1 = (NiAVObject*)this->GetMultiBoundNode(&h1);
+                itemHandle = BSUntypedPointerHandle_16_10_hNull;
+            NiAVObject* res1 = (NiAVObject*)this->GetMultiBoundNode(&itemHandle);
 
-            u32 h2;
+            u32 parentHandle;
             if (!parent || (parent->_refCount & 0x3FF) != 0)
-                CreateRefHandle(&h2, parent);
+                CreateRefHandle(&parentHandle, parent);
             else
-                h2 = BSUntypedPointerHandle_16_10_hNull;
-            NiAVObject* res2 = (NiAVObject*)this->GetMultiBoundNode(&h2);
+                parentHandle = BSUntypedPointerHandle_16_10_hNull;
+            NiAVObject* res2 = (NiAVObject*)this->GetMultiBoundNode(&parentHandle);
 
             if (res1 != res2) {
                 ((NiNode*)res2)->AttachChild(res1, true);
@@ -5345,21 +5352,21 @@ void TESObjectCELL::CreateLoadedData() {
     }
 
     if ((*(unsigned char*)&this->cellFlags & 1) == 0) {
-        char* p128 = (char*)this->worldSpace;
-        if (p128) {
-            NodeIter* it = (NodeIter*)TESWorldSpace_GetOverlappedMultiBoundRefs(p128, this);
+        char* cellWorldSpace = (char*)this->worldSpace;
+        if (cellWorldSpace) {
+            NodeIter* it = (NodeIter*)TESWorldSpace_GetOverlappedMultiBoundRefs(cellWorldSpace, this);
             if (it) {
                 do {
                     NodeIter** pNext = &it->next;
                     if (!*pNext && !it->node)
                         break;
                     TESObjectREFR* n = (TESObjectREFR*)(it->node);
-                    u32 h3;
+                    u32 overlapHandle;
                     if (!n || (n->_refCount & 0x3FF) != 0)
-                        CreateRefHandle(&h3, n);
+                        CreateRefHandle(&overlapHandle, n);
                     else
-                        h3 = BSUntypedPointerHandle_16_10_hNull;
-                    this->GetOrCreateRoomForRef(&h3, true);
+                        overlapHandle = BSUntypedPointerHandle_16_10_hNull;
+                    this->GetOrCreateRoomForRef(&overlapHandle, true);
                     it = *pNext;
                 } while (it);
             }
@@ -5368,19 +5375,19 @@ void TESObjectCELL::CreateLoadedData() {
 
     void* nodeCache = ExtraDataList_GetEncounterZone((BaseExtraList*)&this->extraList);  // src: GUESS (low) (cached value stored at +0x160)
     if (!nodeCache && (*(unsigned char*)&this->cellFlags & 1) == 0) {
-        Struct_1402cbf50_p128* p128 = (Struct_1402cbf50_p128*)this->worldSpace;
-        if (p128)
-            nodeCache = p128->unk220;
+        Struct_1402cbf50_p128* cellWorldSpace = (Struct_1402cbf50_p128*)this->worldSpace;
+        if (cellWorldSpace)
+            nodeCache = cellWorldSpace->unk220;
     }
     this->loadedData->encounterZone = nodeCache;
 }
 
 // sub_1402d39c0  name: TESObjectCELL::~TESObjectCELL  // src: COMMONLIB (vtable slot 0x0: ~TESObjectCELL() override)
 // sub_1402d39c0: call sub_1402b7f10(this); if (flag & 1) sub_1415a743c(this, 0x148); return this
-TESObjectCELL* TESObjectCELL::DeletingDtor(unsigned int a2) {
+TESObjectCELL* TESObjectCELL::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402d39c0);
     this->ReleaseMembers();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         ((void (*)(void*, unsigned int))operator_delete_sized)(this, 0x148);
     return this;
 }

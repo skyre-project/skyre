@@ -928,6 +928,7 @@ unsigned int BGSScene::Load_1403a68d0(TESFile* mod /* src: COMMONLIB (vtable Loa
 }
 
 // sub_1403a6e30  name: BGSScene::InitItemImpl  // src: COMMONLIB (vtable slot 0x13: void InitItemImpl() override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403a6e30: resolves parent form, updates child arrays, or cleans up on failure
 void BGSScene::InitItemImpl() {
     SKD_FN(1403a6e30);
@@ -936,8 +937,8 @@ void BGSScene::InitItemImpl() {
 
     // parent form id taken from the low dword of the parentQuest slot
     unsigned int parentFormID = (unsigned long long)this->parentQuest;  // src: GUESS (medium)
-    TESFile* v3 = TESForm_GetFile(this, -1);
-    TESForm_AddCompileIndex(&parentFormID, v3);
+    TESFile* parentFile = TESForm_GetFile(this, -1);
+    TESForm_AddCompileIndex(&parentFormID, parentFile);
     TESQuest* parentForm = (TESQuest*)TESForm_GetFormByNumericID(parentFormID);  // src: GUESS (medium)
 
     if (parentForm && parentForm->formType == 0x4D) {
@@ -1020,16 +1021,16 @@ void BGSScene::InitItemImpl() {
         }
     } else {
         for (unsigned int j = 0; j < this->phases.size; ++j) {
-            BGSScene* v16 = (BGSScene*)(((char**)this->phases.data)[j]);
-            if (v16) {
-                v16->ClearLists();
-                operator_delete_sized(v16, 0x18);
+            BGSScene* phaseScene = (BGSScene*)(((char**)this->phases.data)[j]);
+            if (phaseScene) {
+                phaseScene->ClearLists();
+                operator_delete_sized(phaseScene, 0x18);
             }
         }
         for (unsigned int k = 0; k < this->actions.size; ++k) {
-            char* v18 = ((char**)this->actions.data)[k];
-            if (v18) {
-                ((PolymorphicObject*)v18)->DeletingDtor(1);
+            char* actionPtr = ((char**)this->actions.data)[k];
+            if (actionPtr) {
+                ((PolymorphicObject*)actionPtr)->DeletingDtor(1);
             }
         }
         if (this->phases.data) {
@@ -1306,13 +1307,13 @@ char BGSScene::CanActorsRunScene() {
 
 // sub_1403a8060  name: BGSScene::SetSceneActive  // src: LE_MAP (?SetSceneActive@BGSScene@@QAEX_N@Z, matched within its source file (tools: small pool), confidence: medium: score 11.2, gap 4.4)
 // sub_1403a8060 -- scene-results callback register/teardown toggle on a menu object
-void BGSScene::SetSceneActive(char enable /* src: GUESS (high) */, BGSScene* arg2 /* src: GUESS (low) */, TESQuest* quest /* src: GUESS (low) */) {
+void BGSScene::SetSceneActive(char enable /* src: GUESS (high) */, BGSScene* otherScene /* src: GUESS (low) */, TESQuest* quest /* src: GUESS (low) */) {
     SKD_FN(1403a8060);
     BGSScene* bytes = this;  // src: GUESS (low) byte view of this for raw field offsets
     if (*(char*)&bytes->isPlaying == 0) {
         if (enable != 0) {
             void** vt = *(void***)this;  // src: GUESS (low) object vtable pointer
-            ((void (*)(void*, unsigned int, unsigned long long, unsigned long long, unsigned long long))((const TESForm_vtbl*)vt)->AddChange)(this, 0x80000000u, (unsigned long long)arg2, (unsigned long long)quest, 0xfffffffffffffffeull);  // class: RECORDED (receiver seen in the original game)
+            ((void (*)(void*, unsigned int, unsigned long long, unsigned long long, unsigned long long))((const TESForm_vtbl*)vt)->AddChange)(this, 0x80000000u, (unsigned long long)otherScene, (unsigned long long)quest, 0xfffffffffffffffeull);  // class: RECORDED (receiver seen in the original game)
             *(char*)&bytes->isPlaying = enable;
         }
         return;
@@ -1395,12 +1396,13 @@ void BGSScene::SetSceneActive(char enable /* src: GUESS (high) */, BGSScene* arg
 }
 
 // sub_1403a8320  name: BGSScene::ForceSceneStart  // src: FO4_PDB (?ForceSceneStart@BGSScene@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 13.5, gap 8.9)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1403a8320: per-entry release loop, then allocate+register SceneResultsCallBack and run id visitor.
 long long BGSScene::ForceSceneStart() {
     SKD_FN(1403a8320);
     BGSScene* self = this;
     unsigned idx;  // src: GUESS (high)
-    unsigned long long v19;
+    unsigned long long handleStorage;
     char* smartPtr;  // src: GUESS (medium)
     Struct_1403a8320_refObj* refObj;  // src: GUESS (medium)
     BGSScene* child;  // src: GUESS (low)
@@ -1410,31 +1412,31 @@ long long BGSScene::ForceSceneStart() {
     long long result;
     unsigned* entries;  // src: GUESS (medium)
     unsigned* entriesEnd;  // src: GUESS (medium)
-    // splitlocal_fix: retail stack record rsp+0x28..0x38 {v14 +0x0, v15 +0x8, v16 +0xc} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x28..0x38 {callbackHolder +0x0, eventFormId +0x8, eventKind +0xc} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v14[0x8 + 0x10];
     using slf_v14_t0 = char*;
-    slf_v14_t0& v14 = *reinterpret_cast<slf_v14_t0*>(slf_v14 + 0x8 + 0x0);
-    static_assert(sizeof(slf_v14_t0) <= 0x8, "splitlocal_fix: v14 overruns its retail slot");
+    slf_v14_t0& callbackHolder = *reinterpret_cast<slf_v14_t0*>(slf_v14 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v14_t0) <= 0x8, "splitlocal_fix: callbackHolder overruns its retail slot");
     using slf_v14_t1 = int;
-    slf_v14_t1& v15 = *reinterpret_cast<slf_v14_t1*>(slf_v14 + 0x8 + 0x8);
-    static_assert(sizeof(slf_v14_t1) <= 0x4, "splitlocal_fix: v15 overruns its retail slot");
+    slf_v14_t1& eventFormId = *reinterpret_cast<slf_v14_t1*>(slf_v14 + 0x8 + 0x8);
+    static_assert(sizeof(slf_v14_t1) <= 0x4, "splitlocal_fix: eventFormId overruns its retail slot");
     using slf_v14_t2 = int;
-    slf_v14_t2& v16 = *reinterpret_cast<slf_v14_t2*>(slf_v14 + 0x8 + 0xc);
-    static_assert(sizeof(slf_v14_t2) <= 0x4, "splitlocal_fix: v16 overruns its retail slot");
-    // splitlocal_fix: retail stack record rsp+0x38..0x41 {v17 +0x0, v18 +0x8} as ONE object (were separate locals)
+    slf_v14_t2& eventKind = *reinterpret_cast<slf_v14_t2*>(slf_v14 + 0x8 + 0xc);
+    static_assert(sizeof(slf_v14_t2) <= 0x4, "splitlocal_fix: eventKind overruns its retail slot");
+    // splitlocal_fix: retail stack record rsp+0x38..0x41 {sceneHolder +0x0, sceneFlag +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v17[0x8 + 0x10];
     using slf_v17_t0 = char*;
-    slf_v17_t0& v17 = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x8 + 0x0);
-    static_assert(sizeof(slf_v17_t0) <= 0x8, "splitlocal_fix: v17 overruns its retail slot");
+    slf_v17_t0& sceneHolder = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v17_t0) <= 0x8, "splitlocal_fix: sceneHolder overruns its retail slot");
     using slf_v17_t1 = char;
-    slf_v17_t1& v18 = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x8 + 0x8);
-    static_assert(sizeof(slf_v17_t1) <= 0x1, "splitlocal_fix: v18 overruns its retail slot");
+    slf_v17_t1& sceneFlag = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x8 + 0x8);
+    static_assert(sizeof(slf_v17_t1) <= 0x1, "splitlocal_fix: sceneFlag overruns its retail slot");
     int selfId;  // src: GUESS (low)
     unsigned* refHandle;  // src: GUESS (medium)
-    unsigned long long u3, u4;
+    unsigned long long pendingScene, u4;
 
     for (idx = 0; idx < this->actors.size; ++idx) {
-        refHandle = this->parentQuest->GetAliasedRef((unsigned*)&v19, ((unsigned*)this->actors.data)[(size_t)idx]);
+        refHandle = this->parentQuest->GetAliasedRef((unsigned*)&handleStorage, ((unsigned*)this->actors.data)[(size_t)idx]);
         smartPtr = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(refHandle, &smartPtr);
         refObj = (Struct_1403a8320_refObj*)smartPtr;
@@ -1442,7 +1444,7 @@ long long BGSScene::ForceSceneStart() {
             child = (BGSScene*)(*(char* (**)(char*))(*(char**)refObj + 0x250))((char*)refObj);
             if (child) {
                 if (child->isPlaying)
-                    child->SetSceneActive(0, (BGSScene*)u3, (TESQuest*)u4);
+                    child->SetSceneActive(0, (BGSScene*)pendingScene, (TESQuest*)u4);
                 (*(void (**)(char*, int))(*(char**)refObj + 0x258))((char*)refObj, 0);
             }
         }
@@ -1459,7 +1461,7 @@ long long BGSScene::ForceSceneStart() {
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     callback = (_A0x01a9fa1f__SceneResultsCallBack*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
-    v14 = (char*)callback;
+    callbackHolder = (char*)callback;
     if (callback) {
         selfId = this->formID;
         callback->_refCount = 0;
@@ -1472,23 +1474,23 @@ long long BGSScene::ForceSceneStart() {
         _InterlockedIncrement((volatile long*)&callback->_refCount);
     selfId = this->formID;
     singleton = (Struct_1403a8320_singleton*)ScriptEventSourceHolder::GetSingleton();
-    v14 = (char*)callback;
+    callbackHolder = (char*)callback;
     if (callback)
         _InterlockedIncrement((volatile long*)&callback->_refCount);
-    v15 = selfId;
-    v16 = 0;
-    ListenerList_Dispatch((long long)&singleton->unkC08, (void**)&v14);
-    listener = (char**)v14;
-    if (v14 && _InterlockedExchangeAdd((volatile long*)(v14 + 8), -1) == 1)
+    eventFormId = selfId;
+    eventKind = 0;
+    ListenerList_Dispatch((long long)&singleton->unkC08, (void**)&callbackHolder);
+    listener = (char**)callbackHolder;
+    if (callbackHolder && _InterlockedExchangeAdd((volatile long*)(callbackHolder + 8), -1) == 1)
         ((PolymorphicObject*)listener)->DeletingDtor(1);
     this->startPhase = 0;
-    v18 = 1;
-    v17 = (char*)self;
+    sceneFlag = 1;
+    sceneHolder = (char*)self;
     result = this->actors.size;
     if ((unsigned)result) {
         entries = (unsigned*)this->actors.data;
         for (entriesEnd = &entries[result]; entries != entriesEnd; ++entries) {
-            result = BGSScene_AddorRemoveSceneOnActors(&v17, *entries);
+            result = BGSScene_AddorRemoveSceneOnActors(&sceneHolder, *entries);
             if ((int)result != 1)
                 break;
         }
@@ -1502,6 +1504,7 @@ long long BGSScene::ForceSceneStart() {
 }
 
 // sub_1403a8540  name: BGSScene::SetSceneRandomDialoguePack  // src: LE_MAP (?SetSceneRandomDialoguePack@BGSScene@@QAEXXZ, matched by unique string " %s is trying to start a random scene %s")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403a8540: evaluates and starts a random scene between two actor references
 void BGSScene::UpdateRandomScene() {
     SKD_FN(1403a8540);
@@ -1577,8 +1580,8 @@ void BGSScene::UpdateRandomScene() {
         }
 
         if (lockedActorB) {
-            AIProcess* ai1 = (AIProcess*)actorA->unkF8;
-            if (ai1 && actorB->unkF8 && ai1->ComputeCanInitiateDialogueWithNPC((Actor*)actorB, (Actor*)actorA, 0)) {
+            AIProcess* actorAi = (AIProcess*)actorA->unkF8;
+            if (actorAi && actorB->unkF8 && actorAi->ComputeCanInitiateDialogueWithNPC((Actor*)actorB, (Actor*)actorA, 0)) {
                 Opaque_1403a8540_aiCheck* aiCheck = (Opaque_1403a8540_aiCheck*)actorA->unkF8;  // src: GUESS (medium)
                 if (aiCheck && sub_1406f7280((char*)aiCheck)) {
                     ((Actor*)actorA)->InitiateDialogue((Actor*)actorB, nullptr, nullptr);
@@ -1847,10 +1850,10 @@ void BGSScene::ForEachAction(unsigned char flag /* src: GUESS (medium) */) {
 
 // sub_1403aa560  name: BGSScene::~BGSScene  // src: COMMONLIB (vtable slot 0x0: ~BGSScene() override)
 // sub_1403aa560: calls sub_1403a6100((BGSScene*)this); if (flags & 1) sub_1415a743c(this, 0xc8); returns this
-long long BGSScene::DeletingDtor(unsigned int a2) {
+long long BGSScene::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1403aa560);
     this->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0xc8);
     return ((long long)this);
 }
@@ -1910,14 +1913,14 @@ int BGSScene::RestartActiveActionForAlias(unsigned key) {
 }
 
 // sub_1403a8980  name: BGSScene::PostEvent  // src: GUESS (confidence: low) (packs self, 64-bit payload and 32-bit code into a record, forwards to sub-object +0x80)
-// sub_1403a8980: packs (param_1, param_2, param_3) into a 24-byte record on the
+// sub_1403a8980: packs (param_1, eventActor, eventKind) into a 24-byte record on the
 // stack and forwards it to sub_1403aa190 on the sub-object at +0x80.
-void BGSScene::PostEvent(Actor* param_2, unsigned int param_3) {
+void BGSScene::PostEvent(Actor* eventActor /* src: GUESS (medium) */, unsigned int eventKind /* src: GUESS (medium) */) {
     SKD_FN(1403a8980);
     Rec24 local;
     local.a = (long long)this;
-    local.b = (unsigned long long)param_2;
-    local.c = param_3;
+    local.b = (unsigned long long)eventActor;
+    local.c = eventKind;
     CalculateDialogueActionPlayerFOVFunctor_call((void*)&this->actions.data, &local);
 }
 
@@ -1977,6 +1980,7 @@ bool BGSScene::LoadFromFile(void* file__p) {
 }
 
 // sub_1403a6420  name: BGSScene::RemoveActorAlias  // src: FO4_PDB (?RemoveActorAlias@BGSScene@@QEAAXI@Z, best candidate within its source file (tools: small pool), confidence: medium: score 11.4, 2.1 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void BGSScene::RemoveActorAlias(int value /* src: GUESS (medium) */) {
     SKD_FN(1403a6420);
     Struct_1403a6420_self* self = (Struct_1403a6420_self*)this;
@@ -2004,20 +2008,20 @@ void BGSScene::RemoveActorAlias(int value /* src: GUESS (medium) */) {
                 ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->unk48, arr, found, next, count - found - 1, 4);
                 --self->unk48;
             }
-            int c2 = self->unk60;  // src: GUESS (medium)
-            char* b2 = (char*)self->unk50;  // src: GUESS (medium)
-            if (c2 == 1) {
-                if (b2) self->unk60 = 0;
+            int secondaryCount = self->unk60;  // src: GUESS (medium)
+            char* secondaryArray = (char*)self->unk50;  // src: GUESS (medium)
+            if (secondaryCount == 1) {
+                if (secondaryArray) self->unk60 = 0;
             } else {
-                ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->unk60, b2, found, next, c2 - found - 1, 4);
+                ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->unk60, secondaryArray, found, next, secondaryCount - found - 1, 4);
                 --self->unk60;
             }
-            int c3 = self->unk78;  // src: GUESS (medium)
-            char* b3 = (char*)self->unk68;  // src: GUESS (medium)
-            if (c3 == 1) {
-                if (b3) self->unk78 = 0;
+            int tertiaryCount = self->unk78;  // src: GUESS (medium)
+            char* tertiaryArray = (char*)self->unk68;  // src: GUESS (medium)
+            if (tertiaryCount == 1) {
+                if (tertiaryArray) self->unk78 = 0;
             } else {
-                ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->unk78, b3, found, next, c3 - found - 1, 4);
+                ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->unk78, tertiaryArray, found, next, tertiaryCount - found - 1, 4);
                 --self->unk78;
             }
         }

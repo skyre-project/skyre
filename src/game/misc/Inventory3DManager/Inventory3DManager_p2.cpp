@@ -220,6 +220,7 @@ struct PtrGuard {
 }
 
 // sub_14093e720  name: Inventory3DManager::AddLoadedModel  // src: LE_MAP (?AddLoadedModel@Inventory3DManager@@IAEXPAVTESForm@@PAVTESBoundObject@@AAV?$NiPointer@VNiAVObject@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14093e720: initializes a node's transform/flags and appends a ref-counted entry into a 7-element ring/array
 void Inventory3DManager::AddLoadedModel(TESForm* src /* src: GUESS (low) */, TESForm* param3 /* src: GUESS (low) */, void** nodeSlot /* src: GUESS (medium) */) {
     SKD_FN(14093e720);
@@ -238,10 +239,10 @@ void Inventory3DManager::AddLoadedModel(TESForm* src /* src: GUESS (low) */, TES
     }
 
     NiAVObject* nodeObj = (NiAVObject*)*nodeSlot;  // src: GUESS (medium)
-    Vec3 v23;  // src: GUESS (low)
-    v23.x = 0.0f;
-    *(int*)&v23.y = 0;
-    NiAVObject_Update(nodeObj, &v23);
+    Vec3 zeroOffset;  // src: GUESS (low)
+    zeroOffset.x = 0.0f;
+    *(int*)&zeroOffset.y = 0;
+    NiAVObject_Update(nodeObj, &zeroOffset);
 
     unsigned short* extra = (unsigned short*)NiObjectNET_GetExtraData((char*)*nodeSlot, &g_strINV);  // src: GUESS (medium)
     if (extra) {
@@ -486,6 +487,7 @@ void Inventory3DManager::UpdateZoom() {
 }
 
 // sub_14093f1c0  name: Inventory3DManager::RotateModel  // src: FO4_PDB (?RotateModel@Inventory3DManager@@QEAAXAEBVNiPoint2@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14093f1c0: applies a pivoted rotation to the top entry's node transform and notifies the manager
 void Inventory3DManager::RotateModel(float* angles /* src: GUESS (medium) */) {
     SKD_FN(14093f1c0);
@@ -552,20 +554,20 @@ void Inventory3DManager::RotateModel(float* angles /* src: GUESS (medium) */) {
     NiTransform out1;  // src: GUESS (low) scratch output of matrix multiply
     NiTransform out2;  // src: GUESS (low) scratch output of matrix multiply
     NiTransform out3;  // src: GUESS (low) scratch output of matrix multiply
-    float* r1 = NiTransform_times((float*)&tPos, (float*)&out1, (float*)&tRot);  // src: GUESS (low)
-    float* r2 = NiTransform_times(r1, (float*)&out2, (float*)&tNeg);  // src: GUESS (low)
-    float* r3 = NiTransform_times(r2, (float*)&out3, (float*)&tCur);  // src: GUESS (low)
+    float* pivotedRot = NiTransform_times((float*)&tPos, (float*)&out1, (float*)&tRot);  // src: GUESS (low)
+    float* unpivotedRot = NiTransform_times(pivotedRot, (float*)&out2, (float*)&tNeg);  // src: GUESS (low)
+    float* composedXform = NiTransform_times(unpivotedRot, (float*)&out3, (float*)&tCur);  // src: GUESS (low)
 
-    __m128 row0 = _mm_loadu_ps(r3);  // src: GUESS (low)
+    __m128 row0 = _mm_loadu_ps(composedXform);  // src: GUESS (low)
     _mm_storeu_ps(&tCur.rot[0], row0);
-    __m128 row1 = _mm_loadu_ps(r3 + 4);  // src: GUESS (low)
+    __m128 row1 = _mm_loadu_ps(composedXform + 4);  // src: GUESS (low)
     _mm_storeu_ps(&tCur.rot[4], row1);
-    uint32_t row2 = ((Struct_14093f1c0_r3*)r3)->unk20;  // src: GUESS (low)
+    uint32_t row2 = ((Struct_14093f1c0_r3*)composedXform)->unk20;  // src: GUESS (low)
     *(uint32_t*)&tCur.rot[8] = row2;
 
-    float nz = node->unk74 + r3[11];  // src: GUESS (medium)
-    float ny = node->unk70 + r3[10];  // src: GUESS (medium)
-    float nx = node->unk6C + r3[9];  // src: GUESS (medium)
+    float nz = node->unk74 + composedXform[11];  // src: GUESS (medium)
+    float ny = node->unk70 + composedXform[10];  // src: GUESS (medium)
+    float nx = node->unk6C + composedXform[9];  // src: GUESS (medium)
     node->unk6C = nx;
     node->unk70 = ny;
     node->unk74 = nz;

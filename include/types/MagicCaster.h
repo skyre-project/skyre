@@ -118,18 +118,18 @@ struct MagicCaster {
     SKD_METHOD void SetCurrentSpell(SpellItem* target /* src: GUESS (medium) */); // sub_1405cd200
     SKD_METHOD void FinishCast();                       // sub_1405cd6b0
     SKD_METHOD void SendCastingDetectionEvent(SpellItem* target /* src: GUESS (medium) */); // sub_1405cdf50
-    SKD_METHOD long long FindPickTarget(long long a2, void* a3, void* a4); // sub_1405cef10
+    SKD_METHOD long long FindPickTarget(long long outPos /* src: GUESS (medium) */, void* outCell /* src: GUESS (medium) */, void* rayInput /* src: GUESS (medium) */); // sub_1405cef10
     SKD_METHOD long long FindPickTarget(bool useCrosshair /* src: GUESS (medium) */, float rangeScale /* src: GUESS (medium) */, float* outPos /* src: GUESS (high) */, char** outCell /* src: GUESS (high) */, PickRayRequest* rayInput /* src: GUESS (high) */); // sub_1405cefc0
     SKD_METHOD MagicCaster* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405d0240
     SKD_METHOD void* FindTargets(TESObjectREFR* sourceObj /* src: GUESS (low) */, Projectile* projectile /* src: GUESS (medium) */);                // sub_1405cbd40
     SKD_METHOD void ExplodeActor(void** avOwner /* src: GUESS (low) */, float* offset /* src: GUESS (low) */, Effect* source /* src: GUESS (low) */);                 // sub_1405ccbf0
-    SKD_METHOD void ApplyKnockbackImpulse(void* obj__p, float* pt, Effect* p4, float arg5); // sub_1405cccf0
+    SKD_METHOD void ApplyKnockbackImpulse(void* obj__p, float* pt, Effect* effect /* src: GUESS (low) */, float strength /* src: GUESS (low) */); // sub_1405cccf0
     SKD_METHOD bool CheckWillKill(Actor* node, SpellItem* other);             // sub_1405ccf00
     static SKD_METHOD void* GetMagicCasterByNumericID(unsigned key /* src: GUESS (medium) */); // sub_1405cd1b0
     static SKD_METHOD bool RunExplosionLOSPick(float* arLocation /* name src: FO4_PDB */, TESObjectREFR* apTarget /* name src: FO4_PDB */); // sub_1405cdc40
     SKD_METHOD void FindExplosionTargets(void* buffer__p, void* target /* src: GUESS (medium) */, float radius /* src: GUESS (low) */, bool scaleRadius /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (medium) */); // sub_1405cf7d0
     SKD_METHOD bool FindTargets(float eff, unsigned* outCount, char* extra, char a5, char a6); // sub_1405caca0
-    SKD_METHOD bool CastSpell(MagicItem* spell /* src: GUESS (medium) */, Actor* param_3, unsigned char param_4);   // sub_1405ca260
+    SKD_METHOD bool CastSpell(MagicItem* spell /* src: GUESS (medium) */, Actor* target /* src: GUESS (medium) */, unsigned char flags /* src: GUESS (medium) */);   // sub_1405ca260
     SKD_METHOD void CastWornEnchantment(MagicItem* spell /* src: GUESS (medium) */, TESObjectARMO* findArg3 /* src: GUESS (low) */, unsigned char findArg4 /* src: GUESS (low) */);       // sub_1405ca5e0
     SKD_METHOD bool ReleaseCast(TESBoundObject* a, char b);  // sub_1405ca880
     SKD_METHOD void FindTargets(float* targetPos /* src: GUESS (low) */, Projectile* projectile /* src: GUESS (medium) */, TESObjectREFR* targetRef /* src: GUESS (medium) */, float powerIn /* src: GUESS (low) */, float areaIn /* src: GUESS (low) */, char scaleAreaIn /* src: GUESS (low) */, char extraFlagIn /* src: GUESS (low) */);           // sub_1405cbd90

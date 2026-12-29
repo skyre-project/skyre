@@ -22,6 +22,7 @@ struct Tab {
     Ent* ents;
 };
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140632630(Tab* table /* src: GUESS (high) */) {
     unsigned oldCap = table->cap;  // src: GUESS (low)
     Ent* old = table->ents;
@@ -70,9 +71,9 @@ extern "C" void sub_140632630(Tab* table /* src: GUESS (high) */) {
                             } while (fe == 0);
                             table->freeCnt--;
                         }
-                        unsigned h2;
-                        BSCRC32_CRC_4Bytes(&h2, slot->key);
-                        Ent* home = &tab[(table->cap - 1) & h2];
+                        unsigned homeHash;
+                        BSCRC32_CRC_4Bytes(&homeHash, slot->key);
+                        Ent* home = &tab[(table->cap - 1) & homeHash];
                         if (slot == home) {
                             if (fe == 0) {
                                 *_errno() = 0x16;

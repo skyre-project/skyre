@@ -741,6 +741,7 @@ void HitData::InitializeExplosionData(TESObjectREFR* refA /* src: GUESS (low) */
 }
 
 // sub_1407f09d0  name: HitData::ReduceDamage  // src: LE_MAP (?ReduceDamage@HitData@@AAEX_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1407f09d0 -- HitData damage mitigation for the target actor (+0x1c handle; aggressor
 // +0x18, source projectile/ref +0x20, weapon +0x30).
 void HitData::ReduceDamage(bool skipBlock) {
@@ -760,14 +761,14 @@ void HitData::ReduceDamage(bool skipBlock) {
     float reductionCap = fMaxArmorRating * 0.01f;  // src: GUESS (medium) cap on reduction
     if (!(reduction < reductionCap)) reduction = reductionCap;
     TESObjectWEAP* weapon = this->weapon;  // src: GUESS (medium) weapon at +0x30
-    float r60;
+    float resistedDamage;
     if (weapon && (char*)weapon != pUnarmed) {
-        r60 = sub_14041f040(this->totalDamage, reduction);
+        resistedDamage = sub_14041f040(this->totalDamage, reduction);
         weapon = this->weapon;
     } else {
-        r60 = 0.0f;
+        resistedDamage = 0.0f;
     }
-    this->resistedPhysicalDamage = r60;
+    this->resistedPhysicalDamage = resistedDamage;
     this->totalDamage = (1.0f - reduction) * this->totalDamage;
     if (weapon && (int)weapon->weaponData.resistance != -1) {
         float r = AV((char*)t, weapon->weaponData.resistance);
@@ -811,10 +812,10 @@ void HitData::ReduceDamage(bool skipBlock) {
                 } else {
                     base = 0.0f;
                 }
-                bool f82 = ((unsigned char*)&this->flags)[2] & 1;
+                bool staggerFlag = ((unsigned char*)&this->flags)[2] & 1;
                 float blk = AV((char*)t, 0x42);
                 float sta = AV((char*)t, 9);
-                *blockAmount = CombatFormulas_CalcBlock(base, sta, blk, timed, bashOnly, f82);
+                *blockAmount = CombatFormulas_CalcBlock(base, sta, blk, timed, bashOnly, staggerFlag);
             }
             BGSEntryPoint_HandleEntryPoint(0x27, t, blockAmount);
             float mx = fPlayerMaxResistance * 0.01f;

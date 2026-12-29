@@ -166,13 +166,13 @@ void BSWindModifier::SetWind(float scale /* src: GUESS (medium) */, float angle 
 
 // sub_140fd8e40  name: BSWindModifier::Update  // src: COMMONLIB (vtable slot 0x25: bool Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation) override)
 // Updates particle positions in an array using a scaled global direction vector.
-bool BSWindModifier::Update_140fd8e40(float a2, NiPSysData* particleData) {
+bool BSWindModifier::Update_140fd8e40(float currentTime /* src: GUESS (medium) */, NiPSysData* particleData) {
     SKD_FN(140fd8e40);  // src: GUESS (confidence: medium) (read off the code: this -> BSWindModifier)
     uint16_t count = particleData->active;
     if (count != 0) {
         float* ptr = *(float**)&particleData->particleInfo;
         for (uint32_t i = count; i != 0; --i, ptr += 8) {
-            float dt = a2 - ptr[5];
+            float dt = currentTime - ptr[5];
             float clamped = (dt < 0.0f) ? 0.0f : dt;
             float scale = clamped * this->strength;
             float dx = g_BSWindModifier_float * scale + ptr[0];

@@ -37,16 +37,17 @@ struct LockGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1407702e0(BSTEventSource* self /* src: GUESS (medium) */, Opaque_14073e0c0_arg* target /* src: GUESS (medium) */) {
     unsigned int foundIdx1;  // src: GUESS (medium)
     unsigned int count1;  // src: GUESS (medium)
-    unsigned int i1;  // src: GUESS (medium)
+    unsigned int registerIndex;  // src: GUESS (medium)
     unsigned int foundIdx2;  // src: GUESS (medium)
     unsigned int count2;  // src: GUESS (medium)
-    unsigned int i2;  // src: GUESS (medium)
+    unsigned int sinkIndex;  // src: GUESS (medium)
     unsigned int foundIdx3;  // src: GUESS (medium)
     unsigned int count3;  // src: GUESS (medium)
-    unsigned int i3;  // src: GUESS (medium)
+    unsigned int unregisterIndex;  // src: GUESS (medium)
     int shift;  // src: GUESS (medium)
     BSTEventSource* base;  // src: GUESS (medium)
     if (!target)
@@ -58,12 +59,12 @@ extern "C" void sub_1407702e0(BSTEventSource* self /* src: GUESS (medium) */, Op
         base = (BSTEventSource*)&self->pendingRegisters;
         foundIdx1 = 0xFFFFFFFF;
         count1 = self->pendingRegisters.size;
-        i1 = 0;
+        registerIndex = 0;
         if (count1) {
             while (foundIdx1 == 0xFFFFFFFF) {
-                if (((void**)base->sinks.data)[(size_t)i1] == target)
-                    foundIdx1 = i1;
-                if (++i1 >= count1) {
+                if (((void**)base->sinks.data)[(size_t)registerIndex] == target)
+                    foundIdx1 = registerIndex;
+                if (++registerIndex >= count1) {
                     if (foundIdx1 != 0xFFFFFFFF)
                         goto L18;
                     goto L17;
@@ -74,12 +75,12 @@ extern "C" void sub_1407702e0(BSTEventSource* self /* src: GUESS (medium) */, Op
     } else {
         foundIdx2 = 0xFFFFFFFF;
         count2 = self->sinks.size;
-        i2 = 0;
+        sinkIndex = 0;
         if (count2) {
             while (foundIdx2 == 0xFFFFFFFF) {
-                if (((void**)self->sinks.data)[(size_t)i2] == target)
-                    foundIdx2 = i2;
-                if (++i2 >= count2) {
+                if (((void**)self->sinks.data)[(size_t)sinkIndex] == target)
+                    foundIdx2 = sinkIndex;
+                if (++sinkIndex >= count2) {
                     if (foundIdx2 != 0xFFFFFFFF)
                         goto L18;
                     goto L16;
@@ -95,12 +96,12 @@ L17:
 L18:
     foundIdx3 = 0xFFFFFFFF;
     count3 = self->pendingUnregisters.size;
-    i3 = 0;
+    unregisterIndex = 0;
     if (count3) {
         while (foundIdx3 == 0xFFFFFFFF) {
-            if (((void**)self->pendingUnregisters.data)[(size_t)i3] == target)
-                foundIdx3 = i3;
-            if (++i3 >= count3) {
+            if (((void**)self->pendingUnregisters.data)[(size_t)unregisterIndex] == target)
+                foundIdx3 = unregisterIndex;
+            if (++unregisterIndex >= count3) {
                 if (foundIdx3 == 0xFFFFFFFF)
                     return;
                 break;

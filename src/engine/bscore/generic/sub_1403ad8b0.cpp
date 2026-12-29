@@ -8,22 +8,23 @@
 extern "C" bool REFREventCallbacks_IEventCallback_Load();  // 1402fe9c0
 extern "C" unsigned int BGSNumericIDIndex_func(void* p);  // 140632cc0
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char sub_1403ad8b0(_A0xa86607c4__ScenePhaseResultsCallBack* self /* src: GUESS (medium) */, BSStorage* src /* src: GUESS (medium) */) {
     bool enabled = REFREventCallbacks_IEventCallback_Load();  // src: GUESS (low)
-    // splitlocal_fix: retail stack record rsp+0x30..0x33 {v7 +0x0, v8 +0x2} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x30..0x33 {numericId +0x0, v8 +0x2} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v7[0x0 + 0x10];
     using slf_v7_t0 = short;
-    slf_v7_t0& v7 = *reinterpret_cast<slf_v7_t0*>(slf_v7 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v7_t0) <= 0x2, "splitlocal_fix: v7 overruns its retail slot");
+    slf_v7_t0& numericId = *reinterpret_cast<slf_v7_t0*>(slf_v7 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v7_t0) <= 0x2, "splitlocal_fix: numericId overruns its retail slot");
     using slf_v7_t1 = char;
     slf_v7_t1& v8 = *reinterpret_cast<slf_v7_t1*>(slf_v7 + 0x0 + 0x2);
     static_assert(sizeof(slf_v7_t1) <= 0x1, "splitlocal_fix: v8 overruns its retail slot");
-    v7 = 0;
+    numericId = 0;
     v8 = 0;
     unsigned int value;  // src: GUESS (low)
-    // vfunc slot 0x20 on src: first call reads a field into v7 (type 3), second reads a uint32 (type 4)
-    bool readOk = enabled && !((unsigned int (*)(void*, int, void*))(*(BSStorage_vtbl**)src)->Read)(src, 3, &v7);  // src: GUESS (low)
-    self->sceneFormID = BGSNumericIDIndex_func(&v7);
+    // vfunc slot 0x20 on src: first call reads a field into numericId (type 3), second reads a uint32 (type 4)
+    bool readOk = enabled && !((unsigned int (*)(void*, int, void*))(*(BSStorage_vtbl**)src)->Read)(src, 3, &numericId);  // src: GUESS (low)
+    self->sceneFormID = BGSNumericIDIndex_func(&numericId);
     if (!readOk || ((unsigned int (*)(void*, int, void*))(*(BSStorage_vtbl**)src)->Read)(src, 4, &value))
         return 0;
     self->phaseIndex = value;

@@ -36,17 +36,17 @@ extern "C" void* DAT_14219dec8;
 extern "C" void* DAT_1431dfb70;
 extern "C" unsigned DAT_14369a278;
 
-extern "C" char sub_14034e910(SCRIPT_PARAMETER* self /* src: GUESS (low) params buffer */, SCRIPT_FUNCTION__ScriptData* a2 /* src: GUESS (low) data buffer */, TESObjectREFR* a3 /* src: GUESS (medium) actor reference */, TESObjectREFR* a4 /* src: GUESS (low) passthrough */, Script* a5 /* src: GUESS (low) script */, ScriptLocals* a6 /* src: GUESS (low) script context */, double* a7 /* src: GUESS (low) unused */, int* a8 /* src: GUESS (medium) parse offset */) {
+extern "C" char sub_14034e910(SCRIPT_PARAMETER* self /* src: GUESS (low) params buffer */, SCRIPT_FUNCTION__ScriptData* scriptInfo /* src: GUESS (low) data buffer */, TESObjectREFR* targetRef /* src: GUESS (medium) actor reference */, TESObjectREFR* sourceRef /* src: GUESS (low) passthrough */, Script* activeScript /* src: GUESS (low) script */, ScriptLocals* locals /* src: GUESS (low) script context */, double* a7 /* src: GUESS (low) unused */, int* parseOffset /* src: GUESS (medium) parse offset */) {
     struct {
         int idx;
         float val;
     } avParam;  // src: GUESS (medium) parsed actor value index and amount
     avParam.idx = 0;
     avParam.val = 0.0f;
-    bool parsed = Script_ParseParameters((char*)self, (char*)a2, (unsigned*)a8, a3, (long long)a4, a5, (long long)a6, &avParam.idx, &avParam.val);  // src: GUESS (medium) parse result
+    bool parsed = Script_ParseParameters((char*)self, (char*)scriptInfo, (unsigned*)parseOffset, targetRef, (long long)sourceRef, activeScript, (long long)locals, &avParam.idx, &avParam.val);  // src: GUESS (medium) parse result
     if (!parsed)
         return 0;
-    Struct_14034e910_actor* actor = (Struct_14034e910_actor*)RTDynamicCast_a97da(a3, 0, desc_1420de278, desc_1420df628, 0);  // src: GUESS (medium) RTTI-cast Actor
+    Struct_14034e910_actor* actor = (Struct_14034e910_actor*)RTDynamicCast_a97da(targetRef, 0, desc_1420de278, desc_1420df628, 0);  // src: GUESS (medium) RTTI-cast Actor
     if (!actor)
         return 1;
     unsigned flags = *(unsigned*)((char*)((void**)g_ActorValueList_ctor_pTable)[(long long)avParam.idx + 1] + 0x60);  // src: GUESS (medium) actor value flags

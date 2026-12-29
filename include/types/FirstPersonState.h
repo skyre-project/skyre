@@ -83,8 +83,8 @@ struct FirstPersonState : public TESCameraState {
     SKD_METHOD void* LoadGame_1408f56a0(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */); // sub_1408f56a0
     SKD_METHOD void CalculatePitchOffsetMult(float selector /* src: GUESS (low) */); // sub_1408f5a40
     SKD_METHOD void InterpolateSmoothedValue();         // sub_1408f5c40
-    SKD_METHOD FirstPersonState* DeletingDtor(unsigned int a2);       // sub_1408fc570
-    SKD_METHOD unsigned long long InitializeNodes(NiAVObject* a2); // sub_1408f5370
+    SKD_METHOD FirstPersonState* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1408fc570
+    SKD_METHOD unsigned long long InitializeNodes(NiAVObject* sourceNode /* src: GUESS (medium) */); // sub_1408f5370
     SKD_METHOD float GetCameraPitchFromNode();          // sub_1408f55b0
     SKD_METHOD void Revert_1408f5740();                 // sub_1408f5740
     SKD_METHOD void UpdateSittingRotation();            // sub_1408f57c0

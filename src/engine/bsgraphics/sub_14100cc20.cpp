@@ -69,13 +69,13 @@ struct ScatterEntry {
 };
 }  // namespace
 
-extern "C" void sub_14100cc20(__int64 a1, const Opaque_14100cc20_a2* a2, int a3, const Opaque_14100cc20_a4* a4, unsigned int a5) {
+extern "C" void sub_14100cc20(__int64 bufferPool /* src: GUESS (medium) */, const Opaque_14100cc20_a2* vertices /* src: GUESS (medium) */, int vertexCount /* src: GUESS (medium) */, const Opaque_14100cc20_a4* indices /* src: GUESS (medium) */, unsigned int numIndices /* src: GUESS (medium) */) {
     unsigned int stride = 0x28;  // src: GUESS (high) 40-byte vertex stride
-    unsigned int vbSize = 0x28 * a3;  // src: GUESS (medium) vertex bytes
+    unsigned int vbSize = 0x28 * vertexCount;  // src: GUESS (medium) vertex bytes
     unsigned int offset = 0;  // src: GUESS (medium) buffer offset out-param
 
-    void* vbDst = (void*)AllocateDynamicBufferRange(a1, vbSize, &offset);  // src: GUESS (medium) mapped vertex buffer
-    crt_memcpy_s_0c240(vbDst, vbSize, a2, vbSize);
+    void* vbDst = (void*)AllocateDynamicBufferRange(bufferPool, vbSize, &offset);  // src: GUESS (medium) mapped vertex buffer
+    crt_memcpy_s_0c240(vbDst, vbSize, vertices, vbSize);
 
     void* ctx = BSGraphics_pContext;  // src: GUESS (medium) device context
     ((void(__fastcall*)(void*, void*, unsigned int))(*(const ID3D11DeviceContext_vtbl**)ctx)->Unmap)(  // class: GUESS (confidence: medium) (read, not recorded)
@@ -85,10 +85,10 @@ extern "C" void sub_14100cc20(__int64 a1, const Opaque_14100cc20_a2* a2, int a3,
     ((void(__fastcall*)(void*, unsigned int, unsigned int, void**, unsigned int*, unsigned int*))(*(const ID3D11DeviceContext_vtbl**)ctx)->IASetVertexBuffers)(  // class: GUESS (confidence: medium) (read, not recorded)
         ctx, 0, 1, &g_BSGraphics_DispatchCurrentTableEntry_data[g_AllocateDynamicBufferRange_index], &stride, &offset);
 
-    unsigned int indexCount = a5;  // src: GUESS (medium) index count
-    void* ibDst = (void*)AllocateDynamicBufferRange(a1, 2 * indexCount, &offset);  // src: GUESS (medium) mapped index buffer
+    unsigned int indexCount = numIndices;  // src: GUESS (medium) index count
+    void* ibDst = (void*)AllocateDynamicBufferRange(bufferPool, 2 * indexCount, &offset);  // src: GUESS (medium) mapped index buffer
     size_t ibSize = 2ULL * indexCount;  // src: GUESS (medium) 16-bit index bytes
-    crt_memcpy_s_0c240(ibDst, ibSize, a4, ibSize);
+    crt_memcpy_s_0c240(ibDst, ibSize, indices, ibSize);
 
     ctx = BSGraphics_pContext;
     ((void(__fastcall*)(void*, void*, unsigned int))(*(const ID3D11DeviceContext_vtbl**)ctx)->Unmap)(  // class: GUESS (confidence: medium) (read, not recorded)
@@ -146,11 +146,11 @@ extern "C" void sub_14100cc20(__int64 a1, const Opaque_14100cc20_a2* a2, int a3,
     ((void(__fastcall*)(void*, unsigned long long))(*(const ID3D11DeviceContext_vtbl**)ctx)->IASetInputLayout)(ctx, layout);  // class: GUESS (confidence: medium) (read, not recorded)
 
     unsigned long long key = ((Struct_14100cc20_DAT_1420cff48*)BSGraphics_pDefaultContext)->unk48 & g_BSGraphics_SetupRenderPass_qword;  // src: GUESS (medium) layout hash key
-    BSCRC32_CRC_8Bytes(&a5, key);  // CRC32Calculator::SizeOf64 (known name)
+    BSCRC32_CRC_8Bytes(&numIndices, key);  // CRC32Calculator::SizeOf64 (known name)
 
     ScatterEntry* table = (ScatterEntry*)g_BSGraphics_Renderer_pScatterEntry_2;  // src: GUESS (medium) hash bucket table
     if (table) {
-        ScatterEntry* entry = &table[a5 & (g_BSGraphics_Renderer_int_5 - 1)];
+        ScatterEntry* entry = &table[numIndices & (g_BSGraphics_Renderer_int_5 - 1)];
         if (entry->next) {
             ScatterEntry* end = (ScatterEntry*)g_BSGraphics_Renderer_pScatterEntry;  // src: GUESS (low) chain sentinel
             while (entry->key != key) {

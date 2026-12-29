@@ -133,10 +133,11 @@ void ImageSpaceEffectRefraction::Destruct() {
 }
 
 // sub_1415655b0  name: ImageSpaceEffectRefraction::Setup  // src: FNV_XBOX_PDB (vtable slot 0x2 of ImageSpaceEffectRefraction, by order between named slots)
-// sub_1415655b0: sibling of sub_14156a140 (pass-slot setup from the a2+0x28 source at +0x138, no 0x20 descriptor): installs the 0x80-byte target
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1415655b0: sibling of sub_14156a140 (pass-slot setup from the manager+0x28 source at +0x138, no 0x20 descriptor): installs the 0x80-byte target
 // object in slot 0 with (n-1)- and m-sized float buffers, then calls sub_141554f40(a1+0x90, 0xd) and clears byte DAT_143698b31.
 long long ImageSpaceEffectRefraction::Setup(char* a2__p /* src: GUESS (medium) */) {
-    ImageSpaceManager* a2 = (ImageSpaceManager*)a2__p;
+    ImageSpaceManager* manager = (ImageSpaceManager*)a2__p;
     SKD_FN(1415655b0);
     try {
         sub_141553df0(this, 1);
@@ -175,7 +176,7 @@ long long ImageSpaceEffectRefraction::Setup(char* a2__p /* src: GUESS (medium) *
             target = mem->Construct();
         else
             target = 0;
-        char* owner = ((Struct_1415655b0_data*)a2->effects.data)->unk138;  // src: GUESS (low)
+        char* owner = ((Struct_1415655b0_data*)manager->effects.data)->unk138;  // src: GUESS (low)
         Struct_1415655b0_ownerBase* ownerBase = (Struct_1415655b0_ownerBase*)(owner - 0x90);  // src: GUESS (low)
         if (!owner)
             ownerBase = 0;

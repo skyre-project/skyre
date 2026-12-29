@@ -265,6 +265,7 @@ void BSShaderUtil::GenerateModelSpaceFromWorldSpaceVector(const float* inVec /* 
 }
 
 // sub_141515570  name: BSShaderUtil::GenerateWorldSpaceProjectionFromWorldSpaceVector  // src: LE_MAP (?GenerateWorldSpaceProjectionFromWorldSpaceVector@BSShaderUtil@@SAXABVNiPoint3@@ABVNiTransform@@AAUD3DXMATRIX@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.0, gap 5.7)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141515570: builds two 4x4 matrices from a transform and multiplies them into a3
 // static
 void* BSShaderUtil::GenerateWorldSpaceProjectionFromWorldSpaceVector(const float* dir /* src: GUESS (medium) */, const float* xform /* src: GUESS (medium) */, void* out__p) {
@@ -294,52 +295,52 @@ void* BSShaderUtil::GenerateWorldSpaceProjectionFromWorldSpaceVector(const float
     rotMat.f[0] = tmp.rot[0];
     rotMat.v[3] = kVec4_0_0_0_1;
 
-    float m00 = scale * xform[0];
+    float scaledXx = scale * xform[0];
     tmp.scale = 1.0f;
     rotMat.f[2] = tmp.rot[6];
     rotMat.f[5] = tmp.rot[4];
-    scaleMat[0] = m00;
+    scaleMat[0] = scaledXx;
 
-    float m02 = scale * xform[6];
+    float scaledXz = scale * xform[6];
     rotMat.f[3] = 0.0f;
     rotMat.f[8] = tmp.rot[2];
     rotMat.f[10] = tmp.rot[8];
 
-    float m01 = scale * xform[3];
+    float scaledXy = scale * xform[3];
     rotMat.f[7] = 0.0f;
-    scaleMat[2] = m02;
+    scaleMat[2] = scaledXz;
 
-    float m11 = scale * xform[4];
+    float scaledYy = scale * xform[4];
     rotMat.f[11] = 0.0f;
-    scaleMat[1] = m01;
+    scaleMat[1] = scaledXy;
 
-    float m10 = scale * xform[1];
+    float scaledYx = scale * xform[1];
     scaleMat[3] = 0.0f;
-    scaleMat[5] = m11;
+    scaleMat[5] = scaledYy;
 
-    float m20 = scale * xform[2];
+    float scaledZx = scale * xform[2];
     scaleMat[7] = 0.0f;
-    scaleMat[4] = m10;
+    scaleMat[4] = scaledYx;
 
-    float m12 = scale * xform[7];
+    float scaledYz = scale * xform[7];
     scaleMat[11] = 0.0f;
-    scaleMat[8] = m20;
+    scaleMat[8] = scaledZx;
 
     float tx = xform[9];
-    scaleMat[6] = m12;
+    scaleMat[6] = scaledYz;
     float dx = tx - gx;
     tmp.pos[0] = gx;
 
-    float m21 = scale * xform[5];
+    float scaledZy = scale * xform[5];
     scaleMat[15] = 1.0f;
-    float m22 = scale * xform[8];
+    float scaledZz = scale * xform[8];
     float wx = dx + gx;
     tmp.pos[1] = gy;
-    scaleMat[9] = m21;
+    scaleMat[9] = scaledZy;
 
     float dy = xform[10] - gy;
     tmp.pos[2] = gz;
-    scaleMat[10] = m22;
+    scaleMat[10] = scaledZz;
     scaleMat[12] = wx;
 
     float dz = xform[11] - gz;

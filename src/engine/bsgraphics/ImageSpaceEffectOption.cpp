@@ -42,12 +42,12 @@ struct OptionTeardown_141552080 {
 // sub_141552080  name: ImageSpaceEffectOption::~ImageSpaceEffectOption  // src: COMMONLIB (vtable slot 0x0: ~ImageSpaceEffectOption() override)
 // sub_141552080: reset NiTArray<bool> vtable at +0x90, release +0x98 array, teardown; optional free (size 0xA8) on bit0.
 // body: MUDCRAB (bsshader/ImageSpaceEffectOption_1552080.cpp)
-ImageSpaceEffectOption* ImageSpaceEffectOption::DeletingDtor(unsigned int a2) noexcept {
+ImageSpaceEffectOption* ImageSpaceEffectOption::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) noexcept {
     SKD_FN(141552080);
     {
         OptionTeardown_141552080 teardown(this);
     }
-    if (a2 & 1)
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0xa8);
     return this;
 }

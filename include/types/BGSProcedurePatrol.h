@@ -73,11 +73,11 @@ struct BGSProcedurePatrol : public BGSProcedureTyped {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long InitExecState(Struct_1404792c0* ctx /* src: GUESS (low) */);       // sub_1404792c0
     SKD_METHOD int InitActorLocation(Struct_140479480* ctx /* src: GUESS (low) */, BGSVisitProceduresInitActorLocation* out /* src: GUESS (medium) */);      // sub_140479480
-    SKD_METHOD unsigned char InitActorAnimPose(Struct_140479550* a2);   // sub_140479550
+    SKD_METHOD unsigned char InitActorAnimPose(Struct_140479550* context /* src: GUESS (low) */);   // sub_140479550
     SKD_METHOD char Process(long long** args /* src: GUESS (low) */);       // sub_1404797c0
     SKD_METHOD void TravelingToNextRef(__int64** pkgData /* src: GUESS (low) */, bool forceFlag /* src: GUESS (low) */); // sub_14047a550
     SKD_METHOD void StartTravelToRefLow(char** ctx /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_14047ae70
-    SKD_METHOD float TravelingToNextRefLow(char** a2 /* src: GUESS (low) */, unsigned char mode /* src: GUESS (low) */, float timeBudget /* src: GUESS (medium) */); // sub_14047b250
+    SKD_METHOD float TravelingToNextRefLow(char** context /* src: GUESS (low) */, unsigned char mode /* src: GUESS (low) */, float timeBudget /* src: GUESS (medium) */); // sub_14047b250
     SKD_METHOD BGSProcedurePatrol* DeletingDtor(unsigned int flag /* src: GUESS (high) */);       // sub_14047c970
     SKD_METHOD void ProcessHigh(void*** arContext /* name src: FO4_PDB */); // sub_1404799e0
     SKD_METHOD void StartTravelToRef(Struct_1404797c0* pathCtx /* src: GUESS (medium) */, bool allowPartial /* src: GUESS (low) */, bool forceCheck /* src: GUESS (low) */); // sub_140479f20

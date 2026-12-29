@@ -85,12 +85,12 @@ struct NativeFunction2 {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NativeFunction2* Construct_1409fdbf0(const char* name /* src: GUESS (medium) */, const char* cls /* src: GUESS (medium) */, void* handler /* src: GUESS (medium) */, long long* vm /* src: GUESS (high) */); // sub_1409fdbf0
-    SKD_METHOD NativeFunction2* Construct_140a0beb0(const char* name /* src: GUESS (medium) */, const char* cls /* src: GUESS (medium) */, void* a4 /* src: GUESS (low) */); // sub_140a0beb0
+    SKD_METHOD NativeFunction2* Construct_140a0beb0(const char* name /* src: GUESS (medium) */, const char* cls /* src: GUESS (medium) */, void* callback /* src: GUESS (low) */); // sub_140a0beb0
     SKD_METHOD NativeFunction2* Construct_140a0bf60(const char* name /* src: GUESS (low) */, const char* cls /* src: GUESS (low) */, void* ownerData /* src: GUESS (low) stored at +0x50 */, void** slotArg /* src: GUESS (low) */); // sub_140a0bf60
     SKD_METHOD NativeFunction2* Construct_140a0c030(long long name /* src: GUESS (medium) */, long long cls /* src: GUESS (medium) */, long long ownerData /* src: GUESS (low) */, long long* argPtr /* src: GUESS (low) */); // sub_140a0c030
     SKD_METHOD NativeFunction2* Construct_140a15280(const char* funcName /* src: GUESS (medium) */, const char* className /* src: GUESS (medium) */, long long slotValue /* src: GUESS (low) */, void** objRef /* src: GUESS (medium) */); // sub_140a15280
     SKD_METHOD NativeFunction2* Construct_TESFaction(const char* name /* src: GUESS (high) */, const char* cls /* src: GUESS (medium) */, void* owner /* src: GUESS (low) */, long long* typeRef /* src: GUESS (low) */); // sub_140a36090
-    SKD_METHOD NativeFunction2* Construct_TESForm(const char* name /* src: GUESS (medium) */, const char* cls /* src: GUESS (medium) */, void* arg4 /* src: GUESS (low) */, void** refHolder /* src: GUESS (medium) */);   // sub_140a38e30
+    SKD_METHOD NativeFunction2* Construct_TESForm(const char* name /* src: GUESS (medium) */, const char* cls /* src: GUESS (medium) */, void* callback /* src: GUESS (low) */, void** refHolder /* src: GUESS (medium) */);   // sub_140a38e30
     SKD_METHOD NativeFunction2* Construct_140a5e330(const char* name /* src: GUESS (medium) */, const char* cls /* src: GUESS (medium) */, void* owner /* src: GUESS (low) */, long long* vm /* src: GUESS (medium) */); // sub_140a5e330
     SKD_METHOD NativeFunction2* DeletingDtor_Actor_UIntUInt(unsigned int flags /* src: GUESS (medium) */); // sub_140a0cef0
     SKD_METHOD NativeFunction2* DeletingDtor_Actor_FloatBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a0cf30
@@ -141,7 +141,7 @@ struct NativeFunction2 {
     __declspec(noinline) char MarshallAndDispatch_ActiveEffect_TESObjectREFRString_ToBool(int* lookupKey /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, unsigned long long* outResult /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */) throw(...); // sub_1409feb00
     SKD_METHOD NativeFunction2* DeletingDtor_BGSBaseAlias_TESObjectREFRString(unsigned int flags); // sub_140a154d0
     SKD_METHOD NativeFunction2* DeletingDtor_BGSBaseAlias_TESObjectREFRString_ToBool(unsigned int flags /* src: GUESS (low) */); // sub_140a15510
-    SKD_METHOD unsigned int MarshallAndDispatch_BGSBaseAlias_TESObjectREFRString(int* target /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */, unsigned argIdx /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, unsigned long long* in__p /* src: GUESS (medium) */); // sub_140a15c30
+    SKD_METHOD unsigned int MarshallAndDispatch_BGSBaseAlias_TESObjectREFRString(int* target /* src: GUESS (low) */, long long vm /* src: GUESS (low) */, unsigned argIdx /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, unsigned long long* stackFrame /* src: GUESS (medium) */); // sub_140a15c30
     __declspec(noinline) char MarshallAndDispatch_BGSBaseAlias_TESObjectREFRString_ToBool(int* lhs /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, void* outValue /* src: GUESS (medium) */, unsigned long long* chain__p /* src: GUESS (medium) */) throw(...); // sub_140a15db0
     SKD_METHOD NativeFunction2* DeletingDtor_Global_TESObjectREFRString(unsigned int freeMemory /* src: GUESS (high) */); // sub_140a21730
     SKD_METHOD NativeFunction2* DeletingDtor_TESForm_TESObjectREFRString(unsigned int flags); // sub_140a39140
@@ -162,7 +162,7 @@ struct NativeFunction2 {
     SKD_METHOD NativeFunction2* DeletingDtor_TESEffectShader(unsigned int flags /* src: GUESS (high) */); // sub_140a34380
     SKD_METHOD unsigned int MarshallAndDispatch_TESEffectShader(int* vm /* src: GUESS (medium) */, void* stackID_ptr /* src: GUESS (medium) */, unsigned int stackID /* src: GUESS (medium) */, unsigned long long* retVal /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */); // sub_140a34600
     SKD_METHOD NativeFunction2* DeletingDtor_TESImageSpaceModifier(unsigned int deleteFlag /* src: GUESS (high) */); // sub_140a3aa90
-    SKD_METHOD unsigned int MarshallAndDispatch_TESImageSpaceModifier(int* obj /* src: GUESS (medium) */, void* result /* src: GUESS (medium) */, unsigned int a4 /* src: GUESS (low) */, unsigned long long* outVariant /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */); // sub_140a3aeb0
+    SKD_METHOD unsigned int MarshallAndDispatch_TESImageSpaceModifier(int* obj /* src: GUESS (medium) */, void* result /* src: GUESS (medium) */, unsigned int stackId /* src: GUESS (low) */, unsigned long long* outVariant /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */); // sub_140a3aeb0
     SKD_METHOD NativeFunction2* DeletingDtor_TESObjectREFR_StringFloat(unsigned int flags); // sub_140a55710
     SKD_METHOD NativeFunction2* DeletingDtor_TESObjectREFR_ActorFloat(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140a55810
     SKD_METHOD unsigned int MarshallAndDispatch_TESObjectREFR_StringFloat(int* key /* src: GUESS (low) */, void* target /* src: GUESS (low) */, unsigned code /* src: GUESS (low) */, void* out /* src: GUESS (medium) */, void** argRef /* src: GUESS (medium) */); // sub_140a59b80

@@ -70,6 +70,7 @@ void CopyEntry_140314ff0(Entry* dst, const Entry* src) {
 }  // namespace
 
 // body: MUDCRAB (unmapped/support/FreeFunction_314ff0.cpp)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140314ff0(Table* self) {
     uint32_t oldCap = self->capacity;  // src: GUESS (medium) old bucket count
     Entry* oldTable = self->table;  // src: GUESS (medium) old bucket array
@@ -102,21 +103,21 @@ extern "C" void sub_140314ff0(Table* self) {
         while (oldCap) {
             --oldCap;
             if (cur->next) {
-                unsigned int h1;
-                BSCRC32_CRC_4Bytes(&h1, cur->key);
+                unsigned int hash;
+                BSCRC32_CRC_4Bytes(&hash, cur->key);
                 Entry* tbl = self->table;
                 if (tbl) {
                     uint32_t mask = self->capacity - 1;
-                    Entry* slot = &tbl[h1 & mask];
+                    Entry* slot = &tbl[hash & mask];
                     if (!slot->next) {
                         *slot = *cur;
                         slot->next = self->sentinel;
                         --self->freeCount;
                     } else {
                         Entry* freeSlot = GetNewEntry_140314ff0(self, tbl);
-                        unsigned int h2;
-                        BSCRC32_CRC_4Bytes(&h2, slot->key);
-                        Entry* head = &tbl[h2 & (self->capacity - 1)];
+                        unsigned int homeHash;
+                        BSCRC32_CRC_4Bytes(&homeHash, slot->key);
+                        Entry* head = &tbl[homeHash & (self->capacity - 1)];
                         if (slot == head) {
                             CopyEntry_140314ff0(freeSlot, cur);
                             freeSlot->next = slot->next;

@@ -539,10 +539,10 @@ void TaskQueueInterface::QueueWeaponFire(TESObjectWEAP* data /* src: GUESS (low)
 
 // sub_1406676f0  name: TaskQueueInterface::QueueCellTransformChildTask  // src: FO4_PDB (?QueueCellTransformChildTask@TaskQueueInterface@@QEAAXPEAVNiNode@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // sub_1406676f0: under the recursive spin lock (owner DAT_143242660 / count DAT_143242664) and alloc tag 0x59, if
-// DAT_1420b64b0 is set: when the refcounted object a2 is not already of the "DynamicNode" type (its +0x30 record's
+// DAT_1420b64b0 is set: when the refcounted object queuedNode is not already of the "DynamicNode" type (its +0x30 record's
 // +0x10 string != DAT_143242690) and is in neither of the two registered-object sets (tables at DAT_1420b64f8 /
-// DAT_1420b6528), insert it into the set selected by a3 via sub_14066c970. Returns the previous alloc tag.
-unsigned TaskQueueInterface::QueueCellTransformChildTask(NiAVObject* a2 /* src: GUESS (medium) */, char a3 /* src: GUESS (medium) */) {
+// DAT_1420b6528), insert it into the set selected by useAltSet via sub_14066c970. Returns the previous alloc tag.
+unsigned TaskQueueInterface::QueueCellTransformChildTask(NiAVObject* queuedNode /* src: GUESS (medium) */, char useAltSet /* src: GUESS (medium) */) {
     SKD_FN(1406676f0);
     unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
     core1_tlsAllocTag = 0x59;
@@ -584,11 +584,11 @@ unsigned TaskQueueInterface::QueueCellTransformChildTask(NiAVObject* a2 /* src: 
             _mm_sfence();
         }
 
-        NiAVObject* obj = a2;  // src: GUESS (medium)
+        NiAVObject* obj = queuedNode;  // src: GUESS (medium)
         NiNode* rec = nullptr;  // src: GUESS (medium)
-        if (a2) {
-            _InterlockedIncrement((volatile long*)&a2->_refCount);
-            rec = a2->parent;
+        if (queuedNode) {
+            _InterlockedIncrement((volatile long*)&queuedNode->_refCount);
+            rec = queuedNode->parent;
         }
         if (!rec || rec->name.data != g_strDynamicNode_2) {
             bool found = probe(g_TaskQueueInterface_QueueCellTransformChildTask_data + 0x00, (char*)obj);  // src: GUESS (medium)
@@ -596,13 +596,13 @@ unsigned TaskQueueInterface::QueueCellTransformChildTask(NiAVObject* a2 /* src: 
                 found = probe(g_TaskQueueInterface_data, (char*)obj);
                 if (!found) {
                     uint64_t outbuf[2];  // src: GUESS (low)
-                    Opaque_1406676f0_t* t = (Opaque_1406676f0_t*)(a3 ? g_TaskQueueInterface_data : g_TaskQueueInterface_QueueCellTransformChildTask_data);  // src: GUESS (medium)
+                    Opaque_1406676f0_t* t = (Opaque_1406676f0_t*)(useAltSet ? g_TaskQueueInterface_data : g_TaskQueueInterface_QueueCellTransformChildTask_data);  // src: GUESS (medium)
                     sub_14066c970(t, &obj, &obj, outbuf);
                 }
             }
         }
-        if (a2 && _InterlockedExchangeAdd((volatile long*)&a2->_refCount, -1) == 1)
-            release((char*)a2);
+        if (queuedNode && _InterlockedExchangeAdd((volatile long*)&queuedNode->_refCount, -1) == 1)
+            release((char*)queuedNode);
 
         // release the recursive spin lock
         _mm_lfence();
@@ -930,8 +930,8 @@ void TaskQueueInterface::QueueHavokCollisionFilterChange(bhkWorldObject* obj /* 
 }
 
 // sub_1406685c0  name: TaskQueueInterface::QueueHavokCollisionLayerGroupChange  // src: LE_MAP (?QueueHavokCollisionLayerGroupChange@TaskQueueInterface@@QAEXPAVNiAVObject@@W4COL_LAYER@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 10.7, gap 4.5)
-// sub_1406685c0 -- post event {type 0x26, obj (AddRef'd), p3, p4} via sub_14066bfc0
-void TaskQueueInterface::QueueHavokCollisionLayerGroupChange(BSFadeNode* obj /* src: GUESS (medium) refcounted at +8 */, int p3 /* src: GUESS (low) */, int p4 /* src: GUESS (low) */) {
+// sub_1406685c0 -- post event {type 0x26, obj (AddRef'd), collisionLayer, collisionGroup} via sub_14066bfc0
+void TaskQueueInterface::QueueHavokCollisionLayerGroupChange(BSFadeNode* obj /* src: GUESS (medium) refcounted at +8 */, int collisionLayer /* src: GUESS (low) */, int collisionGroup /* src: GUESS (low) */) {
     SKD_FN(1406685c0);
     Opaque_1406685c0_queue* queue /* src: GUESS (low) */ = (Opaque_1406685c0_queue*)this;
     struct {
@@ -949,8 +949,8 @@ void TaskQueueInterface::QueueHavokCollisionLayerGroupChange(BSFadeNode* obj /* 
         _InterlockedIncrement((long*)&obj->_refCount);
         event.type = 0x26;
         event.obj = obj;
-        event.p3 = p3;
-        event.p4 = p4;
+        event.p3 = collisionLayer;
+        event.p4 = collisionGroup;
         TaskQueueInterface_TryQueueTask(queue, &event);
     }
 }
@@ -986,8 +986,8 @@ void TaskQueueInterface::QueueHavokConstrainObjectsAndAdd(int flags /* src: GUES
 }
 
 // sub_140668970  name: TaskQueueInterface::QueueAttachWeapon  // src: LE_MAP (?QueueAttachWeapon@TaskQueueInterface@@QAEXPAVActor@@PAVTESObjectWEAP@@_N2@Z, matched within its source file (tools: small pool), confidence: medium: score 12.2, gap 7.6)
-// sub_140668970 -- post event {type 0x15, obj, p3, p4(byte), p5(byte)}; AddRef obj (rc at +0x28)
-void TaskQueueInterface::QueueAttachWeapon(Character* obj /* src: GUESS (medium) */, TESObjectWEAP* p3 /* src: GUESS (low) */, unsigned char p4 /* src: GUESS (low) */, unsigned char p5 /* src: GUESS (low) */) {
+// sub_140668970 -- post event {type 0x15, obj, weaponForm, p4(byte), p5(byte)}; AddRef obj (rc at +0x28)
+void TaskQueueInterface::QueueAttachWeapon(Character* obj /* src: GUESS (medium) */, TESObjectWEAP* weaponForm /* src: GUESS (low) */, unsigned char p4 /* src: GUESS (low) */, unsigned char p5 /* src: GUESS (low) */) {
     SKD_FN(140668970);
     Opaque_140668970_queue* queue /* src: GUESS (medium) */ = (Opaque_140668970_queue*)this;
     struct {
@@ -1003,7 +1003,7 @@ void TaskQueueInterface::QueueAttachWeapon(Character* obj /* src: GUESS (medium)
     ev.p5 = p5;
     ev.type = 0x15;
     ev.obj = obj;
-    ev.p3 = p3;
+    ev.p3 = weaponForm;
     ev.p4 = p4;
     // take a reference on the posted object (refcount at +0x28) while the event holds it
     if (obj) _InterlockedIncrement((long*)&obj->_refCount);
@@ -1192,13 +1192,13 @@ void TaskQueueInterface::QueueActorSetFlyState(Actor* obj /* src: GUESS (medium)
 }
 
 // sub_140669250  name: TaskQueueInterface::QueueMenuTextureDegrade  // src: LE_MAP (?QueueMenuTextureDegrade@TaskQueueInterface@@QAEXII@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.5, 3.4 above the next one)
-void TaskQueueInterface::QueueMenuTextureDegrade(int messageType /* src: GUESS (low) */, int a3 /* src: GUESS (low) */) {
+void TaskQueueInterface::QueueMenuTextureDegrade(int messageType /* src: GUESS (low) */, int payloadId /* src: GUESS (low) */) {
     SKD_FN(140669250);
     char* self = (char*)this;
     int packet[34];  // src: GUESS (low) packed message buffer passed to sub_14066bfc0
     packet[0] = 0x47;  // message id
     packet[2] = messageType;
-    packet[4] = a3;
+    packet[4] = payloadId;
     ((void (*)(char* self, void* arg))TaskQueueInterface_TryQueueTask)(self, packet);
 }
 

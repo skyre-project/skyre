@@ -95,15 +95,16 @@ static_assert(sizeof(Struct_1404324e0_self) == 0x18, "Struct_1404324e0_self layo
 }
 
 // sub_140430b50  name: BSFaceGenKeyframeExclusive::Interpolate  // src: GUESS (confidence: medium) (blends two keyframes into self by clamped weight via vtable calls, folder class owns it)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140430b50: vtable-driven blend of two objects' values into a1 with clamped weight v8 (returns char from final vcall)
 char BSFaceGenKeyframeExclusive::Interpolate_140430b50(void* keyframe1 /* src: GUESS (medium) */, void* keyframe2 /* src: GUESS (medium) */, float k /* src: GUESS (low) */) {
     SKD_FN(140430b50);
-    Struct_140430b50_kf1* kf1 = (Struct_140430b50_kf1*)keyframe1;  // src: GUESS (medium) first keyframe, nulled if its check fails
-    if (!keyframe1 || !(*(unsigned char (**)(void*))(*(char**)keyframe1 + 0x68))(keyframe1)) kf1 = 0;
+    Struct_140430b50_kf1* firstKey = (Struct_140430b50_kf1*)keyframe1;  // src: GUESS (medium) first keyframe, nulled if its check fails
+    if (!keyframe1 || !(*(unsigned char (**)(void*))(*(char**)keyframe1 + 0x68))(keyframe1)) firstKey = 0;
     if (!keyframe2 || !(*(unsigned char (**)(void*))(*(char**)keyframe2 + 0x68))(keyframe2)) keyframe2 = 0;
-    if (!kf1) return 0;
+    if (!firstKey) return 0;
     if (!keyframe2) return 0;
-    int keyframeType = kf1->unk08;  // src: GUESS (low) type field at +8
+    int keyframeType = firstKey->unk08;  // src: GUESS (low) type field at +8
     if (keyframeType != ((Struct_140430b50_keyframe2*)keyframe2)->unk08) return 0;
     float weight;  // src: GUESS (medium) k clamped to [0,1]
     if (k >= 0.0f)
@@ -111,14 +112,14 @@ char BSFaceGenKeyframeExclusive::Interpolate_140430b50(void* keyframe1 /* src: G
     else
         weight = 0.0f;  // src: GUESS (low)
     if (keyframeType != this->type) this->type = keyframeType;
-    if ((*(char (**)(void*))(kf1->unk00)->unk70)(kf1) >= 0 &&
+    if ((*(char (**)(void*))(firstKey->unk00)->unk70)(firstKey) >= 0 &&
         (*(char (**)(void*))(*(char**)keyframe2 + 0x70))(keyframe2) >= 0) {
         char* selfVtbl = *(char**)this;  // src: GUESS (high) object's vtable pointer, reloaded for each slot call
         if (weight < 0.5f) {
-            unsigned char kf1State = (*(unsigned char (**)(void*))(kf1->unk00)->unk70)(kf1);  // src: GUESS (low) kf1 state byte
+            unsigned char kf1State = (*(unsigned char (**)(void*))(firstKey->unk00)->unk70)(firstKey);  // src: GUESS (low) firstKey state byte
             (*(void (**)(void*, unsigned char))(selfVtbl + 0x78))(this, kf1State);
             char* selfVtblLater = *(char**)this;  // src: GUESS (high) vtable reloaded after the state set
-            float f = (*(float (**)(void*))(kf1->unk00)->unk80)(kf1);  // src: GUESS (low) kf1 value
+            float f = (*(float (**)(void*))(firstKey->unk00)->unk80)(firstKey);  // src: GUESS (low) firstKey value
             float t = ((weight - 0.5f) + weight) - 0.5f;  // src: GUESS (low)
             return (*(char (**)(void*, float))(selfVtblLater + 0x88))(this, f * (1.0f - t));
         }
@@ -129,12 +130,12 @@ char BSFaceGenKeyframeExclusive::Interpolate_140430b50(void* keyframe1 /* src: G
         float t = ((weight - 0.5f) + weight) - 0.5f;  // src: GUESS (low)
         return (*(char (**)(void*, float))(selfVtblB + 0x88))(this, f * t);
     }
-    if ((*(char (**)(void*))(kf1->unk00)->unk70)(kf1) >= 0) {
+    if ((*(char (**)(void*))(firstKey->unk00)->unk70)(firstKey) >= 0) {
         char* selfVtblC = *(char**)this;  // src: GUESS (high) object's vtable pointer
-        unsigned char kf1StateB = (*(unsigned char (**)(void*))(kf1->unk00)->unk70)(kf1);  // src: GUESS (low) kf1 state byte
+        unsigned char kf1StateB = (*(unsigned char (**)(void*))(firstKey->unk00)->unk70)(firstKey);  // src: GUESS (low) firstKey state byte
         (*(void (**)(void*, unsigned char))(selfVtblC + 0x78))(this, kf1StateB);
         char* selfVtblD = *(char**)this;  // src: GUESS (high) vtable reloaded after the state set
-        float f = (*(float (**)(void*))(kf1->unk00)->unk80)(kf1);  // src: GUESS (low) kf1 value
+        float f = (*(float (**)(void*))(firstKey->unk00)->unk80)(firstKey);  // src: GUESS (low) firstKey value
         return (*(char (**)(void*, float))(selfVtblD + 0x88))(this, f * (1.0f - weight));
     }
     char kf2Val = (*(char (**)(void*))(*(char**)keyframe2 + 0x70))(keyframe2);  // src: GUESS (low) kf2 state, signed test below

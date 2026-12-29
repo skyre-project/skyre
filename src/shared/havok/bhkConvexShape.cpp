@@ -37,11 +37,11 @@ extern "C" float DAT_141b5bde4;
 extern "C" long long bhkShape_SaveBinary(bhkShape* shape /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (medium) */);  // 141082d70
 
 // sub_1402f9340  name: bhkConvexShape::~bhkConvexShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkConvexShape, by order between named slots)
-// sub_1402f9340: calls sub_141083bd0((bhkConvexShape*)a1, a2); if (a2&1) sub_1415a743c(a1,0x28) (sized delete-like); returns a1.
-bhkConvexShape* bhkConvexShape::DeletingDtor(char a2) {
+// sub_1402f9340: calls sub_141083bd0((bhkConvexShape*)a1, deleteFlags); if (deleteFlags&1) sub_1415a743c(a1,0x28) (sized delete-like); returns a1.
+bhkConvexShape* bhkConvexShape::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402f9340);
-    bhkConvexShape_dtor_83bd0(this, a2);
-    if ((a2 & 1) != 0)
+    bhkConvexShape_dtor_83bd0(this, deleteFlags);
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x28u);
     return this;
 }

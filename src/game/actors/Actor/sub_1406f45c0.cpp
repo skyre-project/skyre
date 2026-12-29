@@ -36,7 +36,7 @@ struct TagScope {
 };
 }
 
-extern "C" unsigned char sub_1406f45c0(AIProcess* self, Actor* actor /* src: GUESS (medium) */, unsigned targetKey /* src: GUESS (low) */, unsigned targetFlags /* src: GUESS (low) */, TESForm* form /* src: GUESS (medium) */, Opaque_1406f45c0_ctx* ctx /* src: GUESS (low) */, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10) {  // src: GUESS (confidence: medium) (read off the code: form -> TESForm)
+extern "C" unsigned char sub_1406f45c0(AIProcess* self, Actor* actor /* src: GUESS (medium) */, unsigned targetKey /* src: GUESS (low) */, unsigned targetFlags /* src: GUESS (low) */, TESForm* form /* src: GUESS (medium) */, Opaque_1406f45c0_ctx* ctx /* src: GUESS (low) */, unsigned char greetFlagFirst /* src: GUESS (low) */, unsigned char greetFlagSecond /* src: GUESS (low) */, unsigned char greetFlagThird /* src: GUESS (low) */, unsigned char greetFlagFourth /* src: GUESS (low) */) {  // src: GUESS (confidence: medium) (read off the code: form -> TESForm)
     unsigned char ret = 0;
     if (self->high != 0) {
         TagScope guard(0x75);
@@ -53,7 +53,7 @@ extern "C" unsigned char sub_1406f45c0(AIProcess* self, Actor* actor /* src: GUE
                 }
                 actor->dialogueItemTarget = effectId;
             }
-            ret = AIProcess_ProcessGreet_High(self, actor, tgt->parentTopic, tgt, p7, p8, p9, p10, guard.old, -2);
+            ret = AIProcess_ProcessGreet_High(self, actor, tgt->parentTopic, tgt, greetFlagFirst, greetFlagSecond, greetFlagThird, greetFlagFourth, guard.old, -2);
         }
     }
     return ret;

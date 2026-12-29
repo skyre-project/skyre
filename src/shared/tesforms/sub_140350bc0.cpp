@@ -60,7 +60,7 @@ struct StrTmp {
 };
 }
 
-extern "C" char sub_140350bc0(SCRIPT_PARAMETER* params /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* self /* src: GUESS (high) */, TESObjectREFR* ctx /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* handler /* src: GUESS (low) */, double* unusedArg7 /* src: GUESS (low) */, int* offsetOut /* src: GUESS (medium) */) {
+extern "C" char sub_140350bc0(SCRIPT_PARAMETER* params /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* self /* src: GUESS (high) */, TESObjectREFR* ctx /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* handler /* src: GUESS (low) */, double* unusedArg7 /* src: GUESS (low) */, int* offsetOut /* src: GUESS (medium) */) {
     int animIndex;  // src: GUESS (medium)
     int blendTenths;  // src: GUESS (low)
     char parsed;  // src: GUESS (medium)
@@ -71,7 +71,7 @@ extern "C" char sub_140350bc0(SCRIPT_PARAMETER* params /* src: GUESS (medium) */
 
     blendTenths = 0;
     // retail +0x2e..+0x3e: two outputs, stack slots 3/4 = &animIndex (rsp+0x50), &blendTenths (rsp+0x54)
-    parsed = Script_ParseParameters((char*)params, (char*)data, (unsigned*)offsetOut, self, (long long)ctx, a5, (long long)handler, &animIndex, &blendTenths);  // src: GUESS (low)
+    parsed = Script_ParseParameters((char*)params, (char*)data, (unsigned*)offsetOut, self, (long long)ctx, scriptObj, (long long)handler, &animIndex, &blendTenths);  // src: GUESS (low)
     if (parsed) {
         if (self) {
             self->AddChange(0x10000000u);

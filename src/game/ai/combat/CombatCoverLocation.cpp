@@ -312,70 +312,71 @@ unsigned CombatCoverLocation::GetObjectType_140816c80() {
     }
 }
 
-// sub_140814900  name: CombatCoverLocation::CombatCoverLocation  // src: GUESS (confidence: high) (Source comment names it as the constructor; sets vtables, copies fields from a2 and a3, returns this)
+// sub_140814900  name: CombatCoverLocation::CombatCoverLocation  // src: GUESS (confidence: high) (Source comment names it as the constructor; sets vtables, copies fields from edge and segment, returns this)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140814900: CombatCoverLocation constructor
-CombatCoverLocation* CombatCoverLocation::Construct_140814900(void* a2__p, const Struct_140814900* a3, float a4) {
+CombatCoverLocation* CombatCoverLocation::Construct_140814900(void* a2__p, const Struct_140814900* segment /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */) {
     SKD_FN(140814900);
-    Struct_140814900_a1* a1 = (Struct_140814900_a1*)this;
-    const Struct_140814900_a2* a2 = (const Struct_140814900_a2*)a2__p;
-    *(void**)a1 = vtbl_1417fffb8;
-    ((CombatCoverLocation*)a1)->_refCount = 0;  // src: GUESS (confidence: low) (read off the code: member CombatCoverLocation)
+    Struct_140814900_a1* self = (Struct_140814900_a1*)this;
+    const Struct_140814900_a2* edge = (const Struct_140814900_a2*)a2__p;
+    *(void**)self = vtbl_1417fffb8;
+    ((CombatCoverLocation*)self)->_refCount = 0;  // src: GUESS (confidence: low) (read off the code: member CombatCoverLocation)
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
 
-    *(void**)a1 = vtbl_1419452d8;
-    a1->unk10 = a2->unk00;
-    a1->unk18 = a2->unk08;
-    a1->unk20 = a2->unk10;
-    a1->unk28 = a2->unk18;
-    a1->unk30 = a2->unk20;
-    a1->unk34 = a2->unk24;
-    a1->unk38 = a2->unk28;
-    a1->unk3C = a2->unk2C;
-    a1->unk40 = a2->unk30;
-    a1->unk44 = a2->unk34;
-    a1->unk48 = a2->unk38;
-    a1->unk4C = a2->unk3C;
-    a1->unk50 = a2->unk40;
-    a1->unk54 = a2->unk44;
-    a1->unk58 = a2->unk48;
-    a1->unk5C = a2->unk4C;
-    a1->unk60 = a2->unk50;
-    a1->unk64 = a2->unk54;
+    *(void**)self = vtbl_1419452d8;
+    self->unk10 = edge->unk00;
+    self->unk18 = edge->unk08;
+    self->unk20 = edge->unk10;
+    self->unk28 = edge->unk18;
+    self->unk30 = edge->unk20;
+    self->unk34 = edge->unk24;
+    self->unk38 = edge->unk28;
+    self->unk3C = edge->unk2C;
+    self->unk40 = edge->unk30;
+    self->unk44 = edge->unk34;
+    self->unk48 = edge->unk38;
+    self->unk4C = edge->unk3C;
+    self->unk50 = edge->unk40;
+    self->unk54 = edge->unk44;
+    self->unk58 = edge->unk48;
+    self->unk5C = edge->unk4C;
+    self->unk60 = edge->unk50;
+    self->unk64 = edge->unk54;
 
-    a1->unk68 = 0;
+    self->unk68 = 0;
 
-    a1->unk6C = NiPoint3_ZERO;
-    a1->unk70 = g_HighProcessData_ctor_float;
-    a1->unk74 = g_HighProcessData_ctor_float_2;
+    self->unk6C = NiPoint3_ZERO;
+    self->unk70 = g_HighProcessData_ctor_float;
+    self->unk74 = g_HighProcessData_ctor_float_2;
 
-    a1->unk78 = NiPoint3_ZERO;
-    a1->unk7C = g_HighProcessData_ctor_float;
-    a1->unk80 = g_HighProcessData_ctor_float_2;
+    self->unk78 = NiPoint3_ZERO;
+    self->unk7C = g_HighProcessData_ctor_float;
+    self->unk80 = g_HighProcessData_ctor_float_2;
 
-    *(uint64_t*)&((Struct_140814900_a1_2*)a1)->unk84 = 0;
-    *(uint64_t*)&((Struct_140814900_a1_2*)a1)->unk8C = 0;
-    a1->unk94 = 0;
-    a1->unk98 = a4;
+    *(uint64_t*)&((Struct_140814900_a1_2*)self)->unk84 = 0;
+    *(uint64_t*)&((Struct_140814900_a1_2*)self)->unk8C = 0;
+    self->unk94 = 0;
+    self->unk98 = radius;
 
     _ReadWriteBarrier();
 
-    a1->unk68 = a3->unk00;
-    ((Struct_140814900_a1_2*)a1)->unk84 = a3->unk28;
-    a1->unk88 = a3->unk2C;
-    ((Struct_140814900_a1_2*)a1)->unk8C = a3->unk30;
-    a1->unk90 = a2->unk20;
+    self->unk68 = segment->unk00;
+    ((Struct_140814900_a1_2*)self)->unk84 = segment->unk28;
+    self->unk88 = segment->unk2C;
+    ((Struct_140814900_a1_2*)self)->unk8C = segment->unk30;
+    self->unk90 = edge->unk20;
 
-    uint32_t flags = a1->unk94;
-    if (((Struct_140814900_a2_b*)a2)->unk03 != 0)
+    uint32_t flags = self->unk94;
+    if (((Struct_140814900_a2_b*)edge)->unk03 != 0)
         flags |= 2;
     else
         flags &= ~2u;
-    a1->unk94 = flags;
+    self->unk94 = flags;
 
-    if (((Struct_140814900_a2_b*)a2)->unk03 != 0 || *(const uint8_t*)((const char*)a2 + 0x00) < (const uint8_t)a3->unk10)
-        a1->unk94 = flags | 1;
+    if (((Struct_140814900_a2_b*)edge)->unk03 != 0 || *(const uint8_t*)((const char*)edge + 0x00) < (const uint8_t)segment->unk10)
+        self->unk94 = flags | 1;
     else
-        a1->unk94 = flags & ~1u;
+        self->unk94 = flags & ~1u;
 
-    return (CombatCoverLocation*)a1;
+    return (CombatCoverLocation*)self;
 }

@@ -634,6 +634,7 @@ float bhkRefObject::GetMaterialScalar() {
 }
 
 // sub_141069be0  name: CharacterController_BuildBoneShape  // src: GUESS (confidence: low) (called only from RebuildShapes; re-seats tracker vectors via skeleton transform, then allocates a 0x)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141069be0: Havok-side bone re-seat. If a1's skeleton node chain (+0x10 -> +0x20 -> +0x10) is valid and the
 // global enable byte (0x1420d1a10) is set, take the skeleton transform of the node found via sub_141047d80(.., 2)
 // (matrix: 9 packed floats at +0x48, translate +0x6c, scale +0x78), convert the offset a3 (x,y,z) to Havok units
@@ -669,46 +670,46 @@ char* bhkRefObject::sub_141069be0(bhkRefObject* source /* src: GUESS (medium) */
             float ux = tracker->unk40 * K_TO_HAVOK;  // src: GUESS (high)
             float uy = tracker->unk44 * K_TO_HAVOK;  // src: GUESS (high)
             float uz = tracker->unk48 * K_TO_HAVOK;  // src: GUESS (high)
-            // skeleton transform: 9 packed matrix floats e0..e8, translate (+0x6c), scale (+0x78)
-            float e0 = skelNode->unk48;  // src: GUESS (medium)
-            float e1 = skelNode->unk4C;  // src: GUESS (medium)
-            float e2 = skelNode->unk50;  // src: GUESS (medium)
-            float e3 = skelNode->unk54;  // src: GUESS (medium)
-            float e4 = skelNode->unk58;  // src: GUESS (medium)
-            float e5 = skelNode->unk5C;  // src: GUESS (medium)
-            float e6 = skelNode->unk60;  // src: GUESS (medium)
-            float e7 = skelNode->unk64;  // src: GUESS (medium)
-            float e8 = skelNode->unk68;  // src: GUESS (medium)
+            // skeleton transform: 9 packed matrix floats rotXx..e8, translate (+0x6c), scale (+0x78)
+            float rotXx = skelNode->unk48;  // src: GUESS (medium)
+            float rotYx = skelNode->unk4C;  // src: GUESS (medium)
+            float rotZx = skelNode->unk50;  // src: GUESS (medium)
+            float rotXy = skelNode->unk54;  // src: GUESS (medium)
+            float rotYy = skelNode->unk58;  // src: GUESS (medium)
+            float rotZy = skelNode->unk5C;  // src: GUESS (medium)
+            float rotXz = skelNode->unk60;  // src: GUESS (medium)
+            float rotYz = skelNode->unk64;  // src: GUESS (medium)
+            float rotZz = skelNode->unk68;  // src: GUESS (medium)
             float scale = skelNode->unk78;  // src: GUESS (medium)
             float tX = skelNode->unk6C - offX;  // src: GUESS (medium)
             float tY = skelNode->unk70 - offY;  // src: GUESS (medium)
             float tZ = skelNode->unk74 - offZ;  // src: GUESS (medium)
 
-            float zA = (e7 * sy + e6 * sx) + e8 * sz;  // src: GUESS (low)
-            float yA = (e4 * sy + e3 * sx) + e5 * sz;  // src: GUESS (low)
+            float zA = (rotYz * sy + rotXz * sx) + rotZz * sz;  // src: GUESS (low)
+            float yA = (rotYy * sy + rotXy * sx) + rotZy * sz;  // src: GUESS (low)
             float zA2 = scale * zA + tZ;  // Z of first vector
             float yA2 = scale * yA + tY;  // Y of first vector
-            float zB = (e7 * uy + e6 * ux) + e8 * uz;  // src: GUESS (low)
-            float yB = (e4 * uy + e3 * ux) + e5 * uz;  // src: GUESS (low)
+            float zB = (rotYz * uy + rotXz * ux) + rotZz * uz;  // src: GUESS (low)
+            float yB = (rotYy * uy + rotXy * ux) + rotZy * uz;  // src: GUESS (low)
             float zB2 = scale * zB + tZ;  // Z of second vector
             float yB2 = scale * yB + tY;  // Y of second vector
-            float xB2 = (((e1 * uy) + (e0 * ux)) + e2 * uz) * scale + tX;  // X of second vector
-            float xA2 = (((e1 * sy) + (e0 * sx)) + e2 * sz) * scale + tX;  // X of first vector
+            float xB2 = (((rotYx * uy) + (rotXx * ux)) + rotZx * uz) * scale + tX;  // X of second vector
+            float xA2 = (((rotYx * sy) + (rotXx * sx)) + rotZx * sz) * scale + tX;  // X of first vector
 
-            float* d0 = &tracker->unk30;  // src: GUESS (medium)
-            d0[0] = xA2 * K_FROM_HAVOK;
-            d0[1] = yA2 * K_FROM_HAVOK;
-            d0[2] = zA2 * K_FROM_HAVOK;
-            d0[3] = 0.0f;
+            float* firstVec = &tracker->unk30;  // src: GUESS (medium)
+            firstVec[0] = xA2 * K_FROM_HAVOK;
+            firstVec[1] = yA2 * K_FROM_HAVOK;
+            firstVec[2] = zA2 * K_FROM_HAVOK;
+            firstVec[3] = 0.0f;
             tracker->unk3C = tracker->unk20;
 
             Struct_141069be0_tracker* shapeData = (Struct_141069be0_tracker*)shapeNode->referencedObject;  // src: GUESS (medium)
             if (shapeData) {
-                float* d1 = &shapeData->unk40;  // src: GUESS (medium)
-                d1[0] = xB2 * K_FROM_HAVOK;
-                d1[1] = yB2 * K_FROM_HAVOK;
-                d1[2] = zB2 * K_FROM_HAVOK;
-                d1[3] = 0.0f;
+                float* secondVec = &shapeData->unk40;  // src: GUESS (medium)
+                secondVec[0] = xB2 * K_FROM_HAVOK;
+                secondVec[1] = yB2 * K_FROM_HAVOK;
+                secondVec[2] = zB2 * K_FROM_HAVOK;
+                secondVec[3] = 0.0f;
                 shapeData->unk4C = shapeData->unk20;
             }
         }
@@ -757,11 +758,11 @@ void bhkRefObject::SetReferencedObject(hkReferencedObject* object) {
 
 // sub_141082620  name: bhkRefObject::AdjustRefCount  // src: COMMONLIB (vtable slot 0x26: virtual void AdjustRefCount(bool a_increment))
 // sub_141082620: sets TLS tag +0x768 to 0x2F, calls obj->+0x10 release/addref helper by flag, restores tag.
-void bhkRefObject::AdjustRefCount(char a2) {
+void bhkRefObject::AdjustRefCount(char increment /* src: GUESS (high) */) {
     SKD_FN(141082620);
     TagScope_141082620 g;
     if (this->referencedObject) {
-        if (a2)
+        if (increment)
             this->referencedObject->AddReference();
         else
             hkReferencedObject_RemoveReference(this->referencedObject);

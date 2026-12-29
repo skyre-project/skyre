@@ -13,7 +13,7 @@ struct BSScript__IVirtualMachine;  // classhdr: method type
 struct BSMemStorage;  // classhdr: method type
 struct StoryEventPayload;  // classhdr: method type
 struct SkyrimScript {
-    static SKD_METHOD void LogFormError(TESForm* self, void* ctx__p, BSScript__Internal__VirtualMachine* obj, int arg4 /* src: GUESS (low) */, unsigned arg5 /* src: GUESS (low) */); // sub_1409cf6e0
+    static SKD_METHOD void LogFormError(TESForm* self, void* ctx__p, BSScript__Internal__VirtualMachine* obj, int stackId /* src: GUESS (low) */, unsigned severity /* src: GUESS (low) */); // sub_1409cf6e0
     static SKD_METHOD void LogAliasError(void* alias, const char* message, BSScript__IVirtualMachine* vm, unsigned stackID, unsigned severity); // sub_1409cf840
     static SKD_METHOD bool ReadFormIDFromSave(BSMemStorage* self /* src: GUESS (medium) */, int* out_value /* src: GUESS (high) */); // sub_1409cfa00
     static SKD_METHOD void TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS (low) */, StoryEventPayload* storyEvent /* src: GUESS (medium) */, void** vm /* src: GUESS (medium) */); // sub_1409cfa60
@@ -44,7 +44,7 @@ struct SkyrimScript {
     static SKD_METHOD void BindBGSBaseAliasToScript(void* vm__p); // sub_140a14190
     static SKD_METHOD void BindBGSLocationToScript(void* vm__p); // sub_140a17b30
     static SKD_METHOD void BindBGSRefAliasToScript(void* vm__p); // sub_140a1b7d0
-    static SKD_METHOD bool LoadKeyedPointerArray(BSMemStorage* a1, void* a2__p); // sub_1409cf510
+    static SKD_METHOD bool LoadKeyedPointerArray(BSMemStorage* stream /* src: GUESS (medium) */, void* a2__p); // sub_1409cf510
     static SKD_METHOD void CloseLog();                  // sub_140a21250
     static SKD_METHOD long long BindTESObjectLIGHToScript(void** vmRef /* src: GUESS (medium) */); // sub_140a412e0
     static SKD_METHOD void SetOrAddKeyValue(unsigned key /* src: GUESS (medium) */, unsigned value /* src: GUESS (medium) */); // sub_140a5df70

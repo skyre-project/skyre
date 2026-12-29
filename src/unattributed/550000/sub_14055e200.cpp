@@ -142,6 +142,7 @@ __forceinline char* get_ctx() {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14055e200(float* timers /* src: GUESS (low) */) {
     Struct_14055e200_ctx* ctx = (Struct_14055e200_ctx*)get_ctx();  // src: GUESS (medium)
     Struct_14055e200_target* target;  // src: GUESS (medium)
@@ -183,8 +184,8 @@ extern "C" void sub_14055e200(float* timers /* src: GUESS (low) */) {
         if (now - timers[0] > timeout) {
             Struct_14055d960* targetSlot = sub_14055f610();  // src: GUESS (medium)
             Struct_14055e200_ctx1* ctx1 = (Struct_14055e200_ctx1*)get_ctx();  // src: GUESS (low)
-            Struct_14055e200_d1* d1 = ctx1->unk08;  // src: GUESS (low)
-            if (d1->unk07 == 0) {
+            Struct_14055e200_d1* rangedState = ctx1->unk08;  // src: GUESS (low)
+            if (rangedState->unk07 == 0) {
                 timers[0] = now;
                 timers[1] = 0.25f;
                 return;
@@ -195,33 +196,33 @@ extern "C" void sub_14055e200(float* timers /* src: GUESS (low) */) {
                     timers[1] = 0.25f;
                     return;
                 }
-                Struct_14055e200* v13 = targetSlot->unk00;  // src: GUESS (low)
-                if (v13) {
+                Struct_14055e200* aimController = targetSlot->unk00;  // src: GUESS (low)
+                if (aimController) {
                     Struct_14055e200_ctx2* ctx2 = (Struct_14055e200_ctx2*)get_ctx();  // src: GUESS (low)
-                    char* p15;  // src: GUESS (low)
-                    unsigned h16;  // src: GUESS (low)
+                    char* directObject;  // src: GUESS (low)
+                    unsigned refId;  // src: GUESS (low)
                     if (ctx2->unkC8) {
-                        p15 = (char*)ctx2->unkD8;
-                        h16 = 0;
+                        directObject = (char*)ctx2->unkD8;
+                        refId = 0;
                     } else {
-                        h16 = ctx2->unk2C;
-                        p15 = nullptr;
+                        refId = ctx2->unk2C;
+                        directObject = nullptr;
                     }
-                    HandlePair hp1;
-                    hp1.h = h16;
-                    hp1.p = p15;
+                    HandlePair aimHandlePair;
+                    aimHandlePair.h = refId;
+                    aimHandlePair.p = directObject;
                     bool ok;
                     {
-                        RefGuard g1;
-                        if (h16) {
-                            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp1.h, &g1.ref);
-                            g1.ptr = g1.ref;
-                            v13 = targetSlot->unk00;
+                        RefGuard aimGuard;
+                        if (refId) {
+                            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&aimHandlePair.h, &aimGuard.ref);
+                            aimGuard.ptr = aimGuard.ref;
+                            aimController = targetSlot->unk00;
                         } else {
-                            g1.ptr = p15;
+                            aimGuard.ptr = directObject;
                         }
                         typedef bool (*VFunc38)(char*, float);
-                        ok = ((VFunc38)(*(const CombatAimController_vtbl**)((char*)v13))->CheckAim_7)((char*)v13, fCombatRangedProjectileFiringArc);
+                        ok = ((VFunc38)(*(const CombatAimController_vtbl**)((char*)aimController))->CheckAim_7)((char*)aimController, fCombatRangedProjectileFiringArc);
                     }
                     if (!ok) {
                         timers[0] = AITimer_fTimer;
@@ -232,27 +233,27 @@ extern "C" void sub_14055e200(float* timers /* src: GUESS (low) */) {
             }
 
             Struct_14055e200_ctx* ctx3 = (Struct_14055e200_ctx*)get_ctx();  // src: GUESS (low)
-            char* p20;  // src: GUESS (low)
-            unsigned h21;  // src: GUESS (low)
+            char* actionTarget;  // src: GUESS (low)
+            unsigned actionHandle;  // src: GUESS (low)
             if (ctx3->unkC8) {
-                p20 = (char*)ctx3->unkD0;
-                h21 = 0;
+                actionTarget = (char*)ctx3->unkD0;
+                actionHandle = 0;
             } else {
-                h21 = ctx3->unk28;
-                p20 = nullptr;
+                actionHandle = ctx3->unk28;
+                actionTarget = nullptr;
             }
-            HandlePair hp2;
-            hp2.h = h21;
-            hp2.p = p20;
+            HandlePair actionHandlePair;
+            actionHandlePair.h = actionHandle;
+            actionHandlePair.p = actionTarget;
             unsigned char actionOk;  // src: GUESS (low)
             {
-                RefGuard g2;
-                if (h21) {
-                    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp2.h, &g2.ref);
-                    p20 = g2.ref;
+                RefGuard actionGuard;
+                if (actionHandle) {
+                    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&actionHandlePair.h, &actionGuard.ref);
+                    actionTarget = actionGuard.ref;
                 }
-                g2.ptr = p20;
-                actionOk = CombatAnimation_ConstructAndExecute_0e4c0(p20, 6);
+                actionGuard.ptr = actionTarget;
+                actionOk = CombatAnimation_ConstructAndExecute_0e4c0(actionTarget, 6);
                 if (actionOk && targetSlot->unk00) {
                     CombatProjectileAimController_UpdateAimPoint((char*)targetSlot->unk00);
                 }
@@ -269,29 +270,29 @@ extern "C" void sub_14055e200(float* timers /* src: GUESS (low) */) {
         Struct_14055d960* p = sub_14055f610();
         sub_14055d960(p);
         Struct_14055e200_ctx2* ctx4 = (Struct_14055e200_ctx2*)get_ctx();  // src: GUESS (low)
-        Actor* p26;  // src: GUESS (low) [retyped p26 -> Actor: GUESS (confidence: medium), read off the code]
-        unsigned h27;  // src: GUESS (low)
+        Actor* otherActor;  // src: GUESS (low) [retyped otherActor -> Actor: GUESS (confidence: medium), read off the code]
+        unsigned otherHandle;  // src: GUESS (low)
         if (ctx4->unkC8) {
-            p26 = (Actor*)ctx4->unkD8;
-            h27 = 0;
+            otherActor = (Actor*)ctx4->unkD8;
+            otherHandle = 0;
         } else {
-            h27 = ctx4->unk2C;
-            p26 = nullptr;
+            otherHandle = ctx4->unk2C;
+            otherActor = nullptr;
         }
-        HandlePair hp3;
-        hp3.h = h27;
-        hp3.p = (char*)p26;
-        RefGuard g3;
-        if (h27) {
-            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp3.h, &g3.ref);
-            p26 = (Actor*)g3.ref;
-            g3.ptr = g3.ref;
+        HandlePair otherHandlePair;
+        otherHandlePair.h = otherHandle;
+        otherHandlePair.p = (char*)otherActor;
+        RefGuard otherGuard;
+        if (otherHandle) {
+            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&otherHandlePair.h, &otherGuard.ref);
+            otherActor = (Actor*)otherGuard.ref;
+            otherGuard.ptr = otherGuard.ref;
         } else {
-            g3.ptr = (char*)p26;
+            otherGuard.ptr = (char*)otherActor;
         }
-        float v28 = sub_1408f3410((char*)target, (char*)p26);  // src: GUESS (low)
+        float holdDuration = sub_1408f3410((char*)target, (char*)otherActor);  // src: GUESS (low)
         timers[0] = AITimer_fTimer;
-        timers[1] = v28;
+        timers[1] = holdDuration;
         timers[2] = AITimer_fTimer;
     }
 }

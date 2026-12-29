@@ -5,6 +5,6 @@ struct QueuedCharacter;
 struct Opaque_14019ba64_a1;
 extern "C" QueuedCharacter* QueuedCharacter_dtor(void* a1, char a2);  // 14019c020
 
-extern "C" QueuedCharacter* sub_14019ba64(Opaque_14019ba64_a1* a1, char a2) {
-    return QueuedCharacter_dtor((char*)a1 - 0x38, a2);
+extern "C" QueuedCharacter* sub_14019ba64(Opaque_14019ba64_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return QueuedCharacter_dtor((char*)subobject - 0x38, deleteFlags);
 }

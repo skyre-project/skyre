@@ -213,6 +213,7 @@ float BGSWorldLocation::GetDistanceSquared(const float* pos2 /* src: GUESS (medi
 }
 
 // sub_1402a0f40  name: BGSWorldLocation::GetDistance  // src: FO4_PDB (BGSWorldLocation::GetDistance, Diaphora partial match (Local affinity, ratio 0.880), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1402a0f40: Euclidean distance between two cell-qualified 3D positions
 float BGSWorldLocation::GetDistance(void* b__p) {
     SKD_FN(1402a0f40);
@@ -225,23 +226,24 @@ float BGSWorldLocation::GetDistance(void* b__p) {
     float dx = b->x - a->x;
     float dy = b->y - a->y;
     float dz = b->z - a->z;
-    float d2 = dy * dy + dx * dx + dz * dz;
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(d2)));
+    float distSq = dy * dy + dx * dx + dz * dz;
+    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
 }
 
 // sub_1402a0fa0  name: BGSWorldLocation::GetModifiedDistanceSquared  // src: FO4_PDB (BGSWorldLocation::GetModifiedDistanceSquared, Diaphora partial match (Local affinity, ratio 0.957), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1402a0fa0: scaled squared distance between two tagged 3D positions
 float BGSWorldLocation::GetModifiedDistanceSquared(void* a2__p, const float* scale) {
     SKD_FN(1402a0fa0);
-    const TaggedPos* a1 = (const TaggedPos*)this;
-    const TaggedPos* a2 = (const TaggedPos*)a2__p;
-    if (a1->space != a2->space) {
+    const TaggedPos* fromPos = (const TaggedPos*)this;
+    const TaggedPos* toPos = (const TaggedPos*)a2__p;
+    if (fromPos->space != toPos->space) {
         unsigned b = 0x7F7FFFFFu;
         return *(float*)&b;
     }
-    float dx = (a2->x - a1->x) * scale[0];
-    float dy = (a2->y - a1->y) * scale[1];
-    float dz = (a2->z - a1->z) * scale[2];
+    float dx = (toPos->x - fromPos->x) * scale[0];
+    float dy = (toPos->y - fromPos->y) * scale[1];
+    float dz = (toPos->z - fromPos->z) * scale[2];
     return (dy * dy + dx * dx) + dz * dz;
 }
 

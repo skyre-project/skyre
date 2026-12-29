@@ -655,6 +655,7 @@ extern "C" long long sub_14065ca50(char* a);
 struct ControlMap;
 
 // sub_140652ab0  name: Main::Init  // src: GUESS (confidence: high) (Engine start-up sequence: single-instance check, singletons, RNG seed, renderer window creation, cal)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140652ab0 -- Main::Init (called once by WinMain sub_140651300): engine start-up up to the main window.
 // Order (all from retail): allocator hooks, crash filter, COM, remote-desktop refusal, single-instance check
 // (FindWindowA on the window class), singletons created on demand, BSResource init + "data" location, ...,
@@ -935,15 +936,15 @@ bool Main::Init_140652ab0() {
     appMain = m ? (char*)m->Construct((long long)hwnd, (long long)g_WinMain_51300_ptr) : 0;
     unsigned zero = 0;  // src: GUESS (low) out-param
     sub_1406629f0(sub_140662e10(), &zero);
-    unsigned v28 = ((Struct_140652ab0_DAT_143230530*)appMain)->unk28;  // src: GUESS (low) value copied from Main
-    ((Struct_140652ab0_a0*)(BSWin32SystemUtility_func()))->unk110 = v28;
+    unsigned windowFlags = ((Struct_140652ab0_DAT_143230530*)appMain)->unk28;  // src: GUESS (low) value copied from Main
+    ((Struct_140652ab0_a0*)(BSWin32SystemUtility_func()))->unk110 = windowFlags;
     {
         void*** r = sub_14159a840();  // src: GUESS (low) object with vtable
         ((BSAwardsSystemUtility*)r)->DoDestroy();
         ((BSAwardsSystemUtility*)r)->DoInitialize();
         BSWin32SystemUtility_func();
-        void*** r2 = sub_14159a840();  // src: GUESS (low) object with vtable
-        ((BSAwardsSystemUtility*)r2)->DoRegister();
+        void*** awardsSystemB = sub_14159a840();  // src: GUESS (low) object with vtable
+        ((BSAwardsSystemUtility*)awardsSystemB)->DoRegister();
     }
     BSGraphics_Renderer_Lock(BSGraphics_gRenderer);
     BSShaderManager_pShaderErrorCallback = 0;
@@ -1160,6 +1161,7 @@ unsigned Main::InitSceneGraph() {
 }
 
 // sub_140658270  name: Main::RenderShadowMap  // src: GUESS (confidence: low) (builds a culling pass from light transform rows, sets render target and depth, runs BSCullingProcess)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140658270: build transform/parameter block on *a3 from a2, refresh shared refs in *a4 and a2+0x178, then tear down.
 long long Main::RenderShadowMap(char* self /* src: GUESS (medium) */, float** xformPtr /* src: GUESS (medium) */, volatile int** sharedRefs /* src: GUESS (medium) */) {
     SKD_FN(140658270);
@@ -1186,17 +1188,17 @@ long long Main::RenderShadowMap(char* self /* src: GUESS (medium) */, float** xf
     float rowZ = ((Struct_140658270_self*)self)->unk1A4;  // src: GUESS (medium)
     float rotY = _mm_cvtss_f32(_mm_shuffle_ps(rowRot, rowRot, 0x55));  // src: GUESS (medium)
     float rotX = _mm_cvtss_f32(_mm_shuffle_ps(rowPos, rowPos, 0xAA));  // src: GUESS (medium)
-    float m30[4];
-    m30[0] = fneg(rotX);
-    m30[1] = _mm_cvtss_f32(_mm_shuffle_ps(rowPos, rowPos, 0x55));
-    m30[2] = _mm_cvtss_f32(rowPos);
-    m30[3] = fneg(rotY);
-    float m40[4];
-    m40[0] = _mm_cvtss_f32(rowRot);
-    m40[1] = _mm_cvtss_f32(_mm_shuffle_ps(rowPos, rowPos, 0xFF));
-    m40[2] = fneg(rowZ);
-    m40[3] = _mm_cvtss_f32(_mm_shuffle_ps(rowRot, rowRot, 0xFF));
-    float m50 = _mm_cvtss_f32(_mm_shuffle_ps(rowRot, rowRot, 0xAA));
+    float viewRowA[4];
+    viewRowA[0] = fneg(rotX);
+    viewRowA[1] = _mm_cvtss_f32(_mm_shuffle_ps(rowPos, rowPos, 0x55));
+    viewRowA[2] = _mm_cvtss_f32(rowPos);
+    viewRowA[3] = fneg(rotY);
+    float viewRowB[4];
+    viewRowB[0] = _mm_cvtss_f32(rowRot);
+    viewRowB[1] = _mm_cvtss_f32(_mm_shuffle_ps(rowPos, rowPos, 0xFF));
+    viewRowB[2] = fneg(rowZ);
+    viewRowB[3] = _mm_cvtss_f32(_mm_shuffle_ps(rowRot, rowRot, 0xFF));
+    float viewRowC = _mm_cvtss_f32(_mm_shuffle_ps(rowRot, rowRot, 0xAA));
 
     float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((rotY * rotY + rotX * rotX) + rowZ * rowZ)));  // src: GUESS (medium)
     float dirX, dirY, dirZ;  // src: GUESS (medium)
@@ -1231,15 +1233,15 @@ long long Main::RenderShadowMap(char* self /* src: GUESS (medium) */, float** xf
     blk[0x1C] = offY;
     blk[0x1D] = offZ;
     float* q = *xformPtr;
-    q[0x12] = m30[0];
-    q[0x13] = m30[1];
-    q[0x14] = m30[2];
-    q[0x15] = m30[3];
-    q[0x16] = m40[0];
-    q[0x17] = m40[1];
-    q[0x18] = m40[2];
-    q[0x19] = m40[3];
-    q[0x1A] = m50;
+    q[0x12] = viewRowA[0];
+    q[0x13] = viewRowA[1];
+    q[0x14] = viewRowA[2];
+    q[0x15] = viewRowA[3];
+    q[0x16] = viewRowB[0];
+    q[0x17] = viewRowB[1];
+    q[0x18] = viewRowB[2];
+    q[0x19] = viewRowB[3];
+    q[0x1A] = viewRowC;
     NiCamera_SetViewFrustum(*xformPtr, &params);
     zeroOut = 0;
     ((void (*)(NiAVObject* self, NiUpdateData* arg))NiAVObject_Update)((NiAVObject*)*xformPtr, (NiUpdateData*)&zeroOut);

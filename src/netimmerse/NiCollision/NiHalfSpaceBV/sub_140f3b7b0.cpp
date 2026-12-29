@@ -11,13 +11,14 @@ struct Vec3 {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140f3b7b0(
     float scale /* src: GUESS (low) */,
     const NiHalfSpaceBV* plane /* src: GUESS (medium) */,
     const Vec3* start /* src: GUESS (medium) */,
-    const Vec3* v0 /* src: GUESS (medium) */,
-    const Vec3* v1 /* src: GUESS (medium) */,
-    const Vec3* v2 /* src: GUESS (medium) */,
+    const Vec3* vertexFirst /* src: GUESS (medium) */,
+    const Vec3* vertexSecond /* src: GUESS (medium) */,
+    const Vec3* vertexThird /* src: GUESS (medium) */,
     const Vec3* end /* src: GUESS (medium) */,
     float* outT /* src: GUESS (medium) */,
     Vec3* outPoint /* src: GUESS (medium) */,
@@ -30,10 +31,10 @@ extern "C" bool sub_140f3b7b0(
     float nz = plane->planeNormal.z;
     float d = plane->planeConstant;
 
-    float d0 = (nx * v0->x + ny * v0->y + nz * v0->z) - d;
-    if (d0 >= 0.0f) {
+    float distFirst = (nx * vertexFirst->x + ny * vertexFirst->y + nz * vertexFirst->z) - d;
+    if (distFirst >= 0.0f) {
         *outT = 0.0f;
-        *outPoint = *v0;
+        *outPoint = *vertexFirst;
         if (wantNormal) {
             normal->x = plane->planeNormal.x;
             normal->y = plane->planeNormal.y;
@@ -48,10 +49,10 @@ extern "C" bool sub_140f3b7b0(
         return true;
     }
 
-    float d1 = (nx * v1->x + ny * v1->y + nz * v1->z) - d;
-    if (d1 >= 0.0f) {
+    float distSecond = (nx * vertexSecond->x + ny * vertexSecond->y + nz * vertexSecond->z) - d;
+    if (distSecond >= 0.0f) {
         *outT = 0.0f;
-        *outPoint = *v1;
+        *outPoint = *vertexSecond;
         if (wantNormal) {
             normal->x = plane->planeNormal.x;
             normal->y = plane->planeNormal.y;
@@ -66,10 +67,10 @@ extern "C" bool sub_140f3b7b0(
         return true;
     }
 
-    float d2 = (nx * v2->x + ny * v2->y + nz * v2->z) - d;
-    if (d2 >= 0.0f) {
+    float distThird = (nx * vertexThird->x + ny * vertexThird->y + nz * vertexThird->z) - d;
+    if (distThird >= 0.0f) {
         *outT = 0.0f;
-        *outPoint = *v2;
+        *outPoint = *vertexThird;
         if (wantNormal) {
             normal->x = plane->planeNormal.x;
             normal->y = plane->planeNormal.y;
@@ -90,58 +91,58 @@ extern "C" bool sub_140f3b7b0(
     }
 
     float limit = -(rel * scale);
-    if (d0 < limit && d1 < limit && d2 < limit) {
+    if (distFirst < limit && distSecond < limit && distThird < limit) {
         return false;
     }
 
     float invRel = 1.0f / rel;
-    if (d0 >= d1) {
-        if (d0 >= d2) {
-            *outT = -(invRel * d0);
+    if (distFirst >= distSecond) {
+        if (distFirst >= distThird) {
+            *outT = -(invRel * distFirst);
             outPoint->x = end->x;
             outPoint->y = end->y;
             outPoint->z = end->z;
             outPoint->x *= scale;
             outPoint->y *= scale;
             outPoint->z *= scale;
-            outPoint->x += v0->x;
-            outPoint->y += v0->y;
-            outPoint->z += v0->z;
+            outPoint->x += vertexFirst->x;
+            outPoint->y += vertexFirst->y;
+            outPoint->z += vertexFirst->z;
         } else {
-            *outT = -(invRel * d2);
+            *outT = -(invRel * distThird);
             outPoint->x = end->x;
             outPoint->y = end->y;
             outPoint->z = end->z;
             outPoint->x *= scale;
             outPoint->y *= scale;
             outPoint->z *= scale;
-            outPoint->x += v2->x;
-            outPoint->y += v2->y;
-            outPoint->z += v2->z;
+            outPoint->x += vertexThird->x;
+            outPoint->y += vertexThird->y;
+            outPoint->z += vertexThird->z;
         }
     } else {
-        if (d1 >= d2) {
-            *outT = -(invRel * d1);
+        if (distSecond >= distThird) {
+            *outT = -(invRel * distSecond);
             outPoint->x = end->x;
             outPoint->y = end->y;
             outPoint->z = end->z;
             outPoint->x *= scale;
             outPoint->y *= scale;
             outPoint->z *= scale;
-            outPoint->x += v1->x;
-            outPoint->y += v1->y;
-            outPoint->z += v1->z;
+            outPoint->x += vertexSecond->x;
+            outPoint->y += vertexSecond->y;
+            outPoint->z += vertexSecond->z;
         } else {
-            *outT = -(invRel * d2);
+            *outT = -(invRel * distThird);
             outPoint->x = end->x;
             outPoint->y = end->y;
             outPoint->z = end->z;
             outPoint->x *= scale;
             outPoint->y *= scale;
             outPoint->z *= scale;
-            outPoint->x += v2->x;
-            outPoint->y += v2->y;
-            outPoint->z += v2->z;
+            outPoint->x += vertexThird->x;
+            outPoint->y += vertexThird->y;
+            outPoint->z += vertexThird->z;
         }
     }
 

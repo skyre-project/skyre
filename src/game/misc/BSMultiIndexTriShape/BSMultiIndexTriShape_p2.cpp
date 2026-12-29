@@ -245,8 +245,8 @@ void BSMultiIndexTriShape::CloneAdditionalShaderProperty(NiObject* src /* src: G
 
 // sub_141575020  name: BSMultiIndexTriShape::BSMultiIndexTriShape  // src: FO4_PDB (BSMultiIndexTriShape::BSMultiIndexTriShape, grow rv6 G3)
 // sub_141575020: BSMultiIndexTriShape copy constructor
-void* BSMultiIndexTriShape::Construct_141575020(BSTriShape* a2) {
+void* BSMultiIndexTriShape::Construct_141575020(BSTriShape* sourceShape /* src: GUESS (high) */) {
     SKD_FN(141575020);
     __assume(this != nullptr);
-    return new ((void*)this) MultiIndexTriShape(a2);
+    return new ((void*)this) MultiIndexTriShape(sourceShape);
 }

@@ -173,20 +173,21 @@ __forceinline const char* GetName(char* actor) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14071afe0(ProcessLists* handoffList /* src: GUESS (medium) */, Struct_14071afe0_target* target /* src: GUESS (medium) */) {
     bool cont = true;
     for (unsigned int i = 0; i < handoffList->highActorHandles.size; ++i) {
         if (!cont)
             break;
 
-        unsigned int h0 = ((unsigned int*)handoffList->highActorHandles.data)[i];
+        unsigned int actorHandle = ((unsigned int*)handoffList->highActorHandles.data)[i];
         cont = true;
-        RefGuard g0;
-        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&h0, &g0.p);
+        RefGuard actorGuard;
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&actorHandle, &actorGuard.p);
 
-        if (!g0.p)
+        if (!actorGuard.p)
             continue;
-        Struct_14071afe0_proc0* proc0 = ((Struct_14071afe0_p*)g0.p)->unkF8;
+        Struct_14071afe0_proc0* proc0 = ((Struct_14071afe0_p*)actorGuard.p)->unkF8;
         if (!proc0)
             continue;
 
@@ -195,16 +196,16 @@ extern "C" void sub_14071afe0(ProcessLists* handoffList /* src: GUESS (medium) *
         if (curTarget0 != target->unk00)
             continue;
 
-        unsigned int h1 = *GetHandlePtr((Struct_14071afe0_GetHandlePtr_proc*)proc0, &BSUntypedPointerHandle_16_10_hNull);
-        RefGuard g1;
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h1, &g1.p);
-        Struct_14071afe0_actor1* actor1 = (Struct_14071afe0_actor1*)g1.p;
+        unsigned int partnerHandle = *GetHandlePtr((Struct_14071afe0_GetHandlePtr_proc*)proc0, &BSUntypedPointerHandle_16_10_hNull);
+        RefGuard partnerGuard;
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&partnerHandle, &partnerGuard.p);
+        Struct_14071afe0_actor1* actor1 = (Struct_14071afe0_actor1*)partnerGuard.p;
         if (actor1) {
             void** proc1Slot = (void**)&actor1->unkF8;
             if ((*proc1Slot)) {
-                unsigned int h2 = *GetHandlePtr((Struct_14071afe0_GetHandlePtr_proc*)*proc1Slot, &BSUntypedPointerHandle_16_10_hNull);
-                RefGuard g2;
-                BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h2, &g2.p);
+                unsigned int procHandle = *GetHandlePtr((Struct_14071afe0_GetHandlePtr_proc*)*proc1Slot, &BSUntypedPointerHandle_16_10_hNull);
+                RefGuard procGuard;
+                BSPointerHandleManagerInterface_GetSmartPointer_676c0(&procHandle, &procGuard.p);
 
                 Struct_14071afe0_high1End* high1 = (Struct_14071afe0_high1End*)((Struct_14071afe0_a0*)(*proc1Slot))->unk10;
                 if (target->unk04) {
@@ -217,8 +218,8 @@ extern "C" void sub_14071afe0(ProcessLists* handoffList /* src: GUESS (medium) *
                         if (high1b)
                             high1b->unk2B0 = delay;
                         DebugLog_Printf(" %s got a quest back ", GetName((char*)actor1));
-                    } else if (g2.p) {
-                        DebugLog_Printf(" %s got a quest back but target does not match", GetName(g2.p));
+                    } else if (procGuard.p) {
+                        DebugLog_Printf(" %s got a quest back but target does not match", GetName(procGuard.p));
                     }
                 } else {
                     unsigned int target1 = high1 ? high1->unk2B4 : 0xFFFFFFFFu;
@@ -228,12 +229,12 @@ extern "C" void sub_14071afe0(ProcessLists* handoffList /* src: GUESS (medium) *
                         if (high1b)
                             high1b->unk471 = 0;
 
-                        unsigned int h3 = *GetHandlePtr((Struct_14071afe0_GetHandlePtr_proc*)*proc1Slot, &BSUntypedPointerHandle_16_10_hNull);
-                        RefGuard g3;
-                        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h3, &g3.p);
-                        if (g3.p) {
-                            ((Struct_14071afe0_p_2*)g3.p)->unk204 &= ~0x10u;
-                            Struct_14071afe0_high3* high3 = (Struct_14071afe0_high3*)((Struct_14071afe0_unkF8*)(((Struct_14071afe0_p_2*)g3.p)->unkF8))->unk10;
+                        unsigned int otherHandle = *GetHandlePtr((Struct_14071afe0_GetHandlePtr_proc*)*proc1Slot, &BSUntypedPointerHandle_16_10_hNull);
+                        RefGuard otherGuard;
+                        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&otherHandle, &otherGuard.p);
+                        if (otherGuard.p) {
+                            ((Struct_14071afe0_p_2*)otherGuard.p)->unk204 &= ~0x10u;
+                            Struct_14071afe0_high3* high3 = (Struct_14071afe0_high3*)((Struct_14071afe0_unkF8*)(((Struct_14071afe0_p_2*)otherGuard.p)->unkF8))->unk10;
                             if (high3)
                                 high3->unk471 = 0;
                         }

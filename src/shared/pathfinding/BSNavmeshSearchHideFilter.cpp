@@ -19,30 +19,31 @@ BSNavmeshSearchHideFilter* BSNavmeshSearchHideFilter::DeletingDtor(unsigned int 
 }
 
 // sub_1404ee7d0  name: BSNavmeshSearchHideFilter::CanCrossEdge  // src: LE_MAP (?CanCrossEdge@BSNavmeshSearchHideFilter@@UAE_NABUNavmeshSearchTraversalData@@AAM@Z, matched by vtable slot 0x1 of BSNavmeshSearchHideFilter)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404ee7d0: 2D distance + 3D cosine similarity score accumulation
-bool BSNavmeshSearchHideFilter::CanCrossEdge_1404ee7d0(float* a2, float* a3) {
+bool BSNavmeshSearchHideFilter::CanCrossEdge_1404ee7d0(float* edge /* src: GUESS (medium) */, float* score /* src: GUESS (medium) */) {
     SKD_FN(1404ee7d0);
-    if (!this->BSNavmeshSearchFilters::CanCrossEdge((char*)a2, a3))
+    if (!this->BSNavmeshSearchFilters::CanCrossEdge((char*)edge, score))
         return false;
 
     float* p = (float*)this->hideFilter;
-    float dx = a2[3] - p[0];
-    float dy = a2[4] - p[1];
+    float dx = edge[3] - p[0];
+    float dy = edge[4] - p[1];
     float dist = sqrtf(dy * dy + dx * dx);
     float score1 = 1.0f - dist * 0.001953125f;
-    float s1 = (score1 > 0.0f ? score1 : 0.0f) + *a3;
-    *a3 = s1;
+    float distanceScore = (score1 > 0.0f ? score1 : 0.0f) + *score;
+    *score = distanceScore;
 
     _ReadWriteBarrier();
 
-    float* p2 = (float*)this->hideFilter;
-    float v1x = p2[0] - a2[0];
-    float v1y = p2[1] - a2[1];
-    float v1z = p2[2] - a2[2];
+    float* hideVec = (float*)this->hideFilter;
+    float v1x = hideVec[0] - edge[0];
+    float v1y = hideVec[1] - edge[1];
+    float v1z = hideVec[2] - edge[2];
 
-    float v2x = a2[3] - a2[0];
-    float v2y = a2[4] - a2[1];
-    float v2z = a2[5] - a2[2];
+    float v2x = edge[3] - edge[0];
+    float v2y = edge[4] - edge[1];
+    float v2z = edge[5] - edge[2];
 
     float len1_sq = v1y * v1y + v1x * v1x + v1z * v1z;
     float len2_sq = v2y * v2y + v2x * v2x + v2z * v2z;
@@ -54,6 +55,6 @@ bool BSNavmeshSearchHideFilter::CanCrossEdge_1404ee7d0(float* a2, float* a3) {
         dot = (v1y * v2y + v1x * v2x + v1z * v2z) / sqrtf(len2_sq * len1_sq);
     }
 
-    *a3 = (dot > 0.0f ? dot : 0.0f) + s1;
+    *score = (dot > 0.0f ? dot : 0.0f) + distanceScore;
     return true;
 }

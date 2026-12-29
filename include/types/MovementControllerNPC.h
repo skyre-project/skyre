@@ -158,10 +158,10 @@ struct MovementControllerNPC {
     SKD_METHOD __int64 SetTargetSpeed(float f);         // sub_140798210
     SKD_METHOD void SetTargetAngle(Opaque_1407982a0_arg* arg /* src: GUESS (low) */);   // sub_1407982a0
     SKD_METHOD void ClearPlannerDirectControl();        // sub_140798330
-    SKD_METHOD unsigned PostWarpToMessage(void* a2, unsigned* a3); // sub_140798d30
+    SKD_METHOD unsigned PostWarpToMessage(void* location /* src: GUESS (medium) */, unsigned* vector /* src: GUESS (medium) */); // sub_140798d30
     SKD_METHOD int PostMessageA(unsigned long long* aspMessage /* name src: FO4_PDB */);     // sub_140798e20
     SKD_METHOD unsigned SendMessageA(MovementMessageFreezeDirection* callCtx /* src: GUESS (low) */);     // sub_140798ef0
-    SKD_METHOD MovementControllerNPC* DeletingDtor(unsigned int a2);       // sub_14079a7b0
+    SKD_METHOD MovementControllerNPC* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14079a7b0
     SKD_METHOD unsigned int GetControlsDriven_140796ac0(); // sub_140796ac0
     SKD_METHOD unsigned char ClearPendingMessagesOfType(unsigned int arg /* src: GUESS (low) */); // sub_140797c60
     SKD_METHOD char DoSetMotionDrivenFlight();          // sub_1407984d0
@@ -182,10 +182,10 @@ struct MovementControllerNPC {
     SKD_METHOD long long DoSetMotionDrivenLandLow();    // sub_140798820
     SKD_METHOD long long DoSetMotionDrivenFlightLow();  // sub_140798850
     SKD_METHOD long long DoSetStaticPathing();          // sub_140798880
-    SKD_METHOD long long ForceCurrentMovementType(int a2);    // sub_140798980
+    SKD_METHOD long long ForceCurrentMovementType(int movementType /* src: GUESS (high) */);    // sub_140798980
     SKD_METHOD __int64 ResetCurrentMovementType();      // sub_140798b40
     SKD_METHOD unsigned int HandleMovementTypeChange(MovementMessageMovementTypeChange* request /* src: GUESS (low) */); // sub_140799040
-    SKD_METHOD unsigned ProcessMessageAndCheckProcessLevel(MovementMessageWarpToLocation* p2, int id); // sub_140799090
+    SKD_METHOD unsigned ProcessMessageAndCheckProcessLevel(MovementMessageWarpToLocation* message /* src: GUESS (medium) */, int id); // sub_140799090
     SKD_METHOD bool FindMatchingEntry(void* key /* src: GUESS (low) */, unsigned long long* resultRef /* src: GUESS (medium) */); // sub_1412154f0
     SKD_METHOD void PlayIdleInternal();                 // sub_140798c30
     SKD_METHOD __int64 DoSetKeepOffsetFromActor();      // sub_140798900

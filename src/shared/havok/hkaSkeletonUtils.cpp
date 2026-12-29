@@ -318,20 +318,21 @@ void hkaSkeletonUtils::getDescendants(hkaSkeleton* skel, int16_t startBone, void
 }
 
 // sub_140bf2d40  name: hkaSkeletonUtils::getModelSpaceScale  // src: FO4_PDB (hkaSkeletonUtils::getModelSpaceScale, Diaphora partial match (Local affinity, ratio 0.884), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140bf2d40: accumulates bone scale vectors up the skeleton parent chain.
 // static
-void hkaSkeletonUtils::getModelSpaceScale(const hkaSkeleton* a1, void* a2__p, int a3, void* a4__p) {
+void hkaSkeletonUtils::getModelSpaceScale(const hkaSkeleton* skeleton /* src: GUESS (high) */, void* a2__p, int boneIndex /* src: GUESS (high) */, void* a4__p) {
     SKD_FN(140bf2d40);
-    const TransformEntry* a2 = (const TransformEntry*)a2__p;
-    __m128* a4 = (__m128*)a4__p;
+    const TransformEntry* transforms = (const TransformEntry*)a2__p;
+    __m128* scaleOut = (__m128*)a4__p;
     __m128 v = _mm_castsi128_ps(_mm_load_si128(&kVec4_1_copy3));
-    if (a3 != -1) {
-        const int16_t* parents = (const int16_t* const)a1->parentIndices.data;
+    if (boneIndex != -1) {
+        const int16_t* parents = (const int16_t* const)skeleton->parentIndices.data;
         do {
-            s64 idx = a3;
-            a3 = parents[idx];
-            v = _mm_mul_ps(v, a2[idx].scale);
-        } while (a3 != -1);
+            s64 idx = boneIndex;
+            boneIndex = parents[idx];
+            v = _mm_mul_ps(v, transforms[idx].scale);
+        } while (boneIndex != -1);
     }
-    *a4 = v;
+    *scaleOut = v;
 }

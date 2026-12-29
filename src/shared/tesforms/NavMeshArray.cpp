@@ -195,13 +195,14 @@ unsigned char NavMeshArray::FindNavmeshForPoint(void* key__p, void* outRef__p) {
 }
 
 // sub_1404c2510  name: NavMeshArray::FindClosestNavmeshForPoint  // src: FO4_PDB (?FindClosestNavmeshForPoint@NavMeshArray@@QEAA_NAEBVNiPoint3@@AEAV?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.4, gap 10.4)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404c2510: forwards (a1,a2,a3) to sub_1404c2530 with &local as 4th arg.
-long long NavMeshArray::FindClosestNavmeshForPoint(long long arg2 /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */) {
+long long NavMeshArray::FindClosestNavmeshForPoint(long long point /* src: GUESS (low) */, long long closestMesh /* src: GUESS (low) */) {
     SKD_FN(1404c2510);
-    NavMeshArray* arg1 /* src: GUESS (low) */ = this;
+    NavMeshArray* meshArray /* src: GUESS (low) */ = this;
     alignas(8) char scratch[2];  // sub_1404c2530 stores a word through r9
     // Callee is likely NavMeshInfoMap::FindClosestTriangle; scratch output is discarded here.
-    return NavMeshArray_FindClosestNavmeshAndTriangleForPoint((long long)arg1, arg2, arg3, scratch);
+    return NavMeshArray_FindClosestNavmeshAndTriangleForPoint((long long)meshArray, point, closestMesh, scratch);
 }
 
 // sub_1402d3f60  name: NavMeshArray::AddNavMesh  // src: GUESS (confidence: medium) (appends a navmesh pointer to a BSTArray under a global write lock, adds a ref, and is called from Lo)

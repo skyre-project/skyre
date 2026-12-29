@@ -46,11 +46,12 @@ struct Stream {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint64_t sub_140c429b0(Root* root /* src: GUESS (medium) */, Stream* stream /* src: GUESS (medium) */) {
     uint32_t i = 4;
-    int r0 = stream->write(stream, g_WriteThreeLevelArrayToStream_data, 4, &i, 1);
+    int headerBytes = stream->write(stream, g_WriteThreeLevelArrayToStream_data, 4, &i, 1);
     uint32_t count2 = 0;
-    stream->totalBytes += r0;
+    stream->totalBytes += headerBytes;
 
     uint32_t count1 = root->count;
     uint32_t count3 = 0;
@@ -60,27 +61,27 @@ extern "C" uint64_t sub_140c429b0(Root* root /* src: GUESS (medium) */, Stream* 
     uint32_t idx1 = 0;
     for (i = 0; idx1 < count1; i = idx1) {
         uint32_t sz = 4;
-        Level1* l1 = &root->items[idx1];
-        count2 = l1->count;
-        int r1 = stream->write(stream, l1, 4, &sz, 1);
+        Level1* groupItem = &root->items[idx1];
+        count2 = groupItem->count;
+        int groupBytes = stream->write(stream, groupItem, 4, &sz, 1);
         sz = 4;
-        stream->totalBytes += r1;
+        stream->totalBytes += groupBytes;
         stream->totalBytes += stream->write(stream, &count2, 4, &sz, 1);
 
         for (uint32_t j = 0; j < count2; ++j) {
             sz = 4;
-            Level2* l2 = &root->items[idx1].items[j];
-            count3 = l2->count;
-            int r2 = stream->write(stream, &root->items[idx1].items[j], 4, &sz, 1);
+            Level2* innerItem = &root->items[idx1].items[j];
+            count3 = innerItem->count;
+            int innerBytes = stream->write(stream, &root->items[idx1].items[j], 4, &sz, 1);
             sz = 4;
-            stream->totalBytes += r2;
+            stream->totalBytes += innerBytes;
             stream->totalBytes += stream->write(stream, &count3, 4, &sz, 1);
 
             for (uint32_t k = 0; k < count3; ++k) {
                 sz = 4;
-                int r3 = stream->write(stream, &root->items[idx1].items[j].items[k].a, 4, &sz, 1);
+                int leafBytes = stream->write(stream, &root->items[idx1].items[j].items[k].a, 4, &sz, 1);
                 sz = 4;
-                stream->totalBytes += r3;
+                stream->totalBytes += leafBytes;
                 stream->totalBytes += stream->write(stream, &root->items[idx1].items[j].items[k].b, 4, &sz, 1);
             }
         }

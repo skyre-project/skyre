@@ -665,7 +665,7 @@ char IAnimationGraphManagerHolder::LoadAnimationGraphManager(char** target /* sr
 
 // sub_140553430  name: IAnimationGraphManagerHolder::GetGraphVariableNiPoint3  // src: COMMONLIB (CommonLibSSE-po3)
 // Resolve handle via vcall, set TLS word 0x3A around a locked slot call to sub_140bd35a0, then release lock, restore TLS and drop refcount.
-unsigned char IAnimationGraphManagerHolder::GetGraphVariableNiPoint3(void* arg2 /* src: GUESS (low) */, Opaque_140553430_arg3* arg3 /* src: GUESS (low) */) {
+unsigned char IAnimationGraphManagerHolder::GetGraphVariableNiPoint3(void* variableName /* src: GUESS (low) */, Opaque_140553430_arg3* outPoint /* src: GUESS (low) */) {
     SKD_FN(140553430);
     unsigned char result = 0;  // src: GUESS (medium)
     Struct_140553430_holder* resolved = 0;  // src: GUESS (medium)
@@ -683,7 +683,7 @@ unsigned char IAnimationGraphManagerHolder::GetGraphVariableNiPoint3(void* arg2 
                 Opaque_140553430_arrayBase* arrayBase = (Opaque_140553430_arrayBase*)(holder->unk40 >= 0 ? (char*)holder->unk48 : (char*)&holder->unk48);  // src: GUESS (low)
                 BShkbAnimationGraph* entry = (BShkbAnimationGraph*)(((void**)arrayBase)[index]);  // src: GUESS (low)
                 if (entry)
-                    result = BShkbAnimationGraph_GetVariableImpl_d35a0(entry, arg2, arg3);
+                    result = BShkbAnimationGraph_GetVariableImpl_d35a0(entry, variableName, outPoint);
             }
         }
         *tlsWord = savedTls;
@@ -1085,10 +1085,11 @@ unsigned char IAnimationGraphManagerHolder::SetAnimationGraphTargets(NiNode* val
 }
 
 // sub_140553f00  name: IAnimationGraphManagerHolder::UpdateAnimationGraphManager  // src: FO4_PDB (?UpdateAnimationGraphManager@IAnimationGraphManagerHolder@@QEAA_NM@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.7, 5.4 above the next one)
+// locals: src: GUESS (confidence: low) (named from their use)
 bool IAnimationGraphManagerHolder::UpdateAnimationGraphManager_140553f00(float delta /* src: GUESS (medium) */) {
     SKD_FN(140553f00);
     SimpleAnimationGraphManagerHolder* self = (SimpleAnimationGraphManagerHolder*)this;
-    struct alignas(8) v6_frame {  // frame_fix: retail frame object v6 (v6,v7,v8,v9,v10,v11,v12), class 14
+    struct alignas(8) v6_frame {  // frame_fix: retail frame object frameDelta (frameDelta,extraWord,reserved,spareWord,updateFlags,updateMode,updateEnabled), class 14
         float v6;  // 00
         unsigned char _pad_4[0x4];
         unsigned long long v7;          // 08
@@ -1100,43 +1101,43 @@ bool IAnimationGraphManagerHolder::UpdateAnimationGraphManager_140553f00(float d
         unsigned char _pad_2F[0x1];
     } v6_ff;
     typedef float v6_ff_t;
-    v6_ff_t& v6 = v6_ff.v6;
+    v6_ff_t& frameDelta = v6_ff.v6;
     typedef unsigned long long v7_ff_t;
-    v7_ff_t& v7 = v6_ff.v7;
+    v7_ff_t& extraWord = v6_ff.v7;
     typedef unsigned long long v8_ff_t[2];
-    v8_ff_t& v8 = v6_ff.v8;
+    v8_ff_t& reserved = v6_ff.v8;
     typedef unsigned long long v9_ff_t;
-    v9_ff_t& v9 = v6_ff.v9;
+    v9_ff_t& spareWord = v6_ff.v9;
     typedef int v10_ff_t;
-    v10_ff_t& v10 = v6_ff.v10;
+    v10_ff_t& updateFlags = v6_ff.v10;
     typedef short v11_ff_t;
-    v11_ff_t& v11 = v6_ff.v11;
+    v11_ff_t& updateMode = v6_ff.v11;
     typedef char v12_ff_t;
-    v12_ff_t& v12 = v6_ff.v12;
-    v6 = delta;
-    v7 = 0;
-    memset(v8, 0, sizeof(v8));
-    v9 = 0;
-    v10 = 0x1000000;
-    v11 = 1;
-    v12 = 1;
+    v12_ff_t& updateEnabled = v6_ff.v12;
+    frameDelta = delta;
+    extraWord = 0;
+    memset(reserved, 0, sizeof(reserved));
+    spareWord = 0;
+    updateFlags = 0x1000000;
+    updateMode = 1;
+    updateEnabled = 1;
     bool result = false;  // src: GUESS (medium)
     BSAnimationGraphManager* ref = 0;  // src: GUESS (medium) (out-param of the second virtual probe)
     Rel g;  // src: GUESS (medium) (RAII release guard for ref)
     g.p = 0;
     if (((unsigned char (*)(void*))(*(SimpleAnimationGraphManagerHolder_vtbl**)(self))->ShouldUpdateAnimation)(self) &&
         self->GetAnimationGraphManagerImpl(&ref)) {
-        ((void (*)(BSAnimationGraphManager* obj, AnimationUpdateData* fp))BSAnimationGraphManager_Update)(ref, (AnimationUpdateData*)&v6);
+        ((void (*)(BSAnimationGraphManager* obj, AnimationUpdateData* fp))BSAnimationGraphManager_Update)(ref, (AnimationUpdateData*)&frameDelta);
         result = true;
     }
     // Hand the ref to the guard so it is released on return.
     g.p = ref;
-    (void)v7;
-    (void)v8;
-    (void)v9;
-    (void)v10;
-    (void)v11;
-    (void)v12;
+    (void)extraWord;
+    (void)reserved;
+    (void)spareWord;
+    (void)updateFlags;
+    (void)updateMode;
+    (void)updateEnabled;
     return result;
 }
 

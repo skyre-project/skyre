@@ -29,7 +29,7 @@ struct GASExecutionContext {
     unsigned char _pad_61[0x7];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void WaitForFrameOpCode(Struct_140d1e1b0* a2, int a3); // sub_140d2f210
+    SKD_METHOD void WaitForFrameOpCode(Struct_140d1e1b0* actionBuffer /* src: GUESS (medium) */, int opcode /* src: GUESS (medium) */); // sub_140d2f210
 };
 
 static_assert(sizeof(GASExecutionContext) == 0x68, "GASExecutionContext layout");

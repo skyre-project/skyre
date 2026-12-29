@@ -19,18 +19,19 @@ struct Struct_1410565d0_b {
 };
 static_assert(sizeof(Struct_1410565d0_b) == 0xD4, "Struct_1410565d0_b layout");
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1410565d0(Struct_1410565d0_b* b /* src: GUESS (medium) byte view for raw offsets */, float s /* src: GUESS (medium) */) {
     float* v = &((Struct_1410565d0_b_2*)b)->unkC0;  // src: GUESS (medium) vec4 at +0xc0
     v[0] = s * v[0];
     v[1] = s * v[1];
     v[2] = s * v[2];
     v[3] = s * v[3];
-    float s3 = s * s * s;  // src: GUESS (high) cube of scale, applied to 3x3 block
+    float scaleCube = s * s * s;  // src: GUESS (high) cube of scale, applied to 3x3 block
     for (int i = 0; i < 3; ++i) {
         float* p = &((float*)(((Struct_1410565d0_b_2*)b)->unk90))[i];  // src: GUESS (medium) current row of 3x3 block
-        p[0] = s3 * p[0];
-        p[4] = s3 * p[4];
-        p[8] = s3 * p[8];
+        p[0] = scaleCube * p[0];
+        p[4] = scaleCube * p[4];
+        p[8] = scaleCube * p[8];
     }
     b->unkD0 = s * b->unkD0;
 }

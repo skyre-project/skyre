@@ -16,11 +16,11 @@ extern "C" unsigned int DAT_141ab8140[];
 extern "C" unsigned int DAT_141ab8160;
 extern "C" unsigned int DAT_141ab8180;
 
-extern "C" void sub_1411ab750(Struct_141198720* param_1) {
-    Struct_141196a30* const self_ = (Struct_141196a30*)param_1;
-    Struct_141198720* tbl = param_1;  // src: GUESS (medium)
+extern "C" void sub_1411ab750(Struct_141198720* reader /* src: GUESS (low) */) {
+    Struct_141196a30* const self_ = (Struct_141196a30*)reader;
+    Struct_141198720* tbl = reader;  // src: GUESS (medium)
     self_->unk160 = 0;
-    png_init_read_transformations(param_1);
+    png_init_read_transformations(reader);
 
     unsigned int rowSize = self_->unk1D8;  // src: GUESS (low)
     unsigned int stride;  // src: GUESS (low)
@@ -107,13 +107,13 @@ extern "C" void sub_1411ab750(Struct_141198720* param_1) {
     else
         rowAlloc = (bits >> 3) * rowAlloc;
 
-    long long rowBuf = png_malloc(param_1, rowAlloc + 0x41 + (((int)(bits + 7)) >> 3));  // src: GUESS (medium)
+    long long rowBuf = png_malloc(reader, rowAlloc + 0x41 + (((int)(bits + 7)) >> 3));  // src: GUESS (medium)
     self_->unk438 = rowBuf;
     self_->unk200 = rowBuf + 0x20;
     if ((unsigned int)self_->unk1E4 == 0xffffffffu)
-        png_error((PngReadContext*)param_1, "Row has too many bytes to allocate in memory.");
-    long long idxBuf = png_malloc(param_1, self_->unk1E4 + 1);  // src: GUESS (medium)
+        png_error((PngReadContext*)reader, "Row has too many bytes to allocate in memory.");
+    long long idxBuf = png_malloc(reader, self_->unk1E4 + 1);  // src: GUESS (medium)
     self_->unk1F8 = idxBuf;
-    png_memset(param_1, idxBuf, 0, self_->unk1E4 + 1);
+    png_memset(reader, idxBuf, 0, self_->unk1E4 + 1);
     self_->unk150 = self_->unk150 | 0x40;
 }

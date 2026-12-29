@@ -38,6 +38,7 @@ struct Table {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140feeb30(Table* table /* src: GUESS (medium) (first argument, fields accessed as table) */,
                               const unsigned long long* key /* src: GUESS (high) (key passed by pointer, stored into entries) */,
                               const Struct_140feeb30_value* value /* src: GUESS (high) (value byte stored into entries) */) {
@@ -74,9 +75,9 @@ extern "C" bool sub_140feeb30(Table* table /* src: GUESS (medium) (first argumen
                     got = c->next ? 0 : c;
                 } while (!got);
                 table->free = nfree - 1;
-                unsigned h2;  // src: GUESS (low) (hash of occupant key)
-                BSCRC32_CRC_8Bytes(&h2, slot->key);
-                Entry* home = &entries[(table->capacity - 1) & h2];  // src: GUESS (medium) (occupant's home slot)
+                unsigned slotHash;  // src: GUESS (low) (hash of occupant key)
+                BSCRC32_CRC_8Bytes(&slotHash, slot->key);
+                Entry* home = &entries[(table->capacity - 1) & slotHash];  // src: GUESS (medium) (occupant's home slot)
                 if (slot == home) {
                     got->key = *key;
                     got->value = (const unsigned char)value->unk00;

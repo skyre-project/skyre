@@ -38,7 +38,7 @@ struct BSPathingSolution {
     SKD_METHOD int GetVirtualPathingNodeIndex(char* record /* src: GUESS (medium) */); // sub_14120a560
     SKD_METHOD float ComputeDetailedPathLength();       // sub_1411d8080
     SKD_METHOD void* GetLastNode_1411c7090();           // sub_1411c7090
-    SKD_METHOD void Read(PathingStreamLoadGame* a2);    // sub_1411d7440
+    SKD_METHOD void Read(PathingStreamLoadGame* stream /* src: GUESS (medium) */);    // sub_1411d7440
     SKD_METHOD bool IsValid();                          // sub_1411d7a50
     SKD_METHOD bool ComputeLocationFromParameter(float afCurrentSplineParameter /* name src: FO4_PDB */, void* out__p); // sub_1411d8b00
     SKD_METHOD int FindPointOnPath(float sampleParam /* src: GUESS (medium) */, float f3 /* src: GUESS (low) */, bool b /* src: GUESS (low) */, long long a5 /* src: GUESS (low) */, long long a6 /* src: GUESS (low) */, float a7 /* src: GUESS (low) */); // sub_1411d8c20

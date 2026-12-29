@@ -1012,6 +1012,7 @@ void Sky::BlendWeatherPose(unsigned poseIdxA /* src: GUESS (low) */, unsigned po
 }
 
 // sub_140415d50  name: Sky::UpdateColorsFromTemplate  // src: LE_MAP (?UpdateColorsFromTemplate@Sky@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 void Sky::UpdateColorsFromTemplate() {
     SKD_FN(140415d50);
     Color3* out0 = (Color3*)&this->skyColor[4].red;  // src: GUESS (low)
@@ -1019,16 +1020,16 @@ void Sky::UpdateColorsFromTemplate() {
         const float zr = *(float*)NiColor_BLACK;  // src: GUESS (low)
         const float zg = *(float*)g_Moon_Update_float;  // src: GUESS (low)
         const float zb = *(float*)g_TESObjectLIGH_GenDynamic_float;  // src: GUESS (low)
-        Color3 a0 = {zr, zg, zb}, a1 = {zr, zg, zb}, a2 = {zr, zg, zb}, a3 = {zr, zg, zb};  // src: GUESS (low)
-        Color3 b0 = {zr, zg, zb}, b1 = {zr, zg, zb}, b2 = {zr, zg, zb}, b3 = {zr, zg, zb};  // src: GUESS (low)
-        this->GetColorsFromTemplate(Sky_GetPreviousRoomLightingTemplate(this), (clib::BSTArray<void>*)&a0, &a1, &a2, (Struct_140416ca0*)&a3);
-        this->GetColorsFromTemplate(Sky_GetCurrentRoomLightingTemplate(this), (clib::BSTArray<void>*)&b0, &b1, &b2, (Struct_140416ca0*)&b3);
+        Color3 prevAmbient = {zr, zg, zb}, a1 = {zr, zg, zb}, a2 = {zr, zg, zb}, a3 = {zr, zg, zb};  // src: GUESS (low)
+        Color3 currAmbient = {zr, zg, zb}, b1 = {zr, zg, zb}, b2 = {zr, zg, zb}, b3 = {zr, zg, zb};  // src: GUESS (low)
+        this->GetColorsFromTemplate(Sky_GetPreviousRoomLightingTemplate(this), (clib::BSTArray<void>*)&prevAmbient, &a1, &a2, (Struct_140416ca0*)&a3);
+        this->GetColorsFromTemplate(Sky_GetCurrentRoomLightingTemplate(this), (clib::BSTArray<void>*)&currAmbient, &b1, &b2, (Struct_140416ca0*)&b3);
 
         float t = this->lightingTransition;  // src: GUESS (medium)
         Color3 c;  // src: GUESS (low)
-        c.r = (b0.r - a0.r) * t + a0.r;
-        c.b = (b0.b - a0.b) * t + a0.b;
-        c.g = (b0.g - a0.g) * t + a0.g;
+        c.r = (currAmbient.r - prevAmbient.r) * t + prevAmbient.r;
+        c.b = (currAmbient.b - prevAmbient.b) * t + prevAmbient.b;
+        c.g = (currAmbient.g - prevAmbient.g) * t + prevAmbient.g;
         *out0 = c;
 
         t = this->lightingTransition;
@@ -1184,6 +1185,7 @@ void Sky::UpdateLightFadeFromTemplate() {
 }
 
 // sub_140416490  name: Sky::SetDirectionalAmbientBlend  // src: LE_MAP (?SetDirectionalAmbientBlend@Sky@@QAEXPAUCOLOR_BLEND@1@PAVTESWeather@@1W4ColorTime@3@2@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140416490: blends 7 packed RGB colors and a float weight across 1 or 2 state records, then calls sub_1414ec3b0
 void Sky::SetDirectionalAmbientBlend(const float* weights /* src: GUESS (medium) */, TESWeather* stateA /* src: GUESS (medium) */, TESWeather* stateB /* src: GUESS (medium) */, int indexA /* src: GUESS (medium) */, int indexB /* src: GUESS (medium) */) {
     SKD_FN(140416490);
@@ -1203,27 +1205,27 @@ void Sky::SetDirectionalAmbientBlend(const float* weights /* src: GUESS (medium)
             dst = reinterpret_cast<Vec3*>((unsigned char*)&this->directionalAmbientColors) + idx;
         }
 
-        float w5 = weights[5];
-        float w4 = weights[4];
+        float weightB = weights[5];
+        float weightA = weights[4];
 
-        PackedColor c1 = sets1[indexB].colors[i];
-        PackedColor c0 = sets1[indexA].colors[i];
+        PackedColor colorB = sets1[indexB].colors[i];
+        PackedColor colorA = sets1[indexA].colors[i];
 
         Vec3 tmp;
-        tmp.x = (static_cast<float>(c1.r) * inv255) * w5 + (static_cast<float>(c0.r) * inv255) * w4;
-        tmp.y = (static_cast<float>(c1.g) * inv255) * w5 + (static_cast<float>(c0.g) * inv255) * w4;
-        tmp.z = (static_cast<float>(c1.b) * inv255) * w5 + (static_cast<float>(c0.b) * inv255) * w4;
+        tmp.x = (static_cast<float>(colorB.r) * inv255) * weightB + (static_cast<float>(colorA.r) * inv255) * weightA;
+        tmp.y = (static_cast<float>(colorB.g) * inv255) * weightB + (static_cast<float>(colorA.g) * inv255) * weightA;
+        tmp.z = (static_cast<float>(colorB.b) * inv255) * weightB + (static_cast<float>(colorA.b) * inv255) * weightA;
         *dst = tmp;
 
         if (stateB) {
-            PackedColor d0 = sets2[indexA].colors[i];
-            PackedColor d1 = sets2[indexB].colors[i];
-            float w7 = weights[7];
-            float w6 = weights[6];
+            PackedColor colorStateA = sets2[indexA].colors[i];
+            PackedColor colorStateB = sets2[indexB].colors[i];
+            float weightStateB = weights[7];
+            float weightStateA = weights[6];
 
-            dst->x += (static_cast<float>(d0.r) * inv255) * w6 + (static_cast<float>(d1.r) * inv255) * w7;
-            dst->y += (static_cast<float>(d0.g) * inv255) * w6 + (static_cast<float>(d1.g) * inv255) * w7;
-            dst->z += (static_cast<float>(d0.b) * inv255) * w6 + (static_cast<float>(d1.b) * inv255) * w7;
+            dst->x += (static_cast<float>(colorStateA.r) * inv255) * weightStateA + (static_cast<float>(colorStateB.r) * inv255) * weightStateB;
+            dst->y += (static_cast<float>(colorStateA.g) * inv255) * weightStateA + (static_cast<float>(colorStateB.g) * inv255) * weightStateB;
+            dst->z += (static_cast<float>(colorStateA.b) * inv255) * weightStateA + (static_cast<float>(colorStateB.b) * inv255) * weightStateB;
         }
     }
 
@@ -1759,6 +1761,7 @@ void Sky::ClearStoredCloudTextures() {
 }
 
 // sub_140418ae0  name: Sky::CollectTexturePaths  // src: GUESS (confidence: medium) (appends sky, moon and sun texture paths from the current weather into the list)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140418ae0 — collects sky/moon/sun texture paths from weather into the passed list
 void Sky::CollectTexturePaths(Struct_14040d030* list /* src: GUESS (medium) */) {
     SKD_FN(140418ae0);
@@ -1787,13 +1790,13 @@ void Sky::CollectTexturePaths(Struct_14040d030* list /* src: GUESS (medium) */) 
     Struct_14040e8b0* moonSlot = (Struct_14040e8b0*)sub_140419f10(list);  // src: GUESS (medium)
     BSFixedString_ctor_b0f90(reinterpret_cast<char**>(moonSlot), "Textures\\Sky\\MoonShadow.dds");
 
-    Clouds* c1 = this->clouds;  // src: GUESS (medium)
-    if (c1 != nullptr)
-        c1->CollectTexturePaths(this, list);
+    Clouds* cloudsObj = this->clouds;  // src: GUESS (medium)
+    if (cloudsObj != nullptr)
+        cloudsObj->CollectTexturePaths(this, list);
 
-    Moon* c2 = this->masser;  // src: GUESS (medium)
-    if (c2 != nullptr)
-        sub_14040e8b0((char*)c2, reinterpret_cast<char*>(this), list);
+    Moon* masserObj = this->masser;  // src: GUESS (medium)
+    if (masserObj != nullptr)
+        sub_14040e8b0((char*)masserObj, reinterpret_cast<char*>(this), list);
 }
 
 // sub_140418d40  name: Sky::ClearWorldMapSkyTextures  // src: FO4_PDB (?ClearWorldMapSkyTextures@Sky@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 11.8, gap 3.7)

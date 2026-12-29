@@ -22,9 +22,9 @@ struct AllocFunctor {
 
 // sub_14151d650  name: BSGrassShaderProperty::CopyMembers  // src: FO4_PDB (order: between 14151d570 and 14151d790; same size, bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 56, here 56)
 // sub_14151d650: forward to sub_141518700, then copy dwords +0x180/+0x184 from a1 to a2.
-long long BSGrassShaderProperty::CopyMembers(BSGrassShaderProperty* dst /* src: GUESS (medium) */, Opaque_14151d650_a3* a3) {
+long long BSGrassShaderProperty::CopyMembers(BSGrassShaderProperty* dst /* src: GUESS (medium) */, Opaque_14151d650_a3* cloningProcess /* src: GUESS (high) */) {
     SKD_FN(14151d650);
-    BSLightingShaderProperty_CopyMembers(this, dst, (NiCloningProcess*)a3);
+    BSLightingShaderProperty_CopyMembers(this, dst, (NiCloningProcess*)cloningProcess);
     // clampMode (0x180) is a byte array in the header, so the dword copy stays as a cast
     dst->clampMode = this->clampMode;
     unsigned int value = *(unsigned int*)&this->wavePeriod;  // this: GUESS (low)

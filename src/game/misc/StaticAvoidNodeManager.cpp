@@ -365,6 +365,7 @@ BSEventNotifyControl StaticAvoidNodeManager::ProcessEvent(const CellAttachDetach
 }
 
 // sub_1407b5b90  name: StaticAvoidNodeManager::AddAvoidNode  // src: LE_MAP (?AddAvoidNode@StaticAvoidNodeManager@@UAEXAAVBSPathingLocation@@M@Z, matched by vtable slot 0x1 of StaticAvoidNodeManager)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407b5b90: adds or updates a bounding sphere in a cell-keyed scatter table
 void StaticAvoidNodeManager::AddAvoidNode(float* pos, float radius) {
     SKD_FN(1407b5b90);
@@ -436,8 +437,8 @@ found:
             float dx = e->x - px;
             float dy = e->y - py;
             float dz = e->z - pz;
-            float d2 = (dy * dy + dx * dx) + dz * dz;
-            float newR = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(d2))) + radius;
+            float distSquared = (dy * dy + dx * dx) + dz * dz;
+            float newR = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSquared))) + radius;
             if (newR > e->r)
                 e->r = newR;
             return;

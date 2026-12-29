@@ -225,7 +225,7 @@ NativeFunction9* NativeFunction9::DeletingDtor_StaticFunctionTag(unsigned int de
 
 // sub_140a2e4d0  name: BSScript::NativeFunction9<BSScript::StaticFunctionTag,void,bool,bool,bool,bool,bool,bool,bool,bool,unsigned int>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction9@UStaticFunctionTag@BSScript@@X_N_N_N_N_N_N_N_NI@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction9@UStaticFunctionTag@BSScript@@X_N_N_N_N_N_N_N_NI@BSScript)
 // sub_140a2e4d0: native-function thunk; reads eight bools and an int arg and calls the function pointer at this+0x50, returns the cached none-variant.
-char NativeFunction9::MarshallAndDispatch(void* unk2 /* src: GUESS (low) */, void* callee /* src: GUESS (low) */, unsigned a4 /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, char* args__p /* src: GUESS (medium) */) {
+char NativeFunction9::MarshallAndDispatch(void* unk2 /* src: GUESS (low) */, void* callee /* src: GUESS (low) */, unsigned stackId /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, char* args__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* args = (BSScript__StackFrame*)args__p;
     SKD_FN(140a2e4d0);
     unsigned argCount = BSScript_Stack_GetPageForFrame((char*)args->parent, args);  // src: GUESS (low)
@@ -246,7 +246,7 @@ char NativeFunction9::MarshallAndDispatch(void* unk2 /* src: GUESS (low) */, voi
             if (intVar->unk08 >= 0) iv = intVar->unk08;
         }
     }
-    (*(FunctionPointer<void(void*, unsigned, long long, bool, bool, bool, bool, bool, bool, bool, bool, int)>*)(&this->stub))(callee, a4, 0, flag0, flag1, flag2, flag3, flag4, flag5, flag6, flag7, iv);
+    (*(FunctionPointer<void(void*, unsigned, long long, bool, bool, bool, bool, bool, bool, bool, bool, int)>*)(&this->stub))(callee, stackId, 0, flag0, flag1, flag2, flag3, flag4, flag5, flag6, flag7, iv);
     Epilogue(result);
     return 1;
 }
@@ -263,21 +263,22 @@ NativeFunction9* NativeFunction9::DeletingDtor_TESObjectREFR(unsigned int flags 
 }
 
 // sub_140a5cea0  name: BSScript::NativeFunction9<TESObjectREFR,void,float,float,float,float,float,float,float,float,float>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction9@VTESObjectREFR@@XMMMMMMMMM@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction9@VTESObjectREFR@@XMMMMMMMMM@BSScript)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140a5cea0: Papyrus native function invoker (void return, 9 float parameters)
 unsigned int NativeFunction9::MarshallAndDispatch(unsigned* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, void* arStackFrame__p /* name src: FO4_PDB */) {
     BSScript__StackFrame* arStackFrame = (BSScript__StackFrame*)arStackFrame__p;
     SKD_FN(140a5cea0);
     unsigned offset = BSScript_Stack_GetPageForFrame((char*)arStackFrame->parent, arStackFrame);  // src: GUESS (medium)
 
-    float a0 = UnpackFloat(arStackFrame, 0, offset);  // src: GUESS (low)
-    float a1 = UnpackFloat(arStackFrame, 1, offset);  // src: GUESS (low)
-    float a2 = UnpackFloat(arStackFrame, 2, offset);  // src: GUESS (low)
-    float a3 = UnpackFloat(arStackFrame, 3, offset);  // src: GUESS (low)
-    float a4 = UnpackFloat(arStackFrame, 4, offset);  // src: GUESS (low)
-    float a5 = UnpackFloat(arStackFrame, 5, offset);  // src: GUESS (low)
-    float a6 = UnpackFloat(arStackFrame, 6, offset);  // src: GUESS (low)
-    float a7 = UnpackFloat(arStackFrame, 7, offset);  // src: GUESS (low)
-    float a8 = UnpackFloat(arStackFrame, 8, offset);  // src: GUESS (low)
+    float firstFloat = UnpackFloat(arStackFrame, 0, offset);  // src: GUESS (low)
+    float secondFloat = UnpackFloat(arStackFrame, 1, offset);  // src: GUESS (low)
+    float thirdFloat = UnpackFloat(arStackFrame, 2, offset);  // src: GUESS (low)
+    float fourthFloat = UnpackFloat(arStackFrame, 3, offset);  // src: GUESS (low)
+    float fifthFloat = UnpackFloat(arStackFrame, 4, offset);  // src: GUESS (low)
+    float sixthFloat = UnpackFloat(arStackFrame, 5, offset);  // src: GUESS (low)
+    float seventhFloat = UnpackFloat(arStackFrame, 6, offset);  // src: GUESS (low)
+    float eighthFloat = UnpackFloat(arStackFrame, 7, offset);  // src: GUESS (low)
+    float ninthFloat = UnpackFloat(arStackFrame, 8, offset);  // src: GUESS (low)
 
     typedef void (*Callback)(void*, unsigned, long long, float, float, float, float, float, float, float, float, float);
     Callback cb = (Callback)this->stub;  // src: GUESS (medium)
@@ -285,7 +286,7 @@ unsigned int NativeFunction9::MarshallAndDispatch(unsigned* arSelf /* name src: 
     bool ok = true;  // src: GUESS (medium)
     long long base = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(arSelf);  // src: GUESS (medium)
     if (base) {
-        cb(arVM, auiStackID, base, a0, a1, a2, a3, a4, a5, a6, a7, a8);
+        cb(arVM, auiStackID, base, firstFloat, secondFloat, thirdFloat, fourthFloat, fifthFloat, sixthFloat, seventhFloat, eighthFloat, ninthFloat);
     } else {
         ok = false;
     }

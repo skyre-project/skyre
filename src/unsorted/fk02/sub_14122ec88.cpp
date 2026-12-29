@@ -5,6 +5,6 @@ struct MovementPlannerAgentNavmeshBounds;
 struct Opaque_14122ec88_a1;
 extern "C" MovementPlannerAgentNavmeshBounds* MovementPlannerAgentNavmeshBounds_dtor_2eca0(void* a1, char a2);  // 14122eca0
 
-extern "C" MovementPlannerAgentNavmeshBounds* sub_14122ec88(Opaque_14122ec88_a1* a1, char a2) {
-    return MovementPlannerAgentNavmeshBounds_dtor_2eca0((char*)a1 - 0x20, a2);
+extern "C" MovementPlannerAgentNavmeshBounds* sub_14122ec88(Opaque_14122ec88_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return MovementPlannerAgentNavmeshBounds_dtor_2eca0((char*)subobject - 0x20, deleteFlags);
 }

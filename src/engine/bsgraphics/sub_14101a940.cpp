@@ -1,9 +1,9 @@
 // name: BSGraphics_UpdatePackedSlotState  // src: GUESS (confidence: low) (packs a 32-bit slot value into a 64-bit word, sets a dirty bit, increments the slot by delta; no cal)
 #include "skd_ints.h"
-// sub_14101a940: bit-field update of a packed 64-bit word from a 32-bit slot pair; returns a6 or a1.
+// sub_14101a940: bit-field update of a packed 64-bit word from a 32-bit slot pair; returns a6 or fallback.
 
 extern "C" unsigned __int64 sub_14101a940(
-    u64 a1 /* src: GUESS (low) */,
+    u64 fallback /* src: GUESS (low) */,
     unsigned int* outValue /* src: GUESS (medium) */,
     unsigned int* slotPair /* src: GUESS (medium) */,
     u64* packedWord /* src: GUESS (medium) */,
@@ -11,7 +11,7 @@ extern "C" unsigned __int64 sub_14101a940(
     unsigned int delta /* src: GUESS (medium) */,
     unsigned int flags /* src: GUESS (medium) */) {
     unsigned int slotIndex = (flags >> shift) & 1u;  // src: GUESS (medium)
-    if (a1 || slotIndex) {
+    if (fallback || slotIndex) {
         unsigned int* slotPtr = slotPair + slotIndex;  // src: GUESS (medium)
         unsigned int slotValue = *slotPtr;  // src: GUESS (medium)
         *outValue = slotValue;
@@ -26,5 +26,5 @@ extern "C" unsigned __int64 sub_14101a940(
         *slotPtr += delta;
         return delta;  // src: GUESS (low)
     }
-    return a1;
+    return fallback;
 }

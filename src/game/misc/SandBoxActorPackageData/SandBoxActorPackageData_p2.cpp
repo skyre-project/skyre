@@ -569,24 +569,25 @@ __forceinline bool test_not_bit5(unsigned char v) {
 }
 
 // sub_1407bd6a0  name: SandBoxActorPackageData::SetUpNextActivity  // src: LE_MAP (?SetUpNextActivity@SandBoxActorPackageData@@QAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 13.8, gap 3.5)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407bd6a0: selects and updates the next active time slot on the target object
 void SandBoxActorPackageData::UpdateTimeSlot() {
     SKD_FN(1407bd6a0);
     bool sameDayPassed = false;  // src: GUESS (medium)
     unsigned int curDay = Calendar_GetMidnightsPassed(Calendar_pInstance);  // src: GUESS (medium)
     float curHour = Calendar_GetHour((const Struct_140645ef0*)Calendar_pInstance);  // src: GUESS (medium)
-    float h24 = kFloat_24;  // src: GUESS (medium)
+    float dayLength = kFloat_24;  // src: GUESS (medium)
     bool flag = false;  // src: GUESS (low)
 
     if (this->scheduledActivity != -1) {
         float endHour = (*(float*)&this->scheduledActivityDuration) + *(float*)&this->scheduledActivityStartHour;  // src: GUESS (medium)
         unsigned int schedDay = this->scheduledActivityDay;  // src: GUESS (medium)
-        if (endHour >= h24) {
+        if (endHour >= dayLength) {
             float neg24 = kFloat_Neg24;  // src: GUESS (low)
             do {
                 endHour += neg24;
                 ++schedDay;
-            } while (endHour >= h24);
+            } while (endHour >= dayLength);
         }
         if (curDay == schedDay) {
             if (curHour < endHour)
@@ -623,13 +624,13 @@ void SandBoxActorPackageData::UpdateTimeSlot() {
                     continue;
                 targetStart = windowStart;
             } else {
-                targetStart = windowStart + h24;
+                targetStart = windowStart + dayLength;
             }
         } else {
             if (!isPast)
                 targetStart = windowStart;
             else
-                targetStart = windowStart + h24;
+                targetStart = windowStart + dayLength;
         }
 
         float diff = targetStart - hour;  // src: GUESS (medium)
@@ -657,17 +658,17 @@ void SandBoxActorPackageData::UpdateTimeSlot() {
 }
 
 // sub_1407bd8d0  name: SandBoxActorPackageData::InitLocation  // src: LE_MAP (?InitLocation@SandBoxActorPackageData@@QAEXPAVActor@@PAVPackageLocation@@@Z, matched within its source file (tools: small pool), confidence: medium: score 15.0, gap 4.1)
-// sub_1407bd8d0 -- resolve a form id from a source descriptor (a3 selects the kind: 0 -> handle of a3's target, 1..3 -> default,
-// 4..5 -> id read through a2's +0xf8 slot, 6 -> a2's reference, else default) and store it at +0x14; then look the stored id up
+// sub_1407bd8d0 -- resolve a form id from a source descriptor (location selects the kind: 0 -> handle of location's target, 1..3 -> default,
+// 4..5 -> id read through actor's +0xf8 slot, 6 -> actor's reference, else default) and store it at +0x14; then look the stored id up
 // again and, when the found object has the +0x70 attribute, cache its (value*1000 + base) at +0x20.
-void SandBoxActorPackageData::InitLocation(Actor* a2, PackageLocation* a3) {
+void SandBoxActorPackageData::InitLocation(Actor* actor /* src: GUESS (medium) */, PackageLocation* location /* src: GUESS (medium) */) {
     SKD_FN(1407bd8d0);
     unsigned formId;  // src: GUESS (medium)
     unsigned resolvedFromTarget;  // src: GUESS (low)
     unsigned resolvedFromLoc;  // src: GUESS (low)
     char scratch[8];  // src: GUESS (low)
     char* dst = (char*)&this->locationHandle;  // src: GUESS (medium)
-    int kind = PackageLocation_GetLocType(a3);  // src: GUESS (medium)
+    int kind = PackageLocation_GetLocType(location);  // src: GUESS (medium)
     if (kind) {
         if (kind <= 3) {
         L14:
@@ -676,7 +677,7 @@ void SandBoxActorPackageData::InitLocation(Actor* a2, PackageLocation* a3) {
         }
         if (kind > 5) {
             if (kind != 6) goto L14;
-            TESObjectREFR* t = (TESObjectREFR*)TESObjectREFR_GetLinkedRef(a2, 0);  // src: GUESS (low) [retyped t -> TESObjectREFR: GUESS (confidence: medium), read off the code]
+            TESObjectREFR* t = (TESObjectREFR*)TESObjectREFR_GetLinkedRef(actor, 0);  // src: GUESS (low) [retyped t -> TESObjectREFR: GUESS (confidence: medium), read off the code]
             if (!t || (F_(unsigned, t, 0x28) & 0x3ff) != 0) {
                 CreateRefHandle(&resolvedFromTarget, t);
                 formId = resolvedFromTarget;
@@ -685,13 +686,13 @@ void SandBoxActorPackageData::InitLocation(Actor* a2, PackageLocation* a3) {
             }
             goto L16;
         }
-        AIProcess* slot = a2->currentProcess;  // src: GUESS (medium)
+        AIProcess* slot = actor->currentProcess;  // src: GUESS (medium)
         if (slot) {
             formId = *(unsigned*)AIProcess_GetGenericLocation(slot, scratch);
             goto L16;
         }
     } else {
-        char* t = a3->GetLocReference();  // src: GUESS (low)
+        char* t = location->GetLocReference();  // src: GUESS (low)
         if (!t || (F_(unsigned, t, 0x28) & 0x3ff) != 0) {
             CreateRefHandle(&resolvedFromLoc, (TESObjectREFR*)t);
             formId = resolvedFromLoc;
@@ -864,6 +865,7 @@ void SandBoxActorPackageData::ForgetTargetAndPickProcedure(Actor* ctxA /* src: G
 }
 
 // sub_1407bebc0  name: SandBoxActorPackageData::IsActivityActive  // src: LE_MAP (?IsActivityActive@SandBoxActorPackageData@@QAE_NXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.2, 3.4 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407bebc0 -- "is the package schedule window currently active": compare the current game day
 // (sub_1406460a0) and hour (sub_140645fe0) of DAT_1421a05d0 against the window [start day +0x5c, hour +0x60]
 // extended by the duration +0x64 hours (rolling days over every 24h); false outside the window, true when the
@@ -873,12 +875,12 @@ int SandBoxActorPackageData::IsActivityActive() {
     unsigned day = Calendar_GetMidnightsPassed(Calendar_pInstance);
     float hour = Calendar_GetHour((const Struct_140645ef0*)(*(void**)&Calendar_pInstance));
     if ((this->scheduledActivity) != -1) {
-        unsigned d1 = this->scheduledActivityDay;
-        unsigned d2 = d1;
+        unsigned startDay = this->scheduledActivityDay;
+        unsigned endDay = startDay;
         float end;
         for (end = F_(float, this, 0x60) + F_(float, this, 0x64); 24.0f <= end; end = end - 24.0f)
-            d2 = d2 + 1;
-        if (day < d1 || d2 < day || (day == d1 && hour < F_(float, this, 0x60)) || (day == d2 && end <= hour))
+            endDay = endDay + 1;
+        if (day < startDay || endDay < day || (day == startDay && hour < F_(float, this, 0x60)) || (day == endDay && end <= hour))
             return 0;
     }
     return 1;
@@ -1043,6 +1045,7 @@ void SandBoxActorPackageData::PickProcedure(Actor* actor /* src: GUESS (high) */
 }
 
 // sub_1407be8d0  name: SandBoxActorPackageData::ShouldPickNewProcedure  // src: LE_MAP (?ShouldPickNewProcedure@SandBoxActorPackageData@@QAE_NPAVActor@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.0, gap 8.7)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407be8d0: evaluates package/schedule condition state, cell flags, and elapsed game time
 bool SandBoxActorPackageData::ShouldPickNewProcedure(TESObjectREFR* ref /* src: GUESS (low) */) {
     SKD_FN(1407be8d0);
@@ -1069,9 +1072,9 @@ bool SandBoxActorPackageData::ShouldPickNewProcedure(TESObjectREFR* ref /* src: 
         }
     }
 
-    RefGuard_1407be8d0 g1;  // src: GUESS (medium)
-    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->locationHandle, &g1.p);
-    Opaque_1407be8d0_activeRef* activeRef = (Opaque_1407be8d0_activeRef*)g1.p;  // src: GUESS (low)
+    RefGuard_1407be8d0 locationHolder;  // src: GUESS (medium)
+    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->locationHandle, &locationHolder.p);
+    Opaque_1407be8d0_activeRef* activeRef = (Opaque_1407be8d0_activeRef*)locationHolder.p;  // src: GUESS (low)
     if (activeRef && this->currentActivity != 5) {
         unsigned int stamp = this->nextLocationTime;  // src: GUESS (low)
         if (stamp != 0xFFFFFFFF && (*(unsigned int*)&appTimer) > stamp) {
@@ -1091,9 +1094,9 @@ bool SandBoxActorPackageData::ShouldPickNewProcedure(TESObjectREFR* ref /* src: 
         return true;
     }
 
-    RefGuard_1407be8d0 g2;  // src: GUESS (medium)
-    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->targetObjectHandle, &g2.p);
-    TESObjectREFR* ref2 = (TESObjectREFR*)g2.p;  // src: GUESS (low)
+    RefGuard_1407be8d0 targetHolder;  // src: GUESS (medium)
+    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->targetObjectHandle, &targetHolder.p);
+    TESObjectREFR* ref2 = (TESObjectREFR*)targetHolder.p;  // src: GUESS (low)
     if ((this->procedureState != 3 && ref2 && TESObjectREFR_GetMarkerUsed(ref2, this->targetMarkerIndex, 1)) ||
         SandBoxActorPackageData_IsActivityFinished(this, nullptr)) {
         return true;
@@ -1161,6 +1164,7 @@ bool SandBoxActorPackageData::IsActivityFinished(char* outFlag /* src: GUESS (me
 }
 
 // sub_1407bed40  name: SandBoxActorPackageData::EvaluateReferenceforUse  // src: LE_MAP (?EvaluateReferenceforUse@SandBoxActorPackageData@@SA_NPAVTESObjectREFR@@J@Z, matched within its source file (tools: small pool), confidence: medium: score 17.9, gap 15.5)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407bed40: visitor callback that checks an inventory/container reference for quest/perk item conditions and queues matching entries
 // static
 char SandBoxActorPackageData::EvaluateReferenceforUse(TESObjectREFR* visitor /* src: GUESS (low) */, void* ctx__p) {
@@ -1168,15 +1172,15 @@ char SandBoxActorPackageData::EvaluateReferenceforUse(TESObjectREFR* visitor /* 
     Struct_1407bed40_ctx* ctx /* src: GUESS (low) */ = (Struct_1407bed40_ctx*)ctx__p;
     char* queue = (char*)ctx->unk08;  // src: GUESS (medium) output list at ctx+8, entries written at +0x28
     unsigned handle = ctx->unk00;  // src: GUESS (medium) form handle read from ctx
-    RefGuard_1407bed40 g40;
-    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &g40.p);
-    TESObjectREFR* owner = (TESObjectREFR*)(g40.p);  // src: GUESS (low) actor-like object that owns the container
+    RefGuard_1407bed40 ownerHolder;
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &ownerHolder.p);
+    TESObjectREFR* owner = (TESObjectREFR*)(ownerHolder.p);  // src: GUESS (low) actor-like object that owns the container
     if (queue && owner && owner->data.objectReference) {
         unsigned itemHandle;  // src: GUESS (low)
         visitor->GetHandle(&itemHandle);  // src: GUESS (low)
-        RefGuard_1407bed40 g21;
-        ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&itemHandle, &g21.p);  // src: GUESS (low)
-        TESObjectREFR* ref = (TESObjectREFR*)(g21.p);  // src: GUESS (medium) container reference being checked
+        RefGuard_1407bed40 itemHolder;
+        ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&itemHandle, &itemHolder.p);  // src: GUESS (low)
+        TESObjectREFR* ref = (TESObjectREFR*)(itemHolder.p);  // src: GUESS (medium) container reference being checked
         if (ref) {
             unsigned flags = ref->formFlags;
             if (((flags >> 5) & 1) == 0 &&
@@ -1194,17 +1198,17 @@ char SandBoxActorPackageData::EvaluateReferenceforUse(TESObjectREFR* visitor /* 
                             case 0x2E:
                                 if (((ownerData->unk2A) & 1) == 0) {
                                     if (ref->IsAnOwner((long long*)owner, 1, 0)) {
-                                        ItemEntry e35;
-                                        e35.h = itemHandle;
-                                        e35.type = 2;
-                                        e35.count = 1;
+                                        ItemEntry itemEntry;
+                                        itemEntry.h = itemHandle;
+                                        itemEntry.type = 2;
+                                        itemEntry.count = 1;
                                         {
-                                            RefGuard_1407bed40 g26;
-                                            ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&e35.h, &g26.p);
-                                            if (g26.p)
-                                                TESObjectREFR_SetTargeted(g26.p, true);
+                                            RefGuard_1407bed40 entryHolder;
+                                            ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&itemEntry.h, &entryHolder.p);
+                                            if (entryHolder.p)
+                                                TESObjectREFR_SetTargeted(entryHolder.p, true);
                                         }
-                                        BSTArray_PushBack_c00f0(queue + 0x28, &e35.h);
+                                        BSTArray_PushBack_c00f0(queue + 0x28, &itemEntry.h);
                                         queue[0x45] = 1;
                                     }
                                 }
@@ -1218,48 +1222,48 @@ char SandBoxActorPackageData::EvaluateReferenceforUse(TESObjectREFR* visitor /* 
                                         if (test_bit8(ownerData->unk2A, 1) &&
                                             TESFurniture_CanSleepOn(baseForm) &&
                                             ref->IsAnOwner((long long*)owner, 1, 0)) {
-                                            ItemEntry e29;
-                                            e29.h = itemHandle;
-                                            e29.type = 1;
-                                            e29.count = 1;
+                                            ItemEntry sleepEntry;
+                                            sleepEntry.h = itemHandle;
+                                            sleepEntry.type = 1;
+                                            sleepEntry.count = 1;
                                             {
-                                                RefGuard_1407bed40 g23;
-                                                ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&e29.h, &g23.p);
-                                                if (g23.p)
-                                                    TESObjectREFR_SetTargeted(g23.p, true);
+                                                RefGuard_1407bed40 sleepHolder;
+                                                ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&sleepEntry.h, &sleepHolder.p);
+                                                if (sleepHolder.p)
+                                                    TESObjectREFR_SetTargeted(sleepHolder.p, true);
                                             }
-                                            BSTArray_PushBack_c00f0(queue + 0x28, &e29.h);
+                                            BSTArray_PushBack_c00f0(queue + 0x28, &sleepEntry.h);
                                             queue[0x47] = 1;
                                         } else if (test_bit8(ownerData->unk2A, 4) &&
                                                    TESFurniture_CanSitOn(baseForm) &&
                                                    ref->IsAnOwner((long long*)owner, 1, 0)) {
-                                            ItemEntry e31;
-                                            e31.h = itemHandle;
-                                            e31.type = 0;
-                                            e31.count = 1;
+                                            ItemEntry sitEntry;
+                                            sitEntry.h = itemHandle;
+                                            sitEntry.type = 0;
+                                            sitEntry.count = 1;
                                             {
-                                                RefGuard_1407bed40 g24;
-                                                ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&e31.h, &g24.p);
-                                                if (g24.p)
-                                                    TESObjectREFR_SetTargeted(g24.p, true);
+                                                RefGuard_1407bed40 sitHolder;
+                                                ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&sitEntry.h, &sitHolder.p);
+                                                if (sitHolder.p)
+                                                    TESObjectREFR_SetTargeted(sitHolder.p, true);
                                             }
-                                            BSTArray_PushBack_c00f0(queue + 0x28, &e31.h);
+                                            BSTArray_PushBack_c00f0(queue + 0x28, &sitEntry.h);
                                             queue[0x46] = 1;
                                         } else if (test_bit8(ownerData->unk2A, 4) &&
                                                    !TESFurniture_CanSitOn(baseForm) &&
                                                    !TESFurniture_CanSleepOn(baseForm) &&
                                                    ref->IsAnOwner((long long*)owner, 1, 0)) {
-                                            ItemEntry e33;
-                                            e33.h = itemHandle;
-                                            e33.type = 0;
-                                            e33.count = 1;
+                                            ItemEntry furnitureEntry;
+                                            furnitureEntry.h = itemHandle;
+                                            furnitureEntry.type = 0;
+                                            furnitureEntry.count = 1;
                                             {
-                                                RefGuard_1407bed40 g25;
-                                                ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&e33.h, &g25.p);
-                                                if (g25.p)
-                                                    TESObjectREFR_SetTargeted(g25.p, true);
+                                                RefGuard_1407bed40 furnitureHolder;
+                                                ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&furnitureEntry.h, &furnitureHolder.p);
+                                                if (furnitureHolder.p)
+                                                    TESObjectREFR_SetTargeted(furnitureHolder.p, true);
                                             }
-                                            BSTArray_PushBack_c00f0(queue + 0x28, &e33.h);
+                                            BSTArray_PushBack_c00f0(queue + 0x28, &furnitureEntry.h);
                                             queue[0x46] = 1;
                                         }
                                     }
@@ -1270,17 +1274,17 @@ char SandBoxActorPackageData::EvaluateReferenceforUse(TESObjectREFR* visitor /* 
                                 if (test_bit8(ownerData->unk2A, 3) &&
                                     ref->IsAnOwner((long long*)owner, 1, 0) &&
                                     BGSIdleCollection_HasIdleForActor((char*)ref->data.objectReference + 0x58, owner, ref)) {
-                                    ItemEntry e27;
-                                    e27.h = itemHandle;
-                                    e27.type = 5;
-                                    e27.count = 1;
+                                    ItemEntry idleEntry;
+                                    idleEntry.h = itemHandle;
+                                    idleEntry.type = 5;
+                                    idleEntry.count = 1;
                                     {
-                                        RefGuard_1407bed40 g22;
-                                        ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&e27.h, &g22.p);
-                                        if (g22.p)
-                                            TESObjectREFR_SetTargeted(g22.p, true);
+                                        RefGuard_1407bed40 idleHolder;
+                                        ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&idleEntry.h, &idleHolder.p);
+                                        if (idleHolder.p)
+                                            TESObjectREFR_SetTargeted(idleHolder.p, true);
                                     }
-                                    BSTArray_PushBack_c00f0(queue + 0x28, &e27.h);
+                                    BSTArray_PushBack_c00f0(queue + 0x28, &idleEntry.h);
                                 }
                                 break;
                             default:
@@ -1296,6 +1300,7 @@ char SandBoxActorPackageData::EvaluateReferenceforUse(TESObjectREFR* visitor /* 
 }
 
 // sub_1407bf320  name: SandBoxActorPackageData::SaveGame  // src: LE_MAP (?SaveGame@SandBoxActorPackageData@@UAEXPAVBGSSaveFormBuffer@@@Z, matched by vtable slot 0x5 of SandBoxActorPackageData)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407bf320: serializes actor crime/combat state and array entries to BGSSaveGameBuffer
 void SandBoxActorPackageData::SaveGame_1407bf320(BGSSaveGameBuffer* buf) {
     SKD_FN(1407bf320);
@@ -1323,14 +1328,14 @@ void SandBoxActorPackageData::SaveGame_1407bf320(BGSSaveGameBuffer* buf) {
     SaveData(buf, &this->scheduledActivity, 4, 4, 0);
     SaveData(buf, &this->picksSinceActivity, 7, 1, 0);
 
-    unsigned int h1 = this->locationHandle;
-    BGSSaveGameBuffer_WriteRefHandle(buf, &h1, 0);
+    unsigned int locationRefHandle = this->locationHandle;
+    BGSSaveGameBuffer_WriteRefHandle(buf, &locationRefHandle, 0);
 
-    unsigned int h2 = this->targetObjectHandle;
-    BGSSaveGameBuffer_WriteRefHandle(buf, &h2, 0);
+    unsigned int targetRefHandle = this->targetObjectHandle;
+    BGSSaveGameBuffer_WriteRefHandle(buf, &targetRefHandle, 0);
 
-    unsigned int h3 = this->previousObjectHandle;
-    BGSSaveGameBuffer_WriteRefHandle(buf, &h3, 0);
+    unsigned int previousRefHandle = this->previousObjectHandle;
+    BGSSaveGameBuffer_WriteRefHandle(buf, &previousRefHandle, 0);
 
     ArrayHeader* arr = reinterpret_cast<ArrayHeader*>((char*)&this->foundPlaces);
     unsigned int count = arr ? arr->size : 0;
@@ -1351,21 +1356,22 @@ void SandBoxActorPackageData::SaveGame_1407bf320(BGSSaveGameBuffer* buf) {
 }
 
 // sub_1407bf9e0  name: SandBoxActorPackageData::InitLoadGame  // src: LE_MAP (?InitLoadGame@SandBoxActorPackageData@@UAEXPAVActorPackageLoadFormBuffer@@@Z, matched by vtable slot 0x7 of SandBoxActorPackageData)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407bf9e0: updates actor combat/target state, prunes invalid entries, and refreshes timer
 void SandBoxActorPackageData::InitLoadGame() {
     SKD_FN(1407bf9e0);
     RefGuard_1407bf9e0 ref1;
     ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->targetObjectHandle, &ref1.p);
-    TESObjectREFR* p1 = (TESObjectREFR*)(ref1.p);
-    if (p1) {
-        ((void (*)(TESForm* self, bool on))TESObjectREFR_SetTargeted)(p1, true);
+    TESObjectREFR* targetRef = (TESObjectREFR*)(ref1.p);
+    if (targetRef) {
+        ((void (*)(TESForm* self, bool on))TESObjectREFR_SetTargeted)(targetRef, true);
     }
 
     RefGuard_1407bf9e0 ref2;
     ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->previousObjectHandle, &ref2.p);
-    TESForm* p2 = (TESForm*)(ref2.p);
-    if (p2) {
-        ((void (*)(TESForm* self, bool on))TESObjectREFR_SetTargeted)(p2, true);
+    TESForm* previousRef = (TESForm*)(ref2.p);
+    if (previousRef) {
+        ((void (*)(TESForm* self, bool on))TESObjectREFR_SetTargeted)(previousRef, true);
     }
 
     int count = (this->foundPlaces.size);
@@ -1390,13 +1396,13 @@ void SandBoxActorPackageData::InitLoadGame() {
         } while (i < count);
     }
 
-    if (p1) {
-        if (!TESObjectREFR_HasFreeMarker(p1, false)) {
+    if (targetRef) {
+        if (!TESObjectREFR_HasFreeMarker(targetRef, false)) {
             goto reset_fields;
         }
-        ((bool (*)(TESObjectREFR* self, unsigned int p2, Actor* p3, char p4, char p5))TESObjectREFR_SetMarkerReserved)(p1, this->targetMarkerIndex, 0, 1, 0);
+        ((bool (*)(TESObjectREFR* self, unsigned int previousRef, Actor* locationRef, char p4, char p5))TESObjectREFR_SetMarkerReserved)(targetRef, this->targetMarkerIndex, 0, 1, 0);
     }
-    if (removed || !p1) {
+    if (removed || !targetRef) {
     reset_fields:
         this->currentActivity = -1;
         this->activityDuration = 0;
@@ -1408,12 +1414,12 @@ void SandBoxActorPackageData::InitLoadGame() {
 
     RefGuard_1407bf9e0 ref3;
     ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->locationHandle, &ref3.p);
-    TESObjectREFR* p3 = (TESObjectREFR*)ref3.p;
-    if (p3 && this->nextLocationTime == 0) {
+    TESObjectREFR* locationRef = (TESObjectREFR*)ref3.p;
+    if (locationRef && this->nextLocationTime == 0) {
         *(int*)&this->nextLocationTime = -1;
-        if (((ExtraDataList*)((BaseExtraList*)&p3->extraList))->GetLinkedRef(0)) {
+        if (((ExtraDataList*)((BaseExtraList*)&locationRef->extraList))->GetLinkedRef(0)) {
             this->nextLocationTime = 0;
-            float* fptr = (float*)((void* (*)(void* p1))ExtraDataList_GetPatrolRefData)(&p3->extraList);
+            float* fptr = (float*)((void* (*)(void* targetRef))ExtraDataList_GetPatrolRefData)(&locationRef->extraList);
             if (fptr) {
                 this->nextLocationTime = (unsigned int)(long long)(*fptr * kFloat_1000) + (*(unsigned int*)&appTimer);
             }
@@ -1422,6 +1428,7 @@ void SandBoxActorPackageData::InitLoadGame() {
 }
 
 // sub_1407bfcf0  name: SandBoxActorPackageData::ScanWorld  // src: LE_MAP (?ScanWorld@SandBoxActorPackageData@@AAEXPAVActor@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.0, gap 11.6)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407bfcf0: populates actor combat/target handle array and searches nearby actors
 void SandBoxActorPackageData::ScanWorld(TESObjectREFR* ref /* src: GUESS (medium) */) {
     SKD_FN(1407bfcf0);
@@ -1486,15 +1493,15 @@ void SandBoxActorPackageData::ScanWorld(TESObjectREFR* ref /* src: GUESS (medium
                 RefGuard_1407bfcf0 ref1;
                 ref1.p = nullptr;
                 ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&entry1.a, &ref1.p);
-                TESForm* p1 = (TESForm*)(ref1.p);
-                if (p1) {
-                    ((void (*)(TESForm* ref, bool flag))TESObjectREFR_SetTargeted)(p1, true);
+                TESForm* firstTarget = (TESForm*)(ref1.p);
+                if (firstTarget) {
+                    ((void (*)(TESForm* ref, bool flag))TESObjectREFR_SetTargeted)(firstTarget, true);
                 }
             }
             unsigned int idx1;
             {
-                AllocFunctor fn1(((void**)handles));
-                idx1 = BSTArrayBase_AddUninitialized(&handles->unk10, (IAllocatorFunctor*)&fn1, *((unsigned int*)handles + 2), 0x10);
+                AllocFunctor firstAppender(((void**)handles));
+                idx1 = BSTArrayBase_AddUninitialized(&handles->unk10, (IAllocatorFunctor*)&firstAppender, *((unsigned int*)handles + 2), 0x10);
             }
             Entry16* data1 = (Entry16*)*(void**)handles;
             data1[idx1].a = entry1.a;
@@ -1514,15 +1521,15 @@ void SandBoxActorPackageData::ScanWorld(TESObjectREFR* ref /* src: GUESS (medium
             RefGuard_1407bfcf0 ref2;
             ref2.p = nullptr;
             ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&entry2.a, &ref2.p);
-            TESForm* p2 = (TESForm*)(ref2.p);
-            if (p2) {
-                ((void (*)(TESForm* ref, bool flag))TESObjectREFR_SetTargeted)(p2, true);
+            TESForm* secondTarget = (TESForm*)(ref2.p);
+            if (secondTarget) {
+                ((void (*)(TESForm* ref, bool flag))TESObjectREFR_SetTargeted)(secondTarget, true);
             }
         }
         unsigned int idx2;
         {
-            AllocFunctor fn2(((void**)handles));
-            idx2 = BSTArrayBase_AddUninitialized(&handles->unk10, (IAllocatorFunctor*)&fn2, *((unsigned int*)handles + 2), 0x10);
+            AllocFunctor secondAppender(((void**)handles));
+            idx2 = BSTArrayBase_AddUninitialized(&handles->unk10, (IAllocatorFunctor*)&secondAppender, *((unsigned int*)handles + 2), 0x10);
         }
         Entry16* data2 = (Entry16*)*(void**)handles;
         data2[idx2].a = entry2.a;

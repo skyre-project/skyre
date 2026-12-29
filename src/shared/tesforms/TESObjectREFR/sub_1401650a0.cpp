@@ -38,19 +38,19 @@ struct LockRel {
 };
 }
 
-extern "C" unsigned char sub_1401650a0(long long a1 /* src: GUESS (medium) (TESObjectREFR self) */, u64 a2 /* src: GUESS (medium) (key to match) */) {
+extern "C" unsigned char sub_1401650a0(long long holder /* src: GUESS (medium) (TESObjectREFR self) */, u64 wantedKey /* src: GUESS (medium) (key to match) */) {
     unsigned char result;  // src: GUESS (medium) (matched byte or 0xFF)
-    void* lock = (void*)(a1 + 0x18);  // src: GUESS (medium) (BSReadWriteLock embedded at +0x18)
+    void* lock = (void*)(holder + 0x18);  // src: GUESS (medium) (BSReadWriteLock embedded at +0x18)
     BSReadWriteLock_LockForRead(lock);
     LockRel lockGuard = {lock};  // src: GUESS (high) (RAII unlock)
-    ExtraRunOncePacks* record = (ExtraRunOncePacks*)BaseExtraList_GetExtraByType((void*)a1, 0x1B);  // src: GUESS (medium) (0x1B-type record)
+    ExtraRunOncePacks* record = (ExtraRunOncePacks*)BaseExtraList_GetExtraByType((void*)holder, 0x1B);  // src: GUESS (medium) (0x1B-type record)
     if (record) {
         Struct_1401650a0* node = (Struct_1401650a0*)record->packages;  // src: GUESS (medium) (list head)
         while (node) {
             Struct_1401650a0_entry* entry = (Struct_1401650a0_entry*)node->unk00;  // src: GUESS (medium) (list entry payload)
             if (!entry)
                 break;
-            if (entry->unk00 == a2) {
+            if (entry->unk00 == wantedKey) {
                 result = entry->unk08;
                 goto done;
             }

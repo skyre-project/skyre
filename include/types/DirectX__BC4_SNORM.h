@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct DirectX__BC4_SNORM {
-    SKD_METHOD float DecodeFromIndex(size_t a2);        // sub_141039c40
+    SKD_METHOD float DecodeFromIndex(size_t paletteIndex /* src: GUESS (medium) */);        // sub_141039c40
 };

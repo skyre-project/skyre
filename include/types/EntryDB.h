@@ -61,11 +61,11 @@ struct EntryDB {
     SKD_METHOD void FlushReleases_DBTraits();           // sub_14042d470
     SKD_METHOD long long* DeletingDtor_140507350(unsigned int flags /* src: GUESS (medium) */); // sub_140507350
     SKD_METHOD void CancelLoads_1405079f0();                 // sub_1405079f0
-    SKD_METHOD unsigned int DispatchToSubobject(void* arg2 /* src: GUESS (low) */);    // sub_140508150
+    SKD_METHOD unsigned int DispatchToSubobject(void* payload /* src: GUESS (low) */);    // sub_140508150
     __declspec(noinline) __int64 InsertEntry(void* key /* src: GUESS (medium) */, void* value /* src: GUESS (medium) */); // sub_140509890
     SKD_METHOD void DrainBucketQueue();         // sub_14050dfb0
     SKD_METHOD unsigned int DoFlushLoads_14050e2b0(void* ctx /* src: GUESS (low) */); // sub_14050e2b0
-    __declspec(noinline) long long Remove(void* key /* src: GUESS (medium) */, void* a3 /* src: GUESS (low) */); // sub_14050f180
+    __declspec(noinline) long long Remove(void* key /* src: GUESS (medium) */, void* streamOut /* src: GUESS (low) */); // sub_14050f180
     SKD_METHOD long long* DeletingDtor_140512df0(unsigned int flags /* src: GUESS (medium) */); // sub_140512df0
     SKD_METHOD void PopBucketNode();            // sub_1405134d0
     SKD_METHOD int DoFlushLoads(long long value /* src: GUESS (low) */);                   // sub_140513c60
@@ -84,7 +84,7 @@ struct EntryDB {
     SKD_METHOD unsigned int DoFlushLoads_140fd7ea0(void* value /* src: GUESS (low) */);         // sub_140fd7ea0
     SKD_METHOD void DoMergeLoadsFromTo_140fd7f40(unsigned int endIndex /* src: GUESS (low) */, unsigned int startIndex /* src: GUESS (low) */); // sub_140fd7f40
     __declspec(noinline) long long InsertEntry_140fd8740(void* key /* src: GUESS (medium) */, void* extra /* src: GUESS (low) */); // sub_140fd8740
-    SKD_METHOD void* DeletingDtor_14050d9c0(unsigned int a2 /* src: GUESS (low) */); // sub_14050d9c0
+    SKD_METHOD void* DeletingDtor_14050d9c0(unsigned int deleteFlags /* src: GUESS (low) */); // sub_14050d9c0
     __declspec(noinline) long long AddEntryLocked(void* recordKey /* src: GUESS (low) */, void* recordData /* src: GUESS (low) */); // sub_140514d10
     SKD_METHOD void* DeletingDtor_140bc6b40(unsigned int runPostCleanup /* src: GUESS (low) */); // sub_140bc6b40
     SKD_METHOD void* DeletingDtor_140fcaaf0(unsigned int flags /* src: GUESS (medium) */); // sub_140fcaaf0

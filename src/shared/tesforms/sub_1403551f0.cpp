@@ -16,10 +16,10 @@ extern "C" bool Script_ParseParameters(void* params, const char* data, void* off
 extern "C" char Script_GetInFactionConditionFunction(TESObjectREFR* a1, TESFaction* a2, void* a3, void* a4);  // 1403339f0
 
 // Forwards to Script::ParseParameters (known name); the vararg slot receives the parsed value.
-extern "C" char sub_1403551f0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* owner /* src: GUESS (low) */, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, double* outFloat /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
+extern "C" char sub_1403551f0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* owner /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (medium) */, Script* scriptObj /* src: GUESS (medium) */, ScriptLocals* locals /* src: GUESS (medium) */, double* outFloat /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
     ScriptParseSlots parsed;  // src: GUESS (medium) out-slot for ParseParameters
     parsed.slot[0] = 0;
-    char ok = Script_ParseParameters(self, (char*)data, off, owner, a4, a5, a6, parsed.slot);  // src: GUESS (medium)
+    char ok = Script_ParseParameters(self, (char*)data, off, owner, secondRef, scriptObj, locals, parsed.slot);  // src: GUESS (medium)
     if (ok)
         return Script_GetInFactionConditionFunction(owner, (TESFaction*)parsed.slot[0], nullptr, outFloat);
     return ok;  // src: GUESS (low)

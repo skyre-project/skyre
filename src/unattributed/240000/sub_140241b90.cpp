@@ -31,6 +31,7 @@ struct LockRel {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140241b90(BSTEventSource* self /* src: GUESS (medium) container with arrays at +0x18/+0x30 */,
                               s64 target /* src: GUESS (medium) pointer value searched for */) {
     if (!target)
@@ -66,9 +67,9 @@ extern "C" void sub_140241b90(BSTEventSource* self /* src: GUESS (medium) contai
 
     unsigned idx2 = 0xFFFFFFFFu;  // src: GUESS (medium) found index in second array, or -1
     unsigned cnt = self->pendingUnregisters.size;  // src: GUESS (medium) count of second array
-    long long* d2 = (long long*)self->pendingUnregisters.data;  // src: GUESS (medium) second array
+    long long* unregisterList = (long long*)self->pendingUnregisters.data;  // src: GUESS (medium) second array
     for (unsigned j = 0; j < cnt; ++j) {
-        if (d2[j] == target) {
+        if (unregisterList[j] == target) {
             idx2 = j;
             break;
         }
@@ -77,7 +78,7 @@ extern "C" void sub_140241b90(BSTEventSource* self /* src: GUESS (medium) contai
         int extra = 1;  // src: GUESS (low) element-count adjustment for the shift
         if (cnt - idx2 == 1)
             extra = 0;
-        BSTArrayBase_MoveItems(&self->pendingUnregisters.size, d2, idx2, cnt - extra, extra, 8);
+        BSTArrayBase_MoveItems(&self->pendingUnregisters.size, unregisterList, idx2, cnt - extra, extra, 8);
         --*(volatile long*)&self->pendingUnregisters.size;
     }
 }

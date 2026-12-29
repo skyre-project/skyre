@@ -29,18 +29,19 @@ struct VFunc2C0Params {
 };
 }
 
-extern "C" bool sub_14035cfa0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* scriptData /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unusedDouble /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" bool sub_14035cfa0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptData /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unusedDouble /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
     if (ref) {
         TESObjectREFR* obj = nullptr;  // src: GUESS (medium) target ref handed back by the parser
-        float f1 = 0.0f;  // src: GUESS (low) move-to parameter
-        float f2 = 0.0f;  // src: GUESS (low) move-to parameter
-        float f3 = 0.0f;  // src: GUESS (low) move-to parameter
-        float f4 = 0.0f;  // src: GUESS (low) move-to parameter
-        float f5 = 0.0f;  // src: GUESS (low) move-to parameter
-        float f6 = 0.0f;  // src: GUESS (low) move-to parameter
-        int i7 = 0;  // src: GUESS (low) flag value read from script
+        float trapX = 0.0f;  // src: GUESS (low) move-to parameter
+        float trapY = 0.0f;  // src: GUESS (low) move-to parameter
+        float trapZ = 0.0f;  // src: GUESS (low) move-to parameter
+        float trapRadius = 0.0f;  // src: GUESS (low) move-to parameter
+        float trapDelayA = 0.0f;  // src: GUESS (low) move-to parameter
+        float trapDelayB = 0.0f;  // src: GUESS (low) move-to parameter
+        int trapFlag = 0;  // src: GUESS (low) flag value read from script
 
-        if (Script_ParseParameters((char*)self, (char*)data, offset, ref, (long long)a4, scriptData, (char*)ctx, &obj, &f1, &f2, &f4, &f5, &f3, &i7, &f6)) {
+        if (Script_ParseParameters((char*)self, (char*)data, offset, ref, (long long)secondRef, scriptData, (char*)ctx, &obj, &trapX, &trapY, &trapRadius, &trapDelayA, &trapZ, &trapFlag, &trapDelayB)) {
             unsigned handleVal;  // src: GUESS (medium) handle for the parameter struct
             if (!obj || (obj->_refCount & 0x3ff) != 0) {
                 unsigned tmpHandle;  // src: GUESS (medium) handle created from obj
@@ -51,14 +52,14 @@ extern "C" bool sub_14035cfa0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             }
 
             VFunc2C0Params p;  // src: GUESS (medium) 0x44-byte struct passed to DoTrap1
-            p.f1 = f1;
-            p.f2 = f2;
-            p.f3 = f3;
-            p.flag = (i7 != 0);
-            p.f4 = f4;
+            p.f1 = trapX;
+            p.f2 = trapY;
+            p.f3 = trapZ;
+            p.flag = (trapFlag != 0);
+            p.f4 = trapRadius;
             p.handle = handleVal;
-            p.f5 = f5;
-            p.f6 = f6;
+            p.f5 = trapDelayA;
+            p.f6 = trapDelayB;
             p.zero = 0;
 
             ref->DoTrap1(&p);

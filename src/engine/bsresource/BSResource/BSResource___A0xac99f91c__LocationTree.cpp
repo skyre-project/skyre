@@ -50,13 +50,13 @@ BSResource___A0xac99f91c__LocationTree* BSResource___A0xac99f91c__LocationTree::
 // +0x18 second), calling their vtable slot 0x20. The first child is tried only when the path (a2) is
 // non-null (a null path yields 2); if it returns 0 the answer is final, otherwise fall through to the
 // second child. With no usable child the result stays 0 (or 2 for a null path).
-int BSResource___A0xac99f91c__LocationTree::Lookup(void* path /* src: GUESS (medium) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */, bool arg5 /* src: GUESS (low) */) {
+int BSResource___A0xac99f91c__LocationTree::Lookup(void* path /* src: GUESS (medium) */, void* firstExtra /* src: GUESS (low) */, void* secondExtra /* src: GUESS (low) */, bool flag /* src: GUESS (low) */) {
     SKD_FN(140ed13b0);
     int status = 0;  // src: GUESS (medium)
     BSResourceLocationTreeNode* child1 = (BSResourceLocationTreeNode*)this->lhs;  // src: GUESS (medium)
     if (child1) {
         if (path) {
-            status = (*(Fn*)((Struct_140ed13b0_firstChild*)child1->firstChild)->unk20)(child1, path, arg3, arg4, arg5);
+            status = (*(Fn*)((Struct_140ed13b0_firstChild*)child1->firstChild)->unk20)(child1, path, firstExtra, secondExtra, flag);
             if (!status) return status;
         } else {
             status = 2;
@@ -64,7 +64,7 @@ int BSResource___A0xac99f91c__LocationTree::Lookup(void* path /* src: GUESS (med
     }
     LocationTreeChildNode* child2 = (LocationTreeChildNode*)this->rhs;  // src: GUESS (medium)
     if (child2) {
-        if (path) return (*(Fn*)((Struct_140ed13b0_firstChild*)child2->vtbl)->unk20)(child2, path, arg3, arg4, arg5);
+        if (path) return (*(Fn*)((Struct_140ed13b0_firstChild*)child2->vtbl)->unk20)(child2, path, firstExtra, secondExtra, flag);
         return 2;
     }
     return status;  // src: GUESS (low)

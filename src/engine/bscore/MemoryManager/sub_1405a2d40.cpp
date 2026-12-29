@@ -31,6 +31,7 @@ extern "C" long long sub_1405a7260(void* a1);
 
 extern "C" const char* DAT_143211020;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1405a2d40(JPEGDecoder* self /* src: GUESS (low) */) {
     // reset the per-image pointers and the marker state before parsing
     self->component0RawData = 0;
@@ -103,9 +104,9 @@ extern "C" int sub_1405a2d40(JPEGDecoder* self /* src: GUESS (low) */) {
                             self->pendingMarker = v;
                         } else if (stream3->bufferPos != 0) {
                             sub_1405a7260(stream3);
-                            unsigned char* p2 = (unsigned char*)stream3->buffer;  // src: GUESS (medium)
-                            unsigned char v = *p2;  // src: GUESS (medium)
-                            stream3->buffer = p2 + 1;
+                            unsigned char* cursor = (unsigned char*)stream3->buffer;  // src: GUESS (medium)
+                            unsigned char v = *cursor;  // src: GUESS (medium)
+                            stream3->buffer = cursor + 1;
                             self->pendingMarker = v;
                         } else {
                             self->pendingMarker = 0;
@@ -146,9 +147,9 @@ extern "C" int sub_1405a2d40(JPEGDecoder* self /* src: GUESS (low) */) {
                                 Opaque_1405a2d40_dequant* dequant = (Opaque_1405a2d40_dequant*)((char*)&self->dequantTables + ((intptr_t)*(int32_t*)((char*)comp - 0x44) << 6));  // src: GUESS (medium)
                                 JPEGDecoder_DequantizeBlock(data, dequant);
 
-                                int w2 = *(int32_t*)((char*)comp - 0x2c);  // src: GUESS (medium)
-                                char* dst = *(char**)((char*)comp - 0x20) + x_off + (intptr_t)((w2 * j) << 3);  // src: GUESS (medium)
-                                (((void (*)(char*, int, char*))self->idctBlockKernel))(dst, w2, (char*)data);
+                                int stride = *(int32_t*)((char*)comp - 0x2c);  // src: GUESS (medium)
+                                char* dst = *(char**)((char*)comp - 0x20) + x_off + (intptr_t)((stride * j) << 3);  // src: GUESS (medium)
+                                (((void (*)(char*, int, char*))self->idctBlockKernel))(dst, stride, (char*)data);
                             }
                         }
                     }

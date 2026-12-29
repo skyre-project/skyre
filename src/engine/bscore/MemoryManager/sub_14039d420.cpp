@@ -24,6 +24,7 @@ struct Obj39D420 {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_14039d420(const Obj39D420* lhs /* src: GUESS (medium) */, const Obj39D420* rhs /* src: GUESS (medium) */) {
     uint32_t nElems = lhs->numElems;  // src: GUESS (medium)
     bool diff = false;  // src: GUESS (medium)
@@ -31,9 +32,9 @@ extern "C" bool sub_14039d420(const Obj39D420* lhs /* src: GUESS (medium) */, co
         for (uint32_t i = 0; i < nElems; ++i) {  // src: GUESS (medium)
             if (diff)
                 break;
-            const Elem6* e2 = &rhs->elems[i];  // src: GUESS (medium)
-            const Elem6* e1 = &lhs->elems[i];  // src: GUESS (medium)
-            diff = e1->w0 != e2->w0 || e1->w1 != e2->w1 || e1->w2 != e2->w2;
+            const Elem6* rhsElem = &rhs->elems[i];  // src: GUESS (medium)
+            const Elem6* lhsElem = &lhs->elems[i];  // src: GUESS (medium)
+            diff = lhsElem->w0 != rhsElem->w0 || lhsElem->w1 != rhsElem->w1 || lhsElem->w2 != rhsElem->w2;
         }
     } else {
         diff = true;

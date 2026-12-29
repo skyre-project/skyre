@@ -337,7 +337,7 @@ void BGSBodyPart::InitItem(BGSBodyPartData* form /* src: GUESS (medium) */) {
 
 // sub_14038aca0  name: BGSBodyPart::QueueModels  // src: LE_MAP (?QueueModels@BGSBodyPart@@QAEXAAV?$BSAutoQueuedResourceCollection@VTESQueuedHandles@TESModelDB@@@@W4IO_TASK_PRIORITY@@PAVQueuedFile@@@Z, matched by call graph: the one unmatched callee of a matched caller)
 // Dispatches to resource-collection objects' virtual handlers and lazily creates/attaches the queued-model DB object.
-long long BGSBodyPart::QueueModels(BSAutoQueuedResourceCollection* request /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, QueuedFile* arg4 /* src: GUESS (low) */) {
+long long BGSBodyPart::QueueModels(BSAutoQueuedResourceCollection* request /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, QueuedFile* queueFileRef /* src: GUESS (low) */) {
     SKD_FN(14038aca0);
     BGSBodyPart* self /* src: GUESS (high) */ = this;
     long long result;  // src: GUESS (high)
@@ -378,32 +378,32 @@ long long BGSBodyPart::QueueModels(BSAutoQueuedResourceCollection* request /* sr
     child = (Struct_14038aca0_child*)self->explosionGenericDebris;
     if (child) {
         char* handler = (char*)&child->unk20;  // src: GUESS (low)
-        result = ((long long (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)handler)->QueueModelsImpl)(handler, request, flags, arg4);
+        result = ((long long (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)handler)->QueueModelsImpl)(handler, request, flags, queueFileRef);
     }
     child = (Struct_14038aca0_child*)self->explosion;
     if (child) {
         char* handler = (char*)&child->unk80;  // src: GUESS (low)
-        result = ((long long (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)handler)->QueueModelsImpl)(handler, request, flags, arg4);
+        result = ((long long (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)handler)->QueueModelsImpl)(handler, request, flags, queueFileRef);
     }
     child = (Struct_14038aca0_child*)self->dismemberGenericDebris;
     if (child) {
         char* handler = (char*)&child->unk20;  // src: GUESS (low)
-        result = ((long long (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)handler)->QueueModelsImpl)(handler, request, flags, arg4);
+        result = ((long long (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)handler)->QueueModelsImpl)(handler, request, flags, queueFileRef);
     }
     child = (Struct_14038aca0_child*)self->dismemberExplosion;
     if (child) {
         char* handler = (char*)&child->unk80;  // src: GUESS (low)
-        result = ((long long (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)handler)->QueueModelsImpl)(handler, request, flags, arg4);
+        result = ((long long (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)handler)->QueueModelsImpl)(handler, request, flags, queueFileRef);
     }
     child = (Struct_14038aca0_child*)self->dismemberImpactDataSet;
     if (child) {
         char* handler = (char*)&child->unk20;  // src: GUESS (low)
-        result = ((long long (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)handler)->QueueModelsImpl)(handler, request, flags, arg4);
+        result = ((long long (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)handler)->QueueModelsImpl)(handler, request, flags, queueFileRef);
     }
     child = (Struct_14038aca0_child*)self->explosionImpactDataSet;
     if (child) {
         char* handler = (char*)&child->unk20;  // src: GUESS (low)
-        result = ((long long (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)handler)->QueueModelsImpl)(handler, request, flags, arg4);
+        result = ((long long (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)handler)->QueueModelsImpl)(handler, request, flags, queueFileRef);
     }
     return result;
 }

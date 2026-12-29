@@ -6,6 +6,6 @@ struct BGSPackageDataPointerTemplate;
 
 extern "C" BGSPackageDataPointerTemplate* BGSPackageDataPointerTemplate_delete_4f5b0(void* a1, char a2);  // 14044f5b0
 
-extern "C" BGSPackageDataPointerTemplate* sub_14044ea9c(IPackageData* a1, char a2) {
-    return BGSPackageDataPointerTemplate_delete_4f5b0((char*)a1 - 8, a2);
+extern "C" BGSPackageDataPointerTemplate* sub_14044ea9c(IPackageData* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return BGSPackageDataPointerTemplate_delete_4f5b0((char*)subobject - 8, deleteFlags);
 }

@@ -37,15 +37,16 @@ static_assert(sizeof(Struct_140deb840_node) == 0x18, "Struct_140deb840_node layo
 extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
 extern "C" void sub_140de6c70(void* a, void* b, void* c, unsigned long long d);
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140deb840(Struct_140deb840* table /* src: GUESS (medium) */, unsigned char* key /* src: GUESS (medium) */, unsigned long long* value /* src: GUESS (medium) */) {
     unsigned long long* callArgs[3];  // src: GUESS (medium) (packed key/value pointers for sub_140de6c70)
-    unsigned long long h3 = key[2] + 0x1003FULL * key[3];  // src: GUESS (low) (hash partial)
+    unsigned long long hashMiddle = key[2] + 0x1003FULL * key[3];  // src: GUESS (low) (hash partial)
     callArgs[0] = (unsigned long long*)key;
     callArgs[1] = value;
-    unsigned long long h2 = key[1];  // src: GUESS (low) (hash partial)
-    unsigned long long h4 = h2 + 0x1003FULL * h3;  // src: GUESS (low) (hash partial)
+    unsigned long long hashStart = key[1];  // src: GUESS (low) (hash partial)
+    unsigned long long hashEnd = hashStart + 0x1003FULL * hashMiddle;  // src: GUESS (low) (hash partial)
     ScaleformHashSetTable* buckets = table->unk00;  // src: GUESS (medium) (bucket array pointer)
-    unsigned long long hash = key[0] + 0x5D02F409D62AEE81ULL * key[6] + 0xD7C3E496A311B1BFULL * key[7] + 0x9B302C28162C613FULL * key[5] + 0xFC5D1543EC5F01ULL * key[4] + 0x1003FULL * h4 - 0x514D9AFBC3E934FBULL;  // src: GUESS (medium) (key hash)
+    unsigned long long hash = key[0] + 0x5D02F409D62AEE81ULL * key[6] + 0xD7C3E496A311B1BFULL * key[7] + 0x9B302C28162C613FULL * key[5] + 0xFC5D1543EC5F01ULL * key[4] + 0x1003FULL * hashEnd - 0x514D9AFBC3E934FBULL;  // src: GUESS (medium) (key hash)
     if (!buckets) {
         sub_140de6c70(table, table, callArgs, hash);
         return;

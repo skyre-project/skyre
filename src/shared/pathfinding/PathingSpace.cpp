@@ -111,20 +111,21 @@ unsigned int PathingSpace::GetClassType() {
 }
 
 // sub_1404e3970  name: PathingSpace::IsEqual  // src: LE_MAP (?IsEqual@PathingSpace@@UBE_NABV?$BSTSmartPointer@VBSPathingSpace@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched by vtable slot 0x1 of PathingSpace)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404e3970: compares ref-counted object against smart-pointer target
 bool PathingSpace::IsEqual_1404e3970(void* a2__p) {
     SKD_FN(1404e3970);
-    RefTarget* a1 = (RefTarget*)this;
-    RefTarget** a2 = (RefTarget**)a2__p;
-    RefTarget* p = *a2;
-    int t2 = (*(int(__fastcall**)(RefTarget*))p->vtbl)(p);
-    int t1 = (*(int(__fastcall**)(RefTarget*))a1->vtbl)(a1);
-    if (t2 == t1) {
-        RefTarget* obj = *a2;
+    RefTarget* ownTarget = (RefTarget*)this;
+    RefTarget** otherPtr = (RefTarget**)a2__p;
+    RefTarget* p = *otherPtr;
+    int otherType = (*(int(__fastcall**)(RefTarget*))p->vtbl)(p);
+    int ownType = (*(int(__fastcall**)(RefTarget*))ownTarget->vtbl)(ownTarget);
+    if (otherType == ownType) {
+        RefTarget* obj = *otherPtr;
         volatile long* rc = &obj->refCount;
         if (obj)
             _InterlockedIncrement(rc);
-        bool eq = (obj->field18 == a1->field18 && obj->field10 == a1->field10);
+        bool eq = (obj->field18 == ownTarget->field18 && obj->field10 == ownTarget->field10);
         if (_InterlockedExchangeAdd(rc, -1) == 1)
             (*(void(__fastcall**)(RefTarget*, unsigned int))(obj->vtbl)->unk18)(obj, 1);
         return eq;

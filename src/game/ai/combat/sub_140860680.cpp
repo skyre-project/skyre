@@ -16,9 +16,9 @@ struct ScrapArray;
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 
-extern "C" void sub_140860680(Struct_140860680_base* a1 /* src: GUESS (low) */) {
+extern "C" void sub_140860680(Struct_140860680_base* scrapBase /* src: GUESS (low) */) {
     try {
-        Struct_140860680_base* base = a1;  // src: GUESS (low)
+        Struct_140860680_base* base = scrapBase;  // src: GUESS (low)
         char* tail;  // src: GUESS (low)
         if (base->unk08) {
             BSScrapArrayAllocator_Deallocate(base);

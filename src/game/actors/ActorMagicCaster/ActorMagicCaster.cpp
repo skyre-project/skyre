@@ -434,30 +434,31 @@ int ActorMagicCaster::StartReadyImpl_1405bf500() {
 }
 
 // sub_1405bf5c0  name: ActorMagicCaster::StartCastImpl  // src: COMMONLIB (vtable slot 0x6: void StartCastImpl() override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1405bf5c0: vtable-driven dispatch on a1[5]; table lookup at a1+0xf4 selects a fallback path.
 long long ActorMagicCaster::StartCastImpl_1405bf5c0() {
     SKD_FN(1405bf5c0);
     ActorMagicCaster* const self_ = this;
-    long long v1 = (long long)self_->currentSpell;
-    if (!v1) {
+    long long spellValue = (long long)self_->currentSpell;
+    if (!spellValue) {
         this->FinishCast();
         return 0;
     }
-    long long v4 = *((long long*)this);
-    unsigned int v9 = 0;
-    unsigned char v5 = this->GetIsDualCasting();
-    if (!((unsigned char (*)(long long*, long long, unsigned char, long long, unsigned int*, bool))((const ActorMagicCaster_vtbl*)v4)->CheckCast)((long long*)this, v1, v5, 0, &v9, false))
-        return ((long long (*)(ActorMagicCaster* self, unsigned int code))ActorMagicCaster_FailCast)(self_, v9);
-    long long v6 = (int)this->castingSource;
-    Actor* v7 = this->GetCasterAsActor();
-    unsigned int v8;
+    long long vtablePtr = *((long long*)this);
+    unsigned int failCode = 0;
+    unsigned char dualCasting = this->GetIsDualCasting();
+    if (!((unsigned char (*)(long long*, long long, unsigned char, long long, unsigned int*, bool))((const ActorMagicCaster_vtbl*)vtablePtr)->CheckCast)((long long*)this, spellValue, dualCasting, 0, &failCode, false))
+        return ((long long (*)(ActorMagicCaster* self, unsigned int code))ActorMagicCaster_FailCast)(self_, failCode);
+    long long sourceIndex = (int)this->castingSource;
+    Actor* casterActor = this->GetCasterAsActor();
+    unsigned int actionCode;
     long long r;
-    if ((unsigned int)(v6 - 3) <= 1)
+    if ((unsigned int)(sourceIndex - 3) <= 1)
         goto L_caae0;
-    v8 = ((Struct_1405bf5c0_DAT_1420b4858_el*)g_ActorMagicCaster_StartCastImpl_data)[v6].unk00;
-    if (v8 == 0x174)
+    actionCode = ((Struct_1405bf5c0_DAT_1420b4858_el*)g_ActorMagicCaster_StartCastImpl_data)[sourceIndex].unk00;
+    if (actionCode == 0x174)
         goto L_caae0;
-    r = ((long long (*)(Actor* p, int a2))SourceActionMap_DoAction)(v7, v8);
+    r = ((long long (*)(Actor* p, int a2))SourceActionMap_DoAction)(casterActor, actionCode);
     if ((unsigned char)r != 0)
         return r;
 L_caae0:
@@ -602,10 +603,10 @@ void ActorMagicCaster::FinishLoadGame_1405c15e0() {
 
 // sub_1405c1a70  name: ActorMagicCaster::AdjustActiveEffect  // src: COMMONLIB (vtable slot 0x1c: void AdjustActiveEffect(ActiveEffect* a_activeEffect, float a_power, bool a_arg3) override)
 // sub_1405c1a70: dispatch via vtable checks, float helper chain, then final sub_1405cee80 call
-long long ActorMagicCaster::AdjustActiveEffect(ActiveEffect* activeEffect /* src: GUESS (high) */, float power /* src: GUESS (medium) */, char arg3 /* src: GUESS (medium) */) {
+long long ActorMagicCaster::AdjustActiveEffect(ActiveEffect* activeEffect /* src: GUESS (high) */, float power /* src: GUESS (medium) */, char adjustFlag /* src: GUESS (medium) */) {
     SKD_FN(1405c1a70);
     s64 castResult;  // src: GUESS (medium) [retyped castResult -> s64: GUESS (confidence: low), read off the code]
-    castResult = MagicCaster_AdjustActiveEffect(this, activeEffect, power, arg3);  // src: GUESS (low)
+    castResult = MagicCaster_AdjustActiveEffect(this, activeEffect, power, adjustFlag);  // src: GUESS (low)
     MagicItem* spell = this->currentSpell;  // src: GUESS (medium)
     if (spell) {
         castResult = (int)spell->GetDelivery();
@@ -626,12 +627,13 @@ long long ActorMagicCaster::AdjustActiveEffect(ActiveEffect* activeEffect /* src
 }
 
 // sub_1405c1b20  name: ActorMagicCaster::ModifyInitialAnimationState  // src: LE_MAP (?ModifyInitialAnimationState@ActorMagicCaster@@MAEXXZ, matched by vtable slot 0xc of ActorMagicCaster (+0x48))
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1405c1b20: if this->[0x90] is set, build a load buffer and stream, run load/teardown calls (EH-guarded).
 void ActorMagicCaster::ModifyInitialAnimationState_1405c1b20() {
     SKD_FN(1405c1b20);
     // `this` is the SimpleAnimationGraphManagerHolder sub-object at +0x48 (retail: ActorMagicCaster's vtable for SimpleAnimationGraphManagerHolder, slot 0xc); the object is `outer`
     ActorMagicCaster* outer = reinterpret_cast<ActorMagicCaster*>(reinterpret_cast<char*>(this) - 0x48);
-    ActorMagicCaster* a1 = this;
+    ActorMagicCaster* casterSub = this;
     if (outer->loadGameSubBuffer.buffer.buffer) {
         // ONE 0x50 BGSLoadFormBuffer (retail rsp0-0x58): v4 = its +0x0 part (ctor sub_140637820), v5 = its +0x28 part
         // (sub_140637370, retail rsp0-0x30); sub_140638680 uses it to +0x4c
@@ -642,17 +644,17 @@ void ActorMagicCaster::ModifyInitialAnimationState_1405c1b20() {
         static_assert(sizeof(buf) == 0x50, "retail size");
         void*(&v4)[5] = buf.head;
         char(&v5)[0x28] = buf.tail;
-        void* v3[3];
+        void* streamArgs[3];
         try {
             BGSLoadGameBuffer_ctor((char*)&buf);
             BGSLoadFormData_ctor(v5);
             v4[0] = BGSLoadFormBuffer_vftable;
             BGSLoadGameSubBuffer_CreateLoadFormData((void**)&outer->loadGameSubBuffer.buffer.buffer, (long long)&buf, nullptr);
-            v3[0] = AnimationStreamLoadGame_vftable;
-            v3[1] = v4;
-            IAnimationGraphManagerHolder_LoadAnimationGraphManager_53160((char**)a1, (char**)v3);
+            streamArgs[0] = AnimationStreamLoadGame_vftable;
+            streamArgs[1] = v4;
+            IAnimationGraphManagerHolder_LoadAnimationGraphManager_53160((char**)casterSub, (char**)streamArgs);
             MemoryManager_FreeAndNull_c2b90((void**)&outer->loadGameSubBuffer.buffer.buffer);
-            IAnimationStreamRead_dtor(v3);
+            IAnimationStreamRead_dtor(streamArgs);
             BGSLoadGameBuffer_dtor(v4);
         } catch (...) {
             throw;

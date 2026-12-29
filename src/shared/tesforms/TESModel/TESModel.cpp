@@ -728,14 +728,15 @@ void TESModel::QueueChildData(QueuedReference* ref /* src: GUESS (medium) */, in
 }
 
 // sub_1401ec350  name: TESModel::~TESModel  // src: COMMONLIB (vtable slot 0x0: ~TESModel() override)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1401ec350: TESModel scalar deleting destructor
-void* TESModel::DeletingDtor(unsigned int a2) {
+void* TESModel::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1401ec350);
-    TESModelObj* a1 = (TESModelObj*)this;
-    a1->TESModelObj::~TESModelObj();
-    if (a2 & 1)
-        TESModelObj::operator delete(a1, sizeof(TESModelObj));
-    return a1;
+    TESModelObj* model = (TESModelObj*)this;
+    model->TESModelObj::~TESModelObj();
+    if (deleteFlags & 1)
+        TESModelObj::operator delete(model, sizeof(TESModelObj));
+    return model;
 }
 
 // sub_1401ed4e0  name: TESModelTextureSwap::AddTexSwap  // src: LE_MAP (?AddTexSwap@TESModelTextureSwap@@QAEXPBDHPAVBGSTextureSet@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.4, gap 7.4)
@@ -838,7 +839,7 @@ char* TESModel::GetModel_140146780() {
 }
 
 // sub_1401eb7e0  name: TESModel::QueueTextures  // src: LE_MAP (?QueueTextures@TESModel@@QBEXAAV?$BSAutoQueuedResourceCollection@VQueuedHandles@BSTextureDB@@@@W4NITEXTURE_READ_LEVEL@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-unsigned long long TESModel::QueueTextures(BSAutoQueuedResourceCollection* slot /* src: GUESS (medium) */, int a3 /* src: GUESS (low) */) {
+unsigned long long TESModel::QueueTextures(BSAutoQueuedResourceCollection* slot /* src: GUESS (medium) */, int readLevel /* src: GUESS (low) */) {
     SKD_FN(1401eb7e0);
     unsigned long long count = this->numTextures;  // src: GUESS (medium)  // 16-bit element count at +0x20
     if ((unsigned short)count) {
@@ -865,7 +866,7 @@ unsigned long long TESModel::QueueTextures(BSAutoQueuedResourceCollection* slot 
                     }
                 }
             }
-            BSTextureDB_QueuedHandles_AddRequest_d6a60((slot->queuedHandles), (void**)this->textures + index++, 0, a3, false);  // swapfixA: qword array (retail RAX+RCX*8)
+            BSTextureDB_QueuedHandles_AddRequest_d6a60((slot->queuedHandles), (void**)this->textures + index++, 0, readLevel, false);  // swapfixA: qword array (retail RAX+RCX*8)
             count = this->numTextures;
         } while (index < (unsigned)count);
     }

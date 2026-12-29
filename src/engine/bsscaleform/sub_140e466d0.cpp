@@ -13,13 +13,13 @@ struct Struct_140e466d0_rec {
 static_assert(sizeof(Struct_140e466d0_rec) == 0x10, "Struct_140e466d0_rec layout");
 }
 extern "C" long long* GFxTextParagraph_FormatRunIterator_times(void* p);  // 140e3b9a0: SpanCursor::Reset
-extern "C" void* sub_140e466d0(Struct_140e3b9a0* self /* src: GUESS (medium) cursor object */, long long a2 /* src: GUESS (medium) target value */) {
+extern "C" void* sub_140e466d0(Struct_140e3b9a0* self /* src: GUESS (medium) cursor object */, long long targetPos /* src: GUESS (medium) target value */) {
     GFxTextSpanRecord* entry = (GFxTextSpanRecord*)self->unk38;  // src: GUESS (low)
     if (self->unk40 < entry->unk08) {
         unsigned long long cur;  // src: GUESS (medium) running accumulated value
         do {
             entry = (GFxTextSpanRecord*)GFxTextParagraph_FormatRunIterator_times(self);  // SpanCursor::Reset; src: GUESS (low)
-            if (*(long long*)&entry->unk08 >= a2)
+            if (*(long long*)&entry->unk08 >= targetPos)
                 break;
             long long index = self->unk30;  // src: GUESS (medium) index into entry table
             if (index < 0 || (unsigned long long)index >= *(unsigned long long*)((char*)self->unk28 + 8)) {

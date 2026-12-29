@@ -18,15 +18,16 @@ extern "C" ProcessLists* DAT_14219e570;
 extern "C" char DAT_1420de278[];
 extern "C" char DAT_1420df628[];
 
-extern "C" char sub_140358f80(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* object /* src: GUESS (medium) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* a6 /* src: GUESS (low) */, s64* outFloat /* src: GUESS (medium) output slot, cleared before parsing */, int* offsetOut /* src: GUESS (medium) */) {
-    volatile long long t0 = 0, t1 = 0;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140358f80(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* object /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, s64* outFloat /* src: GUESS (medium) output slot, cleared before parsing */, int* offsetOut /* src: GUESS (medium) */) {
+    volatile long long otherRef = 0, t1 = 0;
     unsigned paramOffset = 0;  // src: GUESS (medium) filled by the parser
     *outFloat = 0;
-    char parsed = Script_ParseParameters((char*)self, (char*)data, (unsigned*)offsetOut, object, (long long)a4, a5, (long long)a6, &paramOffset, &t0, &t1);  // src: GUESS (medium)
+    char parsed = Script_ParseParameters((char*)self, (char*)data, (unsigned*)offsetOut, object, (long long)secondRef, scriptObj, (long long)locals, &paramOffset, &otherRef, &t1);  // src: GUESS (medium)
     if (parsed) {
         ProcessLists* manager = ProcessLists_pInstance;  // src: GUESS (low)
         Opaque_140358f80_castObj* castObj = (Opaque_140358f80_castObj*)RTDynamicCast_a97da(object, 0, TESObjectREFR_TypeDescriptor, Actor_TypeDescriptor, 0);  // src: GUESS (medium)
-        if (manager->IsCrimeinGlobalCrimeList((TESObjectREFR*)t1, (TESObjectREFR*)t0, (TESObjectREFR*)castObj, paramOffset, 0, 0))
+        if (manager->IsCrimeinGlobalCrimeList((TESObjectREFR*)t1, (TESObjectREFR*)otherRef, (TESObjectREFR*)castObj, paramOffset, 0, 0))
             *outFloat = 0x3FF0000000000000LL;  // src: GUESS (medium) 1.0 as double bits
         return 1;
     }

@@ -3199,46 +3199,47 @@ InventoryChanges* TESObjectREFR::MakeInventoryChanges() {
 }
 
 // sub_14022b5e0  name: TESObjectREFR::GetStealValue  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14022b5e0: walks a linked list of items accumulating a weighted sum (no EH frame)
-int TESObjectREFR::GetStealValue(void** a2, int a3, bool a4) {
+int TESObjectREFR::GetStealValue(void** entryData /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, bool includeUnowned /* src: GUESS (medium) */) {
     SKD_FN(14022b5e0);
-    int v4 = 0;
-    TESForm* v8 = this;
-    TESObjectREFR* v9 = 0;
-    int v12;
-    ExtraDataListNode* v11;
-    if (!this || !a2)
+    int total = 0;
+    TESForm* owner = this;
+    TESObjectREFR* containerRef = 0;
+    int unitValue;
+    ExtraDataListNode* extraNode;
+    if (!this || !entryData)
         return 0;
     if (this->formType == 0x3e)
-        v9 = this;
-    if (!v9)
-        v8 = this->GetOwner();
-    v12 = InventoryEntryData_GetValue(a2);
-    v11 = (ExtraDataListNode*)a2[1];
-    if (a3 > 0) {
+        containerRef = this;
+    if (!containerRef)
+        owner = this->GetOwner();
+    unitValue = InventoryEntryData_GetValue(entryData);
+    extraNode = (ExtraDataListNode*)entryData[1];
+    if (count > 0) {
         for (;;) {
-            if (!v11 || !v11->next)
+            if (!extraNode || !extraNode->next)
                 goto L16;
-            if (((ExtraDataList*)((TESObjectREFR*)v11->next))->GetOwner() != 0) {
-                if (((ExtraDataList*)((TESObjectREFR*)v11->next))->GetOwner() == v8)
+            if (((ExtraDataList*)((TESObjectREFR*)extraNode->next))->GetOwner() != 0) {
+                if (((ExtraDataList*)((TESObjectREFR*)extraNode->next))->GetOwner() == owner)
                     goto L14;
                 goto L15;
             }
-            if (!a4)
+            if (!includeUnowned)
                 goto L15;
         L14:
-            v4 += v12 * (int)(short)ExtraDataList_GetCount_648f0(v11->next);
+            total += unitValue * (int)(short)ExtraDataList_GetCount_648f0(extraNode->next);
         L15:
-            a3 -= (int)(short)ExtraDataList_GetCount_648f0(v11->next);
-            v11 = v11->unk08;
-            if (a3 <= 0)
+            count -= (int)(short)ExtraDataList_GetCount_648f0(extraNode->next);
+            extraNode = extraNode->unk08;
+            if (count <= 0)
                 goto L16;
         }
     }
 L16:
-    if (a4)
-        return v12 * a3 + v4;
-    return v4;
+    if (includeUnowned)
+        return unitValue * count + total;
+    return total;
 }
 
 // sub_1402754e0  name: Actor_ResetHandleAndSetWeights  // src: GUESS (confidence: low) (conditional reset call, then fixed -1.0/1.0 float writes to a returned handle's fields)
@@ -4121,6 +4122,7 @@ bool TESObjectREFR::IsDecalRef() {
 }
 
 // sub_1402e40c0  name: TESObjectREFR::ApplyDecal  // src: FO4_PDB (order: between 1402e4080 and 1402e4790; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1976, here 1736)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void TESObjectREFR::ApplyDecal() {
     SKD_FN(1402e40c0);
     unsigned savedTlsTag = core1_tlsAllocTag;  // src: GUESS (medium)
@@ -4144,14 +4146,14 @@ void TESObjectREFR::ApplyDecal() {
             pos[0] = this->data.location.x;
             pos[1] = this->data.location.y;
             pos[2] = this->data.location.z;
-            float a4 = this->data.angle.z;
-            float a2 = 0.0f, a3 = 0.0f;
+            float zRotation = this->data.angle.z;
+            float xRotation = 0.0f, a3 = 0.0f;
             if (((unsigned char)((char*)this)[0x1A]) != 0x3E) {
                 a3 = this->data.angle.y;
-                a2 = this->data.angle.x;
+                xRotation = this->data.angle.x;
             }
             float orient[9];  // src: GUESS (medium)
-            NiMatrix3_FromEulerAnglesXYZ(orient, a2, a3, a4);
+            NiMatrix3_FromEulerAnglesXYZ(orient, xRotation, a3, zRotation);
             TESBoundObject* base = this->data.objectReference;
             if (base) {
                 unsigned char bt = (unsigned char)(char)base->formType;
@@ -4678,6 +4680,7 @@ long long* TESObjectREFR::GetInventoryItemAt(unsigned int index /* src: GUESS (m
 }
 
 // sub_1402e8690  name: TESObjectREFR::GetWeightInContainer  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402e8690: returns min of a1->+0x40 chain's float value (via sub_14023b710/sub_1401e0a80) and sub_140685f70(self if type 0x3e)
 float TESObjectREFR::GetWeightInContainer() {
     SKD_FN(1402e8690);
@@ -4699,13 +4702,13 @@ float TESObjectREFR::GetWeightInContainer() {
             weight = invWeight->GetInventoryWeight();
         } else {
             TESBoundObject* q = this->data.objectReference;
-            TESContainer* c2 = 0;  // src: GUESS (low)
+            TESContainer* container = 0;  // src: GUESS (low)
             if (q) {
                 unsigned char d = q->formType;
-                if (d == 0x1c) c2 = (TESContainer*)((Struct_1402e8690_q*)q)->unk30;
-                else if (d == 0x2b) c2 = (TESContainer*)((Struct_1402e8690_q*)q)->unk88;
+                if (d == 0x1c) container = (TESContainer*)((Struct_1402e8690_q*)q)->unk30;
+                else if (d == 0x2b) container = (TESContainer*)((Struct_1402e8690_q*)q)->unk88;
             }
-            weight = TESContainer_GetContainerWeight((char*)c2);
+            weight = TESContainer_GetContainerWeight((char*)container);
         }
     }
 L16:
@@ -4720,12 +4723,12 @@ L16:
 
 // sub_1402e8760  name: TESObjectREFR::AddAliasContainerToInventory  // src: FO4_PDB (?AddAliasContainerToInventory@TESObjectREFR@@QEAAXPEAVTESContainer@@PEAVTESQuest@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // sub_1402e8760: resolve object via sub_14022b2e0; if non-null, forward to sub_14022d340
-void TESObjectREFR::AddAliasContainerToInventory(TESContainer* arg2 /* src: GUESS (low) */, TESQuest* arg3 /* src: GUESS (low) */, int arg4 /* src: GUESS (low) */) {
+void TESObjectREFR::AddAliasContainerToInventory(TESContainer* container /* src: GUESS (low) */, TESQuest* quest /* src: GUESS (low) */, int aliasId /* src: GUESS (low) */) {
     SKD_FN(1402e8760);
     Actor* self /* src: GUESS (medium) */ = (Actor*)this;
     InventoryChanges* changes = self->MakeInventoryChanges();  // src: GUESS (medium) MakeInventoryChanges result
     if (changes)
-        changes->AddContainerItems(arg2, arg3, arg4);
+        changes->AddContainerItems(container, quest, aliasId);
 }
 
 // sub_1402e88f0  name: TESObjectREFR::GetInventoryItem  // src: LE_MAP (?GetInventoryItem@TESObjectREFR@@QAEPAVItemChange@@PAVTESBoundObject@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 10.1, gap 3.7)
@@ -4816,36 +4819,37 @@ void TESObjectREFR::AddObjectToContainer(TESBoundObject* object /* src: GUESS (h
 }
 
 // sub_1402e8b90  name: TESObjectREFR::GetLookingAtLocation  // src: COMMONLIB (vtable slot 0x5b: virtual NiPoint3 GetLookingAtLocation() const)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402e8b90: returns out-vector = midpoint of two vfunc (+0x3a0/+0x398) results + a1 offset, or copies a1 vector at +0xe4.
-float* TESObjectREFR::GetLookingAtLocation(float* a2) {
+float* TESObjectREFR::GetLookingAtLocation(float* outLocation /* src: GUESS (medium) */) {
     SKD_FN(1402e8b90);
-  NiAVObject* v4;
-  NiAVObject* v5;
-  float* v8;
-  float* v9;
-  char v12[12];
-  char v13[28];
+  NiAVObject* node;
+  NiAVObject* modelNode;
+  float* boundMax;
+  float* boundMin;
+  char maxBuffer[12];
+  char minBuffer[28];
   if (!this->Get3D2()
-    || (v4 = this->Get3D2(),
-        NiPoint3_ZERO == v4->worldBound.center.x
-        && g_HighProcessData_ctor_float == v4->worldBound.center.y
-        && g_HighProcessData_ctor_float_2 == v4->worldBound.center.z)) {
-    v8 = (float*)this->GetBoundMax(v12);
-    v9 = this->GetBoundMin((float*)v13);
-    float z = (float)((v8[2] + v9[2]) * 0.5f) + this->data.location.z;
-    a2[0] = (float)((v8[0] + v9[0]) * 0.5f) + this->data.location.x;
-    float y = (v8[1] + v9[1]) * 0.5f;
-    a2[2] = z;
-    a2[1] = y + this->data.location.y;
-    return a2;
+    || (node = this->Get3D2(),
+        NiPoint3_ZERO == node->worldBound.center.x
+        && g_HighProcessData_ctor_float == node->worldBound.center.y
+        && g_HighProcessData_ctor_float_2 == node->worldBound.center.z)) {
+    boundMax = (float*)this->GetBoundMax(maxBuffer);
+    boundMin = this->GetBoundMin((float*)minBuffer);
+    float z = (float)((boundMax[2] + boundMin[2]) * 0.5f) + this->data.location.z;
+    outLocation[0] = (float)((boundMax[0] + boundMin[0]) * 0.5f) + this->data.location.x;
+    float y = (boundMax[1] + boundMin[1]) * 0.5f;
+    outLocation[2] = z;
+    outLocation[1] = y + this->data.location.y;
+    return outLocation;
   } else {
-    v5 = this->Get3D2();
-    unsigned* o = (unsigned*)a2;
-    unsigned* s = (unsigned*)v5;
+    modelNode = this->Get3D2();
+    unsigned* o = (unsigned*)outLocation;
+    unsigned* s = (unsigned*)modelNode;
     o[0] = s[0x39];
     o[2] = s[0x3B];
     o[1] = s[0x3A];
-    return a2;
+    return outLocation;
   }
 }
 
@@ -4911,11 +4915,12 @@ void* TESObjectREFR::GetMagicTarget() {
 }
 
 // sub_1402e8f80  name: TESObjectREFR::ClampToGround  // src: COMMONLIB (vtable slot 0x64: virtual bool ClampToGround())
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402e8f80: if this->+0x60 non-null and sub_1402bec10 succeeds on pos vec, set vec.z from out and call sub_1402f0ef0(this, vec); returns true.
 char TESObjectREFR::ClampToGround() {
     SKD_FN(1402e8f80);
-    Obj* a1 = (Obj*)this;
-    TESObjectREFR* self = (TESObjectREFR*)a1;  // src: GUESS (high) (same object, pointer cast only)
+    Obj* ref = (Obj*)this;
+    TESObjectREFR* self = (TESObjectREFR*)ref;  // src: GUESS (high) (same object, pointer cast only)
     TESObjectCELL* cell = self->parentCell;  // src: GUESS (low)
     if (!cell)
         return 0;
@@ -4927,7 +4932,7 @@ char TESObjectREFR::ClampToGround() {
     if (!cell->GetLandHeight(pos, (unsigned*)&fheight))  // src: GUESS (low)
         return 0;
     pos[2] = fheight;
-    TESObjectREFR_SetLocationOnReference((TESObjectREFR*)a1, pos);
+    TESObjectREFR_SetLocationOnReference((TESObjectREFR*)ref, pos);
     return 1;
 }
 
@@ -5152,6 +5157,7 @@ void TESObjectREFR::InitHavok() {
 }
 
 // sub_1402e9ee0  name: TESObjectREFR::Load3D  // src: COMMONLIB (vtable slot 0x6a: virtual NiAVObject* Load3D(bool a_backgroundLoading))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402e9ee0 -- (re)build a reference's 3D representation (a1 = ref, a2 = "publish through the TLS owner pair"). Returns the
 // owner/root object (referenced during the call, dangling-safe pointer returned as retail does) or 0 when the ref is flagged
 // 0x20 / 0x800. Resolves the owner (TLS pair 0x5f8/0x5f0 or this->0x68->0x68), creating it through the data object
@@ -5221,81 +5227,81 @@ NiAVObject* TESObjectREFR::Load3D(char publish /* src: GUESS (medium) */) {
       } else if (node) {
         TESObjectREFR_Set3DSimple(this, node);
       }
-      char v14 = 0;
+      char hasAddons = 0;
       if (node) {
-        BSFadeNode* v15 = (BSFadeNode*)((NiObject*)node)->AsNode();
-        v14 = TESObjectREFR_HasAddonFlags(v15);
-        LOADED_REF_DATA* v17 = this->loadedData;
-        if (v17) {
-          if (v14)
-            v17->flags |= 2;
+        BSFadeNode* rootNode = (BSFadeNode*)((NiObject*)node)->AsNode();
+        hasAddons = TESObjectREFR_HasAddonFlags(rootNode);
+        LOADED_REF_DATA* refData = this->loadedData;
+        if (refData) {
+          if (hasAddons)
+            refData->flags |= 2;
           else
-            v17->flags &= 0xfffd;
+            refData->flags &= 0xfffd;
         }
       }
-      unsigned v18 = this->formFlags;
-      if ((v18 & 0x8000000) && node) {
-        Actor* v19 = (Actor*)AsRefr((char*)this);
-        if (v19 && v19->currentProcess)
-          AIProcess_SkipFadeIn(v19->currentProcess, v19);  // retail 0x1402ea174: rdx = the actor (vcall +0x700 on it)
-        Struct_1402e9ee0_v20* v20 = (Struct_1402e9ee0_v20*)(char *)((NiObject*)node)->AsFadeNode();
-        v20->unk130 = 0x3f800000u;
-        v20->unkF4 |= 0x4000u;
+      unsigned currentFormFlags = this->formFlags;
+      if ((currentFormFlags & 0x8000000) && node) {
+        Actor* actor = (Actor*)AsRefr((char*)this);
+        if (actor && actor->currentProcess)
+          AIProcess_SkipFadeIn(actor->currentProcess, actor);  // retail 0x1402ea174: rdx = the actor (vcall +0x700 on it)
+        Struct_1402e9ee0_v20* fadeNode = (Struct_1402e9ee0_v20*)(char *)((NiObject*)node)->AsFadeNode();
+        fadeNode->unk130 = 0x3f800000u;
+        fadeNode->unkF4 |= 0x4000u;
         this->formFlags &= 0xf7ffffffu;
-        v18 = this->formFlags;
+        currentFormFlags = this->formFlags;
       }
-      if ((v18 & 0x1000000) && node) {
-        TESForm* v21 = this->data.objectReference->GetModelComponent();
-        float v22 = ExtraDataList_GetObjectHealth(&this->extraList);
-        if (v22 != 0.0f && v21)
-          BGSDestructibleObjectForm_PreloadReplacementModels((BGSDestructibleObjectForm*)v21, (TESObjectACTI*)this->data.objectReference);
+      if ((currentFormFlags & 0x1000000) && node) {
+        TESForm* modelComponent = this->data.objectReference->GetModelComponent();
+        float objectHealth = ExtraDataList_GetObjectHealth(&this->extraList);
+        if (objectHealth != 0.0f && modelComponent)
+          BGSDestructibleObjectForm_PreloadReplacementModels((BGSDestructibleObjectForm*)modelComponent, (TESObjectACTI*)this->data.objectReference);
         if (((this->formFlags >> 0xd) & 1) && BGSDestructibleObjectForm_HideSmallDebris(node))
           ExtraDataList_RemoveSavedHavokData(&this->extraList);
-        if (v21 && BGSDestructibleObjectForm_UpdateCurrentDamageStage(v21, this, 0))
+        if (modelComponent && BGSDestructibleObjectForm_UpdateCurrentDamageStage(modelComponent, this, 0))
           this->UpdateAddonNodeSounds(false);
       }
-      TESModel* v23 = this->GetTESModel();
-      TESModelTextureSwap* v24 = (TESModelTextureSwap*)RTDynamicCast_a97da(v23, 0, TESModel_TypeDescriptor, TESModelTextureSwap_TypeDescriptor, 0);
-      if (v24) {
+      TESModel* model = this->GetTESModel();
+      TESModelTextureSwap* textureSwap = (TESModelTextureSwap*)RTDynamicCast_a97da(model, 0, TESModel_TypeDescriptor, TESModelTextureSwap_TypeDescriptor, 0);
+      if (textureSwap) {
         if (!node)
           goto LABEL_143;
-        NiNode* v25 = ((NiObject*)node)->AsNode();
-        TESModelTextureSwap_SwapTextures(v24, v25);
+        NiNode* swapNode = ((NiObject*)node)->AsNode();
+        TESModelTextureSwap_SwapTextures(textureSwap, swapNode);
       }
       if (!node)
         goto LABEL_143;
       {
-        Opaque_1402e9ee0_v26* v26 = (Opaque_1402e9ee0_v26*)AsRefr((char*)this);
-        if (v26) {
+        Opaque_1402e9ee0_v26* characterRef = (Opaque_1402e9ee0_v26*)AsRefr((char*)this);
+        if (characterRef) {
           if ((char)this->data.objectReference->formType == 0x2b) {
             char* vt = *(char**)this;
-            unsigned char v28 = Character_FindRagDoll(this, node);
-            ((void (*)(void *, unsigned int))((const Actor_vtbl*)vt)->SetRagDoll)(this, v28);
+            unsigned char ragDollFlag = Character_FindRagDoll(this, node);
+            ((void (*)(void *, unsigned int))((const Actor_vtbl*)vt)->SetRagDoll)(this, ragDollFlag);
           }
           BSBoneMap_Create(node);
         }
-        if (v14) {
+        if (hasAddons) {
           if (this->formFlags & 0x80)
             TESObjectREFR_RemoveAddonNodes(node);
           else
             TESObjectREFR::AddAddonNodes((BSFadeNode*)node);
         }
         if (this->GetRandomAnim()) {
-          Opaque_1402e9ee0_v29* v29 = (Opaque_1402e9ee0_v29*)GetSharedRandomGenerator();
-          unsigned t = ((unsigned (*)(void* p, int v))BSRandom_UnsignedInt)(v29, -1);
-          NiAVObject* v30 = ((NiObject*)node)->AsNode();
-          TESObjectREFR::RandomizeAddons(v30, (float)(t % 1000u) * 0.01f);
+          Opaque_1402e9ee0_v29* randomGenerator = (Opaque_1402e9ee0_v29*)GetSharedRandomGenerator();
+          unsigned t = ((unsigned (*)(void* p, int v))BSRandom_UnsignedInt)(randomGenerator, -1);
+          NiAVObject* addonRoot = ((NiObject*)node)->AsNode();
+          TESObjectREFR::RandomizeAddons(addonRoot, (float)(t % 1000u) * 0.01f);
         }
-        char v31 = baseObj->formType;
-        if (v31 == 0x29) {
+        char baseType = baseObj->formType;
+        if (baseType == 0x29) {
           RemoveScabbard_237f0(node);
-          v31 = baseObj->formType;
+          baseType = baseObj->formType;
         }
-        if (v31 == 0x32) {
-          FixedStrings* v32 = FixedStrings_GetSingleton();
-          NiNode* v34 = BSUtilities_GetObjectByName((NiAVObject*)node, &v32->arrowQuiver, true);
-          if (v34)
-            v34->flags |= 1u;
+        if (baseType == 0x32) {
+          FixedStrings* fixedNames = FixedStrings_GetSingleton();
+          NiNode* quiverNode = BSUtilities_GetObjectByName((NiAVObject*)node, &fixedNames->arrowQuiver, true);
+          if (quiverNode)
+            quiverNode->flags |= 1u;
         }
         node->unk6C = this->data.location.x;
         node->unk70 = *(unsigned*)&this->data.location.y;
@@ -5312,54 +5318,54 @@ NiAVObject* TESObjectREFR::Load3D(char publish /* src: GUESS (medium) */) {
         }
         if (!AsRefr((char*)this) && (this->formFlags & 0x100000)) {
           bhkWorld_Enable(node, false, true, true);
-          s64 v70 = 0;
-          NiAVObject_Update((NiAVObject*)node, (NiUpdateData*)&v70);
+          s64 zeroUpdate = 0;
+          NiAVObject_Update((NiAVObject*)node, (NiUpdateData*)&zeroUpdate);
           bhkWorld_Enable(node, true, true, true);
-          float v37 = this->data.location.z - node->unkEC;
-          float v38 = this->data.location.y - node->unkE8;
-          float v39 = (this->data.location.x - node->unkE4) + this->data.location.x;
-          this->data.location.x = v39;
-          this->data.location.y = v38 + this->data.location.y;
-          this->data.location.z = v37 + this->data.location.z;
-          node->unk6C = v39;
+          float deltaZ = this->data.location.z - node->unkEC;
+          float deltaY = this->data.location.y - node->unkE8;
+          float adjustedX = (this->data.location.x - node->unkE4) + this->data.location.x;
+          this->data.location.x = adjustedX;
+          this->data.location.y = deltaY + this->data.location.y;
+          this->data.location.z = deltaZ + this->data.location.z;
+          node->unk6C = adjustedX;
           node->unk70 = *(unsigned*)&this->data.location.y;
           node->unk74 = *(unsigned*)&this->data.location.z;
         }
         bhkNiCollisionObject_ResetSim(node, true);
-        NiNode* v40 = ((NiObject*)node)->AsNode();
-        if (v40 && v40->AsFadeNode())
+        NiNode* fadeCandidate = ((NiObject*)node)->AsNode();
+        if (fadeCandidate && fadeCandidate->AsFadeNode())
           node->unkF8 = this;
-        TESBoundObject* v41 = this->data.objectReference;
-        if (v41 == pDoorMarker || v41 == pTravelMarker)
+        TESBoundObject* baseObject = this->data.objectReference;
+        if (baseObject == pDoorMarker || baseObject == pTravelMarker)
           node->unkF4 |= 1u;
         if (((void* (*)(void* ref))TESObjectREFR_GetTeleport)(this)) {
           if (DoorTeleportData_GetTeleportCell((int*)((void* (*)(void* ref))TESObjectREFR_GetTeleport)(this)))
             TESObjectCELL_SetLowestProcessToMiddleLow((TESObjectCELL*)DoorTeleportData_GetTeleportCell((int*)((void* (*)(void* ref))TESObjectREFR_GetTeleport)(this)), true);
         }
-        float v46 = (float)this->refScale * 0.01f;
-        TESBoundObject* v47 = this->data.objectReference;
-        if (v47 && (char)v47->formType == 0x2b)
-          v46 = v46 * TESNPC_GetScaledHeight(v47);
-        node->unk78 = fabsf(v46);
+        float scale = (float)this->refScale * 0.01f;
+        TESBoundObject* npcBase = this->data.objectReference;
+        if (npcBase && (char)npcBase->formType == 0x2b)
+          scale = scale * TESNPC_GetScaledHeight(npcBase);
+        node->unk78 = fabsf(scale);
         TESObjectREFR_InitAnimation(this);
         if (AsRefr((char*)this)) {
           if ((char)this->data.objectReference->formType == 0x2b) {
-            BSFaceGenAnimationData* v49 = this->GetFaceGenAnimationData();
-            if (v49) {
-              unsigned char v50 = (unsigned char)(char)this->IsDead(0);
-              v49->ToggleCompositeEffect(v50, true);
+            BSFaceGenAnimationData* faceAnim = this->GetFaceGenAnimationData();
+            if (faceAnim) {
+              unsigned char isDead = (unsigned char)(char)this->IsDead(0);
+              faceAnim->ToggleCompositeEffect(isDead, true);
             }
           }
         }
-        Actor* v52 = (Actor*)AsRefr((char*)this);
-        if (v52) {
-          Actor_InitLightingPropertyPtr(v52, (BSFadeNode*)node);
-          if (!AsRefr((char*)v52) || !((v52->formFlags >> 9) & 1))
+        Actor* actorRef = (Actor*)AsRefr((char*)this);
+        if (actorRef) {
+          Actor_InitLightingPropertyPtr(actorRef, (BSFadeNode*)node);
+          if (!AsRefr((char*)actorRef) || !((actorRef->formFlags >> 9) & 1))
             BSShaderProperty_SetFlagRecurse(node, 0x28, true, 0);
-          if (v52->currentProcess) {
-            if (!(int)v52->Actor::GetProcessLevel())
-              sub_14071fe60(v52->currentProcess);
-            if (AIProcess_GetFadeState(v52->currentProcess) == 3) {
+          if (actorRef->currentProcess) {
+            if (!(int)actorRef->Actor::GetProcessLevel())
+              sub_14071fe60(actorRef->currentProcess);
+            if (AIProcess_GetFadeState(actorRef->currentProcess) == 3) {
               node->unkF4 &= 0xffffbfffu;
               if (((NiObject*)node)->AsFadeNode())
                 *(unsigned*)((char *)((NiObject*)node)->AsFadeNode() + 0x140) = 0;
@@ -5370,16 +5376,16 @@ NiAVObject* TESObjectREFR::Load3D(char publish /* src: GUESS (medium) */) {
           if (!ExtraDataList_GetModelSwap(&this->extraList)) {
             Opaque_1402e9ee0_o* o = (Opaque_1402e9ee0_o*)OwnerOf((char*)this);
             if (o) {
-              float* v57 = (float*)ExtraDataList_GetRagDollData(&this->extraList);
-              if (v57)
-                RagDollData_UpdateReferenceFromData(v57, this);
+              float* ragDollInfo = (float*)ExtraDataList_GetRagDollData(&this->extraList);
+              if (ragDollInfo)
+                RagDollData_UpdateReferenceFromData(ragDollInfo, this);
             }
           }
         }
         ExtraDataList_RestoreSavedAnimation(&this->extraList, this);
         if (this->ShouldLoad3D_1402f51b0()) {
-          unsigned v59 = this->formFlags;
-          if ((v59 & 0x820) == 0 && ((char)this->data.objectReference->formType != 0x1d || (v59 & 0x800000) == 0))
+          unsigned loadFlags = this->formFlags;
+          if ((loadFlags & 0x820) == 0 && ((char)this->data.objectReference->formType != 0x1d || (loadFlags & 0x800000) == 0))
             TESObjectREFR_AttachSound(this, 1);
         }
       }
@@ -5390,54 +5396,55 @@ LABEL_143:
     NavMeshObstacleManager_AddObstacleForReference(NavMeshObstacleManager_pInstance, this);
   if (!this->GetOnLocalMap())
     BSShaderProperty_SetFlagRecurse(node, 0x32, true, 0);
-  TESBoundObject* v61 = this->data.objectReference;
-  if ((char)v61->formType == 0x22 && v61 && (((Struct_1402e9ee0_v61*)v61)->unk78 & 1))
+  TESBoundObject* objectBase = this->data.objectReference;
+  if ((char)objectBase->formType == 0x22 && objectBase && (((Struct_1402e9ee0_v61*)objectBase)->unk78 & 1))
     BSShaderProperty_SetFlagRecurse(node, 0x1e, true, 0);
   if ((char)this->data.objectReference->formType == 0x1f) {
-    Handle v73;
-    v73.id = 0xffffffffu;
-    v73.flag = 0;
-    v73.state = 0;
-    ExtraDataList_GetSound((BaseExtraList*)&this->extraList, (int*)&v73);
-    if (BSSoundHandle_IsValid((int*)&v73))
-      BSSoundHandle_SetObjectToFollow(&v73, node);
+    Handle soundHandle;
+    soundHandle.id = 0xffffffffu;
+    soundHandle.flag = 0;
+    soundHandle.state = 0;
+    ExtraDataList_GetSound((BaseExtraList*)&this->extraList, (int*)&soundHandle);
+    if (BSSoundHandle_IsValid((int*)&soundHandle))
+      BSSoundHandle_SetObjectToFollow(&soundHandle, node);
   }
   if (publish) {
     game8_tls5f8 = nullptr;
     game8_tls5f0 = nullptr;
   }
-  Struct_1402e9ee0_v63* v63 = (Struct_1402e9ee0_v63*)BaseExtraList_GetExtraByType(&this->extraList, 0x9a);
-  if (v63)
-    BSShaderUtil_SetEditorAlphaTestRef(node, v63->unk10);
+  Struct_1402e9ee0_v63* alphaExtra = (Struct_1402e9ee0_v63*)BaseExtraList_GetExtraByType(&this->extraList, 0x9a);
+  if (alphaExtra)
+    BSShaderUtil_SetEditorAlphaTestRef(node, alphaExtra->unk10);
   if (node) {
-    BSFadeNode* v65 = (BSFadeNode*)(char *)((NiObject*)node)->AsFadeNode();
-    if (v65) {
-      TESBoundObject* v66;
-      if (NiAVObject_ShouldMandatoryUpdate(v65) || this->GetMustUpdate() ||
-          ((v66 = this->data.objectReference, (char)v66->formType == 0x1d) && TESObjectDOOR_TestFlagsBit1(v66)))
-        v65->flags02 |= 4;
+    BSFadeNode* fadeRoot = (BSFadeNode*)(char *)((NiObject*)node)->AsFadeNode();
+    if (fadeRoot) {
+      TESBoundObject* doorBase;
+      if (NiAVObject_ShouldMandatoryUpdate(fadeRoot) || this->GetMustUpdate() ||
+          ((doorBase = this->data.objectReference, (char)doorBase->formType == 0x1d) && TESObjectDOOR_TestFlagsBit1(doorBase)))
+        fadeRoot->flags02 |= 4;
       if (this->formType == 0x3e)
         v4 = this;
       if (v4)
-        v65->canStippleFade = 0;
+        fadeRoot->canStippleFade = 0;
     }
-    TESBoundObject* v67 = this->data.objectReference;
-    if ((void*)v67 == BGSDefaultObjectManager_GetDefaultObject(0xd8))
+    TESBoundObject* defaultObject = this->data.objectReference;
+    if ((void*)defaultObject == BGSDefaultObjectManager_GetDefaultObject(0xd8))
       Main_AddLoadedComplexSceneObject(this);
     if (BGSLargeRefData::IsLargeRef(this) && !BGSLargeRefData_ShouldAttachLargeRef(this))
       node->unkF4 |= 1u;
   }
   TESProduceForm_UpdateProduce3D(this, node);
   if (node) {
-    long v68 = _InterlockedExchangeAdd(&node->unk08, -1);
+    long refCountBefore = _InterlockedExchangeAdd(&node->unk08, -1);
     node = (Struct_1402e9ee0_node*)nodeHeld;
-    if (v68 == 1)
+    if (refCountBefore == 1)
       ((void (*)(void*))(*(BSFadeNode_vtbl**)nodeHeld)->DeleteThis)(nodeHeld);
   }
   return (NiAVObject*)node;
 }
 
 // sub_1402ea8c0  name: TESObjectREFR::Release3DRelatedData  // src: COMMONLIB (vtable slot 0x6b: virtual void Release3DRelatedData())
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402ea8c0 -- reference "unload / detach" pass for a loaded 3D reference (this = ref, vfunc[0x380] = its root).
 // Gathers the ref's handle key (this+0x28 low-10 bits ? sub_14017e640 : DAT_14219e55c), registers it (sub_1402c99d0 /
 // DAT_14219e5c8 sub_1407d82b0), and -- when the data object (+0x40) is kind 7 or 0x32 (+0xf8) and sub_1401e6010 is clear --
@@ -5455,20 +5462,20 @@ long long TESObjectREFR::Release3DRelatedData() {
   unsigned char isWater = (unsigned char)(char)this->IsWater();  // src: GUESS (medium)
   if (isWater)
     sub_1401aa2e0(g_tes);
-  unsigned v48;
+  unsigned refHandle;
   unsigned refKey;  // src: GUESS (medium)
   if (this->_refCount & 0x3ff) {
-    CreateRefHandle(&v48, this);
-    refKey = v48;
+    CreateRefHandle(&refHandle, this);
+    refKey = refHandle;
   } else {
     refKey = BSUntypedPointerHandle_16_10_hNull;
-    v48 = refKey;
+    refHandle = refKey;
   }
-  unsigned v49 = refKey;
-  BSTHashMap_Remove_c99d0(&v49);
+  unsigned hashKey = refKey;
+  BSTHashMap_Remove_c99d0(&hashKey);
   if (AnimationObjects_pInstance) {
-    unsigned v50 = refKey;
-    AnimationObjects_ReleaseAnimationObjectForRef(AnimationObjects_pInstance, &v50);
+    unsigned animKey = refKey;
+    AnimationObjects_ReleaseAnimationObjectForRef(AnimationObjects_pInstance, &animKey);
   }
   Struct_1402ea8c0_dataObj* dataObj = (Struct_1402ea8c0_dataObj*)this->data.objectReference;  // src: GUESS (medium)
   if (dataObj) {
@@ -5488,24 +5495,24 @@ long long TESObjectREFR::Release3DRelatedData() {
     }
     TESObjectCELL* cell = this->parentCell;  // src: GUESS (low)
     if (cell && cell->cellState != 1) {
-      unsigned v51 = refKey;
-      TESObjectCELL_RemoveDecalRef(cell, &v51);  // src: GUESS (low)
+      unsigned decalKey = refKey;
+      TESObjectCELL_RemoveDecalRef(cell, &decalKey);  // src: GUESS (low)
     }
   }
   TESBoundObject* d = this->data.objectReference;
   if (d && (char)d->formType == 0x10 && this->parentCell != nullptr) {
-    TESObjectREFR* v47 = this;
+    TESObjectREFR* queuedRef = this;
     _InterlockedIncrement((volatile long*)&this->_refCount);
-    BGSAcousticSpaceListener* v9 = (BGSAcousticSpaceListener*)((Struct_1402ea8c0_GetbhkWorld*)(this->parentCell->GetbhkWorld()))->unkC5C8;
-    BGSAcousticSpaceListener_QueueRemoval(v9, (s64*)&v47);
-    v9->DequeueRemoval((void**)&v47, true);
-    if (v47) {
-      ArrowProjectile* v11 = (ArrowProjectile*)&static_cast<BSHandleRefObject&>(*v47);  // src: GUESS (confidence: medium) (read off the code: vcall ArrowProjectile)
-      long old = _InterlockedExchangeAdd((volatile long*)&v47->_refCount, -1);
+    BGSAcousticSpaceListener* listener = (BGSAcousticSpaceListener*)((Struct_1402ea8c0_GetbhkWorld*)(this->parentCell->GetbhkWorld()))->unkC5C8;
+    BGSAcousticSpaceListener_QueueRemoval(listener, (s64*)&queuedRef);
+    listener->DequeueRemoval((void**)&queuedRef, true);
+    if (queuedRef) {
+      ArrowProjectile* projectile = (ArrowProjectile*)&static_cast<BSHandleRefObject&>(*queuedRef);  // src: GUESS (confidence: medium) (read off the code: vcall ArrowProjectile)
+      long old = _InterlockedExchangeAdd((volatile long*)&queuedRef->_refCount, -1);
       if (((old - 1) & 0x3ff) == 0)
-        v11->InitializeDataComponent();
+        projectile->InitializeDataComponent();
     }
-    refKey = v48;
+    refKey = refHandle;
   }
   if (!this->parentCell)
     return 0;
@@ -5514,31 +5521,31 @@ long long TESObjectREFR::Release3DRelatedData() {
       LOADED_REF_DATA* loaded = this->loadedData;  // src: GUESS (medium)
       if (loaded) {
         if ((*(unsigned char*)&loaded->flags >> 3) & 1) {
-          TESWaterSystem* v13 = TESWaterSystem_pInstance;
-          v13->RemoveWaterRecurse((BSFadeNode*)this->Get3D2());
-          LOADED_REF_DATA* v15 = this->loadedData;
-          if (v15)
-            v15->flags &= 0xfff7;
+          TESWaterSystem* waterSystem = TESWaterSystem_pInstance;
+          waterSystem->RemoveWaterRecurse((BSFadeNode*)this->Get3D2());
+          LOADED_REF_DATA* refData = this->loadedData;
+          if (refData)
+            refData->flags &= 0xfff7;
         }
       }
     }
   }
-  TESObjectCELL* v16 = this->parentCell;
-  if (v16->cellState != 1) {
-    unsigned v42 = refKey;
-    TESObjectCELL_RemoveEmittanceRef(v16, &v42);
-    unsigned v43 = refKey;
-    this->parentCell->RemoveReferenceFromMaps((int*)&v43);
+  TESObjectCELL* owningCell = this->parentCell;
+  if (owningCell->cellState != 1) {
+    unsigned emittanceKey = refKey;
+    TESObjectCELL_RemoveEmittanceRef(owningCell, &emittanceKey);
+    unsigned mapKey = refKey;
+    this->parentCell->RemoveReferenceFromMaps((int*)&mapKey);
     if (isWater) {
-      unsigned v44 = refKey;
-      TESObjectCELL_RemoveWaterRef(this->parentCell, &v44);
+      unsigned waterKey = refKey;
+      TESObjectCELL_RemoveWaterRef(this->parentCell, &waterKey);
     }
   }
-  TESBoundObject* v17 = this->data.objectReference;
-  if (v17) {
-    char* vt = *(char**)v17;
+  TESBoundObject* baseObject = this->data.objectReference;
+  if (baseObject) {
+    char* vt = *(char**)baseObject;
     NiAVObject* root = this->Get3D2();
-    ((void (*)(void *, void *))((const TESBoundObject_vtbl*)vt)->OnRemove3D)(v17, root);
+    ((void (*)(void *, void *))((const TESBoundObject_vtbl*)vt)->OnRemove3D)(baseObject, root);
   }
   BSPortalGraph* ownerList = (BSPortalGraph*)TESObjectCELL_GetPortalGraph(this->parentCell);  // src: GUESS (low)
   if (!ownerList)
@@ -5553,93 +5560,93 @@ long long TESObjectREFR::Release3DRelatedData() {
         return BSPortalGraph_RemoveRefCountedPtrFromArray(ownerList, r);
     }
   } else if (dataRef == pPlaneMarker) {
-    BaseExtraList* v22 = (BaseExtraList*)(&this->extraList);
-    BSOcclusionBox* v23 = (BSOcclusionBox*)ExtraDataList_GetOcclusionShape(v22);
-    if (!v23)
+    BaseExtraList* extras = (BaseExtraList*)(&this->extraList);
+    BSOcclusionBox* occlusionBox = (BSOcclusionBox*)ExtraDataList_GetOcclusionShape(extras);
+    if (!occlusionBox)
       return 0;
-    if (ExtraDataList_GetMultiBoundRef(v22)) {
-      TESObjectREFR* v24 = (TESObjectREFR*)ExtraDataList_GetMultiBoundRef(v22);
-      BSMultiBoundRoom* v25 = (BSMultiBoundRoom*)ExtraDataList_GetRoom(&v24->extraList);
-      if (v25)
-        return BSMultiBoundRoom_RemoveOccluder(v25, v23);
+    if (ExtraDataList_GetMultiBoundRef(extras)) {
+      TESObjectREFR* multiBoundRef = (TESObjectREFR*)ExtraDataList_GetMultiBoundRef(extras);
+      BSMultiBoundRoom* room = (BSMultiBoundRoom*)ExtraDataList_GetRoom(&multiBoundRef->extraList);
+      if (room)
+        return BSMultiBoundRoom_RemoveOccluder(room, occlusionBox);
     }
-    return sub_140fd9fa0(ownerList, v23);
+    return sub_140fd9fa0(ownerList, occlusionBox);
   } else if (dataRef == pPortalMarker) {
-    TESObjectREFR* v27 = (TESObjectREFR*)(&this->extraList);
-    Struct_1402ea8c0_v28* v28 = (Struct_1402ea8c0_v28*)ExtraDataList_GetPortal(v27);
-    if (v28) {
-      int v29 = 0;
-      long long v30 = 0;
+    TESObjectREFR* portalExtras = (TESObjectREFR*)(&this->extraList);
+    Struct_1402ea8c0_v28* portal = (Struct_1402ea8c0_v28*)ExtraDataList_GetPortal(portalExtras);
+    if (portal) {
+      int side = 0;
+      long long sideOffset = 0;
       do {
-        char* v31 = ExtraDataList_GetPortalLinkedRefData(v27);
-        unsigned* v32;
-        if (v31 && (v32 = (unsigned*)(v30 + v31), *v32 != 0)) {
-          unsigned v45 = *v32;
-          if (TESObjectREFR_GetMultiBoundRoom(&v45)) {
-            unsigned v46 = *v32;
-            Struct_1402ea8c0_v34* v34 = (Struct_1402ea8c0_v34*)&((BSMultiBoundRoom*)(TESObjectREFR_GetMultiBoundRoom(&v46)))->portalList.head;
-            Struct_1402ea8c0_v34* head = v34;
-            Struct_1402ea8c0_v35_2* v35 = (Struct_1402ea8c0_v35_2*)v34->unk00;
-            Struct_1402ea8c0_v36* v36 = (Struct_1402ea8c0_v36*)v35;
+        char* linkedData = ExtraDataList_GetPortalLinkedRefData(portalExtras);
+        unsigned* linkSlot;
+        if (linkedData && (linkSlot = (unsigned*)(sideOffset + linkedData), *linkSlot != 0)) {
+          unsigned linkedKey = *linkSlot;
+          if (TESObjectREFR_GetMultiBoundRoom(&linkedKey)) {
+            unsigned linkedHandle = *linkSlot;
+            Struct_1402ea8c0_v34* portalHead = (Struct_1402ea8c0_v34*)&((BSMultiBoundRoom*)(TESObjectREFR_GetMultiBoundRoom(&linkedHandle)))->portalList.head;
+            Struct_1402ea8c0_v34* head = portalHead;
+            Struct_1402ea8c0_v35_2* firstLink = (Struct_1402ea8c0_v35_2*)portalHead->unk00;
+            Struct_1402ea8c0_v36* linkCursor = (Struct_1402ea8c0_v36*)firstLink;
             Struct_1402ea8c0_node* node = nullptr;
-            if (v35) {
+            if (firstLink) {
               for (;;) {
-                Struct_1402ea8c0_cur* cur = (Struct_1402ea8c0_cur*)v36;
+                Struct_1402ea8c0_cur* cur = (Struct_1402ea8c0_cur*)linkCursor;
                 char* cmp = (char*)cur->unk10;
-                v36 = cur->unk00;
-                if ((char*)v28 == cmp) {
+                linkCursor = cur->unk00;
+                if ((char*)portal == cmp) {
                   node = (Struct_1402ea8c0_node*)cur;
                   break;
                 }
-                if (!v36)
+                if (!linkCursor)
                   break;
               }
             }
             if (node) {
-              Struct_1402ea8c0_v39* v39;
-              if ((char*)node == (char*)v35) {
-                Struct_1402ea8c0_v35* v38 = (Struct_1402ea8c0_v35*)*(char**)v35;
-                v34->unk00 = v38;
-                if (v38)
-                  v38->unk08 = 0;
+              Struct_1402ea8c0_v39* deadLink;
+              if ((char*)node == (char*)firstLink) {
+                Struct_1402ea8c0_v35* nextLink = (Struct_1402ea8c0_v35*)*(char**)firstLink;
+                portalHead->unk00 = nextLink;
+                if (nextLink)
+                  nextLink->unk08 = 0;
                 else
-                  v34->unk08 = 0;
-                v35->unk10 = 0;
-                v39 = (Struct_1402ea8c0_v39*)v35;
+                  portalHead->unk08 = 0;
+                firstLink->unk10 = 0;
+                deadLink = (Struct_1402ea8c0_v39*)firstLink;
               } else {
-                v39 = (Struct_1402ea8c0_v39*)v34->unk08;
-                if ((char*)node == (char*)v39) {
-                  s64* v40 = (s64*)v39->unk08;
-                  v34->unk08 = v40;
-                  if (v40)
-                    *v40 = 0;
+                deadLink = (Struct_1402ea8c0_v39*)portalHead->unk08;
+                if ((char*)node == (char*)deadLink) {
+                  s64* successor = (s64*)deadLink->unk08;
+                  portalHead->unk08 = successor;
+                  if (successor)
+                    *successor = 0;
                   else
-                    v34->unk00 = 0;
-                  v39->unk10 = 0;
+                    portalHead->unk00 = 0;
+                  deadLink->unk10 = 0;
                 } else {
-                  char* v41 = node->unk08;
-                  if (v41)
-                    *(char**)v41 = (char*)v36;
-                  if (v36)
-                    v36->unk08 = v41;
+                  char* predecessor = node->unk08;
+                  if (predecessor)
+                    *(char**)predecessor = (char*)linkCursor;
+                  if (linkCursor)
+                    linkCursor->unk08 = predecessor;
                   node->unk10 = 0;
-                  v39 = (Struct_1402ea8c0_v39*)node;
+                  deadLink = (Struct_1402ea8c0_v39*)node;
                 }
               }
-              operator_delete_sized(v39, 0x18);
-              --v34->unk10;
+              operator_delete_sized(deadLink, 0x18);
+              --portalHead->unk10;
             }
-            if (v29)
-              v28->unk120 = 0;
+            if (side)
+              portal->unk120 = 0;
             else
-              v28->unk118 = 0;
+              portal->unk118 = 0;
           }
         } else {
-          sub_140fda2d0(ownerList, v28);
+          sub_140fda2d0(ownerList, portal);
         }
-        ++v29;
-        v30 += 4;
-      } while (v29 < 2);
+        ++side;
+        sideOffset += 4;
+      } while (side < 2);
     }
   }
   return 0;
@@ -5936,9 +5943,9 @@ __forceinline void AttachNode(TESObjectREFR* ref, NiAVObject* node, NiNode* pare
 // sub_1402ead30  name: TESObjectREFR::Set3D  // src: COMMONLIB (vtable slot 0x6c: virtual void Set3D(NiAVObject* a_object, bool a_queue3DTasks = true))
 // Gives the reference another 3D model, or none. The new node takes the place of the old one in the scene; without a new
 // one the reference also loses its animation, light, sounds and physics, and what they changed is kept for the saved game.
-long long TESObjectREFR::Set3D(NiAVObject* a2) {
+long long TESObjectREFR::Set3D(NiAVObject* replacement /* src: GUESS (high) */) {
     SKD_FN(1402ead30);
-    NiAVObject* newNode = a2;
+    NiAVObject* newNode = replacement;
     const signed char oldState = modelState;
     if (!newNode)
         modelState = kModelNone;
@@ -6000,6 +6007,7 @@ long long TESObjectREFR::Set3D(NiAVObject* a2) {
 }
 
 // sub_1402ebd20  name: TESObjectREFR::InitHavokForPlaceableWater  // src: FO4_PDB (?InitHavokForPlaceableWater@TESObjectREFR@@QEAAXXZ, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402ebd20 -- build the water/fluid collision volume for a reference (this) and attach it to its +0x70 slot.
 // Needs the controller (this->0x60 -> sub_1402be9b0). When the data object (+0x40) has bit 2 of its +0xc0 byte set
 // (vfunc[0x150] true): box-phantom path -- derive the water-plane size from the controller (sub_1402bee00/sub_1402bcbf0/
@@ -6016,64 +6024,64 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
   if (!cell)
     return;
   bhkWorld* world = cell->GetbhkWorld();  // src: GUESS (medium) (returned by GetbhkWorld)
-  bhkSerializable* v6 = nullptr;  // referenced body (released at the end)
-  bool v7;
+  bhkSerializable* body = nullptr;  // referenced body (released at the end)
+  bool isBoxPhantom;
   if (this->IsWater())
-    v7 = ((((Struct_1402ebd20_objectReference*)this->data.objectReference)->unkC0 >> 2) & 1) != 0;
+    isBoxPhantom = ((((Struct_1402ebd20_objectReference*)this->data.objectReference)->unkC0 >> 2) & 1) != 0;
   else
-    v7 = false;
+    isBoxPhantom = false;
   if (world) {
     TESBoundObject* v40o = this->data.objectReference;
-    TESWaterForm* v8 = v40o->GetWaterType();
-    NiNode* v11;
+    TESWaterForm* waterForm = v40o->GetWaterType();
+    NiNode* waterNode;
     unsigned tagSave;
-    if (v7) {
+    if (isBoxPhantom) {
       tagSave = cellaudit_tls768;
       cellaudit_tls768 = 0x35;
-      NiNode* v10 = TESObjectCELL_Get3D(cell);
-      v11 = nullptr;
-      if (v10 && v10->children.size > 2)
-        v11 = (NiNode*)((char**)*(char**)&v10->children.data)[2];
-      float v1 = TESObjectCELL_GetExteriorWaterHeight(cell);
+      NiNode* cellNode = TESObjectCELL_Get3D(cell);
+      waterNode = nullptr;
+      if (cellNode && cellNode->children.size > 2)
+        waterNode = (NiNode*)((char**)*(char**)&cellNode->children.data)[2];
+      float waterHeight = TESObjectCELL_GetExteriorWaterHeight(cell);
       char tmp97[8];
-      float v14 = fabsf(v1 - *TESObjectLAND_GetMinMaxLandHeight(TESObjectCELL_GetLand_bcbf0(cell), tmp97)) * 0.5f;
+      float halfDepth = fabsf(waterHeight - *TESObjectLAND_GetMinMaxLandHeight(TESObjectCELL_GetLand_bcbf0(cell), tmp97)) * 0.5f;
       unsigned abits = 0x41ea161eu;
       float A = *(float*)&abits;
-      __m128 v16 = _mm_set_ps(0.0f, v14 * kFloat_0p0142875, A, A);
-      __m128 v17 = _mm_mul_ps(v16, _mm_load_ps(kVec4_Neg1));
-      float v69[3];
-      v69[0] = 0.0f;
-      v69[1] = 0.0f;
-      v69[2] = 0.0f;
-      TESObjectCELL_GetWorldXandY(cell, &v69[0], &v69[1]);
-      v69[0] = v69[0] + kFloat_2048_copy2;
-      v69[1] = v69[1] + kFloat_2048_copy2;
-      v69[2] = v1 - v14;
-      __m128 v76 = _mm_set_ps(0.0f, v69[2] * kFloat_0p0142875, v69[1] * kFloat_0p0142875, v69[0] * kFloat_0p0142875);
-      __m128 v21 = _mm_add_ps(v16, v76);
-      __m128 v22 = _mm_add_ps(v17, v76);
-      NiCollisionObject* v23 = v11->collisionObject;
-      if (v23) {
-        Struct_1402ebd20_v37* v37 = (Struct_1402ebd20_v37*)((char* (*)(void*))(*(NiCollisionObject_vtbl**)v23)->AsBhkNiCollisionObject)(v23);
-        if (v37) {
-          bhkSimpleShapePhantom* v38 = (bhkSimpleShapePhantom*)v37->unk20;
-          if (v38) {
-            _InterlockedIncrement((volatile long*)&v38->_refCount);
-            v6 = v38;
-            v37->unk18 &= 0xff7f;
-            bhkSimpleShapePhantom* v39 = (bhkSimpleShapePhantom*)v38->referencedObject;
-            hkReferencedObject* v40 = v39->referencedObject;
-            if (v40) {
-              void* w = ((Struct_1402ebd20_v40*)v40)->unk430;
+      __m128 extents = _mm_set_ps(0.0f, halfDepth * kFloat_0p0142875, A, A);
+      __m128 negExtents = _mm_mul_ps(extents, _mm_load_ps(kVec4_Neg1));
+      float origin[3];
+      origin[0] = 0.0f;
+      origin[1] = 0.0f;
+      origin[2] = 0.0f;
+      TESObjectCELL_GetWorldXandY(cell, &origin[0], &origin[1]);
+      origin[0] = origin[0] + kFloat_2048_copy2;
+      origin[1] = origin[1] + kFloat_2048_copy2;
+      origin[2] = waterHeight - halfDepth;
+      __m128 originScaled = _mm_set_ps(0.0f, origin[2] * kFloat_0p0142875, origin[1] * kFloat_0p0142875, origin[0] * kFloat_0p0142875);
+      __m128 maxPoint = _mm_add_ps(extents, originScaled);
+      __m128 minPoint = _mm_add_ps(negExtents, originScaled);
+      NiCollisionObject* existingCollision = waterNode->collisionObject;
+      if (existingCollision) {
+        Struct_1402ebd20_v37* bodyWrapper = (Struct_1402ebd20_v37*)((char* (*)(void*))(*(NiCollisionObject_vtbl**)existingCollision)->AsBhkNiCollisionObject)(existingCollision);
+        if (bodyWrapper) {
+          bhkSimpleShapePhantom* phantom = (bhkSimpleShapePhantom*)bodyWrapper->unk20;
+          if (phantom) {
+            _InterlockedIncrement((volatile long*)&phantom->_refCount);
+            body = phantom;
+            bodyWrapper->unk18 &= 0xff7f;
+            bhkSimpleShapePhantom* aabbPhantom = (bhkSimpleShapePhantom*)phantom->referencedObject;
+            hkReferencedObject* havokObject = aabbPhantom->referencedObject;
+            if (havokObject) {
+              void* w = ((Struct_1402ebd20_v40*)havokObject)->unk430;
               if (w)
-                bhkWorld_LockForWrite(w, v37);
+                bhkWorld_LockForWrite(w, bodyWrapper);
             }
-            alignas(16) __m128 v102[2];
-            v102[0] = v22;
-            v102[1] = v21;
-            hkpAabbPhantom_setAabb(v39, v102);
-            if (v40) {
-              void* w = ((Struct_1402ebd20_v40*)v40)->unk430;
+            alignas(16) __m128 aabbPoints[2];
+            aabbPoints[0] = minPoint;
+            aabbPoints[1] = maxPoint;
+            hkpAabbPhantom_setAabb(aabbPhantom, aabbPoints);
+            if (havokObject) {
+              void* w = ((Struct_1402ebd20_v40*)havokObject)->unk430;
               if (w)
                 bhkWorld_UnlockForWrite(w);
             }
@@ -6087,200 +6095,200 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
         *(int*)c = 0;
         ((Struct_1402ebd20_c*)c)->unk08 = 0;
         ((Struct_1402ebd20_c*)c)->unk10 = 2;
-        _mm_store_ps((float*)&((Struct_1402ebd20_c_b*)c)->unk30[0], v22);
-        _mm_store_ps((float*)&((Struct_1402ebd20_c_b*)c)->unk40[0], v21);
-        Struct_1402ebd20_v12* v12 = nullptr;
+        _mm_store_ps((float*)&((Struct_1402ebd20_c_b*)c)->unk30[0], minPoint);
+        _mm_store_ps((float*)&((Struct_1402ebd20_c_b*)c)->unk40[0], maxPoint);
+        Struct_1402ebd20_v12* waterShape = nullptr;
         void* m = MemoryManager_Allocate_0b9f0(0x30);
         if (m)
-          v12 = (Struct_1402ebd20_v12*)bhkAutoWater_ctor(m, c);
-        if (v12) {
-          _InterlockedIncrement((volatile long*)&v12->unk08);
-          v6 = (bhkSerializable*)v12;
+          waterShape = (Struct_1402ebd20_v12*)bhkAutoWater_ctor(m, c);
+        if (waterShape) {
+          _InterlockedIncrement((volatile long*)&waterShape->unk08);
+          body = (bhkSerializable*)waterShape;
         }
-        ((BaseExtraList*)&this->extraList)->SetWaterData((BGSWaterCollisionManager__bhkAutoWater*)v12);
-        Struct_1402ebd20_v25* v25 = (Struct_1402ebd20_v25*)&this->parentCell->autoWater;
-        unsigned v26 = PushSlot((char*)v25);
-        if (v26 != 0xffffffffu)
-          ((char**)v25->unk00)[v26] = (char*)v12;
-        sub_140526740(v12, v8);
-        Struct_1402edbb0* v28 = (Struct_1402edbb0*)ExtraDataList_GetWaterCurrentActionArray(&this->parentCell->extraList, 0, 0x400);
-        float v29 = v8->linearVelocity.y;
-        float v30 = v8->linearVelocity.z;
-        if (v8->linearVelocity.x != NiPoint3_ZERO || v29 != g_HighProcessData_ctor_float || v30 != g_HighProcessData_ctor_float_2 ||
-            NiPoint3_ZERO != v8->angularVelocity.x || v8->angularVelocity.y != g_HighProcessData_ctor_float ||
-            v8->angularVelocity.z != g_HighProcessData_ctor_float_2) {
-          alignas(16) unsigned v74[4];
-          alignas(16) unsigned v75[4];
-          v74[0] = *(unsigned int*)&v8->linearVelocity.x;
-          *(float*)&v74[1] = v29;
-          *(float*)&v74[2] = v30;
-          v74[3] = 0;
-          v75[0] = *(unsigned int*)&v8->angularVelocity.x;
-          v75[1] = *(unsigned int*)&v8->angularVelocity.y;
-          v75[2] = *(unsigned int*)&v8->angularVelocity.z;
-          v75[3] = 0;
-          if (v28) {
-            char* v31 = (char*)BSCurrent_ActionArray_GetFirstActionOfType(v28, 0, 0);
-            if (v31) {
-              char* v32 = v31 + 0x10;
-              __m128 v33 = _mm_loadu_ps((const float*)v32);
-              if (_mm_movemask_ps(_mm_cmpeq_ps(_mm_setzero_ps(), _mm_loadu_ps((const float*)v31))) == 0xf)
-                sub_140fcb7c0(v74, v31);
-              if (_mm_movemask_ps(_mm_cmpeq_ps(_mm_setzero_ps(), v33)) == 0xf)
-                sub_140fcb7c0(v75, v32);
+        ((BaseExtraList*)&this->extraList)->SetWaterData((BGSWaterCollisionManager__bhkAutoWater*)waterShape);
+        Struct_1402ebd20_v25* waterList = (Struct_1402ebd20_v25*)&this->parentCell->autoWater;
+        unsigned slotIndex = PushSlot((char*)waterList);
+        if (slotIndex != 0xffffffffu)
+          ((char**)waterList->unk00)[slotIndex] = (char*)waterShape;
+        sub_140526740(waterShape, waterForm);
+        Struct_1402edbb0* actionArray = (Struct_1402edbb0*)ExtraDataList_GetWaterCurrentActionArray(&this->parentCell->extraList, 0, 0x400);
+        float linearY = waterForm->linearVelocity.y;
+        float linearZ = waterForm->linearVelocity.z;
+        if (waterForm->linearVelocity.x != NiPoint3_ZERO || linearY != g_HighProcessData_ctor_float || linearZ != g_HighProcessData_ctor_float_2 ||
+            NiPoint3_ZERO != waterForm->angularVelocity.x || waterForm->angularVelocity.y != g_HighProcessData_ctor_float ||
+            waterForm->angularVelocity.z != g_HighProcessData_ctor_float_2) {
+          alignas(16) unsigned linearVector[4];
+          alignas(16) unsigned angularVector[4];
+          linearVector[0] = *(unsigned int*)&waterForm->linearVelocity.x;
+          *(float*)&linearVector[1] = linearY;
+          *(float*)&linearVector[2] = linearZ;
+          linearVector[3] = 0;
+          angularVector[0] = *(unsigned int*)&waterForm->angularVelocity.x;
+          angularVector[1] = *(unsigned int*)&waterForm->angularVelocity.y;
+          angularVector[2] = *(unsigned int*)&waterForm->angularVelocity.z;
+          angularVector[3] = 0;
+          if (actionArray) {
+            char* firstAction = (char*)BSCurrent_ActionArray_GetFirstActionOfType(actionArray, 0, 0);
+            if (firstAction) {
+              char* angularPart = firstAction + 0x10;
+              __m128 angularVec = _mm_loadu_ps((const float*)angularPart);
+              if (_mm_movemask_ps(_mm_cmpeq_ps(_mm_setzero_ps(), _mm_loadu_ps((const float*)firstAction))) == 0xf)
+                sub_140fcb7c0(linearVector, firstAction);
+              if (_mm_movemask_ps(_mm_cmpeq_ps(_mm_setzero_ps(), angularVec)) == 0xf)
+                sub_140fcb7c0(angularVector, angularPart);
             }
           } else {
-            v28 = (Struct_1402edbb0*)ExtraDataList_GetWaterCurrentActionArray(&this->parentCell->extraList, 1, 6);
-            BSCurrent_ActionArray_Add_cc5a0(v28, v74, v75);
+            actionArray = (Struct_1402edbb0*)ExtraDataList_GetWaterCurrentActionArray(&this->parentCell->extraList, 1, 6);
+            BSCurrent_ActionArray_Add_cc5a0(actionArray, linearVector, angularVector);
           }
         }
-        sub_140526720(v12, v28);
-        unsigned v34 = cellaudit_tls768;
+        sub_140526720(waterShape, actionArray);
+        unsigned savedTag = cellaudit_tls768;
         cellaudit_tls768 = 0x45;
-        bhkNiCollisionObject* v36 = nullptr;
-        void* m2 = MemoryManager_Allocate_0b9f0(0x28);
-        if (m2) {
-          bhkNiCollisionObject_ctor_6ae10(m2, v11);
-          *(void**)m2 = vtbl_141828518;
-          v36 = (bhkNiCollisionObject*)m2;
+        bhkNiCollisionObject* collisionWrap = nullptr;
+        void* rawCollision = MemoryManager_Allocate_0b9f0(0x28);
+        if (rawCollision) {
+          bhkNiCollisionObject_ctor_6ae10(rawCollision, waterNode);
+          *(void**)rawCollision = vtbl_141828518;
+          collisionWrap = (bhkNiCollisionObject*)rawCollision;
         }
-        *(unsigned short*)&v36->flags &= 0xff7f;
-        v36->SetBody((bhkSimpleShapePhantom*)v6);
-        cellaudit_tls768 = v34;
+        *(unsigned short*)&collisionWrap->flags &= 0xff7f;
+        collisionWrap->SetBody((bhkSimpleShapePhantom*)body);
+        cellaudit_tls768 = savedTag;
         FreeArr((int*)&((Struct_1402ebd20_c*)c)->unk20, (int*)&((Struct_1402ebd20_c*)c)->unk24, (void*)((Struct_1402ebd20_c*)c)->unk18);
       }
       cellaudit_tls768 = tagSave;
     } else {
-      NiObject* v43 = (NiObject*)((Struct_1402ebd20_Get3D2*)(this->Get3D2()))->unk40;
-      Struct_1402ebd20_v44* v44;
-      Struct_1402ebd20_v45* v45;
-      Struct_1402ebd20_v46* v46;
-      char** v47;
-      Struct_1402ebd20_v116* v116;
-      if (!v43 || !(v44 = (Struct_1402ebd20_v44*)(char *)((NiObject*)v43)->AsBhkNiCollisionObject()) || !(v45 = v44->unk20))
+      NiObject* rootChild = (NiObject*)((Struct_1402ebd20_Get3D2*)(this->Get3D2()))->unk40;
+      Struct_1402ebd20_v44* collisionView;
+      Struct_1402ebd20_v45* shapeHolder;
+      Struct_1402ebd20_v46* shapeWrapper;
+      char** shapeSlot;
+      Struct_1402ebd20_v116* shapeEntry;
+      if (!rootChild || !(collisionView = (Struct_1402ebd20_v44*)(char *)((NiObject*)rootChild)->AsBhkNiCollisionObject()) || !(shapeHolder = collisionView->unk20))
         goto LABEL_80;
-      v46 = v45->unk10;
-      v47 = v46 ? (char**)&v46->unk20 : nullptr;
-      if (!v47)
+      shapeWrapper = shapeHolder->unk10;
+      shapeSlot = shapeWrapper ? (char**)&shapeWrapper->unk20 : nullptr;
+      if (!shapeSlot)
         goto LABEL_80;
-      v116 = (Struct_1402ebd20_v116*)*v47;
-      if (!v116 || v116->unk18 == 0x1c)
+      shapeEntry = (Struct_1402ebd20_v116*)*shapeSlot;
+      if (!shapeEntry || shapeEntry->unk18 == 0x1c)
         goto LABEL_80;
       {
-        NiNode* v72 = TESObjectREFR_Get3D2(this);
-        unsigned v48 = cellaudit_tls768;
+        NiNode* rootNode = TESObjectREFR_Get3D2(this);
+        unsigned outerTag = cellaudit_tls768;
         cellaudit_tls768 = 0x35;
-        Struct_1402ebd20_v50* v50 = (Struct_1402ebd20_v50*)hkAlloc(0x70);
-        v50->unk08 = 0x1ffff;
-        v50->unk10 = 0;
-        v50->unk18 = 0x1e;
-        v50->unk00 = vtbl_1418270b0;
-        BGSWaterCollisionManager_ctor(&v50->unk20);
-        v50->unk00 = vtbl_141827640;
-        v50->unk20 = vtbl_1418276b8;
-        v50->unk60 = 0;
-        v50->unk68 = 0;
-        hkReferencedObject_AddReference(v50);
-        ((BaseExtraList*)&this->extraList)->SetRef((BGSWaterCollisionManager__bhkPlaceableWater*)v50);
-        Struct_1402ebd20_v25* v51 = (Struct_1402ebd20_v25*)&this->parentCell->waterObjects;
-        unsigned v52 = PushSlot((char*)v51);
-        if (v52 != 0xffffffffu) {
-          Struct_1402ebd20_v25* v53 = &((Struct_1402ebd20_v25*)v51->unk00)[v52];
-          if (v53) {
-            hkReferencedObject_AddReference(v50);
-            v53->unk00 = v50;
+        Struct_1402ebd20_v50* placeableWater = (Struct_1402ebd20_v50*)hkAlloc(0x70);
+        placeableWater->unk08 = 0x1ffff;
+        placeableWater->unk10 = 0;
+        placeableWater->unk18 = 0x1e;
+        placeableWater->unk00 = vtbl_1418270b0;
+        BGSWaterCollisionManager_ctor(&placeableWater->unk20);
+        placeableWater->unk00 = vtbl_141827640;
+        placeableWater->unk20 = vtbl_1418276b8;
+        placeableWater->unk60 = 0;
+        placeableWater->unk68 = 0;
+        hkReferencedObject_AddReference(placeableWater);
+        ((BaseExtraList*)&this->extraList)->SetRef((BGSWaterCollisionManager__bhkPlaceableWater*)placeableWater);
+        Struct_1402ebd20_v25* waterObjectList = (Struct_1402ebd20_v25*)&this->parentCell->waterObjects;
+        unsigned waterSlot = PushSlot((char*)waterObjectList);
+        if (waterSlot != 0xffffffffu) {
+          Struct_1402ebd20_v25* waterEntry = &((Struct_1402ebd20_v25*)waterObjectList->unk00)[waterSlot];
+          if (waterEntry) {
+            hkReferencedObject_AddReference(placeableWater);
+            waterEntry->unk00 = placeableWater;
           }
         }
-        v50->unk50 = v8;
-        Struct_1402edbb0* v54 = (Struct_1402edbb0*)ExtraDataList_GetWaterCurrentActionArray(&this->extraList, 0, 0x400);
-        sub_140525000(&v50->unk20, v54);
+        placeableWater->unk50 = waterForm;
+        Struct_1402edbb0* waterActions = (Struct_1402edbb0*)ExtraDataList_GetWaterCurrentActionArray(&this->extraList, 0, 0x400);
+        sub_140525000(&placeableWater->unk20, waterActions);
         float q[4];
-        NiQuaternion_FromRotation(q, &v72->local);
-        alignas(16) float v84[4];
-        v84[0] = this->data.location.x * kFloat_0p0142875;
-        v84[1] = this->data.location.y * kFloat_0p0142875;
-        v84[2] = this->data.location.z * kFloat_0p0142875;
-        *(unsigned*)&v84[3] = 0;
-        alignas(16) unsigned v85[4];
-        v85[0] = *(unsigned*)&q[1];
-        v85[1] = *(unsigned*)&q[2];
-        v85[2] = *(unsigned*)&q[3];
-        v85[3] = *(unsigned*)&q[0];
+        NiQuaternion_FromRotation(q, &rootNode->local);
+        alignas(16) float positionScaled[4];
+        positionScaled[0] = this->data.location.x * kFloat_0p0142875;
+        positionScaled[1] = this->data.location.y * kFloat_0p0142875;
+        positionScaled[2] = this->data.location.z * kFloat_0p0142875;
+        *(unsigned*)&positionScaled[3] = 0;
+        alignas(16) unsigned rotationBits[4];
+        rotationBits[0] = *(unsigned*)&q[1];
+        rotationBits[1] = *(unsigned*)&q[2];
+        rotationBits[2] = *(unsigned*)&q[3];
+        rotationBits[3] = *(unsigned*)&q[0];
         Struct_1402ebd20_m* m = (Struct_1402ebd20_m*)hkAlloc(0x38);
         m->unk08 = 0x38;
-        void* v57 = hkpBvShape_ctor(m, v116, v50);
-        hkReferencedObject_RemoveReference(v50);
+        void* shape = hkpBvShape_ctor(m, shapeEntry, placeableWater);
+        hkReferencedObject_RemoveReference(placeableWater);
         alignas(16) char cinfo[0x180];
         bhkRigidBodyCinfo_ctor(cinfo);
-        ((Struct_1402ebd20_cinfo*)cinfo)->unk08 = v57;
-        char v114 = this->HasKeywordHelper((BGSKeyword*)(BGSDefaultObjectManager_GetDefaultObject(0xcb)));
-        char v60;
-        if (v114) {
+        ((Struct_1402ebd20_cinfo*)cinfo)->unk08 = shape;
+        char hasKeyword = this->HasKeywordHelper((BGSKeyword*)(BGSDefaultObjectManager_GetDefaultObject(0xcb)));
+        char motionType;
+        if (hasKeyword) {
           ((Struct_1402ebd20_cinfo*)cinfo)->unkFF = 9;
-          v60 = 4;
+          motionType = 4;
         } else {
-          v60 = 5;
+          motionType = 5;
         }
-        ((Struct_1402ebd20_cinfo*)cinfo)->unkFC = v60;
-        _mm_store_ps((float*)&((Struct_1402ebd20_cinfo*)cinfo)->unk50[0], _mm_load_ps(v84));
-        _mm_store_ps((float*)&((Struct_1402ebd20_cinfo*)cinfo)->unk60[0], _mm_load_ps((float*)v85));
+        ((Struct_1402ebd20_cinfo*)cinfo)->unkFC = motionType;
+        _mm_store_ps((float*)&((Struct_1402ebd20_cinfo*)cinfo)->unk50[0], _mm_load_ps(positionScaled));
+        _mm_store_ps((float*)&((Struct_1402ebd20_cinfo*)cinfo)->unk60[0], _mm_load_ps((float*)rotationBits));
         *(unsigned*)cinfo = 0x2000b;
         ((Struct_1402ebd20_cinfo*)cinfo)->unk30 = 0x2000b;
-        unsigned v61 = cellaudit_tls768;
+        unsigned previousTag = cellaudit_tls768;
         cellaudit_tls768 = 0x33;
-        Struct_1402ebd20_v62* v62 = (Struct_1402ebd20_v62*)MemoryManager_Allocate_0b9f0(0x40);
-        if (v62)
-          v62 = (Struct_1402ebd20_v62*)bhkRigidBody_ctor_f7c40(v62, cinfo);
-        if (v62) {
-          _InterlockedIncrement((volatile long*)&v62->unk08);
-          v6 = (bhkSerializable*)v62;
+        Struct_1402ebd20_v62* rigidBody = (Struct_1402ebd20_v62*)MemoryManager_Allocate_0b9f0(0x40);
+        if (rigidBody)
+          rigidBody = (Struct_1402ebd20_v62*)bhkRigidBody_ctor_f7c40(rigidBody, cinfo);
+        if (rigidBody) {
+          _InterlockedIncrement((volatile long*)&rigidBody->unk08);
+          body = (bhkSerializable*)rigidBody;
         }
-        v50->unk60 = v62;
-        cellaudit_tls768 = v61;
-        hkReferencedObject_RemoveReference(v57);
-        unsigned v63 = cellaudit_tls768;
+        placeableWater->unk60 = rigidBody;
+        cellaudit_tls768 = previousTag;
+        hkReferencedObject_RemoveReference(shape);
+        unsigned entryTag = cellaudit_tls768;
         cellaudit_tls768 = 0x45;
-        bhkNiCollisionObject* v65 = nullptr;
-        void* m2 = MemoryManager_Allocate_0b9f0(0x28);
-        if (m2) {
-          bhkNiCollisionObject_ctor_6ae10(m2, v72);
-          *(void**)m2 = vtbl_141828388;
-          v65 = (bhkNiCollisionObject*)m2;
+        bhkNiCollisionObject* waterCollision = nullptr;
+        void* rawCollision = MemoryManager_Allocate_0b9f0(0x28);
+        if (rawCollision) {
+          bhkNiCollisionObject_ctor_6ae10(rawCollision, rootNode);
+          *(void**)rawCollision = vtbl_141828388;
+          waterCollision = (bhkNiCollisionObject*)rawCollision;
         }
-        if (v114)
-          *(unsigned short*)&v65->flags |= 0x80;
+        if (hasKeyword)
+          *(unsigned short*)&waterCollision->flags |= 0x80;
         else
-          *(unsigned short*)&v65->flags &= 0xff7f;
-        v65->SetBody((bhkSimpleShapePhantom*)v6);
-        cellaudit_tls768 = v63;
+          *(unsigned short*)&waterCollision->flags &= 0xff7f;
+        waterCollision->SetBody((bhkSimpleShapePhantom*)body);
+        cellaudit_tls768 = entryTag;
         FreeArr((int*)&((Struct_1402ebd20_cinfo*)cinfo)->unk20[0], (int*)&((Struct_1402ebd20_cinfo*)cinfo)->unk24[0], ((Struct_1402ebd20_cinfo*)cinfo)->unk18);
-        hkReferencedObject_RemoveReference(v50);
-        cellaudit_tls768 = v48;
-        v11 = v72;
+        hkReferencedObject_RemoveReference(placeableWater);
+        cellaudit_tls768 = outerTag;
+        waterNode = rootNode;
       }
     }
-    if (v6) {
-      Struct_1402ebd20_v66* v66 = (Struct_1402ebd20_v66*)v11->GetExtraData((long long*)BSXFlags_TagS);
-      if (!v66) {
-        unsigned v67 = cellaudit_tls768;
+    if (body) {
+      Struct_1402ebd20_v66* xFlags = (Struct_1402ebd20_v66*)waterNode->GetExtraData((long long*)BSXFlags_TagS);
+      if (!xFlags) {
+        unsigned priorTag = cellaudit_tls768;
         cellaudit_tls768 = 0x3e;
         void* m = MemoryManager_Allocate_0b9f0(0x20);
-        v66 = (Struct_1402ebd20_v66*)(m ? (char*)BSXFlags_ctor_d2ec0(m) : nullptr);
-        NiObjectNET_AddExtraData_ead40(v11, v66);
-        cellaudit_tls768 = v67;
+        xFlags = (Struct_1402ebd20_v66*)(m ? (char*)BSXFlags_ctor_d2ec0(m) : nullptr);
+        NiObjectNET_AddExtraData_ead40(waterNode, xFlags);
+        cellaudit_tls768 = priorTag;
       }
-      v66->unk18 |= 2u;
-      this->GetOrCreateHavokLink((bhkWorldObject*)v6, v11);
-      ((bhkSerializable*)v6)->MoveToWorld(world);
+      xFlags->unk18 |= 2u;
+      this->GetOrCreateHavokLink((bhkWorldObject*)body, waterNode);
+      ((bhkSerializable*)body)->MoveToWorld(world);
     }
   LABEL_80:
     LOADED_REF_DATA* blk = this->loadedData;
     if (blk)
       blk->flags |= 1;
   }
-  if (v6) {
-    if (_InterlockedExchangeAdd((volatile long*)&v6->_refCount, -1) == 1)
-      ((NiRefObject*)v6)->DeleteThis();
+  if (body) {
+    if (_InterlockedExchangeAdd((volatile long*)&body->_refCount, -1) == 1)
+      ((NiRefObject*)body)->DeleteThis();
   }
 }
 
@@ -7311,7 +7319,7 @@ void TESObjectREFR::MoveRefToNewSpace(long long* a_interior, long long* a_worldS
 
 // sub_1402f3330  name: TESObjectREFR::ResetInventory  // src: COMMONLIB (vtable slot 0x8a: virtual void ResetInventory(bool a_leveledOnly))
 // sub_1402f3330: flag-driven traversal of a linked node list with per-node virtual release and refcount drop.
-long long TESObjectREFR::ResetInventory(char a2 /* src: GUESS (high) leveledOnly */) {
+long long TESObjectREFR::ResetInventory(char isLeveledOnly /* src: GUESS (high) leveledOnly */) {
     SKD_FN(1402f3330);
     if ((((BGSSaveLoadGame*)pSaveLoadGame)->globalFlags & 2) == 0) {
         TESBoundObject* boundObj = this->data.objectReference;  // src: GUESS (medium) base object of the ref
@@ -7330,7 +7338,7 @@ long long TESObjectREFR::ResetInventory(char a2 /* src: GUESS (high) leveledOnly
                 InventoryChanges* changes = (InventoryChanges*)((unsigned long long (*)(char* a))TESObjectREFR_GetInventoryChanges)((char*)this);  // src: GUESS (low) inventory changes
                 if (changes) {
                     if (changes->HasQuestItem())
-                        a2 = 1;
+                        isLeveledOnly = 1;
                 }
             }
         }
@@ -7347,7 +7355,7 @@ long long TESObjectREFR::ResetInventory(char a2 /* src: GUESS (high) leveledOnly
         containerPtr += 0x88;
     }
     if (containerPtr) {
-        if (a2) {
+        if (isLeveledOnly) {
             InventoryChanges* changeList = (InventoryChanges*)((unsigned long long (*)(char* a))TESObjectREFR_GetInventoryChanges)((char*)this);  // src: GUESS (low) inventory changes
             if (changeList)
                 changeList->RemoveDefaultLeveledItems();
@@ -7363,7 +7371,7 @@ long long TESObjectREFR::ResetInventory(char a2 /* src: GUESS (high) leveledOnly
             pendingRef = this;
         if (pendingRef)
             Actor_ClearProcessItems(pendingRef);
-        this->InitInventoryIfRequired(!a2);
+        this->InitInventoryIfRequired(!isLeveledOnly);
         Struct_1402f3330* list = (Struct_1402f3330*)ExtraDataList_GetDroppedItemList(&this->extraList);  // src: GUESS (medium) head of the item node list
         long long retval = (long long)list;  // src: GUESS (medium) return value
         if (list) {
@@ -7689,13 +7697,13 @@ void TESObjectREFR::SetUnderwater(unsigned char up /* src: GUESS (medium) */) {
 }
 
 // sub_1402f62e0  name: TESObjectREFR::RemoveWornItemHelper  // src: LE_MAP (by vtable slot, confidence: medium: slot 0xa0 of TESObjectREFR; LE vtables with another number of slots have it there)
-// sub_1402f62e0 -- sub_140edf800(p2 + 0x7c, a4, a3, &local24).
-long long TESObjectREFR::GetProjectileLaunchAngles(NiNode* p2, void* a3, void* a4) {
+// sub_1402f62e0 -- sub_140edf800(node + 0x7c, a4, a3, &local24).
+long long TESObjectREFR::GetProjectileLaunchAngles(NiNode* node /* src: GUESS (medium) */, void* a3, void* a4) {
     SKD_FN(1402f62e0);
     (void)((void*)this);
     unsigned char local[24];
-    // p2 + 0x7c is the node's world NiTransform
-    return NiMatrix3_ToEulerAnglesZXY(&p2->world, a4, a3, local);
+    // node + 0x7c is the node's world NiTransform
+    return NiMatrix3_ToEulerAnglesZXY(&node->world, a4, a3, local);
 }
 
 // sub_1402f90e0  name: TESObjectREFR::~TESObjectREFR  // src: COMMONLIB (vtable slot 0x0: ~TESObjectREFR() override)
@@ -7785,6 +7793,7 @@ char TESObjectREFR::SaveAnimation(BGSSaveGameBuffer* streamBuf /* src: GUESS (lo
 }
 
 // sub_1402fc5e0  name: TESObjectREFR::LoadAnimation  // src: FO4_PDB (order: between 1402fc3e0 and 1402fc9e0; position, no other candidate close, 2 direct neighbours paired; FO4 size 1216, here 1018)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_1402fc5e0 (AnimationStreamLoadGame loader)
 char TESObjectREFR::LoadAnimation(BGSLoadGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1402fc5e0);
@@ -7880,13 +7889,13 @@ char TESObjectREFR::LoadAnimation(BGSLoadGameBuffer* buf /* src: GUESS (medium) 
 
             float fval = kFloat_Max;  // src: GUESS (low)
             if (this->data.objectReference->IsAnimatedFormType()) {
-                const char* s1 = pathStr.data ? pathStr.data : defStr;  // src: GUESS (low)
-                if (BSFixedString_EqualsNoCase(&BGSOpenCloseForm_OpenStringSC, s1)) {
+                const char* sequenceName = pathStr.data ? pathStr.data : defStr;  // src: GUESS (low)
+                if (BSFixedString_EqualsNoCase(&BGSOpenCloseForm_OpenStringSC, sequenceName)) {
                     BSString_Assign_9ebc0((char*)&pathStr, BGSOpenCloseForm_CloseStringSC, 0);
                     fval = kFloat_NegMax;
                 } else {
-                    const char* s2 = pathStr.data ? pathStr.data : defStr;  // src: GUESS (low)
-                    if (BSFixedString_EqualsNoCase(&BGSOpenCloseForm_CloseStringSC, s2)) {
+                    const char* sequenceNameAlt = pathStr.data ? pathStr.data : defStr;  // src: GUESS (low)
+                    if (BSFixedString_EqualsNoCase(&BGSOpenCloseForm_CloseStringSC, sequenceNameAlt)) {
                         BSString_Assign_9ebc0((char*)&pathStr, BGSOpenCloseForm_OpenStringSC, 0);
                         fval = kFloat_NegMax;
                     }
@@ -8157,7 +8166,7 @@ char TESObjectREFR::CheckAndFixSkinAndBoneOrder(NiNode* nodeToTest) {
 //   type 0x29: if the kind byte (+0x19d) is 8, run sub_1402e7640(this, a2, 0); then tail-call vslot 0x3b0 (this, a2).
 //   type 0x2b: unless sub_1402ef4e0(this) says so, sub_1403c6330(base, a2); returns 0.
 //   anything else: tail-call vslot 0x3b0 (this, a2).
-char TESObjectREFR::InitKFAnimation(BSFadeNode* arg2 /* src: GUESS (low) */) {
+char TESObjectREFR::InitKFAnimation(BSFadeNode* node /* src: GUESS (low) */) {
     SKD_FN(1402fd3f0);
     TESBoundObject* base = this->data.objectReference;
     unsigned char formType = base->formType;
@@ -8165,13 +8174,13 @@ char TESObjectREFR::InitKFAnimation(BSFadeNode* arg2 /* src: GUESS (low) */) {
         // kind byte at +0x19d selects the fade-related case
         unsigned char kind = ((TESObjectWEAP*)base)->weaponData.animationType;  // src: GUESS (medium)
         if ((unsigned char)(kind - 7) <= 2 && (((kind - 7) & 0xfd) != 0))
-            sub_1402e7640(this, arg2, 0);
+            sub_1402e7640(this, node, 0);
     } else if (formType == 0x2b) {
         if (!TESObjectREFR_IsEditorMarker(this))
-            TESObjectREFR_PruneUnmatchedFlaggedNodes(this->data.objectReference, arg2);
+            TESObjectREFR_PruneUnmatchedFlaggedNodes(this->data.objectReference, node);
         return 0;
     }
-    return this->InitNonNPCAnimation(arg2);
+    return this->InitNonNPCAnimation(node);
 }
 
 // sub_1402fd4f0  name: TESObjectREFR::PopulateGraphNodesToTarget  // src: COMMONLIB (vtable slot 0x4: bool PopulateGraphNodesToTarget(BSScrapArray<NiAVObject*>& a_nodes) override)
@@ -8214,15 +8223,16 @@ long long TESObjectREFR::PostChangeAnimationManager(unsigned long long* graph1 /
 }
 
 // sub_1402fd6a0  name: TESObjectREFR::SetAnimationGraphManagerImpl  // src: COMMONLIB (vtable slot 0x3: bool SetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& a_in) override)
-// sub_1402fd6a0: if (*a2) return sub_14015f380(a1+0x38,a2)!=0; else init lock/list and return true.
-bool TESObjectREFR::SetAnimationGraphManagerImpl(unsigned long long* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1402fd6a0: if (*manager) return sub_14015f380(reference+0x38,manager)!=0; else init lock/list and return true.
+bool TESObjectREFR::SetAnimationGraphManagerImpl(unsigned long long* manager /* src: GUESS (medium) */) {
     SKD_FN(1402fd6a0);
-    char* a1 = (char*)this;
+    char* reference = (char*)this;
     try {
-        if (*a2)
-            return ExtraDataList_SetAnimationGraphManager(a1 + 0x38, a2) != 0;
-        BaseExtraList* rdi = (BaseExtraList*)(a1 + 0x38);
-        char* lockObj = a1 + 0x50;  // src: GUESS (confidence: medium)
+        if (*manager)
+            return ExtraDataList_SetAnimationGraphManager(reference + 0x38, manager) != 0;
+        BaseExtraList* rdi = (BaseExtraList*)(reference + 0x38);
+        char* lockObj = reference + 0x50;  // src: GUESS (confidence: medium)
         BSReadWriteLock_LockForWrite(lockObj);
         BaseExtraList_RemoveExtra(rdi, 0x10);
         if (lockObj)
@@ -8255,17 +8265,18 @@ char TESObjectREFR::SetupAnimEventSinks(long long* animGraphPtr /* src: GUESS (m
 }
 
 // sub_1402fd7b0  name: TESObjectREFR::ShouldSaveAnimationOnUnloading  // src: COMMONLIB (vtable slot 0x7a: virtual bool ShouldSaveAnimationOnUnloading() const)
-// sub_1402fd7b0: calls sub_1402fe440 with three byte out-flags; returns (v2 && !v3) || v4.
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1402fd7b0: calls sub_1402fe440 with three byte out-flags; returns (isSaveable && !isTransient) || isForced.
 bool TESObjectREFR::ShouldSaveAnimationOnUnloading() {
     SKD_FN(1402fd7b0);
-    char v2 = 0;
-    char v3 = 0;
-    char v4 = 0;
-    GetAnimationSaveDetails(this, &v2, &v3, &v4);
-    if (v2 != 0) {
-        if (v3 == 0) return true;
+    char isSaveable = 0;
+    char isTransient = 0;
+    char isForced = 0;
+    GetAnimationSaveDetails(this, &isSaveable, &isTransient, &isForced);
+    if (isSaveable != 0) {
+        if (isTransient == 0) return true;
     }
-    return v4 != 0;
+    return isForced != 0;
 }
 
 // sub_1402fd800  name: TESObjectREFR::ShouldSaveAnimationOnSaving  // src: COMMONLIB (vtable slot 0x7b: virtual bool ShouldSaveAnimationOnSaving() const)
@@ -8944,6 +8955,7 @@ unsigned long TESObjectREFR::ResetRecordsByKey() {
 }
 
 // sub_140449940  name: IsRefWithinLocationRadius  // src: GUESS (confidence: low) (caller is PackageLocation::IsRefAtLocation; compares Z delta and XY distance against a radius chosen)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140449940: gate via sub_1402dd3e0, pick radius from globals/sub_1402ffa40, then test dz/dxy against it.
 bool TESObjectREFR::sub_140449940(long long* other__p /* src: GUESS (medium) */, float baseRadius /* src: GUESS (medium) */) {
     TESObjectREFR* other = (TESObjectREFR*)other__p;
@@ -8970,8 +8982,8 @@ bool TESObjectREFR::sub_140449940(long long* other__p /* src: GUESS (medium) */,
         return false;
     float dy = ref->data.location.y - otherF->data.location.y;  // src: GUESS (medium)
     float dx = ref->data.location.x - otherF->data.location.x;  // src: GUESS (medium)
-    float d2 = dy * dy + dx * dx;  // src: GUESS (medium)
-    return (maxRadius * maxRadius) >= d2;
+    float distanceSquared = dy * dy + dx * dx;  // src: GUESS (medium)
+    return (maxRadius * maxRadius) >= distanceSquared;
 }
 
 // sub_1405d54b0  name: MagicUtilities::IsValidTelekinesisRef  // src: LE_MAP (?IsValidTelekinesisRef@MagicUtilities@@YA_NPAVTESObjectREFR@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

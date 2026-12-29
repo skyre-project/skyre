@@ -1991,6 +1991,7 @@ struct Struct_140657930_ringBuf_a {
 }
 
 // sub_140657930  name: Main::DrawWorld_UpdateWater  // src: LE_MAP (?DrawWorld_UpdateWater@Main@@QAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 12.6, gap 4.5)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140657930: processes queued render/texture copy items from lock-free ring buffer
 void Main::DrawWorld_UpdateWater() {
     SKD_FN(140657930);
@@ -2066,11 +2067,11 @@ void Main::DrawWorld_UpdateWater() {
         if (!firstWord || (((firstWord->unk0C & 0x70000000) + 0xD0000000) & 0xEFFFFFFF) != 0) {
             BSLockFreeQueue_Enqueue_22720(BGSAutoWater_pInstance + 0x1008, item);
         } else {
-            SmartPtr1 sp1;
-            BSTextureDB_GetTextureFromHandle(&sp1.p, item);
+            SmartPtr1 textureHolder;
+            BSTextureDB_GetTextureFromHandle(&textureHolder.p, item);
             {
-                SmartPtr2 sp2(sp1.p);
-                RefObj_140657930* copySrc = sp2.p;  // src: GUESS (low)
+                SmartPtr2 copySrcHolder(textureHolder.p);
+                RefObj_140657930* copySrc = copySrcHolder.p;  // src: GUESS (low)
                 sub_141540f30(
                     ImageSpaceManager_pInstance->BSImagespaceShaderISCopySubRegionCS,
                     copySrc->unk48,
@@ -2482,6 +2483,7 @@ bool Main::CheckForExit() {
 }
 
 // sub_14065b6c0  name: Main::PerformGameReset  // src: FO4_PDB (order: between 140658870 and 14065bfd0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1756, here 2213)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14065b6c0: resets game world state, actors, AI, Havok, audio, and UI managers
 void Main::PerformGameReset() {
     SKD_FN(14065b6c0);
@@ -2515,9 +2517,9 @@ void Main::PerformGameReset() {
     BSPathManager_CancelCurrentPathsAndPause((unsigned __int64*)sub_1404d45c0());
 
     TESObjectREFR* player = g_pPlayer;
-    long long* p60 = (long long*)player->parentCell;
-    if (p60) {
-        TESObjectCELL_RemoveReference_bfe20(p60, player);
+    long long* playerCellLink = (long long*)player->parentCell;
+    if (playerCellLink) {
+        TESObjectCELL_RemoveReference_bfe20(playerCellLink, player);
     }
 
     ClearCellRef((char*)g_pPlayer, 1);
@@ -2589,9 +2591,9 @@ void Main::PerformGameReset() {
         pSaveLoadGame->globalFlags |= 1u;
     }
 
-    Main* p530 = appMain;
-    *(char*)&p530->resetGame = 0;
-    *(char*)&p530->reloadContent = 0;
+    Main* mainAppRef = appMain;
+    *(char*)&mainAppRef->resetGame = 0;
+    *(char*)&mainAppRef->reloadContent = 0;
     *(char*)&appMain->onIdle = saved14;
 
     SkyrimVM_EndSaveLoad(GameVM_pInstance);
@@ -2679,9 +2681,9 @@ void Main::PerformGameReset() {
         sub_1404b8a50((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, GameVM_pInstance ? (GameVM_pInstance + 0x1a0) : 0);
 
         void* arg = 0;
-        NiNode* p740 = (NiNode*)(*(SceneGraph**)&Main_spWorldRoot);
-        if (p740->children.freeIdx > 0) {
-            arg = *(void**)p740->children.data;
+        NiNode* worldRootNode = (NiNode*)(*(SceneGraph**)&Main_spWorldRoot);
+        if (worldRootNode->children.freeIdx > 0) {
+            arg = *(void**)worldRootNode->children.data;
         }
         PlayerCamera_pInstance->SetCameraRoot((NiNode*)arg);
 
@@ -2919,6 +2921,7 @@ long long Main::UpdateComplexCount() {
 }
 
 // sub_14065cdf0  name: Main::ProcessEvent  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1 of BSTEventSink<BSGamerProfileEvent>; 1 of 1 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14065cdf0: handles events of kind 2 by their operation:
 //   1: queues a request named by the string at DAT_1421a05c8+0x260, then refreshes the objects that hold settings
 //   2: shows one of two messages, picked by whether the result is 1
@@ -2926,25 +2929,25 @@ long long Main::UpdateComplexCount() {
 // What each operation stands for (probably load / save / delete of the settings) is a GUESS (confidence: low).
 int Main::ProcessEvent_14065cdf0(void* a2__p) {
     SKD_FN(14065cdf0);
-    void* a1 = (void*)this;
-    Opaque_14065cdf0_a2* a2 = (Opaque_14065cdf0_a2*)a2__p;
-    (void)a1;
-    if (sub_140cfac70(a2) == 2) {
-        unsigned short v3 = sub_140cfac60(a2);
-        if (v3 == 1) {
-            Struct_14065cdf0_v7* v7 = (Struct_14065cdf0_v7*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&(*(InterfaceStrings**)&g_pInterfaceStrings)->bsUIMessageData.data);
-            v7->unk20 = 1;
-            BSFixedString_assign_b11e0((char**)((long long)v7 + 0x18), &(*(InterfaceStrings**)&g_pInterfaceStrings)->userSettingsLoaded);
-            UIMessageQueue_AddMessage((UIMessageQueue*)(*(char**)&g_pUIMessageQueue), &(*(InterfaceStrings**)&g_pInterfaceStrings)->mainMenu, 0, (IUIMessageData*)v7);
+    void* eventOwner = (void*)this;
+    Opaque_14065cdf0_a2* eventPayload = (Opaque_14065cdf0_a2*)a2__p;
+    (void)eventOwner;
+    if (sub_140cfac70(eventPayload) == 2) {
+        unsigned short operation = sub_140cfac60(eventPayload);
+        if (operation == 1) {
+            Struct_14065cdf0_v7* messageRecord = (Struct_14065cdf0_v7*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&(*(InterfaceStrings**)&g_pInterfaceStrings)->bsUIMessageData.data);
+            messageRecord->unk20 = 1;
+            BSFixedString_assign_b11e0((char**)((long long)messageRecord + 0x18), &(*(InterfaceStrings**)&g_pInterfaceStrings)->userSettingsLoaded);
+            UIMessageQueue_AddMessage((UIMessageQueue*)(*(char**)&g_pUIMessageQueue), &(*(InterfaceStrings**)&g_pInterfaceStrings)->mainMenu, 0, (IUIMessageData*)messageRecord);
             sub_140754640((PlayerCharacter*)(*(void**)&g_pPlayer), iDifficulty_GamePlay);
 
-            TESDataHandler* v8 = (TESDataHandler*)g_pTESDataHandler;
-            if (v8) {
-                unsigned int count = v8->formArrays[130].size;
-                char** it = count ? (char**)v8->formArrays[130].data : nullptr;
+            TESDataHandler* dataHandler = (TESDataHandler*)g_pTESDataHandler;
+            if (dataHandler) {
+                unsigned int count = dataHandler->formArrays[130].size;
+                char** it = count ? (char**)dataHandler->formArrays[130].data : nullptr;
                 while (true) {
-                    unsigned int c = v8->formArrays[130].size;
-                    char** end = c ? ((char**)v8->formArrays[130].data + c) : nullptr;
+                    unsigned int c = dataHandler->formArrays[130].size;
+                    char** end = c ? ((char**)dataHandler->formArrays[130].data + c) : nullptr;
                     if (it == end)
                         break;
                     BGSSoundCategory_LoadVolumeFromSettings(*it);
@@ -2970,17 +2973,17 @@ int Main::ProcessEvent_14065cdf0(void* a2__p) {
 
             g_InitGameUIAndAudioState_float = fDynamicDOFBlurMultiplier_Display;
             BSPlatform_LogStub_On_57f90(g_pBSPlatform_BSBethesdaPlatform);
-        } else if (v3 == 2) {
+        } else if (operation == 2) {
             long long msg = sCantLoadControls;
-            if (sub_140cfac50(a2) == 1)
+            if (sub_140cfac50(eventPayload) == 1)
                 msg = sCantLoadSettings;
             MessageBoxMenu_Create_625f0(msg, 0, 0, 5, 10, sOk, 0LL);
-        } else if (v3 == 3) {
-            if (sub_140cfac50(a2) == 1) {
-                Struct_14065cdf0_v7* v4 = (Struct_14065cdf0_v7*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&(*(InterfaceStrings**)&g_pInterfaceStrings)->bsUIMessageData.data);
-                v4->unk20 = 1;
-                BSFixedString_assign_b11e0((char**)((long long)v4 + 0x18), &(*(InterfaceStrings**)&g_pInterfaceStrings)->userSettingsLoaded);
-                UIMessageQueue_AddMessage((UIMessageQueue*)(*(char**)&g_pUIMessageQueue), &(*(InterfaceStrings**)&g_pInterfaceStrings)->mainMenu, 0, (IUIMessageData*)v4);
+        } else if (operation == 3) {
+            if (sub_140cfac50(eventPayload) == 1) {
+                Struct_14065cdf0_v7* retryMessage = (Struct_14065cdf0_v7*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&(*(InterfaceStrings**)&g_pInterfaceStrings)->bsUIMessageData.data);
+                retryMessage->unk20 = 1;
+                BSFixedString_assign_b11e0((char**)((long long)retryMessage + 0x18), &(*(InterfaceStrings**)&g_pInterfaceStrings)->userSettingsLoaded);
+                UIMessageQueue_AddMessage((UIMessageQueue*)(*(char**)&g_pUIMessageQueue), &(*(InterfaceStrings**)&g_pInterfaceStrings)->mainMenu, 0, (IUIMessageData*)retryMessage);
             }
         }
     }

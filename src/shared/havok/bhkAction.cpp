@@ -129,13 +129,14 @@ void* bhkAction::GetWorld2_1410931c0() {
 }
 
 // sub_1410932b0  name: bhkAction::RemoveFromCurrentWorld  // src: COMMONLIB (vtable slot 0x2a: void RemoveFromCurrentWorld() override)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1410932b0: queries vfunc +0x138 under TLS alloc tag 0x31 and calls sub_14104a860 on field +0x430
 unsigned int bhkAction::RemoveFromCurrentWorld_1410932b0() {
     SKD_FN(1410932b0);
     TagScope_1410932b0 scope(0x31);
     bool res = false;
-    Struct_1410932b0_v5* v5 = (Struct_1410932b0_v5*)((char* (*)(void**))(*(const bhkAction_vtbl**)((void**)this))->GetWorld1)((void**)this);  // class: GUESS (confidence: medium) (read, not recorded)
-    bhkWorld* world = (bhkWorld*)(v5 ? v5->unk430 : nullptr);  // src: GUESS (confidence: medium)
+    Struct_1410932b0_v5* worldHolder = (Struct_1410932b0_v5*)((char* (*)(void**))(*(const bhkAction_vtbl**)((void**)this))->GetWorld1)((void**)this);  // class: GUESS (confidence: medium) (read, not recorded)
+    bhkWorld* world = (bhkWorld*)(worldHolder ? worldHolder->unk430 : nullptr);  // src: GUESS (confidence: medium)
     if (world) {
         res = bhkWorld_RemoveEntity(world, this->referencedObject);
     }

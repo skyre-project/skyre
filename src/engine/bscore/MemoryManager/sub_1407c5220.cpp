@@ -117,6 +117,7 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunc
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) */) {
     unsigned int tlsIdx = _tls_index;
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIdx];
@@ -291,22 +292,22 @@ extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) 
                 bool flag = (*(unsigned char*)&ProcessLists_pInstance->runDetection) != 0;
                 ActorKnowledge* itemPtr = (ActorKnowledge*)itemGuard.p;
 
-                unsigned int h1 = itemPtr->owner;
-                HandleGuard hg1;
-                BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h1, &hg1.p);
+                unsigned int ownerHandle = itemPtr->owner;
+                HandleGuard ownerRef;
+                BSPointerHandleManagerInterface_GetSmartPointer_676c0(&ownerHandle, &ownerRef.p);
 
-                unsigned int h2 = itemPtr->target;
-                HandleGuard hg2;
-                BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h2, &hg2.p);
+                unsigned int targetHandle = itemPtr->target;
+                HandleGuard targetRef;
+                BSPointerHandleManagerInterface_GetSmartPointer_676c0(&targetHandle, &targetRef.p);
 
-                Actor* obj2 = (Actor*)hg2.p;
-                if (itemPtr->_refCount > 1u && hg1.p && obj2 && (((Struct_1407c5220_p_2*)hg1.p)->unk10 & 0x820) == 0) {
+                Actor* obj2 = (Actor*)targetRef.p;
+                if (itemPtr->_refCount > 1u && ownerRef.p && obj2 && (((Struct_1407c5220_p_2*)ownerRef.p)->unk10 & 0x820) == 0) {
                     if ((obj2->formFlags & 0x820) != 0) {
                         flag = false;
                     } else {
                         unsigned int pos1[6];
                         unsigned int posGlobal[6];
-                        TESObjectREFR_GetWorldLocation(hg1.p, pos1);
+                        TESObjectREFR_GetWorldLocation(ownerRef.p, pos1);
                         TESObjectREFR_GetWorldLocation(g_pPlayer, posGlobal);
                         if (BGSWorldLocation_GetDistanceSquared(pos1, posGlobal) > kFloat_6p710886e7) {
                             flag = false;
@@ -326,7 +327,7 @@ extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) 
                 RefObj* subObj = (RefObj*)((Struct_1407c5220_p*)itemGuard.p)->unk20;
                 if (subObj) {
                     _InterlockedIncrement(&subObj->refCount);
-                    obj2 = (Actor*)hg2.p;
+                    obj2 = (Actor*)targetRef.p;
                 }
                 PtrGuard subGuard(subObj);
                 if (subObj) {
@@ -341,12 +342,12 @@ extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) 
                         dst[idx] = subObj;
                         _InterlockedIncrement(&subObj->refCount);
                         dst[idx] = subObj;
-                        obj2 = (Actor*)hg2.p;
+                        obj2 = (Actor*)targetRef.p;
                     }
                     sub_1407c6760(workerGuard.p, subObj);
                 }
 
-                unsigned int v74 = 0xFFFFFC18u;
+                unsigned int detectionLevel = 0xFFFFFC18u;
                 bool v72 = false;
                 bool v73 = false;
                 int v75 = 0;
@@ -359,11 +360,11 @@ extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) 
                     float f1 = 0.0f;
                     float f2 = 0.0f;
                     float f3 = 0.0f;
-                    Actor_CalculateDetectionFormula(hg1.p, (char*)obj2, &v74, &v72, &v73, &v75, &pt, &f1, &f2, &f3);
+                    Actor_CalculateDetectionFormula(ownerRef.p, (char*)obj2, &detectionLevel, &v72, &v73, &v75, &pt, &f1, &f2, &f3);
                 }
 
                 float* pFloat = obj2 ? (float*)&obj2->data.location.x : &NiPoint3_ZERO;
-                DetectionState_SetState(workerGuard.p, v74, v72, v73, v75, pFloat, &pt);
+                DetectionState_SetState(workerGuard.p, detectionLevel, v72, v73, v75, pFloat, &pt);
                 ActorKnowledge_UpdateDetectionState((char*)itemGuard.p, &workerGuard.p->refCount - 2);
                 done = (BSPrecisionTimer_GetTimer() - startTime) > maxDuration;
             }

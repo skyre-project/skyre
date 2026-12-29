@@ -268,10 +268,10 @@ NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::Construct_140fbba0
 }
 
 // sub_140fbbeb0  name: NiPSysTurbulenceFieldModifier::~NiPSysTurbulenceFieldModifier  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysTurbulenceFieldModifier, by order between named slots)
-NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::DeletingDtor(unsigned int a2) {
+NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140fbbeb0);
     this->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x60);
     return this;
 }
@@ -300,39 +300,40 @@ NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::CreateObject() {
 }
 
 // sub_140fbb3c0  name: NiPSysTurbulenceFieldModifier::Update  // src: FO4_PDB (NiPSysTurbulenceFieldModifier::Update, obj order: same position between paired neighbours, sim 0.68)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140fbb3c0: NiPSysTurbulenceFieldModifier::Update
-bool NiPSysTurbulenceFieldModifier::Update_140fbb3c0(float a2, void* a3__p, const float* a4) {
+bool NiPSysTurbulenceFieldModifier::Update_140fbb3c0(float currentTime /* src: GUESS (medium) */, void* a3__p, const float* positions /* src: GUESS (medium) */) {
     SKD_FN(140fbb3c0);
-    Struct_140fbb3c0_a3* a3 = (Struct_140fbb3c0_a3*)a3__p;
+    Struct_140fbb3c0_a3* particleData = (Struct_140fbb3c0_a3*)a3__p;
     float lastTime = ((Struct_140fbb3c0_self*)this)->unk58;
-    if (a2 < lastTime || a2 >= lastTime + this->frequencyUpdateTime) {
-        ((Struct_140fbb3c0_self*)this)->unk58 = a2;
-        if (this->magnitude != 0.0f && a3->unk7C != 0) {
+    if (currentTime < lastTime || currentTime >= lastTime + this->frequencyUpdateTime) {
+        ((Struct_140fbb3c0_self*)this)->unk58 = currentTime;
+        if (this->magnitude != 0.0f && particleData->unk7C != 0) {
             Struct_140fbb3c0_fieldObj* fieldObj = (Struct_140fbb3c0_fieldObj*)this->fieldObj;
             if (fieldObj) {
-                NiTransform t1;
-                NiTransform t2;
+                NiTransform firstTransform;
+                NiTransform secondTransform;
                 NiTransform inv;
 
                 if (this->attenuation == 0.0f) {
                     if (this->useMaxDistance != 0) {
-                        t2 = *(NiTransform*)fieldObj->unk7C;
+                        secondTransform = *(NiTransform*)fieldObj->unk7C;
                         inv.trans[0] = 0.0f;
                         inv.trans[1] = 0.0f;
                         inv.trans[2] = 0.0f;
                         Struct_140fbb3c0_fieldObj* modObj = (Struct_140fbb3c0_fieldObj*)this->target;
-                        t1 = *(NiTransform*)modObj->unk7C;
-                        NiTransform_Invert_f5510((float*)&t1, (__m128*)&inv);
-                        NiTransform_times((float*)&inv, (float*)&t1, (float*)&t2);
+                        firstTransform = *(NiTransform*)modObj->unk7C;
+                        NiTransform_Invert_f5510((float*)&firstTransform, (__m128*)&inv);
+                        NiTransform_times((float*)&inv, (float*)&firstTransform, (float*)&secondTransform);
 
                         uint16_t i = 0;
-                        if (a3->unk7C != 0) {
-                            float pz = t1.trans[2];
-                            float py = t1.trans[1];
-                            float px = t1.trans[0];
+                        if (particleData->unk7C != 0) {
+                            float pz = firstTransform.trans[2];
+                            float py = firstTransform.trans[1];
+                            float px = firstTransform.trans[0];
                             do {
-                                char* verts = (char*)a3->unk90;
-                                const float* pos = a4 + 3 * (size_t)i;
+                                char* verts = (char*)particleData->unk90;
+                                const float* pos = positions + 3 * (size_t)i;
                                 float dx = pos[0] - px;
                                 float dy = pos[1] - py;
                                 float dz = pos[2] - pz;
@@ -347,12 +348,12 @@ bool NiPSysTurbulenceFieldModifier::Update_140fbb3c0(float a2, void* a3__p, cons
                                     v[2] += mag * rz;
                                 }
                                 ++i;
-                            } while (i < a3->unk7C);
+                            } while (i < particleData->unk7C);
                         }
                     } else {
                         uint16_t i = 0;
-                        if (a3->unk7C != 0) {
-                            char* verts = (char*)a3->unk90;
+                        if (particleData->unk7C != 0) {
+                            char* verts = (char*)particleData->unk90;
                             do {
                                 float rx = RandUnit();
                                 float ry = RandUnit();
@@ -362,27 +363,27 @@ bool NiPSysTurbulenceFieldModifier::Update_140fbb3c0(float a2, void* a3__p, cons
                                 v[0] += mag * rx;
                                 v[1] += mag * ry;
                                 v[2] += mag * rz;
-                            } while (i < a3->unk7C);
+                            } while (i < particleData->unk7C);
                         }
                     }
                 } else {
-                    t1 = *(NiTransform*)fieldObj->unk7C;
+                    firstTransform = *(NiTransform*)fieldObj->unk7C;
                     inv.trans[0] = 0.0f;
                     inv.trans[1] = 0.0f;
                     inv.trans[2] = 0.0f;
                     Struct_140fbb3c0_fieldObj* modObj = (Struct_140fbb3c0_fieldObj*)this->target;
-                    t2 = *(NiTransform*)modObj->unk7C;
-                    NiTransform_Invert_f5510((float*)&t2, (__m128*)&inv);
-                    NiTransform_times((float*)&inv, (float*)&t2, (float*)&t1);
+                    secondTransform = *(NiTransform*)modObj->unk7C;
+                    NiTransform_Invert_f5510((float*)&secondTransform, (__m128*)&inv);
+                    NiTransform_times((float*)&inv, (float*)&secondTransform, (float*)&firstTransform);
 
                     uint16_t i = 0;
-                    if (a3->unk7C != 0) {
-                        float pz = t2.trans[2];
-                        float py = t2.trans[1];
-                        float px = t2.trans[0];
+                    if (particleData->unk7C != 0) {
+                        float pz = secondTransform.trans[2];
+                        float py = secondTransform.trans[1];
+                        float px = secondTransform.trans[0];
                         do {
-                            float* v = (float*)((char*)a3->unk90 + ((size_t)i << 5));
-                            const float* pos = a4 + 3 * (size_t)i;
+                            float* v = (float*)((char*)particleData->unk90 + ((size_t)i << 5));
+                            const float* pos = positions + 3 * (size_t)i;
                             float dx = pos[0] - px;
                             float dy = pos[1] - py;
                             float dz = pos[2] - pz;
@@ -398,7 +399,7 @@ bool NiPSysTurbulenceFieldModifier::Update_140fbb3c0(float a2, void* a3__p, cons
                                 v[2] += scale * rz;
                             }
                             ++i;
-                        } while (i < a3->unk7C);
+                        } while (i < particleData->unk7C);
                     }
                 }
             }

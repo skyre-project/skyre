@@ -48,21 +48,22 @@ __forceinline const Point2D& GetPoint(const PagedPoints* arr, uint64_t idx) {
 }
 
 // sub_140e8ea00  name: GTessellator::TryAddTriangle  // src: GUESS (confidence: medium) (computes 2D cross product of points, appends non-degenerate CW triangle to paged array at self+0x2D8)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e8ea00: checks 2D triangle winding and appends non-degenerate CW triangle to paged array
-bool GTessellator::TryAddTriangle(uint32_t i0, uint32_t i1, uint32_t i2) {
+bool GTessellator::TryAddTriangle(uint32_t vertexA /* src: GUESS (medium) */, uint32_t vertexB /* src: GUESS (medium) */, uint32_t vertexC /* src: GUESS (medium) */) {
     SKD_FN(140e8ea00);
     Struct_140e8ea00_self* self = (Struct_140e8ea00_self*)this;
     TriIdx tri;
-    tri.a = i0 & 0xBFFFFFFFu;
-    tri.b = i1 & 0xBFFFFFFFu;
-    tri.c = i2 & 0xBFFFFFFFu;
+    tri.a = vertexA & 0xBFFFFFFFu;
+    tri.b = vertexB & 0xBFFFFFFFu;
+    tri.c = vertexC & 0xBFFFFFFFu;
 
     const PagedPoints* pts = reinterpret_cast<const PagedPoints*>((char*)&self->unk1E0);
-    const Point2D& p0 = GetPoint(pts, i0 & 0xBFFFFFFFu);
-    const Point2D& p1 = GetPoint(pts, i1 & 0xBFFFFFFFu);
-    const Point2D& p2 = GetPoint(pts, i2 & 0xBFFFFFFFu);
+    const Point2D& pointA = GetPoint(pts, vertexA & 0xBFFFFFFFu);
+    const Point2D& pointB = GetPoint(pts, vertexB & 0xBFFFFFFFu);
+    const Point2D& pointC = GetPoint(pts, vertexC & 0xBFFFFFFFu);
 
-    float cross = (p1.y - p0.y) * (p2.x - p1.x) - (p2.y - p1.y) * (p1.x - p0.x);
+    float cross = (pointB.y - pointA.y) * (pointC.x - pointB.x) - (pointC.y - pointB.y) * (pointB.x - pointA.x);
     if (cross != 0.0f) {
         if (cross > 0.0f) {
             return false;

@@ -78,28 +78,28 @@ struct BSLight : public NiRefObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct();                         // sub_141575af0
     SKD_METHOD unsigned short TestFrustumCull(NiCullingProcess* vol /* src: GUESS (medium) */);          // sub_141575d20
-    SKD_METHOD void RemoveLightFromRoomAndPortals(BSPortalGraphEntry* p2 /* src: GUESS (low) */, BSMultiBoundRoom* other /* src: GUESS (medium) */); // sub_141576110
+    SKD_METHOD void RemoveLightFromRoomAndPortals(BSPortalGraphEntry* portalEntry /* src: GUESS (low) */, BSMultiBoundRoom* other /* src: GUESS (medium) */); // sub_141576110
     SKD_METHOD void AddObject(long long* geometry /* src: GUESS (low) */, BSParabolicCullingProcess* culling /* src: GUESS (medium) */, char forceAccum /* src: GUESS (low) */);               // sub_141576390
     SKD_METHOD void AddObjectCullVis(long long* node /* src: GUESS (low) */, long long* visitor /* src: GUESS (low) */, char recurse /* src: GUESS (low) */);        // sub_141576490
     SKD_METHOD void RemoveAllGeometry();                // sub_141576870
     SKD_METHOD bool BoundWithinLightRadius(float* point /* src: GUESS (medium) */, long long* obj__p /* src: GUESS (medium) */, float t /* src: GUESS (low) */);   // sub_1415768e0
-    SKD_METHOD BSLight* DeletingDtor(unsigned int a2);          // sub_141578840
+    SKD_METHOD BSLight* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);          // sub_141578840
     SKD_METHOD BSLight* Construct();                    // sub_141575930
     SKD_METHOD float CalculateLuminance(float* worldPos /* src: GUESS (medium) */, char* other /* src: GUESS (low) */); // sub_141576ca0
     SKD_METHOD void ClearGeometryList();                // sub_141577170
     SKD_METHOD void CollectLitGeometry(void* root__p);  // sub_141577940
     SKD_METHOD bool FrustumFrustumIntersection(float* cameraA /* src: GUESS (high) */, float* cameraB /* src: GUESS (high) */); // sub_141577a10
     SKD_METHOD void AddGeometry(BSGeometry* geom /* src: GUESS (high) */);    // sub_1415765d0
-    SKD_METHOD void ParseObjectAddRadiusRec(NiAVObject* a2, BSCullingProcess* a3, unsigned char a4); // sub_141577480
+    SKD_METHOD void ParseObjectAddRadiusRec(NiAVObject* sceneObject /* src: GUESS (medium) */, BSCullingProcess* cullProcess /* src: GUESS (medium) */, unsigned char visitAll /* src: GUESS (medium) */); // sub_141577480
     SKD_METHOD float ComputeLightContribution(float* point /* src: GUESS (low) */, float* target /* src: GUESS (low) */, NiLight* exclude /* src: GUESS (medium) */); // sub_141576db0
-    SKD_METHOD void ParseObjectAddRadius(NiNode* pobj /* src: GUESS (medium) */, BSParabolicCullingProcess* p3 /* src: GUESS (low) */, char p4 /* src: GUESS (medium) */);         // sub_1415776b0
+    SKD_METHOD void ParseObjectAddRadius(NiNode* pobj /* src: GUESS (medium) */, BSParabolicCullingProcess* cullProcess /* src: GUESS (low) */, char visitAll /* src: GUESS (medium) */);         // sub_1415776b0
     SKD_METHOD void AddLightToRoomAndPortals(BSPortalGraphEntry* registry /* src: GUESS (low) */, BSMultiBoundRoom* room /* src: GUESS (medium) */, bool registerNow /* src: GUESS (medium) */); // sub_141575ef0
     SKD_METHOD void RemoveObject(void* child /* src: GUESS (low) */); // sub_141576830
     static SKD_METHOD void InitSDM();                   // sub_1415769d0
     static SKD_METHOD void KillSDM();                   // sub_141576a90
     SKD_METHOD void RemoveFromPortalGraph();            // sub_1415772e0
     SKD_METHOD void* UpdateGeometryForShadowLight_Recurse(void* node__p); // sub_141578590
-    SKD_METHOD float ComputeLuminance(const float* a2); // sub_141577060
+    SKD_METHOD float ComputeLuminance(const float* point /* src: GUESS (medium) */); // sub_141577060
     SKD_METHOD void AddAffectedGeometry();              // sub_141577100
     SKD_METHOD void Destruct_1415786f0();               // sub_1415786f0
     SKD_METHOD long long Destruct_1415787b0();          // sub_1415787b0

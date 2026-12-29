@@ -203,16 +203,17 @@ __int64 MovementActorAvoidanceParameters::WriteUInt32Array(PathingStreamSaveGame
 }
 
 // sub_141245180  name: MovementActorAvoidanceParameters::BSTSmallArray_uint32_Read  // src: GUESS (confidence: low) (reads count, resizes small-buffer array, reads each uint32 element, then a trailing field; called fr)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141245180: deserializes a small-buffer array and trailing field from a stream
-int64_t MovementActorAvoidanceParameters::BSTSmallArray_uint32_Read(PathingStreamLoadGame* a2) {
+int64_t MovementActorAvoidanceParameters::BSTSmallArray_uint32_Read(PathingStreamLoadGame* reader /* src: GUESS (medium) */) {
     SKD_FN(141245180);
-    clib::MovementActorAvoidanceParameters* a1 = (clib::MovementActorAvoidanceParameters*)this;
+    clib::MovementActorAvoidanceParameters* parameters = (clib::MovementActorAvoidanceParameters*)this;
     unsigned int count;
-    ((void (*)(void*, unsigned int*))(*(PathingStreamLoadGame_vtbl**)(a2))->DoRead_4)(a2, &count);
-    BSTSmallArrayBase_SetSize(a1, count);
+    ((void (*)(void*, unsigned int*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_4)(reader, &count);
+    BSTSmallArrayBase_SetSize(parameters, count);
     for (unsigned int i = 0; i < count; ++i) {
-        char* data = (*(int*)&a1->actors.capacity) < 0 ? (char*)&a1->actors.data : (char*)a1->actors.data;
-        ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(a2))->DoReadNumericID_C)(a2, data + (uint64_t)i * 4);
+        char* data = (*(int*)&parameters->actors.capacity) < 0 ? (char*)&parameters->actors.data : (char*)parameters->actors.data;
+        ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoReadNumericID_C)(reader, data + (uint64_t)i * 4);
     }
-    return ((int64_t (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(a2))->DoRead_4)(a2, (char*)&a1->flags);
+    return ((int64_t (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_4)(reader, (char*)&parameters->flags);
 }

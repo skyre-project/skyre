@@ -9,10 +9,10 @@ struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" char SameFaction_Condition(TESObjectREFR* a1, char* a2, long long a3, double* a4);  // 140331010
 
-extern "C" char sub_140353ad0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* scriptRef /* src: GUESS (low) */, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, double* outValue /* src: GUESS (low) */, int* parseOffset /* src: GUESS (low) */) {
+extern "C" char sub_140353ad0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* scriptRef /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (medium) */, Script* scriptObj /* src: GUESS (medium) */, ScriptLocals* locals /* src: GUESS (medium) */, double* outValue /* src: GUESS (low) */, int* parseOffset /* src: GUESS (low) */) {
     long long outSlot[1];  // src: GUESS (medium) out-slot filled by the parser
     outSlot[0] = 0;
-    char parsed = Script_ParseParameters(self, (char*)data, parseOffset, scriptRef, a4, a5, a6, outSlot);  // src: GUESS (medium)
+    char parsed = Script_ParseParameters(self, (char*)data, parseOffset, scriptRef, secondRef, scriptObj, locals, outSlot);  // src: GUESS (medium)
     if (!parsed)
         return parsed;
     return SameFaction_Condition(scriptRef, (char*)outSlot[0], 0, outValue);  // src: GUESS (low)

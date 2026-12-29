@@ -260,20 +260,21 @@ bool CombatCoverMap::FindCoverReservations(Struct_140811630* keySource /* src: G
 }
 
 // sub_140812370  name: CombatCoverMap::ReserveCover  // src: FO4_PDB (?ReserveCover@CombatCoverMap@@QEAAPEAVCombatCoverLocation@@AEBVCombatCoverEdge@@AEBVCombatCoverEdgeSegment@@PEBVCombatCoverSearch@@M@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 4.4 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_140812370
-Struct_1408141f0* CombatCoverMap::ReserveCover(Struct_140812370* a2, Struct_140814900* a3, float a4) {
+Struct_1408141f0* CombatCoverMap::ReserveCover(Struct_140812370* edge /* src: GUESS (medium) */, Struct_140814900* segment /* src: GUESS (medium) */, float offset /* src: GUESS (medium) */) {
     SKD_FN(140812370);
-    Struct_140859230* a1 = (Struct_140859230*)this;
-    LockGuard_140812370 lock((char*)&a1->lock[0]);
+    Struct_140859230* self = (Struct_140859230*)this;
+    LockGuard_140812370 lock((char*)&self->lock[0]);
 
-    unsigned int key = a2->unk20;
+    unsigned int key = edge->unk20;
     unsigned int hash;
     ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash, key);
 
     Struct_140812370_val* coverEntry = nullptr;  // src: GUESS (confidence: low)
-    char* table = (char*)a1->unk28;
+    char* table = (char*)self->unk28;
     if (table) {
-        Struct_140812370_entry* entry = &((Struct_140812370_entry*)table)[(hash & (a1->unk0C - 1))];
+        Struct_140812370_entry* entry = &((Struct_140812370_entry*)table)[(hash & (self->unk0C - 1))];
         if (entry->unk10 != nullptr) {
             for (;;) {
                 if (entry->unk00 == key) {
@@ -281,24 +282,24 @@ Struct_1408141f0* CombatCoverMap::ReserveCover(Struct_140812370* a2, Struct_1408
                     goto found;
                 }
                 entry = (Struct_140812370_entry*)entry->unk10;
-                if ((char*)entry == (char*)a1->unk18)
+                if ((char*)entry == (char*)self->unk18)
                     break;
             }
         }
     }
 
     {
-        coverEntry = (Struct_140812370_val*)(new Obj70(((char*)a2)));
+        coverEntry = (Struct_140812370_val*)(new Obj70(((char*)edge)));
         Struct_140812370_val* val = coverEntry;
-        unsigned int k2 = a2->unk20;
-        BSTHashMap_Insert_12900(&a1->unk08[0], &k2, &val);
+        unsigned int keyCopy = edge->unk20;
+        BSTHashMap_Insert_12900(&self->unk08[0], &keyCopy, &val);
     }
 
 found:
-    float v14 = coverEntry->unk54;
-    float a3_8 = a3->unk08;
+    float maxSpan = coverEntry->unk54;
+    float a3_8 = segment->unk08;
     float prod = (a3_8 + a3_8) * fCombatCoverReservationWidthMult;
-    float v15 = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(v14), _mm_set_ss(prod)));
+    float reserveWidth = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(maxSpan), _mm_set_ss(prod)));
 
     unsigned int count = coverEntry->unk68;
     if (!count) {
@@ -310,7 +311,7 @@ found:
             idx = BSTArrayBase_AddUninitialized(&coverEntry->unk68, &func, coverEntry->unk60, 0x10);
         }
         temp.minVal = 0.0f;
-        temp.maxVal = v14;
+        temp.maxVal = maxSpan;
         Elem10* arr = (Elem10*)coverEntry->unk58;
         arr[idx] = temp;
         count = coverEntry->unk68;
@@ -322,10 +323,10 @@ found:
         do {
             Elem10* arr = (Elem10*)coverEntry->unk58;
             if (arr[i].ptr == nullptr) {
-                float half = v15 * kFloat_0p5_copy3;
-                if (a4 - half >= arr[i].minVal && half + a4 <= arr[i].maxVal) {
-                    result = new ObjA0(((char*)coverEntry), (char*)a3, a4);
-                    CombatCoverReservation_ReserveCoverSegment(coverEntry, result, i, v15);
+                float half = reserveWidth * kFloat_0p5_copy3;
+                if (offset - half >= arr[i].minVal && half + offset <= arr[i].maxVal) {
+                    result = new ObjA0(((char*)coverEntry), (char*)segment, offset);
+                    CombatCoverReservation_ReserveCoverSegment(coverEntry, result, i, reserveWidth);
                 }
             }
             ++i;

@@ -40,7 +40,7 @@ struct CheckGoalReachedFunctor : public ICheckEndReachedFunctor {
     SKD_METHOD CheckGoalReachedFunctor* Construct();           // sub_1411cc870
     SKD_METHOD bool IsEndReached(void* probe /* src: GUESS (low) */);  // sub_1411cc8d0
     SKD_METHOD CheckGoalReachedFunctor* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411d2ad0
-    SKD_METHOD int64_t LoadGame_1411cc960(PathingStreamLoadGame* a2); // sub_1411cc960
+    SKD_METHOD int64_t LoadGame_1411cc960(PathingStreamLoadGame* stream /* src: GUESS (high) */); // sub_1411cc960
 };
 
 static_assert(sizeof(CheckGoalReachedFunctor) == 0x10, "CheckGoalReachedFunctor layout");

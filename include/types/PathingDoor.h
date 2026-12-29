@@ -90,8 +90,8 @@ struct PathingDoor : public BSPathingDoor {
     SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404e2030
     SKD_METHOD void* Destruct_1404e0dc0();              // sub_1404e0dc0
     static SKD_METHOD unsigned int GetClassType();      // sub_1404e0e70
-    SKD_METHOD uint64_t Write_1404e0ee0(PathingStreamSaveGame* a2); // sub_1404e0ee0
-    SKD_METHOD uint64_t FixupNumericID_1404e0f40(void* a2); // sub_1404e0f40
+    SKD_METHOD uint64_t Write_1404e0ee0(PathingStreamSaveGame* saveStream /* src: GUESS (medium) */); // sub_1404e0ee0
+    SKD_METHOD uint64_t FixupNumericID_1404e0f40(void* visitor /* src: GUESS (medium) */); // sub_1404e0f40
 };
 
 static_assert(sizeof(PathingDoor) == 0x78, "PathingDoor layout");

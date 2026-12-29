@@ -166,6 +166,7 @@ inline void fill12(char* data, unsigned from, unsigned to) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_1415a52e0(FutBinaryFileC* stream /* src: GUESS (medium) */, Struct_1415a52e0_out* out /* src: GUESS (medium) */,
                               unsigned limit /* src: GUESS (medium) */) {
     void** vt = *(void***)stream;
@@ -281,8 +282,8 @@ c_done:
     char strbuf[0x150];  // src: GUESS (medium) scratch for name strings
     unsigned long long sizeTmp;  // src: GUESS (medium) retail's rcx home slot: dword and qword reads
     unsigned tmpU32;  // src: GUESS (medium) 4-byte scratch read
-    Rec12 r12;  // src: GUESS (medium)
-    Rec16 r16;  // src: GUESS (medium)
+    Rec12 recFirst;  // src: GUESS (medium)
+    Rec16 recSecond;  // src: GUESS (medium)
     unsigned i;  // src: GUESS (high) loop counter
     unsigned minStart = 0xffffffffu;  // src: GUESS (medium)
 
@@ -292,20 +293,20 @@ c_done:
     }
 
     if (hdr[1] != 0) {
-        r12.a = 0;
-        r12.b = 0;
+        recFirst.a = 0;
+        recFirst.b = 0;
         i = 0;
         do {
-            if (!RD(&r12, 0xc, 1))
+            if (!RD(&recFirst, 0xc, 1))
                 goto done;
         } while (++i < hdr[1]);
     }
     if (hdr[2] != 0) {
-        r16.a = 0;
-        r16.b = 0;
+        recSecond.a = 0;
+        recSecond.b = 0;
         i = 0;
         do {
-            if (!RD(&r16, 0x10, 1))
+            if (!RD(&recSecond, 0x10, 1))
                 goto done;
         } while (++i < hdr[2]);
     }
@@ -320,9 +321,9 @@ c_done:
     for (i = 0; i < hdr[4]; ++i) {
         if (!RD(&tmpU32, 4, 1))
             goto done;
-        r12.a = 0;
-        r12.b = 0;
-        if (!RD(&r12, 0xc, 1))
+        recFirst.a = 0;
+        recFirst.b = 0;
+        if (!RD(&recFirst, 0xc, 1))
             goto done;
         if (!RD(&sizeTmp, 4, 1))
             goto done;
@@ -337,16 +338,16 @@ c_done:
                 if (!RD(&sizeTmp, 8, 1))
                     goto done;
             } while (++i < hdr[5]);
-            r12.a = 0;
-            r12.b = 0;
+            recFirst.a = 0;
+            recFirst.b = 0;
             for (i = 0; i < hdr[1]; ++i) {
-                if (!RD(&r12, 0xc, 1))
+                if (!RD(&recFirst, 0xc, 1))
                     goto done;
             }
-            r16.a = 0;
-            r16.b = 0;
+            recSecond.a = 0;
+            recSecond.b = 0;
             for (i = 0; i < hdr[2]; ++i) {
-                if (!RD(&r16, 0x10, 1))
+                if (!RD(&recSecond, 0x10, 1))
                     goto done;
             }
         } else {
@@ -361,7 +362,7 @@ c_done:
         ScrapArr triIdx;  // u16 triangle indices (6 bytes per triangle)  // src: GUESS (high)
         ScrapArr vtxBytes;  // per-vertex bytes  // src: GUESS (high)
         Functor arrFunctor;  // src: GUESS (medium)
-        Guard g80;  // src: GUESS (medium)
+        Guard guardMain;  // src: GUESS (medium)
         unsigned lim;  // src: GUESS (medium) clamped vertex count
 
         {
@@ -390,7 +391,7 @@ c_done:
         if (limit != 0 && limit < lim)
             lim = limit;
 
-        CompactingStore_Accessor_ctor_e4800(&g80);
+        CompactingStore_Accessor_ctor_e4800(&guardMain);
         char* base = arr0->size ? arr0->data : 0;  // src: GUESS (medium)
         for (unsigned j = 0; j < hdr[7]; ++j) {  // src: GUESS (high) morph index
             char* e = base + (unsigned long long)j * 0x38;  // src: GUESS (medium)
@@ -425,30 +426,30 @@ c_done:
                 heapResizeRaw(inner, (unsigned)((nb + 1) >> 1) + nTri * 3, 2);
                 unsigned triBytes = nTri * 6;  // src: GUESS (medium)
                 if (triBytes != 0) {
-                    Guard g20;  // src: GUESS (low)
-                    CompactingStore_Accessor_ctor_e4800(&g20);
+                    Guard guardTris;  // src: GUESS (low)
+                    CompactingStore_Accessor_ctor_e4800(&guardTris);
                     char* dst = inner->size ? inner->data : 0;  // src: GUESS (medium)
                     memcpy_s(dst, triBytes, triIdx.data, triBytes);
-                    CompactingStore_Accessor_dtor(&g20);
+                    CompactingStore_Accessor_dtor(&guardTris);
                 }
                 if (nBytes != 0) {
-                    Guard g08;  // src: GUESS (low)
-                    CompactingStore_Accessor_ctor_e4800(&g08);
+                    Guard guardVerts;  // src: GUESS (low)
+                    CompactingStore_Accessor_ctor_e4800(&guardVerts);
                     char* dst = 0;  // src: GUESS (medium)
                     if (inner->size != 0 && inner->data != 0)
                         dst = inner->data + (unsigned long long)(((Struct_1415a52e0_e*)e)->unk2C * 3) * 2;
                     memcpy_s(dst, nb, vtxBytes.data, nb);
-                    CompactingStore_Accessor_dtor(&g08);
+                    CompactingStore_Accessor_dtor(&guardVerts);
                 }
             }
         }
-        CompactingStore_Accessor_dtor(&g80);
+        CompactingStore_Accessor_dtor(&guardMain);
         scrapDtor(&vtxBytes);
         scrapDtor(&triIdx);
         goto stat;
 
     fail7:
-        CompactingStore_Accessor_dtor(&g80);
+        CompactingStore_Accessor_dtor(&guardMain);
         scrapDtor(&vtxBytes);
         scrapDtor(&triIdx);
         goto done;
@@ -482,11 +483,11 @@ stat:
                 goto fail8;
             heapResizeRaw((HeapArr*)&e->unk18, sizeTmp, 4);
             if ((unsigned)sizeTmp != 0) {
-                Guard g80;  // src: GUESS (low)
-                CompactingStore_Accessor_ctor_e4800(&g80);
+                Guard guardMain;  // src: GUESS (low)
+                CompactingStore_Accessor_ctor_e4800(&guardMain);
                 void* dst = *(unsigned*)&e->unk28 ? e->unk18 : 0;  // src: GUESS (medium)
                 bool ok = RD(dst, 4, (unsigned)sizeTmp);
-                CompactingStore_Accessor_dtor(&g80);
+                CompactingStore_Accessor_dtor(&guardMain);
                 if (!ok)
                     goto fail8;
             }

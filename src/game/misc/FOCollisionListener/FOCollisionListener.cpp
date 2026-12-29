@@ -80,6 +80,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void ReleaseRecordArray_fc660(void* self);  // 1403fc660
 
 // sub_1403fbcc0  name: FOCollisionListener::contactPointCallback  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x0 of hkpContactListener; Havok's name for it; CommonLib: ContactPointCallback)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403fbcc0: processes a Havok collision contact event between two rigid bodies / TESObjectREFRs
 void FOCollisionListener::contactPointCallback(void** contactEvent /* src: GUESS (medium) */, __int64 a3) {
     SKD_FN(1403fbcc0);
@@ -94,43 +95,43 @@ void FOCollisionListener::contactPointCallback(void** contactEvent /* src: GUESS
     if (cachedDist) {
         dist = *cachedDist;
     } else {
-        char* b1 = (char*)((Struct_1403fcbb0*)contactEvent)->unk08;
-        char* b2 = (char*)((Struct_1403fcbb0*)contactEvent)->unk10;
-        dist = hkpContactPoint_GetSeparatingVelocity(b1, b2, b1 + 0x1c0, b2 + 0x1c0, ((Struct_1403fcbb0*)contactEvent)->unk28);
+        char* bodyA = (char*)((Struct_1403fcbb0*)contactEvent)->unk08;
+        char* bodyB = (char*)((Struct_1403fcbb0*)contactEvent)->unk10;
+        dist = hkpContactPoint_GetSeparatingVelocity(bodyA, bodyB, bodyA + 0x1c0, bodyB + 0x1c0, ((Struct_1403fcbb0*)contactEvent)->unk28);
     }
 
     float scale = kFloat_69p99125;
     __m128 distVec = _mm_set_ss(dist);  // src: GUESS (low)
     __m128 v7_vec = _mm_and_ps(_mm_mul_ss(distVec, _mm_set_ss(scale)), kMask_AllA);  // src: GUESS (low)
-    float v7 = _mm_cvtss_f32(v7_vec);
+    float separatingSpeed = _mm_cvtss_f32(v7_vec);
 
-    char* b1 = (char*)((Struct_1403fcbb0*)contactEvent)->unk08;
-    Struct_1403fbcc0_d1* d1 = (Struct_1403fbcc0_d1*)(b1 + 0x20);
-    Struct_1403fbcc0_d2* d2 = (Struct_1403fbcc0_d2*)((char*)((Struct_1403fcbb0*)contactEvent)->unk10 + 0x20);
+    char* bodyA = (char*)((Struct_1403fcbb0*)contactEvent)->unk08;
+    Struct_1403fbcc0_d1* collisionInfoA = (Struct_1403fbcc0_d1*)(bodyA + 0x20);
+    Struct_1403fbcc0_d2* collisionInfoB = (Struct_1403fbcc0_d2*)((char*)((Struct_1403fcbb0*)contactEvent)->unk10 + 0x20);
 
-    if (v7 >= fMinSoundVel_Audio) {
-        if (d1 != nullptr && d2 != nullptr) {
-            unsigned int f1 = d1->unk2C;
-            unsigned int f2 = d2->unk2C;
-            if (((f1 ^ f2) & 0xFFFF0000) == 0) {
-                if (IsMagicOrProj(f1))
+    if (separatingSpeed >= fMinSoundVel_Audio) {
+        if (collisionInfoA != nullptr && collisionInfoB != nullptr) {
+            unsigned int flagsA = collisionInfoA->unk2C;
+            unsigned int flagsB = collisionInfoB->unk2C;
+            if (((flagsA ^ flagsB) & 0xFFFF0000) == 0) {
+                if (IsMagicOrProj(flagsA))
                     return;
-            } else if (IsMagicOrProj(f1)) {
-                if ((f1 & 0x1F00) == 0x1100)
+            } else if (IsMagicOrProj(flagsA)) {
+                if ((flagsA & 0x1F00) == 0x1100)
                     return;
-            } else if (IsMagicOrProj(f2)) {
-                if ((f2 & 0x1F00) == 0x1100)
+            } else if (IsMagicOrProj(flagsB)) {
+                if ((flagsB & 0x1F00) == 0x1100)
                     return;
             }
         }
 
-        __m128 v17 = _mm_loadu_ps((const float*)((Struct_1403fcbb0*)contactEvent)->unk28);
-        float x = _mm_cvtss_f32(v17) * scale;
-        float y = _mm_cvtss_f32(_mm_shuffle_ps(v17, v17, 0x55)) * scale;
-        float z = _mm_cvtss_f32(_mm_shuffle_ps(v17, v17, 0xAA)) * scale;
+        __m128 contactVector = _mm_loadu_ps((const float*)((Struct_1403fcbb0*)contactEvent)->unk28);
+        float x = _mm_cvtss_f32(contactVector) * scale;
+        float y = _mm_cvtss_f32(_mm_shuffle_ps(contactVector, contactVector, 0x55)) * scale;
+        float z = _mm_cvtss_f32(_mm_shuffle_ps(contactVector, contactVector, 0xAA)) * scale;
 
-        unsigned int id0 = GetMaterial_fc940(contactEvent, 0);
-        unsigned int id1 = GetMaterial_fc940(contactEvent, 1);
+        unsigned int materialIdA = GetMaterial_fc940(contactEvent, 0);
+        unsigned int materialIdB = GetMaterial_fc940(contactEvent, 1);
 
         struct {
             unsigned int id0;
@@ -140,73 +141,73 @@ void FOCollisionListener::contactPointCallback(void** contactEvent /* src: GUESS
             float z;
             float v7;
         } ev;
-        ev.id0 = id0;
-        ev.id1 = id1;
+        ev.id0 = materialIdA;
+        ev.id1 = materialIdB;
         ev.x = x;
         ev.y = y;
         ev.z = z;
-        ev.v7 = v7;
+        ev.v7 = separatingSpeed;
 
         char* sink = BGSImpactManager_pInstance + 0x10;
         ((BSTEventSink*)sink)->ProcessEvent(&ev, nullptr);
-        b1 = (char*)((Struct_1403fcbb0*)contactEvent)->unk08;
+        bodyA = (char*)((Struct_1403fcbb0*)contactEvent)->unk08;
     }
 
-    NiCollisionObject* r1 = sub_1403fca90(b1);
-    TESObjectREFR* n1 = (TESObjectREFR*)(r1 ? (void*)r1->sceneObject : nullptr);
+    NiCollisionObject* collisionNodeA = sub_1403fca90(bodyA);
+    TESObjectREFR* sceneRefA = (TESObjectREFR*)(collisionNodeA ? (void*)collisionNodeA->sceneObject : nullptr);
 
-    NiCollisionObject* r2 = sub_1403fca90((char*)((Struct_1403fcbb0*)contactEvent)->unk10);
-    TESObjectREFR* n2 = (TESObjectREFR*)(r2 ? (void*)r2->sceneObject : nullptr);
+    NiCollisionObject* collisionNodeB = sub_1403fca90((char*)((Struct_1403fcbb0*)contactEvent)->unk10);
+    TESObjectREFR* sceneRefB = (TESObjectREFR*)(collisionNodeB ? (void*)collisionNodeB->sceneObject : nullptr);
 
     RefPtr ref1;
     RefPtr ref2;
 
-    if (n1) {
-        TESObjectREFR* obj1 = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D(n1);  // src: GUESS (confidence: medium) (read off the code: obj1 -> TESObjectREFR)
+    if (sceneRefA) {
+        TESObjectREFR* obj1 = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D(sceneRefA);  // src: GUESS (confidence: medium) (read off the code: obj1 -> TESObjectREFR)
         if (obj1) {
             _InterlockedIncrement((volatile long*)&obj1->_refCount);
             ref1.p = (char*)obj1;
         }
     }
 
-    if (n2) {
-        TESObjectREFR* obj2 = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D(n2);  // src: GUESS (confidence: medium) (read off the code: obj2 -> TESObjectREFR)
+    if (sceneRefB) {
+        TESObjectREFR* obj2 = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D(sceneRefB);  // src: GUESS (confidence: medium) (read off the code: obj2 -> TESObjectREFR)
         if (obj2) {
             _InterlockedIncrement((volatile long*)&obj2->_refCount);
             ref2.p = (char*)obj2;
         }
     }
 
-    char* p2 = (char*)((Struct_1403fcbb0*)contactEvent)->unk10;
-    char* p1 = (char*)((Struct_1403fcbb0*)contactEvent)->unk08;
+    char* bodyBRef = (char*)((Struct_1403fcbb0*)contactEvent)->unk10;
+    char* bodyARef = (char*)((Struct_1403fcbb0*)contactEvent)->unk08;
 
     float abs_dist = _mm_cvtss_f32(_mm_and_ps(distVec, kMask_AllA));  // src: GUESS (medium)
     if (abs_dist >= fPhysicsDamageSpeedMin) {
-        this->StoreObjectDamageHelper(abs_dist, (Struct_1403fc3c0*)p1, p2, (unsigned*)ref1.p, (TESObjectREFR*)ref2.p);
-        this->StoreObjectDamageHelper(abs_dist, (Struct_1403fc3c0*)p2, p1, (unsigned*)ref2.p, (TESObjectREFR*)ref1.p);
+        this->StoreObjectDamageHelper(abs_dist, (Struct_1403fc3c0*)bodyARef, bodyBRef, (unsigned*)ref1.p, (TESObjectREFR*)ref2.p);
+        this->StoreObjectDamageHelper(abs_dist, (Struct_1403fc3c0*)bodyBRef, bodyARef, (unsigned*)ref2.p, (TESObjectREFR*)ref1.p);
     }
 
-    TESObjectREFR* o1 = (TESObjectREFR*)ref1.p;
-    if (o1) {
-        if (o1->AsProjectile()) {
-            if (((Projectile*)o1)->IsGrenadeProjectile()) {
-                sub_1407ebe00(o1, contactEvent);
+    TESObjectREFR* refA = (TESObjectREFR*)ref1.p;
+    if (refA) {
+        if (refA->AsProjectile()) {
+            if (((Projectile*)refA)->IsGrenadeProjectile()) {
+                sub_1407ebe00(refA, contactEvent);
             }
         }
     }
 
-    TESObjectREFR* o2 = (TESObjectREFR*)ref2.p;
-    if (o2) {
-        if (o2->AsProjectile()) {
-            if (((Projectile*)o2)->IsGrenadeProjectile()) {
-                sub_1407ebe00(o2, contactEvent);
+    TESObjectREFR* refB = (TESObjectREFR*)ref2.p;
+    if (refB) {
+        if (refB->AsProjectile()) {
+            if (((Projectile*)refB)->IsGrenadeProjectile()) {
+                sub_1407ebe00(refB, contactEvent);
             }
         }
     }
 }
 
 // sub_1403fc7a0  name: FOCollisionListener::`scalar deleting destructor'  // src: LE_MAP (??_GFOCollisionListener@@UAEPAXI@Z, matched by vtable slot 0x3 of FOCollisionListener)
-FOCollisionListener* FOCollisionListener::DeletingDtor(unsigned int a2) {
+FOCollisionListener* FOCollisionListener::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1403fc7a0);
     // Install the base vtable before releasing members.
     *(void**)this = FOCollisionListener_vftable;
@@ -236,8 +237,8 @@ FOCollisionListener* FOCollisionListener::DeletingDtor(unsigned int a2) {
     g_pFOCollisionListener = 0;
     // Final vtable for the base layout.
     *(void**)this = hkpContactListener_vftable;
-    // Bit 0 of a2 requests freeing the 0x28-byte object.
-    if (a2 & 1)
+    // Bit 0 of deleteFlags requests freeing the 0x28-byte object.
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0x28);
     return this;
 }

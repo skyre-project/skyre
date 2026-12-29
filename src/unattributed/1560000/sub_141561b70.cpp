@@ -71,7 +71,7 @@ static_assert(sizeof(Struct_141561b70_v12) == 0x10, "Struct_141561b70_v12 layout
 
 extern "C" void BSScatterTable_Resize_62030(char* self);  // 141562030
 
-extern "C" bool sub_141561b70(clib::BSTScatterTableBody* self /* src: GUESS (medium) map */, int* a2 /* src: GUESS (medium) keyPtr */, int* value /* src: GUESS (medium) valuePtr */, int* out /* src: GUESS (medium) outValue */) {
+extern "C" bool sub_141561b70(clib::BSTScatterTableBody* self /* src: GUESS (medium) map */, int* keyPtr /* src: GUESS (medium) keyPtr */, int* value /* src: GUESS (medium) valuePtr */, int* out /* src: GUESS (medium) outValue */) {
     int hash;  // src: GUESS (high) key
     int* copy;  // src: GUESS (high) keyRef
     char* entries;  // src: GUESS (high) nodes
@@ -89,8 +89,8 @@ extern "C" bool sub_141561b70(clib::BSTScatterTableBody* self /* src: GUESS (med
     Struct_141561b70_fr* fr;  // src: GUESS (medium) freeNode
     bool inserted;  // src: GUESS (high) result
 
-    hash = *a2;
-    copy = a2;
+    hash = *keyPtr;
+    copy = keyPtr;
 top:
     entries = (char*)self->entries;
     if (!entries) {
@@ -110,7 +110,7 @@ top:
             unk08 = unk08->unk08;
         } while ((char*)unk08 != (char*)self->sentinel);
         free = self->free;
-        a2 = nullptr;
+        keyPtr = nullptr;
         if (!free) {
             BSScatterTable_Resize_62030((char*)self);
             goto top;
@@ -121,10 +121,10 @@ top:
             good = mask & (good - 1);
             self->good = good;
             if (candidate->unk08)
-                candidate = (Struct_141561b70_v15*)a2;
-            a2 = (int*)candidate;
+                candidate = (Struct_141561b70_v15*)keyPtr;
+            keyPtr = (int*)candidate;
         } while (!candidate);
-        fr = (Struct_141561b70_fr*)a2;
+        fr = (Struct_141561b70_fr*)keyPtr;
         self->free = free - 1;
         homeEntry = (Struct_141561b70_v16*)ARRAY_ELEMENT(Struct_TES_interiorCell_el_2, entries, ((unsigned)mask & (unsigned int)mainEntry->unk00));
         if ((char*)mainEntry == (char*)homeEntry) {

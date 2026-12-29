@@ -49,6 +49,7 @@ struct RefGuard {
 }
 
 // sub_14047b5c0  name: BGSProcedurePatrol::AtRefLow  // src: FO4_PDB (order: between 14047a550 and 14047be40; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 668, here 619)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14047b5c0: advances movement/pathing timer on a ref handle and transitions state when elapsed
 float BGSProcedurePatrol::AtRefLow(Struct_1404797c0* ctx /* src: GUESS (medium) */, bool forceFlag /* src: GUESS (low) */, float budget /* src: GUESS (medium) */) {
     SKD_FN(14047b5c0);
@@ -57,14 +58,14 @@ float BGSProcedurePatrol::AtRefLow(Struct_1404797c0* ctx /* src: GUESS (medium) 
         return 0.0f;
     }
 
-    unsigned h1;  // src: GUESS (low) (handle captured before the lookup)
-    PatrolActorPackageData_GetCurrentReference((PatrolActorPackageData*)pathCtx->unk10, &h1);
+    unsigned currentHandle;  // src: GUESS (low) (handle captured before the lookup)
+    PatrolActorPackageData_GetCurrentReference((PatrolActorPackageData*)pathCtx->unk10, &currentHandle);
 
-    RefGuard g1;  // src: GUESS (low) (ref-counted guard for the resolved target)
-    BSPointerHandleManagerInterface_GetSmartPointer(&h1, &g1.p);
+    RefGuard targetGuard;  // src: GUESS (low) (ref-counted guard for the resolved target)
+    BSPointerHandleManagerInterface_GetSmartPointer(&currentHandle, &targetGuard.p);
 
     float result = 0.0f;  // src: GUESS (medium) (return value, remaining budget)
-    TESObjectREFR* target = (TESObjectREFR*)(g1.p);  // src: GUESS (medium)
+    TESObjectREFR* target = (TESObjectREFR*)(targetGuard.p);  // src: GUESS (medium)
     if (!target) {
         BGSProcessContext_SetNodeFailed(ctx);
     } else {
@@ -83,12 +84,12 @@ float BGSProcedurePatrol::AtRefLow(Struct_1404797c0* ctx /* src: GUESS (medium) 
                 return result;
             }
 
-            unsigned h2;  // src: GUESS (low) (second handle)
-            unsigned* ph2 = PatrolActorPackageData_GetCurrentReference((PatrolActorPackageData*)pathCtx->unk10, &h2);  // src: GUESS (low)
-            RefGuard g2;  // src: GUESS (low) (ref-counted guard for the other ref)
-            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(ph2, &g2.p);
+            unsigned otherHandle;  // src: GUESS (low) (second handle)
+            unsigned* otherSlot = PatrolActorPackageData_GetCurrentReference((PatrolActorPackageData*)pathCtx->unk10, &otherHandle);  // src: GUESS (low)
+            RefGuard otherGuard;  // src: GUESS (low) (ref-counted guard for the other ref)
+            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(otherSlot, &otherGuard.p);
 
-            TESObjectREFR* other = (TESObjectREFR*)(g2.p);  // src: GUESS (medium)
+            TESObjectREFR* other = (TESObjectREFR*)(otherGuard.p);  // src: GUESS (medium)
             if (other) {
                 if (other == target) {
                     rem = 0.0f;
@@ -102,9 +103,9 @@ float BGSProcedurePatrol::AtRefLow(Struct_1404797c0* ctx /* src: GUESS (medium) 
                 }
             }
 
-            unsigned h3;  // src: GUESS (low) (third handle, compared with h1)
-            PatrolActorPackageData_GetCurrentReference((PatrolActorPackageData*)pathCtx->unk10, &h3);
-            if (h1 == h3) {
+            unsigned recheckHandle;  // src: GUESS (low) (third handle, compared with currentHandle)
+            PatrolActorPackageData_GetCurrentReference((PatrolActorPackageData*)pathCtx->unk10, &recheckHandle);
+            if (currentHandle == recheckHandle) {
                 Struct_1404799e0* curCtx = (Struct_1404799e0*)ctx->execState;  // src: GUESS (medium)
                 *(unsigned*)&curCtx->unk10->unk0C = 0;
                 curCtx->unk10->unk08 = 3;

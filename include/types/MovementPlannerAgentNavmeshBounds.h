@@ -85,7 +85,7 @@ struct MovementPlannerAgentNavmeshBounds : public MovementAgent {
     SKD_METHOD void Destruct();                         // sub_14122d4c0
     SKD_METHOD void* GetPipelineStageInterface(const uint64_t* interfaceId /* src: GUESS (medium) */); // sub_14122d5c0
     SKD_METHOD int CacheSubObjectValue();               // sub_14122d630
-    SKD_METHOD char UpdateSmallDelta(Opaque_14122d770_arg2* arg2 /* src: GUESS (low) */, Struct_14122d770* a3 /* src: GUESS (low) */);   // sub_14122d770
+    SKD_METHOD char UpdateSmallDelta(Opaque_14122d770_arg2* arg2 /* src: GUESS (low) */, Struct_14122d770* output /* src: GUESS (low) */);   // sub_14122d770
     SKD_METHOD void SetNewPath(void** aspRequest /* name src: FO4_PDB */ /* src: GUESS (low) */, volatile long** aspSolution /* name src: FO4_PDB */ /* src: GUESS (medium) */);     // sub_14122d8d0
     SKD_METHOD void PathManagerUpdate(float* dt /* src: GUESS (medium) */, int* result /* src: GUESS (medium) */); // sub_14122d980
     SKD_METHOD void ClearPath();                        // sub_14122dc90
@@ -93,7 +93,7 @@ struct MovementPlannerAgentNavmeshBounds : public MovementAgent {
     SKD_METHOD __int64 LoadGame(PathingStreamLoadGame* obj); // sub_14122ddb0
     SKD_METHOD MovementPlannerAgentNavmeshBounds* Destruct_14122eca0(unsigned int deleteFlag /* src: GUESS (medium) */); // sub_14122eca0
     SKD_METHOD char RequestObstacleSet(Opaque_14122de40_src__p* src__p, float value /* src: GUESS (low) */); // sub_14122de40
-    SKD_METHOD bool CheckVelocity(float* a2, float* a3, void* a4, float a5, float a6);              // sub_14122df60
+    SKD_METHOD bool CheckVelocity(float* start /* src: GUESS (medium) */, float* velocity /* src: GUESS (medium) */, void* a4, float clearance /* src: GUESS (medium) */, float maxDistance /* src: GUESS (medium) */);              // sub_14122df60
     SKD_METHOD int TestSegmentAgainstBoundsEdges(float* inA /* src: GUESS (low) */, float* inB /* src: GUESS (low) */); // sub_14122eb80
     SKD_METHOD void RegisterWithController_14122d600(unsigned long long b); // sub_14122d600
     SKD_METHOD bool CheckPathAgainstPolygon(float* pos /* src: GUESS (medium) */, float radius /* src: GUESS (low) */, void* out__p); // sub_14122e3c0

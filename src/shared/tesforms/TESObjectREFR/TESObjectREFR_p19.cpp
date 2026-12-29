@@ -142,13 +142,13 @@ void TESObjectREFR::RemoveParentsFromPersistentChildren() {
 }
 
 // sub_1402e6810  name: TESObjectREFR::AddQuestAlias  // src: LE_MAP (order: between 1402e6780 and 1402e6ab0, callees or strings agree)
-__int64 TESObjectREFR::AddQuestAlias(TESQuest* arg2 /* src: GUESS (low) */, BGSRefAlias* arg3 /* src: GUESS (low) */, __int64 arg4 /* src: GUESS (low) */) {
+__int64 TESObjectREFR::AddQuestAlias(TESQuest* quest /* src: GUESS (low) */, BGSRefAlias* refAlias /* src: GUESS (low) */, __int64 arg4 /* src: GUESS (low) */) {
     SKD_FN(1402e6810);
     TESForm* self = (TESForm*)this;
     // slot 0x0A (AddChange) called with the 0x80000000 flag; cast kept so the return width stays as compiled
     __int64 result = ((__int64 (*)(void*, unsigned int))(*(const TESForm_vtbl**)self)->AddChange)(self, 0x80000000u);
     ExtraDataList* subObj = (ExtraDataList*)((Struct_1402e4d50_this*)self)->unk70;  // src: GUESS (medium)
     if (subObj != 0)
-        return ExtraDataList_AddAliasToExtraInstanceArray(subObj, arg2, arg3, arg4);
+        return ExtraDataList_AddAliasToExtraInstanceArray(subObj, quest, refAlias, arg4);
     return result;
 }

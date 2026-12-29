@@ -135,21 +135,22 @@ struct Trigon_140f46890 {
 
 // Reconstruct sub_140f46890: swept bound distance evaluation wrapper around sub_140f47490.
 // body: MUDCRAB (gamebryo/nimain/NiCapsuleTriIntersector_f46890.cpp)
-float NiCapsuleTriIntersector::Pseudodistance_140f46890(void* a2__p, void* a3__p, float a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+float NiCapsuleTriIntersector::Pseudodistance_140f46890(void* a2__p, void* a3__p, float moveScale /* src: GUESS (medium) */) {
     SKD_FN(140f46890);
-    const Point3_140f46890* a2 = (const Point3_140f46890*)a2__p;
-    const Point3_140f46890* a3 = (const Point3_140f46890*)a3__p;
+    const Point3_140f46890* segmentOffset = (const Point3_140f46890*)a2__p;
+    const Point3_140f46890* triangleOffset = (const Point3_140f46890*)a3__p;
     const NiCapsuleBV* src = this->capsule;
 
     Segment_140f46890 movedSegment = *(const Segment_140f46890*)&src->capsuleOrigin;
-    movedSegment.origin.x += a4 * a2->x;
-    movedSegment.origin.y += a4 * a2->y;
-    movedSegment.origin.z += a4 * a2->z;
+    movedSegment.origin.x += moveScale * segmentOffset->x;
+    movedSegment.origin.y += moveScale * segmentOffset->y;
+    movedSegment.origin.z += moveScale * segmentOffset->z;
 
     Trigon_140f46890 movedTriangle = *(const Trigon_140f46890*)&this->tri;
-    movedTriangle.origin.x += a4 * a3->x;
-    movedTriangle.origin.y += a4 * a3->y;
-    movedTriangle.origin.z += a4 * a3->z;
+    movedTriangle.origin.x += moveScale * triangleOffset->x;
+    movedTriangle.origin.y += moveScale * triangleOffset->y;
+    movedTriangle.origin.z += moveScale * triangleOffset->z;
 
     float segmentParameter;
     float d = NiSqrDistance_Compute_47490(&movedSegment, &movedTriangle, &segmentParameter, ((Struct_140f46890_self*)this)->unk70, ((Struct_140f46890_self*)this)->unk74);

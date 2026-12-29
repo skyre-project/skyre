@@ -67,7 +67,7 @@ struct BSNavmesh {
     SKD_METHOD char IsPointInsideTriangle(unsigned short tri_index /* src: GUESS (high) */, unsigned int* ray_point /* src: GUESS (medium) */, long long* callback /* src: GUESS (medium) */, float* ray_dist /* src: GUESS (medium) */); // sub_1411e38d0
     SKD_METHOD long long ComputeTriangleZForLocation(unsigned short triIndex /* src: GUESS (high) */, float* query /* src: GUESS (high) */, float* outHeight /* src: GUESS (high) */); // sub_1411e3a50
     SKD_METHOD long long ComputeNavMeshZForLocation(unsigned int* pos /* src: GUESS (medium) */, float x /* src: GUESS (low) */, float y /* src: GUESS (low) */, float* outHeight /* src: GUESS (medium) */);                         // sub_1411e3bc0
-    SKD_METHOD int TestTriangleEdgeCrossing(unsigned short triIndex /* src: GUESS (low) */, int skipEdge /* src: GUESS (medium) */, void* param_4 /* src: GUESS (low) */, void* param_5 /* src: GUESS (low) */, void* param_6 /* src: GUESS (low) */, char* outFlag0 /* src: GUESS (medium) */, char* outFlag1 /* src: GUESS (medium) */); // sub_1411e52c0
+    SKD_METHOD int TestTriangleEdgeCrossing(unsigned short triIndex /* src: GUESS (low) */, int skipEdge /* src: GUESS (medium) */, void* segmentStart /* src: GUESS (low) */, void* segmentEnd /* src: GUESS (low) */, void* hitPoint /* src: GUESS (low) */, char* outFlag0 /* src: GUESS (medium) */, char* outFlag1 /* src: GUESS (medium) */); // sub_1411e52c0
     SKD_METHOD __int64 FindInterectingEdge2(int* out /* src: GUESS (medium) */, unsigned short triIndex /* src: GUESS (medium) */, int edgeCount /* src: GUESS (low) */, void* ctxA /* src: GUESS (low) */, void* ctxB /* src: GUESS (low) */); // sub_1411e5450
     SKD_METHOD char RemoveObstacle(unsigned long long* key /* src: GUESS (medium) */, void* arg /* src: GUESS (low) */);    // sub_1411e5fa0
     SKD_METHOD char RemoveObstacle(unsigned int index /* src: GUESS (medium) */, void* ctx /* src: GUESS (low) */);         // sub_1411e6050
@@ -78,19 +78,19 @@ struct BSNavmesh {
     SKD_METHOD char RemoveClosedDoor(int wantedResult /* src: GUESS (low) */);        // sub_1411e6bc0
     SKD_METHOD unsigned char GetClosedDoorInfoForTriangle(unsigned short key /* src: GUESS (medium) */, char* list__p /* src: GUESS (medium) */); // sub_1411e6ed0
     SKD_METHOD void CompactEdgeRecords();               // sub_1411e75a0
-    SKD_METHOD BSNavmesh* DeletingDtor(unsigned int a2);        // sub_1411e99f0
+    SKD_METHOD BSNavmesh* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);        // sub_1411e99f0
     SKD_METHOD unsigned AppendRecord(unsigned* record /* src: GUESS (medium) */); // sub_1411df2c0
     SKD_METHOD bool GetEdgeVertices(unsigned short triangleIndex /* src: GUESS (medium) */, unsigned cornerIndex /* src: GUESS (medium) */, unsigned short* outCorner /* src: GUESS (medium) */, unsigned short* outNextCorner /* src: GUESS (medium) */);         // sub_1411df6e0
     SKD_METHOD unsigned short* GetEdge(unsigned short* out /* src: GUESS (medium) */, unsigned short recordIndex /* src: GUESS (medium) */, unsigned cornerIndex /* src: GUESS (medium) */);                           // sub_1411df730
     SKD_METHOD bool GetEdgeVertices(unsigned short ausTriIndex /* name src: FO4_PDB */, unsigned aiEdgeIndex /* name src: FO4_PDB */, void* apRetVert1__p, void* apRetVert2__p); // sub_1411df7f0
     SKD_METHOD BSNavmesh* Construct();                  // sub_1411dea00
     SKD_METHOD void CollectTrianglesOverlappingObject(float** objRef /* src: GUESS (high) */, float* halfExt /* src: GUESS (medium) */, char* outList /* src: GUESS (high) */); // sub_1411e7b60
-    SKD_METHOD void QueryTrianglesForObject(float** a2, float* a3, char* a4); // sub_1411e8630
+    SKD_METHOD void QueryTrianglesForObject(float** objectRef /* src: GUESS (medium) */, float* halfExtents /* src: GUESS (medium) */, char* outList /* src: GUESS (medium) */); // sub_1411e8630
     SKD_METHOD unsigned char GetMatchingEdge(void* arRetOtherEdge__p); // sub_1411e0100
     SKD_METHOD CombatNavmeshEdge* FindOrCreateEntry(unsigned short id /* src: GUESS (high) */, unsigned int kindArg /* src: GUESS (high) */); // sub_1411e4c50
     SKD_METHOD void ClearPortal(uint16_t triIdx /* src: GUESS (medium) */, int32_t edgeIdx /* src: GUESS (medium) */);            // sub_1411e4de0
     SKD_METHOD unsigned int ResetSearchSlots(unsigned short key /* src: GUESS (low) */); // sub_1411e4f60
-    SKD_METHOD bool FindClosestTriangleForLocation(float* pos /* src: GUESS (medium) */, FindTriangleForLocationFilterCheckDeltaZ* p3 /* src: GUESS (low) */, unsigned short* outIdx /* src: GUESS (medium) */, char* outFlag /* src: GUESS (medium) */); // sub_1411e3200
+    SKD_METHOD bool FindClosestTriangleForLocation(float* pos /* src: GUESS (medium) */, FindTriangleForLocationFilterCheckDeltaZ* filter /* src: GUESS (low) */, unsigned short* outIdx /* src: GUESS (medium) */, char* outFlag /* src: GUESS (medium) */); // sub_1411e3200
     SKD_METHOD __int64 sub_1411df430(__int64 context /* src: GUESS (low) */); // sub_1411df430
     SKD_METHOD bool FindRandomPointAroundRadius(float* origin /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, unsigned* outVertex /* src: GUESS (medium) */); // sub_1411e4190
     SKD_METHOD bool FindRandomPointWithinRadius(float* center /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, unsigned* out /* src: GUESS (medium) */); // sub_1411e43d0
@@ -121,7 +121,7 @@ struct BSNavmesh {
     SKD_METHOD uint16_t fk04_UnpackEntrySlotFlags(uint16_t index, uint16_t slot, bool* outFlag1, bool* outFlag2); // sub_1411df5a0
     SKD_METHOD bool GetMatchingEdge_1411e0010(BSNavmeshTriHandle* out /* src: GUESS (medium) */); // sub_1411e0010
     SKD_METHOD int FindDoorPortalIndex(unsigned short id); // sub_1411e02c0
-    SKD_METHOD long long Reset(char* arg2 /* src: GUESS (low) */); // sub_1411e0870
+    SKD_METHOD long long Reset(char* context /* src: GUESS (low) */); // sub_1411e0870
     SKD_METHOD unsigned short FindClosestValidTriangle(BSPathingLocation* ctxA /* src: GUESS (low) */, FindTriangleForLocationFilterCheckDeltaZ* ctxB /* src: GUESS (low) */); // sub_1411e2ed0
     SKD_METHOD bool ComputeNavMeshZForLocation_1411e3cc0(void* point__p, __int64* callback /* src: GUESS (low) */, float* outDist /* src: GUESS (medium) */); // sub_1411e3cc0
     SKD_METHOD int GetCellIndexForPoint(const float* point /* src: GUESS (medium) */); // sub_1411e7120

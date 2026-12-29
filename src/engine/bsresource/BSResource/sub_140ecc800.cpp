@@ -30,8 +30,8 @@ struct SpinGuard {
     }
 };
 }
-extern "C" long long sub_140ecc800(Struct_140ecc800_self* self, long long arg1 /* src: GUESS (low) */, long long arg2 /* src: GUESS (low) */, s64 arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */) throw(...) {
+extern "C" long long sub_140ecc800(Struct_140ecc800_self* self, long long readBuffer /* src: GUESS (low) */, long long count /* src: GUESS (low) */, s64 offset /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */) throw(...) {
     // Lock dword at +4 guards the forwarded call on the sub-object at +0x28.
     SpinGuard g((volatile long*)&self->unk04);
-    return BSBufferedStream_Read(&self->unk28, arg1, arg2, arg3, arg4);
+    return BSBufferedStream_Read(&self->unk28, readBuffer, count, offset, arg4);
 }

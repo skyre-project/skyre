@@ -99,6 +99,7 @@ struct RefGuard {
 }
 
 // sub_140684100  name: Actor::WerewolfAlarm  // src: LE_MAP (?WerewolfAlarm@Actor@@QAEXPAV1@@Z, matched within its source file (tools: small pool), confidence: medium: score 14.0, gap 4.2)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140684100: creates a type-6 Crime for actor a1 against target a2, notifies witnesses in the process lists, and registers the crime.
 void Actor::WerewolfAlarm(Actor* target /* src: GUESS (medium) */) {
     SKD_FN(140684100);
@@ -119,17 +120,17 @@ void Actor::WerewolfAlarm(Actor* target /* src: GUESS (medium) */) {
     Ctx ctx;  // src: GUESS (medium) context passed to the witness collector
     ctx.arr = &arrGuard.arr;
 
-    unsigned h1 = crime->unk0C;  // src: GUESS (low) handle of crime's first ref
+    unsigned criminalHandle = crime->unk0C;  // src: GUESS (low) handle of crime's first ref
     ctx.p1 = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h1, &ctx.p1);
-    RefGuard g1;  // src: GUESS (low) keeps first ref alive
-    g1.p = ctx.p1;
+    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&criminalHandle, &ctx.p1);
+    RefGuard criminalGuard;  // src: GUESS (low) keeps first ref alive
+    criminalGuard.p = ctx.p1;
 
-    unsigned h2 = crime->crimetargetHandle;  // src: GUESS (low) handle of crime's second ref
+    unsigned targetHandle = crime->crimetargetHandle;  // src: GUESS (low) handle of crime's second ref
     ctx.p2 = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h2, &ctx.p2);
-    RefGuard g2;  // src: GUESS (low) keeps second ref alive
-    g2.p = ctx.p2;
+    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&targetHandle, &ctx.p2);
+    RefGuard targetGuard;  // src: GUESS (low) keeps second ref alive
+    targetGuard.p = ctx.p2;
 
     ProcessLists_AlertWitnesses(ProcessLists_pInstance, &ctx);
 

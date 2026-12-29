@@ -614,7 +614,7 @@ __int64 BSSynchronizedClipGenerator::getChildren(char flags /* src: GUESS (low) 
 
 // sub_140bb11f0  name: BSSynchronizedClipGenerator::Generate  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x17 of hkbGenerator; the name our header has for it from CommonLib; LE: generate)
 // sub_140bb11f0: conditional release of two refs (via v10+0x20 / v16 slot), then forwards to sub_140bbca40.
-long long BSSynchronizedClipGenerator::Generate(BSSynchronizedClipGenerator** ownerPtr /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */, float arg5 /* src: GUESS (low) */) {
+long long BSSynchronizedClipGenerator::Generate(BSSynchronizedClipGenerator** ownerPtr /* src: GUESS (low) */, long long generateContext /* src: GUESS (low) */, long long generateState /* src: GUESS (low) */, float timeStep /* src: GUESS (low) */) {
     SKD_FN(140bb11f0);
     long long savedRef;  // src: GUESS (medium) (never assigned except zero, read as prior ref)
     long long ref7 = 0;  // src: GUESS (medium) (ref held for the RemoveReference path)
@@ -643,7 +643,7 @@ long long BSSynchronizedClipGenerator::Generate(BSSynchronizedClipGenerator** ow
     }
     if ((refFlags & 1) != 0 && ref12)
         hkReferencedObject_RemoveReference(ref12);
-    return BSSynchronizedClipGeneratorUtils_generateInternal((char*)this, (char*)ownerPtr, ref14, arg3, arg4, arg5);
+    return BSSynchronizedClipGeneratorUtils_generateInternal((char*)this, (char*)ownerPtr, ref14, generateContext, generateState, timeStep);
 }
 
 // sub_140bb1a00  name: BSSynchronizedClipGenerator::`scalar deleting destructor'  // src: LE_MAP (??_GBSSynchronizedClipGenerator@@UAEPAXI@Z, matched by vtable slot 0x0 of BSSynchronizedClipGenerator)

@@ -170,11 +170,12 @@ void MiscStatManager::KillSDM() {
 }
 
 // sub_14024a1b0  name: MiscStatManager::SetVal  // src: FO4_PDB (order: between 14024a090 and 14024a230; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 115, here 117)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14024a1b0: updates the value for a matching key in a global table
 // static
-unsigned int MiscStatManager::SetVal(void* a1__p, unsigned int a2) {
+unsigned int MiscStatManager::SetVal(void* a1__p, unsigned int amount /* src: GUESS (low) */) {
     SKD_FN(14024a1b0);
-    Struct_14024a1b0_a1* a1 = (Struct_14024a1b0_a1*)a1__p;
+    Struct_14024a1b0_a1* statKey = (Struct_14024a1b0_a1*)a1__p;
     unsigned int res = 0xFFFFFFFF;
     if (bMiscStatsInitialized) {
         unsigned int count = g_MiscStatManager_KillSDM_BSTArrayBase;
@@ -182,8 +183,8 @@ unsigned int MiscStatManager::SetVal(void* a1__p, unsigned int a2) {
         if (count) {
             TableEntry* base = (*(TableEntry**)&MiscStatsA);
             do {
-                if (base[i].key == (uint64_t)a1->unk00) {
-                    base[i].val = a2;
+                if (base[i].key == (uint64_t)statKey->unk00) {
+                    base[i].val = amount;
                     base = (*(TableEntry**)&MiscStatsA);
                     count = g_MiscStatManager_KillSDM_BSTArrayBase;
                     i = count;
@@ -199,7 +200,7 @@ unsigned int MiscStatManager::SetVal(void* a1__p, unsigned int a2) {
 // sub_14024a450  name: MiscStatManager::QueryStat  // src: FO4_PDB (MiscStatManager::QueryStat, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.903), agrees with candidate rank 1)
 // sub_14024a450: find 64-bit key in global table and output associated 32-bit value
 // static
-bool MiscStatManager::QueryStat(const void** a1, uint32_t* a2) {
+bool MiscStatManager::QueryStat(const void** statKey /* src: GUESS (medium) */, uint32_t* output /* src: GUESS (medium) */) {
     SKD_FN(14024a450);
     bool found = false;
     if ((*(bool*)&bMiscStatsInitialized)) {
@@ -208,12 +209,12 @@ bool MiscStatManager::QueryStat(const void** a1, uint32_t* a2) {
             do {
                 if (found)
                     break;
-                size_t k = (const uint64_t)*a1;
+                size_t k = (const uint64_t)*statKey;
                 _ReadWriteBarrier();
                 Entry* e = &(*(Entry**)&MiscStatsA)[i];
                 uint32_t v = e->val;
                 found = (e->key == k);
-                *a2 = v;
+                *output = v;
                 ++i;
             } while (i < (*(uint32_t*)&g_MiscStatManager_KillSDM_BSTArrayBase));
         }

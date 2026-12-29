@@ -225,6 +225,7 @@ Vec::~Vec() {
 }
 
 // sub_1416021f0  name: LoadOrderBox::Initialize  // src: GUESS (confidence: medium) (sets member defaults, creates two UIButtons and two UIImages, assigns content and callbacks on self)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1416021f0: initializes LoadOrderBox UI buttons and image widgets
 void LoadOrderBox::Initialize() {
     SKD_FN(1416021f0);
@@ -259,16 +260,16 @@ void LoadOrderBox::Initialize() {
 no_tex1:
     img1->tex = tex1;
     float defSz = kFloat_50;  // src: GUESS (medium)
-    float w1 = defSz;  // src: GUESS (medium)
-    float h1 = defSz;  // src: GUESS (medium)
+    float firstWidth = defSz;  // src: GUESS (medium)
+    float firstHeight = defSz;  // src: GUESS (medium)
     if (tex1) {
-        h1 = tex1->height;
-        w1 = tex1->width;
+        firstHeight = tex1->height;
+        firstWidth = tex1->width;
     }
     Rect16 r;  // src: GUESS (medium)
     *(uint64_t*)&r.x = 0;
-    r.w = w1;
-    r.h = h1;
+    r.w = firstWidth;
+    r.h = firstHeight;
     (*(void (**)(void*, Rect16*))(*(char**)img1 + 0x40))(img1, &r);
 
     UIContainer_SetContent((long long*)this->unk98, (long long)img1);
@@ -313,15 +314,15 @@ no_tex1:
     }
 no_tex2:
     img2->tex = tex2;
-    float h2 = defSz;  // src: GUESS (medium)
-    float w2 = defSz;  // src: GUESS (medium)
+    float secondHeight = defSz;  // src: GUESS (medium)
+    float secondWidth = defSz;  // src: GUESS (medium)
     if (tex2) {
-        h2 = tex2->height;
-        w2 = tex2->width;
+        secondHeight = tex2->height;
+        secondWidth = tex2->width;
     }
     *(uint64_t*)&r.x = 0;
-    r.w = w2;
-    r.h = h2;
+    r.w = secondWidth;
+    r.h = secondHeight;
     (*(void (**)(void*, Rect16*))(*(char**)img2 + 0x40))(img2, &r);
 
     UIContainer_SetContent((long long*)this->unkA8, (long long)img2);

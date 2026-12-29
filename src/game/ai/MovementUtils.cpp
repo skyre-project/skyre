@@ -113,25 +113,26 @@ long long MovementUtils::ComputeDirectionFromEulerAngles(long long self /* src: 
 }
 
 // sub_14120e350  name: MovementUtils::ComputeRotationFromEulerAngles  // src: LE_MAP (?ComputeRotationFromEulerAngles@MovementUtils@@YAXMMMAAVNiMatrix3@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_14120e350 - build a NiMatrix3 rotation from up to three Euler angles
 // static
-void MovementUtils::ComputeRotationFromEulerAngles(float param_1, float param_2, float param_3, void* param_4__p) {
+void MovementUtils::ComputeRotationFromEulerAngles(float firstAngle /* src: GUESS (high) */, float secondAngle /* src: GUESS (high) */, float thirdAngle /* src: GUESS (high) */, void* param_4__p) {
     SKD_FN(14120e350);
-    M3* param_4 = (M3*)param_4__p;
-    if (param_3 == 0.0f) {
-        __m128 r = sincosf_a8050(param_1, param_2, param_1);
+    M3* rotationOut = (M3*)param_4__p;
+    if (thirdAngle == 0.0f) {
+        __m128 r = sincosf_a8050(firstAngle, secondAngle, firstAngle);
         float lo = _mm_cvtss_f32(r);
         float hi = _mm_cvtss_f32(_mm_shuffle_ps(r, r, 1));
-        if (param_2 == 0.0f) {
-            param_4->m[0] = hi;
-            param_4->m[1] = lo;
-            param_4->m[2] = 0.0f;
-            param_4->m[3] = -lo;
-            param_4->m[4] = hi;
-            param_4->m[5] = 0.0f;
-            param_4->m[6] = 0.0f;
-            param_4->m[7] = 0.0f;
-            param_4->m[8] = 1.0f;
+        if (secondAngle == 0.0f) {
+            rotationOut->m[0] = hi;
+            rotationOut->m[1] = lo;
+            rotationOut->m[2] = 0.0f;
+            rotationOut->m[3] = -lo;
+            rotationOut->m[4] = hi;
+            rotationOut->m[5] = 0.0f;
+            rotationOut->m[6] = 0.0f;
+            rotationOut->m[7] = 0.0f;
+            rotationOut->m[8] = 1.0f;
         } else {
             M3 A, B;
             A.m[0] = hi;
@@ -144,25 +145,25 @@ void MovementUtils::ComputeRotationFromEulerAngles(float param_1, float param_2,
             A.m[7] = 0.0f;
             A.m[8] = 1.0f;
 
-            r = sincosf_a8050(param_2, param_2, param_3);
-            float lo2 = _mm_cvtss_f32(r);
-            float hi2 = _mm_cvtss_f32(_mm_shuffle_ps(r, r, 1));
+            r = sincosf_a8050(secondAngle, secondAngle, thirdAngle);
+            float secondCos = _mm_cvtss_f32(r);
+            float secondSin = _mm_cvtss_f32(_mm_shuffle_ps(r, r, 1));
             B.m[0] = 1.0f;
             B.m[1] = 0.0f;
             B.m[2] = 0.0f;
             B.m[3] = 0.0f;
-            B.m[4] = hi2;
-            B.m[5] = lo2;
+            B.m[4] = secondSin;
+            B.m[5] = secondCos;
             B.m[6] = 0.0f;
-            B.m[7] = -lo2;
-            B.m[8] = hi2;
+            B.m[7] = -secondCos;
+            B.m[8] = secondSin;
 
             M3 scratch;
             M3* res = (M3*)NiMatrix3_times(A.m, scratch.m, B.m);
-            *param_4 = *res;
+            *rotationOut = *res;
         }
     } else {
-        NiMatrix3_FromEulerAnglesZXY(param_4, param_1, param_2, param_3);
+        NiMatrix3_FromEulerAnglesZXY(rotationOut, firstAngle, secondAngle, thirdAngle);
     }
 }
 
@@ -193,16 +194,17 @@ float MovementUtils::ComputeHeadingOffsetBetweenVectors(float* baseVec /* src: G
 }
 
 // sub_14120e560  name: MovementUtils::ComputePitchOffsetBetweenVectors  // src: FO4_PDB (order: between 14120e4f0 and 14120e620; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 166, here 171)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_14120e560: wrapped difference of two atan2f elevation angles, result folded into [-pi, pi]
 // static
 // body: MUDCRAB (unmapped/support/FreeFunction_120e560.cpp)
 float MovementUtils::ComputePitchOffsetBetweenVectors(float* vecA /* src: GUESS (medium) */, float* vecB /* src: GUESS (medium) */) {
     SKD_FN(14120e560);
-    float y1 = vecA[1];  // src: GUESS (medium)
-    float x1 = vecA[0];  // src: GUESS (medium)
+    float firstY = vecA[1];  // src: GUESS (medium)
+    float firstX = vecA[0];  // src: GUESS (medium)
     const float horizontalB = sqrtf(vecB[0] * vecB[0] + vecB[1] * vecB[1]);
     float angleB = atan2f_a996c(vecB[2], horizontalB);  // src: GUESS (medium)
-    float angleDiff = angleB - atan2f_a996c(vecA[2], sqrtf(x1 * x1 + y1 * y1));  // src: GUESS (medium)
+    float angleDiff = angleB - atan2f_a996c(vecA[2], sqrtf(firstX * firstX + firstY * firstY));  // src: GUESS (medium)
     // wrap the difference into range using the two boundary constants
     if (angleDiff < kFloat_Neg3p141593)
         angleDiff = angleDiff + kFloat_6p283185;
@@ -458,20 +460,21 @@ bool MovementUtils::ComputeSpeedForDistanceAndTargetSpeed(float acceleration /* 
 }
 
 // sub_14120f240  name: MovementUtils::ComputeRotationBetweenDirectionVectors  // src: LE_MAP (?ComputeRotationBetweenDirectionVectors@MovementUtils@@YAXABVNiPoint3@@0AAVNiMatrix3@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14120f240: builds two orthonormal frames (from axis a1 and a2, each against the reference vector at
 // DAT_1420ced68) and combines them with sub_1401d6580 into a 3x3 matrix written to a3.
 // static
 unsigned MovementUtils::ComputeRotationBetweenDirectionVectors(float* axis1 /* src: GUESS (medium) */, float* axis2 /* src: GUESS (medium) */, float* outMatrix /* src: GUESS (medium) */) {
     SKD_FN(14120f240);
     float refX = g_BSCubeMapCamera_SetFace_float_6, refY = g_BSCubeMapCamera_SetFace_float_7, refZ = (*(float*)&g_BSCubeMapCamera_SetFace_float_8);  // src: GUESS (medium) reference vector components
-    float x1 = axis1[0], y1 = axis1[1], z1 = axis1[2];  // src: GUESS (medium) axis1 components
+    float primaryX = axis1[0], y1 = axis1[1], z1 = axis1[2];  // src: GUESS (medium) axis1 components
 
     float s1x = y1 * refZ - z1 * refY;  // src: GUESS (medium) cross(axis1, ref)
-    float s1y = z1 * refX - x1 * refZ;  // src: GUESS (medium) cross(axis1, ref)
-    float s1z = x1 * refY - y1 * refX;  // src: GUESS (medium) cross(axis1, ref)
-    float l1 = sqrtf(s1y * s1y + s1x * s1x + s1z * s1z);  // src: GUESS (medium) length of s1
-    if (l1 > 0.000001f) {
-        float inv = 1.0f / l1;  // src: GUESS (high) inverse length for normalising
+    float s1y = z1 * refX - primaryX * refZ;  // src: GUESS (medium) cross(axis1, ref)
+    float s1z = primaryX * refY - y1 * refX;  // src: GUESS (medium) cross(axis1, ref)
+    float primaryLength = sqrtf(s1y * s1y + s1x * s1x + s1z * s1z);  // src: GUESS (medium) length of s1
+    if (primaryLength > 0.000001f) {
+        float inv = 1.0f / primaryLength;  // src: GUESS (high) inverse length for normalising
         s1x *= inv;
         s1y *= inv;
         s1z *= inv;
@@ -481,16 +484,16 @@ unsigned MovementUtils::ComputeRotationBetweenDirectionVectors(float* axis1 /* s
         s1z = 0.0f;
     }
     float u1x = z1 * s1y - y1 * s1z;  // src: GUESS (medium) second frame axis, cross(axis1, s1)
-    float u1y = x1 * s1z - z1 * s1x;  // src: GUESS (medium) second frame axis, cross(axis1, s1)
-    float u1z = y1 * s1x - x1 * s1y;  // src: GUESS (medium) second frame axis, cross(axis1, s1)
+    float u1y = primaryX * s1z - z1 * s1x;  // src: GUESS (medium) second frame axis, cross(axis1, s1)
+    float u1z = y1 * s1x - primaryX * s1y;  // src: GUESS (medium) second frame axis, cross(axis1, s1)
 
-    float x2 = axis2[0], y2 = axis2[1], z2 = axis2[2];  // src: GUESS (medium) axis2 components
+    float secondaryX = axis2[0], y2 = axis2[1], z2 = axis2[2];  // src: GUESS (medium) axis2 components
     float s2x = y2 * refZ - z2 * refY;  // src: GUESS (medium) cross(axis2, ref)
-    float s2y = z2 * refX - x2 * refZ;  // src: GUESS (medium) cross(axis2, ref)
-    float s2z = x2 * refY - y2 * refX;  // src: GUESS (medium) cross(axis2, ref)
-    float l2 = sqrtf(s2x * s2x + s2y * s2y + s2z * s2z);  // src: GUESS (medium) length of s2
-    if (l2 > 0.000001f) {
-        float inv = 1.0f / l2;  // src: GUESS (high) inverse length for normalising
+    float s2y = z2 * refX - secondaryX * refZ;  // src: GUESS (medium) cross(axis2, ref)
+    float s2z = secondaryX * refY - y2 * refX;  // src: GUESS (medium) cross(axis2, ref)
+    float secondaryLength = sqrtf(s2x * s2x + s2y * s2y + s2z * s2z);  // src: GUESS (medium) length of s2
+    if (secondaryLength > 0.000001f) {
+        float inv = 1.0f / secondaryLength;  // src: GUESS (high) inverse length for normalising
         s2x *= inv;
         s2y *= inv;
         s2z *= inv;
@@ -500,11 +503,11 @@ unsigned MovementUtils::ComputeRotationBetweenDirectionVectors(float* axis1 /* s
         s2z = 0.0f;
     }
     float u2x = z2 * s2y - y2 * s2z;  // src: GUESS (medium) second frame axis, cross(axis2, s2)
-    float u2y = x2 * s2z - z2 * s2x;  // src: GUESS (medium) second frame axis, cross(axis2, s2)
-    float u2z = y2 * s2x - x2 * s2y;  // src: GUESS (medium) second frame axis, cross(axis2, s2)
+    float u2y = secondaryX * s2z - z2 * s2x;  // src: GUESS (medium) second frame axis, cross(axis2, s2)
+    float u2z = y2 * s2x - secondaryX * s2y;  // src: GUESS (medium) second frame axis, cross(axis2, s2)
 
-    float A[9] = {s2x, x2, u2x, s2y, y2, u2y, s2z, z2, u2z};  // src: GUESS (medium) frame from axis2
-    float B[9] = {s1x, s1y, s1z, x1, y1, z1, u1x, u1y, u1z};  // src: GUESS (medium) frame from axis1
+    float A[9] = {s2x, secondaryX, u2x, s2y, y2, u2y, s2z, z2, u2z};  // src: GUESS (medium) frame from axis2
+    float B[9] = {s1x, s1y, s1z, primaryX, y1, z1, u1x, u1y, u1z};  // src: GUESS (medium) frame from axis1
     float out[9];  // src: GUESS (medium) scratch output for the combine call
     float* combined = NiMatrix3_times(A, out, B);  // src: GUESS (medium) combined 3x3 result
     outMatrix[0] = combined[0];

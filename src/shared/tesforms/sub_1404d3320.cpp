@@ -178,17 +178,18 @@ __forceinline bool IsEntryValid(Struct_1404d3320_IsEntryValid_tableObj* tableObj
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" int sub_1404d3320(Struct_1404d3320_scrapTables* scrapTables /* src: GUESS (medium) */,
                              ObstacleTaskData* taskData /* src: GUESS (medium) */,
                              void* ctx /* src: GUESS (low) */,
                              unsigned key /* src: GUESS (low) */) {
     if (taskData) {
-        SmartPtr sp1;
-        sub_1404d62d0(taskData, (char**)&sp1.p);
-        SmartPtr sp2;
-        taskData->AssignRefCountedPtr((void**)&sp2.p);
+        SmartPtr firstHolder;
+        sub_1404d62d0(taskData, (char**)&firstHolder.p);
+        SmartPtr secondHolder;
+        taskData->AssignRefCountedPtr((void**)&secondHolder.p);
 
-        Opaque_1404d3320_table1* table1 = (Opaque_1404d3320_table1*)sp1.p;  // src: GUESS (medium)
+        Opaque_1404d3320_table1* table1 = (Opaque_1404d3320_table1*)firstHolder.p;  // src: GUESS (medium)
         if (table1) {
             unsigned count1 = taskData->unk80;
             Struct_1404d3320_arr1* arr1 = (Struct_1404d3320_arr1*)scrapTables->unk00;
@@ -198,7 +199,7 @@ extern "C" int sub_1404d3320(Struct_1404d3320_scrapTables* scrapTables /* src: G
             if (req1 > cap1) {
                 BSTArrayAllocatorFunctorImage func1 = {vtbl_1417efb40, (char*)arr1};
                 BSTArrayBase_SetAllocSize(sizePtr1, (void***)&func1, cap1, req1, 0x20);
-                table1 = (Opaque_1404d3320_table1*)sp1.p;
+                table1 = (Opaque_1404d3320_table1*)firstHolder.p;
             }
             if (count1) {
                 uintptr_t off = 0;
@@ -206,14 +207,14 @@ extern "C" int sub_1404d3320(Struct_1404d3320_scrapTables* scrapTables /* src: G
                     char* entries1 = (char*)taskData->unk70;  // src: GUESS (medium)
                     unsigned short idx = ((Struct_1404d3320_entries1*)((char*)entries1 + off))->unk08;
                     if (IsEntryValid((Struct_1404d3320_IsEntryValid_tableObj*)table1, idx)) {
-                        sub_1404d1540((char*)scrapTables->unk00, (char*)&((Struct_ObstacleTaskData_unk70_el*)entries1)[(uintptr_t)i], (char*)&sp1.p);
-                        table1 = (Opaque_1404d3320_table1*)sp1.p;
+                        sub_1404d1540((char*)scrapTables->unk00, (char*)&((Struct_ObstacleTaskData_unk70_el*)entries1)[(uintptr_t)i], (char*)&firstHolder.p);
+                        table1 = (Opaque_1404d3320_table1*)firstHolder.p;
                     }
                 }
             }
         }
 
-        Opaque_1404d3320_table2* table2 = (Opaque_1404d3320_table2*)sp2.p;  // src: GUESS (medium)
+        Opaque_1404d3320_table2* table2 = (Opaque_1404d3320_table2*)secondHolder.p;  // src: GUESS (medium)
         if (table2) {
             unsigned count2 = taskData->portalSwaps.size;
             Struct_1404d3320_arr2* arr2 = (Struct_1404d3320_arr2*)scrapTables->unk08;
@@ -223,7 +224,7 @@ extern "C" int sub_1404d3320(Struct_1404d3320_scrapTables* scrapTables /* src: G
             if (req2 > cap2) {
                 BSTArrayAllocatorFunctorImage func2 = {vtbl_1417efb40, (char*)arr2};
                 BSTArrayBase_SetAllocSize(sizePtr2, (void***)&func2, cap2, req2, 0x20);
-                table2 = (Opaque_1404d3320_table2*)sp2.p;
+                table2 = (Opaque_1404d3320_table2*)secondHolder.p;
             }
             if (count2) {
                 uintptr_t off = 0;
@@ -244,14 +245,14 @@ extern "C" int sub_1404d3320(Struct_1404d3320_scrapTables* scrapTables /* src: G
                             elem->unk00 = src->unk00;
                             elem->unk08 = src->unk08;
                             elem->unk10 = src->unk10;
-                            RefObj* cur2 = sp2.p;
+                            RefObj* cur2 = secondHolder.p;
                             elem->unk18 = cur2;
-                            RefObj* chk2 = sp2.p;
+                            RefObj* chk2 = secondHolder.p;
                             if (chk2) {
                                 _InterlockedIncrement(&chk2->refCount);
                             }
                         }
-                        table2 = (Opaque_1404d3320_table2*)sp2.p;
+                        table2 = (Opaque_1404d3320_table2*)secondHolder.p;
                     }
                     off += 0x18;
                 } while (--rem);

@@ -337,6 +337,7 @@ void* BSTerrainEffect::Construct() {
 }
 
 // sub_1404b7170  name: BSTerrainEffect::BeginEffect  // src: FO4_PDB (order: between 1404b6fd0 and 1404b7590; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 651, here 1035)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Updates node transform, quaternion-to-matrix rotation, and scene attachment state.
 void BSTerrainEffect::BeginEffect() {
     SKD_FN(1404b7170);
@@ -357,22 +358,22 @@ void BSTerrainEffect::BeginEffect() {
 
         NiAVObject* nodeF = this->model;
         float qx = this->orientation.x;
-        float x2 = qx + qx;
+        float doubledX = qx + qx;
         float qy = this->orientation.y;
-        float y2 = qy + qy;
+        float doubledY = qy + qy;
         float qz = this->orientation.z;
-        float z2 = qz + qz;
+        float doubledZ = qz + qz;
         float qw = this->orientation.w;
 
-        float wx = qw * x2;
-        float wy = qw * y2;
-        float wz = qw * z2;
-        float xx = qx * x2;
-        float xy = qx * y2;
-        float xz = qx * z2;
-        float yy = qy * y2;
-        float yz = qy * z2;
-        float zz = qz * z2;
+        float wx = qw * doubledX;
+        float wy = qw * doubledY;
+        float wz = qw * doubledZ;
+        float xx = qx * doubledX;
+        float xy = qx * doubledY;
+        float xz = qx * doubledZ;
+        float yy = qy * doubledY;
+        float yz = qy * doubledZ;
+        float zz = qz * doubledZ;
 
         nodeF->local.rotate.entry[0][0] = 1.0f - (zz + yy);
         nodeF->local.rotate.entry[1][0] = xy + wz;
@@ -578,10 +579,10 @@ unsigned int BSTerrainEffect::Update_1404b7820(float deltaTime /* src: GUESS (me
 
 // sub_1404b8680  name: BSTerrainEffect::`scalar deleting destructor'  // src: FO4_PDB (order: between 1404b7c40 and 1404b86c0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 85, here 52)
 // sub_1404b8680: call sub_1404b6fd0(this); if (flag & 1) sub_1415a743c(this, 0xb8); return this
-BSTerrainEffect* BSTerrainEffect::DeletingDtor(unsigned int a2) {
+BSTerrainEffect* BSTerrainEffect::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1404b8680);
     this->ReleaseResources();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0xb8u);
     return this;
 }

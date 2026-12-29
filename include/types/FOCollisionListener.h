@@ -42,7 +42,7 @@ struct FOCollisionListener : public bhkBackfaceContactListener, public BSTSingle
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void contactPointCallback(void** contactEvent /* src: GUESS (medium) */, __int64 a3); // sub_1403fbcc0
-    SKD_METHOD FOCollisionListener* DeletingDtor(unsigned int a2);       // sub_1403fc7a0
+    SKD_METHOD FOCollisionListener* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1403fc7a0
     SKD_METHOD void DealObjectDamage();                 // sub_1403fc0f0
     SKD_METHOD void ClearDamageImpacts();               // sub_1403fc2d0
     SKD_METHOD void StoreObjectDamageHelper(float f /* src: GUESS (low) */, Struct_1403fc3c0* srcRef /* src: GUESS (low) */, char* owner /* src: GUESS (low) */, unsigned* collidable /* src: GUESS (low) */, TESObjectREFR* otherRef /* src: GUESS (low) */); // sub_1403fc3c0

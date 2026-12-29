@@ -4,6 +4,6 @@
 struct AppResourceCaching___A0xae50f340__Manager;
 extern "C" AppResourceCaching___A0xae50f340__Manager* AppResourceCaching_Manager_delete(void* a1, char a2);  // 14063cd20
 
-extern "C" AppResourceCaching___A0xae50f340__Manager* sub_14063ce44(char* a1, char a2) {
-    return AppResourceCaching_Manager_delete(a1 - 0x10, a2);
+extern "C" AppResourceCaching___A0xae50f340__Manager* sub_14063ce44(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return AppResourceCaching_Manager_delete(subobject - 0x10, deleteFlags);
 }

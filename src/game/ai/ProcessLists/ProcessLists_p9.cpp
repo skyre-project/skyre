@@ -2086,10 +2086,11 @@ unsigned long ProcessLists::ProcessActorsAnimationPose(void* obj__p) {
 }
 
 // sub_14077be80  name: ProcessLists::DoUpdateLowList  // src: FO4_PDB (?DoUpdateLowList@ProcessLists@@IEAAX_N@Z, matched within its source file (tools: small pool), confidence: medium: score 19.0, gap 9.4)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14077be80: processes queued actor/object handles with time-slice budgeting and distance/state checks
-void ProcessLists::DoUpdateLowList(bool a2) {
+void ProcessLists::DoUpdateLowList(bool forceUpdate /* src: GUESS (medium) */) {
     SKD_FN(14077be80);
-    Struct_14077be80* a1 = (Struct_14077be80*)this;
+    Struct_14077be80* lowList = (Struct_14077be80*)this;
     unsigned handle = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (medium)
     RefPtr ref;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &ref.p);
@@ -2107,7 +2108,7 @@ void ProcessLists::DoUpdateLowList(bool a2) {
         }
 
         unsigned idx = (g_ProcessLists_qword_2 - 1 + count) % maxCount;  // src: GUESS (medium)
-        unsigned* arr = (unsigned int*)a1->unk48;  // src: GUESS (medium)
+        unsigned* arr = (unsigned int*)lowList->unk48;  // src: GUESS (medium)
         unsigned h = arr[idx];  // src: GUESS (medium)
 
         if (h != 0) {
@@ -2125,28 +2126,28 @@ void ProcessLists::DoUpdateLowList(bool a2) {
                 (((Struct_14077be80_p*)ref.p)->unk28 >> 11) == index) {
 
                 Actor* p = (Actor*)(ref.p);  // src: GUESS (medium)
-                unsigned e8 = p->boolBits;  // src: GUESS (medium)
-                if (!TestBit(e8, 9)) {
-                    unsigned f10 = p->formFlags;  // src: GUESS (low)
-                    if (!TestBit(f10, 21)) {
-                        if (TestBit(e8, 1)) {
+                unsigned actorBits = p->boolBits;  // src: GUESS (medium)
+                if (!TestBit(actorBits, 9)) {
+                    unsigned actorFormFlags = p->formFlags;  // src: GUESS (low)
+                    if (!TestBit(actorFormFlags, 21)) {
+                        if (TestBit(actorBits, 1)) {
                             AIProcess* subObj = p->currentProcess;  // src: GUESS (medium)
                             if (subObj) {
-                                if (TestBit(f10, 11) || TestBit(f10, 5) || (unsigned)p->Actor::GetProcessLevel() != 3) {
+                                if (TestBit(actorFormFlags, 11) || TestBit(actorFormFlags, 5) || (unsigned)p->Actor::GetProcessLevel() != 3) {
                                     p->actorState2.weaponState |= 0x4000u;
-                                    ProcessLists_AddActorToTempChangeList((ProcessLists*)a1, p);
+                                    ProcessLists_AddActorToTempChangeList((ProcessLists*)lowList, p);
                                 } else {
-                                    float f514 = g_ProcessLists_float_2;  // src: GUESS (low)
-                                    float f48;  // src: GUESS (low)
+                                    float pendingDelta = g_ProcessLists_float_2;  // src: GUESS (low)
+                                    float hourLast;  // src: GUESS (low)
                                     float diff;  // src: GUESS (low)
-                                    if (fabsf(f514) > 0.0001f ||
-                                        (f48 = subObj->hourLastProcessed,
-                                         diff = g_ProcessLists_float - f48,
+                                    if (fabsf(pendingDelta) > 0.0001f ||
+                                        (hourLast = subObj->hourLastProcessed,
+                                         diff = g_ProcessLists_float - hourLast,
                                          diff >= 0.3f / Calendar_GetTimeScale(Calendar_pInstance)) ||
                                         diff < 0.0f ||
-                                        f48 < 0.0f) {
+                                        hourLast < 0.0f) {
                                         if (AIProcess_CheckCombatDelayTimer(subObj)) {
-                                            p->Process(f514);
+                                            p->Process(pendingDelta);
                                         }
                                     }
                                 }
@@ -2163,7 +2164,7 @@ void ProcessLists::DoUpdateLowList(bool a2) {
         }
 
     check_time:
-        if (a2) {
+        if (forceUpdate) {
             done = (BSPrecisionTimer_GetTimer() - LowListIndex_Timer) > g_ProcessLists_qword;
             LowListIndex_bTimeout = done;
         } else {
@@ -2595,19 +2596,20 @@ long long* ProcessLists::GetActorTargetinganObject(unsigned formId /* src: GUESS
 }
 
 // sub_14077e960  name: ProcessLists::IsActorTargetingREFinPackage  // src: FO4_PDB (order: between 14077d080 and 140780ec0; position, no other candidate close, 2 direct neighbours paired; FO4 size 499, here 437)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14077e960: checks actor magic/effect array handles against a target ref and archetype
-bool ProcessLists::IsActorTargetingREFinPackage(TESObjectREFR* a2, int a3, bool a4) {
+bool ProcessLists::IsActorTargetingREFinPackage(TESObjectREFR* targetRef /* src: GUESS (medium) */, int packageType /* src: GUESS (medium) */, bool singleArray /* src: GUESS (medium) */) {
     SKD_FN(14077e960);
-    char* a1 = (char*)this;
-    unsigned h1 = 0;
-    unsigned h2;
+    char* processBase = (char*)this;
+    unsigned arrayHandle = 0;
+    unsigned targetHandle;
     bool found = false;
     unsigned i = 0;
     do {
         if (found)
             break;
-        Struct_14077e960_arr* arr = (Struct_14077e960_arr*)*(char**)(a1 + 8ULL * i + 0x90);
-        if (a4)
+        Struct_14077e960_arr* arr = (Struct_14077e960_arr*)*(char**)(processBase + 8ULL * i + 0x90);
+        if (singleArray)
             i = 4;
         if (arr) {
             unsigned j = 0;
@@ -2615,16 +2617,16 @@ bool ProcessLists::IsActorTargetingREFinPackage(TESObjectREFR* a2, int a3, bool 
                 do {
                     if (found)
                         break;
-                    h1 = ((unsigned*)(arr->unk00))[j];
-                    RefGuard_14077e960 g1;
-                    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&h1, &g1.p);
-                    Struct_14077e960_v11* actorObj = (Struct_14077e960_v11*)g1.p;  // src: GUESS (confidence: low)
+                    arrayHandle = ((unsigned*)(arr->unk00))[j];
+                    RefGuard_14077e960 actorGuard;
+                    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&arrayHandle, &actorGuard.p);
+                    Struct_14077e960_v11* actorObj = (Struct_14077e960_v11*)actorGuard.p;  // src: GUESS (confidence: low)
                     if (actorObj) {
-                        Struct_14077e960_v12* v12 = (Struct_14077e960_v12*)((char* (*)(char*))Actor_GetCurrentPackage_a15c0)((char*)actorObj);
-                        if (v12 &&
-                            (((unsigned char)(actorObj->unkE8 >> 30) & 1) != 0 || a3 != 0x15) &&
-                            RefTemp((unsigned*)AIProcess_GetTarget((AIProcess*)actorObj->unkF8, &h2)).p == ((char*)a2) &&
-                            (int)v12->unk24 == a3) {
+                        Struct_14077e960_v12* currentPackage = (Struct_14077e960_v12*)((char* (*)(char*))Actor_GetCurrentPackage_a15c0)((char*)actorObj);
+                        if (currentPackage &&
+                            (((unsigned char)(actorObj->unkE8 >> 30) & 1) != 0 || packageType != 0x15) &&
+                            RefTemp((unsigned*)AIProcess_GetTarget((AIProcess*)actorObj->unkF8, &targetHandle)).p == ((char*)targetRef) &&
+                            (int)currentPackage->unk24 == packageType) {
                             found = true;
                         } else {
                             found = false;
@@ -3806,8 +3808,8 @@ void* ProcessLists::GetMovementState(unsigned int formID /* src: GUESS (high) (p
 }
 
 // sub_1407881b0  name: ProcessLists::ForEachMovementController  // src: LE_MAP (?ForEachMovementController@ProcessLists@@QBEXAAUIMovementControllerNPCFunctor@@@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1, Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
-// Iterates handle array at a1+0x30..+0x40 and passes each resolved item's sub-object to visitor a2->vfunc_8
-void ProcessLists::ForEachMovementController(void* a2) {
+// Iterates handle array at a1+0x30..+0x40 and passes each resolved item's sub-object to visitor visitor->vfunc_8
+void ProcessLists::ForEachMovementController(void* visitor /* src: GUESS (high) */) {
     SKD_FN(1407881b0);
     for (unsigned int i = 0; i < this->highActorHandles.size; ++i) {
         unsigned* handles = (unsigned int*)this->highActorHandles.data;
@@ -3816,7 +3818,7 @@ void ProcessLists::ForEachMovementController(void* a2) {
         if (h.p) {
             RefPtr_1407881b0 item(*(RefObj_1407881b0**)Actor_QMovementControllerNPC((Actor*)h.p));
             if (item.p) {
-                (*(void (**)(void*, RefObj_1407881b0*))(*(char**)a2 + 8))(a2, item.p);
+                (*(void (**)(void*, RefObj_1407881b0*))(*(char**)visitor + 8))(visitor, item.p);
             }
         }
     }

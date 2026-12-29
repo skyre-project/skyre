@@ -133,6 +133,7 @@ struct AllocFunctor {
 }
 
 // sub_1415beec0  name: NamedObjectRecord::operator=  // src: GUESS (confidence: medium) (copy-assignment shape; self and rhs typed NamedObjectRecord; copies strings, BSTArray, vector)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1415beec0: copy-assignment operator of a record holding three std::string-like members (+0,+0x20,+0x40), two
 // BSFixedString-like members (+0x60,+0x78), small scalars, a BSTArray<void*> (+0xb0), a std::vector of 0x20-byte
 // elements (+0xc8) and a BSTArray of 0x28-byte {string, qword, string} elements (+0xe0). Returns a1.
@@ -251,10 +252,10 @@ NamedObjectRecord* NamedObjectRecord::operator=(NamedObjectRecord* rhs /* src: G
             e->unk10 = srcIt->unk10;
             e->unk18 = 0;
             e->unk20 = 0;
-            const char* s2 = str_141b58020;
+            const char* secondName = str_141b58020;
             if (srcIt->unk18)
-                s2 = srcIt->unk18;
-            BSString_Set_0d710(&e->unk18, s2, 0);
+                secondName = srcIt->unk18;
+            BSString_Set_0d710(&e->unk18, secondName, 0);
         }
         ++srcIt;
     }

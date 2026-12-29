@@ -281,7 +281,7 @@ struct BarrierProjectile : public Projectile {
     SKD_METHOD BarrierProjectile* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407dfc10
     SKD_METHOD void UpdateImpl_1407df690();             // sub_1407df690
     SKD_METHOD long long OnLeaveCollidable(long long collidable /* src: GUESS (low) */); // sub_1407df980
-    SKD_METHOD void OnLeaveBarrier(unsigned int a2);    // sub_1407dfa20
+    SKD_METHOD void OnLeaveBarrier(unsigned int index /* src: GUESS (medium) */);    // sub_1407dfa20
 };
 
 static_assert(sizeof(BarrierProjectile) == 0x200, "BarrierProjectile layout");

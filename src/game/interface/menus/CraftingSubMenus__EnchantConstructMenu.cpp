@@ -158,12 +158,12 @@ static_assert(sizeof(Sub1A8) == 0x58 && __builtin_offsetof(Sub1A8, p50) == 0x50,
 
 // sub_14091b010  name: CraftingSubMenus::EnchantConstructMenu::EnchantConstructMenu  // src: LE_MAP (??0EnchantConstructMenu@CraftingSubMenus@@QAE@AAV?$GPtr@VGFxMovieView@@@@AAVTESFurniture@@@Z, matched within its source file (tools: small pool), confidence: medium: score 20.3, gap 11.9)
 // sub_14091b010: CraftingSubMenus::EnchantConstructMenu constructor
-CraftingSubMenus__EnchantConstructMenu* CraftingSubMenus__EnchantConstructMenu::EnchantConstructMenu(long long* a2, TESFurniture* a3) {
+CraftingSubMenus__EnchantConstructMenu* CraftingSubMenus__EnchantConstructMenu::EnchantConstructMenu(long long* initArgs /* src: GUESS (medium) */, TESFurniture* furniture /* src: GUESS (medium) */) {
     SKD_FN(14091b010);
     __assume(this != nullptr);
     {
         GFxVal tmp("EnchantConstruct");
-        this->CraftingSubMenu(a2, (long long)a3, (long long)&tmp);
+        this->CraftingSubMenu(initArgs, (long long)furniture, (long long)&tmp);
     }
     *(void**)this = vtbl_141973df0;
     *(void**)&static_cast<BSTEventSinkT<TESFurnitureEvent>&>(*this) = vtbl_141973e38;

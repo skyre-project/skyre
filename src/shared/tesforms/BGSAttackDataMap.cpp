@@ -464,6 +464,7 @@ void BGSAttackDataMap::Load(void* /*a2*/, TESFile* stream /* src: GUESS (high) *
 }
 
 // sub_14044a3c0  name: BGSAttackDataMap::InitItem  // src: FO4_PDB (order: between 14044a1c0 and 14044afe0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1546, here 1195)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14044a3c0: form-load fixup (a1 = form, a2 = loading file). Resolves the race link at +0x40, resolves the
 // spell/keyword links of every refcounted entry of the scatter table at +0x38, then reconciles the table with the
 // race's table (race+0x90): entries the race does not have are erased, entries missing here are added.
@@ -517,9 +518,9 @@ void BGSAttackDataMap::InitItem(TESForm* loadFile /* src: GUESS (medium) */) {
     if (raceMap)
         _InterlockedIncrement((volatile long*)&raceMap->_refCount);
 
-    Iter it2 = Begin((char*)this);
-    unsigned long long range[2] = {(unsigned long long)it2.cur, (unsigned long long)it2.end};  // src: GUESS (low)
-    Struct_14044a3c0_cur2* cur2 = (Struct_14044a3c0_cur2*)it2.cur;  // src: GUESS (medium)
+    Iter entryIterator = Begin((char*)this);
+    unsigned long long range[2] = {(unsigned long long)entryIterator.cur, (unsigned long long)entryIterator.end};  // src: GUESS (low)
+    Struct_14044a3c0_cur2* cur2 = (Struct_14044a3c0_cur2*)entryIterator.cur;  // src: GUESS (medium)
     while ((char*)cur2 != End((char*)this)) {
         Struct_14044a3c0_ownVal* ownVal = (Struct_14044a3c0_ownVal*)Acquire((Struct_14044a060_Acquire_entry*)cur2);  // src: GUESS (medium)
         cur2 = (Struct_14044a3c0_cur2*)range[0];
@@ -548,9 +549,9 @@ void BGSAttackDataMap::InitItem(TESForm* loadFile /* src: GUESS (medium) */) {
     }
 
     if (raceMap->attackDataMap.capacity - raceMap->attackDataMap.free != this->attackDataMap.capacity - this->attackDataMap.free) {
-        Iter it3 = Begin((char*)raceMap);
-        char* cur3 = it3.cur;  // src: GUESS (medium)
-        Opaque_14044a3c0_end3* end3 = (Opaque_14044a3c0_end3*)it3.end;  // src: GUESS (medium)
+        Iter raceIterator = Begin((char*)raceMap);
+        char* cur3 = raceIterator.cur;  // src: GUESS (medium)
+        Opaque_14044a3c0_end3* end3 = (Opaque_14044a3c0_end3*)raceIterator.end;  // src: GUESS (medium)
         while (cur3 != End((char*)raceMap)) {
             Struct_14044a3c0_valueRef* valueRef = (Struct_14044a3c0_valueRef*)Acquire((Struct_14044a060_Acquire_entry*)cur3);  // src: GUESS (medium)
             char* valueSlot = (char*)valueRef;  // src: GUESS (medium)
@@ -573,6 +574,7 @@ void BGSAttackDataMap::InitItem(TESForm* loadFile /* src: GUESS (medium) */) {
 }
 
 // sub_14044a880  name: BGSAttackDataMap::Copy  // src: FO4_PDB (order: between 14044a1c0 and 14044afe0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 564, here 544)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Copy-assign a 0x40-byte container: clone refcounted entries from a2's table into a1, with interlocked refcounting.
 void BGSAttackDataMap::Copy(Struct_14044a880* other /* src: GUESS (medium) */) {
     SKD_FN(14044a880);
@@ -626,14 +628,14 @@ void BGSAttackDataMap::Copy(Struct_14044a880* other /* src: GUESS (medium) */) {
         Struct_14044a880_dst* dst = (Struct_14044a880_dst*)&newObj->data;  // src: GUESS (medium)
         Struct_14044a880_srcVal* srcVal = (Struct_14044a880_srcVal*)&srcEntry->unk18;  // src: GUESS (medium)
         if (dst && srcVal) {
-            __m128i x0 = _mm_loadu_si128((__m128i*)srcVal);  // src: GUESS (low) (16-byte copy lane)
-            _mm_storeu_si128((__m128i*)dst, x0);
-            __m128i x1 = _mm_loadu_si128((__m128i*)&srcVal->unk10);  // src: GUESS (low) (16-byte copy lane)
-            _mm_storeu_si128((__m128i*)&dst->unk10, x1);
-            __m128i x2 = _mm_loadu_si128((__m128i*)&srcVal->unk20);  // src: GUESS (low) (16-byte copy lane)
-            _mm_storeu_si128((__m128i*)&dst->unk20, x2);
-            __m128i x3 = _mm_loadl_epi64((__m128i*)&srcVal->unk30);  // src: GUESS (low) (8-byte copy lane)
-            _mm_storel_epi64((__m128i*)&dst->unk30, x3);
+            __m128i copyBlockA = _mm_loadu_si128((__m128i*)srcVal);  // src: GUESS (low) (16-byte copy lane)
+            _mm_storeu_si128((__m128i*)dst, copyBlockA);
+            __m128i copyBlockB = _mm_loadu_si128((__m128i*)&srcVal->unk10);  // src: GUESS (low) (16-byte copy lane)
+            _mm_storeu_si128((__m128i*)&dst->unk10, copyBlockB);
+            __m128i copyBlockC = _mm_loadu_si128((__m128i*)&srcVal->unk20);  // src: GUESS (low) (16-byte copy lane)
+            _mm_storeu_si128((__m128i*)&dst->unk20, copyBlockC);
+            __m128i copyBlockD = _mm_loadl_epi64((__m128i*)&srcVal->unk30);  // src: GUESS (low) (8-byte copy lane)
+            _mm_storel_epi64((__m128i*)&dst->unk30, copyBlockD);
         } else {
             if (dst) {
                 dst->unk00 = 0;
@@ -647,8 +649,8 @@ void BGSAttackDataMap::Copy(Struct_14044a880* other /* src: GUESS (medium) */) {
             *_errno() = 0x16;
             _invalid_parameter_noinfo();
         }
-        char v15;  // src: GUESS (low) (out-param for sub_14044ade0)
-        ((void (*)(void* a, void* b, void* c, void* d))BSTHashMap_Insert_4ade0)((char*)SCATTER_BODY(&this->attackDataMap), &newObj->event, &newObjOwned, &v15);
+        char insertedFlag;  // src: GUESS (low) (out-param for sub_14044ade0)
+        ((void (*)(void* a, void* b, void* c, void* d))BSTHashMap_Insert_4ade0)((char*)SCATTER_BODY(&this->attackDataMap), &newObj->event, &newObjOwned, &insertedFlag);
     }
 }
 

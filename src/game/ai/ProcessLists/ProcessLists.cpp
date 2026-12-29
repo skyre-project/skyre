@@ -1974,6 +1974,7 @@ int ProcessLists::DetachTempEffects() {
 }
 
 // sub_140785b30  name: ProcessLists::AreHostileActorsNear  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140785b30: checks nearby actor/reference handles for distance and detection/LOS against player
 unsigned char ProcessLists::AreHostileActorsNear(Opaque_140785b30_outList* outList /* src: GUESS (low) */) {
     SKD_FN(140785b30);
@@ -1992,17 +1993,17 @@ unsigned char ProcessLists::AreHostileActorsNear(Opaque_140785b30_outList* outLi
         if (obj && (char*)obj != (char*)g_pPlayer &&
             !((bool (*)(void*, void*))(*(Actor_vtbl**)obj)->IsDead)(obj, nullptr) &&
             ((obj->formFlags >> 11) & 1) == 0) {
-            uint32_t h1;  // src: GUESS (low)
-            uint32_t* ph1 = obj->currentProcess->GetCommandingActor(&h1);  // src: GUESS (low)
+            uint32_t commandingId;  // src: GUESS (low)
+            uint32_t* commandingPtr = obj->currentProcess->GetCommandingActor(&commandingId);  // src: GUESS (low)
             RefPtr ref2;
-            BSPointerHandleManagerInterface_GetSmartPointer_676c0(ph1, &ref2.p);
+            BSPointerHandleManagerInterface_GetSmartPointer_676c0(commandingPtr, &ref2.p);
 
             AIProcess* extra = obj->currentProcess;  // src: GUESS (medium)
             if (extra) {
-                uint32_t h2;  // src: GUESS (low)
-                uint32_t* ph2 = extra->GetCommandingActor(&h2);  // src: GUESS (low)
+                uint32_t parentId;  // src: GUESS (low)
+                uint32_t* parentPtr = extra->GetCommandingActor(&parentId);  // src: GUESS (low)
                 RefPtr ref3;
-                BSPointerHandleManagerInterface_GetSmartPointer_676c0(ph2, &ref3.p);
+                BSPointerHandleManagerInterface_GetSmartPointer_676c0(parentPtr, &ref3.p);
                 ref.Assign(ref3);
             }
 
@@ -2166,17 +2167,18 @@ int ProcessLists::UpdateLowListHelp(char flag /* src: GUESS (low) */) {
 }
 
 // sub_140782870  name: ProcessLists::GetCrimeIndex  // src: FO4_PDB (order: between 1407820d0 and 140782900; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 64, here 64)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140782870: finds the 16-bit index of an item in a BSSimpleList slot at +0xB0
-uint16_t ProcessLists::GetCrimeIndex(int a2, void* a3) {
+uint16_t ProcessLists::GetCrimeIndex(int listSlot /* src: GUESS (high) */, void* crimeItem /* src: GUESS (high) */) {
     SKD_FN(140782870);
-    int64_t a1 = (int64_t)this;
+    int64_t lists = (int64_t)this;
     uint16_t idx = 0;
-    ListNode* node = *(ListNode**)(a1 + 8LL * a2 + 0xB0);
+    ListNode* node = *(ListNode**)(lists + 8LL * listSlot + 0xB0);
     while (node) {
         ListNode* next = node->next;
         if (!next && !node->item)
             break;
-        if (a3 == node->item)
+        if (crimeItem == node->item)
             return idx;
         ++idx;
         node = next;
@@ -2260,6 +2262,7 @@ void ProcessLists::NotifyHandleListeners(void* dispatcher__p) {
 }
 
 // sub_140783f40  name: ProcessLists::NotifyReferenceSetChanged  // src: GUESS (confidence: low) (collects two ref arrays from actor+0x30, sends each object's id to a sink with begin/end markers)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140783f40: fill two scrap arrays of ref-counted object pointers via sub_14078a420, then feed each
 // object's id (or the default id when the object is about to die) to sub_140ebb070, with a pair of
 // sub_140ebb120 calls in between; finally release and free both arrays.
@@ -2271,8 +2274,8 @@ void ProcessLists::NotifyReferenceSetChanged(void* sink /* src: GUESS (low) */) 
     A.size = 0;
     A.pad = 0;
     ((char* (*)(void* a))BSTArrayBase_ctor)(A.base);
-    Functor f1 = {vtbl_1417efb40, &A};  // src: GUESS (medium)
-    ((char (*)(void* base, void* functor, unsigned int n, unsigned int elemSize))BSTArrayBase_InitialReserve)(A.base, &f1, this->highActorHandles.size, 8);
+    Functor firstCollector = {vtbl_1417efb40, &A};  // src: GUESS (medium)
+    ((char (*)(void* base, void* functor, unsigned int n, unsigned int elemSize))BSTArrayBase_InitialReserve)(A.base, &firstCollector, this->highActorHandles.size, 8);
 
     Frame B;  // src: GUESS (medium)
     B.a0 = 0;
@@ -2280,8 +2283,8 @@ void ProcessLists::NotifyReferenceSetChanged(void* sink /* src: GUESS (low) */) 
     B.size = 0;
     B.pad = 0;
     ((char* (*)(void* a))BSTArrayBase_ctor)(B.base);
-    Functor f2 = {vtbl_1417efb40, &B};  // src: GUESS (medium)
-    ((char (*)(void* base, void* functor, unsigned int n, unsigned int elemSize))BSTArrayBase_InitialReserve)(B.base, &f2, this->highActorHandles.size, 8);
+    Functor secondCollector = {vtbl_1417efb40, &B};  // src: GUESS (medium)
+    ((char (*)(void* base, void* functor, unsigned int n, unsigned int elemSize))BSTArrayBase_InitialReserve)(B.base, &secondCollector, this->highActorHandles.size, 8);
 
     Pair pr = {&A, &B};  // src: GUESS (medium)
     sub_14078a420(&this->highActorHandles, &pr);
@@ -2588,6 +2591,7 @@ int ProcessLists::BuildHandleRecords(void* ctx__p) {
 }
 
 // sub_1407ef290  name: ProcessLists::ForHighProcessArray<FindTargetsHighProcessVisitor>  // src: FO4_PDB (ProcessLists::ForHighProcessArray<FindTargetsHighProcessVisitor>, confidence: high; stands at the same place in 1 paired function; 5 neighbours of the same source file paired; size 0.75; callees same 2, other 3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // iterate handle array, filter by distance, invoke vfunc on match, release refs
 int ProcessLists::ForHighProcessArray(Struct_1407ef290* filter /* src: GUESS (low) */) {
     SKD_FN(1407ef290);
@@ -2601,10 +2605,10 @@ int ProcessLists::ForHighProcessArray(Struct_1407ef290* filter /* src: GUESS (lo
             if (((char*)refr) != (char*)excluded) {
                 if (!excluded || Actor_GetHostileToActor((Actor*)refr, excluded)) {
                     Struct_1407ef290_origin* origin = (Struct_1407ef290_origin*)*(char**)&filter->unk08;  // src: GUESS (medium) reference point for distance
-                    float d1 = origin->unk54 - refr->data.location.x;
-                    float d2 = origin->unk58 - refr->data.location.y;
-                    float d3 = origin->unk5C - refr->data.location.z;
-                    float dist = (d1 * d1 + d2 * d2) + d3 * d3;
+                    float deltaX = origin->unk54 - refr->data.location.x;
+                    float deltaY = origin->unk58 - refr->data.location.y;
+                    float deltaZ = origin->unk5C - refr->data.location.z;
+                    float dist = (deltaX * deltaX + deltaY * deltaY) + deltaZ * deltaZ;
                     if (dist <= filter->unk10) {
                         origin = (Struct_1407ef290_origin*)origin->unkC0;
                         SpellItem* target = (SpellItem*)origin->unk98;  // src: GUESS (low) object to act on

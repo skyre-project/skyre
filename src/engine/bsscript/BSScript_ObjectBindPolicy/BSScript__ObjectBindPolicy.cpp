@@ -797,6 +797,7 @@ void BSScript__ObjectBindPolicy::GetInitialPropertyValues(unsigned long long req
 }
 
 // sub_141489380  name: BSScript::ObjectBindPolicy::RemoveAttachedScript  // src: GUESS (confidence: medium) (hashes key into attachedScripts table under spinlock, unlinks and frees the matching node, releases )
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141489380: Removes an entry from the scatter table under lock
 void BSScript__ObjectBindPolicy::RemoveAttachedScript(unsigned long long key /* src: GUESS (medium) */) {
     SKD_FN(141489380);
@@ -817,7 +818,7 @@ void BSScript__ObjectBindPolicy::RemoveAttachedScript(unsigned long long key /* 
             BSScript__IVMObjectBindInterface* subObj = self->bindInterface;
             subObj->RemoveAllBoundObjects(key);
 
-            TempVal v13;
+            TempVal removedCopy;
             unsigned hash = 0;  // src: GUESS (medium)
             BSCRC32_CRC_8Bytes(&hash, key);
 
@@ -834,7 +835,7 @@ void BSScript__ObjectBindPolicy::RemoveAttachedScript(unsigned long long key /* 
                         }
                     }
 
-                    Variant_assign_const_Variant(&v13, &node->unk08);
+                    Variant_assign_const_Variant(&removedCopy, &node->unk08);
                     Struct_141489380_next* next = (Struct_141489380_next*)node->unk18;  // src: GUESS (medium)
                     char* sentinel = (char*)self->attachedScripts.sentinel;
                     if ((char*)next == sentinel) {
@@ -889,6 +890,7 @@ void BSScript__ObjectBindPolicy::BindObject(void* objectHandle /* src: GUESS (lo
 }
 
 // sub_14148a0c0  name: BSScript::ObjectBindPolicy::LoadFromBoundInfoBuffer  // src: LE_MAP (?LoadFromBoundInfoBuffer@ObjectBindPolicy@BSScript@@QAEX_KABUIHandleReaderWriter@2@ABVBSStorage@@@Z, matched by unique string "Unknown property type %d loaded from disk for pr...")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14148a0c0 -- read one script instance's saved property block from the byte stream `in` (vtable: +8 bytes
 // available, +0x10 position, +0x20 read(n, dst) -> 0 on success; in[0xC] = byte-swap flag):
 //   u16 version; (v>=2) u16 a, u16 nProps, then per property: name, [u8 flag if v>=4], u16 nSub, then per sub-entry:
@@ -900,41 +902,41 @@ void BSScript__ObjectBindPolicy::BindObject(void* objectHandle /* src: GUESS (lo
 void BSScript__ObjectBindPolicy::LoadObjectScriptProperties(long long auiCObjHandle /* name src: FO4_PDB */, SkyrimScript__DataFileHandleReaderWriter* akHandleReaderWriter /* name src: FO4_PDB */, BSMemStorage* in) {
     SKD_FN(14148a0c0);
     BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)this->vm;
-    Struct_14148a0c0_t8* t8 = (Struct_14148a0c0_t8*)vm->GetObjectHandlePolicy1();
-    Opaque_14148a0c0_t9* t9 = (Opaque_14148a0c0_t9*)((void* (*)(void*))(*(const BSScript__IObjectHandlePolicy_vtbl**)t8)->EmptyHandle)(t8);
-    if (auiCObjHandle == (long long)t9) return;
+    Struct_14148a0c0_t8* handlePolicy = (Struct_14148a0c0_t8*)vm->GetObjectHandlePolicy1();
+    Opaque_14148a0c0_t9* emptyHandle = (Opaque_14148a0c0_t9*)((void* (*)(void*))(*(const BSScript__IObjectHandlePolicy_vtbl**)handlePolicy)->EmptyHandle)(handlePolicy);
+    if (auiCObjHandle == (long long)emptyHandle) return;
     if (!InAvail((char*)in)) return;
 
-    unsigned short v10 = 0, v11 = 0, v46 = 0;
-    unsigned short v52;
-    if (!InRead((char*)in, 2, &v52)) {
-        v11 = v52;
-        v46 = v52;
+    unsigned short scriptCount = 0, v11 = 0, v46 = 0;
+    unsigned short rawVersion;
+    if (!InRead((char*)in, 2, &rawVersion)) {
+        v11 = rawVersion;
+        v46 = rawVersion;
         if (in->swapBytes) {
-            v46 = Swap16(v52);
+            v46 = Swap16(rawVersion);
             v11 = v46;
         }
     }
-    unsigned short v12 = 0, v47 = 0;
+    unsigned short auxField = 0, v47 = 0;
     if (v11 < 2) return;
 
     TagScope tag(0x18);
-    unsigned short v53;
-    if (!InRead((char*)in, 2, &v53)) {
-        v12 = v53;
-        v47 = v53;
+    unsigned short rawAux;
+    if (!InRead((char*)in, 2, &rawAux)) {
+        auxField = rawAux;
+        v47 = rawAux;
         if (in->swapBytes) {
-            v47 = Swap16(v53);
-            v12 = v47;
+            v47 = Swap16(rawAux);
+            auxField = v47;
             v11 = v46;
         }
     }
-    int v54;
-    if (!InRead((char*)in, 2, &v54)) {
-        v10 = v54;
+    int rawCount;
+    if (!InRead((char*)in, 2, &rawCount)) {
+        scriptCount = rawCount;
         if (in->swapBytes) {
-            v12 = v47;
-            v10 = Swap16(v54);
+            auxField = v47;
+            scriptCount = Swap16(rawCount);
             v11 = v46;
         }
     }
@@ -947,46 +949,46 @@ void BSScript__ObjectBindPolicy::LoadObjectScriptProperties(long long auiCObjHan
     char ok;
     {
         Functor f = {vtbl_1417efb40, &arr62};
-        ok = BSTArrayBase_InitialReserve(&arr62.size, &f, v10, 8);
+        ok = BSTArrayBase_InitialReserve(&arr62.size, &f, scriptCount, 8);
         f.vt = vtbl_1417e1408;
     }
-    if (ok && v10) {
+    if (ok && scriptCount) {
         char* d = (char*)arr62.data;
-        for (unsigned i = 0; i < (unsigned)v10 * 8u; ++i) d[i] = 0;
-        arr62.size = v10;
+        for (unsigned i = 0; i < (unsigned)scriptCount * 8u; ++i) d[i] = 0;
+        arr62.size = scriptCount;
     }
     void* scriptName = 0;  // src: GUESS (high) (printed as script name in the unknown-type log)
     BSFixedString_ctor_b1040(&scriptName, InputEvent_QUserEvent_7eed0());
-    if (v10) {
+    if (scriptCount) {
         unsigned off = 0;
-        unsigned cntOuter = v10;
-        unsigned short v15 = v46;
+        unsigned cntOuter = scriptCount;
+        unsigned short version = v46;
         do {
-            void* v67 = 0;
-            BSScript_ObjectBindPolicy_ReadString(in, &v67);
+            void* nameBuf = 0;
+            BSScript_ObjectBindPolicy_ReadString(in, &nameBuf);
             {
-                void* v70;
-                BSFixedString_ctor_b1040(&v70, &v67);
-                BSFixedString_assign_b11e0(&scriptName, &v70);
-                BSFixedString_Release((clib::BSFixedString*)&v70);
+                void* fixedCopy;
+                BSFixedString_ctor_b1040(&fixedCopy, &nameBuf);
+                BSFixedString_assign_b11e0(&scriptName, &fixedCopy);
+                BSFixedString_Release((clib::BSFixedString*)&fixedCopy);
             }
-            BSFixedString_Release((clib::BSFixedString*)&v67);
+            BSFixedString_Release((clib::BSFixedString*)&nameBuf);
             unsigned propFlag = 0;  // src: GUESS (low) (u8 read when version >= 4)
-            if (v15 >= 4) {
-                unsigned char b88;
-                int r = InRead((char*)in, 1, &b88);
-                unsigned char v17 = 0;
-                if (!r) v17 = b88;
-                propFlag = v17;
+            if (version >= 4) {
+                unsigned char flagByte;
+                int r = InRead((char*)in, 1, &flagByte);
+                unsigned char flagCopy = 0;
+                if (!r) flagCopy = flagByte;
+                propFlag = flagCopy;
             }
             unsigned short nSub = 0;  // src: GUESS (medium) (u16 sub-entry count)
-            unsigned short v55;
-            if (!InRead((char*)in, 2, &v55)) {
-                nSub = v55;
+            unsigned short rawSubCount;
+            if (!InRead((char*)in, 2, &rawSubCount)) {
+                nSub = rawSubCount;
                 if (in->swapBytes) {
-                    v12 = v47;
-                    nSub = Swap16(v55);
-                    v15 = v46;
+                    auxField = v47;
+                    nSub = Swap16(rawSubCount);
+                    version = v46;
                 }
             }
             void* propName = 0;  // src: GUESS (high) (printed as property name in the unknown-type log)
@@ -1013,7 +1015,7 @@ void BSScript__ObjectBindPolicy::LoadObjectScriptProperties(long long auiCObjHan
             } m;
 #pragma pack(pop)
             static_assert(sizeof(Map30) == 0x30 && offsetof(Map30, z) == 0x28, "hash map object layout (retail [rbp+0x20..0x50))");
-            Opaque_14148a0c0_o80* o80 = (Opaque_14148a0c0_o80*)((char*)&m + 8);
+            Opaque_14148a0c0_o80* mapObject = (Opaque_14148a0c0_o80*)((char*)&m + 8);
             m.q4 = 0;
             m.d = 0;
             m.vt = g_SkyrimScript_BuildPropertyCache_data;
@@ -1023,41 +1025,41 @@ void BSScript__ObjectBindPolicy::LoadObjectScriptProperties(long long auiCObjHan
             if (nSub) {
                 unsigned left = nSub;
                 do {
-                    void* v68 = 0;
-                    BSScript_ObjectBindPolicy_ReadString(in, &v68);
+                    void* subNameBuf = 0;
+                    BSScript_ObjectBindPolicy_ReadString(in, &subNameBuf);
                     {
-                        void* v71;
-                        BSFixedString_ctor_b1040(&v71, &v68);
-                        BSFixedString_assign_b11e0(&propName, &v71);
-                        BSFixedString_Release((clib::BSFixedString*)&v71);
+                        void* subNameCopy;
+                        BSFixedString_ctor_b1040(&subNameCopy, &subNameBuf);
+                        BSFixedString_assign_b11e0(&propName, &subNameCopy);
+                        BSFixedString_Release((clib::BSFixedString*)&subNameCopy);
                     }
-                    BSFixedString_Release((clib::BSFixedString*)&v68);
-                    unsigned char v21 = 0;
-                    unsigned char b48;
-                    if (!InRead((char*)in, 1, &b48)) v21 = b48;
-                    int v22 = 1;
-                    if (v15 >= 4) {
-                        unsigned char b49;
-                        int r = InRead((char*)in, 1, &b49);
-                        unsigned char v24 = 0;
-                        if (!r) v24 = b49;
-                        v22 = v24;
+                    BSFixedString_Release((clib::BSFixedString*)&subNameBuf);
+                    unsigned char typeCode = 0;
+                    unsigned char rawType;
+                    if (!InRead((char*)in, 1, &rawType)) typeCode = rawType;
+                    int subFlag = 1;
+                    if (version >= 4) {
+                        unsigned char rawSubFlag;
+                        int r = InRead((char*)in, 1, &rawSubFlag);
+                        unsigned char subFlagCopy = 0;
+                        if (!r) subFlagCopy = rawSubFlag;
+                        subFlag = subFlagCopy;
                     }
-                    prop.flags = (v22 << 16) | (unsigned short)prop.flags;
-                    if ((v21 <= 5u || (unsigned char)(v21 - 0xB) <= 4u) && (v15 >= 5u || v21 < 6u)) {
-                        if ((unsigned)v21 - 0xB <= 4u) {
-                            int et = v21 - 0xA;
+                    prop.flags = (subFlag << 16) | (unsigned short)prop.flags;
+                    if ((typeCode <= 5u || (unsigned char)(typeCode - 0xB) <= 4u) && (version >= 5u || typeCode < 6u)) {
+                        if ((unsigned)typeCode - 0xB <= 4u) {
+                            int et = typeCode - 0xA;
                             ScrapArr arr57;
                             arr57.heap = 0;
                             arr57.data = 0;
                             arr57.cap = 0;
                             unsigned n = 0;
-                            unsigned v65;
-                            if (!InRead((char*)in, 4, &v65)) {
-                                n = v65;
+                            unsigned arrayCount;
+                            if (!InRead((char*)in, 4, &arrayCount)) {
+                                n = arrayCount;
                                 if (in->swapBytes) {
                                     n = _byteswap_ulong(n);
-                                    v12 = v47;
+                                    auxField = v47;
                                 }
                             }
                             BSTArrayBase_ctor((char*)&arr57.size);
@@ -1108,7 +1110,7 @@ void BSScript__ObjectBindPolicy::LoadObjectScriptProperties(long long auiCObjHan
                                 unsigned c = n;
                                 if (c) {
                                     do {
-                                        BSScript_ObjectBindPolicy_ReadSingleValue(this, et, akHandleReaderWriter, v12, in, (char*)arr57.data + o);
+                                        BSScript_ObjectBindPolicy_ReadSingleValue(this, et, akHandleReaderWriter, auxField, in, (char*)arr57.data + o);
                                         o += 0x18;
                                         --c;
                                     } while (c);
@@ -1131,22 +1133,22 @@ void BSScript__ObjectBindPolicy::LoadObjectScriptProperties(long long auiCObjHan
                                 }
                             }
                             BSTArrayBase_dtor_e0ca0(&arr57.size);
-                            v15 = v46;
+                            version = v46;
                         } else {
-                            BSScript_ObjectBindPolicy_ReadSingleValue(this, v21, akHandleReaderWriter, v12, in, &prop);
+                            BSScript_ObjectBindPolicy_ReadSingleValue(this, typeCode, akHandleReaderWriter, auxField, in, &prop);
                         }
                     } else {
                         char buf[0x400];
-                        crt_sprintf_s_18990(buf, 0x400, "Unknown property type %d loaded from disk for property %s on script %s", (unsigned)v21, propName, scriptName);
+                        crt_sprintf_s_18990(buf, 0x400, "Unknown property type %d loaded from disk for property %s on script %s", (unsigned)typeCode, propName, scriptName);
                         vm->PostErrorToLogger_3((const char*)buf, 2);
                     }
                     char tmp48[8];
-                    BSTScatterTable_Insert_8cb20(o80, &propName, &prop, tmp48);
+                    BSTScatterTable_Insert_8cb20(mapObject, &propName, &prop, tmp48);
                     --left;
                 } while (left);
             }
             BSScript_BoundScript_Create_98000((char*)arr62.data + off, &scriptName, propFlag, &m);
-            sub_1409bff00(o80);
+            sub_1409bff00(mapObject);
             BSScript_SimpleValue_dtor(&prop);
             BSFixedString_Release((clib::BSFixedString*)&propName);
             off += 8;
@@ -1157,7 +1159,7 @@ void BSScript__ObjectBindPolicy::LoadObjectScriptProperties(long long auiCObjHan
     if (v11 >= 3) {
         unsigned pos = InPos((char*)in);
         bool lt = pos < (unsigned)InAvail((char*)in);
-        if (lt) ((void (*)(void*, long long, long long, long long, void*, void*))(*(const BSScript__ObjectBindPolicy_vtbl**)this)->ReadExtraInfo)(this, auiCObjHandle, v12, (long long)akHandleReaderWriter, in, &arr62);
+        if (lt) ((void (*)(void*, long long, long long, long long, void*, void*))(*(const BSScript__ObjectBindPolicy_vtbl**)this)->ReadExtraInfo)(this, auiCObjHandle, auxField, (long long)akHandleReaderWriter, in, &arr62);
     }
     if (arr62.size) BSScript_ObjectBindPolicy_AddBoundInfo(this, auiCObjHandle, &arr62);
     BSFixedString_Release((clib::BSFixedString*)&scriptName);
@@ -1213,6 +1215,7 @@ bool BSScript__ObjectBindPolicy::ReadString(BSMemStorage* self, uint64_t* outStr
 }
 
 // sub_141488570  name: BSScript::ObjectBindPolicy::GetSingleBoundInfo  // src: LE_MAP (?GetSingleBoundInfo@ObjectBindPolicy@BSScript@@QBE_N_KABVBSFixedStringCI@@AAV?$BSTSmartPointer@VBoundScript@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void* BSScript__ObjectBindPolicy::GetSingleBoundInfo(void* out__p, unsigned long long key /* src: GUESS (medium) */, u64* keyPtr /* src: GUESS (medium) */) {
     SKD_FN(141488570);
     SkyrimScript__ObjectBindPolicy* self /* src: GUESS (high) */ = (SkyrimScript__ObjectBindPolicy*)this;
@@ -1224,8 +1227,8 @@ void* BSScript__ObjectBindPolicy::GetSingleBoundInfo(void* out__p, unsigned long
     BSScript__IObjectHandlePolicy* sub = (BSScript__IObjectHandlePolicy*)mgr->GetObjectHandlePolicy1();  // src: GUESS (low)
     unsigned long long sentinel = sub->EmptyHandle();  // src: GUESS (low)
 
-    SmartPtr p1;
-    SmartPtr p2;
+    SmartPtr primaryMatch;
+    SmartPtr parentMatch;
 
     if (key != sentinel) {
         SpinLockGuard guard((volatile unsigned long*)&self->attachedScriptsLock);
@@ -1235,20 +1238,20 @@ void* BSScript__ObjectBindPolicy::GetSingleBoundInfo(void* out__p, unsigned long
             unsigned int n = entry.count;  // src: GUESS (medium)
             if (n != 0) {
                 for (unsigned int i = 0; i < n; ++i) {
-                    if (p1.p) {
+                    if (primaryMatch.p) {
                         break;
                     }
                     if (entry.data()[i]->key == *keyPtr) {
                         Item* cand = entry.data()[i];  // src: GUESS (medium)
                         if (cand) {
                             _InterlockedIncrement(&cand->refCount);
-                            Item* old = p1.p;
-                            p1.p = cand;
+                            Item* old = primaryMatch.p;
+                            primaryMatch.p = cand;
                             ((void (*)(void* self))sub_140630200)(old);
                         }
                     }
                 }
-                if (p1.p && (p1.p->flags & 7) != 1) {
+                if (primaryMatch.p && (primaryMatch.p->flags & 7) != 1) {
                     goto done_search;
                 }
             }
@@ -1264,15 +1267,15 @@ void* BSScript__ObjectBindPolicy::GetSingleBoundInfo(void* out__p, unsigned long
                 unsigned int n = entry.count;  // src: GUESS (medium)
                 if (n != 0) {
                     for (unsigned int i = 0; i < n; ++i) {
-                        if (p2.p) {
+                        if (parentMatch.p) {
                             break;
                         }
                         if (entry.data()[i]->key == *keyPtr) {
                             Item* cand = entry.data()[i];  // src: GUESS (medium)
                             if (cand) {
                                 _InterlockedIncrement(&cand->refCount);
-                                Item* old = p2.p;
-                                p2.p = cand;
+                                Item* old = parentMatch.p;
+                                parentMatch.p = cand;
                                 ((void (*)(void* self))sub_140630200)(old);
                             }
                         }
@@ -1283,11 +1286,11 @@ void* BSScript__ObjectBindPolicy::GetSingleBoundInfo(void* out__p, unsigned long
     done_search:;
     }
 
-    if (p1.p && (p1.p->flags & 7) == 3) {
-        p1.reset_null();
+    if (primaryMatch.p && (primaryMatch.p->flags & 7) == 3) {
+        primaryMatch.reset_null();
     }
 
-    new (out) OutPair{p1, p2};
+    new (out) OutPair{primaryMatch, parentMatch};
     return out;  // src: GUESS (low)
 }
 
@@ -1315,6 +1318,7 @@ bool BSScript__ObjectBindPolicy::HasBoundInfo(void* key__p) {
 }
 
 // sub_141488da0  name: BSScript::ObjectBindPolicy::AddBoundInfo  // src: LE_MAP (?AddBoundInfo@ObjectBindPolicy@BSScript@@QAEX_KABV?$BSScrapArray@V?$BSTSmartPointer@VBoundScript@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // flags: -Ot -EHs /MD
 // sub_141488da0: clone/filter source items into scrap array and merge into map entry under spinlock
 unsigned long long BSScript__ObjectBindPolicy::AddBoundInfo(unsigned long long formKey /* src: GUESS (medium) */, clib::BSScrapArray<void>* srcList /* src: GUESS (medium) */) {
@@ -1400,14 +1404,14 @@ unsigned long long BSScript__ObjectBindPolicy::AddBoundInfo(unsigned long long f
                     bool found = false;
                     unsigned int j = 0;
                     if (j < curCount) {
-                        uint64_t k1, k2;
+                        uint64_t existingKey, k2;
                         do {
                             Struct_141488da0_sItem* sItem = (Struct_141488da0_sItem*)scrap.data[i];
                             int** list = (curCount > 1) ? (int**)curPtr : (int**)&entry.ptr;
-                            k1 = ((Struct_141488da0_j*)list[j])->unk08;
+                            existingKey = ((Struct_141488da0_j*)list[j])->unk08;
                             k2 = sItem->unk08;
-                            found = (k1 == k2);
-                            if (k1 == k2) {
+                            found = (existingKey == k2);
+                            if (existingKey == k2) {
                                 int** dstList = (curCount > 1) ? (int**)curPtr : (int**)&entry.ptr;
                                 int* oldItem = dstList[j];
                                 if (&sItem->unk00 != oldItem) {
@@ -1422,7 +1426,7 @@ unsigned long long BSScript__ObjectBindPolicy::AddBoundInfo(unsigned long long f
                             ++j;
                             if (j >= curCount)
                                 break;
-                        } while (k1 != k2);
+                        } while (existingKey != k2);
                     }
                     if (!found) {
                         int** sSlot = &scrap.data[i];
@@ -1570,6 +1574,7 @@ __int64 BSScript__ObjectBindPolicy::UnbindObject(s64* arg /* src: GUESS (low) */
 }
 
 // sub_14148a8d0  name: BSScript::ObjectBindPolicy::FindBoundObject  // src: FO4_PDB (?FindBoundObject@ObjectBindPolicy@BSScript@@QEBA_N_KAEBUIFindBoundObjectFunctor@2@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.2, 7.5 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14148a8d0: checks parent/node callback entries under lock
 bool BSScript__ObjectBindPolicy::FindBoundObject(unsigned long long key /* src: GUESS (medium) */, void* visitor /* src: GUESS (low) */) {
     SKD_FN(14148a8d0);
@@ -1604,18 +1609,18 @@ bool BSScript__ObjectBindPolicy::FindBoundObject(unsigned long long key /* src: 
                 if ((*(unsigned char(__fastcall**)(void*, Entry**))(*(char**)visitor + 8))(visitor, elemPtr)) {
                     TempRef ref(&(*elemPtr)->ptr8);
                     bool innerFound = false;  // src: GUESS (medium)
-                    volatile bool v28 = false;
+                    volatile bool isInnerFound = false;
                     Entry** data1 = arr1.data_14148a8d0();
-                    uint32_t n1 = arr1.size();
+                    uint32_t primaryCount = arr1.size();
                     int innerCont = 1;
-                    for (uint32_t j = 0; j < n1; ++j, ++data1) {
+                    for (uint32_t j = 0; j < primaryCount; ++j, ++data1) {
                         if (innerCont != 1)
                             break;
                         if (innerFound || (*data1 && ((*data1)->flags & 7) == 3))
                             innerFound = true;
                         else
                             innerFound = false;
-                        v28 = innerFound;
+                        isInnerFound = innerFound;
                         innerCont = !innerFound;
                     }
                     found = !innerFound;

@@ -27,6 +27,6 @@ struct Elem {
 }
 
 // Allocates a count-prefixed array of 8-byte elements via the MM singleton and constructs them.
-extern "C" Elem* sub_140fb4ef0(unsigned int a1) {
-    return new Elem[a1];
+extern "C" Elem* sub_140fb4ef0(unsigned int elementCount /* src: GUESS (medium) */) {
+    return new Elem[elementCount];
 }

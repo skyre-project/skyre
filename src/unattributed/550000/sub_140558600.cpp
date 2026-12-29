@@ -69,6 +69,7 @@ struct Mat3 {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" float sub_140558600(float deltaTime /* src: GUESS (medium) */, Mat3* outMat /* src: GUESS (medium) */) {
     RefObj* root = (RefObj*)((Struct_140558600_DAT_143204868*)g_ShakeData_ctor_ptr)->unk10;
     NiPtrGuard guard(root);
@@ -84,17 +85,17 @@ extern "C" float sub_140558600(float deltaTime /* src: GUESS (medium) */, Mat3* 
         return strength;
     }
 
-    UpdateArg arg1;
-    arg1.time = root->unk18->unk1C;
-    arg1.flags = 1;
-    NiAVObject_Update((NiAVObject*)root, (NiUpdateData*)&arg1);
+    UpdateArg baseUpdate;
+    baseUpdate.time = root->unk18->unk1C;
+    baseUpdate.flags = 1;
+    NiAVObject_Update((NiAVObject*)root, (NiUpdateData*)&baseUpdate);
 
     Mat3 saved = *(Mat3*)root->m;
 
-    UpdateArg arg2;
-    arg2.time = deltaTime;
-    arg2.flags = 1;
-    NiAVObject_Update((NiAVObject*)root, (NiUpdateData*)&arg2);
+    UpdateArg shakeUpdate;
+    shakeUpdate.time = deltaTime;
+    shakeUpdate.flags = 1;
+    NiAVObject_Update((NiAVObject*)root, (NiUpdateData*)&shakeUpdate);
 
     Mat3 inv;
     inv.m[0][0] = saved.m[1][1] * saved.m[2][2] - saved.m[1][2] * saved.m[2][1];

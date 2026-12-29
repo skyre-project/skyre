@@ -3,6 +3,6 @@
 #include "types/hkpWorldPostSimulationListener.h"
 extern "C" void* hkpTriggerVolume_dtor_a4880(void* a1, char a2);  // 140ba4880
 
-extern "C" void* sub_140ba4860(hkpWorldPostSimulationListener* a1, char a2) {
-    return hkpTriggerVolume_dtor_a4880((char*)a1 - 0x18, a2);
+extern "C" void* sub_140ba4860(hkpWorldPostSimulationListener* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return hkpTriggerVolume_dtor_a4880((char*)subobject - 0x18, deleteFlags);
 }

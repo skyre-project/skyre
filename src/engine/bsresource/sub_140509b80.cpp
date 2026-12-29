@@ -42,6 +42,7 @@ struct Table {
     unsigned count;
 };
 }
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140509b80(Table* t) {
     Q q;
     u64* head_chunk = 0;  // src: GUESS (medium)
@@ -63,9 +64,9 @@ extern "C" void sub_140509b80(Table* t) {
                     *q.link = chunk;
                     q.link = (u64**)(chunk + 0x80);
                     q.tail = chunk;
-                    u64 rd0 = q.rd;  // src: GUESS (low)
-                    if (!q.rd) rd0 = (u64)chunk;
-                    q.rd = rd0;
+                    u64 readCursor = q.rd;  // src: GUESS (low)
+                    if (!q.rd) readCursor = (u64)chunk;
+                    q.rd = readCursor;
                 }
                 q.wr = chunk + 1;
                 ++q.count;

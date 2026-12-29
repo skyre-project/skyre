@@ -62,7 +62,7 @@ inline void pushHandle(long long* h /* src: GUESS (medium) handle to push */) {
 }
 }
 
-extern "C" void sub_140971ca0(char a1 /* src: GUESS (medium) */) {
+extern "C" void sub_140971ca0(char useSecondSlot /* src: GUESS (medium) */) {
     char Destination[0x104];  // src: GUESS (medium) flipped-variant path buffer
     s64 handle;  // src: GUESS (low) registration handle, reused per name
     Opts opts;  // src: GUESS (medium) registration options block
@@ -73,7 +73,7 @@ extern "C" void sub_140971ca0(char a1 /* src: GUESS (medium) */) {
     else
         dataHandle = 0;
     PlayerCharacter* root = g_pPlayer;  // src: GUESS (medium) global whose vtable is queried
-    BipedAnim* obj0 = (BipedAnim*)*(char**)((char* (*)(void*, int))(*(const PlayerCharacter_vtbl**)(root))->GetBiped1)(root, a1 ? 1 : 0);  // src: GUESS (low)
+    BipedAnim* obj0 = (BipedAnim*)*(char**)((char* (*)(void*, int))(*(const PlayerCharacter_vtbl**)(root))->GetBiped1)(root, useSecondSlot ? 1 : 0);  // src: GUESS (low)
     if (obj0) {
         _InterlockedIncrement((volatile long*)obj0);
         obj = obj0;

@@ -2292,12 +2292,13 @@ long long TESDataHandler::UpdateAutoCalcNPCs() {
 }
 
 // sub_1401ba750  name: TESDataHandler::EnumReferencesCloseToRef  // src: FO4_PDB (TESDataHandler::EnumReferencesCloseToRef, Diaphora partial match (Local affinity, ratio 0.857), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1401ba750 (SkyrimSE.exe 1.7.104.0): if (p2) { pick target: p2->+0x60 if its flag bit set else null; h = f(p2); if (target) g1(target, p2+0x54,...) else if (h) g2(h, p2+0x54,...) }
-void TESDataHandler::EnumReferencesCloseToRef(TESObjectREFR* self /* src: GUESS (low) */, float arg3 /* src: GUESS (low) */, void* arg4__p, float arg5 /* src: GUESS (low) */, void* arg6__p, TESObjectREFR* arg7 /* src: GUESS (low) */) {
+void TESDataHandler::EnumReferencesCloseToRef(TESObjectREFR* self /* src: GUESS (low) */, float radius /* src: GUESS (low) */, void* arg4__p, float heightLimit /* src: GUESS (low) */, void* arg6__p, TESObjectREFR* excludeRef /* src: GUESS (low) */) {
     SKD_FN(1401ba750);
     void* unusedCtx /* src: GUESS (low) */ = this;
-    Opaque_1401ba750_arg4* arg4 /* src: GUESS (low) */ = (Opaque_1401ba750_arg4*)arg4__p;
-    Opaque_1401ba750_arg6* arg6 /* src: GUESS (low) */ = (Opaque_1401ba750_arg6*)arg6__p;
+    Opaque_1401ba750_arg4* filter /* src: GUESS (low) */ = (Opaque_1401ba750_arg4*)arg4__p;
+    Opaque_1401ba750_arg6* visitor /* src: GUESS (low) */ = (Opaque_1401ba750_arg6*)arg6__p;
     (void)unusedCtx;
     if (self != 0) {
         // Prefer the cached target at +0x60 only when its flag bit 0 is set.
@@ -2305,9 +2306,9 @@ void TESDataHandler::EnumReferencesCloseToRef(TESObjectREFR* self /* src: GUESS 
         if (target != 0 && (*(unsigned char*)&target->cellFlags & 1) == 0) target = 0;
         TESWorldSpace* worldSpace = self->GetWorldSpace();  // src: GUESS (medium)
         if (target == 0) {
-            if (worldSpace != 0) worldSpace->EnumReferencesCloseToPoint((float*)&self->data.location, arg3, (float*)arg4, arg5, (Opaque_140312810_visitor*)arg6, arg7);
+            if (worldSpace != 0) worldSpace->EnumReferencesCloseToPoint((float*)&self->data.location, radius, (float*)filter, heightLimit, (Opaque_140312810_visitor*)visitor, excludeRef);
         } else {
-            TESObjectCELL_EnumReferencesCloseToPointFromInterior(target, &self->data.location, arg3, arg4, arg5, arg6, arg7);
+            TESObjectCELL_EnumReferencesCloseToPointFromInterior(target, &self->data.location, radius, filter, heightLimit, visitor, excludeRef);
         }
     }
 }
@@ -2786,64 +2787,65 @@ void TESDataHandler::RegisterSingleArchive(unsigned long long* pathSlot /* src: 
 }
 
 // sub_1401c3380  name: TESDataHandler::GetModFileSize  // src: FO4_PDB (?GetModFileSize@TESDataHandler@@QEAA_KPEBD@Z, matched within its source file (tools: small pool), confidence: medium: score 19.0, gap 12.1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1401c3380: resolves two "data/" path variants via file-lookup helpers and returns summed offset (+0x2a4 of optional record).
 long long TESDataHandler::GetModFileSize(const char* path /* src: GUESS (high) */) {
     SKD_FN(1401c3380);
     unsigned lookupFlags[4];  // src: GUESS (low)
-    struct alignas(8) v17_frame {  // frame_fix: retail frame object v17 (v17,v18,v19), class 14
+    struct alignas(8) v17_frame {  // frame_fix: retail frame object pathBuffer (pathBuffer,pathHandle,pathFlag), class 14
         char v17[264];                  // 00
         void* v18;                      // 108
         int v19;                        // 110
         unsigned char _pad_114[0x4];
     } v17_ff;
     typedef char v17_ff_t[264];
-    v17_ff_t& v17 = v17_ff.v17;
+    v17_ff_t& pathBuffer = v17_ff.v17;
     typedef void* v18_ff_t;
-    v18_ff_t& v18 = v17_ff.v18;
+    v18_ff_t& pathHandle = v17_ff.v18;
     typedef int v19_ff_t;
-    v19_ff_t& v19 = v17_ff.v19;
-    struct alignas(8) v20_frame {  // frame_fix: retail frame object v20 (v20,v21,v22), class 14
+    v19_ff_t& pathFlag = v17_ff.v19;
+    struct alignas(8) v20_frame {  // frame_fix: retail frame object baseName (baseName,baseNameText,baseNameLength), class 14
         char v20[264];                  // 00
         const char* v21;                // 108
         int v22;                        // 110
         unsigned char _pad_114[0x4];
     } v20_ff;
     typedef char v20_ff_t[264];
-    v20_ff_t& v20 = v20_ff.v20;
+    v20_ff_t& baseName = v20_ff.v20;
     typedef const char* v21_ff_t;
-    v21_ff_t& v21 = v20_ff.v21;
+    v21_ff_t& baseNameText = v20_ff.v21;
     typedef int v22_ff_t;
-    v22_ff_t& v22 = v20_ff.v22;
-    struct alignas(8) v23_frame {  // frame_fix: retail frame object v23 (v23), class 14
+    v22_ff_t& baseNameLength = v20_ff.v22;
+    struct alignas(8) v23_frame {  // frame_fix: retail frame object extensionBuffer (extensionBuffer), class 14
         char v23[264];                  // 00
         void* text;                     // 108
         int length;                     // 110
         unsigned char _pad_114[0x4];
     } v23_ff;
     typedef char v23_ff_t[264];
-    v23_ff_t& v23 = v23_ff.v23;
-    v18 = 0;
-    v19 = 0;
+    v23_ff_t& extensionBuffer = v23_ff.v23;
+    pathHandle = 0;
+    pathFlag = 0;
     s64 offset = 0;  // src: GUESS (low)
-    v21 = 0;
-    v22 = 0;
+    baseNameText = 0;
+    baseNameLength = 0;
     s64 size1;  // src: GUESS (low)
     s64 total;  // src: GUESS (low)
 
     v23_ff.text = 0;
     v23_ff.length = 0;
-    SplitPathExtension(path, v20, v23);
-    v18 = 0;
-    v19 = 0;
+    SplitPathExtension(path, baseName, extensionBuffer);
+    pathHandle = 0;
+    pathFlag = 0;
     offset = 0;
     const char* dataRoot = (char*)&((BSGameDataSystemUtility*)(BSGameDataSystemUtility_QInstance()))->modsStagingDirectory;  // src: GUESS (medium)
     const char* name1 = str_Empty_19;  // src: GUESS (low)
-    if (v21)
-        name1 = v21;
-    BSString_Format_c9390(v17, "%sdata/%s%s", dataRoot, name1, g_pszBsa);
+    if (baseNameText)
+        name1 = baseNameText;
+    BSString_Format_c9390(pathBuffer, "%sdata/%s%s", dataRoot, name1, g_pszBsa);
     const Struct_14060a920* lookupPath1 = (Struct_14060a920*)str_Empty_19;  // src: GUESS (low)
-    if (v18)
-        lookupPath1 = (Struct_14060a920*)v18;
+    if (pathHandle)
+        lookupPath1 = (Struct_14060a920*)pathHandle;
     {
         Rel g(lookupFlags);
         BSSystemFile_ctor_bfd70(lookupFlags, lookupPath1, 0, 0, false, 0);
@@ -2855,12 +2857,12 @@ long long TESDataHandler::GetModFileSize(const char* path /* src: GUESS (high) *
     size1 = offset;
     offset = 0;
     const char* name2 = str_Empty_19;  // src: GUESS (low)
-    if (v21)
-        name2 = v21;
-    BSString_Format_c9390(v17, "%sdata/%s%s", dataRoot, name2, g_pszTexturesBsa);
+    if (baseNameText)
+        name2 = baseNameText;
+    BSString_Format_c9390(pathBuffer, "%sdata/%s%s", dataRoot, name2, g_pszTexturesBsa);
     const Struct_14060a920* lookupPath2 = (Struct_14060a920*)str_Empty_19;  // src: GUESS (low)
-    if (v18)
-        lookupPath2 = (Struct_14060a920*)v18;
+    if (pathHandle)
+        lookupPath2 = (Struct_14060a920*)pathHandle;
     {
         Rel g(lookupFlags);
         BSSystemFile_ctor_bfd70(lookupFlags, lookupPath2, 0, 0, false, 0);
@@ -2888,6 +2890,7 @@ void* TESDataHandler::GetCompiledFile(unsigned int idx) {
 }
 
 // sub_1401c3690  name: TESDataHandler::InitAllForms  // src: FO4_PDB (?InitAllForms@TESDataHandler@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 12.3, gap 11.3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1401c3690: post-load pass over the data handler (a1): calls vfunc +0x98 on every object of the handler's
 // lists / the 0x8A form-type lists (skipping types 0x13, 0x47, 0x5B) / the 0xA4 form-type singletons, walks the
 // other lists, then runs sub_1402b8ed0 over the u16-sized array at +0xD10 with a BGSLoadFormBuffer on the stack,
@@ -2934,15 +2937,15 @@ void TESDataHandler::InitAllForms() {
     BGSLoadGameBuffer_ctor(buf.b);
     BGSLoadFormData_ctor(buf.b + 0x28);
     *(void**)buf.b = vtbl_1417f63c0;
-    unsigned short n16 = dataHandler->unkD1A;  // src: GUESS (medium) entry count
-    if (n16) {
+    unsigned short entryCount = dataHandler->unkD1A;  // src: GUESS (medium) entry count
+    if (entryCount) {
         unsigned long long i = 0;  // src: GUESS (medium) loop index
         do {
             Opaque_1401c3690_e* e = (Opaque_1401c3690_e*)((char**)dataHandler->unkD10)[i];  // src: GUESS (medium)
             if (e)
                 TESObjectCELL_InitItem((char*)e, buf.b);
             ++i;
-        } while (i < n16);
+        } while (i < entryCount);
     }
     if (((Struct_1401c3690_b*)buf.b)->unk08) {
         ScrapHeap_Deallocate(((Struct_1401c3690_b*)buf.b)->unk10, ((Struct_1401c3690_b*)buf.b)->unk08);

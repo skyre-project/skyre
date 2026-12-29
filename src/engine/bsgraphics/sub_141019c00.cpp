@@ -189,6 +189,7 @@ __forceinline __m128 Load3(const NiPoint3& p) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_141019c00(const float* origin, const float* dir, Struct_141019c00_pick* pick, Struct_141019c00_geom* geom) {
     const float dx = origin[0] - geom->unkA0;
     const float dy = origin[1] - geom->unkA4;
@@ -208,11 +209,11 @@ extern "C" bool sub_141019c00(const float* origin, const float* dir, Struct_1410
     lo[1] = oy * invScale;
     lo[2] = oz * invScale;
 
-    const float d1 = dir[1], d0 = dir[0], d2 = dir[2];
+    const float dirY = dir[1], dirX = dir[0], dirZ = dir[2];
     float ld[3];
-    float rz = (m12 * d1 + m02 * d0) + m22 * d2;
-    float ry = (m11 * d1 + m01 * d0) + m21 * d2;
-    float rx = (m10 * d1 + m00 * d0) + m20 * d2;
+    float rz = (m12 * dirY + m02 * dirX) + m22 * dirZ;
+    float ry = (m11 * dirY + m01 * dirX) + m21 * dirZ;
+    float rx = (m10 * dirY + m00 * dirX) + m20 * dirZ;
     ld[0] = rx * invScale;
     ld[1] = ry * invScale;
     ld[2] = rz * invScale;
@@ -260,35 +261,35 @@ extern "C" bool sub_141019c00(const float* origin, const float* dir, Struct_1410
 
     {
         const uint32_t triCount = geom->unk158;
-        NiPoint3 v0 = {0.0f, 0.0f, 0.0f};
-        NiPoint3 v1 = {0.0f, 0.0f, 0.0f};
-        NiPoint3 v2 = {0.0f, 0.0f, 0.0f};
+        NiPoint3 triFirst = {0.0f, 0.0f, 0.0f};
+        NiPoint3 triSecond = {0.0f, 0.0f, 0.0f};
+        NiPoint3 triThird = {0.0f, 0.0f, 0.0f};
 
         for (uint32_t i = 0; i < triCount; ++i) {
             const uint32_t b = i * 3;
-            const uint32_t i0 = tris[b];
-            const uint32_t i1 = tris[b + 1];
-            const uint32_t i2 = tris[b + 2];
+            const uint32_t indexFirst = tris[b];
+            const uint32_t indexSecond = tris[b + 1];
+            const uint32_t indexThird = tris[b + 2];
 
-            const size_t off0 = (uint32_t)(stride * i0);
+            const size_t off0 = (uint32_t)(stride * indexFirst);
             __m128 p = _mm_loadu_ps(&((const float*)verts)[off0]);
-            v0.x = _mm_cvtss_f32(p);
-            v0.y = _mm_cvtss_f32(_mm_shuffle_ps(p, p, 0x55));
-            v0.z = _mm_cvtss_f32(_mm_shuffle_ps(p, p, 0xAA));
-            const size_t off1 = (uint32_t)(stride * i1);
+            triFirst.x = _mm_cvtss_f32(p);
+            triFirst.y = _mm_cvtss_f32(_mm_shuffle_ps(p, p, 0x55));
+            triFirst.z = _mm_cvtss_f32(_mm_shuffle_ps(p, p, 0xAA));
+            const size_t off1 = (uint32_t)(stride * indexSecond);
             p = _mm_loadu_ps(&((const float*)verts)[off1]);
-            v1.x = _mm_cvtss_f32(p);
-            v1.y = _mm_cvtss_f32(_mm_shuffle_ps(p, p, 0x55));
-            v1.z = _mm_cvtss_f32(_mm_shuffle_ps(p, p, 0xAA));
-            const size_t off2 = (uint32_t)(stride * i2);
+            triSecond.x = _mm_cvtss_f32(p);
+            triSecond.y = _mm_cvtss_f32(_mm_shuffle_ps(p, p, 0x55));
+            triSecond.z = _mm_cvtss_f32(_mm_shuffle_ps(p, p, 0xAA));
+            const size_t off2 = (uint32_t)(stride * indexThird);
             p = _mm_loadu_ps(&((const float*)verts)[off2]);
-            v2.x = _mm_cvtss_f32(p);
-            v2.y = _mm_cvtss_f32(_mm_shuffle_ps(p, p, 0x55));
-            v2.z = _mm_cvtss_f32(_mm_shuffle_ps(p, p, 0xAA));
+            triThird.x = _mm_cvtss_f32(p);
+            triThird.y = _mm_cvtss_f32(_mm_shuffle_ps(p, p, 0x55));
+            triThird.z = _mm_cvtss_f32(_mm_shuffle_ps(p, p, 0xAA));
 
             NiPoint3 hp = {0.0f, 0.0f, 0.0f};
             float t, u, v;
-            if (!NiCollision_RayTriangleIntersect(lo, ld, &v0.x, &v1.x, &v2.x, pick->unk10, &hp.x, &t, &u, &v))
+            if (!NiCollision_RayTriangleIntersect(lo, ld, &triFirst.x, &triSecond.x, &triThird.x, pick->unk10, &hp.x, &t, &u, &v))
                 continue;
 
             hit = true;
@@ -328,30 +329,30 @@ extern "C" bool sub_141019c00(const float* origin, const float* dir, Struct_1410
             if (pick->unk49) {
                 float nx, ny, nz;
                 if (norms) {
-                    const __m128 w0 = _mm_set_ps1(1.0f - (u + v));
+                    const __m128 weightFirst = _mm_set_ps1(1.0f - (u + v));
                     const __m128 wu = _mm_set_ps1(u);
                     const __m128 wv = _mm_set_ps1(v);
 
-                    const uint32_t r0 = ((Struct_141019c00_norms*)(&((unsigned short*)norms)[off0]))->unk00;
-                    const float a0 = UnpackByte(r0, 0), a1 = UnpackByte(r0, 8), a2 = UnpackByte(r0, 16);
-                    const uint32_t r1 = ((Struct_141019c00_norms_b*)(&((unsigned short*)norms)[off1]))->unk00;
-                    const float b0 = UnpackByte(r1, 0), b1 = UnpackByte(r1, 8), b2 = UnpackByte(r1, 16);
-                    const uint32_t r2 = ((Struct_141019c00_norms_c*)(&((unsigned short*)norms)[off2]))->unk00;
-                    const float c0 = UnpackByte(r2, 0), c1 = UnpackByte(r2, 8), c2 = UnpackByte(r2, 16);
+                    const uint32_t packedFirst = ((Struct_141019c00_norms*)(&((unsigned short*)norms)[off0]))->unk00;
+                    const float firstNormalX = UnpackByte(packedFirst, 0), a1 = UnpackByte(packedFirst, 8), a2 = UnpackByte(packedFirst, 16);
+                    const uint32_t packedSecond = ((Struct_141019c00_norms_b*)(&((unsigned short*)norms)[off1]))->unk00;
+                    const float secondNormalX = UnpackByte(packedSecond, 0), b1 = UnpackByte(packedSecond, 8), b2 = UnpackByte(packedSecond, 16);
+                    const uint32_t packedThird = ((Struct_141019c00_norms_c*)(&((unsigned short*)norms)[off2]))->unk00;
+                    const float thirdNormalX = UnpackByte(packedThird, 0), c1 = UnpackByte(packedThird, 8), c2 = UnpackByte(packedThird, 16);
 
-                    NiPoint3 n0, n1, n2;
-                    Normalize(a0, a1, a2, n0);
-                    Normalize(b0, b1, b2, n1);
-                    Normalize(c0, c1, c2, n2);
+                    NiPoint3 firstNormal, n1, n2;
+                    Normalize(firstNormalX, a1, a2, firstNormal);
+                    Normalize(secondNormalX, b1, b2, n1);
+                    Normalize(thirdNormalX, c1, c2, n2);
 
-                    __m128 n = _mm_add_ps(_mm_add_ps(_mm_mul_ps(Load3(n1), wu), _mm_mul_ps(Load3(n0), w0)),
+                    __m128 n = _mm_add_ps(_mm_add_ps(_mm_mul_ps(Load3(n1), wu), _mm_mul_ps(Load3(firstNormal), weightFirst)),
                                           _mm_mul_ps(Load3(n2), wv));
                     nx = _mm_cvtss_f32(n);
                     ny = _mm_cvtss_f32(_mm_shuffle_ps(n, n, 0x55));
                     nz = _mm_cvtss_f32(_mm_shuffle_ps(n, n, 0xAA));
                 } else {
-                    const float e1x = v1.x - v0.x, e1y = v1.y - v0.y, e1z = v1.z - v0.z;
-                    const float e2x = v2.x - v0.x, e2y = v2.y - v0.y, e2z = v2.z - v0.z;
+                    const float e1x = triSecond.x - triFirst.x, e1y = triSecond.y - triFirst.y, e1z = triSecond.z - triFirst.z;
+                    const float e2x = triThird.x - triFirst.x, e2y = triThird.y - triFirst.y, e2z = triThird.z - triFirst.z;
                     nx = e2z * e1y - e2y * e1z;
                     ny = e2x * e1z - e2z * e1x;
                     nz = e2y * e1x - e2x * e1y;

@@ -47,9 +47,9 @@ struct Obj {
 }
 
 // sub_140f9e4d0  name: NiMeshParticleSystem::CopyMembers  // src: FO4_PDB (order: between 140f9e3d0 and 140f9e620; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 57, here 57)
-long long NiMeshParticleSystem::CopyMembers(NiMeshParticleSystem* dst /* src: GUESS (medium) */, NiCloningProcess* arg3 /* src: GUESS (low) */) {
+long long NiMeshParticleSystem::CopyMembers(NiMeshParticleSystem* dst /* src: GUESS (medium) */, NiCloningProcess* cloneContext /* src: GUESS (low) */) {
     SKD_FN(140f9e4d0);
-    NiParticleSystem_CopyMembers((NiParticleSystem*)this, dst, arg3);
+    NiParticleSystem_CopyMembers((NiParticleSystem*)this, dst, cloneContext);
     // time (+0x198) is copied as raw 32-bit bits, not as a float
     dst->time = this->time;
     // read as unsigned char, matching the flag byte at +0x19C (updateControllers)

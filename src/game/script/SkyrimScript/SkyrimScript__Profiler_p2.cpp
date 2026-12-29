@@ -485,32 +485,33 @@ void SkyrimScript__Profiler::Clear() {
 }
 
 // sub_1409c4590  name: SkyrimScript::Profiler::EvaluateStackMessage  // src: FO4_PDB (order: GameScript::Profiler::EvaluateStackMessage; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 855, here 1113)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409c4590: dispatch a script event to its registered handlers. Looks the event up in the three handler
-// tables of a1 (by numeric id a3, by name hash, by object id), building the packed argument block (sub_1409c49f0)
+// tables of a1 (by numeric id stackId, by name hash, by object id), building the packed argument block (sub_1409c49f0)
 // lazily the first time a handler is found, and invoking sub_140ffa1a0(handler, args, 0) for each.
-long long SkyrimScript__Profiler::DispatchEvent(long long a2, unsigned a3, int a4, void*** a5) {
+long long SkyrimScript__Profiler::DispatchEvent(long long eventName /* src: GUESS (medium) */, unsigned stackId /* src: GUESS (medium) */, int skipRemove /* src: GUESS (medium) */, void*** query /* src: GUESS (medium) */) {
     SKD_FN(1409c4590);
-    long long v36 = 0;
-    long long v9 = 0;
-    long long v8 = 0;
-    unsigned h47;
-    BSCRC32_CRC_4Bytes(&h47, a3);
-    void** v11 = (void**)a5;
+    long long message = 0;
+    long long formatted = 0;
+    long long vmHolder = 0;
+    unsigned stackHash;
+    BSCRC32_CRC_4Bytes(&stackHash, stackId);
+    void** v11 = (void**)query;
     char* tbl = (char*)this->stackLogs.entries;
     if (tbl) {
-        Bucket* b = (Bucket*)(tbl + 0x18ull * (h47 & (unsigned)((int)this->stackLogs.capacity - 1)));
+        Bucket* b = (Bucket*)(tbl + 0x18ull * (stackHash & (unsigned)((int)this->stackLogs.capacity - 1)));
         for (bool empty = (b->next == 0); !empty; empty = (b == (Bucket*)this->stackLogs.sentinel)) {
-            if (*(unsigned*)b == a3) {
+            if (*(unsigned*)b == stackId) {
                 long long handler = b->value;
                 if (handler) {
                     ArgBlock args;
-                    (**(void (***)(void*, void*))a5)(a5, &args);
-                    void* p8 = ((void* (*)(void*))((*a5)[3]))(a5);
-                    void* p7 = ((void* (*)(void*))((*a5)[2]))(a5);
-                    void* p6 = ((void* (*)(void*))((*a5)[1]))(a5);
-                    STEP(this->FormatDiagnosticString((const char*)a2, a3, a4, (unsigned*)&args, (const char**)p6, (const char**)p7, (const char**)p8, (char**)&v36));
-                    v9 = v36;
-                    STEP(BSLog_WriteEntry(handler, v36, 0));
+                    (**(void (***)(void*, void*))query)(query, &args);
+                    void* thirdText = ((void* (*)(void*))((*query)[3]))(query);
+                    void* secondText = ((void* (*)(void*))((*query)[2]))(query);
+                    void* firstText = ((void* (*)(void*))((*query)[1]))(query);
+                    STEP(this->FormatDiagnosticString((const char*)eventName, stackId, skipRemove, (unsigned*)&args, (const char**)firstText, (const char**)secondText, (const char**)thirdText, (char**)&message));
+                    formatted = message;
+                    STEP(BSLog_WriteEntry(handler, message, 0));
                 }
                 break;
             }
@@ -518,70 +519,70 @@ long long SkyrimScript__Profiler::DispatchEvent(long long a2, unsigned a3, int a
         }
     }
     if ((int)this->scriptLogs.capacity != (int)this->scriptLogs.free) {
-        long long v37;
-        unsigned h38;
-        void* nameSrc = ((void* (*)(void*))((*a5)[1]))(a5);
-        BSFixedString_ctor_b1040((void**)&v37, (void* const*)nameSrc);
-        BSCRC32_CRC_8Bytes(&h38, v37);
-        char* t2 = (char*)this->scriptLogs.entries;
-        if (t2) {
-            Bucket* b = (Bucket*)(t2 + 0x18ull * (h38 & (unsigned)((int)this->scriptLogs.capacity - 1)));
+        long long fixedName;
+        unsigned nameHash;
+        void* nameSrc = ((void* (*)(void*))((*query)[1]))(query);
+        BSFixedString_ctor_b1040((void**)&fixedName, (void* const*)nameSrc);
+        BSCRC32_CRC_8Bytes(&nameHash, fixedName);
+        char* scriptTable = (char*)this->scriptLogs.entries;
+        if (scriptTable) {
+            Bucket* b = (Bucket*)(scriptTable + 0x18ull * (nameHash & (unsigned)((int)this->scriptLogs.capacity - 1)));
             if (b->next) {
-                while (b->key != v37) {
+                while (b->key != fixedName) {
                     b = b->next;
                     if (b == (Bucket*)this->scriptLogs.sentinel)
                         goto done2;
                 }
-                long long v21 = b->value;
-                if (v21) {
-                    if (!v9) {
+                long long scriptHandler = b->value;
+                if (scriptHandler) {
+                    if (!formatted) {
                         ArgBlock args;
-                        (**(void (***)(void*, void*))a5)(a5, &args);
-                        void* p8 = ((void* (*)(void*))((*a5)[3]))(a5);
-                        void* p7 = ((void* (*)(void*))((*a5)[2]))(a5);
-                        STEP(this->FormatDiagnosticString((const char*)a2, a3, a4, (unsigned*)&args, (const char**)&v37, (const char**)p7, (const char**)p8, (char**)&v36));
-                        v9 = v36;
+                        (**(void (***)(void*, void*))query)(query, &args);
+                        void* thirdText = ((void* (*)(void*))((*query)[3]))(query);
+                        void* secondText = ((void* (*)(void*))((*query)[2]))(query);
+                        STEP(this->FormatDiagnosticString((const char*)eventName, stackId, skipRemove, (unsigned*)&args, (const char**)&fixedName, (const char**)secondText, (const char**)thirdText, (char**)&message));
+                        formatted = message;
                     }
-                    STEP(BSLog_WriteEntry(v21, v9, 0));
+                    STEP(BSLog_WriteEntry(scriptHandler, formatted, 0));
                 }
             }
         }
     done2:
-        BSFixedString_Release((clib::BSFixedString*)&v37);
+        BSFixedString_Release((clib::BSFixedString*)&fixedName);
     }
     s64 result = this->objectLogs.capacity;
     if ((int)result != (int)this->objectLogs.free) {
         ArgBlock args;
-        (**(void (***)(void*, void*))a5)(a5, &args);
-        long long** v41 = 0;
-        long long v25 = (long long)GameVM_pInstance->impl;
-        if (v25) {
-            v8 = v25;
-            _InterlockedIncrement((volatile long*)(v25 + 8));
-            v41 = (long long**)v25;
-            v9 = v36;
+        (**(void (***)(void*, void*))query)(query, &args);
+        long long** vmObject = 0;
+        long long vmImpl = (long long)GameVM_pInstance->impl;
+        if (vmImpl) {
+            vmHolder = vmImpl;
+            _InterlockedIncrement((volatile long*)(vmImpl + 8));
+            vmObject = (long long**)vmImpl;
+            formatted = message;
         }
-        BSScript__Object* v26 = (BSScript__Object*)*BSScript_Variable_AsObjectReference(&args);  // src: GUESS (confidence: low) (read off the code: v26 -> BSScript__Object)
-        if (v26) {
-            v26->IncRef();
-            long long v27 = (long long)v26->GetHandle();
-            unsigned h39;
-            BSCRC32_CRC_8Bytes(&h39, v27);
-            char* t3 = (char*)this->objectLogs.entries;
-            if (t3) {
-                Bucket* b = (Bucket*)(t3 + 0x18ull * (h39 & (unsigned)((int)this->objectLogs.capacity - 1)));
+        BSScript__Object* scriptObject = (BSScript__Object*)*BSScript_Variable_AsObjectReference(&args);  // src: GUESS (confidence: low) (read off the code: scriptObject -> BSScript__Object)
+        if (scriptObject) {
+            scriptObject->IncRef();
+            long long objectHandle = (long long)scriptObject->GetHandle();
+            unsigned objectHash;
+            BSCRC32_CRC_8Bytes(&objectHash, objectHandle);
+            char* objectTable = (char*)this->objectLogs.entries;
+            if (objectTable) {
+                Bucket* b = (Bucket*)(objectTable + 0x18ull * (objectHash & (unsigned)((int)this->objectLogs.capacity - 1)));
                 for (bool empty = (b->next == 0); !empty; empty = (b == (Bucket*)this->objectLogs.sentinel)) {
-                    if (b->key == v27) {
-                        long long v31 = b->value;
-                        if (v31) {
-                            if (!v9) {
-                                void* p8 = ((void* (*)(void*))((*a5)[3]))(a5);
-                                void* p7 = ((void* (*)(void*))((*a5)[2]))(a5);
-                                void* p6 = ((void* (*)(void*))((*a5)[1]))(a5);
-                                STEP(this->FormatDiagnosticString((const char*)a2, a3, a4, (unsigned*)&args, (const char**)p6, (const char**)p7, (const char**)p8, (char**)&v36));
-                                v9 = v36;
+                    if (b->key == objectHandle) {
+                        long long objectHandler = b->value;
+                        if (objectHandler) {
+                            if (!formatted) {
+                                void* thirdText = ((void* (*)(void*))((*query)[3]))(query);
+                                void* secondText = ((void* (*)(void*))((*query)[2]))(query);
+                                void* firstText = ((void* (*)(void*))((*query)[1]))(query);
+                                STEP(this->FormatDiagnosticString((const char*)eventName, stackId, skipRemove, (unsigned*)&args, (const char**)firstText, (const char**)secondText, (const char**)thirdText, (char**)&message));
+                                formatted = message;
                             }
-                            STEP(BSLog_WriteEntry(v31, v9, 0));
+                            STEP(BSLog_WriteEntry(objectHandler, formatted, 0));
                         }
                         break;
                     }
@@ -589,22 +590,22 @@ long long SkyrimScript__Profiler::DispatchEvent(long long a2, unsigned a3, int a
                 }
             }
         }
-        if (v26 && !v26->DecRef()) {
-            v26->Dtor();
+        if (scriptObject && !scriptObject->DecRef()) {
+            scriptObject->Dtor();
             ensurePool();
-            MemoryManager_Instance_cbuffer.Deallocate(v26, 0);
+            MemoryManager_Instance_cbuffer.Deallocate(scriptObject, 0);
         }
-        if (v8) {
-            if (_InterlockedExchangeAdd((volatile long*)(v8 + 8), -1) == 1)
-                ((PolymorphicObject*)v41)->DeletingDtor(1);
-            v9 = v36;
+        if (vmHolder) {
+            if (_InterlockedExchangeAdd((volatile long*)(vmHolder + 8), -1) == 1)
+                ((PolymorphicObject*)vmObject)->DeletingDtor(1);
+            formatted = message;
         }
         result = 0;
     }
-    if (v9) {
+    if (formatted) {
         ensurePool();
-        ScrapHeap* v35 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
-        v35->Deallocate(v9);
+        ScrapHeap* scrapHeap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+        scrapHeap->Deallocate(formatted);
         return 0;
     }
     return result;
@@ -774,6 +775,7 @@ void SkyrimScript__Profiler::ClearEntries_1409c5400() noexcept {
 }
 
 // sub_1409c33f0  name: SkyrimScript::Profiler::RegisterStackForProfile  // src: LE_MAP (?RegisterStackForProfile@Profiler@SkyrimScript@@QAEXI@Z, matched by unique string "%u:START:%u")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409c33f0: initializes per-stack profiling log and records start event
 void SkyrimScript__Profiler::RegisterStackForProfile(unsigned int formId /* src: GUESS (high) */) {
     SKD_FN(1409c33f0);
@@ -831,8 +833,8 @@ after_sanitize:
     unsigned long long objBits = (unsigned long long)obj;  // src: GUESS (medium) holds LogObj pointer for the logger call
     BSTScatterTable_InsertOrUpdate_c4d20((SkyrimScript__Profiler*)&self->unk18[0], &formId, &objBits);
 
-    long long t0 = BSTimer_GetHighPrecisionTime(&self->unkA0[0], 0);  // src: GUESS (medium) current high-res timer ticks
-    double diff = (double)(t0 - (long long)self->unkA8) / (double)g_fTimerTicksPerMs;  // src: GUESS (medium) elapsed time since last stamp
+    long long timestamp = BSTimer_GetHighPrecisionTime(&self->unkA0[0], 0);  // src: GUESS (medium) current high-res timer ticks
+    double diff = (double)(timestamp - (long long)self->unkA8) / (double)g_fTimerTicksPerMs;  // src: GUESS (medium) elapsed time since last stamp
     ((void (*)(void* t, int now))FrameTimer_Update)(&self->unkA0[0], (int)(long long)diff);
 
     char msg[0x1B];  // src: GUESS (high) filled by sprintf_s with the START event text
@@ -971,6 +973,7 @@ L24:
 }
 
 // sub_1409c3b60  name: SkyrimScript::Profiler::RegisterObjectForProfile  // src: LE_MAP (?RegisterObjectForProfile@Profiler@SkyrimScript@@QAEX_K@Z, matched by unique string "Obj_%s")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409c3b60: Papyrus object-table helper: for a script object handle a2 (not the VM's invalid handle),
 // takes the table lock, and if the handle has no entry in the table at this+0x78 builds a sanitized
 // "Obj_<name>" (alnum/underscore, max 0x24 chars) debug name, allocates a 0x58-byte bookkeeping object
@@ -1019,18 +1022,18 @@ void SkyrimScript__Profiler::RegisterObjectForProfile(long long handle /* src: G
   ScrapHeap* al = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
   char* debugName = (char*)al->Allocate(nameBufSize, 8); // src: GUESS (medium)
   crt_sprintf_s_18990(debugName, nameBufSize, "Obj_%s", name.s);
-  unsigned n2 = nameBufSize - 1;
+  unsigned nameLength = nameBufSize - 1;
   bool doLoop = true;
   if (nameBufSize - 1 < 0x24) {
     if (nameBufSize == 1)
       doLoop = false;
   } else {
     debugName[0x24] = 0;
-    n2 = 0x24;
+    nameLength = 0x24;
   }
   if (doLoop) {
     char* c = debugName;
-    u64 k = n2;
+    u64 k = nameLength;
     do {
       if (*c != 0x5f && !isalnum(*c))
         *c = 0x5f;

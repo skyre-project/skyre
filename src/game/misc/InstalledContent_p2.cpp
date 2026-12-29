@@ -301,6 +301,7 @@ void* InstalledContent::BSPlatform_AddNameValueEntry(const char* name /* src: GU
 }
 
 // sub_140608d30  name: InstalledContent::AddEntry  // src: GUESS (confidence: medium) (Calls InstalledContent::FindEntry on self; removes same-name entries from two lists, opens a TESFile)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140608d30: processes plugin/archive file list, opens stream if needed, updates arrays and notifies manager
 unsigned int InstalledContent::AddEntry(void* inputs__p, void* srcRec__p, char* extra /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
     SKD_FN(140608d30);
@@ -320,10 +321,10 @@ unsigned int InstalledContent::AddEntry(void* inputs__p, void* srcRec__p, char* 
 
     bool hasObj;
     {
-        TempRec tr1(srcRec);
-        Rec_140608d30 tr2;
-        Rec_140608d30* p2 = ((Rec_140608d30 * (*)(Rec_140608d30 * dst, const Rec_140608d30* src)) BSPlatform_ContentId_ContentId_Copy)(&tr2, &tr1.r);
-        Struct_14060a410* res = (Struct_14060a410*)this->FindEntry((char*)p2);
+        TempRec tempRecord(srcRec);
+        Rec_140608d30 contentIdCopy;
+        Rec_140608d30* contentIdPtr = ((Rec_140608d30 * (*)(Rec_140608d30 * dst, const Rec_140608d30* src)) BSPlatform_ContentId_ContentId_Copy)(&contentIdCopy, &tempRecord.r);
+        Struct_14060a410* res = (Struct_14060a410*)this->FindEntry((char*)contentIdPtr);
         hasObj = (res != 0);
     }
 

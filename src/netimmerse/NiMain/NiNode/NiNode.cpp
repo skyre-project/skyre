@@ -954,12 +954,12 @@ void NiNode::UpdateRigidDownwardPass(char* updateData /* src: GUESS (medium) */,
 // sub_140ee2b70  name: NiNode::UpdateTransformAndBounds  // src: COMMONLIB (vtable slot 0x31: void UpdateTransformAndBounds(NiUpdateData& a_data) override)
 // sub_140ee2b70 -- NiNode::UpdateWorldBound-with-child-update: runs the self vfn 0x180 when bit 2
 // of +0xf4 is set, then (unless bit 13 "fixed bound" is set) re-derives the world bound from the
-// children, calling each child's vfn 0x188(a2) first and merging non-empty bounds via sub_140efeca0.
-void NiNode::UpdateTransformAndBounds_140ee2b70(NiUpdateData* a2 /* src: GUESS (medium) update data passed down to children */) {
+// children, calling each child's vfn 0x188(updateData) first and merging non-empty bounds via sub_140efeca0.
+void NiNode::UpdateTransformAndBounds_140ee2b70(NiUpdateData* updateData /* src: GUESS (medium) update data passed down to children */) {
     SKD_FN(140ee2b70);
     uint32_t flags = this->flags;  // copy of NiNode::flags (bit 2 and bit 13 are tested)
     if ((flags >> 2) & 1) {
-        ((void (*)(void*, NiUpdateData*))(*(const NiAVObject_vtbl**)this)->UpdateWorldData)(this, a2);  // class: RECORDED (receiver seen in the original game)
+        ((void (*)(void*, NiUpdateData*))(*(const NiAVObject_vtbl**)this)->UpdateWorldData)(this, updateData);  // class: RECORDED (receiver seen in the original game)
         flags = this->flags;
     }
     unsigned childCount = this->children.freeIdx;  // src: GUESS (medium) number of child slots in use
@@ -973,7 +973,7 @@ void NiNode::UpdateTransformAndBounds_140ee2b70(NiUpdateData* a2 /* src: GUESS (
         for (u64 byteOff = 0;; byteOff += 8) {  // src: GUESS (confidence: low) (read off the code: byteOff -> u64)
             child = *(unsigned**)(byteOff + (char*)this->children.data);
             if (child) {
-                ((void (*)(void*, void*))(*(const NiAVObject_vtbl**)child)->UpdateTransformAndBounds)(child, a2);  // class: RECORDED (receiver seen in the original game)
+                ((void (*)(void*, void*))(*(const NiAVObject_vtbl**)child)->UpdateTransformAndBounds)(child, updateData);  // class: RECORDED (receiver seen in the original game)
                 if (child[0x3c])
                     break;
             }
@@ -994,7 +994,7 @@ void NiNode::UpdateTransformAndBounds_140ee2b70(NiUpdateData* a2 /* src: GUESS (
         do {
             Struct_140ee2b70_sibling* sibling = (Struct_140ee2b70_sibling*)*(char**)(byteOff + (char*)this->children.data);  // src: GUESS (medium) current child
             if (sibling) {
-                ((void (*)(void*, void*))(*(const NiAVObject_vtbl**)sibling)->UpdateTransformAndBounds)(sibling, a2);  // class: RECORDED (receiver seen in the original game)
+                ((void (*)(void*, void*))(*(const NiAVObject_vtbl**)sibling)->UpdateTransformAndBounds)(sibling, updateData);  // class: RECORDED (receiver seen in the original game)
                 if (!((this->flags >> 13) & 1)) {
                     if (sibling->unkF0)
                         NiBound_Merge(&this->worldBound, &sibling->unkE4);

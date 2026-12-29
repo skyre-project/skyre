@@ -289,20 +289,21 @@ void TESReactionForm::SaveGame(char* apSaveGameBuffer /* name src: FO4_PDB */) {
 }
 
 // sub_1401f0130  name: TESReactionForm::ModReaction  // src: FO4_PDB (?ModReaction@TESReactionForm@@QEAAXPEAVTESForm@@H@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.7, 8.8 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1401f0130: update item count in list, adding or removing entry as needed
-void TESReactionForm::ModReaction(void* a2, int a3) {
+void TESReactionForm::ModReaction(void* modTarget /* src: GUESS (medium) */, int modDelta /* src: GUESS (medium) */) {
     SKD_FN(1401f0130);
-    Struct_1401f0130_a1_2* a1 = (Struct_1401f0130_a1_2*)this;
+    Struct_1401f0130_a1_2* modHolder = (Struct_1401f0130_a1_2*)this;
     TagScope_1401f0130 tag(0x65);
-    if (!a2 || !a3)
+    if (!modTarget || !modDelta)
         return;
 
-    ListNode_1401f0130* head = (ListNode_1401f0130*)a1->unk08;
+    ListNode_1401f0130* head = (ListNode_1401f0130*)modHolder->unk08;
     ListNode_1401f0130* cur = head;
     Entry* found = nullptr;
     if (head) {
         while (cur->item) {
-            if (cur->item->item == a2) {
+            if (cur->item->item == modTarget) {
                 found = cur->item;
                 break;
             }
@@ -316,8 +317,8 @@ void TESReactionForm::ModReaction(void* a2, int a3) {
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         Entry* e = (Entry*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
-        e->item = a2;
-        e->count = a3;
+        e->item = modTarget;
+        e->count = modDelta;
         for (ListNode_1401f0130* i = head->next; i; i = i->next)
             head = i;
         if (head->item) {
@@ -328,11 +329,11 @@ void TESReactionForm::ModReaction(void* a2, int a3) {
         return;
     }
 
-    found->count += a3;
+    found->count += modDelta;
     if (found->count != 0)
         return;
 
-    ListNode_1401f0130* nextHead = (ListNode_1401f0130*)(((Struct_1401f0130_a1_3*)a1)->unk10);
+    ListNode_1401f0130* nextHead = (ListNode_1401f0130*)(((Struct_1401f0130_a1_3*)modHolder)->unk10);
     if (!nextHead && !head->item) {
         operator_delete_sized((__int64)found);
         return;
@@ -355,7 +356,7 @@ void TESReactionForm::ModReaction(void* a2, int a3) {
     }
     if (n == head) {
         if (nextHead) {
-            (((Struct_1401f0130_a1_3*)a1)->unk10) = nextHead->next;
+            (((Struct_1401f0130_a1_3*)modHolder)->unk10) = nextHead->next;
             head->item = nextHead->item;
             nextHead->next = nullptr;
             delete nextHead;

@@ -231,76 +231,77 @@ void BGSLargeRefData::AddOverlapData(unsigned int formId /* src: GUESS (high) */
 }
 
 // sub_140290b50  name: BGSLargeRefData::ClearAllOverlapData  // src: FO4_PDB (?ClearAllOverlapData@BGSLargeRefData@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 13.4, gap 6.5)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140290b50: clears two hash tables (freeing 4-byte entries) and deallocates a third table's buffer under TLS alloc tag 0x6B.
 void BGSLargeRefData::ClearAllOverlapData() {
     SKD_FN(140290b50);
     Struct_140290b50_self* self = (Struct_140290b50_self*)this;
     TagScope tag(0x6B);
 
-    Entry24* e1 = (Entry24*)self->unk88;
-    uint32_t c1;
-    if (e1) {
-        c1 = self->unk6C;
-        if (c1) {
-            uint64_t* p = &e1->sentinel;
+    Entry24* firstTable = (Entry24*)self->unk88;
+    uint32_t firstCount;
+    if (firstTable) {
+        firstCount = self->unk6C;
+        if (firstCount) {
+            uint64_t* p = &firstTable->sentinel;
             do {
-                --c1;
+                --firstCount;
                 if (*p) {
                     operator_delete_sized((void*)RECORD_OF(HashTableSlot, next, p)->value, 4);
                     *p = 0;
                 }
                 p += 3;
-            } while (c1);
-            c1 = self->unk6C;
+            } while (firstCount);
+            firstCount = self->unk6C;
         }
     } else {
         self->unk6C = 0;
-        c1 = 0;
+        firstCount = 0;
     }
-    self->unk70 = c1;
-    self->unk74 = c1;
+    self->unk70 = firstCount;
+    self->unk74 = firstCount;
 
-    Entry24* e2 = (Entry24*)self->unk28;
-    uint32_t c2;
-    if (e2) {
-        c2 = self->unk0C;
-        if (c2) {
-            uint64_t* p = &e2->sentinel;
+    Entry24* secondTable = (Entry24*)self->unk28;
+    uint32_t secondCount;
+    if (secondTable) {
+        secondCount = self->unk0C;
+        if (secondCount) {
+            uint64_t* p = &secondTable->sentinel;
             do {
-                --c2;
+                --secondCount;
                 if (*p) {
                     operator_delete_sized((void*)RECORD_OF(HashTableSlot, next, p)->value, 4);
                     *p = 0;
                 }
                 p += 3;
-            } while (c2);
-            c2 = self->unk0C;
+            } while (secondCount);
+            secondCount = self->unk0C;
         }
     } else {
         self->unk0C = 0;
-        c2 = 0;
+        secondCount = 0;
     }
-    self->unk10 = c2;
-    self->unk14 = c2;
+    self->unk10 = secondCount;
+    self->unk14 = secondCount;
 
-    Entry16* e3 = (Entry16*)self->unk58;
-    if (e3) {
-        uint32_t c3 = self->unk3C;
-        if (c3) {
+    Entry16* thirdTable = (Entry16*)self->unk58;
+    if (thirdTable) {
+        uint32_t thirdCount = self->unk3C;
+        if (thirdCount) {
             do {
-                --c3;
-                if (e3->sentinel) {
-                    BSTScatterTable_NoOpFunctor(e3, &e3->k1);
-                    e3->sentinel = 0;
+                --thirdCount;
+                if (thirdTable->sentinel) {
+                    BSTScatterTable_NoOpFunctor(thirdTable, &thirdTable->k1);
+                    thirdTable->sentinel = 0;
                 }
-                ++e3;
-            } while (c3);
-            e3 = (Entry16*)self->unk58;
+                ++thirdTable;
+            } while (thirdCount);
+            thirdTable = (Entry16*)self->unk58;
         }
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(e3, false);
+        MemoryManager_Instance_cbuffer.Deallocate(thirdTable, false);
         self->unk58 = nullptr;
     }
     self->unk3C = 0;

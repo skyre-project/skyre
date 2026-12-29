@@ -118,20 +118,21 @@ NiMemStream* NiMemStream::DeletingDtor(unsigned int flags /* src: GUESS (medium)
 }
 
 // sub_14156aab0  name: NiMemStream::set_endian_swap  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x5 of NiBinaryStream; the name our header has for it from CommonLib; LE: SetEndianSwap)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Selects read/write callback function pointers on an object based on a boolean flag.
 void NiMemStream::set_endian_swap(bool flag) {
     SKD_FN(14156aab0);
-    Opaque_14156aab0_fn1* fn1;
-    Opaque_14156aab0_fn2* fn2;
+    Opaque_14156aab0_fn1* readCallback;
+    Opaque_14156aab0_fn2* writeCallback;
     if (flag) {
-        fn1 = (Opaque_14156aab0_fn1*)(&sub_14156a7d0);
-        fn2 = (Opaque_14156aab0_fn2*)(&sub_14156a860);
+        readCallback = (Opaque_14156aab0_fn1*)(&sub_14156a7d0);
+        writeCallback = (Opaque_14156aab0_fn2*)(&sub_14156a860);
     } else {
-        fn1 = (Opaque_14156aab0_fn1*)(&NiMemStream_Read);
-        fn2 = (Opaque_14156aab0_fn2*)(&NiGrowableBuffer_Write_Thunk);
+        readCallback = (Opaque_14156aab0_fn1*)(&NiMemStream_Read);
+        writeCallback = (Opaque_14156aab0_fn2*)(&NiGrowableBuffer_Write_Thunk);
     }
-    ((void**)this)[2] = fn1;
-    ((void**)this)[3] = fn2;
+    ((void**)this)[2] = readCallback;
+    ((void**)this)[3] = writeCallback;
 }
 
 // sub_14156aaf0  name: NiMemStream::DoRead  // src: FO4_PDB (?DoRead@NiMemStream@@EEAA_KPEAX_K@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 6.2 above the next one)
@@ -204,10 +205,11 @@ unsigned NiMemStream::WriteAndSwap(NiMemStream* handle /* src: GUESS (low) */, c
 }
 
 // sub_14156aa90  name: NiMemStream::Str  // src: FO4_PDB (NiMemStream::Str; confidence: medium; stands at the same place in 1 paired function; size 1.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 char* NiMemStream::Str() {
     SKD_FN(14156aa90);
     char* a = (char*)this;
-    char* t1 = *(char**)(a + 0x20);
+    char* textPtr = *(char**)(a + 0x20);
     *(unsigned char*)(a + 0x35) = 0x1u;
-    return t1;
+    return textPtr;
 }

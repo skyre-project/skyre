@@ -35,6 +35,7 @@ extern "C" void* MemoryManager_Deallocate_de6a0(char* mm, void* p, int flags);  
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140811300(Table* self) {
     unsigned oldCap = self->capacity;  // src: GUESS (medium)
     Node* old = self->buckets;  // src: GUESS (medium)
@@ -89,9 +90,9 @@ extern "C" void* sub_140811300(Table* self) {
                             } while (!slot);
                             self->freeCount = free - 1;
                         }
-                        unsigned h2;  // src: GUESS (medium)
-                        BSCRC32_CRC_8Bytes(&h2, home->key);
-                        Node* main = &buckets[h2 & (self->capacity - 1)];  // src: GUESS (medium)
+                        unsigned homeHash;  // src: GUESS (medium)
+                        BSCRC32_CRC_8Bytes(&homeHash, home->key);
+                        Node* main = &buckets[homeHash & (self->capacity - 1)];  // src: GUESS (medium)
                         if (home == main) {
                             if (slot) {
                                 *slot = *walk;

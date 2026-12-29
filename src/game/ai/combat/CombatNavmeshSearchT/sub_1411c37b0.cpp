@@ -116,6 +116,7 @@ inline void nudge(float* p /* src: GUESS (high) */, long long nav /* src: GUESS 
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1411c37b0(Struct_1411c37b0_query* query /* src: GUESS (medium) */, long long unused2 /* src: GUESS (high) */, long long unused3 /* src: GUESS (high) */, Struct_1411c37b0_startState* outState /* src: GUESS (high) */) {
     Struct_1411c37b0_startState* startState = query->unk00;  // src: GUESS (high)
     long long startNav = startState->unk00;  // src: GUESS (high)
@@ -174,13 +175,13 @@ extern "C" long long sub_1411c37b0(Struct_1411c37b0_query* query /* src: GUESS (
                 break;
             reached = 1;
             if (edgeRec) {
-                V3 e0 = {0, 0, 0};  // src: GUESS (medium)
-                V3 e1 = {0, 0, 0};  // src: GUESS (medium)
-                reached = BSNavmesh_GetEdgeVertices_df7f0(nextState.nav, nextState.tri, nextState.c, &e0, &e1);  // src: GUESS (low)
+                V3 edgeStart = {0, 0, 0};  // src: GUESS (medium)
+                V3 edgeEnd = {0, 0, 0};  // src: GUESS (medium)
+                reached = BSNavmesh_GetEdgeVertices_df7f0(nextState.nav, nextState.tri, nextState.c, &edgeStart, &edgeEnd);  // src: GUESS (low)
                 if (!reached)
                     goto LABEL_29;
                 tParam = 0.5f;
-                BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(&e0, &e1, cur, tgt, &tParam);
+                BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(&edgeStart, &edgeEnd, cur, tgt, &tParam);
                 float t = tParam;  // src: GUESS (medium)
                 if (tParam > 1.0f) {
                     t = 1.0f;
@@ -189,11 +190,11 @@ extern "C" long long sub_1411c37b0(Struct_1411c37b0_query* query /* src: GUESS (
                     t = 0.0f;
                     tParam = t;
                 }
-                cur[0] = ((e1.x - e0.x) * t) + e0.x;
-                cur[1] = ((e1.y - e0.y) * t) + e0.y;
-                cur[2] = ((e1.z - e0.z) * t) + e0.z;
+                cur[0] = ((edgeEnd.x - edgeStart.x) * t) + edgeStart.x;
+                cur[1] = ((edgeEnd.y - edgeStart.y) * t) + edgeStart.y;
+                cur[2] = ((edgeEnd.z - edgeStart.z) * t) + edgeStart.z;
                 nudge(cur, nextState.nav, nextState.tri);
-                if (((tgt[1] - cur[1]) * (e1.x - e0.x)) - ((tgt[0] - cur[0]) * (e1.y - e0.y)) <= 0.0f) {
+                if (((tgt[1] - cur[1]) * (edgeEnd.x - edgeStart.x)) - ((tgt[0] - cur[0]) * (edgeEnd.y - edgeStart.y)) <= 0.0f) {
                     tgt[0] = cur[0];
                     tgt[1] = cur[1];
                     tgt[2] = cur[2];

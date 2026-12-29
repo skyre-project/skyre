@@ -123,6 +123,7 @@ ExtraReflectedRefs* ExtraReflectedRefs::Destruct_14017d7f0(char flags /* src: GU
 }
 
 // sub_140183280  name: ExtraReflectedRefs::Copy  // src: FO4_PDB (order: between 140183090 and 140183650; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 346, here 347)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140183280 -- when dst and src are the same extra-data type, clear dst's int
 // array and append all of src's elements into it (growing as needed). TagScope(0x61) + nested.
 void ExtraReflectedRefs::Copy(long long* src /* src: GUESS (medium) */) {
@@ -154,10 +155,10 @@ void ExtraReflectedRefs::Copy(long long* src /* src: GUESS (medium) */) {
             u64 i = 0;  // src: GUESS (medium)
             do {
                 unsigned* srcItems = (unsigned*)src[2];  // src: GUESS (low) [retyped srcItems -> unsigned*: GUESS (confidence: low), read off the code]
-                AllocFunctorH fn2;
-                fn2.vtbl = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-                fn2.arr = data;
-                unsigned slot = BSTArrayBase_AddUninitialized(&dst->unk20, &fn2, (int)dst->unk18, 4);  // src: GUESS (low)
+                AllocFunctorH addFunctor;
+                addFunctor.vtbl = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+                addFunctor.arr = data;
+                unsigned slot = BSTArrayBase_AddUninitialized(&dst->unk20, &addFunctor, (int)dst->unk18, 4);  // src: GUESS (low)
                 if (slot != 0xffffffff)
                     *(unsigned*)(*data + (unsigned long long)slot * 4) = srcItems[i];
                 unsigned nextI = (unsigned)i + 1;  // src: GUESS (low)
@@ -182,6 +183,7 @@ void ExtraReflectedRefs::ClearReferenceData() {
 }
 
 // sub_1401835f0  name: ExtraReflectedRefs::IsNotEqual  // src: COMMONLIB (vtable slot 0x2: virtual bool IsNotEqual(const BSExtraData* a_rhs) const override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1401835f0: returns true if two 32-bit element arrays (data at +0x10, count at +0x20) differ
 bool ExtraReflectedRefs::IsNotEqual(BSExtraData* rhs) {
     SKD_FN(1401835f0);
@@ -189,10 +191,10 @@ bool ExtraReflectedRefs::IsNotEqual(BSExtraData* rhs) {
     if (count != *(const uint32_t*)((const char*)rhs + 0x20))
         return true;
 
-    const uint32_t* p1 = (const uint32_t* const)this->refs.data;
-    const uint32_t* p2 = *(const uint32_t* const*)((const char*)rhs + 0x10);
+    const uint32_t* lhsIds = (const uint32_t* const)this->refs.data;
+    const uint32_t* rhsIds = *(const uint32_t* const*)((const char*)rhs + 0x10);
     for (uint32_t i = 0; i < count; ++i) {
-        if (p1[i] != p2[i])
+        if (lhsIds[i] != rhsIds[i])
             return true;
     }
     return false;

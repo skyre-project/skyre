@@ -92,6 +92,7 @@ struct VariantGuard {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_140a3dbc0(unsigned long long* out /* src: GUESS (medium) (returned, zeroed first) */,
                                              Opaque_140a3dbc0_ctx* ctx /* src: GUESS (low) (null-checked gate) */,
                                              void** owner /* src: GUESS (medium) (vtable object for lookups) */) {
@@ -107,14 +108,14 @@ extern "C" unsigned long long* sub_140a3dbc0(unsigned long long* out /* src: GUE
 
     Struct_140a3dbc0_key* key;  // src: GUESS (medium) (resolved handle, 0 when invalid)
     {
-        RefGuard g1;
-        bool ok = ((BSScript__IVirtualMachine*)owner)->GetScriptObjectType2(0xE, &g1.p);
-        RefObj* p1 = g1.p;
+        RefGuard keyHolder;
+        bool ok = ((BSScript__IVirtualMachine*)owner)->GetScriptObjectType2(0xE, &keyHolder.p);
+        RefObj* keyObject = keyHolder.p;
         if (ok) {
             uintptr_t tmp = 0;
-            if (p1) {
-                key = (Struct_140a3dbc0_key*)p1;
-                tmp = (uintptr_t)p1;
+            if (keyObject) {
+                key = (Struct_140a3dbc0_key*)keyObject;
+                tmp = (uintptr_t)keyObject;
             } else {
                 *(unsigned int*)&tmp = 1;
                 key = (Struct_140a3dbc0_key*)tmp;
@@ -132,8 +133,8 @@ extern "C" unsigned long long* sub_140a3dbc0(unsigned long long* out /* src: GUE
 
     RecGuard rec;
     void* mgr1 = (*(void* (**)(void*))((char*)*owner + 0x168))(owner);
-    void* t1 = (void*)((BSScript__IObjectHandlePolicy*)mgr1)->GetHandleForObject(0xE, ctx);
-    bool found = ((BSScript__IVirtualMachine*)owner)->FindBoundObject((uint64_t)t1, (const char*)(*(uintptr_t*)&key->unk08), &rec.p);
+    void* ctxHandle = (void*)((BSScript__IObjectHandlePolicy*)mgr1)->GetHandleForObject(0xE, ctx);
+    bool found = ((BSScript__IVirtualMachine*)owner)->FindBoundObject((uint64_t)ctxHandle, (const char*)(*(uintptr_t*)&key->unk08), &rec.p);
 
     if (!found) {
         if (!((BSScript__IVirtualMachine*)owner)->CreateObject2((void*)&key->unk08, (void*)&rec.p))
@@ -144,18 +145,18 @@ extern "C" unsigned long long* sub_140a3dbc0(unsigned long long* out /* src: GUE
         void** mgr2 = (void**)(*(void* (**)(void*))((char*)*owner + 0x168))(owner);
         unsigned int code = 0;
         {
-            RefGuard g2;
-            RefObj* p2 = (RefObj*)((Struct_140a3dbc0_p*)rec.p)->unk08;
-            if (p2) {
-                _InterlockedIncrement(&p2->rc);
-                g2.p = p2;
+            RefGuard boundHolder;
+            RefObj* boundObject = (RefObj*)((Struct_140a3dbc0_p*)rec.p)->unk08;
+            if (boundObject) {
+                _InterlockedIncrement(&boundObject->rc);
+                boundHolder.p = boundObject;
             }
-            if (((BSScript__IVirtualMachine*)owner)->GetTypeIDForScriptObject((void*)&p2->unk08, (void*)&code)) {
-                void* t2 = (*(void* (**)(void*, unsigned int, void*))((char*)*mgr2 + 0x20))(mgr2, 0xE, ctx);
-                if ((*(bool (**)(void*, unsigned int, void*))((char*)*mgr2 + 0x8))(mgr2, code, t2) ||
-                    t2 == (*(void* (**)(void*))((char*)*mgr2 + 0x18))(mgr2)) {
+            if (((BSScript__IVirtualMachine*)owner)->GetTypeIDForScriptObject((void*)&boundObject->unk08, (void*)&code)) {
+                void* typeHandle = (*(void* (**)(void*, unsigned int, void*))((char*)*mgr2 + 0x20))(mgr2, 0xE, ctx);
+                if ((*(bool (**)(void*, unsigned int, void*))((char*)*mgr2 + 0x8))(mgr2, code, typeHandle) ||
+                    typeHandle == (*(void* (**)(void*))((char*)*mgr2 + 0x18))(mgr2)) {
                     BSScript__ObjectBindPolicy* sub = (BSScript__ObjectBindPolicy*)(*(char* (**)(void*))((char*)*owner + 0x178))(owner);
-                    sub->BindObject(&rec.p, t2);
+                    sub->BindObject(&rec.p, typeHandle);
                 }
             }
         }

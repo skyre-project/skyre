@@ -268,10 +268,10 @@ struct OstreamGuard {
 
 // sub_1410b6f30  name: bhkConstraintChain::~bhkConstraintChain  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkConstraintChain, by order between named slots)
 // sub_1410b6f30: scalar deleting destructor (dtor; if (flags & 1) sized delete(this, 0x20)); returns this
-bhkConstraintChain* bhkConstraintChain::DeletingDtor(unsigned int a2) {
+bhkConstraintChain* bhkConstraintChain::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1410b6f30);
     this->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x20);
     return this;
 }
@@ -309,7 +309,7 @@ void bhkConstraintChain::LinkObject(NiStream* stream /* src: GUESS (high) */) {
 
 // sub_1410ecd50  name: bhkConstraintChain::RegisterStreamables  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1a of NiObject; 107 of 109 other sourced functions in this slot have the name)
 // sub_1410ecd50: iterate this->[+0x10] child array calling vslot 0xD0, then tail-call sub_141091700.
-__int64 bhkConstraintChain::Update(NiStream* a2 /* src: GUESS (low) */) {
+__int64 bhkConstraintChain::Update(NiStream* stream /* src: GUESS (low) */) {
     SKD_FN(1410ecd50);
     Struct_1410ecd50_owner* owner = (Struct_1410ecd50_owner*)this->referencedObject;  // src: GUESS (low)
     int i = 0;  // src: GUESS (medium)
@@ -319,12 +319,12 @@ __int64 bhkConstraintChain::Update(NiStream* a2 /* src: GUESS (low) */) {
             Struct_1410ecd50_child* child = (Struct_1410ecd50_child*)*(char**)(owner->unk70 + offset);  // src: GUESS (medium)
             if (child)
                 child = (Struct_1410ecd50_child*)child->unk18;
-            (*(void (**)(void*, __int64))(*(char**)child + 0xD0))(child, (__int64)a2);
+            (*(void (**)(void*, __int64))(*(char**)child + 0xD0))(child, (__int64)stream);
             ++i;
             offset += 8;
         } while (i < owner->unk78);
     }
-    return bhkConstraint_RegisterStreamables(this, (__int64)a2);
+    return bhkConstraint_RegisterStreamables(this, (__int64)stream);
 }
 
 // sub_1410ecdf0  name: bhkConstraintChain::IsEqual  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1c of NiObject; 169 of 171 other sourced functions in this slot have the name)

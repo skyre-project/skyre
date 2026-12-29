@@ -117,6 +117,7 @@ extern "C" char DAT_141ae3f28[];
 extern "C" char DAT_141ae3ee8[];
 
 // sub_1412ea910  name: bnet::Mods::MediaImageDownload  // src: GUESS (confidence: medium) (builds a URL/method request block, starts an async download with a completion callback, and the exis)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412ea910: initiates a bnet::Mods::MediaImageDownload async request
 __int64 BSPlatform__BSMarketplaceImage::MediaImageDownload(uint64_t payload /* src: GUESS (low) */, uint64_t payloadSize /* src: GUESS (low) */, void* doneCallback__p) {
     SKD_FN(1412ea910);
@@ -130,11 +131,11 @@ __int64 BSPlatform__BSMarketplaceImage::MediaImageDownload(uint64_t payload /* s
         req.bufSize = 0;
         *(uint32_t*)&req.f38 = 0;
 
-        const char* s0 = (const char*)((uint64_t*)this)[6];  // src: GUESS (medium) URL string
+        const char* baseUrl = (const char*)((uint64_t*)this)[6];  // src: GUESS (medium) URL string
         const char* def = &str_Empty_19;  // src: GUESS (low) empty-string fallback
-        req.url = s0 ? s0 : def;
-        const char* s1 = (const char*)((uint64_t*)this)[8];  // src: GUESS (medium) method string
-        req.method = s1 ? s1 : def;
+        req.url = baseUrl ? baseUrl : def;
+        const char* methodName = (const char*)((uint64_t*)this)[8];  // src: GUESS (medium) method string
+        req.method = methodName ? methodName : def;
         req.f20 = *(uint32_t*)((char*)this + 0x10);
         req.f24 = *(uint32_t*)((char*)this + 0x14);
         req.f28 = 1;

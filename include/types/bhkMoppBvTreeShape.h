@@ -125,14 +125,14 @@ struct bhkMoppBvTreeShape : public bhkBvTreeShape {
     SKD_METHOD void LoadWithEndianSwap(NiStream* ctx /* src: GUESS (low) */); // sub_1410b26f0
     SKD_METHOD void* DeletingDtor_1410b29a0(long long flags /* src: GUESS (medium) */); // sub_1410b29a0
     SKD_METHOD void* CreateAndAttach(void* extra /* src: GUESS (low) */); // sub_1410b29e0
-    SKD_METHOD long long CopyMembers(bhkMoppBvTreeShape* arg2 /* src: GUESS (low) */, char* other /* src: GUESS (medium) */);     // sub_1410b2af0
+    SKD_METHOD long long CopyMembers(bhkMoppBvTreeShape* destShape /* src: GUESS (low) */, char* other /* src: GUESS (medium) */);     // sub_1410b2af0
     SKD_METHOD bhkSerializable* GetOrCreateMoppInfo(bool* isNewInfo /* src: GUESS (medium) */); // sub_1410b2b60
     __declspec(noinline) void KillCinfo(bool freeBlock /* src: GUESS (high) */);         // sub_1410b2cb0
     SKD_METHOD long long Init(void* input /* src: GUESS (medium) */);           // sub_1410b2d60
     SKD_METHOD int LoadCInfo_1410b2f90(NiStream* stream /* src: GUESS (high) */);  // sub_1410b2f90
     __declspec(noinline) void PostInit(bhkMoppBvTreeShape* self /* src: GUESS (medium) */);           // sub_1410b31c0
     __declspec(noinline) bhkMoppBvTreeShape* DeletingDtor_1410b34b0(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept; // sub_1410b34b0
-    SKD_METHOD bhkMoppBvTreeShape* Construct(void* a2, char a3);           // sub_1410b2870
+    SKD_METHOD bhkMoppBvTreeShape* Construct(void* sourceData /* src: GUESS (medium) */, char buildFlag /* src: GUESS (medium) */);           // sub_1410b2870
     SKD_METHOD void Init_1410b30e0(void* ctx__p, bool flag /* src: GUESS (low) */); // sub_1410b30e0
     SKD_METHOD void Destruct_1402b4e20();               // sub_1402b4e20
     static SKD_METHOD bhkMoppBvTreeShape* Create();     // sub_1410b2780

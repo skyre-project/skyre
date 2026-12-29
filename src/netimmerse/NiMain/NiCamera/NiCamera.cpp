@@ -574,6 +574,7 @@ NiCamera* NiCamera::Construct() {
 }
 
 // sub_140ef0050  name: NiCamera::WindowPointToRay  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ef0050: NiCamera - map a pixel (x, y) in a w*h viewport to a world-space ray.
 // Writes the ray origin to a5 and the ray direction (or ortho point) to a4; false if outside the frustum.
 bool NiCamera::WindowPointToRay(int x /* src: GUESS (high) */, int y /* src: GUESS (high) */, float* outB /* src: GUESS (medium) */, float* outA /* src: GUESS (medium) */, float width /* src: GUESS (high) */, float height /* src: GUESS (high) */) {
@@ -593,23 +594,23 @@ bool NiCamera::WindowPointToRay(int x /* src: GUESS (high) */, int y /* src: GUE
         outA[1] = this->world.rotate.entry[1][0];
         outA[2] = this->world.rotate.entry[2][0];
         NiPoint3_Unitize(outA);
-        float p0 = v * this->world.rotate.entry[0][1] + this->world.rotate.entry[0][2] * u;  // src: GUESS (low)
-        float p1 = v * this->world.rotate.entry[1][1] + this->world.rotate.entry[1][2] * u;  // src: GUESS (low)
-        float p2 = v * this->world.rotate.entry[2][1] + this->world.rotate.entry[2][2] * u;  // src: GUESS (low)
-        outB[0] = p0 + this->world.translate.x;
-        outB[1] = p1 + this->world.translate.y;
-        outB[2] = p2 + this->world.translate.z;
+        float offsetX = v * this->world.rotate.entry[0][1] + this->world.rotate.entry[0][2] * u;  // src: GUESS (low)
+        float offsetY = v * this->world.rotate.entry[1][1] + this->world.rotate.entry[1][2] * u;  // src: GUESS (low)
+        float offsetZ = v * this->world.rotate.entry[2][1] + this->world.rotate.entry[2][2] * u;  // src: GUESS (low)
+        outB[0] = offsetX + this->world.translate.x;
+        outB[1] = offsetY + this->world.translate.y;
+        outB[2] = offsetZ + this->world.translate.z;
         return true;
     }
-    float q0 = v * this->world.rotate.entry[0][1] + this->world.rotate.entry[0][2] * u;  // src: GUESS (low)
-    float q1 = v * this->world.rotate.entry[1][1] + this->world.rotate.entry[1][2] * u;  // src: GUESS (low)
-    float q2 = v * this->world.rotate.entry[2][1] + this->world.rotate.entry[2][2] * u;  // src: GUESS (low)
-    outA[0] = q0;
-    outA[1] = q1;
-    outA[2] = q2;
-    outA[1] = this->world.rotate.entry[1][0] + q1;
-    outA[0] = q0 + this->world.rotate.entry[0][0];
-    outA[2] = this->world.rotate.entry[2][0] + q2;
+    float partialX = v * this->world.rotate.entry[0][1] + this->world.rotate.entry[0][2] * u;  // src: GUESS (low)
+    float partialY = v * this->world.rotate.entry[1][1] + this->world.rotate.entry[1][2] * u;  // src: GUESS (low)
+    float partialZ = v * this->world.rotate.entry[2][1] + this->world.rotate.entry[2][2] * u;  // src: GUESS (low)
+    outA[0] = partialX;
+    outA[1] = partialY;
+    outA[2] = partialZ;
+    outA[1] = this->world.rotate.entry[1][0] + partialY;
+    outA[0] = partialX + this->world.rotate.entry[0][0];
+    outA[2] = this->world.rotate.entry[2][0] + partialZ;
     NiPoint3_Unitize(outA);
     ((Struct_140ef0050_outB*)outB)->unk00 = *(int*)&this->world.translate.x;
     ((Struct_140ef0050_outB*)outB)->unk04 = *(int*)&this->world.translate.y;

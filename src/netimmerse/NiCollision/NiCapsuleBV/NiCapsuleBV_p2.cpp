@@ -96,13 +96,13 @@ bool NiCapsuleBV::CapsuleSphereFindIntersect(float scale /* src: GUESS (low) */,
 // sub_140f39350  name: NiCapsuleBV::CapsuleCapsuleFindIntersect  // src: FO4_PDB (NiCapsuleBV::CapsuleCapsuleFindIntersect, callerprop (fixpoint) sim 0.73)
 // Reconstructed sub_140f39350: builds a 104-byte helper object, derives vector outputs, returns success flag.
 // static
-unsigned char NiCapsuleBV::CapsuleCapsuleFindIntersect(float p1 /* src: GUESS (low) */, NiCapsuleBV* ctx /* src: GUESS (low) */, void* inA__p, NiCapsuleBV* ptrArg /* src: GUESS (low) */, void* inB__p, float* outFloat /* src: GUESS (medium) */, unsigned int* outVec /* src: GUESS (medium) */, char wantDir /* src: GUESS (medium) */, float* outDir /* src: GUESS (medium) */, float* outDirNeg /* src: GUESS (medium) */) {
+unsigned char NiCapsuleBV::CapsuleCapsuleFindIntersect(float maxDistance /* src: GUESS (low) */, NiCapsuleBV* ctx /* src: GUESS (low) */, void* inA__p, NiCapsuleBV* ptrArg /* src: GUESS (low) */, void* inB__p, float* outFloat /* src: GUESS (medium) */, unsigned int* outVec /* src: GUESS (medium) */, char wantDir /* src: GUESS (medium) */, float* outDir /* src: GUESS (medium) */, float* outDirNeg /* src: GUESS (medium) */) {
     SKD_FN(140f39350);
     Opaque_140f39350_inA* inA /* src: GUESS (low) */ = (Opaque_140f39350_inA*)inA__p;
     Opaque_140f39350_inB* inB /* src: GUESS (low) */ = (Opaque_140f39350_inB*)inB__p;
     unsigned char result;  // src: GUESS (high)
     Obj o;  // src: GUESS (medium) temp 104-byte helper object, destroyed on return
-    NiCapsuleCapsuleIntersector_ctor((NiCapsuleCapsuleIntersector*)o.d, ctx, ptrArg, p1, *(float*)kFloat_0p001, *(float*)kFloat_0p0001, 0x20);
+    NiCapsuleCapsuleIntersector_ctor((NiCapsuleCapsuleIntersector*)o.d, ctx, ptrArg, maxDistance, *(float*)kFloat_0p001, *(float*)kFloat_0p0001, 0x20);
     NiIntersector_Find((NiIntersector*)o.d, inA, inB);
     *outFloat = NiIntersector_GetContactTime((NiIntersector*)o.d);
     if (NiIntersector_GetIntersectionType((NiIntersector*)o.d) == 3 || NiIntersector_GetIntersectionType((NiIntersector*)o.d) == 2) {

@@ -285,17 +285,17 @@ MovementPathManagerAgentLoadedAreaMonitor* MovementPathManagerAgentLoadedAreaMon
 }
 
 // sub_141227a00  name: MovementPathManagerAgentLoadedAreaMonitor::SaveGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0xb of MovementAgent; the LE vtable of the class has the same number of slots and this function there; 13 of 13 other sourced functions in this slot have the name)
-// sub_141227a00: tail-calls virtual slot +0x68 on a2 with (a2, (char*)a1 + 0x28)
-int64_t MovementPathManagerAgentLoadedAreaMonitor::SaveGame_141227a00(PathingStreamSaveGame* a2) {
+// sub_141227a00: tail-calls virtual slot +0x68 on writer with (writer, (char*)a1 + 0x28)
+int64_t MovementPathManagerAgentLoadedAreaMonitor::SaveGame_141227a00(PathingStreamSaveGame* writer /* src: GUESS (high) */) {
     SKD_FN(141227a00);
-    return ((int64_t (*)(void*, void*))(*(PathingStreamSaveGame_vtbl**)(a2))->DoWritePathingSolution)(a2, &this->unk28);
+    return ((int64_t (*)(void*, void*))(*(PathingStreamSaveGame_vtbl**)(writer))->DoWritePathingSolution)(writer, &this->unk28);
 }
 
 // sub_141227a20  name: MovementPathManagerAgentLoadedAreaMonitor::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0xc of MovementAgent; the LE vtable of the class has the same number of slots and this function there; 13 of 13 other sourced functions in this slot have the name)
-// Forwards (a2, (char*)a1 + 0x28) to virtual function +0x70 on a2.
-int64_t MovementPathManagerAgentLoadedAreaMonitor::LoadGame_141227a20(PathingStreamLoadGame* a2) {
+// Forwards (reader, (char*)a1 + 0x28) to virtual function +0x70 on reader.
+int64_t MovementPathManagerAgentLoadedAreaMonitor::LoadGame_141227a20(PathingStreamLoadGame* reader /* src: GUESS (high) */) {
     SKD_FN(141227a20);
-    return ((int64_t (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(a2))->DoReadPathingSolution)(a2, &this->unk28);
+    return ((int64_t (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoReadPathingSolution)(reader, &this->unk28);
 }
 
 // sub_141227650  name: MovementPathManagerAgentLoadedAreaMonitor::GetLoadedAreaName  // src: GUESS (confidence: medium) (function-local static BSFixedString "Loaded Area Monitor")

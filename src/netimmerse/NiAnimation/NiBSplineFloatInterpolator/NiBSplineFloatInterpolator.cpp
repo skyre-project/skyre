@@ -179,37 +179,37 @@ NiBSplineFloatInterpolator* NiBSplineFloatInterpolator::Construct_140f7a700(floa
 // sub_140f7a750: float-keyed slot lookup/update; conditionally calls sub_140f77110 then writes out-param.
 // 2nd parameter is the normalised time in xmm1: (x - start) / (end - start), start/end at +0x18/+0x1c
 // body: MUDCRAB (gamebryo/nianimation/NiBSplineFloatInterpolator_f7a750.cpp)
-bool NiBSplineFloatInterpolator::Update(float x /* src: GUESS (medium) */, void* a3, unsigned* a4 /* src: GUESS (medium) */) {
+bool NiBSplineFloatInterpolator::Update(float x /* src: GUESS (medium) */, void* a3, unsigned* outBits /* src: GUESS (medium) */) {
     SKD_FN(140f7a750);
     if (x == this->lastTime) {
-        *a4 = *(unsigned*)&this->floatValue;
+        *outBits = *(unsigned*)&this->floatValue;
         return true;
     }
     if (this->floatCPHandle != 0xFFFF) {
         float normalised = (x - this->startTime) / (this->endTime - this->startTime);
         NiBSplineData_GetValueDegree3(this->splineData, normalised, &this->floatValue, 1u, (void*)this->basisData, this->floatCPHandle);
     }
-    *a4 = *(unsigned*)&this->floatValue;
+    *outBits = *(unsigned*)&this->floatValue;
     this->lastTime = x;
     return true;
 }
 
 // sub_140f7a890  name: NiBSplineFloatInterpolator::GetChannelPosed  // src: FNV_XBOX_PDB (vtable slot 0x3d of NiBSplineFloatInterpolator, by order between named slots)
-// sub_140f7a890: if a2==0, returns (vfunc[0x1d0](this,0)==0); else false.
-bool NiBSplineFloatInterpolator::GetChannelPosed(short a2) {
+// sub_140f7a890: if channelIndex==0, returns (vfunc[0x1d0](this,0)==0); else false.
+bool NiBSplineFloatInterpolator::GetChannelPosed(short channelIndex /* src: GUESS (medium) */) {
     SKD_FN(140f7a890);
     bool result = false;
-    if (!a2)
+    if (!channelIndex)
         return ((int (*)(void*, int))(*(const NiBSplineFloatInterpolator_vtbl**)this)->GetControlPointCount)(this, 0) == 0;
     return result;
 }
 
 // sub_140f7a9b0  name: NiBSplineFloatInterpolator::~NiBSplineFloatInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiBSplineFloatInterpolator, by order between named slots)
 // sub_140f7a9b0: scalar deleting destructor (base dtor, conditional free of 0x38-byte object, return this)
-NiBSplineFloatInterpolator* NiBSplineFloatInterpolator::DeletingDtor(unsigned int a2) {
+NiBSplineFloatInterpolator* NiBSplineFloatInterpolator::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140f7a9b0);
     this->NiBSplineInterpolator::Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x38);
     return this;
 }

@@ -85,21 +85,22 @@ __forceinline float NearEdge1(const Frame& f, float pointPlusExtent1, float poin
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140f44e10(const Box* box /* src: GUESS (high) */, int axis0 /* src: GUESS (high) */, int axis1 /* src: GUESS (high) */,
                               int axis2 /* src: GUESS (high) */, float* point /* src: GUESS (high) */, const float* direction /* src: GUESS (high) */,
                               const float* pointMinusExtent /* src: GUESS (high) */, float* t /* src: GUESS (high) */, float* sqrDistance /* src: GUESS (high) */) {
     const Frame f = {box->extent, point, direction, pointMinusExtent, axis0, axis1, axis2};
     const float pointPlusExtent1 = box->extent[axis1] + point[axis1];  // src: GUESS (high)
     const float pointPlusExtent2 = box->extent[axis2] + point[axis2];  // src: GUESS (high)
-    const float d0 = direction[axis0];
+    const float dirAxis = direction[axis0];
     const float pointMinusExtent0 = pointMinusExtent[axis0];
-    const bool beside1 = pointPlusExtent1 * d0 < pointMinusExtent0 * direction[axis1];  // src: GUESS (medium)
-    const bool beside2 = d0 * pointPlusExtent2 < pointMinusExtent0 * direction[axis2];  // src: GUESS (medium)
+    const bool beside1 = pointPlusExtent1 * dirAxis < pointMinusExtent0 * direction[axis1];  // src: GUESS (medium)
+    const bool beside2 = dirAxis * pointPlusExtent2 < pointMinusExtent0 * direction[axis2];  // src: GUESS (medium)
 
     if (!beside1 && !beside2) {
         // the line meets the face itself
         point[axis0] = box->extent[axis0];
-        const float inverse = 1.0f / d0;
+        const float inverse = 1.0f / dirAxis;
         point[axis1] = point[axis1] - pointMinusExtent0 * direction[axis1] * inverse;
         point[axis2] = point[axis2] - pointMinusExtent0 * direction[axis2] * inverse;
         *t = -(inverse * pointMinusExtent0);
@@ -113,8 +114,8 @@ extern "C" void sub_140f44e10(const Box* box /* src: GUESS (high) */, int axis0 
         *t = NearEdge2(f, pointPlusExtent1, pointPlusExtent2, sqrDistance, false);
         return;
     }
-    const float lengthSquared = d0 * d0 + direction[axis2] * direction[axis2];
-    const float along1 = pointPlusExtent1 * lengthSquared - (pointPlusExtent2 * direction[axis2] + d0 * pointMinusExtent0) * direction[axis1];
+    const float lengthSquared = dirAxis * dirAxis + direction[axis2] * direction[axis2];
+    const float along1 = pointPlusExtent1 * lengthSquared - (pointPlusExtent2 * direction[axis2] + dirAxis * pointMinusExtent0) * direction[axis1];
     if (along1 >= 0.0f)
         *t = NearEdge1(f, pointPlusExtent1, pointPlusExtent2, sqrDistance);
     else

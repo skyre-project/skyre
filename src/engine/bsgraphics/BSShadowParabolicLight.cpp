@@ -560,6 +560,7 @@ void* BSShadowParabolicLight::Construct(unsigned char extraMaps /* src: GUESS (m
 }
 
 // sub_141588590  name: BSShadowParabolicLight::UpdateCamerasI  // src: LE_MAP (?UpdateCamerasI@BSShadowParabolicLight@@UAE_NPBVNiCamera@@@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: BSShadowParabolicLight::UpdateCamera)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_141588590: per-light visibility update. Latches the light's world transform into its
 // shadow-camera nodes (+0x148 -> +0x40, and for the 2-face case +0x130 with the mirrored basis),
 // publishes the render-target slot, then culls the light's bounding sphere against the camera
@@ -589,19 +590,19 @@ unsigned int BSShadowParabolicLight::UpdateCamerasI(NiCamera* viewCamera) {
                 shadowCam1->unk70 = *(int*)&srcLight2->world.translate.y;
                 shadowCam1->unk74 = *(int*)&srcLight2->world.translate.z;
                 NiLight* srcLight3 = this->light;  // src: GUESS (low)
-                Block16 m0 = (*(Block16*)&srcLight3->world.rotate.entry[0][0]);
-                Block16 m1 = (*(Block16*)&srcLight3->world.rotate.entry[1][1]);
+                Block16 rotRowA = (*(Block16*)&srcLight3->world.rotate.entry[0][0]);
+                Block16 rotRowB = (*(Block16*)&srcLight3->world.rotate.entry[1][1]);
                 int unk68 = *(int*)&srcLight3->world.rotate.entry[2][2];  // src: GUESS (low)
-                Block16 o0, o1;
-                o0.f[0] = m0.f[0];
-                o0.f[1] = -m0.f[1];
-                o0.f[2] = m0.f[2];
-                o0.f[3] = m0.f[3];
-                (*(Block16*)&shadowCam1->unk48) = o0;
-                o1.f[0] = -m1.f[0];
-                o1.f[1] = m1.f[1];
-                o1.f[2] = m1.f[2];
-                o1.f[3] = -m1.f[3];
+                Block16 mirrorRowA, o1;
+                mirrorRowA.f[0] = rotRowA.f[0];
+                mirrorRowA.f[1] = -rotRowA.f[1];
+                mirrorRowA.f[2] = rotRowA.f[2];
+                mirrorRowA.f[3] = rotRowA.f[3];
+                (*(Block16*)&shadowCam1->unk48) = mirrorRowA;
+                o1.f[0] = -rotRowB.f[0];
+                o1.f[1] = rotRowB.f[1];
+                o1.f[2] = rotRowB.f[2];
+                o1.f[3] = -rotRowB.f[3];
                 (*(Block16*)&shadowCam1->unk58) = o1;
                 shadowCam1->unk68 = unk68;
                 s64 ownerNull2 = 0;  // src: GUESS (low)
@@ -637,8 +638,8 @@ unsigned int BSShadowParabolicLight::UpdateCamerasI(NiCamera* viewCamera) {
             float dy = lightPos->world.translate.y - camPos->world.translate.y;
             float dx = lightPos->world.translate.x - camPos->world.translate.x;
             float r = lightPos->radius.x;
-            float d2 = ((dx * dx) + (dy * dy)) + (dz * dz);
-            float val = (d2 - (r * r)) * camPos->lodAdjust;
+            float distSquared = ((dx * dx) + (dy * dy)) + (dz * dz);
+            float val = (distSquared - (r * r)) * camPos->lodAdjust;
             if (*(char*)&this->lodFade && val >= BSShadowLight_fFadeDistanceSquared) {
                 lodValue = 0.0f;
                 this->frustrumCull = 0xFF;

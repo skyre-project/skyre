@@ -851,6 +851,7 @@ extern "C" unsigned int* CreateRefHandle(void*, TESObjectREFR*);  // 14017e640
 extern "C" void BGSPackageDataList_RemapInterruptData(void*, unsigned int, unsigned int, void*);  // 14044c3e0
 
 // sub_1406e67c0  name: AIProcess::Update  // src: LE_MAP (?Update@AIProcess@@QAEXPAVActor@@@Z, matched within its source file (tools: small pool), confidence: medium: score 17.9, gap 7.0)
+// locals: src: GUESS (confidence: low) (named from their use)
 // 2026-11-16 fix: a virtual call written `(*(R (**)(A))(slot value))(..)` cast the slot VALUE to a pointer-to-function-
 // pointer and dereferenced it once more (call [[vtbl+8N]]); now the slot's address (&slot).
 // retail: the handle-object release is call [rax+8].
@@ -886,8 +887,8 @@ void AIProcess::Update(Actor* actor) {
         if (rbx) {
             actor->SetPosition((unsigned*)&rbx->data.location.x, true);
             void* rdi = rbx->parentCell;
-            TESWorldSpace* r8 = rbx->GetWorldSpace();
-            actor->MoveRefToNewSpace((long long*)rdi, (long long*)r8);
+            TESWorldSpace* worldSpace = rbx->GetWorldSpace();
+            actor->MoveRefToNewSpace((long long*)rdi, (long long*)worldSpace);
         }
         actor->Resurrect(true, true);
         AIProcess_ClearAll3DUpdateFlags(this);
@@ -926,12 +927,12 @@ void AIProcess::Update(Actor* actor) {
         return;
     }
 
-    const float m1 = -1.0f;
+    const float negOne = -1.0f;
     TESPackage* old = this->currentPackage.package;
     TESPackage* cur = old;
-    TESObjectREFR* h1 = 0;  // [rbp-0x59]  handle at this+0x114
-    Struct_1406e67c0_a8* a8 = 0;  // [rbp-0x49]  handle at this+0x118
-    Struct_1406e67c0_b0* b0 = 0;  // [rbp-0x51]  extra counted ref to a8 (case 0)
+    TESObjectREFR* targetRef = 0;  // [rbp-0x59]  handle at this+0x114
+    Struct_1406e67c0_a8* arrestRef = 0;  // [rbp-0x49]  handle at this+0x118
+    Struct_1406e67c0_b0* arrestCopy = 0;  // [rbp-0x51]  extra counted ref to arrestRef (case 0)
     char bufA[12], bufB[12], bufC[12];
     unsigned char force = 0;
     unsigned char flag6f;
@@ -960,11 +961,11 @@ void AIProcess::Update(Actor* actor) {
     if (!cur || (int)cur->procedureType == -1 || ((((Struct_1406e67c0_cur_2*)cur)->unk22) & 1)) goto tail;
 
     AIProcess_ResetTarget(this, actor);
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->arrestTarget, (char**)&a8);
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (char**)&h1);
-    if (!h1) {
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->arrestTarget, (char**)&arrestRef);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (char**)&targetRef);
+    if (!targetRef) {
         this->SetTargetForPackage(actor);
-        BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (char**)&h1);
+        BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (char**)&targetRef);
     }
     if (AIProcess_CanProcessPackage(this, actor, cur)) {
         pk = (int)cur->procedureType;
@@ -973,16 +974,16 @@ void AIProcess::Update(Actor* actor) {
         if ((unsigned)sel <= 0x36) {
             switch (sel) {
             case 0: {
-                if (a8) {
-                    _InterlockedIncrement((volatile long*)&a8->unk28);
-                    b0 = (Struct_1406e67c0_b0*)a8;
+                if (arrestRef) {
+                    _InterlockedIncrement((volatile long*)&arrestRef->unk28);
+                    arrestCopy = (Struct_1406e67c0_b0*)arrestRef;
                 }
-                if (((unsigned char (*)(void*, void*, long long, float, unsigned char))(*(const TESPackage_vtbl**)cur)->IsActorAtLocation)(cur, actor, 0, m1, 0)) {
-                    if ((b0 && (char*)b0->unk40 == pXMarkerHeading) ||
+                if (((unsigned char (*)(void*, void*, long long, float, unsigned char))(*(const TESPackage_vtbl**)cur)->IsActorAtLocation)(cur, actor, 0, negOne, 0)) {
+                    if ((arrestCopy && (char*)arrestCopy->unk40 == pXMarkerHeading) ||
                         (cur->packLoc && PackageLocation_GetLocType((char*)cur->packLoc) == 3)) {
                         float v;
-                        if (b0)
-                            v = b0->unk50;
+                        if (arrestCopy)
+                            v = arrestCopy->unk50;
                         else
                             v = ((float* (*)(void*, void*))(*(const Actor_vtbl**)actor)->GetStartingAngle)(actor, bufC)[2];
                         actor->SetHeading(v);
@@ -993,15 +994,15 @@ void AIProcess::Update(Actor* actor) {
                     TESWorldSpace* a = (TESWorldSpace*)TESPackage_GetLocationWorld(cur, actor);
                     TESObjectCELL* b = (TESObjectCELL*)TESPackage_GetLocationCell(cur, actor);
                     unsigned* c = TESPackage_GetLocationCoord(cur, bufA, actor);
-                    if (!Actor_SetPathfindingGoal_a57e0(actor, c, b, a, m1, 0)) break;
+                    if (!Actor_SetPathfindingGoal_a57e0(actor, c, b, a, negOne, 0)) break;
                 }
                 if ((int)actor->Actor::GetProcessLevel() != 3) break;
-                if (!((unsigned char (*)(void*, void*, long long, float, unsigned char))(*(const TESPackage_vtbl**)cur)->IsActorAtLocation)(cur, actor, 0, m1, 0)) break;
+                if (!((unsigned char (*)(void*, void*, long long, float, unsigned char))(*(const TESPackage_vtbl**)cur)->IsActorAtLocation)(cur, actor, 0, negOne, 0)) break;
                 this->AddToProcedureIndexRunning(actor, 1);
-                if ((b0 && (char*)b0->unk40 == pXMarkerHeading) ||
+                if ((arrestCopy && (char*)arrestCopy->unk40 == pXMarkerHeading) ||
                     (cur->packLoc && PackageLocation_GetLocType((char*)cur->packLoc) == 3)) {
-                    if (b0)
-                        actor->SetHeading(b0->unk50);
+                    if (arrestCopy)
+                        actor->SetHeading(arrestCopy->unk50);
                     else
                         actor->SetHeading(((float* (*)(void*, void*))(*(const Actor_vtbl**)actor)->GetStartingAngle)(actor, bufB)[2]);
                 }
@@ -1023,8 +1024,8 @@ void AIProcess::Update(Actor* actor) {
             case 9: this->ProcessFlee(actor); break;
             case 0xb: actor->EndInterruptPackage(0); break;
             case 0xc:
-                if (!h1) goto doE9b70_1;
-                if ((h1->formFlags >> 5) & 1) goto doE9b70_1;
+                if (!targetRef) goto doE9b70_1;
+                if ((targetRef->formFlags >> 5) & 1) goto doE9b70_1;
                 if ((((Struct_1406e67c0_cur_2*)cur)->unk22) & 1) {
                     if (PlayerCharacter_IsPlayerFollower(g_pPlayer, actor)) break;
                     int lim = iNumberActorsAllowedToFollowPlayer;
@@ -1036,7 +1037,7 @@ void AIProcess::Update(Actor* actor) {
                     if (t == 0x1c) break;
                     if (t == 1) {
                         float r = (float)(int)PackageTarget_GetTargValue((char*)cur->packTarg);
-                        float d = actor->GetDistanceSqFromReference(h1, false, false);
+                        float d = actor->GetDistanceSqFromReference(targetRef, false, false);
                         r = r * r;
                         if (d > r) break;
                         goto doE9b70_1;
@@ -1052,9 +1053,9 @@ void AIProcess::Update(Actor* actor) {
                     this->ProcessPursue_Low(actor, 0);
                 break;
             case 0x10:
-                if (!h1) goto doE9b70_1;
-                if ((char*)h1 == g_pPlayer) goto doE9b70_1;
-                if (h1->formType != 0x3e) goto doE9b70_1;
+                if (!targetRef) goto doE9b70_1;
+                if ((char*)targetRef == g_pPlayer) goto doE9b70_1;
+                if (targetRef->formType != 0x3e) goto doE9b70_1;
                 this->CreateFollowforEscort(actor, cur);
                 goto doE9b70_1;
             case 0x19: this->ProcessNotify(actor); break;
@@ -1068,14 +1069,14 @@ void AIProcess::Update(Actor* actor) {
             case 0x2e: AIProcess_ProcessGuard(this, actor); break;
             case 0x30: {
                 char* held = 0;
-                if (h1) {
-                    TESObjectREFR* p = (TESObjectREFR*)((h1->formType == 0x3e) ? (char*)h1 : 0);
+                if (targetRef) {
+                    TESObjectREFR* p = (TESObjectREFR*)((targetRef->formType == 0x3e) ? (char*)targetRef : 0);
                     if (p) {
                         _InterlockedIncrement((volatile long*)(int*)&p->_refCount);
                         held = (char*)p;
                         bool run = true;
                         if (TESPackage_GetPackageSecondLocation((char*)cur)) {
-                            if (!cur->IsActorAtSecondLocation((Actor*)p, actor, false, m1, true)) run = false;
+                            if (!cur->IsActorAtSecondLocation((Actor*)p, actor, false, negOne, true)) run = false;
                         }
                         if (run) AIProcess_ProcessActivate_Low(this, actor, 1);
                     }
@@ -1098,9 +1099,9 @@ doE9b70_1:
 
 postSwitch:
     if (Actor_GetCurrentProcessType(actor) == 3 && this->currentPackage.package) {
-        long long pk2 = (int)this->currentPackage.package->procedureType;
+        long long pkgTypeRow = (int)this->currentPackage.package->procedureType;
         int idx2 = this->GetProcedureIndexRunning();
-        if (PTR_DAT_1420b7dc0[pk2][idx2] == 0x36) {
+        if (PTR_DAT_1420b7dc0[pkgTypeRow][idx2] == 0x36) {
             unsigned char fl = this->lowProcessFlags;
             if (!(fl & 0x20)) {
                 this->PackageDone(actor, this->currentPackage.package);
@@ -1110,18 +1111,18 @@ postSwitch:
             this->lowProcessFlags = fl;
             TESPackage* pkg = this->currentPackage.package;
             if (pkg && (int)pkg->procedureType == 0 &&
-                !((unsigned char (*)(void*, void*, long long, float, unsigned char))(*(const TESPackage_vtbl**)pkg)->IsActorAtLocation)(pkg, actor, 0, m1, 0)) {
+                !((unsigned char (*)(void*, void*, long long, float, unsigned char))(*(const TESPackage_vtbl**)pkg)->IsActorAtLocation)(pkg, actor, 0, negOne, 0)) {
                 this->AddToProcedureIndexRunning(actor, -1);
-                releaseRef((char*)h1);
-                releaseRef((char*)a8);
-                releaseRef((char*)b0);
+                releaseRef((char*)targetRef);
+                releaseRef((char*)arrestRef);
+                releaseRef((char*)arrestCopy);
                 _InterlockedDecrement((long*)&cur->refCount);
                 return;
             }
             if (this->currentPackage.package && TESPackage_GetOncePerDay((char*)this->currentPackage.package)) {
-                TESPackage* p2 = this->currentPackage.package;
+                TESPackage* nextPkg = this->currentPackage.package;
                 TESObjectCELL* b = (TESObjectCELL*)Calendar_GetDay(Calendar_pInstance);
-                Actor_SetRunOnceExtraPackage(actor, p2, (unsigned long long)b);
+                Actor_SetRunOnceExtraPackage(actor, nextPkg, (unsigned long long)b);
             }
             if (this->currentPackage.package && TESPackage_GetIsCreated((char*)this->currentPackage.package)) actor->EndInterruptPackage(0);
             if (this->acquireObject) operator_delete_sized(this->acquireObject, 0x28);
@@ -1184,9 +1185,9 @@ postSwitch:
             }
         }
     }
-    releaseRef((char*)h1);
-    releaseRef((char*)a8);
-    releaseRef((char*)b0);
+    releaseRef((char*)targetRef);
+    releaseRef((char*)arrestRef);
+    releaseRef((char*)arrestCopy);
 
 tail:
     if (Actor_IsWaitingOnPath(actor) && !flag6f) {
@@ -1494,83 +1495,84 @@ void AIProcess::SetIdleLingerFlag(char flag /* src: GUESS (medium) */) {
 }
 
 // sub_1406ed650  name: AIProcess::ProcessActivate_Low  // src: FO4_PDB (order: between 1406ecc80 and 1406edb00; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1226, here 1185)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1406ed650: AI procedure handler checking target distance, combat state, and package action execution
-bool AIProcess::ProcessActivate_Low(Actor* a2, bool a3) {
+bool AIProcess::ProcessActivate_Low(Actor* subjectActor /* src: GUESS (low) */, bool doActivate /* src: GUESS (low) */) {
     SKD_FN(1406ed650);
     AIProcess* const self_ = this;
-    TESPackage* v6 = self_->currentPackage.package;
-    RefGuard v33((unsigned*)&this->target);
-    TESObjectREFR* v8 = (TESObjectREFR*)v33.p;
-    if (!v8 || (v8->formFlags & 0x20) != 0) {
-        self_->SetTargetForPackage(a2);
-        BSPointerHandleManagerInterface_GetSmartPointer(&this->target, &v33.p);
-        v8 = (TESObjectREFR*)v33.p;
+    TESPackage* pkg = self_->currentPackage.package;
+    RefGuard targetGuard((unsigned*)&this->target);
+    TESObjectREFR* targetRef = (TESObjectREFR*)targetGuard.p;
+    if (!targetRef || (targetRef->formFlags & 0x20) != 0) {
+        self_->SetTargetForPackage(subjectActor);
+        BSPointerHandleManagerInterface_GetSmartPointer(&this->target, &targetGuard.p);
+        targetRef = (TESObjectREFR*)targetGuard.p;
     }
-    if (!v8) {
-        if (!a3) {
+    if (!targetRef) {
+        if (!doActivate) {
             return false;
         }
-        self_->AddToProcedureIndexRunning(a2, 2);
+        self_->AddToProcedureIndexRunning(subjectActor, 2);
         return false;
     }
 
-    char* v9 = (char*)v6->packTarg;
-    if (!PackageTarget_GetTargType(v9) || PackageTarget_GetTargType(v9) == 3) {
+    char* packTargPtr = (char*)pkg->packTarg;
+    if (!PackageTarget_GetTargType(packTargPtr) || PackageTarget_GetTargType(packTargPtr) == 3) {
         self_->numberItemsActivate = 0;
     }
 
-    if (v6->packData.packType == 9) {
+    if (pkg->packData.packType == 9) {
         typedef bool (*VFunc1D8)(char*, char*, int, float, bool);
-        VFunc1D8 fn1d8 = *(VFunc1D8*)(*(uintptr_t*)v6 + 0x1D8);
-        if (!fn1d8((char*)v6, (char*)a2, 0, kFloat_300, false)) {
-            self_->AddToProcedureIndexRunning(a2, -2);
+        VFunc1D8 fn1d8 = *(VFunc1D8*)(*(uintptr_t*)pkg + 0x1D8);
+        if (!fn1d8((char*)pkg, (char*)subjectActor, 0, kFloat_300, false)) {
+            self_->AddToProcedureIndexRunning(subjectActor, -2);
         }
     }
 
-    float v10 = TESPackage_GetPackageRadiusActorToRefTarget((long long)self_->currentPackage.package, (long long*)a2, 0, 0);
-    if (a2->GetDistanceSqFromReference(v8, false, false) > (v10 * v10) && !a2->IsPathing()) {
-        int v12 = Actor_GetCurrentProcessType(a2);
-        if (!Actor_RefreshEquippedActorValueCharge_a58b0(a2, v8, kFloat_Neg1, nullptr)) {
+    float packRadius = TESPackage_GetPackageRadiusActorToRefTarget((long long)self_->currentPackage.package, (long long*)subjectActor, 0, 0);
+    if (subjectActor->GetDistanceSqFromReference(targetRef, false, false) > (packRadius * packRadius) && !subjectActor->IsPathing()) {
+        int processType = Actor_GetCurrentProcessType(subjectActor);
+        if (!Actor_RefreshEquippedActorValueCharge_a58b0(subjectActor, targetRef, kFloat_Neg1, nullptr)) {
             return false;
         }
-        if (Actor_GetCurrentProcessType(a2) != v12) {
+        if (Actor_GetCurrentProcessType(subjectActor) != processType) {
             return true;
         }
     }
 
     typedef bool (*VFunc1E8)(char*, char*, int);
-    if (!v6->IsActorAtRefTarget(a2, 0)) {
+    if (!pkg->IsActorAtRefTarget(subjectActor, 0)) {
         return false;
     }
 
-    if (a3) {
-        Opaque_1406ed650_v32* v32 = nullptr;
-        int v17 = 1;
-        bool v18 = false;
-        unsigned* v19 = (unsigned*)self_->acquireObject;
-        if (v19) {
-            RefGuard v34(v19);
-            Struct_1406ed650_v20* v20 = (Struct_1406ed650_v20*)v34.p;
+    if (doActivate) {
+        Opaque_1406ed650_v32* slotData = nullptr;
+        int slotCount = 1;
+        bool slotDone = false;
+        unsigned* acquireHandle = (unsigned*)self_->acquireObject;
+        if (acquireHandle) {
+            RefGuard acquireGuard(acquireHandle);
+            Struct_1406ed650_v20* acquireItem = (Struct_1406ed650_v20*)acquireGuard.p;
             typedef bool (*VFunc4C8)(char*, int);
-            if (!v20 || (*(VFunc4C8*)(*(uintptr_t*)v20 + 0x4C8))((char*)v20, 0) || v20->unk1A != 0x3E) {
-                AIPackageProcedureSlot* v22 = (AIPackageProcedureSlot*)self_->acquireObject;
-                v32 = (Opaque_1406ed650_v32*)v22->data;
-                v17 = v22->procedureType;
-                self_->numberItemsActivate -= v17;
-                v18 = (*(VFunc4C8*)(*(uintptr_t*)v20 + 0x4C8))((char*)v20, 0);
+            if (!acquireItem || (*(VFunc4C8*)(*(uintptr_t*)acquireItem + 0x4C8))((char*)acquireItem, 0) || acquireItem->unk1A != 0x3E) {
+                AIPackageProcedureSlot* slotNode = (AIPackageProcedureSlot*)self_->acquireObject;
+                slotData = (Opaque_1406ed650_v32*)slotNode->data;
+                slotCount = slotNode->procedureType;
+                self_->numberItemsActivate -= slotCount;
+                slotDone = (*(VFunc4C8*)(*(uintptr_t*)acquireItem + 0x4C8))((char*)acquireItem, 0);
             }
             if (self_->numberItemsActivate <= 0) {
-                self_->AddToProcedureIndexRunning(a2, 2);
+                self_->AddToProcedureIndexRunning(subjectActor, 2);
             }
-            v8 = (TESObjectREFR*)v33.p;
+            targetRef = (TESObjectREFR*)targetGuard.p;
         }
 
-        char* v23 = (v8->formType == 0x3E) ? (char*)v8 : nullptr;
-        if (!v23 || v18) {
-            v8->ActivateRef((char*)a2, true, (long long)v32, v17, false);
-            AIPackageProcedureSlot* v29 = (AIPackageProcedureSlot*)self_->acquireObject;
-            if (v29) {
-                operator_delete_sized(v29, 0x28);
+        char* characterCast = (targetRef->formType == 0x3E) ? (char*)targetRef : nullptr;
+        if (!characterCast || slotDone) {
+            targetRef->ActivateRef((char*)subjectActor, true, (long long)slotData, slotCount, false);
+            AIPackageProcedureSlot* doneSlot = (AIPackageProcedureSlot*)self_->acquireObject;
+            if (doneSlot) {
+                operator_delete_sized(doneSlot, 0x28);
             }
             self_->acquireObject = nullptr;
             if (self_->middleHigh) {
@@ -1578,43 +1580,43 @@ bool AIProcess::ProcessActivate_Low(Actor* a2, bool a3) {
             } else {
                 self_->target = BSUntypedPointerHandle_16_10_hNull;
             }
-            self_->AddToProcedureIndexRunning(a2, 2);
+            self_->AddToProcedureIndexRunning(subjectActor, 2);
             return true;
         }
 
-        PlayerCharacter* v24 = ((PlayerCharacter*)g_pPlayer);
-        if (v8 == v24) {
-            bool ok = PlayerCharacter_IsSleepingorResting((char*)v24);
-            v24 = ((PlayerCharacter*)g_pPlayer);
-            if (ok && ((uint8_t)v24->playerFlags.escaping & 2) == 0) {
-                sub_140741580((char*)v24);
+        PlayerCharacter* playerPtr = ((PlayerCharacter*)g_pPlayer);
+        if (targetRef == playerPtr) {
+            bool ok = PlayerCharacter_IsSleepingorResting((char*)playerPtr);
+            playerPtr = ((PlayerCharacter*)g_pPlayer);
+            if (ok && ((uint8_t)playerPtr->playerFlags.escaping & 2) == 0) {
+                sub_140741580((char*)playerPtr);
                 return false;
             }
         }
 
-        AIPackageProcedureSlot* v27 = (AIPackageProcedureSlot*)self_->acquireObject;
-        if (!v27) {
-            if (v8 != v24) {
-                self_->AddToProcedureIndexRunning(a2, 2);
+        AIPackageProcedureSlot* pendingSlot = (AIPackageProcedureSlot*)self_->acquireObject;
+        if (!pendingSlot) {
+            if (targetRef != playerPtr) {
+                self_->AddToProcedureIndexRunning(subjectActor, 2);
                 return false;
             }
             return true;
         }
 
-        if (v27->flagB) {
-            Actor* v7 = (Actor*)((v8->formType == 0x3E) ? (char*)v8 : nullptr);
-            AIProcess_EnterCombat(self_, a2, v7, 0);
+        if (pendingSlot->flagB) {
+            Actor* actorCast = (Actor*)((targetRef->formType == 0x3E) ? (char*)targetRef : nullptr);
+            AIProcess_EnterCombat(self_, subjectActor, actorCast, 0);
             return true;
         }
 
-        if (!v27->flagA) {
+        if (!pendingSlot->flagA) {
             return true;
         }
 
-        v8->ActivateRef((char*)a2, true, (long long)v27->data, v17, false);
-        AIPackageProcedureSlot* v28 = (AIPackageProcedureSlot*)self_->acquireObject;
-        if (v28) {
-            operator_delete_sized(v28, 0x28);
+        targetRef->ActivateRef((char*)subjectActor, true, (long long)pendingSlot->data, slotCount, false);
+        AIPackageProcedureSlot* consumedSlot = (AIPackageProcedureSlot*)self_->acquireObject;
+        if (consumedSlot) {
+            operator_delete_sized(consumedSlot, 0x28);
         }
         self_->acquireObject = nullptr;
         if (self_->middleHigh) {
@@ -1625,22 +1627,22 @@ bool AIProcess::ProcessActivate_Low(Actor* a2, bool a3) {
         return true;
     }
 
-    Actor* v7 = (v8->formType == 0x3E) ? (Actor*)v8 : nullptr;  // src: GUESS (confidence: medium) (read off the code: v7 -> Actor)
-    if (!v7) {
-        v8->ActivateRef((char*)a2, false, (long long)nullptr, 1, false);
+    Actor* actorCast = (targetRef->formType == 0x3E) ? (Actor*)targetRef : nullptr;  // src: GUESS (confidence: medium) (read off the code: actorCast -> Actor)
+    if (!actorCast) {
+        targetRef->ActivateRef((char*)subjectActor, false, (long long)nullptr, 1, false);
         return true;
     }
 
-    if (v6->packData.packType == 2) {
-        ((AIProcess*)*(char**)&a2->currentProcess)->AddToProcedureIndexRunning(a2, 2);
+    if (pkg->packData.packType == 2) {
+        ((AIProcess*)*(char**)&subjectActor->currentProcess)->AddToProcedureIndexRunning(subjectActor, 2);
         return true;
     }
 
-    PlayerCharacter* v26 = ((PlayerCharacter*)g_pPlayer);
-    if (v8 == v26 && PlayerCharacter_IsSleepingorResting((char*)v26)) {
-        v26 = ((PlayerCharacter*)g_pPlayer);
-        if (((uint8_t)v26->playerFlags.escaping & 2) == 0) {
-            sub_140741580((char*)v26);
+    PlayerCharacter* playerCopy = ((PlayerCharacter*)g_pPlayer);
+    if (targetRef == playerCopy && PlayerCharacter_IsSleepingorResting((char*)playerCopy)) {
+        playerCopy = ((PlayerCharacter*)g_pPlayer);
+        if (((uint8_t)playerCopy->playerFlags.escaping & 2) == 0) {
+            sub_140741580((char*)playerCopy);
             return false;
         }
     }

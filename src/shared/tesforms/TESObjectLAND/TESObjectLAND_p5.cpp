@@ -242,6 +242,7 @@ extern "C" char DAT_14331c458[];
 extern "C" char NiBound_TestIntersect(float t, long long a2, void* a3, void* a4, void* a5);
 
 // sub_1402b4f70  name: TESObjectLAND::CreateGeometry  // src: LE_MAP (?CreateGeometry@TESObjectLAND@@SAPAVNiTriShape@@PAULoadedLandData@1@I@Z, matched by unique string "Block (%i, %i)"; was: Land5371::TESObjectLAND_MakeLandTriStrips (src: FNV_DECOMP))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402b4f70 -- builds one 17x17 LOD land block BSTriShape (0x121 vertices, 0x200 shared triangles, 0x28-byte
 // vertices: position, half UV, bitangent.x, normal/bitangent/tangent bytes, vertex colour, six texture weights).
 // Reconstructed from the retail asm (SkyrimSE 1.7.104.0).
@@ -377,37 +378,37 @@ BSTriShape* TESObjectLAND::CreateGeometry(unsigned block) {
     memset(T, 0, 0xd8c);
     for (unsigned t = 0; t < 0x200; ++t) {
         const unsigned short* tri = *(const unsigned short**)pDefTriListBLOCK;
-        unsigned i0 = tri[3 * t];
-        unsigned i1 = tri[3 * t + 1];
-        unsigned i2 = tri[3 * t + 2];
-        if (i0 == i1 || i1 == i2 || i0 == i2)
+        unsigned firstIndex = tri[3 * t];
+        unsigned secondIndex = tri[3 * t + 1];
+        unsigned thirdIndex = tri[3 * t + 2];
+        if (firstIndex == secondIndex || secondIndex == thirdIndex || firstIndex == thirdIndex)
             continue;
-        float e1x = P[i1][0] - P[i0][0];
-        float e2x = P[i2][0] - P[i0][0];
-        float e1y = P[i1][1] - P[i0][1];
-        float e2y = P[i2][1] - P[i0][1];
-        float e1z = P[i1][2] - P[i0][2];
-        float e2z = P[i2][2] - P[i0][2];
-        const float* uv0 = (const float*)UV[i0];
-        const float* uv1 = (const float*)UV[i1];
-        const float* uv2 = (const float*)UV[i2];
-        float du1 = uv1[0] - uv0[0];
-        float du2 = uv2[0] - uv0[0];
-        float dv1 = uv1[1] - uv0[1];
-        float dv2 = uv2[1] - uv0[1];
-        float rr = 1.0f / (dv2 * du1 - dv1 * du2);
-        float tx = (dv2 * e1x - dv1 * e2x) * rr;
-        float ty = (dv2 * e1y - dv1 * e2y) * rr;
-        float tz = (dv2 * e1z - dv1 * e2z) * rr;
-        T[i0][0] = tx + T[i0][0];
-        T[i0][1] = ty + T[i0][1];
-        T[i0][2] = tz + T[i0][2];
-        T[i1][0] = tx + T[i1][0];
-        T[i1][1] = ty + T[i1][1];
-        T[i1][2] = tz + T[i1][2];
-        T[i2][0] = tx + T[i2][0];
-        T[i2][1] = ty + T[i2][1];
-        T[i2][2] = tz + T[i2][2];
+        float e1x = P[secondIndex][0] - P[firstIndex][0];
+        float e2x = P[thirdIndex][0] - P[firstIndex][0];
+        float e1y = P[secondIndex][1] - P[firstIndex][1];
+        float e2y = P[thirdIndex][1] - P[firstIndex][1];
+        float e1z = P[secondIndex][2] - P[firstIndex][2];
+        float e2z = P[thirdIndex][2] - P[firstIndex][2];
+        const float* firstUv = (const float*)UV[firstIndex];
+        const float* secondUv = (const float*)UV[secondIndex];
+        const float* thirdUv = (const float*)UV[thirdIndex];
+        float uDeltaSecond = secondUv[0] - firstUv[0];
+        float uDeltaThird = thirdUv[0] - firstUv[0];
+        float vDeltaSecond = secondUv[1] - firstUv[1];
+        float vDeltaThird = thirdUv[1] - firstUv[1];
+        float rr = 1.0f / (vDeltaThird * uDeltaSecond - vDeltaSecond * uDeltaThird);
+        float tx = (vDeltaThird * e1x - vDeltaSecond * e2x) * rr;
+        float ty = (vDeltaThird * e1y - vDeltaSecond * e2y) * rr;
+        float tz = (vDeltaThird * e1z - vDeltaSecond * e2z) * rr;
+        T[firstIndex][0] = tx + T[firstIndex][0];
+        T[firstIndex][1] = ty + T[firstIndex][1];
+        T[firstIndex][2] = tz + T[firstIndex][2];
+        T[secondIndex][0] = tx + T[secondIndex][0];
+        T[secondIndex][1] = ty + T[secondIndex][1];
+        T[secondIndex][2] = tz + T[secondIndex][2];
+        T[thirdIndex][0] = tx + T[thirdIndex][0];
+        T[thirdIndex][1] = ty + T[thirdIndex][1];
+        T[thirdIndex][2] = tz + T[thirdIndex][2];
     }
 
     for (unsigned i = 0; i < 0x121; ++i) {
@@ -417,9 +418,9 @@ BSTriShape* TESObjectLAND::CreateGeometry(unsigned block) {
         float bx = nx * d + tx;
         float by = d * ny + ty;
         float bz = nz * d + tz;
-        float c11 = nx * by - bx * ny;
-        float c5 = nz * bx - nx * bz;
-        float c4 = bz * ny - nz * by;
+        float crossZ = nx * by - bx * ny;
+        float crossY = nz * bx - nx * bz;
+        float crossX = bz * ny - nz * by;
         float len = fsqrt(by * by + bx * bx + bz * bz);
         if (len > kEps) {
             float s = 1.0f / len;
@@ -431,24 +432,24 @@ BSTriShape* TESObjectLAND::CreateGeometry(unsigned block) {
             by = 0.0f;
             bz = 0.0f;
         }
-        float len2 = fsqrt(c4 * c4 + c5 * c5 + c11 * c11);
+        float len2 = fsqrt(crossX * crossX + crossY * crossY + crossZ * crossZ);
         if (len2 > kEps) {
             float s = 1.0f / len2;
-            c4 *= s;
-            c5 *= s;
-            c11 *= s;
+            crossX *= s;
+            crossY *= s;
+            crossZ *= s;
         } else {
-            c4 = 0.0f;
-            c5 = 0.0f;
-            c11 = 0.0f;
+            crossX = 0.0f;
+            crossY = 0.0f;
+            crossZ = 0.0f;
         }
         unsigned char* v = (unsigned char*)&((unsigned char(*)[0x28])vb)[i];
         ((Struct_1402b4f70_v*)v)->unk0C = (bx + 1.0f) * 0.5f;
         v[0x17] = (unsigned char)(int)((by + 1.0f) * 127.5f);
         ((Struct_1402b4f70_v_v*)v)->unk1B = (unsigned char)(int)((bz + 1.0f) * 127.5f);
-        ((Struct_1402b4f70_v_v*)v)->unk18 = (unsigned char)(int)((c4 + 1.0f) * 127.5f);
-        ((Struct_1402b4f70_v_v*)v)->unk19 = (unsigned char)(int)((c5 + 1.0f) * 127.5f);
-        ((Struct_1402b4f70_v_v*)v)->unk1A = (unsigned char)(int)((c11 + 1.0f) * 127.5f);
+        ((Struct_1402b4f70_v_v*)v)->unk18 = (unsigned char)(int)((crossX + 1.0f) * 127.5f);
+        ((Struct_1402b4f70_v_v*)v)->unk19 = (unsigned char)(int)((crossY + 1.0f) * 127.5f);
+        ((Struct_1402b4f70_v_v*)v)->unk1A = (unsigned char)(int)((crossZ + 1.0f) * 127.5f);
         ((Struct_1402b4f70_v_v*)v)->unk20 = W[0][i];
         ((Struct_1402b4f70_v_v*)v)->unk21 = W[1][i];
         ((Struct_1402b4f70_v_v*)v)->unk22 = W[2][i];

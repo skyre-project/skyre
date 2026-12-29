@@ -14,9 +14,9 @@ struct Struct_140f8adb0_self {
 };
 static_assert(sizeof(Struct_140f8adb0_self) == 0x20, "Struct_140f8adb0_self layout");
 }
-extern "C" int sub_140f8adb0(Struct_140f8adb0_self* self, Opaque_140f8adb0_a2* a2, int a3) {
+extern "C" int sub_140f8adb0(Struct_140f8adb0_self* self, Opaque_140f8adb0_a2* a2, int count /* src: GUESS (low) */) {
     int v = 4;
-    int r = (((int (*)(void*, void*, unsigned int, int*, int))self->unk18))(self, a2, a3 * 4, &v, 1);
+    int r = (((int (*)(void*, void*, unsigned int, int*, int))self->unk18))(self, a2, count * 4, &v, 1);
     self->unk08 += r;
     return r;
 }

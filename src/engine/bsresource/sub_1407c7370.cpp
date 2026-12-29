@@ -96,6 +96,7 @@ __forceinline void ReleaseRef(RefTarget* p) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint8_t sub_1407c7370(const void** srcName /* src: GUESS (medium) */, void* /*a2*/, RefTarget** outResp /* src: GUESS (medium) */) {
     PathBuf path;  // src: GUESS (medium)
     path.ptr = nullptr;
@@ -223,18 +224,18 @@ extern "C" uint8_t sub_1407c7370(const void** srcName /* src: GUESS (medium) */,
     }
 
     // drop the reference held on streamObj (ctrl counts in 0x1000 steps)
-    RCObj* s2 = streamObj;  // src: GUESS (medium)
-    if (s2) {
-        long cur = s2->ctrl;  // src: GUESS (low)
+    RCObj* streamHandle = streamObj;  // src: GUESS (medium)
+    if (streamHandle) {
+        long cur = streamHandle->ctrl;  // src: GUESS (low)
         long prev;  // src: GUESS (low)
         long nextVal;  // src: GUESS (low)
         do {
             prev = cur;
             nextVal = cur - 0x1000;
-            cur = _InterlockedCompareExchange(&s2->ctrl, nextVal, cur);
+            cur = _InterlockedCompareExchange(&streamHandle->ctrl, nextVal, cur);
         } while (cur != prev);
         if ((nextVal & 0xFFFFF000) == 0) {
-            ((PolymorphicObject*)s2)->DeletingDtor(1);
+            ((PolymorphicObject*)streamHandle)->DeletingDtor(1);
         }
     }
 

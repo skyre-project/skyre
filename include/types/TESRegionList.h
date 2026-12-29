@@ -45,7 +45,7 @@ struct TESRegionList {
     SKD_METHOD long long FindRegionAtPoint(unsigned int flags /* src: GUESS (low) */, float* point /* src: GUESS (medium) */, TESWorldSpace* regionOut /* src: GUESS (low) */); // sub_1402557d0
     SKD_METHOD TESRegion* Find_1402555a0(int key /* src: GUESS (medium) */); // sub_1402555a0
     SKD_METHOD char HasData(int key /* src: GUESS (low) */, char checkFlag /* src: GUESS (low) */); // sub_1402556f0
-    SKD_METHOD void* GetDerivedData(int a2, float* a3, TESWorldSpace* a4); // sub_1402558b0
+    SKD_METHOD void* GetDerivedData(int typeCode /* src: GUESS (medium) */, float* queryPoint /* src: GUESS (medium) */, TESWorldSpace* areaSpace /* src: GUESS (medium) */); // sub_1402558b0
 };
 
 static_assert(sizeof(TESRegionList) == 0x20, "TESRegionList layout");

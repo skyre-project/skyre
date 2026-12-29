@@ -66,7 +66,7 @@ struct MovementTweenerAgentAnimationDriven : public MovementTweenerAgent {
     SKD_METHOD void Update(char* ctx /* src: GUESS (low) */, Struct_1407aae50* outDelta /* src: GUESS (medium) */);                  // sub_1407aae50
     SKD_METHOD void RegisterWithController_1407aacc0(unsigned long long b); // sub_1407aacc0
     SKD_METHOD void* GetAgentType_1407aad00();          // sub_1407aad00
-    SKD_METHOD uint64_t SaveGame_1407ab140(PathingStreamSaveGame* a2); // sub_1407ab140
+    SKD_METHOD uint64_t SaveGame_1407ab140(PathingStreamSaveGame* writer /* src: GUESS (high) */); // sub_1407ab140
 };
 
 static_assert(sizeof(MovementTweenerAgentAnimationDriven) == 0x38, "MovementTweenerAgentAnimationDriven layout");

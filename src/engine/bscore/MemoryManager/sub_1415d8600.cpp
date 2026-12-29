@@ -36,27 +36,28 @@ struct Inflate {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1415d8600(Inflate* s /* src: GUESS (medium) inflate state */,
                              int checkHeader /* src: GUESS (high) nonzero = validate zlib header */) {
     if (checkHeader) {
         unsigned char* p = s->cur;
         unsigned char* e = s->end;
-        unsigned char b0;
+        unsigned char methodByte;
         if (p >= e) {
-            b0 = 0;
+            methodByte = 0;
         } else {
-            b0 = *p++;
+            methodByte = *p++;
             s->cur = p;
         }
-        unsigned char b1;
+        unsigned char flagsByte;
         if (p >= e) {
-            b1 = 0;
+            flagsByte = 0;
         } else {
-            b1 = *p;
+            flagsByte = *p;
             s->cur = p + 1;
         }
-        unsigned v = b1 + (b0 << 8);
-        if (v != 0x1f * (v / 0x1f) || (b1 & 0x20) != 0 || (b0 & 0xf) != 8)
+        unsigned v = flagsByte + (methodByte << 8);
+        if (v != 0x1f * (v / 0x1f) || (flagsByte & 0x20) != 0 || (methodByte & 0xf) != 8)
             return 0;
     }
 
@@ -85,10 +86,10 @@ extern "C" int sub_1415d8600(Inflate* s /* src: GUESS (medium) inflate state */,
         }
         isFinal = buf & 1;
         unsigned t = buf >> 1;
-        int c2 = cnt - 1;
+        int bitsLeft = cnt - 1;
         s->bitBuf = t;
-        s->bitCount = c2;
-        if (c2 < 2) {
+        s->bitCount = bitsLeft;
+        if (bitsLeft < 2) {
             unsigned char* e = s->end;
             unsigned prev = t;
             do {
@@ -100,16 +101,16 @@ extern "C" int sub_1415d8600(Inflate* s /* src: GUESS (medium) inflate state */,
                     b = *p;
                     s->cur = p + 1;
                 }
-                int add = b << c2;
-                c2 += 8;
+                int add = b << bitsLeft;
+                bitsLeft += 8;
                 t = prev | add;
-                s->bitCount = c2;
+                s->bitCount = bitsLeft;
                 s->bitBuf = t;
                 prev = t;
-            } while (c2 <= 0x18);
+            } while (bitsLeft <= 0x18);
         }
         s->bitBuf = t >> 2;
-        s->bitCount = c2 - 2;
+        s->bitCount = bitsLeft - 2;
         unsigned type = t & 3;
         int ok;
         if (type != 0) {

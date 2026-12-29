@@ -42,12 +42,12 @@ struct Slot {
 // flags: -Ot
 // sub_140a54760: BSScript latent-function-3 ctor: base ctor, native vtable, TLS alloc-tag scope (0x14), return slot
 // type 5 and three default slots type 4; then switches to the latent vtable, clears +0x28, sets the latent flag.
-NativeLatentFunction3* NativeLatentFunction3::LatentNativeFunction3(const char* name /* src: GUESS (medium) entry name passed to base ctor */, const char* cls /* src: GUESS (medium) class name passed to base ctor */, Opaque_140a54760_a4* a4 /* src: GUESS (low) owner pointer stored at +0x50 */) {
+NativeLatentFunction3* NativeLatentFunction3::LatentNativeFunction3(const char* name /* src: GUESS (medium) entry name passed to base ctor */, const char* cls /* src: GUESS (medium) class name passed to base ctor */, Opaque_140a54760_a4* stubHandler /* src: GUESS (low) owner pointer stored at +0x50 */) {
     SKD_FN(140a54760);
     Struct_140a54760_self* self = (Struct_140a54760_self*)this;
     BSScript_NF_util_NativeFunctionBase_ctor(self, name, cls, false, 3);
     self->unk00 = vtbl_1419aeec0;
-    *(void**)&this->stub = a4;
+    *(void**)&this->stub = stubHandler;
     unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium) TLS alloc-tag slot
     Slot slot;  // src: GUESS (medium) scratch value used to build 8-byte slot contents
     slot.q = 0;

@@ -229,7 +229,7 @@ struct NiParticleSystem {
     static SKD_METHOD void FindMinBeginKeyTimeRecursive(BSGeometry* pkObject /* name src: FO4_PDB */, float* fMinTime /* name src: FO4_PDB */); // sub_140f99d30
     SKD_METHOD char PerformSystemReset();               // sub_140f99e30
     SKD_METHOD void UpdateSystemTransform(NiUpdateData* data /* src: GUESS (low) */); // sub_140f99f40
-    SKD_METHOD NiParticleSystem* Destruct_140f9a140(char a2); // sub_140f9a140
+    SKD_METHOD NiParticleSystem* Destruct_140f9a140(char deleteFlags /* src: GUESS (high) */); // sub_140f9a140
     static SKD_METHOD void* Create();                   // sub_140f99ff0
 };
 

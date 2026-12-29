@@ -147,6 +147,7 @@ __forceinline void push(Arr* a, RefPtr& ref, volatile long* rc) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1402cbc20(TESObjectCELL* self /* src: GUESS (medium) */, void* handle /* src: GUESS (medium) */, bool* outFlag /* src: GUESS (medium) */, Arr* arrA /* src: GUESS (medium) */, Arr* arrB /* src: GUESS (medium) */) {
     RefPtr ref;  // src: GUESS (medium)
     ref.p = 0;
@@ -156,8 +157,8 @@ extern "C" void sub_1402cbc20(TESObjectCELL* self /* src: GUESS (medium) */, voi
         {
             QueuedRef q;  // src: GUESS (medium)
             q.p = ref.p;
-            volatile long* rc0 = &ref.p->h.rc;  // src: GUESS (medium)
-            _InterlockedIncrement(rc0);
+            volatile long* refCount = &ref.p->h.rc;  // src: GUESS (medium)
+            _InterlockedIncrement(refCount);
             q.p = ref.p;
             q.done = false;
             BSTEventSource_SendEvent_d4c90(&mgr->unk1B8, &q);

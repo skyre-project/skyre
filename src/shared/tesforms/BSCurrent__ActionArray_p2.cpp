@@ -251,6 +251,7 @@ unsigned __int64 BSCurrent__ActionArray::GetFirstActionOfType(int key /* src: GU
 }
 
 // sub_140fcca40  name: BSCurrent::ActionArray::Do  // src: FO4_PDB (?Do@ActionArray@BSCurrent@@QEBA_NAEAVPoint@2@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.6, gap 4.1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Walks a 16-byte-entry chain (rcx->[0], count [0x10]), accumulates bounds via sub_140fcbad0, then blends the out-rect at a2.
 __int64 BSCurrent__ActionArray::Do(void* rect__p) {
     SKD_FN(140fcca40);
@@ -263,30 +264,30 @@ __int64 BSCurrent__ActionArray::Do(void* rect__p) {
     __m128* entry = (__m128*)chain->unk00;  // src: GUESS (medium)
     __m128 boundMax = *(const __m128*)kVec4_Zero_copy3;  // src: GUESS (low)
     int remaining = chain->unk10;  // src: GUESS (medium)
-    // splitlocal_fix: retail stack record rsp+0x20..0x40 {v17 +0x0, v18 +0x10} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x20..0x40 {minCorner +0x0, maxCorner +0x10} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v17[0x0 + 0x20];
     using slf_v17_t0 = __m128;
-    slf_v17_t0& v17 = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v17_t0) <= 0x10, "splitlocal_fix: v17 overruns its retail slot");
+    slf_v17_t0& minCorner = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v17_t0) <= 0x10, "splitlocal_fix: minCorner overruns its retail slot");
     using slf_v17_t1 = __m128;
-    slf_v17_t1& v18 = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x0 + 0x10);
-    static_assert(sizeof(slf_v17_t1) <= 0x10, "splitlocal_fix: v18 overruns its retail slot");
-    v17 = *(const __m128*)kVec4_Zero_copy3;
-    v18 = *(const __m128*)kVec4_Zero_copy3;
+    slf_v17_t1& maxCorner = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x0 + 0x10);
+    static_assert(sizeof(slf_v17_t1) <= 0x10, "splitlocal_fix: maxCorner overruns its retail slot");
+    minCorner = *(const __m128*)kVec4_Zero_copy3;
+    maxCorner = *(const __m128*)kVec4_Zero_copy3;
     if (remaining) {
         do {
             --remaining;
             if (!entry)
                 break;
-            anyHit |= sub_140fcbad0(entry, rect, &v17);
+            anyHit |= sub_140fcbad0(entry, rect, &minCorner);
             // next entry = entry + table[entry->+0x2c] * 16, valid only if inside the chain
             uintptr_t nextEntry = (uintptr_t)&entry[((int*)BSCurrent_Action_Size)[((Struct_140fcca40_entry*)entry)->unk2C]];  // src: GUESS (medium)
             entry = nullptr;
             if (nextEntry < (uintptr_t)chain->unk00 + 0x10ull * (unsigned long long)chain->unk0C)
                 entry = (__m128*)nextEntry;
         } while (remaining);
-        boundMax = v18;
-        boundMin = v17;
+        boundMax = maxCorner;
+        boundMin = minCorner;
         defaultVec = *(const __m128*)kVec4_Zero_copy3;
     }
     s64 result = anyHit;

@@ -34,6 +34,7 @@ struct Table {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1414cc760(Table* self) {
     uint32_t oldSize = self->size;  // src: GUESS (medium) old capacity before grow
     Entry* oldEntries = self->entries;  // src: GUESS (medium) old bucket array
@@ -64,12 +65,12 @@ extern "C" void sub_1414cc760(Table* self) {
         for (Entry* it = oldEntries; oldSize; ++it) {  // src: GUESS (medium) iterator over old buckets
             --oldSize;
             if (it->next != nullptr) {
-                unsigned h1;  // src: GUESS (medium) hash of key
-                BSCRC32_CRC_8Bytes(&h1, it->key);
+                unsigned firstHash;  // src: GUESS (medium) hash of key
+                BSCRC32_CRC_8Bytes(&firstHash, it->key);
                 Entry* table = self->entries;  // src: GUESS (medium) current bucket array
                 if (table) {
                     uint32_t mask = self->size - 1;  // src: GUESS (high) bucket index mask
-                    Entry* target = &table[h1 & mask];  // src: GUESS (medium) home bucket
+                    Entry* target = &table[firstHash & mask];  // src: GUESS (medium) home bucket
                     if (target->next == nullptr) {
                         *target = *it;
                         target->next = self->sentinel;
@@ -90,9 +91,9 @@ extern "C" void sub_1414cc760(Table* self) {
                             self->freeCount = fc - 1;
                         }
 
-                        unsigned h2;  // src: GUESS (medium) hash of the displaced key
-                        BSCRC32_CRC_8Bytes(&h2, target->key);
-                        Entry* Natural = &table[h2 & (self->size - 1)];  // src: GUESS (medium) displaced key's home bucket
+                        unsigned relocHash;  // src: GUESS (medium) hash of the displaced key
+                        BSCRC32_CRC_8Bytes(&relocHash, target->key);
+                        Entry* Natural = &table[relocHash & (self->size - 1)];  // src: GUESS (medium) displaced key's home bucket
                         if (target == Natural) {
                             if (freeEntry) {
                                 *freeEntry = *it;

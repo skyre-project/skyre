@@ -482,9 +482,9 @@ unsigned short BSLight::TestFrustumCull(NiCullingProcess* vol /* src: GUESS (med
 
 // sub_141576110  name: BSLight::RemoveLightFromRoomAndPortals  // src: LE_MAP (?RemoveLightFromRoomAndPortals@BSLight@@QAEXPAVBSPortalGraphEntry@@PAVBSMultiBoundRoom@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_141576110 -- unlink `other` and `self` from each other's pointer lists (remove-by-value from the BSTArrays at
-// other+0x180 and self+0xd8), then walk other's linked child list (+0x138) and, for every child that sub_140fd9900(p2, child
+// other+0x180 and self+0xd8), then walk other's linked child list (+0x138) and, for every child that sub_140fd9900(portalEntry, child
 // payload) does not accept, remove self from its payload's list (+0x128) and the child from self's list (+0xf0).
-void BSLight::RemoveLightFromRoomAndPortals(BSPortalGraphEntry* p2 /* src: GUESS (low) */, BSMultiBoundRoom* other /* src: GUESS (medium) */) {
+void BSLight::RemoveLightFromRoomAndPortals(BSPortalGraphEntry* portalEntry /* src: GUESS (low) */, BSMultiBoundRoom* other /* src: GUESS (medium) */) {
     SKD_FN(141576110);
   Erase((char*)&other->lights.size, (char*)&other->lights.data, (long long)this);
   Erase((char*)&this->rooms.size, (char*)&this->rooms.data, (long long)other);
@@ -495,7 +495,7 @@ void BSLight::RemoveLightFromRoomAndPortals(BSPortalGraphEntry* p2 /* src: GUESS
       if (node == 0) return;
       child = (Struct_1402d77d0*)node->target;
       node = node->next;
-    } while (child == 0 || p2->GetVisibilityFromMap((NiNode*)child->unk128) != 0);
+    } while (child == 0 || portalEntry->GetVisibilityFromMap((NiNode*)child->unk128) != 0);
     Opaque_141576110_payload* payload = (Opaque_141576110_payload*)child->unk128;  // src: GUESS (low) list owner, holds BSLight* entries
     Erase((char*)&((Struct_141576110_payload*)payload)->unk138[0], (char*)&((Struct_141576110_payload*)payload)->unk128[0], (long long)this);
     if (this->portals.size == 0) continue;
@@ -654,11 +654,11 @@ char BSLight::SetLight(NiLight* light /* src: GUESS (high) */) {
 }
 
 // sub_141578840  name: BSLight::~BSLight  // src: COMMONLIB (vtable slot 0x0: ~BSLight() override)
-// sub_141578840: calls sub_141575af0(a1); if (a2 & 1) sub_1415a743c(a1, 0x140); returns a1.
-BSLight* BSLight::DeletingDtor(unsigned int a2) {
+// sub_141578840: calls sub_141575af0(a1); if (deleteFlags & 1) sub_1415a743c(a1, 0x140); returns a1.
+BSLight* BSLight::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(141578840);
   this->Destruct();
-  if ((a2 & 1) != 0)
+  if ((deleteFlags & 1) != 0)
     operator_delete_sized(this, 0x140u);
   return this;
 }
@@ -834,9 +834,9 @@ void* BSLight::UpdateGeometryForShadowLight_Recurse(void* node__p) {
   return result;
 }
 
-// sub_141577060  name: BSLight::ComputeLuminance  // src: GUESS (confidence: medium) (computes light-to-point distance, subtracts a2[3] radius, divides by light field, stores to self->lu)
+// sub_141577060  name: BSLight::ComputeLuminance  // src: GUESS (confidence: medium) (computes light-to-point distance, subtracts point[3] radius, divides by light field, stores to self->lu)
 // sub_141577060: computes normalized distance from camera/viewer to a bounding sphere
-float BSLight::ComputeLuminance(const float* a2) {
+float BSLight::ComputeLuminance(const float* point /* src: GUESS (medium) */) {
     SKD_FN(141577060);
     const NiLight* lightObj = this->light;  // src: GUESS (confidence: medium)
     int state = g_BSShaderManager_SetRenderMode_int;
@@ -848,12 +848,12 @@ float BSLight::ComputeLuminance(const float* a2) {
         base = (const float*)&g_pMainShadowSceneNode->lightingOffset;
     else
         base = ((float*)NiPoint3_ZERO);
-    float dx = (x + base[0]) - a2[0];
-    float dy = (y + base[1]) - a2[1];
-    float dz = (z + base[2]) - a2[2];
+    float dx = (x + base[0]) - point[0];
+    float dy = (y + base[1]) - point[1];
+    float dz = (z + base[2]) - point[2];
     float distSq = dx * dx + dy * dy + dz * dz;
     float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
-    float lum = (dist - a2[3]) / lightObj->radius.x;
+    float lum = (dist - point[3]) / lightObj->radius.x;
     this->luminance = lum;
     return lum;
 }

@@ -5,6 +5,6 @@
 struct BSImagespaceShaderISSAORawAOCS;
 extern "C" BSImagespaceShaderISSAORawAOCS* BSImagespaceShaderISSAORawAOCS_dtor(BSImagespaceShaderISSAORawAOCS* a1, char a2);  // 141508f90
 
-extern "C" BSImagespaceShaderISSAORawAOCS* sub_1415077bc(ImageSpaceEffect* a1, char a2) {
-    return BSImagespaceShaderISSAORawAOCS_dtor((BSImagespaceShaderISSAORawAOCS*)((char*)a1 - 0x90), a2);
+extern "C" BSImagespaceShaderISSAORawAOCS* sub_1415077bc(ImageSpaceEffect* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return BSImagespaceShaderISSAORawAOCS_dtor((BSImagespaceShaderISSAORawAOCS*)((char*)subobject - 0x90), deleteFlags);
 }

@@ -60,12 +60,13 @@ static __forceinline void SwapAll(uint32_t (&values)[kCount]) {
 extern "C" uint8_t DAT_14207b170;
 
 // sub_14028baf0  name: TESObjectWEAP::GetFlaggedClampedIndex  // src: GUESS (confidence: low) (returns byte+0x2E clamped to 0x34 when flag 0x20 is set, else -1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14028baf0: returns clamped index from byte at +0x19C if flag 0x20 at +0x19E is set, else -1
 uint32_t TESObjectWEAP::GetFlaggedClampedIndex() {
     SKD_FN(14028baf0);
-    const Struct_14028baf0* a1 = (const Struct_14028baf0*)this;
-    if (((const uint8_t)a1->unk19E & 0x20) != 0) {
-        uint32_t v = (uint32_t)(const uint8_t)a1->unk19C + 0x2Eu;
+    const Struct_14028baf0* weaponRecord = (const Struct_14028baf0*)this;
+    if (((const uint8_t)weaponRecord->unk19E & 0x20) != 0) {
+        uint32_t v = (uint32_t)(const uint8_t)weaponRecord->unk19C + 0x2Eu;
         if (v >= 0x35u)
             v = 0x34u;
         return v;

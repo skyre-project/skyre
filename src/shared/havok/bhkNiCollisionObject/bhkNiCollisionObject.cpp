@@ -396,14 +396,14 @@ struct TmpStr {
 
 // sub_14104db10  name: bhkWorld::ActivateObject  // src: LE_MAP (?ActivateObject@bhkWorld@@SAXPAVbhkNiCollisionObject@@AAUObjectRecData@bhkWorldNS@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.9, gap 5.1)
 // sub_14104db10: if a1 && a1->[0x20] && vcall[0xA8]() then sub_141058cd0((bhkRefObject*)result, a2->[0x10] != 0)
-void bhkNiCollisionObject::SetRigidBodyFlag(char* arg2 /* src: GUESS (low) */) {
+void bhkNiCollisionObject::SetRigidBodyFlag(char* stateArg /* src: GUESS (low) */) {
     SKD_FN(14104db10);
     if (!this) return;
     bhkWorldObject* body = this->body;
     if (!body) return;
     bhkRigidBody* rigidBody = body->AsBhkRigidBody();  // src: GUESS (medium)
     if (!rigidBody) return;
-    unsigned char active /* src: GUESS (low) */ = ((Struct_14104db10_arg2*)arg2)->unk10 != 0;
+    unsigned char active /* src: GUESS (low) */ = ((Struct_14104db10_arg2*)stateArg)->unk10 != 0;
     // SetActive takes the rigid body through its bhkRefObject base
     bhkRigidBody_SetActive(rigidBody, active);
 }
@@ -716,6 +716,7 @@ bool bhkNiCollisionObject::QKeyframe() {
 }
 
 // sub_14106b160  name: bhkNiCollisionObject::SetTransform  // src: LE_MAP (?SetTransform@bhkNiCollisionObject@@QAEXAAVNiTransform@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.2, gap 3.1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14106b160: bhkNiCollisionObject-side "set world transform" on the attached rigid body (a1+0x10).
 // a2 = 12-float transform {3 rotation columns, translation} (0x30 bytes).
 //  * flag bit3 of a1+0x18: also store the transform relative to the body's cached parent transform
@@ -735,13 +736,13 @@ void bhkNiCollisionObject::SetTransform(void* xform__p) {
     if ((*(unsigned char*)&this->flags >> 3) & 1) {
         Struct_14106b160_src* src = (Struct_14106b160_src*)xform;
         if (parent) {
-            float b7c = parent->world.rotate.entry[0][0], b80 = parent->world.rotate.entry[0][1], b84 = parent->world.rotate.entry[0][2], b88 = parent->world.rotate.entry[1][0];
-            float b8c = parent->world.rotate.entry[1][1], b90 = parent->world.rotate.entry[1][2], b94 = parent->world.rotate.entry[2][0], b98 = parent->world.rotate.entry[2][1];
+            float b7c = parent->world.rotate.entry[0][0], parentRowX = parent->world.rotate.entry[0][1], parentColX = parent->world.rotate.entry[0][2], b88 = parent->world.rotate.entry[1][0];
+            float b8c = parent->world.rotate.entry[1][1], b90 = parent->world.rotate.entry[1][2], parentRowZ = parent->world.rotate.entry[2][0], parentColZ = parent->world.rotate.entry[2][1];
             float b9c = parent->world.rotate.entry[2][2];
             float ta = parent->world.translate.x, tb = parent->world.translate.y, tc = parent->world.translate.z;
             float inv = 1.0f / parent->world.scale;
-            __m128 rowA = _mm_set_ps(b80, b94, b88, b7c);  // src: GUESS (low) rotation row 0 of cached transform
-            __m128 rowB = _mm_set_ps(b90, b84, b98, b8c);  // src: GUESS (low) rotation row 1 of cached transform
+            __m128 rowA = _mm_set_ps(parentRowX, parentRowZ, b88, b7c);  // src: GUESS (low) rotation row 0 of cached transform
+            __m128 rowB = _mm_set_ps(b90, parentColX, parentColZ, b8c);  // src: GUESS (low) rotation row 1 of cached transform
             __m128 outXf[4];  // out NiTransform (0x34): sub_1403059a0 writes the scale at +0x30 (src: GUESS (low))
             outXf[0] = rowA;
             outXf[1] = rowB;
@@ -750,9 +751,9 @@ void bhkNiCollisionObject::SetTransform(void* xform__p) {
             _mm_storeu_ps(invXf, rowA);
             _mm_storeu_ps(invXf + 4, rowB);
             invXf[8] = b9c;
-            invXf[9] = -(((b88 * tb) + (ta * b7c)) + (tc * b94)) * inv;
-            invXf[10] = -(((b8c * tb) + (ta * b80)) + (tc * b98)) * inv;
-            invXf[11] = -(((b90 * tb) + (ta * b84)) + (tc * b9c)) * inv;
+            invXf[9] = -(((b88 * tb) + (ta * b7c)) + (tc * parentRowZ)) * inv;
+            invXf[10] = -(((b8c * tb) + (ta * parentRowX)) + (tc * parentColZ)) * inv;
+            invXf[11] = -(((b90 * tb) + (ta * parentColX)) + (tc * b9c)) * inv;
             invXf[12] = inv;
             src = (Struct_14106b160_src*)NiTransform_times(invXf, outXf, xform);  // src: GUESS (low)
         }

@@ -193,9 +193,9 @@ struct NiBSplineCompPoint3Interpolator {
 
     // ---- class methods (classhdr.py) ----
     static SKD_METHOD NiBSplineCompPoint3Interpolator* CreateObject(); // sub_140f794c0
-    SKD_METHOD NiBSplineCompPoint3Interpolator* Construct_140f79590(NiObject* arg2 /* src: GUESS (low) */, int arg3 /* src: GUESS (low) */, NiObject* arg4 /* src: GUESS (low) */); // sub_140f79590
+    SKD_METHOD NiBSplineCompPoint3Interpolator* Construct_140f79590(NiObject* splineData /* src: GUESS (low) */, int channelHandle /* src: GUESS (low) */, NiObject* basisData /* src: GUESS (low) */); // sub_140f79590
     SKD_METHOD NiBSplineCompPoint3Interpolator* Construct_140f795d0(unsigned int* ctorArg /* src: GUESS (low) */); // sub_140f795d0
-    SKD_METHOD NiBSplineCompPoint3Interpolator* Destruct_140f79850(unsigned int a2); // sub_140f79850
+    SKD_METHOD NiBSplineCompPoint3Interpolator* Destruct_140f79850(unsigned int deleteFlags /* src: GUESS (high) */); // sub_140f79850
     static SKD_METHOD void* CreateObject_140f79790();   // sub_140f79790
 };
 

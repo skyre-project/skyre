@@ -134,9 +134,9 @@ struct NiParticles : public BSGeometry {
     __declspec(noinline) void Destruct() noexcept;                         // sub_140f05520
     SKD_METHOD NiParticles* Construct_140f05720();      // sub_140f05720
     SKD_METHOD NiParticles* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_140f05890
-    SKD_METHOD void* CreateClone_140f04cc0(NiCloningProcess* a2); // sub_140f04cc0
+    SKD_METHOD void* CreateClone_140f04cc0(NiCloningProcess* cloneContext /* src: GUESS (medium) */); // sub_140f04cc0
     static SKD_METHOD NiParticles* CreateObject();      // sub_140f05380
-    static SKD_METHOD void UpdateGlobalEmissionScale(unsigned int a1 /* src: GUESS (low) */); // sub_140f055e0
+    static SKD_METHOD void UpdateGlobalEmissionScale(unsigned int targetCount /* src: GUESS (low) */); // sub_140f055e0
     SKD_METHOD float ComputeParticleDistanceFadeSettings(float* pointA /* src: GUESS (medium) */, float* pointB /* src: GUESS (medium) */); // sub_140f05650
     SKD_METHOD __int64 CopyMembers_140f04e40(NiParticles* pDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140f04e40
     static SKD_METHOD NiParticles* Create();            // sub_140f05780

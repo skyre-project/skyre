@@ -102,7 +102,7 @@ struct NiBoolData : public NiObject {
     SKD_METHOD NiBoolData* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept;       // sub_140f75590
     SKD_METHOD void** Destruct();                       // sub_140f75180
     SKD_METHOD void ReplaceAnim(void* buf /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, int typeIdx /* src: GUESS (medium) */); // sub_140f75200
-    SKD_METHOD __int64 GetSequenceData(float t0 /* src: GUESS (low) */, float t1 /* src: GUESS (low) */, volatile long** outRef /* src: GUESS (medium) */); // sub_140f75330
+    SKD_METHOD __int64 GetSequenceData(float startTime /* src: GUESS (low) */, float endTime /* src: GUESS (low) */, volatile long** outRef /* src: GUESS (medium) */); // sub_140f75330
     static SKD_METHOD NiBoolData* CreateObject();       // sub_140f750c0
     SKD_METHOD long long GuaranteeKeysAtStartAndEnd(float timeA /* src: GUESS (low) */, float timeB /* src: GUESS (low) */); // sub_140f752e0
     static SKD_METHOD NiBoolData* Create();             // sub_140f75490

@@ -841,6 +841,7 @@ unsigned* BSScript__Variable::AsObjectReference() {
 }
 
 // sub_141490c60  name: BSScript::Variable::WriteVariable  // src: FO4_PDB (order: between 141490ac0 and 141491000; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1108, here 921)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141490c60: serialize one script Variable (a1) to stream a2 using context a3.
 // A Variable's first dword is either a small type code (< 0x10) or the low half of a tagged class
 // pointer (bit0 set = array of that class, clear = object of that class).
@@ -878,9 +879,9 @@ bool BSScript__Variable::WriteVariable(BSMemStorage* stream /* src: GUESS (high)
     bool ok = status == 0;
 
     unsigned t = var->unk00;
-    unsigned t2 = t - 0xB;
+    unsigned tagOffset = t - 0xB;
     unsigned long long raw;
-    if (t2 <= 4) {
+    if (tagOffset <= 4) {
         raw = t;
         goto arrayPath;
     }
@@ -957,7 +958,7 @@ bool BSScript__Variable::WriteVariable(BSMemStorage* stream /* src: GUESS (high)
 arrayPath: {
     unsigned kind2 = 1;
     if ((unsigned)raw >= 0x10) {
-        if (t2 <= 4 || (t >= 0x10 && (t & 1)))
+        if (tagOffset <= 4 || (t >= 0x10 && (t & 1)))
             kind2 = 0xB;
     } else {
         kind2 = var->unk00;
@@ -968,7 +969,7 @@ arrayPath: {
     if (k == 1) {
         unsigned long long cls;
         bool good = false;
-        if (t2 > 4) {
+        if (tagOffset > 4) {
             if (t >= 0x10) {
                 cls = *(unsigned long long*)var;
                 if (cls & 1)

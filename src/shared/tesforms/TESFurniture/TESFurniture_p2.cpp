@@ -404,15 +404,15 @@ int TESFurniture::GetAvailableEntryPoints(Struct_14026f100* form /* src: GUESS (
 // of the entry record)), loads that form's model through sub_140fc92c0, reuses (or creates, 0x128-byte NiNode) the
 // loaded node's holder node, names it with the shared marker string, rotates it about Z by the entry angle
 // (entry+0xc, radians; 3x3 matrix at node+0x48), adds the entry offset (entry+0..8) to the node translation
-// (node+0x6c) and attaches it (vcall +0x1a8) to a2's parent (vcall +0x18).
-void TESFurniture::Visualize(NiObjectNET* a2 /* src: GUESS (medium) */) {
+// (node+0x6c) and attaches it (vcall +0x1a8) to modelRoot's parent (vcall +0x18).
+void TESFurniture::Visualize(NiObjectNET* modelRoot /* src: GUESS (medium) */) {
     SKD_FN(14026f900);
-    if (!a2)
+    if (!modelRoot)
         return;
-    Struct_14026f900_parentNode* parentNode = (Struct_14026f900_parentNode*)vcall0(a2, 0x18);  // src: GUESS (medium)
+    Struct_14026f900_parentNode* parentNode = (Struct_14026f900_parentNode*)vcall0(modelRoot, 0x18);  // src: GUESS (medium)
     if (!parentNode)
         return;
-    NiExtraData* entryList = a2->GetExtraData((long long*)g_strFRN);  // src: GUESS (medium)
+    NiExtraData* entryList = modelRoot->GetExtraData((long long*)g_strFRN);  // src: GUESS (medium)
     if (!entryList)
         return;
     unsigned entryIdx = 0;  // src: GUESS (high)

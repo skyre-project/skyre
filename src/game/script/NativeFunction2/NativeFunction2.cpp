@@ -217,12 +217,12 @@ NativeFunction2* NativeFunction2::Construct_1409fdbf0(const char* name /* src: G
 // sub_140a0beb0  name: BSScript::NativeFunction2<Actor,void,BSFixedString const & __ptr64,float>::NativeFunction2<Actor,void,BSFixedString const & __ptr64,float>  // src: FO4_PDB (BSScript::NativeFunction2<Actor,void,BSFixedString const & __ptr64,float>::NativeFunction2<Actor,void,BSFixedString const & __ptr64,float>, vtref sim 0.76)
 // sub_140a0beb0: NativeFunction2<Actor,void,BSFixedString const&,float> ctor: base init, vtable, TLS tag scope
 // while the two parameter slots (string=2, float=4) are filled.  The variant temps live in the arg-1 home slot.
-NativeFunction2* NativeFunction2::Construct_140a0beb0(const char* name /* src: GUESS (medium) */, const char* cls /* src: GUESS (medium) */, void* a4 /* src: GUESS (low) */) {
+NativeFunction2* NativeFunction2::Construct_140a0beb0(const char* name /* src: GUESS (medium) */, const char* cls /* src: GUESS (medium) */, void* callback /* src: GUESS (low) */) {
     SKD_FN(140a0beb0);
     Struct_140a0beb0_self* self = (Struct_140a0beb0_self*)this;
     ((BSScript__NF_util__NativeFunctionBase*)this)->NativeFunctionBase_1414aa0f0(name, cls, 0, 2);
     self->unk00 = vtbl_1419964e8;
-    this->stub = a4;
+    this->stub = callback;
     unsigned* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
     volatile unsigned long long& variantTemp = *(volatile unsigned long long*)&((void*)this);  // src: GUESS (low) arg-1 home slot reused as temp
     unsigned long long tagLo, tagHi;  // src: GUESS (low)
@@ -352,11 +352,11 @@ NativeFunction2* NativeFunction2::Construct_TESFaction(const char* name /* src: 
 
 // sub_140a38e30  name: BSScript::NF_util::NativeFunction2<TESForm,void,Actor*,TESObjectREFR*>::NativeFunction2  // src: GUESS (confidence: medium) (calls NativeFunctionBase ctor first, then sets vtable and fills fields, so it is a constructor)
 // sub_140a38e30: NativeFunction2<TESForm,void,Actor*,TESObjectREFR*> ctor; sets vtable, fetches ref via vfunc +0x50, releases old ref.
-NativeFunction2* NativeFunction2::Construct_TESForm(const char* name /* src: GUESS (medium) */, const char* cls /* src: GUESS (medium) */, void* arg4 /* src: GUESS (low) */, void** refHolder /* src: GUESS (medium) */) {
+NativeFunction2* NativeFunction2::Construct_TESForm(const char* name /* src: GUESS (medium) */, const char* cls /* src: GUESS (medium) */, void* callback /* src: GUESS (low) */, void** refHolder /* src: GUESS (medium) */) {
     SKD_FN(140a38e30);
     ((BSScript__NF_util__NativeFunctionBase*)this)->NativeFunctionBase_1414aa0f0(name, cls, 0, 2);
     *((void**)this) = BSScript_NativeFunction2_TESForm_void_Actor_Ptr_TESObjectREFR_Ptr_vftable;
-    this->stub = arg4;
+    this->stub = callback;
     ModuleTlsBlock* tebBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
     int* tagSlot /* src: GUESS (low) */ = (int*)&tebBase->allocTag;
     TagScope_140a38e30 tag(tagSlot); // temporarily sets the tag slot, restored on scope exit

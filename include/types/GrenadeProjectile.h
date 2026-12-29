@@ -295,7 +295,7 @@ struct GrenadeProjectile : public Projectile {
     SKD_METHOD unsigned int ReportHavokDeactivation_1407ec3a0(); // sub_1407ec3a0
     SKD_METHOD unsigned int TurnOff_1407ec630(Actor* owner /* src: GUESS (medium) */, char noDeactivateSound /* src: GUESS (high) */); // sub_1407ec630
     SKD_METHOD unsigned int FinishLoadGame(BGSLoadGameBuffer* a_buf /* src: GUESS (high) */);           // sub_1407ec7d0
-    SKD_METHOD long long AddImpact(TESObjectREFR* ref, int* a3, int* a4, char* a5, unsigned a6, bool a7);           // sub_1407ec990
+    SKD_METHOD long long AddImpact(TESObjectREFR* ref, int* targetLoc /* src: GUESS (medium) */, int* velocity /* src: GUESS (medium) */, char* collidable /* src: GUESS (medium) */, unsigned a6, bool a7);           // sub_1407ec990
     SKD_METHOD void Track();                            // sub_1407ec8e0
     SKD_METHOD void HitBackToShooter();                 // sub_1407ec670
     SKD_METHOD BGSDecalGroup* GetDecalGroup_1407ec890(); // sub_1407ec890

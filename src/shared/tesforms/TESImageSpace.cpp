@@ -132,6 +132,7 @@ void** TESImageSpace::Destruct() {
 }
 
 // sub_1402a62b0  name: TESImageSpace::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1402a62b0: TESImageSpace::Load -- record subrecord loader (EDID/OBND/VMAD/CNAM/DNAM/ENAM/HNAM/TNAM)
 bool TESImageSpace::Load(TESFile* mod) {
     SKD_FN(1402a62b0);
@@ -163,9 +164,9 @@ bool TESImageSpace::Load(TESFile* mod) {
             (*(__m128*)&this->data.hdr.eyeAdaptSpeed) = enam.v0;
             this->data.hdr.skyScale = enam.f2;
             this->data.hdr.sunlightScale = enam.f1;
-            float f0 = enam.f0;  // src: GUESS (low) float shared by two fields
-            this->data.hdr.white = f0;
-            this->data.hdr.receiveBloomThreshold = f0;
+            float whiteLevel = enam.f0;  // src: GUESS (low) float shared by two fields
+            this->data.hdr.white = whiteLevel;
+            this->data.hdr.receiveBloomThreshold = whiteLevel;
             copy_mem(&this->data.cinematic, enam.cnam, 0x0C);
             copy_mem(&this->data.tint, enam.xnam, 0x10);
             break;

@@ -100,14 +100,14 @@ struct NiFloatData : public NiObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiFloatData* Construct();                // sub_1402a8ab0
-    SKD_METHOD NiFloatData* DeletingDtor(unsigned int a2);       // sub_1402a8db0
+    SKD_METHOD NiFloatData* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1402a8db0
     SKD_METHOD void SaveBinary_140f60a80(NiStream& stream); // sub_140f60a80
     SKD_METHOD void Destruct();                         // sub_140f60ca0
     SKD_METHOD void ReplaceAnim(NiFloatKey* pkKeys /* name src: FO4_PDB */, int uiNumKeys /* name src: FO4_PDB */, int eType /* name src: FO4_PDB */); // sub_140f60d00
     static SKD_METHOD NiFloatData* CreateObject();      // sub_140f60be0
-    SKD_METHOD void SetAnim(void* a2__p, unsigned int a3, int a4); // sub_140f60d90
+    SKD_METHOD void SetAnim(void* a2__p, unsigned int elementCount /* src: GUESS (medium) */, int keySizeIndex /* src: GUESS (medium) */); // sub_140f60d90
     SKD_METHOD long long GuaranteeKeysAtStartAndEnd(float x /* src: GUESS (low) */, float y /* src: GUESS (low) */); // sub_140f60df0
-    SKD_METHOD __int64 GetSequenceData(float a2 /* src: GUESS (low) */, float a3 /* src: GUESS (low) */, volatile long** outRef /* src: GUESS (medium) */); // sub_140f60e40
+    SKD_METHOD __int64 GetSequenceData(float startTime /* src: GUESS (low) */, float endTime /* src: GUESS (low) */, volatile long** outRef /* src: GUESS (medium) */); // sub_140f60e40
     static SKD_METHOD void* Create();                   // sub_140f60fa0
 };
 

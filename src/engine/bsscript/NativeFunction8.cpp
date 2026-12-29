@@ -152,6 +152,7 @@ NativeFunction8* NativeFunction8::DeletingDtor_TESObjectREFR_BGSImpactDataSetStr
 }
 
 // sub_140a5c5e0  name: BSScript::NativeFunction8<TESObjectREFR,void,float,float,float,float,float,float,float,float>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction8@VTESObjectREFR@@XMMMMMMMM@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction8@VTESObjectREFR@@XMMMMMMMM@BSScript)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Papyrus native function binder thunk unpacking 8 float arguments and invoking callback at +0x50
 unsigned int NativeFunction8::MarshallAndDispatch(unsigned int* arSelf /* name src: FO4_PDB */, uintptr_t arVM /* name src: FO4_PDB */, unsigned int auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, void* frame__p) {
     SKD_FN(140a5c5e0);
@@ -159,65 +160,65 @@ unsigned int NativeFunction8::MarshallAndDispatch(unsigned int* arSelf /* name s
     unsigned int offset = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->vtable, (unsigned long long)frame);
     unsigned int count = frame->numArgs;
 
-    float f0;
+    float firstFloat;
     if (count != 0) {
-        f0 = frame->GetFloat(0, offset);
+        firstFloat = frame->GetFloat(0, offset);
         count = frame->numArgs;
     } else {
-        f0 = 0.0f;
+        firstFloat = 0.0f;
     }
 
-    float f1;
+    float secondFloat;
     if (count > 1) {
-        f1 = frame->GetFloat(1, offset);
+        secondFloat = frame->GetFloat(1, offset);
         count = frame->numArgs;
     } else {
-        f1 = 0.0f;
+        secondFloat = 0.0f;
     }
 
-    float f2;
+    float thirdFloat;
     if (count > 2) {
-        f2 = frame->GetFloat(2, offset);
+        thirdFloat = frame->GetFloat(2, offset);
         count = frame->numArgs;
     } else {
-        f2 = 0.0f;
+        thirdFloat = 0.0f;
     }
 
-    float f3;
+    float fourthFloat;
     if (count > 3) {
-        f3 = frame->GetFloat(3, offset);
+        fourthFloat = frame->GetFloat(3, offset);
         count = frame->numArgs;
     } else {
-        f3 = 0.0f;
+        fourthFloat = 0.0f;
     }
 
-    float f4;
+    float fifthFloat;
     if (count > 4) {
-        f4 = frame->GetFloat(4, offset);
+        fifthFloat = frame->GetFloat(4, offset);
         count = frame->numArgs;
     } else {
-        f4 = 0.0f;
+        fifthFloat = 0.0f;
     }
 
-    float f5;
+    float sixthFloat;
     if (count > 5) {
-        f5 = frame->GetFloat(5, offset);
+        sixthFloat = frame->GetFloat(5, offset);
         count = frame->numArgs;
     } else {
-        f5 = 0.0f;
+        sixthFloat = 0.0f;
     }
 
-    float f6;
+    float seventhFloat;
     if (count > 6) {
-        f6 = frame->GetFloat(6, offset);
+        seventhFloat = frame->GetFloat(6, offset);
         count = frame->numArgs;
     } else {
-        f6 = 0.0f;
+        seventhFloat = 0.0f;
     }
 
-    float f7 = 0.0f;
+    float eighthFloat = 0.0f;
     if (count > 7) {
-        f7 = frame->GetFloat(7, offset);
+        eighthFloat = frame->GetFloat(7, offset);
     }
 
     typedef void(__fastcall * CallbackFn)(
@@ -228,7 +229,7 @@ unsigned int NativeFunction8::MarshallAndDispatch(unsigned int* arSelf /* name s
     bool res = true;
     long long base = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(arSelf);
     if (base != 0) {
-        fn(arVM, auiStackID, base, f0, f1, f2, f3, f4, f5, f6, f7);
+        fn(arVM, auiStackID, base, firstFloat, secondFloat, thirdFloat, fourthFloat, fifthFloat, sixthFloat, seventhFloat, eighthFloat);
     } else {
         res = false;
     }
@@ -243,6 +244,7 @@ unsigned int NativeFunction8::MarshallAndDispatch(unsigned int* arSelf /* name s
 }
 
 // sub_140a5ca40  name: BSScript::NativeFunction8<TESObjectREFR,bool,BGSImpactDataSet*,const BSFixedString&,float,float,float,float,bool,bool>::MarshallAndDispatch  // src: COMMONLIB (NativeFunctionBase vtable slot 0x16: bool MarshallAndDispatch(Variable&, VirtualMachine&, VMStackID, Variable&, const StackFrame&); class from RTTI, vtbl_1419ae500)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Unpacks (BGSImpactDataSet* (form type 0x65), BSFixedString (empty string when absent), float x4, bool, bool)
 // from the stack frame, resolves the TESObjectREFR self object (sub_140a56b20(base, vm)) and calls the native at
 // +0x50 as fn(vm, stackID, self, set, &str, f2, f3, f4, f5, b6, b7); the bool result goes into the result
@@ -252,11 +254,11 @@ bool NativeFunction8::MarshallAndDispatch(void* base, void* vm, unsigned stackID
     unsigned baseOffset = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*frame, (unsigned long long)frame);
     unsigned count = ((Struct_140a5ca40_frame*)frame)->unk38;
 
-    // arg0: BGSImpactDataSet* (form type 0x65), resolved only when the variable is an object of that type
-    Opaque_140a5ca40_arg0* arg0 = 0;
+    // impactSet: BGSImpactDataSet* (form type 0x65), resolved only when the variable is an object of that type
+    Opaque_140a5ca40_arg0* impactSet = 0;
     if (count != 0) {
         unsigned* var0 = (unsigned*)BSScript_Stack_GetStackFrameVariable(*frame, frame, nullptr, baseOffset);  // src: GUESS (medium)
-        arg0 = 0;
+        impactSet = 0;
         if (GetVarType(var0) == 1) {
             char* obj = *(char**)BSScript_Variable_AsObjectReference(var0);  // src: GUESS (medium)
             if (obj) {
@@ -270,7 +272,7 @@ bool NativeFunction8::MarshallAndDispatch(void* base, void* vm, unsigned stackID
                         SkyrimScript__HandlePolicy* policy2 = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (medium)
                         if (policy2->IsHandleLoaded((uint64_t)handle)) {
                             SkyrimScript__HandlePolicy* policy3 = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (medium)
-                            arg0 = (Opaque_140a5ca40_arg0*)policy3->GetObjectForHandle(0x65, (uint64_t)handle);
+                            impactSet = (Opaque_140a5ca40_arg0*)policy3->GetObjectForHandle(0x65, (uint64_t)handle);
                         }
                     }
                 }
@@ -279,59 +281,59 @@ bool NativeFunction8::MarshallAndDispatch(void* base, void* vm, unsigned stackID
         count = ((Struct_140a5ca40_frame*)frame)->unk38;
     }
 
-    // arg1: BSFixedString; empty string when the argument is absent
-    void* arg1;
+    // text: BSFixedString; empty string when the argument is absent
+    void* text;
     if (count > 1)
-        arg1 = BSScript_Variable_AsStringReference((void*)BSScript_Stack_GetStackFrameVariable(*frame, frame, (void*)1, baseOffset));
+        text = BSScript_Variable_AsStringReference((void*)BSScript_Stack_GetStackFrameVariable(*frame, frame, (void*)1, baseOffset));
     else
-        arg1 = InputEvent_QUserEvent_7eed0();
+        text = InputEvent_QUserEvent_7eed0();
     count = ((Struct_140a5ca40_frame*)frame)->unk38;
 
-    float arg2 = 0.0f;
-    float arg5 = 0.0f;
+    float firstFloat = 0.0f;
+    float fourthFloat = 0.0f;
     if (count > 2) {
         Struct_140a5ca40_var2* var2 = (Struct_140a5ca40_var2*)BSScript_Stack_GetStackFrameVariable(*frame, frame, (void*)2, baseOffset);  // src: GUESS (medium)
         if (GetVarType((unsigned*)var2) == 4)
-            arg2 = var2->unk08;
+            firstFloat = var2->unk08;
         count = ((Struct_140a5ca40_frame*)frame)->unk38;
     }
 
-    float arg3 = 0.0f;
+    float secondFloat = 0.0f;
     if (count > 3) {
         Struct_140a5ca40_var2* var3 = (Struct_140a5ca40_var2*)BSScript_Stack_GetStackFrameVariable(*frame, frame, (void*)3, baseOffset);  // src: GUESS (medium)
         if (GetVarType((unsigned*)var3) == 4)
-            arg3 = var3->unk08;
+            secondFloat = var3->unk08;
         count = ((Struct_140a5ca40_frame*)frame)->unk38;
     }
 
-    float arg4 = 0.0f;
+    float thirdFloat = 0.0f;
     if (count > 4) {
         Struct_140a5ca40_var2* var4 = (Struct_140a5ca40_var2*)BSScript_Stack_GetStackFrameVariable(*frame, frame, (void*)4, baseOffset);  // src: GUESS (medium)
         if (GetVarType((unsigned*)var4) == 4)
-            arg4 = var4->unk08;
+            thirdFloat = var4->unk08;
         count = ((Struct_140a5ca40_frame*)frame)->unk38;
     }
 
     if (count > 5) {
         Struct_140a5ca40_var2* var5 = (Struct_140a5ca40_var2*)BSScript_Stack_GetStackFrameVariable(*frame, frame, (void*)5, baseOffset);  // src: GUESS (medium)
         if (GetVarType((unsigned*)var5) == 4)
-            arg5 = var5->unk08;
+            fourthFloat = var5->unk08;
         count = ((Struct_140a5ca40_frame*)frame)->unk38;
     }
 
-    bool arg6 = false;
+    bool isFirst = false;
     if (count > 6) {
         Struct_140a5ca40_var6* var6 = (Struct_140a5ca40_var6*)BSScript_Stack_GetStackFrameVariable(*frame, frame, (void*)6, baseOffset);  // src: GUESS (medium)
         if (GetVarType(&var6->unk00) == 5)
-            arg6 = var6->unk08 != 0;
+            isFirst = var6->unk08 != 0;
         count = ((Struct_140a5ca40_frame*)frame)->unk38;
     }
 
-    bool arg7 = false;
+    bool isSecond = false;
     if (count > 7) {
         Struct_140a5ca40_var6* var7 = (Struct_140a5ca40_var6*)BSScript_Stack_GetStackFrameVariable(*frame, frame, (void*)7, baseOffset);  // src: GUESS (medium)
         if (GetVarType(&var7->unk00) == 5)
-            arg7 = var7->unk08 != 0;
+            isSecond = var7->unk08 != 0;
     }
 
     // Native callback stored at +0x50 of the bound function object
@@ -340,7 +342,7 @@ bool NativeFunction8::MarshallAndDispatch(void* base, void* vm, unsigned stackID
     void* obj = ((void* (*)(void* base, void* vm))BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable)(base, vm);  // src: GUESS (medium)
     if (!obj)
         return false;
-    bool res = cb(vm, stackID, obj, arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7);  // src: GUESS (medium)
+    bool res = cb(vm, stackID, obj, impactSet, text, firstFloat, secondFloat, thirdFloat, fourthFloat, isFirst, isSecond);  // src: GUESS (medium)
     {
         TempVar tmp(res);
         BSScript_Variable_Assign(retVal, tmp.data);

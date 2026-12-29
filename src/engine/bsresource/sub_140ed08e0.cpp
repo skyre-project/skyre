@@ -64,8 +64,8 @@ struct Trav {
     }
 };
 }
-extern "C" void sub_140ed08e0(Struct_140ecff70* self, Opaque_140ed08e0_a2* a2) {
+extern "C" void sub_140ed08e0(Struct_140ecff70* self, Opaque_140ed08e0_a2* prefixPath /* src: GUESS (low) */) {
     Loc loc(self->unk08);  // src: GUESS (medium) -- traversal state object
     Trav t(self->unk00);  // src: GUESS (medium) -- traverser over the tree root
-    ((void (*)(void*, void*, void*))(*(const BSResource__Location_vtbl**)&loc)->DoTraversePrefix)(&loc, a2, &t);
+    ((void (*)(void*, void*, void*))(*(const BSResource__Location_vtbl**)&loc)->DoTraversePrefix)(&loc, prefixPath, &t);
 }

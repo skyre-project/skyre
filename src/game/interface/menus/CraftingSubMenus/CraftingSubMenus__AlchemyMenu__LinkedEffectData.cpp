@@ -111,24 +111,25 @@ struct Context {
 }
 
 // sub_140922b60  name: CraftingSubMenus::AlchemyMenu::LinkedEffectData::GetCreationEffects  // src: LE_MAP (?GetCreationEffects@LinkedEffectData@AlchemyMenu@CraftingSubMenus@@QAEXAAV?$BSTArray@VEffectItem@@VBSTArrayHeapAllocator@@@@_N1@Z, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 5.9)
-// sub_140922b60: collects unique active/linked entries into a2 using a local BSTSmallArray<uint32_t, 4>
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140922b60: collects unique active/linked entries into effectList using a local BSTSmallArray<uint32_t, 4>
 // Draft fk05 checked line by line against the retail asm (2026-11-26); it was a trap stub (bit tests fixed: register bt of the 16-bit mask).
-void CraftingSubMenus__AlchemyMenu__LinkedEffectData::GetCreationEffects(void* a2__p, bool a3, bool a4) {
+void CraftingSubMenus__AlchemyMenu__LinkedEffectData::GetCreationEffects(void* a2__p, bool useMask /* src: GUESS (medium) */, bool hostileOnly /* src: GUESS (medium) */) {
     SKD_FN(140922b60);
-    Context* a1 = (Context*)this;
-    Opaque_140922b60_a2* a2 = (Opaque_140922b60_a2*)a2__p;
-    if (a1->count == 0)
+    Context* linkedData = (Context*)this;
+    Opaque_140922b60_a2* effectList = (Opaque_140922b60_a2*)a2__p;
+    if (linkedData->count == 0)
         return;
 
     SmallArray4 seen;
     unsigned char refFlag = 0;
 
-    if (a4) {
+    if (hostileOnly) {
         unsigned int found = 0xFFFFFFFF;
         unsigned int i = 0;
-        unsigned int n = a1->count;
+        unsigned int n = linkedData->count;
         while (i < n) {
-            if ((!a3 && a1->entries[i].next != 0xFFFFFFFF) || CraftingSubMenus_AlchemyMenu_LinkedEffectData_GetHasKnownMatchedEffect(a1, i)) {
+            if ((!useMask && linkedData->entries[i].next != 0xFFFFFFFF) || CraftingSubMenus_AlchemyMenu_LinkedEffectData_GetHasKnownMatchedEffect(linkedData, i)) {
                 found = i;
             }
             ++i;
@@ -136,8 +137,8 @@ void CraftingSubMenus__AlchemyMenu__LinkedEffectData::GetCreationEffects(void* a
                 break;
         }
         if (found != 0xFFFFFFFF) {
-            Entry* e = &a1->entries[found];
-            TableContainer* tc = a1->tables;
+            Entry* e = &linkedData->entries[found];
+            TableContainer* tc = linkedData->tables;
             unsigned int tIdx = e->idx0;
             SubTable* st = (tIdx < tc->size) ? *tc->data[tIdx].ptr : nullptr;
             char* item;
@@ -150,12 +151,12 @@ void CraftingSubMenus__AlchemyMenu__LinkedEffectData::GetCreationEffects(void* a
     }
 
     unsigned int idx = 0;
-    unsigned int total = a1->count;
+    unsigned int total = linkedData->count;
     if (total != 0) {
         while (true) {
-            Entry* base = a1->entries;
+            Entry* base = linkedData->entries;
             Entry* cur = &base[idx];
-            TableContainer* tc = a1->tables;
+            TableContainer* tc = linkedData->tables;
             unsigned int tcSize = tc->size;
             unsigned int tIdx = cur->idx0;
             SubTable* st = (tIdx < tcSize) ? *tc->data[tIdx].ptr : nullptr;
@@ -181,12 +182,12 @@ void CraftingSubMenus__AlchemyMenu__LinkedEffectData::GetCreationEffects(void* a
                                 goto next_iter_reload;
                         }
 
-                        if (a3) {
+                        if (useMask) {
                             bool matched = false;
                             if (idx < total) {
-                                SubTable* st2 = (tIdx < tcSize) ? *tc->data[tIdx].ptr : nullptr;
-                                if (st2) {
-                                    unsigned maskVal = st2->mask;
+                                SubTable* matchTable = (tIdx < tcSize) ? *tc->data[tIdx].ptr : nullptr;
+                                if (matchTable) {
+                                    unsigned maskVal = matchTable->mask;
                                     if ((maskVal >> (sIdx & 31)) & 1) {
                                         unsigned int walk = cur->next;
                                         if (walk != 0xFFFFFFFF) {
@@ -207,9 +208,9 @@ void CraftingSubMenus__AlchemyMenu__LinkedEffectData::GetCreationEffects(void* a
                                                     break;
                                                 }
                                             }
-                                            if (a4 && EffectItem_IsHostile((char*)item) != refFlag)
+                                            if (hostileOnly && EffectItem_IsHostile((char*)item) != refFlag)
                                                 goto next_iter;
-                                            MagicItem_AddEffect_1e750((__int64*)a2, item);
+                                            MagicItem_AddEffect_1e750((__int64*)effectList, item);
                                             unsigned int newKey = item->baseEffect->formID;
                                             unsigned int slot;
                                             {
@@ -226,8 +227,8 @@ void CraftingSubMenus__AlchemyMenu__LinkedEffectData::GetCreationEffects(void* a
                             }
                         } else {
                             if (cur->next != 0xFFFFFFFF) {
-                                if (!a4 || EffectItem_IsHostile((char*)item) == refFlag) {
-                                    MagicItem_AddEffect_1e750((__int64*)a2, item);
+                                if (!hostileOnly || EffectItem_IsHostile((char*)item) == refFlag) {
+                                    MagicItem_AddEffect_1e750((__int64*)effectList, item);
                                     unsigned int newKey = item->baseEffect->formID;
                                     unsigned int slot;
                                     {
@@ -250,7 +251,7 @@ void CraftingSubMenus__AlchemyMenu__LinkedEffectData::GetCreationEffects(void* a
             _ReadWriteBarrier();
         next_iter_reload:
             ++idx;
-            total = a1->count;
+            total = linkedData->count;
             if (idx >= total)
                 break;
         }

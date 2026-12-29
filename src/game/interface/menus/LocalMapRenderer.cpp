@@ -98,6 +98,7 @@ extern "C" float DAT_141985d58;
 extern "C" char* DAT_1431dfd78;
 
 // sub_140248b60  name: LocalMapRenderer::SetupFogOfWar  // src: FO4_PDB (?SetupFogOfWar@LocalMapRenderer@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 22.6, gap 18.7)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140248b60: refresh shared ref at a1+0x30358, set flags, walk children, update transform, call sub_140ee0930.
 void LocalMapRenderer::SetupFogOfWar() {
     SKD_FN(140248b60);
@@ -119,7 +120,7 @@ void LocalMapRenderer::SetupFogOfWar() {
     unsigned count;  // src: GUESS (low)
     unsigned inner;  // src: GUESS (low)
     unsigned i;  // src: GUESS (low)
-    float t0, t1, t2;  // src: GUESS (low)
+    float savedX, t1, t2;  // src: GUESS (low)
     Opaque_140248b60_nullArg* nullArg;  // src: GUESS (medium)
 
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -189,10 +190,10 @@ void LocalMapRenderer::SetupFogOfWar() {
     }
 LABEL_28:
     shared2 = (Struct_140248b60_shared2*)self->fogOfWarOverlay;
-    t0 = shared2->unk6C;
+    savedX = shared2->unk6C;
     t1 = shared2->unk70;
     t2 = (self->unk302A0 - self->unk302AC) * 0.5f;
-    shared2->unk6C = t0;
+    shared2->unk6C = savedX;
     shared2->unk70 = t1;
     shared2->unk74 = t2;
     nullArg = 0;

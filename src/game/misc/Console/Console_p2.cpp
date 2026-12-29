@@ -213,6 +213,7 @@ extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, in
 extern "C" void BSString_AssignEmpty(char* self);  // 14090d290
 
 // sub_14090a930  name: Console::CalculateConsolePickRefs  // src: LE_MAP (?CalculateConsolePickRefs@Console@@IAEXXZ, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14090a930: raycast / scene-graph form collector with sorted BSTArray deduplication
 void Console::CalculateConsolePickRefs() {
     SKD_FN(14090a930);
@@ -324,10 +325,10 @@ void Console::CalculateConsolePickRefs() {
                     }
 
                     unsigned int insIdx = 0xFFFFFFFF;
-                    unsigned int sz2 = sortedArr.size;
-                    if (sz2) {
+                    unsigned int sortedSize = sortedArr.size;
+                    if (sortedSize) {
                         int lo = 0;
-                        int hi = (int)sz2 - 1;
+                        int hi = (int)sortedSize - 1;
                         if (hi >= 0) {
                             unsigned int v = hrefr;
                             do {

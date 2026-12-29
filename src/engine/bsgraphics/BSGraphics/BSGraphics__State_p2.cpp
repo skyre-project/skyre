@@ -282,6 +282,7 @@ void BSGraphics__State::SetShaderResourceSlot(unsigned idx /* src: GUESS (medium
 }
 
 // sub_14102abd0  name: BSGraphics::State::CreateBlendStates  // src: GUESS (confidence: medium) (loops over blend modes and write masks, calling CreateBlendState on the device into a static table; )
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14102abd0 -- builds the blend-state table: for every blend mode (7) x alpha-to-coverage (2) x write-mask
 // variant (13) it fills a D3D11_BLEND_DESC (0x108 bytes) and calls ID3D11Device::CreateBlendState (vtable +0xa0) on
 // the renderer device (*(DAT_143330188 + 0x38)) twice: once into slot [0] of the table entry and, for the variants
@@ -299,56 +300,56 @@ void BSGraphics__State::CreateBlendStates() {
         ResetRT(desc.rt[k]);
 
     for (unsigned blendMode = 0; blendMode < 7; ++blendMode) {  // src: GUESS (high) (switch selects blend factors)
-        RTDesc& rt0 = desc.rt[0];
+        RTDesc& targetDesc = desc.rt[0];
         switch (blendMode) {
         case 0:
-            rt0.blendEnable = 0;
-            rt0.srcBlend = 2;
-            rt0.srcBlendAlpha = 2;
-            rt0.destBlend = 1;
-            rt0.destBlendAlpha = 1;
+            targetDesc.blendEnable = 0;
+            targetDesc.srcBlend = 2;
+            targetDesc.srcBlendAlpha = 2;
+            targetDesc.destBlend = 1;
+            targetDesc.destBlendAlpha = 1;
             break;
         case 1:
-            rt0.srcBlend = 5;
-            rt0.srcBlendAlpha = 5;  // SRC_ALPHA
-            rt0.blendEnable = 1;
-            rt0.destBlend = 6;
-            rt0.destBlendAlpha = 6;  // INV_SRC_ALPHA
+            targetDesc.srcBlend = 5;
+            targetDesc.srcBlendAlpha = 5;  // SRC_ALPHA
+            targetDesc.blendEnable = 1;
+            targetDesc.destBlend = 6;
+            targetDesc.destBlendAlpha = 6;  // INV_SRC_ALPHA
             break;
         case 2:
-            rt0.srcBlend = 5;
-            rt0.srcBlendAlpha = 5;
-            rt0.blendEnable = 1;
-            rt0.destBlend = 2;
-            rt0.destBlendAlpha = 2;
+            targetDesc.srcBlend = 5;
+            targetDesc.srcBlendAlpha = 5;
+            targetDesc.blendEnable = 1;
+            targetDesc.destBlend = 2;
+            targetDesc.destBlendAlpha = 2;
             break;
         case 3:
-            rt0.srcBlend = 9;
-            rt0.srcBlendAlpha = 7;  // DEST_COLOR / DEST_ALPHA
-            rt0.blendEnable = 1;
-            rt0.destBlend = 6;
-            rt0.destBlendAlpha = 6;
+            targetDesc.srcBlend = 9;
+            targetDesc.srcBlendAlpha = 7;  // DEST_COLOR / DEST_ALPHA
+            targetDesc.blendEnable = 1;
+            targetDesc.destBlend = 6;
+            targetDesc.destBlendAlpha = 6;
             break;
         case 4:
-            rt0.blendEnable = 1;
-            rt0.srcBlend = 9;
-            rt0.srcBlendAlpha = 2;
-            rt0.destBlend = 1;
-            rt0.destBlendAlpha = 1;
+            targetDesc.blendEnable = 1;
+            targetDesc.srcBlend = 9;
+            targetDesc.srcBlendAlpha = 2;
+            targetDesc.destBlend = 1;
+            targetDesc.destBlendAlpha = 1;
             break;
         case 5:
-            rt0.srcBlend = 2;
-            rt0.srcBlendAlpha = 2;
-            rt0.blendEnable = 1;
-            rt0.destBlend = 2;
-            rt0.destBlendAlpha = 2;
+            targetDesc.srcBlend = 2;
+            targetDesc.srcBlendAlpha = 2;
+            targetDesc.blendEnable = 1;
+            targetDesc.destBlend = 2;
+            targetDesc.destBlendAlpha = 2;
             break;
         case 6:
-            rt0.srcBlend = 2;
-            rt0.srcBlendAlpha = 2;
-            rt0.blendEnable = 1;
-            rt0.destBlend = 6;
-            rt0.destBlendAlpha = 6;
+            targetDesc.srcBlend = 2;
+            targetDesc.srcBlendAlpha = 2;
+            targetDesc.blendEnable = 1;
+            targetDesc.destBlend = 6;
+            targetDesc.destBlendAlpha = 6;
             break;
         default:
             if (IsDebuggerPresent() == 1)
@@ -413,6 +414,7 @@ void BSGraphics__State::CreateBlendStates() {
 }
 
 // sub_14101e7f0  name: BSGraphics::State::UpdateCameraState  // src: GUESS (confidence: medium) (copies camera matrices from srcState into global block, sets v35 from vec, and is called by SetCamer)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14101e7f0: updates global matrix/vector state at 0x1420cff80 and 0x1420cff5c..0x1420cff70, then tail-calls sub_14100ae80
 void BSGraphics__State::UpdateCameraState(void* srcState__p, void* vec__p, unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14101e7f0);
@@ -422,15 +424,15 @@ void BSGraphics__State::UpdateCameraState(void* srcState__p, void* vec__p, unsig
     (void)a1;
     StateBlock* g = reinterpret_cast<StateBlock*>(g_NiParticles_BuildBillboardQuads_float);  // src: GUESS (medium) global state block
 
-    StateBlock s1 = *g;  // src: GUESS (medium) working copy, matrices copied in before write-back
-    s1.m1 = *(const Mat4x4*)srcState->unk40;
-    s1.m2 = *(const Mat4x4*)srcState->unk80;
-    s1.m3 = *(const Mat4x4*)srcState->unkC0;
-    s1.m0 = *(const Mat3x4*)srcState->unk10;
-    s1.m5 = *(const Mat4x4*)srcState->unk180;
-    s1.m4 = *(const Mat4x4*)srcState->unk140;
-    s1.m6 = *(const Mat4x4*)srcState->unk1C0;
-    *g = s1;
+    StateBlock cameraState = *g;  // src: GUESS (medium) working copy, matrices copied in before write-back
+    cameraState.m1 = *(const Mat4x4*)srcState->unk40;
+    cameraState.m2 = *(const Mat4x4*)srcState->unk80;
+    cameraState.m3 = *(const Mat4x4*)srcState->unkC0;
+    cameraState.m0 = *(const Mat3x4*)srcState->unk10;
+    cameraState.m5 = *(const Mat4x4*)srcState->unk180;
+    cameraState.m4 = *(const Mat4x4*)srcState->unk140;
+    cameraState.m6 = *(const Mat4x4*)srcState->unk1C0;
+    *g = cameraState;
 
     g_BSGraphics_State_UpdateCameraState_float[0] = srcState->unk278;
     g_BSGraphics_State_UpdateCameraState_float[1] = srcState->unk27C;
@@ -439,9 +441,9 @@ void BSGraphics__State::UpdateCameraState(void* srcState__p, void* vec__p, unsig
     g_BSGraphics_UpdateCameraState_float[1] = srcState->unk264;
     g_BSGraphics_UpdateCameraState_float_3 = srcState->unk268;
 
-    StateBlock s2 = *g;  // src: GUESS (medium) second copy so only v35 changes before store
-    s2.v35 = *vec;
-    *g = s2;
+    StateBlock vectorState = *g;  // src: GUESS (medium) second copy so only v35 changes before store
+    vectorState.v35 = *vec;
+    *g = vectorState;
 
     BSGraphics_UpdatePerFrameConstants(BSGraphics_gRenderer, flags);
 }

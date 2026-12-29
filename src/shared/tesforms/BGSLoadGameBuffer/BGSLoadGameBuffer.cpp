@@ -449,6 +449,7 @@ bool BGSLoadGameBuffer::ReadTESObjectREFRFromLoadBuffer(void** outRef /* src: GU
 }
 
 // sub_14061efe0  name: Load_VersionedObjectFields  // src: GUESS (confidence: low) (reads version-gated fields from buf into self +0x30..+0x48, including BSFixedString members and a na)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14061efe0: deserializes object fields and BSFixedString members from a stream
 void BGSLoadGameBuffer::sub_14061efe0(char* self /* src: GUESS (low) */) {
     SKD_FN(14061efe0);
@@ -463,10 +464,10 @@ void BGSLoadGameBuffer::sub_14061efe0(char* self /* src: GUESS (low) */) {
         BGSLoadGameBuffer_LoadDataEndian(((char*)this), &v27, 4, 4);
         ((Struct_14061efe0_self*)self)->unk34 = v27;
 
-        char* s1 = this->BGSLoadGameBuffer::ReadString(nullptr);
-        StrGuard g(s1);
+        char* firstString = this->BGSLoadGameBuffer::ReadString(nullptr);
+        StrGuard g(firstString);
         {
-            FixedStr fs(s1);
+            FixedStr fs(firstString);
             BSFixedString_MoveAssign(self + 0x08, (char*)&fs);
         }
 
@@ -474,28 +475,28 @@ void BGSLoadGameBuffer::sub_14061efe0(char* self /* src: GUESS (low) */) {
         BGSLoadGameBuffer_LoadDataEndian(((char*)this), &v28, 4, 4);
         ((Struct_14061efe0_self*)self)->unk38 = v28;
 
-        char* s2 = this->BGSLoadGameBuffer::ReadString(nullptr);
-        g.p = s2;
-        if (s1)
-            operator_delete_sized(s1, 1);
+        char* secondString = this->BGSLoadGameBuffer::ReadString(nullptr);
+        g.p = secondString;
+        if (firstString)
+            operator_delete_sized(firstString, 1);
         {
-            FixedStr fs(s2);
+            FixedStr fs(secondString);
             BSFixedString_MoveAssign(self + 0x18, (char*)&fs);
         }
 
-        char* s3 = this->BGSLoadGameBuffer::ReadString(nullptr);
-        g.p = s3;
-        if (s2)
-            operator_delete_sized(s2, 1);
+        char* thirdString = this->BGSLoadGameBuffer::ReadString(nullptr);
+        g.p = thirdString;
+        if (secondString)
+            operator_delete_sized(secondString, 1);
         {
-            FixedStr fs(s3);
+            FixedStr fs(thirdString);
             BSFixedString_MoveAssign(self + 0x20, (char*)&fs);
         }
 
         char tmpBuf[0x104];  // scratch for the name read below (src: GUESS (low))
         memset(tmpBuf, 0, 0x104);
-        char* s4 = this->ReadString(tmpBuf);  // src: GUESS (low)
-        TESForm* obj = TESForm_GetFormByEditorID(s4);
+        char* editorId = this->ReadString(tmpBuf);  // src: GUESS (low)
+        TESForm* obj = TESForm_GetFormByEditorID(editorId);
         if (obj) {
             TESFullName* subObj = (TESFullName*)((Struct_14061efe0_obj*)obj)->unk20;  // embedded sub-object of the looked-up form (src: GUESS (low))
             const char* name = subObj->GetFullName();  // src: GUESS (low)
@@ -518,16 +519,16 @@ void BGSLoadGameBuffer::sub_14061efe0(char* self /* src: GUESS (low) */) {
         BGSLoadGameBuffer_LoadDataEndian(((char*)this), &v20, 4, 4);
         BGSSaveLoadFileEntry_SetSaveTime(self, (char*)(uintptr_t)v21, (char*)(uintptr_t)v20);
 
-        uint64_t v19 = g_BGSSaveLoadHeader_SaveHeader_qword;
-        BGSLoadGameBuffer_LoadDataEndian(((char*)this), &v19, 4, 4);
-        BGSLoadGameBuffer_LoadDataEndian(((char*)this), (char*)&v19 + 4, 4, 4);
-        ((Struct_14061efe0_self*)self)->unk44 = v19;
-        ((Struct_14061efe0_self*)self)->unk48 = v19 >> 32;
+        uint64_t headerWord = g_BGSSaveLoadHeader_SaveHeader_qword;
+        BGSLoadGameBuffer_LoadDataEndian(((char*)this), &headerWord, 4, 4);
+        BGSLoadGameBuffer_LoadDataEndian(((char*)this), (char*)&headerWord + 4, 4, 4);
+        ((Struct_14061efe0_self*)self)->unk44 = headerWord;
+        ((Struct_14061efe0_self*)self)->unk48 = headerWord >> 32;
 
         if (version >= 11) {
-            unsigned short v25 = 0;
-            BGSLoadGameBuffer_LoadDataEndian(((char*)this), &v25, 2, 2);
-            flag11 = v25;
+            unsigned short flagWord = 0;
+            BGSLoadGameBuffer_LoadDataEndian(((char*)this), &flagWord, 2, 2);
+            flag11 = flagWord;
         }
         sub_140614860(self, flag11);
     }
@@ -606,6 +607,7 @@ BGSLoadGameBuffer* BGSLoadGameBuffer::DeletingDtor(unsigned int flags /* src: GU
 }
 
 // sub_1406e4030  name: LoadIndexedValueTable  // src: GUESS (confidence: low) (reads count and id/value pairs from load buffer, sorts ids, emits string and value table)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1406e4030 -- load an indexed table from the load-game buffer a1: reads a count n
 // (sub_140637e10), then n pairs (id dword, value dword) into three scrap arrays (id+1 byte x2
 // and value dword), sorts the first byte array (quicksort over sub_1406e3f40), writes the
@@ -646,9 +648,9 @@ void BGSLoadGameBuffer::sub_1406e4030(unsigned long long* outTable /* src: GUESS
         unsigned lo = 0;  // src: GUESS (medium)
         unsigned hi = lastIdx;  // src: GUESS (medium)
         unsigned char* data = A.data;  // src: GUESS (medium)
-        Struct_1406e4030_p0* p0 = (Struct_1406e4030_p0*)A.data;  // src: GUESS (low)
+        Struct_1406e4030_p0* firstEntry = (Struct_1406e4030_p0*)A.data;  // src: GUESS (low)
         for (;;) {
-            unsigned char pivot = p0->unk00;  // src: GUESS (medium)
+            unsigned char pivot = firstEntry->unk00;  // src: GUESS (medium)
             bool restart = false;  // src: GUESS (medium)
             do {
                 if (data[hi] <= pivot) {

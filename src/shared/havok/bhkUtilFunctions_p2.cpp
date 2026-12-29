@@ -175,6 +175,7 @@ struct FunctorGuard {
 }
 
 // sub_141052e20  name: bhkUtilFunctions::RemoveSpringConstraints  // src: LE_MAP (?RemoveSpringConstraints@bhkUtilFunctions@@YAXPAVNiAVObject@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.3, gap 11.4)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // static
 void bhkUtilFunctions::RemoveSpringConstraints(NiAVObject* self) {
     SKD_FN(141052e20);
@@ -191,8 +192,8 @@ void bhkUtilFunctions::RemoveSpringConstraints(NiAVObject* self) {
             ScrapAllocGuard& scrap = sfull.scrap;
             ArrayBaseGuard& arrBase = sfull.arrBase;
             {
-                FunctorGuard f1(&scrap.alloc);
-                BSTArrayBase_InitialReserve(&arrBase, (void***)&f1.func, count, 8u);
+                FunctorGuard scrapFunctorA(&scrap.alloc);
+                BSTArrayBase_InitialReserve(&arrBase, (void***)&scrapFunctorA.func, count, 8u);
             }
 
             unsigned int i = 0;  // src: GUESS (medium)
@@ -239,8 +240,8 @@ void bhkUtilFunctions::RemoveSpringConstraints(NiAVObject* self) {
                                 void** items = node->items;
                                 unsigned int newIndex;
                                 {
-                                    FunctorGuard f2(&scrap.alloc);
-                                    newIndex = BSTArrayBase_AddUninitialized(&arrBase.size, (IAllocatorFunctor*)&f2.func, scrap.alloc.capacity, 8u);
+                                    FunctorGuard scrapFunctorB(&scrap.alloc);
+                                    newIndex = BSTArrayBase_AddUninitialized(&arrBase.size, (IAllocatorFunctor*)&scrapFunctorB.func, scrap.alloc.capacity, 8u);
                                 }
                                 if (newIndex != 0xFFFFFFFF) {
                                     Struct_141052e20_v15* newSlot = (Struct_141052e20_v15*)&scrap.alloc.data[newIndex];

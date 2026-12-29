@@ -102,6 +102,7 @@ struct RefGuard {
 extern "C" char ExtraDataList_SetPatrolRefInUse(void* p, int flag);  // 14016e140
 
 // sub_1407bcbc0  name: PatrolActorPackageData::BuildReferenceArray  // src: FO4_PDB (order: between 1407bcb10 and 1407bce20; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 489, here 468)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_1407bcbc0: builds chain of form IDs into array at +0x18 and detects cycles
 bool PatrolActorPackageData::BuildReferenceArray(unsigned* handle /* src: GUESS (medium) */, bool recordIndex /* src: GUESS (low) */) {
     SKD_FN(1407bcbc0);
@@ -168,8 +169,8 @@ bool PatrolActorPackageData::BuildReferenceArray(unsigned* handle /* src: GUESS 
                 this->loopAroundIndex = found;
             } else {
                 unsigned tmp3;
-                unsigned* pv2 = cur->GetHandle(&tmp3);
-                BSTArray_PushBack_8fc50((char*)arr, pv2);
+                unsigned* currentHandle = cur->GetHandle(&tmp3);
+                BSTArray_PushBack_8fc50((char*)arr, currentHandle);
             }
             break;
         }

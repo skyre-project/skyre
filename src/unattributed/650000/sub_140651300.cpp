@@ -52,14 +52,14 @@ struct EventData {
 };
 }
 
-extern "C" long long sub_140651300(Opaque_140651300_hInstance* hInstance /* src: GUESS (low) */, Opaque_140651300_unusedArg2* unusedArg2 /* src: GUESS (low) */, Opaque_140651300_arg3* arg3 /* src: GUESS (low) */) {
+extern "C" long long sub_140651300(Opaque_140651300_hInstance* hInstance /* src: GUESS (low) */, Opaque_140651300_unusedArg2* unusedArg2 /* src: GUESS (low) */, Opaque_140651300_arg3* commandLine /* src: GUESS (low) */) {
     unsigned char wasInactive;  // src: GUESS (medium) (set when the window goes inactive, cleared when it is active again)
     HWND mainWindow;  // src: GUESS (medium) (window handle read from the main object at +0x18)
     EventData activateEvent;  // src: GUESS (medium) (code 3 sent on becoming inactive)
     EventData deactivateEvent;  // src: GUESS (medium) (code 4 sent on becoming active)
     MSG Msg;
     g_WinMain_51300_ptr = hInstance;
-    g_WinMain_51300_ptr_2 = arg3;
+    g_WinMain_51300_ptr_2 = commandLine;
     if (Main_Init() && MainInitializeAfterDataLoad()) {
         PlacementMode_Exit(bActivateFromSave_General);
         wasInactive = 0;

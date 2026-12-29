@@ -7,7 +7,7 @@ struct ProcessLists;
 extern "C" void ProcessLists_RemoveTempEffect(void* a, BSTempEffectWeaponBlood* b);  // 140784b20
 extern "C" ProcessLists* DAT_14219e570;
 
-extern "C" long long sub_1404b6180(BSFadeNode* a1, BSTempEffectWeaponBlood* a2) {
-    ProcessLists_RemoveTempEffect(ProcessLists_pInstance, a2);  // retail rdx = incoming a2
+extern "C" long long sub_1404b6180(BSFadeNode* a1, BSTempEffectWeaponBlood* effect /* src: GUESS (high) */) {
+    ProcessLists_RemoveTempEffect(ProcessLists_pInstance, effect);  // retail rdx = incoming effect
     return 1;
 }

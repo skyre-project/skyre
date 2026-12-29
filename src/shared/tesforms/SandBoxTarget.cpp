@@ -29,12 +29,12 @@ extern "C" long long BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer* a, void* b)
 
 // sub_14047d4c0  name: SandBoxTarget::SandBoxTarget  // src: FO4_PDB (??0SandBoxTarget@@QEAA@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@W4PROCEDURE@BGSSandbox@@HI@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.7, 5.3 above the next one)
 // sub_14047d4c0: init 4-field record, fetch refcounted object via sub_14017ebe0, release it.
-int* SandBoxTarget::Construct_14047d4c0(int* src /* src: GUESS (medium) */, int a3 /* src: GUESS (low) */, int a4 /* src: GUESS (low) */) {
+int* SandBoxTarget::Construct_14047d4c0(int* src /* src: GUESS (medium) */, int procedure /* src: GUESS (low) */, int a4 /* src: GUESS (low) */) {
     SKD_FN(14047d4c0);
     int* record /* src: GUESS (medium) */ = (int*)this;
     try {
         record[0] = *src;
-        record[1] = a3;
+        record[1] = procedure;
         record[2] = a4;
         record[3] = 0;
         Struct_14047d4c0_fetched* fetched = 0;  // src: GUESS (medium) out-param of sub_14017ebe0

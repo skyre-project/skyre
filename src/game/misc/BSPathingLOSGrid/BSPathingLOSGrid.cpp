@@ -500,11 +500,11 @@ long long BSPathingLOSGrid::Read(char* loadGame /* src: GUESS (medium) */) {
     ((BSPathingStreamRead*)loadGame)->DoRead_4((void*)&readCount);
     unsigned copy = readCount;
     unsigned unk10 = readCount;
-    unsigned v7 = arr->unk10;
+    unsigned oldCount = arr->unk10;
     unsigned unk08 = arr->unk08;
     bool store = true;
-    if (readCount != 0 && readCount != v7 && readCount > unk08) {
-        store = unk08 ? BSTArrayHeapAllocator_Reallocate((void**)arr, readCount, v7, 0, 0, 8)
+    if (readCount != 0 && readCount != oldCount && readCount > unk08) {
+        store = unk08 ? BSTArrayHeapAllocator_Reallocate((void**)arr, readCount, oldCount, 0, 0, 8)
                       : BSTArrayHeapAllocator_Allocate((void**)arr, readCount, 8);
     }
     if (store) arr->unk10 = unk10;
@@ -533,15 +533,15 @@ long long BSPathingLOSGrid::Read(char* loadGame /* src: GUESS (medium) */) {
         } while (index < readCount);
         curPathingLOSGrid = (char*)pathingLOSGrid;
     }
-    BSPathingLOSGrid* r13 = pathingLOSGrid;
+    BSPathingLOSGrid* gridOwner = pathingLOSGrid;
     unsigned flag = 0;
     long long result = ((long long (*)(char*, unsigned int*))(*(const BSPathingStreamRead_vtbl**)loadGame)->DoReadNumericID_C)(loadGame, &flag);
     if (flag) {
         void* p = ((BSNavmeshInfoMap*)BSNavmeshInfoMap_pInstance)->GetNavmeshInfo(flag);  // retail 0x141201b86: edx = flag (tested non-zero)
-        r13->navMeshInfo = p;
+        gridOwner->navMeshInfo = p;
         result = (long long)p;
     } else {
-        r13->navMeshInfo = 0;
+        gridOwner->navMeshInfo = 0;
     }
     (void)curPathingLOSGrid;
     return result;

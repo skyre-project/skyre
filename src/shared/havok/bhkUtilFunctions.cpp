@@ -353,6 +353,7 @@ static_assert(sizeof(Struct_141051d10_obj) == 0x60, "Struct_141051d10_obj layout
 }
 
 // sub_1410527f0  name: bhkUtilFunctions::ReplaceConstraints  // src: LE_MAP (?ReplaceConstraints@bhkUtilFunctions@@YAXPAVNiAVObject@@W4ConstraintType@hkpConstraintData@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.3, gap 7.5)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // static
 unsigned int bhkUtilFunctions::ReplaceConstraints(NiAVObject* self, int kind /* src: GUESS (low) */) {
     SKD_FN(1410527f0);
@@ -392,59 +393,59 @@ unsigned int bhkUtilFunctions::ReplaceConstraints(NiAVObject* self, int kind /* 
                         Struct_1410527f0_bodyA* bodyA = nullptr;  // src: GUESS (medium) first rigid body
                         Struct_1410527f0_bodyB* bodyB = nullptr;  // src: GUESS (medium) second rigid body
 
-                        bhkConstraint* v17 = (bhkConstraint*)constraint->referencedObject;
-                        bhkSerializable* v18;
-                        if (v17) {
-                            v18 = v17->serializable;
+                        bhkConstraint* ownerInstance = (bhkConstraint*)constraint->referencedObject;
+                        bhkSerializable* serialHolder;
+                        if (ownerInstance) {
+                            serialHolder = ownerInstance->serializable;
                         } else {
-                            void** v19 = (void**)constraint->serializable;
-                            v18 = (bhkSerializable*)(v19 ? (char*)*v19 : nullptr);
+                            void** serialSlot = (void**)constraint->serializable;
+                            serialHolder = (bhkSerializable*)(serialSlot ? (char*)*serialSlot : nullptr);
                         }
 
-                        int constraintType = ((int (*)(char*))(*(const bhkSerializable_vtbl**)v18)->AsSubIndexTriShape)((char*)v18);  // src: GUESS (medium) type id from virtual 0x58
+                        int constraintType = ((int (*)(char*))(*(const bhkSerializable_vtbl**)serialHolder)->AsSubIndexTriShape)((char*)serialHolder);  // src: GUESS (medium) type id from virtual 0x58
                         __m128 pivotA;  // src: GUESS (low) pivot from transform +0x60
                         __m128 pivotB;  // src: GUESS (low) pivot from transform +0xA0
 
                         if (constraintType == 2 || constraintType == 7) {
-                            bhkConstraint* v29 = (bhkConstraint*)constraint->referencedObject;
-                            Struct_1410527f0_v30* v30;
-                            if (v29) {
-                                v30 = (Struct_1410527f0_v30*)v29->serializable;
+                            bhkConstraint* pivotOwner = (bhkConstraint*)constraint->referencedObject;
+                            Struct_1410527f0_v30* pivotData;
+                            if (pivotOwner) {
+                                pivotData = (Struct_1410527f0_v30*)pivotOwner->serializable;
                             } else {
-                                void** v31 = (void**)constraint->serializable;
-                                v30 = (Struct_1410527f0_v30*)(v31 ? (char*)*v31 : nullptr);
+                                void** pivotSlot = (void**)constraint->serializable;
+                                pivotData = (Struct_1410527f0_v30*)(pivotSlot ? (char*)*pivotSlot : nullptr);
                             }
-                            pivotA = _mm_loadu_ps(&v30->unk60);
-                            pivotB = _mm_loadu_ps(&v30->unkA0);
-                            Struct_1410527f0_v25* v32 = (Struct_1410527f0_v25*)((char* (*)(char*))(*(const bhkConstraint_vtbl**)constraint)->GethkEntityA)((char*)constraint);
-                            bodyA = (Struct_1410527f0_bodyA*)(v32 ? (char*)v32->unk18 : nullptr);
-                            Struct_1410527f0_v25* v33 = (Struct_1410527f0_v25*)((char* (*)(char*))(*(const bhkConstraint_vtbl**)constraint)->GethkEntityB)((char*)constraint);
-                            bodyB = (Struct_1410527f0_bodyB*)(v33 ? (char*)v33->unk18 : nullptr);
+                            pivotA = _mm_loadu_ps(&pivotData->unk60);
+                            pivotB = _mm_loadu_ps(&pivotData->unkA0);
+                            Struct_1410527f0_v25* bodyEntityA = (Struct_1410527f0_v25*)((char* (*)(char*))(*(const bhkConstraint_vtbl**)constraint)->GethkEntityA)((char*)constraint);
+                            bodyA = (Struct_1410527f0_bodyA*)(bodyEntityA ? (char*)bodyEntityA->unk18 : nullptr);
+                            Struct_1410527f0_v25* bodyEntityB = (Struct_1410527f0_v25*)((char* (*)(char*))(*(const bhkConstraint_vtbl**)constraint)->GethkEntityB)((char*)constraint);
+                            bodyB = (Struct_1410527f0_bodyB*)(bodyEntityB ? (char*)bodyEntityB->unk18 : nullptr);
                         } else if (constraintType == 0xD) {
-                            bhkConstraint* v21 = (bhkConstraint*)constraint->referencedObject;
-                            bhkSerializable* v22;
-                            if (v21) {
-                                v22 = v21->serializable;
+                            bhkConstraint* wrappedOwner = (bhkConstraint*)constraint->referencedObject;
+                            bhkSerializable* wrappedSerial;
+                            if (wrappedOwner) {
+                                wrappedSerial = wrappedOwner->serializable;
                             } else {
-                                void** v23 = (void**)constraint->serializable;
-                                v22 = (bhkSerializable*)(v23 ? (char*)*v23 : nullptr);
+                                void** wrappedSlot = (void**)constraint->serializable;
+                                wrappedSerial = (bhkSerializable*)(wrappedSlot ? (char*)*wrappedSlot : nullptr);
                             }
-                            Struct_1410527f0_v24* v24 = (Struct_1410527f0_v24*)hkpMalleableConstraintData_getWrappedConstraintData((char*)v22);
-                            if ((*(int(__fastcall**)(char*))(*(char**)v24 + 0x58))((char*)v24) == 7) {
-                                pivotA = _mm_loadu_ps(&v24->unk60);
-                                pivotB = _mm_loadu_ps(&v24->unkA0);
-                                Struct_1410527f0_v25* v25 = (Struct_1410527f0_v25*)((char* (*)(char*))(*(const bhkConstraint_vtbl**)constraint)->GethkEntityA)((char*)constraint);
-                                bodyA = (Struct_1410527f0_bodyA*)(v25 ? (char*)v25->unk18 : nullptr);
-                                Struct_1410527f0_v25* v26 = (Struct_1410527f0_v25*)((char* (*)(char*))(*(const bhkConstraint_vtbl**)constraint)->GethkEntityB)((char*)constraint);
-                                bodyB = (Struct_1410527f0_bodyB*)(v26 ? (char*)v26->unk18 : nullptr);
+                            Struct_1410527f0_v24* wrappedData = (Struct_1410527f0_v24*)hkpMalleableConstraintData_getWrappedConstraintData((char*)wrappedSerial);
+                            if ((*(int(__fastcall**)(char*))(*(char**)wrappedData + 0x58))((char*)wrappedData) == 7) {
+                                pivotA = _mm_loadu_ps(&wrappedData->unk60);
+                                pivotB = _mm_loadu_ps(&wrappedData->unkA0);
+                                Struct_1410527f0_v25* entityA = (Struct_1410527f0_v25*)((char* (*)(char*))(*(const bhkConstraint_vtbl**)constraint)->GethkEntityA)((char*)constraint);
+                                bodyA = (Struct_1410527f0_bodyA*)(entityA ? (char*)entityA->unk18 : nullptr);
+                                Struct_1410527f0_v25* entityB = (Struct_1410527f0_v25*)((char* (*)(char*))(*(const bhkConstraint_vtbl**)constraint)->GethkEntityB)((char*)constraint);
+                                bodyB = (Struct_1410527f0_bodyB*)(entityB ? (char*)entityB->unk18 : nullptr);
                             }
-                            if ((*(int(__fastcall**)(char*))(*(char**)v24 + 0x58))((char*)v24) == 2) {
-                                pivotA = _mm_loadu_ps(&v24->unk60);
-                                pivotB = _mm_loadu_ps(&v24->unkA0);
-                                Struct_1410527f0_v25* v27 = (Struct_1410527f0_v25*)((char* (*)(char*))(*(const bhkConstraint_vtbl**)constraint)->GethkEntityA)((char*)constraint);
-                                bodyA = (Struct_1410527f0_bodyA*)(v27 ? (char*)v27->unk18 : nullptr);
-                                Struct_1410527f0_v25* v28 = (Struct_1410527f0_v25*)((char* (*)(char*))(*(const bhkConstraint_vtbl**)constraint)->GethkEntityB)((char*)constraint);
-                                bodyB = (Struct_1410527f0_bodyB*)(v28 ? (char*)v28->unk18 : nullptr);
+                            if ((*(int(__fastcall**)(char*))(*(char**)wrappedData + 0x58))((char*)wrappedData) == 2) {
+                                pivotA = _mm_loadu_ps(&wrappedData->unk60);
+                                pivotB = _mm_loadu_ps(&wrappedData->unkA0);
+                                Struct_1410527f0_v25* entityC = (Struct_1410527f0_v25*)((char* (*)(char*))(*(const bhkConstraint_vtbl**)constraint)->GethkEntityA)((char*)constraint);
+                                bodyA = (Struct_1410527f0_bodyA*)(entityC ? (char*)entityC->unk18 : nullptr);
+                                Struct_1410527f0_v25* entityD = (Struct_1410527f0_v25*)((char* (*)(char*))(*(const bhkConstraint_vtbl**)constraint)->GethkEntityB)((char*)constraint);
+                                bodyB = (Struct_1410527f0_bodyB*)(entityD ? (char*)entityD->unk18 : nullptr);
                             }
                         } else {
                             continue;
@@ -466,17 +467,17 @@ unsigned int bhkUtilFunctions::ReplaceConstraints(NiAVObject* self, int kind /* 
                             (*(void(__fastcall**)(char*, char*))(*(char**)bodyA + 0x1D0))((char*)bodyA, matA);
                             (*(void(__fastcall**)(char*, char*))(*(char**)bodyB + 0x1D0))((char*)bodyB, matB);
 
-                            __m128 v68, v70;
-                            hkVector4_setTransformedPos_a71c0(&v68, matA, &pivotA);
+                            __m128 pivotDelta, v70;
+                            hkVector4_setTransformedPos_a71c0(&pivotDelta, matA, &pivotA);
                             hkVector4_setTransformedPos_a71c0(&v70, matB, &pivotB);
 
-                            v68 = _mm_sub_ps(v68, v70);
-                            __m128 v34 = _mm_mul_ps(v68, v68);
-                            __m128 v35 = _mm_add_ss(_mm_shuffle_ps(v34, v34, 0x55), v34);
-                            __m128 v36 = _mm_add_ss(_mm_shuffle_ps(v34, v34, 0xAA), v35);
-                            __m128 v37 = _mm_shuffle_ps(v36, v36, 0);
-                            v37 = _mm_sqrt_ss(v37);
-                            float dist = _mm_cvtss_f32(_mm_shuffle_ps(v37, v37, 0));
+                            pivotDelta = _mm_sub_ps(pivotDelta, v70);
+                            __m128 diffSq = _mm_mul_ps(pivotDelta, pivotDelta);
+                            __m128 diffSqLow = _mm_add_ss(_mm_shuffle_ps(diffSq, diffSq, 0x55), diffSq);
+                            __m128 diffSqTotal = _mm_add_ss(_mm_shuffle_ps(diffSq, diffSq, 0xAA), diffSqLow);
+                            __m128 diffLenVec = _mm_shuffle_ps(diffSqTotal, diffSqTotal, 0);
+                            diffLenVec = _mm_sqrt_ss(diffLenVec);
+                            float dist = _mm_cvtss_f32(_mm_shuffle_ps(diffLenVec, diffLenVec, 0));
                             volatile float distSpill = dist;
                             (void)distSpill;
                             if (dist == 0.0f) {
@@ -489,34 +490,34 @@ unsigned int bhkUtilFunctions::ReplaceConstraints(NiAVObject* self, int kind /* 
                             bhkStiffSpringObj* spring = new bhkStiffSpringObj(&cinfo.data);
                             arr.push_back(spring);
 
-                            hkpConstraintInstance* v42 = (hkpConstraintInstance*)constraint->referencedObject;
-                            void** v43 = (void**)v42->owner;
-                            if (v43) {
-                                hkpResponseModifier_disableConstraint(v42, v43);
+                            hkpConstraintInstance* springConstraint = (hkpConstraintInstance*)constraint->referencedObject;
+                            void** constraintOwner = (void**)springConstraint->owner;
+                            if (constraintOwner) {
+                                hkpResponseModifier_disableConstraint(springConstraint, constraintOwner);
                             }
                         }
                     } while (++idx < nodeObj->count);
                 }
 
-                Struct_1410527f0_v44* v44 = (Struct_1410527f0_v44*)(*(char*(__fastcall**)(Node1402fa190_1410527f0*))(nodeObj->vftable)->unk138)(nodeObj);
-                Opaque_1410527f0_v45* v45 = (Opaque_1410527f0_v45*)(v44 ? (char*)v44->unk430 : nullptr);
+                Struct_1410527f0_v44* worldHandle = (Struct_1410527f0_v44*)(*(char*(__fastcall**)(Node1402fa190_1410527f0*))(nodeObj->vftable)->unk138)(nodeObj);
+                Opaque_1410527f0_v45* worldObj = (Opaque_1410527f0_v45*)(worldHandle ? (char*)worldHandle->unk430 : nullptr);
 
                 for (unsigned int i = 0; i < arr.size; ++i) {
                     bhkRigidBody_AddLinkedObject((char*)nodeObj, (char*)arr.data[i]);
                     char* item = (char*)arr.data[i];
                     if (item) {
-                        (*(void(__fastcall**)(char*, char*))(*(char**)item + 0x148))(item, (char*)v45);
+                        (*(void(__fastcall**)(char*, char*))(*(char**)item + 0x148))(item, (char*)worldObj);
                     }
                 }
             }
         }
 
-        NiNode* v52 = self->AsNode();  // src: GUESS (medium) child-holder of node
-        if (v52 && v52->children.freeIdx > 0) {
+        NiNode* rootNode = self->AsNode();  // src: GUESS (medium) child-holder of node
+        if (rootNode && rootNode->children.freeIdx > 0) {
             do {
-                char** children = (char**)v52->children.data;
+                char** children = (char**)rootNode->children.data;
                 ::bhkUtilFunctions_ReplaceConstraints((NiAVObject*)(children[childIdx++]), 8);
-            } while (childIdx < v52->children.freeIdx);
+            } while (childIdx < rootNode->children.freeIdx);
         }
     }
 

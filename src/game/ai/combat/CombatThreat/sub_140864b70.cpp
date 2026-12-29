@@ -78,8 +78,8 @@ struct EntryNode {
 
 }  // namespace
 
-extern "C" float sub_140864b70(CombatThreatMap* self /* src: GUESS (high) */, TESObjectREFR* a2, Opaque_140864b70_a3* a3, float a4, RefArray* a5) {
-    RefArray* arr = a5;  // src: GUESS (medium) output array
+extern "C" float sub_140864b70(CombatThreatMap* self /* src: GUESS (high) */, TESObjectREFR* queryActor /* src: GUESS (medium) */, Opaque_140864b70_a3* shapeFilter /* src: GUESS (medium) */, float queryRadius /* src: GUESS (medium) */, RefArray* hitList /* src: GUESS (medium) */) {
+    RefArray* arr = hitList;  // src: GUESS (medium) output array
     RefObj** p = arr->data;  // src: GUESS (medium) cursor over array
     if (p) {
         uint32_t count = arr->size;  // src: GUESS (medium) element count
@@ -103,11 +103,11 @@ extern "C" float sub_140864b70(CombatThreatMap* self /* src: GUESS (high) */, TE
 
     ReadLockGuard guard((unsigned*)&self->lock);
 
-    TESObjectREFR* actor = a2;  // src: GUESS (medium) actor being filtered around
-    unsigned handle = 0;  // src: GUESS (medium) handle of actor a2
-    ((Actor*)a2)->GetActorHandle(&handle);
-    Opaque_140864b70_a3* filterArg = a3;  // src: GUESS (low) filter argument
-    float radius = a4;  // src: GUESS (medium) search radius
+    TESObjectREFR* actor = queryActor;  // src: GUESS (medium) actor being filtered around
+    unsigned handle = 0;  // src: GUESS (medium) handle of actor queryActor
+    ((Actor*)queryActor)->GetActorHandle(&handle);
+    Opaque_140864b70_a3* filterArg = shapeFilter;  // src: GUESS (low) filter argument
+    float radius = queryRadius;  // src: GUESS (medium) search radius
     RefArray* outArr = arr;  // src: GUESS (medium) output array alias
 
     EntryNode* cur = nullptr;  // src: GUESS (medium) table iterator
@@ -143,7 +143,7 @@ extern "C" float sub_140864b70(CombatThreatMap* self /* src: GUESS (high) */, TE
                 buf[0] = 0xFF;
                 if (CombatThreat_CreateCollisionShape(item, radius, buf)) {
                     if (DispatchShapePairTest(buf, tgt)) {
-                        InsertSortedNiPointerByScore(outArr, &cur->value, &a5);
+                        InsertSortedNiPointerByScore(outArr, &cur->value, &hitList);
                     }
                 }
             }
@@ -164,7 +164,7 @@ extern "C" float sub_140864b70(CombatThreatMap* self /* src: GUESS (high) */, TE
         } while (rem);
     }
 
-    char* avOwner = (char*)((Struct_140864b70_a2*)a2)->unkB8;  // src: GUESS (medium) actor value owner
+    char* avOwner = (char*)((Struct_140864b70_a2*)queryActor)->unkB8;  // src: GUESS (medium) actor value owner
     float div = (*(float (**)(char*, uint32_t))(*(char**)avOwner + 8))(avOwner, 0x18);  // src: GUESS (medium) actor value 0x18
     total /= div;
     return total;

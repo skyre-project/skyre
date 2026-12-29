@@ -369,25 +369,26 @@ void MovementAgentActorState::UpdateSmallDelta(void* unused /* src: GUESS (high)
 }
 
 // sub_1411cac80  name: MovementAgentActorState::SetFaceTarget  // src: FO4_PDB (MovementAgentActorState::SetFaceTarget, vtable sim 0.79)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1411cac80: lock this+0x48, copy 6 dwords to this+0x10.., store floats via this+0x40, conditional reset, unlock.
 void MovementAgentActorState::SetFaceTarget(int* arNewFaceTargetC /* name src: FO4_PDB */, float afMaxRotationSpeedMultC /* name src: FO4_PDB */, float afNormalizedRotationAccelerationC /* name src: FO4_PDB */) {
     SKD_FN(1411cac80);
-    MovementAgentActorState* a1 = this;
-    char* lock = (char*)(int32_t*)&((MovementAgentActorState*)&((Struct_1411cac80_a1_b*)a1)[-1].unk00[0])->lock;
+    MovementAgentActorState* agentState = this;
+    char* lock = (char*)(int32_t*)&((MovementAgentActorState*)&((Struct_1411cac80_a1_b*)agentState)[-1].unk00[0])->lock;
     BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
     LockRelease g;
     g.p = lock;
-    *(int*)(uint64_t*)&((MovementAgentActorState*)&((Struct_1411cac80_a1_b*)a1)[-1].unk00[0])->unk30 = arNewFaceTargetC[0];
-    ((Struct_1411cac80_a1*)a1)->unk20 = arNewFaceTargetC[4];
-    ((Struct_1411cac80_a1*)a1)->unk14 = arNewFaceTargetC[1];
-    ((Struct_1411cac80_a1*)a1)->unk18 = arNewFaceTargetC[2];
-    ((Struct_1411cac80_a1*)a1)->unk1C = arNewFaceTargetC[3];
-    ((Struct_1411cac80_a1*)a1)->unk24 = arNewFaceTargetC[5];
-    ((Struct_1411cac80_unk40*)(((Struct_1411cac80_a1*)a1)->unk40))->unk1C = afMaxRotationSpeedMultC;
-    ((Struct_1411cac80_unk40*)(((Struct_1411cac80_a1*)a1)->unk40))->unk20 = afNormalizedRotationAccelerationC;
-    if (((Struct_1411cac80_a1*)a1)->unk38 != 2) {
-        if (!BSPathingFaceTarget_HasFaceTarget((char*)(uint64_t*)&((MovementAgentActorState*)&((Struct_1411cac80_a1_b*)a1)[-1].unk00[0])->unk30))
-            *(int*)(float*)&((MovementAgentActorState*)&((Struct_1411cac80_a1_b*)a1)[-1].unk00[0])->state = 0;
+    *(int*)(uint64_t*)&((MovementAgentActorState*)&((Struct_1411cac80_a1_b*)agentState)[-1].unk00[0])->unk30 = arNewFaceTargetC[0];
+    ((Struct_1411cac80_a1*)agentState)->unk20 = arNewFaceTargetC[4];
+    ((Struct_1411cac80_a1*)agentState)->unk14 = arNewFaceTargetC[1];
+    ((Struct_1411cac80_a1*)agentState)->unk18 = arNewFaceTargetC[2];
+    ((Struct_1411cac80_a1*)agentState)->unk1C = arNewFaceTargetC[3];
+    ((Struct_1411cac80_a1*)agentState)->unk24 = arNewFaceTargetC[5];
+    ((Struct_1411cac80_unk40*)(((Struct_1411cac80_a1*)agentState)->unk40))->unk1C = afMaxRotationSpeedMultC;
+    ((Struct_1411cac80_unk40*)(((Struct_1411cac80_a1*)agentState)->unk40))->unk20 = afNormalizedRotationAccelerationC;
+    if (((Struct_1411cac80_a1*)agentState)->unk38 != 2) {
+        if (!BSPathingFaceTarget_HasFaceTarget((char*)(uint64_t*)&((MovementAgentActorState*)&((Struct_1411cac80_a1_b*)agentState)[-1].unk00[0])->unk30))
+            *(int*)(float*)&((MovementAgentActorState*)&((Struct_1411cac80_a1_b*)agentState)[-1].unk00[0])->state = 0;
     }
 }
 
@@ -506,12 +507,13 @@ void* MovementAgentActorState::Destruct_1411ca630() {
 }
 
 // sub_1411cac60  name: MovementAgentActorState::SetFaceTarget  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2 of IMovementSetState; the LE vtable of the class has the same number of slots and this function there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void MovementAgentActorState::SetFaceTarget_1411cac60(char* b) {
     SKD_FN(1411cac60);
     char* a = (char*)this;
     float t1 = *(float*)(kFloat_1_copy10);
-    char* t2 = *(char**)(a);
-    ((void (*)(char*, char*, float, float))((const IMovementSetState_vtbl*)t2)->SetFaceTarget)(a, b, t1, t1);  // class: GUESS (confidence: medium) (read, not recorded)
+    char* vtable = *(char**)(a);
+    ((void (*)(char*, char*, float, float))((const IMovementSetState_vtbl*)vtable)->SetFaceTarget)(a, b, t1, t1);  // class: GUESS (confidence: medium) (read, not recorded)
     return;
 }
 

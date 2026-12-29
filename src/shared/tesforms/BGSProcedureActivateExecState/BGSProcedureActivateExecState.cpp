@@ -1483,16 +1483,17 @@ void BGSProcedureActivateExecState::SetExternalTarget(unsigned long long b) {
 }
 
 // sub_14045f4d0  name: BGSProcedureActivateExecState::GetPathingRequest  // src: FO4_PDB (BGSProcedureActivateExecState::GetPathingRequest, Diaphora partial match (Local affinity, ratio 0.829), agrees with candidate rank 1)
-// Assigns the refcounted pointer at [a1 + 0x20] into *a2.
+// locals: src: GUESS (confidence: high) (named from their use)
+// Assigns the refcounted pointer at [a1 + 0x20] into *outRequest.
 void BGSProcedureActivateExecState::GetPathingRequest(void* a2__p) {
     SKD_FN(14045f4d0);
-    RefObject** a2 = (RefObject**)a2__p;
+    RefObject** outRequest = (RefObject**)a2__p;
     PathingRequest* next = this->request;
-    RefObject* old = *a2;
+    RefObject* old = *outRequest;
     if ((RefObject*)next != old) {
         if (next)
             _InterlockedIncrement(&*(volatile long*)&next->_refCount);
-        *a2 = (RefObject*)next;
+        *outRequest = (RefObject*)next;
         if (old && _InterlockedExchangeAdd(&old->refCount, -1) == 1)
             ((PolymorphicObject*)old)->DeletingDtor(1);
     }

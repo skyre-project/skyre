@@ -281,30 +281,31 @@ bool NiPathInterpolator::RegisterStreamables(NiStream* stream /* src: GUESS (hig
 }
 
 // sub_140f64b30  name: NiPathInterpolator::SaveBinary  // src: LE_MAP (?SaveBinary@NiPathInterpolator@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_140f64b30: calls thunk, five vfunc writes via a2->+0x2a0 accumulating into +8, then two a2 vfunc-0x60 calls (tail)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140f64b30: calls thunk, five vfunc writes via stream->+0x2a0 accumulating into +8, then two stream vfunc-0x60 calls (tail)
 void NiPathInterpolator::SaveBinary(NiStream* a2__p) {
     SKD_FN(140f64b30);
-    NiStream* a2 = a2__p;
+    NiStream* stream = a2__p;
     NiKeyBasedInterpolator_SaveBinary();
     int elemSize;  // src: GUESS (medium) (written as 2 or 4, matches channel element sizes)
-    NiBinaryStream* sink = a2->oStr;  // src: GUESS (low) (vfunc-driven object at a2+0x2a0)
+    NiBinaryStream* sink = stream->oStr;  // src: GUESS (low) (vfunc-driven object at stream+0x2a0)
     elemSize = 2;
     int ret1 = (((int (*)(void*, void*, int, int*, int))sink->_writeFn))(sink, &this->flags, 2, &elemSize, 1);  // src: GUESS (low) (return value accumulated into sink+8)
     elemSize = 4;
     *(int*)&sink->_absoluteCurrentPos += ret1;
-    NiBinaryStream* sink2 = a2->oStr;  // src: GUESS (low) (same sink object re-read)
+    NiBinaryStream* sink2 = stream->oStr;  // src: GUESS (low) (same sink object re-read)
     int ret2 = (((int (*)(void*, void*, int, int*, int))sink2->_writeFn))(sink2, &this->bankDir, 4, &elemSize, 1);  // src: GUESS (low) (second write result)
     elemSize = 4;
     *(int*)&sink2->_absoluteCurrentPos += ret2;
-    NiBinaryStream* sink3 = a2->oStr;  // src: GUESS (low) (same sink object re-read)
+    NiBinaryStream* sink3 = stream->oStr;  // src: GUESS (low) (same sink object re-read)
     int ret3 = (((int (*)(void*, void*, int, int*, int))sink3->_writeFn))(sink3, &this->maxBankAngle, 4, &elemSize, 1);  // src: GUESS (low) (third write result)
     elemSize = 4;
     *(int*)&sink3->_absoluteCurrentPos += ret3;
-    NiBinaryStream* sink4 = a2->oStr;  // src: GUESS (low) (same sink object re-read)
+    NiBinaryStream* sink4 = stream->oStr;  // src: GUESS (low) (same sink object re-read)
     int ret4 = (((int (*)(void*, void*, int, int*, int))sink4->_writeFn))(sink4, &this->smoothing, 4, &elemSize, 1);  // src: GUESS (low) (fourth write result)
     elemSize = 2;
     *(int*)&sink4->_absoluteCurrentPos += ret4;
-    NiBinaryStream* sink5 = a2->oStr;  // src: GUESS (low) (same sink object re-read)
+    NiBinaryStream* sink5 = stream->oStr;  // src: GUESS (low) (same sink object re-read)
     *(int*)&sink5->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))sink5->_writeFn))(sink5, &this->followAxis, 2, &elemSize, 1);
     a2__p->SaveLinkID(this->pathData);
     a2__p->SaveLinkID(this->pctData);
@@ -358,6 +359,7 @@ void NiPathInterpolator::Destruct() {
 }
 
 // sub_140f650e0  name: NiPathInterpolator::Update  // src: FO4_PDB (?Update@NiPathInterpolator@@UEAA_NMPEAVNiObjectNET@@AEAVNiQuatTransform@@@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: NiPathInterpolator::Update1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 bool NiPathInterpolator::Update(float time /* src: GUESS (medium) */, NiNode* unusedArg /* src: GUESS (low) */, char* outBuf /* src: GUESS (medium) */) {
     SKD_FN(140f650e0);
     (void)((void*)unusedArg);
@@ -438,9 +440,9 @@ bool NiPathInterpolator::Update(float time /* src: GUESS (medium) */, NiNode* un
                 unsigned int nextIdx = 0;  // src: GUESS (medium)
                 if (idx0 < idx1) {
                     for (;;) {
-                        float k0 = *(float*)(keys + (unsigned int)keySize * idx0);  // src: GUESS (medium)
-                        if (normTime == k0 ||
-                            (normTime > k0 && normTime < *(float*)(keys + (unsigned int)keySize * (idx0 + 1)))) {
+                        float keyTime = *(float*)(keys + (unsigned int)keySize * idx0);  // src: GUESS (medium)
+                        if (normTime == keyTime ||
+                            (normTime > keyTime && normTime < *(float*)(keys + (unsigned int)keySize * (idx0 + 1)))) {
                             nextIdx = idx0 + 1;
                             this->lastPathIdx = idx0;
                             idx1 = nextIdx;
@@ -722,14 +724,15 @@ uint32_t NiPathInterpolator::GetKeyType_140f65800(uint16_t index) {
 }
 
 // sub_140f65830  name: NiPathInterpolator::GetKeyContent  // src: LE_MAP (?GetKeyContent@NiPathInterpolator@@UBE?AW4KeyContent@NiAnimationKey@@G@Z, LE matcher vttail_head candidate, its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140f65830: maps 16-bit index/type (0 -> 1, 1 -> 0, else 6)
-uint32_t NiPathInterpolator::GetKeyContent_140f65830(uint16_t a2) {
+uint32_t NiPathInterpolator::GetKeyContent_140f65830(uint16_t typeIndex /* src: GUESS (high) */) {
     SKD_FN(140f65830);
-    Opaque_140f65830_a1* a1 = (Opaque_140f65830_a1*)this;
-    (void)a1;
-    if (!a2)
+    Opaque_140f65830_a1* selfObject = (Opaque_140f65830_a1*)this;
+    (void)selfObject;
+    if (!typeIndex)
         return 1;
-    return a2 == 1 ? 0 : 6;
+    return typeIndex == 1 ? 0 : 6;
 }
 
 // sub_140f65850  name: NiPathInterpolator::GetKeyArray  // src: FO4_PDB (NiPathInterpolator::GetKeyArray, exact hash of the masked bytes, unique on both sides)

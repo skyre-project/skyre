@@ -100,10 +100,10 @@ extern "C" char vtbl_141a8a0c0[];
 
 // sub_14109e5e0  name: bhkBallAndSocketConstraint::~bhkBallAndSocketConstraint  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkBallAndSocketConstraint, by order between named slots)
 // sub_14109e5e0: calls sub_1410b5dd0(this); if (flags & 1) sub_1415a743c(this, 0x20); returns this.
-bhkBallAndSocketConstraint* bhkBallAndSocketConstraint::DeletingDtor_14109e5e0(unsigned int a2) {
+bhkBallAndSocketConstraint* bhkBallAndSocketConstraint::DeletingDtor_14109e5e0(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14109e5e0);
     bhkBallAndSocketConstraint_dtor_b5dd0(this);
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x20);
     return this;
 }

@@ -11,19 +11,19 @@ struct NiPoint3 {
 };
 }
 
-extern "C" void sub_1407a3480(NiPoint3* a1, const NiPoint3* a2, float* a3, float a4) {
-    float rem = *a3;
-    if (rem > a4) {
+extern "C" void sub_1407a3480(NiPoint3* position /* src: GUESS (medium) */, const NiPoint3* target /* src: GUESS (medium) */, float* remaining /* src: GUESS (medium) */, float step /* src: GUESS (medium) */) {
+    float rem = *remaining;
+    if (rem > step) {
         float inv = 1.0f / rem;
-        float dx = (a2->x - a1->x) * a4 * inv;
-        float dy = (a2->y - a1->y) * a4 * inv;
-        float dz = (a2->z - a1->z) * a4 * inv;
-        a1->x = a1->x + dx;
-        a1->y = a1->y + dy;
-        a1->z = a1->z + dz;
-        *a3 -= a4;
+        float dx = (target->x - position->x) * step * inv;
+        float dy = (target->y - position->y) * step * inv;
+        float dz = (target->z - position->z) * step * inv;
+        position->x = position->x + dx;
+        position->y = position->y + dy;
+        position->z = position->z + dz;
+        *remaining -= step;
     } else if (rem > 0.0f) {
-        *a1 = *a2;
-        *a3 = 0.0f;
+        *position = *target;
+        *remaining = 0.0f;
     }
 }

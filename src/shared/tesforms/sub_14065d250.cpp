@@ -91,6 +91,7 @@ struct SmartPtr {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14065d250() {
     TagScope tag(0x69);  // src: GUESS (medium)
 
@@ -125,24 +126,24 @@ extern "C" void sub_14065d250() {
     }
 
     {
-        SmartPtr sp1((char*)g_pPlayer);  // src: GUESS (medium)
-        SmartPtr sp2(sp1.p);  // src: GUESS (medium)
+        SmartPtr playerHolder((char*)g_pPlayer);  // src: GUESS (medium)
+        SmartPtr playerCopy(playerHolder.p);  // src: GUESS (medium)
         if (!PlayerRegionState_pInstance) {
-            SmartPtr sp3(sp2.p);  // src: GUESS (medium)
-            char* arg = sp3.p ? (sp3.p + 0x2e0) : nullptr;  // src: GUESS (medium)
+            SmartPtr copyHolder(playerCopy.p);  // src: GUESS (medium)
+            char* arg = copyHolder.p ? (copyHolder.p + 0x2e0) : nullptr;  // src: GUESS (medium)
             PlayerRegionState_pInstance = ((BSTEventSink*)&g_PlayerRegionState)->Construct_140779270(arg);
         }
     }
 
-    PlayerCharacter* p2 = g_pPlayer;  // src: GUESS (low)
-    Opaque_14065d250_r1* r1 = (Opaque_14065d250_r1*)BGSPlayerMusicChanger::GetSingleton();  // src: GUESS (low)
-    BGSPlayerMusicChanger_SetPlayer(r1, p2);
+    PlayerCharacter* playerRef = g_pPlayer;  // src: GUESS (low)
+    Opaque_14065d250_r1* musicController = (Opaque_14065d250_r1*)BGSPlayerMusicChanger::GetSingleton();  // src: GUESS (low)
+    BGSPlayerMusicChanger_SetPlayer(musicController, playerRef);
 
-    PlayerCharacter* p3 = g_pPlayer;  // src: GUESS (low)
-    TESAudio_InitSDM(p3 ? ((char*)&p3->sinks) : nullptr);
+    PlayerCharacter* audioPlayer = g_pPlayer;  // src: GUESS (low)
+    TESAudio_InitSDM(audioPlayer ? ((char*)&audioPlayer->sinks) : nullptr);
 
-    PlayerCharacter* p4 = g_pPlayer;  // src: GUESS (low)
+    PlayerCharacter* sinkPlayer = g_pPlayer;  // src: GUESS (low)
     (void)TESWaterSystem_pInstance;
-    PlayerRegionState* r2 = (PlayerRegionState*)GetGlobal_2dde0();  // src: GUESS (low)
-    BSTEventSource_BGSActorCellEvent_RegisterSink(&p4->sinks, r2);
+    PlayerRegionState* regionState = (PlayerRegionState*)GetGlobal_2dde0();  // src: GUESS (low)
+    BSTEventSource_BGSActorCellEvent_RegisterSink(&sinkPlayer->sinks, regionState);
 }

@@ -93,13 +93,14 @@ long long BGSMaterialType::Construct() {
 }
 
 // sub_140322250  name: BGSMaterialType::InitializeData  // src: LE_MAP (?InitializeData@BGSMaterialType@@UAEXXZ, rv7: TESForm vtable slot 4 = InitializeData (CommonLib TESForm.h '// 04'; LE map slot 4 BGSMaterialType::InitializeData; Fallout 4 BGSMaterialType::InitializeData); the COMMONLIB name ClearData comes from BGSMaterialType.h, which labels slot 04 ClearData; replaces COMMONLIB BGSMaterialType::ClearData, closed triangle, hand check: body resets materialName, parentType, materialID, flags, colour from defaults and buoyancy = 1.0f: an initialiser)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140322250: construct temp string, store into object at +0x28, then reset/initialise fields at +0x20..+0x48.
 unsigned long long BGSMaterialType::InitializeData_140322250() {
     SKD_FN(140322250);
     unsigned int t;
     {
-        Tmp v4;
-        Opaque_140322250_p* p = (Opaque_140322250_p*)BSFixedString_ctor_b0f90((char**)&v4, 0);
+        Tmp tmpName;
+        Opaque_140322250_p* p = (Opaque_140322250_p*)BSFixedString_ctor_b0f90((char**)&tmpName, 0);
         BSFixedString_MoveAssign((char*)&this->materialName, (char*)p);
     }
     this->parentType = nullptr;

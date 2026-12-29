@@ -77,7 +77,7 @@ struct SynchronizedMap {
     SKD_METHOD unsigned int Find(Opaque_140fc4e70_key* key /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */); // sub_140fc4e70
     SKD_METHOD unsigned int Insert(unsigned int value /* src: GUESS (low) */, void** refHolder /* src: GUESS (medium) */); // sub_140fc5710
     SKD_METHOD unsigned int ForEach(void** handle /* src: GUESS (low) */); // sub_140fc57d0
-    SKD_METHOD unsigned char Lookup(int mode /* src: GUESS (low) */, __int64 a3, __int64 a4, unsigned char a5); // sub_140fc5f40
+    SKD_METHOD unsigned char Lookup(int mode /* src: GUESS (low) */, __int64 keyBits /* src: GUESS (low) */, __int64 payload /* src: GUESS (low) */, unsigned char insertFlag /* src: GUESS (low) */); // sub_140fc5f40
     SKD_METHOD unsigned int Insert_140fc5ff0(Opaque_140fc5ff0_key* key /* src: GUESS (low) */, Opaque_140fc5ff0_value* value /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_140fc5ff0
     SKD_METHOD long long Clear(char reallocate /* src: GUESS (low) */); // sub_140fc59f0
 };

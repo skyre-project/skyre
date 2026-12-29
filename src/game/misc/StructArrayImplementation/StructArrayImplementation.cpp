@@ -161,6 +161,7 @@ extern "C" void hkDataArrayImpl_set(void* obj, unsigned int a2, void* arg);  // 
 extern "C" int StructArrayImplementation_find(void* self, long long a2);  // 140c5eb90
 
 // sub_140c5d6c0  name: StructArrayImplementation::StructArrayImplementation  // src: LE_MAP (??0StructArrayImplementation@@QAE@PAVhkMemoryAllocator@@PBVhkDataClassDict@@H@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (name key); FO4 side agrees: FO4 candidate rank 1)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140c5d6c0: init StructArrayImplementation object from array source; per-index walk; finalize via sub_140c61680.
 StructArrayImplementation* StructArrayImplementation::Construct(Opaque_140c5d6c0_source* source /* src: GUESS (medium) */, char* owner /* src: GUESS (medium) */, int flags /* src: GUESS (medium) */) {
     SKD_FN(140c5d6c0);
@@ -200,9 +201,9 @@ StructArrayImplementation* StructArrayImplementation::Construct(Opaque_140c5d6c0
     hkDataClassImpl* o = (hkDataClassImpl*)this->unk20;  // src: GUESS (medium)
     StructArrayImplementation* selfRef = this;  // src: GUESS (medium)
     Struct_140c5d6c0_obj2* obj2 = (Struct_140c5d6c0_obj2*)o->getWorld();  // src: GUESS (low)
-    Struct_140c5d6c0_v11* v11 = (Struct_140c5d6c0_v11*)obj2->unk10;  // src: GUESS (low)
-    Opaque_140c5d6c0_v12* v12 = (Opaque_140c5d6c0_v12*)((char* (*)(void*))(*(const StructArrayImplementation_vtbl**)this)->vf6)(this);  // src: GUESS (low)
-    hkSerializeMultiMap_hkDataClassDict_hkDataClassDict_insert(&v11->unkA8, v12, &selfRef);
+    Struct_140c5d6c0_v11* worldInfo = (Struct_140c5d6c0_v11*)obj2->unk10;  // src: GUESS (low)
+    Opaque_140c5d6c0_v12* classDict = (Opaque_140c5d6c0_v12*)((char* (*)(void*))(*(const StructArrayImplementation_vtbl**)this)->vf6)(this);  // src: GUESS (low)
+    hkSerializeMultiMap_hkDataClassDict_hkDataClassDict_insert(&worldInfo->unkA8, classDict, &selfRef);
     return this;  // src: GUESS (low)
 }
 
@@ -278,8 +279,8 @@ StructArrayImplementation* StructArrayImplementation::DeletingDtor(unsigned int 
 }
 
 // sub_140c5f920  name: StructArrayImplementation::asObject  // src: LE_MAP (?asObject@StructArrayImplementation@@UBEPAVhkDataObjectImpl@@H@Z, matched by vtable slot 0x15 of StructArrayImplementation)
-// sub_140c5f920: TLS-backed 0x20-byte object allocator; initializes vtable, 0xFFFF word, a1, and int a2.
-void* StructArrayImplementation::asObject(int a2) {
+// sub_140c5f920: TLS-backed 0x20-byte object allocator; initializes vtable, 0xFFFF word, a1, and int memberCount.
+void* StructArrayImplementation::asObject(int memberCount /* src: GUESS (medium) */) {
     SKD_FN(140c5f920);
     hkMemoryRouter* threadData = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
     hkMemoryAllocator* allocator = threadData->heap;  // src: GUESS (low)
@@ -288,7 +289,7 @@ void* StructArrayImplementation::asObject(int a2) {
     // 16-bit word written as 64-bit store (covers unk08 and padding); keep width
     object->unk08 = 0xFFFF;
     (*(void**)object) = StructArrayImplementation_Object_vftable;
-    ((StructArrayImplementation*)object)->memberDataSize = a2;
+    ((StructArrayImplementation*)object)->memberDataSize = memberCount;
     return object;  // src: GUESS (low)
 }
 

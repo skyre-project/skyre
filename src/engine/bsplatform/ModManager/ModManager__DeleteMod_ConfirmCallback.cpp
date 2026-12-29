@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_1405b7c00  name: ModManager::DeleteMod_ConfirmCallback::`scalar deleting destructor'  // src: FO4_PDB (ModManager::DeleteMod_ConfirmCallback::`scalar deleting destructor', vtable sim 0.70)
 // IMessageBoxCallback scalar deleting dtor: release member at +0x10 if flagged, set vptr, optional free(0x28).
-ModManager__DeleteMod_ConfirmCallback* ModManager__DeleteMod_ConfirmCallback::Destruct_1405b7c00(char a2 /* src: GUESS (medium) */) {
+ModManager__DeleteMod_ConfirmCallback* ModManager__DeleteMod_ConfirmCallback::Destruct_1405b7c00(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1405b7c00);
     try {
         // bit 6 of the flags word marks the +0x10 member as owned
@@ -17,7 +17,7 @@ ModManager__DeleteMod_ConfirmCallback* ModManager__DeleteMod_ConfirmCallback::De
             this->deleteModObjectInterface = 0;
         }
         *(void**)this = IMessageBoxCallback_vftable;
-        if ((a2 & 1) != 0)
+        if ((deleteFlags & 1) != 0)
             operator_delete_sized(this, 0x28);
         return this;
     } catch (...) {

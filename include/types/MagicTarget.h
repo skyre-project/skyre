@@ -93,7 +93,7 @@ struct MagicTarget {
     SKD_METHOD float GetUsageMonitorEffectMagnitude(MagicItem* apSpell /* name src: FO4_PDB */); // sub_1405d19b0
     SKD_METHOD Actor* GetTargetAsActor();               // sub_1405d26e0
     SKD_METHOD long long FindEffect(long long key0 /* src: GUESS (low) */, long long key1 /* src: GUESS (low) */); // sub_1405d2d40
-    SKD_METHOD char* FindEffect_1405d2da0(int a2, bool a3); // sub_1405d2da0
+    SKD_METHOD char* FindEffect_1405d2da0(int archetype /* src: GUESS (medium) */, bool includeInactive /* src: GUESS (medium) */); // sub_1405d2da0
     static SKD_METHOD void* GetMagicTargetByNumericID(unsigned formId /* src: GUESS (medium) */); // sub_1405d2e80
     SKD_METHOD bool ResetEffectElapsedTime(char* key /* src: GUESS (low) */, Actor* filter /* src: GUESS (low) */, void* other__p); // sub_1405d3000
     SKD_METHOD bool CheckAddEffect(MagicTargetData* data); // sub_1405d30d0

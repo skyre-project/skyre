@@ -14,9 +14,9 @@ static_assert(sizeof(Struct_140ee9d50_popped) == 0x8, "Struct_140ee9d50_popped l
 // Opaque_140ee9d50_nextNode: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ee9d50_nextNode;
 
-extern "C" void sub_140ee9d50(NiTStringTemplateMap* a1 /* src: GUESS (low) */) {
-    NiTStringTemplateMap* const self_ = a1;
-    NiTStringTemplateMap* self = a1;
+extern "C" void sub_140ee9d50(NiTStringTemplateMap* stringMap /* src: GUESS (low) */) {
+    NiTStringTemplateMap* const self_ = stringMap;
+    NiTStringTemplateMap* self = stringMap;
     unsigned bucketIndex = 0;  // src: GUESS (medium)
     if (self_->hashSize) {
         do {

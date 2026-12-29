@@ -125,17 +125,17 @@ void BSShaderResourceManager::sub_141582390(char* obj /* src: GUESS (medium) */,
 }
 
 // sub_141582470  name: BSShaderResourceManager::GatherStridedElements  // src: GUESS (confidence: medium) (slot 15 of BSShaderResourceManager vtable; forwards unchanged to strided gather sub_1410193c0)
-void BSShaderResourceManager::GatherStridedElements(unsigned int* dst /* src: GUESS (medium) */, unsigned int s2 /* src: GUESS (medium) */, const unsigned int* src /* src: GUESS (medium) */, unsigned int s4 /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */, const unsigned short* idx /* src: GUESS (medium) */) {
+void BSShaderResourceManager::GatherStridedElements(unsigned int* dst /* src: GUESS (medium) */, unsigned int dstStride /* src: GUESS (medium) */, const unsigned int* src /* src: GUESS (medium) */, unsigned int srcStride /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */, const unsigned short* idx /* src: GUESS (medium) */) {
     SKD_FN(141582470);
-    CopyStridedFloats(dst, s2, src, s4, count, idx);
+    CopyStridedFloats(dst, dstStride, src, srcStride, count, idx);
 }
 
 // sub_1415824e0  name: BSShaderResourceManager::ForwardToResourceBinder  // src: GUESS (confidence: low) (thin wrapper; self unused, reorders args into a 15-arg call with zeroed padding)
 // sub_1415824e0: forwards to sub_1410184e0 with a5/a6 and zeroed stack args (15-arg call)
-__int64 BSShaderResourceManager::ForwardToResourceBinder(int mode /* src: GUESS (low) */, unsigned int slot /* src: GUESS (low) */, __int64 arg4 /* src: GUESS (low) */, __int64 arg5 /* src: GUESS (low) */, __int64 arg6 /* src: GUESS (low) */, __int64 arg7 /* src: GUESS (low) */) {
+__int64 BSShaderResourceManager::ForwardToResourceBinder(int mode /* src: GUESS (low) */, unsigned int slot /* src: GUESS (low) */, __int64 inputFirst /* src: GUESS (low) */, __int64 inputSecond /* src: GUESS (low) */, __int64 inputThird /* src: GUESS (low) */, __int64 inputFourth /* src: GUESS (low) */) {
     SKD_FN(1415824e0);
     // Callee takes 15 args; the trailing ones are zeroed padding.
-    return BSGraphics_CreateLines(mode, arg7, slot, arg4, arg5, 0, 0, 0, 0, arg6, 0, 0, 0, 0, 0);
+    return BSGraphics_CreateLines(mode, inputFourth, slot, inputFirst, inputSecond, 0, 0, 0, 0, inputThird, 0, 0, 0, 0, 0);
 }
 
 // sub_141582570  name: BSShaderResourceManager::CreateVertexBuffer  // src: GUESS (confidence: medium) (slot 20 of BSShaderResourceManager vtable; forwards to a 0x178-byte vertex buffer allocator)
@@ -162,10 +162,10 @@ void BSShaderResourceManager::LoadSourceTextureFromStream_141582680(NiSourceText
 // `this` and forwards (size, src) to the blob-record creator on the global buffer manager
 // object at 0x143331f40, passing along the extra qword/bool the retail call site supplies.
 // Returns the record produced by the callee.
-char* BSShaderResourceManager::CreateSkinPartitionBuffer_141582760(unsigned size /* src: GUESS (medium) */, void* src /* src: GUESS (medium) */, unsigned long long a4 /* src: GUESS (low) */) {
+char* BSShaderResourceManager::CreateSkinPartitionBuffer_141582760(unsigned size /* src: GUESS (medium) */, void* src /* src: GUESS (medium) */, unsigned long long strideIndex /* src: GUESS (low) */) {
     SKD_FN(141582760);
-    // a4 is only used as (4 * a4) & 0x3c for the mask and passed through as-is.
-    return sub_14100d6f0(BSGraphics_gRenderer, size, src, (4 * a4) & 0x3c, a4, true);
+    // strideIndex is only used as (4 * strideIndex) & 0x3c for the mask and passed through as-is.
+    return sub_14100d6f0(BSGraphics_gRenderer, size, src, (4 * strideIndex) & 0x3c, strideIndex, true);
 }
 
 // sub_1415827c0  name: BSShaderResourceManager::CreateEffectShaderProperty  // src: GUESS (confidence: medium) (allocates 0xA0 block via MemoryManager, constructs a BSEffectShaderProperty, sets three flags, retur)
@@ -197,14 +197,14 @@ BSShaderResourceManager* BSShaderResourceManager::DeletingDtor(unsigned int flag
 }
 
 // sub_141582730  name: BSShaderResourceManager::GetTextureWidthHeight  // src: FO4_PDB (order: between 14157ed10 and 1415828d0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 30, here 30)
-// Forwards the member at a2 + 0x48 to sub_14100f230 or zeroes outputs a3 and a4.
-long long BSShaderResourceManager::GetTextureWidthHeight_141582730(void* shaderInfo__p, int* out /* src: GUESS (medium) */, int* a4) {
+// Forwards the member at a2 + 0x48 to sub_14100f230 or zeroes outputs a3 and outHeight.
+long long BSShaderResourceManager::GetTextureWidthHeight_141582730(void* shaderInfo__p, int* out /* src: GUESS (medium) */, int* outHeight /* src: GUESS (medium) */) {
     SKD_FN(141582730);
     Struct_141582730_a2* shaderInfo /* src: GUESS (medium) */ = (Struct_141582730_a2*)shaderInfo__p;
     Struct_141582730_v4* unk48 = shaderInfo->unk48;
     if (unk48)
-        return sub_14100f230(BSGraphics_gRenderer, unk48, out, a4);
+        return sub_14100f230(BSGraphics_gRenderer, unk48, out, outHeight);
     *out = 0;
-    *a4 = 0;
+    *outHeight = 0;
     return 0;
 }

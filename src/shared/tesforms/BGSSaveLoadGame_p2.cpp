@@ -1021,23 +1021,24 @@ bool BGSSaveLoadGame::ShouldRemoveChanges(const uint32_t* form /* src: GUESS (me
 }
 
 // sub_140619400  name: BGSSaveLoadGame::SavePlayerStateRecords  // src: GUESS (confidence: low) (called from Save_Impl; writes a 0x30-byte header, saves the same global form twice via vtable SaveGa)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140619400: serializes/saves two state records from DAT_143230778 into stream a2 with a header/footer block
 void BGSSaveLoadGame::SavePlayerStateRecords(BSSaveDataSystemUtilityFile* stream /* src: GUESS (medium) */) {
     SKD_FN(140619400);
     BGSSaveLoadGame* owner /* src: GUESS (low) */ = this;
     owner->globalFlags |= 4u;
 
-    // splitlocal_fix: retail stack record rsp+0x40..0x50 {recKind +0x0, v17 +0x8} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x40..0x50 {recKind +0x0, recordPayload +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v16[0x0 + 0x10];
     using slf_v16_t0 = unsigned int;
     slf_v16_t0& recKind = *reinterpret_cast<slf_v16_t0*>(slf_v16 + 0x0 + 0x0);  // src: GUESS (low)
     static_assert(sizeof(slf_v16_t0) <= 0x8, "splitlocal_fix: v16 overruns its retail slot");
     using slf_v16_t1 = uint64_t;
-    slf_v16_t1& v17 = *reinterpret_cast<slf_v16_t1*>(slf_v16 + 0x0 + 0x8);
-    static_assert(sizeof(slf_v16_t1) <= 0x8, "splitlocal_fix: v17 overruns its retail slot");
+    slf_v16_t1& recordPayload = *reinterpret_cast<slf_v16_t1*>(slf_v16 + 0x0 + 0x8);
+    static_assert(sizeof(slf_v16_t1) <= 0x8, "splitlocal_fix: recordPayload overruns its retail slot");
     recKind = 0;
-    v17 = 0;
-    (void)v17;
+    recordPayload = 0;
+    (void)recordPayload;
 
     StreamChunk chunk;  // src: GUESS (medium)
 
@@ -1086,18 +1087,18 @@ void BGSSaveLoadGame::SavePlayerStateRecords(BSSaveDataSystemUtilityFile* stream
     TESForm* g = (TESForm*)g_pPlayer;
     BGSSaveLoadChangesMap_GetChanges(owner->changesMap, g->formID, &recKind);
 
-    TESForm* g2 = (TESForm*)g_pPlayer;
-    unsigned int formType1 = g2->formType;  // src: GUESS (medium)
-    unsigned int formID1 = g2->formID;  // src: GUESS (medium)
+    TESForm* playerRecord = (TESForm*)g_pPlayer;
+    unsigned int formType1 = playerRecord->formType;  // src: GUESS (medium)
+    unsigned int formID1 = playerRecord->formID;  // src: GUESS (medium)
     unsigned char flag1 = ((unsigned int (*)())BGSSaveLoadManager_GetMinorVersion)();  // src: GUESS (low)
     ((void (*)(BGSSaveGameBuffer* self, void* unused, unsigned int a, unsigned int b, unsigned char c))BGSSaveFormBuffer_SetHeader)((BGSSaveGameBuffer*)chunk.pad00, (void*)(uintptr_t)formID1, recKind, formType1, flag1);
 
-    PlayerCharacter* g3 = (PlayerCharacter*)g_pPlayer;
-    chunk.field28 = g3;
-    BGSSaveLoadInitialData_SaveInitialData(&chunk, g3, recKind);
+    PlayerCharacter* playerActor = (PlayerCharacter*)g_pPlayer;
+    chunk.field28 = playerActor;
+    BGSSaveLoadInitialData_SaveInitialData(&chunk, playerActor, recKind);
 
-    PlayerCharacter* g4 = (PlayerCharacter*)g_pPlayer;
-    g4->SavePlayerChunk((__int64)&chunk);
+    PlayerCharacter* playerChunkOwner = (PlayerCharacter*)g_pPlayer;
+    playerChunkOwner->SavePlayerChunk((__int64)&chunk);
     BGSSaveFormBuffer_Save(&chunk, stream);
 
     stream->seek_6(serialKey, kInt32_0);

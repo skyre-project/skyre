@@ -435,10 +435,10 @@ void* NiSequence::Construct(const char* name /* src: GUESS (medium) */, unsigned
 }
 
 // sub_140f87c90  name: NiSequence::`scalar deleting destructor'  // src: LE_MAP (??_GNiSequence@@UAEPAXI@Z, matched by vtable slot 0x0 of NiSequence; was: NiSequence::~NiSequence (src: FNV_XBOX_PDB))
-NiSequence* NiSequence::DeletingDtor(unsigned int a2) {
+NiSequence* NiSequence::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140f87c90);
     this->Destruct();
-    if (a2 & 1)
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0x58u);
     return this;
 }

@@ -5,6 +5,7 @@
 struct PlayerCharacter;
 extern "C" PlayerCharacter* PlayerCharacter_dtor_69500(PlayerCharacter* a1, char a2);  // 140769500
 
-extern "C" PlayerCharacter* sub_140769320(ActorValueOwner* a1, char a2) {
-    return PlayerCharacter_dtor_69500((PlayerCharacter*)((char*)a1 - 0xB8), a2);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" PlayerCharacter* sub_140769320(ActorValueOwner* object /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    return PlayerCharacter_dtor_69500((PlayerCharacter*)((char*)object - 0xB8), flags);
 }

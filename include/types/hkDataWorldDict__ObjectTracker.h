@@ -8,7 +8,7 @@
 
 struct hkDataWorldDict__ObjectTracker {
     SKD_METHOD void getTrackedStructArrays(void* a2__p, unsigned int baseClass /* src: GUESS (medium) */, void* a4__p); // sub_140c60fb0
-    SKD_METHOD void removeClassContent(char* a2);       // sub_140c61d60
+    SKD_METHOD void removeClassContent(char* classRef /* src: GUESS (low) */);       // sub_140c61d60
     SKD_METHOD unsigned __int64 retrackDerivedClass(unsigned __int64 oldParent /* name src: FO4_PDB */, __int64 klass /* name src: FO4_PDB */); // sub_140c62720
     SKD_METHOD __int64 retrackRenamedClass(__int64 oldName /* name src: FO4_PDB */, __int64 newName /* name src: FO4_PDB */); // sub_140c627c0
     SKD_METHOD int retractCastedObject(char* obj /* name src: FO4_PDB */, unsigned long long newClass /* name src: FO4_PDB */); // sub_140c628b0

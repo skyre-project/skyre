@@ -148,7 +148,7 @@ struct TESSoulGem : public TESObjectMISC {
     SKD_METHOD long long GetDefaultKeyword_14028ee70(); // sub_14028ee70
     SKD_METHOD TESSoulGem* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14028f1e0
     static SKD_METHOD void* GetSoulLevelName(int index); // sub_14028ef00
-    static SKD_METHOD uint32_t GetSoulLevelValue(int a1); // sub_14028ef80
+    static SKD_METHOD uint32_t GetSoulLevelValue(int soulRank /* src: GUESS (high) */); // sub_14028ef80
 };
 
 static_assert(sizeof(TESSoulGem) == 0x110, "TESSoulGem layout");

@@ -101,6 +101,7 @@ long long BGSSaveGameBuffer::Load(NiBinaryStream* apFile /* name src: FO4_PDB */
 }
 
 // sub_140639a80  name: BGSSaveGameBuffer::SaveFormID  // src: LE_MAP (?SaveFormID@BGSSaveGameBuffer@@QAEXII@Z, LE les pick agreed by les+leq, LE-FO4 name edge closes with the accepted FO4 pair (lever C))
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140639a80: fill 3-byte stack record via sub_140632d10, reserve 3 bytes at this->bufferPosition, store if not flagged.
 // The flags are not used here.
 void BGSSaveGameBuffer::WriteNumericID(ptrdiff_t numericId /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) {
@@ -112,9 +113,9 @@ void BGSSaveGameBuffer::WriteNumericID(ptrdiff_t numericId /* src: GUESS (low) *
     unsigned char recTag = rec3[2];  // src: GUESS (medium)
     unsigned pos = this->bufferPosition;  // src: GUESS (medium)
     unsigned newPos = pos + 3;  // src: GUESS (medium)
-    void* p3;  // src: GUESS (low)
+    void* output;  // src: GUESS (low)
     void* p4;  // src: GUESS (low)
-    this->ExpandBuffer(pos + 3, p3, p4);
+    this->ExpandBuffer(pos + 3, output, p4);
     if (!((BGSSaveLoadManager*)pSaveLoadManager)->simulatedMode) {
         Struct_140639a80_dst* dst = (Struct_140639a80_dst*)((char*)this->buffer + pos);  // src: GUESS (medium)
         dst->unk00 = record16;
@@ -282,10 +283,10 @@ void BGSSaveGameBuffer::SaveDataToBuffer(void* src /* src: GUESS (medium) */, ui
 // Unless a global shutdown flag (DAT_143223e60+0x120) is set, a new block is MemoryManager-allocated
 // (sub_140cde250), the old contents memcpy'd over, and the old block freed. The module-TLS tag word
 // is held at 0x5b for the whole call (outer scope guard -> -2 EH frame) and again around the alloc.
-void BGSSaveGameBuffer::ExpandBuffer(unsigned minCapacity /* src: GUESS (high) */, void* param_3, void* param_4) {
+void BGSSaveGameBuffer::ExpandBuffer(unsigned minCapacity /* src: GUESS (high) */, void* unusedFirst /* src: GUESS (medium) */, void* unusedSecond /* src: GUESS (medium) */) {
     SKD_FN(14063a070);
-    (void)param_3;
-    (void)param_4;
+    (void)unusedFirst;
+    (void)unusedSecond;
     if (this->size < minCapacity) {
         TagScope_14063a070 guard;
         void* oldBuffer = this->buffer;  // src: GUESS (high)

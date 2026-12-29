@@ -259,14 +259,15 @@ unsigned long long QueuedReference::PopulateProjectToLoadArray(long long* srcRef
 }
 
 // sub_140193d60  name: QueuedReference::DoAttach  // src: LE_MAP (?DoAttach@QueuedReference@@EAEXXZ, matched by vtable slot 0x14 of QueuedReference +3 more)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140193d60 -- final load step for a queued ref (TLS alloc-tag = self+0x18): if not
 // already culled, run vfunc[0x370], and when the cell accepts it (sub_1401a2200) optionally
 // clear a draw flag on the matched decal node, mark the 3D ready (vfunc[0x380] + flag &~1) and
 // register it (sub_1401a5d30); then post-process the 3D, run cell/shader hooks, and mark done.
 void QueuedReference::DoAttach_140193d60() {
     SKD_FN(140193d60);
-    QueuedTree* param_1 = (QueuedTree*)this;
-    QueuedReference* const self_ = param_1;  // src: GUESS (high)
+    QueuedTree* treeSelf = (QueuedTree*)this;
+    QueuedReference* const self_ = treeSelf;  // src: GUESS (high)
     unsigned tagv = self_->context;  // src: GUESS (medium)
     TagScope ts(tagv);  // src: GUESS (medium)
 
@@ -274,7 +275,7 @@ void QueuedReference::DoAttach_140193d60() {
     handle[0] = self_->refHandle;
     TESObjectREFR* ref = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &ref);
-    TESObjectREFR* p7 = ref;  // src: GUESS (low)
+    TESObjectREFR* attachedRef = ref;  // src: GUESS (low)
 
     if (ref != 0) {
         unsigned fl = ref->formFlags;  // src: GUESS (high)
@@ -285,65 +286,65 @@ void QueuedReference::DoAttach_140193d60() {
                 if (self_->baseModelIndex != 0xffffffff && self_->unk80 != 0) {
                     long long dataBase = (-1 < self_->entryCapacity)  // src: GUESS (medium)
                                              ? self_->entryData
-                                             : (long long)&param_1->entryData;
+                                             : (long long)&treeSelf->entryData;
                     s64* slot = (s64*)((unsigned long long)(*(uint32_t*)&self_->baseModelIndex) * 0x10 + dataBase);  // src: GUESS (medium)
                     Struct_140193d60_s* s = (Struct_140193d60_s*)*slot;  // src: GUESS (low)
-                    p7 = ref;
+                    attachedRef = ref;
                     if (s != 0 &&
                         ((s->unk0C & 0x70000000) + 0xd0000000 & 0xefffffff) == 0 &&
                         (s = (Struct_140193d60_s*)((Struct_140193d60_a1*)(*slot))->unk28) != 0) {
                         Struct_140193d60_r* r = (Struct_140193d60_r*)NiObjectNET_GetExtraData((long long)s, BSXFlags_TagS);  // src: GUESS (low)
-                        p7 = ref;
+                        attachedRef = ref;
                         if (r != 0 && ((r->unk18 >> 4) & 1) != 0 &&
                             ((ref->formFlags >> 7) & 1) == 0) {
                             ModelLoader_LoadAddons(ModelLoader_pInstance, (long long)s);
-                            p7 = ref;
+                            attachedRef = ref;
                         }
                     }
                 }
-                Struct_140193d60_m* m = (Struct_140193d60_m*)((long long (*)(long long*))(*(TESObjectREFR_vtbl**)p7)->Get3D2)((long long*)p7);  // src: GUESS (low)
-                if (m != 0 && BGSLargeRefData::IsLargeRef(p7) != 0 && BGSLargeRefData_ShouldAttachLargeRef((long long*)p7) != 0) {
-                    m = (Struct_140193d60_m*)((long long (*)(long long*))(*(TESObjectREFR_vtbl**)p7)->Get3D2)((long long*)p7);
+                Struct_140193d60_m* m = (Struct_140193d60_m*)((long long (*)(long long*))(*(TESObjectREFR_vtbl**)attachedRef)->Get3D2)((long long*)attachedRef);  // src: GUESS (low)
+                if (m != 0 && BGSLargeRefData::IsLargeRef(attachedRef) != 0 && BGSLargeRefData_ShouldAttachLargeRef((long long*)attachedRef) != 0) {
+                    m = (Struct_140193d60_m*)((long long (*)(long long*))(*(TESObjectREFR_vtbl**)attachedRef)->Get3D2)((long long*)attachedRef);
                     m->unkF4 &= 0xfffffffe;
                 }
-                TES_AttachModel(g_tes, (long long*)p7, (long long)ref->parentCell, self_, 0, 0);
+                TES_AttachModel(g_tes, (long long*)attachedRef, (long long)ref->parentCell, self_, 0, 0);
             }
         }
 
-        if (p7->parentCell != nullptr) {
-            TESObjectCELL_DecQueuedRefCount(p7->parentCell);  // retail 0x140193f10: rcx = p7+0x60
-            if (TESObjectREFR_Is3DCritical((long long*)p7) != 0)
-                TESObjectCELL_DecCriticalQueuedRefCount((long long)p7->parentCell);
-            if (TESObjectREFR_GetVisibleDistant((long long*)p7) != 0 &&
-                ((p7->data.objectReference->formFlags >> 6) & 1) == 0 &&
-                p7->data.objectReference->formType != '&')
-                p7->parentCell->DecQueuedDistantRefCount(p7);
+        if (attachedRef->parentCell != nullptr) {
+            TESObjectCELL_DecQueuedRefCount(attachedRef->parentCell);  // retail 0x140193f10: rcx = attachedRef+0x60
+            if (TESObjectREFR_Is3DCritical((long long*)attachedRef) != 0)
+                TESObjectCELL_DecCriticalQueuedRefCount((long long)attachedRef->parentCell);
+            if (TESObjectREFR_GetVisibleDistant((long long*)attachedRef) != 0 &&
+                ((attachedRef->data.objectReference->formFlags >> 6) & 1) == 0 &&
+                attachedRef->data.objectReference->formType != '&')
+                attachedRef->parentCell->DecQueuedDistantRefCount(attachedRef);
         }
 
-        if (TESObjectREFR_GetVisibleDistant((long long*)p7) != 0 && TES_GetWorldSpace(g_tes) != 0 && p7->parentCell != nullptr)
-            TESObjectCELL_LoadedVisibleDistantRef((long long)p7->parentCell, (long long*)p7);
+        if (TESObjectREFR_GetVisibleDistant((long long*)attachedRef) != 0 && TES_GetWorldSpace(g_tes) != 0 && attachedRef->parentCell != nullptr)
+            TESObjectCELL_LoadedVisibleDistantRef((long long)attachedRef->parentCell, (long long*)attachedRef);
 
-        if (((*(unsigned char*)&p7->inGameFormFlags >> 2) & 1) != 0) {
-            TESObjectREFR_AttachToParentRef3D((long long*)p7);
-            TESObjectREFR_AttachAllChildRef3D((long long*)p7);
+        if (((*(unsigned char*)&attachedRef->inGameFormFlags >> 2) & 1) != 0) {
+            TESObjectREFR_AttachToParentRef3D((long long*)attachedRef);
+            TESObjectREFR_AttachAllChildRef3D((long long*)attachedRef);
         }
 
-        if (TES_GetWorldSpace(g_tes) != 0 && BGSLargeRefData::IsLargeRef(p7) != 0) {
-            long long l2 = TES_GetWorldSpace(g_tes);  // src: GUESS (low)
-            sub_140290f90(l2 + 0x250, (long long*)p7);
+        if (TES_GetWorldSpace(g_tes) != 0 && BGSLargeRefData::IsLargeRef(attachedRef) != 0) {
+            long long worldSpace = TES_GetWorldSpace(g_tes);  // src: GUESS (low)
+            sub_140290f90(worldSpace + 0x250, (long long*)attachedRef);
         }
 
-        p7->modelState = 2;
+        attachedRef->modelState = 2;
     }
 
-    unsigned h2[2];  // src: GUESS (medium)
-    h2[0] = self_->refHandle;
-    ModelLoader_RemoveReferenceFromMap(ModelLoader_pInstance, h2);
+    unsigned removeHandle[2];  // src: GUESS (medium)
+    removeHandle[0] = self_->refHandle;
+    ModelLoader_RemoveReferenceFromMap(ModelLoader_pInstance, removeHandle);
 
-    if (p7 != 0) {
-        long prevCount = _InterlockedExchangeAdd((long*)&p7->_refCount, -1);  // src: GUESS (medium)
+    if (attachedRef != 0) {
+        long prevCount = _InterlockedExchangeAdd((long*)&attachedRef->_refCount, -1);  // src: GUESS (medium)
         if (((prevCount - 1) & 0x3ff) == 0) {
-            long long base = (long long)&static_cast<BSHandleRefObject&>(*p7);  // src: GUESS (low)
+            long long base = (long long)&static_cast<BSHandleRefObject&>(*attachedRef);  // src: GUESS (low)
             ((NiRefObject*)base)->DeleteThis();
         }
     }

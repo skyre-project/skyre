@@ -329,6 +329,7 @@ CombatMagicCasterRestore* CombatMagicCasterRestore::DeletingDtor(unsigned int fl
 }
 
 // sub_140835240  name: CombatMagicCasterRestore::CheckRestoreTarget  // src: LE_MAP (?CheckRestoreTarget@CombatMagicCasterRestore@@SA_NPBVCombatController@@PAVActor@@W4Index@ActorValue@@_N@Z, grow rv6 G1)
+// locals: src: GUESS (confidence: low) (named from their use)
 // static
 bool CombatMagicCasterRestore::CheckRestoreTarget(CombatController* owner /* src: GUESS (low) */, Actor* target /* src: GUESS (medium) */, unsigned kind /* src: GUESS (medium) */, char useBonus /* src: GUESS (medium) */) {
     SKD_FN(140835240);
@@ -348,22 +349,22 @@ bool CombatMagicCasterRestore::CheckRestoreTarget(CombatController* owner /* src
     }
     unsigned handleTmp = handleBits;  // src: GUESS (low) copy passed by address to handle resolver
     Actor* ownerCopy = ownerPtr;  // src: GUESS (low)
-    // splitlocal_fix: retail stack record rsp+0x28..0x38 {v13 +0x0, v14 +0x8} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x28..0x38 {resolvedOwner +0x0, ownerAlias +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v13[0x8 + 0x10];
     using slf_v13_t0 = char*;
-    slf_v13_t0& v13 = *reinterpret_cast<slf_v13_t0*>(slf_v13 + 0x8 + 0x0);
-    static_assert(sizeof(slf_v13_t0) <= 0x8, "splitlocal_fix: v13 overruns its retail slot");
+    slf_v13_t0& resolvedOwner = *reinterpret_cast<slf_v13_t0*>(slf_v13 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v13_t0) <= 0x8, "splitlocal_fix: resolvedOwner overruns its retail slot");
     using slf_v13_t1 = void*;
-    slf_v13_t1& v14 = *reinterpret_cast<slf_v13_t1*>(slf_v13 + 0x8 + 0x8);
-    static_assert(sizeof(slf_v13_t1) <= 0x8, "splitlocal_fix: v14 overruns its retail slot");
-    v13 = 0;
+    slf_v13_t1& ownerAlias = *reinterpret_cast<slf_v13_t1*>(slf_v13 + 0x8 + 0x8);
+    static_assert(sizeof(slf_v13_t1) <= 0x8, "splitlocal_fix: ownerAlias overruns its retail slot");
+    resolvedOwner = 0;
     if (handleBits) {
-        ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handleTmp, &v13);
-        refObj = (Struct_140835240_refObj*)v13;
-        ownerPtr = (Actor*)v13;
-        v14 = v13;
+        ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handleTmp, &resolvedOwner);
+        refObj = (Struct_140835240_refObj*)resolvedOwner;
+        ownerPtr = (Actor*)resolvedOwner;
+        ownerAlias = resolvedOwner;
     } else {
-        v14 = ownerPtr;
+        ownerAlias = ownerPtr;
     }
     // Actor::GetActorValuePercentage-style base threshold read from the target
     float baseValue = target->GetActorValuePercentage(kind);  // src: GUESS (medium) threshold base from target
@@ -385,17 +386,18 @@ bool CombatMagicCasterRestore::CheckRestoreTarget(CombatController* owner /* src
 }
 
 // sub_1408354c0  name: CombatMagicCasterRestore::CheckTotalMagnitude  // src: LE_MAP (?CheckTotalMagnitude@CombatMagicCasterRestore@@IAEXPBVCombatController@@M@Z, matched by call graph: the one unmatched callee of a matched caller)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408354c0: checks actor value threshold on target ref and dispatches an event via sub_14084a5b0
-void CombatMagicCasterRestore::CheckTotalMagnitude(CombatController* a2, float a3) {
+void CombatMagicCasterRestore::CheckTotalMagnitude(CombatController* controller /* src: GUESS (medium) */, float magnitude /* src: GUESS (medium) */) {
     SKD_FN(1408354c0);
-    Struct_1408354c0_a1* a1 = (Struct_1408354c0_a1*)this;
+    Struct_1408354c0_a1* self = (Struct_1408354c0_a1*)this;
     Actor* ptr1;  // src: GUESS (confidence: low) (read off the code: ptr1 -> Actor)
     unsigned int handle1;
-    if (a2->cacheCount != 0) {
-        ptr1 = a2->cachedAttacker;
+    if (controller->cacheCount != 0) {
+        ptr1 = controller->cachedAttacker;
         handle1 = 0;
     } else {
-        handle1 = a2->attackerHandle;
+        handle1 = controller->attackerHandle;
         ptr1 = nullptr;
     }
 
@@ -413,7 +415,7 @@ void CombatMagicCasterRestore::CheckTotalMagnitude(CombatController* a2, float a
     }
 
     char buf[24];
-    HandleEntry* entry2 = ((HandleEntry * (*)(char*, char*, char*))(*(const CombatMagicCasterRestore_vtbl**)a1)->GetMagicTarget)((char*)a1, buf, (char*)a2);
+    HandleEntry* entry2 = ((HandleEntry * (*)(char*, char*, char*))(*(const CombatMagicCasterRestore_vtbl**)self)->GetMagicTarget)((char*)self, buf, (char*)controller);
 
     RefGuard guard2;
     Struct_1408354c0_ptr2* ptr2;
@@ -427,18 +429,18 @@ void CombatMagicCasterRestore::CheckTotalMagnitude(CombatController* a2, float a
     }
 
     if (ptr2) {
-        int av = a1->unk28;
+        int av = self->unk28;
         if (av != 0x18 || (ptr2->unkC8 & 0x1E00000) != 0x1000000) {
             float mult = CombatAIFormulas_CalcRestorePercentage(ptr1, av) + fCombatRestoreStopCastThreshold;
             char* avOwner = (char*)((Struct_1408354c0_ptr2_2*)ptr2)->unkB8;
-            float cur = (*(float (**)(char*, unsigned int))(*(char**)avOwner + 0x18))(avOwner, a1->unk28);
-            if (a3 + a1->unk24 > cur * mult) {
-                float val = sub_1408f2700(a1->unk28);
+            float cur = (*(float (**)(char*, unsigned int))(*(char**)avOwner + 0x18))(avOwner, self->unk28);
+            if (magnitude + self->unk24 > cur * mult) {
+                float val = sub_1408f2700(self->unk28);
                 EventPair pair;
                 pair.a = AITimer_fTimer;
                 pair.b = val;
-                BSTPointerHashMap_FindOrInsert(a2->blackboard, (CombatBlackboardKey*)MagicRestoreRestrictionTimerKey, &pair);
-                a1->unk24 = 0.0f;
+                BSTPointerHashMap_FindOrInsert(controller->blackboard, (CombatBlackboardKey*)MagicRestoreRestrictionTimerKey, &pair);
+                self->unk24 = 0.0f;
             }
         }
     }

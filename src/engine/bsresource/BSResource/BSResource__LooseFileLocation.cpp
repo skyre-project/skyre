@@ -220,18 +220,19 @@ int BSResource__LooseFileLocation::ProcessPath(long long path /* src: GUESS (med
 }
 
 // sub_140ed4da0  name: BSResource::LooseFileLocation::DoGetInfo  // src: LE_MAP (?DoGetInfo@LooseFileLocation@BSResource@@EAE?AW4ErrorCode@2@PBDAAUInfo@2@@Z, matched by vtable slot 0x7 of BSResource::LooseFileLocation)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ed4da0 -- resolve a path against this location's root string (+0x10): root + sub-path (sub_140ed7070) -> parsed path (sub_140ebfd70), classify via sub_140ec08f0
 // (0 -> ok, copy the 24-byte result to a3; 1 -> 3; 2 -> 1; 4 -> 2; other -> 3). Returns the status.
 unsigned BSResource__LooseFileLocation::ResolvePath(const char* path /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */) {
     SKD_FN(140ed4da0);
     unsigned status = 1;  // src: GUESS (medium)
     clib::BSFixedString* rootField = &this->prefix;  // src: GUESS (high) (root string at +0x10)
-    const char* e1 = path;  // src: GUESS (low) (sub-path end cursor)
-    const char* e2 = path;  // src: GUESS (low) (sub-path end cursor)
+    const char* lastSeparator = path;  // src: GUESS (low) (sub-path end cursor)
+    const char* pathEnd = path;  // src: GUESS (low) (sub-path end cursor)
     char buf[264];  // src: GUESS (medium) (full resolved path buffer)
     strcpy_s(buf, 0x104u, *(const char**)rootField);
     unsigned len = BSFixedString_length(rootField);  // src: GUESS (medium) (root length, used as append offset)
-    BSResource_TranslatedPath_TranslatePath(path, &buf[len], &e1, &e2);
+    BSResource_TranslatedPath_TranslatePath(path, &buf[len], &lastSeparator, &pathEnd);
     ParsedPath pp(buf);  // src: GUESS (medium) (parsed path object)
     if (pp.flags & 0x5FFFFFFF) goto done;
     {
@@ -248,14 +249,14 @@ unsigned BSResource__LooseFileLocation::ResolvePath(const char* path /* src: GUE
             }
             goto done;
         }
-        int k1 = kind - 1;  // src: GUESS (low) (classification step)
-        if (!k1) {
+        int kindStepA = kind - 1;  // src: GUESS (low) (classification step)
+        if (!kindStepA) {
             status = 3;
             goto done;
         }
-        int k2 = k1 - 1;  // src: GUESS (low) (classification step)
-        if (k2) {
-            if (k2 == 2) {
+        int kindStepB = kindStepA - 1;  // src: GUESS (low) (classification step)
+        if (kindStepB) {
+            if (kindStepB == 2) {
                 status = 2;
                 goto done;
             }
@@ -268,6 +269,7 @@ done:
 }
 
 // sub_140ed4ee0  name: BSResource::LooseFileLocation::DoGetInfo  // src: LE_MAP (?DoGetInfo@LooseFileLocation@BSResource@@EAE?AW4ErrorCode@2@PBDAAUInfo@2@AAPAVLocation@2@@Z, matched by vtable slot 0x6 of BSResource::LooseFileLocation)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140ed4ee0 -- BSResource path-prefix match: copy this->+0x10's string into a 260-char buffer, append the
 // remainder of `path` (sub_140ed7070 advances the cursors), parse the combined string into a 16-byte resource
 // ID (sub_140ebfd70, BSFile::InitFileHandle), classify it with sub_140ec08f0 (0 = ok, 1 -> 3, 2 -> 0 (failed id kept), 4 -> 2, else 3)
@@ -288,14 +290,14 @@ unsigned BSResource__LooseFileLocation::ResolvePath_140ed4ee0(char* apPath /* na
             int classResult = BSSystemFile_DoGetInfo(id.v, &res);  // src: GUESS (medium) -- raw classifier code
             id.v[0] = (unsigned)classResult | (id.v[0] & 0xA0000000u);
             if (classResult) {
-                int r1 = classResult - 1;  // src: GUESS (low) -- code shifted for the first check
-                if (!r1) {
+                int resultStepA = classResult - 1;  // src: GUESS (low) -- code shifted for the first check
+                if (!resultStepA) {
                     status = 3;
                     goto done;
                 }
-                int r2 = r1 - 1;  // src: GUESS (low) -- code shifted for the second check
-                if (!r2) goto done;
-                if (r2 == 2) {
+                int resultStepB = resultStepA - 1;  // src: GUESS (low) -- code shifted for the second check
+                if (!resultStepB) goto done;
+                if (resultStepB == 2) {
                     status = 2;
                     goto done;
                 }

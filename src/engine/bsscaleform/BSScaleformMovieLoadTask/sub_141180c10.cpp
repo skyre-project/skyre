@@ -57,6 +57,7 @@ extern "C" void GRefCountImplCore_dtor_f3100(void* a);  // 140cf3100
 extern "C" void GFxResource_Release_07fb0(void* self);  // 140d07fb0
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" GVClass_141a9ca20* sub_141180c10(GVClass_141a9ca20* self, char flags /* src: GUESS (medium) */) {
     ScaleformMovieLoadState* loader = self->unk18;  // src: GUESS (low) owned object at +0x18
     ((((Struct_141180c10_self*)self)->unk00)) = GFxDrawTextImpl_vftable;
@@ -85,9 +86,9 @@ extern "C" GVClass_141a9ca20* sub_141180c10(GVClass_141a9ca20* self, char flags 
         Opaque_141180c10_field10* field10 = (Opaque_141180c10_field10*)loader->unk10;  // src: GUESS (low)
         if (field10)
             GRefCountNTSImpl_Release(field10);
-        Opaque_141180c10_field8* field8 = (Opaque_141180c10_field8*)loader->unk08;  // src: GUESS (low)
-        if (field8)
-            GFxResource_Release_07fb0(field8);
+        Opaque_141180c10_field8* resource = (Opaque_141180c10_field8*)loader->unk08;  // src: GUESS (low)
+        if (resource)
+            GFxResource_Release_07fb0(resource);
         Opaque_141180c10_field0* field0 = (Opaque_141180c10_field0*)loader->unk00;  // src: GUESS (low)
         if (field0)
             RefCountImpl_Release(field0);

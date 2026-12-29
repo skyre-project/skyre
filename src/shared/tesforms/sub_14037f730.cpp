@@ -41,12 +41,12 @@ extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" long long BGSSaveLoadManager_WriteSaveFile(BGSSaveLoadManager* a, void* b);  // 1406236e0
 extern "C" int SyncCharacterFromSave(const void* a, const void* b);  // 140384070
 
-extern "C" char sub_14037f730(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* a3, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, double* a7, int* a8 /* src: GUESS (low) */) {
+extern "C" char sub_14037f730(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (medium) */, Script* scriptObj /* src: GUESS (medium) */, ScriptLocals* locals /* src: GUESS (medium) */, double* a7, int* offset /* src: GUESS (low) */) {
     char paramBuf[272];  // src: GUESS (medium) output buffer filled by sub_140344ca0
     int listSpec[2];  // src: GUESS (low) args for sub_1406236e0
     TESForm* keyForm;  // src: GUESS (medium) form looked up with key 7
     long long argv[4];  // src: GUESS (low) argument table for sub_140384070
-    long long ctxArg = (long long)a3;  // src: GUESS (low) passed through as callee arg
+    long long ctxArg = (long long)reference;  // src: GUESS (low) passed through as callee arg
     PlayerCharacter* playerRef = g_pPlayer;  // src: GUESS (medium) global player ref
     if (!playerRef || playerRef->parentCell == nullptr) {
         const char* s = DAT_1420B6178 ? DAT_1418432F8 : str_YouHaveToEnableThisFeatureUsingIniSetting;
@@ -59,7 +59,7 @@ extern "C" char sub_14037f730(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
     }
     memset(paramBuf, 0, 0x104);
     keyForm = TESForm_GetFormByNumericID(7);
-    char ok = Script_ParseParameters(self, (char*)data, a8, (TESObjectREFR*)ctxArg, a4, a5, a6, paramBuf);  // src: GUESS (low)
+    char ok = Script_ParseParameters(self, (char*)data, offset, (TESObjectREFR*)ctxArg, secondRef, scriptObj, locals, paramBuf);  // src: GUESS (low)
     if (!ok)
         return ok;  // src: GUESS (low)
     listSpec[0] = -1;

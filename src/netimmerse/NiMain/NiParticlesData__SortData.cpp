@@ -111,6 +111,7 @@ void* NiParticlesData__SortData::SortData(unsigned int count /* src: GUESS (medi
 }
 
 // sub_140f14890  name: NiParticlesData::SortData::Sort  // src: LE_MAP (?Sort@SortData@NiParticlesData@@QAEXIPBVNiPoint3@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Fills a u16 index array and a float output array from a 3x float matrix row set, then calls sub_140f14ae0.
 void NiParticlesData__SortData::Sort(unsigned count /* src: GUESS (medium) */, void* matrix__p) {
     SKD_FN(140f14890);
@@ -153,11 +154,11 @@ void NiParticlesData__SortData::Sort(unsigned count /* src: GUESS (medium) */, v
                 outRow[-2] = (float)((float)(inRow[-5] * *(float*)((Struct_140f147a0*)this)) + (float)(inRow[-4] * ((Struct_140f147a0*)this)->unk04)) + (float)(inRow[-3] * ((Struct_140f147a0*)this)->unk08);
                 outRow[-1] = (float)((float)(inRow[-2] * *(float*)((Struct_140f147a0*)this)) + (float)(inRow[-1] * ((Struct_140f147a0*)this)->unk04)) + (float)(((Struct_140f147a0*)this)->unk08 * *inRow);
                 *outRow = (float)((float)(inRow[1] * *(float*)((Struct_140f147a0*)this)) + (float)(inRow[2] * ((Struct_140f147a0*)this)->unk04)) + (float)(inRow[3] * ((Struct_140f147a0*)this)->unk08);
-                float c0 = inRow[4];  // src: GUESS (medium)
-                float c1 = inRow[5];  // src: GUESS (medium)
-                float c2 = inRow[6];  // src: GUESS (medium)
+                float pointX = inRow[4];  // src: GUESS (medium)
+                float pointY = inRow[5];  // src: GUESS (medium)
+                float pointZ = inRow[6];  // src: GUESS (medium)
                 inRow += 12;
-                outRow[1] = (float)((float)(c0 * *(float*)((Struct_140f147a0*)this)) + (float)(c1 * ((Struct_140f147a0*)this)->unk04)) + (float)(c2 * ((Struct_140f147a0*)this)->unk08);
+                outRow[1] = (float)((float)(pointX * *(float*)((Struct_140f147a0*)this)) + (float)(pointY * ((Struct_140f147a0*)this)->unk04)) + (float)(pointZ * ((Struct_140f147a0*)this)->unk08);
                 outRow += 4;
                 --loop;
             } while (loop);
@@ -180,18 +181,19 @@ void NiParticlesData__SortData::Sort(unsigned count /* src: GUESS (medium) */, v
 }
 
 // sub_140f14ae0  name: NiParticlesData::SortData::QuickSort  // src: LE_MAP (?QuickSort@SortData@NiParticlesData@@IAEXHH@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140f14ae0 -- quicksort of an index array by float key: a1+0x18 = unsigned short idx[], a1+0x38 = float key[];
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140f14ae0 -- quicksort of an index array by float key: sortState+0x18 = unsigned short idx[], sortState+0x38 = float key[];
 // sorts idx[a2..a3] ascending by key[idx[k]] (Hoare-style hole partition around idx[a2]), recursing on the left
 // part and looping on the right part.  Returns the last pivot position.
-// a1+0x18 has no matching header member, so it stays a raw byte offset.
+// sortState+0x18 has no matching header member, so it stays a raw byte offset.
 long long NiParticlesData__SortData::QuickSort(int lo_index /* src: GUESS (high) */, int hi_index /* src: GUESS (high) */) {
     SKD_FN(140f14ae0);
-    Struct_140f147a0* a1 = (Struct_140f147a0*)this;
-    NiParticlesData* const self = (NiParticlesData*)a1;  // src: GUESS (high) same object as a1
+    Struct_140f147a0* sortState = (Struct_140f147a0*)this;
+    NiParticlesData* const self = (NiParticlesData*)sortState;  // src: GUESS (high) same object as sortState
     s64 result = 0;  // src: GUESS (medium) last pivot position, returned
     int lo = lo_index;  // src: GUESS (medium) left bound of the current partition
     for (;;) {
-        unsigned short* idx = (unsigned short*)a1->unk18;  // src: GUESS (medium) index array
+        unsigned short* idx = (unsigned short*)sortState->unk18;  // src: GUESS (medium) index array
         float* key = (float*)self->color;  // src: GUESS (medium) float keys
         unsigned short pivIdx = idx[(unsigned int)lo];  // src: GUESS (medium) pivot index
         float pivot = key[pivIdx];  // src: GUESS (medium) pivot key
@@ -199,35 +201,35 @@ long long NiParticlesData__SortData::QuickSort(int lo_index /* src: GUESS (high)
         if (i < hi_index) {
             int j = hi_index;  // src: GUESS (medium) right scan cursor
             do {
-                idx = (unsigned short*)a1->unk18;
+                idx = (unsigned short*)sortState->unk18;
                 key = (float*)self->color;
                 while (pivot >= key[idx[(unsigned int)j]]) {
                     if (i >= j) break;
-                    idx = (unsigned short*)a1->unk18;
+                    idx = (unsigned short*)sortState->unk18;
                     --j;
                 }
                 if (i != j) {
                     idx[(unsigned int)i] = idx[(unsigned int)j];
                     ++i;
                     key = (float*)self->color;
-                    idx = (unsigned short*)a1->unk18;
+                    idx = (unsigned short*)sortState->unk18;
                 }
                 while (!(pivot > key[idx[(unsigned int)i]])) {
                     if (i >= j) break;
                     ++i;
-                    idx = (unsigned short*)a1->unk18;
+                    idx = (unsigned short*)sortState->unk18;
                 }
                 if (i != j) {
                     idx[(unsigned int)j] = idx[(unsigned int)i];
                     --j;
-                    idx = (unsigned short*)a1->unk18;
+                    idx = (unsigned short*)sortState->unk18;
                 }
             } while (i < j);
         }
         idx[(unsigned int)i] = pivIdx;
         result = (unsigned int)i;
         if (lo < i)
-            result = NiParticlesData_SortData_QuickSort(a1, lo, i - 1);
+            result = NiParticlesData_SortData_QuickSort(sortState, lo, i - 1);
         if (hi_index <= i)
             break;
         lo = i + 1;

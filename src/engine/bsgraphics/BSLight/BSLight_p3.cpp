@@ -134,34 +134,34 @@ void BSLight::AddGeometry(BSGeometry* geom /* src: GUESS (high) */) {
 // light whose NiLight (a1->+0x48) is of type 14331d838 are visited without a range test; otherwise the distance
 // (corrected by the camera offset) minus the node radius must be below the light radius. Recurses into children, or
 // hands non-node objects to sub_1415765d0.
-void BSLight::ParseObjectAddRadiusRec(NiAVObject* a2, BSCullingProcess* a3, unsigned char a4) {
+void BSLight::ParseObjectAddRadiusRec(NiAVObject* sceneObject /* src: GUESS (medium) */, BSCullingProcess* cullProcess /* src: GUESS (medium) */, unsigned char visitAll /* src: GUESS (medium) */) {
     SKD_FN(141577480);
     // retail +0x30 / +0x4c: a node flagged 0x800 and a light of type DAT_14331d838 skip the range test and are
     // visited (`jnz` / `jz` to the visit at +0xeb); only the others must be in range
-    if (!((a2->flags >> 11) & 1)) {
+    if (!((sceneObject->flags >> 11) & 1)) {
         NiLight* light = this->light;
         if (light->GetRTTI() != NiDirectionalLight_ms_RTTI) {
-            float dx = light->world.translate.x - a2->worldBound.center.x;
-            float dy = light->world.translate.y - a2->worldBound.center.y;
-            float dz = light->world.translate.z - a2->worldBound.center.z;
+            float dx = light->world.translate.x - sceneObject->worldBound.center.x;
+            float dy = light->world.translate.y - sceneObject->worldBound.center.y;
+            float dz = light->world.translate.z - sceneObject->worldBound.center.z;
             float* p = (g_BSShaderManager_SetRenderMode_int == 0x16 || g_BSShaderManager_SetRenderMode_int == 0x11) ? (float*)&g_pMainShadowSceneNode->lightingOffset
                                                                                                                     : (float*)NiPoint3_ZERO;
             float ex = dy + p[1], ey = dx + p[0], ez = dz + p[2];
-            float d = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(ex * ex + ey * ey + ez * ez))) - a2->worldBound.radius;
+            float d = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(ex * ex + ey * ey + ez * ez))) - sceneObject->worldBound.radius;
             if (d >= light->radius.x) return;
         }
     }
-    NiNode* ninode = (NiNode*)((char*)a2->AsNode());  // src: GUESS (medium) AsNode result
+    NiNode* ninode = (NiNode*)((char*)sceneObject->AsNode());  // src: GUESS (medium) AsNode result
     if (!ninode) {
-        BSGeometry* geom = (BSGeometry*)((char*)a2->AsGeometry());  // src: GUESS (medium) AsGeometry result
+        BSGeometry* geom = (BSGeometry*)((char*)sceneObject->AsGeometry());  // src: GUESS (medium) AsGeometry result
         if (geom) BSLight_AddGeometry(this, geom);
         return;
     }
-    if (a3 && *(char*)&this->portalStrict) {
+    if (cullProcess && *(char*)&this->portalStrict) {
         if ((char*)ninode->GetRTTI() == BSMultiBoundRoom_ms_RTTI) {
-            if (!BSPortalGraphEntry_GetVisibilityFromMap(a3->portalGraphEntry, ninode)) return;
+            if (!BSPortalGraphEntry_GetVisibilityFromMap(cullProcess->portalGraphEntry, ninode)) return;
         } else if ((char*)ninode->GetRTTI() == BSPortalSharedNode_ms_RTTI) {
-            if (!BSPortalGraphEntry_GetVisibilityFromMap(a3->portalGraphEntry, ninode)) return;
+            if (!BSPortalGraphEntry_GetVisibilityFromMap(cullProcess->portalGraphEntry, ninode)) return;
         }
     }
     u64 i = 0;
@@ -171,8 +171,8 @@ void BSLight::ParseObjectAddRadiusRec(NiAVObject* a2, BSCullingProcess* a3, unsi
             if (c) {
                 unsigned f = c->flags;
                 if ((((f >> 11) & 1) || c->worldBound.radius != 0.0f) && !(f & 1) &&
-                    (!a4 || ((f >> 26) & 1) || this->objectNode || ((c->flags >> 11) & 1)))
-                    this->ParseObjectAddRadiusRec(c, a3, a4);
+                    (!visitAll || ((f >> 26) & 1) || this->objectNode || ((c->flags >> 11) & 1)))
+                    this->ParseObjectAddRadiusRec(c, cullProcess, visitAll);
             }
             i = (unsigned)(i + 1);
         } while ((unsigned)i < ninode->children.freeIdx);

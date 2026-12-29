@@ -216,6 +216,7 @@ BSMultiBoundAABB* BSMultiBoundAABB::Construct_140fcea20() {
 }
 
 // sub_140fceba0  name: BSMultiBoundAABB::CheckBound  // src: COMMONLIB (vtable slot 0x28: bool CheckBound(NiBound const&) override)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140fceba0: BSMultiBoundAABB-style test of a sphere a2 = (x,y,z,radius) against the box a1 (center a1[7..9],
 // half-extents a1[0xB..0xD]).  Returns 0 = outside, 1 = intersects, 2 = sphere fully inside the box.
 unsigned BSMultiBoundAABB::CheckBound(float* aTargetBound /* name src: FO4_PDB */) {
@@ -223,27 +224,27 @@ unsigned BSMultiBoundAABB::CheckBound(float* aTargetBound /* name src: FO4_PDB *
     float x = aTargetBound[0], y = aTargetBound[1], z = aTargetBound[2], r = aTargetBound[3];
     float dx = Abs(x - this->center.x);
     float hx = this->size.x;
-    bool in0 = Le0(dx - (hx - r));  // sphere not crossing the near x-face
-    bool ov0 = Le0(dx - (hx + r));  // sphere overlaps the box on x
-    if (!in0 && !ov0)
+    bool insideSoFar = Le0(dx - (hx - r));  // sphere not crossing the near x-face
+    bool overlapX = Le0(dx - (hx + r));  // sphere overlaps the box on x
+    if (!insideSoFar && !overlapX)
         return 0;
     float dy = Abs(y - this->center.y);
     float hy = this->size.y;
-    if (in0)
-        in0 &= Le0(dy - (hy - r));
-    bool ov1 = ov0 && Le0(dy - (hy + r));
-    if (!in0 && !ov1)
+    if (insideSoFar)
+        insideSoFar &= Le0(dy - (hy - r));
+    bool overlapXY = overlapX && Le0(dy - (hy + r));
+    if (!insideSoFar && !overlapXY)
         return 0;
     float dz = Abs(z - this->center.z);
     float hz = this->size.z;
-    bool ov2 = false;
-    if (in0)
-        in0 = Le0(dz - (hz - r));
+    bool overlapXYZ = false;
+    if (insideSoFar)
+        insideSoFar = Le0(dz - (hz - r));
     if (Le0(dz - (hz + r)))
-        ov2 = ov1;
-    if (in0)
+        overlapXYZ = overlapXY;
+    if (insideSoFar)
         return 2;
-    return ov2;
+    return overlapXYZ;
 }
 
 // sub_140fcecc0  name: BSMultiBoundAABB::CheckBound  // src: COMMONLIB (vtable slot 0x27: bool CheckBound(BSMultiBound const&) override)

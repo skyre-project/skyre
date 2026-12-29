@@ -7,70 +7,71 @@ namespace {
 }
 
 // sub_14134b500  name: fk11::fk11  // src: GUESS (confidence: medium) (zero-inits several embedded sub-object blocks at fixed offsets, returns this, looks like a construct)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14134b500: constructor zero-initializing embedded sub-objects
 void* fk11::Construct_14134b500() {
     SKD_FN(14134b500);
-    fk11* a1 = this;
-    a1->unk00 = 0;
-    a1->unk08 = 0;
+    fk11* self = this;
+    self->unk00 = 0;
+    self->unk08 = 0;
     _ReadWriteBarrier();
-    a1->unk10 = 0;
-    a1->unk18 = 0;
-    a1->unk20 = 0;
+    self->unk10 = 0;
+    self->unk18 = 0;
+    self->unk20 = 0;
     _ReadWriteBarrier();
-    a1->unk08 = (volatile uint64_t)a1->unk00;
+    self->unk08 = (volatile uint64_t)self->unk00;
 
-    a1->unk48 = 0;
-    a1->unk50 = 0;
+    self->unk48 = 0;
+    self->unk50 = 0;
     _ReadWriteBarrier();
-    a1->unk58 = 0;
-    a1->unk60 = 0;
+    self->unk58 = 0;
+    self->unk60 = 0;
     _ReadWriteBarrier();
-    a1->unk68 = 0;
-    a1->unk70 = 0;
-    a1->unk78 = 0;
+    self->unk68 = 0;
+    self->unk70 = 0;
+    self->unk78 = 0;
     _ReadWriteBarrier();
-    a1->unk60 = (volatile uint64_t)a1->unk58;
+    self->unk60 = (volatile uint64_t)self->unk58;
 
-    a1->unkB8 = 0;
-    a1->unkC0 = 0;
+    self->unkB8 = 0;
+    self->unkC0 = 0;
     _ReadWriteBarrier();
-    a1->unkC8 = 0;
-    a1->unkD0 = 0;
-    a1->unkD8 = 0;
+    self->unkC8 = 0;
+    self->unkD0 = 0;
+    self->unkD8 = 0;
     _ReadWriteBarrier();
-    a1->unkC0 = (volatile uint64_t)a1->unkB8;
+    self->unkC0 = (volatile uint64_t)self->unkB8;
 
-    a1->unk4D8 = 0;
-    a1->unk4E0 = 0;
+    self->unk4D8 = 0;
+    self->unk4E0 = 0;
     _ReadWriteBarrier();
-    a1->unk4E8 = 0;
-    a1->unk4F0 = 0;
-    a1->unk4F8 = 0;
+    self->unk4E8 = 0;
+    self->unk4F0 = 0;
+    self->unk4F8 = 0;
     _ReadWriteBarrier();
-    a1->unk4E0 = (volatile uint64_t)a1->unk4D8;
+    self->unk4E0 = (volatile uint64_t)self->unk4D8;
 
-    a1->unk560 = 0;
-    a1->unk568 = 0;
+    self->unk560 = 0;
+    self->unk568 = 0;
     _ReadWriteBarrier();
-    a1->unk570 = 0;
-    a1->unk578 = 0;
-    a1->unk580 = 0;
+    self->unk570 = 0;
+    self->unk578 = 0;
+    self->unk580 = 0;
     _ReadWriteBarrier();
-    a1->unk568 = (volatile uint64_t)a1->unk560;
+    self->unk568 = (volatile uint64_t)self->unk560;
 
-    a1->unk590 = 0;
-    a1->unk598 = 0;
-    a1->unk5A0 = 0;
+    self->unk590 = 0;
+    self->unk598 = 0;
+    self->unk5A0 = 0;
     _ReadWriteBarrier();
-    a1->unk5A8 = 0;
-    a1->unk5B0 = 0;
+    self->unk5A8 = 0;
+    self->unk5B0 = 0;
     _ReadWriteBarrier();
-    a1->unk5B8 = 0;
-    a1->unk5C0 = 0;
-    a1->unk5C8 = 0;
+    self->unk5B8 = 0;
+    self->unk5C0 = 0;
+    self->unk5C8 = 0;
     _ReadWriteBarrier();
-    a1->unk5B0 = (volatile uint64_t)a1->unk5A8;
+    self->unk5B0 = (volatile uint64_t)self->unk5A8;
 
-    return a1;
+    return self;
 }

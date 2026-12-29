@@ -30,25 +30,26 @@ struct ColorBytes {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140e323a0(Struct_140e323a0* loader /* src: GUESS (low) */, const float* matrix /* src: GUESS (medium) */, const float* rect /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */) {
     void* renderer = ((Struct_140e323a0_unk68*)loader->unk68)->unk18;  // src: GUESS (low)
     (*(void (**)(void*, unsigned int))(*(char**)renderer + 0x140))(renderer, flags);
 
-    float m1 = matrix[1];  // src: GUESS (medium)
-    float x0 = rect[0];  // src: GUESS (medium)
-    float m0 = matrix[0];  // src: GUESS (medium)
-    float m4 = matrix[4];  // src: GUESS (medium)
-    float y0 = rect[1];  // src: GUESS (medium)
-    float m3 = matrix[3];  // src: GUESS (medium)
-    float dx = rect[2] - x0;  // src: GUESS (medium)
+    float skewX = matrix[1];  // src: GUESS (medium)
+    float rectLeft = rect[0];  // src: GUESS (medium)
+    float scaleX = matrix[0];  // src: GUESS (medium)
+    float scaleY = matrix[4];  // src: GUESS (medium)
+    float rectTop = rect[1];  // src: GUESS (medium)
+    float skewY = matrix[3];  // src: GUESS (medium)
+    float dx = rect[2] - rectLeft;  // src: GUESS (medium)
 
     float mat[6];  // src: GUESS (medium)
-    mat[1] = m1;
-    mat[0] = m0;
-    mat[4] = m4;
-    mat[3] = m3;
-    mat[2] = (y0 * m1 + x0 * m0) + matrix[2];
-    mat[5] = (y0 * m4 + x0 * m3) + matrix[5];
+    mat[1] = skewX;
+    mat[0] = scaleX;
+    mat[4] = scaleY;
+    mat[3] = skewY;
+    mat[2] = (rectTop * skewX + rectLeft * scaleX) + matrix[2];
+    mat[5] = (rectTop * scaleY + rectLeft * skewY) + matrix[5];
 
     float sy = 1.0f;  // src: GUESS (medium)
     float sx = 1.0f;  // src: GUESS (medium)
@@ -56,7 +57,7 @@ extern "C" char sub_140e323a0(Struct_140e323a0* loader /* src: GUESS (low) */, c
         sx = dx / 32767.0f;
         dx = 32767.0f;
     }
-    float dy = rect[3] - y0;  // src: GUESS (medium)
+    float dy = rect[3] - rectTop;  // src: GUESS (medium)
     if (dy > 32767.0f) {
         sy = dy / 32767.0f;
         dy = 32767.0f;

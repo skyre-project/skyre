@@ -95,6 +95,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" NiNode* NiNode_Ctor(NiNode* self, unsigned short n);
 
 // sub_140ff1ba0  name: BSTestObjects::CreateBox  // src: FO4_PDB (?CreateBox@BSTestObjects@@SAPEAVNiAVObject@@AEBVNiPoint3@@PEBVNiColorA@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.7, gap 8.5)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ff1ba0: builds a scaled 8-vertex, 12-triangle box geometry and attaches a default shader property.
 // static
 void* BSTestObjects::CreateBox(const float* scale /* src: GUESS (medium) */, void* color__p) {
@@ -109,72 +110,72 @@ void* BSTestObjects::CreateBox(const float* scale /* src: GUESS (medium) */, voi
     __m128 sy = _mm_shuffle_ps(_mm_load_ss(&scale[1]), _mm_load_ss(&scale[1]), 0);
     __m128 sz = _mm_shuffle_ps(_mm_load_ss(&scale[2]), _mm_load_ss(&scale[2]), 0);
 
-    __m128 x0 = _mm_mul_ps(
+    __m128 xFaceLow = _mm_mul_ps(
         _mm_unpacklo_ps(
             _mm_unpacklo_ps(_mm_load_ss(&g_BSTestObjects_CreateBox_f1ba0_float), _mm_load_ss(&g_BSTestObjects_CreateBox_f1ba0_float_7)),
             _mm_unpacklo_ps(_mm_load_ss(&g_BSTestObjects_CreateBox_f1ba0_float_4), _mm_load_ss(&g_BSTestObjects_CreateBox_f1ba0_float_10))),
         sx);
-    _mm_store_ss(&verts[0], x0);
-    __m128 x0_1 = _mm_shuffle_ps(x0, x0, 0xE5);
+    _mm_store_ss(&verts[0], xFaceLow);
+    __m128 x0_1 = _mm_shuffle_ps(xFaceLow, xFaceLow, 0xE5);
     _mm_store_ss(&verts[3], x0_1);
     __m128 x0_2 = _mm_unpackhi_ps(x0_1, x0_1);
     _mm_store_ss(&verts[6], x0_2);
     __m128 x0_3 = _mm_unpackhi_ps(x0_2, x0_2);
     _mm_store_ss(&verts[9], x0_3);
 
-    __m128 y0 = _mm_mul_ps(
+    __m128 yFaceLow = _mm_mul_ps(
         _mm_unpacklo_ps(
             _mm_unpacklo_ps(_mm_load_ss(&g_BSTestObjects_CreateBox_f1ba0_float_2), _mm_load_ss(&g_BSTestObjects_CreateBox_f1ba0_float_8)),
             _mm_unpacklo_ps(_mm_load_ss(&g_BSTestObjects_CreateBox_f1ba0_float_5), _mm_load_ss(&g_BSTestObjects_CreateBox_f1ba0_float_11))),
         sy);
-    _mm_store_ss(&verts[1], y0);
-    __m128 y0_1 = _mm_shuffle_ps(y0, y0, 0xE5);
+    _mm_store_ss(&verts[1], yFaceLow);
+    __m128 y0_1 = _mm_shuffle_ps(yFaceLow, yFaceLow, 0xE5);
     _mm_store_ss(&verts[4], y0_1);
     __m128 y0_2 = _mm_unpackhi_ps(y0_1, y0_1);
     _mm_store_ss(&verts[7], y0_2);
     __m128 y0_3 = _mm_unpackhi_ps(y0_2, y0_2);
     _mm_store_ss(&verts[10], y0_3);
 
-    __m128 z0 = _mm_mul_ps(
+    __m128 zFaceLow = _mm_mul_ps(
         _mm_unpacklo_ps(
             _mm_unpacklo_ps(_mm_load_ss(&g_BSTestObjects_CreateBox_f1ba0_float_3), _mm_load_ss(&g_BSTestObjects_CreateBox_f1ba0_float_9)),
             _mm_unpacklo_ps(_mm_load_ss(&g_BSTestObjects_CreateBox_f1ba0_float_6), _mm_load_ss(&g_BSTestObjects_CreateBox_f1ba0_float_12))),
         sz);
-    _mm_store_ss(&verts[2], z0);
-    __m128 z0_1 = _mm_shuffle_ps(z0, z0, 0xE5);
+    _mm_store_ss(&verts[2], zFaceLow);
+    __m128 z0_1 = _mm_shuffle_ps(zFaceLow, zFaceLow, 0xE5);
     _mm_store_ss(&verts[5], z0_1);
     __m128 z0_2 = _mm_unpackhi_ps(z0_1, z0_1);
     _mm_store_ss(&verts[8], z0_2);
     __m128 z0_3 = _mm_unpackhi_ps(z0_2, z0_2);
     _mm_store_ss(&verts[11], z0_3);
 
-    __m128 x1 = _mm_mul_ps(
+    __m128 xFaceHigh = _mm_mul_ps(
         _mm_unpacklo_ps(
             _mm_unpacklo_ps(_mm_load_ss(&g_BSTestObjects_CreateBox_f1ba0_float_13), _mm_load_ss(&g_BSTestObjects_CreateBox_f1ba0_float_19)),
             _mm_unpacklo_ps(_mm_load_ss(&g_BSTestObjects_CreateBox_f1ba0_float_16), _mm_load_ss(&g_BSTestObjects_CreateBox_f1ba0_float_22))),
         sx);
-    _mm_store_ss(&verts[12], x1);
-    __m128 x1_1 = _mm_shuffle_ps(x1, x1, 0xE5);
+    _mm_store_ss(&verts[12], xFaceHigh);
+    __m128 x1_1 = _mm_shuffle_ps(xFaceHigh, xFaceHigh, 0xE5);
     _mm_store_ss(&verts[15], x1_1);
     __m128 x1_2 = _mm_unpackhi_ps(x1_1, x1_1);
     _mm_store_ss(&verts[18], x1_2);
     __m128 x1_3 = _mm_unpackhi_ps(x1_2, x1_2);
     _mm_store_ss(&verts[21], x1_3);
 
-    __m128 y1 = _mm_mul_ps(
+    __m128 yFaceHigh = _mm_mul_ps(
         _mm_unpacklo_ps(
             _mm_unpacklo_ps(_mm_load_ss(&g_BSTestObjects_CreateBox_f1ba0_float_14), _mm_load_ss(&g_BSTestObjects_CreateBox_f1ba0_float_20)),
             _mm_unpacklo_ps(_mm_load_ss(&g_BSTestObjects_CreateBox_f1ba0_float_17), _mm_load_ss(&g_BSTestObjects_CreateBox_f1ba0_float_23))),
         sy);
-    _mm_store_ss(&verts[13], y1);
-    __m128 y1_1 = _mm_shuffle_ps(y1, y1, 0xE5);
+    _mm_store_ss(&verts[13], yFaceHigh);
+    __m128 y1_1 = _mm_shuffle_ps(yFaceHigh, yFaceHigh, 0xE5);
     _mm_store_ss(&verts[16], y1_1);
     __m128 y1_2 = _mm_unpackhi_ps(y1_1, y1_1);
     _mm_store_ss(&verts[19], y1_2);
     __m128 y1_3 = _mm_unpackhi_ps(y1_2, y1_2);
     _mm_store_ss(&verts[22], y1_3);
 
-    __m128 z1 = _mm_mul_ps(
+    __m128 zFaceHigh = _mm_mul_ps(
         _mm_unpacklo_ps(
             _mm_unpacklo_ps(_mm_load_ss(&g_BSTestObjects_CreateBox_f1ba0_float_15), _mm_load_ss(&g_BSTestObjects_CreateBox_f1ba0_float_21)),
             _mm_unpacklo_ps(_mm_load_ss(&g_BSTestObjects_CreateBox_f1ba0_float_18), _mm_load_ss(&g_BSTestObjects_CreateBox_f1ba0_float_24))),
@@ -185,8 +186,8 @@ void* BSTestObjects::CreateBox(const float* scale /* src: GUESS (medium) */, voi
     _mm_storeu_ps((float*)&colors[1], zero);
     _mm_storeu_ps((float*)&colors[2], zero);
 
-    _mm_store_ss(&verts[14], z1);
-    __m128 z1_1 = _mm_shuffle_ps(z1, z1, 0xE5);
+    _mm_store_ss(&verts[14], zFaceHigh);
+    __m128 z1_1 = _mm_shuffle_ps(zFaceHigh, zFaceHigh, 0xE5);
     _mm_store_ss(&verts[17], z1_1);
     __m128 z1_2 = _mm_unpackhi_ps(z1_1, z1_1);
     _mm_store_ss(&verts[20], z1_2);

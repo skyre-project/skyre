@@ -12,10 +12,10 @@ struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" PlayerCharacter* DAT_143230778;  // class: PlayerCharacter (te: singleton (methods retail calls on it + heap scan))
 
-extern "C" char sub_14035f100(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* arg3 /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* arg5 /* src: GUESS (low) */, ScriptLocals* arg6 /* src: GUESS (low) */, double* arg7 /* src: GUESS (low) */, int* outValues /* src: GUESS (medium) */) {
+extern "C" char sub_14035f100(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* arg7 /* src: GUESS (low) */, int* outValues /* src: GUESS (medium) */) {
     char flagBits = 0;  // bit 0x8 is set only when the first output value is positive  // src: GUESS (low)
     int firstValue = 0;  // src: GUESS (medium)
-    char parsed = Script_ParseParameters(self, (char*)data, outValues, arg3, arg4, arg5, arg6, &firstValue);  // src: GUESS (low)
+    char parsed = Script_ParseParameters(self, (char*)data, outValues, reference, secondRef, scriptObj, locals, &firstValue);  // src: GUESS (low)
     if (parsed) {
         if (firstValue > 0)
             flagBits = 8;

@@ -81,31 +81,31 @@ unsigned int NiSphereBV::SphereSphereFindIntersect(float timeLimit /* src: GUESS
     if (discriminant < 0.0f)
         return (unsigned int)(unsigned char)(0);
     if (distanceSquared - radiusSquared > 0.0f) {
-        float v31 = -((Sqrt(discriminant) + velDotPos) / velSquared);
-        *outTime = v31;
-        if (v31 >= 0.0f) {
-            hitT = v31;
-            if (v31 > timeLimit) {
+        float contactTime = -((Sqrt(discriminant) + velDotPos) / velSquared);
+        *outTime = contactTime;
+        if (contactTime >= 0.0f) {
+            hitT = contactTime;
+            if (contactTime > timeLimit) {
                 *outTime = timeLimit;
                 hitT = timeLimit;
             }
         } else {
             *outTime = 0.0f;
         }
-        float v32 = sphereA[5] / radiusSum;
-        float v33 = (hitT * velA[0]) + sphereA[2];
-        float v34 = (hitT * velA[1]) + sphereA[3];
-        float v35 = (relativeVelX * hitT) + relativePosX;
-        float v36 = (relativeVelY * hitT) + relativePosY;
-        float v37 = (relativeVelZ * hitT) + relativePosZ;
-        float v38 = (hitT * velA[2]) + sphereA[4];
-        outContact[0] = v33 + (v32 * v35);
-        outContact[1] = v34 + (v32 * v36);
-        outContact[2] = v38 + (v32 * v37);
+        float contactScale = sphereA[5] / radiusSum;
+        float contactBaseX = (hitT * velA[0]) + sphereA[2];
+        float contactBaseY = (hitT * velA[1]) + sphereA[3];
+        float relPosHitX = (relativeVelX * hitT) + relativePosX;
+        float relPosHitY = (relativeVelY * hitT) + relativePosY;
+        float relPosHitZ = (relativeVelZ * hitT) + relativePosZ;
+        float contactBaseZ = (hitT * velA[2]) + sphereA[4];
+        outContact[0] = contactBaseX + (contactScale * relPosHitX);
+        outContact[1] = contactBaseY + (contactScale * relPosHitY);
+        outContact[2] = contactBaseZ + (contactScale * relPosHitZ);
         if (wantNormals) {
-            normalA[0] = v35;
-            normalA[1] = v36;
-            normalA[2] = v37;
+            normalA[0] = relPosHitX;
+            normalA[1] = relPosHitY;
+            normalA[2] = relPosHitZ;
             NiPoint3_Unitize(normalA);
             float z = normalA[2];
             float ny = -normalA[1];
@@ -117,11 +117,11 @@ unsigned int NiSphereBV::SphereSphereFindIntersect(float timeLimit /* src: GUESS
         return (unsigned int)(unsigned char)(1);
     }
     *outTime = 0.0f;
-    float v26 = (sphereA[3] + sphereB[3]) * kFloat_0p5_copy3;
-    float v27 = (sphereA[4] + sphereB[4]) * kFloat_0p5_copy3;
+    float midY = (sphereA[3] + sphereB[3]) * kFloat_0p5_copy3;
+    float midZ = (sphereA[4] + sphereB[4]) * kFloat_0p5_copy3;
     outContact[0] = (sphereA[2] + sphereB[2]) * kFloat_0p5_copy3;
-    outContact[1] = v26;
-    outContact[2] = v27;
+    outContact[1] = midY;
+    outContact[2] = midZ;
     if (!wantNormals)
         return (unsigned int)(unsigned char)(1);
     if (distanceSquared <= kFloat_1p192093em7) {

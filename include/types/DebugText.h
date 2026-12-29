@@ -79,13 +79,13 @@ struct DebugText : public IDebugText {
     SKD_METHOD DebugText* Construct();                  // sub_1411780d0
     SKD_METHOD long long UpdateLayout();                // sub_141178b40
     SKD_METHOD __int64 PrintX(__int64 key /* src: GUESS (low) */, __int64 value /* src: GUESS (low) */, ...); // sub_141178c80
-    SKD_METHOD long long PrintX(Opaque_141178cc0_arg2* arg2 /* src: GUESS (low) */, Opaque_141178cc0_arg3* arg3 /* src: GUESS (low) */, Opaque_141178cc0_arg4* arg4 /* src: GUESS (low) */, long long arg5 /* src: GUESS (low) */, long long arg6 /* src: GUESS (low) */);        // sub_141178cc0
-    SKD_METHOD __int64 VAPrintX(int firstVal /* src: GUESS (medium) */, int index /* src: GUESS (medium) */, int a4 /* src: GUESS (low) */, const char* fmt /* src: GUESS (high) */, char* args /* src: GUESS (high) */, __int64 extra7 /* src: GUESS (low) */); // sub_141178d00
-    SKD_METHOD __int64 PrintLine(void* text /* src: GUESS (low) */, Opaque_141178dd0_arg3* arg3 /* src: GUESS (low) */, Opaque_141178dd0_arg4* arg4 /* src: GUESS (low) */, Opaque_141178dd0_arg5* arg5 /* src: GUESS (low) */); // sub_141178dd0
+    SKD_METHOD long long PrintX(Opaque_141178cc0_arg2* xPosition /* src: GUESS (low) */, Opaque_141178cc0_arg3* location /* src: GUESS (low) */, Opaque_141178cc0_arg4* justify /* src: GUESS (low) */, long long format /* src: GUESS (low) */, long long arg6 /* src: GUESS (low) */);        // sub_141178cc0
+    SKD_METHOD __int64 VAPrintX(int firstVal /* src: GUESS (medium) */, int index /* src: GUESS (medium) */, int justify /* src: GUESS (low) */, const char* fmt /* src: GUESS (high) */, char* args /* src: GUESS (high) */, __int64 extra7 /* src: GUESS (low) */); // sub_141178d00
+    SKD_METHOD __int64 PrintLine(void* text /* src: GUESS (low) */, Opaque_141178dd0_arg3* location /* src: GUESS (low) */, Opaque_141178dd0_arg4* justify /* src: GUESS (low) */, Opaque_141178dd0_arg5* arg5 /* src: GUESS (low) */); // sub_141178dd0
     SKD_METHOD __int64 VAPrintLine(int slotIndex /* src: GUESS (medium) */, int delta /* src: GUESS (low) */, const char* format /* src: GUESS (high) */, char* arglist /* src: GUESS (high) */, __int64 ctx /* src: GUESS (low) */); // sub_141178e00
-    SKD_METHOD __int64 PrintXC(__int64 arg2 /* src: GUESS (low) */, __int64 arg3 /* src: GUESS (low) */, __int64 arg4 /* src: GUESS (low) */, ...);         // sub_141178ed0
-    SKD_METHOD long long PrintXC(long long arg2 /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */, unsigned arg4 /* src: GUESS (low) */, unsigned arg5 /* src: GUESS (low) */, long long arg6 /* src: GUESS (low) */, ...);          // sub_141178f10
-    SKD_METHOD long long PrintLineC(long long a2, unsigned a3, unsigned a4, long long a5, ...);       // sub_141178f50
+    SKD_METHOD __int64 PrintXC(__int64 xPosition /* src: GUESS (low) */, __int64 color /* src: GUESS (low) */, __int64 format /* src: GUESS (low) */, ...);         // sub_141178ed0
+    SKD_METHOD long long PrintXC(long long xPosition /* src: GUESS (low) */, long long color /* src: GUESS (low) */, unsigned location /* src: GUESS (low) */, unsigned justify /* src: GUESS (low) */, long long format /* src: GUESS (low) */, ...);          // sub_141178f10
+    SKD_METHOD long long PrintLineC(long long tint /* src: GUESS (medium) */, unsigned anchor /* src: GUESS (medium) */, unsigned alignment /* src: GUESS (medium) */, long long message /* src: GUESS (medium) */, ...);       // sub_141178f50
     SKD_METHOD DebugText* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14117a060
     SKD_METHOD void** Destruct();                       // sub_1411782c0
     SKD_METHOD void SetPositionAligned(float baseX /* src: GUESS (medium) */, float baseY /* src: GUESS (medium) */, int alignMode /* src: GUESS (medium) */); // sub_1411789d0

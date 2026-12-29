@@ -60,12 +60,13 @@ struct Scope {
 }
 
 // Looks up the 64-bit key formed by (hi:lo) and returns the matching value via out.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1402103b0(unsigned hi /* src: GUESS (medium) */, unsigned lo /* src: GUESS (medium) */, unsigned* out /* src: GUESS (medium) */) {
     bool found = false;  // src: GUESS (medium)
     {
         Scope s;  // src: GUESS (low)
-        u64 lo64 = lo;  // src: GUESS (medium)
-        u64 key = lo64 | ((unsigned long long)hi << 0x20);  // src: GUESS (medium)
+        u64 lowHalf = lo;  // src: GUESS (medium)
+        u64 key = lowHalf | ((unsigned long long)hi << 0x20);  // src: GUESS (medium)
         bool hit = DirTree_Search(g_RegisterGroupPairRecords_ptr_2, s.arr, &key);  // src: GUESS (medium)
         int depth = s.n;  // src: GUESS (medium)
         if (hit) {

@@ -349,19 +349,19 @@ void Atmosphere::Update(Sky* sky, float arg2) {
         float green = sky->skyColor[8].green;
         float blue = sky->skyColor[8].blue;
         buf.v.m128_i32[3] = 0x3F800000;
-        __m128 v8 = buf.v;
-        v8 = _mm_move_ss(v8, _mm_set_ss(red));
-        __m128 greenLane = _mm_shuffle_ps(v8, v8, 0xE1);
+        __m128 colorVector = buf.v;
+        colorVector = _mm_move_ss(colorVector, _mm_set_ss(red));
+        __m128 greenLane = _mm_shuffle_ps(colorVector, colorVector, 0xE1);
         greenLane = _mm_move_ss(greenLane, _mm_set_ss(green));
         __m128 blueLane = _mm_shuffle_ps(greenLane, greenLane, 0xC6);
         blueLane = _mm_move_ss(blueLane, _mm_set_ss(blue));
-        __m128 r0 = _mm_shuffle_ps(blueLane, blueLane, 0xC9);
-        g_BSSkyShader_vector = r0;
+        __m128 firstShaderVector = _mm_shuffle_ps(blueLane, blueLane, 0xC9);
+        g_BSSkyShader_vector = firstShaderVector;
 
         float reloadedRed = sky->skyColor[7].red;
         float reloadedGreen = sky->skyColor[7].green;
         float reloadedBlue = sky->skyColor[7].blue;
-        buf.v = r0;
+        buf.v = firstShaderVector;
         buf.v.m128_i32[3] = 0x3F800000;
         __m128 redLane = buf.v;
         redLane = _mm_move_ss(redLane, _mm_set_ss(reloadedRed));
@@ -369,39 +369,39 @@ void Atmosphere::Update(Sky* sky, float arg2) {
         secondGreenLane = _mm_move_ss(secondGreenLane, _mm_set_ss(reloadedGreen));
         __m128 secondBlueLane = _mm_shuffle_ps(secondGreenLane, secondGreenLane, 0xC6);
         secondBlueLane = _mm_move_ss(secondBlueLane, _mm_set_ss(reloadedBlue));
-        __m128 r1 = _mm_shuffle_ps(secondBlueLane, secondBlueLane, 0xC9);
-        g_BSSkyShader_vector_2 = r1;
+        __m128 secondShaderVector = _mm_shuffle_ps(secondBlueLane, secondBlueLane, 0xC9);
+        g_BSSkyShader_vector_2 = secondShaderVector;
 
         float skyRed = sky->skyColor[0].red;
         float skyGreen = sky->skyColor[0].green;
         float skyBlue = sky->skyColor[0].blue;
-        buf.v = r1;
+        buf.v = secondShaderVector;
         buf.v.m128_i32[3] = 0x3F800000;
         __m128 skyRedLane = buf.v;
         skyRedLane = _mm_move_ss(skyRedLane, _mm_set_ss(skyRed));
         __m128 skyGreenLane = _mm_shuffle_ps(skyRedLane, skyRedLane, 0xE1);
         skyGreenLane = _mm_move_ss(skyGreenLane, _mm_set_ss(skyGreen));
-        __m128 v22 = _mm_shuffle_ps(skyGreenLane, skyGreenLane, 0xC6);
-        v22 = _mm_move_ss(v22, _mm_set_ss(skyBlue));
-        __m128 r2 = _mm_shuffle_ps(v22, v22, 0xC9);
-        buf.v = r2;
-        g_BSSkyShader_vector_3 = r2;
+        __m128 colorLanes = _mm_shuffle_ps(skyGreenLane, skyGreenLane, 0xC6);
+        colorLanes = _mm_move_ss(colorLanes, _mm_set_ss(skyBlue));
+        __m128 thirdShaderVector = _mm_shuffle_ps(colorLanes, colorLanes, 0xC9);
+        buf.v = thirdShaderVector;
+        g_BSSkyShader_vector_3 = thirdShaderVector;
     }
 
     BSFogProperty* fog = this->fog;  // src: GUESS (medium) (cached fog property pointer)
     if (fog) {
         uint16_t unk30 = fog->flags;
-        uint16_t v25 = unk30 & 0xFFFE;
-        uint16_t v26 = unk30 | 1;
+        uint16_t clearedFlags = unk30 & 0xFFFE;
+        uint16_t newFlags = unk30 | 1;
         if (sky->fogFar <= sky->fogNear)
-            v26 = v25;
-        fog->flags = v26;
+            newFlags = clearedFlags;
+        fog->flags = newFlags;
 
         if (*(uint8_t*)&this->updateFogDistance) {
             BSFogProperty* p = this->fog;
-            int32_t v28 = *(int32_t*)&sky->fogNear;
+            int32_t nearDistanceBits = *(int32_t*)&sky->fogNear;
             p->farDistance = sky->fogFar;
-            *(int32_t*)&p->nearDistance = v28;
+            *(int32_t*)&p->nearDistance = nearDistanceBits;
             this->fog->power = sky->fogPower;
             this->fog->clamp = sky->fogClamp;
         }
@@ -416,14 +416,14 @@ void Atmosphere::Update(Sky* sky, float arg2) {
 
         ((Struct_14040b950_fog*)this->fog)->unk74 = sky->fogHeight;
 
-        BSFogProperty* v31 = this->fog;
-        int32_t v32 = sky->waterFogFar;
-        v31->unk5C = sky->unk1A0;
-        v31->endWaterDistance = v32;
+        BSFogProperty* waterFog = this->fog;
+        int32_t waterFogDistance = sky->waterFogFar;
+        waterFog->unk5C = sky->unk1A0;
+        waterFog->endWaterDistance = waterFogDistance;
 
-        BSFogProperty* v33 = this->fog;
-        v33->waterColorR = *(uint64_t*)&sky->waterFogColorR;
-        *(int32_t*)&v33->waterColorB = ((Struct_14040b950_sky*)sky)->unk17C;
+        BSFogProperty* waterColorFog = this->fog;
+        waterColorFog->waterColorR = *(uint64_t*)&sky->waterFogColorR;
+        *(int32_t*)&waterColorFog->waterColorB = ((Struct_14040b950_sky*)sky)->unk17C;
     }
 
     if (*(uint8_t*)&this->updateFogDistance) {
@@ -432,11 +432,11 @@ void Atmosphere::Update(Sky* sky, float arg2) {
         Struct_140372ec0* cam = (Struct_140372ec0*)*(char**)&Main_spWorldRoot->camera;
         if (cam && !Main_iSceneIsComplex) {
             uint64_t unk160 = cam->unk160;
-            __m128 v37 = *(__m128*)&cam->unk150;
+            __m128 frustumVector = *(__m128*)&cam->unk150;
             buf.extra = cam->unk168;
             __m128 tmp = _mm_castsi128_ps(_mm_cvtsi64_si128(unk160));
             float fFar = _mm_shuffle_ps(tmp, tmp, 0x55).m128_f32[0];
-            buf.v = v37;
+            buf.v = frustumVector;
             buf.tail.u64 = unk160;
             if (mgrDistance != fFar) {
                 buf.tail.f[1] = mgrDistance;

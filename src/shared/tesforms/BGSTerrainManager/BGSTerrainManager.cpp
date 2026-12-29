@@ -647,6 +647,7 @@ struct Opaque_140517490_a1;
 struct Opaque_140517490_data;
 
 // sub_1405160c0  name: BGSTerrainManager::Update  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405160c0: updates active scene/cell state, processes pending nodes, and synchronizes via spinlock
 void BGSTerrainManager::Update(float* pos /* src: GUESS (low) */, unsigned int* bits /* src: GUESS (low) */) {
     SKD_FN(1405160c0);
@@ -727,16 +728,16 @@ void BGSTerrainManager::Update(float* pos /* src: GUESS (low) */, unsigned int* 
         g_tes->GetLoadedGridBounds(buf);
         BSShaderManager_SetLoadedRange(buf);
 
-        Struct_140517800* p10 = (Struct_140517800*)(self_->rootNode);  // src: GUESS (low) (pending node object)
-        if (p10 != nullptr) {
+        Struct_140517800* terrainRoot = (Struct_140517800*)(self_->rootNode);  // src: GUESS (low) (pending node object)
+        if (terrainRoot != nullptr) {
             TESObjectCELL* ctx = (TESObjectCELL*)(*(void**)&g_pPlayer->parentCell);  // src: GUESS (low) (parent cell passed through)
             if (flag0 != 0 || (char)mgr->initialUpdateDone == 0) {
-                BGSTerrainManager_RunUpdate(mgr, p10, pos, ctx, 1);
+                BGSTerrainManager_RunUpdate(mgr, terrainRoot, pos, ctx, 1);
                 if ((char)mgr->initialUpdateDone == 0) {
                     mgr->initialUpdateDone = 1;
                 }
             } else if (flag1 != 0) {
-                BGSTerrainNode_Update(p10, pos, ctx, 0x22);
+                BGSTerrainNode_Update(terrainRoot, pos, ctx, 0x22);
                 g_tes->InitDistantTextureBlending();
             } else {
                 unsigned int idx = self_->nextUpdateNode;  // src: GUESS (medium) (ring index into list)

@@ -20,14 +20,14 @@ static_assert(sizeof(Struct_1403ae630_a1) == 0xC, "Struct_1403ae630_a1 layout");
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
 extern "C" const char* DAT_14209ce50[];
 
-extern "C" int sub_1403ae630(Struct_1403ae630_a1* a1, Opaque_1403ae630_a2* a2) {
-    if (a1->unk00 == 0) {
-        void* obj = *(void**)((int*)a1 + 2);
+extern "C" int sub_1403ae630(Struct_1403ae630_a1* source /* src: GUESS (low) */, Opaque_1403ae630_a2* output /* src: GUESS (low) */) {
+    if (source->unk00 == 0) {
+        void* obj = *(void**)((int*)source + 2);
         if (obj) {
             const char* name = (*(const char* (**)(void*))(*(char**)obj + 0x190))(obj);
-            return FormatString_27190(a2, "%s", name);
+            return FormatString_27190(output, "%s", name);
         }
-        return FormatString_27190(a2, "%s", "NONE");
+        return FormatString_27190(output, "%s", "NONE");
     }
-    return FormatString_27190(a2, "(%s)", g_pszCustom[5 * (int64_t)a1->unk08]);
+    return FormatString_27190(output, "(%s)", g_pszCustom[5 * (int64_t)source->unk08]);
 }

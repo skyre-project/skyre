@@ -25,6 +25,7 @@ extern "C" bool BSTArrayHeapAllocator_Reallocate(clib::BSTArray<void>* arr, unsi
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 
 // sub_140931ab0  name: HelpMessageManager::LoadItemAndStringArrays  // src: GUESS (confidence: low) (reads count-prefixed 0x20-byte item array with two strings and four ints each, then a BSFixedString )
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140931ab0: loads two BSTArray fields (+0x10 of 0x20-byte items, +0x28 of BSFixedString) and a 4-byte field (+0x40) from BGSLoadGameBuffer.
 void HelpMessageManager::LoadItemAndStringArrays(BGSLoadGameBuffer* buf /* src: GUESS (high) */) {
     SKD_FN(140931ab0);
@@ -97,12 +98,12 @@ void HelpMessageManager::LoadItemAndStringArrays(BGSLoadGameBuffer* buf /* src: 
         if (strs) {
             unsigned int oldStrCount = this->completedEvents.size;  // src: GUESS (medium)
             if (oldStrCount) {
-                size_t n2 = oldStrCount;  // src: GUESS (low)
+                size_t remainingOld = oldStrCount;  // src: GUESS (low)
                 do {
                     BSFixedString_Release(strs);
                     ++strs;
-                    --n2;
-                } while (n2);
+                    --remainingOld;
+                } while (remainingOld);
             }
         }
         this->completedEvents.size = strCount64;
@@ -119,12 +120,12 @@ void HelpMessageManager::LoadItemAndStringArrays(BGSLoadGameBuffer* buf /* src: 
                     char** p = strsBase + strCount64;  // src: GUESS (low)
                     unsigned int delta = oldStrCount2 - (unsigned int)strCount64;  // src: GUESS (low)
                     if (delta) {
-                        size_t n3 = delta;  // src: GUESS (low)
+                        size_t remainingExtra = delta;  // src: GUESS (low)
                         do {
                             BSFixedString_Release(p);
                             ++p;
-                            --n3;
-                        } while (n3);
+                            --remainingExtra;
+                        } while (remainingExtra);
                     }
                     this->completedEvents.size = strCount64;
                     goto after_second_resize;
@@ -149,12 +150,12 @@ void HelpMessageManager::LoadItemAndStringArrays(BGSLoadGameBuffer* buf /* src: 
 
 after_second_resize:
     if ((unsigned int)strCount64) {
-        size_t n4 = strCount64;  // src: GUESS (low)
+        size_t remainingLoad = strCount64;  // src: GUESS (low)
         do {
             buf->LoadStringA_140637c30((char*)this->completedEvents.data + byteOff);
             byteOff += 8;
-            --n4;
-        } while (n4);
+            --remainingLoad;
+        } while (remainingLoad);
     }
 
     buf->LoadDataEndian(&this->currentMessageIndex, 4u);

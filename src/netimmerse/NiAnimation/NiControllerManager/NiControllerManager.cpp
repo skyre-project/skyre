@@ -530,7 +530,7 @@ char NiControllerManager::Update(float* data /* src: GUESS (medium) */) {
 
 // sub_140f501f0  name: NiControllerManager::AddSequence  // src: FO4_PDB (order: between 140f4fe10 and 140f50460; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 392, here 273)
 // locals: src: GUESS (confidence: medium) (named from their use)
-char NiControllerManager::AddSequence(NiControllerSequence* controllerSequence, char** a3, bool storeTargets /* src: GUESS (medium) */) {
+char NiControllerManager::AddSequence(NiControllerSequence* controllerSequence, char** newName /* src: GUESS (medium) */, bool storeTargets /* src: GUESS (medium) */) {
     SKD_FN(140f501f0);
     NiControllerSequence* sequence = controllerSequence;
     unsigned long long sequenceArg[6];
@@ -547,8 +547,8 @@ char NiControllerManager::AddSequence(NiControllerSequence* controllerSequence, 
         controllerSequence->owner = nullptr;
         return 0;
     }
-    if (*a3)
-        BSFixedString_assign_b11e0((char**)&controllerSequence->name, a3);
+    if (*newName)
+        BSFixedString_assign_b11e0((char**)&controllerSequence->name, newName);
     sequenceArg[0] = (unsigned long long)controllerSequence;
     _InterlockedIncrement((volatile long*)&controllerSequence->_refCount);
     NiTArray_NiPointer_NiTNewInterface_AddLastEmpty(&this->sequenceArray, sequenceArg);

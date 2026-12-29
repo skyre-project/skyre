@@ -31,7 +31,7 @@ struct BSFaceGenUtils {
     static SKD_METHOD char* GetAsNIFFile(char* apDest /* name src: FO4_PDB */, const char* srcPath /* src: FO4_PDB */ /* src: GUESS (high) */); // sub_14043d0a0
     static SKD_METHOD char* GetAsTRIFile(char* triPath, const char* meshPath); // sub_14043d130
     static SKD_METHOD char* GetAsDDSFile(char* apDest /* name src: FO4_PDB */, const char* apModel /* name src: FO4_PDB */); // sub_14043d1c0
-    static SKD_METHOD char VerifyFileOkay(void* Source__p, char a2); // sub_14043d250
+    static SKD_METHOD char VerifyFileOkay(void* Source__p, char mustVerify /* src: GUESS (low) */); // sub_14043d250
     static SKD_METHOD void ReplaceHeadPartOnActor(Actor* actor /* src: GUESS (high) */, const BGSHeadPart* oldPart /* src: GUESS (medium) */, const BGSHeadPart* newPart /* src: GUESS (medium) */); // sub_14043d6e0
     static SKD_METHOD BSFaceGenMorphDataHead* GetFaceGenMorphData(BSDynamicTriShape* self); // sub_14043b260
     static SKD_METHOD BSFaceGenMorphDataHead* GetFaceGenMorphDataHead(BSDynamicTriShape* self /* src: GUESS (medium) */); // sub_14043b2e0

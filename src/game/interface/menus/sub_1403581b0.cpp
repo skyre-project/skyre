@@ -15,7 +15,7 @@ extern "C" ControlMap* DAT_1431a5690;
 extern "C" char* DAT_1431a5698;
 extern "C" unsigned char DAT_143258ec4;
 
-extern "C" bool sub_1403581b0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* arg3 /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unusedDouble /* src: GUESS (low) */, unsigned* parsedOffset /* src: GUESS (medium) */) {
+extern "C" bool sub_1403581b0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* targetRef /* src: GUESS (low) */, TESObjectREFR* sourceRef /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unusedDouble /* src: GUESS (low) */, unsigned* parsedOffset /* src: GUESS (medium) */) {
     int enableMain = 1;  // src: GUESS (low)
     int enable40 = 1;  // src: GUESS (low)
     int enable2 = 1;  // src: GUESS (low)
@@ -27,7 +27,7 @@ extern "C" bool sub_1403581b0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
     int clearGlobal = 1;  // src: GUESS (low)
 
     // Nine parsed values are written back through pointers by the parser.
-    if (!Script_ParseParameters((char*)self, (char*)data, parsedOffset, arg3, (long long)arg4, script, (char*)ctx, &enableMain, &enable40, &clearFlag4c, &enable2, &enable80, &enable100, &resetCall, &clearGlobal, &index4c))
+    if (!Script_ParseParameters((char*)self, (char*)data, parsedOffset, targetRef, (long long)sourceRef, script, (char*)ctx, &enableMain, &enable40, &clearFlag4c, &enable2, &enable80, &enable100, &resetCall, &clearGlobal, &index4c))
         return false;
 
     // Base mask: 0x401 when the main flag is on, otherwise empty.

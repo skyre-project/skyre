@@ -2177,6 +2177,7 @@ void CombatController::UpdateAimLocation() {
 }
 
 // sub_14055fee0  name: CombatController::CombatController  // src: LE_MAP (??0CombatController@@QAE@PAVActor@@PAVCombatGroup@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14055fee0: Actor process manager / sub-process constructor
 CombatController* CombatController::Construct_14055fee0(Actor* actor /* src: GUESS (medium) */, void* owner /* src: GUESS (medium) */) {
     SKD_FN(14055fee0);
@@ -2195,17 +2196,17 @@ CombatController* CombatController::Construct_14055fee0(Actor* actor /* src: GUE
     this->cachedTarget = nullptr;
     *(void**)&this->combatGroup = owner;
 
-    Opaque_14055fee0_p0* p0 = (Opaque_14055fee0_p0*)ObjC0::operator new(0xC0);
-    *(void**)&this->state = p0 ? CombatState_ctor(p0, this) : nullptr;
+    Opaque_14055fee0_p0* stateBlock = (Opaque_14055fee0_p0*)ObjC0::operator new(0xC0);
+    *(void**)&this->state = stateBlock ? CombatState_ctor(stateBlock, this) : nullptr;
 
-    Struct_1408366c0* p1 = (Struct_1408366c0*)Obj1C8::operator new(0x1C8);
-    *(void**)&this->inventory = p1 ? CombatInventory_ctor(p1, this) : nullptr;
+    Struct_1408366c0* inventoryBlock = (Struct_1408366c0*)Obj1C8::operator new(0x1C8);
+    *(void**)&this->inventory = inventoryBlock ? CombatInventory_ctor(inventoryBlock, this) : nullptr;
 
-    Opaque_14055fee0_p2* p2 = (Opaque_14055fee0_p2*)Obj48::operator new(0x48);
-    *(void**)&this->blackboard = p2 ? sub_1408102f0(p2) : nullptr;
+    Opaque_14055fee0_p2* blackboardBlock = (Opaque_14055fee0_p2*)Obj48::operator new(0x48);
+    *(void**)&this->blackboard = blackboardBlock ? sub_1408102f0(blackboardBlock) : nullptr;
 
-    Opaque_14055fee0_p3* p3 = (Opaque_14055fee0_p3*)Obj78::operator new(0x78);
-    *(void**)&this->behaviorController = p3 ? CombatBehaviorController_ctor((char*)p3, this) : nullptr;
+    Opaque_14055fee0_p3* behaviorBlock = (Opaque_14055fee0_p3*)Obj78::operator new(0x78);
+    *(void**)&this->behaviorController = behaviorBlock ? CombatBehaviorController_ctor((char*)behaviorBlock, this) : nullptr;
 
     this->previousAimController = nullptr;
     this->areas.data = nullptr;
@@ -2275,8 +2276,8 @@ CombatController* CombatController::Construct_14055fee0(Actor* actor /* src: GUE
             }
         }
 
-        CombatTargetSelectorStandard* p4 = (CombatTargetSelectorStandard*)(Obj30::operator new(0x30));
-        Struct_14055fee0_newB8* newB8 = (Struct_14055fee0_newB8*)(p4 ? (char*)p4->Construct(this, 1) : nullptr);
+        CombatTargetSelectorStandard* selectorBlock = (CombatTargetSelectorStandard*)(Obj30::operator new(0x30));
+        Struct_14055fee0_newB8* newB8 = (Struct_14055fee0_newB8*)(selectorBlock ? (char*)selectorBlock->Construct(this, 1) : nullptr);
         NiRefObject* oldB8 = (NiRefObject*)*(void**)&this->previousTargetSelector;
         if (((char*)oldB8) != (char*)newB8) {
             if (newB8) {
@@ -2289,11 +2290,11 @@ CombatController* CombatController::Construct_14055fee0(Actor* actor /* src: GUE
         }
 
         CombatAreaStandard* obj50 = nullptr;
-        CombatAreaStandard* p5 = (CombatAreaStandard*)(Obj50::operator new(0x50));
-        if (p5) {
+        CombatAreaStandard* areaBlock = (CombatAreaStandard*)(Obj50::operator new(0x50));
+        if (areaBlock) {
             unsigned int tempBuf[16];
             unsigned* r = actor->GetWorldLocation(tempBuf);
-            obj50 = (CombatAreaStandard*)CombatAreaStandard_ctor(p5, this, r);
+            obj50 = (CombatAreaStandard*)CombatAreaStandard_ctor(areaBlock, this, r);
         }
         CombatController_AddCombatArea((char*)this, (char*)obj50);
         CombatController_StartBehaviorController((char*)this);
@@ -2311,6 +2312,7 @@ void CombatController::Destruct_140560370() {
 }
 
 // sub_140560bf0  name: CombatController::ChangeProcessLevel  // src: LE_MAP (order: between 1405609e0 and 140561900, callees or strings agree)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140560bf0: resolves two handle-or-pointer refs, notifies effectors, and checks distance threshold
 void CombatController::ChangeProcessLevel(unsigned int gateA /* src: GUESS (low) */, unsigned int gateB /* src: GUESS (low) */) {
     SKD_FN(140560bf0);
@@ -2331,13 +2333,13 @@ void CombatController::ChangeProcessLevel(unsigned int gateA /* src: GUESS (low)
     pair1.ptr = (char*)refA;
 
     // resolve handle to a pointer; the guard releases the reference on scope exit
-    RefGuard_140560bf0 g1;
+    RefGuard_140560bf0 primaryGuard;
     if (handleA) {
-        ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&pair1.handle, &g1.p);
-        refA = (Actor*)g1.p;
-        g1.p2 = g1.p;
+        ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&pair1.handle, &primaryGuard.p);
+        refA = (Actor*)primaryGuard.p;
+        primaryGuard.p2 = primaryGuard.p;
     } else {
-        g1.p2 = (char*)refA;
+        primaryGuard.p2 = (char*)refA;
     }
 
     EmptyFunction_55b80();
@@ -2364,13 +2366,13 @@ void CombatController::ChangeProcessLevel(unsigned int gateA /* src: GUESS (low)
     pair2.handle = handleB;
     pair2.ptr = refB;
 
-    RefGuard_140560bf0 g2;
+    RefGuard_140560bf0 secondaryGuard;
     if (handleB) {
-        ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&pair2.handle, &g2.p);
-        refB = g2.p;
-        g2.p2 = g2.p;
+        ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&pair2.handle, &secondaryGuard.p);
+        refB = secondaryGuard.p;
+        secondaryGuard.p2 = secondaryGuard.p;
     } else {
-        g2.p2 = refB;
+        secondaryGuard.p2 = refB;
     }
 
     // distance check between the two refs' position floats (indices 0x15..0x17)
@@ -2397,17 +2399,18 @@ void CombatController::ChangeProcessLevel(unsigned int gateA /* src: GUESS (low)
 }
 
 // sub_140562480  name: CombatController::InitLoadGame  // src: FO4_PDB (order: between 140561fd0 and 140562710; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 357, here 402)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140562480: resolves two handle/pointer pairs on a1, ensures *a1 is allocated and bound to the first, and attaches the second if present.
 void CombatController::InitLoadGame() {
     SKD_FN(140562480);
-    RefGuard_140562480 g1(GetFirst((char*)this));
-    RefGuard_140562480 g2(GetSecond((char*)this));
+    RefGuard_140562480 firstGuard(GetFirst((char*)this));
+    RefGuard_140562480 secondGuard(GetSecond((char*)this));
 
-    Actor* p1 = (Actor*)(g1.ptr);
-    Actor* p2 = (Actor*)(g2.ptr);
+    Actor* firstMember = (Actor*)(firstGuard.ptr);
+    Actor* secondTarget = (Actor*)(secondGuard.ptr);
 
     if (this->combatGroup) {
-        if (!CombatGroup_FindRecordByKey(this->combatGroup, p1) && !(unsigned char)CombatGroup_AddMember(this->combatGroup, p1)) {
+        if (!CombatGroup_FindRecordByKey(this->combatGroup, firstMember) && !(unsigned char)CombatGroup_AddMember(this->combatGroup, firstMember)) {
             this->combatGroup = 0;
         }
     }
@@ -2415,10 +2418,10 @@ void CombatController::InitLoadGame() {
     if (!this->combatGroup) {
         char* created = (char*)CombatManager_CreateCombatGroup((NiTPrimitiveArray*)(*(char**)&pCombatManager));
         *(char**)&this->combatGroup = created;
-        CombatGroup_AddMember(created, p1);
-        if (p2) {
-            CombatGroup_AddTarget(this->combatGroup, p2);
-            CombatGroup_IncrementAttackerCount(this->combatGroup, p2);
+        CombatGroup_AddMember(created, firstMember);
+        if (secondTarget) {
+            CombatGroup_AddTarget(this->combatGroup, secondTarget);
+            CombatGroup_IncrementAttackerCount(this->combatGroup, secondTarget);
         }
     }
 }
@@ -2481,6 +2484,7 @@ void CombatController::StartHoldPosition(TESPackage* userData /* src: GUESS (low
 }
 
 // sub_1405631b0  name: CombatController::CheckStraightPath  // src: LE_MAP (?CheckStraightPath@CombatController@@QBE_NAAVNiPoint3@@MM@Z, matched within its source file (tools: small pool), confidence: medium: score 15.3, gap 6.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Ray/sphere-style hit test: resolves a cached handle target, runs the vtable-37 check, then calls sub_140869540 when the distance test passes.
 bool CombatController::CheckStraightPath(float* pos, float f2, float r) {
     SKD_FN(1405631b0);
@@ -2520,8 +2524,8 @@ bool CombatController::CheckStraightPath(float* pos, float f2, float r) {
         float dx = target->data.location.x - pos[0];  // src: GUESS (high) (x delta)
         float dy = target->data.location.y - pos[1];  // src: GUESS (high) (y delta)
         float dz = target->data.location.z - pos[2];  // src: GUESS (high) (z delta)
-        float d2 = ((dx * dx) + (dy * dy)) + (dz * dz);  // src: GUESS (high) (squared distance)
-        call = (d2 >= r * r);
+        float distanceSq = ((dx * dx) + (dy * dy)) + (dz * dz);  // src: GUESS (high) (squared distance)
+        call = (distanceSq >= r * r);
     } else {
         call = false;
     }

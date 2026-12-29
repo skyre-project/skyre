@@ -1169,15 +1169,15 @@ void Scaleform__Render__Text__DocView::AppendText(const char* str /* src: GUESS 
 
 // sub_140e487d0  name: Scaleform::Render::Text::DocView::AppendText  // src: FO4_PDB (Scaleform::Render::Text::DocView::AppendText, grow rv6 G1)
 // sub_140e487d0: lookup via sub_140e40800/41ca0, dispatch to sub_140e3c730 or sub_140e3c710, then virtual call slot 1 with 6.
-long long Scaleform__Render__Text__DocView::AppendText_140e487d0(long long arg2 /* src: GUESS (low) */, unsigned long long arg3 /* src: GUESS (low) */) {
+long long Scaleform__Render__Text__DocView::AppendText_140e487d0(long long text /* src: GUESS (low) */, unsigned long long textLength /* src: GUESS (low) */) {
     SKD_FN(140e487d0);
     Struct_140e487d0_self* self /* src: GUESS (medium) */ = (Struct_140e487d0_self*)this;
     long long out8, out9;  // src: GUESS (medium)
     long long count = StyledText_GetTextLength(self->unk10);  // src: GUESS (medium)
     if (count && ((unsigned char (*)(void* obj, long long* out9, long long* out8, long long idx))GFxStyledText_GetTextAndParagraphFormat)(self->unk10, &out9, &out8, count - 1)) {
-        Scaleform_Render_Text_StyledText_AppendString(self->unk10, (void*)arg2, arg3, (self->unk1C8 & 8) == 0, (void*)out9, (const void*)out8);
+        Scaleform_Render_Text_StyledText_AppendString(self->unk10, (void*)text, textLength, (self->unk1C8 & 8) == 0, (void*)out9, (const void*)out8);
     } else {
-        GFxStyledText_AppendString_DefaultFormat(self->unk10, arg2, arg3, (self->unk1C8 & 8) == 0);
+        GFxStyledText_AppendString_DefaultFormat(self->unk10, text, textLength, (self->unk1C8 & 8) == 0);
     }
     // Slot 1 is called with an extra int argument, so it is not the header's Run(self); keep the raw call.
     return (*(long long (**)(void*, int))(self->unk00)->unk08)(self, 6);
@@ -1280,6 +1280,7 @@ static_assert(sizeof(Struct_140e49d30_findEntry_tbl) == 0x10, "Struct_140e49d30_
 }
 
 // sub_140e49d30  name: Scaleform::Render::Text::DocView::FindFont  // src: FO4_PDB (?FindFont@DocView@Text@Render@Scaleform@@IEAAPEAVFontHandle@234@PEAUFindFontInfo@1234@_N@Z, matched within its source file (tools: small pool), confidence: medium: score 13.2, gap 8.1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e49d30 -- font-cache lookup for a request record p2 {map*, key, lastKey, cached}: reuse the cached entry when equal; else find it in the map, resolve via loader (logging "Missing font" once), cache it back in the map; sets lastKey = key and returns the cached object.
 unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char allowLog /* src: GUESS (low) */) {
     SKD_FN(140e49d30);
@@ -1309,10 +1310,10 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
                 if (((unsigned char)fl >> 2 & 1) == 0) {
                     v = *cached;
                 } else {
-                    unsigned char b4 = ((Struct_140e49d30*)this)->unk1C6;
-                    unsigned char b5 = rec->unk40;
+                    unsigned char contextFlags = ((Struct_140e49d30*)this)->unk1C6;
+                    unsigned char formatFlags = rec->unk40;
                     unsigned long long* pp = (unsigned long long*)GFxTextFormat_GetFontList(rec);
-                    v = GFxFontManager_CreateFontHandle(ctx, (*pp & ~3ull) + 0xc, ((b5 & 2) | (b4 & 0x20)) >> 1 | ((b5 & 1) * 2),
+                    v = GFxFontManager_CreateFontHandle(ctx, (*pp & ~3ull) + 0xc, ((formatFlags & 2) | (contextFlags & 0x20)) >> 1 | ((formatFlags & 1) * 2),
                                                         ~(unsigned char)(fl >> 0xc) & 1, 0);
                     if (*cached != 0) sub_140d4fb80((Struct_140d4fb80*)(*cached));  // src: GUESS (low)
                     *cached = v;
@@ -1326,28 +1327,28 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
                         } sink;  // one search-log object: count + string buffer at +8 (retail rsp+0x50/+0x58)
                         sink.count = 1;
                         GStringBuffer_ctor_fcaa0((GStringBuffer*)sink.buf, (GMemoryHeap*)GMemory_pGlobalHeap);
-                        unsigned char b4 = ((Struct_140e49d30*)this)->unk1C6;
-                        unsigned short f2 = ((GFxTextFormatRecord*)(*keyPtr))->unk42;
-                        unsigned char b5 = ((GFxTextFormatRecord*)(*keyPtr))->unk40;
+                        unsigned char contextFlags = ((Struct_140e49d30*)this)->unk1C6;
+                        unsigned short recordFlags = ((GFxTextFormatRecord*)(*keyPtr))->unk42;
+                        unsigned char formatFlags = ((GFxTextFormatRecord*)(*keyPtr))->unk40;
                         unsigned long long* pp = (unsigned long long*)GFxTextFormat_GetFontList((GFxTextFormatRecord*)(*keyPtr));
-                        Struct_140d4fb80* lv = (Struct_140d4fb80*)(GFxFontManager_CreateFontHandle(ctx, (*pp & ~3ull) + 0xc, ((b4 & 0x20) | (b5 & 2)) >> 1 | ((b5 & 1) * 2),
-                                                                                                   ~(unsigned char)(f2 >> 0xc) & 1, &sink));
-                        GVClass_141a2fcd0* o20 = (GVClass_141a2fcd0*)((Struct_140e49d30*)this)->unk20;  // src: GUESS (confidence: medium) (read off the code: o20 -> GVClass_141a2fcd0)
-                        bool isNull = o20 == 0;
-                        unsigned long long s98, s90;
+                        Struct_140d4fb80* lv = (Struct_140d4fb80*)(GFxFontManager_CreateFontHandle(ctx, (*pp & ~3ull) + 0xc, ((contextFlags & 0x20) | (formatFlags & 2)) >> 1 | ((formatFlags & 1) * 2),
+                                                                                                   ~(unsigned char)(recordFlags >> 0xc) & 1, &sink));
+                        GVClass_141a2fcd0* nameProvider = (GVClass_141a2fcd0*)((Struct_140e49d30*)this)->unk20;  // src: GUESS (confidence: medium) (read off the code: nameProvider -> GVClass_141a2fcd0)
+                        bool isNull = nameProvider == 0;
+                        unsigned long long nameStorage, s90;
                         Struct_140cfe3d0* rr;
                         if (isNull)
-                            rr = (Struct_140cfe3d0*)GString_ctor_fc9d0(&s98);
+                            rr = (Struct_140cfe3d0*)GString_ctor_fc9d0(&nameStorage);
                         else
-                            rr = (Struct_140cfe3d0*)((void* (*)(void*, void*))o20->vtbl->vf9)(o20, &s90);
+                            rr = (Struct_140cfe3d0*)((void* (*)(void*, void*))nameProvider->vtbl->vf9)(nameProvider, &s90);
                         unsigned long long res = 0;
                         GString_ctor_fc640((GString*)&res, rr);
-                        if (isNull) relStr(s98);
+                        if (isNull) relStr(nameStorage);
                         if (!isNull) relStr(s90);
                         const char* msg = *(char**)sink.buf ? *(char**)sink.buf : str_Empty_19;
-                        u64* pp2 = (u64*)GFxTextFormat_GetFontList((GFxTextFormatRecord*)(*keyPtr));
+                        u64* fontListRef = (u64*)GFxTextFormat_GetFontList((GFxTextFormatRecord*)(*keyPtr));
                         GFxLogBase_LogError_FromSubobject((void*)((long long)((Struct_140e49d30*)this)->unk1B8 + 0x18), "Missing font \"%s\" in \"%s\". Search log:\n%s",
-                                                          (char*)((*pp2 & ~3ull) + 0xc), (char*)((res & ~3ull) + 0xc), msg);
+                                                          (char*)((*fontListRef & ~3ull) + 0xc), (char*)((res & ~3ull) + 0xc), msg);
                         ((Struct_140e49d30*)this)->unk1C8 |= 0x10;
                         relStr(res);
                         if (lv != nullptr) sub_140d4fb80(lv);
@@ -1358,10 +1359,10 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
                     *cached = v;
                 }
             } else {
-                int* r30 = (int*)rec->unk30;
+                int* fontObject = (int*)rec->unk30;
                 int* out = 0;
-                if (r30) {
-                    ++*r30;
+                if (fontObject) {
+                    ++*fontObject;
                     out = (int*)rec->unk30;
                     if (out) {
                         sub_140d4fb80(out);
@@ -1500,23 +1501,24 @@ void Scaleform__Render__Text__DocView::Format() {
 }
 
 // sub_140e4c870  name: Scaleform::Render::Text::DocView::GetCharBoundaries  // src: FO4_PDB (?GetCharBoundaries@DocView@Text@Render@Scaleform@@QEAA_NPEAV?$Rect@M@34@_K@Z, matched within its source file (tools: small pool), confidence: medium: score 18.1, gap 4.2)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e4c870: GFxTextLineBuffer glyph bounding rect lookup by character index
-bool Scaleform__Render__Text__DocView::GetCharBoundaries(float* a2, uint64_t a3) {
+bool Scaleform__Render__Text__DocView::GetCharBoundaries(float* bounds /* src: GUESS (medium) */, uint64_t charIndex /* src: GUESS (medium) */) {
     SKD_FN(140e4c870);
-    Struct_140e4b740* a1 = (Struct_140e4b740*)this;
-    if (!a2 || a3 >= (uint64_t)StyledText_GetTextLength(a1->unk10))
+    Struct_140e4b740* view = (Struct_140e4b740*)this;
+    if (!bounds || charIndex >= (uint64_t)StyledText_GetTextLength(view->unk10))
         return false;
 
-    if ((a1->unk1C8 & 3) != 0) {
-        Scaleform_Render_Text_DocView_Format(a1);
-        a1->unk1C8 &= 0xFCu;
+    if ((view->unk1C8 & 3) != 0) {
+        Scaleform_Render_Text_DocView_Format(view);
+        view->unk1C8 &= 0xFCu;
     }
 
     union {
         LineIter lineIt;
         char lineIt_room[0x20];
     };  // stackobj: retail rsp0-0xf8 next 0x20 room 0xe0; sub_140e32e40 touches 0x19 through it
-    Scaleform_Render_Text_LineBuffer_FindLineByTextPos(&a1->unk48, &lineIt, a3);
+    Scaleform_Render_Text_LineBuffer_FindLineByTextPos(&view->unk48, &lineIt, charIndex);
 
     bool res = false;
     if (lineIt.arr && (uint64_t)(uint32_t)lineIt.idx < lineIt.arr[1] && lineIt.idx >= 0) {
@@ -1527,7 +1529,7 @@ bool Scaleform__Render__Text__DocView::GetCharBoundaries(float* a2, uint64_t a3)
             if (startPos == 0xFFFFFFu)
                 startPos = 0xFFFFFFFFu;
         }
-        u64 relIdx = a3 - startPos;
+        u64 relIdx = charIndex - startPos;
 
         GlyphIter glyphIt;
         GFxTextLineBuffer_Line_Begin(line, &glyphIt);
@@ -1541,18 +1543,18 @@ bool Scaleform__Render__Text__DocView::GetCharBoundaries(float* a2, uint64_t a3)
             uint16_t flags = pGlyph->unk06;
             if ((uint64_t)i == relIdx) {
                 if (((flags >> 8) & 1) == 0) {
-                    *(uint64_t*)a2 = 0;
+                    *(uint64_t*)bounds = 0;
                     res = true;
-                    ((Struct_140e4c870_a2*)a2)->unk08 = 0;
+                    ((Struct_140e4c870_a2*)bounds)->unk08 = 0;
 
                     int32_t adv = pGlyph->unk02;
                     uint8_t negFlag = (*(uint8_t*)&pGlyph->unk06 >> 6) & 1;
-                    a2[1] = 40.0f;
+                    bounds[1] = 40.0f;
                     if (negFlag)
                         adv = -adv;
 
                     float fAdv = (float)adv + 0.0f;
-                    a2[2] = fAdv;
+                    bounds[2] = fAdv;
 
                     int32_t h;
                     if ((line->unk00 >> 31) != 0)
@@ -1562,12 +1564,12 @@ bool Scaleform__Render__Text__DocView::GetCharBoundaries(float* a2, uint64_t a3)
 
                     float x = (float)advSum + 40.0f;
                     float fH = h;
-                    a2[3] = fH;
+                    bounds[3] = fH;
                     float y = line->unk10;
-                    a2[2] = fAdv + x;
-                    a2[0] = x + 0.0f;
-                    a2[3] = fH + y;
-                    a2[1] = y + 40.0f;
+                    bounds[2] = fAdv + x;
+                    bounds[0] = x + 0.0f;
+                    bounds[3] = fH + y;
+                    bounds[1] = y + 40.0f;
                 }
                 break;
             }
@@ -1740,6 +1742,7 @@ unsigned long long Scaleform__Render__Text__DocView::GetCursorPosInLineByOffset(
 }
 
 // sub_140e4d140  name: Scaleform::Render::Text::DocView::GetExactCharBoundaries  // src: FO4_PDB (?GetExactCharBoundaries@DocView@Text@Render@Scaleform@@QEAA_NPEAV?$Rect@M@34@_K@Z, matched within its source file (tools: small pool), confidence: medium: score 18.1, gap 4.2)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Returns 0 when rect is null, index is past the text length (sub_140e40800 of +0x10), the line is not found or the
 // glyph walk runs out. Re-formats first when +0x1c8 & 3 (sub_140e4b740). Same glyph iterator layout as
 // sub_140e4cb30 (cur +0, end +8, highlighter +0x18, font handle +0x80, image +0x88, pending delta +0x94).
@@ -1800,22 +1803,22 @@ unsigned char Scaleform__Render__Text__DocView::GetExactCharBoundaries(float* re
     if (((flags >> 11) & 1) != 0) {
         // inline image glyph
         int* img = it.ref88;  // src: GUESS (medium)
-        float x0 = -(float)img[8];  // src: GUESS (low)
+        float left = -(float)img[8];  // src: GUESS (low)
         float fx = (float)x + *(float*)kFloat_40;  // src: GUESS (low)
-        rect[0] = x0;
-        float y0 = -(float)img[9];  // src: GUESS (low)
-        rect[1] = y0;
-        float x1 = (float)(unsigned long long)(unsigned)img[10] + x0;  // src: GUESS (low)
-        x0 = x0 + fx;
-        rect[2] = x1;
-        x1 = x1 + fx;
-        float y1 = (float)(unsigned long long)(unsigned)img[11] + y0;  // src: GUESS (low)
-        rect[3] = y1;
+        rect[0] = left;
+        float top = -(float)img[9];  // src: GUESS (low)
+        rect[1] = top;
+        float right = (float)(unsigned long long)(unsigned)img[10] + left;  // src: GUESS (low)
+        left = left + fx;
+        rect[2] = right;
+        right = right + fx;
+        float bottom = (float)(unsigned long long)(unsigned)img[11] + top;  // src: GUESS (low)
+        rect[3] = bottom;
         float ly = (float)((int*)line)[4] + *(float*)kFloat_40;  // src: GUESS (low)
-        rect[0] = x0;
-        rect[2] = x1;
-        rect[1] = y0 + ly;
-        rect[3] = y1 + ly;
+        rect[0] = left;
+        rect[2] = right;
+        rect[1] = top + ly;
+        rect[3] = bottom + ly;
         if (it.ref88) GRefCountNTSImpl_Release(it.ref88);
         if (it.ref80) sub_140d4fb80(it.ref80);
         return result;
@@ -1830,32 +1833,32 @@ unsigned char Scaleform__Render__Text__DocView::GetExactCharBoundaries(float* re
         if (g->index < 0xffff) glyph = g->index;
         Struct_140e4d140_fd* fd = font->unk18;  // src: GUESS (low)
         (*(void (**)(char*, unsigned, float*))(*(char**)fd + 0x60))((char*)fd, glyph, rect);
-        float x0 = rect[0];  // src: GUESS (low)
-        float x1 = rect[2];  // src: GUESS (low)
+        float left = rect[0];  // src: GUESS (low)
+        float right = rect[2];  // src: GUESS (low)
         if ((g->flags7 & 1) != 0) {
-            x1 = (x1 - x0) / *(float*)kFloat_3_copy2 + x0;
-            rect[2] = x1;
+            right = (right - left) / *(float*)kFloat_3_copy2 + left;
+            rect[2] = right;
         }
         fd = font->unk18;
-        x0 = x0 * s;
-        x1 = x1 * s;
+        left = left * s;
+        right = right * s;
         float h = fd->unk14 + fd->unk10;  // src: GUESS (low)
-        rect[0] = x0;
-        rect[2] = x1;
+        rect[0] = left;
+        rect[2] = right;
         h = h * s;
         unsigned short baseline = ((unsigned)((int*)line)[0] >> 31) ? line->unk1A  // src: GUESS (medium)
                                                                     : line->unk26;
         fd = font->unk18;
-        float y0 = ((float)(int)baseline - s * fd->unk10) + *(float*)kFloat_40;  // src: GUESS (low)
-        rect[1] = y0;
-        float y1 = y0 + h;  // src: GUESS (low)
-        rect[3] = y1;
+        float top = ((float)(int)baseline - s * fd->unk10) + *(float*)kFloat_40;  // src: GUESS (low)
+        rect[1] = top;
+        float bottom = top + h;  // src: GUESS (low)
+        rect[3] = bottom;
         float fx = (float)x + *(float*)kFloat_40;  // src: GUESS (low)
         float ly = ((int*)line)[4];  // src: GUESS (low)
-        rect[2] = x1 + fx;
-        rect[0] = fx + x0;
-        rect[3] = y1 + ly;
-        rect[1] = ly + y0;
+        rect[2] = right + fx;
+        rect[0] = fx + left;
+        rect[3] = bottom + ly;
+        rect[1] = ly + top;
     }
 
 done:
@@ -1885,6 +1888,7 @@ uint32_t Scaleform__Render__Text__DocView::GetMaxHScrollValue() {
 }
 
 // sub_140e4f0b0  name: Scaleform::Render::Text::DocView::IsUrlAtPoint  // src: FO4_PDB (?IsUrlAtPoint@DocView@Text@Render@Scaleform@@QEAA_NMMPEAVRange@4@@Z, matched within its source file (tools: small pool), confidence: medium: score 14.5, gap 7.2)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e4f0b0: hit-test a point in GFxTextDocView and resolve any URL run span at that glyph
 unsigned int Scaleform__Render__Text__DocView::IsUrlAtPoint(float pointX /* src: GUESS (medium) */, float pointY /* src: GUESS (medium) */, void* outRange__p) {
     SKD_FN(140e4f0b0);
@@ -1955,36 +1959,36 @@ unsigned int Scaleform__Render__Text__DocView::IsUrlAtPoint(float pointX /* src:
                     FormatIter fmtIt;
                     GParagraph_GetIterator((char*)styledText, fmtIt.data);
                     while (fmtIt.pos < fmtIt.limitObj[1]) {
-                        Struct_140e4f0b0_e1* e1 = (Struct_140e4f0b0_e1*)GFxTextParagraph_FormatRunIterator_times(fmtIt.data);
-                        uint64_t spanStart = (uint64_t)e1->unk08 + styledText->unk38;
-                        Struct_140e4f0b0_e2* e2 = (Struct_140e4f0b0_e2*)GFxTextParagraph_FormatRunIterator_times(fmtIt.data);
-                        GFxTextSpanRecord* spanFmt = (GFxTextSpanRecord*)e2->unk18;
+                        Struct_140e4f0b0_e1* startRun = (Struct_140e4f0b0_e1*)GFxTextParagraph_FormatRunIterator_times(fmtIt.data);
+                        uint64_t spanStart = (uint64_t)startRun->unk08 + styledText->unk38;
+                        Struct_140e4f0b0_e2* formatRun = (Struct_140e4f0b0_e2*)GFxTextParagraph_FormatRunIterator_times(fmtIt.data);
+                        GFxTextSpanRecord* spanFmt = (GFxTextSpanRecord*)formatRun->unk18;
                         if ((spanFmt->spanFlags & 0x100) != 0 &&
                             GString_GetLength(&spanFmt->stringHandle) != 0) {
-                            Struct_140e4f0b0_e2* e3 = (Struct_140e4f0b0_e2*)GFxTextParagraph_FormatRunIterator_times(fmtIt.data);
-                            char* s2 = (char*)((fmt.strB & ~3ULL) + 0xC);
-                            char* s1 = (char*)((e3->unk18->unk18 & ~3ULL) + 0xC);
-                            ptrdiff_t diff = s2 - s1;
+                            Struct_140e4f0b0_e2* urlRun = (Struct_140e4f0b0_e2*)GFxTextParagraph_FormatRunIterator_times(fmtIt.data);
+                            char* formatText = (char*)((fmt.strB & ~3ULL) + 0xC);
+                            char* spanText = (char*)((urlRun->unk18->unk18 & ~3ULL) + 0xC);
+                            ptrdiff_t diff = formatText - spanText;
                             int cmp;
-                            int c2;
+                            int formatChar;
                             do {
-                                int c1 = (uint8_t)*s1;
-                                c2 = (uint8_t)s1[diff];
-                                cmp = c1 - c2;
+                                int spanChar = (uint8_t)*spanText;
+                                formatChar = (uint8_t)spanText[diff];
+                                cmp = spanChar - formatChar;
                                 if (cmp != 0)
                                     break;
-                                ++s1;
-                            } while (c2 != 0);
+                                ++spanText;
+                            } while (formatChar != 0);
                             if (cmp == 0) {
                                 if (outRange->unk00 + outRange->unk08 >= spanStart) {
-                                    long long* e4 = GFxTextParagraph_FormatRunIterator_times(fmtIt.data);
-                                    outRange->unk08 += (uint64_t)e4[2];
+                                    long long* lengthRun = GFxTextParagraph_FormatRunIterator_times(fmtIt.data);
+                                    outRange->unk08 += (uint64_t)lengthRun[2];
                                 } else {
                                     if (spanStart > absPos)
                                         break;
                                     outRange->unk00 = spanStart;
-                                    long long* e4 = GFxTextParagraph_FormatRunIterator_times(fmtIt.data);
-                                    outRange->unk08 = e4[2];
+                                    long long* lengthRun = GFxTextParagraph_FormatRunIterator_times(fmtIt.data);
+                                    outRange->unk08 = lengthRun[2];
                                 }
                             } else {
                                 if (spanStart > absPos)

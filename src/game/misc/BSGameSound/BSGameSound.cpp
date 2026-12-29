@@ -201,6 +201,7 @@ L17:
 }
 
 // sub_140cd5e10  name: BSGameSound::SetOutputModel  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140cd5e10: rebinds this->+0xb8 to a source object, then (when the source
 // reports a valid state) pushes five byte fields and two float fields from it
 // into this through vtable slots 0x90 / 0x88. Finally folds state bits into
@@ -216,18 +217,18 @@ void BSGameSound::SetOutputModel(BSISoundOutputModel* model /* src: GUESS (mediu
             if (source != 0) {
                 // Loaded before the getter calls below, as in the original, so the saved vtable is reused.
                 const BSGameSound_vtbl* vtThis = (*(const BSGameSound_vtbl**)(this));  // src: GUESS (medium)
-                unsigned char g4 = ((unsigned char (*)(void*, int))VT(source)[SlotOf(BSISoundOutputModel__BSIAttenuationCharacteristics, GetCurvePoint) / 8])(source, 4);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-                unsigned char g3 = ((unsigned char (*)(void*, int))VT(source)[SlotOf(BSISoundOutputModel__BSIAttenuationCharacteristics, GetCurvePoint) / 8])(source, 3);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-                unsigned char g2 = ((unsigned char (*)(void*, int))VT(source)[SlotOf(BSISoundOutputModel__BSIAttenuationCharacteristics, GetCurvePoint) / 8])(source, 2);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-                unsigned char g1 = ((unsigned char (*)(void*, int))VT(source)[SlotOf(BSISoundOutputModel__BSIAttenuationCharacteristics, GetCurvePoint) / 8])(source, 1);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-                unsigned char g0 = ((unsigned char (*)(void*, int))VT(source)[SlotOf(BSISoundOutputModel__BSIAttenuationCharacteristics, GetCurvePoint) / 8])(source, 0);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
+                unsigned char curvePointFour = ((unsigned char (*)(void*, int))VT(source)[SlotOf(BSISoundOutputModel__BSIAttenuationCharacteristics, GetCurvePoint) / 8])(source, 4);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
+                unsigned char curvePointThree = ((unsigned char (*)(void*, int))VT(source)[SlotOf(BSISoundOutputModel__BSIAttenuationCharacteristics, GetCurvePoint) / 8])(source, 3);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
+                unsigned char curvePointTwo = ((unsigned char (*)(void*, int))VT(source)[SlotOf(BSISoundOutputModel__BSIAttenuationCharacteristics, GetCurvePoint) / 8])(source, 2);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
+                unsigned char curvePointOne = ((unsigned char (*)(void*, int))VT(source)[SlotOf(BSISoundOutputModel__BSIAttenuationCharacteristics, GetCurvePoint) / 8])(source, 1);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
+                unsigned char curvePointZero = ((unsigned char (*)(void*, int))VT(source)[SlotOf(BSISoundOutputModel__BSIAttenuationCharacteristics, GetCurvePoint) / 8])(source, 0);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                 // SetAttenuationCurve(uint16 x5): retail zero-extends every value (movzx edx,al / r8d,bx / r9d,di). Declared
                 // with unsigned char, only the low byte of rdx/r8/r9 was set and the callee read a garbage high byte: curve
                 // gains like 453.6 instead of 0.5, so X3DAudio mixed nearby sounds at up to ~300x (2026-11-07, xa2trace x3d)
-                ((void (*)(BSGameSound*, unsigned short, unsigned short, unsigned short, unsigned short, unsigned short))((const BSGameSound_vtbl*)vtThis)->SetAttenuationCurve)(this, g0, g1, g2, g3, g4);  // class: GUESS (confidence: medium) (read, not recorded)
-                float f8 = ((float (*)(void*))((const BSISoundOutputModel__BSIAttenuationCharacteristics_vtbl*)(VT(source)))->GetMaxDistance)(source);  // src: GUESS (low);  class: GUESS (confidence: medium) (read, not recorded)
-                float f16 = ((float (*)(void*))((const BSISoundOutputModel__BSIAttenuationCharacteristics_vtbl*)(VT(source)))->GetMinDistance)(source);  // src: GUESS (low);  class: GUESS (confidence: medium) (read, not recorded)
-                ((void (*)(void*, float, float))((const BSGameSound_vtbl*)vtThis)->SetMinMaxDistance)(this, f16, f8);
+                ((void (*)(BSGameSound*, unsigned short, unsigned short, unsigned short, unsigned short, unsigned short))((const BSGameSound_vtbl*)vtThis)->SetAttenuationCurve)(this, curvePointZero, curvePointOne, curvePointTwo, curvePointThree, curvePointFour);  // class: GUESS (confidence: medium) (read, not recorded)
+                float maxDistance = ((float (*)(void*))((const BSISoundOutputModel__BSIAttenuationCharacteristics_vtbl*)(VT(source)))->GetMaxDistance)(source);  // src: GUESS (low);  class: GUESS (confidence: medium) (read, not recorded)
+                float minDistance = ((float (*)(void*))((const BSISoundOutputModel__BSIAttenuationCharacteristics_vtbl*)(VT(source)))->GetMinDistance)(source);  // src: GUESS (low);  class: GUESS (confidence: medium) (read, not recorded)
+                ((void (*)(void*, float, float))((const BSGameSound_vtbl*)vtThis)->SetMinMaxDistance)(this, minDistance, maxDistance);
             }
         }
 

@@ -174,6 +174,7 @@ __forceinline void Forward(const float* m, float* dir) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140500470(void** builder, Opaque_140500470_outPoints* outPoints, float radius, float* rot) {
     PointArray* out = (PointArray*)outPoints;
     {
@@ -196,9 +197,9 @@ extern "C" void sub_140500470(void** builder, Opaque_140500470_outPoints* outPoi
             ActorState* move = &static_cast<ActorState&>(*actor);
             float v = ((float (*)(char*))(*(const ActorState_vtbl**)((char*)move))->DoGetMovementSpeed)((char*)move);  // class: GUESS (confidence: medium) (read, not recorded)
             speedMax = Max(v, s);
-            Struct_140500470_f8* f8 = (Struct_140500470_f8*)*(char**)((char*)*builder + 0xf8);
-            if (f8) {
-                float k = ((float (*)(char*))((void**)f8->unk00)[5])((char*)f8);
+            Struct_140500470_f8* rotationState = (Struct_140500470_f8*)*(char**)((char*)*builder + 0xf8);
+            if (rotationState) {
+                float k = ((float (*)(char*))((void**)rotationState->unk00)[5])((char*)rotationState);
                 turnRate = IMovementState_DenormalizeRotationSpeed(move, k);
                 if (turnRate == 0.0f) turnRate = 1.5707964f;
             }
@@ -242,9 +243,9 @@ extern "C" void sub_140500470(void** builder, Opaque_140500470_outPoints* outPoi
         float dz = b->unk60 - cur[2];
         float dy = b->unk5C - cur[1];
         float dx = b->unk58 - cur[0];
-        float h2 = dx * dx + dy * dy;
-        horiz = Sqrt(h2);
-        len = Sqrt(dz * dz + h2);
+        float horizSq = dx * dx + dy * dy;
+        horiz = Sqrt(horizSq);
+        len = Sqrt(dz * dz + horizSq);
         if (len > 1e-6f) {
             float inv = 1.0f / len;
             tx = inv * dx;
@@ -314,18 +315,18 @@ extern "C" void sub_140500470(void** builder, Opaque_140500470_outPoints* outPoi
                 P3[0] = cur[0] + ax * step;
                 P3[1] = cur[1] + ay * step;
                 P3[2] = z;
-                float g1 = kNegMax;
-                Probe((char*)*builder, P1, radius, &g1);
-                g1 = g1 + radius;
-                if (g1 > P1[2]) P1[2] = g1;
-                float g2 = kNegMax;
-                Probe((char*)*builder, P2, radius, &g2);
-                g2 = g2 + radius;
-                if (g2 > P2[2]) P2[2] = g2;
-                float g3 = kNegMax;
-                Probe((char*)*builder, P3, radius, &g3);
-                g3 = g3 + radius;
-                if (g3 > P3[2]) P3[2] = g3;
+                float groundLeft = kNegMax;
+                Probe((char*)*builder, P1, radius, &groundLeft);
+                groundLeft = groundLeft + radius;
+                if (groundLeft > P1[2]) P1[2] = groundLeft;
+                float groundRight = kNegMax;
+                Probe((char*)*builder, P2, radius, &groundRight);
+                groundRight = groundRight + radius;
+                if (groundRight > P2[2]) P2[2] = groundRight;
+                float groundAhead = kNegMax;
+                Probe((char*)*builder, P3, radius, &groundAhead);
+                groundAhead = groundAhead + radius;
+                if (groundAhead > P3[2]) P3[2] = groundAhead;
                 bool take = false;
                 if (P1[2] >= P2[2]) {
                     if (!(P2[2] >= P3[2])) {
@@ -356,22 +357,22 @@ extern "C" void sub_140500470(void** builder, Opaque_140500470_outPoints* outPoi
                 float rem = Max(maxTurn - Abs(cp), minTurn);
                 cy = yaw > rem ? rem : Max(-rem, yaw);
             }
-            __m128 s1 = sincosf_a8050(cy);
-            float sY = _mm_cvtss_f32(s1);
-            float cY = _mm_cvtss_f32(_mm_shuffle_ps(s1, s1, 1));
+            __m128 sinYaw = sincosf_a8050(cy);
+            float sY = _mm_cvtss_f32(sinYaw);
+            float cY = _mm_cvtss_f32(_mm_shuffle_ps(sinYaw, sinYaw, 1));
             float nsY = -sY;
-            __m128 s2 = sincosf_a8050(-cp);
-            float sP = _mm_cvtss_f32(s2);
-            float cP = _mm_cvtss_f32(_mm_shuffle_ps(s2, s2, 1));
+            __m128 sinPitch = sincosf_a8050(-cp);
+            float sP = _mm_cvtss_f32(sinPitch);
+            float cP = _mm_cvtss_f32(_mm_shuffle_ps(sinPitch, sinPitch, 1));
             float nsP = -sP;
-            float a1 = sY * cP, a2 = cP * cY, a3 = sP * sY, a4 = sP * cY;
+            float matrixTermA = sY * cP, a2 = cP * cY, a3 = sP * sY, a4 = sP * cY;
             float N[9];
             N[0] = M[0] * cY + M[1] * nsY;
             N[3] = M[3] * cY + M[4] * nsY;
             N[6] = M[6] * cY + M[7] * nsY;
-            N[1] = M[0] * a1 + M[1] * a2 + M[2] * nsP;
-            N[4] = M[3] * a1 + M[4] * a2 + M[5] * nsP;
-            N[7] = M[6] * a1 + M[7] * a2 + M[8] * nsP;
+            N[1] = M[0] * matrixTermA + M[1] * a2 + M[2] * nsP;
+            N[4] = M[3] * matrixTermA + M[4] * a2 + M[5] * nsP;
+            N[7] = M[6] * matrixTermA + M[7] * a2 + M[8] * nsP;
             N[2] = M[0] * a3 + M[1] * a4 + M[2] * cP;
             N[5] = M[3] * a3 + M[4] * a4 + M[5] * cP;
             N[8] = M[6] * a3 + M[7] * a4 + M[8] * cP;
@@ -437,9 +438,9 @@ extern "C" void sub_140500470(void** builder, Opaque_140500470_outPoints* outPoi
             float dz = b->unk60 - cur[2];
             float dy = b->unk5C - cur[1];
             float dx = b->unk58 - cur[0];
-            float h2 = dx * dx + dy * dy;
-            horiz = Sqrt(h2);
-            len = Sqrt(dz * dz + h2);
+            float horizSq = dx * dx + dy * dy;
+            horiz = Sqrt(horizSq);
+            len = Sqrt(dz * dz + horizSq);
             if (len > 1e-6f) {
                 float inv = 1.0f / len;
                 tx = dx * inv;
@@ -496,9 +497,9 @@ extern "C" void sub_140500470(void** builder, Opaque_140500470_outPoints* outPoi
                 float dx = b->unk58 - cur[0];
                 float dy = b->unk5C - cur[1];
                 float dz = b->unk60 - cur[2];
-                float h2 = dy * dy + dx * dx;
-                horiz = Sqrt(h2);
-                len = Sqrt(dz * dz + h2);
+                float horizSq = dy * dy + dx * dx;
+                horiz = Sqrt(horizSq);
+                len = Sqrt(dz * dz + horizSq);
                 if (len > 1e-6f) {
                     float inv = 1.0f / len;
                     tx = inv * dx;

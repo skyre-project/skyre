@@ -67,6 +67,7 @@ extern "C" ScatterTable* DAT_1421a3c60;
 extern "C" FormEnumEntry DAT_142078210[];
 extern "C" void* DAT_1431dfb70;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_1403736a0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, unsigned* auiOffset /* name src: FO4_PDB */) {
     (void)afReturnValue;
     char pstring1[512] /* name src: FO4_PDB */;  // name was: str1 (GUESS medium) name needle parsed from params
@@ -129,9 +130,9 @@ extern "C" char sub_1403736a0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
                     ptrdiff_t j = 0;  // src: GUESS (low) needle index
                     if (static_cast<int>(needleLen) > 0) {
                         do {
-                            int c1 = tolower(pstring1[j + delta]);
-                            int c2 = tolower(pstring1[j]);
-                            if (c1 != c2) {
+                            int haystackChar = tolower(pstring1[j + delta]);
+                            int needleChar = tolower(pstring1[j]);
+                            if (haystackChar != needleChar) {
                                 break;
                             }
                             ++matched;

@@ -432,6 +432,7 @@ unsigned int NavMeshSearchClosePoint::GetNodeConnections(float* searchNode /* sr
 }
 
 // sub_1404e84b0  name: NavMeshSearchClosePoint::IsGoalNode  // src: LE_MAP (?IsGoalNode@NavMeshSearchClosePoint@@UAE_NPBV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@@Z, matched by vtable slot 0x2 of NavMeshSearchClosePoint)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404e84b0: navmesh triangle/vertex distance, visibility, and pathing test
 unsigned int NavMeshSearchClosePoint::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
     SKD_FN(1404e84b0);
@@ -460,21 +461,21 @@ unsigned int NavMeshSearchClosePoint::IsGoalNode(char* apNode /* name src: FO4_P
                 float py = navData->unk104;
                 float px = navData->unk100;
 
-                float dy0 = py - ((Struct_1404e84b0_apNode*)apNode)->unk1C;
-                float dx0 = px - ((Struct_1404e84b0_apNode*)apNode)->unk18;
-                unsigned int c0 = !(dx0 * dx0 + dy0 * dy0 >= minDistSq) ? 0 : 10;
+                float startOffsetY = py - ((Struct_1404e84b0_apNode*)apNode)->unk1C;
+                float startOffsetX = px - ((Struct_1404e84b0_apNode*)apNode)->unk18;
+                unsigned int startCount = !(startOffsetX * startOffsetX + startOffsetY * startOffsetY >= minDistSq) ? 0 : 10;
 
-                float dy1 = py - vertA[1];
-                float dx1 = px - vertA[0];
-                unsigned int c1 = !(dx1 * dx1 + dy1 * dy1 >= minDistSq) ? c0 : (c0 + 10);
+                float vertAOffsetY = py - vertA[1];
+                float vertAOffsetX = px - vertA[0];
+                unsigned int vertACount = !(vertAOffsetX * vertAOffsetX + vertAOffsetY * vertAOffsetY >= minDistSq) ? startCount : (startCount + 10);
 
-                float dy2 = py - vertB[1];
-                float dx2 = px - vertB[0];
-                unsigned int c2 = !(dx2 * dx2 + dy2 * dy2 >= minDistSq) ? c1 : (c1 + 10);
+                float vertBOffsetY = py - vertB[1];
+                float vertBOffsetX = px - vertB[0];
+                unsigned int vertBCount = !(vertBOffsetX * vertBOffsetX + vertBOffsetY * vertBOffsetY >= minDistSq) ? vertACount : (vertACount + 10);
 
-                float dy3 = py - vertC[1];
-                float dx3 = px - vertC[0];
-                count = !(dx3 * dx3 + dy3 * dy3 >= minDistSq) ? c2 : (c2 + 10);
+                float vertCOffsetY = py - vertC[1];
+                float vertCOffsetX = px - vertC[0];
+                count = !(vertCOffsetX * vertCOffsetX + vertCOffsetY * vertCOffsetY >= minDistSq) ? vertBCount : (vertBCount + 10);
             }
 
             float pt[3];
@@ -490,9 +491,9 @@ unsigned int NavMeshSearchClosePoint::IsGoalNode(char* apNode /* name src: FO4_P
                     if (dx * dx + dy * dy <= maxDistSq) {
                         bool ok = true;
                         if ((navData->unk12A & 2) == 0) {
-                            float dy2 = navData->unk104 - pt[1];
-                            float dx2 = navData->unk100 - pt[0];
-                            ok = (dx2 * dx2 + dy2 * dy2) >= minDistSq;
+                            float vertBOffsetY = navData->unk104 - pt[1];
+                            float vertBOffsetX = navData->unk100 - pt[0];
+                            ok = (vertBOffsetX * vertBOffsetX + vertBOffsetY * vertBOffsetY) >= minDistSq;
                         }
                         if (ok) {
                             unsigned long long h = BSNavmesh_QNavmeshInfo(((Struct_1404e84b0_apNode*)apNode)->unk08);
@@ -513,10 +514,10 @@ unsigned int NavMeshSearchClosePoint::IsGoalNode(char* apNode /* name src: FO4_P
                                     info.z = pt[2];
                                     {
                                         ScopedRec rec41((char*)&info);
-                                        Struct_1404e84b0_p160* p160 = (Struct_1404e84b0_p160*)this->currentRequest;
-                                        uint8_t savedByte = p160->unk83;
-                                        BSPathingLocation_assign((Rec*)&p160->unk58, &rec41.r);
-                                        p160->unk83 = savedByte;
+                                        Struct_1404e84b0_p160* pathLocation = (Struct_1404e84b0_p160*)this->currentRequest;
+                                        uint8_t savedByte = pathLocation->unk83;
+                                        BSPathingLocation_assign((Rec*)&pathLocation->unk58, &rec41.r);
+                                        pathLocation->unk83 = savedByte;
                                         ((Struct_1404e84b0_currentRequest*)this->currentRequest)->succeeded = 1;
                                         res = true;
                                     }

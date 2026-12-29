@@ -37,7 +37,7 @@ struct TaskQueueInterface {
     SKD_METHOD void QueueApplyPerk(Actor* src /* src: GUESS (medium) */, BGSPerk* obj /* src: GUESS (medium) */, unsigned char flagB /* src: GUESS (low) */, unsigned char flagC /* src: GUESS (low) */); // sub_1406694c0
     SKD_METHOD void QueueScriptFunctionCall(int id /* src: GUESS (medium) */, ...); // sub_1406675a0
     SKD_METHOD void QueueWeaponFire(TESObjectWEAP* data /* src: GUESS (low) */, TESObjectREFR* refObj /* src: GUESS (medium) */, TESAmmo* extra /* src: GUESS (low) */); // sub_1406676b0
-    SKD_METHOD unsigned QueueCellTransformChildTask(NiAVObject* a2 /* src: GUESS (medium) */, char a3 /* src: GUESS (medium) */); // sub_1406676f0
+    SKD_METHOD unsigned QueueCellTransformChildTask(NiAVObject* queuedNode /* src: GUESS (medium) */, char useAltSet /* src: GUESS (medium) */); // sub_1406676f0
     SKD_METHOD void QueueNodeAttach(NiAVObject* obj1 /* src: GUESS (low) */, NiNode* obj2 /* src: GUESS (low) */, unsigned char b /* src: GUESS (low) */, unsigned char c /* src: GUESS (low) */); // sub_140667a80
     SKD_METHOD void QueueNodeDetach(BSFadeNode* obj /* src: GUESS (medium) */); // sub_140667ad0
     SKD_METHOD void QueueNodeRemoveAllChildren(NiNode* obj); // sub_140667b10
@@ -56,9 +56,9 @@ struct TaskQueueInterface {
     SKD_METHOD void QueueHavokRemove(BSFadeNode* obj /* src: GUESS (medium) */); // sub_140668480
     SKD_METHOD void QueueHavokMotionChange(BSFadeNode* refObj /* src: GUESS (medium) */, unsigned value /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */); // sub_1406684c0
     SKD_METHOD void QueueHavokCollisionFilterChange(bhkWorldObject* obj /* src: GUESS (medium) */, unsigned value /* src: GUESS (medium) */); // sub_140668580
-    SKD_METHOD void QueueHavokCollisionLayerGroupChange(BSFadeNode* obj /* src: GUESS (medium) refcounted at +8 */, int p3 /* src: GUESS (low) */, int p4 /* src: GUESS (low) */); // sub_1406685c0
+    SKD_METHOD void QueueHavokCollisionLayerGroupChange(BSFadeNode* obj /* src: GUESS (medium) refcounted at +8 */, int collisionLayer /* src: GUESS (low) */, int collisionGroup /* src: GUESS (low) */); // sub_1406685c0
     SKD_METHOD void QueueHavokConstrainObjectsAndAdd(int flags /* src: GUESS (low) */, void* refA__p, TESObjectREFR* refB /* src: GUESS (low) */, NiAVObject* refC /* src: GUESS (low) */, NiAVObject* refD /* src: GUESS (low) */, float* pos /* src: GUESS (medium) */, float* dir /* src: GUESS (medium) */, int count /* src: GUESS (low) */, float scale /* src: GUESS (low) */, char mode /* src: GUESS (low) */); // sub_1406687c0
-    SKD_METHOD void QueueAttachWeapon(Character* obj /* src: GUESS (medium) */, TESObjectWEAP* p3 /* src: GUESS (low) */, unsigned char p4 /* src: GUESS (low) */, unsigned char p5 /* src: GUESS (low) */); // sub_140668970
+    SKD_METHOD void QueueAttachWeapon(Character* obj /* src: GUESS (medium) */, TESObjectWEAP* weaponForm /* src: GUESS (low) */, unsigned char p4 /* src: GUESS (low) */, unsigned char p5 /* src: GUESS (low) */); // sub_140668970
     SKD_METHOD void QueueRemoveWeapon(Actor* refObj /* src: GUESS (medium) */, TESObjectWEAP* arg /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */); // sub_1406689c0
     SKD_METHOD void QueueReparentWeapon(Actor* actor /* src: GUESS (medium) */, TESObjectWEAP* weapon /* src: GUESS (medium) */, char flagA /* src: GUESS (low) */, char flagB /* src: GUESS (low) */); // sub_140668a00
     SKD_METHOD void QueueSet3DNull(TESObjectREFR* refObj /* src: GUESS (medium) */); // sub_140668a50
@@ -69,7 +69,7 @@ struct TaskQueueInterface {
     SKD_METHOD void QueueAddRipple(float ripple /* src: GUESS (low) */, float* pos /* src: GUESS (medium) */); // sub_140668d10
     SKD_METHOD void QueueClearShaderReferenceEffect(ShaderReferenceEffect* effect /* src: GUESS (high) */); // sub_1406690a0
     SKD_METHOD void QueueActorSetFlyState(Actor* obj /* src: GUESS (medium) */, int value /* src: GUESS (low) */); // sub_1406691b0
-    SKD_METHOD void QueueMenuTextureDegrade(int messageType /* src: GUESS (low) */, int a3 /* src: GUESS (low) */); // sub_140669250
+    SKD_METHOD void QueueMenuTextureDegrade(int messageType /* src: GUESS (low) */, int payloadId /* src: GUESS (low) */); // sub_140669250
     SKD_METHOD void QueueAddRagdollToWorld(Actor* ref /* src: GUESS (medium) */); // sub_1406692d0
     SKD_METHOD void QueueSendRaceSwitchComplete(void* obj__p); // sub_140669550
     SKD_METHOD void QueueUpdateActorInWater(int* valuePtr /* src: GUESS (low) */, char kind /* src: GUESS (low) */); // sub_140669590

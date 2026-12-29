@@ -120,11 +120,12 @@ struct TargetObj : BaseWrap {
 }
 
 // sub_1412948f0  name: BSPlatform__BSBNETFile__marketplaceDownload::Ctor  // src: GUESS (confidence: low) (placement-new constructor; calls base init at offset 0, then SetEmpty on BSStrings at +0x80/+0x90/+0)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1412948f0: initializes base (sub_141292e50) and sets three BSString members (+0x80, +0x90, +0xA0) to "".
-void BSPlatform__BSBNETFile__marketplaceDownload::Ctor(bool a2, void* a3__p, u64 a4) {
+void BSPlatform__BSBNETFile__marketplaceDownload::Ctor(bool shouldFree /* src: GUESS (low) */, void* a3__p, u64 a4) {
     SKD_FN(1412948f0);
-    char* a1 = (char*)this;
-    Opaque_1412948f0_a3* a3 = (Opaque_1412948f0_a3*)a3__p;
-    __assume(a1 != nullptr);
-    new (a1) TargetObj(a2, (char*)a3, a4);
+    char* object = (char*)this;
+    Opaque_1412948f0_a3* source = (Opaque_1412948f0_a3*)a3__p;
+    __assume(object != nullptr);
+    new (object) TargetObj(shouldFree, (char*)source, a4);
 }

@@ -166,6 +166,7 @@ __forceinline void PushChannel(ChannelArray* arr, void* ch) {
 }  // namespace
 
 // mountInteraction: this-object; refs a2/a3 are the two actor refs (order from the vtbl calls)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_14073d5e0(MountInteraction* mountInteraction /* src: GUESS (high) */,
                                       Struct_14073d5e0_refA* refA /* src: GUESS (low) */,
                                       Struct_14073d5e0_refA* refB /* src: GUESS (low) */) {
@@ -200,20 +201,20 @@ extern "C" unsigned int sub_14073d5e0(MountInteraction* mountInteraction /* src:
 
         if (TESObjectREFRSync_Add((char*)refA->unk00, (char*)refB->unk00, graphVar, (long long)NiTransform_IDENTITY, 0)) {  // graphVar is a pointer: passed whole (was cast to int)
             resultCode = 0;
-            SmartPtr sp27;
-            SmartPtr sp34;
-            char* c3 = (char*)&refB->unk00->unk38;
-            if ((*(unsigned char (**)(char*, RefObj**))(*(void***)c3 + 2))(c3, &sp27.p)) {
-                char* c2 = (char*)&refA->unk00->unk38;
-                if ((*(unsigned char (**)(char*, RefObj**))(*(void***)c2 + 2))(c2, &sp34.p)) {
-                    IntChannel* ch1 = new IntChannel(((char*)refB->unk00));
+            SmartPtr refBObject;
+            SmartPtr refAObject;
+            char* refBSubobject = (char*)&refB->unk00->unk38;
+            if ((*(unsigned char (**)(char*, RefObj**))(*(void***)refBSubobject + 2))(refBSubobject, &refBObject.p)) {
+                char* refASubobject = (char*)&refA->unk00->unk38;
+                if ((*(unsigned char (**)(char*, RefObj**))(*(void***)refASubobject + 2))(refASubobject, &refAObject.p)) {
+                    IntChannel* firstChannel = new IntChannel(((char*)refB->unk00));
                     ChannelArray* arr = (ChannelArray*)&mountInteraction->copyOnMountChannelA;
-                    PushChannel(arr, ch1);
+                    PushChannel(arr, firstChannel);
 
-                    FloatChannel* ch2 = new FloatChannel(((char*)refB->unk00));
-                    PushChannel(arr, ch2);
+                    FloatChannel* secondChannel = new FloatChannel(((char*)refB->unk00));
+                    PushChannel(arr, secondChannel);
 
-                    sub_140bc0e70((char*)sp27.p, &sp34.p, (char*)&mountInteraction->copyOnMountChannelA);
+                    sub_140bc0e70((char*)refBObject.p, &refAObject.p, (char*)&mountInteraction->copyOnMountChannelA);
                 }
             }
             *(char*)&mountInteraction->synced = 1;

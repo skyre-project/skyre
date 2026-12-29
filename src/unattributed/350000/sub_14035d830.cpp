@@ -7,7 +7,7 @@
 #include "types/SCRIPT_PARAMETER.h"
 #include "types/Actor.h"
 
-extern "C" char sub_14035d830(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptData* a2, TESObjectREFR* target /* src: GUESS (low) */, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, double* arg7 /* src: GUESS (low) */) {
-    Script::IsSprintingConditionFunction(target, 0, 0, arg7);
+extern "C" char sub_14035d830(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptData* a2, TESObjectREFR* target /* src: GUESS (low) */, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, double* outValue /* src: GUESS (low) */) {
+    Script::IsSprintingConditionFunction(target, 0, 0, outValue);
     return 1;
 }

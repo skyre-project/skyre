@@ -146,6 +146,7 @@ struct StdStr {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1415deba0(u64* menu /* src: GUESS (medium) */) {
     // menu[0xD] holds the data block whose entry count gates the prompt
     u64 menu_data = menu[0xD];  // src: GUESS (low)
@@ -193,23 +194,23 @@ extern "C" void sub_1415deba0(u64* menu /* src: GUESS (medium) */) {
     __m128 promptBounds = kVec4_1320_630_2520_1530;  // src: GUESS (confidence: low)
     u64 callbackContext = *(u64*)(menu[0xC] + 0x60);  // src: GUESS (confidence: low)
 
-    u64 fn1[8];
-    fn1[0] = (u64)vtbl_141b58f50;
-    fn1[1] = (u64)&EmptyFunction_06cb0;
-    fn1[2] = callbackContext;
-    fn1[7] = (u64)fn1;
+    u64 yesCallback[8];
+    yesCallback[0] = (u64)vtbl_141b58f50;
+    yesCallback[1] = (u64)&EmptyFunction_06cb0;
+    yesCallback[2] = callbackContext;
+    yesCallback[7] = (u64)yesCallback;
 
-    u64 fn2[8];
-    fn2[0] = (u64)vtbl_141b58df8;
-    fn2[1] = (u64)&sub_1415dee10;
-    fn2[2] = (u64)menu;
-    fn2[7] = (u64)fn2;
+    u64 noCallback[8];
+    noCallback[0] = (u64)vtbl_141b58df8;
+    noCallback[1] = (u64)&sub_1415dee10;
+    noCallback[2] = (u64)menu;
+    noCallback[7] = (u64)noCallback;
 
     const char* cstr = str.buf;
     if (str.res >= 0x10)
         cstr = str.ptr;
 
-    UI_DialogYesNo_InitChildWidgets((char*)menu[0xF], (long long)&promptBounds, (long long)cstr, (char*)fn2, (char*)fn1);
+    UI_DialogYesNo_InitChildWidgets((char*)menu[0xF], (long long)&promptBounds, (long long)cstr, (char*)noCallback, (char*)yesCallback);
 
     // queue the modal so the dialog manager picks it up
     Opaque_1415deba0_modal_ptr* modal_ptr = (Opaque_1415deba0_modal_ptr*)menu[0xF];  // src: GUESS (medium)

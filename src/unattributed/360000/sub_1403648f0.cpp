@@ -10,9 +10,9 @@ extern "C" unsigned char Script_GetConcussedConditionFunction(char* a, char* b, 
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 
 // Stack out-slot receives the parsed value; forwarded to sub_1403398c0 on success.
-extern "C" char sub_1403648f0(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* owner /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* extra /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
+extern "C" char sub_1403648f0(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* owner /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* extra /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
     long long parsedValue = 0;  // src: GUESS (medium)
-    bool parsed = Script_ParseParameters(self, (char*)data, off, owner, a4, script, ctx, &parsedValue);  // src: GUESS (medium)
+    bool parsed = Script_ParseParameters(self, (char*)data, off, owner, secondRef, script, ctx, &parsedValue);  // src: GUESS (medium)
     if (!parsed)
         return parsed;
     return Script_GetConcussedConditionFunction((char*)owner, (char*)parsedValue, 0, (char*)extra);

@@ -98,7 +98,7 @@ struct bhkPoseArray : public NiObject {
     void* poseA;                              // 28  // src: FNV_XBOX_PDB
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void Load(NiStream* a2);                 // sub_1410c2700
+    SKD_METHOD void Load(NiStream* loadStream /* src: GUESS (medium) */);                 // sub_1410c2700
     SKD_METHOD unsigned int RegisterStreamables_1410c2a70(NiStream* stream /* src: GUESS (high) */); // sub_1410c2a70
     SKD_METHOD long long SaveBinary_1410c2af0(NiStream* stream /* src: GUESS (high) */); // sub_1410c2af0
     SKD_METHOD bhkPoseArray* Construct();               // sub_1410c2ef0

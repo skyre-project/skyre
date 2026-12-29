@@ -227,6 +227,7 @@ long long BSShaderAccumulator::sub_14151ee60(unsigned int value /* src: GUESS (l
 }
 
 // sub_14151ef40  name: BSShaderAccumulator::RenderBatches  // src: GUESS (confidence: medium) (takes accumulator self and render flags, dispatches batch groups in sequence, called from FinishAccu)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14151ef40: dispatches render batches and updates render state flags
 void BSShaderAccumulator::RenderBatches(unsigned int renderFlags /* src: GUESS (medium) */) {
     SKD_FN(14151ef40);
@@ -292,9 +293,9 @@ void BSShaderAccumulator::RenderBatches(unsigned int renderFlags /* src: GUESS (
     if ((signed char)renderFlags < 0 && BSImagespaceShader_ContainsValueInRange(this->batchRenderer, 0x5C000071, 0x5C006071)) {
         int idx /* src: GUESS (medium) */ = sub_141015790(BSGraphics_gRenderTargetManager);
         void* dev /* src: GUESS (medium) */ = BSGraphics_pContext;
-        Opaque_14151ef40_arg2* arg2 /* src: GUESS (medium) */ = (Opaque_14151ef40_arg2*)g_BSShaderAccumulator_RenderBatches_1ef40_ptr;
-        Opaque_14151ef40_arg3* arg3 /* src: GUESS (medium) */ = (Opaque_14151ef40_arg3*)((Struct_14151ef40_RaceSexMenu_spFaceTintTexture_el*)((Struct_14151ef40_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->unk2018)[(long long)idx].unk00;
-        ((void (*)(void*, void*, void*))(*(ID3D11DeviceContext_vtbl**)dev)->CopyResource)(dev, arg2, arg3);
+        Opaque_14151ef40_arg2* copyDest /* src: GUESS (medium) */ = (Opaque_14151ef40_arg2*)g_BSShaderAccumulator_RenderBatches_1ef40_ptr;
+        Opaque_14151ef40_arg3* copySource /* src: GUESS (medium) */ = (Opaque_14151ef40_arg3*)((Struct_14151ef40_RaceSexMenu_spFaceTintTexture_el*)((Struct_14151ef40_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->unk2018)[(long long)idx].unk00;
+        ((void (*)(void*, void*, void*))(*(ID3D11DeviceContext_vtbl**)dev)->CopyResource)(dev, copyDest, copySource);
     }
 
     if (BSImagespaceShader_ContainsValueInRange(this->batchRenderer, 0x5C00006D, 0x5C000070)) {

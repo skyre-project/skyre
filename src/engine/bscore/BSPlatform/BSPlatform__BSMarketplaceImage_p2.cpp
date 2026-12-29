@@ -149,10 +149,11 @@ bool BSPlatform__BSMarketplaceImage::ResetPathToDefault() {
 }
 
 // sub_1412eacb0  name: BSPlatform__BSMarketplaceImage::MediaImageDownload  // src: GUESS (confidence: high) (builds a request from URLs/width/height, then passes the literal "bnet::Mods::MediaImageDownload" to)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructs sub_1412eacb0: bnet::Mods::MediaImageDownload request setup and async dispatch.
-int64_t BSPlatform__BSMarketplaceImage::MediaImageDownload_1412eacb0(int a2, int a3, void* a4__p) {
+int64_t BSPlatform__BSMarketplaceImage::MediaImageDownload_1412eacb0(int requestWidth /* src: GUESS (medium) */, int requestHeight /* src: GUESS (medium) */, void* a4__p) {
     SKD_FN(1412eacb0);
-    Struct_1412eacb0_a4* a4 = (Struct_1412eacb0_a4*)a4__p;
+    Struct_1412eacb0_a4* doneCallback = (Struct_1412eacb0_a4*)a4__p;
     int64_t handle = -1;
 
     RequestDesc req;
@@ -161,14 +162,14 @@ int64_t BSPlatform__BSMarketplaceImage::MediaImageDownload_1412eacb0(int a2, int
     req.field38 = 0;
 
     const char* defStr = str_Empty_19;
-    const char* s1 = this->unk30.data;
-    req.url1 = s1 ? s1 : defStr;
+    const char* firstUrl = this->unk30.data;
+    req.url1 = firstUrl ? firstUrl : defStr;
 
-    const char* s2 = this->unk40.data;
-    req.url2 = s2 ? s2 : defStr;
+    const char* secondUrl = this->unk40.data;
+    req.url2 = secondUrl ? secondUrl : defStr;
 
-    req.width = a2 ? a2 : this->defaultWidth;
-    req.height = a3 ? a3 : this->defaultHeight;
+    req.width = requestWidth ? requestWidth : this->defaultWidth;
+    req.height = requestHeight ? requestHeight : this->defaultHeight;
     req.field28 = 4;
     req.field30 = 1;
 
@@ -243,17 +244,17 @@ int64_t BSPlatform__BSMarketplaceImage::MediaImageDownload_1412eacb0(int a2, int
                 asyncReq[0] = (uint64_t)vtbl_141ae3f88;
                 Struct_1412eacb0_a4* fnStorage = (Struct_1412eacb0_a4*)(asyncReq + 9);
                 fnStorage->unk38 = 0;
-                uintptr_t fnTarget = a4->unk38;
+                uintptr_t fnTarget = doneCallback->unk38;
                 if (fnTarget) {
-                    if (fnTarget != (uintptr_t)a4) {
+                    if (fnTarget != (uintptr_t)doneCallback) {
                         fnStorage->unk38 = fnTarget;
-                        a4->unk38 = 0;
+                        doneCallback->unk38 = 0;
                     } else {
                         fnStorage->unk38 = (*(uint64_t (**)(uintptr_t, uint64_t*))(*(uintptr_t*)fnTarget + 8))(fnTarget, (uint64_t*)fnStorage);
-                        uintptr_t fnTarget2 = a4->unk38;
+                        uintptr_t fnTarget2 = doneCallback->unk38;
                         if (fnTarget2) {
-                            (*(void (**)(uintptr_t, bool))(*(uintptr_t*)fnTarget2 + 0x20))(fnTarget2, fnTarget2 != (uintptr_t)a4);
-                            a4->unk38 = 0;
+                            (*(void (**)(uintptr_t, bool))(*(uintptr_t*)fnTarget2 + 0x20))(fnTarget2, fnTarget2 != (uintptr_t)doneCallback);
+                            doneCallback->unk38 = 0;
                         }
                     }
                 }
@@ -269,10 +270,10 @@ int64_t BSPlatform__BSMarketplaceImage::MediaImageDownload_1412eacb0(int a2, int
         operator_delete_sized(chunk, 0x40);
     }
 
-    uintptr_t fnRem = a4->unk38;
+    uintptr_t fnRem = doneCallback->unk38;
     if (fnRem) {
-        (*(void (**)(uintptr_t, bool))(*(uintptr_t*)fnRem + 0x20))(fnRem, fnRem != (uintptr_t)a4);
-        a4->unk38 = 0;
+        (*(void (**)(uintptr_t, bool))(*(uintptr_t*)fnRem + 0x20))(fnRem, fnRem != (uintptr_t)doneCallback);
+        doneCallback->unk38 = 0;
     }
 
     return handle;

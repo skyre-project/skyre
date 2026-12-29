@@ -14,9 +14,9 @@ extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a9
 extern "C" char DAT_1420dba80[];
 extern "C" char DAT_1420e40e8[];
 
-extern "C" char sub_1403795d0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* obj /* src: GUESS (medium) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* extra /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
+extern "C" char sub_1403795d0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* obj /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* extra /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
     float value = 0.0f;  // float out-param filled by sub_140344ca0 (src: GUESS (low))
-    bool parsed = Script_ParseParameters(self, (char*)data, offset, obj, arg4, script, ctx, &value);  // src: GUESS (high)
+    bool parsed = Script_ParseParameters(self, (char*)data, offset, obj, secondRef, script, ctx, &value);  // src: GUESS (high)
     if (parsed) {
         TESObjectTREE* castTarget = 0;  // src: GUESS (medium)
         // RTDynamicCast of the object's reference to the target class (null if no match)

@@ -290,25 +290,25 @@ void NiTCBFloatKey::FillDerivedVals(void* keys__p, unsigned int count, unsigned 
 }
 
 // sub_140f94710  name: NiTCBFloatKey::CalculateDVals  // src: LE_MAP (?CalculateDVals@NiTCBFloatKey@@KAXAAV1@MMMM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140f94710: computes incoming and outgoing Kochanek-Bartels spline tangents at a1[5] and a1[6]
+// sub_140f94710: computes incoming and outgoing Kochanek-Bartels spline tangents at keyData[5] and keyData[6]
 // static
-void NiTCBFloatKey::CalculateDVals(float* a1, float a2, float a3, float a4, float a5) {
+void NiTCBFloatKey::CalculateDVals(float* keyData /* src: GUESS (medium) */, float prevValue /* src: GUESS (medium) */, float nextValue /* src: GUESS (medium) */, float prevSpan /* src: GUESS (medium) */, float nextSpan /* src: GUESS (medium) */) {
     SKD_FN(140f94710);
-    float val = a1[1];
-    float dPrev = val - a2;
-    float dNext = a3 - val;
-    float c = a1[4];
-    float b = a1[3];
+    float val = keyData[1];
+    float dPrev = val - prevValue;
+    float dNext = nextValue - val;
+    float c = keyData[4];
+    float b = keyData[3];
     float oneMinusB = 1.0f - b;
     float onePlusB = b + 1.0f;
     float onePlusC = c + 1.0f;
     float oneMinusC = 1.0f - c;
-    float halfOneMinusT = (1.0f - a1[2]) * 0.5f;
-    float invSum = 1.0f / (a4 + a5);
+    float halfOneMinusT = (1.0f - keyData[2]) * 0.5f;
+    float invSum = 1.0f / (prevSpan + nextSpan);
     float sMinusB = oneMinusB * halfOneMinusT;
     float sPlusB = onePlusB * halfOneMinusT;
     float twoInvSum = invSum + invSum;
 
-    a1[5] = ((sPlusB * oneMinusC * dNext) + (sMinusB * onePlusC * dPrev)) * (twoInvSum * a4);
-    a1[6] = ((sMinusB * oneMinusC * dNext) + (sPlusB * onePlusC * dPrev)) * (twoInvSum * a5);
+    keyData[5] = ((sPlusB * oneMinusC * dNext) + (sMinusB * onePlusC * dPrev)) * (twoInvSum * prevSpan);
+    keyData[6] = ((sMinusB * oneMinusC * dNext) + (sPlusB * onePlusC * dPrev)) * (twoInvSum * nextSpan);
 }

@@ -16,13 +16,13 @@ extern "C" float InventoryChanges_RemoveAllItems(InventoryChanges*, void*, TESOb
 extern "C" void PlayerCharacter_CheckForQuestTargetUpdate(PlayerCharacter* self, TESObjectREFR* target);  // 14074ad20
 extern "C" PlayerCharacter* DAT_143230778;
 
-extern "C" void sub_140a480d0(BSScript__Internal__VirtualMachine* arg1 /* src: GUESS (low) */, Opaque_140a480d0_arg2* arg2 /* src: GUESS (low) */, TESObjectREFR* self /* src: GUESS (high) */, TESObjectREFR* arg4 /* src: GUESS (low) */, unsigned char arg5 /* src: GUESS (low) */, unsigned char arg6 /* src: GUESS (low) */) {
+extern "C" void sub_140a480d0(BSScript__Internal__VirtualMachine* arg1 /* src: GUESS (low) */, Opaque_140a480d0_arg2* arg2 /* src: GUESS (low) */, TESObjectREFR* self /* src: GUESS (high) */, TESObjectREFR* otherActor /* src: GUESS (low) */, unsigned char stealFlag /* src: GUESS (low) */, unsigned char silentFlag /* src: GUESS (low) */) {
     typedef float (*F7)(void*, void*, void*, unsigned char, unsigned char, unsigned char, unsigned char);
     if ((&self->extraList) != nullptr) {
         InventoryChanges* inventoryOwner = (InventoryChanges*)ExtraDataList_GetSeedIndex(&self->extraList);  // src: GUESS (high)
         if (inventoryOwner) {
             unsigned char zeroArg = 0;  // src: GUESS (low)
-            ((F7)(void*)&InventoryChanges_RemoveAllItems)(inventoryOwner, self, arg4, 0, arg5, zeroArg, arg6);
+            ((F7)(void*)&InventoryChanges_RemoveAllItems)(inventoryOwner, self, otherActor, 0, stealFlag, zeroArg, silentFlag);
             PlayerCharacter_CheckForQuestTargetUpdate(g_pPlayer, self);
         }
     }

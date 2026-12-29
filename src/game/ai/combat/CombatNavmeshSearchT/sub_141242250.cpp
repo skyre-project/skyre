@@ -116,6 +116,7 @@ extern "C" long long BSNavmesh_ComputeTriangleZForLocation(long long p1, unsigne
 extern "C" int CombatNavmeshSearchT_TestTriangleEdgeCrossing(long long param_1, unsigned short param_2, int param_3, void* param_4, void* param_5, void* param_6, char* param_7, char* param_8);  // 1411e52c0
 extern "C" void BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(V3_1411df7f0* p1, V3_1411df7f0* p2, V3_1411df7f0* p3, V3_1411df7f0* p4, float* p5);  // 1411fb290
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_141242250(RayInput* rayIn /* src: GUESS (medium) */,
                               void* unusedCtx /* src: GUESS (high) */,
                               NavLocScrapArray* scrapArray /* src: GUESS (medium) */,
@@ -161,16 +162,16 @@ extern "C" bool sub_141242250(RayInput* rayIn /* src: GUESS (medium) */,
         if (*(char*)&fracOrNudgeStart) {
             uint16_t* triPtr = (uint16_t*)&((clib::BSNavmeshTriangle*)(((BSNavmesh*)curRef.mesh)->triangles.data))[curRef.tri];
             float* verts = (float*)((BSNavmesh*)curRef.mesh)->vertices.data;
-            size_t i0 = 3ULL * triPtr[0];
-            size_t i1 = 3ULL * triPtr[1];
-            size_t i2 = 3ULL * triPtr[2];
+            size_t firstVertex = 3ULL * triPtr[0];
+            size_t secondVertex = 3ULL * triPtr[1];
+            size_t thirdVertex = 3ULL * triPtr[2];
 
             float third = kFloat_0p333333;
             float eps = kFloat_0p01_copy2;
 
-            float cx = (verts[i0] + verts[i1] + verts[i2]) * third;
-            float cy = (verts[i1 + 1] + verts[i0 + 1] + verts[i2 + 1]) * third;
-            float cz = (verts[i1 + 2] + verts[i0 + 2] + verts[i2 + 2]) * third;
+            float cx = (verts[firstVertex] + verts[secondVertex] + verts[thirdVertex]) * third;
+            float cy = (verts[secondVertex + 1] + verts[firstVertex + 1] + verts[thirdVertex + 1]) * third;
+            float cz = (verts[secondVertex + 2] + verts[firstVertex + 2] + verts[thirdVertex + 2]) * third;
 
             float dz = (cz - curPos.z) * eps;
             float dy = (cy - curPos.y) * eps;
@@ -243,15 +244,15 @@ extern "C" bool sub_141242250(RayInput* rayIn /* src: GUESS (medium) */,
         BSNavmesh* nextMesh = (BSNavmesh*)nextRef.mesh;
 
         if (portalInfo) {
-            V3_1411df7f0 p1 = {0.0f, 0.0f, 0.0f};
-            V3_1411df7f0 p2 = {0.0f, 0.0f, 0.0f};
-            result = BSNavmesh_GetEdgeVertices_df7f0(nextRef.mesh, nextRef.tri, nextRef.edge, &p1, &p2);
+            V3_1411df7f0 edgeStart = {0.0f, 0.0f, 0.0f};
+            V3_1411df7f0 edgeEnd = {0.0f, 0.0f, 0.0f};
+            result = BSNavmesh_GetEdgeVertices_df7f0(nextRef.mesh, nextRef.tri, nextRef.edge, &edgeStart, &edgeEnd);
             if (!result) {
                 goto LABEL_31;
             }
 
             fracOrNudgeStart = 0.5f;
-            BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(&p1, &p2, &curPos, &endPos, &fracOrNudgeStart);
+            BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(&edgeStart, &edgeEnd, &curPos, &endPos, &fracOrNudgeStart);
             float t = fracOrNudgeStart;
             if (t > kFloat_1_copy10) {
                 t = kFloat_1_copy10;
@@ -261,11 +262,11 @@ extern "C" bool sub_141242250(RayInput* rayIn /* src: GUESS (medium) */,
                 fracOrNudgeStart = t;
             }
 
-            float dx = p2.x - p1.x;
-            float dy = p2.y - p1.y;
-            float px = dx * t + p1.x;
-            float py = dy * t + p1.y;
-            float pz = (p2.z - p1.z) * t + p1.z;
+            float dx = edgeEnd.x - edgeStart.x;
+            float dy = edgeEnd.y - edgeStart.y;
+            float px = dx * t + edgeStart.x;
+            float py = dy * t + edgeStart.y;
+            float pz = (edgeEnd.z - edgeStart.z) * t + edgeStart.z;
             curPos.x = px;
             curPos.y = py;
             curPos.z = pz;
@@ -274,21 +275,21 @@ extern "C" bool sub_141242250(RayInput* rayIn /* src: GUESS (medium) */,
             nextMesh = (BSNavmesh*)nextRef.mesh;
             uint16_t* triPtr = (uint16_t*)((Struct_141242250_data_el*)nextMesh->triangles.data)[nextTri].unk00;
             float* verts = (float*)nextMesh->vertices.data;
-            size_t i0 = 3ULL * triPtr[0];
-            size_t i1 = 3ULL * triPtr[1];
-            size_t i2 = 3ULL * triPtr[2];
+            size_t firstVertex = 3ULL * triPtr[0];
+            size_t secondVertex = 3ULL * triPtr[1];
+            size_t thirdVertex = 3ULL * triPtr[2];
 
-            float v0y = verts[i0 + 1];
-            float v0z = verts[i0 + 2];
-            float v1y = verts[i1 + 1];
-            float v2y = verts[i2 + 1];
-            float v1z = verts[i1 + 2];
-            float v2z = verts[i2 + 2];
+            float v0y = verts[firstVertex + 1];
+            float v0z = verts[firstVertex + 2];
+            float v1y = verts[secondVertex + 1];
+            float v2y = verts[thirdVertex + 1];
+            float v1z = verts[secondVertex + 2];
+            float v2z = verts[thirdVertex + 2];
 
             float eps = kFloat_0p01_copy2;
             float third = kFloat_0p333333;
 
-            float nx = ((verts[i1] + verts[i0] + verts[i2]) * third - px) * eps + px;
+            float nx = ((verts[secondVertex] + verts[firstVertex] + verts[thirdVertex]) * third - px) * eps + px;
             curPos.x = nx;
             float ny = ((v0y + v1y + v2y) * third - py) * eps + py;
             curPos.y = ny;
@@ -309,16 +310,16 @@ extern "C" bool sub_141242250(RayInput* rayIn /* src: GUESS (medium) */,
         if (nudgeEnd) {
             uint16_t* triPtr = (uint16_t*)((Struct_141242250_data_el*)nextMesh->triangles.data)[nextTri].unk00;
             float* verts = (float*)nextMesh->vertices.data;
-            size_t i0 = 3ULL * triPtr[0];
-            size_t i1 = 3ULL * triPtr[1];
-            size_t i2 = 3ULL * triPtr[2];
+            size_t firstVertex = 3ULL * triPtr[0];
+            size_t secondVertex = 3ULL * triPtr[1];
+            size_t thirdVertex = 3ULL * triPtr[2];
 
             float third = kFloat_0p333333;
             float eps = kFloat_0p01_copy2;
 
-            float dy = ((verts[i1 + 1] + verts[i0 + 1] + verts[i2 + 1]) * third - endY) * eps;
-            float dz = ((verts[i1 + 2] + verts[i0 + 2] + verts[i2 + 2]) * third - endPos.z) * eps;
-            endPos.x = endX + ((verts[i0] + verts[i1] + verts[i2]) * third - endX) * eps;
+            float dy = ((verts[secondVertex + 1] + verts[firstVertex + 1] + verts[thirdVertex + 1]) * third - endY) * eps;
+            float dz = ((verts[secondVertex + 2] + verts[firstVertex + 2] + verts[thirdVertex + 2]) * third - endPos.z) * eps;
+            endPos.x = endX + ((verts[firstVertex] + verts[secondVertex] + verts[thirdVertex]) * third - endX) * eps;
             endPos.y = endY + dy;
             endPos.z = endPos.z + dz;
         }

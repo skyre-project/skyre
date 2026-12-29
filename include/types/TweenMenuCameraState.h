@@ -55,7 +55,7 @@ struct TweenMenuCameraState : public TESCameraState {
     SKD_METHOD void SetCameraPosition(int mode /* src: GUESS (high) */);     // sub_1408ff750
     SKD_METHOD TweenMenuCameraState* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1408ff9f0
     SKD_METHOD void UpdateInterpolation();              // sub_1408ff8c0
-    SKD_METHOD TweenMenuCameraState* Construct_1408ff2a0(PlayerCamera* owner /* src: GUESS (low) (stored at +0x10, pointer-sized) */, int field18 /* src: GUESS (low) (stored at +0x18, 32-bit) */); // sub_1408ff2a0
+    SKD_METHOD TweenMenuCameraState* Construct_1408ff2a0(PlayerCamera* owner /* src: GUESS (low) (stored at +0x10, pointer-sized) */, int stateId /* src: GUESS (low) (stored at +0x18, 32-bit) */); // sub_1408ff2a0
 };
 
 static_assert(sizeof(TweenMenuCameraState) == 0x50, "TweenMenuCameraState layout");

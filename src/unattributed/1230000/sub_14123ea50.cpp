@@ -174,6 +174,7 @@ __forceinline bool Before(int c1, float x1, int c2, float x2) {
 
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_14123ea50(Struct_14123ea50_path* path /* src: GUESS (high) */, float* corner /* src: GUESS (high) */,
                               float* outDir /* src: GUESS (high) */) {
     Arr cones;  // src: GUESS (medium)
@@ -259,12 +260,12 @@ extern "C" bool sub_14123ea50(Struct_14123ea50_path* path /* src: GUESS (high) *
                             erase = true;
                         } else {
                             float a = ri[0], b = ri[1];
-                            float v78 = Ay * a - Ax * b;
-                            float v79 = By * a - Bx * b;
-                            int c1 = Cls(v78, Ay * b + Ax * a);
-                            int c2 = Cls(v79, Bx * a + By * b);
-                            if (c1 >= c2 &&
-                                (c1 != c2 || (((c1 && c1 != 3) || v78 >= v79) && ((u32)(c1 - 1) > 1 || v78 <= v79))))
+                            float crossAPoint = Ay * a - Ax * b;
+                            float crossBPoint = By * a - Bx * b;
+                            int classA = Cls(crossAPoint, Ay * b + Ax * a);
+                            int classB = Cls(crossBPoint, Bx * a + By * b);
+                            if (classA >= classB &&
+                                (classA != classB || (((classA && classA != 3) || crossAPoint >= crossBPoint) && ((u32)(classA - 1) > 1 || crossAPoint <= crossBPoint))))
                                 erase = true;
                             else
                                 found = false;
@@ -305,13 +306,13 @@ extern "C" bool sub_14123ea50(Struct_14123ea50_path* path /* src: GUESS (high) *
         u32 k = 0;
         if (cones.size != 1) {
             do {
-                u32 k1 = k + 1;
-                float a = ((Struct_14123ea50_data_el*)cones.data)[(u64)k1].unk00;
-                float b = ((Struct_14123ea50_data_el*)cones.data)[(u64)k1].unk04;
+                u32 nextIdx = k + 1;
+                float a = ((Struct_14123ea50_data_el*)cones.data)[(u64)nextIdx].unk00;
+                float b = ((Struct_14123ea50_data_el*)cones.data)[(u64)nextIdx].unk04;
                 float c = ((Struct_14123ea50_data_el*)cones.data)[(u64)k].unk08;
                 float d = ((Struct_14123ea50_data_el*)cones.data)[(u64)k].unk0C;
                 PushRec(&gaps, c, d, a, b);
-                k = k1;
+                k = nextIdx;
             } while (k < cones.size - 1);
         }
         {
@@ -354,43 +355,43 @@ extern "C" bool sub_14123ea50(Struct_14123ea50_path* path /* src: GUESS (high) *
             outDir[0] = c;
             float d = e[3];
             outDir[1] = d;
-            float v115 = c * e[0] + d * e[1];
-            outDir[0] = v115;
-            float v116 = d * e[0] - c * e[1];
-            outDir[1] = v116;
-            int v46 = 3;
-            if (v116 >= 0.0f)
-                v46 = 0;
-            bool v117 = *(u32*)&e[4] == 0;
-            int v118 = (v115 >= 0.0f) ? v46 : (v46 ^ 1);
-            bool hi = v118 >= 2;
-            float v119 = v115 + 1.0f;
-            float s = v116 * v116 + v119 * v119;
+            float rotatedX = c * e[0] + d * e[1];
+            outDir[0] = rotatedX;
+            float rotatedY = d * e[0] - c * e[1];
+            outDir[1] = rotatedY;
+            int yQuadrant = 3;
+            if (rotatedY >= 0.0f)
+                yQuadrant = 0;
+            bool notFlipped = *(u32*)&e[4] == 0;
+            int xyQuadrant = (rotatedX >= 0.0f) ? yQuadrant : (yQuadrant ^ 1);
+            bool hi = xyQuadrant >= 2;
+            float shiftedX = rotatedX + 1.0f;
+            float s = rotatedY * rotatedY + shiftedX * shiftedX;
             int bits = *(int*)&s;
             int ib = 0x5F3759DF - (bits >> 1);
             float y = *(float*)&ib;
-            float v120 = (1.5f - ((s * 0.5f) * y) * y) * y;
-            float v6 = 0.0f;
-            float v121;
-            if (v120 < 0.0099999998f * 0.0099999998f) {
+            float invLen = (1.5f - ((s * 0.5f) * y) * y) * y;
+            float normX = 0.0f;
+            float normY;
+            if (invLen < 0.0099999998f * 0.0099999998f) {
                 outDir[0] = 0.0f;
                 outDir[1] = 1.0f;
-                v121 = 1.0f;
+                normY = 1.0f;
             } else {
-                v6 = v120 * v119;
-                outDir[0] = v6;
-                v121 = v120 * v116;
-                outDir[1] = v121;
+                normX = invLen * shiftedX;
+                outDir[0] = normX;
+                normY = invLen * rotatedY;
+                outDir[1] = normY;
             }
-            if (hi == v117) {
-                float v122 = v6 * g_FindBestExitAngle_float_2 - v121 * g_FindBestExitAngle_float_3;
-                outDir[0] = v122;
-                v121 = v6 * g_FindBestExitAngle_float_3 + v121 * g_FindBestExitAngle_float_2;
-                outDir[1] = v121;
-                v6 = v122;
+            if (hi == notFlipped) {
+                float spunX = normX * g_FindBestExitAngle_float_2 - normY * g_FindBestExitAngle_float_3;
+                outDir[0] = spunX;
+                normY = normX * g_FindBestExitAngle_float_3 + normY * g_FindBestExitAngle_float_2;
+                outDir[1] = normY;
+                normX = spunX;
             }
-            outDir[0] = v6 * e[0] - v121 * e[1];
-            outDir[1] = v121 * e[0] + v6 * e[1];
+            outDir[0] = normX * e[0] - normY * e[1];
+            outDir[1] = normY * e[0] + normX * e[1];
         }
         FreeArr(&gaps);
     }

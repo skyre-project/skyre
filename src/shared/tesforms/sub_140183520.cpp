@@ -52,6 +52,7 @@ __forceinline unsigned int Find(Arr32* a /* src: GUESS (high) */, const unsigned
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140183520(Struct_140183520_self* self, TESObjectREFR* key /* src: GUESS (low) */) {
     TagScope tag(0x61);  // src: GUESS (low)
     if (key) {
@@ -61,8 +62,8 @@ extern "C" void sub_140183520(Struct_140183520_self* self, TESObjectREFR* key /*
         // Insert only when the converted key is not already present.
         if (Find(arr, pv) == 0xFFFFFFFFu) {
             unsigned int tmp2;  // src: GUESS (low)
-            unsigned int* pv2 = key->GetHandle(&tmp2);  // src: GUESS (medium)
-            BSTArray_PushBack_8fc50(arr, pv2);
+            unsigned int* addTok = key->GetHandle(&tmp2);  // src: GUESS (medium)
+            BSTArray_PushBack_8fc50(arr, addTok);
         }
     }
 }

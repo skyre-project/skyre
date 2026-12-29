@@ -213,14 +213,14 @@ static_assert(sizeof(Struct_141185c30_self) == 0x38, "Struct_141185c30_self layo
 }
 
 // sub_141184dd0  name: GSysAllocMemoryMap::GSysAllocMemoryMap  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.709; declared GSysAllocMemoryMap::GSysAllocMemoryMap(GSysMemoryMap *,unsigned __int64,unsigned __int64,bool))
-void* GSysAllocMemoryMap::Construct_141184dd0(void* source /* src: GUESS (medium) */, u64 arg20 /* src: GUESS (low) */, size_t capacity /* src: GUESS (medium) */, char flag /* src: GUESS (medium) */) {
+void* GSysAllocMemoryMap::Construct_141184dd0(void* source /* src: GUESS (medium) */, u64 segmentSize /* src: GUESS (low) */, size_t capacity /* src: GUESS (medium) */, char flag /* src: GUESS (medium) */) {
     SKD_FN(141184dd0);
     GSysAllocMemoryMap* self /* src: GUESS (high) */ = this;
     GSysAllocMemoryMap* base = self;  // src: GUESS (medium) byte-offset view of the object
     base->pMapper = source;
     base->PageSize = 0;
     base->unk00 = FunctionTable_GSysAllocMemoryMap_delete;
-    base->SegmSize = arg20;
+    base->SegmSize = segmentSize;
     base->Footprint = 0;
     u64 count = 1;  // src: GUESS (medium) defaults to 1 when capacity is 0
     if (capacity)

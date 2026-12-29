@@ -296,6 +296,7 @@ bool BGSImpactDataSet::Load(TESFile* file) {
 }
 
 // sub_14031e5f0  name: BGSImpactDataSet::InitItemImpl  // src: COMMONLIB (vtable slot 0x13: void InitItemImpl() override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14031e5f0: under alloc tag 0x65, if flag bit 3 is clear: register this form's +0x28 member with the
 // global table DAT_14219ded8 (sub_14031edf0, kind 0x63), then finalize.
 unsigned int BGSImpactDataSet::InitItemImpl_14031e5f0() {
@@ -303,33 +304,34 @@ unsigned int BGSImpactDataSet::InitItemImpl_14031e5f0() {
     TagScope_14031e5f0 tag(0x65);
     unsigned int result = this->formFlags >> 3;
     if ((this->formFlags & 8) == 0) {
-        long long v6 = (long long)(&this->impactMap);
-        sub_14031edf0(g_pTESDataHandler, 0x63, &v6);
+        long long mapSlot = (long long)(&this->impactMap);
+        sub_14031edf0(g_pTESDataHandler, 0x63, &mapSlot);
         result = TESForm_SetInitialized((char*)this, (char*)1);
     }
     return result;
 }
 
 // sub_14031e710  name: BGSImpactDataSet::GetImpactData  // src: LE_MAP (?GetImpactData@BGSImpactDataSet@@QAEPAVBGSImpactData@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.2, 6.3 above the next one)
-long long BGSImpactDataSet::GetImpactData(unsigned a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+long long BGSImpactDataSet::GetImpactData(unsigned materialId /* src: GUESS (medium) */) {
     SKD_FN(14031e710);
-    unsigned long long materialType = (unsigned long long)BGSMaterialType::GetMaterialType(a2);  // src: GUESS (confidence: high)
-    u64 v4 = 0;
-    unsigned v8;
-    BSCRC32_CRC_8Bytes(&v8, materialType);
-    char* v5 = (char*)this->impactMap.entries;
-    if (v5) {
-        Struct_14031e710_v6* v6 = (Struct_14031e710_v6*)(v5 + 0x18ULL * (v8 & (unsigned)(this->impactMap.capacity - 1)));
-        if (v6->unk10) {
-            while (v6->unk00 != materialType) {
-                v6 = (Struct_14031e710_v6*)v6->unk10;
-                if ((unsigned long long*)v6 == (unsigned long long*)this->impactMap.sentinel)
-                    return v4;
+    unsigned long long materialType = (unsigned long long)BGSMaterialType::GetMaterialType(materialId);  // src: GUESS (confidence: high)
+    u64 result = 0;
+    unsigned hash;
+    BSCRC32_CRC_8Bytes(&hash, materialType);
+    char* table = (char*)this->impactMap.entries;
+    if (table) {
+        Struct_14031e710_v6* entry = (Struct_14031e710_v6*)(table + 0x18ULL * (hash & (unsigned)(this->impactMap.capacity - 1)));
+        if (entry->unk10) {
+            while (entry->unk00 != materialType) {
+                entry = (Struct_14031e710_v6*)entry->unk10;
+                if ((unsigned long long*)entry == (unsigned long long*)this->impactMap.sentinel)
+                    return result;
             }
-            return v6->unk08;
+            return entry->unk08;
         }
     }
-    return v4;
+    return result;
 }
 
 namespace queue_impacts {
@@ -445,7 +447,7 @@ __forceinline QueuedHandles* NewHandles(Struct_14031e890* collection) {
 // Queues what the impacts of the set look like, before it is needed: the models, and the textures of the decals. Each of them once, however many materials
 // use it.
 // locals: src: GUESS (confidence: high) (named from their use)
-void BGSImpactDataSet::QueueModelsImpl(Struct_14031e890* a2 /* the queued models */, unsigned int a3, Opaque_14031e890_a4* a4) {
+void BGSImpactDataSet::QueueModelsImpl(Struct_14031e890* queuedModels /* src: GUESS (medium) */ /* the queued models */, unsigned int a3, Opaque_14031e890_a4* queueContext /* src: GUESS (medium) */) {
     SKD_FN(14031e890);
     using namespace queue_impacts;
     // The function belongs to BGSPreloadable, which is not the first base: `this` is there, not at the beginning.
@@ -461,15 +463,15 @@ void BGSImpactDataSet::QueueModelsImpl(Struct_14031e890* a2 /* the queued models
         if (!impact) continue;
         char* const model = (char*)static_cast<TESModel*>(impact);
         if ((unsigned int)BSFixedString_length((char**)&((TESModel*)model)->model.data) && !modelsDone.Contains(impact)) {
-            TESModel_QueueChildData(model, a4, priority);
-            if (!a2->unk08) a2->unk08 = NewHandles(a2);
+            TESModel_QueueChildData(model, queueContext, priority);
+            if (!queuedModels->unk08) queuedModels->unk08 = NewHandles(queuedModels);
             unsigned int request[3] = {1, 3, 0x01010001};  // src: GUESS (low) (what they are: kept as retail has them)
-            sub_1401d1790(a2->unk08, model, request);
+            sub_1401d1790(queuedModels->unk08, model, request);
             modelsDone.Add(impact);
         }
         void* const textures = impact->decalTextureSet;
         if (textures && !texturesDone.Contains(textures)) {
-            ((void (*)(void*, unsigned int, void*, void*))BGSTextureSet_QueueTextureSet)(textures, a3, a4, nullptr);
+            ((void (*)(void*, unsigned int, void*, void*))BGSTextureSet_QueueTextureSet)(textures, a3, queueContext, nullptr);
             texturesDone.Add(textures);
         }
     }
@@ -477,14 +479,14 @@ void BGSImpactDataSet::QueueModelsImpl(Struct_14031e890* a2 /* the queued models
 
 // sub_14031f620  name: BGSImpactDataSet::~BGSImpactDataSet  // src: COMMONLIB (vtable slot 0x0: ~BGSImpactDataSet() override)
 // BGSImpactDataSet scalar deleting destructor (sub_14031f620)
-BGSImpactDataSet* BGSImpactDataSet::DeletingDtor(unsigned int a2) {
+BGSImpactDataSet* BGSImpactDataSet::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14031f620);
     ((void**)this)[0] = BGSImpactDataSet_vftable;
     *(void**)&static_cast<BGSPreloadable&>(*this) = BGSImpactDataSet_vftable_BGSPreloadable;
     BGSImpactDataSet_ClearEntries(((void**)this) + 6);
     *(void**)&static_cast<BGSPreloadable&>(*this) = BaseFormComponent_vftable;
     this->TESForm::Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x58);
     return this;
 }

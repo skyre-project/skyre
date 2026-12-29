@@ -23,6 +23,7 @@ struct Node {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char sub_1407664b0(clib::BSTScatterTableBody* map /* src: GUESS (medium) */, unsigned long long* key /* src: GUESS (high) */, unsigned* value /* src: GUESS (medium) */) {
     unsigned keyHash;  // src: GUESS (high) out-param of sub_140ce25f0
     BSCRC32_CRC_8Bytes(&keyHash, *key);
@@ -82,10 +83,10 @@ top:
             Node* walker;  // src: GUESS (medium)
             for (walker = displacedHomeBucket->next; walker != home; walker = walker->next)
                 displacedHomeBucket = walker;
-            __m128i x0 = _mm_loadu_si128((const __m128i*)home);
-            __m128i x1 = _mm_loadu_si128((const __m128i*)((Struct_1407664b0_home*)home)->unk10);
-            _mm_storeu_si128((__m128i*)freeNode, x0);
-            _mm_storeu_si128((__m128i*)&freeNode->v[2], x1);  // src: GUESS (confidence: medium) (read off the code: member Node)
+            __m128i firstHalf = _mm_loadu_si128((const __m128i*)home);
+            __m128i secondHalf = _mm_loadu_si128((const __m128i*)((Struct_1407664b0_home*)home)->unk10);
+            _mm_storeu_si128((__m128i*)freeNode, firstHalf);
+            _mm_storeu_si128((__m128i*)&freeNode->v[2], secondHalf);  // src: GUESS (confidence: medium) (read off the code: member Node)
             displacedHomeBucket->next = freeNode;
             Node* endNode = (Node*)map->sentinel;  // src: GUESS (medium) sentinel/tail
             home->key = *key;

@@ -54,13 +54,14 @@ struct Q {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140bc8920(Struct_140bc70d0* self /* src: GUESS (medium) (bucket array at +0, capacity at +8) */) {
     Q q;
     P list_head, list_tail, sourceSlot, newSlot, firstSlot, slotEnd, index, blockStart, blockEnd, nextBlock, followingBlock, v13;
     u64 offset;
     unsigned i;  // src: GUESS (medium) (loop index over buckets)
     unsigned long long unk08;
-    long long v21, unk400;
+    long long freeList, unk400;
 
     list_head = 0;
     list_tail = 0;
@@ -181,12 +182,12 @@ extern "C" void sub_140bc8920(Struct_140bc70d0* self /* src: GUESS (medium) (buc
     q.v27 = 0;
     q.v28b = 0;
     q.v29 = 0;
-    v21 = q.v28a;
+    freeList = q.v28a;
     if (q.v28a) {
         do {
-            unk400 = ((Struct_140bc8920_v21*)v21)->unk400;
-            DeallocateFromScrapHeap(&q, (void*)v21);
-            v21 = unk400;
+            unk400 = ((Struct_140bc8920_v21*)freeList)->unk400;
+            DeallocateFromScrapHeap(&q, (void*)freeList);
+            freeList = unk400;
             q.v28a = unk400;
         } while (unk400);
     }

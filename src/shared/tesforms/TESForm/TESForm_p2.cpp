@@ -924,17 +924,17 @@ TESForm* TESForm::DeletingDtor(int flags /* src: GUESS (medium) */) {
 
 // sub_140310d90  name: TESWorldSpace::BuildMapMarkerList  // src: FO4_PDB (?BuildMapMarkerList@TESWorldSpace@@QEAAXAEAV?$BSTArray@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@VBSTArrayHeapAllocator@@@@_N@Z, matched within its source file (tools: small pool), confidence: medium: score 14.6, gap 6.0)
 // sub_140310d90: walks the parent chain of a1 (flag 0x4 at +0xA2), calls sub_1402c1720 on a1's +0x88 handle, then scans the global array at DAT_14219ded8 for objects whose chain resolves to a1.
-__int64 TESForm::ReleaseRootHandleAndChildren(Opaque_140310d90_a2* a2 /* src: GUESS (low) */, unsigned char a3 /* src: GUESS (low) */) {
+__int64 TESForm::ReleaseRootHandleAndChildren(Opaque_140310d90_a2* visitor /* src: GUESS (low) */, unsigned char skipGlobalScan /* src: GUESS (low) */) {
     SKD_FN(140310d90);
     Struct_140310d90_form* form /* src: GUESS (medium) */ = (Struct_140310d90_form*)this;
     __int64 result;  // src: GUESS (high) returned at end
     for (;;) {
         result = form->unk158;
-        if (!result || (form->unkA2 & 4) == 0 || a3)
+        if (!result || (form->unkA2 & 4) == 0 || skipGlobalScan)
             break;
         if ((form->unkA2 & 4) != 0) {
             form = (Struct_140310d90_form*)result;
-            a3 = 0;
+            skipGlobalScan = 0;
         } else {
             form = 0;
         }
@@ -942,9 +942,9 @@ __int64 TESForm::ReleaseRootHandleAndChildren(Opaque_140310d90_a2* a2 /* src: GU
     {
         TESObjectCELL* handle = (TESObjectCELL*)form->unk88;  // src: GUESS (medium) +0x88 handle
         if (handle)
-            result = sub_1402c1720(handle, a2);  // ForEachLocked on the root's handle
+            result = sub_1402c1720(handle, visitor);  // ForEachLocked on the root's handle
     }
-    if (!a3) {
+    if (!skipGlobalScan) {
         TESDataHandler* holder = (TESDataHandler*)(*(char**)&g_pTESDataHandler);  // src: GUESS (low) global object owning the array
         char** cur;  // src: GUESS (medium) array iterator
         if (holder->formArrays[71].size)
@@ -964,7 +964,7 @@ __int64 TESForm::ReleaseRootHandleAndChildren(Opaque_140310d90_a2* a2 /* src: GU
                 if (chainRoot == (__int64)form) {
                     TESObjectCELL* otherHandle = (TESObjectCELL*)other->unk88;  // src: GUESS (medium)
                     if (otherHandle)
-                        sub_1402c1720(otherHandle, a2);
+                        sub_1402c1720(otherHandle, visitor);
                 }
             }
             ++cur;
@@ -2148,11 +2148,11 @@ void TESForm::SetHasSpokenFlag(bool enable) {
 
 // sub_1401e5f50  name: TESForm::SetHavokDeath  // src: FO4_PDB (?SetHavokDeath@TESForm@@QEAAX_N@Z, matched within its source file (tools: small pool), confidence: medium: score 12.1, gap 3.3)
 // sub_1401e5f50: set bit 16 of flags at +0x10 and call vfunc +0x50(this, 1) on change
-void TESForm::SetHavokDeath(bool a2) {
+void TESForm::SetHavokDeath(bool isDead /* src: GUESS (medium) */) {
     SKD_FN(1401e5f50);
     unsigned int flags = this->formFlags;
-    if ((bool)((flags >> 16) & 1) != a2) {
-        this->formFlags = a2 ? (flags | 0x10000u) : (flags & ~0x10000u);
+    if ((bool)((flags >> 16) & 1) != isDead) {
+        this->formFlags = isDead ? (flags | 0x10000u) : (flags & ~0x10000u);
         this->AddChange(1);
     }
 }

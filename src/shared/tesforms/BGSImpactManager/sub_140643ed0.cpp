@@ -15,8 +15,8 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
-extern "C" __int64 sub_140643ed0(Struct_140643ed0_self* a1) {
-    Struct_140643ed0_self* self = a1;
+extern "C" __int64 sub_140643ed0(Struct_140643ed0_self* heapArray /* src: GUESS (high) */) {
+    Struct_140643ed0_self* self = heapArray;
     try {
         if (self->unk00) {
             BSTArrayHeapAllocator_Deallocate(self);

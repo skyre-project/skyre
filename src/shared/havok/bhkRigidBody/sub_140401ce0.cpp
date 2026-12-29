@@ -29,6 +29,7 @@ struct SimdMat {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140401ce0(void* ctx /* src: GUESS (low) */, bhkRigidBody* self /* src: GUESS (high) */) {
     (void)ctx;
     // set flag 0x200 on the object before syncing
@@ -47,23 +48,23 @@ extern "C" void sub_140401ce0(void* ctx /* src: GUESS (low) */, bhkRigidBody* se
             xform.pos[2] = 0.0f;
             SimdMat mat;  // src: GUESS (medium)
             (*(bhkRigidBody_vtbl**)(self))->GetTransform(self, &mat);
-            __m128 r0 = mat.r0;
-            __m128 r1 = mat.r1;
-            xform.m[0] = _mm_cvtss_f32(r0);
-            xform.m[3] = _mm_cvtss_f32(_mm_shuffle_ps(r0, r0, 0x55));
-            xform.m[4] = _mm_cvtss_f32(_mm_shuffle_ps(r1, r1, 0x55));
-            xform.m[1] = _mm_cvtss_f32(r1);
-            xform.m[6] = _mm_cvtss_f32(_mm_shuffle_ps(r0, r0, 0xAA));
-            xform.m[7] = _mm_cvtss_f32(_mm_shuffle_ps(r1, r1, 0xAA));
-            __m128 r2 = mat.r2;
-            __m128 r3 = mat.r3;
-            xform.m[2] = _mm_cvtss_f32(r2);
-            xform.m[5] = _mm_cvtss_f32(_mm_shuffle_ps(r2, r2, 0x55));
-            xform.m[8] = _mm_cvtss_f32(_mm_shuffle_ps(r2, r2, 0xAA));
+            __m128 matRowX = mat.r0;
+            __m128 matRowY = mat.r1;
+            xform.m[0] = _mm_cvtss_f32(matRowX);
+            xform.m[3] = _mm_cvtss_f32(_mm_shuffle_ps(matRowX, matRowX, 0x55));
+            xform.m[4] = _mm_cvtss_f32(_mm_shuffle_ps(matRowY, matRowY, 0x55));
+            xform.m[1] = _mm_cvtss_f32(matRowY);
+            xform.m[6] = _mm_cvtss_f32(_mm_shuffle_ps(matRowX, matRowX, 0xAA));
+            xform.m[7] = _mm_cvtss_f32(_mm_shuffle_ps(matRowY, matRowY, 0xAA));
+            __m128 matRowZ = mat.r2;
+            __m128 matRowT = mat.r3;
+            xform.m[2] = _mm_cvtss_f32(matRowZ);
+            xform.m[5] = _mm_cvtss_f32(_mm_shuffle_ps(matRowZ, matRowZ, 0x55));
+            xform.m[8] = _mm_cvtss_f32(_mm_shuffle_ps(matRowZ, matRowZ, 0xAA));
             float scale = kFloat_69p99125;  // src: GUESS (low)
-            xform.pos[0] = _mm_cvtss_f32(r3) * scale;
-            xform.pos[1] = _mm_cvtss_f32(_mm_shuffle_ps(r3, r3, 0x55)) * scale;
-            xform.pos[2] = _mm_cvtss_f32(_mm_shuffle_ps(r3, r3, 0xAA)) * scale;
+            xform.pos[0] = _mm_cvtss_f32(matRowT) * scale;
+            xform.pos[1] = _mm_cvtss_f32(_mm_shuffle_ps(matRowT, matRowT, 0x55)) * scale;
+            xform.pos[2] = _mm_cvtss_f32(_mm_shuffle_ps(matRowT, matRowT, 0xAA)) * scale;
             bhkNiCollisionObject_SetTransform(target, &xform);
             // clear bit 3 again once the transform is written
             *(unsigned short*)&target->flags &= 0xFFF7u;

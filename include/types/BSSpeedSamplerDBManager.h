@@ -30,7 +30,7 @@ struct BSSpeedSamplerDBManager : public BSISpeedSamplerDB {
     // flat union member was: const BSSpeedSamplerDBManager_vtbl* vtbl;     // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD float QuerySpeedImpl(void** objRef /* src: GUESS (medium) */, int recKey /* src: GUESS (medium) */, float entKey /* src: GUESS (medium) */, float a5 /* src: GUESS (low) */);             // sub_140bdd870
+    SKD_METHOD float QuerySpeedImpl(void** objRef /* src: GUESS (medium) */, int recKey /* src: GUESS (medium) */, float entKey /* src: GUESS (medium) */, float queryValue /* src: GUESS (low) */);             // sub_140bdd870
     SKD_METHOD void* DeletingDtor(unsigned int flag /* src: GUESS (medium) */);       // sub_140bdde60
     SKD_METHOD BSISpeedSamplerDB* Construct();                     // sub_140bdd260
     SKD_METHOD unsigned char LoadSampleData(clib::BSFixedString* key /* src: GUESS (medium) */, long long* outRef /* src: GUESS (medium) */); // sub_140bdd660

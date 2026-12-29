@@ -549,6 +549,7 @@ struct RefHold {
 }
 
 // sub_1404cbce0  name: NavMeshObstacleManager::LinkOpenEdges  // src: GUESS (confidence: medium) (pairs open navmesh edges within 50 units, writes links into both triangles, marks infos dirty)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404cbce0 -- links open navmesh edges across navmeshes: gathers open edges (portal candidates) into scrap
 // arrays, pairs edges whose endpoints lie within 50 units (squared 2500) in XY, writes the edge links into both
 // navmesh triangles, records each linked/unlinked edge in the owner's edge list (+0x210) and marks the owning
@@ -639,17 +640,17 @@ bool NavMeshObstacleManager::LinkOpenEdges() {
         }
     }
 
-    EdgeOut o1, o2, o3, o4;
-    EdgeRec r1, r2;
+    EdgeOut edgeOutFirst, o2, o3, o4;
+    EdgeRec edgeRecord, r2;
     unsigned hashSlot;
 
     // phase 1: pair queue entries with each other, then with unmatched edges
     while (Q.size != 0) {
-        Struct_1404cbce0_qi* q0 = (Struct_1404cbce0_qi*)Q.data;
-        unsigned* first = (unsigned int*)q0->unk00;
-        unsigned short tri0 = q0->unk08;
-        unsigned edge0 = q0->unk10;
-        BSNavmesh* navA = (BSNavmesh*)q0->unk18;
+        Struct_1404cbce0_qi* queueItem = (Struct_1404cbce0_qi*)Q.data;
+        unsigned* first = (unsigned int*)queueItem->unk00;
+        unsigned short tri0 = queueItem->unk08;
+        unsigned edge0 = queueItem->unk10;
+        BSNavmesh* navA = (BSNavmesh*)queueItem->unk18;
         if (navA)
             incRef((char*)navA);
 
@@ -662,11 +663,11 @@ bool NavMeshObstacleManager::LinkOpenEdges() {
             BSNavmesh* navI = (BSNavmesh*)qi->unk18;
             if (navI)
                 incRef((char*)navI);
-            if (navA != navI && edgesClose((char*)navA, tri0, edge0, (char*)navI, triI, edgeI, &o1, &o2, &o3, &o4)) {
-                r1.zero = 0;
-                r1.formID = *pi;
-                r1.tri = triI;
-                linkTri((char*)navA, tri0, edge0, sub_1411df430((char*)navA, &r1));
+            if (navA != navI && edgesClose((char*)navA, tri0, edge0, (char*)navI, triI, edgeI, &edgeOutFirst, &o2, &o3, &o4)) {
+                edgeRecord.zero = 0;
+                edgeRecord.formID = *pi;
+                edgeRecord.tri = triI;
+                linkTri((char*)navA, tri0, edge0, sub_1411df430((char*)navA, &edgeRecord));
                 r2.zero = 0;
                 r2.formID = *first;
                 r2.tri = tri0;
@@ -704,11 +705,11 @@ bool NavMeshObstacleManager::LinkOpenEdges() {
                 } else {
                     BSNavmeshInfo_GetNavMesh((char*)pj, (char**)&navC);
                 }
-                if (navC && edgesClose((char*)navA, tri0, edge0, (char*)navC, triJ, edgeJ, &o1, &o2, &o3, &o4)) {
-                    r1.zero = 0;
-                    r1.formID = *pj;
-                    r1.tri = triJ;
-                    linkTri((char*)navA, tri0, edge0, sub_1411df430((char*)navA, &r1));
+                if (navC && edgesClose((char*)navA, tri0, edge0, (char*)navC, triJ, edgeJ, &edgeOutFirst, &o2, &o3, &o4)) {
+                    edgeRecord.zero = 0;
+                    edgeRecord.formID = *pj;
+                    edgeRecord.tri = triJ;
+                    linkTri((char*)navA, tri0, edge0, sub_1411df430((char*)navA, &edgeRecord));
                     r2.zero = 0;
                     r2.formID = *first;
                     r2.tri = tri0;
@@ -785,11 +786,11 @@ bool NavMeshObstacleManager::LinkOpenEdges() {
                     } else {
                         BSNavmeshInfo_GetNavMesh((char*)pk, (char**)&navK);
                     }
-                    if (navK && edgesClose((char*)navJ, triJ, edgeJ, (char*)navK, triK, edgeK, &o1, &o2, &o3, &o4)) {
-                        r1.zero = 0;
-                        r1.formID = *pk;
-                        r1.tri = triK;
-                        linkTri((char*)navJ, triJ, edgeJ, sub_1411df430((char*)navJ, &r1));
+                    if (navK && edgesClose((char*)navJ, triJ, edgeJ, (char*)navK, triK, edgeK, &edgeOutFirst, &o2, &o3, &o4)) {
+                        edgeRecord.zero = 0;
+                        edgeRecord.formID = *pk;
+                        edgeRecord.tri = triK;
+                        linkTri((char*)navJ, triJ, edgeJ, sub_1411df430((char*)navJ, &edgeRecord));
                         r2.zero = 0;
                         r2.formID = *first;
                         r2.tri = triJ;
@@ -851,6 +852,7 @@ bool NavMeshObstacleManager::LinkOpenEdges() {
 }
 
 // sub_1404cf4a0  name: NavMeshObstacleManager::UpdateObstacleData  // src: LE_MAP (?UpdateObstacleData@NavMeshObstacleManager@@CA_NPAVBSNavmeshObstacleData@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 // static
 bool NavMeshObstacleManager::UpdateObstacleData(BSNavmeshObstacleData* self) {
     SKD_FN(1404cf4a0);
@@ -862,21 +864,21 @@ bool NavMeshObstacleManager::UpdateObstacleData(BSNavmeshObstacleData* self) {
         return false;
 
     const float kScale = 69.99124908447266f;  // src: GUESS (medium) (Havok->game unit factor)
-    const float* r0 = &body->unk170;  // src: GUESS (medium) (rotation row 0)
-    const float* r1 = &body->unk180;  // src: GUESS (medium) (rotation row 1)
-    const float* r2 = &body->unk190;  // src: GUESS (medium) (rotation row 2)
+    const float* rowX = &body->unk170;  // src: GUESS (medium) (rotation row 0)
+    const float* rowY = &body->unk180;  // src: GUESS (medium) (rotation row 1)
+    const float* rowZ = &body->unk190;  // src: GUESS (medium) (rotation row 2)
     const float* tr = &body->unk1A0;  // src: GUESS (medium) (translation)
 
     NiTransformL M;  // src: GUESS (medium) (world transform)
-    M.m[0] = r0[0];
-    M.m[1] = r1[0];
-    M.m[2] = r2[0];
-    M.m[3] = r0[1];
-    M.m[4] = r1[1];
-    M.m[5] = r2[1];
-    M.m[6] = r0[2];
-    M.m[7] = r1[2];
-    M.m[8] = r2[2];
+    M.m[0] = rowX[0];
+    M.m[1] = rowY[0];
+    M.m[2] = rowZ[0];
+    M.m[3] = rowX[1];
+    M.m[4] = rowY[1];
+    M.m[5] = rowZ[1];
+    M.m[6] = rowX[2];
+    M.m[7] = rowY[2];
+    M.m[8] = rowZ[2];
     M.t[0] = tr[0] * kScale;
     M.t[1] = tr[1] * kScale;
     M.t[2] = tr[2] * kScale;
@@ -1093,11 +1095,12 @@ int NavMeshObstacleManager::RemoveColObjHelper(bhkRefObject* outPtr /* src: GUES
 }
 
 // sub_1404d0e00  name: NavMeshObstacleManager::CheckTasks  // src: FO4_PDB (order: between 1404cf1e0 and 1404d1160; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 547, here 706)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Iterates neighboring grid cells and processes cell reference attachments.
 void NavMeshObstacleManager::CheckTasks() {
     SKD_FN(1404d0e00);
-    Struct_1404d0e00_a1* a1 = (Struct_1404d0e00_a1*)this;
-    BSTHashMap_ForEach((char*)&a1->unk10, (int (*)(unsigned int, unsigned int*))Return1_d1530);
+    Struct_1404d0e00_a1* manager = (Struct_1404d0e00_a1*)this;
+    BSTHashMap_ForEach((char*)&manager->unk10, (int (*)(unsigned int, unsigned int*))Return1_d1530);
 
     int x_out;
     int y_out;

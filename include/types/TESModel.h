@@ -62,7 +62,7 @@ struct TESModel : public BaseFormComponent {
     SKD_METHOD void* CopyComponent_1401eacb0(BaseFormComponent* rhs); // sub_1401eacb0
     SKD_METHOD void LoadModelChunk(TESFile* rec /* src: GUESS (medium) (record being loaded) */); // sub_1401eade0
     SKD_METHOD void QueueChildData(QueuedReference* ref /* src: GUESS (medium) */, int arg /* src: GUESS (low) */);         // sub_1401eb580
-    SKD_METHOD void* DeletingDtor(unsigned int a2);       // sub_1401ec350
+    SKD_METHOD void* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1401ec350
     SKD_METHOD void AddOrUpdateSubstitution(const char* name /* src: GUESS (medium) */, int key /* src: GUESS (medium) */, unsigned long long value /* src: GUESS (medium) */); // sub_1401ed4e0
     SKD_METHOD void Destruct();                         // sub_1401ea9e0
     SKD_METHOD int GetDistantModelName(char* apModelName /* name src: FO4_PDB */); // sub_1401ead70
@@ -70,7 +70,7 @@ struct TESModel : public BaseFormComponent {
     static SKD_METHOD long long GetModelLength(TESForm* self); // sub_1401eb370
     static SKD_METHOD const char* GetModel(TESForm* self_1401eb3f0);           // sub_1401eb3f0
     SKD_METHOD char* GetModel_140146780();              // sub_140146780
-    SKD_METHOD unsigned long long QueueTextures(BSAutoQueuedResourceCollection* slot /* src: GUESS (medium) */, int a3 /* src: GUESS (low) */); // sub_1401eb7e0
+    SKD_METHOD unsigned long long QueueTextures(BSAutoQueuedResourceCollection* slot /* src: GUESS (medium) */, int readLevel /* src: GUESS (low) */); // sub_1401eb7e0
     static SKD_METHOD long long LoadModelChildDataChunkIntoArrays(void* entries__p, unsigned short* entryCount /* src: GUESS (high) */, void* valueBlock__p, void* valueCount__p, TESFile* file /* src: GUESS (low) */); // sub_1401eaf50
 };
 

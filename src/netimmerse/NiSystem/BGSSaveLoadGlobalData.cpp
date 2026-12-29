@@ -792,6 +792,7 @@ unsigned int BGSSaveLoadGlobalData::SaveGlobalDataRange(NiFile* stream /* src: G
 }
 
 // sub_14061b9a0  name: BGSSaveLoadGlobalData::SaveGlobalData  // src: LE_MAP (?SaveGlobalData@BGSSaveLoadGlobalData@@SA_NIPAVBGSSaveGameBuffer@@@Z, matched by call graph: the one unmatched caller of a matched callee)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14061b9a0: BGSSaveLoadManager::SaveGlobalData
 // static
 bool BGSSaveLoadGlobalData::SaveGlobalData(unsigned int auiGlobalDataType /* name src: FO4_PDB */, BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */) {
@@ -863,12 +864,12 @@ bool BGSSaveLoadGlobalData::SaveGlobalData(unsigned int auiGlobalDataType /* nam
                 if (item && (item[0x24] & 1) == 0) {
                     Struct_14061b9a0_info* info = (Struct_14061b9a0_info*)(*(char* (**)(char*))(*(char**)item + 0x138))(item);  // src: GUESS (low)
                     if (info) {
-                        float f1 = info->unk14;  // src: GUESS (low)
-                        WriteData((char*)apSaveGameBuffer, &f1, 4, 4, 0);
-                        float f2 = g_Main_OnIdle_float - info->unk20;  // src: GUESS (low)
-                        WriteData((char*)apSaveGameBuffer, &f2, 4, 4, 0);
-                        unsigned int u3 = info->unk24;  // src: GUESS (low)
-                        WriteData((char*)apSaveGameBuffer, &u3, 4, 4, 0);
+                        float strength = info->unk14;  // src: GUESS (low)
+                        WriteData((char*)apSaveGameBuffer, &strength, 4, 4, 0);
+                        float elapsed = g_Main_OnIdle_float - info->unk20;  // src: GUESS (low)
+                        WriteData((char*)apSaveGameBuffer, &elapsed, 4, 4, 0);
+                        unsigned int modifierFlags = info->unk24;  // src: GUESS (low)
+                        WriteData((char*)apSaveGameBuffer, &modifierFlags, 4, 4, 0);
                         WriteForm((char*)apSaveGameBuffer, info->unk28, 0);
                         ++count;
                     }

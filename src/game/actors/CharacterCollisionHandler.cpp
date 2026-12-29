@@ -90,63 +90,64 @@ static_assert(__builtin_offsetof(Derived2, flag) == 0xA, "Derived2 layout");
 }
 
 // sub_1407931d0  name: CharacterCollisionHandler::HandleCharacterCollision  // src: LE_MAP (?HandleCharacterCollision@CharacterCollisionHandler@@UAEXAAVbhkCharacterController@@0@Z, matched by vtable slot 0x1 of CharacterCollisionHandler)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Refcount-guarded dispatch: resolves two objects via vtbl+0x80, validates flags, allocates and invokes vtbl+0x10 with a ref-counted result.
 void CharacterCollisionHandler::ProcessCollisionPair(bhkCharacterController* arFirstController /* name src: FO4_PDB */, bhkCharacterController* arSecondController /* name src: FO4_PDB */) {
     SKD_FN(1407931d0);
-    hkpWorldObject* v4;  // src: GUESS (confidence: low) (read off the code: v4 -> hkpWorldObject)
-    hkpWorldObject* v6;
+    hkpWorldObject* firstBody;  // src: GUESS (confidence: low) (read off the code: firstBody -> hkpWorldObject)
+    hkpWorldObject* secondBody;
     Character* firstObj;  // src: GUESS (low)
     TESForm* secondObj;  // src: GUESS (low)
-    Struct_1407931d0_v8* v8 = 0;
+    Struct_1407931d0_v8* collisionMsg = 0;
     Character* firstActor = 0;  // src: GUESS (low)
     Actor* secondActor = 0;  // src: GUESS (low)
     char* handlerObj;  // src: GUESS (low)
     char* allocated;  // src: GUESS (low)
-    Struct_1407931d0_v12* v12;
+    Struct_1407931d0_v12* moveCtrl;
     volatile long* resultRef;  // src: GUESS (medium)
-    unsigned v19;
-    // splitlocal_fix: retail stack record rsp+0x20..0x38 {v17 +0x0, v18 +0x10} as ONE object (were separate locals)
+    unsigned actorHandleOut;
+    // splitlocal_fix: retail stack record rsp+0x20..0x38 {postedMsgs +0x0, postedMsgPtr +0x10} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v17[0x0 + 0x20];
     using slf_v17_t0 = char* [2];
-    slf_v17_t0& v17 = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v17_t0) <= 0x10, "splitlocal_fix: v17 overruns its retail slot");
+    slf_v17_t0& postedMsgs = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v17_t0) <= 0x10, "splitlocal_fix: postedMsgs overruns its retail slot");
     using slf_v17_t1 = char*;
-    slf_v17_t1& v18 = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x0 + 0x10);
-    static_assert(sizeof(slf_v17_t1) <= 0x8, "splitlocal_fix: v18 overruns its retail slot");
-    v17[1] = (char*)0xFFFFFFFFFFFFFFFEull;
+    slf_v17_t1& postedMsgPtr = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x0 + 0x10);
+    static_assert(sizeof(slf_v17_t1) <= 0x8, "splitlocal_fix: postedMsgPtr overruns its retail slot");
+    postedMsgs[1] = (char*)0xFFFFFFFFFFFFFFFEull;
     if (this->sendMessages) {
-        v4 = arFirstController->GetBodyImpl();
-        firstObj = (Character*)hkpWorldObject_GetProperty_668a0(0x3E8, v4);
-        v6 = arSecondController->GetBodyImpl();
-        secondObj = (TESForm*)hkpWorldObject_GetProperty_668a0(0x3E8, v6);
+        firstBody = arFirstController->GetBodyImpl();
+        firstObj = (Character*)hkpWorldObject_GetProperty_668a0(0x3E8, firstBody);
+        secondBody = arSecondController->GetBodyImpl();
+        secondObj = (TESForm*)hkpWorldObject_GetProperty_668a0(0x3E8, secondBody);
         if (firstObj && (char)firstObj->formType == 0x3E) firstActor = firstObj;
         if (secondObj && (char)secondObj->formType == 0x3E) secondActor = (Actor*)secondObj;
         if (firstActor && secondActor && !Actor_GetDesiredProcessLevel(secondActor)) {
             unsigned flags = secondActor->boolBits;  // src: GUESS (low)
             if ((flags & 0x200) == 0 && (secondActor->formFlags & 0x200000) == 0 && (flags & 2) != 0 && secondActor->currentProcess) {
-                v12 = (Struct_1407931d0_v12*)*(char**)Actor_QMovementControllerNPC((char*)secondActor);
-                resultRef = (volatile long*)v12;
-                if (v12) _InterlockedIncrement((volatile long*)&v12->unk08);
+                moveCtrl = (Struct_1407931d0_v12*)*(char**)Actor_QMovementControllerNPC((char*)secondActor);
+                resultRef = (volatile long*)moveCtrl;
+                if (moveCtrl) _InterlockedIncrement((volatile long*)&moveCtrl->unk08);
                 if (resultRef) {
                     handlerObj = (char*)((IMovementControllerRegisterInterface*)resultRef)->GetInterface_3(IMovementMessageInterface_TypeString);
                     if (handlerObj) {
                         if (MemoryManager_Instance_uiinitFence != 2)
                             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                         allocated = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
-                        v18 = allocated;
+                        postedMsgPtr = allocated;
                         if (allocated) {
-                            unsigned* v15u = ((Actor*)firstActor)->GetActorHandle(&v19);
-                            v8 = (Struct_1407931d0_v8*)MovementMessageActorCollision_ctor(allocated, (char*)v15u);
+                            unsigned* v15u = ((Actor*)firstActor)->GetActorHandle(&actorHandleOut);
+                            collisionMsg = (Struct_1407931d0_v8*)MovementMessageActorCollision_ctor(allocated, (char*)v15u);
                         }
-                        v18 = (char*)v8;
-                        if (v8) _InterlockedIncrement((volatile long*)&v8->unk08);
-                        v17[0] = (char*)v8;
-                        if (v8) _InterlockedIncrement((volatile long*)&v8->unk08);
-                        ((IMovementMessageInterface*)handlerObj)->PostMessage(v17);
-                        if (v17[0] && _InterlockedExchangeAdd((volatile long*)&((Struct_1407931d0_v17*)v17[0])->unk08[0], -1) == 1)
-                            ((PolymorphicObject*)v17[0])->DeletingDtor(1);
-                        if (v8 && _InterlockedExchangeAdd((volatile long*)&v8->unk08, -1) == 1)
-                            ((PolymorphicObject*)v8)->DeletingDtor(1);
+                        postedMsgPtr = (char*)collisionMsg;
+                        if (collisionMsg) _InterlockedIncrement((volatile long*)&collisionMsg->unk08);
+                        postedMsgs[0] = (char*)collisionMsg;
+                        if (collisionMsg) _InterlockedIncrement((volatile long*)&collisionMsg->unk08);
+                        ((IMovementMessageInterface*)handlerObj)->PostMessage(postedMsgs);
+                        if (postedMsgs[0] && _InterlockedExchangeAdd((volatile long*)&((Struct_1407931d0_v17*)postedMsgs[0])->unk08[0], -1) == 1)
+                            ((PolymorphicObject*)postedMsgs[0])->DeletingDtor(1);
+                        if (collisionMsg && _InterlockedExchangeAdd((volatile long*)&collisionMsg->unk08, -1) == 1)
+                            ((PolymorphicObject*)collisionMsg)->DeletingDtor(1);
                     }
                 }
                 if (resultRef) {

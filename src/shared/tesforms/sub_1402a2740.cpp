@@ -44,6 +44,7 @@ extern "C" TES* DAT_1432303b8;
 extern "C" char DAT_1420b3730;
 extern "C" void* DAT_1421a05e0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned short* sub_1402a2740(Opaque_1402a2740_unused* unused /* src: GUESS (high) */, Struct_1402a2740_req* req /* src: GUESS (low) (grid x/y at +0x10/+0x14, loaded cell in [1]) */) {
     unsigned short* outObj;  // src: GUESS (medium)
     (void)unused;
@@ -72,14 +73,14 @@ extern "C" unsigned short* sub_1402a2740(Opaque_1402a2740_unused* unused /* src:
         if (!((char*)cell)[0x45]) {
             TESObjectLAND* landData = cell->GetLand();  // src: GUESS (medium)
             float v14_s[2];  // src: GUESS (medium) sub_1402b0850 writes {value, -FLT_MAX @+4}
-            float& v14 = v14_s[0];  // src: GUESS (medium) height bound
+            float& minHeight = v14_s[0];  // src: GUESS (medium) height bound
             landData->GetMinMaxLandHeight((char*)v14_s);
             float height = TESObjectCELL_GetExteriorWaterHeight((TESObjectCELL*)req->unk08);  // src: GUESS (low)
             Struct_1402a2740_cellB* cellB = (Struct_1402a2740_cellB*)req->unk08;  // src: GUESS (medium)
             unsigned short flags = cellB->unk40;  // src: GUESS (medium)
             unsigned short clearedFlags = flags & 0xFFFD;  // src: GUESS (low)
             unsigned short newFlags = flags | 2;  // src: GUESS (low)
-            if (height <= v14) newFlags = clearedFlags;
+            if (height <= minHeight) newFlags = clearedFlags;
             cellB->unk40 = newFlags;
             if (bUseWater_Water) {
                 TESObjectCELL* cellRef = (TESObjectCELL*)(req->unk08);  // src: GUESS (medium)

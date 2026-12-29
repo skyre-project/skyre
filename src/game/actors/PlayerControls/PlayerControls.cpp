@@ -796,15 +796,15 @@ BSEventNotifyControl PlayerControls::ProcessEvent(char* ctx /* src: GUESS (low) 
     return BSEventNotifyControl::kContinue;
 }
 
-// sub_1407af3e0  name: PlayerControls::UpdateHandlerList  // src: GUESS (confidence: medium) (Dual-mode: appends a record to +0x88 or removes a2 from handler arrays at +0x58/+0x70; callers are S)
-// sub_1407af3e0: remove/insert helper over three BSTArrays. If a1[0xa0] is set, appends the 16-byte record (a2, flag)
-// to the array at +0x88 via the allocator functor; otherwise removes a2 from the pointer arrays at +0x58 and +0x70.
-void* PlayerControls::UpdateHandlerList(char* a2 /* src: GUESS (medium) handler pointer being removed or appended */) {
+// sub_1407af3e0  name: PlayerControls::UpdateHandlerList  // src: GUESS (confidence: medium) (Dual-mode: appends a record to +0x88 or removes inputHandler from handler arrays at +0x58/+0x70; callers are S)
+// sub_1407af3e0: remove/insert helper over three BSTArrays. If a1[0xa0] is set, appends the 16-byte record (inputHandler, flag)
+// to the array at +0x88 via the allocator functor; otherwise removes inputHandler from the pointer arrays at +0x58 and +0x70.
+void* PlayerControls::UpdateHandlerList(char* inputHandler /* src: GUESS (medium) handler pointer being removed or appended */) {
     SKD_FN(1407af3e0);
     PlayerControls* const self_ = this;
     void* result = 0;
     if (!this->isHandlerListLocked[0]) {
-        unsigned handlerMatch = 0xFFFFFFFFu;  // src: GUESS (medium) index of a2 in handlers, or -1
+        unsigned handlerMatch = 0xFFFFFFFFu;  // src: GUESS (medium) index of inputHandler in handlers, or -1
         unsigned handlerCount = self_->handlers.size;  // src: GUESS (high) count of handlers
         unsigned heldIdx = 0;  // src: GUESS (medium) scan index for heldStateHandlers
         unsigned scanIdx = 0;  // src: GUESS (medium) scan index for handlers
@@ -814,10 +814,10 @@ void* PlayerControls::UpdateHandlerList(char* a2 /* src: GUESS (medium) handler 
             u64 scanIdx64 = scanIdx++;  // src: GUESS (low) widened scan index
             result = self_->handlers.data;
             handlerMatch = prevScanIdx;
-            if (((unsigned long long*)result)[scanIdx64] != (unsigned long long)a2)
+            if (((unsigned long long*)result)[scanIdx64] != (unsigned long long)inputHandler)
                 handlerMatch = 0xFFFFFFFFu;
         }
-        unsigned heldMatch = 0xFFFFFFFFu;  // src: GUESS (medium) index of a2 in heldStateHandlers, or -1
+        unsigned heldMatch = 0xFFFFFFFFu;  // src: GUESS (medium) index of inputHandler in heldStateHandlers, or -1
         unsigned heldCount = self_->heldStateHandlers.size;  // src: GUESS (high) count of heldStateHandlers
         if (heldCount) {
             do {
@@ -826,7 +826,7 @@ void* PlayerControls::UpdateHandlerList(char* a2 /* src: GUESS (medium) handler 
                 u64 heldIdx64 = heldIdx++;  // src: GUESS (low) widened held scan index
                 result = self_->heldStateHandlers.data;
                 heldMatch = prevHeldIdx;
-                if (((unsigned long long*)result)[heldIdx64] != (unsigned long long)a2)
+                if (((unsigned long long*)result)[heldIdx64] != (unsigned long long)inputHandler)
                     heldMatch = 0xFFFFFFFFu;
             } while (heldIdx < heldCount);
         }
@@ -844,9 +844,9 @@ void* PlayerControls::UpdateHandlerList(char* a2 /* src: GUESS (medium) handler 
         }
 
     } else {
-        a2[8] = 0;
+        inputHandler[8] = 0;
         char record[16];  // src: GUESS (medium) 16-byte record: handler pointer plus flag
-        *(char**)record = a2;
+        *(char**)record = inputHandler;
         record[9] = 0;
         AllocFunctor allocator((char*)&this->pendingHandlerChanges);  // src: GUESS (medium) allocator over the array at +0x88
         unsigned allocIdx = BSTArrayBase_AddUninitialized(&this->pendingHandlerChanges.size, (IAllocatorFunctor*)&allocator,  // src: GUESS (low)
@@ -893,11 +893,11 @@ void PlayerControls::UnregisterHandlers() {
 }
 
 // sub_1407b1c40  name: PlayerControls::~PlayerControls  // src: COMMONLIB (vtable slot 0x0: ~PlayerControls() override = default)
-// sub_1407b1c40: run base cleanup on this; if (a2&1) call sub_1415a743c(this,0x1e0); return this
-PlayerControls* PlayerControls::DeletingDtor(unsigned int a2) {
+// sub_1407b1c40: run base cleanup on this; if (deleteFlags&1) call sub_1415a743c(this,0x1e0); return this
+PlayerControls* PlayerControls::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1407b1c40);
     this->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x1e0);
     return this;
 }
@@ -972,6 +972,7 @@ char PlayerControls::ResetCastingState() {
 }
 
 // sub_1407af240  name: PlayerControls::RegisterHandler  // src: LE_MAP (?RegisterHandler@PlayerControls@@QAEXPAVPlayerInputHandler@@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407af240: conditional insert of a pointer into up to three BSTArrays on a1 (record-array variant when a1[0xa0] is set).
 void PlayerControls::RegisterHandler(PlayerInputHandler* item /* src: GUESS (medium) */, bool addToSecond /* src: GUESS (medium) */) {
     SKD_FN(1407af240);
@@ -1012,11 +1013,11 @@ void PlayerControls::RegisterHandler(PlayerInputHandler* item /* src: GUESS (med
                 } while (j < count2);
             }
             if (foundIdx2 == 0xFFFFFFFF) {
-                Functor f2;
-                f2.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-                f2.arr = secondary;
-                unsigned k2 = BSTArrayBase_AddUninitialized(&secondary->size, (IAllocatorFunctor*)&f2, secondary->cap, 8);  // src: GUESS (low)
-                secondary->data[k2] = item;
+                Functor secondaryFunctor;
+                secondaryFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+                secondaryFunctor.arr = secondary;
+                unsigned insertIndex = BSTArrayBase_AddUninitialized(&secondary->size, (IAllocatorFunctor*)&secondaryFunctor, secondary->cap, 8);  // src: GUESS (low)
+                secondary->data[insertIndex] = item;
             }
         }
     } else {
@@ -1169,6 +1170,7 @@ char PlayerControls::QIsRunning() {
 }
 
 // sub_1407ae280  name: PlayerControls::GetLerpGraphValue  // src: LE_MAP (?GetLerpGraphValue@PlayerControls@@QBEMW4LERP_GRAPH@1@M@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407ae280: piecewise-linear interpolation of float pairs at this+0xA4/0xA8 (or 0xF8/0xFC when flag set) at x.
 float PlayerControls::GetLerpGraphValue(int useAltPairs /* src: GUESS (medium) */, float x /* src: GUESS (medium) */) {
     SKD_FN(1407ae280);
@@ -1187,38 +1189,38 @@ float PlayerControls::GetLerpGraphValue(int useAltPairs /* src: GUESS (medium) *
         s64 remaining = blocks;  // src: GUESS (medium)
         idx = 4 * blocks;
         do {
-            float lo0 = p[-2];  // src: GUESS (medium)
-            if (xval >= lo0) {
+            float lowPrev = p[-2];  // src: GUESS (medium)
+            if (xval >= lowPrev) {
                 s64 prevIdx = k - 1;  // src: GUESS (medium)
-                float hi0 = ((Struct_1407ae280_pairs_el*)pairs)[prevIdx].unk00;  // src: GUESS (medium)
-                if (xval <= hi0) {
+                float highPrev = ((Struct_1407ae280_pairs_el*)pairs)[prevIdx].unk00;  // src: GUESS (medium)
+                if (xval <= highPrev) {
                     result = xval;
-                    result = (float)((float)((float)(xval - lo0) / (float)(hi0 - lo0)) * (float)(((Struct_1407ae280_pairs_el*)pairs)[prevIdx].unk04 - p[-1])) + p[-1];
+                    result = (float)((float)((float)(xval - lowPrev) / (float)(highPrev - lowPrev)) * (float)(((Struct_1407ae280_pairs_el*)pairs)[prevIdx].unk04 - p[-1])) + p[-1];
                 }
             }
             if (xval >= *p) {
-                float hi1 = ((Struct_1407ae280_pairs_el*)pairs)[k].unk00;  // src: GUESS (medium)
-                if (xval <= hi1) {
+                float highCur = ((Struct_1407ae280_pairs_el*)pairs)[k].unk00;  // src: GUESS (medium)
+                if (xval <= highCur) {
                     result = xval;
-                    result = (float)((float)((float)(xval - *p) / (float)(hi1 - *p)) * (float)(((Struct_1407ae280_pairs_el*)pairs)[k].unk04 - p[1])) + p[1];
+                    result = (float)((float)((float)(xval - *p) / (float)(highCur - *p)) * (float)(((Struct_1407ae280_pairs_el*)pairs)[k].unk04 - p[1])) + p[1];
                 }
             }
-            float lo2 = p[2];  // src: GUESS (medium)
-            if (xval >= lo2) {
+            float lowNext = p[2];  // src: GUESS (medium)
+            if (xval >= lowNext) {
                 s64 nextIdx = k + 1;  // src: GUESS (medium)
-                float hi2 = ((Struct_1407ae280_pairs_el*)pairs)[nextIdx].unk00;  // src: GUESS (medium)
-                if (xval <= hi2) {
+                float highNext = ((Struct_1407ae280_pairs_el*)pairs)[nextIdx].unk00;  // src: GUESS (medium)
+                if (xval <= highNext) {
                     result = xval;
-                    result = (float)((float)((float)(xval - lo2) / (float)(hi2 - lo2)) * (float)(((Struct_1407ae280_pairs_el*)pairs)[nextIdx].unk04 - p[3])) + p[3];
+                    result = (float)((float)((float)(xval - lowNext) / (float)(highNext - lowNext)) * (float)(((Struct_1407ae280_pairs_el*)pairs)[nextIdx].unk04 - p[3])) + p[3];
                 }
             }
-            float lo3 = p[4];  // src: GUESS (medium)
-            if (xval >= lo3) {
+            float lowFar = p[4];  // src: GUESS (medium)
+            if (xval >= lowFar) {
                 s64 nextIdx2 = k + 2;  // src: GUESS (medium)
-                float hi3 = ((Struct_1407ae280_pairs_el*)pairs)[nextIdx2].unk00;  // src: GUESS (medium)
-                if (xval <= hi3) {
+                float highFar = ((Struct_1407ae280_pairs_el*)pairs)[nextIdx2].unk00;  // src: GUESS (medium)
+                if (xval <= highFar) {
                     result = xval;
-                    result = (float)((float)((float)(xval - lo3) / (float)(hi3 - lo3)) * (float)(((Struct_1407ae280_pairs_el*)pairs)[nextIdx2].unk04 - p[5])) + p[5];
+                    result = (float)((float)((float)(xval - lowFar) / (float)(highFar - lowFar)) * (float)(((Struct_1407ae280_pairs_el*)pairs)[nextIdx2].unk04 - p[5])) + p[5];
                 }
             }
             p += 8;
@@ -1313,8 +1315,8 @@ bool PlayerControls::ShouldProcessPlayerInput() {
 }
 
 // sub_1407b0130  name: PlayerControls::NotifyHandlers  // src: LE_MAP (?NotifyHandlers@PlayerControls@@IAEXPBVInputEvent@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1407b0130: dispatches event a2 across active handlers at +0x58 by type *(int*)(a2+0xC)
-void PlayerControls::NotifyHandlers(InputEvent* a2) {
+// sub_1407b0130: dispatches event inputEvent across active handlers at +0x58 by type *(int*)(inputEvent+0xC)
+void PlayerControls::NotifyHandlers(InputEvent* inputEvent /* src: GUESS (high) */) {
     SKD_FN(1407b0130);
     TagScope tag(0x69);
     this->isHandlerListLocked[0] = 1;
@@ -1327,28 +1329,28 @@ void PlayerControls::NotifyHandlers(InputEvent* a2) {
         Handler* h = *it;
         if (!h->active)
             continue;
-        if (!((PlayerInputHandler*)h)->CanProcess(a2))
+        if (!((PlayerInputHandler*)h)->CanProcess(inputEvent))
             continue;
 
-        switch ((int)a2->eventType) {
+        switch ((int)inputEvent->eventType) {
         case 0:
-            ((PlayerInputHandler*)h)->ProcessButton((ButtonEvent*)a2, ctx);
+            ((PlayerInputHandler*)h)->ProcessButton((ButtonEvent*)inputEvent, ctx);
             if (list2->find(h) != 0xFFFFFFFFu) {
-                ((HeldStateHandler*)h)->UpdateHeldStateActive_7((ButtonEvent*)a2);
+                ((HeldStateHandler*)h)->UpdateHeldStateActive_7((ButtonEvent*)inputEvent);
                 h->flag11 = 0;
             }
             break;
         case 1:
-            ((void (*)(void*, void*, void*))(*(const PlayerInputHandler_vtbl**)h)->ProcessMouseMove)(h, a2, ctx);
+            ((void (*)(void*, void*, void*))(*(const PlayerInputHandler_vtbl**)h)->ProcessMouseMove)(h, inputEvent, ctx);
             break;
         case 3:
-            ((void (*)(void*, void*, void*))(*(const PlayerInputHandler_vtbl**)h)->ProcessThumbstick)(h, a2, ctx);  // class: RECORDED (memory, call not seen)
+            ((void (*)(void*, void*, void*))(*(const PlayerInputHandler_vtbl**)h)->ProcessThumbstick)(h, inputEvent, ctx);  // class: RECORDED (memory, call not seen)
             break;
         case 6:
-            ((void (*)(void*, void*, void*))(*(const PlayerInputHandler_vtbl**)h)->ProcessSixaxis)(h, a2, ctx);  // class: RECORDED (memory, call not seen)
+            ((void (*)(void*, void*, void*))(*(const PlayerInputHandler_vtbl**)h)->ProcessSixaxis)(h, inputEvent, ctx);  // class: RECORDED (memory, call not seen)
             break;
         case 7:
-            ((void (*)(void*, void*, void*))(*(const PlayerInputHandler_vtbl**)h)->ProcessMotionGesture)(h, a2, ctx);  // class: RECORDED (memory, call not seen)
+            ((void (*)(void*, void*, void*))(*(const PlayerInputHandler_vtbl**)h)->ProcessMotionGesture)(h, inputEvent, ctx);  // class: RECORDED (memory, call not seen)
             break;
         default:
             break;

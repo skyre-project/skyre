@@ -17,6 +17,7 @@ struct Point2 {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_141566070(const float* sphere /* src: GUESS (high) */,
                               Point2* screenPos /* src: GUESS (high) */,
                               float* screenRadius /* src: GUESS (high) */) {
@@ -59,10 +60,10 @@ extern "C" bool sub_141566070(const float* sphere /* src: GUESS (high) */,
     if ((ndcX < -1.0f || ndcX > 1.0f || ndcY < -1.0f || ndcY > 1.0f) && behind) {
         *screenRadius = 0.30000001f;
     } else {
-        float z2 = z + sphere[3];  // src: GUESS (medium)
-        float invW2 = 1.0f / ((z2 * r3z) + w_xy + r3w);  // src: GUESS (medium)
-        float ndcY2 = ((z2 * r1z) + y_xy + r1w) * invW2;  // src: GUESS (medium)
-        float ndcX2 = ((z2 * r0z) + x_xy + r0w) * invW2;  // src: GUESS (medium)
+        float farZ = z + sphere[3];  // src: GUESS (medium)
+        float invW2 = 1.0f / ((farZ * r3z) + w_xy + r3w);  // src: GUESS (medium)
+        float ndcY2 = ((farZ * r1z) + y_xy + r1w) * invW2;  // src: GUESS (medium)
+        float ndcX2 = ((farZ * r0z) + x_xy + r0w) * invW2;  // src: GUESS (medium)
         float dy = (1.0f - ndcY) - (1.0f - ndcY2);  // src: GUESS (medium)
         float dx = ndcX - ndcX2;  // src: GUESS (medium)
         float distSq = (dy * dy) + (dx * dx);  // src: GUESS (medium)

@@ -91,13 +91,14 @@ void CombatPathT_FlyingAttack_None::LoadGame_1408ec2b0(BGSLoadGameBuffer* contex
         CombatPath_Queue((CombatPath*)this);
 }
 // sub_1408ec330  name: CombatPathT<CombatPathRequestFlyingAttack,CombatPathDestinationNone>::QueueRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0xa of CombatPath; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 unsigned int CombatPathT_FlyingAttack_None::RequestPath() {
     SKD_FN(1408ec330);
     BSPathingRequest* target = (BSPathingRequest*)(((Struct_1408ec330_unk38*)this->request)->unk118);  // src: GUESS (medium) (ref at [0x38]->[0x118])
     Hold3 g3((char*)target);  // src: GUESS (medium) (RAII hold on target)
     BSPathingRequest_CopyTo((long long)this->request, target);
-    Hold7 g7((char*)target);  // src: GUESS (medium) (RAII hold on target)
-    unsigned char result = CombatPathManager_QueueRequest((long long)CombatPathManager_pInstance, (long long)this, (Struct_1408dc9d0*)&g7.p);  // src: GUESS (low) (return flag)
+    Hold7 holdGuard((char*)target);  // src: GUESS (medium) (RAII hold on target)
+    unsigned char result = CombatPathManager_QueueRequest((long long)CombatPathManager_pInstance, (long long)this, (Struct_1408dc9d0*)&holdGuard.p);  // src: GUESS (low) (return flag)
     return (unsigned int)(unsigned char)(result);
 }
 // sub_1408ec400  name: CombatPathT<CombatPathRequestFlyingAttack,CombatPathDestinationNone>::CreateRequest  // src: LE_MAP (?CreateRequest@?$CombatPathT@VCombatPathRequestFlyingAttack@@VCombatPathDestinationNone@@@@MAEPAVCombatPathingRequest@@XZ, matched by vtable slot 0xb of ?$CombatPathT@VCombatPathRequestFlyingAttack@@VCombatPathDestinationNone@@)

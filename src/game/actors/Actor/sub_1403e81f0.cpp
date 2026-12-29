@@ -28,8 +28,8 @@ struct PtrArray {
 };
 }  // namespace
 
-extern "C" void sub_1403e81f0(Struct_1403e81f0_a1* a1, Opaque_1403e81f0_a2* a2) {
-    PtrArray* arr = (PtrArray*)&a1->unk410;
+extern "C" void sub_1403e81f0(Struct_1403e81f0_a1* listOwner /* src: GUESS (medium) */, Opaque_1403e81f0_a2* entry /* src: GUESS (medium) */) {
+    PtrArray* arr = (PtrArray*)&listOwner->unk410;
     uint32_t n = arr->size;
     uint32_t i = 0;
     uint32_t idx = 0xFFFFFFFF;
@@ -39,7 +39,7 @@ extern "C" void sub_1403e81f0(Struct_1403e81f0_a1* a1, Opaque_1403e81f0_a2* a2) 
         if (idx != 0xFFFFFFFF)
             break;
         idx = i;
-        if (arr->data[i] != a2)
+        if (arr->data[i] != entry)
             idx = 0xFFFFFFFF;
         ++i;
     } while (i < n);

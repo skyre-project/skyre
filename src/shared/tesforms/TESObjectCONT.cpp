@@ -621,17 +621,19 @@ bool TESObjectCONT::CanActivate(TESObjectREFR* refr /* src: GUESS (high) */, Act
 }
 
 // sub_140282354  name: TESObjectCONT::~TESObjectCONT`adjustor{160}'  // src: COMMONLIB (vtable slot 0x0: ~BGSDestructibleObjectForm() override)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140282354: adjustor thunk (-0xA0) to sub_140282370
-TESObjectCONT* TESObjectCONT::DeletingDtor_140282354(char a2) {
+TESObjectCONT* TESObjectCONT::DeletingDtor_140282354(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140282354);
-    Opaque_140282354_a1* a1 = (Opaque_140282354_a1*)this;
-    return TESObjectCONT_dtor_82370((TESObjectCONT*)((char*)a1 - 0xA0), a2);
+    Opaque_140282354_a1* subobject = (Opaque_140282354_a1*)this;
+    return TESObjectCONT_dtor_82370((TESObjectCONT*)((char*)subobject - 0xA0), deleteFlags);
 }
 
 // sub_140282360  name: TESObjectCONT::~TESObjectCONT`adjustor{176}'  // src: COMMONLIB (vtable slot 0x0: virtual ~BGSOpenCloseForm())
+// locals: src: GUESS (confidence: high) (named from their use)
 // Adjustor thunk to sub_140282370 (-0xb0)
-TESObjectCONT* TESObjectCONT::DeletingDtor_140282360(char a2) {
+TESObjectCONT* TESObjectCONT::DeletingDtor_140282360(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140282360);
-    Opaque_140282360_a1* a1 = (Opaque_140282360_a1*)this;
-    return TESObjectCONT_dtor_82370((TESObjectCONT*)((char*)a1 - 0xB0), a2);
+    Opaque_140282360_a1* subobject = (Opaque_140282360_a1*)this;
+    return TESObjectCONT_dtor_82370((TESObjectCONT*)((char*)subobject - 0xB0), deleteFlags);
 }

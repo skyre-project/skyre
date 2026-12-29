@@ -70,6 +70,7 @@ struct V23 {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned char sub_141235580(char* ctx /* src: GUESS (low) */, char** visitor /* src: GUESS (low) */, void* extra /* src: GUESS (low) */) {
     // ONE retail object at rsp0-0x108: the 0x58 path object (ctor sub_1411d25d0 writes the BSFixedString at +0x58) + that 0x18 string block
     struct {
@@ -77,9 +78,9 @@ extern "C" unsigned char sub_141235580(char* ctx /* src: GUESS (low) */, char** 
         V23 b;
     } pathObj;
     static_assert(sizeof(V22) == 0x58, "V23 sits at retail +0x58");
-    V22& v22 = pathObj.a;
-    V23& v23 = pathObj.b;
-    V24 v24;
+    V22& pathRecord = pathObj.a;
+    V23& stringBlock = pathObj.b;
+    V24 result;
     unsigned char success = 0;  // src: GUESS (medium)
     Blk blk;  // src: GUESS (medium)
     *(long long*)((Struct_141235580_v14*)blk.v14)->unk04 = 0;
@@ -94,10 +95,10 @@ extern "C" unsigned char sub_141235580(char* ctx /* src: GUESS (low) */, char** 
         char* vtbl = *(char**)visitor;  // src: GUESS (medium)
         // GetThreadLocalAIInstance supplies the per-thread result object
         Opaque_141234f40_cdata* resultObj = (Opaque_141234f40_cdata*)sub_141236cd0();  // src: GUESS (low)
-        if ((*(unsigned char (**)(void*, void*, void*, void*))(vtbl + 8))(visitor, blk.v14, resultObj, &v22)) {
-            sub_141218bc0(&v24, &v22, ((Struct_141235580_ctx*)ctx)->unk10, ((Struct_141235580_ctx*)ctx)->unk08);
+        if ((*(unsigned char (**)(void*, void*, void*, void*))(vtbl + 8))(visitor, blk.v14, resultObj, &pathRecord)) {
+            sub_141218bc0(&result, &pathRecord, ((Struct_141235580_ctx*)ctx)->unk10, ((Struct_141235580_ctx*)ctx)->unk08);
             success = 1;
-            (*(void (**)(void*, void*, void*, void*))(*(char**)visitor + 0x18))(visitor, &v23, &v24, extra);
+            (*(void (**)(void*, void*, void*, void*))(*(char**)visitor + 0x18))(visitor, &stringBlock, &result, extra);
         }
     }
     return success;  // src: GUESS (low)

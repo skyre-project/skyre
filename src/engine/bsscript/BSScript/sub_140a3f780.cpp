@@ -101,6 +101,7 @@ struct RetGuard {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_140a3f780(
     unsigned long long* out /* src: GUESS (medium) */,
     void* key /* src: GUESS (low) */,
@@ -114,9 +115,9 @@ extern "C" unsigned long long* sub_140a3f780(
     if (!key)
         return out;
 
-    SmartPtr sp1;
-    bool ok = (*(bool (**)(char*, unsigned int, RefObj**))(*(char**)owner + 0x50))(owner, 0xB, &sp1.p);
-    RefObj* rbx = sp1.p;
+    SmartPtr lookupHolder;
+    bool ok = (*(bool (**)(char*, unsigned int, RefObj**))(*(char**)owner + 0x50))(owner, 0xB, &lookupHolder.p);
+    RefObj* rbx = lookupHolder.p;
     Struct_140a3f780_rdi* rdi;
     unsigned long long tmp_ok;
     u64 tmp_fail;
@@ -135,36 +136,36 @@ extern "C" unsigned long long* sub_140a3f780(
         rdi = (Struct_140a3f780_rdi*)tmp_fail;
     }
 
-    sp1.~SmartPtr();
-    sp1.p = nullptr;
+    lookupHolder.~SmartPtr();
+    lookupHolder.p = nullptr;
 
     if ((unsigned int)(unsigned long long)rdi < 0x10 || (unsigned int)((unsigned long long)rdi - 0xB) <= 4 || ((unsigned char)(unsigned long long)rdi & 1) != 0)
         rdi = 0;
 
     RecPtr rec;
-    char* m1 = (*(char* (**)(char*))(*(char**)owner + 0x168))(owner);
-    void* k1 = (*(void* (**)(char*, unsigned int, void*))(*(char**)m1 + 0x20))(m1, 0xB, key);
+    char* handlePolicy = (*(char* (**)(char*))(*(char**)owner + 0x168))(owner);
+    void* primaryHandle = (*(void* (**)(char*, unsigned int, void*))(*(char**)handlePolicy + 0x20))(handlePolicy, 0xB, key);
     if (!(*(bool (**)(char*, void*, unsigned long long, long long*))(*(char**)owner + 0xE0))(
-            owner, k1, rdi->unk08, &rec.p)) {
+            owner, primaryHandle, rdi->unk08, &rec.p)) {
         if (!(*(bool (**)(char*, unsigned long long, long long*))(*(char**)owner + 0xA8))(owner, (unsigned long long)&rdi->unk08, &rec.p))
             goto finish;
         if (!rec.p)
             return out;
 
-        char* m2 = (*(char* (**)(char*))(*(char**)owner + 0x168))(owner);
-        unsigned int v22 = 0;
-        SmartPtr sp2;
-        RefObj* p2 = (RefObj*)((Struct_140a3f780_p*)rec.p)->unk08;
-        if (p2) {
-            _InterlockedIncrement(&p2->rc);
-            sp2.p = p2;
+        char* secondPolicy = (*(char* (**)(char*))(*(char**)owner + 0x168))(owner);
+        unsigned int typeFlags = 0;
+        SmartPtr objectHolder;
+        RefObj* objectRef = (RefObj*)((Struct_140a3f780_p*)rec.p)->unk08;
+        if (objectRef) {
+            _InterlockedIncrement(&objectRef->rc);
+            objectHolder.p = objectRef;
         }
-        if ((*(bool (**)(char*, char*, unsigned int*))(*(char**)owner + 0x68))(owner, (char*)&p2->data, &v22)) {
-            void* k2 = (*(void* (**)(char*, unsigned int, void*))(*(char**)m2 + 0x20))(m2, 0xB, key);
-            if ((*(bool (**)(char*, unsigned int, void*))(*(char**)m2 + 0x8))(m2, v22, k2) ||
-                k2 == (*(void* (**)(char*))(*(char**)m2 + 0x18))(m2)) {
-                BSScript__ObjectBindPolicy* m3 = (BSScript__ObjectBindPolicy*)(*(char* (**)(char*))(*(char**)owner + 0x178))(owner);
-                m3->BindObject(&rec.p, k2);
+        if ((*(bool (**)(char*, char*, unsigned int*))(*(char**)owner + 0x68))(owner, (char*)&objectRef->data, &typeFlags)) {
+            void* secondHandle = (*(void* (**)(char*, unsigned int, void*))(*(char**)secondPolicy + 0x20))(secondPolicy, 0xB, key);
+            if ((*(bool (**)(char*, unsigned int, void*))(*(char**)secondPolicy + 0x8))(secondPolicy, typeFlags, secondHandle) ||
+                secondHandle == (*(void* (**)(char*))(*(char**)secondPolicy + 0x18))(secondPolicy)) {
+                BSScript__ObjectBindPolicy* bindPolicy = (BSScript__ObjectBindPolicy*)(*(char* (**)(char*))(*(char**)owner + 0x178))(owner);
+                bindPolicy->BindObject(&rec.p, secondHandle);
             }
         }
     }

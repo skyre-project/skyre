@@ -35,10 +35,11 @@ extern "C" char DAT_1417e2820[];  // float -1.0f (normal/tangent range low)
 extern "C" char DAT_141b5be28[];  // float  1.0f (range high)
 extern "C" char DAT_141b5bf6c[];  // float 255.0f (colour scale)
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_141015ca0(unsigned int count /* src: GUESS (medium) */,
                                             const unsigned int* pos /* src: GUESS (medium) */,
-                                            const char* uv0 /* src: GUESS (medium) */,
-                                            const char* uv1 /* src: GUESS (medium) */,
+                                            const char* firstTexCoords /* src: GUESS (medium) */,
+                                            const char* secondTexCoords /* src: GUESS (medium) */,
                                             const float* norm /* src: GUESS (medium) */,
                                             const float* tang /* src: GUESS (medium) */,
                                             const unsigned int* bitangent /* src: GUESS (medium) */,
@@ -58,8 +59,8 @@ extern "C" unsigned long long sub_141015ca0(unsigned int count /* src: GUESS (me
     strides[0] = 0;
     strides[1] = 0;
 
-    unsigned int offUv0 = 0;  // src: GUESS (medium) offset of uv0 in stream
-    unsigned int offUv1 = 0;  // src: GUESS (medium) offset of uv1 in stream
+    unsigned int offUv0 = 0;  // src: GUESS (medium) offset of firstTexCoords in stream
+    unsigned int offUv1 = 0;  // src: GUESS (medium) offset of secondTexCoords in stream
     unsigned int offNorm = 0;  // src: GUESS (medium) offset of normal in stream
     unsigned int offTang = 0;  // src: GUESS (medium) offset of tangent in stream
     unsigned int offClr = 0;  // src: GUESS (medium) offset of colour in stream
@@ -70,66 +71,66 @@ extern "C" unsigned long long sub_141015ca0(unsigned int count /* src: GUESS (me
     unsigned long long desc = 0;  // src: GUESS (high) returned vertex descriptor
     unsigned int stride = 0;  // src: GUESS (high) stream-0 stride in bytes
 
-    unsigned int s0 = flags & 1;  // src: GUESS (high) stream index for position
-    if (pos || s0) {
-        desc = 0x100000000000ull << (10 * s0);
-        strides[s0] += 0x10;
+    unsigned int positionStream = flags & 1;  // src: GUESS (high) stream index for position
+    if (pos || positionStream) {
+        desc = 0x100000000000ull << (10 * positionStream);
+        strides[positionStream] += 0x10;
         stride = strides[0];
     }
-    unsigned int s1 = (flags >> 1) & 1;  // src: GUESS (high) stream index for uv0
-    if (uv0 || s1) {
-        offUv0 = strides[s1];
-        desc |= (0x100000000000ull << (10 * s1 + 1)) | ((unsigned long long)offUv0 << 6);
-        strides[s1] = offUv0 + 4;
+    unsigned int firstTexStream = (flags >> 1) & 1;  // src: GUESS (high) stream index for firstTexCoords
+    if (firstTexCoords || firstTexStream) {
+        offUv0 = strides[firstTexStream];
+        desc |= (0x100000000000ull << (10 * firstTexStream + 1)) | ((unsigned long long)offUv0 << 6);
+        strides[firstTexStream] = offUv0 + 4;
         stride = strides[0];
     }
-    unsigned int s2 = (flags >> 2) & 1;  // src: GUESS (high) stream index for uv1
-    if (uv1 || s2) {
-        offUv1 = strides[s2];
-        desc = (desc & ~0xF000ull) | (0x100000000000ull << (10 * s2 + 2)) | ((unsigned long long)offUv1 << 10);
-        strides[s2] = offUv1 + 8;
+    unsigned int secondTexStream = (flags >> 2) & 1;  // src: GUESS (high) stream index for secondTexCoords
+    if (secondTexCoords || secondTexStream) {
+        offUv1 = strides[secondTexStream];
+        desc = (desc & ~0xF000ull) | (0x100000000000ull << (10 * secondTexStream + 2)) | ((unsigned long long)offUv1 << 10);
+        strides[secondTexStream] = offUv1 + 8;
         stride = strides[0];
     }
-    unsigned int s3 = (flags >> 3) & 1;  // src: GUESS (high) stream index for normal
-    if (norm || s3) {
-        offNorm = strides[s3];
-        desc = (desc & ~0xF0000ull) | (0x100000000000ull << (10 * s3 + 3)) | ((unsigned long long)offNorm << 14);
-        strides[s3] = offNorm + 4;
+    unsigned int normalStream = (flags >> 3) & 1;  // src: GUESS (high) stream index for normal
+    if (norm || normalStream) {
+        offNorm = strides[normalStream];
+        desc = (desc & ~0xF0000ull) | (0x100000000000ull << (10 * normalStream + 3)) | ((unsigned long long)offNorm << 14);
+        strides[normalStream] = offNorm + 4;
         stride = strides[0];
     }
-    unsigned int s4 = (flags >> 4) & 1;  // src: GUESS (high) stream index for tangent
-    if (tang || s4) {
-        offTang = strides[s4];
-        desc = (desc & ~0xF00000ull) | (0x100000000000ull << (10 * s4 + 4)) | ((unsigned long long)offTang << 18);
-        strides[s4] = offTang + 4;
+    unsigned int tangentStream = (flags >> 4) & 1;  // src: GUESS (high) stream index for tangent
+    if (tang || tangentStream) {
+        offTang = strides[tangentStream];
+        desc = (desc & ~0xF00000ull) | (0x100000000000ull << (10 * tangentStream + 4)) | ((unsigned long long)offTang << 18);
+        strides[tangentStream] = offTang + 4;
         stride = strides[0];
     }
-    unsigned int s5 = (flags >> 5) & 1;  // src: GUESS (high) stream index for colour
-    if (clr || s5) {
-        offClr = strides[s5];
-        desc = (desc & ~0xF000000ull) | (0x100000000000ull << (10 * s5 + 5)) | ((unsigned long long)offClr << 22);
-        strides[s5] = offClr + 4;
+    unsigned int colorStream = (flags >> 5) & 1;  // src: GUESS (high) stream index for colour
+    if (clr || colorStream) {
+        offClr = strides[colorStream];
+        desc = (desc & ~0xF000000ull) | (0x100000000000ull << (10 * colorStream + 5)) | ((unsigned long long)offClr << 22);
+        strides[colorStream] = offClr + 4;
         stride = strides[0];
     }
-    unsigned int s6 = (flags >> 6) & 1;  // src: GUESS (high) stream index for skin weights
-    if (weights || s6) {
-        offSkin = strides[s6];
-        desc = (desc & ~0xF0000000ull) | (0x100000000000ull << (10 * s6 + 6)) | ((unsigned long long)offSkin << 26);
-        strides[s6] = offSkin + 12;
+    unsigned int skinStream = (flags >> 6) & 1;  // src: GUESS (high) stream index for skin weights
+    if (weights || skinStream) {
+        offSkin = strides[skinStream];
+        desc = (desc & ~0xF0000000ull) | (0x100000000000ull << (10 * skinStream + 6)) | ((unsigned long long)offSkin << 26);
+        strides[skinStream] = offSkin + 12;
         stride = strides[0];
     }
-    unsigned int s7 = (flags >> 7) & 1;  // src: GUESS (high) stream index for ext0
-    if (ext0 || s7) {
-        offExt0 = strides[s7];
-        desc = (desc & ~0xF00000000ull) | (0x100000000000ull << (10 * s7 + 7)) | ((unsigned long long)offExt0 << 30);
-        strides[s7] = offExt0 + 8;
+    unsigned int extraFirstStream = (flags >> 7) & 1;  // src: GUESS (high) stream index for ext0
+    if (ext0 || extraFirstStream) {
+        offExt0 = strides[extraFirstStream];
+        desc = (desc & ~0xF00000000ull) | (0x100000000000ull << (10 * extraFirstStream + 7)) | ((unsigned long long)offExt0 << 30);
+        strides[extraFirstStream] = offExt0 + 8;
         stride = strides[0];
     }
-    unsigned int s8 = (flags >> 8) & 1;  // src: GUESS (high) stream index for ext2
-    if (ext2 || s8) {
-        offExt2 = strides[s8];
-        desc = (desc & ~0xF000000000ull) | (0x100000000000ull << (10 * s8 + 8)) | ((unsigned long long)offExt2 << 34);
-        strides[s8] = offExt2 + 4;
+    unsigned int extraThirdStream = (flags >> 8) & 1;  // src: GUESS (high) stream index for ext2
+    if (ext2 || extraThirdStream) {
+        offExt2 = strides[extraThirdStream];
+        desc = (desc & ~0xF000000000ull) | (0x100000000000ull << (10 * extraThirdStream + 8)) | ((unsigned long long)offExt2 << 34);
+        strides[extraThirdStream] = offExt2 + 4;
         stride = strides[0];
     }
 
@@ -139,29 +140,29 @@ extern "C" unsigned long long sub_141015ca0(unsigned int count /* src: GUESS (me
     strides[0] = stride * count;
 
     if (dst && strides[0] <= *inoutSize) {
-        if (pos && !s0) {
-            CopyStridedFloats((unsigned int*)dst, stride, pos, s0 + 12, count, idx);
-            CopyStridedFloats((unsigned int*)(dst + 4), stride, pos + 1, s0 + 12, count, idx);
-            CopyStridedFloats((unsigned int*)(dst + 8), stride, pos + 2, s0 + 12, count, idx);
+        if (pos && !positionStream) {
+            CopyStridedFloats((unsigned int*)dst, stride, pos, positionStream + 12, count, idx);
+            CopyStridedFloats((unsigned int*)(dst + 4), stride, pos + 1, positionStream + 12, count, idx);
+            CopyStridedFloats((unsigned int*)(dst + 8), stride, pos + 2, positionStream + 12, count, idx);
         }
         // bitangent.x rides in the w of the position (stream 0) or in the caller's alternate stream
         if (bitangent && !(flags & 0x10)) {
-            if (s0)
+            if (positionStream)
                 CopyStridedFloats(altDst, altStride, bitangent, 12, count, idx);
             else
                 CopyStridedFloats((unsigned int*)(dst + 12), stride, bitangent, 12, count, idx);
         }
-        if (uv0 && !(flags & 2)) {
-            unsigned short* p = (unsigned short*)(dst + offUv0);  // src: GUESS (medium) uv0 write cursor
-            CopyFloat32ToHalfFloatStrided(p, stride, uv0, 8, count, idx);
-            CopyFloat32ToHalfFloatStrided(p + 1, stride, uv0 + 4, 8, count, idx);
+        if (firstTexCoords && !(flags & 2)) {
+            unsigned short* p = (unsigned short*)(dst + offUv0);  // src: GUESS (medium) firstTexCoords write cursor
+            CopyFloat32ToHalfFloatStrided(p, stride, firstTexCoords, 8, count, idx);
+            CopyFloat32ToHalfFloatStrided(p + 1, stride, firstTexCoords + 4, 8, count, idx);
         }
-        if (uv1 && !(flags & 4)) {
-            unsigned short* p = (unsigned short*)(dst + offUv1);  // src: GUESS (medium) uv1 write cursor
-            CopyFloat32ToHalfFloatStrided(p, stride, uv1, 16, count, idx);
-            CopyFloat32ToHalfFloatStrided(p + 1, stride, uv1 + 4, 16, count, idx);
-            CopyFloat32ToHalfFloatStrided(p + 2, stride, uv1 + 8, 16, count, idx);
-            CopyFloat32ToHalfFloatStrided(p + 3, stride, uv1 + 12, 16, count, idx);
+        if (secondTexCoords && !(flags & 4)) {
+            unsigned short* p = (unsigned short*)(dst + offUv1);  // src: GUESS (medium) secondTexCoords write cursor
+            CopyFloat32ToHalfFloatStrided(p, stride, secondTexCoords, 16, count, idx);
+            CopyFloat32ToHalfFloatStrided(p + 1, stride, secondTexCoords + 4, 16, count, idx);
+            CopyFloat32ToHalfFloatStrided(p + 2, stride, secondTexCoords + 8, 16, count, idx);
+            CopyFloat32ToHalfFloatStrided(p + 3, stride, secondTexCoords + 12, 16, count, idx);
         }
         float hi = *(float*)kFloat_1_copy10;  // src: GUESS (medium) normalised range high
         float lo = *(float*)kFloat_Neg1;  // src: GUESS (medium) normalised range low

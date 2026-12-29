@@ -35,6 +35,7 @@ extern "C" void* MovementStateTweener_GetUntweenedStateName(void*);  // 14123327
 extern "C" void* MovementStateFollowPath_GetStateName(void*);  // 1412340c0
 extern "C" void* MovementAgentPathFollowerFlight_GetName(void*);  // 141227ff0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1407a13f0(u64* key /* src: GUESS (medium) */) {
     unsigned long long* lastNode;  // src: GUESS (low)
     if (*key == *(unsigned long long*)MovementPathManagerArbiter_GetStaticName(key)) return true;  // src: GUESS (low)
@@ -71,9 +72,9 @@ extern "C" bool sub_1407a13f0(u64* key /* src: GUESS (medium) */) {
     if (*key == *loadedAreaName) return true;
     unsigned long long* playerControlsType = (unsigned long long*)MovementHandlerAgentPlayerControls_GetAgentType_a3f10((void*)*loadedAreaName);
     if (*key == *playerControlsType) return true;
-    u64* v20 = (u64*)MovementPlannerAgentNavmeshBounds_GetName((void*)*playerControlsType);
-    if (*key == *v20) return true;
-    u64* staticAvoiderString = (u64*)MovementPathManagerAgentStaticAvoider_GetStaticAvoiderString((void*)(*v20));
+    u64* navmeshBoundsName = (u64*)MovementPlannerAgentNavmeshBounds_GetName((void*)*playerControlsType);
+    if (*key == *navmeshBoundsName) return true;
+    u64* staticAvoiderString = (u64*)MovementPathManagerAgentStaticAvoider_GetStaticAvoiderString((void*)(*navmeshBoundsName));
     if (*key == *staticAvoiderString) return true;
     unsigned long long* actorAvoiderSingleton = (unsigned long long*)GetActorAvoiderSingleton((void*)(*staticAvoiderString));
     if (*key == *actorAvoiderSingleton) return true;
@@ -81,18 +82,18 @@ extern "C" bool sub_1407a13f0(u64* key /* src: GUESS (medium) */) {
     if (*key == *agentAvoidBox) return true;
     u64* fixedDeltaName = (u64*)MovementTweenerAgentFixedDelta_QClassAgentType((void*)*agentAvoidBox);
     if (*key == *fixedDeltaName) return true;
-    unsigned long long* v25 = (unsigned long long*)MovementTweenerAgentNodeFollower_GetAgentType_ab640((void*)(*fixedDeltaName));
-    if (*key == *v25) return true;
-    uint64_t* v26 = (uint64_t*)MovementHandlerAgentDirectControl_GetAgentType_a2b00((void*)*v25);
-    if (*key == *v26) return true;
-    uint64_t* v27 = (uint64_t*)MovementPlannerAgentDirectControl_GetAgentType_a78d0((void*)*v26);
-    if (*key == *v27) return true;
-    u64* largeDeltaIdleString = (u64*)GetLargeDeltaIdleString((void*)*v27);
+    unsigned long long* nodeFollowerType = (unsigned long long*)MovementTweenerAgentNodeFollower_GetAgentType_ab640((void*)(*fixedDeltaName));
+    if (*key == *nodeFollowerType) return true;
+    uint64_t* handlerDirectControlType = (uint64_t*)MovementHandlerAgentDirectControl_GetAgentType_a2b00((void*)*nodeFollowerType);
+    if (*key == *handlerDirectControlType) return true;
+    uint64_t* plannerDirectControlType = (uint64_t*)MovementPlannerAgentDirectControl_GetAgentType_a78d0((void*)*handlerDirectControlType);
+    if (*key == *plannerDirectControlType) return true;
+    u64* largeDeltaIdleString = (u64*)GetLargeDeltaIdleString((void*)*plannerDirectControlType);
     if (*key == *largeDeltaIdleString) return true;
     unsigned long long* untweenedStateName = (unsigned long long*)MovementStateTweener_GetUntweenedStateName((void*)(*largeDeltaIdleString));
     if (*key == *untweenedStateName) return true;
-    unsigned long long* v30 = (unsigned long long*)MovementStateFollowPath_GetStateName((void*)*untweenedStateName);
-    if (*key == *v30) return true;
-    lastNode = (unsigned long long*)MovementAgentPathFollowerFlight_GetName((void*)*v30);
+    unsigned long long* followPathStateName = (unsigned long long*)MovementStateFollowPath_GetStateName((void*)*untweenedStateName);
+    if (*key == *followPathStateName) return true;
+    lastNode = (unsigned long long*)MovementAgentPathFollowerFlight_GetName((void*)*followPathStateName);
     return *key == *lastNode;  // src: GUESS (low)
 }

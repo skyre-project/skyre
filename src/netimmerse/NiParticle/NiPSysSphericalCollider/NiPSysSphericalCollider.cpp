@@ -250,12 +250,12 @@ bool NiPSysSphericalCollider::IsEqual(NiPSysSphericalCollider* pkObject /* name 
 
 // sub_140fba4c0  name: NiPSysSphericalCollider::NiPSysSphericalCollider  // src: LE_MAP (??0NiPSysSphericalCollider@@QAE@M_N0PAVNiPSysSpawnModifier@@PAVNiAVObject@@M@Z, matched by the vtables it references: NiPSysSphericalCollider)
 // sub_140fba4c0: NiPSysSphericalCollider-style init (base init call, vtable, field defaults, a7 clamp).
-NiPSysSphericalCollider* NiPSysSphericalCollider::Construct(float p2 /* src: GUESS (low) */, int p3 /* src: GUESS (low) */, int p4 /* src: GUESS (low) */, long long p5 /* src: GUESS (low) */, long long p6 /* src: GUESS (low) */, float radius /* src: GUESS (medium) */) {
+NiPSysSphericalCollider* NiPSysSphericalCollider::Construct(float bounce /* src: GUESS (low) */, int spawnOnCollide /* src: GUESS (low) */, int dieOnCollide /* src: GUESS (low) */, long long spawnModifier /* src: GUESS (low) */, long long colliderNode /* src: GUESS (low) */, float radius /* src: GUESS (medium) */) {
     SKD_FN(140fba4c0);
-    this->Construct_140fc2130(p2, p3, p4, (NiPSysSpawnModifier*)p5);
+    this->Construct_140fc2130(bounce, spawnOnCollide, dieOnCollide, (NiPSysSpawnModifier*)spawnModifier);
     *(long long*)&this->radius = 0x3F800000;
     (*(void**)this) = NiPSysSphericalCollider_vftable;
-    *(long long*)&this->colliderObj = p6;
+    *(long long*)&this->colliderObj = colliderNode;
     this->radiusSq = 1.0f;
     this->position.x = *(float*)NiPoint3_ZERO;
     this->position.y = *(float*)g_HighProcessData_ctor_float;
@@ -288,16 +288,17 @@ NiPSysSphericalCollider* NiPSysSphericalCollider::Construct(float p2 /* src: GUE
 }
 
 // sub_140fba5f0  name: NiPSysSphericalCollider::Resolve  // src: LE_MAP (?Resolve@NiPSysSphericalCollider@@UAEPAVNiPSysCollider@@MAAMPAVNiPSysData@@GABVNiPoint3@@@Z, LE matcher vttail_head candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1, Diaphora SE-FO4 run 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140fba5f0: NiPSysSphericalCollider-style sphere vs ray/segment test (ray point rayOrigin, plane/dir table in particles+0x90).
 void* NiPSysSphericalCollider::Resolve(float dt, float* fCollisionTime /* name src: FO4_PDB */, NiPSysData* pkData /* name src: FO4_PDB */, unsigned short usCurParticle /* name src: FO4_PDB */, float* arPosition /* name src: FO4_PDB */) {
     SKD_FN(140fba5f0);
     bool hit = false;  // src: GUESS (medium)
     float dy = arPosition[1] - this->position.y;  // src: GUESS (medium)
-    float r2 = this->radiusSq;  // src: GUESS (medium)
+    float radiusSquared = this->radiusSq;  // src: GUESS (medium)
     float dx = arPosition[0] - this->position.x;  // src: GUESS (medium)
     float dz = arPosition[2] - this->position.z;  // src: GUESS (medium)
     float* dir = (float*)ARRAY_ELEMENT(Struct_NiPSysData_particleInfo_el, pkData->particleInfo, (unsigned long long)usCurParticle);  // src: GUESS (medium)
-    float d = (dy * dy + dx * dx) + dz * dz - r2;  // src: GUESS (medium)
+    float d = (dy * dy + dx * dx) + dz * dz - radiusSquared;  // src: GUESS (medium)
     const bool inside = !(d >= -0.001f);  // src: GUESS (medium) (retail setb: true for NaN, tested four times)
     if (inside || d > 0.001f) {
         float vy = dir[1];  // src: GUESS (medium)
@@ -310,21 +311,21 @@ void* NiPSysSphericalCollider::Resolve(float dt, float* fCollisionTime /* name s
             float ey = (vy * t + arPosition[1]) - this->position.y;  // src: GUESS (low)
             float ex = (vx * t + arPosition[0]) - this->position.x;  // src: GUESS (low)
             float ez = (vz * t + arPosition[2]) - this->position.z;  // src: GUESS (low)
-            float e2 = (ey * ey + ex * ex) + ez * ez;  // src: GUESS (low)
-            if (inside || e2 < r2) {
-                float s = sqrtf((r2 - e2) * inv);  // src: GUESS (low)
-                float t2 = !inside ? (t - s) : (t + s);  // src: GUESS (medium)
-                if (t2 < (*fCollisionTime - dt)) {
+            float closestDistSq = (ey * ey + ex * ex) + ez * ez;  // src: GUESS (low)
+            if (inside || closestDistSq < radiusSquared) {
+                float s = sqrtf((radiusSquared - closestDistSq) * inv);  // src: GUESS (low)
+                float hitTime = !inside ? (t - s) : (t + s);  // src: GUESS (medium)
+                if (hitTime < (*fCollisionTime - dt)) {
                     hit = true;
-                    *fCollisionTime = t2 + dt;
-                    this->collisionTime = t2 + dt;
+                    *fCollisionTime = hitTime + dt;
+                    this->collisionTime = hitTime + dt;
                     float x = dir[0];  // src: GUESS (low)
                     this->collisionPoint.x = x;
                     this->collisionPoint.y = dir[1];
                     this->collisionPoint.z = dir[2];
-                    float ny = t2 * this->collisionPoint.y;  // src: GUESS (low)
-                    float nx = x * t2;  // src: GUESS (low)
-                    float nz = t2 * this->collisionPoint.z;  // src: GUESS (low)
+                    float ny = hitTime * this->collisionPoint.y;  // src: GUESS (low)
+                    float nx = x * hitTime;  // src: GUESS (low)
+                    float nz = hitTime * this->collisionPoint.z;  // src: GUESS (low)
                     this->collisionPoint.y = ny;
                     this->collisionPoint.x = nx;
                     this->collisionPoint.z = nz;
@@ -382,6 +383,7 @@ long long NiPSysSphericalCollider::Update(float extraFloat /* src: GUESS (low) *
 }
 
 // sub_140fba980  name: NiPSysSphericalCollider::SetResolveConstants  // src: LE_MAP (?SetResolveConstants@NiPSysSphericalCollider@@UAEXXZ, LE matcher vttail_head candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140fba980: refresh a collider's cached local transforms when either source NiTransform changed.
 // NiTransform = 13 floats: rotate[9], translate[3], scale.
 char NiPSysSphericalCollider::UpdateCachedTransforms() {
@@ -404,11 +406,11 @@ char NiPSysSphericalCollider::UpdateCachedTransforms() {
             NiTransform_MakeIdentity((char*)&tmp);
         }
         const float* B = (const float*)&this->manager->target->world;
-        float m0 = B[0], m1 = B[1], m2 = B[2], m3 = B[3], m4 = B[4], m5 = B[5], m6 = B[6], m7 = B[7], m8 = B[8];
+        float worldXx = B[0], m1 = B[1], m2 = B[2], m3 = B[3], m4 = B[4], m5 = B[5], m6 = B[6], m7 = B[7], m8 = B[8];
         float tx = B[9], ty = B[10], tz = B[11], sc = B[12];
         float inv = 1.0f / sc;
         Xf iv;
-        iv.m[0] = m0;
+        iv.m[0] = worldXx;
         iv.m[1] = m3;
         iv.m[2] = m6;
         iv.m[3] = m1;
@@ -417,7 +419,7 @@ char NiPSysSphericalCollider::UpdateCachedTransforms() {
         iv.m[6] = m2;
         iv.m[7] = m5;
         iv.m[8] = m8;
-        iv.m[9] = ((m3 * -ty) + (m0 * -tx) + (m6 * -tz)) * inv;
+        iv.m[9] = ((m3 * -ty) + (worldXx * -tx) + (m6 * -tz)) * inv;
         iv.m[11] = ((m5 * -ty) + (m2 * -tx) + (m8 * -tz)) * inv;
         iv.m[10] = ((m4 * -ty) + (m1 * -tx) + (m7 * -tz)) * inv;
         iv.m[12] = inv;
@@ -430,10 +432,10 @@ char NiPSysSphericalCollider::UpdateCachedTransforms() {
         float sq = out.m[12] * f->radius;
         f->scaledRadius = sq;
         f->radiusSq = sq * sq;
-        float* d1 = (float*)&this->lastPSysTransform[0];
-        for (int i = 0; i < 13; ++i) d1[i] = B[i];
-        float* d0 = (float*)&this->lastColliderTransform[0];
-        for (int i = 0; i < 13; ++i) d0[i] = tmp.m[i];
+        float* lastPSysData = (float*)&this->lastPSysTransform[0];
+        for (int i = 0; i < 13; ++i) lastPSysData[i] = B[i];
+        float* lastColliderData = (float*)&this->lastColliderTransform[0];
+        for (int i = 0; i < 13; ++i) lastColliderData[i] = tmp.m[i];
         // retail leaves eax = low bits of tmp[8] here
         union {
             float f;

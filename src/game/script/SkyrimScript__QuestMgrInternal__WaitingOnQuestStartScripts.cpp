@@ -163,33 +163,34 @@ struct ScopedVariant {
 }
 
 // sub_1409c83f0  name: SkyrimScript::QuestMgrInternal::WaitingOnQuestStartScripts::ResumeAllScripts  // src: LE_MAP (?ResumeAllScripts@WaitingOnQuestStartScripts@QuestMgrInternal@SkyrimScript@@QAEXPAVTESQuest@@_N1@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.8, 3.3 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409c83f0: processes pending script query entries, updating or invoking completion callbacks, then clears the array
-void SkyrimScript__QuestMgrInternal__WaitingOnQuestStartScripts::ResumeAllScripts(TESForm* a2, bool a3, bool a4) {
+void SkyrimScript__QuestMgrInternal__WaitingOnQuestStartScripts::ResumeAllScripts(TESForm* quest /* src: GUESS (medium) */, bool checkStage /* src: GUESS (medium) */, bool forceResume /* src: GUESS (medium) */) {
     SKD_FN(1409c83f0);
-    Struct_1409c83f0_a1* a1 = (Struct_1409c83f0_a1*)this;
+    Struct_1409c83f0_a1* waitingScripts = (Struct_1409c83f0_a1*)this;
     unsigned int idx = 0;
-    if (a1->unk18 != 0) {
-        bool not_a4 = !a4;
+    if (waitingScripts->unk18 != 0) {
+        bool not_a4 = !forceResume;
         do {
-            Entry* entry = (Entry*)(a1->unk08)[(size_t)idx].unk00;
-            unsigned int f4 = entry->field4;
+            Entry* entry = (Entry*)(waitingScripts->unk08)[(size_t)idx].unk00;
+            unsigned int stageId = entry->field4;
             bool res = not_a4;
 
-            if (!a2 || !a3 || a4) {
+            if (!quest || !checkStage || forceResume) {
                 goto invoke_vfunc;
             }
             if (entry->flag == 0) {
                 res = true;
                 goto invoke_vfunc;
             }
-            res = GameScript_QuestCallbackMgr_WaitForQuestStage(GameScript_QuestCallbackMgr_pInstance, a2->formID, f4, entry->field8, entry->obj);
+            res = GameScript_QuestCallbackMgr_WaitForQuestStage(GameScript_QuestCallbackMgr_pInstance, quest->formID, stageId, entry->field8, entry->obj);
             if (!res) {
                 goto invoke_vfunc;
             }
-            res = TESQuest_SetStage((char*)a2, f4);
+            res = TESQuest_SetStage((char*)quest, stageId);
             if (!res) {
-                unsigned int key = a2->formID;
-                unsigned int f8 = entry->field8;
+                unsigned int key = quest->formID;
+                unsigned int latentId = entry->field8;
                 SkyrimScript__QuestCallbackMgr* mgr = (SkyrimScript__QuestCallbackMgr*)GameScript_QuestCallbackMgr_pInstance;
                 {
                     LockGuard guard((volatile unsigned long*)&mgr->questStageCallbacksLock);  // src: GUESS (confidence: low) (read off the code: member SkyrimScript__QuestCallbackMgr)
@@ -199,7 +200,7 @@ void SkyrimScript__QuestMgrInternal__WaitingOnQuestStartScripts::ResumeAllScript
                     volatile Struct_1409c83f0_p* p = (Struct_1409c83f0_p*)item.p;
                     if (found && p) {
                         TagScope tag(0x14);
-                        RemoveEntryByValue((char*)p, f4, f8);
+                        RemoveEntryByValue((char*)p, stageId, latentId);
                         if (*(unsigned int*)&p->unk14 == *(unsigned int*)&p->unk18) {
                             BSTHashMap_Erase_cc6d0((char*)map, &key);
                         }
@@ -217,13 +218,13 @@ void SkyrimScript__QuestMgrInternal__WaitingOnQuestStartScripts::ResumeAllScript
 
         next_iter:
             ++idx;
-        } while (idx < a1->unk18);
+        } while (idx < waitingScripts->unk18);
     }
 
-    Struct_1409c83f0_arr* arr = (Struct_1409c83f0_arr*)&a1->unk08;
+    Struct_1409c83f0_arr* arr = (Struct_1409c83f0_arr*)&waitingScripts->unk08;
     Struct_1409c83f0_data* data = arr->unk00;
     if (data) {
-        unsigned int count = a1->unk18;
+        unsigned int count = waitingScripts->unk18;
         if (count) {
             void** pObj = (void**)&data->unk10;
             size_t rem = count;

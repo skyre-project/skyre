@@ -544,6 +544,7 @@ void** FilterSideBar::UpdateFocusIndex() {
 }
 
 // sub_14161da80  name: FilterSideBar::InitSortOptions  // src: GUESS (confidence: medium) (builds five sort-option widgets Alphabetical, Date, MostPopular and pushes Entry records into the se)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14161da80: initializes sort option UI elements ("Alphabetical", "Date", "MostPopular")
 void* FilterSideBar::InitSortOptions() {
     SKD_FN(14161da80);
@@ -561,131 +562,131 @@ void* FilterSideBar::InitSortOptions() {
         hdr->unkA8 = 115.0f;
     }
 
-    Widget* w0 = (Widget*)this->unkC8;
-    float h0 = w0->bottom - w0->top;
+    Widget* headerA = (Widget*)this->unkC8;
+    float labelHeight = headerA->bottom - headerA->top;
     float width0;
-    if (w0->useB) {
-        void* p = &w0->textB;
-        if (w0->textB.cap >= 0x10)
-            p = (void*)w0->textB.buf[0];
-        MeasureTextExtent(g_pGFxDrawTextManager, tmpA.f, p, h0, &w0->tc);
+    if (headerA->useB) {
+        void* p = &headerA->textB;
+        if (headerA->textB.cap >= 0x10)
+            p = (void*)headerA->textB.buf[0];
+        MeasureTextExtent(g_pGFxDrawTextManager, tmpA.f, p, labelHeight, &headerA->tc);
         width0 = tmpA.f[0];
     } else {
-        void* p = &w0->textA;
-        if (w0->textA.cap >= 0x10)
-            p = (void*)w0->textA.buf[0];
-        MeasureTextExtent(g_pGFxDrawTextManager, tmpB, p, h0, &w0->tc);
+        void* p = &headerA->textA;
+        if (headerA->textA.cap >= 0x10)
+            p = (void*)headerA->textA.buf[0];
+        MeasureTextExtent(g_pGFxDrawTextManager, tmpB, p, labelHeight, &headerA->tc);
         width0 = tmpB[0];
     }
 
-    Widget* w1 = (Widget*)this->unkC8;
-    float h1 = w1->bottom - w1->top;
+    Widget* headerB = (Widget*)this->unkC8;
+    float secondHeight = headerB->bottom - headerB->top;
     float height0;
-    if (w1->useB) {
-        void* p = &w1->textB;
-        if (w1->textB.cap >= 0x10)
-            p = (void*)w1->textB.buf[0];
-        MeasureTextExtent(g_pGFxDrawTextManager, tmpA.f, p, h1, &w1->tc);
+    if (headerB->useB) {
+        void* p = &headerB->textB;
+        if (headerB->textB.cap >= 0x10)
+            p = (void*)headerB->textB.buf[0];
+        MeasureTextExtent(g_pGFxDrawTextManager, tmpA.f, p, secondHeight, &headerB->tc);
         height0 = tmpA.f[1];
     } else {
-        void* p = &w1->textA;
-        if (w1->textA.cap >= 0x10)
-            p = (void*)w1->textA.buf[0];
-        MeasureTextExtent(g_pGFxDrawTextManager, tmpB, p, h1, &w1->tc);
+        void* p = &headerB->textA;
+        if (headerB->textA.cap >= 0x10)
+            p = (void*)headerB->textA.buf[0];
+        MeasureTextExtent(g_pGFxDrawTextManager, tmpB, p, secondHeight, &headerB->tc);
         height0 = tmpB[1];
     }
 
-    Rect r0;
-    *(unsigned long long*)&r0.x0 = 0;
-    r0.x1 = width0;
-    r0.y1 = height0;
+    Rect measureRect;
+    *(unsigned long long*)&measureRect.x0 = 0;
+    measureRect.x1 = width0;
+    measureRect.y1 = height0;
     Widget* wCall = (Widget*)this->unkC8;
-    (*(void(__fastcall**)(Widget*, Rect*))(wCall->vftable)->unk40)(wCall, &r0);
+    (*(void(__fastcall**)(Widget*, Rect*))(wCall->vftable)->unk40)(wCall, &measureRect);
 
-    Widget* w2 = (Widget*)this->unkC8;
-    if (w2->tc.color != 0xFF888888u) {
-        if (w2->mesh)
-            GRefCountNTSImpl_Release(w2->mesh);
-        w2->mesh = nullptr;
-        w2->tc.color = 0xFF888888u;
+    Widget* headerC = (Widget*)this->unkC8;
+    if (headerC->tc.color != 0xFF888888u) {
+        if (headerC->mesh)
+            GRefCountNTSImpl_Release(headerC->mesh);
+        headerC->mesh = nullptr;
+        headerC->tc.color = 0xFF888888u;
     }
 
-    Widget* w3 = (Widget*)this->unkC8;
-    if (w3->tc.align != 1) {
-        if (w3->mesh)
-            GRefCountNTSImpl_Release(w3->mesh);
-        w3->mesh = nullptr;
-        w3->tc.align = 1;
+    Widget* headerD = (Widget*)this->unkC8;
+    if (headerD->tc.align != 1) {
+        if (headerD->mesh)
+            GRefCountNTSImpl_Release(headerD->mesh);
+        headerD->mesh = nullptr;
+        headerD->tc.align = 1;
     }
 
     Vec3* vec = (Vec3*)&this->unk68;
 
     Widget* item0 = new Widget(this, "Alphabetical (Ascending)");
     update_widget_size(item0, tmpA.f, tmpB);
-    Entry* e0 = (Entry*)alloc_entry();
-    tmpA.ptr = e0;
-    if (e0) {
-        e0->w = item0;
-        *(unsigned long long*)&e0->sortField = 0;
+    Entry* entryA = (Entry*)alloc_entry();
+    tmpA.ptr = entryA;
+    if (entryA) {
+        entryA->w = item0;
+        *(unsigned long long*)&entryA->sortField = 0;
     } else {
-        e0 = nullptr;
+        entryA = nullptr;
     }
-    tmpA.ptr = e0;
+    tmpA.ptr = entryA;
     push_entry(vec, &tmpA.ptr);
 
     Widget* item1 = new Widget(this, "Alphabetical (Descending)");
     update_widget_size(item1, tmpA.f, tmpB);
-    Entry* e1 = (Entry*)alloc_entry();
-    tmpA.ptr = e1;
-    if (e1) {
-        e1->w = item1;
-        e1->sortField = 0;
-        e1->sortOrder = 1;
+    Entry* entryB = (Entry*)alloc_entry();
+    tmpA.ptr = entryB;
+    if (entryB) {
+        entryB->w = item1;
+        entryB->sortField = 0;
+        entryB->sortOrder = 1;
     } else {
-        e1 = nullptr;
+        entryB = nullptr;
     }
-    tmpA.ptr = e1;
+    tmpA.ptr = entryB;
     push_entry(vec, &tmpA.ptr);
 
     Widget* item2 = new Widget(this, "Date (Ascending)");
     update_widget_size(item2, tmpA.f, tmpB);
-    Entry* e2 = (Entry*)alloc_entry();
-    tmpA.ptr = e2;
-    if (e2) {
-        e2->w = item2;
-        *(unsigned long long*)&e2->sortField = 2;
+    Entry* entryC = (Entry*)alloc_entry();
+    tmpA.ptr = entryC;
+    if (entryC) {
+        entryC->w = item2;
+        *(unsigned long long*)&entryC->sortField = 2;
     } else {
-        e2 = nullptr;
+        entryC = nullptr;
     }
-    tmpA.ptr = e2;
+    tmpA.ptr = entryC;
     push_entry(vec, &tmpA.ptr);
 
     Widget* item3 = new Widget(this, "Date (Descending)");
     update_widget_size(item3, tmpA.f, tmpB);
-    Entry* e3 = (Entry*)alloc_entry();
-    tmpA.ptr = e3;
-    if (e3) {
-        e3->w = item3;
-        e3->sortField = 2;
-        e3->sortOrder = 1;
+    Entry* entryD = (Entry*)alloc_entry();
+    tmpA.ptr = entryD;
+    if (entryD) {
+        entryD->w = item3;
+        entryD->sortField = 2;
+        entryD->sortOrder = 1;
     } else {
-        e3 = nullptr;
+        entryD = nullptr;
     }
-    tmpA.ptr = e3;
+    tmpA.ptr = entryD;
     push_entry(vec, &tmpA.ptr);
 
     Widget* item4 = new Widget(this, "MostPopular");
     update_widget_size(item4, tmpA.f, tmpB);
-    Entry* e4 = (Entry*)alloc_entry();
-    tmpA.ptr = e4;
-    if (e4) {
-        e4->w = item4;
-        e4->sortField = 3;
-        e4->sortOrder = 1;
+    Entry* entryE = (Entry*)alloc_entry();
+    tmpA.ptr = entryE;
+    if (entryE) {
+        entryE->w = item4;
+        entryE->sortField = 3;
+        entryE->sortOrder = 1;
     } else {
-        e4 = nullptr;
+        entryE = nullptr;
     }
-    tmpA.ptr = e4;
+    tmpA.ptr = entryE;
     return push_entry(vec, &tmpA.ptr);
 }
 
@@ -963,6 +964,7 @@ void* FilterSideBar::Construct_14161eac0(MenuPageHost* parent /* src: GUESS (hig
 }
 
 // sub_14161d150  name: FilterSideBar::UpdateSelectedEntry  // src: GUESS (confidence: low) (indexes entry by unk9C, copies its id into record, refreshes the label via UpdateSortLabel, then sen)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14161d150: refresh UI menu record from a1->...; release buffer; tail-call UIMenuOK helper.
 void* FilterSideBar::UpdateSelectedEntry() {
     SKD_FN(14161d150);
@@ -1001,8 +1003,8 @@ void* FilterSideBar::UpdateSelectedEntry() {
                 if ((unsigned long long)(tmp.a - buf - 8) > 0x1F)
                     ((void (*)())_invalid_parameter_noinfo_noreturn)();
             }
-            unsigned long long n8 = (unsigned long long)(tmp.c - tmp.a) & 0xFFFFFFFFFFFFFFF8ULL;  // src: GUESS (low)
-            ((void (*)(void*, unsigned long long))operator_delete_sized)((void*)buf, n8 >= 0x1000 ? n8 + 0x27 : n8);  // retail frees (p, size); this was sub_1415a743c() with no arguments
+            unsigned long long bufferSize = (unsigned long long)(tmp.c - tmp.a) & 0xFFFFFFFFFFFFFFF8ULL;  // src: GUESS (low)
+            ((void (*)(void*, unsigned long long))operator_delete_sized)((void*)buf, bufferSize >= 0x1000 ? bufferSize + 0x27 : bufferSize);  // retail frees (p, size); this was sub_1415a743c() with no arguments
         }
     }
     SearchResultsPage_UpdateSortLabel((SearchResultsPage*)record, record->unkC8, record->unkCC);

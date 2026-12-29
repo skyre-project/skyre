@@ -78,40 +78,41 @@ extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_140835ac0  name: CombatMagicCasterStagger::CheckStartCast  // src: COMMONLIB (vtable slot 0x6: bool CheckStartCast(CombatController* a_combatController) override)
+// locals: src: GUESS (confidence: low) (named from their use)
 long long CombatMagicCasterStagger::CheckStartCast_140835ac0(CombatController* apCombatController /* name src: FO4_PDB */) {
     SKD_FN(140835ac0);
     unsigned char result /* src: GUESS (high) */ = 0;
     if (CombatMagicCaster_CheckStartCast_339f0((char*)this, (char*)apCombatController) && !CombatMagicCaster_CheckAlreadyCast_33bb0(this, (long long)apCombatController) && this->CheckTargetValid(apCombatController)) {
-        // splitlocal_fix: retail stack record rsp+0x28..0x38 {v14 +0x0, v15 +0x8} as ONE object (were separate locals)
+        // splitlocal_fix: retail stack record rsp+0x28..0x38 {resolvedAttacker +0x0, attackerPtr +0x8} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v14[0x8 + 0x10];
         using slf_v14_t0 = char*;
-        slf_v14_t0& v14 = *reinterpret_cast<slf_v14_t0*>(slf_v14 + 0x8 + 0x0);
-        static_assert(sizeof(slf_v14_t0) <= 0x8, "splitlocal_fix: v14 overruns its retail slot");
+        slf_v14_t0& resolvedAttacker = *reinterpret_cast<slf_v14_t0*>(slf_v14 + 0x8 + 0x0);
+        static_assert(sizeof(slf_v14_t0) <= 0x8, "splitlocal_fix: resolvedAttacker overruns its retail slot");
         using slf_v14_t1 = char*;
-        slf_v14_t1& v15 = *reinterpret_cast<slf_v14_t1*>(slf_v14 + 0x8 + 0x8);
-        static_assert(sizeof(slf_v14_t1) <= 0x8, "splitlocal_fix: v15 overruns its retail slot");
-        v14 = 0;
-        // splitlocal_fix: retail stack record rsp+0x38..0x48 {v16 +0x0, v17 +0x8} as ONE object (were separate locals)
+        slf_v14_t1& attackerPtr = *reinterpret_cast<slf_v14_t1*>(slf_v14 + 0x8 + 0x8);
+        static_assert(sizeof(slf_v14_t1) <= 0x8, "splitlocal_fix: attackerPtr overruns its retail slot");
+        resolvedAttacker = 0;
+        // splitlocal_fix: retail stack record rsp+0x38..0x48 {threatResolved +0x0, threatPtr +0x8} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v16[0x8 + 0x10];
         using slf_v16_t0 = char*;
-        slf_v16_t0& v16 = *reinterpret_cast<slf_v16_t0*>(slf_v16 + 0x8 + 0x0);
-        static_assert(sizeof(slf_v16_t0) <= 0x8, "splitlocal_fix: v16 overruns its retail slot");
+        slf_v16_t0& threatResolved = *reinterpret_cast<slf_v16_t0*>(slf_v16 + 0x8 + 0x0);
+        static_assert(sizeof(slf_v16_t0) <= 0x8, "splitlocal_fix: threatResolved overruns its retail slot");
         using slf_v16_t1 = char*;
-        slf_v16_t1& v17 = *reinterpret_cast<slf_v16_t1*>(slf_v16 + 0x8 + 0x8);
-        static_assert(sizeof(slf_v16_t1) <= 0x8, "splitlocal_fix: v17 overruns its retail slot");
-        v16 = 0;
-        RefRel g14 = {&v14};
-        RefRel g16 = {&v16};
+        slf_v16_t1& threatPtr = *reinterpret_cast<slf_v16_t1*>(slf_v16 + 0x8 + 0x8);
+        static_assert(sizeof(slf_v16_t1) <= 0x8, "splitlocal_fix: threatPtr overruns its retail slot");
+        threatResolved = 0;
+        RefRel g14 = {&resolvedAttacker};
+        RefRel g16 = {&threatResolved};
         char* targetRef /* src: GUESS (low) */;
         unsigned refId /* src: GUESS (low) */;
-        // splitlocal_fix: retail stack record rsp+0x48..0x58 {v18 +0x0, v19 +0x8} as ONE object (were separate locals)
+        // splitlocal_fix: retail stack record rsp+0x48..0x58 {attackerKey +0x0, attackerAlias +0x8} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v18[0x8 + 0x10];
         using slf_v18_t0 = unsigned;
-        slf_v18_t0& v18 = *reinterpret_cast<slf_v18_t0*>(slf_v18 + 0x8 + 0x0);
-        static_assert(sizeof(slf_v18_t0) <= 0x8, "splitlocal_fix: v18 overruns its retail slot");
+        slf_v18_t0& attackerKey = *reinterpret_cast<slf_v18_t0*>(slf_v18 + 0x8 + 0x0);
+        static_assert(sizeof(slf_v18_t0) <= 0x8, "splitlocal_fix: attackerKey overruns its retail slot");
         using slf_v18_t1 = char*;
-        slf_v18_t1& v19 = *reinterpret_cast<slf_v18_t1*>(slf_v18 + 0x8 + 0x8);
-        static_assert(sizeof(slf_v18_t1) <= 0x8, "splitlocal_fix: v19 overruns its retail slot");
+        slf_v18_t1& attackerAlias = *reinterpret_cast<slf_v18_t1*>(slf_v18 + 0x8 + 0x8);
+        static_assert(sizeof(slf_v18_t1) <= 0x8, "splitlocal_fix: attackerAlias overruns its retail slot");
         char handleBuf[24];  // src: GUESS (low) scratch buffer passed to the handle source
         if (apCombatController->cacheCount) {
             targetRef = (char*)apCombatController->cachedAttacker;
@@ -120,25 +121,25 @@ long long CombatMagicCasterStagger::CheckStartCast_140835ac0(CombatController* a
             refId = apCombatController->attackerHandle;
             targetRef = 0;
         }
-        v18 = refId;
-        v19 = targetRef;
+        attackerKey = refId;
+        attackerAlias = targetRef;
         if (refId) {
-            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&v18, &v14);
-            targetRef = v14;
-            v15 = v14;
+            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&attackerKey, &resolvedAttacker);
+            targetRef = resolvedAttacker;
+            attackerPtr = resolvedAttacker;
         } else {
-            v15 = targetRef;
+            attackerPtr = targetRef;
         }
         // vtable slot 0x50 on this yields the handle source for the threat lookup
         Struct_140835ac0_handleSrc* handleSrc /* src: GUESS (medium) */ = (Struct_140835ac0_handleSrc*)((char* (*)(char*, char*, char*))(*(const CombatMagicCasterStagger_vtbl**)(this))->GetMagicTarget)((char*)this, handleBuf, (char*)apCombatController);
         Actor* threatRef /* src: GUESS (medium) */;  // src: GUESS (confidence: low) (read off the code: threatRef -> Actor)
         if (handleSrc->unk00) {
-            BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)handleSrc, &v16);
-            threatRef = (Actor*)v16;
+            BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)handleSrc, &threatResolved);
+            threatRef = (Actor*)threatResolved;
         } else {
             threatRef = (Actor*)handleSrc->unk08;
         }
-        v17 = (char*)threatRef;
+        threatPtr = (char*)threatRef;
         if (threatRef) {
             if (Actor_IsAttacking_cb920((char*)threatRef) || threatRef->IsBlocking() || threatRef->IsCasting(0)) {
                 result = 1;

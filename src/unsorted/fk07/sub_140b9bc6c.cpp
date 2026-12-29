@@ -3,6 +3,6 @@
 #include "types/hkpRayShapeCollectionFilter.h"
 extern "C" void* hkpConstrainedSystemFilter_dtor_9bfc0(void* a1, char a2);  // 140b9bfc0
 
-extern "C" void* sub_140b9bc6c(hkpRayShapeCollectionFilter* a1, char a2) {
-    return hkpConstrainedSystemFilter_dtor_9bfc0((char*)a1 - 0x20, a2);
+extern "C" void* sub_140b9bc6c(hkpRayShapeCollectionFilter* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return hkpConstrainedSystemFilter_dtor_9bfc0((char*)subobject - 0x20, deleteFlags);
 }

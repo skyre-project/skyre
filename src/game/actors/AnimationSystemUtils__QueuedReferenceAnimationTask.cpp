@@ -106,11 +106,12 @@ AnimationSystemUtils__QueuedReferenceAnimationTask* AnimationSystemUtils__Queued
 }
 
 // sub_140546c98  name: AnimationSystemUtils::QueuedReferenceAnimationTask::`vector deleting destructor'  // src: LE_MAP (??_EQueuedReferenceAnimationTask@AnimationSystemUtils@@WCI@AEPAXI@Z, matched by vtable slot 0x0 of AnimationSystemUtils::QueuedReferenceAnimationTask (+0x38))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140546c98: this-adjustor thunk (-0x38) to sub_140546cb0
-AnimationSystemUtils__QueuedReferenceAnimationTask* AnimationSystemUtils__QueuedReferenceAnimationTask::sub_140546c98(unsigned char a2) {
+AnimationSystemUtils__QueuedReferenceAnimationTask* AnimationSystemUtils__QueuedReferenceAnimationTask::sub_140546c98(unsigned char freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140546c98);
-    char* a1 = (char*)this;
-    return AnimationSystemUtils_QueuedReferenceAnimationTask_delete_46cb0(a1 - 0x38, a2);
+    char* taskBase = (char*)this;
+    return AnimationSystemUtils_QueuedReferenceAnimationTask_delete_46cb0(taskBase - 0x38, freeFlag);
 }
 
 // sub_14019b650  name: AnimationSystemUtils::QueuedReferenceAnimationTask::~QueuedReferenceAnimationTask  // src: FO4_PDB (??1QueuedReferenceAnimationTask@AnimationSystemUtils@@UEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 11.8, 2.2 above the next one)

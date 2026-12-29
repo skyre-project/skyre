@@ -4,6 +4,6 @@
 struct Opaque_140fc8694_a1;
 extern "C" BSQueuedResourceCollectionBase* BSQueuedResourceCollectionBase_delete_c86a0(void* a1, char a2);  // 140fc86a0
 
-extern "C" BSQueuedResourceCollectionBase* sub_140fc8694(Opaque_140fc8694_a1* a1, char a2) {
-    return BSQueuedResourceCollectionBase_delete_c86a0((char*)a1 - 0x38, a2);
+extern "C" BSQueuedResourceCollectionBase* sub_140fc8694(Opaque_140fc8694_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return BSQueuedResourceCollectionBase_delete_c86a0((char*)subobject - 0x38, deleteFlags);
 }

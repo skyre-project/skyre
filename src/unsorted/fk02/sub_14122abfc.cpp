@@ -3,6 +3,6 @@
 #include "types/MovementAgentPathFollowerVirtual.h"
 extern "C" void* MovementAgentPathFollowerVirtual_dtor_2ac30(void* a1, char a2);  // 14122ac30
 
-extern "C" MovementAgentPathFollowerVirtual* sub_14122abfc(void** a1, char a2) {
-    return (MovementAgentPathFollowerVirtual*)MovementAgentPathFollowerVirtual_dtor_2ac30(a1 - 3, a2);
+extern "C" MovementAgentPathFollowerVirtual* sub_14122abfc(void** subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return (MovementAgentPathFollowerVirtual*)MovementAgentPathFollowerVirtual_dtor_2ac30(subobject - 3, deleteFlags);
 }

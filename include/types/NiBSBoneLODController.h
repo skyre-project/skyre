@@ -123,9 +123,9 @@ struct NiBSBoneLODController : public NiTimeController {
     SKD_METHOD NiBSBoneLODController* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_140fed0c0
     SKD_METHOD unsigned int ProcessClone(NiCloningProcess* a2__p);           // sub_140fec7b0
     SKD_METHOD unsigned int CopyMembers(NiBSBoneLODController* dst /* src: GUESS (medium) */, void* cloning /* src: GUESS (low) */); // sub_140feb410
-    SKD_METHOD char SetBoneLOD(int a2 /* src: GUESS (medium) */); // sub_140febae0
+    SKD_METHOD char SetBoneLOD(int lodIndex /* src: GUESS (medium) */); // sub_140febae0
     SKD_METHOD unsigned char ProcessScene();                 // sub_140febc30
-    SKD_METHOD char InitializeData(Struct_140fec380* a2);       // sub_140febd80
+    SKD_METHOD char InitializeData(Struct_140fec380* rootNode /* src: GUESS (low) */);       // sub_140febd80
     SKD_METHOD void ClearBoneLODEntries();              // sub_140fec2d0
     SKD_METHOD long long ResizeBoneArray(unsigned int count /* src: GUESS (medium) */); // sub_140fed580
     SKD_METHOD void CollectMarkedBones(Struct_140fec380* node /* src: GUESS (high) */, void* boneLodTable__p, void* lodMap__p); // sub_140fec380

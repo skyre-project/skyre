@@ -362,16 +362,16 @@ bool BSFaceGenKeyframeMultiple::Interpolate(BSFaceGenKeyframe* keyframe__p, floa
 }
 
 // sub_140431ad0  name: BSFaceGenKeyframeMultiple::Reset  // src: COMMONLIB (vtable slot 0x4: void Reset(bool a_initToZero) override)
-// sub_140431ad0: if !this->flagA, clear float at +0xC if nonzero, call vfunc+0x78(this, this->u32_18, a2), store a2 to flagA.
-long long BSFaceGenKeyframeMultiple::Reset(unsigned char a2) {
+// sub_140431ad0: if !this->flagA, clear float at +0xC if nonzero, call vfunc+0x78(this, this->u32_18, initToZero), store initToZero to flagA.
+long long BSFaceGenKeyframeMultiple::Reset(unsigned char initToZero /* src: GUESS (medium) */) {
     SKD_FN(140431ad0);
     s64 r;
     if (!*(unsigned char*)&this->isUpdated) {
         if (this->timer != 0.0f)
             *(unsigned int*)&this->timer = 0;
         r = ((long long (*)(void*, unsigned int, unsigned char))(*(const BSFaceGenKeyframeMultiple_vtbl**)this)->Allocate)(
-            this, this->count, a2);
-        *(unsigned char*)&this->isUpdated = a2;
+            this, this->count, initToZero);
+        *(unsigned char*)&this->isUpdated = initToZero;
     }
     return r;
 }
@@ -612,11 +612,11 @@ bool BSFaceGenKeyframeMultiple::NotZero() {
 }
 
 // sub_140432080  name: BSFaceGenKeyframeMultiple::IsValueValid  // src: COMMONLIB (vtable slot 0xe: virtual bool IsValueValid(std::uint32_t a_idx))
-// sub_140432080: true if a2 < count (+0x18) and the float at data[a2] (data at +0x10) lies in [0, 1].
-bool BSFaceGenKeyframeMultiple::IsValueValid(unsigned a2) {
+// sub_140432080: true if valueIndex < count (+0x18) and the float at data[valueIndex] (data at +0x10) lies in [0, 1].
+bool BSFaceGenKeyframeMultiple::IsValueValid(unsigned valueIndex /* src: GUESS (medium) */) {
     SKD_FN(140432080);
-    if (a2 < this->count) {
-        float v = ((float*)this->values)[a2];
+    if (valueIndex < this->count) {
+        float v = ((float*)this->values)[valueIndex];
         if (v >= 0.0f && v <= 1.0f)
             return true;
     }

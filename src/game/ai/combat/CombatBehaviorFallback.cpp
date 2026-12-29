@@ -304,56 +304,57 @@ extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream /* src: G
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream /* src: GUESS (medium) */, void* obj /* src: GUESS (low) */);  // 140854fa0
 
 // sub_140883b10  name: CombatBehaviorFallback::Enter  // src: FO4_PDB (order: between 1408832b0 and 140884280; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 922, here 793)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140883b10: evaluates actor/target distance, sight cones, and navmesh reachability to initiate a movement/action controller
 void CombatBehaviorFallback::Enter() {
     SKD_FN(140883b10);
-    clib::BSTArray<void>* a1 = (clib::BSTArray<void>*)this;
+    clib::BSTArray<void>* pathSlot = (clib::BSTArray<void>*)this;
     Struct_140883b10_tls_base* tls_base = (Struct_140883b10_tls_base*)((char**)__readgsqword(0x58))[_tls_index];
     Struct_140883b10_ctx* ctx = (Struct_140883b10_ctx*)tls_base->unk6A0;
     Struct_140883b10_proc* proc = (ctx->unk158)->unk20;
 
-    HandlePair hp1;
+    HandlePair firstPair;
     Actor* actor1;
-    unsigned h1;
+    unsigned firstId;
     if (proc->unkC8 != 0) {
         actor1 = (Actor*)proc->unkD0;
-        h1 = 0;
+        firstId = 0;
     } else {
-        h1 = proc->unk28;
+        firstId = proc->unk28;
         actor1 = nullptr;
     }
-    hp1.handle = h1;
-    hp1.ptr = (char*)actor1;
+    firstPair.handle = firstId;
+    firstPair.ptr = (char*)actor1;
 
-    RefGuard g1;
-    if (h1 != 0) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp1.handle, &g1.ref);
-        actor1 = (Actor*)g1.ref;
+    RefGuard firstGuard;
+    if (firstId != 0) {
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&firstPair.handle, &firstGuard.ref);
+        actor1 = (Actor*)firstGuard.ref;
         ctx = (Struct_140883b10_ctx*)tls_base->unk6A0;
     }
-    g1.ptr = (char*)actor1;
+    firstGuard.ptr = (char*)actor1;
 
     Struct_140883b10_proc* proc2 = (ctx->unk158)->unk20;
-    HandlePair hp2;
+    HandlePair secondPair;
     Actor* actor2;
-    unsigned h2;
+    unsigned secondId;
     if (proc2->unkC8 != 0) {
         actor2 = proc2->unkD8;
-        h2 = 0;
+        secondId = 0;
     } else {
-        h2 = proc2->unk2C;
+        secondId = proc2->unk2C;
         actor2 = nullptr;
     }
-    hp2.handle = h2;
-    hp2.ptr = (char*)actor2;
+    secondPair.handle = secondId;
+    secondPair.ptr = (char*)actor2;
 
-    RefGuard g2;
-    if (h2 != 0) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp2.handle, &g2.ref);
-        actor2 = (Actor*)g2.ref;
-        g2.ptr = (char*)actor2;
+    RefGuard secondGuard;
+    if (secondId != 0) {
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&secondPair.handle, &secondGuard.ref);
+        actor2 = (Actor*)secondGuard.ref;
+        secondGuard.ptr = (char*)actor2;
     } else {
-        g2.ptr = (char*)actor2;
+        secondGuard.ptr = (char*)actor2;
     }
 
     if (Actor_IsPointInViewCone((char*)actor2, (float*)&actor1->data.location, kFloat_2p094395) &&
@@ -385,21 +386,21 @@ void CombatBehaviorFallback::Enter() {
             dest[2] = tz;
 
             float min_r = fCombatFallbackMinMovementDistance;
-            float r0 = actor1->GetBoundRadius();
-            float r = (r0 > min_r) ? r0 : min_r;
-            float f2 = CombatPath_CalculateSpeed_d9bb0(actor1, 1, 1);
+            float boundRadius = actor1->GetBoundRadius();
+            float r = (boundRadius > min_r) ? boundRadius : min_r;
+            float pathSpeed = CombatPath_CalculateSpeed_d9bb0(actor1, 1, 1);
 
-            if (CombatController_CheckStraightPath(cur_proc, dest, f2, r)) {
+            if (CombatController_CheckStraightPath(cur_proc, dest, pathSpeed, r)) {
                 void* res = CombatPathUtilities_CreateStraightPath(actor1, (int*)dest, kFloat_Neg1_copy2, 1);
-                BSTSmartPointer_CombatPath_Set((volatile long**)a1, (volatile long*)res);
-                CombatPath_Start((long long*)a1->data);
-                *(float*)&a1->capacity = AITimer_fTimer;
-                a1->pad0C = 0x3F000000;
+                BSTSmartPointer_CombatPath_Set((volatile long**)pathSlot, (volatile long*)res);
+                CombatPath_Start((long long*)pathSlot->data);
+                *(float*)&pathSlot->capacity = AITimer_fTimer;
+                pathSlot->pad0C = 0x3F000000;
             }
         }
     }
 
-    if (a1->data == nullptr) {
+    if (pathSlot->data == nullptr) {
         char* cur_ctx = (char*)tls_base->unk6A0;
         CombatBehaviorThread_SetStatus(cur_ctx, (char*)1);
         CombatBehaviorThread_Ascend(cur_ctx);
@@ -407,6 +408,7 @@ void CombatBehaviorFallback::Enter() {
 }
 
 // sub_140883e30  name: CombatBehaviorFallback::Update  // src: FO4_PDB (order: between 1408832b0 and 140884280; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1101, here 1092)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140883e30: updates target tracking/combat state and validates line-of-sight and distance thresholds
 void CombatBehaviorFallback::Update() {
     SKD_FN(140883e30);
@@ -480,20 +482,20 @@ void CombatBehaviorFallback::Update() {
         Struct_140883e30_handle_mgr* handle_mgr1 = (Struct_140883e30_handle_mgr*)((Struct_140883e30_unk158*)thread_ctx->unk158)->unk20;  // src: GUESS (medium)
 
         Character* ptr1 = nullptr;  // src: GUESS (low)
-        unsigned int h1 = 0;  // src: GUESS (low)
+        unsigned int firstId = 0;  // src: GUESS (low)
         if (handle_mgr1->unkC8) {
             ptr1 = (Character*)handle_mgr1->unkD0;
         } else {
-            h1 = handle_mgr1->unk28;
+            firstId = handle_mgr1->unk28;
         }
 
-        HandlePair_140883e30 hp1;
-        hp1.handle = h1;
-        hp1.ptr = (char*)ptr1;
+        HandlePair_140883e30 firstPair;
+        firstPair.handle = firstId;
+        firstPair.ptr = (char*)ptr1;
 
         HandleRefGuard guard1;
-        if (h1) {
-            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp1.handle, &guard1.ref);
+        if (firstId) {
+            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&firstPair.handle, &guard1.ref);
             ptr1 = (Character*)guard1.ref;
             thread_ctx = (Struct_140883e30_thread_ctx*)tls_base->unk6A0;
         }
@@ -501,20 +503,20 @@ void CombatBehaviorFallback::Update() {
 
         Struct_140883e30_handle_mgr2* handle_mgr2 = (Struct_140883e30_handle_mgr2*)((Struct_140883e30_unk158*)thread_ctx->unk158)->unk20;  // src: GUESS (medium)
         TESObjectREFR* ptr2 = nullptr;  // src: GUESS (low) [retyped ptr2 -> TESObjectREFR: GUESS (confidence: medium), read off the code]
-        unsigned int h2 = 0;  // src: GUESS (low)
+        unsigned int secondId = 0;  // src: GUESS (low)
         if (handle_mgr2->unkC8) {
             ptr2 = (TESObjectREFR*)handle_mgr2->unkD8;
         } else {
-            h2 = handle_mgr2->unk2C;
+            secondId = handle_mgr2->unk2C;
         }
 
-        HandlePair_140883e30 hp2;
-        hp2.handle = h2;
-        hp2.ptr = (char*)ptr2;
+        HandlePair_140883e30 secondPair;
+        secondPair.handle = secondId;
+        secondPair.ptr = (char*)ptr2;
 
         HandleRefGuard guard2;
-        if (h2) {
-            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp2.handle, &guard2.ref);
+        if (secondId) {
+            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&secondPair.handle, &guard2.ref);
             ptr2 = (TESObjectREFR*)guard2.ref;
         }
         guard2.ptr = (char*)ptr2;

@@ -109,7 +109,7 @@ struct ImageSpaceModifierInstanceRB : public ImageSpaceModifierInstanceTemp {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ImageSpaceModifierInstanceRB* Construct_1402a4ca0(float unk48, float duration /* src: GUESS (medium) */, void* modifier /* src: GUESS (medium) */, float arg4 /* src: GUESS (medium) */, float rampUp, float start, float rampDown, float downStart, unsigned int* blurCenter /* src: GUESS (medium) */);           // sub_1402a4ca0
     SKD_METHOD __int64 Update();                        // sub_1402a4da0
-    SKD_METHOD ImageSpaceModifierInstanceRB* DeletingDtor(unsigned int a2);       // sub_1402a5670
+    SKD_METHOD ImageSpaceModifierInstanceRB* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1402a5670
     static SKD_METHOD void* Trigger(float f48Val /* src: GUESS (low) forwarded to Obj ctor */, float f4cVal /* src: GUESS (low) forwarded to Obj ctor */, float f50Val /* src: GUESS (low) forwarded to Obj ctor */, float f54Val /* src: GUESS (low) forwarded to Obj ctor */, float f58Val /* src: GUESS (low) forwarded to Obj ctor */, int* params /* src: GUESS (low) forwarded to Obj ctor */, float extra /* src: GUESS (low) forwarded to Obj ctor */); // sub_1402a5020
     static SKD_METHOD volatile long* Trigger_1402a4e20(float posX /* src: GUESS (low) */, float posY /* src: GUESS (low) */, float posZ /* src: GUESS (low) */, float posW /* src: GUESS (low) */, int mode /* src: GUESS (low) */, long long refHandle /* src: GUESS (low) */, int extra /* src: GUESS (low) */); // sub_1402a4e20
 };

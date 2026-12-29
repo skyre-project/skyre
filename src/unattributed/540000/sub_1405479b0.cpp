@@ -25,13 +25,13 @@ static_assert(sizeof(Struct_1405479b0_self) == 0x40, "Struct_1405479b0_self layo
 
 extern "C" char AnimationSystemUtils_GetClipInfoFromEvent(void* a1, int a2, void* a3, void* a4);  // 140547a50
 
-extern "C" unsigned char sub_1405479b0(Struct_1405479b0_self* self /* src: GUESS (medium) */, long long a2, Struct_140547a50* a3) {
+extern "C" unsigned char sub_1405479b0(Struct_1405479b0_self* self /* src: GUESS (medium) */, long long event /* src: GUESS (medium) */, Struct_140547a50* clipInfo /* src: GUESS (medium) */) {
     unsigned char result = 0;  // src: GUESS (medium)
     long long refObj = 0;  // src: GUESS (medium)
     try {
         (*(void (**)(void*, long long*))(self->unk38)->unk10)(&self->unk38, &refObj);
         if (refObj) {
-            result = AnimationSystemUtils_GetClipInfoFromEvent((void*)refObj, -1, (void*)a2, a3);
+            result = AnimationSystemUtils_GetClipInfoFromEvent((void*)refObj, -1, (void*)event, clipInfo);
         }
     } catch (...) {
         throw;

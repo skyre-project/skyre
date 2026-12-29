@@ -28,8 +28,8 @@ struct BSPlatform__BSUserContentSearcherAgent {
     SKD_METHOD long long SearchPlayerContent_14132b5d0(char* context /* src: GUESS (medium) */); // sub_14132b5d0
     SKD_METHOD int64_t RequestListBookmarkedContent(char* callback /* src: GUESS (medium) */); // sub_14132b910
     SKD_METHOD int64_t GetCollection(void* arg__p, void* callback__p); // sub_14132e340
-    SKD_METHOD int64_t SearchPlayerContent_14132d250(int a2, void* a3__p); // sub_14132d250
-    SKD_METHOD uint64_t ListAuthoredCollection(unsigned long long a2); // sub_14132e070
+    SKD_METHOD int64_t SearchPlayerContent_14132d250(int pageCount /* src: GUESS (medium) */, void* a3__p); // sub_14132d250
+    SKD_METHOD uint64_t ListAuthoredCollection(unsigned long long doneCallback /* src: GUESS (medium) */); // sub_14132e070
 };
 
 static_assert(sizeof(BSPlatform__BSUserContentSearcherAgent) == 0x10, "BSPlatform__BSUserContentSearcherAgent layout");

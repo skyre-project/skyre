@@ -128,7 +128,7 @@ struct bhkConstraint : public bhkSerializable {
     // flat union member was: const bhkConstraint_vtbl* vtbl;               // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkConstraint* DeletingDtor(unsigned int a2);       // sub_1403f9350
+    SKD_METHOD bhkConstraint* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1403f9350
     SKD_METHOD long long NotifyOwnerChildThenUpdate(NiStream* arg /* src: GUESS (low) */); // sub_141091700
     SKD_METHOD long long ForwardToConstrainedObject(NiStream* arg /* src: GUESS (low) */); // sub_141091750
     SKD_METHOD void** Destruct(__int64 unused /* src: GUESS (low) */);           // sub_141091830

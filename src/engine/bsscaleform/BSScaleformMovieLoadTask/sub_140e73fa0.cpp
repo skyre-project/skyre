@@ -64,7 +64,7 @@ extern "C" unsigned long long GStringLH_CopyConstructHelper(void* out, void* src
 extern "C" char* GHashsetCachedNodeEntry_ctor_74190(void* dst, void* src);  // 140e74190
 extern "C" void* HashMap_SetCapacity(void* a1, void* a2, unsigned long long a3, void* a4);  // 140e74a50
 
-extern "C" unsigned long long sub_140e73fa0(Struct_140e743f0* table /* src: GUESS (medium) */, Struct_140e743f0* a2 /* src: GUESS (low) */, Struct_140e73fa0_keyValue* keyValue /* src: GUESS (medium) */, unsigned long long hash /* src: GUESS (medium) */) {
+extern "C" unsigned long long sub_140e73fa0(Struct_140e743f0* table /* src: GUESS (medium) */, Struct_140e743f0* heap /* src: GUESS (low) */, Struct_140e73fa0_keyValue* keyValue /* src: GUESS (medium) */, unsigned long long hash /* src: GUESS (medium) */) {
     unsigned long long newCap;  // src: GUESS (medium)
     Struct_140e73fa0* header = table->unk00;  // src: GUESS (medium)
     if (table->unk00) {
@@ -75,7 +75,7 @@ extern "C" unsigned long long sub_140e73fa0(Struct_140e743f0* table /* src: GUES
     } else {
         newCap = 8;
     }
-    HashMap_SetCapacity(table, a2, newCap, a2);
+    HashMap_SetCapacity(table, heap, newCap, heap);
 LABEL_6: {
     // bucket index = hash & mask
     unsigned long long bucket = table->unk00->unk08 & hash;  // src: GUESS (high)

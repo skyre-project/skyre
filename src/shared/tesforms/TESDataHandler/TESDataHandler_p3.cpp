@@ -415,6 +415,7 @@ void TESDataHandler::UnloadCell(int16_t cellX /* src: GUESS (medium) */, int16_t
 }
 
 // sub_1401bcf40  name: TESDataHandler::PlaceReferenceInCell  // src: GUESS (confidence: medium) (reads ref position, finds or loads the grid cell, verifies it, then attaches the ref)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1401bcf40: finds or loads the cell for a reference's coordinates and attaches the reference to it
 bool TESDataHandler::PlaceReferenceInCell(TESObjectREFR* ref /* src: GUESS (medium) */, TESWorldSpace* world /* src: GUESS (medium) */) {
     SKD_FN(1401bcf40);
@@ -453,11 +454,11 @@ bool TESDataHandler::PlaceReferenceInCell(TESObjectREFR* ref /* src: GUESS (medi
             return false;
     }
 
-    float x2 = ref->data.location.x;  // src: GUESS (low) re-read position
-    float y2 = ref->data.location.y;  // src: GUESS (low) re-read position
+    float refPosX = ref->data.location.x;  // src: GUESS (low) re-read position
+    float refPosY = ref->data.location.y;  // src: GUESS (low) re-read position
     Opaque_1401bcf40_cellWorld* cellWorld = (Opaque_1401bcf40_cellWorld*)((cell->unk40 & 1) ? nullptr : cell->unk128);  // src: GUESS (medium) parent worldspace
 
-    long long* checkCell = LookupCell(this, x2, y2, (char*)cellWorld);  // src: GUESS (medium)
+    long long* checkCell = LookupCell(this, refPosX, refPosY, (char*)cellWorld);  // src: GUESS (medium)
     if ((long long*)cell != checkCell)
         return false;
 

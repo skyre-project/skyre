@@ -1044,10 +1044,10 @@ void* BGSStoryTeller::ShutDownQuestHelper(void* obj /* src: GUESS (medium) */) {
 
 // sub_14053d110  name: BGSStoryTeller::~BGSStoryTeller  // src: COMMONLIB (vtable slot 0x0: ~BGSStoryTeller() override)
 // sub_14053d110: runs sub_14053a0c0(this); if (flags & 1) frees this with size 0xd8; returns this.
-BGSStoryTeller* BGSStoryTeller::DeletingDtor(unsigned int a2) {
+BGSStoryTeller* BGSStoryTeller::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14053d110);
     BGSStoryTeller_dtor(this);
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0xd8u);
     return this;
 }
@@ -1273,40 +1273,40 @@ void BGSStoryTeller::BeginShutDownQuest(void* obj) {
 
 // sub_14053b480  name: BGSStoryTeller::SaveGame  // src: LE_MAP (?SaveGame@BGSStoryTeller@@QBEXPAVBGSSaveGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14053b480: saves array and scatter-table state to BGSSaveGameBuffer
-void BGSStoryTeller::SaveGame(BGSSaveGameBuffer* a2) {
+void BGSStoryTeller::SaveGame(BGSSaveGameBuffer* buffer /* src: GUESS (high) */) {
     SKD_FN(14053b480);
     BGSStoryTeller* const self_ = this;
     uint32_t count = self_->queuedStartQuests.size;
-    a2->SaveDataEndian(&count, 4);
+    buffer->SaveDataEndian(&count, 4);
     for (uint32_t i = 0; i < count; ++i) {
-        BGSStoryEvent_SaveGame(((Struct_14053b480_data_el*)self_->queuedStartQuests.data)[(size_t)i].unk00, a2);
+        BGSStoryEvent_SaveGame(((Struct_14053b480_data_el*)self_->queuedStartQuests.data)[(size_t)i].unk00, buffer);
     }
 
     count = self_->runningQuests.size;
-    a2->SaveDataEndian(&count, 4);
+    buffer->SaveDataEndian(&count, 4);
     for (uint32_t i = 0; i < count; ++i) {
-        BGSStoryEvent_SaveGame(((Struct_14053b480_data_el*)self_->runningQuests.data)[(size_t)i].unk00, a2);
+        BGSStoryEvent_SaveGame(((Struct_14053b480_data_el*)self_->runningQuests.data)[(size_t)i].unk00, buffer);
     }
 
     count = self_->queuedStopQuests.size;
-    a2->SaveDataEndian(&count, 4);
+    buffer->SaveDataEndian(&count, 4);
     for (uint32_t i = 0; i < count; ++i) {
-        a2->WriteTag3(((unsigned long long*)self_->queuedStopQuests.data)[i]);
+        buffer->WriteTag3(((unsigned long long*)self_->queuedStopQuests.data)[i]);
     }
 
     count = self_->infoClearQuests.size;
-    a2->SaveDataEndian(&count, 4);
+    buffer->SaveDataEndian(&count, 4);
     for (uint32_t i = 0; i < count; ++i) {
-        a2->WriteTag3(((unsigned long long*)self_->infoClearQuests.data)[i]);
+        buffer->WriteTag3(((unsigned long long*)self_->infoClearQuests.data)[i]);
     }
 
     count = self_->helloTopicQuests.size;
-    a2->SaveDataEndian(&count, 4);
+    buffer->SaveDataEndian(&count, 4);
     for (uint32_t i = 0; i < count; ++i) {
-        a2->WriteTag3(((unsigned long long*)self_->helloTopicQuests.data)[i]);
+        buffer->WriteTag3(((unsigned long long*)self_->helloTopicQuests.data)[i]);
     }
 
-    a2->SaveVariableSizedValue(self_->questStageWaitMap.capacity - self_->questStageWaitMap.free, nullptr, nullptr);
+    buffer->SaveVariableSizedValue(self_->questStageWaitMap.capacity - self_->questStageWaitMap.free, nullptr, nullptr);
 
     ScatterEntry* table = (ScatterEntry*)self_->questStageWaitMap.entries;
     ScatterEntry* cur = nullptr;
@@ -1338,18 +1338,18 @@ void BGSStoryTeller::SaveGame(BGSSaveGameBuffer* a2) {
             sub = cur->val;
         }
 
-        a2->BGSSaveGameBuffer::WriteNumericID(key);
+        buffer->BGSSaveGameBuffer::WriteNumericID(key);
 
         uint32_t subCount = sub ? sub->size : 0;
-        a2->SaveVariableSizedValue(subCount, nullptr, nullptr);
+        buffer->SaveVariableSizedValue(subCount, nullptr, nullptr);
 
         if (subCount) {
             size_t offset = 0;
             u64 rem = subCount;
             do {
                 Struct_14053b480_elem* elem = (Struct_14053b480_elem*)(sub->data + offset);
-                a2->SaveDataEndian(elem, 4);
-                a2->SaveDataEndian(&elem->unk04, 4);
+                buffer->SaveDataEndian(elem, 4);
+                buffer->SaveDataEndian(&elem->unk04, 4);
                 offset += 8;
                 --rem;
             } while (rem);
@@ -1360,7 +1360,7 @@ void BGSStoryTeller::SaveGame(BGSSaveGameBuffer* a2) {
         } while (cur < end && !cur->next);
     }
 
-    a2->SaveDataEndian(&this->startUpQuestsInitialized, 1);
+    buffer->SaveDataEndian(&this->startUpQuestsInitialized, 1);
 }
 
 // sub_14053baf0  name: BGSStoryTeller::Revert  // src: LE_MAP (?Revert@BGSStoryTeller@@QAEXPAVBGSLoadGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

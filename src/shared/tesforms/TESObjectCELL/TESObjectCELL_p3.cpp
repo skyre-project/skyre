@@ -1501,7 +1501,7 @@ unsigned TESObjectCELL::RefreshAllEntries() {
 // sub_1402c4690  name: TESObjectCELL::GetScaleBasedOnLocation  // src: LE_MAP (?GetScaleBasedOnLocation@TESObjectCELL@@QAEMPAVTESRegionPoint@@W4REGION_DATA_ID@@PAVTESRegionObjectBase@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_1402c4690 (evaluate polygon/region influence factor across linked entries)
-float TESObjectCELL::GetScaleBasedOnLocation(float* a2, int a3, TESRegionGrassObject* regionGrassObject) {
+float TESObjectCELL::GetScaleBasedOnLocation(float* position /* src: GUESS (medium) */, int regionKey /* src: GUESS (medium) */, TESRegionGrassObject* regionGrassObject) {
     SKD_FN(1402c4690);
     Struct_1402c4690_v9* regionList;
     {
@@ -1537,7 +1537,7 @@ float TESObjectCELL::GetScaleBasedOnLocation(float* a2, int a3, TESRegionGrassOb
 
         {
             float curZero = zero;
-            TESRegionData* regionDataList = TESRegionDataList_Find(entry->field20, a3);
+            TESRegionData* regionDataList = TESRegionDataList_Find(entry->field20, regionKey);
             if (!regionDataList)
                 goto next_item;
             if (!regionDataList->IsLoaded())
@@ -1562,8 +1562,8 @@ float TESObjectCELL::GetScaleBasedOnLocation(float* a2, int a3, TESRegionGrassOb
                 if (curZero > zero)
                     goto check_cond;
                 unsigned int u = TESRegionPointList_GetDistanceInsideAtMax((char*)node);
-                float v20 = (float)(int64_t)(uint64_t)u;
-                float polygonEdgeFalloff = TESRegionPointList_GetScaleBasedOnLocation(node, a2, v20);
+                float insideDistance = (float)(int64_t)(uint64_t)u;
+                float polygonEdgeFalloff = TESRegionPointList_GetScaleBasedOnLocation(node, position, insideDistance);
                 polyList = polyList->next;
                 curZero = maxss(minss(polygonEdgeFalloff, one), curZero);
             } while (polyList);
@@ -1584,8 +1584,8 @@ float TESObjectCELL::GetScaleBasedOnLocation(float* a2, int a3, TESRegionGrassOb
                 ((unsigned int (*)(void*))(*(TESRegionGrassObject_vtbl**)regionGrassObject)->GetID)(regionGrassObject) == 0) {
                 void* mgr = g_pTESDataHandler->regionDataManager;
                 void* objectsData = ((TESRegionDataManager*)mgr)->AsRegionDataObjects(regionDataList);
-                Opaque_1402c4690_v23* v23 = (Opaque_1402c4690_v23*)(*(char* (**)(void*))(*(char**)objectsData + 0x50))(objectsData);
-                ok = TESRegionObjectList_IsInListTOL((char*)v23, regionGrassObject, 1, 0) != 0;
+                Opaque_1402c4690_v23* objectList = (Opaque_1402c4690_v23*)(*(char* (**)(void*))(*(char**)objectsData + 0x50))(objectsData);
+                ok = TESRegionObjectList_IsInListTOL((char*)objectList, regionGrassObject, 1, 0) != 0;
             } else if (((unsigned int (*)(void*))(*(TESRegionData_vtbl**)regionDataList)->GetType)(regionDataList) == 6 &&
                        regionGrassObject &&
                        ((void* (*)(void*))(*(TESRegionGrassObject_vtbl**)regionGrassObject)->GetObjectA)(regionGrassObject) &&
@@ -1599,10 +1599,10 @@ float TESObjectCELL::GetScaleBasedOnLocation(float* a2, int a3, TESRegionGrassOb
                 } else {
                     unk14 = -1;
                 }
-                Struct_1402c4690_p* p10 = (Struct_1402c4690_p*)((char* (*)(void*))(*(TESRegionGrassObject_vtbl**)regionGrassObject)->GetObjectA)(regionGrassObject);
-                int v27 = p10->unk14;
+                Struct_1402c4690_p* baseObject = (Struct_1402c4690_p*)((char* (*)(void*))(*(TESRegionGrassObject_vtbl**)regionGrassObject)->GetObjectA)(regionGrassObject);
+                int objectId = baseObject->unk14;
                 TESRegionGrassObjectList* entryListNode = (TESRegionGrassObjectList*)((*(void* (**)(void*))(*(char**)grassData + 0x48))(grassData));
-                ok = TESRegionGrassObjectList_Find(entryListNode, v27, unk14) != 0;
+                ok = TESRegionGrassObjectList_Find(entryListNode, objectId, unk14) != 0;
             } else {
                 ok = true;
             }
@@ -1614,7 +1614,7 @@ float TESObjectCELL::GetScaleBasedOnLocation(float* a2, int a3, TESRegionGrassOb
                         break;
                     unsigned int u = TESRegionPointList_GetDistanceInsideAtMax((char*)node);
                     float v30 = (float)(int64_t)(uint64_t)u;
-                    float polygonEdgeFalloff = TESRegionPointList_GetScaleBasedOnLocation(node, a2, v30);
+                    float polygonEdgeFalloff = TESRegionPointList_GetScaleBasedOnLocation(node, position, v30);
                     polyList = polyList->next;
                     curZero = maxss(minss(polygonEdgeFalloff, one), curZero);
                 }
@@ -1714,20 +1714,22 @@ unsigned int TESObjectCELL::GetDetachTime() {
 }
 
 // sub_1402bf550  name: TESObjectCELL::SetInterior  // src: FO4_PDB (TESObjectCELL::SetInterior; confidence: high; stands at the same place in 3 paired functions; size 1.29)
+// locals: src: GUESS (confidence: medium) (named from their use)
 unsigned short TESObjectCELL::SetInterior(char* b) {
     SKD_FN(1402bf550);
     char* a = (char*)this;
-    unsigned short t1 = *(unsigned short*)(a + 0x40);
-    *(unsigned short*)(a + 0x40) = (((unsigned char)(unsigned long long)(b) == 0) ? (unsigned short)((unsigned short)((unsigned int)((unsigned short)((unsigned int)(t1)))) & (unsigned short)(0xfffeu)) : (unsigned short)((unsigned short)((unsigned int)(t1)) | 0x1u));
-    return (unsigned short)((unsigned short)((unsigned int)((unsigned short)((unsigned int)(t1)))) & (unsigned short)(0xfffeu));
+    unsigned short flags = *(unsigned short*)(a + 0x40);
+    *(unsigned short*)(a + 0x40) = (((unsigned char)(unsigned long long)(b) == 0) ? (unsigned short)((unsigned short)((unsigned int)((unsigned short)((unsigned int)(flags)))) & (unsigned short)(0xfffeu)) : (unsigned short)((unsigned short)((unsigned int)(flags)) | 0x1u));
+    return (unsigned short)((unsigned short)((unsigned int)((unsigned short)((unsigned int)(flags)))) & (unsigned short)(0xfffeu));
 }
 
 // sub_1402c39b0  name: TESObjectCELL::SetWorldSpace  // src: FO4_PDB (TESObjectCELL::SetWorldSpace; confidence: medium; stands at the same place in 1 paired function; size 1.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void TESObjectCELL::SetWorldSpace(char* b) {
     SKD_FN(1402c39b0);
     char* a = (char*)this;
-    unsigned char t1 = *(unsigned char*)(a + 0x40);
-    if ((t1 & 0x1u) != 0) {
+    unsigned char flags = *(unsigned char*)(a + 0x40);
+    if ((flags & 0x1u) != 0) {
         return;
     }
     *(char**)(a + 0x128) = b;
@@ -1735,10 +1737,11 @@ void TESObjectCELL::SetWorldSpace(char* b) {
 }
 
 // sub_1402c5c70  name: TESObjectCELL::SetHasTempData  // src: FO4_PDB (TESObjectCELL::SetHasTempData; confidence: medium; stands at the same place in 1 paired function; size 1.29)
+// locals: src: GUESS (confidence: medium) (named from their use)
 unsigned short TESObjectCELL::SetHasTempData(char* b) {
     SKD_FN(1402c5c70);
     char* a = (char*)this;
-    unsigned short t1 = *(unsigned short*)(a + 0x40);
-    *(unsigned short*)(a + 0x40) = (((unsigned char)(unsigned long long)(b) == 0) ? (unsigned short)((unsigned short)((unsigned int)((unsigned short)((unsigned int)(t1)))) & (unsigned short)(0xffefu)) : (unsigned short)((unsigned short)((unsigned int)(t1)) | 0x10u));
-    return (unsigned short)((unsigned short)((unsigned int)((unsigned short)((unsigned int)(t1)))) & (unsigned short)(0xffefu));
+    unsigned short flags = *(unsigned short*)(a + 0x40);
+    *(unsigned short*)(a + 0x40) = (((unsigned char)(unsigned long long)(b) == 0) ? (unsigned short)((unsigned short)((unsigned int)((unsigned short)((unsigned int)(flags)))) & (unsigned short)(0xffefu)) : (unsigned short)((unsigned short)((unsigned int)(flags)) | 0x10u));
+    return (unsigned short)((unsigned short)((unsigned int)((unsigned short)((unsigned int)(flags)))) & (unsigned short)(0xffefu));
 }

@@ -401,6 +401,7 @@ bool BGSExplosion::Load(TESFile* mod) {
 }
 
 // sub_140260f30  name: BGSExplosion::InitItemImpl  // src: COMMONLIB (vtable slot 0x13: void InitItemImpl() override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140260f30 -- if flag bit3 of p1+0x10 clear: resolve five form references stored at p1+0x98/0xa0/0xa8/0xb0/
 // 0xb8/0xc0 (form id -> object via sub_1401e5ae0/sub_1401e6d00 then sub_1401e5860 or sub_140559a10, with RTTI casts
 // for the typed slots), then run sub_1401e8670 / sub_1401e1e90 on the two sub-blocks and sub_1401e60b0(p1, 1).
@@ -408,53 +409,53 @@ void BGSExplosion::InitItemImpl() {
     SKD_FN(140260f30);
     if (((this->formFlags) >> 3 & 1) == 0) {
         unsigned int itempInt /* name src: FO4_PDB */;
-        Opaque_140260f30_uVar1* uVar1;
+        Opaque_140260f30_uVar1* resolvedForm;
 
         itempInt = *(unsigned int*)&this->data.light;
         if (itempInt != 0) {
-            uVar1 = (Opaque_140260f30_uVar1*)(TESForm_GetFile(this, 0xffffffffu));
-            TESForm_AddCompileIndex(&itempInt, uVar1);
-            uVar1 = (Opaque_140260f30_uVar1*)(TESForm_GetFormByNumericID(itempInt));
-            uVar1 = (Opaque_140260f30_uVar1*)(RTDynamicCast_a97da(uVar1, 0, desc_1420db9f8, desc_1420dc1b8, 0));
-            *(void**)&this->data.light = uVar1;
+            resolvedForm = (Opaque_140260f30_uVar1*)(TESForm_GetFile(this, 0xffffffffu));
+            TESForm_AddCompileIndex(&itempInt, resolvedForm);
+            resolvedForm = (Opaque_140260f30_uVar1*)(TESForm_GetFormByNumericID(itempInt));
+            resolvedForm = (Opaque_140260f30_uVar1*)(RTDynamicCast_a97da(resolvedForm, 0, desc_1420db9f8, desc_1420dc1b8, 0));
+            *(void**)&this->data.light = resolvedForm;
         }
         itempInt = *(unsigned int*)&this->data.sound1;
         if (itempInt != 0) {
-            uVar1 = (Opaque_140260f30_uVar1*)(TESForm_GetFile(this, 0xffffffffu));
-            TESForm_AddCompileIndex(&itempInt, uVar1);
-            uVar1 = (Opaque_140260f30_uVar1*)(BGSAudio_GetSoundDescriptor_59a10(itempInt));
-            *(void**)&this->data.sound1 = uVar1;
+            resolvedForm = (Opaque_140260f30_uVar1*)(TESForm_GetFile(this, 0xffffffffu));
+            TESForm_AddCompileIndex(&itempInt, resolvedForm);
+            resolvedForm = (Opaque_140260f30_uVar1*)(BGSAudio_GetSoundDescriptor_59a10(itempInt));
+            *(void**)&this->data.sound1 = resolvedForm;
         }
         itempInt = *(unsigned int*)&this->data.sound2;
         if (itempInt != 0) {
-            uVar1 = (Opaque_140260f30_uVar1*)(TESForm_GetFile(this, 0xffffffffu));
-            TESForm_AddCompileIndex(&itempInt, uVar1);
-            uVar1 = (Opaque_140260f30_uVar1*)(BGSAudio_GetSoundDescriptor_59a10(itempInt));
-            *(void**)&this->data.sound2 = uVar1;
+            resolvedForm = (Opaque_140260f30_uVar1*)(TESForm_GetFile(this, 0xffffffffu));
+            TESForm_AddCompileIndex(&itempInt, resolvedForm);
+            resolvedForm = (Opaque_140260f30_uVar1*)(BGSAudio_GetSoundDescriptor_59a10(itempInt));
+            *(void**)&this->data.sound2 = resolvedForm;
         }
         itempInt = *(unsigned int*)&this->data.impactDataSet;
         if (itempInt != 0) {
-            uVar1 = (Opaque_140260f30_uVar1*)(TESForm_GetFile(this, 0xffffffffu));
-            TESForm_AddCompileIndex(&itempInt, uVar1);
-            uVar1 = (Opaque_140260f30_uVar1*)(TESForm_GetFormByNumericID(itempInt));
-            uVar1 = (Opaque_140260f30_uVar1*)(RTDynamicCast_a97da(uVar1, 0, desc_1420db9f8, desc_1420dbd08, 0));
-            *(void**)&this->data.impactDataSet = uVar1;
+            resolvedForm = (Opaque_140260f30_uVar1*)(TESForm_GetFile(this, 0xffffffffu));
+            TESForm_AddCompileIndex(&itempInt, resolvedForm);
+            resolvedForm = (Opaque_140260f30_uVar1*)(TESForm_GetFormByNumericID(itempInt));
+            resolvedForm = (Opaque_140260f30_uVar1*)(RTDynamicCast_a97da(resolvedForm, 0, desc_1420db9f8, desc_1420dbd08, 0));
+            *(void**)&this->data.impactDataSet = resolvedForm;
         }
         itempInt = *(unsigned int*)&this->data.impactPlacedObject;
         if (itempInt != 0) {
-            uVar1 = (Opaque_140260f30_uVar1*)(TESForm_GetFile(this, 0xffffffffu));
-            TESForm_AddCompileIndex(&itempInt, uVar1);
-            uVar1 = (Opaque_140260f30_uVar1*)(TESForm_GetFormByNumericID(itempInt));
-            uVar1 = (Opaque_140260f30_uVar1*)(RTDynamicCast_a97da(uVar1, 0, desc_1420db9f8, desc_1420dba80, 0));
-            *(void**)&this->data.impactPlacedObject = uVar1;
+            resolvedForm = (Opaque_140260f30_uVar1*)(TESForm_GetFile(this, 0xffffffffu));
+            TESForm_AddCompileIndex(&itempInt, resolvedForm);
+            resolvedForm = (Opaque_140260f30_uVar1*)(TESForm_GetFormByNumericID(itempInt));
+            resolvedForm = (Opaque_140260f30_uVar1*)(RTDynamicCast_a97da(resolvedForm, 0, desc_1420db9f8, desc_1420dba80, 0));
+            *(void**)&this->data.impactPlacedObject = resolvedForm;
         }
         itempInt = *(unsigned int*)&this->data.spawnProjectile;
         if (itempInt != 0) {
-            uVar1 = (Opaque_140260f30_uVar1*)(TESForm_GetFile(this, 0xffffffffu));
-            TESForm_AddCompileIndex(&itempInt, uVar1);
-            uVar1 = (Opaque_140260f30_uVar1*)(TESForm_GetFormByNumericID(itempInt));
-            uVar1 = (Opaque_140260f30_uVar1*)(RTDynamicCast_a97da(uVar1, 0, desc_1420db9f8, desc_1420dbda8, 0));
-            *(void**)&this->data.spawnProjectile = uVar1;
+            resolvedForm = (Opaque_140260f30_uVar1*)(TESForm_GetFile(this, 0xffffffffu));
+            TESForm_AddCompileIndex(&itempInt, resolvedForm);
+            resolvedForm = (Opaque_140260f30_uVar1*)(TESForm_GetFormByNumericID(itempInt));
+            resolvedForm = (Opaque_140260f30_uVar1*)(RTDynamicCast_a97da(resolvedForm, 0, desc_1420db9f8, desc_1420dbda8, 0));
+            *(void**)&this->data.spawnProjectile = resolvedForm;
         }
         TESImageSpaceModifiableForm_InitComponent(&static_cast<TESImageSpaceModifiableForm&>(*this), this);
         TESEnchantableForm_InitComponent(&static_cast<TESEnchantableForm&>(*this), this);
@@ -463,21 +464,22 @@ void BGSExplosion::InitItemImpl() {
 }
 
 // sub_140261140  name: BGSExplosion::Clone3D  // src: COMMONLIB (vtable slot 0x40: NiAVObject* Clone3D(TESObjectREFR* a_ref, bool a_arg3) override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140261140: conditional (flag 0x20 at obj+0x144) ref-counted object construction; returns a result pointer.
-void* BGSExplosion::Clone3D(TESObjectREFR* a2, unsigned long long a3) {
+void* BGSExplosion::Clone3D(TESObjectREFR* referenceObject /* src: GUESS (low) */, unsigned long long cloneOptions /* src: GUESS (low) */) {
     SKD_FN(140261140);
     NiRefObject* sploadedArt /* name src: FO4_PDB */ = nullptr;
-    NiAVObject* v2 = nullptr;
-    if (((static_cast<Explosion*>(a2)->flags) >> 5) & 1) {
+    NiAVObject* clonedNode = nullptr;
+    if (((static_cast<Explosion*>(referenceObject)->flags) >> 5) & 1) {
         char* obj = (char*)((Struct_140261140_DAT_1431df2d8*)pWaterExplosion)->unk40;
         Opaque_140261140_r* r = (Opaque_140261140_r*)(void*)((TESModel*)obj)->GetModel();  // class: GUESS (confidence: medium) (read, not recorded)
-        int v6[3];
-        v6[0] = 0;
-        v6[1] = 3;
-        v6[2] = 0x1010001;
-        BSModelDB_Demand_c92c0((char*)r, (char**)&sploadedArt, (long long)v6);
-        NiRefObject* v5 = sploadedArt;
-        if (v5) {
+        int modelLookupArgs[3];
+        modelLookupArgs[0] = 0;
+        modelLookupArgs[1] = 3;
+        modelLookupArgs[2] = 0x1010001;
+        BSModelDB_Demand_c92c0((char*)r, (char**)&sploadedArt, (long long)modelLookupArgs);
+        NiRefObject* modelRef = sploadedArt;
+        if (modelRef) {
             char blob[0x74];
             *(unsigned long long*)((Struct_140261140_blob*)blob)->unk0C = 0;
             ((Struct_140261140_blob*)blob)->unk14 = 0;
@@ -492,59 +494,60 @@ void* BGSExplosion::Clone3D(TESObjectREFR* a2, unsigned long long a3) {
             ((Struct_140261140_blob*)blob)->unk70 = 0x3F800000;
             ((Struct_140261140_blob*)blob)->unk6C = 0x3F800000;
             ((Struct_140261140_blob*)blob)->unk68 = 0x3F800000;
-            v2 = NiObject_Clone_dc920(sploadedArt, blob);
+            clonedNode = NiObject_Clone_dc920(sploadedArt, blob);
             BSTArrayBase_ClearAndDeallocate((char*)&((Struct_140261140_blob*)blob)->unk38[0]);
             NiCloningProcess_TableType_NiObject_NiObject_dtor((char*)&((Struct_140261140_blob*)blob)->unk08[0]);
-            v5 = sploadedArt;
+            modelRef = sploadedArt;
         }
-        if (v5) {
-            if (_InterlockedExchangeAdd((volatile long*)&v5->_refCount, -1) == 1)
-                v5->DeleteThis();
+        if (modelRef) {
+            if (_InterlockedExchangeAdd((volatile long*)&modelRef->_refCount, -1) == 1)
+                modelRef->DeleteThis();
         }
-        return v2;
+        return clonedNode;
     }
-    return this->TESBoundObject::Clone3D((char*)a2, a3);
+    return this->TESBoundObject::Clone3D((char*)referenceObject, cloneOptions);
 }
 
 // sub_140261490  name: BGSExplosion::QueueModelsImpl  // src: LE_MAP (?QueueModelsImpl@BGSExplosion@@EAEXAAV?$BSAutoQueuedResourceCollection@VTESQueuedHandles@TESModelDB@@@@W4IO_TASK_PRIORITY@@PAVQueuedFile@@@Z, matched by vtable slot 0x4 of BGSExplosion (+0x80))
-// sub_140261490 -- if sub_140eb1380(p1-0x38) succeeds, register a (aa120-id, 3, 0x1010001) record for the owner
-// via sub_1401d1790; then forward to the vtbl[4] handler of the object at p1+0x30; finally, if the global
+// locals: src: GUESS (confidence: low) (named from their use)
+// sub_140261490 -- if sub_140eb1380(explosionView-0x38) succeeds, register a (aa120-id, 3, 0x1010001) record for the owner
+// via sub_1401d1790; then forward to the vtbl[4] handler of the object at explosionView+0x30; finally, if the global
 // DAT_1431df2d8 is set, register the same record against it at +0x40.
-void BGSExplosion::QueueModelsImpl(void* p2, unsigned int p3, Opaque_140261490_p4* p4) {
+void BGSExplosion::QueueModelsImpl(void* queuedCollection /* src: GUESS (low) */, unsigned int ioPriority /* src: GUESS (low) */, Opaque_140261490_p4* queuedFileRef /* src: GUESS (low) */) {
     SKD_FN(140261490);
-    Struct_140261490_p1* p1 = (Struct_140261490_p1*)this;
-    int iVar2 = BSFixedString_length((char*)p1 - 0x38);
-    char* lVar1 = (char*)p1 - 0x80;
+    Struct_140261490_p1* explosionView = (Struct_140261490_p1*)this;
+    int nameLength = BSFixedString_length((char*)explosionView - 0x38);
+    char* ownerObject = (char*)explosionView - 0x80;
     unsigned int local[3];
-    if (iVar2 != 0) {
-        local[0] = TES_GetLODMult(lVar1);
+    if (nameLength != 0) {
+        local[0] = TES_GetLODMult(ownerObject);
         local[1] = 3;
         local[2] = 0x1010001;
-        void** puVar3 = (void**)BSAutoQueuedResourceCollection_arrow_b3120(p2);
-        char* lVar4 = (char*)p1 - 0x40;
-        if (lVar1 == nullptr) {
-            lVar4 = nullptr;
+        void** collectionHandle = (void**)BSAutoQueuedResourceCollection_arrow_b3120(queuedCollection);
+        char* subObjectRef = (char*)explosionView - 0x40;
+        if (ownerObject == nullptr) {
+            subObjectRef = nullptr;
         }
-        sub_1401d1790(*puVar3, lVar4, local);
+        sub_1401d1790(*collectionHandle, subObjectRef, local);
     }
-    Struct_140261490_lVar4* lVar4 = (Struct_140261490_lVar4*)p1->unk30;
-    if (lVar4 != nullptr) {
-        Struct_140261490_obj* obj = (Struct_140261490_obj*)*(void***)&lVar4->unk20;
-        ((void (*)(void*, void*, unsigned int, void*))obj->unk20)(&lVar4->unk20, p2, p3, p4);
+    Struct_140261490_lVar4* subObjectRef = (Struct_140261490_lVar4*)explosionView->unk30;
+    if (subObjectRef != nullptr) {
+        Struct_140261490_obj* obj = (Struct_140261490_obj*)*(void***)&subObjectRef->unk20;
+        ((void (*)(void*, void*, unsigned int, void*))obj->unk20)(&subObjectRef->unk20, queuedCollection, ioPriority, queuedFileRef);
     }
     Struct_140261490_lVar4b* lVar4b = (Struct_140261490_lVar4b*)pWaterExplosion;
     if (lVar4b != nullptr) {
-        local[0] = TES_GetLODMult(lVar1);
+        local[0] = TES_GetLODMult(ownerObject);
         local[1] = 3;
         local[2] = 0x1010001;
-        void** puVar3 = (void**)BSAutoQueuedResourceCollection_arrow_b3120(p2);
-        sub_1401d1790(*puVar3, &lVar4b->unk40, local);
+        void** collectionHandle = (void**)BSAutoQueuedResourceCollection_arrow_b3120(queuedCollection);
+        sub_1401d1790(*collectionHandle, &lVar4b->unk40, local);
     }
 }
 
 // sub_140261660  name: BGSExplosion::~BGSExplosion  // src: COMMONLIB (vtable slot 0x0: ~BGSExplosion() override)
-// BGSExplosion ctor (multi-vtable sub-objects); optional delete of size 0xe8 when a2&1.
-BGSExplosion* BGSExplosion::DeletingDtor(unsigned int a2) {
+// BGSExplosion ctor (multi-vtable sub-objects); optional delete of size 0xe8 when deleteFlags&1.
+BGSExplosion* BGSExplosion::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140261660);
     ((void**)this)[0] = BGSExplosion_vftable;
     *(void**)&static_cast<TESFullName&>(*this) = BGSExplosion_vftable_TESFullName;
@@ -558,7 +561,7 @@ BGSExplosion* BGSExplosion::DeletingDtor(unsigned int a2) {
     BSFixedString_Release((clib::BSFixedString*)&((BGSExplosion*)((void**)this))->fullName.data);
     *(void**)&static_cast<TESFullName&>(*this) = BaseFormComponent_vftable;
     TESObject_dtor_76980((void**)this);
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0xe8);
     return this;
 }
@@ -576,13 +579,14 @@ void* BGSExplosion::GetDecalTextureSet(unsigned flags /* src: GUESS (low) */) {
 }
 
 // sub_140261450  name: BGSExplosion::TestHavokLayer  // src: FO4_PDB (BGSExplosion::TestHavokLayer, Diaphora partial match (Same KOKA hash and MD-Index, ratio 0.740), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140261450: if sub_140eb1380(this+0x48) != 0, tail-call sub_14025f240(vfunc[0x20](this+0x40)); else return that result.
 long long BGSExplosion::TestHavokLayer() {
     SKD_FN(140261450);
-    Struct_140261450* a1 = (Struct_140261450*)this;
-    long long result = ((long long (*)(char* const* self))BSFixedString_length)((char* const*)((Struct_140261450_a1*)a1)->unk48);
+    Struct_140261450* explosionSelf = (Struct_140261450*)this;
+    long long result = ((long long (*)(char* const* self))BSFixedString_length)((char* const*)((Struct_140261450_a1*)explosionSelf)->unk48);
     if ((int)result) {
-        BGSDebris* debris = (BGSDebris*)((*(long long (**)(void*))((Struct_140261450_unk40*)a1->unk40)->unk20)(&a1->unk40));  // src: GUESS (confidence: high)
+        BGSDebris* debris = (BGSDebris*)((*(long long (**)(void*))((Struct_140261450_unk40*)explosionSelf->unk40)->unk20)(&explosionSelf->unk40));  // src: GUESS (confidence: high)
         return debris->Load3D();
     }
     return result;

@@ -89,9 +89,9 @@ float MagicFormulas::CheckExplosionStrength(int magnitude /* src: GUESS (medium)
 // sub_140422080  name: MagicFormulas::CalcDiseaseTransferChance  // src: FO4_PDB (order: between 140421fb0 and 1404221e0; same size, bytes alike, no other candidate close; FO4 size 38, here 38)
 // Clamps input to <= 100 and scales (100 - clamped) by global float settings.
 // static
-float MagicFormulas::CalcDiseaseTransferChance(int a1) {
+float MagicFormulas::CalcDiseaseTransferChance(int rawChance /* src: GUESS (medium) */) {
     SKD_FN(140422080);
-    int v = (a1 < 100) ? a1 : 100;
+    int v = (rawChance < 100) ? rawChance : 100;
     return (float)(100 - v) * fMagicDiseaseTransferMult + fMagicDiseaseTransferBase;
 }
 
@@ -141,19 +141,21 @@ unsigned int MagicFormulas::CalcMaxPlayerRunes() {
 }
 
 // sub_1404221a0  name: MagicFormulas::CalcDualCastingEffectivenessMult  // src: FO4_PDB (MagicFormulas::CalcDualCastingEffectivenessMult; confidence: high; stands at the same place in 2 paired functions; size 1.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 float MagicFormulas::CalcDualCastingEffectivenessMult(float b) {
     SKD_FN(1404221a0);
     char* a = (char*)this;
-    float t1 = *(float*)(DAT_1420abbb8);
-    float t2 = *(float*)(DAT_1420abba0);
-    return ((t1 * b) + t2);
+    float dualMult = *(float*)(DAT_1420abbb8);
+    float dualOffset = *(float*)(DAT_1420abba0);
+    return ((dualMult * b) + dualOffset);
 }
 
 // sub_1404221c0  name: MagicFormulas::CalcDualCastCost  // src: FO4_PDB (MagicFormulas::CalcDualCastCost; confidence: medium; stands at the same place in 1 paired function; size 1.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 float MagicFormulas::CalcDualCastCost(float b) {
     SKD_FN(1404221c0);
     char* a = (char*)this;
-    float t1 = *(float*)(DAT_1420abbe8);
-    float t2 = *(float*)(DAT_1420abbd0);
-    return ((t1 * b) + t2);
+    float dualCostMult = *(float*)(DAT_1420abbe8);
+    float dualCostOffset = *(float*)(DAT_1420abbd0);
+    return ((dualCostMult * b) + dualCostOffset);
 }

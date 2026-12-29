@@ -70,7 +70,7 @@ struct SkyrimScript__ObjectBindPolicy : public BSScript__ObjectBindPolicy {
     SKD_METHOD long long LoadBindingRecord(void* ctx /* src: GUESS (low) */, unsigned short swapKey /* src: GUESS (low) */, SkyrimScript__DataFileHandleReaderWriter* bindCtx /* src: GUESS (low) */, unsigned char* reader /* src: GUESS (medium) */, long long extra /* src: GUESS (low) */); // sub_1409bcf60
     SKD_METHOD unsigned int ReleaseLock();              // sub_1409bd1a0
     SKD_METHOD long long DispatchEvent(long long eventId /* src: GUESS (low) */, long long bindArg /* src: GUESS (low) */, long long ctx /* src: GUESS (low) */); // sub_1409bd220
-    SKD_METHOD long long BindObjectToHandle(long long a2 /* src: GUESS (low) */, long long handle /* src: GUESS (low) */, long long id /* src: GUESS (medium) */); // sub_1409bd300
+    SKD_METHOD long long BindObjectToHandle(long long source /* src: GUESS (low) */, long long handle /* src: GUESS (low) */, long long id /* src: GUESS (medium) */); // sub_1409bd300
     SKD_METHOD void RebuildAttachedTable(uint64_t keyArg /* src: GUESS (low) */, uint64_t* srcRef /* src: GUESS (low) */, void* table__p, unsigned int* outResult /* src: GUESS (medium) */); // sub_1409bd3b0
     SKD_METHOD unsigned long long LoadRegistrationRecords(unsigned int recordType /* src: GUESS (low) */, BSMemStorage* stream /* src: GUESS (high) */); // sub_1409bdee0
     SKD_METHOD void LoadUnregisterRecord(unsigned int dispatchArg /* src: GUESS (low) */, BSMemStorage* stream /* src: GUESS (high) */, char* entryList /* src: GUESS (medium) */); // sub_1409be250

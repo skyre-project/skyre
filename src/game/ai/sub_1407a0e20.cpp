@@ -60,6 +60,7 @@ extern "C" char DAT_14192f2f8[];
 extern "C" char DAT_143350a10[];
 extern "C" long long DAT_143242328;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium) */) {
     Struct_1407a0e20_selfBytes* selfBytes = (Struct_1407a0e20_selfBytes*)self;  // src: GUESS (low)
     // ONE frame object at [rsp+0x28..0x80): the stream record {v47 name/vtable, v48, v49, v50} handed to
@@ -139,12 +140,12 @@ extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium)
     void* controllerName = MovementHandlerAgentTranslationController_GetControllerName();
     F.v47 = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
     F.v48 = &F.v51;
-    unsigned v19 = BSTArrayBase_AddUninitialized(F.v53, (IAllocatorFunctor*)&F.v47, (unsigned)F.v51 & 0x7fffffffu, 8);
+    unsigned controllerSlot = BSTArrayBase_AddUninitialized(F.v53, (IAllocatorFunctor*)&F.v47, (unsigned)F.v51 & 0x7fffffffu, 8);
     F.v47 = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (v19 != 0xFFFFFFFFu) {
+    if (controllerSlot != 0xFFFFFFFFu) {
         void** b = (F.v51 >= 0) ? (void**)F.v52[0] : (void**)F.v52;
         try {
-            BSFixedString_ctor_b1040(&b[v19], (void* const*)controllerName);
+            BSFixedString_ctor_b1040(&b[controllerSlot], (void* const*)controllerName);
         } catch (...) { throw; }
     }
 

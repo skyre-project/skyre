@@ -23,8 +23,8 @@ extern "C" char DAT_14183ef50[];
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
 // address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140369770(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptData* a2, TESObjectREFR* a3, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, double* rotationDelta /* src: GUESS (medium) */) {
-    unsigned char handled = IsRotating_Condition(a3, 0, 0, rotationDelta);  // src: GUESS (low)
+extern "C" unsigned int sub_140369770(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptData* a2, TESObjectREFR* reference /* src: GUESS (medium) */, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, double* rotationDelta /* src: GUESS (medium) */) {
+    unsigned char handled = IsRotating_Condition(reference, 0, 0, rotationDelta);  // src: GUESS (low)
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // the TLS block (one deref) // src: GUESS (medium)
     if (tls->unk600) {
         const char* msg = str_False;  // src: GUESS (low)

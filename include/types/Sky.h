@@ -121,7 +121,7 @@ struct Sky {
 
     // ---- class methods (classhdr.py) ----
     static SKD_METHOD Sky* GetInstance();               // sub_1401c7d00
-    SKD_METHOD void PerformWeatherStateOp(int a2);      // sub_140410900
+    SKD_METHOD void PerformWeatherStateOp(int stateOp /* src: GUESS (medium) */);      // sub_140410900
     SKD_METHOD Sky* Construct_140410cd0();                        // sub_140410cd0
     SKD_METHOD void Destruct();                         // sub_140411280
     SKD_METHOD void SetMode(int newState /* src: GUESS (medium) */);  // sub_140411660
@@ -138,7 +138,7 @@ struct Sky {
     SKD_METHOD void FillColorBlend(float* blend /* src: GUESS (low) */, TESWeather* gate /* src: GUESS (low) */, Opaque_140416760_unusedArg* unusedArg /* src: GUESS (low) */, int* outModeA /* src: GUESS (low) */, int* outModeB /* src: GUESS (low) */); // sub_140416760
     SKD_METHOD void PreloadWorldMapSkyTextures();       // sub_140418880
     SKD_METHOD void UpdateSkyStaticReferences();        // sub_1404190c0
-    SKD_METHOD Sky* DeletingDtor(unsigned int a2);       // sub_140419860
+    SKD_METHOD Sky* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140419860
     SKD_METHOD void UpdateWeather();                    // sub_140412810
     SKD_METHOD bool IsDaytime();                        // sub_1404115b0
     SKD_METHOD TESClimate* SetCurrentClimate(TESForm* climateArg /* src: GUESS (low) */, bool forceUpdate /* src: GUESS (medium) */); // sub_140414f00
@@ -178,7 +178,7 @@ struct Sky {
     __declspec(noinline) float GetSunriseEnd();                   // sub_140419d00
     SKD_METHOD float GetSunsetBegin();                  // sub_140419d50
     SKD_METHOD void UpdateSound();                      // sub_140414180
-    SKD_METHOD void SetWeather(TESWeather* x, bool a3, bool a4); // sub_140415440
+    SKD_METHOD void SetWeather(TESWeather* x, bool useOverride /* src: GUESS (medium) */, bool updateTransition /* src: GUESS (medium) */); // sub_140415440
     SKD_METHOD void FillCloudColorBlendColors(float* blendOut /* src: GUESS (medium) */, float* accum /* src: GUESS (medium) */, TESWeather* srcA /* src: GUESS (medium) */, TESWeather* srcB /* src: GUESS (medium) */, int key /* src: GUESS (low) */, int* idxA /* src: GUESS (medium) */, int* idxB /* src: GUESS (medium) */); // sub_140416a90
     SKD_METHOD long long FindWeatherOfType(unsigned int flags /* src: GUESS (medium) */); // sub_140416bd0
     static SKD_METHOD BGSArtObject* GetCurrentEffectArt(); // sub_140418510

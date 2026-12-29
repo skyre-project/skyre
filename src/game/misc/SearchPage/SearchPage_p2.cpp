@@ -132,6 +132,7 @@ char SearchPage::SubmitSearchText() {
 }
 
 // sub_141611f30  name: SearchPage::SetupBottomBarButtons  // src: GUESS (confidence: medium) (takes SearchPage*, calls UIMenu_AddButtonRow for "Search", "Back", and conditional "SaveGameShow" bu)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141611f30 — SearchPage bottom-bar button setup
 __int64 SearchPage::SetupBottomBarButtons() {
     SKD_FN(141611f30);
@@ -141,58 +142,58 @@ __int64 SearchPage::SetupBottomBarButtons() {
 
     Struct_141611f30_sizers* sizers = (Struct_141611f30_sizers*)*(char***)&((Struct_141611f30_unk58*)self_->unk58)->unk78;
     {
-        Struct_141611f30_s0* s0 = sizers->unk00;
-        Struct_141611f30* vt0 = (Struct_141611f30*)s0->unk00;
-        void (*f98)(void*, int) = (void (*)(void*, int))vt0->unk98;
-        if ((char*)vt0 == vtbl_141b5a398) {
-            ((void (*)(void*, float, float, int, int, int))vt0->unk70)(s0, 0.0f, 0.0f, 1, 0, 0);
+        Struct_141611f30_s0* sizerTop = sizers->unk00;
+        Struct_141611f30* sizerTopItem = (Struct_141611f30*)sizerTop->unk00;
+        void (*f98)(void*, int) = (void (*)(void*, int))sizerTopItem->unk98;
+        if ((char*)sizerTopItem == vtbl_141b5a398) {
+            ((void (*)(void*, float, float, int, int, int))sizerTopItem->unk70)(sizerTop, 0.0f, 0.0f, 1, 0, 0);
         } else {
-            f98(s0, 1);
+            f98(sizerTop, 1);
         }
     }
     {
-        char* s1 = ((char**)((Struct_141611f30_unk58*)self_->unk58)->unk78)[1];
-        Struct_141611f30_vt1* vt1 = (Struct_141611f30_vt1*)*(void***)s1;
-        void (*f98)(void*, int) = (void (*)(void*, int))vt1->unk98;
-        if ((char*)vt1 == vtbl_141b5a398) {
-            ((void (*)(void*, float, float, int, int, int))vt1->unk70)(s1, 0.0f, 0.0f, 1, 0, 0);
+        char* sizerMiddle = ((char**)((Struct_141611f30_unk58*)self_->unk58)->unk78)[1];
+        Struct_141611f30_vt1* sizerMiddleItem = (Struct_141611f30_vt1*)*(void***)sizerMiddle;
+        void (*f98)(void*, int) = (void (*)(void*, int))sizerMiddleItem->unk98;
+        if ((char*)sizerMiddleItem == vtbl_141b5a398) {
+            ((void (*)(void*, float, float, int, int, int))sizerMiddleItem->unk70)(sizerMiddle, 0.0f, 0.0f, 1, 0, 0);
         } else {
-            f98(s1, 1);
+            f98(sizerMiddle, 1);
         }
     }
     {
-        char* s2 = ((char**)((Struct_141611f30_unk58*)self_->unk58)->unk78)[2];
-        Struct_141611f30_vt1* vt2 = (Struct_141611f30_vt1*)*(void***)s2;
-        void (*f98)(void*, int) = (void (*)(void*, int))vt2->unk98;
-        if ((char*)vt2 == vtbl_141b5a398) {
-            ((void (*)(void*, float, float, int, int, int))vt2->unk70)(s2, 0.0f, 0.0f, 1, 0, 0);
+        char* sizerBottom = ((char**)((Struct_141611f30_unk58*)self_->unk58)->unk78)[2];
+        Struct_141611f30_vt1* sizerBottomItem = (Struct_141611f30_vt1*)*(void***)sizerBottom;
+        void (*f98)(void*, int) = (void (*)(void*, int))sizerBottomItem->unk98;
+        if ((char*)sizerBottomItem == vtbl_141b5a398) {
+            ((void (*)(void*, float, float, int, int, int))sizerBottomItem->unk70)(sizerBottom, 0.0f, 0.0f, 1, 0, 0);
         } else {
-            f98(s2, 1);
+            f98(sizerBottom, 1);
         }
     }
 
-    int id1 = g_UIPageManager_SetPageState_flag ? 0x24 : 0x1d;
-    FuncStorage fn1;
-    fn1.vtbl = vtbl_141b5b0a0;
-    fn1.fn = (void*)&SearchPage_SubmitSearchText;
-    fn1.obj = this;
-    fn1.self = &fn1;
+    int searchButtonId = g_UIPageManager_SetPageState_flag ? 0x24 : 0x1d;
+    FuncStorage searchCallback;
+    searchCallback.vtbl = vtbl_141b5b0a0;
+    searchCallback.fn = (void*)&SearchPage_SubmitSearchText;
+    searchCallback.obj = this;
+    searchCallback.self = &searchCallback;
     const char* txt1 = (const char*)StringInternMap_GetOrInsert("Search");
-    UIMenu_AddButtonRow((char*)self_->unk58, txt1, id1, &fn1, 0, 0, 0);
+    UIMenu_AddButtonRow((char*)self_->unk58, txt1, searchButtonId, &searchCallback, 0, 0, 0);
 
-    int id2 = g_UIPageManager_SetPageState_flag ? 0x25 : 0x14;
-    fn1.vtbl = vtbl_141b58e68;
-    fn1.fn = (void*)&ui_GoBack;
-    fn1.obj = self_->unk58;
-    fn1.self = &fn1;
+    int backButtonId = g_UIPageManager_SetPageState_flag ? 0x25 : 0x14;
+    searchCallback.vtbl = vtbl_141b58e68;
+    searchCallback.fn = (void*)&ui_GoBack;
+    searchCallback.obj = self_->unk58;
+    searchCallback.self = &searchCallback;
     const char* txt2 = (const char*)StringInternMap_GetOrInsert("Back");
-    UIMenu_AddButtonRow((char*)self_->unk58, txt2, id2, &fn1, 0, 0, 0);
+    UIMenu_AddButtonRow((char*)self_->unk58, txt2, backButtonId, &searchCallback, 0, 0, 0);
 
     if (g_MemoryManager_Shutdown_bb9b0_int == 1) {
-        int id3 = g_UIPageManager_SetPageState_flag ? 0x23 : 0x1e;
+        int saveButtonId = g_UIPageManager_SetPageState_flag ? 0x23 : 0x1e;
         const char* showStr = (const char*)StringInternMap_GetOrInsert("SaveGameShow");
 
-        StdStr* str = (StdStr*)&fn1;
+        StdStr* str = (StdStr*)&searchCallback;
         _mm_storeu_si128((__m128i*)&str->size, _mm_load_si128(&kInt4_0_0_f_0));
         str->buf[0] = 0;
 
@@ -211,14 +212,14 @@ __int64 SearchPage::SetupBottomBarButtons() {
         } while (missStr[len2] != 0);
         std_string_append_14530((uint64_t*)str, missStr, len2);
 
-        FuncStorage fn3;
-        fn3.vtbl = vtbl_141b5afb8;
-        fn3.fn = (void*)&sub_141611810;
-        fn3.obj = this;
-        fn3.self = &fn3;
+        FuncStorage saveCallback;
+        saveCallback.vtbl = vtbl_141b5afb8;
+        saveCallback.fn = (void*)&sub_141611810;
+        saveCallback.obj = this;
+        saveCallback.self = &saveCallback;
 
         const char* cstr = (str->res >= 0x10) ? str->ptr : str->buf;
-        UIMenu_AddButtonRow((char*)self_->unk58, cstr, id3, &fn3, 0, 0, 1);
+        UIMenu_AddButtonRow((char*)self_->unk58, cstr, saveButtonId, &saveCallback, 0, 0, 1);
 
         self_->unkE0 = 1;
         str->StdStr::~StdStr();

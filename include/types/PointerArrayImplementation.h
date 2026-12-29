@@ -107,7 +107,7 @@ struct PointerArrayImplementation : public BasicArrayImplementation {
     SKD_METHOD PointerArrayImplementation* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140c5e160
     SKD_METHOD void setObject(int index /* src: GUESS (high) */, char* newObj /* src: GUESS (medium) */); // sub_140c63470
     SKD_METHOD void* getClass();                        // sub_140c60940
-    SKD_METHOD void* Construct_140c5d680(hkPooledAllocator* a2, hkDataClassDict* a3); // sub_140c5d680
+    SKD_METHOD void* Construct_140c5d680(hkPooledAllocator* a2, hkDataClassDict* classDict /* src: GUESS (medium) */); // sub_140c5d680
 };
 
 static_assert(sizeof(PointerArrayImplementation) == 0x30, "PointerArrayImplementation layout");

@@ -40,10 +40,10 @@ struct Mat3 {
 };
 }
 
-extern "C" void sub_1404ae870(TESObjectCELL* self, float arg2 /* src: GUESS (low) */, Opaque_1404ae870_arg3* arg3 /* src: GUESS (low) */,
-                              Opaque_1404ae870_srcTransform* srcTransform /* src: GUESS (medium) */, Opaque_1404ae870_arg5* arg5 /* src: GUESS (low) */,
-                              float arg6 /* src: GUESS (low) */, int arg7 /* src: GUESS (low) */,
-                              NiObject* arg8 /* src: GUESS (low) */) {
+extern "C" void sub_1404ae870(TESObjectCELL* self, float lifetime /* src: GUESS (low) */, Opaque_1404ae870_arg3* spawnRequest /* src: GUESS (low) */,
+                              Opaque_1404ae870_srcTransform* srcTransform /* src: GUESS (medium) */, Opaque_1404ae870_arg5* spawnData /* src: GUESS (low) */,
+                              float spawnWidth /* src: GUESS (low) */, int spawnFlags /* src: GUESS (low) */,
+                              NiObject* parentObject /* src: GUESS (low) */) {
     if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
         if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
@@ -71,5 +71,5 @@ extern "C" void sub_1404ae870(TESObjectCELL* self, float arg2 /* src: GUESS (low
     rot.m[1][1] = rot11;
     rot.m[2][0] = rot20;
     rot.m[2][1] = rot21;
-    BSTempEffectParticle_Spawn_aeaf0(self, arg2, arg3, &rot, arg5, arg6, arg7, arg8);
+    BSTempEffectParticle_Spawn_aeaf0(self, lifetime, spawnRequest, &rot, spawnData, spawnWidth, spawnFlags, parentObject);
 }

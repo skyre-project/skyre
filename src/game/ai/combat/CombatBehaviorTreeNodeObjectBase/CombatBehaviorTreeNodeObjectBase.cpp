@@ -2475,8 +2475,8 @@ CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::DeletingDtor
 }
 
 // sub_14055f590  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorRangedAttack>::Exit  // src: LE_MAP (?Exit@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorRangedAttack@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x3 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorRangedAttack@@ +1 more)
-// Thread-local record lookup, calls sub_14055dc90 with a computed key, then a2->refcount-style dword -= 12.
-char CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorRangedAttack(CombatBehaviorThread* a2 /* src: GUESS (low) */) {
+// Thread-local record lookup, calls sub_14055dc90 with a computed key, then thread->refcount-style dword -= 12.
+char CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorRangedAttack(CombatBehaviorThread* thread /* src: GUESS (low) */) {
     SKD_FN(14055f590);
     char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium) TLS block pointer from gs:[0x58]
     Struct_14055f590_threadBlk* threadBlk = (Struct_14055f590_threadBlk*)((char**)tlsBase)[(unsigned long long)g_tls_index];  // src: GUESS (medium) per-thread slot
@@ -2489,7 +2489,7 @@ char CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorRangedAttack(CombatBeh
         result = CombatBehaviorRangedAttack_Exit((unsigned long long)keyOffset + *keyPtr);
     else
         result = CombatBehaviorRangedAttack_Exit(0);
-    *(int*)&a2->stack.size -= 0xC;
+    *(int*)&thread->stack.size -= 0xC;
     return result;
 }
 
@@ -3225,6 +3225,7 @@ CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::DeletingDtor
 }
 
 // sub_14087f3a0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorDodgeThreat>::Exit  // src: LE_MAP (?Exit@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorDodgeThreat@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x3 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorDodgeThreat@@ +1 more)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Releases two ref-counted slots of a->sub, conditionally resolves a TLS-held record, then drops the tail slots and decrements a->+0xC by 0x30.
 char CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorDodgeThreat(CombatBehaviorThread* owner /* src: GUESS (low) */) {
     SKD_FN(14087f3a0);
@@ -3240,9 +3241,9 @@ char CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorDodgeThreat(CombatBeha
         Struct_14087f3a0_ctx* ctx = (Struct_14087f3a0_ctx*)*(char**)(((char**)__readgsqword(0x58))[g_tls_index] + 0x6a0);  // src: GUESS (medium) (TLS context)
         if (ctx->unk148 != 2) {
             Struct_14087f3a0_p* p = ctx->unk158;  // src: GUESS (low)
-            Struct_14087f3a0_p2* p2 = (Struct_14087f3a0_p2*)p->unk20;  // src: GUESS (low)
+            Struct_14087f3a0_p2* targetRecord = (Struct_14087f3a0_p2*)p->unk20;  // src: GUESS (low)
             Hdl handle;  // src: GUESS (low) (handle id/ptr pair passed to BSPointerHandle::get)
-            char* key;  // src: GUESS (low) (record key chosen from p2)
+            char* key;  // src: GUESS (low) (record key chosen from targetRecord)
             // splitlocal_fix: retail stack record rsp+0x28..0x38 {resolvedOut +0x0, resolvedCopy +0x8} as ONE object (were separate locals)
             alignas(16) unsigned char slf_v16[0x8 + 0x10];  // src: GUESS (low) (stack record storage)
             using slf_v16_t0 = char*;
@@ -3252,11 +3253,11 @@ char CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorDodgeThreat(CombatBeha
             slf_v16_t1& resolvedCopy = *reinterpret_cast<slf_v16_t1*>(slf_v16 + 0x8 + 0x8);  // src: GUESS (low) (copy of resolved value)
             static_assert(sizeof(slf_v16_t1) <= 0x8, "splitlocal_fix: resolvedCopy overruns its retail slot");
             resolvedOut = 0;
-            if (p2->unkC8) {
-                key = (char*)p2->unkD0;
+            if (targetRecord->unkC8) {
+                key = (char*)targetRecord->unkD0;
                 handle.id = 0;
             } else {
-                handle.id = p2->unk28;
+                handle.id = targetRecord->unk28;
                 key = 0;
             }
             handle.p = key;
@@ -4045,14 +4046,14 @@ void** CombatBehaviorTreeNodeObjectBase::LoadGame_ConditionalChildSelector(void*
 }
 
 // sub_14088b8d0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<RandomValueChildSelector> >::LoadGame  // src: LE_MAP (?LoadGame@?$CombatBehaviorTreeNodeObjectBase@V?$CombatBehaviorChildSelector@VRandomValueChildSelector@@@@@@UBEXPAVCombatBehaviorThread@@PAVBGSLoadFormBuffer@@@Z, matched by vtable slot 0x7 of ?$CombatBehaviorTreeNodeObjectBase@V?$CombatBehaviorChildSelector@VRandomValueChildSelector@@@@ +1 more)
-// sub_14088b8d0: init call, zero dword at (*self + v7 + 4), tail-call sub_14086fd50(*self + 4 + self[0x120], a3)
-void CombatBehaviorTreeNodeObjectBase::LoadGame_RandomValueChildSelector(CombatBehaviorThread* self /* src: GUESS (medium) */, BGSLoadGameBuffer* a3 /* src: GUESS (low) */) {
+// sub_14088b8d0: init call, zero dword at (*self + v7 + 4), tail-call sub_14086fd50(*self + 4 + self[0x120], stream)
+void CombatBehaviorTreeNodeObjectBase::LoadGame_RandomValueChildSelector(CombatBehaviorThread* self /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (low) */) {
     SKD_FN(14088b8d0);
     Tmp_14088b8d0 t;  // src: GUESS (medium) (scratch buffer filled by the init call)
     ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)t.buf, 8);
     // clear the dword at the offset returned by the init call
     *(unsigned*)(self->stack.buffer + (size_t)t.index + 4) = 0;
-    sub_14086fd50(self->stack.buffer + 4 + (size_t)self->stackPos, (char*)a3);
+    sub_14086fd50(self->stack.buffer + 4 + (size_t)self->stackPos, (char*)stream);
 }
 
 // sub_14088b930  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorAdvance>::LoadGame  // src: FO4_PDB (CombatBehaviorTreeNodeObjectBase<CombatBehaviorAdvance>::LoadGame, vtable sim 0.74)
@@ -4440,9 +4441,9 @@ long long CombatBehaviorTreeNodeObjectBase::PopBack(CombatBehaviorThread* buffer
 
 // sub_140892640  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAttackLocation>::Exit  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 74 of 74 other sourced functions in this slot have the name)
 // Pops the last 8-byte refcounted slot from a container: releases the object (vtbl[1] on last ref) and shrinks size by 8.
-long long CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorFindAttackLocation(CombatBehaviorThread* a2 /* src: GUESS (medium) */) {
+long long CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorFindAttackLocation(CombatBehaviorThread* thread /* src: GUESS (medium) */) {
     SKD_FN(140892640);
-    CombatBehaviorThread* container = a2;  // src: GUESS (medium)
+    CombatBehaviorThread* container = thread;  // src: GUESS (medium)
     long long result;  // src: GUESS (low)
     try {
         volatile long* refObj = *(volatile long**)(container->stack.buffer + (unsigned long long)(container->stack.size - 8));  // src: GUESS (medium)
@@ -5830,6 +5831,7 @@ __int64 CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorGroundAttack(Combat
 }
 
 // sub_1408b09b0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorHover>::Exit  // src: LE_MAP (?Exit@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorHover@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x3 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorHover@@ +1 more)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1408b09b0: notifies actor via sub_1406a4e10 if float at +0x14 is non-zero, then pops 0x18 bytes and two refcounted pointers.
 void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorHover(CombatBehaviorThread* self /* src: GUESS (medium) */) {
     SKD_FN(1408b09b0);
@@ -5871,16 +5873,16 @@ void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorHover(CombatBehaviorTh
     }
 
     Struct_1408b2340_subObject* entry = (Struct_1408b2340_subObject*)(base + (self->stack.size - 0x18));  // src: GUESS (medium)
-    NiRefObject* p1 = (NiRefObject*)entry->unk08;  // src: GUESS (low)
-    if (p1) {
-        if (_InterlockedExchangeAdd((volatile long*)&p1->_refCount, -1) == 1) {
-            p1->DeleteThis();
+    NiRefObject* secondRef = (NiRefObject*)entry->unk08;  // src: GUESS (low)
+    if (secondRef) {
+        if (_InterlockedExchangeAdd((volatile long*)&secondRef->_refCount, -1) == 1) {
+            secondRef->DeleteThis();
         }
     }
-    NiRefObject* p0 = (NiRefObject*)entry->unk00;  // src: GUESS (low)
-    if (p0) {
-        if (_InterlockedExchangeAdd((volatile long*)&p0->_refCount, -1) == 1) {
-            p0->DeleteThis();
+    NiRefObject* firstRef = (NiRefObject*)entry->unk00;  // src: GUESS (low)
+    if (firstRef) {
+        if (_InterlockedExchangeAdd((volatile long*)&firstRef->_refCount, -1) == 1) {
+            firstRef->DeleteThis();
         }
     }
     --unsigned_int_CombatBehaviorTrackedFlightAction_CombatBehaviorHover_uiActiveCount;

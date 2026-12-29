@@ -127,6 +127,7 @@ extern "C" long long BSNavmesh_ComputeTriangleZForLocation(long long p1, unsigne
 extern "C" int CombatNavmeshSearchT_TestTriangleEdgeCrossing(long long param_1, unsigned short param_2, int param_3, void* param_4, void* param_5, void* param_6, char* param_7, char* param_8);  // 1411e52c0
 extern "C" bool BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(float* a1, float* a2, float* a3, float* a4, float* a5);  // 1411fb290
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1408e2760(Struct_1408e2760_navState* navState /* src: GUESS (medium) */, void* unusedArg /* src: GUESS (high) */, Struct_1408e2760_searchCtx* searchCtx /* src: GUESS (low) */, NavPos* outResult /* src: GUESS (medium) */) {
     (void)unusedArg;
     NavPos* startPos = (NavPos*)navState->unk00;  // src: GUESS (high)
@@ -182,12 +183,12 @@ extern "C" bool sub_1408e2760(Struct_1408e2760_navState* navState /* src: GUESS 
             unsigned short t = curTri.tri;
             float* verts = (float*)m->unk10;
             unsigned short* triPtr = (unsigned short*)&((Struct_1408e2760_unk28_el_b*)m->unk28)[t];
-            unsigned short i0 = triPtr[0];
-            unsigned short i1 = triPtr[1];
-            unsigned short i2 = triPtr[2];
-            float sx = verts[3ULL * i0 + 0] + verts[3ULL * i1 + 0] + verts[3ULL * i2 + 0];
-            float sy = verts[3ULL * i1 + 1] + verts[3ULL * i0 + 1] + verts[3ULL * i2 + 1];
-            float sz = verts[3ULL * i1 + 2] + verts[3ULL * i0 + 2] + verts[3ULL * i2 + 2];
+            unsigned short firstVertex = triPtr[0];
+            unsigned short secondVertex = triPtr[1];
+            unsigned short thirdVertex = triPtr[2];
+            float sx = verts[3ULL * firstVertex + 0] + verts[3ULL * secondVertex + 0] + verts[3ULL * thirdVertex + 0];
+            float sy = verts[3ULL * secondVertex + 1] + verts[3ULL * firstVertex + 1] + verts[3ULL * thirdVertex + 1];
+            float sz = verts[3ULL * secondVertex + 2] + verts[3ULL * firstVertex + 2] + verts[3ULL * thirdVertex + 2];
             curPos.x = curPos.x + ((sx * 0.33333299f - curPos.x) * 0.0099999998f);
             curPos.y = curPos.y + ((sy * 0.33333299f - curPos.y) * 0.0099999998f);
             curPos.z = curPos.z + ((sz * 0.33333299f - curPos.z) * 0.0099999998f);
@@ -239,19 +240,19 @@ extern "C" bool sub_1408e2760(Struct_1408e2760_navState* navState /* src: GUESS 
         float ey;
 
         if (portal) {
-            V3_1411df7f0 p1;
-            V3_1411df7f0 p2;
-            *(long long*)&p1.x = 0;
-            p1.z = 0.0f;
-            *(long long*)&p2.x = 0;
-            p2.z = 0.0f;
-            ok = BSNavmesh_GetEdgeVertices_df7f0(nextTri.mesh, nextTri.tri, nextTri.edge, &p1, &p2);
+            V3_1411df7f0 edgeStart;
+            V3_1411df7f0 edgeEnd;
+            *(long long*)&edgeStart.x = 0;
+            edgeStart.z = 0.0f;
+            *(long long*)&edgeEnd.x = 0;
+            edgeEnd.z = 0.0f;
+            ok = BSNavmesh_GetEdgeVertices_df7f0(nextTri.mesh, nextTri.tri, nextTri.edge, &edgeStart, &edgeEnd);
             if (!ok) {
                 edge = curTri.edge;
                 break;
             }
             scratch = 0.5f;
-            BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(&p1.x, &p2.x, &curPos.x, &endPos.x, &scratch);
+            BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(&edgeStart.x, &edgeEnd.x, &curPos.x, &endPos.x, &scratch);
             float t = scratch;
             if (t > 1.0f) {
                 t = 1.0f;
@@ -261,27 +262,27 @@ extern "C" bool sub_1408e2760(Struct_1408e2760_navState* navState /* src: GUESS 
                 scratch = t;
             }
 
-            float dx = p2.x - p1.x;
-            float dy = p2.y - p1.y;
-            float dz = p2.z - p1.z;
+            float dx = edgeEnd.x - edgeStart.x;
+            float dy = edgeEnd.y - edgeStart.y;
+            float dz = edgeEnd.z - edgeStart.z;
             nextMesh = (Struct_1408e2760_nextMesh*)nextTri.mesh;
             nextTriIdx = nextTri.tri;
-            float px = dx * t + p1.x;
-            float py = dy * t + p1.y;
-            float pz = dz * t + p1.z;
+            float px = dx * t + edgeStart.x;
+            float py = dy * t + edgeStart.y;
+            float pz = dz * t + edgeStart.z;
             curPos.x = px;
             curPos.y = py;
             curPos.z = pz;
 
             float* verts = (float*)nextMesh->unk10;
             unsigned short* triPtr = (unsigned short*)(nextMesh->unk28)[nextTriIdx].unk00;
-            unsigned short i0 = triPtr[0];
-            unsigned short i1 = triPtr[1];
-            unsigned short i2 = triPtr[2];
+            unsigned short firstVertex = triPtr[0];
+            unsigned short secondVertex = triPtr[1];
+            unsigned short thirdVertex = triPtr[2];
 
-            float sy = verts[3ULL * i1 + 1] + verts[3ULL * i0 + 1] + verts[3ULL * i2 + 1];
-            float sx = verts[3ULL * i1 + 0] + verts[3ULL * i0 + 0] + verts[3ULL * i2 + 0];
-            float sz = verts[3ULL * i0 + 2] + verts[3ULL * i1 + 2] + verts[3ULL * i2 + 2];
+            float sy = verts[3ULL * secondVertex + 1] + verts[3ULL * firstVertex + 1] + verts[3ULL * thirdVertex + 1];
+            float sx = verts[3ULL * secondVertex + 0] + verts[3ULL * firstVertex + 0] + verts[3ULL * thirdVertex + 0];
+            float sz = verts[3ULL * firstVertex + 2] + verts[3ULL * secondVertex + 2] + verts[3ULL * thirdVertex + 2];
 
             ey = endPos.y;
             float ny = ((sy * 0.33333299f - py) * 0.0099999998f) + py;
@@ -309,12 +310,12 @@ extern "C" bool sub_1408e2760(Struct_1408e2760_navState* navState /* src: GUESS 
         if (endNudge) {
             float* verts = (float*)nextMesh->unk10;
             unsigned short* triPtr = (unsigned short*)(nextMesh->unk28)[nextTriIdx].unk00;
-            unsigned short i0 = triPtr[0];
-            unsigned short i1 = triPtr[1];
-            unsigned short i2 = triPtr[2];
-            float sx = verts[3ULL * i0 + 0] + verts[3ULL * i1 + 0] + verts[3ULL * i2 + 0];
-            float sy = verts[3ULL * i1 + 1] + verts[3ULL * i0 + 1] + verts[3ULL * i2 + 1];
-            float sz = verts[3ULL * i1 + 2] + verts[3ULL * i0 + 2] + verts[3ULL * i2 + 2];
+            unsigned short firstVertex = triPtr[0];
+            unsigned short secondVertex = triPtr[1];
+            unsigned short thirdVertex = triPtr[2];
+            float sx = verts[3ULL * firstVertex + 0] + verts[3ULL * secondVertex + 0] + verts[3ULL * thirdVertex + 0];
+            float sy = verts[3ULL * secondVertex + 1] + verts[3ULL * firstVertex + 1] + verts[3ULL * thirdVertex + 1];
+            float sz = verts[3ULL * secondVertex + 2] + verts[3ULL * firstVertex + 2] + verts[3ULL * thirdVertex + 2];
             float nEx = ex + ((sx * 0.33333299f - ex) * 0.0099999998f);
             float nEy = ey + ((sy * 0.33333299f - ey) * 0.0099999998f);
             float nEz = endPos.z + ((sz * 0.33333299f - endPos.z) * 0.0099999998f);

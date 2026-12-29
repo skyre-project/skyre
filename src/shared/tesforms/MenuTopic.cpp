@@ -254,7 +254,7 @@ DialogueResponseEntry* MenuTopic::Construct_1405ed830(TESQuest* sourceStream /* 
 
 // sub_1405edcd0  name: MenuTopic::FillResponseList  // src: LE_MAP (?FillResponseList@MenuTopic@@AAEXPAVTESQuest@@PAVTESTopic@@PAVTESTopicInfo@@PAVTESObjectREFR@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.6, 2.4 above the next one)
 // sub_1405edcd0: iterates a1+0x30 list, creates per-entry records via sub_1405ed020 and appends them to a1's chain.
-void MenuTopic::FillResponseList(TESTopic* ctx /* src: GUESS (low) */, TESTopicInfo* arg3 /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, char* arg5 /* src: GUESS (low) */) {
+void MenuTopic::FillResponseList(TESTopic* ctx /* src: GUESS (low) */, TESTopicInfo* info /* src: GUESS (low) */, TESObjectREFR* speakerRef /* src: GUESS (low) */, char* arg5 /* src: GUESS (low) */) {
     SKD_FN(1405edcd0);
     MenuTopic* self /* src: GUESS (medium) */ = this;
     Guard g;
@@ -270,7 +270,7 @@ void MenuTopic::FillResponseList(TESTopic* ctx /* src: GUESS (low) */, TESTopicI
                 Opaque_1405edcd0_rawRecord* rawRecord = (Opaque_1405edcd0_rawRecord*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium)
                 char* newRecord;  // src: GUESS (medium)
                 if (rawRecord)
-                    newRecord = ((char* (*)(void* self, TESTopic* a2, TESTopicInfo* a3, TESObjectREFR* a4, void* a5))DialogueResponse_ctor)(rawRecord, ctx, arg3, arg4, entry);
+                    newRecord = ((char* (*)(void* self, TESTopic* a2, TESTopicInfo* a3, TESObjectREFR* a4, void* a5))DialogueResponse_ctor)(rawRecord, ctx, info, speakerRef, entry);
                 else
                     newRecord = 0;
                 if (newRecord) {

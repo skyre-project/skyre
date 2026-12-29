@@ -7,6 +7,6 @@ struct Opaque_14122e590_a2;
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Adopt(void* a1, void* a2, int a3, int a4, unsigned int a5);  // 140ce2970
 
-extern "C" void sub_14122e590(MovementPlannerAgentNavmeshBounds* self /* src: GUESS (medium) (class dir; passed through unchanged) */, Opaque_14122e590_a2* sourceArray /* src: GUESS (medium) */, int a3, int a4) {
-    BSTSmallArrayHeapAllocatorCore_Adopt(self, sourceArray, a3, a4, 0x2A0u);
+extern "C" void sub_14122e590(MovementPlannerAgentNavmeshBounds* self /* src: GUESS (medium) (class dir; passed through unchanged) */, Opaque_14122e590_a2* sourceArray /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, int elemSize /* src: GUESS (medium) */) {
+    BSTSmallArrayHeapAllocatorCore_Adopt(self, sourceArray, count, elemSize, 0x2A0u);
 }

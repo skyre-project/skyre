@@ -167,6 +167,7 @@ inline float wrapPi(float a) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141231980(MovementTweenerArbiter* self, Struct_141231980_in* in, Struct_141231980_out* out) {
     float S1 = gf(g_HighProcessData_ctor_float);
     float S2init = gf(g_HighProcessData_ctor_float_2);
@@ -253,13 +254,13 @@ extern "C" void sub_141231980(MovementTweenerArbiter* self, Struct_141231980_in*
         float W0 = (S0 * M[0] + M[3] * S1) + f.S2 * M[6];
         float W1 = (S0 * M[1] + M[4] * S1) + f.S2 * M[7];
         float W2 = (S0 * M[2] + M[5] * S1) + f.S2 * M[8];
-        float rm8;
+        float rotCorner;
         {
-            float c458 = gf(NiPoint3_ZERO), c45c = gf(g_HighProcessData_ctor_float), c460 = gf(g_HighProcessData_ctor_float_2);
-            if (fabsm(f.A58 - c458) >= tiny || fabsm(f.A50 - c45c) >= tiny || fabsm(f.A54 - c460) >= tiny) {
+            float originX = gf(NiPoint3_ZERO), c45c = gf(g_HighProcessData_ctor_float), c460 = gf(g_HighProcessData_ctor_float_2);
+            if (fabsm(f.A58 - originX) >= tiny || fabsm(f.A50 - c45c) >= tiny || fabsm(f.A54 - c460) >= tiny) {
                 MovementUtils_ComputeRotationFromEulerAngles(f.A54, f.A58, f.A50, f.Rm);
                 zA = f.A54;
-                rm8 = f.Rm[8];
+                rotCorner = f.Rm[8];
                 xA = f.A58;
                 yA = f.A50;
             } else {
@@ -272,9 +273,9 @@ extern "C" void sub_141231980(MovementTweenerArbiter* self, Struct_141231980_in*
                 f.Rm[5] = 0.0f;
                 f.Rm[6] = 0.0f;
                 f.Rm[7] = 0.0f;
-                rm8 = 1.0f;
+                rotCorner = 1.0f;
                 zA = c460;
-                xA = c458;
+                xA = originX;
                 yA = c45c;
             }
         }
@@ -287,7 +288,7 @@ extern "C" void sub_141231980(MovementTweenerArbiter* self, Struct_141231980_in*
         float inv2 = 1.0f / *(float*)&in->unk1C;
         float N0 = ((W1 * Rm[3] + W0 * Rm[0]) + W2 * Rm[6]) * inv2;
         float N1 = ((W1 * Rm[4] + W0 * Rm[1]) + W2 * Rm[7]) * inv2;
-        float N2 = ((W1 * Rm[5] + W0 * Rm[2]) + W2 * rm8) * inv2;
+        float N2 = ((W1 * Rm[5] + W0 * Rm[2]) + W2 * rotCorner) * inv2;
         float U0 = inv2 * xA;
         float U1 = inv2 * yA;
         float U2 = inv2 * zA;
@@ -297,11 +298,11 @@ extern "C" void sub_141231980(MovementTweenerArbiter* self, Struct_141231980_in*
             fabsm(*(float*)&in->unk08 - gf(g_HighProcessData_ctor_float_2)) >= tiny) {
             float* Mx = f.X;
             MovementUtils_ComputeRotationFromEulerAngles(*(float*)&in->unk08, F((char*)in, 0), *(float*)&in->unk04, Mx);
-            const float c18 = 0.0f, c1c = 1.0f, c20 = 0.0f;  // DAT_1420d4a18 / 1c / 20 (NiPoint3 unit Y)
+            const float unitYx = 0.0f, c1c = 1.0f, c20 = 0.0f;  // DAT_1420d4a18 / 1c / 20 (NiPoint3 unit Y)
             float s = *(float*)&in->unk0C;
-            Vx = ((Mx[0] * c18 + Mx[1] * c1c) + Mx[2] * c20) * s;
-            Vy = ((Mx[3] * c18 + Mx[4] * c1c) + Mx[5] * c20) * s;
-            Vz = ((Mx[6] * c18 + Mx[7] * c1c) + Mx[8] * c20) * s;
+            Vx = ((Mx[0] * unitYx + Mx[1] * c1c) + Mx[2] * c20) * s;
+            Vy = ((Mx[3] * unitYx + Mx[4] * c1c) + Mx[5] * c20) * s;
+            Vz = ((Mx[6] * unitYx + Mx[7] * c1c) + Mx[8] * c20) * s;
         } else {
             Vx = gf(NiPoint3_ZERO);
             Vy = *(float*)&in->unk0C;
@@ -329,8 +330,8 @@ extern "C" void sub_141231980(MovementTweenerArbiter* self, Struct_141231980_in*
                 float yaw = NiPoint3_GetZAngleFromVector(f.H);
                 out->unk08 = yaw;
                 out->unk08 = wrapPi(yaw);
-                float h1 = f.H[1], h0 = f.H[0], h2 = f.H[2];
-                float hz = h1 * h1 + h0 * h0;
+                float horizontalY = f.H[1], horizontalX = f.H[0], h2 = f.H[2];
+                float hz = horizontalY * horizontalY + horizontalX * horizontalX;
                 float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(h2 * h2 + hz)));
                 float hl = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(hz)));
                 float c = hl * (1.0f / len);

@@ -29,6 +29,7 @@ struct HandleArr {
 }
 
 // sub_14064cac0  name: `anonymous namespace'::ActorTargetCheck::IsValid  // src: FO4_PDB (`anonymous namespace'::ActorTargetCheck::IsValid, loose hash (mnemonics + operand kinds), unique on both sides)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14064cac0: Target filter and line-of-sight check
 char ActorTargetCheck::IsValid_14064cac0(TESObjectREFR* target /* src: GUESS (medium) */) {
     SKD_FN(14064cac0);
@@ -45,12 +46,12 @@ char ActorTargetCheck::IsValid_14064cac0(TESObjectREFR* target /* src: GUESS (me
         float dy_raw = target->data.location.y;  // src: GUESS (medium)
         float h = Actor_GetHeight((Actor*)target);
 
-        float x0 = pos.x;
+        float originX = pos.x;
         float dz = (h * kFloat_0p5_copy3 + z_off) - pos.z;
-        float dx = dx_raw - x0;
-        float y0 = pos.y;
-        float dy = dy_raw - y0;
-        float z0 = pos.z;
+        float dx = dx_raw - originX;
+        float originY = pos.y;
+        float dy = dy_raw - originY;
+        float originZ = pos.z;
 
         float len_sq = dy * dy + dx * dx + dz * dz;
         float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(len_sq)));
@@ -67,9 +68,9 @@ char ActorTargetCheck::IsValid_14064cac0(TESObjectREFR* target /* src: GUESS (me
 
         bool is_zero = (target->_refCount & 0x3ff) == 0;
         float scale = kFloat_32;
-        pos.x = x0 + dx * scale;
-        pos.y = y0 + dy * scale;
-        pos.z = z0 + dz * scale;
+        pos.x = originX + dx * scale;
+        pos.y = originY + dy * scale;
+        pos.z = originZ + dz * scale;
 
         if (is_zero) {
             handle = BSUntypedPointerHandle_16_10_hNull;

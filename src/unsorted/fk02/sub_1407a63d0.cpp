@@ -3,6 +3,6 @@
 #include "types/MovementHandlerAgentSprintActionTrigger.h"
 extern "C" MovementHandlerAgentSprintActionTrigger* MovementHandlerAgentSprintActionTrigger_delete_a6430(void* a1, char a2);  // 1407a6430
 
-extern "C" MovementHandlerAgentSprintActionTrigger* sub_1407a63d0(char* a1, char a2) {
-    return MovementHandlerAgentSprintActionTrigger_delete_a6430(a1 - 0x18, a2);
+extern "C" MovementHandlerAgentSprintActionTrigger* sub_1407a63d0(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return MovementHandlerAgentSprintActionTrigger_delete_a6430(subobject - 0x18, deleteFlags);
 }

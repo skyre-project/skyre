@@ -920,6 +920,7 @@ void InventoryMenu::Accept(FxDelegateHandler__CallbackProcessor* a2__p) {
 }
 
 // sub_1409451e0  name: InventoryMenu::RefreshBottomBar  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409451e0: builds a 2-element FxResponseArgs array, calls 1405759c0 on [this+0x58], registers "UpdatePlayerInfo" on [this+0x10], then destroys the array via RAII.
 void InventoryMenu::RefreshBottomBar() {
     SKD_FN(1409451e0);
@@ -930,15 +931,15 @@ void InventoryMenu::RefreshBottomBar() {
         unsigned int v9;
     } rec;
     rec.vt = FxResponseArgs_1_vftable;
-    long long* v8 = rec.v8;
-    unsigned int& v9 = rec.v9;
-    EHVectorConstructorIterator(v8, 0x18, 2, GFxValue_ctor_75550, GFxValue_Release);
-    ArrGuard g = {v8};
-    v9 = 1;
+    long long* slots = rec.v8;
+    unsigned int& slotCount = rec.v9;
+    EHVectorConstructorIterator(slots, 0x18, 2, GFxValue_ctor_75550, GFxValue_Release);
+    ArrGuard g = {slots};
+    slotCount = 1;
     InventoryMenu_PopulatePlayerStats(this->bottomBar);
-    if (v9 <= 1) {
-        Opaque_1409451e0_p* p = (Opaque_1409451e0_p*)&v8[3 * v9];
-        v9++;
+    if (slotCount <= 1) {
+        Opaque_1409451e0_p* p = (Opaque_1409451e0_p*)&slots[3 * slotCount];
+        slotCount++;
         GFxValue_assign((long long*)p, (long long*)this->bottomBar);
     }
     FxValue_AssignAndInvokeCall(this->uiMovie, str_UpdatePlayerInfo, (Provider*)&rec, nullptr);
@@ -998,12 +999,12 @@ void InventoryMenu::RefreshItemList() {
     case 0:
     case 1:
     case 2: {
-        bool v55 = (sortMode != 2);
+        bool alphaSortFlag = (sortMode != 2);
         ListView* itemList = (ListView*)this->itemList;
         GFxValue_ObjectInterface_RemoveElements(itemList->gfValA, itemList->gfValB, 0, -1);
         unsigned int size = itemList->size;
         if (size > 1) {
-            sub_140903340((long long*)&itemList->items /* retail lea rcx,[rsi+0x38]: the array, not its data */, (long long)&v55, 0, size - 1);
+            sub_140903340((long long*)&itemList->items /* retail lea rcx,[rsi+0x38]: the array, not its data */, (long long)&alphaSortFlag, 0, size - 1);
             size = itemList->size;
         }
         long long* cursor = size ? itemList->items : nullptr;
@@ -1020,7 +1021,7 @@ void InventoryMenu::RefreshItemList() {
     }
     case 3:
     case 4: {
-        bool v54 = (sortMode != 4);
+        bool weightSortFlag = (sortMode != 4);
         ListView* itemList = (ListView*)this->itemList;
         GFxValue_ObjectInterface_RemoveElements(itemList->gfValA, itemList->gfValB, 0, -1);
         unsigned int size = itemList->size;
@@ -1039,14 +1040,14 @@ void InventoryMenu::RefreshItemList() {
             releaseCount = 0;
         if (releaseCount) {
             do {
-                ItemList_CalcItemWeight((char*)&v54, (char*)*items);
+                ItemList_CalcItemWeight((char*)&weightSortFlag, (char*)*items);
                 ++items;
                 ++index;
             } while (index != releaseCount);
             size = itemList->size;
         }
         if (size > 1) {
-            ItemList_QuickSort((long long*)&itemList->items /* retail lea rcx,[rsi+0x38]: the array, not its data */, (long long)&v54, 0, size - 1);
+            ItemList_QuickSort((long long*)&itemList->items /* retail lea rcx,[rsi+0x38]: the array, not its data */, (long long)&weightSortFlag, 0, size - 1);
             size = itemList->size;
         }
         long long* cursor = size ? itemList->items : nullptr;
@@ -1063,7 +1064,7 @@ void InventoryMenu::RefreshItemList() {
     }
     case 5:
     case 6: {
-        bool v53 = (sortMode != 6);
+        bool valueSortFlag = (sortMode != 6);
         ListView* itemList = (ListView*)this->itemList;
         GFxValue_ObjectInterface_RemoveElements(itemList->gfValA, itemList->gfValB, 0, -1);
         unsigned int size = itemList->size;
@@ -1082,14 +1083,14 @@ void InventoryMenu::RefreshItemList() {
             cleanupCount = 0;
         if (cleanupCount) {
             do {
-                ItemList_CalcItemValue(&v53, (char*)*items);
+                ItemList_CalcItemValue(&valueSortFlag, (char*)*items);
                 ++items;
                 ++index;
             } while (index != cleanupCount);
             size = itemList->size;
         }
         if (size > 1) {
-            sub_1409030c0((long long*)&itemList->items /* retail lea rcx,[rsi+0x38]: the array, not its data */, (long long)&v53, 0, size - 1);
+            sub_1409030c0((long long*)&itemList->items /* retail lea rcx,[rsi+0x38]: the array, not its data */, (long long)&valueSortFlag, 0, size - 1);
             size = itemList->size;
         }
         long long* cursor = size ? itemList->items : nullptr;
@@ -1420,8 +1421,8 @@ void InventoryMenu::ItemCardListCallback(FxDelegateArgs* self) {
         return;
 
     ScrapArray_140944590 arr;
-    Opaque_140944590_v36* v36 = (Opaque_140944590_v36*)&arr;
-    sub_140946260(menu->unk48, &v36);
+    Opaque_140944590_v36* removeHandle = (Opaque_140944590_v36*)&arr;
+    sub_140946260(menu->unk48, &removeHandle);
 
     Struct_140926900* firstArg = (Struct_140926900*)(*(char**)&self->_args);
     if ((firstArg->unk08 & 0x8F) == 3) {
@@ -1481,15 +1482,15 @@ void InventoryMenu::ItemCardListCallback(FxDelegateArgs* self) {
                 InventoryEntryData* inventoryEntryData = (InventoryEntryData*)soulGem->extraLists;
                 if (!has_kw) {
                     PlayerCharacter* p = (*(PlayerCharacter**)&g_pPlayer);
-                    void* v29 = inventoryEntryData ? (void*)inventoryEntryData->object : nullptr;
-                    p->RemoveItem((unsigned int*)&v36, (TESForm*)gemObject, 1, 0, (long long)v29, (long long)nullptr, (long long)nullptr, (long long)nullptr);
+                    void* targetObject = inventoryEntryData ? (void*)inventoryEntryData->object : nullptr;
+                    p->RemoveItem((unsigned int*)&removeHandle, (TESForm*)gemObject, 1, 0, (long long)targetObject, (long long)nullptr, (long long)nullptr, (long long)nullptr);
                 } else {
                     ExtraDataList* extraDataList = (ExtraDataList*)(inventoryEntryData ? (char*)inventoryEntryData->object : nullptr);
                     extraDataList->SetSoul(0);
                 }
 
                 Source* threadSafeSingleton = (Source*)sub_140946b30();
-                BSTEventSource_Event_SendEvent_468f0(threadSafeSingleton, &v36);
+                BSTEventSource_Event_SendEvent_468f0(threadSafeSingleton, &removeHandle);
                 UIUtils_PlayMenuSound_920a0("UIEnchantRecharge");
                 ((void (*)(char* a1, char* a2))ItemList_Update_Impl)((char*)menu->unk48, (char*)(*(PlayerCharacter**)&g_pPlayer));
             }

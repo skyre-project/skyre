@@ -279,6 +279,7 @@ unsigned int FirstPersonState::Begin(unsigned char unused /* src: GUESS (low) */
 }
 
 // sub_1408f47a0  name: FirstPersonState::Update  // src: COMMONLIB (vtable slot 0x3: void Update(BSTSmartPointer<TESCameraState>& a_nextState) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408f47a0 -- FirstPersonState::Update(this): per-frame first-person camera state. A 5-frame cooldown counter
 // (+0x84) gates the work; otherwise it eases the roll/offset (+0x68), tracks the player-height scale (+0x6c/+0x70),
 // integrates the camera position (+0x30..+0x38) and velocity (+0x3c..+0x44) with a damped follow, then pushes the
@@ -287,11 +288,11 @@ unsigned int FirstPersonState::Begin(unsigned char unused /* src: GUESS (low) */
 // generation bits (0x3f00000) and an object whose id (>> 11 at +8) equals the index.
 void FirstPersonState::Update() {
     SKD_FN(1408f47a0);
-    unsigned v2 = this->dampeningWeight;
-    if (v2) {
-        unsigned v3 = v2 + 1;
-        if (v2 >= 4) v3 = 0;
-        this->dampeningWeight = v3;
+    unsigned cooldownFrames = this->dampeningWeight;
+    if (cooldownFrames) {
+        unsigned nextCooldown = cooldownFrames + 1;
+        if (cooldownFrames >= 4) nextCooldown = 0;
+        this->dampeningWeight = nextCooldown;
         return;
     }
 
@@ -305,21 +306,21 @@ void FirstPersonState::Update() {
         if ((((Struct_1408f47a0_DAT_1431a5690*)ControlMap_pInstance)->unk120 >> 1) & 1) {
             this->sittingRotation = fFirstPersonSittingRotationSpeed_Camera * (PlayerControls_pInstance)->data.lookInputVec.x + this->sittingRotation;
         } else {
-            float v4 = this->sittingRotation;
-            if (v4 != 0.0f) {
-                float v5 = fFirstPersonDisablePOVLerpDPS_Camera * appTimer_2;
-                if (v4 <= 0.0f) {
-                    float v7 = v5 + v4;
-                    this->sittingRotation = v7;
-                    if (v7 >= 0.0f) *(unsigned*)&this->sittingRotation = 0;
+            float currentSitting = this->sittingRotation;
+            if (currentSitting != 0.0f) {
+                float lerpStep = fFirstPersonDisablePOVLerpDPS_Camera * appTimer_2;
+                if (currentSitting <= 0.0f) {
+                    float easedUp = lerpStep + currentSitting;
+                    this->sittingRotation = easedUp;
+                    if (easedUp >= 0.0f) *(unsigned*)&this->sittingRotation = 0;
                 } else {
-                    float v6 = v4 - v5;
-                    this->sittingRotation = v6;
-                    if (v6 <= 0.0f) *(unsigned*)&this->sittingRotation = 0;
+                    float easedDown = currentSitting - lerpStep;
+                    this->sittingRotation = easedDown;
+                    if (easedDown <= 0.0f) *(unsigned*)&this->sittingRotation = 0;
                 }
             }
         }
-        float v8 = fFirstPersonSittingAngleLimit_Camera;
+        float sittingLimit = fFirstPersonSittingAngleLimit_Camera;
         if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
             crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
             if (Papyrus_ObjectReference_Say_guard == -1) {
@@ -329,13 +330,13 @@ void FirstPersonState::Update() {
             }
         }
         if (g_FirstPersonState_flag && g_pTESGlobal && g_pTESGlobal->value > 0.0f)
-            v8 = g_pTESGlobal->value;
-        float v9 = -v8;
-        float v10 = this->sittingRotation;
-        if (v10 <= v8) {
-            if (v10 < v9) this->sittingRotation = v9;
+            sittingLimit = g_pTESGlobal->value;
+        float negativeLimit = -sittingLimit;
+        float sittingCopy = this->sittingRotation;
+        if (sittingCopy <= sittingLimit) {
+            if (sittingCopy < negativeLimit) this->sittingRotation = negativeLimit;
         } else {
-            this->sittingRotation = v8;
+            this->sittingRotation = sittingLimit;
         }
     } else {
         *(unsigned*)&this->sittingRotation = 0;
@@ -346,42 +347,42 @@ void FirstPersonState::Update() {
         bool rescale;
         if ((*(unsigned char*)&this->cameraPitchOverride) || ((((Actor*)g_pPlayer)->actorState1.lifeState >> 0x1C) - 1) <= 0xD ||
             ((Actor*)*(char**)&g_pPlayer)->IsBlocking() || Actor_IsCasting(((char*)g_pPlayer), 0)) {
-            float v12;
+            float pitchOffsetMult;
             if (this->isOffsettingPitch) {
                 this->isOffsettingPitch = 0;
-                v12 = FirstPersonState_GetInitialPitchOffsetMult(this);
-                this->currPitchOffsetMult = v12;
-                this->prevPitchOffsetMult = v12;
+                pitchOffsetMult = FirstPersonState_GetInitialPitchOffsetMult(this);
+                this->currPitchOffsetMult = pitchOffsetMult;
+                this->prevPitchOffsetMult = pitchOffsetMult;
             } else {
-                v12 = this->currPitchOffsetMult;
+                pitchOffsetMult = this->currPitchOffsetMult;
             }
-            rescale = !(v12 >= kFloat_0p99 && v12 <= kFloat_1p01);
+            rescale = !(pitchOffsetMult >= kFloat_0p99 && pitchOffsetMult <= kFloat_1p01);
             if (rescale) this->CalculatePitchOffsetMult(one);
         } else {
-            float v11;
+            float currentPitchMult;
             if (this->isOffsettingPitch) {
-                v11 = this->currPitchOffsetMult;
+                currentPitchMult = this->currPitchOffsetMult;
             } else {
                 this->isOffsettingPitch = 1;
-                v11 = FirstPersonState_GetInitialPitchOffsetMult(this);
-                this->currPitchOffsetMult = v11;
-                this->prevPitchOffsetMult = v11;
+                currentPitchMult = FirstPersonState_GetInitialPitchOffsetMult(this);
+                this->currPitchOffsetMult = currentPitchMult;
+                this->prevPitchOffsetMult = currentPitchMult;
             }
             float t = f1stPitchOffsetTarget_Camera;
-            rescale = !(v11 >= t * kFloat_0p99 && v11 <= t * kFloat_1p01);
+            rescale = !(currentPitchMult >= t * kFloat_0p99 && currentPitchMult <= t * kFloat_1p01);
             if (rescale) this->CalculatePitchOffsetMult(t);
         }
     }
 
-    NiAVObject* v13 = this->firstPersonCameraObj;
-    if (v13) {
+    NiAVObject* cameraNode = this->firstPersonCameraObj;
+    if (cameraNode) {
         if (!handleValid(((Actor*)g_pPlayer)->cartHandle) && this->sittingRotation == 0.0f) {
-            float v75, v76;
-            float v80;
-            NiMatrix3_ToEulerAnglesZXY((float*)&v13->world, &v76, &v80, &v75);
-            float v15 = Actor_GetAngleX(((char*)g_pPlayer));
-            v80 = v80 + v15;
-            this->targetPitchOffset = (v80 * this->currPitchOffsetMult) * kFloat_Neg57p29578;
+            float yawAngle, v76;
+            float pitchAngle;
+            NiMatrix3_ToEulerAnglesZXY((float*)&cameraNode->world, &v76, &pitchAngle, &yawAngle);
+            float angleX = Actor_GetAngleX(((char*)g_pPlayer));
+            pitchAngle = pitchAngle + angleX;
+            this->targetPitchOffset = (pitchAngle * this->currPitchOffsetMult) * kFloat_Neg57p29578;
             sub_1408f5c40((float*)this);
             IAnimationGraphManagerHolder_SetGraphVariable(((char*)g_pPlayer) + 0x38, g_strPitchOffset, this->currentPitchOffset);
         }
@@ -391,81 +392,81 @@ void FirstPersonState::Update() {
     this->GetTranslation(camPos);
     this->GetRotation(quat);
 
-    float v70 = ((Actor*)g_pPlayer)->data.location.x;
-    float v82 = ((Actor*)g_pPlayer)->data.location.y;
-    float v16 = ((Actor*)g_pPlayer)->data.location.z;
-    float v17 = this->lastPosition.z - v16;
-    float v18 = ((FirstPersonState*)this)->lastPosition.y - v82;
-    float v19 = ((FirstPersonState*)this)->lastPosition.x - v70;
-    bool v20 = sqrtf((v19 * v19 + v18 * v18) + v17 * v17) > g_FirstPersonState_Update_float;
+    float playerX = ((Actor*)g_pPlayer)->data.location.x;
+    float playerY = ((Actor*)g_pPlayer)->data.location.y;
+    float playerZ = ((Actor*)g_pPlayer)->data.location.z;
+    float deltaZ = this->lastPosition.z - playerZ;
+    float deltaY = ((FirstPersonState*)this)->lastPosition.y - playerY;
+    float deltaX = ((FirstPersonState*)this)->lastPosition.x - playerX;
+    bool moved = sqrtf((deltaX * deltaX + deltaY * deltaY) + deltaZ * deltaZ) > g_FirstPersonState_Update_float;
 
-    bool v22 = false;
+    bool controlsDriven = false;
     if (*(char**)Actor_QMovementControllerNPC(((char*)g_pPlayer))) {
         Struct_1408f47a0_p* p = (Struct_1408f47a0_p*)Actor_QMovementControllerNPC(((char*)g_pPlayer));
         MovementControllerNPC* o = (MovementControllerNPC*)p->unk00;
-        if (o->GetControlsDriven()) v22 = true;
+        if (o->GetControlsDriven()) controlsDriven = true;
     }
-    float v23 = appTimer_2;
-    bool v28;
+    float frameTime = appTimer_2;
+    bool suppressed;
     if ((((Actor*)g_pPlayer)->boolFlags >> 1) & 1) {
-        v28 = false;
+        suppressed = false;
     } else {
         BaseExtraList* lockObj = (BaseExtraList*)(((char*)g_pPlayer) + 0x70);
         unsigned* lock = (unsigned*)&((ExtraDataList*)lockObj)->_lock;
         BSReadWriteLock_LockForRead(lock);
         bool r = BaseExtraList_HasExtra(lockObj, 0xA9);
         if (lock) BSReadWriteLock_UnlockForRead(lock);
-        v28 = r;
+        suppressed = r;
     }
-    bool v32 = handleValid(((Actor*)g_pPlayer)->cartHandle);
-    float v33 = sqrtf((((FirstPersonState*)this)->lastFrameSpringVelocity.x * ((FirstPersonState*)this)->lastFrameSpringVelocity.x + ((FirstPersonState*)this)->lastFrameSpringVelocity.y * ((FirstPersonState*)this)->lastFrameSpringVelocity.y) +
+    bool cartAttached = handleValid(((Actor*)g_pPlayer)->cartHandle);
+    float springSpeed = sqrtf((((FirstPersonState*)this)->lastFrameSpringVelocity.x * ((FirstPersonState*)this)->lastFrameSpringVelocity.x + ((FirstPersonState*)this)->lastFrameSpringVelocity.y * ((FirstPersonState*)this)->lastFrameSpringVelocity.y) +
                       ((FirstPersonState*)this)->lastFrameSpringVelocity.z * ((FirstPersonState*)this)->lastFrameSpringVelocity.z);
-    float v34;
-    if (v28 || v32 || v33 > g_FirstPersonState_Update_float_2 || *(unsigned char*)&this->cameraOverride || !v22) {
-        float x = this->dampeningBlend - v23 * kFloat_1p5;
-        v34 = (x > 0.0f) ? x : 0.0f;
+    float blendAmount;
+    if (suppressed || cartAttached || springSpeed > g_FirstPersonState_Update_float_2 || *(unsigned char*)&this->cameraOverride || !controlsDriven) {
+        float x = this->dampeningBlend - frameTime * kFloat_1p5;
+        blendAmount = (x > 0.0f) ? x : 0.0f;
     } else {
-        float x = v23 * kFloat_1p5 + this->dampeningBlend;
-        v34 = (x < one) ? x : one;
+        float x = frameTime * kFloat_1p5 + this->dampeningBlend;
+        blendAmount = (x < one) ? x : one;
     }
-    this->dampeningBlend = v34;
+    this->dampeningBlend = blendAmount;
 
-    float v35, v36, v37;
-    if (v20) {
-        v35 = NiPoint3_ZERO;
+    float offsetX, v36, v37;
+    if (moved) {
+        offsetX = NiPoint3_ZERO;
         v36 = g_HighProcessData_ctor_float;
         v37 = g_HighProcessData_ctor_float_2;
     } else {
-        float v38 = crt_powf(f1stHorzDampeningSpringConstant_Camera, v23);
-        float v39 = f1stHorzDampeningVelocityDampening_Camera * v23;
-        v36 = v34 * (v18 * v38 + v39 * this->lastFrameSpringVelocity.y);
-        float p98 = crt_powf(f1stVertDampeningSpringConstant_Camera, v23);
-        v37 = ((f1stVertDampeningVelocityDampening_Camera * v23) * ((FirstPersonState*)this)->lastFrameSpringVelocity.z + p98 * v17) * v34;
-        v35 = (v39 * ((FirstPersonState*)this)->lastFrameSpringVelocity.x + v19 * v38) * v34;
+        float horzSpring = crt_powf(f1stHorzDampeningSpringConstant_Camera, frameTime);
+        float horzDamp = f1stHorzDampeningVelocityDampening_Camera * frameTime;
+        v36 = blendAmount * (deltaY * horzSpring + horzDamp * this->lastFrameSpringVelocity.y);
+        float vertSpring = crt_powf(f1stVertDampeningSpringConstant_Camera, frameTime);
+        v37 = ((f1stVertDampeningVelocityDampening_Camera * frameTime) * ((FirstPersonState*)this)->lastFrameSpringVelocity.z + vertSpring * deltaZ) * blendAmount;
+        offsetX = (horzDamp * ((FirstPersonState*)this)->lastFrameSpringVelocity.x + deltaX * horzSpring) * blendAmount;
     }
-    camPos[0] = camPos[0] + v35;
+    camPos[0] = camPos[0] + offsetX;
     camPos[1] = camPos[1] + v36;
     camPos[2] = camPos[2] + v37;
-    ((FirstPersonState*)this)->dampeningOffset.x = v35;
+    ((FirstPersonState*)this)->dampeningOffset.x = offsetX;
     ((FirstPersonState*)this)->dampeningOffset.y = v36;
     ((FirstPersonState*)this)->dampeningOffset.z = v37;
-    float v40 = v82 + v36;
-    ((FirstPersonState*)this)->lastPosition.x = v70 + v35;
-    ((FirstPersonState*)this)->lastPosition.y = v40;
-    ((FirstPersonState*)this)->lastPosition.z = v16 + v37;
+    float newPlayerY = playerY + v36;
+    ((FirstPersonState*)this)->lastPosition.x = playerX + offsetX;
+    ((FirstPersonState*)this)->lastPosition.y = newPlayerY;
+    ((FirstPersonState*)this)->lastPosition.z = playerZ + v37;
 
-    float v43, v42, v41;
-    if (v20 || !(v23 > 0.0f)) {
-        v43 = NiPoint3_ZERO;
+    float velocityX, v42, v41;
+    if (moved || !(frameTime > 0.0f)) {
+        velocityX = NiPoint3_ZERO;
         v42 = g_HighProcessData_ctor_float;
         v41 = g_HighProcessData_ctor_float_2;
     } else {
-        float inv = one / v23;
-        v41 = inv * (v37 - v17);
-        v42 = inv * (v36 - v18);
-        v43 = (v35 - v19) * inv;
+        float inv = one / frameTime;
+        v41 = inv * (v37 - deltaZ);
+        v42 = inv * (v36 - deltaY);
+        velocityX = (offsetX - deltaX) * inv;
     }
-    ((FirstPersonState*)this)->lastFrameSpringVelocity.x = v43;
+    ((FirstPersonState*)this)->lastFrameSpringVelocity.x = velocityX;
     ((FirstPersonState*)this)->lastFrameSpringVelocity.y = v42;
     ((FirstPersonState*)this)->lastFrameSpringVelocity.z = v41;
 
@@ -481,19 +482,19 @@ void FirstPersonState::Update() {
         quat[3] = q[3];
     }
 
-    NiNode* v45 = (NiNode*)(*(char**)&this->firstPersonFOVControl);
-    if (v45) {
-        float v46 = v45->local.translate.x;
-        float v47 = v45->local.translate.y;
-        g_fCameraFOV = *(unsigned int*)&v45->local.translate.z;
-        PlayerCharacter_UpdateISM(((char*)g_pPlayer), (unsigned short)(int)v46, v47);
+    NiNode* fovNode = (NiNode*)(*(char**)&this->firstPersonFOVControl);
+    if (fovNode) {
+        float fovScaleX = fovNode->local.translate.x;
+        float fovScaleY = fovNode->local.translate.y;
+        g_fCameraFOV = *(unsigned int*)&fovNode->local.translate.z;
+        PlayerCharacter_UpdateISM(((char*)g_pPlayer), (unsigned short)(int)fovScaleX, fovScaleY);
     }
 
     NiNode* spcameraRoot /* name src: FO4_PDB */ = nullptr;
     if (TESCamera_GetCameraRoot(((char*)this->camera), (void**)&spcameraRoot)) {
         float qx = quat[0], qy = quat[1], qz = quat[2], qw = quat[3];
-        float c2 = kFloat_2_copy2;
-        float t2y = qy * c2, t2z = qz * c2, t2w = qw * c2;
+        float twoFactor = kFloat_2_copy2;
+        float t2y = qy * twoFactor, t2z = qz * twoFactor, t2w = qw * twoFactor;
         float xy = qx * t2y, xz = qx * t2z, xw = qx * t2w;
         float yy = qy * t2y, yz = qy * t2z, yw = qy * t2w;
         float zz = qz * t2z, zw = qz * t2w;
@@ -680,6 +681,7 @@ void* FirstPersonState::LoadGame_1408f56a0(BGSLoadGameBuffer* apLoadGameBuffer /
 }
 
 // sub_1408f5a40  name: FirstPersonState::CalculatePitchOffsetMult  // src: FO4_PDB (FirstPersonState::CalculatePitchOffsetMult, Diaphora partial match (Same constants, ratio 0.594) below 0.7, agrees with candidate rank 1+Haiku, and the LE name triangle closes (SE -> LE -> FO4 by Bethesda name))
+// locals: src: GUESS (confidence: high) (named from their use)
 void FirstPersonState::CalculatePitchOffsetMult(float selector /* src: GUESS (low) */) {
     SKD_FN(1408f5a40);
     float scale = appTimer_2;  // src: GUESS (low)
@@ -689,17 +691,17 @@ void FirstPersonState::CalculatePitchOffsetMult(float selector /* src: GUESS (lo
         float prev = this->prevPitchOffsetMult;  // src: GUESS (medium)
         this->prevPitchOffsetMult = cur;
         float rate = (cur - prev) / dt;  // src: GUESS (medium)
-        float p6;  // src: GUESS (low)
-        float p7;  // src: GUESS (low)
+        float accelRate;  // src: GUESS (low)
+        float maxSpeed;  // src: GUESS (low)
         if (selector == kFloat_1_copy10) {
-            p6 = f1stPitchOffsetMultOffAccel_Camera;
-            p7 = f1stPitchOffsetMultOffMaxSpeed_Camera;
+            accelRate = f1stPitchOffsetMultOffAccel_Camera;
+            maxSpeed = f1stPitchOffsetMultOffMaxSpeed_Camera;
         } else {
-            p6 = f1stPitchOffsetMultOnAccel_Camera;
-            p7 = f1stPitchOffsetMultOnMaxSpeed_Camera;
+            accelRate = f1stPitchOffsetMultOnAccel_Camera;
+            maxSpeed = f1stPitchOffsetMultOnMaxSpeed_Camera;
         }
         float factor = kFloat_0p01_copy3;  // src: GUESS (low)
-        float res = MovementUtils_QuadraticSmoothing(cur, rate, selector, 0.0f, dt, p6, p7, selector * factor, p7 * factor);  // src: GUESS (medium)
+        float res = MovementUtils_QuadraticSmoothing(cur, rate, selector, 0.0f, dt, accelRate, maxSpeed, selector * factor, maxSpeed * factor);  // src: GUESS (medium)
         this->currPitchOffsetMult = res;
         float minVal = f1stPitchOffsetTarget_Camera * kFloat_0p99;  // src: GUESS (low)
         if (res > kFloat_1p01) {
@@ -788,10 +790,10 @@ void FirstPersonState::InterpolateSmoothedValue() {
 
 // sub_1408fc570  name: FirstPersonState::~FirstPersonState  // src: COMMONLIB (vtable slot 0x0: ~FirstPersonState() override)
 // sub_1408fc570: scalar deleting dtor thunk - base dtor, then sized free (0x90) if flag bit0 set; returns this
-FirstPersonState* FirstPersonState::DeletingDtor(unsigned int a2) {
+FirstPersonState* FirstPersonState::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1408fc570);
     PlayerInputHandler_dtor_f46b0((char*)this);
-    if (a2 & 1)
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0x90);
     return this;
 }

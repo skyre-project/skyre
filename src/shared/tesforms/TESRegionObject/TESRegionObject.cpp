@@ -825,6 +825,7 @@ float TESRegionObject::GetDimension(char wantLateral /* src: GUESS (low) */, cha
 }
 
 // sub_140258110  name: TESRegionObject::Copy  // src: FO4_PDB (order: between 140258070 and 140258470; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 862, here 849)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140258110: clones or copies properties into a 0x50-byte node and updates child parent-links
 void* TESRegionObject::Copy(bool copyChildren /* src: GUESS (medium) */, void* dst__p) {
     SKD_FN(140258110);
@@ -833,15 +834,15 @@ void* TESRegionObject::Copy(bool copyChildren /* src: GUESS (medium) */, void* d
         dst = new Node50((char*)((Node50*)this)->parent, ((Node50*)this)->field_08, (short)((Node50*)this)->field_1A);
     }
 
-    float f10 = ((Node50*)this)->field_10;
-    if (f10 >= 0.0f && f10 <= 100.0f && f10 != dst->field_10) {
-        dst->field_10 = f10;
+    float percentA = ((Node50*)this)->field_10;
+    if (percentA >= 0.0f && percentA <= 100.0f && percentA != dst->field_10) {
+        dst->field_10 = percentA;
         ((long long (*)(void* a1))TESRegionObject_ConstrainData)(dst);
     }
 
-    uint8_t f14 = ((Node50*)this)->field_14;
-    if (f14 <= 0x64u && f14 != dst->field_14) {
-        dst->field_14 = f14;
+    uint8_t percentB = ((Node50*)this)->field_14;
+    if (percentB <= 0x64u && percentB != dst->field_14) {
+        dst->field_14 = percentB;
         ((long long (*)(void* a1))TESRegionObject_ConstrainData)(dst);
     }
 
@@ -856,9 +857,9 @@ void* TESRegionObject::Copy(bool copyChildren /* src: GUESS (medium) */, void* d
         d1A = dst->field_1A;
     }
 
-    uint16_t f18 = ((Node50*)this)->field_18;
-    if (f18 >= d1A && f18 != dst->field_18) {
-        dst->field_18 = f18;
+    uint16_t thresholdA = ((Node50*)this)->field_18;
+    if (thresholdA >= d1A && thresholdA != dst->field_18) {
+        dst->field_18 = thresholdA;
         ((long long (*)(void* a1))TESRegionObject_ConstrainData)(dst);
     }
 
@@ -868,9 +869,9 @@ void* TESRegionObject::Copy(bool copyChildren /* src: GUESS (medium) */, void* d
         ((long long (*)(void* a1))TESRegionObject_ConstrainData)(dst);
     }
 
-    float f20 = ((Node50*)this)->field_20;
-    if (f20 != dst->field_20 && f20 >= dst->field_1C) {
-        dst->field_20 = f20;
+    float thresholdB = ((Node50*)this)->field_20;
+    if (thresholdB != dst->field_20 && thresholdB >= dst->field_1C) {
+        dst->field_20 = thresholdB;
         ((long long (*)(void* a1))TESRegionObject_ConstrainData)(dst);
     }
 
@@ -883,16 +884,16 @@ void* TESRegionObject::Copy(bool copyChildren /* src: GUESS (medium) */, void* d
     dst->field_28 = fabsf(((Node50*)this)->field_28);
     dst->field_17 = ((Node50*)this)->field_17;
 
-    uint32_t v30 = ((((Node50*)this)->field_38 & 0xFFFFFFu) | 0xFF000000u) & (dst->field_38 | 0xFFFFFFu);
-    dst->field_38 = v30;
-    dst->field_38 = (v30 | 0xFF000000u) & (((Node50*)this)->field_38 | 0xFFFFFFu);
+    uint32_t packedBits = ((((Node50*)this)->field_38 & 0xFFFFFFu) | 0xFF000000u) & (dst->field_38 | 0xFFFFFFu);
+    dst->field_38 = packedBits;
+    dst->field_38 = (packedBits | 0xFF000000u) & (((Node50*)this)->field_38 | 0xFFFFFFu);
 
-    int16_t s34 = ((Node50*)this)->field_34;
-    int16_t s32 = ((Node50*)this)->field_32;
-    int16_t s30 = ((Node50*)this)->field_30;
-    dst->field_30 = ClampAngle(s30);
-    dst->field_32 = ClampAngle(s32);
-    dst->field_34 = ClampAngle(s34);
+    int16_t yawTurn = ((Node50*)this)->field_34;
+    int16_t pitchTurn = ((Node50*)this)->field_32;
+    int16_t rollTurn = ((Node50*)this)->field_30;
+    dst->field_30 = ClampAngle(rollTurn);
+    dst->field_32 = ClampAngle(pitchTurn);
+    dst->field_34 = ClampAngle(yawTurn);
 
     if (copyChildren == 1) {
         TESRegionObjectList_Copy(((Node50*)this)->children, dst->children);
@@ -912,11 +913,11 @@ void* TESRegionObject::Copy(bool copyChildren /* src: GUESS (medium) */, void* d
 
 // sub_140258540  name: TESRegionObject::ConvertNormalToAngle  // src: FO4_PDB (order: between 140258470 and 140258690; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 95, here 87)
 // static
-float TESRegionObject::ConvertNormalToAngle(const float* a1) {
+float TESRegionObject::ConvertNormalToAngle(const float* normalVec /* src: GUESS (medium) */) {
     SKD_FN(140258540);
-    float x = a1[0];
-    float z = a1[2];
-    float y = a1[1];
+    float x = normalVec[0];
+    float z = normalVec[2];
+    float y = normalVec[1];
     float sum = (y * y + x * x) + z * z;
     float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sum)));
     if (len > 0.000001f) {

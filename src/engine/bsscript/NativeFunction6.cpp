@@ -73,6 +73,7 @@ NativeFunction6* NativeFunction6::DeletingDtor(unsigned int flags /* src: GUESS 
 }
 
 // sub_140a40db0  name: BSScript::NativeFunction6<TESObjectCELL,void,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction6@VTESObjectCELL@@XIIIIII@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, pair by vtable; it stands only in the vtables of this class and of those that derive from it; CommonLib: BSScript::NativeFunction6<TESObjectCELL,void,uint,uint,uint,uint,uint,uint>::MarshallAndDispatch)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Unpacks six unsigned ints from the stack frame (an Int variable, negative values clamp to 0), resolves the
 // TESObjectCELL self object (sub_140a3ffc0(base, vm)) and calls the native at +0x50 as
 // fn(vm, stackID, self, a0..a5). The result variable gets a copy of the static None variable (DAT_143259160).
@@ -83,41 +84,41 @@ bool NativeFunction6::MarshallAndDispatch(void* arSelf /* name src: FO4_PDB */, 
     unsigned count = ((Struct_140a40db0_arStackFrame*)arStackFrame)->unk38;  // src: GUESS (medium)
 
     // Each argument is read only when the frame holds that many arguments.
-    unsigned arg0 = 0;  // src: GUESS (medium)
+    unsigned firstUint = 0;  // src: GUESS (medium)
     if (count != 0) {
-        arg0 = UnpackUInt((unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*arStackFrame, arStackFrame, nullptr, baseOffset));
+        firstUint = UnpackUInt((unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*arStackFrame, arStackFrame, nullptr, baseOffset));
         count = ((Struct_140a40db0_arStackFrame*)arStackFrame)->unk38;
     }
-    unsigned arg1 = 0;  // src: GUESS (medium)
+    unsigned secondUint = 0;  // src: GUESS (medium)
     if (count > 1) {
-        arg1 = UnpackUInt((unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*arStackFrame, arStackFrame, (void*)1, baseOffset));
+        secondUint = UnpackUInt((unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*arStackFrame, arStackFrame, (void*)1, baseOffset));
         count = ((Struct_140a40db0_arStackFrame*)arStackFrame)->unk38;
     }
-    unsigned arg2 = 0;  // src: GUESS (medium)
+    unsigned thirdUint = 0;  // src: GUESS (medium)
     if (count > 2) {
-        arg2 = UnpackUInt((unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*arStackFrame, arStackFrame, (void*)2, baseOffset));
+        thirdUint = UnpackUInt((unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*arStackFrame, arStackFrame, (void*)2, baseOffset));
         count = ((Struct_140a40db0_arStackFrame*)arStackFrame)->unk38;
     }
-    unsigned arg3 = 0;  // src: GUESS (medium)
+    unsigned fourthUint = 0;  // src: GUESS (medium)
     if (count > 3) {
-        arg3 = UnpackUInt((unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*arStackFrame, arStackFrame, (void*)3, baseOffset));
+        fourthUint = UnpackUInt((unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*arStackFrame, arStackFrame, (void*)3, baseOffset));
         count = ((Struct_140a40db0_arStackFrame*)arStackFrame)->unk38;
     }
-    unsigned arg4 = 0;  // src: GUESS (medium)
+    unsigned fifthUint = 0;  // src: GUESS (medium)
     if (count > 4) {
-        arg4 = UnpackUInt((unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*arStackFrame, arStackFrame, (void*)4, baseOffset));
+        fifthUint = UnpackUInt((unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*arStackFrame, arStackFrame, (void*)4, baseOffset));
         count = ((Struct_140a40db0_arStackFrame*)arStackFrame)->unk38;
     }
-    unsigned arg5 = 0;  // src: GUESS (medium)
+    unsigned sixthUint = 0;  // src: GUESS (medium)
     if (count > 5)
-        arg5 = UnpackUInt((unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*arStackFrame, arStackFrame, (void*)5, baseOffset));
+        sixthUint = UnpackUInt((unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*arStackFrame, arStackFrame, (void*)5, baseOffset));
 
     typedef void (*CallbackFn)(void*, unsigned, void*, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned);
     CallbackFn cb = (CallbackFn)this->stub;  // src: GUESS (medium)
     bool ok = true;  // src: GUESS (high)
     TESObjectCELL* obj = BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(arSelf, arVM);  // src: GUESS (medium)
     if (obj)
-        cb(arVM, auiStackID, obj, arg0, arg1, arg2, arg3, arg4, arg5);
+        cb(arVM, auiStackID, obj, firstUint, secondUint, thirdUint, fourthUint, fifthUint, sixthUint);
     else
         ok = false;
 

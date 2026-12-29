@@ -94,6 +94,7 @@ __forceinline FixedStr::~FixedStr() {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140399d40(BSStr* bstr /* src: GUESS (medium) */, Struct_140399d40* ctx /* src: GUESS (medium) */) {
     const char* dataOrEmpty = bstr->data ? bstr->data : str_Empty_19;  // src: GUESS (medium)
     if (!crt_strchr_a97e0(dataOrEmpty, 0x3C))
@@ -300,43 +301,43 @@ extern "C" void sub_140399d40(BSStr* bstr /* src: GUESS (medium) */, Struct_1403
                     reqLen = maxLen;
                     wlen = bstr->len;
                     pdata = bstr->data;
-                    uint64_t sl2;
+                    uint64_t lengthAfterSet;
                     if (wlen == 0xFFFF) {
-                        sl2 = -1;
+                        lengthAfterSet = -1;
                         do {
-                            ++sl2;
-                        } while (pdata[sl2] != 0);
+                            ++lengthAfterSet;
+                        } while (pdata[lengthAfterSet] != 0);
                     } else {
-                        sl2 = wlen;
+                        lengthAfterSet = wlen;
                     }
-                    copyLen = reqLen - (uint32_t)sl2;
+                    copyLen = reqLen - (uint32_t)lengthAfterSet;
                 }
                 if (pdata) {
-                    uint64_t sl3;
+                    uint64_t textLen;
                     uint64_t sl3_d;
                     if (wlen == 0xFFFF) {
-                        sl3 = -1;
+                        textLen = -1;
                         do {
-                            ++sl3;
-                        } while (pdata[sl3] != 0);
+                            ++textLen;
+                        } while (pdata[textLen] != 0);
                         sl3_d = 0xFFFF;
                     } else {
-                        sl3 = wlen;
+                        textLen = wlen;
                         sl3_d = wlen;
                     }
                     const char* ltStr = "<";  // src: GUESS (medium)
                     uint64_t copyLen64 = copyLen;
-                    if (pdata + (uint32_t)sl3 > ltStr) {
-                        uint64_t sl4;
+                    if (pdata + (uint32_t)textLen > ltStr) {
+                        uint64_t endLen;
                         if (wlen == 0xFFFF) {
-                            sl4 = -1;
+                            endLen = -1;
                             do {
-                                ++sl4;
-                            } while (pdata[sl4] != 0);
+                                ++endLen;
+                            } while (pdata[endLen] != 0);
                         } else {
-                            sl4 = sl3_d;
+                            endLen = sl3_d;
                         }
-                        if (pdata + (uint32_t)sl4 <= ltStr + copyLen64) {
+                        if (pdata + (uint32_t)endLen <= ltStr + copyLen64) {
                             uint32_t rem = savedCap - (uint32_t)BSString_GetLength_49ae0(bstr);
                             uint32_t off = BSString_GetLength_49ae0(bstr);
                             crt_memmove_s_0c1d0(pdata + off, rem, ltStr, copyLen);
@@ -344,20 +345,20 @@ extern "C" void sub_140399d40(BSStr* bstr /* src: GUESS (medium) */, Struct_1403
                         }
                     }
                     if (pdata != ltStr) {
-                        uint64_t sl5;
+                        uint64_t tailLen;
                         if (wlen == 0xFFFF) {
                             sl3_d = -1;
                             do {
                                 ++sl3_d;
                             } while (pdata[sl3_d] != 0);
-                            sl5 = -1;
+                            tailLen = -1;
                             do {
-                                ++sl5;
-                            } while (pdata[sl5] != 0);
+                                ++tailLen;
+                            } while (pdata[tailLen] != 0);
                         } else {
-                            sl5 = sl3_d;
+                            tailLen = sl3_d;
                         }
-                        crt_memcpy_s_0c240(pdata + (uint32_t)sl5, (uint32_t)((uint16_t)wcap - sl3_d), ltStr, copyLen64);
+                        crt_memcpy_s_0c240(pdata + (uint32_t)tailLen, (uint32_t)((uint16_t)wcap - sl3_d), ltStr, copyLen64);
                     }
                 finish_append:
                     bstr->data[reqLen] = 0;

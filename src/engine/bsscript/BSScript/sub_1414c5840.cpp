@@ -28,6 +28,7 @@ struct Map {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1414c5840(Map* map /* src: GUESS (medium) */, clib::BSFixedString* keyPtr /* src: GUESS (medium) */, long** valPtr /* src: GUESS (medium) */) {
     unsigned hb;  // src: GUESS (low)
     BSCRC32_CRC_8Bytes(&hb, (unsigned long long)keyPtr->data);
@@ -77,9 +78,9 @@ extern "C" bool sub_1414c5840(Map* map /* src: GUESS (medium) */, clib::BSFixedS
             } while (!c);
             map->freeCount = freeSlots - 1;
 
-            unsigned h2[14];  // src: GUESS (low)
-            BSCRC32_CRC_8Bytes(h2, (unsigned long long)homeEntry->key);
-            Entry* oh = &entries[h2[0] & (map->capacity - 1)];  // src: GUESS (low)
+            unsigned homeKeyHash[14];  // src: GUESS (low)
+            BSCRC32_CRC_8Bytes(homeKeyHash, (unsigned long long)homeEntry->key);
+            Entry* oh = &entries[homeKeyHash[0] & (map->capacity - 1)];  // src: GUESS (low)
             if (homeEntry == oh) {
                 Entry* nx = homeEntry->next;  // src: GUESS (low)
                 BSFixedString_ctor_b1040(freeEntry, keyPtr);

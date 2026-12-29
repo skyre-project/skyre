@@ -181,10 +181,10 @@ fail:
 
 // sub_140fae790  name: NiPSysEmitterInitialRadiusCtlr::~NiPSysEmitterInitialRadiusCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysEmitterInitialRadiusCtlr, by order between named slots)
 // sub_140fae790: scalar deleting-dtor wrapper (cleanup, conditional free of 0x60-byte object, return this)
-NiPSysEmitterInitialRadiusCtlr* NiPSysEmitterInitialRadiusCtlr::DeletingDtor(unsigned int a2) {
+NiPSysEmitterInitialRadiusCtlr* NiPSysEmitterInitialRadiusCtlr::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140fae790);
     ((NiPSysModifierCtlr*)this)->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x60);
     return this;
 }

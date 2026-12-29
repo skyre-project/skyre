@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_140bc5c60_slot) == 0x18, "Struct_140bc5c60_slot layo
 extern "C" void ReleaseCacheEntry(long long a1, void* a2);  // 140bc83a0
 extern "C" void* SortLinkedListByKey_c5af0(void* a1, void* a2, long long a3);  // 140bc5af0
 
-extern "C" long long sub_140bc5c60(Struct_140bc5c60_ring* ring /* src: GUESS (medium) */, Struct_140bc5c60_ctxCur* ctx /* src: GUESS (medium) */, long long arg3 /* src: GUESS (low) */) {
+extern "C" long long sub_140bc5c60(Struct_140bc5c60_ring* ring /* src: GUESS (medium) */, Struct_140bc5c60_ctxCur* ctx /* src: GUESS (medium) */, long long sortKey /* src: GUESS (low) */) {
     Struct_140bc5c60_ctxCur* ctxCur = ctx;  // src: GUESS (medium) working copy, reloaded after the spin
     s64 detached = 0;  // src: GUESS (medium) head of the detached node list
     Struct_140bc5c60_ctxCur* ctxSaved = ctx;  // src: GUESS (medium) saved copy of ctx
@@ -121,7 +121,7 @@ extern "C" long long sub_140bc5c60(Struct_140bc5c60_ring* ring /* src: GUESS (me
                 break;
             *tail = nextVal;
         }
-        SortLinkedListByKey_c5af0(slot, &detached, arg3);
+        SortLinkedListByKey_c5af0(slot, &detached, sortKey);
         cur = (Struct_140bc5c60_cur*)detached;
         if (cur) {
             do {

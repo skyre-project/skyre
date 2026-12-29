@@ -21,6 +21,7 @@ extern unsigned DAT_14219e55c;
 }
 
 // sub_1402f41e0  name: TESObjectREFR::GetDistanceSqFromReference  // src: LE_MAP (?GetDistanceSqFromReference@TESObjectREFR@@QBEMPBV1@_N1@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (name key); FO4 side agrees: FO4 candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402f41e0 -- squared distance between two world-position objects (pos @+0x54/+0x58/+0x5c), or FLT_MAX when
 //   `b` is null / flagged (bit 11 unless allowFlag11, bit 5 always) / or (!skipCheck && !sub_1402dd3e0(a,b,1)).
 float TESObjectREFR::GetDistanceSqFromReference(TESObjectREFR* b /* src: GUESS (high) */, bool allowFlag11 /* src: GUESS (high) */, bool skipCheck /* src: GUESS (high) */) {
@@ -28,9 +29,9 @@ float TESObjectREFR::GetDistanceSqFromReference(TESObjectREFR* b /* src: GUESS (
     float fmax = kFloat_Max;  // src: GUESS (high) FLT_MAX
     if (b) {
         unsigned fl = b->formFlags;  // src: GUESS (medium) flags word of b
-        unsigned b11 = (fl >> 11) & 1;  // src: GUESS (medium) flag bit 11
-        unsigned b5 = (fl >> 5) & 1;  // src: GUESS (medium) flag bit 5
-        if ((b11 == 0 || allowFlag11) && b5 == 0) {
+        unsigned isDisabled = (fl >> 11) & 1;  // src: GUESS (medium) flag bit 11
+        unsigned isDeleted = (fl >> 5) & 1;  // src: GUESS (medium) flag bit 5
+        if ((isDisabled == 0 || allowFlag11) && isDeleted == 0) {
             if (skipCheck || this->IsSameBaseObject((long long*)b, true)) {
                 float dy = b->data.location.y - this->data.location.y;  // src: GUESS (high) y delta
                 float dx = b->data.location.x - this->data.location.x;  // src: GUESS (high) x delta

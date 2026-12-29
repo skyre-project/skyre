@@ -25,10 +25,10 @@ struct LockGuard {
 };
 }
 
-extern "C" void* sub_1407a2dc0(Struct_1407a2dc0_a1* a1) {
-    unsigned* lock = &a1->unk50;
+extern "C" void* sub_1407a2dc0(Struct_1407a2dc0_a1* state /* src: GUESS (low) */) {
+    unsigned* lock = &state->unk50;
     BSReadWriteLock_LockForRead(lock);
     LockGuard g;
     g.p = lock;
-    return &a1->unk20;
+    return &state->unk20;
 }

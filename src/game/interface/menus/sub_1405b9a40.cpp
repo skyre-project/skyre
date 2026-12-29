@@ -32,6 +32,7 @@ struct Release {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1405b9a40(Struct_1405b9680* self /* src: GUESS (high) */, BSTEventSink* target /* src: GUESS (high) */) {
     if (target) {
         Release guard;  // src: GUESS (medium) RAII lock release on scope exit
@@ -57,11 +58,11 @@ extern "C" void sub_1405b9a40(Struct_1405b9680* self /* src: GUESS (high) */, BS
         } else {
             unsigned foundIdx2 = 0xFFFFFFFF;  // src: GUESS (medium) index of target in first array
             unsigned count2 = self->unk10;  // src: GUESS (medium) element count
-            unsigned i2 = 0;  // src: GUESS (medium) loop index
+            unsigned listAIndex = 0;  // src: GUESS (medium) loop index
             if (count2) {
                 while (foundIdx2 == 0xFFFFFFFF) {
-                    if ((((void**)self->unk00))[i2] == target) foundIdx2 = foundIdx2 = i2;
-                    if (++i2 >= count2) {
+                    if ((((void**)self->unk00))[listAIndex] == target) foundIdx2 = foundIdx2 = listAIndex;
+                    if (++listAIndex >= count2) {
                         if (foundIdx2 == 0xFFFFFFFF) goto LABEL_17;
                         break;
                     }
@@ -72,11 +73,11 @@ extern "C" void sub_1405b9a40(Struct_1405b9680* self /* src: GUESS (high) */, BS
     LABEL_17: {
         unsigned foundIdx3 = 0xFFFFFFFF;  // src: GUESS (medium) index of target in second array
         unsigned count3 = self->unk28;  // src: GUESS (medium) element count
-        unsigned i3 = 0;  // src: GUESS (medium) loop index
+        unsigned listCIndex = 0;  // src: GUESS (medium) loop index
         if (count3) {
             while (foundIdx3 == 0xFFFFFFFF) {
-                if (((void**)self->unk18)[i3] == target) foundIdx3 = i3;
-                if (++i3 >= count3) {
+                if (((void**)self->unk18)[listCIndex] == target) foundIdx3 = listCIndex;
+                if (++listCIndex >= count3) {
                     if (foundIdx3 == 0xFFFFFFFF) goto LABEL_26;
                     break;
                 }

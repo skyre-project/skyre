@@ -437,10 +437,11 @@ char TESCondition::Compare(void* apCompare__p) {
 }
 
 // sub_1404a6e70  name: TESCondition::IsTrue  // src: FO4_PDB (order: between 1404a6e20 and 1404a72e0; same size, bytes nearly identical, no other candidate close, 1 direct neighbour paired; FO4 size 10, here 10)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1404a6e70: forwards to sub_1404a6fa0 (retail also passes a scratch byte pointer in r8; the callee never reads r8).
-bool TESCondition::IsTrue(ConditionEvalContext* p2 /* src: GUESS (medium) */) {
+bool TESCondition::IsTrue(ConditionEvalContext* context /* src: GUESS (medium) */) {
     SKD_FN(1404a6e70);
-    return this->EvaluateConditionList((char*)p2);
+    return this->EvaluateConditionList((char*)context);
 }
 
 // sub_1404a6980  name: TESCondition::LoadCompact  // src: FO4_PDB (order: between 1404a6940 and 1404a6ab0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 236, here 285)

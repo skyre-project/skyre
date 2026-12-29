@@ -89,19 +89,19 @@ struct MistMenu : public IMenu, public SimpleAnimationGraphManagerHolder {
     SKD_METHOD long long PostDisplay(long long unusedArg /* src: GUESS (low) */);           // sub_140965180
     SKD_METHOD char ProcessMouseMove(char* args /* src: GUESS (low) */); // sub_140965340
     SKD_METHOD unsigned char InitLogo(float self /* src: GUESS (medium) */, float* rotationOut /* src: GUESS (medium) */, float* translation /* src: GUESS (medium) */, char* def /* src: GUESS (medium) */);              // sub_140965e80
-    SKD_METHOD void InitCamera(char* a2);               // sub_140966320
+    SKD_METHOD void InitCamera(char* pathName /* src: GUESS (medium) */);               // sub_140966320
     SKD_METHOD MistMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140966be0
     SKD_METHOD void Destruct();                         // sub_140964980
     SKD_METHOD char ProcessThumbstick(ButtonEvent* event /* src: GUESS (high) */); // sub_140965280
     SKD_METHOD void RotateModel(float angleDelta /* src: GUESS (medium) */);     // sub_1409666f0
     SKD_METHOD void AdjustCameraFOV(float delta /* src: GUESS (medium) */); // sub_140966890
-    static SKD_METHOD void* SetLogoNIF(TESModelTextureSwap* a1 /* src: GUESS (low) */, float blend /* src: GUESS (low) */, float* fromPos /* src: GUESS (low) */, float* toPos /* src: GUESS (low) */, void* altTarget__p, float extraX /* src: GUESS (low) */, float extraY /* src: GUESS (low) */); // sub_140965490
+    static SKD_METHOD void* SetLogoNIF(TESModelTextureSwap* sourceModel /* src: GUESS (low) */, float blend /* src: GUESS (low) */, float* fromPos /* src: GUESS (low) */, float* toPos /* src: GUESS (low) */, void* altTarget__p, float extraX /* src: GUESS (low) */, float extraY /* src: GUESS (low) */); // sub_140965490
     SKD_METHOD long long InitMist();                    // sub_140965d00
     SKD_METHOD bool ProcessButton(ButtonEvent* buttonEvent /* src: GUESS (medium) */); // sub_140965400
     static SKD_METHOD MistMenu* Open();                 // sub_140965a30
     static SKD_METHOD MistMenu* Create();               // sub_140966c50
     SKD_METHOD long long GetProbeDelta(void* out__p);   // sub_1409668f0
-    SKD_METHOD long long ComputeClampedBoundsRatio(unsigned long long* a2 /* src: GUESS (high) */); // sub_1409669d0
+    SKD_METHOD long long ComputeClampedBoundsRatio(unsigned long long* outRatio /* src: GUESS (high) */); // sub_1409669d0
 };
 
 static_assert(sizeof(MistMenu) == 0x140, "MistMenu layout");

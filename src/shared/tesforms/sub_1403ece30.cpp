@@ -38,6 +38,7 @@ extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char
 extern "C" bool TESFile_TestRecordFlagsBit9(void* a);  // 1401ce420
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1403ece30(char* owner /* src: GUESS (medium) */, char* outName /* src: GUESS (high) */, char* parentForm /* src: GUESS (medium) */, Struct_1403ece30_response* response /* src: GUESS (medium) */) {
     TESForm* respRef;  // src: GUESS (medium)
     Struct_1403ece30_baseForm* baseForm;  // src: GUESS (medium)
@@ -63,20 +64,20 @@ extern "C" void sub_1403ece30(char* owner /* src: GUESS (medium) */, char* outNa
                         nameBuf[0] = 0;
                         __int64 cursor1 = (__int64)(*(char* (**)(char*))(*(char**)nameSrc + 0x190))(nameSrc);  // src: GUESS (medium)
                         char* tmpPtr1 = &tmpB[-cursor1];  // src: GUESS (low)
-                        char c1;  // src: GUESS (low)
+                        char firstChar;  // src: GUESS (low)
                         do {
-                            c1 = *(char*)cursor1;
+                            firstChar = *(char*)cursor1;
                             tmpPtr1[cursor1] = *(char*)cursor1;
                             ++cursor1;
-                        } while (c1);
+                        } while (firstChar);
                         __int64 cursor2 = (__int64)(*(char* (**)(char*))(*(char**)baseForm + 0x190))((char*)baseForm);  // src: GUESS (medium)
                         char* tmpPtr2 = &tmpA[-cursor2];  // src: GUESS (low)
-                        char c2;  // src: GUESS (low)
+                        char secondChar;  // src: GUESS (low)
                         do {
-                            c2 = *(char*)cursor2;
+                            secondChar = *(char*)cursor2;
                             tmpPtr2[cursor2] = *(char*)cursor2;
                             ++cursor2;
-                        } while (c2);
+                        } while (secondChar);
                         u64 len2 = 0xFFFFFFFFFFFFFFFFULL;  // src: GUESS (medium)
                         u64 len1 = 0xFFFFFFFFFFFFFFFFULL;  // src: GUESS (medium)
                         do ++len1;

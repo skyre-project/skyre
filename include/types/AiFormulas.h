@@ -18,13 +18,13 @@ struct AiFormulas {
     static SKD_METHOD float ComputeTimeTillNextWander(int index /* src: GUESS (low) */); // sub_14041d990
     static SKD_METHOD void ComputeRandomSandboxActivityStartAndDuration(int idx /* src: GUESS (high) */, float* out1 /* src: GUESS (medium) */, float* out2 /* src: GUESS (medium) */); // sub_14041da40
     static SKD_METHOD float CalcBleedoutTimer(float health /* src: GUESS (medium) */, float maxHealth /* src: GUESS (medium) */); // sub_14041dcb0
-    static SKD_METHOD float ApplySpeechCraftFavorModifier(float a1, float a2); // sub_14041dce0
+    static SKD_METHOD float ApplySpeechCraftFavorModifier(float baseValue /* src: GUESS (medium) */, float favorPercent /* src: GUESS (medium) */); // sub_14041dce0
     static SKD_METHOD float CalcBleedoutHealth(ActorValueOwner* self, TESActorBase* actorBase /* src: GUESS (medium) */, TESClass* scaleSource__p /* src: GUESS (low) */); // sub_14041dc50
-    static SKD_METHOD float GetFollowRadiusStartMoving(float a1); // sub_14041d510
+    static SKD_METHOD float GetFollowRadiusStartMoving(float baseRadius /* src: GUESS (high) */); // sub_14041d510
     static SKD_METHOD float GetFollowRadiusWalk(float scale /* src: GUESS (low) */); // sub_14041d550
     static SKD_METHOD float ComputeRandomSandboxSubProcessDuration(float scale /* src: GUESS (low) */, int idx /* src: GUESS (medium) */); // sub_14041dae0
     static SKD_METHOD float AVDeriveRegenRate(char* subobjectPtr /* src: GUESS (medium) */, int key /* src: GUESS (medium) */); // sub_14041db80
     static SKD_METHOD float GetFollowRadiusMatchSpeed(float delta /* src: GUESS (low) */); // sub_14041d530
-    static SKD_METHOD float GetIndexedFloatSetting(int a1); // sub_14041d480
+    static SKD_METHOD float GetIndexedFloatSetting(int settingIndex /* src: GUESS (high) */); // sub_14041d480
     static SKD_METHOD float ComputeScaledOrOffsetMax(float base /* src: GUESS (medium) */); // sub_14041d4d0
 };

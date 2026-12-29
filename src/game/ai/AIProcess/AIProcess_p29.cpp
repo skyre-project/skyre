@@ -820,11 +820,11 @@ bool AIProcess::CanForceGreet(Actor* candidate /* src: GUESS (medium) */) {
 
 // sub_1406f66f0  name: AIProcess::FaceGenKeyframe_GetSubBlockOrDefault  // src: GUESS (confidence: low) (returns a+0x10 pointer's sub-block at 0x2DC or 0x2E8 by bool, else static default)
 // sub_1406f66f0: returns offset 0x2DC or 0x2E8 inside *(a1 + 0x10), or &DAT_14331c458 if null.
-void* AIProcess::FaceGenKeyframe_GetSubBlockOrDefault(bool a2) {
+void* AIProcess::FaceGenKeyframe_GetSubBlockOrDefault(bool useAltBlock /* src: GUESS (high) */) {
     SKD_FN(1406f66f0);
     char* p = (char*)this->high;
     if (p)
-        return p + (a2 ? 0x2DC : 0x2E8);
+        return p + (useAltBlock ? 0x2DC : 0x2E8);
     return NiPoint3_ZERO;
 }
 
@@ -871,23 +871,24 @@ float AIProcess::ActorProcessData_GetFloat3AC() {
 }
 
 // sub_1406fe110  name: AIProcess::FadeAndDisable  // src: FO4_PDB (order: between 1406fc370 and 1406fe1f0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 78, here 77)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406fe110: updates state on self->unk10 (+0x130, +0x134, +0x138) and tail-calls sub_1406a6050
 void AIProcess::FadeAndDisable(Actor* actor, void* p3__p, void* p4__p) {
     SKD_FN(1406fe110);
     Struct_1406fe110_self* self = (Struct_1406fe110_self*)this;
-    Opaque_1406fe110_p3* p3 = (Opaque_1406fe110_p3*)p3__p;
-    Opaque_1406fe110_p4* p4 = (Opaque_1406fe110_p4*)p4__p;
+    Opaque_1406fe110_p3* moveArgA = (Opaque_1406fe110_p3*)p3__p;
+    Opaque_1406fe110_p4* moveArgB = (Opaque_1406fe110_p4*)p4__p;
     Struct_1406fe110* p = (Struct_1406fe110*)self->unk10;
     if (p) {
         p->unk130 = 5;
         _ReadWriteBarrier();
         self->unk10->unk138 = 0;
         _ReadWriteBarrier();
-        Struct_1406fe110* p2 = (Struct_1406fe110*)self->unk10;
-        if (p2->unk134 <= 0.0f) {
-            p2->unk134 = 1.0f;
+        Struct_1406fe110* stateBlock = (Struct_1406fe110*)self->unk10;
+        if (stateBlock->unk134 <= 0.0f) {
+            stateBlock->unk134 = 1.0f;
         }
-        actor->StopMoving(kFloat_1_copy10, (Opaque_1406a6050_arg3*)p3, (Opaque_1406a6050_arg4*)p4);
+        actor->StopMoving(kFloat_1_copy10, (Opaque_1406a6050_arg3*)moveArgA, (Opaque_1406a6050_arg4*)moveArgB);
     }
 }
 
@@ -903,16 +904,16 @@ TESForm* AIProcess::GetCurrentProcessIdle() {
 
 // sub_1406ffeb0  name: AIProcess::SetHighSlotIfUnset  // src: GUESS (confidence: low) (writes a 16-bit value to high-process slot 0x3F8 or 0x3FA only when it is -1; returns the high point)
 // Sets a 16-bit slot at +0x3F8 (index 0) or +0x3FA (index 1) on *(this + 0x10) if currently -1.
-HighProcessData* AIProcess::SetHighSlotIfUnset(int a2, int16_t a3) {
+HighProcessData* AIProcess::SetHighSlotIfUnset(int slotIndex /* src: GUESS (high) */, int16_t newIndex /* src: GUESS (high) */) {
     SKD_FN(1406ffeb0);
     HighProcessData* p = this->high;
     if (p) {
-        if (a2 == 0) {
+        if (slotIndex == 0) {
             if ((int16_t)*(short*)&p->replacedItemTypes == -1)
-                *(short*)&p->replacedItemTypes = a3;
-        } else if (a2 == 1) {
+                *(short*)&p->replacedItemTypes = newIndex;
+        } else if (slotIndex == 1) {
             if ((int16_t)(((Struct_1406ffeb0_p_2*)p)->unk3FA) == -1)
-                (((Struct_1406ffeb0_p_2*)p)->unk3FA) = a3;
+                (((Struct_1406ffeb0_p_2*)p)->unk3FA) = newIndex;
         }
     }
     return p;
@@ -953,29 +954,29 @@ void AIProcess::fk03_SetSubObjectFloatByIndex(int index, float value) {
 
 // sub_1407001c0  name: AIProcess::SetRegenDelay  // src: LE_MAP (matched by hand, confidence: medium: body, callers; AIProcess::SetRegenDelay: sets the delay of the regeneration of health, magicka or stamina in the high process, limited by the game settings)
 // Updates one of three capped float fields (+0x1C/+0x20/+0x24) on *(this + 0x10) by key (0x18..0x1A).
-void AIProcess::SetRegenDelay(int a2, float a3) {
+void AIProcess::SetRegenDelay(int regenKind /* src: GUESS (high) */, float delaySeconds /* src: GUESS (high) */) {
     SKD_FN(1407001c0);
     HighProcessData* p = this->high;
     if (!p)
         return;
 
-    switch (a2) {
+    switch (regenKind) {
     case 0x18:
-        if (a3 == 0.0f || a3 > p->healthRegenDelay) {
+        if (delaySeconds == 0.0f || delaySeconds > p->healthRegenDelay) {
             float cap = fHealthRegenDelayMax;
-            p->healthRegenDelay = (a3 < cap) ? a3 : cap;
+            p->healthRegenDelay = (delaySeconds < cap) ? delaySeconds : cap;
         }
         break;
     case 0x19:
-        if (a3 == 0.0f || a3 > p->magickaRegenDelay) {
+        if (delaySeconds == 0.0f || delaySeconds > p->magickaRegenDelay) {
             float cap = fMagickaRegenDelayMax;
-            p->magickaRegenDelay = (a3 < cap) ? a3 : cap;
+            p->magickaRegenDelay = (delaySeconds < cap) ? delaySeconds : cap;
         }
         break;
     case 0x1A:
-        if (a3 == 0.0f || a3 > p->staminaRegenDelay) {
+        if (delaySeconds == 0.0f || delaySeconds > p->staminaRegenDelay) {
             float cap = fStaminaRegenDelayMax;
-            p->staminaRegenDelay = (a3 < cap) ? a3 : cap;
+            p->staminaRegenDelay = (delaySeconds < cap) ? delaySeconds : cap;
         }
         break;
     default:
@@ -994,10 +995,11 @@ void* AIProcess::GetAttackData() {
 }
 
 // sub_140700e70  name: AIProcess::GetPlayerActionReactionType  // src: FO4_PDB (?GetPlayerActionReactionType@AIProcess@@QEBA?AW4PLAYER_ACTION@@XZ, best candidate within its source file (tools: small pool), confidence: low: score 7.3, 2.1 above the next one)
+// locals: src: GUESS (confidence: low) (named from their use)
 uint32_t AIProcess::GetPlayerActionReactionType() {
     SKD_FN(140700e70);
-    const void* a1 = (const void*)this;
-    const Struct_140700e70_p* p = (Struct_140700e70_p*)*(const char**)&((AIProcess*)a1)->high;
+    const void* procSelf = (const void*)this;
+    const Struct_140700e70_p* p = (Struct_140700e70_p*)*(const char**)&((AIProcess*)procSelf)->high;
     if (p)
         return *(const uint32_t*)&p->unk214;
     return 0;

@@ -23,8 +23,8 @@ struct Struct_1401c7cf0_p {
 static_assert(sizeof(Struct_1401c7cf0_p) == 0x8, "Struct_1401c7cf0_p layout");
 }
 
-extern "C" void* sub_1401c7cf0(Struct_1401c7cf0_a1* a1) {
-    Struct_1401c7cf0_p* p = a1->unk08;
+extern "C" void* sub_1401c7cf0(Struct_1401c7cf0_a1* object /* src: GUESS (low) */) {
+    Struct_1401c7cf0_p* p = object->unk08;
     if (p)
         return p->unk00;
     return 0;

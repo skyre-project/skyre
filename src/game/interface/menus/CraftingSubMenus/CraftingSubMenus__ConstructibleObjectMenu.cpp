@@ -277,23 +277,24 @@ __forceinline bool IsSpecialKeyword(void* kw) {
 }
 
 // sub_1409194a0  name: CraftingSubMenus::ConstructibleObjectMenu::ConstructibleObjectMenu  // src: LE_MAP (??0ConstructibleObjectMenu@CraftingSubMenus@@QAE@AAV?$GPtr@VGFxMovieView@@@@AAVTESFurniture@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.5, gap 4.7)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409194a0: CraftingSubMenus::ConstructibleObjectMenu constructor
-char* CraftingSubMenus__ConstructibleObjectMenu::ConstructibleObjectMenu(long long* a2, TESForm* a3) {
+char* CraftingSubMenus__ConstructibleObjectMenu::ConstructibleObjectMenu(long long* initArgs /* src: GUESS (medium) */, TESForm* furniture /* src: GUESS (medium) */) {
     SKD_FN(1409194a0);
-    char* a1 = (char*)this;
+    char* menuBase = (char*)this;
     {
         GFxVal tmp("ConstructibleObject");
-        CraftingSubMenus_CraftingSubMenu_ctor(a1, a2, (long long)a3, (long long)&tmp);
+        CraftingSubMenus_CraftingSubMenu_ctor(menuBase, initArgs, (long long)furniture, (long long)&tmp);
     }
 
-    *(void**)a1 = vtbl_141973a60;
-    ((Struct_1409194a0_a1*)a1)->unk10 = vtbl_141973aa8;
+    *(void**)menuBase = vtbl_141973a60;
+    ((Struct_1409194a0_a1*)menuBase)->unk10 = vtbl_141973aa8;
 
-    void* p100 = a1 + 0x100;
-    new (p100) Sub100();
-    new (a1 + 0x110) Sub110();
+    void* entryStore = menuBase + 0x100;
+    new (entryStore) Sub100();
+    new (menuBase + 0x110) Sub110();
 
-    *(uint64_t*)((Struct_1409194a0_a1*)a1)->unk124 = 0;
+    *(uint64_t*)((Struct_1409194a0_a1*)menuBase)->unk124 = 0;
     this->materialFilterFlags.good = 0;
     this->materialFilterFlags.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
     this->materialFilterFlags.entries = nullptr;
@@ -301,11 +302,11 @@ char* CraftingSubMenus__ConstructibleObjectMenu::ConstructibleObjectMenu(long lo
     this->unk150 = 0;
     this->unk158 = 0;
 
-    const char* s1 = sConstructibleMenuDescription;
-    const char* s2 = a3->GetFullName();
+    const char* descriptionText = sConstructibleMenuDescription;
+    const char* formName = furniture->GetFullName();
     char buf[1024];
-    crt_sprintf_s_18990(buf, 0x400, "%s: %s", s2, s1);
-    CraftingSubMenus_CraftingSubMenu_SetMenuDescription(a1, buf);
+    crt_sprintf_s_18990(buf, 0x400, "%s: %s", formName, descriptionText);
+    CraftingSubMenus_CraftingSubMenu_SetMenuDescription(menuBase, buf);
 
     if ((this->buttonText.type & 0x8F) == 7) {
         {
@@ -334,7 +335,7 @@ char* CraftingSubMenus__ConstructibleObjectMenu::ConstructibleObjectMenu(long lo
         if (p) {
             v = 0xF;
             k = p->unk14;
-            InsertMap(a1 + 0x120, &k, &v, &p100);
+            InsertMap(menuBase + 0x120, &k, &v, &entryStore);
         }
     }
 
@@ -346,7 +347,7 @@ char* CraftingSubMenus__ConstructibleObjectMenu::ConstructibleObjectMenu(long lo
         if (p) { \
             v = val_const; \
             k = ((Struct_1409194a0_p*)p)->unk14; \
-            InsertMap(a1 + 0x120, &k, &v, &p100); \
+            InsertMap(menuBase + 0x120, &k, &v, &entryStore); \
         } \
     }
 
@@ -454,8 +455,8 @@ char* CraftingSubMenus__ConstructibleObjectMenu::ConstructibleObjectMenu(long lo
         GFxValue_ObjectInterface_Invoke((void**)catList.p0, (char*)catList.u, 0, "SetCategoriesList", vec.data, 0x5D, (catList.type & 0x8F) == 8);
     }
 
-    CraftingSubMenus_ConstructibleObjectMenu_RebuildList(a1);
-    return a1;
+    CraftingSubMenus_ConstructibleObjectMenu_RebuildList(menuBase);
+    return menuBase;
 }
 
 // sub_14091d220  name: CraftingSubMenus::ConstructibleObjectMenu::`scalar deleting destructor'  // src: LE_MAP (??_GConstructibleObjectMenu@CraftingSubMenus@@UAEPAXI@Z, matched by vtable slot 0x0 of CraftingSubMenus::ConstructibleObjectMenu)

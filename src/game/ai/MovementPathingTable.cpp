@@ -127,6 +127,7 @@ __forceinline void RegisterEntry2(unsigned* sub /* src: GUESS (medium) */, Stack
 }
 
 // sub_1407a07d0  name: MovementPathingTable::MovementPathingTable  // src: GUESS (confidence: medium) (returns self after initializing two empty arrays, sets singleton global, registers movement arbiter/)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407a07d0: initializes pathing table singleton, small arrays, stream buffers, and default entries
 unsigned* MovementPathingTable::Construct_1407a07d0() {
     SKD_FN(1407a07d0);
@@ -148,20 +149,20 @@ unsigned* MovementPathingTable::Construct_1407a07d0() {
     SmallArray40 arr;  // src: GUESS (medium) (collected entry list)
     StackSlot slot;  // src: GUESS (medium) (scratch stream buffer)
 
-    void* const* s0 = (void* const*)MovementAgentPathFollowerStandard::GetAgentType_1411cd050();  // src: GUESS (low)
-    PushSmallArray(arr, slot, s0);
+    void* const* followerType = (void* const*)MovementAgentPathFollowerStandard::GetAgentType_1411cd050();  // src: GUESS (low)
+    PushSmallArray(arr, slot, followerType);
 
-    void* const* s1 = (void* const*)MovementHandlerAgentStairsHelper_GetAgentType_a6680();  // src: GUESS (low)
-    PushSmallArray(arr, slot, s1);
+    void* const* stairsType = (void* const*)MovementHandlerAgentStairsHelper_GetAgentType_a6680();  // src: GUESS (low)
+    PushSmallArray(arr, slot, stairsType);
 
-    void* const* s2 = (void* const*)StrafingController_GetSingleton();  // src: GUESS (low)
-    PushSmallArray(arr, slot, s2);
+    void* const* strafingType = (void* const*)StrafingController_GetSingleton();  // src: GUESS (low)
+    PushSmallArray(arr, slot, strafingType);
 
-    void* const* s3 = (void* const*)AngleController_GetSingleton();  // src: GUESS (low)
-    PushSmallArray(arr, slot, s3);
+    void* const* angleType = (void* const*)AngleController_GetSingleton();  // src: GUESS (low)
+    PushSmallArray(arr, slot, angleType);
 
-    void* const* s4 = (void* const*)MovementHandlerAgentTranslationController_GetControllerName();  // src: GUESS (low)
-    PushSmallArray(arr, slot, s4);
+    void* const* translationType = (void* const*)MovementHandlerAgentTranslationController_GetControllerName();  // src: GUESS (low)
+    PushSmallArray(arr, slot, translationType);
 
     slot.p0 = vtbl_14192fac8;
     slot.p1 = base_adj;

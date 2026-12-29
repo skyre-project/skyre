@@ -31,7 +31,7 @@ struct GSysAllocMemoryMap {
     int64_t LastUsed;                         // 350  // src: SCALEFORM_SDK +0x350 (old: unk350)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* Construct_141184dd0(void* source /* src: GUESS (medium) */, unsigned long long arg20 /* src: GUESS (low) */, size_t capacity /* src: GUESS (medium) */, char flag /* src: GUESS (medium) */); // sub_141184dd0
+    SKD_METHOD void* Construct_141184dd0(void* source /* src: GUESS (medium) */, unsigned long long segmentSize /* src: GUESS (low) */, size_t capacity /* src: GUESS (medium) */, char flag /* src: GUESS (medium) */); // sub_141184dd0
     SKD_METHOD long long Alloc(unsigned long long alignment /* src: GUESS (low) */, unsigned long long requestedSize /* src: GUESS (medium) */); // sub_141184fa0
     SKD_METHOD long long allocMem(unsigned long long a2 /* src: GUESS (low) */, unsigned long long a3 /* src: GUESS (low) */); // sub_141185a70
     SKD_METHOD unsigned int AllocateAtAddress(unsigned long long addr /* src: GUESS (low) */, size_t size /* src: GUESS (medium) */, unsigned long long alignment /* src: GUESS (medium) */); // sub_141185150

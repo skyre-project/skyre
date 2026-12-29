@@ -108,7 +108,7 @@ struct NiPSysUpdateCtlr : public NiTimeController {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiPSysUpdateCtlr* Construct();           // sub_140fa27c0
     SKD_METHOD char Update(float* UpdateData /* name src: FO4_PDB */);           // sub_140fa27f0
-    SKD_METHOD NiPSysUpdateCtlr* DeletingDtor(unsigned int a2);       // sub_140fa2b20
+    SKD_METHOD NiPSysUpdateCtlr* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140fa2b20
     static SKD_METHOD void* Create();                   // sub_140fa2a70
 };
 

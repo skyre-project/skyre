@@ -33,10 +33,10 @@ extern "C" char DAT_1420de278[];
 extern "C" char DAT_1420df628[];
 extern "C" char DAT_1417e2820[];
 
-extern "C" char sub_14035cd60(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* refHandle /* src: GUESS (low) */, TESObjectREFR* a4, Script* a5, ScriptLocals* ctx /* src: GUESS (low) */, double* flags /* src: GUESS (low) */, unsigned* off /* src: GUESS (low) */) {
+extern "C" char sub_14035cd60(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* refHandle /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (medium) */, Script* scriptObj /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (low) */, double* flags /* src: GUESS (low) */, unsigned* off /* src: GUESS (low) */) {
     long long out1 = 0;  // src: GUESS (low) first output of the parser
     long long out2 = 0;  // retail [rsp+0x50]: the 2nd output, passed on to vfunc +0x6E8 (7th arg)
-    bool parsed = Script_ParseParameters((char*)self, (char*)data, off, refHandle, (long long)a4, a5, (long long)ctx, &out1, &out2);  // src: GUESS (medium)
+    bool parsed = Script_ParseParameters((char*)self, (char*)data, off, refHandle, (long long)secondRef, scriptObj, (long long)ctx, &out1, &out2);  // src: GUESS (medium)
     if (!parsed)
         return 0;
     if (((long long)refHandle) != g_pPlayer) {

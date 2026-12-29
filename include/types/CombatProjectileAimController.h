@@ -89,7 +89,7 @@ struct CombatProjectileAimController : public CombatAimController {
     SKD_METHOD CombatProjectileAimController* Destruct_14080d5e0(char freeFlags /* src: GUESS (medium) */); // sub_14080d5e0
     SKD_METHOD bool CheckProjectileAim(Actor* sourceRef /* src: GUESS (low) */, Actor* ignoreActor /* src: GUESS (medium) */, float* rayOrigin /* src: GUESS (medium) */, Opaque_14080c040_collisionFilter* collisionFilter /* src: GUESS (low) */, float* targetPos /* src: GUESS (medium) */); // sub_14080c040
     SKD_METHOD bool CalculateReleaseOffset(float* outVec /* src: GUESS (high) */); // sub_14080d1d0
-    SKD_METHOD unsigned int CheckAim_14080bdc0(float* a2, float* a3); // sub_14080bdc0
+    SKD_METHOD unsigned int CheckAim_14080bdc0(float* fromPos /* src: GUESS (medium) */, float* toPos /* src: GUESS (medium) */); // sub_14080bdc0
     SKD_METHOD void CalculateReleaseLocation(const float* inPos /* src: GUESS (medium) */, float angle /* src: GUESS (medium) */, float* outPos /* src: GUESS (medium) */); // sub_14080d060
     SKD_METHOD unsigned GetObjectType_14080db80();      // sub_14080db80
     SKD_METHOD void UpdateAimPoint();                   // sub_14080c230

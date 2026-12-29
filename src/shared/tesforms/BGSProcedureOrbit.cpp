@@ -409,22 +409,22 @@ struct Vec3 {
 }
 
 // sub_140477cd0  name: BGSProcedureOrbit::InitExecState  // src: LE_MAP (by vtable slot, confidence: high: slot 0x9 of IProcedure; 22 of 22 other functions with a known name in this slot have it; the LE vtable of the class too)
-// sub_140477cd0: virtual-check dispatch on a2->[8]->[8]; falls back to sub_14045c070 then sub_140496600
-char BGSProcedureOrbit::InitExecState(char* a2 /* src: GUESS (low) */) {
+// sub_140477cd0: virtual-check dispatch on context->[8]->[8]; falls back to sub_14045c070 then sub_140496600
+char BGSProcedureOrbit::InitExecState(char* context /* src: GUESS (low) */) {
     SKD_FN(140477cd0);
-    Struct_140477cd0_outer* outer = (Struct_140477cd0_outer*)((Struct_140477cd0_a2*)a2)->unk08;  // src: GUESS (medium) (first hop from a2)
+    Struct_140477cd0_outer* outer = (Struct_140477cd0_outer*)((Struct_140477cd0_a2*)context)->unk08;  // src: GUESS (medium) (first hop from context)
     char* child = outer->unk08;  // src: GUESS (medium) (second hop, virtual-checked)
     char flag = 0;  // src: GUESS (medium) (return value of the virtual check)
     if (!child || !(flag = ((IAIWorldLocation*)child)->IsValid())) {
-        this->AllocateLocation((Struct_1404696e0*)a2, 0, (s64*)&outer->unk08);
+        this->AllocateLocation((Struct_1404696e0*)context, 0, (s64*)&outer->unk08);
         IAIWorldLocation* retry = (IAIWorldLocation*)outer->unk08;  // src: GUESS (medium) (re-read after the call) [retyped retry -> BGSAIWorldLocationPointRadius: GUESS (confidence: medium), read off the code]
         if (!retry) {
-            BGSProcessContext_SetNodeFailed(a2);
+            BGSProcessContext_SetNodeFailed(context);
             return flag;  // src: GUESS (low)
         }
         flag = retry->IsValid();
         if (!flag) {
-            BGSProcessContext_SetNodeFailed(a2);
+            BGSProcessContext_SetNodeFailed(context);
             return flag;  // src: GUESS (low)
         }
     }
@@ -606,6 +606,7 @@ void BGSProcedureOrbit::ProcessHigh(Struct_140477f70* context /* src: GUESS (hig
 }
 
 // sub_1404786a0  name: BGSProcedureOrbit::ProcessLow  // src: LE_MAP (?ProcessLow@BGSProcedureOrbit@@IBEXAAVBGSProcessContext@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_1404786a0: updates/spawns an effect object with refcounted smart pointers and TLS alloc tag scope
 void BGSProcedureOrbit::ProcessLow(Struct_140477f70* ctx /* src: GUESS (low) */) {
     SKD_FN(1404786a0);
@@ -630,9 +631,9 @@ void BGSProcedureOrbit::ProcessLow(Struct_140477f70* ctx /* src: GUESS (low) */)
     char** effectSlot = (char**)&request->pathRequest;  // src: GUESS (medium) slot that receives the new effect
     if (*effectSlot != nullptr) {
         RefObj** provider = (RefObj**)Actor_QMovementControllerNPC((char*)actor);  // src: GUESS (low)
-        RefPtr sp27(*provider);
-        if (sp27.p) {
-            void** evalNode = (void**)(*(void* (**)(RefObj*, void*))(sp27.p->vtbl)->unk18)(sp27.p, IMovementQueryPathingState_TypeString);  // src: GUESS (low)
+        RefPtr providerRef(*provider);
+        if (providerRef.p) {
+            void** evalNode = (void**)(*(void* (**)(RefObj*, void*))(providerRef.p->vtbl)->unk18)(providerRef.p, IMovementQueryPathingState_TypeString);  // src: GUESS (low)
             if (evalNode) {
                 RefPtr candidate;  // src: GUESS (low)
                 ((void (*)(void*, RefObj**))((const IMovementQueryPathingState_vtbl*)((char*)*evalNode))->GetCurrentRequest)(evalNode, &candidate.p);  // class: GUESS (confidence: medium) (read, not recorded)

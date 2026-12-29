@@ -830,10 +830,10 @@ bhkRigidBody* bhkRigidBody::Construct_1402f7c40(void* info /* src: GUESS (low) *
 
 // sub_1402f94e0  name: bhkRigidBody::~bhkRigidBody  // src: COMMONLIB (vtable slot 0x0: ~bhkRigidBody() override)
 // sub_1402f94e0: call sub_141056cf0; if (flags & 1) sub_1415a743c(this, 0x40); return this.
-bhkRigidBody* bhkRigidBody::DeletingDtor(unsigned int a2) {
+bhkRigidBody* bhkRigidBody::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402f94e0);
     sub_141056cf0(this);
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x40);
     return this;
 }

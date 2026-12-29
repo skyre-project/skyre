@@ -337,6 +337,7 @@ unsigned int BGSPackageDataRef::RemapInterruptData(unsigned int expected /* src:
 }
 
 // sub_140453db0  name: BGSPackageDataRef::IsRefAtLocation  // src: FO4_PDB (BGSPackageDataRef::IsRefAtLocation, vtable sim 0.75)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140453db0: queries actor value offset and invokes movement helper with accumulated float
 unsigned int BGSPackageDataRef::IsRefAtLocation(Struct_140453db0* args /* src: GUESS (low) */, TESObjectREFR* outPtr /* src: GUESS (low) */) {
     SKD_FN(140453db0);
@@ -358,11 +359,11 @@ unsigned int BGSPackageDataRef::IsRefAtLocation(Struct_140453db0* args /* src: G
 
     TESForm* actor = nullptr;  // src: GUESS (medium)
     TESForm* pickedRef = nullptr;  // src: GUESS (low)
-    RefGuard_140453db0 g2;  // src: GUESS (low) holds the picked ref for release on exit
+    RefGuard_140453db0 targetGuard;  // src: GUESS (low) holds the picked ref for release on exit
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, (char**)&pickedRef);
     float total = dword_1420A0280;  // src: GUESS (low)
     TESForm* target = pickedRef;  // src: GUESS (medium)
-    g2.p = (char*)target;
+    targetGuard.p = (char*)target;
 
     if (target) {
         if (target->formType == FormType::kActorCharacter) {

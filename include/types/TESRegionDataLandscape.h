@@ -53,7 +53,7 @@ struct TESRegionDataLandscape : public TESRegionData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESRegionDataLandscape* Construct_140250630(); // sub_140250630
-    SKD_METHOD unsigned long long* Construct_140250710(Struct_140250710* a2 /* src: GUESS (low) */); // sub_140250710
+    SKD_METHOD unsigned long long* Construct_140250710(Struct_140250710* ctorArgs /* src: GUESS (low) */); // sub_140250710
     SKD_METHOD TESRegionDataLandscape* Construct_1402507f0(char* src /* src: GUESS (low) */); // sub_1402507f0
     SKD_METHOD void Destruct();                         // sub_1402508e0
     SKD_METHOD unsigned long long* ConstructSelf_140250a90(); // sub_140250a90

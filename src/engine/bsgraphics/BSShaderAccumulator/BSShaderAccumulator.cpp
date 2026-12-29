@@ -544,6 +544,7 @@ BSShaderAccumulator* BSShaderAccumulator::Construct(unsigned int maxPasses /* sr
 }
 
 // sub_14151e180  name: BSShaderAccumulator::~BSShaderAccumulator  // src: LE_MAP (??1BSShaderAccumulator@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // BSShaderAccumulator dtor body: resets vptr, releases owned refs, restores TLS tag, tail-calls base dtor.
 void BSShaderAccumulator::Destruct() {
     SKD_FN(14151e180);
@@ -570,12 +571,12 @@ void BSShaderAccumulator::Destruct() {
             ((PolymorphicObject*)batch)->DeletingDtor(1);
         DropSlot(&self->shadowLight);
     }
-    NiRefObject* o2 = (NiRefObject*)self->shadowLight;  // src: GUESS (medium)
-    if (o2)
-        RelRef(o2);
-    Opaque_14151e180_o3* o3 = (Opaque_14151e180_o3*)self->unk108;  // src: GUESS (medium)
-    if (o3)
-        RelRef(o3);
+    NiRefObject* lightRef = (NiRefObject*)self->shadowLight;  // src: GUESS (medium)
+    if (lightRef)
+        RelRef(lightRef);
+    Opaque_14151e180_o3* heldRef = (Opaque_14151e180_o3*)self->unk108;  // src: GUESS (medium)
+    if (heldRef)
+        RelRef(heldRef);
     // BSTScatterTable<BSFadeNode> dtor on the fade node map
     BSMap_BSFadeNode_const_unsigned_int_dtor(self->fadeNodeMap);
     return NiAlphaAccumulator_dtor_0f3b0(obj);
@@ -611,10 +612,10 @@ char BSShaderAccumulator::ProcessGeometry(BSGeometry* geometry /* src: GUESS (hi
 
 // sub_14151e3f0  name: BSShaderAccumulator::FinishAccumulating  // src: COMMONLIB (vtable slot 0x26: void FinishAccumulating() override)
 // sub_14151e3f0: calls vfunc 0x150 on this, then tail-calls vfunc 0x158 forwarding a 32-bit arg.
-void BSShaderAccumulator::FinishAccumulating(unsigned int a2) {
+void BSShaderAccumulator::FinishAccumulating(unsigned int renderFlags /* src: GUESS (medium) */) {
     SKD_FN(14151e3f0);
-    ((void (*)(void*, unsigned int))(*(const BSShaderAccumulator_vtbl**)this)->FinishAccumulatingPreResolveDepth)(this, a2);
-    return (void)(((long long (*)(void*, unsigned int))(*(const BSShaderAccumulator_vtbl**)this)->FinishAccumulatingPostResolveDepth)(this, a2));
+    ((void (*)(void*, unsigned int))(*(const BSShaderAccumulator_vtbl**)this)->FinishAccumulatingPreResolveDepth)(this, renderFlags);
+    return (void)(((long long (*)(void*, unsigned int))(*(const BSShaderAccumulator_vtbl**)this)->FinishAccumulatingPostResolveDepth)(this, renderFlags));
 }
 
 // sub_14151e4e0  name: BSShaderAccumulator::RegisterObject  // src: GUESS (confidence: medium) (takes geometry and shader property, gathers render passes via GetRenderPasses, dispatches each pass )
@@ -851,25 +852,25 @@ char BSShaderAccumulator::ProcessShaderPasses(BSGeometry* geometry /* src: GUESS
 
 // sub_14151ee90  name: BSShaderAccumulator::FinishAccumulatingPreResolveDepth  // src: COMMONLIB (vtable slot 0x2a: virtual void FinishAccumulatingPreResolveDepth(std::uint32_t flags))
 // sub_14151ee90: dispatch through indexed handler table at DAT_1433d4b20 (index at +0x150), default sub_14151ef40
-long long BSShaderAccumulator::FinishAccumulatingPreResolveDepth(unsigned int a2) {
+long long BSShaderAccumulator::FinishAccumulatingPreResolveDepth(unsigned int renderFlags /* src: GUESS (medium) */) {
     SKD_FN(14151ee90);
     typedef long long (*fn_t)(void*, unsigned int);
     BSShaderManager_SetRenderMode(this->renderMode);
     s64 idx = (int)this->renderMode;
     if (!(int)idx)
-        return BSShaderAccumulator_RenderBatches_1ef40(this, a2);
+        return BSShaderAccumulator_RenderBatches_1ef40(this, renderFlags);
     fn_t f = *(fn_t*)&((Struct_14151ee90_DAT_1433d4b20_el*)BSShaderAccumulator_pFinishAccumulatingFunc)[idx].unk00[0];
     if (f)
-        return f(this, a2);
-    return ((fn_t) * (void**)BSShaderAccumulator_pFinishAccumulatingFunc)(this, a2);
+        return f(this, renderFlags);
+    return ((fn_t) * (void**)BSShaderAccumulator_pFinishAccumulatingFunc)(this, renderFlags);
 }
 
 // sub_14151ef00  name: BSShaderAccumulator::FinishAccumulatingPostResolveDepth  // src: COMMONLIB (vtable slot 0x2b: virtual void FinishAccumulatingPostResolveDepth(std::uint32_t flags))
-// sub_14151ef00: if (obj->+0x150 == 0) sub_14151f540(obj, a2); then tail-call sub_140f1ede0(obj).
-void BSShaderAccumulator::FinishAccumulatingPostResolveDepth(unsigned int a2) {
+// sub_14151ef00: if (obj->+0x150 == 0) sub_14151f540(obj, renderFlags); then tail-call sub_140f1ede0(obj).
+void BSShaderAccumulator::FinishAccumulatingPostResolveDepth(unsigned int renderFlags /* src: GUESS (medium) */) {
     SKD_FN(14151ef00);
     if ((int)this->renderMode == 0)
-        this->RenderPostComposite(a2);
+        this->RenderPostComposite(renderFlags);
     NiAccumulator_FinishAccumulating((char*)this);
 }
 
@@ -952,10 +953,10 @@ long long BSShaderAccumulator::RenderFirstPersonView_End(bool forced /* src: GUE
 
 // sub_141521db0  name: BSShaderAccumulator::~BSShaderAccumulator  // src: COMMONLIB (vtable slot 0x0: ~BSShaderAccumulator() override = default)
 // sub_141521db0: deleting-dtor shape; runs dtor body sub_14151e180, then sized free (0x180) if flag bit 0 is set.
-BSShaderAccumulator* BSShaderAccumulator::DeletingDtor(unsigned int a2) {
+BSShaderAccumulator* BSShaderAccumulator::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(141521db0);
     this->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x180u);
     return this;
 }
@@ -1130,14 +1131,15 @@ unsigned int BSShaderAccumulator::ExecuteLockedCommand(BSFadeNode* target /* src
 }
 
 // sub_14151ed40  name: BSShaderAccumulator::ProcessEntryList  // src: GUESS (confidence: low) (virtual lookup on target returns a list; walks entries, dispatching types 6/7 to a helper)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14151ed40: vtable-dispatch lookup on a3, then walks the result list calling sub_141561610 for entries with type 6/7.
 char BSShaderAccumulator::ProcessEntryList(void* arg2__p, char* target /* src: GUESS (medium) */) {
     SKD_FN(14151ed40);
     Struct_14151ed40_self* self /* src: GUESS (medium) */ = (Struct_14151ed40_self*)this;
-    Opaque_14151ed40_arg2* arg2 /* src: GUESS (low) */ = (Opaque_14151ed40_arg2*)arg2__p;
+    Opaque_14151ed40_arg2* lookupKey /* src: GUESS (low) */ = (Opaque_14151ed40_arg2*)arg2__p;
     // Ask the target's virtual lookup for the entry list keyed by self's 0x150 field.
     Struct_14151ed40_list* list = (Struct_14151ed40_list*)(*(void* (**)(void*, void*, unsigned int, void*))(*(char**)target + 0x150))(  // src: GUESS (low)
-        target, arg2, self->unk150, self);  // src: GUESS (medium)
+        target, lookupKey, self->unk150, self);  // src: GUESS (medium)
     if (!list)
         return 1;
     Struct_14151ed40_entry* entry = (Struct_14151ed40_entry*)list->unk00;  // src: GUESS (medium)

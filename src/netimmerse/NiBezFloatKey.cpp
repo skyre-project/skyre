@@ -181,33 +181,34 @@ int NiBezFloatKey::SaveBinary(Struct_140f60230* self /* src: GUESS (high) */, ch
 }
 
 // sub_140f8df80  name: NiBezFloatKey::Insert  // src: LE_MAP (?Insert@NiBezFloatKey@@KA_NMAAPAVNiAnimationKey@@AAI@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Inserts a 16-byte keyframe into a curve array and recalculates interior tangents.
 // static
-bool NiBezFloatKey::Insert(float a1, void* a2__p, unsigned int* a3) {
+bool NiBezFloatKey::Insert(float keyTime /* src: GUESS (medium) */, void* a2__p, unsigned int* keyCount /* src: GUESS (medium) */) {
     SKD_FN(140f8df80);
-    Keyframe** a2 = (Keyframe**)a2__p;
-    Keyframe* oldArr = *a2;
+    Keyframe** keyArray = (Keyframe**)a2__p;
+    Keyframe* oldArr = *keyArray;
     int idx = 0;
-    if (!NiAnimationKey_OkayToInsert(a1, oldArr, *a3, &idx, 0x10)) {
+    if (!NiAnimationKey_OkayToInsert(keyTime, oldArr, *keyCount, &idx, 0x10)) {
         return false;
     }
 
-    Keyframe* newArr = new Keyframe[*a3 + 1];
+    Keyframe* newArr = new Keyframe[*keyCount + 1];
 
     memcpy(newArr, oldArr, 0x10ULL * (unsigned int)idx);
-    unsigned int count = *a3;
+    unsigned int count = *keyCount;
     if (count > (unsigned int)idx) {
         memcpy(&newArr[(unsigned int)idx + 1], &oldArr[(unsigned int)idx], 0x10ULL * (count - (unsigned int)idx));
-        count = *a3;
+        count = *keyCount;
     }
 
-    float val = NiFloatKey_GenInterpDefault(a1, (float*)oldArr, 2, count, 0x10);
+    float val = NiFloatKey_GenInterpDefault(keyTime, (float*)oldArr, 2, count, 0x10);
     Keyframe* cur = &newArr[(unsigned int)idx];
-    cur->x = a1;
+    cur->x = keyTime;
     cur->y = val;
     *(unsigned long long*)&cur->tanIn = 0;
 
-    if (idx != 0 && (unsigned int)idx != *a3) {
+    if (idx != 0 && (unsigned int)idx != *keyCount) {
         Keyframe* prev = &newArr[(unsigned int)idx - 1];
         float prevTanOut = prev->tanOut;
         float curTanIn = 0.0f;
@@ -222,7 +223,7 @@ bool NiBezFloatKey::Insert(float a1, void* a2__p, unsigned int* a3) {
             next->y,
             next->x,
             &nextTanIn,
-            a1,
+            keyTime,
             val,
             &curTanIn,
             &curTanOut);
@@ -233,8 +234,8 @@ bool NiBezFloatKey::Insert(float a1, void* a2__p, unsigned int* a3) {
         next->tanIn = nextTanIn;
     }
 
-    ++(*a3);
+    ++(*keyCount);
     delete[] oldArr;
-    *a2 = newArr;
+    *keyArray = newArr;
     return true;
 }

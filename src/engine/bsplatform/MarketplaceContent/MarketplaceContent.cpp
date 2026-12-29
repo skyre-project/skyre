@@ -1216,22 +1216,24 @@ MarketplaceContent* MarketplaceContent::DeletingDtor(unsigned int flags /* src: 
 }
 
 // sub_140586410  name: MarketplaceContent::MarketplaceContent  // src: GUESS (confidence: high) (placement-new constructor of MarketplaceContent, initializes members, calls sub_1405898c0; the calle)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140586410: MarketplaceContent constructor
 void* MarketplaceContent::Construct_140586410(void* a2__p) {
     SKD_FN(140586410);
     MarketplaceContent_140586410* self = (MarketplaceContent_140586410*)this;
-    Opaque_140586410_a2* a2 = (Opaque_140586410_a2*)a2__p;
+    Opaque_140586410_a2* source = (Opaque_140586410_a2*)a2__p;
     __assume(self != nullptr);
-    return new (self) MarketplaceContent_140586410(a2);
+    return new (self) MarketplaceContent_140586410(source);
 }
 
-// sub_1405865d0  name: MarketplaceContent::MarketplaceContent  // src: GUESS (confidence: high) (placement-new constructs MarketplaceContent in a1, returns it, calls CopyFrom)
+// sub_1405865d0  name: MarketplaceContent::MarketplaceContent  // src: GUESS (confidence: high) (placement-new constructs MarketplaceContent in self, returns it, calls CopyFrom)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1405865d0: MarketplaceContent constructor
-void* MarketplaceContent::Construct_1405865d0(char* a2) {
+void* MarketplaceContent::Construct_1405865d0(char* source /* src: GUESS (low) */) {
     SKD_FN(1405865d0);
-    void* a1 = (void*)this;
-    __assume(a1 != nullptr);
-    return new (a1) MarketplaceContent_1405865d0(a2);
+    void* self = (void*)this;
+    __assume(self != nullptr);
+    return new (self) MarketplaceContent_1405865d0(source);
 }
 
 // sub_1415bc7b0  name: MarketplaceContent::PopulateScrapArray  // src: GUESS (confidence: medium) (iterates string array at self+0x158, appends unflagged entries into BSScrapArray a2 via ReserveSlot)

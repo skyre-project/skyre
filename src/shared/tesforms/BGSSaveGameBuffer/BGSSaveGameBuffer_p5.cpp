@@ -23,10 +23,10 @@ struct RefGuard {
 
 // sub_140442be0  name: BGSSaveGameBuffer::WriteObjectHandle  // src: GUESS (confidence: medium) (resolves a handle to a smart pointer, passes it to WriteTag3 on the save buffer, then releases it; S)
 // sub_140442be0: call sub_14018ff80 to fetch a refcounted ptr, forward it with a3 to sub_140639b00, then release it.
-void BGSSaveGameBuffer::WriteObjectHandle(unsigned* handle /* src: GUESS (medium) */, unsigned arg3 /* src: GUESS (low) */) {
+void BGSSaveGameBuffer::WriteObjectHandle(unsigned* handle /* src: GUESS (medium) */, unsigned formSaveFlags /* src: GUESS (low) */) {
     SKD_FN(140442be0);
     char* smartPtr = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(handle, &smartPtr);
     RefGuard g = {smartPtr};  // src: GUESS (low)
-    ((void (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)((char*)this, (unsigned long long)g.p, arg3);
+    ((void (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)((char*)this, (unsigned long long)g.p, formSaveFlags);
 }

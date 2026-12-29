@@ -646,9 +646,9 @@ void* NiStream::GetGroupFromID(unsigned int index /* src: GUESS (medium) */) {
 
 // sub_140ee5770  name: NiStream::RegisterPostProcessFunction  // src: FO4_PDB (order: between 140ee5390 and 140ee57a0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 31, here 31)
 // static
-long long NiStream::RegisterPostProcessFunction(s64 arg1 /* src: GUESS (low) */) {
+long long NiStream::RegisterPostProcessFunction(s64 callback /* src: GUESS (low) */) {
     SKD_FN(140ee5770);
-    s64 argCopy = arg1;  // src: GUESS (low) -- stack copy whose address is passed on
+    s64 argCopy = callback;  // src: GUESS (low) -- stack copy whose address is passed on
     return (long long)sub_140ee9590(NiStream_ms_pkPostProcessFunctions, &argCopy);
 }
 
@@ -695,6 +695,7 @@ char NiStream::GetNextSearchPath(char* dst /* src: GUESS (high) */) {
 }
 
 // sub_140ee5ab0  name: NiStream::LoadHeader  // src: COMMONLIB (vtable slot 0xd: virtual bool LoadHeader())
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ee5ab0 -- NiStream load: parse the NIF header. Checks the "File Format" banner line,
 // reads/validates the file version, endian flag, user version(s), object count and the Bethesda
 // (BS) version + author/process/export strings. Sets s->err + message and returns false on failure.
@@ -727,9 +728,9 @@ bool NiStream::LoadHeader_140ee5ab0() {
     }
     s->flag20d = 1;
     if (fileVersion >= 0x14000003) {
-        Stream* in2 = s->in;
+        Stream* endianStream = s->in;
         readTmp = 1;
-        Rd(in2, &s->flag20d, 1, (unsigned*)&readTmp);
+        Rd(endianStream, &s->flag20d, 1, (unsigned*)&readTmp);
         if (s->flag20d != 1) {
             if (GetGlobal_ae2c0()) {
                 s->err = 6;
@@ -756,10 +757,10 @@ bool NiStream::LoadHeader_140ee5ab0() {
         }
     }
     {
-        Stream* in3 = s->in;
+        Stream* objectCountStream = s->in;
         unsigned objCount;  // src: GUESS (medium) object count read from header
         readTmp = 4;
-        Rd(in3, &objCount, 4, (unsigned*)&readTmp);
+        Rd(objectCountStream, &objCount, 4, (unsigned*)&readTmp);
         NiTLargeArray_NiPointer_NiTNewInterface_SetSize(&s->objs, objCount);  // BSScaleform::PtrArray::SetCapacity
     }
     {
@@ -814,18 +815,18 @@ long long NiStream::SaveHeader_140ee5ed0() {
     VC<void>(s->out, 0x28, 0);
     NiBinaryStream_PutS(s->out, "Gamebryo File Format, Version 20.2.0.7\n");
     Stream* o = s->out;
-    int v23 = 4;
-    Wr(o, &NiStream_ms_uiNifMaxVersion, 4, (unsigned*)&v23);
-    v23 = 1;
+    int writeSize = 4;
+    Wr(o, &NiStream_ms_uiNifMaxVersion, 4, (unsigned*)&writeSize);
+    writeSize = 1;
     o = s->out;
-    Wr(o, &s->littleEndian, 1, (unsigned*)&v23);
-    v23 = 4;
+    Wr(o, &s->littleEndian, 1, (unsigned*)&writeSize);
+    writeSize = 4;
     o = s->out;
-    Wr(o, &NiStream_ms_uiNifMaxUserDefinedVersion, 4, (unsigned*)&v23);
+    Wr(o, &NiStream_ms_uiNifMaxUserDefinedVersion, 4, (unsigned*)&writeSize);
     o = s->out;
-    v23 = 4;
+    writeSize = 4;
     int size = s->objs.size;
-    Wr(o, &size, 4, (unsigned*)&v23);
+    Wr(o, &size, 4, (unsigned*)&writeSize);
     if (NiStream_ms_uiNifMaxUserDefinedVersion) {
         o = s->out;
         size = 4;
@@ -837,32 +838,32 @@ long long NiStream::SaveHeader_140ee5ed0() {
         while (s->author[innerIndex]);
         o = s->out;
         size = 1;
-        v23 = (unsigned char)(innerIndex + 1);
-        Wr(o, &v23, 1, (unsigned*)&size);
+        writeSize = (unsigned char)(innerIndex + 1);
+        Wr(o, &writeSize, 1, (unsigned*)&size);
         size = 1;
         o = s->out;
-        Wr(o, s->author, (unsigned char)v23, (unsigned*)&size);
+        Wr(o, s->author, (unsigned char)writeSize, (unsigned*)&size);
         u64 nameLength = 0xFFFFFFFFFFFFFFFFull;
         do
             ++nameLength;
         while (s->process[nameLength]);
         o = s->out;
         size = 1;
-        v23 = (unsigned char)(nameLength + 1);
-        Wr(o, &v23, 1, (unsigned*)&size);
+        writeSize = (unsigned char)(nameLength + 1);
+        Wr(o, &writeSize, 1, (unsigned*)&size);
         size = 1;
         o = s->out;
-        Wr(o, s->process, (unsigned char)v23, (unsigned*)&size);
+        Wr(o, s->process, (unsigned char)writeSize, (unsigned*)&size);
         do
             ++index;
         while (s->exporter[index]);
         size = 1;
-        v23 = (unsigned char)(index + 1);
+        writeSize = (unsigned char)(index + 1);
         o = s->out;
-        Wr(o, &v23, 1, (unsigned*)&size);
+        Wr(o, &writeSize, 1, (unsigned*)&size);
         size = 1;
         o = s->out;
-        Wr(o, s->exporter, (unsigned char)v23, (unsigned*)&size);
+        Wr(o, s->exporter, (unsigned char)writeSize, (unsigned*)&size);
     }
     return VC<long long>(s->out, 0x28, (unsigned int)(unsigned char)(s->littleEndian ^ 1u));
 }
@@ -947,6 +948,7 @@ void NiStream::RegisterObjects_140ee69c0() {
 }
 
 // sub_140ee6a20  name: NiStream::LoadTopLevelObjects  // src: COMMONLIB (vtable slot 0x12: virtual void LoadTopLevelObjects())
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140ee6a20 -- NiStream load: read the root list. A u32 count, then one link id per root;
 // each id (-1 = null) is resolved against the object table and stored into the root array.
 void NiStream::LoadTopLevelObjects_140ee6a20() {
@@ -958,8 +960,8 @@ void NiStream::LoadTopLevelObjects_140ee6a20() {
     NiTLargeArray_NiPointer_NiTNewInterface_SetSize(&s->roots, count);
     for (unsigned i = 0; i < count; ++i) {
         unsigned id;
-        int c2 = 4;
-        Rd(s->in, &id, 4, (unsigned*)&c2);
+        int readSize = 4;
+        Rd(s->in, &id, 4, (unsigned*)&readSize);
         Obj* o = 0;
         if (id != 0xFFFFFFFF) o = s->objs.data[id];
         Ptr hold(o);
@@ -998,13 +1000,13 @@ unsigned NiStream::PreSaveObjectSizeTable_140ee6e40() {
 }
 
 // sub_140ee6ec0  name: NiStream::SaveObjectSizeTable  // src: COMMONLIB (vtable slot 0x16: virtual bool SaveObjectSizeTable(std::uint64_t a_size))
-// sub_140ee6ec0 -- NiStream save: seek back to the reserved block-size area (position a2) and
+// sub_140ee6ec0 -- NiStream save: seek back to the reserved block-size area (position targetPosition) and
 // write the recorded per-object sizes. Always true.
-bool NiStream::SaveObjectSizeTable_140ee6ec0(int a2) {
+bool NiStream::SaveObjectSizeTable_140ee6ec0(int targetPosition /* src: GUESS (medium) */) {
     SKD_FN(140ee6ec0);
     NiStreamData* s = (NiStreamData*)this;
     int cur = VC<int>(s->out, SlotOf(NiBinaryStream, tell));  // class: GUESS (confidence: medium) (read, not recorded)
-    VC<void>(s->out, SlotOf(NiBinaryStream, seek), (unsigned)(a2 - cur));  // class: GUESS (confidence: medium) (read, not recorded)
+    VC<void>(s->out, SlotOf(NiBinaryStream, seek), (unsigned)(targetPosition - cur));  // class: GUESS (confidence: medium) (read, not recorded)
     for (unsigned i = 0; i < s->sizes.size; ++i) {
         unsigned v = s->sizes.data[i];
         Stream* o = s->out;
@@ -1134,6 +1136,7 @@ void NiStream::SaveFixedStringTable() {
 }
 
 // sub_140ee7c20  name: NiStream::LoadFixedStringTable  // src: LE_MAP (?LoadFixedStringTable@NiStream@@IAE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140ee7c20 -- NiStream string-table load: read the string count and the longest-string length, size the
 // string array (+0x278) and a scrap buffer, then for each string read its length-prefixed bytes, build a
 // BSFixedString from them and store it at the next slot of the table (+0x280), keeping the table's live
@@ -1166,11 +1169,11 @@ bool NiStream::LoadFixedStringTable() {
                 char* cur = ((char**)s->strData)[idx];  // src: GUESS (low) existing slot value
                 (void)cur;
                 if (h.p == e) {
-                    char* e2 = EmptyFS();  // src: GUESS (medium) empty string handle
-                    if (((char**)s->strData)[idx] != e2) --nonEmpty;
+                    char* emptyCheck = EmptyFS();  // src: GUESS (medium) empty string handle
+                    if (((char**)s->strData)[idx] != emptyCheck) --nonEmpty;
                 } else {
-                    char* e3 = EmptyFS();  // src: GUESS (medium) empty string handle
-                    if (((char**)s->strData)[idx] == e3) ++nonEmpty;
+                    char* emptyProbe = EmptyFS();  // src: GUESS (medium) empty string handle
+                    if (((char**)s->strData)[idx] == emptyProbe) ++nonEmpty;
                 }
             } else {
                 s->strCount = (unsigned)idx + 1;

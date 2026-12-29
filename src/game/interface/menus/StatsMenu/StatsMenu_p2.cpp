@@ -935,6 +935,7 @@ void StatsMenu::GetNodeInfo(long long* outSlot /* src: GUESS (medium) */, long l
 }
 
 // sub_14097d150  name: StatsMenu::GetRotationAngle  // src: LE_MAP (?GetRotationAngle@StatsMenu@@IAE?BMXZ, matched within its source file (tools: small pool), confidence: medium: score 14.2, gap 9.5)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Written from the retail asm (gaps6, 2026-11-22). tree = sub_14097f1c0(self, 0); angle1 = acos(dot(normXY(tree +0xa0),
 // normXY(camera +0x7c/+0x88))); angle2 = acos(dot(the same tree axis, norm(camera +0x84/+0x90/+0x9c) x/y parts));
 // returns -angle1 when angle2 is more than 90 degrees, else angle1 (0 without a tree).
@@ -947,7 +948,7 @@ float StatsMenu::GetCameraTreeAngle() {
     float y = tree->world.translate.y;  // src: GUESS (medium)
     NiCamera* cam = this->camera;  // src: GUESS (medium)
     float c7c = cam->world.rotate.entry[0][0];  // src: GUESS (low)
-    float c88 = cam->world.rotate.entry[1][0];  // src: GUESS (low)
+    float cameraRightY = cam->world.rotate.entry[1][0];  // src: GUESS (low)
     float tx, ty;  // src: GUESS (medium)
     float len = sqrtf(y * y + x * x);  // src: GUESS (medium)
     if (len > kFloat_1em6_copy2) {
@@ -959,25 +960,25 @@ float StatsMenu::GetCameraTreeAngle() {
         ty = 0.0f;
     }
     float ax, ay;  // src: GUESS (medium)
-    float len2 = sqrtf(c88 * c88 + c7c * c7c);  // src: GUESS (medium)
+    float len2 = sqrtf(cameraRightY * cameraRightY + c7c * c7c);  // src: GUESS (medium)
     if (len2 > kFloat_1em6_copy2) {
         float inv = kFloat_1_copy10 / len2;  // src: GUESS (medium)
-        ay = inv * c88;
+        ay = inv * cameraRightY;
         ax = inv * c7c;
     } else {
         ax = 0.0f;
         ay = 0.0f;
     }
     float angle1 = clampedAcos(tx * ax + ty * ay);  // src: GUESS (medium)
-    float c84 = cam->world.rotate.entry[0][2];  // src: GUESS (low)
-    float c90 = cam->world.rotate.entry[1][2];  // src: GUESS (low)
+    float cameraForwardX = cam->world.rotate.entry[0][2];  // src: GUESS (low)
+    float cameraForwardY = cam->world.rotate.entry[1][2];  // src: GUESS (low)
     float c9c = cam->world.rotate.entry[2][2];  // src: GUESS (low)
     float bx, by;  // src: GUESS (medium)
-    float len3 = sqrtf(c90 * c90 + c84 * c84 + c9c * c9c);  // src: GUESS (medium)
+    float len3 = sqrtf(cameraForwardY * cameraForwardY + cameraForwardX * cameraForwardX + c9c * c9c);  // src: GUESS (medium)
     if (len3 > kFloat_1em6_copy2) {
         float inv = kFloat_1_copy10 / len3;  // src: GUESS (medium)
-        bx = c84 * inv;
-        by = c90 * inv;
+        bx = cameraForwardX * inv;
+        by = cameraForwardY * inv;
     } else {
         bx = 0.0f;
         by = 0.0f;
@@ -1103,6 +1104,7 @@ void StatsMenu::RotateSkills(float input) {
 }
 
 // sub_14097d860  name: StatsMenu::SetSkillTextDirection  // src: LE_MAP (?SetSkillTextDirection@StatsMenu@@IAEXXZ, matched by unique string "SetDirection")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14097d860: invokes Scaleform "SetDirection" with normalized direction angle
 void StatsMenu::SendDirectionToMovie() {
     SKD_FN(14097d860);
@@ -1113,12 +1115,12 @@ void StatsMenu::SendDirectionToMovie() {
     FxResponseArgs1 args;
 
     float rad = StatsMenu_GetRotationAngle(this);  // StatsMenu::GetCameraTreeAngle
-    float c360 = kFloat_360;
-    float deg = c360 - (rad * kFloat_57p29578);
-    if (deg > c360) {
-        deg = fmodf(deg, c360);
+    float fullCircle = kFloat_360;
+    float deg = fullCircle - (rad * kFloat_57p29578);
+    if (deg > fullCircle) {
+        deg = fmodf(deg, fullCircle);
     } else if (deg < 0.0f) {
-        deg = fmodf(deg, c360) + c360;
+        deg = fmodf(deg, fullCircle) + fullCircle;
     }
 
     args.Add(GFxVal((double)deg));
@@ -1192,6 +1194,7 @@ void StatsMenu::SetStatsMode() {
 }
 
 // sub_14097bd30  name: StatsMenu::SetupCamera  // src: GUESS (confidence: medium) (creates the menu's NiCamera, stores it at StatsMenu +0x40 = CommonLib `camera`, finds the "CameraPosition" node)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Written from the retail asm (gaps6, 2026-11-22). Called by sub_14097c4b0 when the three StatsMenu models are loaded.
 // New NiCamera (0x188): viewport {0,1,1,0} at +0x174, frustum from the FOV setting DAT_1420adbb0 (deg) and the
 // screen aspect, near = DAT_1420aeb70, far = vfunc 0x1f0 of DAT_143230740; position from the "CameraPosition" node
@@ -1255,12 +1258,12 @@ void StatsMenu::SetupCamera() {
     u64 ud = 0;  // src: GUESS (low)
     ((void (*)(void* self, void* arg))NiAVObject_Update)(cam, &ud);
 
-    NiNode* t0 = this->GetSkillNode(0);  // src: GUESS (medium)
-    NiNode* t1 = this->GetSkillNode(g_StatsMenu_flag ? 2 : 1);  // src: GUESS (medium)
-    if (t0 && t1) {
+    NiNode* firstTree = this->GetSkillNode(0);  // src: GUESS (medium)
+    NiNode* secondTree = this->GetSkillNode(g_StatsMenu_flag ? 2 : 1);  // src: GUESS (medium)
+    if (firstTree && secondTree) {
         const float one = kFloat_1_copy10, eps = kFloat_1em6_copy2;  // src: GUESS (medium)
-        float ax = F_14097bd30((char*)t0, 0xa0), ay = F_14097bd30((char*)t0, 0xa4), az = F_14097bd30((char*)t0, 0xa8);  // src: GUESS (low)
-        float bx = F_14097bd30((char*)t1, 0xa0), by = F_14097bd30((char*)t1, 0xa4), bz = F_14097bd30((char*)t1, 0xa8);  // src: GUESS (low)
+        float ax = F_14097bd30((char*)firstTree, 0xa0), ay = F_14097bd30((char*)firstTree, 0xa4), az = F_14097bd30((char*)firstTree, 0xa8);  // src: GUESS (low)
+        float bx = F_14097bd30((char*)secondTree, 0xa0), by = F_14097bd30((char*)secondTree, 0xa4), bz = F_14097bd30((char*)secondTree, 0xa8);  // src: GUESS (low)
         float dx, dy, dz;  // src: GUESS (low)
         float l = sqrtf(ay * ay + ax * ax + az * az);  // src: GUESS (low)
         if (l > eps) {
@@ -1322,12 +1325,12 @@ void StatsMenu::SetupCamera() {
             dy = 0.0f;
             dz = 0.0f;
         }
-        float u1 = F_14097bd30((char*)this, 0x1d8);  // src: GUESS (low)
-        float u2 = F_14097bd30((char*)this, 0x1dc);  // src: GUESS (low)
-        float u0 = F_14097bd30((char*)this, 0x1d4);  // src: GUESS (low)
-        float rx = u1 * dz - u2 * dy;  // src: GUESS (low)
-        float ry = u2 * dx - u0 * dz;  // src: GUESS (low)
-        float rz = u0 * dy - u1 * dx;  // src: GUESS (low)
+        float upY = F_14097bd30((char*)this, 0x1d8);  // src: GUESS (low)
+        float upZ = F_14097bd30((char*)this, 0x1dc);  // src: GUESS (low)
+        float upX = F_14097bd30((char*)this, 0x1d4);  // src: GUESS (low)
+        float rx = upY * dz - upZ * dy;  // src: GUESS (low)
+        float ry = upZ * dx - upX * dz;  // src: GUESS (low)
+        float rz = upX * dy - upY * dx;  // src: GUESS (low)
         l = sqrtf(ry * ry + rx * rx + rz * rz);
         if (l > eps) {
             float inv = one / l;  // src: GUESS (low)
@@ -1353,9 +1356,9 @@ void StatsMenu::SetupCamera() {
             ny = 0.0f;
             nz = 0.0f;
         }
-        F_14097bd30((char*)this, 0x1d4) = -u0;
-        F_14097bd30((char*)this, 0x1d8) = -u1;
-        F_14097bd30((char*)this, 0x1dc) = -u2;
+        F_14097bd30((char*)this, 0x1d4) = -upX;
+        F_14097bd30((char*)this, 0x1d8) = -upY;
+        F_14097bd30((char*)this, 0x1dc) = -upZ;
         float m[9];  // src: GUESS (low)
         m[0] = dx;
         m[1] = nx;
@@ -1390,6 +1393,7 @@ void StatsMenu::SetupCamera() {
 }
 
 // sub_14097c4b0  name: StatsMenu::InitializeScene  // src: GUESS (confidence: medium) (builds scene root, caches cImage%02i shader props, loads three named animation sequences; called fro)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14097c4b0: initializes scene node, image geometry array, animation sequences, and lights/cameras.
 long long StatsMenu::InitializeScene() {
     SKD_FN(14097c4b0);
@@ -1446,14 +1450,14 @@ long long StatsMenu::InitializeScene() {
         // Look up the three named animation sequences in the manager's scatter table.
         RefObj* seq0 = nullptr;  // src: GUESS (medium)
         {
-            FixedStr k0(&g_strCameraIntro);
+            FixedStr introKey(&g_strCameraIntro);
             unsigned int hash0;  // src: GUESS (low)
-            BSCRC32_CRC_8Bytes(&hash0, (unsigned long long)k0.data);
+            BSCRC32_CRC_8Bytes(&hash0, (unsigned long long)introKey.data);
             ScatterEntry* table = (ScatterEntry*)mgr->stringMap.entries;
             if (table) {
                 ScatterEntry* e = &table[hash0 & (mgr->stringMap.capacity - 1)];
                 if (e->next) {
-                    while (e->key != k0.data) {
+                    while (e->key != introKey.data) {
                         e = e->next;
                         if (e == (ScatterEntry*)mgr->stringMap.sentinel) {
                             goto done0;
@@ -1466,22 +1470,22 @@ long long StatsMenu::InitializeScene() {
         }
         SetRef((RefObj**)&this->cameraIntro, seq0);
 
-        NiControllerSequence* s0 = this->cameraIntro;
-        if (s0) {
-            s0->Activate(0, 0, kFloat_1_copy10, 0.0f, nullptr, 0);
+        NiControllerSequence* introSequence = this->cameraIntro;
+        if (introSequence) {
+            introSequence->Activate(0, 0, kFloat_1_copy10, 0.0f, nullptr, 0);
         }
 
         NiControllerManager* mgr1 = this->skydomeNodeController;
         RefObj* seq1 = nullptr;  // src: GUESS (medium)
         {
-            FixedStr k1(&g_strCameraOutro);
+            FixedStr outroKey(&g_strCameraOutro);
             unsigned int hash1;  // src: GUESS (low)
-            BSCRC32_CRC_8Bytes(&hash1, (unsigned long long)k1.data);
+            BSCRC32_CRC_8Bytes(&hash1, (unsigned long long)outroKey.data);
             ScatterEntry* table = (ScatterEntry*)mgr1->stringMap.entries;
             if (table) {
                 ScatterEntry* e = &table[hash1 & (mgr1->stringMap.capacity - 1)];
                 if (e->next) {
-                    while (e->key != k1.data) {
+                    while (e->key != outroKey.data) {
                         e = e->next;
                         if (e == (ScatterEntry*)mgr1->stringMap.sentinel) {
                             goto done1;
@@ -1497,14 +1501,14 @@ long long StatsMenu::InitializeScene() {
         NiControllerManager* mgr2 = this->skydomeNodeController;
         RefObj* seq2 = nullptr;  // src: GUESS (medium)
         {
-            FixedStr k2(&g_strIdle);
+            FixedStr idleKey(&g_strIdle);
             unsigned int hash2;  // src: GUESS (low)
-            BSCRC32_CRC_8Bytes(&hash2, (unsigned long long)k2.data);
+            BSCRC32_CRC_8Bytes(&hash2, (unsigned long long)idleKey.data);
             ScatterEntry* table = (ScatterEntry*)mgr2->stringMap.entries;
             if (table) {
                 ScatterEntry* e = &table[hash2 & (mgr2->stringMap.capacity - 1)];
                 if (e->next) {
-                    while (e->key != k2.data) {
+                    while (e->key != idleKey.data) {
                         e = e->next;
                         if (e == (ScatterEntry*)mgr2->stringMap.sentinel) {
                             goto done2;

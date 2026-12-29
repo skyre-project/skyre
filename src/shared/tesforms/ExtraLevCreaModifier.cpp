@@ -50,9 +50,9 @@ uint32_t ExtraLevCreaModifier::GetAllBelowForce() {
 // sub_140184a50  name: ExtraLevCreaModifier::GetMultiplier  // src: FO4_PDB (ExtraLevCreaModifier::GetMultiplier, exact hash of the masked bytes, unique on both sides)
 // sub_140184a50: table lookup of float setting at +0x8 for index 0..3, else 1.0f
 // static
-float ExtraLevCreaModifier::GetMultiplier_140184a50(int a1) {
+float ExtraLevCreaModifier::GetMultiplier_140184a50(int index /* src: GUESS (medium) */) {
     SKD_FN(140184a50);
-    if ((unsigned int)a1 <= 3)
-        return *(float*)((char*)((void**)Setting_pLevCreaModMult)[a1] + 8);
+    if ((unsigned int)index <= 3)
+        return *(float*)((char*)((void**)Setting_pLevCreaModMult)[index] + 8);
     return 1.0f;
 }

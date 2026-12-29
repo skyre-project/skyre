@@ -10,7 +10,7 @@
 struct MovementUtils {
     static SKD_METHOD float ComputeRotationFromDelta(float fromAngle /* src: GUESS (medium) */, float toAngle /* src: GUESS (medium) */, float divisor /* src: GUESS (medium) */); // sub_14120e1e0
     static SKD_METHOD long long ComputeDirectionFromEulerAngles(long long self /* src: GUESS (low) */, float* out /* src: GUESS (medium) */, float scale /* src: GUESS (low) */); // sub_14120e310
-    static SKD_METHOD void ComputeRotationFromEulerAngles(float param_1, float param_2, float param_3, void* param_4__p); // sub_14120e350
+    static SKD_METHOD void ComputeRotationFromEulerAngles(float firstAngle /* src: GUESS (high) */, float secondAngle /* src: GUESS (high) */, float thirdAngle /* src: GUESS (high) */, void* param_4__p); // sub_14120e350
     static SKD_METHOD float ComputePitchFromVector(const float* v /* src: GUESS (high) */); // sub_14120e4c0
     static SKD_METHOD float ComputeHeadingOffsetBetweenVectors(float* baseVec /* src: GUESS (high) */, float* targetVec /* src: GUESS (high) */); // sub_14120e4f0
     static SKD_METHOD float ComputePitchOffsetBetweenVectors(float* vecA /* src: GUESS (medium) */, float* vecB /* src: GUESS (medium) */); // sub_14120e560

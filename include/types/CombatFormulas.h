@@ -22,12 +22,12 @@ struct CombatFormulas {
     static SKD_METHOD float GetDamageSkillMultiplier(void* self /* src: GUESS (medium) */, float fraction /* src: GUESS (medium) */); // sub_14041e900
     static SKD_METHOD void CalcBashDamage(ActorValueOwner* hitRef /* src: GUESS (low) */, float* outScale /* src: GUESS (medium) */); // sub_14041f0a0
     static SKD_METHOD float CalcBashStagger(ActorValueOwner* attacker /* src: GUESS (medium) */, ActorValueOwner* target /* src: GUESS (low) */); // sub_14041f230
-    static SKD_METHOD float CalcBlock(float baseAmount /* src: GUESS (medium) */, float blockSkill /* src: GUESS (medium) */, float perkBonus /* src: GUESS (medium) */, bool a4, bool a5, bool isPowerAttack /* src: GUESS (medium) */); // sub_14041f4d0
+    static SKD_METHOD float CalcBlock(float baseAmount /* src: GUESS (medium) */, float blockSkill /* src: GUESS (medium) */, float perkBonus /* src: GUESS (medium) */, bool hasShield /* src: GUESS (low) */, bool isWeaponBlock /* src: GUESS (low) */, bool isPowerAttack /* src: GUESS (medium) */); // sub_14041f4d0
     static SKD_METHOD float CalcAttackActionPointsDrain(char* self, BGSAttackData* rec /* src: GUESS (high) */); // sub_14041f760
     static SKD_METHOD bool CheckKnockdown(char* self /* src: GUESS (high) */, int count /* src: GUESS (medium) */); // sub_14041f890
-    static SKD_METHOD float GetKnockbackSpeed(void* a1__p, int a2); // sub_14041f9e0
+    static SKD_METHOD float GetKnockbackSpeed(void* a1__p, int damage /* src: GUESS (low) */); // sub_14041f9e0
     static SKD_METHOD float CalcArrowPower(float drawTime /* src: GUESS (medium) */, float speed /* src: GUESS (medium) */); // sub_14041faf0
-    static SKD_METHOD float GetArrowPowerSpeedMult(float a1); // sub_14041fb60
+    static SKD_METHOD float GetArrowPowerSpeedMult(float power /* src: GUESS (medium) */); // sub_14041fb60
     static SKD_METHOD float GetDeathForce(float value /* src: GUESS (medium) */, bool useSecondRange /* src: GUESS (medium) */); // sub_14041fc60
     static SKD_METHOD long long CheckDismemberOrExplode(void* unusedCtx /* src: GUESS (low) */, TESObjectWEAP* owner /* src: GUESS (low) */, int baseChance /* src: GUESS (medium) */, int bonus /* src: GUESS (medium) */, int modifier /* src: GUESS (medium) */, char useDirectThreshold /* src: GUESS (medium) */, char* outSuccess /* src: GUESS (high) */, bool* outFail /* src: GUESS (high) */); // sub_140420060
     static SKD_METHOD float CalcExplosionPower(float value /* src: GUESS (medium) */, float limit /* src: GUESS (medium) */, float distance /* src: GUESS (medium) */); // sub_1404201d0

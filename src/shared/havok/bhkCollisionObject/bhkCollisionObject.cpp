@@ -390,10 +390,10 @@ struct TagScope {
 
 // sub_1402f9300  name: bhkCollisionObject::~bhkCollisionObject  // src: COMMONLIB (vtable slot 0x0: ~bhkCollisionObject() override)
 // sub_1402f9300: call sub_14106ae50((bhkNiCollisionObject*)this); if (flags & 1) sub_1415a743c(this, 0x28); return this
-bhkCollisionObject* bhkCollisionObject::DeletingDtor(unsigned int a2) {
+bhkCollisionObject* bhkCollisionObject::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402f9300);
     this->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x28);
     return this;
 }
@@ -470,6 +470,7 @@ void bhkCollisionObject::ConstrainCartToHorse(bhkCollisionObject* ownerB /* src:
 }
 
 // sub_14105ce50  name: bhkCollisionObject::hktoNiTransform  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2b of bhkNiCollisionObject; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_14105ce50: updates the NiCollisionObject-side transform from the bhk body at this+0x20.
 // If that object's RTTI chain (vfunc +0x10) contains DAT_143337678 and it has a body (+0x10): when the body
 // state byte (+0x160) is 5 and body+0x10 is set -> sub_140eec1a0((NiAVObject*)(this->+0x10)); otherwise builds a 3x3 rotation
@@ -513,28 +514,28 @@ void bhkCollisionObject::hktoNiTransform() {
     float y = q[1];  // src: GUESS (medium) (quaternion y)
     float z = q[2];  // src: GUESS (medium) (quaternion z)
     float w = q[3];  // src: GUESS (medium) (quaternion w)
-    float xx2 = x + x;  // src: GUESS (low) (doubled x)
-    float z2 = z + z;  // src: GUESS (low) (doubled z)
-    float y2 = y + y;  // src: GUESS (low) (doubled y)
-    float v14 = xx2 * x;
-    float v15 = xx2 * w;
-    float v16 = z2 * y;
-    float v17 = y2 * x;
-    float v18 = z2 * w;
-    float v20 = z2 * z;
-    float v22 = z2 * x;
-    float v23 = y2 * w;
-    float v24 = y2 * y;
+    float doubledX = x + x;  // src: GUESS (low) (doubled x)
+    float doubledZ = z + z;  // src: GUESS (low) (doubled z)
+    float doubledY = y + y;  // src: GUESS (low) (doubled y)
+    float xxProd = doubledX * x;
+    float xwProd = doubledX * w;
+    float zyProd = doubledZ * y;
+    float yxProd = doubledY * x;
+    float zwProd = doubledZ * w;
+    float zzProd = doubledZ * z;
+    float zxProd = doubledZ * x;
+    float ywProd = doubledY * w;
+    float yyProd = doubledY * y;
     float one = *(float*)kFloat_1_copy10;  // src: GUESS (low) (1.0f constant)
-    m[0] = one - (v20 + v24);
-    m[3] = v17 + v18;
-    m[1] = v17 - v18;
-    m[6] = v22 - v23;
-    m[7] = v16 + v15;
-    m[5] = v16 - v15;
-    m[2] = v22 + v23;
-    m[4] = one - (v20 + v14);
-    m[8] = one - (v24 + v14);
+    m[0] = one - (zzProd + yyProd);
+    m[3] = yxProd + zwProd;
+    m[1] = yxProd - zwProd;
+    m[6] = zxProd - ywProd;
+    m[7] = zyProd + xwProd;
+    m[5] = zyProd - xwProd;
+    m[2] = zxProd + ywProd;
+    m[4] = one - (zzProd + xxProd);
+    m[8] = one - (yyProd + xxProd);
     float* p = ((float* (*)(char*, float*))(*(const bhkRigidBody_vtbl**)((char*)body_owner))->GetPosition)((char*)body_owner, tmp);  // src: GUESS (medium) (translation from vfunc +0x198); class: RECORDED (receiver seen in the original game)
     float scale = *(float*)kFloat_69p99125;  // src: GUESS (medium) (havok -> game scale)
     m[9] = p[0] * scale;
@@ -623,11 +624,11 @@ void bhkCollisionObject::NitohkTransform() {
 
 // sub_14105d300  name: bhkCollisionObject::UpdateWorldData  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x26 of NiCollisionObject; 1 of 1 other sourced functions in this slot have the name)
 // Dispatch on a1->[0x20] owner: forward a1->[0x10] to sub_140eec1a0 when flag 0x40 is set, else sub_14106afd0.
-void bhkCollisionObject::UpdateWorldData(long long arg2 /* src: GUESS (low) */) {
+void bhkCollisionObject::UpdateWorldData(long long worldData /* src: GUESS (low) */) {
     SKD_FN(14105d300);
     long long body = (long long)this->body;
     if (!body) {
-        this->bhkNiCollisionObject::UpdateWorldData(arg2);
+        this->bhkNiCollisionObject::UpdateWorldData(worldData);
         return;
     }
     // body vtbl slot 2 (+0x10)
@@ -647,7 +648,7 @@ void bhkCollisionObject::UpdateWorldData(long long arg2 /* src: GUESS (low) */) 
         if (sceneObject) sceneObject->UpdateWorldLoc();
         return;
     }
-    this->bhkNiCollisionObject::UpdateWorldData(arg2);
+    this->bhkNiCollisionObject::UpdateWorldData(worldData);
 }
 
 // sub_14105d3a0  name: bhkCollisionObject::QKeyframe  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2f of bhkNiCollisionObject; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)

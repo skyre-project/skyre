@@ -18,7 +18,7 @@ struct BGSPackageDataList {
     SKD_METHOD void RemapInterruptData(unsigned key /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned* data /* src: GUESS (low) */); // sub_14044c3e0
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */, void* dstPairs__p); // sub_14044c4d0
     SKD_METHOD void SaveGameAllData(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_14044c610
-    SKD_METHOD void LoadGame(BGSLoadGameBuffer* a2);    // sub_14044c6e0
+    SKD_METHOD void LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (high) */);    // sub_14044c6e0
     SKD_METHOD uint8_t GetNextUID();                    // sub_14044c930
     SKD_METHOD void Copy(void* src__p);                 // sub_14044ba30
     SKD_METHOD void DeleteData();                       // sub_14044c300

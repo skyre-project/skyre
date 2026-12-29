@@ -33,10 +33,10 @@ extern "C" char vtbl_141a2d160[];
 
 // sub_140d6fdf0  name: GLongFormatter::GLongFormatter  // src: GUESS (confidence: medium) (constructs the number formatter GMsgFormat::FormatD1 uses: sets the default flags, the number and its buffer)
 // sub_140d6fdf0: constructs object with secondary vtable at +0x18 and inline buffer at +0x5C
-void* GLongFormatter::Construct_140d6fdf0(Struct_140e37ca0* a2, unsigned int a3) {
+void* GLongFormatter::Construct_140d6fdf0(Struct_140e37ca0* owner /* src: GUESS (low) */, unsigned int capacity /* src: GUESS (low) */) {
     SKD_FN(140d6fdf0);
     Struct_140d6fdf0_a1* self = (Struct_140d6fdf0_a1*)this;
-    self->unk08 = a2;
+    self->unk08 = owner;
     self->unk00 = vtbl_141a2cf60;
     self->unk10 = 0;
     _ReadWriteBarrier();
@@ -54,7 +54,7 @@ void* GLongFormatter::Construct_140d6fdf0(Struct_140e37ca0* a2, unsigned int a3)
 
     self->unk00 = vtbl_141a2d0e0;
     self->unk18 = vtbl_141a2d160;
-    self->unk38 = a3;
+    self->unk38 = capacity;
     char* buf = (char*)&self->unk5C;
     self->unk28 = buf;
     *buf = 0;

@@ -275,6 +275,7 @@ __forceinline bool Probe(char* builder, float* pos, float radius, float* out) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_1404fde60(Struct_1404fde60_self* self, Struct_140502030** path) {
     Struct_1404fde60_target* target = nullptr;  // src: GUESS (medium) entity the path is aimed at (handle at builder +0x100)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&self->unk00->unk100, (char**)&target);
@@ -430,9 +431,9 @@ extern "C" bool sub_1404fde60(Struct_1404fde60_self* self, Struct_140502030** pa
     }
     PathBuilderFlight_AppendWaypoint((char*)*path, (char*)&self->unk00->unk10);
     for (unsigned j = 0; j < ordered.size; ++j) {
-        LocInfo t1;  // src: GUESS (medium) location built from the orbit point
+        LocInfo copyLocation;  // src: GUESS (medium) location built from the orbit point
         char* space = BSPathingLocation_GetCell(&self->unk00->unk10);
-        void* loc = BSPathingLocation_ctor_b6810(&t1, ordered.data + (unsigned long long)j * 3, space);
+        void* loc = BSPathingLocation_ctor_b6810(&copyLocation, ordered.data + (unsigned long long)j * 3, space);
         char* p = (char*)*path;
         LocInfo copy;
         BSPathingLocation_ctor_b6600(&copy, loc);
@@ -443,14 +444,14 @@ extern "C" bool sub_1404fde60(Struct_1404fde60_self* self, Struct_140502030** pa
         unsigned idx = BSTArrayBase_AddUninitialized(((Struct_1404fde60_sa_2*)sa)->unk78, &fn, *(unsigned*)sa & 0x7fffffffu, 0x38);
         fn.vtbl = vtbl_1417e1408;
         if (idx != 0xffffffffu) {
-            LocInfo c2;
-            BSPathingLocation_ctor_b6600(&c2, &copy);
+            LocInfo secondCopy;
+            BSPathingLocation_ctor_b6600(&secondCopy, &copy);
             char* data = *(int*)sa >= 0 ? sa->unk08 : (char*)&sa->unk08;  // src: GUESS (medium) inline or heap storage
-            BSVirtualPathingNode_ctor_03710(data + (unsigned long long)idx * 0x38, &c2);
-            BSPathingLocation_dtor_b6ab0(&c2);
+            BSVirtualPathingNode_ctor_03710(data + (unsigned long long)idx * 0x38, &secondCopy);
+            BSPathingLocation_dtor_b6ab0(&secondCopy);
         }
         BSPathingLocation_dtor_b6ab0(&copy);
-        BSPathingLocation_dtor_b6ab0(&t1);
+        BSPathingLocation_dtor_b6ab0(&copyLocation);
     }
     if ((unsigned)mode <= 1) {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -524,9 +525,9 @@ extern "C" bool sub_1404fde60(Struct_1404fde60_self* self, Struct_140502030** pa
         }
         BSTArray_Add_f9830(*path, &self->unk00->unk10, (float*)NiPoint3_ZERO);
         for (unsigned j = 0; j < all.size; ++j) {
-            LocInfo t1;  // src: GUESS (medium) location built from the flown point
+            LocInfo copyLocation;  // src: GUESS (medium) location built from the flown point
             char* space = BSPathingLocation_GetCell(&self->unk00->unk10);
-            void* loc = BSPathingLocation_ctor_b6810(&t1, all.data + (unsigned long long)j * 3, space);
+            void* loc = BSPathingLocation_ctor_b6810(&copyLocation, all.data + (unsigned long long)j * 3, space);
             char* p = (char*)*path;
             LocInfo copy;
             BSPathingLocation_ctor_b6600(&copy, loc);
@@ -538,14 +539,14 @@ extern "C" bool sub_1404fde60(Struct_1404fde60_self* self, Struct_140502030** pa
             unsigned idx = BSTArrayBase_AddUninitialized(((Struct_1404fde60_pa_2*)pa)->unk10, &fn, pa->unk08, 0x48);
             fn.vtbl = vtbl_1417e1408;
             if (idx != 0xffffffffu) {
-                LocInfo c2;
-                BSPathingLocation_ctor_b6600(&c2, &copy);
+                LocInfo secondCopy;
+                BSPathingLocation_ctor_b6600(&secondCopy, &copy);
                 float v[3] = {zx, zy, zz};  // src: GUESS (medium) zero vector used as the element's extra data
-                BSPathBuilder_ctor_03cd0(*(char**)pa + (unsigned long long)idx * 0x48, &c2, (unsigned*)v);
-                BSPathingLocation_dtor_b6ab0(&c2);
+                BSPathBuilder_ctor_03cd0(*(char**)pa + (unsigned long long)idx * 0x48, &secondCopy, (unsigned*)v);
+                BSPathingLocation_dtor_b6ab0(&secondCopy);
             }
             BSPathingLocation_dtor_b6ab0(&copy);
-            BSPathingLocation_dtor_b6ab0(&t1);
+            BSPathingLocation_dtor_b6ab0(&copyLocation);
         }
         {
             char* b = (char*)self->unk00;

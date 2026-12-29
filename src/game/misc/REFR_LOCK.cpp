@@ -103,17 +103,17 @@ unsigned char REFR_LOCK::SetLocked(char on /* src: GUESS (medium) (nonzero means
 // sub_140180dc0  name: REFR_LOCK::NumericValueToEnum  // src: FO4_PDB (?NumericValueToEnum@REFR_LOCK@@SA?AW4LOCK_LEVEL@@H@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.9, 2.4 above the next one)
 // Classifies a value into bucket 0..5 against five global integer thresholds.
 // static
-unsigned int REFR_LOCK::NumericValueToEnum(int a1) {
+unsigned int REFR_LOCK::NumericValueToEnum(int lockLevel /* src: GUESS (medium) */) {
     SKD_FN(140180dc0);
-    if (a1 <= iLockLevelMaxVeryEasy)
+    if (lockLevel <= iLockLevelMaxVeryEasy)
         return 0;
-    if (a1 <= iLockLevelMaxEasy)
+    if (lockLevel <= iLockLevelMaxEasy)
         return 1;
-    if (a1 <= iLockLevelMaxAverage)
+    if (lockLevel <= iLockLevelMaxAverage)
         return 2;
-    if (a1 <= iLockLevelMaxHard)
+    if (lockLevel <= iLockLevelMaxHard)
         return 3;
-    if (a1 <= iLockLevelMaxVeryHard)
+    if (lockLevel <= iLockLevelMaxVeryHard)
         return 4;
     return 5;
 }

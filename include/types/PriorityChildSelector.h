@@ -9,5 +9,5 @@
 struct CombatBehaviorTreeNodeObjectBase;  // classhdr: method type
 struct PriorityChildSelector {
     SKD_METHOD unsigned int SelectChild(void* list__p, unsigned int startIndex /* src: GUESS (medium) */); // sub_14086fb00
-    static SKD_METHOD bool Validate(CombatBehaviorTreeNodeObjectBase* a1 /* src: GUESS (low) */); // sub_14086fb70
+    static SKD_METHOD bool Validate(CombatBehaviorTreeNodeObjectBase* selectorNode /* src: GUESS (low) */); // sub_14086fb70
 };

@@ -52,7 +52,7 @@ struct CraftingSubMenus__SmithingMenu : public CraftingSubMenus__CraftingSubMenu
     InventoryEntryData* inventoryEntryData;   // 160  // src: GUESS (confidence: medium) +0x160 (old: unk160)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CraftingSubMenus__SmithingMenu* SmithingMenu(long long* a2, long long a3, void** a4); // sub_14091b680
+    SKD_METHOD CraftingSubMenus__SmithingMenu* SmithingMenu(long long* initArgs /* src: GUESS (low) */, long long benchObject /* src: GUESS (low) */, void** refHolder /* src: GUESS (low) */); // sub_14091b680
     SKD_METHOD void* Destruct_14091c630();              // sub_14091c630
     SKD_METHOD CraftingSubMenus__SmithingMenu* Destruct_14091daa0(unsigned char flags /* src: GUESS (medium) */); // sub_14091daa0
     SKD_METHOD __int64 RegisterUICallbacks(void* obj /* src: GUESS (medium) */); // sub_14091e420

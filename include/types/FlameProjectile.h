@@ -282,7 +282,7 @@ struct FlameProjectile : public Projectile {
     SKD_METHOD void* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1407eb510
     SKD_METHOD FlameProjectile* Construct_1407ea1a0();  // sub_1407ea1a0
     static SKD_METHOD float FindFlameConeAngle(void* self__p); // sub_1407eaff0
-    SKD_METHOD long long AddImpact_1407eb270(TESObjectREFR* reference, int* a3, int* a4, long long a5, unsigned a6, bool a7); // sub_1407eb270
+    SKD_METHOD long long AddImpact_1407eb270(TESObjectREFR* reference, int* targetLoc /* src: GUESS (medium) */, int* velocity /* src: GUESS (medium) */, long long collidable /* src: GUESS (medium) */, unsigned a6, bool a7); // sub_1407eb270
 };
 
 static_assert(sizeof(FlameProjectile) == 0x1E8, "FlameProjectile layout");

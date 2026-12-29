@@ -61,6 +61,7 @@ __forceinline void releaseRef(char* obj /* src: GUESS (medium) */) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140799de0(Struct_140799de0_list* container /* src: GUESS (low) */, int typeId /* src: GUESS (medium) */, Struct_140799de0_entryList* entries /* src: GUESS (low) */) {
     Struct_140799de0_list* list = container;  // src: GUESS (medium) refcounted array, count at +0x10
     Struct_140799de0_entryList* entryList = entries;  // src: GUESS (medium) 0x40-byte records, count at +0x10
@@ -105,12 +106,12 @@ extern "C" char sub_140799de0(Struct_140799de0_list* container /* src: GUESS (lo
     if (cur) {
         unsigned int cnt = entryList->unk10;  // src: GUESS (medium)
         if (cnt) {
-            u64 n2 = cnt;  // src: GUESS (medium)
+            u64 remaining = cnt;  // src: GUESS (medium)
             do {
                 BSPathingLocation_dtor_b6ab0(cur);
                 cur += 0x40;
-                --n2;
-            } while (n2);
+                --remaining;
+            } while (remaining);
         }
         entryList->unk10 = 0;
     }

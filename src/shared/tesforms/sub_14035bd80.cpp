@@ -24,33 +24,34 @@ extern "C" void* DAT_1431dfb70;
 extern "C" unsigned DAT_14369a278;
 extern "C" char str_14183e5d8[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_14035bd80(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, int* auiOffset /* name src: FO4_PDB */) {
-    unsigned v16 = 0;
-    char result = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &v16);
+    unsigned openFlag = 0;
+    char result = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &openFlag);
     if (!result)
         return result;
     if (apRefObject) {
-        unsigned char v11 = TESObjectREFR_GetAction(apRefObject, 8);
-        if (v16)
+        unsigned char wasOpen = TESObjectREFR_GetAction(apRefObject, 8);
+        if (openFlag)
             sub_1402e7a40(apRefObject, 8);
         else
             TESObjectREFR_ClearAction(apRefObject, 8);
-        unsigned char v12 = TESObjectREFR_GetAction(apRefObject, 8);
+        unsigned char isOpen = TESObjectREFR_GetAction(apRefObject, 8);
         BaseExtraList_RemoveExtraByType_0x41((char*)apRefObject + 0x70);
         ExtraDataList_RemoveLastFinishedSequence((char*)apRefObject + 0x70);
-        if (v11 != v12) {
-            char v14 = BGSSaveLoadGame_GetChange(pSaveLoadGame, (char*)apRefObject, 0x400000);
+        if (wasOpen != isOpen) {
+            char hasChange = BGSSaveLoadGame_GetChange(pSaveLoadGame, (char*)apRefObject, 0x400000);
             TESObjectREFR* obj = apRefObject;
-            if (v14)
+            if (hasChange)
                 obj->RemoveChange(0x400000);
             else
                 obj->AddChange(0x400000);
         }
-        BGSOpenCloseForm_SetOpenState(apRefObject, v12, 1);
+        BGSOpenCloseForm_SetOpenState(apRefObject, isOpen, 1);
     }
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
     if (tls->unk600) {
-        ConsoleLog_PrintLine(g_pConsoleLog, str_SetDefaultOpenF, v16);
+        ConsoleLog_PrintLine(g_pConsoleLog, str_SetDefaultOpenF, openFlag);
     }
     return 1;
 }

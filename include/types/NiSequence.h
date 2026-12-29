@@ -100,7 +100,7 @@ struct NiSequence : public NiObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct();                         // sub_140f87200
     SKD_METHOD void* Construct(const char* name /* src: GUESS (medium) */, unsigned int value /* src: GUESS (low) */, short shortValue /* src: GUESS (low) */);           // sub_140f87640
-    SKD_METHOD NiSequence* DeletingDtor(unsigned int a2);       // sub_140f87c90
+    SKD_METHOD NiSequence* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140f87c90
     static SKD_METHOD void CreateFromKFFile(const char* path /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */, volatile signed __int32** refHandle /* src: GUESS (medium) */, long long ctx /* src: GUESS (low) */); // sub_140f87430
     static SKD_METHOD void CreateFromKFFile_140f874e0(NiStream* self /* src: GUESS (high) */, unsigned int idx /* src: GUESS (high) */, void* outPtr__p, const char* newName /* src: GUESS (high) */); // sub_140f874e0
     SKD_METHOD void* AddNameControllerPair();           // sub_140f878d0

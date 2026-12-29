@@ -297,6 +297,7 @@ bool NiCapsuleBV::CapsuleSphereTestIntersect(float scale /* src: GUESS (medium) 
 }
 
 // sub_140f38ca0  name: NiCapsuleBV::CapsuleCapsuleTestIntersect  // src: FO4_PDB (NiCapsuleBV::CapsuleCapsuleTestIntersect, obj order: same position between paired neighbours, sim 0.79)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f38ca0: delta-vs-constant check selects one of two helpers; returns (r_a+r_b)^2 >= helper result.
 // static
 bool NiCapsuleBV::CapsuleCapsuleTestIntersect(float scale /* src: GUESS (low) */, NiCapsuleBV* capA /* src: GUESS (medium) */, float* posA /* src: GUESS (low) */, NiCapsuleBV* capB /* src: GUESS (medium) */, float* posB /* src: GUESS (low) */) {
@@ -306,8 +307,8 @@ bool NiCapsuleBV::CapsuleCapsuleTestIntersect(float scale /* src: GUESS (low) */
     float dz = posB[2] - posA[2];  // src: GUESS (medium)
     float limit;  // src: GUESS (low)
     if (dx == NiPoint3_ZERO && dy == g_HighProcessData_ctor_float && dz == g_HighProcessData_ctor_float_2) {
-        float t0, t1;  // src: GUESS (high) (where the closest points lie on the two axes; retail keeps them in the home of posB and a local, both unused here)
-        limit = NiSqrDistance_Compute_46c30(&capA->capsuleOrigin.x, &capB->capsuleOrigin.x, &t0, &t1);
+        float segParamA, t1;  // src: GUESS (high) (where the closest points lie on the two axes; retail keeps them in the home of posB and a local, both unused here)
+        limit = NiSqrDistance_Compute_46c30(&capA->capsuleOrigin.x, &capB->capsuleOrigin.x, &segParamA, &t1);
     } else {
         Blk b;
         // unk24..unk38 of capB are copied into the helper block
@@ -327,40 +328,41 @@ bool NiCapsuleBV::CapsuleCapsuleTestIntersect(float scale /* src: GUESS (low) */
 }
 
 // sub_140f39b40  name: NiCapsuleBV::CalculateCapsule  // src: FO4_PDB (order: between 140f39350 and 140f39bf0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 167, here 173)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f39b40: compute base + dir*(t1-t0) at +0x24 and dir*2*(t0-t1) at +0x30
 void NiCapsuleBV::CalculateCapsule() {
     SKD_FN(140f39b40);
-    Obj* a1 = (Obj*)this;
-    float x0 = a1->dir.x;
-    a1->outA.x = x0;
-    a1->outA.y = a1->dir.y;
-    a1->outA.z = a1->dir.z;
+    Obj* capsuleSelf = (Obj*)this;
+    float dirX = capsuleSelf->dir.x;
+    capsuleSelf->outA.x = dirX;
+    capsuleSelf->outA.y = capsuleSelf->dir.y;
+    capsuleSelf->outA.z = capsuleSelf->dir.z;
     _ReadWriteBarrier();
 
-    float d1 = a1->t1 - a1->t0;
-    float ax = x0 * d1;
-    float ay = d1 * a1->outA.y;
-    float az = d1 * a1->outA.z;
-    a1->outA.y = ay;
-    a1->outA.x = ax;
-    a1->outA.z = az;
+    float timeSpanA = capsuleSelf->t1 - capsuleSelf->t0;
+    float ax = dirX * timeSpanA;
+    float ay = timeSpanA * capsuleSelf->outA.y;
+    float az = timeSpanA * capsuleSelf->outA.z;
+    capsuleSelf->outA.y = ay;
+    capsuleSelf->outA.x = ax;
+    capsuleSelf->outA.z = az;
     _ReadWriteBarrier();
 
-    a1->outA.x = ax + a1->base.x;
-    a1->outA.y = a1->base.y + a1->outA.y;
-    a1->outA.z = a1->base.z + a1->outA.z;
+    capsuleSelf->outA.x = ax + capsuleSelf->base.x;
+    capsuleSelf->outA.y = capsuleSelf->base.y + capsuleSelf->outA.y;
+    capsuleSelf->outA.z = capsuleSelf->base.z + capsuleSelf->outA.z;
     _ReadWriteBarrier();
 
-    float x1 = a1->dir.x;
-    a1->outB.x = x1;
-    a1->outB.y = a1->dir.y;
-    a1->outB.z = a1->dir.z;
+    float dirXCopy = capsuleSelf->dir.x;
+    capsuleSelf->outB.x = dirXCopy;
+    capsuleSelf->outB.y = capsuleSelf->dir.y;
+    capsuleSelf->outB.z = capsuleSelf->dir.z;
     _ReadWriteBarrier();
 
-    float d2 = (a1->t0 - a1->t1) * 2.0f;
-    a1->outB.x = x1 * d2;
-    float by = d2 * a1->outB.y;
-    float bz = d2 * a1->outB.z;
-    a1->outB.y = by;
-    a1->outB.z = bz;
+    float timeSpanB = (capsuleSelf->t0 - capsuleSelf->t1) * 2.0f;
+    capsuleSelf->outB.x = dirXCopy * timeSpanB;
+    float by = timeSpanB * capsuleSelf->outB.y;
+    float bz = timeSpanB * capsuleSelf->outB.z;
+    capsuleSelf->outB.y = by;
+    capsuleSelf->outB.z = bz;
 }

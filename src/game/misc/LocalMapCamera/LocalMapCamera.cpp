@@ -84,6 +84,7 @@ static_assert(sizeof(Struct_140248130_self) == 0x58, "Struct_140248130_self layo
 }
 
 // sub_140247d20  name: LocalMapCamera::Ctor  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140247d20: LocalMapCamera constructor (0x68 bytes; TESCamera base built by sub_140558c80).
 // Sets the two bounds triples (+0x38 / +0x44) from DAT_14331c458..460, creates the NiCamera (+0x58, 0x188 bytes,
 // sub_140eef9a0) and the camera root node (+0x20, 0x128 bytes, sub_140ee1940(mem, 1)), attaches the camera to the
@@ -91,11 +92,11 @@ static_assert(sizeof(Struct_140248130_self) == 0x58, "Struct_140248130_self layo
 // (sub_140ee0930 with a zeroed 8-byte update record) and installs a LocalMapCamera::DefaultState (0x48 bytes,
 // vtable 0x1418064d0) as the current state (+0x50, sub_140558f90).
 //
-// Rotation, from the retail shuffles at +0x1a3..+0x222 ({r0, r1} = lanes 0 / 1 of sub_1415a8050's result):
-//   [rsp+0x28] = {0, r0, r1, 0}      -> root+0x48   (movss xmm2 = r0 into lane 1, xmm5 = r1 into lane 2)
-//   [rsp+0x38] = {r1, -r0, -1, 0}    -> root+0x58   (xmm3 = -1.0 from 0x1417e2820 into lane 2, r1 lane 0, -r0 lane 1)
+// Rotation, from the retail shuffles at +0x1a3..+0x222 ({rotPrimary, rotSecondary} = lanes 0 / 1 of sub_1415a8050's result):
+//   [rsp+0x28] = {0, rotPrimary, rotSecondary, 0}      -> root+0x48   (movss xmm2 = rotPrimary into lane 1, xmm5 = rotSecondary into lane 2)
+//   [rsp+0x38] = {rotSecondary, -rotPrimary, -1, 0}    -> root+0x58   (xmm3 = -1.0 from 0x1417e2820 into lane 2, rotSecondary lane 0, -rotPrimary lane 1)
 //   [rsp+0x48] = 0                   -> root+0x68
-// i.e. rows (0, r0, r1) (0, r1, -r0) (-1, 0, 0). (The kit draft had (r1, r0, 0)(-r0, r1, 0)(0, 0, -1): wrong.)
+// i.e. rows (0, rotPrimary, rotSecondary) (0, rotSecondary, -rotPrimary) (-1, 0, 0). (The kit draft had (rotSecondary, rotPrimary, 0)(-rotPrimary, rotSecondary, 0)(0, 0, -1): wrong.)
 LocalMapCamera* LocalMapCamera::Ctor() {
     SKD_FN(140247d20);
     TESCamera_ctor((char*)this);
@@ -123,16 +124,16 @@ LocalMapCamera* LocalMapCamera::Ctor() {
     ((void (*)(char*, char*, bool))(*(const NiNode_vtbl**)root)->AttachChild)((char*)root, (char*)this->camera, true);
 
     __m128 sc = sincosf_a8050(this->zRotation);  // src: GUESS (medium)
-    float r0 = _mm_cvtss_f32(sc);
-    float r1 = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
+    float rotPrimary = _mm_cvtss_f32(sc);
+    float rotSecondary = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
     root = this->cameraRoot;
     float* rot = (float*)&root->local;  // src: GUESS (medium)
     rot[0] = 0.0f;
-    rot[1] = r0;
-    rot[2] = r1;
+    rot[1] = rotPrimary;
+    rot[2] = rotSecondary;
     rot[3] = 0.0f;
-    rot[4] = r1;
-    rot[5] = -r0;
+    rot[4] = rotSecondary;
+    rot[5] = -rotPrimary;
     rot[6] = -1.0f;
     rot[7] = 0.0f;
     rot[8] = 0.0f;

@@ -22,7 +22,7 @@ extern "C" char DAT_143258ec4;
 
 extern "C" char sub_140358320(SCRIPT_PARAMETER* self, /* src: GUESS (medium) passed as first arg to Script::ParseParameters */
                               char* data, /* src: GUESS (medium) passed as second arg to Script::ParseParameters */
-                              TESObjectREFR* reference, TESObjectREFR* a4, Script* script, ScriptLocals* scriptLocals, double* unusedArg /* src: GUESS (low) */, uint32_t* a8) {
+                              TESObjectREFR* reference, TESObjectREFR* altRef /* src: GUESS (medium) */, Script* script, ScriptLocals* scriptLocals, double* unusedArg /* src: GUESS (low) */, uint32_t* offsetOut /* src: GUESS (medium) */) {
     unsigned flags = 0;  // src: GUESS (medium) builds the flag mask passed to sub_140cefaa0
     // retail: ONE record of nine ints at rsp+0x88 .. +0xa8 (Hex-Rays v11 .. v19); sub_140344ca0 fills it through &v11
     int rec[9] = {1, 1, 0, 0, 0, 0, 0, 1, 0};
@@ -37,7 +37,7 @@ extern "C" char sub_140358320(SCRIPT_PARAMETER* self, /* src: GUESS (medium) pas
     int& tabs = rec[8];
     // retail +0x19..+0x65: NINE output pointers (stack slots 3..11), not &v11 alone (the callee wrote the other eight
     // through stack garbage); order by address: rec[0], rec[1], rec[5], rec[2], rec[3], rec[4], rec[7], rec[8], rec[6]
-    char parsed = Script_ParseParameters((char*)self, data, a8, (long long)reference, (long long)a4, script, (long long)scriptLocals, &rec[0], &rec[1], &rec[5], &rec[2],  // src: GUESS (low)
+    char parsed = Script_ParseParameters((char*)self, data, offsetOut, (long long)reference, (long long)altRef, script, (long long)scriptLocals, &rec[0], &rec[1], &rec[5], &rec[2],  // src: GUESS (low)
                                          &rec[3], &rec[4], &rec[7], &rec[8], &rec[6]);
     if (parsed) {
         if (movement)

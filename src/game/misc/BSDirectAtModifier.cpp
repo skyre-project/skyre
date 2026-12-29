@@ -278,6 +278,7 @@ void BSDirectAtModifier::Update(void** context /* name src: FO4_PDB */, float ti
 }
 
 // sub_140bb6830  name: BSDirectAtModifier::modify  // src: LE_MAP (?modify@BSDirectAtModifier@@UAEXABVhkbContext@@AAVhkbGeneratorOutput@@@Z, matched by vtable slot 0x17 of BSDirectAtModifier)
+// locals: src: GUESS (confidence: low) (named from their use)
 void* BSDirectAtModifier::modify(__int64* ctx /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */) {
     SKD_FN(140bb6830);
     Struct_140bb6830_result* tlsData = (Struct_140bb6830_result*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
@@ -288,10 +289,10 @@ void* BSDirectAtModifier::modify(__int64* ctx /* src: GUESS (low) */, __int64 ex
         traceCursor->unk08 = tsc;
         tlsData->unk08 = (unsigned long long)&traceCursor->unk10;
     }
-    __int64 field88 = *(__int64*)&((hkbCharacter*)(*ctx))->worldFromModel;  // src: GUESS (low)
+    __int64 worldTransform = *(__int64*)&((hkbCharacter*)(*ctx))->worldFromModel;  // src: GUESS (low)
     __int64 field50Ptr = ((Struct_140bb6830_x50*)(*(__int64*)&((hkbCharacter*)(*ctx))->setup))->unk20;  // src: GUESS (low)
     __int64 ctxResult = hkbContext_getWorldUpWS(ctx);  // src: GUESS (low)
-    BSDirectAtModifierUtils_modifyInternal((long long)this, field50Ptr, field88, ctxResult, extra);
+    BSDirectAtModifierUtils_modifyInternal((long long)this, field50Ptr, worldTransform, ctxResult, extra);
     Struct_140bb6830_result* result = (Struct_140bb6830_result*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140bb6830_traceCursor2* traceCursor2 = (Struct_140bb6830_traceCursor2*)result->unk08;  // src: GUESS (medium)
     if ((unsigned __int64)traceCursor2 < result->unk18) {

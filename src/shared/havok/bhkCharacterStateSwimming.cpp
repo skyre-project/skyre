@@ -60,10 +60,10 @@ void bhkCharacterStateSwimming::Update(bhkCharacterController* controller /* src
     SKD_FN(1410c88b0);
     bhkCharacterState* characterState = (bhkCharacterState*)this;  // src: GUESS (confidence: low) (read off the code: a1 -> bhkCharacterState)
     (void)characterState;
-    __m128 v2 = _mm_loadu_ps((const float*)&controller->velocityMod);
+    __m128 modVec = _mm_loadu_ps((const float*)&controller->velocityMod);
     __m128* outVelocity = (__m128*)&controller->outVelocity;
     __m128 forward = _mm_loadu_ps((const float*)&controller->forwardVec);
-    __m128 velocityZ = _mm_shuffle_ps(v2, v2, 0xAA);
+    __m128 velocityZ = _mm_shuffle_ps(modVec, modVec, 0xAA);
     __m128 gZero = bhkCharacterController_UpVecSC;
 
     StackParam sp;
@@ -74,8 +74,8 @@ void bhkCharacterStateSwimming::Update(bhkCharacterController* controller /* src
     sp.v80 = _mm_loadu_ps(&((Struct_1410c88b0_a2*)controller)->unk1C0);
     sp.f94 = 100.0f;
     sp.v70 = _mm_unpacklo_ps(
-        _mm_unpacklo_ps(_mm_shuffle_ps(v2, v2, 0x55), _mm_shuffle_ps(velocityZ, velocityZ, 0x00)),
-        _mm_unpacklo_ps(_mm_shuffle_ps(v2, v2, 0x00), _mm_setzero_ps()));
+        _mm_unpacklo_ps(_mm_shuffle_ps(modVec, modVec, 0x55), _mm_shuffle_ps(velocityZ, velocityZ, 0x00)),
+        _mm_unpacklo_ps(_mm_shuffle_ps(modVec, modVec, 0x00), _mm_setzero_ps()));
 
     if ((controller->flags >> 8) & 1)
         sp.v50 = _mm_loadu_ps((const float*)&controller->supportNorm);
@@ -93,8 +93,8 @@ void bhkCharacterStateSwimming::Update(bhkCharacterController* controller /* src
         surfaceOffset = surfaceOffset + (controller->actorHeight * 0.5f) * swimFloatHeight;
 
     bhkWorld* world = controller->GetWorldImpl();
-    Opaque_1410c88b0_p11* p11 = (Opaque_1410c88b0_p11*)bhkWorld_GetGravity(world);
-    __m128 velocityIn = _mm_loadu_ps((const float*)p11);
+    Opaque_1410c88b0_p11* gravityPtr = (Opaque_1410c88b0_p11*)bhkWorld_GetGravity(world);
+    __m128 velocityIn = _mm_loadu_ps((const float*)gravityPtr);
 
     if (0.5f > controller->swimFloatHeight) {
         float waterHeight = controller->waterHeight;
@@ -103,15 +103,15 @@ void bhkCharacterStateSwimming::Update(bhkCharacterController* controller /* src
         if (controller->wantState == 1 && ((controller->flags >> 10) & 1) != 0) {
             bhkCharacterController_SwitchState(controller);
         } else if (surfaceOffset < waterHeight - kFloat_0p142875) {
-            __m128 f88 = _mm_set_ss(-controller->stepInfo.unk08);
-            __m128 f248 = _mm_set_ss(controller->gravity);
-            __m128 prod = _mm_mul_ps(_mm_shuffle_ps(f248, f248, 0), velocityIn);
-            prod = _mm_mul_ps(prod, _mm_shuffle_ps(f88, f88, 0));
+            __m128 negStepDt = _mm_set_ss(-controller->stepInfo.unk08);
+            __m128 gravityScalar = _mm_set_ss(controller->gravity);
+            __m128 prod = _mm_mul_ps(_mm_shuffle_ps(gravityScalar, gravityScalar, 0), velocityIn);
+            prod = _mm_mul_ps(prod, _mm_shuffle_ps(negStepDt, negStepDt, 0));
             _mm_storeu_ps((float*)outVelocity, _mm_add_ps(prod, _mm_loadu_ps((const float*)outVelocity)));
         }
     } else {
         uint32_t flags = controller->flags;
-        __m128 v16;
+        __m128 gravityVec;
         if (((flags >> 23) & 1) == 0) {
             flags |= 0x400u;
             bool isOne = (controller->wantState == 1);
@@ -122,20 +122,20 @@ void bhkCharacterStateSwimming::Update(bhkCharacterController* controller /* src
             }
             if (((Struct_1410c88b0_v3*)outVelocity)->unk08 > 0.0f)
                 *(uint32_t*)&controller->outVelocity.unk08 = 0;
-            v16 = _mm_set_ss(controller->gravity);
+            gravityVec = _mm_set_ss(controller->gravity);
         } else {
             if ((int32_t)flags < 0 && ((Struct_1410c88b0_v3*)outVelocity)->unk08 < 0.0f) {
                 *(uint32_t*)&controller->outVelocity.unk08 = 0;
                 goto done;
             }
-            float f248 = controller->gravity;
-            if (f248 == 1.0f || (flags & 0x300) != 0)
+            float gravityScalar = controller->gravity;
+            if (gravityScalar == 1.0f || (flags & 0x300) != 0)
                 goto done;
-            v16 = _mm_set_ss(f248);
+            gravityVec = _mm_set_ss(gravityScalar);
         }
-        __m128 f88 = _mm_set_ss(controller->stepInfo.unk08);
-        __m128 prod = _mm_mul_ps(_mm_shuffle_ps(v16, v16, 0), velocityIn);
-        prod = _mm_mul_ps(prod, _mm_shuffle_ps(f88, f88, 0));
+        __m128 negStepDt = _mm_set_ss(controller->stepInfo.unk08);
+        __m128 prod = _mm_mul_ps(_mm_shuffle_ps(gravityVec, gravityVec, 0), velocityIn);
+        prod = _mm_mul_ps(prod, _mm_shuffle_ps(negStepDt, negStepDt, 0));
         _mm_storeu_ps((float*)outVelocity, _mm_add_ps(prod, _mm_loadu_ps((const float*)outVelocity)));
     }
 

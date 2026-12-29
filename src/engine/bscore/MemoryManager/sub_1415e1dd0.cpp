@@ -26,32 +26,33 @@ extern "C" void* DAT_14369ae38;
 extern "C" void* DAT_14369ae20;
 extern "C" void* DAT_14369ae28;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1415e1dd0() {
     g_MemoryManager_InitFunctorNodes_flag = 1;
     g_MemoryManager_InitFunctorNodes_flag_2 = 1;
-    Opaque_1415bb9b0_lastPtrA* n1;  // src: GUESS (low) (first function node, tag 0x11)
-    void* np1;  // src: GUESS (medium) (node pointer, n1 + 0x10)
+    Opaque_1415bb9b0_lastPtrA* firstNode;  // src: GUESS (low) (first function node, tag 0x11)
+    void* firstPayload;  // src: GUESS (medium) (node pointer, firstNode + 0x10)
     {
         FnObj f((void*)sub_1415e1db0);  // src: GUESS (high) (wrapper for sub_1415e1db0)
-        n1 = (Opaque_1415bb9b0_lastPtrA*)MakeNode(f, 0x11);
-        np1 = ((Struct_1415e1dd0_n1*)n1)->unk10;
+        firstNode = (Opaque_1415bb9b0_lastPtrA*)MakeNode(f, 0x11);
+        firstPayload = ((Struct_1415e1dd0_n1*)firstNode)->unk10;
     }
     // publish the new node and release the previous one, if any
-    g_MemoryManager_Shutdown_bb9b0_ptr_5 = np1;
+    g_MemoryManager_Shutdown_bb9b0_ptr_5 = firstPayload;
     void* old = g_MemoryManager_Shutdown_bb9b0_ptr_6;  // src: GUESS (high) (previous node in the first slot)
-    g_MemoryManager_Shutdown_bb9b0_ptr_6 = n1;
+    g_MemoryManager_Shutdown_bb9b0_ptr_6 = firstNode;
     if (old) SharedPtrControlBlock_Decref(old);
-    Opaque_1415bb9b0_lastPtrB* n2;  // src: GUESS (low) (second function node, tag 0x12)
-    void* np2;  // src: GUESS (medium) (node pointer, n2 + 0x10)
+    Opaque_1415bb9b0_lastPtrB* secondNode;  // src: GUESS (low) (second function node, tag 0x12)
+    void* secondPayload;  // src: GUESS (medium) (node pointer, secondNode + 0x10)
     {
         FnObj f((void*)sub_1415e1d90);  // src: GUESS (high) (wrapper for sub_1415e1d90)
-        n2 = (Opaque_1415bb9b0_lastPtrB*)MakeNode(f, 0x12);
-        np2 = ((Struct_1415e1dd0_n1*)n2)->unk10;
+        secondNode = (Opaque_1415bb9b0_lastPtrB*)MakeNode(f, 0x12);
+        secondPayload = ((Struct_1415e1dd0_n1*)secondNode)->unk10;
     }
     // same swap-and-release for the second slot
-    g_MemoryManager_Shutdown_bb9b0_ptr_3 = np2;
+    g_MemoryManager_Shutdown_bb9b0_ptr_3 = secondPayload;
     old = g_MemoryManager_Shutdown_bb9b0_ptr_4;
-    g_MemoryManager_Shutdown_bb9b0_ptr_4 = n2;
+    g_MemoryManager_Shutdown_bb9b0_ptr_4 = secondNode;
     if (old) SharedPtrControlBlock_Decref(old);
     sub_1415c1c10(0x22);
     sub_1415c1c10(0x24);

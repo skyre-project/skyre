@@ -22,7 +22,7 @@ struct TESRegionPointList {
     SKD_METHOD float* GetNearestPoint(float* target /* src: GUESS (medium) */); // sub_14025b1d0
     SKD_METHOD char SegmentIntersects(void* ctxA__p, void* ctxB__p); // sub_14025b250
     SKD_METHOD float CalcDistanceToPoint(float* point /* src: GUESS (medium) */); // sub_14025b2d0
-    SKD_METHOD float* Find(float* a2, float a3);        // sub_14025a430
+    SKD_METHOD float* Find(float* needle /* src: GUESS (medium) */, float tolerance /* src: GUESS (medium) */);        // sub_14025a430
     SKD_METHOD float GetMinX();                         // sub_14025a500
     SKD_METHOD float GetMaxX();                         // sub_14025a550
     SKD_METHOD float GetMinY();                         // sub_14025a5a0

@@ -142,6 +142,7 @@ void BGSProcedureUseWeapon::InitActorLocation(Struct_1404916f0* target /* src: G
 }
 
 // sub_140491770  name: BGSProcedureUseWeapon::Process  // src: LE_MAP (?Process@BGSProcedureUseWeapon@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0xc of BGSProcedureUseWeapon)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140491770: process or queue action on object slot +0x08/+0x18
 void BGSProcedureUseWeapon::Process(long long* actionData /* src: GUESS (low) */) {
     SKD_FN(140491770);
@@ -185,9 +186,9 @@ void BGSProcedureUseWeapon::Process(long long* actionData /* src: GUESS (low) */
             if (fac) {
                 newObj = ((long long (*)(unsigned long long))(*(const AutoRegisterCreator_vtbl**)fac)->Create)(fac);
             }
-            BGSAIWorldLocationRefRadius* arg2 = (BGSAIWorldLocationRefRadius*)slot->unk08;  // src: GUESS (low) (object passed to init)
+            BGSAIWorldLocationRefRadius* refRadiusLoc = (BGSAIWorldLocationRefRadius*)slot->unk08;  // src: GUESS (low) (object passed to init)
             *(long long*)&slot->unk18 = newObj;
-            BGSProcedureTravelExecState_Init((void*)newObj, arg2);
+            BGSProcedureTravelExecState_Init((void*)newObj, refRadiusLoc);
             rcx = (long long)slot->unk18;
             if (!rcx)
                 return;

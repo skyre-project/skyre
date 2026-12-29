@@ -107,11 +107,11 @@ extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 
 // sub_1405c2ac0  name: RefAttachTechniqueInput::~RefAttachTechniqueInput  // src: COMMONLIB (vtable slot 0x0: ~RefAttachTechniqueInput() override)
 // sub_1405c2ac0: calls sub_140eb1100(this+0x40), sub_140fe0170(this), and if (flags&1) sub_1415a743c(this,0x48); returns this.
-RefAttachTechniqueInput* RefAttachTechniqueInput::DeletingDtor(unsigned int a2) {
+RefAttachTechniqueInput* RefAttachTechniqueInput::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1405c2ac0);
     BSFixedString_Release(&this->nodeName);
     this->Destruct_140fe0170();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x48);
     return this;
 }

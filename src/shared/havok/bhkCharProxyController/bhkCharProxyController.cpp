@@ -552,6 +552,7 @@ bhkCharProxyController* bhkCharProxyController::Construct_141097260(bhkCharProxy
 }
 
 // sub_1410980a0  name: bhkCharProxyController::contactPointAddedCallback  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x2 of hkpCharacterProxyListener; Havok's name for it; CommonLib: ContactPointAddedCallback)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410980a0: tag-matched counter update, then vcall(+0x38) with scaled float[4] vector.
 long long bhkCharProxyController::contactPointAddedCallback(hkpCharacterProxy* proxy /* src: GUESS (high) */, char* eventData /* src: GUESS (low) */) {
     SKD_FN(1410980a0);
@@ -565,12 +566,12 @@ long long bhkCharProxyController::contactPointAddedCallback(hkpCharacterProxy* p
             if (this->stopsOnContact) {
                 char* obj = (char*)((Struct_1410980a0_this*)this)->unk10;  // src: GUESS (medium): embedded listener interface
                 char* vt = *(char**)obj;  // src: GUESS (medium): vtable of embedded interface
-                float v7[4];  // src: GUESS (medium): scaled direction vector passed to slot +0x38
-                v7[0] = NiPoint3_ZERO * kFloat_0p0142875;
-                v7[2] = g_HighProcessData_ctor_float_2 * kFloat_0p0142875;
-                v7[1] = g_HighProcessData_ctor_float * kFloat_0p0142875;
-                v7[3] = 0.0f;
-                return ((long long (*)(void*, float*))(*(const bhkCharacterController_vtbl**)obj)->SetLinearVelocityImpl)(obj, v7);  // class: GUESS (confidence: medium) (read, not recorded)
+                float scaledVel[4];  // src: GUESS (medium): scaled direction vector passed to slot +0x38
+                scaledVel[0] = NiPoint3_ZERO * kFloat_0p0142875;
+                scaledVel[2] = g_HighProcessData_ctor_float_2 * kFloat_0p0142875;
+                scaledVel[1] = g_HighProcessData_ctor_float * kFloat_0p0142875;
+                scaledVel[3] = 0.0f;
+                return ((long long (*)(void*, float*))(*(const bhkCharacterController_vtbl**)obj)->SetLinearVelocityImpl)(obj, scaledVel);  // class: GUESS (confidence: medium) (read, not recorded)
             }
         }
     }
@@ -1080,14 +1081,14 @@ unsigned int bhkCharProxyController::CheckPenetrationImpl() {
 }
 
 // sub_141099420  name: bhkCharProxyController::~bhkCharProxyController  // src: COMMONLIB (vtable slot 0x0: ~bhkCharProxyController() override)
-// sub_141099420: flag-gated init/teardown dispatch on a2 bits 0 and 2; returns a1.
-bhkCharProxyController* bhkCharProxyController::DeletingDtor(unsigned int a2) {
+// sub_141099420: flag-gated init/teardown dispatch on deleteFlags bits 0 and 2; returns a1.
+bhkCharProxyController* bhkCharProxyController::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(141099420);
     try {
         this->Destruct();
-        if ((a2 & 1) == 0)
+        if ((deleteFlags & 1) == 0)
             return this;
-        if ((a2 & 4) != 0) {
+        if ((deleteFlags & 4) != 0) {
             crt_global_delete(this, 0x5b0);
             return this;
         }
@@ -1101,14 +1102,15 @@ bhkCharProxyController* bhkCharProxyController::DeletingDtor(unsigned int a2) {
 }
 
 // sub_141098140  name: bhkCharProxyController::contactPointRemovedCallback  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x3 of hkpCharacterProxyListener; Havok's name for it; CommonLib: ContactPointRemovedCallback)
-// sub_141098140: decrements counter at +0x324 when event/node at *(a3+0x30)+0x2C has type 0x1E and matching high word
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_141098140: decrements counter at +0x324 when event/node at *(eventNode+0x30)+0x2C has type 0x1E and matching high word
 void bhkCharProxyController::contactPointRemovedCallback_141098140(hkpCharacterProxy* proxy, void* a3__p) {
     SKD_FN(141098140);
-    Struct_141098140_a3* a3 = (Struct_141098140_a3*)a3__p;
+    Struct_141098140_a3* eventNode = (Struct_141098140_a3*)a3__p;
     (void)((void*)proxy);
     uint32_t count = (this->charContactCount);
     if (count) {
-        Struct_141098140_p* p = a3->unk30;
+        Struct_141098140_p* p = eventNode->unk30;
         uint32_t val = p->unk2C;
         if ((uint8_t)(val & 0x7F) == 0x1E) {
             uint32_t filter = this->contactFilterGroup;

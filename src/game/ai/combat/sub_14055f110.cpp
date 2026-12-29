@@ -23,13 +23,14 @@ static_assert(sizeof(Struct_14055f110_self) == 0x10, "Struct_14055f110_self layo
 extern "C" int crt_memmove_s_0c1d0(void* dst, unsigned long long dstSz, const void* src, unsigned long long srcSz);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSz, const void* src, unsigned long long srcSz);  // 14010c240: memcpy_s-style
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" Struct_14055f110* sub_14055f110(Struct_14055f110_self* self /* src: GUESS (high) */, Struct_14055f110* out /* src: GUESS (high) */, unsigned n /* src: GUESS (medium) */) {
     // align4(n) + used
     unsigned newUsed = ((n + 3) & ~3u) + self->unk0C;  // src: GUESS (high)
     if (newUsed > self->unk08) {
         Opaque_14055f110_old* old = (Opaque_14055f110_old*)(self->unk00);  // src: GUESS (high)
-        unsigned c2 = newUsed * 2;  // src: GUESS (medium)
-        u64 cap = (0x10 < c2) ? c2 : 0x10;  // src: GUESS (medium)
+        unsigned doubledSize = newUsed * 2;  // src: GUESS (medium)
+        u64 cap = (0x10 < doubledSize) ? doubledSize : 0x10;  // src: GUESS (medium)
         self->unk08 = cap;
         Opaque_14055f110_nb* nb = (Opaque_14055f110_nb*)(MMAlloc(cap));  // src: GUESS (medium)
         self->unk00 = nb;

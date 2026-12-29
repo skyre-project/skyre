@@ -49,8 +49,8 @@ struct NavMeshSearchSLPoint : public BSNavmeshSearch {
     SKD_METHOD bool IsGoalNode(char* apNode /* name src: FO4_PDB */);   // sub_1404f1ba0
     SKD_METHOD NavMeshSearchSLPoint* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404f2060
     SKD_METHOD unsigned char FindStraightLinePath(Struct_1404f1250* pathArg2 /* src: GUESS (low) */, Struct_1404f13f0* pathArg3 /* src: GUESS (low) */); // sub_1404f1250
-    SKD_METHOD unsigned char BuildPathToSafeStraightLine(Struct_1404f1250* a2, Struct_1404f13f0* a3, NavmeshPathResult* navmeshPathResult, long long a5); // sub_1404f13f0
-    SKD_METHOD bool CheckPointOnGoalCircle(const float* a2, const float* a3, BSNavmesh* a4, float* a5); // sub_1404f14a0
+    SKD_METHOD unsigned char BuildPathToSafeStraightLine(Struct_1404f1250* pathOutput /* src: GUESS (low) */, Struct_1404f13f0* edgeOutput /* src: GUESS (low) */, NavmeshPathResult* navmeshPathResult, long long a5); // sub_1404f13f0
+    SKD_METHOD bool CheckPointOnGoalCircle(const float* candidatePoint /* src: GUESS (medium) */, const float* originPoint /* src: GUESS (medium) */, BSNavmesh* navmeshObject /* src: GUESS (medium) */, float* resultPoint /* src: GUESS (medium) */); // sub_1404f14a0
     SKD_METHOD void Destruct_1404f1230();               // sub_1404f1230
 };
 

@@ -288,12 +288,12 @@ void BSScript__Internal__WritableStringTable::AddToStringTable(void* const* name
 
 // sub_1414ab620  name: BSScript::Internal::WritableStringTable::WriteString  // src: LE_MAP (matched by hand, confidence: medium: body, callers; BSScript::Internal::WritableStringTable::WriteString: the second overload of the .obj, between the first and WriteStringCI: converts the string and calls the first)
 // Calls sub_140eb1040 to build a temp, runs sub_1414ab550 with it, then releases the temp.
-unsigned char BSScript__Internal__WritableStringTable::WriteString_1414ab620(SaveStorageWrapper* arg1 /* src: GUESS (low) */, void* const* src /* src: GUESS (medium) */) {
+unsigned char BSScript__Internal__WritableStringTable::WriteString_1414ab620(SaveStorageWrapper* storage /* src: GUESS (low) */, void* const* src /* src: GUESS (medium) */) {
     SKD_FN(1414ab620);
     Struct_1414ab550* obj /* src: GUESS (low) */ = (Struct_1414ab550*)this;
     Tmp t;
     Opaque_1414ab620_tmp* tmp = (Opaque_1414ab620_tmp*)BSFixedString_ctor_b1040(&t.v, (void*)src);  // src: GUESS (medium)
-    unsigned char result = ((unsigned char (*)(Struct_1414ab550* a1, SaveStorageWrapper* a2, void* a3))BSScript_Internal_WritableStringTable_WriteString)(obj, arg1, tmp);  // src: GUESS (medium)
+    unsigned char result = ((unsigned char (*)(Struct_1414ab550* a1, SaveStorageWrapper* a2, void* a3))BSScript_Internal_WritableStringTable_WriteString)(obj, storage, tmp);  // src: GUESS (medium)
     return result;
 }
 

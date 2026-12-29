@@ -869,6 +869,7 @@ bool TESRegionPointList::IsInsideRegion(float* pt /* src: GUESS (medium) */) {
 }
 
 // sub_14025af60  name: TESRegionPointList::GetScaleBasedOnLocation  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; TESRegionPointList::GetScaleBasedOnLocation: gives a factor from 0 to 1 by the distance of a point to the region's edge; the weight of a region at a place is made with it)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14025af60: computes normalized distance to polygon edges with a 16-byte cached result at +0x10
 float TESRegionPointList::GetScaleBasedOnLocation(float* point /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */) {
     SKD_FN(14025af60);
@@ -903,15 +904,15 @@ float TESRegionPointList::GetScaleBasedOnLocation(float* point /* src: GUESS (me
                 next = ((PolyNode*)this);
                 done = true;
             }
-            float d1 = TESRegionPoint_GetDistanceSquared(point, cur->vertex);
-            float d2 = TESRegionPoint_GetDistanceSquared(point, next->vertex);
+            float distStart = TESRegionPoint_GetDistanceSquared(point, cur->vertex);
+            float distEnd = TESRegionPoint_GetDistanceSquared(point, next->vertex);
             float edgeLen = TESRegionPoint_GetDistance(cur->vertex, next->vertex);
-            float proj = ((TESRegionPoint_GetDistanceSquared(cur->vertex, next->vertex) - d2) + d1) * (0.5f / edgeLen);
-            curDistSq = d2;
+            float proj = ((TESRegionPoint_GetDistanceSquared(cur->vertex, next->vertex) - distEnd) + distStart) * (0.5f / edgeLen);
+            curDistSq = distEnd;
             if (proj < edgeLen) {
-                curDistSq = d1;
+                curDistSq = distStart;
                 if (proj > 0.0f) {
-                    curDistSq = d1 - (proj * proj);
+                    curDistSq = distStart - (proj * proj);
                 }
             }
             curDistSq = (curDistSq < minSqDist) ? curDistSq : minSqDist;
@@ -1024,23 +1025,24 @@ float TESRegionPointList::CalcDistanceToPoint(float* point /* src: GUESS (medium
 }
 
 // sub_14025a430  name: TESRegionPointList::Find  // src: FO4_PDB (order: between 140259ae0 and 14025ab40; same size, bytes alike, no other candidate close; FO4 size 147, here 147)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14025a430: find matching 2D point in linked list (pointer, exact, or within tolerance)
-float* TESRegionPointList::Find(float* a2, float a3) {
+float* TESRegionPointList::Find(float* needle /* src: GUESS (medium) */, float tolerance /* src: GUESS (medium) */) {
     SKD_FN(14025a430);
-    TESRegionPointNode* a1 = (TESRegionPointNode*)this;
-    if (!a2 || !a1->index)
+    TESRegionPointNode* pointHolder = (TESRegionPointNode*)this;
+    if (!needle || !pointHolder->index)
         return nullptr;
 
-    ListNode* node = (ListNode*)a1;
+    ListNode* node = (ListNode*)pointHolder;
     for (ListNode* cur = node; cur; cur = cur->next) {
-        if (cur->item == a2)
-            return a2;
+        if (cur->item == needle)
+            return needle;
     }
 
-    if (a3 <= 0.0f) {
+    if (tolerance <= 0.0f) {
         for (; node; node = node->next) {
             float* item = node->item;
-            if (item && item[0] == a2[0] && item[1] == a2[1])
+            if (item && item[0] == needle[0] && item[1] == needle[1])
                 return item;
         }
         return nullptr;
@@ -1048,7 +1050,7 @@ float* TESRegionPointList::Find(float* a2, float a3) {
 
     for (; node; node = node->next) {
         float* item = node->item;
-        if (fabsf(a2[0] - item[0]) <= a3 && fabsf(a2[1] - item[1]) <= a3)
+        if (fabsf(needle[0] - item[0]) <= tolerance && fabsf(needle[1] - item[1]) <= tolerance)
             return item;
     }
     return nullptr;
@@ -1106,18 +1108,19 @@ float TESRegionPointList::GetMinY() {
 }
 
 // sub_14025a5f0  name: TESRegionPointList::GetMaxY  // src: FO4_PDB (order: between 140259ae0 and 14025ab40; position, no other candidate close, 1 direct neighbour paired; FO4 size 53, here 62)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14025a5f0: returns cached max float at +0x28 or computes max of +0x4 over linked list at +0x0
 float TESRegionPointList::GetMaxY() {
     SKD_FN(14025a5f0);
-    Struct_14025a5f0_a1* a1 = (Struct_14025a5f0_a1*)this;
+    Struct_14025a5f0_a1* maxHolder = (Struct_14025a5f0_a1*)this;
     unsigned bits = 0xFF7FFFFFu;
     float minVal = *(float*)&bits;
-    float cached = a1->unk28;
+    float cached = maxHolder->unk28;
     if (cached > minVal)
         return cached;
 
     float res = minVal;
-    Node_14025a5f0* curr = (Node_14025a5f0*)a1;
+    Node_14025a5f0* curr = (Node_14025a5f0*)maxHolder;
     do {
         Item_14025a5f0* it = curr->item;
         if (!it)

@@ -132,6 +132,7 @@ struct OutVar {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_140a291d0(unsigned long long* result /* src: GUESS (medium) */, TESForm* key /* src: GUESS (low) */, BSScript__Internal__VirtualMachine* obj /* src: GUESS (medium) */) {  // src: GUESS (confidence: medium) (read off the code: class BSScript__Internal__VirtualMachine)
     OutVar out(result);
     if (!key) {
@@ -170,13 +171,13 @@ extern "C" unsigned long long* sub_140a291d0(unsigned long long* result /* src: 
         if (rec.p) {
             unsigned long long* container2 = (unsigned long long*)obj->GetObjectHandlePolicy1();  // src: GUESS (low)
             unsigned int slot = 0;  // src: GUESS (low)
-            RefPtr sp2;
+            RefPtr recordHolder;
             RefObj* data = (RefObj*)((Struct_140a291d0_p*)rec.p)->unk08;  // src: GUESS (low)
             if (data) {
                 _InterlockedIncrement(&data->rc);
-                sp2.p = data;
+                recordHolder.p = data;
             }
-            if (obj->GetTypeIDForScriptObject(((Struct_140a291d0_p_2*)sp2.p)->unk08, &slot)) {
+            if (obj->GetTypeIDForScriptObject(((Struct_140a291d0_p_2*)recordHolder.p)->unk08, &slot)) {
                 void* key2 = (void*)((BSScript__IObjectHandlePolicy*)container2)->GetHandleForObject(0, (void*)key);  // src: GUESS (low)
                 if (((BSScript__IObjectHandlePolicy*)container2)->HandleIsType(slot, (uint64_t)key2) ||
                     key2 == (void*)((BSScript__IObjectHandlePolicy*)container2)->EmptyHandle()) {  // class: GUESS (confidence: medium) (read, not recorded)

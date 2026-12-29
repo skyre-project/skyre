@@ -801,6 +801,7 @@ BGSSaveLoadManager* BGSSaveLoadManager::Construct() {
 }
 
 // sub_1406227f0  name: BGSSaveLoadManager::Save_Impl  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406227f0: creates a savegame entry and dispatches or executes the save operation
 char BGSSaveLoadManager::Save_Impl(unsigned int saveKind /* src: GUESS (medium) */, unsigned int saveFlags /* src: GUESS (low) */, const char* saveName /* src: GUESS (medium) */) {
     SKD_FN(1406227f0);
@@ -974,9 +975,9 @@ char BGSSaveLoadManager::Save_Impl(unsigned int saveKind /* src: GUESS (medium) 
                                 BGSLoadGameBuffer_ctor((char*)&sbuf1);
                                 BGSSaveLoadManager_VerifySaveHeaderAndLoad(saveEntry, &sbuf1);
                                 BGSSaveGameBuffer_CompressAndWriteBlock(saveEntry);
-                                BSWin32SaveDataSystemUtility* m1 = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (low)
-                                ((void (*)(void*, void**, SaveOpDesc*, uint64_t, uint32_t))(*(const BSWin32SaveDataSystemUtility_vtbl**)(m1))->Unk_0D)(
-                                    m1, (void**)&saveEntry, &opDesc, sbuf1.f8, sbuf1.f18);
+                                BSWin32SaveDataSystemUtility* utilityForSlot = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (low)
+                                ((void (*)(void*, void**, SaveOpDesc*, uint64_t, uint32_t))(*(const BSWin32SaveDataSystemUtility_vtbl**)(utilityForSlot))->Unk_0D)(
+                                    utilityForSlot, (void**)&saveEntry, &opDesc, sbuf1.f8, sbuf1.f18);
                                 BGSLoadGameBuffer_dtor(&sbuf1.p0);
                             }
 
@@ -989,9 +990,9 @@ char BGSSaveLoadManager::Save_Impl(unsigned int saveKind /* src: GUESS (medium) 
                                 SaveStreamBuf sbuf2;  // src: GUESS (low)
                                 BGSLoadGameBuffer_ctor((char*)&sbuf2);
                                 BGSSaveLoadManager_VerifySaveHeaderAndLoad(saveEntry2, &sbuf2);
-                                BSWin32SaveDataSystemUtility* m2 = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (low)
-                                ((void (*)(void*, void**, SaveOpDesc*, uint64_t, uint32_t))(*(const BSWin32SaveDataSystemUtility_vtbl**)(m2))->Unk_0D)(
-                                    m2, (void**)&saveEntry2, &opDesc, sbuf2.f8, sbuf2.f18);
+                                BSWin32SaveDataSystemUtility* utilityForLoad = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (low)
+                                ((void (*)(void*, void**, SaveOpDesc*, uint64_t, uint32_t))(*(const BSWin32SaveDataSystemUtility_vtbl**)(utilityForLoad))->Unk_0D)(
+                                    utilityForLoad, (void**)&saveEntry2, &opDesc, sbuf2.f8, sbuf2.f18);
                                 BGSLoadGameBuffer_dtor(&sbuf2.p0);
                                 if (saveEntry2) {
                                     ((PolymorphicObject*)saveEntry2)->DeletingDtor(1);
@@ -1679,6 +1680,7 @@ __int64 BGSSaveLoadManager::EndSaveGame() {
 }
 
 // sub_1406278b0  name: BGSSaveLoadManager::EndLoadGame  // src: LE_MAP (?EndLoadGame@BGSSaveLoadManager@@IAEXXZ, grow rv6 G1)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Reconstruct sub_1406278b0: game state reset / transition routine
 // static
 long long BGSSaveLoadManager::EndLoadGame() {
@@ -1706,16 +1708,16 @@ long long BGSSaveLoadManager::EndLoadGame() {
     ProcessLists_RebuildActorsCloseToPlayer(ProcessLists_pInstance);
     pSaveLoadGame->globalFlags &= ~0x40u;
     NavMeshObstacleManager_ForceUpdateAllObstacles(NavMeshObstacleManager_pInstance);
-    char** v6 = (char**)((Struct_140650a90 * (*)()) sub_1404d45c0)();
-    sub_1411f3b30(v6);
+    char** loadingHandles = (char**)((Struct_140650a90 * (*)()) sub_1404d45c0)();
+    sub_1411f3b30(loadingHandles);
     GarbageCollector_ClearAll(g_pGarbageCollector, 0);
     ShadowSceneNode_ProcessQueuedLights(g_pMainShadowSceneNode, 0);
     sub_140eec730(0);
 
-    TESTrapListener* v7 = (TESTrapListener*)TESTrapListener_GetListener_07aa0(((char*)g_pPlayer));
-    if (v7) {
-        v7->unk38 = 1;
-        bhkTrapListener* subobj = &static_cast<bhkTrapListener&>(*v7);
+    TESTrapListener* trapListenerRef = (TESTrapListener*)TESTrapListener_GetListener_07aa0(((char*)g_pPlayer));
+    if (trapListenerRef) {
+        trapListenerRef->unk38 = 1;
+        bhkTrapListener* subobj = &static_cast<bhkTrapListener&>(*trapListenerRef);
         subobj->Update(0.0f);
     }
 
@@ -1735,14 +1737,14 @@ long long BGSSaveLoadManager::EndLoadGame() {
 
     BSTEventSource_Event_SendEvent_2f530(g_BGSSaveLoadManager_EndLoadGame_data, &updateFlag);
 
-    BGSStoryTeller* v9 = BGSStoryTeller_pInstance;
+    BGSStoryTeller* storyTeller = BGSStoryTeller_pInstance;
     uint32_t questIndex = 0;  // src: GUESS (high) (loop index over infoClearQuests)
-    if (v9->infoClearQuests.size > 0) {
+    if (storyTeller->infoClearQuests.size > 0) {
         do {
-            char** arr = (char**)v9->infoClearQuests.data;
+            char** arr = (char**)storyTeller->infoClearQuests.data;
             TESQuest_CalcKeepInstance(arr[questIndex]);
             ++questIndex;
-        } while (questIndex < v9->infoClearQuests.size);
+        } while (questIndex < storyTeller->infoClearQuests.size);
     }
 
     if ((g_BGSSaveLoadManager_flag)) {
@@ -1752,16 +1754,17 @@ long long BGSSaveLoadManager::EndLoadGame() {
 
     BGSWaterCollisionManager_BGSWaterUpdateI_UpdateCameraInWater();
 
-    long long* v12 = BSWin32GamerProfile_GetSingleton();
-    long long v13 = *v12;
-    uint16_t v14 = Actor_GetLevel(((char*)g_pPlayer));
-    (*(void (**)(long long*, uint32_t))(v13 + 0x18))(v12, v14);
+    long long* profileHolder = BSWin32GamerProfile_GetSingleton();
+    long long profileVtable = *profileHolder;
+    uint16_t playerLevel = Actor_GetLevel(((char*)g_pPlayer));
+    (*(void (**)(long long*, uint32_t))(profileVtable + 0x18))(profileHolder, playerLevel);
 
-    long long* v16 = BSWin32GamerProfile_GetSingleton();
-    return (*(long long (**)(long long*, uint32_t, void*))(*v16 + 0x10))(v16, 1, sPresencePlayingLevel);
+    long long* presenceHolder = BSWin32GamerProfile_GetSingleton();
+    return (*(long long (**)(long long*, uint32_t, void*))(*presenceHolder + 0x10))(presenceHolder, 1, sPresencePlayingLevel);
 }
 
 // sub_140629000  name: BGSSaveLoadManager::PartitionStringList  // src: GUESS (confidence: low) (loops over a BSFixedString array, routes each entry into three output arrays via INI/name lookups)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140629000: partitions an array of BSFixedString entries into three output arrays based on string/INI lookup
 void BGSSaveLoadManager::PartitionStringList(void* src__p, void* outBase__p) {
     SKD_FN(140629000);
@@ -1770,21 +1773,21 @@ void BGSSaveLoadManager::PartitionStringList(void* src__p, void* outBase__p) {
     (void)((void*)this);
     for (unsigned i = 0; i < src->size; ++i) {  // src: GUESS (high)
         char* s = ((char**)src->data)[i];  // src: GUESS (medium)
-        BSFixedString s1(s);  // src: GUESS (medium)
-        BSFixedString s2(s);  // src: GUESS (medium)
+        BSFixedString resolvedName(s);  // src: GUESS (medium)
+        BSFixedString originalName(s);  // src: GUESS (medium)
         char* found = sub_14159a3c0(s);  // src: GUESS (medium)
         if (found) {
-            s1 = BSFixedString(found);
-            PushPair((ArrayHeader*)outBase, s1, s2);
+            resolvedName = BSFixedString(found);
+            PushPair((ArrayHeader*)outBase, resolvedName, originalName);
         } else {
             const char* alt = sub_140a68c40(g_Main_Init_ptr, s);  // src: GUESS (medium)
             if (alt) {
-                s1 = BSFixedString(alt);
+                resolvedName = BSFixedString(alt);
             }
             if (sub_140a68cc0(g_Main_Init_ptr, s)) {
-                PushPair((ArrayHeader*)&outBase->unk18, s1, s2);
+                PushPair((ArrayHeader*)&outBase->unk18, resolvedName, originalName);
             } else if (alt) {
-                PushPair((ArrayHeader*)outBase, s1, s2);
+                PushPair((ArrayHeader*)outBase, resolvedName, originalName);
             } else {
                 PushSingle((ArrayHeader*)&outBase->unk30, s);
             }

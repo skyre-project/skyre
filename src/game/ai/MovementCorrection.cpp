@@ -226,12 +226,12 @@ char MovementCorrection::ComputeCorrectionTargetPosVelAndIdle(IMovementState* ag
     vel[2] = vel[2] * scale;
     float rotationSpeed = ((IMovementState*)agent)->DoGetRotationSpeed();
 
-    float d0 = savedTweenStateRaw[4] - (pos[0] + savedTweenStateRaw[0xD]);
-    float d1 = savedTweenStateRaw[5] - (pos[1] + savedTweenStateRaw[0xE]);
-    float d2 = savedTweenStateRaw[6] - (pos[2] + savedTweenStateRaw[0xF]);
-    output[0x10] = d0;
-    output[0x11] = d1;
-    output[0x12] = d2;
+    float offsetX = savedTweenStateRaw[4] - (pos[0] + savedTweenStateRaw[0xD]);
+    float offsetY = savedTweenStateRaw[5] - (pos[1] + savedTweenStateRaw[0xE]);
+    float offsetZ = savedTweenStateRaw[6] - (pos[2] + savedTweenStateRaw[0xF]);
+    output[0x10] = offsetX;
+    output[0x11] = offsetY;
+    output[0x12] = offsetZ;
     wrapAngle(&output[0x10]);
     wrapAngle(&output[0x11]);
     wrapAngle(&output[0x12]);
@@ -242,25 +242,25 @@ char MovementCorrection::ComputeCorrectionTargetPosVelAndIdle(IMovementState* ag
     float velocityY = savedTweenStateRaw[0xB], velocityX = savedTweenStateRaw[0xA], velocityZ = savedTweenStateRaw[0xC];
     float l = len3(velocityX, velocityY, velocityZ);
     if (l > 10.0f) {
-        float v82[4];
-        float v81[4];
-        float v83[10];
-        float v84[52];
+        float fromDirection[4];
+        float toDirection[4];
+        float rotationMatrix[10];
+        float product[52];
         float inv = 1.0f / l;
-        v82[0] = ((xf[0] * velocityX + xf[1] * velocityY) + xf[2] * velocityZ) * inv;
-        v82[1] = ((xf[3] * velocityX + xf[4] * velocityY) + xf[5] * velocityZ) * inv;
+        fromDirection[0] = ((xf[0] * velocityX + xf[1] * velocityY) + xf[2] * velocityZ) * inv;
+        fromDirection[1] = ((xf[3] * velocityX + xf[4] * velocityY) + xf[5] * velocityZ) * inv;
         float deltaX = savedTweenStateRaw[1] - xf[9];
         float deltaZ = savedTweenStateRaw[3] - xf[11];
-        float v33 = savedTweenStateRaw[2] - xf[10];
-        v82[2] = ((xf[6] * velocityX + xf[7] * velocityY) + xf[8] * velocityZ) * inv;
-        float length = sqrtf((v33 * v33 + deltaX * deltaX) + deltaZ * deltaZ);
+        float verticalGap = savedTweenStateRaw[2] - xf[10];
+        fromDirection[2] = ((xf[6] * velocityX + xf[7] * velocityY) + xf[8] * velocityZ) * inv;
+        float length = sqrtf((verticalGap * verticalGap + deltaX * deltaX) + deltaZ * deltaZ);
         if (length > 10.0f) {
             float inv2 = 1.0f / length;
-            v81[0] = inv2 * deltaX;
-            v81[1] = inv2 * v33;
-            v81[2] = inv2 * deltaZ;
-            MovementUtils_ComputeRotationBetweenDirectionVectors(v82, v81, v83);
-            float* r = NiMatrix3_times(output, v84, v83);
+            toDirection[0] = inv2 * deltaX;
+            toDirection[1] = inv2 * verticalGap;
+            toDirection[2] = inv2 * deltaZ;
+            MovementUtils_ComputeRotationBetweenDirectionVectors(fromDirection, toDirection, rotationMatrix);
+            float* r = NiMatrix3_times(output, product, rotationMatrix);
             for (int i = 0; i < 8; ++i)
                 output[i] = r[i];
             output[8] = r[8];
@@ -270,66 +270,66 @@ char MovementCorrection::ComputeCorrectionTargetPosVelAndIdle(IMovementState* ag
         }
     }
 
-    float v36 = output[0xC];
-    float v37 = output[0], v38 = output[1], v39 = output[2], v40 = output[3], v41 = output[4], v42 = output[6];
-    float v85 = output[7], v87 = output[8], v86 = output[5];
-    float v43 = savedTweenStateRaw[1] - ((((output[0] * velocityX + v38 * velocityY) + velocityZ * v39) * v36) + output[9]);
-    float v44 = savedTweenStateRaw[2] - ((((v40 * velocityX + v41 * velocityY) + velocityZ * v86) * v36) + output[10]);
-    float v45 = savedTweenStateRaw[3] - ((((v42 * velocityX + v85 * velocityY) + velocityZ * v87) * v36) + output[11]);
-    output[0xD] = (v44 * v40 + v43 * output[0]) + v42 * v45;
-    float v46 = vel[0];
-    output[0xF] = (v44 * v86 + v43 * v39) + v87 * v45;
-    float v47 = vel[1];
-    output[0xE] = (v43 * v38 + v44 * v41) + v85 * v45;
-    float v48 = vel[2];
-    float v49 = savedTweenStateRaw[0x11], v50 = savedTweenStateRaw[0x10], v51 = savedTweenStateRaw[0x12];
-    float v52 = len3(v46, v47, v48);
-    float v53 = len3(v50, v49, v51);
-    if (fabsf(v52 - v53) > v53 * fTweeningMaxPercentSpeedDelta_Pathfinding) {
-        if (v52 <= 0.1f) {
-            v46 = (v49 * output[1] + v50 * output[0]) + v51 * output[2];
-            v47 = (v50 * output[3] + v49 * output[4]) + v51 * output[5];
-            v48 = (v49 * output[7] + v50 * output[6]) + v51 * output[8];
+    float transformScale = output[0xC];
+    float xRowX = output[0], v38 = output[1], xRowZ = output[2], v40 = output[3], yRowY = output[4], v42 = output[6];
+    float zRowY = output[7], zRowZ = output[8], yRowZ = output[5];
+    float localX = savedTweenStateRaw[1] - ((((output[0] * velocityX + v38 * velocityY) + velocityZ * xRowZ) * transformScale) + output[9]);
+    float localY = savedTweenStateRaw[2] - ((((v40 * velocityX + yRowY * velocityY) + velocityZ * yRowZ) * transformScale) + output[10]);
+    float localZ = savedTweenStateRaw[3] - ((((v42 * velocityX + zRowY * velocityY) + velocityZ * zRowZ) * transformScale) + output[11]);
+    output[0xD] = (localY * v40 + localX * output[0]) + v42 * localZ;
+    float directionX = vel[0];
+    output[0xF] = (localY * yRowZ + localX * xRowZ) + zRowZ * localZ;
+    float directionY = vel[1];
+    output[0xE] = (localX * v38 + localY * yRowY) + zRowY * localZ;
+    float directionZ = vel[2];
+    float prevVelocityY = savedTweenStateRaw[0x11], v50 = savedTweenStateRaw[0x10], v51 = savedTweenStateRaw[0x12];
+    float speedNow = len3(directionX, directionY, directionZ);
+    float speedPrev = len3(v50, prevVelocityY, v51);
+    if (fabsf(speedNow - speedPrev) > speedPrev * fTweeningMaxPercentSpeedDelta_Pathfinding) {
+        if (speedNow <= 0.1f) {
+            directionX = (prevVelocityY * output[1] + v50 * output[0]) + v51 * output[2];
+            directionY = (v50 * output[3] + prevVelocityY * output[4]) + v51 * output[5];
+            directionZ = (prevVelocityY * output[7] + v50 * output[6]) + v51 * output[8];
         } else {
-            float f = v53 / v52;
-            v46 = v46 * f;
-            v47 = v47 * f;
-            v48 = vel[2] * f;
+            float f = speedPrev / speedNow;
+            directionX = directionX * f;
+            directionY = directionY * f;
+            directionZ = vel[2] * f;
         }
     }
-    output[0x13] = ((v47 * v40 + v46 * v37) + v42 * v48) - v50;
-    output[0x14] = ((v47 * v41 + v38 * v46) + v85 * v48) - v49;
-    output[0x15] = ((v46 * v39 + v86 * v47) + v87 * v48) - v51;
+    output[0x13] = ((directionY * v40 + directionX * xRowX) + v42 * directionZ) - v50;
+    output[0x14] = ((directionY * yRowY + v38 * directionX) + zRowY * directionZ) - prevVelocityY;
+    output[0x15] = ((directionX * xRowZ + yRowZ * directionY) + zRowZ * directionZ) - v51;
 
-    float v55 = savedTweenStateRaw[8], v56 = savedTweenStateRaw[7], v57 = savedTweenStateRaw[9];
-    float v58 = savedTweenStateRaw[0x14], v59 = savedTweenStateRaw[0x13], v60 = savedTweenStateRaw[0x15];
-    float v61 = len3(v56, v55, v57);
-    float v62 = len3(v59, v58, v60);
-    if (fabsf(v61 - v62) > v62 * fTweeningMaxPercentSpeedDelta_Pathfinding) {
-        if (v61 <= 0.1f) {
-            v56 = (v58 * output[1] + v59 * output[0]) + v60 * output[2];
-            v55 = (v59 * output[3] + v58 * output[4]) + v60 * output[5];
-            v57 = (v58 * output[7] + v59 * output[6]) + v60 * output[8];
+    float otherVelY = savedTweenStateRaw[8], otherVelX = savedTweenStateRaw[7], otherVelZ = savedTweenStateRaw[9];
+    float otherPrevY = savedTweenStateRaw[0x14], v59 = savedTweenStateRaw[0x13], v60 = savedTweenStateRaw[0x15];
+    float otherSpeed = len3(otherVelX, otherVelY, otherVelZ);
+    float otherPrevSpeed = len3(v59, otherPrevY, v60);
+    if (fabsf(otherSpeed - otherPrevSpeed) > otherPrevSpeed * fTweeningMaxPercentSpeedDelta_Pathfinding) {
+        if (otherSpeed <= 0.1f) {
+            otherVelX = (otherPrevY * output[1] + v59 * output[0]) + v60 * output[2];
+            otherVelY = (v59 * output[3] + otherPrevY * output[4]) + v60 * output[5];
+            otherVelZ = (otherPrevY * output[7] + v59 * output[6]) + v60 * output[8];
         } else {
-            float v63 = v62 / v61;
-            v56 = v63 * v56;
-            v55 = v63 * v55;
-            v57 = v63 * v57;
+            float ratio = otherPrevSpeed / otherSpeed;
+            otherVelX = ratio * otherVelX;
+            otherVelY = ratio * otherVelY;
+            otherVelZ = ratio * otherVelZ;
         }
     }
-    output[0x17] = ((v41 * v55 + v38 * v56) + v85 * v57) - v58;
-    output[0x16] = ((v40 * v55 + v37 * v56) + v42 * v57) - v59;
-    output[0x18] = ((v39 * v56 + v86 * v55) + v87 * v57) - v60;
-    float n0 = -savedTweenStateRaw[0x19];
-    float n1 = -savedTweenStateRaw[0x1A];
+    output[0x17] = ((yRowY * otherVelY + v38 * otherVelX) + zRowY * otherVelZ) - otherPrevY;
+    output[0x16] = ((v40 * otherVelY + xRowX * otherVelX) + v42 * otherVelZ) - v59;
+    output[0x18] = ((xRowZ * otherVelX + yRowZ * otherVelY) + zRowZ * otherVelZ) - v60;
+    float negatedX = -savedTweenStateRaw[0x19];
+    float negatedY = -savedTweenStateRaw[0x1A];
     output[0x1B] = rotationSpeed - savedTweenStateRaw[0x1B];
-    output[0x19] = n0;
-    output[0x1A] = n1;
-    float m1 = savedTweenStateRaw[0x17] - savedTweenStateRaw[0x1D];
-    float m2 = savedTweenStateRaw[0x18] - savedTweenStateRaw[0x1E];
+    output[0x19] = negatedX;
+    output[0x1A] = negatedY;
+    float turnDiffA = savedTweenStateRaw[0x17] - savedTweenStateRaw[0x1D];
+    float turnDiffB = savedTweenStateRaw[0x18] - savedTweenStateRaw[0x1E];
     output[0x1C] = savedTweenStateRaw[0x16] - savedTweenStateRaw[0x1C];
-    output[0x1D] = m1;
-    output[0x1E] = m2;
+    output[0x1D] = turnDiffA;
+    output[0x1E] = turnDiffB;
     output[0x1F] = savedTweenStateRaw[0x1F];
     output[0x20] = savedTweenStateRaw[0x20];
     output[0x21] = savedTweenStateRaw[0x21];

@@ -307,9 +307,9 @@ void FurnitureCameraState::GetTranslation_1408f6a70(float* out /* src: GUESS (me
 
 // sub_1408f69b0  name: FurnitureCameraState::SetFurniture  // src: FO4_PDB (?SetFurniture@FurnitureCameraState@@QEAAXPEBVTESObjectREFR@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.8, 6.8 above the next one)
 // sub_1408f69b0: initializes float fields (+0x24..+0x38) and flag (+0x3D) from global settings
-void FurnitureCameraState::SetFurniture(const TESFurniture* a2) {
+void FurnitureCameraState::SetFurniture(const TESFurniture* furniture /* src: GUESS (high) */) {
     SKD_FN(1408f69b0);
-    if (a2 && (const char)a2->workBenchData.benchType) {
+    if (furniture && (const char)furniture->workBenchData.benchType) {
         this->zoom = fWorkbenchCameraZoom_Camera;
         this->pitch = fWorkbenchCameraPitch_Camera;
         this->yaw = fWorkbenchCameraYaw_Camera;

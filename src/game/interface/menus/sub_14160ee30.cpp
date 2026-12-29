@@ -92,6 +92,7 @@ __forceinline void freevec(char* b, char* e) {
     operator_delete_sized(base, sz);
 }
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14160ee30(UI_MarkdownText* self) {
     long long off = 0;  // src: GUESS (medium) (byte offset of current record in the 0x58-byte array)
     unsigned long long n = 0;  // src: GUESS (medium) (count of records visited)
@@ -118,19 +119,19 @@ extern "C" void sub_14160ee30(UI_MarkdownText* self) {
                         str = desc_141b58020;
                     }
                     sub_14160bdc0(begin + off, str);
-                    char* b2 = (char*)self->unk58;  // src: GUESS (medium) (array base, reloaded after calls)
+                    char* rowBase = (char*)self->unk58;  // src: GUESS (medium) (array base, reloaded after calls)
                     unsigned long long i = 0;  // src: GUESS (medium) (index into child vector)
-                    if (((*(char**)(off + 0x88 + b2) - *(char**)(off + 0x80 + b2)) >> 3) != 0) {
+                    if (((*(char**)(off + 0x88 + rowBase) - *(char**)(off + 0x80 + rowBase)) >> 3) != 0) {
                         do {
-                            void** p = *(void***)(*(char**)(off + 0x80 + b2) + i * 8);  // src: GUESS (medium) (child object)
+                            void** p = *(void***)(*(char**)(off + 0x80 + rowBase) + i * 8);  // src: GUESS (medium) (child object)
                             if (p) {
                                 ((PolymorphicObject*)p)->DeletingDtor(1);
-                                b2 = (char*)self->unk58;
+                                rowBase = (char*)self->unk58;
                             }
                             i++;
-                        } while (i < (unsigned long long)((*(char**)(off + 0x88 + b2) - *(char**)(off + 0x80 + b2)) >> 3));
+                        } while (i < (unsigned long long)((*(char**)(off + 0x88 + rowBase) - *(char**)(off + 0x80 + rowBase)) >> 3));
                     }
-                    *(char**)(off + 0x88 + b2) = *(char**)(off + 0x80 + b2);  // clear child vector
+                    *(char**)(off + 0x88 + rowBase) = *(char**)(off + 0x80 + rowBase);  // clear child vector
                     char* stop = (char*)self->unk60;  // src: GUESS (medium) (end of live array)
                     char* src = (char*)((Struct_14160ee30_unk58*)self->unk58)->unkB0 + off;  // src: GUESS (medium) (record after the folded one)
                     if (src != stop) {
@@ -147,18 +148,18 @@ extern "C" void sub_14160ee30(UI_MarkdownText* self) {
                             d->unk08 = d->unk60;
                             d->unk18 = d->unk70;
                             char** vb = (char**)((Struct_14160ee30_d_2*)d)->unk1C;
-                            char** vb2 = (char**)((Struct_14160ee30_d_2*)d)->unk74;
-                            if (vb != vb2) {
+                            char** sourceVec = (char**)((Struct_14160ee30_d_2*)d)->unk74;
+                            if (vb != sourceVec) {
                                 if (*vb != 0) {
                                     freevec(*vb, *(char**)d->unk2C);
                                     *vb = 0;
                                     *(long long*)d->unk24 = 0;
                                     *(long long*)d->unk2C = 0;
                                 }
-                                *vb = *vb2;
+                                *vb = *sourceVec;
                                 *(long long*)d->unk24 = *(long long*)d->unk7C;
                                 *(long long*)d->unk2C = *(long long*)d->unk84;
-                                *vb2 = 0;
+                                *sourceVec = 0;
                                 *(long long*)d->unk7C = 0;
                                 *(long long*)d->unk84 = 0;
                             }
@@ -169,16 +170,16 @@ extern "C" void sub_14160ee30(UI_MarkdownText* self) {
                             d = (Struct_14160ee30_d*)&d->unk58;
                         } while (src != stop);
                     }
-                    char* e2 = (char*)self->unk60;  // src: GUESS (medium) (end of array, after shift)
-                    Opaque_14160ee30_lb* lb = (Opaque_14160ee30_lb*)*(char**)(e2 - 0x30);  // src: GUESS (medium) (last record's child vector begin)
+                    char* endCursor = (char*)self->unk60;  // src: GUESS (medium) (end of array, after shift)
+                    Opaque_14160ee30_lb* lb = (Opaque_14160ee30_lb*)*(char**)(endCursor - 0x30);  // src: GUESS (medium) (last record's child vector begin)
                     if (lb != 0) {
-                        freevec((char*)lb, *(char**)(e2 - 0x20));
-                        *(long long*)(e2 - 0x30) = 0;
-                        *(long long*)(e2 - 0x28) = 0;
-                        *(long long*)(e2 - 0x20) = 0;
-                        e2 = (char*)self->unk60;
+                        freevec((char*)lb, *(char**)(endCursor - 0x20));
+                        *(long long*)(endCursor - 0x30) = 0;
+                        *(long long*)(endCursor - 0x28) = 0;
+                        *(long long*)(endCursor - 0x20) = 0;
+                        endCursor = (char*)self->unk60;
                     }
-                    self->unk60 = e2 - 0x58;  // erase the last record
+                    self->unk60 = endCursor - 0x58;  // erase the last record
                 }
             }
             begin = (char*)self->unk58;

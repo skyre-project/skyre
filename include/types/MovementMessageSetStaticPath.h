@@ -42,7 +42,7 @@ struct MovementMessageSetStaticPath : public MovementMessage {
     SKD_METHOD unsigned int GetType_14121b050();        // sub_14121b050
     SKD_METHOD MovementMessageSetStaticPath* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14121b120
     static SKD_METHOD unsigned GetClassType();          // sub_14121b090
-    SKD_METHOD uint64_t Write_14121b0d0(PathingStreamSaveGame* a2); // sub_14121b0d0
+    SKD_METHOD uint64_t Write_14121b0d0(PathingStreamSaveGame* writer /* src: GUESS (high) */); // sub_14121b0d0
     SKD_METHOD void* Read_14121b0f0(PathingStreamLoadGame* target); // sub_14121b0f0
     SKD_METHOD char* Construct_14121b010(char* b);      // sub_14121b010
 };

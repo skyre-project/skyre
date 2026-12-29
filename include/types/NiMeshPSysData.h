@@ -112,7 +112,7 @@ struct NiMeshPSysData : public NiPSysData {
     clib::NiTArray<void> pools;               // B8  NiTArray<void>  // src: FO4_PDB (confidence: high) NiMeshPSysData::m_kPools (array sized and filled by LoadBinary in both games)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* CreateClone(char* a2 /* src: GUESS (low) (second arg passed through to init and vcall) */); // sub_140fa2b70
+    SKD_METHOD void* CreateClone(char* cloneContext /* src: GUESS (low) (second arg passed through to init and vcall) */); // sub_140fa2b70
     SKD_METHOD long long SetParticleMeshes(NiStream* stream /* src: GUESS (medium) */); // sub_140fa30f0
     SKD_METHOD char RegisterStreamables_140fa3160(NiStream* arg /* src: GUESS (low) */); // sub_140fa3160
     SKD_METHOD void** Destruct();                       // sub_140fa3410
@@ -120,12 +120,12 @@ struct NiMeshPSysData : public NiPSysData {
     SKD_METHOD unsigned short SetNumVertices(unsigned short newNumVertices /* src: GUESS (medium) */); // sub_140fa3730
     SKD_METHOD NiMeshPSysData* Construct();             // sub_140fa3b50
     SKD_METHOD NiMeshPSysData* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140fa3d20
-    SKD_METHOD __int64 CopyMembers(NiMeshPSysData* dst /* src: GUESS (medium) */, NiCloningProcess* arg3 /* src: GUESS (low) */); // sub_140fa2c80
+    SKD_METHOD __int64 CopyMembers(NiMeshPSysData* dst /* src: GUESS (medium) */, NiCloningProcess* cloneContext /* src: GUESS (low) */); // sub_140fa2c80
     SKD_METHOD long long FillPool(unsigned int slot /* src: GUESS (medium) */, NiObject* owner /* src: GUESS (low) */); // sub_140fa2320
     SKD_METHOD void SetNumGenerations(unsigned int newCount /* src: GUESS (medium) */); // sub_140fa3800
     static SKD_METHOD NiMeshPSysData* CreateObject_140fa3bc0(); // sub_140fa3bc0
     static SKD_METHOD NiMeshPSysData* Create();         // sub_140fa3370
-    SKD_METHOD void* GetPool(uint32_t a2);              // sub_140fa3700
+    SKD_METHOD void* GetPool(uint32_t index /* src: GUESS (medium) */);              // sub_140fa3700
 };
 
 static_assert(sizeof(NiMeshPSysData) == 0xD0, "NiMeshPSysData layout");

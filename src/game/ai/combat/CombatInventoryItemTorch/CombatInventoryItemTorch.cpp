@@ -214,6 +214,7 @@ CombatInventoryItemTorch* CombatInventoryItemTorch::CreateFromCII() {
 }
 
 // sub_14082e580  name: CombatInventoryItemTorch::CheckBusy  // src: LE_MAP (by vtable slot, confidence: high: slot 0xe of CombatInventoryItem; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 unsigned int CombatInventoryItemTorch::CheckBusy(CombatController* obj__p /* src: GUESS (medium) */) {
     CombatController* obj = obj__p;
     SKD_FN(14082e580);
@@ -231,22 +232,22 @@ unsigned int CombatInventoryItemTorch::CheckBusy(CombatController* obj__p /* src
     }
     unsigned handleCopy = handle;  // src: GUESS (medium)
     Actor* targetAlias = target;  // src: GUESS (low)
-    // splitlocal_fix: retail stack record rsp+0x28..0x38 {v7 +0x0, v8 +0x8} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x28..0x38 {ownerRef +0x0, aliasRef +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v7[0x8 + 0x10];  // src: GUESS (low)
     using slf_v7_t0 = char*;
-    slf_v7_t0& v7 = *reinterpret_cast<slf_v7_t0*>(slf_v7 + 0x8 + 0x0);  // src: GUESS (low)
-    static_assert(sizeof(slf_v7_t0) <= 0x8, "splitlocal_fix: v7 overruns its retail slot");
+    slf_v7_t0& ownerRef = *reinterpret_cast<slf_v7_t0*>(slf_v7 + 0x8 + 0x0);  // src: GUESS (low)
+    static_assert(sizeof(slf_v7_t0) <= 0x8, "splitlocal_fix: ownerRef overruns its retail slot");
     using slf_v7_t1 = char*;
-    slf_v7_t1& v8 = *reinterpret_cast<slf_v7_t1*>(slf_v7 + 0x8 + 0x8);  // src: GUESS (low)
-    static_assert(sizeof(slf_v7_t1) <= 0x8, "splitlocal_fix: v8 overruns its retail slot");
-    v7 = 0;
+    slf_v7_t1& aliasRef = *reinterpret_cast<slf_v7_t1*>(slf_v7 + 0x8 + 0x8);  // src: GUESS (low)
+    static_assert(sizeof(slf_v7_t1) <= 0x8, "splitlocal_fix: aliasRef overruns its retail slot");
+    ownerRef = 0;
     if (handle) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleCopy, &v7);
-        owner = v7;
-        target = (Actor*)v7;
-        v8 = v7;
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleCopy, &ownerRef);
+        owner = ownerRef;
+        target = (Actor*)ownerRef;
+        aliasRef = ownerRef;
     } else {
-        v8 = (char*)target;
+        aliasRef = (char*)target;
     }
     bool blocked = Actor_IsAttackState6((char*)target) || target->IsBlocking();  // src: GUESS (medium)
     g.p = owner;
@@ -254,21 +255,22 @@ unsigned int CombatInventoryItemTorch::CheckBusy(CombatController* obj__p /* src
 }
 
 // sub_14082e640  name: CombatInventoryItemTorch::CheckShouldEquip  // src: LE_MAP (?CheckShouldEquip@CombatInventoryItemTorch@@UBE_NPAVCombatController@@@Z, matched by vtable slot 0xf of CombatInventoryItemTorch)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14082e640: check target condition via handle resolution and form comparison
 bool CombatInventoryItemTorch::CheckShouldEquip(CombatController* a2__p) {
-    CombatController* a2 = a2__p;
+    CombatController* controller = a2__p;
     SKD_FN(14082e640);
-    if ((uint8_t)CombatController_IsFleeing((char*)a2))
+    if ((uint8_t)CombatController_IsFleeing((char*)controller))
         return false;
 
     char* heldRef = nullptr;  // src: GUESS (medium) ref acquired via handle resolution
     Actor* ptr;  // src: GUESS (confidence: medium) (read off the code: ptr -> Actor)
-    unsigned int handle;  // src: GUESS (medium) handle value selected from a2
-    if (a2->cacheCount) {
-        ptr = a2->cachedAttacker;
+    unsigned int handle;  // src: GUESS (medium) handle value selected from controller
+    if (controller->cacheCount) {
+        ptr = controller->cachedAttacker;
         handle = 0;
     } else {
-        handle = a2->attackerHandle;
+        handle = controller->attackerHandle;
         ptr = nullptr;
     }
 

@@ -77,6 +77,7 @@ void* bhkBipedOrientationController::AdjustMovingBumpedObjectImpl(char* obj /* s
 }
 
 // sub_1410a09c0  name: bhkBipedOrientationController::CalculatePitchAndRollImpl  // src: FO4_PDB (order: between 1410a0790 and 1410a0b70; position, no other candidate close, 2 direct neighbours paired; FO4 size 395, here 394)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410a09c0: fetch the object's 3x4 transform via vtbl slot 4 (+0x20), rotate the vector at +0x110 by it, then
 // ease the two float fields at +0x250 / +0x24c toward the (clamped) result, gated by flag bits in the dword at +0x218
 // (bit 26 / bit 25 enable the pull toward the clamp, bit 17 suppresses the decay). Returns flags >> 26.
@@ -87,16 +88,16 @@ unsigned int bhkBipedOrientationController::CalculatePitchAndRollImpl(bhkCharact
     __m128 vec = *(const __m128*)&self->supportNorm;  // src: GUESS (medium) supportNorm, read as SIMD vector
     unsigned int flags = self->flags;
 
-    __m128 t0 = _mm_unpacklo_ps(m[0], m[1]);  // src: GUESS (low) transform column scratch
-    __m128 col01 = _mm_movelh_ps(t0, m[2]);  // src: GUESS (low) transform column 0
-    __m128 col1 = _mm_shuffle_ps(_mm_movehl_ps(col01, t0), m[2], 0xD4);  // src: GUESS (low) transform column 1
+    __m128 pairLow = _mm_unpacklo_ps(m[0], m[1]);  // src: GUESS (low) transform column scratch
+    __m128 col01 = _mm_movelh_ps(pairLow, m[2]);  // src: GUESS (low) transform column 0
+    __m128 col1 = _mm_shuffle_ps(_mm_movehl_ps(col01, pairLow), m[2], 0xD4);  // src: GUESS (low) transform column 1
     __m128 col2 = _mm_shuffle_ps(_mm_unpackhi_ps(m[0], m[1]), m[2], 0xE4);  // src: GUESS (low) transform column 2
     __m128 r = _mm_add_ps(_mm_add_ps(_mm_mul_ps(col1, _mm_shuffle_ps(vec, vec, 0x55)),
                                      _mm_mul_ps(_mm_shuffle_ps(vec, vec, 0x00), col01)),
                           _mm_mul_ps(_mm_shuffle_ps(vec, vec, 0xAA), col2));  // src: GUESS (medium) rotated vector
 
     float lim = bhkCharacterController_fMaxSlopeDefaultS * kFloat_0p01745329;  // src: GUESS (medium) clamp magnitude
-    float* f250 = &self->rollAngle;  // src: GUESS (medium) field at +0x250
+    float* rollAngleRef = &self->rollAngle;  // src: GUESS (medium) field at +0x250
     float* f24c = &self->pitchAngle;  // src: GUESS (medium) field at +0x24C
     float rate = self->pitchMult;  // src: GUESS (low) easing rate
 
@@ -105,14 +106,14 @@ unsigned int bhkBipedOrientationController::CalculatePitchAndRollImpl(bhkCharact
         float target = lim;  // src: GUESS (medium) clamped target
         if (!(x > lim))
             target = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(-lim), _mm_set_ss(x)));
-        float cur = *f250;  // src: GUESS (medium) current value
+        float cur = *rollAngleRef;  // src: GUESS (medium) current value
         float d = target - cur;  // src: GUESS (medium) delta to target
         if (d != 0.0f)
-            *f250 = d * self->pitchMult + cur;
+            *rollAngleRef = d * self->pitchMult + cur;
     } else if (!(flags & 0x20000)) {
-        float cur = *f250;  // src: GUESS (medium) current value
+        float cur = *rollAngleRef;  // src: GUESS (medium) current value
         if (cur != 0.0f)
-            *f250 = cur - cur * self->pitchMult;
+            *rollAngleRef = cur - cur * self->pitchMult;
     }
 
     if (flags & 0x2000000) {

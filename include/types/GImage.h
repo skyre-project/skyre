@@ -38,7 +38,7 @@ struct GImage {
     void* unk40;                              // 40
 
     // ---- class methods (classhdr.py) ----
-    static SKD_METHOD DecodedImageSurface* ReadPng(long long *stream /* src: GUESS (high) */, long long arg2 /* src: GUESS (low) */); // sub_1411863d0
+    static SKD_METHOD DecodedImageSurface* ReadPng(long long *stream /* src: GUESS (high) */, long long heap /* src: GUESS (low) */); // sub_1411863d0
 };
 
 static_assert(sizeof(GImage) == 0x48, "GImage layout");

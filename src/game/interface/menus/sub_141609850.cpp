@@ -134,21 +134,22 @@ struct Rect {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141609850(Struct_141609050* owner /* src: GUESS (medium) */,
                               const float* bounds /* src: GUESS (medium) */,
                               const char* label /* src: GUESS (medium) */,
                               Func callback /* src: GUESS (medium) */) {
-    float y2 = bounds[3];  // src: GUESS (high)
-    float x2 = bounds[2];  // src: GUESS (high)
-    float y1 = bounds[1];  // src: GUESS (high)
-    float x1 = bounds[0];  // src: GUESS (high)
-    (owner->unk0C) = x1;
-    (owner->unk10) = y1;
-    (owner->unk14) = x2;
-    (owner->unk18) = y2;
+    float bottomEdge = bounds[3];  // src: GUESS (high)
+    float rightEdge = bounds[2];  // src: GUESS (high)
+    float topEdge = bounds[1];  // src: GUESS (high)
+    float leftEdge = bounds[0];  // src: GUESS (high)
+    (owner->unk0C) = leftEdge;
+    (owner->unk10) = topEdge;
+    (owner->unk14) = rightEdge;
+    (owner->unk18) = bottomEdge;
 
-    float w = x2 - x1;  // src: GUESS (high)
-    float h = y2 - y1;  // src: GUESS (high)
+    float w = rightEdge - leftEdge;  // src: GUESS (high)
+    float h = bottomEdge - topEdge;  // src: GUESS (high)
 
     Struct_141609850_widget* widget = (Struct_141609850_widget*)new Widget();  // src: GUESS (medium)
 

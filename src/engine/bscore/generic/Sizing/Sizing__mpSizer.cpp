@@ -346,13 +346,13 @@ __int64 Sizing__mpSizer::sub_1415f9800(int flags /* src: GUESS (low) */, int val
 }
 
 // sub_1415f9840  name: Sizing::mpSizer::SetSize_IntFlags  // src: GUESS (confidence: low) (RTTI: vtable slot 13 of Sizing::mpSizer; calls slot 14 with two zero floats and the given number)
-// sub_1415f9840: virtual call at vtable+0x70 with (this, a2, 0, a2, 0, 0)
-long long Sizing__mpSizer::sub_1415f9840(unsigned a2) {
+// sub_1415f9840: virtual call at vtable+0x70 with (this, flags, 0, flags, 0, 0)
+long long Sizing__mpSizer::sub_1415f9840(unsigned flags /* src: GUESS (low) */) {
     SKD_FN(1415f9840);
     // retail: xorps xmm1,xmm1 / xorps xmm2,xmm2 (slots 2 and 3 are floats 0.0f; edx is not an argument),
-    // mov r9d,edx (a2 in slot 4), stack [0x20]=[0x28]=0
+    // mov r9d,edx (flags in slot 4), stack [0x20]=[0x28]=0
     typedef long long (*Fn)(void*, float, float, unsigned, unsigned, unsigned);
-    return (*(Fn*)(*(char**)this + 0x70))(this, 0.0f, 0.0f, a2, 0, 0);
+    return (*(Fn*)(*(char**)this + 0x70))(this, 0.0f, 0.0f, flags, 0, 0);
 }
 
 // sub_1415f9870  name: Sizing__mpSizer::SetSize  // src: GUESS (confidence: low) (thin wrapper converting int to float and forwarding to vtable slot +0x70)
@@ -434,14 +434,14 @@ char* Sizing__mpSizer::AddEntry(float valueX /* src: GUESS (low) */, float value
 
 // sub_1415f9ba0  name: Sizing__mpSizer::AddRecord  // src: GUESS (confidence: low) (allocates 0x30-byte record, fills it from args, appends pointer to self+0x60 list with growth)
 // sub_1415f9ba0: allocate 0x30-byte record, initialise from args, append pointer to list at a1+0x60 (grow via sub_140134660 when full)
-long long Sizing__mpSizer::AddRecord(char* src /* src: GUESS (low) */, int tag /* src: GUESS (low) */, int field8 /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) {
+long long Sizing__mpSizer::AddRecord(char* src /* src: GUESS (low) */, int tag /* src: GUESS (low) */, int extraId /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) {
     SKD_FN(1415f9ba0);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_1415f9ba0_record* record = (Struct_1415f9ba0_record*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium)
     long long recordValue = (long long)record;  // src: GUESS (low)
     long long ret = (long long)record;  // src: GUESS (low)
-    // record layout: +0 src ptr, +8 field8, +0xC tag, +0x10 flags, +0x14 copy of src+0xC, +0x28 owner this
+    // record layout: +0 src ptr, +8 extraId, +0xC tag, +0x10 flags, +0x14 copy of src+0xC, +0x28 owner this
     if (record) {
         record->unk00 = src;
         *(long long*)&record->unk14 = 0;  // src: GUESS (confidence: medium) (read off the code: member none)
@@ -450,7 +450,7 @@ long long Sizing__mpSizer::AddRecord(char* src /* src: GUESS (low) */, int tag /
         record->unk10 = flags;
         record->unk28 = this;
         record->unk0C = tag;
-        record->unk08 = field8;
+        record->unk08 = extraId;
         _mm_storeu_ps(&record->unk14, _mm_loadu_ps((const float*)(src + 0xc)));
     } else {
         record = 0;
@@ -480,15 +480,16 @@ Sizing__mpSizer* Sizing__mpSizer::Sizing(void* parent /* src: GUESS (medium) */,
 }
 
 // sub_1415f9340  name: Sizing__mpSizer::FindEntryByKey  // src: GUESS (confidence: low) (linear scan of a pointer range at this+0x58/0x60, matching each element's first qword to the key)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1415f9340: find element in pointer range [this+0x58, this+0x60) whose first qword matches key
 void** Sizing__mpSizer::FindEntryByKey(void* a2__p) {
     SKD_FN(1415f9340);
-    Opaque_1415f9340_a2* a2 = (Opaque_1415f9340_a2*)a2__p;
+    Opaque_1415f9340_a2* key = (Opaque_1415f9340_a2*)a2__p;
     void*** begin = (void***)this->unk58;
     void*** end = (void***)this->unk60;
     size_t count = end - begin;
     for (size_t i = 0; i < count; ++i) {
-        if (*begin[i] == a2)
+        if (*begin[i] == key)
             return begin[i];
     }
     return nullptr;

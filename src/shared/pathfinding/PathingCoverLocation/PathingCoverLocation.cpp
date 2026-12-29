@@ -211,10 +211,10 @@ PathingCoverLocation* PathingCoverLocation::DeletingDtor(unsigned int flags /* s
 }
 
 // sub_1404f4460  name: PathingCoverLocation::PathingCoverLocation  // src: GUESS (confidence: high) (sets base at +8 and vtable, zeroes fields, returns the object; it is the class constructor)
-PathingCoverLocation* PathingCoverLocation::Construct_1404f4460(__int64 a2) {
+PathingCoverLocation* PathingCoverLocation::Construct_1404f4460(__int64 sourceRef /* src: GUESS (low) */) {
     SKD_FN(1404f4460);
     PathingCoverLocation* self = this;
-    TESObjectREFR* obj = (TESObjectREFR*)a2;
+    TESObjectREFR* obj = (TESObjectREFR*)sourceRef;
     Struct_1404f4460_tempRef* tempRef /* src: GUESS (medium) */ = 0;
     BSPathingLocation_ctor_b65c0(((Struct_1404f4460_self*)self)->unk08);
     *(void**)self = PathingCoverLocation_vftable;
@@ -257,7 +257,7 @@ PathingCoverLocation* PathingCoverLocation::Construct_1404f4520(__int64 initArg 
 }
 
 // sub_1404f45e0  name: PathingCoverLocation::PathingCoverLocation  // src: FO4_PDB (PathingCoverLocation::PathingCoverLocation, grow rv6 G3)
-PathingCoverLocation* PathingCoverLocation::Construct_1404f45e0(float* a2 /* src: GUESS (low) */, long long a3 /* src: GUESS (low) */) {
+PathingCoverLocation* PathingCoverLocation::Construct_1404f45e0(float* pointPos /* src: GUESS (low) */, long long spaceHandle /* src: GUESS (low) */) {
     SKD_FN(1404f45e0);
     BSPathingLocation_ctor_b65c0(((Struct_1404f4460_self*)this)->unk08);
     (*(const PathingCoverLocation_vtbl**)this) = (const PathingCoverLocation_vtbl*)PathingCoverLocation_vftable;
@@ -268,9 +268,9 @@ PathingCoverLocation* PathingCoverLocation::Construct_1404f45e0(float* a2 /* src
     this->edgeDirection.z = 0;
     Hold h;
     h.p = 0;
-    Pathing_GetPathingCell_dafd0(Pathing_pInstance, a2, a3, &h.p);
+    Pathing_GetPathingCell_dafd0(Pathing_pInstance, pointPos, spaceHandle, &h.p);
     // PathingCoverLocation::Init
-    BSPathingLocation_SetLocationAndCell((PathingCoverLocation*)((Struct_1404f4460_self*)this)->unk08, (int*)a2, &h.p);
+    BSPathingLocation_SetLocationAndCell((PathingCoverLocation*)((Struct_1404f4460_self*)this)->unk08, (int*)pointPos, &h.p);
     return this;
 }
 

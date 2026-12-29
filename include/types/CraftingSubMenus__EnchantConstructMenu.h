@@ -71,7 +71,7 @@ struct CraftingSubMenus__EnchantConstructMenu : public CraftingSubMenus__Craftin
     SKD_METHOD long long PopulateChargeSliderData(Struct_140924080* ctx /* src: GUESS (low) */); // sub_140924080
     SKD_METHOD void RenameItem_Impl(char* node__p /* src: GUESS (medium) */, void** owner /* src: GUESS (low) */, void* hookParam /* src: GUESS (low) */); // sub_140926150
     SKD_METHOD unsigned char UpdateInterface();         // sub_140928890
-    SKD_METHOD CraftingSubMenus__EnchantConstructMenu* EnchantConstructMenu(long long* a2, TESFurniture* a3); // sub_14091b010
+    SKD_METHOD CraftingSubMenus__EnchantConstructMenu* EnchantConstructMenu(long long* initArgs /* src: GUESS (medium) */, TESFurniture* furniture /* src: GUESS (medium) */); // sub_14091b010
     SKD_METHOD void CraftItem();                        // sub_140920860
     SKD_METHOD long long DisenchantSelectedItem();      // sub_140921de0
     SKD_METHOD __int64 RenameItem(const char* newName /* src: GUESS (medium) */); // sub_140922270

@@ -53,15 +53,16 @@ __forceinline Variant::~Variant() {
 }  // namespace
 
 // ctx: holds form list at +0x08 and extra arg at +0x10; out: destination array of 2 variants
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1409edc10(_A0x025735f6__ActiveMagicEffectEventArguments* self /* src: GUESS (medium) */, Arr* out /* src: GUESS (medium) */) {
     TagScope tag(0x14);
     BSTArray_T_SetSize(out, 2u);
 
     Struct_1409edc10_pForms* pForms = (Struct_1409edc10_pForms*)self->effectEvent;  // src: GUESS (medium)
-    char* f1 = (char*)pForms->unk08;  // src: GUESS (medium)
-    char* c1 = (f1 && (unsigned char)f1[0x1A] == 0x3E) ? f1 : nullptr;  // src: GUESS (medium)
-    if (c1) {
-        Variant v(c1, (char*)self->virtualMachine);  // src: GUESS (medium)
+    char* secondForm = (char*)pForms->unk08;  // src: GUESS (medium)
+    char* secondObject = (secondForm && (unsigned char)secondForm[0x1A] == 0x3E) ? secondForm : nullptr;  // src: GUESS (medium)
+    if (secondObject) {
+        Variant v(secondObject, (char*)self->virtualMachine);  // src: GUESS (medium)
         BSScript_Variable_Assign(out->data, v.d);
     } else {
         unsigned long long* dst = out->data;  // src: GUESS (medium)
@@ -70,10 +71,10 @@ extern "C" bool sub_1409edc10(_A0x025735f6__ActiveMagicEffectEventArguments* sel
     }
 
     Struct_1409edc10_pForms* pForms2 = (Struct_1409edc10_pForms*)self->effectEvent;  // src: GUESS (medium)
-    char* f0 = (char*)pForms2->unk00;  // src: GUESS (medium)
-    char* c0 = (f0 && (unsigned char)f0[0x1A] == 0x3E) ? f0 : nullptr;  // src: GUESS (medium)
-    if (c0) {
-        Variant v(c0, (char*)self->virtualMachine);  // src: GUESS (medium)
+    char* firstForm = (char*)pForms2->unk00;  // src: GUESS (medium)
+    char* firstObject = (firstForm && (unsigned char)firstForm[0x1A] == 0x3E) ? firstForm : nullptr;  // src: GUESS (medium)
+    if (firstObject) {
+        Variant v(firstObject, (char*)self->virtualMachine);  // src: GUESS (medium)
         BSScript_Variable_Assign(out->data + 2, v.d);
     } else {
         unsigned long long* dst = out->data;  // src: GUESS (medium)

@@ -13,7 +13,7 @@ struct Struct_141207fd0;  // classhdr: method type
 struct PathManagerImpl {
     SKD_METHOD char BuildPath(void** taskData /* src: GUESS (low) */, void** taskArg /* src: GUESS (low) */); // sub_1411f56a0
     SKD_METHOD void Update(void* pool__p);              // sub_1411f59b0
-    SKD_METHOD unsigned GetRayCastPath(unsigned long long* keyPtr /* src: GUESS (medium) */, uint64_t arg0 /* src: GUESS (low) */, uint64_t arg1 /* src: GUESS (low) */, Struct_1411f6c20* arg2 /* src: GUESS (low) */); // sub_1411f5e60
+    SKD_METHOD unsigned GetRayCastPath(unsigned long long* keyPtr /* src: GUESS (medium) */, uint64_t startLocation /* src: GUESS (low) */, uint64_t endLocation /* src: GUESS (low) */, Struct_1411f6c20* pathNodes /* src: GUESS (low) */); // sub_1411f5e60
     SKD_METHOD unsigned int GetRayCastPathToNavmesh(unsigned long long* keyPtr /* src: GUESS (medium) */, __int64 ctxA /* src: GUESS (low) */, Struct_141207fd0* ctxB /* src: GUESS (low) */, Struct_1411f6c20* ctxC /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */); // sub_1411f5f80
     SKD_METHOD unsigned RequestPause();                 // sub_1411f60b0
     SKD_METHOD void Pause();                            // sub_1411f6150

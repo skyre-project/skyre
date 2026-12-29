@@ -5,6 +5,6 @@
 struct TESWorldSpace;
 extern "C" TESWorldSpace* TESWorldSpace_dtor_14930(TESWorldSpace* a1, char a2);  // 140314930
 
-extern "C" TESWorldSpace* sub_14031484c(TESModel* a1, char a2) {
-    return TESWorldSpace_dtor_14930((TESWorldSpace*)((char*)a1 - 0x30), a2);
+extern "C" TESWorldSpace* sub_14031484c(TESModel* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return TESWorldSpace_dtor_14930((TESWorldSpace*)((char*)subobject - 0x30), deleteFlags);
 }

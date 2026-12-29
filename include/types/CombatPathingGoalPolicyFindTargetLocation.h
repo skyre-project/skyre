@@ -13,6 +13,6 @@ struct CombatPathingGoalPolicyFindTargetLocation {
     SKD_METHOD bool GetGoalLocation(void* out__p);      // sub_14085d190
     SKD_METHOD long long LoadGame(BGSLoadGameBuffer* stream); // sub_14085d210
     static SKD_METHOD int GetClassType();               // sub_1408610a0
-    SKD_METHOD bool IsGoal(unsigned short* a2);         // sub_14085d150
+    SKD_METHOD bool IsGoal(unsigned short* goalKey /* src: GUESS (medium) */);         // sub_14085d150
     SKD_METHOD void SaveGame(char* b);                  // sub_14085d1f0
 };

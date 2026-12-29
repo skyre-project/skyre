@@ -54,6 +54,7 @@ bool BSTSmallArrayHeapAllocatorCore::Allocate(unsigned auiMinNewSize /* name src
 }
 
 // sub_140ce2780  name: BSTSmallArrayHeapAllocatorCore::Reallocate  // src: FO4_PDB (BSTSmallArrayHeapAllocatorCore::Reallocate, Diaphora partial match (Same rare MD Index, ratio 0.763), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ce2780 -- small-buffer array "reallocate with gap": arr = {u32 cap|0x80000000 (inline flag) @0, storage ptr / inline buffer @+8}.
 // (arr, newCount, nFront, gap, nBack, elemSize, inlineBytes): if empty tail-calls sub_140ce26c0(arr,newCount,elemSize,inlineBytes);
 // otherwise picks the inline buffer (when newCount*elemSize fits inlineBytes) or a fresh MemoryManager block of
@@ -76,12 +77,12 @@ bool BSTSmallArrayHeapAllocatorCore::Reallocate(unsigned auiMinNewSizeInItems /*
     } else {
         unsigned q = (auiElemSize + 0xf) / auiElemSize;  // src: GUESS (low) minimum element count
         if (q < auiMinNewSizeInItems) q = auiMinNewSizeInItems;
-        unsigned c2 = cap * 2;  // src: GUESS (medium) doubled capacity
-        if (c2 < q) c2 = q;
+        unsigned doubledCap = cap * 2;  // src: GUESS (medium) doubled capacity
+        if (doubledCap < q) doubledCap = q;
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        nw = (unsigned*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, c2 * auiElemSize, 0, 0);
+        nw = (unsigned*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, doubledCap * auiElemSize, 0, 0);
         if (!nw) return false;
-        newCap = c2 & 0x7fffffff;
+        newCap = doubledCap & 0x7fffffff;
     }
     arr[0] = newCap;
     if (auiFrontCopyCount && old != nw) crt_memmove_s_0c1d0(nw, auiFrontCopyCount * auiElemSize, old, auiFrontCopyCount * auiElemSize);

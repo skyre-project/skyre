@@ -9,6 +9,7 @@ extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 extern "C" float acosf_a98fa(float);  // 1415a98fa
 
 // sub_140f03cf0  name: NiBillboardNode::RotateToCenter  // src: LE_MAP (?RotateToCenter@NiBillboardNode@@IAE_NPBVNiCamera@@ABVNiPoint3@@AAV3@22@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f03cf0: NiBillboardNode helper -- build a rotation that turns the billboard's facing axis towards the
 // camera direction. cam (a2) holds its basis at +0x7c.. and its world position at +0xa0; p (a3) is the billboard
 // position. Writes the negated first basis column into out4 (a4), the next two columns into out5/out6, and, when
@@ -19,10 +20,10 @@ unsigned char NiBillboardNode::RotateToCenter(NiCamera* camera /* src: GUESS (me
     float dx = camera->world.translate.x - billboardPos[0];
     float dy = camera->world.translate.y - billboardPos[1];
     float dz = camera->world.translate.z - billboardPos[2];
-    float d2 = (dy * dy + dx * dx) + dz * dz;
-    if (!(d2 >= 0.001f))
+    float distSquared = (dy * dy + dx * dx) + dz * dz;
+    if (!(distSquared >= 0.001f))
         return 0;
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(d2)));
+    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSquared)));
     float nx, ny, nz;
     if (len > 1e-6f) {
         float inv = 1.0f / len;
@@ -75,26 +76,26 @@ unsigned char NiBillboardNode::RotateToCenter(NiCamera* camera /* src: GUESS (me
         float kzkx = (kz * kx) * t;
         float R10 = kz * s + kykx;
         float R13 = kykx - kz * s;
-        float f12 = kzkx - ky * s;
-        float f5 = ky * s + kzkx;
+        float rotZxMinus = kzkx - ky * s;
+        float rotZxPlus = ky * s + kzkx;
         float kzky = (kz * ky) * t;
-        float f7 = (ky * ky) * t + c;
-        float f11 = kx * s + kzky;
-        float f15 = kzky - kx * s;
-        float f16 = (kx * kx) * t + c;
-        float f3 = (kz * kz) * t + c;
+        float rotYy = (ky * ky) * t + c;
+        float rotYzPlus = kx * s + kzky;
+        float rotYzMinus = kzky - kx * s;
+        float rotXx = (kx * kx) * t + c;
+        float rotZz = (kz * kz) * t + c;
         facingOut[1] = ny;
         {
             float x = sideOut[0], y = sideOut[1], z = sideOut[2];
-            sideOut[0] = (y * R10 + x * f16) + z * f12;
-            sideOut[2] = (y * f15 + x * f5) + z * f3;
-            sideOut[1] = (x * R13 + y * f7) + z * f11;
+            sideOut[0] = (y * R10 + x * rotXx) + z * rotZxMinus;
+            sideOut[2] = (y * rotYzMinus + x * rotZxPlus) + z * rotZz;
+            sideOut[1] = (x * R13 + y * rotYy) + z * rotYzPlus;
         }
         {
             float x = upOut[0], y = upOut[1], z = upOut[2];
-            upOut[0] = (y * R10 + x * f16) + z * f12;
-            upOut[1] = (x * R13 + y * f7) + z * f11;
-            upOut[2] = (y * f15 + x * f5) + z * f3;
+            upOut[0] = (y * R10 + x * rotXx) + z * rotZxMinus;
+            upOut[1] = (x * R13 + y * rotYy) + z * rotYzPlus;
+            upOut[2] = (y * rotYzMinus + x * rotZxPlus) + z * rotZz;
         }
     }
     return 1;

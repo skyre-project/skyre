@@ -25,14 +25,14 @@ static_assert(sizeof(Struct_1410b9d00_tls) == 0x60, "Struct_1410b9d00_tls layout
 
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" long long sub_1410b9d00(Struct_1410b9d00_self* self /* src: GUESS (medium) */, unsigned int a2 /* src: GUESS (low) */) {
+extern "C" long long sub_1410b9d00(Struct_1410b9d00_self* self /* src: GUESS (medium) */, unsigned int blockId /* src: GUESS (low) */) {
     unsigned short id = self->unk08;  // src: GUESS (medium) (u16 at +8, 0xFFFF = unset)
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) (thread-local context slot)
     hkMemoryAllocator* obj = tls->heap;  // src: GUESS (low) (dispatch object from TLS context)
     if (id != 0xFFFF)
-        a2 = id;  // use the stored id when it is set
+        blockId = id;  // use the stored id when it is set
     try {
-        return ((long long (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)obj)->blockFree)(obj, self, a2);
+        return ((long long (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)obj)->blockFree)(obj, self, blockId);
     } catch (...) {
         throw;
     }

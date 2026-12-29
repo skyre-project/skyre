@@ -5,6 +5,6 @@
 struct ConeProjectile;
 extern "C" ConeProjectile* ConeProjectile_dtor_e3380(ConeProjectile* a1, char a2);  // 1407e3380
 
-extern "C" ConeProjectile* sub_1407e335c(BSTEventSink* a1, char a2) {
-    return ConeProjectile_dtor_e3380((ConeProjectile*)((char*)a1 - 0x30), a2);
+extern "C" ConeProjectile* sub_1407e335c(BSTEventSink* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return ConeProjectile_dtor_e3380((ConeProjectile*)((char*)subobject - 0x30), deleteFlags);
 }

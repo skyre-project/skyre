@@ -162,7 +162,7 @@ struct bhkCharacterController : public NiRefObject {
     SKD_METHOD void SetWorld(bhkWorld* newTarget /* src: GUESS (medium) */);         // sub_141064570
     SKD_METHOD long long SetCollisionGroup(int highBits /* src: GUESS (medium) */); // sub_141064610
     SKD_METHOD float GetFallDistance();                 // sub_141064a70
-    SKD_METHOD char ApplyBodyProperty(unsigned id /* src: GUESS (low) */, long long p3 /* src: GUESS (low) */); // sub_141064b30
+    SKD_METHOD char ApplyBodyProperty(unsigned id /* src: GUESS (low) */, long long propValue /* src: GUESS (low) */); // sub_141064b30
     SKD_METHOD int Move(char* sd);                      // sub_141064d20
     SKD_METHOD long long MoveImmobile(char* outBuf /* src: GUESS (low) */, bool checkContext /* src: GUESS (low) */);            // sub_141065c60
     SKD_METHOD void ChangeSize(float stepScale /* src: GUESS (medium) */);              // sub_141065d20
@@ -177,7 +177,7 @@ struct bhkCharacterController : public NiRefObject {
     SKD_METHOD void SetNiObject(BSFadeNode* arg /* src: GUESS (low) */);             // sub_141064ae0
     SKD_METHOD void SetHavokPosition(float* v);         // sub_1406c2c50
     SKD_METHOD char* Construct_141063880(bhkCharacterControllerCinfo* cinfo); // sub_141063880
-    SKD_METHOD void* SetSize(float a2);                 // sub_141064670
+    SKD_METHOD void* SetSize(float size /* src: GUESS (high) */);                 // sub_141064670
     SKD_METHOD void SetShapeType(int index /* src: GUESS (medium) */); // sub_1410647b0
     SKD_METHOD long long Reset();                       // sub_141065ed0
     SKD_METHOD void ApplyVelocityMod();                 // sub_141066020
@@ -186,7 +186,7 @@ struct bhkCharacterController : public NiRefObject {
     SKD_METHOD bool CheckInsideOfObject();              // sub_1410663f0
     static SKD_METHOD bool IsShapeConsideredPenetrating(hkpShape* obj /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */, bool allowIfUnset /* src: GUESS (low) */, unsigned int index /* src: GUESS (medium) */); // sub_141068740
     SKD_METHOD bool CheckGoodPos(void* arg__p, const Struct_141063e80* flags, bool doSecond); // sub_141063e80
-    SKD_METHOD void Jump(float a2);                     // sub_1410645e0
+    SKD_METHOD void Jump(float jumpHeightRaw /* src: GUESS (medium) */);                     // sub_1410645e0
     SKD_METHOD bhkCharacterController* Destruct_141069680(unsigned int flags /* src: GUESS (high) */) noexcept; // sub_141069680
     SKD_METHOD float GetRadius();                       // sub_141064690
     SKD_METHOD void UpdateDistanceToTarget(float* pos /* src: GUESS (medium) */, float* obj /* src: GUESS (medium) */); // sub_141064c90
@@ -196,7 +196,7 @@ struct bhkCharacterController : public NiRefObject {
     SKD_METHOD void* fk01_GetChildNodeOfHolder();       // sub_1410661d0
     SKD_METHOD long long ReleaseHavokObject();          // sub_141066240
     static SKD_METHOD bool CheckLayerPenetration(unsigned type); // sub_1410687b0
-    SKD_METHOD void ProcessHurtfulBody(hkpWorldObject* a2, void* a3__p); // sub_141066c60
+    SKD_METHOD void ProcessHurtfulBody(hkpWorldObject* hurtBody /* src: GUESS (medium) */, void* a3__p); // sub_141066c60
 };
 
 static_assert(sizeof(bhkCharacterController) == 0x330, "bhkCharacterController layout");

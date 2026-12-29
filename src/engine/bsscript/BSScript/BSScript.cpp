@@ -375,7 +375,7 @@ struct TmpV6 {
 // sub_141496e70  name: BSScript::CreateVirtualMachine  // src: LE_MAP (?CreateVirtualMachine@BSScript@@YA_NAAV?$BSTSmartPointer@VIVirtualMachine@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@AAPAVIVMSaveLoadInterface@1@AAPAVIVMDebugInterface@1@AAVErrorLogger@1@AAUIMemoryPagePolicy@1@AAUIObjectHandlePolicy@1@AAVObjectBindPolicy@1@AAVIFreezeQuery@1@AAVIStackCallbackSaveInterface@1@PAVIProfilePolicy@1@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Resolves a shared-ref object via sub_1414af8d0/sub_1414b01c0, swaps the held ref, and writes out-pointers.
 // static
-unsigned char BSScript::CreateVirtualMachine(void* refHolder__p, s64* outA /* src: GUESS (medium) */, s64* outB /* src: GUESS (medium) */, SkyrimScript__Logger* logger /* src: GUESS (low) */, BSScript__SimpleAllocMemoryPagePolicy* a5, SkyrimScript__HandlePolicy* a6, SkyrimScript__ObjectBindPolicy* a7, __int64 a8, __int64 a9, SkyrimScript__Profiler* a10, BSScript__ISavePatcherInterface* a11) {
+unsigned char BSScript::CreateVirtualMachine(void* refHolder__p, s64* outA /* src: GUESS (medium) */, s64* outB /* src: GUESS (medium) */, SkyrimScript__Logger* logger /* src: GUESS (low) */, BSScript__SimpleAllocMemoryPagePolicy* pagePolicy /* src: GUESS (high) */, SkyrimScript__HandlePolicy* handlePolicy /* src: GUESS (high) */, SkyrimScript__ObjectBindPolicy* bindPolicy /* src: GUESS (high) */, __int64 freezeQuery /* src: GUESS (high) */, __int64 stackCallbacks /* src: GUESS (high) */, SkyrimScript__Profiler* profiler /* src: GUESS (high) */, BSScript__ISavePatcherInterface* savePatcher /* src: GUESS (high) */) {
     SKD_FN(141496e70);
     Struct_141496e70_refHolder* refHolder /* src: GUESS (medium) */ = (Struct_141496e70_refHolder*)refHolder__p;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
@@ -387,7 +387,7 @@ unsigned char BSScript::CreateVirtualMachine(void* refHolder__p, s64* outA /* sr
     BSScript__Internal__VirtualMachine* sharedAlloc = (BSScript__Internal__VirtualMachine*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x9518, 0, 0);  // src: GUESS (medium)
     BSScript__Internal__VirtualMachine* obj;  // src: GUESS (medium)
     if (sharedAlloc)
-        obj = sharedAlloc->VirtualMachine(logger, a5, a6, (__int64)a7, a8, a9, (__int64)a10, (__int64)a11);
+        obj = sharedAlloc->VirtualMachine(logger, pagePolicy, handlePolicy, (__int64)bindPolicy, freezeQuery, stackCallbacks, (__int64)profiler, (__int64)savePatcher);
     else
         obj = 0;
     if (obj && BSScript_Internal_VirtualMachine_Initialize(obj)) {

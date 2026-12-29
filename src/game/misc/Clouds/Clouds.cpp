@@ -527,7 +527,8 @@ void Clouds::Init(NiNode* parentNode /* src: GUESS (medium) */) {
 }
 
 // sub_14040c220  name: Clouds::Update  // src: COMMONLIB (vtable slot 0x3: void Update(Sky* a_sky, float a_arg2) override)
-void Clouds::Update(Sky* sky /* src: GUESS (high) */, float arg2 /* src: GUESS (high) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+void Clouds::Update(Sky* sky /* src: GUESS (high) */, float frameTime /* src: GUESS (high) */) {
     SKD_FN(14040c220);
     SkyObject_Update();
     TESWeather* weather = sky->currentWeather;  // src: GUESS (low)
@@ -544,7 +545,7 @@ void Clouds::Update(Sky* sky /* src: GUESS (high) */, float arg2 /* src: GUESS (
     int mode = sky->mode;
     if (mode == 3 || mode == 2) {
         if (count) {
-            float step = arg2 * 0.1f;
+            float step = frameTime * 0.1f;
             for (int i = 0; i < (int)count; ++i) {
                 Struct_14040c220_node* node = (Struct_14040c220_node*)((char**)(&this->clouds[0]))[(int64_t)i];
                 char* prop = node->unk128;
@@ -568,43 +569,43 @@ void Clouds::Update(Sky* sky /* src: GUESS (high) */, float arg2 /* src: GUESS (
 
                 float maxVal = fWeatherCloudSpeedMax;
                 float minVal = -maxVal;
-                uint8_t b1 = 0x33;
-                uint8_t b2 = 0x33;
-                int n1 = weather->numCloudLayers;  // src: GUESS (low)
-                if (n1 > 0) {
-                    int idx = (i < n1) ? i : 0;
-                    b1 = ((Struct_14040c220_weather*)((char*)weather + idx))->unk220;
-                    b2 = ((Struct_14040c220_weather*)((char*)weather + idx))->unk240;
+                uint8_t layerValueA = 0x33;
+                uint8_t layerValueB = 0x33;
+                int layerCount = weather->numCloudLayers;  // src: GUESS (low)
+                if (layerCount > 0) {
+                    int idx = (i < layerCount) ? i : 0;
+                    layerValueA = ((Struct_14040c220_weather*)((char*)weather + idx))->unk220;
+                    layerValueB = ((Struct_14040c220_weather*)((char*)weather + idx))->unk240;
                 }
                 float span = maxVal - minVal;
-                float val1 = (float)b2 * span * 0.0039370079f + minVal;
-                float val2 = (float)b1 * span * 0.0039370079f + minVal;
+                float val1 = (float)layerValueB * span * 0.0039370079f + minVal;
+                float val2 = (float)layerValueA * span * 0.0039370079f + minVal;
 
                 if (lastWeather) {
                     float pct = sky->currentWeatherPct;
                     float minVal2 = -maxVal;
-                    uint8_t b3 = 0x33;
-                    uint8_t b4 = 0x33;
-                    int n2 = lastWeather->unk7D0;
-                    float w1 = pct * val1;
-                    float w2 = pct * val2;
-                    if (n2 > 0) {
-                        int idx = (i < n2) ? i : 0;
-                        b3 = ((Struct_14040c220_lastWeather_b*)((char*)lastWeather + idx))->unk220;
-                        b4 = ((Struct_14040c220_lastWeather_b*)((char*)lastWeather + idx))->unk240;
+                    uint8_t lastLayerValueA = 0x33;
+                    uint8_t lastLayerValueB = 0x33;
+                    int lastLayerCount = lastWeather->unk7D0;
+                    float weightedValueA = pct * val1;
+                    float weightedValueB = pct * val2;
+                    if (lastLayerCount > 0) {
+                        int idx = (i < lastLayerCount) ? i : 0;
+                        lastLayerValueA = ((Struct_14040c220_lastWeather_b*)((char*)lastWeather + idx))->unk220;
+                        lastLayerValueB = ((Struct_14040c220_lastWeather_b*)((char*)lastWeather + idx))->unk240;
                     }
                     float span2 = maxVal - minVal2;
                     float invPct = 1.0f - pct;
-                    val1 = ((float)b4 * span2 * 0.0039370079f + minVal2) * invPct + w1;
-                    val2 = ((float)b3 * span2 * 0.0039370079f + minVal2) * invPct + w2;
+                    val1 = ((float)lastLayerValueB * span2 * 0.0039370079f + minVal2) * invPct + weightedValueA;
+                    val2 = ((float)lastLayerValueA * span2 * 0.0039370079f + minVal2) * invPct + weightedValueB;
                 }
 
-                float d1 = val1 * step;
-                float d2 = val2 * step;
+                float scrollDeltaA = val1 * step;
+                float scrollDeltaB = val2 * step;
                 if ((uint16_t)i < 0x20u) {
                     uint16_t idx = i;
-                    g_Clouds_Update_data[idx * 2] += d1;
-                    g_Clouds_Update_data[idx * 2 + 1] += d2;
+                    g_Clouds_Update_data[idx * 2] += scrollDeltaA;
+                    g_Clouds_Update_data[idx * 2 + 1] += scrollDeltaB;
                 }
             }
         }
@@ -675,8 +676,8 @@ void Clouds::Update(Sky* sky /* src: GUESS (high) */, float arg2 /* src: GUESS (
                 mask = 1;
             }
         } else {
-            int m2 = sky->mode;
-            if (m2 == 3 || m2 == 2) {
+            int skyMode = sky->mode;
+            if (skyMode == 3 || skyMode == 2) {
                 this->SetBaseTexturesFromWeather(weather);  // src: GUESS (low)
             }
         }
@@ -689,10 +690,10 @@ void Clouds::Update(Sky* sky /* src: GUESS (high) */, float arg2 /* src: GUESS (
             Struct_14040c220_node* node = (Struct_14040c220_node*)((Struct_14040c220_slotPtr*)slotPtr)[-1].unk00;
             Struct_14040c220_prop* prop = (Struct_14040c220_prop*)node->unk128;
             if (lastWeather) {
-                uint32_t f7 = weather->cloudLayerDisabledBits & mask;  // src: GUESS (low)
-                uint32_t f8 = lastWeather->unk660 & mask;
-                if (!f7) {
-                    if (!f8) {
+                uint32_t currentDisabled = weather->cloudLayerDisabledBits & mask;  // src: GUESS (low)
+                uint32_t lastDisabled = lastWeather->unk660 & mask;
+                if (!currentDisabled) {
+                    if (!lastDisabled) {
                         if (!*slotPtr)
                             BSTextureDB_GetTextureFromHandle(&((volatile signed __int32**)this)[((int64_t)idx + 0x42)], &((__int64*)(&this->transTextureHandle[0]))[(int64_t)idx]);
                         if (*slotPtr) {
@@ -711,7 +712,7 @@ void Clouds::Update(Sky* sky /* src: GUESS (high) */, float arg2 /* src: GUESS (
                     }
                     float v = sky->currentWeatherPct;
                     prop->unkB8 = (v > 0.0000099999997f) ? v : 0.0000099999997f;
-                } else if (!f8) {
+                } else if (!lastDisabled) {
                     if (!this->lastWeather) {
                         AssignRef((volatile signed __int32**)&((Struct_14040c220_prop_2*)prop)->unkA0, g_pNiSourceTexture_11);
                         prop->unk34 = 0x7FFFFFFF;
@@ -720,7 +721,7 @@ void Clouds::Update(Sky* sky /* src: GUESS (high) */, float arg2 /* src: GUESS (
                     prop->unkB8 = (v > 0.0000099999997f) ? v : 0.0000099999997f;
                 }
             } else {
-                if (arg2 != 0.0f || *(uint8_t*)&this->needsTransTextureLoad != 0) {
+                if (frameTime != 0.0f || *(uint8_t*)&this->needsTransTextureLoad != 0) {
                     if (!*slotPtr)
                         BSTextureDB_GetTextureFromHandle(&((volatile signed __int32**)this)[((int64_t)idx + 0x42)], &((__int64*)(&this->transTextureHandle[0]))[(int64_t)idx]);
                     if (*slotPtr) {

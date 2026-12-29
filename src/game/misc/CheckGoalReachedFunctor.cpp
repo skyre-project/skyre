@@ -86,8 +86,8 @@ CheckGoalReachedFunctor* CheckGoalReachedFunctor::DeletingDtor(unsigned int flag
 }
 
 // sub_1411cc960  name: CheckGoalReachedFunctor::LoadGame  // src: FO4_PDB (CheckGoalReachedFunctor::LoadGame, Diaphora best match (Equal assembly, ratio 1.000), agrees with candidate rank 1)
-// sub_1411cc960: tail-calls virtual slot +0x8 on a2 with (a1 + 8) as the second argument.
-int64_t CheckGoalReachedFunctor::LoadGame_1411cc960(PathingStreamLoadGame* a2) {
+// sub_1411cc960: tail-calls virtual slot +0x8 on stream with (a1 + 8) as the second argument.
+int64_t CheckGoalReachedFunctor::LoadGame_1411cc960(PathingStreamLoadGame* stream /* src: GUESS (high) */) {
     SKD_FN(1411cc960);
-    return ((int64_t (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(a2))->DoRead_1)(a2, (char*)&this->pointOnRadiusParameter);
+    return ((int64_t (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, (char*)&this->pointOnRadiusParameter);
 }

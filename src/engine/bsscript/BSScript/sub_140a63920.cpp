@@ -114,6 +114,7 @@ struct RecGuard {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_140a63920(unsigned long long* out /* src: GUESS (medium) */, TESQuest* key /* src: GUESS (medium) */, BSScript__IVirtualMachine* ctx /* src: GUESS (medium) */) {
     *out = 0;
     *(unsigned int*)out = 0;
@@ -156,13 +157,13 @@ extern "C" unsigned long long* sub_140a63920(unsigned long long* out /* src: GUE
             BSScript__IObjectHandlePolicy* owner2 = (BSScript__IObjectHandlePolicy*)ctx->GetObjectHandlePolicy1();  // src: GUESS (low)
             unsigned int outIndex = 0;  // src: GUESS (low)
             {
-                RefPtr sp2;
+                RefPtr innerHolder;
                 RefObj* innerObj = nullptr;  // src: GUESS (low)
                 RefObj* innerRef = (RefObj*)((Struct_140a63920_p*)rec.p)->unk08;  // src: GUESS (low)
                 if (innerRef) {
                     innerObj = innerRef;
                     _InterlockedIncrement(&innerRef->refCount);
-                    sp2.p = innerRef;
+                    innerHolder.p = innerRef;
                 }
                 if (ctx->GetTypeIDForScriptObject(((Struct_140a63920_innerObj*)innerObj)->unk08, &outIndex)) {
                     void* token2 = (void*)owner2->GetHandleForObject(0x4D, key);  // src: GUESS (low)

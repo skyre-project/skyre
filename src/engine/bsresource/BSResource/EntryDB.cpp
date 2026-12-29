@@ -1172,14 +1172,14 @@ void EntryDB::CancelLoads_1405079f0() {
 // sub_140508150: cloned from sub_14051f270 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140508150: a1 += 0xd0; pair={a1,a2}; sub_140506a30(a1+0x60, pair, retaddr+8); return 0-init dword
 // body: MUDCRAB (unmapped/support/Function_508150.cpp)
-unsigned int EntryDB::DispatchToSubobject(void* arg2 /* src: GUESS (low) */) {
+unsigned int EntryDB::DispatchToSubobject(void* payload /* src: GUESS (low) */) {
     SKD_FN(140508150);
     char* object /* src: GUESS (low) */ = (char*)this + 0xD0;
     struct Request {
         void* object;  // src: GUESS (medium)
         void* arg;     // src: GUESS (medium)
         unsigned int result;  // src: GUESS (medium) returned dword, zeroed first
-    } request = { object, arg2, 0 };
+    } request = { object, payload, 0 };
     unsigned long long unused;  // out slot the callee is handed; nothing reads it here
     BSResource_FlushDeferredEntries(object + 0x60, (void**)&request, (char*)&unused);
     return request.result;
@@ -1365,10 +1365,10 @@ struct EntryTableView_14050f180 {
 // sub_14050f180  name: BSScatterTable::Remove  // src: GUESS (confidence: medium) (spin-locked hash table; stores a sentinel into the slot and adjusts live/tombstone counts, so it is )
 // Spin-locked hash-table insert with scope guard (sub_14050f180).
 // body: MUDCRAB (bssystem/EntryDB_42eed0.cpp)
-long long EntryDB::Remove(void* key /* src: GUESS (medium) */, void* a3 /* src: GUESS (low) */) {
+long long EntryDB::Remove(void* key /* src: GUESS (medium) */, void* streamOut /* src: GUESS (low) */) {
     SKD_FN(14050f180);
     EntryRecordPath_14050f180 path;
-    BSResource_Table_FindOrCreateRecord((Struct_140ec8080*)path.d, (Struct_140ec9c20*)key, (void**)a3);
+    BSResource_Table_FindOrCreateRecord((Struct_140ec8080*)path.d, (Struct_140ec9c20*)key, (void**)streamOut);
     ((EntryTableView_14050f180*)((Struct_140509890_this*)this)->unk110)->Remove(key);
     return 0;
 }

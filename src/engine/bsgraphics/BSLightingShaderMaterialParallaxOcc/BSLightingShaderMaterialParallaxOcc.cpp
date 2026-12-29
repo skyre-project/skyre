@@ -170,6 +170,7 @@ void BSLightingShaderMaterialParallaxOcc::ClearTextures() {
 }
 
 // sub_141526530  name: BSLightingShaderMaterialParallaxOcc::ReceiveValuesFromRootMaterial  // src: COMMONLIB (vtable slot 0xa: void ReceiveValuesFromRootMaterial(bool a_skinned, bool a_rimLighting, bool a_softLighting, bool a_backLighting, bool a_MSN) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void BSLightingShaderMaterialParallaxOcc::ReceiveValuesFromRootMaterial(bool skinned__p /* src: GUESS (medium) */, bool rimLighting__p /* src: GUESS (medium) */, bool softLighting__p /* src: GUESS (medium) */, bool backLighting__p /* src: GUESS (medium) */, bool msn__p /* src: GUESS (medium) */, void* a7__p, void* a8__p) {
     SKD_FN(141526530);
     char skinned = skinned__p;
@@ -177,9 +178,9 @@ void BSLightingShaderMaterialParallaxOcc::ReceiveValuesFromRootMaterial(bool ski
     char softLighting = softLighting__p;
     unsigned char backLighting = backLighting__p;
     char msn = msn__p;
-    long long a7 = (long long)a7__p;
-    long long a8 = (long long)a8__p;
-    long long result /* src: GUESS (high) */ = BSLightingShaderMaterialBase_ReceiveValuesFromRootMaterial(this, skinned, rimLighting, softLighting, backLighting, msn, a7, a8);
+    long long extraFlags = (long long)a7__p;
+    long long extraState = (long long)a8__p;
+    long long result /* src: GUESS (high) */ = BSLightingShaderMaterialBase_ReceiveValuesFromRootMaterial(this, skinned, rimLighting, softLighting, backLighting, msn, extraFlags, extraState);
     if (this->heightTexture == 0) {
         result = (long long)g_pNiSourceTexture_8;
         if (g_pNiSourceTexture_8) {

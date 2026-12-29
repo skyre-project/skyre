@@ -320,8 +320,8 @@ void BGSConstructFormsInAllFilesMap::Clear() {
 }
 
 // sub_1401fb910  name: BGSConstructFormsInAllFilesMap::AddReference  // src: LE_MAP (?AddReference@BGSConstructFormsInAllFilesMap@@QAEXPAVTESObjectCELL@@II@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1401fb910 (SkyrimSE.exe 1.7.104.0): if (p2 && (r = fc310(self, p3))): look r up in the bucket table at self+0x28 (mask self+0xc-1); on miss allocate a 0x48-byte node and insert; then fa3f0(node, p2, 0, p3, p4); self->+0x78++
-void BGSConstructFormsInAllFilesMap::AddReference(TESObjectCELL* form /* src: GUESS (medium) */, unsigned int key /* src: GUESS (low) */, unsigned int p4 /* src: GUESS (low) */) {
+// sub_1401fb910 (SkyrimSE.exe 1.7.104.0): if (p2 && (r = fc310(self, p3))): look r up in the bucket table at self+0x28 (mask self+0xc-1); on miss allocate a 0x48-byte node and insert; then fa3f0(node, p2, 0, p3, addFlags); self->+0x78++
+void BGSConstructFormsInAllFilesMap::AddReference(TESObjectCELL* form /* src: GUESS (medium) */, unsigned int key /* src: GUESS (low) */, unsigned int addFlags /* src: GUESS (low) */) {
     SKD_FN(1401fb910);
     if (form != 0) {
         Struct_1401fb910_entry* entry = (Struct_1401fb910_entry*)BGSConstructFormsInAllFilesMap_GetFileForFormID(((Struct_1401fb790*)this), key);  // src: GUESS (medium)
@@ -368,7 +368,7 @@ void BGSConstructFormsInAllFilesMap::AddReference(TESObjectCELL* form /* src: GU
                 hashValue = (unsigned long long)newNodeAlias;
                 BSScatterTable_InsertOrAssign(&((Struct_1401fb790*)this)->unk08[0], &entryKey, &newNodeCopy, &hashValue);  // insert into the bucket table
             }
-            BGSConstructFormsInFileMap_AddCellForm(entry, form, 0, key, p4);  // populate the node with the form
+            BGSConstructFormsInFileMap_AddCellForm(entry, form, 0, key, addFlags);  // populate the node with the form
             ((Struct_1401fb790*)this)->unk78 = ((Struct_1401fb790*)this)->unk78 + 1;  // src: GUESS (medium)
         }
     }
@@ -376,10 +376,10 @@ void BGSConstructFormsInAllFilesMap::AddReference(TESObjectCELL* form /* src: GU
 
 // sub_1401fba60  name: BGSConstructFormsInAllFilesMap::AddReference  // src: LE_MAP (?AddReference@BGSConstructFormsInAllFilesMap@@QAEXPAVTESWorldSpace@@HHII@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1401fba60 (SkyrimSE.exe 1.7.104.0): as sub_1401fb910 but forwards to fa670 with 7 args (p3,p4,0,p5,p6)
-void BGSConstructFormsInAllFilesMap::AddReference_1401fba60(TESForm* target /* src: GUESS (low) */, unsigned int arg3 /* src: GUESS (low) */, unsigned int arg4 /* src: GUESS (low) */, unsigned int arg5 /* src: GUESS (low) */, unsigned int arg6 /* src: GUESS (low) */) {
+void BGSConstructFormsInAllFilesMap::AddReference_1401fba60(TESForm* target /* src: GUESS (low) */, unsigned int arg3 /* src: GUESS (low) */, unsigned int arg4 /* src: GUESS (low) */, unsigned int formKey /* src: GUESS (low) */, unsigned int arg6 /* src: GUESS (low) */) {
     SKD_FN(1401fba60);
     if (target != 0) {
-        TESFile* entry = ((TESFile * (*)(void*, unsigned long long)) BGSConstructFormsInAllFilesMap_GetFileForFormID)(((Struct_1401fb790*)this), arg5);  // src: GUESS (medium)
+        TESFile* entry = ((TESFile * (*)(void*, unsigned long long)) BGSConstructFormsInAllFilesMap_GetFileForFormID)(((Struct_1401fb790*)this), formKey);  // src: GUESS (medium)
         if (entry != 0) {
             TESFile* keyPtr = entry;  // src: GUESS (medium)
             unsigned long long hash = 0;  // src: GUESS (medium)
@@ -422,7 +422,7 @@ void BGSConstructFormsInAllFilesMap::AddReference_1401fba60(TESForm* target /* s
                 void* resultOut = result;  // src: GUESS (low)
                 BSScatterTable_InsertOrAssign(&((Struct_1401fb790*)this)->unk08[0], &keyPtr, &resultOut, &hash);
             }
-            sub_1401fa670(result, target, arg3, arg4, 0, arg5, arg6);
+            sub_1401fa670(result, target, arg3, arg4, 0, formKey, arg6);
             // counter at +0x78 bumped on every successful forward
             ((Struct_1401fb790*)this)->unk78 = ((Struct_1401fb790*)this)->unk78 + 1;
         }

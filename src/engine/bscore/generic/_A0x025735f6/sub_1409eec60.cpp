@@ -71,6 +71,7 @@ struct TagScope {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_1409eec60(_A0x025735f6__PlayerBowShotArguments* self /* src: GUESS (low) */, Struct_1409eec60_dstContainer* dstContainer /* src: GUESS (low) */) {
     ModuleTlsBlock** tlsArray = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     char* tlsBlock = (char*)tlsArray[g_tls_index];  // src: GUESS (medium)
@@ -86,9 +87,9 @@ extern "C" char sub_1409eec60(_A0x025735f6__PlayerBowShotArguments* self /* src:
     }
 
     TESForm* secondForm = 0;  // src: GUESS (medium)
-    unsigned k2 = ((Struct_1409eec60_unk08*)self->shotData)->unk04;  // src: GUESS (low)
-    if (k2) {
-        TESForm* form = TESForm_GetFormByNumericID(k2);  // src: GUESS (medium)
+    unsigned secondFormId = ((Struct_1409eec60_unk08*)self->shotData)->unk04;  // src: GUESS (low)
+    if (secondFormId) {
+        TESForm* form = TESForm_GetFormByNumericID(secondFormId);  // src: GUESS (medium)
         if (form->formType == 0x2A)
             secondForm = form;
     }

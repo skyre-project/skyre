@@ -45,7 +45,7 @@ struct IronSightsState : public TESCameraState {
     SKD_METHOD void Update();                           // sub_1408f7700
     SKD_METHOD IronSightsState* DeletingDtor(unsigned int flags /* src: GUESS (medium) */); // sub_1408fc630
     SKD_METHOD void GetRotation_1408f7970(float* object /* src: GUESS (low) */); // sub_1408f7970
-    SKD_METHOD void GetTranslation_1408f79a0(float* a2); // sub_1408f79a0
+    SKD_METHOD void GetTranslation_1408f79a0(float* outTranslation /* src: GUESS (medium) */); // sub_1408f79a0
 };
 
 static_assert(sizeof(IronSightsState) == 0x28, "IronSightsState layout");

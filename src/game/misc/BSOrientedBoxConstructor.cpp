@@ -52,16 +52,17 @@ struct PointArr {
 }
 
 // sub_141573fd0  name: BSOrientedBoxConstructor::`scalar deleting destructor'  // src: FO4_PDB (order: between 141573f90 and 141574010; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 85, here 52)
-BSOrientedBoxConstructor* BSOrientedBoxConstructor::DeletingDtor(unsigned int a2 /* src: GUESS (medium) (bit 0 = free self) */) {
+BSOrientedBoxConstructor* BSOrientedBoxConstructor::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) (bit 0 = free self) */) {
     SKD_FN(141573fd0);
     BSShapeConstructor_dtor(this);
     // bit 0 requests the object's memory be released (size 0x28)
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x28);
     return this;
 }
 
 // sub_141590170  name: BSOrientedBoxConstructor::CreateTriangleData  // src: LE_MAP (?CreateTriangleData@BSOrientedBoxConstructor@@UAE_NAAV?$BSScrapArray@VNiPoint3@@@@AAV?$BSScrapArray@VNiColorA@@@@AAV?$BSScrapArray@G@@@Z, matched by vtable slot 0x1 of BSOrientedBoxConstructor)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141590170: builds 8 vertices and 36 triangle indices for a box/wall segment into two scrap arrays
 unsigned int BSOrientedBoxConstructor::CreateTriangleData(Struct_141590170* vtxBuf /* src: GUESS (low) */, void* /*a3*/, Opaque_141590170_idxArr__p* idxArr__p) {
     SKD_FN(141590170);
@@ -75,9 +76,9 @@ unsigned int BSOrientedBoxConstructor::CreateTriangleData(Struct_141590170* vtxB
         }
     }
 
-    float y1 = this->rightVertex.y;  // src: GUESS (medium)
+    float rightY = this->rightVertex.y;  // src: GUESS (medium)
     float dy = this->rightVertex.x - this->leftVertex.x;  // src: GUESS (medium)
-    float dx = this->leftVertex.y - y1;  // src: GUESS (medium)
+    float dx = this->leftVertex.y - rightY;  // src: GUESS (medium)
     float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx)));  // src: GUESS (medium)
     float nx, ny;  // src: GUESS (medium)
     if (len > 0.000001f) {
@@ -96,7 +97,7 @@ unsigned int BSOrientedBoxConstructor::CreateTriangleData(Struct_141590170* vtxB
 
     Vec3* v = (Vec3*)vtxBuf->unk08;  // src: GUESS (medium)
     v[0].x = this->rightVertex.x - ox;
-    v[0].y = y1 - oy;
+    v[0].y = rightY - oy;
     v[0].z = h + this->rightVertex.z;
 
     v = (Vec3*)vtxBuf->unk08;
@@ -177,12 +178,13 @@ unsigned int BSOrientedBoxConstructor::CreateTriangleData(Struct_141590170* vtxB
 }
 
 // sub_141590530  name: BSOrientedBoxConstructor::CreateWireData  // src: FO4_PDB (BSOrientedBoxConstructor::CreateWireData, vtable sim 0.71)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_141590530: builds 16 wireframe vertices and edge flags for a 3D oriented box/segment.
 unsigned int BSOrientedBoxConstructor::CreateWireData_141590530(void* a2__p, void* a3__p, void* a4__p) {
     SKD_FN(141590530);
-    PointArr* a2 = (PointArr*)a2__p;
+    PointArr* points = (PointArr*)a2__p;
     Opaque_141590530_a3* a3 = (Opaque_141590530_a3*)a3__p;
-    ScrapArr_141590530* a4 = (ScrapArr_141590530*)a4__p;
+    ScrapArr_141590530* edgeFlags = (ScrapArr_141590530*)a4__p;
     (void)a3;
     float dx = this->leftVertex.y - this->rightVertex.y;
     float dy = this->rightVertex.x - this->leftVertex.x;
@@ -203,121 +205,121 @@ unsigned int BSOrientedBoxConstructor::CreateWireData_141590530(void* a2__p, voi
     float oy = ny * this->halfWidth;
     float oz = this->depth;
 
-    BSScrapArray_Resize_93c70(a2, 0x10);
+    BSScrapArray_Resize_93c70(points, 0x10);
 
-    unsigned int curSize = a4->size;
+    unsigned int curSize = edgeFlags->size;
     if (curSize != 0x10) {
-        unsigned int curCap = a4->cap;
+        unsigned int curCap = edgeFlags->cap;
         if (curCap >= 0x10) {
-            a4->size = 0x10;
+            edgeFlags->size = 0x10;
         } else {
             bool ok;
             if (curCap == 0) {
-                ok = BSScrapArrayAllocator_Allocate(a4, 0x10, 1);
+                ok = BSScrapArrayAllocator_Allocate(edgeFlags, 0x10, 1);
             } else {
-                ok = BSScrapArrayAllocator_Reallocate(a4, 0x10, curSize, 0, 0, 1);
+                ok = BSScrapArrayAllocator_Reallocate(edgeFlags, 0x10, curSize, 0, 0, 1);
             }
             if (ok) {
-                a4->size = 0x10;
+                edgeFlags->size = 0x10;
             }
         }
     }
 
-    a2->data[0].x = ox + this->leftVertex.x;
-    a2->data[0].y = oy + this->leftVertex.y;
-    a2->data[0].z = oz + this->leftVertex.z;
+    points->data[0].x = ox + this->leftVertex.x;
+    points->data[0].y = oy + this->leftVertex.y;
+    points->data[0].z = oz + this->leftVertex.z;
     _ReadWriteBarrier();
 
-    a2->data[1].x = ox + this->rightVertex.x;
-    a2->data[1].y = oy + this->rightVertex.y;
-    a2->data[1].z = oz + this->rightVertex.z;
+    points->data[1].x = ox + this->rightVertex.x;
+    points->data[1].y = oy + this->rightVertex.y;
+    points->data[1].z = oz + this->rightVertex.z;
     _ReadWriteBarrier();
 
-    a2->data[2].x = this->rightVertex.x - ox;
-    a2->data[2].y = this->rightVertex.y - oy;
-    a2->data[2].z = oz + this->rightVertex.z;
+    points->data[2].x = this->rightVertex.x - ox;
+    points->data[2].y = this->rightVertex.y - oy;
+    points->data[2].z = oz + this->rightVertex.z;
     _ReadWriteBarrier();
 
-    a2->data[3].x = this->leftVertex.x - ox;
-    a2->data[3].y = this->leftVertex.y - oy;
-    a2->data[3].z = oz + this->leftVertex.z;
+    points->data[3].x = this->leftVertex.x - ox;
+    points->data[3].y = this->leftVertex.y - oy;
+    points->data[3].z = oz + this->leftVertex.z;
     _ReadWriteBarrier();
 
-    a2->data[4] = a2->data[0];
+    points->data[4] = points->data[0];
     _ReadWriteBarrier();
 
-    a2->data[5].x = ox + this->leftVertex.x;
-    a2->data[5].y = oy + this->leftVertex.y;
-    a2->data[5].z = this->leftVertex.z;
+    points->data[5].x = ox + this->leftVertex.x;
+    points->data[5].y = oy + this->leftVertex.y;
+    points->data[5].z = this->leftVertex.z;
     _ReadWriteBarrier();
 
-    a2->data[6].x = this->leftVertex.x - ox;
-    a2->data[6].y = this->leftVertex.y - oy;
-    a2->data[6].z = this->leftVertex.z;
+    points->data[6].x = this->leftVertex.x - ox;
+    points->data[6].y = this->leftVertex.y - oy;
+    points->data[6].z = this->leftVertex.z;
     _ReadWriteBarrier();
 
-    a2->data[7].x = this->rightVertex.x - ox;
-    a2->data[7].y = this->rightVertex.y - oy;
-    a2->data[7].z = this->rightVertex.z;
+    points->data[7].x = this->rightVertex.x - ox;
+    points->data[7].y = this->rightVertex.y - oy;
+    points->data[7].z = this->rightVertex.z;
     _ReadWriteBarrier();
 
-    a2->data[8].x = ox + this->rightVertex.x;
-    a2->data[8].y = oy + this->rightVertex.y;
-    a2->data[8].z = this->rightVertex.z;
+    points->data[8].x = ox + this->rightVertex.x;
+    points->data[8].y = oy + this->rightVertex.y;
+    points->data[8].z = this->rightVertex.z;
     _ReadWriteBarrier();
 
-    a2->data[9] = a2->data[5];
+    points->data[9] = points->data[5];
     _ReadWriteBarrier();
 
-    a2->data[10] = a2->data[3];
+    points->data[10] = points->data[3];
     _ReadWriteBarrier();
 
-    a2->data[11] = a2->data[6];
+    points->data[11] = points->data[6];
     _ReadWriteBarrier();
 
-    a2->data[12] = a2->data[1];
+    points->data[12] = points->data[1];
     _ReadWriteBarrier();
 
-    a2->data[13] = a2->data[8];
+    points->data[13] = points->data[8];
     _ReadWriteBarrier();
 
-    a2->data[14] = a2->data[2];
+    points->data[14] = points->data[2];
     _ReadWriteBarrier();
 
-    a2->data[15] = a2->data[7];
+    points->data[15] = points->data[7];
     _ReadWriteBarrier();
 
-    a4->data[0] = 1;
+    edgeFlags->data[0] = 1;
     _ReadWriteBarrier();
-    a4->data[1] = 1;
+    edgeFlags->data[1] = 1;
     _ReadWriteBarrier();
-    a4->data[2] = 1;
+    edgeFlags->data[2] = 1;
     _ReadWriteBarrier();
-    a4->data[3] = 1;
+    edgeFlags->data[3] = 1;
     _ReadWriteBarrier();
-    a4->data[4] = 1;
+    edgeFlags->data[4] = 1;
     _ReadWriteBarrier();
-    a4->data[5] = 1;
+    edgeFlags->data[5] = 1;
     _ReadWriteBarrier();
-    a4->data[6] = 1;
+    edgeFlags->data[6] = 1;
     _ReadWriteBarrier();
-    a4->data[7] = 1;
+    edgeFlags->data[7] = 1;
     _ReadWriteBarrier();
-    a4->data[8] = 1;
+    edgeFlags->data[8] = 1;
     _ReadWriteBarrier();
-    a4->data[9] = 0;
+    edgeFlags->data[9] = 0;
     _ReadWriteBarrier();
-    a4->data[10] = 1;
+    edgeFlags->data[10] = 1;
     _ReadWriteBarrier();
-    a4->data[11] = 0;
+    edgeFlags->data[11] = 0;
     _ReadWriteBarrier();
-    a4->data[12] = 1;
+    edgeFlags->data[12] = 1;
     _ReadWriteBarrier();
-    a4->data[13] = 0;
+    edgeFlags->data[13] = 0;
     _ReadWriteBarrier();
-    a4->data[14] = 1;
+    edgeFlags->data[14] = 1;
     _ReadWriteBarrier();
-    a4->data[15] = 0;
+    edgeFlags->data[15] = 0;
 
     return (unsigned int)(bool)(true);
 }

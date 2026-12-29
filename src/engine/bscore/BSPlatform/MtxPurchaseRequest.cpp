@@ -130,64 +130,65 @@ struct SubJson {
 }
 
 // sub_1413a0860  name: MtxPurchaseRequest::MtxPurchaseRequest  // src: GUESS (confidence: medium) (returns `this`, sets vtables, builds the "/mtx/purchase" endpoint and JSON body)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1413a0860: constructs the "/mtx/purchase" request object and serializes its JSON payload
-void* MtxPurchaseRequest::Construct_1413a0860(void* a2__p, uint64_t* a3, void* a4__p) {
+void* MtxPurchaseRequest::Construct_1413a0860(void* a2__p, uint64_t* entry /* src: GUESS (medium) */, void* a4__p) {
     SKD_FN(1413a0860);
-    MtxPurchaseRequest* a1 = this;
-    ArgSP* a2 = (ArgSP*)a2__p;
-    Struct_1413a0860_a4* a4 = (Struct_1413a0860_a4*)a4__p;
-    BaseReq base(((char*)a1));
-    *(void**)a1 = vtbl_141afa730;
+    MtxPurchaseRequest* owner = this;
+    ArgSP* clientPtr = (ArgSP*)a2__p;
+    Struct_1413a0860_a4* handler = (Struct_1413a0860_a4*)a4__p;
+    BaseReq base(((char*)owner));
+    *(void**)owner = vtbl_141afa730;
 
-    char* json = (char*)a1->jsonWriter;
+    char* json = (char*)owner->jsonWriter;
     SubJson sub(json);
 
-    (((Struct_1413a0860_a1_3*)a1)->unk23028) = a4->unk00;
-    (((Struct_1413a0860_a1_3*)a1)->unk23030) = a4->unk08;
-    a4->unk00 = 0;
-    a4->unk08 = 0;
-    (((Struct_1413a0860_a1_3*)a1)->unk23038) = 0;
+    (((Struct_1413a0860_a1_3*)owner)->unk23028) = handler->unk00;
+    (((Struct_1413a0860_a1_3*)owner)->unk23030) = handler->unk08;
+    handler->unk00 = 0;
+    handler->unk08 = 0;
+    (((Struct_1413a0860_a1_3*)owner)->unk23038) = 0;
 
-    bnet_Request_AddAgentHeader_73540((char*)a1);
+    bnet_Request_AddAgentHeader_73540((char*)owner);
 
     void* acceptVal = L"application/json";
-    bnet_Request_AddHeader_49740((char*)a1, L"Accept", &acceptVal);
+    bnet_Request_AddHeader_49740((char*)owner, L"Accept", &acceptVal);
 
-    *(void**)a1 = vtbl_141b018b0;
-    bnet_Request_AddStandardHeaders(a1);
-
-    {
-        SP sp1 = {nullptr, nullptr};
-        CtrlBlock* c = a2->ctrl;
-        if (c) {
-            _InterlockedIncrement(&c->uses);
-            c = a2->ctrl;
-        }
-        sp1.p = a2->p;
-        sp1.ctrl = c;
-        bnet_Request_AddSessionToken((Client*)a1, sp1, false);
-    }
-
-    bnet_Request_AddNumberHeader(a1);
-    sub_1413d3e40(a1);
+    *(void**)owner = vtbl_141b018b0;
+    bnet_Request_AddStandardHeaders(owner);
 
     {
-        SP sp2 = {nullptr, nullptr};
-        CtrlBlock* c = a2->ctrl;
+        SP sessionPtr = {nullptr, nullptr};
+        CtrlBlock* c = clientPtr->ctrl;
         if (c) {
             _InterlockedIncrement(&c->uses);
-            c = a2->ctrl;
+            c = clientPtr->ctrl;
         }
-        sp2.p = a2->p;
-        sp2.ctrl = c;
-        sub_1413d3f00(a1, &sp2);
+        sessionPtr.p = clientPtr->p;
+        sessionPtr.ctrl = c;
+        bnet_Request_AddSessionToken((Client*)owner, sessionPtr, false);
     }
 
-    bnet_Request_AddHeader_d4050(a1, "application/json");
+    bnet_Request_AddNumberHeader(owner);
+    sub_1413d3e40(owner);
+
+    {
+        SP sessionRef = {nullptr, nullptr};
+        CtrlBlock* c = clientPtr->ctrl;
+        if (c) {
+            _InterlockedIncrement(&c->uses);
+            c = clientPtr->ctrl;
+        }
+        sessionRef.p = clientPtr->p;
+        sessionRef.ctrl = c;
+        sub_1413d3f00(owner, &sessionRef);
+    }
+
+    bnet_Request_AddHeader_d4050(owner, "application/json");
     JsonWriter_BeginObject(json);
 
-    if (*(uint32_t*)a3 != 0) {
-        uint64_t catId = a3[0];
+    if (*(uint32_t*)entry != 0) {
+        uint64_t catId = entry[0];
         JsonWriter_BeginMember(json);
         JsonWriter_WriteKey(json, "catalog_id");
 
@@ -211,7 +212,7 @@ void* MtxPurchaseRequest::Construct_1413a0860(void* a2__p, uint64_t* a3, void* a
         }
         FixedString_Append_8b8d0((Buf*)json, s);
     } else {
-        Opaque_1413a0860_extId* extId = (Opaque_1413a0860_extId*)a3[1];
+        Opaque_1413a0860_extId* extId = (Opaque_1413a0860_extId*)entry[1];
         if (extId) {
             JsonWriter_WriteTextMember(json, "catalog_external_id", extId);
         }
@@ -219,23 +220,23 @@ void* MtxPurchaseRequest::Construct_1413a0860(void* a2__p, uint64_t* a3, void* a
 
     const char* defStr = "";
     const char* prevTok = defStr;
-    if (a3[3]) {
-        prevTok = (const char*)a3[3];
+    if (entry[3]) {
+        prevTok = (const char*)entry[3];
     }
     JsonWriter_WriteTextMember(json, "preview_token", (void*)prevTok);
 
-    if (a3[2]) {
-        defStr = (const char*)a3[2];
+    if (entry[2]) {
+        defStr = (const char*)entry[2];
     }
     JsonWriter_WriteTextMember(json, "catalog_item_external_id", (void*)defStr);
 
-    Opaque_1413a0860_annot* annot = (Opaque_1413a0860_annot*)a3[4];
+    Opaque_1413a0860_annot* annot = (Opaque_1413a0860_annot*)entry[4];
     if (annot) {
         JsonWriter_WriteTextMember(json, "annotation", annot);
     }
 
     JsonWriter_EndObject((Q*)json);
 
-    a2->~ArgSP();
-    return a1;
+    clientPtr->~ArgSP();
+    return owner;
 }

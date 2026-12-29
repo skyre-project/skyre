@@ -131,6 +131,7 @@ struct AutoLock {
 }
 
 // sub_1409e7df0  name: SkyrimVM::DispatchFunctors  // src: LE_MAP (?DispatchFunctors@SkyrimVM@@AAEXAAPAV?$BSTCommonLLMessageQueue@V?$BSTSmartPointer@VDelayFunctor@SkyrimScript@@UBSTSmartPointerIntrusiveRefCount@@@@@@0AAVBSSpinLock@@M@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.5, 5.3 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409e7df0: drain/dispatch queued items within a time budget
 void SkyrimVM::DispatchFunctors(void** srcQueue /* src: GUESS (medium) */, void** dstQueue /* src: GUESS (medium) */, unsigned* queueLock /* src: GUESS (medium) */, float budgetScale /* src: GUESS (medium) */) {
     SKD_FN(1409e7df0);
@@ -143,8 +144,8 @@ void SkyrimVM::DispatchFunctors(void** srcQueue /* src: GUESS (medium) */, void*
 
     do {
         LockAcquire(queueLock);
-        BSTCommonLLMessageQueue* q1 = (BSTCommonLLMessageQueue*)*srcQueue;  // src: GUESS (low)
-        bool popped = q1->TryPop(&item.p);  // src: GUESS (medium)
+        BSTCommonLLMessageQueue* sourceQueue = (BSTCommonLLMessageQueue*)*srcQueue;  // src: GUESS (low)
+        bool popped = sourceQueue->TryPop(&item.p);  // src: GUESS (medium)
         LockRelease(queueLock);
 
         if (!popped)
@@ -158,8 +159,8 @@ void SkyrimVM::DispatchFunctors(void** srcQueue /* src: GUESS (medium) */, void*
             }
             if (((SkyrimScript__DelayFunctor*)item.p)->WantsRequeue()) {
                 AutoLock guard(queueLock);  // src: GUESS (medium)
-                BSTCommonLLMessageQueue* q2 = (BSTCommonLLMessageQueue*)*dstQueue;  // src: GUESS (low)
-                q2->TryPush(&item.p);
+                BSTCommonLLMessageQueue* destQueue = (BSTCommonLLMessageQueue*)*dstQueue;  // src: GUESS (low)
+                destQueue->TryPush(&item.p);
             } else if (((SkyrimScript__DelayFunctor*)item.p)->IsLatent()) {
                 BSScript__IVirtualMachine* sink = this->impl;  // src: GUESS (medium)
                 sink->ReturnFromLatent(item.p->id, &val.v);

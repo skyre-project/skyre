@@ -21,7 +21,7 @@ struct BSTreeManager {
     SKD_METHOD long long Destruct_14043e460();          // sub_14043e460
     SKD_METHOD void AddTree(BSLeafAnimNode* target /* src: GUESS (medium) */); // sub_14043eb50
     SKD_METHOD void RemoveTree(NiAVObject* obj);        // sub_14043eca0
-    SKD_METHOD void SetChildrenActiveIndex(uint32_t a2); // sub_14043f9e0
+    SKD_METHOD void SetChildrenActiveIndex(uint32_t activeIndex /* src: GUESS (high) */); // sub_14043f9e0
     SKD_METHOD long long UpdateBranchAnimations(BSTreeNode* ctx /* src: GUESS (low) */, void* owner__p, void* params__p); // sub_14043fa50
     SKD_METHOD void SetTreesEnabled(unsigned char b);   // sub_14043f9d0
 };

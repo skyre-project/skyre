@@ -801,64 +801,65 @@ float Actor::GetVATSAreaFree(float unusedArg /* src: GUESS (low) */, float headi
 }
 
 // sub_1406a9950  name: Actor::SetPathfindingGoalWithEvent  // src: LE_MAP (?SetPathfindingGoalWithEvent@Actor@@QAEIAAVTESObjectREFR@@M@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406a9950: allocates and initializes a movement request with MovementParameters and dispatches it
-unsigned Actor::SetPathfindingGoalWithEvent(TESObjectREFR* a2, float scale /* src: GUESS (low) */) {
+unsigned Actor::SetPathfindingGoalWithEvent(TESObjectREFR* goalTarget /* src: GUESS (medium) */, float scale /* src: GUESS (low) */) {
     SKD_FN(1406a9950);
     unsigned res = 0xFFFFFFFF;
 
     SmartPtr<Obj100> pObj(new Obj100());
-    Obj100* v8 = pObj.ptr;
+    Obj100* requestObj = pObj.ptr;
 
     {
-        SmartPtr<Obj100> argObj(v8);
-        TESObjectCELL* targetCell = a2->parentCell;  // src: GUESS (confidence: high)
-        TESWorldSpace* worldSpace = a2->GetWorldSpace();  // src: GUESS (confidence: high)
-        this->BuildRequest(&argObj, &a2->data.location, targetCell, worldSpace, -1.0f, nullptr);
+        SmartPtr<Obj100> argObj(requestObj);
+        TESObjectCELL* targetCell = goalTarget->parentCell;  // src: GUESS (confidence: high)
+        TESWorldSpace* worldSpace = goalTarget->GetWorldSpace();  // src: GUESS (confidence: high)
+        this->BuildRequest(&argObj, &goalTarget->data.location, targetCell, worldSpace, -1.0f, nullptr);
     }
 
     if (scale >= 0.0f && scale <= 1.0f) {
-        float* v15 = (float*)this->race;
+        float* raceFloats = (float*)this->race;
 
-        float v14 = 1.0f;
-        if (v15 && fabsf(v15[0x57]) > 0.0001f)
-            v14 = 1.0f / v15[0x57];
+        float inverseSpeed = 1.0f;
+        if (raceFloats && fabsf(raceFloats[0x57]) > 0.0001f)
+            inverseSpeed = 1.0f / raceFloats[0x57];
 
-        float v16 = 1.0f;
-        if (v15 && fabsf(v15[0x49]) > 0.0001f)
-            v16 = 1.0f / v15[0x49];
+        float inverseTurn = 1.0f;
+        if (raceFloats && fabsf(raceFloats[0x49]) > 0.0001f)
+            inverseTurn = 1.0f / raceFloats[0x49];
 
-        float v12 = 1.0f;
-        if (v15 && fabsf(v15[0x48]) > 0.0001f)
-            v12 = 1.0f / v15[0x48];
+        float inverseStep = 1.0f;
+        if (raceFloats && fabsf(raceFloats[0x48]) > 0.0001f)
+            inverseStep = 1.0f / raceFloats[0x48];
 
-        SmartPtr<MovementParameters_tu> pParams(new MovementParameters_tu(scale, v12, v16, v14));
-        MovementParameters_tu* v13 = pParams.ptr;
+        SmartPtr<MovementParameters_tu> pParams(new MovementParameters_tu(scale, inverseStep, inverseTurn, inverseSpeed));
+        MovementParameters_tu* movementParams = pParams.ptr;
 
-        if (v13)
-            _InterlockedIncrement(&v13->refCount);
+        if (movementParams)
+            _InterlockedIncrement(&movementParams->refCount);
 
-        RefObj* oldF8 = v8->fieldF8;
-        if ((RefObj*)v13 != oldF8) {
-            if (v13)
-                _InterlockedIncrement(&v13->refCount);
-            v8->fieldF8 = (RefObj*)v13;
+        RefObj* oldF8 = requestObj->fieldF8;
+        if ((RefObj*)movementParams != oldF8) {
+            if (movementParams)
+                _InterlockedIncrement(&movementParams->refCount);
+            requestObj->fieldF8 = (RefObj*)movementParams;
             if (oldF8)
                 oldF8->DecRef();
         }
 
-        if (v13) {
-            if (_InterlockedExchangeAdd(&v13->refCount, -1) == 1)
-                ((PolymorphicObject*)v13)->DeletingDtor(1);
+        if (movementParams) {
+            if (_InterlockedExchangeAdd(&movementParams->refCount, -1) == 1)
+                ((PolymorphicObject*)movementParams)->DeletingDtor(1);
         }
 
-        bool v18;
+        bool goalAccepted;
         {
-            SmartPtr<Obj100> argObj2(v8);
-            v18 = Actor_SetPathfindingGoal_a56b0(this, (char**)&argObj2);
+            SmartPtr<Obj100> argObj2(requestObj);
+            goalAccepted = Actor_SetPathfindingGoal_a56b0(this, (char**)&argObj2);
         }
 
-        if (v18)
-            res = BSPathEventManager_AddRequest(BSPathEventManager_pInstance, (unsigned long long)v8);
+        if (goalAccepted)
+            res = BSPathEventManager_AddRequest(BSPathEventManager_pInstance, (unsigned long long)requestObj);
     }
 
     return res;
@@ -1203,6 +1204,7 @@ int Actor::PruneInvalidHandles() {
 }
 
 // sub_1406ca640  name: Actor::HitMe  // src: LE_MAP (?HitMe@Actor@@QAEXABVHitData@@@Z, matched by unique string "UISneakAttack")
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1406ca640 -- Actor::HandleHit(HitData&): post-damage reactions for an actor that was hit.
 // Dispatches a TESHitEvent (target / cause refs, source form, flag bits), sneak/critical
 // notifications and Sneak XP for the player, weapon spell/enchantment application, health
@@ -1229,13 +1231,13 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
     Struct_1406ca640_form* form = (Struct_1406ca640_form*)h->unk30;  // src: GUESS (medium) (source weapon/form at hit+0x30)
     if (!(char*)form) form = (Struct_1406ca640_form*)pUnarmed;
     unsigned srcId = *(unsigned*)&form->unk14;  // src: GUESS (medium) (form ID of source)
-    char t1[4];  // src: GUESS (low) (scratch buffer for ref lookup)
-    RefPtr tgt(this->GetHandle((unsigned*)t1), 0);  // src: GUESS (medium) (target ref)
+    char selfHandle[4];  // src: GUESS (low) (scratch buffer for ref lookup)
+    RefPtr tgt(this->GetHandle((unsigned*)selfHandle), 0);  // src: GUESS (medium) (target ref)
     Struct_1406ca640* aggr = (Struct_1406ca640*)aggrP.p;
     unsigned ch;  // src: GUESS (low) (cause handle)
     if (aggr) {
-        char t2[4];
-        ch = *TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)aggr, (unsigned*)t2);
+        char aggrHandleBuf[4];
+        ch = *TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)aggr, (unsigned*)aggrHandleBuf);
     } else {
         ch = (BSUntypedPointerHandle_16_10_hNull);
     }
@@ -1341,13 +1343,13 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
                         if (Actor_GetKillQueued(this)) {
                             TaskQueueInterface_QueueWeaponKillForce(TaskQueueInterface_pInstance, arData);
                         } else {
-                            ActorPtr a2(h->unk1C);  // src: GUESS (low) (knockback source ref)
-                            if (a2.p) {
-                                RefPtr s3(h->unk20);  // src: GUESS (low) (projectile ref)
-                                bool isProj = s3.p && CallSlot<void*>(&TESObjectREFR_vtbl::AsProjectile, s3.p);  // src: GUESS (low) (source is projectile); class: GUESS (confidence: medium) (read, not recorded)
+                            ActorPtr attacker(h->unk1C);  // src: GUESS (low) (knockback source ref)
+                            if (attacker.p) {
+                                RefPtr projectileSource(h->unk20);  // src: GUESS (low) (projectile ref)
+                                bool isProj = projectileSource.p && CallSlot<void*>(&TESObjectREFR_vtbl::AsProjectile, projectileSource.p);  // src: GUESS (low) (source is projectile); class: GUESS (confidence: medium) (read, not recorded)
                                 float pos[6];  // src: GUESS (low) (knockback position and direction)
                                 for (int i = 0; i < 6; ++i) pos[i] = arData[i];
-                                Actor_DoWeaponKillForce_cecb0(a2.p, aggr, h->unk50, 1.0f, &pos[3], &pos[0], isProj, arData);
+                                Actor_DoWeaponKillForce_cecb0(attacker.p, aggr, h->unk50, 1.0f, &pos[3], &pos[0], isProj, arData);
                             }
                         }
                     }
@@ -1438,8 +1440,8 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
             }
             if (((char*)this) != ((char*)TESObjectREFR_pPlayerRefr) && (this->visibilityFlags & 7) == 7) {
                 Struct_1407dbc80* det = (Struct_1407dbc80*)g_BGSAnimationSystemUtils_InitSDM_ptr;  // src: GUESS (low) (detection manager)
-                char t3[4];  // src: GUESS (low) (scratch buffer)
-                BSPhysicsHitHandler_Hit(det, ((Actor*)this)->GetActorHandle((unsigned*)t3), arData);
+                char selfHandleBuf[4];  // src: GUESS (low) (scratch buffer)
+                BSPhysicsHitHandler_Hit(det, ((Actor*)this)->GetActorHandle((unsigned*)selfHandleBuf), arData);
             }
         }
         unsigned fl = Actor_CalcRestrictions(this, appTimer_2);  // src: GUESS (low) (reaction flags)

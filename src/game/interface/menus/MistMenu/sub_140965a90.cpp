@@ -56,6 +56,7 @@ struct FixedStr {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140965a90(const char* key /* src: GUESS (medium) */, int* params /* src: GUESS (medium) */) {
     int intParams[3];  // src: GUESS (low)
     float colorOut[3];  // src: GUESS (low)
@@ -91,15 +92,15 @@ extern "C" void sub_140965a90(const char* key /* src: GUESS (medium) */, int* pa
         intParams[2] = 0x1010001;
         BSModelDB_Demand_c8fe0(MistMenu_LogoNIF, (char*)&((MistMenu*)MistMenu_pMenu)->loadScreenModelHandle.entry, intParams);
 
-        float c0 = NiPoint3_ZERO;  // src: GUESS (low)
-        float c1 = g_HighProcessData_ctor_float;  // src: GUESS (low)
-        float c2 = g_HighProcessData_ctor_float_2;  // src: GUESS (low)
-        colorOut[0] = c0;
-        colorOut[1] = c1;
-        colorOut[2] = c2;
-        colorIn[0] = c0;
-        colorIn[1] = c1;
-        colorIn[2] = c2;
+        float originX = NiPoint3_ZERO;  // src: GUESS (low)
+        float originY = g_HighProcessData_ctor_float;  // src: GUESS (low)
+        float originZ = g_HighProcessData_ctor_float_2;  // src: GUESS (low)
+        colorOut[0] = originX;
+        colorOut[1] = originY;
+        colorOut[2] = originZ;
+        colorIn[0] = originX;
+        colorIn[1] = originY;
+        colorIn[2] = originZ;
         if (MistMenu_InitLogo(MistMenu_pMenu, kFloat_1_copy10, colorIn, colorOut, 0LL)) {
             // node+0x28 holds the int block that receives params' three values
             int* cameraPathData = ((Struct_140965a90_unkC0*)(((Struct_140965a90_DAT_143258430*)MistMenu_pMenu)->unkC0))->unk28;  // src: GUESS (low)

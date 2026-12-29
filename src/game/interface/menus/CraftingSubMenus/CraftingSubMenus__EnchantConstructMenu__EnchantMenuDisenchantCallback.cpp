@@ -59,10 +59,10 @@ CraftingSubMenus__EnchantConstructMenu__EnchantMenuDisenchantCallback* CraftingS
 
 // sub_14091ce80  name: CraftingSubMenus::EnchantConstructMenu::EnchantMenuDisenchantCallback::Run  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IMessageBoxCallback; the name our header has for it from CommonLib; LE: operator())
 // sub_14091ce80: clears entry flag or dispatches to sub_140921de0 based on bool flag
-void CraftingSubMenus__EnchantConstructMenu__EnchantMenuDisenchantCallback::Run_14091ce80(bool a2) {
+void CraftingSubMenus__EnchantConstructMenu__EnchantMenuDisenchantCallback::Run_14091ce80(bool isConfirmed /* src: GUESS (medium) */) {
     SKD_FN(14091ce80);
     CraftingSubMenus__EnchantConstructMenu* subMenu = (CraftingSubMenus__EnchantConstructMenu*)this->subMenu;
-    if (!a2) {
+    if (!isConfirmed) {
         CraftingSubMenus_EnchantConstructMenu_DisenchantSelectedItem(subMenu);
         return;
     }

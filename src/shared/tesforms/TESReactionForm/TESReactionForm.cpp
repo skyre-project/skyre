@@ -593,23 +593,24 @@ long long TESReactionForm::GetLowestReaction(u64* outValue /* src: GUESS (medium
 }
 
 // sub_1401efe90  name: TESReactionForm::SetReaction  // src: FO4_PDB (?SetReaction@TESReactionForm@@QEAAXPEAVTESForm@@H@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.7, 8.8 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1401efe90: update, insert, or remove a keyed entry in a singly-linked list
-void TESReactionForm::SetReaction(void* a2, int a3) {
+void TESReactionForm::SetReaction(void* reactTarget /* src: GUESS (medium) */, int reactValue /* src: GUESS (medium) */) {
     SKD_FN(1401efe90);
-    Struct_1401efe90_a1_2* a1 = (Struct_1401efe90_a1_2*)this;
+    Struct_1401efe90_a1_2* reactHolder = (Struct_1401efe90_a1_2*)this;
     TagScope_1401efe90 tag(0x65);
 
-    if (!a2)
+    if (!reactTarget)
         return;
 
-    ListNode_1401efe90* head = (ListNode_1401efe90*)a1->unk08;
+    ListNode_1401efe90* head = (ListNode_1401efe90*)reactHolder->unk08;
     for (ListNode_1401efe90* cur = head; cur; cur = cur->next) {
         Item* it = cur->item;
         if (!it)
             break;
-        if (it->key == a2) {
-            if (a3 == 0 && it->val2 == 0) {
-                ListNode_1401efe90* nextHead = (ListNode_1401efe90*)(((Struct_1401efe90_a1_3*)a1)->unk10);
+        if (it->key == reactTarget) {
+            if (reactValue == 0 && it->val2 == 0) {
+                ListNode_1401efe90* nextHead = (ListNode_1401efe90*)(((Struct_1401efe90_a1_3*)reactHolder)->unk10);
                 if (nextHead || head->item != nullptr) {
                     ListNode_1401efe90* prev = head;
                     ListNode_1401efe90* n = head;
@@ -617,7 +618,7 @@ void TESReactionForm::SetReaction(void* a2, int a3) {
                         if (n->item == it) {
                             if (n == head) {
                                 if (nextHead) {
-                                    (((Struct_1401efe90_a1_3*)a1)->unk10) = nextHead->next;
+                                    (((Struct_1401efe90_a1_3*)reactHolder)->unk10) = nextHead->next;
                                     head->item = nextHead->item;
                                     delete nextHead;
                                 } else {
@@ -635,16 +636,16 @@ void TESReactionForm::SetReaction(void* a2, int a3) {
                 }
                 ((void (*)(__int64 aw1))operator_delete_sized)((__int64)it);
             } else {
-                it->val1 = a3;
+                it->val1 = reactValue;
             }
             return;
         }
     }
 
-    if (a3 != 0) {
+    if (reactValue != 0) {
         Item* it = AllocItem();
-        it->key = a2;
-        it->val1 = a3;
+        it->key = reactTarget;
+        it->val1 = reactValue;
         ListNode_1401efe90* tail = head;
         for (ListNode_1401efe90* next = head->next; next; next = next->next)
             tail = next;

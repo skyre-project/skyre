@@ -449,20 +449,20 @@ bhkCartTether* bhkCartTether::DeletingDtor(unsigned int flags /* src: GUESS (med
 // sub_1403f83c0  name: bhkCartTether::Create  // src: LE_MAP (?Create@bhkCartTether@@SAXPAVTESObjectREFR@@0@Z, matched within its source file (tools: small pool), confidence: medium: score 11.2, gap 6.2)
 // sub_1403f83c0: attaches a cart TESObjectREFR to a horse TESObjectREFR via bhkCartTether
 // static
-void bhkCartTether::Create(TESObjectREFR* a1, TESObjectREFR* a2) {
+void bhkCartTether::Create(TESObjectREFR* cartRef /* src: GUESS (high) */, TESObjectREFR* horseRef /* src: GUESS (high) */) {
     SKD_FN(1403f83c0);
-    if (!a1 || !a2)
+    if (!cartRef || !horseRef)
         return;
 
     NiPoint3 pos;
-    pos.x = a1->data.location.x;
-    pos.y = a1->data.location.y;
-    pos.z = a2->data.location.z;
+    pos.x = cartRef->data.location.x;
+    pos.y = cartRef->data.location.y;
+    pos.z = horseRef->data.location.z;
 
     NiPoint3 rot;
-    rot.x = a1->data.angle.x;
-    rot.y = a1->data.angle.y;
-    rot.z = a1->data.angle.z;
+    rot.x = cartRef->data.angle.x;
+    rot.y = cartRef->data.angle.y;
+    rot.z = cartRef->data.angle.z;
 
     __m128 sc = sincosf_a8050(rot.z, 0.0f, rot.z);
     float s = _mm_cvtss_f32(sc);
@@ -475,17 +475,17 @@ void bhkCartTether::Create(TESObjectREFR* a1, TESObjectREFR* a2) {
     float dy = (oy * c) - (ox * s);
     float dx = (ox * c) + (oy * s);
 
-    TESObjectREFR_SetAngle(a2, &rot.x);
+    TESObjectREFR_SetAngle(horseRef, &rot.x);
 
     pos.x += dx;
     pos.y += dy;
     pos.z += oz;
 
-    TESObjectREFR_SetLocationOnReference(a2, &pos.x);
+    TESObjectREFR_SetLocationOnReference(horseRef, &pos.x);
 
     char* actor = nullptr;
-    if (a2->formType == 0x3e)
-        actor = (char*)a2;
+    if (horseRef->formType == 0x3e)
+        actor = (char*)horseRef;
 
     if (actor) {
         sub_1406af610(actor, true);
@@ -502,7 +502,7 @@ void bhkCartTether::Create(TESObjectREFR* a1, TESObjectREFR* a2) {
         }
     }
 
-    bhkNiCollisionObject* node2 = (bhkNiCollisionObject*)(((char* (*)(char*))(*(const TESObjectREFR_vtbl**)((char*)a2))->Get3D2)((char*)a2));  // class: GUESS (confidence: medium) (read, not recorded)
+    bhkNiCollisionObject* node2 = (bhkNiCollisionObject*)(((char* (*)(char*))(*(const TESObjectREFR_vtbl**)((char*)horseRef))->Get3D2)((char*)horseRef));  // class: GUESS (confidence: medium) (read, not recorded)
     if (!node2)
         return;
 
@@ -511,7 +511,7 @@ void bhkCartTether::Create(TESObjectREFR* a1, TESObjectREFR* a2) {
     *reinterpret_cast<float*>((char*)((Struct_1403f83c0_node2*)node2)->unk74) = pos.z;
 
     NiMatrix3 matBuf;
-    float* mat = static_cast<float*>(TESObjectREFR_GetOrientation(a2, &matBuf));
+    float* mat = static_cast<float*>(TESObjectREFR_GetOrientation(horseRef, &matBuf));
     _mm_storeu_ps(reinterpret_cast<float*>((char*)((Struct_1403f83c0_node2*)node2)->unk48), _mm_loadu_ps(mat));
     _mm_storeu_ps(reinterpret_cast<float*>((char*)((Struct_1403f83c0_node2*)node2)->unk58), _mm_loadu_ps(mat + 4));
     *reinterpret_cast<uint32_t*>((char*)((Struct_1403f83c0_node2*)node2)->unk68) = *reinterpret_cast<uint32_t*>(mat + 8);
@@ -521,7 +521,7 @@ void bhkCartTether::Create(TESObjectREFR* a1, TESObjectREFR* a2) {
     u64 updateCtx = 0;
     NiAVObject_Update(reinterpret_cast<NiAVObject*>((char*)node2), (NiUpdateData*)&updateCtx);
 
-    NiAVObject* node1 = (NiAVObject*)(((char* (*)(char*))(*(const TESObjectREFR_vtbl**)((char*)a1))->Get3D2)((char*)a1));  // class: GUESS (confidence: medium) (read, not recorded)
+    NiAVObject* node1 = (NiAVObject*)(((char* (*)(char*))(*(const TESObjectREFR_vtbl**)((char*)cartRef))->Get3D2)((char*)cartRef));  // class: GUESS (confidence: medium) (read, not recorded)
     if (!node1)
         return;
 

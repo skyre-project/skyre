@@ -153,10 +153,10 @@ __forceinline void FollowDestination(Actor* actor, Destination* place, float rad
 // sub_1404893d0  name: BGSProcedureTravelExecState::ProcessMiddleHigh  // src: LE_MAP (?ProcessMiddleHigh@BGSProcedureTravelExecState@@IAEXAAVBGSProcessContext@@_N@Z, matched by hand, confidence: high: the function between ProcessHigh and ProcessLow in the object; same arguments (context, bool))
 // One step of a journey, for an actor who is not quite near the player: set out, set out again if the destination has moved too far, and stop on arrival.
 // locals: src: GUESS (confidence: high) (named from their use)
-void BGSProcedureTravelExecState::ProcessMiddleHigh(char*** a2 /* the BGSProcessContext */, char a3) {
+void BGSProcedureTravelExecState::ProcessMiddleHigh(char*** processContext /* src: GUESS (medium) */ /* the BGSProcessContext */, char allowRepath /* src: GUESS (medium) */) {
     SKD_FN(1404893d0);
     using namespace travel;
-    Actor* const actor = (Actor*)((Struct_140463800*)*a2)->unk00;
+    Actor* const actor = (Actor*)((Struct_140463800*)*processContext)->unk00;
     Destination* const& place = (Destination* const&)this->destination;
     this->newPackage = false;  // bNewPackage
     AIProcess* const process = actor->currentProcess;
@@ -189,7 +189,7 @@ void BGSProcedureTravelExecState::ProcessMiddleHigh(char*** a2 /* the BGSProcess
             actor->InitiateGetUpPackage();
             return;
         }
-        if (!BGSProcedureBase_MountOrDismountHorse((char**)a2, a3)) {
+        if (!BGSProcedureBase_MountOrDismountHorse((char**)processContext, allowRepath)) {
             TagScope tag(kPathingTag);
             RequestPath(actor, place, radius, this->request);
         }
@@ -202,10 +202,10 @@ void BGSProcedureTravelExecState::ProcessMiddleHigh(char*** a2 /* the BGSProcess
     if (isAtDestination || hasPathFailed) {
         if (place->ShouldOrientAtEnd()) actor->SetHeading(place->PlaceOrientation());
         ((void (*)(Actor*, float))Actor_StopMoving)(actor, kFloat_1_copy10);
-        if (isAtDestination || !(package->packData.packFlags & kMustComplete)) BGSProcessContext_SetNodeSucceeded(a2);
+        if (isAtDestination || !(package->packData.packFlags & kMustComplete)) BGSProcessContext_SetNodeSucceeded(processContext);
     } else if (Actor_IsInSittingSleepingState(actor, 0)) {
         actor->InitiateGetUpPackage();
     } else {
-        FollowDestination(actor, place, radius, isPathComplete, this->request, a2, a3);
+        FollowDestination(actor, place, radius, isPathComplete, this->request, processContext, allowRepath);
     }
 }

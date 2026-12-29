@@ -40,6 +40,7 @@ static __forceinline void invalidParam() {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_1407c61e0(PathingRequestHeap* heap /* src: GUESS (high) */, unsigned int startIdx /* src: GUESS (high) */) {
     unsigned int idx = startIdx;  // src: GUESS (medium)
     unsigned int n = heap->count;  // src: GUESS (medium) (BSTArray size)
@@ -60,9 +61,9 @@ extern "C" unsigned int sub_1407c61e0(PathingRequestHeap* heap /* src: GUESS (hi
                 unsigned long long* d = (unsigned long long*)heap->data;  // src: GUESS (medium)
                 unsigned int c = 2 * idx + 1;  // src: GUESS (high) (left child index)
                 if (c < n - 1) {
-                    unsigned int c2 = c + 1;  // src: GUESS (high) (right child index)
-                    if (((Struct_1407c61e0_c*)d[c])->unk44 > ((Struct_1407c61e0_c2*)d[c2])->unk44)
-                        c = c2;
+                    unsigned int rightIndex = c + 1;  // src: GUESS (high) (right child index)
+                    if (((Struct_1407c61e0_c*)d[c])->unk44 > ((Struct_1407c61e0_c2*)d[rightIndex])->unk44)
+                        c = rightIndex;
                 }
                 d = (unsigned long long*)heap->data;
                 u64* child = d + c;  // src: GUESS (medium)

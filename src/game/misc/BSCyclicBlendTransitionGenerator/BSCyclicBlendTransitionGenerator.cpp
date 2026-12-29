@@ -443,6 +443,7 @@ L14:
 }
 
 // sub_140bb3da0  name: BSCyclicBlendTransitionGenerator::handleEvent  // src: LE_MAP (?handleEvent@BSCyclicBlendTransitionGenerator@@UAEXABVhkbContext@@VhkbEvent@@@Z, matched by vtable slot 0x6 of BSCyclicBlendTransitionGenerator)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140bb3da0: BSCyclicBlendTransitionGenerator event handler
 void BSCyclicBlendTransitionGenerator::handleEvent(char* arContext /* name src: FO4_PDB */, int* aEvent /* name src: FO4_PDB */) {
     SKD_FN(140bb3da0);
@@ -467,13 +468,13 @@ void BSCyclicBlendTransitionGenerator::handleEvent(char* arContext /* name src: 
                     } else {
                         this->currentMode = 3;
                         trans->duration = dur;
-                        char* t1 = (char*)this->transitionEffect;  // src: GUESS (low) transition re-fetch
-                        ((void (*)(void*, void*))(*(const hkbTransitionEffect_vtbl**)t1)->setToGenerator)(t1, this->blenderGenerator);
-                        char* t2 = (char*)this->transitionEffect;  // src: GUESS (low) transition re-fetch
-                        ((void (*)(void*, void*))(*(const hkbTransitionEffect_vtbl**)t2)->setFromGenerator)(t2, this->transitionBlenderGenerator);
-                        Struct_140bb3da0_t3* t3 = (Struct_140bb3da0_t3*)this->transitionEffect;  // src: GUESS (low) transition re-fetch
-                        t3->unk80 = t3->unk50;
-                        t3->unk84 = 0;
+                        char* toEffect = (char*)this->transitionEffect;  // src: GUESS (low) transition re-fetch
+                        ((void (*)(void*, void*))(*(const hkbTransitionEffect_vtbl**)toEffect)->setToGenerator)(toEffect, this->blenderGenerator);
+                        char* fromEffect = (char*)this->transitionEffect;  // src: GUESS (low) transition re-fetch
+                        ((void (*)(void*, void*))(*(const hkbTransitionEffect_vtbl**)fromEffect)->setFromGenerator)(fromEffect, this->transitionBlenderGenerator);
+                        Struct_140bb3da0_t3* effectState = (Struct_140bb3da0_t3*)this->transitionEffect;  // src: GUESS (low) transition re-fetch
+                        effectState->unk80 = effectState->unk50;
+                        effectState->unk84 = 0;
                     }
                     ((Struct_140bb3da0_arContext*)arContext)->unk30 |= kInt8_2;
                 }

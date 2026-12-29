@@ -118,13 +118,14 @@ inline void swap_fields(clib::BSTScatterTable* dst /* src: GUESS (medium) */, cl
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141499850(Struct_1414982c0* recA /* src: GUESS (medium) */,
                               Struct_141499850_recB* recB /* src: GUESS (medium) */,
                               Struct_141499850_dst* dst /* src: GUESS (medium) */) {
     MapS tmpMap;  // src: GUESS (low)
     Struct_141499850_newMap* newMap = (Struct_141499850_newMap*)tmpMap.raw;  // src: GUESS (medium)
     int kind;  // src: GUESS (high)
-    unsigned n1;  // src: GUESS (medium)
+    unsigned firstCount;  // src: GUESS (medium)
     if (recA) {
         unsigned h = recA->unk10;  // src: GUESS (medium)
         kind = (int)(h << 29) >> 29;
@@ -132,7 +133,7 @@ extern "C" void sub_141499850(Struct_1414982c0* recA /* src: GUESS (medium) */,
             if (kind <= 0)
                 return;
             if (kind <= 2) {
-                n1 = h >> 3;
+                firstCount = h >> 3;
                 goto merge;
             }
             if (kind != 3)
@@ -151,7 +152,7 @@ extern "C" void sub_141499850(Struct_1414982c0* recA /* src: GUESS (medium) */,
     }
     if (recB) {
         kind = 2;
-        n1 = 0;
+        firstCount = 0;
         goto merge;
     }
     // both null: clear dst
@@ -186,8 +187,8 @@ extern "C" void sub_141499850(Struct_1414982c0* recA /* src: GUESS (medium) */,
     return;
 
 merge: {
-    unsigned n2 = recB ? (recB->unk10 >> 3) : 0;  // src: GUESS (medium)
-    BSScrapHashTable_Init((char*)newMap, n1 + n2);
+    unsigned secondCount = recB ? (recB->unk10 >> 3) : 0;  // src: GUESS (medium)
+    BSScrapHashTable_Init((char*)newMap, firstCount + secondCount);
     if (recB && (recB->unk10 & 0xFFFFFFF8u)) {
         unsigned i = 0;  // src: GUESS (medium)
         do {

@@ -78,6 +78,7 @@ struct UpdateData {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1408fcd50(PlayerCameraTransitionState* self /* src: GUESS (high) */, RefObjVfunc0** nextState) {
     GuardVfunc8 nodeGuard;  // src: GUESS (medium) holds the target node ref
     float blend = 1.0f;  // src: GUESS (high) interpolation factor after smoothstep
@@ -150,28 +151,28 @@ extern "C" void sub_1408fcd50(PlayerCameraTransitionState* self /* src: GUESS (h
             }
 
             float* nodeFloats = (float*)nodeGuard.p;  // src: GUESS (medium) node transform matrix
-            float x2 = qx * 2.0f;  // src: GUESS (low) rotation intermediate
-            float y2 = qy * 2.0f;  // src: GUESS (low) rotation intermediate
-            float z2 = qz * 2.0f;  // src: GUESS (low) rotation intermediate
-            float wx2 = qw * x2;  // src: GUESS (low) rotation intermediate
-            float wy2 = qw * y2;  // src: GUESS (low) rotation intermediate
-            float wz2 = qw * z2;  // src: GUESS (low) rotation intermediate
-            float xx2 = qx * x2;  // src: GUESS (low) rotation intermediate
-            float xy2 = qx * y2;  // src: GUESS (low) rotation intermediate
-            float xz2 = qx * z2;  // src: GUESS (low) rotation intermediate
-            float yy2 = qy * y2;  // src: GUESS (low) rotation intermediate
-            float yz2 = qy * z2;  // src: GUESS (low) rotation intermediate
-            float zz2 = qz * z2;  // src: GUESS (low) rotation intermediate
+            float twoX = qx * 2.0f;  // src: GUESS (low) rotation intermediate
+            float twoY = qy * 2.0f;  // src: GUESS (low) rotation intermediate
+            float twoZ = qz * 2.0f;  // src: GUESS (low) rotation intermediate
+            float qwX = qw * twoX;  // src: GUESS (low) rotation intermediate
+            float qwY = qw * twoY;  // src: GUESS (low) rotation intermediate
+            float qwZ = qw * twoZ;  // src: GUESS (low) rotation intermediate
+            float qxX = qx * twoX;  // src: GUESS (low) rotation intermediate
+            float qxY = qx * twoY;  // src: GUESS (low) rotation intermediate
+            float qxZ = qx * twoZ;  // src: GUESS (low) rotation intermediate
+            float qyY = qy * twoY;  // src: GUESS (low) rotation intermediate
+            float qyZ = qy * twoZ;  // src: GUESS (low) rotation intermediate
+            float qzZ = qz * twoZ;  // src: GUESS (low) rotation intermediate
 
-            ((NiAVObject*)nodeFloats)->local.rotate.entry[0][0] = 1.0f - (zz2 + yy2);
-            ((NiAVObject*)nodeFloats)->local.rotate.entry[1][0] = xy2 + wz2;
-            ((NiAVObject*)nodeFloats)->local.rotate.entry[2][0] = xz2 - wy2;
-            ((NiAVObject*)nodeFloats)->local.rotate.entry[0][1] = xy2 - wz2;
-            ((NiAVObject*)nodeFloats)->local.rotate.entry[1][1] = 1.0f - (zz2 + xx2);
-            ((NiAVObject*)nodeFloats)->local.rotate.entry[2][1] = yz2 + wx2;
-            ((NiAVObject*)nodeFloats)->local.rotate.entry[0][2] = xz2 + wy2;
-            ((NiAVObject*)nodeFloats)->local.rotate.entry[1][2] = yz2 - wx2;
-            ((NiAVObject*)nodeFloats)->local.rotate.entry[2][2] = 1.0f - (yy2 + xx2);
+            ((NiAVObject*)nodeFloats)->local.rotate.entry[0][0] = 1.0f - (qzZ + qyY);
+            ((NiAVObject*)nodeFloats)->local.rotate.entry[1][0] = qxY + qwZ;
+            ((NiAVObject*)nodeFloats)->local.rotate.entry[2][0] = qxZ - qwY;
+            ((NiAVObject*)nodeFloats)->local.rotate.entry[0][1] = qxY - qwZ;
+            ((NiAVObject*)nodeFloats)->local.rotate.entry[1][1] = 1.0f - (qzZ + qxX);
+            ((NiAVObject*)nodeFloats)->local.rotate.entry[2][1] = qyZ + qwX;
+            ((NiAVObject*)nodeFloats)->local.rotate.entry[0][2] = qxZ + qwY;
+            ((NiAVObject*)nodeFloats)->local.rotate.entry[1][2] = qyZ - qwX;
+            ((NiAVObject*)nodeFloats)->local.rotate.entry[2][2] = 1.0f - (qyY + qxX);
 
             float px, py, pz;  // src: GUESS (medium) blended position
             if (blend == 1.0f) {

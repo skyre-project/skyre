@@ -50,94 +50,95 @@ struct TempSlot {
 };
 }
 
-// sub_140e3ac60  name: TextIterator::TextIterator  // src: GUESS (confidence: medium) (zero-inits fields, returns this, binary-searches a line/run array for char index a3)
-// sub_140e3ac60: constructs a text paragraph/run iterator at character index a3
-int64_t* TextIterator::Construct_140e3ac60(int64_t a2, int a3) {
+// sub_140e3ac60  name: TextIterator::TextIterator  // src: GUESS (confidence: medium) (zero-inits fields, returns this, binary-searches a line/run array for char index charIndex)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140e3ac60: constructs a text paragraph/run iterator at character index charIndex
+int64_t* TextIterator::Construct_140e3ac60(int64_t styledText /* src: GUESS (medium) */, int charIndex /* src: GUESS (medium) */) {
     SKD_FN(140e3ac60);
-    int64_t* a1 = (int64_t*)this;
-    a1[1] = -1;
-    a1[0] = 0;
-    a1[2] = 0;
-    a1[3] = 0;
-    reinterpret_cast<uint16_t*>(a1)[16] = 0;
-    a1[5] = 0;
-    a1[6] = 0;
-    a1[7] = -1;
-    a1[8] = 0;
-    a1[9] = 0;
+    int64_t* iterator = (int64_t*)this;
+    iterator[1] = -1;
+    iterator[0] = 0;
+    iterator[2] = 0;
+    iterator[3] = 0;
+    reinterpret_cast<uint16_t*>(iterator)[16] = 0;
+    iterator[5] = 0;
+    iterator[6] = 0;
+    iterator[7] = -1;
+    iterator[8] = 0;
+    iterator[9] = 0;
 
-    s64 v5 = a3;
-    if (a2) {
-        ++*reinterpret_cast<int32_t*>(a2 + 8);
+    s64 index = charIndex;
+    if (styledText) {
+        ++*reinterpret_cast<int32_t*>(styledText + 8);
     }
-    a1[10] = a2;
-    Struct_140e3ac60_arr* v6 = (Struct_140e3ac60_arr*)(a2 + 0x18);
-    a1[12] = 0;
-    a1[14] = 0;
-    u64 v7 = 0;
-    reinterpret_cast<uint16_t*>(a1)[60] = 0;
+    iterator[10] = styledText;
+    Struct_140e3ac60_arr* paraArray = (Struct_140e3ac60_arr*)(styledText + 0x18);
+    iterator[12] = 0;
+    iterator[14] = 0;
+    u64 lowIndex = 0;
+    reinterpret_cast<uint16_t*>(iterator)[60] = 0;
 
-    int64_t v8 = v6->unk08;
-    if (v8 > 0) {
-        uint64_t base = v6->unk00;
+    int64_t remaining = paraArray->unk08;
+    if (remaining > 0) {
+        uint64_t base = paraArray->unk00;
         do {
-            s64 half = v8 >> 1;
-            u64 mid = static_cast<uint64_t>(half) + v7;
+            s64 half = remaining >> 1;
+            u64 mid = static_cast<uint64_t>(half) + lowIndex;
             uint64_t elem = *reinterpret_cast<uint64_t*>(base + mid * 8);
             uint64_t start = *reinterpret_cast<uint64_t*>(elem + 0x38);
-            if ((static_cast<uint64_t>(v5) >= start &&
-                 static_cast<uint64_t>(v5) < start + *reinterpret_cast<uint64_t*>(elem + 8)) ||
-                static_cast<int32_t>(start) - static_cast<int32_t>(v5) >= 0) {
-                v8 = half;
+            if ((static_cast<uint64_t>(index) >= start &&
+                 static_cast<uint64_t>(index) < start + *reinterpret_cast<uint64_t*>(elem + 8)) ||
+                static_cast<int32_t>(start) - static_cast<int32_t>(index) >= 0) {
+                remaining = half;
             } else {
-                v7 = mid + 1;
-                v8 += -1 - half;
+                lowIndex = mid + 1;
+                remaining += -1 - half;
             }
-        } while (v8 > 0);
+        } while (remaining > 0);
     }
 
     __m128i pairVal;
     s64 uninit_rsi;
-    int64_t v15;
+    int64_t runOffset;
 
-    if (v7 < *reinterpret_cast<uint64_t*>(a2 + 0x20)) {
-        uint64_t base = v6->unk00;
-        uint64_t elem = *reinterpret_cast<uint64_t*>(base + v7 * 8);
+    if (lowIndex < *reinterpret_cast<uint64_t*>(styledText + 0x20)) {
+        uint64_t base = paraArray->unk00;
+        uint64_t elem = *reinterpret_cast<uint64_t*>(base + lowIndex * 8);
         uint64_t start = *reinterpret_cast<uint64_t*>(elem + 0x38);
-        if ((static_cast<uint64_t>(v5) >= start &&
-             static_cast<uint64_t>(v5) < start + *reinterpret_cast<uint64_t*>(elem + 8)) ||
-            static_cast<int32_t>(start) == static_cast<int32_t>(v5)) {
-            int64_t idx = static_cast<int32_t>(v7);
+        if ((static_cast<uint64_t>(index) >= start &&
+             static_cast<uint64_t>(index) < start + *reinterpret_cast<uint64_t*>(elem + 8)) ||
+            static_cast<int32_t>(start) == static_cast<int32_t>(index)) {
+            int64_t idx = static_cast<int32_t>(lowIndex);
             __m128i tmp;
-            tmp.m128i_i64[0] = reinterpret_cast<int64_t>(v6);
+            tmp.m128i_i64[0] = reinterpret_cast<int64_t>(paraArray);
             tmp.m128i_i64[1] = idx;
             pairVal = tmp;
-            Struct_140e3ac60_e2* e2 = (Struct_140e3ac60_e2*)*reinterpret_cast<uint64_t*>(base + idx * 8);
-            v15 = v5 - (int64_t)e2->unk38;
+            Struct_140e3ac60_e2* paragraph = (Struct_140e3ac60_e2*)*reinterpret_cast<uint64_t*>(base + idx * 8);
+            runOffset = index - (int64_t)paragraph->unk38;
             goto store_pair;
         }
     }
 
     pairVal = _mm_load_si128(&kMask_00FF);
-    v15 = uninit_rsi;
+    runOffset = uninit_rsi;
 
 store_pair:
-    _mm_storeu_si128(reinterpret_cast<__m128i*>(a1), pairVal);
-    Struct_140e3ac60_v16* v16 = (Struct_140e3ac60_v16*)a1[0];
-    if (v16) {
-        int64_t v17 = a1[1];
-        if (v17 >= 0 && v17 < v16->unk08) {
+    _mm_storeu_si128(reinterpret_cast<__m128i*>(iterator), pairVal);
+    Struct_140e3ac60_v16* runArray = (Struct_140e3ac60_v16*)iterator[0];
+    if (runArray) {
+        int64_t runIndex = iterator[1];
+        if (runIndex >= 0 && runIndex < runArray->unk08) {
             TempSlot slot;
             slot.obj = nullptr;
             slot.f8 = 0;
             slot.f10 = 0;
 
-            uint64_t v18 = *reinterpret_cast<uint64_t*>(v16->unk00 + v17 * 8);
-            a1[11] = *reinterpret_cast<int64_t*>(v18 + 0x38);
-            IntervalRangeArray* c = reinterpret_cast<IntervalRangeArray*>(v18 + 0x20);  // src: GUESS (confidence: medium) (read off the code: c -> IntervalRangeArray)
+            uint64_t runEntry = *reinterpret_cast<uint64_t*>(runArray->unk00 + runIndex * 8);
+            iterator[11] = *reinterpret_cast<int64_t*>(runEntry + 0x38);
+            IntervalRangeArray* c = reinterpret_cast<IntervalRangeArray*>(runEntry + 0x20);  // src: GUESS (confidence: medium) (read off the code: c -> IntervalRangeArray)
             slot.f18 = reinterpret_cast<char*>(c);
 
-            sub_140e40730(c, slot.out, reinterpret_cast<void*>(v15));
+            sub_140e40730(c, slot.out, reinterpret_cast<void*>(runOffset));
 
             int64_t idx = slot.out[1];
             if (idx >= 0) {
@@ -147,8 +148,8 @@ store_pair:
                     uint64_t data = arr->unk00;
                     u64 off = static_cast<uint64_t>(idx) * 24;
                     s64 rStart = *reinterpret_cast<int64_t*>(data + off);
-                    if (v15 < rStart || v15 > rStart - 1 + *reinterpret_cast<int64_t*>(data + off + 8)) {
-                        if (static_cast<int64_t>(static_cast<int32_t>(v15)) > rStart &&
+                    if (runOffset < rStart || runOffset > rStart - 1 + *reinterpret_cast<int64_t*>(data + off + 8)) {
+                        if (static_cast<int64_t>(static_cast<int32_t>(runOffset)) > rStart &&
                             idx < static_cast<int64_t>(cnt)) {
                             slot.out[1] = idx + 1;
                         }
@@ -160,7 +161,7 @@ store_pair:
             if (newObj) {
                 ++newObj->refCount;
             }
-            RefObj* oldObj = reinterpret_cast<RefObj*>(a1[2]);
+            RefObj* oldObj = reinterpret_cast<RefObj*>(iterator[2]);
             if (oldObj) {
                 if (--oldObj->refCount == 0) {
                     GFxTextFormat_dtor(oldObj);
@@ -169,14 +170,14 @@ store_pair:
                 }
             }
 
-            a1[2] = reinterpret_cast<int64_t>(newObj);
-            a1[3] = slot.f8;
-            reinterpret_cast<uint16_t*>(a1)[16] = slot.f10;
-            a1[5] = reinterpret_cast<int64_t>(slot.f18);
-            a1[8] = v18;
-            a1[9] = v15;
+            iterator[2] = reinterpret_cast<int64_t>(newObj);
+            iterator[3] = slot.f8;
+            reinterpret_cast<uint16_t*>(iterator)[16] = slot.f10;
+            iterator[5] = reinterpret_cast<int64_t>(slot.f18);
+            iterator[8] = runEntry;
+            iterator[9] = runOffset;
             _mm_storeu_si128(
-                reinterpret_cast<__m128i*>(&a1[6]),
+                reinterpret_cast<__m128i*>(&iterator[6]),
                 _mm_loadu_si128(reinterpret_cast<const __m128i*>(slot.out)));
 
             if (newObj) {
@@ -188,5 +189,5 @@ store_pair:
             }
         }
     }
-    return a1;
+    return iterator;
 }

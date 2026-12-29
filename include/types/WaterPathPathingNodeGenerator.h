@@ -39,7 +39,7 @@ struct WaterPathPathingNodeGenerator : public IPathingNodeGenerator {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned char AddPathingNode(Struct_1412418c0* arLocation /* name src: FO4_PDB */, float* arTangent /* name src: FO4_PDB */); // sub_141241da0
-    SKD_METHOD unsigned int GenerateNodesForArc(char* candidate /* src: GUESS (medium) */, char* other /* src: GUESS (medium) */, Struct_141243470* a4 /* src: GUESS (low) */, Opaque_141241e70_a5* a5 /* src: GUESS (low) */); // sub_141241e70
+    SKD_METHOD unsigned int GenerateNodesForArc(char* candidate /* src: GUESS (medium) */, char* other /* src: GUESS (medium) */, Struct_141243470* outRecord /* src: GUESS (low) */, Opaque_141241e70_a5* outSink /* src: GUESS (low) */); // sub_141241e70
     SKD_METHOD WaterPathPathingNodeGenerator* DeletingDtor(unsigned int flag /* src: GUESS (high) */);       // sub_141243c30
     SKD_METHOD bool GenerateNodesForSegment_141241f80(float* arExitLocation /* name src: FO4_PDB */, float* arEntryLocation /* name src: FO4_PDB */); // sub_141241f80
 };

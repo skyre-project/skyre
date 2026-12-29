@@ -261,14 +261,15 @@ long long IMenu::RegisterDelegate(GFxMovieRoot* ctx /* src: GUESS (low) */) {
 }
 
 // sub_14057b470  name: IMenu::PostDisplay  // src: GUESS (confidence: high) (by vtable slot: slot 0x6 of IMenu; 12 of 12 other functions in this slot, and Fallout 4's class declares it; against LE's vtable: DisplayMovie; LE: DisplayMovie)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void IMenu::PostDisplay() {
     SKD_FN(14057b470);
     IMenu* a = (IMenu*)this;
-    char* t1 = (char*)a->uiMovie;
-    if ((unsigned long long)(unsigned long long)(t1) == 0) {
+    char* movie = (char*)a->uiMovie;
+    if ((unsigned long long)(unsigned long long)(movie) == 0) {
         return;
     }
-    char* t2 = *(char**)(t1);
-    ((void (*)(char*))((const GFxMovieView_vtbl*)t2)->Display)(t1);  // class: GUESS (confidence: medium) (read, not recorded)
+    char* vtable = *(char**)(movie);
+    ((void (*)(char*))((const GFxMovieView_vtbl*)vtable)->Display)(movie);  // class: GUESS (confidence: medium) (read, not recorded)
     return;
 }

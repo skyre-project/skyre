@@ -34,6 +34,7 @@ struct Table {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1401f88d0(Table* self) {
     uint32_t oldCap = self->capacity;  // src: GUESS (medium)
     Entry* oldTable = self->table;  // src: GUESS (medium)
@@ -63,12 +64,12 @@ extern "C" void sub_1401f88d0(Table* self) {
         for (; oldCap; ++p) {
             --oldCap;
             if (p->next) {
-                unsigned h1;  // src: GUESS (medium)  hash of old key
-                BSCRC32_CRC_8Bytes(&h1, p->key);
+                unsigned hashA;  // src: GUESS (medium)  hash of old key
+                BSCRC32_CRC_8Bytes(&hashA, p->key);
                 Entry* tbl = self->table;  // src: GUESS (medium)
                 if (tbl) {
                     uint32_t mask = self->capacity - 1;  // src: GUESS (high)
-                    Entry* target = &tbl[h1 & mask];  // src: GUESS (medium)
+                    Entry* target = &tbl[hashA & mask];  // src: GUESS (medium)
                     if (target->next) {
                         uint32_t fc = self->freeCount;  // src: GUESS (medium)
                         Entry* freeSlot = nullptr;  // src: GUESS (medium)
@@ -84,9 +85,9 @@ extern "C" void sub_1401f88d0(Table* self) {
                             self->freeCount = fc - 1;
                         }
 
-                        unsigned h2;  // src: GUESS (medium)  hash of colliding key
-                        BSCRC32_CRC_8Bytes(&h2, target->key);
-                        Entry* head = &tbl[h2 & (self->capacity - 1)];  // src: GUESS (medium)
+                        unsigned hashB;  // src: GUESS (medium)  hash of colliding key
+                        BSCRC32_CRC_8Bytes(&hashB, target->key);
+                        Entry* head = &tbl[hashB & (self->capacity - 1)];  // src: GUESS (medium)
                         if (target == head) {
                             if (freeSlot) {
                                 *freeSlot = *p;

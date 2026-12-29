@@ -57,6 +57,7 @@ struct NextOf {
     unsigned char _pad_0[0x10];
     unsigned long long next;
 };  // 10; src: SHAPE
+// locals: src: GUESS (confidence: medium) (named from their use)
 #define NEXTOF(p) (((NextOf*)(p))->next)
 extern "C" void sub_140bddf80(clib::BSTScatterTableBody* t /* src: GUESS (medium) table object */) {
     int oldcap = t->capacity;  // src: GUESS (medium) old capacity
@@ -107,9 +108,9 @@ extern "C" void sub_140bddf80(clib::BSTScatterTableBody* t /* src: GUESS (medium
                         } while (fr == 0);
                         t->free = t->free - 1;
                     }
-                    unsigned h2[2];  // src: GUESS (low) hash output of the occupying key
-                    BSCRC32_CRC_8Bytes(h2, slot->unk00);
-                    char* home = (char*)&((Struct_Holder_cap_el*)base)[(unsigned long long)((t->capacity - 1u) & h2[0])];  // src: GUESS (medium) home slot of occupant
+                    unsigned occupantHash[2];  // src: GUESS (low) hash output of the occupying key
+                    BSCRC32_CRC_8Bytes(occupantHash, slot->unk00);
+                    char* home = (char*)&((Struct_Holder_cap_el*)base)[(unsigned long long)((t->capacity - 1u) & occupantHash[0])];  // src: GUESS (medium) home slot of occupant
                     if ((char*)slot == home) {
                         if (fr == 0) {
                             *_errno() = 0x16;

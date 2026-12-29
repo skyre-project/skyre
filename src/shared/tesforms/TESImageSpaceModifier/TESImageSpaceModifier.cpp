@@ -525,6 +525,7 @@ __int64 TESImageSpaceModifier::InitGlobalTables() {
 }
 
 // sub_1402a78a0  name: TESImageSpaceModifier::RemoveKeyAtStep  // src: GUESS (confidence: low) (scales a time step by a ratio, finds an index, then rebuilds the 0x14-byte element array without tha)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402a78a0: float-ratio gated resize of a 0x14-byte element array held at a2+0x28 (refcounted NiColorData-style owner).
 char TESImageSpaceModifier::RemoveKeyAtStep(void* ownerHolder__p) {
     SKD_FN(1402a78a0);
@@ -556,10 +557,10 @@ char TESImageSpaceModifier::RemoveKeyAtStep(void* ownerHolder__p) {
     u64 hi;  // src: GUESS (low)
     unsigned long long lo = _umul128(20, n, &hi);
     u64 sz = hi ? ~0ULL : lo;  // src: GUESS (low)
-    unsigned long long sz2 = sz + 8;  // src: GUESS (low)
-    if (sz2 < sz) sz2 = ~0ULL;
+    unsigned long long allocSize = sz + 8;  // src: GUESS (low)
+    if (allocSize < sz) allocSize = ~0ULL;
     char* elems;  // src: GUESS (medium)
-    Struct_1402a78a0_alloc* alloc = (Struct_1402a78a0_alloc*)MemoryManager_Allocate_0ba30(sz2);  // src: GUESS (medium)
+    Struct_1402a78a0_alloc* alloc = (Struct_1402a78a0_alloc*)MemoryManager_Allocate_0ba30(allocSize);  // src: GUESS (medium)
     if (alloc) {
         alloc->unk00 = n;
         elems = (char*)&alloc->unk08;
@@ -630,13 +631,14 @@ void TESImageSpaceModifier::SetupDefaultInterpolators() {
 }
 
 // sub_1402a6fb0  name: TESImageSpaceModifier::Apply  // src: FO4_PDB (order: between 1402a6650 and 1402a7bc0; bytes alike, no other candidate close, callees or strings agree; FO4 size 1920, here 1648)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402a6fb0: sample TESImageSpaceModifier interpolators and apply to ImageSpaceManager
-void TESImageSpaceModifier::Apply(float a2, float a3, NiAVObject* a4) {
+void TESImageSpaceModifier::Apply(float startTime /* src: GUESS (medium) */, float intensity /* src: GUESS (medium) */, NiAVObject* targetNode /* src: GUESS (medium) */) {
     SKD_FN(1402a6fb0);
     TESImageSpaceModifier* const self_ = this;
     float time;
     if (this->data.animatable != 0) {
-        time = (g_Main_OnIdle_float - a2) / this->data.duration;
+        time = (g_Main_OnIdle_float - startTime) / this->data.duration;
     } else {
         time = 0.0f;
     }
@@ -684,32 +686,32 @@ void TESImageSpaceModifier::Apply(float a2, float a3, NiAVObject* a4) {
     float color[4];
     _mm_storeu_ps(color, _mm_setzero_ps());
     NiColorInterpolator* tintInterp = self_->tintColor;
-    float c0, c1, c2;
+    float tintRed, c1, c2;
     if (tintInterp) {
         ((void (*)(void*, float, uint32_t, float*))(*(NiColorInterpolator_vtbl**)(tintInterp))->Update2)(tintInterp, time, 0, color);
         c2 = color[2];
         c1 = color[1];
-        c0 = color[0];
+        tintRed = color[0];
     } else {
-        c0 = one;
+        tintRed = one;
         c1 = one;
         c2 = one;
         color[0] = one;
         color[1] = one;
         color[2] = one;
     }
-    float c3 = color[3] * a3;
-    color[3] = c3;
-    if (c3 > one) {
-        c3 = one;
+    float tintAlpha = color[3] * intensity;
+    color[3] = tintAlpha;
+    if (tintAlpha > one) {
+        tintAlpha = one;
         color[3] = one;
-    } else if (c3 < zero) {
+    } else if (tintAlpha < zero) {
         color[3] = zero;
-        c3 = zero;
+        tintAlpha = zero;
     }
 
-    baseData[0].f[12] = c3;
-    baseData[0].f[13] = c0;
+    baseData[0].f[12] = tintAlpha;
+    baseData[0].f[13] = tintRed;
     baseData[0].f[14] = c1;
     baseData[0].f[15] = c2;
 
@@ -719,60 +721,60 @@ void TESImageSpaceModifier::Apply(float a2, float a3, NiAVObject* a4) {
     } else {
         _mm_storeu_ps(color, kVec4_1_1_1_0);
     }
-    float f3 = color[3] * a3;
-    color[3] = f3;
-    if (f3 > one) {
-        f3 = one;
+    float fadeAlpha = color[3] * intensity;
+    color[3] = fadeAlpha;
+    if (fadeAlpha > one) {
+        fadeAlpha = one;
         color[3] = one;
-    } else if (f3 < zero) {
+    } else if (fadeAlpha < zero) {
         color[3] = zero;
-        f3 = zero;
+        fadeAlpha = zero;
     }
 
     ImageSpaceModData modData;
-    modData.f[0] = f3;
+    modData.f[0] = fadeAlpha;
     modData.f[1] = color[0];
     modData.f[2] = color[1];
     modData.f[3] = color[2];
 
-    float v80;
-    NiFloatInterpolator* p268 = self_->blurRadius;
-    if (p268) {
-        ((void (*)(void*, float, uint32_t, float*))(*(NiFloatInterpolator_vtbl**)(p268))->Update5)(p268, time, 0, &v80);
+    float blurAmount;
+    NiFloatInterpolator* blurRadiusInterp = self_->blurRadius;
+    if (blurRadiusInterp) {
+        ((void (*)(void*, float, uint32_t, float*))(*(NiFloatInterpolator_vtbl**)(blurRadiusInterp))->Update5)(blurRadiusInterp, time, 0, &blurAmount);
     } else {
-        v80 = 0.0f;
+        blurAmount = 0.0f;
     }
 
-    float v52;
-    NiFloatInterpolator* p270 = self_->doubleVisionStrength;
-    if (p270) {
-        ((void (*)(void*, float, uint32_t, float*))(*(NiFloatInterpolator_vtbl**)(p270))->Update5)(p270, time, 0, &v52);
+    float doubleVision;
+    NiFloatInterpolator* doubleVisionInterp = self_->doubleVisionStrength;
+    if (doubleVisionInterp) {
+        ((void (*)(void*, float, uint32_t, float*))(*(NiFloatInterpolator_vtbl**)(doubleVisionInterp))->Update5)(doubleVisionInterp, time, 0, &doubleVision);
     } else {
-        v52 = 0.0f;
+        doubleVision = 0.0f;
     }
 
-    float v53;
-    void* p288 = this->radialBlur.strength;
-    if (p288) {
-        ((NiInterpolator*)p288)->Update5(time, nullptr, &v53);
+    float radialBlurAmount;
+    void* radialAmountInterp = this->radialBlur.strength;
+    if (radialAmountInterp) {
+        ((NiInterpolator*)radialAmountInterp)->Update5(time, nullptr, &radialBlurAmount);
     } else {
-        v53 = 0.0f;
+        radialBlurAmount = 0.0f;
     }
 
-    float v54;
-    void* p290 = this->radialBlur.rampUp;
-    if (p290) {
-        ((NiInterpolator*)p290)->Update5(time, nullptr, &v54);
+    float radialRampUp;
+    void* radialRampUpInterp = this->radialBlur.rampUp;
+    if (radialRampUpInterp) {
+        ((NiInterpolator*)radialRampUpInterp)->Update5(time, nullptr, &radialRampUp);
     } else {
-        v54 = 0.0f;
+        radialRampUp = 0.0f;
     }
 
-    float v55;
-    void* p298 = this->radialBlur.start;
-    if (p298) {
-        ((NiInterpolator*)p298)->Update5(time, nullptr, &v55);
+    float radialStart;
+    void* radialStartInterp = this->radialBlur.start;
+    if (radialStartInterp) {
+        ((NiInterpolator*)radialStartInterp)->Update5(time, nullptr, &radialStart);
     } else {
-        v55 = 0.0f;
+        radialStart = 0.0f;
     }
 
     float v56_0;
@@ -791,12 +793,12 @@ void TESImageSpaceModifier::Apply(float a2, float a3, NiAVObject* a4) {
         v56_1 = 0.0f;
     }
 
-    float v58;
+    float dofIntensity;
     void* p2b0 = this->dof.strength;
     if (p2b0) {
-        ((NiInterpolator*)p2b0)->Update5(time, nullptr, &v58);
+        ((NiInterpolator*)p2b0)->Update5(time, nullptr, &dofIntensity);
     } else {
-        v58 = 0.0f;
+        dofIntensity = 0.0f;
     }
 
     float v57_0;
@@ -815,77 +817,77 @@ void TESImageSpaceModifier::Apply(float a2, float a3, NiAVObject* a4) {
         v57_1 = 0.0f;
     }
 
-    float v59;
+    float motionBlur;
     NiColorInterpolator* p2c8 = self_->motionBlurStrength;
     if (p2c8) {
-        ((void (*)(void*, float, uint32_t, float*))(*(NiColorInterpolator_vtbl**)(p2c8))->Update5)(p2c8, time, 0, &v59);
+        ((void (*)(void*, float, uint32_t, float*))(*(NiColorInterpolator_vtbl**)(p2c8))->Update5)(p2c8, time, 0, &motionBlur);
     } else {
-        v59 = 0.0f;
+        motionBlur = 0.0f;
     }
 
-    float blur = v80 * a3;
-    v80 = blur;
+    float blur = blurAmount * intensity;
+    blurAmount = blur;
     float maxBlur = kFloat_7;
     if (blur > maxBlur) {
-        v80 = maxBlur;
+        blurAmount = maxBlur;
         blur = maxBlur;
     } else if (blur < zero) {
-        v80 = zero;
+        blurAmount = zero;
         blur = zero;
     }
 
     modData.f[4] = blur;
-    modData.f[5] = v52 * a3;
+    modData.f[5] = doubleVision * intensity;
 
     float pair[2];
     *(uint64_t*)pair = *(uint64_t*)&this->data.radialBlurCenter.x;
-    float p0, p1;
+    float radialCenterX, p1;
     if (this->data.useTargetForRadialBlur != 0) {
-        if (a4) {
-            a4->UpdateWorldBound();
-            ImageSpaceManager_GetRadialBlurCenterFromWorldBound((__int64)(&a4->worldBound), (__int64)pair);
-            p0 = pair[0];
+        if (targetNode) {
+            targetNode->UpdateWorldBound();
+            ImageSpaceManager_GetRadialBlurCenterFromWorldBound((__int64)(&targetNode->worldBound), (__int64)pair);
+            radialCenterX = pair[0];
             p1 = pair[1];
         } else {
             p1 = kFloat_0p5_copy3;
-            p0 = p1;
+            radialCenterX = p1;
         }
     } else {
-        p0 = pair[0];
+        radialCenterX = pair[0];
         p1 = pair[1];
     }
 
-    modData.f[6] = v53 * a3;
-    modData.f[7] = v54;
-    modData.f[8] = v55;
+    modData.f[6] = radialBlurAmount * intensity;
+    modData.f[7] = radialRampUp;
+    modData.f[8] = radialStart;
     modData.f[9] = v56_0;
     modData.f[10] = v56_1;
-    modData.f[11] = p0;
+    modData.f[11] = radialCenterX;
     modData.f[12] = p1;
 
-    float d0 = v57_0;
-    float d1 = v57_1;
-    pair[0] = d0;
-    pair[1] = d1;
+    float dofDistance = v57_0;
+    float dofRange = v57_1;
+    pair[0] = dofDistance;
+    pair[1] = dofRange;
     if (this->data.dof.useTarget != 0) {
-        if (a4) {
-            a4->UpdateWorldBound();
-            ImageSpaceManager_GetDepthOfFieldParamsFromPoint((__int64)(&a4->worldBound), (__int64)pair);
-            d1 = pair[1];
-            d0 = pair[0];
+        if (targetNode) {
+            targetNode->UpdateWorldBound();
+            ImageSpaceManager_GetDepthOfFieldParamsFromPoint((__int64)(&targetNode->worldBound), (__int64)pair);
+            dofRange = pair[1];
+            dofDistance = pair[0];
         } else {
-            d1 = one;
+            dofRange = one;
             pair[0] = zero;
-            pair[1] = d1;
-            d0 = zero;
+            pair[1] = dofRange;
+            dofDistance = zero;
         }
     }
 
-    modData.f[13] = v58 * a3;
-    modData.f[14] = d0;
-    modData.f[15] = d1;
+    modData.f[13] = dofIntensity * intensity;
+    modData.f[14] = dofDistance;
+    modData.f[15] = dofRange;
     modData.f[16] = (float)(uint8_t)this->data.dof.flags;
-    modData.f[17] = v59;
+    modData.f[17] = motionBlur;
 
-    ImageSpaceManager_ApplyModDataLimited(ImageSpaceManager_pInstance, &baseData[0], &baseData[1], &modData, a3);
+    ImageSpaceManager_ApplyModDataLimited(ImageSpaceManager_pInstance, &baseData[0], &baseData[1], &modData, intensity);
 }

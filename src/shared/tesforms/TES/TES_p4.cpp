@@ -428,6 +428,7 @@ void TES::RemoveBufferedExteriorCellsByOwner(void* target /* src: GUESS (high) *
 }
 
 // sub_1401a2050  name: TES::IsCoordInLoadedArea  // src: FO4_PDB (order: between 1401a1da0 and 1401a3850; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 155, here 164)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1401a2050: true when [self+0xc0] is set, else when the world-space position (x,y floored, >> 12) lies inside the
 // square of DAT_142079eb0 cells centred on (self+0xb0, self+0xb4).
 bool TES::IsCoordInLoadedArea(float* pos /* src: GUESS (medium) */) {
@@ -446,9 +447,9 @@ bool TES::IsCoordInLoadedArea(float* pos /* src: GUESS (medium) */) {
     int cy = (int)ty >> 12;  // src: GUESS (medium) cell y index
     int span = uGridsToLoad_General;  // src: GUESS (medium) cells per side of the square
     int half = (unsigned)span >> 1;  // src: GUESS (medium) half-extent in cells
-    int x0 = this->currentGridX - half;  // src: GUESS (medium) left edge of the square
-    int y0 = this->currentGridY - half;  // src: GUESS (medium) bottom edge of the square
-    return cx >= x0 && cx < span + x0 && cy >= y0 && cy < span + y0;
+    int firstCellX = this->currentGridX - half;  // src: GUESS (medium) left edge of the square
+    int firstCellY = this->currentGridY - half;  // src: GUESS (medium) bottom edge of the square
+    return cx >= firstCellX && cx < span + firstCellX && cy >= firstCellY && cy < span + firstCellY;
 }
 
 // sub_1401a2100  name: TES::IsCellInLoadedArea  // src: FO4_PDB (order: between 1401a1da0 and 1401a3850; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 230, here 245)
@@ -594,6 +595,7 @@ void TES::SetWorldSpace(TESWorldSpace* cell /* src: GUESS (medium) */, char rese
 }
 
 // sub_1401a3850  name: TES::FindFirstGridCellWithWater  // src: FO4_PDB (TES::FindFirstGridCellWithWater, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.933), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1401a3850: spiral search around grid center for a cell with bit 1 of byte +0x40 set
 void** TES::FindFirstGridCellWithWater() {
     SKD_FN(1401a3850);
@@ -619,12 +621,12 @@ void** TES::FindFirstGridCellWithWater() {
             // top and bottom edges of the ring
             if (lo <= hi) {
                 do {
-                    void** c1 = (void**)GridCellArray_Get((char*)this->gridCells, (char*)(uintptr_t)x, (char*)(uintptr_t)hi);
-                    if (has_flag(c1))
-                        return c1;
-                    void** c2 = (void**)GridCellArray_Get((char*)this->gridCells, (char*)(uintptr_t)x, (char*)(uintptr_t)lo);
-                    if (has_flag(c2))
-                        return c2;
+                    void** topCell = (void**)GridCellArray_Get((char*)this->gridCells, (char*)(uintptr_t)x, (char*)(uintptr_t)hi);
+                    if (has_flag(topCell))
+                        return topCell;
+                    void** bottomCell = (void**)GridCellArray_Get((char*)this->gridCells, (char*)(uintptr_t)x, (char*)(uintptr_t)lo);
+                    if (has_flag(bottomCell))
+                        return bottomCell;
                     ++x;
                 } while (x <= hi);
             }
@@ -632,14 +634,14 @@ void** TES::FindFirstGridCellWithWater() {
             // left and right edges of the ring
             if (y < hi) {
                 while (1) {
-                    void** c1 = (void**)GridCellArray_Get((char*)this->gridCells, (char*)(uintptr_t)lo, (char*)(uintptr_t)y);
-                    if (has_flag(c1)) {
-                        found = c1;
+                    void** topCell = (void**)GridCellArray_Get((char*)this->gridCells, (char*)(uintptr_t)lo, (char*)(uintptr_t)y);
+                    if (has_flag(topCell)) {
+                        found = topCell;
                         break;
                     }
-                    void** c2 = (void**)GridCellArray_Get((char*)this->gridCells, (char*)(uintptr_t)hi, (char*)(uintptr_t)y);
-                    if (has_flag(c2)) {
-                        found = c2;
+                    void** bottomCell = (void**)GridCellArray_Get((char*)this->gridCells, (char*)(uintptr_t)hi, (char*)(uintptr_t)y);
+                    if (has_flag(bottomCell)) {
+                        found = bottomCell;
                         break;
                     }
                     if (++y >= hi)
@@ -737,9 +739,9 @@ __int64 TES::ProcessLoadedCells(__int64 flag /* src: GUESS (medium) */) {
 }
 
 // sub_1401a3f40  name: TES::SetAtmosphere  // src: LE_MAP (?SetAtmosphere@TES@@QAEXPAVTESObjectCELL@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1401a3f40 -- when the controller's +0x1bc flag is set, pick a load mode (3 by default) from handle p2 and the
+// sub_1401a3f40 -- when the controller's +0x1bc flag is set, pick a load mode (3 by default) from handle cell and the
 // world at +0x148 (sub_14030dd90 and +0x160), update bit 7 of +0x1dc and +0x28, then call sub_140411660(ctrl, mode).
-void TES::SetAtmosphere(TESObjectCELL* p2) {
+void TES::SetAtmosphere(TESObjectCELL* cell /* src: GUESS (medium) */) {
     SKD_FN(1401a3f40);
     Sky* ctrl = this->sky;  // src: GUESS (medium)
     if (ctrl->mode == 0) {
@@ -749,15 +751,15 @@ void TES::SetAtmosphere(TESObjectCELL* p2) {
     unsigned char flagSet = 0;  // src: GUESS (medium)
     unsigned long long worldValue = 0;  // src: GUESS (low)
     bool handled = false;  // src: GUESS (medium)
-    if (p2 != nullptr && (*(unsigned char*)&p2->cellFlags & 1) != 0) {
-        if (-1 < (char)p2->cellFlags) {
+    if (cell != nullptr && (*(unsigned char*)&cell->cellFlags & 1) != 0) {
+        if (-1 < (char)cell->cellFlags) {
             flagSet = 0;
             loadMode = 1;
             worldValue = 0;
             handled = true;
         } else {
             loadMode = 3;
-            if (((p2->cellFlags >> 8) & 1) == 0) {
+            if (((cell->cellFlags >> 8) & 1) == 0) {
                 loadMode = 2;
             }
         }
@@ -927,6 +929,7 @@ unsigned int TES::GetDeadCount(TESNPC* key /* src: GUESS (medium) */) {
 }
 
 // sub_1401a4cc0  name: TES::ShowCellNode  // src: FO4_PDB (TES::ShowCellNode, Diaphora partial match (Switch structures, ratio 0.504) below 0.7, agrees with candidate rank 1+Haiku, and the LE name triangle closes (SE -> LE -> FO4 by Bethesda name))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1401a4cc0: toggles culling bitflags on cell scene graph nodes by category
 void TES::ShowCellNode(unsigned int category /* src: GUESS (medium) */, bool enable /* src: GUESS (medium) */, bool allGrids /* src: GUESS (low) */) {
     SKD_FN(1401a4cc0);
@@ -952,9 +955,9 @@ void TES::ShowCellNode(unsigned int category /* src: GUESS (medium) */, bool ena
         return;
     }
 
-    TESWorldSpace* p148 = this->worldSpace;
-    if (p148) {
-        char* cell = (char*)p148->GetSkyCell();
+    TESWorldSpace* world = this->worldSpace;
+    if (world) {
+        char* cell = (char*)world->GetSkyCell();
         if (cell) {
             NiNode* nodeContainer = TESObjectCELL_Get3D(cell);
             if (nodeContainer) {
@@ -1353,54 +1356,55 @@ NiAVObject* TES::GetLandGeometry(float* acoord /* name src: FO4_PDB */) {
 }
 
 // sub_1401a1c90  name: TES::HasCellToFree  // src: FO4_PDB (?HasCellToFree@TES@@QEAA_NXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 5.5 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1401a1c90: checks for non-null entries in the +0xC8 / +0xD0 pointer arrays
 bool TES::HasCellToFree() {
     SKD_FN(1401a1c90);
     int i = 0;
     if (this->interiorCell == nullptr) {
-        int n1 = (*(int*)&g_TES_int);
-        if (n1 > 0) {
+        int interiorCount = (*(int*)&g_TES_int);
+        if (interiorCount > 0) {
             uint64_t* p = (uint64_t*)this->interiorBuffer;
             do {
                 if (*p != 0)
                     return true;
                 ++i;
                 ++p;
-            } while (i < n1);
+            } while (i < interiorCount);
         }
         int v = *(int*)((uint64_t)this->gridCells + 0x10);
-        int n2 = (*(int*)&g_TES_index);
+        int exteriorCount = (*(int*)&g_TES_index);
         int j = v * v;
-        if (j < n2) {
-            uint64_t* p2 = (uint64_t*)this->exteriorBuffer;
+        if (j < exteriorCount) {
+            uint64_t* exteriorSlots = (uint64_t*)this->exteriorBuffer;
             do {
-                if (p2[j] != 0)
+                if (exteriorSlots[j] != 0)
                     return true;
                 ++j;
-            } while (j < n2);
+            } while (j < exteriorCount);
         }
         return false;
     } else {
-        int n2 = (*(int*)&g_TES_index);
-        if (n2 > 0) {
+        int exteriorCount = (*(int*)&g_TES_index);
+        if (exteriorCount > 0) {
             uint64_t* p = (uint64_t*)this->exteriorBuffer;
             do {
                 if (*p != 0)
                     return true;
                 ++i;
                 ++p;
-            } while (i < n2);
+            } while (i < exteriorCount);
         }
-        int n1 = (*(int*)&g_TES_int);
+        int interiorCount = (*(int*)&g_TES_int);
         int j = 1;
-        if (n1 > 1) {
-            uint64_t* p2 = (uint64_t*)this->interiorBuffer + 1;
+        if (interiorCount > 1) {
+            uint64_t* exteriorSlots = (uint64_t*)this->interiorBuffer + 1;
             do {
-                if (*p2 != 0)
+                if (*exteriorSlots != 0)
                     return true;
                 ++j;
-                ++p2;
-            } while (j < n1);
+                ++exteriorSlots;
+            } while (j < interiorCount);
         }
         return false;
     }
@@ -1734,11 +1738,12 @@ void TES::SetHideLandBlendPassForGridCell(unsigned int x /* src: GUESS (medium) 
 }
 
 // sub_1401a14e0  name: TES::CleanUpUnusedTextures  // src: FO4_PDB (TES::CleanUpUnusedTextures; confidence: medium; stands at the same place in 1 paired function; size 1.0)
+// locals: src: GUESS (confidence: low) (named from their use)
 void TES::CleanUpUnusedTextures(char* b) {
     SKD_FN(1401a14e0);
     char* a = (char*)this;
-    unsigned char t1 = *(unsigned char*)(a + 0x13c);
-    if (t1 != 0) {
+    unsigned char isPurgeDeferred = *(unsigned char*)(a + 0x13c);
+    if (isPurgeDeferred != 0) {
         ((void (*)(unsigned long long))BSTextureDB_PurgeUnusedTextures)((unsigned long long)(0));
         return;
     }

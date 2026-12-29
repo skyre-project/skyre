@@ -112,7 +112,7 @@ struct bhkRagdollConstraint : public bhkConstraint {
     // flat union member was: const bhkRagdollConstraint_vtbl* vtbl;        // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkRagdollConstraint* DeletingDtor(unsigned int a2);       // sub_14109e620
+    SKD_METHOD bhkRagdollConstraint* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14109e620
     SKD_METHOD void** Destruct();                       // sub_1410b9800
     SKD_METHOD bhkRagdollConstraint* Create(void* arg /* src: GUESS (medium) */); // sub_1410b9910
     SKD_METHOD __int64 GetOrCreateCinfo(bool* outWasNull /* src: GUESS (medium) */); // sub_1410b9a10

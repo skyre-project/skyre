@@ -409,6 +409,7 @@ void Scaleform__Render__Text__LineBuffer::RemoveLines(unsigned int start /* src:
 }
 
 // sub_140e33b60  name: Scaleform::Render::Text::LineBuffer::Scale  // src: FO4_PDB (Scaleform::Render::Text::LineBuffer::Scale, Diaphora partial match (Same constants, ratio 0.701), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e33b60: scales node header fields and stream entries by a float factor
 bool Scaleform__Render__Text__LineBuffer::Scale(float scaleFactor /* name src: FO4_PDB */) {
     SKD_FN(140e33b60);
@@ -467,15 +468,15 @@ bool Scaleform__Render__Text__LineBuffer::Scale(float scaleFactor /* name src: F
 
         u64 hdrSize = (uint8_t)isCompact2 ? 0x1E : 0x2A;  // src: GUESS (medium)
         uintptr_t base = (uintptr_t)node + hdrSize;  // src: GUESS (medium)
-        uintptr_t n1 = (uint8_t)isCompact2 ? (uintptr_t)node->unk1C
+        uintptr_t recordCount = (uint8_t)isCompact2 ? (uintptr_t)node->unk1C
                                            : (uintptr_t)node->unk04;  // src: GUESS (low)
-        uintptr_t aligned = (base + 8 * n1 + 7) & ~7ULL;  // src: GUESS (low)
-        uintptr_t n2 = (uint8_t)isCompact2 ? (uintptr_t)node->unk1C
+        uintptr_t aligned = (base + 8 * recordCount + 7) & ~7ULL;  // src: GUESS (low)
+        uintptr_t entryCount = (uint8_t)isCompact2 ? (uintptr_t)node->unk1C
                                            : (uintptr_t)node->unk04;  // src: GUESS (low)
 
         IterState st;
         st.f30 = ~0ULL;
-        st.end = base + 8 * n2;
+        st.end = base + 8 * entryCount;
         st.f38 = 0;
         st.f40 = ~0ULL;
         st.f48 = 0;
@@ -523,13 +524,13 @@ bool Scaleform__Render__Text__LineBuffer::Scale(float scaleFactor /* name src: F
             float scaledMag = mag * scaleFactor;  // src: GUESS (low)
             uint16_t newWord2;  // src: GUESS (low)
             uint16_t newWord3;  // src: GUESS (low)
-            int64_t q36;
-            if (scaledMag < 256.0f && (q36 = scaledMag * 16.0f, (q36 & 0xF) != 0)) {
-                newWord2 = word2 ^ ((word2 ^ (uint16_t)q36) & 0xFFF);
+            int64_t subUnits;
+            if (scaledMag < 256.0f && (subUnits = scaledMag * 16.0f, (subUnits & 0xF) != 0)) {
+                newWord2 = word2 ^ ((word2 ^ (uint16_t)subUnits) & 0xFFF);
                 newWord3 = word3 | 0x10;
             } else {
-                s64 q35 = scaledMag;  // src: GUESS (low)
-                newWord2 = word2 ^ ((word2 ^ (uint16_t)q35) & 0xFFF);
+                s64 wholeUnits = scaledMag;  // src: GUESS (low)
+                newWord2 = word2 ^ ((word2 ^ (uint16_t)wholeUnits) & 0xFFF);
                 newWord3 = word3 & 0xFFEF;
             }
             entry[3] = newWord3;

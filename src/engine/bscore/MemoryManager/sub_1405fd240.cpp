@@ -142,6 +142,7 @@ struct ArrHeader {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1405fd240(int id /* src: GUESS (high) */, Node** listHead /* src: GUESS (high) */, ArrHeader* outArr /* src: GUESS (medium) */, long long* outRefs /* src: GUESS (low) */) {
     bool removed = false;  // src: GUESS (medium)
     Node* cur = *listHead;
@@ -171,8 +172,8 @@ extern "C" bool sub_1405fd240(int id /* src: GUESS (high) */, Node** listHead /*
                 *listHead = next;
             }
 
-            const char* s1 = cur->str1 ? cur->str1 : str_Empty_19;
-            RefBlock* block = new RefBlock(cur->id, s1);  // src: GUESS (medium)
+            const char* firstName = cur->str1 ? cur->str1 : str_Empty_19;
+            RefBlock* block = new RefBlock(cur->id, firstName);  // src: GUESS (medium)
 
             SharedResp resp;  // src: GUESS (medium)
             resp.ptr = &block->id;  // src: GUESS (confidence: medium) (read off the code: member RefBlock)
@@ -180,8 +181,8 @@ extern "C" bool sub_1405fd240(int id /* src: GUESS (high) */, Node** listHead /*
 
             block->f30 = cur->f18;
             block->f34 = cur->f1c;
-            const char* s2 = cur->str2 ? cur->str2 : str_Empty_19;
-            BSString_Set_0d710(&block->str2, s2, 0);
+            const char* secondName = cur->str2 ? cur->str2 : str_Empty_19;
+            BSString_Set_0d710(&block->str2, secondName, 0);
 
             unsigned slotIdx;  // src: GUESS (medium)
             {

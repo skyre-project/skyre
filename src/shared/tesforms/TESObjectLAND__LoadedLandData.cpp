@@ -142,6 +142,7 @@ static_assert(sizeof(Struct_1402b3ce0_p) == 0xC, "Struct_1402b3ce0_p layout");
 }
 
 // sub_1402b3ce0  name: TESObjectLAND::LoadedLandData::InitSDM  // src: LE_MAP (?InitSDM@LoadedLandData@TESObjectLAND@@SAXXZ, matched by unique string "Landscape?%s")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402b3ce0: one-time setup of the shared landscape (terrain) render data, under alloc tag 0x6c. No-op once
 // DAT_1431def00 is set. Creates the two Landscape texture-set objects ("Landscape\%s" for the two strings
 // DAT_14207b810 / DAT_14207b828), the land-texture object DAT_1431def00 (links the texture set and the shared
@@ -227,26 +228,26 @@ void TESObjectLAND__LoadedLandData::InitSDM() {
         quadSize = 16.0f;
 
     // 17x17 tables
-    char* t0 = (char*)mmAlloc(0x1210);  // src: GUESS (medium) 17x17 table, 16-byte entries
-    if (t0) {
-        long long* p = (long long*)t0;  // src: GUESS (medium) table write cursor
+    char* colorTable = (char*)mmAlloc(0x1210);  // src: GUESS (medium) 17x17 table, 16-byte entries
+    if (colorTable) {
+        long long* p = (long long*)colorTable;  // src: GUESS (medium) table write cursor
         for (int i = 0; i < 0x121; ++i) {  // src: GUESS (medium) vertex index
             p[0] = 0;
             *(long long*)&((Struct_1402b3ce0_p*)p)->unk08 = 0;
             p += 2;
         }
     }
-    pDefColorBLOCK = t0;
-    char* t1 = (char*)mmAlloc(0xd8c);  // src: GUESS (medium) 17x17 table, 12-byte entries
-    if (t1) {
-        char* p = t1;  // src: GUESS (medium) table write cursor
+    pDefColorBLOCK = colorTable;
+    char* normalTable = (char*)mmAlloc(0xd8c);  // src: GUESS (medium) 17x17 table, 12-byte entries
+    if (normalTable) {
+        char* p = normalTable;  // src: GUESS (medium) table write cursor
         for (int i = 0; i < 0x121; ++i) {  // src: GUESS (medium) vertex index
             *(long long*)p = 0;
             ((Struct_1402b3ce0_p*)p)->unk08 = 0;
             p += 0xc;
         }
     }
-    pDefNormalBLOCK = t1;
+    pDefNormalBLOCK = normalTable;
     pDefNormalSetBLOCK = (char*)mmAlloc(0x121);
     pDefTextureBLOCK = (char*)mmAlloc(0x908);
 

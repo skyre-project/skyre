@@ -135,7 +135,7 @@ struct NiPSysModifierBoolCtlr : public NiPSysModifierCtlr {
     SKD_METHOD __int64 CreatePoseInterpolator();           // sub_140fc1870
     SKD_METHOD NiPSysModifierBoolCtlr* Construct_140fc1a00(const char* str /* src: GUESS (medium) */); // sub_140fc1a00
     SKD_METHOD NiPSysModifierBoolCtlr* Construct_140fc1a50(); // sub_140fc1a50
-    SKD_METHOD NiPSysModifierBoolCtlr* DeletingDtor(unsigned int a2);       // sub_140fc1a90
+    SKD_METHOD NiPSysModifierBoolCtlr* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140fc1a90
     SKD_METHOD void* CopyMembers_140fc1640(void* b, void* c); // sub_140fc1640
 };
 

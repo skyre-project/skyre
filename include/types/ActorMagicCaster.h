@@ -123,7 +123,7 @@ struct ActorMagicCaster : public MagicCaster, public SimpleAnimationGraphManager
     SKD_METHOD int SetCastingTimerForCharge_1405c0700(); // sub_1405c0700
     SKD_METHOD long long AdjustLight(float* offset /* src: GUESS (medium) */);                     // sub_1405c0c70
     SKD_METHOD void FinishLoadGame_1405c15e0();         // sub_1405c15e0
-    SKD_METHOD long long AdjustActiveEffect(ActiveEffect* activeEffect /* src: GUESS (high) */, float power /* src: GUESS (medium) */, char arg3 /* src: GUESS (medium) */);           // sub_1405c1a70
+    SKD_METHOD long long AdjustActiveEffect(ActiveEffect* activeEffect /* src: GUESS (high) */, float power /* src: GUESS (medium) */, char adjustFlag /* src: GUESS (medium) */);           // sub_1405c1a70
     SKD_METHOD void ModifyInitialAnimationState_1405c1b20(); // sub_1405c1b20
     SKD_METHOD void PostChangeAnimationManager(char* prevGraph /* src: GUESS (medium) */, char* nextGraph /* src: GUESS (medium) */);           // sub_1405c1c60
     SKD_METHOD bool InitializeAnimationGraphVariables(char** aspNewGraph /* name src: FO4_PDB */); // sub_1405c1d00

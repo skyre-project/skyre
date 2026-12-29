@@ -138,7 +138,7 @@ struct NiParticleMeshes : public NiParticles {
     SKD_METHOD NiParticleMeshes* Construct_140f15ce0(volatile signed __int32* refCount /* src: GUESS (low) */); // sub_140f15ce0
     SKD_METHOD long long UpdateWorldData(char* data /* src: GUESS (medium) */); // sub_140f15d80
     SKD_METHOD NiParticleMeshes* Construct_140f15eb0(); // sub_140f15eb0
-    SKD_METHOD NiParticleMeshes* DeletingDtor(unsigned int a2);       // sub_140f15fb0
+    SKD_METHOD NiParticleMeshes* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140f15fb0
     static SKD_METHOD NiParticleMeshes* CreateObject_140f15c20(); // sub_140f15c20
     static SKD_METHOD NiParticleMeshes* CreateClone_140f15ef0(); // sub_140f15ef0
 };

@@ -11,11 +11,11 @@ struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" void TESFaction_SetPCAnEnemy(TESFaction* s, char on);  // 1403b4b40
 
-extern "C" char sub_140363c10(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* arg3 /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* arg7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
+extern "C" char sub_140363c10(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* arg7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
     char parsed;  // src: GUESS (medium)
     ScriptParseSlots slot;  // src: GUESS (medium)  out-slot, freed below on success
     slot.slot[0] = 0;
-    parsed = Script_ParseParameters(self, (char*)data, off, arg3, arg4, script, ctx, slot.slot);  // src: GUESS (low)
+    parsed = Script_ParseParameters(self, (char*)data, off, reference, secondRef, script, ctx, slot.slot);  // src: GUESS (low)
     if (parsed) {
         TESFaction_SetPCAnEnemy((TESFaction*)slot.slot[0], 0);  // release out-slot on success
         return 1;

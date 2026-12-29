@@ -153,15 +153,16 @@ unsigned long long AnimationSystemUtils::GetAnimationEndpoint(Actor* self, Movem
 }
 
 // sub_1405477a0  name: AnimationSystemUtils::GetClipInfoFromEvent  // src: FO4_PDB (?GetClipInfoFromEvent@AnimationSystemUtils@@YA_NAEBVTESObjectREFR@@AEBVBSFixedString@@AEAUUtilsClipData@1@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.9, gap 3.6)
-// sub_1405477a0 -- build a one-element BSScrapArray holding param_2, fetch the current target object
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1405477a0 -- build a one-element BSScrapArray holding eventName, fetch the current target object
 // through vfunc 0x10 of the sub-object at param_1+0x38, and run sub_140547a50(target,-1,&scratch,
-// param_3) against it. Releases the fetched target (intrusive refcount @+8; last ref -> vfunc[0]) and
+// clipInfoOut) against it. Releases the fetched target (intrusive refcount @+8; last ref -> vfunc[0]) and
 // then tears the scrap array down (per-element sub_140eb1100 + sub_140ce11f0 + sub_140ce0ca0).
 // Returns sub_140547a50's verdict (0 when no target).
 // static
-unsigned char AnimationSystemUtils::GetClipInfoFromEvent(Actor* self /* src: GUESS (medium) owner object */, void* param_2__p, Struct_140547a50* param_3 /* src: GUESS (medium) verdict context */) {
+unsigned char AnimationSystemUtils::GetClipInfoFromEvent(Actor* self /* src: GUESS (medium) owner object */, void* param_2__p, Struct_140547a50* clipInfoOut /* src: GUESS (medium) verdict context */) {
     SKD_FN(1405477a0);
-    Opaque_1405477a0_param_2* param_2 /* src: GUESS (medium) element to push */ = (Opaque_1405477a0_param_2*)param_2__p;
+    Opaque_1405477a0_param_2* eventName /* src: GUESS (medium) element to push */ = (Opaque_1405477a0_param_2*)param_2__p;
     // ONE 0x28 BSScrapArray (retail rsp0-0x40): sa.a / sa.b / local_30 (cap @+0x10) / sa.sz (size block
     // @+0x18, rsp0-0x28); sub_140ce11f0 / sub_140547a50 write +0x8..0x14
     struct {
@@ -190,14 +191,14 @@ unsigned char AnimationSystemUtils::GetClipInfoFromEvent(Actor* self /* src: GUE
     unsigned foundIdx = BSTArrayBase_AddUninitialized(scrapSize, allocFunctorB, scrapCap, 8);  // src: GUESS (medium) index or -1
     allocFunctorB[0] = vtbl_1417e1408;
     if (foundIdx != 0xffffffff) {
-        BSFixedString_ctor_b1040((void*)&((Struct_1405477a0_scrapBuf_el*)scrapBuf)[(unsigned long long)foundIdx], param_2);
+        BSFixedString_ctor_b1040((void*)&((Struct_1405477a0_scrapBuf_el*)scrapBuf)[(unsigned long long)foundIdx], eventName);
     }
 
     unsigned char verdict = 0;  // src: GUESS (high) return value
     BSAnimationGraphManager* target = 0;  // src: GUESS (medium) fetched refcounted target
     ((IAnimationGraphManagerHolder*)&((Struct_VATS_target*)self)->unk38[0])->GetAnimationGraphManagerImpl((void*)&target);
     if (target != 0) {
-        verdict = AnimationSystemUtils_GetClipInfoFromEvent(target, 0xffffffff, &sa, param_3);  // src: GUESS (low)
+        verdict = AnimationSystemUtils_GetClipInfoFromEvent(target, 0xffffffff, &sa, clipInfoOut);  // src: GUESS (low)
     }
     if (target != 0) {
         int prevRefs = target->_refCount;  // src: GUESS (high) refcount before release

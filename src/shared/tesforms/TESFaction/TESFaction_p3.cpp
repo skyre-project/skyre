@@ -451,22 +451,22 @@ void TESFaction::ModCrimeGoldValue(TESBoundObject* key, int delta) {
 }
 
 // sub_1403b5480  name: TESFaction::GetCrimeGoldValue  // src: GUESS (confidence: medium) (hashes a 64-bit key, probes the chained map at +0x50, returns the stored 32-bit value or 0; called f)
-// Looks up key (a2) in the hash table at a1->+0x50; returns the stored 32-bit value or 0.
-unsigned TESFaction::GetCrimeGoldValue(unsigned long long a2) {
+// Looks up key (hashKey) in the hash table at a1->+0x50; returns the stored 32-bit value or 0.
+unsigned TESFaction::GetCrimeGoldValue(unsigned long long hashKey /* src: GUESS (medium) */) {
     SKD_FN(1403b5480);
     unsigned ebx = 0;
-    if (!a2)
+    if (!hashKey)
         return 0;
     FactionCrimeGoldRecord* rdi = this->crimeGoldMap;
     if (rdi) {
         unsigned hash;
-        BSCRC32_CRC_8Bytes(&hash, a2);
+        BSCRC32_CRC_8Bytes(&hash, hashKey);
         char* rdx = (char*)rdi->buckets;
         if (rdx) {
             unsigned long long idx = (unsigned long long)(rdi->capacity - 1) & (unsigned long long)hash;
             Struct_1403b5480_node* node = (Struct_1403b5480_node*)(rdx + idx * 24);
             if (node->unk10) {
-                while (node->unk00 != a2) {
+                while (node->unk00 != hashKey) {
                     node = (Struct_1403b5480_node*)node->unk10;
                     if ((char*)node == (char*)rdi->chainSentinel)
                         return 0;

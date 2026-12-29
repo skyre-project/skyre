@@ -8,14 +8,14 @@
 extern "C" void TESObjectCELL_SetImageSpace_ExtraList(char* a, char* b);  // 1402bf3d0
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 
-extern "C" char sub_140360e20(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* a3 /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* a6 /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
+extern "C" char sub_140360e20(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
     struct {
         long long x;
         long long y;
     } loc;  // src: GUESS (medium) out-params for ParseParameters
     loc.x = 0;
     loc.y = 0;
-    bool r = Script_ParseParameters((char*)self, (char*)data, offset, a3, (long long)a4, a5, (long long)a6, (char*)&loc.y, (char*)&loc.x);  // src: GUESS (medium)
+    bool r = Script_ParseParameters((char*)self, (char*)data, offset, reference, (long long)secondRef, scriptObj, (long long)locals, (char*)&loc.y, (char*)&loc.x);  // src: GUESS (medium)
     if (r) {
         TESObjectCELL_SetImageSpace_ExtraList((char*)loc.y, (char*)loc.x);  // retail rdx = loc.x
         return 1;

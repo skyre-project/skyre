@@ -33,6 +33,7 @@ struct Table {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1410bf460(Table* self) {
     uint32_t oldCap = self->capacity;
     Entry* oldEntries = self->entries;
@@ -66,12 +67,12 @@ extern "C" void sub_1410bf460(Table* self) {
         while (oldCap) {
             --oldCap;
             if (cur->next) {
-                unsigned h1;
-                BSCRC32_CRC_8Bytes(&h1, cur->key);
+                unsigned hash;
+                BSCRC32_CRC_8Bytes(&hash, cur->key);
                 Entry* table = self->entries;
                 if (table) {
                     uint32_t mask = self->capacity - 1;
-                    Entry* slot = &table[h1 & mask];
+                    Entry* slot = &table[hash & mask];
                     if (slot->next) {
                         // Collision: find a free slot scanning downward from lastFree.
                         uint32_t fc = self->freeCount;
@@ -87,9 +88,9 @@ extern "C" void sub_1410bf460(Table* self) {
                             } while (!freeSlot);
                             self->freeCount = fc - 1;
                         }
-                        unsigned h2;
-                        BSCRC32_CRC_8Bytes(&h2, slot->key);
-                        Entry* head = &table[h2 & (self->capacity - 1)];
+                        unsigned altHash;
+                        BSCRC32_CRC_8Bytes(&altHash, slot->key);
+                        Entry* head = &table[altHash & (self->capacity - 1)];
                         if (slot == head) {
                             memcpy_s(freeSlot, sizeof(Entry), cur, sizeof(Entry));
                             freeSlot->next = slot->next;

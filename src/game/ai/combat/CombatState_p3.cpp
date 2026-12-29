@@ -74,6 +74,7 @@ __forceinline void ReleaseRef(char* refPtr /* src: GUESS (medium) */) {  // NiPo
 }
 
 // sub_140856df0  name: CombatState::CheckShouldHide  // src: FO4_PDB (?CheckShouldHide@CombatState@@QEBA_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
 // address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
 // sub_140856df0 -- combat behaviour condition (installed as a callback by sub_1408c2900): with the combat
@@ -111,16 +112,16 @@ unsigned int CombatState::CheckShouldHide() {
         ctl = (Struct_140856df0_ctl*)self->unk98;
     }
     Actor* target;  // src: GUESS (medium) target actor
-    unsigned h2;  // src: GUESS (medium) target handle
+    unsigned targetHandleKey;  // src: GUESS (medium) target handle
     if (ctl->unkC8) {
         target = (Actor*)ctl->unkD8;
-        h2 = 0;
+        targetHandleKey = 0;
     } else {
-        h2 = ctl->unk2C;
+        targetHandleKey = ctl->unk2C;
         target = 0;
     }
-    if (h2) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h2, (char**)&targetRef);
+    if (targetHandleKey) {
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&targetHandleKey, (char**)&targetRef);
         target = targetRef;
     }
     float minDist = *(float*)fCombatRangedDistance;  // src: GUESS (medium) minimum target distance

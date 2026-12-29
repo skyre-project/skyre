@@ -187,6 +187,7 @@ void* BSDistTriggerModifier::Clone() {
 }
 
 // sub_140bb6ca0  name: BSDistTriggerModifier::modify  // src: LE_MAP (?modify@BSDistTriggerModifier@@UAEXABVhkbContext@@AAVhkbGeneratorOutput@@@Z, matched by vtable slot 0x17 of BSDistTriggerModifier)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140bb6ca0: TLS timing-tag stamps around a distance check that pushes a record into a ring buffer.
 void BSDistTriggerModifier::modify(Struct_140bb6ca0* ctx /* src: GUESS (low) */) {
     SKD_FN(140bb6ca0);
@@ -202,11 +203,11 @@ void BSDistTriggerModifier::modify(Struct_140bb6ca0* ctx /* src: GUESS (low) */)
     Struct_140bb6ca0_actor* actor = (Struct_140bb6ca0_actor*)ctx->unk00;  // src: GUESS (low)
     __m128 delta = _mm_sub_ps(*(__m128*)&this->targetPosition, *(__m128*)actor->unk88);  // src: GUESS (medium)
     __m128 sq = _mm_mul_ps(delta, delta);  // src: GUESS (medium)
-    __m128 t0 = _mm_shuffle_ps(sq, sq, 0x55);
-    __m128 s1 = _mm_add_ss(t0, sq);
-    __m128 t2 = _mm_shuffle_ps(sq, sq, 0xAA);
-    __m128 s2 = _mm_add_ss(t2, s1);
-    __m128 b = _mm_shuffle_ps(s2, s2, 0);
+    __m128 squaredY = _mm_shuffle_ps(sq, sq, 0x55);
+    __m128 squaredXY = _mm_add_ss(squaredY, sq);
+    __m128 squaredZ = _mm_shuffle_ps(sq, sq, 0xAA);
+    __m128 squaredSum = _mm_add_ss(squaredZ, squaredXY);
+    __m128 b = _mm_shuffle_ps(squaredSum, squaredSum, 0);
     float dist = _mm_cvtss_f32(_mm_sqrt_ss(b));  // src: GUESS (medium)
     this->distance = dist;
     if (!noIndex && dist <= this->distanceTrigger) {
@@ -257,17 +258,17 @@ void BSDistTriggerModifier::modify(Struct_140bb6ca0* ctx /* src: GUESS (low) */)
 
 // sub_140bb6ee0  name: BSDistTriggerModifier::`scalar deleting destructor'  // src: LE_MAP (??_GBSDistTriggerModifier@@UAEPAXI@Z, matched by vtable slot 0x0 of BSDistTriggerModifier)
 // sub_140bb6ee0: releases this+0x70, runs init helpers, optionally dispatches via TLS vtable slot +0x10
-BSDistTriggerModifier* BSDistTriggerModifier::DeletingDtor(unsigned int a2, Opaque_140bb6ee0_a3* a3, Opaque_140bb6ee0_a4* a4) {
+BSDistTriggerModifier* BSDistTriggerModifier::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */, Opaque_140bb6ee0_a3* a3, Opaque_140bb6ee0_a4* a4) {
     SKD_FN(140bb6ee0);
     void* payload = this->triggerEventPayload;  // src: GUESS (confidence: medium)
     if (payload)
         hkReferencedObject_RemoveReference((RefObj*)payload);
     this->triggerEventPayload = 0;
-    hkStringPtr_dtor(&this->name, a2, a3, a4);
+    hkStringPtr_dtor(&this->name, deleteFlags, a3, a4);
     hkbNode_dtor_d1a70((Obj*)this);
-    if ((a2 & 1) == 0)
+    if ((deleteFlags & 1) == 0)
         return this;
-    if ((a2 & 4) != 0) {
+    if ((deleteFlags & 4) != 0) {
         crt_global_delete(this, 0x80);
         return this;
     }

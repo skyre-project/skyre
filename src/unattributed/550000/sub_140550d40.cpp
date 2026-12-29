@@ -14,14 +14,14 @@ struct Ent {
     void* p2;
 };
 }
-extern "C" unsigned long long sub_140550d40(unsigned* self /* src: GUESS (high) */, unsigned* key /* src: GUESS (medium) */, void* p1 /* src: GUESS (medium) */, void* p2 /* src: GUESS (medium) */) {
+extern "C" unsigned long long sub_140550d40(unsigned* self /* src: GUESS (high) */, unsigned* key /* src: GUESS (medium) */, void* object /* src: GUESS (medium) */, void* p2 /* src: GUESS (medium) */) {
     Functor fn(self);  // src: GUESS (medium) -- allocator/comparer functor passed to the array grow call
     *(void**)&fn = vtbl_1418eaa78;
     unsigned idx = BSTArrayBase_AddUninitialized(self + 0x14, &fn, *self & 0x7fffffff, 0x18);  // src: GUESS (medium) -- index of new slot, or -1 on failure
     if (idx != 0xffffffffu) {
         Ent* base = ((int)*self < 0) ? (Ent*)(self + 2) : *(Ent**)(self + 2);  // src: GUESS (medium) -- inline buffer vs heap pointer
         base[idx].key = *key;
-        base[idx].p1 = p1;
+        base[idx].p1 = object;
         base[idx].p2 = p2;
     }
     return idx;

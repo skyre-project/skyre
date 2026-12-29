@@ -60,6 +60,7 @@ extern "C" int DAT_1420b716c;
 extern "C" Actor* MagicTarget_GetTargetAsActor(void*);  // 1405d26e0
 
 // sub_1405bbc00  name: ActiveEffect::LoadGame  // src: COMMONLIB (vtable slot 0x9: virtual void LoadGame(BGSLoadFormBuffer* a_buf))
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1405bbc00: load-game reader for a reference-effect controller (stream a2 into object a1).
 // Reads four 32-bit fields, resolves three form refs (Actor / MagicItem / TESBoundObject via
 // RTTI casts), then a counted list of effect records (type 9 / 10 -> allocate + construct +
@@ -86,9 +87,9 @@ void ActiveEffect::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (high) */) {
     }
     this->caster = handle;
 
-    unsigned id2 = 0;  // src: GUESS (medium)
-    buf->ReadTag3((int*)&id2);
-    *(void**)&this->target = MagicTarget_GetMagicTargetByNumericID(id2);
+    unsigned magicTargetId = 0;  // src: GUESS (medium)
+    buf->ReadTag3((int*)&magicTargetId);
+    *(void**)&this->target = MagicTarget_GetMagicTargetByNumericID(magicTargetId);
 
     id = 0;
     buf->ReadTag3((int*)&id);

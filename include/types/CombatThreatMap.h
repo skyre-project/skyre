@@ -26,7 +26,7 @@ struct CombatThreatMap {
     SKD_METHOD double FindThreats(Actor* targetCtx /* src: GUESS (low) passed to sub_140566b20 */, float* outVec /* src: GUESS (low) output vector pointer */, float range /* src: GUESS (low) forwarded to sub_140864b70 */, void* refHolder__p); // sub_140864a40
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (low) */); // sub_140864f00
     SKD_METHOD void AddThreat_140864fc0(int* key /* src: GUESS (medium) */, float base_time /* src: GUESS (low) */, float extra /* src: GUESS (low) */, float weight /* src: GUESS (medium) */); // sub_140864fc0
-    SKD_METHOD void SaveGame(BGSSaveGameBuffer* a2, void* a3__p, void* a4__p); // sub_140864dd0
+    SKD_METHOD void SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medium) */, void* a3__p, void* a4__p); // sub_140864dd0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     clib::BSTScatterTable threatMap;         // 00  BSTScatterTable  // src: FO4_PDB (confidence: high) CombatThreatMap::ThreatMap (hash map locked and popped by form ID in RemoveThreat; walked on form ID lookup)

@@ -109,6 +109,7 @@ struct LockGuard {
 }
 
 // sub_1404c45c0  name: NavMeshInfoMap::FixupNumericIDs  // src: FO4_PDB (order: between 1404c4160 and 1404c4e10; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 2064, here 2116)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404c45c0: remaps keys in two scatter tables on a1 (+0x88 and +0xB8) via visitor a2
 void NavMeshInfoMap::RemapKeys(char* visitor /* src: GUESS (medium) */) {
     SKD_FN(1404c45c0);
@@ -247,10 +248,10 @@ void NavMeshInfoMap::RemapKeys(char* visitor /* src: GUESS (medium) */) {
             if (!cur2)
                 continue;
 
-            uint64_t k64 = cur2->key;  // src: GUESS (medium)
-            uint64_t v64 = cur2->val;  // src: GUESS (medium)
-            if (v64) {
-                unsigned hi = k64 >> 32;  // src: GUESS (medium)
+            uint64_t wideKey = cur2->key;  // src: GUESS (medium)
+            uint64_t wideVal = cur2->val;  // src: GUESS (medium)
+            if (wideVal) {
+                unsigned hi = wideKey >> 32;  // src: GUESS (medium)
                 newKey = hi;
                 (*(void(__fastcall**)(char*, unsigned*))(*(uint64_t*)visitor + 8))(visitor, &newKey);
                 if (newKey == hi) {
@@ -262,9 +263,9 @@ void NavMeshInfoMap::RemapKeys(char* visitor /* src: GUESS (medium) */) {
 
                 unsigned idxV = vals2.allocate();  // src: GUESS (medium)
                 if (idxV != 0xFFFFFFFFu)
-                    ((uint64_t*)vals2.alloc.data)[idxV] = v64;
+                    ((uint64_t*)vals2.alloc.data)[idxV] = wideVal;
 
-                uint64_t newK64 = ((uint64_t)newKey << 32) | (unsigned)k64;  // src: GUESS (medium)
+                uint64_t newK64 = ((uint64_t)newKey << 32) | (unsigned)wideKey;  // src: GUESS (medium)
                 unsigned idxK = keys2.allocate();  // src: GUESS (medium)
                 if (idxK != 0xFFFFFFFFu)
                     ((uint64_t*)keys2.alloc.data)[idxK] = newK64;

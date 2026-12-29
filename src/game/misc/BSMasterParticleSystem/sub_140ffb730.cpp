@@ -6,7 +6,7 @@ struct BSMasterParticleSystem;
 extern "C" unsigned int BSMasterParticleSystem_ClearUnreferencedEmitters(BSMasterParticleSystem* self);  // 140ffbd50
 extern "C" char BSMasterParticleSystem_ChildHasActiveParticles(BSMasterParticleSystem* self);  // 140ffbe80
 
-extern "C" void sub_140ffb730(BSMasterParticleSystem* self /* src: GUESS (high) */, float* data /* src: GUESS (medium) */, unsigned arg2 /* src: GUESS (medium) */) {
+extern "C" void sub_140ffb730(BSMasterParticleSystem* self /* src: GUESS (high) */, float* data /* src: GUESS (medium) */, unsigned updateFlags /* src: GUESS (medium) */) {
     BSMasterParticleSystem_ClearUnreferencedEmitters(self);
     if (self->activeEmitterObjCount || BSMasterParticleSystem_ChildHasActiveParticles(self)) {
         // 0x15C is read as float here although the header types it as uint32
@@ -14,7 +14,7 @@ extern "C" void sub_140ffb730(BSMasterParticleSystem* self /* src: GUESS (high) 
         self->masterPSysTime = accumulated;
         float savedValue = *data;  // src: GUESS (medium)
         *data = accumulated;
-        self->NiNode::UpdateSelectedDownwardPass((char*)data, arg2);
+        self->NiNode::UpdateSelectedDownwardPass((char*)data, updateFlags);
         *data = savedValue;
     }
 }

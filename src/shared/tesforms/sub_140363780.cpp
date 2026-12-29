@@ -8,9 +8,9 @@
 struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 
-extern "C" bool sub_140363780(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* arg3 /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* arg5 /* src: GUESS (low) */, ScriptLocals* arg6 /* src: GUESS (low) */, double* unused7 /* src: GUESS (low) */, int* offsetOut /* src: GUESS (medium) */) {
+extern "C" bool sub_140363780(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* unused7 /* src: GUESS (low) */, int* offsetOut /* src: GUESS (medium) */) {
     int outs[6];  // src: GUESS (medium) output slots for the callee's variadic args
     outs[0] = 0;
-    // retail: ExtractArgs(params, data, offsetOut, arg3, arg4, arg5, arg6, outs...) (stack slots 0..2 = arg4, arg5, arg6; vcall3 stackarg_audit)
-    return Script_ParseParameters(self, (char*)data, offsetOut, arg3, arg4, arg5, arg6, outs) != 0;
+    // retail: ExtractArgs(params, data, offsetOut, reference, secondRef, scriptObj, locals, outs...) (stack slots 0..2 = secondRef, scriptObj, locals; vcall3 stackarg_audit)
+    return Script_ParseParameters(self, (char*)data, offsetOut, reference, secondRef, scriptObj, locals, outs) != 0;
 }

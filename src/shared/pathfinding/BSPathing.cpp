@@ -1549,6 +1549,7 @@ bool BSPathing::BuildPath(Struct_1408dc9d0* movie /* src: GUESS (medium) */, lon
 }
 
 // sub_1411bb220  name: BSPathing::CheckLineOfSightRadius  // src: FO4_PDB (order: between 1411bb0d0 and 1411bb8d0; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 1128, here 892)
+// locals: src: GUESS (confidence: medium) (named from their use)
 bool BSPathing::CheckLineOfSightRadius(float* ptA /* src: GUESS (medium) */, float* ptB /* src: GUESS (medium) */, float offsetScale /* src: GUESS (medium) */, void* filter0 /* src: GUESS (low) */, void* filter1__p, void* filter2__p) {
     SKD_FN(1411bb220);
     Pathing* self = (Pathing*)this;
@@ -1588,36 +1589,36 @@ bool BSPathing::CheckLineOfSightRadius(float* ptA /* src: GUESS (medium) */, flo
         float oy = cy * offsetScale;  // src: GUESS (medium)
         float ox = cx * offsetScale;  // src: GUESS (medium)
 
-        NiPoint3 pt1;  // src: GUESS (medium)
-        pt1.x = ptA_x - ox;
-        pt1.y = ptA_y - oy;
-        pt1.z = ptA_z - oz;
-        NavPoint np1(&pt1, ptA);  // src: GUESS (medium)
+        NiPoint3 shiftedStart;  // src: GUESS (medium)
+        shiftedStart.x = ptA_x - ox;
+        shiftedStart.y = ptA_y - oy;
+        shiftedStart.z = ptA_z - oz;
+        NavPoint navShiftedStart(&shiftedStart, ptA);  // src: GUESS (medium)
 
-        NiPoint3 pt2;  // src: GUESS (medium)
+        NiPoint3 shiftedEnd;  // src: GUESS (medium)
         float pt2_z = ptB[2] - oz;  // src: GUESS (medium)
         float pt2_y = ptB[1] - oy;  // src: GUESS (medium)
-        pt2.x = ptB[0] - ox;
-        pt2.y = pt2_y;
-        pt2.z = pt2_z;
-        NavPoint np2(&pt2, ptB);  // src: GUESS (medium)
+        shiftedEnd.x = ptB[0] - ox;
+        shiftedEnd.y = pt2_y;
+        shiftedEnd.z = pt2_z;
+        NavPoint navShiftedEnd(&shiftedEnd, ptB);  // src: GUESS (medium)
 
-        if (CheckLine(reinterpret_cast<float*>(&np1), &np2, nullptr, filter2)) {
+        if (CheckLine(reinterpret_cast<float*>(&navShiftedStart), &navShiftedEnd, nullptr, filter2)) {
             float pt3_z = oz + ptA[2];  // src: GUESS (medium)
             float pt3_y = oy + ptA[1];  // src: GUESS (medium)
-            pt1.x = ox + ptA[0];
-            pt1.y = pt3_y;
-            pt1.z = pt3_z;
-            NavPoint np3(&pt1, ptA);  // src: GUESS (medium)
+            shiftedStart.x = ox + ptA[0];
+            shiftedStart.y = pt3_y;
+            shiftedStart.z = pt3_z;
+            NavPoint navStart(&shiftedStart, ptA);  // src: GUESS (medium)
 
             float pt4_z = oz + ptB[2];  // src: GUESS (medium)
             float pt4_y = oy + ptB[1];  // src: GUESS (medium)
-            pt2.x = ox + ptB[0];
-            pt2.y = pt4_y;
-            pt2.z = pt4_z;
-            NavPoint np4(&pt2, ptB);  // src: GUESS (medium)
+            shiftedEnd.x = ox + ptB[0];
+            shiftedEnd.y = pt4_y;
+            shiftedEnd.z = pt4_z;
+            NavPoint navEnd(&shiftedEnd, ptB);  // src: GUESS (medium)
 
-            result = CheckLine(reinterpret_cast<float*>(&np3), &np4, nullptr, filter2);
+            result = CheckLine(reinterpret_cast<float*>(&navStart), &navEnd, nullptr, filter2);
         }
     }
 
@@ -1625,6 +1626,7 @@ bool BSPathing::CheckLineOfSightRadius(float* ptA /* src: GUESS (medium) */, flo
 }
 
 // sub_1411bb8d0  name: BSPathing::ComputeLineOfSightMapForLocation  // src: FO4_PDB (order: between 1411b9360 and 1411c0a10; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 2611, here 2351)
+// locals: src: GUESS (confidence: medium) (named from their use)
 bool BSPathing::ComputeLineOfSightMapForLocation(Struct_1411bb8d0* target__p, Struct_141203070** areaRef /* src: GUESS (medium) */, bool clearFirst /* src: GUESS (low) */, float range /* src: GUESS (medium) */, float heading /* src: GUESS (medium) */) {
     SKD_FN(1411bb8d0);
     Struct_1411bb8d0* target /* src: GUESS (high) */ = target__p;
@@ -1680,7 +1682,7 @@ bool BSPathing::ComputeLineOfSightMapForLocation(Struct_1411bb8d0* target__p, St
                         } while (tri < mesh->triangles.size);
                         if (tri >= mesh->triangles.size) break;
 
-                        unsigned short t16 = tri;
+                        unsigned short triIndex = tri;
                         unsigned short* tv = (unsigned short*)Tri(mesh, tri);
                         float* verts = (float*)mesh->vertices.data;
                         float third = *(float*)kFloat_0p333333;
@@ -1714,7 +1716,7 @@ bool BSPathing::ComputeLineOfSightMapForLocation(Struct_1411bb8d0* target__p, St
                             to[0] = endX;
                             *(unsigned*)&to[1] = endY;
                             BSNavmesh* walk = mesh;
-                            unsigned short walkTri = t16;
+                            unsigned short walkTri = triIndex;
                             unsigned walkBase = curBase;
                             ScrapArr arr;
                             arr.a = 0;
@@ -1727,11 +1729,11 @@ bool BSPathing::ComputeLineOfSightMapForLocation(Struct_1411bb8d0* target__p, St
                                 ((char (*)(void* size, void*** functor, unsigned int n, unsigned int a))BSTArrayBase_InitialReserve)(&arr.size, (void***)&f, 0x40, 8);
                                 f.vt = vtbl_1417e1408;
                             }
-                            Push(arr, (uint32_t)(walkBase + t16) | ((uint64_t)(unsigned char)EdgeCount(Tri(mesh, tri)) << 32));
-                            bool reached = t16 == targetTri && targetMesh == (char*)mesh;
+                            Push(arr, (uint32_t)(walkBase + triIndex) | ((uint64_t)(unsigned char)EdgeCount(Tri(mesh, tri)) << 32));
+                            bool reached = triIndex == targetTri && targetMesh == (char*)mesh;
                             if (!reached) {
                                 uint64_t cur = 0;  // current point on the line (2 floats)
-                                unsigned edge = BSNavmesh_FindInterectingEdge(mesh, t16, -1, from, to, &cur);
+                                unsigned edge = BSNavmesh_FindInterectingEdge(mesh, triIndex, -1, from, to, &cur);
                                 while (edge != 0xffffffffu) {
                                     BSNavmesh* next = 0;
                                     unsigned short nextTri;
@@ -1812,7 +1814,7 @@ bool BSPathing::ComputeLineOfSightMapForLocation(Struct_1411bb8d0* target__p, St
                             BSTArrayBase_dtor_e0ca0(&arr.size);
                             curBase = base;
                         } else if (scores[tri + curBase] == 0x7f) {
-                            scores[tri + curBase] = -(signed char)sub_1411c70b0(mesh, t16);
+                            scores[tri + curBase] = -(signed char)sub_1411c70b0(mesh, triIndex);
                             curBase = base;
                         }
                         if (++tri >= mesh->triangles.size) break;
@@ -1831,7 +1833,7 @@ bool BSPathing::ComputeLineOfSightMapForLocation(Struct_1411bb8d0* target__p, St
 }
 
 // sub_1411bef90  name: BSPathing::PiecewiseSmoothPath  // src: FO4_PDB (order: between 1411b9360 and 1411c0a10; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 290, here 293)
-unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* ctx /* src: GUESS (medium) */, Struct_1411c7090* a3, PathSmootherRayCastUsePreferredTris* rayCast /* src: GUESS (medium) */, long long a5, long long a6, long long a7, long long a8, long long a9) {
+unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* ctx /* src: GUESS (medium) */, Struct_1411c7090* solution /* src: GUESS (low) */, PathSmootherRayCastUsePreferredTris* rayCast /* src: GUESS (medium) */, long long a5, long long a6, long long a7, long long a8, long long a9) {
     SKD_FN(1411bef90);
     Pathing* self = (Pathing*)this;
     Splitter s;
@@ -1849,7 +1851,7 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* ctx /* src: GUESS (
     s.v21 = 0;
     s.v22 = 0;
     ((char* (*)(char* a))BSTArrayBase_ctor)((char*)s.v23);
-    result = ::BSPathing_PiecewiseSmoothPath_bf0c0(self, (long long)ctx, a3, rayCast, &s, a5, a6, a7, a8, a9);
+    result = ::BSPathing_PiecewiseSmoothPath_bf0c0(self, (long long)ctx, solution, rayCast, &s, a5, a6, a7, a8, a9);
     return result;
 }
 
@@ -1878,7 +1880,8 @@ struct Struct_1411bf0c0_arr1_data_a {
 }
 
 // sub_1411bf0c0  name: BSPathing::PiecewiseSmoothPath  // src: FO4_PDB (order: between 1411b9360 and 1411c0a10; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 2312, here 2439)
-unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* a2, Struct_1411c7090* a3, IPathSmootherRayCast* a4, char* a5, unsigned* a6, unsigned* a7, long long a8, void* a9__p, void* a10__p) {
+// locals: src: GUESS (confidence: low) (named from their use)
+unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* request /* src: GUESS (low) */, Struct_1411c7090* solution /* src: GUESS (low) */, IPathSmootherRayCast* rayCast /* src: GUESS (low) */, char* splitter /* src: GUESS (low) */, unsigned* startPos /* src: GUESS (low) */, unsigned* endPos /* src: GUESS (low) */, long long a8, void* a9__p, void* a10__p) {
     SKD_FN(1411bf0c0);
     Struct_1411bf0c0_a10* a9 = (Struct_1411bf0c0_a10*)a9__p;
     Struct_1411bf0c0_a10* a10 = (Struct_1411bf0c0_a10*)a10__p;
@@ -1903,10 +1906,10 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* a2, Struct_1411c709
     {
         Struct_1411bf0c0_e* e = (Struct_1411bf0c0_e*)arr1.data;
         copyRec((char*)e, (char*)a9->unk08);
-        unsigned* p6 = a6;
-        e->unk10 = p6[0];
-        e->unk14 = p6[1];
-        e->unk18 = p6[2];
+        unsigned* startCoords = startPos;
+        e->unk10 = startCoords[0];
+        e->unk14 = startCoords[1];
+        e->unk18 = startCoords[2];
         char* rp = e->unk20;
         if (rp) {
             e->unk20 = nullptr;
@@ -1930,9 +1933,9 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* a2, Struct_1411c709
             char* a10d = (char*)a10->unk08;
             unsigned idx = i;
             ++i;
-            u64 r15 = 3ull * idx;
+            u64 tripleIndex = 3ull * idx;
             u64 rdi = (unsigned long long)idx << 5;
-            char hit = ((char (*)(void*, void*, void*, void*, void*))(*(const ITrianglePathSplitter_vtbl**)a5)->ShouldSplit)(a5, a9d + rdi, (char*)ARRAY_ELEMENT(void*, a10d, (unsigned long long)r15), (char*)((Struct_1411bf0c0_a9d_a*)a9d)->unk00[(unsigned long long)i].unk00, np.a);  // class: RECORDED (receiver seen in the original game)
+            char hit = ((char (*)(void*, void*, void*, void*, void*))(*(const ITrianglePathSplitter_vtbl**)splitter)->ShouldSplit)(splitter, a9d + rdi, (char*)ARRAY_ELEMENT(void*, a10d, (unsigned long long)tripleIndex), (char*)((Struct_1411bf0c0_a9d_a*)a9d)->unk00[(unsigned long long)i].unk00, np.a);  // class: RECORDED (receiver seen in the original game)
             char* a9d2 = (char*)a9->unk08;
             Struct_1411bf0c0_curA* curA = (Struct_1411bf0c0_curA*)(arr1.data + 0x50 + off);
             if (!hit) {
@@ -1941,10 +1944,10 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* a2, Struct_1411c709
                     copyRec((char*)ARRAY_ELEMENT(Struct_1411bf0c0_unk08_el, curA->unk08, (unsigned long long)((unsigned long long)r)), a9d2 + rdi);
                 char* a10d2 = (char*)a10->unk08;
                 Struct_1411bf0c0_curA* curB = (Struct_1411bf0c0_curA*)(arr1.data + 0x70 + off);
-                unsigned r2 = reserveScrap((char*)curB, 0x18);
-                if (r2 != 0xFFFFFFFFu) {
-                    Struct_1411bf0c0_dst* dst = &curB->unk08[r2];
-                    const Struct_1411bf0c0_src* src = (Struct_1411bf0c0_src*)ARRAY_ELEMENT(void*, a10d2, (unsigned long long)r15);
+                unsigned pieceSlot = reserveScrap((char*)curB, 0x18);
+                if (pieceSlot != 0xFFFFFFFFu) {
+                    Struct_1411bf0c0_dst* dst = &curB->unk08[pieceSlot];
+                    const Struct_1411bf0c0_src* src = (Struct_1411bf0c0_src*)ARRAY_ELEMENT(void*, a10d2, (unsigned long long)tripleIndex);
                     dst->unk00 = *(const long long*)src;
                     dst->unk08 = src->unk08;
                     dst->unk10 = src->unk10;
@@ -1960,9 +1963,9 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* a2, Struct_1411c709
                 cur->unk3C = ((Struct_1411bf0c0_a*)np.a)->unk14;
                 cur->unk40 = ((Struct_1411bf0c0_a*)np.a)->unk18;
                 assignRef(&cur->unk48, ((Struct_1411bf0c0_a*)np.a)->unk20);
-                unsigned r3 = reserveScrap((char*)&arr1, 0x90);
-                if (r3 != 0xFFFFFFFFu)
-                    initElem((char*)((Struct_1411bf0c0_arr1_data_a*)arr1.data)->unk00[r3].unk00);
+                unsigned segmentSlot = reserveScrap((char*)&arr1, 0x90);
+                if (segmentSlot != 0xFFFFFFFFu)
+                    initElem((char*)((Struct_1411bf0c0_arr1_data_a*)arr1.data)->unk00[segmentSlot].unk00);
                 ++curIdx;
                 off = 0x90ull * curIdx;
                 Struct_1411bf0c0_ne* ne = (Struct_1411bf0c0_ne*)(arr1.data + off);
@@ -1989,11 +1992,11 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* a2, Struct_1411c709
         ((Struct_1411bf0c0_e_b*)((char*)e + o))->unk38 = last->unk10;
         ((Struct_1411bf0c0_e_b*)((char*)e + o))->unk3C = last->unk14;
         ((Struct_1411bf0c0_e_b*)((char*)e + o))->unk40 = last->unk18;
-        unsigned* p7 = a7;
+        unsigned* endCoords = endPos;
         e = arr1.data;
-        ((Struct_1411bf0c0_e_b*)((char*)e + o))->unk38 = p7[0];
-        ((Struct_1411bf0c0_e_b*)((char*)e + o))->unk3C = p7[1];
-        ((Struct_1411bf0c0_e_b*)((char*)e + o))->unk40 = p7[2];
+        ((Struct_1411bf0c0_e_b*)((char*)e + o))->unk38 = endCoords[0];
+        ((Struct_1411bf0c0_e_b*)((char*)e + o))->unk3C = endCoords[1];
+        ((Struct_1411bf0c0_e_b*)((char*)e + o))->unk40 = endCoords[2];
         char* rp = ((Struct_1411bf0c0_o*)((char*)(arr1.data) + o))->unk48;
         if (rp) {
             *(long long*)&((Struct_1411bf0c0_o*)((char*)(arr1.data) + o))->unk48 = 0;
@@ -2022,35 +2025,35 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* a2, Struct_1411c709
             unsigned long long expandA = 0;  // src: GUESS (low) (out value from segment expansion)
             unsigned long long expandB = 0;  // src: GUESS (low) (out value from segment expansion)
             alignas(16) char segBuf[0x330];  // src: GUESS (medium) (stack buffer for the segment object)
-            keepGoing = ((char (*)(void*, void*, void*, void*, void*))(*(const ITrianglePathSplitter_vtbl**)a5)->GetRayValidatorAndNodeGeneratorForSegment)(a5, elem, &arr2, &expandA, &expandB);
+            keepGoing = ((char (*)(void*, void*, void*, void*, void*))(*(const ITrianglePathSplitter_vtbl**)splitter)->GetRayValidatorAndNodeGeneratorForSegment)(splitter, elem, &arr2, &expandA, &expandB);
             if (keepGoing) {
-                BSPathSmootherPOVSearch_ctor(segBuf, (unsigned long long)a2, a8, (unsigned long long)(arr1.data + o + 0x50),
-                                             (unsigned long long)(arr1.data + o + 0x70), (unsigned long long)a4, expandA, expandB);
+                BSPathSmootherPOVSearch_ctor(segBuf, (unsigned long long)request, a8, (unsigned long long)(arr1.data + o + 0x50),
+                                             (unsigned long long)(arr1.data + o + 0x70), (unsigned long long)rayCast, expandA, expandB);
                 keepGoing = BSPathSmootherPOVSearch_SmoothPath(segBuf, arr1.data + o, arr1.data + o + 0x28);  // src: GUESS (low)
                 unsigned pieceCount = arr2.size;  // src: GUESS (medium) (number of pieces produced by the expansion)
                 if (pieceCount < 2) {
                     if (segIdx) {
-                        Struct_1411bf0c0_c* c = (Struct_1411bf0c0_c*)BSPathingSolution_GetLastNode_c7090(a3);
+                        Struct_1411bf0c0_c* c = (Struct_1411bf0c0_c*)BSPathingSolution_GetLastNode_c7090(solution);
                         if (c->unk30) {
-                            Struct_1411bf0c0_obj* obj = (Struct_1411bf0c0_obj*)((Struct_1411bf0c0_a0*)(BSPathingSolution_GetLastNode_c7090(a3)))->unk30;
+                            Struct_1411bf0c0_obj* obj = (Struct_1411bf0c0_obj*)((Struct_1411bf0c0_a0*)(BSPathingSolution_GetLastNode_c7090(solution)))->unk30;
                             int h = ((int (*)(void*))(*(const ITrianglePathSplitter_vtbl**)obj)->ShouldSplit)(obj);
                             if (h == MovementMessageJump_GetClassType()) {
                                 Opaque_1411bf0c0_tmp* tmp = 0;
-                                BSPathingNode_SetActionAtNode(BSPathingSolution_GetLastNode_c7090(a3), &tmp);
+                                BSPathingNode_SetActionAtNode(BSPathingSolution_GetLastNode_c7090(solution), &tmp);
                                 release((char*)tmp);
                             }
                         }
                     }
                 } else {
-                    unsigned oldCount = a3->unkA0;  // src: GUESS (medium) (piece count before ((Pathing*)this) append)
-                    char* pieceArr = (char*)&a3->unk90;  // src: GUESS (medium) (piece array base, a3+0x90)
-                    unsigned cap = a3->unk98;
+                    unsigned oldCount = solution->unkA0;  // src: GUESS (medium) (piece count before ((Pathing*)this) append)
+                    char* pieceArr = (char*)&solution->unk90;  // src: GUESS (medium) (piece array base, solution+0x90)
+                    unsigned cap = solution->unk98;
                     bool fail = false;
                     if (cap < pieceCount + oldCount) {
                         void* f[2];
                         f[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                         f[1] = pieceArr;
-                        unsigned char ok = BSTArrayBase_SetAllocSize(&a3->unkA0, f, cap, pieceCount + oldCount, 0x48);
+                        unsigned char ok = BSTArrayBase_SetAllocSize(&solution->unkA0, f, cap, pieceCount + oldCount, 0x48);
                         f[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                         if (!ok)
                             fail = true;
@@ -2065,7 +2068,7 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* a2, Struct_1411c709
                                 void* f[2];
                                 f[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                                 f[1] = pieceArr;
-                                unsigned r = BSTArrayBase_AddUninitialized(&a3->unkA0, f, a3->unk98, 0x48);
+                                unsigned r = BSTArrayBase_AddUninitialized(&solution->unkA0, f, solution->unk98, 0x48);
                                 f[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                                 if (r != 0xFFFFFFFFu)
                                     BSPathingNode_ctor_03c80((char*)&((Struct_1411bf0c0_pieceArr_el*)(*(char**)pieceArr))[r], src);
@@ -2073,7 +2076,7 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* a2, Struct_1411c709
                             } while ((char*)src != end);
                         }
                     }
-                    unsigned last = a3->unkA0 - 1;
+                    unsigned last = solution->unkA0 - 1;
                     BSPathingNode_SetActionAtNode((char*)&((Struct_1411bf0c0_pieceArr_el*)(*(char**)pieceArr))[oldCount], arr1.data + o + 0x20);
                     if (keepGoing)
                         BSPathingNode_SetActionAtNode((char*)&((Struct_1411bf0c0_pieceArr_el*)(*(char**)pieceArr))[last], arr1.data + o + 0x48);
@@ -2203,6 +2206,7 @@ bool BSPathing::Pathfind(void* left__p, void* right__p) {
 }
 
 // sub_1411b9630  name: BSPathing::FindClosestEdges  // src: LE_MAP (?FindClosestEdges@BSPathing@@QAE_NAAVBSPathingLocation@@IABV?$BSScrapArray@V?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@@@MAAV?$BSScrapArray@UBSNavmeshEdgeLocation@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.8, gap 8.9)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_1411b9630: navmesh boundary edge proximity query and qsort into output scrap array
 bool BSPathing::FindClosestEdges_1411b9630(float* queryPos /* src: GUESS (medium) */, unsigned int maxResults /* src: GUESS (medium) */, void* meshes__p, float maxDist /* src: GUESS (medium) */, void* results__p) {
     SKD_FN(1411b9630);
@@ -2253,16 +2257,16 @@ bool BSPathing::FindClosestEdges_1411b9630(float* queryPos /* src: GUESS (medium
                                 tempCand.triIdx = triIdx16;
                                 uint16_t* tris = mesh->triangles;
                                 float* v = mesh->vertices;
-                                size_t i0 = 3 * (size_t)tris[triWordOffset + 0];
-                                size_t i1 = 3 * (size_t)tris[triWordOffset + 1];
-                                size_t i2 = 3 * (size_t)tris[triWordOffset + 2];
+                                size_t offsetA = 3 * (size_t)tris[triWordOffset + 0];
+                                size_t offsetB = 3 * (size_t)tris[triWordOffset + 1];
+                                size_t offsetC = 3 * (size_t)tris[triWordOffset + 2];
 
                                 float third = (*(float*)&kFloat_0p333333);
                                 float tenth = kFloat_0p1;
 
-                                float cx = (v[i1 + 0] + v[i0 + 0] + v[i2 + 0]) * third;
-                                float cy = (v[i1 + 1] + v[i0 + 1] + v[i2 + 1]) * third;
-                                float cz = (v[i1 + 2] + v[i0 + 2] + v[i2 + 2]) * third;
+                                float cx = (v[offsetB + 0] + v[offsetA + 0] + v[offsetC + 0]) * third;
+                                float cy = (v[offsetB + 1] + v[offsetA + 1] + v[offsetC + 1]) * third;
+                                float cz = (v[offsetB + 2] + v[offsetA + 2] + v[offsetC + 2]) * third;
 
                                 float adjZ = closest[2] + (cz - closest[2]) * tenth;
                                 float adjY = closest[1] + (cy - closest[1]) * tenth;
@@ -2329,29 +2333,31 @@ bool BSPathing::FindClosestEdges_1411b9630(float* queryPos /* src: GUESS (medium
 }
 
 // sub_1411b9af0  name: BSPathing::FindClosestOpenEdge  // src: FO4_PDB (?FindClosestOpenEdge@BSPathing@@QEAA_NAEAVBSPathingLocation@@MEAEAUBSNavmeshEdgeLocation@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 8.6)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1411b9af0: queries closest open navmesh edge within radius using FindClosestOpenEdgeFunctor
-bool BSPathing::FindClosestOpenEdge(float* a2, float a3, void* a4__p) {
+bool BSPathing::FindClosestOpenEdge(float* position /* src: GUESS (medium) */, float searchRange /* src: GUESS (medium) */, void* a4__p) {
     SKD_FN(1411b9af0);
     Pathing* self = (Pathing*)this;
-    OutEdgeInfo* a4 = (OutEdgeInfo*)a4__p;
+    OutEdgeInfo* edgeOut = (OutEdgeInfo*)a4__p;
     (void)((void*)self);
     TagScope_1411b9af0 tag(0x4B);
-    FindClosestOpenEdgeFunctor functor(a2, a3);
-    ProcessRefsInSphere((void*)&sub_1411c6fd0, a2, a3, &functor);
+    FindClosestOpenEdgeFunctor functor(position, searchRange);
+    ProcessRefsInSphere((void*)&sub_1411c6fd0, position, searchRange, &functor);
     bool found = (functor.radius * functor.radius) > functor.bestDistSq;
     if (found) {
-        a4->f00 = functor.f18;
-        a4->f08 = functor.f20;
-        a4->f10 = functor.f28;
+        edgeOut->f00 = functor.f18;
+        edgeOut->f08 = functor.f20;
+        edgeOut->f10 = functor.f28;
         const float* pos = (const float*)&functor.xyZero;
-        a4->x = pos[0];
-        a4->y = pos[1];
-        a4->z = pos[2];
+        edgeOut->x = pos[0];
+        edgeOut->y = pos[1];
+        edgeOut->z = pos[2];
     }
     return found;
 }
 
 // sub_1411b9f00  name: BSPathing::ComputeApproxPathLengthFromInfoSearchResults  // src: FO4_PDB (order: between 1411b9360 and 1411c0a10; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 569, here 573)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Path distance calculation with TLS alloc-tag guard (0x4B) and two 0x30-byte stack point records
 float BSPathing::ComputeApproxPathLengthFromInfoSearchResults(const float* startPt, const float* endPt, Struct_14036d610* path) {
     SKD_FN(1411b9f00);
@@ -2374,11 +2380,11 @@ float BSPathing::ComputeApproxPathLengthFromInfoSearchResults(const float* start
                 TempPoint ptA;
                 TempPoint ptB;
                 void* elem = (((void**)path->unk28))[idx];
-                bool ok1 = (*(bool (**)(void*, void*))(*(uintptr_t*)elem + 0x50))(elem, &ptA);
-                if (ok1) {
+                bool hasFirstPoint = (*(bool (**)(void*, void*))(*(uintptr_t*)elem + 0x50))(elem, &ptA);
+                if (hasFirstPoint) {
                     void* elem2 = (((void**)path->unk28))[idx];
-                    bool ok2 = (*(bool (**)(void*, void*))(*(uintptr_t*)elem2 + 0x58))(elem2, &ptB);
-                    if (ok2) {
+                    bool hasSecondPoint = (*(bool (**)(void*, void*))(*(uintptr_t*)elem2 + 0x58))(elem2, &ptB);
+                    if (hasSecondPoint) {
                         float dx = curX - ptA.x;
                         float dy = curY - ptA.y;
                         float dz = curZ - ptA.z;
@@ -2693,6 +2699,7 @@ void BSPathing::AdjustPathEndTangent(BSPathingRequest* request /* src: GUESS (me
 }
 
 // sub_1411be8f0  name: BSPathing::BuildStraightPath  // src: LE_MAP (?BuildStraightPath@BSPathing@@QBE_NAAVBSPathingLocation@@0ABVBSPathingRequest@@AAUCheckLineOfSightFilter@1@AAVBSPathingSolution@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1411be8f0: path-smoother raycast node builder for large Z deltas
 bool BSPathing::BuildStraightPath(float* startPos /* src: GUESS (medium) */, float* goalPos /* src: GUESS (medium) */, BSPathingRequest* request /* src: GUESS (medium) */, void* extraArg__p, Struct_140502030* outList /* src: GUESS (low) */) {
     SKD_FN(1411be8f0);
@@ -2708,9 +2715,9 @@ bool BSPathing::BuildStraightPath(float* startPos /* src: GUESS (medium) */, flo
         uint64_t ctxVal;
         request->FillPathingRecord((Struct_1411cbfd0*)(&ctxVal));
 
-        float x1 = startPos[0];
-        float y1 = startPos[1];
-        float z1 = startPos[2];
+        float startX = startPos[0];
+        float startY = startPos[1];
+        float startZ = startPos[2];
 
         Vec3 endPos;
         endPos.x = goalPos[0];
@@ -2721,9 +2728,9 @@ bool BSPathing::BuildStraightPath(float* startPos /* src: GUESS (medium) */, flo
         startEp.obj = ref1.p;
         startEp.idx = idx1;
         startEp.unk10 = 0xFFFFFFFF;
-        startEp.pos.x = x1;
-        startEp.pos.y = y1;
-        startEp.pos.z = z1;
+        startEp.pos.x = startX;
+        startEp.pos.y = startY;
+        startEp.pos.z = startZ;
 
         NodeEndpoint endEp;
         endEp.obj = ref2.p;
@@ -2733,9 +2740,9 @@ bool BSPathing::BuildStraightPath(float* startPos /* src: GUESS (medium) */, flo
         endEp.pos.y = endPos.y;
         endEp.pos.z = endPos.z;
 
-        float dz = endPos.z - z1;
-        float dy = endPos.y - y1;
-        float dx = endPos.x - x1;
+        float dz = endPos.z - startZ;
+        float dy = endPos.y - startY;
+        float dx = endPos.x - startX;
 
         float lenSq = (dx * dx + dy * dy) + dz * dz;
         float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
@@ -2759,9 +2766,9 @@ bool BSPathing::BuildStraightPath(float* startPos /* src: GUESS (medium) */, flo
             ((char (*)(void* /*unused*/, void*** obj, unsigned int n, unsigned int a))BSTArrayBase_InitialReserve)(&nodeArr.arr.size, (void***)&func, 0x20u, 0x48u);
         }
 
-        float f1 = request->actorAttributes.height;
-        float f0 = request->actorAttributes.radius;
-        RayCastCollector collector((uint8_t)(ctxVal >> 32), &nodeArr.arr, &startEp, &endEp, &dir, f0, f1, (void*)extraArg);
+        float actorHeight = request->actorAttributes.height;
+        float actorRadius = request->actorAttributes.radius;
+        RayCastCollector collector((uint8_t)(ctxVal >> 32), &nodeArr.arr, &startEp, &endEp, &dir, actorRadius, actorHeight, (void*)extraArg);
 
         RayCastInput rcIn;
         rcIn.unk0 = ctxVal;
@@ -2776,13 +2783,13 @@ bool BSPathing::BuildStraightPath(float* startPos /* src: GUESS (medium) */, flo
         if (PathSmootherActorWidthCast_TripleCheckSegmentAgainstNavMesh(&rcIn, &startEp, &endPos, &rcOut, 1, 1, 0, 0, &dummyOut) && rcOut.obj == endEp.obj && rcOut.idx == endEp.idx) {
             result = true;
             {
-                TempNode tn1(&startEp);
-                BSTArray_Add_f9830(outList, tn1.buf, ((float*)NiPoint3_ZERO));
+                TempNode startNode(&startEp);
+                BSTArray_Add_f9830(outList, startNode.buf, ((float*)NiPoint3_ZERO));
             }
             sub_1411c1490(outList, &nodeArr.arr);
             {
-                TempNode tn2(&endEp);
-                BSTArray_Add_f9830(outList, tn2.buf, ((float*)NiPoint3_ZERO));
+                TempNode endNode(&endEp);
+                BSTArray_Add_f9830(outList, endNode.buf, ((float*)NiPoint3_ZERO));
             }
         } else {
             result = false;
@@ -2795,6 +2802,7 @@ bool BSPathing::BuildStraightPath(float* startPos /* src: GUESS (medium) */, flo
 }
 
 // sub_1411bfa50  name: BSPathing::FindBestActorLocationFromTriangleEdge  // src: FO4_PDB (order: between 1411b9360 and 1411c0a10; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 2850, here 2775)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1411bfa50: samples points along a navmesh triangle edge and probes for a valid position
 bool BSPathing::FindBestActorLocationFromTriangleEdge(void* edge_ref__p, float t_mid /* src: GUESS (medium) */, float step_dist /* src: GUESS (medium) */, void* result__p) {
     SKD_FN(1411bfa50);
@@ -2843,14 +2851,14 @@ bool BSPathing::FindBestActorLocationFromTriangleEdge(void* edge_ref__p, float t
     uint16_t* tri_ptr = (uint16_t*)&((Struct_1411bfa50_unk28_el*)mesh->unk28)[(uint64_t)edge_ref->tri];
     float* verts = (float*)mesh->unk10;
 
-    uint64_t i0 = (uint64_t)tri_ptr[0] * 3;
-    uint64_t i1 = (uint64_t)tri_ptr[1] * 3;
-    uint64_t i2 = (uint64_t)tri_ptr[2] * 3;
+    uint64_t offsetA = (uint64_t)tri_ptr[0] * 3;
+    uint64_t offsetB = (uint64_t)tri_ptr[1] * 3;
+    uint64_t offsetC = (uint64_t)tri_ptr[2] * 3;
 
     const float third = 0.33333299f;
-    float cent_x = (verts[i1] + verts[i0] + verts[i2]) * third;
-    float cent_y = (verts[i1 + 1] + verts[i0 + 1] + verts[i2 + 1]) * third;
-    float cent_z = (verts[i1 + 2] + verts[i0 + 2] + verts[i2 + 2]) * third;
+    float cent_x = (verts[offsetB] + verts[offsetA] + verts[offsetC]) * third;
+    float cent_y = (verts[offsetB + 1] + verts[offsetA + 1] + verts[offsetC + 1]) * third;
+    float cent_z = (verts[offsetB + 2] + verts[offsetA + 2] + verts[offsetC + 2]) * third;
 
     float cz = dy * norm.x - dx * norm.y;
     float cy = dx * norm.z - dz * norm.x;
@@ -2863,12 +2871,12 @@ bool BSPathing::FindBestActorLocationFromTriangleEdge(void* edge_ref__p, float t
     ScrapAllocGuard arr1(0x20, 0xC);
 
     float t_step = step_dist / len;
-    float t1 = t_mid - t_step;
-    if (t1 >= 0.0f) {
+    float tBack = t_mid - t_step;
+    if (tBack >= 0.0f) {
         do {
-            float px = vx * t1 + out1.x;
-            float py = vy * t1 + out1.y;
-            float pz = vz * t1 + out1.z;
+            float px = vx * tBack + out1.x;
+            float py = vy * tBack + out1.y;
+            float pz = vz * tBack + out1.z;
             unsigned int idx;
             {
                 FunctorGuard fg(&arr1);
@@ -2880,16 +2888,16 @@ bool BSPathing::FindBestActorLocationFromTriangleEdge(void* edge_ref__p, float t
                 dst[1] = py;
                 dst[2] = pz;
             }
-            t1 -= t_step;
-        } while (t1 >= 0.0f);
+            tBack -= t_step;
+        } while (tBack >= 0.0f);
     }
 
     ScrapAllocGuard arr2(0x20, 0xC);
 
-    for (float t2 = t_step + t_mid; t2 <= 1.0f; t2 += t_step) {
-        float px = vx * t2 + out1.x;
-        float py = vy * t2 + out1.y;
-        float pz = vz * t2 + out1.z;
+    for (float tForward = t_step + t_mid; tForward <= 1.0f; tForward += t_step) {
+        float px = vx * tForward + out1.x;
+        float py = vy * tForward + out1.y;
+        float pz = vz * tForward + out1.z;
         unsigned int idx;
         {
             FunctorGuard fg(&arr2);
@@ -2910,17 +2918,17 @@ bool BSPathing::FindBestActorLocationFromTriangleEdge(void* edge_ref__p, float t
     float p0_y = mid_y + (cent_y - mid_y) * nudge;
     float p0_x = (cent_x - mid_x) * nudge + mid_x;
 
-    float pt0[3] = {p0_x, p0_y, p0_z};
+    float probePoint[3] = {p0_x, p0_y, p0_z};
     // retail [rsp+0xA8 .. +0xD0): one record -- the edge reference for sub_1411c13e0, later sub_1411c7960's result
     ProbeElem res;
     res.mesh = edge_ref->mesh;
     res.tri = edge_ref->tri;
     res.edge = edge_ref->edge;
-    ScrapArray_AddScrapEntry((char*)&arr3, (char*)&res, pt0);
+    ScrapArray_AddScrapEntry((char*)&arr3, (char*)&res, probePoint);
 
-    unsigned int n1 = arr1.base.size;
-    unsigned int n2 = arr2.base.size;
-    unsigned int min_n = (n1 < n2) ? n1 : n2;
+    unsigned int countBack = arr1.base.size;
+    unsigned int countForward = arr2.base.size;
+    unsigned int min_n = (countBack < countForward) ? countBack : countForward;
     unsigned int k = 0;
 
     if (min_n != 0) {
@@ -2979,9 +2987,9 @@ bool BSPathing::FindBestActorLocationFromTriangleEdge(void* edge_ref__p, float t
         } while (cnt);
     }
 
-    if (k < n1) {
+    if (k < countBack) {
         uint64_t off = (uint64_t)k * 0xC;
-        unsigned int rem = n1 - k;
+        unsigned int rem = countBack - k;
         uint64_t cnt = rem;
         k += rem;
         do {
@@ -3011,9 +3019,9 @@ bool BSPathing::FindBestActorLocationFromTriangleEdge(void* edge_ref__p, float t
         } while (cnt);
     }
 
-    if (k < n2) {
+    if (k < countForward) {
         uint64_t off = (uint64_t)k * 0xC;
-        uint64_t cnt = n2 - k;
+        uint64_t cnt = countForward - k;
         do {
             float* src = (float*)((char*)arr2.data + off);
             float pz = src[2] + (cent_z - src[2]) * nudge;

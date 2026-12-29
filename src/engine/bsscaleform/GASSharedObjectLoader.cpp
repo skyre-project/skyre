@@ -100,11 +100,11 @@ void GASSharedObjectLoader::PushObject(u64* namePtr /* src: GUESS (medium) */) {
 
     Struct_140dcdd30_v4* parentObject = (Struct_140dcdd30_v4*)*(char**)((char*)object->unk20 + 8 * (object->unk28) - 8);
     GASEnvironment* ctx = (GASEnvironment*)object->unk10;  // src: GUESS (confidence: low) (read off the code: ctx -> GASEnvironment)
-    Struct_140dcdd30_f0* f0 = (Struct_140dcdd30_f0*)(*(int64_t*)&ctx->StringContext_pContext);
-    GASObject* v6 = GASEnvironment_OperatorNew_2c5e0(ctx, f0->unk550, ((Struct_140dcdd30_f0_2*)f0)->unk18, 0, 0xFFFFFFFFu);  // src: GUESS (confidence: low) (read off the code: v6 -> GASObject)
+    Struct_140dcdd30_f0* stringContext = (Struct_140dcdd30_f0*)(*(int64_t*)&ctx->StringContext_pContext);
+    GASObject* newObject = GASEnvironment_OperatorNew_2c5e0(ctx, stringContext->unk550, ((Struct_140dcdd30_f0_2*)stringContext)->unk18, 0, 0xFFFFFFFFu);  // src: GUESS (confidence: low) (read off the code: newObject -> GASObject)
 
     if (object->unk38 != 0) {
-        Opaque_140dcdd30_v7* arrayValue = (Opaque_140dcdd30_v7*)GASValue_ctor_0bb00(valueStorage, (char*)v6);
+        Opaque_140dcdd30_v7* arrayValue = (Opaque_140dcdd30_v7*)GASValue_ctor_0bb00(valueStorage, (char*)newObject);
         GASArrayObject_PushBack_6cd40((char*)parentObject, (char*)arrayValue);
     } else {
         Struct_140dcdd30_v8* unk10 = (Struct_140dcdd30_v8*)object->unk10;
@@ -117,16 +117,16 @@ void GASSharedObjectLoader::PushObject(u64* namePtr /* src: GUESS (medium) */) {
             *(uint64_t*)base & 0x7FFFFFFFFFFFFFFFULL);
         ++stringNode->unk10;
         char* unk20 = (char*)parentObject->unk20;
-        Opaque_140dcdd30_v11* memberValue = (Opaque_140dcdd30_v11*)GASValue_ctor_0bb00(valueStorage, (char*)v6);
+        Opaque_140dcdd30_v11* memberValue = (Opaque_140dcdd30_v11*)GASValue_ctor_0bb00(valueStorage, (char*)newObject);
         (*(void(__fastcall**)(char*, char*, void***, unsigned char*, char*))(unk20 + 0x18))(
             (char*)&parentObject->unk20,
             (char*)object->unk10,
             (void***)&stringNode,
             (unsigned char*)memberValue,
             &propertyFlags);
-        Struct_140dcdd30_v12* v12 = stringNode;
-        if (--v12->unk10 == 0) {
-            GASStringNode_ReleaseNode((Obj*)v12);
+        Struct_140dcdd30_v12* keyNode = stringNode;
+        if (--keyNode->unk10 == 0) {
+            GASStringNode_ReleaseNode((Obj*)keyNode);
         }
     }
 
@@ -135,24 +135,24 @@ void GASSharedObjectLoader::PushObject(u64* namePtr /* src: GUESS (medium) */) {
 
     uint64_t unk28 = object->unk28;
     uint64_t unk30 = object->unk30;
-    uint64_t v16 = unk28 + 1;
-    if (v16 < unk28) {
-        if (v16 < (unk30 >> 1)) {
-            GArrayDataBase_Reserve_ce1f0(&object->unk20, &object->unk20, v16);
+    uint64_t newDepth = unk28 + 1;
+    if (newDepth < unk28) {
+        if (newDepth < (unk30 >> 1)) {
+            GArrayDataBase_Reserve_ce1f0(&object->unk20, &object->unk20, newDepth);
         }
-    } else if (v16 >= unk30) {
-        GArrayDataBase_Reserve_ce1f0(&object->unk20, &object->unk20, v16 + (v16 >> 2));
+    } else if (newDepth >= unk30) {
+        GArrayDataBase_Reserve_ce1f0(&object->unk20, &object->unk20, newDepth + (newDepth >> 2));
     }
 
     char** objectStack = (char**)object->unk20;
-    object->unk28 = v16;
-    objectStack[v16 - 1] = (char*)v6;
+    object->unk28 = newDepth;
+    objectStack[newDepth - 1] = (char*)newObject;
 
-    if (v6) {
-        uint32_t rc = v6->RefCount;
+    if (newObject) {
+        uint32_t rc = newObject->RefCount;
         if ((rc & 0x3FFFFFF) != 0) {
-            v6->RefCount = rc - 1;
-            GRefCountBaseGC_323_ReleaseInternal((char*)v6);
+            newObject->RefCount = rc - 1;
+            GRefCountBaseGC_323_ReleaseInternal((char*)newObject);
         }
     }
 }

@@ -290,146 +290,147 @@ void BGSCameraShot::Destruct() {
 }
 
 // sub_140318f20  name: BGSCameraShot::InitCamera  // src: FO4_PDB (?InitCamera@BGSCameraShot@@QEAAXPEAVTESObjectREFR@@0MW4CAM_USER@1@MM@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140318f20: UIVATS camera state update (refcounted target swap, tag/flags globals, UIVATSCameraIn/Out events).
 long long BGSCameraShot::InitCamera(TESObjectREFR* targetRef /* src: GUESS (medium) */, int mode /* src: GUESS (low) */) {
     SKD_FN(140318f20);
     BGSCameraShot* const self_ = this;
-    // splitlocal_fix: retail stack record rsp+0x88..0x90 {v41 +0x0, v42 +0x4} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x88..0x90 {vatsPlaybackTime +0x0, updateFlag +0x4} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v41[0x8 + 0x10];
     using slf_v41_t0 = int;
-    slf_v41_t0& v41 = *reinterpret_cast<slf_v41_t0*>(slf_v41 + 0x8 + 0x0);
-    static_assert(sizeof(slf_v41_t0) <= 0x4, "splitlocal_fix: v41 overruns its retail slot");
+    slf_v41_t0& vatsPlaybackTime = *reinterpret_cast<slf_v41_t0*>(slf_v41 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v41_t0) <= 0x4, "splitlocal_fix: vatsPlaybackTime overruns its retail slot");
     using slf_v41_t1 = int;
-    slf_v41_t1& v42 = *reinterpret_cast<slf_v41_t1*>(slf_v41 + 0x8 + 0x4);
-    static_assert(sizeof(slf_v41_t1) <= 0x4, "splitlocal_fix: v42 overruns its retail slot");
-    int v25, v26, v43, v27;
-    // splitlocal_fix: retail stack record rsp+0x20..0x2c {v33 +0x0, v34 +0x8} as ONE object (were separate locals)
+    slf_v41_t1& updateFlag = *reinterpret_cast<slf_v41_t1*>(slf_v41 + 0x8 + 0x4);
+    static_assert(sizeof(slf_v41_t1) <= 0x4, "splitlocal_fix: updateFlag overruns its retail slot");
+    int refHandleKey, v26, v43, v27;
+    // splitlocal_fix: retail stack record rsp+0x20..0x2c {modelLoadParams +0x0, modelPriority +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v33[0x0 + 0x10];
     using slf_v33_t0 = long long;
-    slf_v33_t0& v33 = *reinterpret_cast<slf_v33_t0*>(slf_v33 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v33_t0) <= 0x8, "splitlocal_fix: v33 overruns its retail slot");
+    slf_v33_t0& modelLoadParams = *reinterpret_cast<slf_v33_t0*>(slf_v33 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v33_t0) <= 0x8, "splitlocal_fix: modelLoadParams overruns its retail slot");
     using slf_v33_t1 = int;
-    slf_v33_t1& v34 = *reinterpret_cast<slf_v33_t1*>(slf_v33 + 0x0 + 0x8);
-    static_assert(sizeof(slf_v33_t1) <= 0x4, "splitlocal_fix: v34 overruns its retail slot");
-    v34 = 0;
-    v33 = 0;
-    // splitlocal_fix: retail stack record rsp+0x30..0x35 {v35 +0x0, v36 +0x4} as ONE object (were separate locals)
+    slf_v33_t1& modelPriority = *reinterpret_cast<slf_v33_t1*>(slf_v33 + 0x0 + 0x8);
+    static_assert(sizeof(slf_v33_t1) <= 0x4, "splitlocal_fix: modelPriority overruns its retail slot");
+    modelPriority = 0;
+    modelLoadParams = 0;
+    // splitlocal_fix: retail stack record rsp+0x30..0x35 {soundHandleIdIn +0x0, soundHandleFlagIn +0x4} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v35[0x0 + 0x10];
     using slf_v35_t0 = unsigned;
-    slf_v35_t0& v35 = *reinterpret_cast<slf_v35_t0*>(slf_v35 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v35_t0) <= 0x4, "splitlocal_fix: v35 overruns its retail slot");
+    slf_v35_t0& soundHandleIdIn = *reinterpret_cast<slf_v35_t0*>(slf_v35 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v35_t0) <= 0x4, "splitlocal_fix: soundHandleIdIn overruns its retail slot");
     using slf_v35_t1 = char;
-    slf_v35_t1& v36 = *reinterpret_cast<slf_v35_t1*>(slf_v35 + 0x0 + 0x4);
-    static_assert(sizeof(slf_v35_t1) <= 0x1, "splitlocal_fix: v36 overruns its retail slot");
-    // splitlocal_fix: retail stack record rsp+0x40..0x45 {v38 +0x0, v39 +0x4} as ONE object (were separate locals)
+    slf_v35_t1& soundHandleFlagIn = *reinterpret_cast<slf_v35_t1*>(slf_v35 + 0x0 + 0x4);
+    static_assert(sizeof(slf_v35_t1) <= 0x1, "splitlocal_fix: soundHandleFlagIn overruns its retail slot");
+    // splitlocal_fix: retail stack record rsp+0x40..0x45 {soundHandleIdOut +0x0, soundHandleFlagOut +0x4} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v38[0x0 + 0x10];
     using slf_v38_t0 = unsigned;
-    slf_v38_t0& v38 = *reinterpret_cast<slf_v38_t0*>(slf_v38 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v38_t0) <= 0x4, "splitlocal_fix: v38 overruns its retail slot");
+    slf_v38_t0& soundHandleIdOut = *reinterpret_cast<slf_v38_t0*>(slf_v38 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v38_t0) <= 0x4, "splitlocal_fix: soundHandleIdOut overruns its retail slot");
     using slf_v38_t1 = char;
-    slf_v38_t1& v39 = *reinterpret_cast<slf_v38_t1*>(slf_v38 + 0x0 + 0x4);
-    static_assert(sizeof(slf_v38_t1) <= 0x1, "splitlocal_fix: v39 overruns its retail slot");
+    slf_v38_t1& soundHandleFlagOut = *reinterpret_cast<slf_v38_t1*>(slf_v38 + 0x0 + 0x4);
+    static_assert(sizeof(slf_v38_t1) <= 0x1, "splitlocal_fix: soundHandleFlagOut overruns its retail slot");
     // recneighbour: retail BSSoundHandle this fields (+0x8) of the two records, were separate locals
-    int& v37 = *reinterpret_cast<int*>(slf_v35 + 0x8);
-    int& v40 = *reinterpret_cast<int*>(slf_v38 + 0x8);
-    char* v6;
-    NiNode* v7;
-    Struct_140318f20_v8* v8;
-    NiNode* v9;
-    NiObject* v10;
-    Struct_140318f20_v11* v11;
-    char* v13;
-    NiNode* v14;
-    char* v15;
-    NiMultiTargetTransformController* v17;
-    char* v18;
-    char* v19;
-    Struct_140318f20_v20* v20;
-    Struct_140318f20_v22* v22;
-    Struct_140318f20_v23* v23;
-    BSAudioManager* v32;
+    int& soundHandleStateIn = *reinterpret_cast<int*>(slf_v35 + 0x8);
+    int& soundHandleStateOut = *reinterpret_cast<int*>(slf_v38 + 0x8);
+    char* modelName;
+    NiNode* cameraNodeNew;
+    Struct_140318f20_v8* cameraNodeSource;
+    NiNode* cameraNodeCurrent;
+    NiObject* firstChildObject;
+    Struct_140318f20_v11* cameraRttiCursor;
+    char* cameraObject;
+    NiNode* staleCameraNode;
+    char* cameraNodeForUpdate;
+    NiMultiTargetTransformController* controllerRef;
+    char* interpolatorRaw;
+    char* interpolatorObject;
+    Struct_140318f20_v20* interpRttiCursor;
+    Struct_140318f20_v22* transformInterp;
+    Struct_140318f20_v23* interpDataRef;
+    BSAudioManager* audioManagerRef;
     Struct_140318f20_result* result;
-    unsigned char v12;
-    unsigned char v21;
-    bool v24;
+    unsigned char isCameraFound;
+    unsigned char isTransformInterp;
+    bool interpolatorMissing;
     int m1 = -1;
     float fv;
 
     if ((unsigned)BSFixedString_length((char* const*)&this->model)) {
-        v33 = 0x300000000LL;
-        v34 = 0x1010001;
-        v6 = (char*)static_cast<TESModel&>(*this).GetModel();
-        if (!BSModelDB_Demand_c8fe0(v6, (long long)&this->cameraHandle, (long long)&v33)) {
-            v7 = self_->cameraNode;
-            v8 = ((Struct_140318f20_entry*)this->cameraHandle.entry)->unk28;
-            if ((char*)v7 != (char*)v8) {
-                if (v8) _InterlockedIncrement((volatile long*)&v8->unk08);
-                *(char**)&self_->cameraNode = (char*)v8;
-                if (v7 && _InterlockedExchangeAdd((volatile long*)&v7->_refCount, -1) == 1)
-                    ((NiRefObject*)v7)->DeleteThis();
+        modelLoadParams = 0x300000000LL;
+        modelPriority = 0x1010001;
+        modelName = (char*)static_cast<TESModel&>(*this).GetModel();
+        if (!BSModelDB_Demand_c8fe0(modelName, (long long)&this->cameraHandle, (long long)&modelLoadParams)) {
+            cameraNodeNew = self_->cameraNode;
+            cameraNodeSource = ((Struct_140318f20_entry*)this->cameraHandle.entry)->unk28;
+            if ((char*)cameraNodeNew != (char*)cameraNodeSource) {
+                if (cameraNodeSource) _InterlockedIncrement((volatile long*)&cameraNodeSource->unk08);
+                *(char**)&self_->cameraNode = (char*)cameraNodeSource;
+                if (cameraNodeNew && _InterlockedExchangeAdd((volatile long*)&cameraNodeNew->_refCount, -1) == 1)
+                    ((NiRefObject*)cameraNodeNew)->DeleteThis();
             }
         }
     }
-    v9 = self_->cameraNode;
-    if (!v9) goto L19;
-    if (!v9->children.freeIdx) goto L19;
-    v10 = (NiObject*)*(char**)v9->children.data;
-    if (!v10) goto L19;
-    v11 = (Struct_140318f20_v11*)v10->GetRTTI();
-    v12 = 0;
-    while (v11) {
-        if ((char*)v11 == NiCamera_ms_RTTI) {
-            v12 = 1;
+    cameraNodeCurrent = self_->cameraNode;
+    if (!cameraNodeCurrent) goto L19;
+    if (!cameraNodeCurrent->children.freeIdx) goto L19;
+    firstChildObject = (NiObject*)*(char**)cameraNodeCurrent->children.data;
+    if (!firstChildObject) goto L19;
+    cameraRttiCursor = (Struct_140318f20_v11*)firstChildObject->GetRTTI();
+    isCameraFound = 0;
+    while (cameraRttiCursor) {
+        if ((char*)cameraRttiCursor == NiCamera_ms_RTTI) {
+            isCameraFound = 1;
             break;
         }
-        v11 = v11->unk08;
+        cameraRttiCursor = cameraRttiCursor->unk08;
     }
-    v13 = 0;
-    if (v12) v13 = (char*)v10;
-    if (!v13) {
+    cameraObject = 0;
+    if (isCameraFound) cameraObject = (char*)firstChildObject;
+    if (!cameraObject) {
     L19:
-        v14 = self_->cameraNode;
-        if (v14) {
+        staleCameraNode = self_->cameraNode;
+        if (staleCameraNode) {
             self_->cameraNode = nullptr;
-            if (_InterlockedExchangeAdd((volatile long*)&v14->_refCount, -1) == 1)
-                ((NiRefObject*)v14)->DeleteThis();
+            if (_InterlockedExchangeAdd((volatile long*)&staleCameraNode->_refCount, -1) == 1)
+                ((NiRefObject*)staleCameraNode)->DeleteThis();
         }
     }
-    v15 = (char*)self_->cameraNode;
-    if (v15) {
-        v41 = fVATSPlaybackTimer;
-        v42 = 1;
+    cameraNodeForUpdate = (char*)self_->cameraNode;
+    if (cameraNodeForUpdate) {
+        vatsPlaybackTime = fVATSPlaybackTimer;
+        updateFlag = 1;
         if (((this->data.flags) >> 5) & 1) {
-            SetPhase_249c0(v15, -*(float*)&fVATSPlaybackTimer);
-            v15 = (char*)self_->cameraNode;
+            SetPhase_249c0(cameraNodeForUpdate, -*(float*)&fVATSPlaybackTimer);
+            cameraNodeForUpdate = (char*)self_->cameraNode;
         }
-        NiAVObject_Update((void**)v15, &v41);
+        NiAVObject_Update((void**)cameraNodeForUpdate, &vatsPlaybackTime);
         if (self_->hasAnimatedRotation == 0xFF) {
-            v17 = self_->cameraNode->GetController(NiSingleInterpController_ms_RTTI);
-            if (v17) {
-                v18 = (char*)v17->GetInterpolator(0);
-                v19 = v18;
-                if (!v18) goto L39;
-                v20 = (Struct_140318f20_v20*)((NiObject*)v18)->GetRTTI();
-                v21 = 0;
-                while (v20) {
-                    if ((char*)v20 == NiTransformInterpolator_ms_RTTI) {
-                        v21 = 1;
+            controllerRef = self_->cameraNode->GetController(NiSingleInterpController_ms_RTTI);
+            if (controllerRef) {
+                interpolatorRaw = (char*)controllerRef->GetInterpolator(0);
+                interpolatorObject = interpolatorRaw;
+                if (!interpolatorRaw) goto L39;
+                interpRttiCursor = (Struct_140318f20_v20*)((NiObject*)interpolatorRaw)->GetRTTI();
+                isTransformInterp = 0;
+                while (interpRttiCursor) {
+                    if ((char*)interpRttiCursor == NiTransformInterpolator_ms_RTTI) {
+                        isTransformInterp = 1;
                         break;
                     }
-                    v20 = v20->unk08;
+                    interpRttiCursor = interpRttiCursor->unk08;
                 }
-                v22 = 0;
-                if (v21) v22 = (Struct_140318f20_v22*)v19;
-                if (v22) {
-                    v23 = v22->unk38;
-                    if (!v23) goto L42;
-                    v24 = (v23->unk10 == 0);
+                transformInterp = 0;
+                if (isTransformInterp) transformInterp = (Struct_140318f20_v22*)interpolatorObject;
+                if (transformInterp) {
+                    interpDataRef = transformInterp->unk38;
+                    if (!interpDataRef) goto L42;
+                    interpolatorMissing = (interpDataRef->unk10 == 0);
                 } else {
                 L39:
-                    v24 = (NiDynamicCast(NiPathInterpolator_ms_RTTI, v19) == 0);
+                    interpolatorMissing = (NiDynamicCast(NiPathInterpolator_ms_RTTI, interpolatorObject) == 0);
                 }
-                if (!v24) self_->hasAnimatedRotation = 1;
+                if (!interpolatorMissing) self_->hasAnimatedRotation = 1;
             L42:
                 if (self_->hasAnimatedRotation == 0xFF) self_->hasAnimatedRotation = 0;
             }
@@ -438,11 +439,11 @@ long long BGSCameraShot::InitCamera(TESObjectREFR* targetRef /* src: GUESS (medi
 
     if (!targetRef || (targetRef->_refCount & 0x3ff) != 0) {
         CreateRefHandle((unsigned*)&v43, targetRef);
-        v25 = v43;
+        refHandleKey = v43;
     } else {
-        v25 = BSUntypedPointerHandle_16_10_hNull;
+        refHandleKey = BSUntypedPointerHandle_16_10_hNull;
     }
-    self_->targetRefHandle = v25;
+    self_->targetRefHandle = refHandleKey;
 
     if (!mode) {
         g_BGSCameraShot_flag = 1;
@@ -483,12 +484,12 @@ L58:
         if (!bPlayCameraZoomSounds) {
             if ((result->unk98 & 0x38) != 0 && (int)this->data.cameraAction == 2) {
                 bPlayCameraZoomSounds = 1;
-                v35 = 0xFFFFFFFF;
-                v36 = 0;
-                v37 = 0;
-                v32 = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();
-                v32->GetSoundHandleByName(&v35, "UIVATSCameraIn", 0x1A);
-                return BSSoundHandle_Play((int*)&v35);
+                soundHandleIdIn = 0xFFFFFFFF;
+                soundHandleFlagIn = 0;
+                soundHandleStateIn = 0;
+                audioManagerRef = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();
+                audioManagerRef->GetSoundHandleByName(&soundHandleIdIn, "UIVATSCameraIn", 0x1A);
+                return BSSoundHandle_Play((int*)&soundHandleIdIn);
             }
             return (long long)result;
         }
@@ -497,12 +498,12 @@ L58:
     }
     if ((int)this->data.cameraAction != 2) {
         bPlayCameraZoomSounds = 0;
-        v38 = 0xFFFFFFFF;
-        v39 = 0;
-        v40 = 0;
-        v32 = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();
-        v32->GetSoundHandleByName(&v38, "UIVATSCameraOut", 0x1A);
-        return BSSoundHandle_Play((int*)&v38);
+        soundHandleIdOut = 0xFFFFFFFF;
+        soundHandleFlagOut = 0;
+        soundHandleStateOut = 0;
+        audioManagerRef = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();
+        audioManagerRef->GetSoundHandleByName(&soundHandleIdOut, "UIVATSCameraOut", 0x1A);
+        return BSSoundHandle_Play((int*)&soundHandleIdOut);
     }
     return (long long)result;
 }

@@ -141,7 +141,7 @@ extern "C" void sub_140a49780(BSScript__Internal__VirtualMachine* logSink /* src
                               float rotY /* src: GUESS (medium) */,
                               float rotZ /* src: GUESS (medium) */,
                               float arg10 /* src: GUESS (low) */,
-                              float arg11 /* src: GUESS (low) */) {
+                              float turnDegrees /* src: GUESS (low) */) {
     TESObjectCELL* cell = (TESObjectCELL*)(*(char**)&self->parentCell);
     NiAVObject* node = self->Get3D2();
     NiPtr nodePtr((NiObj*)node);
@@ -167,7 +167,7 @@ extern "C" void sub_140a49780(BSScript__Internal__VirtualMachine* logSink /* src
         pos[0] = posX;
         pos[1] = posY;
         pos[2] = posZ;
-        ExtraRefrPath_SetupTranslation((char*)refrPath, (int*)&self->data.location.x, (float*)&self->data.angle, (int*)pos, rot, arg10, arg11 * degToRad);
+        ExtraRefrPath_SetupTranslation((char*)refrPath, (int*)&self->data.location.x, (float*)&self->data.angle, (int*)pos, rot, arg10, turnDegrees * degToRad);
         int hCopy = handle;
         if (!TESObjectCELL_AddMovingRef(cell, &hCopy)) {
             logSink->PostErrorToLogger_2("Failed to setup moving reference", logChannel, 2);

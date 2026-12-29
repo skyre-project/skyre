@@ -22,8 +22,8 @@ extern "C" __declspec(thread) unsigned char api1_tls600;
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
 // address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
 // body: MUDCRAB (unmapped/support/Function_35eb90.cpp)
-extern "C" unsigned int sub_14035eb90(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* arg2 /* src: GUESS (low) */, TESObjectREFR* arg3 /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* arg5 /* src: GUESS (low) */, ScriptLocals* arg6 /* src: GUESS (low) */, double* logArg /* src: GUESS (medium) */) {
-    unsigned char flag = GetNoRumors_Condition(arg3, 0, 0, logArg);  // src: GUESS (medium)
+extern "C" unsigned int sub_14035eb90(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* arg2 /* src: GUESS (low) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* arg5 /* src: GUESS (low) */, ScriptLocals* arg6 /* src: GUESS (low) */, double* logArg /* src: GUESS (medium) */) {
+    unsigned char flag = GetNoRumors_Condition(reference, 0, 0, logArg);  // src: GUESS (medium)
     if (api1_tls600)
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetNoRumorsF, *(double*)logArg);
     return (unsigned int)(unsigned char)(flag);

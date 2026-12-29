@@ -351,13 +351,13 @@ void BSPSysArrayEmitter::LoadBinary(NiStream* stream /* src: GUESS (low) */) {
 
 // sub_140fe1be0  name: BSPSysArrayEmitter::`scalar deleting destructor'  // src: LE_MAP (??_GBSPSysArrayEmitter@@UAEPAXI@Z, matched by vtable slot 0x0 of BSPSysArrayEmitter; was: BSPSysArrayEmitter::~BSPSysArrayEmitter (src: FNV_XBOX_PDB))
 // Deleting-dtor style thunk: set vtable at +0x80, release member at +0x88, base cleanup, optional sized free (0x98).
-BSPSysArrayEmitter* BSPSysArrayEmitter::DeletingDtor(unsigned int a2) {
+BSPSysArrayEmitter* BSPSysArrayEmitter::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140fe1be0);
     try {
         this->objects = NiTArray_NiPointer_NiAVObject_NiTMallocInterface_NiPointer_NiAVObject_vftable;
         crt_NiFree((char*)this->objectsBase);
         this->Destruct();
-        if ((a2 & 1) != 0)
+        if ((freeFlags & 1) != 0)
             operator_delete_sized(this, 0x98);
     } catch (...) {
         throw;

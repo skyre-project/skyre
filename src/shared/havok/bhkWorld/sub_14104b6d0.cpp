@@ -11,27 +11,28 @@
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" unsigned char DAT_1420d18d0;
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkReferencedObject* sub_14104b6d0(bhkSerializable* self) {
     hkpWorld* r = self->GetWorld1();
-    hkpWorld* v3 = r;
+    hkpWorld* world = r;
     if (r) {
-        ahkpWorld* v5 = self->GetWorld2();
-        if (v5) {
-            bhkWorld* v6 = v5->userData;
-            if (v6) {
+        ahkpWorld* secondWorld = self->GetWorld2();
+        if (secondWorld) {
+            bhkWorld* worldObject = secondWorld->userData;
+            if (worldObject) {
                 if (bUseWorldLock_HAVOK)
-                    BSReadWriteLock_LockForRead(&v6->worldLock);
+                    BSReadWriteLock_LockForRead(&worldObject->worldLock);
             }
         }
-        hkpRigidBody* v7 = v3->fixedRigidBody;
-        if (v5) {
-            bhkWorld* v8 = v5->userData;
-            if (v8) {
+        hkpRigidBody* fixedBody = world->fixedRigidBody;
+        if (secondWorld) {
+            bhkWorld* worldRef = secondWorld->userData;
+            if (worldRef) {
                 if (bUseWorldLock_HAVOK)
-                    BSReadWriteLock_UnlockForRead(&v8->worldLock);
+                    BSReadWriteLock_UnlockForRead(&worldRef->worldLock);
             }
         }
-        return v7;
+        return fixedBody;
     }
     return r;
 }

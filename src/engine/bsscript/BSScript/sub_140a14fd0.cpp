@@ -89,6 +89,7 @@ struct RecGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint64_t* sub_140a14fd0(uint64_t* result /* src: GUESS (medium) */, TESQuest* formId /* src: GUESS (low) */, unsigned long long* self /* src: GUESS (medium) */) {
     int state = 0;
     *result = 0;
@@ -163,8 +164,8 @@ extern "C" uint64_t* sub_140a14fd0(uint64_t* result /* src: GUESS (medium) */, T
 
     if (recHandle) {
         {
-            Variant v21{(uintptr_t)resolved, 0};  // src: GUESS (medium) initial Variant payload
-            BSScript_Variable_Assign(result, &v21);
+            Variant propVariant{(uintptr_t)resolved, 0};  // src: GUESS (medium) initial Variant payload
+            BSScript_Variable_Assign(result, &propVariant);
         }
         BSScript_Variable_FromObject_90830(result, &recHandle);
     }

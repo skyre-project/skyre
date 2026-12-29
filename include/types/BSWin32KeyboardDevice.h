@@ -50,7 +50,7 @@ struct BSWin32KeyboardDevice : public BSKeyboardDevice {
     unsigned char _pad_369[0x7];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long DeletingDtor(char a2);         // sub_140d6ed70
+    SKD_METHOD long long DeletingDtor(char deleteFlags /* src: GUESS (high) */);         // sub_140d6ed70
 };
 
 static_assert(sizeof(BSWin32KeyboardDevice) == 0x370, "BSWin32KeyboardDevice layout");

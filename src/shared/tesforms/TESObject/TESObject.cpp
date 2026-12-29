@@ -262,6 +262,7 @@ void TESObject::UnClone3D(TESObjectREFR* ref /* src: GUESS (high) */) {
 }
 
 // sub_140275e10  name: TESObject::IsMarker  // src: COMMONLIB (vtable slot 0x42: virtual bool IsMarker())
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140275e10: "is this form an editor/marker object" predicate. Returns flag bit 23 of the form when that
 // is set (value 1); otherwise by form type (byte at +0x1a): 7, 0xF, 0x2F -> 1; 0x18 -> model path equals
 // "EditorMarker.NIF" (case-insensitive); 0x1F -> sub_1401eb370 returns 0; 0x22 -> vcall slot 0xf0 non-zero;
@@ -269,9 +270,9 @@ void TESObject::UnClone3D(TESObjectREFR* ref /* src: GUESS (high) */) {
 bool TESObject::IsMarker() {
     SKD_FN(140275e10);
     TESBoundObject* self = (TESBoundObject*)this;
-    bool v1 = ((self->formFlags >> 0x17) & 1) != 0;
-    if (v1)
-        return v1;
+    bool isMarkerFlag = ((self->formFlags >> 0x17) & 1) != 0;
+    if (isMarkerFlag)
+        return isMarkerFlag;
     switch (self->formType) {
     case FormType::kTextureSet:
     case FormType::kSound:
@@ -280,17 +281,17 @@ bool TESObject::IsMarker() {
     case FormType::kActivator:
         if (!_stricmp(TESModel_GetModel_eb3f0(self), "EditorMarker.NIF"))
             return true;
-        return v1;
+        return isMarkerFlag;
     case FormType::kLight:
         if (!TESModel_GetModelLength(self))
             return true;
-        return v1;
+        return isMarkerFlag;
     case FormType::kStatic:
         if (self->QIsLODLandObject())
             return true;
-        return v1;
+        return isMarkerFlag;
     default:
-        return v1;
+        return isMarkerFlag;
     }
 }
 

@@ -17,7 +17,7 @@ struct BGSGrassManager {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool AddCellGrassFromBuffer(TESObjectCELL* cellData /* src: GUESS (low) */); // sub_140207980
-    SKD_METHOD unsigned char AddCellGrassFromFile(TESObjectCELL* a2); // sub_1402081a0
+    SKD_METHOD unsigned char AddCellGrassFromFile(TESObjectCELL* targetCell /* src: GUESS (high) */); // sub_1402081a0
     SKD_METHOD void RemoveCellGrass(TESObjectCELL* arCell /* name src: FO4_PDB */); // sub_1402085e0
     SKD_METHOD void SetEnabled(char flag /* src: GUESS (medium) */); // sub_140208c20
     SKD_METHOD void UpdateGrassRadius();                // sub_140208c60

@@ -137,7 +137,7 @@ struct BSMultiIndexTriShape : public BSTriShape {
     SKD_METHOD void AddAdditionalTriList(int aiPrimitiveCount /* name src: FO4_PDB */, void* apIndexBuffer /* name src: FO4_PDB */); // sub_141575270
     SKD_METHOD void RemoveAdditionalTriList();          // sub_1415752e0
     SKD_METHOD void CloneAdditionalShaderProperty(NiObject* src /* src: GUESS (medium) */); // sub_141575320
-    SKD_METHOD void* Construct_141575020(BSTriShape* a2); // sub_141575020
+    SKD_METHOD void* Construct_141575020(BSTriShape* sourceShape /* src: GUESS (high) */); // sub_141575020
 };
 
 static_assert(sizeof(BSMultiIndexTriShape) == 0x1D8, "BSMultiIndexTriShape layout");

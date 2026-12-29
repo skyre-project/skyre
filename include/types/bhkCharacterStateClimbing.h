@@ -40,7 +40,7 @@ struct bhkCharacterStateClimbing : public bhkCharacterState {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkCharacterStateClimbing* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1410698f0
-    SKD_METHOD void Update_1410c7c20(bhkCharacterController* a2); // sub_1410c7c20
+    SKD_METHOD void Update_1410c7c20(bhkCharacterController* controller /* src: GUESS (high) */); // sub_1410c7c20
 };
 
 static_assert(sizeof(bhkCharacterStateClimbing) == 0x10, "bhkCharacterStateClimbing layout");

@@ -80,11 +80,12 @@ struct FullObj_141263680 : Base2 {
 }
 
 // sub_141263680  name: FullObj::FullObj  // src: GUESS (confidence: medium) (placement-new copy constructor wrapper; copies base subobjects, two SSO strings, and scalar fields)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141263680: copy constructor for object with base subobjects and two inline SSO strings
 void* FullObj::Construct_141263680(void* a2__p) {
     SKD_FN(141263680);
-    void* a1 = (void*)this;
-    const Opaque_141263680_a2* a2 = (const Opaque_141263680_a2*)a2__p;
-    __assume(a1 != nullptr);
-    return new (a1) FullObj_141263680(*(const FullObj_141263680*)a2);
+    void* dest = (void*)this;
+    const Opaque_141263680_a2* source = (const Opaque_141263680_a2*)a2__p;
+    __assume(dest != nullptr);
+    return new (dest) FullObj_141263680(*(const FullObj_141263680*)source);
 }

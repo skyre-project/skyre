@@ -118,7 +118,7 @@ struct OutParam {
 };
 }
 
-extern "C" bool sub_1403560e0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* scriptData /* src: GUESS (medium) */, TESObjectREFR* target /* src: GUESS (medium) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* arg5 /* src: GUESS (low) */, ScriptLocals* script /* src: GUESS (low) */, double* ctx /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
+extern "C" bool sub_1403560e0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* scriptData /* src: GUESS (medium) */, TESObjectREFR* target /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptOwner /* src: GUESS (low) */, ScriptLocals* script /* src: GUESS (low) */, double* ctx /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
     *ctx = 0;
     TESTopic* item = nullptr;  // src: GUESS (medium) parsed item form
     int flag1 = 0;  // src: GUESS (low) parsed flag
@@ -127,7 +127,7 @@ extern "C" bool sub_1403560e0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
     int flag2 = 0;  // src: GUESS (low) parsed flag
 
     // retail: ExtractArgs(a1, a2, a8, a3, a4, a5, a6, outs...) (stack slots 0..2 = a4, a5, a6; vcall3 stackarg_audit)
-    if (!Script_ParseParameters((char*)self, (char*)scriptData, offset, target, (long long)arg4, arg5, (long long)script, &item, &flag1, (long long*)&baseObj, &equipFlag, &flag2)) {
+    if (!Script_ParseParameters((char*)self, (char*)scriptData, offset, target, (long long)secondRef, scriptOwner, (long long)script, &item, &flag1, (long long*)&baseObj, &equipFlag, &flag2)) {
         return false;
     }
 

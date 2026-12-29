@@ -37,17 +37,18 @@ void** ExtraPortalRefData::Destruct() {
 }
 
 // sub_140186420  name: ExtraPortalRefData::IsNotEqual  // src: COMMONLIB (vtable slot 0x2: virtual bool IsNotEqual(const BSExtraData* a_rhs) const override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140186420: compares 2-element 32-bit arrays at +0x10 for inequality
 unsigned int ExtraPortalRefData::IsNotEqual_140186420(BSExtraData* rhs) {
     SKD_FN(140186420);
-    uint32_t* p1 = (uint32_t*)this->data;
-    uint32_t* p2 = *(uint32_t**)((char*)rhs + 0x10);
-    if (!p1) {
-        if (!p2)
+    uint32_t* lhsWords = (uint32_t*)this->data;
+    uint32_t* rhsWords = *(uint32_t**)((char*)rhs + 0x10);
+    if (!lhsWords) {
+        if (!rhsWords)
             return (unsigned int)(bool)(false);
-    } else if (p2) {
+    } else if (rhsWords) {
         for (s64 i = 0; i < 2; ++i) {
-            if (p1[i] != p2[i])
+            if (lhsWords[i] != rhsWords[i])
                 return (unsigned int)(bool)(true);
         }
         return (unsigned int)(bool)(false);

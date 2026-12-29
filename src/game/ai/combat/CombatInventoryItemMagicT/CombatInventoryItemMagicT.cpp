@@ -571,10 +571,10 @@ void* CombatInventoryItemMagicT::Clone_CombatInventoryItemStaff_CombatMagicCaste
 }
 
 // sub_14083cb80  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterScript>::CheckShouldEquip  // src: LE_MAP (by vtable slot, confidence: high: slot 0xf of CombatInventoryItem; the LE vtable of the class has the same number of slots and this function there; 26 of 26 other sourced functions in this slot have the name)
-// Returns sub_14082e880() && sub_140838340(a2, a1).
-bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterScript(CombatInventoryItemMagicT* a2) {
+// Returns sub_14082e880() && sub_140838340(magicItem, a1).
+bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterScript(CombatInventoryItemMagicT* magicItem /* src: GUESS (medium) */) {
     SKD_FN(14083cb80);
-    return CombatInventoryItemMagic_CheckShouldEquip() && CombatMagicCasterScript_CheckShouldEquip(a2, this);
+    return CombatInventoryItemMagic_CheckShouldEquip() && CombatMagicCasterScript_CheckShouldEquip(magicItem, this);
 }
 
 // sub_14083ccc0  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterScript>::CreateCaster  // src: LE_MAP (by vtable slot, confidence: high: slot 0x15 of CombatInventoryItemMagic; the LE vtable of the class has the same number of slots and this function there; 60 of 60 other sourced functions in this slot have the name)
@@ -782,9 +782,9 @@ void* CombatInventoryItemMagicT::Clone_CombatInventoryItemStaff_CombatMagicCaste
 }
 
 // sub_14083d970  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterParalyze>::CheckShouldEquip  // src: LE_MAP (by vtable slot, confidence: high: slot 0xf of CombatInventoryItem; the LE vtable of the class has the same number of slots and this function there; 26 of 26 other sourced functions in this slot have the name)
-bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterParalyze(CombatController* a2) {
+bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterParalyze(CombatController* controller /* src: GUESS (medium) */) {
     SKD_FN(14083d970);
-    return CombatInventoryItemMagic_CheckShouldEquip() && CombatMagicCasterParalyze_CheckShouldEquip(a2, this);
+    return CombatInventoryItemMagic_CheckShouldEquip() && CombatMagicCasterParalyze_CheckShouldEquip(controller, this);
 }
 
 // sub_14083da90  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterParalyze>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
@@ -920,10 +920,10 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_Comb
 }
 
 // sub_14083e2a0  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterReanimate>::CheckShouldEquip  // src: LE_MAP (by vtable slot, confidence: high: slot 0xf of CombatInventoryItem; the LE vtable of the class has the same number of slots and this function there; 26 of 26 other sourced functions in this slot have the name)
-// sub_14083e2a0: returns sub_14082e880() && sub_1408377d0(a2, a1).
-bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterReanimate(CombatController* a2) {
+// sub_14083e2a0: returns sub_14082e880() && sub_1408377d0(controller, a1).
+bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterReanimate(CombatController* controller /* src: GUESS (medium) */) {
     SKD_FN(14083e2a0);
-    return CombatInventoryItemMagic_CheckShouldEquip() && CombatMagicCasterReanimate_CheckShouldEquip(a2, this);
+    return CombatInventoryItemMagic_CheckShouldEquip() && CombatMagicCasterReanimate_CheckShouldEquip(controller, this);
 }
 
 // sub_14083e4a0  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterReanimate>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterReanimate>::CreateCaster, vtable sim 0.71)
@@ -2016,10 +2016,10 @@ void* CombatInventoryItemMagicT::Clone_CombatInventoryItemScroll_CombatMagicCast
 }
 
 // sub_140841ef0  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterInvisibility>::CheckShouldEquip  // src: LE_MAP (by vtable slot, confidence: high: slot 0xf of CombatInventoryItem; the LE vtable of the class has the same number of slots and this function there; 26 of 26 other sourced functions in this slot have the name)
-// sub_140841ef0: returns sub_14082e880() && sub_140836960(a2, a1)
-bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterInvisibility(CombatController* a2) {
+// sub_140841ef0: returns sub_14082e880() && sub_140836960(controller, a1)
+bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterInvisibility(CombatController* controller /* src: GUESS (medium) */) {
     SKD_FN(140841ef0);
-    return CombatInventoryItemMagic_CheckShouldEquip() && CombatMagicCasterInvisibility_CheckShouldEquip(a2, this);
+    return CombatInventoryItemMagic_CheckShouldEquip() && CombatMagicCasterInvisibility_CheckShouldEquip(controller, this);
 }
 
 // sub_140842010  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterInvisibility>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
@@ -3560,10 +3560,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::Clone_CombatInventoryItemS
 }
 
 // sub_1408470a0  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterRestore>::CheckShouldEquip  // src: LE_MAP (by vtable slot, confidence: high: slot 0xf of CombatInventoryItem; the LE vtable of the class has the same number of slots and this function there; 26 of 26 other sourced functions in this slot have the name)
-// sub_1408470a0: returns sub_14082e880() && sub_140834cb0(a2, a1)
-bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterRestore(CombatController* a2) {
+// sub_1408470a0: returns sub_14082e880() && sub_140834cb0(controller, a1)
+bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterRestore(CombatController* controller /* src: GUESS (medium) */) {
     SKD_FN(1408470a0);
-    return CombatInventoryItemMagic_CheckShouldEquip() && CombatMagicCasterRestore_CheckShouldEquip(a2, this);
+    return CombatInventoryItemMagic_CheckShouldEquip() && CombatMagicCasterRestore_CheckShouldEquip(controller, this);
 }
 
 namespace {
@@ -3951,11 +3951,11 @@ void* CombatInventoryItemMagicT::Clone_CombatInventoryItemStaff_CombatMagicCaste
 }
 
 // sub_140848440  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterWard>::CheckShouldEquip  // src: LE_MAP (by vtable slot, confidence: high: slot 0xf of CombatInventoryItem; the LE vtable of the class has the same number of slots and this function there; 26 of 26 other sourced functions in this slot have the name)
-// Short-circuit: sub_14082e880() && sub_1408341b0(a2, a1).
+// Short-circuit: sub_14082e880() && sub_1408341b0(controller, a1).
 // body: MUDCRAB (skyrim/ai/combat/CombatInventoryItemMagicT_848440.cpp)
-bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterWard(CombatController* a2) {
+bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterWard(CombatController* controller /* src: GUESS (medium) */) {
     SKD_FN(140848440);
-    return CombatInventoryItemMagic_CheckShouldEquip() && ((bool (*)(void*, void*))CombatMagicCasterWard_CheckShouldEquip)(a2, this);
+    return CombatInventoryItemMagic_CheckShouldEquip() && ((bool (*)(void*, void*))CombatMagicCasterWard_CheckShouldEquip)(controller, this);
 }
 
 // sub_1408484f0  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterWard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)

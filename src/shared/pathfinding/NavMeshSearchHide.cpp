@@ -206,15 +206,15 @@ struct HideFilter {
 }
 
 // sub_1404ede20  name: NavMeshSearchHide::NavMeshSearchHide  // src: LE_MAP (??0NavMeshSearchHide@@QAE@AAVPathingRequestHide@@ABV?$BSScrapArray@PBVBSNavmeshInfo@@@@ABV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-NavMeshSearchHide* NavMeshSearchHide::Construct_1404ede20(void* owner /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */) {
+NavMeshSearchHide* NavMeshSearchHide::Construct_1404ede20(void* owner /* src: GUESS (low) */, void* solutionRef /* src: GUESS (low) */, void* badNodeList /* src: GUESS (low) */) {
     SKD_FN(1404ede20);
     this->Construct();  // src: GUESS (low)
     this->currentHideRequest = owner;
     *(void**)this = NavMeshSearchHide_vftable;  // vtable pointer
     *(void**)&this->startNodeLocation = 0;
     this->startNodeLocationZ = 0;
-    *(void**)&this->badNodes = arg4;
-    *(void**)&this->highLevelSolution = arg3;
+    *(void**)&this->badNodes = badNodeList;
+    *(void**)&this->highLevelSolution = solutionRef;
     *(void**)&this->unk1E8 = 0;
     this->unk1F0 = 0;
     *(void**)&this->threatLocationX = 0;
@@ -223,6 +223,7 @@ NavMeshSearchHide* NavMeshSearchHide::Construct_1404ede20(void* owner /* src: GU
 }
 
 // sub_1404ee290  name: NavMeshSearchHide::IsGoalNode  // src: LE_MAP (?IsGoalNode@NavMeshSearchHide@@UAE_NPBV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@@Z, matched by vtable slot 0x2 of NavMeshSearchHide)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404ee290: test triangle entry of node a2 against distance, orientation, and plane
 bool NavMeshSearchHide::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
     CombatNavmeshSearchCandidate* node = (CombatNavmeshSearchCandidate*)apNode;
@@ -250,16 +251,16 @@ bool NavMeshSearchHide::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
     if (dist < ctx->unk130)
         return false;
 
-    uint16_t i1 = ((uint16_t*)tri)[1];  // src: GUESS (medium) second triangle vertex index
-    uint16_t i2 = ((uint16_t*)tri)[2];  // src: GUESS (medium) third triangle vertex index
-    uint16_t i0 = ((uint16_t*)tri)[0];  // src: GUESS (medium) first triangle vertex index
+    uint16_t cornerB = ((uint16_t*)tri)[1];  // src: GUESS (medium) second triangle vertex index
+    uint16_t cornerC = ((uint16_t*)tri)[2];  // src: GUESS (medium) third triangle vertex index
+    uint16_t cornerA = ((uint16_t*)tri)[0];  // src: GUESS (medium) first triangle vertex index
 
     OutVec3 out;  // src: GUESS (medium) barycentric/projection output
     out.xy = 0;
     out.z = 0.0f;
 
     char* verts = (char*)mesh->vertices.data;  // src: GUESS (medium) vertex array, 12 bytes per vertex
-    BSNavmeshMath_Get2DBaryCentricCoord_f8c70(verts + 12ULL * i0, verts + 12ULL * i1, verts + 12ULL * i2, ref_pt, &out);
+    BSNavmeshMath_Get2DBaryCentricCoord_f8c70(verts + 12ULL * cornerA, verts + 12ULL * cornerB, verts + 12ULL * cornerC, ref_pt, &out);
 
     float ox = *(float*)&out.xy;  // src: GUESS (medium) x component of projection
     if (ox >= 0.0f || (((*(uint32_t*)tri->unk0C >> 22) & 0xFU) == 0)) {
@@ -288,6 +289,7 @@ NavMeshSearchHide* NavMeshSearchHide::DeletingDtor(unsigned int deleteFlags /* s
 }
 
 // sub_1404eded0  name: NavMeshSearchHide::BuildNodePath  // src: LE_MAP (?BuildNodePath@NavMeshSearchHide@@QAE_NABUBSFastNavmeshTriLocation@@AAV?$BSScrapArray@UBSFastNavmeshTriLocation@@@@AAV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1404eded0 — BSNavmeshSearch search execution with BSNavmeshSearchHideFilter
 bool NavMeshSearchHide::BuildNodePath_1404eded0(void* triInfo__p, NavmeshPathResult* outRes /* src: GUESS (medium) */, Struct_1404f01e0* a4) {
     SKD_FN(1404eded0);
@@ -324,14 +326,14 @@ bool NavMeshSearchHide::BuildNodePath_1404eded0(void* triInfo__p, NavmeshPathRes
 
     unsigned short* tri = (unsigned short*)(nav->unk28 + ((size_t)triIdx << 4));  // src: GUESS (medium) triangle indices
     float* verts = (float*)nav->unk10;  // src: GUESS (medium) vertex array
-    size_t i0 = (size_t)tri[0] * 3;  // src: GUESS (low) vertex offset
-    size_t i1 = (size_t)tri[1] * 3;  // src: GUESS (low) vertex offset
-    size_t i2 = (size_t)tri[2] * 3;  // src: GUESS (low) vertex offset
+    size_t offsetA = (size_t)tri[0] * 3;  // src: GUESS (low) vertex offset
+    size_t offsetB = (size_t)tri[1] * 3;  // src: GUESS (low) vertex offset
+    size_t offsetC = (size_t)tri[2] * 3;  // src: GUESS (low) vertex offset
 
     const float third = 0.33333298563957214f;  // src: GUESS (high) 1/3 centroid factor
-    float cx = (verts[i1] + verts[i0] + verts[i2]) * third;  // src: GUESS (medium) centroid x
-    float cy = (verts[i1 + 1] + verts[i0 + 1] + verts[i2 + 1]) * third;  // src: GUESS (medium) centroid y
-    float cz = (verts[i1 + 2] + verts[i0 + 2] + verts[i2 + 2]) * third;  // src: GUESS (medium) centroid z
+    float cx = (verts[offsetB] + verts[offsetA] + verts[offsetC]) * third;  // src: GUESS (medium) centroid x
+    float cy = (verts[offsetB + 1] + verts[offsetA + 1] + verts[offsetC + 1]) * third;  // src: GUESS (medium) centroid y
+    float cz = (verts[offsetB + 2] + verts[offsetA + 2] + verts[offsetC + 2]) * third;  // src: GUESS (medium) centroid z
     localTri.pt[0] = cx;
     localTri.pt[1] = cy;
     localTri.pt[2] = cz;

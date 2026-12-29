@@ -17,10 +17,10 @@ struct Struct_14105bc70_self {
 };
 static_assert(sizeof(Struct_14105bc70_self) == 0x18, "Struct_14105bc70_self layout");
 }
-extern "C" int sub_14105bc70(Struct_14105bc70_self* self /* src: GUESS (medium) */, Opaque_14105bc70_arg1* arg1 /* src: GUESS (low) */, Opaque_14105bc70_arg2* arg2 /* src: GUESS (low) */) {
+extern "C" int sub_14105bc70(Struct_14105bc70_self* self /* src: GUESS (medium) */, Opaque_14105bc70_arg1* object /* src: GUESS (low) */, Opaque_14105bc70_arg2* context /* src: GUESS (low) */) {
     int flag = 1;  // src: GUESS (low)
     // Callback at +0x10 is invoked with &flag as an out-param; its result is added to the counter at +0x8.
-    int callResult = (((int (*)(char*, void*, void*, int*, int))self->unk10))((char*)self, arg1, arg2, &flag, 1);  // src: GUESS (medium)
+    int callResult = (((int (*)(char*, void*, void*, int*, int))self->unk10))((char*)self, object, context, &flag, 1);  // src: GUESS (medium)
     self->unk08 += callResult;
     return callResult;  // src: GUESS (low)
 }

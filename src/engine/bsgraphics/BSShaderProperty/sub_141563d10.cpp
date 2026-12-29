@@ -90,6 +90,7 @@ template <int off, class R>
 static __forceinline R VCall(Mat* m) { return ((R(*)(Mat*))m->vptr[off / 8])(m); }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" Mat* sub_141563d10(Cache* self /* src: GUESS (medium) */, Mat* m /* src: GUESS (medium) */, bool unique /* src: GUESS (medium) */, bool flag /* src: GUESS (medium) */) {
     Mat* result = 0;  // src: GUESS (medium)
     if (!g_BSMaterialManager_ctor_flag) return 0;
@@ -128,10 +129,10 @@ extern "C" Mat* sub_141563d10(Cache* self /* src: GUESS (medium) */, Mat* m /* s
                         for (;;) {
                             ++key;
                             storedKey = key;
-                            unsigned h2;  // src: GUESS (low)
-                            BSCRC32_CRC_4Bytes(&h2, key);
+                            unsigned homeHash;  // src: GUESS (low)
+                            BSCRC32_CRC_4Bytes(&homeHash, key);
                             if (!self->entries) goto create;
-                            Entry* f = &self->entries[(self->cap - 1) & h2];  // src: GUESS (low)
+                            Entry* f = &self->entries[(self->cap - 1) & homeHash];  // src: GUESS (low)
                             if (!f->next) goto create;
                             while ((unsigned)f->key != key) {
                                 f = f->next;

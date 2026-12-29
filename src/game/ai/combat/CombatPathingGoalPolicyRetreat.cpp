@@ -44,18 +44,20 @@ int CombatPathingGoalPolicyRetreat::GetClassType() {
 }
 
 // sub_1408ee630  name: CombatPathingGoalPolicyRetreat::IsGoal  // src: LE_MAP (?IsGoal@CombatPathingGoalPolicyRetreat@@QAE_NABUBSFastNavmeshTriLocation@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408ee630: sphere vs point distance-squared check (distSq >= r^2)
-bool CombatPathingGoalPolicyRetreat::IsGoal(const float* a2) {
+bool CombatPathingGoalPolicyRetreat::IsGoal(const float* candidate /* src: GUESS (medium) */) {
     SKD_FN(1408ee630);
-    const float* a1 = (const float*)this;
-    float dx = a1[0] - a2[4];
-    float dy = a1[1] - a2[5];
-    float dz = a1[2] - a2[6];
-    float r = a1[3];
+    const float* sphere = (const float*)this;
+    float dx = sphere[0] - candidate[4];
+    float dy = sphere[1] - candidate[5];
+    float dz = sphere[2] - candidate[6];
+    float r = sphere[3];
     return (dy * dy + dx * dx + dz * dz) >= (r * r);
 }
 
 // sub_1408ee680  name: CombatPathingGoalPolicyRetreat::GetHeuristic  // src: LE_MAP (?GetHeuristic@CombatPathingGoalPolicyRetreat@@QAEMABUBSFastNavmeshTriLocation@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408ee680: sphere test for a combat search -- a1 = {center x, y, z, radius}, a2 = candidate (position at
 // +0x10): returns radius - distance when the point is inside the sphere (dist^2 < radius^2), else 0.
 // Retail: subss / mulss in the order x (a2+0x10 - a1), z (a2+0x18 - a1+8), y (a2+0x14 - a1+4); sum = (y^2 + x^2) + z^2;
@@ -66,10 +68,10 @@ float CombatPathingGoalPolicyRetreat::GetHeuristic(const float* candidate /* src
     float dx = candidate[4] - sphere[0];  // src: GUESS (medium)
     float dz = candidate[6] - sphere[2];  // src: GUESS (medium)
     float dy = candidate[5] - sphere[1];  // src: GUESS (medium)
-    float d2 = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (medium)
+    float distSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (medium)
     float r = sphere[3];  // src: GUESS (medium)
-    if (d2 < r * r)
-        return r - _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(d2)));
+    if (distSq < r * r)
+        return r - _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
     return 0.0f;
 }
 

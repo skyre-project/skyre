@@ -130,18 +130,19 @@ void Scaleform__Render__Text__Highlighter::Add(GFxTextHighlightDesc* range /* sr
 }
 
 // sub_140e77090  name: Scaleform::Render::Text::Highlighter::HasUnderlineHighlight  // src: FO4_PDB (Scaleform::Render::Text::Highlighter::HasUnderlineHighlight, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.853), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e77090: checks and caches whether any element in the array at [rcx] has low 3 bits of byte +0x38 set
 bool Scaleform__Render__Text__Highlighter::HasUnderlineHighlight() {
     SKD_FN(140e77090);
-    Struct_140e77090* a1 = (Struct_140e77090*)this;
-    uint8_t state = a1->unk31;
+    Struct_140e77090* highlighter = (Struct_140e77090*)this;
+    uint8_t state = highlighter->unk31;
     if (!state) {
-        uint64_t count = a1->unk08;
+        uint64_t count = highlighter->unk08;
         size_t idx = 0;
-        a1->unk31 = 0xFF;
+        highlighter->unk31 = 0xFF;
         state = 0xFF;
         if (count) {
-            uint8_t* ptr = (uint8_t*)((uintptr_t)a1->unk00 + 0x38);
+            uint8_t* ptr = (uint8_t*)((uintptr_t)highlighter->unk00 + 0x38);
             while ((*ptr & 7) == 0) {
                 ++idx;
                 ptr += 0x40;
@@ -150,7 +151,7 @@ bool Scaleform__Render__Text__Highlighter::HasUnderlineHighlight() {
                     return state == 1;
                 }
             }
-            a1->unk31 = 1;
+            highlighter->unk31 = 1;
             state = 1;
         }
     }

@@ -135,6 +135,7 @@ struct Bar : Mid {
 }
 
 // sub_1415e6cf0  name: UI_bottomBar::UI_bottomBar  // src: GUESS (confidence: high) (ctor sets UI_bottomBar vtable and builds child sizers)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1415e6cf0 -- UI_bottomBar constructor (UI element, parent = arg).  Calls the UI base ctor
 // (sub_1415e7a50 with the unit rect {0,0,1,1}), sets flags/vtable, builds the BSTArray<UI*>
 // member at +0x78 (data block ctor sub_140ce0cb0 + size block ctor sub_140ce0970), allocates an
@@ -145,7 +146,7 @@ struct Bar : Mid {
 UI_bottomBar* UI_bottomBar::Construct(void* parent /* src: GUESS (medium) (UI parent passed to base ctor) */) {
     SKD_FN(1415e6cf0);
     UI_bottomBar* self /* src: GUESS (high) (object the ctor constructs in place) */ = this;  // src: GUESS (confidence: low) (read off the code: self -> UI_bottomBar)
-    const float r0[4] = {0.f, 0.f, 1.f, 1.f};  // src: GUESS (low) (unit rect for base ctor)
-    new (self) Bar(parent, r0);
+    const float fullRect[4] = {0.f, 0.f, 1.f, 1.f};  // src: GUESS (low) (unit rect for base ctor)
+    new (self) Bar(parent, fullRect);
     return self;
 }

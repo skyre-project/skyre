@@ -5,6 +5,6 @@
 
 extern "C" MovementHandlerAgentStairsHelper* MovementHandlerAgentStairsHelper_delete_a68e0(void* a1, char a2);  // 1407a68e0
 
-extern "C" MovementHandlerAgentStairsHelper* sub_1407a68cc(IMovementHandlerAgent* a1, char a2) {
-    return MovementHandlerAgentStairsHelper_delete_a68e0((char*)a1 - 0x18, a2);
+extern "C" MovementHandlerAgentStairsHelper* sub_1407a68cc(IMovementHandlerAgent* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return MovementHandlerAgentStairsHelper_delete_a68e0((char*)subobject - 0x18, deleteFlags);
 }

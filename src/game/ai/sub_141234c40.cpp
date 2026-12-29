@@ -85,6 +85,7 @@ __forceinline float call_14120e4a0(char* a) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_141234c40(
     void* owner /* src: GUESS (medium) */,
     IMovementSelectIdle* selector /* src: GUESS (medium) */,
@@ -138,24 +139,24 @@ extern "C" bool sub_141234c40(
             float distSq = (dx * dx + dy * dy) + dz * dz;
             float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
 
-            M3 m3;
-            Vec3 v40;
-            Vec3 v30;
+            M3 rotationMatrix;
+            Vec3 pathPoint;
+            Vec3 pathTangent;
 
             if (dist <= ctx.a6 &&
-                (MovementUtils_ComputeRotationFromEulerAngles(ctx.rot[2], ctx.rot[0], ctx.rot[1], &m3),
-                 *(uint64_t*)& v40.x = 0, v40.z = 0.0f,
-                 *(uint64_t*)& v30.x = 0, v30.z = 0.0f,
-                 ((bool (*)(void*, float, Vec3*, Vec3*))(*(const IMovementQueryPathFollowing_vtbl**)ctx.a3)->FindPointOnPath)(ctx.a3, dist, &v40, &v30))) {
+                (MovementUtils_ComputeRotationFromEulerAngles(ctx.rot[2], ctx.rot[0], ctx.rot[1], &rotationMatrix),
+                 *(uint64_t*)& pathPoint.x = 0, pathPoint.z = 0.0f,
+                 *(uint64_t*)& pathTangent.x = 0, pathTangent.z = 0.0f,
+                 ((bool (*)(void*, float, Vec3*, Vec3*))(*(const IMovementQueryPathFollowing_vtbl**)ctx.a3)->FindPointOnPath)(ctx.a3, dist, &pathPoint, &pathTangent))) {
                 float yaw = ctx.rot[2];
-                float vy = v30.y;
-                float vx = v30.x;
+                float vy = pathTangent.y;
+                float vx = pathTangent.x;
                 if ((vy * vy + vx * vx) > kFloat_0p01) {
-                    yaw = call_14120e4a0((char*)&v30);
-                    vy = v30.y;
-                    vx = v30.x;
+                    yaw = call_14120e4a0((char*)&pathTangent);
+                    vy = pathTangent.y;
+                    vx = pathTangent.x;
                 }
-                float vz = v30.z;
+                float vz = pathTangent.z;
                 float vlenSq = (vy * vy + vx * vx) + vz * vz;
                 float vlen = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(vlenSq)));
 
@@ -172,16 +173,16 @@ extern "C" bool sub_141234c40(
                 }
 
                 float step = ctx.a4;  // src: GUESS (low)
-                v30.x = nx * step;
-                v30.y = ny * step;
-                v30.z = nz * step;
-                v40.z = ctx.pos[2];
+                pathTangent.x = nx * step;
+                pathTangent.y = ny * step;
+                pathTangent.z = nz * step;
+                pathPoint.z = ctx.pos[2];
 
-                Rot4 r4;
-                r4.xy = 0;
-                r4.z = yaw;
+                Rot4 idleRotation;
+                idleRotation.xy = 0;
+                idleRotation.z = yaw;
 
-                sub_141218a40(outResult, outVec, &v40, &r4, &v30, NiPoint3_ZERO);
+                sub_141218a40(outResult, outVec, &pathPoint, &idleRotation, &pathTangent, NiPoint3_ZERO);
                 res = true;
             } else {
                 selector->FlushIdle();

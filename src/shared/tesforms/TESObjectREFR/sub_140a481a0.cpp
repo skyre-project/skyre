@@ -34,19 +34,20 @@ struct Ref {
 };
 }
 
-extern "C" unsigned char sub_140a481a0(BSScript__Internal__VirtualMachine* self, unsigned a2, TESObjectREFR* a3, TESObjectREFR* a4) {
-    unsigned char v8 = 0;
-    Ref v14;
-    Ref v15;
-    if (!((unsigned char (*)(void*, void*))(*(const IAnimationGraphManagerHolder_vtbl**)(&(*(clib::BSTArray<uint32_t>*)(&static_cast<IAnimationGraphManagerHolder&>(*a3)))))->GetAnimationGraphManagerImpl)(&(*(clib::BSTArray<uint32_t>*)(&static_cast<IAnimationGraphManagerHolder&>(*a3))), &v14.p)) {  // class: GUESS (confidence: medium) (read, not recorded)
-        SkyrimScript_LogFormError(a3, str_CannotRemoveDependentObjectFromAnUnanimated, self, a2, 2);
-    } else if (!a4) {
-        self->PostErrorToLogger_2(str_CannotRemoveNoneObjectFromBeingDependent, a2, 2);
-    } else if (!((unsigned char (*)(void*, void*))(*(const IAnimationGraphManagerHolder_vtbl**)(&(*(clib::BSTArray<uint32_t>*)(&static_cast<IAnimationGraphManagerHolder&>(*a4)))))->GetAnimationGraphManagerImpl)(&(*(clib::BSTArray<uint32_t>*)(&static_cast<IAnimationGraphManagerHolder&>(*a4))), &v15.p)) {  // class: GUESS (confidence: medium) (read, not recorded)
-        SkyrimScript_LogFormError(a4, str_CannotRemoveUnanimatedObjectFromBeing, self, a2, 2);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned char sub_140a481a0(BSScript__Internal__VirtualMachine* self, unsigned stackId /* src: GUESS (medium) */, TESObjectREFR* primaryTarget /* src: GUESS (medium) */, TESObjectREFR* secondaryTarget /* src: GUESS (medium) */) {
+    unsigned char outcome = 0;
+    Ref primaryPool;
+    Ref secondaryPool;
+    if (!((unsigned char (*)(void*, void*))(*(const IAnimationGraphManagerHolder_vtbl**)(&(*(clib::BSTArray<uint32_t>*)(&static_cast<IAnimationGraphManagerHolder&>(*primaryTarget)))))->GetAnimationGraphManagerImpl)(&(*(clib::BSTArray<uint32_t>*)(&static_cast<IAnimationGraphManagerHolder&>(*primaryTarget))), &primaryPool.p)) {  // class: GUESS (confidence: medium) (read, not recorded)
+        SkyrimScript_LogFormError(primaryTarget, str_CannotRemoveDependentObjectFromAnUnanimated, self, stackId, 2);
+    } else if (!secondaryTarget) {
+        self->PostErrorToLogger_2(str_CannotRemoveNoneObjectFromBeingDependent, stackId, 2);
+    } else if (!((unsigned char (*)(void*, void*))(*(const IAnimationGraphManagerHolder_vtbl**)(&(*(clib::BSTArray<uint32_t>*)(&static_cast<IAnimationGraphManagerHolder&>(*secondaryTarget)))))->GetAnimationGraphManagerImpl)(&(*(clib::BSTArray<uint32_t>*)(&static_cast<IAnimationGraphManagerHolder&>(*secondaryTarget))), &secondaryPool.p)) {  // class: GUESS (confidence: medium) (read, not recorded)
+        SkyrimScript_LogFormError(secondaryTarget, str_CannotRemoveUnanimatedObjectFromBeing, self, stackId, 2);
     } else {
-        v8 = ((unsigned char (*)(char*, char*))BSAnimationGraphManager_RemoveDependentManager_c0fb0)((char*)v14.p, (char*)&v15.p);
-        ExtraDataList_RemoveScriptedAnimDependentRefr((BaseExtraList*)(&(*(clib::BSTArray<uint32_t>*)(&a3->loadedData)).capacity), a4);
+        outcome = ((unsigned char (*)(char*, char*))BSAnimationGraphManager_RemoveDependentManager_c0fb0)((char*)primaryPool.p, (char*)&secondaryPool.p);
+        ExtraDataList_RemoveScriptedAnimDependentRefr((BaseExtraList*)(&(*(clib::BSTArray<uint32_t>*)(&primaryTarget->loadedData)).capacity), secondaryTarget);
     }
-    return v8;
+    return outcome;
 }

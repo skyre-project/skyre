@@ -2053,19 +2053,20 @@ DialogueResponseNode* MenuTopicManager::GetSelectedResponseValue() {
 }
 
 // sub_1405f1250  name: MenuTopicManager::IsTargetReferenced  // src: GUESS (confidence: low) (returns true if target matches slots +0x30/+0x70/+0x78 or the nested list; owner class unknown)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405f1250: checks whether target pointer is referenced by slots +0x30/+0x70/+0x78 or nested list at +0x20
 bool MenuTopicManager::IsTargetReferenced(TESQuest* target) {
     SKD_FN(1405f1250);
     Owner* self = (Owner*)this;
-    SlotWrapper* s30 = self->slot30;
-    bool notFound = (!s30 || !s30->sub || s30->sub->target != (void*)target);
+    SlotWrapper* primarySlot = self->slot30;
+    bool notFound = (!primarySlot || !primarySlot->sub || primarySlot->sub->target != (void*)target);
 
-    SlotWrapper* s70 = self->slot70;
-    SlotSub* sub70 = s70 ? s70->sub : nullptr;
+    SlotWrapper* secondarySlot = self->slot70;
+    SlotSub* sub70 = secondarySlot ? secondarySlot->sub : nullptr;
     notFound = notFound && (!sub70 || sub70->target != (void*)target);
 
-    SlotWrapper* s78 = self->slot78;
-    SlotSub* sub78 = s78 ? s78->sub : nullptr;
+    SlotWrapper* tertiarySlot = self->slot78;
+    SlotSub* sub78 = tertiarySlot ? tertiarySlot->sub : nullptr;
     if (notFound && (!sub78 || sub78->target != (void*)target)) {
         OuterNode* outer = &self->outerList;
         notFound = true;

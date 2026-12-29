@@ -2450,10 +2450,10 @@ long long TESObjectCELL::PickRandomTeleportDoorInSpace(TESForm* self, void* filt
 }
 
 // sub_1402c2730  name: TESObjectCELL::AssignPersistentRefsToCell  // src: LE_MAP (?AssignPersistentRefsToCell@TESObjectCELL@@QAEXPAV1@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-void TESObjectCELL::AssignPersistentRefsToCell(TESObjectCELL* a2) {
+void TESObjectCELL::AssignPersistentRefsToCell(TESObjectCELL* targetCell /* src: GUESS (medium) */) {
     SKD_FN(1402c2730);
     TESForm* self = (TESForm*)this;
-    TESObjectCELL* cell = a2;  // src: GUESS (medium)
+    TESObjectCELL* cell = targetCell;  // src: GUESS (medium)
     if ((self->formFlags & 0x400) == 0)
         return;
     Struct_1402c2730_spin* spin = (Struct_1402c2730_spin*)((Struct_1402c2730_this*)self)->unk120;  // src: GUESS (medium)

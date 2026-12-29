@@ -83,6 +83,7 @@ struct H24_26 {
 };
 static_assert(sizeof(H24_26) == 0x18, "BSTArray");
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140bebe90(Struct_140bebe90_self* self, s64* ownerSrc /* src: GUESS (medium) */) {
     SpinG lk1(self->unk18);  // src: GUESS (low)
     long long oldOwner = (long long)self->unk28;  // src: GUESS (medium)
@@ -98,30 +99,30 @@ extern "C" void sub_140bebe90(Struct_140bebe90_self* self, s64* ownerSrc /* src:
         if (oldOwner) {
             unsigned cap = self->unk08;  // src: GUESS (medium)
             H24_26 tarr;  // src: GUESS (medium)
-            H24& t24 = tarr.al;  // src: GUESS (medium)
-            H26& t26 = tarr.sz;  // src: GUESS (medium)
+            H24& oldItems = tarr.al;  // src: GUESS (medium)
+            H26& tempCount = tarr.sz;  // src: GUESS (medium)
             struct {
                 void* vt;
                 void* arr;
             } fn;  // src: GUESS (low)
             fn.vt = vtbl_1417e16e8;
-            fn.arr = &t24;
-            BSTArrayBase_InitialReserve(&t26, &fn, cap, 0x10);
+            fn.arr = &oldItems;
+            BSTArrayBase_InitialReserve(&tempCount, &fn, cap, 0x10);
             unsigned savedSize = self->unk10;  // src: GUESS (medium)
-            self->unk10 = t26.size;
-            t26.size = savedSize;
+            self->unk10 = tempCount.size;
+            tempCount.size = savedSize;
             int savedCap = self->unk08;  // src: GUESS (medium)
-            self->unk08 = t24.cap;
-            t24.cap = savedCap;
+            self->unk08 = oldItems.cap;
+            oldItems.cap = savedCap;
             long long savedData = (long long)self->unk00;  // src: GUESS (medium)
-            *(long long*)&self->unk00 = t24.data;
-            t24.data = savedData;
+            *(long long*)&self->unk00 = oldItems.data;
+            oldItems.data = savedData;
             // re-resolve each entry through the new owner, then copy it into the rebuilt slot
-            for (unsigned i = 0; i < t26.size; ++i) {  // src: GUESS (low)
+            for (unsigned i = 0; i < tempCount.size; ++i) {  // src: GUESS (low)
                 BShkbAnimationGraph* owner = (BShkbAnimationGraph*)self->unk28;  // src: GUESS (low)
                 long long resolved = 0;  // src: GUESS (low)
-                if (*BShkbAnimationGraph_GetClassID(owner) == BShkbAnimationGraph_GraphTypeName) resolved = (long long)owner->GetVariableSlot((long long*)((Struct_140bebe90_data_el*)t24.data)[(unsigned long long)i].unk00);
-                Struct_140bebe90_data_el* oldData = (Struct_140bebe90_data_el*)t24.data;  // src: GUESS (low)
+                if (*BShkbAnimationGraph_GetClassID(owner) == BShkbAnimationGraph_GraphTypeName) resolved = (long long)owner->GetVariableSlot((long long*)((Struct_140bebe90_data_el*)oldItems.data)[(unsigned long long)i].unk00);
+                Struct_140bebe90_data_el* oldData = (Struct_140bebe90_data_el*)oldItems.data;  // src: GUESS (low)
                 struct {
                     void* vt;
                     void* arr;
@@ -135,11 +136,11 @@ extern "C" void sub_140bebe90(Struct_140bebe90_self* self, s64* ownerSrc /* src:
                     dst->unk08 = resolved;
                 }
             }
-            char* elem = (char*)t24.data;  // src: GUESS (medium)
+            char* elem = (char*)oldItems.data;  // src: GUESS (medium)
             if (elem) {
-                for (u64 n = t26.size; n; --n, elem += 0x10) BSFixedString_Release(elem);  // src: GUESS (low)
-                BSTArrayHeapAllocator_Deallocate(&t24);
-                t26.size = 0;
+                for (u64 n = tempCount.size; n; --n, elem += 0x10) BSFixedString_Release(elem);  // src: GUESS (low)
+                BSTArrayHeapAllocator_Deallocate(&oldItems);
+                tempCount.size = 0;
             }
         }
     } else {

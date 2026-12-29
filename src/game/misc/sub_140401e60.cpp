@@ -181,6 +181,7 @@ struct OutTransform {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140401e60(LoadedAreaBound* self /* src: GUESS (low) */, bhkRigidBody* refObj /* src: GUESS (medium) */, ArrData* outList /* src: GUESS (medium) */) {
     if (!refObj)
         return;
@@ -199,46 +200,46 @@ extern "C" void sub_140401e60(LoadedAreaBound* self /* src: GUESS (low) */, bhkR
     refObj->GetTransform((char*)mat);
 
     OutTransform tr;
-    __m128 r0 = mat[0];
-    tr.m[0] = _mm_cvtss_f32(r0);
-    tr.m[3] = _mm_cvtss_f32(_mm_shuffle_ps(r0, r0, 0x55));
-    tr.m[6] = _mm_cvtss_f32(_mm_shuffle_ps(r0, r0, 0xaa));
+    __m128 rowX = mat[0];
+    tr.m[0] = _mm_cvtss_f32(rowX);
+    tr.m[3] = _mm_cvtss_f32(_mm_shuffle_ps(rowX, rowX, 0x55));
+    tr.m[6] = _mm_cvtss_f32(_mm_shuffle_ps(rowX, rowX, 0xaa));
 
-    __m128 r1 = mat[1];
-    tr.m[1] = _mm_cvtss_f32(r1);
-    tr.m[4] = _mm_cvtss_f32(_mm_shuffle_ps(r1, r1, 0x55));
-    tr.m[7] = _mm_cvtss_f32(_mm_shuffle_ps(r1, r1, 0xaa));
+    __m128 rowY = mat[1];
+    tr.m[1] = _mm_cvtss_f32(rowY);
+    tr.m[4] = _mm_cvtss_f32(_mm_shuffle_ps(rowY, rowY, 0x55));
+    tr.m[7] = _mm_cvtss_f32(_mm_shuffle_ps(rowY, rowY, 0xaa));
 
-    __m128 r2 = mat[2];
-    __m128 r2_x = _mm_shuffle_ps(r2, r2, 0x00);
-    __m128 r2_y = _mm_shuffle_ps(r2, r2, 0x55);
-    __m128 r2_z = _mm_shuffle_ps(r2, r2, 0xaa);
+    __m128 rowZ = mat[2];
+    __m128 r2_x = _mm_shuffle_ps(rowZ, rowZ, 0x00);
+    __m128 r2_y = _mm_shuffle_ps(rowZ, rowZ, 0x55);
+    __m128 r2_z = _mm_shuffle_ps(rowZ, rowZ, 0xaa);
     tr.m[2] = _mm_cvtss_f32(r2_x);
     tr.m[5] = _mm_cvtss_f32(r2_y);
     tr.m[8] = _mm_cvtss_f32(r2_z);
 
-    __m128 r3 = mat[3];
+    __m128 rowTrans = mat[3];
     float scaleToGame = kFloat_69p99125;
-    float p0 = _mm_cvtss_f32(r3) * scaleToGame;
-    tr.pos[0] = p0;
-    float p1 = _mm_cvtss_f32(_mm_shuffle_ps(r3, r3, 0x55)) * scaleToGame;
-    tr.pos[1] = p1;
-    float p2 = _mm_cvtss_f32(_mm_shuffle_ps(r3, r3, 0xaa)) * scaleToGame;
-    tr.pos[2] = p2;
+    float posX = _mm_cvtss_f32(rowTrans) * scaleToGame;
+    tr.pos[0] = posX;
+    float posY = _mm_cvtss_f32(_mm_shuffle_ps(rowTrans, rowTrans, 0x55)) * scaleToGame;
+    tr.pos[1] = posY;
+    float posZ = _mm_cvtss_f32(_mm_shuffle_ps(rowTrans, rowTrans, 0xaa)) * scaleToGame;
+    tr.pos[2] = posZ;
 
     LoadedAreaBound_FindWarpLocation(self, obj66, tr.pos, posOut);
 
     bool flag = false;
-    float diffZ = posOut[2] - p2;
-    float diffY = posOut[1] - p1;
-    float diffX = posOut[0] - p0;
+    float diffZ = posOut[2] - posZ;
+    float diffY = posOut[1] - posY;
+    float diffX = posOut[0] - posX;
 
     Opaque_140401e60_hkpObj* hkpObj = (Opaque_140401e60_hkpObj*)*(char**)&refObj->referencedObject;
     ahkpWorld* owner = (ahkpWorld*)((bhkSerializable*)refObj)->GetWorld1();
 
     {
-        char* w0 = owner ? (char*)owner->userData : nullptr;
-        WorldLockGuard lock1(w0);
+        char* worldLockObj = owner ? (char*)owner->userData : nullptr;
+        WorldLockGuard lock1(worldLockObj);
         for (int i = 0; i < (int)hkpEntity_getNumConstraints((char*)hkpObj); ++i) {
             if (flag)
                 break;
@@ -313,16 +314,16 @@ extern "C" void sub_140401e60(LoadedAreaBound* self /* src: GUESS (low) */, bhkR
             TESObjectREFR* obj = (TESObjectREFR*)obj66;
             unsigned int outSlot[2];
             unsigned int val = *target->GetCollisionFilter(outSlot);
-            BSFadeNode* arg2 = (BSFadeNode*)(((long long (*)(char*))(*(TESObjectREFR_vtbl**)obj)->Get3D2)((char*)obj));
-            bhkRagdollPenetrationUtil_Initialize((long long)refG.p, arg2, val);
+            BSFadeNode* fadeNode = (BSFadeNode*)(((long long (*)(char*))(*(TESObjectREFR_vtbl**)obj)->Get3D2)((char*)obj));
+            bhkRagdollPenetrationUtil_Initialize((long long)refG.p, fadeNode, val);
         }
     } else {
         alignas(16) float boundsInfo[8];  // two hkVector4 (16-byte aligned as in retail)
         sub_141058c70(refObj, boundsInfo);
-        __m128 v1 = _mm_set_ss(boundsInfo[2] * scaleToGame);
-        v1 = _mm_and_ps(v1, kMask_AllA);
-        float v0 = boundsInfo[6] * scaleToGame;
-        posOut[2] = posOut[2] + (_mm_cvtss_f32(v1) + v0);
+        __m128 extentZ = _mm_set_ss(boundsInfo[2] * scaleToGame);
+        extentZ = _mm_and_ps(extentZ, kMask_AllA);
+        float extentOffset = boundsInfo[6] * scaleToGame;
+        posOut[2] = posOut[2] + (_mm_cvtss_f32(extentZ) + extentOffset);
 
         float scaleToHavok = kFloat_0p0142875;
         float newPos[4];

@@ -150,6 +150,7 @@ struct OutBuf {
 }
 
 // sub_140790c30  name: ActorMover::RequestRotateActor  // src: LE_MAP (?RequestRotateActor@ActorMover@@QAE_NMM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140790c30: checks actor angle delta and enqueues a 0x100-byte turn action if beyond threshold
 bool ActorMover::RequestRotateActor(float targetHeading /* src: GUESS (medium) */, float threshold /* src: GUESS (medium) */) {
     SKD_FN(140790c30);
@@ -172,13 +173,13 @@ bool ActorMover::RequestRotateActor(float targetHeading /* src: GUESS (medium) *
     SmartPtr<ActionObj> actionGuard(action);  // src: GUESS (medium)
 
     {
-        TempRec tr1(Pathing_pInstance, (char*)this->actor);  // src: GUESS (low)
-        BSPathingLocation_assign(&action->rec1, &tr1.r);
+        TempRec startTemp(Pathing_pInstance, (char*)this->actor);  // src: GUESS (low)
+        BSPathingLocation_assign(&action->rec1, &startTemp.r);
     }
     {
-        TempRec tr2(Pathing_pInstance, (char*)this->actor);  // src: GUESS (low)
+        TempRec endTemp(Pathing_pInstance, (char*)this->actor);  // src: GUESS (low)
         char saved = *((char*)((Struct_140790c30_action*)action)->unk83);  // src: GUESS (low)
-        BSPathingLocation_assign(&action->rec2, &tr2.r);
+        BSPathingLocation_assign(&action->rec2, &endTemp.r);
         *((char*)((Struct_140790c30_action*)action)->unk83) = saved;
     }
 
@@ -210,11 +211,11 @@ bool ActorMover::RequestRotateActor(float targetHeading /* src: GUESS (medium) *
 
 // sub_1407925d0  name: ActorMover::BuildRequest  // src: LE_MAP (?BuildRequest@ActorMover@@SAXPAVActor@@ABV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@ABVNiPoint3@@PAVTESObjectCELL@@PAVTESWorldSpace@@MPAVBSPathingAvoidNodeArray@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // static
-void ActorMover::BuildRequest(Actor* self, char** req /* src: GUESS (medium) */, void* arg3 /* src: GUESS (low) */, TESObjectCELL* arg4 /* src: GUESS (low) */, void* arg5 /* src: GUESS (low) */, float tolerance /* src: GUESS (medium) */, void* trav__p__p) {
+void ActorMover::BuildRequest(Actor* self, char** req /* src: GUESS (medium) */, void* position /* src: GUESS (low) */, TESObjectCELL* cell /* src: GUESS (low) */, void* worldSpace /* src: GUESS (low) */, float tolerance /* src: GUESS (medium) */, void* trav__p__p) {
     SKD_FN(1407925d0);
     Opaque_1407925d0_trav__p* trav__p = (Opaque_1407925d0_trav__p*)trav__p__p;
     Traversal* trav /* src: GUESS (medium) */ = (Traversal*)trav__p;
     OutBuf buf;  // src: GUESS (medium) // result buffer, released by destructor
-    (*(Pathing**)&Pathing_pInstance)->MakePathingLocation(buf.d, arg3, arg4, (TESWorldSpace*)arg5);
+    (*(Pathing**)&Pathing_pInstance)->MakePathingLocation(buf.d, position, cell, (TESWorldSpace*)worldSpace);
     ActorMover::BuildRequest(self, req, (Struct_1411b6f20*)buf.d, tolerance, (Opaque_140792650_trav__p*)trav);
 }

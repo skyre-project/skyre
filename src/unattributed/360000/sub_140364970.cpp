@@ -16,10 +16,10 @@ static_assert(sizeof(Struct_140364970_obj) == 0x38, "Struct_140364970_obj layout
 }
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 
-extern "C" char sub_140364970(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* arg3 /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unused7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
+extern "C" char sub_140364970(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unused7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
     Struct_140364970_obj* obj = 0;  // src: GUESS (medium)
     unsigned flagValue = 0;  // src: GUESS (medium)
-    char parsed = Script_ParseParameters((char*)self, (char*)data, off, arg3, (long long)arg4, script, (long long)ctx, &obj, &flagValue);  // src: GUESS (medium)
+    char parsed = Script_ParseParameters((char*)self, (char*)data, off, reference, (long long)secondRef, script, (long long)ctx, &obj, &flagValue);  // src: GUESS (medium)
     if (parsed) {
         if (obj) {
             // Flag set clears bit0 of obj+0x32; flag clear sets it.

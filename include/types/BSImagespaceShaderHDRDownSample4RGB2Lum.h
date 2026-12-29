@@ -52,7 +52,7 @@ struct BSImagespaceShaderHDRDownSample4RGB2Lum : public BSImagespaceShader {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderHDRDownSample4RGB2Lum* Construct();           // sub_1414fb570
     SKD_METHOD BSImagespaceShaderHDRDownSample4RGB2Lum* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_1415085d0
-    SKD_METHOD void** GetShaderMacros_14150a3b0(void** a2); // sub_14150a3b0
+    SKD_METHOD void** GetShaderMacros_14150a3b0(void** macroTable /* src: GUESS (high) */); // sub_14150a3b0
 };
 
 static_assert(sizeof(BSImagespaceShaderHDRDownSample4RGB2Lum) == 0x1A8, "BSImagespaceShaderHDRDownSample4RGB2Lum layout");

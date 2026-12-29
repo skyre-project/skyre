@@ -15,8 +15,8 @@ extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1431dfb70[];
 
-extern "C" char sub_14036a3a0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* unused2 /* src: GUESS (low) */, TESObjectREFR* arg3 /* src: GUESS (medium) */, TESObjectREFR* unused4 /* src: GUESS (low) */, Script* unused5 /* src: GUESS (low) */, ScriptLocals* unused6 /* src: GUESS (low) */, double* value /* src: GUESS (medium) */) {
-    Script_IsProtectedConditionFunction((char*)arg3, 0, 0, (char*)value);
+extern "C" char sub_14036a3a0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* unused2 /* src: GUESS (low) */, TESObjectREFR* reference /* src: GUESS (medium) */, TESObjectREFR* unused4 /* src: GUESS (low) */, Script* unused5 /* src: GUESS (low) */, ScriptLocals* unused6 /* src: GUESS (low) */, double* value /* src: GUESS (medium) */) {
+    Script_IsProtectedConditionFunction((char*)reference, 0, 0, (char*)value);
     // per-thread block indexed by a global TLS slot
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
     // flag at +0x600 in the TLS block gates the log line

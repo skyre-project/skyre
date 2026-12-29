@@ -40,16 +40,17 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void* crt_Tree_Insert_nohint(void* g, void* out, bool flags, void* str, void* obj);  // 14058e5b0
 
-extern "C" long long sub_14058c8b0(Struct_140588720* a1) {
-    Struct_140588720* const self_ = a1;
-    struct alignas(8) v13_frame {  // frame_fix: retail frame object v13 (v13), class 20
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" long long sub_14058c8b0(Struct_140588720* item /* src: GUESS (low) */) {
+    Struct_140588720* const self_ = item;
+    struct alignas(8) v13_frame {  // frame_fix: retail frame object outSlot (outSlot), class 20
         char v13;  // 00
         unsigned char _pad_1[0xF];
     } v13_ff;
     typedef char v13_ff_t;
-    v13_ff_t& v13 = v13_ff.v13;
+    v13_ff_t& outSlot = v13_ff.v13;
     // splitlocal_fix: retail stack record rsp+0x48..0x50 {v14 +0x0, v15 +0x4} as ONE object (were separate locals)
-    // ONE 0x28 record (retail rsp0-0x40): v14/v15 (+0x0), BSString v16/v17 (+0x8), BSString Src/v19 (+0x18);
+    // ONE 0x28 record (retail rsp0-0x40): v14/v15 (+0x0), BSString keyBuffer/keyLength (+0x8), BSString Src/srcTail (+0x18);
     // sub_1405869a0 / sub_14125ad10 use the whole record
     struct {
         int v14, v15;
@@ -61,57 +62,57 @@ extern "C" long long sub_14058c8b0(Struct_140588720* a1) {
         alignas(8) unsigned char src[0x10];
     } keyRec;  // src: GUESS (medium) (lookup key record)
     static_assert(sizeof(keyRec) == 0x28, "retail size");
-    int& keyA = keyRec.v14;  // src: GUESS (low) (first int of key, from a1+0xB0)
-    int& keyB = keyRec.v15;  // src: GUESS (low) (second int of key, from a1+0xB4)
+    int& keyA = keyRec.v14;  // src: GUESS (low) (first int of key, from item+0xB0)
+    int& keyB = keyRec.v15;  // src: GUESS (low) (second int of key, from item+0xB4)
     keyA = self_->unkB0;
     keyB = self_->unkB4;
     auto& v16_s = keyRec.s16;
     v16_s.a = 0;
     v16_s.b = 0;
-    long long& v16 = v16_s.a;
-    int& v17 = v16_s.b;
-    char* v2 = str_Empty_19;
-    char* v3 = str_Empty_19;
-    if (self_->unkB8) v3 = (char*)self_->unkB8;
-    BSString_Set_0d710(&v16, v3, 0);
-    // splitlocal_fix: retail stack record rsp+0x60..0x6c {Src +0x0, v19 +0x8} as ONE object (were separate locals)
+    long long& keyBuffer = v16_s.a;
+    int& keyLength = v16_s.b;
+    char* insertText = str_Empty_19;
+    char* firstText = str_Empty_19;
+    if (self_->unkB8) firstText = (char*)self_->unkB8;
+    BSString_Set_0d710(&keyBuffer, firstText, 0);
+    // splitlocal_fix: retail stack record rsp+0x60..0x6c {Src +0x0, srcTail +0x8} as ONE object (were separate locals)
     unsigned char(&slf_Src)[0x10] = keyRec.src;
     using slf_Src_t0 = void*;
     slf_Src_t0& Src = *reinterpret_cast<slf_Src_t0*>(slf_Src + 0x0 + 0x0);
     static_assert(sizeof(slf_Src_t0) <= 0x8, "splitlocal_fix: Src overruns its retail slot");
     using slf_Src_t1 = int;
-    slf_Src_t1& v19 = *reinterpret_cast<slf_Src_t1*>(slf_Src + 0x0 + 0x8);
-    static_assert(sizeof(slf_Src_t1) <= 0x4, "splitlocal_fix: v19 overruns its retail slot");
+    slf_Src_t1& srcTail = *reinterpret_cast<slf_Src_t1*>(slf_Src + 0x0 + 0x8);
+    static_assert(sizeof(slf_Src_t1) <= 0x4, "splitlocal_fix: srcTail overruns its retail slot");
     Src = nullptr;
-    v19 = 0;
-    char* v4 = str_Empty_19;
-    if (self_->unkC8) v4 = (char*)self_->unkC8;
-    BSString_Set_0d710(&Src, v4, 0);
+    srcTail = 0;
+    char* secondText = str_Empty_19;
+    if (self_->unkC8) secondText = (char*)self_->unkC8;
+    BSString_Set_0d710(&Src, secondText, 0);
     MarketplaceContent* found = sub_1405869a0(&keyRec);  // src: GUESS (medium) (cache hit object or null)
     BSPlatform_ContentId_dtor(&keyRec);
     if (found) {
-        ((void (*)(void*, void*))(*(MarketplaceContent_vtbl**)found)->vf7)(found, a1);
+        ((void (*)(void*, void*))(*(MarketplaceContent_vtbl**)found)->vf7)(found, item);
     } else {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MarketplaceContentCollection* memBlock = (MarketplaceContentCollection*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xF8, 0, 0);  // src: GUESS (medium) (raw 0xF8-byte allocation)
         if (memBlock)
-            found = memBlock->Construct((long long)a1);
+            found = memBlock->Construct((long long)item);
         else
             found = nullptr;
         keyA = self_->unkB0;
         keyB = self_->unkB4;
-        v16 = 0;
-        v17 = 0;
-        char* v7 = str_Empty_19;
-        if (self_->unkB8) v7 = (char*)self_->unkB8;
-        BSString_Set_0d710(&v16, v7, 0);
+        keyBuffer = 0;
+        keyLength = 0;
+        char* firstTextCopy = str_Empty_19;
+        if (self_->unkB8) firstTextCopy = (char*)self_->unkB8;
+        BSString_Set_0d710(&keyBuffer, firstTextCopy, 0);
         Src = nullptr;
-        v19 = 0;
-        char* v8 = str_Empty_19;
-        if (self_->unkC8) v8 = (char*)self_->unkC8;
-        BSString_Set_0d710(&Src, v8, 0);
-        if (Src) v2 = (char*)Src;
+        srcTail = 0;
+        char* secondTextCopy = str_Empty_19;
+        if (self_->unkC8) secondTextCopy = (char*)self_->unkC8;
+        BSString_Set_0d710(&Src, secondTextCopy, 0);
+        if (Src) insertText = (char*)Src;
         Struct_14058c8b0_allocRaw* allocRaw = (Struct_14058c8b0_allocRaw*)MemoryManager_AllocAligned_0ec50(0x48);  // src: GUESS (medium) (0x48-byte record allocation)
         Struct_14058c8b0_allocRaw* newObj = allocRaw;  // src: GUESS (medium) (new registered record)
         newObj->unk00 = g_pNode;
@@ -124,10 +125,10 @@ extern "C" long long sub_14058c8b0(Struct_140588720* a1) {
         u64 n = 0xFFFFFFFFFFFFFFFFull;
         do
             ++n;
-        while (v2[n]);
-        std_string_assign_0d1b0(&newObj->unk20, v2, n);
+        while (insertText[n]);
+        std_string_assign_0d1b0(&newObj->unk20, insertText, n);
         newObj->unk40 = found;
-        crt_Tree_Insert_nohint(&g_pNode, &v13, 0, &newObj->unk20, newObj);
+        crt_Tree_Insert_nohint(&g_pNode, &outSlot, 0, &newObj->unk20, newObj);
         BSPlatform_ContentId_dtor(&keyRec);
     }
     return (long long)found;

@@ -47,10 +47,10 @@ extern "C" char DAT_1417e32a0[];
 
 // sub_1405c2a80  name: MagicItemDataCollector::~MagicItemDataCollector  // src: COMMONLIB (vtable slot 0x0: virtual ~MagicItemTraversalFunctor() = default)
 // sub_1405c2a80: deleting-dtor style wrapper; runs sub_1405c2790, then sized free (0x50) if flag bit0 set; returns this.
-MagicItemDataCollector* MagicItemDataCollector::DeletingDtor(unsigned int a2) {
+MagicItemDataCollector* MagicItemDataCollector::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1405c2a80);
     MagicItemDataCollector_dtor_c2790(this);
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x50);
     return this;
 }

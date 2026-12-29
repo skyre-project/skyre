@@ -206,9 +206,10 @@ void** BGSProcedureFleeExecState::Teardown() {
 }
 
 // sub_14046a980  name: BGSProcedureFleeExecState::SaveGame  // src: LE_MAP (?SaveGame@BGSProcedureFleeExecState@@UAEXPAVBGSSaveFormBuffer@@PAVCustomActorPackageData@@@Z, matched by vtable slot 0x6 of BGSProcedureFleeExecState)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14046a980: writes the procedure state in the order ::Load reads it. Draft fk05 checked line by line against the retail asm
 // (2026-11-25); it was a trap stub (a save made while an actor flees had no data here, so loading it read the wrong bytes).
-void BGSProcedureFleeExecState::SaveGame(BGSSaveGameBuffer* buf, CustomActorPackageData* a3) {
+void BGSProcedureFleeExecState::SaveGame(BGSSaveGameBuffer* buf, CustomActorPackageData* packageData /* src: GUESS (low) */) {
     SKD_FN(14046a980);
     bool has08 = this->location != nullptr;
     WriteBytes(buf, &has08, 1);
@@ -224,7 +225,7 @@ void BGSProcedureFleeExecState::SaveGame(BGSSaveGameBuffer* buf, CustomActorPack
     WriteBytes(buf, &has10, 1);
     if (has10) {
         void* obj10 = this->travelExecState;
-        (*(void (**)(void*, BGSSaveGameBuffer*, void*))(*(uintptr_t*)obj10 + 0x30))(obj10, buf, a3);
+        (*(void (**)(void*, BGSSaveGameBuffer*, void*))(*(uintptr_t*)obj10 + 0x30))(obj10, buf, packageData);
     }
 
     WriteBytes(buf, &this->fleePoint, 0xC);
@@ -252,16 +253,16 @@ void BGSProcedureFleeExecState::SaveGame(BGSSaveGameBuffer* buf, CustomActorPack
     }
 
     {
-        unsigned h1 = this->teleportDoorHandle;
+        unsigned doorHandle = this->teleportDoorHandle;
         RefGuard ref1;
-        BSPointerHandleManagerInterface_GetSmartPointer(&h1, &ref1.p);
+        BSPointerHandleManagerInterface_GetSmartPointer(&doorHandle, &ref1.p);
         buf->WriteTag3((unsigned long long)ref1.p);
     }
 
     {
-        unsigned h2 = this->refFleeToHandle;
+        unsigned fleeToHandle = this->refFleeToHandle;
         RefGuard ref2;
-        BSPointerHandleManagerInterface_GetSmartPointer(&h2, &ref2.p);
+        BSPointerHandleManagerInterface_GetSmartPointer(&fleeToHandle, &ref2.p);
         buf->WriteTag3((unsigned long long)ref2.p);
     }
 

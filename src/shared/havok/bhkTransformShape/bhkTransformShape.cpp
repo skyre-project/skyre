@@ -681,6 +681,7 @@ void bhkTransformShape::ReleaseSerializable(char release /* src: GUESS (medium) 
 }
 
 // sub_1410b3e20  name: bhkTransformShape::Init  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2e of bhkSerializable; 6 of 6 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410b3e20: builds a Havok transform shape from a2's transposed 4x4 matrix and attaches it to a1
 void bhkTransformShape::Init_1410b3e20(char* transform /* src: GUESS (medium) (matrix source read at +0x10..+0x4c) */) {
     SKD_FN(1410b3e20);
@@ -713,13 +714,13 @@ void bhkTransformShape::Init_1410b3e20(char* transform /* src: GUESS (medium) (m
     this->PostInit(transform);
 
     // Copy a 32-bit value from the shape's nested chain into this's filter slot.
-    hkReferencedObject* p1 = this->referencedObject;  // src: GUESS (medium) (referenced Havok object)
-    if (p1) {
-        Struct_1410b3e20_p2* p2 = (Struct_1410b3e20_p2*)((Struct_1410b3850_refObj*)p1)->unk28;  // src: GUESS (low) (inner object)
-        if (p2) {
-            Struct_1410b3e20_p3* p3 = p2->unk10;  // src: GUESS (low) (innermost object)
-            if (p3) {
-                this->materialID = p3->unk20;
+    hkReferencedObject* refHolder = this->referencedObject;  // src: GUESS (medium) (referenced Havok object)
+    if (refHolder) {
+        Struct_1410b3e20_p2* nestedHolder = (Struct_1410b3e20_p2*)((Struct_1410b3850_refObj*)refHolder)->unk28;  // src: GUESS (low) (inner object)
+        if (nestedHolder) {
+            Struct_1410b3e20_p3* nestedShape = nestedHolder->unk10;  // src: GUESS (low) (innermost object)
+            if (nestedShape) {
+                this->materialID = nestedShape->unk20;
             }
         }
     }

@@ -97,6 +97,7 @@ struct HeapFunctor {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14060bd20(Struct_14060c100* owner /* src: GUESS (medium) */, clib::BSTArray<void>* list /* src: GUESS (high) */) {
     if (!list->size) return;
     unsigned i = 0;
@@ -113,15 +114,15 @@ extern "C" void sub_14060bd20(Struct_14060c100* owner /* src: GUESS (medium) */,
             if (good) {
                 char rec2[0x18];
                 Rec_ctor_e7ac0(rec2, &rec);
-                K k3((const KPod&)key);
+                K keyCopy((const KPod&)key);
                 Struct_14060bd20_node* node;
                 if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 node = (Struct_14060bd20_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
                 if (node) {
                     char rec3[0x18];
                     Rec_ctor_e7ac0(rec3, rec2);
-                    char v43[0x68];
-                    Opaque_14060bd20_d* d = (Opaque_14060bd20_d*)BSPlatform_ContentId_ContentId_Copy(v43, &k3);
+                    char copyBuf[0x68];
+                    Opaque_14060bd20_d* d = (Opaque_14060bd20_d*)BSPlatform_ContentId_ContentId_Copy(copyBuf, &keyCopy);
                     unsigned long long h = BSPlatform_ContentId_ToNumber_AndRelease(d);
                     BSFixedString_ctor_b0f90(node, name);
                     node->unk08 = h;
@@ -134,14 +135,14 @@ extern "C" void sub_14060bd20(Struct_14060c100* owner /* src: GUESS (medium) */,
                     unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);
                     if (idx != 0xFFFFFFFFu) ((char**)arr->unk00)[idx] = (char*)node;
                 }
-                // k3 (K) and rec2 (Rec) are destroyed here
+                // keyCopy (K) and rec2 (Rec) are destroyed here
                 FreeBlockAndNull_Member08(rec2);
             } else {
                 char rec3[0x18];
                 Rec_ctor_e7ac0(rec3, &rec);
-                KPod k5;
-                kcopy(&k5, &key);
-                sub_14060c550(owner, name, &k5, rec3, str_Empty_19, false);  // by-value params: callee destroys
+                KPod keyPodCopy;
+                kcopy(&keyPodCopy, &key);
+                sub_14060c550(owner, name, &keyPodCopy, rec3, str_Empty_19, false);  // by-value params: callee destroys
             }
         }
         ++i;

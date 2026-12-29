@@ -20,6 +20,7 @@ extern "C" float TESObjectLAND_GetWorldCellY(TESObjectLAND*);  // 1402ad1c0
 extern "C" float TESObjectLAND_GetWorldCellX(TESObjectLAND*);  // 1402ad160
 
 // sub_1402aeef0  name: TESObjectLAND::GetCoordData  // src: LE_MAP (?GetCoordData@TESObjectLAND@@QBE_NPAUCOORD_DATA@@ABVNiPoint3@@I@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402aeef0 -- map a world point param_3 to cell/quad-tree tile coordinates in param_2 for
 //   grid param_1: compute tile indices (floor-div by 4096/128), sub-tile, and nearest corner.
 unsigned long long TESObjectLAND::GetCoordData(float* outTile /* src: GUESS (medium) */, float* worldPos /* src: GUESS (high) */, unsigned int flags /* src: GUESS (low) */) {
@@ -28,49 +29,49 @@ unsigned long long TESObjectLAND::GetCoordData(float* outTile /* src: GUESS (med
     unsigned b = 0x7F7FFFFF;
     const float FMAX = *(float*)&b;
 
-    int local_98 = 0, local_res8 = 0;
-    LandTextureLayerData* uVar2 = self->loadedData;
-    if (uVar2 == 0) {
+    int cellColumn = 0, local_res8 = 0;
+    LandTextureLayerData* loadedBlock = self->loadedData;
+    if (loadedBlock == 0) {
         if (self->parentCell == nullptr) {
-            local_98 = 0;
+            cellColumn = 0;
             local_res8 = 0;
-            uVar2 = 0;
+            loadedBlock = 0;
         } else {
-            TESObjectCELL_GetDataXandY(self->parentCell, &local_98, &local_res8);
-            uVar2 = self->loadedData;
+            TESObjectCELL_GetDataXandY(self->parentCell, &cellColumn, &local_res8);
+            loadedBlock = self->loadedData;
         }
     } else {
-        local_98 = uVar2->cellX;
-        local_res8 = uVar2->cellY;
+        cellColumn = loadedBlock->cellX;
+        local_res8 = loadedBlock->cellY;
     }
 
-    float fVar13 = (float)local_98 * 4096.0f;
-    float fVar14 = (float)local_res8 * 4096.0f;
-    float fVar12 = *worldPos;
+    float cellMinX = (float)cellColumn * 4096.0f;
+    float cellMinY = (float)local_res8 * 4096.0f;
+    float localX = *worldPos;
     // retail COMISS x,lo / JC: an unordered (NaN) coordinate is rejected too, so test !(x >= lo)
-    if (uVar2 == 0 || !(fVar12 >= fVar13) || fVar13 + 4096.0f < fVar12 ||
-        !(worldPos[1] >= fVar14) || fVar14 + 4096.0f < worldPos[1])
+    if (loadedBlock == 0 || !(localX >= cellMinX) || cellMinX + 4096.0f < localX ||
+        !(worldPos[1] >= cellMinY) || cellMinY + 4096.0f < worldPos[1])
         return 0;
 
-    fVar12 = fVar12 - fVar13;
-    *outTile = fVar12;
-    float fVar15 = worldPos[1] - fVar14;
+    localX = localX - cellMinX;
+    *outTile = localX;
+    float localY = worldPos[1] - cellMinY;
     int* pi = (int*)outTile;
-    int iA = fVar12 * 0.00048828125f;
-    outTile[1] = fVar15;
+    int iA = localX * 0.00048828125f;
+    outTile[1] = localY;
     pi[4] = iA;
-    unsigned uVar1 = (unsigned)(int)fVar12 & 0x800007ff;
-    if ((int)uVar1 < 0) uVar1 = (uVar1 - 1 | 0xfffff800) + 1;
-    if (uVar1 == 0 && (int)fVar12 != 0) {
+    unsigned remainder = (unsigned)(int)localX & 0x800007ff;
+    if ((int)remainder < 0) remainder = (remainder - 1 | 0xfffff800) + 1;
+    if (remainder == 0 && (int)localX != 0) {
         iA = iA - 1;
         pi[4] = iA;
     }
 
-    int iB = fVar15 * 0.00048828125f;
+    int iB = localY * 0.00048828125f;
     pi[5] = iB;
-    uVar1 = (unsigned)(int)fVar15 & 0x800007ff;
-    if ((int)uVar1 < 0) uVar1 = (uVar1 - 1 | 0xfffff800) + 1;
-    if (uVar1 == 0 && (int)fVar15 != 0) {
+    remainder = (unsigned)(int)localY & 0x800007ff;
+    if ((int)remainder < 0) remainder = (remainder - 1 | 0xfffff800) + 1;
+    if (remainder == 0 && (int)localY != 0) {
         iB = iB - 1;
         pi[5] = iB;
     }
@@ -78,74 +79,74 @@ unsigned long long TESObjectLAND::GetCoordData(float* outTile /* src: GUESS (med
     pi[6] = iA + iB * 2;
     if ((flags & 8) != 0) return 1;
 
-    fVar13 = (float)(iA << 0xb) + fVar13;
-    fVar14 = (float)(iB << 0xb) + fVar14;
-    outTile[2] = *worldPos - fVar13;
-    outTile[3] = worldPos[1] - fVar14;
-    float fVar4 = TESObjectLAND_GetWorldCellY(self);
-    fVar15 = TESObjectLAND_GetWorldCellX(self);
+    cellMinX = (float)(iA << 0xb) + cellMinX;
+    cellMinY = (float)(iB << 0xb) + cellMinY;
+    outTile[2] = *worldPos - cellMinX;
+    outTile[3] = worldPos[1] - cellMinY;
+    float worldCellY = TESObjectLAND_GetWorldCellY(self);
+    localY = TESObjectLAND_GetWorldCellX(self);
 
-    unsigned uVar7 = (unsigned)(int)outTile[2];
+    unsigned truncatedX = (unsigned)(int)outTile[2];
     int iC = outTile[2] * 0.0078125f;
     pi[9] = iC;
-    uVar1 = uVar7 & 0x8000007f;
-    if ((int)uVar1 < 0) uVar1 = (uVar1 - 1 | 0xffffff80) + 1;
-    if (uVar1 == 0 && uVar7 != 0) {
+    remainder = truncatedX & 0x8000007f;
+    if ((int)remainder < 0) remainder = (remainder - 1 | 0xffffff80) + 1;
+    if (remainder == 0 && truncatedX != 0) {
         iC = iC - 1;
         pi[9] = iC;
     }
 
-    uVar7 = (unsigned)(int)outTile[3];
+    truncatedX = (unsigned)(int)outTile[3];
     int iD = outTile[3] * 0.0078125f;
     pi[10] = iD;
-    uVar1 = uVar7 & 0x8000007f;
-    if ((int)uVar1 < 0) uVar1 = (uVar1 - 1 | 0xffffff80) + 1;
-    if (uVar1 == 0 && uVar7 != 0) {
+    remainder = truncatedX & 0x8000007f;
+    if ((int)remainder < 0) remainder = (remainder - 1 | 0xffffff80) + 1;
+    if (remainder == 0 && truncatedX != 0) {
         iD = iD - 1;
         pi[10] = iD;
     }
 
-    int* pfVar11 = pi + 0x10;
+    int* cornerSlot = pi + 0x10;
     int iE = iD * 0x11 + iC;
-    outTile[7] = *worldPos - ((float)(iC << 7) + fVar13);
-    fVar13 = worldPos[1];
+    outTile[7] = *worldPos - ((float)(iC << 7) + cellMinX);
+    cellMinX = worldPos[1];
     pi[0xb] = pi[6];
-    fVar13 = fVar13 - ((float)(iD << 7) + fVar14);
-    outTile[8] = fVar13;
+    cellMinX = cellMinX - ((float)(iD << 7) + cellMinY);
+    outTile[8] = cellMinX;
 
-    bool bVar6;
+    bool isFlipped;
     if (((iD + iC) & 1) == 0) {
         ((Struct_1402aeef0_outTile*)outTile)->unk4C = 0;
         pi[0x11] = iE;
         pi[0x12] = pi[10] * 0x11 + pi[9] + 0x12;
-        int iVar5 = pi[10] * 0x11 + pi[9];
-        bVar6 = outTile[7] <= fVar13;
-        int iv = iVar5 + 1;
-        if (outTile[7] <= fVar13) iv = iVar5 + 0x11;
-        *pfVar11 = iv;
+        int tileIndex = pi[10] * 0x11 + pi[9];
+        isFlipped = outTile[7] <= cellMinX;
+        int iv = tileIndex + 1;
+        if (outTile[7] <= cellMinX) iv = tileIndex + 0x11;
+        *cornerSlot = iv;
     } else {
         ((Struct_1402aeef0_outTile*)outTile)->unk4C = 1;
         pi[0x11] = iE + 1;
         pi[0x12] = (pi[10] + 1) * 0x11 + pi[9];
         int iv = pi[10] * 0x11 + pi[9];
-        bVar6 = 128.0f < outTile[7] + outTile[8];
-        if (bVar6) iv = iv + 0x12;
-        *pfVar11 = iv;
+        isFlipped = 128.0f < outTile[7] + outTile[8];
+        if (isFlipped) iv = iv + 0x12;
+        *cornerSlot = iv;
     }
-    ((Struct_1402aeef0_outTile*)outTile)->unk4D = bVar6;
+    ((Struct_1402aeef0_outTile*)outTile)->unk4D = isFlipped;
 
     int iF;
     if ((flags & 4) == 0) {
-        iF = *pfVar11;
+        iF = *cornerSlot;
     } else {
-        fVar13 = *worldPos;
-        uVar1 = (unsigned)(int)fVar13 & 0x8000007f;
-        if ((int)uVar1 < 0) uVar1 = (uVar1 - 1 | 0xffffff80) + 1;
+        cellMinX = *worldPos;
+        remainder = (unsigned)(int)cellMinX & 0x8000007f;
+        if ((int)remainder < 0) remainder = (remainder - 1 | 0xffffff80) + 1;
         bool corner = false;
-        if (uVar1 == 0) {
-            uVar1 = (unsigned)(int)worldPos[1] & 0x8000007f;
-            if ((int)uVar1 < 0) uVar1 = (uVar1 - 1 | 0xffffff80) + 1;
-            if (uVar1 == 0) {
+        if (remainder == 0) {
+            remainder = (unsigned)(int)worldPos[1] & 0x8000007f;
+            if ((int)remainder < 0) remainder = (remainder - 1 | 0xffffff80) + 1;
+            if (remainder == 0) {
                 iF = (((int)outTile[3] + ((int)outTile[3] >> 0x1f & 0x7f)) >> 7) * 0x11 +
                      (((int)outTile[2] + ((int)outTile[2] >> 0x1f & 0x7f)) >> 7);
                 corner = true;
@@ -163,9 +164,9 @@ unsigned long long TESObjectLAND::GetCoordData(float* outTile /* src: GUESS (med
                 o.x = 0;
                 o.y = 0;
                 o.z = 0;
-                self->GetVertex(pi[6], *pfVar11, (float*)&o);
-                float dy = o.y - (fy - (fVar4 + 2048.0f));
-                float dx = o.x - (fVar13 - (fVar15 + 2048.0f));
+                self->GetVertex(pi[6], *cornerSlot, (float*)&o);
+                float dy = o.y - (fy - (worldCellY + 2048.0f));
+                float dx = o.x - (cellMinX - (localY + 2048.0f));
                 float d = dy * dy + dx * dx;
                 unsigned sel = i;
                 if (bestD <= d) {
@@ -174,7 +175,7 @@ unsigned long long TESObjectLAND::GetCoordData(float* outTile /* src: GUESS (med
                 }
                 unsigned next = i + 1;
                 i = next;
-                pfVar11 = pfVar11 + 1;
+                cornerSlot = cornerSlot + 1;
                 best = sel;
                 bestD = d;
                 if ((int)next >= 3) {
@@ -197,8 +198,8 @@ unsigned long long TESObjectLAND::GetCoordData(float* outTile /* src: GUESS (med
         self->GetVertex(pi[6], pi[0xf], (float*)&o);
         if ((flags & 2) != 0) {
             outTile[0xe] = o.z;
-            outTile[0xc] = fVar15 + 2048.0f + o.x;
-            outTile[0xd] = fVar4 + 2048.0f + o.y;
+            outTile[0xc] = localY + 2048.0f + o.x;
+            outTile[0xd] = worldCellY + 2048.0f + o.y;
             return this->GetCoordData(outTile, outTile + 0xc, flags & 0xfffffffd);
         }
         float m = TESObjectLAND_GetWorldCellX(self);

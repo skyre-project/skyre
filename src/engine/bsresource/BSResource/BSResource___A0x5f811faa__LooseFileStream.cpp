@@ -483,14 +483,14 @@ unsigned BSResource___A0x5f811faa__LooseFileStream::RefreshFileSize() {
 // attached, delegate to it; otherwise call the primary-base worker and map its status through
 // the state word at this-0x10. Then advance the position (+0x20) by *bytes and grow the
 // cached size (+0x8) if the position passed it.
-unsigned BSResource___A0x5f811faa__LooseFileStream::Write(long long arg2 /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */, unsigned long long* bytes /* src: GUESS (medium) */) {
+unsigned BSResource___A0x5f811faa__LooseFileStream::Write(long long buffer /* src: GUESS (low) */, long long byteCount /* src: GUESS (low) */, unsigned long long* bytes /* src: GUESS (medium) */) {
     SKD_FN(140ed6490);
     unsigned result;  // src: GUESS (medium)
     if (((unsigned long long*)this)[5]) {
-        result = LooseFile_BlockCache_Write((void*)((unsigned long long*)this)[5], arg2, ((unsigned long long*)this)[4], arg3, bytes);
+        result = LooseFile_BlockCache_Write((void*)((unsigned long long*)this)[5], buffer, ((unsigned long long*)this)[4], byteCount, bytes);
     } else {
         unsigned* state = (unsigned*)(((unsigned long long*)this) - 2);  // src: GUESS (medium)
-        int stateWord = BSSystemFile_DoWrite(((unsigned long long*)this) - 2, arg2, arg3, bytes) | (*state & 0xA0000000u);  // src: GUESS (medium)
+        int stateWord = BSSystemFile_DoWrite(((unsigned long long*)this) - 2, buffer, byteCount, bytes) | (*state & 0xA0000000u);  // src: GUESS (medium)
         *state = stateWord;
         switch (stateWord & 0x5FFFFFFF) {
         case 0: result = 0; break;

@@ -398,6 +398,7 @@ struct NiPointer {
 }
 
 // sub_1407a8fe0  name: MovementPlannerAgentWarp::MovementPlannerAgentWarp  // src: FO4_PDB (MovementPlannerAgentWarp::MovementPlannerAgentWarp, vtref sim 0.79)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // MovementPlannerAgentWarp ctor: base/member init, two refcounted 0x30-byte allocations, zeroed tail fields.
 MovementPlannerAgentWarp* MovementPlannerAgentWarp::Construct_1407a8fe0() {
     SKD_FN(1407a8fe0);
@@ -410,10 +411,10 @@ MovementPlannerAgentWarp* MovementPlannerAgentWarp::Construct_1407a8fe0() {
         BSPathingLocation_ctor_b65c0(&this->warpLocation[0]);
         *(int*)&this->warpTimer = 0;  // float field zeroed as raw bits
         this->actor = nullptr;
-        char* rc98 = AllocRC();  // src: GUESS (medium)
-        this->backwardPathQueue = rc98;
-        if (rc98)
-            _InterlockedIncrement((volatile long*)rc98);
+        char* backwardQueue = AllocRC();  // src: GUESS (medium)
+        this->backwardPathQueue = backwardQueue;
+        if (backwardQueue)
+            _InterlockedIncrement((volatile long*)backwardQueue);
         char* rcA0 = AllocRC();  // src: GUESS (medium)
         this->forwardPathQueue = rcA0;
         if (rcA0)
@@ -1008,6 +1009,7 @@ void* MovementPlannerAgentWarp::Destruct_1407a9150() {
 }
 
 // sub_1407a9a10  name: MovementPlannerAgentWarp::OnPathFailed  // src: LE_MAP (?OnPathFailed@MovementPlannerAgentWarp@@UAEXABV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@ABV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched by vtable slot 0x1 of MovementPlannerAgentWarp (+0x20))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_1407a9a10: updates state machine and attaches Havok/NavMesh data under spinlock
 void MovementPlannerAgentWarp::OnPathFailed_1407a9a10(void* targetRef__p, volatile long** navHandle /* src: GUESS (medium) */) {
     SKD_FN(1407a9a10);
@@ -1025,13 +1027,13 @@ void MovementPlannerAgentWarp::OnPathFailed_1407a9a10(void* targetRef__p, volati
 
         int state = self->unk90;  // src: GUESS (medium)
         if (state != 0) {
-            int s1 = state - 1;  // src: GUESS (low)
-            if (s1 != 0) {
-                int s2 = s1 - 1;  // src: GUESS (low)
-                if (s2 == 0) return;
-                int s3 = s2 - 1;  // src: GUESS (low)
-                if (s3 == 0) return;
-                if (s3 == 1) {
+            int stepOne = state - 1;  // src: GUESS (low)
+            if (stepOne != 0) {
+                int stepTwo = stepOne - 1;  // src: GUESS (low)
+                if (stepTwo == 0) return;
+                int stepThree = stepTwo - 1;  // src: GUESS (low)
+                if (stepThree == 0) return;
+                if (stepThree == 1) {
                     self->unk90 = 3;
                 }
                 return;
@@ -1064,10 +1066,10 @@ void MovementPlannerAgentWarp::OnPathFailed_1407a9a10(void* targetRef__p, volati
 
             if (MovementPlannerAgentWarp_BuildBackwardRequest((char*)self - 0x20, &navPtrA.p, targetRef->unk00, &navRef) &&
                 MovementPlannerAgentWarp_BuildForwardRequest((char*)self - 0x20, &navPtrB.p, targetRef->unk00)) {
-                Struct_1411f2e50* m1 = (Struct_1411f2e50*)sub_1404d45c0();
-                BSPathManager_BuildPath(m1, (char**)&navPtrA.p, (char**)&self->unk78, true);
-                Struct_1411f2e50* m2 = (Struct_1411f2e50*)sub_1404d45c0();
-                BSPathManager_BuildPath(m2, (char**)&navPtrB.p, (char**)&self->unk80, true);
+                Struct_1411f2e50* pathManager = (Struct_1411f2e50*)sub_1404d45c0();
+                BSPathManager_BuildPath(pathManager, (char**)&navPtrA.p, (char**)&self->unk78, true);
+                Struct_1411f2e50* secondManager = (Struct_1411f2e50*)sub_1404d45c0();
+                BSPathManager_BuildPath(secondManager, (char**)&navPtrB.p, (char**)&self->unk80, true);
                 self->unk90 = 2;
             }
         }

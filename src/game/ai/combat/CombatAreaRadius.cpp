@@ -95,6 +95,7 @@ extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_14080e900  name: CombatAreaRadius::CheckStraightLine  // src: LE_MAP (?CheckStraightLine@CombatAreaRadius@@UBE_NABVNiPoint3@@AAV2@@Z, matched by vtable slot 0x7 of CombatAreaRadius +3 more)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_14080e900
 unsigned int CombatAreaRadius::CheckStraightLine(const float* from /* src: GUESS (medium) */, float* to /* src: GUESS (medium) */) {
     SKD_FN(14080e900);
@@ -122,17 +123,17 @@ unsigned int CombatAreaRadius::CheckStraightLine(const float* from /* src: GUESS
 
         MakeSegment_PointAndDelta((char*)&buf, (char*)from, (char*)&diff);
         bool hit = CombatMathUtilities_CalculateIntersection((char*)&buf, (char*)&p, &hitU, &hitT);
-        float x0 = from[0];
+        float startX = from[0];
         if (hit) {
             float t = hitT;
-            float rx = t * diff.x + x0;
+            float rx = t * diff.x + startX;
             float ry = t * diff.y + from[1];
             float rz = t * diff.z + from[2];
             to[0] = rx;
             to[1] = ry;
             to[2] = rz;
         } else {
-            to[0] = x0;
+            to[0] = startX;
             *(uint32_t*)&to[1] = *(const uint32_t*)&from[1];
             *(uint32_t*)&to[2] = *(const uint32_t*)&from[2];
         }
@@ -141,7 +142,7 @@ unsigned int CombatAreaRadius::CheckStraightLine(const float* from /* src: GUESS
 }
 
 // sub_14080ea70  name: CombatAreaRadius::SetupPathingRequest  // src: LE_MAP (?SetupPathingRequest@CombatAreaRadius@@UBEXPAVCombatPathingRequest@@@Z, matched by vtable slot 0xa of CombatAreaRadius +3 more)
-long long CombatAreaRadius::SetupPathingRequest(Struct_14080ea70* a2) {
+long long CombatAreaRadius::SetupPathingRequest(Struct_14080ea70* request /* src: GUESS (medium) */) {
     SKD_FN(14080ea70);
     CombatController* inner = this->combatController;  // src: GUESS (low) owner object behind unk10
     Struct_14080ea70_resolvedRef* resolvedRef = 0;  // src: GUESS (medium) refcounted object to release at the end
@@ -176,13 +177,13 @@ long long CombatAreaRadius::SetupPathingRequest(Struct_14080ea70* a2) {
     }
     actorRadius = Actor_GetBoundRadius(target);
     // retail: movaps xmm2,xmm0 (third argument = the float returned by sub_140685900)
-    retval = ((unsigned char (*)(void*, void*, float))(*(const CombatAreaRadius_vtbl**)this)->CheckLocation_6)(this, &((CombatPathingRequest*)a2)->start.location.location.x, actorRadius);  // src: GUESS (confidence: medium) (read off the code: member CombatPathingRequest)
+    retval = ((unsigned char (*)(void*, void*, float))(*(const CombatAreaRadius_vtbl**)this)->CheckLocation_6)(this, &((CombatPathingRequest*)request)->start.location.location.x, actorRadius);  // src: GUESS (confidence: medium) (read off the code: member CombatPathingRequest)
     if ((unsigned char)retval) {
         adjustedRadius = actorRadius + this->combatAreaStandardRadius;
-        a2->unkA0 = *(unsigned int*)&this->location.x;
-        a2->unkA4 = this->location.y;
-        a2->unkA8 = this->location.z;
-        a2->unkAC = adjustedRadius;
+        request->unkA0 = *(unsigned int*)&this->location.x;
+        request->unkA4 = this->location.y;
+        request->unkA8 = this->location.z;
+        request->unkAC = adjustedRadius;
     }
     if (resolvedRef) {
         long prevCount = _InterlockedExchangeAdd((volatile long*)&resolvedRef->unk28, -1);  // src: GUESS (medium) refcount decrement
@@ -237,12 +238,13 @@ CombatAreaRadius* CombatAreaRadius::DeletingDtor(unsigned int flags /* src: GUES
 }
 
 // sub_14080e8e0  name: CombatAreaRadius::CheckLocation  // src: LE_MAP (?CheckLocation@CombatAreaRadius@@UBE_NABVBGSWorldLocation@@M@Z, matched by vtable slot 0x5 of CombatAreaRadius +3 more)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_14080e8e0: compares [rdx+0x10] with [rcx+0x40]; tail-calls vfunc +0x30 on match, else returns 0
 bool CombatAreaRadius::CheckLocation_14080e8e0(void* a2__p) {
     SKD_FN(14080e8e0);
-    Struct_14080e8e0_a2* a2 = (Struct_14080e8e0_a2*)a2__p;
-    if (a2->unk10 == this->locationSpace)
-        return ((bool (*)(void*, void*))(*(CombatAreaRadius_vtbl**)this)->CheckLocation_6)(this, a2);
+    Struct_14080e8e0_a2* location = (Struct_14080e8e0_a2*)a2__p;
+    if (location->unk10 == this->locationSpace)
+        return ((bool (*)(void*, void*))(*(CombatAreaRadius_vtbl**)this)->CheckLocation_6)(this, location);
     return false;
 }
 

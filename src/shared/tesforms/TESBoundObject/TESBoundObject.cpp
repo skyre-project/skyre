@@ -530,6 +530,7 @@ void TESBoundObject::LoadObjectBound(TESFile* mod) {
 }
 
 // sub_140277e20  name: TESBoundObject::Clone3D  // src: COMMONLIB (vtable slot 0x40: NiAVObject* Clone3D(TESObjectREFR* a_ref, bool a_arg3) override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140277e20: TESObjectACTI-family "load / create the 3D node for this form (+reference)" routine, run
 // under module-TLS allocation tag 0x67. Gets the form's base model (vtable +0x238), then, depending on the form
 // type (switch on form type @+0x1a) and scale, either reuses that shared model as-is, or builds a per-instance
@@ -538,33 +539,33 @@ void TESBoundObject::LoadObjectBound(TESFile* mod) {
 // scale-specific cached models "Data\Meshes\<name>[.<scale>].Dm|Ds" (Ds = has destroyed stage) and applies the
 // reference transform. The finished node is reset to the default local transform (and flags) before return.
 // Returns the created node (or 0 / the vtable +0x200 result).
-NiAVObject* TESBoundObject::Clone3D(char* ref /* src: GUESS (high) */, char a3) {
+NiAVObject* TESBoundObject::Clone3D(char* ref /* src: GUESS (high) */, char isShared /* src: GUESS (low) */) {
     SKD_FN(140277e20);
     unsigned* slot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
     unsigned oldTag = *slot;
     *slot = 0x67;
 
-    char v3 = a3;
+    char useShared = isShared;
     Struct_140277e20_node* node = 0;  // created node  // src: GUESS (medium)
     NiAVObject* baseNode;  // base shared model / result  // src: GUESS (medium)
     BSMaterialObject* blk = 0;  // destruction block (v6)
     bool hasDD = false;
-    char v169 = 0;  // destroyed-stage flag
+    char isDestroyed = 0;  // destroyed-stage flag
     char v71lo = 0, v71hi = 0;
-    char v54 = 0;
+    char isProcessed = 0;
     float refScale, v12, v38 = 0.0f;
     const float one = kFloat_1_copy10;
-    Struct_140277e20_v76* v76 = 0;
-    void* v77 = 0;
-    Opaque_140277e20_v81* v81 = 0;
-    void* v82 = 0;
-    char* v74 = 0;
-    char* v75 = 0;
-    void* v80 = 0;
+    Struct_140277e20_v76* cachedModel = 0;
+    void* scaledHandle = 0;
+    Opaque_140277e20_v81* cachedHandle = 0;
+    void* cachedRef = 0;
+    char* scaledModel = 0;
+    char* scaledHolder = 0;
+    void* unequipName = 0;
     unsigned hash = 0;
-    char c1[0x80], c2[0x80], c3[0x80], c4[0x80];
+    char cloneContext[0x80], c2[0x80], c3[0x80], c4[0x80];
     char xfA[0x38], xfB[0x38], xfC[0x38];
-    char p164[272], p165[272], p166[272], Destination[272], Source[272], p168[0x160];
+    char pathBuffer[272], p165[272], p166[272], Destination[272], Source[272], p168[0x160];
 
     if (((char*)this) == (char*)pDoorMarker || ((char*)this) == (char*)pTravelMarker)
         ref = 0;
@@ -580,44 +581,44 @@ NiAVObject* TESBoundObject::Clone3D(char* ref /* src: GUESS (high) */, char a3) 
     if ((this->formFlags & 0x10) && ref)
         TESForm_SetFlag0x10(ref, 1);
 
-    if (!v3 && (int)baseNode->_refCount == 1) {
+    if (!useShared && (int)baseNode->_refCount == 1) {
         switch ((unsigned char)this->formType) {
         case 0x18:
             if (sub_140fde7a0(baseNode))
-                v3 = 1;
+                useShared = 1;
             goto L18;
         case 0x1d: {
-            NiNode* v14 = ((NiObject*)baseNode)->AsNode();
-            if (!v14 || !v14->children.freeIdx)
+            NiNode* rootNode = ((NiObject*)baseNode)->AsNode();
+            if (!rootNode || !rootNode->children.freeIdx)
                 goto L39;
-            Struct_140277e20_v15* v15 = (Struct_140277e20_v15*)v14->children.data;
-            if (!v15->unk00)
+            Struct_140277e20_v15* firstChild = (Struct_140277e20_v15*)rootNode->children.data;
+            if (!firstChild->unk00)
                 goto L39;
-            BSDismemberSkinInstance* v16 = (BSDismemberSkinInstance*)(v15->unk00)->unk18;
-            if (!v16)
+            BSDismemberSkinInstance* skinInstance = (BSDismemberSkinInstance*)(firstChild->unk00)->unk18;
+            if (!skinInstance)
                 goto L39;
-            NiControllerManager* v17 = (NiControllerManager*)NiDynamicCast(NiControllerManager_ms_RTTI, v16);
-            if (!v17)
+            NiControllerManager* controllerManager = (NiControllerManager*)NiDynamicCast(NiControllerManager_ms_RTTI, skinInstance);
+            if (!controllerManager)
                 goto L39;
-            BSFixedString_ctor_b1040(&v80, &FixedStrings_GetSingleton()->unequip);
-            BSCRC32_CRC_8Bytes(&hash, v80);
-            char* tbl = (*(char**)&v17->stringMap.entries);
+            BSFixedString_ctor_b1040(&unequipName, &FixedStrings_GetSingleton()->unequip);
+            BSCRC32_CRC_8Bytes(&hash, unequipName);
+            char* tbl = (*(char**)&controllerManager->stringMap.entries);
             if (tbl) {
-                unsigned long long idx = (unsigned long long)(unsigned)(v17->stringMap.capacity - 1) & hash;
+                unsigned long long idx = (unsigned long long)(unsigned)(controllerManager->stringMap.capacity - 1) & hash;
                 Struct_140277e20_e* e = &((Struct_140277e20_e*)tbl)[idx];
                 if (e->unk10) {
                     for (;;) {
-                        if ((char*)e->unk00 == (char*)v80) {
+                        if ((char*)e->unk00 == (char*)unequipName) {
                             node = e->unk08;
                             break;
                         }
                         e = e->unk10;
-                        if ((char**)e == (char**)v17->stringMap.sentinel)
+                        if ((char**)e == (char**)controllerManager->stringMap.sentinel)
                             break;
                     }
                 }
             }
-            BSFixedString_Release((clib::BSFixedString*)&v80);
+            BSFixedString_Release((clib::BSFixedString*)&unequipName);
             if (!node)
                 goto L39;
             goto L18;
@@ -637,8 +638,8 @@ NiAVObject* TESBoundObject::Clone3D(char* ref /* src: GUESS (high) */, char a3) 
             goto L39;
         }
     L39: {
-        NiExtraData* v21 = baseNode->GetExtraData((long long*)BSXFlags_TagS);
-        if ((!v21 || !(((Struct_140277e20_v21*)v21)->unk18 & 0x10)) &&
+        NiExtraData* bsxFlags = baseNode->GetExtraData((long long*)BSXFlags_TagS);
+        if ((!bsxFlags || !(((Struct_140277e20_v21*)bsxFlags)->unk18 & 0x10)) &&
             !sub_1401edbc0(this, ref) && !FindEmittanceProperty_03bf0(baseNode)) {
             if (!ref || ((TESObjectREFR*)ref)->GetScale() == baseNode->local.scale) {
                 node = (Struct_140277e20_node*)baseNode;
@@ -655,12 +656,12 @@ L18:
     v12 = 0.0f;
     if (absf(baseNode->local.scale - refScale) <= 0.000099999997f || refScale == 0.0f)
         refScale = one;
-    ctxInit((Struct_14019ce40_ctxInit_c*)c1, refScale);
+    ctxInit((Struct_14019ce40_ctxInit_c*)cloneContext, refScale);
 
-    if (v3) {
+    if (useShared) {
         node = 0;
     } else {
-        node = (Struct_140277e20_node*)NiObject_Clone_dc920(baseNode, c1);
+        node = (Struct_140277e20_node*)NiObject_Clone_dc920(baseNode, cloneContext);
         bool named = false;
         if (!g_BGSBipedModelList_ResolveListFormRef_flag) {
             g_BGSBipedModelList_ResolveListFormRef_flag = 1;
@@ -692,7 +693,7 @@ L18:
             v12 = owner->unk68;
             blk = b;
             if (dd && b && b->directionalData.singlePass) {
-                v169 = 1;
+                isDestroyed = 1;
                 applyDestruct((char*)node, (char*)b, v12);
             }
         }
@@ -706,25 +707,25 @@ L18:
             strcpy_s(p165, 0x104, "Data\\Meshes\\");
             strcat_s(p165, 0x104, nm);
             unsigned long long n = cstrlen(p165);
-            strcpy_s(p165 + n, 0x104 - n, v169 ? ".Ds" : ".Dm");
-            v81 = 0;
-            if (BSModelDB_GetCached(p165, (void**)&v81)) {
-                v54 = 1;
+            strcpy_s(p165 + n, 0x104 - n, isDestroyed ? ".Ds" : ".Dm");
+            cachedHandle = 0;
+            if (BSModelDB_GetCached(p165, (void**)&cachedHandle)) {
+                isProcessed = 1;
             } else {
-                if (v169) {
-                    v54 = 0;
+                if (isDestroyed) {
+                    isProcessed = 0;
                 } else {
                     zeroXfTail((Struct_14019ce40_zeroXfTail_xf*)xfB);
                     TESObjectREFR_GetTransform(ref, xfB);
-                    v54 = BSMultiIndexTriShapeUtils_ProcessMultiIndexGeometry(node, xfB, blk, v12);
+                    isProcessed = BSMultiIndexTriShapeUtils_ProcessMultiIndexGeometry(node, xfB, blk, v12);
                 }
                 if (ref)
-                    sub_140279200(ref, (void**)&v81);
+                    sub_140279200(ref, (void**)&cachedHandle);
             }
-            NiPointer_Release_9adc0((void**)&v81);
+            NiPointer_Release_9adc0((void**)&cachedHandle);
             goto L137;
         }
-        v54 = 0;
+        isProcessed = 0;
         goto L137;
     }
 
@@ -740,97 +741,97 @@ L18:
             strcpy_s(Destination, 0x104, "Data\\Meshes\\");
             strcat_s(Destination, 0x104, Source);
             unsigned long long n = cstrlen(Destination);
-            strcpy_s(Destination + n, 0x104 - n, v169 ? "Ds" : "Dm");
-            v76 = 0;
-            v74 = 0;
-            if (!BSModelDB_GetCached(Destination, (void**)&v76)) {
-                const char* nm2 = modelName((char*)this, ref);
-                strcpy_s(p164, 0x104, "Data\\Meshes\\");
-                strcat_s(p164, 0x104, nm2);
-                u64 n2 = cstrlen(p164);
-                strcpy_s(p164 + n2, 0x104 - n2, v169 ? ".Ds" : ".Dm");
-                if (BSModelDB_GetCached(p164, (void**)&v76)) {
+            strcpy_s(Destination + n, 0x104 - n, isDestroyed ? "Ds" : "Dm");
+            cachedModel = 0;
+            scaledModel = 0;
+            if (!BSModelDB_GetCached(Destination, (void**)&cachedModel)) {
+                const char* altModelName = modelName((char*)this, ref);
+                strcpy_s(pathBuffer, 0x104, "Data\\Meshes\\");
+                strcat_s(pathBuffer, 0x104, altModelName);
+                u64 pathLength = cstrlen(pathBuffer);
+                strcpy_s(pathBuffer + pathLength, 0x104 - pathLength, isDestroyed ? ".Ds" : ".Dm");
+                if (BSModelDB_GetCached(pathBuffer, (void**)&cachedModel)) {
                     ((PolymorphicObject*)node)->DeletingDtor(1);
                     ctxInit((Struct_14019ce40_ctxInit_c*)c2, refScale);
-                    node = (Struct_140277e20_node*)NiObject_Clone_dc920(v76->unk28, c2);
+                    node = (Struct_140277e20_node*)NiObject_Clone_dc920(cachedModel->unk28, c2);
                     node->unk78 = v38;
-                    if (v169)
+                    if (isDestroyed)
                         applyDestruct((char*)node, (char*)blk, v12);
                     ctxTerm(c2);
                 }
                 ++g_TESBoundObject_Clone3D_77e20_count;
-                assignRef(v74, (char*)node);
-                if (!v169) {
+                assignRef(scaledModel, (char*)node);
+                if (!isDestroyed) {
                     zeroXfTail((Struct_14019ce40_zeroXfTail_xf*)xfA);
                     TESObjectREFR_GetTransform(ref, xfA);
-                    v71lo = BSMultiIndexTriShapeUtils_ProcessMultiIndexGeometry(v74, xfA, blk, v12);
+                    v71lo = BSMultiIndexTriShapeUtils_ProcessMultiIndexGeometry(scaledModel, xfA, blk, v12);
                 }
-                BSModelDB_AddModel(Destination, (void**)&v74, (void**)&v76, 1);
+                BSModelDB_AddModel(Destination, (void**)&scaledModel, (void**)&cachedModel, 1);
                 ctxInit((Struct_14019ce40_ctxInit_c*)c3, 1.0f);
                 node = (Struct_140277e20_node*)NiObject_Clone_dc920(node, c3);
                 if (ref) {
-                    v82 = v76;
-                    _InterlockedIncrement((volatile long*)v76->unk0C);
-                    sub_140279200(ref, &v82);
-                    NiPointer_Release_9adc0(&v82);
+                    cachedRef = cachedModel;
+                    _InterlockedIncrement((volatile long*)cachedModel->unk0C);
+                    sub_140279200(ref, &cachedRef);
+                    NiPointer_Release_9adc0(&cachedRef);
                 }
                 ctxTerm(c3);
             } else {
-                assignRef(v74, (char*)v76->unk28);
-                if (((Struct_140277e20_v74*)v74)->unk78 == refScale) {
-                    baseNode = ((NiAVObject * (*)(void*, char*, char))(*(TESBoundObject_vtbl**)this)->Clone3D)(this, ref, v3);
-                    releaseRef(v74);
-                    NiPointer_Release_9adc0((void**)&v76);
-                    ctxTerm(c1);
+                assignRef(scaledModel, (char*)cachedModel->unk28);
+                if (((Struct_140277e20_v74*)scaledModel)->unk78 == refScale) {
+                    baseNode = ((NiAVObject * (*)(void*, char*, char))(*(TESBoundObject_vtbl**)this)->Clone3D)(this, ref, useShared);
+                    releaseRef(scaledModel);
+                    NiPointer_Release_9adc0((void**)&cachedModel);
+                    ctxTerm(cloneContext);
                     goto done;
                 }
             }
-            releaseRef(v74);
-            NiPointer_Release_9adc0((void**)&v76);
-            v54 = v71lo;
+            releaseRef(scaledModel);
+            NiPointer_Release_9adc0((void**)&cachedModel);
+            isProcessed = v71lo;
             goto L137;
         }
 
         TESObject_GetScaledModelFileName(this, ref, p166);
-        v77 = 0;
-        v75 = 0;
-        if (BSModelDB_GetCached(p166, &v77)) {
-            assignRef(v75, ((Struct_140277e20_v77*)v77)->unk28);
-            if (((Struct_140277e20_v74*)v75)->unk78 == refScale) {
-                baseNode = ((NiAVObject * (*)(void*, char*, char))(*(TESBoundObject_vtbl**)this)->Clone3D)(this, ref, v3);
-                releaseRef(v75);
-                NiPointer_Release_9adc0(&v77);
-                ctxTerm(c1);
+        scaledHandle = 0;
+        scaledHolder = 0;
+        if (BSModelDB_GetCached(p166, &scaledHandle)) {
+            assignRef(scaledHolder, ((Struct_140277e20_v77*)scaledHandle)->unk28);
+            if (((Struct_140277e20_v74*)scaledHolder)->unk78 == refScale) {
+                baseNode = ((NiAVObject * (*)(void*, char*, char))(*(TESBoundObject_vtbl**)this)->Clone3D)(this, ref, useShared);
+                releaseRef(scaledHolder);
+                NiPointer_Release_9adc0(&scaledHandle);
+                ctxTerm(cloneContext);
                 goto done;
             }
         } else {
-            assignRef(v75, (char*)node);
-            BSModelDB_AddModel(p166, (void**)&v75, &v77, 1);
+            assignRef(scaledHolder, (char*)node);
+            BSModelDB_AddModel(p166, (void**)&scaledHolder, &scaledHandle, 1);
             ++g_TESBoundObject_Clone3D_77e20_count;
             ctxInit((Struct_14019ce40_ctxInit_c*)c4, 1.0f);
             node = (Struct_140277e20_node*)NiObject_Clone_dc920(node, c4);
             if (ref)
-                sub_140279200(ref, &v77);
+                sub_140279200(ref, &scaledHandle);
             ctxTerm(c4);
         }
-        releaseRef(v75);
-        NiPointer_Release_9adc0(&v77);
-        v54 = 0;
+        releaseRef(scaledHolder);
+        NiPointer_Release_9adc0(&scaledHandle);
+        isProcessed = 0;
     }
 
 L137:
-    if (hasDD && !v169 && v54) {
-        float v83[3];
+    if (hasDD && !isDestroyed && isProcessed) {
+        float projectionDir[3];
         sub_141533fc0(node, blk, v71hi);
         zeroXfTail((Struct_14019ce40_zeroXfTail_xf*)xfC);
         TESObjectREFR_GetTransform(ref, xfC);
-        v83[0] = blk->directionalData.ProjectionDir.x;
-        v83[1] = blk->directionalData.ProjectionDir.y;
-        v83[2] = blk->directionalData.ProjectionDir.z;
-        BSMultiIndexTriShapeUtils_ProcessMultiIndexProjection(node, v83, xfC);
+        projectionDir[0] = blk->directionalData.ProjectionDir.x;
+        projectionDir[1] = blk->directionalData.ProjectionDir.y;
+        projectionDir[2] = blk->directionalData.ProjectionDir.z;
+        BSMultiIndexTriShapeUtils_ProcessMultiIndexProjection(node, projectionDir, xfC);
     }
 L141:
-    ctxTerm(c1);
+    ctxTerm(cloneContext);
     if (!node)
         goto L148;
 
@@ -911,10 +912,10 @@ char TESBoundObject::GetActivateText(TESObjectREFR* activator /* src: GUESS (hig
 // sub_140278f90  name: TESBoundObject::CalculateDoFavor  // src: COMMONLIB (vtable slot 0x4d: virtual bool CalculateDoFavor(Actor* a_activator, bool a_arg2, TESObjectREFR* a_toActivate, float a_arg3))
 // Whether a follower can do what the player asked for here. If the favor counts and is worth more than 2, the actor
 // refuses with a line of dialogue instead.
-char TESBoundObject::CalculateDoFavor(Actor* activator, char a3, TESObjectREFR* toActivate, float a5) {
+char TESBoundObject::CalculateDoFavor(Actor* activator, char isFavor /* src: GUESS (medium) */, TESObjectREFR* toActivate, float worth /* src: GUESS (medium) */) {
     SKD_FN(140278f90);
-    const bool countsAsFavor = a3 != 0;
-    if (!countsAsFavor || !(a5 > 2.0f))
+    const bool countsAsFavor = isFavor != 0;
+    if (!countsAsFavor || !(worth > 2.0f))
         return true;
     const unsigned int kTopicType = 4;
     const unsigned int kTopicSubtype = 0x13;
@@ -936,16 +937,16 @@ TESBoundObject* TESBoundObject::DeletingDtor(int flags /* src: GUESS (high) */) 
 }
 
 // sub_140275cd0  name: TESBoundObject::ClearNodeRecycleList  // src: GUESS (confidence: medium) (drains loadedData ring and +0x48 chain via node free; called from three UnClone3D methods)
-// sub_140275cd0 -- drain and recycle a node list hanging off p2+0x68: walk the pending ring (count +0x60, cursor
+// sub_140275cd0 -- drain and recycle a node list hanging off reference+0x68: walk the pending ring (count +0x60, cursor
 // +0x58, stride 8) calling sub_14019adc0 and relinking nodes through their +0x80 links via sub_140ce3eb0, then
 // free the remaining chain at +0x48 the same way.
-void TESBoundObject::ClearNodeRecycleList(TESObjectREFR* p2) {
+void TESBoundObject::ClearNodeRecycleList(TESObjectREFR* reference /* src: GUESS (medium) */) {
     SKD_FN(140275cd0);
     (void)((void*)this);
-    if (p2 == nullptr) {
+    if (reference == nullptr) {
         return;
     }
-    Struct_140275cd0_loaded* loaded = (Struct_140275cd0_loaded*)p2->loadedData;  // src: GUESS (medium) (loadedData at +0x68, base of the recycle state)
+    Struct_140275cd0_loaded* loaded = (Struct_140275cd0_loaded*)reference->loadedData;  // src: GUESS (medium) (loadedData at +0x68, base of the recycle state)
     if (loaded == nullptr) {
         return;
     }
@@ -1027,15 +1028,17 @@ BGSKeyword* TESBoundObject::LookupByID() {
 }
 
 // sub_140277e00  name: TESBoundObject::Clone3D  // src: FO4_PDB (order: between 140277bb0 and 140278e00; same size, bytes nearly identical, no other candidate close, 1 direct neighbour paired; FO4 size 13, here 13)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void TESBoundObject::Clone3D_140277e00(char* b) {
     SKD_FN(140277e00);
     char* a = (char*)this;
-    char* t1 = *(char**)(a);
-    ((void (*)(char*, char*, unsigned long long))((const TESBoundObject_vtbl*)t1)->Clone3D)(a, b, (unsigned long long)(0));  // class: GUESS (confidence: medium) (read, not recorded)
+    char* vtable = *(char**)(a);
+    ((void (*)(char*, char*, unsigned long long))((const TESBoundObject_vtbl*)vtable)->Clone3D)(a, b, (unsigned long long)(0));  // class: GUESS (confidence: medium) (read, not recorded)
     return;
 }
 
 // sub_1402769a0  name: TESBoundObject::SetBoundMinMax  // src: FO4_PDB (?SetBoundMinMax@TESBoundObject@@QEAAXPEAVNiAVObject@@@Z, matched within its source file (tools: small pool), confidence: medium: score 16.6, gap 16.6)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1402769a0: computes and stores 16-bit integer bounding box coordinates from node extra data or geometry bounds
 void TESBoundObject::SetBoundMinMax(NiObjectNET* node /* src: GUESS (medium) */) {
     SKD_FN(1402769a0);
@@ -1094,13 +1097,13 @@ void TESBoundObject::SetBoundMinMax(NiObjectNET* node /* src: GUESS (medium) */)
         minZ = cz - castExtra[11];
         minB.z = minZ;
 
-        float cy2 = castExtra[7];  // src: GUESS (low)
-        float cz2 = castExtra[8];  // src: GUESS (low)
+        float maxCenterY = castExtra[7];  // src: GUESS (low)
+        float maxCenterZ = castExtra[8];  // src: GUESS (low)
         maxX = castExtra[6] + castExtra[9];
         maxB.x = maxX;
-        maxY = cy2 + castExtra[10];
+        maxY = maxCenterY + castExtra[10];
         maxB.y = maxY;
-        maxZ = cz2 + castExtra[11];
+        maxZ = maxCenterZ + castExtra[11];
         maxB.z = maxZ;
     } else {
         float scale = kFloat_1_copy10;  // src: GUESS (low)

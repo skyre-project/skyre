@@ -105,6 +105,7 @@ __forceinline PtrVec::~PtrVec() noexcept {
 }  // namespace
 
 // Matches entries by name and id, then stores the record's value and notifies listeners.
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14058d610(Struct_14058d610_query* query /* src: GUESS (low) */, Struct_14058d610_record* record /* src: GUESS (low) */) {
     unsigned int count = g_BSTreeClear_BSTArrayBase;  // src: GUESS (medium)
     if (!count)
@@ -117,12 +118,12 @@ extern "C" void sub_14058d610(Struct_14058d610_query* query /* src: GUESS (low) 
         if (!item)
             continue;
 
-        const char* p2 = (const char*)item->unk10;  // src: GUESS (low)
-        const char* s2 = p2 ? p2 : str_Empty_19;  // src: GUESS (low)
-        const char* p1 = (const char*)query->unk08;  // src: GUESS (low)
-        const char* s1 = p1 ? p1 : str_Empty_19;  // src: GUESS (low)
+        const char* rawSecond = (const char*)item->unk10;  // src: GUESS (low)
+        const char* secondText = rawSecond ? rawSecond : str_Empty_19;  // src: GUESS (low)
+        const char* rawFirst = (const char*)query->unk08;  // src: GUESS (low)
+        const char* firstText = rawFirst ? rawFirst : str_Empty_19;  // src: GUESS (low)
 
-        bool nameMatch = s2 ? (_stricmp(s1, s2) == 0) : (p1 == nullptr);  // src: GUESS (medium)
+        bool nameMatch = secondText ? (_stricmp(firstText, secondText) == 0) : (rawFirst == nullptr);  // src: GUESS (medium)
         bool match = nameMatch && (query->unk00 == item->unk08);  // src: GUESS (medium)
         if (!match)
             continue;

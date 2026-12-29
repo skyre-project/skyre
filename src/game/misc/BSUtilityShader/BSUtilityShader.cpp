@@ -545,14 +545,14 @@ bool BSUtilityShader::SetupTechnique(uint32_t globalTechnique /* src: GUESS (med
     SKD_FN(141566710);
     unsigned int technique = globalTechnique - 0x2B;  // src: GUESS (high)
     unsigned int normalizeTechniqueFlags = sub_14158e990(technique);
-    unsigned int v5 = BSUtilityShader_NormalizeTechniqueFlags(technique);
+    unsigned int shaderFlags = BSUtilityShader_NormalizeTechniqueFlags(technique);
 
     // Depth and shadow map need no pixel shader, unless pixels can be cut out (alpha test, or an additional alpha mask)
     // or the shadow map is a paraboloid one. The same test as in BSUtilityShader_NormalizeTechniqueFlags.
     const bool depthOnly = (technique & 0x20004000) == 0x4000 || (technique & 0x1E02000) == 0x2000;
     const bool hasPixelShader = !depthOnly || (technique & 0x80) || (technique & 0x10000);
 
-    bool result = this->FindShaderPair(normalizeTechniqueFlags, v5, !hasPixelShader);  // src: GUESS (medium)
+    bool result = this->FindShaderPair(normalizeTechniqueFlags, shaderFlags, !hasPixelShader);  // src: GUESS (medium)
     if (!result)
         return result;
 
@@ -641,41 +641,41 @@ bool BSUtilityShader::SetupTechnique(uint32_t globalTechnique /* src: GUESS (med
             }
 
             unsigned int unk4A = pixelShaderState->unk4A;
-            float* v22 = (float*)(pixelConstants->unk08);
+            float* pixelBuffer = (float*)(pixelConstants->unk08);
             unsigned int w = BSGraphics_State_GetCurrentDepthStencilWord(BSGraphics_gRenderTargetManager);
-            v22[unk4A] = 1.0f / (float)w;
+            pixelBuffer[unk4A] = 1.0f / (float)w;
             unsigned int h = sub_141015520(BSGraphics_gRenderTargetManager);
-            *(uint64_t*)(&v22[unk4A + 2]) = 0;
-            v22[unk4A + 1] = 1.0f / (float)h;
+            *(uint64_t*)(&pixelBuffer[unk4A + 2]) = 0;
+            pixelBuffer[unk4A + 1] = 1.0f / (float)h;
 
-            int v24 = sub_141015790();
-            void* v25 = (v24 == -1) ? nullptr : ARRAY_ELEMENT(Struct_141566710_BSGraphics_gRenderer_el, ((Struct_141566710_BSGraphics_gRenderer_h*)BSGraphics_gRenderer)->unk20A0, (int64_t)v24)->unk00;
-            if (((void*)g_BSGraphics_Renderer_Init_07b70_ptr_3) != v25) {
+            int rendererIndex = sub_141015790();
+            void* rendererResource = (rendererIndex == -1) ? nullptr : ARRAY_ELEMENT(Struct_141566710_BSGraphics_gRenderer_el, ((Struct_141566710_BSGraphics_gRenderer_h*)BSGraphics_gRenderer)->unk20A0, (int64_t)rendererIndex)->unk00;
+            if (((void*)g_BSGraphics_Renderer_Init_07b70_ptr_3) != rendererResource) {
                 (g_BSGraphics_Renderer_Init_07b70_index) |= 4u;
                 (g_BSGraphics_RenderLocalMap_pStateCache) |= 1u;
-                (*(void**)&g_BSGraphics_Renderer_Init_07b70_ptr_3) = v25;
+                (*(void**)&g_BSGraphics_Renderer_Init_07b70_ptr_3) = rendererResource;
                 g_BSGraphics_ExecuteImagespacePass_flag = 1;
             }
 
-            unsigned int v26 = g_BSGraphics_Renderer_Init_07b70_int;
+            unsigned int dirtyFlags = g_BSGraphics_Renderer_Init_07b70_int;
             if (g_BSGraphics_Renderer_Init_07b70_int_7 != 0) {
-                v26 |= 4u;
+                dirtyFlags |= 4u;
                 g_BSGraphics_Renderer_Init_07b70_int_7 = 0;
-                g_BSGraphics_Renderer_Init_07b70_int = v26;
+                g_BSGraphics_Renderer_Init_07b70_int = dirtyFlags;
             }
             if (g_BSGraphics_Renderer_Init_07b70_int_22 != 0) {
-                v26 |= 4u;
+                dirtyFlags |= 4u;
                 g_BSGraphics_Renderer_Init_07b70_int_22 = 0;
-                g_BSGraphics_Renderer_Init_07b70_int = v26;
+                g_BSGraphics_Renderer_Init_07b70_int = dirtyFlags;
             }
 
             if (g_Main_DrawWorld_Init_flag && g_ProcessPendingHandleQueue_BSTArrayBase != 0) {
-                int v27 = sub_141015790();
-                void* v28 = (v27 == -1) ? nullptr : ARRAY_ELEMENT(Struct_141566710_BSGraphics_gRenderer_el, ((Struct_141566710_BSGraphics_gRenderer_h*)BSGraphics_gRenderer)->unk20A0, (int64_t)v27)->unk08;
-                if (g_BSGraphics_Renderer_Init_07b70_ptr_6 != v28) {
+                int altRendererIndex = sub_141015790();
+                void* altRendererResource = (altRendererIndex == -1) ? nullptr : ARRAY_ELEMENT(Struct_141566710_BSGraphics_gRenderer_el, ((Struct_141566710_BSGraphics_gRenderer_h*)BSGraphics_gRenderer)->unk20A0, (int64_t)altRendererIndex)->unk08;
+                if (g_BSGraphics_Renderer_Init_07b70_ptr_6 != altRendererResource) {
                     (g_BSGraphics_Renderer_Init_07b70_index) |= 0x20u;
                     (g_BSGraphics_RenderLocalMap_pStateCache) |= 1u;
-                    g_BSGraphics_Renderer_Init_07b70_ptr_6 = v28;
+                    g_BSGraphics_Renderer_Init_07b70_ptr_6 = altRendererResource;
                     g_BSGraphics_ExecuteImagespacePass_flag = 1;
                 }
             }
@@ -686,40 +686,40 @@ bool BSUtilityShader::SetupTechnique(uint32_t globalTechnique /* src: GUESS (med
             }
         }
 
-        NiCamera* d28 = g_pNiCamera;
-        float* v29 = (float*)(pixelConstants->unk08);
-        float v30 = d28->viewFrustum.fNear;
-        float v31 = d28->viewFrustum.fFar;
+        NiCamera* camera = g_pNiCamera;
+        float* pixelFloats = (float*)(pixelConstants->unk08);
+        float nearPlane = camera->viewFrustum.fNear;
+        float farPlane = camera->viewFrustum.fFar;
 
         if ((technique & 0x200000) != 0) {
-            Struct_141550010* v32 = (Struct_141550010*)*(char**)&g_pMainShadowSceneNode->sunShadowDirLight;
-            float* v33 = v29 + pixelShaderState->unk4B;
-            float* v34 = v29 + pixelShaderState->unk4C;
-            unsigned int unk140 = v32->unk140;
+            Struct_141550010* sunShadowLight = (Struct_141550010*)*(char**)&g_pMainShadowSceneNode->sunShadowDirLight;
+            float* splitDepthNear = pixelFloats + pixelShaderState->unk4B;
+            float* splitDepthFar = pixelFloats + pixelShaderState->unk4C;
+            unsigned int unk140 = sunShadowLight->unk140;
             unsigned int index = 0;
             if (unk140) {
-                float v37 = v31 * v30;
-                float v38 = v31 - v30;
+                float nearFarProduct = farPlane * nearPlane;
+                float depthRange = farPlane - nearPlane;
                 do {
-                    float f1 = *(float*)&((Struct_141566710_v32*)(&((unsigned int*)v32)[index]))->unk5A4;
-                    v33[index] = (f1 * v31 - v37) / (f1 * v38);
-                    float f2 = *(float*)&((Struct_141566710_v32*)(&((unsigned int*)v32)[index]))->unk598;
-                    v34[index] = (f2 * v31 - v37) / (f2 * v38);
+                    float splitDistance = *(float*)&((Struct_141566710_v32*)(&((unsigned int*)sunShadowLight)[index]))->unk5A4;
+                    splitDepthNear[index] = (splitDistance * farPlane - nearFarProduct) / (splitDistance * depthRange);
+                    float splitDistanceB = *(float*)&((Struct_141566710_v32*)(&((unsigned int*)sunShadowLight)[index]))->unk598;
+                    splitDepthFar[index] = (splitDistanceB * farPlane - nearFarProduct) / (splitDistanceB * depthRange);
                     ++index;
-                    unk140 = v32->unk140;
+                    unk140 = sunShadowLight->unk140;
                 } while (index < unk140);
             }
-            ((unsigned int*)v33)[2] = ((unsigned int*)v33)[unk140 - 1];
-            v33[3] = v32->unk140;
-            v34[3] = kInt32_4;
+            ((unsigned int*)splitDepthNear)[2] = ((unsigned int*)splitDepthNear)[unk140 - 1];
+            splitDepthNear[3] = sunShadowLight->unk140;
+            splitDepthFar[3] = kInt32_4;
 
             if (g_BSGraphics_State_UpdateCameraData_flag) {
                 unsigned int unk53 = shaderProgramData->unk53;
-                unsigned int* v40 = (unsigned int*)(vertexConstants->unk08);
-                v40[unk53] = ((unsigned int*)v33)[0];
-                v40[unk53 + 1] = ((unsigned int*)v33)[1];
-                v40[unk53 + 2] = ((unsigned int*)v33)[2];
-                v40[unk53 + 3] = 0;
+                unsigned int* vertexWords = (unsigned int*)(vertexConstants->unk08);
+                vertexWords[unk53] = ((unsigned int*)splitDepthNear)[0];
+                vertexWords[unk53 + 1] = ((unsigned int*)splitDepthNear)[1];
+                vertexWords[unk53 + 2] = ((unsigned int*)splitDepthNear)[2];
+                vertexWords[unk53 + 3] = 0;
             }
             if ((unsigned int)(g_BSShaderManager_Initialize_int_2 - 2) <= 2) {
                 unk08[unk47 + 2] = fPoissonRadiusScale_Display / (float)BSShadowLight_uiPrimaryResolution;
@@ -727,8 +727,8 @@ bool BSUtilityShader::SetupTechnique(uint32_t globalTechnique /* src: GUESS (med
             }
         } else {
             unsigned int unk4B = pixelShaderState->unk4B;
-            v29[unk4B] = g_BSGraphics_RenderQueuedPasses_float;
-            v29[unk4B + 1] = kInt32_4;
+            pixelFloats[unk4B] = g_BSGraphics_RenderQueuedPasses_float;
+            pixelFloats[unk4B + 1] = kInt32_4;
             float* v29_b = (float*)(pixelConstants->unk08);
             v29_b[pixelShaderState->unk4C + 3] = kInt32_4;
             if ((g_BSGraphics_Renderer_Init_07b70_int_3) != 1) {
@@ -736,27 +736,27 @@ bool BSUtilityShader::SetupTechnique(uint32_t globalTechnique /* src: GUESS (med
                 g_BSGraphics_Renderer_Init_07b70_int_3 = 1;
             }
             if ((unsigned int)(g_BSShaderManager_Initialize_int_2 - 2) <= 2) {
-                float v42 = fPoissonRadiusScale_Display / (float)BSShadowLight_uiPrimaryResolution;
-                unk08[unk47 + 2] = v42;
-                unk08[unk47 + 3] = fPoissonRadiusScale_Display * v42;
+                float poissonRadius = fPoissonRadiusScale_Display / (float)BSShadowLight_uiPrimaryResolution;
+                unk08[unk47 + 2] = poissonRadius;
+                unk08[unk47 + 3] = fPoissonRadiusScale_Display * poissonRadius;
             }
         }
 
-        float* v43 = (float*)(pixelConstants->unk08) + pixelShaderState->unk4D;
-        if (v43) {
+        float* fadeFactors = (float*)(pixelConstants->unk08) + pixelShaderState->unk4D;
+        if (fadeFactors) {
             float sq = fMaxFocusShadowMapDistance_Display * fMaxFocusShadowMapDistance_Display;
             unsigned int index = 0;
             if (g_ProcessPendingHandleQueue_BSTArrayBase > 0) {
                 do {
                     float threshold = fFadingFracStart * sq;
-                    float v46 = ARRAY_ELEMENT(Struct_g_pElem_el, g_pElem, index)->unk00;
-                    float v47;
-                    if (v46 < threshold) {
-                        v47 = 1.0f;
+                    float distanceSq = ARRAY_ELEMENT(Struct_g_pElem_el, g_pElem, index)->unk00;
+                    float fadeAmount;
+                    if (distanceSq < threshold) {
+                        fadeAmount = 1.0f;
                     } else {
-                        v47 = (sq - v46) / (sq - threshold);
+                        fadeAmount = (sq - distanceSq) / (sq - threshold);
                     }
-                    v43[index] = v47;
+                    fadeFactors[index] = fadeAmount;
                     ++index;
                 } while (index < g_ProcessPendingHandleQueue_BSTArrayBase);
             }
@@ -766,13 +766,13 @@ bool BSUtilityShader::SetupTechnique(uint32_t globalTechnique /* src: GUESS (med
             float* cursor = (float*)&mapped;
             unsigned int index = 0;
             float base = g_BSShaderManager_Initialize_float_5;
-            float v53 = base * 0.2f;
-            float v54 = base - 5.0f;
+            float scaledBase = base * 0.2f;
+            float shiftedBase = base - 5.0f;
             do {
-                float v55 = ((float)index + 1.0f) * 0.5f;
-                float p = powf(v53, v55);
+                float ramp = ((float)index + 1.0f) * 0.5f;
+                float p = powf(scaledBase, ramp);
                 ++index;
-                *cursor++ = (p * 5.0f) * (1.0f - 0.5f) + (v54 * v55 + 5.0f) * 0.5f;
+                *cursor++ = (p * 5.0f) * (1.0f - 0.5f) + (shiftedBase * ramp + 5.0f) * 0.5f;
             } while (index < 2);
             unsigned int off = pixelShaderState->unk4B;
             float* dst = (float*)(pixelConstants->unk08) + off;
@@ -918,133 +918,134 @@ struct Struct_1415673f0_dstBase_a {
 }
 
 // sub_1415673f0  name: BSUtilityShader::SetupGeometry  // src: COMMONLIB (vtable slot 0x6: void SetupGeometry(BSRenderPass* pass, uint32_t flags) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1415673f0: shader constant buffer and render state setup for lighting/geometry pass
-void BSUtilityShader::SetupGeometry(BSRenderPass* a2) {
+void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medium) */) {
     SKD_FN(1415673f0);
-    Struct_1415673f0_v2* v2 = nullptr;
-    Struct_1415673f0_v20* v94 = (Struct_1415673f0_v20*)(*(unsigned char**)&BSGraphics_pDefaultContext);
-    BSPixelShaderState* v5 = (BSPixelShaderState*)(*(unsigned char**)&g_BSGraphics_SetPixelShader_pBSPixelShaderState);
-    Struct_141568300* v6 = (Struct_141568300*)&v94->unk38;
+    Struct_1415673f0_v2* leafAnimNode = nullptr;
+    Struct_1415673f0_v20* programData = (Struct_1415673f0_v20*)(*(unsigned char**)&BSGraphics_pDefaultContext);
+    BSPixelShaderState* pixelShaderState = (BSPixelShaderState*)(*(unsigned char**)&g_BSGraphics_SetPixelShader_pBSPixelShaderState);
+    Struct_141568300* vertexCBuffer = (Struct_141568300*)&programData->unk38;
     void* mapOut[2];  // src: GUESS (medium)
 
-    if (v6->unk00) {
+    if (vertexCBuffer->unk00) {
         void* ctx = BSGraphics_pContext;  // src: GUESS (medium)
-        ((void (*)(void*, void*, unsigned int, unsigned int, unsigned int, void**))(*(ID3D11DeviceContext_vtbl**)ctx)->Map)(ctx, v6->unk00, 0, 4, 0, mapOut);  // class: GUESS (confidence: medium) (read, not recorded)
-        v6->unk08 = mapOut[0];
+        ((void (*)(void*, void*, unsigned int, unsigned int, unsigned int, void**))(*(ID3D11DeviceContext_vtbl**)ctx)->Map)(ctx, vertexCBuffer->unk00, 0, 4, 0, mapOut);  // class: GUESS (confidence: medium) (read, not recorded)
+        vertexCBuffer->unk08 = mapOut[0];
     }
 
-    Struct_141568300* v9;
-    if (v5) {
-        v9 = (Struct_141568300*)&v5->perGeometryBuffer;
-        if (v9->unk00) {
+    Struct_141568300* pixelCBuffer;
+    if (pixelShaderState) {
+        pixelCBuffer = (Struct_141568300*)&pixelShaderState->perGeometryBuffer;
+        if (pixelCBuffer->unk00) {
             void* ctx = BSGraphics_pContext;  // src: GUESS (medium)
-            ((void (*)(void*, void*, unsigned int, unsigned int, unsigned int, void**))(*(ID3D11DeviceContext_vtbl**)ctx)->Map)(ctx, v9->unk00, 0, 4, 0, mapOut);  // class: GUESS (confidence: medium) (read, not recorded)
-            v9->unk08 = mapOut[0];
+            ((void (*)(void*, void*, unsigned int, unsigned int, unsigned int, void**))(*(ID3D11DeviceContext_vtbl**)ctx)->Map)(ctx, pixelCBuffer->unk00, 0, 4, 0, mapOut);  // class: GUESS (confidence: medium) (read, not recorded)
+            pixelCBuffer->unk08 = mapOut[0];
         }
     } else {
-        v9 = nullptr;
+        pixelCBuffer = nullptr;
     }
 
-    BSGeometry* v10 = a2->geometry;
-    unsigned int v11 = this->currentTechnique;
-    Struct_1415673f0_v12* v12 = (Struct_1415673f0_v12*)*(char**)&a2->shaderProperty;
-    Struct_1415673f0_v36* v81 = nullptr;
-    float* v13 = (float*)&v10->world;
-    float* v93 = v13;
+    BSGeometry* shape = renderPass->geometry;
+    unsigned int technique = this->currentTechnique;
+    Struct_1415673f0_v12* propertyData = (Struct_1415673f0_v12*)*(char**)&renderPass->shaderProperty;
+    Struct_1415673f0_v36* opacityBlock = nullptr;
+    float* worldTransform = (float*)&shape->world;
+    float* worldBase = worldTransform;
     NiTransformBuf trans;  // src: GUESS (medium)
     float mat90[16];  // src: GUESS (medium)
 
-    Struct_1415673f0_v20* v20;
-    if ((v11 & 4) == 0) {
-        if (v10->AsParticlesGeom()) {
-            __m128 r0 = _mm_loadu_ps((const float*)&v10->world);  // src: GUESS (low)
-            float r2z = v10->world.rotate.entry[2][2];  // src: GUESS (low)
-            float py = v10->modelBound.center.y;  // src: GUESS (low)
-            float px = v10->modelBound.center.x;  // src: GUESS (low)
-            float pz = v10->modelBound.center.z;  // src: GUESS (low)
-            __m128 r1 = _mm_loadu_ps(&v10->world.rotate.entry[1][1]);  // src: GUESS (low)
-            float scale = v10->world.scale;  // src: GUESS (low)
+    Struct_1415673f0_v20* programDataCopy;
+    if ((technique & 4) == 0) {
+        if (shape->AsParticlesGeom()) {
+            __m128 rotationRowA = _mm_loadu_ps((const float*)&shape->world);  // src: GUESS (low)
+            float r2z = shape->world.rotate.entry[2][2];  // src: GUESS (low)
+            float py = shape->modelBound.center.y;  // src: GUESS (low)
+            float px = shape->modelBound.center.x;  // src: GUESS (low)
+            float pz = shape->modelBound.center.z;  // src: GUESS (low)
+            __m128 rotationRowB = _mm_loadu_ps(&shape->world.rotate.entry[1][1]);  // src: GUESS (low)
+            float scale = shape->world.scale;  // src: GUESS (low)
 
             trans.r2z = r2z;
             trans.scale = scale;
-            _mm_storeu_ps((float*)&trans.r0, r0);
-            _mm_storeu_ps((float*)&trans.r1, r1);
+            _mm_storeu_ps((float*)&trans.r0, rotationRowA);
+            _mm_storeu_ps((float*)&trans.r1, rotationRowB);
 
-            float tx = ((_mm_cvtss_f32(_mm_shuffle_ps(r0, r0, 0x55)) * py + _mm_cvtss_f32(r0) * px) + _mm_cvtss_f32(_mm_shuffle_ps(r0, r0, 0xaa)) * pz) * scale + v10->world.translate.x;  // src: GUESS (low)
+            float tx = ((_mm_cvtss_f32(_mm_shuffle_ps(rotationRowA, rotationRowA, 0x55)) * py + _mm_cvtss_f32(rotationRowA) * px) + _mm_cvtss_f32(_mm_shuffle_ps(rotationRowA, rotationRowA, 0xaa)) * pz) * scale + shape->world.translate.x;  // src: GUESS (low)
             trans.tx = tx;
 
-            float ty = ((_mm_cvtss_f32(r1) * py + _mm_cvtss_f32(_mm_shuffle_ps(r0, r0, 0xff)) * px) + _mm_cvtss_f32(_mm_shuffle_ps(r1, r1, 0x55)) * pz) * scale + v10->world.translate.y;  // src: GUESS (low)
-            float tz = ((_mm_cvtss_f32(_mm_shuffle_ps(r1, r1, 0xaa)) * px + _mm_cvtss_f32(_mm_shuffle_ps(r1, r1, 0xff)) * py) + trans.r2z * pz) * scale + v10->world.translate.z;  // src: GUESS (low)
+            float ty = ((_mm_cvtss_f32(rotationRowB) * py + _mm_cvtss_f32(_mm_shuffle_ps(rotationRowA, rotationRowA, 0xff)) * px) + _mm_cvtss_f32(_mm_shuffle_ps(rotationRowB, rotationRowB, 0x55)) * pz) * scale + shape->world.translate.y;  // src: GUESS (low)
+            float tz = ((_mm_cvtss_f32(_mm_shuffle_ps(rotationRowB, rotationRowB, 0xaa)) * px + _mm_cvtss_f32(_mm_shuffle_ps(rotationRowB, rotationRowB, 0xff)) * py) + trans.r2z * pz) * scale + shape->world.translate.z;  // src: GUESS (low)
 
             trans.ty = ty;
             trans.tz = tz;
             NiTransform_ToCameraRelativeMatrix(mat90, &trans);
         } else {
-            NiTransform_ToCameraRelativeMatrix(mat90, &v10->world);
+            NiTransform_ToCameraRelativeMatrix(mat90, &shape->world);
         }
-        v20 = v94;
-        D3DXMatrixTranspose_a9c78(&((float*)v6->unk08)[v94->unk50], mat90);
-        v11 = this->currentTechnique;
-        v13 = v93;
+        programDataCopy = programData;
+        D3DXMatrixTranspose_a9c78(&((float*)vertexCBuffer->unk08)[programData->unk50], mat90);
+        technique = this->currentTechnique;
+        worldTransform = worldBase;
     } else {
-        v20 = v94;
+        programDataCopy = programData;
     }
 
     float one = kFloat_1_copy10;  // src: GUESS (medium)
     float zero = 0.0f;  // src: GUESS (medium)
 
-    if ((v11 & 0x1e00000) != 0) {
-        Struct_14151a160* pPtr = (Struct_14151a160*)(((unsigned char)a2->numLights > 0) ? (char**)a2->sceneLights : nullptr);  // src: GUESS (low)
-        Struct_1415673f0_v23* v23 = (Struct_1415673f0_v23*)pPtr->unk00;
-        BSUtilityShader_SetupShadowMapResources(a2, 0);
-        BSUtilityShader_UploadBoneMatrices(a2, 0, v9);
+    if ((technique & 0x1e00000) != 0) {
+        Struct_14151a160* pPtr = (Struct_14151a160*)(((unsigned char)renderPass->numLights > 0) ? (char**)renderPass->sceneLights : nullptr);  // src: GUESS (low)
+        Struct_1415673f0_v23* sceneLight = (Struct_1415673f0_v23*)pPtr->unk00;
+        BSUtilityShader_SetupShadowMapResources(renderPass, 0);
+        BSUtilityShader_UploadBoneMatrices(renderPass, 0, pixelCBuffer);
 
-        Struct_14154c370* p48 = (Struct_14154c370*)(*(unsigned char**)&BSGraphics_pDefaultContext);  // src: GUESS (low)
-        BSPixelShaderState* p50 = (BSPixelShaderState*)(*(unsigned char**)&g_BSGraphics_SetPixelShader_pBSPixelShaderState);  // src: GUESS (low)
-        float val = (v23->unk63 != 0) ? BSShadowLight_fFadeDistanceSquared : kFloat_1e8;  // src: GUESS (medium)
-        ((float*)v6->unk08)[p48->unk55] = val;
-        ((Struct_1415673f0_unk08_a*)v9->unk08)->unk08[p50->pointLightColorROffset] = val;
+        Struct_14154c370* shaderData = (Struct_14154c370*)(*(unsigned char**)&BSGraphics_pDefaultContext);  // src: GUESS (low)
+        BSPixelShaderState* pixelStateCopy = (BSPixelShaderState*)(*(unsigned char**)&g_BSGraphics_SetPixelShader_pBSPixelShaderState);  // src: GUESS (low)
+        float val = (sceneLight->unk63 != 0) ? BSShadowLight_fFadeDistanceSquared : kFloat_1e8;  // src: GUESS (medium)
+        ((float*)vertexCBuffer->unk08)[shaderData->unk55] = val;
+        ((Struct_1415673f0_unk08_a*)pixelCBuffer->unk08)->unk08[pixelStateCopy->pointLightColorROffset] = val;
 
         unsigned int flags = this->currentTechnique;  // src: GUESS (medium)
         if ((flags & 0x1800000) != 0) {
-            ((unsigned int*)v9->unk08)[v5->pointLightColorROffset] = v23->unk48->unk128;
+            ((unsigned int*)pixelCBuffer->unk08)[pixelShaderState->pointLightColorROffset] = sceneLight->unk48->unk128;
         } else if ((flags & 0x400000) != 0) {
-            ((unsigned int*)v9->unk08)[v5->pointLightColorROffset] = v23->unk568;
+            ((unsigned int*)pixelCBuffer->unk08)[pixelShaderState->pointLightColorROffset] = sceneLight->unk568;
         }
 
-        Struct_1415673f0_v20* v32;
+        Struct_1415673f0_v20* programDataAlias;
         if ((this->currentTechnique & 0x200000) == 0) {
             BSGraphics_SetScissorRect(
                 BSGraphics_gRenderer,
-                v23->unk544,
-                v23->unk550,
-                v23->unk548 - v23->unk544,
-                v23->unk54C - v23->unk550);
+                sceneLight->unk544,
+                sceneLight->unk550,
+                sceneLight->unk548 - sceneLight->unk544,
+                sceneLight->unk54C - sceneLight->unk550);
 
             NiAVObject* cam = (NiAVObject*)BSShaderManager_spMainCamera;  // src: GUESS (low)
-            Struct_1415673f0_node* node = (Struct_1415673f0_node*)v23->unk48;  // src: GUESS (low)
+            Struct_1415673f0_node* node = (Struct_1415673f0_node*)sceneLight->unk48;  // src: GUESS (low)
             float dist = (node->unkA4 - cam->world.translate.y) * cam->world.rotate.entry[1][0] + (node->unkA0 - cam->world.translate.x) * cam->world.rotate.entry[0][0] + (node->unkA8 - cam->world.translate.z) * cam->world.rotate.entry[2][0] + node->unk128;  // src: GUESS (low)
 
-            float maxDist = (v23->unk63 != 0) ? g_BSShaderManager_Initialize_float_5 : kFloat_10000;  // src: GUESS (low)
-            NiCamera* d28 = g_pNiCamera;  // src: GUESS (medium)
+            float maxDist = (sceneLight->unk63 != 0) ? g_BSShaderManager_Initialize_float_5 : kFloat_10000;  // src: GUESS (low)
+            NiCamera* camera = g_pNiCamera;  // src: GUESS (medium)
             float clampedDist = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(maxDist), _mm_set_ss(dist)));  // src: GUESS (medium)
-            float fFar = d28->viewFrustum.fFar;  // src: GUESS (medium)
-            float fNear = d28->viewFrustum.fNear;  // src: GUESS (medium)
+            float fFar = camera->viewFrustum.fFar;  // src: GUESS (medium)
+            float fNear = camera->viewFrustum.fNear;  // src: GUESS (medium)
             float ratio = (clampedDist * fFar - fFar * fNear) / ((fFar - fNear) * clampedDist);  // src: GUESS (medium)
             if (ratio > one) {
                 ratio = one;
             } else if (ratio < zero) {
                 ratio = 0.0f;
             }
-            v32 = v94;
-            ((Struct_1415673f0_unk08_a2*)v6->unk08)->unk08[v94->unk55] = ratio;
+            programDataAlias = programData;
+            ((Struct_1415673f0_unk08_a2*)vertexCBuffer->unk08)->unk08[programData->unk55] = ratio;
         } else {
-            v32 = v94;
+            programDataAlias = programData;
         }
 
-        if (a2->accumulationHint == 10) {
-            Struct_1415673f0_prop* prop = (Struct_1415673f0_prop*)v12->unk60;  // src: GUESS (medium)
-            float fVal = ((unsigned char)a2->LODMode & 0x80) ? prop->unk14C : prop->unk130;  // src: GUESS (low)
+        if (renderPass->accumulationHint == 10) {
+            Struct_1415673f0_prop* prop = (Struct_1415673f0_prop*)propertyData->unk60;  // src: GUESS (medium)
+            float fVal = ((unsigned char)renderPass->LODMode & 0x80) ? prop->unk14C : prop->unk130;  // src: GUESS (low)
             unsigned int iVal = (unsigned char)(int64_t)(fVal * kFloat_31);  // src: GUESS (low)
             if ((g_UI3DSceneManager_DrawUIElements_int) != 11 || (g_UI3DSceneManager_DrawUIElements_int_2) != iVal) {
                 (g_BSGraphics_RenderLocalMap_pStateCache) |= 8;
@@ -1052,109 +1053,109 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* a2) {
                 g_UI3DSceneManager_DrawUIElements_int_2 = iVal;
             }
         }
-        v94 = v32;
+        programData = programDataAlias;
     } else {
-        if ((v11 & 0x20004000) != 0x4000) {
-            unsigned int v35 = (g_BSWaterShader_SetupGeometry_int);
-            unsigned int v41;
-            Struct_1415673f0_v36* v36;
-            Struct_1415673f0_v37* v37;
-            if ((v11 & 0x100000) != 0 && (v36 = (Struct_1415673f0_v36*)v12->unk68, (v81 = v36) != nullptr) && (v37 = (Struct_1415673f0_v37*)v36->unk20) != nullptr) {
-                Struct_141567010_samplerInfo* v38 = v37->unk48;
-                void* v39 = v38 ? v38->unk10 : nullptr;
-                if (g_BSGraphics_Renderer_Init_07b70_ptr[0] != (unsigned long long)v39) {
+        if ((technique & 0x20004000) != 0x4000) {
+            unsigned int waterMode = (g_BSWaterShader_SetupGeometry_int);
+            unsigned int stateBits;
+            Struct_1415673f0_v36* textureBlock;
+            Struct_1415673f0_v37* textureSet;
+            if ((technique & 0x100000) != 0 && (textureBlock = (Struct_1415673f0_v36*)propertyData->unk68, (opacityBlock = textureBlock) != nullptr) && (textureSet = (Struct_1415673f0_v37*)textureBlock->unk20) != nullptr) {
+                Struct_141567010_samplerInfo* samplerDesc = textureSet->unk48;
+                void* samplerHandle = samplerDesc ? samplerDesc->unk10 : nullptr;
+                if (g_BSGraphics_Renderer_Init_07b70_ptr[0] != (unsigned long long)samplerHandle) {
                     (g_BSGraphics_Renderer_Init_07b70_index) |= 1;
-                    g_BSGraphics_Renderer_Init_07b70_ptr[0] = (unsigned long long)v39;
+                    g_BSGraphics_Renderer_Init_07b70_ptr[0] = (unsigned long long)samplerHandle;
                 }
-                unsigned int c08 = g_BSGraphics_Renderer_Init_07b70_int;  // src: GUESS (low)
+                unsigned int pendingBits = g_BSGraphics_Renderer_Init_07b70_int;  // src: GUESS (low)
                 if (g_BSGraphics_Renderer_Init_07b70_int_5[0] != 3) {
-                    c08 |= 1;
+                    pendingBits |= 1;
                     g_BSGraphics_Renderer_Init_07b70_int_5[0] = 3;
-                    g_BSGraphics_Renderer_Init_07b70_int = c08;
+                    g_BSGraphics_Renderer_Init_07b70_int = pendingBits;
                 }
                 if (g_BSGraphics_Renderer_Init_07b70_int_20[0] != 3) {
-                    c08 |= 1;
+                    pendingBits |= 1;
                     g_BSGraphics_Renderer_Init_07b70_int_20[0] = 3;
-                    g_BSGraphics_Renderer_Init_07b70_int = c08;
+                    g_BSGraphics_Renderer_Init_07b70_int = pendingBits;
                 }
-                v41 = (g_BSGraphics_RenderLocalMap_pStateCache);
+                stateBits = (g_BSGraphics_RenderLocalMap_pStateCache);
                 if ((g_BSGraphics_Renderer_Init_07b70_index_2) != 1) {
-                    v41 |= 0x40;
+                    stateBits |= 0x40;
                     g_BSGraphics_Renderer_Init_07b70_index_2 = 1;
-                    g_BSGraphics_RenderLocalMap_pStateCache = v41;
+                    g_BSGraphics_RenderLocalMap_pStateCache = stateBits;
                 }
                 if ((g_BSGraphics_RenderLocalMap_index) != 3) {
                     g_BSGraphics_RenderLocalMap_index = 3;
-                    if (v35 == 3)
-                        v41 &= ~4u;
+                    if (waterMode == 3)
+                        stateBits &= ~4u;
                     else
-                        v41 |= 4u;
-                    g_BSGraphics_RenderLocalMap_pStateCache = v41;
+                        stateBits |= 4u;
+                    g_BSGraphics_RenderLocalMap_pStateCache = stateBits;
                 }
-                unsigned int cb0 = (g_BSGraphics_RenderLocalMap_int);  // src: GUESS (low)
-                g_BSUtilityShader_int_2 = cb0;
-                if (cb0) {
-                    v41 |= 0x80;
+                unsigned int localMapFlag = (g_BSGraphics_RenderLocalMap_int);  // src: GUESS (low)
+                g_BSUtilityShader_int_2 = localMapFlag;
+                if (localMapFlag) {
+                    stateBits |= 0x80;
                     g_BSGraphics_RenderLocalMap_int = 0;
-                    g_BSGraphics_RenderLocalMap_pStateCache = v41;
+                    g_BSGraphics_RenderLocalMap_pStateCache = stateBits;
                 }
             } else {
-                v41 = (g_BSGraphics_RenderLocalMap_pStateCache);
+                stateBits = (g_BSGraphics_RenderLocalMap_pStateCache);
             }
 
-            unsigned int v42 = this->currentTechnique;
-            if ((v42 & 0x1e00100) == 0x100) {
-                NiTransform_ToCameraRelativeMatrix(&trans, v13);
-                D3DXMatrixTranspose_a9c78(&((float*)v6->unk08)[v20->unk50], &trans);
-                v42 = this->currentTechnique;
-                v35 = (g_BSWaterShader_SetupGeometry_int);
-                v41 = (g_BSGraphics_RenderLocalMap_pStateCache);
+            unsigned int techniqueWord = this->currentTechnique;
+            if ((techniqueWord & 0x1e00100) == 0x100) {
+                NiTransform_ToCameraRelativeMatrix(&trans, worldTransform);
+                D3DXMatrixTranspose_a9c78(&((float*)vertexCBuffer->unk08)[programDataCopy->unk50], &trans);
+                techniqueWord = this->currentTechnique;
+                waterMode = (g_BSWaterShader_SetupGeometry_int);
+                stateBits = (g_BSGraphics_RenderLocalMap_pStateCache);
             }
 
-            if ((v42 & 0x1200) == 0x1200) {
+            if ((techniqueWord & 0x1200) == 0x1200) {
                 if ((g_UI3DSceneManager_DrawUIElements_int) != 1 || (g_UI3DSceneManager_DrawUIElements_int_2) != 0xff) {
-                    v41 |= 8;
+                    stateBits |= 8;
                     g_UI3DSceneManager_DrawUIElements_int = 1;
-                    g_BSGraphics_RenderLocalMap_pStateCache = v41;
+                    g_BSGraphics_RenderLocalMap_pStateCache = stateBits;
                     g_UI3DSceneManager_DrawUIElements_int_2 = 0xff;
                 }
                 if ((g_BSGraphics_RenderLocalMap_int) != 0) {
-                    v41 |= 0x80;
+                    stateBits |= 0x80;
                     g_BSGraphics_RenderLocalMap_int = 0;
-                    g_BSGraphics_RenderLocalMap_pStateCache = v41;
+                    g_BSGraphics_RenderLocalMap_pStateCache = stateBits;
                 }
                 if ((g_BSGraphics_RenderLocalMap_index) != 0) {
                     g_BSGraphics_RenderLocalMap_index = 0;
-                    if (v35 != 0)
-                        v41 |= 4;
+                    if (waterMode != 0)
+                        stateBits |= 4;
                     else
-                        v41 &= ~4u;
-                    g_BSGraphics_RenderLocalMap_pStateCache = v41;
+                        stateBits &= ~4u;
+                    g_BSGraphics_RenderLocalMap_pStateCache = stateBits;
                 }
-                ((float*)v6->unk08)[v20->unk57] = g_TESWaterSystem_UpdateWaterSystem_float_2;
-                ReleaseHeldRef_10220((__int64)BSGraphics_gRenderer, (char*)v5);
+                ((float*)vertexCBuffer->unk08)[programDataCopy->unk57] = g_TESWaterSystem_UpdateWaterSystem_float_2;
+                ReleaseHeldRef_10220((__int64)BSGraphics_gRenderer, (char*)pixelShaderState);
             } else {
-                if ((v42 & 0x200) != 0) {
-                    Struct_1415673f0_v44* v44 = (Struct_1415673f0_v44*)(&((float*)v6->unk08)[v20->unk52]);  // src: GUESS (low)
-                    if ((v42 & 0x400) != 0) {
-                        BSUtilities_GetInverseWorldMatrix(v93, 0, &trans);
-                        unsigned long long v48 = BSShaderManager_GetCurrentAccumulator();
-                        D3DXVec3TransformCoord_a9ca2(v44, (const void*)(v48 + 0x16c), &trans);
+                if ((techniqueWord & 0x200) != 0) {
+                    Struct_1415673f0_v44* waterParams = (Struct_1415673f0_v44*)(&((float*)vertexCBuffer->unk08)[programDataCopy->unk52]);  // src: GUESS (low)
+                    if ((techniqueWord & 0x400) != 0) {
+                        BSUtilities_GetInverseWorldMatrix(worldBase, 0, &trans);
+                        unsigned long long accumulator = BSShaderManager_GetCurrentAccumulator();
+                        D3DXVec3TransformCoord_a9ca2(waterParams, (const void*)(accumulator + 0x16c), &trans);
                     }
-                    v44->unk0C = v12->unk104;
-                    v41 = (g_BSGraphics_RenderLocalMap_pStateCache);
+                    waterParams->unk0C = propertyData->unk104;
+                    stateBits = (g_BSGraphics_RenderLocalMap_pStateCache);
                 }
-                if (v5) {
-                    unsigned int v49 = this->currentTechnique;
-                    if ((v49 & 0x20000) != 0) {
-                        float v50 = (float)(unsigned char)a2->extraParam;
+                if (pixelShaderState) {
+                    unsigned int activeTechnique = this->currentTechnique;
+                    if ((activeTechnique & 0x20000) != 0) {
+                        float extraScalar = (float)(unsigned char)renderPass->extraParam;
                         if (g_BSGraphics_State_UpdateCameraData_flag != 0 && (g_BSShaderManager_SetRenderMode_int - 0x10) <= 1 && (g_BSGraphics_RenderLocalMap_int) != 0) {
-                            v41 |= 0x80;
+                            stateBits |= 0x80;
                             g_BSGraphics_RenderLocalMap_int = 0;
-                            g_BSGraphics_RenderLocalMap_pStateCache = v41;
+                            g_BSGraphics_RenderLocalMap_pStateCache = stateBits;
                         }
                         if (g_BSGraphics_SetWireframeMode_int == 10) {
-                            Opaque_1415673f0_key* key = (Opaque_1415673f0_key*)v12->unk60;  // src: GUESS (medium)
+                            Opaque_1415673f0_key* key = (Opaque_1415673f0_key*)propertyData->unk60;  // src: GUESS (medium)
                             Struct_1415673f0_mgr* mgr = (Struct_1415673f0_mgr*)BSShaderManager_GetCurrentAccumulator();  // src: GUESS (medium)
                             Struct_1415673f0_tbl* tbl = (Struct_1415673f0_tbl*)((Struct_1415673f0_mgr_2*)mgr)->unkD0;  // src: GUESS (medium)
                             unsigned int bucket = ((unsigned int (*)(char*, void*))(*(NiTMapBase_vtbl**)tbl)->KeyToHashIndex)((char*)tbl, key);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
@@ -1167,29 +1168,29 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* a2) {
                                 }
                                 entry = (Struct_1415673f0_entry*)entry->unk00;
                             }
-                            v50 = ((float)(unsigned int)foundVal * kFloat_255) / (float)mgr->unkF0;
+                            extraScalar = ((float)(unsigned int)foundVal * kFloat_255) / (float)mgr->unkF0;
                         }
-                        Struct_1415673f0_dst* dst = (Struct_1415673f0_dst*)&((unsigned int*)v9->unk08)[v5->unk42];  // src: GUESS (medium)
-                        float c128 = kFloat_128;  // src: GUESS (low)
-                        float diff = v50 - c128;  // src: GUESS (low)
-                        float invDiff = c128 - v50;  // src: GUESS (low)
+                        Struct_1415673f0_dst* dst = (Struct_1415673f0_dst*)&((unsigned int*)pixelCBuffer->unk08)[pixelShaderState->unk42];  // src: GUESS (medium)
+                        float midpoint = kFloat_128;  // src: GUESS (low)
+                        float diff = extraScalar - midpoint;  // src: GUESS (low)
+                        float invDiff = midpoint - extraScalar;  // src: GUESS (low)
                         dst->unk0C = 0x3f800000;
                         float absDiff = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(diff), kMask_AllA));  // src: GUESS (low)
-                        float x0 = _mm_cvtss_f32(_mm_max_ss(_mm_min_ss(_mm_set_ss(diff * kFloat_0p007874016), _mm_set_ss(one)), _mm_set_ss(zero)));  // src: GUESS (low)
-                        float x1 = _mm_cvtss_f32(_mm_max_ss(_mm_min_ss(_mm_set_ss(invDiff * kFloat_0p0078125), _mm_set_ss(one)), _mm_set_ss(zero)));  // src: GUESS (low)
-                        float x3 = _mm_cvtss_f32(_mm_max_ss(_mm_min_ss(_mm_set_ss((c128 - absDiff) * kFloat_0p0078125), _mm_set_ss(one)), _mm_set_ss(zero)));  // src: GUESS (low)
-                        dst->unk00 = x0;
-                        dst->unk04 = x1;
-                        dst->unk08 = x3;
-                    } else if ((v49 & 0x80000) != 0) {
-                        size_t off = 4ULL * v5->unk42;  // src: GUESS (low)
-                        char* dst = (char*)v9->unk08;  // src: GUESS (low)
+                        float weightPos = _mm_cvtss_f32(_mm_max_ss(_mm_min_ss(_mm_set_ss(diff * kFloat_0p007874016), _mm_set_ss(one)), _mm_set_ss(zero)));  // src: GUESS (low)
+                        float weightNeg = _mm_cvtss_f32(_mm_max_ss(_mm_min_ss(_mm_set_ss(invDiff * kFloat_0p0078125), _mm_set_ss(one)), _mm_set_ss(zero)));  // src: GUESS (low)
+                        float weightAbs = _mm_cvtss_f32(_mm_max_ss(_mm_min_ss(_mm_set_ss((midpoint - absDiff) * kFloat_0p0078125), _mm_set_ss(one)), _mm_set_ss(zero)));  // src: GUESS (low)
+                        dst->unk00 = weightPos;
+                        dst->unk04 = weightNeg;
+                        dst->unk08 = weightAbs;
+                    } else if ((activeTechnique & 0x80000) != 0) {
+                        size_t off = 4ULL * pixelShaderState->unk42;  // src: GUESS (low)
+                        char* dst = (char*)pixelCBuffer->unk08;  // src: GUESS (low)
                         char* mgr = (char*)BSShaderManager_GetCurrentAccumulator();  // src: GUESS (low)
-                        __m128 v59 = _mm_loadu_ps((const float*)&((Struct_1415673f0_mgr_2*)mgr)->unk118[0]);
+                        __m128 colorRow = _mm_loadu_ps((const float*)&((Struct_1415673f0_mgr_2*)mgr)->unk118[0]);
                         ((Struct_1415673f0_dst_b*)((char*)dst + off))->unk0C = 0x3f800000;
-                        *(float*)(dst + off + 0) = _mm_cvtss_f32(v59);
-                        ((Struct_1415673f0_dst_b*)((char*)dst + off))->unk08 = _mm_cvtss_f32(_mm_shuffle_ps(v59, v59, 0xaa));
-                        ((Struct_1415673f0_dst_b*)((char*)dst + off))->unk04 = _mm_cvtss_f32(_mm_shuffle_ps(v59, v59, 0x55));
+                        *(float*)(dst + off + 0) = _mm_cvtss_f32(colorRow);
+                        ((Struct_1415673f0_dst_b*)((char*)dst + off))->unk08 = _mm_cvtss_f32(_mm_shuffle_ps(colorRow, colorRow, 0xaa));
+                        ((Struct_1415673f0_dst_b*)((char*)dst + off))->unk04 = _mm_cvtss_f32(_mm_shuffle_ps(colorRow, colorRow, 0x55));
                     }
                 }
             }
@@ -1197,21 +1198,21 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* a2) {
     }
 
     if ((this->currentTechnique & 0x4000000) != 0) {
-        void* prop = v12->unk60;  // src: GUESS (medium)
-        char* dstBase = (char*)v6->unk08;  // src: GUESS (low)
-        size_t idx = v94->unk56;  // src: GUESS (low)
-        float v64;
-        if (prop != NiPointer_BSFadeNode_BSFadeNode_spNullFadeNode && prop != nullptr && (v2 = (Struct_1415673f0_v2*)((BSFadeNode*)prop)->AsLeafAnimNode()) != nullptr) {
-            v64 = v2->unk164 * kFloat_6_copy2;
+        void* prop = propertyData->unk60;  // src: GUESS (medium)
+        char* dstBase = (char*)vertexCBuffer->unk08;  // src: GUESS (low)
+        size_t idx = programData->unk56;  // src: GUESS (low)
+        float animSpeed;
+        if (prop != NiPointer_BSFadeNode_BSFadeNode_spNullFadeNode && prop != nullptr && (leafAnimNode = (Struct_1415673f0_v2*)((BSFadeNode*)prop)->AsLeafAnimNode()) != nullptr) {
+            animSpeed = leafAnimNode->unk164 * kFloat_6_copy2;
         } else {
-            v64 = zero;
+            animSpeed = zero;
         }
-        ((Struct_1415673f0_dstBase_a*)dstBase)->unk00[idx] = v64;
+        ((Struct_1415673f0_dstBase_a*)dstBase)->unk00[idx] = animSpeed;
         ((Struct_1415673f0_dstBase_a*)dstBase)->unk04[idx] = *(unsigned int*)&g_pMainShadowSceneNode->windMagnitude;
 
-        float v65;
-        if (v2) {
-            float x = v2->unk158;  // src: GUESS (low)
+        float rootValue;
+        if (leafAnimNode) {
+            float x = leafAnimNode->unk158;  // src: GUESS (low)
             float half_x = x * kFloat_0p5_copy3;  // src: GUESS (low)
             union {
                 float f;
@@ -1220,29 +1221,29 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* a2) {
             u.f = x;
             u.i = 0x5f3759df - (u.i >> 1);
             float y = u.f;  // src: GUESS (low)
-            v65 = (kFloat_1p5 - half_x * y * y) * y * x;
+            rootValue = (kFloat_1p5 - half_x * y * y) * y * x;
         } else {
-            v65 = zero;
+            rootValue = zero;
         }
 
-        float d50 = g_BSShaderManager_Initialize_float;  // src: GUESS (low)
-        float d54 = g_BSShaderManager_Initialize_float_2;  // src: GUESS (low)
-        float v66 = v2 ? v2->unk15C : one;
-        float norm = (one - (v65 - d50) / (d54 - d50)) * v66;  // src: GUESS (low)
-        norm = _mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_set_ss(norm), _mm_set_ss(zero)), _mm_set_ss(v66)));
+        float rangeMin = g_BSShaderManager_Initialize_float;  // src: GUESS (low)
+        float rangeMax = g_BSShaderManager_Initialize_float_2;  // src: GUESS (low)
+        float normCeiling = leafAnimNode ? leafAnimNode->unk15C : one;
+        float norm = (one - (rootValue - rangeMin) / (rangeMax - rangeMin)) * normCeiling;  // src: GUESS (low)
+        norm = _mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_set_ss(norm), _mm_set_ss(zero)), _mm_set_ss(normCeiling)));
         ((Struct_1415673f0_dstBase_a*)dstBase)->unk08[idx] = norm;
-        ((Struct_1415673f0_dstBase_a*)dstBase)->unk0C[idx] = v2 ? v2->unk160 : one;
+        ((Struct_1415673f0_dstBase_a*)dstBase)->unk0C[idx] = leafAnimNode ? leafAnimNode->unk160 : one;
     }
 
-    Struct_1415673f0_v68* v68 = (Struct_1415673f0_v68*)BSRenderPass_GetAlphaProperty((char*)a2);
-    if (v5) {
+    Struct_1415673f0_v68* alphaProperty = (Struct_1415673f0_v68*)BSRenderPass_GetAlphaProperty((char*)renderPass);
+    if (pixelShaderState) {
         unsigned int flg = this->currentTechnique;  // src: GUESS (low)
-        if ((v68 && (v68->unk30 & 1) != 0) || (int8_t)flg < 0 || (flg & 0x14000) == 0x10000) {
-            char* dst = (char*)v9->unk08;  // src: GUESS (low)
-            size_t idx40 = v5->unk40;  // src: GUESS (low)
+        if ((alphaProperty && (alphaProperty->unk30 & 1) != 0) || (int8_t)flg < 0 || (flg & 0x14000) == 0x10000) {
+            char* dst = (char*)pixelCBuffer->unk08;  // src: GUESS (low)
+            size_t idx40 = pixelShaderState->unk40;  // src: GUESS (low)
             if ((this->currentTechnique & 0x20000000) != 0) {
-                unsigned int* col = (unsigned int*)v12->unk88;  // src: GUESS (low)
-                size_t idx44 = v5->unk44;  // src: GUESS (low)
+                unsigned int* col = (unsigned int*)propertyData->unk88;  // src: GUESS (low)
+                size_t idx44 = pixelShaderState->unk44;  // src: GUESS (low)
                 if (col) {
                     ((Struct_1415673f0_dst_c*)(&((unsigned int*)dst)[idx44]))->unk00 = col[0];
                     ((Struct_1415673f0_dst_c*)(&((unsigned int*)dst)[idx44]))->unk04 = col[1];
@@ -1252,63 +1253,63 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* a2) {
                     ((Struct_1415673f0_dst_c*)(&((unsigned int*)dst)[idx44]))->unk04 = 0x3f800000;
                 }
                 ((Struct_1415673f0_dst_c*)(&((unsigned int*)dst)[idx44]))->unk08 = one;
-                ((Struct_1415673f0_dst_c*)(&((unsigned int*)dst)[idx44]))->unk0C = *(unsigned int*)&v12->unk30;
+                ((Struct_1415673f0_dst_c*)(&((unsigned int*)dst)[idx44]))->unk0C = *(unsigned int*)&propertyData->unk30;
             }
-            if (v81) {
-                ((Struct_1415673f0_dst_d*)(&((unsigned int*)dst)[idx40]))->unk00 = (float)v81->unk7C * kFloat_0p003921569;
-            } else if (v68) {
-                if ((v68->unk30 & 1) != 0) {
+            if (opacityBlock) {
+                ((Struct_1415673f0_dst_d*)(&((unsigned int*)dst)[idx40]))->unk00 = (float)opacityBlock->unk7C * kFloat_0p003921569;
+            } else if (alphaProperty) {
+                if ((alphaProperty->unk30 & 1) != 0) {
                     *(unsigned int*)&((Struct_1415673f0_dst_d*)(&((unsigned int*)dst)[idx40]))->unk00 = 0x3f7efeff;
                 } else {
                     float scale = kFloat_0p003921569;  // src: GUESS (low)
-                    float v76 = (float)(unsigned char)v68->unk32 * scale + kFloat_0p003921529;
-                    ((Struct_1415673f0_dst_d*)(&((unsigned int*)dst)[idx40]))->unk00 = v76;
-                    if (v68->unk32 == 4) {
-                        ((Struct_1415673f0_dst_d*)(&((unsigned int*)dst)[idx40]))->unk00 = v76 + scale;
+                    float alphaValue = (float)(unsigned char)alphaProperty->unk32 * scale + kFloat_0p003921529;
+                    ((Struct_1415673f0_dst_d*)(&((unsigned int*)dst)[idx40]))->unk00 = alphaValue;
+                    if (alphaProperty->unk32 == 4) {
+                        ((Struct_1415673f0_dst_d*)(&((unsigned int*)dst)[idx40]))->unk00 = alphaValue + scale;
                     }
                 }
             }
             if ((this->currentTechnique & 0x14000) == 0x10000) {
-                uint64_t f38 = v12->unk38;  // src: GUESS (low)
-                float v78;
-                if ((f38 & 0x4000) != 0 || (f38 & 0x400000000000ULL) != 0) {
-                    v78 = v12->unk108;
+                uint64_t propertyFlags = propertyData->unk38;  // src: GUESS (low)
+                float fadeValue;
+                if ((propertyFlags & 0x4000) != 0 || (propertyFlags & 0x400000000000ULL) != 0) {
+                    fadeValue = propertyData->unk108;
                 } else {
-                    v78 = v12->unk60->unk130 * v12->unk30;
+                    fadeValue = propertyData->unk60->unk130 * propertyData->unk30;
                 }
-                ((Struct_1415673f0_dst_d*)(&((unsigned int*)dst)[idx40]))->unk0C = v78;
-                if (((unsigned char)a2->LODMode & 0x80) != 0) {
-                    ((Struct_1415673f0_dst_d*)(&((unsigned int*)dst)[idx40]))->unk0C = v78 * v12->unk60->unk14C;
+                ((Struct_1415673f0_dst_d*)(&((unsigned int*)dst)[idx40]))->unk0C = fadeValue;
+                if (((unsigned char)renderPass->LODMode & 0x80) != 0) {
+                    ((Struct_1415673f0_dst_d*)(&((unsigned int*)dst)[idx40]))->unk0C = fadeValue * propertyData->unk60->unk14C;
                 }
             }
         }
     }
 
-    Opaque_1415673f0_v79* v79 = (Opaque_1415673f0_v79*)v6->unk00;
-    if (v5) {
-        if (v79) {
+    Opaque_1415673f0_v79* vertexResource = (Opaque_1415673f0_v79*)vertexCBuffer->unk00;
+    if (pixelShaderState) {
+        if (vertexResource) {
             void* ctx = BSGraphics_pContext;  // src: GUESS (medium)
-            ((void (*)(void*, void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx)->Unmap)(ctx, v79, 0);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((void (*)(void*, void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx)->Unmap)(ctx, vertexResource, 0);  // class: GUESS (confidence: medium) (read, not recorded)
         }
-        if (v9->unk00) {
+        if (pixelCBuffer->unk00) {
             void* ctx = BSGraphics_pContext;  // src: GUESS (medium)
-            ((void (*)(void*, void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx)->Unmap)(ctx, v9->unk00, 0);  // class: GUESS (confidence: medium) (read, not recorded)
-        }
-        {
-            void* ctx = BSGraphics_pContext;  // src: GUESS (medium)
-            ((void (*)(void*, unsigned int, unsigned int, void**))(*(ID3D11DeviceContext_vtbl**)ctx)->VSSetConstantBuffers)(ctx, 2, 1, (void**)v6);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((void (*)(void*, void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx)->Unmap)(ctx, pixelCBuffer->unk00, 0);  // class: GUESS (confidence: medium) (read, not recorded)
         }
         {
             void* ctx = BSGraphics_pContext;  // src: GUESS (medium)
-            ((void (*)(void*, unsigned int, unsigned int, void**))(*(ID3D11DeviceContext_vtbl**)ctx)->PSSetConstantBuffers)(ctx, 2, 1, (void**)v9);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((void (*)(void*, unsigned int, unsigned int, void**))(*(ID3D11DeviceContext_vtbl**)ctx)->VSSetConstantBuffers)(ctx, 2, 1, (void**)vertexCBuffer);  // class: GUESS (confidence: medium) (read, not recorded)
+        }
+        {
+            void* ctx = BSGraphics_pContext;  // src: GUESS (medium)
+            ((void (*)(void*, unsigned int, unsigned int, void**))(*(ID3D11DeviceContext_vtbl**)ctx)->PSSetConstantBuffers)(ctx, 2, 1, (void**)pixelCBuffer);  // class: GUESS (confidence: medium) (read, not recorded)
         }
     } else {
-        if (v79) {
+        if (vertexResource) {
             void* ctx = BSGraphics_pContext;  // src: GUESS (medium)
-            ((void (*)(void*, void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx)->Unmap)(ctx, v79, 0);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((void (*)(void*, void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx)->Unmap)(ctx, vertexResource, 0);  // class: GUESS (confidence: medium) (read, not recorded)
         }
         void* ctx = BSGraphics_pContext;  // src: GUESS (medium)
-        ((void (*)(void*, unsigned int, unsigned int, void**))(*(ID3D11DeviceContext_vtbl**)ctx)->VSSetConstantBuffers)(ctx, 2, 1, (void**)v6);  // class: GUESS (confidence: medium) (read, not recorded)
+        ((void (*)(void*, unsigned int, unsigned int, void**))(*(ID3D11DeviceContext_vtbl**)ctx)->VSSetConstantBuffers)(ctx, 2, 1, (void**)vertexCBuffer);  // class: GUESS (confidence: medium) (read, not recorded)
     }
 }
 

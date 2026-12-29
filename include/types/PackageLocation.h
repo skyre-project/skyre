@@ -50,7 +50,7 @@ struct PackageLocation : public IAIWorldLocationHandle {
     __declspec(noinline) char* GetLocReference() throw(...);                 // sub_1404a3550
     SKD_METHOD void SetLocReference(TESObjectREFR* owner /* src: GUESS (medium) */); // sub_1404a36b0
     SKD_METHOD void Copy(PackageLocation* src /* src: GUESS (high) */, char force);   // sub_1404a37a0
-    SKD_METHOD void* AllocateLocation(Struct_1404a3f00* a2);           // sub_1404a3f00
+    SKD_METHOD void* AllocateLocation(Struct_1404a3f00* context /* src: GUESS (medium) */);           // sub_1404a3f00
     SKD_METHOD unsigned int IsRefAtLocation(char** params /* src: GUESS (low) */, TESObjectREFR* targetRef /* src: GUESS (medium) */);           // sub_1404a44f0
     SKD_METHOD bool IsAtLocation(TESObjectREFR* targetRef /* src: GUESS (medium) */, int radius /* src: GUESS (low) */);   // sub_1404a4fc0
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */); // sub_1404a5300

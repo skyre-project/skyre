@@ -1097,6 +1097,7 @@ void TESNPC::RemoveRelationship(BGSRelationship* relationship /* src: GUESS (med
 }
 
 // sub_1403bee40  name: TESNPC::MakeFriendIntoEnemyofPlayer  // src: FO4_PDB (?MakeFriendIntoEnemyofPlayer@TESNPC@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 17.5, gap 15.1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403bee40: iterate array at this+0x250; for elements with sub_1403a4a80(e)<=3, call sub_1403a4c00(e->+0x28, sub_14069dcd0(DAT_143230778), 6)
 void TESNPC::MakeFriendIntoEnemyofPlayer() {
     SKD_FN(1403bee40);
@@ -1112,8 +1113,8 @@ void TESNPC::MakeFriendIntoEnemyofPlayer() {
                 if (rel) {
                     if (BGSRelationship_GetRelationshipLevel_a4a80((char*)rel) <= 3) {
                         BGSRelationship* target = (BGSRelationship*)rel->unk28;  // src: GUESS (low)
-                        BGSRelationship* arg2 = (BGSRelationship*)Actor_GetActorBase((char*)g_pPlayer);  // src: GUESS (low)
-                        target->FindOrCreateRelationship(arg2, 6);
+                        BGSRelationship* playerBase = (BGSRelationship*)Actor_GetActorBase((char*)g_pPlayer);  // src: GUESS (low)
+                        target->FindOrCreateRelationship(playerBase, 6);
                     }
                 }
             }
@@ -1426,6 +1427,7 @@ void TESNPC::InitValues() {
 }
 
 // sub_1403c2940  name: TESNPC::FixDisplayedHeadParts  // src: LE_MAP (?FixDisplayedHeadParts@TESNPC@@QAEXPAVTESObjectREFR@@PAVNiNode@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.6, gap 3.9)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403c2940 -- dismemberment toggle: for the actor/ref `obj` (resolve a ragdoll-ish owner `own` if not passed) look up the
 // extra-data entry (sub_140fddac0 on (char*)&sub_1401544f0()->bsFaceGenNiNodeSkinned), test this limb's bit in a mask from sub_14022b5a0; if the bit
 // is clear, clear flag bit0, tag the owner with "DismemberedLimb", find (or create) a type-3 slot in the table at
@@ -1438,10 +1440,10 @@ void TESNPC::FixDisplayedHeadParts(TESObjectREFR* obj, char* own) {
         InventoryChanges* ref;  // src: GUESS (low) worn-mask query target
         if (ent != 0 && (ref = (InventoryChanges*)TESObjectREFR_GetInventoryChanges(obj)) != 0) {
             unsigned mask = ref->GetWornMask();  // src: GUESS (medium) worn mask
-            unsigned b0 = 0;  // src: GUESS (medium) bit for lim0
+            unsigned headBit = 0;  // src: GUESS (medium) bit for lim0
             unsigned lim0 = limb->data.headObject;  // src: GUESS (low) limb index
-            if (lim0 < 0x20) b0 = 1u << (lim0 & 0x1f);
-            if ((mask & b0) == 0) {
+            if (lim0 < 0x20) headBit = 1u << (lim0 & 0x1f);
+            if ((mask & headBit) == 0) {
                 ent->flags &= 0xfffffffeu;  // clear bit0 (limb not worn)
                 BSDismemberSkinInstance_EnableAllParts(own, str_DismemberedLimb);  // tag owner "DismemberedLimb"
                 unsigned i = 0;  // src: GUESS (high) loop index over head parts
@@ -1457,10 +1459,10 @@ void TESNPC::FixDisplayedHeadParts(TESObjectREFR* obj, char* own) {
                     slot = (BGSHeadPart*)sub_1403e6620(limb, t, 3);
                     if (slot == 0) return;
                 }
-                unsigned b1 = 0;  // src: GUESS (medium) bit for lim1
+                unsigned hairBit = 0;  // src: GUESS (medium) bit for lim1
                 unsigned lim1 = limb->data.hairObject;  // src: GUESS (low) limb index
-                if (lim1 < 0x20) b1 = 1u << (lim1 & 0x1f);
-                bool bit = (mask & b1) != 0;  // src: GUESS (medium) limb bit state
+                if (lim1 < 0x20) hairBit = 1u << (lim1 & 0x1f);
+                bool bit = (mask & hairBit) != 0;  // src: GUESS (medium) limb bit state
                 NiNode* o = BSUtilities_GetObjectByName((NiAVObject*)own, &slot->formEditorID, true);  // src: GUESS (low) record target
                 sub_1403cc770(o, limb, bit);
                 DismRec rec;  // src: GUESS (high) {owner, limb, bit} record
@@ -2511,84 +2513,86 @@ void TESNPC::BuildObjectArray(Actor* unusedB /* src: GUESS (low) */, s64* recBas
 }
 
 // sub_1403c5690  name: TESNPC::CollectInheritedEntries  // src: GUESS (confidence: low) (sweeps 0x2A slots and prepends resolved objects into a list head, with a default fallback from a1+0x)
-// sub_1403c5690: conditional sweep over 0x2A slots plus list-node prepend of resolved object(s) into *a2.
-void TESNPC::CollectInheritedEntries(Struct_14027eb80* a2, bool a3, bool a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1403c5690: conditional sweep over 0x2A slots plus list-node prepend of resolved object(s) into *resultList.
+void TESNPC::CollectInheritedEntries(Struct_14027eb80* resultList /* src: GUESS (medium) */, bool includeArmor /* src: GUESS (medium) */, bool includeWeapon /* src: GUESS (medium) */) {
     SKD_FN(1403c5690);
     TESNPC* const self_ = this;
-    if (a3) {
+    if (includeArmor) {
         for (int i = 0; i < 0x2A; ++i) {
             TESObjectARMO* armor = sub_1401e0ea0(&static_cast<TESContainer&>(*this), self_, i);  // src: GUESS (confidence: high)
-            TESObjectARMO* v9 = armor;
+            TESObjectARMO* armorCopy = armor;
             if (armor) {
-                armor->BuildDefaultModelList(a2, 0);
-                v9->BuildDefaultModelList(a2, 1);
+                armor->BuildDefaultModelList(resultList, 0);
+                armorCopy->BuildDefaultModelList(resultList, 1);
             }
         }
     }
-    if (a4) {
+    if (includeWeapon) {
         Struct_1403c5690_p* p = (Struct_1403c5690_p*)Actor_FindBestWeapon(&static_cast<TESContainer&>(*this), self_);
         if (p) {
             char* obj = (char*)&p->unk40;
             if (obj) {
-                Opaque_14027eb80_firstResult* v11 = (Opaque_14027eb80_firstResult*)((void* (*)(void*))(*(TESRace_vtbl**)obj)->InitializeData)(obj);
-                if (v11) {
-                    if (a2->unk00) {
+                Opaque_14027eb80_firstResult* weaponResult = (Opaque_14027eb80_firstResult*)((void* (*)(void*))(*(TESRace_vtbl**)obj)->InitializeData)(obj);
+                if (weaponResult) {
+                    if (resultList->unk00) {
                         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
                             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
                         void** n = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
                         if (n) {
-                            *n = a2->unk00;
+                            *n = resultList->unk00;
                             n[1] = 0;
                         } else {
                             n = nullptr;
                         }
-                        n[1] = a2->unk08;
-                        a2->unk08 = n;
+                        n[1] = resultList->unk08;
+                        resultList->unk08 = n;
                     }
-                    a2->unk00 = v11;
+                    resultList->unk00 = weaponResult;
                 }
             }
         }
     }
-    char* v16;
+    char* raceModelPath;
     TESRace* r = (TESRace*)(*(void**)&self_->race);
     if (r) {
         unsigned id = ((unsigned (*)(void* self))::TESActorBase_GetSex)(this);
-        v16 = (char*)((void* (*)(TESRace* obj, unsigned id))TESRace_GetModel)(r, id);
-        if (!v16)
+        raceModelPath = (char*)((void* (*)(TESRace* obj, unsigned id))TESRace_GetModel)(r, id);
+        if (!raceModelPath)
             return;
     } else {
-        v16 = str_Empty_19;
+        raceModelPath = str_Empty_19;
     }
-    if (a2->unk00) {
+    if (resultList->unk00) {
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         void** n = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
         if (n) {
-            *n = a2->unk00;
+            *n = resultList->unk00;
             n[1] = 0;
         } else {
             n = nullptr;
         }
-        n[1] = a2->unk08;
-        a2->unk08 = n;
+        n[1] = resultList->unk08;
+        resultList->unk08 = n;
     }
-    a2->unk00 = v16;
+    resultList->unk00 = raceModelPath;
 }
 
 // sub_1403c5b30  name: TESNPC::CopyHeadPartsFrom  // src: FO4_PDB (order: between 1403c5b00 and 1403c6630; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 59, here 59)
 // sub_1403c5b30: load byte flag at +0x240 into local, call sub_1403c5960 with (+0x238, &local), store local back to +0x240 and return it.
-unsigned char TESNPC::CopyHeadPartsFrom(long long arg2 /* src: GUESS (low) */, u64 arg3 /* src: GUESS (low) */) {
+unsigned char TESNPC::CopyHeadPartsFrom(long long sourceArray /* src: GUESS (low) */, u64 sourceCount /* src: GUESS (low) */) {
     SKD_FN(1403c5b30);
     // +0x240 is numHeadParts (int8_t) in the header, but it is used here as an unsigned byte flag
     unsigned flags = *((unsigned char*)&this->numHeadParts);  // src: GUESS (medium)
-    ((void (*)(TESNPC* list /* src: GUESS (low) */, long long index /* src: GUESS (low) */, unsigned long long count /* src: GUESS (low) */, long long* items /* src: GUESS (low) */, unsigned* flag /* src: GUESS (low) */))::TESNPC_CopyHeadPartsFrom)(this, arg2, arg3, (long long*)&this->headParts, &flags);
+    ((void (*)(TESNPC* list /* src: GUESS (low) */, long long index /* src: GUESS (low) */, unsigned long long count /* src: GUESS (low) */, long long* items /* src: GUESS (low) */, unsigned* flag /* src: GUESS (low) */))::TESNPC_CopyHeadPartsFrom)(this, sourceArray, sourceCount, (long long*)&this->headParts, &flags);
     unsigned char ret = flags;  // src: GUESS (medium)
     this->numHeadParts = (unsigned char)flags;
     return ret;  // src: GUESS (low)
 }
 
 // sub_1403c5eb0  name: TESNPC::RebuildNodeListExcludingMatch  // src: GUESS (confidence: low) (finds node by id at self+0x238, filters nodes already in its list, sorts, rebuilds array)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403c5eb0: filters an array of node pointers against a target node's list, sorts via sub_1403ca030, and rebuilds the array via sub_1403c5960.
 void TESNPC::RebuildNodeListExcludingMatch(int nodeId /* src: GUESS (high) */) {
     SKD_FN(1403c5eb0);
@@ -2635,11 +2639,11 @@ void TESNPC::RebuildNodeListExcludingMatch(int nodeId /* src: GUESS (high) */) {
         arr1.push_back(slot->unk00);
     }
 
-    unsigned int v29 = 0;  // src: GUESS (low) output counter for sort
+    unsigned int visitedCount = 0;  // src: GUESS (low) output counter for sort
     ScrapArray_1403c5eb0 arr2;  // src: GUESS (medium) sorted node list
     PairArg pair;  // src: GUESS (medium) arguments for sort
     pair.first = &arr2;
-    pair.second = &v29;
+    pair.second = &visitedCount;
     TESNPC_VisitNodeTree(&arr1, &pair);
 
     Opaque_1403c5eb0_oldPtr* oldPtr = (Opaque_1403c5eb0_oldPtr*)*arrPtr;  // src: GUESS (medium) previous node array

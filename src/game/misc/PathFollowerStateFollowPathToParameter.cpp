@@ -105,42 +105,43 @@ PathFollowerStateFollowPathToParameter* PathFollowerStateFollowPathToParameter::
 }
 
 // sub_141245e80  name: PathFollowerStateFollowPathToParameter::Update  // src: FO4_PDB (PathFollowerStateFollowPathToParameter::Update, vtable sim 0.64)
-// Builds the path-follow result record a3 from agent a2: returns 1 early when a1's helper (+0x18, vslot 1) reports done or the
-// target query fails, 0 on a filled record, and 0 when the agent has no path points (+0xa0 of a2->+0x20 is zero).
-int PathFollowerStateFollowPathToParameter::Update(PathFollowSteeringState* a2__p /* src: GUESS (medium) agent */, Struct_141245e80* a3 /* src: GUESS (medium) result record */) {
-    PathFollowSteeringState* a2 = a2__p;
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Builds the path-follow result record pathResult from agent followState: returns 1 early when a1's helper (+0x18, vslot 1) reports done or the
+// target query fails, 0 on a filled record, and 0 when the agent has no path points (+0xa0 of followState->+0x20 is zero).
+int PathFollowerStateFollowPathToParameter::Update(PathFollowSteeringState* a2__p /* src: GUESS (medium) agent */, Struct_141245e80* pathResult /* src: GUESS (medium) result record */) {
+    PathFollowSteeringState* followState = a2__p;
     SKD_FN(141245e80);
     ICheckEndReachedFunctor* doneHelper = this->endReachedFunctor;  // src: GUESS (medium)
     if (doneHelper && ((unsigned char (*)(char*))(*(ICheckEndReachedFunctor_vtbl**)(doneHelper))->IsEndReached)((char*)doneHelper))
         return 1;
-    if (!((Struct_141245e80_unk20*)a2->pathingSolution)->unkA0)
+    if (!((Struct_141245e80_unk20*)followState->pathingSolution)->unkA0)
         return 0;
     float X[3];  // 12-byte out vector written by sub_141246500  // src: GUESS (medium)
     X[0] = 0.0f;
     X[1] = 0.0f;
     X[2] = 0.0f;
     float targetScore = 0.0f;  // src: GUESS (low)
-    if (!PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection((char*)a2, X))
+    if (!PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection((char*)followState, X))
         return 1;
-    MovementParameters* pathNode = (MovementParameters*)((BSPathingRequest*)a2->pathingRequest)->defaultParameters;  // src: GUESS (low) [retyped pathNode -> MovementParameters: GUESS (confidence: medium), read off the code]
+    MovementParameters* pathNode = (MovementParameters*)((BSPathingRequest*)followState->pathingRequest)->defaultParameters;  // src: GUESS (low) [retyped pathNode -> MovementParameters: GUESS (confidence: medium), read off the code]
     float nodeValue = pathNode->GetMaxSpeed();  // src: GUESS (low)
     float hi = X[1];  // src: GUESS (low)
     float lo = X[0];  // src: GUESS (low)
     float distSq = (hi * hi) + (lo * lo);  // src: GUESS (medium)
-    a3->unk00 = 0x3F800000;
-    a3->unk04 = -atan2f_a996c(X[2], _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq))));
-    a3->unk08 = 0;
-    a3->unk0C = atan2f_a996c(lo, hi);
-    a3->unk10 = nodeValue;
-    Struct_141245e80_newRef* newRef = (Struct_141245e80_newRef*)*(char**)&((BSPathingRequest*)a2->pathingRequest)->defaultParameters;  // src: GUESS (low)
+    pathResult->unk00 = 0x3F800000;
+    pathResult->unk04 = -atan2f_a996c(X[2], _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq))));
+    pathResult->unk08 = 0;
+    pathResult->unk0C = atan2f_a996c(lo, hi);
+    pathResult->unk10 = nodeValue;
+    Struct_141245e80_newRef* newRef = (Struct_141245e80_newRef*)*(char**)&((BSPathingRequest*)followState->pathingRequest)->defaultParameters;  // src: GUESS (low)
     if (newRef)
         _InterlockedIncrement((volatile long*)&newRef->unk08);
-    a3->unk28 = 0x3F800000;
-    MovementParameters* oldRef = (MovementParameters*)a3->unk30;  // src: GUESS (low) [retyped oldRef -> MovementParameters: GUESS (confidence: medium), read off the code]
+    pathResult->unk28 = 0x3F800000;
+    MovementParameters* oldRef = (MovementParameters*)pathResult->unk30;  // src: GUESS (low) [retyped oldRef -> MovementParameters: GUESS (confidence: medium), read off the code]
     if ((char*)newRef != (char*)oldRef) {
         if (newRef)
             _InterlockedIncrement((volatile long*)&newRef->unk08);
-        a3->unk30 = newRef;
+        pathResult->unk30 = newRef;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
@@ -148,26 +149,26 @@ int PathFollowerStateFollowPathToParameter::Update(PathFollowSteeringState* a2__
         if (_InterlockedExchangeAdd((volatile long*)&newRef->unk08, -1) == 1)
             ((PolymorphicObject*)newRef)->DeletingDtor(1);
     }
-    a3->unk14 = 0x3F000000;
-    a3->unk18 = NiPoint3_INFINITY_POINT3;
-    a3->unk1C = g_ConstructElem34Range_float;
-    a3->unk20 = g_ConstructElem34Range_float_2;
-    float curPos = a2->speedScale;  // src: GUESS (medium)
+    pathResult->unk14 = 0x3F000000;
+    pathResult->unk18 = NiPoint3_INFINITY_POINT3;
+    pathResult->unk1C = g_ConstructElem34Range_float;
+    pathResult->unk20 = g_ConstructElem34Range_float_2;
+    float curPos = followState->speedScale;  // src: GUESS (medium)
     float limit;  // src: GUESS (low)
     bool clampToEnd;  // src: GUESS (low)
-    if ((((BSPathingRequest*)a2->pathingRequest)->goal.location.clientData & 3) == 1) {
-        limit = (float)(long long)(unsigned)(((Struct_141245e80_unk20*)a2->pathingSolution)->unkA0 - 1);
+    if ((((BSPathingRequest*)followState->pathingRequest)->goal.location.clientData & 3) == 1) {
+        limit = (float)(long long)(unsigned)(((Struct_141245e80_unk20*)followState->pathingSolution)->unkA0 - 1);
         clampToEnd = true;
     } else {
         limit = this->nextNodeParameter;
         clampToEnd = curPos < limit;
     }
     if (clampToEnd)
-        targetScore = BSPathingSolution_ComputeDistanceBetweenParameters((char*)a2->pathingSolution, curPos, limit);
-    a3->unk48 = targetScore;
-    a3->validGoalData = 1;
-    a3->unk4C = *(uint32_t*)&this->nextNodeSpeed;
-    a3->unk51 = (((BSPathingRequest*)a2->pathingRequest)->goal.location.clientData & 3) == 1;
+        targetScore = BSPathingSolution_ComputeDistanceBetweenParameters((char*)followState->pathingSolution, curPos, limit);
+    pathResult->unk48 = targetScore;
+    pathResult->validGoalData = 1;
+    pathResult->unk4C = *(uint32_t*)&this->nextNodeSpeed;
+    pathResult->unk51 = (((BSPathingRequest*)followState->pathingRequest)->goal.location.clientData & 3) == 1;
     return 0;
 }
 
@@ -214,10 +215,10 @@ PathFollowerStateFollowPathToParameter* PathFollowerStateFollowPathToParameter::
 
 // sub_141246250  name: PathFollowerStateFollowPathToParameter::ComputeCurrentPathDirection  // src: FO4_PDB (order: between 1412460e0 and 141246840; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 546, here 669)
 // static
-bool PathFollowerStateFollowPathToParameter::ComputeCurrentPathDirection(MovementAgentPathFollowerStandard* self, float* heading /* src: GUESS (medium) */, float a3 /* src: GUESS (low) */, float* position /* src: GUESS (medium) */, float* outDir /* src: GUESS (medium) */) {
+bool PathFollowerStateFollowPathToParameter::ComputeCurrentPathDirection(MovementAgentPathFollowerStandard* self, float* heading /* src: GUESS (medium) */, float pathParameter /* src: GUESS (low) */, float* position /* src: GUESS (medium) */, float* outDir /* src: GUESS (medium) */) {
     SKD_FN(141246250);
     float* dir = outDir;  // src: GUESS (medium) alias of the output vector
-    ((BSPathingSolution*)self)->FindTangentOnPath(a3, (Struct_1411d8d80*)outDir);
+    ((BSPathingSolution*)self)->FindTangentOnPath(pathParameter, (Struct_1411d8d80*)outDir);
     float dirY = dir[1];  // src: GUESS (medium) candidate y
     float dirX = *dir;  // src: GUESS (medium) candidate x
     float dirZ;  // src: GUESS (medium) candidate z
@@ -230,7 +231,7 @@ bool PathFollowerStateFollowPathToParameter::ComputeCurrentPathDirection(Movemen
         }
     }
     *(int*)&outDir = 0;
-    found = BSPathingSolution_FindPointOnPath(self, a3, 10.0f, true, (int*)&outDir, dir, 1.0f);  // src: GUESS (low)
+    found = BSPathingSolution_FindPointOnPath(self, pathParameter, 10.0f, true, (int*)&outDir, dir, 1.0f);  // src: GUESS (low)
     if (found) {
         float fwdY = dir[1];  // src: GUESS (medium) forward probe y
         float fwdZ = dir[2];  // src: GUESS (medium) forward probe z
@@ -239,7 +240,7 @@ bool PathFollowerStateFollowPathToParameter::ComputeCurrentPathDirection(Movemen
         dirZ = fwdZ - position[2];
         goto L11;
     }
-    found = BSPathingSolution_FindPointOnPath(self, a3, 10.0f, false, (int*)&outDir, dir, 1.0f);  // src: GUESS (low)
+    found = BSPathingSolution_FindPointOnPath(self, pathParameter, 10.0f, false, (int*)&outDir, dir, 1.0f);  // src: GUESS (low)
     if (found) {
         float bwdX = *dir - position[0];  // src: GUESS (medium) backward probe x
         float bwdY = dir[1];  // src: GUESS (medium) backward probe y

@@ -4,13 +4,14 @@
 extern "C" char DAT_1417f3db0[];
 extern "C" char DAT_141829450[];
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool* sub_140aa8470(const __m128* lhs /* src: GUESS (medium) */, bool* outFlag /* src: GUESS (medium) */, const __m128* rhs /* src: GUESS (medium) */, float tolerance /* src: GUESS (medium) */) {
     __m128 mask = *(const __m128*)kMask_AllA_copy2;
     __m128 eps = _mm_set1_ps(tolerance);
-    __m128 d0 = _mm_and_ps(_mm_sub_ps(lhs[0], rhs[0]), mask);
-    if ((_mm_movemask_ps(_mm_cmple_ps(d0, eps)) & 7) == 7) {
-        __m128 d2 = _mm_and_ps(_mm_sub_ps(lhs[2], rhs[2]), mask);
-        if ((_mm_movemask_ps(_mm_cmple_ps(d2, eps)) & 7) == 7) {
+    __m128 firstDelta = _mm_and_ps(_mm_sub_ps(lhs[0], rhs[0]), mask);
+    if ((_mm_movemask_ps(_mm_cmple_ps(firstDelta, eps)) & 7) == 7) {
+        __m128 thirdDelta = _mm_and_ps(_mm_sub_ps(lhs[2], rhs[2]), mask);
+        if ((_mm_movemask_ps(_mm_cmple_ps(thirdDelta, eps)) & 7) == 7) {
             __m128 vecA = lhs[1];  // src: GUESS (medium)
             __m128 vecB = rhs[1];  // src: GUESS (medium)
             __m128 m = _mm_mul_ps(vecA, vecB);

@@ -1376,12 +1376,12 @@ NativeFunction0* NativeFunction0::DeletingDtor_BGSMusicType(unsigned int flags /
 }
 
 // sub_140a1b420  name: BSScript::NativeFunction0<BGSMusicType,void>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction0@VBGSMusicType@@X@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction0@VBGSMusicType@@X@BSScript)
-// Thunk: calls sub_14149e7f0((char*)(*a6), (unsigned long long)(a6)), then tail-calls sub_140a1b250(a2, this->+0x50, a3, a4, a5).
-long long NativeFunction0::MarshallAndDispatch_140a1b420(int* target /* src: GUESS (low) */, long long a3, unsigned int a4, long long a5, long long* slot__p /* src: GUESS (low) */) {
+// Thunk: calls sub_14149e7f0((char*)(*a6), (unsigned long long)(a6)), then tail-calls sub_140a1b250(a2, this->+0x50, context, flags, outValue).
+long long NativeFunction0::MarshallAndDispatch_140a1b420(int* target /* src: GUESS (low) */, long long context /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, long long outValue /* src: GUESS (low) */, long long* slot__p /* src: GUESS (low) */) {
     BSScript__StackFrame* slot = (BSScript__StackFrame*)slot__p;
     SKD_FN(140a1b420);
     BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)slot->parent, (unsigned long long)(slot));
-    return sub_140a1b250(target, this->stub, a3, a4, a5);
+    return sub_140a1b250(target, this->stub, context, flags, outValue);
 }
 
 // sub_140a1c050  name: BSScript::NativeFunction0<BGSRefAlias,TESObjectREFR * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction0<BGSRefAlias,TESObjectREFR * __ptr64>::`scalar deleting destructor', vtable sim 0.74)
@@ -1407,18 +1407,18 @@ NativeFunction0* NativeFunction0::DeletingDtor_BGSRefAlias(unsigned int flags) {
 
 // sub_140a1c270  name: BSScript::NativeFunction0<BGSRefAlias,TESObjectREFR *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
 // sub_140a1c270: resolve via sub_140a1c150, call this->vfn+0x50, build a Variant temp, copy to out, return success flag.
-char NativeFunction0::MarshallAndDispatch_BGSRefAlias_ToTESObjectREFR(int* lookupKey /* src: GUESS (low) */, long long a3, unsigned int flags /* src: GUESS (low) */, void* outValue /* src: GUESS (medium) */, unsigned long long* keyRef__p /* src: GUESS (low) */) {
+char NativeFunction0::MarshallAndDispatch_BGSRefAlias_ToTESObjectREFR(int* lookupKey /* src: GUESS (low) */, long long context /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, void* outValue /* src: GUESS (medium) */, unsigned long long* keyRef__p /* src: GUESS (low) */) {
     BSScript__StackFrame* keyRef = (BSScript__StackFrame*)keyRef__p;
     SKD_FN(140a1c270);
     BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)keyRef->parent, (unsigned long long)(keyRef));
     // method pointer taken from the object's vtable slot +0x50
     long long (*vfn)(long long, unsigned int, long long) =
         *(long long (**)(long long, unsigned int, long long))(&this->stub);
-    long long resolved = BSScript_TypeTraits_BGSRefAlias_ExtractFromVariable(lookupKey, a3);  // src: GUESS (medium)
+    long long resolved = BSScript_TypeTraits_BGSRefAlias_ExtractFromVariable(lookupKey, context);  // src: GUESS (medium)
     if (resolved) {
-        s64 result = vfn(a3, flags, resolved);  // src: GUESS (medium)
+        s64 result = vfn(context, flags, resolved);  // src: GUESS (medium)
         {
-            VGuard_140a1c270 guard(result, a3);  // src: GUESS (medium)
+            VGuard_140a1c270 guard(result, context);  // src: GUESS (medium)
             BSScript_Variable_Assign((unsigned long long*)outValue, guard.d);
         }
         return 1;
@@ -3647,14 +3647,14 @@ NativeFunction0* NativeFunction0::DeletingDtor_TESTopic(unsigned int flags /* sr
 }
 
 // sub_140a636f0  name: BSScript::NativeFunction0<TESTopic,void>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction0@VTESTopic@@X@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction0@VTESTopic@@X@BSScript)
-// sub_140a636f0: calls sub_14149e7f0((char*)(*a6), (unsigned long long)(a6)), then tail-jumps to sub_140a63520(a2, a1->+0x50, a3, a4, a5).
-__int64 NativeFunction0::MarshallAndDispatch_140a636f0(int* arg2 /* src: GUESS (low) */, __int64 a3, unsigned int a4, __int64 a5, __int64* slot__p /* src: GUESS (medium) */) {
+// sub_140a636f0: calls sub_14149e7f0((char*)(*a6), (unsigned long long)(a6)), then tail-jumps to sub_140a63520(a2, a1->+0x50, vm, index, a5).
+__int64 NativeFunction0::MarshallAndDispatch_140a636f0(int* receiver /* src: GUESS (low) */, __int64 vm /* src: GUESS (low) */, unsigned int index /* src: GUESS (low) */, __int64 a5, __int64* slot__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* slot = (BSScript__StackFrame*)slot__p;
     SKD_FN(140a636f0);
     // slot holds a table pointer; its address is passed along as the second argument
     BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)slot->parent, (unsigned long long)(slot));
     // tail-forwards to BSScript::Internal::VirtualMachine::FindObjectForVariant; 0x50 is past the header's named members
-    return sub_140a63520(arg2, *(void**)((__int64)this + 0x50), a3, a4, a5);
+    return sub_140a63520(receiver, *(void**)((__int64)this + 0x50), vm, index, a5);
 }
 
 // sub_140a63bd0  name: BSScript::NativeFunction0<TESTopicInfo,TESQuest * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction0<TESTopicInfo,TESQuest * __ptr64>::`scalar deleting destructor', vtable sim 0.74)

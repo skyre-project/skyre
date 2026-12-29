@@ -101,6 +101,7 @@ void NiPSysCollider::CopyMembers(char* dst /* src: GUESS (medium) */, char* kClo
 }
 
 // sub_140fc1b70  name: NiPSysCollider::LoadBinary  // src: FO4_PDB (NiPSysCollider::LoadBinary, vttail_end sim 0.73)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140fc1b70: stream-read helper; reads an int and two bools via stream vtable, accumulates counters, then calls sub_140ee50f0 three times.
 void NiPSysCollider::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fc1b70);
@@ -110,16 +111,16 @@ void NiPSysCollider::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     int readResult = ((int (*)(void*, void*, int, int*, int))s->_readFn)(s, &this->bounce, 4, &readSize, 1);  // src: GUESS (medium) bytes read by the stream call
     readSize = 1;
     *(int*)&s->_absoluteCurrentPos += readResult;
-    NiBinaryStream* s2 = stream->iStr;  // src: GUESS (medium) binary stream re-fetched for the next read
+    NiBinaryStream* spawnStream = stream->iStr;  // src: GUESS (medium) binary stream re-fetched for the next read
     char flagA;  // src: GUESS (medium) first bool read from the stream
-    int readResult2 = ((int (*)(void*, void*, int, int*, int))s2->_readFn)(s2, &flagA, 1, &readSize, 1);  // src: GUESS (medium) bytes read by the stream call
+    int readResult2 = ((int (*)(void*, void*, int, int*, int))spawnStream->_readFn)(spawnStream, &flagA, 1, &readSize, 1);  // src: GUESS (medium) bytes read by the stream call
     readSize = 1;
-    *(int*)&s2->_absoluteCurrentPos += readResult2;
+    *(int*)&spawnStream->_absoluteCurrentPos += readResult2;
     this->spawnOnCollide = (flagA != 0);
-    NiBinaryStream* s3 = stream->iStr;  // src: GUESS (medium) binary stream re-fetched for the third read
+    NiBinaryStream* dieStream = stream->iStr;  // src: GUESS (medium) binary stream re-fetched for the third read
     char flagB;  // src: GUESS (medium) second bool read from the stream
-    int readResult3 = ((int (*)(void*, void*, int, int*, int))s3->_readFn)(s3, &flagB, 1, &readSize, 1);  // src: GUESS (medium) bytes read by the stream call
-    *(int*)&s3->_absoluteCurrentPos += readResult3;
+    int readResult3 = ((int (*)(void*, void*, int, int*, int))dieStream->_readFn)(dieStream, &flagB, 1, &readSize, 1);  // src: GUESS (medium) bytes read by the stream call
+    *(int*)&dieStream->_absoluteCurrentPos += readResult3;
     this->dieOnCollide = (flagB != 0);
     NiStream_ReadLinkID((char*)stream);
     NiStream_ReadLinkID((char*)stream);
@@ -185,16 +186,17 @@ void NiPSysCollider::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
 }
 
 // sub_140fc1e20  name: NiPSysCollider::IsEqual  // src: FO4_PDB (NiPSysCollider::IsEqual, obj order: same position between paired neighbours, sim 0.71)
+// locals: src: GUESS (confidence: medium) (named from their use)
 bool NiPSysCollider::IsEqual(NiObject* other__p /* src: GUESS (high) */) {
     SKD_FN(140fc1e20);
     NiPSysCollider* other = (NiPSysCollider*)other__p;
     if (!this->NiObject::IsEqual(other)) return false;
     float otherUnk10 = other->bounce;  // src: GUESS (low)
     if (otherUnk10 != this->bounce) return false;
-    uint8_t b14 = other->spawnOnCollide;  // src: GUESS (low)
-    if (this->spawnOnCollide != b14) return false;
-    uint8_t b15 = other->dieOnCollide;  // src: GUESS (low)
-    if (this->dieOnCollide != b15) return false;
+    uint8_t otherSpawnFlag = other->spawnOnCollide;  // src: GUESS (low)
+    if (this->spawnOnCollide != otherSpawnFlag) return false;
+    uint8_t otherDieFlag = other->dieOnCollide;  // src: GUESS (low)
+    if (this->dieOnCollide != otherDieFlag) return false;
     // Spawn modifier pointers must be both null or both non-null and equal.
     NiPSysSpawnModifier* spawn = this->spawnModifier;  // src: GUESS (medium)
     NiPSysSpawnModifier* otherSpawn = other->spawnModifier;  // src: GUESS (medium)

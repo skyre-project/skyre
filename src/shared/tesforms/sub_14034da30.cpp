@@ -19,11 +19,11 @@ extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, 
 extern "C" void PlayerCharacter_CheckForQuestTargetUpdate(PlayerCharacter* self, TESObjectREFR* a);  // 14074ad20
 extern "C" PlayerCharacter* DAT_143230778;
 
-extern "C" char sub_14034da30(SCRIPT_PARAMETER* params /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* self /* src: GUESS (medium) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* a6 /* src: GUESS (low) */, double* reserved /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
+extern "C" char sub_14034da30(SCRIPT_PARAMETER* params /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* self /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* reserved /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
     long long resultHandle = 0;  // src: GUESS (low)
     volatile int removeFlagA = 0;  // src: GUESS (low)
     volatile int removeFlagB = 0;  // src: GUESS (low)
-    char ok = Script_ParseParameters((char*)params, (char*)data, offset, self, (long long)a4, a5, (long long)a6, &resultHandle, &removeFlagA, &removeFlagB);  // src: GUESS (low)
+    char ok = Script_ParseParameters((char*)params, (char*)data, offset, self, (long long)secondRef, scriptObj, (long long)locals, &resultHandle, &removeFlagA, &removeFlagB);  // src: GUESS (low)
     if (ok) {
         unsigned char flagA = removeFlagA != 0;  // src: GUESS (low)
         if (self) {

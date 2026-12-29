@@ -359,6 +359,7 @@ unsigned char SkyrimVM::SaveStatsEvents(BSScript__IHandleReaderWriter* visitor /
 }
 
 // sub_1409e5eb0  name: SkyrimVM::LoadQueuedWaitState  // src: GUESS (confidence: medium) (reads five count-prefixed arrays from a stream into owner's queues under spinlocks, timed by game-ti)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409e5eb0: deserializes five timer/event array sections under two spinlocks (+0x6AC and +0x724)
 bool SkyrimVM::LoadQueuedWaitState(BSScript__IHandleReaderWriter* ctx /* src: GUESS (low) */, void* stream__p) {
     SKD_FN(1409e5eb0);
@@ -371,24 +372,24 @@ bool SkyrimVM::LoadQueuedWaitState(BSScript__IHandleReaderWriter* ctx /* src: GU
         SpinLockGuard g1((SpinLock*)&this->queuedWaitEventLock);
         volatile unsigned int count1 = 0;  // src: GUESS (medium)
         bool ok = stream->ReadU32(count1);
-        unsigned int n1 = count1;  // src: GUESS (medium)
-        for (unsigned int i = 0; i < n1; ++i) {
+        unsigned int waitCount = count1;  // src: GUESS (medium)
+        for (unsigned int i = 0; i < waitCount; ++i) {
             if (!ok)
                 goto unlock1;
             ok = this->LoadWaitingTimer((BSMemStorage*)stream, gameTimeA, 0x5265C00, &this->queuedWaitCalls);
         }
         if (ok) {
             ok = stream->ReadU32(count1);
-            unsigned int n2 = count1;  // src: GUESS (medium)
-            for (unsigned int i = 0; i < n2; ++i) {
+            unsigned int menuWaitCount = count1;  // src: GUESS (medium)
+            for (unsigned int i = 0; i < menuWaitCount; ++i) {
                 if (!ok)
                     goto unlock1;
                 ok = this->LoadWaitingTimer((BSMemStorage*)stream, gameTimeB, 0x5265C00, &this->queuedWaitMenuModeCalls);
             }
             if (ok) {
                 ok = stream->ReadU32(count1);
-                unsigned int n3 = count1;  // src: GUESS (medium)
-                for (unsigned int i = 0; i < n3; ++i) {
+                unsigned int gameWaitCount = count1;  // src: GUESS (medium)
+                for (unsigned int i = 0; i < gameWaitCount; ++i) {
                     if (!ok)
                         break;
                     ok = this->LoadWaitingTimer((BSMemStorage*)stream, gameTimeScaled, 0, &this->queuedWaitGameCalls);
@@ -398,35 +399,35 @@ bool SkyrimVM::LoadQueuedWaitState(BSScript__IHandleReaderWriter* ctx /* src: GU
     unlock1:;
     }
 
-    bool ok2;
+    bool updateOk;
     {
         SpinLockGuard g2((SpinLock*)&this->queuedOnUpdateEventLock);
         volatile unsigned int count2 = 0;  // src: GUESS (medium)
-        ok2 = stream->ReadU32(count2);
-        unsigned int n4 = count2;  // src: GUESS (medium)
-        for (unsigned int i = 0; i < n4; ++i) {
-            if (!ok2)
+        updateOk = stream->ReadU32(count2);
+        unsigned int updateCount = count2;  // src: GUESS (medium)
+        for (unsigned int i = 0; i < updateCount; ++i) {
+            if (!updateOk)
                 break;
-            ok2 = this->LoadUpdate(ctx, (BSMemStorage*)stream, gameTimeA, 0x5265C00, &this->queuedOnUpdateEvents);
+            updateOk = this->LoadUpdate(ctx, (BSMemStorage*)stream, gameTimeA, 0x5265C00, &this->queuedOnUpdateEvents);
         }
     }
 
-    if (!ok2)
+    if (!updateOk)
         return false;
 
-    bool ok3;
+    bool gameUpdateOk;
     {
         SpinLockGuard g3((SpinLock*)&this->queuedOnUpdateEventLock);
         volatile unsigned int count3 = 0;  // src: GUESS (medium)
-        ok3 = stream->ReadU32(count3);
-        unsigned int n5 = count3;  // src: GUESS (medium)
-        for (unsigned int i = 0; i < n5; ++i) {
-            if (!ok3)
+        gameUpdateOk = stream->ReadU32(count3);
+        unsigned int gameUpdateCount = count3;  // src: GUESS (medium)
+        for (unsigned int i = 0; i < gameUpdateCount; ++i) {
+            if (!gameUpdateOk)
                 break;
-            ok3 = this->LoadUpdate(ctx, (BSMemStorage*)stream, gameTimeScaled, 0, &this->queuedOnUpdateGameEvents);
+            gameUpdateOk = this->LoadUpdate(ctx, (BSMemStorage*)stream, gameTimeScaled, 0, &this->queuedOnUpdateGameEvents);
         }
     }
-    return ok3;
+    return gameUpdateOk;
 }
 
 // sub_1409e7540  name: SkyrimVM::LoadUpdate  // src: LE_MAP (?LoadUpdate@SkyrimVM@@AAE_NABUIHandleReaderWriter@BSScript@@ABVBSStorage@@IIAAV?$BSTPriorityQueue@V?$BSTSmartPointer@VScriptWantsUpdate@SkyrimVM@@UBSTSmartPointerIntrusiveRefCount@@@@UScriptUpdateCompare@SkyrimVM@@VBSTDefaultBinaryHeap@@@@@..., matched by unique string "Loaded update offset for object %s is too negati...")

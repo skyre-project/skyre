@@ -242,23 +242,24 @@ unsigned int ExtraAttachedArrows3D::Add(BSFadeNode* ctxNode /* src: GUESS (low) 
 }
 
 // sub_14018b090  name: ExtraAttachedArrows3D::IsNotEqual  // src: COMMONLIB (vtable slot 0x2: bool IsNotEqual(const BSExtraData* a_rhs) const override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14018b090: inequality comparison of two 24-byte-element arrays
 bool ExtraAttachedArrows3D::IsNotEqual(BSExtraData* a2__p) {
     SKD_FN(14018b090);
-    const ExtraAttachedArrows3D* a1 = this;
-    const Container* a2 = (const Container*)a2__p;
-    uint32_t n = a1->data.size;
+    const ExtraAttachedArrows3D* lhs = this;
+    const Container* rhs = (const Container*)a2__p;
+    uint32_t n = lhs->data.size;
     bool eq = false;
-    if (a2->size == n) {
+    if (rhs->size == n) {
         uint32_t i = 0;
         eq = true;
         if (n != 0) {
             do {
                 if (!eq)
                     break;
-                const Elem* e2 = &a2->data[i];
-                const Elem* e1 = &((Elem* const)a1->data.data)[i];
-                bool item_eq = (e1->a == e2->a && e1->b == e2->b);
+                const Elem* rhsElem = &rhs->data[i];
+                const Elem* lhsElem = &((Elem* const)lhs->data.data)[i];
+                bool item_eq = (lhsElem->a == rhsElem->a && lhsElem->b == rhsElem->b);
                 ++i;
                 eq = item_eq ? eq : false;
             } while (i < n);

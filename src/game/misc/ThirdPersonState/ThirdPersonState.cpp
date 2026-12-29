@@ -444,6 +444,7 @@ bool ThirdPersonState::CanProcess(InputEvent* a_event /* src: COMMONLIB */) {
 }
 
 // sub_1408fdd20  name: ThirdPersonState::ProcessButton  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x6 of PlayerInputHandler; CommonLib's name; its number is 0x4: this build has two more slots here, the order follows from the event types the functions read)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1408fdd20: float-timer state update on a2 (vtable-checked) driving a1 fields; tail-calls sub_1408f8de0.
 char ThirdPersonState::ProcessButton(float* ctx /* src: GUESS (low) */) {
     SKD_FN(1408fdd20);
@@ -492,9 +493,9 @@ char ThirdPersonState::ProcessButton(float* ctx /* src: GUESS (low) */) {
             PlayerControls* actorRef = PlayerControls_pInstance;  // src: GUESS (low) actor-like global
             lastObj = actorRef;
             if (!actorRef->data.fovSlideMode && !*(char*)&self->unkC0 && !((char*)&self->animationRotation.z)[1]) {
-                UserEvents* g3 = g_pUserEvents;  // src: GUESS (low) global camera for check
-                Struct_1408fdd20_obj1* p3 = (Struct_1408fdd20_obj1*)((ButtonEvent*)ctx)->QUserEvent();  // src: GUESS (low) object for check
-                bool bad = p3->unk00 != (void*)g3->zoomIn.data;  // src: GUESS (low) early-out flag
+                UserEvents* zoomEvents = g_pUserEvents;  // src: GUESS (low) global camera for check
+                Struct_1408fdd20_obj1* zoomEventRef = (Struct_1408fdd20_obj1*)((ButtonEvent*)ctx)->QUserEvent();  // src: GUESS (low) object for check
+                bool bad = zoomEventRef->unk00 != (void*)zoomEvents->zoomIn.data;  // src: GUESS (low) early-out flag
                 if (!bad)
                     bad = fMinCurrentZoom_Camera < outer->currentZoomOffset;
                 if (!bad)
@@ -504,10 +505,10 @@ char ThirdPersonState::ProcessButton(float* ctx /* src: GUESS (low) */) {
                 if (!bad)
                     bad = Actor_IsOnFlyingMount(g_pPlayer);
                 if (bad) {
-                    UserEvents* g4 = g_pUserEvents;  // src: GUESS (low) global camera for step
-                    PlayerControls* p4 = (PlayerControls*)((ButtonEvent*)ctx)->QUserEvent();  // src: GUESS (low) object for step
-                    lastObj = p4;
-                    float sgn = (*(void**)p4 == (void*)g4->zoomIn.data) ? kFloat_Neg1 : kFloat_1_copy10;  // src: GUESS (medium) step direction
+                    UserEvents* eventSet = g_pUserEvents;  // src: GUESS (low) global camera for step
+                    PlayerControls* zoomCtrl = (PlayerControls*)((ButtonEvent*)ctx)->QUserEvent();  // src: GUESS (low) object for step
+                    lastObj = zoomCtrl;
+                    float sgn = (*(void**)zoomCtrl == (void*)eventSet->zoomIn.data) ? kFloat_Neg1 : kFloat_1_copy10;  // src: GUESS (medium) step direction
                     float stepped = sgn * fMouseWheelZoomIncrement_Camera + outer->targetZoomOffset;  // src: GUESS (medium) stepped value
                     outer->targetZoomOffset = stepped;
                     if (stepped <= kFloat_1_copy10) {
@@ -655,6 +656,7 @@ void* ThirdPersonState::Destruct_14055d3d0() {
 }
 
 // sub_1408fda40  name: ThirdPersonState::GetShoulderOffset  // src: FO4_PDB (order: between 1408fd970 and 1408fdb50; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 357, here 260)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408fda40: ThirdPersonState -- world-space camera offset. Refreshes the rotation
 // (vfunc 0x0E UpdateRotation), fetches it (vfunc 0x04 GetRotation -> NiQuaternion),
 // converts it to a NiMatrix3 R and returns R * (over-the-shoulder offset at +0x68/+0x6c/+0x70):
@@ -670,24 +672,24 @@ void ThirdPersonState::GetShoulderOffset(float* out /* src: GUESS (medium) */, b
     ((void (*)(void* quat, void* outMatrix))NiQuaternion_ToRotation)(&q.w, &r.m[0][0]);
 
     float x = self->offsetX;  // src: GUESS (high)
-    float o2 = x * r.m[2][0];  // src: GUESS (medium)
-    float o1 = x * r.m[1][0];  // src: GUESS (medium)
-    float o0 = x * r.m[0][0];  // src: GUESS (medium)
+    float worldZ = x * r.m[2][0];  // src: GUESS (medium)
+    float worldY = x * r.m[1][0];  // src: GUESS (medium)
+    float worldX = x * r.m[0][0];  // src: GUESS (medium)
     if (skipY) {
         float z = self->offsetZ;  // src: GUESS (high)
-        o2 = o2 + z * r.m[2][2];
-        o1 = o1 + z * r.m[1][2];
-        o0 = o0 + z * r.m[0][2];
+        worldZ = worldZ + z * r.m[2][2];
+        worldY = worldY + z * r.m[1][2];
+        worldX = worldX + z * r.m[0][2];
     } else {
         float y = self->offsetY;  // src: GUESS (high)
         float z = self->offsetZ;  // src: GUESS (high)
-        o2 = (o2 + y * r.m[2][1]) + z * r.m[2][2];
-        o1 = (o1 + y * r.m[1][1]) + z * r.m[1][2];
-        o0 = (o0 + y * r.m[0][1]) + z * r.m[0][2];
+        worldZ = (worldZ + y * r.m[2][1]) + z * r.m[2][2];
+        worldY = (worldY + y * r.m[1][1]) + z * r.m[1][2];
+        worldX = (worldX + y * r.m[0][1]) + z * r.m[0][2];
     }
-    out[0] = o0;
-    out[1] = o1;
-    out[2] = o2;
+    out[0] = worldX;
+    out[1] = worldY;
+    out[2] = worldZ;
 }
 
 // sub_1408fd920  name: ThirdPersonState::InitTransition  // src: FO4_PDB (order: between 1408fd590 and 1408fd970; position, no other candidate close, 2 direct neighbours paired; FO4 size 64, here 72)

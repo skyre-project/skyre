@@ -420,6 +420,7 @@ extern "C" long long CraftingSubMenu_SetItemInfo_Entry(void* self, InventoryEntr
 extern "C" bool GFxValue_ObjectInterface_SetMember(void* self, void* slot2, const void* key, void* arg, char resolve);
 
 // sub_1409190e0  name: CraftingSubMenus::AlchemyMenu::AlchemyMenu  // src: LE_MAP (??0AlchemyMenu@CraftingSubMenus@@QAE@AAV?$GPtr@VGFxMovieView@@@@AAVTESFurniture@@@Z, matched within its source file (tools: small pool), confidence: medium: score 17.9, gap 9.6)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1409190e0: CraftingSubMenus::AlchemyMenu constructor
 CraftingSubMenus__AlchemyMenu* CraftingSubMenus__AlchemyMenu::AlchemyMenu(long long* initArgs /* src: GUESS (low) */, long long extra /* src: GUESS (low) */) {
     SKD_FN(1409190e0);
@@ -433,18 +434,18 @@ CraftingSubMenus__AlchemyMenu* CraftingSubMenus__AlchemyMenu::AlchemyMenu(long l
     self->unk00 = vtbl_141973ff8;
     self->unk10 = vtbl_141974040;
 
-    Struct_1409190e0_p100* p100 = (Struct_1409190e0_p100*)&self->unk100;  // src: GUESS (medium)
-    BSTArrayHeapAllocator_ctor((char*)p100);
-    BSTArrayBase_ctor((char*)&p100->unk10);
+    Struct_1409190e0_p100* entryArray = (Struct_1409190e0_p100*)&self->unk100;  // src: GUESS (medium)
+    BSTArrayHeapAllocator_ctor((char*)entryArray);
+    BSTArrayBase_ctor((char*)&entryArray->unk10);
 
-    Struct_1409190e0_p118* p118 = (Struct_1409190e0_p118*)&self->unk118;  // src: GUESS (medium)
-    p118->unk00 = 0x80000000;
-    BSTArrayBase_ctor((char*)&p118->unk18);
+    Struct_1409190e0_p118* indexArray = (Struct_1409190e0_p118*)&self->unk118;  // src: GUESS (medium)
+    indexArray->unk00 = 0x80000000;
+    BSTArrayBase_ctor((char*)&indexArray->unk18);
 
-    Struct_1409190e0_p138* p138 = (Struct_1409190e0_p138*)&self->unk138;  // src: GUESS (medium)
-    BSTArrayHeapAllocator_ctor((char*)p138);
-    BSTArrayBase_ctor((char*)&p138->unk10);
-    p138->unk18 = (char*)p100;
+    Struct_1409190e0_p138* listHolder = (Struct_1409190e0_p138*)&self->unk138;  // src: GUESS (medium)
+    BSTArrayHeapAllocator_ctor((char*)listHolder);
+    BSTArrayBase_ctor((char*)&listHolder->unk10);
+    listHolder->unk18 = (char*)entryArray;
 
     this->categories.objectInterface = nullptr;
     this->categories.type = 0;

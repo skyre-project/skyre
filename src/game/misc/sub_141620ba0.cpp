@@ -14,28 +14,29 @@ extern "C" void* DAT_14369ade0;
 extern "C" float* MeasureTextExtent(void* self, void* out, const void* p3, float p4, const void* p5);  // 141182970
 extern "C" void UI_tag_SetRect(UI_tag* self, const void* in);  // 141621100
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_141620ba0(UI_tag* self /* src: GUESS (high) */) {
     UI_Text3* data = self->unk58;  // src: GUESS (medium)
-    float o1[2];  // src: GUESS (low) out pair for the first lookup
-    float o2[2];  // src: GUESS (low) out pair for the second lookup
+    float measureFirst[2];  // src: GUESS (low) out pair for the first lookup
+    float measureSecond[2];  // src: GUESS (low) out pair for the second lookup
     float o3_s[2];  // src: GUESS (low) sub_141182970 writes two floats
-    float& o3 = o3_s[0];
+    float& measureThird = o3_s[0];
     float o4_s[2];  // src: GUESS (low) sub_141182970 writes two floats
-    float& o4 = o4_s[0];
+    float& measureFourth = o4_s[0];
     float dx = data->right - data->left;  // src: GUESS (medium)
     float lookupA;  // src: GUESS (medium)
     if (data->unkE0) {
         char* ptr = (char*)&data->unk78;  // src: GUESS (medium)
         if (data->unk90 >= 0x10)
             ptr = *(char**)ptr;
-        MeasureTextExtent(g_pGFxDrawTextManager, o1, ptr, dx, &data->unk98);
-        lookupA = o1[1];
+        MeasureTextExtent(g_pGFxDrawTextManager, measureFirst, ptr, dx, &data->unk98);
+        lookupA = measureFirst[1];
     } else {
         char* ptr = (char*)&data->unk58;  // src: GUESS (medium)
         if (data->unk70 >= 0x10)
             ptr = *(char**)ptr;
-        MeasureTextExtent(g_pGFxDrawTextManager, o2, ptr, dx, &data->unk98);
-        lookupA = o2[1];
+        MeasureTextExtent(g_pGFxDrawTextManager, measureSecond, ptr, dx, &data->unk98);
+        lookupA = measureSecond[1];
     }
     UI_Text3* data2 = self->unk58;  // src: GUESS (medium)
     float dy = data2->right - data2->left;  // src: GUESS (medium)
@@ -45,13 +46,13 @@ extern "C" void sub_141620ba0(UI_tag* self /* src: GUESS (high) */) {
         if (data2->unk90 >= 0x10)
             ptr = *(char**)ptr;
         MeasureTextExtent(g_pGFxDrawTextManager, o3_s, ptr, dy, &data2->unk98);
-        lookupB = o3;
+        lookupB = measureThird;
     } else {
         char* ptr = (char*)&data2->unk58;  // src: GUESS (medium)
         if (data2->unk70 >= 0x10)
             ptr = *(char**)ptr;
         MeasureTextExtent(g_pGFxDrawTextManager, o4_s, ptr, dy, &data2->unk98);
-        lookupB = o4;
+        lookupB = measureFourth;
     }
     Vec4 packed;  // src: GUESS (medium)
     packed.lo = 0;

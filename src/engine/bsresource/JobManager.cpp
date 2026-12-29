@@ -159,9 +159,10 @@ struct JobManager_14042ab00 {
 }
 
 // sub_14042ab00  name: JobManager::~JobManager  // src: GUESS (confidence: high) (wrapper calls ~JobManager; body drains 8+2 queues, then frees pool and member arrays)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Destructor for a multi-queue job manager, draining 8+2 lock-free queues and destroying member sub-objects.
 void JobManager::Destruct_14042ab00() {
     SKD_FN(14042ab00);
-    JobManager_14042ab00* a1 = (JobManager_14042ab00*)this;
-    a1->JobManager_14042ab00::~JobManager_14042ab00();
+    JobManager_14042ab00* owner = (JobManager_14042ab00*)this;
+    owner->JobManager_14042ab00::~JobManager_14042ab00();
 }

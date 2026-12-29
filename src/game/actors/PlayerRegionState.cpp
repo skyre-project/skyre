@@ -271,12 +271,13 @@ void PlayerRegionState::SaveGame(BGSSaveGameBuffer* ctx /* src: GUESS (low) */) 
 }
 
 // sub_1407798f0  name: PlayerRegionState::TestPointInRegions  // src: GUESS (confidence: medium) (iterates active region list entries, tests a 2D point against each node, caches the bool result at s)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1407798f0: tests a point against active list entries and caches the bool result at +0x41
 bool PlayerRegionState::TestPointInRegions(void* a2__p) {
     SKD_FN(1407798f0);
-    Opaque_1407798f0_a2* a2 = (Opaque_1407798f0_a2*)a2__p;
+    Opaque_1407798f0_a2* point = (Opaque_1407798f0_a2*)a2__p;
     float pt[2];
-    ((char* (*)(void* a, void* b))sub_1402591e0)(pt, a2);
+    ((char* (*)(void* a, void* b))sub_1402591e0)(pt, point);
     uint32_t count = this->borderRegions.size;
     bool res = false;
     if (count) {

@@ -122,7 +122,7 @@ struct AlarmPackage : public TESPackage {
     SKD_METHOD long long Copy(void* other /* src: GUESS (medium) */);    // sub_1407b7fa0
     SKD_METHOD void AddCrime(long long apcrime /* name src: FO4_PDB */);          // sub_1407b8100
     SKD_METHOD long long RemoveAlarmEntry(Opaque_1407b81c0_key* key /* src: GUESS (medium) */, Actor* actor /* src: GUESS (medium) */); // sub_1407b81c0
-    SKD_METHOD bool IsCrimeInList(Struct_14074cec0* a2); // sub_1407b82d0
+    SKD_METHOD bool IsCrimeInList(Struct_14074cec0* crime /* src: GUESS (high) */); // sub_1407b82d0
     __declspec(noinline) void* sub_1407b8740(unsigned int flags) noexcept; // sub_1407b8740
 };
 

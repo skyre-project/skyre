@@ -170,6 +170,7 @@ static_assert(sizeof(Struct_140eae250_obj) == 0x20, "Struct_140eae250_obj layout
 }
 
 // sub_140541600  name: `anonymous namespace'::ReadBoundAnimData  // src: LE_MAP (?ReadBoundAnimData@?A0xdf7d7778@@YA_NAAVBSResourceNiBinaryStream@@AAV?$BSTArray@VBoundAnimationData@@VBSTArrayHeapAllocator@@@@AAV?$BSScrapArray@F@@H@Z, matched within its source file (tools: small pool), confidence: medium: score 10.5, gap 8.7)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140541600: parses animation/keyframe tracks from a stream into scrap arrays and populates the target array
 bool NiBinaryStream::ReadBoundAnimData(char* outArr__p /* src: GUESS (medium) */, char* idArr__p /* src: GUESS (medium) */, int maxLines /* src: GUESS (medium) */) {
     clib::BSTArray<void>* outArr = (clib::BSTArray<void>*)outArr__p;
@@ -230,13 +231,13 @@ bool NiBinaryStream::ReadBoundAnimData(char* outArr__p /* src: GUESS (medium) */
                 linesRead += count1;
                 for (int i = 0; i < count1; ++i) {
                     BSResourceNiBinaryStream_GetLine(stream, tokenBuf, 0x80, 0xA);
-                    float f0 = atof(tokenBuf);
-                    char* p1 = strchr(tokenBuf, 0x20);
-                    float f1 = atof(p1);
-                    char* p2 = strchr(p1 + 1, 0x20);
-                    float f2 = atof(p2);
-                    char* p3 = strrchr(p2, 0x20);
-                    float f3 = atof(p3);
+                    float keyTime = atof(tokenBuf);
+                    char* afterFirst = strchr(tokenBuf, 0x20);
+                    float keyFirst = atof(afterFirst);
+                    char* afterSecond = strchr(afterFirst + 1, 0x20);
+                    float keySecond = atof(afterSecond);
+                    char* afterThird = strrchr(afterSecond, 0x20);
+                    float keyThird = atof(afterThird);
 
                     unsigned int idx;
                     {
@@ -244,10 +245,10 @@ bool NiBinaryStream::ReadBoundAnimData(char* outArr__p /* src: GUESS (medium) */
                         idx = BSTArrayBase_AddUninitialized(&arr1.size, &func, arr1.capacity, 0x10);
                     }
                     float* dst = reinterpret_cast<float*>((float*)&((Struct_140541600_data_el*)arr1.data)[idx]);
-                    dst[0] = f0;
-                    dst[1] = f1;
-                    dst[2] = f2;
-                    dst[3] = f3;
+                    dst[0] = keyTime;
+                    dst[1] = keyFirst;
+                    dst[2] = keySecond;
+                    dst[3] = keyThird;
                 }
             }
 
@@ -265,15 +266,15 @@ bool NiBinaryStream::ReadBoundAnimData(char* outArr__p /* src: GUESS (medium) */
                 linesRead += count2;
                 for (int i = 0; i < count2; ++i) {
                     BSResourceNiBinaryStream_GetLine(stream, tokenBuf, 0x80, 0xA);
-                    float f0 = atof(tokenBuf);
-                    char* p1 = strchr(tokenBuf, 0x20);
-                    __m128 v1 = _mm_set_ss(atof(p1));
-                    char* p2 = strchr(p1 + 1, 0x20);
-                    float f2 = atof(p2);
-                    char* p3 = strchr(p2 + 1, 0x20);
-                    float f3 = atof(p3);
-                    Opaque_140541600_p4* p4 = (Opaque_140541600_p4*)strrchr(p3, 0x20);
-                    float f4 = atof((char*)p4);
+                    float keyTime = atof(tokenBuf);
+                    char* afterFirst = strchr(tokenBuf, 0x20);
+                    __m128 firstVec = _mm_set_ss(atof(afterFirst));
+                    char* afterSecond = strchr(afterFirst + 1, 0x20);
+                    float keySecond = atof(afterSecond);
+                    char* afterThird = strchr(afterSecond + 1, 0x20);
+                    float keyThird = atof(afterThird);
+                    Opaque_140541600_p4* afterFourth = (Opaque_140541600_p4*)strrchr(afterThird, 0x20);
+                    float keyFourth = atof((char*)afterFourth);
 
                     unsigned int idx;
                     {
@@ -281,11 +282,11 @@ bool NiBinaryStream::ReadBoundAnimData(char* outArr__p /* src: GUESS (medium) */
                         idx = BSTArrayBase_AddUninitialized(&arr2.size, &func, arr2.capacity, 0x14);
                     }
                     Struct_140541600_elem* elem = (Struct_140541600_elem*)&((Struct_140541600_data_el_b*)arr2.data)[idx];
-                    *reinterpret_cast<float*>(elem) = f0;
+                    *reinterpret_cast<float*>(elem) = keyTime;
 
-                    __m128 shuf1 = _mm_move_ss(_mm_shuffle_ps(v1, v1, 0x00), _mm_set_ss(f2));
-                    __m128 shuf2 = _mm_move_ss(_mm_shuffle_ps(shuf1, shuf1, 0x27), _mm_set_ss(f3));
-                    __m128 shuf3 = _mm_move_ss(_mm_shuffle_ps(shuf2, shuf2, 0x39), _mm_set_ss(f4));
+                    __m128 shuf1 = _mm_move_ss(_mm_shuffle_ps(firstVec, firstVec, 0x00), _mm_set_ss(keySecond));
+                    __m128 shuf2 = _mm_move_ss(_mm_shuffle_ps(shuf1, shuf1, 0x27), _mm_set_ss(keyThird));
+                    __m128 shuf3 = _mm_move_ss(_mm_shuffle_ps(shuf2, shuf2, 0x39), _mm_set_ss(keyFourth));
                     _mm_storeu_ps(reinterpret_cast<float*>((char*)&elem->unk04), shuf3);
                 }
             }

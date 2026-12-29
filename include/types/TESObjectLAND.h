@@ -178,7 +178,7 @@ struct TESObjectLAND : public TESForm, public TESChildCell {
     static SKD_METHOD void KillStatics();               // sub_1402b2a50
     static SKD_METHOD void RemoveTextureFromArrays(unsigned char group /* src: GUESS (low) */, unsigned short slot /* src: GUESS (medium) */, char* table /* src: GUESS (medium) */); // sub_1402b5d50
     SKD_METHOD long long RunGeometryEnumBlock(int index /* src: GUESS (medium) */, long long sweepStart /* src: GUESS (low) */, long long (*callback)(void*, long long) /* src: GUESS (medium) */, long long callbackData /* src: GUESS (low) */); // sub_1402b3c30
-    SKD_METHOD unsigned int FindFreeLayerSlot(uint8_t a2); // sub_1402aad90
+    SKD_METHOD unsigned int FindFreeLayerSlot(uint8_t quadrant /* src: GUESS (medium) */); // sub_1402aad90
     SKD_METHOD void* MakeLandTriStrips(uint8_t quad /* src: GUESS (medium) quadrant index 0-3 */); // sub_1402b3740
     SKD_METHOD void VisitChildrenInBounds(float* bounds /* src: GUESS (medium) */, float w /* src: GUESS (low) */, void (*callback)(void*, void*) /* src: GUESS (low) */, void* userData__p); // sub_1402b2650
     SKD_METHOD void RunGeometryEnum(void* A__p, void (*callback)(void*, void*) /* src: GUESS (medium) */, void* ctx__p); // sub_1402b27e0

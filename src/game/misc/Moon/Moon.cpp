@@ -446,6 +446,7 @@ unsigned int Moon::Init_14040d930(NiNode* root) {
 }
 
 // sub_14040e0f0  name: Moon::Update  // src: COMMONLIB (vtable slot 0x3: void Update(Sky* a_sky, float a_arg2) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14040e0f0: Moon update (self = Moon, sky = Sky).  Under alloc tag 0x5d: advances the moon phase angle
 // (+0xcc) from the sky time of day (sky+0x1b0), derives two fade weights moonFade / shadowFade from the angle
 // (self+0xb0/+0xb4/+0xb8 thresholds), switches the moon texture state (self+0xc8) and, for sky mode 2/3,
@@ -556,28 +557,28 @@ unsigned int Moon::Update_14040e0f0(Sky* sky /* src: GUESS (high) */) {
             goto done;
         }
         __m128 rotS = sincosf_a8050(this->pos * -0.017453292f);  // src: GUESS (medium)
-        float s0 = rotS.m128_f32[0];
-        float s1 = rotS.m128_f32[1];
+        float sinAngle = rotS.m128_f32[0];
+        float cosAngle = rotS.m128_f32[1];
         __m128 rotT = sincosf_a8050(this->zOffset * 0.017453292f);  // src: GUESS (medium)
-        float t0 = rotT.m128_f32[0];
-        float t1 = rotT.m128_f32[1];
-        float ns0 = -s0;
-        float nt0 = -t0;
-        float x1 = s1 * nt0;
-        float w = nt0 * ns0;
-        float x3 = t1 * s1;
-        float x4 = t1 * ns0;
-        float* q48 = (float*)&obj->local;
-        q48[0] = t1;
-        q48[1] = t0;
-        q48[2] = 0.0f;
-        q48[3] = x1;
-        float* q58 = &obj->local.rotate.entry[1][1];
-        q58[0] = x3;
-        q58[1] = s0;
-        q58[2] = w;
-        q58[3] = x4;
-        obj->local.rotate.entry[2][2] = s1;
+        float sinTilt = rotT.m128_f32[0];
+        float cosTilt = rotT.m128_f32[1];
+        float negSinAngle = -sinAngle;
+        float negSinTilt = -sinTilt;
+        float rotPartA = cosAngle * negSinTilt;
+        float w = negSinTilt * negSinAngle;
+        float rotPartB = cosTilt * cosAngle;
+        float rotPartC = cosTilt * negSinAngle;
+        float* firstRow = (float*)&obj->local;
+        firstRow[0] = cosTilt;
+        firstRow[1] = sinTilt;
+        firstRow[2] = 0.0f;
+        firstRow[3] = rotPartA;
+        float* secondRow = &obj->local.rotate.entry[1][1];
+        secondRow[0] = rotPartB;
+        secondRow[1] = sinAngle;
+        secondRow[2] = w;
+        secondRow[3] = rotPartC;
+        obj->local.rotate.entry[2][2] = cosAngle;
 
         bool eq = NiColor_BLACK[0] == sky->skyColor[16].red && NiColor_BLACK[1] == sky->skyColor[16].green &&
                   NiColor_BLACK[2] == sky->skyColor[16].blue;
@@ -606,10 +607,10 @@ done:
 
 // sub_14040e9f0  name: Moon::~Moon  // src: COMMONLIB (vtable slot 0x0: ~Moon() override)
 // Scalar deleting destructor: runs base dtor, frees object (size 0xd8) when flag bit 0 set, returns this.
-Moon* Moon::DeletingDtor_14040e9f0(unsigned int a2) {
+Moon* Moon::DeletingDtor_14040e9f0(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14040e9f0);
     this->Destruct_14040d7a0();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0xd8);
     return this;
 }
@@ -639,7 +640,7 @@ char Moon::UpdatePhase(Sky* apSky /* name src: FO4_PDB */) {
 // Picks a hashed name from a table, then appends a node to list a3 and fills it with the name.
 void Moon::AddRandomTexturePath(Sky* sky, Struct_14040d030* object /* src: GUESS (low) */) {
     SKD_FN(14040e8b0);
-    char* a1 = (char*)this;
+    char* owner = (char*)this;
     if (sky) {
         TESClimate* currentClimate = sky->currentClimate;
         if (currentClimate) {
@@ -647,28 +648,28 @@ void Moon::AddRandomTexturePath(Sky* sky, Struct_14040d030* object /* src: GUESS
             if (moonPhaseLength & 0x3f) {
                 unsigned int r = Calendar_GetDaysPassed(Calendar_pInstance);
                 int idx = r % (8u * (moonPhaseLength & 0x3fu)) / (moonPhaseLength & 0x3fu);
-                char* string = *(char**)(a1 + 0x10 * (idx + 3));
-                const char* v7 = string ? string : str_Empty_19;
+                char* string = *(char**)(owner + 0x10 * (idx + 3));
+                const char* texturePath = string ? string : str_Empty_19;
                 Struct_14040e8b0* lastBlock = (Struct_14040e8b0*)*(char**)&object->unk18;
-                Struct_14040e8b0_v9* v9;
-                if (!lastBlock || (v9 = (Struct_14040e8b0_v9*)*(char**)&object->unk28, (char*)v9 == (char*)&lastBlock->unk100)) {
-                    v9 = (Struct_14040e8b0_v9*)*(char**)&object->unk20;
-                    if (v9)
-                        object->unk20 = v9->unk100;
+                Struct_14040e8b0_v9* newNode;
+                if (!lastBlock || (newNode = (Struct_14040e8b0_v9*)*(char**)&object->unk28, (char*)newNode == (char*)&lastBlock->unk100)) {
+                    newNode = (Struct_14040e8b0_v9*)*(char**)&object->unk20;
+                    if (newNode)
+                        object->unk20 = newNode->unk100;
                     else
-                        v9 = (Struct_14040e8b0_v9*)((char* (*)(char*, char*))AllocateFromScrapHeap)((char*)object, (char*)0x108);
-                    v9->unk100 = 0;
-                    *(char**)object->unk10 = (char*)v9;
-                    object->unk10 = &v9->unk100;
+                        newNode = (Struct_14040e8b0_v9*)((char* (*)(char*, char*))AllocateFromScrapHeap)((char*)object, (char*)0x108);
+                    newNode->unk100 = 0;
+                    *(char**)object->unk10 = (char*)newNode;
+                    object->unk10 = &newNode->unk100;
                     bool zf = (char*)object->unk30 == 0;
-                    *(char**)&object->unk18 = (char*)v9;
-                    *(char**)&object->unk28 = (char*)v9;
+                    *(char**)&object->unk18 = (char*)newNode;
+                    *(char**)&object->unk28 = (char*)newNode;
                     if (zf)
-                        *(char**)&object->unk30 = (char*)v9;
+                        *(char**)&object->unk30 = (char*)newNode;
                 }
                 ++*(int*)&object->unk38;
-                *(char**)&object->unk28 = (char*)&v9->unk08;
-                BSFixedString_ctor_b0f90(v9, v7);
+                *(char**)&object->unk28 = (char*)&newNode->unk08;
+                BSFixedString_ctor_b0f90(newNode, texturePath);
             }
         }
     }

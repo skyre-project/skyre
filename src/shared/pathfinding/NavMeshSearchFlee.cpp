@@ -561,12 +561,13 @@ struct Struct_1404ed500_tris_a {
 }
 
 // sub_1404ed500  name: NavMeshSearchFlee::GetNodeConnections  // src: LE_MAP (?GetNodeConnections@NavMeshSearchFlee@@UAE_NPBV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@AAV?$BSTSmallArray@PAV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@$02@@@Z, matched by vtable slot 0x1 of NavMeshSearchFlee)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404ed500: navmesh pathfinding triangle neighbor expansion and A* node cost update
 char NavMeshSearchFlee::GetNodeConnections(char* cursor /* src: GUESS (low) */, unsigned int* out_list /* src: GUESS (low) */) {
     SKD_FN(1404ed500);
-    float x0 = ((Struct_1404ed500_cursor*)cursor)->unk18;
-    float y0 = ((Struct_1404ed500_cursor*)cursor)->unk1C;
-    float z0 = ((Struct_1404ed500_cursor*)cursor)->unk20;
+    float originX = ((Struct_1404ed500_cursor*)cursor)->unk18;
+    float originY = ((Struct_1404ed500_cursor*)cursor)->unk1C;
+    float originZ = ((Struct_1404ed500_cursor*)cursor)->unk20;
     PathingRequestFlee* ctx = this->currentRequest;
     char* sub_ctx = (char*)(ctx->restrictions).avoidNodeArray;
 
@@ -576,9 +577,9 @@ char NavMeshSearchFlee::GetNodeConnections(char* cursor /* src: GUESS (low) */, 
     float one = kFloat_1_copy10;
 
     if (sub_ctx) {
-        dir_z = this->avoidNodeCenter.z - z0;
-        dir_y = this->avoidNodeCenter.y - y0;
-        dir_x = this->avoidNodeCenter.x - x0;
+        dir_z = this->avoidNodeCenter.z - originZ;
+        dir_y = this->avoidNodeCenter.y - originY;
+        dir_x = this->avoidNodeCenter.x - originX;
         float len = fast_sqrt((dir_y * dir_y + dir_x * dir_x) + dir_z * dir_z);
         if (len <= kFloat_1em6_copy2) {
             dir_x = 0.0f;
@@ -643,34 +644,34 @@ char NavMeshSearchFlee::GetNodeConnections(char* cursor /* src: GUESS (low) */, 
                     unsigned short* tri_ptr = (unsigned short*)((Struct_1404ed500_data_el*)m->triangles.data)[t].unk00;
                     float* verts = (float*)m->vertices.data;
 
-                    unsigned int v0 = tri_ptr[0];
+                    unsigned int indexA = tri_ptr[0];
                     float pt[3];
-                    pt[0] = verts[v0 * 3];
-                    pt[1] = verts[v0 * 3 + 1];
-                    pt[2] = verts[v0 * 3 + 2];
+                    pt[0] = verts[indexA * 3];
+                    pt[1] = verts[indexA * 3 + 1];
+                    pt[2] = verts[indexA * 3 + 2];
 
                     verts = (float*)m->vertices.data;
-                    unsigned int v1 = tri_ptr[1];
-                    pt[0] += verts[v1 * 3];
-                    pt[1] += verts[v1 * 3 + 1];
-                    pt[2] += verts[v1 * 3 + 2];
+                    unsigned int indexB = tri_ptr[1];
+                    pt[0] += verts[indexB * 3];
+                    pt[1] += verts[indexB * 3 + 1];
+                    pt[2] += verts[indexB * 3 + 2];
 
                     verts = (float*)m->vertices.data;
-                    unsigned int v2 = tri_ptr[2];
-                    pt[0] += verts[v2 * 3];
-                    pt[1] += verts[v2 * 3 + 1];
-                    float z2 = verts[v2 * 3 + 2];
+                    unsigned int indexC = tri_ptr[2];
+                    pt[0] += verts[indexC * 3];
+                    pt[1] += verts[indexC * 3 + 1];
+                    float heightC = verts[indexC * 3 + 2];
 
                     pt[0] *= third;
                     float cx = pt[0];
                     pt[1] *= third;
                     float cy = pt[1];
-                    pt[2] = (pt[2] + z2) * third;
+                    pt[2] = (pt[2] + heightC) * third;
                     float cz = pt[2];
 
-                    float dz = cz - z0;
-                    float dy = cy - y0;
-                    float dx = cx - x0;
+                    float dz = cz - originZ;
+                    float dy = cy - originY;
+                    float dx = cx - originX;
                     float dist_xy_sq = dy * dy + dx * dx;
                     float cost = fast_sqrt(dist_xy_sq) + *(float*)cursor;
 
@@ -753,8 +754,8 @@ char NavMeshSearchFlee::GetNodeConnections(char* cursor /* src: GUESS (low) */, 
                         NavSearchNodePage* node_local = (NavSearchNodePage*)node;
                         node->unk40 = key;
                         node->unk00 = cost;
-                        float v74;
-                        BSTScatterTable_InsertOrAssign_e8cf0((long long)((Struct_1404ed500_this_b*)this)->unk48, &key_local, (long long*)&node_local, &v74);
+                        float insertScratch;
+                        BSTScatterTable_InsertOrAssign_e8cf0((long long)((Struct_1404ed500_this_b*)this)->unk48, &key_local, (long long*)&node_local, &insertScratch);
                     }
                     status = 0;
 

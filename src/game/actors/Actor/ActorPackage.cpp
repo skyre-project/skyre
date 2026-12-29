@@ -392,15 +392,16 @@ char* ActorPackage::Construct_1406e01a0() {
 }
 
 // sub_1406e0640  name: ActorPackage::SetProcedureExecState  // src: FO4_PDB (ActorPackage::SetProcedureExecState; confidence: medium; stands at the same place in 1 paired function; size 1.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void ActorPackage::SetProcedureExecState() {
     SKD_FN(1406e0640);
     char* a = (char*)this;
-    char* t1 = *(char**)(a + 0x10);
-    if ((unsigned long long)(unsigned long long)(t1) == 0) {
+    char* target = *(char**)(a + 0x10);
+    if ((unsigned long long)(unsigned long long)(target) == 0) {
         return;
     }
-    char* t2 = *(char**)(t1);
-    ((void (*)(char*))((const ActorPackageData_vtbl*)t2)->SetProcedureExecState)(t1);
+    char* vtable = *(char**)(target);
+    ((void (*)(char*))((const ActorPackageData_vtbl*)vtable)->SetProcedureExecState)(target);
     return;
     // class: GUESS (confidence: medium) (read, not recorded)
 }

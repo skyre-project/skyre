@@ -90,38 +90,39 @@ struct Loader {
 
 }  // namespace
 
-extern "C" unsigned int sub_1405471e0(Opaque_1405471e0_a1* a1, BSResourceCacheEntry* a2, Opaque_1405471e0_a3* a3, Loader* a4, SmartPtr* a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_1405471e0(Opaque_1405471e0_a1* a1, BSResourceCacheEntry* cacheEntry /* src: GUESS (medium) */, Opaque_1405471e0_a3* loadRequest /* src: GUESS (medium) */, Loader* resourceLoader /* src: GUESS (medium) */, SmartPtr* outHandle /* src: GUESS (medium) */) {
     (void)a1;
     unsigned int res = 1;
-    SmartPtr sp57;
-    SmartPtr sp56;
-    SmartPtr sp59(((RefObj*)a2->stream));
+    SmartPtr existingStream;
+    SmartPtr foundEntry;
+    SmartPtr candidateStream(((RefObj*)cacheEntry->stream));
 
-    while (!BSTSmartPointer_CompareExchange_51e20(&a2->stream, &sp59.p, &sp57.p) || !sp59.p) {
-        if (sp57.p) {
-            *a5 = sp57;
+    while (!BSTSmartPointer_CompareExchange_51e20(&cacheEntry->stream, &candidateStream.p, &existingStream.p) || !candidateStream.p) {
+        if (existingStream.p) {
+            *outHandle = existingStream;
             return 0;
         }
-        if (!sp56.p) {
-            if (BSResource_EntryDB_FindById(a2, &sp56.p)) {
-                sp59 = sp56;
+        if (!foundEntry.p) {
+            if (BSResource_EntryDB_FindById(cacheEntry, &foundEntry.p)) {
+                candidateStream = foundEntry;
             } else {
-                if (!a4) {
+                if (!resourceLoader) {
                     return res;
                 }
                 Opaque_1405471e0_unk* unk = nullptr;
-                if (!a3) {
+                if (!loadRequest) {
                     return 2;
                 }
-                res = a4->vtbl->Load(a4, a3, &sp56.p, (void**)&unk, false);
+                res = resourceLoader->vtbl->Load(resourceLoader, loadRequest, &foundEntry.p, (void**)&unk, false);
                 if (res != 0) {
                     return res;
                 }
-                sp59 = sp56;
+                candidateStream = foundEntry;
             }
         }
     }
 
-    *a5 = sp59;
+    *outHandle = candidateStream;
     return 0;
 }

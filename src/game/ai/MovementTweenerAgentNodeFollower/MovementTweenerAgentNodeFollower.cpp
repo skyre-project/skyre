@@ -208,12 +208,13 @@ MovementTweenerAgentNodeFollower* MovementTweenerAgentNodeFollower::DeletingDtor
 }
 
 // sub_1407ab5c0  name: MovementTweenerAgentNodeFollower::RegisterWithController  // src: LE_MAP (?RegisterWithController@MovementTweenerAgentNodeFollower@@UAEXAAVIMovementControllerRegisterInterface@@@Z, matched by vtable slot 0x4 of MovementTweenerAgentNodeFollower)
-// sub_1407ab5c0: stores a2 at a1+0x28 and tail-calls a2->vfunc[1](a2, DAT_14324fe98, a1+0x20)
-int64_t MovementTweenerAgentNodeFollower::RegisterWithController_1407ab5c0(MovementControllerAI* a2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+// sub_1407ab5c0: stores registrar at follower+0x28 and tail-calls registrar->vfunc[1](registrar, DAT_14324fe98, follower+0x20)
+int64_t MovementTweenerAgentNodeFollower::RegisterWithController_1407ab5c0(MovementControllerAI* registrar /* src: GUESS (high) */) {
     SKD_FN(1407ab5c0);
-    MovementTweenerAgentNodeFollower* a1 = this;
-    a1->registerInterface = a2;
-    return ((int64_t (*)(void*, void*, void*))(*(MovementControllerAI_vtbl**)a2)->RegisterInterface)(a2, ITweenerNodeFollowerSetup_TypeString, ((Struct_1407ab5c0_a1_2*)a1)->unk20);
+    MovementTweenerAgentNodeFollower* follower = this;
+    follower->registerInterface = registrar;
+    return ((int64_t (*)(void*, void*, void*))(*(MovementControllerAI_vtbl**)registrar)->RegisterInterface)(registrar, ITweenerNodeFollowerSetup_TypeString, ((Struct_1407ab5c0_a1_2*)follower)->unk20);
 }
 
 // sub_1407ab640  name: MovementTweenerAgentNodeFollower::GetAgentType  // src: LE_MAP (?GetAgentType@MovementTweenerAgentNodeFollower@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x1 of MovementTweenerAgentNodeFollower)

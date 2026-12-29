@@ -30,18 +30,19 @@ struct Blk {
     }
 };
 }
+// locals: src: GUESS (confidence: low) (named from their use)
 #pragma pack(pop)
 
 extern "C" __m128 sub_1415e8680(UI_Text3* self /* src: GUESS (high) */) {
     unsigned int params[5];  // src: GUESS (medium) (filled from this+0x98..0xa8)
-    struct alignas(8) o1_frame {  // src: GUESS (low) (frame object backing o1; retail frame object v15)
+    struct alignas(8) o1_frame {  // src: GUESS (low) (frame object backing widthOut; retail frame object v15)
         float o1;  // 00
         unsigned char _pad_4[0x4];
     } o1_ff;
     typedef float o1_ff_t;
-    o1_ff_t& o1 = o1_ff.o1;  // src: GUESS (low) (float out-slot for the text evaluator)
+    o1_ff_t& widthOut = o1_ff.o1;  // src: GUESS (low) (float out-slot for the text evaluator)
     float o2_s[2], result;  // src: GUESS (medium) (sub_141182970 writes two floats; result is the evaluated value)
-    float& o2 = o2_s[0];  // src: GUESS (low) (first float of o2_s, used on the else branch)
+    float& heightOut = o2_s[0];  // src: GUESS (low) (first float of o2_s, used on the else branch)
     {
         Blk blk;  // src: GUESS (medium) (refcounted handle block)
         params[0] = self->unk98;
@@ -60,13 +61,13 @@ extern "C" __m128 sub_1415e8680(UI_Text3* self /* src: GUESS (high) */) {
         if (self->unkE0) {
             char* text = (char*)&self->unk78;  // src: GUESS (medium) (inline or heap string, SSO check at +0x90)
             if (self->unk90 >= 0x10) text = *(char**)text;
-            MeasureTextExtent(*(char**)g_pGFxDrawTextManager, &o1, text, delta, params);
-            result = o1;
+            MeasureTextExtent(*(char**)g_pGFxDrawTextManager, &widthOut, text, delta, params);
+            result = widthOut;
         } else {
             char* text = (char*)&self->unk58;  // src: GUESS (medium) (inline or heap string, SSO check at +0x70)
             if (self->unk70 >= 0x10) text = *(char**)text;
             MeasureTextExtent(*(char**)g_pGFxDrawTextManager, o2_s, text, delta, params);
-            result = o2;
+            result = heightOut;
         }
         result = result + 2.0f;
     }

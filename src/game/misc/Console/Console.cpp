@@ -659,6 +659,7 @@ Console* Console::Construct() {
 }
 
 // sub_1409092d0  name: Console::ProcessMessage  // src: COMMONLIB (vtable slot 0x4: UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409092d0 (SkyrimSE.exe 1.7.104.0) -- Console::ProcessMessage (reconstructed from the retail asm)
 unsigned int Console::ProcessMessage_1409092d0(UIMessage* message /* src: GUESS (high) */) {
     SKD_FN(1409092d0);
@@ -671,34 +672,34 @@ unsigned int Console::ProcessMessage_1409092d0(UIMessage* message /* src: GUESS 
 
     switch (message->type) {
     case 0: {
-        Struct_1409092d0_v35* v35 = (Struct_1409092d0_v35*)*(char**)&message->data;
-        if (!v35)
+        Struct_1409092d0_v35* messageData = (Struct_1409092d0_v35*)*(char**)&message->data;
+        if (!messageData)
             return result;
-        int v36 = v35->unk28;
-        if (v36 == 0) {
+        int actionCode = messageData->unk28;
+        if (actionCode == 0) {
             this->ProcessConsoleLog();
             return 0;
         }
-        int v37 = v36 - 1;
-        if (v37 == 0) {
-            int h = v35->unk18;
+        int nextAction = actionCode - 1;
+        if (nextAction == 0) {
+            int h = messageData->unk18;
             if (!h)
                 return 0;
-            int v49 = h;
-            this->SetSelectedRef_Impl(&v49);
+            int handleCopy = h;
+            this->SetSelectedRef_Impl(&handleCopy);
             return 0;
         }
-        int v38 = v37 - 1;
-        if (v38 == 0) {
-            NiBinaryStream* v39 = (NiBinaryStream*)v35->unk20;
-            if (!v39)
+        int followingAction = nextAction - 1;
+        if (followingAction == 0) {
+            NiBinaryStream* scriptStream = (NiBinaryStream*)messageData->unk20;
+            if (!scriptStream)
                 return 0;
             ConsoleLogPrinter printer;
-            unsigned int v48 = Console_hPickRef;
-            Script_ExecConsoleBatch(v39, g_Console_ptr, &v48, &printer.vtbl);
+            unsigned int pickedRef = Console_hPickRef;
+            Script_ExecConsoleBatch(scriptStream, g_Console_ptr, &pickedRef, &printer.vtbl);
             return 0;
         }
-        if (v38 != 1)
+        if (followingAction != 1)
             return 0;
         ((void (*)(void*, const char*, void*, void*, unsigned int))(*(const GFxMovieRoot_vtbl**)movie)->vf17)(  // class: GUESS (confidence: medium) (read, not recorded)
             movie, "Console.ClearHistory", nullptr, nullptr, 0);
@@ -723,9 +724,9 @@ unsigned int Console::ProcessMessage_1409092d0(UIMessage* message /* src: GUESS 
             ((void (*)(void*, const char*, void*, void*, unsigned int))(*(const GFxMovieRoot_vtbl**)m)->vf17)(  // class: GUESS (confidence: medium) (read, not recorded)
                 m, "Console.Show", nullptr, nullptr, 0);
             ControlMap_SetTextEntryMode(ControlMap_pInstance, true);
-            PlayerCharacter* v8 = g_pPlayer;
-            *(uint64_t*)&v8->totalPlayingTime += (uint64_t)GetTickCount() - v8->lastPlayingTimeUpdate;
-            v8->lastPlayingTimeUpdate = (uint64_t)GetTickCount();
+            PlayerCharacter* playerObject = g_pPlayer;
+            *(uint64_t*)&playerObject->totalPlayingTime += (uint64_t)GetTickCount() - playerObject->lastPlayingTimeUpdate;
+            playerObject->lastPlayingTimeUpdate = (uint64_t)GetTickCount();
             this->ProcessConsoleLog();
             return 0;
         }
@@ -749,23 +750,23 @@ unsigned int Console::ProcessMessage_1409092d0(UIMessage* message /* src: GUESS 
             } else {
                 ControlMap_SetTextEntryMode(ControlMap_pInstance, false);
                 g_Console_ProcessMessage_flag = false;
-                PlayerCharacter* v9 = g_pPlayer;
-                v9->lastPlayingTimeUpdate = (uint64_t)GetTickCount();
+                PlayerCharacter* player = g_pPlayer;
+                player->lastPlayingTimeUpdate = (uint64_t)GetTickCount();
             }
         }
         return result;
     }
 
     case 6: {
-        BSUIScaleformData* v10 = (BSUIScaleformData*)message->data;  // src: COMMONLIB (kScaleformEvent message data)
-        if (!v10 || isMinimized)
+        BSUIScaleformData* scaleformData = (BSUIScaleformData*)message->data;  // src: COMMONLIB (kScaleformEvent message data)
+        if (!scaleformData || isMinimized)
             return result;
-        unsigned int* v11 = (unsigned int*)v10->scaleformEvent;  // src: COMMONLIB (BSUIScaleformData::scaleformEvent)
-        unsigned int v12 = v11[0];
-        if (v12 == 0xD) {
+        unsigned int* eventWords = (unsigned int*)scaleformData->scaleformEvent;  // src: COMMONLIB (BSUIScaleformData::scaleformEvent)
+        unsigned int eventType = eventWords[0];
+        if (eventType == 0xD) {
             if (*(unsigned char*)&this->ctrlKeyHeld != 0) {
-                unsigned int v13 = v11[1];
-                if (v13 == 0x76) {
+                unsigned int keyCode = eventWords[1];
+                if (keyCode == 0x76) {
                     *(unsigned char*)&this->ctrlKeyHeld = 0;
                     if (OpenClipboard(*(HWND*)&appMain->wnd) && (IsClipboardFormatAvailable(1u) || IsClipboardFormatAvailable(7u))) {
                         HANDLE hData = GetClipboardData(1u);
@@ -776,7 +777,7 @@ unsigned int Console::ProcessMessage_1409092d0(UIMessage* message /* src: GUESS 
                                 CharEvent ev;
                                 ev.type = 0xD;
                                 ev.wcharCode = pData[i];
-                                ev.modifiers = *((unsigned char*)((Struct_1409092d0_v11*)v11)->unk08);
+                                ev.modifiers = *((unsigned char*)((Struct_1409092d0_v11*)eventWords)->unk08);
                                 GFxMovieRoot* m = (GFxMovieRoot*)this->uiMovie;  // src: GUESS (medium)
                                 ((void (*)(void*, CharEvent*))(*(const GFxMovieRoot_vtbl**)m)->vf2D)(m, &ev);  // class: GUESS (confidence: medium) (read, not recorded)
                             }
@@ -784,26 +785,26 @@ unsigned int Console::ProcessMessage_1409092d0(UIMessage* message /* src: GUESS 
                         GlobalUnlock(hData);
                         CloseClipboard();
                     }
-                } else if (v13 == 0x63) {
+                } else if (keyCode == 0x63) {
                     *(unsigned char*)&this->ctrlKeyHeld = 0;
                     RefPtr ref;
                     BSPointerHandleManagerInterface_GetSmartPointer(&Console_hPickRef, &ref.p);
-                    TESObjectREFR* v19 = (TESObjectREFR*)ref.p;
-                    if (v19) {
+                    TESObjectREFR* refObject = (TESObjectREFR*)ref.p;
+                    if (refObject) {
                         BSString str;
-                        unsigned int formId = v19->formID;
-                        const char* name = (*(TESObjectREFR_vtbl**)v19)->GetFormEditorID(v19);
+                        unsigned int formId = refObject->formID;
+                        const char* name = (*(TESObjectREFR_vtbl**)refObject)->GetFormEditorID(refObject);
                         FormatString_27190(&str, "'%s' (%08x)", name, formId);
                         BOOL opened = OpenClipboard(*(HWND*)&appMain->wnd);
-                        char* v23 = str.m_data;
+                        char* textData = str.m_data;
                         if (opened) {
                             EmptyClipboard();
-                            unsigned short v24 = str.m_dataLen;
-                            unsigned int len1 = (v24 == 0xFFFF) ? (unsigned int)strlen(v23) : (unsigned int)v24;
+                            unsigned short textLength = str.m_dataLen;
+                            unsigned int len1 = (textLength == 0xFFFF) ? (unsigned int)strlen(textData) : (unsigned int)textLength;
                             HGLOBAL hMem = GlobalAlloc(0x2000u, len1 + 1);
                             Opaque_1409092d0_pLock* pLock = (Opaque_1409092d0_pLock*)GlobalLock(hMem);
-                            unsigned int len2 = (v24 == 0xFFFF) ? (unsigned int)strlen(v23) : (unsigned int)v24;
-                            const char* src = v23 ? v23 : str_141b58020;
+                            unsigned int len2 = (textLength == 0xFFFF) ? (unsigned int)strlen(textData) : (unsigned int)textLength;
+                            const char* src = textData ? textData : str_141b58020;
                             strncpy_s((char*)pLock, (size_t)len2 + 1, src, len2);
                             GlobalUnlock(hMem);
                             SetClipboardData(1u, hMem);
@@ -814,40 +815,40 @@ unsigned int Console::ProcessMessage_1409092d0(UIMessage* message /* src: GUESS 
                         ConsoleLog_PrintLine((ConsoleLog*)g_pConsoleLog, "No Valid TESObjectRef Selected!");
                     }
                 }
-            } else if (v11[1] != 0x60) {
+            } else if (eventWords[1] != 0x60) {
                 *(unsigned char*)&this->ctrlKeyHeld = 0;
-                ((void (*)(void*, unsigned int*))(*(const GFxMovieRoot_vtbl**)movie)->vf2D)(movie, v11);  // class: GUESS (confidence: medium) (read, not recorded)
+                ((void (*)(void*, unsigned int*))(*(const GFxMovieRoot_vtbl**)movie)->vf2D)(movie, eventWords);  // class: GUESS (confidence: medium) (read, not recorded)
             }
             return result;
         }
-        if (v12 == 5) {
-            unsigned int v30 = v11[1];
-            if (v30 == 0x26) {
+        if (eventType == 5) {
+            unsigned int arrowKey = eventWords[1];
+            if (arrowKey == 0x26) {
                 ((void (*)(void*, const char*, void*, void*, unsigned int))(*(const GFxMovieRoot_vtbl**)movie)->vf17)(  // class: GUESS (confidence: medium) (read, not recorded)
                     movie, "Console.PreviousCommand", nullptr, nullptr, 0);
                 return result;
             }
-            if (v30 == 0x28) {
+            if (arrowKey == 0x28) {
                 ((void (*)(void*, const char*, void*, void*, unsigned int))(*(const GFxMovieRoot_vtbl**)movie)->vf17)(  // class: GUESS (confidence: medium) (read, not recorded)
                     movie, "Console.NextCommand", nullptr, nullptr, 0);
                 return result;
             }
-            if (v30 == 0x11) {
+            if (arrowKey == 0x11) {
                 *(unsigned char*)&this->ctrlKeyHeld = 1;
                 return result;
             }
-            ((void (*)(void*, unsigned int*))(*(const GFxMovieRoot_vtbl**)movie)->vf2D)(movie, v11);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((void (*)(void*, unsigned int*))(*(const GFxMovieRoot_vtbl**)movie)->vf2D)(movie, eventWords);  // class: GUESS (confidence: medium) (read, not recorded)
             return result;
         }
-        if (v12 == 6) {
-            if (v11[1] == 0x11) {
+        if (eventType == 6) {
+            if (eventWords[1] == 0x11) {
                 *(unsigned char*)&this->ctrlKeyHeld = 0;
                 return result;
             }
-            ((void (*)(void*, unsigned int*))(*(const GFxMovieRoot_vtbl**)movie)->vf2D)(movie, v11);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((void (*)(void*, unsigned int*))(*(const GFxMovieRoot_vtbl**)movie)->vf2D)(movie, eventWords);  // class: GUESS (confidence: medium) (read, not recorded)
             return result;
         }
-        if (v12 == 2) {
+        if (eventType == 2) {
             this->CalculateConsolePickRefs();
             int idx = this->selectedPickIndex;
             int defHandle = BSUntypedPointerHandle_16_10_hNull;
@@ -858,26 +859,26 @@ unsigned int Console::ProcessMessage_1409092d0(UIMessage* message /* src: GUESS 
                 curHandle = ((int*)this->pickRefHandles)[idx];
             if ((unsigned int)curHandle != Console_hPickRef && idx >= 0 && (unsigned int)idx < (unsigned int)this->pickRefCount)
                 defHandle = ((int*)this->pickRefHandles)[idx];
-            int v61 = defHandle;
-            this->SetSelectedRef_Impl(&v61);
+            int selectedHandle = defHandle;
+            this->SetSelectedRef_Impl(&selectedHandle);
             return result;
         }
-        if (v12 - 8 <= 1u || v12 == 3)
+        if (eventType - 8 <= 1u || eventType == 3)
             return result;
-        ((void (*)(void*, unsigned int*))(*(const GFxMovieRoot_vtbl**)movie)->vf2D)(movie, v11);  // class: GUESS (confidence: medium) (read, not recorded)
+        ((void (*)(void*, unsigned int*))(*(const GFxMovieRoot_vtbl**)movie)->vf2D)(movie, eventWords);  // class: GUESS (confidence: medium) (read, not recorded)
         return result;
     }
 
     case 7: {
-        Struct_1409092d0_v40* v40 = (Struct_1409092d0_v40*)*(char**)&message->data;  // kept char*: types/BSUIMessageData.h clashes with this file's local BSString
-        if (!v40 || isMinimized)
+        Struct_1409092d0_v40* messageBody = (Struct_1409092d0_v40*)*(char**)&message->data;  // kept char*: types/BSUIMessageData.h clashes with this file's local BSString
+        if (!messageBody || isMinimized)
             return 2;
-        Opaque_1409092d0_v41* v41 = (Opaque_1409092d0_v41*)v40->unk18;  // BSUIMessageData::fixedStr
+        Opaque_1409092d0_v41* messageString = (Opaque_1409092d0_v41*)messageBody->unk18;  // BSUIMessageData::fixedStr
         UserEvents* idHolder = g_pUserEvents;
         int* pHandle;
         int v59_h;
         int v60_h;
-        if (v41 == (void*)idHolder->pickNext.data) {
+        if (messageString == (void*)idHolder->pickNext.data) {
             int nextIdx = (int)this->selectedPickIndex + 1;
             unsigned int count = this->pickRefCount;
             if ((unsigned int)nextIdx >= count)
@@ -889,7 +890,7 @@ unsigned int Console::ProcessMessage_1409092d0(UIMessage* message /* src: GUESS 
                 v59_h = ((int*)this->pickRefHandles)[nextIdx];
             pHandle = &v59_h;
         } else {
-            if (v41 != (void*)idHolder->pickPrevious.data)
+            if (messageString != (void*)idHolder->pickPrevious.data)
                 return 2;
             int curIdx = this->selectedPickIndex;
             if (curIdx <= -1)
@@ -994,12 +995,13 @@ long long Console::ExecuteCommand() {
 }
 
 // sub_14090b9d0  name: Console::SetSelectedRef_Impl  // src: COMMONLIB (CommonLibSSE-po3)
-long long Console::SetSelectedRef_Impl(int* a2 /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+long long Console::SetSelectedRef_Impl(int* selectedHandleIn /* src: GUESS (low) */) {
     SKD_FN(14090b9d0);
-    char* a1 = (char*)this;
-    Console* self = (Console*)a1;
+    char* consoleBase = (char*)this;
+    Console* self = (Console*)consoleBase;
     try {
-        char*& selected = a1;  // src: GUESS (medium) (aliases a1, reused as selection out-slot)
+        char*& selected = consoleBase;  // src: GUESS (medium) (aliases consoleBase, reused as selection out-slot)
         Struct_14090b9d0_selectedObj* selectedObj;  // src: GUESS (medium) (ref object returned by sub_14017ebe0)
         int baseId;  // src: GUESS (medium) (base form id, 0 if no base)
         int refId;  // src: GUESS (medium) (ref form id)
@@ -1009,9 +1011,9 @@ long long Console::SetSelectedRef_Impl(int* a2 /* src: GUESS (low) */) {
         GVal invokeArg;  // src: GUESS (high) (GFxValue passed to SetCurrentSelection)
         char info[272];  // src: GUESS (high) (formatted info buffer, 0x104 cap)
 
-        Console_hPickRef = *a2;
+        Console_hPickRef = *selectedHandleIn;
         selected = 0;
-        BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)a2, &selected);
+        BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)selectedHandleIn, &selected);
         selectedObj = (Struct_14090b9d0_selectedObj*)selected;
         if (selected) {
             Struct_14090b9d0_baseForm* baseForm = ((Struct_14090b9d0_selected*)selected)->unk40;  // src: GUESS (low)
@@ -1290,14 +1292,15 @@ void Console::HideComplete() {
 }
 
 // sub_14090a680  name: Console::SetTargetREFR  // src: FO4_PDB (order: between 140909e00 and 14090a930; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 327, here 388)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14090a680: creates a message/event object from the factory table and dispatches it via sub_1401b47f0
 // static
-void Console::SetTargetREFR(unsigned int* a1) {
+void Console::SetTargetREFR(unsigned int* refHandle /* src: GUESS (medium) */) {
     SKD_FN(14090a680);
     TagScope_14090a680 scope(0x46);
 
     InterfaceStrings* interfaceStrings = g_pInterfaceStrings;  // src: GUESS (confidence: high)
-    Struct_14090a680_v6* v6 = nullptr;
+    Struct_14090a680_v6* consoleMessage = nullptr;
 
     if (MenuManager_FindOrCreateMenuRecord_guard > boot_tls2a08) {
         crt_Init_thread_header(&MenuManager_FindOrCreateMenuRecord_guard);
@@ -1328,15 +1331,15 @@ void Console::SetTargetREFR(unsigned int* a1) {
             }
             void* factory = e->val;
             if (factory) {
-                v6 = (Struct_14090a680_v6*)(*(char* (**)(void*))(*(char**)factory + 8))(factory);
+                consoleMessage = (Struct_14090a680_v6*)(*(char* (**)(void*))(*(char**)factory + 8))(factory);
             }
         }
     }
 
 done_lookup:
-    v6->unk28 = 1;
-    v6->unk18 = *a1;
-    g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->console, 0, (IUIMessageData*)v6);
+    consoleMessage->unk28 = 1;
+    consoleMessage->unk18 = *refHandle;
+    g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->console, 0, (IUIMessageData*)consoleMessage);
 }
 
 // sub_14090a8c0  name: Console::CreateConsoleMenu  // src: FO4_PDB (?CreateConsoleMenu@Console@@SAXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.7, gap 5.3)
@@ -1353,6 +1356,7 @@ void Console::CreateConsoleMenu() {
 }
 
 // sub_14090aeb0  name: Console::DisplayRef  // src: LE_MAP (?DisplayRef@Console@@IAEXAAV?$NiPointer@VTESObjectREFR@@@@@Z, matched by unique string "Player is friend of owner faction '%s' (%08x)")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Debug overlay renderer for TESObjectREFR extra data (furniture, owner, lock, teleport, action flags)
 void Console::DisplayRef(void* refSlot__p) {
     SKD_FN(14090aeb0);
@@ -1442,15 +1446,15 @@ void Console::DisplayRef(void* refSlot__p) {
                         int idx = proc->GetCurrentFurnitureMarkerID_1407253c0();  // src: GUESS (medium)
                         FormatString_27190(&line, "Furniture 'UNKNOWN' (UNKNOWN) index %d", idx);
                     } else {
-                        unsigned h2 = 0;  // src: GUESS (low)
-                        unsigned* hPtr2 = AIProcess_GetOccupiedFurniture(proc, &h2);  // src: GUESS (low)
+                        unsigned furnitureHandle = 0;  // src: GUESS (low)
+                        unsigned* hPtr2 = AIProcess_GetOccupiedFurniture(proc, &furnitureHandle);  // src: GUESS (low)
                         RefPtr_14090aeb0 furn2;  // src: GUESS (medium)
                         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(hPtr2, &furn2.p);
-                        TESObjectREFR* f2 = (TESObjectREFR*)furn2.p;  // src: GUESS (medium)
-                        if (f2) {
-                            int formId = f2->formID;  // src: GUESS (medium)
+                        TESObjectREFR* furnitureRef = (TESObjectREFR*)furn2.p;  // src: GUESS (medium)
+                        if (furnitureRef) {
+                            int formId = furnitureRef->formID;  // src: GUESS (medium)
                             int idx = AIProcess_GetFurnitureIndex(r->unkF8);  // src: GUESS (medium)
-                            const char* formName = GetFormName(f2);  // src: GUESS (medium)
+                            const char* formName = GetFormName(furnitureRef);  // src: GUESS (medium)
                             FormatString_27190(&line, "Furniture '%s' (%08x) index %d", formName, formId, idx);
                             DebugText_Print(DebugText_Instance(1), line.c_str(), textX, lineY, 2, 0xFFFFFFFFu, kFloat_Neg1, 0, nullptr);
                             lineY += lineStep;

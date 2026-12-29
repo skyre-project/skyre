@@ -107,11 +107,11 @@ void QueuedCharacter::Create3D() {
 }
 
 // sub_14019c020  name: QueuedCharacter::~QueuedCharacter  // src: FNV_XBOX_PDB (vtable slot 0x0 of QueuedCharacter, by order between named slots)
-// sub_14019c020: call sub_14019b5e0(a1); if (a2 & 1) sub_1415a743c(a1, 0x2f0); return a1.
-QueuedCharacter* QueuedCharacter::DeletingDtor(unsigned int a2) {
+// sub_14019c020: call sub_14019b5e0(a1); if (deleteFlags & 1) sub_1415a743c(a1, 0x2f0); return a1.
+QueuedCharacter* QueuedCharacter::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14019c020);
     sub_14019b5e0(this);
-    if (a2 & 1)
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0x2f0);
     return this;
 }

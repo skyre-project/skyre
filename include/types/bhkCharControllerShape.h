@@ -109,7 +109,7 @@ struct bhkCharControllerShape : public bhkConvexVerticesShape {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long Init(void* src /* src: GUESS (low) */);               // sub_1410c8c10
-    SKD_METHOD bhkCharControllerShape* DeletingDtor(unsigned int a2);       // sub_1410c91d0
+    SKD_METHOD bhkCharControllerShape* DeletingDtor(unsigned int freeFlags /* src: GUESS (high) */);       // sub_1410c91d0
 };
 
 static_assert(sizeof(bhkCharControllerShape) == 0x28, "bhkCharControllerShape layout");

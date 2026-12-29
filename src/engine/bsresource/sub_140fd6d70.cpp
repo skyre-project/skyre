@@ -50,7 +50,7 @@ extern "C" void sub_140fd4180(void* queue, void* list, void* arg3);
 extern "C" void sub_140fd4e50(void* object, void* node);
 
 // body: MUDCRAB (unmapped/support/FreeFunction_fd6d70.cpp)
-extern "C" void sub_140fd6d70(DrainQueuePool* pool, DrainDispatcher* dispatcher, void* arg3) {
+extern "C" void sub_140fd6d70(DrainQueuePool* pool, DrainDispatcher* dispatcher, void* sortContext /* src: GUESS (low) */) {
     unsigned int slot;
     unsigned int next;
     do {
@@ -68,7 +68,7 @@ extern "C" void sub_140fd6d70(DrainQueuePool* pool, DrainDispatcher* dispatcher,
             *tail = moreHead;
             tail = moreTail;
         }
-        sub_140fd4180(queue, &list, arg3);
+        sub_140fd4180(queue, &list, sortContext);
         DrainNode* node = list;
         while (node) {
             DrainNode* following = node->next;

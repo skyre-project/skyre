@@ -1,4 +1,5 @@
 // name: SaveHkArrayUInt32  // src: GUESS (confidence: medium) (writes count at +8 then elements from data pointer; hkArray layout, byte-swaps via NiStream flag, re)
+// locals: src: GUESS (confidence: high) (named from their use)
 #include "types/_nested.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
@@ -20,9 +21,9 @@ extern "C" long long sub_141094710(NiStream* self, clib::BSTArray<void>* array /
             unsigned elem = *(unsigned*)(off + (char*)array->data);  // src: GUESS (medium) current element
             if (!isNativeOrder)
                 elem = _byteswap_ulong(elem);
-            NiBinaryStream* s2 = self->oStr;  // src: GUESS (medium) stream re-read per element
-            int sz2 = 4;  // src: GUESS (high) element size passed to the write callback
-            *(int*)&s2->_absoluteCurrentPos += ((int (*)(void*, void*, unsigned, int*, int))s2->_writeFn)(s2, &elem, 4, &sz2, 1);
+            NiBinaryStream* stream = self->oStr;  // src: GUESS (medium) stream re-read per element
+            int elemSize = 4;  // src: GUESS (high) element size passed to the write callback
+            *(int*)&stream->_absoluteCurrentPos += ((int (*)(void*, void*, unsigned, int*, int))stream->_writeFn)(stream, &elem, 4, &elemSize, 1);
             ++i;
             off += 4;
         } while (i < cnt);

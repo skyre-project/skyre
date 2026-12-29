@@ -251,6 +251,7 @@ __int64 BGSDistantTreeBlock::UpdateShaderProperties() {
 }
 
 // sub_14050c6d0  name: BGSDistantTreeBlock::SetupInstanceVB  // src: FO4_PDB (BGSDistantTreeBlock::SetupInstanceVB, grow rv6 G1)
+// locals: src: GUESS (confidence: low) (named from their use)
 void BGSDistantTreeBlock::SetupInstanceVB(BSInstanceTriShape* input__p) {
     SKD_FN(14050c6d0);
     Struct_14050c6d0_input* input /* src: GUESS (low) */ = (Struct_14050c6d0_input*)input__p;
@@ -312,9 +313,9 @@ void BGSDistantTreeBlock::SetupInstanceVB(BSInstanceTriShape* input__p) {
     uint32_t typeIdx = input->unk25;  // src: GUESS (medium) type index
     Struct_14050c6d0_entry* entry = (Struct_14050c6d0_entry*)((typeIdx < g_BGSDistantTreeBlock_BSTArrayBase) ? ((char*)&((Struct_BSTArray_BGSDistantTreeBlock_TreeTypes_el*)BSTArray_BGSDistantTreeBlock_TreeTypes)[typeIdx]) : BSTArray_BGSDistantTreeBlock_TreeTypes);  // src: GUESS (medium) per-type record
 
-    float v0 = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(entry->unk08), _mm_set_ss(entry->unk04)));  // src: GUESS (low) max of two record floats
+    float entryMax = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(entry->unk08), _mm_set_ss(entry->unk04)));  // src: GUESS (low) max of two record floats
     BSInstanceTriShape* obj = (BSInstanceTriShape*)input->unk00;  // src: GUESS (medium) render object held in input
-    obj->AddGroup(count, buf, 0x10u, v0 * maxScale);
+    obj->AddGroup(count, buf, 0x10u, entryMax * maxScale);
 
     heap->Deallocate((u64)buf);
     input->shaderPropertyUpToDate = 1;

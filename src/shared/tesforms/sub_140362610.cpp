@@ -81,7 +81,7 @@ struct AllocObj {
 
 }  // namespace
 
-extern "C" bool sub_140362610(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* a3, TESObjectREFR* a4, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* outObj /* src: GUESS (medium) */, unsigned* off /* src: GUESS (high) */) {
+extern "C" bool sub_140362610(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* reference /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (medium) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* outObj /* src: GUESS (medium) */, unsigned* off /* src: GUESS (high) */) {
     // splitlocal_fix: retail stack record rsp+0x58..0x70 {v19 +0x0, v20 +0x8, v21 +0x10} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v19[0x8 + 0x20];
     using slf_v19_t0 = TESBoundObject*;
@@ -98,7 +98,7 @@ extern "C" bool sub_140362610(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SC
     enchB = nullptr;
     *outObj = 0;
 
-    if (!Script_ParseParameters((char*)self, (char*)data, off, a3, (long long)a4, script, (char*)ctx, &form, &enchA, &enchB))  // src: GUESS (low)
+    if (!Script_ParseParameters((char*)self, (char*)data, off, reference, (long long)secondRef, script, (char*)ctx, &form, &enchA, &enchB))  // src: GUESS (low)
         return false;
 
     if (form) {

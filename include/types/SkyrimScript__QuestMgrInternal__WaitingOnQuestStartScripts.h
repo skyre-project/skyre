@@ -8,5 +8,5 @@
 
 struct TESForm;  // classhdr: method type
 struct SkyrimScript__QuestMgrInternal__WaitingOnQuestStartScripts {
-    SKD_METHOD void ResumeAllScripts(TESForm* a2, bool a3, bool a4); // sub_1409c83f0
+    SKD_METHOD void ResumeAllScripts(TESForm* quest /* src: GUESS (medium) */, bool checkStage /* src: GUESS (medium) */, bool forceResume /* src: GUESS (medium) */); // sub_1409c83f0
 };

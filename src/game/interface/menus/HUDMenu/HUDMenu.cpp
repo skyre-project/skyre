@@ -474,6 +474,7 @@ HUDMenu* HUDMenu::Construct() {
 }
 
 // sub_140934a50  name: HUDMenu::AdvanceMovie  // src: COMMONLIB (vtable slot 0x5: void AdvanceMovie(float a_interval, std::uint32_t a_currentTime) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140934a50: TLS-tagged time/sensor update; vcall "CurrentTime", clamp, cache compare, conditional event post.
 long long HUDMenu::AdvanceMovie_140934a50(float interval /* src: COMMONLIB (vtable slot 0x5) */, uint32_t currentTime /* src: COMMONLIB (vtable slot 0x5) */) {
     SKD_FN(140934a50);
@@ -490,19 +491,19 @@ long long HUDMenu::AdvanceMovie_140934a50(float interval /* src: COMMONLIB (vtab
             double currentTimeD;
         } value;  // src: GUESS (high)
         static_assert(sizeof(value) == 0x18, "retail layout");
-        long long& v22 = value.v22;
-        int& v23 = value.v23;
+        long long& gfxObject = value.v22;
+        int& valueType = value.v23;
         double& currentTimeD = value.currentTimeD;
-        v22 = 0;
-        v23 = 3;
+        gfxObject = 0;
+        valueType = 3;
         currentTimeD = (double)(unsigned int)currentTime;  // src: GUESS (low)
         const char* nm = str_CurrentTime;  // src: GUESS (medium)
-        ((void (*)(void*, const char*, long long*, int))(*(const GFxMovieView_vtbl**)movie)->SetVariable)(movie, nm, &v22, 0);
+        ((void (*)(void*, const char*, long long*, int))(*(const GFxMovieView_vtbl**)movie)->SetVariable)(movie, nm, &gfxObject, 0);
         float clamped = interval < kFloat_0p04166 ? interval : kFloat_0p04166;  // src: GUESS (medium)
         char* o = (char*)this->uiMovie;  // src: GUESS (medium)
         ((GFxMovieView*)o)->vtbl->Advance((GFxMovieView*)o, clamped, 2);  // retail: (movie, xmm1 = clamped, r8d = 2); no name argument
-        if ((v23 & 0x40) != 0)
-            GFxValue_ObjectInterface_ObjectRelease((void*)v22, (char*)&v22, (int*)(*(long long*)&currentTimeD));
+        if ((valueType & 0x40) != 0)
+            GFxValue_ObjectInterface_ObjectRelease((void*)gfxObject, (char*)&gfxObject, (int*)(*(long long*)&currentTimeD));
     }
     if (!((Struct_140934a50_DAT_14219e5c0*)UI_pInstance)->unk160) {
         Struct_140934a50_p* p;  // src: GUESS (low)

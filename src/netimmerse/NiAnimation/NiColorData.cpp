@@ -127,10 +127,10 @@ NiColorData* NiColorData::Construct() {
 }
 
 // sub_1402a8d70  name: NiColorData::`scalar deleting destructor'  // src: FO4_PDB (order: between 1402a8ab0 and 1402a8e70; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 85, here 52)
-NiColorData* NiColorData::DeletingDtor(unsigned int a2) {
+NiColorData* NiColorData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402a8d70);
     this->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x28);
     return this;
 }
@@ -281,13 +281,13 @@ void NiColorData::SetAnim(void* data__p, uint32_t count, int32_t type) {
 }
 
 // sub_140f62040  name: NiColorData::GuaranteeKeysAtStartAndEnd  // src: FO4_PDB (NiColorData::GuaranteeKeysAtStartAndEnd, grow rv6 G3)
-// sub_140f62040: loads this->+0x18 into a local, calls sub_140f606c0(3, this->+0x20, &local, this+0x10, a2, a3), stores local back to this->+0x18 and returns it.
-long long NiColorData::GuaranteeKeysAtStartAndEnd(float a2 /* src: GUESS (low) */, float a3 /* src: GUESS (low) */) {
+// sub_140f62040: loads this->+0x18 into a local, calls sub_140f606c0(3, this->+0x20, &local, this+0x10, startTime, endTime), stores local back to this->+0x18 and returns it.
+long long NiColorData::GuaranteeKeysAtStartAndEnd(float startTime /* src: GUESS (low) */, float endTime /* src: GUESS (low) */) {
     SKD_FN(140f62040);
     Struct_140f62040_self* self /* src: GUESS (high) */ = (Struct_140f62040_self*)this;
     long long value = self->unk18;  // src: GUESS (medium)
     int flags = self->unk20;  // src: GUESS (low)
-    NiAnimationKey_GuaranteeKeyAtStartAndEnd(3, flags, &value, &self->unk10, a2, a3);  // src: GUESS (low)
+    NiAnimationKey_GuaranteeKeyAtStartAndEnd(3, flags, &value, &self->unk10, startTime, endTime);  // src: GUESS (low)
     self->unk18 = value;
     return value;  // src: GUESS (low)
 }

@@ -20,6 +20,7 @@ extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 extern "C" void BSAudioManager_GetListenerPosition(void*);  // 140cccf30
 extern "C" float DAT_1417ed6c0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140559bc0(Struct_140559bc0_self* self /* src: GUESS (medium) */, float* pos /* src: GUESS (medium) */) {
     if (!self)
         return false;
@@ -30,17 +31,17 @@ extern "C" bool sub_140559bc0(Struct_140559bc0_self* self /* src: GUESS (medium)
     __m128 absMask = _mm_load_ss(&kMask_AllA);  // src: GUESS (high) sign-clear mask
     Opaque_140559bc0_singleton* singleton = (Opaque_140559bc0_singleton*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium) BSAudioManager::GetSingleton
     float* target = (float*)((void* (*)(void*))BSAudioManager_GetListenerPosition)(singleton);  // src: GUESS (medium) reference point
-    float d0 = pos[0] - target[0];  // src: GUESS (medium) per-axis delta
-    float d1 = pos[1] - target[1];  // src: GUESS (medium) per-axis delta
-    float d2 = pos[2] - target[2];  // src: GUESS (medium) per-axis delta
-    float ad0 = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(d0), absMask));  // src: GUESS (medium) absolute delta
-    if (!(ad0 < threshold))
+    float deltaX = pos[0] - target[0];  // src: GUESS (medium) per-axis delta
+    float deltaY = pos[1] - target[1];  // src: GUESS (medium) per-axis delta
+    float deltaZ = pos[2] - target[2];  // src: GUESS (medium) per-axis delta
+    float absDeltaX = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(deltaX), absMask));  // src: GUESS (medium) absolute delta
+    if (!(absDeltaX < threshold))
         return false;
-    float ad1 = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(d1), absMask));  // src: GUESS (medium) absolute delta
-    if (!(ad1 < threshold))
+    float absDeltaY = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(deltaY), absMask));  // src: GUESS (medium) absolute delta
+    if (!(absDeltaY < threshold))
         return false;
-    float ad2 = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(d2), absMask));  // src: GUESS (medium) absolute delta
-    if (!(ad2 < threshold))
+    float absDeltaZ = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(deltaZ), absMask));  // src: GUESS (medium) absolute delta
+    if (!(absDeltaZ < threshold))
         return false;
     return true;
 }

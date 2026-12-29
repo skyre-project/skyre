@@ -3,6 +3,6 @@
 #include "types/StaticAvoidNodeManager.h"
 extern "C" StaticAvoidNodeManager* StaticAvoidNodeManager_delete_b67f0(char* a1, char a2);  // 1407b67f0
 
-extern "C" StaticAvoidNodeManager* sub_1407b6798(char* a1, char a2) {
-    return StaticAvoidNodeManager_delete_b67f0(a1 - 8, a2);
+extern "C" StaticAvoidNodeManager* sub_1407b6798(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return StaticAvoidNodeManager_delete_b67f0(subobject - 8, deleteFlags);
 }

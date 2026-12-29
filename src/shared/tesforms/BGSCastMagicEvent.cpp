@@ -80,11 +80,12 @@ void* BGSCastMagicEvent::Construct_140530eb0(TESObjectREFR* refA /* src: GUESS (
 }
 
 // sub_140531190  name: BGSCastMagicEvent::CreateMembers  // src: LE_MAP (?CreateMembers@BGSCastMagicEvent@@KAXXZ, LE matcher string_inl candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// Registers 4 named entries (CastingActor/SpellTarget/Location/SpellForm) under a TLS tag scope, then calls sub_1405330a0 and returns a1.
+// locals: src: GUESS (confidence: low) (named from their use)
+// Registers 4 named entries (CastingActor/SpellTarget/Location/SpellForm) under a TLS tag scope, then calls sub_1405330a0 and returns eventResult.
 // static
-long long BGSCastMagicEvent::CreateMembers(s64 a1 /* src: GUESS (low) */, void* a2__p, char* a3 /* src: GUESS (low) */, unsigned char a4 /* src: GUESS (low) */) {
+long long BGSCastMagicEvent::CreateMembers(s64 eventResult /* src: GUESS (low) */, void* a2__p, char* eventTag /* src: GUESS (low) */, unsigned char eventFlag /* src: GUESS (low) */) {
     SKD_FN(140531190);
-    Opaque_14052fe10_recordArg* a2 /* src: GUESS (low) */ = (Opaque_14052fe10_recordArg*)a2__p;
+    Opaque_14052fe10_recordArg* eventRecord /* src: GUESS (low) */ = (Opaque_14052fe10_recordArg*)a2__p;
     unsigned* slot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
     TagScope tag(slot, 0x59);
 
@@ -119,6 +120,6 @@ long long BGSCastMagicEvent::CreateMembers(s64 a1 /* src: GUESS (low) */, void* 
 
     // sub_14036dc90 is BGSStoryEventManager::func and returns the event manager; sub_1405330a0 is AppendRecord.
     Opaque_140531190_storyEventMgr* storyEventMgr /* src: GUESS (medium) */ = (Opaque_140531190_storyEventMgr*)BGSStoryEventManager_func();
-    BGSCastMagicEvent_uiIndex = BGSStoryEventManager_RegisterEvent((BGSStoryEventManager*)storyEventMgr, a2, a3, &BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSCastMagicEvent_MemberArray, a4);
-    return a1;
+    BGSCastMagicEvent_uiIndex = BGSStoryEventManager_RegisterEvent((BGSStoryEventManager*)storyEventMgr, eventRecord, eventTag, &BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSCastMagicEvent_MemberArray, eventFlag);
+    return eventResult;
 }

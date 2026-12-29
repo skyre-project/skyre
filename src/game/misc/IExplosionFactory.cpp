@@ -22,16 +22,16 @@ __int64 IExplosionFactory::Destruct_14064b0e0(unsigned int flags /* src: GUESS (
 }
 
 // sub_1407e35d0  name: IExplosionFactory::UnregisterFactory  // src: FO4_PDB (order: between 1407e34e0 and 1407e4090; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 57, here 56)
-// Clears slot `a1` (if < 2) in the lazy-initialized two-slot global table at 0x143252948.
+// Clears slot `factorySlot` (if < 2) in the lazy-initialized two-slot global table at 0x143252948.
 // static
-void IExplosionFactory::UnregisterFactory(uint8_t a1) {
+void IExplosionFactory::UnregisterFactory(uint8_t factorySlot /* src: GUESS (medium) */) {
     SKD_FN(1407e35d0);
     if (!g_ConcreteExplosionFactory_Explosion_0_delete_flag) {
         g_ConcreteExplosionFactory_Explosion_0_delete_flag = true;
         g_pConcreteExplosionFactory[0] = nullptr;
         g_ConcreteExplosionFactory_Explosion_0_delete_ptr = nullptr;
     }
-    if (a1 < 2u) {
-        g_pConcreteExplosionFactory[a1] = nullptr;
+    if (factorySlot < 2u) {
+        g_pConcreteExplosionFactory[factorySlot] = nullptr;
     }
 }

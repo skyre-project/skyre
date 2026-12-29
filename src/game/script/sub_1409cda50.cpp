@@ -166,6 +166,7 @@ struct TableEntry {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1409cda50(Struct_1409cda50_self* self /* src: GUESS (medium) */, unsigned int keyIn /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */) {
     unsigned int key = keyIn;
     LockGuard lock((volatile unsigned long*)&self->unk0C);
@@ -189,10 +190,10 @@ extern "C" void sub_1409cda50(Struct_1409cda50_self* self /* src: GUESS (medium)
             (*(void (**)(RefObj*, unsigned, Variant*))(o->vtbl)->unk158)(o, elem->id, &var.v);
         }
 
-        EntryObj* e2 = entry.p;
-        NodeElem* arr = (NodeElem*)e2->data;
+        EntryObj* entryObj = entry.p;
+        NodeElem* arr = (NodeElem*)entryObj->data;
         if (arr) {
-            unsigned cnt = e2->count;
+            unsigned cnt = entryObj->count;
             if (cnt) {
                 RefObj** pObj = &arr->obj;
                 u64 rem = cnt;
@@ -206,8 +207,8 @@ extern "C" void sub_1409cda50(Struct_1409cda50_self* self /* src: GUESS (medium)
                 } while (rem);
                 key = keyIn;
             }
-            BSTArrayHeapAllocator_Deallocate(&e2->data);
-            e2->count = 0;
+            BSTArrayHeapAllocator_Deallocate(&entryObj->data);
+            entryObj->count = 0;
         }
 
         unsigned hash;

@@ -389,20 +389,21 @@ NiAVObject* BipedAnim::LoadAndAttachAddOn(TESModel* self, int slot /* src: GUESS
 }
 
 // sub_14021aff0  name: BipedAnim::TriggerDeferredSubsystemUpdate  // src: GUESS (confidence: low) (guarded by global flag DAT_1431df320; forwards this and this+0x1348 to sub_140218000 with fixed args)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14021aff0: conditionally forwards (this, this + 0x1348, 1, 0) to sub_140218000 when DAT_1431df320 is 0.
 void BipedAnim::TriggerDeferredSubsystemUpdate() {
     SKD_FN(14021aff0);
-    long long a1 = (long long)this;
+    long long biped = (long long)this;
     if (!bSkipRemovePart)
-        BipedAnim_RemovePart_18000((BipedAnim*)a1, (long long*)(a1 + 0x1348), 1, 0);
+        BipedAnim_RemovePart_18000((BipedAnim*)biped, (long long*)(biped + 0x1348), 1, 0);
 }
 
 // sub_14021bd50  name: BipedAnim::QueueHelmetLoad  // src: LE_MAP (?QueueHelmetLoad@BipedAnim@@QAEXW4IO_TASK_PRIORITY@@PAVQueuedFile@@AAV?$NiPointer@VQueuedHelmet@@@@W4BIPED_OBJECT@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.8, 2.8 above the next one)
-void BipedAnim::QueueHelmetLoad(unsigned a2 /* src: GUESS (low) */, QueuedCharacter* a3 /* src: GUESS (low) */, s64* a4 /* src: GUESS (low) */, int index /* src: GUESS (medium) */) {
+void BipedAnim::QueueHelmetLoad(unsigned priority /* src: GUESS (low) */, QueuedCharacter* queuedFile /* src: GUESS (low) */, s64* guardFlag /* src: GUESS (low) */, int index /* src: GUESS (medium) */) {
     SKD_FN(14021bd50);
     char* self /* src: GUESS (medium) */ = (char*)this;
-  // bail out if the guard flag at *a4 is already set
-  if (*a4)
+  // bail out if the guard flag at *guardFlag is already set
+  if (*guardFlag)
     return;
   // table entry is 0x78 bytes; +0x20 holds a handle, +0x10 holds an object
   long long handle = *(long long*)(self + 0x78 * (long long)index + 0x20);  // src: GUESS (medium)
@@ -418,6 +419,6 @@ void BipedAnim::QueueHelmetLoad(unsigned a2 /* src: GUESS (low) */, QueuedCharac
   if (self)
     _InterlockedIncrement((volatile long*)self);
   ((void (*)(long long, long long*, long long*, unsigned, void*, int))ModelLoader_GetOrCreateCollection)(
-      ModelLoader_pInstance, (long long*)&ref, a4, a2, a3, index);
+      ModelLoader_pInstance, (long long*)&ref, guardFlag, priority, queuedFile, index);
   ref->Release();
 }

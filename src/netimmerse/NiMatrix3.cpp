@@ -225,6 +225,7 @@ float* NiMatrix3::Congruence(float* out /* src: GUESS (medium) */, float* mat_b 
 }
 
 // sub_140edd980  name: NiMatrix3::ExtractAngleAndAxis  // src: FO4_PDB (order: between 140edd880 and 140eddc30; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 828, here 677)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140edd980: NiMatrix3::ExtractAngleAndAxis (3x3 rotation matrix to angle + axis)
 void NiMatrix3::ExtractAngleAndAxis(float* angle /* src: GUESS (high) */, float* x /* src: GUESS (high) */, float* y /* src: GUESS (high) */, float* z /* src: GUESS (high) */) {
     SKD_FN(140edd980);
@@ -272,13 +273,13 @@ void NiMatrix3::ExtractAngleAndAxis(float* angle /* src: GUESS (high) */, float*
             if (dy * dy + dx * dx + dz * dz >= 1.0e-6f) {
                 sz = -sz;
                 *z = sz;
-                float ty2 = *y;  // src: GUESS (medium)
-                float tx2 = *x;  // src: GUESS (medium)
-                float dx2 = (tx2 * ((const float*)this)[0] + ty2 * ((const float*)this)[1] + sz * ((const float*)this)[2]) - tx2;  // src: GUESS (low)
-                float dy2 = (tx2 * ((const float*)this)[3] + ty2 * ((const float*)this)[4] + sz * ((const float*)this)[5]) - ty2;  // src: GUESS (low)
-                float dz2 = (ty2 * ((const float*)this)[7] + tx2 * ((const float*)this)[6] + sz * ((const float*)this)[8]) - sz;  // src: GUESS (low)
-                if (dy2 * dy2 + dx2 * dx2 + dz2 * dz2 >= 1.0e-6f) {
-                    *y = -ty2;
+                float candidateY = *y;  // src: GUESS (medium)
+                float candidateX = *x;  // src: GUESS (medium)
+                float residualX = (candidateX * ((const float*)this)[0] + candidateY * ((const float*)this)[1] + sz * ((const float*)this)[2]) - candidateX;  // src: GUESS (low)
+                float residualY = (candidateX * ((const float*)this)[3] + candidateY * ((const float*)this)[4] + sz * ((const float*)this)[5]) - candidateY;  // src: GUESS (low)
+                float residualZ = (candidateY * ((const float*)this)[7] + candidateX * ((const float*)this)[6] + sz * ((const float*)this)[8]) - sz;  // src: GUESS (low)
+                if (residualY * residualY + residualX * residualX + residualZ * residualZ >= 1.0e-6f) {
+                    *y = -candidateY;
                 }
             }
         } else {

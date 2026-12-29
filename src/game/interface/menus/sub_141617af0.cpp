@@ -47,6 +47,7 @@ extern "C" char* DAT_14369acb8;
 extern "C" char DAT_141b59938[];
 extern "C" char DAT_141b5c690[];
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void* sub_141617af0(char* a1, void* anchor /* src: GUESS (low) */, Struct_141617af0_holderA* holderB /* src: GUESS (low) */, Struct_141617af0_holderA* holderA /* src: GUESS (low) */) {
     (void)a1;
     try {
@@ -66,31 +67,31 @@ extern "C" void* sub_141617af0(char* a1, void* anchor /* src: GUESS (low) */, St
             dialog = 0;
         }
         __m128 params = *(__m128*)kVec4_1320_630_2520_1530;  // src: GUESS (low)
-        struct alignas(8) v17_frame {  // frame_fix: retail frame object v17 (v17,v18), class 25
+        struct alignas(8) v17_frame {  // frame_fix: retail frame object firstScratch (firstScratch,firstChild), class 25
             char v17[56];               // 00
             void* v18;                  // 38
         } v17_ff;
         typedef char v17_ff_t[56];
-        v17_ff_t& v17 = v17_ff.v17;
+        v17_ff_t& firstScratch = v17_ff.v17;
         typedef void* v18_ff_t;
-        v18_ff_t& v18 = v17_ff.v18;
-        struct alignas(8) v19_frame {  // frame_fix: retail frame object v19 (v19,v20), class 25
+        v18_ff_t& firstChild = v17_ff.v18;
+        struct alignas(8) v19_frame {  // frame_fix: retail frame object secondScratch (secondScratch,secondChild), class 25
             char v19[56];               // 00
             void* v20;                  // 38
         } v19_ff;
         typedef char v19_ff_t[56];
-        v19_ff_t& v19 = v19_ff.v19;
+        v19_ff_t& secondScratch = v19_ff.v19;
         typedef void* v20_ff_t;
-        v20_ff_t& v20 = v19_ff.v20;
-        v18 = 0;
+        v20_ff_t& secondChild = v19_ff.v20;
+        firstChild = 0;
         char* a4Child = (char*)holderA->unk38;  // src: GUESS (medium)
         if (a4Child)
-            v18 = (*(void* (**)(void*, void*))(*(char**)a4Child + 0))(a4Child, v17);
-        v20 = 0;
+            firstChild = (*(void* (**)(void*, void*))(*(char**)a4Child + 0))(a4Child, firstScratch);
+        secondChild = 0;
         char* a3Child = (char*)holderB->unk38;  // src: GUESS (medium)
         if (a3Child)
-            v20 = (*(void* (**)(void*, void*))(*(char**)a3Child + 0))(a3Child, v19);
-        void* lastResult = UI_DialogYesNo_InitChildWidgets(dialog, &params, anchor, v19, v17);  // src: GUESS (low)
+            secondChild = (*(void* (**)(void*, void*))(*(char**)a3Child + 0))(a3Child, secondScratch);
+        void* lastResult = UI_DialogYesNo_InitChildWidgets(dialog, &params, anchor, secondScratch, firstScratch);  // src: GUESS (low)
         UI_DialogYesNo* dialogItem = dialog;  // src: GUESS (medium)
         Struct_141617af0_queue* queue = (Struct_141617af0_queue*)(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr + 0x90);  // src: GUESS (medium)
         Struct_141617af0_queueEnd* queueEnd = (Struct_141617af0_queueEnd*)queue->unk08;  // src: GUESS (medium)

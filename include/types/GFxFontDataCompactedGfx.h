@@ -77,7 +77,7 @@ struct GFxFontDataCompactedGfx {
     unsigned char _pad_88[0x10];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD float GetKerningAdjustment(unsigned int a2, unsigned int a3); // sub_140e1afe0
+    SKD_METHOD float GetKerningAdjustment(unsigned int leftChar /* src: GUESS (medium) */, unsigned int rightChar /* src: GUESS (medium) */); // sub_140e1afe0
 };
 
 static_assert(sizeof(GFxFontDataCompactedGfx) == 0x98, "GFxFontDataCompactedGfx layout");

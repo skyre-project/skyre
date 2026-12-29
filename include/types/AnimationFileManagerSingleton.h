@@ -64,12 +64,12 @@ struct AnimationFileManagerSingleton : public IAnimationClipLoaderSingleton, pub
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned Shutdown();                     // sub_140be8460
     SKD_METHOD unsigned int Load(Opaque_140be87d0_hkbContext* hkbContext /* src: GUESS (high) (vtable Load signature) */, hkbClipGenerator* clipGenerator, BSSynchronizedClipGenerator* synchronizedClipGenerator);           // sub_140be87d0
-    SKD_METHOD void Unload(char** a2, hkbClipGenerator* a3, BSSynchronizedClipGenerator* synchronizedClipGenerator);           // sub_140be8940
+    SKD_METHOD void Unload(char** loadContext /* src: GUESS (medium) */, hkbClipGenerator* clipBinding /* src: GUESS (medium) */, BSSynchronizedClipGenerator* synchronizedClipGenerator);           // sub_140be8940
     SKD_METHOD AnimationFileManagerSingleton* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_140beb220
     SKD_METHOD void* CollectAndProcessScrapList(int mode /* src: GUESS (low) */, IAnimationSetCallbackFunctor* out1 /* src: GUESS (low) */, Opaque_1407dac80_extra* out2 /* src: GUESS (low) */, Opaque_140be81b0_owner* owner /* src: GUESS (medium) */); // sub_140be81b0
     SKD_METHOD void ReleaseAnimationFile(char* obj /* src: GUESS (medium) */); // sub_140be8c20
     SKD_METHOD bool ResolveAndLoadEntry(Struct_140be8cc0** objRef /* src: GUESS (low) */, short resourceHandle /* src: GUESS (medium) */, BSSynchronizedClipGenerator* entryName /* src: GUESS (low) */, unsigned int* key /* src: GUESS (medium) */, int* status /* src: GUESS (high) */); // sub_140be8cc0
-    SKD_METHOD unsigned FindOrAddEntry(int* a2);        // sub_140be8f30
+    SKD_METHOD unsigned FindOrAddEntry(int* keyTriple /* src: GUESS (low) */);        // sub_140be8f30
     SKD_METHOD bool ReleaseAnimation(int* key /* src: GUESS (medium) */); // sub_140be9260
     SKD_METHOD long long ProcessCurrentAndQueue();      // sub_140be94d0
     SKD_METHOD void ClearListeners();                   // sub_140be9800
@@ -83,7 +83,7 @@ struct AnimationFileManagerSingleton : public IAnimationClipLoaderSingleton, pub
     SKD_METHOD void* RequestAnimationSet(int ctorFlags /* src: GUESS (low) */, Struct_140be7410* src /* src: GUESS (medium) */, int key /* src: GUESS (medium) */, IAnimationSetCallbackFunctor* b /* src: GUESS (low) */, void* c__p, bool limited /* src: GUESS (medium) */);             // sub_140be7410
     SKD_METHOD void* RequestAnimationSet(int id /* src: GUESS (medium) */, void* src__p, int key /* src: GUESS (medium) */, void* fn__p, AIProcess* ctx0 /* src: GUESS (low) */, void* ctx1__p, bool limited /* src: GUESS (medium) */); // sub_140be75d0
     SKD_METHOD void CancelRequest(void* arg__p);        // sub_140be7920
-    SKD_METHOD uint8_t fk01_SerializeCompactedVec3Array(void* a2__p, AnimationStreamSaveGame* a3, uint8_t a4); // sub_140be7f20
+    SKD_METHOD uint8_t fk01_SerializeCompactedVec3Array(void* a2__p, AnimationStreamSaveGame* saveStream /* src: GUESS (medium) */, uint8_t saveFlag /* src: GUESS (medium) */); // sub_140be7f20
     SKD_METHOD int UpdateKeyedRecord(Struct_140bc5230* key /* src: GUESS (medium) */, short count /* src: GUESS (low) */); // sub_140be93f0
 };
 

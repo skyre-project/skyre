@@ -7,7 +7,7 @@
 #include "skd.h"
 
 struct MtxPurchaseRequest {
-    SKD_METHOD void* Construct_1413a0860(void* a2__p, uint64_t* a3, void* a4__p); // sub_1413a0860
+    SKD_METHOD void* Construct_1413a0860(void* a2__p, uint64_t* entry /* src: GUESS (medium) */, void* a4__p); // sub_1413a0860
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x21FB8];

@@ -38,9 +38,9 @@ extern "C" char DAT_1420e40e8[];
 extern "C" char DAT_1420dba80[];
 extern "C" void* DAT_14219e5d8;
 
-extern "C" char sub_1403794f0(SCRIPT_PARAMETER* params /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* self /* src: GUESS (medium) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* arg5 /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* arg7 /* src: GUESS (low) */, int* off /* src: GUESS (medium) */) {
+extern "C" char sub_1403794f0(SCRIPT_PARAMETER* params /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* self /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* arg7 /* src: GUESS (low) */, int* off /* src: GUESS (medium) */) {
     float value = 0.0f;  // src: GUESS (medium) out-param for the parser
-    char ok = Script_ParseParameters(params, (char*)data, off, self, arg4, arg5, ctx, &value);  // src: GUESS (high) parse success flag
+    char ok = Script_ParseParameters(params, (char*)data, off, self, secondRef, scriptObj, ctx, &value);  // src: GUESS (high) parse success flag
     if (ok) {
         if (self) {
             TESObjectTREE* treeData = (TESObjectTREE*)RTDynamicCast_a97da((void*)((long long*)self)[8], 0L, (void*)TESBoundObject_TypeDescriptor, (void*)TESObjectTREE_TypeDescriptor, 0);  // src: GUESS (medium) runtime cast of self[8] to TESObjectTREE

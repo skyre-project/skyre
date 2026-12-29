@@ -36,6 +36,7 @@ struct LockGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1409242d0(BSTEventSource* self /* src: GUESS (medium) */, Opaque_1409242d0_ctx* ctx /* src: GUESS (low) */) {
     unsigned long long scanIdx = 0;  // src: GUESS (low)
     LockGuard guard((volatile unsigned long*)&self->lock);
@@ -102,18 +103,18 @@ extern "C" int sub_1409242d0(BSTEventSource* self /* src: GUESS (medium) */, Opa
     if (!wasBusy && self->pendingUnregisters.size) {
         unsigned n = self->pendingUnregisters.size;  // src: GUESS (medium)
         if (n) {
-            void** it2 = self->pendingUnregisters.items;  // src: GUESS (medium)
-            void** endIt2 = it2 + n;  // src: GUESS (medium)
-            for (; it2 != endIt2; ++it2) {
+            void** pendingIter = self->pendingUnregisters.items;  // src: GUESS (medium)
+            void** endIt2 = pendingIter + n;  // src: GUESS (medium)
+            for (; pendingIter != endIt2; ++pendingIter) {
                 unsigned matchIdx3 = 0xFFFFFFFF;  // src: GUESS (medium)
                 unsigned listCount3 = self->sinks.size;  // src: GUESS (medium)
-                unsigned j2 = 0;  // src: GUESS (medium)
+                unsigned unregScan = 0;  // src: GUESS (medium)
                 if (listCount3) {
                     while (matchIdx3 == 0xFFFFFFFF) {
-                        matchIdx3 = j2;
-                        retVal = (long long)(*it2);
-                        if ((self->sinks.items)[j2] != *it2) matchIdx3 = 0xFFFFFFFF;
-                        if (++j2 >= listCount3) break;
+                        matchIdx3 = unregScan;
+                        retVal = (long long)(*pendingIter);
+                        if ((self->sinks.items)[unregScan] != *pendingIter) matchIdx3 = 0xFFFFFFFF;
+                        if (++unregScan >= listCount3) break;
                     }
                     if (matchIdx3 != 0xFFFFFFFF) {
                         unsigned shift = 1;  // src: GUESS (low)

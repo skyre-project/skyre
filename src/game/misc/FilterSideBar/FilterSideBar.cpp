@@ -359,6 +359,7 @@ void FilterSideBar::ProcessPendingInput(Struct_14161c710* pendingFlags /* src: G
 }
 
 // sub_14161caa0  name: FilterSideBar::UpdateChildren  // src: GUESS (confidence: medium) (iterates child widget lists, calling virtual slot 0x10 on each child and per-child state)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14161caa0: renders UI screen elements and child widgets
 void FilterSideBar::UpdateChildren() {
     SKD_FN(14161caa0);
@@ -391,8 +392,8 @@ void FilterSideBar::UpdateChildren() {
             if (obj->unkD8 != 0 && obj->unk08 != 0) {
                 sub_1415d3280(obj->unk20);
                 GFxDrawTextManager_SetDisplayState();
-                void* d8 = (void*)obj->unkD8;  // src: GUESS (low) nested object
-                (*(void (**)(void*))(*(char**)d8 + 0x110))(d8);
+                void* drawTarget = (void*)obj->unkD8;  // src: GUESS (low) nested object
+                (*(void (**)(void*))(*(char**)drawTarget + 0x110))(drawTarget);
                 int state = g_MenuManager_UpdateViewportLayout_int_5;  // src: GUESS (low) pending action code
                 if (state != 0) {
                     if (state == 1) {
@@ -428,8 +429,8 @@ void FilterSideBar::UpdateChildren() {
             if (obj->unkD8 != 0 && obj->unk08 != 0) {
                 sub_1415d3280(obj->unk20);
                 GFxDrawTextManager_SetDisplayState();
-                void* d8 = (void*)obj->unkD8;  // src: GUESS (low) nested object
-                (*(void (**)(void*))(*(char**)d8 + 0x110))(d8);
+                void* drawTarget = (void*)obj->unkD8;  // src: GUESS (low) nested object
+                (*(void (**)(void*))(*(char**)drawTarget + 0x110))(drawTarget);
                 int state = g_MenuManager_UpdateViewportLayout_int_5;  // src: GUESS (low) pending action code
                 if (state != 0) {
                     if (state == 1) {
@@ -535,6 +536,7 @@ void FilterSideBar::UpdateChildren() {
 }
 
 // sub_14161ce30  name: FilterSideBar::UpdateLayout  // src: GUESS (confidence: medium) (takes dt and ticks child animations, sets item rects, and applies selected-entry size and style)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14161ce30: updates UI element layout positions, selection highlight style, and child animations
 void FilterSideBar::UpdateLayout(float dt /* src: GUESS (low) */) {
     SKD_FN(14161ce30);
@@ -548,16 +550,16 @@ void FilterSideBar::UpdateLayout(float dt /* src: GUESS (low) */) {
 
     Rect r;  // src: GUESS (medium)
     r.left = 30.0f;
-    float y0 = base - 10.0f;  // src: GUESS (low)
+    float topY = base - 10.0f;  // src: GUESS (low)
     r.right = 990.0f;
-    r.top = y0;
-    float y1 = y0 + 5.0f;  // src: GUESS (low)
-    r.bottom = y1;
+    r.top = topY;
+    float bottomY = topY + 5.0f;  // src: GUESS (low)
+    r.bottom = bottomY;
 
     // Default-vtable elements get the rect written directly; others go through their virtual.
     if ((char*)layoutElem->unk00 == vtbl_141b59880) {
-        layoutElem->unk10 = y0;
-        layoutElem->unk18 = y1;
+        layoutElem->unk10 = topY;
+        layoutElem->unk18 = bottomY;
         layoutElem->unk0C = 30.0f;
         layoutElem->unk14 = 990.0f;
     } else {

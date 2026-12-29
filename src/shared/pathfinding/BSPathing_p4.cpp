@@ -145,6 +145,7 @@ struct InputArray {
 }
 
 // sub_1411be0f0  name: BSPathing::MakeSimplePathFromPoints  // src: FO4_PDB (?MakeSimplePathFromPoints@BSPathing@@QEBA_NAEBV?$BSScrapArray@VBSPathingLocation@@@@AEAV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_1411be0f0: build spline/path object from node array with finite-difference tangents
 bool BSPathing::MakeSimplePathFromPoints(void* nodes__p, void* splineSlot__p) {
     SKD_FN(1411be0f0);
@@ -189,7 +190,7 @@ bool BSPathing::MakeSimplePathFromPoints(void* nodes__p, void* splineSlot__p) {
             float dz = (((Struct_1411be0f0_base*)(&((unsigned long long*)base)[nextOff]))->unk08 - ((Struct_1411be0f0_base_b*)(&((unsigned long long*)base)[prevOff]))->unk08) * scale;  // src: GUESS (medium)
 
             Struct_1411be0f0_obj* obj = (Struct_1411be0f0_obj*)*splineSlot;  // src: GUESS (medium)
-            NodeTemp n1(base + offset);  // src: GUESS (medium)
+            NodeTemp sourceNode(base + offset);  // src: GUESS (medium)
             Struct_1411be0f0_arr* arr = (Struct_1411be0f0_arr*)&obj->unk90;  // src: GUESS (medium) element array inside spline
 
             unsigned idx;  // src: GUESS (medium) slot index, ~0 on failure
@@ -198,14 +199,14 @@ bool BSPathing::MakeSimplePathFromPoints(void* nodes__p, void* splineSlot__p) {
                 idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, &af.f, arr->unk08, 0x48u);
             }
             if (idx != 0xFFFFFFFFu) {
-                NodeTemp n2(n1.ptr);  // src: GUESS (medium)
+                NodeTemp copiedNode(sourceNode.ptr);  // src: GUESS (medium)
                 unsigned int vec[4];  // src: GUESS (medium) tangent vector
                 *(float*)&vec[0] = dx;
                 *(float*)&vec[1] = dy;
                 *(float*)&vec[2] = dz;
                 char* elemPtr = (char*)&((Struct_1411be0f0_arr_el*)(*(char**)arr))[(size_t)idx];  // src: GUESS (medium)
                 __assume(elemPtr != nullptr);
-                new (elemPtr) Elem72(n2.ptr, vec);
+                new (elemPtr) Elem72(copiedNode.ptr, vec);
             }
 
             ++i;

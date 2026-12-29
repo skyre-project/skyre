@@ -149,6 +149,7 @@ struct EntryRef {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140511c20(Struct_140511c20_table* table /* src: GUESS (low) */, Struct_140511c20_flags* flags /* src: GUESS (medium) */) {
     // spin-acquire the table lock (count in low bits of 0x1C)
     long lockVal = table->unk1C;  // src: GUESS (medium)
@@ -176,8 +177,8 @@ extern "C" void sub_140511c20(Struct_140511c20_table* table /* src: GUESS (low) 
                                 NiObject* item = (NiObject*)((void**)obj->unk118)[i];  // src: GUESS (medium)
                                 BSTriShape* res = item->AsTriShape();  // src: GUESS (low)
                                 if (flagPtr->unk00) {
-                                    TESWorldSpace* v3 = (TESWorldSpace*)((Struct_140511c20_unk00*)(*(char**)sub->unk00))->unk08;  // src: GUESS (low)
-                                    TESWaterSystem_pInstance->AddLODWater(res, v3, (NiNode*)NiPointer_NiNode_BGSTerrainManager_spWaterNode, (BSMultiBoundNode*)obj, true);
+                                    TESWorldSpace* worldSpace = (TESWorldSpace*)((Struct_140511c20_unk00*)(*(char**)sub->unk00))->unk08;  // src: GUESS (low)
+                                    TESWaterSystem_pInstance->AddLODWater(res, worldSpace, (NiNode*)NiPointer_NiNode_BGSTerrainManager_spWaterNode, (BSMultiBoundNode*)obj, true);
                                     sub->unk22 = 1;
                                 } else {
                                     TESWaterSystem_pInstance->RemoveLODWater(res, (NiNode*)NiPointer_NiNode_BGSTerrainManager_spWaterNode);

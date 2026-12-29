@@ -134,7 +134,7 @@ struct BSFaceGenNiNode : public NiNode {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct();                         // sub_140439590
-    SKD_METHOD void UpdateAllChildrenMorphData(bool a2); // sub_140439970
+    SKD_METHOD void UpdateAllChildrenMorphData(bool forceRefresh /* src: GUESS (medium) */); // sub_140439970
     SKD_METHOD BSFaceGenNiNode* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14043aba0
     SKD_METHOD BSFaceGenNiNode* Construct();            // sub_140439500
     SKD_METHOD void UpdateFaceGenAnimation(char* updateRecord /* src: GUESS (high) */); // sub_14043a4e0
@@ -143,7 +143,7 @@ struct BSFaceGenNiNode : public NiNode {
     SKD_METHOD __int64 UpdateMorphWeights(void** ctx /* src: GUESS (low) */); // sub_140439ea0
     SKD_METHOD long long ApplyFacialPhonemes(void** params /* src: GUESS (medium) */);  // sub_14043a060
     SKD_METHOD unsigned int DecRef();                   // sub_14043a900
-    SKD_METHOD unsigned int RemoveFaceGenExtraData(BSFaceGenNiNode* a2 /* src: GUESS (low) */); // sub_14043aac0
+    SKD_METHOD unsigned int RemoveFaceGenExtraData(BSFaceGenNiNode* targetNode /* src: GUESS (low) */); // sub_14043aac0
     SKD_METHOD void FixSkinInstances_140439830(void* ctx__p, BSDynamicTriShape* self /* src: GUESS (medium) */); // sub_140439830
     SKD_METHOD void ApplyMorphToChildren(unsigned mode /* src: GUESS (low) */, unsigned subMode /* src: GUESS (low) */, float scale /* src: GUESS (low) */); // sub_14043a170
     SKD_METHOD int ClearMorphingDataFromChildren();     // sub_14043a4c0

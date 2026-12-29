@@ -10,6 +10,7 @@ extern "C" char vtbl_141a2d0e0[];
 extern "C" char vtbl_141a2d160[];
 
 // sub_140d701e0  name: BSMemStream::BSMemStream  // src: GUESS (confidence: medium) (in-place constructor sets vtables, zeroes fields, stores capacity and an inline buffer at self+0x5C)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140d701e0: in-place buffer stream constructor
 void* BSMemStream::Construct_140d701e0(unsigned int cap) {
     SKD_FN(140d701e0);
@@ -18,10 +19,10 @@ void* BSMemStream::Construct_140d701e0(unsigned int cap) {
     self->unk08 = 0;
     self->unk10 = 0;
 
-    uint8_t b26 = self->unk26;
+    uint8_t flagsByte = self->unk26;
     self->unk20 = (self->unk20 & 0xFFFFFC21u) | 0x21u;
     self->unk24 = (self->unk24 & 0xA0u) | 0x20u;
-    self->unk26 = (b26 & 0xF1u) | 0x01u;
+    self->unk26 = (flagsByte & 0xF1u) | 0x01u;
     self->unk25 = 0;
     self->buffer = 0;
     self->unk30 = (self->unk30 & 0xFFFFFFEAu) | 0x0Au;

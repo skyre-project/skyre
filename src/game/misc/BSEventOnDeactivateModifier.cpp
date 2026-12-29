@@ -185,9 +185,9 @@ bool BSEventOnDeactivateModifier::isValid(Opaque_140bb76e0_warnSink* warnSink /*
 }
 
 // sub_140bb77a0  name: BSEventOnDeactivateModifier::~BSEventOnDeactivateModifier  // src: GUESS (confidence: medium) (releases +0x58 ref, tears down +0x38 sub-object, flag bit 1 frees self scalar deleting dtor)
-BSEventOnDeactivateModifier* BSEventOnDeactivateModifier::DeletingDtor(unsigned int a2) {
+BSEventOnDeactivateModifier* BSEventOnDeactivateModifier::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140bb77a0);
-    unsigned int flags = a2;  // src: GUESS (medium) flag bits: 1 = free, 4 = fixed-size free
+    unsigned int flags = deleteFlags;  // src: GUESS (medium) flag bits: 1 = free, 4 = fixed-size free
     RefObj* ref = (RefObj*)this->eventPayload;  // src: GUESS (medium) ref released before teardown [retyped ref -> RefObj: GUESS (confidence: medium), read off the code]
     if (ref)
         hkReferencedObject_RemoveReference(ref);

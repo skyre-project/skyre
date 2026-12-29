@@ -64,6 +64,7 @@ struct RefGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1409a2e20(BGSQuestObjective* listObj /* src: GUESS (medium) */, Struct_1409a2e20_ctx* ctx /* src: GUESS (medium) */) {
     unsigned int i = 0;  // src: GUESS (high) loop index over list entries
     unsigned int count = listObj->numTargets;  // src: GUESS (high) entry count
@@ -88,30 +89,30 @@ extern "C" void sub_1409a2e20(BGSQuestObjective* listObj /* src: GUESS (medium) 
             } while (idx < arrCount);
 
             if (foundIdx != 0xFFFFFFFF) {
-                unsigned int h1;  // src: GUESS (low) handle out-param
+                unsigned int targetHandle;  // src: GUESS (low) handle out-param
                 TESQuest* src = (TESQuest*)*(void**)(*(char**)ctx->unk08 + 8);  // src: GUESS (low) source for handle lookup
-                itemPtr->GetTargetRef(&h1, 1, src);
+                itemPtr->GetTargetRef(&targetHandle, 1, src);
 
-                RefGuard g1;  // src: GUESS (low) scoped ref holder for h1
-                BSPointerHandleManagerInterface_GetSmartPointer(&h1, &g1.p);
-                TESObjectREFR* p1 = (TESObjectREFR*)g1.p;  // src: GUESS (low) resolved ref data
+                RefGuard targetGuard;  // src: GUESS (low) scoped ref holder for targetHandle
+                BSPointerHandleManagerInterface_GetSmartPointer(&targetHandle, &targetGuard.p);
+                TESObjectREFR* questRef = (TESObjectREFR*)targetGuard.p;  // src: GUESS (low) resolved ref data
 
-                int match = (p1 && g_pPlayer->GetInterior() &&
-                             (void*)p1->parentCell == (void*)g_pPlayer->parentCell)
+                int match = (questRef && g_pPlayer->GetInterior() &&
+                             (void*)questRef->parentCell == (void*)g_pPlayer->parentCell)
                                 ? 1
                                 : 0;  // src: GUESS (low) player is in the same cell as ref
 
                 char* subItem = (char*)&itemPtr->teleportPath;  // src: GUESS (low) sub-object of item
-                int h1Copy = h1;  // src: GUESS (low) copy of handle as int
-                int h2;  // src: GUESS (low) second handle out-param
-                Map_GetVisibleTarget(&h2, &h1Copy, subItem, match, 1);
+                int h1Copy = targetHandle;  // src: GUESS (low) copy of handle as int
+                int visibleHandle;  // src: GUESS (low) second handle out-param
+                Map_GetVisibleTarget(&visibleHandle, &h1Copy, subItem, match, 1);
 
-                RefGuard g2;  // src: GUESS (low) scoped ref holder for h2
-                BSPointerHandleManagerInterface_GetSmartPointer(&h2, &g2.p);
-                TESObjectREFR* p2 = (TESObjectREFR*)g2.p;  // src: GUESS (low) resolved second ref data
+                RefGuard visibleGuard;  // src: GUESS (low) scoped ref holder for visibleHandle
+                BSPointerHandleManagerInterface_GetSmartPointer(&visibleHandle, &visibleGuard.p);
+                TESObjectREFR* visibleRef = (TESObjectREFR*)visibleGuard.p;  // src: GUESS (low) resolved second ref data
 
-                if (p2 && AreMarkersInSameWorld(subItem)) {
-                    int val = p2->formID;  // src: GUESS (low) value to report
+                if (visibleRef && AreMarkersInSameWorld(subItem)) {
+                    int val = visibleRef->formID;  // src: GUESS (low) value to report
                     GFxValue* gfxVal = (GFxValue*)ctx->unk10;  // src: GUESS (medium) GFxValue result
                     if ((gfxVal->Type >> 6) & 1) {
                         GFxValue_ObjectInterface_ObjectRelease(gfxVal->pObjectInterface, gfxVal, *(void**)&gfxVal->Value);

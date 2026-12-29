@@ -175,10 +175,10 @@ fail:
 
 // sub_140fadf90  name: NiPSysEmitterDeclinationCtlr::~NiPSysEmitterDeclinationCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysEmitterDeclinationCtlr, by order between named slots)
 // sub_140fadf90: scalar deleting destructor (base dtor; if (flags&1) sized delete 0x60; return this)
-NiPSysEmitterDeclinationCtlr* NiPSysEmitterDeclinationCtlr::DeletingDtor(unsigned int a2) {
+NiPSysEmitterDeclinationCtlr* NiPSysEmitterDeclinationCtlr::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140fadf90);
     ((NiPSysModifierCtlr*)this)->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x60);
     return this;
 }

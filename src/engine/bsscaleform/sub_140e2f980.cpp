@@ -27,6 +27,7 @@ extern "C" void GFxCharacter_GetProjectedBounds_34340(void* a1 /* src: GUESS (lo
 extern "C" long long GFxMatrix2D_SetIdentity(void* out /* src: GUESS (medium) */);  // 140d03aa0
 extern "C" void MultiplyMatrix4x4(void* dst /* src: GUESS (medium) */, const void* m1 /* src: GUESS (medium) */, const void* m2 /* src: GUESS (medium) */);  // 140d015b0
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140e2f980(Struct_140e2f980_table* table /* src: GUESS (medium) */, Struct_140e323a0* ctx /* src: GUESS (medium) */, float* matrix /* src: GUESS (medium) */) {
     if (ctx->unk28 == 0) return;
     char* target = (char*)ctx->unk78;  // src: GUESS (medium)
@@ -36,7 +37,7 @@ extern "C" void sub_140e2f980(Struct_140e2f980_table* table /* src: GUESS (mediu
     __m128 tmp[4];  // rsp+0x30  // src: GUESS (medium)
     __m128 world[4];  // rsp+0x70  // src: GUESS (medium)
     __m128 vp[2];  // rbp-0x50  // src: GUESS (medium)
-    __m128 m44[4];  // rbp-0x30  // src: GUESS (medium)
+    __m128 expandedMatrix[4];  // rbp-0x30  // src: GUESS (medium)
     float pts[8];  // rbp+0x10  // src: GUESS (medium)
 
     __m128* cur = (__m128*)ctx->unk10;  // src: GUESS (medium)
@@ -44,12 +45,12 @@ extern "C" void sub_140e2f980(Struct_140e2f980_table* table /* src: GUESS (mediu
     world[1] = _mm_loadu_ps((float*)cur + 4);
     world[2] = _mm_loadu_ps((float*)cur + 8);
     world[3] = _mm_loadu_ps((float*)cur + 12);
-    sub_140d008a0(m44, matrix);
+    sub_140d008a0(expandedMatrix, matrix);
     tmp[0] = world[0];
     tmp[1] = world[1];
     tmp[2] = world[2];
     tmp[3] = world[3];
-    MultiplyMatrix4x4(world, m44, tmp);
+    MultiplyMatrix4x4(world, expandedMatrix, tmp);
     GFxCharacter_GetProjectedBounds_34340(target, pts, world);
 
     // signed area of the quad from the projected corner points
@@ -95,10 +96,10 @@ extern "C" void sub_140e2f980(Struct_140e2f980_table* table /* src: GUESS (mediu
         __m128 sv = _mm_set1_ps(s);  // src: GUESS (medium)
         _mm_storeu_ps(matrix, _mm_mul_ps(_mm_loadu_ps(matrix), sv));
         float inv = one / s;  // src: GUESS (medium)
-        float m5 = s * matrix[5];  // src: GUESS (medium)
-        float m4 = s * matrix[4];  // src: GUESS (medium)
-        matrix[5] = m5;
-        matrix[4] = m4;
+        float scaledY = s * matrix[5];  // src: GUESS (medium)
+        float scaledX = s * matrix[4];  // src: GUESS (medium)
+        matrix[5] = scaledY;
+        matrix[4] = scaledX;
         NiMatrix4_SetIdentity(tmp);
         NiMatrix4_SetIdentity(tmp);
         float* c = (float*)ctx->unk10;  // src: GUESS (medium)
@@ -112,11 +113,11 @@ extern "C" void sub_140e2f980(Struct_140e2f980_table* table /* src: GUESS (mediu
         _mm_storeu_ps(save + 8, _mm_loadu_ps(c + 8));
         _mm_storeu_ps(save + 12, _mm_loadu_ps(c + 12));
         float* dst = (float*)ctx->unk10;  // src: GUESS (medium)
-        m44[0] = _mm_loadu_ps(dst);
-        m44[1] = _mm_loadu_ps(dst + 4);
-        m44[2] = _mm_loadu_ps(dst + 8);
-        m44[3] = _mm_loadu_ps(dst + 12);
-        MultiplyMatrix4x4(dst, tmp, m44);
+        expandedMatrix[0] = _mm_loadu_ps(dst);
+        expandedMatrix[1] = _mm_loadu_ps(dst + 4);
+        expandedMatrix[2] = _mm_loadu_ps(dst + 8);
+        expandedMatrix[3] = _mm_loadu_ps(dst + 12);
+        MultiplyMatrix4x4(dst, tmp, expandedMatrix);
         *((char*)table->unkC4) = 1;
     }
 }

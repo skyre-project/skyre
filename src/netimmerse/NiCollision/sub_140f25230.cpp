@@ -13,23 +13,23 @@ struct NiPoint3 {
 extern "C" bool sub_140f25230(
     const NiPoint3* origin,
     const NiPoint3* dir,
-    const NiPoint3* v0,
-    const NiPoint3* v1,
-    const NiPoint3* v2,
+    const NiPoint3* vertexZero /* src: GUESS (high) */,
+    const NiPoint3* vertexOne /* src: GUESS (high) */,
+    const NiPoint3* vertexTwo /* src: GUESS (high) */,
     bool cull,
     NiPoint3* hitPos,
     float* outT,
     float* outU,
     float* outV) {
     NiPoint3 edge1;
-    edge1.x = v1->x - v0->x;
-    edge1.y = v1->y - v0->y;
-    edge1.z = v1->z - v0->z;
+    edge1.x = vertexOne->x - vertexZero->x;
+    edge1.y = vertexOne->y - vertexZero->y;
+    edge1.z = vertexOne->z - vertexZero->z;
 
     NiPoint3 edge2;
-    edge2.x = v2->x - v0->x;
-    edge2.y = v2->y - v0->y;
-    edge2.z = v2->z - v0->z;
+    edge2.x = vertexTwo->x - vertexZero->x;
+    edge2.y = vertexTwo->y - vertexZero->y;
+    edge2.z = vertexTwo->z - vertexZero->z;
 
     NiPoint3 pvec;
     pvec.x = dir->y * edge2.z - dir->z * edge2.y;
@@ -41,9 +41,9 @@ extern "C" bool sub_140f25230(
     // Front-facing triangle (det > 0): test against the positive range.
     if (det >= 0.00001f) {
         NiPoint3 tvec;
-        tvec.x = origin->x - v0->x;
-        tvec.y = origin->y - v0->y;
-        tvec.z = origin->z - v0->z;
+        tvec.x = origin->x - vertexZero->x;
+        tvec.y = origin->y - vertexZero->y;
+        tvec.z = origin->z - vertexZero->z;
 
         *outU = tvec.x * pvec.x + tvec.y * pvec.y + tvec.z * pvec.z;
         if (*outU < 0.0f || *outU > det)
@@ -69,9 +69,9 @@ extern "C" bool sub_140f25230(
             return false;
 
         NiPoint3 tvec;
-        tvec.x = origin->x - v0->x;
-        tvec.y = origin->y - v0->y;
-        tvec.z = origin->z - v0->z;
+        tvec.x = origin->x - vertexZero->x;
+        tvec.y = origin->y - vertexZero->y;
+        tvec.z = origin->z - vertexZero->z;
 
         *outU = tvec.x * pvec.x + tvec.y * pvec.y + tvec.z * pvec.z;
         if (*outU > 0.0f || *outU < det)

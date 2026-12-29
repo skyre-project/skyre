@@ -48,6 +48,7 @@ inline unsigned norm(unsigned t) {
 typedef bool (*Handler)(void* a3, unsigned a4, long long obj, long long v15, float f0, float f1, float f2, bool b);
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char sub_140a5c320(NativeLatentFunction5* nativeFunc /* src: GUESS (medium) */, Opaque_140a5c320_object* object /* src: GUESS (low) */, BSScript__Internal__VirtualMachine* context /* src: GUESS (low) */, unsigned callFlags /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, BSScript__StackFrame* frame /* src: GUESS (medium) */) {
     unsigned frameId = BSScript_Stack_GetPageForFrame(frame->parent, frame);  // src: GUESS (low)
     unsigned argCount = frame->size;  // src: GUESS (medium)
@@ -57,10 +58,10 @@ extern "C" char sub_140a5c320(NativeLatentFunction5* nativeFunc /* src: GUESS (m
         objArg = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(arg, context);  // Variable::GetObjectOfType
         argCount = frame->size;
     }
-    float f0 = 0, f1 = 0, f2 = 0;  // src: GUESS (low)
+    float firstFloat = 0, f1 = 0, f2 = 0;  // src: GUESS (low)
     if (argCount > 1) {
         Struct_140a5c320_arg* arg = (Struct_140a5c320_arg*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, 1, frameId);  // src: GUESS (low)
-        if (norm(*(unsigned*)arg) == 4) f0 = arg->unk08;
+        if (norm(*(unsigned*)arg) == 4) firstFloat = arg->unk08;
         argCount = frame->size;
     }
     if (argCount > 2) {
@@ -81,7 +82,7 @@ extern "C" char sub_140a5c320(NativeLatentFunction5* nativeFunc /* src: GUESS (m
     Handler handler = (Handler)(((Struct_140a5c320_nativeFunc*)nativeFunc)->unk50);  // src: GUESS (medium) (handler slot past the known header fields)
     long long target = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(object, context);  // Variable::GetObjectOfType  // src: GUESS (low)
     if (!target) return 0;
-    bool ret = handler(context, callFlags, target, objArg, f0, f1, f2, flag);  // src: GUESS (low)
+    bool ret = handler(context, callFlags, target, objArg, firstFloat, f1, f2, flag);  // src: GUESS (low)
     Variant variant;  // src: GUESS (medium)
     variant.a = 5;
     variant.b = ret ? 1 : 0;

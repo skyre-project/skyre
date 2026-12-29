@@ -66,7 +66,7 @@ struct MovementPlannerAgentKeepOffset : public MovementPlannerAgent, public IMov
     SKD_METHOD long long SaveGame(PathingStreamSaveGame* target /* src: GUESS (low) */);  // sub_1407a8b90
     SKD_METHOD long long LoadGame(PathingStreamLoadGame* reader /* src: GUESS (low) (archive passed to vfuncs 0x60 and 0x08) */); // sub_1407a8c90
     SKD_METHOD MovementPlannerAgentKeepOffset* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept;  // sub_1407a8de0
-    SKD_METHOD int64_t RegisterWithController_1407a8610(MovementControllerAI* a2); // sub_1407a8610
+    SKD_METHOD int64_t RegisterWithController_1407a8610(MovementControllerAI* controller /* src: GUESS (medium) */); // sub_1407a8610
     SKD_METHOD void* GetAgentType_1407a8690();          // sub_1407a8690
 };
 

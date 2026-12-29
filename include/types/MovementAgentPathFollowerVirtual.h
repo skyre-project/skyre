@@ -81,7 +81,7 @@ struct MovementAgentPathFollowerVirtual {
     SKD_METHOD unsigned int QLastGoalReached();         // sub_14122a340
     SKD_METHOD unsigned int QLastPathInterrupted();     // sub_14122a3a0
     SKD_METHOD unsigned int IsPathing();                // sub_14122a3f0
-    SKD_METHOD unsigned int StopMoving(int a2);         // sub_14122a480
+    SKD_METHOD unsigned int StopMoving(int release /* src: GUESS (medium) */);         // sub_14122a480
     SKD_METHOD __int64 SaveGame(PathingStreamSaveGame* arStream /* name src: FO4_PDB */); // sub_14122a550
     SKD_METHOD __int64 LoadGame(PathingStreamLoadGame* arStream /* name src: FO4_PDB */);        // sub_14122a5a0
     SKD_METHOD unsigned int ProcessFollowingVirtualPath(float* dt /* src: GUESS (high) */); // sub_14122a620

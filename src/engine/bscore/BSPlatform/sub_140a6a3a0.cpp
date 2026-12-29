@@ -107,6 +107,7 @@ struct InputArray {
 
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140a6a3a0(Struct_140a67f20* self /* src: GUESS (low) */, const Rec* srcRec /* src: GUESS (low) */, const Rec* otherRec /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, InputArray* list /* src: GUESS (medium) */, char flag /* src: GUESS (low) */) {
     ScrapArrayGuard arrGuard;
     long long totalSize = 0;  // src: GUESS (medium) (accumulated file sizes)
@@ -145,34 +146,34 @@ extern "C" void sub_140a6a3a0(Struct_140a67f20* self /* src: GUESS (low) */, con
                 }
 
                 if (curPtr) {
-                    uint32_t l1 = (curLenField == 0xFFFF) ? (uint32_t)strlen(curPtr) : curLenField;  // src: GUESS (low)
+                    uint32_t pathLength = (curLenField == 0xFFFF) ? (uint32_t)strlen(curPtr) : curLenField;  // src: GUESS (low)
                     size_t copyCount = (uint32_t)strLen;  // src: GUESS (medium) (bytes to copy)
-                    if (curPtr + l1 > str) {
-                        uint32_t l2 = (curLenField == 0xFFFF) ? (uint32_t)strlen(curPtr) : curLenField;  // src: GUESS (low)
-                        if (curPtr + l2 <= str + copyCount) {
-                            uint32_t l3, l4;  // src: GUESS (low) (current length, cached)
+                    if (curPtr + pathLength > str) {
+                        uint32_t pathLengthAgain = (curLenField == 0xFFFF) ? (uint32_t)strlen(curPtr) : curLenField;  // src: GUESS (low)
+                        if (curPtr + pathLengthAgain <= str + copyCount) {
+                            uint32_t copyLength, l4;  // src: GUESS (low) (current length, cached)
                             if (curLenField == 0xFFFF) {
-                                l3 = strlen(curPtr);
+                                copyLength = strlen(curPtr);
                                 l4 = strlen(curPtr);
                             } else {
-                                l3 = curLenField;
+                                copyLength = curLenField;
                                 l4 = curLenField;
                             }
-                            crt_memmove_s_0c1d0(curPtr + l4, curCap - l3, str, copyCount);
+                            crt_memmove_s_0c1d0(curPtr + l4, curCap - copyLength, str, copyCount);
                             curPtr = path.ptr;
                             goto finish_append;
                         }
                     }
                     if (curPtr != str) {
-                        uint32_t l3, l4;  // src: GUESS (low) (current length, cached)
+                        uint32_t copyLength, l4;  // src: GUESS (low) (current length, cached)
                         if (curLenField == 0xFFFF) {
-                            l3 = strlen(curPtr);
+                            copyLength = strlen(curPtr);
                             l4 = strlen(curPtr);
                         } else {
-                            l3 = curLenField;
+                            copyLength = curLenField;
                             l4 = curLenField;
                         }
-                        crt_memcpy_s_0c240(curPtr + l4, curCap - l3, str, copyCount);
+                        crt_memcpy_s_0c240(curPtr + l4, curCap - copyLength, str, copyCount);
                         curPtr = path.ptr;
                     }
                 finish_append:

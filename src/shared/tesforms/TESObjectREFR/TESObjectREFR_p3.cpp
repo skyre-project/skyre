@@ -1041,6 +1041,7 @@ struct OBBAlloc {
 extern "C" bool TESObjectREFR_UpdateMultiboundShapeTransformsRecursive(Opaque_1402f5cd0_ctx* ctx, Struct_1402f5cd0_obj* obj);
 
 // sub_1402dd930  name: TESObjectREFR::Predestroy  // src: COMMONLIB (vtable slot 0x3b: virtual void Predestroy())
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402dd930 -- TESObjectREFR teardown ("Unload/Release"): runs once per reference (guard byte +0x9b).
 //   Under TLS tag 0x34 drops the loaded-3D holder at (+0x68)->+0x70 (vtbl+0x150 when the base form
 //   passes sub_1402be9b0, then clears and releases it); unless the "deleted" flag (bit 14 of +0x10) is set it
@@ -1064,10 +1065,10 @@ void TESObjectREFR::Predestroy() {
             if (h)
                 ((void (*)(char*))(*(const bhkWorldObject_vtbl**)h)->RemoveFromCurrentWorld)(h);  // class: GUESS (confidence: medium) (read, not recorded)
         }
-        LOADED_REF_DATA* p68 = this->loadedData;  // src: GUESS (low) (loaded data base pointer)
-        char* h = (char*)p68->triggerPhantom;  // src: GUESS (medium) (loaded-3D holder)
+        LOADED_REF_DATA* loadedBlock = this->loadedData;  // src: GUESS (low) (loaded data base pointer)
+        char* h = (char*)loadedBlock->triggerPhantom;  // src: GUESS (medium) (loaded-3D holder)
         if (h) {
-            p68->triggerPhantom = 0;
+            loadedBlock->triggerPhantom = 0;
             if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)h)->_refCount, -1) == 1)
                 ((NiRefObject*)h)->DeleteThis();  // class: GUESS (confidence: medium) (read, not recorded)
         }
@@ -1226,6 +1227,7 @@ void TESObjectREFR::ClearData() {
 }
 
 // sub_1402dec90  name: TESObjectREFR::InitItemImpl  // src: COMMONLIB (vtable slot 0x13: void InitItemImpl() override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402dec90 -- TESObjectREFR::InitItemImpl-style post-load fix-up of a placed reference (a1).
 // Skipped when form flag 8 is set.  Otherwise, under the guarded counter (DAT_14332dedc) and with the per-thread
 // TLS word +0x774 cleared:
@@ -1316,13 +1318,13 @@ void TESObjectREFR::InitItemImpl() {
         if (s != 1.0f) {
             float* xf = TESObjectREFR_GetMultiBoundData((char*)this);
             if (xf) {
-                float s2 = (float)this->refScale * 0.01f;
-                TESBoundObject* b2 = this->data.objectReference;
-                if (b2 && b2->formType == FormType::kNPC)
-                    s2 = s2 * TESNPC_GetScaledHeight(b2);  // retail 0x1402df059: rcx = base object
-                xf[4] = s2 * xf[4];
-                xf[5] = s2 * xf[5];
-                xf[6] = s2 * xf[6];
+                float boundScale = (float)this->refScale * 0.01f;
+                TESBoundObject* boundBase = this->data.objectReference;
+                if (boundBase && boundBase->formType == FormType::kNPC)
+                    boundScale = boundScale * TESNPC_GetScaledHeight(boundBase);  // retail 0x1402df059: rcx = base object
+                xf[4] = boundScale * xf[4];
+                xf[5] = boundScale * xf[5];
+                xf[6] = boundScale * xf[6];
             } else {
                 // one 0x1c-byte MultiBoundMarkerData-shaped stack object
                 float md[8];
@@ -1352,9 +1354,9 @@ void TESObjectREFR::InitItemImpl() {
         if (!Actor_HasEditorLocation(actor))
             ((Actor*)actor)->SetActorStartingPosition();  // class: RECORDED (receiver seen in the original game)
         if (actor != TESObjectREFR_pPlayerRefr) {
-            TESObjectREFR* a28 = (TESObjectREFR*)((this->formType == FormType::kActorCharacter) ? (char*)this : 0);
+            TESObjectREFR* actorRef = (TESObjectREFR*)((this->formType == FormType::kActorCharacter) ? (char*)this : 0);
             bool hit;
-            if (!a28 || this->formID == 7)
+            if (!actorRef || this->formID == 7)
                 hit = ((this->formFlags >> 0x17) & 1) != 0;
             else
                 hit = ((this->formFlags >> 9) & 1) != 0;
@@ -1676,6 +1678,7 @@ void TESObjectREFR::Revert(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_
 }
 
 // sub_1402fd930  name: TESObjectREFR::UpdateAnimation  // src: COMMONLIB (vtable slot 0x7d: virtual void UpdateAnimation(float a_delta))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402fd930 -- TESObjectREFR per-frame update (this, float dt): unless flag 0x20 or 0x800 is set (then it
 // returns flags>>5):
 //   * with a loaded-data owner (sub_1402ebce0): door-type bases (0x1f) get vslot 0x2a8; the owner is pinned
@@ -1691,8 +1694,8 @@ void TESObjectREFR::Revert(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_
 char TESObjectREFR::UpdateAnimation(float dt /* src: GUESS (high) */) {
     SKD_FN(1402fd930);
     unsigned fl = this->formFlags;  // src: GUESS (medium)
-    bool b11 = ((fl >> 11) & 1) != 0;  // src: GUESS (medium)
-    if (((fl >> 5) & 1) || b11)
+    bool isDisabled = ((fl >> 11) & 1) != 0;  // src: GUESS (medium)
+    if (((fl >> 5) & 1) || isDisabled)
         return fl >> 5;
 
     unsigned i = 0;  // src: GUESS (medium) record index
@@ -1923,6 +1926,7 @@ char TESObjectREFR::VisitRef(Projectile* obj /* src: GUESS (low) (callback conte
 }
 
 // sub_14071f720  name: `anonymous namespace'::RequestWeaponAnimationChange  // src: LE_MAP (?RequestWeaponAnimationChange@?A0xd0b24259@@YAIAAVActor@@_NFFABW4RequestedAnimationSet@AIMHProcessDefs@@P6AXIAAV?$BSTArray@V?$BSTSmartPointer@V?$Entry@PAVDBData@BShkbHkxDB@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@UHandleOPol@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@2@@@VBSTArrayHeapAllocator@@@@PAX@Z4AAUMiddleHighProcessData@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.4, 6.2 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14071f720: builds two scrap-array entries, calls sub_1407d9f90, then releases the scrap buffers.
 long long TESObjectREFR::PlayIdleWithTags(char useAltTag /* src: GUESS (low) */, short tagA /* src: GUESS (low) */, short tagB /* src: GUESS (low) */, unsigned* flagsPtr /* src: GUESS (low) */, long long ctxA /* src: GUESS (low) */, AIProcess* ctxB /* src: GUESS (low) */, MiddleHighProcessData* ctxBase /* src: GUESS (low) */) {
     SKD_FN(14071f720);
@@ -1939,26 +1943,26 @@ long long TESObjectREFR::PlayIdleWithTags(char useAltTag /* src: GUESS (low) */,
     unsigned(&counts)[4] = arrObj.n;  // src: GUESS (medium)
     Guard g = {counts};
     BSTArrayBase_ctor((char*)counts);
-    // splitlocal_fix: retail stack record rsp+0x80..0x90 {v27 +0x0, v28 +0x8} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x80..0x90 {allocator +0x0, bufferRef +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v27[0x0 + 0x10];
     using slf_v27_t0 = void**;
-    slf_v27_t0& v27 = *reinterpret_cast<slf_v27_t0*>(slf_v27 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v27_t0) <= 0x8, "splitlocal_fix: v27 overruns its retail slot");
+    slf_v27_t0& allocator = *reinterpret_cast<slf_v27_t0*>(slf_v27 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v27_t0) <= 0x8, "splitlocal_fix: allocator overruns its retail slot");
     using slf_v27_t1 = Buf16*;
-    slf_v27_t1& v28 = *reinterpret_cast<slf_v27_t1*>(slf_v27 + 0x0 + 0x8);
-    static_assert(sizeof(slf_v27_t1) <= 0x8, "splitlocal_fix: v28 overruns its retail slot");
-    v27 = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    v28 = &bufHdr;
-    BSTArrayBase_InitialReserve(counts, &v27, 2, 0x10);
-    v27 = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
+    slf_v27_t1& bufferRef = *reinterpret_cast<slf_v27_t1*>(slf_v27 + 0x0 + 0x8);
+    static_assert(sizeof(slf_v27_t1) <= 0x8, "splitlocal_fix: bufferRef overruns its retail slot");
+    allocator = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    bufferRef = &bufHdr;
+    BSTArrayBase_InitialReserve(counts, &allocator, 2, 0x10);
+    allocator = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
     void* handleA;  // src: GUESS (medium)
     FixedStrings* strings = FixedStrings_GetSingleton();  // FixedStrings singleton (src: GUESS (low))
     BSFixedString_ctor_b1040(&handleA, (void* const*)(&strings->iLeftHandType));  // src: GUESS (low)
     int tagAVal = tag3;  // src: GUESS (medium)
-    v27 = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    v28 = &bufHdr;
-    unsigned idxA = BSTArrayBase_AddUninitialized(counts, (IAllocatorFunctor*)&v27, capacity, 0x10);  // src: GUESS (low)
-    v27 = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
+    allocator = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    bufferRef = &bufHdr;
+    unsigned idxA = BSTArrayBase_AddUninitialized(counts, (IAllocatorFunctor*)&allocator, capacity, 0x10);  // src: GUESS (low)
+    allocator = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
     if (idxA != 0xFFFFFFFFu) {
         Struct_14071f720_entryA* entryA = (Struct_14071f720_entryA*)(bufHdr.hi + ((unsigned long long)idxA << 4));  // src: GUESS (low)
         BSFixedString_ctor_b1040((void**)entryA, (void* const*)&handleA);  // src: GUESS (low)
@@ -1969,10 +1973,10 @@ long long TESObjectREFR::PlayIdleWithTags(char useAltTag /* src: GUESS (low) */,
     BSFixedString_ctor_b1040(&handleB, (void* const*)(&singletonB->iRightHandType));  // src: GUESS (low)
     short tagBShort = tagB;  // src: GUESS (medium)
     int tagBVal = tagBShort;  // src: GUESS (medium)
-    v27 = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    v28 = &bufHdr;
-    unsigned idxB = BSTArrayBase_AddUninitialized(counts, (IAllocatorFunctor*)&v27, capacity, 0x10);  // src: GUESS (low)
-    v27 = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
+    allocator = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    bufferRef = &bufHdr;
+    unsigned idxB = BSTArrayBase_AddUninitialized(counts, (IAllocatorFunctor*)&allocator, capacity, 0x10);  // src: GUESS (low)
+    allocator = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
     if (idxB != 0xFFFFFFFFu) {
         Struct_14071f720_entryA* entryB = (Struct_14071f720_entryA*)(bufHdr.hi + ((unsigned long long)idxB << 4));  // src: GUESS (low)
         BSFixedString_ctor_b1040((void**)entryB, (void* const*)&handleB);  // src: GUESS (low)
@@ -2224,6 +2228,7 @@ bool TESObjectREFR::HasAddonNodes(BSFadeNode* apNode /* name src: FO4_PDB */) {
 }
 
 // sub_1402e2520  name: TESObjectREFR::LoadHavokDataForCollisionObject  // src: LE_MAP (?LoadHavokDataForCollisionObject@TESObjectREFR@@SAXPAVbhkNiCollisionObject@@AAUObjectRecData@bhkWorldNS@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 6.6)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // static
 void TESObjectREFR::LoadHavokDataForCollisionObject(bhkCollisionObject* self, void* ctx__p) {
     SKD_FN(1402e2520);
@@ -2252,16 +2257,16 @@ void TESObjectREFR::LoadHavokDataForCollisionObject(bhkCollisionObject* self, vo
     pos.y = 0;
     pos.z = 0;
     float q[4];
-    unsigned char f0 = st->unk00;
-    if (f0 & 2) {
-        st->unk00 = f0 & 0xfd;
+    unsigned char stateFlags = st->unk00;
+    if (stateFlags & 2) {
+        st->unk00 = stateFlags & 0xfd;
         pos.x = root->unk54;
         pos.y = root->unk58;
         pos.z = root->unk5C;
-        char* r3 = (root->unk1A == 0x3e) ? (char*)root : 0;
+        char* rootRef = (root->unk1A == 0x3e) ? (char*)root : 0;
         float ex = root->unk48, ey = root->unk4C, ez = root->unk50;
         M3 m;
-        if (r3)
+        if (rootRef)
             NiMatrix3_FromEulerAnglesXYZ(&m, 0.0f, 0.0f, ez);
         else
             NiMatrix3_FromEulerAnglesXYZ(&m, ex, ey, ez);
@@ -2271,10 +2276,10 @@ void TESObjectREFR::LoadHavokDataForCollisionObject(bhkCollisionObject* self, vo
         rd((char*)buf, q, 0x10);
     }
 
-    unsigned char f1 = st->unk00;
-    unsigned char moved = f1 & 1;
+    unsigned char updateFlags = st->unk00;
+    unsigned char moved = updateFlags & 1;
     bool toRoot = false;
-    if (f1 & 4) {
+    if (updateFlags & 4) {
         unsigned char fb = 0;
         buf->LoadDataEndian(&fb, 1);
         moved = fb & 1;
@@ -2325,8 +2330,8 @@ void TESObjectREFR::LoadHavokDataForCollisionObject(bhkCollisionObject* self, vo
     }
 
     NiAVObject* root3d = (NiAVObject*)(((*(unsigned short*)&self->flags >> 10) & 1) ? (char*)collObj->sceneObject : 0);
-    float a0 = NiPoint3_ZERO[0], a1f = NiPoint3_ZERO[1], a2f = NiPoint3_ZERO[2];
-    float b0 = a0, b1 = a1f, b2 = a2f;
+    float startX = NiPoint3_ZERO[0], a1f = NiPoint3_ZERO[1], a2f = NiPoint3_ZERO[2];
+    float endX = startX, b1 = a1f, b2 = a2f;
     bhkRefObject* stored = 0;
     if (moved) {
         Vec3 pa, pb;
@@ -2335,10 +2340,10 @@ void TESObjectREFR::LoadHavokDataForCollisionObject(bhkCollisionObject* self, vo
         rd((char*)buf, &pa, 0xc);
         rd((char*)buf, &pb, 0xc);
         stored = body;
-        a0 = pa.x;
+        startX = pa.x;
         a1f = pa.y;
         a2f = pa.z;
-        b0 = pb.x;
+        endX = pb.x;
         b1 = pb.y;
         b2 = pb.z;
     }
@@ -2348,10 +2353,10 @@ void TESObjectREFR::LoadHavokDataForCollisionObject(bhkCollisionObject* self, vo
     unsigned idx = ((unsigned (*)(unsigned* size, void* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)((unsigned*)&arr->unk18, functor, arr->unk10, 0x28);
     if (idx == 0xffffffffu) return;
     Struct_1402e2520_e* e = &arr->unk08[(unsigned long long)idx];
-    e->unk00 = a0;
+    e->unk00 = startX;
     e->unk04 = a1f;
     e->unk08 = a2f;
-    e->unk0C = b0;
+    e->unk0C = endX;
     e->unk10 = b1;
     e->unk14 = b2;
     e->unk18 = stored;

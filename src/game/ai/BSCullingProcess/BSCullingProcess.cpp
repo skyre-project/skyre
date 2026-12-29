@@ -535,6 +535,7 @@ struct AllocF {
 }
 
 // sub_140fed6e0  name: BSCullingProcess::BSCullingProcess  // src: LE_MAP (??0BSCullingProcess@@QAE@PAVNiVisibleArray@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.3, 4.9 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140fed6e0 -- BSCullingProcess constructor
 BSCullingProcess* BSCullingProcess::Construct(long long owner /* src: GUESS (medium) */) {
     SKD_FN(140fed6e0);
@@ -542,7 +543,7 @@ BSCullingProcess* BSCullingProcess::Construct(long long owner /* src: GUESS (med
     BaseObj* base = new ((void*)this) BaseObj(owner);  // src: GUESS (low)
     *(void**)this = BSCullingProcess_vftable;
 
-    PairMember* p1 = new ((char*)&this->objectArray) PairMember();  // src: GUESS (low)
+    PairMember* objectList = new ((char*)&this->objectArray) PairMember();  // src: GUESS (low)
 
     Struct_140fed6e0_queueData* queueData = (Struct_140fed6e0_queueData*)&this->cullQueue;  // src: GUESS (low)
     memset(((Struct_140fed6e0_queueData_2*)queueData)->unk10000, 0, 0x10000);
@@ -596,10 +597,10 @@ BSCullingProcess* BSCullingProcess::Construct(long long owner /* src: GUESS (med
     this->cullModeStackIndex = 0;
     *(unsigned short*)&this->recurseToGeometry = 1;
 
-    PairMember* p2 = new ((char*)&this->alphaGroups) PairMember();  // src: GUESS (low)
+    PairMember* alphaList = new ((char*)&this->alphaGroups) PairMember();  // src: GUESS (low)
     (void)base;
-    (void)p1;
-    (void)p2;
+    (void)objectList;
+    (void)alphaList;
 
     this->alphaGroupIndex = -1;
     this->alphaGroupStopIndex = 0;
@@ -622,7 +623,7 @@ void BSCullingProcess::Destruct() {
 // sub_140feda70 -- dispatch one geometry/pass entry (a2) on the owner's (a1) current mode and flags: calls the owner's
 // virtual handlers (+0xc0 process, +0xe0 test) or the entry's own virtual +0x1a0, optionally wrapped in a 0x100-byte
 // save/restore of the owner's state (sub_140ff91e0 / sub_140ff9230).
-void BSCullingProcess::Process1(NiAVObject* object, unsigned int a3) {
+void BSCullingProcess::Process1(NiAVObject* object, unsigned int alphaGroupIndex /* src: GUESS (high) */) {
     SKD_FN(140feda70);
     NiAVObject* entry = object;  // src: GUESS (medium) geometry entry flags at +0xF4
     if (!*(unsigned*)&entry->worldBound.radius && (entry->flags & 0x800) == 0)
@@ -637,7 +638,7 @@ void BSCullingProcess::Process1(NiAVObject* object, unsigned int a3) {
     }
     if (mode == 1) {
         if (!recurse) {
-            Proc_140feda70((char*)this, (char*)object, a3);
+            Proc_140feda70((char*)this, (char*)object, alphaGroupIndex);
             return;
         }
         goto LABEL_43;
@@ -666,14 +667,14 @@ void BSCullingProcess::Process1(NiAVObject* object, unsigned int a3) {
                 char skipTest = this->compoundFrustum->skipViewFrustum;  // src: GUESS (medium) skipViewFrustum
                 if (recurse) {
                     if ((skipTest || Test((char*)this, (char*)object)) && this->compoundFrustum->Process((NiNode*)object)) {
-                        EntryDispatch((char*)object, (char*)this, a3);
+                        EntryDispatch((char*)object, (char*)this, alphaGroupIndex);
                         if (*(char*)&this->updateAccumulateFlag)
                             entry->flags |= 0x4000000u;
                     } else if (*(char*)&this->updateAccumulateFlag) {
                         entry->flags &= ~0x4000000u;
                     }
                 } else if ((skipTest || Test((char*)this, (char*)object)) && this->compoundFrustum->Process((NiNode*)object)) {
-                    Proc_140feda70((char*)this, (char*)object, a3);
+                    Proc_140feda70((char*)this, (char*)object, alphaGroupIndex);
                 }
                 BSCompoundFrustum_SetActivePlaneState(this->compoundFrustum, saveBuf, 0x100);
                 this->planes.activePlanes = savedPlanes;
@@ -681,11 +682,11 @@ void BSCullingProcess::Process1(NiAVObject* object, unsigned int a3) {
             }
             if (!recurse) {
             LABEL_10:
-                Proc_140feda70((char*)this, (char*)object, a3);
+                Proc_140feda70((char*)this, (char*)object, alphaGroupIndex);
                 return;
             }
         LABEL_43:
-            EntryDispatch((char*)object, (char*)this, a3);
+            EntryDispatch((char*)object, (char*)this, alphaGroupIndex);
             if (*(char*)&this->updateAccumulateFlag)
                 entry->flags |= 0x4000000u;
             return;
@@ -693,13 +694,13 @@ void BSCullingProcess::Process1(NiAVObject* object, unsigned int a3) {
         bool bypassCull = (flags & 0x800) != 0;  // src: GUESS (low) entry already culled-bypass bit
         if (recurse) {
             if (!bypassCull && this->planes.activePlanes) {
-                NiCullingProcess_DoCulling((NiCullingProcess*)this, object, a3);
+                NiCullingProcess_DoCulling((NiCullingProcess*)this, object, alphaGroupIndex);
                 return;
             }
             goto LABEL_43;
         }
         if (bypassCull || !this->planes.activePlanes || Test((char*)this, (char*)object))
-            Proc_140feda70((char*)this, (char*)object, a3);
+            Proc_140feda70((char*)this, (char*)object, alphaGroupIndex);
     }
 }
 
@@ -996,10 +997,10 @@ void BSCullingProcess::Process(int mode /* src: GUESS (medium) */, unsigned int 
 }
 
 // sub_140feea50  name: BSCullingProcess::TestBaseVisibility  // src: FO4_PDB (order: between 140fee7d0 and 140fef310; same size, bytes nearly identical, no other candidate close, 1 direct neighbour paired; FO4 size 20, here 20)
-// sub_140feea50: forwards (char*)a1 + 0x3C to vfunc +0x148 on a2
-int64_t BSCullingProcess::TestBaseVisibility(BSMultiBoundOBB* a2) {
+// sub_140feea50: forwards (char*)a1 + 0x3C to vfunc +0x148 on bound
+int64_t BSCullingProcess::TestBaseVisibility(BSMultiBoundOBB* bound /* src: GUESS (medium) */) {
     SKD_FN(140feea50);
-    return ((int64_t (*)(void*, void*))(*(BSMultiBoundOBB_vtbl**)a2)->WithinFrustum)(a2, &this->planes);
+    return ((int64_t (*)(void*, void*))(*(BSMultiBoundOBB_vtbl**)bound)->WithinFrustum)(bound, &this->planes);
 }
 
 // sub_14065e610  name: BSCullingProcess::GatherRenderableRoots  // src: GUESS (confidence: medium) (walks world root children, queues visible objects into round-robin slots, uses cullProcess and porta)
@@ -1040,29 +1041,29 @@ void BSCullingProcess::GatherRenderableRoots() {
         if (objectRoot && !Culled((char*)objectRoot)) {
             Opaque_14065e610_v9* objectRootNode = (Opaque_14065e610_v9*)AsNode((char*)objectRoot);
             if (objectRootNode) {
-                unsigned v10 = Count((char*)objectRootNode);
-                if (v10) {
+                unsigned objectRootCount = Count((char*)objectRootNode);
+                if (objectRootCount) {
                     NiAVObject* avObject = (NiAVObject*)Child((char*)objectRootNode, 0);
                     if (avObject && !Culled((char*)avObject)) {
                         BSTArray_NiPointer_NiAVObject_Add(g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator_2, avObject);
-                        v10 = Count((char*)objectRootNode);
+                        objectRootCount = Count((char*)objectRootNode);
                     }
                 }
-                if (v10 > 1) {
+                if (objectRootCount > 1) {
                     NiAVObject* avObject = (NiAVObject*)Child((char*)objectRootNode, 1);
                     if (avObject && !Culled((char*)avObject)) {
                         BSTArray_NiPointer_NiAVObject_Add(g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator_2, avObject);
-                        v10 = Count((char*)objectRootNode);
+                        objectRootCount = Count((char*)objectRootNode);
                     }
                 }
-                if (v10 > 2) {
+                if (objectRootCount > 2) {
                     NiAVObject* avObject = (NiAVObject*)Child((char*)objectRootNode, 2);
                     if (avObject && !Culled((char*)avObject)) {
                         BSTArray_NiPointer_NiAVObject_Add(g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator_2, avObject);
-                        v10 = Count((char*)objectRootNode);
+                        objectRootCount = Count((char*)objectRootNode);
                     }
                 }
-                if (v10 > 3) {
+                if (objectRootCount > 3) {
                     NiAVObject* avObject = (NiAVObject*)Child((char*)objectRootNode, 3);
                     if (avObject && !Culled((char*)avObject))
                         BSTArray_NiPointer_NiAVObject_Add(g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator_2, avObject);
@@ -1083,38 +1084,38 @@ void BSCullingProcess::GatherRenderableRoots() {
     unsigned queueIdx = 0;  // src: GUESS (medium) round-robin queue cursor
 
     if (!visibleUnbound) {
-        Struct_14065e610_v49* v49 = (Struct_14065e610_v49*)g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator;
-        Struct_14065e610_v50* v50 = (Struct_14065e610_v50*)TESWaterSystem_GetWaterRoot(TESWaterSystem_pInstance);
-        unsigned slotIndex = PushSlot((char*)v49, (char*)v50);
+        Struct_14065e610_v49* rootQueue = (Struct_14065e610_v49*)g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator;
+        Struct_14065e610_v50* waterRoot = (Struct_14065e610_v50*)TESWaterSystem_GetWaterRoot(TESWaterSystem_pInstance);
+        unsigned slotIndex = PushSlot((char*)rootQueue, (char*)waterRoot);
         if (slotIndex != 0xFFFFFFFFu) {
-            ((char**)v49->unk00)[slotIndex] = (char*)v50;
-            if (v50)
-                _InterlockedIncrement((volatile long*)&v50->unk08);
+            ((char**)rootQueue->unk00)[slotIndex] = (char*)waterRoot;
+            if (waterRoot)
+                _InterlockedIncrement((volatile long*)&waterRoot->unk08);
         }
     } else if (g_tes->interiorCell) {
-        unsigned v37 = Count((char*)slot3Node);
-        if (v37) {
+        unsigned slotCount = Count((char*)slot3Node);
+        if (slotCount) {
             NiAVObject* avObject = (NiAVObject*)Child((char*)slot3Node, 0);
             if (avObject && !Culled((char*)avObject)) {
                 BSTArray_NiPointer_NiAVObject_Add(g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator + 0x18, avObject);
-                v37 = Count((char*)slot3NodeAlias);
+                slotCount = Count((char*)slot3NodeAlias);
             }
         }
-        if (v37 > 1) {
+        if (slotCount > 1) {
             NiAVObject* avObject = (NiAVObject*)Child((char*)slot3NodeAlias, 1);
             if (avObject && !Culled((char*)avObject))
                 BSTArray_NiPointer_NiAVObject_Add(g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator, avObject);
         }
         NiNode* node = TESObjectCELL_Get3D(((char*)g_tes->interiorCell));
         if (node) {
-            Struct_14065e610_v25* v42 = (Struct_14065e610_v25*)AsNode((char*)node);
-            if (v42) {
-                if (!Culled((char*)v42)) {
-                    v42->unkF4 |= 0x4000000u;
+            Struct_14065e610_v25* interiorNode = (Struct_14065e610_v25*)AsNode((char*)node);
+            if (interiorNode) {
+                if (!Culled((char*)interiorNode)) {
+                    interiorNode->unkF4 |= 0x4000000u;
                     unsigned index = 0;
-                    if (Count((char*)v42)) {
+                    if (Count((char*)interiorNode)) {
                         do {
-                            Opaque_14065e610_v44* cellChild = (Opaque_14065e610_v44*)Child((char*)v42, index);
+                            Opaque_14065e610_v44* cellChild = (Opaque_14065e610_v44*)Child((char*)interiorNode, index);
                             if (cellChild && ((index & 0xFFFFFFFAu) != 0 || index == 5)) {
                                 Opaque_14065e610_v46* childNode = (Opaque_14065e610_v46*)AsNode((char*)cellChild);
                                 if (childNode) {
@@ -1132,7 +1133,7 @@ void BSCullingProcess::GatherRenderableRoots() {
                                 }
                             }
                             ++index;
-                        } while (index < Count((char*)v42));
+                        } while (index < Count((char*)interiorNode));
                     }
                 }
             }
@@ -1144,35 +1145,35 @@ void BSCullingProcess::GatherRenderableRoots() {
             do {
                 NiAVObject* avObject = (NiAVObject*)Child((char*)savedSlot3Node, index);
                 if (avObject) {
-                    Struct_14065e610_v25* v25 = (Struct_14065e610_v25*)AsNode((char*)avObject);
-                    if (v25) {
-                        if (!Culled((char*)v25)) {
-                            v25->unkF4 |= 0x4000000u;
+                    Struct_14065e610_v25* slotNode = (Struct_14065e610_v25*)AsNode((char*)avObject);
+                    if (slotNode) {
+                        if (!Culled((char*)slotNode)) {
+                            slotNode->unkF4 |= 0x4000000u;
                             if (index >= 2) {
                                 unsigned innerIndex = 0;
-                                if (Count((char*)v25)) {
+                                if (Count((char*)slotNode)) {
                                     do {
-                                        NiAVObject* v27 = (NiAVObject*)Child((char*)v25, innerIndex);
-                                        if (v27 && ((innerIndex & 0xFFFFFFFAu) != 0 || innerIndex == 5) && (!hasRoomCull || innerIndex != 2)) {
-                                            Opaque_14065e610_v29* v29 = (Opaque_14065e610_v29*)AsNode((char*)v27);
-                                            if (v29) {
-                                                if (!Culled((char*)v29)) {
+                                        NiAVObject* innerChild = (NiAVObject*)Child((char*)slotNode, innerIndex);
+                                        if (innerChild && ((innerIndex & 0xFFFFFFFAu) != 0 || innerIndex == 5) && (!hasRoomCull || innerIndex != 2)) {
+                                            Opaque_14065e610_v29* innerNode = (Opaque_14065e610_v29*)AsNode((char*)innerChild);
+                                            if (innerNode) {
+                                                if (!Culled((char*)innerNode)) {
                                                     unsigned position = innerIndex == 6;
-                                                    if (position < Count((char*)v29)) {
+                                                    if (position < Count((char*)innerNode)) {
                                                         do {
-                                                            NiAVObject* v31 = (NiAVObject*)Child((char*)v29, position);
-                                                            if (v31 && !Culled((char*)v31))
-                                                                BSTArray_NiPointer_NiAVObject_Add(NextSlot(queueIdx), v31);
+                                                            NiAVObject* grandChild = (NiAVObject*)Child((char*)innerNode, position);
+                                                            if (grandChild && !Culled((char*)grandChild))
+                                                                BSTArray_NiPointer_NiAVObject_Add(NextSlot(queueIdx), grandChild);
                                                             ++position;
-                                                        } while (position < Count((char*)v29));
+                                                        } while (position < Count((char*)innerNode));
                                                     }
                                                 }
-                                            } else if (!Culled((char*)v27)) {
-                                                BSTArray_NiPointer_NiAVObject_Add(NextSlot(queueIdx), v27);
+                                            } else if (!Culled((char*)innerChild)) {
+                                                BSTArray_NiPointer_NiAVObject_Add(NextSlot(queueIdx), innerChild);
                                             }
                                         }
                                         ++innerIndex;
-                                    } while (innerIndex < Count((char*)v25));
+                                    } while (innerIndex < Count((char*)slotNode));
                                 }
                             } else {
                                 BSTArray_NiPointer_NiAVObject_Add(g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator, avObject);
@@ -1218,16 +1219,16 @@ void BSCullingProcess::GatherRenderableRoots() {
                 unk00 = (unsigned long long*)multiBoundRoomAccumList->unk00;
             while (1) {
                 unsigned long long unk10 = multiBoundRoomAccumList->unk10;
-                unsigned long long* v55 = unk10 ? (unsigned long long*)(&((unsigned long long*)multiBoundRoomAccumList->unk00)[unk10]) : 0;
-                if (unk00 == v55)
+                unsigned long long* arrayEnd = unk10 ? (unsigned long long*)(&((unsigned long long*)multiBoundRoomAccumList->unk00)[unk10]) : 0;
+                if (unk00 == arrayEnd)
                     break;
                 Struct_14065e610_v56* object = (Struct_14065e610_v56*)*unk00;
                 if (object) {
                     if (!visibleUnbound || !g_tes->interiorCell) {
-                        Struct_14065e610_v49* v57 = (Struct_14065e610_v49*)NextSlot(queueIdx);
-                        unsigned v58 = PushSlot((char*)v57, (char*)object);
-                        if (v58 != 0xFFFFFFFFu) {
-                            ((char**)v57->unk00)[v58] = (char*)object;
+                        Struct_14065e610_v49* queueSlot = (Struct_14065e610_v49*)NextSlot(queueIdx);
+                        unsigned pushIndex = PushSlot((char*)queueSlot, (char*)object);
+                        if (pushIndex != 0xFFFFFFFFu) {
+                            ((char**)queueSlot->unk00)[pushIndex] = (char*)object;
                             _InterlockedIncrement((volatile long*)&object->unk08);
                         }
                     }
@@ -1235,9 +1236,9 @@ void BSCullingProcess::GatherRenderableRoots() {
                         unsigned long long* unk138 = (unsigned long long*)object->unk138;
                         if (unk138) {
                             do {
-                                unsigned long long* v61 = unk138 + 2;
+                                unsigned long long* portalSlot = unk138 + 2;
                                 unk138 = (unsigned long long*)*unk138;
-                                BSPortal* portal = (BSPortal*)(*v61);
+                                BSPortal* portal = (BSPortal*)(*portalSlot);
                                 if (portal) {
                                     if (cullProcess->AddShared((BSPortalSharedNode*)*(unsigned long long*)&portal->sharedGeometry)) {
                                         BSPortalSharedNode* portalSharedNode = (BSPortalSharedNode*)(*(char**)&portal->sharedGeometry);
@@ -1261,9 +1262,9 @@ void BSCullingProcess::GatherRenderableRoots() {
             if (portalGraph) {
                 unsigned long long* head = (unsigned long long*)portalGraph->portals.head;
                 while (head) {
-                    unsigned long long* v66 = head + 2;
+                    unsigned long long* portalLink = head + 2;
                     head = (unsigned long long*)*head;
-                    BSPortal* portal = (BSPortal*)*v66;
+                    BSPortal* portal = (BSPortal*)*portalLink;
                     if (portal && cullProcess->AddShared(portal->sharedGeometry) && portal->sharedGeometry)
                         BSTArray_NiPointer_PushBack_5fba0(NextSlot(queueIdx), portal->sharedGeometry);
                 }

@@ -24,16 +24,17 @@ extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 extern "C" void BSScatterTable_Resize_f54c0(void* self);  // 1403f54c0
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char sub_1403f3f40(clib::BSTScatterTableBody* map /* src: GUESS (medium) */, u64* keyRef /* src: GUESS (medium) */, void* const* valueSrc /* src: GUESS (medium) */) {
-    void* v25;
-    // splitlocal_fix: retail stack record rsp+0x20..0x30 {v23 +0x0, v24 +0x8} as ONE object (were separate locals)
+    void* hashPtr;
+    // splitlocal_fix: retail stack record rsp+0x20..0x30 {hashWord +0x0, payloadSlot +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v23[0x0 + 0x10];
     using slf_v23_t0 = unsigned;
-    slf_v23_t0& v23 = *reinterpret_cast<slf_v23_t0*>(slf_v23 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v23_t0) <= 0x8, "splitlocal_fix: v23 overruns its retail slot");
+    slf_v23_t0& hashWord = *reinterpret_cast<slf_v23_t0*>(slf_v23 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v23_t0) <= 0x8, "splitlocal_fix: hashWord overruns its retail slot");
     using slf_v23_t1 = void*;
-    slf_v23_t1& v24 = *reinterpret_cast<slf_v23_t1*>(slf_v23 + 0x0 + 0x8);
-    static_assert(sizeof(slf_v23_t1) <= 0x8, "splitlocal_fix: v24 overruns its retail slot");
+    slf_v23_t1& payloadSlot = *reinterpret_cast<slf_v23_t1*>(slf_v23 + 0x0 + 0x8);
+    static_assert(sizeof(slf_v23_t1) <= 0x8, "splitlocal_fix: payloadSlot overruns its retail slot");
     Node* buckets;  // src: GUESS (medium)
     Node* b;  // src: GUESS (medium)
     Node* freeNode;  // src: GUESS (medium) (node taken from free list at map+0xC)
@@ -41,8 +42,8 @@ extern "C" char sub_1403f3f40(clib::BSTScatterTableBody* map /* src: GUESS (medi
     Node* home;  // src: GUESS (medium)
     Node* prev;  // src: GUESS (medium)
     Node* q;  // src: GUESS (medium)
-    Opaque_1403f3f40_v20* v20;
-    Opaque_1403f3f40_v21* v21;
+    Opaque_1403f3f40_v20* endMarker;
+    Opaque_1403f3f40_v21* tailMarker;
     Node* oldNext;  // src: GUESS (medium)
     unsigned long long k;  // src: GUESS (medium)
     unsigned freeCount;  // src: GUESS (medium) (map+8, decremented on insert)
@@ -51,8 +52,8 @@ extern "C" char sub_1403f3f40(clib::BSTScatterTableBody* map /* src: GUESS (medi
     u64 idx;  // src: GUESS (medium)
     unsigned hashVal;  // src: GUESS (medium) (low 32 bits of CRC32 of key)
 
-    BSCRC32_CRC_8Bytes(&v25, *keyRef);
-    hashVal = (unsigned)(unsigned long long)v25;
+    BSCRC32_CRC_8Bytes(&hashPtr, *keyRef);
+    hashVal = (unsigned)(unsigned long long)hashPtr;
 
 top:
     buckets = (Node*)map->entries;
@@ -96,12 +97,12 @@ top:
             goto top;
         }
 
-        BSCRC32_CRC_8Bytes(&v23, b->key);
-        home = buckets + (v23 & (unsigned)(map->capacity - 1));
+        BSCRC32_CRC_8Bytes(&hashWord, b->key);
+        home = buckets + (hashWord & (unsigned)(map->capacity - 1));
         if (b == home) {
             oldNext = b->next;
             freeNode->key = *keyRef;
-            v25 = &freeNode->val;
+            hashPtr = &freeNode->val;
             BSFixedString_ctor_b1040(&freeNode->val, (void*)valueSrc);
             freeNode->next = oldNext;
             b->next = freeNode;
@@ -115,18 +116,18 @@ top:
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)b));
             freeNode->next = b->next;
             prev->next = freeNode;
-            v20 = (Opaque_1403f3f40_v20*)map->sentinel;
+            endMarker = (Opaque_1403f3f40_v20*)map->sentinel;
             b->key = *keyRef;
-            v24 = &b->val;
+            payloadSlot = &b->val;
             BSFixedString_ctor_b1040(&b->val, (void*)valueSrc);
-            b->next = (Node*)v20;
+            b->next = (Node*)endMarker;
         }
     } else {
-        v21 = (Opaque_1403f3f40_v21*)map->sentinel;
-        v24 = &b->val;
+        tailMarker = (Opaque_1403f3f40_v21*)map->sentinel;
+        payloadSlot = &b->val;
         b->key = k;
         BSFixedString_ctor_b1040(&b->val, (void*)valueSrc);
-        b->next = (Node*)v21;
+        b->next = (Node*)tailMarker;
         --map->free;
     }
     return 1;

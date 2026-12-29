@@ -73,15 +73,16 @@ struct VarSetVisitor {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
 // address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_1403664f0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* targetRef /* src: GUESS (medium) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* unusedArg /* src: GUESS (high) */, unsigned* offset /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_1403664f0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* targetRef /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* unusedArg /* src: GUESS (high) */, unsigned* offset /* src: GUESS (medium) */) {
     (void)unusedArg;
-    StrBuf64 b1;  // src: GUESS (low) parsed string buffer passed to the visitor
-    StrBuf64 b2;  // src: GUESS (low) parsed string buffer passed to the visitor
-    StrBuf64 b3;  // src: GUESS (low) parse-output buffer
+    StrBuf64 scratchStrA;  // src: GUESS (low) parsed string buffer passed to the visitor
+    StrBuf64 scratchStrB;  // src: GUESS (low) parsed string buffer passed to the visitor
+    StrBuf64 scratchStrC;  // src: GUESS (low) parse-output buffer
     char varName[512];  // src: GUESS (medium) variable name parsed from args
     char valBuf[512];  // src: GUESS (medium) value string parsed from args
 
-    bool parsed = Script_ParseParameters((char*)self, (char*)data, offset, targetRef, (long long)a4, script, (long long)ctx, varName, valBuf, &b1, &b2, &b3);  // src: GUESS (medium) parse result
+    bool parsed = Script_ParseParameters((char*)self, (char*)data, offset, targetRef, (long long)secondRef, script, (long long)ctx, varName, valBuf, &scratchStrA, &scratchStrB, &scratchStrC);  // src: GUESS (medium) parse result
     if (parsed && targetRef) {
         RefPtr ptr;
         IAnimationGraphManagerHolder* iface = (IAnimationGraphManagerHolder*)((long long)targetRef + 0x38);
@@ -99,7 +100,7 @@ extern "C" unsigned int sub_1403664f0(SCRIPT_PARAMETER* self /* src: GUESS (medi
                     "Data channel mapped to variable %s. Value not set.",
                     varName);
             } else {
-                VarSetVisitor vis(varName, valBuf, &b1, &b2);
+                VarSetVisitor vis(varName, valBuf, &scratchStrA, &scratchStrB);
                 BSAnimationGraphManager_SetAnimationVariable(ptr.p, &vis);
                 if (!vis.found) {
                     ConsoleLog_PrintLine(

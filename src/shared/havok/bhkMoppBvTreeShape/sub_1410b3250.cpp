@@ -34,23 +34,24 @@ static_assert(sizeof(Struct_1410b3250_ref) == 0x78, "Struct_1410b3250_ref layout
 }
 extern "C" long long sub_14108a330(bhkRefObject* a /* src: GUESS (low) */, void* b /* src: GUESS (low) */);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1410b3250(bhkRefObject* self /* src: GUESS (medium) */, Struct_14108a330* dest /* src: GUESS (low) */) {
     sub_14108a330(self, dest);
     // hkReferencedObject layout not available here; accessed by raw offset
     Struct_1410b3250_refObj* refObj = (Struct_1410b3250_refObj*)self->referencedObject;  // src: GUESS (medium)
-    long long field70;  // src: GUESS (medium)
+    long long auxValue;  // src: GUESS (medium)
     if (refObj)
-        field70 = refObj->unk70;
+        auxValue = refObj->unk70;
     else
-        field70 = 0;
-    dest->unk10 = field70;
+        auxValue = 0;
+    dest->unk10 = auxValue;
     Struct_1410b3250_ref* ref = (Struct_1410b3250_ref*)self->referencedObject;  // src: GUESS (medium)
     if (ref) {
-        Struct_1410b3250_denom70* field28 = (Struct_1410b3250_denom70*)ref->unk28;  // src: GUESS (medium)
-        if (field28) {
+        Struct_1410b3250_denom70* numeratorObj = (Struct_1410b3250_denom70*)ref->unk28;  // src: GUESS (medium)
+        if (numeratorObj) {
             Struct_1410b3250_denom70* denom70 = (Struct_1410b3250_denom70*)ref->unk70;  // src: GUESS (medium)
             if (denom70)
-                dest->unk18 = field28->unk10 / denom70->unk10;
+                dest->unk18 = numeratorObj->unk10 / denom70->unk10;
         }
     }
     return (long long)ref;

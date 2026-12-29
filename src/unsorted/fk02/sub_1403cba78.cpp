@@ -6,6 +6,6 @@
 
 struct TESNPC;
 
-extern "C" TESNPC* sub_1403cba78(BGSAttackDataForm* a1, char a2) {
-    return ((TESNPC*)((char*)a1 - 0x128))->DeletingDtor(a2);
+extern "C" TESNPC* sub_1403cba78(BGSAttackDataForm* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return ((TESNPC*)((char*)subobject - 0x128))->DeletingDtor(deleteFlags);
 }
