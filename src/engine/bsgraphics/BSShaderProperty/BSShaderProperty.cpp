@@ -233,7 +233,7 @@ struct Struct_1414e8390_entry {
 static_assert(sizeof(Struct_1414e8390_entry) == 0x10, "Struct_1414e8390_entry layout");
 }
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* hashOut, unsigned key);
-extern "C" long long BSTScatterTable_int_int_InsertOrAssign(void* map, unsigned* key, unsigned* value, unsigned* hash);
+extern "C" bool BSTScatterTable_int_int_InsertOrAssign(void* map, unsigned* key, unsigned* value, unsigned* hash);
 extern "C" unsigned char DAT_1420d6ce8;
 
 // sub_1414e72d0  name: BSShaderProperty::CopyMembers  // src: FO4_PDB (BSShaderProperty::CopyMembers, name bridge: our GUESS name, sim 0.71, call graph consistent)

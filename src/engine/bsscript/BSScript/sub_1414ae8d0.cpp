@@ -5,48 +5,62 @@
 #include "types/Struct_14124fc10.h"
 
 namespace {
-// Struct_1414ae8d0_page: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_1414ae8d0_page {
-    unsigned char _pad_0[0x1000];
-    unsigned long long unk1000;         // 1000
-    unsigned long long unk1008;         // 1008
-    unsigned long long unk1010;         // 1010
+// Struct_1414ae8d0_item: one string slot of 0x1010 bytes; src: SHAPE (access shapes of 1 function, class not known)
+struct Struct_1414ae8d0_item {
+    unsigned long long data[0x200];        // 0000
+    Struct_1414ae8d0_item* first;          // 1000, Reset points it at the item itself
+    Struct_1414ae8d0_item** firstLink;     // 1008, Reset points it at first
 };
-static_assert(sizeof(Struct_1414ae8d0_page) == 0x1018, "Struct_1414ae8d0_page layout");
+static_assert(sizeof(Struct_1414ae8d0_item) == 0x1010, "Struct_1414ae8d0_item layout");
+
+// Struct_1414ae8d0_block: a 0x1018-byte block holding one item, then the link to the next block; src: SHAPE (class not known)
+struct Struct_1414ae8d0_block {
+    Struct_1414ae8d0_item items[1];        // 0000
+    Struct_1414ae8d0_block* next;          // 1010
+};
+static_assert(sizeof(Struct_1414ae8d0_block) == 0x1018, "Struct_1414ae8d0_block layout");
+static_assert(offsetof(Struct_1414ae8d0_block, next) == 0x1010, "Struct_1414ae8d0_block next offset");
 }
 
 namespace {
-// Struct_1414ae8d0_currentPage: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414ae8d0_currentPage {
-    unsigned char _pad_0[0x1000];
-    unsigned long long unk1000;         // 1000
-    unsigned long long unk1008;         // 1008
-    unsigned long long unk1010;         // 1010
+// the list of blocks at +0x08 of the arena: first block, and where the next one is linked
+struct BlockList_1414ae8d0 {
+    Struct_1414ae8d0_block* head;
+    Struct_1414ae8d0_block** tailLink;
+    void Append(Struct_1414ae8d0_block* block) {
+        block->next = nullptr;
+        *tailLink = block;
+        tailLink = &block->next;
+    }
 };
-static_assert(sizeof(Struct_1414ae8d0_currentPage) == 0x1018, "Struct_1414ae8d0_currentPage layout");
+
+// item->Reset(): the item's first and firstLink point at the item itself
+void ResetItem_1414ae8d0(Struct_1414ae8d0_item* item) {
+    item->first = item;
+    item->firstLink = &item->first;
+}
 }
 extern "C" void* AllocateFromScrapHeap(void* arena, unsigned size);  // 140ce3f70
 
+// body: MUDCRAB (unmapped/support/BlockQueuebe4290.cpp)
 extern "C" unsigned long long* sub_1414ae8d0(Struct_14124fc10* arena /* src: GUESS (high) */) {
-    Struct_1414ae8d0_currentPage* currentPage = (Struct_1414ae8d0_currentPage*)arena->unk18;  // src: GUESS (medium) current page
-    Struct_1414ae8d0_page* page;  // src: GUESS (medium) page being returned
-    if (!currentPage || (page = (Struct_1414ae8d0_page*)(unsigned long long*)arena->unk28, (unsigned long long*)page == (unsigned long long*)&currentPage->unk1010)) {
-        page = (Struct_1414ae8d0_page*)(unsigned long long*)arena->unk20;  // reuse from free list when available
-        if (page)
-            *(unsigned long long*)&arena->unk20 = page->unk1010;
+    Struct_1414ae8d0_block* tail = (Struct_1414ae8d0_block*)arena->unk18;  // src: GUESS (medium) last block; its items end at +0x1010
+    if (!tail || (Struct_1414ae8d0_item*)arena->unk28 == tail->items + 1) {
+        Struct_1414ae8d0_block* block = (Struct_1414ae8d0_block*)arena->unk20;  // src: GUESS (medium) reuse an emptied block
+        if (block)
+            arena->unk20 = block->next;
         else
-            page = (Struct_1414ae8d0_page*)(unsigned long long*)AllocateFromScrapHeap(arena, 0x1018u);
-        page->unk1010 = 0;
-        *(unsigned long long*)arena->unk10 = (unsigned long long)page;
-        arena->unk10 = (unsigned long long*)page + 0x202;
-        bool headEmpty = arena->unk30 == nullptr;  // src: GUESS (medium) head marker was unset
-        arena->unk18 = page;
-        arena->unk28 = page;
-        if (headEmpty) arena->unk30 = page;
+            block = (Struct_1414ae8d0_block*)AllocateFromScrapHeap(arena, sizeof(Struct_1414ae8d0_block));
+        // link the block at the end of the block list
+        ((BlockList_1414ae8d0*)&arena->unk08)->Append(block);
+        arena->unk18 = block;
+        arena->unk28 = block->items;
+        if (!arena->unk30)
+            arena->unk30 = block->items;
     }
-    ++*(unsigned int*)&arena->unk38;  // live page count
-    arena->unk28 = (unsigned long long*)page + 0x202;
-    page->unk1000 = (unsigned long long)page;
-    page->unk1008 = (unsigned long long)((unsigned long long*)page + 0x200);
-    return (unsigned long long*)page;
+    Struct_1414ae8d0_item* item = (Struct_1414ae8d0_item*)arena->unk28;
+    ++arena->unk38;  // size
+    arena->unk28 = item + 1;
+    ResetItem_1414ae8d0(item);
+    return (unsigned long long*)item;
 }

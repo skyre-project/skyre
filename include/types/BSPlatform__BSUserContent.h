@@ -98,7 +98,7 @@ struct BSPlatform__BSUserContent {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSPlatform__BSUserContent* Destruct_140585a10(unsigned int flags); // sub_140585a10
     SKD_METHOD BSPlatform__BSUserContent* BSUserContent(); // sub_14125cd20
-    SKD_METHOD BSPlatform__BSUserContent* BSUserContentCollection(long long a2); // sub_14125cf40
+    __declspec(noinline) BSPlatform__BSUserContent* BSUserContentCollection(long long a2); // sub_14125cf40
     SKD_METHOD BSPlatform__BSUserContent* BSUserContent_14125cf90(char* src /* src: GUESS (medium) */); // sub_14125cf90
     SKD_METHOD BSPlatform__BSUserContent* BSUserContentCollection_14125d050(long long arg2 /* src: GUESS (low) */); // sub_14125d050
     SKD_METHOD BSPlatform__BSUserContent* BSUserContentCollection_14125d0a0(long long arg /* src: GUESS (low) */); // sub_14125d0a0

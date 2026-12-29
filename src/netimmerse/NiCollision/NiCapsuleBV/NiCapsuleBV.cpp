@@ -81,19 +81,21 @@ struct Obj {
 }
 
 // sub_140f38640  name: NiCapsuleBV::LoadBinary  // src: FO4_PDB (NiCapsuleBV::LoadBinary, vtable sim 0.83)
-long long NiCapsuleBV::LoadBinary(NiStream* niStream /* src: GUESS (medium) */) {
+// reads one 4-byte value from the binary stream and moves its position on by the bytes read
+static __forceinline void ReadValue_140f38640(NiBinaryStream* stream, char* value) {
+    int size = 4;  // src: GUESS (high) byte count passed by pointer to the read call
+    *(int*)&stream->_absoluteCurrentPos += ((int (*)(char*, char*, int, int*, int))(stream->_readFn))((char*)stream, value, 4, &size, 1);
+}
+
+// body: MUDCRAB (gamebryo/nimain/NiCapsuleBV_f38640.cpp)
+void NiCapsuleBV::LoadBinary(NiStream* niStream /* src: GUESS (medium) */) {
     SKD_FN(140f38640);
     NiBoundingVolume_LoadBinary();
     ReadNiPoint3((char*)&this->center, niStream);
     ReadNiPoint3((char*)&this->axisX, niStream);
-    NiBinaryStream* stream = niStream->iStr;  // src: GUESS (medium) iStr is the binary ((char*)stream) the reads go through
-    int size = 4;  // src: GUESS (high) byte count passed by pointer to the read call
-    int bytesRead = ((int (*)(char*, char*, int, int*, int))(stream->_readFn))((char*)stream, (char*)&this->extent, 4, &size, 1);  // src: GUESS (medium)
-    size = 4;
-    *(int*)&stream->_absoluteCurrentPos += bytesRead;
-    NiBinaryStream* stream2 = niStream->iStr;  // src: GUESS (medium) re-read of the same ((char*)stream) field
-    *(int*)&stream2->_absoluteCurrentPos += ((int (*)(char*, char*, int, int*, int))(stream2->_readFn))((char*)stream2, (char*)&this->capsuleRadius, 4, &size, 1);
-    return NiCapsuleBV_CalculateCapsule((char*)this);
+    ReadValue_140f38640(niStream->iStr, (char*)&this->extent);
+    ReadValue_140f38640(niStream->iStr, (char*)&this->capsuleRadius);
+    NiCapsuleBV_CalculateCapsule((char*)this);
 }
 
 // sub_140f386f0  name: NiCapsuleBV::SaveBinary  // src: FO4_PDB (NiCapsuleBV::SaveBinary, vtable sim 0.77)

@@ -90,7 +90,7 @@ struct CombatPathingRequestGeneric : public CombatPathingRequest {
     SKD_METHOD __int64 CopyTo_CombatPathingGoalPolicyFindHideCover(char* dst /* src: GUESS (medium) */); // sub_1408a51e0
     SKD_METHOD void SaveGame_CombatPathingGoalPolicyFindHideCover(void* stream /* src: GUESS (low) */); // sub_1408a5260
     SKD_METHOD void LoadGame_CombatPathingGoalPolicyFindHideCover(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408a52a0
-    SKD_METHOD CombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyFindHideCover(unsigned int flags /* src: GUESS (medium) */); // sub_1408a5310
+    __declspec(noinline) CombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyFindHideCover(unsigned int flags /* src: GUESS (medium) */); // sub_1408a5310
     SKD_METHOD unsigned int SetupSearch_CombatPathingGoalPolicyExitWater(void** host /* src: GUESS (medium) */); // sub_1408c00a0
     SKD_METHOD __int64 CopyTo(__int64 dst /* src: GUESS (medium) */);           // sub_1408c0150
     SKD_METHOD void SaveGame_CombatPathingGoalPolicyExitWater(long long context /* src: GUESS (low) */); // sub_1408c01c0
@@ -100,7 +100,7 @@ struct CombatPathingRequestGeneric : public CombatPathingRequest {
     SKD_METHOD __int64 CopyTo_CombatPathingGoalPolicyReturnToCombatArea(CombatPathingRequest* dst /* src: GUESS (low) */); // sub_1408c0a10
     SKD_METHOD long long SaveGame_CombatPathingGoalPolicyReturnToCombatArea(BGSSaveGameBuffer* out /* src: GUESS (medium) */); // sub_1408c0a70
     SKD_METHOD __int64 LoadGame_CombatPathingGoalPolicyReturnToCombatArea(BGSLoadGameBuffer* arg /* src: GUESS (low) */); // sub_1408c0ad0
-    SKD_METHOD CombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyReturnToCombatArea(unsigned int flags /* src: GUESS (medium) */); // sub_1408c0b10
+    __declspec(noinline) CombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyReturnToCombatArea(unsigned int flags /* src: GUESS (medium) */); // sub_1408c0b10
     SKD_METHOD unsigned int SetupSearch_CombatPathingGoalPolicySearchWander(void** obj /* src: GUESS (medium) */); // sub_1408ccc60
     SKD_METHOD __int64 CopyTo_CombatPathingGoalPolicySearchWander(CombatPathingRequest* dst /* src: GUESS (medium) */); // sub_1408ccd00
     SKD_METHOD long long SaveGame_CombatPathingGoalPolicySearchWander(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_1408ccd60

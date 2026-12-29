@@ -1405,42 +1405,49 @@ void AIProcess::ProcessFlee(Actor* apActor /* name src: FO4_PDB */) {
         apActor->EndInterruptPackage(0);
 }
 
+namespace {
+// sub_140562700 (13 bytes, not written as a function of its own elsewhere): clear the flag, then start the behaviour controller.
+__declspec(noinline) void CombatController_StopIgnoringCombat_140562700(char* obj) {
+    ((CombatController*)obj)->ignoringCombat = false;
+    CombatController_StartBehaviorController(obj, nullptr, nullptr, 0);
+}
+// Tests one flag bit of a package flag word.
+inline bool HasBit_1406eaa30(unsigned int flags, unsigned int bit) {
+    return (flags >> bit) & 1;
+}
+}
+
 // sub_1406eaa30  name: AIProcess::CalculateIgnoreCombatState  // src: FO4_PDB (AIProcess::CalculateIgnoreCombatState, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 0.4; callees same 0, other 0)
 // sub_1406eaa30: keep the flag at +0x139 in step with bit 20 of a form flag word -- the one at (+0x18 block)+0x24 when
 // +0x20 is set, else a3+0x20. Bit set and flag clear: set it and tail-call sub_1405626e0(a2->+0x160). Bit clear and flag
 // set: clear it and run the chunk at 0x140562700 on a2->+0x160 (byte +0x42 = 0, tail-jump to sub_140563850 with the
 // incoming rdx / r8 and r9 = the old flag byte still in their registers). Retail splits that chunk off, so asm2cpp
 // cannot translate this function; it ran as a trapping stub on the coc path.
+// body: MUDCRAB (skyrim/ai/ActorProcess_6eaa30.cpp)
 void AIProcess::UpdatePackageBit20Flag(Actor* actor /* src: GUESS (medium) */, TESPackage* package /* src: GUESS (medium) */) {
     SKD_FN(1406eaa30);
     if (!actor)
         return;
-    unsigned char flag = this->ignoringCombat;  // src: GUESS (medium) old state of the 0x139 flag byte
-    // Use the package block inside AIProcess when its package slot is set, else the caller's package.
-    Struct_1406eaa30_block* block = (Struct_1406eaa30_block*)(this->currentPackage.package ? (char*)&this->currentPackage : nullptr);  // src: GUESS (medium)
-    unsigned bits;  // src: GUESS (medium) package flag word
-    if (block)
-        bits = block->unk24;
+    const bool wasSet = this->ignoringCombat;  // src: GUESS (medium) old state of the 0x139 flag byte
+    // The running package decides; without one, the caller's package does.
+    Struct_1406eaa30_block* running = (Struct_1406eaa30_block*)(this->currentPackage.package ? (char*)&this->currentPackage : nullptr);  // src: GUESS (medium)
+    bool isSet = false;  // src: GUESS (medium)
+    if (running)
+        isSet = HasBit_1406eaa30(running->unk24, 0x14);
     else if (package)
-        bits = package->packData.packFlags;
-    else
-        bits = 0;
-    if ((bits >> 0x14) & 1) {
-        if (flag)
-            return;
-        this->ignoringCombat = true;
-        char* obj = (char*)actor->combatController;  // src: GUESS (medium)
-        if (obj)
-            sub_1405626e0(obj);
-    } else {
-        if (!flag)
-            return;
+        isSet = HasBit_1406eaa30(package->packData.packFlags, 0x14);
+    if (isSet) {
+        if (!wasSet) {
+            this->ignoringCombat = true;
+            char* obj = (char*)actor->combatController;  // src: GUESS (medium)
+            if (obj)
+                sub_1405626e0(obj);
+        }
+    } else if (wasSet) {
         this->ignoringCombat = false;
         char* obj = (char*)actor->combatController;  // src: GUESS (medium)
-        if (obj) {
-            ((CombatController*)obj)->ignoringCombat = false;
-            CombatController_StartBehaviorController(obj, (char*)actor, (char*)package, flag);
-        }
+        if (obj)
+            CombatController_StopIgnoringCombat_140562700(obj);
     }
 }
 

@@ -30,22 +30,54 @@ void BSAutoQueuedResourceCollection::Destruct_TESModelAndAnimationHandles() {
     }
 }
 
+namespace {
+struct QueueNow_140152470 {
+    void* load;
+    ~QueueNow_140152470() { QueuedFile_QueueMe(load); }
+};
+// the class body of the destructor: starts the queued load the object holds, if any
+struct QueuedLoadBody_140152470 {
+    void** slot;
+    ~QueuedLoadBody_140152470() {
+        if (*slot)
+            { QueueNow_140152470 now{*slot}; }
+    }
+};
+// the free of the object at the end of its deleting destructor, when bit 0 of the flags is set
+struct FreeBlock_140152470 {
+    BSAutoQueuedResourceCollection* self;
+    unsigned int flags;
+    ~FreeBlock_140152470() {
+        if (flags & 1)
+            operator_delete_sized(self, 0x20);
+    }
+};
+// the QueuedFilePtr member at +08: its destructor drops one reference, and the last one destroys the queued load
+struct QueuedFilePtr_140152470 {
+    void** slot;
+    ~QueuedFilePtr_140152470() noexcept(false) {
+        char* load = (char*)*slot;  // re-read of the member, after the body has run
+        if (load) {
+            // intrusive refcount at +8; the last reference runs the object's deleting destructor
+            if (_InterlockedExchangeAdd((volatile long*)(load + 8), -1) == 1)
+                ((PolymorphicObject*)load)->DeletingDtor(1);
+        }
+    }
+};
+}
+
 // sub_140152470  name: BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSAutoQueuedResourceCollection@VTESModelAndAnimationHandles@AnimationSystemUtils@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSAutoQueuedResourceCollection@VTESModelAndAnimationHandles@AnimationSystemUtils@@)
+// scalar deleting dtor: vptr set, the body starts the queued load, the member releases it, optional free.
+// body: MUDCRAB (bssystem/BSAutoQueuedResourceCollection_152470.cpp)
 BSAutoQueuedResourceCollection* BSAutoQueuedResourceCollection::DeletingDtor_TESModelAndAnimationHandles(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140152470);
     (*(void**)this) = BSAutoQueuedResourceCollection_AnimationSystemUtils_TESModelAndAnimationHandles_vftable;
-    char* member = (char*)((void**)this)[1];  // src: GUESS (medium) (held object released below)
-    if (member) {
-        QueuedFile_QueueMe(member);
-        char* refObj = (char*)((void**)this)[1];  // src: GUESS (medium) (re-read member before release)
-        if (refObj) {
-            // Interlocked decrement; the last reference destroys the object via vtbl slot 0.
-            if (_InterlockedExchangeAdd((volatile long*)(refObj + 8), -1) == 1)
-                ((PolymorphicObject*)refObj)->DeletingDtor(1);
-        }
+    {
+        // the free comes last (declared first); the class body starts the load, then the member releases its reference
+        FreeBlock_140152470 freeing{this, freeFlags};
+        QueuedFilePtr_140152470 queued{&this->queuedHandles};
+        QueuedLoadBody_140152470 body{&this->queuedHandles};
     }
-    if (freeFlags & 1)
-        operator_delete_sized(this, 0x20);
     return this;
 }
 
@@ -176,23 +208,52 @@ void BSAutoQueuedResourceCollection::Destruct_1401ec190() {
     }
 }
 
-// sub_1401ec2d0  name: BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles>::~BSAutoQueuedResourceCollection  // src: EXE (RTTI ?$BSAutoQueuedResourceCollection@VQueuedHandles@BSTextureDB; scalar deleting destructor slot 0 of vtbl_1417fafa0)
-// BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles> scalar deleting dtor: vtbl set, release +8 ref, optional free.
-BSAutoQueuedResourceCollection* BSAutoQueuedResourceCollection::DeletingDtor_1401ec2d0(unsigned int flags) {
-    SKD_FN(1401ec2d0);
-    (*(void**)this) = BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_vftable;
-    char* handles = (char*)this->queuedHandles;  // src: GUESS (medium) (queued handles object held at +8)
-    if (handles) {
-        QueuedFile_QueueMe(handles);
-        handles = (char*)this->queuedHandles;
-        if (handles) {
-            // drop one reference; the last release frees the object through its vtbl
-            if (_InterlockedExchangeAdd((volatile long*)(handles + 8), -1) == 1)
-                ((PolymorphicObject*)handles)->DeletingDtor(1);
+namespace {
+// the smart pointer to the queued handles held at +08: drops one reference when it goes out of scope
+struct QueueNow_1401ec2d0 {
+    void* load;
+    ~QueueNow_1401ec2d0() { QueuedFile_QueueMe(load); }
+};
+struct FreeBlock_1401ec2d0 {
+    void* self;
+    unsigned int flags;
+    ~FreeBlock_1401ec2d0() {
+        if (flags & 1)
+            operator_delete_sized(self, 0x20);
+    }
+};
+struct Held_1401ec2d0 {
+    void* vtbl;
+    char* load;
+};
+struct QueuedHandlesPtr_1401ec2d0 {
+    Held_1401ec2d0* self;
+    ~QueuedHandlesPtr_1401ec2d0() {
+        char* load = self->load;
+        if (load) {
+            // the last reference frees the object through its vtbl
+            if (_InterlockedExchangeAdd((volatile long*)(load + 8), -1) == 1)
+                ((PolymorphicObject*)load)->DeletingDtor(1);
         }
     }
-    if ((flags & 1) != 0)
-        operator_delete_sized(this, 0x20);
+};
+}
+
+// sub_1401ec2d0  name: BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles>::~BSAutoQueuedResourceCollection  // src: EXE (RTTI ?$BSAutoQueuedResourceCollection@VQueuedHandles@BSTextureDB; scalar deleting destructor slot 0 of vtbl_1417fafa0)
+// BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles> scalar deleting dtor: vtbl set, release +8 ref, optional free.
+// body: MUDCRAB (bssystem/BSAutoQueuedResourceCollection_152470.cpp)
+BSAutoQueuedResourceCollection* BSAutoQueuedResourceCollection::DeletingDtor_1401ec2d0(unsigned int flags) {
+    SKD_FN(1401ec2d0);
+    *(void**)this = BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_vftable;
+    {
+        // the free comes last (declared first); the class body starts the load, then the member releases its reference
+        FreeBlock_1401ec2d0 freeing{this, flags};
+        Held_1401ec2d0* held = (Held_1401ec2d0*)this;
+        if (held->load) {
+            QueuedHandlesPtr_1401ec2d0 queued{held};
+            { QueueNow_1401ec2d0 now{held->load}; }
+        }
+    }
     return this;
 }
 
@@ -221,22 +282,50 @@ __int64 BSAutoQueuedResourceCollection::Destruct_1404346e0() {
     return ret;  // src: GUESS (low)
 }
 
-// sub_140434940  name: BSAutoQueuedResourceCollection<BSFaceGenDB::TRI::QueuedHandles>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSAutoQueuedResourceCollection@VQueuedHandles@TRI@BSFaceGenDB@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSAutoQueuedResourceCollection@VQueuedHandles@TRI@BSFaceGenDB@@)
-BSAutoQueuedResourceCollection* BSAutoQueuedResourceCollection::DeletingDtor_140434940(unsigned int flags /* src: GUESS (medium) */) {
-    SKD_FN(140434940);
-    (*(void**)this) = BSAutoQueuedResourceCollection_BSFaceGenDB_TRI_QueuedHandles_vftable;
-    char* queue = (char*)((void**)this)[1];  // src: GUESS (medium)
-    if (queue) {
-        QueuedFile_QueueMe(queue);
-        char* queueRef = (char*)((void**)this)[1];  // src: GUESS (medium)
-        if (queueRef) {
-            // Last reference released: run the object's deleting destructor.
-            if (_InterlockedExchangeAdd((volatile long*)(queueRef + 8), -1) == 1)
-                ((PolymorphicObject*)queueRef)->DeletingDtor(1);
+namespace {
+// the smart pointer to the queued handles held at +08: drops one reference when it goes out of scope
+struct QueueNow_140434940 {
+    void* load;
+    ~QueueNow_140434940() { QueuedFile_QueueMe(load); }
+};
+struct FreeBlock_140434940 {
+    void* self;
+    unsigned int flags;
+    ~FreeBlock_140434940() {
+        if (flags & 1)
+            operator_delete_sized(self, 0x20);
+    }
+};
+struct Held_140434940 {
+    void* vtbl;
+    char* load;
+};
+struct QueuedHandlesPtr_140434940 {
+    Held_140434940* self;
+    ~QueuedHandlesPtr_140434940() {
+        char* load = self->load;
+        if (load) {
+            // the last reference frees the object through its vtbl
+            if (_InterlockedExchangeAdd((volatile long*)(load + 8), -1) == 1)
+                ((PolymorphicObject*)load)->DeletingDtor(1);
         }
     }
-    // Bit 0 requests freeing the object itself.
-    if ((flags & 1) != 0)
-        operator_delete_sized(this, 0x20);
+};
+}
+
+// sub_140434940  name: BSAutoQueuedResourceCollection<BSFaceGenDB::TRI::QueuedHandles>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSAutoQueuedResourceCollection@VQueuedHandles@TRI@BSFaceGenDB@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSAutoQueuedResourceCollection@VQueuedHandles@TRI@BSFaceGenDB@@)
+// body: MUDCRAB (bssystem/BSAutoQueuedResourceCollection_152470.cpp)
+BSAutoQueuedResourceCollection* BSAutoQueuedResourceCollection::DeletingDtor_140434940(unsigned int flags /* src: GUESS (medium) */) {
+    SKD_FN(140434940);
+    *(void**)this = BSAutoQueuedResourceCollection_BSFaceGenDB_TRI_QueuedHandles_vftable;
+    {
+        // the free comes last (declared first); the class body starts the load, then the member releases its reference
+        FreeBlock_140434940 freeing{this, flags};
+        Held_140434940* held = (Held_140434940*)this;
+        if (held->load) {
+            QueuedHandlesPtr_140434940 queued{held};
+            { QueueNow_140434940 now{held->load}; }
+        }
+    }
     return this;
 }

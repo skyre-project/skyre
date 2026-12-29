@@ -7,50 +7,6 @@
 #include "skd_ints.h"
 
 namespace {
-// Struct_Holder_cap_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_Holder_cap_el {
-    unsigned char unk00[0x18];  // 00
-};
-}
-
-namespace {
-// Struct_140313d40_home: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140313d40_home {
-    unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-};
-static_assert(sizeof(Struct_140313d40_home) == 0x18, "Struct_140313d40_home layout");
-}
-
-namespace {
-// Struct_140313d40_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140313d40_c {
-    unsigned char _pad_0[0x10];
-    long long unk10;  // 10
-};
-static_assert(sizeof(Struct_140313d40_c) == 0x18, "Struct_140313d40_c layout");
-}
-
-namespace {
-// Struct_140313d40_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140313d40_i {
-    unsigned char _pad_0[0x10];
-    long long unk10;  // 10
-};
-static_assert(sizeof(Struct_140313d40_i) == 0x18, "Struct_140313d40_i layout");
-}
-
-namespace {
-// Struct_140313d40_realHome: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140313d40_realHome {
-    unsigned char _pad_0[0x10];
-    long long unk10;  // 10
-};
-static_assert(sizeof(Struct_140313d40_realHome) == 0x18, "Struct_140313d40_realHome layout");
-}
-
-namespace {
 struct Struct_140313d40_e;
 }
 
@@ -68,74 +24,83 @@ static_assert(sizeof(Struct_140313d40_e) == 0x18, "Struct_140313d40_e layout");
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned key);  // 140ce2570
 extern "C" void BSTScatterTable_Rehash_14d70(void* map);  // 140314d70
 
-extern "C" char sub_140313d40(clib::BSTScatterTableBody* map /* src: GUESS (high) */, unsigned* key /* src: GUESS (high) */, s64* val /* src: GUESS (high) */) {
-    unsigned keyHashOut;  // src: GUESS (high) out-param of sub_140ce2570
-    unsigned homeHashOut;  // src: GUESS (high) out-param of sub_140ce2570
-    BSCRC32_CRC_4Bytes(&keyHashOut, *key);
-    unsigned keyHash = keyHashOut;  // src: GUESS (medium) hash of the key
-    char* base;  // src: GUESS (medium) entry table at map+0x20
+// writes key, value and link into one entry of the scatter table
+namespace {
+void SetEntry_140313d40(Struct_140313d40_e* slot, const unsigned int& key, const s64& value, Struct_140313d40_e* next) {
+    slot->unk00 = key;
+    slot->unk08 = value;
+    slot->unk10 = next;
+}
+
+// scans backwards from the cursor for an entry whose link is empty; null when none is free
+Struct_140313d40_e* GetNewEntry_140313d40(clib::BSTScatterTableBody* map, Struct_140313d40_e* table) {
+    Struct_140313d40_e* result = 0;
+    unsigned int available = map->free;
+    if (available != 0) {
+        const unsigned int mask = map->capacity - 1;
+        do {
+            map->good = (map->good - 1) & mask;
+            Struct_140313d40_e* candidate = &table[map->good];
+            if (candidate->unk10 == 0)
+                result = candidate;
+        } while (result == 0);
+        map->free = available - 1;
+    }
+    return result;
+}
+}
+
+namespace {
+// CRC32 of a key; the object itself is the hash slot, filled by the constructor
+struct KeyHash_140313d40 {
+    unsigned int hashValue;
+    explicit KeyHash_140313d40(const unsigned int& key) { BSCRC32_CRC_4Bytes(&hashValue, key); }
+};
+}
+
+// body: MUDCRAB (unmapped/support/Function_313d40.cpp)
+extern "C" bool sub_140313d40(clib::BSTScatterTableBody* map /* src: GUESS (high) */, unsigned* key /* src: GUESS (high) */, s64* val /* src: GUESS (high) */, bool*) {
+    KeyHash_140313d40 crc(*key);  // src: GUESS (medium) hash of the key
+    const unsigned keyHash = crc.hashValue;  // copied out once, so it stays in a register across the loop
     for (;;) {
-        base = (char*)map->entries;
-        if (base)
-            break;
-    grow:
+        Struct_140313d40_e* table = (Struct_140313d40_e*)map->entries;
+        if (table) {
+            Struct_140313d40_e* bucket = &table[keyHash & (map->capacity - 1)];  // src: GUESS (medium) home bucket of key
+            if (!bucket->unk10) {
+                SetEntry_140313d40(bucket, *key, *val, (Struct_140313d40_e*)map->sentinel);
+                --map->free;
+                return 1;
+            }
+
+            Struct_140313d40_e* cursor = bucket;
+            do {
+                if (cursor->unk00 == *key) {
+                    cursor->unk08 = *val;
+                    return 1;
+                }
+                cursor = cursor->unk10;
+            } while (cursor != (Struct_140313d40_e*)map->sentinel);
+
+            Struct_140313d40_e* freeSlot = GetNewEntry_140313d40(map, table);
+            if (freeSlot) {
+                KeyHash_140313d40 bucketHash(bucket->unk00);  // src: GUESS (medium) hash of the colliding entry's key
+                Struct_140313d40_e* home = &table[bucketHash.hashValue & (map->capacity - 1)];
+                if (bucket == home) {
+                    SetEntry_140313d40(freeSlot, *key, *val, bucket->unk10);
+                    bucket->unk10 = freeSlot;
+                } else {
+                    // colliding entry is out of its home bucket: move it to the free slot
+                    Struct_140313d40_e* prev = home;
+                    while (prev->unk10 != bucket)
+                        prev = prev->unk10;
+                    *freeSlot = *bucket;
+                    prev->unk10 = freeSlot;
+                    SetEntry_140313d40(bucket, *key, *val, (Struct_140313d40_e*)map->sentinel);
+                }
+                return 1;
+            }
+        }
         // no table or no free slot: rehash, then retry the lookup
         BSTScatterTable_Rehash_14d70(map);
     }
-    unsigned mask = map->capacity - 1;  // src: GUESS (medium) bucket index mask
-    Struct_140313d40_home* home = (Struct_140313d40_home*)&((Struct_Holder_cap_el*)base)[(keyHash & mask)];  // src: GUESS (medium) home bucket of key
-    if (home->unk10) {
-        Struct_140313d40_e* e = (Struct_140313d40_e*)&((Struct_Holder_cap_el*)base)[(keyHash & (map->capacity - 1))];  // src: GUESS (medium) chain walker
-        do {
-            if (e->unk00 == *key) {
-                e->unk08 = *val;
-                return 1;
-            }
-            e = e->unk10;
-        } while ((char*)e != (char*)map->sentinel);
-        int freeCount = map->free;  // src: GUESS (medium) free slot count
-        Struct_140313d40_home* slot = 0;  // src: GUESS (medium) free slot for insertion
-        if (!freeCount)
-            goto grow;
-        unsigned cur = map->good;  // src: GUESS (medium) free cursor
-        // scan backwards from the cursor for an empty bucket
-        do {
-            cur = mask & (cur - 1);
-            map->good = cur;
-            Struct_140313d40_c* c = (Struct_140313d40_c*)&((Struct_Holder_cap_el*)base)[cur];  // src: GUESS (low) candidate free entry
-            if (c->unk10)
-                c = (Struct_140313d40_c*)slot;
-            slot = (Struct_140313d40_home*)c;
-        } while (!slot);
-        map->free = freeCount - 1;
-        BSCRC32_CRC_4Bytes(&homeHashOut, *(unsigned*)home);
-        Struct_140313d40_realHome* realHome = (Struct_140313d40_realHome*)&((Struct_Holder_cap_el*)base)[(homeHashOut & (map->capacity - 1))];  // src: GUESS (medium) true home bucket of colliding entry
-        if ((char*)home == (char*)realHome) {
-            long long nxt = home->unk10;  // src: GUESS (medium) chain link to keep
-            *(unsigned*)slot = *key;
-            slot->unk08 = *val;
-            slot->unk10 = nxt;
-            home->unk10 = (long long)slot;
-        } else {
-            // colliding entry is out of its home bucket: move it to the free slot
-            Struct_140313d40_i* i = (Struct_140313d40_i*)realHome->unk10;  // src: GUESS (low) chain iterator
-            for (; (char*)i != (char*)home; i = (Struct_140313d40_i*)i->unk10)
-                realHome = (Struct_140313d40_realHome*)i;
-            ((long long*)slot)[0] = ((long long*)home)[0];
-            slot->unk08 = home->unk08;
-            slot->unk10 = home->unk10;
-            realHome->unk10 = (long long)slot;
-            long long sent = (long long)map->sentinel;  // src: GUESS (medium) end sentinel
-            *(unsigned*)home = *key;
-            home->unk08 = *val;
-            home->unk10 = sent;
-        }
-    } else {
-        long long sent = (long long)map->sentinel;  // src: GUESS (medium) end sentinel
-        *(unsigned*)home = *key;
-        home->unk08 = *val;
-        home->unk10 = sent;
-        --*(int*)&map->free;
-    }
-    return 1;
 }

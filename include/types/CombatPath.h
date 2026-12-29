@@ -65,7 +65,7 @@ struct CombatPath : public CombatObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CombatPath* DeletingDtor(unsigned int a2);       // sub_14085e100
     SKD_METHOD CombatPath* Construct(Actor* src /* src: GUESS (medium) (source actor passed to CombatPath ctor) */);           // sub_1408d8ba0
-    SKD_METHOD void Destruct(void* lockCtx /* src: GUESS (low) */, void* lockArg3 /* src: GUESS (low) */, void* lockArg4 /* src: GUESS (low) */);           // sub_1408d8c20
+    __declspec(noinline) void Destruct(void* lockCtx /* src: GUESS (low) */, void* lockArg3 /* src: GUESS (low) */, void* lockArg4 /* src: GUESS (low) */);           // sub_1408d8c20
     SKD_METHOD void Queue();                            // sub_1408d8fd0
     SKD_METHOD void Start();                            // sub_1408d9000
     SKD_METHOD long long AddPathRecord(unsigned* record /* src: GUESS (medium) */); // sub_1408d9320

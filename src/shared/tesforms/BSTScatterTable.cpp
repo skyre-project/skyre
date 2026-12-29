@@ -76,6 +76,18 @@ struct Entry {
     void* next;
 };
 
+// Process allocator for the entry storage: runs its one-time setup first, then hands out the instance.
+inline MemoryManager& AllocatorInstance_140854890() {
+    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Instance_cbuffer;
+}
+
+// Frees the entry storage through the process allocator.
+inline void FreeEntries_140854890(void* p) {
+    AllocatorInstance_140854890().Deallocate(p, false);
+}
+
 struct Table {
     uint32_t pad0;
     uint32_t size;
@@ -86,24 +98,19 @@ struct Table {
     Entry* entries;
 
     ~Table() noexcept {
-        Entry* p = entries;
-        if (p) {
-            uint32_t n = size;
-            if (n) {
-                do {
-                    --n;
-                    if (p->next) {
-                        uint32_t k = p->key;
-                        EmptyFunction_54ca0(&k, &p->val);
-                        p->next = nullptr;
-                    }
-                    ++p;
-                } while (n);
-                p = entries;
+        Entry* table = entries;
+        if (table) {
+            uint32_t remaining = size;
+            while (remaining != 0) {
+                --remaining;
+                if (table->next) {
+                    uint32_t key = table->key;
+                    EmptyFunction_54ca0(&key, &table->val);
+                    table->next = nullptr;
+                }
+                ++table;
             }
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            FreeEntries_140854890(entries);
             *(uint64_t*)&size = 0;
             entries = nullptr;
             freeOffset = 0;
@@ -217,7 +224,8 @@ void* BSTScatterTable::Construct_140626c70() {
 
 // sub_140854890  name: BSTScatterTable::~BSTScatterTable  // src: GUESS (confidence: medium) (wrapper calls table dtor; frees entries array via MemoryManager::Deallocate, zeroes size and freeOff)
 // sub_140854890: BSTScatterTable clear/deallocate for 24-byte entries
-void BSTScatterTable::Destruct_140854890() {
+// body: MUDCRAB (unmapped/support/Function_854890.cpp)
+void BSTScatterTable::Destruct_140854890() noexcept {
     SKD_FN(140854890);
     Table* self = (Table*)this;
     self->Table::~Table();

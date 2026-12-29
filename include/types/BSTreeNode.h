@@ -148,7 +148,7 @@ struct BSTreeNode : public BSLeafAnimNode {
     SKD_METHOD void Destruct();                         // sub_1414e9310
     SKD_METHOD void OnVisible(BSCullingProcess* context /* src: GUESS (low) */, unsigned long long arg3 /* src: GUESS (low) */);           // sub_1414e93d0
     SKD_METHOD void ProcessClone(NiCloningProcess* arCloneData /* name src: FO4_PDB */);    // sub_1414e9670
-    SKD_METHOD BSTreeNode* DeletingDtor(unsigned int flag);       // sub_1414e9d20
+    SKD_METHOD BSTreeNode* DeletingDtor(unsigned int flag) noexcept;       // sub_1414e9d20
     SKD_METHOD unsigned int CopyMembers(char* pDest /* name src: FO4_PDB */, long long arCloneData /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_1414e8c40
     static SKD_METHOD BSTreeNode* CreateObject();       // sub_1414e9090
     SKD_METHOD void KillSkinnedTreeData();              // sub_1414e9450

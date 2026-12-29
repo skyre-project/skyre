@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_140614cf0_self) == 0x68, "Struct_140614cf0_self layo
 extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" bool TESDataHandler_IsFormIDCreated(void*, int);  // 1401c3680
 extern "C" void BSCRC32_CRC_4Bytes(unsigned int* out, int key);  // 140ce2570
-extern "C" unsigned int BSTScatterTable_int_int_InsertOrAssign(void*, void*, void*, void*);  // 140293160
+extern "C" bool BSTScatterTable_int_int_InsertOrAssign(void*, void*, void*, void*);  // 140293160
 
 extern "C" int sub_140614cf0(FormIdNumericIndex* self, int key /* src: GUESS (high) lookup key */) {
     int key_l = key;  // src: GUESS (low) local copy of key kept for the map insert

@@ -112,7 +112,7 @@ struct bhkCollisionBox : public bhkSimpleShapePhantom {
     unsigned char _pad_39[0x7];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkCollisionBox* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141069a10
+    SKD_METHOD bhkCollisionBox* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_141069a10
     SKD_METHOD void InitCharController(char* outFlags /* src: GUESS (low) */, char* controller /* src: GUESS (medium) */); // sub_1410c92d0
     SKD_METHOD char MoveToWorldAndNotify(bhkWorld* obj /* src: GUESS (high) */); // sub_1410c9ae0
 };

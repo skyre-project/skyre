@@ -158,13 +158,23 @@ void* StructArrayImplementation__Object::SetValueForKey(Opaque_140c5f6c0_value* 
     return value;  // src: GUESS (low)
 }
 
+
+namespace {
+// one 16-byte entry of the impl's member table; the object pointer sits at +8
+struct MemberEntry_140c5f730 {
+    uint64_t unk00;
+    char* object;
+};
+}
+
 // sub_140c5f730  name: StructArrayImplementation::Object::asInt64  // src: LE_MAP (?asInt64@Object@StructArrayImplementation@@UAE_JPBD@Z, matched by vtable slot 0x1b of StructArrayImplementation::Object)
 // sub_140c5f730: forwards to vtable slot 0x98 of the entry selected by sub_140c5ec50, passing this->+0x18 (u32).
+// body: MUDCRAB (unmapped/support/StructArrayImplementation__Object_c5f730.cpp)
 long long StructArrayImplementation__Object::GetValueForKey(void* key /* src: GUESS (low) */) {
     SKD_FN(140c5f730);
-    int idx = this->impl->_findOrAdd(key);  // src: GUESS (medium) entry index from FindKeyIndex
-    char* tbl = (char*)this->impl->memberDataData;  // src: GUESS (medium) entry table pointer
-    char* obj = *(char**)(tbl + (long long)idx * 16 + 8);  // src: GUESS (medium) entry's object
+    const long long slot = (int)this->impl->_findOrAdd(key);  // src: GUESS (medium) entry index, 32 bits of the lookup
+    MemberEntry_140c5f730* entries = (MemberEntry_140c5f730*)this->impl->memberDataData;  // src: GUESS (medium) entry table
+    char* obj = entries[slot].object;  // src: GUESS (medium) entry's object
     unsigned int arg = this->index;  // src: GUESS (medium) passed as u32 to the slot
     return (*(long long (**)(void*, unsigned int))(*(char**)obj + 0x98))(obj, arg);
 }

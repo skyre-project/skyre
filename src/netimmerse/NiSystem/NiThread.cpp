@@ -8,9 +8,9 @@ struct Opaque_140eafe50_handle;
 struct Opaque_140eb0010_threadHandle;
 extern "C" DWORD NiThread_RunProcedure(LPVOID);  // 140eaffe0
 extern "C" __declspec(dllimport) int __stdcall SetThreadPriority(void*, int);
-extern "C" void crt_NiFree(const char* a);  // 140eaca30
+extern "C" void crt_NiFree(const char* a) throw(...);  // 140eaca30
 extern "C" char DAT_141a41728[];
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 
 // sub_140eaed80  name: NiThread::Create  // src: GUESS (confidence: medium) (checks ctx+0x18 callback, CreateThread with CREATE_SUSPENDED 4, stores handle, sets state fields)
 // sub_140eaed80: validate ctx+0x18, CreateThread(ctx) suspended-start helper; store handle at +0x30, state +0x20=3/+0x24=1 on success.
@@ -89,19 +89,33 @@ unsigned int NiThread::RunProcedure() {
     return this->returnValue;
 }
 
+namespace {
+// NiThread teardown run by the deleting destructor: the vtable is set on entry, the thread is joined and its handles are released on exit.
+struct Teardown_140eb0010 {
+    NiThread* self;
+    explicit Teardown_140eb0010(NiThread* thread) : self(thread) { (*(void**)self) = NiThread_vftable; }
+    ~Teardown_140eb0010() {
+        self->Join();
+        self->pkProcedure = nullptr;
+        // thread handle is owned by this object; close it if it was created
+        Opaque_140eb0010_threadHandle* threadHandle = (Opaque_140eb0010_threadHandle*)(self->thread);  // src: GUESS (medium)
+        if (threadHandle)
+            CloseHandle(threadHandle);
+        self->thread = nullptr;
+        self->threadID = 0;
+        crt_NiFree((char*)self->pcName);
+    }
+};
+}
+
 // sub_140eb0010  name: NiThread::~NiThread  // src: GUESS (confidence: medium) (resets vtable, closes thread handle, frees name, optional delete)
-NiThread* NiThread::DeletingDtor(unsigned int deleteFlags /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/Objeb0010.cpp)
+NiThread* NiThread::DeletingDtor(unsigned int deleteFlags /* src: GUESS (low) */) noexcept {
     SKD_FN(140eb0010);
-    (*(void**)this) = NiThread_vftable;
-    this->Join();
-    this->pkProcedure = nullptr;
-    // thread handle is owned by this object; close it if it was created
-    Opaque_140eb0010_threadHandle* threadHandle = (Opaque_140eb0010_threadHandle*)(this->thread);  // src: GUESS (medium)
-    if (threadHandle)
-        CloseHandle(threadHandle);
-    this->thread = nullptr;
-    this->threadID = 0;
-    crt_NiFree((char*)this->pcName);
+    {
+        // the teardown runs first; the block is released only after it
+        Teardown_140eb0010 teardown(this);
+    }
     if (deleteFlags & 1)
         operator_delete_sized(this, 0x40);
     return this;

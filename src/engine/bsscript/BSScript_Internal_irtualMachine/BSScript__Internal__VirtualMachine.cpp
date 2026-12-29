@@ -1816,7 +1816,7 @@ extern "C" bool BSScript_Internal_VirtualMachine_LoadQueuedUnbindArray(char* a1,
 extern "C" bool BSScript_Internal_VirtualMachine_LoadSuspendQueue(char* a1, BSMemStorage* a2, void* a3, char* a4, bool* a5);  // 1414c1fe0
 extern "C" void sub_1414c2a20(void* a1, void* a2, bool a3);
 extern "C" int ReadUInt32Endian_c50d0(BSMemStorage* a1, unsigned int* a2);  // 1414c50d0
-extern "C" void* BSScrapArray_Clear_c6a10(char* a1);  // 1414c6a10
+extern "C" void BSScrapArray_Clear_c6a10(char* a1);  // 1414c6a10
 extern "C" void sub_1414c6f20(char* a1);
 namespace {
 

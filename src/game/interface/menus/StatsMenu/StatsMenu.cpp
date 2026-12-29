@@ -1565,7 +1565,7 @@ __forceinline void push(char* arr /* src: GUESS (medium) (BSTArray base at self+
 }
 extern "C" void NiQuaternion_FromRotation(float* q, const float* m);  // 140ef9250
 extern "C" void* NiQuaternion_Conjugate(void* a, void* b);  // 140ef8b10
-extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
+extern "C" void crt_global_delete(void* block, unsigned int size) throw(...);  // 141177a80
 namespace {
 // Struct_1409790a0_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409790a0_candidate {
@@ -2875,23 +2875,41 @@ void StatsMenu::StartCameraAnimating(Opaque_140980280_a2* a2, unsigned int* blen
     this->InterpolateCamera(0.0f);  // retail: xorps xmm1, xmm1; jmp
 }
 
+namespace {
+// the menu's teardown: runs Destruct when the scope ends
+struct StatsMenuTeardown140983800 {
+    StatsMenu* menu;
+    ~StatsMenuTeardown140983800() { menu->Destruct(); }
+};
+struct StatsMenuGlobalFree140983800 {
+    StatsMenu* block;
+    ~StatsMenuGlobalFree140983800() { crt_global_delete(block, 0x328); }
+};
+// releases the block through the global Scaleform heap when the scope ends
+struct StatsMenuHeapFree140983800 {
+    StatsMenu* block;
+    ~StatsMenuHeapFree140983800() {
+        GMemoryHeap* obj = GMemory_pGlobalHeap;  // src: GUESS (low)
+        obj->vtbl->Free(obj, block);
+    }
+};
+}
+
 // sub_140983800  name: StatsMenu::~StatsMenu  // src: COMMONLIB (vtable slot 0x0: ~StatsMenu() override)
 // Conditional post-init dispatch on flag bits of flags; returns self.
+// body: MUDCRAB (unmapped/support/Obj983800.cpp)
 StatsMenu* StatsMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140983800);
-    try {
-        this->Destruct();
-        // bit 0 gates the block; bit 2 picks between the global-object call and the fixed-slot call
-        if (flags & 1) {
-            if (!(flags & 4)) {
-                GMemoryHeap* obj = GMemory_pGlobalHeap;  // src: GUESS (low)
-                obj->vtbl->Free(obj, this);
-            } else {
-                crt_global_delete(this, 0x328);
-            }
+    {
+        StatsMenuTeardown140983800 teardown{this};
+    }
+    // bit 0 gates the block; bit 2 picks between the global-object call and the fixed-slot call
+    if (flags & 1) {
+        if (!(flags & 4)) {
+            StatsMenuHeapFree140983800 release{this};
+        } else {
+            StatsMenuGlobalFree140983800 release{this};
         }
-    } catch (...) {
-        throw;
     }
     return this;
 }

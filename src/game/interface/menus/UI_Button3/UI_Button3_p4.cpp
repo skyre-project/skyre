@@ -7,7 +7,6 @@
 #include "global_names.h"  // global names
 #include <cstdint>
 #include <cstddef>
-#include <xmmintrin.h>
 
 namespace {
 // Struct_1415f16e0_image3: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -67,20 +66,34 @@ struct Struct_1415f1470_colorBlock {
     float channel1;                     // A0  // src: GUESS (confidence: medium) (byte 2 of the packed colour)
     float channel2;                     // A4  // src: GUESS (confidence: medium) (byte 1 of the packed colour)
     float channel3;                     // A8  // src: GUESS (confidence: medium) (byte 0 of the packed colour)
+    // Unpacks a colour stored as red, green, blue and alpha from the highest byte down.
+    void SetColour(unsigned int packed) {
+        const unsigned char packedRed = (unsigned char)(packed >> 24);
+        const unsigned char packedGreen = (unsigned char)(packed >> 16);
+        const unsigned char packedBlue = (unsigned char)(packed >> 8);
+        const unsigned char packedAlpha = (unsigned char)packed;
+        channel0 = ToUnit(packedRed);
+        channel1 = ToUnit(packedGreen);
+        channel2 = ToUnit(packedBlue);
+        channel3 = ToUnit(packedAlpha);
+    }
+    // Maps a byte to the range from zero to one.
+    static float ToUnit(unsigned char byteValue) {
+        float value = byteValue / 255.0f;
+        if (value < 0.0f) {
+            value = 0.0f;
+        }
+        if (value > 1.0f) {
+            value = 1.0f;  // src: GUESS (confidence: high) (1.0, upper clamp)
+        }
+        return value;
+    }
 };
 static_assert(sizeof(Struct_1415f1470_colorBlock) == 0xAC, "Struct_1415f1470_colorBlock layout");
 }
 extern "C" float DAT_141b5bdc8;  // src: GUESS (confidence: high) (1/255, byte to unit scale)
 extern "C" float DAT_141b5be28;
-// src: GUESS (confidence: high) (1.0, upper clamp)
-namespace {
-// Scales one byte to 0..1 and clamps it to that range, as the original's max/min pair does.
-__forceinline float ByteToUnit(unsigned int byteValue) {
-    const float scaled = (float)byteValue * kFloat_0p003921569;
-    const __m128 clampedLow = _mm_max_ss(_mm_set_ss(scaled), _mm_setzero_ps());
-    return _mm_cvtss_f32(_mm_min_ss(clampedLow, _mm_set_ss(kFloat_1_copy10)));
-}
-}
+
 
 // sub_1415f13a0  name: PointInBox::TestPoint  // src: GUESS (confidence: low) (box-hit test that stores self and +0x50 on success)
 // Point-in-box test on self (flags at +8..+10, bounds at +0x10..+0x18); on hit stores self and +0x50 into out and returns 1.
@@ -211,13 +224,9 @@ void UI_Button3::sub_1415f1880(float centerX /* src: GUESS (medium) */, float ce
 
 // sub_1415f1470  name: UI_Button3::SetFromRgba  // src: GUESS (confidence: medium) (the four float colour channels at 0x9C..0xA8 of the object's colour block, filled from a packed 32-bit colour; callers pass ARGB-style values)
 // sub_1415f1470: unpacks a packed 32-bit colour into four float channels (each byte scaled to 0..1, clamped) in the colour block the object points to at +0x70, and returns the low byte.
-unsigned int UI_Button3::SetFromRgba(unsigned int color /* src: GUESS (high) */) {
+// body: MUDCRAB (skyrim/interface/UI_Label15f1470.cpp)
+void UI_Button3::SetFromRgba(unsigned int color /* src: GUESS (high) */) {
     SKD_FN(1415f1470);
-    void* self /* src: GUESS (high) */ = (void*)this;
-    Struct_1415f1470_colorBlock* block = (Struct_1415f1470_colorBlock*)((Struct_1415f1470_owner*)self)->colorBlock;
-    block->channel0 = ByteToUnit(color >> 24);
-    block->channel1 = ByteToUnit((color >> 16) & 0xFF);
-    block->channel2 = ByteToUnit((color >> 8) & 0xFF);
-    block->channel3 = ByteToUnit(color & 0xFF);
-    return color & 0xFF;
+    Struct_1415f1470_colorBlock* block = (Struct_1415f1470_colorBlock*)((Struct_1415f1470_owner*)this)->colorBlock;
+    block->SetColour(color);
 }

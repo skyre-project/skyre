@@ -15,71 +15,84 @@ struct Entry {
     unsigned value;
     Entry* next;
 };
+
+// CRC32 of one key; the hash is hashValue
+struct CrcHash_14061abb0 {
+    unsigned hashValue;
+    explicit CrcHash_14061abb0(const unsigned& key) {
+        BSCRC32_CRC_4Bytes(&hashValue, key);
+    }
+};
+
+// writes one slot of the scatter table
+void SetEntry_14061abb0(Entry* slot, const unsigned& key, const unsigned& value, Entry* next) {
+    slot->key = key;
+    slot->value = value;
+    slot->next = next;
 }
 
-extern "C" bool sub_14061abb0(clib::BSTScatterTableBody* table /* src: GUESS (medium) */, unsigned* key /* src: GUESS (medium) */, unsigned* value /* src: GUESS (medium) */) {
-    unsigned hash;  // src: GUESS (medium) -- hash of *key
-    BSCRC32_CRC_4Bytes(&hash, *key);
+// claims a free slot: the cursor walks down from the last claimed slot; null when none is free
+Entry* GetNewEntry_14061abb0(clib::BSTScatterTableBody* table) {
+    Entry* result = 0;
+    const unsigned available = table->free;
+    if (available != 0) {
+        const unsigned mask = table->capacity - 1;
+        Entry* buckets = (Entry*)table->entries;
+        do {
+            table->good = (table->good - 1) & mask;
+            Entry* candidate = buckets + table->good;
+            if (!candidate->next)
+                result = candidate;
+        } while (!result);
+        table->free = available - 1;
+    }
+    return result;
+}
+}
+
+// body: MUDCRAB (unmapped/support/Function_61abb0.cpp)
+// the fourth pointer is part of the original signature; this body never reads it
+extern "C" bool sub_14061abb0(clib::BSTScatterTableBody* table /* src: GUESS (medium) */, unsigned* key /* src: GUESS (medium) */, unsigned* value /* src: GUESS (medium) */, bool* replaced /* src: GUESS (low) */) {
+    CrcHash_14061abb0 keyHash(*key);
+    const unsigned hash = keyHash.hashValue;  // src: GUESS (medium) -- hash of *key
     for (;;) {
         Entry* buckets = (Entry*)table->entries;  // src: GUESS (medium) -- entry array
-        if (!buckets) {
-            BSTScatterTable_Resize_1b3e0(table);  // no table yet: grow and retry
-            continue;
-        }
-        unsigned bucketMask = table->capacity - 1;  // src: GUESS (medium) -- capacity - 1
-        Entry* home = buckets + (hash & bucketMask);  // src: GUESS (high) -- hashed home slot
-        Entry* end = (Entry*)table->sentinel;  // src: GUESS (medium) -- end sentinel
-        if (!home->next) {
-            home->key = *key;
-            home->value = *value;
-            home->next = end;
-            --table->free;
-            return true;
-        }
-        for (Entry* e = home;;) {  // src: GUESS (medium) -- chain walker from home slot
-            if (e->key == *key) {
-                e->value = *value;  // existing key: overwrite
+        if (buckets) {
+            Entry* bucket = buckets + (hash & (table->capacity - 1));  // src: GUESS (high) -- hashed home slot
+            if (!bucket->next) {
+                SetEntry_14061abb0(bucket, *key, *value, (Entry*)table->sentinel);
+                --table->free;
                 return true;
             }
-            e = e->next;
-            if (e == (Entry*)table->sentinel)
-                break;
+            Entry* cursor = bucket;  // src: GUESS (medium) -- chain walker from home slot
+            do {
+                if (cursor->key == *key) {
+                    cursor->value = *value;  // existing key: overwrite
+                    return true;
+                }
+                cursor = cursor->next;
+            } while (cursor != (Entry*)table->sentinel);
+            Entry* freeSlot = GetNewEntry_14061abb0(table);  // src: GUESS (medium) -- free entry found by the cursor
+            if (freeSlot) {
+                CrcHash_14061abb0 bucketHash(bucket->key);
+                const unsigned occupantHash = bucketHash.hashValue;  // src: GUESS (medium) -- hash of the entry in the bucket
+                Entry* home = buckets + (occupantHash & (table->capacity - 1));  // src: GUESS (medium)
+                if (bucket == home) {
+                    // home slot belongs to the new chain: chain the new entry after it
+                    SetEntry_14061abb0(freeSlot, *key, *value, bucket->next);
+                    bucket->next = freeSlot;
+                } else {
+                    // home slot holds a foreign entry: move it to the free slot and reuse home
+                    Entry* prev = home;  // src: GUESS (medium) -- walks to predecessor of bucket
+                    while (prev->next != bucket)
+                        prev = prev->next;
+                    *freeSlot = *bucket;
+                    prev->next = freeSlot;
+                    SetEntry_14061abb0(bucket, *key, *value, (Entry*)table->sentinel);
+                }
+                return true;
+            }
         }
-        unsigned freeCount = table->free;  // src: GUESS (medium) -- free slot count
-        if (!freeCount) {
-            BSTScatterTable_Resize_1b3e0(table);  // no free slot: grow and retry
-            continue;
-        }
-        Entry* freeSlot = 0;  // src: GUESS (medium) -- free entry found by the cursor
-        unsigned cursor = table->good;  // src: GUESS (medium) -- free-slot cursor
-        do {
-            cursor = (cursor - 1) & bucketMask;
-            table->good = cursor;
-            Entry* c = buckets + cursor;  // src: GUESS (medium) -- candidate slot at cursor
-            freeSlot = c->next ? 0 : c;
-        } while (!freeSlot);
-        table->free = freeCount - 1;
-        unsigned occupantHash;  // src: GUESS (medium) -- hash of the entry in the home slot
-        BSCRC32_CRC_4Bytes(&occupantHash, home->key);
-        Entry* occupantHome = buckets + (occupantHash & (table->capacity - 1));  // src: GUESS (medium)
-        if (home == occupantHome) {
-            // home slot belongs to the new chain: chain the new entry after it
-            Entry* next = home->next;  // src: GUESS (high) -- successor of home slot
-            freeSlot->key = *key;
-            freeSlot->value = *value;
-            freeSlot->next = next;
-            home->next = freeSlot;
-        } else {
-            // home slot holds a foreign entry: move it to the free slot and reuse home
-            Entry* p = occupantHome;  // src: GUESS (medium) -- walks to predecessor of home
-            while (p->next != home)
-                p = p->next;
-            *freeSlot = *home;
-            p->next = freeSlot;
-            home->key = *key;
-            home->value = *value;
-            home->next = (Entry*)table->sentinel;
-        }
-        return true;
+        BSTScatterTable_Resize_1b3e0(table);  // no table, or no free slot: grow and retry
     }
 }

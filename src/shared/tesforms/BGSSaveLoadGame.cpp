@@ -111,7 +111,7 @@ extern "C" bool TESDataHandler_IsFormIDCreated(void* a, unsigned key);  // 1401c
 extern "C" char* TESDataHandler_CreateFormOfType(unsigned char idx);  // 1401c20f0
 extern "C" void BGSConstructFormsInAllFilesMap_AddReference_fb910(char* self, char* p2, unsigned int p3, unsigned int p4);  // 1401fb910
 extern "C" void BGSConstructFormsInAllFilesMap_AddReference_fba60(char* self, char* p2, unsigned int p3, unsigned int p4, unsigned int p5, unsigned int p6);  // 1401fba60
-extern "C" unsigned int BSTScatterTable_int_int_InsertOrAssign(char* a1, unsigned* a2, unsigned* a3, void* a4);  // 140293160
+extern "C" bool BSTScatterTable_int_int_InsertOrAssign(char* a1, unsigned* a2, unsigned* a3, void* a4);  // 140293160
 extern "C" bool TESObjectREFR_IsReferenceFormType(unsigned type);  // 1402e3a80
 extern "C" bool TESObjectREFR_GetPermanentlyPersistent(char* a);  // 1402e4b10
 extern "C" char* TESWorldSpace_GetCellFromWorldCoord(char* ws, float* pos);  // 14030e8d0

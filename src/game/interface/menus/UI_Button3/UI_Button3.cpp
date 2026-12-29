@@ -10,7 +10,7 @@
 #include "global_names.h"  // global names
 struct UI_Text;
 extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
-extern "C" unsigned int UI_Button3_SetFromRgba(void*, unsigned int);  // 1415f1470
+extern "C" void UI_Button3_SetFromRgba(void*, unsigned int);  // 1415f1470
 extern "C" void UI_Text_SetColor(UI_Text*, int);  // 1415f51f0
 extern "C" char vtbl_141b59cc8[];
 namespace { struct Rect16 { float v[4]; }; }

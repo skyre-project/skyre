@@ -46,8 +46,8 @@ static_assert(sizeof(Struct_14038c530_base) == 0x18, "Struct_14038c530_base layo
 }
 extern "C" char DAT_1417f7c78[];
 extern "C" void sub_1401d6f00(void** self);  // 1401d6f00
-extern "C" void crt_NiFree(char* str);  // 140eaca30
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void crt_NiFree(char* str) throw(...);  // 140eaca30
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" char DAT_1417f8be8[];
 extern "C" void NiTMapBase_DFALL_TESForm_ptr64_bool_RemoveAll(void** self);  // 1401de690
 extern "C" char DAT_141802220[];
@@ -61,7 +61,7 @@ extern "C" void NiTMap_RemoveAll_fbbf0(char* self);  // 1402fbbf0
 extern "C" void NiTMapBase_RemoveAll_8c830(void* a);  // 14038c830
 extern "C" char DAT_141853858[];
 extern "C" char DAT_14190b998[];
-extern "C" void NiTMapBase_RemoveAll_372b0(void* table /* src: GUESS (medium) */);  // 1406372b0
+extern "C" void NiTMapBase_RemoveAll_372b0(void* table /* src: GUESS (medium) */) throw(...);  // 1406372b0
 
 // sub_1401d6790  name: NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,unsigned int> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,unsigned int>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,unsigned int> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,unsigned int>; the LE vtables of the classes with this slot have it there)
 // sub_1401d6790: scalar-deleting-style teardown; sets vtable, calls base dtor, releases +0x10, optional free(this, 0x20)
@@ -176,16 +176,36 @@ NiTMapBase* NiTMapBase::DeletingDtor_NiAVObject(unsigned int freeFlag /* src: GU
     return self;
 }
 
+namespace {
+// the three steps of a hash map's deleting destructor, each run when its scope ends
+struct MapClear_140636b20 {
+    void* map;
+    ~MapClear_140636b20() { NiTMapBase_RemoveAll_372b0(map); }
+};
+struct MapBuckets_140636b20 {
+    char* buckets;  // +0x10
+    ~MapBuckets_140636b20() { crt_NiFree(buckets); }
+};
+struct MapFree_140636b20 {
+    void* map;
+    ~MapFree_140636b20() { operator_delete_sized(map, 0x20); }
+};
+}
+
 // sub_140636b20  name: NiTMapBase<DFALL<NiTMapItem<ENUM_FORM_ID,BSSimpleList<SavedFormData * __ptr64> * __ptr64> >,ENUM_FORM_ID,BSSimpleList<SavedFormData * __ptr64> * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (NiTMapBase<DFALL<NiTMapItem<ENUM_FORM_ID,BSSimpleList<SavedFormData * __ptr64> * __ptr64> >,ENUM_FORM_ID,BSSimpleList<SavedFormData * __ptr64> * __ptr64>::`scalar deleting destructor', vtable sim 0.68)
 // Scalar deleting dtor: sets vtable, runs base dtor, releases +0x10 member, frees this (0x20) if flag bit0.
-NiTMapBase* NiTMapBase::DeletingDtor_ENUM_FORM_ID(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (leaves/HashMapDeletingDtor.cpp)
+NiTMapBase* NiTMapBase::DeletingDtor_ENUM_FORM_ID(unsigned int flags /* src: GUESS (medium) (bit 0 = delete this) */) {
     SKD_FN(140636b20);
-    NiTMapBase* self /* src: GUESS (high) */ = this;
-    *(char**)self = NiTMapBase_SavedFormData_Ptr_vftable;
-    NiTMapBase_RemoveAll_372b0(self);  // base dtor: ClearBuckets  // src: GUESS (low)
-    crt_NiFree(*((char**)self + 2));  // releases the +0x10 member  // src: GUESS (low)
-    // bit0 set: delete-flag, free the object itself
-    if ((flags & 1) != 0)
-        operator_delete_sized(self, 0x20);
-    return self;  // src: GUESS (low)
+    *(char**)this = (char*)NiTMapBase_SavedFormData_Ptr_vftable;
+    {
+        MapClear_140636b20 clear{this};
+    }
+    {
+        MapBuckets_140636b20 buckets{((char**)this)[2]};
+    }
+    if (flags & 1) {
+        MapFree_140636b20 block{this};
+    }
+    return this;
 }

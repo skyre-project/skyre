@@ -1753,19 +1753,9 @@ struct CountGuard {
 extern "C" void CombatBehaviorTreeNodeObjectBase_RemoveCurrentContext(void* p, void* self);  // 1408721e0
 extern "C" long long CombatBehaviorAcquireResource_dtor(void* p);  // 140871fb0
 extern "C" void RefCountPtr_Release_bb800(__int64);  // 1408bb800
-extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
-namespace {
-struct PopGuard {
-    char* array;  // src: GUESS (medium) buffer container
-    char* tail;  // src: GUESS (medium) last element of the array's buffer
-    ~PopGuard() {
-        BSTArrayHeapAllocator_dtor();
-        ((Struct_14055ef50_OffGuard_p*)array)->unk0C -= 0x20;  // pop: shrink count by one 0x20-byte element
-    }
-};
-}
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder) throw(...);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw(...);  // 140ce0f30
 extern "C" void ReleaseRefCountedSlot_bc1d0(__int64);  // 1408bc1d0
 extern "C" unsigned int _tls_index;
 extern "C" int DAT_143254cf0;
@@ -1970,7 +1960,7 @@ struct OffsetPtr {
 
 }
 extern "C" void CombatBehaviorAdvance_dtor(void*);  // 140887d80
-extern "C" __int64 CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_Exit(CombatBehaviorTreeNodeObjectBase* self /* src: GUESS (low) */, __int64 a2 /* src: GUESS (medium) */);  // 140889880
+extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_Exit(CombatBehaviorTreeNodeObjectBase* self /* src: GUESS (low) */, __int64 a2 /* src: GUESS (medium) */);  // 140889880
 extern "C" int DAT_143254f90;
 extern "C" char DAT_143254f88[];
 extern "C" void BSFixedString_Release_On_a20c0(void);  // 1417a20c0
@@ -2688,18 +2678,34 @@ CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::DeletingDtor
     return this;
 }
 
-// sub_1408794e0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireItem>::Exit  // src: LE_MAP (?Exit@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorAcquireItem@@@@UBEXPAVCombatBehaviorThread@@@Z, LE matcher haiku pair, its LE name = the FO4 name (exact key); FO4 side agrees: none (LE pair already landed))
-long long CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorAcquireItem(CombatBehaviorThread* container /* src: GUESS (medium) */) {
-    SKD_FN(1408794e0);
-    CountGuard g{((char*)container)};  // src: GUESS (medium) — RAII pop of last element
-    unsigned idx = container->stack.size - 0x30;  // src: GUESS (medium) — index of last element
-    Struct_1408794e0_obj* obj = (Struct_1408794e0_obj*)*(char**)(*(char**)container + idx);  // src: GUESS (medium) — element being released
-    long long result;  // src: GUESS (low) — refcount value / return
-    if (obj && (result = (unsigned)_InterlockedExchangeAdd((volatile long*)&obj->unk08, -1), (int)result == 1)) {
-        // refcount hit zero: call the object's slot-1 destructor/free
-        result = ((long long (*)(void*))(*(const NiRefObject_vtbl**)obj)->DeleteThis)(obj);
+namespace {
+// a reference held by a behavior stack element: dropped with the element, the last one deletes the object
+struct StackReference {
+    NiRefObject* object;
+    ~StackReference() {
+        NiRefObject* held = object;
+        if (held && _InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) == 1)
+            held->DeleteThis();
     }
-    return result;
+};
+}
+
+namespace {
+// the 0x30-byte element this node pushes
+struct ReferenceElement_30 {
+    StackReference reference;
+    char rest[0x30 - 8];
+};
+}
+
+// sub_1408794e0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireItem>::Exit  // src: LE_MAP (?Exit@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorAcquireItem@@@@UBEXPAVCombatBehaviorThread@@@Z, LE matcher haiku pair, its LE name = the FO4 name (exact key); FO4 side agrees: none (LE pair already landed))
+// body: MUDCRAB (unmapped/support/FreeFunction_8794e0.cpp)
+void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorAcquireItem(CombatBehaviorThread* container) {
+    SKD_FN(1408794e0);
+    // pop the element on top of the behavior stack
+    const unsigned offset = container->stack.size - (unsigned)sizeof(ReferenceElement_30);
+    ((ReferenceElement_30*)(container->stack.buffer + offset))->~ReferenceElement_30();
+    container->stack.size -= sizeof(ReferenceElement_30);
 }
 
 // sub_140879530  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireResource>::Exit  // src: LE_MAP (?Exit@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorAcquireResource@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x3 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorAcquireResource@@ +2 more)
@@ -2721,22 +2727,38 @@ void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorDisableAim(CombatBehav
     stack->stack.size -= 8;
 }
 
+namespace {
+// the BSTArray held by the element of the find-weapon node
+struct ElementArray_140879590 {
+    void* data;
+    void* capacity;
+    unsigned size;
+    unsigned unk14;
+    ~ElementArray_140879590() {
+        if (data) {
+            BSTArrayHeapAllocator_Deallocate((void**)this);
+            size = 0;
+        }
+        BSTArrayBase_dtor_e0ca0(&size);
+        BSTArrayHeapAllocator_dtor(this);
+    }
+};
+// the 0x20-byte element this node pushes
+struct ReferenceElement_20 {
+    ElementArray_140879590 array;
+    StackReference reference;
+};
+}
+
 // sub_140879590  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindWeapon>::Exit  // src: LE_MAP (?Exit@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFindWeapon@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x3 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFindWeapon@@ +1 more)
 // Releases the 0x20-byte tail element of the array's buffer (refcount at +0x18, optional holder reset), then pops it.
+// body: MUDCRAB (unmapped/support/FreeFunction_879590.cpp)
 void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorFindWeapon(CombatBehaviorThread* array /* src: GUESS (medium) buffer container */) {
     SKD_FN(140879590);
-    (void)((long long)this);
-    PopGuard guard = {((char*)array), 0};  // src: GUESS (low)
-    Struct_140879590_tail* tail = (Struct_140879590_tail*)(*(char**)array + (unsigned int)(array->stack.size - 0x20));  // src: GUESS (medium) last element of the array's buffer
-    guard.tail = (char*)tail;
-    NiRefObject* refObj = (NiRefObject*)tail->unk18;  // src: GUESS (medium) refcounted object at +0x18
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
-        refObj->DeleteThis();
-    if (tail->unk00) {
-        BSTArrayHeapAllocator_Deallocate((void**)tail);
-        tail->unk10 = 0;
-    }
-    BSTArrayBase_dtor_e0ca0();
+    // pop the element on top of the behavior stack
+    const unsigned offset = array->stack.size - (unsigned)sizeof(ReferenceElement_20);
+    ((ReferenceElement_20*)(array->stack.buffer + offset))->~ReferenceElement_20();
+    array->stack.size -= sizeof(ReferenceElement_20);
 }
 
 // sub_140879610  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFollowPath>::Exit  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 74 of 74 other sourced functions in this slot have the name)
@@ -3745,28 +3767,22 @@ long long CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorBackoff(CombatBeh
     }
 }
 
+namespace {
+// the 0x10-byte element this node pushes
+struct ReferenceElement_10 {
+    StackReference reference;
+    char rest[0x10 - 8];
+};
+}
+
 // sub_140889880  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorCircle>::Exit  // src: FO4_PDB (CombatBehaviorTreeNodeObjectBase<CombatBehaviorCircle>::Exit, vtable sim 0.83)
-__int64 CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorCircle(CombatBehaviorThread* apThread /* name src: FO4_PDB */) {
+// body: MUDCRAB (unmapped/support/FreeFunction_889880.cpp)
+void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorCircle(CombatBehaviorThread* apThread) {
     SKD_FN(140889880);
-    struct Guard {
-        char* p;  // src: GUESS (medium)
-        // Pop the element: shrink the array size by one 0x10-byte slot on scope exit.
-        __forceinline ~Guard() { ((Struct_140889880_p*)p)->unk0C -= 0x10; }
-    };
-    CombatBehaviorThread* arrayHolder = apThread;  // src: GUESS (medium)
-    Guard sizeGuard = {(char*)arrayHolder};  // src: GUESS (medium)
-    __int64 popResult = 0;  // src: GUESS (medium)
-    // Element is a refcounted pointer stored at data + (size - 0x10).
-    CombatPathT* lastRefCount =  // src: GUESS (medium)
-        *(CombatPathT**)(arrayHolder->stack.buffer + (unsigned)((int)arrayHolder->stack.size - 0x10));  // src: GUESS (confidence: medium) (read off the code: lastRefCount -> CombatPathT)
-    if (lastRefCount) {
-        popResult = (unsigned)_InterlockedExchangeAdd((volatile long*)&lastRefCount->_refCount, -1);
-        if ((int)popResult == 1) {
-            // Last reference: call the object's destroy slot (vtable slot 1).
-            popResult = ((long long (*)(volatile int*))(*(const CombatPathT_vtbl**)lastRefCount)->DeleteThis)((volatile signed __int32*)lastRefCount);
-        }
-    }
-    return popResult;  // src: GUESS (low)
+    // pop the element on top of the behavior stack
+    const unsigned offset = apThread->stack.size - (unsigned)sizeof(ReferenceElement_10);
+    ((ReferenceElement_10*)(apThread->stack.buffer + offset))->~ReferenceElement_10();
+    apThread->stack.size -= sizeof(ReferenceElement_10);
 }
 
 // sub_1408898d0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorCircleDistant>::Exit  // src: FO4_PDB (CombatBehaviorTreeNodeObjectBase<CombatBehaviorCircleDistant>::Exit, vtable sim 0.83)
@@ -3857,23 +3873,22 @@ void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorReposition(CombatBehav
     cursor->stack.size -= 0x20;
 }
 
+namespace {
+// the 0x8-byte element this node pushes
+struct ReferenceElement_8 {
+    StackReference reference;
+};
+}
+
 // sub_140889a30  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorSurround>::Exit  // src: FO4_PDB (CombatBehaviorTreeNodeObjectBase<CombatBehaviorSurround>::Exit, vtable sim 0.83)
 // Pops the last refcounted element from a2's buffer (release at size-8, then size -= 8).
-long long CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorSurround(CombatBehaviorThread* buffer /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/FreeFunction_889a30.cpp)
+void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorSurround(CombatBehaviorThread* buffer) {
     SKD_FN(140889a30);
-    long long result = 0;  // src: GUESS (medium) (refcount value returned by the atomic decrement)
-    try {
-        Struct_140889a30_element* element = (Struct_140889a30_element*)*(char**)(*(char**)buffer + (unsigned)(buffer->stack.size - 8));  // src: GUESS (medium)
-        if (element && (result = (unsigned)_InterlockedExchangeAdd((volatile long*)&element->unk08, -1)) == 1) {
-            result = ((long long (*)(char*))(*(const NiRefObject_vtbl**)element)->DeleteThis)((char*)element);
-            buffer->stack.size -= 8;
-        } else {
-            buffer->stack.size -= 8;
-        }
-    } catch (...) {
-        throw;
-    }
-    return result;
+    // pop the element on top of the behavior stack
+    const unsigned offset = buffer->stack.size - (unsigned)sizeof(ReferenceElement_8);
+    ((ReferenceElement_8*)(buffer->stack.buffer + offset))->~ReferenceElement_8();
+    buffer->stack.size -= sizeof(ReferenceElement_8);
 }
 
 // sub_14088af10  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<ConditionalChildSelector> >::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@V?$CombatBehaviorChildSelector@VConditionalChildSelector@@@@@@UBEABVBSFixedString@@XZ, pair by vtable; it stands only in the vtables of this class and of those that derive from it; CommonLib: CombatBehaviorTreeNodeObject<...>::GetType)
@@ -4113,29 +4128,40 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorCircle(CombatBeha
     return newRef;  // src: GUESS (low)
 }
 
-// sub_14088bad0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorCircleDistant>::LoadGame  // src: FO4_PDB (CombatBehaviorTreeNodeObjectBase<CombatBehaviorCircleDistant>::LoadGame, vtable sim 0.80)
-__int64 CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorCircleDistant(CombatBehaviorThread* self, BGSLoadGameBuffer* stream /* src: GUESS (medium) (tagged object stream passed to ReadTaggedObject) */) {
-    SKD_FN(14088bad0);
-    Struct_14055f110 buf;  // src: GUESS (medium) (scratch output of sub_14055f110, sub_14055f110 writes {ptr; u32 @+8} (0xc)) [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
-    CombatProjectileAimController* resolved;  // src: GUESS (medium) (value returned by sub_140855090) [retyped resolved -> CombatProjectileAimController: GUESS (confidence: medium), read off the code]
-    volatile long* oldObj;  // src: GUESS (medium) (previous slot occupant, released below)
-    volatile long** slot;  // src: GUESS (medium) (refcounted slot at self + 0x120)
-    ByteBuffer_ReserveAdvance((void**)self, &buf, 8);
-    *(void**)((unsigned long long)buf.unk08 + self->stack.buffer) = 0;
-    slot = (volatile long**)(self->stack.buffer + self->stackPos);
-    resolved = sub_140855090(stream);  // src: GUESS (low)
-    oldObj = *slot;
-    if (*slot != (volatile long*)resolved) {
-        if (resolved)
-            _InterlockedIncrement((volatile long*)&resolved->_refCount);  // AddRef new object
-        *slot = (volatile long*)resolved;
-        if (oldObj) {
-            resolved = (CombatProjectileAimController*)(unsigned)_InterlockedExchangeAdd(oldObj + 2, -1);  // Release old object
-            if ((unsigned)resolved == 1)
-                return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)oldObj)->DeleteThis)(oldObj);
+namespace {
+// a counted reference held in a behavior stack slot
+inline void AddStackSlotRef(NiRefObject* object) { _InterlockedIncrement((volatile long*)&object->_refCount); }
+inline void DropStackSlotRef(NiRefObject* object) {
+    const long count = _InterlockedDecrement((volatile long*)&object->_refCount);
+    if (count == 0)
+        object->DeleteThis();
+}
+struct StackSlotReference {
+    NiRefObject* object;
+    StackSlotReference& operator=(NiRefObject* other) {
+        NiRefObject* const old = object;
+        if (old != other) {
+            if (other)
+                AddStackSlotRef(other);
+            object = other;
+            if (old)
+                DropStackSlotRef(old);
         }
+        return *this;
     }
-    return (__int64)resolved;  // src: GUESS (low)
+};
+}
+
+// sub_14088bad0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorCircleDistant>::LoadGame  // src: FO4_PDB (CombatBehaviorTreeNodeObjectBase<CombatBehaviorCircleDistant>::LoadGame, vtable sim 0.80)
+// body: MUDCRAB (unmapped/support/Obj88bad0.cpp)
+void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorCircleDistant(CombatBehaviorThread* self, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
+    SKD_FN(14088bad0);
+    // reserve an empty pointer slot, then point the current slot at the object read from the save
+    Struct_14055f110 space;
+    ByteBuffer_ReserveAdvance((void**)self, &space, 8);
+    *(void**)(self->stack.buffer + (unsigned)space.unk08) = nullptr;
+    StackSlotReference* slot = (StackSlotReference*)(self->stack.buffer + self->stackPos);
+    *slot = (NiRefObject*)sub_140855090(stream);
 }
 
 // sub_14088bb60  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallback>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFallback@@@@UBEXPAVCombatBehaviorThread@@PAVBGSLoadFormBuffer@@@Z, matched by vtable slot 0x7 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFallback@@ +1 more)
@@ -4211,29 +4237,15 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorReposition(vo
 }
 
 // sub_14088bd10  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorSurround>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 64 of 64 other sourced functions in this slot have the name)
-long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSurround(CombatBehaviorThread* owner /* src: GUESS (low) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj88bd10.cpp)
+void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSurround(CombatBehaviorThread* owner, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(14088bd10);
-    struct Tmp {
-        unsigned char v8[8];
-        unsigned v9;
-    } tmp;  // src: GUESS (medium) offset record filled by sub_14055f110
-    ByteBuffer_ReserveAdvance((void**)owner, (Struct_14055f110*)&tmp, 8);
-    *(long long*)((char*)*(void**)owner + tmp.v9) = 0;
-    volatile long** slot = (volatile long**)((char*)*(void**)owner + owner->stackPos);  // src: GUESS (medium) refcounted pointer slot at +0x120
-    CombatProjectileAimController* result = sub_140855090(stream);  // src: GUESS (medium) object read from stream
-    volatile long* oldRef = *slot;  // src: GUESS (medium) previous referent
-    if (oldRef != (volatile long*)result) {
-        if (result)
-            _InterlockedIncrement((volatile long*)(&result->_refCount));
-        *slot = (volatile long*)result;
-        if (oldRef) {
-            long refCount = _InterlockedExchangeAdd(oldRef + 2, -1);  // src: GUESS (medium) release count
-            if (refCount == 1)
-                return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)oldRef)->DeleteThis)(oldRef);
-            return (unsigned)refCount;
-        }
-    }
-    return (long long)result;
+    // reserve an empty pointer slot, then point the current slot at the object read from the save
+    Struct_14055f110 space;
+    ByteBuffer_ReserveAdvance((void**)owner, &space, 8);
+    *(void**)(owner->stack.buffer + (unsigned)space.unk08) = nullptr;
+    StackSlotReference* slot = (StackSlotReference*)(owner->stack.buffer + owner->stackPos);
+    *slot = (NiRefObject*)sub_140855090(stream);
 }
 
 // sub_14088bff0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorAdvance>::SaveGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 51 of 51 other sourced functions in this slot have the name)

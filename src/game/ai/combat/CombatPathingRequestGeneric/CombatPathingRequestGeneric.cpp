@@ -1147,20 +1147,46 @@ void CombatPathingRequestGeneric::LoadGame_CombatPathingGoalPolicyFindHideCover(
     CombatPathingSearchPolicyStandard_LoadGame(&this->unk120, stream);
 }
 
+namespace {
+// the block of the object, freed when its scope ends
+struct Free_1408a5310 {
+    void* block;
+    ~Free_1408a5310() { operator_delete_sized(block, 0x130); }
+};
+// releases the reference this object holds; the last reference destroys the held object
+struct RefRelease1408a5310 {
+    RefObj* held;
+    explicit RefRelease1408a5310(RefObj* ref) : held(ref) {}
+    ~RefRelease1408a5310() {
+        if (held && _InterlockedExchangeAdd(&held->rc, -1) == 1)
+            ((NiRefObject*)held)->DeleteThis();
+    }
+};
+// the base class chain of the object, run after the derived body
+struct DtorBase1408a5310 {
+    ~DtorBase1408a5310() {
+        ((CombatPathingRequest*)this)->CombatPathingRequest::Destruct();
+    }
+};
+// the class's own destructor body: the reference held at +0x118 is released by RefRelease1408a5310
+struct DtorBody1408a5310 : DtorBase1408a5310 {
+    unsigned char _pad_0[0x118];
+    RefObj* held;
+};
+}
+
 // sub_1408a5310  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyFindHideCover,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSPathingRequest; the LE vtable of the class has the same number of slots and this function there; 18 of 18 other sourced functions in this slot have the name)
+// body: MUDCRAB (leaves/BaseRefPtrDeletingDtor.cpp)
 CombatPathingRequestGeneric* CombatPathingRequestGeneric::DeletingDtor_CombatPathingGoalPolicyFindHideCover(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408a5310);
-    try {
-        RefObj* refObj = *(RefObj**)&this->unk118;  // src: GUESS (medium)
-        // last reference drops -> vtable slot 1 (+8) destroys the object
-        if (refObj && _InterlockedExchangeAdd(&refObj->rc, -1) == 1)
-            ((NiRefObject*)refObj)->DeleteThis();
-        this->CombatPathingRequest::Destruct();  // src: GUESS (low)
-        // bit 0 of flags: also free the 0x130-byte object
-        if ((flags & 1) != 0)
-            operator_delete_sized(this, 0x130);
-    } catch (...) {
-        throw;
+    {
+        // the held reference is released first, then the base class chain runs
+        RefRelease1408a5310 ref(((DtorBody1408a5310*)this)->held);
+    }
+    ((DtorBase1408a5310*)this)->~DtorBase1408a5310();
+    // bit 0 of flags: also free the 0x130-byte object
+    if ((flags & 1) != 0) {
+        Free_1408a5310 release{this};
     }
     return this;  // src: GUESS (low)
 }
@@ -1291,16 +1317,44 @@ __int64 CombatPathingRequestGeneric::LoadGame_CombatPathingGoalPolicyReturnToCom
     return CombatPathingSearchPolicyStandard_LoadGame(((Struct_140895120_this*)this)->unk150, arg);  // sub-object at +0x150, tail call
 }
 
+namespace {
+// the refcounted member at +0x138: its destructor drops the reference and calls DeleteThis on the last one
+struct RefPtr_1408c0b10 {
+    NiRefObject* ptr;
+    explicit RefPtr_1408c0b10(void* p) : ptr((NiRefObject*)p) {}
+    ~RefPtr_1408c0b10() {
+        if (ptr && _InterlockedExchangeAdd((volatile long*)&ptr->_refCount, -1) == 1)
+            ptr->DeleteThis();
+    }
+};
+// the base class teardown, run implicitly after the derived destructor body
+struct DtorBase_1408c0b10 {
+    ~DtorBase_1408c0b10() {
+        ((CombatPathingRequest*)this)->CombatPathingRequest::Destruct();  // base class teardown
+    }
+};
+// the block of the object, freed when its scope ends
+struct Free_1408c0b10 {
+    void* block;
+    ~Free_1408c0b10() { operator_delete_sized(block, 0x160); }
+};
+// the object's teardown, run as the explicit destructor of this struct: the member at +0x138 is released while the object is still whole, then the base teardown runs
+struct DtorBody_1408c0b10 : DtorBase_1408c0b10 {
+    ~DtorBody_1408c0b10() {
+        RefPtr_1408c0b10 sharedRef(((Struct_1408c0b10_this*)this)->unk138);  // src: GUESS (medium) refcounted member at +0x138
+    }
+};
+}
+
 // sub_1408c0b10  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSPathingRequest; the LE vtable of the class has the same number of slots and this function there; 18 of 18 other sourced functions in this slot have the name)
 // sub_1408c0b10: release refcounted member at +0x138, base teardown, optional sized free (flag bit 0).
+// body: MUDCRAB (leaves/BaseRefPtrDeletingDtor.cpp)
 CombatPathingRequestGeneric* CombatPathingRequestGeneric::DeletingDtor_CombatPathingGoalPolicyReturnToCombatArea(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408c0b10);
-    NiRefObject* sharedRef = (NiRefObject*)*(volatile long**)&((Struct_1408c0b10_this*)this)->unk138;  // src: GUESS (medium) refcounted member at +0x138
-    if (sharedRef && _InterlockedExchangeAdd((volatile long*)&sharedRef->_refCount, -1) == 1)  // last reference drops, release object
-        sharedRef->DeleteThis();
-    this->CombatPathingRequest::Destruct();  // base class teardown
-    if ((flags & 1) != 0)  // bit 0: sized delete of 0x160-byte object
-        operator_delete_sized(this, 0x160u);
+    ((DtorBody_1408c0b10*)this)->~DtorBody_1408c0b10();
+    if ((flags & 1) != 0) {  // bit 0: sized delete of 0x160-byte object
+        Free_1408c0b10 release{this};
+    }
     return this;
 }
 

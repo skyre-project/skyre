@@ -36,7 +36,7 @@ struct BSTimer {
     SKD_METHOD unsigned char SetGlobalTimeMultiplier(float scale /* src: GUESS (medium) (time-scale argument) */, bool force /* src: GUESS (medium) (forces the cached global scale when fixed) */); // sub_140ce3970
     static SKD_METHOD void UpdateGlobalTimeMultiplier(); // sub_140ce39d0
     SKD_METHOD long long Enable();                      // sub_140ce3a50
-    SKD_METHOD long long Disable();                     // sub_140ce3ab0
+    SKD_METHOD void Disable();                     // sub_140ce3ab0
     SKD_METHOD long long GetHighPrecisionTime(long long c);   // sub_140ce8430
 };
 

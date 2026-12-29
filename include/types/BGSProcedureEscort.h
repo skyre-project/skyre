@@ -73,7 +73,7 @@ struct BGSProcedureEscort : public BGSProcedureTyped {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long* InitExecState(long long** arContext /* name src: FO4_PDB */); // sub_1404654d0
-    SKD_METHOD long long InitActorLocation(Struct_1404655e0* arContext /* name src: FO4_PDB */, void* arVisitor /* name src: FO4_PDB */); // sub_1404655e0
+    SKD_METHOD void InitActorLocation(Struct_1404655e0* arContext /* name src: FO4_PDB */, void* arVisitor /* name src: FO4_PDB */); // sub_1404655e0
     SKD_METHOD char InitActorAnimPose(void** arContext /* name src: FO4_PDB */);   // sub_140465660
     SKD_METHOD long long Process(void** arContext /* name src: FO4_PDB */);                // sub_1404656c0
     SKD_METHOD void InitFollowers(char*** pkgData /* src: GUESS (low) */);         // sub_140466c20

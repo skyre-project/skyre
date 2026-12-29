@@ -33,6 +33,7 @@ static_assert(sizeof(Struct_1408ea4e0_this) == 0x50, "Struct_1408ea4e0_this layo
 extern "C" void sub_1408ddef0(void* p, BGSSaveGameBuffer* w);
 extern "C" void* CombatPathDestinationLocation_SaveGame(CombatPathT* p, BGSSaveGameBuffer* w);  // 1408db8f0
 extern "C" void CombatPath_Queue(void* self);  // 1408d8fd0
+extern "C" void sub_1408d8c20(void* self) throw(...);  // 1408d8c20, the base destructor step: one argument
 extern "C" void CombatPathRequest_CombatPathingRequestAdapter_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408ddb60
 extern "C" void CombatPathDestinationLocation_LoadGame(CombatPathT* self, BGSLoadGameBuffer* r);  // 1408db940
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -57,15 +58,31 @@ void* CombatPathT_Flight_Location::LoadGame_1408ea520(BGSLoadGameBuffer* buf /* 
     if ((int)this->state == 6)
         return ((void* (*)(void*))CombatPath_Queue)(this);
 }
+namespace {
+// the destructor chain of this class as a local object: the constructor sets the vtable, the destructor runs the base destructor last
+struct DtorChain_1408ea5f0 {
+    CombatPathT_Flight_Location* self;
+    explicit DtorChain_1408ea5f0(CombatPathT_Flight_Location* p) : self(p) {
+        *(void**)self = CombatPathT_CombatPathRequestFlight_CombatPathDestinationLocation_vftable;
+    }
+    ~DtorChain_1408ea5f0() throw(...) {
+        sub_1408d8c20(self);
+    }
+};
+}
+
 // sub_1408ea5f0  name: CombatPathT<CombatPathRequestFlight,CombatPathDestinationLocation>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@VCombatPathRequestFlight@@VCombatPathDestinationLocation@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@VCombatPathRequestFlight@@VCombatPathDestinationLocation@@)
-long long CombatPathT_Flight_Location::Destruct_1408ea5f0(char freeAfterDtor /* src: GUESS (medium) */) {
+// body: MUDCRAB (leaves/RefPathDeletingDtor.cpp)
+long long CombatPathT_Flight_Location::Destruct_1408ea5f0(unsigned int freeAfterDtor /* src: GUESS (medium) */) noexcept {
     SKD_FN(1408ea5f0);
-    *(void**)this = CombatPathT_CombatPathRequestFlight_CombatPathDestinationLocation_vftable;
-    ((CombatPath*)this)->Stop();
-    char* sharedObj = (char*)this->request;  // src: GUESS (low) refcounted member released below
-    if (sharedObj && _InterlockedExchangeAdd((volatile long*)(sharedObj + 8), -1) == 1)
-        ((PolymorphicObject*)sharedObj)->DeletingDtor(1);
-    ((CombatPath*)this)->Destruct(0, 0, 0);
+    {
+        // the vtable is set on entry; the base destructor runs when this scope ends
+        DtorChain_1408ea5f0 chain(this);
+        ((CombatPath*)this)->Stop();
+        char* sharedObj = (char*)this->request;  // src: GUESS (low) refcounted member released below
+        if (sharedObj && _InterlockedExchangeAdd((volatile long*)(sharedObj + 8), -1) == 1)
+            ((PolymorphicObject*)sharedObj)->DeletingDtor(1);
+    }
     if ((freeAfterDtor & 1) != 0)
         operator_delete_sized(this, 0x68);
     return ((long long)this);  // src: GUESS (low)

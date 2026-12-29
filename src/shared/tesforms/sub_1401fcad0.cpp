@@ -4,48 +4,8 @@
 #include <string.h>
 #include "skd_ints.h"
 
-namespace {
-// Struct_1401fcad0_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401fcad0_candidate {
-    unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
-};
-static_assert(sizeof(Struct_1401fcad0_candidate) == 0x18, "Struct_1401fcad0_candidate layout");
-}
-
-namespace {
-// Struct_1401fcad0_otherHome: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401fcad0_otherHome {
-    unsigned char _pad_0[0x10];
-    char* unk10;  // 10
-};
-static_assert(sizeof(Struct_1401fcad0_otherHome) == 0x18, "Struct_1401fcad0_otherHome layout");
-}
-
-namespace {
-// Struct_1401fcad0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401fcad0_prev {
-    unsigned char _pad_0[0x10];
-    char* unk10;  // 10
-};
-static_assert(sizeof(Struct_1401fcad0_prev) == 0x18, "Struct_1401fcad0_prev layout");
-}
-
-namespace {
-struct Struct_1401fcad0_freeSlot;
-struct Struct_1401fcad0_node;
-}
-
-namespace {
-// Struct_1401fcad0_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401fcad0_freeSlot {
-    unsigned int unk00;  // 00
-    unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
-    Struct_1401fcad0_freeSlot* unk10;   // 10
-};
-static_assert(sizeof(Struct_1401fcad0_freeSlot) == 0x18, "Struct_1401fcad0_freeSlot layout");
-}
+extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned key);  // 140ce2570
+extern "C" void BSTHashMap_Resize_fdc50(void* self);  // 1401fdc50
 
 namespace {
 // Struct_1401fcad0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -56,94 +16,80 @@ struct Struct_1401fcad0_node {
     Struct_1401fcad0_node* unk10;       // 10
 };
 static_assert(sizeof(Struct_1401fcad0_node) == 0x18, "Struct_1401fcad0_node layout");
+
+// SetEntry_1401fcad0: fills a slot with a key, a value and its link.
+void SetEntry_1401fcad0(Struct_1401fcad0_node* slot, const unsigned int& key, const u64& value, Struct_1401fcad0_node* next) {
+    slot->unk00 = key;
+    slot->unk08 = value;
+    slot->unk10 = next;
 }
 
-extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
-extern "C" void BSTHashMap_Resize_fdc50(void* self);  // 1401fdc50
+// GetNewEntry_1401fcad0: scans down from the last free index for an empty slot; takes it and lowers the free count.
+Struct_1401fcad0_node* GetNewEntry_1401fcad0(clib::BSTScatterTableBody* map, Struct_1401fcad0_node* table) {
+    Struct_1401fcad0_node* result = nullptr;
+    const unsigned int available = map->free;
+    if (available != 0) {
+        const unsigned int mask = map->capacity - 1;
+        do {
+            map->good = (map->good - 1) & mask;
+            Struct_1401fcad0_node* candidate = &table[map->good];
+            if (candidate->unk10 == nullptr)
+                result = candidate;
+        } while (result == nullptr);
+        map->free = available - 1;
+    }
+    return result;
+}
+}
 
 // Hash-map insert-or-update (key u32 @+0, value u64 @+8, next @+0x10; buckets @+0x20).
-extern "C" char sub_1401fcad0(clib::BSTScatterTableBody* map /* src: GUESS (medium) */, unsigned int* key /* src: GUESS (medium) */, u64* value /* src: GUESS (medium) */) {
-    unsigned int hash;  // src: GUESS (medium)
-    unsigned int hashOther;  // src: GUESS (medium)
-    int hashBits;  // src: GUESS (medium)
-    int mask;  // src: GUESS (high)
-    int freeCount;  // src: GUESS (medium)
-    unsigned int freeIndex;  // src: GUESS (medium)
-    char* buckets;  // src: GUESS (high)
-    Struct_1401fcad0_freeSlot* homeBucket;  // src: GUESS (high)
-    Struct_1401fcad0_node* node;  // src: GUESS (high)
-    Struct_1401fcad0_freeSlot* freeSlot;  // src: GUESS (medium)
-    Struct_1401fcad0_candidate* candidate;  // src: GUESS (medium)
-    Struct_1401fcad0_otherHome* otherHome;  // src: GUESS (medium)
-    Struct_1401fcad0_prev* prev;  // src: GUESS (medium)
-    char* savedHead;  // src: GUESS (low)
-    char* savedHead2;  // src: GUESS (low)
-    unsigned long long nextLink;  // src: GUESS (medium)
-
-    BSCRC32_CRC_4Bytes(&hash, *key);
-    hashBits = hash;
+// body: MUDCRAB (unmapped/support/Function_1fcad0.cpp)
+extern "C" bool sub_1401fcad0(clib::BSTScatterTableBody* map /* src: GUESS (medium) */, unsigned int* key /* src: GUESS (medium) */, u64* value /* src: GUESS (medium) */, bool* /* unused */) {
+    unsigned keyHash;
+    BSCRC32_CRC_4Bytes(&keyHash, *key);
+    const unsigned hash = keyHash;
     for (;;) {
-        buckets = (char*)map->entries;
-        if (buckets)
-            break;
-    LABEL_13:
+        Struct_1401fcad0_node* table = (Struct_1401fcad0_node*)map->entries;
+        if (table) {
+            Struct_1401fcad0_node* bucket = &table[hash & (map->capacity - 1)];
+            if (bucket->unk10 == nullptr) {
+                // Empty bucket: write the entry directly.
+                SetEntry_1401fcad0(bucket, *key, *value, (Struct_1401fcad0_node*)map->sentinel);
+                --*(int*)&map->free;
+                return true;
+            }
+
+            // Occupied bucket: look for an existing key in its chain first.
+            Struct_1401fcad0_node* cursor = bucket;
+            do {
+                if (cursor->unk00 == *key) {
+                    cursor->unk08 = *value;
+                    return true;
+                }
+                cursor = cursor->unk10;
+            } while (cursor != (Struct_1401fcad0_node*)map->sentinel);
+
+            Struct_1401fcad0_node* freeSlot = GetNewEntry_1401fcad0(map, table);
+            if (freeSlot) {
+                unsigned bucketHash;
+                BSCRC32_CRC_4Bytes(&bucketHash, bucket->unk00);
+                Struct_1401fcad0_node* home = &table[bucketHash & (map->capacity - 1)];
+                if (bucket == home) {
+                    // Occupant belongs to its home: chain the new entry right after the head.
+                    SetEntry_1401fcad0(freeSlot, *key, *value, bucket->unk10);
+                    bucket->unk10 = freeSlot;
+                } else {
+                    // Occupant is displaced: move it to the free slot and take its place.
+                    Struct_1401fcad0_node* prev = home;
+                    while (prev->unk10 != bucket)
+                        prev = prev->unk10;
+                    *freeSlot = *bucket;
+                    prev->unk10 = freeSlot;
+                    SetEntry_1401fcad0(bucket, *key, *value, (Struct_1401fcad0_node*)map->sentinel);
+                }
+                return true;
+            }
+        }
         BSTHashMap_Resize_fdc50(map);
     }
-    mask = map->capacity - 1;
-    homeBucket = (Struct_1401fcad0_freeSlot*)(buckets + 0x18ULL * (unsigned int)(hashBits & (unsigned int)mask));
-    if (homeBucket->unk10) {
-        // Home bucket occupied: search its chain for an existing key first.
-        node = (Struct_1401fcad0_node*)(buckets + 0x18ULL * (unsigned int)(hashBits & (unsigned int)(map->capacity - 1)));
-        do {
-            if (node->unk00 == *key) {
-                node->unk08 = *value;
-                return 1;
-            }
-            node = node->unk10;
-        } while ((char*)node != (char*)map->sentinel);
-        freeCount = map->free;
-        freeSlot = 0;
-        if (!freeCount)
-            goto LABEL_13;
-        // Scan downward for a free slot to hold the new entry.
-        freeIndex = map->good;
-        do {
-            freeIndex = (unsigned int)mask & (freeIndex - 1);
-            map->good = freeIndex;
-            candidate = (Struct_1401fcad0_candidate*)(buckets + 0x18ULL * freeIndex);
-            if (candidate->unk10)
-                candidate = (Struct_1401fcad0_candidate*)freeSlot;
-            freeSlot = (Struct_1401fcad0_freeSlot*)candidate;
-        } while (!candidate);
-        map->free = freeCount - 1;
-        BSCRC32_CRC_4Bytes(&hashOther, homeBucket->unk00);
-        otherHome = (Struct_1401fcad0_otherHome*)(buckets + 0x18ULL * (unsigned int)(hashOther & (unsigned int)(map->capacity - 1)));
-        if ((char*)homeBucket == (char*)otherHome) {
-            // Occupant belongs to its home: chain the new entry right after the head.
-            nextLink = (unsigned long long)homeBucket->unk10;
-            freeSlot->unk00 = *key;
-            freeSlot->unk08 = *value;
-            *(unsigned long long*)&freeSlot->unk10 = nextLink;
-            homeBucket->unk10 = freeSlot;
-        } else {
-            // Occupant is displaced: move it to the free slot and take its place.
-            for (prev = (Struct_1401fcad0_prev*)otherHome->unk10; (char*)prev != (char*)homeBucket; prev = (Struct_1401fcad0_prev*)prev->unk10)
-                otherHome = (Struct_1401fcad0_otherHome*)prev;
-            _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((const __m128i*)homeBucket));
-            freeSlot->unk10 = homeBucket->unk10;
-            otherHome->unk10 = (char*)freeSlot;
-            savedHead = (char*)map->sentinel;
-            homeBucket->unk00 = *key;
-            homeBucket->unk08 = *value;
-            *(char**)&homeBucket->unk10 = savedHead;
-        }
-    } else {
-        // Home bucket empty: write the entry directly.
-        savedHead2 = (char*)map->sentinel;
-        homeBucket->unk00 = *key;
-        homeBucket->unk08 = *value;
-        *(char**)&homeBucket->unk10 = savedHead2;
-        --*(int*)&map->free;
-    }
-    return 1;
 }

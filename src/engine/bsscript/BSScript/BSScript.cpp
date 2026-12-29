@@ -243,7 +243,7 @@ struct StrGuard {
     ~StrGuard() { BSFixedString_Release(&s); }
 };
 }
-extern "C" void BSScript_Array_dtor(void* a1);
+extern "C" void BSScript_Array_dtor(void* a1) throw(...);
 namespace {
 struct ReleaseGuard {
     ~ReleaseGuard() {}
@@ -719,23 +719,37 @@ unsigned char BSScript::StringAsType(s64* nameKey /* src: GUESS (medium) */, BSS
     return success;  // src: GUESS (low)
 }
 
+namespace {
+// the one-time memory manager init, run before a block is returned to it; its call is the last statement of this inlined body
+inline void EnsureCbufferInit_1409c00e0() {
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+}
+
+// runs the one-time init when its scope ends
+struct InitScope_1409c00e0 {
+    ~InitScope_1409c00e0() { EnsureCbufferInit_1409c00e0(); }
+};
+// what `delete` does with the last reference: the array's destructor, then the block goes back to the memory manager
+struct RefBlock_1409c00e0 {
+    volatile long references;
+    ~RefBlock_1409c00e0() throw(...) { BSScript_Array_dtor((void*)this); }
+    static void operator delete(void* block) {
+        { InitScope_1409c00e0 init; }
+        MemoryManager_Instance_cbuffer.Deallocate(block, false);
+    }
+};
+}
+
 // sub_1409c00e0  name: BSScript::RefCountedRelease  // src: GUESS (confidence: medium) (atomic decrement, free on last ref)
 // static
-__int64 BSScript::RefCountedRelease(volatile signed __int32** handle /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/FreeFunction_9c00e0.cpp)
+void BSScript::RefCountedRelease(volatile signed __int32** handle /* src: GUESS (medium) */) {
     SKD_FN(1409c00e0);
-    ReleaseGuard g;  // src: GUESS (low)
-    volatile signed __int32* refCount = *handle;  // src: GUESS (high)
-    s64 prevCount = 0;  // src: GUESS (medium)
-    if (refCount) {
-        prevCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)refCount, -1);
-        if ((int)prevCount == 1) {
-            BSScript_Array_dtor((void*)refCount);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate((void*)refCount, false);
-        }
+    RefBlock_1409c00e0* block = (RefBlock_1409c00e0*)*handle;  // src: GUESS (high)
+    if (block && _InterlockedExchangeAdd(&block->references, -1) == 1) {
+        delete block;
     }
-    return prevCount;  // src: GUESS (low)
 }
 
 // sub_1409c0d30  name: BSScript::CopyTaggedValue  // src: GUESS (confidence: medium) (copies key and type tag, then IncRefs the object slots when tag is 1; sole caller unknown)

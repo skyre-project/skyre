@@ -56,7 +56,7 @@ struct ScrapHeap : public IMemoryStore {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ScrapHeap* Construct(size_t reserve /* src: GUESS (medium) */, size_t commit /* src: GUESS (medium) */);           // sub_140cdf4e0
     SKD_METHOD void Destruct();                         // sub_140cdf620
-    SKD_METHOD void Deallocate(unsigned long long block /* src: GUESS (medium) */); // sub_140cdfc60
+    __declspec(noinline) void Deallocate(unsigned long long block /* src: GUESS (medium) */); // sub_140cdfc60
     SKD_METHOD ScrapHeap* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140ce01d0
     SKD_METHOD unsigned long long* Allocate(size_t size /* src: GUESS (medium) */, unsigned long long align /* src: GUESS (medium) */); // sub_140cdf660
     SKD_METHOD void Clean();                            // sub_140cdfe20

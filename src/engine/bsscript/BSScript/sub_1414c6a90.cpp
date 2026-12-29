@@ -4,29 +4,53 @@
 #include "skd_ints.h"
 extern "C" void sub_1414c7a60(void* elem);  // BSScript::Internal::CallFrame::ReleaseOwnedRefs
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0: BSTArrayBase::FreeBuffer
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder) throw(...);  // 140ce0ed0: BSTArrayBase::FreeBuffer
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
-extern "C" void sub_1414c6a90(clib::BSTArray<void>* owner /* src: GUESS (medium) */) {
-    try {
-        char* elems = (char*)owner->data;  // src: GUESS (medium)
-        unsigned* count = &owner->size;  // src: GUESS (medium)
+namespace {
+// one 16-byte element; its destructor releases the element's owned references
+struct ArrayElement_1414c6a90 {
+    void* key;
+    u64 value;
+    ~ArrayElement_1414c6a90() { sub_1414c7a60(this); }
+};
+
+// the storage block of the array: its buffer is freed, then the allocator's destructor runs
+struct ArrayAllocator_1414c6a90 {
+    ArrayElement_1414c6a90* entries;
+    u64 capacity;
+    void Deallocate() { BSTArrayHeapAllocator_Deallocate(this); }
+    ~ArrayAllocator_1414c6a90() { BSTArrayHeapAllocator_dtor(this); }
+};
+
+// the count at +0x10 of the array, seen as its base subobject
+struct ArrayBase_1414c6a90 {
+    unsigned int size;
+    ~ArrayBase_1414c6a90() { BSTArrayBase_dtor_e0ca0(this); }
+};
+
+// the array as its destructor sees it: the body first, then the bases in reverse order
+struct ArrayRelease_1414c6a90 : ArrayAllocator_1414c6a90, ArrayBase_1414c6a90 {
+    ~ArrayRelease_1414c6a90() noexcept(false) {
+        ArrayElement_1414c6a90* elems = entries;  // src: GUESS (medium)
         if (elems) {
-            unsigned countVal = *count;  // src: GUESS (medium)
-            if (countVal) {
-                u64 remaining = countVal;  // src: GUESS (medium)
+            unsigned int count = size;
+            if (count) {
+                u64 remaining = count;
                 do {
-                    sub_1414c7a60(elems);
-                    elems += 0x10;
+                    elems->~ArrayElement_1414c6a90();
+                    ++elems;
                     --remaining;
                 } while (remaining);
             }
-            BSTArrayHeapAllocator_Deallocate(owner);
-            *count = 0;
-            BSTArrayBase_dtor_e0ca0(count);
+            Deallocate();
+            size = 0;
         }
-    } catch (...) {
-        throw;
     }
-    BSTArrayHeapAllocator_dtor(owner);
+};
+}
+
+// body: MUDCRAB (unmapped/support/BSTArray_14c6a90.cpp)
+extern "C" void sub_1414c6a90(clib::BSTArray<void>* owner /* src: GUESS (medium) */) noexcept {
+    ((ArrayRelease_1414c6a90*)owner)->~ArrayRelease_1414c6a90();
 }

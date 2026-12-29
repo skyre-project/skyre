@@ -7,41 +7,48 @@
 namespace {
 // Struct_1414c6ff0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c6ff0_owner {
-    unsigned char _pad_0[0x30];
-    unsigned char unk30[0x38];          // 30  src: SHAPE (embedded object: address only)
-    int unk68;                          // 68
+    unsigned long long entries[6];      // 00  six entry keys, 8 bytes each; src: SHAPE
+    Struct_1414c2930* children[7];      // 30  src: SHAPE (child slots; children[0] is also the free-list link)
+    unsigned int entryCount;            // 68  src: GUESS (low) (element count, loop bound)
 };
-static_assert(sizeof(Struct_1414c6ff0_owner) == 0x6C, "Struct_1414c6ff0_owner layout");
+static_assert(sizeof(Struct_1414c6ff0_owner) == 0x70, "Struct_1414c6ff0_owner layout");
 }
 
-extern "C" long long sub_1414c2930(void* self, void* p, void* out, bool flag);
+extern "C" void sub_1414c2930(void* self, void* p, void* out, bool flag) throw(...);
 extern "C" void BSScript_Object_ReleaseHeld(void* pp /* src: GUESS (low) (callee arg) */) noexcept;  // 140383b70
-extern "C" void ScrapHeapAllocator_Dtor();  // 140ce3f60
-extern "C" void DeallocateFromScrapHeap(void*, void*);  // 140ce3f90: src: GUESS (low) (only the call shape is known)
+extern "C" void ScrapHeapAllocator_Dtor(void* self) noexcept;  // 140ce3f60
+extern "C" void DeallocateFromScrapHeap(void*, void*) throw(...);  // 140ce3f90: src: GUESS (low) (only the call shape is known)
 
 namespace {
-struct Scratch {
-    char v;
-    Scratch() : v(0) {}
-    ~Scratch() {}
+// the no-op functor of the teardown: empty, passed by address
+struct NoOpFunctor_1414c6ff0 {
 };
-typedef void (*Fn2)(char*, char*);
 }
 
-extern "C" void sub_1414c6ff0(Struct_1414c6ff0* self /* src: GUESS (medium) (container teardown, see header comment) */) {
-    Scratch g;  // src: GUESS (low) (stack scratch byte passed by address)
+namespace {
+// the tree as its destructor sees it: the body, then the scrap heap allocator base
+struct TreeAllocator_1414c6ff0 {
+    ~TreeAllocator_1414c6ff0() { ScrapHeapAllocator_Dtor(this); }
+};
+struct TreeRelease_1414c6ff0 : TreeAllocator_1414c6ff0 {
+    ~TreeRelease_1414c6ff0() noexcept(false) {
+    Struct_1414c6ff0* self = (Struct_1414c6ff0*)this;
+    NoOpFunctor_1414c6ff0 functor;
     Struct_1414c6ff0_owner* owner = (Struct_1414c6ff0_owner*)self->unk10;  // src: GUESS (medium) (node at +0x10 per header comment)
     if (owner) {
-        int count = owner->unk68;  // src: GUESS (low) (element count, loop bound)
-        if (count) {
-            unsigned long long* elem = (unsigned long long*)&owner->unk30;  // src: GUESS (medium) (element array at +0x30)
+        unsigned int left = owner->entryCount;  // src: GUESS (low) (element count, loop bound)
+        if (left) {
+            unsigned long long* entry = owner->entries;  // src: GUESS (medium) (entry keys at +0x00)
+            Struct_1414c2930** child = owner->children;  // src: GUESS (medium) (child slots at +0x30)
             do {
-                sub_1414c2930(self, elem, &g.v, true);
-                BSScript_Object_ReleaseHeld((char*)elem - 0x30);
-                ++elem;
-                --count;
-            } while (count);
-            sub_1414c2930(self, elem, &g.v, true);
+                // the child subtree is cleared before the entry in front of it is destroyed
+                sub_1414c2930(self, child, &functor, true);
+                BSScript_Object_ReleaseHeld(entry);
+                ++entry;
+                ++child;
+                --left;
+            } while (left != 0);
+            sub_1414c2930(self, child, &functor, true);
         }
         DeallocateFromScrapHeap(self, owner);
         self->unk0C -= 6;
@@ -54,5 +61,11 @@ extern "C" void sub_1414c6ff0(Struct_1414c6ff0* self /* src: GUESS (medium) (con
         DeallocateFromScrapHeap(self, cur);
     }
     self->unk08 = 0;
-    ScrapHeapAllocator_Dtor();
+    }
+};
+}
+
+// body: MUDCRAB (bsscript/BSTBTreePolicy_14c6ff0.cpp)
+extern "C" void sub_1414c6ff0(Struct_1414c6ff0* self /* src: GUESS (medium) (container teardown, see header comment) */) noexcept {
+    ((TreeRelease_1414c6ff0*)self)->~TreeRelease_1414c6ff0();
 }

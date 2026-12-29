@@ -36,7 +36,7 @@ __forceinline unsigned int* NewIdList(unsigned int count) {
 
 }
 extern "C" char BSTScatterTable_Insert_932d0(void* map, void* cell, void* list);
-extern "C" unsigned int BSTScatterTable_int_int_InsertOrAssign(clib::BSTScatterTableBody* map, const unsigned int* formId, const unsigned int* cell);
+extern "C" bool BSTScatterTable_int_int_InsertOrAssign(clib::BSTScatterTableBody* map, const unsigned int* formId, const unsigned int* cell);
 namespace {
 // Struct_140290b50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140290b50_self {

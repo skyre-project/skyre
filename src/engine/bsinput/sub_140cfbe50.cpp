@@ -19,34 +19,46 @@ struct Struct_140cfbe50_base {
 };
 static_assert(sizeof(Struct_140cfbe50_base) == 0x48, "Struct_140cfbe50_base layout");
 }
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder) throw(...);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw(...);  // 140ce0f30
 
-extern "C" void sub_140cfbe50(Struct_140cfbe50_base* self) {
-    Struct_140cfbe50_base* base = self;  // src: GUESS (medium)
-    try {
-        if (base->unk30) {
-            BSTArrayHeapAllocator_Deallocate(&base->unk30);
-            base->unk40 = 0;
+namespace {
+// heap allocator part of a holder: the element block; its destructor is BSTArrayHeapAllocator_dtor
+struct HolderAlloc_140cfbe50 {
+    void* data;  // 00
+    unsigned char _pad_08[0x8];
+    ~HolderAlloc_140cfbe50() { BSTArrayHeapAllocator_dtor(this); }
+};
+// count part of a holder, destroyed by BSTArrayBase_dtor_e0ca0
+struct HolderCount_140cfbe50 {
+    int size;  // 00
+    unsigned char _pad_4[0x4];
+    ~HolderCount_140cfbe50() { BSTArrayBase_dtor_e0ca0(this); }
+};
+// gives the element block back when its scope ends
+struct HolderRelease_140cfbe50 {
+    HolderAlloc_140cfbe50* alloc;
+    ~HolderRelease_140cfbe50() { BSTArrayHeapAllocator_Deallocate(alloc); }
+};
+// one 0x18-byte BSTArray holder inside Struct_140cfbe50_base
+struct HolderArray_140cfbe50 {
+    HolderAlloc_140cfbe50 alloc;  // 00
+    HolderCount_140cfbe50 count;  // 10
+    // free the heap block if any (and reset the count); the members are destroyed after
+    ~HolderArray_140cfbe50() {
+        if (alloc.data) {
+            { HolderRelease_140cfbe50 release{&alloc}; }
+            count.size = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&base->unk40);
-        BSTArrayHeapAllocator_dtor(&base->unk30);
-
-        if (base->unk18) {
-            BSTArrayHeapAllocator_Deallocate(&base->unk18);
-            base->unk28 = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&base->unk28);
-        BSTArrayHeapAllocator_dtor(&base->unk18);
-
-        if (base->unk00) {
-            BSTArrayHeapAllocator_Deallocate(base);
-            base->unk10 = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&base->unk10);
-        BSTArrayHeapAllocator_dtor(base);
-    } catch (...) {
-        throw;
     }
+};
+}
+
+// body: MUDCRAB (leaves/EhBSTMultiArrayDtor.cpp)
+extern "C" void sub_140cfbe50(Struct_140cfbe50_base* self) throw(...) {
+    // the three holders are destroyed from the last block to the first: +0x30, then +0x18, then +0x00
+    ((HolderArray_140cfbe50*)&self->unk30)->~HolderArray_140cfbe50();
+    ((HolderArray_140cfbe50*)&self->unk18)->~HolderArray_140cfbe50();
+    ((HolderArray_140cfbe50*)self)->~HolderArray_140cfbe50();
 }

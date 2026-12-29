@@ -28,8 +28,8 @@ struct NiTMapBase {
     SKD_METHOD NiTMapBase* DeletingDtor_UInt(unsigned int flags /* src: GUESS (medium) */) noexcept;  // sub_140769430
     SKD_METHOD NiTMapBase* DeletingDtor_UInt64_Char_UShort(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140ee9150
     SKD_METHOD NiTMapBase* DeletingDtor_UInt64_Char_NiObject__cdeclvoid(unsigned int freeFlags /* src: GUESS (low) */) noexcept; // sub_140ee91b0
-    SKD_METHOD NiTMapBase* DeletingDtor_UInt64_NiObject(int flags /* src: GUESS (medium) (bit 0 = delete this) */); // sub_140ee9210
-    SKD_METHOD NiTMapBase* DeletingDtor_unsignedlong(unsigned int flags /* src: GUESS (medium) */); // sub_140f02a00
+    __declspec(noinline) NiTMapBase* DeletingDtor_UInt64_NiObject(int flags /* src: GUESS (medium) (bit 0 = delete this) */); // sub_140ee9210
+    __declspec(noinline) NiTMapBase* DeletingDtor_unsignedlong(unsigned int flags /* src: GUESS (medium) */); // sub_140f02a00
     SKD_METHOD void* DeletingDtor_UInt64_Char_NiSequence(unsigned int flags /* src: GUESS (low) */) noexcept; // sub_140f7de50
     SKD_METHOD void Destruct_140feccf0();               // sub_140feccf0
     SKD_METHOD NiTMapBase* DeletingDtor_UInt64_UInt(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140feced0
@@ -41,7 +41,7 @@ struct NiTMapBase {
     SKD_METHOD NiTMapBase* DeletingDtor_TESObjectREFR_NiNode(unsigned int flags /* src: GUESS (high) */); // sub_1402d3770
     SKD_METHOD NiTMapBase* Destruct_1402f8d80(char flags /* src: GUESS (medium) */); // sub_1402f8d80
     SKD_METHOD NiTMapBase* DeletingDtor_NiAVObject(unsigned int freeFlag /* src: GUESS (high) */); // sub_14038c530
-    SKD_METHOD NiTMapBase* DeletingDtor_ENUM_FORM_ID(unsigned int flags /* src: GUESS (medium) */); // sub_140636b20
+    __declspec(noinline) NiTMapBase* DeletingDtor_ENUM_FORM_ID(unsigned int flags /* src: GUESS (medium) */); // sub_140636b20
     SKD_METHOD NiTMapBase* Destruct_1402d36b0(char flags /* src: GUESS (medium) */); // sub_1402d36b0
     SKD_METHOD NiTMapBase* DeletingDtor_TESForm(unsigned int flags /* src: GUESS (low) */); // sub_1402d3710
     SKD_METHOD NiTMapBase* DeletingDtor_TESObjectREFR_BSMultiBoundNode(unsigned int flags /* src: GUESS (medium) */); // sub_1402d37d0

@@ -57,7 +57,7 @@ struct NiCapsuleBV : public NiBoundingVolume {
     float capsuleRadius;                      // 3C  // src: GAMEBRYO_SRC +0x3C (old: unk3C)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long LoadBinary(NiStream* niStream /* src: GUESS (medium) */); // sub_140f38640
+    SKD_METHOD void LoadBinary(NiStream* niStream /* src: GUESS (medium) */); // sub_140f38640
     SKD_METHOD int SaveBinary(NiStream* stream /* src: GUESS (medium) */);           // sub_140f386f0
     SKD_METHOD NiCapsuleBV* Construct(float halfHeight /* src: GUESS (low) */, float radius /* src: GUESS (medium) */, unsigned int* minPt /* src: GUESS (low) */, unsigned int* maxPt /* src: GUESS (low) */);           // sub_140f387a0
     SKD_METHOD NiCapsuleBV* CreateCopy();               // sub_140f38a30

@@ -110,7 +110,7 @@ static_assert(sizeof(Struct_141202cb0_slot) == 0x8, "Struct_141202cb0_slot layou
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_1417e16e8[];
-extern "C" unsigned int BSTScatterTable_int_int_InsertOrAssign(void* table, void* key, void* value, void* inserted);
+extern "C" bool BSTScatterTable_int_int_InsertOrAssign(void* table, void* key, void* value, void* inserted);
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* functor, unsigned int cap, unsigned int elemSize);
 struct MemoryManager;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);

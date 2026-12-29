@@ -452,7 +452,7 @@ extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long 
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" char* sub_141597930(char* a);
 extern "C" long long BSSocket_Close(void* p);  // 1415b97d0
-extern "C" int BSSocketServer_Connect(void* a1, int a2);  // 1415b9930
+extern "C" void BSSocketServer_Connect(void* a1, int a2);  // 1415b9930
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 extern "C" unsigned char DAT_1436991f0;

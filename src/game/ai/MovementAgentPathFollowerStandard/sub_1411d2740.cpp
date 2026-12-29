@@ -1,3 +1,4 @@
+#include <stddef.h>
 // name: MovementAgentPathFollowerStandard::ClearPathEntries  // src: GUESS (confidence: low) (loops over 0x1C-byte entries calling a cleanup, frees the buffer, zeroes the count)
 // sub_1411d2740: if (a1->list) { for each count-entry call sub_1412479a0; sub_140ce11f0(a1); count=0; } tail-call sub_140ce0ca0(&a1->count)
 
@@ -12,28 +13,49 @@ struct Struct_1411d2740_scrapArr {
 static_assert(sizeof(Struct_1411d2740_scrapArr) == 0x20, "Struct_1411d2740_scrapArr layout");
 }
 struct ScrapArray;
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
-extern "C" void BSScrapArrayAllocator_Deallocate(void* arr /* src: GUESS (medium) */);  // 140ce11f0
-extern "C" void EmptyFunction_479a0(void*);  // 1412479a0
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(void* arr /* src: GUESS (medium) */) throw(...);  // 140ce11f0
+extern "C" void EmptyFunction_479a0(void*) throw(...);  // 1412479a0
 
-extern "C" void sub_1411d2740(Struct_1411d2740_scrapArr* scrapArr /* src: GUESS (medium) */) {
-    try {
-        char* entries = (char*)scrapArr->unk08;  // src: GUESS (medium) list base, 0x1C-byte entries
-        unsigned int* countPtr = (unsigned int*)&scrapArr->unk18;  // src: GUESS (medium) entry count
-        if (entries) {
-            if (*countPtr) {
-                unsigned int remaining = *countPtr;  // src: GUESS (high) loop counter
+namespace {
+// one 0x1C-byte element of the scrap array; its destructor is EmptyFunction_479a0
+struct ScrapElement_1411d2740 {
+    unsigned char bytes[0x1C];
+    ~ScrapElement_1411d2740() { EmptyFunction_479a0(this); }
+};
+// the count part of the array, destroyed after the elements are gone
+struct ScrapCount_1411d2740 {
+    unsigned int size;
+    ~ScrapCount_1411d2740() noexcept(false) { BSTArrayBase_dtor_e0ca0(this); }
+};
+// gives the element block back to the scrap heap when its scope ends
+struct ScrapRelease_1411d2740 {
+    void* array;
+    ~ScrapRelease_1411d2740() { BSScrapArrayAllocator_Deallocate(array); }
+};
+struct ScrapArrayOf_1411d2740 {
+    void* allocator;
+    ScrapElement_1411d2740* data;
+    unsigned long long capacity;
+    ScrapCount_1411d2740 count;
+    ~ScrapArrayOf_1411d2740() noexcept(false) {
+        if (data) {
+            ScrapElement_1411d2740* element = data;
+            if (count.size) {
+                size_t left = count.size;
                 do {
-                    EmptyFunction_479a0(entries);
-                    entries += 0x1C;
-                    --remaining;
-                } while (remaining);
+                    element->~ScrapElement_1411d2740();
+                    ++element;
+                } while (--left);
             }
-            BSScrapArrayAllocator_Deallocate(scrapArr);
-            *countPtr = 0;
+            { ScrapRelease_1411d2740 release{this}; }
+            count.size = 0;
         }
-        BSTArrayBase_dtor_e0ca0(countPtr);
-    } catch (...) {
-        throw;
     }
+};
+}
+
+// body: MUDCRAB (leaves/BSScrapArrayDtor.cpp)
+extern "C" void sub_1411d2740(Struct_1411d2740_scrapArr* scrapArr /* src: GUESS (medium) */) {
+    ((ScrapArrayOf_1411d2740*)scrapArr)->~ScrapArrayOf_1411d2740();
 }

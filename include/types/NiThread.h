@@ -37,10 +37,10 @@ struct NiThread {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char Create();                           // sub_140eaed80
     SKD_METHOD bool SetPriority(int level /* src: GUESS (high) */); // sub_140eaedf0
-    SKD_METHOD char Join();                             // sub_140eaef50
+    __declspec(noinline) char Join();                   // sub_140eaef50
     SKD_METHOD void Destruct();                         // sub_140eafe50
     SKD_METHOD unsigned int RunProcedure();             // sub_140eaffe0
-    SKD_METHOD NiThread* DeletingDtor(unsigned int deleteFlags /* src: GUESS (low) */);       // sub_140eb0010
+    SKD_METHOD NiThread* DeletingDtor(unsigned int deleteFlags /* src: GUESS (low) */) noexcept;       // sub_140eb0010
 };
 
 static_assert(sizeof(NiThread) == 0x40, "NiThread layout");

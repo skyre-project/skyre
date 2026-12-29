@@ -377,20 +377,30 @@ BSTempEffect* ConcreteTempEffectFactory::Create_BSTempEffectSPG() {
     }
 }
 
-// sub_1404b4b70  name: ConcreteTempEffectFactory<BSTempEffectSPG,6>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteTempEffectFactory@VBSTempEffectSPG@@$05@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteTempEffectFactory@VBSTempEffectSPG@@$05)
-// sub_1404b4b70: ConcreteTempEffectFactory<BSTempEffectSPG,6> ctor with optional scalar-delete (size 8).
-ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_BSTempEffectSPG(unsigned int deleteFlag /* src: GUESS (high) */) {
-    SKD_FN(1404b4b70);
-    try {
-        // first vtable is the base factory's, replaced below by the derived one
+namespace {
+// base part of the destructor: after the derived body has run, the object's vtable is the base one again
+struct DtorBase1404b4b70 {
+    ~DtorBase1404b4b70() {
+        *(void**)this = ITempEffectFactory_vftable;
+    }
+};
+// derived part: its vtable is live while the body runs, then the body unregisters slot 6
+struct DtorBody1404b4b70 : DtorBase1404b4b70 {
+    ~DtorBody1404b4b70() {
         *(void**)this = ConcreteTempEffectFactory_BSTempEffectSPG_6_vftable;
         ITempEffectFactory_UnregisterFactory(6);
-        *(void**)this = ITempEffectFactory_vftable;
-        if (deleteFlag & 1)
-            operator_delete_sized(this, 8);
-    } catch (...) {
-        throw;
     }
+};
+}
+
+// sub_1404b4b70  name: ConcreteTempEffectFactory<BSTempEffectSPG,6>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteTempEffectFactory@VBSTempEffectSPG@@$05@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteTempEffectFactory@VBSTempEffectSPG@@$05)
+// sub_1404b4b70: ConcreteTempEffectFactory<BSTempEffectSPG,6> ctor with optional scalar-delete (size 8).
+// body: MUDCRAB (skyrim_shared/refs/FormFactory4b4b70_4b4b70.cpp)
+ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_BSTempEffectSPG(unsigned int deleteFlag /* src: GUESS (high) */) noexcept {
+    SKD_FN(1404b4b70);
+    ((DtorBody1404b4b70*)this)->~DtorBody1404b4b70();
+    if (deleteFlag & 1)
+        operator_delete_sized(this, 8);
     return this;  // src: GUESS (low)
 }
 
@@ -573,20 +583,33 @@ void* ConcreteTempEffectFactory::Create_ShaderReferenceEffect() {
     return new ShaderReferenceEffect();
 }
 
-// sub_1405de0b0  name: ConcreteTempEffectFactory<ShaderReferenceEffect,10>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteTempEffectFactory@VShaderReferenceEffect@@$09@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteTempEffectFactory@VShaderReferenceEffect@@$09)
-ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_ShaderReferenceEffect(unsigned int deleteFlags /* src: GUESS (medium) */) {
-    SKD_FN(1405de0b0);
-    try {
+namespace {
+}
+
+namespace {
+// base part of the destructor: after the derived body has run, the object's vtable is the base one again
+struct DtorBase1405de0b0 {
+    ~DtorBase1405de0b0() {
+        *(void**)this = ITempEffectFactory_vftable;
+    }
+};
+// derived part: its vtable is live while the body runs, then the body unregisters slot 10
+struct DtorBody1405de0b0 : DtorBase1405de0b0 {
+    ~DtorBody1405de0b0() {
         *(void**)this = ConcreteTempEffectFactory_ShaderReferenceEffect_10_vftable;
         ITempEffectFactory_UnregisterFactory(0xA);
-        *(void**)this = ITempEffectFactory_vftable;
-        // Bit 0 of the flags requests freeing the object after destruction.
-        if ((deleteFlags & 1) != 0)
-            operator_delete_sized(this, 8);
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+};
+}
+
+// sub_1405de0b0  name: ConcreteTempEffectFactory<ShaderReferenceEffect,10>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteTempEffectFactory@VShaderReferenceEffect@@$09@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteTempEffectFactory@VShaderReferenceEffect@@$09)
+// body: MUDCRAB (skyrim_shared/refs/FormFactory5de0b0_5de0b0.cpp)
+ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_ShaderReferenceEffect(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
+    SKD_FN(1405de0b0);
+    ((DtorBody1405de0b0*)this)->~DtorBody1405de0b0();
+    if (deleteFlags & 1)
+        operator_delete_sized(this, 8);
+    return this;  // src: GUESS (low)
 }
 
 // sub_1405e1be0  name: ConcreteTempEffectFactory<ShaderReferenceEffect,10>::~ConcreteTempEffectFactory  // src: EXE (stores the vtables ConcreteTempEffectFactory<ShaderReferenceEffect,10> -> ITempEffectFactory into its object in this order (RTTI))

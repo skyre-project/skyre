@@ -2,7 +2,7 @@
 #include "types/_nested.h"
 #include <windows.h>
 
-extern "C" long long BSScript_RefCountedRelease(void* p);  // 1409c00e0
+extern "C" void BSScript_RefCountedRelease(void* p);  // 1409c00e0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30

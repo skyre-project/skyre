@@ -17,28 +17,49 @@ static_assert(sizeof(Struct_1414c6a10_self) == 0x20, "Struct_1414c6a10_self layo
 
 struct ScrapArray;
 
-extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
-extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
-extern "C" void sub_1414c7a60(void* self);
+extern "C" void BSTArrayBase_dtor_e0ca0(void*) throw(...);  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(void* arr) throw(...);  // 140ce11f0
+extern "C" void sub_1414c7a60(void* self) throw(...);
 
-extern "C" void* sub_1414c6a10(Struct_1414c6a10_self* self /* src: GUESS (high) */) {
-    char* data = self->unk08;  // src: GUESS (high) (scrap array element base at +0x8)
-    unsigned int* countPtr = (unsigned int*)&self->unk18;  // src: GUESS (medium) (count field at +0x18)
-    try {
+namespace {
+// one 0x10-byte element of the scrap array; its destructor is sub_1414c7a60
+struct ScrapElement_1414c6a10 {
+    unsigned char bytes[0x10];
+    ~ScrapElement_1414c6a10() { sub_1414c7a60(this); }
+};
+// the count part of the array, destroyed after the elements are gone
+struct ScrapCount_1414c6a10 {
+    unsigned int size;
+    ~ScrapCount_1414c6a10() noexcept(false) { BSTArrayBase_dtor_e0ca0(this); }
+};
+// gives the element block back to the scrap heap when its scope ends
+struct ScrapRelease_1414c6a10 {
+    void* array;
+    ~ScrapRelease_1414c6a10() { BSScrapArrayAllocator_Deallocate(array); }
+};
+struct ScrapArrayOf_1414c6a10 {
+    void* allocator;
+    ScrapElement_1414c6a10* data;
+    unsigned long long capacity;
+    ScrapCount_1414c6a10 count;
+    ~ScrapArrayOf_1414c6a10() noexcept(false) {
         if (data) {
-            if (*countPtr) {
-                size_t remaining = (unsigned int)*countPtr;  // src: GUESS (medium) (loop counter)
+            ScrapElement_1414c6a10* element = data;
+            if (count.size) {
+                size_t left = count.size;
                 do {
-                    sub_1414c7a60(data);
-                    data += 0x10;
-                    --remaining;
-                } while (remaining);
+                    element->~ScrapElement_1414c6a10();
+                    ++element;
+                } while (--left);
             }
-            BSScrapArrayAllocator_Deallocate(self);
-            *countPtr = 0;
+            { ScrapRelease_1414c6a10 release{this}; }
+            count.size = 0;
         }
-    } catch (...) {
-        throw;
     }
-    return ((void* (*)(void*))BSTArrayBase_dtor_e0ca0)(countPtr);
+};
+}
+
+// body: MUDCRAB (leaves/BSScrapArrayDtor.cpp)
+extern "C" void sub_1414c6a10(Struct_1414c6a10_self* self /* src: GUESS (medium) */) {
+    ((ScrapArrayOf_1414c6a10*)self)->~ScrapArrayOf_1414c6a10();
 }

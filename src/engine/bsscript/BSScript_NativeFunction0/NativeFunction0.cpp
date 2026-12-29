@@ -142,8 +142,8 @@ extern "C" void BSScript_NF_util_NativeFunctionBase_dtor(BSScript__NF_util__Nati
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct Struct_14149c7d0;
 struct Variant;
-extern "C" void BSScript_Variable_Cleanup(unsigned long long* variant);  // 141491a00
-extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
+extern "C" void BSScript_Variable_Cleanup(unsigned long long* variant) throw(...);  // 141491a00
+extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src) throw(...);  // 141491b00
 extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr);  // 14149e7f0
 extern "C" void* BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(int* a);  // 1409fdef0
 extern "C" void sub_1409fd560(unsigned long long* dst, void* src, void* a3);
@@ -204,7 +204,6 @@ struct Scratch {
     ~Scratch() { BSScript_Variable_Cleanup(v); }
 };
 }
-extern "C" void BSScript_Internal_VirtualMachine_GetPropertyValue_09d70(struct Variant_140a0ea70* out, TESNPC* v, void* a3);  // 140a09d70
 struct Variant_140a0ea70 {
     unsigned long long d[4];
 };
@@ -216,7 +215,6 @@ struct Holder {
 };
 }
 typedef long long (*fn_t)(long long, unsigned int, long long);
-extern "C" void sub_140a0a2d0(void* out, long long r, long long a3);
 extern "C" void sub_140a0a830(void* out, TESPackage* v, void* ctx);
 namespace {
 struct VariantGuard_140a0ec50 {
@@ -229,14 +227,6 @@ namespace {
 struct Slot {
     unsigned long long v[4];
     ~Slot() { BSScript_Variable_Cleanup(v); }
-};
-}
-extern "C" void BSScript_GetObjectPropertyValue(void* dst, long long v, long long a3);  // 140a0ad90
-namespace {
-struct VGuard_140a0ed90 {
-    unsigned long long d[4];
-    VGuard_140a0ed90(long long v /* src: GUESS (low) */, long long a3 /* src: GUESS (low) */) { BSScript_GetObjectPropertyValue(d, v, a3); }
-    ~VGuard_140a0ed90() { BSScript_Variable_Cleanup(d); }
 };
 }
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
@@ -1086,24 +1076,33 @@ char NativeFunction0::MarshallAndDispatch_Actor_ToTESFaction(int* lookup /* src:
     return 0;
 }
 
+namespace {
+// a script Variable (16 bytes) that releases itself when it goes out of scope
+struct ScriptVariableResult {
+    unsigned long long data[2];
+    ~ScriptVariableResult() { BSScript_Variable_Cleanup(data); }
+};
+}
+extern "C" ScriptVariableResult BSScript_Internal_VirtualMachine_GetPropertyValue_09d70(TESNPC* value, void* vm) throw(...);  // 140a09d70
+
 // sub_140a0ea70  name: BSScript::NativeFunction0<Actor,TESNPC *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // sub_140a0ea70: dispatch through this+0x50 on a looked-up record, store result into a Variant, return success flag.
+// body: MUDCRAB (bsscript/NativeFunction0_a0ea70.cpp)
 char NativeFunction0::MarshallAndDispatch_140a0ea70(unsigned* key /* src: GUESS (medium) */, void* ctx /* src: GUESS (low) */, unsigned argIndex /* src: GUESS (low) */, void* outDst /* src: GUESS (medium) */, unsigned long long* srcRef__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* srcRef = (BSScript__StackFrame*)srcRef__p;
     SKD_FN(140a0ea70);
     typedef long long (*Fn)(void*, unsigned, long long);
-    BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)srcRef->parent, (unsigned long long)(srcRef));
+    Struct_14149c7d0* stack = (Struct_14149c7d0*)srcRef->parent;
+    BSScript_Stack_GetPageForFrame(stack, (unsigned long long)srcRef);
     Fn dispatch = (Fn)this->stub;  // src: GUESS (medium)
-    long long record = ((long long (*)(unsigned* self))BSScript_TypeTraits_Actor_ExtractFromVariable)(key);  // src: GUESS (medium)
+    long long record = BSScript_TypeTraits_Actor_ExtractFromVariable((int*)key, (long long)ctx);  // src: GUESS (medium)
     if (record) {
         TESNPC* resultPtr = (TESNPC*)dispatch(ctx, argIndex, record);  // src: GUESS (medium)
-        Variant_140a0ea70 tmp;  // src: GUESS (low)
-        BSScript_Internal_VirtualMachine_GetPropertyValue_09d70(&tmp, resultPtr, ctx);
-        BSScript_Variable_Assign((unsigned long long*)outDst, (unsigned long long*)&tmp);
-        BSScript_Variable_Cleanup((unsigned long long*)&tmp);
+        ScriptVariableResult result = BSScript_Internal_VirtualMachine_GetPropertyValue_09d70(resultPtr, ctx);
+        BSScript_Variable_Assign((unsigned long long*)outDst, result.data);
         return 1;
     }
-    return record;
+    return 0;
 }
 
 // sub_140a0eb10  name: BSScript::NativeFunction0<Actor,TESObjectARMO *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
@@ -1127,25 +1126,26 @@ char NativeFunction0::MarshallAndDispatch_Actor_ToTESObjectARMO(int* targetRef /
     return dispatched;  // src: GUESS (low)
 }
 
+extern "C" ScriptVariableResult sub_140a0a2d0(long long value, long long vm) throw(...);
+
 // sub_140a0ebb0  name: BSScript::NativeFunction0<Actor,TESObjectREFR *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // Resolves a handler via sub_140a0d920, invokes this->vtbl slot 0x50, copies the Variant result and releases it.
+// body: MUDCRAB (bsscript/NativeFunction0_a0ebb0.cpp)
 char NativeFunction0::MarshallAndDispatch_Actor_ToTESObjectREFR(int* lookupKey /* src: GUESS (low) */, long long ctx /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, unsigned long long* dst /* src: GUESS (medium) */, unsigned long long* src__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* src = (BSScript__StackFrame*)src__p;
     SKD_FN(140a0ebb0);
-    BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)src->parent, (unsigned long long)(src));
+    Struct_14149c7d0* stack = (Struct_14149c7d0*)src->parent;
+    BSScript_Stack_GetPageForFrame(stack, (unsigned long long)src);
     // offset 0x50 lies past the modelled NativeFunction0 prefix (size 0x50), so it is read raw
     fn_t invoke = (fn_t)this->stub;  // slot at +0x50 is the handler entry point (src: GUESS (low))
     long long handler = BSScript_TypeTraits_Actor_ExtractFromVariable(lookupKey, ctx);  // src: GUESS (medium)
-    char result = 0;  // src: GUESS (medium)
     if (handler) {
         long long returnValue = invoke(ctx, flags, handler);  // src: GUESS (medium)
-        unsigned long long returnVariant[4];  // Variant-sized scratch copy of the result (src: GUESS (medium))
-        sub_140a0a2d0(returnVariant, returnValue, ctx);
-        BSScript_Variable_Assign(dst, returnVariant);
-        BSScript_Variable_Cleanup(returnVariant);
-        result = 1;
+        ScriptVariableResult returnVariant = sub_140a0a2d0(returnValue, ctx);
+        BSScript_Variable_Assign(dst, returnVariant.data);
+        return 1;
     }
-    return result;
+    return 0;
 }
 
 // sub_140a0ec50  name: BSScript::NativeFunction0<Actor,TESPackage *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
@@ -1188,22 +1188,24 @@ char NativeFunction0::MarshallAndDispatch_Actor_ToTESRace(unsigned* key /* src: 
     return 1;
 }
 
+extern "C" ScriptVariableResult BSScript_GetObjectPropertyValue(long long value, long long vm) throw(...);  // 140a0ad90
+
 // sub_140a0ed90  name: BSScript::NativeFunction0<Actor,TESShout *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // sub_140a0ed90: cloned from sub_140a1c270 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140a0ed90: resolve via sub_140a0d920, call this->vfn+0x50, build a Variant temp, copy to out, return success flag.
+// body: MUDCRAB (bsscript/NativeFunction0_a0ed90.cpp)
 char NativeFunction0::MarshallAndDispatch_Actor_ToTESShout(int* target /* src: GUESS (low) */, long long arg /* src: GUESS (low) */, unsigned int mode /* src: GUESS (low) */, void* out /* src: GUESS (medium) */, unsigned long long* slot__p /* src: GUESS (low) */) {
     BSScript__StackFrame* slot = (BSScript__StackFrame*)slot__p;
     SKD_FN(140a0ed90);
-    BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)slot->parent, (unsigned long long)(slot));
+    Struct_14149c7d0* stack = (Struct_14149c7d0*)slot->parent;
+    BSScript_Stack_GetPageForFrame(stack, (unsigned long long)slot);
     long long (*fn)(long long, unsigned int, long long) =  // src: GUESS (medium)
         *(long long (**)(long long, unsigned int, long long))(&this->stub);
     long long resolved = BSScript_TypeTraits_Actor_ExtractFromVariable(target, arg);  // src: GUESS (medium)
     if (resolved) {
         s64 result = fn(arg, mode, resolved);  // src: GUESS (medium)
-        {
-            VGuard_140a0ed90 g(result, arg);  // src: GUESS (low)
-            BSScript_Variable_Assign((unsigned long long*)out, g.d);
-        }
+        ScriptVariableResult value = BSScript_GetObjectPropertyValue(result, arg);  // src: GUESS (low)
+        BSScript_Variable_Assign((unsigned long long*)out, value.data);
         return 1;
     }
     return 0;

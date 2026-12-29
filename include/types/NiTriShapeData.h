@@ -112,7 +112,7 @@ struct NiTriShapeData : public NiTriBasedGeomData {
     void* pusTriList;                         // 78  // src: FNV_XBOX_PDB
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long LoadBinary_140f17050(NiStream* stream /* src: GUESS (high) */); // sub_140f17050
+    SKD_METHOD void LoadBinary_140f17050(NiStream* stream /* src: GUESS (high) */); // sub_140f17050
     SKD_METHOD NiTriShapeData* Construct_140f17410(int unk2 /* src: GUESS (low) */, NiPoint3* unk3 /* src: GUESS (low) */, NiPoint3* unk4 /* src: GUESS (low) */, void* extraA /* src: GUESS (low) */, void* geoData /* src: GUESS (medium) */, int unk7 /* src: GUESS (low) */, int vertexCount /* src: GUESS (medium) */, void* triList /* src: GUESS (medium) */); // sub_140f17410
     SKD_METHOD NiTriShapeData* Construct_140f174a0(int flags /* src: GUESS (low) */, NiPoint3* a3 /* src: GUESS (low) */, void* a4 /* src: GUESS (low) */, void* a5 /* src: GUESS (low) */, int triangleCount /* src: GUESS (medium) */, void* triList /* src: GUESS (medium) */); // sub_140f174a0
     SKD_METHOD NiTriShapeData* Construct_140f17520(int arg2 /* src: GUESS (low) */, NiPoint3* arg3 /* src: GUESS (low) */, NiPoint3* arg4 /* src: GUESS (low) */, void* arg5 /* src: GUESS (low) */, int arg6 /* src: GUESS (low) */, int triCount /* src: GUESS (medium) */, void* triList /* src: GUESS (medium) */); // sub_140f17520

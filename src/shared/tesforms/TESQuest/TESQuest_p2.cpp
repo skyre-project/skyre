@@ -40,7 +40,7 @@ extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(char* src, unsigned* out);  /
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" bool BSTScatterTable_u32_u32_insert_or_assign(char* t, unsigned* key, unsigned* value, void* scratch);  // 140297930
-extern "C" unsigned BSTScatterTable_int_int_InsertOrAssign(char* map, unsigned* key, unsigned* value, void* scratch);  // 140293160
+extern "C" bool BSTScatterTable_int_int_InsertOrAssign(char* map, unsigned* key, unsigned* value, void* scratch);  // 140293160
 extern "C" void BGSQuestInstanceText_UpdateValueForAlias(void* a1, void* a2, TESQuest* a3);  // 140399ad0
 extern "C" long long sub_1403db930(char* a1, void* scratch);
 extern "C" char BGSScene_RestartActiveActionForAlias(BGSScene* self, unsigned key);  // 1403a8830

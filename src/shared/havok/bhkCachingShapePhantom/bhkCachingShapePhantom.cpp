@@ -81,7 +81,7 @@ static_assert(sizeof(Struct_141096630_block) == 0x70, "Struct_141096630_block la
 }
 extern "C" char DAT_141a88de0[];
 extern "C" int DAT_143338730;
-extern "C" void* bhkShapePhantom_dtor_873b0(void** self, long long a2);  // 1410873b0
+extern "C" void* bhkShapePhantom_dtor_873b0(void* self) throw(...);  // 1410873b0
 #include <stdint.h>
 #include "global_names.h"  // global names
 namespace {
@@ -133,7 +133,7 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char* sub_140b66080(char* a1, void* a2, char* a3, int a4);
 extern "C" unsigned int DAT_14325a844;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 // 140cde250
 namespace {
@@ -297,16 +297,30 @@ long long bhkCachingShapePhantom::Init(char* shapeInfo /* src: GUESS (low) (a2 h
     return result;
 }
 
+namespace {
+// the destructor chain of the class: the class body first, then the base destructor run when its scope ends
+struct DtorBase141097020 {
+    ~DtorBase141097020() {
+        bhkShapePhantom_dtor_873b0(this);
+    }
+};
+struct DtorBody141097020 : DtorBase141097020 {
+    ~DtorBody141097020() {
+        (*(void**)this) = bhkCachingShapePhantom_vftable;
+        ((bhkSerializable*)this)->bhkSerializable::Kill();
+        --g_bhkCachingShapePhantom_count;
+    }
+};
+}
+
 // sub_141097020  name: bhkCachingShapePhantom::~bhkCachingShapePhantom  // src: COMMONLIB (vtable slot 0x0: ~bhkCachingShapePhantom() override)
 // sub_141097020: bhkCachingShapePhantom scalar deleting dtor (vptr set, base dtors, optional free of 0x30 bytes).
-void** bhkCachingShapePhantom::DeletingDtor_141097020(unsigned int flags /* src: GUESS (high) */) {
+// body: MUDCRAB (unmapped/support/BhkCachingShapePhantom_1097020.cpp)
+void** bhkCachingShapePhantom::DeletingDtor_141097020(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(141097020);
-    (*(void**)this) = bhkCachingShapePhantom_vftable;
-    this->bhkSerializable::Kill();
-    --g_bhkCachingShapePhantom_count;
-    ((void (*)(void* self))bhkShapePhantom_dtor_873b0)(this);
+    ((DtorBody141097020*)this)->~DtorBody141097020();
     if ((flags & 1) != 0)
-        reinterpret_cast<void (*)(void*, unsigned int)>(&operator_delete_sized)(this, 0x30);
+        operator_delete_sized(this, 0x30);
     return reinterpret_cast<void**>(this);
 }
 

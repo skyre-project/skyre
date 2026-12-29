@@ -7,7 +7,7 @@
 struct UI_Text;
 extern "C" void UI_Text_SetColor(UI_Text*, int);  // 1415f51f0
 extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
-extern "C" unsigned int UI_Button3_SetFromRgba(void*, unsigned int);  // 1415f1470
+extern "C" void UI_Button3_SetFromRgba(void*, unsigned int);  // 1415f1470
 
 // sub_1415f2070  name: UI_Button3::SetComponentMode  // src: GUESS (confidence: low) (mode switch on enable byte +9, file path)
 // sub_1415f2070 -- switch a component between modes. If the enable byte (+9) is clear: mode 2, push

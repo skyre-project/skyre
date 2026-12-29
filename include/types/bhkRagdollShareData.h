@@ -95,7 +95,7 @@ struct bhkRagdollShareData : public NiObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkRagdollShareData* Construct();        // sub_14106bec0
     SKD_METHOD void** Destruct();                       // sub_14106bf10
-    SKD_METHOD bhkRagdollShareData* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_14107b1a0
+    SKD_METHOD bhkRagdollShareData* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) noexcept;       // sub_14107b1a0
 };
 
 static_assert(sizeof(bhkRagdollShareData) == 0x40, "bhkRagdollShareData layout");

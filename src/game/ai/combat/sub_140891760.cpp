@@ -49,7 +49,7 @@ struct Map;
 extern "C" unsigned int CombatPathingRequestGeneric_GetType_92830(void);  // 140892830: CombatPathingRequestGeneric_GetCachedKey
 extern "C" unsigned int CombatPathT_GetObjectType_926f0(void);  // 1408926f0
 extern "C" u64 BSTScatterTable_int_InsertOrAssign(void* map, int* pkey, u64* pval, void* hidden);  // 1404e33a0
-extern "C" u64 BSTScatterTable_Insert_f34a0(void* map, int* pkey, u64* pval, void* hidden);  // 1404f34a0
+extern "C" bool BSTScatterTable_Insert_f34a0(void* map, int* pkey, u64* pval, void* hidden);  // 1404f34a0
 extern "C" bool BSScatterTable_Insert_0d6f0(Map* m, int* pkey, u64* pval, void* hidden);  // 14080d6f0
 extern "C" void* crt_memset(void*, int, u64);  // 1415a97f8
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930

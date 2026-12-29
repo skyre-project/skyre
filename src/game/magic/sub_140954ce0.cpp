@@ -5,7 +5,7 @@
 #include <windows.h>
 #include "skd_ints.h"
 
-extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
+extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned int key);  // 140ce2570
 extern "C" void BSTScatterTable_Grow_56f80(void* self);  // 140956f80
 
 namespace {
@@ -17,92 +17,88 @@ struct Node {
 };
 }
 
-extern "C" char sub_140954ce0(clib::BSTScatterTableBody* self /* src: GUESS (medium) */, unsigned* key /* src: GUESS (medium) */, u64* value /* src: GUESS (medium) */) {
-    unsigned keyHash;  // src: GUESS (medium) hash of the key
-    unsigned keyHashOld;  // src: GUESS (medium) hash of the existing node's key
-    unsigned hash;  // src: GUESS (medium) hash of the key, reused for bucket index
-    unsigned freeIdx;  // src: GUESS (medium) free-list scan index
-    unsigned mask;  // src: GUESS (medium) bucket count minus one
-    int count;  // src: GUESS (medium) free-slot counter
-    Node* buckets;  // src: GUESS (medium) bucket array base
-    Node* slot;  // src: GUESS (medium) target bucket node
-    Node* cur;  // src: GUESS (medium) chain walker
-    Node* freeNode;  // src: GUESS (medium) node taken from the free list
-    Node* candidate;  // src: GUESS (medium) free-list candidate
-    Node* homeSlot;  // src: GUESS (medium) home bucket of the displaced node
-    Node* nextTmp;  // src: GUESS (medium) saved next pointer
-    Node* prev;  // src: GUESS (medium) chain predecessor
-    Node* head;  // src: GUESS (medium) current bucket list head
-    Node* oldHead;  // src: GUESS (medium) previous list head
-
-    BSCRC32_CRC_4Bytes(&keyHash, *key);
-    hash = keyHash;
-
-top:
-    buckets = (Node*)self->entries;
-    if (!buckets) {
-        BSTScatterTable_Grow_56f80(self);
-        goto top;
+namespace {
+// BSCRC32 hash of one key, computed on construction
+struct CRC32Hash_140954ce0 {
+    unsigned int hashValue;
+    // out of line: the original calls a constructor for this (0x140ce2570)
+    __declspec(noinline) explicit CRC32Hash_140954ce0(unsigned int key) {
+        BSCRC32_CRC_4Bytes(&hashValue, key);
     }
-    mask = self->capacity - 1;
-    slot = buckets + (hash & mask);
-    if (slot->next) {
-        // Bucket is occupied: first look for an existing entry with this key.
-        cur = buckets + (hash & mask);
+};
+
+// writes a key, value and chain link into a bucket node
+inline void SetNode_140954ce0(Node* slot, const unsigned int& key, const unsigned long long& value, Node* next) {
+    slot->key = key;
+    slot->val = value;
+    slot->next = next;
+}
+
+// takes one node from the free cursor; nullptr when the table has no free node left
+Node* GetNewNode_140954ce0(clib::BSTScatterTableBody* self, Node* table) {
+    Node* result = nullptr;
+    const unsigned int available = self->free;
+    if (available != 0) {
+        const unsigned int mask = self->capacity - 1;
         do {
-            if (cur->key == *key) {
-                cur->val = *value;
-                return 1;
+            self->good = (self->good - 1) & mask;
+            Node* candidate = table + self->good;
+            if (candidate->next == nullptr)
+                result = candidate;
+        } while (result == nullptr);
+        self->free = available - 1;
+    }
+    return result;
+}
+}
+
+// body: MUDCRAB (unmapped/support/Function_954ce0.cpp)
+extern "C" bool sub_140954ce0(clib::BSTScatterTableBody* self /* src: GUESS (medium) */, unsigned* key /* src: GUESS (medium) */, u64* value /* src: GUESS (medium) */, bool* replaced /* unused by the body, present in the original signature */) {
+    CRC32Hash_140954ce0 keyHash(*key);
+    const unsigned int hash = keyHash.hashValue;  // src: GUESS (medium) hash of the key, reused for bucket index
+    for (;;) {
+        Node* table = (Node*)self->entries;
+        if (table) {
+            const unsigned int mask = self->capacity - 1;
+            Node* bucket = table + (hash & mask);
+            if (!bucket->next) {
+                // empty bucket: the new node goes straight in
+                SetNode_140954ce0(bucket, *key, *value, (Node*)self->sentinel);
+                --*(int*)&self->free;
+                return true;
             }
-            cur = cur->next;
-        } while (cur != (Node*)self->sentinel);
-        count = self->free;
-        freeNode = 0;
-        if (!count) {
-            BSTScatterTable_Grow_56f80(self);
-            goto top;
+
+            // occupied bucket: first look for an existing entry with this key
+            Node* cursor = bucket;
+            do {
+                if (cursor->key == *key) {
+                    cursor->val = *value;
+                    return true;
+                }
+                cursor = cursor->next;
+            } while (cursor != (Node*)self->sentinel);
+
+            Node* freeSlot = GetNewNode_140954ce0(self, table);
+            if (freeSlot) {
+                CRC32Hash_140954ce0 bucketHash(bucket->key);
+                const unsigned int existingHash = bucketHash.hashValue;  // src: GUESS (medium) hash of the existing node's key
+                Node* home = table + (existingHash & (unsigned)(self->capacity - 1));
+                if (bucket == home) {
+                    // colliding node sits in its home bucket: link the new node after it
+                    SetNode_140954ce0(freeSlot, *key, *value, bucket->next);
+                    bucket->next = freeSlot;
+                } else {
+                    // colliding node is displaced: move it to the free node and claim the slot
+                    Node* prev = home;
+                    while (prev->next != bucket)
+                        prev = prev->next;
+                    *freeSlot = *bucket;
+                    prev->next = freeSlot;
+                    SetNode_140954ce0(bucket, *key, *value, (Node*)self->sentinel);
+                }
+                return true;
+            }
         }
-        // Scan downward from the free cursor for an empty bucket.
-        freeIdx = self->good;
-        do {
-            freeIdx = mask & (freeIdx - 1);
-            self->good = freeIdx;
-            candidate = buckets + freeIdx;
-            if (candidate->next)
-                candidate = freeNode;
-            freeNode = candidate;
-        } while (!candidate);
-        self->free = count - 1;
-        if (!freeNode) {
-            BSTScatterTable_Grow_56f80(self);
-            goto top;
-        }
-        BSCRC32_CRC_4Bytes(&keyHashOld, slot->key);
-        homeSlot = buckets + (keyHashOld & (unsigned)(self->capacity - 1));
-        if (slot == homeSlot) {
-            // Colliding node sits in its home bucket: link the new node after it.
-            nextTmp = slot->next;
-            freeNode->key = *key;
-            freeNode->val = *value;
-            freeNode->next = nextTmp;
-            slot->next = freeNode;
-        } else {
-            // Colliding node is displaced: move it to the free node and claim the slot.
-            for (prev = homeSlot->next; prev != slot; prev = prev->next)
-                homeSlot = prev;
-            *freeNode = *slot;
-            homeSlot->next = freeNode;
-            oldHead = (Node*)self->sentinel;
-            slot->key = *key;
-            slot->val = *value;
-            slot->next = oldHead;
-        }
-    } else {
-        head = (Node*)self->sentinel;
-        slot->key = *key;
-        slot->val = *value;
-        slot->next = head;
-        --*(int*)&self->free;
+        BSTScatterTable_Grow_56f80(self);
     }
-    return 1;
 }

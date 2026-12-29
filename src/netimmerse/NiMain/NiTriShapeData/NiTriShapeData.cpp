@@ -70,56 +70,41 @@ struct TagScope_140f17950 {
 };
 }
 
+namespace {
+// reads count elements of width bytes into dst and advances the stream position by the bytes read
+inline long long ReadElements_140f17050(NiBinaryStream* reader, void* dst, unsigned int width, unsigned int count = 1) {
+    int componentSize = width;
+    long long bytesRead = (((RdFn)reader->_readFn))(reader, dst, width * count, &componentSize, 1);
+    *(int*)&reader->_absoluteCurrentPos += (int)bytesRead;
+    return bytesRead;
+}
+}
 // sub_140f17050  name: NiTriShapeData::LoadBinary  // src: FO4_PDB (NiTriShapeData::LoadBinary, vttail_end sim 0.82)
 // sub_140f17050: stream-read header/records into a1 buffers via a2+0x298 stream vtable.
-long long NiTriShapeData::LoadBinary_140f17050(NiStream* stream /* src: GUESS (high) */) {
+// body: MUDCRAB (unmapped/support/NiTriShapeData_f17050.cpp)
+void NiTriShapeData::LoadBinary_140f17050(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f17050);
-    NiStream* s = stream;  // src: GUESS (low) raw byte view of the stream for the 0x298 reader slot
-    long long bytesRead;  // src: GUESS (medium)
     this->NiTriBasedGeomData::LoadBinary(stream);
-    NiBinaryStream* reader = s->iStr;  // src: GUESS (medium) stream reader sub-object
-    int readSize = 4;  // src: GUESS (medium) element size passed by pointer
-    bytesRead = (((RdFn)reader->_readFn))(reader, &this->triListLength, 4, &readSize, 1);
-    readSize = 1;
-    *(int*)&reader->_absoluteCurrentPos += (int)bytesRead;
-    NiBinaryStream* flagReader = s->iStr;  // src: GUESS (medium) reader for the tri-list flag
+    ReadElements_140f17050(stream->iStr, &this->triListLength, 4);
     char hasTriList;  // src: GUESS (medium) flag gating the tri list read
-    bytesRead = (((RdFn)flagReader->_readFn))(flagReader, &hasTriList, 1, &readSize, 1);
-    *(int*)&flagReader->_absoluteCurrentPos += (int)bytesRead;
+    ReadElements_140f17050(stream->iStr, &hasTriList, 1);
     if (hasTriList) {
         unsigned int triCount = this->triListLength;  // src: GUESS (medium) number of tri-list entries
         if (triCount) {
             long long triList = crt_NiMalloc((long long)triCount * 2);  // src: GUESS (medium) allocated tri-list buffer
             int triListLen = this->triListLength;  // src: GUESS (medium) tri-list length in entries
             *(long long*)&this->pusTriList = triList;
-            NiBinaryStream* triReader = s->iStr;  // src: GUESS (medium) reader for the tri-list payload
-            readSize = 2;
-            bytesRead = (((RdFn)triReader->_readFn))(triReader, (void*)triList, triListLen + triListLen, &readSize, 1);
-            *(int*)&triReader->_absoluteCurrentPos += (int)bytesRead;
+            ReadElements_140f17050(stream->iStr, (void*)triList, 2, triListLen);
         }
     }
     unsigned short recordCount;  // src: GUESS (medium) number of records that follow
-    NiBinaryStream* countReader = s->iStr;  // src: GUESS (medium) reader for the record count
-    readSize = 2;
-    bytesRead = (((RdFn)countReader->_readFn))(countReader, &recordCount, 2, &readSize, 1);
-    *(int*)&countReader->_absoluteCurrentPos += (int)bytesRead;
-    long long ret = recordCount;  // src: GUESS (low)
-    if (recordCount) {
-        unsigned short i = 0;  // src: GUESS (medium) loop index
-        int recSize;  // src: GUESS (medium) element size for the record read
-        do {
-            NiBinaryStream* recReader = s->iStr;  // src: GUESS (medium) reader for each record
-            recSize = 2;
-            ret = (((RdFn)recReader->_readFn))(recReader, &readSize, 2, &recSize, 1);
-            *(int*)&recReader->_absoluteCurrentPos += (int)ret;
-            if ((unsigned short)readSize) {
-                NiBinaryStream* skipReader = s->iStr;  // src: GUESS (medium) reader used to skip the record payload
-                ret = ((long long (*)(void*, unsigned int))(*(const NiBinaryStream_vtbl**)skipReader)->seek)(skipReader, 2 * (unsigned int)(unsigned short)readSize);
-            }
-            ++i;
-        } while (i < recordCount);
+    ReadElements_140f17050(stream->iStr, &recordCount, 2);
+    if (recordCount) for (unsigned short i = 0; i < recordCount; ++i) {
+        unsigned short count;  // src: GUESS (medium) payload size of the record
+        ReadElements_140f17050(stream->iStr, &count, 2);
+        if (count)
+            stream->iStr->seek(2 * (unsigned int)count);
     }
-    return ret;  // src: GUESS (low)
 }
 
 namespace {

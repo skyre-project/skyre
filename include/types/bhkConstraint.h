@@ -143,7 +143,7 @@ struct bhkConstraint : public bhkSerializable {
     SKD_METHOD bool sub_141091af0(bool flag /* src: GUESS (medium) */); // sub_141091af0
     __declspec(noinline) void SetEntityA_141091970(hkReferencedObject* referencedObject); // sub_141091970
     __declspec(noinline) void SetEntityB_141091a10(hkReferencedObject* obj); // sub_141091a10
-    SKD_METHOD long long CopyMembers_141091ca0(bhkConstraint* ctx /* src: GUESS (low) */, NiCloningProcess* cache /* src: GUESS (low) */); // sub_141091ca0
+    SKD_METHOD void CopyMembers_141091ca0(bhkConstraint* ctx /* src: GUESS (low) */, NiCloningProcess* cache /* src: GUESS (low) */); // sub_141091ca0
 };
 
 static_assert(sizeof(bhkConstraint) == 0x20, "bhkConstraint layout");

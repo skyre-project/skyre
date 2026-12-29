@@ -675,23 +675,33 @@ bool CombatInventory::CheckSlot(BGSEquipSlot* group /* src: GUESS (medium) */) {
 // sub_140825340  name: CombatInventory::GetNodeBitMask  // src: GUESS (confidence: low) (recurses over child array; leaf returns 1<<index found in owner's flat list at +0xe0)
 // sub_140825340 -- bit mask of `node` in the owner's flat list (a1+0xe0: data +0, count +0x10): a leaf (no children,
 // +0x30 == 0) yields 1 << its index in that list (0 when absent); an inner node ORs the masks of its children
-// (+0x20 array, count +0x30). An unwritten trap stub until 2026-11-12 (melee fight, attacknpc.txt).
+// (+0x20 array, count +0x30).
+namespace {
+// child i of a node with children (the node's child array at +0x20)
+BGSEquipSlot* Child_140825340(BGSEquipSlot* node, unsigned i) {
+    return ((BGSEquipSlot**)node->parentSlots.data)[i];
+}
+}
+
+// body: MUDCRAB (unmapped/support/FreeFunction_825340.cpp)
 unsigned CombatInventory::GetNodeBitMask(BGSEquipSlot* node /* src: GUESS (high) */) {
     SKD_FN(140825340);
     Struct_140825340* owner /* src: GUESS (medium) */ = (Struct_140825340*)this;
     unsigned mask = 0;  // src: GUESS (medium)
     if (node->parentSlots.size) {
-        unsigned i = 0;  // src: GUESS (high)
-        do
-            mask |= sub_140825340(owner, (BGSEquipSlot*)(((char**)node->parentSlots.data)[i++]));
-        while (i < node->parentSlots.size);
-        return mask;
+        // inner node: combine the bits of all children
+        for (unsigned i = 0; i < node->parentSlots.size; ++i)  // src: GUESS (high)
+            mask |= GetNodeBitMask(Child_140825340(node, i));
+    } else {
+        // leaf: the index of this node in the owner's flat list, if it is there
+        Struct_140825220* flatList = (Struct_140825220*)owner->unkE0;  // src: GUESS (medium)
+        unsigned index = ~0u;  // src: GUESS (medium)
+        for (unsigned i = 0; i < flatList->unk10 && index == ~0u; ++i)  // src: GUESS (high)
+            if (((char**)flatList->unk00)[i] == (char*)node)
+                index = i;
+        if (index != ~0u)
+            mask = 1u << index;
     }
-    Struct_140825220* flatList = (Struct_140825220*)owner->unkE0;  // src: GUESS (medium)
-    unsigned count = flatList->unk10;  // src: GUESS (medium)
-    for (unsigned i = 0; i < count; ++i)  // src: GUESS (high)
-        if ((((char**)flatList->unk00))[i] == (char*)node)
-            return 1u << i;
     return mask;
 }
 

@@ -46,7 +46,7 @@ struct CombatPathT_FlyingAttack_None : public CombatPathT {
     SKD_METHOD void LoadGame_1408ec2b0(BGSLoadGameBuffer* context /* src: GUESS (low) */); // sub_1408ec2b0
     SKD_METHOD unsigned int RequestPath();              // sub_1408ec330
     SKD_METHOD CombatPathingRequestAdapter* InitPathingRequestAdapter(); // sub_1408ec400
-    SKD_METHOD long long Destruct_1408ec510(char freeSelf /* src: GUESS (low) */); // sub_1408ec510
+    __declspec(noinline) CombatPathT_FlyingAttack_None* Destruct_1408ec510(unsigned int flags /* src: GUESS (low) */); // sub_1408ec510
 };
 
 static_assert(sizeof(CombatPathT_FlyingAttack_None) == 0x48, "CombatPathT_FlyingAttack_None layout");

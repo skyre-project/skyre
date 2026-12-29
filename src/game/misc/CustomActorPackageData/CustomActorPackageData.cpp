@@ -1,5 +1,6 @@
 // CustomActorPackageData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CustomActorPackageData.h
+#include <new>
 #include "types/Struct_1407b8ac0.h"
 #include "types/IProcedureTreeExecState.h"
 #include "types/Struct_14044c4d0.h"
@@ -54,8 +55,8 @@ extern "C" char vtbl_141935cc8[];
 #include "global_names.h"  // global names
 struct BSStringPool__Entry;
 struct Struct_14044b5a0;
-extern "C" void BGSPackageDataList_ctor(void*);  // 14044b560
-extern "C" void BGSPackageDataList_Copy(Struct_14044b5a0* self, long long* src);  // 14044ba30
+extern "C" void BGSPackageDataList_ctor(void*) throw(...);  // 14044b560
+extern "C" void BGSPackageDataList_Copy(Struct_14044b5a0* self, long long* src) throw(...);  // 14044ba30
 extern "C" void* sub_14045adc0(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" void ActorPackageData_dtor(void** a);  // 1406e0fe0
@@ -93,21 +94,34 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // sub_1407b8810 -- CustomActorPackageData constructor (this, src): set vtbl, construct the member at +8
 // (sub_14044b560), clear +0x20 and, when src resolves to a package block (sub_140499c10(src)), copy-assign it
 // into the member via sub_14044ba30(this+8, block+8).  Returns this.
-CustomActorPackageData* CustomActorPackageData::Construct(TESPackage* src) {
-    SKD_FN(1407b8810);
-    try {
-        ((void**)this)[0] = vtbl_141935cc8;
-        BGSPackageDataList_ctor((void**)this + 1);
-        this->procedureExecState = 0;
-        if (src != 0) {
+// the data list member at +8: built and destroyed by its own functions
+struct DataList_1407b8810 {
+    unsigned char bytes[0x18];
+    DataList_1407b8810() { BGSPackageDataList_ctor(this); }
+    ~DataList_1407b8810() { sub_14044b580(this); }
+};
+struct DataBase_1407b8810 {
+    void* vfptr;                                  // 00
+    DataBase_1407b8810() : vfptr(vtbl_141935cc8) {}
+    ~DataBase_1407b8810() { ActorPackageData_dtor((void**)this); }  // the base class destructor, reached on unwinding
+};
+struct Data_1407b8810 : DataBase_1407b8810 {
+    DataList_1407b8810 packageData;               // 08
+    IProcedureTreeExecState* procedureExecState;  // 20
+    __declspec(noinline) Data_1407b8810(TESPackage* src) {
+        SKD_FN(1407b8810);
+        procedureExecState = 0;
+        if (src) {
             TESCustomPackageData* block = src->GetCustomPackageData();  // src: GUESS (medium) package block resolved from src
-            if (block != 0)
-                BGSPackageDataList_Copy((Struct_14044b5a0*)&((CustomActorPackageData*)((void**)this))->packageData[0], (long long*)(&block->data));
+            if (block)
+                BGSPackageDataList_Copy((Struct_14044b5a0*)&packageData, (long long*)&block->data);
         }
-    } catch (...) {
-        throw;
     }
-    return this;
+};
+
+// body: MUDCRAB (skyrim/ai/CustomActorPackageData_7b8810.cpp)
+CustomActorPackageData* CustomActorPackageData::Construct(TESPackage* src) {
+    return (CustomActorPackageData*)new (this) Data_1407b8810(src);
 }
 
 // sub_1407b8890  name: CustomActorPackageData::~CustomActorPackageData  // src: GUESS (confidence: medium) (vptr set, member dtor at +8, tail call)

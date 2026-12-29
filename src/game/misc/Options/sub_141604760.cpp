@@ -8,15 +8,20 @@ struct Opaque_141604760_helper;
 
 extern "C" void* std_vector_ctor_1cc90(void* out, const void* in);  // 14011cc90
 extern "C" void CollectAndReportEntryNames(unsigned int id, void* p);  // 1415c17a0
-extern "C" unsigned long long sub_1415ee420(const void* obj, int v, long long, char flag);
+extern "C" void sub_1415ee420(const void* obj, int v, long long, char flag);
 
-extern "C" unsigned long long sub_141604760(Options* self /* src: GUESS (high) */) {
-    unsigned long long buf[5];  // src: GUESS (low) output buffer for helper
-    Opaque_141604760_helper* helper = (Opaque_141604760_helper*)std_vector_ctor_1cc90(buf, &self->unk68);  // src: GUESS (medium)
-    CollectAndReportEntryNames(0x19u, helper);
-    OptionsValueList* vec = self->unk60;  // src: GUESS (medium) vector storage at +0x60
-    long long count = ((long long)vec->count - (long long)vec->data) >> 2;  // src: GUESS (medium)
-    if ((unsigned long long)count <= 1)
-        return sub_1415ee420(vec, 0, 0, true);
-    return sub_1415ee420(vec, *(unsigned int*)((char*)vec->data + count * 4 - 8), 0, true);
+// body: MUDCRAB (skyrim/interface/Options_1604760.cpp)
+extern "C" void sub_141604760(Options* self /* src: GUESS (high) */) {
+    {
+        unsigned long long buf[4];  // src: GUESS (low) output buffer for helper
+        Opaque_141604760_helper* helper = (Opaque_141604760_helper*)std_vector_ctor_1cc90(buf, &self->unk68);  // src: GUESS (medium)
+        CollectAndReportEntryNames(0x19u, helper);
+    }
+    // the page stack at +0x60 opens the page before the last one; with fewer than two entries that page is 0
+    OptionsValueList* pages = self->unk60;  // src: GUESS (medium) vector storage at +0x60
+    long long count = ((long long)pages->count - (long long)pages->data) >> 2;  // src: GUESS (medium)
+    if ((unsigned long long)count > 1)
+        sub_1415ee420(pages, *(unsigned int*)((char*)pages->data + count * 4 - 8), 0, true);
+    else
+        sub_1415ee420(pages, 0, 0, true);
 }

@@ -7,125 +7,98 @@
 #include <xmmintrin.h>
 #include "skd_ints.h"
 
-namespace {
-// Struct_Holder_cap_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_Holder_cap_el {
-    unsigned char unk00[0x18];  // 00
-};
-}
-
-namespace {
-// Struct_140293460_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140293460_node_2 {
-    unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140293460_node_2) == 0x8, "Struct_140293460_node_2 layout");
-}
-
-namespace {
-// Struct_140293460_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140293460_cand {
-    unsigned char _pad_0[0x10];
-    long long unk10;  // 10
-};
-static_assert(sizeof(Struct_140293460_cand) == 0x18, "Struct_140293460_cand layout");
-}
-
-namespace {
-// Struct_140293460_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140293460_node {
-    unsigned int unk00;  // 00
-    unsigned char _pad_4[0xC];
-    char* unk10;  // 10
-};
-static_assert(sizeof(Struct_140293460_node) == 0x18, "Struct_140293460_node layout");
-}
-
-namespace {
-// Struct_140293460_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140293460_prev {
-    unsigned char _pad_0[0x10];
-    long long unk10;  // 10
-};
-static_assert(sizeof(Struct_140293460_prev) == 0x18, "Struct_140293460_prev layout");
-}
-
-namespace {
-// Struct_140293460_freeNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140293460_freeNode {
-    unsigned int unk00;  // 00
-    unsigned char _pad_4[0xC];
-    long long unk10;  // 10
-};
-static_assert(sizeof(Struct_140293460_freeNode) == 0x18, "Struct_140293460_freeNode layout");
-}
-
-extern "C" void BSCRC32_CRC_4Bytes(void*, unsigned long long);  // 140ce2570
+extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned key);  // 140ce2570
 extern "C" void BSTScatterTable_Grow_94a60(void*);  // 140294a60
 
-extern "C" char sub_140293460(clib::BSTScatterTableBody* map /* src: GUESS (medium) */, unsigned* key /* src: GUESS (medium) */, s64* value /* src: GUESS (medium) */) {
-    int hash;  // src: GUESS (low)
-    BSCRC32_CRC_4Bytes(&hash, *key);
-    int hashIdx = hash;  // src: GUESS (low)
+namespace {
+// BSCRC32 as this function builds it: the CRC of one key, kept in hashValue
+struct BSCRC32_140293460 {
+    explicit BSCRC32_140293460(const unsigned int& key) { BSCRC32_CRC_4Bytes(&hashValue, key); }
+    unsigned int hashValue;  // 00
+};
+
+// a pair of four-byte values that is copied as one
+struct Value_140293460 {
+    unsigned int unk00;  // 00
+    unsigned int unk04;  // 04
+};
+
+// one node of the chained-in-place table: key, value, a word this function does not use, and the chain link
+struct Entry_140293460 {
+    unsigned int key;        // 00
+    Value_140293460 value;   // 04
+    unsigned int unk0C;      // 0C
+    Entry_140293460* next;   // 10
+};
+static_assert(sizeof(Entry_140293460) == 0x18, "Entry_140293460 layout");
+
+// fills one node of the table
+void SetEntry_140293460(Entry_140293460* slot, const unsigned int& key, const Value_140293460& value, Entry_140293460* next) {
+    slot->key = key;
+    slot->value = value;
+    slot->next = next;
+}
+
+// searches backwards from the last free node for an unused one; null when none is left
+Entry_140293460* GetNewEntry_140293460(clib::BSTScatterTableBody* map, Entry_140293460* table) {
+    Entry_140293460* result = 0;
+    unsigned int available = map->free;
+    if (available != 0) {
+        unsigned int mask = map->capacity - 1;
+        do {
+            map->good = (map->good - 1) & mask;
+            Entry_140293460* candidate = &table[map->good];
+            if (!candidate->next) result = candidate;
+        } while (!result);
+        map->free = available - 1;
+    }
+    return result;
+}
+}
+
+// body: MUDCRAB (unmapped/support/Obj293460.cpp)
+extern "C" char sub_140293460(clib::BSTScatterTableBody* map /* src: GUESS (medium) */, unsigned* key /* src: GUESS (medium) */, s64* value /* src: GUESS (medium) */, bool* /* replaced flag, unused by this body */) {
+    BSCRC32_140293460 keyHash(*key);
+    unsigned int hash = keyHash.hashValue;  // src: GUESS (low)
     for (;;) {
-        char* buckets = (char*)map->entries;  // src: GUESS (medium)
-        if (buckets) {
-            int bucketMask = map->capacity - 1;  // src: GUESS (medium)
-            Struct_140293460_node_2* head = (Struct_140293460_node_2*)&((Struct_Holder_cap_el*)buckets)[(unsigned)(hashIdx & (unsigned)bucketMask)];  // src: GUESS (medium)
-            if (*(long long*)&((HashTableSlot*)head)->next) {
-                Struct_140293460_node* node = (Struct_140293460_node*)head;  // src: GUESS (medium)
-                do {
-                    if (node->unk00 == *key) {
-                        *(long long*)((Struct_140293460_node_2*)node)->unk04 = *value;
-                        return 1;
-                    }
-                    node = (Struct_140293460_node*)node->unk10;
-                } while ((char*)node != (char*)map->sentinel);
-                int freeCount = map->free;  // src: GUESS (medium)
-                Struct_140293460_freeNode* freeNode = 0;  // src: GUESS (medium)
-                if (!freeCount) goto grow;
-                unsigned freeIdx = map->good;  // src: GUESS (medium)
-                Struct_140293460_cand* cand;  // src: GUESS (medium)
-                do {
-                    freeIdx = bucketMask & (freeIdx - 1);
-                    map->good = freeIdx;
-                    cand = (Struct_140293460_cand*)&((Struct_Holder_cap_el*)buckets)[freeIdx];
-                    if (cand->unk10) cand = (Struct_140293460_cand*)freeNode;
-                    freeNode = (Struct_140293460_freeNode*)cand;
-                } while (!cand);
-                map->free = freeCount - 1;
-                if (!freeNode) goto grow;
-                int hash2[14];  // src: GUESS (low)
-                BSCRC32_CRC_4Bytes(hash2, *(unsigned*)head);
-                Struct_140293460_prev* prev = (Struct_140293460_prev*)&((Struct_Holder_cap_el*)buckets)[(unsigned)(hash2[0] & (unsigned)(map->capacity - 1))];  // src: GUESS (medium)
-                if ((char*)head == (char*)prev) {
-                    long long oldNext = *(long long*)&((HashTableSlot*)head)->next;  // src: GUESS (medium)
-                    freeNode->unk00 = *key;
-                    *(long long*)((Struct_140293460_node_2*)freeNode)->unk04 = *value;
-                    freeNode->unk10 = oldNext;
-                    *(long long*)&((HashTableSlot*)head)->next = (long long)freeNode;
-                } else {
-                    Struct_140293460_freeNode* it;  // src: GUESS (medium)
-                    for (it = (Struct_140293460_freeNode*)prev->unk10; (unsigned*)it != (unsigned*)head; it = (Struct_140293460_freeNode*)it->unk10) prev = (Struct_140293460_prev*)it;
-                    *(__m128*)freeNode = *(__m128*)head;
-                    freeNode->unk10 = *(long long*)&((HashTableSlot*)head)->next;
-                    prev->unk10 = (long long)freeNode;
-                    long long sentinel = (long long)map->sentinel;  // src: GUESS (medium)
-                    *(unsigned*)head = *key;
-                    *(long long*)head->unk04 = *value;
-                    *(long long*)&((HashTableSlot*)head)->next = sentinel;
-                }
-            } else {
-                long long sentinel = (long long)map->sentinel;  // src: GUESS (medium)
-                *(unsigned*)head = *key;
-                *(long long*)head->unk04 = *value;
-                *(long long*)&((HashTableSlot*)head)->next = sentinel;
-                --*(int*)&map->free;
+        Entry_140293460* table = (Entry_140293460*)map->entries;  // src: GUESS (medium)
+        if (table) {
+            Entry_140293460* bucket = &table[hash & (map->capacity - 1)];  // src: GUESS (medium)
+            if (!bucket->next) {
+                SetEntry_140293460(bucket, *key, *(const Value_140293460*)value, (Entry_140293460*)map->sentinel);
+                --map->free;
+                return 1;
             }
-            return 1;
+
+            Entry_140293460* cursor = bucket;
+            do {
+                if (cursor->key == *key) {
+                    cursor->value = *(const Value_140293460*)value;
+                    return 1;
+                }
+                cursor = cursor->next;
+            } while (cursor != (Entry_140293460*)map->sentinel);
+
+            Entry_140293460* freeSlot = GetNewEntry_140293460(map, table);
+            if (freeSlot) {
+                BSCRC32_140293460 bucketHash(bucket->key);
+                unsigned int existingHash = bucketHash.hashValue;
+                Entry_140293460* home = &table[existingHash & (map->capacity - 1)];
+                if (bucket == home) {
+                    SetEntry_140293460(freeSlot, *key, *(const Value_140293460*)value, bucket->next);
+                    bucket->next = freeSlot;
+                } else {
+                    Entry_140293460* prev = home;
+                    while (prev->next != bucket) {
+                        prev = prev->next;
+                    }
+                    *freeSlot = *bucket;
+                    prev->next = freeSlot;
+                    SetEntry_140293460(bucket, *key, *(const Value_140293460*)value, (Entry_140293460*)map->sentinel);
+                }
+                return 1;
+            }
         }
-    grow:
         BSTScatterTable_Grow_94a60(map);
     }
 }

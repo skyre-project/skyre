@@ -36,7 +36,7 @@ struct BSSocketServer : public BSSocket {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSSocketServer* Construct();             // sub_1415b9900
     SKD_METHOD int CloseSocket();                       // sub_1415b9a30
-    SKD_METHOD int Connect(int port /* src: GUESS (high) */); // sub_1415b9930
+    SKD_METHOD void Connect(int port /* src: GUESS (high) */); // sub_1415b9930
     SKD_METHOD void Bind(int port /* src: GUESS (medium) */); // sub_1415b9aa0
 };
 

@@ -26,9 +26,9 @@ struct BSAutoQueuedResourceCollection {
     SKD_METHOD void Destruct_TESQueuedHandles();        // sub_1401ae530
     SKD_METHOD BSAutoQueuedResourceCollection* DeletingDtor_TESQueuedHandles(unsigned int flags /* src: GUESS (high) */) noexcept; // sub_1401b4420
     SKD_METHOD void Destruct_1401ec190();               // sub_1401ec190
-    SKD_METHOD BSAutoQueuedResourceCollection* DeletingDtor_1401ec2d0(unsigned int flags); // sub_1401ec2d0
+    __declspec(noinline) BSAutoQueuedResourceCollection* DeletingDtor_1401ec2d0(unsigned int flags); // sub_1401ec2d0
     SKD_METHOD __int64 Destruct_1404346e0();            // sub_1404346e0
-    SKD_METHOD BSAutoQueuedResourceCollection* DeletingDtor_140434940(unsigned int flags /* src: GUESS (medium) */); // sub_140434940
+    __declspec(noinline) BSAutoQueuedResourceCollection* DeletingDtor_140434940(unsigned int flags /* src: GUESS (medium) */); // sub_140434940
     SKD_METHOD void* sub_14019b980();                   // sub_14019b980
 };
 

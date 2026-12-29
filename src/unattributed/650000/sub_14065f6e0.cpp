@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_14065f6e0_blk) == 0x778, "Struct_14065f6e0_blk layou
 
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
 extern "C" __declspec(dllimport) int MessageBoxA(void*, const char*, const char*, unsigned int);
-extern "C" long long BSTimer_Disable(BSTimer*);  // 140ce3ab0
+extern "C" void BSTimer_Disable(BSTimer*);  // 140ce3ab0
 extern "C" long long BSTimer_Enable(BSTimer*);  // 140ce3a50
 extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, long long param_2, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...);  // 1409625f0
 extern "C" unsigned char sub_140cf9770(char* a);

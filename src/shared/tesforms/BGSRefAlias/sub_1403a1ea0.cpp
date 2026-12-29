@@ -14,80 +14,80 @@ struct Node {
 // sub_140ce25f0 = CRC32Calculator::SizeOf64 (hashes a 64-bit key)
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSTScatterTable_Grow_a32b0(void* self);  // 1403a32b0
-
-extern "C" char sub_1403a1ea0(clib::BSTScatterTableBody* table /* src: GUESS (low) */, u64* key /* src: GUESS (medium) */, u64* value /* src: GUESS (medium) */) {
-    unsigned hashOut;  // src: GUESS (medium)
-    unsigned newHash[14];  // src: GUESS (low)
-    Node* buckets;  // src: GUESS (medium)
-    Node* slot;  // src: GUESS (medium)
-    Node* probe;  // src: GUESS (medium)
-    Node* freeNode;  // src: GUESS (medium)
-    Node* cand;  // src: GUESS (medium)
-    Node* home;  // src: GUESS (medium)
-    Node* walker;  // src: GUESS (medium)
-    unsigned long long nextLink;  // src: GUESS (low)
-    Node* oldHead;  // src: GUESS (medium)
-    unsigned hash;  // src: GUESS (medium)
-    unsigned mask;  // src: GUESS (medium)
-    int freeCount;  // src: GUESS (medium)
-    unsigned freeIdx;  // src: GUESS (medium)
-
-    BSCRC32_CRC_8Bytes(&hashOut, *key);
-    hash = hashOut;
-retry:
-    while (!(buckets = (Node*)table->entries))
-        BSTScatterTable_Grow_a32b0(table);
-    mask = table->capacity - 1;
-    slot = buckets + (hash & mask);
-    if (slot->next) {
-        probe = buckets + (hash & (unsigned)(table->capacity - 1));
+namespace {
+// free-slot search: walks the table backwards from the last used slot to the first empty bucket; null when no slot is free
+Node* GetNewEntry_1403a1ea0(clib::BSTScatterTableBody* table, Node* buckets) {
+    Node* result = nullptr;
+    const int available = table->free;
+    if (available != 0) {
+        const unsigned mask = table->capacity - 1;
         do {
-            if (probe->key == *key) {
-                probe->val = *value;
+            table->good = (table->good - 1) & mask;
+            Node* candidate = buckets + table->good;
+            if (candidate->next == nullptr)
+                result = candidate;
+        } while (result == nullptr);
+        table->free = available - 1;
+    }
+    return result;
+}
+
+// writes one bucket: key, value and the link to the next node; key and value are read where they are stored
+void SetEntry_1403a1ea0(Node* slot, const unsigned long long& key, const unsigned long long& value, Node* next) {
+    slot->key = key;
+    slot->val = value;
+    slot->next = next;
+}
+
+// CRC32 of a 64-bit key, computed by the constructor; the hash stays in the object until it is read
+struct CRC32Hash_1403a1ea0 {
+    unsigned hashValue;
+    explicit CRC32Hash_1403a1ea0(const unsigned long long& key) {
+        BSCRC32_CRC_8Bytes(&hashValue, key);
+    }
+};
+}
+
+// body: MUDCRAB (gamebryo/nimain/Owner3a1ea0.cpp)
+extern "C" char sub_1403a1ea0(clib::BSTScatterTableBody* table /* src: GUESS (low) */, u64* key /* src: GUESS (medium) */, u64* value /* src: GUESS (medium) */, bool*) {
+    const CRC32Hash_1403a1ea0 keyHash(*key);
+    const unsigned hash = keyHash.hashValue;  // src: GUESS (medium)
+    for (;;) {
+        Node* buckets = (Node*)table->entries;
+        if (buckets) {
+            Node* bucket = buckets + (hash & (table->capacity - 1));
+            if (bucket->next == nullptr) {
+                SetEntry_1403a1ea0(bucket, *key, *value, (Node*)table->sentinel);
+                --*(int*)&table->free;
                 return 1;
             }
-            probe = probe->next;
-        } while (probe != (Node*)table->sentinel);
-        freeCount = table->free;
-        freeNode = nullptr;
-        if (!freeCount) {
-            BSTScatterTable_Grow_a32b0(table);
-            goto retry;
+            Node* cursor = bucket;
+            do {
+                if (cursor->key == *key) {
+                    cursor->val = *value;
+                    return 1;
+                }
+                cursor = cursor->next;
+            } while (cursor != (Node*)table->sentinel);
+            Node* freeSlot = GetNewEntry_1403a1ea0(table, buckets);
+            if (freeSlot) {
+                const CRC32Hash_1403a1ea0 bucketHash(bucket->key);
+                const unsigned existingHash = bucketHash.hashValue;
+                Node* home = buckets + (existingHash & (table->capacity - 1));
+                if (bucket == home) {
+                    SetEntry_1403a1ea0(freeSlot, *key, *value, bucket->next);
+                    bucket->next = freeSlot;
+                } else {
+                    Node* prev = home;
+                    while (prev->next != bucket)
+                        prev = prev->next;
+                    *freeSlot = *bucket;
+                    prev->next = freeSlot;
+                    SetEntry_1403a1ea0(bucket, *key, *value, (Node*)table->sentinel);
+                }
+                return 1;
+            }
         }
-        freeIdx = table->good;
-        do {
-            freeIdx = mask & (freeIdx - 1);
-            table->good = freeIdx;
-            cand = buckets + freeIdx;
-            if (cand->next)
-                cand = freeNode;
-            freeNode = cand;
-        } while (!cand);
-        table->free = freeCount - 1;
-        BSCRC32_CRC_8Bytes(newHash, slot->key);
-        home = buckets + (newHash[0] & (unsigned)(table->capacity - 1));
-        if (slot == home) {
-            nextLink = slot->next ? (unsigned long long)slot->next : 0;
-            freeNode->key = *key;
-            freeNode->val = *value;
-            freeNode->next = (Node*)nextLink;
-            slot->next = freeNode;
-        } else {
-            for (walker = home->next; walker != slot; walker = walker->next)
-                home = walker;
-            *freeNode = *slot;
-            home->next = freeNode;
-            oldHead = (Node*)table->sentinel;
-            slot->key = *key;
-            slot->val = *value;
-            slot->next = oldHead;
-        }
-    } else {
-        oldHead = (Node*)table->sentinel;
-        slot->key = *key;
-        slot->val = *value;
-        slot->next = oldHead;
-        --*(int*)&table->free;
+        BSTScatterTable_Grow_a32b0(table);
     }
-    return 1;
 }

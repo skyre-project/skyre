@@ -340,7 +340,7 @@ struct BhkTransformShape {
 }
 typedef uint64_t u64;
 extern "C" unsigned DAT_14369a278;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
+extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name) throw(...);  // 140cdd7e0
 extern "C" void sub_1410b4230(bhkRefObject* self, char* obj);
 namespace {
 struct TagScope_1410b3c60 {
@@ -355,11 +355,11 @@ struct TagScope_1410b3c60 {
 }
 typedef unsigned long long u64;
 namespace {
+// sets the thread's allocation tag for a scope and restores the previous one on exit
 struct TagScope_1410b3d70 {
-    int* slot;
-    int old;
-    TagScope_1410b3d70(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_1410b3d70() { *slot = old; }
+    unsigned int old;
+    explicit TagScope_1410b3d70(unsigned int tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~TagScope_1410b3d70() { core1_tlsAllocTag = old; }
 };
 }
 extern "C" unsigned int DAT_14325a844;
@@ -664,18 +664,17 @@ long long bhkTransformShape::GetOrCreateSerializable(bool* outWasNull /* src: GU
 
 // sub_1410b3d70  name: bhkTransformShape::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
 // sub_1410b3d70: TLS-tag-scoped conditional release of heap block at a1+0x18 via mgr singleton.
+// body: MUDCRAB (leaves/ScopedScrapFree.cpp)
 void bhkTransformShape::ReleaseSerializable(char release /* src: GUESS (medium) */) {
     SKD_FN(1410b3d70);
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)(g_tls_index) * 8);  // src: GUESS (low)
     // scope a per-thread tag around the release
-    TagScope_1410b3d70 tag((int*)&tlsBlock->allocTag, 0x35);  // src: GUESS (low)
+    TagScope_1410b3d70 tag(0x35);
     if (release) {
         bhkSerializable* block = this->serializable;  // src: GUESS (medium)
         if (block) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
-            heap->Deallocate((u64)block);
+            MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr)->Deallocate((u64)block);
             this->serializable = nullptr;
         }
     }

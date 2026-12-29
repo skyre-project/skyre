@@ -168,65 +168,47 @@ ImageSpaceEffect* ImageSpaceEffect::Construct() {
     return obj;  // src: GUESS (low)
 }
 
+namespace {
+// SetAt of a sparse pointer table: slot `index` gets `element`; freeIdx is the high-water mark, size the live count.
+// Takes the table itself, so the slot array is re-read from it after each store, as the original does.
+template <typename Table>
+__forceinline void SetAt_141553cb0(Table& table, unsigned int index, void* element) {
+    if (index >= table.freeIdx) {
+        table.freeIdx = (decltype(table.freeIdx))(index + 1);
+        if (element)
+            ++table.size;
+    } else if (element) {
+        if (!((void**)table.data)[index])
+            ++table.size;
+    } else if (((void**)table.data)[index]) {
+        table.size += 0xffff;
+    }
+    ((void**)table.data)[index] = element;
+}
+}
+
 // sub_141553cb0  name: ImageSpaceEffect::ApplyEffectTextures  // src: LE_MAP (?ApplyEffectTextures@ImageSpaceEffect@@QAEXH@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-void* ImageSpaceEffect::ApplyEffectTextures(unsigned int slot /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/FreeFunction_1553cb0.cpp)
+void ImageSpaceEffect::ApplyEffectTextures(unsigned int slot /* src: GUESS (medium) */) {
     SKD_FN(141553cb0);
-    unsigned int entryIdx = 1;  // src: GUESS (medium) loop index over entries 1..count-1
-    ImageSpaceEffect* entry = (ImageSpaceEffect*)((char**)this->effects.data)[(unsigned long long)slot];  // src: GUESS (medium) per-slot entry object
-    char* inputs = ((char**)this->effectInputs.data)[(unsigned long long)slot];  // src: GUESS (medium) input pair array
-    unsigned int count = entry->effectTextures.capacity;  // src: GUESS (medium) entry element count
-    unsigned int texIndex = ((unsigned int*)this->effectOutput.data)[(unsigned long long)slot];  // src: GUESS (low) texture index for this slot
-    if (count > 1) {
-        do {
-            unsigned long long texSlot = ((Struct_ImageSpaceEffect_input*)inputs)[(long long)(int)entryIdx - 1].unk00;  // src: GUESS (medium) index into effectTextures
-            if ((int)texSlot >= 0) {
-                unsigned int flags = ((Struct_ImageSpaceEffect_input*)inputs)[(long long)(int)entryIdx - 1].unk04;  // src: GUESS (low) second input field
-                char* tex = ((char**)this->effectTextures.data)[texSlot];  // src: GUESS (medium) texture pointer
-                char* slotArr;  // src: GUESS (medium) entry's texture pointer array
-                unsigned long long idx;  // src: GUESS (medium) array index
-                if (entryIdx < entry->effectTextures.freeIdx) {
-                    slotArr = (char*)entry->effectTextures.data;
-                    idx = entryIdx;
-                    Opaque_141553cb0_old* old = (Opaque_141553cb0_old*)((char**)slotArr)[idx];  // src: GUESS (medium) previous pointer in slot
-                    if (tex) {
-                        if (!old)
-                            ++entry->effectTextures.size;
-                    } else if (old) {
-                        entry->effectTextures.size += 0xffff;
-                    }
-                } else {
-                    entry->effectTextures.freeIdx = entryIdx + 1;
-                    if (tex)
-                        ++entry->effectTextures.size;
-                    slotArr = (char*)entry->effectTextures.data;
-                    idx = entryIdx;
-                }
-                ((char**)slotArr)[idx] = tex;
-                if (tex)
-                    sub_141555120(tex, flags);
-            }
-            ++entryIdx;
-        } while ((int)entryIdx < (int)count);
-    }
-    Opaque_141553cb0_tex0* tex0 = (Opaque_141553cb0_tex0*)((char**)this->effectTextures.data)[(unsigned long long)texIndex];  // src: GUESS (medium) texture for the slot
-    if (entry->effectTextures.freeIdx) {
-        char* old0 = *(char**)entry->effectTextures.data;  // src: GUESS (medium) previous first pointer
-        if (tex0) {
-            if (!old0)
-                ++entry->effectTextures.size;
-        } else if (old0) {
-            entry->effectTextures.size += 0xffff;
+    ImageSpaceEffect* entry = (ImageSpaceEffect*)((char**)this->effects.data)[slot];  // src: GUESS (medium) per-slot entry object
+    Struct_ImageSpaceEffect_input* links = (Struct_ImageSpaceEffect_input*)((char**)this->effectInputs.data)[slot];  // src: GUESS (medium) input pair array
+    const unsigned int count = entry->effectTextures.capacity;  // src: GUESS (medium) entry element count
+    const unsigned int texIndex = ((unsigned int*)this->effectOutput.data)[slot];  // src: GUESS (low) texture index for this slot
+    for (int i = 1; i < (int)count; ++i) {
+        const Struct_ImageSpaceEffect_input& link = links[i - 1];
+        if ((int)link.unk00 >= 0) {
+            const unsigned int arg = link.unk04;  // src: GUESS (low) second input field
+            void* object = ((void**)this->effectTextures.data)[link.unk00];  // src: GUESS (medium) texture pointer
+            SetAt_141553cb0(entry->effectTextures, (unsigned int)i, object);
+            if (object)
+                sub_141555120((char*)object, arg);
         }
-    } else {
-        entry->effectTextures.freeIdx = 1;
-        if (tex0)
-            ++entry->effectTextures.size;
     }
-    Struct_141553cb0* slotsBase = (Struct_141553cb0*)entry->effectTextures.data;  // src: GUESS (medium) base of the texture pointer array
-    slotsBase->unk00 = tex0;
-    if (tex0)
-        sub_141555120((char*)tex0, 0);
-    return slotsBase;  // src: GUESS (low)
+    void* texture = ((void**)this->effectTextures.data)[texIndex];  // src: GUESS (medium) texture for the slot
+    SetAt_141553cb0(entry->effectTextures, 0, texture);
+    if (texture)
+        sub_141555120((char*)texture, 0);
 }
 
 // sub_141553df0  name: ImageSpaceManager::SetTableCapacity  // src: GUESS (confidence: low) (resizes four sparse tables at fixed offsets; called from ImageSpaceEffect Setup functions)

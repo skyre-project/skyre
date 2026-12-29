@@ -136,23 +136,24 @@ struct TableEntry_141202030 {
 
 // sub_141202150  name: BSPathingLOSGridCell::Read  // src: FO4_PDB (BSPathingLOSGridCell::Read, vtable sim 0.83)
 // Virtual-dispatch init: queries via vtable, calls sub_141202ad0, loops vcalls, stores singleton result, tail-calls vfunc+0x20.
-__int64 BSPathingLOSGridCell::Read(void** visitor /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/SightCell_1202150.cpp)
+void BSPathingLOSGridCell::Read(void** visitor /* src: GUESS (low) */) {
     SKD_FN(141202150);
-    unsigned int count;  // src: GUESS (medium)
-    unsigned int i;  // src: GUESS (high)
-    __int64 result;  // src: GUESS (medium)
     ((BSPathingStreamRead*)visitor)->DoRead_A((void*)&this->allSeen);
-    ((BSPathingStreamRead*)visitor)->DoRead_4((void*)&count);
-    BSTArray_char_BSTArrayHeapAllocator_SetSize(&this->seenTriangleList, count);
-    result = 0;
-    for (i = 0; i < count; ++i)
-        (*(void (**)(void*, __int64))(*(char**)visitor + 0x48))(visitor, *(__int64*)&this->seenTriangleList + i);
-    count = 0;
-    ((BSPathingStreamRead*)visitor)->DoReadNumericID_C((uint32_t*)&count);
-    if (count)
-        result = (long long)((BSNavmeshInfoMap*)BSNavmeshInfoMap_pInstance)->GetNavmeshInfo(count);  // retail 0x14120218b: edx = count (tested non-zero)
-    *(__int64*)&this->navMeshInfo = result;
-    return ((long long (*)(void*, void*))(*(const BSPathingStreamRead_vtbl**)visitor)->DoRead_4)(visitor, &this->navMeshGridCellIndex);
+    {
+        unsigned int count;  // src: GUESS (medium)
+        ((BSPathingStreamRead*)visitor)->DoRead_4((void*)&count);
+        BSTArray_char_BSTArrayHeapAllocator_SetSize(&this->seenTriangleList, count);
+        for (unsigned int i = 0; i < count; ++i)
+            (*(void (**)(void*, __int64))(*(char**)visitor + 0x48))(visitor, *(__int64*)&this->seenTriangleList + i);
+    }
+    {
+        unsigned int formID = 0;  // src: GUESS (medium)
+        ((BSPathingStreamRead*)visitor)->DoReadNumericID_C((uint32_t*)&formID);
+        this->navMeshInfo = formID ? ((BSNavmeshInfoMap*)BSNavmeshInfoMap_pInstance)->GetNavmeshInfo(formID) : nullptr;  // retail 0x14120218b: edx = formID (tested non-zero)
+    }
+    // last statement is the virtual call, so the compiler tail-jumps through slot 4
+    ((BSPathingStreamRead*)visitor)->DoRead_4((void*)&this->navMeshGridCellIndex);
 }
 
 // sub_141202210  name: BSPathingLOSGridCell::Write  // src: FO4_PDB (BSPathingLOSGridCell::Write, vtable sim 1.00)

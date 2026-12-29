@@ -78,7 +78,7 @@ struct UI_Button3 : public UI_element {
     SKD_METHOD void SetComponentMode(char flag /* src: GUESS (medium) */); // sub_1415f2070
     SKD_METHOD void SetText(const char* text /* src: GUESS (high) */); // sub_1415f2210
     SKD_METHOD void Destruct_1415f1a00();               // sub_1415f1a00
-    SKD_METHOD unsigned int SetFromRgba(unsigned int color /* src: GUESS (high) */); // sub_1415f1470
+    SKD_METHOD void SetFromRgba(unsigned int color /* src: GUESS (high) */); // sub_1415f1470
 };
 
 static_assert(sizeof(UI_Button3) == 0xA8, "UI_Button3 layout");

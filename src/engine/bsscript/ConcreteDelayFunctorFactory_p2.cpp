@@ -342,19 +342,34 @@ long long ConcreteDelayFunctorFactory::Create_AttachAshPileFunctor(long long* sl
     return ret;  // src: GUESS (low)
 }
 
+namespace {
+// the functor's id is unregistered when this scope ends
+struct Unregister_140a09180 {
+    ~Unregister_140a09180() { SkyrimScript_DelayFunctorFactory_UnregisterFactory(0xE); }
+};
+// the block is freed when this scope ends, if the deleting flag is set
+struct FreeBlock_140a09180 {
+    void* self;
+    unsigned int flags;
+    ~FreeBlock_140a09180() {
+        if ((flags & 1) != 0)
+            operator_delete_sized(self, 8);
+    }
+};
+}
+
 // sub_140a09180  name: SkyrimScript::ConcreteDelayFunctorFactory<SkyrimScript::`anonymous namespace'::AttachAshPileFunctor,14>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctorFactory; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // sub_140a09180: sets AttachAshPileFunctor delay-factory vtable, calls helpers, optional free (flag&1) with size 8.
-ConcreteDelayFunctorFactory* ConcreteDelayFunctorFactory::DeletingDtor_AttachAshPileFunctor(unsigned int flags /* src: GUESS (low) */) {
+// body: MUDCRAB (leaves/DelayFactoryDtor.cpp)
+ConcreteDelayFunctorFactory* ConcreteDelayFunctorFactory::DeletingDtor_AttachAshPileFunctor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a09180);
-    try {
-        *(void**)this = SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_AttachAshPileFunctor_14_vftable;
-        SkyrimScript_DelayFunctorFactory_UnregisterFactory(0xE);
-        SkyrimScript_DelayFunctorFactory_dtor((void**)this);  // src: GUESS (low)
-        // bit 0 of flags requests freeing this (size 8)
-        if ((flags & 1) != 0)
-            operator_delete_sized(this, 8);
-    } catch (...) {
-        throw;
+    *((void**)this) = SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_AttachAshPileFunctor_14_vftable;
+    {
+        Unregister_140a09180 unregister;
+    }
+    SkyrimScript_DelayFunctorFactory_dtor((void**)this);  // src: GUESS (low)
+    {
+        FreeBlock_140a09180 freeBlock{this, flags};
     }
     return this;  // src: GUESS (low)
 }
@@ -779,14 +794,36 @@ __int64 ConcreteDelayFunctorFactory::Create_AddItemFunctor(__int64* refSlot /* s
     return result;
 }
 
+namespace {
+// the functor's id is unregistered when this scope ends
+struct UnregisterScope140a4fb80 {
+    ~UnregisterScope140a4fb80() {
+        SkyrimScript_DelayFunctorFactory_UnregisterFactory(0x14);
+    }
+};
+// the block is freed when this scope ends, if the deleting flag is set
+struct FreeBlockScope140a4fb80 {
+    ConcreteDelayFunctorFactory* self;
+    unsigned int flags;
+    ~FreeBlockScope140a4fb80() {
+        if ((flags & 1) != 0)
+            operator_delete_sized(self, 8);
+    }
+};
+}
+
 // sub_140a4fb80  name: SkyrimScript::ConcreteDelayFunctorFactory<SkyrimScript::`anonymous namespace'::AddItemFunctor,20>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctorFactory; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
+// body: MUDCRAB (leaves/DelayFactoryDtor.cpp)
 ConcreteDelayFunctorFactory* ConcreteDelayFunctorFactory::DeletingDtor_AddItemFunctor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a4fb80);
     *((void**)this) = SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_AddItemFunctor_20_vftable;
-    SkyrimScript_DelayFunctorFactory_UnregisterFactory(0x14);
+    {
+        UnregisterScope140a4fb80 unregister;
+    }
     SkyrimScript_DelayFunctorFactory_dtor((void**)this);  // src: GUESS (low)
-    if ((flags & 1) != 0)
-        operator_delete_sized(this, 8);
+    {
+        FreeBlockScope140a4fb80 freeBlock{this, flags};
+    }
     return this;  // src: GUESS (low)
 }
 
@@ -831,22 +868,36 @@ __int64 ConcreteDelayFunctorFactory::Create(__int64* slot /* src: GUESS (medium)
     return retval;  // src: GUESS (low)
 }
 
+namespace {
+// the functor's id is unregistered when this scope ends
+struct Unregister_140a4fd50 {
+    ~Unregister_140a4fd50() { SkyrimScript_DelayFunctorFactory_UnregisterFactory(0x18); }
+};
+// the block is freed when this scope ends, if the deleting flag is set
+struct FreeBlock_140a4fd50 {
+    void* self;
+    unsigned int flags;
+    ~FreeBlock_140a4fd50() {
+        if ((flags & 1) != 0)
+            operator_delete_sized(self, 8);
+    }
+};
+}
+
 // sub_140a4fd50  name: SkyrimScript::ConcreteDelayFunctorFactory<SkyrimScript::`anonymous namespace'::RemoveItemFunctor,24>::`scalar deleting destructor'  // src: GUESS (confidence: medium) (by vtable slot: slot 0x0 of SkyrimScript::DelayFunctorFactory; 1 of 1 other sourced functions in this slot have the name)
 // sub_140a4fd50: scalar deleting dtor (vptr set, dtor body, optional free of this when a2&1)
+// body: MUDCRAB (leaves/DelayFactoryDtor.cpp)
 ConcreteDelayFunctorFactory* ConcreteDelayFunctorFactory::DeletingDtor_RemoveItemFunctor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a4fd50);
-    try {
-        *((void**)this) = SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_RemoveItemFunctor_24_vftable;
-        SkyrimScript_DelayFunctorFactory_UnregisterFactory(0x18);
-        SkyrimScript_DelayFunctorFactory_dtor((void**)this);  // src: GUESS (low)
-        // bit 0 of flags requests freeing the object after the dtor body
-        if ((flags & 1) != 0) {
-            operator_delete_sized(this, 8);
-        }
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    *((void**)this) = SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_RemoveItemFunctor_24_vftable;
+    {
+        Unregister_140a4fd50 unregister;
     }
+    SkyrimScript_DelayFunctorFactory_dtor((void**)this);  // src: GUESS (low)
+    {
+        FreeBlock_140a4fd50 freeBlock{this, flags};
+    }
+    return this;  // src: GUESS (low)
 }
 
 // sub_140a4fe30  name: SkyrimScript::ConcreteDelayFunctorFactory<SkyrimScript::`anonymous namespace'::MoveToFunctor,0>::Create  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of SkyrimScript::DelayFunctorFactory; the LE vtable of the class has the same number of slots and this function there)

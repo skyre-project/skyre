@@ -22,22 +22,22 @@ struct Struct_14159e4a0_self {
 };
 static_assert(sizeof(Struct_14159e4a0_self) == 0x208, "Struct_14159e4a0_self layout");
 }
-extern "C" void* sub_14159e4a0(Struct_14159e4a0_self* self /* src: GUESS (medium) */, Struct_14159e4a0_flag* flag /* src: GUESS (medium) */) {
-    unsigned char buffer[88];  // src: GUESS (medium)
-    if (flag->unk00) {
-        unsigned bufferSize = (*(unsigned (**)(void*))(*(char**)self->unk200 + 0xa8))(self->unk200);  // src: GUESS (low)
-        bool ok = (*(bool (**)(void*, void*, unsigned))(*(char**)self->unk200 + 0xb0))(self->unk200, buffer, bufferSize);  // src: GUESS (low)
-        if (ok) {
-            void* callback = self->unk1D0;  // src: GUESS (medium)
-            if (callback)
-                return ((void* (*)(void*, void*))callback)(self->unk1E0, buffer);
-            return callback;  // src: GUESS (low)
-        }
-        return nullptr;
-    } else {
+// body: MUDCRAB (bsinput/BSWin32SystemUtility_159e4a0.cpp)
+extern "C" void sub_14159e4a0(Struct_14159e4a0_self* self /* src: GUESS (medium) */, Struct_14159e4a0_flag* flag /* src: GUESS (medium) */) {
+    if (!flag->unk00) {
         void* callback = self->unk1D8;  // src: GUESS (medium)
         if (callback)
-            return ((void* (*)(void*, void*))callback)(nullptr, nullptr);
-        return callback;  // src: GUESS (low)
+            ((void (*)(void*, void*))callback)(nullptr, nullptr);
+        return;
     }
+    unsigned char buffer[0x50];  // src: GUESS (medium)
+    unsigned bufferSize = (*(unsigned (**)(void*))(*(char**)self->unk200 + 0xa8))(self->unk200);  // src: GUESS (low)
+    bool ok = (*(bool (**)(void*, void*, unsigned))(*(char**)self->unk200 + 0xb0))(self->unk200, buffer, bufferSize);  // src: GUESS (low)
+    if (ok) {
+        void* callback = self->unk1D0;  // src: GUESS (medium)
+        if (callback)
+            ((void (*)(void*, void*))callback)(self->unk1E0, buffer);
+        return;
+    }
+    return;
 }

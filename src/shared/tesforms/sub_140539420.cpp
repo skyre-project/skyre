@@ -11,75 +11,86 @@ extern "C" void BSTScatterTable_Resize_39c90(void* self);  // 140539c90
 namespace {
 struct HNode {
     unsigned long long key;
-    unsigned val;
+    float val;
     unsigned pad;
     HNode* next;
 };
+
+// the key hash: the CRC call writes the 32-bit hash into hashValue
+struct BSCRC32_Key_140539420 {
+    unsigned hashValue;  // src: GUESS (medium) hash of the key
+    explicit BSCRC32_Key_140539420(const unsigned long long& key) {
+        BSCRC32_CRC_8Bytes(&hashValue, key);
+    }
+};
+
+// sets a node's key, value and chain link; key and value are read from the caller's storage at the store
+void SetNode_140539420(HNode* slot, const unsigned long long& key, const float& value, HNode* next) {
+    slot->key = key;
+    slot->val = value;
+    slot->next = next;
 }
 
-extern "C" int sub_140539420(clib::BSTScatterTableBody* self /* src: GUESS (medium) hash map object */, u64* keyPtr /* src: GUESS (high) key is read via *keyPtr */, unsigned* valPtr /* src: GUESS (high) value is read via *valPtr */) {
-    unsigned hash;  // src: GUESS (medium) hash of the key
-    BSCRC32_CRC_8Bytes(&hash, *keyPtr);
+// takes the next free node by walking the table backwards from the cursor; null when none is free
+HNode* GetNewNode_140539420(clib::BSTScatterTableBody* self, HNode* table) {
+    HNode* result = nullptr;
+    const unsigned available = self->free;
+    if (available != 0) {
+        const unsigned mask = self->capacity - 1;
+        do {
+            self->good = (self->good - 1) & mask;
+            HNode* candidate = &table[self->good];
+            if (candidate->next == nullptr)
+                result = candidate;
+        } while (result == nullptr);
+        self->free = available - 1;
+    }
+    return result;
+}
+}
+
+// body: MUDCRAB (unmapped/support/ScatterTable539420.cpp)
+extern "C" bool sub_140539420(clib::BSTScatterTableBody* self /* src: GUESS (medium) hash map object */, u64* keyPtr /* src: GUESS (high) key is read via *keyPtr */, float* valPtr /* src: GUESS (high) value is read via *valPtr */, bool*) {
+    BSCRC32_Key_140539420 keyHash(*keyPtr);  // src: GUESS (medium) hash of the key
+    const unsigned hash = keyHash.hashValue;
     for (;;) {
         HNode* buckets = (HNode*)self->entries;  // src: GUESS (medium) bucket array
-        if (!buckets) {
-            BSTScatterTable_Resize_39c90(self);
-            continue;
-        }
-        unsigned bucketMask = self->capacity - 1;  // src: GUESS (medium) power-of-two mask
-        HNode* bucket = buckets + (hash & bucketMask);  // src: GUESS (medium) home bucket
-        unsigned long long key = *keyPtr;  // src: GUESS (high) copy of input key
-        if (bucket->next) {
-            HNode* probe = bucket;  // src: GUESS (medium) walk of the chain looking for the key
+        if (buckets != nullptr) {
+            HNode* bucket = &buckets[hash & (self->capacity - 1)];  // src: GUESS (medium) home bucket
+            if (bucket->next == nullptr) {
+                SetNode_140539420(bucket, *keyPtr, *valPtr, (HNode*)self->sentinel);
+                --self->free;
+                return true;
+            }
+
+            HNode* cursor = bucket;  // src: GUESS (medium) walk of the chain looking for the key
             do {
-                if (probe->key == key) {
-                    probe->val = *valPtr;
-                    return 1;
+                if (cursor->key == *keyPtr) {
+                    cursor->val = *valPtr;
+                    return true;
                 }
-                probe = probe->next;
-            } while (probe != (HNode*)self->sentinel);
-            unsigned freeCount = self->free;  // src: GUESS (medium) number of free slots
-            if (!freeCount) {
-                BSTScatterTable_Resize_39c90(self);
-                continue;
+                cursor = cursor->next;
+            } while (cursor != (HNode*)self->sentinel);
+
+            HNode* freeSlot = GetNewNode_140539420(self, buckets);  // src: GUESS (medium) free node found
+            if (freeSlot != nullptr) {
+                BSCRC32_Key_140539420 bucketHash(bucket->key);  // src: GUESS (medium) hash of the displaced key
+                HNode* home = &buckets[bucketHash.hashValue & (self->capacity - 1)];  // src: GUESS (medium) home of the displaced node
+                if (bucket == home) {
+                    SetNode_140539420(freeSlot, *keyPtr, *valPtr, bucket->next);
+                    bucket->next = freeSlot;
+                } else {
+                    HNode* prev = home;  // src: GUESS (medium) node before the displaced one in its chain
+                    while (prev->next != bucket)
+                        prev = prev->next;
+                    *freeSlot = *bucket;
+                    prev->next = freeSlot;
+                    SetNode_140539420(bucket, *keyPtr, *valPtr, (HNode*)self->sentinel);
+                }
+                return true;
             }
-            unsigned freeCursor = self->good;  // src: GUESS (medium) backwards probe cursor
-            HNode* freeSlot = 0;  // src: GUESS (medium) free node found
-            do {
-                freeCursor = bucketMask & (freeCursor - 1);
-                self->good = freeCursor;
-                HNode* cand = buckets + freeCursor;  // src: GUESS (low) candidate slot
-                if (cand->next) cand = freeSlot;
-                freeSlot = cand;
-            } while (!freeSlot);
-            self->free = freeCount - 1;
-            unsigned homeHash[14];  // src: GUESS (low) scratch output of the hash call
-            BSCRC32_CRC_8Bytes(homeHash, bucket->key);
-            HNode* home = buckets + (homeHash[0] & (self->capacity - 1));  // src: GUESS (medium) home of the displaced node
-            if (bucket == home) {
-                HNode* nextNode = bucket->next;  // src: GUESS (low) saved chain link
-                freeSlot->key = *keyPtr;
-                freeSlot->val = *valPtr;
-                freeSlot->next = nextNode;
-                bucket->next = freeSlot;
-            } else {
-                HNode* prev = home;  // src: GUESS (medium) node before the displaced one in its chain
-                for (HNode* it = prev->next; it != bucket; it = it->next)  // src: GUESS (low) chain iterator
-                    prev = it;
-                *freeSlot = *bucket;
-                prev->next = freeSlot;
-                HNode* sentinel = (HNode*)self->sentinel;  // src: GUESS (medium) chain terminator
-                bucket->key = *keyPtr;
-                bucket->val = *valPtr;
-                bucket->next = sentinel;
-            }
-        } else {
-            HNode* sentinel = (HNode*)self->sentinel;  // src: GUESS (medium) chain terminator
-            bucket->key = key;
-            bucket->val = *valPtr;
-            bucket->next = sentinel;
-            --self->free;
         }
-        return 1;
+        // no table yet, or no free node: grow and retry the insert with the same hash
+        BSTScatterTable_Resize_39c90(self);
     }
 }

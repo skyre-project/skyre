@@ -193,16 +193,26 @@ __int64 TESActorBase::ModBaseActorValue(unsigned int actorValue /* src: GUESS (m
     return ((long long (*)(void*, unsigned int, float))((const ActorValueOwner_vtbl*)vt)->SetBaseActorValue)(self, actorValue, baseValue + delta);
 }
 
+namespace {
+// the embedded actor base data of this form, formed before the change flags are read
+inline char* ChangeData_1403b0460(TESActorBase* self) {
+    return (char*)&static_cast<TESActorBaseData&>(*self);
+}
+}
+
 // sub_1403b0460  name: TESActorBase::AddChange  // src: COMMONLIB (vtable slot 0xa: bool AddChange(std::uint32_t a_changeFlags) override)
 // sub_1403b0460: dispatch on manager lookup; tail-calls sub_1401e5650 on miss, else sub_1401dd9f0 and returns 1.
+// body: MUDCRAB (unmapped/support/Obj3b0460.cpp)
 char TESActorBase::AddChange_1403b0460(uint32_t changeFlags /* src: GUESS (high) */) {
     SKD_FN(1403b0460);
-    if (!TESDataHandler_IsFormIDCreated(g_pTESDataHandler, (char*)(uintptr_t)this->formID))
-        return this->TESForm::AddChange(changeFlags);
-    if (!BGSSaveLoadGame_ShouldAddChanges(pSaveLoadGame, (char*)this, 0))
+    if (TESDataHandler_IsFormIDCreated(g_pTESDataHandler, (char*)(uintptr_t)this->formID)) {
+        if (BGSSaveLoadGame_ShouldAddChanges(pSaveLoadGame, (char*)this, 0)) {
+            ((void (*)(void*, uint32_t))TESActorBaseData_AddChangeFlags)(ChangeData_1403b0460(this), changeFlags);
+            return 1;
+        }
         return 0;
-    TESActorBaseData_AddChangeFlags((char*)&static_cast<TESActorBaseData&>(*this), (char*)(uintptr_t)changeFlags);
-    return 1;
+    }
+    return this->TESForm::AddChange(changeFlags);
 }
 
 // sub_1403b04e0  name: TESActorBase::RemoveChange  // src: COMMONLIB (vtable slot 0xb: void RemoveChange(std::uint32_t a_changeFlags) override)

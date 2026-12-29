@@ -9,6 +9,6 @@
 struct BSTSmartPointerArray {
     SKD_METHOD void Destruct_140222980();               // sub_140222980
     SKD_METHOD void* Destruct_14052ea10();              // sub_14052ea10
-    SKD_METHOD void Destruct_140557160();               // sub_140557160
+    SKD_METHOD void Destruct_140557160() noexcept;      // sub_140557160
     SKD_METHOD void Destruct_140650300();               // sub_140650300
 };
