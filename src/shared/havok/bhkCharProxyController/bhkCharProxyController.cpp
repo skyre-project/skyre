@@ -116,10 +116,10 @@ static_assert(sizeof(Struct_1410980a0_eventData) == 0x38, "Struct_1410980a0_even
 }
 
 namespace {
-// Struct_1410980a0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1410980a0_this: the part of an object this function uses; src: SHAPE (a view, used as bhkCharProxyController by the code it comes from or goes to, field names from there)
 struct Struct_1410980a0_this {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char __vftable_bhkCharacterController_[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1410980a0_this) == 0x18, "Struct_1410980a0_this layout");
 }
@@ -565,7 +565,7 @@ long long bhkCharProxyController::contactPointAddedCallback(hkpCharacterProxy* p
         if (!tag || (result = (eventCode >> 16), (unsigned int)result == tag)) {
             ++this->charContactCount;  // matched-event counter
             if (this->stopsOnContact) {
-                char* obj = (char*)((Struct_1410980a0_this*)this)->unk10;  // src: GUESS (medium): embedded listener interface
+                char* obj = (char*)((Struct_1410980a0_this*)this)->__vftable_bhkCharacterController_;  // src: GUESS (medium): embedded listener interface
                 char* vt = *(char**)obj;  // src: GUESS (medium): vtable of embedded interface
                 float scaledVel[4];  // src: GUESS (medium): scaled direction vector passed to slot +0x38
                 scaledVel[0] = NiPoint3_ZERO * kFloat_0p0142875;
@@ -588,10 +588,10 @@ unsigned long long bhkCharProxyController::characterInteractionCallback(hkpChara
     unsigned long long keyObj = hkpWorldObject_GetProperty_668a0(0x3ea, otherHandle);  // src: GUESS (low)
     // +0x10 is the embedded bhkCharacterController base subobject
     // callee is bhkCharProxyController::ApplyContactImpulse
-    unsigned long long callResult = bhkCharacterController_HandleBumpedCharacter(((Struct_1410980a0_this*)this)->unk10, keyObj, contact);  // src: GUESS (medium)
+    unsigned long long callResult = bhkCharacterController_HandleBumpedCharacter(((Struct_1410980a0_this*)this)->__vftable_bhkCharacterController_, keyObj, contact);  // src: GUESS (medium)
     CharacterCollisionHandler* dispatcher = (CharacterCollisionHandler*)bhkCharacterCollisionHandler_pInstance;  // src: GUESS (low)
     if (dispatcher)
-        return ((unsigned long long (*)(void*, void*, unsigned long long))(*(CharacterCollisionHandler_vtbl**)(dispatcher))->HandleCharacterCollision)(dispatcher, ((Struct_1410980a0_this*)this)->unk10, keyObj);
+        return ((unsigned long long (*)(void*, void*, unsigned long long))(*(CharacterCollisionHandler_vtbl**)(dispatcher))->HandleCharacterCollision)(dispatcher, ((Struct_1410980a0_this*)this)->__vftable_bhkCharacterController_, keyObj);
     return callResult;  // src: GUESS (low)
 }
 
@@ -600,7 +600,7 @@ unsigned long long bhkCharProxyController::characterInteractionCallback(hkpChara
 // construction info a2, store it at a1+0x5a0 (ref-counted), and hook it into the proxy / world.
 void bhkCharProxyController::CreateCachingShapePhantom(char* ctorInfo /* src: GUESS (high) */) {
     SKD_FN(1410983e0);
-    bhkCharacterController_Init((char*)((Struct_1410980a0_this*)this)->unk10, ctorInfo);
+    bhkCharacterController_Init((char*)((Struct_1410980a0_this*)this)->__vftable_bhkCharacterController_, ctorInfo);
 
     Struct_1410983e0_bodyRef* bodyRef = 0;
     int idx = this->shapeIndex;
@@ -681,7 +681,7 @@ void bhkCharProxyController::CreateCachingShapePhantom(char* ctorInfo /* src: GU
         }
     }
 
-    bhkCharacterController_SetBSReference((char*)((Struct_1410980a0_this*)this)->unk10, 0x3ea, (long long)((Struct_1410980a0_this*)this)->unk10);
+    bhkCharacterController_SetBSReference((char*)((Struct_1410980a0_this*)this)->__vftable_bhkCharacterController_, 0x3ea, (long long)((Struct_1410980a0_this*)this)->__vftable_bhkCharacterController_);
 
     info.arrSize = 0;
     if ((int)info.arrCapFlags >= 0) {

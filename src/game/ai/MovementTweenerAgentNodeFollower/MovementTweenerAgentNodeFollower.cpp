@@ -59,12 +59,12 @@ extern "C" int DAT_14324feb0;
 extern "C" char DAT_14324fea8[];
 extern "C" unsigned int DAT_14369a278;
 namespace {
-// Struct_1407ab700_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1407ab700_self: a record only this function uses, as far as it is known; src: SHAPE (used as MovementTweenerAgentNodeFollower by the code it comes from or goes to, field names from there)
 struct Struct_1407ab700_self {
     unsigned char _pad_0[0x1C];
     unsigned char unk1C[0x4];           // 1C  src: SHAPE (embedded object: address only)
     void* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char registerInterface[0x8];           // 28  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1407ab700_self) == 0x30, "Struct_1407ab700_self layout");
 }
@@ -249,7 +249,7 @@ char** MovementTweenerAgentNodeFollower::GetAgentType_1407ab640() {
 // From the retail asm (2026-11-26; draft fk05 had both records padded); it was a trap stub (entry of the table 0x141932400).
 void MovementTweenerAgentNodeFollower::Update(void* /*unused*/, float* out /* src: GUESS (high) position + 3x3 rotation */) {
     SKD_FN(1407ab700);
-    ReadLockGuard lock((unsigned*)&((Struct_1407ab700_self*)this)->unk28);
+    ReadLockGuard lock((unsigned*)&((Struct_1407ab700_self*)this)->registerInterface);
     out[0] = NiPoint3_ZERO;
     out[1] = g_HighProcessData_ctor_float;
     out[2] = g_HighProcessData_ctor_float_2;

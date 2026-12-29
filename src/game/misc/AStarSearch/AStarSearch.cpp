@@ -23,10 +23,10 @@ static_assert(sizeof(Struct_1404e8ee0_this) == 0x159, "Struct_1404e8ee0_this lay
 }
 
 namespace {
-// Struct_1411c9180_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1411c9180_self_2: the part of an object this function uses; src: SHAPE (a view, used as AStarSearch by the code it comes from or goes to, field names from there)
 struct Struct_1411c9180_self_2 {
     unsigned char _pad_0[0x4C];
-    unsigned char unk4C[0x4];           // 4C  src: SHAPE (embedded object: address only)
+    unsigned char nodeMapCapacity[0x4];           // 4C  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1411c9180_self_2) == 0x50, "Struct_1411c9180_self_2 layout");
 }
@@ -287,7 +287,7 @@ AStarSearch* AStarSearch::Construct_1411c9180() {
         sentinel->unk20 = 0;
         sentinel->unk28 = 0;
         sentinel->unk30 = 0;
-        *(unsigned long long*)((Struct_1411c9180_self_2*)self)->unk4C = 0;
+        *(unsigned long long*)((Struct_1411c9180_self_2*)self)->nodeMapCapacity = 0;
         this->nodeMapGood = 0;
         *(void**)&this->nodeMapSentinel = g_BSNavmeshInfoSearch_ctor_data;
         *(void**)&this->nodeMapEntries = 0;

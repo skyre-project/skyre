@@ -338,10 +338,10 @@ struct Opaque_1406fe110_p3;
 // Opaque_1406fe110_p4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406fe110_p4;
 namespace {
-// Struct_1406fe110_self_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1406fe110_self::unk10; class not known)
+// Struct_1406fe110_self_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1406fe110_self::unk10; used as HighProcessData by the code it comes from or goes to, field names from there)
 struct Struct_1406fe110_self_unk10 {
     unsigned char _pad_0[0x138];
-    unsigned long long unk138;  // 138
+    unsigned long long fadeTrigger;  // 138
 };
 static_assert(sizeof(Struct_1406fe110_self_unk10) == 0x140, "Struct_1406fe110_self_unk10 layout");
 }
@@ -513,10 +513,10 @@ struct Struct_140721370_sourceObj {
 static_assert(sizeof(Struct_140721370_sourceObj) == 0xC8, "Struct_140721370_sourceObj layout");
 }
 namespace {
-// Struct_140721370_holder_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140721370_holder::unk08; class not known)
+// Struct_140721370_holder_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140721370_holder::unk08; used as MiddleHighProcessData by the code it comes from or goes to, field names from there)
 struct Struct_140721370_holder_unk08 {
     unsigned char _pad_0[0x148];
-    unsigned long long unk148;  // 148
+    unsigned long long weaponNode;  // 148
 };
 static_assert(sizeof(Struct_140721370_holder_unk08) == 0x150, "Struct_140721370_holder_unk08 layout");
 }
@@ -883,7 +883,7 @@ void AIProcess::FadeAndDisable(Actor* actor, void* p3__p, void* p4__p) {
     if (p) {
         p->unk130 = 5;
         _ReadWriteBarrier();
-        self->unk10->unk138 = 0;
+        self->unk10->fadeTrigger = 0;
         _ReadWriteBarrier();
         Struct_1406fe110* stateBlock = (Struct_1406fe110*)self->unk10;
         if (stateBlock->unk134 <= 0.0f) {
@@ -1109,9 +1109,9 @@ void AIProcess::StoreBonePointers(void* sourceObj__p, NiAVObject* keyObj /* src:
             FixedStrings* strings = FixedStrings_GetSingleton();  // src: GUESS (high) FixedStrings singleton
             result = BSUtilities_GetObjectByName((Obj*)keyObj, &strings->weapon, true);
         }
-        holder->unk08->unk148 = result;
+        holder->unk08->weaponNode = result;
     LABEL_7:
-        RemoveScabbard_237f0((long long*)holder->unk08->unk148);
+        RemoveScabbard_237f0((long long*)holder->unk08->weaponNode);
     }
 }
 

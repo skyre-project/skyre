@@ -174,10 +174,10 @@ struct Struct_141185b80_self_a_e38 {
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_141185b80_self_a_e38) == 0x18, "Struct_141185b80_self_a_e38 layout");
-// Struct_141185b80_self_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
+// Struct_141185b80_self_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (used as RangeBitmapAllocState by the code it comes from or goes to, field names from there)
 struct Struct_141185b80_self_a {
     unsigned char _pad_0[0x20];
-    Struct_141185b80_self_a_e20 unk20[1];  // 20
+    Struct_141185b80_self_a_e20 segmentSize[1];  // 20
     Struct_141185b80_self_a_e38 unk38[1];  // 38
 };
 }
@@ -484,7 +484,7 @@ unsigned long long GSysAllocMemoryMap::findSegment(unsigned long long key /* src
             }
         } while (remaining > 0);
         if (low) {
-            unsigned long long recStart = ((Struct_141185b80_self_a*)self)->unk20[low].unk00;  // src: GUESS (medium) record base
+            unsigned long long recStart = ((Struct_141185b80_self_a*)self)->segmentSize[low].unk00;  // src: GUESS (medium) record base
             if (key >= recStart && key < self->segmentSize + recStart)
                 return low - 1;
         }

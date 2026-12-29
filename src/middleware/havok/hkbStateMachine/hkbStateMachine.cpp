@@ -98,10 +98,10 @@ struct Struct_140af8c70_idx {
 }
 
 namespace {
-// Struct_140af51f0_unkA0: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140af51f0_unkA0: the part of an object this function uses; src: SHAPE (a view, used as hkbStateMachine::TransitionInfoArray by the code it comes from or goes to, field names from there)
 struct Struct_140af51f0_unkA0 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* transitions;  // 10
 };
 static_assert(sizeof(Struct_140af51f0_unkA0) == 0x18, "Struct_140af51f0_unkA0 layout");
 }
@@ -729,10 +729,10 @@ bool hkbStateMachine::canTransition(char* rdx) {
                     rax = (Struct_140af51f0_rax*)this;
                 else
                     rax = (Struct_140af51f0_rax*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(((Struct_140af51f0_rdx*)rdx)->unkB0 + 0x50, ax2, 0);
-                rax = (Struct_140af51f0_rax*)&((Struct_140af51f0_unk10_el*)(((Struct_140af51f0_unkA0*)rax->unkA0)->unk10))[(long long)rdi[9]];
+                rax = (Struct_140af51f0_rax*)&((Struct_140af51f0_unk10_el*)(((Struct_140af51f0_unkA0*)rax->unkA0)->transitions))[(long long)rdi[9]];
             } else {
                 Struct_140af51f0_rc* rc = (Struct_140af51f0_rc*)((char**)this->states.data)[(long long)ax];
-                rax = (Struct_140af51f0_rax*)&((Struct_140af51f0_unk10_el*)(((Struct_140af51f0_unkA0*)rc->unk50)->unk10))[(long long)rdi[9]];
+                rax = (Struct_140af51f0_rax*)&((Struct_140af51f0_unk10_el*)(((Struct_140af51f0_unkA0*)rc->unk50)->transitions))[(long long)rdi[9]];
             }
             if (*(char*)&rax->unk42 & 4)
                 sil = 0;
@@ -750,10 +750,10 @@ bool hkbStateMachine::canTransition(char* rdx) {
                     rax = (Struct_140af51f0_rax*)this;
                 else
                     rax = (Struct_140af51f0_rax*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(((Struct_140af51f0_rdx*)rdx)->unkB0 + 0x50, ax, 0);
-                rax = (Struct_140af51f0_rax*)&((Struct_140af51f0_unk10_el*)(((Struct_140af51f0_unkA0*)rax->unkA0)->unk10))[(long long)rdi[1]];
+                rax = (Struct_140af51f0_rax*)&((Struct_140af51f0_unk10_el*)(((Struct_140af51f0_unkA0*)rax->unkA0)->transitions))[(long long)rdi[1]];
             } else {
                 Struct_140af51f0_rc* rc = (Struct_140af51f0_rc*)((char**)this->states.data)[(long long)*rdi];
-                rax = (Struct_140af51f0_rax*)&((Struct_140af51f0_unk10_el*)(((Struct_140af51f0_unkA0*)rc->unk50)->unk10))[(long long)rdi[1]];
+                rax = (Struct_140af51f0_rax*)&((Struct_140af51f0_unk10_el*)(((Struct_140af51f0_unkA0*)rc->unk50)->transitions))[(long long)rdi[1]];
             }
             int ecx = rax->unk42;
             ++ebp;

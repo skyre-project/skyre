@@ -587,10 +587,10 @@ static_assert(sizeof(Struct_1402bee50_data) == 0x28, "Struct_1402bee50_data layo
 }
 
 namespace {
-// Struct_1402bee50_world_unk128: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1402bee50_world::unk128; class not known)
+// Struct_1402bee50_world_unk128: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1402bee50_world::unk128; used as BSMultiBound by the code it comes from or goes to, field names from there)
 struct Struct_1402bee50_world_unk128 {
     unsigned char _pad_0[0x18];
-    Struct_1402bee50_data* unk18;  // 18
+    Struct_1402bee50_data* data;  // 18
 };
 static_assert(sizeof(Struct_1402bee50_world_unk128) == 0x20, "Struct_1402bee50_world_unk128 layout");
 }
@@ -3476,7 +3476,7 @@ bool TESObjectCELL::GetWaterHeight(const float* pos /* src: GUESS (medium) */, f
                                 NiObject* niNodeChild = (NiObject*)*(void**)niNode->children.data;  // src: GUESS (low)
                                 BSMultiBoundNode* world = niNodeChild->AsMultiBoundNode();  // src: GUESS (low)
                                 if (world) {
-                                    Struct_1402bee50_data* data = ((Struct_1402bee50_world_unk128*)world->multiBound)->unk18;  // src: GUESS (low)
+                                    Struct_1402bee50_data* data = ((Struct_1402bee50_world_unk128*)world->multiBound)->data;  // src: GUESS (low)
                                     if (((BSMultiBoundShape*)data)->GetType() == 1) {
                                         pt.z = data->unk24;
                                     }

@@ -12,12 +12,12 @@
 #include "skd_ints.h"
 
 namespace {
-// Struct_140ebf9f0_self: the fields this code uses; src: SHAPE (2 accesses, class not known)
+// Struct_140ebf9f0_self: the fields this code uses; src: SHAPE (2 accesses, used as NiFile by the code it comes from or goes to, field names from there)
 struct Struct_140ebf9f0_self {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int bufferAllocSize;  // 20
     unsigned char _pad_24[0x4];
-    unsigned int unk28;  // 28
+    unsigned int pos;  // 28
 };
 }
 
@@ -439,12 +439,12 @@ void BSFile::CheckIsGood() {
             if (size == -1) {
                 // size unknown: ask the object for it via vtable and cache it
                 allocSize = self->size();
-                ((Struct_140ebf9f0_self*)((long long*)self))->unk20 = allocSize;
+                ((Struct_140ebf9f0_self*)((long long*)self))->bufferAllocSize = allocSize;
             }
             BSFile_AllocateBuffer(self, allocSize);
             if (size == -1) {
                 self->bufferReadSize = *(long long*)&self->bufferAllocSize;
-                ((Struct_140ebf9f0_self*)((long long*)self))->unk28 = 0;
+                ((Struct_140ebf9f0_self*)((long long*)self))->pos = 0;
                 size = self->DiskRead((void*)(long long)self->buffer, (int)*(long long*)&self->bufferAllocSize);  // src: GUESS (low) read result
                 if (size != (int)*(long long*)&self->bufferAllocSize) self->isGood = false;
             }

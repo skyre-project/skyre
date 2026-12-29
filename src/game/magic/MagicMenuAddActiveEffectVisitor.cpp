@@ -9,10 +9,10 @@
 struct MemoryManager;
 
 namespace {
-// Struct_1409555c0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1409555c0_self_2: the part of an object this function uses; src: SHAPE (a view, used as MagicMenuAddActiveEffectVisitor by the code it comes from or goes to, field names from there)
 struct Struct_1409555c0_self_2 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* effectDescription;  // 08
     unsigned char _pad_10[0x1C];
     unsigned char unk2C[0x30];          // 2C  src: SHAPE (embedded object: address only)
     unsigned char unk5C[0x4];           // 5C  src: SHAPE (embedded object: address only)

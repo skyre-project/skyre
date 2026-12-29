@@ -55,10 +55,10 @@ static_assert(sizeof(Struct_1407deaa0_self) == 0x1F0, "Struct_1407deaa0_self lay
 }
 
 namespace {
-// Struct_1407debd0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1407debd0_self: the part of an object this function uses; src: SHAPE (a view, used as BarrierProjectile by the code it comes from or goes to, field names from there)
 struct Struct_1407debd0_self {
     unsigned char _pad_0[0x1E8];
-    void* unk1E8;  // 1E8
+    void* collisionData;  // 1E8
     unsigned char _pad_1F0[0x8];
     unsigned char unk1F8[0x8];  // 1F8  src: SHAPE (embedded object: address only)
 };

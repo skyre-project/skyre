@@ -20,10 +20,10 @@
 #include "types/Struct_140929910.h"
 
 namespace {
-// Struct_140929240_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140929240_self_2: the part of an object this function uses; src: SHAPE (a view, used as CreditsMenu by the code it comes from or goes to, field names from there)
 struct Struct_140929240_self_2 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* __vftable_GFxFunctionHandler_;  // 30
 };
 static_assert(sizeof(Struct_140929240_self_2) == 0x38, "Struct_140929240_self_2 layout");
 }
@@ -252,10 +252,10 @@ struct TargetObj {
 };
 }
 namespace {
-// Struct_140929e90_menu: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140929e90_menu: the part of an object this function uses; src: SHAPE (a view, used as CreditsMenu by the code it comes from or goes to, field names from there)
 struct Struct_140929e90_menu {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* __vftable_GFxFunctionHandler_;  // 30
 };
 static_assert(sizeof(Struct_140929e90_menu) == 0x38, "Struct_140929e90_menu layout");
 }
@@ -291,10 +291,10 @@ CreditsMenu* CreditsMenu::Construct() {
     SKD_FN(140929240);
     CreditsMenu* self = this;  // src: GUESS (high) (the object the constructor initialises)
     self->IMenu::Construct();
-    (((Struct_140929240_self_2*)self)->unk30) = GRefCountImplCore_vftable;
+    (((Struct_140929240_self_2*)self)->__vftable_GFxFunctionHandler_) = GRefCountImplCore_vftable;
     self->handlerRefCount = 1;
     (*(void**)self) = CreditsMenu_vftable;
-    (((Struct_140929240_self_2*)self)->unk30) = CreditsMenu_vftable_GFxFunctionHandler;
+    (((Struct_140929240_self_2*)self)->__vftable_GFxFunctionHandler_) = CreditsMenu_vftable_GFxFunctionHandler;
     BSScaleformManager_pInstance->LoadMovie(self, (void**)&(*(unsigned char(*)[32])(&self->uiMovie)), str_CreditsMenu, 1, kFloat_0p8_copy2);
     this->menuFlags = 1;
     this->inputContext = 1;
@@ -459,10 +459,10 @@ CreditsMenu* CreditsMenu::Construct_140929e90() {
     if (!menu)
         return nullptr;
     menu->IMenu::Construct();  // src: GUESS (low)
-    ((Struct_140929e90_menu*)menu)->unk30 = GRefCountImplCore_vftable;
+    ((Struct_140929e90_menu*)menu)->__vftable_GFxFunctionHandler_ = GRefCountImplCore_vftable;
     menu->handlerRefCount = 1;
     *(void**)menu = CreditsMenu_vftable;
-    ((Struct_140929e90_menu*)menu)->unk30 = CreditsMenu_vftable_GFxFunctionHandler;
+    ((Struct_140929e90_menu*)menu)->__vftable_GFxFunctionHandler_ = CreditsMenu_vftable_GFxFunctionHandler;
     // Load the credits movie into the menu's movie slot.
     BSScaleformManager_pInstance->LoadMovie(menu, &menu->uiMovie, str_CreditsMenu, 1, kFloat_0p8_copy2);  // src: GUESS (low)
     menu->menuFlags = 1;

@@ -481,14 +481,15 @@ static_assert(sizeof(Struct_14106fcc0_u358) == 0x28, "Struct_14106fcc0_u358 layo
 }
 namespace {
 // Struct_14106fcc0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of bhkRagdollController at the same offsets
 struct Struct_14106fcc0_self {
     unsigned char _pad_0[0x68];
-    void* unk68;                        // 68
+    void* rootNode;                        // 68
     unsigned char _pad_70[0x260];
     unsigned char unk2D0[0x18];         // 2D0
     float unk2E8;                       // 2E8
     unsigned char _pad_2EC[0x6C];
-    Struct_14106fcc0_u358* unk358;                       // 358
+    Struct_14106fcc0_u358* shareData;                       // 358
     unsigned char _pad_360[0x11];
     unsigned char unk371;               // 371
     unsigned char _pad_372[0xE];
@@ -1822,7 +1823,7 @@ void bhkRagdollController::InitFootIK(void* boneNames__p) {
     CInfo info;
     hkaFootPlacementIkSolver_Setup_ctor(&info);
     bool ok = bhkRagdollController_ExtractBipedSetupData((char*)((Struct_14106fcc0_self*)this), &info, boneNames);
-    Struct_14106fcc0_u358* unk358 = ((Struct_14106fcc0_self*)this)->unk358;
+    Struct_14106fcc0_u358* unk358 = ((Struct_14106fcc0_self*)this)->shareData;
     Struct_140bf2450* skel = (Struct_140bf2450*)(unk358->unk18);
     if (!ok) {
         return;
@@ -1873,7 +1874,7 @@ void bhkRagdollController::InitFootIK(void* boneNames__p) {
             NiNode* node1;
             {
                 FixedStrTemp tmp(str);
-                node1 = BSUtilities_GetObjectByName((Obj*)((Struct_14106fcc0_self*)this)->unk68, &tmp.data, true);
+                node1 = BSUtilities_GetObjectByName((Obj*)((Struct_14106fcc0_self*)this)->rootNode, &tmp.data, true);
             }
 
             NiNode* node2 = nullptr;
@@ -1917,7 +1918,7 @@ void bhkRagdollController::InitFootIK(void* boneNames__p) {
                 }
             }
 
-            Struct_14106fcc0_u358* skelHolder = ((Struct_14106fcc0_self*)this)->unk358;
+            Struct_14106fcc0_u358* skelHolder = ((Struct_14106fcc0_self*)this)->shareData;
             Struct_14106fcc0_sub20* sub20 = (Struct_14106fcc0_sub20*)skelHolder->unk20;
             if (sub20) {
                 int j = 0;
@@ -1928,7 +1929,7 @@ void bhkRagdollController::InitFootIK(void* boneNames__p) {
                         if (*reinterpret_cast<uint16_t*>(arr20 + off40) == info.idx2) {
                             *reinterpret_cast<uint16_t*>(arr->data + byteOff + 0xC0) =
                                 *reinterpret_cast<uint16_t*>(arr20 + off40 + 2);
-                            skelHolder = ((Struct_14106fcc0_self*)this)->unk358;
+                            skelHolder = ((Struct_14106fcc0_self*)this)->shareData;
                         }
                         ++j;
                         off40 += 0x40;

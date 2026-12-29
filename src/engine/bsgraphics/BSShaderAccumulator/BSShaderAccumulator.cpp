@@ -60,10 +60,10 @@ static_assert(sizeof(Struct_14151e2f0_skin) == 0x99, "Struct_14151e2f0_skin layo
 }
 
 namespace {
-// Struct_14151e4e0_lightData_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14151e4e0_lightData_2: the part of an object this function uses; src: SHAPE (a view, used as BSShaderPropertyLightData by the code it comes from or goes to, field names from there)
 struct Struct_14151e4e0_lightData_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20;  // 20
+    unsigned char lightListChanged;  // 20
 };
 static_assert(sizeof(Struct_14151e4e0_lightData_2) == 0x21, "Struct_14151e4e0_lightData_2 layout");
 }
@@ -251,10 +251,10 @@ static_assert(sizeof(Struct_14151e9c0_it) == 0x30, "Struct_14151e9c0_it layout")
 }
 
 namespace {
-// Struct_14151e9c0_linked_unk70: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14151e9c0_linked::unk70; class not known)
+// Struct_14151e9c0_linked_unk70: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14151e9c0_linked::unk70; used as BSShaderPropertyLightData by the code it comes from or goes to, field names from there)
 struct Struct_14151e9c0_linked_unk70 {
     unsigned char _pad_0[0x20];
-    char unk20;  // 20
+    char lightListChanged;  // 20
 };
 static_assert(sizeof(Struct_14151e9c0_linked_unk70) == 0x21, "Struct_14151e9c0_linked_unk70 layout");
 }
@@ -719,7 +719,7 @@ bool BSShaderAccumulator::RegisterObject(BSGeometry* geometry /* src: GUESS (hig
                 BSShaderProperty* additionalProperty = multiIndex->additionalShaderProperty;  // src: GUESS (low)
                 if (additionalProperty) {
                     // lightData byte is copied into the additional property's light data
-                    ((Struct_14151e4e0_lightData_2*)additionalProperty->lightData)->unk20 = lightDataByte;
+                    ((Struct_14151e4e0_lightData_2*)additionalProperty->lightData)->lightListChanged = lightDataByte;
                     Struct_14151e4e0_additionalPasses* additionalPasses = (Struct_14151e4e0_additionalPasses*)additionalProperty->GetRenderPasses(geometry, this->renderMode, this);  // src: GUESS (medium)
                     if (additionalPasses) {
                         Struct_14151e4e0_pass* pass = additionalPasses->unk00;  // src: GUESS (medium)
@@ -785,7 +785,7 @@ char BSShaderAccumulator::RegisterObject_LocalMap(void* ref /* src: GUESS (low) 
                 if (childObj) {
                     Struct_14151e9c0_linked* linked = (Struct_14151e9c0_linked*)childObj->additionalShaderProperty;  // src: GUESS (low)
                     if (linked) {
-                        linked->lightData->unk20 = savedFlag;
+                        linked->lightData->lightListChanged = savedFlag;
                         s64* items = (s64*)((BSShaderProperty*)linked)->GetRenderPasses_LocalMap((BSGeometry*)ref, this->renderMode, this);  // src: GUESS (low)
                         if (items) {
                             for (Struct_14151e9c0_it* it = (Struct_14151e9c0_it*)(*items); it; it = (Struct_14151e9c0_it*)it->unk28) {  // src: GUESS (medium)

@@ -207,14 +207,14 @@ static_assert(sizeof(Struct_14027f1d0_book) == 0x120, "Struct_14027f1d0_book lay
 }
 
 namespace {
-// Struct_1402810f0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1402810f0_obj: the part of an object this function uses; src: SHAPE (a view, used as TESObjectCONT by the code it comes from or goes to, field names from there)
 struct Struct_1402810f0_obj {
     unsigned char _pad_0[0xA0];
-    void* unkA0;  // A0
+    void* __vftable_BGSDestructibleObjectForm_;  // A0
     unsigned char _pad_A8[0x8];
-    void* unkB0;  // B0
+    void* __vftable_BGSOpenCloseForm_;  // B0
     unsigned char _pad_B8[0x1];
-    unsigned char unkB9;  // B9
+    unsigned char __vftable_TESMagicTargetForm_;  // B9
     unsigned char _pad_BA[0x6];
 };
 static_assert(sizeof(Struct_1402810f0_obj) == 0xC0, "Struct_1402810f0_obj layout");
@@ -2805,16 +2805,16 @@ TESForm* ConcreteFormFactory::CreateImpl_TESObjectCONT() {
     BGSLocalizedString_ctor(&obj->fullName);  // src: GUESS (low)
     BGSModelMaterialSwap_ctor(&static_cast<TESModelTextureSwap&>(*obj));  // src: GUESS (low)
     TESWeightForm_ctor((char*)&static_cast<TESWeightForm&>(*obj));  // src: GUESS (low)
-    BGSDestructibleObjectForm_ctor((char*)&((Struct_1402810f0_obj*)obj)->unkA0);  // src: GUESS (low)
+    BGSDestructibleObjectForm_ctor((char*)&((Struct_1402810f0_obj*)obj)->__vftable_BGSDestructibleObjectForm_);  // src: GUESS (low)
     *(void**)obj = vtbl_141817558;
     *(void**)&static_cast<TESContainer&>(*obj) = vtbl_1418177f8;
     *(void**)&static_cast<TESFullName&>(*obj) = vtbl_141817820;
     *(void**)&static_cast<TESModelTextureSwap&>(*obj) = vtbl_141817858;
     *(void**)&static_cast<TESWeightForm&>(*obj) = vtbl_141817898;
-    ((Struct_1402810f0_obj*)obj)->unkA0 = vtbl_1418178c0;
-    ((Struct_1402810f0_obj*)obj)->unkB0 = vtbl_1418178e8;
+    ((Struct_1402810f0_obj*)obj)->__vftable_BGSDestructibleObjectForm_ = vtbl_1418178c0;
+    ((Struct_1402810f0_obj*)obj)->__vftable_BGSOpenCloseForm_ = vtbl_1418178e8;
     obj->formType = 0x1c;
-    ((Struct_1402810f0_obj*)obj)->unkB9 = 0;
+    ((Struct_1402810f0_obj*)obj)->__vftable_TESMagicTargetForm_ = 0;
     obj->openSound = 0;
     obj->closeSound = 0;
     return obj;  // src: GUESS (low)

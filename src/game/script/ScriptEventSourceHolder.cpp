@@ -37,10 +37,10 @@ struct Struct_1401da980_second {
 }
 
 namespace {
-// Struct_1401da980_this: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1401da980_this: the part of an object this function uses; src: SHAPE (a view, used as ScriptEventSourceHolder by the code it comes from or goes to, field names from there)
 struct Struct_1401da980_this {
     unsigned char _pad_0[0x8F0];
-    unsigned char unk8F0[0x8];  // 8F0  src: SHAPE (embedded object: address only)
+    unsigned char __vftable_BSTEventSource__8F0[0x8];  // 8F0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1401da980_this) == 0x8F8, "Struct_1401da980_this layout");
 }
@@ -376,7 +376,7 @@ int ScriptEventSourceHolder::SendOpenCloseEvent(char** srcA /* src: GUESS (low) 
     refs.flag = flag;
     Guard guard = {&refs};  // src: GUESS (high)
     // 0x8f0: offset of the event source subobject inside the holder
-    return BSTEventSource_TESOpenCloseEvent_SendEvent((char*)((Struct_1401da980_this*)this)->unk8F0, (char**)&refs);
+    return BSTEventSource_TESOpenCloseEvent_SendEvent((char*)((Struct_1401da980_this*)this)->__vftable_BSTEventSource__8F0, (char**)&refs);
 }
 
 // sub_1401acfc0  name: ScriptEventSourceHolder::ScriptEventSourceHolder  // src: GUESS (confidence: high) (constructs the 56 event sources; ScriptEventSourceHolder::GetSingleton calls it on its static object)

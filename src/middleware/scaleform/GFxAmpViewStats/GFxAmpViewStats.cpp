@@ -78,10 +78,10 @@ static_assert(sizeof(Struct_140de86b0_self) == 0x100, "Struct_140de86b0_self lay
 struct Opaque_140de86b0_self;
 extern "C" long long GHashSetBase_Clear_e83d0(void* stateBlock /* src: GUESS (low) */);  // 140de83d0
 namespace {
-// Struct_140de9a10_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140de9a10_self: the part of an object this function uses; src: SHAPE (a view, used as GFxAmpViewStats by the code it comes from or goes to, field names from there)
 struct Struct_140de9a10_self {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char ViewLock_cs[0x8];  // 70  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140de9a10_self) == 0x78, "Struct_140de9a10_self layout");
 }
@@ -216,7 +216,7 @@ void GFxAmpViewStats::CollectTimingStats(long long param /* src: GUESS (low) */)
     unsigned long long last;  // src: GUESS (low) upper bound of the second walk
     unsigned long long* probe;  // src: GUESS (low) forward probe pointer
 
-    EnterCriticalSection((LPCRITICAL_SECTION)((Struct_140de9a10_self*)this)->unk70);
+    EnterCriticalSection((LPCRITICAL_SECTION)((Struct_140de9a10_self*)this)->ViewLock_cs);
     tail = 0;
     ctx[0] = param;
     ctx[1] = (long long)this;
@@ -263,7 +263,7 @@ void GFxAmpViewStats::CollectTimingStats(long long param /* src: GUESS (low) */)
             } while (slot <= last);
         }
     }
-    LeaveCriticalSection((LPCRITICAL_SECTION)((Struct_140de9a10_self*)this)->unk70);
+    LeaveCriticalSection((LPCRITICAL_SECTION)((Struct_140de9a10_self*)this)->ViewLock_cs);
 }
 
 // sub_140debb00  name: GFxAmpViewStats::UpdateStats  // src: GUESS (confidence: high) (adds a function's time to the profile frame's category; called with FunctionId and EndTime - BeginTime)

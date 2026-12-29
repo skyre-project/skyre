@@ -682,30 +682,30 @@ namespace {
 struct Struct_140825900_inner;
 }
 namespace {
-// Struct_140825900_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140825900_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatInventory by the code it comes from or goes to, field names from there)
 struct Struct_140825900_self {
     Struct_140825900_inner* unk00;      // 00
-    unsigned char unk08[0xA8];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unkB0[0x18];          // B0  src: SHAPE (embedded object: address only)
-    unsigned char unkC8[0x18];          // C8  src: SHAPE (embedded object: address only)
-    char* unkE0;                        // E0
+    unsigned char inventoryArray[0xA8];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char primaryItemArray[0x18];          // B0  src: SHAPE (embedded object: address only)
+    unsigned char secondaryItemArray[0x18];          // C8  src: SHAPE (embedded object: address only)
+    char* equipSlotArray;                        // E0
     unsigned char _pad_E8[0x8];
     unsigned char unkF0[0x28];             // F0  src: SHAPE (embedded object: address only)
     unsigned char desiredEquipment[0x30];  // 118  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatInventory::DesiredEquipment)
     unsigned char currentEquipment[0x30];  // 148  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatInventory::CurrentEquipment)
-    unsigned char unk178[0x18];            // 178  src: SHAPE (embedded object: address only)
-    unsigned char unk190[0x4];             // 190  src: SHAPE (embedded object: address only)
+    unsigned char equippedItemArray[0x18];            // 178  src: SHAPE (embedded object: address only)
+    unsigned char itemRestrictions[0x4];             // 190  src: SHAPE (embedded object: address only)
     unsigned char updateTimer[0x8];        // 194  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatInventory::UpdateTimer)
-    unsigned char unk19C[0x4];             // 19C  src: SHAPE (embedded object: address only)
-    unsigned char unk1A0[0x4];             // 1A0  src: SHAPE (embedded object: address only)
-    unsigned char unk1A4[0x4];             // 1A4  src: SHAPE (embedded object: address only)
-    unsigned char unk1A8[0x4];             // 1A8  src: SHAPE (embedded object: address only)
-    unsigned char unk1AC[0x4];             // 1AC  src: SHAPE (embedded object: address only)
-    unsigned char unk1B0[0x4];             // 1B0  src: SHAPE (embedded object: address only)
-    unsigned char unk1B4[0x4];             // 1B4  src: SHAPE (embedded object: address only)
-    unsigned char unk1B8[0x4];             // 1B8  src: SHAPE (embedded object: address only)
-    unsigned char unk1BC[0x4];             // 1BC  src: SHAPE (embedded object: address only)
-    unsigned char unk1C0[0x4];             // 1C0  src: SHAPE (embedded object: address only)
+    unsigned char maxRange[0x4];             // 19C  src: SHAPE (embedded object: address only)
+    unsigned char optimalMinRange[0x4];             // 1A0  src: SHAPE (embedded object: address only)
+    unsigned char optimalMaxRange[0x4];             // 1A4  src: SHAPE (embedded object: address only)
+    unsigned char actorExtents[0x4];             // 1A8  src: SHAPE (embedded object: address only)
+    unsigned char actorCollisionExtents[0x4];             // 1AC  src: SHAPE (embedded object: address only)
+    unsigned char effectiveDistanceMin[0x4];             // 1B0  src: SHAPE (embedded object: address only)
+    unsigned char effectiveDistanceMax[0x4];             // 1B4  src: SHAPE (embedded object: address only)
+    unsigned char maximumOffensiveRange[0x4];             // 1B8  src: SHAPE (embedded object: address only)
+    unsigned char maximumOptimalOffensiveRange[0x4];             // 1BC  src: SHAPE (embedded object: address only)
+    unsigned char minimumRange[0x4];             // 1C0  src: SHAPE (embedded object: address only)
     unsigned char unk1C4[0x4];             // 1C4  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140825900_self) == 0x1C8, "Struct_140825900_self layout");
@@ -2143,23 +2143,23 @@ void CombatInventory::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
     }
     guard.p2 = (char*)basePtr;
 
-    ((Struct_140825900_self*)this)->unkE0 = basePtr->unk1F8 + 0x410;
+    ((Struct_140825900_self*)this)->equipSlotArray = basePtr->unk1F8 + 0x410;
 
-    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->unk19C, 4);
-    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->unk1A0, 4);
-    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->unk1A4, 4);
-    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->unk1A8, 4);
-    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->unk1AC, 4);
-    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->unk1B0, 4);
-    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->unk1B4, 4);
-    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->unk1B8, 4);
-    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->unk1BC, 4);
-    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->unk1C0, 4);
+    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->maxRange, 4);
+    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->optimalMinRange, 4);
+    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->optimalMaxRange, 4);
+    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->actorExtents, 4);
+    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->actorCollisionExtents, 4);
+    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->effectiveDistanceMin, 4);
+    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->effectiveDistanceMax, 4);
+    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->maximumOffensiveRange, 4);
+    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->maximumOptimalOffensiveRange, 4);
+    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->minimumRange, 4);
     apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->unk1C4, 1);
-    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->unk190, 4);
+    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->itemRestrictions, 4);
     AITimer_LoadGame((float*)&((Struct_140825900_self*)this)->updateTimer, apLoadGameBuffer);
 
-    char* arrPtr = (char*)&((Struct_140825900_self*)this)->unk08;
+    char* arrPtr = (char*)&((Struct_140825900_self*)this)->inventoryArray;
     for (int group = 0; group < 7; ++group, arrPtr += 0x18) {
         unsigned int count = apLoadGameBuffer->ReadVarCount();
         BSTArray_SetSize_2c870(arrPtr, count);
@@ -2189,7 +2189,7 @@ void CombatInventory::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
     CombatEquipment_LoadGame((char*)&((Struct_140825900_self*)this)->currentEquipment, apLoadGameBuffer);
 
     unsigned int want1 = apLoadGameBuffer->ReadVarCount();
-    BSTArray* arr1 = (BSTArray*)&((Struct_140825900_self*)this)->unk178;
+    BSTArray* arr1 = (BSTArray*)&((Struct_140825900_self*)this)->equippedItemArray;
     if (want1 == 0) {
         Elem16* data = (Elem16*)arr1->data;
         if (data && arr1->size != 0) {
@@ -2252,7 +2252,7 @@ void CombatInventory::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
     }
 
     unsigned int want2 = apLoadGameBuffer->ReadVarCount();
-    BSTArray* arr2 = (BSTArray*)&((Struct_140825900_self*)this)->unkB0;
+    BSTArray* arr2 = (BSTArray*)&((Struct_140825900_self*)this)->primaryItemArray;
     if (want2 == 0 || want2 == arr2->size || want2 <= arr2->cap ||
         (arr2->cap == 0 ? sub_140ce0cd0(&arr2->data, want2, 8)
                         : BSTArrayHeapAllocator_Reallocate(&arr2->data, want2, arr2->size, 0, 0, 8))) {
@@ -2266,7 +2266,7 @@ void CombatInventory::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
     }
 
     unsigned int want3 = apLoadGameBuffer->ReadVarCount();
-    BSTArray* arr3 = (BSTArray*)&((Struct_140825900_self*)this)->unkC8;
+    BSTArray* arr3 = (BSTArray*)&((Struct_140825900_self*)this)->secondaryItemArray;
     if (want3 == 0 || want3 == arr3->size || want3 <= arr3->cap ||
         (arr3->cap == 0 ? sub_140ce0cd0(&arr3->data, want3, 8)
                         : BSTArrayHeapAllocator_Reallocate(&arr3->data, want3, arr3->size, 0, 0, 8))) {

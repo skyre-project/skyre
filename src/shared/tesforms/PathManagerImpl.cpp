@@ -438,10 +438,10 @@ struct Opaque_1411f5ce0_self;
 // Opaque_1411f5ce0_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411f5ce0_unused;
 namespace {
-// Struct_1411f5d60_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1411f5d60_self_2: the part of an object this function uses; src: SHAPE (a view, used as PathManagerImpl by the code it comes from or goes to, field names from there)
 struct Struct_1411f5d60_self_2 {
     unsigned char _pad_0[0x1090];
-    unsigned int unk1090;  // 1090
+    unsigned int requestDataMapLock;  // 1090
 };
 static_assert(sizeof(Struct_1411f5d60_self_2) == 0x1094, "Struct_1411f5d60_self_2 layout");
 }
@@ -1074,7 +1074,7 @@ bool PathManagerImpl::LookupAndMarkFlag89(u64* keyPtr /* src: GUESS (medium) */)
     SmartPtr_1411f5d60 ref;  // src: GUESS (medium)
     RefObj_1411f5d60* found = nullptr;  // src: GUESS (medium)
     {
-        LockGuard_1411f5d60 guard((unsigned*)&((Struct_1411f5d60_self_2*)self)->unk1090);
+        LockGuard_1411f5d60 guard((unsigned*)&((Struct_1411f5d60_self_2*)self)->requestDataMapLock);
         uint64_t key = *keyPtr;  // src: GUESS (high)
         unsigned hash;  // src: GUESS (medium)
         ((unsigned long long (*)(unsigned* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, key);  // CRC32 of the key

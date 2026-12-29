@@ -89,10 +89,10 @@ static_assert(sizeof(Struct_14090ff70_v20) == 0x20, "Struct_14090ff70_v20 layout
 }
 
 namespace {
-// Struct_14090ff70_v4: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14090ff70_v4: the part of an object this function uses; src: SHAPE (a view, used as BSUIMessageData by the code it comes from or goes to, field names from there)
 struct Struct_14090ff70_v4 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long str;  // 10
 };
 static_assert(sizeof(Struct_14090ff70_v4) == 0x18, "Struct_14090ff70_v4 layout");
 }
@@ -1213,7 +1213,7 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
         if (uiMessageInfo) {
             double userEventIndex = GetItemCategoryIndex(&uiMessageInfo->str);
             uint8_t isHandled = 1;
-            uint64_t eventName = ((Struct_14090ff70_v4*)uiMessageInfo)->unk10;
+            uint64_t eventName = ((Struct_14090ff70_v4*)uiMessageInfo)->str;
             if (eventName == g_strAll) {
                 isHandled = ItemMenu_InvokeSelectCategory(&this->root, 0.0);
                 Menu_SendUserEvent(&uiMessageInfo->fixedStr, isHandled);

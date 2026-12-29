@@ -12,10 +12,10 @@ static_assert(sizeof(Struct_140d7dbe0_v6) == 0x18, "Struct_140d7dbe0_v6 layout")
 }
 
 namespace {
-// Struct_140d7dbe0_a1_unkE8: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d7dbe0_a1::unkE8; class not known)
+// Struct_140d7dbe0_a1_unkE8: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d7dbe0_a1::unkE8; used as GFxLoadUpdateSync by the code it comes from or goes to, field names from there)
 struct Struct_140d7dbe0_a1_unkE8 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char WC[0x8];  // 38  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d7dbe0_a1_unkE8) == 0x40, "Struct_140d7dbe0_a1_unkE8 layout");
 }
@@ -95,7 +95,7 @@ extern "C" void sub_140d7dbe0(Struct_140d7dbe0_a1* self, Struct_140d7dbe0_a2* he
     Struct_140d7dbe0_v6* unkE8 = (Struct_140d7dbe0_v6*)self->unkE8;
     unsigned int unkD8 = self->unkD8;
     GMutex_Lock((char*)&unkE8->unk10);
-    char** unk38 = (char**)&self->unkE8->unk38;
+    char** unk38 = (char**)&self->unkE8->WC;
     self->unkD8 = unkD8;
     self->unkD4 = 1;
     GWaitConditionImpl_NotifyAll(unk38);

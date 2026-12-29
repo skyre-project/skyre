@@ -48,28 +48,28 @@ struct Struct_DropUseOfNavMesh_a0 {
 }
 
 namespace {
-// Struct_14064e290_garbageCollection: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14064e290_garbageCollection: the part of an object this function uses; src: SHAPE (a view, used as GarbageCollection by the code it comes from or goes to, field names from there)
 struct Struct_14064e290_garbageCollection {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char queuedUniqueObjects[0x8];  // 80  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14064e290_garbageCollection) == 0x88, "Struct_14064e290_garbageCollection layout");
 }
 
 namespace {
-// Struct_14064e400_garbageCollection: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14064e400_garbageCollection: the part of an object this function uses; src: SHAPE (a view, used as GarbageCollection by the code it comes from or goes to, field names from there)
 struct Struct_14064e400_garbageCollection {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char queuedBipedAnims[0x8];  // 68  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14064e400_garbageCollection) == 0x70, "Struct_14064e400_garbageCollection layout");
 }
 
 namespace {
-// Struct_14064e550_garbageCollection: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14064e550_garbageCollection: the part of an object this function uses; src: SHAPE (a view, used as GarbageCollection by the code it comes from or goes to, field names from there)
 struct Struct_14064e550_garbageCollection {
     unsigned char _pad_0[0xC8];
-    unsigned char unkC8[0x8];  // C8  src: SHAPE (embedded object: address only)
+    unsigned char queuedNavMeshes[0x8];  // C8  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14064e550_garbageCollection) == 0xD0, "Struct_14064e550_garbageCollection layout");
 }
@@ -323,7 +323,7 @@ void GarbageCollector::QueueDeferredRelease(long long* pendingItem /* src: GUESS
     TagScope_14064e290 tag(0x59);  // src: GUESS (medium) -- scope guard for the alloc tag
     BSRecursiveLock_Lock((unsigned*)this->garbageCollection, 0);
     if (core1_tlsFlag678) {
-        Struct_14064e290_dedupArr* dedupArr = (Struct_14064e290_dedupArr*)((Struct_14064e290_garbageCollection*)this->garbageCollection)->unk80;  // src: GUESS (medium) -- de-duplicated pointer array
+        Struct_14064e290_dedupArr* dedupArr = (Struct_14064e290_dedupArr*)((Struct_14064e290_garbageCollection*)this->garbageCollection)->queuedUniqueObjects;  // src: GUESS (medium) -- de-duplicated pointer array
         unsigned matchIdx = 0xFFFFFFFFu;  // src: GUESS (medium) -- index of an equal entry, or -1
         unsigned count = dedupArr->unk10;  // src: GUESS (medium) -- element count
         unsigned i = 0;  // src: GUESS (low) -- scan index
@@ -374,7 +374,7 @@ unsigned GarbageCollector::DeferredRelease(volatile long** lockRef /* src: GUESS
     // Queue the held ref only when the per-thread flag is set and the global is not flagged.
     if (tls->unk678 &&
         (pSaveLoadGame == 0 || ((pSaveLoadGame)->globalFlags & 2) == 0)) {
-        Struct_14064e400_table* table = (Struct_14064e400_table*)((Struct_14064e400_garbageCollection*)this->garbageCollection)->unk68;  // src: GUESS (low)
+        Struct_14064e400_table* table = (Struct_14064e400_table*)((Struct_14064e400_garbageCollection*)this->garbageCollection)->queuedBipedAnims;  // src: GUESS (low)
         void* allocFunctor[2];  // src: GUESS (low)
         allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFunctor[1] = table;
@@ -424,7 +424,7 @@ void GarbageCollector::RegisterHandle(long long* item /* src: GUESS (medium) */)
     BSRecursiveLock_Lock((unsigned*)this->garbageCollection, 0);
     if (threadLocal->unk678 != 0) {
         long long entry = *item;  // src: GUESS (medium)
-        Struct_14064e400_table* handleArray = (Struct_14064e400_table*)((Struct_14064e550_garbageCollection*)this->garbageCollection)->unkC8;  // src: GUESS (medium)
+        Struct_14064e400_table* handleArray = (Struct_14064e400_table*)((Struct_14064e550_garbageCollection*)this->garbageCollection)->queuedNavMeshes;  // src: GUESS (medium)
         void* allocCtx[2];  // src: GUESS (low)
         allocCtx[0] = vtbl_1417e16e8;
         allocCtx[1] = handleArray;

@@ -23,10 +23,10 @@
 #include "types/NiSourceTexture.h"
 
 namespace {
-// Struct_141552f50_this: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_141552f50_this: the part of an object this function uses; src: SHAPE (a view, used as BSSkyShaderProperty by the code it comes from or goes to, field names from there)
 struct Struct_141552f50_this {
     unsigned char _pad_0[0xC0];
-    int unkC0;  // C0
+    int uiSkyObjectType;  // C0
 };
 static_assert(sizeof(Struct_141552f50_this) == 0xC4, "Struct_141552f50_this layout");
 }
@@ -141,7 +141,7 @@ NiObject* BSSkyShaderProperty::CreateClone(NiCloningProcess* cloning__p /* src: 
     } while (remaining);
     // tail dwords (0xB8, 0xC0) copied directly; no header member at 0xC0
     clone->unkB8 = *(int*)&this->fBlendValue;
-    clone->unkC0 = ((Struct_141552f50_this*)this)->unkC0;
+    clone->unkC0 = ((Struct_141552f50_this*)this)->uiSkyObjectType;
     return (NiObject*)(clone);  // src: GUESS (low)
 }
 
@@ -154,8 +154,8 @@ void BSSkyShaderProperty::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) 
     kStream->LoadCStringAsFixedString(&this->unk0A8[8]);
     NiBinaryStream* binStream = kStream->iStr;  // src: GUESS (medium) iStr, accessed via vtable-style slots
     int count = 4;  // src: GUESS (low) element size passed by pointer to the read callback
-    *(int*)&binStream->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))binStream->_readFn)(binStream, &((Struct_141552f50_this*)this)->unkC0, 4, &count, 1);
-    if (((Struct_141552f50_this*)this)->unkC0 == 3) {
+    *(int*)&binStream->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))binStream->_readFn)(binStream, &((Struct_141552f50_this*)this)->uiSkyObjectType, 4, &count, 1);
+    if (((Struct_141552f50_this*)this)->uiSkyObjectType == 3) {
         this->usCloudLayer = BSSkyShaderProperty_uiCurrentCloudLayer;
         BSSkyShaderProperty_uiCurrentCloudLayer++;
     }
@@ -186,7 +186,7 @@ void BSSkyShaderProperty::PostLinkObject(NiStream* stream) {
     // +0xB0 and +0xC0 are past the flattened layout, so they stay as raw offsets
     Opaque_141553300_stateObj* stateObj = (Opaque_141553300_stateObj*)*(char**)&this->unk0A8[8];  // src: GUESS (low)
     // slot passed is the address of pBaseTexture (+0x98)
-    if (stateObj && ((Struct_141552f50_this*)this)->unkC0 != 3)
+    if (stateObj && ((Struct_141552f50_this*)this)->uiSkyObjectType != 3)
         BSShaderManager_GetTexture((char*)stateObj, true, &this->pBaseTexture, 0);
 }
 
@@ -229,7 +229,7 @@ void** BSSkyShaderProperty::Destruct() {
     SKD_FN(141553470);
     *(void**)this = BSSkyShaderProperty_vftable;
     *(int*)&this->fBlendValue = 0;
-    ((Struct_141552f50_this*)this)->unkC0 = 8;
+    ((Struct_141552f50_this*)this)->uiSkyObjectType = 8;
     this->usCloudLayer = 0;
     volatile long** slot = (volatile long**)&this->pBaseTexture;  // src: GUESS (medium)
     u64 remaining = 3;  // src: GUESS (medium)
@@ -258,7 +258,7 @@ void* BSSkyShaderProperty::GetRenderPasses(BSGeometry* geometry /* src: GUESS (h
     SKD_FN(141553550);
     if (this->lastRenderPassState == 0x7FFFFFFF) {
         BSShaderProperty_RenderPassArray_Clear((long long*)&this->renderPassList);
-        int mode = ((Struct_141552f50_this*)this)->unkC0;  // src: GUESS (medium) sky type
+        int mode = ((Struct_141552f50_this*)this)->uiSkyObjectType;  // src: GUESS (medium) sky type
         if (mode == 3) {
             BSRenderPass* pass;  // src: GUESS (low) technique pass created by sub_1414e78e0
             if (0.0f >= this->fBlendValue) {
@@ -318,7 +318,7 @@ BSSkyShaderProperty* BSSkyShaderProperty::DeletingDtor(unsigned int freeFlag /* 
     (*(void**)this) = BSSkyShaderProperty_vftable;
     // 0xB8 is fBlendValue; the 0xC0 store lands inside uiSkyObjectType (BF..C8)
     *(int*)&this->fBlendValue = 0;
-    ((Struct_141552f50_this*)this)->unkC0 = 8;
+    ((Struct_141552f50_this*)this)->uiSkyObjectType = 8;
     this->usCloudLayer = 0;
     // release the three texture refs at 0x98..0xB0 (refcounted, atomic decrement)
     volatile long** slot = (volatile long**)&this->pBaseTexture;  // src: GUESS (medium)

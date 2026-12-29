@@ -499,11 +499,11 @@ static_assert(sizeof(Struct_14024c2d0_base) == 0x128, "Struct_14024c2d0_base lay
 // three floats at +0x10/+0x14/+0x18 are copied from the global defaults (DAT_14331c458/5c/60).
 // Returns the record.
 namespace {
-// Struct_14024b0d0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14024b0d0_self_2: the part of an object this function uses; src: SHAPE (a view, used as RagDollData by the code it comes from or goes to, field names from there)
 struct Struct_14024b0d0_self_2 {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
+    float bip01Rot;                        // 10
+    float bip01RotY;                        // 14
 };
 static_assert(sizeof(Struct_14024b0d0_self_2) == 0x18, "Struct_14024b0d0_self_2 layout");
 }
@@ -1011,8 +1011,8 @@ void* RagDollData::Construct_14024b0d0() {
     (*(int*)&self->bip01RotZ) = 0;
     *(char*)self = 0;
     (*(long long*)&self->boneArray) = 0;
-    ((Struct_14024b0d0_self_2*)self)->unk10 = (*(float*)&NiPoint3_ZERO);
-    ((Struct_14024b0d0_self_2*)self)->unk14 = g_HighProcessData_ctor_float;
+    ((Struct_14024b0d0_self_2*)self)->bip01Rot = (*(float*)&NiPoint3_ZERO);
+    ((Struct_14024b0d0_self_2*)self)->bip01RotY = g_HighProcessData_ctor_float;
     *(float*)&(*(int*)&self->bip01RotZ) = (*(float*)&g_HighProcessData_ctor_float_2);
     return self;
 }

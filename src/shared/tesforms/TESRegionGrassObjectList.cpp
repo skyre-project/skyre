@@ -162,10 +162,10 @@ struct Struct_140254de0_node {
 static_assert(sizeof(Struct_140254de0_node) == 0x10, "Struct_140254de0_node layout");
 }
 namespace {
-// Struct_1402549f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1402549f0_self: the part of an object this function uses; src: SHAPE (a view, used as TESRegionGrassObjectList by the code it comes from or goes to, field names from there)
 struct Struct_1402549f0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char item[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1402549f0_self) == 0x10, "Struct_1402549f0_self layout");
 }
@@ -462,7 +462,7 @@ char TESRegionGrassObjectList::RemoveFormEntry(unsigned key0 /* src: GUESS (low)
     Struct_1402549f0_entryInfo* entryInfo = (Struct_1402549f0_entryInfo*)(*(void* (**)(void*))(*(char**)entry + 0x10))(entry);  // src: GUESS (medium)
     void* node = TESRegionGrassObjectList_Find(self, entryInfo->unk14, subKey);  // src: GUESS (medium)
     if (!node) return 0;
-    Struct_1402549f0_cur* listHead = (Struct_1402549f0_cur*)((Struct_1402549f0_self*)self)->unk08;  // src: GUESS (medium)
+    Struct_1402549f0_cur* listHead = (Struct_1402549f0_cur*)((Struct_1402549f0_self*)self)->item;  // src: GUESS (medium)
     Struct_1402549f0* listFirst = (Struct_1402549f0*)self->next;  // src: GUESS (medium)
     if (listFirst || listHead->unk00) {
         Struct_1402549f0* cur = (Struct_1402549f0*)listHead;  // src: GUESS (medium)

@@ -31,12 +31,12 @@ struct Struct_SkyrimScript__Internal__AnimationCallbacks_unk20_entries_el {
 }
 
 namespace {
-// Struct_1409aee80_curRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1409aee80_curRec: a record only this function uses, as far as it is known; src: SHAPE (used as SkyrimScript::Internal::CallbackList by the code it comes from or goes to, field names from there)
 struct Struct_1409aee80_curRec {
     unsigned char _pad_0[0x8];
     int unk08;  // 08
     unsigned char _pad_C[0x14];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char eventName[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1409aee80_curRec) == 0x28, "Struct_1409aee80_curRec layout");
 }
@@ -362,7 +362,7 @@ bool SkyrimScript__Internal__AnimationCallbacks::ReadCallbacks(long long ctx /* 
             }
             hasRecords = sub_1409ae1c0((char*)curRec, (char*)ctx, (char*)stream);  // src: GUESS (low)
             if (hasRecords)
-                ((void (*)(char* a, char* b, unsigned long long* c, char* d))BSTHashMap_BSFixedString_BSTSmartPointer_CallbackList_Insert)((char*)SCATTER_BODY(&this->eventCallbacks), (char*)&curRec->unk20, slots, &unusedOut);
+                ((void (*)(char* a, char* b, unsigned long long* c, char* d))BSTHashMap_BSFixedString_BSTSmartPointer_CallbackList_Insert)((char*)SCATTER_BODY(&this->eventCallbacks), (char*)&curRec->eventName, slots, &unusedOut);
             if ((unsigned int)++recIndex >= count)
                 goto LABEL_24;
         }

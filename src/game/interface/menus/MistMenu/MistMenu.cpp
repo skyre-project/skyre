@@ -90,10 +90,10 @@ static_assert(sizeof(Struct_140966320_nodeRef) == 0xC, "Struct_140966320_nodeRef
 }
 
 namespace {
-// Struct_1409644d0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1409644d0_this: the part of an object this function uses; src: SHAPE (a view, used as MistMenu by the code it comes from or goes to, field names from there)
 struct Struct_1409644d0_this {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* __vftable_MenuEventHandler_;  // 48
     unsigned char _pad_50[0x8];
     unsigned long long unk58;           // 58
     unsigned long long unk60;           // 60
@@ -377,10 +377,11 @@ static_assert(sizeof(Struct_140965d00_a1_unkB8) == 0x30, "Struct_140965d00_a1_un
 }
 namespace {
 // Struct_140965d00_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of MistMenu at the same offsets
 struct Struct_140965d00_a1 {
     unsigned char _pad_0[0x30];
     unsigned char unk30[0x88];          // 30
-    Struct_140965d00_a1_unkB8* unkB8;   // B8
+    Struct_140965d00_a1_unkB8* mistModelHandle;   // B8
 };
 static_assert(sizeof(Struct_140965d00_a1) == 0xC0, "Struct_140965d00_a1 layout");
 }
@@ -428,7 +429,7 @@ MistMenu* MistMenu::Construct() {
 
     (*(void**)this) = vtbl_14197dda0;
     *(void**)&static_cast<SimpleAnimationGraphManagerHolder&>(*this) = vtbl_14197ddf0;
-    ((Struct_1409644d0_this*)this)->unk48 = vtbl_14197de98;
+    ((Struct_1409644d0_this*)this)->__vftable_MenuEventHandler_ = vtbl_14197de98;
 
     ((Struct_1409644d0_this*)this)->unk58 = 0;
     ((Struct_1409644d0_this*)this)->unk60 = 0;
@@ -1043,9 +1044,9 @@ long long MistMenu::InitMist() {
     MistMenu* const self_ = (MistMenu*)((Struct_140965d00_a1*)this);  // src: GUESS (medium)
     float transform[8];  // src: GUESS (low)
     ((void (*)(void* q, float a, float b, float c))NiQuaternion_FromEulerAnglesXYZ)(transform, 0.0f, 0.0f, fUIMistModel_RotateZ_G_Interface * kFloat_0p01745329);
-    Struct_140965d00_ctx* ctx = (Struct_140965d00_ctx*)((Struct_140965d00_a1*)this)->unkB8;  // src: GUESS (low)
+    Struct_140965d00_ctx* ctx = (Struct_140965d00_ctx*)((Struct_140965d00_a1*)this)->mistModelHandle;  // src: GUESS (low)
     ((void (*)(void* param_1, void* param_2))NiQuaternion_ToRotation)(transform, &ctx->unk28->unk48);
-    float* block = (float*)((Struct_140965d00_a1*)this)->unkB8->unk28;  // src: GUESS (medium)
+    float* block = (float*)((Struct_140965d00_a1*)this)->mistModelHandle->unk28;  // src: GUESS (medium)
     block[0x1b] = fUIMistModel_TranslateX_G_Interface;
     block[0x1c] = fUIMistModel_TranslateY_G_Interface;
     block[0x1d] = fUIMistModel_TranslateZ_G_Interface;
@@ -1064,7 +1065,7 @@ long long MistMenu::InitMist() {
         if (oldModel && _InterlockedExchangeAdd((volatile long*)oldModel + 2, -1) == 1)
             oldModel->DeleteThis();
     }
-    (*(const NiNode_vtbl**)(self_->mistModel))->AttachChild(self_->mistModel, (NiAVObject*)(((Struct_140965d00_a1*)this)->unkB8->unk28), true);
+    (*(const NiNode_vtbl**)(self_->mistModel))->AttachChild(self_->mistModel, (NiAVObject*)(((Struct_140965d00_a1*)this)->mistModelHandle->unk28), true);
     Opaque_140965d00_updateArg* updateArg = 0;  // src: GUESS (low)
     ((void (*)(NiAVObject* self, NiUpdateData_140965d00* arg))NiAVObject_Update)(self_->mistModel, (NiUpdateData_140965d00*)&updateArg);
     long long result = ((long long (*)(void* a, NiNode* b))UI3DSceneManager_AdvanceSlotMovie)(UI3DSceneManager_pInstance, self_->mistModel);  // src: GUESS (low)

@@ -65,25 +65,25 @@ struct Struct_ReleaseObj_a0_4 {
 }
 
 namespace {
-// Struct_1407f5210_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1407f5210_base_2: the part of an object this function uses; src: SHAPE (a view, used as MissileProjectile by the code it comes from or goes to, field names from there)
 struct Struct_1407f5210_base_2 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* __vftable_BSHandleRefObject_;  // 20
     unsigned char _pad_28[0x8];
-    char* unk30;                        // 30
-    char* unk38;                        // 38
+    char* __vftable_BSTEventSink_;                        // 30
+    char* __vftable_IAnimationGraphManagerHolder_;                        // 38
 };
 static_assert(sizeof(Struct_1407f5210_base_2) == 0x40, "Struct_1407f5210_base_2 layout");
 }
 
 namespace {
-// Struct_1407f1fc0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1407f1fc0_self: the part of an object this function uses; src: SHAPE (a view, used as MissileProjectile by the code it comes from or goes to, field names from there)
 struct Struct_1407f1fc0_self {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* __vftable_BSHandleRefObject_;  // 20
     unsigned char _pad_28[0x8];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* __vftable_BSTEventSink_;                        // 30
+    void* __vftable_IAnimationGraphManagerHolder_;                        // 38
 };
 static_assert(sizeof(Struct_1407f1fc0_self) == 0x40, "Struct_1407f1fc0_self layout");
 }
@@ -400,9 +400,9 @@ MissileProjectile* MissileProjectile::Construct_1407f1fc0() {
     Projectile_ctor_f8850(self);
     self->impactResult = 0;
     *(void**)self = MissileProjectile_vftable;
-    ((Struct_1407f1fc0_self*)self)->unk20 = MissileProjectile_vftable_BSHandleRefObject;
-    ((Struct_1407f1fc0_self*)self)->unk30 = MissileProjectile_vftable_BSTEventSink;
-    ((Struct_1407f1fc0_self*)self)->unk38 = MissileProjectile_vftable_IAnimationGraphManagerHolder;
+    ((Struct_1407f1fc0_self*)self)->__vftable_BSHandleRefObject_ = MissileProjectile_vftable_BSHandleRefObject;
+    ((Struct_1407f1fc0_self*)self)->__vftable_BSTEventSink_ = MissileProjectile_vftable_BSTEventSink;
+    ((Struct_1407f1fc0_self*)self)->__vftable_IAnimationGraphManagerHolder_ = MissileProjectile_vftable_IAnimationGraphManagerHolder;
     self->waitingToInitialize3D = 0;
     self->formType = 0x3F;
     return self;
@@ -883,9 +883,9 @@ void* MissileProjectile::DeletingDtor(unsigned int flag /* src: GUESS (medium) *
     MissileProjectile* self /* src: GUESS (high) */ = this;
     MissileProjectile* base = self;  // src: GUESS (high) (same pointer as self, byte offsets used below)
     (*(char**)base) = MissileProjectile_vftable;
-    (((Struct_1407f5210_base_2*)base)->unk20) = MissileProjectile_vftable_BSHandleRefObject;
-    (((Struct_1407f5210_base_2*)base)->unk30) = MissileProjectile_vftable_BSTEventSink;
-    (((Struct_1407f5210_base_2*)base)->unk38) = MissileProjectile_vftable_IAnimationGraphManagerHolder;
+    (((Struct_1407f5210_base_2*)base)->__vftable_BSHandleRefObject_) = MissileProjectile_vftable_BSHandleRefObject;
+    (((Struct_1407f5210_base_2*)base)->__vftable_BSTEventSink_) = MissileProjectile_vftable_BSTEventSink;
+    (((Struct_1407f5210_base_2*)base)->__vftable_IAnimationGraphManagerHolder_) = MissileProjectile_vftable_IAnimationGraphManagerHolder;
     Struct_1407f2080_baseObj* owner = (Struct_1407f2080_baseObj*)base->data.objectReference;  // src: GUESS (low) (pointer at +0x40, flags read at +0x80)
     if (((owner->unk80) >> 8) & 1) {
         if (TESObjectREFR_Get3D2((TESObjectREFR*)base /* src: GUESS (low) */)) {

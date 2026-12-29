@@ -112,26 +112,26 @@ struct Rec {
 extern "C" float crt_fmodf(float, float);  // 1415a988e
 // sub_140646a40: range/step accumulator over three float fields, calling sub_140223420 per step
 namespace {
-// Struct_140646a40_fields_unk18: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140646a40_fields::unk18; class not known)
+// Struct_140646a40_fields_unk18: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140646a40_fields::unk18; used as TESGlobal by the code it comes from or goes to, field names from there)
 struct Struct_140646a40_fields_unk18 {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float value;  // 34
 };
 static_assert(sizeof(Struct_140646a40_fields_unk18) == 0x38, "Struct_140646a40_fields_unk18 layout");
 }
 namespace {
-// Struct_140646a40_fields_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140646a40_fields::unk10; class not known)
+// Struct_140646a40_fields_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140646a40_fields::unk10; used as TESGlobal by the code it comes from or goes to, field names from there)
 struct Struct_140646a40_fields_unk10 {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float value;  // 34
 };
 static_assert(sizeof(Struct_140646a40_fields_unk10) == 0x38, "Struct_140646a40_fields_unk10 layout");
 }
 namespace {
-// Struct_140646a40_fields_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140646a40_fields::unk08; class not known)
+// Struct_140646a40_fields_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140646a40_fields::unk08; used as TESGlobal by the code it comes from or goes to, field names from there)
 struct Struct_140646a40_fields_unk08 {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float value;  // 34
 };
 static_assert(sizeof(Struct_140646a40_fields_unk08) == 0x38, "Struct_140646a40_fields_unk08 layout");
 }
@@ -402,9 +402,9 @@ int Calendar::ComputeDaysbetween(int fromDay /* src: GUESS (low) */, int fromMon
     int day = fromDay;  // src: GUESS (low)
     if (!fromDay && !fromMonth && !fromYear)
         return 0;
-    float dayEnd = fields->unk18->unk34;  // src: GUESS (low)
-    float monthEnd = fields->unk10->unk34;  // src: GUESS (low)
-    float yearEnd = fields->unk08->unk34;  // src: GUESS (low)
+    float dayEnd = fields->unk18->value;  // src: GUESS (low)
+    float monthEnd = fields->unk10->value;  // src: GUESS (low)
+    float yearEnd = fields->unk08->value;  // src: GUESS (low)
     unsigned short daysInFromMonth = ((unsigned short (*)(int c))Date_GetDaysInMonth)((char)fromMonth);  // src: GUESS (medium)
     int yearEndInt = (int)yearEnd;  // src: GUESS (medium)
     if (!year)

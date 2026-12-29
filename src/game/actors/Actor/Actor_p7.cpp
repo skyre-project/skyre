@@ -479,10 +479,10 @@ static_assert(sizeof(Struct_1406b2570_params) == 0x24, "Struct_1406b2570_params 
 }
 
 namespace {
-// Struct_1406b6f30_ctrl_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1406b6f30_ctrl_2: the part of an object this function uses; src: SHAPE (a view, used as MovementControllerNPC by the code it comes from or goes to, field names from there)
 struct Struct_1406b6f30_ctrl_2 {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char __vftable_IMovementMotionDrivenControl_[0x8];  // 128  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1406b6f30_ctrl_2) == 0x130, "Struct_1406b6f30_ctrl_2 layout");
 }
@@ -7789,7 +7789,7 @@ unsigned int Actor::ForceMovementControllerActive(bool enable /* src: GUESS (low
         ctrl = this->movementController;
     }
     if (!oldCtrl || ((unsigned int)((int)ctrl->movementType - 0xa) > 1) != enable) {
-        char* ctrlSlot = (char*)&(*(unsigned char(*)[152])((Struct_1406b6f30_ctrl_2*)ctrl)->unk128);  // src: GUESS (medium)
+        char* ctrlSlot = (char*)&(*(unsigned char(*)[152])((Struct_1406b6f30_ctrl_2*)ctrl)->__vftable_IMovementMotionDrivenControl_);  // src: GUESS (medium)
         Struct_1406b6f30_slotVtbl* slotVtbl = (Struct_1406b6f30_slotVtbl*)*(char**)ctrlSlot;  // src: GUESS (low)
         if (enable)
             ((IMovementMotionDrivenControl*)ctrlSlot)->OnMoveToHigh();  // class: GUESS (confidence: medium) (read, not recorded)

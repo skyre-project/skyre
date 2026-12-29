@@ -97,7 +97,7 @@ static_assert(sizeof(Struct_1415237e0_srcNew) == 0x10, "Struct_1415237e0_srcNew 
 }
 struct BSShaderMaterial;
 namespace {
-// Struct_1415237e0_src: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1415237e0_src: the part of an object this function uses; src: SHAPE (a view, used as BSLightingShaderMaterialBase by the code it comes from or goes to, field names from there)
 struct Struct_1415237e0_src {
     unsigned char _pad_0[0x38];
     long long unk38;                    // 38
@@ -105,12 +105,12 @@ struct Struct_1415237e0_src {
     unsigned char _pad_44[0x2C];
     unsigned int unk70;                 // 70
     unsigned char _pad_74[0xC];
-    unsigned int unk80;                 // 80
-    unsigned int unk84;                 // 84
-    unsigned int unk88;                 // 88
-    unsigned int unk8C;                 // 8C
-    unsigned int unk90;                 // 90
-    unsigned int unk94;                 // 94
+    unsigned int materialAlpha;                 // 80
+    unsigned int refractionPower;                 // 84
+    unsigned int specularPower;                 // 88
+    unsigned int specularColorScale;                 // 8C
+    unsigned int subSurfaceLightRolloff;                 // 90
+    unsigned int rimLightPower;                 // 94
 };
 static_assert(sizeof(Struct_1415237e0_src) == 0x98, "Struct_1415237e0_src layout");
 }
@@ -415,14 +415,14 @@ void BSLightingShaderMaterialBase::CopyMembers_1415237e0(void* src__p) {
     do {      long long *dstOld                                                      = *(long long**)&this->specularBackLightingTexture;      long long *srcNew                                                      = *(long long**)&(*(void**)&src->specularBackLightingTexture);      if (dstOld != srcNew) {          if (srcNew != 0)              _InterlockedExchangeAdd((long *)((Struct_1415237e0_srcNew*)srcNew)->unk08, 1);          *(long long**)&this->specularBackLightingTexture = srcNew;          if (dstOld != 0) {              int oldRefCount                                                           = (int)_InterlockedExchangeAdd((long *)&((NiSourceTexture*)dstOld)->_refCount, -1);              if (oldRefCount == 1)                  ((VF)(*(const NiRefObject_vtbl**)dstOld)->DeleteThis)(dstOld);          }      }  } while (0);
     this->pad74 = ((Struct_1415237e0_src*)src)->unk70;  // retail: mov eax,[rdi+0x70]; mov [rbx+0x70],eax (was missing)
     do {      long long *dstOld                                                      = *(long long**)&this->textureSet;      long long *srcNew                                                      = *(long long**)&(*(void**)&src->textureSet);      if (dstOld != srcNew) {          if (srcNew != 0)              _InterlockedExchangeAdd((long *)((Struct_1415237e0_srcNew*)srcNew)->unk08, 1);          *(long long**)&this->textureSet = srcNew;          if (dstOld != 0) {              int oldRefCount                                                           = (int)_InterlockedExchangeAdd((long *)&((NiSourceTexture*)dstOld)->_refCount, -1);              if (oldRefCount == 1)                  ((VF)(*(const NiRefObject_vtbl**)dstOld)->DeleteThis)(dstOld);          }      }  } while (0);
-    *(unsigned*)&self->materialAlpha = ((Struct_1415237e0_src*)src)->unk80;
-    *(unsigned*)&self->specularPower = ((Struct_1415237e0_src*)src)->unk88;
+    *(unsigned*)&self->materialAlpha = ((Struct_1415237e0_src*)src)->materialAlpha;
+    *(unsigned*)&self->specularPower = ((Struct_1415237e0_src*)src)->specularPower;
     *(long long *)&this->specularColor.red = ((Struct_1415237e0_src*)src)->unk38;
     *(unsigned*)&self->specularColor.blue = ((Struct_1415237e0_src*)src)->unk40;
-    *(unsigned*)&self->specularColorScale = ((Struct_1415237e0_src*)src)->unk8C;
-    *(unsigned*)&self->refractionPower = ((Struct_1415237e0_src*)src)->unk84;
-    *(unsigned*)&self->subSurfaceLightRolloff = ((Struct_1415237e0_src*)src)->unk90;
-    *(unsigned*)&self->rimLightPower = ((Struct_1415237e0_src*)src)->unk94;
+    *(unsigned*)&self->specularColorScale = ((Struct_1415237e0_src*)src)->specularColorScale;
+    *(unsigned*)&self->refractionPower = ((Struct_1415237e0_src*)src)->refractionPower;
+    *(unsigned*)&self->subSurfaceLightRolloff = ((Struct_1415237e0_src*)src)->subSurfaceLightRolloff;
+    *(unsigned*)&self->rimLightPower = ((Struct_1415237e0_src*)src)->rimLightPower;
 }
 
 // sub_141523f00  name: BSLightingShaderMaterialBase::ReceiveValuesFromRootMaterial  // src: COMMONLIB (vtable slot 0xa: virtual void ReceiveValuesFromRootMaterial(bool a_skinned, bool a_rimLighting, bool a_softLighting, bool a_backLighting, bool a_MSN))

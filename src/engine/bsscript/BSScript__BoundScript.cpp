@@ -197,10 +197,10 @@ struct Struct_1414987c0_slot {
 static_assert(sizeof(Struct_1414987c0_slot) == 0x28, "Struct_1414987c0_slot layout");
 }
 namespace {
-// Struct_1414987c0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1414987c0_self_2: the part of an object this function uses; src: SHAPE (a view, used as BSScript::BoundScript by the code it comes from or goes to, field names from there)
 struct Struct_1414987c0_self_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char properties[0x8];           // 18  src: SHAPE (embedded object: address only)
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1414987c0_self_2) == 0x28, "Struct_1414987c0_self_2 layout");
@@ -556,7 +556,7 @@ unsigned int BSScript__BoundScript::RemoveProperty(unsigned int index /* src: GU
             unsigned int lastIdx2 = (self->propertyCount >> 3) - 1;  // src: GUESS (medium)
             unsigned long long lastOffset = (unsigned long long)lastIdx2 << 5;  // src: GUESS (medium)
             ((void (*)(void*))BSScript_BoundScript_SimpleValue_DestructValue)((char*)((Struct_1414987c0_self_2*)self)->unk20 + lastOffset);
-            BSFixedString_Release((char*)((Struct_1414987c0_self_2*)self)->unk18 + lastOffset);
+            BSFixedString_Release((char*)((Struct_1414987c0_self_2*)self)->properties + lastOffset);
             packedCount = self->propertyCount;
         }
         newCount = (packedCount & 7) | (8 * (packedCount >> 3) - 8);  // src: GUESS (medium)

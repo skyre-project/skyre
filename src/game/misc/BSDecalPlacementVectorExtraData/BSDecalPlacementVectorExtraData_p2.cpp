@@ -64,10 +64,10 @@ extern "C" void operator_delete_sized();  // 1415a743c
 typedef void (*FreeFn)(void*, unsigned int);
 
 namespace {
-// Struct_1410009b0_dest_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
+// Struct_1410009b0_dest_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (used as BSDecalPlacementVectorExtraData by the code it comes from or goes to, field names from there)
 struct Struct_1410009b0_dest_a {
     unsigned char _pad_0[0x28];
-    void* unk28[1];  // 28
+    void* groups[1];  // 28
 };
 }
 
@@ -152,12 +152,12 @@ unsigned short* BSDecalPlacementVectorExtraData::CopyMembers(BSDecalPlacementVec
             newRec = 0;
         }
         subIdx = 0;
-        *(unsigned short**)ARRAY_ELEMENT(void*, ((Struct_1410009b0_dest_a*)dest)->unk28, entryIdx) = newRec;
+        *(unsigned short**)ARRAY_ELEMENT(void*, ((Struct_1410009b0_dest_a*)dest)->groups, entryIdx) = newRec;
         lastEntry = *ARRAY_ELEMENT(unsigned short*, (&this->groups), entryIdx);  // src: GUESS (confidence: medium) (read off the code: member none)
         *newRec = *lastEntry;
         srcSub = *ARRAY_ELEMENT(unsigned short*, (&this->groups), entryIdx);
         if (*srcSub) {
-            dstSub = *(char**)ARRAY_ELEMENT(void*, ((Struct_1410009b0_dest_a*)dest)->unk28, entryIdx);
+            dstSub = *(char**)ARRAY_ELEMENT(void*, ((Struct_1410009b0_dest_a*)dest)->groups, entryIdx);
             do {
                 curSub = subIdx;
                 subIdx = subIdx + 1;

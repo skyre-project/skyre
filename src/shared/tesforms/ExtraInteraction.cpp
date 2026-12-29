@@ -10,10 +10,10 @@
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1417e5f20[];
 namespace {
-// Struct_14018c320_owner_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14018c320_owner::unk10; class not known)
+// Struct_14018c320_owner_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14018c320_owner::unk10; used as RefrInteraction by the code it comes from or goes to, field names from there)
 struct Struct_14018c320_owner_unk10 {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int targetRefr;  // 14
 };
 static_assert(sizeof(Struct_14018c320_owner_unk10) == 0x18, "Struct_14018c320_owner_unk10 layout");
 }
@@ -87,7 +87,7 @@ void ExtraInteraction::FinishLoadGame(TESObjectREFR* target /* src: GUESS (low) 
     if (owner->interaction == nullptr) {
         return;
     }
-    int innerId = owner->interaction->unk14;  // src: GUESS (medium) (id stored at +0x14 of the inner object)
+    int innerId = owner->interaction->targetRefr;  // src: GUESS (medium) (id stored at +0x14 of the inner object)
     char outBuf[24];  // src: GUESS (low) (scratch out-buffer passed to sub_140687400)
     int* resolvedId = (int*)((Actor*)target)->GetActorHandle((unsigned*)outBuf);  // src: GUESS (low) (returned pointer to an int id)
     if (*resolvedId == innerId) {

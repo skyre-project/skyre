@@ -372,10 +372,10 @@ struct Struct_140852df0_self {
 static_assert(sizeof(Struct_140852df0_self) == 0x50, "Struct_140852df0_self layout");
 }
 namespace {
-// Struct_140852df0_state: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140852df0_state: the part of an object this function uses; src: SHAPE (a view, used as CombatState by the code it comes from or goes to, field names from there)
 struct Struct_140852df0_state {
     unsigned char _pad_0[0x74];
-    float unk74;                        // 74
+    float confidenceModifier;                        // 74
 };
 static_assert(sizeof(Struct_140852df0_state) == 0x78, "Struct_140852df0_state layout");
 }
@@ -738,11 +738,11 @@ extern "C" int DAT_143204980;
 extern "C" char DAT_143204950[];
 extern "C" char DAT_1420b3f78[];
 namespace {
-// Struct_140851710_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140851710_obj_2: the part of an object this function uses; src: SHAPE (a view, used as CombatManager by the code it comes from or goes to, field names from there)
 struct Struct_140851710_obj_2 {
     unsigned char _pad_0[0x4C];
-    unsigned char unk4C[0x8];           // 4C  src: SHAPE (embedded object: address only)
-    unsigned char unk54[0x4];           // 54  src: SHAPE (embedded object: address only)
+    unsigned char combatMusicStopTimer[0x8];           // 4C  src: SHAPE (embedded object: address only)
+    unsigned char combatMusicUpdateTimer[0x4];           // 54  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140851710_obj_2) == 0x58, "Struct_140851710_obj_2 layout");
 }
@@ -1367,7 +1367,7 @@ bool CombatManager::ShouldPlayCombatMusic() {
                             if ((int)Actor_RequestDetectionLevel((*(char**)&g_pPlayer), ref, 3) > 0) {
                                 CombatController* linked = ref->combatController; // src: GUESS (low) linked object at +0x160
                                 if (linked) {
-                                    sumValue += ((Struct_140852df0_state*)linked->state)->unk74;
+                                    sumValue += ((Struct_140852df0_state*)linked->state)->confidenceModifier;
                                 }
                             }
                         }
@@ -1714,8 +1714,8 @@ void CombatManager::Init() {
         BSReadWriteLock_ctor(&obj->unk18);
         obj->unk40 = 0;
         obj->unk48 = 0xff7fffff;
-        *(unsigned long long*)((Struct_140851710_obj_2*)obj)->unk4C = 0;
-        *(unsigned long long*)((Struct_140851710_obj_2*)obj)->unk54 = 0;
+        *(unsigned long long*)((Struct_140851710_obj_2*)obj)->combatMusicStopTimer = 0;
+        *(unsigned long long*)((Struct_140851710_obj_2*)obj)->combatMusicUpdateTimer = 0;
         obj->unk5C = 0;
         obj->unk60 = 1;
         try {

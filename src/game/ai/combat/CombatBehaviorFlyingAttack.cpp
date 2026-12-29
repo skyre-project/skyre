@@ -133,9 +133,9 @@ struct Helper18 {
 }
 struct BGSLoadGameBuffer;
 namespace {
-// Struct_1408acd10_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1408acd10_self_2: the part of an object this function uses; src: SHAPE (a view, used as CombatBehaviorFlyingAttack by the code it comes from or goes to, field names from there)
 struct Struct_1408acd10_self_2 {
-    void* unk00;  // 00
+    void* path;  // 00
 };
 static_assert(sizeof(Struct_1408acd10_self_2) == 0x8, "Struct_1408acd10_self_2 layout");
 }
@@ -383,7 +383,7 @@ void CombatBehaviorFlyingAttack::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /*
     SKD_FN(1408acd10);
     CombatBehaviorFlyingAttack* self = (CombatBehaviorFlyingAttack*)this;
     // Three refcounted slots at +0x0, +0x8, +0x10, read in order from the stream.
-    AssignRef((RefObj_1408acd10**)&((Struct_1408acd10_self_2*)self)->unk00, (RefObj_1408acd10*)ReadTaggedObject_55090(apLoadGameBuffer));
+    AssignRef((RefObj_1408acd10**)&((Struct_1408acd10_self_2*)self)->path, (RefObj_1408acd10*)ReadTaggedObject_55090(apLoadGameBuffer));
     AssignRef((RefObj_1408acd10**)&self->targetSelector, (RefObj_1408acd10*)ReadTaggedObject_55090(apLoadGameBuffer));
     AssignRef((RefObj_1408acd10**)&self->disableActionController, (RefObj_1408acd10*)ReadTaggedObject_55090(apLoadGameBuffer));
     AITimer_LoadGame(&self->checkTargetTimerStartTime, apLoadGameBuffer);

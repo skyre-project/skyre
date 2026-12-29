@@ -95,10 +95,10 @@ extern "C" float DAT_1420a9ea8;
 extern "C" float DAT_1420a9ec0;
 extern "C" float DAT_1420a9e48;
 namespace {
-// Struct_1404048e0_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1404048e0_obj_2: the part of an object this function uses; src: SHAPE (a view, used as hkpEntity by the code it comes from or goes to, field names from there)
 struct Struct_1404048e0_obj_2 {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x8];  // 150  src: SHAPE (embedded object: address only)
+    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1404048e0_obj_2) == 0x158, "Struct_1404048e0_obj_2 layout");
 }
@@ -407,7 +407,7 @@ void TESHavokUtilities::AddExplosionImpulse(BSFadeNode* self /* src: GUESS (medi
             v = _mm_add_ps(v, *(__m128*)obj->unk230);
             Guard g(obj->unk10);  // src: GUESS (medium) lock guard for the duration of the apply
             hkpEntity_Activate(obj);
-            ((hkpMotion*)((Struct_1404048e0_obj_2*)obj)->unk150)->setLinearVelocity(&v);
+            ((hkpMotion*)((Struct_1404048e0_obj_2*)obj)->motion)->setLinearVelocity(&v);
         }
     }
 

@@ -75,10 +75,10 @@ struct Struct_14109a270_data_el_2 {
 }
 
 namespace {
-// Struct_141099a40_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_141099a40_self: the part of an object this function uses; src: SHAPE (a view, used as bhkCharRigidBodyController by the code it comes from or goes to, field names from there)
 struct Struct_141099a40_self {
     unsigned char _pad_0[0x330];
-    void* unk330;  // 330
+    void* __vftable_hkpCharacterRigidBodyListener;  // 330
 };
 static_assert(sizeof(Struct_141099a40_self) == 0x338, "Struct_141099a40_self layout");
 }
@@ -127,12 +127,12 @@ static_assert(sizeof(Struct_14109a720_a2) == 0x138, "Struct_14109a720_a2 layout"
 }
 
 namespace {
-// Struct_14109a720_this: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14109a720_this: the part of an object this function uses; src: SHAPE (a view, used as bhkCharRigidBodyController by the code it comes from or goes to, field names from there)
 struct Struct_14109a720_this {
     unsigned char _pad_0[0xF0];
     float unkF0;  // F0
     unsigned char _pad_F4[0x23C];
-    unsigned char unk330[0x8];  // 330  src: SHAPE (embedded object: address only)
+    unsigned char __vftable_hkpCharacterRigidBodyListener[0x8];  // 330  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14109a720_this) == 0x338, "Struct_14109a720_this layout");
 }
@@ -675,7 +675,7 @@ bhkCharRigidBodyController* bhkCharRigidBodyController::Construct(bhkCharRigidBo
     self->unk338 = 0x1ffff;
     // vtables for this class and its embedded base
     *(void**)self = bhkCharRigidBodyController_vftable;
-    ((Struct_141099a40_self*)self)->unk330 = bhkCharRigidBodyController_vftable_hkpCharacterRigidBodyListener;
+    ((Struct_141099a40_self*)self)->__vftable_hkpCharacterRigidBodyListener = bhkCharRigidBodyController_vftable_hkpCharacterRigidBodyListener;
     void** refSlot = (void**)&self->charRigidBody;  // src: GUESS (low)
     bhkRefObject_ctor(refSlot);
     self->unk358 = 0;
@@ -1080,7 +1080,7 @@ char bhkCharRigidBodyController::Initialize(char* initData /* src: GUESS (medium
         Struct_141099af0_hkBodyPrev* worldRecord = (Struct_141099af0_hkBodyPrev*)(char*)((bhkSerializable*)&this->charRigidBody)->GetWorld1();
         char* lockTarget = worldRecord ? (char*)worldRecord->unk430 : nullptr;
         WorldLock lock(lockTarget);
-        hkpCharacterRigidBody_setListener((char*)rigidHandle, (char*)((Struct_14109a720_this*)this)->unk330);
+        hkpCharacterRigidBody_setListener((char*)rigidHandle, (char*)((Struct_14109a720_this*)this)->__vftable_hkpCharacterRigidBodyListener);
     }
 
     bhkWorld* worldObj = (bhkWorld*)((Struct_14109a720_a2*)initData)->unk20;

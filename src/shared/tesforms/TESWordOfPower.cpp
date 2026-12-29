@@ -21,11 +21,11 @@ static_assert(sizeof(Struct_140388bc0_unk00) == 0x76C, "Struct_140388bc0_unk00 l
 }
 
 namespace {
-// Struct_140388bc0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140388bc0_self: the part of an object this function uses; src: SHAPE (a view, used as TESWordOfPower by the code it comes from or goes to, field names from there)
 struct Struct_140388bc0_self {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    char* unk30;                        // 30
+    char* translation;                        // 30
 };
 static_assert(sizeof(Struct_140388bc0_self) == 0x38, "Struct_140388bc0_self layout");
 }

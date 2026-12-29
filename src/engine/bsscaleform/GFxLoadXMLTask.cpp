@@ -6,18 +6,18 @@
 #include "global_names.h"  // global names
 struct GString;
 namespace {
-// Struct_140d470a0_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140d470a0_unk10: the part of an object this function uses; src: SHAPE (a view, used as GFxMovieDefBindStates by the code it comes from or goes to, field names from there)
 struct Struct_140d470a0_unk10 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* pFileOpener;  // 10
 };
 static_assert(sizeof(Struct_140d470a0_unk10) == 0x18, "Struct_140d470a0_unk10 layout");
 }
 namespace {
-// Struct_140d470a0_self_unk18: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d470a0_self::unk18; class not known)
+// Struct_140d470a0_self_unk18: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d470a0_self::unk18; used as GFxLoadStates by the code it comes from or goes to, field names from there)
 struct Struct_140d470a0_self_unk18 {
     unsigned char _pad_0[0x10];
-    Struct_140d470a0_unk10* unk10;  // 10
+    Struct_140d470a0_unk10* pBindStates;  // 10
 };
 static_assert(sizeof(Struct_140d470a0_self_unk18) == 0x18, "Struct_140d470a0_self_unk18 layout");
 }
@@ -74,7 +74,7 @@ void GFxLoadXMLTask::Execute() {
     void* obj = self->unk30;  // src: GUESS (medium)
     (*(void (**)(void*, void*, void*))(*(char**)obj + 8))(
         obj, &name,
-        self->unk18->unk10->unk10);
+        self->unk18->pBindStates->pFileOpener);
     release_ref((unsigned long long)name);
     self->unk38 = 1;
     release_ref(resolved);

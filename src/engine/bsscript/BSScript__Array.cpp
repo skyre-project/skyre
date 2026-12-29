@@ -17,10 +17,10 @@
 struct Variant;
 extern "C" void BSScript_Variable_Cleanup(void* v /* src: GUESS (low) */);  // 141491a00
 namespace {
-// Struct_14149bd30_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14149bd30_a1_3: the part of an object this function uses; src: SHAPE (a view, used as BSScript::Array by the code it comes from or goes to, field names from there)
 struct Struct_14149bd30_a1_3 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int elementCount;  // 10
 };
 static_assert(sizeof(Struct_14149bd30_a1_3) == 0x14, "Struct_14149bd30_a1_3 layout");
 }
@@ -196,7 +196,7 @@ void BSScript__Array::CastToString(char* buffer /* src: GUESS (medium) */, unsig
 
         bool truncated = false;
         unsigned int i = 0;
-        if ((((Struct_14149bd30_a1_3*)array)->unk10) > 0) {
+        if ((((Struct_14149bd30_a1_3*)array)->elementCount) > 0) {
             do {
                 if (truncated)
                     break;
@@ -205,7 +205,7 @@ void BSScript__Array::CastToString(char* buffer /* src: GUESS (medium) */, unsig
 
                 size_t len = strlen((char*)tmp);
                 unsigned int extra = (i != 0 ? 2u : 0u) + (unsigned int)len;
-                unsigned int limit = (i == (((Struct_14149bd30_a1_3*)array)->unk10) - 1) ? (rem - 2) : (rem - 7);
+                unsigned int limit = (i == (((Struct_14149bd30_a1_3*)array)->elementCount) - 1) ? (rem - 2) : (rem - 7);
                 truncated = extra >= limit;
 
                 if (i != 0) {
@@ -227,7 +227,7 @@ void BSScript__Array::CastToString(char* buffer /* src: GUESS (medium) */, unsig
 
                 ++i;
                 dst += step;
-            } while (i < (((Struct_14149bd30_a1_3*)array)->unk10));
+            } while (i < (((Struct_14149bd30_a1_3*)array)->elementCount));
         }
 
         *(unsigned short*)dst = ']';

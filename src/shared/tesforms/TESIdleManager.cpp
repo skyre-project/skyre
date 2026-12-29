@@ -128,12 +128,12 @@ extern "C" void TESIdleManager_GetBehaviorGraphNameFromModelAnd3D(const char* a1
 extern "C" bool TESNPC_GetRootBehaviorGraphName(char* self, void* x);  // 1403be360
 struct TESFile;
 namespace {
-// Struct_1403b8480_owner_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1403b8480_owner_2: the part of an object this function uses; src: SHAPE (a view, used as TESIdleManager by the code it comes from or goes to, field names from there)
 struct Struct_1403b8480_owner_2 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* loadedIdleArrayBuffer;  // 38
     unsigned char _pad_40[0x8];
-    unsigned int unk48;  // 48
+    unsigned int loadedIdleArraySize;  // 48
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_1403b8480_owner_2) == 0x50, "Struct_1403b8480_owner_2 layout");
@@ -422,9 +422,9 @@ void TESIdleManager::AddLoadedIdle(TESIdleForm* form /* src: GUESS (medium) */) 
     TESIdleManager* owner /* src: GUESS (medium) */ = this;
     if (!form)
         return;
-    void** table = &((Struct_1403b8480_owner_2*)owner)->unk38;  // src: GUESS (medium)
-    Functor f((char*)&((Struct_1403b8480_owner_2*)owner)->unk38);
-    unsigned bucketIdx = BSTArrayBase_AddUninitialized(&((Struct_1403b8480_owner_2*)owner)->unk48, &f,  // src: GUESS (low)
+    void** table = &((Struct_1403b8480_owner_2*)owner)->loadedIdleArrayBuffer;  // src: GUESS (medium)
+    Functor f((char*)&((Struct_1403b8480_owner_2*)owner)->loadedIdleArrayBuffer);
+    unsigned bucketIdx = BSTArrayBase_AddUninitialized(&((Struct_1403b8480_owner_2*)owner)->loadedIdleArraySize, &f,  // src: GUESS (low)
                                                        owner->loadedIdleArrayAllocSize, 8);  // src: GUESS (medium)
     if (bucketIdx != 0xFFFFFFFFu)
         ((void**)*table)[bucketIdx] = form;

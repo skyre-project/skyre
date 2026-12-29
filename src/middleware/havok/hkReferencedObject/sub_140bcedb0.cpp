@@ -62,10 +62,10 @@ static_assert(sizeof(Struct_140bcedb0_p110) == 0x48, "Struct_140bcedb0_p110 layo
 }
 
 namespace {
-// Struct_140bcedb0_v208: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140bcedb0_v208: a record only this function uses, as far as it is known; src: SHAPE (used as hkbBehaviorGraph by the code it comes from or goes to, field names from there)
 struct Struct_140bcedb0_v208 {
     unsigned char _pad_0[0x12C];
-    char unk12C;  // 12C
+    char isActive;  // 12C
 };
 static_assert(sizeof(Struct_140bcedb0_v208) == 0x12D, "Struct_140bcedb0_v208 layout");
 }
@@ -229,7 +229,7 @@ extern "C" void sub_140bcedb0(Struct_140bcedb0_a1* self /* src: GUESS (medium) *
         return;
 
     Struct_140bcedb0_v208* unk208 = self->unk208;
-    if (!unk208 || !unk208->unk12C)
+    if (!unk208 || !unk208->isActive)
         return;
 
     float unk00 = object->unk00;

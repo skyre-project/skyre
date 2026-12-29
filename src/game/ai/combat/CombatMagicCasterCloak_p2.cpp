@@ -17,10 +17,10 @@ struct CombatController;
 struct CombatMagicCaster;
 
 namespace {
-// Struct_1408364d0_inventory: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1408364d0_inventory: the part of an object this function uses; src: SHAPE (a view, used as CombatInventory by the code it comes from or goes to, field names from there)
 struct Struct_1408364d0_inventory {
     unsigned char _pad_0[0x1B0];
-    float unk1B0;  // 1B0
+    float effectiveDistanceMin;  // 1B0
 };
 static_assert(sizeof(Struct_1408364d0_inventory) == 0x1B4, "Struct_1408364d0_inventory layout");
 }
@@ -97,7 +97,7 @@ bool CombatMagicCasterCloak::CheckStartCast(CombatController* ctx) {
         return false;
     float k = fBSUnitsPerFoot;
     float range = EffectItem_GetMagnitude(this->inventoryItem->effect) * k + fCombatMagicCloakDistanceMin;
-    float have = ((Struct_1408364d0_inventory*)ctx->inventory)->unk1B0;
+    float have = ((Struct_1408364d0_inventory*)ctx->inventory)->effectiveDistanceMin;
     if (!(have >= range))
         return true;
     float st = this->inventoryItem->tacticalDuration;

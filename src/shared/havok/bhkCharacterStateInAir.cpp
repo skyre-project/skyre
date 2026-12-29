@@ -10,12 +10,12 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1410c7cc0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1410c7cc0_self: the part of an object this function uses; src: SHAPE (a view, used as bhkCharacterController by the code it comes from or goes to, field names from there)
 struct Struct_1410c7cc0_self {
     unsigned char _pad_0[0x1C0];
     float unk1C0;  // 1C0
     unsigned char _pad_1C4[0x80];
-    float unk244;  // 244
+    float fallTime;  // 244
 };
 static_assert(sizeof(Struct_1410c7cc0_self) == 0x248, "Struct_1410c7cc0_self layout");
 }
@@ -61,7 +61,7 @@ void bhkCharacterStateInAir::Update(char* self__p /* src: GUESS (medium) */) {
     if ((flags >> 8) & 1) {
         self->wantState = 0;
         self->flags = flags | 0x80;
-        // retail: ((Struct_1410c7cc0_self*)self)->unk244 > 1.0 (in the air for over a second). Inverted, a fresh jump (air time ~0) counted as
+        // retail: ((Struct_1410c7cc0_self*)self)->fallTime > 1.0 (in the air for over a second). Inverted, a fresh jump (air time ~0) counted as
         // landed as soon as sub_141064a70 < 0.1 and the jump was cancelled the next frame ("jump height ~1 mm", 11-07)
     } else if (self->wantState == 0xB && self->fallTime > scale) {
         if (bhkCharacterController_GetFallDistance((long long*)self) < kFloat_0p1) {

@@ -100,10 +100,11 @@ struct LockGuard {
 }
 namespace {
 // Struct_140163a10_extra: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of ExtraFromAlias at the same offsets
 struct Struct_140163a10_extra {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    void* quest;                        // 10
+    unsigned int aliasID;                 // 18
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140163a10_extra) == 0x20, "Struct_140163a10_extra layout");
@@ -369,8 +370,8 @@ long long BaseExtraList::SetFromAlias(TESQuest* alias /* src: GUESS (medium) */,
             }
             result = (long long)ExtraDataList_Add((char*)this, extra);
         }
-        extra->unk10 = alias;
-        extra->unk18 = flags;
+        extra->quest = alias;
+        extra->aliasID = flags;
     } else if (found) {
         ExtraDataList_RemoveExtra(this, found, true);
     }

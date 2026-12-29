@@ -46,10 +46,10 @@ static_assert(sizeof(Struct_1408f46d0_handleValid_obj) == 0xC, "Struct_1408f46d0
 }
 
 namespace {
-// Struct_1408f46d0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1408f46d0_this: the part of an object this function uses; src: SHAPE (a view, used as FirstPersonState by the code it comes from or goes to, field names from there)
 struct Struct_1408f46d0_this {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char __vftable_PlayerInputHandler_[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1408f46d0_this) == 0x28, "Struct_1408f46d0_this layout");
 }
@@ -262,7 +262,7 @@ unsigned int FirstPersonState::Begin(unsigned char unused /* src: GUESS (low) */
     // Opens the player state via the global PlayerCharacter (SetOpenState).
     PlayerCharacter_Show1stPerson((PlayerCharacter*)g_pPlayer, 1);
     // 0x20 is the PlayerInputHandler subobject inside FirstPersonState.
-    char* inputHandler /* src: GUESS (low) */ = this ? (char*)((Struct_1408f46d0_this*)this)->unk20 : 0;
+    char* inputHandler /* src: GUESS (low) */ = this ? (char*)((Struct_1408f46d0_this*)this)->__vftable_PlayerInputHandler_ : 0;
     PlayerControls_RegisterHandler(PlayerControls_pInstance, inputHandler, 0);
     this->cameraPitchOverride = false;
     PlayerCharacter* globalState /* src: GUESS (medium) */ = (PlayerCharacter*)g_pPlayer;

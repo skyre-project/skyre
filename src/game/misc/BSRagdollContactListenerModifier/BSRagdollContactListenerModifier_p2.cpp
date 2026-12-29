@@ -28,10 +28,10 @@ static_assert(sizeof(Struct_140bb2500_list) == 0x40, "Struct_140bb2500_list layo
 }
 
 namespace {
-// Struct_140bb2500_this: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140bb2500_this: the part of an object this function uses; src: SHAPE (a view, used as BSRagdollContactListenerModifier by the code it comes from or goes to, field names from there)
 struct Struct_140bb2500_this {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char __vftable_hkpContactListener_[0x8];  // 50  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140bb2500_this) == 0x58, "Struct_140bb2500_this layout");
 }
@@ -212,7 +212,7 @@ void BSRagdollContactListenerModifier::attachListener(RagdollContactModifierHold
                         child->collidable.broadPhaseHandle.objectQualityType = 9;
                         if (child->world != nullptr) hkpWorld_updateCollisionFilterOnEntity(child->world, child, 0, 1);
                     }
-                    child->AddContactListener(((Struct_140bb2500_this*)this)->unk50);  // hkpEntity::AddContactListener
+                    child->AddContactListener(((Struct_140bb2500_this*)this)->__vftable_hkpContactListener_);  // hkpEntity::AddContactListener
                     child->AddReference();  // hkReferencedObject::AddReference
                     if (this->ragdollRigidBodiesSize == (this->ragdollRigidBodiesCapacityAndFlags & 0x3fffffff)) hkArrayUtil_reserveMore(vtbl_1420bce08, &this->ragdollRigidBodiesData, 8);
                     *(char**)(this->ragdollRigidBodiesData + (long long)*(int*)&this->ragdollRigidBodiesSize * 8) = (char*)child;

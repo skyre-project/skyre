@@ -140,12 +140,12 @@ struct Struct_1402b2650_entry {
 static_assert(sizeof(Struct_1402b2650_entry) == 0xF8, "Struct_1402b2650_entry layout");
 }
 namespace {
-// Struct_1402b2650_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1402b2650_owner: a record only this function uses, as far as it is known; src: SHAPE (used as TESObjectLAND by the code it comes from or goes to, field names from there)
 struct Struct_1402b2650_owner {
     unsigned char _pad_0[0x28];
     unsigned char unk28;  // 28
     unsigned char _pad_29[0x17];
-    void* unk40;  // 40
+    void* loadedData;  // 40
 };
 static_assert(sizeof(Struct_1402b2650_owner) == 0x48, "Struct_1402b2650_owner layout");
 }
@@ -181,12 +181,12 @@ struct Struct_1402b27e0_cell {
 static_assert(sizeof(Struct_1402b27e0_cell) == 0xF8, "Struct_1402b27e0_cell layout");
 }
 namespace {
-// Struct_1402b27e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1402b27e0_self: a record only this function uses, as far as it is known; src: SHAPE (used as TESObjectLAND by the code it comes from or goes to, field names from there)
 struct Struct_1402b27e0_self {
     unsigned char _pad_0[0x28];
     unsigned char unk28;  // 28
     unsigned char _pad_29[0x17];
-    void* unk40;  // 40
+    void* loadedData;  // 40
 };
 static_assert(sizeof(Struct_1402b27e0_self) == 0x48, "Struct_1402b27e0_self layout");
 }
@@ -766,14 +766,14 @@ void TESObjectLAND::VisitChildrenInBounds(float* bounds /* src: GUESS (medium) *
 
     float queryBox[4] = {bounds[0], bounds[1], bounds[2], w};  // src: GUESS (medium)
     for (unsigned long slotOff = 0; slotOff < 0x20; slotOff += 8) {  // src: GUESS (medium)
-        Struct_1402b2650_entry* entry = (Struct_1402b2650_entry*)*(char**)((char*)((Struct_1402b2650_owner*)this)->unk40 + slotOff);  // src: GUESS (medium)
+        Struct_1402b2650_entry* entry = (Struct_1402b2650_entry*)*(char**)((char*)((Struct_1402b2650_owner*)this)->loadedData + slotOff);  // src: GUESS (medium)
         float entryBox[4];  // src: GUESS (medium)
         entryBox[0] = entry->unkE4;
         entryBox[1] = entry->unkE8;
         entryBox[2] = entry->unkEC;
         *(unsigned int*)&entryBox[3] = entry->unkF0;
         if (NiBound_TestIntersect(0.0f, queryBox, (const NiPoint3*)NiPoint3_ZERO, (const NiBound*)entryBox, (const NiPoint3*)NiPoint3_ZERO) && (((Struct_1402b2650_owner*)this)->unk28 & 8)) {
-            Struct_1402b2650_child* child = (Struct_1402b2650_child*)*(char**)(*(char**)((char*)((Struct_1402b2650_owner*)this)->unk40 + slotOff) + 0x118);  // src: GUESS (medium)
+            Struct_1402b2650_child* child = (Struct_1402b2650_child*)*(char**)(*(char**)((char*)((Struct_1402b2650_owner*)this)->loadedData + slotOff) + 0x118);  // src: GUESS (medium)
             child = (Struct_1402b2650_child*)child->unk00;
             float childBox[4];  // src: GUESS (medium)
             childBox[0] = child->unkE4;
@@ -799,7 +799,7 @@ void TESObjectLAND::RunGeometryEnum(void* A__p, void (*callback)(void*, void*) /
         return;
 
     for (unsigned long off = 0; off < 0x20; off += 8) {
-        Struct_1402b27e0_cell* cell = (Struct_1402b27e0_cell*)*(char**)((char*)((Struct_1402b27e0_self*)this)->unk40 + off);  // src: GUESS (medium)
+        Struct_1402b27e0_cell* cell = (Struct_1402b27e0_cell*)*(char**)((char*)((Struct_1402b27e0_self*)this)->loadedData + off);  // src: GUESS (medium)
         float boxB[4];  // src: GUESS (medium)
         boxB[0] = cell->unkE4;
         boxB[1] = cell->unkE8;
@@ -807,7 +807,7 @@ void TESObjectLAND::RunGeometryEnum(void* A__p, void (*callback)(void*, void*) /
         *(unsigned int*)&boxB[3] = cell->unkF0;
         if (NiBound_TestIntersect(0.0f, A, (const NiPoint3*)NiPoint3_ZERO, (const NiBound*)boxB, (const NiPoint3*)NiPoint3_ZERO) && (((Struct_1402b27e0_self*)this)->unk28 & 8)) {
             // first child of the entry, reached through +0x118
-            Struct_1402b27e0_child* child = (Struct_1402b27e0_child*)*(char**)(*(char**)((char*)((Struct_1402b27e0_self*)this)->unk40 + off) + 0x118);  // src: GUESS (medium)
+            Struct_1402b27e0_child* child = (Struct_1402b27e0_child*)*(char**)(*(char**)((char*)((Struct_1402b27e0_self*)this)->loadedData + off) + 0x118);  // src: GUESS (medium)
             child = (Struct_1402b27e0_child*)child->unk00;
             float boxChild[4];  // src: GUESS (medium)
             boxChild[0] = child->unkE4;

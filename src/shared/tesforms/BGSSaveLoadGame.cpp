@@ -856,10 +856,10 @@ struct Struct_140618260_ctx {
 static_assert(sizeof(Struct_140618260_ctx) == 0x30, "Struct_140618260_ctx layout");
 }
 namespace {
-// Struct_140618260_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140618260_mgr: the part of an object this function uses; src: SHAPE (a view, used as BGSSaveLoadGame by the code it comes from or goes to, field names from there)
 struct Struct_140618260_mgr {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char worldspaceFormIDMap[0x8];  // 30  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140618260_mgr) == 0x38, "Struct_140618260_mgr layout");
 }
@@ -2300,7 +2300,7 @@ unsigned* BGSSaveLoadGame::SaveGame(void* stream__p) {
     header[8] = BGSSaveLoadGlobalData_SaveGlobalDataRange((char*)out, 0x3E8, 0x3EE);
     header[0] = FormId((char*)out);
     sub_140614e70((char*)&mgr->formIDMap, (char*)out);
-    sub_140614e70((char*)((Struct_140618260_mgr*)mgr)->unk30, (char*)out);
+    sub_140614e70((char*)((Struct_140618260_mgr*)mgr)->worldspaceFormIDMap, (char*)out);
     header[1] = FormId((char*)out);
     ((int (*)(char* self, const char* fmt, ...))BGSSaveLoadHistory_AddNote)((char*)&mgr->history, "---Finished saving game: %s", saveNameBuf);
     BGSSaveLoadHistory_Save((char*)&mgr->history, (char*)out);

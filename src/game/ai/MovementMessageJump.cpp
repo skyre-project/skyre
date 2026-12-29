@@ -25,10 +25,10 @@ extern "C" void MovementMessage_dtor(void** a);  // 141236d50
 extern "C" float IMovementState_DenormalizeSpeed(void* self, float v);  // 1411d6ac0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
-// Struct_14121b2e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14121b2e0_self: the part of an object this function uses; src: SHAPE (a view, used as MovementMessageJump by the code it comes from or goes to, field names from there)
 struct Struct_14121b2e0_self {
     unsigned char _pad_0[0x18];
-    float unk18;  // 18
+    float jumpHeight;  // 18
 };
 static_assert(sizeof(Struct_14121b2e0_self) == 0x1C, "Struct_14121b2e0_self layout");
 }
@@ -101,7 +101,7 @@ MovementMessageJump* MovementMessageJump::Construct_14121b2e0(float jumpHeight /
     this->_refCount = 0;
     (*(void**)this) = vtbl_141ac4f70;
     *(void**)&static_cast<IPathFollowerAction&>(*this) = vtbl_141ac4fa8;
-    ((Struct_14121b2e0_self*)this)->unk18 = jumpHeight;
+    ((Struct_14121b2e0_self*)this)->jumpHeight = jumpHeight;
     return this;
 }
 

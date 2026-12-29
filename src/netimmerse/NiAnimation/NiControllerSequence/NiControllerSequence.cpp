@@ -522,10 +522,10 @@ struct Container {
 
 }
 namespace {
-// Struct_140f581b0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140f581b0_self: the part of an object this function uses; src: SHAPE (a view, used as NiControllerSequence by the code it comes from or goes to, field names from there)
 struct Struct_140f581b0_self {
     unsigned char _pad_0[0x30];
-    float unk30;  // 30
+    float seqWeight;  // 30
 };
 static_assert(sizeof(Struct_140f581b0_self) == 0x34, "Struct_140f581b0_self layout");
 }
@@ -1361,7 +1361,7 @@ char NiControllerSequence::TransitionTo(NiControllerSequence* seq /* src: GUESS 
                 if (flag == 0xff)
                     flag = priority;
                 entry->unk18 = (*(char (**)(char*, char*, float, unsigned char, float))(*(char**)target + 0x1c8))(
-                    target, (char*)entry->unk00, ((Struct_140f581b0_self*)this)->unk30, flag, 1.0f);
+                    target, (char*)entry->unk00, ((Struct_140f581b0_self*)this)->seqWeight, flag, 1.0f);
             }
         }
     }

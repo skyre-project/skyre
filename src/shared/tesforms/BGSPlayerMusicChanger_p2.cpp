@@ -30,10 +30,10 @@ static_assert(sizeof(Struct_140737650_oldMusicType) == 0x28, "Struct_140737650_o
 }
 
 namespace {
-// Struct_140737590_this: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140737590_this: the part of an object this function uses; src: SHAPE (a view, used as BGSPlayerMusicChanger by the code it comes from or goes to, field names from there)
 struct Struct_140737590_this {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char __vftable_BSTEventSink[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140737590_this) == 0x10, "Struct_140737590_this layout");
 }
@@ -59,7 +59,7 @@ __int64 BGSPlayerMusicChanger::SetPlayer(TESObjectREFR* apPlayer /* name src: FO
     if (apPlayer) {
         this->player = apPlayer;
         BSTEventSource_BGSActorCellEvent_RegisterSink(&((PlayerCharacter*)apPlayer)->sinks, this);
-        return (__int64)LockedArrayRemovePointer(&((PlayerCharacter*)apPlayer)->__vftable_BSTEventSource_, ((Struct_140737590_this*)this)->unk08);
+        return (__int64)LockedArrayRemovePointer(&((PlayerCharacter*)apPlayer)->__vftable_BSTEventSource_, ((Struct_140737590_this*)this)->__vftable_BSTEventSink);
     }
     return result;
 }

@@ -130,10 +130,10 @@ struct TagScope {
 };
 }
 namespace {
-// Struct_141003fe0_stream: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_141003fe0_stream: the part of an object this function uses; src: SHAPE (a view, used as NiStream by the code it comes from or goes to, field names from there)
 struct Struct_141003fe0_stream {
     unsigned char _pad_0[0x298];
-    void* unk298;  // 298
+    void* iStr;  // 298
 };
 static_assert(sizeof(Struct_141003fe0_stream) == 0x2A0, "Struct_141003fe0_stream layout");
 }
@@ -517,7 +517,7 @@ void BSLagBoneController::LoadBinary(NiStream* stream) {
     TagScope_141003fe0 scope(0x3F);
     this->NiTimeController::LoadBinary(stream);
 
-    NiBinaryStream_141003fe0** pStream = (NiBinaryStream_141003fe0**)&((Struct_141003fe0_stream*)stream)->unk298;
+    NiBinaryStream_141003fe0** pStream = (NiBinaryStream_141003fe0**)&((Struct_141003fe0_stream*)stream)->iStr;
     Read4(*pStream, &this->linVelocity);
     Read4(*pStream, &this->rotVelocity);
     Read4(*pStream, &this->maxDistance);

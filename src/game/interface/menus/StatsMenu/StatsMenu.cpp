@@ -48,10 +48,10 @@
 #include "types/InterfaceStrings.h"
 #include "global_names.h"  // global names
 namespace {
-// Struct_StatsMenu_msg: the fields this code uses; src: SHAPE (class not known)
+// Struct_StatsMenu_msg: the fields this code uses; src: SHAPE (used as UIMessage by the code it comes from or goes to, field names from there)
 struct Struct_StatsMenu_msg {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* data;  // 10
 };
 }
 
@@ -1903,7 +1903,7 @@ unsigned StatsMenu::ProcessMessage_140976a50(UIMessage* msg) {
     case 6:
         return onScaleformEvent((char*)this, (char*)msg);
     case 7:
-        if (((Struct_140976a50_x10*)(((Struct_StatsMenu_msg*)msg)->unk10))->unk18 == g_pUserEvents->quickStats.data)
+        if (((Struct_140976a50_x10*)(((Struct_StatsMenu_msg*)msg)->data))->unk18 == g_pUserEvents->quickStats.data)
             requestClose((char*)this);
         return 0;
     case 0xc: {

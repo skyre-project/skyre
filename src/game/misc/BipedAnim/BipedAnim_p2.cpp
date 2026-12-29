@@ -198,10 +198,10 @@ static_assert(sizeof(Struct_140218ae0_curForm) == 0x1B, "Struct_140218ae0_curFor
 }
 
 namespace {
-// Struct_140218ae0_itemB: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140218ae0_itemB: the part of an object this function uses; src: SHAPE (a view, used as TESObjectARMA by the code it comes from or goes to, field names from there)
 struct Struct_140218ae0_itemB {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char __vftable_BGSBipedObjectForm_[0x8];  // 30  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140218ae0_itemB) == 0x38, "Struct_140218ae0_itemB layout");
 }
@@ -1105,11 +1105,11 @@ struct Struct_14021dae0_slots_el {
 static_assert(sizeof(Struct_14021dae0_slots_el) == 0x78, "Struct_14021dae0_slots_el layout");
 }
 namespace {
-// Struct_14021dae0_slots: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14021dae0_slots: a record only this function uses, as far as it is known; src: SHAPE (used as BipedAnim by the code it comes from or goes to, field names from there)
 struct Struct_14021dae0_slots {
     unsigned char _pad_0[0x18];
     unsigned char unk18[0x2758];        // 18  src: SHAPE (embedded object: address only)
-    unsigned int unk2770;               // 2770
+    unsigned int actorRef;               // 2770
 };
 static_assert(sizeof(Struct_14021dae0_slots) == 0x2774, "Struct_14021dae0_slots layout");
 }
@@ -1629,7 +1629,7 @@ void BipedAnim::SetBipedPart(TESObjectARMO* itemA /* src: GUESS (low) */, TESObj
         char** entryPtr = (char**)(&this->objects[0].addon);  // src: GUESS (medium)
         unsigned int slot2 = 0;  // src: GUESS (high)
         do {
-            if (((BGSBipedObjectForm*)((Struct_140218ae0_itemB*)itemB)->unk30)->FillsBipedSlot(slot2) &&
+            if (((BGSBipedObjectForm*)((Struct_140218ae0_itemB*)itemB)->__vftable_BGSBipedObjectForm_)->FillsBipedSlot(slot2) &&
                 (!hasOverride || ((BGSBipedObjectForm*)&((Struct_140218ae0_unk158*)actorBase->unk158)->unk60[0])->FillsBipedSlot(slot2))) {
                 TESForm* prevForm = (TESForm*)entryPtr[-1];  // src: GUESS (medium)
                 if (!prevForm || prevForm->formType != 0x66 ||
@@ -1651,7 +1651,7 @@ void BipedAnim::SetBipedPart(TESObjectARMO* itemA /* src: GUESS (low) */, TESObj
                         }
                     }
                 }
-            } else if ((&static_cast<BGSBipedObjectForm&>(*itemA))->FillsBipedSlot(slot2) && !((BGSBipedObjectForm*)((Struct_140218ae0_itemB*)itemB)->unk30)->FillsBipedSlot(slot2)) {
+            } else if ((&static_cast<BGSBipedObjectForm&>(*itemA))->FillsBipedSlot(slot2) && !((BGSBipedObjectForm*)((Struct_140218ae0_itemB*)itemB)->__vftable_BGSBipedObjectForm_)->FillsBipedSlot(slot2)) {
                 entryPtr[-1] = (char*)itemA;
             }
             ++slot2;
@@ -2563,7 +2563,7 @@ void BipedAnim::HideShowSkinParts(BSTriShape* ctx /* src: GUESS (low) unused */,
     unsigned long long count = *(unsigned*)&skin->numPartitions;
     DismemberPartitionEntry* base = (DismemberPartitionEntry*)skin->partitions;
     TESObjectREFR* handleOut /* src: GUESS (medium) */ = 0;
-    ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&((Struct_14021dae0_slots*)this)->unk2770, (char**)&handleOut);
+    ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&((Struct_14021dae0_slots*)this)->actorRef, (char**)&handleOut);
     TESObjectREFR* actorRef /* src: GUESS (medium) */ = handleOut;
     TESRace* actorMask /* src: GUESS (low) */ = 0;
     if (actorRef)
@@ -2623,7 +2623,7 @@ void BipedAnim::HideShowSkinParts(BSTriShape* ctx /* src: GUESS (low) unused */,
         do {
             if (i != (int)slotIndex && *(long long*)key == ((Struct_14021dae0_slots_el*)((Struct_14021dae0_slots*)this))[slotIndex].unk18) {
                 Struct_14021dae0_handle2* handle2 /* src: GUESS (low) */ = 0;
-                ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&((Struct_14021dae0_slots*)this)->unk2770, (char**)&handle2);
+                ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&((Struct_14021dae0_slots*)this)->actorRef, (char**)&handle2);
                 Struct_14021dae0_handle2* lockedHandle /* src: GUESS (low) */ = handle2;
                 if (handle2) {
                     char* targetObj /* src: GUESS (low) */ = (char*)handle2->unk40;

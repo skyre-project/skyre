@@ -8,10 +8,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140ed1450_this_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+// Struct_140ed1450_this_h: the fields this code uses; src: SHAPE (1 accesses, used as BSResource::_A0xac99f91c::DevNull by the code it comes from or goes to, field names from there)
 struct Struct_140ed1450_this_h {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18
+    unsigned char nullReader[0x8];  // 18
 };
 }
 
@@ -79,7 +79,7 @@ BSResource___A0xac99f91c__DevNull* BSResource___A0xac99f91c__DevNull::Destruct_1
 int BSResource___A0xac99f91c__DevNull::DoCreateStream(void* unused /* src: GUESS (high) */, long long* slot /* src: GUESS (medium) */, void** outObj /* src: GUESS (medium) */, unsigned char index /* src: GUESS (medium) */) {
     SKD_FN(140ed1450);
     Struct_140ed1450_oldObj* oldObj = (Struct_140ed1450_oldObj*)*slot;  // src: GUESS (medium)
-    long long newObj = ((long long*)((Struct_140ed1450_this_h*)this)->unk18)[index];  // src: GUESS (medium)
+    long long newObj = ((long long*)((Struct_140ed1450_this_h*)this)->nullReader)[index];  // src: GUESS (medium)
     if (newObj != (long long)oldObj) {
         if (newObj) {
             // retain: bump the packed count (refs live above bit 12)

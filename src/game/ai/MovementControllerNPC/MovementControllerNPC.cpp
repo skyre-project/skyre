@@ -121,10 +121,10 @@ static_assert(sizeof(Struct_140795c60_oldValue) == 0x10, "Struct_140795c60_oldVa
 }
 
 namespace {
-// Struct_140796550_subObj: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140796550_subObj: the part of an object this function uses; src: SHAPE (a view, used as MovementControllerNPC by the code it comes from or goes to, field names from there)
 struct Struct_140796550_subObj {
     unsigned char _pad_0[0x90];
-    char* unk90;  // 90
+    char* actor;  // 90
 };
 static_assert(sizeof(Struct_140796550_subObj) == 0x98, "Struct_140796550_subObj layout");
 }
@@ -1669,7 +1669,7 @@ long long MovementControllerNPC::Unk_04_140796550() {
                 ctrl->movementType = 3;
         } else if (((char*)&subObj->unk098)[5]) {
             MovementControllerNPC* ctrl = (MovementControllerNPC*)((char*)subObj - 0x128);  // src: GUESS (medium)
-            if (((((Struct_140796550_unk90*)(((Struct_140796550_subObj*)subObj)->unk90))->unk204) >> 1) & 1)
+            if (((((Struct_140796550_unk90*)(((Struct_140796550_subObj*)subObj)->actor))->unk204) >> 1) & 1)
                 result = MovementControllerNPC_DoSetMotionDrivenHorseControls(ctrl);
             else
                 result = MovementControllerNPC_DoSetMotionDrivenControls(ctrl);

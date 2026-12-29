@@ -222,18 +222,19 @@ static_assert(sizeof(Struct_1403f71f0_node) == 0x18, "Struct_1403f71f0_node layo
 }
 extern "C" void BGSZoneTargetListener_RemoveTargetFromZone_f7720(TESTrapListener* a1, void* node, int* val);
 namespace {
-// Struct_1403f76c0_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1403f76c0_unk10: the part of an object this function uses; src: SHAPE (a view, used as ZoneTargetListEntry by the code it comes from or goes to, field names from there)
 struct Struct_1403f76c0_unk10 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10
 };
 static_assert(sizeof(Struct_1403f76c0_unk10) == 0x18, "Struct_1403f76c0_unk10 layout");
 }
 namespace {
 // Struct_1403f76c0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of ZoneTargetListEntry at the same offsets
 struct Struct_1403f76c0_p {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10
 };
 static_assert(sizeof(Struct_1403f76c0_p) == 0x18, "Struct_1403f76c0_p layout");
 }
@@ -576,12 +577,12 @@ void BGSZoneTargetListener::RemoveZoneEntry(ZoneTargetListEntry* node /* src: GU
         Struct_1403f76c0_p* p = (Struct_1403f76c0_p*)head;  // src: GUESS (medium) -- walks the list looking for predecessor
         if (p) {
             for (;;) {
-                char* n = (char*)p->unk10;  // src: GUESS (medium) -- next node in the chain
+                char* n = (char*)p->next;  // src: GUESS (medium) -- next node in the chain
                 if ((char*)node == n) break;
                 p = (Struct_1403f76c0_p*)n;
                 if (!n) goto done;
             }
-            p->unk10 = ((Struct_1403f76c0_unk10*)p->unk10)->unk10;
+            p->next = ((Struct_1403f76c0_unk10*)p->next)->next;
         }
     }
 done:

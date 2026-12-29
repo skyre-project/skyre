@@ -276,10 +276,10 @@ struct Struct_1405bc2d0_unk10 {
 static_assert(sizeof(Struct_1405bc2d0_unk10) == 0xC4, "Struct_1405bc2d0_unk10 layout");
 }
 namespace {
-// Struct_1405bc2d0_item_unk48: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1405bc2d0_item::unk48; class not known)
+// Struct_1405bc2d0_item_unk48: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1405bc2d0_item::unk48; used as Effect by the code it comes from or goes to, field names from there)
 struct Struct_1405bc2d0_item_unk48 {
     unsigned char _pad_0[0x10];
-    Struct_1405bc2d0_unk10* unk10;  // 10
+    Struct_1405bc2d0_unk10* baseEffect;  // 10
 };
 static_assert(sizeof(Struct_1405bc2d0_item_unk48) == 0x18, "Struct_1405bc2d0_item_unk48 layout");
 }
@@ -1088,7 +1088,7 @@ void ActiveEffect::SaveActiveEffectList(BGSSaveGameBuffer* self /* src: GUESS (m
                                                      item->unk48);  // src: GUESS (low)
             ((void (*)(BGSSaveGameBuffer*, const void*, unsigned int, int, int))BGSSaveGameBuffer_SaveDataEndian)(
                 self, &flag, 1, 1, 0);
-            BGSSaveGameBuffer_SaveVariableSizedValue(saveBuf, item->unk48->unk10->unkC0);
+            BGSSaveGameBuffer_SaveVariableSizedValue(saveBuf, item->unk48->baseEffect->unkC0);
             unsigned itemStart = saveBuf->StartVariableSizedValue();  // src: GUESS (low) per-item open marker
             int posBefore = saveBuf->bufferPosition;  // src: GUESS (medium) buffer pos before record
             ActiveEffect* activeItem = (ActiveEffect*)item;  // src: GUESS (medium) vtbl slot 8 = SaveGame

@@ -391,18 +391,18 @@ struct Struct_14098aa30_guardPtr {
 static_assert(sizeof(Struct_14098aa30_guardPtr) == 0x8, "Struct_14098aa30_guardPtr layout");
 }
 namespace {
-// Struct_14098af00_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14098af00_self_2: the part of an object this function uses; src: SHAPE (a view, used as UI3DSceneManager by the code it comes from or goes to, field names from there)
 struct Struct_14098af00_self_2 {
     unsigned char _pad_0[0xF8];
-    unsigned char unkF8[0x8];  // F8  src: SHAPE (embedded object: address only)
+    unsigned char viewFrustum[0x8];  // F8  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14098af00_self_2) == 0x100, "Struct_14098af00_self_2 layout");
 }
 namespace {
-// Struct_14098af00_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14098af00_node_2: the part of an object this function uses; src: SHAPE (a view, used as NiCamera by the code it comes from or goes to, field names from there)
 struct Struct_14098af00_node_2 {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x8];  // 150  src: SHAPE (embedded object: address only)
+    unsigned char viewFrustum[0x8];  // 150  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14098af00_node_2) == 0x158, "Struct_14098af00_node_2 layout");
 }
@@ -998,7 +998,7 @@ void UI3DSceneManager::SyncTransformFromNode() {
         *(uint32_t*)&self->unkCC = node->unk70;
         *(uint32_t*)&self->unkD0 = node->unk74;
         *(Block36*)&self->unkD4 = *(Block36*)&node->unk48;  // src: GUESS (confidence: low) (read off the code: member Struct_14098af00_node)
-        *(Block28*)((Struct_14098af00_self_2*)self)->unkF8 = *(Block28*)((Struct_14098af00_node_2*)node)->unk150;
+        *(Block28*)((Struct_14098af00_self_2*)self)->viewFrustum = *(Block28*)((Struct_14098af00_node_2*)node)->viewFrustum;
     } else {
         // No node: reset to identity (translation from constants, 3x3 matrix = 1.0 diagonal).
         self->unkC8 = NiPoint3_ZERO;

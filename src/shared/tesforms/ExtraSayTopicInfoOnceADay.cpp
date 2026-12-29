@@ -8,10 +8,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140186d10_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140186d10_node: a record only this function uses, as far as it is known; src: SHAPE (used as SayTopicOnceADayNode by the code it comes from or goes to, field names from there)
 struct Struct_140186d10_node {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140186d10_node) == 0x10, "Struct_140186d10_node layout");
 }
@@ -121,7 +121,7 @@ void** ExtraSayTopicInfoOnceADay::Destruct() {
         SayTopicOnceADayListNode* pairHead = (SayTopicOnceADayListNode*)extra[2];  // src: GUESS (medium) (list head reloaded for second pass)
         if (pairHead) {
             for (Struct_140186d10_node* node = (Struct_140186d10_node*)pairHead->next; node; *(void**)& pairHead->next = node) {  // src: GUESS (low) (chain walk)
-                void** nextSlot = (void**)&node->unk08;  // src: GUESS (low) (link field)
+                void** nextSlot = (void**)&node->next;  // src: GUESS (low) (link field)
                 node = (Struct_140186d10_node*)*nextSlot;
                 *nextSlot = 0;
                 SayTopicOnceADayNode* head = pairHead->next;  // src: GUESS (low) (detached node)

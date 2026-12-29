@@ -116,10 +116,11 @@ static_assert(sizeof(Struct_140897b80_state3) == 0xE0, "Struct_140897b80_state3 
 }
 namespace {
 // Struct_140897b80_subState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatInventory at the same offsets
 struct Struct_140897b80_subState {
     unsigned char _pad_0[0x19C];
-    float unk19C;                       // 19C
-    float unk1A0;                       // 1A0
+    float maxRange;                       // 19C
+    float optimalMinRange;                       // 1A0
     unsigned char _pad_1A4[0x4];
 };
 static_assert(sizeof(Struct_140897b80_subState) == 0x1A8, "Struct_140897b80_subState layout");
@@ -383,8 +384,8 @@ void CombatBehaviorChase::Enter() {
 
     Struct_140897b80_state3* state3 = (combatCtx->unk158)->unk20;  // src: GUESS (low)
     Struct_140897b80_subState* subState = state3->unk10;  // src: GUESS (low)
-    float distLimit = subState->unk19C;  // src: GUESS (medium)
-    float speedOffset = subState->unk1A0;  // src: GUESS (medium)
+    float distLimit = subState->maxRange;  // src: GUESS (medium)
+    float speedOffset = subState->optimalMinRange;  // src: GUESS (medium)
 
     NiPtrGuard foundPath;
     Actor* targetPtr = (Actor*)(pair2.ptr);  // src: GUESS (medium)

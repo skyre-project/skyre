@@ -15,10 +15,10 @@ extern "C" void TESForm_SetTemporary(char* self);  // 1401e6260
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140307460_out: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140307460_out: the part of an object this function uses; src: SHAPE (a view, used as BSWaterShaderMaterial by the code it comes from or goes to, field names from there)
 struct Struct_140307460_out {
     unsigned char _pad_0[0xAC];
-    unsigned int unkAC;  // AC
+    unsigned int specularBrightness;  // AC
     unsigned char _pad_B0[0x44];
     unsigned int unkF4;                 // F4
     unsigned int unkF8;                 // F8

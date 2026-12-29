@@ -634,10 +634,10 @@ struct Struct_1407276d0_refB {
 static_assert(sizeof(Struct_1407276d0_refB) == 0xC, "Struct_1407276d0_refB layout");
 }
 namespace {
-// Struct_1407276d0_ownerHolder_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1407276d0_ownerHolder::unk08; class not known)
+// Struct_1407276d0_ownerHolder_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1407276d0_ownerHolder::unk08; used as MiddleHighProcessData by the code it comes from or goes to, field names from there)
 struct Struct_1407276d0_ownerHolder_unk08 {
     unsigned char _pad_0[0x198];
-    void* unk198;  // 198
+    void* headDeferredHideLimb;  // 198
 };
 static_assert(sizeof(Struct_1407276d0_ownerHolder_unk08) == 0x1A0, "Struct_1407276d0_ownerHolder_unk08 layout");
 }
@@ -1801,8 +1801,8 @@ void AIProcess::DeferHideDismemberedLimb(int recordKind /* src: GUESS (low) */, 
             }
         }
         // push the new record onto the owner's list head at +0x198
-        rec->unk18 = ownerHolder->middleHigh->unk198;
-        ownerHolder->middleHigh->unk198 = rec;
+        rec->unk18 = ownerHolder->middleHigh->headDeferredHideLimb;
+        ownerHolder->middleHigh->headDeferredHideLimb = rec;
     }
 }
 

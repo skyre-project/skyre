@@ -750,10 +750,10 @@ static_assert(sizeof(Struct_1402ffba0_actor) == 0xCC, "Struct_1402ffba0_actor la
 }
 
 namespace {
-// Struct_140301160_lockObj: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140301160_lockObj: the part of an object this function uses; src: SHAPE (a view, used as REFR_LOCK by the code it comes from or goes to, field names from there)
 struct Struct_140301160_lockObj {
     unsigned char _pad_0[0x14];
-    unsigned char unk14[0x4];           // 14  src: SHAPE (embedded object: address only)
+    unsigned char numTries[0x4];           // 14  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140301160_lockObj) == 0x18, "Struct_140301160_lockObj layout");
 }
@@ -8710,7 +8710,7 @@ void* TESObjectREFR::AddLock() {
     lockObj->unk00 = 0;
     lockObj->unk08 = 0;
     lockObj->unk10 = 0;
-    *(unsigned long long*)((Struct_140301160_lockObj*)lockObj)->unk14 = 0;
+    *(unsigned long long*)((Struct_140301160_lockObj*)lockObj)->numTries = 0;
     lock = lockObj;
   } else {
     lock = 0;

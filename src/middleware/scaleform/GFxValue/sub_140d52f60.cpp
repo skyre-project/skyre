@@ -7,10 +7,10 @@
 #include "types/GVClass_141a2c670.h"
 
 namespace {
-// Struct_140d52f60_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140d52f60_unkF0: the part of an object this function uses; src: SHAPE (a view, used as GASGlobalContext by the code it comes from or goes to, field names from there)
 struct Struct_140d52f60_unkF0 {
     unsigned char _pad_0[0x4F8];
-    char* unk4F8;  // 4F8
+    char* StringManager;  // 4F8
 };
 static_assert(sizeof(Struct_140d52f60_unkF0) == 0x500, "Struct_140d52f60_unkF0 layout");
 }
@@ -78,7 +78,7 @@ extern "C" char sub_140d52f60(GFxMovieRoot* self, void* ppathToVar, unsigned cou
     if (!level0Movie)
         return 0;
     Struct_140d52f60_v10* environment = (Struct_140d52f60_v10*)((char* (*)(void*))level0Movie->vtbl->vf1C)(level0Movie);
-    varname = (Struct_140d52f60_v22*)GASStringManager_CreateStringNode_09c80(environment->StringContext_pContext->unk4F8, ppathToVar);
+    varname = (Struct_140d52f60_v22*)GASStringManager_CreateStringNode_09c80(environment->StringContext_pContext->StringManager, ppathToVar);
     ++varname->unk10;
     presult[0] = 0;
     if (GASEnvironment_GetVariable((char*)environment, (char**)&varname, presult, 0, 0, 0, 0) && presult[0] == 6 && (arrayObject = (Struct_140d52f60_v12*)GASValue_ToObject(presult, (long long*)environment)) != 0 && (*(unsigned (**)(char*))(arrayObject->unk20)->unk10)((char*)&arrayObject->unk20) == 7) {

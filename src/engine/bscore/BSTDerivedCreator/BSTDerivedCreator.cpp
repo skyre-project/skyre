@@ -491,12 +491,12 @@ static_assert(sizeof(Struct_1407a75d0_obj) == 0x30, "Struct_1407a75d0_obj layout
 }
 
 namespace {
-// Struct_1407a8280_agent: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1407a8280_agent: the part of an object this function uses; src: SHAPE (a view, used as MovementPlannerAgentKeepOffset by the code it comes from or goes to, field names from there)
 struct Struct_1407a8280_agent {
     unsigned char _pad_0[0x18];
     void* unk18;  // 18
     unsigned char _pad_20[0x10];
-    unsigned int unk30;  // 30
+    unsigned int dataLock;  // 30
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1407a8280_agent) == 0x38, "Struct_1407a8280_agent layout");
@@ -632,23 +632,23 @@ static_assert(sizeof(Struct_141168f20_msgData) == 0x28, "Struct_141168f20_msgDat
 }
 
 namespace {
-// Struct_141227b00_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_141227b00_self: the part of an object this function uses; src: SHAPE (a view, used as MovementAgentPathFollowerFlight by the code it comes from or goes to, field names from there)
 struct Struct_141227b00_self {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
-    char* unk20;                        // 20
-    char* unk28;                        // 28
-    char* unk30;                        // 30
+    char* __vftable_IMovementPlannerAgent_;                        // 18
+    char* __vftable_IMovementPathManagerAgent_;                        // 20
+    char* __vftable_IMovementQueryPathFollowing_;                        // 28
+    char* __vftable_IMovementQueryFlight_;                        // 30
 };
 static_assert(sizeof(Struct_141227b00_self) == 0x38, "Struct_141227b00_self layout");
 }
 
 namespace {
-// Struct_1412306f0_arbiter: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1412306f0_arbiter: the part of an object this function uses; src: SHAPE (a view, used as MovementTweenerArbiter by the code it comes from or goes to, field names from there)
 struct Struct_1412306f0_arbiter {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* __vftable_IMovementSetTweener_;                        // 18
+    void* __vftable_IMovementQueryTweener_;                        // 20
 };
 static_assert(sizeof(Struct_1412306f0_arbiter) == 0x28, "Struct_1412306f0_arbiter layout");
 }
@@ -10988,10 +10988,10 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementAgentPathFollowerFlight() {
     self->MovementAgent::Construct();
     // vtable-style pointers and cleared fields
     (*(char**)self) = MovementAgentPathFollowerFlight_vftable;
-    ((Struct_141227b00_self*)self)->unk18 = MovementAgentPathFollowerFlight_vftable_IMovementPlannerAgent;
-    ((Struct_141227b00_self*)self)->unk20 = MovementAgentPathFollowerFlight_vftable_IMovementPathManagerAgent;
-    ((Struct_141227b00_self*)self)->unk28 = MovementAgentPathFollowerFlight_vftable_IMovementQueryPathFollowing;
-    ((Struct_141227b00_self*)self)->unk30 = MovementAgentPathFollowerFlight_vftable_IMovementQueryFlight;
+    ((Struct_141227b00_self*)self)->__vftable_IMovementPlannerAgent_ = MovementAgentPathFollowerFlight_vftable_IMovementPlannerAgent;
+    ((Struct_141227b00_self*)self)->__vftable_IMovementPathManagerAgent_ = MovementAgentPathFollowerFlight_vftable_IMovementPathManagerAgent;
+    ((Struct_141227b00_self*)self)->__vftable_IMovementQueryPathFollowing_ = MovementAgentPathFollowerFlight_vftable_IMovementQueryPathFollowing;
+    ((Struct_141227b00_self*)self)->__vftable_IMovementQueryFlight_ = MovementAgentPathFollowerFlight_vftable_IMovementQueryFlight;
     *(void**)&self->unk38 = 0;
     self->request = 0;
     self->path = 0;
@@ -11333,8 +11333,8 @@ MovementArbiter* BSTDerivedCreator::CreateImpl_MovementTweenerArbiter() {
             return 0;
         MovementArbiter_ctor_207f0((MovementArbiter*)arbiter);  // MovementArbiter::MovementArbiter base ctor, src: GUESS (low)
         (*(void**)arbiter) = MovementTweenerArbiter_vftable;
-        ((Struct_1412306f0_arbiter*)arbiter)->unk18 = MovementTweenerArbiter_vftable_IMovementSetTweener;
-        ((Struct_1412306f0_arbiter*)arbiter)->unk20 = MovementTweenerArbiter_vftable_IMovementQueryTweener;
+        ((Struct_1412306f0_arbiter*)arbiter)->__vftable_IMovementSetTweener_ = MovementTweenerArbiter_vftable_IMovementSetTweener;
+        ((Struct_1412306f0_arbiter*)arbiter)->__vftable_IMovementQueryTweener_ = MovementTweenerArbiter_vftable_IMovementQueryTweener;
         *(unsigned long long*)&arbiter->unk4C = 0;
         arbiter->unk54 = 0;
         arbiter->unk80 = 0;

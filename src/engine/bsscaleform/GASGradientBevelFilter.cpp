@@ -37,24 +37,25 @@ static_assert(sizeof(Struct_140de3aa0_mem) == 0x28, "Struct_140de3aa0_mem layout
 struct Opaque_140de3aa0_psc;
 namespace {
 // Struct_140de3aa0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASBitmapFilterObject at the same offsets
 struct Struct_140de3aa0_obj {
     unsigned char _pad_0[0x10];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x54];
-    unsigned char unk68;  // 68
+    unsigned char Filter_Flags;  // 68
     unsigned char _pad_69[0x1];
     unsigned short unk6A;               // 6A
     unsigned short unk6C;               // 6C
     unsigned char _pad_6E[0x2];
-    unsigned int unk70;                 // 70
-    float unk74;                        // 74
-    float unk78;                        // 78
+    unsigned int Filter_Blur_Mode;                 // 70
+    float Filter_Blur_BlurX;                        // 74
+    float Filter_Blur_BlurY;                        // 78
     unsigned int unk7C;                 // 7C
     float unk80;                        // 80
-    float unk84;                        // 84
+    float Filter_Blur_Offset_y;                        // 84
     unsigned int unk88;                 // 88
     unsigned int unk8C;                 // 8C
-    float unk90;                        // 90
+    float Filter_Blur_Strength;                        // 90
     unsigned char _pad_94[0x4];
 };
 static_assert(sizeof(Struct_140de3aa0_obj) == 0x98, "Struct_140de3aa0_obj layout");
@@ -143,24 +144,24 @@ void GASGradientBevelFilter::Construct_140de3aa0() {
     float offsetX = crt_cosf(rad0) * 80.0f * 0.050000001f;
     float offsetY = crt_sinf(rad0) * 80.0f * 0.050000001f;
     obj->unk80 = offsetX;
-    obj->unk84 = offsetY;
+    obj->Filter_Blur_Offset_y = offsetY;
 
     obj->unk6A = 450;
     float dist0 = (float)(int16_t)obj->unk6C;
     float diagOffsetX = crt_cosf(0.78539813f) * dist0 * 0.050000001f;
     float diagOffsetY = crt_sinf(0.78539813f) * dist0 * 0.050000001f;
     obj->unk80 = diagOffsetX;
-    obj->unk84 = diagOffsetY;
+    obj->Filter_Blur_Offset_y = diagOffsetY;
 
     obj->unk88 = 0;
     ((Struct_140de3aa0_obj_2*)obj)->unk8B = 0xFF;
     obj->unk8C = 0xFFFFFF;
-    obj->unk70 &= 0xFFFFFAFFu;
-    obj->unk68 &= 0x9Fu;
+    obj->Filter_Blur_Mode &= 0xFFFFFAFFu;
+    obj->Filter_Flags &= 0x9Fu;
     ((Struct_140de3aa0_obj_2*)obj)->unk8F = 0xFF;
-    obj->unk74 = 4.0f;
-    obj->unk78 = 4.0f;
-    obj->unk90 = 1.0f;
+    obj->Filter_Blur_BlurX = 4.0f;
+    obj->Filter_Blur_BlurY = 4.0f;
+    obj->Filter_Blur_Strength = 1.0f;
 
     int nargs = ((fnCall->unk38));
     if (nargs > 0) {
@@ -172,7 +173,7 @@ void GASGradientBevelFilter::Construct_140de3aa0() {
         float ca = crt_cosf(r) * df * 0.050000001f;
         float sa = crt_sinf(r) * df * 0.050000001f;
         obj->unk80 = ca;
-        obj->unk84 = sa;
+        obj->Filter_Blur_Offset_y = sa;
 
         if (((*(int*)&fnCall->unk38)) > 1) {
             Val* secondInput = (Val*)GASFnCall_Arg(fnCall, 1);
@@ -183,7 +184,7 @@ void GASGradientBevelFilter::Construct_140de3aa0() {
             float secondOffsetX = crt_cosf(secondAngle) * storedDistance * 0.050000001f;
             float secondOffsetY = crt_sinf(secondAngle) * storedDistance * 0.050000001f;
             obj->unk80 = secondOffsetX;
-            obj->unk84 = secondOffsetY;
+            obj->Filter_Blur_Offset_y = secondOffsetY;
 
             if (((*(int*)&fnCall->unk38)) > 2) {
                 Val* thirdInput = (Val*)GASFnCall_Arg(fnCall, 2);
@@ -211,15 +212,15 @@ void GASGradientBevelFilter::Construct_140de3aa0() {
 
                             if (((*(int*)&fnCall->unk38)) > 6) {
                                 Val* blurWidth = (Val*)GASFnCall_Arg(fnCall, 6);
-                                obj->unk74 = GASValue_ToNumber(blurWidth, (char*)fnCall->unk30);
+                                obj->Filter_Blur_BlurX = GASValue_ToNumber(blurWidth, (char*)fnCall->unk30);
 
                                 if (((*(int*)&fnCall->unk38)) > 7) {
                                     Val* blurHeight = (Val*)GASFnCall_Arg(fnCall, 7);
-                                    obj->unk78 = GASValue_ToNumber(blurHeight, (char*)fnCall->unk30);
+                                    obj->Filter_Blur_BlurY = GASValue_ToNumber(blurHeight, (char*)fnCall->unk30);
 
                                     if (((*(int*)&fnCall->unk38)) > 8) {
                                         Val* filterStrength = (Val*)GASFnCall_Arg(fnCall, 8);
-                                        obj->unk90 = GASValue_ToNumber(filterStrength, (char*)fnCall->unk30);
+                                        obj->Filter_Blur_Strength = GASValue_ToNumber(filterStrength, (char*)fnCall->unk30);
 
                                         if (((*(int*)&fnCall->unk38)) > 9) {
                                             Val* filterQuality = (Val*)GASFnCall_Arg(fnCall, 9);
@@ -231,18 +232,18 @@ void GASGradientBevelFilter::Construct_140de3aa0() {
                                                 Struct_140de3aa0_strNode* strNode = 0;
                                                 GASValue_ToStringImpl(typeInput, (long long*)&strNode, env10, -1, 0);
                                                 const char* s = (const char*)strNode->unk00;
-                                                uint32_t flagBits = obj->unk70;
+                                                uint32_t flagBits = obj->Filter_Blur_Mode;
                                                 if (memcmp(s, "inner", 6) == 0)
                                                     flagBits |= 0x200u;
                                                 else
                                                     flagBits &= ~0x200u;
-                                                obj->unk70 = flagBits;
+                                                obj->Filter_Blur_Mode = flagBits;
 
                                                 if (((*(int*)&fnCall->unk38)) > 11) {
                                                     char* knockoutInput = GASFnCall_Arg(fnCall, 11);
                                                     bool ko = GASValue_ToBool(knockoutInput, (long long)fnCall->unk30);
-                                                    uint8_t flagByte = obj->unk68;
-                                                    uint32_t f70_2 = obj->unk70;
+                                                    uint8_t flagByte = obj->Filter_Flags;
+                                                    uint32_t f70_2 = obj->Filter_Blur_Mode;
                                                     if (ko) {
                                                         flagByte |= 0x20u;
                                                         f70_2 |= 0x100u;
@@ -250,8 +251,8 @@ void GASGradientBevelFilter::Construct_140de3aa0() {
                                                         flagByte &= ~0x20u;
                                                         f70_2 &= ~0x100u;
                                                     }
-                                                    obj->unk70 = f70_2;
-                                                    obj->unk68 = flagByte;
+                                                    obj->Filter_Blur_Mode = f70_2;
+                                                    obj->Filter_Flags = flagByte;
                                                 }
 
                                                 if ((strNode->unk10)-- == 1)

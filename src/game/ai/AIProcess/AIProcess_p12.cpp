@@ -869,11 +869,11 @@ static_assert(sizeof(Struct_1407029e0_obj3D) == 0xA8, "Struct_1407029e0_obj3D la
 }
 namespace { struct Struct_1407029e0_bodyShape; }
 namespace {
-// Struct_1407029e0_bodyShape_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1407029e0_bodyShape::unk10; class not known)
+// Struct_1407029e0_bodyShape_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1407029e0_bodyShape::unk10; used as HighProcessData by the code it comes from or goes to, field names from there)
 struct Struct_1407029e0_bodyShape_unk10 {
     unsigned char _pad_0[0x1E8];
-    char* unk1E8;                       // 1E8
-    float unk1F0;                       // 1F0
+    char* phantom;                       // 1E8
+    float iniDetectDoorsForPathingTime;                       // 1F0
     unsigned char _pad_1F4[0x4];
 };
 static_assert(sizeof(Struct_1407029e0_bodyShape_unk10) == 0x1F8, "Struct_1407029e0_bodyShape_unk10 layout");
@@ -2961,12 +2961,12 @@ void AIProcess::DetectDoorsForPathing(void* actor__p) {
     unsigned* rng = (unsigned*)GetSharedRandomGenerator();  // src: GUESS (medium)
     unsigned rnd = BSRandom_UnsignedInt(rng, 0xFFFFFFFFu);  // src: GUESS (medium)
     float newTime = ((float)rnd * kFloat_9p313227em11 + kFloat_0p8_copy2) * timeScale;  // src: GUESS (high)
-    self->unk10->unk1F0 = newTime;
+    self->unk10->iniDetectDoorsForPathingTime = newTime;
 
     TESObjectREFR* foundRef = nullptr;  // src: GUESS (medium)
 
     if (AIProcess_SetRefreshFlareFlags(actor->unkF8) && ((TESObjectREFR*)actor)->Get3D2()) {
-        Struct_1407029e0_bodyShape* phantomBody = (Struct_1407029e0_bodyShape*)self->unk10->unk1E8;  // src: GUESS (low)
+        Struct_1407029e0_bodyShape* phantomBody = (Struct_1407029e0_bodyShape*)self->unk10->phantom;  // src: GUESS (low)
         Struct_1407029e0_bodyNode* bodyNode = (Struct_1407029e0_bodyNode*)phantomBody->unk10;  // src: GUESS (low)
         char* bodyCollidable = bodyNode ? (char*)&bodyNode->unk20 : nullptr;  // src: GUESS (low)
         Struct_1407029e0_bodyShape* bodyShape = nullptr;  // src: GUESS (low)
@@ -3070,7 +3070,7 @@ void AIProcess::DetectDoorsForPathing(void* actor__p) {
                             ahkpWorld* lockObj = bhkWorldObj->GetWorld2();  // src: GUESS (medium)
                             WorldLockGuard lockGuard((char*)lockObj);  // src: GUESS (high)
 
-                            Struct_1407029e0_collideNode* collideNode = ((Struct_1407029e0_unk1E8*)self->unk10->unk1E8)->unk10;  // src: GUESS (low)
+                            Struct_1407029e0_collideNode* collideNode = ((Struct_1407029e0_unk1E8*)self->unk10->phantom)->unk10;  // src: GUESS (low)
                             void* collidable = collideNode ? (char*)&collideNode->unk20 : nullptr;  // src: GUESS (low)
                             hkpWorld_getPenetrations(hkWorld, collidable, (hkpCollisionInput*)hkWorld->collisionInput, &collector);
                         }
