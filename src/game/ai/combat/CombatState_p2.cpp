@@ -474,10 +474,10 @@ static_assert(sizeof(Struct_140856970_self) == 0x98, "Struct_140856970_self layo
 extern "C" float BGSWorldLocation_GetDistanceSquared(const void* p, const void* q);  // 1402a0ef0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 namespace {
-// Struct_140856b90_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140856b90_node: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of CombatGroup, field names from there)
 struct Struct_140856b90_node {
     unsigned char _pad_0[0xD0];
-    float unkD0;  // D0
+    float targetCombatStrength;  // D0
     unsigned char _pad_D4[0x4];
 };
 static_assert(sizeof(Struct_140856b90_node) == 0xD8, "Struct_140856b90_node layout");
@@ -1260,7 +1260,7 @@ void CombatState::UpdateThreatRatio() {
             Struct_140856b90_node* node = (Struct_140856b90_node*)*(char**)(*(char**)&self->unk98);  // src: GUESS (low)
             float distance = _mm_cvtss_f32(CombatGroup_GetMemberCombatStrength(node, target));  // src: GUESS (medium)
             CombatGroup_UpdateCombatStrength(node);
-            float speed = node->unkD0;  // src: GUESS (medium)
+            float speed = node->targetCombatStrength;  // src: GUESS (medium)
             if (distance >= 0.0f && speed > 0.0f)
                 *(float*)self = distance / speed;
         }

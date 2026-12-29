@@ -10,10 +10,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140bf45a0_rb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140bf45a0_rb: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkpEntity, field names from there)
 struct Struct_140bf45a0_rb {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x8];  // 150  src: SHAPE (embedded object: address only)
+    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140bf45a0_rb) == 0x158, "Struct_140bf45a0_rb layout");
 }
@@ -126,7 +126,7 @@ extern "C" void sub_140bf45a0(hkaRagdollInstance* self, const QsT* curLocal, con
 
         __m128 linVel = _mm_mul_ps(_mm_sub_ps(tgt.t, curPos), _mm_shuffle_ps(invDt, invDt, 0));
         hkpEntity_Activate(rb);
-        char* motion = (char*)&rb->unk150;
+        char* motion = (char*)&rb->motion;
         (*(void (**)(void*, __m128*))(*(char**)motion + 0x80))(motion, &linVel);
 
         __m128 dq = normalize4(qmulInv(tgt.r, curRot), zero);

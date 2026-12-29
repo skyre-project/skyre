@@ -6,6 +6,7 @@
 
 namespace {
 // Struct_140b750b0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkpStiffSpringConstraintData at the same offsets
 struct Struct_140b750b0_p {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
@@ -16,7 +17,7 @@ struct Struct_140b750b0_p {
     unsigned char _pad_22[0x2E];
     unsigned short unk50;  // 50
     unsigned char _pad_52[0x2];
-    unsigned int unk54;  // 54
+    unsigned int atoms_spring_length;  // 54
 };
 static_assert(sizeof(Struct_140b750b0_p) == 0x58, "Struct_140b750b0_p layout");
 }

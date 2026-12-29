@@ -7,10 +7,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1410f47a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1410f47a0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkgpConvexHull, field names from there)
 struct Struct_1410f47a0_a1 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* data;  // 10
 };
 static_assert(sizeof(Struct_1410f47a0_a1) == 0x18, "Struct_1410f47a0_a1 layout");
 }
@@ -29,7 +29,7 @@ extern "C" __m128 DAT_1419ba4b0;
 extern "C" __m128 DAT_141b5c730;
 
 extern "C" __int64 sub_1410f47a0(Struct_1410f47a0_a1* a1, __m128* a2) {
-    Struct_1410f3e00* v2 = (Struct_1410f3e00*)a1->unk10;
+    Struct_1410f3e00* v2 = (Struct_1410f3e00*)a1->data;
     int idx[4];
     union {
         __m128 v[2];

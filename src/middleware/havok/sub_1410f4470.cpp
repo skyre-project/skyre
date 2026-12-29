@@ -6,10 +6,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1410f4470_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1410f4470_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkgpConvexHull, field names from there)
 struct Struct_1410f4470_a1 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* data;  // 10
 };
 static_assert(sizeof(Struct_1410f4470_a1) == 0x18, "Struct_1410f4470_a1 layout");
 }
@@ -36,7 +36,7 @@ extern "C" char DAT_141a97700[];
 extern "C" void* DAT_14325a898;
 
 extern "C" char* sub_1410f4470(Struct_1410f4470_a1* self) {
-    Struct_1410f4470_v1* unk10 = (Struct_1410f4470_v1*)self->unk10;
+    Struct_1410f4470_v1* unk10 = (Struct_1410f4470_v1*)self->data;
     if (!unk10->unk1C4) {
         void* errorStream[4];
         char buffer[520];
@@ -51,5 +51,5 @@ extern "C" char* sub_1410f4470(Struct_1410f4470_a1* self) {
         }
         hkOstream_dtor_aeed0(errorStream);
     }
-    return self->unk10 + 0x180;
+    return self->data + 0x180;
 }

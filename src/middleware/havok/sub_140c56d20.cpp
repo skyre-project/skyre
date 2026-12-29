@@ -6,9 +6,10 @@
 
 namespace {
 // Struct_140c56d20_a: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkpExtendedMeshShape::ShapesSubpart at the same offsets
 struct Struct_140c56d20_a {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
+    void* childShapes;                        // 28
     int unk30;                          // 30
     int unk34;                          // 34
 };
@@ -21,7 +22,7 @@ extern "C" char DAT_1420bce08[];
 
 extern "C" void sub_140c56d20(Struct_140c56d20_a* p) {
     Struct_140c56d20_a* a = p;
-    void** arr = (void**)a->unk28;
+    void** arr = (void**)a->childShapes;
     long long i = a->unk30 - 1;
     for (; i >= 0; i--) {
         void* v = arr[i];
@@ -33,8 +34,8 @@ extern "C" void sub_140c56d20(Struct_140c56d20_a* p) {
     a->unk30 = 0;
     if (cap >= 0) {
         unsigned sz = (cap & 0x3fffffff) << 3;
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a->unk28, sz);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a->childShapes, sz);
     }
-    a->unk28 = 0;
+    a->childShapes = 0;
     a->unk34 = 0x80000000;
 }

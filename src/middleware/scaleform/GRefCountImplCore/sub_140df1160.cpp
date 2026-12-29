@@ -6,16 +6,17 @@
 
 namespace {
 // Struct_140df1160_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxMeshCacheManager at the same offsets
 struct Struct_140df1160_p {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* __vftable;                        // 00
+    int RefCount;                          // 08
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int SType;  // 10
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    long long unk30;                    // 30
+    void* pHeap;                        // 18
+    void* pRenderGen;                        // 20
+    void* pMeshCache;                        // 28
+    long long pRenEventHandler;                    // 30
 };
 static_assert(sizeof(Struct_140df1160_p) == 0x38, "Struct_140df1160_p layout");
 }
@@ -88,14 +89,14 @@ extern "C" void* sub_140df1160(Struct_140df1160_p* a1, unsigned char a2) {
     Struct_140df1160_p* p = a1;
     MeshDesc d;
 
-    p->unk10 = 0x10;
-    p->unk18 = 0;
-    p->unk20 = 0;
-    *(void* volatile*)&p->unk00 = (void*)GRefCountImplCore_vftable;
-    p->unk00 = GFxMeshCacheManager_vftable;
-    p->unk08 = 1;
-    p->unk28 = 0;
-    p->unk30 = 0;
+    p->SType = 0x10;
+    p->pHeap = 0;
+    p->pRenderGen = 0;
+    *(void* volatile*)&p->__vftable = (void*)GRefCountImplCore_vftable;
+    p->__vftable = GFxMeshCacheManager_vftable;
+    p->RefCount = 1;
+    p->pMeshCache = 0;
+    p->pRenEventHandler = 0;
 
     d.v12 = a2 << 12;
     d.v13 = 0x20;
@@ -108,16 +109,16 @@ extern "C" void* sub_140df1160(Struct_140df1160_p* a1, unsigned char a2) {
 
     GMemoryHeap* mgr = GMemory_pGlobalHeap;
     void* t = mgr->vtbl->CreateHeap(mgr, "_Mesh_Cache", &d.v12);
-    p->unk18 = t;
+    p->pHeap = t;
 
     void* r = (*(void* (**)(void*, unsigned, unsigned))(*(char**)t + 0x50))(t, 0x680, 0);
-    void* v5 = r ? GFxRenderGen_ctor(r, p->unk18) : 0;
-    void* rc = p->unk18;
-    p->unk20 = v5;
+    void* v5 = r ? GFxRenderGen_ctor(r, p->pHeap) : 0;
+    void* rc = p->pHeap;
+    p->pRenderGen = v5;
 
     Struct_140df1160_s* s = (Struct_140df1160_s*)(*(void* (**)(void*, unsigned, unsigned))(*(char**)rc + 0x50))(rc, 0xF8, 0);
     if (s) {
-        void* m = p->unk18;
+        void* m = p->pHeap;
         *(void* volatile*)&s->unk00 = (void*)GRefCountImplCore_vftable;
         s->unk08 = 1;
         s->unk00 = GFxMeshCache_vftable;
@@ -176,9 +177,9 @@ extern "C" void* sub_140df1160(Struct_140df1160_p* a1, unsigned char a2) {
         void* m4 = s->unk18;
         (*(void (**)(void*, void*))(*(char**)m3 + 0x30))(m3, m4);
 
-        p->unk28 = s;
+        p->pMeshCache = s;
     } else {
-        p->unk28 = 0;
+        p->pMeshCache = 0;
     }
     return a1;
 }

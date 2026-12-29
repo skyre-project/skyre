@@ -13,12 +13,12 @@ struct Opaque_1401b3290_cached;
 struct Opaque_1401b3290_slot;
 
 namespace {
-// Struct_1401b3290_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1401b3290_entry: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of TESObjectCELL, field names from there)
 struct Struct_1401b3290_entry {
     unsigned char _pad_0[0x10];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x30];
-    unsigned char unk44;  // 44
+    unsigned char cellState;  // 44
     unsigned char _pad_45[0x3];
 };
 static_assert(sizeof(Struct_1401b3290_entry) == 0x48, "Struct_1401b3290_entry layout");
@@ -78,7 +78,7 @@ extern "C" void sub_1401b3290(Struct_1401b3290_node* node /* src: GUESS (medium)
         do {
             unsigned long long byteOffset = index * 8;  // src: GUESS (medium)
             Struct_1401b3290_entry* entry = (Struct_1401b3290_entry*)*(char**)(byteOffset + (char*)nodeBase->unkD0);  // src: GUESS (medium)
-            if (entry != 0 && (entry->unk44 < 6 || 7 < entry->unk44) &&
+            if (entry != 0 && (entry->cellState < 6 || 7 < entry->cellState) &&
                 ((entry->unk10 >> 0x15) & 1) == 0) {
                 char released = TESObjectCELL_IsReferenceListLocked(entry);  // src: GUESS (low)  // retail 0x1401b3330: rcx = the cell
                 if (released == 0) {

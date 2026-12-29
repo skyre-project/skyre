@@ -5,20 +5,21 @@
 
 namespace {
 // Struct_140aecca0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkBitField at the same offsets
 struct Struct_140aecca0_p {
-    void* unk00;  // 00
+    void* words;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int numBits;  // 10
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140aecca0_p) == 0x18, "Struct_140aecca0_p layout");
 }
 extern "C" bool sub_140aecca0(Struct_140aecca0_p* a1, long long, long long, unsigned) {
     Struct_140aecca0_p* p = a1;
-    int n = p->unk10 - 1;
+    int n = p->numBits - 1;
     int w = n >> 5;
     if (w > 0) {
-        unsigned* v4 = (unsigned int*)p->unk00;
+        unsigned* v4 = (unsigned int*)p->words;
         s64 v5 = 0;
         do {
             if (*v4 != 0xFFFFFFFFu)
@@ -30,5 +31,5 @@ extern "C" bool sub_140aecca0(Struct_140aecca0_p* a1, long long, long long, unsi
     if (((n + 0x1f) >> 5) == w)
         return true;
     unsigned m = 0xFFFFFFFFu << (n & 0x1f);
-    return (~m & *((unsigned int*)p->unk00 + w)) == ~m;
+    return (~m & *((unsigned int*)p->words + w)) == ~m;
 }

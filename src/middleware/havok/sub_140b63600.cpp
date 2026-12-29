@@ -11,13 +11,14 @@ static_assert(sizeof(Struct_140b63600_a1_2) == 0xB0, "Struct_140b63600_a1_2 layo
 
 namespace {
 // Struct_140b63600_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkpHingeConstraintData::Atoms at the same offsets
 struct Struct_140b63600_a1 {
     unsigned short unk00;  // 00
     unsigned char _pad_2[0x8E];
     unsigned short unk90;               // 90
-    unsigned char unk92;                // 92
+    unsigned char setupStabilization_enabled;                // 92
     unsigned char _pad_93[0x1];
-    unsigned int unk94;  // 94
+    unsigned int setupStabilization_maxAngle;  // 94
     unsigned char _pad_98[0x8];
     unsigned short unkA0;  // A0
     unsigned char _pad_A2[0x2];
@@ -32,8 +33,8 @@ extern "C" char* sub_140b63600(Struct_140b63600_a1* a1) {
     float v = 1.0f;
     a1->unk00 = 2;
     a1->unk90 = 0x17;
-    a1->unk92 = 0;
-    a1->unk94 = 0x5F7FFFF0u;
+    a1->setupStabilization_enabled = 0;
+    a1->setupStabilization_maxAngle = 0x5F7FFFF0u;
     a1->unkA0 = 0xC;
     a1->unkA4 = 0x10005u;
     QuantizeFloatToByte(&a1->unkA8, &v);

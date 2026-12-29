@@ -30,13 +30,13 @@ static_assert(sizeof(Struct_14137ab00_a1) == 0x1B0, "Struct_14137ab00_a1 layout"
 }
 
 namespace {
-// Struct_14137ab00_msg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14137ab00_msg: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
 struct Struct_14137ab00_msg {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int status;                          // 0C
+    int code;                          // 10
     unsigned char _pad_14[0x1E1C];
-    long long unk1E30;  // 1E30
+    long long context;  // 1E30
 };
 static_assert(sizeof(Struct_14137ab00_msg) == 0x1E38, "Struct_14137ab00_msg layout");
 }
@@ -131,8 +131,8 @@ extern "C" long long* sub_14137ab00(Struct_14137ab00_a1* a1, long long* out, voi
     }
 
     ErrorTemp t;
-    t.code = msg->unk0C;
-    t.sub = msg->unk10;
+    t.code = msg->status;
+    t.sub = msg->code;
     t.text.len = 0;
     t.text.buf[0] = 0;
     FixedString_Append_8baf0((char*)&t.text, s.buf, len);
@@ -151,7 +151,7 @@ extern "C" long long* sub_14137ab00(Struct_14137ab00_a1* a1, long long* out, voi
     obj->unk2C0 = 0;
     FixedString_Append_8baf0((char*)&obj->unk2B0, t.extra.buf, t.extra.len);
 
-    long long r = bnet_ResultFromHttpStatus_Thunk((unsigned long long)(unsigned int)msg->unk0C, (unsigned long long)(unsigned int)msg->unk10, msg->unk1E30);
+    long long r = bnet_ResultFromHttpStatus_Thunk((unsigned long long)(unsigned int)msg->status, (unsigned long long)(unsigned int)msg->code, msg->context);
     if (r)
         ((Struct_14137ab00_obj_2*)holder.obj)->unk90 = r;
 

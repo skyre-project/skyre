@@ -4,11 +4,12 @@
 
 namespace {
 // Struct_1403ff4d0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkpAllCdPointCollector at the same offsets
 struct Struct_1403ff4d0_p {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* hits;                        // 10
     int unk18;                          // 18
     int unk1C;                          // 1C
     unsigned char unk20[0x200];         // 20  src: SHAPE (embedded object: address only)
@@ -25,7 +26,7 @@ extern "C" void* sub_1403ff4d0(Struct_1403ff4d0_p* a1) {
     Struct_1403ff4d0_p* p = a1;
     try {
         p->unk00 = hkpAllCdPointCollector_vftable;
-        p->unk10 = &p->unk20;
+        p->hits = &p->unk20;
         p->unk1C = 0x80000008;
         p->unk18 = 0;
         p->unk08 = 0x7F7FFFEEu;

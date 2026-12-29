@@ -36,9 +36,10 @@ static_assert(sizeof(Struct_140d3b010_v7) == 0x98, "Struct_140d3b010_v7 layout")
 
 namespace {
 // Struct_140d3b010_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxDisplayList at the same offsets
 struct Struct_140d3b010_a1 {
-    void* unk00;                        // 00
-    long long unk08;                    // 08
+    void* DisplayObjectArray;                        // 00
+    long long DisplayObjectArray_Size;                    // 08
 };
 static_assert(sizeof(Struct_140d3b010_a1) == 0x10, "Struct_140d3b010_a1 layout");
 }
@@ -70,7 +71,7 @@ extern "C" void* GArray_GFxFilterDesc_ctor(void* out, void* src);  // 140d301c0
 
 extern "C" void sub_140d3b010(Struct_140d3b010_a1* self, Struct_140d3b010_v5* position) {
     long long savedTransform[5];
-    long long unk08 = self->unk08;
+    long long unk08 = self->DisplayObjectArray_Size;
     unsigned long long insertIndex = 0;
     int unk54 = position->unk54;
     Struct_140d3b010_v5* object = position;
@@ -78,7 +79,7 @@ extern "C" void sub_140d3b010(Struct_140d3b010_a1* self, Struct_140d3b010_v5* po
     long long idx;
     while (sum > 0) {
         idx = (sum >> 1) + (long long)insertIndex;
-        Struct_140d3b010_e* e = (Struct_140d3b010_e*)((char**)self->unk00)[idx];
+        Struct_140d3b010_e* e = (Struct_140d3b010_e*)((char**)self->DisplayObjectArray)[idx];
         if (e->unk24 >= unk54) {
             sum >>= 1;
         } else {
@@ -87,7 +88,7 @@ extern "C" void sub_140d3b010(Struct_140d3b010_a1* self, Struct_140d3b010_v5* po
         }
     }
     if (insertIndex < (unsigned long long)unk08) {
-        Struct_140d3b010_v7* displayEntry = (Struct_140d3b010_v7*)((char**)self->unk00)[insertIndex];
+        Struct_140d3b010_v7* displayEntry = (Struct_140d3b010_v7*)((char**)self->DisplayObjectArray)[insertIndex];
         if (displayEntry->unk24 == unk54) {
             displayEntry->unk96 &= 0xffbf;
             if (!(*(unsigned char (**)(void*))(displayEntry->unk00 + 0x38))(displayEntry)) {

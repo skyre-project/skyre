@@ -34,13 +34,14 @@ static_assert(sizeof(Struct_140e551b0_r8_base) == 0x558, "Struct_140e551b0_r8_ba
 
 namespace {
 // Struct_140e551b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASFnCall at the same offsets
 struct Struct_140e551b0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* Result;                        // 08
+    void* ThisPtr;                        // 10
     unsigned char _pad_18[0x18];
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* Env;                        // 30
+    int NArgs;                          // 38
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140e551b0_a1) == 0x40, "Struct_140e551b0_a1 layout");
@@ -71,13 +72,13 @@ extern "C" void sub_140e551b0(Struct_140e551b0_a1* a1) {
         return;
     }
 
-    char* v2 = (char*)a1->unk10;
+    char* v2 = (char*)a1->ThisPtr;
     char* v3 = v2 ? (v2 - 0x20) : nullptr;
-    if (v3 && a1->unk38 >= 1) {
+    if (v3 && a1->NArgs >= 1) {
         char* v4 = GASFnCall_Arg((void**)a1, 0);
-        Struct_140e551b0_v5* v5 = (Struct_140e551b0_v5*)GASValue_ToObject(v4, (char*)a1->unk30);
+        Struct_140e551b0_v5* v5 = (Struct_140e551b0_v5*)GASValue_ToObject(v4, (char*)a1->Env);
         if (v5) {
-            Struct_140e551b0_ctx* ctx = (Struct_140e551b0_ctx*)a1->unk30;
+            Struct_140e551b0_ctx* ctx = (Struct_140e551b0_ctx*)a1->Env;
             Struct_140e551b0_r8_base* r8_base = (Struct_140e551b0_r8_base*)ctx->unkF0;
             GASObject* v6 = GASEnvironment_OperatorNew_2c5e0(
                 ctx,
@@ -87,7 +88,7 @@ extern "C" void sub_140e551b0(Struct_140e551b0_a1* a1) {
                 0xFFFFFFFF);
 
             StackObj so;
-            so.ctx = (char*)a1->unk30;
+            so.ctx = (char*)a1->Env;
             so.obj = (char*)v6;
             so.vtbl = &off_141A3FA08;
 
@@ -99,7 +100,7 @@ extern "C" void sub_140e551b0(Struct_140e551b0_a1* a1) {
                 0,
                 0);
 
-            GASValue_SetAsObject((char*)a1->unk08, (char*)v6);
+            GASValue_SetAsObject((char*)a1->Result, (char*)v6);
 
             so.vtbl = &off_141A23598;
             if (v6) {

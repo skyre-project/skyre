@@ -6,12 +6,13 @@
 
 namespace {
 // Struct_140d16250_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASFunctionProto at the same offsets
 struct Struct_140d16250_a1 {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* __vftable_GASObjectInterface;  // 20
     unsigned char _pad_28[0x40];
-    void* unk68;                        // 68
+    void* __vftable_GASPrototypeBase;                        // 68
     long long unk70;                    // 70
     long long unk78;                    // 78
     char unk80;                         // 80
@@ -20,7 +21,7 @@ struct Struct_140d16250_a1 {
     long long unk90;                    // 90
     char unk98;                         // 98
     unsigned char _pad_99[0x7];
-    long long unkA0;  // A0
+    long long pInterfaces;  // A0
 };
 static_assert(sizeof(Struct_140d16250_a1) == 0xA8, "Struct_140d16250_a1 layout");
 }
@@ -44,18 +45,18 @@ extern "C" char* sub_140d16250(Struct_140d16250_a1* self, long long** stringCont
     self->unk98 = 0;
     self->unk88 = 0;
     self->unk90 = 0;
-    self->unkA0 = 0;
-    self->unk00 = GASPrototype_GASObject_GASEnvironment_vftable;
-    self->unk20 = GASPrototype_GASObject_GASEnvironment_vftable_20;
-    self->unk68 = GASPrototype_GASObject_GASEnvironment_vftable_68;
-    GASObject_SetConstMemberRaw((char*)&self->unk68, (char*)self, stringContext, constructor);
+    self->pInterfaces = 0;
+    self->__vftable = GASPrototype_GASObject_GASEnvironment_vftable;
+    self->__vftable_GASObjectInterface = GASPrototype_GASObject_GASEnvironment_vftable_20;
+    self->__vftable_GASPrototypeBase = GASPrototype_GASObject_GASEnvironment_vftable_68;
+    GASObject_SetConstMemberRaw((char*)&self->__vftable_GASPrototypeBase, (char*)self, stringContext, constructor);
     bool skipInit = initFuncs == 0;
-    self->unk00 = DAT_141a287b8;
-    self->unk20 = DAT_141a28800;
-    self->unk68 = DAT_141a288a8;
+    self->__vftable = DAT_141a287b8;
+    self->__vftable_GASObjectInterface = DAT_141a28800;
+    self->__vftable_GASPrototypeBase = DAT_141a288a8;
     if (!skipInit) {
         initFuncs = 1;
-        GASPrototypeBase_InitFunctionMembers((unsigned long long)&self->unk68, (long long)self, (long long*)stringContext,
+        GASPrototypeBase_InitFunctionMembers((unsigned long long)&self->__vftable_GASPrototypeBase, (long long)self, (long long*)stringContext,
                                              (long long*)DAT_141a283d0, (unsigned long long)&initFuncs);
     }
     return (char*)self;

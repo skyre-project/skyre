@@ -5,10 +5,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140d3f540_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d3f540_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GFxMovieRoot, field names from there)
 struct Struct_140d3f540_a1 {
     unsigned char _pad_0[0x98];
-    char* unk98;  // 98
+    char* Viewport_ScissorWidth;  // 98
 };
 static_assert(sizeof(Struct_140d3f540_a1) == 0xA0, "Struct_140d3f540_a1 layout");
 }
@@ -74,7 +74,7 @@ extern "C" long long sub_140d3f540(Struct_140d3f540_a1* self) {
     } while (result);
     if (loc.c)
         result = GFxMovieRoot_ActionQueueType_AddToFreeList((char*)self, (char*)loc.c);
-    Struct_140d3f540_v3* unk98 = (Struct_140d3f540_v3*)self->unk98;
+    Struct_140d3f540_v3* unk98 = (Struct_140d3f540_v3*)self->Viewport_ScissorWidth;
     char* unk00;
     if (unk98) {
         do {

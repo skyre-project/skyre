@@ -37,13 +37,14 @@ static_assert(offsetof(Struct_14143e530_errorRecord, message) == 0xA0, "message"
 static_assert(offsetof(Struct_14143e530_errorRecord, unk2B0) == 0x2B0, "unk2B0");
 
 // the HTTP response; src: SHAPE (unk<offset>)
+// field names: those of HttpResponse at the same offsets
 struct Struct_14143e530_response {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C  // src: GUESS (confidence: medium) (error code)
-    unsigned int unk10;                 // 10
+    unsigned int status;                 // 0C  // src: GUESS (confidence: medium) (error code)
+    unsigned int code;                 // 10
 };
 static_assert(sizeof(Struct_14143e530_response) == 0x14, "Struct_14143e530_response layout");
-static_assert(offsetof(Struct_14143e530_response, unk10) == 0x10, "unk10");
+static_assert(offsetof(Struct_14143e530_response, code) == 0x10, "unk10");
 
 // the JSON text view sub_1413e07b0 fills; src: SHAPE (unk<offset>)
 struct Struct_14143e530_jsonText {
@@ -123,8 +124,8 @@ extern "C" void sub_14143e530(Struct_14143e530_self* self /* src: GUESS (high) *
     }
 
     Struct_14143e530_errorInfo info;
-    info.code = response->unk0C;
-    info.unk04 = response->unk10;
+    info.code = response->status;
+    info.unk04 = response->code;
     info.message.length = 0;
     info.message.data[0] = 0;
     FixedString_Append_8baf0(&info.message, message.data, message.length);
@@ -144,6 +145,6 @@ extern "C" void sub_14143e530(Struct_14143e530_self* self /* src: GUESS (high) *
     FixedString_Append_8baf0(&record->unk2B0, info.unk218.data, info.unk218.length);
 
     void** vtbl = self->vtbl;
-    long long result = ((long long (*)(Struct_14143e530_self*, unsigned int, unsigned int))vtbl[5])(self, response->unk0C, response->unk10);
+    long long result = ((long long (*)(Struct_14143e530_self*, unsigned int, unsigned int))vtbl[5])(self, response->status, response->code);
     ((void (*)(Struct_14143e530_self*, long long))vtbl[6])(self, result);
 }

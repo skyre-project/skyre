@@ -78,10 +78,10 @@ static_assert(sizeof(Struct_1407ad450_this) == 0x20, "Struct_1407ad450_this layo
 }
 
 namespace {
-// Struct_1407adfc0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1407adfc0_child: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of LookHandler, field names from there)
 struct Struct_1407adfc0_child {
     unsigned char _pad_0[0xB0];
-    int unkB0;  // B0
+    int activeSixaxisID;  // B0
     unsigned char _pad_B4[0x4];
 };
 static_assert(sizeof(Struct_1407adfc0_child) == 0xB8, "Struct_1407adfc0_child layout");
@@ -786,7 +786,7 @@ BSEventNotifyControl PlayerControls::ProcessEvent(char* ctx /* src: GUESS (low) 
         // self - 0x10 is the base of the enclosing object
         PlayerControls_SetupHeldStatesForForceRelease((char*)self - 0x10);
         Struct_1407adfc0_child* child = (Struct_1407adfc0_child*)self->unk168;  // src: GUESS (medium)
-        if (child && child->unkB0 != -1) {
+        if (child && child->activeSixaxisID != -1) {
             LookHandler_ResetSixaxis(child);
             return BSEventNotifyControl::kContinue;
         }

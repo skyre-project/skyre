@@ -22,11 +22,12 @@ static_assert(sizeof(Struct_140c03870_self_2) == 0x168, "Struct_140c03870_self_2
 
 namespace {
 // Struct_140c03870_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkpLinkedCollidable at the same offsets
 struct Struct_140c03870_self {
     unsigned char _pad_0[0x20];
     signed char unk20;  // 20
     unsigned char _pad_21[0x4F];
-    void* unk70;                        // 70
+    void* collisionEntries;                        // 70
     int unk78;                          // 78
     unsigned char _pad_7C[0x4];
 };
@@ -56,7 +57,7 @@ extern "C" long long sub_140c03870(Struct_140c03870_self* self, Arr16* a2) {
     }
     char* p = a2->data;
     if (common > 0) {
-        long long off = (char*)self->unk70 - p;
+        long long off = (char*)self->collisionEntries - p;
         long long i = common;
         do {
             __m128i v = _mm_loadu_si128((__m128i*)(p + off));
@@ -68,7 +69,7 @@ extern "C" long long sub_140c03870(Struct_140c03870_self* self, Arr16* a2) {
     long long rest = n - common;
     char* q = (char*)&((Struct_140c03870_data_el*)a2->data)[common];
     if (rest > 0) {
-        long long off = (char*)self->unk70 - a2->data;
+        long long off = (char*)self->collisionEntries - a2->data;
         do {
             if (q)
                 _mm_storeu_si128((__m128i*)q, _mm_loadu_si128((__m128i*)(q + off)));

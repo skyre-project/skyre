@@ -37,12 +37,12 @@ static_assert(sizeof(Struct_141515000_ctx) == 0x40, "Struct_141515000_ctx layout
 }
 
 namespace {
-// Struct_141515000_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141515000_entry: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSOcclusionPlane, field names from there)
 struct Struct_141515000_entry {
     unsigned char _pad_0[0x40];
     unsigned int unk40;  // 40
     unsigned char _pad_44[0xC];
-    unsigned char unk50[0x4];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char cachedPlanes[0x4];           // 50  src: SHAPE (embedded object: address only)
     unsigned char unk54[0x70];          // 54  src: SHAPE (embedded object: address only)
     unsigned char unkC4[0x4];           // C4  src: SHAPE (embedded object: address only)
 };
@@ -124,7 +124,7 @@ extern "C" X16* sub_141515000(X16* out /* src: GUESS (medium) */, Struct_1415150
                         if (planeVisible) {
                             BSOcclusionPlane_UpdateFrustumPlanes((char*)entry, (const Pt*)&ctxSub->world.translate.x);
                             fr = (char*)&ctx->unk3C;
-                            if ((*(unsigned char (**)(char*, char*))(stateObj->unk00)->unk150)((char*)stateObj, (char*)&entry->unk50))
+                            if ((*(unsigned char (**)(char*, char*))(stateObj->unk00)->unk150)((char*)stateObj, (char*)&entry->cachedPlanes))
                                 unresolved = 0;
                         } else {
                             fr = (char*)&ctx->unk3C;

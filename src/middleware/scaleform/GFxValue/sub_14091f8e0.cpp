@@ -2,11 +2,11 @@
 // sub_14091f8e0: init sequence on object at a1 (calls 4 helpers, then tail-jumps to sub_140918960)
 
 namespace {
-// Struct_14091f8e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14091f8e0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be CraftingSubMenus::EnchantConstructMenu (confidence: medium), field names from there)
 struct Struct_14091f8e0_a1 {
     unsigned char _pad_0[0x118];
-    unsigned char unk118[0x58];         // 118  src: SHAPE (embedded object: address only)
-    unsigned char unk170[0x8];          // 170  src: SHAPE (embedded object: address only)
+    unsigned char listEntries[0x58];         // 118  src: SHAPE (embedded object: address only)
+    unsigned char selected[0x8];          // 170  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14091f8e0_a1) == 0x178, "Struct_14091f8e0_a1 layout");
 }
@@ -17,9 +17,9 @@ extern "C" void CraftingSubMenus_EnchantConstructMenu_UpdateIngredientList(void*
 extern "C" long long CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(void* p, void* q, int v);  // 140918960
 
 extern "C" long long sub_14091f8e0(Struct_14091f8e0_a1* a1) {
-    EnchantConstructSelections_Clear(&a1->unk170);
+    EnchantConstructSelections_Clear(&a1->selected);
     CraftingSubMenus_EnchantConstructMenu_SetItemPreview(a1, 0);
     CraftingSubMenus_EnchantConstructMenu_SetFilter(a1, 0x7f, 0);
     CraftingSubMenus_EnchantConstructMenu_UpdateIngredientList(a1);
-    return CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(a1, &a1->unk118, 0);
+    return CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(a1, &a1->listEntries, 0);
 }

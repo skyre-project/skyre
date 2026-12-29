@@ -16,15 +16,15 @@ static_assert(sizeof(Struct_140db10e0_a1) == 0x11, "Struct_140db10e0_a1 layout")
 }
 
 namespace {
-// Struct_140db10e0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140db10e0_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASGlobalContext, field names from there)
 struct Struct_140db10e0_a2 {
     unsigned char _pad_0[0xA0];
     unsigned char unkA0[0x460];         // A0  src: SHAPE (embedded object: address only)
     unsigned char unk500[0x18];         // 500  src: SHAPE (embedded object: address only)
-    long long unk518;                   // 518
-    void* unk520;                       // 520
+    long long pMovieRoot;                   // 518
+    void* pHeap;                       // 520
     unsigned char _pad_528[0x28];
-    char* unk550;  // 550
+    char* pGlobal;  // 550
 };
 static_assert(sizeof(Struct_140db10e0_a2) == 0x558, "Struct_140db10e0_a2 layout");
 }
@@ -113,18 +113,18 @@ extern "C" long long* sub_140db10e0(Struct_140db10e0_a1* a1, Struct_140db10e0_a2
     CtxRef ref;
     ref.ctx = (char*)object;
     ref.type = 8;
-    void* heap = object->unk520;
+    void* heap = object->pHeap;
     long long* o78 = ((long long* (*)(void*, long long, long long))(*(void***)heap)[0xa])(heap, 0x78, 0);
     long long* stageCtorFunction;
     if (o78)
-        stageCtorFunction = GASStageCtorFunction_ctor(o78, &ref, object->unk518);
+        stageCtorFunction = GASStageCtorFunction_ctor(o78, &ref, object->pMovieRoot);
     else
         stageCtorFunction = 0;
     a1->unk10 = 0;
     ((long long*)a1)[0] = (long long)stageCtorFunction;
     ((long long*)a1)[1] = 0;
 
-    void* heap2 = object->unk520;
+    void* heap2 = object->pHeap;
     Struct_140db10e0_v7* pthis = (Struct_140db10e0_v7*)((char* (*)(void*, long long, long long))(*(void***)heap2)[0xa])(heap2, 0xa8, 0);
     long long vals[4];  // Value temp (rbp-0x20); later reused as {&key, &obj} pair
     union {
@@ -177,7 +177,7 @@ extern "C" long long* sub_140db10e0(Struct_140db10e0_a1* a1, Struct_140db10e0_a2
     GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((char*)&object->unk500, (char*)&object->unk500, vals, 0xB8908FFCB768F017ull);
     relRef(propertyFlags.p);
 
-    Struct_140db10e0_v13* unk550 = (Struct_140db10e0_v13*)object->unk550;
+    Struct_140db10e0_v13* unk550 = (Struct_140db10e0_v13*)object->pGlobal;
     flags.b = 0;
     void** vt = (void**)unk550->unk20;
     unsigned char* value = GASValue_ctor_0baa0(vals, a1);

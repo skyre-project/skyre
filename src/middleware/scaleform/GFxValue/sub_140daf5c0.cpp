@@ -25,13 +25,13 @@ static_assert(sizeof(Struct_140daf5c0_globalVtbl) == 0x58, "Struct_140daf5c0_glo
 }
 
 namespace {
-// Struct_140daf5c0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140daf5c0_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASGlobalContext, field names from there)
 struct Struct_140daf5c0_a2 {
     unsigned char _pad_0[0x80];
     unsigned char unk80[0x480];         // 80  src: SHAPE (embedded object: address only)
     unsigned char unk500[0x20];         // 500  src: SHAPE (embedded object: address only)
-    void* unk520;                       // 520
-    char* unk528;                       // 528
+    void* pHeap;                       // 520
+    char* FlashGeomPackage;                       // 528
 };
 static_assert(sizeof(Struct_140daf5c0_a2) == 0x530, "Struct_140daf5c0_a2 layout");
 }
@@ -164,7 +164,7 @@ extern "C" GASFunctionRef* sub_140daf5c0(GASFunctionRef* a1, Struct_140daf5c0_a2
     ctx.ptr = a2;
     ctx.flags = 8;
 
-    void* heap = a2->unk520;
+    void* heap = a2->pHeap;
     typedef void*(__fastcall * AllocFn)(void*, size_t, uintptr_t);
     void** ctorObj = (void**)(*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x70, 0);
     if (ctorObj) {
@@ -180,7 +180,7 @@ extern "C" GASFunctionRef* sub_140daf5c0(GASFunctionRef* a1, Struct_140daf5c0_a2
     *(void**)&a1->Function = ctorObj;
     a1->LocalFrame = 0;
 
-    void* heap2 = a2->unk520;
+    void* heap2 = a2->pHeap;
     Struct_140daf5c0_proto* proto = (Struct_140daf5c0_proto*)(*(AllocFn*)(*(char**)heap2 + 0x50))(heap2, 0xA8, 0);
     if (proto) {
         Struct_140daf5c0_baseProto* baseProto = (Struct_140daf5c0_baseProto*)GASGlobalContext_GetPrototype((char*)a2, 1);
@@ -278,14 +278,14 @@ extern "C" GASFunctionRef* sub_140daf5c0(GASFunctionRef* a1, Struct_140daf5c0_a2
         }
     }
 
-    Struct_140daf5c0_globalObj* globalObj = (Struct_140daf5c0_globalObj*)a2->unk528;
+    Struct_140daf5c0_globalObj* globalObj = (Struct_140daf5c0_globalObj*)a2->FlashGeomPackage;
     unsigned char setFlags = 0;
     Struct_140daf5c0_globalVtbl* globalVtbl = globalObj->unk20;
     ValueSlot fnVal;
     unsigned char* valPtr = GASValue_ctor_0baa0((unsigned char*)&fnVal, a1);
     typedef void(__fastcall * SetMemberFn)(char*, void*, char*, unsigned char*, unsigned char*);
     (*(SetMemberFn*)globalVtbl->unk50)(
-        a2->unk528 + 0x20,
+        a2->FlashGeomPackage + 0x20,
         &ctx,
         (char*)&a2->unk80,
         valPtr,

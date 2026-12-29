@@ -68,24 +68,25 @@ static_assert(sizeof(Struct_140288a60_subStruct) == 0x8, "Struct_140288a60_subSt
 
 namespace {
 // Struct_140288a60_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of TESObjectWEAP::Data at the same offsets
 struct Struct_140288a60_self {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
-    unsigned short unk30;               // 30
-    unsigned char unk32;                // 32
-    unsigned char unk33;                // 33
-    unsigned char unk34;                // 34
-    unsigned char unk35;                // 35
-    unsigned char unk36;                // 36
+    void* rangedData;                        // 00
+    unsigned int speed;                 // 08
+    unsigned int reach;                 // 0C
+    unsigned int minRange;                 // 10
+    unsigned int maxRange;                 // 14
+    unsigned int animationAttackMult;                 // 18
+    unsigned int damageToWeaponMult;                 // 1C
+    unsigned int staggerValue;                 // 20
+    unsigned int hitBehavior;                 // 24
+    unsigned int skill;                 // 28
+    unsigned int resistance;                 // 2C
+    unsigned short flags2;               // 30
+    unsigned char baseVATSToHitChance;                // 32
+    unsigned char attackAnimation;                // 33
+    unsigned char embeddedWeaponAV;                // 34
+    unsigned char animationType;                // 35
+    unsigned char flags;                // 36
     unsigned char unk37;                // 37
 };
 static_assert(sizeof(Struct_140288a60_self) == 0x38, "Struct_140288a60_self layout");
@@ -114,7 +115,7 @@ struct TagScope {
 }  // namespace
 
 extern "C" char* sub_140288a60(Struct_140288a60_self* self /* src: GUESS (medium) */, const Struct_140288a60_src* src /* src: GUESS (medium) */) {
-    Struct_140288a60_subStruct* subStruct = (Struct_140288a60_subStruct*)self->unk00;  // src: GUESS (medium) — cached +0x00 sub-struct pointer
+    Struct_140288a60_subStruct* subStruct = (Struct_140288a60_subStruct*)self->rangedData;  // src: GUESS (medium) — cached +0x00 sub-struct pointer
     if (subStruct) {
         goto fill_sub;
     }
@@ -131,36 +132,36 @@ extern "C" char* sub_140288a60(Struct_140288a60_self* self /* src: GUESS (medium
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             }
-            self->unk00 = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1c, 0, false);  // src: GUESS (low)
+            self->rangedData = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1c, 0, false);  // src: GUESS (low)
         }
-        subStruct = (Struct_140288a60_subStruct*)self->unk00;
+        subStruct = (Struct_140288a60_subStruct*)self->rangedData;
         if (subStruct) {
         fill_sub:
             subStruct->unk00 = *(const uint32_t*)&src->unk1C;
-            ((Struct_140288a60_unk00*)self->unk00)->unk04 = *(const uint32_t*)&src->unk48;
-            ((Struct_140288a60_unk00*)self->unk00)->unk10 = *(const uint32_t*)&src->unk58;
-            ((Struct_140288a60_unk00*)self->unk00)->unk08 = *(const uint32_t*)&src->unk50;
-            ((Struct_140288a60_unk00*)self->unk00)->unk0C = *(const uint32_t*)&src->unk54;
-            ((Struct_140288a60_unk00*)self->unk00)->unk14 = *(const uint32_t*)&src->unk60;
-            ((Struct_140288a60_unk00*)self->unk00)->unk18 = (const uint8_t)src->unk32;
+            ((Struct_140288a60_unk00*)self->rangedData)->unk04 = *(const uint32_t*)&src->unk48;
+            ((Struct_140288a60_unk00*)self->rangedData)->unk10 = *(const uint32_t*)&src->unk58;
+            ((Struct_140288a60_unk00*)self->rangedData)->unk08 = *(const uint32_t*)&src->unk50;
+            ((Struct_140288a60_unk00*)self->rangedData)->unk0C = *(const uint32_t*)&src->unk54;
+            ((Struct_140288a60_unk00*)self->rangedData)->unk14 = *(const uint32_t*)&src->unk60;
+            ((Struct_140288a60_unk00*)self->rangedData)->unk18 = (const uint8_t)src->unk32;
         }
     }
-    self->unk08 = src->unk04;
-    self->unk0C = src->unk08;
-    self->unk10 = src->unk34;
-    self->unk14 = src->unk38;
-    self->unk18 = src->unk44;
-    self->unk1C = src->unk5C;
-    self->unk20 = 0x3f800000;
-    self->unk24 = src->unk3C;
-    self->unk28 = src->unk70;
-    self->unk2C = src->unk80;
-    self->unk30 = src->unk40;
-    self->unk32 = src->unk30;
-    self->unk33 = src->unk31;
-    self->unk34 = src->unk33;
-    self->unk35 = src->unk00;
-    self->unk36 = src->unk0C;
+    self->speed = src->unk04;
+    self->reach = src->unk08;
+    self->minRange = src->unk34;
+    self->maxRange = src->unk38;
+    self->animationAttackMult = src->unk44;
+    self->damageToWeaponMult = src->unk5C;
+    self->staggerValue = 0x3f800000;
+    self->hitBehavior = src->unk3C;
+    self->skill = src->unk70;
+    self->resistance = src->unk80;
+    self->flags2 = src->unk40;
+    self->baseVATSToHitChance = src->unk30;
+    self->attackAnimation = src->unk31;
+    self->embeddedWeaponAV = src->unk33;
+    self->animationType = src->unk00;
+    self->flags = src->unk0C;
     self->unk37 = src->unk20;
     return (char*)self;  // src: GUESS (low)
 }

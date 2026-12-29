@@ -12,13 +12,13 @@ struct Struct_140e60720_j {
 }
 
 namespace {
-// Struct_140e60720_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140e60720_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GFxAmpMemFragReport, field names from there)
 struct Struct_140e60720_a1 {
     unsigned char _pad_0[0x10];
     char* unk10;                        // 10
     unsigned long long unk18;           // 18
     unsigned char _pad_20[0x8];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char HeapInformation[0x8];  // 28  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140e60720_a1) == 0x30, "Struct_140e60720_a1 layout");
 }
@@ -97,7 +97,7 @@ extern "C" void sub_140e60720(Struct_140e60720_a1* a1, Stream* a2) {
         } while (i < a1->unk18);
     }
 
-    Map* map = (Map*)&a1->unk28;
+    Map* map = (Map*)&a1->HeapInformation;
     MapData* md = map->data;
     uint32_t mapCount = md ? (uint32_t)md->count : 0;
     *(uint32_t*)&tmp = mapCount;

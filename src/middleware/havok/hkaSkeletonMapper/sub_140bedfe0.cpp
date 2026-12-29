@@ -34,14 +34,15 @@ static_assert(sizeof(Struct_140bedfe0_a2) == 0x30, "Struct_140bedfe0_a2 layout")
 
 namespace {
 // Struct_140bedfe0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkaSkeletonMapper at the same offsets
 struct Struct_140bedfe0_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* mapping_skeletonA;                        // 10
+    void* mapping_skeletonB;                        // 18
+    void* mapping_simpleMappings;                        // 20
     int unk28;                          // 28
     unsigned char _pad_2C[0x4];
-    void* unk30;                        // 30
+    void* mapping_chainMappings;                        // 30
     int unk38;                          // 38
     unsigned char _pad_3C[0x4];
 };
@@ -112,8 +113,8 @@ extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2
 extern "C" bool* hkaSkeletonUtils_getBoneChain(bool* ok, hkaSkeleton* graph, short to, short from, ShortArr* out);  // 140bf2560
 
 extern "C" void sub_140bedfe0(Struct_140bedfe0_a1* a1, Struct_140bedfe0_a2* a2, ShortArr* a3, ShortArr* a4, ShortArr* a5) {
-    hkaSkeleton* g1 = (hkaSkeleton*)a1->unk10;
-    hkaSkeleton* g2 = (hkaSkeleton*)a1->unk18;
+    hkaSkeleton* g1 = (hkaSkeleton*)a1->mapping_skeletonA;
+    hkaSkeleton* g2 = (hkaSkeleton*)a1->mapping_skeletonB;
 
     a3->size = 0;
     resizeFillMinusOne(a3, g1->bones.size);
@@ -128,7 +129,7 @@ extern "C" void sub_140bedfe0(Struct_140bedfe0_a1* a1, Struct_140bedfe0_a2* a2, 
     resizeFillMinusOne(a4, g2->bones.size);
 
     for (short m = 0; m < a1->unk28; ++m) {
-        short* entry = (short*)&((Struct_140bedfe0_unk20_el*)a1->unk20)[(int64_t)m];
+        short* entry = (short*)&((Struct_140bedfe0_unk20_el*)a1->mapping_simpleMappings)[(int64_t)m];
         if (a3->data[entry[0]] >= 0) {
             pushBackShort(a5, entry[1]);
         }
@@ -148,9 +149,9 @@ extern "C" void sub_140bedfe0(Struct_140bedfe0_a1* a1, Struct_140bedfe0_a2* a2, 
         int64_t off = 0x70LL * i;
         bool ok1;
         bool ok2;
-        char* base = (char*)a1->unk30;
+        char* base = (char*)a1->mapping_chainMappings;
         if (*hkaSkeletonUtils_getBoneChain(&ok1, g1, *(short*)(base + off), ((Struct_140bedfe0_base*)((char*)base + off))->unk02, &arr1)) {
-            base = (char*)a1->unk30;
+            base = (char*)a1->mapping_chainMappings;
             if (*hkaSkeletonUtils_getBoneChain(&ok2, g2, ((Struct_140bedfe0_base*)((char*)base + off))->unk04, ((Struct_140bedfe0_base*)((char*)base + off))->unk06, &arr2)) {
                 int k = 0;
                 if (arr1.size > 0) {

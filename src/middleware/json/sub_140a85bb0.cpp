@@ -3,10 +3,11 @@
 
 namespace {
 // Struct_140a85bb0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of Reader at the same offsets
 struct Struct_140a85bb0_a1 {
     unsigned char _pad_0[0x70];
-    void* unk70;                        // 70
-    void* unk78;                        // 78
+    void* begin;                        // 70
+    void* end;                        // 78
 };
 static_assert(sizeof(Struct_140a85bb0_a1) == 0x80, "Struct_140a85bb0_a1 layout");
 }
@@ -27,11 +28,11 @@ extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a8
 extern "C" int crt_sprintf_s_95650(char* Buffer, unsigned long long BufferCount, char* Format, ...);  // 140a95650
 
 extern "C" long long* sub_140a85bb0(Struct_140a85bb0_a1* a1, Struct_140a85bb0_a2* a2, unsigned long long a3) {
-    char* v3 = (char*)a1->unk70;
+    char* v3 = (char*)a1->begin;
     char* lineStart = v3;
     int line = 0;
     if ((unsigned long long)v3 < a3) {
-        char* end = (char*)a1->unk78;
+        char* end = (char*)a1->end;
         for (;;) {
             char* v8 = v3;
             if (v3 == end)

@@ -13,10 +13,10 @@ struct Struct_140df5c00_ret {
 }
 
 namespace {
-// Struct_140df5c00_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140df5c00_a3: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxLog, field names from there)
 struct Struct_140df5c00_a3 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char __vftable_GFxLogBase[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140df5c00_a3) == 0x20, "Struct_140df5c00_a3 layout");
 }
@@ -90,7 +90,7 @@ extern "C" bool sub_140df5c00(Struct_140d271d0* a1, char* a2, Struct_140df5c00_a
     unsigned firstByte = (unsigned char)sig;
     if (magic != 0x535746 && magic != 0x535743 && magic != 0x584647 && magic != 0x584643) {
         if (a3)
-            GFxLogBase_LogError_FromSubobject((char*)&a3->unk18, str_ErrorGFxLoaderReadFailedFileDoesNotStart);
+            GFxLogBase_LogError_FromSubobject((char*)&a3->__vftable_GFxLogBase, str_ErrorGFxLoaderReadFailedFileDoesNotStart);
         return false;
     }
     if ((sig & 0xFF0000) == 0x580000)
@@ -111,7 +111,7 @@ extern "C" bool sub_140df5c00(Struct_140d271d0* a1, char* a2, Struct_140df5c00_a
     if (firstByte == 0x43) {
         if (!a4) {
             if (a3)
-                GFxLogBase_LogError_FromSubobject((char*)&a3->unk18, str_ErrorGFxLoaderUnableToReadCompressedSWF);
+                GFxLogBase_LogError_FromSubobject((char*)&a3->__vftable_GFxLogBase, str_ErrorGFxLoaderUnableToReadCompressedSWF);
             if (stream)
                 RefCountImpl_Release((RefObj*)stream);
             return false;
@@ -138,14 +138,14 @@ extern "C" bool sub_140df5c00(Struct_140d271d0* a1, char* a2, Struct_140df5c00_a
             if ((((Struct_140df5c00_ret*)(GetExporterInfo(exp)))->unk18 & 0xFF00u) < 0x300 ||
                 (((Struct_140df5c00_ret*)(GetExporterInfo(exp)))->unk18 & 0xFF00u) > 0x400) {
                 if (a3)
-                    GFxLogBase_LogError_FromSubobject((char*)&a3->unk18, str_ErrorGFxLoaderReadFailedNoExporterInfo);
+                    GFxLogBase_LogError_FromSubobject((char*)&a3->__vftable_GFxLogBase, str_ErrorGFxLoaderReadFailedNoExporterInfo);
                 ok = false;
             } else {
                 GFxStream_CloseTag((char*)a1);
             }
         } else {
             if (a3)
-                GFxLogBase_LogError_FromSubobject((char*)&a3->unk18, str_ErrorGFxLoaderReadFailedIncompatibleGFX);
+                GFxLogBase_LogError_FromSubobject((char*)&a3->__vftable_GFxLogBase, str_ErrorGFxLoaderReadFailedIncompatibleGFX);
             ok = false;
         }
     }

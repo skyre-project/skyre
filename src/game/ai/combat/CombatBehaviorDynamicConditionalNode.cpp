@@ -94,10 +94,10 @@ struct Struct_140870dd0_a1 {
 static_assert(sizeof(Struct_140870dd0_a1) == 0x8, "Struct_140870dd0_a1 layout");
 }
 namespace {
-// Struct_140870dd0_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140870dd0_v1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of CombatBehaviorThread, field names from there)
 struct Struct_140870dd0_v1 {
     unsigned char _pad_0[0x138];
-    void* unk138;  // 138
+    void* currentNode;  // 138
 };
 static_assert(sizeof(Struct_140870dd0_v1) == 0x140, "Struct_140870dd0_v1 layout");
 }
@@ -228,7 +228,7 @@ void CombatBehaviorDynamicConditionalNode::Abort() {
     SKD_FN(140870dd0);
     Struct_140870dd0_a1* node = (Struct_140870dd0_a1*)this;
     Struct_140870dd0_v1* unk00 = node->unk00;
-    if (unk00->unk138 == nullptr) {
+    if (unk00->currentNode == nullptr) {
         CombatBehaviorThread_Ascend(tls6a0);
     } else {
         CombatBehaviorThread_Abort(unk00);

@@ -27,10 +27,10 @@ static_assert(sizeof(Struct_141495590_src) == 0x10, "Struct_141495590_src layout
 }
 
 namespace {
-// Struct_141495590_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141495590_node: a record only this function uses, as far as it is known; src: SHAPE (the class is BSScript::ObjectTypeInfo, field names from there)
 struct Struct_141495590_node {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int linkedValid;  // 20
 };
 static_assert(sizeof(Struct_141495590_node) == 0x24, "Struct_141495590_node layout");
 }
@@ -69,10 +69,10 @@ extern "C" unsigned int sub_141495590(Struct_141495590_node* node /* src: GUESS 
     for (;;) {
         Struct_141495590_buf* buf = outCursor;  // src: GUESS (medium)
         int origMode = mode;  // src: GUESS (medium)
-        unsigned int flags = node->unk20;  // src: GUESS (medium)
+        unsigned int flags = node->linkedValid;  // src: GUESS (medium)
         Struct_141495590_owner* owner = (Struct_141495590_owner*)node;  // src: GUESS (medium)
         result = 1;
-        if ((*(unsigned char*)&node->unk20 & 3) != 3)
+        if ((*(unsigned char*)&node->linkedValid & 3) != 3)
             break;
         if (mode == 0) {
             char* child = owner->unk10;  // src: GUESS (medium)

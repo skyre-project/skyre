@@ -56,12 +56,12 @@ static_assert(sizeof(Struct_1413cb3d0_lock_obj) == 0x18, "Struct_1413cb3d0_lock_
 }
 
 namespace {
-// Struct_1413cb3d0_sub_120: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1413cb3d0_sub_120: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of AsyncOperation, field names from there)
 struct Struct_1413cb3d0_sub_120 {
-    void* unk00;  // 00
+    void* vtbl;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* proxy;                        // 10
+    void* state;                        // 18
     void* unk20;                        // 20
 };
 static_assert(sizeof(Struct_1413cb3d0_sub_120) == 0x28, "Struct_1413cb3d0_sub_120 layout");
@@ -172,19 +172,19 @@ extern "C" void* sub_1413cb3d0(Struct_1413cb3d0_a1* a1, SharedPtr* a2, void** a3
 
     Struct_1413cb3d0_sub_120* sub_120 = (Struct_1413cb3d0_sub_120*)&a1->unk120;
     bnet_AsyncOperation_ctor(sub_120);
-    sub_120->unk00 = vtbl_141ae8920;
-    sub_120->unk10 = nullptr;
+    sub_120->vtbl = vtbl_141ae8920;
+    sub_120->proxy = nullptr;
 
     Struct_1413cb3d0_lock_obj* lock_obj = (Struct_1413cb3d0_lock_obj*)g_bnet_ModDetails_dtor_pItem(0x38);
     lock_obj->unk08 = 1;
     lock_obj->unk00 = vtbl_141ae87c8;
     bnet_CriticalSection_ctor(&lock_obj->unk10);
-    sub_120->unk18 = lock_obj;
+    sub_120->state = lock_obj;
     sub_120->unk20 = nullptr;
 
     a1->unk00 = vtbl_141b09b40;
     a1->unk18 = vtbl_141b09b90;
-    sub_120->unk00 = vtbl_141b09ba0;
+    sub_120->vtbl = vtbl_141b09ba0;
 
     SharedPtr copy_a2{nullptr, nullptr};
     RefBlock* rep = a2->rep;

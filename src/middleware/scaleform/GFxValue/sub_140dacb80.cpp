@@ -22,14 +22,14 @@ struct Struct_ReleaseRef_a0_2 {
 }
 
 namespace {
-// Struct_140dacb80_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140dacb80_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASGlobalContext, field names from there)
 struct Struct_140dacb80_a2 {
     unsigned char _pad_0[0x100];
     unsigned char unk100[0x400];        // 100  src: SHAPE (embedded object: address only)
     unsigned char unk500[0x20];         // 500  src: SHAPE (embedded object: address only)
-    void* unk520;                       // 520
+    void* pHeap;                       // 520
     unsigned char _pad_528[0x18];
-    char* unk540;  // 540
+    char* FlashDisplayPackage;  // 540
 };
 static_assert(sizeof(Struct_140dacb80_a2) == 0x548, "Struct_140dacb80_a2 layout");
 }
@@ -126,7 +126,7 @@ extern "C" GASFunctionRef* sub_140dacb80(GASFunctionRef* a1, Struct_140dacb80_a2
     ctx.env = (char*)a2;
     ctx.flags = 8;
 
-    void* heap = a2->unk520;
+    void* heap = a2->pHeap;
     void** v5 = (void**)(*(void*(__fastcall**)(void*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0x70, 0);
     if (v5) {
         GASCFunctionObject_ctor_16080(v5, (void**)&ctx, (void*)&GASBitmapDataCtorFunction_GlobalCtor);
@@ -141,7 +141,7 @@ extern "C" GASFunctionRef* sub_140dacb80(GASFunctionRef* a1, Struct_140dacb80_a2
     *(void**)&a1->Function = v5;
     a1->LocalFrame = nullptr;
 
-    void* heap2 = a2->unk520;
+    void* heap2 = a2->pHeap;
     Struct_140dacb80_v7* v7 = (Struct_140dacb80_v7*)(*(void*(__fastcall**)(void*, size_t, size_t))(*(char**)heap2 + 0x50))(heap2, 0xB8, 0);
     void* v21[4];
     int v22;
@@ -210,12 +210,12 @@ extern "C" GASFunctionRef* sub_140dacb80(GASFunctionRef* a1, Struct_140dacb80_a2
     GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)&a2->unk500, &a2->unk500, v21, h);
     ReleaseRef(v23);
 
-    Struct_140dacb80_obj540* obj540 = (Struct_140dacb80_obj540*)a2->unk540;
+    Struct_140dacb80_obj540* obj540 = (Struct_140dacb80_obj540*)a2->FlashDisplayPackage;
     *(unsigned char*)&v22 = 0;
     char* vt540 = obj540->unk20;
     unsigned char* res = GASValue_ctor_0baa0((unsigned char*)v21, a1);
     (*(void(__fastcall**)(char*, EnvCtx*, char*, unsigned char*, int*))(vt540 + 0x50))(
-        a2->unk540 + 0x20,
+        a2->FlashDisplayPackage + 0x20,
         &ctx,
         (char*)&a2->unk100,
         res,

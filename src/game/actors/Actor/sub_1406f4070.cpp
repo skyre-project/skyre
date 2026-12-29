@@ -16,9 +16,10 @@ static_assert(sizeof(Struct_1406f4070_holder_unk10) == 0x210, "Struct_1406f4070_
 
 namespace {
 // Struct_1406f4070_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of AIProcess at the same offsets
 struct Struct_1406f4070_holder {
     unsigned char _pad_0[0x10];
-    Struct_1406f4070_holder_unk10* unk10;  // 10
+    Struct_1406f4070_holder_unk10* high;  // 10
 };
 static_assert(sizeof(Struct_1406f4070_holder) == 0x18, "Struct_1406f4070_holder layout");
 }
@@ -69,7 +70,7 @@ extern "C" unsigned char Actor_InitiateAvoidPackage(Actor* a, TESObjectREFR* b, 
 typedef char (*fn_1406a6980_t)(void*);
 
 extern "C" void sub_1406f4070(Struct_1406f4070_holder* holder /* src: GUESS (low) */, Actor* actor /* src: GUESS (medium) */, int* pos /* src: GUESS (medium) */, float valueA /* src: GUESS (low) */, float maxDist /* src: GUESS (low) */, TESObjectREFR* target /* src: GUESS (low) */) {
-    if (holder->unk10) {
+    if (holder->high) {
         if (*(int*)MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
         Struct_1406f4070_alloc* alloc = (Struct_1406f4070_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
@@ -99,8 +100,8 @@ extern "C" void sub_1406f4070(Struct_1406f4070_holder* holder /* src: GUESS (low
         rec->unk28 = target;
         TESObjectREFR_SetTargeted(target, true);
         // link the new record at the head of holder->0x10->0x208 list
-        rec->unk30 = holder->unk10->unk208;
-        *(char**)&holder->unk10->unk208 = (char*)rec;
+        rec->unk30 = holder->high->unk208;
+        *(char**)&holder->high->unk208 = (char*)rec;
         unsigned fltMaxBits = 0x7F7FFFFF;  // src: GUESS (medium)
         float fltMax = *(float*)&fltMaxBits;  // src: GUESS (medium)
         float distCap = 0.0f;  // src: GUESS (low)

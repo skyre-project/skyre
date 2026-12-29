@@ -17,10 +17,10 @@
 struct CombatInventory;
 struct CombatInventoryItem;
 namespace {
-// Struct_14088ccf0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14088ccf0_ctx: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of CombatInventory, field names from there)
 struct Struct_14088ccf0_ctx {
     unsigned char _pad_0[0x148];
-    unsigned char unk148[0x8];  // 148  src: SHAPE (embedded object: address only)
+    unsigned char currentEquipment[0x8];  // 148  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14088ccf0_ctx) == 0x150, "Struct_14088ccf0_ctx layout");
 }
@@ -176,7 +176,7 @@ char CombatBehaviorEquipContext::CheckEquipmentChanged() {
     Struct_14088ccf0_tree* tree = manager->unk158;  // src: GUESS (low)
     Struct_14088ccf0_node* node = tree->unk20;  // src: GUESS (low)
     Struct_14088ccf0_ctx* ctx = (Struct_14088ccf0_ctx*)node->unk10;  // src: GUESS (low) passed to the helpers as p
-    CombatInventoryItem* found = CombatEquipment_GetItem(&ctx->unk148, 1u << entry->slot);  // src: GUESS (medium) lookup result
+    CombatInventoryItem* found = CombatEquipment_GetItem(&ctx->currentEquipment, 1u << entry->slot);  // src: GUESS (medium) lookup result
     CombatInventoryItem* newRef = found;  // src: GUESS (medium) candidate to store
     if (((void*)found) == entry->item || !CombatInventory_CanEquip((CombatInventory*)ctx, entry->slot, found)) {
         // Keep the current ref unless it is still valid for this context.

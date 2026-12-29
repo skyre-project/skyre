@@ -2,11 +2,11 @@
 // sub_141346a70: cleanup sequence on object (sub_141347c00, sub_141348ec0(this,0), sub_1413463c0(this+0x50), tail sub_141281e30(this+0x10)).
 
 namespace {
-// Struct_141346a70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141346a70_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be JobQueue (confidence: medium), field names from there)
 struct Struct_141346a70_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x40];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char placement[0x40];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char placement_priorities[0x8];           // 50  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141346a70_a1) == 0x58, "Struct_141346a70_a1 layout");
 }
@@ -19,8 +19,8 @@ extern "C" long long sub_141346a70(Struct_141346a70_a1* a1) {
     try {
         bnet_JobQueue_DestroyWorkers(a1);
         bnet_JobQueue_SetThreadCount(a1, 0);
-        bnet_Buffer_Close_463c0(&a1->unk50);
-        return bnet_Buffer_Close_81e30(&a1->unk10);
+        bnet_Buffer_Close_463c0(&a1->placement_priorities);
+        return bnet_Buffer_Close_81e30(&a1->placement);
     } catch (...) {
         throw;
     }

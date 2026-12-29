@@ -6,12 +6,13 @@ struct BSGeometry;
 
 namespace {
 // Struct_141568f90_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSShaderPropertyLightData at the same offsets
 struct Struct_141568f90_arr {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int lightListFence;  // 18
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141568f90_arr) == 0x20, "Struct_141568f90_arr layout");
@@ -41,9 +42,9 @@ extern "C" void sub_141568f90(Struct_141568f90_arr* arr /* src: GUESS (medium) *
             (arr->unk10)--;
             if (arr->unk10 == 0) {
                 it = 0;
-                arr->unk18 = 0xffffffff;
+                arr->lightListFence = 0xffffffff;
             } else {
-                arr->unk18 = 0xffffffff;  // cursor reset to -1
+                arr->lightListFence = 0xffffffff;  // cursor reset to -1
                 it = &((long long*)arr->unk00)[(idx & 0xffffffff)];
             }
         }

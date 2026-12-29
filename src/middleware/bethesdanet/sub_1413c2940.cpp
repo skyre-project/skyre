@@ -6,16 +6,16 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1413c2940_response: the HTTP answer as this function reads it; src: SHAPE (class not known)
+// Struct_1413c2940_response: the HTTP answer as this function reads it; src: SHAPE (passed to methods of HttpResponse, field names from there)
 struct Struct_1413c2940_response {
     unsigned char _pad_0[0xC];
-    int unkC;                           // 0C  // status, given to sub_1413401a0
-    int unk10;                          // 10  // code, given to sub_1413401a0
+    int status;                           // 0C  // status, given to sub_1413401a0
+    int code;                          // 10  // code, given to sub_1413401a0
     unsigned char _pad_14[0x1E30 - 0x14];
-    unsigned long long unk1E30;  // 1E30
+    unsigned long long context;  // 1E30
 };
 static_assert(sizeof(Struct_1413c2940_response) == 0x1E38, "Struct_1413c2940_response layout");
-static_assert(offsetof(Struct_1413c2940_response, unk1E30) == 0x1E30, "unk1E30");
+static_assert(offsetof(Struct_1413c2940_response, context) == 0x1E30, "unk1E30");
 
 // Struct_1413c2940_account: one 0xA8-byte record of the account list; src: SHAPE (class not known)
 struct Struct_1413c2940_account {
@@ -167,7 +167,7 @@ extern "C" Struct_1413c2940_out* sub_1413c2940(Struct_1413c2940_request* self /*
                                                Struct_1413c2940_out* out /* src: GUESS (high) */,
                                                Struct_1413c2940_response* response /* src: GUESS (high) */) {
     BethesdaNetRequest_OnErrorResponse(self, response);
-    unsigned long long result = bnet_ResultFromCoreError(response->unkC, response->unk10, response->unk1E30);
+    unsigned long long result = bnet_ResultFromCoreError(response->status, response->code, response->context);
     if (bnet_HttpResponse_HasError(response)) {
         Fail(self, out, result);
         return out;

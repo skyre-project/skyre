@@ -11,10 +11,10 @@
 struct MemoryManager;
 
 namespace {
-// Struct_14059e7e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14059e7e0_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of SynchronizedQueue, field names from there)
 struct Struct_14059e7e0_self {
     unsigned char _pad_0[0x34];
-    unsigned int unk34;  // 34
+    unsigned int queueLock;  // 34
 };
 static_assert(sizeof(Struct_14059e7e0_self) == 0x38, "Struct_14059e7e0_self layout");
 }
@@ -96,7 +96,7 @@ struct LockGuard {
 }  // namespace
 
 extern "C" void sub_14059e7e0(Struct_14059e7e0_self* self /* src: GUESS (medium) */, u64* payload /* src: GUESS (medium) */) {
-    LockGuard guard((volatile unsigned long*)&self->unk34);  // src: GUESS (medium)
+    LockGuard guard((volatile unsigned long*)&self->queueLock);  // src: GUESS (medium)
     ThreadRecord* rec = (ThreadRecord*)SynchronizedQueue_GetThreadInterface_9e280(self);  // src: GUESS (medium)
 
     // Tag the TLS slot while pushing so the allocator can see this path.

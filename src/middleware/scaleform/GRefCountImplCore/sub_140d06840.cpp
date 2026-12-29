@@ -14,15 +14,15 @@ static_assert(sizeof(Struct_140d06840_src) == 0x28, "Struct_140d06840_src layout
 }
 
 namespace {
-// Struct_140d06840_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d06840_self: a record only this function uses, as far as it is known; src: SHAPE (the class is GFxResourceFileInfo, field names from there)
 struct Struct_140d06840_self {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* __vftable;                        // 00
+    int RefCount;                          // 08
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int Format;  // 10
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    void* pExporterInfo;                        // 18
+    unsigned char FileName[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d06840_self) == 0x28, "Struct_140d06840_self layout");
 }
@@ -31,11 +31,11 @@ extern "C" char DAT_141a279c8[];
 extern "C" unsigned long long* GString_ctor_fc640(unsigned long long* self, unsigned long long* src);  // 140cfc640
 
 extern "C" void* sub_140d06840(Struct_140d06840_self* self, Struct_140d06840* src) {
-    *(void* volatile*)&self->unk00 = (void*)GRefCountImplCore_vftable;
-    self->unk08 = 1;
-    self->unk00 = DAT_141a279c8;
-    GString_ctor_fc640((unsigned long long*)&self->unk20, (unsigned long long*)((Struct_140d06840_src*)src)->unk20);
-    self->unk10 = src->unk10;
-    self->unk18 = src->unk18;
+    *(void* volatile*)&self->__vftable = (void*)GRefCountImplCore_vftable;
+    self->RefCount = 1;
+    self->__vftable = DAT_141a279c8;
+    GString_ctor_fc640((unsigned long long*)&self->FileName, (unsigned long long*)((Struct_140d06840_src*)src)->unk20);
+    self->Format = src->unk10;
+    self->pExporterInfo = src->unk18;
     return self;
 }

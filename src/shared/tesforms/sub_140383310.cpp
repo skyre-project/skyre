@@ -26,13 +26,14 @@ static_assert(sizeof(Struct_140383310_resultArr) == 0x18, "Struct_140383310_resu
 
 namespace {
 // Struct_140383310_typeInfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSScript::ObjectTypeInfo at the same offsets
 struct Struct_140383310_typeInfo {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* parentTypeInfo;  // 10
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int linkedValid;  // 20
     unsigned char _pad_24[0xC];
-    void* unk30;  // 30
+    void* data;  // 30
 };
 static_assert(sizeof(Struct_140383310_typeInfo) == 0x38, "Struct_140383310_typeInfo layout");
 }
@@ -52,23 +53,23 @@ struct Functor {
 extern "C" unsigned sub_140383310(Struct_140383310_typeInfo* typeInfo /* src: GUESS (high) */, Struct_140383310_resultArr* resultArr /* src: GUESS (high) */,
                                   unsigned mode /* src: GUESS (high) */) {
     unsigned result = 1;  // src: GUESS (medium)
-    unsigned typeWord = typeInfo->unk20;  // src: GUESS (medium)
+    unsigned typeWord = typeInfo->linkedValid;  // src: GUESS (medium)
     if ((typeWord & 3) != 3)
         return result;
     if (mode == 0) {
-        Struct_140383310_typeInfo* parent = (Struct_140383310_typeInfo*)typeInfo->unk10;  // src: GUESS (high) [retyped parent -> Struct_140383310_typeInfo: GUESS (confidence: low), read off the code]
+        Struct_140383310_typeInfo* parent = (Struct_140383310_typeInfo*)typeInfo->parentTypeInfo;  // src: GUESS (high) [retyped parent -> Struct_140383310_typeInfo: GUESS (confidence: low), read off the code]
         if (parent) {
             result = sub_140383310(parent, resultArr, mode);
-            typeWord = typeInfo->unk20;
+            typeWord = typeInfo->linkedValid;
         }
     }
     u64 counter = 0;  // src: GUESS (low) - computed but unused in retail
-    char* rec = (char*)&((unsigned long long*)typeInfo->unk30)[(uint64_t)((typeWord >> 2) & 0x3F)];  // src: GUESS (medium)
+    char* rec = (char*)&((unsigned long long*)typeInfo->data)[(uint64_t)((typeWord >> 2) & 0x3F)];  // src: GUESS (medium)
     char* recEnd = rec + ((uint64_t)((typeWord >> 8) & 0x3FF) << 4);  // src: GUESS (medium)
     for (; rec != recEnd; rec += 0x10) {
         if (result != 1)
             break;
-        unsigned curWord = typeInfo->unk20;  // src: GUESS (low)
+        unsigned curWord = typeInfo->linkedValid;  // src: GUESS (low)
         unsigned initBits = curWord & 0xFC0000;  // src: GUESS (low)
         if (initBits != 0) {
             if (initBits >= 0x800000)
@@ -89,7 +90,7 @@ extern "C" unsigned sub_140383310(Struct_140383310_typeInfo* typeInfo /* src: GU
     }
     (void)counter;
     if (mode == 2) {
-        Struct_140383310_typeInfo* parent = (Struct_140383310_typeInfo*)typeInfo->unk10;
+        Struct_140383310_typeInfo* parent = (Struct_140383310_typeInfo*)typeInfo->parentTypeInfo;
         if (parent && result == 1)
             return sub_140383310(parent, resultArr, mode);
     }

@@ -6,6 +6,7 @@
 
 namespace {
 // Struct_140b76f00_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkpHingeLimitsData at the same offsets
 struct Struct_140b76f00_p {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
@@ -27,11 +28,11 @@ struct Struct_140b76f00_p {
     unsigned int unk88;  // 88
     unsigned char _pad_8C[0x4];
     unsigned int unk90;                 // 90
-    unsigned int unk94;                 // 94
-    unsigned int unk98;                 // 98
-    unsigned int unk9C;                 // 9C
+    unsigned int atoms_angLimit_minAngle;                 // 94
+    unsigned int atoms_angLimit_maxAngle;                 // 98
+    unsigned int atoms_angLimit_angularLimitsTauFactor;                 // 9C
     unsigned short unkA0;               // A0
-    unsigned char unkA2;                // A2
+    unsigned char atoms_2dAng_freeRotationAxis;                // A2
     unsigned char _pad_A3[0x5];
 };
 static_assert(sizeof(Struct_140b76f00_p) == 0xA8, "Struct_140b76f00_p layout");

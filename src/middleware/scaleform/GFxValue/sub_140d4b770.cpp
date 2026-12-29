@@ -100,13 +100,13 @@ static_assert(sizeof(Struct_140d4b770_v20) == 0x38, "Struct_140d4b770_v20 layout
 }
 
 namespace {
-// Struct_140d4b770_v25: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d4b770_v25: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxASCharacter, field names from there)
 struct Struct_140d4b770_v25 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int RefCount;  // 08
     unsigned char _pad_C[0x18];
-    int unk24;                          // 24
-    int unk28;                          // 28
+    int Depth;                          // 24
+    int CreateFrame;                          // 28
 };
 static_assert(sizeof(Struct_140d4b770_v25) == 0x2C, "Struct_140d4b770_v25 layout");
 }
@@ -239,8 +239,8 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
             Struct_140d4b770_v25* newCharacter = (Struct_140d4b770_v25*)(*(char* (**)(__int64, char*, int*, __int64))(*(char**)v66[0] + 0x48))(
                 v66[0], unk30, &newCharId, v66[1]);
 
-            newCharacter->unk28 = self->pOldChar->CreateFrame;
-            newCharacter->unk24 = self->pOldChar->Depth;
+            newCharacter->CreateFrame = self->pOldChar->CreateFrame;
+            newCharacter->Depth = self->pOldChar->Depth;
             GFxASCharacter* reloadedOldChar = self->pOldChar;
             if (((reloadedOldChar->unkE8 >> 14) & 1) == 0) {
                 long long characterHandle = (long long)reloadedOldChar->pNameHandle;
@@ -255,7 +255,7 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
             }
             GFxASCharacter_AddToPlayList(newCharacter, self->pMovieRoot);
             (*(void (**)(char*, char*, char*))(*(char**)unk30 + 0x268))(unk30, (char*)self->pOldChar, (char*)newCharacter);
-            ++newCharacter->unk08;
+            ++newCharacter->RefCount;
             char* v28 = (char*)self->pOldChar;
             if (v28 != nullptr)
                 GRefCountNTSImpl_Release(v28);

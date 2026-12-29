@@ -35,6 +35,7 @@ static_assert(sizeof(Struct_141238b90_record) == 0x48, "Struct_141238b90_record 
 }
 namespace {
 // Struct_141238b90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSPathSmootherPOVSearch at the same offsets
 struct Struct_141238b90_self {
     unsigned char _pad_0[0x1C0];
     int unk1C0;                         // 1C0
@@ -45,9 +46,9 @@ struct Struct_141238b90_self {
     int unk1E4;                         // 1E4
     int unk1E8;                         // 1E8
     unsigned char _pad_1EC[0xF4];
-    void* unk2E0;                       // 2E0
-    void* unk2E8;                       // 2E8
-    void* unk2F0;                       // 2F0
+    void* startPov;                       // 2E0
+    void* goalPov;                       // 2E8
+    void* tracker;                       // 2F0
 };
 static_assert(sizeof(Struct_141238b90_self) == 0x2F8, "Struct_141238b90_self layout");
 }
@@ -85,16 +86,16 @@ long long BSPathSmootherPOVSearch::InitializeMotionRecords() {
     } else {
         record = 0;
     }
-    self->unk2E0 = record;
+    self->startPov = record;
     record->unk00 = 2;
-    *(int*)&((Struct_141238b90_record*)self->unk2E0)->unk04 = self->unk1C0;  // src: GUESS (confidence: low) (read off the code: member Struct_141238b90_record)
-    *(int*)&((Struct_141238b90_record*)self->unk2E0)->unk08 = self->unk1C4;
-    *(int*)&((Struct_141238b90_record*)self->unk2E0)->unk0C = self->unk1C8;
-    ((Struct_141238b90_record*)self->unk2E0)->unk10 = 0;
+    *(int*)&((Struct_141238b90_record*)self->startPov)->unk04 = self->unk1C0;  // src: GUESS (confidence: low) (read off the code: member Struct_141238b90_record)
+    *(int*)&((Struct_141238b90_record*)self->startPov)->unk08 = self->unk1C4;
+    *(int*)&((Struct_141238b90_record*)self->startPov)->unk0C = self->unk1C8;
+    ((Struct_141238b90_record*)self->startPov)->unk10 = 0;
     {
-        char* obj = (char*)self->unk2F0;  // src: GUESS (medium)
+        char* obj = (char*)self->tracker;  // src: GUESS (medium)
         if (obj)
-            ((void (*)(void*, char*))(*(const BSPathSmootherObserver_vtbl**)obj)->VisitNode)(obj, (char*)&((Struct_141238b90_record*)self->unk2E0)->unk04);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((void (*)(void*, char*))(*(const BSPathSmootherObserver_vtbl**)obj)->VisitNode)(obj, (char*)&((Struct_141238b90_record*)self->startPov)->unk04);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     BSPathSmootherPOVSearch_AddPOVsFromTrianglePath((char*)self);
 
@@ -114,16 +115,16 @@ long long BSPathSmootherPOVSearch::InitializeMotionRecords() {
     } else {
         record = 0;
     }
-    self->unk2E8 = record;
+    self->goalPov = record;
     record->unk00 = 3;
-    ((Struct_141238b90_unk2E8*)self->unk2E8)->unk04 = self->unk1E0;
-    ((Struct_141238b90_unk2E8*)self->unk2E8)->unk08 = self->unk1E4;
-    ((Struct_141238b90_unk2E8*)self->unk2E8)->unk0C = self->unk1E8;
-    ((Struct_141238b90_unk2E8*)self->unk2E8)->unk10 = 0;
+    ((Struct_141238b90_unk2E8*)self->goalPov)->unk04 = self->unk1E0;
+    ((Struct_141238b90_unk2E8*)self->goalPov)->unk08 = self->unk1E4;
+    ((Struct_141238b90_unk2E8*)self->goalPov)->unk0C = self->unk1E8;
+    ((Struct_141238b90_unk2E8*)self->goalPov)->unk10 = 0;
     {
-        char* obj = (char*)self->unk2F0;  // src: GUESS (medium)
+        char* obj = (char*)self->tracker;  // src: GUESS (medium)
         if (obj)
-            ((void (*)(void*, char*))(*(const BSPathSmootherObserver_vtbl**)obj)->VisitNode)(obj, (char*)&((Struct_141238b90_unk2E8*)self->unk2E8)->unk04);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((void (*)(void*, char*))(*(const BSPathSmootherObserver_vtbl**)obj)->VisitNode)(obj, (char*)&((Struct_141238b90_unk2E8*)self->goalPov)->unk04);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     BSPathSmootherPOVSearch_AddPOVsFromAvoidNodes((char*)self);
     BSPathSmootherPOVSearch_AddPOVsFromStaticAvoidNodes((char*)self);

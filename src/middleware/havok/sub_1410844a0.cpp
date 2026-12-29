@@ -35,15 +35,15 @@ static_assert(sizeof(Struct_1410844a0_buf) == 0x78, "Struct_1410844a0_buf layout
 }
 
 namespace {
-// Struct_1410844a0_chunk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1410844a0_chunk: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of NiTriStripsData, field names from there)
 struct Struct_1410844a0_chunk {
     unsigned char _pad_0[0x28];
     void* unk28;                        // 28
     void* unk30;                        // 30
     unsigned char _pad_38[0x38];
-    unsigned short unk70;  // 70
+    unsigned short strips;  // 70
     unsigned char _pad_72[0x6];
-    void* unk78;  // 78
+    void* pusStripLengths;  // 78
 };
 static_assert(sizeof(Struct_1410844a0_chunk) == 0x80, "Struct_1410844a0_chunk layout");
 }
@@ -63,11 +63,11 @@ __forceinline void vertex(char* dst, const float* v, float c, __m128 scale) {
 
 extern "C" hkNormalTriangleShape* sub_1410844a0(hkNiTriStripsShape* self, unsigned key, hkNormalTriangleShape* buf) {
     Struct_1410844a0_chunk* chunk = (Struct_1410844a0_chunk*)((Struct_1410844a0_unk90_el*)(char*)self->unk90)[(key >> 20)].unk00;
-    unsigned short strips = chunk->unk70;
+    unsigned short strips = chunk->strips;
     unsigned idx = key & 0xfffff;
     unsigned short* ib = NiTriStripsData_GetStripLists((char*)chunk);
     for (unsigned short i = 0; i < strips; ++i) {
-        unsigned len = ((unsigned short*)chunk->unk78)[i];
+        unsigned len = ((unsigned short*)chunk->pusStripLengths)[i];
         if (idx < len - 2)
             break;
         ib += len;

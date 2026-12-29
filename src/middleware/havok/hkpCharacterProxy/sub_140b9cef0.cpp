@@ -24,6 +24,7 @@ static_assert(sizeof(Struct_140b9cef0_unk80) == 0x18, "Struct_140b9cef0_unk80 la
 
 namespace {
 // Struct_140b9cef0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkpCharacterProxy at the same offsets
 struct Struct_140b9cef0_a1 {
     unsigned char _pad_0[0x10];
     unsigned char unk10;  // 10
@@ -32,7 +33,7 @@ struct Struct_140b9cef0_a1 {
     unsigned char _pad_19[0xF];
     int unk28;  // 28
     unsigned char _pad_2C[0x4];
-    void* unk30;                        // 30
+    void* bodies;                        // 30
     int unk38;                          // 38
     unsigned char _pad_3C[0x4];
     long long unk40;                    // 40
@@ -42,25 +43,25 @@ struct Struct_140b9cef0_a1 {
     unsigned char _pad_61[0xF];
     unsigned char unk70;  // 70
     unsigned char _pad_71[0xF];
-    void* unk80;                        // 80
-    int unk88;                          // 88
-    int unk8C;                          // 8C
+    void* shapePhantom;                        // 80
+    int dynamicFriction;                          // 88
+    int staticFriction;                          // 8C
     unsigned char unk90;                // 90
     unsigned char _pad_91[0xF];
-    int unkA0;                          // A0
-    int unkA4;                          // A4
-    int unkA8;                          // A8
-    int unkAC;                          // AC
-    int unkB0;                          // B0
-    int unkB4;                          // B4
-    int unkB8;                          // B8
-    int unkBC;                          // BC
-    int unkC0;                          // C0
+    int extraUpStaticFriction;                          // A0
+    int extraDownStaticFriction;                          // A4
+    int keepDistance;                          // A8
+    int keepContactTolerance;                          // AC
+    int contactAngleSensitivity;                          // B0
+    int userPlanes;                          // B4
+    int maxCharacterSpeedForSolver;                          // B8
+    int characterStrength;                          // BC
+    int characterMass;                          // C0
     unsigned char _pad_C4[0x14];
-    float unkD8;                        // D8
-    int unkDC;                          // DC
-    int unkE0;                          // E0
-    unsigned char unkE4;                // E4
+    float maxSlopeCosine;                        // D8
+    int penetrationRecoverySpeed;                          // DC
+    int maxCastIterations;                          // E0
+    unsigned char refreshManifoldInCheckSupport;                // E4
     unsigned char _pad_E5[0x3];
 };
 static_assert(sizeof(Struct_140b9cef0_a1) == 0xE8, "Struct_140b9cef0_a1 layout");
@@ -78,27 +79,27 @@ extern "C" float crt_cosf(float x);  // 1415a98e8
 
 extern "C" void sub_140b9cef0(Struct_140b9cef0_a1* a1, hkpCharacterProxyCinfo* a2) {
     hkReferencedObject_AddReference(*(char**)&a2->shapePhantom);
-    char* v4 = (char*)a1->unk80;
+    char* v4 = (char*)a1->shapePhantom;
     if (v4)
         hkReferencedObject_RemoveReference((RefObj*)v4);
 
     *(__m128*)&a1->unk60 = *(__m128*)((unsigned char*)&a2->velocity);
-    a1->unk88 = *(int*)&a2->dynamicFriction;
-    a1->unk8C = *(int*)&a2->staticFriction;
-    a1->unkAC = *(int*)&a2->keepContactTolerance;
-    a1->unkA0 = *(int*)&a2->extraUpStaticFriction;
-    a1->unkA4 = *(int*)&a2->extraDownStaticFriction;
-    a1->unkA8 = *(int*)&a2->keepDistance;
-    a1->unk80 = *(char**)&a2->shapePhantom;
-    a1->unkB0 = *(int*)&a2->contactAngleSensitivity;
-    a1->unkB4 = *(int*)&a2->userPlanes;
-    a1->unkB8 = *(int*)&a2->maxCharacterSpeedForSolver;
-    a1->unkBC = *(int*)&a2->characterStrength;
-    a1->unkC0 = *(int*)&a2->characterMass;
-    a1->unkD8 = crt_cosf(a2->maxSlope);
-    a1->unkDC = *(int*)&a2->penetrationRecoverySpeed;
-    a1->unkE0 = a2->maxCastIterations;
-    a1->unkE4 = *(unsigned char*)&a2->refreshManifoldInCheckSupport;
+    a1->dynamicFriction = *(int*)&a2->dynamicFriction;
+    a1->staticFriction = *(int*)&a2->staticFriction;
+    a1->keepContactTolerance = *(int*)&a2->keepContactTolerance;
+    a1->extraUpStaticFriction = *(int*)&a2->extraUpStaticFriction;
+    a1->extraDownStaticFriction = *(int*)&a2->extraDownStaticFriction;
+    a1->keepDistance = *(int*)&a2->keepDistance;
+    a1->shapePhantom = *(char**)&a2->shapePhantom;
+    a1->contactAngleSensitivity = *(int*)&a2->contactAngleSensitivity;
+    a1->userPlanes = *(int*)&a2->userPlanes;
+    a1->maxCharacterSpeedForSolver = *(int*)&a2->maxCharacterSpeedForSolver;
+    a1->characterStrength = *(int*)&a2->characterStrength;
+    a1->characterMass = *(int*)&a2->characterMass;
+    a1->maxSlopeCosine = crt_cosf(a2->maxSlope);
+    a1->penetrationRecoverySpeed = *(int*)&a2->penetrationRecoverySpeed;
+    a1->maxCastIterations = a2->maxCastIterations;
+    a1->refreshManifoldInCheckSupport = *(unsigned char*)&a2->refreshManifoldInCheckSupport;
 
     __m128 v6 = *(__m128*)((unsigned char*)&a2->up);
     __m128 v7 = _mm_mul_ps(v6, v6);
@@ -117,7 +118,7 @@ extern "C" void sub_140b9cef0(Struct_140b9cef0_a1* a1, hkpCharacterProxyCinfo* a
     v14 = _mm_shuffle_ps(v14, v14, 0);
     *(__m128*)&a1->unk90 = _mm_mul_ps(v14, v6);
 
-    if (((Struct_140b9cef0_unk80*)a1->unk80)->unk10)
+    if (((Struct_140b9cef0_unk80*)a1->shapePhantom)->unk10)
         sub_140b9dda0((char*)a1, (char*)((Struct_140b9cef0_a2_2*)a2)->unk10);
 
     *(__m128*)&a1->unk70 = _mm_setzero_ps();
@@ -125,7 +126,7 @@ extern "C" void sub_140b9cef0(Struct_140b9cef0_a1* a1, hkpCharacterProxyCinfo* a
         long long off = 0;
         int i = 0;
         do {
-            hkpEntity_removeEntityListener(*(char**)((char*)a1->unk30 + off), &a1->unk10);
+            hkpEntity_removeEntityListener(*(char**)((char*)a1->bodies + off), &a1->unk10);
             i++;
             off += 8;
         } while (i < a1->unk38);
@@ -143,7 +144,7 @@ extern "C" void sub_140b9cef0(Struct_140b9cef0_a1* a1, hkpCharacterProxyCinfo* a
     a1->unk48 = 0;
     a1->unk28 = 0;
 
-    hkpWorldObject* v20 = (hkpWorldObject*)a1->unk80;
+    hkpWorldObject* v20 = (hkpWorldObject*)a1->shapePhantom;
     if (v20->properties.size > 0) {
         int n = v20->properties.size;
         char* p = (char*)v20->properties.data;

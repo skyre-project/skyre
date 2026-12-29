@@ -5,11 +5,11 @@ struct BSMultiTargetTreadTransfController;
 struct NiAVObject;
 
 namespace {
-// Struct_140221b40_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140221b40_owner: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSMultiTargetTreadTransfController, field names from there)
 struct Struct_140221b40_owner {
     unsigned char _pad_0[0x58];
-    void* unk58;                        // 58
-    unsigned short unk60;               // 60
+    void* linksA;                        // 58
+    unsigned short numLinks;               // 60
     unsigned char _pad_62[0x6];
 };
 static_assert(sizeof(Struct_140221b40_owner) == 0x68, "Struct_140221b40_owner layout");

@@ -19,10 +19,10 @@ static_assert(sizeof(Struct_14081b060_result) == 0xC, "Struct_14081b060_result l
 }
 
 namespace {
-// Struct_14081b060_searchList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14081b060_searchList: a record only this function uses, as far as it is known; src: SHAPE (the class is CombatGroup, field names from there)
 struct Struct_14081b060_searchList {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* targetArray;  // 08
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -143,7 +143,7 @@ extern "C" ResultArray* sub_14081b060(Struct_14081b060_searchList* searchList /*
         size_t offset = 0;
         size_t remaining = count;
         do {
-            unsigned handle = *(unsigned*)((char*)searchList->unk08 + offset);
+            unsigned handle = *(unsigned*)((char*)searchList->targetArray + offset);
             RefGuard guard;
             char* out = nullptr;
             outArray = nullptr;

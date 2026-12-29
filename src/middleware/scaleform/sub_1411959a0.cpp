@@ -15,11 +15,12 @@ static_assert(sizeof(Struct_1411959a0_v5_2) == 0x78, "Struct_1411959a0_v5_2 layo
 
 namespace {
 // Struct_1411959a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GZLibFile at the same offsets
 struct Struct_1411959a0_self {
     void* unk00;                        // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* pImpl;  // 10
 };
 static_assert(sizeof(Struct_1411959a0_self) == 0x18, "Struct_1411959a0_self layout");
 }
@@ -67,7 +68,7 @@ extern "C" void* sub_1411959a0(Struct_1411959a0_self* a1, void* psourceFile) {
     self->unk00 = GRefCountImplCore_vftable;
     self->unk00 = Scaleform_vftable_with_ScalarDeletingDestructor_ReleaseMember;
     self->unk08 = 1;
-    self->unk10 = 0;
+    self->pImpl = 0;
     if (psourceFile && (*(unsigned char (**)(void*))(*(char**)psourceFile + 0x10))(psourceFile)) {
         int v8 = 2;
         GMemoryHeap* mm = GMemory_pGlobalHeap;
@@ -101,7 +102,7 @@ extern "C" void* sub_1411959a0(Struct_1411959a0_self* a1, void* psourceFile) {
         } else {
             object = 0;
         }
-        self->unk10 = object;
+        self->pImpl = object;
     }
     return a1;
 }

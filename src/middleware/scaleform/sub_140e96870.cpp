@@ -55,6 +55,7 @@ static_assert(sizeof(Struct_140e96870_tri) == 0xA, "Struct_140e96870_tri layout"
 
 namespace {
 // Struct_140e96870_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxEdgeAAGenerator at the same offsets
 struct Struct_140e96870_a1 {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x14];
@@ -64,10 +65,10 @@ struct Struct_140e96870_a1 {
     unsigned char _pad_BC[0x14];
     unsigned long long unkD0;  // D0
     unsigned char _pad_D8[0x20];
-    unsigned long long unkF8;           // F8
+    unsigned long long pFills;           // F8
     int unk100;                         // 100
     unsigned char _pad_104[0x8];
-    unsigned int unk10C;  // 10C
+    unsigned int DefFactorRGB;  // 10C
 };
 static_assert(sizeof(Struct_140e96870_a1) == 0x110, "Struct_140e96870_a1 layout");
 }
@@ -131,7 +132,7 @@ extern "C" char sub_140e96870(Struct_140e96870_a1* a1, GFxVertexArray* a2, uintp
     GFxVertexArray_Resize((unsigned int*)a2, a1->unk00);
     uint32_t i = 0;
     int fmt = *(int*)(void*)a2->pVertexDesc;
-    int maxStyle = a1->unkF8 ? a1->unk100 : 0;
+    int maxStyle = a1->pFills ? a1->unk100 : 0;
 
     uint32_t vtxCount = a1->unk00;
     for (uint32_t v = 0; v < vtxCount; ++v) {
@@ -169,7 +170,7 @@ extern "C" char sub_140e96870(Struct_140e96870_a1* a1, GFxVertexArray* a2, uintp
 
         uint32_t rawStyle = elem->unk08;
         int styleIdx = rawStyle & 0xFFFFFF;
-        uintptr_t styleBase = a1->unkF8;
+        uintptr_t styleBase = a1->pFills;
         bool flag = (styleIdx >= maxStyle) || (*(uint8_t*)&((Struct_140e96870_styleBase_el*)styleBase)[styleIdx].unk00 == 0);
 
         if ((int32_t)rawStyle < 0) {
@@ -188,13 +189,13 @@ extern "C" char sub_140e96870(Struct_140e96870_a1* a1, GFxVertexArray* a2, uintp
                 if (styleIdx >= maxStyle) {
                     (*(void(__fastcall**)(void*, uintptr_t, uint32_t))((uintptr_t)handler->unk00 + 0x20))(
                         handler, dstVtx, 0xFFFFFFFF);
-                    c2 = a1->unk10C;
+                    c2 = a1->DefFactorRGB;
                 } else if (flag) {
                     uint32_t c = *(uint32_t*)&((Struct_140e96870_styleBase_el*)styleBase)[styleIdx].unk08;
                     uint32_t swapped = SwapRB(c);
                     (*(void(__fastcall**)(void*, uintptr_t, uint32_t))((uintptr_t)handler->unk00 + 0x20))(
                         handler, dstVtx, swapped);
-                    c2 = a1->unk10C;
+                    c2 = a1->DefFactorRGB;
                 } else {
                     c2 = 0xFFFFFF;
                 }
@@ -211,7 +212,7 @@ extern "C" char sub_140e96870(Struct_140e96870_a1* a1, GFxVertexArray* a2, uintp
                 (*(void(__fastcall**)(void*, uintptr_t, uint32_t))((uintptr_t)handler->unk00 + 0x20))(
                     handler, dstVtx, swapped);
             }
-            uint32_t c2 = a1->unk10C | 0xFF000000;
+            uint32_t c2 = a1->DefFactorRGB | 0xFF000000;
             (*(void(__fastcall**)(void*, uintptr_t, uint32_t))((uintptr_t)handler->unk00 + 0x28))(
                 handler, dstVtx, c2);
         }

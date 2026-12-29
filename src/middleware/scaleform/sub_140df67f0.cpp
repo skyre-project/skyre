@@ -6,6 +6,7 @@
 
 namespace {
 // Struct_140df67f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxExporterInfoImpl at the same offsets
 struct Struct_140df67f0_a1 {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
@@ -14,8 +15,8 @@ struct Struct_140df67f0_a1 {
     unsigned short unk18;               // 18
     unsigned char _pad_1A[0x2];
     int unk1C;                          // 1C
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
+    unsigned long long Prefix;           // 20
+    unsigned long long SWFName;           // 28
     void* unk30;                        // 30
     unsigned long long unk38;           // 38
 };
@@ -40,11 +41,11 @@ extern "C" void sub_140df67f0(Struct_140df67f0_a1* self, unsigned short version,
     self->unk18 = version;
     self->unk00 = format;
     const char* v9 = pprefix ? pprefix : dflt;
-    BSFixedString_Set(&self->unk20, v9);
+    BSFixedString_Set(&self->Prefix, v9);
     const char* swfName = name ? name : dflt;
-    BSFixedString_Set(&self->unk28, swfName);
-    self->unk10 = (self->unk28 & 0xFFFFFFFFFFFFFFFCull) + 0xC;
-    self->unk08 = (self->unk20 & 0xFFFFFFFFFFFFFFFCull) + 0xC;
+    BSFixedString_Set(&self->SWFName, swfName);
+    self->unk10 = (self->SWFName & 0xFFFFFFFFFFFFFFFCull) + 0xC;
+    self->unk08 = (self->Prefix & 0xFFFFFFFFFFFFFFFCull) + 0xC;
     self->unk1C = flags;
     if (codeOffsets) {
         GArrayData_Resize_f6770(&self->unk30, codeOffsets->unk08);

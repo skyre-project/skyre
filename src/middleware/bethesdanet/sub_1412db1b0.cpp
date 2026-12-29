@@ -3,10 +3,10 @@
 // (obj, completion fn) pair out of a3, hands it to sub_1412dd9e0 and then invokes the completion fn; returns a1.
 
 namespace {
-// Struct_1412db1b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1412db1b0_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of AsyncOperationProxy, field names from there)
 struct Struct_1412db1b0_a1 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long operation;  // 08
 };
 static_assert(sizeof(Struct_1412db1b0_a1) == 0x10, "Struct_1412db1b0_a1 layout");
 }
@@ -29,7 +29,7 @@ extern "C" char* sub_1412db1b0(Struct_1412db1b0_a1* self /* src: GUESS (medium) 
         bnet_AsyncOperationProxy_AsyncOperationProxy_Failed((Proxy*)self, (void*)a2);
         st = 1;
         *(long long*)(*(char**)a3 + 0x90) = a2;
-        *(long long*)(*(char**)a3 + 0x78) = self->unk08;
+        *(long long*)(*(char**)a3 + 0x78) = self->operation;
         Rec rec;
         rec.obj = *a3;
         rec.fn = (void (*)(long long))a3[1];

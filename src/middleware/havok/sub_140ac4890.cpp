@@ -3,10 +3,11 @@
 
 namespace {
 // Struct_140ac4890_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSTScatterTable at the same offsets
 struct Struct_140ac4890_a1 {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int capacity;                 // 0C
 };
 static_assert(sizeof(Struct_140ac4890_a1) == 0x10, "Struct_140ac4890_a1 layout");
 }
@@ -17,7 +18,7 @@ extern "C" void* sub_140ac4890(Struct_140ac4890_a1* a1) {
     void* v = (*(void* (**)(void*, unsigned int))((char*)hkContainerHeapAllocator_s_alloc + 0x8))(&hkContainerHeapAllocator_s_alloc, 0x100);
     a1->unk08 = 0;
     a1->unk00 = v;
-    a1->unk0C = 0xF;
+    a1->capacity = 0xF;
     BSTScatterTable_Clear_c4ba0(a1);
     return a1;
 }

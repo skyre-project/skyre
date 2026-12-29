@@ -22,13 +22,14 @@ struct Opaque_140864b70_a3;
 
 namespace {
 // Struct_140864b70_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatThreat at the same offsets
 struct Struct_140864b70_item {
     unsigned char _pad_0[0x18];
     float unk18;                        // 18
     float unk1C;                        // 1C
     float unk20;                        // 20
     unsigned char _pad_24[0x20];
-    unsigned int unk44;  // 44
+    unsigned int ownerHandle;  // 44
     unsigned char _pad_48[0x10];
     float unk58;                        // 58
     float unk5C;                        // 5C
@@ -132,7 +133,7 @@ extern "C" float sub_140864b70(CombatThreatMap* self /* src: GUESS (high) */, TE
 
     while (cur != sentinel) {
         Struct_140864b70_item* item = (Struct_140864b70_item*)cur->value;  // src: GUESS (medium) table entry payload
-        if (item->unk44 != handle) {
+        if (item->ownerHandle != handle) {
             float dz = actor->data.location.z - item->unk20;  // src: GUESS (low) position delta
             float dy = actor->data.location.y - item->unk1C;  // src: GUESS (low) position delta
             float dx = actor->data.location.x - item->unk18;  // src: GUESS (low) position delta

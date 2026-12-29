@@ -16,12 +16,13 @@ static_assert(sizeof(Struct_140d85340_c) == 0x18, "Struct_140d85340_c layout");
 
 namespace {
 // Struct_140d85340_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASObject at the same offsets
 struct Struct_140d85340_a1 {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* pProto;  // 30
     unsigned char _pad_38[0x30];
     void* unk68;                        // 68
     void* unk70;                        // 70
@@ -74,20 +75,20 @@ extern "C" char* sub_140d85340(Struct_140d85340_a1* self, void** stringContext /
     unsigned char* flags = &propertyFlags;
     char buffer[32];
     GASObject_ctor_10ff0((Obj*)self, stringContext);
-    self->unk00 = GASMovieClipLoader_vftable;
-    self->unk20 = GASMovieClipLoader_vftable_GASObjectInterface;
+    self->__vftable = GASMovieClipLoader_vftable;
+    self->objectInterfaceVtable = GASMovieClipLoader_vftable_GASObjectInterface;
     self->unk68 = NULL;
-    if (self->unk30 == NULL) {
+    if (self->pProto == NULL) {
         long long globalContext = *(long long*)stringContext;
         *flags = 3;
         buffer[0] = 0xA;
-        GASObject_SetMemberRaw((long long*)&self->unk20, (long long*)stringContext,
+        GASObject_SetMemberRaw((long long*)&self->objectInterfaceVtable, (long long*)stringContext,
                                (long long*)(globalContext + 0x280), buffer, flags);
         GASValue_dtor(buffer);
     }
     if (pprototype)
         pprototype->unk10 = (pprototype->unk10 + 1) & 0x8FFFFFFF;
-    Struct_140d85340_c* c = (Struct_140d85340_c*)self->unk30;
+    Struct_140d85340_c* c = (Struct_140d85340_c*)self->pProto;
     if (c) {
         unsigned unk10 = c->unk10;
         if ((unk10 & 0x3FFFFFF) != 0) {
@@ -95,7 +96,7 @@ extern "C" char* sub_140d85340(Struct_140d85340_a1* self, void** stringContext /
             GRefCountBaseGC_323_ReleaseInternal((char*)c);
         }
     }
-    self->unk30 = pprototype;
+    self->pProto = pprototype;
     self->unk88 = 0;
     self->unk78 = NULL;
     self->unk80 = NULL;
@@ -103,13 +104,13 @@ extern "C" char* sub_140d85340(Struct_140d85340_a1* self, void** stringContext /
     self->unk90 = NULL;
     self->unk98 = NULL;
     self->unkA8 = NULL;
-    self->unk00 = GASPrototype_GASMovieClipLoader_GASEnvironment_vftable;
-    self->unk20 = GASPrototype_GASMovieClipLoader_GASEnvironment_vftable_20;
+    self->__vftable = GASPrototype_GASMovieClipLoader_GASEnvironment_vftable;
+    self->objectInterfaceVtable = GASPrototype_GASMovieClipLoader_GASEnvironment_vftable_20;
     self->unk70 = GASPrototype_GASMovieClipLoader_GASEnvironment_vftable_70;
     GASObject_SetConstMemberRaw((char*)&self->unk70, (char*)self, (long long**)stringContext, constructor);
     *flags = 1;
-    self->unk00 = DAT_141a2e5a8;
-    self->unk20 = DAT_141a2e618;
+    self->__vftable = DAT_141a2e5a8;
+    self->objectInterfaceVtable = DAT_141a2e618;
     self->unk70 = DAT_141a2e6c0;
     GASPrototypeBase_InitFunctionMembers((unsigned long long)&self->unk70, (long long)self, (long long*)stringContext,
                                          (long long*)DAT_141a2e300, (unsigned long long)flags);

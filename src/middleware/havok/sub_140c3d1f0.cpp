@@ -5,14 +5,15 @@
 
 namespace {
 // Struct_140c3d1f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of LOCALNAMESPACE::hkNativeResource at the same offsets
 struct Struct_140c3d1f0_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
+    void* dataData;                        // 10
     int unk18;                          // 18
     int unk1C;                          // 1C
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* contents;                        // 20
+    void* contentsTypeName;                        // 28
 };
 static_assert(sizeof(Struct_140c3d1f0_a1) == 0x30, "Struct_140c3d1f0_a1 layout");
 }
@@ -23,16 +24,16 @@ extern "C" void hkNativePackfileUtils_unload(void*, int);  // 140c3cda0
 
 extern "C" void** sub_140c3d1f0(Struct_140c3d1f0_a1* self) {
     self->unk00 = hkNativeResource_vftable;
-    if (self->unk20) {
-        hkNativePackfileUtils_unload(self->unk10, self->unk18);
-        self->unk20 = 0;
-        self->unk28 = 0;
+    if (self->contents) {
+        hkNativePackfileUtils_unload(self->dataData, self->unk18);
+        self->contents = 0;
+        self->contentsTypeName = 0;
     }
     int unk1C = self->unk1C;
     self->unk18 = 0;
     if (unk1C >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->unk10, (unsigned)unk1C & 0x3fffffffu);
-    self->unk10 = 0;
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->dataData, (unsigned)unk1C & 0x3fffffffu);
+    self->dataData = 0;
     self->unk1C = 0x80000000u;
     self->unk00 = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;

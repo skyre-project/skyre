@@ -5,16 +5,17 @@
 
 namespace {
 // Struct_140c77070_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkTempDetectAllocator at the same offsets
 struct Struct_140c77070_a1 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* child;  // 30
     unsigned char _pad_38[0x10];
-    void* unk48;  // 48
+    void* callTree_allocator;  // 48
     unsigned char _pad_50[0x8];
-    void* unk58;  // 58
+    void* tracer;  // 58
     unsigned char _pad_60[0x30];
-    void* unk90;                        // 90
-    void* unk98;                        // 98
+    void* outputFunc;                        // 90
+    void* outputFuncArg;                        // 98
 };
 static_assert(sizeof(Struct_140c77070_a1) == 0xA0, "Struct_140c77070_a1 layout");
 }
@@ -24,19 +25,19 @@ extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void* DAT_14325b9b0;
 
 extern "C" void sub_140c77070(Struct_140c77070_a1* self, void* a2, void* output /* src: GUESS (medium) */, void* outputUserData /* src: GUESS (medium) */) {
-    self->unk30 = a2;
-    self->unk48 = a2;
-    self->unk90 = output;
-    self->unk98 = outputUserData;
+    self->child = a2;
+    self->callTree_allocator = a2;
+    self->outputFunc = output;
+    self->outputFuncArg = outputUserData;
     void* v = hkSingleton_hkStackTracer_s_instance;
-    self->unk58 = v;
+    self->tracer = v;
     if (!v) {
         void* r = hkStackTracer_getSharedInstance();
-        self->unk58 = r;
+        self->tracer = r;
         void* fileStream = r;
         if (hkSingleton_hkStackTracer_s_instance)
             RefCountedObject_Release(hkSingleton_hkStackTracer_s_instance);
         hkSingleton_hkStackTracer_s_instance = fileStream;
     }
-    hkReferencedObject_AddReference((char*)self->unk58);
+    hkReferencedObject_AddReference((char*)self->tracer);
 }

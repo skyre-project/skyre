@@ -3,10 +3,10 @@
 // sub_141300740(self, &DAT_141ae7024).
 
 namespace {
-// Struct_141301070_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141301070_self: a record only this function uses, as far as it is known; src: SHAPE (the class is JsonWriter, field names from there)
 struct Struct_141301070_self {
     unsigned char _pad_0[0x1020];
-    unsigned char unk1020[0x8];  // 1020  src: SHAPE (embedded object: address only)
+    unsigned char open[0x8];  // 1020  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141301070_self) == 0x1028, "Struct_141301070_self layout");
 }
@@ -25,6 +25,6 @@ extern "C" void sub_141301070(Struct_141301070_self* self) {
     Init init;
     init.a = 0;
     init.b = 0;
-    bnet_FixedVector_push_back_013c0(&self->unk1020, &init);
+    bnet_FixedVector_push_back_013c0(&self->open, &init);
     bnet_FixedString_Append_00740(self, DAT_141ae7024);
 }

@@ -16,11 +16,11 @@ static_assert(sizeof(Struct_140a54760_unk30) == 0x30, "Struct_140a54760_unk30 la
 }
 
 namespace {
-// Struct_140a54760_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140a54760_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSScript::NF_util::NativeFunctionBase, field names from there)
 struct Struct_140a54760_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x20];
-    unsigned long long unk28;           // 28
+    unsigned long long _retType;           // 28
     Struct_140a54760_unk30* unk30;      // 30
 };
 static_assert(sizeof(Struct_140a54760_self) == 0x38, "Struct_140a54760_self layout");
@@ -54,7 +54,7 @@ NativeLatentFunction3* NativeLatentFunction3::LatentNativeFunction3(const char* 
     *(volatile unsigned*)&slot = 5;
     unsigned oldTag = *tlsTag;  // src: GUESS (high) saved so the scope can restore it
     *tlsTag = 0x14;
-    self->unk28 = slot.q;
+    self->_retType = slot.q;
     slot.q = 0;
     *(volatile unsigned*)&slot = 4;
     self->unk30->unk08 = slot.q;
@@ -66,7 +66,7 @@ NativeLatentFunction3* NativeLatentFunction3::LatentNativeFunction3(const char* 
     self->unk30->unk28 = slot.q;
     *tlsTag = oldTag;
     self->unk00 = vtbl_1419aef80;
-    self->unk28 = 0;
+    self->_retType = 0;
     *(unsigned char*)&this->_isLatent = 1;
     return (NativeLatentFunction3*)self;
 }

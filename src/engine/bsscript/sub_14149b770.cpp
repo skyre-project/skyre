@@ -12,6 +12,7 @@ struct Opaque_14149b770_evt;
 
 namespace {
 // Struct_14149b770_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSTEventSource at the same offsets
 struct Struct_14149b770_self {
     unsigned char _pad_0[0x10];
     int unk10;  // 10
@@ -21,7 +22,7 @@ struct Struct_14149b770_self {
     unsigned char _pad_2C[0x4];
     unsigned char unk30[0x18];          // 30
     unsigned char unk48[0x8];           // 48
-    char unk50;                         // 50
+    char notifying;                         // 50
     unsigned char _pad_51[0x7];
 };
 static_assert(sizeof(Struct_14149b770_self) == 0x58, "Struct_14149b770_self layout");
@@ -88,8 +89,8 @@ extern "C" void sub_14149b770(Struct_14149b770_self* self, Opaque_14149b770_evt*
     Arr* rem = (Arr*)&self->unk30;  // src: GUESS (medium)
     SpinG g;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor(&g, &self->unk48);
-    char was = self->unk50;  // src: GUESS (high)
-    self->unk50 = 1;
+    char was = self->notifying;  // src: GUESS (high)
+    self->notifying = 1;
     if (!was && self->unk28) {
         unsigned n = self->unk28;  // src: GUESS (medium)
         if (n) {
@@ -132,7 +133,7 @@ extern "C" void sub_14149b770(Struct_14149b770_self* self, Opaque_14149b770_evt*
             } while (p != end);
         }
     }
-    self->unk50 = was;
+    self->notifying = was;
     if (!was && rem->size) {
         unsigned n = rem->size;  // src: GUESS (medium)
         if (n) {

@@ -30,15 +30,15 @@ struct Struct_RegisterProp_a0 {
 }
 
 namespace {
-// Struct_140d8c8e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d8c8e0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GASTextFieldProto, field names from there)
 struct Struct_140d8c8e0_a1 {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* __vftable_GASObjectInterface;  // 20
     unsigned char _pad_28[0x40];
-    unsigned long long unk68;           // 68
-    unsigned long long unk70;           // 70
-    void* unk78;                        // 78
+    unsigned long long pTextField;           // 68
+    unsigned long long pIMECompositionStringStyles;           // 70
+    void* __vftable_GASPrototypeBase;                        // 78
     unsigned long long unk80;           // 80
     unsigned long long unk88;           // 88
     unsigned char unk90;                // 90
@@ -47,7 +47,7 @@ struct Struct_140d8c8e0_a1 {
     unsigned long long unkA0;           // A0
     unsigned char unkA8;                // A8
     unsigned char _pad_A9[0x7];
-    unsigned long long unkB0;  // B0
+    unsigned long long pInterfaces;  // B0
 };
 static_assert(sizeof(Struct_140d8c8e0_a1) == 0xB8, "Struct_140d8c8e0_a1 layout");
 }
@@ -104,30 +104,30 @@ extern "C" char* sub_140d8c8e0(Struct_140d8c8e0_a1* self, long long* stringConte
     char styleStorage[96];
 
     GASObject_ctor_10ff0((Obj*)self, (void**)stringContext);
-    self->unk00 = vtbl_141a2f730;
-    self->unk20 = vtbl_141a2f778;
-    self->unk68 = 0;
-    self->unk70 = 0;
-    GASObject_Set_proto(&self->unk20, stringContext, prototype);
+    self->__vftable = vtbl_141a2f730;
+    self->__vftable_GASObjectInterface = vtbl_141a2f778;
+    self->pTextField = 0;
+    self->pIMECompositionStringStyles = 0;
+    GASObject_Set_proto(&self->__vftable_GASObjectInterface, stringContext, prototype);
     self->unk90 = 0;
     self->unk80 = 0;
     self->unk88 = 0;
     self->unkA8 = 0;
     self->unk98 = 0;
     self->unkA0 = 0;
-    self->unkB0 = 0;
-    self->unk00 = vtbl_141a2f820;
-    self->unk20 = vtbl_141a2f868;
-    self->unk78 = vtbl_141a2f910;
-    GASObject_SetConstMemberRaw((char*)&self->unk78, (char*)self, (long long**)stringContext, constructor);
-    self->unk00 = vtbl_141a2f918;
-    long long pobj = self ? (long long)&self->unk20 : 0;
-    self->unk20 = vtbl_141a2f960;
-    self->unk78 = vtbl_141a2fa08;
+    self->pInterfaces = 0;
+    self->__vftable = vtbl_141a2f820;
+    self->__vftable_GASObjectInterface = vtbl_141a2f868;
+    self->__vftable_GASPrototypeBase = vtbl_141a2f910;
+    GASObject_SetConstMemberRaw((char*)&self->__vftable_GASPrototypeBase, (char*)self, (long long**)stringContext, constructor);
+    self->__vftable = vtbl_141a2f918;
+    long long pobj = self ? (long long)&self->__vftable_GASObjectInterface : 0;
+    self->__vftable_GASObjectInterface = vtbl_141a2f960;
+    self->__vftable_GASPrototypeBase = vtbl_141a2fa08;
     GASAsBroadcaster_InitializeProto(stringContext, pobj);
 
     flags = 1;
-    GASPrototypeBase_InitFunctionMembers((unsigned long long)&self->unk78, (long long)self, stringContext, (long long*)DAT_141a2edf0, (unsigned long long)&flags);
+    GASPrototypeBase_InitFunctionMembers((unsigned long long)&self->__vftable_GASPrototypeBase, (long long)self, stringContext, (long long*)DAT_141a2edf0, (unsigned long long)&flags);
 
     RegisterProp((char*)self, stringContext, "scroll", 6, 0xA, flags, v75, buffer);
     RegisterProp((char*)self, stringContext, "hscroll", 7, 0xA, flags, v75, buffer);
@@ -162,7 +162,7 @@ extern "C" char* sub_140d8c8e0(Struct_140d8c8e0_a1* self, long long* stringConte
     RegisterProp((char*)self, stringContext, "wordWrap", 8, 0xA, flags, v75, buffer);
 
     flags = 1;
-    GASPrototypeBase_InitFunctionMembers((unsigned long long)&self->unk78, (long long)self, stringContext, (long long*)DAT_141a2ee80, (unsigned long long)&flags);
+    GASPrototypeBase_InitFunctionMembers((unsigned long long)&self->__vftable_GASPrototypeBase, (long long)self, stringContext, (long long*)DAT_141a2ee80, (unsigned long long)&flags);
 
     char* imeStyles = sub_140e51d40(styleStorage);
     GASTextFieldObject_SetIMECompositionStringStyles((char*)self, imeStyles);

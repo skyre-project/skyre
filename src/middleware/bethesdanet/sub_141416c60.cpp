@@ -14,13 +14,14 @@ struct Struct_141416c60_json {
 static_assert(sizeof(Struct_141416c60_json) == 0x18, "Struct_141416c60_json layout");
 
 // Struct_141416c60_response: the response fields this function reads; src: SHAPE (unk<offset>)
+// field names: those of HttpResponse at the same offsets
 struct Struct_141416c60_response {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int status;                 // 0C
+    unsigned int code;                 // 10
 };
-static_assert(offsetof(Struct_141416c60_response, unk0C) == 0xC, "unk0C");
-static_assert(offsetof(Struct_141416c60_response, unk10) == 0x10, "unk10");
+static_assert(offsetof(Struct_141416c60_response, status) == 0xC, "unk0C");
+static_assert(offsetof(Struct_141416c60_response, code) == 0x10, "unk10");
 
 // Struct_141416c60_text: a fixed 0x200-character text as sub_14128baf0 appends to; src: SHAPE (unk<offset>)
 struct Struct_141416c60_text {
@@ -129,8 +130,8 @@ extern "C" void sub_141416c60(Struct_141416c60_self* self /* src: GUESS (high) *
     }
 
     alignas(16) Struct_141416c60_error error;
-    error.unk00 = response->unk0C;
-    error.unk04 = response->unk10;
+    error.unk00 = response->status;
+    error.unk04 = response->code;
     ClearText(error.message);
     FixedString_Append_8baf0(&error.message, buffer.text, buffer.length);
     ClearText(error.unk218);
@@ -145,6 +146,6 @@ extern "C" void sub_141416c60(Struct_141416c60_self* self /* src: GUESS (high) *
     FixedString_Append_8baf0(&state->error.unk218, error.unk218.text, error.unk218.length);
 
     void** vtbl = self->vtbl;
-    void* made = ((MakeErrorFn)vtbl[5])(self, response->unk0C, response->unk10);
+    void* made = ((MakeErrorFn)vtbl[5])(self, response->status, response->code);
     ((ReportErrorFn)vtbl[6])(self, made);
 }

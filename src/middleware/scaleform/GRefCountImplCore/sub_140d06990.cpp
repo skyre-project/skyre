@@ -5,13 +5,13 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140d06990_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140d06990_self_2: the part of an object this function uses; src: SHAPE (a view, the class is GFxResourceLib, field names from there)
 struct Struct_140d06990_self_2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int RefCount;  // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* pWeakLib;                        // 10
+    void* PinSet;                        // 18
 };
 static_assert(sizeof(Struct_140d06990_self_2) == 0x20, "Struct_140d06990_self_2 layout");
 }
@@ -53,9 +53,9 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void* sub_140d06990(Struct_140d06990_self_2* self, bool a2) {
     *(void* volatile*)self = GRefCountImplCore_vftable;
-    self->unk08 = 1;
+    self->RefCount = 1;
     *(void**)self = GFxResourceLib_vftable;
-    self->unk18 = 0;
+    self->PinSet = 0;
     ((char*)self)[0x20] = a2;
     GMemoryHeap* mm = GMemory_pGlobalHeap;
     Struct_140d06990_v4* v4 = (Struct_140d06990_v4*)mm->vtbl->Alloc_A(mm, 0x50, 0);
@@ -87,9 +87,9 @@ extern "C" void* sub_140d06990(Struct_140d06990_self_2* self, bool a2) {
         if (old)
             (*(void (**)(void*))(*(char**)old + 0x40))(old);
         v4->unk48 = img;
-        self->unk10 = v4;
+        self->pWeakLib = v4;
     } else {
-        self->unk10 = 0;
+        self->pWeakLib = 0;
     }
     return self;
 }

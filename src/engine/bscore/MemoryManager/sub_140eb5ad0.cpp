@@ -23,16 +23,16 @@ static_assert(sizeof(Struct_140eb5ad0_addr) == 0x10, "Struct_140eb5ad0_addr layo
 }
 
 namespace {
-// Struct_140eb5ad0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140eb5ad0_entry: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of Archive, field names from there)
 struct Struct_140eb5ad0_entry {
     unsigned char _pad_0[0x180];
-    Struct_140eb5ad0_unk180* unk180;    // 180
+    Struct_140eb5ad0_unk180* __vftable_NiRefObject_;    // 180
     unsigned char unk188[0x18];         // 188  src: SHAPE (embedded object: address only)
-    unsigned int unk1A0;                // 1A0
+    unsigned int directories;                // 1A0
     unsigned char _pad_1A4[0x14];
-    void* unk1B8;  // 1B8
+    void* directoryEntries;  // 1B8
     unsigned char _pad_1C0[0x20];
-    unsigned char unk1E0[0x8];  // 1E0  src: SHAPE (embedded object: address only)
+    unsigned char archiveCriticalSection[0x8];  // 1E0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140eb5ad0_entry) == 0x1E8, "Struct_140eb5ad0_entry layout");
 }
@@ -59,11 +59,11 @@ extern "C" bool sub_140eb5ad0(int tableIndex /* src: GUESS (low) */, Struct_140e
     Struct_140eb5ad0_entry* entry = (Struct_140eb5ad0_entry*)*(char**)(g_ArchiveManager_OpenMasterArchives_b4740_pBSArchiveFile + tableSlot * 8);  // src: GUESS (medium)
     if (entry) {
         _InterlockedIncrement((volatile long*)&entry->unk188);
-        CSGuard g((char*)&entry->unk1E0);
+        CSGuard g((char*)&entry->archiveCriticalSection);
         unsigned long long recIndex = 0;  // src: GUESS (medium)
-        unsigned int recCount = entry->unk1A0;  // src: GUESS (medium)
+        unsigned int recCount = entry->directories;  // src: GUESS (medium)
         if (recCount) {
-            char* records = (char*)entry->unk1B8;  // src: GUESS (medium)
+            char* records = (char*)entry->directoryEntries;  // src: GUESS (medium)
             bool inRange = false;  // src: GUESS (medium)
             for (;;) {
                 unsigned long long recBase = *(unsigned long long*)(records + 0x18 * recIndex + 0x10);  // src: GUESS (medium)
@@ -85,6 +85,6 @@ extern "C" bool sub_140eb5ad0(int tableIndex /* src: GUESS (low) */, Struct_140e
         }
     }
     if (entry && _InterlockedExchangeAdd((volatile long*)&entry->unk188, -1) == 1)
-        ((NiRefObject*)&entry->unk180)->DeleteThis();
+        ((NiRefObject*)&entry->__vftable_NiRefObject_)->DeleteThis();
     return found;  // src: GUESS (low)
 }

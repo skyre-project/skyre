@@ -6,10 +6,10 @@
 #include <stddef.h>
 
 namespace {
-// Struct_140d88200_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d88200_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GASLoadVarsObject, field names from there)
 struct Struct_140d88200_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char __vftable_GASObjectInterface[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d88200_a1) == 0x28, "Struct_140d88200_a1 layout");
 }
@@ -84,7 +84,7 @@ extern "C" char* sub_140d88200(Struct_140d88200_a1* self, GASEnvironment* enviro
     int firstArgBottomIndex = (int)(((long long)(void*)environment->Stack - (long long)(int64_t)environment->Stack_pPageStart) >> 5) + (environment->Stack_Pages_Size << 5) - 0x20;
     Struct_140d88200_v13* constStringNode = (Struct_140d88200_v13*)GASStringManager_CreateConstStringNode(((Struct_140d88200_unkF0*)(void*)environment->StringContext_pContext)->unk4F8, "onData", 6, 0);
     ++constStringNode->unk10;
-    char* p = self ? (char*)&self->unk20 : 0;
+    char* p = self ? (char*)&self->__vftable_GASObjectInterface : 0;
     GASAsBroadcaster_BroadcastMessage((char*)environment, p, &constStringNode, 1, firstArgBottomIndex);
     Struct_140d88200_v10* v10 = (Struct_140d88200_v10*)constStringNode;
     if (--v10->unk10 == 0)

@@ -9,9 +9,10 @@
 
 namespace {
 // Struct_140dbca00_param_1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GMsgFormat at the same offsets
 struct Struct_140dbca00_param_1 {
     unsigned char _pad_0[0x9];
-    char unk09;  // 09
+    char FirstArgNum;  // 09
     unsigned char _pad_A[0x1D6];
     void* unk1E0;  // 1E0
     unsigned char _pad_1E8[0x200];
@@ -27,7 +28,7 @@ extern "C" char* DAT_143275ae0;  // default allocator object pointer
 
 extern "C" void sub_140dbca00(Struct_140dbca00_param_1* self, unsigned long long* v /* name src: FO4_PDB */) {
     if (!GMsgFormat_NextFormatter(self)) {
-        self->unk09 = self->unk09 + 1;
+        self->FirstArgNum = self->FirstArgNum + 1;
         return;
     }
 
@@ -57,5 +58,5 @@ extern "C" void sub_140dbca00(Struct_140dbca00_param_1* self, unsigned long long
         more = GMsgFormat_NextFormatter(self);
     } while (more);
 
-    self->unk09 = self->unk09 + 1;
+    self->FirstArgNum = self->FirstArgNum + 1;
 }

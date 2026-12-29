@@ -62,10 +62,10 @@ static_assert(sizeof(Struct_140af71c0_clone) == 0x100, "Struct_140af71c0_clone l
 }
 
 namespace {
-// Struct_140af71c0_graph: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140af71c0_graph: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkbBehaviorGraph, field names from there)
 struct Struct_140af71c0_graph {
     unsigned char _pad_0[0xB0];
-    char* unkB0;  // B0
+    char* globalTransitionData;  // B0
 };
 static_assert(sizeof(Struct_140af71c0_graph) == 0xB8, "Struct_140af71c0_graph layout");
 }
@@ -126,7 +126,7 @@ __forceinline int findState(void* sm, int id) {
 __forceinline Transition* lookup(char* sm, char* graph, short state, short idx, short smId) {
     TransArray* arr;
     if (state == -1) {
-        char* owner = smId == -1 ? sm : hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(((Struct_140af71c0_graph*)graph)->unkB0 + 0x50, smId, 0);
+        char* owner = smId == -1 ? sm : hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(((Struct_140af71c0_graph*)graph)->globalTransitionData + 0x50, smId, 0);
         arr = *(TransArray**)&((Struct_lookup_owner*)owner)->unkA0;
     } else {
         arr = *(TransArray**)&((Struct_lookup_state*)(((char**)((hkbStateMachine*)sm)->states.data)[state]))->unk50;
@@ -144,7 +144,7 @@ extern "C" void sub_140af71c0(hkbStateMachine* self, Struct_140c40020* ctx, Ref*
             sm = (Struct_140af71c0_sm*)self;
             startId = findState(self, ref->toStateId);
         } else {
-            sm = (Struct_140af71c0_sm*)hkbBehaviorGraph_getNodeClone_ce3b0(graph, hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(graph->unkB0 + 0x50, ref->smId, 0));
+            sm = (Struct_140af71c0_sm*)hkbBehaviorGraph_getNodeClone_ce3b0(graph, hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(graph->globalTransitionData + 0x50, ref->smId, 0));
             startId = sm->unkFC;
         }
         void* n = hkbStateMachine_getNestedStateMachineTemplate(sm, graph, startId);

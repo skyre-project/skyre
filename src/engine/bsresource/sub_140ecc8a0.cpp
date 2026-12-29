@@ -16,10 +16,10 @@ static_assert(sizeof(Struct_140ecc8a0_self_2) == 0x50, "Struct_140ecc8a0_self_2 
 }
 
 namespace {
-// Struct_140ecc8a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140ecc8a0_self: the part of an object this function uses; src: SHAPE (a view, the class is taken to be BSTEventSource (confidence: medium), field names from there)
 struct Struct_140ecc8a0_self {
     unsigned char _pad_0[0x50];
-    char unk50;  // 50
+    char notifying;  // 50
 };
 static_assert(sizeof(Struct_140ecc8a0_self) == 0x51, "Struct_140ecc8a0_self layout");
 }
@@ -76,7 +76,7 @@ extern "C" void sub_140ecc8a0(Struct_140ecc8a0_self* self, BSTEventSink* sink /*
     if (!sink) return;
     BSTEventSink* sinkValue = sink;  // src: GUESS (medium) (stack copy passed by address to Push)
     LockGuard guard((char*)((Struct_140ecc8a0_self_2*)self)->unk48);  // src: GUESS (medium) (RAII lock over the listener set)
-    if (self->unk50) {
+    if (self->notifying) {
         Arr* pendingAdd = (Arr*)((Struct_140ecc8a0_self_2*)self)->unk18;  // src: GUESS (medium) (pending-add list used while iterating)
         if (Find(pendingAdd, sink) == 0xFFFFFFFFu) BSTArray_Push_ca890(pendingAdd, &sinkValue);
     } else {

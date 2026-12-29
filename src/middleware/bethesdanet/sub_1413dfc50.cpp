@@ -4,12 +4,12 @@
 #include <stdint.h>
 
 namespace {
-// Struct_1413dfc50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1413dfc50_self: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be HttpResponse (confidence: medium), field names from there)
 struct Struct_1413dfc50_self {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    int unk10;                          // 10
+    unsigned int status;                 // 0C
+    int code;                          // 10
     int unk14;                          // 14
     unsigned char _pad_18[0x8];
     void* unk20;                        // 20
@@ -22,7 +22,7 @@ struct Struct_1413dfc50_self {
     unsigned char _pad_248[0x400];
     unsigned char unk648[0x17E0];       // 648  src: SHAPE (embedded object: address only)
     void* unk1E28;                      // 1E28
-    void* unk1E30;                      // 1E30
+    void* context;                      // 1E30
 };
 static_assert(sizeof(Struct_1413dfc50_self) == 0x1E38, "Struct_1413dfc50_self layout");
 }
@@ -35,7 +35,7 @@ extern "C" long long bnet_HttpResponse_GetCode(char* a1);  // 1413e17e0
 extern "C" void* sub_1413dfc50(Struct_1413dfc50_self* self, void* vt, unsigned int a3, void* a4, void* a5, void* a6, void* a7) {
     self->unk00 = vt;
     self->unk08 = 5;
-    self->unk0C = a3;
+    self->status = a3;
     self->unk14 = -1;
     self->unk20 = 0;
     self->unk28 = 0;
@@ -45,9 +45,9 @@ extern "C" void* sub_1413dfc50(Struct_1413dfc50_self* self, void* vt, unsigned i
     self->unk240 = 0;
     bnet_JsonDocument_ctor(&self->unk648, a5, a6, a7);
     self->unk1E28 = a5;
-    self->unk1E30 = a6;
+    self->context = a6;
     bnet_HttpResponse_SetStatusClass(self, a3);
     bnet_HttpResponse_ParseHeaders(self, a4);
-    self->unk10 = bnet_HttpResponse_GetCode((char*)self);
+    self->code = bnet_HttpResponse_GetCode((char*)self);
     return self;
 }

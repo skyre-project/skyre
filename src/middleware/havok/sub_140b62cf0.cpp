@@ -6,13 +6,14 @@
 
 namespace {
 // Struct_140b62cf0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkpHingeConstraintData at the same offsets
 struct Struct_140b62cf0_a1 {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned long long unk10;  // 10
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char atoms[0x10];          // 20  src: SHAPE (embedded object: address only)
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0xC];
     float unk40;                        // 40
@@ -35,7 +36,7 @@ struct Struct_140b62cf0_a1 {
     unsigned char _pad_9C[0x4];
     float unkA0;  // A0
     unsigned char _pad_A4[0x1E];
-    unsigned char unkC2;  // C2
+    unsigned char atoms_2dAng_freeRotationAxis;  // C2
     unsigned char _pad_C3[0x5];
 };
 static_assert(sizeof(Struct_140b62cf0_a1) == 0xC8, "Struct_140b62cf0_a1 layout");
@@ -48,7 +49,7 @@ extern "C" void* sub_140b62cf0(Struct_140b62cf0_a1* a1) {
     a1->unk08 = 0x1FFFF;
     a1->unk00 = hkpHingeConstraintData_vftable;
     a1->unk10 = 0;
-    hkpHingeConstraintData_Atoms_ctor(&a1->unk20);
+    hkpHingeConstraintData_Atoms_ctor(&a1->atoms);
     _mm_store_ps((float*)&a1->unk30, _mm_setzero_ps());
     _mm_store_ps(&a1->unk40, _mm_setzero_ps());
     _mm_store_ps(&a1->unk50, _mm_setzero_ps());
@@ -63,6 +64,6 @@ extern "C" void* sub_140b62cf0(Struct_140b62cf0_a1* a1) {
     a1->unk84 = 0x3F800000;
     a1->unk98 = 0x3F800000;
     _mm_store_ps(&a1->unkA0, _mm_setzero_ps());
-    a1->unkC2 = 0;
+    a1->atoms_2dAng_freeRotationAxis = 0;
     return a1;
 }

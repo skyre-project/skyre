@@ -11,13 +11,13 @@ struct Struct_140b3f7b0_a0 {
 }
 
 namespace {
-// Struct_140b3f7b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140b3f7b0_self: a record only this function uses, as far as it is known; src: SHAPE (the class is hkpCompressedSampledHeightFieldShape, field names from there)
 struct Struct_140b3f7b0_self {
     unsigned char _pad_0[0x20];
     int unk20;  // 20
     unsigned char _pad_24[0x60];
-    float unk84;                        // 84
-    float unk88;                        // 88
+    float offset;                        // 84
+    float scale;                        // 88
 };
 static_assert(sizeof(Struct_140b3f7b0_self) == 0x8C, "Struct_140b3f7b0_self layout");
 }
@@ -26,5 +26,5 @@ extern "C" float sub_140b3f7b0(const Struct_140b3f7b0_self* self, int x, int y) 
     int stride = self->unk20;
     const uint16_t* data = *(const uint16_t**)&((Struct_140b3f7b0_a0*)self)->unk70;
     uint16_t val = data[y * stride + x];
-    return (float)val * self->unk88 + self->unk84;
+    return (float)val * self->scale + self->offset;
 }

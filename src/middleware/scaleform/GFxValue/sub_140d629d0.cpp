@@ -21,6 +21,7 @@ struct MovieRoot {  // GFxMovieRoot
     void** vtbl;  // 00
     __forceinline void* GetMovieHeap() { return ((void* (*)(MovieRoot*))vtbl[0x3D])(this); }
 };
+// field names: those of GFxSprite at the same offsets
 struct Sprite {  // GFxSprite
     char unk000[0x24];                  // 000
     int depth;                          // 024
@@ -29,7 +30,7 @@ struct Sprite {  // GFxSprite
     char unk098[0x78];                  // 098
     TimelineDef* def;                   // 110
     MovieRoot* root;                    // 118
-    char unk120[8];                     // 120
+    char pScale9Grid[8];                     // 120
     char displayList[0x20];             // 128  GFxDisplayList
     int playState;                      // 148
     unsigned currentFrame;              // 14C

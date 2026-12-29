@@ -15,13 +15,13 @@ static_assert(sizeof(Struct_141009b00_self_2) == 0x20, "Struct_141009b00_self_2 
 }
 
 namespace {
-// Struct_141009b00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141009b00_self: a record only this function uses, as far as it is known; src: SHAPE (the class is BSGraphics::Renderer, field names from there)
 struct Struct_141009b00_self {
     unsigned char _pad_0[0x30];
-    unsigned char unk30;  // 30
+    unsigned char appFullScreen;  // 30
     unsigned char _pad_31[0x27];
     unsigned char unk58[0x18];          // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    unsigned char swapChain[0x8];           // 70  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141009b00_self) == 0x78, "Struct_141009b00_self layout");
 }
@@ -80,8 +80,8 @@ extern "C" unsigned int sub_141009b00(Struct_141009b00_self* self /* src: GUESS 
     RECT rect;  // src: GUESS (medium)
     GetClientRect(hwnd, &rect);
 
-    void** slot = (void**)&self->unk70;  // src: GUESS (medium)
-    BOOL windowed = (self->unk30 == 0);  // src: GUESS (medium)
+    void** slot = (void**)&self->swapChain;  // src: GUESS (medium)
+    BOOL windowed = (self->appFullScreen == 0);  // src: GUESS (medium)
     unsigned int idx = 0;  // src: GUESS (medium)
 
     desc.Width = rect.right;
@@ -99,7 +99,7 @@ extern "C" unsigned int sub_141009b00(Struct_141009b00_self* self /* src: GUESS 
     while (true) {
         if (*slot == nullptr) {
             int hr = (*(int (**)(void*, void*, void*, void*))(*(char**)context + 0x50))(
-                context, BSGraphics_pDevice, &desc, (char*)&self->unk70 + (uint64_t)idx * 0x50);  // src: GUESS (medium)
+                context, BSGraphics_pDevice, &desc, (char*)&self->swapChain + (uint64_t)idx * 0x50);  // src: GUESS (medium)
             if (hr >= 0) {
                 *(HWND*)((char*)self + (uint64_t)idx * 0x50 + 0x58) = *windowHandle;
                 GetWindowRect(*windowHandle, &rect);

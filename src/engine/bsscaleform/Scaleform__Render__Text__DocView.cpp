@@ -153,9 +153,10 @@ static_assert(sizeof(Struct_140e48ee0_child) == 0xB0, "Struct_140e48ee0_child la
 }
 namespace {
 // Struct_140e48ee0_entryArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxTextLineBuffer at the same offsets
 struct Struct_140e48ee0_entryArray {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long Lines;           // 00
+    unsigned long long Lines_Size;           // 08
 };
 static_assert(sizeof(Struct_140e48ee0_entryArray) == 0x10, "Struct_140e48ee0_entryArray layout");
 }
@@ -1246,8 +1247,8 @@ char Scaleform__Render__Text__DocView::CreateVisibleTextLayout(Struct_140e48ee0*
         }
 
         uint64_t resultIndex;  // src: GUESS (low)
-        if (entryArray && index < entryArray->unk08 && (int32_t)index >= 0) {
-            uint32_t* entry = ((uint32_t**)entryArray->unk00)[index];  // src: GUESS (medium)
+        if (entryArray && index < entryArray->Lines_Size && (int32_t)index >= 0) {
+            uint32_t* entry = ((uint32_t**)entryArray->Lines)[index];  // src: GUESS (medium)
             uint32_t entryValue = entry[2];  // src: GUESS (medium)
             if ((uint8_t)(entry[0] >> 31)) {
                 entryValue &= 0xFFFFFFu;

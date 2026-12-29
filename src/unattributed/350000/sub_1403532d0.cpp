@@ -13,12 +13,12 @@
 struct TESObjectREFR;
 
 namespace {
-// Struct_1403532d0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1403532d0_item: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of Script, field names from there)
 struct Struct_1403532d0_item {
     unsigned char _pad_0[0x10];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0xC];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char header[0x8];           // 20  src: SHAPE (embedded object: address only)
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1403532d0_item) == 0x30, "Struct_1403532d0_item layout");
@@ -56,7 +56,7 @@ extern "C" char sub_1403532d0(SCRIPT_PARAMETER* self /* src: GUESS (low) (unused
                     // refcount release; on last release, drop the held object
                     unsigned newRefCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&item->unk28, -1) - 1;  // src: GUESS (medium) (value after atomic decrement)
                     if ((newRefCount & 0x3FF) == 0) {
-                        char* releaseTarget = (char*)&item->unk20;  // src: GUESS (low) (embedded object with a release vfunc at +8)
+                        char* releaseTarget = (char*)&item->header;  // src: GUESS (low) (embedded object with a release vfunc at +8)
                         ((NiRefObject*)releaseTarget)->DeleteThis();
                     }
                 }

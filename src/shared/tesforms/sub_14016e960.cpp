@@ -6,10 +6,10 @@ struct BSExtraData;
 struct BaseExtraList;
 
 namespace {
-// Struct_14016e960_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14016e960_self: a record only this function uses, as far as it is known; src: SHAPE (the class is ExtraDataList, field names from there)
 struct Struct_14016e960_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14016e960_self) == 0x20, "Struct_14016e960_self layout");
 }
@@ -29,9 +29,9 @@ struct AutoLock {
 }  // namespace
 
 extern "C" void sub_14016e960(Struct_14016e960_self* self) {
-    AutoLock outerLock((char*)&self->unk18);  // src: GUESS (medium)
+    AutoLock outerLock((char*)&self->_lock);  // src: GUESS (medium)
     BSExtraData* extraNode = BaseExtraList_GetExtraByType(self, 0x1c);  // src: GUESS (medium)
     // second acquisition of the same lock (recursive); kept as-is
-    AutoLock innerLock((char*)&self->unk18);  // src: GUESS (medium)
+    AutoLock innerLock((char*)&self->_lock);  // src: GUESS (medium)
     BaseExtraList_Remove((BaseExtraList*)self, extraNode, true);
 }

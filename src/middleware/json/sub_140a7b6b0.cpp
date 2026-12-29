@@ -3,32 +3,33 @@
 
 namespace {
 // Struct_140a7b6b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of Reader at the same offsets
 struct Struct_140a7b6b0_a1 {
     void* unk00;                        // 00
     void* unk08;                        // 08
     void* unk10;                        // 10
     void* unk18;                        // 18
     void* unk20;                        // 20
-    void* unk28;                        // 28
-    void* unk30;                        // 30
-    void* unk38;                        // 38
-    void* unk40;                        // 40
-    void* unk48;                        // 48
+    void* errors_proxy;                        // 28
+    void* errors_map;                        // 30
+    void* errors_mapSize;                        // 38
+    void* errors_offset;                        // 40
+    void* errors_size;                        // 48
     unsigned char unk50;                // 50
     unsigned char _pad_51[0xF];
     void* unk60;                        // 60
     unsigned long long unk68;           // 68
-    void* unk70;                        // 70
-    void* unk78;                        // 78
-    void* unk80;                        // 80
-    void* unk88;                        // 88
-    void* unk90;                        // 90
+    void* begin;                        // 70
+    void* end;                        // 78
+    void* current;                        // 80
+    void* lastValueEnd;                        // 88
+    void* lastValue;                        // 90
     unsigned char unk98;                // 98
     unsigned char _pad_99[0xF];
     void* unkA8;                        // A8
     unsigned long long unkB0;           // B0
-    unsigned int unkB8;                 // B8
-    unsigned char unkBC;                // BC
+    unsigned int features;                 // B8
+    unsigned char collectComments;                // BC
     unsigned char _pad_BD[0x3];
 };
 static_assert(sizeof(Struct_140a7b6b0_a1) == 0xC0, "Struct_140a7b6b0_a1 layout");
@@ -65,29 +66,29 @@ extern "C" char* sub_140a7b6b0(Struct_140a7b6b0_a1* self) {
         memory->unk00 = 0;
         memory->unk08 = 0;
         *(void**)self->unk00 = self;
-        self->unk28 = 0;
-        self->unk30 = 0;
-        self->unk38 = 0;
-        self->unk40 = 0;
-        self->unk48 = 0;
+        self->errors_proxy = 0;
+        self->errors_map = 0;
+        self->errors_mapSize = 0;
+        self->errors_offset = 0;
+        self->errors_size = 0;
         Struct_140a7b6b0_v3* unk28 = (Struct_140a7b6b0_v3*)MemoryManager_Allocate_0b9f0(0x10);
-        self->unk28 = unk28;
+        self->errors_proxy = unk28;
         unk28->unk00 = 0;
         unk28->unk08 = 0;
-        *(void**)self->unk28 = &self->unk28;
+        *(void**)self->errors_proxy = &self->errors_proxy;
         self->unk60 = 0;
         self->unk68 = 0xF;
         self->unk50 = 0;
-        self->unk70 = 0;
-        self->unk78 = 0;
-        self->unk80 = 0;
-        self->unk88 = 0;
-        self->unk90 = 0;
+        self->begin = 0;
+        self->end = 0;
+        self->current = 0;
+        self->lastValueEnd = 0;
+        self->lastValue = 0;
         self->unkA8 = 0;
         self->unkB0 = 0xF;
         self->unk98 = 0;
-        self->unkB8 = 1;
-        self->unkBC = 0;
+        self->features = 1;
+        self->collectComments = 0;
         return (char*)self;
     } catch (...) {
         throw;

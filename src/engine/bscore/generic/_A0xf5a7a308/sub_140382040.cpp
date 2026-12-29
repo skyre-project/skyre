@@ -30,11 +30,11 @@
 struct BSScript__ObjectTypeInfo;
 
 namespace {
-// Struct_140382040_typeInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140382040_typeInfo: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSScript::ObjectTypeInfo, field names from there)
 struct Struct_140382040_typeInfo {
-    long unk00;  // 00
+    long _refCount;  // 00
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* name;  // 08
 };
 static_assert(sizeof(Struct_140382040_typeInfo) == 0x10, "Struct_140382040_typeInfo layout");
 }
@@ -81,8 +81,8 @@ struct Variable {
 extern "C" long long sub_140382040(_A0xf5a7a308__PrintPapyrusObjectsToConsole* visitor /* src: GUESS (medium) */, BSScript__Object* scriptObj /* src: GUESS (medium) */) {
     volatile Struct_140382040_typeInfo* typeInfo = (Struct_140382040_typeInfo*)*(volatile long**)&scriptObj->type;  // src: GUESS (medium)
     if (typeInfo) {
-        _InterlockedIncrement(&typeInfo->unk00);
-        ConsoleLog_PrintLine(g_pConsoleLog, "%s:", (const char*)typeInfo->unk08);
+        _InterlockedIncrement(&typeInfo->_refCount);
+        ConsoleLog_PrintLine(g_pConsoleLog, "%s:", (const char*)typeInfo->name);
         ConsoleLog_PrintLine(g_pConsoleLog, "\tScript state = \"%s\"", (const char*)scriptObj->currentState.data);
 
         NameArray names;  // src: GUESS (medium)
@@ -175,7 +175,7 @@ extern "C" long long sub_140382040(_A0xf5a7a308__PrintPapyrusObjectsToConsole* v
         BSTArray_Destroy_83810(&names);
 
         // last reference released: destroy the type info
-        if (_InterlockedExchangeAdd(&typeInfo->unk00, -1) == 1) {
+        if (_InterlockedExchangeAdd(&typeInfo->_refCount, -1) == 1) {
             BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)typeInfo);
             operator_delete_sized((void*)typeInfo, 0x38);
         }

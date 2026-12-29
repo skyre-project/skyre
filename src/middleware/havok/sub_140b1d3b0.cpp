@@ -7,10 +7,11 @@
 
 namespace {
 // Struct_140b1d3b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkArray at the same offsets
 struct Struct_140b1d3b0_a1 {
-    long long unk00;                    // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    long long data;                    // 00
+    int size;                          // 08
+    int capacityAndFlags;                          // 0C
 };
 static_assert(sizeof(Struct_140b1d3b0_a1) == 0x10, "Struct_140b1d3b0_a1 layout");
 }
@@ -21,24 +22,24 @@ extern "C" char DAT_1420bce08[];
 extern "C" unsigned long DAT_14325a844;
 
 extern "C" long long* sub_140b1d3b0(Struct_140b1d3b0_a1* self, char flags) {
-    int remaining = self->unk08 - 1;
+    int remaining = self->size - 1;
     if (remaining >= 0) {
-        char* cursor = (char*)&((unsigned long long*)self->unk00)[remaining];
+        char* cursor = (char*)&((unsigned long long*)self->data)[remaining];
         do {
             hkStringPtr_dtor(cursor);
             cursor -= 8;
             --remaining;
         } while (remaining >= 0);
     }
-    int unk0C = self->unk0C;
-    self->unk08 = 0;
+    int unk0C = self->capacityAndFlags;
+    self->size = 0;
     if (unk0C >= 0) {
         char* obj = hkContainerHeapAllocator_s_alloc;
         void** vt = *(void***)obj;
-        ((void (*)(void*, void*, unsigned))vt[4])(obj, (void*)self->unk00, (unsigned)(unk0C & 0x3fffffff) << 3);
+        ((void (*)(void*, void*, unsigned))vt[4])(obj, (void*)self->data, (unsigned)(unk0C & 0x3fffffff) << 3);
     }
-    self->unk00 = 0;
-    self->unk0C = 0x80000000u;
+    self->data = 0;
+    self->capacityAndFlags = 0x80000000u;
     if (flags & 1) {
         if (!(flags & 4)) {
             hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

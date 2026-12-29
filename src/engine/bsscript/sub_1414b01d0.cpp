@@ -30,28 +30,29 @@ static_assert(sizeof(Struct_1414b01d0_self_unk98) == 0x10, "Struct_1414b01d0_sel
 
 namespace {
 // Struct_1414b01d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSScript::Internal::VirtualMachine at the same offsets
 struct Struct_1414b01d0_self {
     unsigned char _pad_0[0x18];
     Struct_1414b01d0_unk18* unk18;  // 18
     unsigned char _pad_20[0x78];
-    Struct_1414b01d0_self_unk98* unk98;  // 98
+    Struct_1414b01d0_self_unk98* objectBindPolicy;  // 98
     unsigned char _pad_A0[0x30];
     long long unkD0;  // D0
     unsigned char _pad_D8[0x81A5];
-    unsigned char unk827D;  // 827D
+    unsigned char initialized;  // 827D
     unsigned char _pad_827E[0x2];
 };
 static_assert(sizeof(Struct_1414b01d0_self) == 0x8280, "Struct_1414b01d0_self layout");
 }
 extern "C" long long sub_1414b01d0(Struct_1414b01d0_self* self /* src: GUESS (high) */) {
     Struct_1414b01d0_pendingState* pendingState = 0;  // src: GUESS (low)
-    if (self->unk827D) {
+    if (self->initialized) {
         (*(void (**)(void*))(self->unk18)->unk38)(&self->unk18);
-        self->unk98->unk08 = 0;
-        pendingState = (Struct_1414b01d0_pendingState*)self->unk98;
+        self->objectBindPolicy->unk08 = 0;
+        pendingState = (Struct_1414b01d0_pendingState*)self->objectBindPolicy;
         pendingState->unk10 = 0;
         self->unkD0 = 0;
-        self->unk827D = 0;
+        self->initialized = 0;
     }
     return (long long)pendingState;  // src: GUESS (low)
 }

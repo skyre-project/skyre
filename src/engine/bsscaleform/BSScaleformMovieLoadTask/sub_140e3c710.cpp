@@ -4,11 +4,11 @@
 #include "skd_ints.h"
 
 namespace {
-// Struct_140e3c710_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140e3c710_self: the part of an object this function uses; src: SHAPE (a view, the class is GFxStyledText, field names from there)
 struct Struct_140e3c710_self {
     unsigned char _pad_0[0x30];
-    long long unk30;                    // 30
-    void* unk38;                        // 38
+    long long pDefaultParagraphFormat;                    // 30
+    void* pDefaultTextFormat;                        // 38
 };
 static_assert(sizeof(Struct_140e3c710_self) == 0x40, "Struct_140e3c710_self layout");
 }
@@ -16,5 +16,5 @@ static_assert(sizeof(Struct_140e3c710_self) == 0x40, "Struct_140e3c710_self layo
 extern "C" long long Scaleform_Render_Text_StyledText_AppendString(void* a1, long long a2, long long a3, long long a4, long long a5, long long a6);  // 140e3c730
 
 extern "C" long long sub_140e3c710(Struct_140e3c710_self* self /* src: GUESS (medium) */, long long pstr /* name src: FO4_PDB */, long long length /* name src: FO4_PDB */, s64 newLinePolicy /* name src: FO4_PDB */) {
-    return Scaleform_Render_Text_StyledText_AppendString(self, pstr, length, newLinePolicy, (long long)((self->unk38)), self->unk30);
+    return Scaleform_Render_Text_StyledText_AppendString(self, pstr, length, newLinePolicy, (long long)((self->pDefaultTextFormat)), self->pDefaultParagraphFormat);
 }

@@ -6,14 +6,14 @@
 #include <intrin.h>
 
 namespace {
-// Struct_1414c0040_vm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1414c0040_vm: a record only this function uses, as far as it is known; src: SHAPE (the class is BSScript::Internal::VirtualMachine, field names from there)
 struct Struct_1414c0040_vm {
     unsigned char _pad_0[0x9328];
     unsigned char unk9328[0x4];         // 9328  src: SHAPE (embedded object: address only)
     unsigned int unk932C;               // 932C
     unsigned int unk9330;               // 9330
     unsigned char _pad_9334[0x4C];
-    unsigned int unk9380;  // 9380
+    unsigned int nextStackID;  // 9380
 };
 static_assert(sizeof(Struct_1414c0040_vm) == 0x9384, "Struct_1414c0040_vm layout");
 }
@@ -32,7 +32,7 @@ struct Ctx {
 }
 
 extern "C" unsigned char sub_1414c0040(Struct_1414c0040_vm* vm /* src: GUESS (low) */, BSMemStorage* akStorage /* name src: FO4_PDB */) {
-    unsigned word = vm->unk9380;  // src: GUESS (medium)
+    unsigned word = vm->nextStackID;  // src: GUESS (medium)
     unsigned char result;  // src: GUESS (medium)
     if (akStorage->swapBytes != 0)
         word = _byteswap_ulong(word);

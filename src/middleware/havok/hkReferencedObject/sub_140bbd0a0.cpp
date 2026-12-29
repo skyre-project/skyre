@@ -64,10 +64,11 @@ static_assert(sizeof(Struct_140bbd0a0_grp) == 0x38, "Struct_140bbd0a0_grp layout
 
 namespace {
 // Struct_140bbd0a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkaAnimationBinding at the same offsets
 struct Struct_140bbd0a0_self {
     unsigned char _pad_0[0x10];
-    Struct_140bbd0a0_unk10* unk10;      // 10
-    long long unk18;                    // 18
+    Struct_140bbd0a0_unk10* originalSkeletonName;      // 10
+    long long animation;                    // 18
     int unk20;                          // 20
     unsigned int unk24;                 // 24
 };
@@ -94,11 +95,11 @@ struct SmallBuf {
 }
 struct Opaque_140bbd0a0_tbl;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void sub_140bbd0a0(Struct_140bbd0a0_self* self, const char* name, Opaque_140bbd0a0_tbl* tbl) {
-    if (self != 0 && self->unk10 != 0 && self->unk10->unk18 != 0) {
+    if (self != 0 && self->originalSkeletonName != 0 && self->originalSkeletonName->unk18 != 0) {
         if (name == 0 || *name == '\0') name = PTR_DAT_1420c59f8;
         int plen = hkString_strLen(name);
         unsigned g = 0;
-        Struct_140bbd0a0_grp* grp = (Struct_140bbd0a0_grp*)*(char**)&self->unk10->unk18;
+        Struct_140bbd0a0_grp* grp = (Struct_140bbd0a0_grp*)*(char**)&self->originalSkeletonName->unk18;
         unsigned gn = grp->unk30;
         if (gn != 0) {
             do {
@@ -132,8 +133,8 @@ extern "C" void sub_140bbd0a0(Struct_140bbd0a0_self* self, const char* name, Opa
                                 pl->AddReference();
                                 hkReferencedObject_RemoveReference(pl);
                             }
-                            if ((unsigned int)self->unk20 == (self->unk24 & 0x3fffffff)) hkArrayUtil_reserveMore(vtbl_1420bce08, &self->unk18, 0x18);
-                            Struct_140bbd0a0_d* d = &((Struct_140bbd0a0_d*)self->unk18)[(long long)self->unk20];
+                            if ((unsigned int)self->unk20 == (self->unk24 & 0x3fffffff)) hkArrayUtil_reserveMore(vtbl_1420bce08, &self->animation, 0x18);
+                            Struct_140bbd0a0_d* d = &((Struct_140bbd0a0_d*)self->animation)[(long long)self->unk20];
                             if (d != 0) {
                                 *(unsigned*)d = v;
                                 ((unsigned*)d)[2] = id;

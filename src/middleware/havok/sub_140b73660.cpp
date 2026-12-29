@@ -6,6 +6,7 @@
 
 namespace {
 // Struct_140b73660_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkpPointToPathConstraintData at the same offsets
 struct Struct_140b73660_a1 {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
@@ -13,9 +14,9 @@ struct Struct_140b73660_a1 {
     unsigned long long unk10;           // 10
     unsigned short unk18;               // 18
     unsigned char _pad_1A[0x16];
-    unsigned long long unk30;           // 30
-    unsigned int unk38;                 // 38
-    unsigned char unk3C;                // 3C
+    unsigned long long path;           // 30
+    unsigned int maxFrictionForce;                 // 38
+    unsigned char angularConstrainedDOF;                // 3C
     unsigned char _pad_3D[0x3];
     unsigned int unk40;  // 40
     unsigned char _pad_44[0xC];
@@ -47,9 +48,9 @@ extern "C" char* sub_140b73660(Struct_140b73660_a1* a1) {
     a1->unk00 = hkpPointToPathConstraintData_vftable;
     a1->unk10 = 0;
     a1->unk18 = 1;
-    a1->unk30 = 0;
-    a1->unk38 = 0;
-    a1->unk3C = 1;
+    a1->path = 0;
+    a1->maxFrictionForce = 0;
+    a1->angularConstrainedDOF = 1;
     *(__m128*)&a1->unk40 = _mm_setzero_ps();
     *(__m128*)&a1->unk50 = _mm_setzero_ps();
     *(__m128*)&a1->unk60 = _mm_setzero_ps();

@@ -3,9 +3,10 @@
 
 namespace {
 // Struct_140b7b000_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkpPhysicsSystem at the same offsets
 struct Struct_140b7b000_self {
     unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
+    void* phantoms;                        // 40
     int unk48;                          // 48
     unsigned char _pad_4C[0x4];
 };
@@ -17,10 +18,10 @@ extern "C" __int64 sub_140b7b000(Struct_140b7b000_self* a1, int a2) {
     Struct_140b7b000_self* self = a1;
     __int64 idx = a2;
     __int64 off = idx * 8;
-    hkReferencedObject_RemoveReference(*(void**)((char*)self->unk40 + off));
+    hkReferencedObject_RemoveReference(*(void**)((char*)self->phantoms + off));
     __int64 result = --self->unk48;
     if ((int)result != a2) {
-        char* arr = (char*)self->unk40;
+        char* arr = (char*)self->phantoms;
         result = ((__int64*)arr)[result];
         *(__int64*)(arr + off) = result;
     }

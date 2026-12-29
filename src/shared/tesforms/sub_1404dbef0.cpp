@@ -68,10 +68,10 @@ static_assert(sizeof(Struct_1404dbef0_v71) == 0x34, "Struct_1404dbef0_v71 layout
 }
 
 namespace {
-// Struct_1404dbef0_v72: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1404dbef0_v72: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSNavmesh, field names from there)
 struct Struct_1404dbef0_v72 {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int _refCount;                          // 08
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404dbef0_v72) == 0x10, "Struct_1404dbef0_v72 layout");
@@ -228,7 +228,7 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
         Struct_1404dbef0_v72* navMesh = 0;
         found = BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)pos) && BSPathingLocation_GetNavMesh((char*)pos, (void**)&navMesh) && BSNavmesh_QNavmeshInfo((char*)navMesh) &&
                 BSScrapArray_Insert_df180((char*)scrap, (void**)&navMesh) != 0xFFFFFFFFu;
-        if (navMesh && _InterlockedDecrement((volatile long*)&navMesh->unk08) == 0)
+        if (navMesh && _InterlockedDecrement((volatile long*)&navMesh->_refCount) == 0)
             ((PolymorphicObject*)((char*)navMesh))->DeletingDtor(1);
     } else {
         ScrapArr arr;

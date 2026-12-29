@@ -25,10 +25,10 @@ static_assert(sizeof(Struct_14098a3c0_ctx_2) == 0x20, "Struct_14098a3c0_ctx_2 la
 }
 
 namespace {
-// Struct_14098a3c0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14098a3c0_ctx: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSRenderPass, field names from there)
 struct Struct_14098a3c0_ctx {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int passEnum;  // 18
 };
 static_assert(sizeof(Struct_14098a3c0_ctx) == 0x1C, "Struct_14098a3c0_ctx layout");
 }
@@ -164,7 +164,7 @@ extern "C" float sub_14098a3c0() {
                 g_BSGraphics_RenderLocalMap_pStateCache |= 0x80u;
             }
 
-            BSBatchRenderer_RenderPassImmediately((BSRenderPass*)ctx, ctx->unk18, 0, 0);
+            BSBatchRenderer_RenderPassImmediately((BSRenderPass*)ctx, ctx->passEnum, 0, 0);
             BSRenderPass_ClearRenderPass((BSRenderPass*)ctx);
             BSBatchRenderer_EndPass();
 

@@ -28,10 +28,10 @@ namespace {
 struct Struct_140d46660_state;
 }
 namespace {
-// Struct_140d46660_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d46660_node: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxCharacter, field names from there)
 struct Struct_140d46660_node {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* pParent;  // 30
     unsigned char _pad_38[0xC0];
     Struct_140d46660_state* unkF8;  // F8
 };
@@ -172,7 +172,7 @@ extern "C" void sub_140d46660(GFxMovieRoot* self) {
                     Struct_140d46660_node* node = (Struct_140d46660_node*)((char**)self->PreDisplayList)[idx];
                     Struct_140d46660_state* state = node->unkF8;
                     if (state && (*(unsigned char (**)(char*))(*(char**)node + 0x20))((char*)node)) {
-                        char* sub = node->unk30;
+                        char* sub = node->pParent;
                         unsigned long long v29[4];
                         char worldMatrix[64];
                         GFxMatrix2D_SetIdentity(v29);

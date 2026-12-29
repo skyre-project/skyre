@@ -358,10 +358,10 @@ struct ExtraHeadingTargetT : BSExtraData {
     ExtraHeadingTargetT(RefHandle h) : BSExtraData(ExtraHeadingTarget_vftable), handle(h) {}
 };
 namespace {
-// Struct_1401602c0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1401602c0_list: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of ExtraDataList, field names from there)
 struct Struct_1401602c0_list {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1401602c0_list) == 0x20, "Struct_1401602c0_list layout");
 }
@@ -898,7 +898,7 @@ void ExtraDataList::SetType96Byte(bool set /* src: GUESS (high) */, char value /
     SKD_FN(1401602c0);
     Struct_1401602c0_list* list /* src: GUESS (medium) */ = (Struct_1401602c0_list*)this;
     TagScope tag(0x61);  // src: GUESS (medium)
-    WriteGuard guard((char*)&list->unk18);  // src: GUESS (high)
+    WriteGuard guard((char*)&list->_lock);  // src: GUESS (high)
     bool has = ListHasType((char*)list, 0x96);  // src: GUESS (high)
     if (set) {
         if (!has) {

@@ -18,13 +18,14 @@ static_assert(sizeof(Struct_140df3970_unk38) == 0x10, "Struct_140df3970_unk38 la
 
 namespace {
 // Struct_140df3970_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxLoaderTask at the same offsets
 struct Struct_140df3970_self {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* __vftable;                        // 00
+    unsigned int RefCount;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    unsigned int ThisTaskId;                 // 10
+    unsigned int CurrentState;                 // 14
+    void* pLoadStates;                        // 18
 };
 static_assert(sizeof(Struct_140df3970_self) == 0x20, "Struct_140df3970_self layout");
 }
@@ -47,15 +48,15 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void* sub_140df3970(Struct_140df3970_self* a1, GFxLoadStates* pls /* src: GUESS (medium) */, unsigned id /* src: GUESS (medium) */) {
     Struct_140df3970_self* self = a1;
-    self->unk10 = id;
-    self->unk00 = GRefCountImplCore_vftable;
-    self->unk00 = GFxTask_vftable;
-    self->unk08 = 1;
-    self->unk00 = DAT_141a3be08;
-    self->unk14 = 0;
+    self->ThisTaskId = id;
+    self->__vftable = GRefCountImplCore_vftable;
+    self->__vftable = GFxTask_vftable;
+    self->RefCount = 1;
+    self->__vftable = DAT_141a3be08;
+    self->CurrentState = 0;
     if (pls)
         RefCountImpl_AddRef(pls);
-    self->unk18 = pls;
+    self->pLoadStates = pls;
     GFxLoaderImpl* loaderImpl = pls->pLoaderImpl;
     EnterCriticalSection((LPCRITICAL_SECTION)&loaderImpl->LoadProcessesLock_cs);
     Struct_140df3970_v7* loadProcesses = (Struct_140df3970_v7*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x18u, 0);

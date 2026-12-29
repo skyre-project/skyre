@@ -13,9 +13,10 @@ static_assert(sizeof(Struct_1414e1e70_dstEntries) == 0x18, "Struct_1414e1e70_dst
 
 namespace {
 // Struct_1414e1e70_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSTHashMap at the same offsets
 struct Struct_1414e1e70_src {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int good;  // 0C
     unsigned char _pad_10[0x18];
     unsigned long long unk28;  // 28
 };
@@ -70,7 +71,7 @@ extern "C" void sub_1414e1e70(Struct_1414e1e70_src* src /* src: GUESS (medium) *
         if (srcBase) {
             unsigned char foundLive = 0;  // src: GUESS (low)
             srcIt = (Struct_1414e1e70_dstEntries*)srcBase;
-            srcLimit = srcBase + 0x18ULL * src->unk0C;
+            srcLimit = srcBase + 0x18ULL * src->good;
             do {
                 if ((unsigned long long)srcIt >= srcLimit) break;
                 if (srcIt->unk10)
@@ -78,7 +79,7 @@ extern "C" void sub_1414e1e70(Struct_1414e1e70_src* src /* src: GUESS (medium) *
                 else
                     ++srcIt;
             } while (!foundLive);
-            srcEnd = srcBase + 0x18ULL * src->unk0C;
+            srcEnd = srcBase + 0x18ULL * src->good;
         }
         while ((unsigned long long)srcIt != srcEnd) {
             char outScratch;  // src: GUESS (low)

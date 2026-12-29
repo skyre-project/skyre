@@ -24,13 +24,13 @@ static_assert(sizeof(Struct_140db29b0_unk30) == 0xF8, "Struct_140db29b0_unk30 la
 }
 
 namespace {
-// Struct_140db29b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140db29b0_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASFnCall, field names from there)
 struct Struct_140db29b0_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* Result;  // 08
     unsigned char _pad_10[0x20];
-    char* unk30;                        // 30
-    int unk38;                          // 38
+    char* Env;                        // 30
+    int NArgs;                          // 38
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140db29b0_a1) == 0x40, "Struct_140db29b0_a1 layout");
@@ -61,19 +61,19 @@ extern "C" void GStringBuffer_AppendChar(char* a, long long b);  // 140cfdcb0
 extern "C" void sub_140db29b0(Struct_140db29b0_a1* object /* src: GUESS (low) */) {
     long long v10[7];
     GStringBuffer_ctor_fcaa0((char*)v10, (char*)GMemory_pGlobalHeap);
-    for (int i = 0; i < object->unk38; ++i) {
+    for (int i = 0; i < object->NArgs; ++i) {
         char* v3 = GASFnCall_Arg((char*)object, i);
-        double v4 = GASValue_ToNumber((Val*)v3, object->unk30);
+        double v4 = GASValue_ToNumber((Val*)v3, object->Env);
         GStringBuffer_AppendChar((char*)v10, v4);
     }
     char* v5 = str_Empty_19;
     if (v10[0])
         v5 = (char*)v10[0];
     GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(
-        ((Struct_140db29b0_unkF0*)(((Struct_140db29b0_unk30*)object->unk30)->unkF0))->unk4F8,
+        ((Struct_140db29b0_unkF0*)(((Struct_140db29b0_unk30*)object->Env)->unkF0))->unk4F8,
         v5, v10[1]);
     ++stringNode->RefCount;
-    GASValue* unk08 = (GASValue*)object->unk08;
+    GASValue* unk08 = (GASValue*)object->Result;
     if (unk08->T >= 5)
         GASValue_DropRefs(unk08);
     unk08->T = 5;

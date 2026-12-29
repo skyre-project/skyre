@@ -24,8 +24,9 @@ struct Struct_140ce3b10_byteOff2 {
 
 namespace {
 // Struct_140ce3b10_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSTimer at the same offsets
 struct Struct_140ce3b10_self {
-    unsigned long long unk00;  // 00
+    unsigned long long highPrecisionInitTime;  // 00
     unsigned char _pad_8[0x30];
     char unk38;                         // 38
     char unk39;                         // 39
@@ -47,7 +48,7 @@ extern "C" unsigned long long sub_140ce3b10(Struct_140ce3b10_self* self /* src: 
         ret = (unsigned)(newCount - 3);
         if ((unsigned)ret > 0xFB)
             return BSTimer_dtor((char*)self);
-        bool wasEmpty = self->unk00 == 0;  // src: GUESS (medium) (buffer pointer at +0x0 is null)
+        bool wasEmpty = self->highPrecisionInitTime == 0;  // src: GUESS (medium) (buffer pointer at +0x0 is null)
         self->unk38 = newCount;
         if (wasEmpty) {
             unsigned count = (unsigned char)newCount;  // src: GUESS (medium) (number of dwords to fill)
@@ -57,7 +58,7 @@ extern "C" unsigned long long sub_140ce3b10(Struct_140ce3b10_self* self /* src: 
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             ret = (unsigned long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (low)
-            self->unk00 = ret;
+            self->highPrecisionInitTime = ret;
             unsigned* cursor = (unsigned*)ret;  // src: GUESS (medium) (fill write cursor)
             unsigned filled = 0;  // src: GUESS (medium) (dwords already filled)
             if (count) {
@@ -81,11 +82,11 @@ extern "C" unsigned long long sub_140ce3b10(Struct_140ce3b10_self* self /* src: 
                         filled = filled + 4 * quads;
                         do {
                             byteOff += 0x10;
-                            *(unsigned*)&((Struct_140ce3b10_byteOff*)((char*)byteOff + self->unk00))[-1].unk00 = 0x3C83126F;
-                            *(unsigned*)&((Struct_140ce3b10_byteOff*)((char*)byteOff + self->unk00))[-1].unk04 = 0x3C83126F;
-                            *(unsigned*)&((Struct_140ce3b10_byteOff*)((char*)byteOff + self->unk00))[-1].unk08 = 0x3C83126F;
-                            ret = self->unk00;
-                            *(unsigned*)&((Struct_140ce3b10_byteOff*)((char*)byteOff + self->unk00))[-1].unk0C = 0x3C83126F;
+                            *(unsigned*)&((Struct_140ce3b10_byteOff*)((char*)byteOff + self->highPrecisionInitTime))[-1].unk00 = 0x3C83126F;
+                            *(unsigned*)&((Struct_140ce3b10_byteOff*)((char*)byteOff + self->highPrecisionInitTime))[-1].unk04 = 0x3C83126F;
+                            *(unsigned*)&((Struct_140ce3b10_byteOff*)((char*)byteOff + self->highPrecisionInitTime))[-1].unk08 = 0x3C83126F;
+                            ret = self->highPrecisionInitTime;
+                            *(unsigned*)&((Struct_140ce3b10_byteOff*)((char*)byteOff + self->highPrecisionInitTime))[-1].unk0C = 0x3C83126F;
                             --quadsLeft;
                         } while (quadsLeft);
                     }
@@ -93,9 +94,9 @@ extern "C" unsigned long long sub_140ce3b10(Struct_140ce3b10_self* self /* src: 
                         unsigned long long byteOff2 = 4ull * filled;  // src: GUESS (low) (byte offset of tail fill)
                         unsigned tail = count - filled;  // src: GUESS (low) (dwords left over)
                         do {
-                            ret = self->unk00;
+                            ret = self->highPrecisionInitTime;
                             byteOff2 += 4;
-                            *(unsigned*)&((Struct_140ce3b10_byteOff2*)((char*)byteOff2 + self->unk00))[-1].unk04 = 0x3C83126F;
+                            *(unsigned*)&((Struct_140ce3b10_byteOff2*)((char*)byteOff2 + self->highPrecisionInitTime))[-1].unk04 = 0x3C83126F;
                             --tail;
                         } while (tail);
                     }

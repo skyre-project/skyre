@@ -5,11 +5,11 @@
 struct GASObject;
 
 namespace {
-// Struct_140dc8960_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140dc8960_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASObject, field names from there)
 struct Struct_140dc8960_self {
-    char* unk00;  // 00
+    char* __vftable;  // 00
     unsigned char _pad_8[0x18];
-    char* unk20;  // 20
+    char* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x40];
     unsigned char unk68[0x48];          // 68  src: SHAPE (embedded object: address only)
     unsigned char unkB0[0x20];          // B0  src: SHAPE (embedded object: address only)
@@ -29,8 +29,8 @@ extern "C" void GFxTextParagraphFormat_FreeTabStops(void* self);  // 140dfeaf0
 extern "C" void crt_global_delete(char*);  // 141177a80
 
 extern "C" char* sub_140dc8960(Struct_140dc8960_self* self, char flags) {
-    self->unk00 = GASPrototype_GASTextFormatObject_GASEnvironment_vftable;
-    self->unk20 = Scaleform_vftable_with_thunk_GASPrototype_GASTextFormatObject_GASEnvironment_scalar_deleting_destruct;
+    self->__vftable = GASPrototype_GASTextFormatObject_GASEnvironment_vftable;
+    self->objectInterfaceVtable = Scaleform_vftable_with_thunk_GASPrototype_GASTextFormatObject_GASEnvironment_scalar_deleting_destruct;
     self->unkD0 = FunctionTable_BSScaleformMovieLoadTask_DestructFromSecondaryBase;
     GASPrototypeBase_dtor(&self->unkD0);
     GFxTextParagraphFormat_FreeTabStops(&self->unkB0);

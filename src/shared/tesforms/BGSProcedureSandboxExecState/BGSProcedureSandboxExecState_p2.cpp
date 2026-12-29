@@ -24,10 +24,10 @@ struct Opaque_14047fff0_newCur;
 struct Opaque_14047fff0_oldRef;
 
 namespace {
-// Struct_14047fff0_actorForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14047fff0_actorForm: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of Actor, field names from there)
 struct Struct_14047fff0_actorForm {
     unsigned char _pad_0[0xF8];
-    long long unkF8;  // F8
+    long long currentProcess;  // F8
 };
 static_assert(sizeof(Struct_14047fff0_actorForm) == 0x100, "Struct_14047fff0_actorForm layout");
 }
@@ -193,7 +193,7 @@ void BGSProcedureSandboxExecState::PickProcedure(unsigned long long** pkgRefHold
 
         if (!keep) {
             Struct_14047fff0_actorForm* actorForm /* src: GUESS (medium) */ = (Struct_14047fff0_actorForm*)*(char**)*pkgRefHolder;
-            long long actorBase /* src: GUESS (low) */ = actorForm->unkF8;
+            long long actorBase /* src: GUESS (low) */ = actorForm->currentProcess;
             Actor_ClearLookAtTarget(actorForm);
             AIProcess_SetupNewPackage(actorBase);
             noSwitch = 0;

@@ -32,11 +32,12 @@ static_assert(sizeof(Struct_14092d3d0_arr) == 0x18, "Struct_14092d3d0_arr layout
 
 namespace {
 // Struct_14092d3d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of FavoritesMenu at the same offsets
 struct Struct_14092d3d0_a1 {
     unsigned char _pad_0[0x10];
     void* unk10;  // 10
     unsigned char _pad_18[0x40];
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
+    unsigned char favorites[0x10];          // 58  src: SHAPE (embedded object: address only)
     int unk68;                          // 68
     unsigned char _pad_6C[0x4];
 };
@@ -181,7 +182,7 @@ extern "C" ll* sub_14092d3d0(Struct_14092d3d0_a1* a1, Struct_14092d3d0_a2* a2) {
             v25.SetNumber((double)(int)hotkey);
             v28.SetMember("hotkey", &v25);
 
-            Struct_14092d3d0_arr* arr = (Struct_14092d3d0_arr*)&a1->unk58;
+            Struct_14092d3d0_arr* arr = (Struct_14092d3d0_arr*)&a1->favorites;
             unsigned int idx;
             {
                 IAllocatorFunctor functor(((char*)arr));

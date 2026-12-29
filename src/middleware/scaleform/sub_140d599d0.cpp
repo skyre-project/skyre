@@ -3,14 +3,14 @@
 #include <stdint.h>
 
 namespace {
-// Struct_140d599d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d599d0_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxSprite, field names from there)
 struct Struct_140d599d0_a1 {
     unsigned char _pad_0[0xE8];
     unsigned int unkE8;  // E8
     unsigned char _pad_EC[0x2C];
-    char* unk118;  // 118
+    char* pRoot;  // 118
     unsigned char _pad_120[0x28];
-    unsigned int unk148;  // 148
+    unsigned int PlayStatePriv;  // 148
     unsigned char _pad_14C[0x4];
 };
 static_assert(sizeof(Struct_140d599d0_a1) == 0x150, "Struct_140d599d0_a1 layout");
@@ -53,8 +53,8 @@ extern "C" __declspec(safebuffers) char sub_140d599d0(Struct_140d599d0_a1* a1, v
         goto L8;
     }
     v6 = 0;
-    if (a1->unk148 != 0) {
-        Struct_140d599d0_p* p = (Struct_140d599d0_p*)a1->unk118;
+    if (a1->PlayStatePriv != 0) {
+        Struct_140d599d0_p* p = (Struct_140d599d0_p*)a1->pRoot;
         if ((char*)p->unk24E0 != (char*)a1)
             goto L8;
     }

@@ -2,9 +2,9 @@
 // Move-construct holder at self from src (takes src's first qword, zeroes it), sets vtbl at +8.
 
 namespace {
-// Struct_14145fab0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14145fab0_self: a record only this function uses, as far as it is known; src: SHAPE (the class is OwnedPointer, field names from there)
 struct Struct_14145fab0_self {
-    void* unk00;                        // 00
+    void* object;                        // 00
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_14145fab0_self) == 0x10, "Struct_14145fab0_self layout");
@@ -15,7 +15,7 @@ extern "C" void* sub_14145fab0(Struct_14145fab0_self* self, void** src) {
     try {
         void* v = *src;
         *src = 0;
-        self->unk00 = v;
+        self->object = v;
         self->unk08 = ((char*)&bnet_DeleteObject_5d000);
         return self;
     } catch (...) {

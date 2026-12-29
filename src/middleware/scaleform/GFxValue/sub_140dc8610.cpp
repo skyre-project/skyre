@@ -12,10 +12,11 @@ struct Struct_140dc8610_stringContext {
 
 namespace {
 // Struct_140dc8610_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASObject at the same offsets
 struct Struct_140dc8610_a1 {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x40];
     unsigned int unk68;  // 68
     unsigned char _pad_6C[0x4];
@@ -77,8 +78,8 @@ extern "C" void* sub_140dc8610(Struct_140dc8610_a1* self, void** stringContext /
     Struct_140dc8610_rbx* rbx;
     void* v8;
     GASObject_ctor_10ff0((Obj*)self, stringContext);
-    self->unk00 = DAT_141a37198;
-    self->unk20 = DAT_141a371e0;
+    self->__vftable = DAT_141a37198;
+    self->objectInterfaceVtable = DAT_141a371e0;
     v8 = ((Struct_140dc8610_stringContext*)(*stringContext))->unk520;
     self->unk68 = 1;
     GFxValue_ctor_fcc30(&self->unk70, v8);
@@ -93,7 +94,7 @@ extern "C" void* sub_140dc8610(Struct_140dc8610_a1* self, void** stringContext /
     self->unkB8 = 0;
     self->unkC0 = 0;
     self->unkC8 = 0;
-    GASObject_Set_proto(&self->unk20, (long long*)stringContext, pprototype);
+    GASObject_Set_proto(&self->objectInterfaceVtable, (long long*)stringContext, pprototype);
     rbx = (Struct_140dc8610_rbx*)&self->unkD0;
     rbx->unk18 = 0;
     rbx->unk08 = 0;
@@ -102,13 +103,13 @@ extern "C" void* sub_140dc8610(Struct_140dc8610_a1* self, void** stringContext /
     rbx->unk20 = 0;
     rbx->unk28 = 0;
     rbx->unk38 = 0;
-    self->unk00 = GASPrototype_GASTextFormatObject_GASEnvironment_vftable;
-    self->unk20 = Scaleform_vftable_with_thunk_GASPrototype_GASTextFormatObject_GASEnvironment_scalar_deleting_destruct;
+    self->__vftable = GASPrototype_GASTextFormatObject_GASEnvironment_vftable;
+    self->objectInterfaceVtable = Scaleform_vftable_with_thunk_GASPrototype_GASTextFormatObject_GASEnvironment_scalar_deleting_destruct;
     rbx->unk00 = FunctionTable_BSScaleformMovieLoadTask_DestructFromSecondaryBase;
     GASObject_SetConstMemberRaw((char*)rbx, (char*)self, (long long**)stringContext, constructor);
     flags = 1;
-    self->unk00 = DAT_141a37380;
-    self->unk20 = DAT_141a373c8;
+    self->__vftable = DAT_141a37380;
+    self->objectInterfaceVtable = DAT_141a373c8;
     rbx->unk00 = DAT_141a37470;
     GASPrototypeBase_InitFunctionMembers((unsigned long long)rbx, (long long)self, (long long*)stringContext,
                                          (long long*)DAT_141a37168, (unsigned long long)&flags);

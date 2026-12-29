@@ -14,13 +14,13 @@ static_assert(sizeof(Struct_141424930_a1) == 0x23030, "Struct_141424930_a1 layou
 }
 
 namespace {
-// Struct_141424930_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141424930_a3: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
 struct Struct_141424930_a3 {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int status;                          // 0C
+    int code;                          // 10
     unsigned char _pad_14[0x1E1C];
-    long long unk1E30;  // 1E30
+    long long context;  // 1E30
 };
 static_assert(sizeof(Struct_141424930_a3) == 0x1E38, "Struct_141424930_a3 layout");
 }
@@ -98,7 +98,7 @@ struct ErrBuf {
 extern "C" void** sub_141424930(Struct_141424930_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_141424930_a3* object /* src: GUESS (low) */) {
     void* curOut = out;
     OnResponse_24d00(self, (char*)object);
-    unsigned long long v6 = bnet_ResultFromCoreError(object->unk0C, object->unk10, object->unk1E30);
+    unsigned long long v6 = bnet_ResultFromCoreError(object->status, object->code, object->context);
     if (bnet_HttpResponse_HasError((char*)object)) {
         (*(void (**)(char*, void**, unsigned long long))(*(unsigned long long*)self + 0x20))((char*)self, out, v6);
     } else {

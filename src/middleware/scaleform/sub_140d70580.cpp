@@ -3,24 +3,24 @@
 // the C string at +0x18 and its length (strlen, 0 for null) at +0x20. Returns the object.
 
 namespace {
-// Struct_140d70580_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d70580_self: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be GStrFormatter (confidence: medium), field names from there)
 struct Struct_140d70580_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned char unk10;                // 10
+    void* pParentFmt;                        // 08
+    unsigned char IsConverted;                // 10
     unsigned char _pad_11[0x7];
-    char* unk18;                        // 18
-    unsigned long long unk20;           // 20
+    char* Value_pStr;                        // 18
+    unsigned long long Value_Size;           // 20
 };
 static_assert(sizeof(Struct_140d70580_self) == 0x28, "Struct_140d70580_self layout");
 }
 extern "C" char vtbl_141a2cfe0[];
 
 extern "C" void* sub_140d70580(Struct_140d70580_self* self, void* owner, const char* text) {
-    self->unk08 = owner;
+    self->pParentFmt = owner;
     *(void**)self = vtbl_141a2cfe0;
-    self->unk10 = 0;
-    *(const char**)&self->unk18 = text;
+    self->IsConverted = 0;
+    *(const char**)&self->Value_pStr = text;
     unsigned long long n = 0;
     if (text) {
         n = -1;
@@ -28,6 +28,6 @@ extern "C" void* sub_140d70580(Struct_140d70580_self* self, void* owner, const c
             ++n;
         while (text[n]);
     }
-    self->unk20 = n;
+    self->Value_Size = n;
     return self;
 }

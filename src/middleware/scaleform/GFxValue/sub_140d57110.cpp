@@ -45,12 +45,13 @@ static_assert(sizeof(Struct_140d57110_a1_unk30) == 0xF8, "Struct_140d57110_a1_un
 
 namespace {
 // Struct_140d57110_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASFnCall at the same offsets
 struct Struct_140d57110_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* Result;  // 08
     unsigned char _pad_10[0x20];
-    Struct_140d57110_a1_unk30* unk30;   // 30
-    int unk38;                          // 38
+    Struct_140d57110_a1_unk30* Env;   // 30
+    int NArgs;                          // 38
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140d57110_a1) == 0x40, "Struct_140d57110_a1 layout");
@@ -100,9 +101,9 @@ extern "C" void sub_140d57110(Struct_140d57110_a1* a1) {
         return;
 
     Struct_140d57110_target* target = (Struct_140d57110_target*)v2;
-    if (a1->unk38 > 0) {
+    if (a1->NArgs > 0) {
         char* arg0 = GASFnCall_Arg((char*)a1, 0);
-        target = (Struct_140d57110_target*)GASValue_ToASCharacter(arg0, a1->unk30);
+        target = (Struct_140d57110_target*)GASValue_ToASCharacter(arg0, a1->Env);
     }
 
     GASObject* v5 = 0;
@@ -129,14 +130,14 @@ extern "C" void sub_140d57110(Struct_140d57110_a1* a1) {
         GMatrix2D_EncloseTransform(mat, &bounds.left, v7);
     }
 
-    GASEnvironment* env = (GASEnvironment*)a1->unk30;
+    GASEnvironment* env = (GASEnvironment*)a1->Env;
     void* heap = ((Struct_140d57110_unkF0*)(*(int64_t*)&env->StringContext_pContext))->unk520;
     typedef void**(__fastcall * AllocFn)(void*, size_t, size_t);
     void** mem = (*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x68, 0);
     if (mem)
         v5 = (GASObject*)GASObject_ctor_10f50(mem, env);
 
-    char** psc = (char**)&a1->unk30->unkF0;
+    char** psc = (char**)&a1->Env->unkF0;
     typedef void(__fastcall * SetMemberFn)(char*, char**, char*, void*, char*);
     char flags;
 
@@ -164,7 +165,7 @@ extern "C" void sub_140d57110(Struct_140d57110_a1* a1) {
     (*(SetMemberFn*)((Struct_140d57110_unk20*)v5->objectInterfaceVtable)->unk50)((char*)&v5->objectInterfaceVtable, psc, *psc + 0x440, &u, &flags);
     GASValue_dtor((char*)&u);
 
-    GASValue_SetAsObject((char*)a1->unk08, (char*)v5);
+    GASValue_SetAsObject((char*)a1->Result, (char*)v5);
     unsigned int rc = v5->RefCount;
     if ((rc & 0x3FFFFFF) != 0) {
         v5->RefCount = rc - 1;

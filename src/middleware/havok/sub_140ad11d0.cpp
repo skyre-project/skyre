@@ -17,19 +17,20 @@ static_assert(sizeof(Struct_140ad11d0_tls) == 0x30, "Struct_140ad11d0_tls layout
 }
 
 namespace {
-// Struct_140ad11d0_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140ad11d0_val: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkReferencedObject, field names from there)
 struct Struct_140ad11d0_val {
     unsigned char _pad_0[0xA];
-    unsigned short unk0A;  // 0A
+    unsigned short referenceCount;  // 0A
 };
 static_assert(sizeof(Struct_140ad11d0_val) == 0xC, "Struct_140ad11d0_val layout");
 }
 
 namespace {
 // Struct_140ad11d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkbBehaviorGraph at the same offsets
 struct Struct_140ad11d0_self {
     unsigned char _pad_0[0xF0];
-    void* unkF0;  // F0
+    void* stateListenerTemplateToCloneMap;  // F0
 };
 static_assert(sizeof(Struct_140ad11d0_self) == 0xF8, "Struct_140ad11d0_self layout");
 }
@@ -66,7 +67,7 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern "C" void sub_140ad11d0(Struct_140ad11d0_self* self) {
-    Map* map = (Map*)self->unkF0;
+    Map* map = (Map*)self->stateListenerTemplateToCloneMap;
     if (!map) {
         return;
     }
@@ -96,7 +97,7 @@ extern "C" void sub_140ad11d0(Struct_140ad11d0_self* self) {
         arr.data = nullptr;
     }
 
-    Map* m = (Map*)self->unkF0;
+    Map* m = (Map*)self->stateListenerTemplateToCloneMap;
     arr.capacityAndFlags = count | 0x80000000u;
     uint64_t* localMem = arr.data;
     arr.localMemory = localMem;
@@ -119,11 +120,11 @@ extern "C" void sub_140ad11d0(Struct_140ad11d0_self* self) {
     int curIdx = idx;
     if (curIdx <= m->hashMod) {
         do {
-            Map* curMap = (Map*)self->unkF0;
+            Map* curMap = (Map*)self->stateListenerTemplateToCloneMap;
             MapEntry* entry = &curMap->elem[curIdx];
             uint64_t key = entry->key;
             Struct_140ad11d0_val* val = (Struct_140ad11d0_val*)entry->val;
-            if (val->unk0A == 1) {
+            if (val->referenceCount == 1) {
                 hkReferencedObject_RemoveReference(val);
                 int curSize = arr.size;
                 if (curSize == (arr.capacityAndFlags & 0x3FFFFFFF)) {
@@ -135,7 +136,7 @@ extern "C" void sub_140ad11d0(Struct_140ad11d0_self* self) {
                 arr.size = sz;
             }
 
-            Map* nextMap = (Map*)self->unkF0;
+            Map* nextMap = (Map*)self->stateListenerTemplateToCloneMap;
             int nextIdx = curIdx + 1;
             int mod = nextMap->hashMod;
             if (nextIdx <= mod) {
@@ -151,14 +152,14 @@ extern "C" void sub_140ad11d0(Struct_140ad11d0_self* self) {
                 } while (i <= mod);
             }
             curIdx = nextIdx;
-        } while (curIdx <= ((Map*)self->unkF0)->hashMod);
+        } while (curIdx <= ((Map*)self->stateListenerTemplateToCloneMap)->hashMod);
         localMem = arr.localMemory;
     }
 
     intptr_t total = sz;
     if (sz > 0) {
         for (intptr_t i = 0; i < total; ++i) {
-            hkMapBase_unsigned_long_long_unsigned_long_long_remove_ByKey(self->unkF0, arr.data[i]);
+            hkMapBase_unsigned_long_long_unsigned_long_long_remove_ByKey(self->stateListenerTemplateToCloneMap, arr.data[i]);
         }
         localMem = arr.localMemory;
         sz = arr.size;

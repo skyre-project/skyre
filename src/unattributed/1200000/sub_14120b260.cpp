@@ -70,14 +70,15 @@ static_assert(sizeof(Struct_14120b260_startPos) == 0x24, "Struct_14120b260_start
 
 namespace {
 // Struct_14120b260_walker: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of PathSmootherActorWidthCast at the same offsets
 struct Struct_14120b260_walker {
     unsigned char _pad_0[0x4];
-    unsigned char unk04;                // 04
-    unsigned char unk05;                // 05
-    unsigned char unk06;                // 06
+    unsigned char isLargeActor;                // 04
+    unsigned char canSwim;                // 05
+    unsigned char canWalk;                // 06
     unsigned char _pad_7[0x1];
     void* unk08;                        // 08
-    float unk10;                        // 10
+    float radius;                        // 10
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14120b260_walker) == 0x18, "Struct_14120b260_walker layout");
@@ -141,7 +142,7 @@ extern "C" char sub_14120b260(Struct_14120b260_walker* walker /* src: GUESS (hig
         dirZ = 0.0f;
         distOrZero = 0.0f;
     }
-    float rad = walker->unk10;  // src: GUESS (medium)
+    float rad = walker->radius;  // src: GUESS (medium)
     float sideOffset = rad * 0.9f;  // src: GUESS (medium)
     float lateralLen;  // src: GUESS (low)
     if (rad > distOrZero)
@@ -211,9 +212,9 @@ extern "C" char sub_14120b260(Struct_14120b260_walker* walker /* src: GUESS (hig
     if (!skipFirstPair) {
         W.q = &startLoc;
         W.p = arr77;
-        fl[0] = walker->unk04;
-        fl[1] = walker->unk05;
-        fl[2] = walker->unk06;
+        fl[0] = walker->isLargeActor;
+        fl[1] = walker->canSwim;
+        fl[2] = walker->canWalk;
         arr77[0] = startX + cornerOffsetX;
         arr77[1] = startY + cornerOffsetY;
         arr77[2] = startZ + cornerOffsetZ;
@@ -225,9 +226,9 @@ extern "C" char sub_14120b260(Struct_14120b260_walker* walker /* src: GUESS (hig
         W.q = (Loc*)&firstWalk;
         arr78[0] = endLeftX;
         W.p = arr78;
-        fl[0] = walker->unk04;
-        fl[1] = walker->unk05;
-        fl[2] = walker->unk06;
+        fl[0] = walker->isLargeActor;
+        fl[1] = walker->canSwim;
+        fl[2] = walker->canWalk;
         arr78[1] = endLeftY;
         arr78[2] = endLeftZ;
         if (!(unsigned char)CombatNavmeshSearch_WalkStraightAcrossNavmesh((long long**)&W, (long long)&out93, fl, (long long*)&r87))
@@ -238,9 +239,9 @@ extern "C" char sub_14120b260(Struct_14120b260_walker* walker /* src: GUESS (hig
     W.q = &startLoc;
     arr79[0] = startX + pairTwoX;
     W.p = arr79;
-    fl[0] = walker->unk04;
-    fl[1] = walker->unk05;
-    fl[2] = walker->unk06;
+    fl[0] = walker->isLargeActor;
+    fl[1] = walker->canSwim;
+    fl[2] = walker->canWalk;
     arr79[1] = startY + pairTwoY;
     arr79[2] = startZ + pairTwoZ;
     if (!(unsigned char)CombatNavmeshSearch_WalkStraightAcrossNavmesh((long long**)&W, (long long)&out93, fl, (long long*)&r84))
@@ -251,9 +252,9 @@ extern "C" char sub_14120b260(Struct_14120b260_walker* walker /* src: GUESS (hig
     W.q = (Loc*)&r84;
     arr80[0] = endRightX;
     W.p = arr80;
-    fl[0] = walker->unk04;
-    fl[1] = walker->unk05;
-    fl[2] = walker->unk06;
+    fl[0] = walker->isLargeActor;
+    fl[1] = walker->canSwim;
+    fl[2] = walker->canWalk;
     arr80[1] = endRightY;
     arr80[2] = endRightZ;
     return (unsigned char)CombatNavmeshSearch_WalkStraightAcrossNavmesh((long long**)&W, (long long)&out93, fl, (long long*)&r90) ? 1 : 0;

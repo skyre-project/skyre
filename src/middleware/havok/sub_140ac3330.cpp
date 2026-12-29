@@ -4,10 +4,10 @@
 // Returns 0 on success, 1 when the node cannot be resolved.
 
 namespace {
-// Struct_140ac3330_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140ac3330_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkTrackerLayoutCalculator, field names from there)
 struct Struct_140ac3330_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char layoutMap[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140ac3330_a1) == 0x18, "Struct_140ac3330_a1 layout");
 }
@@ -93,7 +93,7 @@ extern "C" unsigned long long sub_140ac3330(Struct_140ac3330_a1* self, unsigned 
     }
     case 0x10:
     case 0x12: {
-        Struct_140ac3330_v9* layout = (Struct_140ac3330_v9*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&self->unk10, type, 0);
+        Struct_140ac3330_v9* layout = (Struct_140ac3330_v9*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&self->layoutMap, type, 0);
         if (!layout) {
             char* reg = hkMemoryTracker_getInstance();
             Struct_140ac3330_e* e = (Struct_140ac3330_e*)hkMemoryTracker_findTypeDefinition(reg, type + 2);

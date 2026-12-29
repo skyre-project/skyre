@@ -20,11 +20,11 @@ struct Struct_140dcb2e0_env {
 };
 static_assert(sizeof(Struct_140dcb2e0_env) == 0xF8, "Struct_140dcb2e0_env layout");
 
-// Struct_140dcb2e0_shared: the shared object the script called on, as the native reads it; src: SHAPE (class not known)
+// Struct_140dcb2e0_shared: the shared object the script called on, as the native reads it; src: SHAPE (passed to methods of GASSharedObject, field names from there)
 struct Struct_140dcb2e0_shared {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[8];             // 68  passed on by address
-    unsigned char unk70[8];             // 70  passed on by address
+    unsigned char Name[8];             // 68  passed on by address
+    unsigned char LocalPath[8];             // 70  passed on by address
 };
 static_assert(sizeof(Struct_140dcb2e0_shared) == 0x78, "Struct_140dcb2e0_shared layout");
 
@@ -102,7 +102,7 @@ extern "C" char sub_140dcb2e0(Struct_140dcb2e0_call* self /* src: GUESS (high) *
     result = LowByte(key);
     if (key) {
         void* value = CreateById(GASEnvironment_GetMovieRoot(env), 0xA);
-        void* visitor = ((VisitFn)VTable(key)[2])(key, shared->unk68, shared->unk70, value);
+        void* visitor = ((VisitFn)VTable(key)[2])(key, shared->Name, shared->LocalPath, value);
         if (value)
             RefCountImpl_Release(value);
         GASSharedObject_Flush(shared, env, visitor);

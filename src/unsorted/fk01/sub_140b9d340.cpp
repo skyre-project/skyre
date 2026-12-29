@@ -58,10 +58,10 @@ static_assert(sizeof(Struct_140b9d340_tlsMem) == 0x30, "Struct_140b9d340_tlsMem 
 }
 
 namespace {
-// Struct_140b9d340_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140b9d340_a1: the part of an object this function uses; src: SHAPE (a view, the class is hkpCharacterProxy, field names from there)
 struct Struct_140b9d340_a1 {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0x8];  // 90  src: SHAPE (embedded object: address only)
+    unsigned char up[0x8];  // 90  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140b9d340_a1) == 0x98, "Struct_140b9d340_a1 layout");
 }
@@ -198,7 +198,7 @@ extern "C" void sub_140b9d340(Struct_140b9d340_a1* characterBody /* src: GUESS (
             void (*vfunc)(char*, char*, char*, float) = ((void (*)(char*, char*, char*, float))(*(const ManifoldPointUpdater_vtbl**)characterBody)->UpdatePoint);  // class: GUESS (confidence: low) (placeholder: class not known)
             s64 offset = (int64_t)i << 6;
             vfunc((char*)characterBody, (char*)self_->manifold.data + offset, arr1.m_data + offset, 0.0f);
-            addMaxSlopePlane(self_->maxSlopeCosine, (__m128*)&characterBody->unk90, i, (__int64*)&arr1);
+            addMaxSlopePlane(self_->maxSlopeCosine, (__m128*)&characterBody->up, i, (__int64*)&arr1);
             ++i;
         } while (i < self_->manifold.size);
         count = arr1.m_size;
@@ -276,7 +276,7 @@ extern "C" void sub_140b9d340(Struct_140b9d340_a1* characterBody /* src: GUESS (
     input.m_velocity = *desiredMove;
     __m128 maxSurfVel = _mm_load_ss(&((Struct_140b9d340_a1_2*)characterBody)->unkB8);
     input.m_maxSurfaceVelocity = _mm_shuffle_ps(maxSurfVel, maxSurfVel, 0);
-    input.m_up = *(__m128*)characterBody->unk90;
+    input.m_up = *(__m128*)characterBody->up;
     input.m_deltaTime = 0x3C888889;
     input.m_minDeltaTime = 0x3C888889;
     input.m_constraints = arr1.m_data;

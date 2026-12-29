@@ -13,27 +13,28 @@ struct Struct_140bd88b0_hkContainerHeapAllocator_s_alloc {
 
 namespace {
 // Struct_140bd88b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkArray at the same offsets
 struct Struct_140bd88b0_a1 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    void* data;                        // 00
+    unsigned int size;                 // 08
+    unsigned int capacityAndFlags;                 // 0C
 };
 static_assert(sizeof(Struct_140bd88b0_a1) == 0x10, "Struct_140bd88b0_a1 layout");
 }
 extern "C" char DAT_1420bce08[];
 
 extern "C" void sub_140bd88b0(Struct_140bd88b0_a1* a1) {
-    a1->unk08 = 0;
-    unsigned int cap = a1->unk0C;
+    a1->size = 0;
+    unsigned int cap = a1->capacityAndFlags;
     if ((int)cap >= 0) {
         typedef void (*FreeFn)(void*, void*, unsigned int);
         FreeFn fn = *(FreeFn*)&((Struct_140bd88b0_hkContainerHeapAllocator_s_alloc*)(*(char**)hkContainerHeapAllocator_s_alloc))->unk20[0];
         try {
-            fn(hkContainerHeapAllocator_s_alloc, a1->unk00, 0x30 * (cap & 0x3fffffffu));
+            fn(hkContainerHeapAllocator_s_alloc, a1->data, 0x30 * (cap & 0x3fffffffu));
         } catch (...) {
             throw;
         }
     }
-    a1->unk00 = 0;
-    a1->unk0C = 0x80000000u;
+    a1->data = 0;
+    a1->capacityAndFlags = 0x80000000u;
 }

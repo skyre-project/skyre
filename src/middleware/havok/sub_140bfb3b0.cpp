@@ -15,9 +15,10 @@ static_assert(sizeof(Struct_140bfb3b0_unk08_el) == 0x10, "Struct_140bfb3b0_unk08
 
 namespace {
 // Struct_140bfb3b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkaAnnotationTrack at the same offsets
 struct Struct_140bfb3b0_self {
     unsigned char _pad_0[0x8];
-    Struct_140bfb3b0_unk08_el* unk08;   // 08
+    Struct_140bfb3b0_unk08_el* annotations;   // 08
     int unk10;                          // 10
     unsigned int unk14;                 // 14
 };
@@ -30,7 +31,7 @@ extern "C" long long sub_140bfb3b0(Struct_140bfb3b0_self* object /* src: GUESS (
     Struct_140bfb3b0_self* self = object;
     int remaining = self->unk10 - 1;
     if (remaining >= 0) {
-        char* p = (char*)(self->unk08)[remaining].unk08;
+        char* p = (char*)(self->annotations)[remaining].unk08;
         do {
             hkStringPtr_dtor(p);
             p -= 0x10;
@@ -40,8 +41,8 @@ extern "C" long long sub_140bfb3b0(Struct_140bfb3b0_self* object /* src: GUESS (
     unsigned unk14 = self->unk14;
     self->unk10 = 0;
     if ((int)unk14 >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->unk08, (unsigned)((unk14 & 0x3fffffff) << 4));
-    self->unk08 = 0;
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->annotations, (unsigned)((unk14 & 0x3fffffff) << 4));
+    self->annotations = 0;
     self->unk14 = 0x80000000u;
     return hkStringPtr_dtor(object);
 }

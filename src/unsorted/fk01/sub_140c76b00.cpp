@@ -5,14 +5,15 @@
 
 namespace {
 // Struct_140c76b00_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkPooledAllocator at the same offsets
 struct Struct_140c76b00_p {
     void* unk00;  // 00
     unsigned char _pad_8[0x14];
-    unsigned int unk1C;  // 1C
+    unsigned int statsPeak;  // 1C
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned int unk38;                 // 38
+    unsigned long long large;           // 28
+    unsigned long long block;           // 30
+    unsigned int blockSize;                 // 38
     unsigned char _pad_3C[0x4];
     unsigned long long unk40;           // 40
     unsigned int unk48;                 // 48

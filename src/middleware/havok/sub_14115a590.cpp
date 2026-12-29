@@ -12,15 +12,15 @@ struct Struct_14115a590_unk18_el {
 }
 
 namespace {
-// Struct_14115a590_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14115a590_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkProcessFactory, field names from there)
 struct Struct_14115a590_a1 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int freeTag;  // 10
     unsigned char _pad_14[0x4];
-    char* unk18;                        // 18
+    char* name2creationFunction;                        // 18
     int unk20;                          // 20
     int unk24;                          // 24
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char criticalSection[0x8];           // 28  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14115a590_a1) == 0x30, "Struct_14115a590_a1 layout");
 }
@@ -44,7 +44,7 @@ extern "C" int hkString_strCmp(void* a, void* b);  // 140aa58f0
 extern "C" char DAT_1420bce08[];
 
 extern "C" unsigned int sub_14115a590(Struct_14115a590_a1* a1, void* viewerName /* name src: FO4_PDB */, void* creationFunction /* name src: FO4_PDB */) {
-    EnterCriticalSection(*(LPCRITICAL_SECTION*)&a1->unk28);
+    EnterCriticalSection(*(LPCRITICAL_SECTION*)&a1->criticalSection);
     int v7 = 0;
     Struct_14115a590_v11* v11;
     if (a1->unk20 <= 0)
@@ -52,7 +52,7 @@ extern "C" unsigned int sub_14115a590(Struct_14115a590_a1* a1, void* viewerName 
     {
         intptr_t v8 = 0;
         for (;;) {
-            uintptr_t p = *(uintptr_t*)(a1->unk18 + v8) & ~(uintptr_t)1;
+            uintptr_t p = *(uintptr_t*)(a1->name2creationFunction + v8) & ~(uintptr_t)1;
             int v10;
             if (p) {
                 if (!viewerName)
@@ -62,7 +62,7 @@ extern "C" unsigned int sub_14115a590(Struct_14115a590_a1* a1, void* viewerName 
                 v10 = -(viewerName != 0);
             }
             if (!v10) {
-                v11 = (Struct_14115a590_v11*)&((Struct_14115a590_unk18_el*)a1->unk18)[v7];
+                v11 = (Struct_14115a590_v11*)&((Struct_14115a590_unk18_el*)a1->name2creationFunction)[v7];
                 if (v11)
                     goto L18;
                 goto L11;
@@ -82,19 +82,19 @@ L11: {
         int v15 = 2 * cap;
         if (v14 < v15)
             v14 = v15;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&a1->unk18, v14, 0x18);
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&a1->name2creationFunction, v14, 0x18);
     }
-    char* e = (char*)&((Struct_14115a590_unk18_el*)a1->unk18)[a1->unk20];
+    char* e = (char*)&((Struct_14115a590_unk18_el*)a1->name2creationFunction)[a1->unk20];
     if (e)
         hkStringPtr_ctor_a76c0(e);
     ++a1->unk20;
-    v11 = (Struct_14115a590_v11*)&((Struct_14115a590_unk18_el*)a1->unk18)[cnt0];
+    v11 = (Struct_14115a590_v11*)&((Struct_14115a590_unk18_el*)a1->name2creationFunction)[cnt0];
     hkStringPtr_ctor_a77f0(v11, viewerName);
     v11->unk08 = creationFunction;
-    v11->unk10 = a1->unk10;
-    ++a1->unk10;
+    v11->unk10 = a1->freeTag;
+    ++a1->freeTag;
 }
 L18:
-    LeaveCriticalSection(*(LPCRITICAL_SECTION*)&a1->unk28);
+    LeaveCriticalSection(*(LPCRITICAL_SECTION*)&a1->criticalSection);
     return v11->unk10;
 }

@@ -4,14 +4,15 @@
 
 namespace {
 // Struct_140c5ab90_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkDataObject::Value at the same offsets
 struct Struct_140c5ab90_a1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* impl;                        // 00
+    void* name;                        // 08
 };
 static_assert(sizeof(Struct_140c5ab90_a1) == 0x10, "Struct_140c5ab90_a1 layout");
 }
 
 extern "C" uint64_t sub_140c5ab90(Struct_140c5ab90_a1* wrapper /* src: GUESS (medium) */, uint64_t keyValue /* src: GUESS (medium) */) {
-    void* obj = wrapper->unk00;
-    return (*(uint64_t (**)(void*, void*, uint64_t))(*(char**)obj + 0xb8))(obj, wrapper->unk08, keyValue);
+    void* obj = wrapper->impl;
+    return (*(uint64_t (**)(void*, void*, uint64_t))(*(char**)obj + 0xb8))(obj, wrapper->name, keyValue);
 }

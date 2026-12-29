@@ -4,14 +4,15 @@
 
 namespace {
 // Struct_140e072d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxDrawingContext at the same offsets
 struct Struct_140e072d0_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    int unk18;                          // 18
-    int unk1C;                          // 1C
+    void* Shapes;                        // 10
+    int PathPacker_Fill0;                          // 18
+    int PathPacker_Fill1;                          // 1C
     unsigned char _pad_20[0x40];
     unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
-    int unk68;                          // 68
+    int FillStyle_RawColor;                          // 68
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_140e072d0_a1) == 0x70, "Struct_140e072d0_a1 layout");
@@ -32,11 +33,11 @@ extern "C" __int64 GFxFillStyle_SetImageFill(void* p, int a, void* b, void* c); 
 
 extern "C" __int64 sub_140e072d0(Struct_140e072d0_a1* self, int fillType /* src: GUESS (medium) */, void* pimageRes /* src: GUESS (medium) */, void* mtx /* src: GUESS (medium) */) {
     GFxFillStyle_SetFillType(&self->unk60, 0);
-    char* unk10 = (char*)self->unk10;
-    self->unk68 = 0;
-    self->unk18 = GFxDrawingContext_AddFillStyle(unk10, &self->unk60);
-    Struct_140e072d0_v9* fillStyles = (Struct_140e072d0_v9*)self->unk10;
-    self->unk1C = 0;
+    char* unk10 = (char*)self->Shapes;
+    self->FillStyle_RawColor = 0;
+    self->PathPacker_Fill0 = GFxDrawingContext_AddFillStyle(unk10, &self->unk60);
+    Struct_140e072d0_v9* fillStyles = (Struct_140e072d0_v9*)self->Shapes;
+    self->PathPacker_Fill1 = 0;
     unsigned long long arrayBytes = 0x38ULL * fillStyles->unk90;
     __int64 result = fillStyles->unk88;
     char* v12 = (char*)(result + arrayBytes - 0x38);

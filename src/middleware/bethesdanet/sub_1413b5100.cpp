@@ -51,12 +51,12 @@ static_assert(sizeof(Struct_1413b5100_ctrl) == 0x18, "Struct_1413b5100_ctrl layo
 }
 
 namespace {
-// Struct_1413b5100_sub120: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1413b5100_sub120: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of AsyncOperation, field names from there)
 struct Struct_1413b5100_sub120 {
-    void* unk00;  // 00
+    void* vtbl;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
-    void* unk18;                        // 18
+    unsigned long long proxy;           // 10
+    void* state;                        // 18
     unsigned long long unk20;           // 20
 };
 static_assert(sizeof(Struct_1413b5100_sub120) == 0x28, "Struct_1413b5100_sub120 layout");
@@ -179,19 +179,19 @@ extern "C" void* sub_1413b5100(Struct_1413b5100_a1* self, uint64_t* a2, uint64_t
 
     Struct_1413b5100_sub120* sub120 = (Struct_1413b5100_sub120*)&self->unk120;
     bnet_AsyncOperation_ctor(sub120);
-    sub120->unk00 = vtbl_141ae8920;
-    sub120->unk10 = 0;
+    sub120->vtbl = vtbl_141ae8920;
+    sub120->proxy = 0;
 
     Struct_1413b5100_ctrl* ctrl = (Struct_1413b5100_ctrl*)g_bnet_ModDetails_dtor_pItem(0x38);
     ctrl->unk08 = 1;
     ctrl->unk00 = vtbl_141ae87c8;
     bnet_CriticalSection_ctor(&ctrl->unk10);
-    sub120->unk18 = ctrl;
+    sub120->state = ctrl;
     sub120->unk20 = 0;
 
     self->unk00 = vtbl_141b055b0;
     self->unk18 = vtbl_141b05600;
-    sub120->unk00 = vtbl_141b05610;
+    sub120->vtbl = vtbl_141b05610;
 
     self->unk148 = a4[0];
     self->unk150 = a4[1];

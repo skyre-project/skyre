@@ -5,12 +5,13 @@
 
 namespace {
 // Struct_140aff6c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkbVariableBindingSet at the same offsets
 struct Struct_140aff6c0_a1 {
     unsigned char _pad_0[0x10];
     long long unk10;                    // 10
     int unk18;                          // 18
     int unk1C;                          // 1C
-    int unk20;                          // 20
+    int indexOfBindingToEnable;                          // 20
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140aff6c0_a1) == 0x28, "Struct_140aff6c0_a1 layout");
@@ -58,7 +59,7 @@ struct Rec {
 struct Opaque_140aff6c0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" long long sub_140aff6c0(Struct_140aff6c0_a1* self, Opaque_140aff6c0_a2* memberPath, int variableIndex, char bindingType, char bitIndex) {
     if (!hkString_strCmp(memberPath, "enable"))
-        self->unk20 = self->unk18;
+        self->indexOfBindingToEnable = self->unk18;
     Rec r;
     hkStringPtr_ctor_a76e0(&r, memberPath);
     r.w1 = 0;

@@ -20,11 +20,11 @@ static_assert(sizeof(Struct_140564360_bucket) == 0x18, "Struct_140564360_bucket 
 }
 
 namespace {
-// Struct_140564360_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140564360_table: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSTHashMap (confidence: medium), field names from there)
 struct Struct_140564360_table {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk0C;                 // 0C
+    unsigned int good;                 // 0C
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
     unsigned char _pad_20[0x8];
@@ -61,7 +61,7 @@ extern "C" unsigned int sub_140564360(Struct_140564360_table* table /* src: GUES
     BSCRC32_CRC_8Bytes(&hash, key);
     buckets = table->unk28;
     if (buckets) {
-        bucket = &((Struct_140564360_bucket*)buckets)[(hash & (unsigned)(table->unk0C - 1))];
+        bucket = &((Struct_140564360_bucket*)buckets)[(hash & (unsigned)(table->good - 1))];
         for (atEnd = bucket->unk10 == 0; !atEnd;
              atEnd = (unsigned long long)bucket == table->unk18) {
             if (bucket->unk00 == key) {

@@ -5,14 +5,14 @@
 #include <stdint.h>
 
 namespace {
-// Struct_140ddd050_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140ddd050_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASGlobalContext, field names from there)
 struct Struct_140ddd050_a2 {
     unsigned char _pad_0[0x98];
     unsigned char unk98[0x468];         // 98  src: SHAPE (embedded object: address only)
     unsigned char unk500[0x20];         // 500  src: SHAPE (embedded object: address only)
-    char* unk520;                       // 520
+    char* pHeap;                       // 520
     unsigned char _pad_528[0x8];
-    char* unk530;  // 530
+    char* SystemPackage;  // 530
 };
 static_assert(sizeof(Struct_140ddd050_a2) == 0x538, "Struct_140ddd050_a2 layout");
 }
@@ -75,7 +75,7 @@ extern "C" GASFunctionRef* sub_140ddd050(GASFunctionRef* functionRef, Struct_140
     Ctx18 ctx;
     ctx.p = (char*)object;
     ctx.b = 8;
-    char* obj = object->unk520;
+    char* obj = object->pHeap;
     void* v5 = (*(void* (**)(void*, unsigned, int))(*(char**)obj + 0x50))(obj, 0x70u, 0);
     Struct_140ddd050_v6* objectProto = 0;
     void* capabilitiesCtorFunction;
@@ -86,7 +86,7 @@ extern "C" GASFunctionRef* sub_140ddd050(GASFunctionRef* functionRef, Struct_140
     functionRef->Flags = 0;
     *(void**)&functionRef->Function = capabilitiesCtorFunction;
     functionRef->LocalFrame = 0;
-    char* obj2 = object->unk520;
+    char* obj2 = object->pHeap;
     char* prototypeMemory = (char*)(*(void* (**)(void*, unsigned, int))(*(char**)obj2 + 0x50))(obj2, 0xA8u, 0);
     if (prototypeMemory) {
         unsigned long long prototype = GASGlobalContext_GetPrototype((char*)object, 1);
@@ -115,12 +115,12 @@ extern "C" GASFunctionRef* sub_140ddd050(GASFunctionRef* functionRef, Struct_140
             GRefCountBaseGC_323_ReleaseInternal((char*)releasedProto);
         }
     }
-    Struct_140ddd050_v13* unk530 = (Struct_140ddd050_v13*)object->unk530;
+    Struct_140ddd050_v13* unk530 = (Struct_140ddd050_v13*)object->SystemPackage;
     *(unsigned char*)&propertyFlags = 0;
     char* unk20 = unk530->unk20;
     unsigned char* value = GASValue_ctor_0baa0((unsigned char*)kv, functionRef);
     (*(void (**)(void*, void*, void*, unsigned char*, int*))(unk20 + 0x50))(
-        object->unk530 + 0x20, &ctx, &object->unk98, value, &propertyFlags);
+        object->SystemPackage + 0x20, &ctx, &object->unk98, value, &propertyFlags);
     GASValue_dtor((char*)kv);
     if (objectProto) {
         unsigned unk10 = objectProto->unk10;

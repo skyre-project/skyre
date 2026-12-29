@@ -18,10 +18,10 @@ static_assert(sizeof(Struct_14073bda0_self_2) == 0x50, "Struct_14073bda0_self_2 
 }
 
 namespace {
-// Struct_14073bda0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14073bda0_self: the part of an object this function uses; src: SHAPE (a view, the class is taken to be BSTEventSource (confidence: medium), field names from there)
 struct Struct_14073bda0_self {
     unsigned char _pad_0[0x50];
-    char unk50;  // 50
+    char notifying;  // 50
 };
 static_assert(sizeof(Struct_14073bda0_self) == 0x51, "Struct_14073bda0_self layout");
 }
@@ -81,7 +81,7 @@ __forceinline void EraseOne(Arr* c, unsigned idx) {
 extern "C" void sub_14073bda0(Struct_14073bda0_self* self, Opaque_14073afb0_self* listener /* src: GUESS (medium) */) {
     if (!listener) return;
     LockGuard g((char*)((Struct_14073bda0_self_2*)self)->unk48);
-    if (self->unk50) {
+    if (self->notifying) {
         Arr* pendingRemove = (Arr*)((Struct_14073bda0_self_2*)self)->unk30;  // src: GUESS (high) pending-remove list
         if (Find(pendingRemove, listener) == 0xFFFFFFFFu) BSTArray_PushBack_3b220(pendingRemove, &listener);
     } else {

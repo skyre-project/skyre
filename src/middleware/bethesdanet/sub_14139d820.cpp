@@ -16,13 +16,13 @@ static_assert(sizeof(Struct_14139d820_v9_2) == 0x90, "Struct_14139d820_v9_2 layo
 }
 
 namespace {
-// Struct_14139d820_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14139d820_a3: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
 struct Struct_14139d820_a3 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int status;                 // 0C
+    unsigned int code;                 // 10
     unsigned char _pad_14[0x1E1C];
-    long long unk1E30;  // 1E30
+    long long context;  // 1E30
 };
 static_assert(sizeof(Struct_14139d820_a3) == 0x1E38, "Struct_14139d820_a3 layout");
 }
@@ -105,7 +105,7 @@ struct PtrGuard {
 extern "C" void** sub_14139d820(void** object /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, Struct_14139d820_a3* a3) {
     void* respNode = out;
     sub_14139dbc0(object, a3);
-    long long v6 = bnet_CommerceResultFromHttpStatus(a3->unk0C, a3->unk10, a3->unk1E30);
+    long long v6 = bnet_CommerceResultFromHttpStatus(a3->status, a3->code, a3->context);
     if (bnet_HttpResponse_HasError((char*)a3)) {
         (*(void (**)(void**, void**, long long))(*(char**)object + 0x20))(object, out, v6);
     } else {

@@ -8,8 +8,9 @@ struct Struct_140d0b5b0_v4;
 }
 namespace {
 // Struct_140d0b5b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASValue at the same offsets
 struct Struct_140d0b5b0_a1 {
-    unsigned char unk00;  // 00
+    unsigned char T;  // 00
     unsigned char _pad_1[0x7];
     Struct_140d0b5b0_v4* unk08;  // 08
 };
@@ -32,7 +33,7 @@ extern "C" void GRefCountCollector_323_RemoveFromRoots(GRefCountCollector_323* p
 extern "C" void GASFunctionRefBase_ForEachChild_GC_159d0(char** p, char* pool);  // 140d159d0
 
 extern "C" char sub_140d0b5b0(Struct_140d0b5b0_a1* self, GRefCountCollector_323* prcc) {
-    unsigned char tag = self->unk00;
+    unsigned char tag = self->T;
     Struct_140d0b5b0_v4* unk08;
     if (tag == 8) {
         GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk08, (char*)prcc);

@@ -59,10 +59,11 @@ struct Opaque_1403ed880_childArray;
 
 namespace {
 // Struct_1403eddf0_topicInfoPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of TESTopicInfo at the same offsets
 struct Struct_1403eddf0_topicInfoPtr {
     void* unk00;  // 00
     unsigned char _pad_8[0x18];
-    long long unk20;  // 20
+    long long parentTopic;  // 20
 };
 static_assert(sizeof(Struct_1403eddf0_topicInfoPtr) == 0x28, "Struct_1403eddf0_topicInfoPtr layout");
 }
@@ -391,7 +392,7 @@ long long TESTopic::InitItemImpl_1403eddf0() {
                 Struct_1403eddf0_topicInfoPtr* topicInfoPtr = (Struct_1403eddf0_topicInfoPtr*)((long long**)this->topicInfos)[(long long)infoIdx];  // src: GUESS (medium) current topic info
                 if (topicInfoPtr) {
                     char* vtblPtr = (char*)topicInfoPtr->unk00;  // src: GUESS (medium) vtable of topic info
-                    topicInfoPtr->unk20 = (long long)this;
+                    topicInfoPtr->parentTopic = (long long)this;
                     ((TESForm*)topicInfoPtr)->InitItemImpl();
                     TESTopicInfo_SetInfoIndex((char*)topicInfoPtr, infoIdx);
                 }

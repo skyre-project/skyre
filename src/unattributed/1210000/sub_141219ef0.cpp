@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_141219ef0_dst) == 0x88, "Struct_141219ef0_dst layout
 }
 
 namespace {
-// Struct_141219ef0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141219ef0_src: a record only this function uses, as far as it is known; src: SHAPE (the class is MovementCorrection, field names from there)
 struct Struct_141219ef0_src {
     unsigned char _pad_0[0x4];
     float unk04;                        // 04
@@ -41,9 +41,9 @@ struct Struct_141219ef0_src {
     float unk2C;                        // 2C
     float unk30;                        // 30
     unsigned char _pad_34[0x48];
-    unsigned int unk7C;                 // 7C
-    unsigned int unk80;                 // 80
-    unsigned int unk84;                 // 84
+    unsigned int correctionStartTime;                 // 7C
+    unsigned int correctionEndTime;                 // 80
+    unsigned int correctionStartRotateTime;                 // 84
 };
 static_assert(sizeof(Struct_141219ef0_src) == 0x88, "Struct_141219ef0_src layout");
 }
@@ -176,9 +176,9 @@ extern "C" char sub_141219ef0(const Struct_141219ef0_src* src /* src: GUESS (med
 
     CopyZeroPoint((float*)&dst->unk34);
 
-    dst->unk7C = src->unk7C;
-    dst->unk80 = src->unk80;
-    dst->unk84 = src->unk84;
+    dst->unk7C = src->correctionStartTime;
+    dst->unk80 = src->correctionEndTime;
+    dst->unk84 = src->correctionStartRotateTime;
 
     CopyZeroPoint((float*)&dst->unk4C);
     CopyZeroPoint((float*)&dst->unk58);

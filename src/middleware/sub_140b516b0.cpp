@@ -3,10 +3,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140b516b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140b516b0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkpCollisionCallbackUtil, field names from there)
 struct Struct_140b516b0_a1 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char endOfStepCallbackUtil[0x8];  // 28  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140b516b0_a1) == 0x30, "Struct_140b516b0_a1 layout");
 }
@@ -16,7 +16,7 @@ extern "C" void* hkStringPtr_dtor(void* a1, void* a2, void* a3, void* a4);  // 1
 
 extern "C" void* sub_140b516b0(Struct_140b516b0_a1* self, void* a2, void* a3, void* a4) {
     *(void**)self = hkpAction_vftable_2;
-    hkStringPtr_dtor(&self->unk28, a2, a3, a4);
+    hkStringPtr_dtor(&self->endOfStepCallbackUtil, a2, a3, a4);
     *(void**)self = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

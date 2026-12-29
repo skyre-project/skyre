@@ -26,10 +26,11 @@ static_assert(sizeof(Struct_140ae95b0_unk00) == 0x30, "Struct_140ae95b0_unk00 la
 
 namespace {
 // Struct_140ae95b0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkStatisticsCollector at the same offsets
 struct Struct_140ae95b0_a2 {
     Struct_140ae95b0_unk00* unk00;  // 00
     unsigned char _pad_8[0x18];
-    char unk20;  // 20
+    char includeUnmanagedArrayMemory;  // 20
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_140ae95b0_a2) == 0x28, "Struct_140ae95b0_a2 layout");
@@ -47,7 +48,7 @@ extern "C" char str_1419e36d8[];
 extern "C" void sub_140ae95b0(hkbClipGenerator* a1, Struct_140ae95b0_a2* a2) {
     hkStatisticsCollectorUtil_addClassContents(a1, hkbClipGeneratorClass, a2);
     int v4 = a1->echos.capacityAndFlags;
-    if (v4 >= 0 || a2->unk20) {
+    if (v4 >= 0 || a2->includeUnmanagedArrayMemory) {
         if (v4 < 0)
             v4 &= 0x3fffffff;
         unsigned v5 = hkStatisticsCollector_getAllocatedSize(a1->echos.data, (unsigned)v4 << 4);

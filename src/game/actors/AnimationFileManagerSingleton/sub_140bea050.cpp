@@ -57,13 +57,14 @@ static_assert(sizeof(Struct_140bea050_entry) == 0x8, "Struct_140bea050_entry lay
 
 namespace {
 // Struct_140bea050_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of AnimationFileManagerSingleton at the same offsets
 struct Struct_140bea050_self {
     unsigned char _pad_0[0x8];
     Struct_140bea050_unk08_el* unk08;  // 08
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
-    Struct_140bea050_entry* unk20;      // 20
+    Struct_140bea050_entry* currentAnimation;      // 20
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
     unsigned int unk30;  // 30
@@ -106,7 +107,7 @@ extern "C" bool sub_140bea050(Struct_140bea050_self* self /* src: GUESS (medium)
         if (self->unk30) {
             char** tlsSlot = &((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
             for (;;) {
-                Struct_140bea050_entry* entry = &self->unk20[entryIndex];  // src: GUESS (medium)
+                Struct_140bea050_entry* entry = &self->currentAnimation[entryIndex];  // src: GUESS (medium)
                 Struct_140bea050_manager* manager = (Struct_140bea050_manager*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium)
                 if (entry->unk00) {
                     int stateBits = entry->unk00->unk0C & 0x70000000;  // src: GUESS (medium)
@@ -150,13 +151,13 @@ extern "C" bool sub_140bea050(Struct_140bea050_self* self /* src: GUESS (medium)
                 int rc = sub_140bc5420((self->unk08)[self->unk18 - 1].unk00, &item, 0, logName);
                 unsigned idx = 0xFFFFFFFFu;
                 if (!rc) {
-                    HeapAllocFunctor allocator((char*)&self->unk20);  // src: GUESS (medium)
+                    HeapAllocFunctor allocator((char*)&self->currentAnimation);  // src: GUESS (medium)
                     idx = BSTArrayBase_AddUninitialized(&self->unk30, &allocator, self->unk28, 8);
                 }
                 if (rc || idx == 0xFFFFFFFFu) {
                     pending = (Struct_140bc6940*)item;
                 } else {
-                    ((char**)self->unk20)[idx] = item;
+                    ((char**)self->currentAnimation)[idx] = item;
                     pending = 0;
                     item = 0;
                 }

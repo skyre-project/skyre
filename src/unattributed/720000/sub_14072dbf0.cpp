@@ -85,15 +85,16 @@ static_assert(sizeof(Struct_14072dbf0_p50) == 0xD8, "Struct_14072dbf0_p50 layout
 
 namespace {
 // Struct_14072dbf0_fleePkg: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of FleePackage at the same offsets
 struct Struct_14072dbf0_fleePkg {
     unsigned char _pad_0[0x40];
     void* unk40;  // 40
     unsigned char _pad_48[0xBC];
-    float unk104;  // 104
+    float fleeTimer;  // 104
     unsigned char _pad_108[0x4];
-    unsigned int unk10C;  // 10C
+    unsigned int refFleeToHandle;  // 10C
     unsigned char _pad_110[0x2];
-    unsigned char unk112;  // 112
+    unsigned char fleeSucceeded;  // 112
     unsigned char _pad_113[0x5];
 };
 static_assert(sizeof(Struct_14072dbf0_fleePkg) == 0x118, "Struct_14072dbf0_fleePkg layout");
@@ -257,7 +258,7 @@ extern "C" void sub_14072dbf0(AIProcess* self /* src: GUESS (medium) process bas
     }
     if (!chkPtr) return;
 
-    float prevTimer = fleePkg->unk104;  // src: GUESS (medium)
+    float prevTimer = fleePkg->fleeTimer;  // src: GUESS (medium)
     unsigned int refHandle;  // src: GUESS (medium) handle for actor
     if (!apActor || (apActor->_refCount & 0x3FF) != 0) {
         CreateRefHandle(&refHandle, (long long)apActor);
@@ -271,8 +272,8 @@ extern "C" void sub_14072dbf0(AIProcess* self /* src: GUESS (medium) process bas
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(closestHandle, &fleeTarget.p);  // src: GUESS (low)
 
     if (!fleeTarget.p) {
-        fleePkg->unk112 = 1;
-        fleePkg->unk104 = appTimer_2 + fleePkg->unk104;
+        fleePkg->fleeSucceeded = 1;
+        fleePkg->fleeTimer = appTimer_2 + fleePkg->fleeTimer;
         if (prevTimer >= fFleeIsSafeTimer) {
             self->AddToProcedureIndexRunning(apActor, 1);
         }
@@ -287,11 +288,11 @@ extern "C" void sub_14072dbf0(AIProcess* self /* src: GUESS (medium) process bas
 
     TESObjectCELL* actorCell = apActor->parentCell;  // src: GUESS (medium)
     if (actorCell) {
-        fleePkg->unk104 = fleePkg->unk104 - appTimer_2;
+        fleePkg->fleeTimer = fleePkg->fleeTimer - appTimer_2;
         float distSq = apActor->GetDistanceSqFromReference((TESObjectREFR*)fleeTarget.p, false, false);  // src: GUESS (medium)
         float thresh = (*(char*)&actorCell->cellFlags & 1) ? fFleeDistanceInterior : fFleeDistanceExterior;
         if (distSq < (thresh * thresh) && Actor_IsPathingComplete(apActor)) {
-            unsigned int pendingId = fleePkg->unk10C;  // src: GUESS (low)
+            unsigned int pendingId = fleePkg->refFleeToHandle;  // src: GUESS (low)
             RefHandlePtr pendingRef;  // src: GUESS (low)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&pendingId, &pendingRef.p);  // src: GUESS (low)
             float essentialDown = self->essentialDownTimer;  // src: GUESS (medium)
@@ -357,12 +358,12 @@ extern "C" void sub_14072dbf0(AIProcess* self /* src: GUESS (medium) process bas
                     return;
                 }
             }
-            fleePkg->unk112 = 0;
-            *(unsigned int*)&fleePkg->unk104 = 0;
+            fleePkg->fleeSucceeded = 0;
+            *(unsigned int*)&fleePkg->fleeTimer = 0;
         }
         if (Actor_IsPathingComplete(apActor)) {
-            fleePkg->unk112 = 1;
-            fleePkg->unk104 = appTimer_2 + fleePkg->unk104;
+            fleePkg->fleeSucceeded = 1;
+            fleePkg->fleeTimer = appTimer_2 + fleePkg->fleeTimer;
             if (prevTimer >= fFleeIsSafeTimer) {
                 self->AddToProcedureIndexRunning(apActor, 1);
             }

@@ -4,7 +4,7 @@
 // their empty state, construct the sub-object at +0x98, clear +0xd8, then copy-assign the rest.
 
 namespace {
-// Struct_14013cb90_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14013cb90_d: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of UI_Text, field names from there)
 struct Struct_14013cb90_d {
     void* unk00;                        // 00
     unsigned char _pad_8[0x50];
@@ -17,7 +17,7 @@ struct Struct_14013cb90_d {
     unsigned long long unk88;           // 88
     unsigned long long unk90;           // 90
     unsigned char unk98[0x40];          // 98  src: SHAPE (embedded object: address only)
-    unsigned long long unkD8;           // D8
+    unsigned long long debugText;           // D8
 };
 static_assert(sizeof(Struct_14013cb90_d) == 0xE0, "Struct_14013cb90_d layout");
 }
@@ -58,7 +58,7 @@ extern "C" char* sub_14013cb90(void* al, char* first, char* last, char* dest) {
     d->unk90 = 0xf;
     d->unk78 = 0;
     GFxDrawTextManager_TextParams_ctor((char*)&d->unk98);
-    d->unkD8 = 0;
+    d->debugText = 0;
     UI_Text_assign(d, first);
     g.last += 0xe8;
   }

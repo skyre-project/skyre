@@ -11,13 +11,14 @@ struct Opaque_1414adb40_ctxObj;
 
 namespace {
 // Struct_1414adb40_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSScript::ObjectTypeInfo at the same offsets
 struct Struct_1414adb40_node {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* parentTypeInfo;  // 10
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int linkedValid;  // 20
     unsigned char _pad_24[0xC];
-    void* unk30;  // 30
+    void* data;  // 30
 };
 static_assert(sizeof(Struct_1414adb40_node) == 0x38, "Struct_1414adb40_node layout");
 }
@@ -37,30 +38,30 @@ extern "C" unsigned int sub_1414adb40(Struct_1414adb40_node* node /* src: GUESS 
     void* pending = 0;  // src: GUESS (low)
     void* tmp = 0;  // src: GUESS (low)
     unsigned int result = 1;  // src: GUESS (medium)
-    unsigned int flags = node->unk20;  // src: GUESS (medium)
+    unsigned int flags = node->linkedValid;  // src: GUESS (medium)
     // Node is only evaluated when both low status bits are set.
     if ((flags & 3) != 3)
         return result;
     if (mode == 0) {
-        Struct_1414adb40_node* child = (Struct_1414adb40_node*)node->unk10;  // src: GUESS (medium) [retyped child -> Struct_1414adb40_node: GUESS (confidence: low), read off the code]
+        Struct_1414adb40_node* child = (Struct_1414adb40_node*)node->parentTypeInfo;  // src: GUESS (medium) [retyped child -> Struct_1414adb40_node: GUESS (confidence: low), read off the code]
         if (child) {
             result = sub_1414adb40(child, state, 0);
-            flags = node->unk20;
+            flags = node->linkedValid;
         }
     }
     unsigned char bits = 0;  // src: GUESS (low)
-    char* cur = (char*)node->unk30 + 8 * ((flags >> 2) & 0x3f);  // src: GUESS (medium)
+    char* cur = (char*)node->data + 8 * ((flags >> 2) & 0x3f);  // src: GUESS (medium)
     char* end = cur + 0x10 * ((flags >> 8) & 0x3ff);
     for (; cur != end; cur += 0x10) {
         if (result != 1)
             break;
-        if (node->unk20 & 0xFC0000) {
-            unsigned int masked = node->unk20 & 0xFC0000;  // src: GUESS (low)
+        if (node->linkedValid & 0xFC0000) {
+            unsigned int masked = node->linkedValid & 0xFC0000;  // src: GUESS (low)
             unsigned char newBits;  // src: GUESS (low)
             if (masked >= 0x800000)
                 newBits = bits + 0x20;
             else
-                newBits = ((node->unk20 >> 0x12) & 0x3f) + bits;
+                newBits = ((node->linkedValid >> 0x12) & 0x3f) + bits;
             bits = newBits & 0x3f;
         }
         ++*(int*)&state->unk14;
@@ -94,7 +95,7 @@ extern "C" unsigned int sub_1414adb40(Struct_1414adb40_node* node /* src: GUESS 
     }
     // Mode 2 walks the child only if this node's predicates all passed.
     if (mode == 2) {
-        Struct_1414adb40_node* child = (Struct_1414adb40_node*)node->unk10;  // src: GUESS (medium)
+        Struct_1414adb40_node* child = (Struct_1414adb40_node*)node->parentTypeInfo;  // src: GUESS (medium)
         if (child && result == 1)
             return sub_1414adb40(child, state, 2);
     }

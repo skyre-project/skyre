@@ -4,11 +4,11 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140d59260_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d59260_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASFnCall, field names from there)
 struct Struct_140d59260_a1 {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* Env;                        // 30
+    int NArgs;                          // 38
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140d59260_a1) == 0x40, "Struct_140d59260_a1 layout");
@@ -26,12 +26,12 @@ extern "C" long long sub_140d59260(Struct_140d59260_a1* a1) {
     char* result = (char*)GFx_SpriteGetTarget((char*)a1);
     GFxSprite* v3 = (GFxSprite*)result;
     if (result) {
-        if (a1->unk38 >= 2) {
+        if (a1->NArgs >= 2) {
             char* v4 = GASFnCall_Arg((char*)a1, 0);
-            double d1 = GASValue_ToNumber((Val*)v4, (char*)a1->unk30);
+            double d1 = GASValue_ToNumber((Val*)v4, (char*)a1->Env);
             float x7 = d1;
             char* v5 = GASFnCall_Arg((char*)a1, 1);
-            double d2 = GASValue_ToNumber((Val*)v5, (char*)a1->unk30);
+            double d2 = GASValue_ToNumber((Val*)v5, (char*)a1->Env);
             float x6 = d2;
             GFxSprite_AcquirePath(v3, 0);
             x6 = x6 * kFloat_20;

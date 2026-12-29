@@ -6,9 +6,10 @@
 
 namespace {
 // Struct_140b9e470_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkpCharacterProxy at the same offsets
 struct Struct_140b9e470_self {
     unsigned char _pad_0[0xC8];
-    void* unkC8;                        // C8
+    void* listeners;                        // C8
     int unkD0;                          // D0
     unsigned char _pad_D4[0x4];
 };
@@ -18,7 +19,7 @@ extern "C" void sub_140b9e470(Struct_140b9e470_self* self, void* key) {
     long long n = self->unkD0;
     int idx = 0;
     if (n > 0) {
-        void** arr = (void**)self->unkC8;
+        void** arr = (void**)self->listeners;
         for (long long i = 0; i < n; ++i, ++idx)
             if (arr[i] == key) goto found;
     }
@@ -27,7 +28,7 @@ found:
     self->unkD0 -= 1;
     long long last = self->unkD0;
     if ((int)last != idx) {
-        void** arr = (void**)self->unkC8;
+        void** arr = (void**)self->listeners;
         arr[idx] = arr[last];
     }
 }

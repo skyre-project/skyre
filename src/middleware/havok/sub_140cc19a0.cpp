@@ -7,9 +7,10 @@
 
 namespace {
 // Struct_140cc19a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkXmlStreamParser at the same offsets
 struct Struct_140cc19a0_a1 {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
+    void* keys;                        // 28
     int unk30;                          // 30
     unsigned char _pad_34[0x4];
 };
@@ -37,7 +38,7 @@ extern "C" void* sub_140cc19a0(Struct_140cc19a0_a1* parser /* name src: FO4_PDB 
     if (parser->unk30 > 0) {
         offset = 0;
         do {
-            v7 = *(void**)((char*)parser->unk28 + offset);
+            v7 = *(void**)((char*)parser->keys + offset);
             keyStream = hkOstream_write_char_const(stream, DAT_1419c04a8);
             equalsStream = ((void* (*)(void*, const void*))hkOstream_write_char_const)(keyStream, v7);
             ((void* (*)(void*, const void*))hkOstream_write_char_const)(equalsStream, DAT_141a1ed80);

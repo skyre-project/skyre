@@ -9,9 +9,10 @@
 
 namespace {
 // Struct_140ace490_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkbBehaviorGraph at the same offsets
 struct Struct_140ace490_a1 {
     unsigned char _pad_0[0xF0];
-    void* unkF0;  // F0
+    void* stateListenerTemplateToCloneMap;  // F0
 };
 static_assert(sizeof(Struct_140ace490_a1) == 0xF8, "Struct_140ace490_a1 layout");
 }
@@ -35,13 +36,13 @@ extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned 
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 
 extern "C" void* sub_140ace490(Struct_140ace490_a1* self, BSiStateTaggingUtils__BSiStateTaggingStateListener* stateListener) {
-    char* unkF0 = (char*)self->unkF0;
+    char* unkF0 = (char*)self->stateListenerTemplateToCloneMap;
     void* result;
     if (!unkF0 || (result = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(unkF0, stateListener, 0)) == 0) {
         result = ((void* (*)(char*))(*(BSiStateTaggingUtils__BSiStateTaggingStateListener_vtbl**)(stateListener))->clone)((char*)stateListener);
         if (!result)
             return result;
-        if (!self->unkF0) {
+        if (!self->stateListenerTemplateToCloneMap) {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* mm = tls->heap;
             Struct_140ace490_v8* object = (Struct_140ace490_v8*)mm->blockAlloc(0x10);
@@ -50,9 +51,9 @@ extern "C" void* sub_140ace490(Struct_140ace490_a1* self, BSiStateTaggingUtils__
                 object->unk08 = 0;
                 object->unk0C = 0xFFFFFFFF;
             }
-            self->unkF0 = object;
+            self->stateListenerTemplateToCloneMap = object;
         }
-        hkMapBase_insert_a6a60((Map*)self->unkF0, hkContainerHeapAllocator_s_alloc, (unsigned long long)stateListener, (unsigned long long)result);
+        hkMapBase_insert_a6a60((Map*)self->stateListenerTemplateToCloneMap, hkContainerHeapAllocator_s_alloc, (unsigned long long)stateListener, (unsigned long long)result);
     }
     hkReferencedObject_AddReference((char*)result);
     return result;

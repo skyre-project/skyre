@@ -19,6 +19,7 @@ static_assert(sizeof(Struct_14091ec10_v3) == 0x28, "Struct_14091ec10_v3 layout")
 
 namespace {
 // Struct_14091ec10_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CraftingSubMenus::EnchantConstructMenu at the same offsets
 struct Struct_14091ec10_v2 {
     unsigned char _pad_0[0x38];
     void* unk38;                        // 38
@@ -26,19 +27,19 @@ struct Struct_14091ec10_v2 {
     unsigned char _pad_44[0x4];
     void* unk48;  // 48
     unsigned char _pad_50[0xC8];
-    void* unk118;  // 118
+    void* listEntries;  // 118
     unsigned char _pad_120[0x8];
     unsigned int unk128;  // 128
     unsigned char _pad_12C[0x74];
-    void* unk1A0;  // 1A0
+    void* craftItemPreview;  // 1A0
     unsigned char _pad_1A8[0x38];
     long long unk1E0;  // 1E0
     unsigned char _pad_1E8[0x18];
-    unsigned int unk200;  // 200
+    unsigned int sliderEnchantmentIndex;  // 200
     unsigned char _pad_204[0xC];
-    unsigned int unk210;                // 210
-    float unk214;                       // 214
-    float unk218;                       // 218
+    unsigned int enabledFilters;                // 210
+    float enchantmentCost;                       // 214
+    float chargeAmount;                       // 218
     unsigned char _pad_21C[0x4];
 };
 static_assert(sizeof(Struct_14091ec10_v2) == 0x220, "Struct_14091ec10_v2 layout");
@@ -72,14 +73,14 @@ extern "C" long long sub_14091ec10(FxDelegateArgs* self) {
     char* result = nullptr;
     Struct_14091ec10_v2* v2 = (Struct_14091ec10_v2*)self->_handler;
     if (self->_numArgs) {
-        unsigned idx = v2->unk200;
+        unsigned idx = v2->sliderEnchantmentIndex;
         if (idx < v2->unk128) {
-            Struct_14091ec10_v3* v3 = (Struct_14091ec10_v3*)((char**)v2->unk118)[(long long)idx];
+            Struct_14091ec10_v3* v3 = (Struct_14091ec10_v3*)((char**)v2->listEntries)[(long long)idx];
             if (v3->unk0C == 0x10) {
                 float v4 = v3->unk20;
                 v3->unk20 = *(double*)&self->_args->Value;
                 CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment(v2);
-                if (v2->unk218 < v2->unk214) {
+                if (v2->chargeAmount < v2->enchantmentCost) {
                     SendHUDMessage_ShowHUDMessage(sEnchantInsufficientCharge, 0, true);
                     void* c = TESAudio_GetNoActivationSound();
                     UIUtils_PlayMenuSound_92170((char*)c);
@@ -93,14 +94,14 @@ extern "C" long long sub_14091ec10(FxDelegateArgs* self) {
                                                     str_SetSliderValue, (char*)&r.a, 1,
                                                     (v2->unk40 & 0x8F) == 8);
                 }
-                CraftingSubMenus_EnchantConstructMenu_SetFilter(v2, v2->unk210, 0);
-                CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(v2, &v2->unk118, 0);
+                CraftingSubMenus_EnchantConstructMenu_SetFilter(v2, v2->enabledFilters, 0);
+                CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(v2, &v2->listEntries, 0);
                 result = (char*)(v2->unk1E0);
                 if (result) {
                     Rec q;
                     q.a = 0;
                     q.b = 0;
-                    void* v7 = v2->unk1A0;
+                    void* v7 = v2->craftItemPreview;
                     if (v7)
                         CraftingSubMenu_SetItemInfo_Entry(v2, v7);
                     else

@@ -5,11 +5,11 @@
 #include <intrin.h>
 
 namespace {
-// Struct_141371a20_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141371a20_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
 struct Struct_141371a20_a2 {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int status;                          // 0C
+    int code;                          // 10
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141371a20_a2) == 0x18, "Struct_141371a20_a2 layout");
@@ -148,7 +148,7 @@ extern "C" __int64 sub_141371a20(uint64_t* client /* src: GUESS (medium) */, Str
     }
 
     {
-        PairObj tmp(reply->unk0C, reply->unk10, accum.buf, accum.len);
+        PairObj tmp(reply->status, reply->code, accum.buf, accum.len);
         Struct_141371a20_dst* dst = (Struct_141371a20_dst*)client[0x4605];
         dst->unk90 = tmp.a;
         dst->unk94 = tmp.b;
@@ -166,6 +166,6 @@ extern "C" __int64 sub_141371a20(uint64_t* client /* src: GUESS (medium) */, Str
 
     Struct_141371a20_vtbl* vtbl = (Struct_141371a20_vtbl*)*client;
     __int64 dispatchResult = (((long long (*)(uint64_t*, uint32_t, uint32_t))vtbl->unk28))(
-        client, reply->unk0C, reply->unk10);
+        client, reply->status, reply->code);
     return (((long long (*)(uint64_t*, long long))vtbl->unk30))(client, dispatchResult);
 }

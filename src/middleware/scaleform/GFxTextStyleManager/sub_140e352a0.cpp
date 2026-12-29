@@ -4,8 +4,9 @@
 
 namespace {
 // Struct_140e352a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxTextStyleManager at the same offsets
 struct Struct_140e352a0_self {
-    long long unk00;                    // 00
+    long long Styles;                    // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
@@ -31,7 +32,7 @@ extern "C" unsigned long long sub_140e352a0(Struct_140e352a0_self* self, int ref
     if (entryIndex < 0)
         entry = 0;
     else
-        entry = self->unk00 + 8 * (5 * entryIndex + 3);
+        entry = self->Styles + 8 * (5 * entryIndex + 3);
     long long slot = entry + 0x18;  // src: GUESS (medium)
     if (!entry)
         slot = 0;

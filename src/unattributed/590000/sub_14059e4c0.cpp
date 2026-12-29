@@ -6,10 +6,10 @@
 #include "skd_ints.h"
 
 namespace {
-// Struct_14059e4c0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14059e4c0_owner: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of SynchronizedQueue, field names from there)
 struct Struct_14059e4c0_owner {
     unsigned char _pad_0[0x34];
-    unsigned int unk34;  // 34
+    unsigned int queueLock;  // 34
 };
 static_assert(sizeof(Struct_14059e4c0_owner) == 0x38, "Struct_14059e4c0_owner layout");
 }
@@ -79,7 +79,7 @@ struct LockGuard {
 
 // owner holds the queue's spin lock at +0x34 and the thread record lookup
 extern "C" bool sub_14059e4c0(Struct_14059e4c0_owner* owner /* src: GUESS (medium) */, u64* outVal /* src: GUESS (high) */) {
-    LockGuard guard((volatile unsigned long*)&owner->unk34);  // src: GUESS (medium)
+    LockGuard guard((volatile unsigned long*)&owner->queueLock);  // src: GUESS (medium)
     ThreadRecord* rec = (ThreadRecord*)SynchronizedQueue_GetThreadInterface_9e280(owner);  // src: GUESS (medium)
     unsigned spins = 0;  // src: GUESS (medium)
     Node* volatile head = nullptr;  // src: GUESS (medium)

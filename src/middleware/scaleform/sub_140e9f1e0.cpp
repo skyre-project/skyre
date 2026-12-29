@@ -6,9 +6,10 @@
 
 namespace {
 // Struct_140e9f1e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxGlyphRasterCache at the same offsets
 struct Struct_140e9f1e0_a1 {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int TextureWidth;                 // 00
+    unsigned int TextureHeight;                 // 04
     unsigned int unk08;                 // 08
     int unk0C;                          // 0C
     int unk10;                          // 10
@@ -65,8 +66,8 @@ extern "C" long long sub_140e9f1e0(Struct_140e9f1e0_a1* self, unsigned texWidth 
     slotPadding = 3;
     if (maxNumTextures <= 0x20)
         unk08 = maxNumTextures;
-    self->unk00 = 1u << widthShift;
-    self->unk04 = 1u << i;
+    self->TextureWidth = 1u << widthShift;
+    self->TextureHeight = 1u << i;
     self->unk08 = unk08;
     self->unk14 = 1.0f / (float)(long long)(1u << widthShift);
     self->unk18 = 1.0f / (float)(long long)(1u << i);

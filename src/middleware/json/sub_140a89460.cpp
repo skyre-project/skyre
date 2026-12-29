@@ -14,11 +14,12 @@ static_assert(sizeof(Struct_140a89460_a4) == 0x28, "Struct_140a89460_a4 layout")
 
 namespace {
 // Struct_140a89460_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of Reader at the same offsets
 struct Struct_140a89460_a1 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x48];          // 28  src: SHAPE (embedded object: address only)
-    unsigned long long unk70;           // 70
-    unsigned long long unk78;           // 78
+    unsigned char errors[0x48];          // 28  src: SHAPE (embedded object: address only)
+    unsigned long long begin;           // 70
+    unsigned long long end;           // 78
 };
 static_assert(sizeof(Struct_140a89460_a1) == 0x80, "Struct_140a89460_a1 layout");
 }
@@ -61,8 +62,8 @@ extern "C" void std_deque_Json_Reader_ErrorInfo_push_back(char* self, void* rec)
 extern "C" void _invalid_parameter_noinfo_noreturn();
 
 extern "C" char sub_140a89460(Struct_140a89460_a1* self /* src: GUESS (medium) */, Struct_140a89460_a2* value /* src: GUESS (low) */, Str* object /* src: GUESS (low) */, Struct_140a89460_a4* extraValue /* src: GUESS (medium) */) {
-    unsigned long long base = self->unk70;
-    unsigned long long avail = self->unk78 - base;
+    unsigned long long base = self->begin;
+    unsigned long long avail = self->end - base;
     unsigned long long unk18 = value->unk18;
     if (unk18 > avail)
         return 0;
@@ -83,10 +84,10 @@ extern "C" char sub_140a89460(Struct_140a89460_a1* self /* src: GUESS (medium) *
         if (object->cap >= 0x10)
             p = object->ptr;
         std_string_assign_0d1b0((long long*)&blk.s, p, object->size);
-        base = self->unk70;
+        base = self->begin;
     }
     blk.v18 = base + extraValue->unk18;
-    std_deque_Json_Reader_ErrorInfo_push_back((char*)&self->unk28, &blk);
+    std_deque_Json_Reader_ErrorInfo_push_back((char*)&self->errors, &blk);
     if (blk.s.cap >= 0x10) {
         unsigned long long p = (unsigned long long)blk.s.ptr;
         if (blk.s.cap + 1 >= 0x1000) {

@@ -4,11 +4,11 @@
 // sub_140e86d50: indexed slot getter over a growable array; on failure returns a lazily initialised static fallback slot
 
 namespace {
-// Struct_140e86d50_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140e86d50_a1: the part of an object this function uses; src: SHAPE (a view, passed to methods of GFxVertexArray, field names from there)
 struct Struct_140e86d50_a1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    char* unk10;                        // 10
+    unsigned long long pData;           // 08
+    char* pVertexDesc;                        // 10
 };
 static_assert(sizeof(Struct_140e86d50_a1) == 0x18, "Struct_140e86d50_a1 layout");
 }
@@ -58,9 +58,9 @@ extern "C" unsigned long long* sub_140e86d50(Struct_140e86d50_a1* self /* src: G
             return (unsigned long long*)opsOut;
         }
     }
-    Struct_140e86d50_d* d = (Struct_140e86d50_d*)self->unk10;
+    Struct_140e86d50_d* d = (Struct_140e86d50_d*)self->pVertexDesc;
     ((unsigned int*)self)[0] = vertexCount + 1;
-    unsigned long long base = self->unk08;
+    unsigned long long base = self->pData;
     unsigned int vertexOffset = vertexCount * d->unk04;
     opsOut->unk08 = d->unk08;
     opsOut->unk00 = base + vertexOffset;

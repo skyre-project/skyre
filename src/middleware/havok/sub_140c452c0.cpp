@@ -36,10 +36,10 @@ struct Struct_140c452c0_prev {
 }
 
 namespace {
-// Struct_140c452c0_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140c452c0_body: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkpEntity, field names from there)
 struct Struct_140c452c0_body {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x8];  // 150  src: SHAPE (embedded object: address only)
+    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only)
     unsigned char _pad_158[0x68];
     unsigned char unk1C0[0x8];  // 1C0
     unsigned char _pad_1C8[0x18];
@@ -245,7 +245,7 @@ extern "C" void sub_140c452c0(float dt, Struct_140c452c0_ctrl* ctrl, Bones* bone
             }
             hkpEntity_Activate(body);
             typedef void (*SetVelFn)(void*, const __m128*);
-            void* motion = &body->unk150;
+            void* motion = &body->motion;
             ((SetVelFn)(*(void***)motion)[0x80 / 8])(motion, &linVel);
         }
 
@@ -275,7 +275,7 @@ extern "C" void sub_140c452c0(float dt, Struct_140c452c0_ctrl* ctrl, Bones* bone
             }
             hkpEntity_Activate(body);
             typedef void (*SetVelFn)(void*, const __m128*);
-            void* motion = &body->unk150;
+            void* motion = &body->motion;
             ((SetVelFn)(*(void***)motion)[0x88 / 8])(motion, &angVel);
         }
     }

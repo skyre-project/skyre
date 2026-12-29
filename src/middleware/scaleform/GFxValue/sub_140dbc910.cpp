@@ -13,12 +13,12 @@ struct Struct_140dbc910_heap {
 }
 
 namespace {
-// Struct_140dbc910_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140dbc910_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GMsgFormat, field names from there)
 struct Struct_140dbc910_a1 {
     unsigned char _pad_0[0x9];
-    unsigned char unk09;  // 09
+    unsigned char FirstArgNum;  // 09
     unsigned char _pad_A[0x1D6];
-    unsigned char unk1E0[0x8];  // 1E0  src: SHAPE (embedded object: address only)
+    unsigned char MemPool[0x8];  // 1E0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140dbc910_a1) == 0x1E8, "Struct_140dbc910_a1 layout");
 }
@@ -43,7 +43,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" int sub_140dbc910(Struct_140dbc910_a1* a1, int* a2) {
     char res = GMsgFormat_NextFormatter((char*)a1);
     if (res) {
-        Struct_140dbc910_allocBase* allocBase = (Struct_140dbc910_allocBase*)&a1->unk1E0;
+        Struct_140dbc910_allocBase* allocBase = (Struct_140dbc910_allocBase*)&a1->MemPool;
         do {
             void* mem;
             if (allocBase->unk210 >= 0x60) {
@@ -72,6 +72,6 @@ extern "C" int sub_140dbc910(Struct_140dbc910_a1* a1, int* a2) {
             res = GMsgFormat_NextFormatter((char*)a1);
         } while (res);
     }
-    ++a1->unk09;
+    ++a1->FirstArgNum;
     return res;
 }

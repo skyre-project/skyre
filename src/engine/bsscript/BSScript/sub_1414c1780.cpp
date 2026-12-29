@@ -8,13 +8,13 @@
 struct BSTCommonLLMessageQueue;
 
 namespace {
-// Struct_1414c1780_vm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1414c1780_vm: a record only this function uses, as far as it is known; src: SHAPE (the class is BSScript::Internal::VirtualMachine, field names from there)
 struct Struct_1414c1780_vm {
     unsigned char _pad_0[0x18];
     unsigned char unk18[0x8208];        // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk8220[0x28];        // 8220  src: SHAPE (embedded object: address only)
-    unsigned char unk8248[0x30];        // 8248  src: SHAPE (embedded object: address only)
-    unsigned int unk8278;               // 8278
+    unsigned char funcMsgQueue[0x28];        // 8220  src: SHAPE (embedded object: address only)
+    unsigned char overflowFuncMsgs[0x30];        // 8248  src: SHAPE (embedded object: address only)
+    unsigned int uiWaitingFunctionMessages;               // 8278
 };
 static_assert(sizeof(Struct_1414c1780_vm) == 0x827C, "Struct_1414c1780_vm layout");
 }
@@ -42,7 +42,7 @@ extern "C" unsigned int sub_1414c39f0(BSTCommonLLMessageQueue* a1, void* a2);
 extern "C" int sub_1414c37e0(void* a1, void* a2);
 
 extern "C" bool sub_1414c1780(Struct_1414c1780_vm* vm /* src: GUESS (medium) */, BSStorage* akStorage /* src: FO4_PDB */ /* name src: FO4_PDB */) {
-    uint32_t val = vm->unk8278;  // src: GUESS (medium)
+    uint32_t val = vm->uiWaitingFunctionMessages;  // src: GUESS (medium)
     if ((unsigned char)akStorage->swapBytes != 0)
         val = _byteswap_ulong(val);  // stream flag: value written in opposite byte order
 
@@ -66,8 +66,8 @@ extern "C" bool sub_1414c1780(Struct_1414c1780_vm* vm /* src: GUESS (medium) */,
     ctx.base18 = (char*)&vm->unk18;
     ctx.ok = true;
 
-    sub_1414c39f0((BSTCommonLLMessageQueue*)&vm->unk8220, &ctx);
-    sub_1414c37e0(&vm->unk8248, &ctx);
+    sub_1414c39f0((BSTCommonLLMessageQueue*)&vm->funcMsgQueue, &ctx);
+    sub_1414c37e0(&vm->overflowFuncMsgs, &ctx);
 
     bool ok = ctx.ok;  // src: GUESS (high)
     if (!ok) {

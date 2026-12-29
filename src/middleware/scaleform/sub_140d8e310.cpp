@@ -23,16 +23,16 @@ struct Struct_140d8e310_uintptr_t_b {
 }
 
 namespace {
-// Struct_140d8e310_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d8e310_p: a record only this function uses, as far as it is known; src: SHAPE (the class is GFxEditTextCharacterDef, field names from there)
 struct Struct_140d8e310_p {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x18];
     int unk20;  // 20
     unsigned char _pad_24[0x4];
     void* unk28;  // 28
     unsigned char _pad_30[0x30];
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk68[0x8];           // 68  src: SHAPE (embedded object: address only)
+    unsigned char DefaultText[0x8];           // 60  src: SHAPE (embedded object: address only)
+    unsigned char VariableName[0x8];           // 68  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d8e310_p) == 0x70, "Struct_140d8e310_p layout");
 }
@@ -43,11 +43,11 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 
 extern "C" void* sub_140d8e310(Struct_140d8e310_p* p) {
-    uintptr_t variableText = *(uintptr_t*)&p->unk68;
-    p->unk00 = GFxEditTextCharacterDef_vftable;
+    uintptr_t variableText = *(uintptr_t*)&p->VariableName;
+    p->__vftable = GFxEditTextCharacterDef_vftable;
     if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d8e310_uintptr_t*)(variableText & ~(uintptr_t)3))->unk08[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(variableText & ~(uintptr_t)3));
-    uintptr_t defaultText = *(uintptr_t*)&p->unk60;
+    uintptr_t defaultText = *(uintptr_t*)&p->DefaultText;
     if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d8e310_uintptr_t_b*)(defaultText & ~(uintptr_t)3))->unk08[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(defaultText & ~(uintptr_t)3));
     if (p->unk20 == 0) {
@@ -55,6 +55,6 @@ extern "C" void* sub_140d8e310(Struct_140d8e310_p* p) {
         if (unk28)
             GFxResource_Release_07fb0((void**)unk28);
     }
-    p->unk00 = GFxResource_vftable;
+    p->__vftable = GFxResource_vftable;
     return GFxResource_vftable;
 }

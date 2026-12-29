@@ -4,10 +4,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140b1e9b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140b1e9b0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkbHandIkDriverInfo, field names from there)
 struct Struct_140b1e9b0_a1 {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
+    char* hands;                        // 10
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
 };
@@ -48,7 +48,7 @@ extern "C" char sub_140b1e9b0(Struct_140b1e9b0_a1* a1, Struct_140b1e9b0_a2* a2, 
     float eps = kFloat_0p0001;
     long long i = 0;
     for (;;) {
-        Struct_140b1e9b0_e* e = (Struct_140b1e9b0_e*)(a1->unk10 + i);
+        Struct_140b1e9b0_e* e = (Struct_140b1e9b0_e*)(a1->hands + i);
         if (e->unk48 < 0) break;
         if (e->unk4C < 0) break;
         if (e->unk50 < 0) break;

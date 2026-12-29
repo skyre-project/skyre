@@ -33,14 +33,15 @@ struct Struct_140584ba0_list {
 };
 
 // Struct_140584ba0_content: BSPlatform::BSUserContent; src: SHAPE
+// field names: those of BSPlatform::BSUserContent at the same offsets
 struct Struct_140584ba0_content {
     const void* vtbl;                   // 000
     BSStringRaw unk08[9];               // 008
-    Struct_140584ba0_rec98 unk98;       // 098
+    Struct_140584ba0_rec98 version;       // 098
     BSStringRaw unkB0;                  // 0B0
     unsigned long long unkC0;           // 0C0
     unsigned long long unkC8;           // 0C8
-    Struct_140584ba0_recD0 unkD0;       // 0D0
+    Struct_140584ba0_recD0 contentId;       // 0D0
     unsigned long long unkF8;           // 0F8
     unsigned char unk100[0x13];         // 100  nineteen flags
     unsigned char _pad_113;
@@ -66,7 +67,7 @@ struct Struct_140584ba0_content {
     clib::BSTArray<Struct_140584ba0_shared> unk228;  // 228
     Struct_140584ba0_list unk240;                    // 240
     unsigned char unk258;                            // 258
-    unsigned char unk259;                            // 259
+    unsigned char isBundle;                            // 259
     unsigned char _pad_25A[6];
     BSStringRaw unk260;                 // 260
     BSStringRaw unk270;                 // 270
@@ -74,7 +75,7 @@ struct Struct_140584ba0_content {
     unsigned char _pad_281[7];
     unsigned long long unk288[4];  // 288
 };
-static_assert(offsetof(Struct_140584ba0_content, unk98) == 0x98, "Struct_140584ba0_content layout");
+static_assert(offsetof(Struct_140584ba0_content, version) == 0x98, "Struct_140584ba0_content layout");
 static_assert(offsetof(Struct_140584ba0_content, unk114) == 0x114, "Struct_140584ba0_content layout");
 static_assert(offsetof(Struct_140584ba0_content, unk190) == 0x190, "Struct_140584ba0_content layout");
 static_assert(offsetof(Struct_140584ba0_content, unk1F8) == 0x1F8, "Struct_140584ba0_content layout");
@@ -137,11 +138,11 @@ extern "C" Struct_140584ba0_content* sub_140584ba0(Struct_140584ba0_content* sel
     self->vtbl = BSPlatform_BSUserContent_vftable;
     for (int i = 0; i < 9; ++i)
         CopyString(&self->unk08[i], other->unk08[i]);
-    Rec_ctor_e7ac0(&self->unk98, &other->unk98);
+    Rec_ctor_e7ac0(&self->version, &other->version);
     CopyString(&self->unkB0, other->unkB0);
     self->unkC0 = other->unkC0;
     self->unkC8 = other->unkC8;
-    BSPlatform_ContentId_ContentId_Copy(&self->unkD0, &other->unkD0);
+    BSPlatform_ContentId_ContentId_Copy(&self->contentId, &other->contentId);
     self->unkF8 = other->unkF8;
     for (int i = 0; i < 0x13; ++i)
         self->unk100[i] = other->unk100[i];
@@ -166,7 +167,7 @@ extern "C" Struct_140584ba0_content* sub_140584ba0(Struct_140584ba0_content* sel
     CopyArray(&self->unk228, other->unk228, CopyShared);
     BSTHashMap_CopyFrom_84950(&self->unk240, &other->unk240);
     self->unk258 = other->unk258;
-    self->unk259 = other->unk259;
+    self->isBundle = other->isBundle;
     CopyString(&self->unk260, other->unk260);
     CopyString(&self->unk270, other->unk270);
     self->unk280 = other->unk280;

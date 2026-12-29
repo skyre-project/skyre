@@ -13,17 +13,18 @@ static_assert(sizeof(Struct_140e18ac0_self_unk48) == 0x10, "Struct_140e18ac0_sel
 
 namespace {
 // Struct_140e18ac0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxFontResource at the same offsets
 struct Struct_140e18ac0_self {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* pFont;                        // 18
+    void* pTGData;                        // 20
     unsigned char _pad_28[0x8];
     void* unk30;                        // 30
     void* unk38;                        // 38
-    char unk40;                         // 40
+    char HandlerArrayFlag;                         // 40
     unsigned char _pad_41[0x7];
-    Struct_140e18ac0_self_unk48* unk48;  // 48
+    Struct_140e18ac0_self_unk48* pHandler;  // 48
 };
 static_assert(sizeof(Struct_140e18ac0_self) == 0x50, "Struct_140e18ac0_self layout");
 }
@@ -37,32 +38,32 @@ extern "C" void crt_global_delete();  // 141177a80
 // Object teardown: resets vtables, releases child list/members, optionally frees (flags a2).
 extern "C" void* sub_140e18ac0(Struct_140e18ac0_self* a1, char a2) {
     Struct_140e18ac0_self* self = a1;
-    self->unk00 = GFxFontResource_vftable;
-    if (self->unk40 == 0) {
-        void* o = self->unk48;
+    self->__vftable = GFxFontResource_vftable;
+    if (self->HandlerArrayFlag == 0) {
+        void* o = self->pHandler;
         if (o)
             (*(void (**)(void*, void*))(*(char**)o + 8))(o, self);
     } else {
         unsigned i = 0;
-        if (self->unk48->unk08) {
+        if (self->pHandler->unk08) {
             unsigned long long idx = 0;
             do {
-                void* elem = ((void**)*(void**)self->unk48)[idx];
+                void* elem = ((void**)*(void**)self->pHandler)[idx];
                 (*(void (**)(void*, void*))(*(char**)elem + 8))(elem, self);
                 idx = ++i;
-            } while ((unsigned long long)i < self->unk48->unk08);
+            } while ((unsigned long long)i < self->pHandler->unk08);
         }
     }
     void* p = self->unk30;
     if (p)
         (*(void (**)(void*, void*))(*(char**)p + 0x10))(p, self->unk38);
-    void* q = self->unk20;
+    void* q = self->pTGData;
     if (q)
         GRefCountNTSImpl_Release(q);
-    void* r = self->unk18;
+    void* r = self->pFont;
     if (r)
         RefCountImpl_Release(r);
-    self->unk00 = GFxResource_vftable;
+    self->__vftable = GFxResource_vftable;
     if (a2 & 1) {
         if (!(a2 & 4)) {
             GMemoryHeap* g = GMemory_pGlobalHeap;

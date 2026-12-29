@@ -15,17 +15,18 @@ static_assert(sizeof(Struct_14092e110_v7) == 0x1B, "Struct_14092e110_v7 layout")
 
 namespace {
 // Struct_14092e110_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of FavoritesMenu at the same offsets
 struct Struct_14092e110_a1 {
     unsigned char _pad_0[0x10];
     void* unk10;  // 10
     unsigned char _pad_18[0x40];
-    void* unk58;  // 58
+    void* favorites;  // 58
     unsigned char _pad_60[0x8];
     unsigned int unk68;  // 68
     unsigned char _pad_6C[0x5];
     unsigned char unk71;  // 71
     unsigned char _pad_72[0x1];
-    char unk73;  // 73
+    char isVampire;  // 73
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_14092e110_a1) == 0x78, "Struct_14092e110_a1 layout");
@@ -56,7 +57,7 @@ struct GVal {
 }
 
 extern "C" void sub_14092e110(Struct_14092e110_a1* self /* src: GUESS (medium) */, unsigned char a2) {
-    if (!self->unk73) {
+    if (!self->isVampire) {
         unsigned int index = 0;
         GVal gv;
         gv.a = 0;
@@ -68,7 +69,7 @@ extern "C" void sub_14092e110(Struct_14092e110_a1* self /* src: GUESS (medium) *
             sub_1409513b0((char*)g_pMagicFavorites, (char*)(size_t)a2);
             if (index < self->unk68) {
                 do {
-                    char** arr = (char**)self->unk58;
+                    char** arr = (char**)self->favorites;
                     Struct_14092e110_v7* v7 = (Struct_14092e110_v7*)arr[2 * index];
                     unsigned char unk1A = v7->unk1A;
                     if (unk1A == 0x16 || unk1A == 0x77) {

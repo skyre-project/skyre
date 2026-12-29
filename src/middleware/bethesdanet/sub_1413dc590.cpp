@@ -5,11 +5,11 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1413dc590_rdi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1413dc590_rdi: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of AsyncOperation, field names from there)
 struct Struct_1413dc590_rdi {
-    void* unk00;  // 00
+    void* vtbl;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long proxy;  // 10
 };
 static_assert(sizeof(Struct_1413dc590_rdi) == 0x18, "Struct_1413dc590_rdi layout");
 }
@@ -92,8 +92,8 @@ extern "C" void* sub_1413dc590(Struct_1413dc590_self* self, unsigned long long* 
     self->unk18 = DAT_141afc000;
     Struct_1413dc590_rdi* rdi = (Struct_1413dc590_rdi*)&self->unk120;
     bnet_AsyncOperation_ctor(rdi);
-    rdi->unk00 = bnet_impl_Observable_AsyncOperation_vftable;
-    rdi->unk10 = 0;
+    rdi->vtbl = bnet_impl_Observable_AsyncOperation_vftable;
+    rdi->proxy = 0;
     Struct_1413dc590_v10* unk138 = (Struct_1413dc590_v10*)g_bnet_ModDetails_dtor_pItem(0x38);
     unk138->unk08 = 1;
     unk138->unk00 = bnet_impl_SharedMutex_vftable;
@@ -102,7 +102,7 @@ extern "C" void* sub_1413dc590(Struct_1413dc590_self* self, unsigned long long* 
     self->unk140 = 0;
     self->unk00 = DAT_141b0c6d8;
     self->unk18 = DAT_141b0c750;
-    rdi->unk00 = DAT_141b0c760;
+    rdi->vtbl = DAT_141b0c760;
     self->unk148 = DAT_141b0c788;
     self->unk150 = 0;
     self->unk158 = 0;

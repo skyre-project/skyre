@@ -33,13 +33,14 @@ static_assert(sizeof(Struct_140da68b0_v3) == 0x14, "Struct_140da68b0_v3 layout")
 
 namespace {
 // Struct_140da68b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASFnCall at the same offsets
 struct Struct_140da68b0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* Result;                        // 08
+    void* ThisPtr;                        // 10
     unsigned char _pad_18[0x18];
-    Struct_140da68b0_env* unk30;        // 30
-    int unk38;                          // 38
+    Struct_140da68b0_env* Env;        // 30
+    int NArgs;                          // 38
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140da68b0_a1) == 0x40, "Struct_140da68b0_a1 layout");
@@ -82,22 +83,22 @@ extern "C" void sub_140da68b0(Struct_140da68b0_a1* a1) {
         return;
     }
 
-    char* p = (char*)a1->unk10;
+    char* p = (char*)a1->ThisPtr;
     Struct_140da68b0_v3* v3 = nullptr;
     char* v4 = p ? (p - 0x20) : nullptr;
 
-    if (a1->unk38 > 0) {
+    if (a1->NArgs > 0) {
         char* arg0 = GASFnCall_Arg(a1, 0);
-        char* v6 = (char*)GASValue_ToObject(arg0, (long long*)a1->unk30);
+        char* v6 = (char*)GASValue_ToObject(arg0, (long long*)a1->Env);
         if (v6) {
             RectD r2 = {0.0, 0.0, 0.0, 0.0};
             Val vals[4];
-            GASRectangleObject_GetProperties_a8cf0(v4, (char*)a1->unk30, &r2.x1);
-            GFxObject_GetRectangleProperties((char*)a1->unk30, v6, vals[0].pad);
-            double h = GASValue_ToNumber(&vals[3], (char*)a1->unk30);
-            double w = GASValue_ToNumber(&vals[2], (char*)a1->unk30);
-            double y = GASValue_ToNumber(&vals[1], (char*)a1->unk30);
-            double x = GASValue_ToNumber(&vals[0], (char*)a1->unk30);
+            GASRectangleObject_GetProperties_a8cf0(v4, (char*)a1->Env, &r2.x1);
+            GFxObject_GetRectangleProperties((char*)a1->Env, v6, vals[0].pad);
+            double h = GASValue_ToNumber(&vals[3], (char*)a1->Env);
+            double w = GASValue_ToNumber(&vals[2], (char*)a1->Env);
+            double y = GASValue_ToNumber(&vals[1], (char*)a1->Env);
+            double x = GASValue_ToNumber(&vals[0], (char*)a1->Env);
             double x2 = w + x;
             double y2 = h + y;
             double rx1, ry1, rx2, ry2;
@@ -145,14 +146,14 @@ extern "C" void sub_140da68b0(Struct_140da68b0_a1* a1) {
         }
     }
 
-    Struct_140da68b0_env* env = a1->unk30;
+    Struct_140da68b0_env* env = a1->Env;
     char* heap = env->unkF0->unk520;
     void** mem = (*(void** (**)(char*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0x68, 0);
     if (mem) {
-        v3 = (Struct_140da68b0_v3*)GASRectangleObject_ctor(mem, (char*)a1->unk30);
+        v3 = (Struct_140da68b0_v3*)GASRectangleObject_ctor(mem, (char*)a1->Env);
     }
-    GASRectangleObject_SetProperties_a9780((char*)v3, (char*)a1->unk30, &r1.x1);
-    GASValue_SetAsObject((char*)a1->unk08, (char*)v3);
+    GASRectangleObject_SetProperties_a9780((char*)v3, (char*)a1->Env, &r1.x1);
+    GASValue_SetAsObject((char*)a1->Result, (char*)v3);
     if (v3) {
         int rc = v3->unk10;
         if ((rc & 0x3FFFFFF) != 0) {

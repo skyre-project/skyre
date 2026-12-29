@@ -26,24 +26,25 @@ static_assert(sizeof(Struct_140a88ca0_root) == 0x9, "Struct_140a88ca0_root layou
 
 namespace {
 // Struct_140a88ca0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of Reader at the same offsets
 struct Struct_140a88ca0_self {
     unsigned char _pad_0[0x18];
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
+    unsigned long long errors_proxy;           // 28
     unsigned char _pad_30[0x40];
-    void* unk70;                        // 70
-    void* unk78;                        // 78
-    void* unk80;                        // 80
-    unsigned long long unk88;           // 88
-    unsigned long long unk90;           // 90
-    unsigned char unk98[0x10];          // 98  src: SHAPE (embedded object: address only)
+    void* begin;                        // 70
+    void* end;                        // 78
+    void* current;                        // 80
+    unsigned long long lastValueEnd;           // 88
+    unsigned long long lastValue;           // 90
+    unsigned char commentsBefore[0x10];          // 98  src: SHAPE (embedded object: address only)
     unsigned long long unkA8;           // A8
     unsigned char _pad_B0[0x8];
     unsigned char unkB8;                // B8
     unsigned char unkB9;                // B9
     unsigned char _pad_BA[0x2];
-    unsigned char unkBC;  // BC
+    unsigned char collectComments;  // BC
     unsigned char _pad_BD[0x3];
 };
 static_assert(sizeof(Struct_140a88ca0_self) == 0xC0, "Struct_140a88ca0_self layout");
@@ -100,16 +101,16 @@ struct StdString {
 }
 
 extern "C" bool sub_140a88ca0(Struct_140a88ca0_self* self, const char* beginDoc, const char* endDoc, Struct_140a88ca0_root* root, bool collectComments) {
-    *(const char**)&self->unk70 = beginDoc;
-    *(const char**)&self->unk78 = endDoc;
-    self->unkBC = self->unkB8 ? (uint8_t)collectComments : 0;
-    *(const char**)&self->unk80 = beginDoc;
-    self->unk88 = 0;
-    self->unk90 = 0;
+    *(const char**)&self->begin = beginDoc;
+    *(const char**)&self->end = endDoc;
+    self->collectComments = self->unkB8 ? (uint8_t)collectComments : 0;
+    *(const char**)&self->current = beginDoc;
+    self->lastValueEnd = 0;
+    self->lastValue = 0;
 
-    Struct_140a88ca0_commentsBefore* commentsBefore = (Struct_140a88ca0_commentsBefore*)&self->unk98;
+    Struct_140a88ca0_commentsBefore* commentsBefore = (Struct_140a88ca0_commentsBefore*)&self->commentsBefore;
     std_string_assign_0d1b0((long long*)commentsBefore, &str_Empty_19, 0);
-    std_deque_Json_Reader_ErrorInfo_Tidy(&self->unk28);
+    std_deque_Json_Reader_ErrorInfo_Tidy(&self->errors_proxy);
 
     uint64_t nodesSize = self->unk20;
     if (nodesSize != 0) {
@@ -136,7 +137,7 @@ extern "C" bool sub_140a88ca0(Struct_140a88ca0_self* self, const char* beginDoc,
         Json_Reader_readToken((Reader*)self, &token);
     }
 
-    if (self->unkBC) {
+    if (self->collectComments) {
         uint64_t len = self->unkA8;
         if (len != 0) {
             char* cstr = (char*)commentsBefore;

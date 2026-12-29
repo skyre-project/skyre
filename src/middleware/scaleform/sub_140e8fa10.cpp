@@ -17,13 +17,13 @@ struct Struct_ElemAt_a0 {
 }
 
 namespace {
-// Struct_140e8fa10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140e8fa10_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be GTessellator (confidence: medium), field names from there)
 struct Struct_140e8fa10_a1 {
     unsigned char _pad_0[0x238];
-    unsigned long long unk238;  // 238
+    unsigned long long BaseLines;  // 238
     unsigned char _pad_240[0x10];
     void* unk250;                       // 250
-    unsigned long long unk258;          // 258
+    unsigned long long PendingEnds;          // 258
     unsigned char _pad_260[0x10];
     unsigned char unk270[0x8];  // 270  src: SHAPE (embedded object: address only)
 };
@@ -97,15 +97,15 @@ extern "C" long long sub_140e8fa10(Struct_140e8fa10_a1* self, GTessellator__Scan
             }
         }
     }
-    unsigned long long n = self->unk238;
+    unsigned long long n = self->BaseLines;
     char* result = ((char**)self->unk250)[(n - 1) >> 4] + 0x1c * ((n - 1) & 0xF);
     if ((char*)unk18 == result) {
         unsigned long long k = unk18->unk10;
-        if (k < self->unk258) self->unk258 = k;
-        unsigned long long r = self->unk238;
+        if (k < self->PendingEnds) self->PendingEnds = k;
+        unsigned long long r = self->BaseLines;
         if (r) {
             --r;
-            self->unk238 = r;
+            self->BaseLines = r;
         }
         return r;
     }

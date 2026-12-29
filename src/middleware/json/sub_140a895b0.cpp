@@ -4,10 +4,11 @@
 
 namespace {
 // Struct_140a895b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of Reader at the same offsets
 struct Struct_140a895b0_a1 {
     unsigned char _pad_0[0x70];
-    unsigned long long unk70;           // 70
-    unsigned long long unk78;           // 78
+    unsigned long long begin;           // 70
+    unsigned long long end;           // 78
 };
 static_assert(sizeof(Struct_140a895b0_a1) == 0x80, "Struct_140a895b0_a1 layout");
 }
@@ -63,8 +64,8 @@ struct TmpStr {
 }
 
 extern "C" char sub_140a895b0(Struct_140a895b0_a1* self /* src: GUESS (medium) */, Struct_140a895b0_a2* value /* src: GUESS (low) */, Struct_140a895b0_a3* message /* src: GUESS (medium) */) {
-    unsigned long long unk78 = self->unk78;
-    unsigned long long unk70 = self->unk70;
+    unsigned long long unk78 = self->end;
+    unsigned long long unk70 = self->begin;
     unsigned long long unk18 = value->unk18;
     if (unk18 > unk78 - unk70)
         return 0;

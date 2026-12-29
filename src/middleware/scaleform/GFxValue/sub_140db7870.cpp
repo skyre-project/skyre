@@ -4,10 +4,11 @@
 
 namespace {
 // Struct_140db7870_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASObject at the same offsets
 struct Struct_140db7870_a1 {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x40];
     void* unk68;                        // 68
     void* unk70;                        // 70
@@ -37,9 +38,9 @@ extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** p3
 
 extern "C" void* sub_140db7870(Struct_140db7870_a1* self, void** stringContext /* src: GUESS (medium) */, char* pprototype /* src: GUESS (medium) */, void* constructor /* src: GUESS (medium) */) {
     GASObject_ctor_10ff0((Obj*)self, stringContext);
-    self->unk00 = GASMath_vftable;
-    self->unk20 = GASMath_vftable_GASObjectInterface;
-    GASObject_Set_proto(&self->unk20, (long long*)stringContext, pprototype);
+    self->__vftable = GASMath_vftable;
+    self->objectInterfaceVtable = GASMath_vftable_GASObjectInterface;
+    GASObject_Set_proto(&self->objectInterfaceVtable, (long long*)stringContext, pprototype);
     self->unk80 = 0;
     self->unk70 = 0;
     self->unk78 = 0;
@@ -47,12 +48,12 @@ extern "C" void* sub_140db7870(Struct_140db7870_a1* self, void** stringContext /
     self->unk88 = 0;
     self->unk90 = 0;
     self->unkA0 = 0;
-    self->unk00 = GASPrototype_GASMath_GASEnvironment_vftable;
-    self->unk20 = GASPrototype_GASMath_GASEnvironment_vftable_20;
+    self->__vftable = GASPrototype_GASMath_GASEnvironment_vftable;
+    self->objectInterfaceVtable = GASPrototype_GASMath_GASEnvironment_vftable_20;
     self->unk68 = GASPrototype_GASMath_GASEnvironment_vftable_68;
     GASObject_SetConstMemberRaw((char*)&self->unk68, (char*)self, (long long**)stringContext, constructor);
-    self->unk00 = DAT_141a343a0;
-    self->unk20 = DAT_141a343e8;
+    self->__vftable = DAT_141a343a0;
+    self->objectInterfaceVtable = DAT_141a343e8;
     self->unk68 = DAT_141a34490;
     return self;
 }

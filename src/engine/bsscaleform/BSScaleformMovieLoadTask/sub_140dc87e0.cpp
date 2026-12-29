@@ -5,11 +5,11 @@
 struct GASObject;
 
 namespace {
-// Struct_140dc87e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140dc87e0_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASObject, field names from there)
 struct Struct_140dc87e0_self {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x40];
     unsigned char unk68[0x48];          // 68  src: SHAPE (embedded object: address only)
     unsigned char unkB0[0x20];          // B0  src: SHAPE (embedded object: address only)
@@ -33,8 +33,8 @@ extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 
 // Deleting-style teardown: set vtables, run dtors, optionally free or call global hook.
 extern "C" char* sub_140dc87e0(Struct_140dc87e0_self* self, char flag) {
-    self->unk00 = GASPrototype_GASTextFormatObject_GASEnvironment_vftable;
-    self->unk20 = Scaleform_vftable_with_thunk_GASPrototype_GASTextFormatObject_GASEnvironment_scalar_deleting_destruct;
+    self->__vftable = GASPrototype_GASTextFormatObject_GASEnvironment_vftable;
+    self->objectInterfaceVtable = Scaleform_vftable_with_thunk_GASPrototype_GASTextFormatObject_GASEnvironment_scalar_deleting_destruct;
     char* r = (char*)&self->unkD0;
     *(void**)r = FunctionTable_BSScaleformMovieLoadTask_DestructFromSecondaryBase;
     GASPrototypeBase_dtor(r);

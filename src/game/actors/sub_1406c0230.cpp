@@ -8,6 +8,7 @@ struct Opaque_1406c0230_eventData;
 
 namespace {
 // Struct_1406c0230_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSTEventSource at the same offsets
 struct Struct_1406c0230_self {
     unsigned char _pad_0[0x10];
     unsigned int unk10;  // 10
@@ -15,7 +16,7 @@ struct Struct_1406c0230_self {
     unsigned char unk18[0x18];          // 18
     unsigned char unk30[0x18];          // 30
     unsigned char unk48[0x8];           // 48
-    char unk50;                         // 50
+    char notifying;                         // 50
     unsigned char _pad_51[0x7];
 };
 static_assert(sizeof(Struct_1406c0230_self) == 0x58, "Struct_1406c0230_self layout");
@@ -52,8 +53,8 @@ extern "C" int sub_1406c0230(Struct_1406c0230_self* self, Opaque_1406c0230_event
     Arr* added = (Arr*)&self->unk18;  // src: GUESS (medium)
     Arr* removed = (Arr*)&self->unk30;  // src: GUESS (medium)
     // reentrancy flag: nested sends only queue changes, they do not flush
-    char saved = self->unk50;  // src: GUESS (medium) (reentrancy flag)
-    self->unk50 = 1;
+    char saved = self->notifying;  // src: GUESS (medium) (reentrancy flag)
+    self->notifying = 1;
     if (!saved && added->size) {
         unsigned addCount = added->size;  // src: GUESS (high)
         if (addCount) {
@@ -84,7 +85,7 @@ extern "C" int sub_1406c0230(Struct_1406c0230_self* self, Opaque_1406c0230_event
             } while (end != p);
         }
     }
-    self->unk50 = saved;
+    self->notifying = saved;
     if (!saved && removed->size) {
         unsigned removeCount = removed->size;  // src: GUESS (high)
         if (removeCount) {

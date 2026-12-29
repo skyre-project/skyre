@@ -94,17 +94,18 @@ static_assert(sizeof(Struct_1410493b0_ph2) == 0x38, "Struct_1410493b0_ph2 layout
 
 namespace {
 // Struct_1410493b0_world: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkpWorld at the same offsets
 struct Struct_1410493b0_world {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* fixedIsland;  // 30
     unsigned char _pad_38[0x8];
-    void* unk40;                        // 40
+    void* activeSimulationIslands;                        // 40
     int unk48;                          // 48
     unsigned char _pad_4C[0x4];
-    void* unk50;                        // 50
+    void* inactiveSimulationIslands;                        // 50
     int unk58;                          // 58
     unsigned char _pad_5C[0x13C];
-    void* unk198;                       // 198
+    void* phantoms;                       // 198
     int unk1A0;                         // 1A0
     unsigned char _pad_1A4[0x4];
     unsigned char _pad_1A8[0x248];
@@ -276,7 +277,7 @@ extern "C" void sub_1410493b0(__m128* self /* src: GUESS (high) */, __m128* arOr
     if (world) {
         WorldLockGuard lockGuard((char*)self);
 
-        void* first = world->unk30;
+        void* first = world->fixedIsland;
         int totalIslands = world->unk48 + 1 + world->unk58;
 
         LifoArray islands(totalIslands);
@@ -295,7 +296,7 @@ extern "C" void sub_1410493b0(__m128* self /* src: GUESS (high) */, __m128* arOr
         }
 
         int numActive = world->unk48;
-        void** activeArr = (void**)world->unk40;
+        void** activeArr = (void**)world->activeSimulationIslands;
         if (numActive > 0) {
             for (intptr_t i = 0; i < numActive; ++i) {
                 islands.d.data[i + hasFirst] = activeArr[i];
@@ -303,7 +304,7 @@ extern "C" void sub_1410493b0(__m128* self /* src: GUESS (high) */, __m128* arOr
             numActive = world->unk48;
         }
 
-        void** inactiveArr = (void**)world->unk50;
+        void** inactiveArr = (void**)world->inactiveSimulationIslands;
         intptr_t numInactive = world->unk58;
         if (numInactive > 0) {
             for (intptr_t j = 0; j < numInactive; ++j) {
@@ -344,10 +345,10 @@ extern "C" void sub_1410493b0(__m128* self /* src: GUESS (high) */, __m128* arOr
         LifoArray outPhantoms;
         int numPhantoms = world->unk1A0;
         for (int i = 0; i < numPhantoms; ++i) {
-            Struct_1410493b0_ph* ph = (Struct_1410493b0_ph*)((char**)world->unk198)[i];
+            Struct_1410493b0_ph* ph = (Struct_1410493b0_ph*)((char**)world->phantoms)[i];
             if ((&ph->unk20) != nullptr) {
                 int type = ((int(__fastcall*)(char*))(*(const hkpShapePhantom_vtbl**)ph)->getType)((char*)ph);  // class: GUESS (confidence: medium) (read, not recorded)
-                char** phArr = (char**)world->unk198;
+                char** phArr = (char**)world->phantoms;
                 __m128 aabb[2];
                 if (type == 0) {
                     __m128* phVec = (__m128*)phArr[i];
@@ -367,7 +368,7 @@ extern "C" void sub_1410493b0(__m128* self /* src: GUESS (high) */, __m128* arOr
                 __m128 cmpMin = _mm_cmple_ps(worldMin, aabb[0]);
                 __m128 cmpMax = _mm_cmple_ps(aabb[1], worldMax);
                 if ((_mm_movemask_ps(_mm_and_ps(cmpMax, cmpMin)) & 7) != 7) {
-                    Opaque_1410493b0_phPush* phPush = (Opaque_1410493b0_phPush*)((void**)world->unk198)[i];
+                    Opaque_1410493b0_phPush* phPush = (Opaque_1410493b0_phPush*)((void**)world->phantoms)[i];
                     outPhantoms.push_back(phPush);
                 }
             }

@@ -5,19 +5,19 @@
 struct Opaque_1410b9c90_arg;
 
 namespace {
-// Struct_1410b9c90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1410b9c90_self: a record only this function uses, as far as it is known; src: SHAPE (the class is NiBinaryStream, field names from there)
 struct Struct_1410b9c90_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _absoluteCurrentPos;  // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* _readFn;  // 10
 };
 static_assert(sizeof(Struct_1410b9c90_self) == 0x18, "Struct_1410b9c90_self layout");
 }
 extern "C" int sub_1410b9c90(Struct_1410b9c90_self* self, Opaque_1410b9c90_arg* arg /* src: GUESS (low) */, int index /* src: GUESS (low) */) {
     int flags = 0x40;  // src: GUESS (low) passed by pointer to the callee
-    int result = ((int (*)(void*, void*, unsigned int, int*, int))(self->unk10))(
+    int result = ((int (*)(void*, void*, unsigned int, int*, int))(self->_readFn))(
         self, arg, index << 6, &flags, 1);  // src: GUESS (medium)
-    self->unk08 += result;
+    self->_absoluteCurrentPos += result;
     return result;
 }

@@ -17,10 +17,10 @@ static_assert(sizeof(Struct_140ed8180_owned) == 0x58, "Struct_140ed8180_owned la
 }
 
 namespace {
-// Struct_140ed8250_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140ed8250_refObj: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSResource::CacheDrive::Impl, field names from there)
 struct Struct_140ed8250_refObj {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int refCount;  // 50
 };
 static_assert(sizeof(Struct_140ed8250_refObj) == 0x54, "Struct_140ed8250_refObj layout");
 }
@@ -115,7 +115,7 @@ void BSResource__CacheDrive::ReleaseOrForwardRequest() {
             if (refObj) {
                 // drop our reference, then release the object if this was the last one
                 this->impl = nullptr;
-                if (_InterlockedExchangeAdd((volatile long*)&refObj->unk50, -1) == 1) {
+                if (_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1) {
                     ((PolymorphicObject*)refObj)->DeletingDtor(1);
                 }
             }

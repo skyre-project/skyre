@@ -30,11 +30,11 @@ static_assert(sizeof(Struct_140d27540_unk20) == 0x60, "Struct_140d27540_unk20 la
 }
 
 namespace {
-// Struct_140d27540_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d27540_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GASGlobalContext, field names from there)
 struct Struct_140d27540_a1 {
     unsigned char _pad_0[0x278];
     unsigned char unk278[0x2D8];        // 278  src: SHAPE (embedded object: address only)
-    char* unk550;                       // 550
+    char* pGlobal;                       // 550
 };
 static_assert(sizeof(Struct_140d27540_a1) == 0x558, "Struct_140d27540_a1 layout");
 }
@@ -88,7 +88,7 @@ extern "C" GASObject* sub_140d27540(Struct_140d27540_a1* self, long long* enviro
     Struct_140d27540_v7* prototype = (Struct_140d27540_v7*)GASGlobalContext_GetPrototype((char*)self, type);
     if (prototype)
         prototype->unk10 = (prototype->unk10 + 1) & 0x8fffffff;
-    char* scopeInterface = self->unk550 + 0x20;
+    char* scopeInterface = self->pGlobal + 0x20;
     alignas(8) unsigned char flag_ff[0x20];  // frame_fix: retail frame object v17 (flag), class 20
     typedef unsigned char flag_ff_t;
     flag_ff_t& flag = *reinterpret_cast<flag_ff_t*>(flag_ff + 0x0);

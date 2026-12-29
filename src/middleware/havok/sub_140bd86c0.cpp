@@ -13,11 +13,11 @@ struct Struct_BufReset_p {
 }
 
 namespace {
-// Struct_140bd86c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140bd86c0_self: a record only this function uses, as far as it is known; src: SHAPE (the class is hkArray, field names from there)
 struct Struct_140bd86c0_self {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    void* data;                        // 00
+    int size;                          // 08
+    int capacityAndFlags;                          // 0C
 };
 static_assert(sizeof(Struct_140bd86c0_self) == 0x10, "Struct_140bd86c0_self layout");
 }
@@ -36,11 +36,11 @@ struct BufReset {
 
 extern "C" long long sub_140bd86c0(Struct_140bd86c0_self* self) {
     BufReset g = {(char*)self};
-    self->unk08 = 0;
-    int v = self->unk0C;
+    self->size = 0;
+    int v = self->capacityAndFlags;
     if (v < 0) {
         return 0;
     }
     unsigned n = (unsigned)(v & 0x3fffffff) << 3;
-    return ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->unk00, n);
+    return ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->data, n);
 }

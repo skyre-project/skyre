@@ -6,10 +6,10 @@
 #include <stddef.h>
 
 namespace {
-// Struct_140d882f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d882f0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GASLoadVarsObject, field names from there)
 struct Struct_140d882f0_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char __vftable_GASObjectInterface[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d882f0_a1) == 0x28, "Struct_140d882f0_a1 layout");
 }
@@ -64,7 +64,7 @@ extern "C" unsigned char* sub_140d882f0(Struct_140d882f0_a1* self, GASEnvironmen
     Struct_140d882f0_v11* constStringNode = (Struct_140d882f0_v11*)GASStringManager_CreateConstStringNode((char*)environment->StringContext_pContext->StringManager,
                                                                                                           "onHTTPStatus", 12, 0);
     ++constStringNode->unk10;
-    char* pthis = (char*)&self->unk20;
+    char* pthis = (char*)&self->__vftable_GASObjectInterface;
     if (!self)
         pthis = 0;
     GASAsBroadcaster_BroadcastMessage((char*)environment, pthis, (unsigned long long**)&constStringNode, 1, firstArgBottomIndex);

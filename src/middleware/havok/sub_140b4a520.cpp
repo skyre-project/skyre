@@ -33,14 +33,14 @@ static_assert(sizeof(Struct_140b4a520_a1) == 0x20, "Struct_140b4a520_a1 layout")
 }
 
 namespace {
-// Struct_140b4a520_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140b4a520_p: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkpTriSampledHeightFieldCollection, field names from there)
 struct Struct_140b4a520_p {
     unsigned char _pad_0[0x28];
     unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
-    char* unk40;                        // 40
+    char* weldingInfo;                        // 40
     int unk48;                          // 48
     unsigned char _pad_4C[0x4];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char triangleExtrusion[0x8];  // 50  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140b4a520_p) == 0x58, "Struct_140b4a520_p layout");
 }
@@ -92,16 +92,16 @@ extern "C" hkpTriangleShape* sub_140b4a520(Struct_140b4a520_a1* self, unsigned i
     if (unk48 && *(char*)&p->unk28) {
         int t = 2 * ((int)column + (int)row * (*(int*)&((hkpSampledHeightFieldShape*)(hkpTriSampledHeightFieldCollection_GetHeightfield((char*)p)))->xRes - 1));
         long long idx = (key & 1) | (unsigned long long)(long long)t;
-        unk28 = ((unsigned short*)p->unk40)[idx];
+        unk28 = ((unsigned short*)p->weldingInfo)[idx];
     }
 
     ((Struct_140b4a520_a3*)buffer)->unk2A = unk2A;
     ((Struct_140b4a520_a3*)buffer)->unk28 = unk28;
 
-    __m128 squaredScale = _mm_mul_ps(*(__m128*)&p->unk50, *(__m128*)&p->unk50);
+    __m128 squaredScale = _mm_mul_ps(*(__m128*)&p->triangleExtrusion, *(__m128*)&p->triangleExtrusion);
     float s = _mm_cvtss_f32(_mm_shuffle_ps(squaredScale, squaredScale, 0xAA)) + (_mm_cvtss_f32(_mm_shuffle_ps(squaredScale, squaredScale, 0x55)) + _mm_cvtss_f32(squaredScale));
     ((Struct_140b4a520_a3*)buffer)->unk2B = (s > 0.0f) ? 1 : 0;
 
-    *(__m128*)((Struct_140b4a520_a3*)buffer)->unk60 = *(__m128*)&p->unk50;
+    *(__m128*)((Struct_140b4a520_a3*)buffer)->unk60 = *(__m128*)&p->triangleExtrusion;
     return buffer;
 }

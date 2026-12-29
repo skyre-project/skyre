@@ -14,11 +14,11 @@ static_assert(sizeof(Struct_1413a2010_a1) == 0x23030, "Struct_1413a2010_a1 layou
 }
 
 namespace {
-// Struct_1413a2010_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1413a2010_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
 struct Struct_1413a2010_a2 {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int status;                          // 0C
+    int code;                          // 10
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1413a2010_a2) == 0x18, "Struct_1413a2010_a2 layout");
@@ -174,8 +174,8 @@ extern "C" __int64 sub_1413a2010(Struct_1413a2010_a1* client /* src: GUESS (medi
         ++p;
     }
 
-    int v_c = reply->unk0C;
-    int v_10 = reply->unk10;
+    int v_c = reply->status;
+    int v_10 = reply->code;
     TempRecord rec(v_c, v_10, accum.buf, curLen);
 
     Struct_1413a2010_dst* dst = (Struct_1413a2010_dst*)client->unk23028;
@@ -194,6 +194,6 @@ extern "C" __int64 sub_1413a2010(Struct_1413a2010_a1* client /* src: GUESS (medi
 
     Struct_1413a2010_vtbl* vtbl = (Struct_1413a2010_vtbl*)*(void***)client;
     __int64 r = ((__int64(__fastcall*)(void*, unsigned int, unsigned int))vtbl->unk28)(
-        client, reply->unk0C, reply->unk10);
+        client, reply->status, reply->code);
     return ((__int64(__fastcall*)(void*, __int64))vtbl->unk30)(client, r);
 }

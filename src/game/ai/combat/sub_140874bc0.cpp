@@ -28,10 +28,11 @@ static_assert(sizeof(Struct_140874bc0_result) == 0x10, "Struct_140874bc0_result 
 
 namespace {
 // Struct_140874bc0_buf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatBehaviorStack at the same offsets
 struct Struct_140874bc0_buf {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    void* buffer;                        // 00
+    unsigned int bufferSize;                 // 08
+    unsigned int size;                 // 0C
 };
 static_assert(sizeof(Struct_140874bc0_buf) == 0x10, "Struct_140874bc0_buf layout");
 }
@@ -50,30 +51,30 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void* sub_140874bc0(Struct_140874bc0_buf* self, Struct_140874bc0_result* outRec /* src: GUESS (medium) */) {
     Struct_140874bc0_buf* buf = self;  // src: GUESS (medium) — the buffer object at self
     Struct_140874bc0_result* result = outRec;  // src: GUESS (medium) — out record {buf, oldCount}
-    unsigned needed = buf->unk0C + 0x20;  // src: GUESS (high) — used count + 0x20 reserve
-    if (needed > buf->unk08) {
-        Opaque_140874bc0_newData* oldData = (Opaque_140874bc0_newData*)buf->unk00;  // src: GUESS (high) — old data pointer, freed after copy
+    unsigned needed = buf->size + 0x20;  // src: GUESS (high) — used count + 0x20 reserve
+    if (needed > buf->bufferSize) {
+        Opaque_140874bc0_newData* oldData = (Opaque_140874bc0_newData*)buf->buffer;  // src: GUESS (high) — old data pointer, freed after copy
         unsigned newCap = 0x10;  // src: GUESS (medium) — minimum capacity
         unsigned doubled = needed + needed;  // src: GUESS (medium)
         if (doubled > newCap)
             newCap = doubled;
-        buf->unk08 = newCap;
+        buf->bufferSize = newCap;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Opaque_140874bc0_newData* newData = (Opaque_140874bc0_newData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, newCap, 0, 0);  // src: GUESS (medium)
-        buf->unk00 = newData;
+        buf->buffer = newData;
         if (oldData) {
-            crt_memcpy_s_0c240(newData, buf->unk08, oldData, buf->unk0C);
+            crt_memcpy_s_0c240(newData, buf->bufferSize, oldData, buf->size);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(oldData, 0);
         }
     }
-    unsigned oldCount = buf->unk0C;  // src: GUESS (medium) — count before append
+    unsigned oldCount = buf->size;  // src: GUESS (medium) — count before append
     result->unk00 = buf;
     result->unk08 = oldCount;
-    buf->unk0C = needed;
-    Struct_140874bc0_tail* tail = (Struct_140874bc0_tail*)((char*)buf->unk00 + oldCount);  // src: GUESS (medium) — new tail record slot
+    buf->size = needed;
+    Struct_140874bc0_tail* tail = (Struct_140874bc0_tail*)((char*)buf->buffer + oldCount);  // src: GUESS (medium) — new tail record slot
     BSTArrayHeapAllocator_ctor(tail);
     BSTArrayBase_ctor(&tail->unk10);
     tail->unk18 = 0;

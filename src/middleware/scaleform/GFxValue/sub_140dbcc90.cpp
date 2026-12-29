@@ -17,12 +17,13 @@ static_assert(sizeof(Struct_140dbcc90_v9) == 0x18, "Struct_140dbcc90_v9 layout")
 
 namespace {
 // Struct_140dbcc90_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASObject at the same offsets
 struct Struct_140dbcc90_a1 {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* pProto;  // 30
     unsigned char _pad_38[0x60];
     unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
 };
@@ -80,20 +81,20 @@ extern "C" char* sub_140dbcc90(Struct_140dbcc90_a1* self, long long** stringCont
     unsigned char flags;
 
     GASObject_ctor_10ff0((Obj*)self, (void**)stringContext);
-    self->unk00 = GASDate_vftable;
-    self->unk20 = GASDate_vftable_GASObjectInterface;
-    if (self->unk30 == 0) {
+    self->__vftable = GASDate_vftable;
+    self->objectInterfaceVtable = GASDate_vftable_GASObjectInterface;
+    if (self->pProto == 0) {
         long long* v8 = (long long*)((char*)*stringContext + 0x280);
         flags = 3;
         buffer[0] = 0xA;
-        GASObject_SetMemberRaw((long long*)&self->unk20, (long long*)stringContext, v8, buffer, &flags);
+        GASObject_SetMemberRaw((long long*)&self->objectInterfaceVtable, (long long*)stringContext, v8, buffer, &flags);
         GASValue_dtor(buffer);
     }
     if (pprototype) {
         pprototype->unk10 = (pprototype->unk10 + 1) & 0x8FFFFFFFu;
     }
     {
-        Struct_140dbcc90_v9* unk30 = (Struct_140dbcc90_v9*)self->unk30;
+        Struct_140dbcc90_v9* unk30 = (Struct_140dbcc90_v9*)self->pProto;
         if (unk30) {
             unsigned unk10 = unk30->unk10;
             if ((unk10 & 0x3FFFFFFu) != 0) {
@@ -102,7 +103,7 @@ extern "C" char* sub_140dbcc90(Struct_140dbcc90_a1* self, long long** stringCont
             }
         }
     }
-    self->unk30 = pprototype;
+    self->pProto = pprototype;
     {
         Struct_140dbcc90_rbx* rbx = (Struct_140dbcc90_rbx*)&self->unk98;
         rbx->unk08 = 0;
@@ -112,13 +113,13 @@ extern "C" char* sub_140dbcc90(Struct_140dbcc90_a1* self, long long** stringCont
         rbx->unk20 = 0;
         rbx->unk28 = 0;
         rbx->unk38 = 0;
-        self->unk00 = GASPrototype_GASDate_GASEnvironment_vftable;
-        self->unk20 = GASPrototype_GASDate_GASEnvironment_vftable_20;
+        self->__vftable = GASPrototype_GASDate_GASEnvironment_vftable;
+        self->objectInterfaceVtable = GASPrototype_GASDate_GASEnvironment_vftable_20;
         rbx->unk00 = GASPrototype_GASDate_GASEnvironment_vftable_98;
         GASObject_SetConstMemberRaw((char*)rbx, (char*)self, stringContext, constructor);
         flags = 1;
-        self->unk00 = DAT_141a35240;
-        self->unk20 = DAT_141a35288;
+        self->__vftable = DAT_141a35240;
+        self->objectInterfaceVtable = DAT_141a35288;
         rbx->unk00 = DAT_141a35330;
         GASPrototypeBase_InitFunctionMembers((unsigned long long)rbx, (long long)self, (long long*)stringContext,
                                              (long long*)DAT_141a34b00, (unsigned long long)&flags);

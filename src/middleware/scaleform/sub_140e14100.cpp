@@ -5,11 +5,12 @@
 
 namespace {
 // Struct_140e14100_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GThread at the same offsets
 struct Struct_140e14100_a1 {
     unsigned char _pad_0[0x10];
     void* unk10;  // 10
     unsigned char _pad_18[0x18];
-    int unk30;  // 30
+    int ThreadFlags;  // 30
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140e14100_a1) == 0x38, "Struct_140e14100_a1 layout");
@@ -26,16 +27,16 @@ extern "C" __int64 sub_140e14100(Struct_140e14100_a1* self) {
         _InterlockedExchangeAdd(unk10, 1);
         v6 = (__int64)unk10;
     }
-    _m_prefetchw(&self->unk30);
+    _m_prefetchw(&self->ThreadFlags);
     long unk30;
     do {
-        unk30 = self->unk30;
-    } while (unk30 != _InterlockedCompareExchange((volatile long*)&self->unk30, unk30 & (long)0xFFFFFFFE, unk30));
-    _m_prefetchw(&self->unk30);
+        unk30 = self->ThreadFlags;
+    } while (unk30 != _InterlockedCompareExchange((volatile long*)&self->ThreadFlags, unk30 & (long)0xFFFFFFFE, unk30));
+    _m_prefetchw(&self->ThreadFlags);
     long oldFlags;
     do {
-        oldFlags = self->unk30;
-    } while (oldFlags != _InterlockedCompareExchange((volatile long*)&self->unk30, oldFlags | 2, oldFlags));
+        oldFlags = self->ThreadFlags;
+    } while (oldFlags != _InterlockedCompareExchange((volatile long*)&self->ThreadFlags, oldFlags | 2, oldFlags));
     __int64 result = RefCountImpl_Release((char*)self);
     if (v6) {
         GWaitable_HandlerArray_CallWaitHandlers((char*)v6);

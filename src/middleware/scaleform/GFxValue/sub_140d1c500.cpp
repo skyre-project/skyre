@@ -12,14 +12,15 @@ static_assert(sizeof(Struct_140d1c500_unk00) == 0x10, "Struct_140d1c500_unk00 la
 
 namespace {
 // Struct_140d1c500_o: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxActionLogger at the same offsets
 struct Struct_140d1c500_o {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    char unk10;                         // 10
-    char unk11;                         // 11
-    char unk12;                         // 12
+    void* __vftable;                        // 00
+    void* pLog;                        // 08
+    char VerboseAction;                         // 10
+    char VerboseActionErrors;                         // 11
+    char UseSuffix;                         // 12
     unsigned char _pad_13[0x5];
-    void* unk18;  // 18
+    void* LogSuffix;  // 18
 };
 static_assert(sizeof(Struct_140d1c500_o) == 0x20, "Struct_140d1c500_o layout");
 }
@@ -43,16 +44,16 @@ extern "C" char DAT_141a28cf8[];
 
 extern "C" void* sub_140d1c500(Struct_140d1c500_o* self, void* a2, const char* a3) {
     Struct_140d1c500_o* o = self;
-    o->unk00 = DAT_141a28cf8;
+    o->__vftable = DAT_141a28cf8;
     Struct_140d1c500_v6* v6 = (Struct_140d1c500_v6*)(*(void* (**)(void*))(*(char**)a2 + 0xa8))(a2);
-    o->unk10 = (v6->unk25E0 >> 2) & 1;
+    o->VerboseAction = (v6->unk25E0 >> 2) & 1;
     unsigned f2 = v6->unk25E0 >> 6;
-    *(const char**)&o->unk18 = a3;
-    o->unk11 = ~(unsigned char)f2 & 1;
+    *(const char**)&o->LogSuffix = a3;
+    o->VerboseActionErrors = ~(unsigned char)f2 & 1;
     char r;
     if (a3) {
         void* t = (*(void* (**)(void*))(v6->unk00)->unk08)(v6);
-        const char* base = (const char*)o->unk18;
+        const char* base = (const char*)o->LogSuffix;
         const unsigned char* p = (const unsigned char*)(*(void* (**)(void*))(*(char**)t + 0x60))(t);
         unsigned fl = v6->unk25E0;
         long long d = (const unsigned char*)base - p;
@@ -68,7 +69,7 @@ extern "C" void* sub_140d1c500(Struct_140d1c500_o* self, void* a2, const char* a
     } else {
         r = 0;
     }
-    o->unk12 = r;
+    o->UseSuffix = r;
     if (!((v6->unk25E0 >> 1) & 1)) {
         void* sub = &v6->unk10;
         void* nw = (*(void* (**)(void*, int))(*(char**)sub + 0x18))(sub, 4);
@@ -78,18 +79,18 @@ extern "C" void* sub_140d1c500(Struct_140d1c500_o* self, void* a2, const char* a
         v6->unk148 = nw;
         if (nw) RefCountImpl_Release(nw);
     }
-    bool z = o->unk12 == 0;
-    o->unk08 = v6->unk148;
+    bool z = o->UseSuffix == 0;
+    o->pLog = v6->unk148;
     if (!z && !((v6->unk25E0 >> 5) & 1)) {
         long long n = -1;
         do { ++n; } while (a3[n]);
         if (n > 0) {
-            const char* b = (const char*)o->unk18;
+            const char* b = (const char*)o->LogSuffix;
             const char* p = b + n;
             do {
                 char ch = *p;
                 if (ch == '/' || ch == '\\') {
-                    *(const char**)&o->unk18 = p + 1;
+                    *(const char**)&o->LogSuffix = p + 1;
                     return self;
                 }
                 --p;

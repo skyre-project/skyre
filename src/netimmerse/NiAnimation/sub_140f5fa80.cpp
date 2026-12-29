@@ -15,15 +15,15 @@ static_assert(sizeof(Struct_140f5fa80_outRec_2) == 0x10, "Struct_140f5fa80_outRe
 }
 
 namespace {
-// Struct_140f5fa80_inRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140f5fa80_inRec: a record only this function uses, as far as it is known; src: SHAPE (the class is NiQuatTransform, field names from there)
 struct Struct_140f5fa80_inRec {
-    float unk00;                        // 00
+    float translate;                        // 00
     float unk04;                        // 04
     float unk08;                        // 08
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned char rotate[0x4];           // 0C  src: SHAPE (embedded object: address only)
     float unk10;                        // 10
     unsigned char _pad_14[0x8];
-    float unk1C;  // 1C
+    float scale;  // 1C
 };
 static_assert(sizeof(Struct_140f5fa80_inRec) == 0x20, "Struct_140f5fa80_inRec layout");
 }
@@ -58,7 +58,7 @@ extern "C" char* sub_140f5fa80(Struct_140f5fa80_inRec* inRec /* src: GUESS (medi
     *(unsigned int*)&outRec->unk1C = 0xFF7FFFFF;
     float sentinel = kFloat_NegMax;  // src: GUESS (medium)
     *(__m128*)((Struct_140f5fa80_outRec_2*)outRec)->unk0C = packedConst;
-    float scale = inRec->unk1C;  // src: GUESS (low)
+    float scale = inRec->scale;  // src: GUESS (low)
     float scaled;  // src: GUESS (low)
     if (scale == sentinel || bounds[7] == sentinel)
         scaled = sentinel;
@@ -69,14 +69,14 @@ extern "C" char* sub_140f5fa80(Struct_140f5fa80_inRec* inRec /* src: GUESS (medi
         outRec->unk10 = 0xFF7FFFFF;
     } else {
         __m128 axis;  // src: GUESS (low)
-        NiQuaternion_multiply_f96e0(&inRec->unk0C, &axis, bounds + 3);
+        NiQuaternion_multiply_f96e0(&inRec->rotate, &axis, bounds + 3);
         float* axisF = (float*)&axis;  // src: GUESS (medium)
         float lenSq = axisF[1] * axisF[1] + axisF[0] * axisF[0] + axisF[2] * axisF[2] + axisF[3] * axisF[3];  // src: GUESS (medium)
         float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (medium)
         float invLen = kFloat_1_copy10 / len;  // src: GUESS (medium)
         *(__m128*)((Struct_140f5fa80_outRec_2*)outRec)->unk0C = _mm_set_ps(axisF[3] * invLen, axisF[2] * invLen, axisF[1] * invLen, axisF[0] * invLen);
     }
-    float baseX = inRec->unk00;  // src: GUESS (low)
+    float baseX = inRec->translate;  // src: GUESS (low)
     if (baseX == sentinel || bounds[0] == sentinel) {
         *(unsigned*)outRec = 0xFF7FFFFF;
     } else {

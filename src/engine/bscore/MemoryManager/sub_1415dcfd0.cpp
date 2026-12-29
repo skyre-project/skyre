@@ -25,15 +25,15 @@ static_assert(sizeof(Struct_1415dcfd0_huff) == 0x630, "Struct_1415dcfd0_huff lay
 }
 
 namespace {
-// Struct_1415dcfd0_dec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1415dcfd0_dec: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be JPEGDecoder (confidence: medium), field names from there)
 struct Struct_1415dcfd0_dec {
     unsigned char _pad_0[0x4720];
     unsigned int unk4720;               // 4720
     int unk4724;                        // 4724
     unsigned char _pad_4728[0x10];
-    int unk4738;                        // 4738
-    int unk473C;                        // 473C
-    int unk4740;                        // 4740
+    int spectralEnd;                        // 4738
+    int successiveHigh;                        // 473C
+    int successiveLow;                        // 4740
     unsigned char _pad_4744[0x4];
 };
 static_assert(sizeof(Struct_1415dcfd0_dec) == 0x4748, "Struct_1415dcfd0_dec layout");
@@ -57,9 +57,9 @@ extern "C" unsigned int DAT_141b550e0[];  // sign-extend biases
 
 extern "C" int sub_1415dcfd0(Struct_1415dcfd0_dec* dec /* src: GUESS (medium) */, short* coefs /* src: GUESS (medium) */,
                              Struct_1415dcfd0_huff* huff /* src: GUESS (medium) */, int comp /* src: GUESS (medium) */) {
-    if (dec->unk4738 != 0) return 0;
+    if (dec->spectralEnd != 0) return 0;
     if (dec->unk4724 < 0x10) stbi_grow_buffer_unsafe(dec);
-    if (dec->unk473C == 0) {
+    if (dec->successiveHigh == 0) {
         crt_memset(coefs, 0, 0x80);
         if (dec->unk4724 < 0x10) stbi_grow_buffer_unsafe(dec);
         unsigned int bitBuf = dec->unk4720;  // src: GUESS (medium)
@@ -130,7 +130,7 @@ extern "C" int sub_1415dcfd0(Struct_1415dcfd0_dec* dec /* src: GUESS (medium) */
         // accumulate into this component's DC predictor, then store scaled by the successive-approximation shift
         delta = *(int*)((long long)comp * 0x60 + 0x45b8 + (char*)dec) + delta;
         *(int*)((long long)comp * 0x60 + 0x45b8 + (char*)dec) = delta;
-        *coefs = (short)delta << (dec->unk4740 & 0x1f);
+        *coefs = (short)delta << (dec->successiveLow & 0x1f);
         return 1;
     } else {
         // refinement scan: one bit ORed into the coefficient
@@ -143,7 +143,7 @@ extern "C" int sub_1415dcfd0(Struct_1415dcfd0_dec* dec /* src: GUESS (medium) */
         dec->unk4720 = cb * 2;
         dec->unk4724 = bits + -1;
         if (-1 < cb) return 1;
-        *coefs = *coefs + (1 << (dec->unk4740 & 0x1f));
+        *coefs = *coefs + (1 << (dec->successiveLow & 0x1f));
         return 1;
     }
 }

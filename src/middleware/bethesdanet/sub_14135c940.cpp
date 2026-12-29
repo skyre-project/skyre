@@ -52,16 +52,16 @@ struct Struct_14135c940_errorInfo {
 };
 static_assert(sizeof(Struct_14135c940_errorInfo) == 0x210, "Struct_14135c940_errorInfo layout");
 
-// Struct_14135c940_response: the HTTP answer; src: SHAPE (class not known)
+// Struct_14135c940_response: the HTTP answer; src: SHAPE (passed to methods of HttpResponse, field names from there)
 struct Struct_14135c940_response {
     unsigned char _pad_0[0xC];
-    int unkC;                           // 0C  // src: GUESS (confidence: medium) (status, first argument of sub_14133fbb0)
-    int unk10;                          // 10
+    int status;                           // 0C  // src: GUESS (confidence: medium) (status, first argument of sub_14133fbb0)
+    int code;                          // 10
     unsigned char _pad_14[0x1E1C];
-    void* unk1E30;  // 1E30
+    void* context;  // 1E30
 };
 static_assert(sizeof(Struct_14135c940_response) == 0x1E38, "Struct_14135c940_response layout");
-static_assert(offsetof(Struct_14135c940_response, unk1E30) == 0x1E30, "unk1E30");
+static_assert(offsetof(Struct_14135c940_response, context) == 0x1E30, "unk1E30");
 
 // Struct_14135c940_pending: the pending request object handed out; src: SHAPE (class not known)
 struct Struct_14135c940_pending {
@@ -161,7 +161,7 @@ extern "C" Struct_14135c940_out* sub_14135c940(Struct_14135c940_self* self /* sr
     // retail keeps the JSON member pointer in the stack slot that held the out argument
     const void* member = out;
     JSONParser_ProcessStringToken_5ce50(self, response);
-    long long code = bnet_Mods_MapError(response->unkC, response->unk10, response->unk1E30);
+    long long code = bnet_Mods_MapError(response->status, response->code, response->context);
     if (bnet_HttpResponse_HasError(response)) {
         self->vtbl->Finish(self, out, code);
         return out;

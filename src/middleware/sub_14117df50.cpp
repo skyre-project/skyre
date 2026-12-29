@@ -24,6 +24,7 @@ static_assert(sizeof(Struct_14117df50_v5) == 0x238, "Struct_14117df50_v5 layout"
 
 namespace {
 // Struct_14117df50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GMemoryHeapPT at the same offsets
 struct Struct_14117df50_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
@@ -32,7 +33,7 @@ struct Struct_14117df50_self {
     unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
     void* unk90;                        // 90
     unsigned char _pad_98[0x30];
-    void* unkC8;  // C8
+    void* pEngine;  // C8
 };
 static_assert(sizeof(Struct_14117df50_self) == 0xD0, "Struct_14117df50_self layout");
 }
@@ -53,7 +54,7 @@ extern "C" __int64 sub_14117df50(Struct_14117df50_self* self) {
         unk90 = (Struct_14117df50_v2*)unk10;
     }
     Struct_14117df50_v5* heapRoot = (Struct_14117df50_v5*)Scaleform_HeapPT_GlobalRoot;
-    GHeapAllocEngine_FreeAll_93e00(self->unkC8);
+    GHeapAllocEngine_FreeAll_93e00(self->pEngine);
     (*(void (**)(void*, unsigned int))(self->unk00))(self, 0);
     return GHeapBookkeeper_Free(&heapRoot->unk230, self, self->unk18);
 }

@@ -19,13 +19,14 @@ static_assert(sizeof(Struct_140403030_arr) == 0x20, "Struct_140403030_arr layout
 
 namespace {
 // Struct_140403030_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSTHashMap at the same offsets
 struct Struct_140403030_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int capacity;  // 04
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int good;  // 0C
     unsigned char _pad_10[0x10];
-    long long unk20;  // 20
+    long long entries;  // 20
 };
 static_assert(sizeof(Struct_140403030_self) == 0x28, "Struct_140403030_self layout");
 }
@@ -33,10 +34,10 @@ extern "C" int DAT_14369ac98;
 extern "C" char DAT_14369a810[];
 extern "C" void EmptyFunction_03550(void*, void*);  // 140403550
 extern "C" void sub_140403030(Struct_140403030_self* self) noexcept {
-    Struct_140403030_arr* arr = (Struct_140403030_arr*)self->unk20;
+    Struct_140403030_arr* arr = (Struct_140403030_arr*)self->entries;
     long long zero = 0;
     if (arr != 0) {
-        int n = self->unk04;
+        int n = self->capacity;
         if (n != 0) {
             do {
                 n = n - 1;
@@ -46,15 +47,15 @@ extern "C" void sub_140403030(Struct_140403030_self* self) noexcept {
                 }
                 arr = (Struct_140403030_arr*)(&arr->unk18);
             } while (n != 0);
-            arr = (Struct_140403030_arr*)self->unk20;
+            arr = (Struct_140403030_arr*)self->entries;
         }
         if (MemoryManager_Instance_uiinitFence != 2) ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(arr, 0);
-        *(long long*)&self->unk04 = zero;
-        self->unk20 = zero;
-        self->unk0C = zero;
+        *(long long*)&self->capacity = zero;
+        self->entries = zero;
+        self->good = zero;
         return;
     }
-    *(long long*)&self->unk04 = zero;
-    self->unk0C = zero;
+    *(long long*)&self->capacity = zero;
+    self->good = zero;
 }

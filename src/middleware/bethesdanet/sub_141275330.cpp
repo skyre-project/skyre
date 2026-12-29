@@ -7,7 +7,7 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_141275330_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141275330_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSPlatform::BSUserContent (confidence: medium), field names from there)
 struct Struct_141275330_a1 {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
@@ -17,8 +17,8 @@ struct Struct_141275330_a1 {
     unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
     unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
     unsigned char unk68[0x10];          // 68  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x10];          // 78  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0x18];          // 88  src: SHAPE (embedded object: address only)
+    unsigned char timeText[0x10];          // 78  src: SHAPE (embedded object: address only)
+    unsigned char downloadFilePath[0x18];          // 88  src: SHAPE (embedded object: address only)
     unsigned char unkA0[0x10];          // A0  src: SHAPE (embedded object: address only)
     unsigned char unkB0[0x28];          // B0  src: SHAPE (embedded object: address only)
     long long unkD8;                    // D8
@@ -96,8 +96,8 @@ extern "C" void sub_141275330(Struct_141275330_a1* a1) {
     BSString_Set_0d710(&a1->unk48, str_Empty_19, 0);
     BSString_Set_0d710(&a1->unk58, str_Empty_19, 0);
     BSString_Set_0d710(&a1->unk68, str_Empty_19, 0);
-    BSString_Set_0d710(&a1->unk78, str_Empty_19, 0);
-    sub_140ce80e0(&a1->unk88);
+    BSString_Set_0d710(&a1->timeText, str_Empty_19, 0);
+    sub_140ce80e0(&a1->downloadFilePath);
     BSString_Set_0d710(&a1->unkA0, str_Empty_19, 0);
     BSPlatform_ContentId_Clear(&a1->unkB0);
     a1->unkD8 = 0;

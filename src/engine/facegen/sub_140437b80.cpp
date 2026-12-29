@@ -7,10 +7,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140437b80_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140437b80_obj: the part of an object this function uses; src: SHAPE (a view, passed to methods of BSFaceGenBaseMorphExtraData, field names from there)
 struct Struct_140437b80_obj {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int vertsModelCount;  // 24
 };
 static_assert(sizeof(Struct_140437b80_obj) == 0x28, "Struct_140437b80_obj layout");
 }
@@ -42,8 +42,8 @@ extern "C" void sub_140437b80(FaceGenMorphEntry* morph /* src: GUESS (low) */, N
     if (weight >= -1.0f && weight <= 1.0f) {
         Struct_140437b80_obj* obj = (Struct_140437b80_obj*)(target ? (char*)target->GetExtraData(&BSFaceGenBaseMorphExtraData_sTag) : nullptr);  // src: GUESS (low) resolved target data owner
         unsigned int count = morph->vertexIndexCount;  // src: GUESS (medium) number of morph entries
-        if (obj->unk24 < count)
-            count = obj->unk24;
+        if (obj->vertsModelCount < count)
+            count = obj->vertsModelCount;
 
         Guard g1;  // src: GUESS (medium) scope guard around vertex fetch
         Vec3* verts = (Vec3*)BSFaceGenBaseMorphExtraData_AccessBaseVerts((char*)obj);  // src: GUESS (medium) vertex array of target

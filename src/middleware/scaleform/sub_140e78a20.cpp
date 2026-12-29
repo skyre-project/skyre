@@ -26,10 +26,10 @@ static_assert(sizeof(Struct_140e78a20_obj_2) == 0x70, "Struct_140e78a20_obj_2 la
 }
 
 namespace {
-// Struct_140e78a20_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140e78a20_elem: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxMorphCharacterDef::Path, field names from there)
 struct Struct_140e78a20_elem {
     unsigned char _pad_0[0x30];
-    unsigned char unk30;  // 30
+    unsigned char NewShape;  // 30
 };
 static_assert(sizeof(Struct_140e78a20_elem) == 0x31, "Struct_140e78a20_elem layout");
 }
@@ -172,7 +172,7 @@ extern "C" unsigned int sub_140e78a20(GFxMorphCharacterDef* a1, float* a2, bool 
                     uint64_t idx = 0;
                     do {
                         Struct_140e78a20_elem* elem = (Struct_140e78a20_elem*)((Struct_140e78a20_unk160_el*)a1->Paths)[idx].unk00;
-                        if (elem->unk30 != 0) {
+                        if (elem->NewShape != 0) {
                             if (v8)
                                 GFxShapeBase_ApplyScale9Grid((char*)&obj->unk10, v8);
                             if (GCompoundShape_PointInShape(&obj->unk10, a2[0], a2[1], nullptr)) {

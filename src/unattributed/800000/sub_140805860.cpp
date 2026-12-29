@@ -7,13 +7,13 @@
 #include <intrin.h>
 
 namespace {
-// Struct_140805860_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140805860_self: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSTEventSource (confidence: medium), field names from there)
 struct Struct_140805860_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    char unk50;                         // 50
+    unsigned char pendingRegisters[0x18];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char pendingUnregisters[0x18];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only)
+    char notifying;                         // 50
 };
 static_assert(sizeof(Struct_140805860_self) == 0x51, "Struct_140805860_self layout");
 }
@@ -69,15 +69,15 @@ __forceinline void EraseOne(Arr* c /* src: GUESS (high) */, unsigned idx /* src:
 }
 extern "C" void sub_140805860(Struct_140805860_self* self, void* p /* src: GUESS (high) item to remove */) {
     if (!p) return;
-    LockGuard g((char*)&self->unk48);
-    if (self->unk50) {
-        Arr* q = (Arr*)&self->unk30;  // src: GUESS (medium) pending-remove list
+    LockGuard g((char*)&self->lock);
+    if (self->notifying) {
+        Arr* q = (Arr*)&self->pendingUnregisters;  // src: GUESS (medium) pending-remove list
         if (Find(q, p) == 0xFFFFFFFFu) BSTArray_PushValue8(q, &p);
     } else {
         unsigned idx = Find((Arr*)self, p);  // src: GUESS (medium) index in active list
         if (idx != 0xFFFFFFFFu) BSTArrayBase_RemoveRange_05730(self, idx, 1);
     }
-    Arr* c = (Arr*)&self->unk18;  // src: GUESS (medium) pending-add list
+    Arr* c = (Arr*)&self->pendingRegisters;  // src: GUESS (medium) pending-add list
     unsigned idx = Find(c, p);  // src: GUESS (medium) index in pending-add list
     if (idx != 0xFFFFFFFFu) EraseOne(c, idx);
 }

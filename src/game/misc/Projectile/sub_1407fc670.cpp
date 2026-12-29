@@ -21,10 +21,10 @@ struct Struct_1407fc670_shapeContainer;
 }
 
 namespace {
-// Struct_1407fc670_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1407fc670_owner: a record only this function uses, as far as it is known; src: SHAPE (the class is Projectile, field names from there)
 struct Struct_1407fc670_owner {
     unsigned char _pad_0[0xB0];
-    void* unkB0;                        // B0
+    void* followOffset;                        // B0
     void* unkB8;                        // B8
 };
 static_assert(sizeof(Struct_1407fc670_owner) == 0xC0, "Struct_1407fc670_owner layout");

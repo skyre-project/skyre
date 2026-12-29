@@ -14,12 +14,13 @@ static_assert(sizeof(Struct_140ba2680_a1) == 0x20, "Struct_140ba2680_a1 layout")
 
 namespace {
 // Struct_140ba2680_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkpPhysicsSystem at the same offsets
 struct Struct_140ba2680_a2 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* rigidBodies;                        // 10
     int unk18;                          // 18
     unsigned char _pad_1C[0x44];
-    char unk60;  // 60
+    char active;  // 60
     unsigned char _pad_61[0x7];
 };
 static_assert(sizeof(Struct_140ba2680_a2) == 0x68, "Struct_140ba2680_a2 layout");
@@ -50,7 +51,7 @@ extern "C" void sub_140ba2680(Struct_140ba2680_a1* a1, Struct_140ba2680_a2* a2, 
     int idx2 = -1;
     int n2 = a2->unk18;
     if (n2 > 0) {
-        void** q = (void**)a2->unk10;
+        void** q = (void**)a2->rigidBodies;
         int j = 0;
         while (*q != a3) {
             ++idx2;
@@ -64,8 +65,8 @@ extern "C" void sub_140ba2680(Struct_140ba2680_a1* a1, Struct_140ba2680_a2* a2, 
         if (idx2 != -1) return;
     }
     if (v8 == -1) return;
-    bool v14 = a2->unk60 != 0 || *hkpEntity_isActive(a3, &buf) != 0;
-    a2->unk60 = v14;
+    bool v14 = a2->active != 0 || *hkpEntity_isActive(a3, &buf) != 0;
+    a2->active = v14;
     hkpPhysicsSystem_addRigidBody(a2, a3);
     hkpPhysicsSystem_removeRigidBody(a1, v8);
 }

@@ -12,10 +12,11 @@ struct Block {  // hkFreeList::Block
     char* start;                        // 10
     long long numElems;                 // 18
 };
+// field names: those of hkFreeList at the same offsets
 struct FreeList {  // hkFreeList
     Element* free;                      // 00  the elements that are free
     long long elemSize;                 // 08
-    void* unk10;                        // 10
+    void* lastIncrementalBlock;                        // 10
     Block* blocks;                      // 18
     Block* freeBlocks;                  // 20  src: GUESS (confidence: medium)
 };

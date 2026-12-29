@@ -59,26 +59,27 @@ static_assert(sizeof(Struct_140e85c20_a1_2) == 0x78, "Struct_140e85c20_a1_2 layo
 
 namespace {
 // Struct_140e85c20_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GRasterizer at the same offsets
 struct Struct_140e85c20_a1 {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;           // 20
+    unsigned long long Cells_Size;           // 20
     unsigned long long unk28;           // 28
     unsigned char _pad_30[0x8];
     void* unk38;                        // 38
-    void* unk40;                        // 40
-    unsigned long long unk48;           // 48
-    unsigned long long unk50;           // 50
-    void* unk58;                        // 58
-    unsigned long long unk60;           // 60
-    unsigned long long unk68;           // 68
-    int unk70;                          // 70
+    void* SortedCells_Data;                        // 40
+    unsigned long long SortedCells_Size;           // 48
+    unsigned long long SortedCells_Capacity;           // 50
+    void* SortedYs_Data;                        // 58
+    unsigned long long SortedYs_Size;           // 60
+    unsigned long long SortedYs_Capacity;           // 68
+    int CurrCell_x;                          // 70
     unsigned char _pad_74[0x4];
     int unk78;                          // 78
-    int unk7C;                          // 7C
+    int CurrCell_Area;                          // 7C
     unsigned char _pad_80[0x4];
-    int unk84;  // 84
+    int MinY;  // 84
     unsigned char _pad_88[0x4];
-    int unk8C;  // 8C
+    int MaxY;  // 8C
 };
 static_assert(sizeof(Struct_140e85c20_a1) == 0x90, "Struct_140e85c20_a1 layout");
 }
@@ -104,88 +105,88 @@ inline Cell* CellAt(char* a1, unsigned long long i) {
 }  // namespace
 
 extern "C" char sub_140e85c20(Struct_140e85c20_a1* self) {
-    if (self->unk78 | self->unk7C) {
-        unsigned long long unk20 = self->unk20;
+    if (self->unk78 | self->CurrCell_Area) {
+        unsigned long long unk20 = self->Cells_Size;
         unsigned long long pageIndex = unk20 >> 8;
         if (pageIndex >= self->unk28) {
-            GArrayPagedBase_allocatePage_86200(&self->unk20, unk20 >> 8);
-            unk20 = self->unk20;
+            GArrayPagedBase_allocatePage_86200(&self->Cells_Size, unk20 >> 8);
+            unk20 = self->Cells_Size;
         }
-        *(Cell*)&((Struct_140e85c20_pageIndex_el*)(((char**)self->unk38)[pageIndex]))[(unsigned char)unk20].unk00[0] = *(Cell*)&self->unk70;
-        ++self->unk20;
+        *(Cell*)&((Struct_140e85c20_pageIndex_el*)(((char**)self->unk38)[pageIndex]))[(unsigned char)unk20].unk00[0] = *(Cell*)&self->CurrCell_x;
+        ++self->Cells_Size;
     }
-    unsigned long long v4 = self->unk20;
+    unsigned long long v4 = self->Cells_Size;
     unsigned int index = 0;
-    self->unk70 = 0x7FFFFFFF;
+    self->CurrCell_x = 0x7FFFFFFF;
     *(unsigned long long*)((Struct_140e85c20_a1_2*)self)->unk74 = 0x7FFFFFFF;
-    self->unk7C = 0;
+    self->CurrCell_Area = 0;
     if (!v4) return 0;
-    if (self->unk60) return 1;
+    if (self->SortedYs_Size) return 1;
 
-    if (v4 > self->unk50) {
+    if (v4 > self->SortedCells_Capacity) {
         void* heap = GMemory_pGlobalHeap;
-        ((FreeFn)(*(void***)heap)[0x60 / 8])(heap, self->unk40);
-        self->unk50 = v4 + 0x100;
+        ((FreeFn)(*(void***)heap)[0x60 / 8])(heap, self->SortedCells_Data);
+        self->SortedCells_Capacity = v4 + 0x100;
         void* unk40;
         if (v4 + 0x100 == 0) {
             unk40 = 0;
         } else {
             int flags = 0x86;
             heap = GMemory_pGlobalHeap;
-            unk40 = ((AllocFn)(*(void***)heap)[0x70 / 8])(heap, &self->unk40, 8 * (v4 + 0x100), &flags);
+            unk40 = ((AllocFn)(*(void***)heap)[0x70 / 8])(heap, &self->SortedCells_Data, 8 * (v4 + 0x100), &flags);
         }
-        self->unk40 = unk40;
+        self->SortedCells_Data = unk40;
     }
-    self->unk48 = v4;
+    self->SortedCells_Size = v4;
 
-    unsigned long long rowCount = (unsigned long long)(long long)(self->unk8C - self->unk84 + 1);
+    unsigned long long rowCount = (unsigned long long)(long long)(self->MaxY - self->MinY + 1);
     void* unk58;
-    if (rowCount <= self->unk68) {
-        unk58 = self->unk58;
+    if (rowCount <= self->SortedYs_Capacity) {
+        unk58 = self->SortedYs_Data;
     } else {
         void* heap = GMemory_pGlobalHeap;
-        ((FreeFn)(*(void***)heap)[0x60 / 8])(heap, self->unk58);
-        self->unk68 = rowCount + 0x10;
+        ((FreeFn)(*(void***)heap)[0x60 / 8])(heap, self->SortedYs_Data);
+        self->SortedYs_Capacity = rowCount + 0x10;
         if (rowCount + 0x10 == 0) {
             unk58 = 0;
-            self->unk58 = 0;
+            self->SortedYs_Data = 0;
         } else {
             int flags = 0x86;
             heap = GMemory_pGlobalHeap;
-            unk58 = ((AllocFn)(*(void***)heap)[0x70 / 8])(heap, &self->unk58, 8 * (rowCount + 0x10), &flags);
-            self->unk58 = unk58;
+            unk58 = ((AllocFn)(*(void***)heap)[0x70 / 8])(heap, &self->SortedYs_Data, 8 * (rowCount + 0x10), &flags);
+            self->SortedYs_Data = unk58;
         }
     }
-    self->unk60 = rowCount;
+    self->SortedYs_Size = rowCount;
     crt_memset(unk58, 0, 8 * rowCount);
 
-    unsigned long long cellCount = self->unk20;
+    unsigned long long cellCount = self->Cells_Size;
     unsigned int innerIndex = 0;
     if (cellCount) {
         unsigned long long curInnerIndex = 0;
         do {
             ++innerIndex;
-            long long rowIndex = CellAt((char*)self, curInnerIndex)->y - self->unk84;
+            long long rowIndex = CellAt((char*)self, curInnerIndex)->y - self->MinY;
             curInnerIndex = innerIndex;
-            ++((Struct_140e85c20_unk58_el*)self->unk58)[rowIndex].unk00;
-            cellCount = self->unk20;
+            ++((Struct_140e85c20_unk58_el*)self->SortedYs_Data)[rowIndex].unk00;
+            cellCount = self->Cells_Size;
         } while (innerIndex < cellCount);
     }
-    unsigned long long unk60 = self->unk60;
+    unsigned long long unk60 = self->SortedYs_Size;
     int sum = 0;
     unsigned int rowCursor = 0;
     if (unk60) {
         unsigned long long curRowCursor = 0;
         do {
-            char* rowTable = (char*)self->unk58;
+            char* rowTable = (char*)self->SortedYs_Data;
             ++rowCursor;
             int cellsInRow = ((Struct_140e85c20_rowTable_el*)rowTable)[curRowCursor].unk00;
             ((Struct_140e85c20_rowTable_el*)rowTable)[curRowCursor].unk00 = sum;
             sum += cellsInRow;
-            unk60 = self->unk60;
+            unk60 = self->SortedYs_Size;
             curRowCursor = rowCursor;
         } while (rowCursor < unk60);
-        cellCount = self->unk20;
+        cellCount = self->Cells_Size;
     }
     unsigned int cellIndex = 0;
     if (cellCount) {
@@ -193,28 +194,28 @@ extern "C" char sub_140e85c20(Struct_140e85c20_a1* self) {
         do {
             ++cellIndex;
             Cell* c = CellAt((char*)self, curCellIndex);
-            int* rowEntry = (int*)(&((unsigned long long*)self->unk58)[c->y - self->unk84]);
-            ((Cell**)self->unk40)[(unsigned int)(rowEntry[1] + rowEntry[0])] = c;
+            int* rowEntry = (int*)(&((unsigned long long*)self->SortedYs_Data)[c->y - self->MinY]);
+            ((Cell**)self->SortedCells_Data)[(unsigned int)(rowEntry[1] + rowEntry[0])] = c;
             ++rowEntry[1];
             curCellIndex = cellIndex;
-        } while ((unsigned long long)cellIndex < self->unk20);
-        unk60 = self->unk60;
+        } while ((unsigned long long)cellIndex < self->Cells_Size);
+        unk60 = self->SortedYs_Size;
     }
     if (unk60) {
         unsigned long long sortedRow = 0;
         do {
-            char* sortedRows = (char*)self->unk58;
+            char* sortedRows = (char*)self->SortedYs_Data;
             unsigned long long v26 = ((Struct_140e85c20_rowTable_el*)sortedRows)[sortedRow].unk04;
             if ((unsigned int)v26) {
                 unsigned long long firstCell = *(unsigned int*)&((Struct_140e85c20_rowTable_el*)sortedRows)[sortedRow].unk00;
-                char* unk40 = (char*)self->unk40;
+                char* unk40 = (char*)self->SortedCells_Data;
                 void* v29[2];
                 v29[0] = (char*)&((Struct_140e85c20_unk40_el*)unk40)[firstCell];
                 v29[1] = (void*)v26;
                 G_QuickSortSliced_85140((void***)v29, 0, (long long)(unsigned int)v26, GRasterizer_CompareCells);
             }
             sortedRow = ++index;
-        } while ((unsigned long long)index < self->unk60);
+        } while ((unsigned long long)index < self->SortedYs_Size);
     }
     return 1;
 }

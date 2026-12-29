@@ -4,10 +4,10 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 #include "types/_nested.h"
 
 namespace {
-// Struct_1407a1820_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1407a1820_rec: the part of an object this function uses; src: SHAPE (a view, passed to methods of BSTSmallArrayHeapAllocatorCore, field names from there)
 struct Struct_1407a1820_rec {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* buffer;  // 08
 };
 static_assert(sizeof(Struct_1407a1820_rec) == 0x10, "Struct_1407a1820_rec layout");
 }
@@ -16,7 +16,7 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
 extern "C" void sub_1407a1820(Struct_1407a1820_rec* rec /* src: GUESS (medium) */) {
     int flags = ((int*)rec)[0];  // src: GUESS (medium) sign bit selects the inline or heap buffer
-    void** entries = &rec->unk08;  // src: GUESS (medium) buffer pointer slot at +8
+    void** entries = &rec->buffer;  // src: GUESS (medium) buffer pointer slot at +8
     void* items = flags >= 0 ? *entries : (void*)entries;  // src: GUESS (medium) inline buffer when flag is clear
     int* countPtr = (int*)rec + 6;  // src: GUESS (medium) element count at +24
     if (items) {

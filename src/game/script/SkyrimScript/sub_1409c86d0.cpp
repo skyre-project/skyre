@@ -32,13 +32,14 @@ static_assert(sizeof(Struct_1409c86d0_buf) == 0x18, "Struct_1409c86d0_buf layout
 
 namespace {
 // Struct_1409c86d0_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSStorage at the same offsets
 struct Struct_1409c86d0_stream {
     Struct_1409c86d0_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    char unk0C;  // 0C
+    char swapBytes;  // 0C
     unsigned char _pad_D[0x3];
-    Struct_1409c86d0_buf* unk10;        // 10
-    char unk18;                         // 18
+    Struct_1409c86d0_buf* streamBuffer;        // 10
+    char useStreamBuffer;                         // 18
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_1409c86d0_stream) == 0x20, "Struct_1409c86d0_stream layout");
@@ -50,16 +51,16 @@ extern "C" unsigned char SkyrimScript_QuestCallbackMgr_SaveWaitingScripts(void* 
 
 extern "C" unsigned char sub_1409c86d0(Struct_1409c86d0_rec* rec /* src: GUESS (low) */, Struct_1409c86d0_stream* stream /* src: GUESS (medium) */) {
     unsigned int value /* src: GUESS (medium) */ = rec->unk18;
-    if (stream->unk0C != 0)
+    if (stream->swapBytes != 0)
         value = _byteswap_ulong(value);
     int status /* src: GUESS (medium) */;
     bool ok /* src: GUESS (medium) */;
-    if (stream->unk18 && stream->unk10) {
+    if (stream->useStreamBuffer && stream->streamBuffer) {
         status = BSStorage_PrepareStreamBuffer(stream, 4);
         ok = status == 0;
         if (status)
             goto done;
-        Struct_1409c86d0_buf* buf /* src: GUESS (medium) */ = stream->unk10;
+        Struct_1409c86d0_buf* buf /* src: GUESS (medium) */ = stream->streamBuffer;
         *(unsigned int*)buf->unk10 = value;
         *(unsigned long long*)&buf->unk10 += 4;
     } else {

@@ -29,10 +29,10 @@ static_assert(sizeof(Struct_140d52b30_arrObj) == 0x7C, "Struct_140d52b30_arrObj 
 }
 
 namespace {
-// Struct_140d52b30_env: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d52b30_env: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASEnvironment, field names from there)
 struct Struct_140d52b30_env {
     unsigned char _pad_0[0xF0];
-    char* unkF0;  // F0
+    char* StringContext_pContext;  // F0
 };
 static_assert(sizeof(Struct_140d52b30_env) == 0xF8, "Struct_140d52b30_env layout");
 }
@@ -95,7 +95,7 @@ extern "C" bool sub_140d52b30(GFxMovieRoot* a1, int a2, char* a3, unsigned int a
         return false;
 
     Struct_140d52b30_env* env = (Struct_140d52b30_env*)((char* (*)(char*))v9->vtbl->vf1C)((char*)v9);
-    Struct_140d52b30_strMgrOwner* strMgrOwner = (Struct_140d52b30_strMgrOwner*)env->unkF0;
+    Struct_140d52b30_strMgrOwner* strMgrOwner = (Struct_140d52b30_strMgrOwner*)env->StringContext_pContext;
     Obj* strNode = (Obj*)GASStringManager_CreateStringNode_09c80(strMgrOwner->unk4F8, a3);
 
     unsigned int i = 0;

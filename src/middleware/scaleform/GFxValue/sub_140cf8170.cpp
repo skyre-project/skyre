@@ -7,10 +7,10 @@
 #include "global_names.h"
 
 namespace {
-// Struct_140cf8170_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140cf8170_v4: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxASCharacter, field names from there)
 struct Struct_140cf8170_v4 {
     unsigned char _pad_0[0x70];
-    void* unk70;  // 70
+    void* pMatrix3D_1;  // 70
 };
 static_assert(sizeof(Struct_140cf8170_v4) == 0x78, "Struct_140cf8170_v4 layout");
 }
@@ -89,7 +89,7 @@ extern "C" bool sub_140cf8170(void** a1, void* a2, float* a3) {
 
     GFxCharacter_CreateMatrix3D((char*)v4, nullptr);
 
-    float* dst = (float*)v4->unk70;
+    float* dst = (float*)v4->pMatrix3D_1;
     _mm_storeu_ps(dst, row0);
     _mm_storeu_ps(dst + 4, row1);
     _mm_storeu_ps(dst + 8, row2);

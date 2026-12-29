@@ -24,10 +24,11 @@ struct Struct_hkbContext_eventQueue {
 
 namespace {
 // Struct_140afdba0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkbEventQueue at the same offsets
 struct Struct_140afdba0_a1 {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    char unk20;                         // 20
+    void* idMap;                        // 18
+    char toExternal;                         // 20
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_140afdba0_a1) == 0x28, "Struct_140afdba0_a1 layout");
@@ -101,10 +102,10 @@ extern "C" void sub_140afdba0(Struct_140afdba0_a1* a1, Struct_140afdba0_a2* a2, 
             }
         }
 
-        char* m1 = (char*)a1->unk18;
+        char* m1 = (char*)a1->idMap;
         int id1 = id;
         if (m1) {
-            if (a1->unk20) {
+            if (a1->toExternal) {
                 if (id >= 0)
                     id1 = viaArray(m1, id);
             } else {

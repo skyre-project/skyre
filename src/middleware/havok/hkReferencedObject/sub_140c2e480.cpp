@@ -4,11 +4,12 @@
 
 namespace {
 // Struct_140c2e480_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkpBinaryAction at the same offsets
 struct Struct_140c2e480_self {
     unsigned char _pad_0[0x10];
     void* unk10;  // 10
     unsigned char _pad_18[0x20];
-    void* unk38;  // 38
+    void* entityB;  // 38
 };
 static_assert(sizeof(Struct_140c2e480_self) == 0x40, "Struct_140c2e480_self layout");
 }
@@ -19,16 +20,16 @@ extern "C" void hkpWorld_detachActionFromEntity(void* a, void* b, void* c);  // 
 
 extern "C" void sub_140c2e480(Struct_140c2e480_self* self, hkReferencedObject* entity) {
     entity->AddReference();
-    char* unk38 = (char*)self->unk38;
+    char* unk38 = (char*)self->entityB;
     if (unk38) {
         char* unk10 = (char*)self->unk10;
         if (unk10)
             hkpWorld_detachActionFromEntity(unk10, self, unk38);
-        hkReferencedObject_RemoveReference(self->unk38);
-        self->unk38 = 0;
+        hkReferencedObject_RemoveReference(self->entityB);
+        self->entityB = 0;
     }
     char* v6 = (char*)self->unk10;
-    self->unk38 = entity;
+    self->entityB = entity;
     if (v6)
         hkpWorld_attachActionToEntity(v6, self, entity);
 }

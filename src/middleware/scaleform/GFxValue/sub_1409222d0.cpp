@@ -15,13 +15,13 @@ struct Struct_Invoke_a0 {
 }
 
 namespace {
-// Struct_1409222d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1409222d0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be CraftingSubMenus::AlchemyMenu (confidence: medium), field names from there)
 struct Struct_1409222d0_a1 {
     unsigned char _pad_0[0x38];
     unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
     unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
     unsigned char unk48[0xB8];          // 48  src: SHAPE (embedded object: address only)
-    void* unk100;                       // 100
+    void* ingredientEntries;                       // 100
     unsigned char _pad_108[0x8];
     unsigned int unk110;  // 110
     unsigned char _pad_114[0x4];
@@ -29,7 +29,7 @@ struct Struct_1409222d0_a1 {
     unsigned char _pad_11C[0x4];
     char* unk120;  // 120
     unsigned char _pad_128[0x8];
-    unsigned int unk130;  // 130
+    unsigned int selectedIndexCount;  // 130
     unsigned char _pad_134[0x4];
 };
 static_assert(sizeof(Struct_1409222d0_a1) == 0x138, "Struct_1409222d0_a1 layout");
@@ -74,7 +74,7 @@ __forceinline void Invoke(char* a1, const char* name, GFxVal* ret, GFxVal* args,
 
 extern "C" void sub_1409222d0(Struct_1409222d0_a1* a1, bool a2) {
     void* saved[3] = {nullptr, nullptr, nullptr};
-    unsigned int count = a2 ? a1->unk130 : 0;
+    unsigned int count = a2 ? a1->selectedIndexCount : 0;
 
     for (unsigned int i = 0; i < 3; ++i) {
         if (i >= count)
@@ -83,7 +83,7 @@ extern "C" void sub_1409222d0(Struct_1409222d0_a1* a1, bool a2) {
         if (a1->unk118 >= 0)
             idxBase = a1->unk120;
         unsigned int idx = ((unsigned int*)idxBase)[i];
-        void*** items = (void***)a1->unk100;
+        void*** items = (void***)a1->ingredientEntries;
         saved[i] = *items[idx * 2];
     }
 
@@ -102,7 +102,7 @@ extern "C" void sub_1409222d0(Struct_1409222d0_a1* a1, bool a2) {
             if (target) {
                 unsigned int total = a1->unk110;
                 if (total) {
-                    void*** items = (void***)a1->unk100;
+                    void*** items = (void***)a1->ingredientEntries;
                     for (unsigned int j = 0; j < total; ++j) {
                         if (*items[j * 2] == target) {
                             newIdx[i] = j;
@@ -137,5 +137,5 @@ extern "C" void sub_1409222d0(Struct_1409222d0_a1* a1, bool a2) {
 
     CraftingSubMenus_AlchemyMenu_UpdatePotion(a1);
     Invoke((char*)a1, "UpdateItemDisplay", nullptr, nullptr, 0);
-    CraftingSubMenus_AlchemyMenu_UpdateEntryList(a1, &a1->unk100, 0);
+    CraftingSubMenus_AlchemyMenu_UpdateEntryList(a1, &a1->ingredientEntries, 0);
 }

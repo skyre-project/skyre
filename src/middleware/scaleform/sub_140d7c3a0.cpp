@@ -33,14 +33,15 @@ static_assert(sizeof(Struct_140d7c3a0_v3) == 0xF0, "Struct_140d7c3a0_v3 layout")
 
 namespace {
 // Struct_140d7c3a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxMovieDefImpl at the same offsets
 struct Struct_140d7c3a0_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
     void* unk18;                        // 18
     void* unk20;                        // 20
     void* unk28;                        // 28
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* pBindStates;                        // 30
+    void* pBindData;                        // 38
 };
 static_assert(sizeof(Struct_140d7c3a0_a1) == 0x40, "Struct_140d7c3a0_a1 layout");
 }
@@ -84,7 +85,7 @@ extern "C" void GMutex_Unlock(char* a);  // 140e14e40
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 
 extern "C" void* sub_140d7c3a0(Struct_140d7c3a0_a1* self) {
-    Struct_140d7c3a0_v1* unk38 = (Struct_140d7c3a0_v1*)self->unk38;
+    Struct_140d7c3a0_v1* unk38 = (Struct_140d7c3a0_v1*)self->pBindData;
     self->unk00 = DAT_141a2de68;
     self->unk18 = DAT_141a2df50;
     EnterCriticalSection((LPCRITICAL_SECTION)&unk38->unk48);
@@ -101,10 +102,10 @@ extern "C" void* sub_140d7c3a0(Struct_140d7c3a0_a1* self) {
     GMutex_Lock((char*)&unkE8->unk10);
     GWaitConditionImpl_NotifyAll((char**)&unk40->unkE8->unk38);
     GMutex_Unlock((char*)&unkE8->unk10);
-    void* oldBindData = self->unk38;
+    void* oldBindData = self->pBindData;
     if (oldBindData)
         RefCountImpl_Release(oldBindData);
-    void* unk30 = self->unk30;
+    void* unk30 = self->pBindStates;
     if (unk30)
         RefCountImpl_Release(unk30);
     void* unk28 = self->unk28;

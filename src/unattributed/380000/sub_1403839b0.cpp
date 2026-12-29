@@ -33,10 +33,10 @@ static_assert(sizeof(Struct_1403839b0_entry) == 0x18, "Struct_1403839b0_entry la
 }
 
 namespace {
-// Struct_1403839b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1403839b0_self: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSTScatterTable (confidence: medium), field names from there)
 struct Struct_1403839b0_self {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C
     unsigned char _pad_10[0x188];
     char* unk198;  // 198
 };
@@ -65,9 +65,9 @@ extern "C" void sub_1403839b0(Struct_1403839b0_self* self) {
         }
         *(long long*)&((Struct_1403839b0_self_2*)self)->unk04 = 0;
         self->unk198 = 0;
-        self->unk0C = 0;
+        self->capacity = 0;
     } else {
         *(long long*)&((Struct_1403839b0_self_2*)self)->unk04 = 0;
-        self->unk0C = 0;
+        self->capacity = 0;
     }
 }

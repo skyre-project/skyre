@@ -5,10 +5,10 @@
 struct BSExtraData;
 
 namespace {
-// Struct_140165fe0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140165fe0_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of ExtraDataList, field names from there)
 struct Struct_140165fe0_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140165fe0_self) == 0x20, "Struct_140165fe0_self layout");
 }
@@ -35,7 +35,7 @@ struct TagScope {
 // Runs under TLS tag 0x61; the lock lives at self+0x18 and the guarded lookup is keyed by 0xAD.
 extern "C" void sub_140165fe0(Struct_140165fe0_self* self /* src: GUESS (medium) */, int* flagPtr /* src: GUESS (low) */) {
     TagScope tag(&core1_tlsAllocTag, 0x61);  // src: GUESS (medium)
-    char* lock = (char*)&self->unk18;  // src: GUESS (medium)
+    char* lock = (char*)&self->_lock;  // src: GUESS (medium)
     BSReadWriteLock_LockForWrite(lock);
     if (*flagPtr) {
         ExtraAttachRefChildren* found = (ExtraAttachRefChildren*)BaseExtraList_GetExtraByType(self, 0xAD);  // src: GUESS (medium)

@@ -15,10 +15,11 @@ struct Struct_ResetGuard_p {
 
 namespace {
 // Struct_140bd87a0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkArray at the same offsets
 struct Struct_140bd87a0_p {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    int unk0C;                          // 0C
+    void* data;                        // 00
+    unsigned int size;                 // 08
+    int capacityAndFlags;                          // 0C
 };
 static_assert(sizeof(Struct_140bd87a0_p) == 0x10, "Struct_140bd87a0_p layout");
 }
@@ -37,11 +38,11 @@ struct ResetGuard {
 
 extern "C" __int64 sub_140bd87a0(Struct_140bd87a0_p* a1) {
     Struct_140bd87a0_p* p = a1;
-    p->unk08 = 0;
+    p->size = 0;
     ResetGuard g = {(char*)p};
-    int v = p->unk0C;
+    int v = p->capacityAndFlags;
     if (v < 0) {
         return 0;
     }
-    return ((__int64 (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, p->unk00, 8 * v);
+    return ((__int64 (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, p->data, 8 * v);
 }

@@ -42,12 +42,13 @@ struct Struct_1413c4a60_self {
 static_assert(offsetof(Struct_1413c4a60_self, unk23028) == 0x23028, "unk23028");
 
 // src: SHAPE (unk<offset>)
+// field names: those of HttpResponse at the same offsets
 struct Struct_1413c4a60_response {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int status;                 // 0C
+    unsigned int code;                 // 10
 };
-static_assert(offsetof(Struct_1413c4a60_response, unk10) == 0x10, "unk10");
+static_assert(offsetof(Struct_1413c4a60_response, code) == 0x10, "unk10");
 
 // the JSON text sub_1413e07b0 hands back; src: SHAPE (unk<offset>)
 struct Struct_1413c4a60_text {
@@ -125,8 +126,8 @@ extern "C" void sub_1413c4a60(Struct_1413c4a60_self* self /* src: GUESS (high) *
     }
 
     Struct_1413c4a60_error error;
-    error.unk00 = response->unk0C;
-    error.unk04 = response->unk10;
+    error.unk00 = response->status;
+    error.unk04 = response->code;
     error.message.length = 0;
     error.message.buf[0] = 0;
     FixedString_Append_8baf0(&error.message, message.buf, message.length);
@@ -142,6 +143,6 @@ extern "C" void sub_1413c4a60(Struct_1413c4a60_self* self /* src: GUESS (high) *
     AssignString(&target->lastError.unk218, &error.unk218);
 
     void** vtbl = self->vtbl;
-    void* mapped = ((void* (*)(Struct_1413c4a60_self*, unsigned int, unsigned int))vtbl[0x28 / 8])(self, response->unk0C, response->unk10);
+    void* mapped = ((void* (*)(Struct_1413c4a60_self*, unsigned int, unsigned int))vtbl[0x28 / 8])(self, response->status, response->code);
     ((void (*)(Struct_1413c4a60_self*, void*))vtbl[0x30 / 8])(self, mapped);
 }

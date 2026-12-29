@@ -3,11 +3,11 @@
 // sub_1412ed8d0: if (a1->+0x18) { Enter(cs=+0x10); v=a1->+0x10!=0; Leave(cs); return v; } return 0;
 
 namespace {
-// Struct_1412ed8d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1412ed8d0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be AsyncOperationProxy (confidence: medium), field names from there)
 struct Struct_1412ed8d0_a1 {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long link_target;                    // 10
+    long long link_owner;                    // 18
 };
 static_assert(sizeof(Struct_1412ed8d0_a1) == 0x20, "Struct_1412ed8d0_a1 layout");
 }
@@ -23,9 +23,9 @@ struct CsGuard {
 }
 
 extern "C" long long sub_1412ed8d0(Struct_1412ed8d0_a1* self /* src: GUESS (medium) */) {
-    long long result = self->unk18;
+    long long result = self->link_owner;
     if (!result) return result;
     CsGuard g((void*)(result + 0x10));
-    bool isPending = self->unk10 != 0;
+    bool isPending = self->link_target != 0;
     return isPending;
 }

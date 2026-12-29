@@ -2,10 +2,10 @@
 // Reset a heap-backed string: release the long buffer if capacity >= 16, then set size=0, cap=15, buf[0]=0.
 
 namespace {
-// Struct_140a7c690_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140a7c690_self: a record only this function uses, as far as it is known; src: SHAPE (the class is ErrorInfo, field names from there)
 struct Struct_140a7c690_self {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* message;  // 18
     unsigned char _pad_20[0x8];
     unsigned long long unk28;           // 28
     unsigned long long unk30;           // 30
@@ -18,7 +18,7 @@ extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 extern "C" void sub_140a7c690(Struct_140a7c690_self* self) {
     unsigned long long cap = self->unk30;
     if (cap >= 0x10) {
-        char* q = self->unk18;
+        char* q = self->message;
         if (cap + 1 >= 0x1000) {
             if ((unsigned long long)(q - *(char**)(q - 8) - 8) > 0x1f)
                 _invalid_parameter_noinfo_noreturn();
@@ -28,5 +28,5 @@ extern "C" void sub_140a7c690(Struct_140a7c690_self* self) {
     }
     self->unk28 = 0;
     self->unk30 = 0xf;
-    *(char*)&self->unk18 = 0;
+    *(char*)&self->message = 0;
 }

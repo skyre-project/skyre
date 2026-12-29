@@ -6,10 +6,10 @@
 #include <intrin.h>
 
 namespace {
-// Struct_1414bd4f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1414bd4f0_self: a record only this function uses, as far as it is known; src: SHAPE (the class is BSScript::Internal::VirtualMachine, field names from there)
 struct Struct_1414bd4f0_self {
     unsigned char _pad_0[0x93E0];
-    unsigned char unk93E0[0x8];  // 93E0  src: SHAPE (embedded object: address only)
+    unsigned char objectsAwaitingCleanup[0x8];  // 93E0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1414bd4f0_self) == 0x93E8, "Struct_1414bd4f0_self layout");
 }
@@ -68,7 +68,7 @@ extern "C" bool sub_1414bd4f0(Struct_1414bd4f0_self* self /* src: GUESS (medium)
             BSScript_Object_ReleaseAndFree((BSScript__Object*)prevRef);
         }
         if ((*outRef)) {
-            BSScript_PushBackObjectRef(&self->unk93E0, outRef);
+            BSScript_PushBackObjectRef(&self->objectsAwaitingCleanup, outRef);
             BSScript_Object_Construct(*outRef);
         } else {
             ok = false;

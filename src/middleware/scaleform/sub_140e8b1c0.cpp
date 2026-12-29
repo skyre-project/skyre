@@ -6,17 +6,18 @@
 
 namespace {
 // Struct_140e8b1c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GStrokerAA at the same offsets
 struct Struct_140e8b1c0_a1 {
-    int unk00;                          // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    float unk0C;                        // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-    float unk24;                        // 24
+    int LineJoin;                          // 00
+    unsigned int StartLineCap;                 // 04
+    unsigned int EndLineCap;                 // 08
+    float MiterLimit;                        // 0C
+    unsigned int StyleLeft;                 // 10
+    unsigned int StyleRight;                 // 14
+    float WidthLeft;                        // 18
+    float WidthRight;                        // 1C
+    float AaWidthLeft;                        // 20
+    float AaWidthRight;                        // 24
     unsigned char _pad_28[0x8];
     unsigned long long unk30;  // 30
     unsigned char _pad_38[0x10];
@@ -26,10 +27,10 @@ struct Struct_140e8b1c0_a1 {
     unsigned long long unk78;  // 78
     unsigned char _pad_80[0x10];
     void* unk90;                        // 90
-    unsigned int unk98;                 // 98
-    unsigned int unk9C;                 // 9C
-    unsigned int unkA0;                 // A0
-    unsigned int unkA4;                 // A4
+    unsigned int SolidL;                 // 98
+    unsigned int SolidR;                 // 9C
+    unsigned int TotalL;                 // A0
+    unsigned int TotalR;                 // A4
 };
 static_assert(sizeof(Struct_140e8b1c0_a1) == 0xA8, "Struct_140e8b1c0_a1 layout");
 }
@@ -75,11 +76,11 @@ struct SegState {
 }  // namespace
 
 extern "C" void sub_140e8b1c0(Struct_140e8b1c0_a1* a1) {
-    float v1 = a1->unk18;
-    a1->unk98 = 0xFFFFFFFC;
-    a1->unk9C = 0xFFFFFFFD;
-    *(uint64_t*)&a1->unkA0 = 0xFFFFFFFFFFFFFFFEULL;
-    float v3 = a1->unk1C;
+    float v1 = a1->WidthLeft;
+    a1->SolidL = 0xFFFFFFFC;
+    a1->SolidR = 0xFFFFFFFD;
+    *(uint64_t*)&a1->TotalL = 0xFFFFFFFFFFFFFFFEULL;
+    float v3 = a1->WidthRight;
     float v4 = v1;
     float v5 = v3;
 
@@ -95,8 +96,8 @@ extern "C" void sub_140e8b1c0(Struct_140e8b1c0_a1* a1) {
         sp.f04 = 0.0f;
     }
 
-    float v6 = a1->unk20;
-    float v7 = a1->unk24;
+    float v6 = a1->AaWidthLeft;
+    float v7 = a1->AaWidthRight;
     float v8 = v6 + v4;
     float v9 = v7 + v5;
     sp.f0C = v8;
@@ -112,7 +113,7 @@ extern "C" void sub_140e8b1c0(Struct_140e8b1c0_a1* a1) {
     else
         sp.f20 = v5 / v9;
 
-    float v10 = a1->unk0C;
+    float v10 = a1->MiterLimit;
     bool b0 = v4 > 0.0f;
     sp.b34 = b0;
     sp.f24 = v10 * v4;
@@ -126,7 +127,7 @@ extern "C" void sub_140e8b1c0(Struct_140e8b1c0_a1* a1) {
     sp.b37 = v7 > 0.0f;
     sp.f08 = (v4 + v5) * 0.5f;
 
-    if (b0 || b1 || (sp.b38 = b1, a1->unk10 != a1->unk14))
+    if (b0 || b1 || (sp.b38 = b1, a1->StyleLeft != a1->StyleRight))
         sp.b38 = true;
 
     bool b5 = v9 > v8;
@@ -186,7 +187,7 @@ extern "C" void sub_140e8b1c0(Struct_140e8b1c0_a1* a1) {
                         &sp,
                         &st);
 
-                    int mode = a1->unk00;
+                    int mode = a1->LineJoin;
                     if (mode >= 0) {
                         if (mode <= 2) {
                             GStrokerAA_calcMiterJoin((char*)a1, ptCur, &sp, &st, mode);
@@ -210,53 +211,53 @@ extern "C" void sub_140e8b1c0(Struct_140e8b1c0_a1* a1) {
 
                 uint32_t c0 = tri[0];
                 if (c0 == 0xFFFFFFFC) {
-                    c0 = a1->unk98;
+                    c0 = a1->SolidL;
                     tri[0] = c0;
                 }
                 if (c0 == 0xFFFFFFFD) {
-                    c0 = a1->unk9C;
+                    c0 = a1->SolidR;
                     tri[0] = c0;
                 }
                 if (c0 == 0xFFFFFFFE) {
-                    c0 = a1->unkA0;
+                    c0 = a1->TotalL;
                     tri[0] = c0;
                 }
                 if (c0 == 0xFFFFFFFF) {
-                    tri[0] = a1->unkA4;
+                    tri[0] = a1->TotalR;
                 }
 
                 uint32_t c1 = tri[1];
                 if (c1 == 0xFFFFFFFC) {
-                    c1 = a1->unk98;
+                    c1 = a1->SolidL;
                     tri[1] = c1;
                 }
                 if (c1 == 0xFFFFFFFD) {
-                    c1 = a1->unk9C;
+                    c1 = a1->SolidR;
                     tri[1] = c1;
                 }
                 if (c1 == 0xFFFFFFFE) {
-                    c1 = a1->unkA0;
+                    c1 = a1->TotalL;
                     tri[1] = c1;
                 }
                 if (c1 == 0xFFFFFFFF) {
-                    tri[1] = a1->unkA4;
+                    tri[1] = a1->TotalR;
                 }
 
                 uint32_t c2 = tri[2];
                 if (c2 == 0xFFFFFFFC) {
-                    c2 = a1->unk98;
+                    c2 = a1->SolidL;
                     tri[2] = c2;
                 }
                 if (c2 == 0xFFFFFFFD) {
-                    c2 = a1->unk9C;
+                    c2 = a1->SolidR;
                     tri[2] = c2;
                 }
                 if (c2 == 0xFFFFFFFE) {
-                    c2 = a1->unkA0;
+                    c2 = a1->TotalL;
                     tri[2] = c2;
                 }
                 if (c2 == 0xFFFFFFFF) {
-                    tri[2] = a1->unkA4;
+                    tri[2] = a1->TotalR;
                 }
 
                 ++t;
@@ -264,7 +265,7 @@ extern "C" void sub_140e8b1c0(Struct_140e8b1c0_a1* a1) {
         }
     } else if (count >= 2) {
         float halfW = (v3 + v1) * 0.5f;
-        if (a1->unk04 == 1) {
+        if (a1->StartLineCap == 1) {
             float* p0 = *(float**)a1->unk48;
             float len = p0[2];
             p0[0] = p0[0] - ((p0[3] - p0[0]) * halfW) / len;
@@ -274,7 +275,7 @@ extern "C" void sub_140e8b1c0(Struct_140e8b1c0_a1* a1) {
             p0[1] = y0 - dy;
             count = a1->unk30;
         }
-        if (a1->unk08 == 1) {
+        if (a1->EndLineCap == 1) {
             float** pages = (float**)a1->unk48;
             uint64_t idxPrev = count - 2;
             float* pPrev = pages[idxPrev >> 6] + 3 * (idxPrev & 0x3F);
@@ -288,7 +289,7 @@ extern "C" void sub_140e8b1c0(Struct_140e8b1c0_a1* a1) {
         }
         {
             float* p0 = *(float**)a1->unk48;
-            int capStart = a1->unk04;
+            int capStart = a1->StartLineCap;
             float len0 = p0[2];
             float* p1 = p0 + 3;
             if (capStart >= 0) {
@@ -338,7 +339,7 @@ extern "C" void sub_140e8b1c0(Struct_140e8b1c0_a1* a1) {
                         pages[k >> 6] + 3 * (k & 0x3F),
                         &sp,
                         &st);
-                    int mode = a1->unk00;
+                    int mode = a1->LineJoin;
                     if (mode >= 0) {
                         if (mode <= 2) {
                             GStrokerAA_calcMiterJoin((char*)a1, ptI, &sp, &st, mode);
@@ -375,7 +376,7 @@ extern "C" void sub_140e8b1c0(Struct_140e8b1c0_a1* a1) {
                 &sp,
                 &st);
 
-            int mode = a1->unk00;
+            int mode = a1->LineJoin;
             if (mode >= 0) {
                 if (mode <= 2) {
                     GStrokerAA_calcMiterJoin((char*)a1, ptI, &sp, &st, mode);
@@ -403,7 +404,7 @@ extern "C" void sub_140e8b1c0(Struct_140e8b1c0_a1* a1) {
             float* ptPrev = pages[idxPrev >> 6] + 3 * (idxPrev & 0x3F);
             float lenPrev = ptPrev[2];
             float* ptLast = pages[idxLast >> 6] + 3 * (idxLast & 0x3F);
-            int capEnd = a1->unk08;
+            int capEnd = a1->EndLineCap;
             if (capEnd >= 0) {
                 if (capEnd <= 1) {
                     sub_140e887f0((char*)a1, ptLast, ptPrev, lenPrev, &sp, 1);

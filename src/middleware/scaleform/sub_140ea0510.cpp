@@ -67,16 +67,17 @@ static_assert(sizeof(Struct_140ea0510_v4) == 0x23C0, "Struct_140ea0510_v4 layout
 
 namespace {
 // Struct_140ea0510_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxGlyphSlotQueue at the same offsets
 struct Struct_140ea0510_a1 {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
+    void* Slots;                        // 20
     void* unk28;                        // 28
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
     void* unk38;                        // 38
     void* unk40;                        // 40
     unsigned char _pad_48[0x60];
-    void* unkA8;                        // A8
+    void* Glyphs;                        // A8
     void* unkB0;                        // B0
     unsigned int unkB8;                 // B8
     unsigned char _pad_BC[0x4];
@@ -103,7 +104,7 @@ extern "C" void* sub_140ea0510(Struct_140ea0510_a1* self, unsigned short* band /
             if (last)
                 last->unk23B8 = unk38;
             else
-                self->unk20 = unk38;
+                self->Slots = unk38;
             self->unk28 = unk38;
             self->unk30 = 1;
         } else {
@@ -125,7 +126,7 @@ extern "C" void* sub_140ea0510(Struct_140ea0510_a1* self, unsigned short* band /
             if (last)
                 last->unk1BC8 = unkC0;
             else
-                self->unkA8 = unkC0;
+                self->Glyphs = unkC0;
             self->unkB0 = unkC0;
             self->unkB8 = 1;
         } else {

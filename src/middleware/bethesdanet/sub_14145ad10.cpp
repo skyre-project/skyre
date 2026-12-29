@@ -3,10 +3,10 @@
 #include <stddef.h>
 
 namespace {
-// Struct_14145ad10_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14145ad10_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
 struct Struct_14145ad10_a2 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned char status[0x4];           // 0C  src: SHAPE (embedded object: address only)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14145ad10_a2) == 0x18, "Struct_14145ad10_a2 layout");
@@ -122,7 +122,7 @@ extern "C" long long sub_14145ad10(void* a1, Struct_14145ad10_a2* a2) {
 
     TempRec tmp;
     int v_10 = *(int*)&a2->unk10;
-    int v_c = *(int*)&a2->unk0C;
+    int v_c = *(int*)&a2->status;
     tmp.f0 = v_c;
     tmp.f4 = v_10;
     tmp.s1.len = 0;
@@ -154,7 +154,7 @@ extern "C" long long sub_14145ad10(void* a1, Struct_14145ad10_a2* a2) {
     using Fn30 = long long(__fastcall*)(void*, long long);
     long long r = reinterpret_cast<Fn28>(vtbl[5])(
         a1,
-        *(unsigned int*)&a2->unk0C,
+        *(unsigned int*)&a2->status,
         *(unsigned int*)&a2->unk10);
     return reinterpret_cast<Fn30>(vtbl[6])(a1, r);
 }

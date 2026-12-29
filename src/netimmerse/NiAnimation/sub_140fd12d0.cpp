@@ -54,10 +54,10 @@ static_assert(sizeof(Struct_140fd12d0_self_unk620) == 0x10, "Struct_140fd12d0_se
 }
 
 namespace {
-// Struct_140fd12d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140fd12d0_self: a record only this function uses, as far as it is known; src: SHAPE (the class is BSStream, field names from there)
 struct Struct_140fd12d0_self {
     unsigned char _pad_0[0x620];
-    Struct_140fd12d0_self_unk620* unk620;  // 620
+    Struct_140fd12d0_self_unk620* objectRefMap;  // 620
 };
 static_assert(sizeof(Struct_140fd12d0_self) == 0x628, "Struct_140fd12d0_self layout");
 }
@@ -120,7 +120,7 @@ extern "C" void sub_140fd12d0(Struct_140fd12d0_self* self /* src: GUESS (medium)
     void* keyVal;  // src: GUESS (low)
     Opaque_140fd12d0_out24* out24;  // src: GUESS (low)
     unsigned hash;  // src: GUESS (medium)
-    Struct_140fd12d0_table* table = (Struct_140fd12d0_table*)self->unk620;  // src: GUESS (medium)
+    Struct_140fd12d0_table* table = (Struct_140fd12d0_table*)self->objectRefMap;  // src: GUESS (medium)
     if (table) {
         char* key = (char*)node->unk10;  // src: GUESS (medium)
         if (key) {
@@ -173,7 +173,7 @@ extern "C" void sub_140fd12d0(Struct_140fd12d0_self* self /* src: GUESS (medium)
             } else {
             LABEL_8:
                 keyVal = node->unk10;
-                HashMap_Insert_d2790(&self->unk620->unk08, &keyVal, &out24, &hash);
+                HashMap_Insert_d2790(&self->objectRefMap->unk08, &keyVal, &out24, &hash);
             }
         }
     LABEL_24:

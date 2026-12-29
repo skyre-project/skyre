@@ -4,12 +4,12 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140e37d90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140e37d90_self: a record only this function uses, as far as it is known; src: SHAPE (the class is GMsgFormat, field names from there)
 struct Struct_140e37d90_self {
     unsigned char _pad_0[0x9];
-    unsigned char unk09;  // 09
+    unsigned char FirstArgNum;  // 09
     unsigned char _pad_A[0x1D6];
-    unsigned char unk1E0[0x8];  // 1E0  src: SHAPE (embedded object: address only)
+    unsigned char MemPool[0x8];  // 1E0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140e37d90_self) == 0x1E8, "Struct_140e37d90_self layout");
 }
@@ -33,7 +33,7 @@ extern "C" char* DAT_143275ae0;
 extern "C" int sub_140e37d90(Struct_140e37d90_self* self /* src: GUESS (high) */, char* seed /* src: GUESS (low) */) {
     char ok = GMsgFormat_NextFormatter((char*)self);  // src: GUESS (medium) -- status returned by the pool check
     if (ok) {
-        Struct_140e37d90_pool* pool = (Struct_140e37d90_pool*)&self->unk1E0;  // src: GUESS (medium) -- pool sub-object at +0x1e0
+        Struct_140e37d90_pool* pool = (Struct_140e37d90_pool*)&self->MemPool;  // src: GUESS (medium) -- pool sub-object at +0x1e0
         do {
             char* obj;  // src: GUESS (medium) -- pooled block for this iteration
             if (pool->unk210 < 0x30u) {
@@ -60,6 +60,6 @@ extern "C" int sub_140e37d90(Struct_140e37d90_self* self /* src: GUESS (high) */
             ok = GMsgFormat_NextFormatter((char*)self);  // src: GUESS (low)
         } while (ok);
     }
-    ++self->unk09;
+    ++self->FirstArgNum;
     return ok;  // src: GUESS (low)
 }

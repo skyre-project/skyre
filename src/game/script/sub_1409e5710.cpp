@@ -39,13 +39,14 @@ static_assert(sizeof(Struct_1409e5710_buf) == 0x18, "Struct_1409e5710_buf layout
 
 namespace {
 // Struct_1409e5710_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSStorage at the same offsets
 struct Struct_1409e5710_stream {
     Struct_1409e5710_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    char unk0C;  // 0C
+    char swapBytes;  // 0C
     unsigned char _pad_D[0x3];
-    Struct_1409e5710_buf* unk10;        // 10
-    char unk18;                         // 18
+    Struct_1409e5710_buf* streamBuffer;        // 10
+    char useStreamBuffer;                         // 18
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_1409e5710_stream) == 0x20, "Struct_1409e5710_stream layout");
@@ -91,14 +92,14 @@ extern "C" unsigned char sub_1409e5710(Struct_1409e5710_self* self /* src: GUESS
     BSRecursiveLock_Lock(lock, 0);
     char* callbackList = (char*)&self->unk8960;  // src: GUESS (low) callback list passed to sub_1409eae70
     unsigned value = self->unk8964 - self->unk8968;  // src: GUESS (medium) counter delta
-    if (stream->unk0C) {
+    if (stream->swapBytes) {
         value = _byteswap_ulong(value);
     }
     int result;  // src: GUESS (high) 0 on success
-    if (stream->unk18 && stream->unk10) {
+    if (stream->useStreamBuffer && stream->streamBuffer) {
         result = BSStorage_PrepareStreamBuffer(stream, 4);
         if (result == 0) {
-            Struct_1409e5710_buf* buf = stream->unk10;  // src: GUESS (medium) output buffer
+            Struct_1409e5710_buf* buf = stream->streamBuffer;  // src: GUESS (medium) output buffer
             unsigned* dst = (unsigned int*)buf->unk10;  // src: GUESS (medium) write cursor
             *dst = value;
             *(char**)&buf->unk10 += 4;

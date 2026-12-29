@@ -16,14 +16,15 @@ static_assert(sizeof(Struct_140d7d130_obj) == 0xD8, "Struct_140d7d130_obj layout
 
 namespace {
 // Struct_140d7d130_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxMovieDataDef at the same offsets
 struct Struct_140d7d130_self {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x18];
-    void* unk20;                        // 20
+    void* __vftable_GFxResourceReport;                        // 20
     void* unk28;                        // 28
     void* unk30;                        // 30
     unsigned char _pad_38[0x8];
-    void* unk40;  // 40
+    void* pData;  // 40
 };
 static_assert(sizeof(Struct_140d7d130_self) == 0x48, "Struct_140d7d130_self layout");
 }
@@ -39,20 +40,20 @@ extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" void* sub_140d7d130(Struct_140d7d130_self* p, char a2) {
     Struct_140d7d130_self* self = p;
-    self->unk00 = GFxMovieDataDef_vftable;
-    self->unk20 = GFxMovieDataDef_vftable_GFxResourceReport;
-    Struct_140d7d130_obj* obj = (Struct_140d7d130_obj*)self->unk40;
+    self->__vftable = GFxMovieDataDef_vftable;
+    self->__vftable_GFxResourceReport = GFxMovieDataDef_vftable_GFxResourceReport;
+    Struct_140d7d130_obj* obj = (Struct_140d7d130_obj*)self->pData;
     if (obj->unkD4 <= 1) {
         ((char*)obj)[0xdc] = 1;
-        obj = (Struct_140d7d130_obj*)self->unk40;
+        obj = (Struct_140d7d130_obj*)self->pData;
     }
     if (obj)
         RefCountImpl_Release(obj);
     char* v = (char*)self->unk28;
     if (v)
         (*(void (**)(void*, void*))(*(char**)v + 0x10))(v, self->unk30);
-    self->unk20 = GFxResourceReport_vftable;
-    self->unk00 = GFxResource_vftable;
+    self->__vftable_GFxResourceReport = GFxResourceReport_vftable;
+    self->__vftable = GFxResource_vftable;
     if (a2 & 1) {
         if (!(a2 & 4)) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, p);

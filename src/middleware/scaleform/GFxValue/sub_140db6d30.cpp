@@ -6,8 +6,9 @@
 
 namespace {
 // Struct_140db6d30_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASValue at the same offsets
 struct Struct_140db6d30_v5 {
-    char unk00;  // 00
+    char T;  // 00
     unsigned char _pad_1[0x7];
     double unk08;  // 08
 };
@@ -24,8 +25,8 @@ extern "C" void sub_140db6d30(GASFnCall* self /* src: GUESS (medium) */) {
     double argument = GASValue_ToNumber((Val*)v2, (char*)(Struct_140d192f0*)self->Env);
     double unk08 = crt_sqrt(argument);
     Struct_140db6d30_v5* resultValue = (Struct_140db6d30_v5*)(*(char**)(uint64_t*)&self->Result);
-    if ((unsigned char)resultValue->unk00 >= 5)
+    if ((unsigned char)resultValue->T >= 5)
         GASValue_DropRefs((unsigned char*)resultValue);
     resultValue->unk08 = unk08;
-    resultValue->unk00 = 3;
+    resultValue->T = 3;
 }

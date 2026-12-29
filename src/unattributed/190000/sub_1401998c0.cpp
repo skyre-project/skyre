@@ -39,12 +39,12 @@ static_assert(sizeof(Struct_1401998c0_entry) == 0x10, "Struct_1401998c0_entry la
 }
 
 namespace {
-// Struct_1401998c0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1401998c0_ref: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of TESObjectREFR, field names from there)
 struct Struct_1401998c0_ref {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
     unsigned char unk28[0x38];          // 28  src: SHAPE (embedded object: address only)
-    void* unk60;                        // 60
+    void* parentCell;                        // 60
 };
 static_assert(sizeof(Struct_1401998c0_ref) == 0x68, "Struct_1401998c0_ref layout");
 }
@@ -97,7 +97,7 @@ extern "C" unsigned long long sub_1401998c0(clib::BSTScatterTableBody* queue /* 
 
         unsigned* owner = 0;  // src: GUESS (medium)
         if (ref != 0)
-            owner = (unsigned int*)ref->unk60;
+            owner = (unsigned int*)ref->parentCell;
         if (owner != 0) {
             unsigned curLod = ((Struct_1401998c0_unk08*)entry->unk08)->unk10;  // src: GUESS (medium)
             unsigned wantedLod;  // src: GUESS (medium)

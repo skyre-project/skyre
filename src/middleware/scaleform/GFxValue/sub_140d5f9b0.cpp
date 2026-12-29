@@ -14,10 +14,10 @@ static_assert(sizeof(Struct_140d5f9b0_a) == 0x14, "Struct_140d5f9b0_a layout");
 }
 
 namespace {
-// Struct_140d5f9b0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d5f9b0_v3: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxASCharacter, field names from there)
 struct Struct_140d5f9b0_v3 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int RefCount;  // 08
 };
 static_assert(sizeof(Struct_140d5f9b0_v3) == 0xC, "Struct_140d5f9b0_v3 layout");
 }
@@ -39,7 +39,7 @@ struct Hold {
 extern "C" char sub_140d5f9b0(GASFnCall* fnCall) {
     Struct_140d5f9b0_v3* targetSprite = (Struct_140d5f9b0_v3*)GASObjectInterface_ToSprite_14810((void**)fnCall->ThisPtr);
     if (targetSprite)
-        ++targetSprite->unk08;
+        ++targetSprite->RefCount;
     char* v4 = GASFnCall_Arg((char*)fnCall, 0);
     Hold h;
     GASValue_ToFunction(v4, (long long*)&h, fnCall->Env);

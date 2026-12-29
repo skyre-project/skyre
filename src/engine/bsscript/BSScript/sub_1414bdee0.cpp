@@ -88,6 +88,7 @@ static_assert(sizeof(Struct_1414bdee0_k) == 0x20, "Struct_1414bdee0_k layout");
 
 namespace {
 // Struct_1414bdee0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSScript::Internal::VirtualMachine at the same offsets
 struct Struct_1414bdee0_self {
     unsigned char _pad_0[0x18];
     unsigned char unk18[0xA8];          // 18
@@ -105,10 +106,10 @@ struct Struct_1414bdee0_self {
     unsigned int unk8258;  // 8258
     unsigned char _pad_825C[0x1094];
     unsigned char unk92F0[0x8];         // 92F0
-    void* unk92F8;                      // 92F8
-    void* unk9300;                      // 9300
-    void* unk9308;                      // 9308
-    void* unk9310;                      // 9310
+    void* stacksToResume;                      // 92F8
+    void* stacksToResumeOverflow;                      // 9300
+    void* stacksToSuspend;                      // 9308
+    void* stacksToSuspendOverflow;                      // 9310
     unsigned char unk9318[0x14];        // 9318
     unsigned int unk932C;               // 932C
     unsigned char _pad_9330[0x18];
@@ -119,21 +120,21 @@ struct Struct_1414bdee0_self {
     unsigned char _pad_93B8[0x18];
     unsigned long long unk93D0;  // 93D0
     unsigned char _pad_93D8[0x8];
-    void* unk93E0;  // 93E0
+    void* objectsAwaitingCleanup;  // 93E0
     unsigned char _pad_93E8[0x8];
     unsigned int unk93F0;  // 93F0
     unsigned char _pad_93F4[0x4];
     unsigned char unk93F8[0x10];        // 93F8
-    void* unk9408;                      // 9408
+    void* arrays;                      // 9408
     unsigned char _pad_9410[0x8];
     unsigned int unk9418;  // 9418
     unsigned char _pad_941C[0xB0];
-    unsigned int unk94CC;               // 94CC
-    unsigned int unk94D0;               // 94D0
+    unsigned int saveObjectCount;               // 94CC
+    unsigned int saveArrayCount;               // 94D0
     unsigned char _pad_94D4[0x4];
     unsigned long long unk94D8;  // 94D8
     unsigned char _pad_94E0[0x28];
-    long long unk9508;  // 9508
+    long long writeableTypeTable;  // 9508
 };
 static_assert(sizeof(Struct_1414bdee0_self) == 0x9510, "Struct_1414bdee0_self layout");
 }
@@ -196,7 +197,7 @@ __forceinline void unlock(char* l) {
 extern "C" unsigned long sub_1414bdee0(Struct_1414bdee0_self* self /* src: GUESS (high) */) {
     Ctx ctx;
     unsigned long long objectsEnd = 0;
-    *(unsigned long long*)&self->unk94CC = 0;
+    *(unsigned long long*)&self->saveObjectCount = 0;
     BSScript_Internal_WritableStringTable_Clear(&((Struct_1414bdee0_self_2*)self)->unk94D8);
     BSScript_Internal_WritableTypeTable_Clear(&((Struct_1414bdee0_self_2*)self)->unk9508);
     Opaque_1414bdee0_v3* emptyKey = (Opaque_1414bdee0_v3*)InputEvent_QUserEvent_7eed0();
@@ -204,7 +205,7 @@ extern "C" unsigned long sub_1414bdee0(Struct_1414bdee0_self* self /* src: GUESS
     char* lockC0 = (char*)&self->unkC0;
     BSRecursiveLock_Lock((unsigned*)lockC0, 0);
     unsigned pendingCount = self->unk164 - self->unk168;  // src: GUESS (medium)
-    Struct_1414bdee0_table* table = (Struct_1414bdee0_table*)sub_1414acb40((unsigned long long*)&self->unk9508);  // src: GUESS (medium)
+    Struct_1414bdee0_table* table = (Struct_1414bdee0_table*)sub_1414acb40((unsigned long long*)&self->writeableTypeTable);  // src: GUESS (medium)
     if (pendingCount && !table->unk28 && !table->unk0C) {
         unsigned newCap = 1;  // src: GUESS (medium)
         for (int i = 0x1F; newCap < pendingCount; newCap *= 2) {
@@ -289,7 +290,7 @@ extern "C" unsigned long sub_1414bdee0(Struct_1414bdee0_self* self /* src: GUESS
 
     unsigned unk93F0 = self->unk93F0;
     if (unk93F0) {
-        unsigned long long* unk93E0 = (unsigned long long*)self->unk93E0;
+        unsigned long long* unk93E0 = (unsigned long long*)self->objectsAwaitingCleanup;
         unsigned long long* j = unk93E0 + unk93F0;
         for (; unk93E0 != j; ++unk93E0) {
             if (*unk93E0)
@@ -327,7 +328,7 @@ extern "C" unsigned long sub_1414bdee0(Struct_1414bdee0_self* self /* src: GUESS
         while ((unsigned long long)typeEntry < typesEnd && !typeEntry->unk10);
     }
 
-    self->unk94CC = ctx.c0;
+    self->saveObjectCount = ctx.c0;
     if (unk9318) {
         unlock(unk9318);
         unk93A0 = (char*)&self->unk93A0;
@@ -340,7 +341,7 @@ extern "C" unsigned long sub_1414bdee0(Struct_1414bdee0_self* self /* src: GUESS
     BSScript_Internal_VirtualMachine_ProcessArrayCleanup((char*)self, 0.0f);
     unsigned unk9418 = self->unk9418;
     if (unk9418) {
-        unsigned long long* unk9408 = (unsigned long long*)self->unk9408;
+        unsigned long long* unk9408 = (unsigned long long*)self->arrays;
         unsigned long long* stacksEnd = unk9408 + unk9418;
         if (unk9408 != stacksEnd) {
             do {
@@ -352,7 +353,7 @@ extern "C" unsigned long sub_1414bdee0(Struct_1414bdee0_self* self /* src: GUESS
             unk93F8 = (char*)&self->unk93F8;
         }
     }
-    self->unk94D0 = ctx.c1;
+    self->saveArrayCount = ctx.c1;
     if (unk93F8)
         unlock(unk93F8);
 
@@ -385,8 +386,8 @@ extern "C" unsigned long sub_1414bdee0(Struct_1414bdee0_self* self /* src: GUESS
 
     Struct_1414bdee0_v44* unk92F0 = (Struct_1414bdee0_v44*)&self->unk92F0;
     BSRecursiveLock_Lock((unsigned*)unk92F0, 0);
-    sub_1414c3330((char*)self->unk9308, (void**)&ctx);
-    Struct_1414bc7c0* unk9310 = (Struct_1414bc7c0*)self->unk9310;
+    sub_1414c3330((char*)self->stacksToSuspend, (void**)&ctx);
+    Struct_1414bc7c0* unk9310 = (Struct_1414bc7c0*)self->stacksToSuspendOverflow;
     unsigned pendingWriteCount = unk9310->unk10;
     if (pendingWriteCount) {
         Struct_1414bdee0_v47* unk00 = (Struct_1414bdee0_v47*)unk9310->unk00;
@@ -397,8 +398,8 @@ extern "C" unsigned long sub_1414bdee0(Struct_1414bdee0_self* self /* src: GUESS
                 BSScript_Internal_IFuncCallQuery_PreSave((char*)unk08, (char*)writerView);
         }
     }
-    sub_1414c3330((char*)self->unk92F8, (void**)&ctx);
-    Struct_1414bc7c0* unk9300 = (Struct_1414bc7c0*)self->unk9300;
+    sub_1414c3330((char*)self->stacksToResume, (void**)&ctx);
+    Struct_1414bc7c0* unk9300 = (Struct_1414bc7c0*)self->stacksToResumeOverflow;
     unsigned long result = unk9300->unk10;
     if (result) {
         Struct_1414bdee0_v47* unk00 = (Struct_1414bdee0_v47*)unk9300->unk00;

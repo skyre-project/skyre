@@ -3,8 +3,9 @@
 
 namespace {
 // Struct_140a7d190_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CZString at the same offsets
 struct Struct_140a7d190_a1 {
-    void* unk00;                        // 00
+    void* text;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
 };
@@ -23,7 +24,7 @@ static_assert(sizeof(Struct_140a7d190_a2) == 0x10, "Struct_140a7d190_a2 layout")
 extern "C" int crt_memcmp(void* a, void* b, unsigned int n);  // 1415a9804
 
 extern "C" bool sub_140a7d190(Struct_140a7d190_a1* self /* src: GUESS (medium) */, Struct_140a7d190_a2* object /* src: GUESS (low) */) {
-    const void* unk00 = self->unk00;
+    const void* unk00 = self->text;
     unsigned int unk08 = self->unk08;
     unsigned int v4 = object->unk08;
     if (!unk00)

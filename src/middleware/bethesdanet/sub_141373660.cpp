@@ -6,13 +6,13 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_141373660_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141373660_a3: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
 struct Struct_141373660_a3 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int status;                 // 0C
+    unsigned int code;                 // 10
     unsigned char _pad_14[0x1E1C];
-    long long unk1E30;  // 1E30
+    long long context;  // 1E30
 };
 static_assert(sizeof(Struct_141373660_a3) == 0x1E38, "Struct_141373660_a3 layout");
 }
@@ -92,9 +92,9 @@ extern "C" void** sub_141373660(void** a1, void** a2, Struct_141373660_a3* a3) {
 
     bnet_Request_KeepResponse_73b30(a1, a3);
     long long status = bnet_CommerceResultFromHttpStatus(
-        a3->unk0C,
-        a3->unk10,
-        a3->unk1E30);
+        a3->status,
+        a3->code,
+        a3->context);
 
     if (bnet_HttpResponse_HasError((char*)a3)) {
         (*(void (**)(void**, void**, long long))(*(char**)a1 + 0x20))(a1, a2, status);

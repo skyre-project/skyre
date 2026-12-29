@@ -4,11 +4,12 @@
 
 namespace {
 // Struct_140c8afe0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkpListAgent at the same offsets
 struct Struct_140c8afe0_a1 {
     void* unk00;                        // 00
     void* unk08;                        // 08
     void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* dispatcher;                        // 18
     unsigned short unk20;               // 20
     unsigned char _pad_22[0x6];
 };
@@ -24,7 +25,7 @@ extern "C" char* sub_140c8afe0(Struct_140c8afe0_a1* a1) {
     a1->unk00 = (void*)hkpListAgent_createListBAgent;
     a1->unk08 = (void*)hkpSymmetricAgentLinearCast_staticGetPenetrations_8baa0;
     a1->unk10 = (void*)hkpSymmetricAgentLinearCast_staticGetClosestPoints_8ba60;
-    a1->unk18 = (void*)hkpSymmetricAgent_staticLinearCast_8bae0;
+    a1->dispatcher = (void*)hkpSymmetricAgent_staticLinearCast_8bae0;
     a1->unk20 = 0x100;
     return (char*)hkpSymmetricAgent_staticLinearCast_8bae0;
 }

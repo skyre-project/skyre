@@ -79,10 +79,10 @@ __forceinline void call_f30(void* p) {
 }
 }
 namespace {
-// Struct_140eb53b0_defaultArc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140eb53b0_defaultArc: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of Archive, field names from there)
 struct Struct_140eb53b0_defaultArc {
     unsigned char _pad_0[0x188];
-    int unk188;  // 188
+    int _refCount;  // 188
 };
 static_assert(sizeof(Struct_140eb53b0_defaultArc) == 0x18C, "Struct_140eb53b0_defaultArc layout");
 }
@@ -445,7 +445,7 @@ long long ArchiveManager::GetFile(char* path /* src: GUESS (medium) */, s64 open
     BSHash_MakeDirAndFile(normPath, &hashKey, hashParts);
     ArcRef g;
     Struct_140eb53b0_defaultArc* defaultArc = (Struct_140eb53b0_defaultArc*)ArchiveManager_spLastArchive;  // src: GUESS (medium)
-    if (defaultArc) _InterlockedIncrement((volatile long*)&defaultArc->unk188);
+    if (defaultArc) _InterlockedIncrement((volatile long*)&defaultArc->_refCount);
     g.p = (char*)defaultArc;
     if (defaultArc && ((unsigned short)typeMask & F_(unsigned short, defaultArc, 0x1b0)) &&
         Archive_FindDirectory(defaultArc, &hashKey, &archiveFolder, normPath) &&

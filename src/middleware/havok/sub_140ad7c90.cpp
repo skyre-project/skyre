@@ -30,11 +30,12 @@ static_assert(sizeof(Struct_140ad7c90_v5) == 0xA0, "Struct_140ad7c90_v5 layout")
 
 namespace {
 // Struct_140ad7c90_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkbCharacter at the same offsets
 struct Struct_140ad7c90_a1 {
     unsigned char _pad_0[0x28];
     unsigned long long unk28;  // 28
     unsigned char _pad_30[0x20];
-    void* unk50;  // 50
+    void* setup;  // 50
 };
 static_assert(sizeof(Struct_140ad7c90_a1) == 0x58, "Struct_140ad7c90_a1 layout");
 }
@@ -47,7 +48,7 @@ extern "C" unsigned long long* sub_140ad7c90(Struct_140ad7c90_a1* self, unsigned
         hkStringPtr_ctor_a7740(object, unk28);
         return object;
     }
-    Struct_140ad7c90_v4* unk50 = (Struct_140ad7c90_v4*)self->unk50;
+    Struct_140ad7c90_v4* unk50 = (Struct_140ad7c90_v4*)self->setup;
     if (unk50) {
         Struct_140ad7c90_v5* unk40 = (Struct_140ad7c90_v5*)unk50->unk40;
         if (unk40) {

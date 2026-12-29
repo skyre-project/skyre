@@ -4,10 +4,11 @@
 
 namespace {
 // Struct_140db01f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASObject at the same offsets
 struct Struct_140db01f0_a1 {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x40];
     void* unk68;                        // 68
     unsigned long long unk70;           // 70
@@ -40,9 +41,9 @@ extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long
 extern "C" void* sub_140db01f0(Struct_140db01f0_a1* self, void** stringContext /* src: GUESS (medium) */, char* prototype /* src: GUESS (medium) */, char* constructor /* src: GUESS (medium) */) {
     unsigned char flags;
     GASObject_ctor_10ff0((Obj*)self, stringContext);
-    self->unk00 = DAT_141a32ca0;
-    self->unk20 = DAT_141a32ce8;
-    GASObject_Set_proto(&self->unk20, (long long*)stringContext, prototype);
+    self->__vftable = DAT_141a32ca0;
+    self->objectInterfaceVtable = DAT_141a32ce8;
+    GASObject_Set_proto(&self->objectInterfaceVtable, (long long*)stringContext, prototype);
     self->unk80 = 0;
     self->unk70 = 0;
     self->unk78 = 0;
@@ -50,13 +51,13 @@ extern "C" void* sub_140db01f0(Struct_140db01f0_a1* self, void** stringContext /
     self->unk88 = 0;
     self->unk90 = 0;
     self->unkA0 = 0;
-    self->unk00 = GASPrototype_GASStageObject_GASEnvironment_vftable;
-    self->unk20 = GASPrototype_GASStageObject_GASEnvironment_vftable_20;
+    self->__vftable = GASPrototype_GASStageObject_GASEnvironment_vftable;
+    self->objectInterfaceVtable = GASPrototype_GASStageObject_GASEnvironment_vftable_20;
     self->unk68 = GASPrototype_GASStageObject_GASEnvironment_vftable_68;
     GASObject_SetConstMemberRaw((char*)&self->unk68, (char*)self, (long long**)stringContext, constructor);
     flags = 1;
-    self->unk00 = DAT_141a32e88;
-    self->unk20 = DAT_141a32ed0;
+    self->__vftable = DAT_141a32e88;
+    self->objectInterfaceVtable = DAT_141a32ed0;
     self->unk68 = DAT_141a32f78;
     GASPrototypeBase_InitFunctionMembers((unsigned long long)&self->unk68, (long long)self, (long long*)stringContext,
                                          (long long*)DAT_141a32c10, (unsigned long long)&flags);

@@ -34,10 +34,10 @@ static_assert(sizeof(Struct_1414c2c50_prev) == 0x18, "Struct_1414c2c50_prev layo
 }
 
 namespace {
-// Struct_1414c2c50_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1414c2c50_table: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSTHashMap (confidence: medium), field names from there)
 struct Struct_1414c2c50_table {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
+    unsigned int capacity;                 // 04
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
@@ -71,7 +71,7 @@ extern "C" unsigned char sub_1414c2c50(Struct_1414c2c50_table* table /* src: GUE
     unsigned char found = 0;  // src: GUESS (high)
     if (!buckets)
         return 0;
-    Struct_1414c2c50_node* node = &((Struct_1414c2c50_node*)buckets)[((unsigned long long)(table->unk04 - 1) & (unsigned long long)(unsigned int)hash)];  // src: GUESS (medium)
+    Struct_1414c2c50_node* node = &((Struct_1414c2c50_node*)buckets)[((unsigned long long)(table->capacity - 1) & (unsigned long long)(unsigned int)hash)];  // src: GUESS (medium)
     if (!node->unk10)
         return 0;
     Struct_1414c2c50_prev* prev = 0;  // src: GUESS (medium)

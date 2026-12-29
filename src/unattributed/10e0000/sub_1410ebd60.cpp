@@ -18,13 +18,13 @@ struct Struct_1410ebd60_self;
 }
 
 namespace {
-// Struct_1410ebd60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1410ebd60_self: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be MappingTree (confidence: medium), field names from there)
 struct Struct_1410ebd60_self {
-    void* unk00;                        // 00
+    void* triangles;                        // 00
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
-    Struct_1410ebd60_self* unk10;       // 10
-    Struct_1410ebd60_self* unk18;       // 18
+    Struct_1410ebd60_self* left;       // 10
+    Struct_1410ebd60_self* right;       // 18
 };
 static_assert(sizeof(Struct_1410ebd60_self) == 0x20, "Struct_1410ebd60_self layout");
 }

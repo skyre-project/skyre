@@ -3,10 +3,10 @@
 #include <intrin.h>
 
 namespace {
-// Struct_140fc8010_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140fc8010_self: the part of an object this function uses; src: SHAPE (a view, passed to methods of BSTSmallArrayHeapAllocatorCore, field names from there)
 struct Struct_140fc8010_self {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* buffer;  // 08
 };
 static_assert(sizeof(Struct_140fc8010_self) == 0x10, "Struct_140fc8010_self layout");
 }
@@ -16,8 +16,8 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2
 
 extern "C" void sub_140fc8010(Struct_140fc8010_self* self /* src: GUESS (medium) */) {
     int flags = ((int*)self)[0];  // src: GUESS (low)
-    char** entries = &self->unk08;  // src: GUESS (medium)
-    char* entriesBase = (char*)&self->unk08;  // src: GUESS (medium)
+    char** entries = &self->buffer;  // src: GUESS (medium)
+    char* entriesBase = (char*)&self->buffer;  // src: GUESS (medium)
     if (flags >= 0)
         entriesBase = *(char**)entries;
     int* count = (int*)self + 0xC;  // src: GUESS (medium)

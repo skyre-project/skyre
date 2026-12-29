@@ -3,20 +3,21 @@
 #include <math.h>
 
 namespace {
-// Struct_140db6bf0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140db6bf0_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASFnCall, field names from there)
 struct Struct_140db6bf0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* Result;  // 08
     unsigned char _pad_10[0x20];
-    void* unk30;  // 30
+    void* Env;  // 30
 };
 static_assert(sizeof(Struct_140db6bf0_a1) == 0x38, "Struct_140db6bf0_a1 layout");
 }
 
 namespace {
 // Struct_140db6bf0_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASValue at the same offsets
 struct Struct_140db6bf0_v5 {
-    char unk00;  // 00
+    char T;  // 00
     unsigned char _pad_1[0x7];
     double unk08;  // 08
 };
@@ -31,11 +32,11 @@ extern "C" char* GASFnCall_Arg(char* self, int flag);  // 140d0c7f0
 
 extern "C" void sub_140db6bf0(Struct_140db6bf0_a1* self /* src: GUESS (medium) */) {
     char* v2 = GASFnCall_Arg((char*)self, 0);
-    double argument = GASValue_ToNumber((Val*)v2, (char*)self->unk30);
+    double argument = GASValue_ToNumber((Val*)v2, (char*)self->Env);
     double exponential = crt_exp(argument);
-    Struct_140db6bf0_v5* unk08 = (Struct_140db6bf0_v5*)self->unk08;
-    if ((unsigned char)unk08->unk00 >= 5)
+    Struct_140db6bf0_v5* unk08 = (Struct_140db6bf0_v5*)self->Result;
+    if ((unsigned char)unk08->T >= 5)
         GASValue_DropRefs((unsigned char*)unk08);
     unk08->unk08 = exponential;
-    unk08->unk00 = 3;
+    unk08->T = 3;
 }

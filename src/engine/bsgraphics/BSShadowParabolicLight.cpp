@@ -240,10 +240,10 @@ static_assert(sizeof(Struct_141588dc0_data) == 0x148, "Struct_141588dc0_data lay
 }
 
 namespace {
-// Struct_141588590_shadowCam1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141588590_shadowCam1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of NiAVObject, field names from there)
 struct Struct_141588590_shadowCam1 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
+    unsigned char local[0x10];          // 48  src: SHAPE (embedded object: address only)
     unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
     int unk68;                          // 68
     int unk6C;                          // 6C
@@ -598,7 +598,7 @@ unsigned int BSShadowParabolicLight::UpdateCamerasI(NiCamera* viewCamera) {
                 mirrorRowA.f[1] = -rotRowA.f[1];
                 mirrorRowA.f[2] = rotRowA.f[2];
                 mirrorRowA.f[3] = rotRowA.f[3];
-                (*(Block16*)&shadowCam1->unk48) = mirrorRowA;
+                (*(Block16*)&shadowCam1->local) = mirrorRowA;
                 o1.f[0] = -rotRowB.f[0];
                 o1.f[1] = rotRowB.f[1];
                 o1.f[2] = rotRowB.f[2];

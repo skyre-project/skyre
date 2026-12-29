@@ -83,8 +83,9 @@ static_assert(sizeof(Struct_14117ff60_v36) == 0x38, "Struct_14117ff60_v36 layout
 
 namespace {
 // Struct_14117ff60_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxResource at the same offsets
 struct Struct_14117ff60_a2 {
-    Struct_14117ff60_unk00* unk00;  // 00
+    Struct_14117ff60_unk00* __vftable;  // 00
     unsigned char _pad_8[0x10];
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
     void* unk20;                        // 20
@@ -177,7 +178,7 @@ extern "C" GFxDrawTextManager* sub_14117ff60(GFxDrawTextManager* self, Struct_14
     if (unk08) GFxResource_Release_07fb0(unk08);
     managerImpl->unk08 = object;
     if (object) {
-        (*(void (**)(void*, int))(object->unk00)->unk68)(object, 0);
+        (*(void (**)(void*, int))(object->__vftable)->unk68)(object, 0);
         void* v12 = GAlloc(0x60);
         void* delegateStateBag = v12 ? GFxStateBagImpl_ctor(v12, object->unk20) : 0;
         void** impl = (void**)self->pImpl;

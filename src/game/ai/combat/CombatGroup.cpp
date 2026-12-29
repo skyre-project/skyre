@@ -671,10 +671,10 @@ struct Struct_14081f950_linked_unk08 {
 static_assert(sizeof(Struct_14081f950_linked_unk08) == 0x7C, "Struct_14081f950_linked_unk08 layout");
 }
 namespace {
-// Struct_14081f950_linked: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14081f950_linked: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of CombatController, field names from there)
 struct Struct_14081f950_linked {
     unsigned char _pad_0[0x8];
-    Struct_14081f950_linked_unk08* unk08;  // 08
+    Struct_14081f950_linked_unk08* state;  // 08
 };
 static_assert(sizeof(Struct_14081f950_linked) == 0x10, "Struct_14081f950_linked layout");
 }
@@ -1486,7 +1486,7 @@ float CombatGroup::GetAverageEntryWeight(char* target /* src: GUESS (medium) */)
                 if (!linked) {
                     useFallback = true;
                 } else {
-                    float weight = linked->unk08->unk78;  // src: GUESS (low)
+                    float weight = linked->state->unk78;  // src: GUESS (low)
                     if (weight > 0.0f) {
                         total += weight;
                         ++count;

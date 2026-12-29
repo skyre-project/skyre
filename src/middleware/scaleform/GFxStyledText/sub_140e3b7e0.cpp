@@ -6,12 +6,13 @@
 
 namespace {
 // Struct_140e3b7e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxStyledText::CharactersIterator at the same offsets
 struct Struct_140e3b7e0_self {
     void* unk00;                        // 00
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
     unsigned char _pad_18[0x40];
-    unsigned long long unk58;           // 58
+    unsigned long long FirstCharInParagraphIndex;           // 58
     void* unk60;                        // 60
     unsigned long long unk68;           // 68
     unsigned long long unk70;           // 70
@@ -28,7 +29,7 @@ extern "C" char* sub_140e3b7e0(Struct_140e3b7e0_self* self) {
     // sub_140e3b880 is AdvanceIterator; its result is the new handle entry
     GFxTextParagraph__CharactersIterator* entry = (GFxTextParagraph__CharactersIterator*)GFxTextParagraph_CharactersIterator_times(&self->unk10);  // src: GUESS (medium)
     self->unk78 = entry->PlaceHolder_Character;
-    self->unk70 = entry->PlaceHolder_Index + self->unk58;
+    self->unk70 = entry->PlaceHolder_Index + self->FirstCharInParagraphIndex;
     if (entry->PlaceHolder)
         ++*(int*)(entry->PlaceHolder);
     // release the previously held handle before replacing it

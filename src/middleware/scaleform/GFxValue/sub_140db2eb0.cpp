@@ -60,12 +60,13 @@ static_assert(sizeof(Struct_140db2eb0_v8) == 0x14, "Struct_140db2eb0_v8 layout")
 
 namespace {
 // Struct_140db2eb0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASObject at the same offsets
 struct Struct_140db2eb0_a1 {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* pProto;  // 30
     unsigned char _pad_38[0x30];
     void* unk68;                        // 68
     void* unk70;                        // 70
@@ -112,22 +113,22 @@ extern "C" char* sub_140db2eb0(Struct_140db2eb0_a1* self, void** stringContext /
     unsigned char buffer[32];
     unsigned char flags;
     GASObject_ctor_10ff0((Obj*)self, stringContext);
-    self->unk00 = GASStringObject_vftable;
-    self->unk20 = GASStringObject_vftable_GASObjectInterface;
+    self->__vftable = GASStringObject_vftable;
+    self->objectInterfaceVtable = GASStringObject_vftable_GASObjectInterface;
     Struct_140db2eb0_v8* unk68 = (Struct_140db2eb0_v8*)((Struct_140db2eb0_stringContext*)(*stringContext))->unk10;
     self->unk68 = unk68;
     ++unk68->unk10;
-    if (!self->unk30) {
-        Struct_140db2eb0_v9* unk20 = (Struct_140db2eb0_v9*)self->unk20;
+    if (!self->pProto) {
+        Struct_140db2eb0_v9* unk20 = (Struct_140db2eb0_v9*)self->objectInterfaceVtable;
         char* constructorName = (char*)*stringContext + 0x280;
         flags = 3;
         buffer[0] = 0xA;
-        (*(void (**)(void*, void*, void*, void*, void*))unk20->unk50)(&self->unk20, stringContext, constructorName, buffer, &flags);
+        (*(void (**)(void*, void*, void*, void*, void*))unk20->unk50)(&self->objectInterfaceVtable, stringContext, constructorName, buffer, &flags);
         GASValue_dtor((char*)buffer);
     }
     if (pprototype)
         pprototype->unk10 = ((unsigned int)pprototype->unk10 + 1) & 0x8FFFFFFF;
-    Struct_140db2eb0_v11* unk30 = (Struct_140db2eb0_v11*)self->unk30;
+    Struct_140db2eb0_v11* unk30 = (Struct_140db2eb0_v11*)self->pProto;
     if (unk30) {
         int unk10 = unk30->unk10;
         if (unk10 & 0x3FFFFFF) {
@@ -135,7 +136,7 @@ extern "C" char* sub_140db2eb0(Struct_140db2eb0_a1* self, void** stringContext /
             GRefCountBaseGC_323_ReleaseInternal((char*)unk30);
         }
     }
-    self->unk30 = pprototype;
+    self->pProto = pprototype;
     self->unk88 = 0;
     self->unk78 = 0;
     self->unk80 = 0;
@@ -143,12 +144,12 @@ extern "C" char* sub_140db2eb0(Struct_140db2eb0_a1* self, void** stringContext /
     self->unk90 = 0;
     self->unk98 = 0;
     self->unkA8 = 0;
-    self->unk00 = GASPrototype_GASStringObject_GASEnvironment_vftable;
-    self->unk20 = GASPrototype_GASStringObject_GASEnvironment_vftable_20;
+    self->__vftable = GASPrototype_GASStringObject_GASEnvironment_vftable;
+    self->objectInterfaceVtable = GASPrototype_GASStringObject_GASEnvironment_vftable_20;
     self->unk70 = GASPrototype_GASStringObject_GASEnvironment_vftable_70;
     GASObject_SetConstMemberRaw((char*)&self->unk70, (char*)self, (long long**)stringContext, constructor);
-    self->unk00 = DAT_141a334f8;
-    self->unk20 = DAT_141a33540;
+    self->__vftable = DAT_141a334f8;
+    self->objectInterfaceVtable = DAT_141a33540;
     self->unk70 = DAT_141a335e8;
     Struct_140db2eb0_v13* emptyNode = (Struct_140db2eb0_v13*)((Struct_140db2eb0_stringContext*)(*stringContext))->unk2B0;
     ++emptyNode->unk10;

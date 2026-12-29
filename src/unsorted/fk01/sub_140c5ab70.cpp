@@ -13,14 +13,15 @@ static_assert(sizeof(Struct_140c5ab70_a2) == 0x8, "Struct_140c5ab70_a2 layout");
 
 namespace {
 // Struct_140c5ab70_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkDataObject::Value at the same offsets
 struct Struct_140c5ab70_a1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* impl;                        // 00
+    void* name;                        // 08
 };
 static_assert(sizeof(Struct_140c5ab70_a1) == 0x10, "Struct_140c5ab70_a1 layout");
 }
 
 extern "C" int64_t sub_140c5ab70(Struct_140c5ab70_a1* wrapper /* src: GUESS (medium) */, Struct_140c5ab70_a2* argPair /* src: GUESS (medium) */) {
-    void* obj = wrapper->unk00;
-    return ((long long (*)(void*, void*, void*))(*(const hkDataObjectImpl_vtbl**)obj)->assign_17)(obj, wrapper->unk08, argPair->unk00);
+    void* obj = wrapper->impl;
+    return ((long long (*)(void*, void*, void*))(*(const hkDataObjectImpl_vtbl**)obj)->assign_17)(obj, wrapper->name, argPair->unk00);
 }

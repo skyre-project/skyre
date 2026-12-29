@@ -9,10 +9,11 @@ struct Opaque_140e2cd90_oldPtr;
 
 namespace {
 // Struct_140e2cd90_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of ArrayData at the same offsets
 struct Struct_140e2cd90_a1 {
-    unsigned long long unk00;  // 00
+    unsigned long long items;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long capacity;  // 10
 };
 static_assert(sizeof(Struct_140e2cd90_a1) == 0x18, "Struct_140e2cd90_a1 layout");
 }
@@ -32,14 +33,14 @@ struct Heap {
 }  // namespace
 
 extern "C" void sub_140e2cd90(Struct_140e2cd90_a1* buffer /* src: GUESS (medium) */, uint64_t a2, u64 newCount /* src: GUESS (medium) */, int allocFlags /* src: GUESS (medium) */) {
-    Opaque_140e2cd90_oldPtr* oldPtr = (Opaque_140e2cd90_oldPtr*)buffer->unk00;
+    Opaque_140e2cd90_oldPtr* oldPtr = (Opaque_140e2cd90_oldPtr*)buffer->items;
     if (newCount == 0) {
         if (oldPtr) {
             Heap* heap = (Heap*)GMemory_pGlobalHeap;
             heap->vtbl->Free(heap, oldPtr);
-            buffer->unk00 = 0;
+            buffer->items = 0;
         }
-        buffer->unk10 = 0;
+        buffer->capacity = 0;
     } else {
         Heap* heap = (Heap*)GMemory_pGlobalHeap;
         uint64_t cap = (newCount + 3) & ~3ULL;
@@ -51,7 +52,7 @@ extern "C" void sub_140e2cd90(Struct_140e2cd90_a1* buffer /* src: GUESS (medium)
             allocFlags = 2;
             newPtr = heap->vtbl->Alloc(heap, byteSize, &allocFlags);
         }
-        buffer->unk00 = (uint64_t)newPtr;
-        buffer->unk10 = cap;
+        buffer->items = (uint64_t)newPtr;
+        buffer->capacity = cap;
     }
 }

@@ -6,9 +6,10 @@
 
 namespace {
 // Struct_140e57110_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GMsgFormat at the same offsets
 struct Struct_140e57110_a1 {
     unsigned char _pad_0[0x9];
-    unsigned char unk09;  // 09
+    unsigned char FirstArgNum;  // 09
     unsigned char _pad_A[0x1D6];
     long long unk1E0;  // 1E0
     unsigned char _pad_1E8[0x28];
@@ -56,6 +57,6 @@ extern "C" int sub_140e57110(Struct_140e57110_a1* self, long long* number /* src
             result = GMsgFormat_NextFormatter((char*)self);
         } while (result);
     }
-    ++self->unk09;
+    ++self->FirstArgNum;
     return result;
 }

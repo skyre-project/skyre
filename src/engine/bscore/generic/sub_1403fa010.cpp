@@ -9,10 +9,10 @@
 extern "C" float DAT_14209e030;
 
 namespace {
-// Struct_1403fa010_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1403fa010_body: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkpEntity, field names from there)
 struct Struct_1403fa010_body {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x90];         // 150  src: SHAPE (embedded object: address only)
+    unsigned char motion[0x90];         // 150  src: SHAPE (embedded object: address only)
     unsigned char unk1E0[0x8];          // 1E0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1403fa010_body) == 0x1E8, "Struct_1403fa010_body layout");
@@ -62,7 +62,7 @@ extern "C" void sub_1403fa010(Struct_1403fa010_self* self /* src: GUESS (medium)
             _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(kickLerp, kickLerp, 0), quat), _mm_mul_ps(wSqMinusHalf, kickAxis)));
         __declspec(align(16)) __m128 kickOut = _mm_add_ps(kickRotated, kickRotated);  // src: GUESS (medium) (value passed to motion vfunc)
         hkpEntity_Activate(body);
-        hkpMotion* motion = (hkpMotion*)&body->unk150;  // src: GUESS (medium) (motion object at body+0x150)
+        hkpMotion* motion = (hkpMotion*)&body->motion;  // src: GUESS (medium) (motion object at body+0x150)
         motion->applyAngularImpulse(&kickOut);
     }
 }

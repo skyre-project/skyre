@@ -13,10 +13,10 @@ struct Struct_140b4a520_a0 {
 }
 
 namespace {
-// Struct_140b49e00_shape0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140b49e00_shape0: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkpTriSampledHeightFieldCollection, field names from there)
 struct Struct_140b49e00_shape0 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char triangleExtrusion[0x8];  // 50  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140b49e00_shape0) == 0x58, "Struct_140b49e00_shape0 layout");
 }
@@ -37,8 +37,8 @@ extern "C" unsigned long long sub_140b49e00(hkpTriSampledHeightFieldBvTreeShape*
     __m128 box[2];
     unsigned int xmin, xmax, ymin, ymax;
     unsigned int flag;
-    box[1] = _mm_max_ps(_mm_sub_ps(a2[1], *(__m128*)&shape0->unk50), a2[1]);
-    box[0] = _mm_min_ps(_mm_sub_ps(a2[0], *(__m128*)&shape0->unk50), a2[0]);
+    box[1] = _mm_max_ps(_mm_sub_ps(a2[1], *(__m128*)&shape0->triangleExtrusion), a2[1]);
+    box[0] = _mm_min_ps(_mm_sub_ps(a2[0], *(__m128*)&shape0->triangleExtrusion), a2[0]);
     hkpTriSampledHeightFieldBvTreeShape_getExtentsForQueryAabb((unsigned char*)&flag, box, (char*)shape0, &xmin, &xmax, &ymin, &ymax);
     if (!(unsigned char)flag) return 0;
     unsigned int count = 0;

@@ -16,11 +16,12 @@ static_assert(sizeof(Struct_140e9bd40_v12) == 0x10, "Struct_140e9bd40_v12 layout
 
 namespace {
 // Struct_140e9bd40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GSysFile at the same offsets
 struct Struct_140e9bd40_self {
-    void* unk00;                        // 00
+    void* __vftable;                        // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* pFile;  // 10
 };
 static_assert(sizeof(Struct_140e9bd40_self) == 0x18, "Struct_140e9bd40_self layout");
 }
@@ -36,26 +37,26 @@ extern "C" void* GBufferedFile_ctor_15700(void*, void*);  // 140e15700
 extern "C" void* sub_140e9bd40(Struct_140e9bd40_self* a1, void* path /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */, unsigned mode /* src: GUESS (medium) */) {
     Struct_140e9bd40_self* self = a1;
     unsigned char savedFlags = flags;
-    self->unk00 = GRefCountImplCore_vftable;
+    self->__vftable = GRefCountImplCore_vftable;
     self->unk08 = 1;
-    self->unk10 = 0;
-    self->unk00 = DAT_141a40770;
+    self->pFile = 0;
+    self->__vftable = DAT_141a40770;
     GFile* file = GFileFILEOpen(path, flags, mode);
-    void* cur = self->unk10;
+    void* cur = self->pFile;
     if (cur)
         RefCountImpl_Release(cur);
-    self->unk10 = file;
+    self->pFile = file;
     if (file && (*(unsigned char (**)(void*))(*(char**)file + 0x10))(file)) {
         if (savedFlags & 0x20) {
             void* mm = GMemory_pGlobalHeap;
             void* bufferMemory = ((GMemoryHeap*)mm)->vtbl->Alloc_A((GMemoryHeap*)mm, 0x38, 0);
             void* bufferedFile = 0;
             if (bufferMemory)
-                bufferedFile = GBufferedFile_ctor_15700(bufferMemory, self->unk10);
-            void* unk10 = self->unk10;
+                bufferedFile = GBufferedFile_ctor_15700(bufferMemory, self->pFile);
+            void* unk10 = self->pFile;
             if (unk10)
                 RefCountImpl_Release(unk10);
-            self->unk10 = bufferedFile;
+            self->pFile = bufferedFile;
         }
     } else {
         void* mm = GMemory_pGlobalHeap;
@@ -68,10 +69,10 @@ extern "C" void* sub_140e9bd40(Struct_140e9bd40_self* a1, void* path /* src: GUE
         } else {
             newFile = 0;
         }
-        void* unk10 = self->unk10;
+        void* unk10 = self->pFile;
         if (unk10)
             RefCountImpl_Release(unk10);
-        self->unk10 = newFile;
+        self->pFile = newFile;
     }
     return a1;
 }

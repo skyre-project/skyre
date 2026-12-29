@@ -9,10 +9,11 @@
 
 namespace {
 // Struct_140d5d800_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASObject at the same offsets
 struct Struct_140d5d800_v4 {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x40];
     unsigned long long unk68;           // 68
     unsigned short unk70;               // 70
@@ -36,13 +37,13 @@ extern "C" void* sub_140d5d800(GASMovieClipObject* a1, void** a2) {
     Struct_140d5d800_v4* v4 = (Struct_140d5d800_v4*)result;
     if (result) {
         GASObject_ctor_10f50((void**)v4, (char*)a2);
-        v4->unk00 = DAT_141a2bf30;
-        v4->unk20 = DAT_141a2bf78;
+        v4->__vftable = DAT_141a2bf30;
+        v4->objectInterfaceVtable = DAT_141a2bf78;
         v4->unk68 = 0;
         v4->unk70 = 0;
         v4->unk72 = 0;
         GASObject* v5 = GASGlobalContext_GetActualPrototype((void*)(*(int64_t*)&p->StringContext_pContext), a2, 6u);
-        GASMovieClipObject_Set_proto(&v4->unk20, &p->StringContext_pContext, v5);
+        GASMovieClipObject_Set_proto(&v4->objectInterfaceVtable, &p->StringContext_pContext, v5);
         return v4;
     }
     return result;

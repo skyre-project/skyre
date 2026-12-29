@@ -414,12 +414,13 @@ extern "C" void* NiPlane_ctor_f74f0(void* param_1, void* param_2, void* param_3,
 extern "C" void BSOcclusionPlane_GetVertices(BSPortal* self, unsigned long long* out);  // 140fe88c0
 namespace {
 // Struct_140ff7f50_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSOcclusionBox at the same offsets
 struct Struct_140ff7f50_node {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
     int cullResult;  // 40  // src: FO4_PDB (confidence: medium) (BSOcclusionShape::kCullResult)
     unsigned char _pad_44[0x154];
-    void* unk198;  // 198
+    void* boundShape;  // 198
 };
 static_assert(sizeof(Struct_140ff7f50_node) == 0x1A0, "Struct_140ff7f50_node layout");
 }
@@ -982,7 +983,7 @@ void BSCompoundFrustum::AddOcclusionShapeIfVisible(void* apShape__p, Struct_140f
     } else {
         unsigned char evalOk /* src: GUESS (medium) */ = 0;
         BSOcclusionBox_UpdateVertices(apShape);
-        if (apCompoundFrustum == 0 || BSCompoundFrustum_ProcessMultiBound(apCompoundFrustum, (BSMultiBoundOBB*)apShape->unk198) != 0)
+        if (apCompoundFrustum == 0 || BSCompoundFrustum_ProcessMultiBound(apCompoundFrustum, (BSMultiBoundOBB*)apShape->boundShape) != 0)
             evalOk = BSCompoundFrustum_AddOcclusionBox(ctx, apShape);
         // state: 1 = ok, 2 = fail
         apShape->cullResult = (evalOk ^ 1) + 1;

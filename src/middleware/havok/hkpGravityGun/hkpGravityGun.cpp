@@ -11,10 +11,10 @@
 #include "types/hkpWorld.h"
 
 namespace {
-// Struct_140ba7e70_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140ba7e70_v9: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkpEntity, field names from there)
 struct Struct_140ba7e70_v9 {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x8];  // 150  src: SHAPE (embedded object: address only)
+    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140ba7e70_v9) == 0x158, "Struct_140ba7e70_v9 layout");
 }
@@ -302,7 +302,7 @@ long long hkpGravityGun::gravityGunPush(void* a2__p, void* a3__p, void* a4) {
         if (v9) {
             v10 = _mm_mul_ps(_mm_set1_ps(this->impulseAppliedWhenObjectNotPicked), *a2);
             hkpEntity_Activate((char*)v9);
-            char* o = (char*)&v9->unk150;
+            char* o = (char*)&v9->motion;
             return (*(long long (**)(void*, void*))(*(char**)o + 0x98))(o, &v10);
         }
     }

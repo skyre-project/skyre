@@ -4,9 +4,9 @@
 #include <intrin.h>
 
 namespace {
-// Struct_14063e1e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14063e1e0_self: a record only this function uses, as far as it is known; src: SHAPE (the class is BSTEventSource, field names from there)
 struct Struct_14063e1e0_self {
-    void* unk00;  // 00
+    void* sinks;  // 00
 };
 static_assert(sizeof(Struct_14063e1e0_self) == 0x8, "Struct_14063e1e0_self layout");
 }

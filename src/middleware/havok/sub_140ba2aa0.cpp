@@ -17,10 +17,10 @@ static_assert(sizeof(Struct_140ba2aa0_a1) == 0x58, "Struct_140ba2aa0_a1 layout")
 }
 
 namespace {
-// Struct_140ba2aa0_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140ba2aa0_p1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkpEntity, field names from there)
 struct Struct_140ba2aa0_p1 {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x20];         // 150  src: SHAPE (embedded object: address only)
+    unsigned char motion[0x20];         // 150  src: SHAPE (embedded object: address only)
     unsigned char unk170[0xC0];         // 170  src: SHAPE (embedded object: address only)
     unsigned char unk230[0x8];          // 230  src: SHAPE (embedded object: address only)
 };
@@ -28,10 +28,10 @@ static_assert(sizeof(Struct_140ba2aa0_p1) == 0x238, "Struct_140ba2aa0_p1 layout"
 }
 
 namespace {
-// Struct_140ba2aa0_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140ba2aa0_p2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkpEntity, field names from there)
 struct Struct_140ba2aa0_p2 {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x20];         // 150  src: SHAPE (embedded object: address only)
+    unsigned char motion[0x20];         // 150  src: SHAPE (embedded object: address only)
     unsigned char unk170[0xC0];         // 170  src: SHAPE (embedded object: address only)
     unsigned char unk230[0x8];          // 230  src: SHAPE (embedded object: address only)
 };
@@ -113,12 +113,12 @@ extern "C" unsigned long long* sub_140ba2aa0(__m128* self, hkStepInfo* stepInfo)
     negatedImpulse = _mm_mul_ps(*(__m128*)kVec4_Neg1, self[7]);
     hkpEntity_Activate((char*)p1);
     {
-        char* o = (char*)&p1->unk150;
+        char* o = (char*)&p1->motion;
         (*(void (**)(void*, void*, void*))(*(char**)o + 0xa0))(o, &negatedImpulse, &v14);
     }
     hkpEntity_Activate((char*)p2);
     {
-        char* o = (char*)&p2->unk150;
+        char* o = (char*)&p2->motion;
         (*(void (**)(void*, void*, void*))(*(char**)o + 0xa0))(o, &self[7], &v15);
     }
     Struct_140ba2aa0_result* result = (Struct_140ba2aa0_result*)TlsGetValue(hkMonitorStream_m_instance);

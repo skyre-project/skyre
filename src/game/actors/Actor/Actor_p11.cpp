@@ -611,10 +611,10 @@ __forceinline SubArray2::~SubArray2() noexcept {
 // Opaque_140697b20_childArray: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140697b20_childArray;
 namespace {
-// Struct_140697b20_childRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140697b20_childRef: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of NiAVObject, field names from there)
 struct Struct_140697b20_childRef {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4
 };
 static_assert(sizeof(Struct_140697b20_childRef) == 0xF8, "Struct_140697b20_childRef layout");
 }
@@ -2129,7 +2129,7 @@ body:
             childRef = (Struct_140697b20_childRef*)((char**)childArray)[childIndex];
             if (childRef && NiAVObject_HasSkinInstanceRecursive((long long*)childRef) && Actor_IsSkinnedToLimb(this, (char*)childRef, outList)) {
                 if (!mode)
-                    childRef->unkF4 &= ~1u;
+                    childRef->flags &= ~1u;
                 BGSBodyPart_UnhideLimb(mode, (char*)childRef);
                 cachedRef->UpdateDismemberPartitionValues_On(outList, (NiAVObject*)owner, mode, (NiAVObject*)childRef);
             }

@@ -5,11 +5,11 @@
 #include "types/Struct_14134ee40.h"
 
 namespace {
-// Struct_14134ee40_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14134ee40_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
 struct Struct_14134ee40_a2 {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int status;                          // 0C
+    int code;                          // 10
 };
 static_assert(sizeof(Struct_14134ee40_a2) == 0x14, "Struct_14134ee40_a2 layout");
 }
@@ -85,8 +85,8 @@ extern "C" long long sub_14134ee40(unsigned long long* a1, Struct_14134ee40_a2* 
             }
         }
     }
-    int unk10 = object->unk10;
-    int unk0C = object->unk0C;
+    int unk10 = object->code;
+    int unk0C = object->status;
     int unk9C = unk10;
     Str s2;
     s2.len = 0;
@@ -107,6 +107,6 @@ extern "C" long long sub_14134ee40(unsigned long long* a1, Struct_14134ee40_a2* 
     operation->unk2C0 = 0;
     FixedString_Append_8baf0(&operation->unk2B0, s3.data, s3.len);
     char* requestVtable = (char*)*copy;
-    long long mappedError = (*(long long (**)(unsigned long long*, unsigned, unsigned))(requestVtable + 0x28))(copy, object->unk0C, object->unk10);
+    long long mappedError = (*(long long (**)(unsigned long long*, unsigned, unsigned))(requestVtable + 0x28))(copy, object->status, object->code);
     return (*(long long (**)(unsigned long long*, long long))(requestVtable + 0x30))(copy, mappedError);
 }

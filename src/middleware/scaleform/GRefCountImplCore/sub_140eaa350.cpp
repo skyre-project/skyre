@@ -6,8 +6,9 @@
 
 namespace {
 // Struct_140eaa350_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFILEFile at the same offsets
 struct Struct_140eaa350_self {
-    void* unk00;                        // 00
+    void* __vftable;                        // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
     unsigned long long unk10;  // 10
@@ -25,9 +26,9 @@ extern "C" void GFILEFile_init(void* self);  // 140eaacf0
 
 extern "C" void* sub_140eaa350(Struct_140eaa350_self* object /* src: GUESS (low) */, void* path /* src: GUESS (medium) */, int a3) {
     Struct_140eaa350_self* self = object;
-    *(void* volatile*)&self->unk00 = GRefCountImplCore_vftable;
+    *(void* volatile*)&self->__vftable = GRefCountImplCore_vftable;
     self->unk08 = 1;
-    self->unk00 = GFILEFile_vftable;
+    self->__vftable = GFILEFile_vftable;
     GString_ctor_fc640(&self->unk10, (unsigned long long*)path);
     self->unk28 = a3;
     GFILEFile_init(object);

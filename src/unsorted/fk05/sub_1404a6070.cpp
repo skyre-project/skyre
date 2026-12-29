@@ -20,12 +20,12 @@ static_assert(sizeof(Struct_1404a6070_a3) == 0x78, "Struct_1404a6070_a3 layout")
 }
 
 namespace {
-// Struct_1404a6070_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1404a6070_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is PackageTarget, field names from there)
 struct Struct_1404a6070_a1 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int interruptTarg;  // 08
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int value;  // 10
 };
 static_assert(sizeof(Struct_1404a6070_a1) == 0x14, "Struct_1404a6070_a1 layout");
 }
@@ -104,10 +104,10 @@ extern "C" void sub_1404a6070(Struct_1404a6070_a1* descriptor /* src: GUESS (low
     BSStrLocal str;
     switch (*(uint8_t*)descriptor) {
     case 0: {
-        unsigned int h = (*(uint8_t*)descriptor == 0) ? *(unsigned int*)&descriptor->unk08 : BSUntypedPointerHandle_16_10_hNull;
+        unsigned int h = (*(uint8_t*)descriptor == 0) ? *(unsigned int*)&descriptor->interruptTarg : BSUntypedPointerHandle_16_10_hNull;
         RefPtr ref;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h, &ref.ptr);
-        int radius = descriptor->unk10;
+        int radius = descriptor->value;
         if (radius > 0) {
             FormatString_27190(&str, "%d units from ", radius);
         }
@@ -131,7 +131,7 @@ extern "C" void sub_1404a6070(Struct_1404a6070_a1* descriptor /* src: GUESS (low
         break;
     }
     case 1: {
-        int count = descriptor->unk10;
+        int count = descriptor->value;
         if (count > 0) {
             FormatString_27190(&str, "%d x ", count);
         }
@@ -147,12 +147,12 @@ extern "C" void sub_1404a6070(Struct_1404a6070_a1* descriptor /* src: GUESS (low
         break;
     }
     case 2: {
-        int val = descriptor->unk10;
-        if (val > 0 && *(uint8_t*)descriptor == 2 && descriptor->unk08 != 0) {
+        int val = descriptor->value;
+        if (val > 0 && *(uint8_t*)descriptor == 2 && descriptor->interruptTarg != 0) {
             FormatString_27190(&str, " of value %d", val);
         }
         const char* suffix = str.c_str();
-        int idx = (*(uint8_t*)descriptor == 2) ? descriptor->unk08 : 0;
+        int idx = (*(uint8_t*)descriptor == 2) ? descriptor->interruptTarg : 0;
         FormatString_27190(outText, "%s%s", g_pszNONE_2[idx], suffix);
         break;
     }
@@ -164,7 +164,7 @@ extern "C" void sub_1404a6070(Struct_1404a6070_a1* descriptor /* src: GUESS (low
         if (package && package->unk1A == 0x4f) {
             TESQuest* quest = (TESQuest*)package->unk70;
             if (quest) {
-                BGSBaseAlias* alias = quest->GetAliasByID(descriptor->unk08);
+                BGSBaseAlias* alias = quest->GetAliasByID(descriptor->interruptTarg);
                 if (alias) {
                     FormatString_27190(outText, "Alias: %s", (const char*)alias->aliasName.data);
                     break;
@@ -176,7 +176,7 @@ extern "C" void sub_1404a6070(Struct_1404a6070_a1* descriptor /* src: GUESS (low
         break;
     }
     case 5:
-        BSString_Set_0d710(outText, g_pszSpectatorThreatRef_2[descriptor->unk08], 0);
+        BSString_Set_0d710(outText, g_pszSpectatorThreatRef_2[descriptor->interruptTarg], 0);
         break;
     case 6:
         FormatString_27190(outText, "Self");

@@ -2,11 +2,11 @@
 #include <windows.h>
 
 namespace {
-// Struct_14117dce0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14117dce0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GMemoryHeapPT, field names from there)
 struct Struct_14117dce0_a1 {
     unsigned char _pad_0[0x98];
     unsigned char unk98[0x30];          // 98  src: SHAPE (embedded object: address only)
-    void* unkC8;                        // C8
+    void* pEngine;                        // C8
 };
 static_assert(sizeof(Struct_14117dce0_a1) == 0xD0, "Struct_14117dce0_a1 layout");
 }
@@ -15,6 +15,6 @@ extern "C" void GHeapAllocEngine_VisitSegments(void* a, void* b);  // 141194650
 
 extern "C" void sub_14117dce0(Struct_14117dce0_a1* a1, void* a2) {
     EnterCriticalSection((LPCRITICAL_SECTION)&a1->unk98);
-    GHeapAllocEngine_VisitSegments(a1->unkC8, a2);
+    GHeapAllocEngine_VisitSegments(a1->pEngine, a2);
     LeaveCriticalSection((LPCRITICAL_SECTION)&a1->unk98);
 }

@@ -507,14 +507,15 @@ static_assert(sizeof(Struct_140926d40_entry) == 0x28, "Struct_140926d40_entry la
 }
 namespace {
 // Struct_140926d40_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CraftingSubMenus::EnchantConstructMenu at the same offsets
 struct Struct_140926d40_owner {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* listEntries;  // 118
     unsigned char _pad_120[0xE0];
-    unsigned int unk200;                // 200
-    int unk204;                         // 204
+    unsigned int sliderEnchantmentIndex;                // 200
+    int sliderMaxMagnitude;                         // 204
     unsigned char _pad_208[0x15];
-    char unk21D;  // 21D
+    char sliderShown;  // 21D
     unsigned char _pad_21E[0x2];
 };
 static_assert(sizeof(Struct_140926d40_owner) == 0x220, "Struct_140926d40_owner layout");
@@ -1139,16 +1140,16 @@ long long CraftingSubMenus__EnchantConstructMenu::SliderClose() {
     Struct_140926d40_owner* owner = (Struct_140926d40_owner*)*(char**)&self->_handler;  // src: GUESS (medium) owner pointer stored at +0x18
     if (self->_numArgs > 0) {
         if (!*(char*)((char*)self->_args + 0x10)) {
-            Struct_140926d40_entry* entry = (Struct_140926d40_entry*)((char**)owner->unk118)[owner->unk200];  // src: GUESS (low) entry from owner's table indexed by +0x200
+            Struct_140926d40_entry* entry = (Struct_140926d40_entry*)((char**)owner->listEntries)[owner->sliderEnchantmentIndex];  // src: GUESS (low) entry from owner's table indexed by +0x200
             if (entry->unk0C == 0x10) {
                 // push owner's current value into the entry before refreshing
-                entry->unk20 = owner->unk204;
+                entry->unk20 = owner->sliderMaxMagnitude;
                 CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment(owner);
             }
         }
     }
     // clear the owner's flag and selection index, then refresh the interface
-    owner->unk21D = 0;
-    owner->unk200 = -1;
+    owner->sliderShown = 0;
+    owner->sliderEnchantmentIndex = -1;
     return ((long long (*)(void* p))CraftingSubMenus_EnchantConstructMenu_UpdateInterface)(owner);
 }

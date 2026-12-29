@@ -3,11 +3,11 @@
 #include <stddef.h>
 
 namespace {
-// Struct_14135ef90_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14135ef90_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
 struct Struct_14135ef90_a2 {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int status;                          // 0C
+    int code;                          // 10
 };
 static_assert(sizeof(Struct_14135ef90_a2) == 0x14, "Struct_14135ef90_a2 layout");
 }
@@ -118,8 +118,8 @@ extern "C" long long sub_14135ef90(Struct_14135ef90_self* self, Struct_14135ef90
             if (++p == end) break;
         }
     }
-    cur.v25 = a2->unk0C;
-    cur.v26 = a2->unk10;
+    cur.v25 = a2->status;
+    cur.v26 = a2->code;
     cur.s.len = 0;
     cur.s.buf[0] = 0;
     FixedString_Append_8baf0((char*)&cur.s, u.buf, v5);
@@ -137,6 +137,6 @@ extern "C" long long sub_14135ef90(Struct_14135ef90_self* self, Struct_14135ef90
     rec->unk2C0 = 0;
     FixedString_Append_8baf0((char*)&rec->unk2B0, nxt.buf, nxt.len);
     void** vt = (void**)self->unk00;
-    long long res = ((long long (*)(char*, unsigned, unsigned))vt[5])((char*)self, a2->unk0C, a2->unk10);
+    long long res = ((long long (*)(char*, unsigned, unsigned))vt[5])((char*)self, a2->status, a2->code);
     return ((long long (*)(char*, long long))vt[6])((char*)self, res);
 }

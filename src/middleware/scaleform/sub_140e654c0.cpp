@@ -42,12 +42,12 @@ static_assert(sizeof(Struct_140e654c0_v51_2) == 0x8, "Struct_140e654c0_v51_2 lay
 }
 
 namespace {
-// Struct_140e654c0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140e654c0_a1: the part of an object this function uses; src: SHAPE (a view, the class is GFxCachedStroke, field names from there)
 struct Struct_140e654c0_a1 {
     unsigned char _pad_0[0x54];
     unsigned char unk54;  // +54
     unsigned char unk55[0x1];           // 55  src: SHAPE (embedded object: address only)
-    unsigned char unk56[0x1];           // 56  src: SHAPE (embedded object: address only)
+    unsigned char AllowCxformAddAlpha[0x1];           // 56  src: SHAPE (embedded object: address only)
     unsigned char unk57[0x1];           // 57  src: SHAPE (embedded object: address only)
     unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
 };
@@ -460,7 +460,7 @@ extern "C" char sub_140e654c0(
         if (isScalable != *((char*)self->unk58) ||
             (ch != 0 && (char)usesHairline != ch) ||
             wantsEdgeAA != *((char*)self->unk55) ||
-            (cxformAddAlpha && !*((char*)self->unk56)) ||
+            (cxformAddAlpha && !*((char*)self->AllowCxformAddAlpha)) ||
             adjustedWidth <= (*((float*)self + 0x14) - 2.0f) ||
             (*((float*)self + 0x14) + 2.0f) <= adjustedWidth) {
             rebuild = true;
@@ -663,7 +663,7 @@ extern "C" char sub_140e654c0(
 
             unsigned int* v83 = (unsigned int*)self + 0x1A;
             if (usesEdgeAA) {
-                *((char*)self->unk56) = curCxformAddAlpha;
+                *((char*)self->AllowCxformAddAlpha) = curCxformAddAlpha;
                 uint32_t rawCol = lineStyle->Color;
                 uint32_t swappedCol = (rawCol & 0xFF00FF00U) | ((rawCol >> 16) & 0xFFU) | ((rawCol & 0xFFU) << 16);
                 uint32_t colNoAlpha = swappedCol;
@@ -890,7 +890,7 @@ extern "C" char sub_140e654c0(
                         0,
                         (lineStyle->pComplexFill != nullptr) ? 0xFFFFFFU : 0U);
                     if (sub_140e98100((char*)&unk20->unk540) <= 0xFFFE) {
-                        *((char*)self->unk56) = curCxformAddAlpha;
+                        *((char*)self->AllowCxformAddAlpha) = curCxformAddAlpha;
                         int fmt = (curCxformAddAlpha || lineStyle->pComplexFill != nullptr) ? 4 : 3;
                         GFxVertexArray_SetFormat((char*)((unsigned int*)self + 0x1A), fmt);
                         char wasGenerated;
@@ -974,7 +974,7 @@ extern "C" char sub_140e654c0(
 LABEL_248:
     *((char*)self->unk57) = savedHairline;
     *((char*)self->unk58) = isScalable;
-    *((char*)self->unk56) = curCxformAddAlpha;
+    *((char*)self->AllowCxformAddAlpha) = curCxformAddAlpha;
     *((float*)self + 0x14) = adjustedWidth;
     *((float*)self + 0x17) = xScale;
     *((float*)self + 0x18) = curYScale;

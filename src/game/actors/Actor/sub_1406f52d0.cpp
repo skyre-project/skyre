@@ -27,13 +27,14 @@ static_assert(sizeof(Struct_1406f52d0_entry) == 0x20, "Struct_1406f52d0_entry la
 
 namespace {
 // Struct_1406f52d0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of AIProcess at the same offsets
 struct Struct_1406f52d0_list {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* high;  // 10
     unsigned char _pad_18[0x8];
     void* unk20;  // 20
     unsigned char _pad_28[0x38];
-    void* unk60;                        // 60
+    void* objects;                        // 60
     void* unk68;                        // 68
 };
 static_assert(sizeof(Struct_1406f52d0_list) == 0x70, "Struct_1406f52d0_list layout");
@@ -67,7 +68,7 @@ struct ScrapGuard {
 
 extern "C" void* sub_1406f52d0(Struct_1406f52d0_list* list /* src: GUESS (low) */, Actor* ref /* src: GUESS (medium) */, int flags /* src: GUESS (low) */) {
     InventoryEntryData* result = 0;  // src: GUESS (medium)
-    if (list->unk10) {
+    if (list->high) {
         TESObjectCELL* cell = (TESObjectCELL*)*(void**)&ref->parentCell;  // src: GUESS (medium) parent cell at +0x60
         float key[3];  // src: GUESS (medium) 3-float position key
         key[0] = ref->data.location.x;
@@ -130,8 +131,8 @@ extern "C" void* sub_1406f52d0(Struct_1406f52d0_list* list /* src: GUESS (low) *
         }
         TESDataHandler_EnumReferencesCloseToPoint(g_pTESDataHandler, cell, key, radius, &ref->data.location, radius, (void*)AIProcessPriv_EvaluateReferenceforAcquire, rec);
         AIProcess_EvaluateOrderAcquireList_High((void**)list, rec);
-        if (list->unk68 || list->unk60) {
-            Struct_1406f52d0_entry* entry = (Struct_1406f52d0_entry*)list->unk60;  // src: GUESS (low)
+        if (list->unk68 || list->objects) {
+            Struct_1406f52d0_entry* entry = (Struct_1406f52d0_entry*)list->objects;  // src: GUESS (low)
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             InventoryEntryData* mem = (InventoryEntryData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)

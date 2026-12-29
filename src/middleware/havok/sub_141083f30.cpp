@@ -12,11 +12,11 @@ struct Struct_141083f30_arr_el {
 }
 
 namespace {
-// Struct_141083f30_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141083f30_data: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of NiTriStripsData, field names from there)
 struct Struct_141083f30_data {
     unsigned char _pad_0[0x70];
     unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
+    unsigned char pusStripLengths[0x8];           // 78  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141083f30_data) == 0x80, "Struct_141083f30_data layout");
 }
@@ -48,7 +48,7 @@ extern "C" uint32_t sub_141083f30(hkNiTriStripsShape* a1, uint32_t a2) {
         Struct_141083f30_data* data = (Struct_141083f30_data*)((Struct_141083f30_arr_el*)arr)[(static_cast<uint64_t>(a2) >> 20)].unk00;
         uint16_t numStrips = *(uint16_t*)&data->unk70;
         uint16_t* indices = reinterpret_cast<uint16_t*>(NiTriStripsData_GetStripLists((char*)data));
-        uint16_t* stripLengths = *(uint16_t**)&data->unk78;
+        uint16_t* stripLengths = *(uint16_t**)&data->pusStripLengths;
         uint32_t triIdx = a2 & 0xFFFFF;
         for (uint16_t i = 0; i < numStrips; ++i) {
             uint32_t len = stripLengths[i];

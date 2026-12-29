@@ -5,13 +5,14 @@
 
 namespace {
 // Struct_140d2bed0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxActionLogger at the same offsets
 struct Struct_140d2bed0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* pLog;  // 08
     unsigned char _pad_10[0x2];
-    char unk12;  // 12
+    char UseSuffix;  // 12
     unsigned char _pad_13[0x5];
-    unsigned long long unk18;  // 18
+    unsigned long long LogSuffix;  // 18
 };
 static_assert(sizeof(Struct_140d2bed0_a1) == 0x20, "Struct_140d2bed0_a1 layout");
 }
@@ -34,11 +35,11 @@ struct StrView {
 extern "C" void sub_140d2bed0(Struct_140d2bed0_a1* a1, const char* a2, ...) {
     va_list va;
     va_start(va, a2);
-    void* logger = a1->unk08;
+    void* logger = a1->pLog;
     if (logger) {
         const char* msg = a2;
         char buf[256];
-        if (a1->unk12) {
+        if (a1->UseSuffix) {
             unsigned long long len = -1;
             do {
                 ++len;
@@ -53,8 +54,8 @@ extern "C" void sub_140d2bed0(Struct_140d2bed0_a1* a1, const char* a2, ...) {
             fb.type = 2;
             sv.len = adjLen;
             fb.size = 0x100;
-            G_Format(&fb, "{0} : {1}\n", (long long)&sv, &a1->unk18);
-            logger = a1->unk08;
+            G_Format(&fb, "{0} : {1}\n", (long long)&sv, &a1->LogSuffix);
+            logger = a1->pLog;
             msg = buf;
         }
         (*(void (**)(void*, int, const char*, va_list))(*(char**)logger + 8))(logger, 0x21, msg, va);

@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_1412f8ee0_rdi_2) == 0x1478, "Struct_1412f8ee0_rdi_2 
 }
 
 namespace {
-// Struct_1412f8ee0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1412f8ee0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be LibrarySettings (confidence: medium), field names from there)
 struct Struct_1412f8ee0_a1 {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
@@ -36,8 +36,8 @@ struct Struct_1412f8ee0_a1 {
     unsigned char _pad_391[0x67];
     unsigned char unk3F8;  // 3F8
     unsigned char _pad_3F9[0x7];
-    unsigned char unk400[0x1478];       // 400  src: SHAPE (embedded object: address only)
-    unsigned char unk1878[0x8];         // 1878  src: SHAPE (embedded object: address only)
+    unsigned char options[0x1478];       // 400  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];         // 1878  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1412f8ee0_a1) == 0x1880, "Struct_1412f8ee0_a1 layout");
 }
@@ -139,7 +139,7 @@ extern "C" char* sub_1412f8ee0(Struct_1412f8ee0_a1* a1) {
     a1->unk388 = 0;
     a1->unk390 = 0;
     a1->unk3F8 = 0;
-    Struct_1412f8ee0_rdi* rdi = (Struct_1412f8ee0_rdi*)&a1->unk400;
+    Struct_1412f8ee0_rdi* rdi = (Struct_1412f8ee0_rdi*)&a1->options;
     rdi->unk00 = 1;
     rdi->unk04 = 1;
     rdi->unk08 = 0;
@@ -173,7 +173,7 @@ extern "C" char* sub_1412f8ee0(Struct_1412f8ee0_a1* a1) {
     rbx->unk1450 = ReturnZero_90eb0();
     rbx->unk1458 = 0;
     *(unsigned int*)((Struct_1412f8ee0_rdi_2*)rdi)->unk1471 = 0;
-    Struct_1412f8ee0_p* p = (Struct_1412f8ee0_p*)&a1->unk1878;
+    Struct_1412f8ee0_p* p = (Struct_1412f8ee0_p*)&a1->entries;
     p->unk00 = 0;
     p->unk08 = 0;
     *(void**)&p->unk00 = std_Tree_Buyheadnode_0xD8(p);

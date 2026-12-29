@@ -5,10 +5,11 @@
 
 namespace {
 // Struct_140d6fd70_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GLongFormatter at the same offsets
 struct Struct_140d6fd70_a1 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned char unk10;                // 10
+    void* pParentFmt;                        // 08
+    unsigned char IsConverted;                // 10
     unsigned char _pad_11[0x7];
     void* unk18;                        // 18
     unsigned int unk20;                 // 20
@@ -20,7 +21,7 @@ struct Struct_140d6fd70_a1 {
     unsigned int unk30;                 // 30
     unsigned char unk34;                // 34
     unsigned char _pad_35[0x3];
-    unsigned long long unk38;  // 38
+    unsigned long long Value;  // 38
     unsigned char _pad_40[0x1C];
     unsigned char unk5C[0x4];  // 5C  src: SHAPE (embedded object: address only)
 };
@@ -32,9 +33,9 @@ extern "C" char vtbl_141a2d0e0[];
 extern "C" char vtbl_141a2d160[];
 
 extern "C" void* sub_140d6fd70(Struct_140d6fd70_a1* self, void* a2, int a3) {
-    self->unk08 = a2;
+    self->pParentFmt = a2;
     self->unk00 = vtbl_141a2cf60;
-    self->unk10 = 0;
+    self->IsConverted = 0;
 
     _ReadWriteBarrier();
 
@@ -54,7 +55,7 @@ extern "C" void* sub_140d6fd70(Struct_140d6fd70_a1* self, void* a2, int a3) {
     self->unk00 = vtbl_141a2d0e0;
     self->unk18 = vtbl_141a2d160;
     self->unk34 = (self->unk34 & 0xFDu) | 0x01u;
-    self->unk38 = (int64_t)a3;
+    self->Value = (int64_t)a3;
 
     _ReadWriteBarrier();
 

@@ -6,10 +6,10 @@
 struct BSExtraData;
 
 namespace {
-// Struct_14016d7e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14016d7e0_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of ExtraDataList, field names from there)
 struct Struct_14016d7e0_a1 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14016d7e0_a1) == 0x20, "Struct_14016d7e0_a1 layout");
 }
@@ -30,7 +30,7 @@ struct LockGuard {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14016d7e0(Struct_14016d7e0_a1* owner /* src: GUESS (medium) */) {
-    char* monitorAddr = (char*)&owner->unk18;
+    char* monitorAddr = (char*)&owner->_lock;
     LockGuard g{monitorAddr};
     BSReadWriteLock_LockForWrite(monitorAddr);
     long long* r = (long long*)BaseExtraList_GetExtraByType(owner, 0x67);

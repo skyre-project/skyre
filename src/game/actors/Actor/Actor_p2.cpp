@@ -769,7 +769,7 @@ static_assert(sizeof(Struct_140696060_v13) == 0x28, "Struct_140696060_v13 layout
 }
 
 namespace {
-// Struct_14069a5a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14069a5a0_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of Actor, field names from there)
 struct Struct_14069a5a0_a1 {
     char* unk00;  // 00
     unsigned char _pad_8[0x20];
@@ -783,8 +783,8 @@ struct Struct_14069a5a0_a1 {
     unsigned int unkC8;                 // C8
     unsigned int unkCC;                 // CC
     unsigned char _pad_D0[0xD8];
-    unsigned char unk1A8[0x20];         // 1A8  src: SHAPE (embedded object: address only)
-    unsigned char unk1C8[0x8];          // 1C8  src: SHAPE (embedded object: address only)
+    unsigned char magicCasters[0x20];         // 1A8  src: SHAPE (embedded object: address only)
+    unsigned char selectedSpells[0x8];          // 1C8  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14069a5a0_a1) == 0x1D0, "Struct_14069a5a0_a1 layout");
 }
@@ -5305,7 +5305,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
         }
     }
 
-    char** caster = (char**)&actorRef->unk1A8;
+    char** caster = (char**)&actorRef->magicCasters;
     for (int i = 0; i < 4; ++i) {
         if (caster[i]) {
             (*(void (**)(char*, char*))(*(char**)caster[i] + 0xD0))(caster[i], (char*)loadBuffer);
@@ -5347,7 +5347,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
 
     ((Actor*)actorRef)->UpdateAwakeSound((BSFadeNode*)root3D);
 
-    char** nodes = (char**)&actorRef->unk1C8;
+    char** nodes = (char**)&actorRef->selectedSpells;
     for (int i = 0; i < 4; ++i) {
         if (nodes[i] && root3D) {
             MagicItem_Preload(nodes[i]);

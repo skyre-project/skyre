@@ -22,10 +22,10 @@ static_assert(sizeof(Struct_140b14650_v6_unk20) == 0x40, "Struct_140b14650_v6_un
 }
 
 namespace {
-// Struct_140b14650_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140b14650_v6: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkbCharacterSetup, field names from there)
 struct Struct_140b14650_v6 {
     unsigned char _pad_0[0x20];
-    Struct_140b14650_v6_unk20* unk20;  // 20
+    Struct_140b14650_v6_unk20* animationSkeleton;  // 20
 };
 static_assert(sizeof(Struct_140b14650_v6) == 0x28, "Struct_140b14650_v6 layout");
 }
@@ -37,7 +37,7 @@ extern "C" __int64 sub_140b14650(hkbMirrorModifier* a1, void** context /* name s
     Struct_140b14650_v6* v6 = (Struct_140b14650_v6*)((Struct_140b14650_context*)(*context))->unk50;
     __int64 result = hkbCharacterSetup_getMirroredSkeleton(v6);
     if (result)
-        return hkbMirrorModifierUtils_modifyInternal(a1, result, v6->unk20->unk38,
+        return hkbMirrorModifierUtils_modifyInternal(a1, result, v6->animationSkeleton->unk38,
                                                      ((Struct_140b14650_context*)(*context))->unk88, inOut);
     return result;
 }

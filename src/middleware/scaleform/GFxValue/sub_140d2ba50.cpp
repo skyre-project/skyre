@@ -5,13 +5,14 @@
 
 namespace {
 // Struct_140d2ba50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxActionLogger at the same offsets
 struct Struct_140d2ba50_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* pLog;  // 08
     unsigned char _pad_10[0x2];
-    unsigned char unk12;  // 12
+    unsigned char UseSuffix;  // 12
     unsigned char _pad_13[0x5];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char LogSuffix[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d2ba50_self) == 0x20, "Struct_140d2ba50_self layout");
 }
@@ -21,10 +22,10 @@ extern "C" void sub_140d2ba50(Struct_140d2ba50_self* a1, const char* pfmt /* src
     Struct_140d2ba50_self* self = a1;
     va_list va;
     va_start(va, pfmt);
-    void* unk08 = self->unk08;
+    void* unk08 = self->pLog;
     if (unk08) {
         const char* copy;
-        if (self->unk12) {
+        if (self->UseSuffix) {
             unsigned long long index = 0xFFFFFFFFFFFFFFFFULL;
             do {
                 ++index;
@@ -53,8 +54,8 @@ extern "C" void sub_140d2ba50(Struct_140d2ba50_self* a1, const char* pfmt /* src
             bufferSize = 0x100;
             formatArgs[1] = curIndex;
             (void)formatBuffer;
-            G_Format(&formatContext, "{0} : {1}\n", formatArgs, &self->unk18);
-            unk08 = self->unk08;
+            G_Format(&formatContext, "{0} : {1}\n", formatArgs, &self->LogSuffix);
+            unk08 = self->pLog;
             copy = messageBuffer;
         } else {
             copy = pfmt;

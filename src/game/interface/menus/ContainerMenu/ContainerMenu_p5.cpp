@@ -109,10 +109,10 @@ struct Struct_140911cb0_a1_unk28 {
 static_assert(sizeof(Struct_140911cb0_a1_unk28) == 0x18, "Struct_140911cb0_a1_unk28 layout");
 }
 namespace {
-// Struct_140911cb0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140911cb0_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of FxDelegateArgs, field names from there)
 struct Struct_140911cb0_a1 {
     unsigned char _pad_0[0x28];
-    Struct_140911cb0_a1_unk28* unk28;  // 28
+    Struct_140911cb0_a1_unk28* _args;  // 28
 };
 static_assert(sizeof(Struct_140911cb0_a1) == 0x30, "Struct_140911cb0_a1 layout");
 }
@@ -298,7 +298,7 @@ void ContainerMenu::ZoomItemModel() {
 void ContainerMenu::CheckForMouseEquip() {
     SKD_FN(140911cb0);
     Struct_140911cb0_a1* delegateArgs = (Struct_140911cb0_a1*)this;
-    int keyMask = delegateArgs->unk28->unk10;
+    int keyMask = delegateArgs->_args->unk10;
     ButtonEvent ev(keyMask);
     ControlMap_MapEvents(ControlMap_pInstance, (InputEvent*)&ev);
 

@@ -346,6 +346,7 @@ namespace {
 }
 namespace {
 // Struct_140728ae0_physics: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of bhkCharacterController at the same offsets
 struct Struct_140728ae0_physics {
     void* unk00;  // 00
     unsigned char _pad_8[0x88];
@@ -357,16 +358,16 @@ struct Struct_140728ae0_physics {
     unsigned char unk180[0x80];         // 180
     unsigned int unk200;                // 200
     unsigned char _pad_204[0x14];
-    unsigned int unk218;                // 218
-    unsigned int unk21C;                // 21C
+    unsigned int flags;                // 218
+    unsigned int wantState;                // 21C
     unsigned char _pad_220[0x1C];
-    unsigned int unk23C;                // 23C
-    unsigned int unk240;                // 240
-    unsigned int unk244;                // 244
-    unsigned int unk248;                // 248
-    unsigned int unk24C;                // 24C
-    unsigned int unk250;                // 250
-    unsigned int unk254;                // 254
+    unsigned int jumpHeight;                // 23C
+    unsigned int fallStartHeight;                // 240
+    unsigned int fallTime;                // 244
+    unsigned int gravity;                // 248
+    unsigned int pitchAngle;                // 24C
+    unsigned int rollAngle;                // 250
+    unsigned int pitchMult;                // 254
 };
 static_assert(sizeof(Struct_140728ae0_physics) == 0x258, "Struct_140728ae0_physics layout");
 }
@@ -871,10 +872,10 @@ void AIProcess::LoadCharController(BGSLoadGameBuffer* stream /* src: GUESS (high
     physics->unk200 = stateByte;
     unsigned char modeByte = 0;  // src: GUESS (low) (second widened byte)
     stream->LoadDataEndian(&modeByte, 1);
-    physics->unk21C = modeByte;
+    physics->wantState = modeByte;
     unsigned fl = 0;  // src: GUESS (medium) (flag dword, bit 11 tested)
     stream->LoadDataEndian(&fl, 4);
-    physics->unk218 = fl;
+    physics->flags = fl;
     float scaledVec[4];  // src: GUESS (medium) (scaled position vector, w = 0)
     if (((fl >> 0xb) & 1) != 0) {
         float rawVec[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium) (raw vector from stream)
@@ -900,20 +901,20 @@ void AIProcess::LoadCharController(BGSLoadGameBuffer* stream /* src: GUESS (high
     unsigned t;  // src: GUESS (low) (scratch dword reused for each field)
     stream->LoadDataEndian(&t, 4);
     if (refObj == 0) {
-        physics->unk248 = t;
+        physics->gravity = t;
     } else {
-        physics->unk23C = t;
+        physics->jumpHeight = t;
         stream->LoadDataEndian(&t, 4);
-        physics->unk240 = t;
+        physics->fallStartHeight = t;
     }
     stream->LoadDataEndian(&t, 4);
-    physics->unk244 = t;
+    physics->fallTime = t;
     stream->LoadDataEndian(&t, 4);
-    physics->unk24C = t;
+    physics->pitchAngle = t;
     stream->LoadDataEndian(&t, 4);
-    physics->unk254 = t;
+    physics->pitchMult = t;
     stream->LoadDataEndian(&t, 4);
-    physics->unk250 = t;
+    physics->rollAngle = t;
     unsigned char last;  // src: GUESS (low) (trailing flag byte)
     stream->LoadDataEndian(&last, 1);
     bhkCharacterController_SetBumperEnabled((bhkCharacterController*)physics, last);

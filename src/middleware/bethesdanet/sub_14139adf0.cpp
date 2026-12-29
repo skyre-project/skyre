@@ -3,11 +3,11 @@
 #include <windows.h>
 
 namespace {
-// Struct_14139adf0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14139adf0_self: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be Connection (confidence: medium), field names from there)
 struct Struct_14139adf0_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    long long unk28;                    // 28
+    unsigned char queue_first[0x8];           // 20  src: SHAPE (embedded object: address only)
+    long long queue_tail;                    // 28
 };
 static_assert(sizeof(Struct_14139adf0_self) == 0x30, "Struct_14139adf0_self layout");
 }
@@ -35,6 +35,6 @@ extern "C" void sub_14139adf0(Struct_14139adf0_self* self) {
     long long q = counter / freq;
     long long r = counter % freq;
     long long v = q * 1000000000LL + (r * 1000000000LL) / freq;
-    LockGuard g((char*)&self->unk20);
-    self->unk28 = v;
+    LockGuard g((char*)&self->queue_first);
+    self->queue_tail = v;
 }

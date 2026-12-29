@@ -10,14 +10,14 @@
 #include "types/GASCFunctionObject.h"
 
 namespace {
-// Struct_140da0780_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140da0780_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASGlobalContext, field names from there)
 struct Struct_140da0780_a2 {
     unsigned char _pad_0[0x68];
     unsigned char unk68[0x498];         // 68  src: SHAPE (embedded object: address only)
     unsigned char unk500[0x20];         // 500  src: SHAPE (embedded object: address only)
-    void* unk520;                       // 520
+    void* pHeap;                       // 520
     unsigned char _pad_528[0x28];
-    char* unk550;  // 550
+    char* pGlobal;  // 550
 };
 static_assert(sizeof(Struct_140da0780_a2) == 0x558, "Struct_140da0780_a2 layout");
 }
@@ -100,7 +100,7 @@ extern "C" long long* sub_140da0780(GASFunctionRef* functionRef, Struct_140da078
     CtxRef ref;
     ref.ctx = (char*)object;
     ref.type = 8;
-    void* heap = object->unk520;
+    void* heap = object->pHeap;
     GASCFunctionObject* cFunctionObject = (GASCFunctionObject*)((char* (*)(void*, long long, long long))(*(void***)heap)[0xa])(heap, 0x70, 0);
     if (cFunctionObject) {
         GASCFunctionObject_ctor_16080(cFunctionObject, &ref, (void*)GASColorCtorFunction_GlobalCtor);
@@ -113,7 +113,7 @@ extern "C" long long* sub_140da0780(GASFunctionRef* functionRef, Struct_140da078
     *(long long*)&functionRef->Function = (long long)cFunctionObject;
     functionRef->LocalFrame = 0;
 
-    void* heap2 = object->unk520;
+    void* heap2 = object->pHeap;
     Struct_140da0780_v7* pthis = (Struct_140da0780_v7*)((char* (*)(void*, long long, long long))(*(void***)heap2)[0xa])(heap2, 0xb0, 0);
     long long vals[4];
     union {
@@ -168,7 +168,7 @@ extern "C" long long* sub_140da0780(GASFunctionRef* functionRef, Struct_140da078
     GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((char*)&object->unk500, (char*)&object->unk500, vals, 0xB8908FFCB768F010ull);
     relRef(flags.p);
 
-    GASCFunctionObject* unk550 = (GASCFunctionObject*)object->unk550;
+    GASCFunctionObject* unk550 = (GASCFunctionObject*)object->pGlobal;
     propertyFlags.b = 0;
     Struct_140d17a90* vt2 = (Struct_140d17a90*)unk550->objectInterfaceVtable;
     unsigned char* value = GASValue_ctor_0baa0(vals, functionRef);

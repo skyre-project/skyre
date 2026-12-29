@@ -14,13 +14,14 @@ static_assert(sizeof(Struct_1414c1160_unk00) == 0x20, "Struct_1414c1160_unk00 la
 }
 namespace {
 // Struct_1414c1160_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSScript::Internal::VirtualMachine at the same offsets
 struct Struct_1414c1160_self {
     Struct_1414c1160_unk00* unk00;  // 00
     unsigned char _pad_8[0x10];
     unsigned char unk18[0x78];          // 18
-    void* unk90;                        // 90
+    void* handlePolicy;                        // 90
     unsigned char _pad_98[0x10];
-    void* unkA8;  // A8
+    void* stackCallbackSaveInterface;  // A8
     unsigned char _pad_B0[0x9278];
     unsigned char unk9328[0x1];  // 9328 only its address is used: extent unknown
 };
@@ -39,11 +40,11 @@ extern "C" long long sub_1414c1160(Struct_1414c1160_self* self_arg /* src: GUESS
         void* fieldA8;  // src: GUESS (low)
         unsigned char ok;  // src: GUESS (medium) (success flag, set to 1 before the call)
     } blk;  // src: GUESS (medium)
-    blk.field90 = self->unk90;
+    blk.field90 = self->handlePolicy;
     blk.stacksBase = &self->unk18;
     blk.request = request;
     blk.owner = self;
-    blk.fieldA8 = self->unkA8;
+    blk.fieldA8 = self->stackCallbackSaveInterface;
     blk.ok = 1;
     BSScript_Internal_WriteStacksFunctor_call(&self->unk9328, &blk);
     // report failure through the object's vtable slot 0x18

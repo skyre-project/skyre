@@ -136,12 +136,12 @@ static_assert(sizeof(Struct_14154ddd0_DAT_1434364b0) == 0x10, "Struct_14154ddd0_
 }
 
 namespace {
-// Struct_14154ddd0_pass: the fields this code uses; src: SHAPE (3 accesses, class not known)
+// Struct_14154ddd0_pass: the fields this code uses; src: SHAPE (3 accesses, passed to methods of BSRenderPass, field names from there)
 struct Struct_14154ddd0_pass {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    char* shaderProperty;                        // 08
+    char* geometry;                        // 10
+    unsigned int passEnum;                 // 18
 };
 static_assert(sizeof(Struct_14154ddd0_pass) == 0x20, "Struct_14154ddd0_pass layout");
 }
@@ -341,8 +341,8 @@ void BSWaterShader::SetupGeometry(char* passArg) {
     SKD_FN(14154ddd0);
     unsigned flags = this->currentTechniqueID;  // rsp+0x38
     unsigned lights = (flags >> 0xb) & 0xf;  // rbp+0x1e0
-    float* xf = (float*)(pass->unk10 + 0x7c);
-    BSWaterShaderProperty* geom = (BSWaterShaderProperty*)(pass->unk08);  // r15
+    float* xf = (float*)(pass->geometry + 0x7c);
+    BSWaterShaderProperty* geom = (BSWaterShaderProperty*)(pass->shaderProperty);  // r15
     Struct_14154ddd0* mat = (Struct_14154ddd0*)geom->material;  // rsp+0x48
     BSShaderProgramData* vsHolder = (BSShaderProgramData*)*(char**)BSGraphics_pDefaultContext;  // rsp+0x50
     BSPixelShaderState* psHolder = (BSPixelShaderState*)*(char**)g_BSGraphics_SetPixelShader_pBSPixelShaderState;  // rsp+0x30
@@ -503,7 +503,7 @@ void BSWaterShader::SetupGeometry(char* passArg) {
     // ---- pixel-shader technique / blend state ----
     unsigned dirty = ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk00;  // edx
     unsigned tech = geom->stencilMask;
-    if ((unsigned)(pass->unk18 - 0x5c00006f) <= 1) {
+    if ((unsigned)(pass->passEnum - 0x5c00006f) <= 1) {
         if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk88 != 1) {
             ((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk88 = 1;
             if (((Struct_14154ddd0_DAT_1420cfc00*)g_BSGraphics_RenderLocalMap_pStateCache)->unk8C == 1)

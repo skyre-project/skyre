@@ -5,10 +5,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140e57020_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140e57020_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GMsgFormat, field names from there)
 struct Struct_140e57020_a1 {
     unsigned char _pad_0[0x1E0];
-    unsigned char unk1E0[0x8];  // 1E0  src: SHAPE (embedded object: address only)
+    unsigned char MemPool[0x8];  // 1E0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140e57020_a1) == 0x1E8, "Struct_140e57020_a1 layout");
 }
@@ -33,7 +33,7 @@ struct EmbeddedArena {
 
 extern "C" void sub_140e57020(Struct_140e57020_a1* formatter /* src: GUESS (medium) */, unsigned int* number /* src: GUESS (medium) */) {
     if (GMsgFormat_NextFormatter(formatter)) {
-        EmbeddedArena* arena = (EmbeddedArena*)&formatter->unk1E0;
+        EmbeddedArena* arena = (EmbeddedArena*)&formatter->MemPool;
         do {
             char* mem;
             if (arena->rem >= 0x60) {

@@ -2,10 +2,10 @@
 // sub_1411a53a0: forwards to sub_1411a5950 on a1->[0x88], then tail-calls sub_1411b16e0 on a1+0x98.
 
 namespace {
-// Struct_1411a53a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1411a53a0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GHeapGranulator, field names from there)
 struct Struct_1411a53a0_a1 {
     unsigned char _pad_0[0x88];
-    char* unk88;  // 88
+    char* UsedSeg;  // 88
     unsigned char _pad_90[0x8];
     unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
 };
@@ -15,6 +15,6 @@ extern "C" void GHeapSegmentTree_Visit(char* a, char* b, char* c, unsigned d);  
 extern "C" void sub_1411b16e0(char* a, char* b, char* c);
 
 extern "C" void sub_1411a53a0(Struct_1411a53a0_a1* self, char* visitor, unsigned catSeg, unsigned catUnused) {
-    GHeapSegmentTree_Visit((char*)self, self->unk88, visitor, catSeg);
+    GHeapSegmentTree_Visit((char*)self, self->UsedSeg, visitor, catSeg);
     sub_1411b16e0((char*)&self->unk98, visitor, (char*)(size_t)catUnused);
 }

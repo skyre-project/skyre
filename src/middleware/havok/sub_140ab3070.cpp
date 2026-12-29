@@ -3,10 +3,10 @@
 #include <windows.h>
 
 namespace {
-// Struct_140ab3070_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140ab3070_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkStackTracer, field names from there)
 struct Struct_140ab3070_a1 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* impl;  // 10
 };
 static_assert(sizeof(Struct_140ab3070_a1) == 0x18, "Struct_140ab3070_a1 layout");
 }
@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140ab3070_rbx) == 0x28, "Struct_140ab3070_rbx layout
 extern "C" void sub_140ab3070(Struct_140ab3070_a1* a1);
 
 extern "C" void sub_140ab3070(Struct_140ab3070_a1* a1) {
-    Struct_140ab3070_rbx* rbx = (Struct_140ab3070_rbx*)a1->unk10;
+    Struct_140ab3070_rbx* rbx = (Struct_140ab3070_rbx*)a1->impl;
     if (rbx->unk20) {
         void* p = GetCurrentProcess();
         (((void (*)(void*))rbx->unk20))(p);

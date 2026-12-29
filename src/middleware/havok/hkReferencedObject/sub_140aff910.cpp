@@ -10,12 +10,13 @@ struct Struct_140aff910_base_el {
 
 namespace {
 // Struct_140aff910_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkbVariableBindingSet at the same offsets
 struct Struct_140aff910_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* bindings;                        // 10
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
-    int unk20;  // 20
+    int indexOfBindingToEnable;  // 20
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140aff910_a1) == 0x28, "Struct_140aff910_a1 layout");
@@ -24,7 +25,7 @@ extern "C" __int64 hkStringPtr_dtor(void* p);  // 140aa77d0
 
 extern "C" __int64 sub_140aff910(Struct_140aff910_a1* a1) {
     __int64 result;
-    char* base = (char*)a1->unk10;
+    char* base = (char*)a1->bindings;
     int v = a1->unk18 - 1;
     if (v >= 0) {
         __int64 idx = v;
@@ -37,6 +38,6 @@ extern "C" __int64 sub_140aff910(Struct_140aff910_a1* a1) {
         } while (v >= 0);
     }
     a1->unk18 = 0;
-    a1->unk20 = -1;
+    a1->indexOfBindingToEnable = -1;
     return result;
 }

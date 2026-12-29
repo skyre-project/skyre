@@ -74,13 +74,13 @@ static_assert(sizeof(Struct_140d10210_tbl) == 0x10, "Struct_140d10210_tbl layout
 }
 
 namespace {
-// Struct_140d10210_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d10210_p1: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be GASObject (confidence: medium), field names from there)
 struct Struct_140d10210_p1 {
     unsigned char _pad_0[0x30];
-    long long unk30;                    // 30
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    long long pProto;                    // 30
+    unsigned char Members[0x8];           // 38  src: SHAPE (embedded object: address only)
     unsigned char unk40[0x18];          // 40  src: SHAPE (embedded object: address only)
-    void* unk58;                        // 58
+    void* pWatchpoints;                        // 58
 };
 static_assert(sizeof(Struct_140d10210_p1) == 0x60, "Struct_140d10210_p1 layout");
 }
@@ -131,7 +131,7 @@ __forceinline It begin9(long long* slot) {
 }
 
 extern "C" void sub_140d10210(Struct_140d10210_p1* p1, GRefCountCollector_323* p2) {
-    It it = begin6((long long*)&p1->unk38);
+    It it = begin6((long long*)&p1->Members);
     for (;;) {
         Struct_140d10210_tbl* tbl;
         if (it.slot == 0 || (tbl = (Struct_140d10210_tbl*)*it.slot) == 0 || *(long long*)&tbl->unk08 < it.idx)
@@ -150,7 +150,7 @@ extern "C" void sub_140d10210(Struct_140d10210_p1* p1, GRefCountCollector_323* p
 
     GASFunctionRefBase_ForEachChild_GC_15c20((long long)&p1->unk40, (long long)p2);
 
-    long long* slot2 = (long long*)p1->unk58;
+    long long* slot2 = (long long*)p1->pWatchpoints;
     if (slot2) {  // swapfixA: retail skips the second table when the slot pointer at +0x58 is null
         It it2 = begin9(slot2);
         for (;;) {
@@ -172,7 +172,7 @@ extern "C" void sub_140d10210(Struct_140d10210_p1* p1, GRefCountCollector_323* p
         }
     }
 
-    Struct_140d10210_o* o = (Struct_140d10210_o*)p1->unk30;
+    Struct_140d10210_o* o = (Struct_140d10210_o*)p1->pProto;
     if (o != 0) {
         unsigned uVar3 = (int)o->unk10 + 1;
         o->unk10 = uVar3;

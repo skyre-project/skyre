@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14014fff0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14014fff0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is MagicItem, field names from there)
 struct Struct_14014fff0_a1 {
     char* unk00;                        // 00
     unsigned char _pad_8[0x28];
@@ -14,7 +14,7 @@ struct Struct_14014fff0_a1 {
     unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
     char* unk40;                        // 40
     unsigned char _pad_48[0x10];
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
+    unsigned char effects[0x10];          // 58  src: SHAPE (embedded object: address only)
     unsigned char unk68[0x8];           // 68  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14014fff0_a1) == 0x70, "Struct_14014fff0_a1 layout");
@@ -40,7 +40,7 @@ extern "C" char* sub_14014fff0(Struct_14014fff0_a1* a1)
     a1->unk00 = MagicItem_vftable;
     a1->unk30 = MagicItem_vftable_TESFullName;
     a1->unk40 = MagicItem_vftable_BGSKeywordForm;
-    BSTArrayHeapAllocator_ctor((char*)&a1->unk58);
+    BSTArrayHeapAllocator_ctor((char*)&a1->effects);
     BSTArrayBase_ctor((char*)&a1->unk68);
     self_->hostileCount = 0;
     *(long long*)&self_->avEffectSetting = 0;

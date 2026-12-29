@@ -6,10 +6,11 @@ struct Opaque_14063c660_base;
 
 namespace {
 // Struct_14063c660_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSTSmallArrayHeapAllocatorCore at the same offsets
 struct Struct_14063c660_rec {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* buffer;  // 08
 };
 static_assert(sizeof(Struct_14063c660_rec) == 0x10, "Struct_14063c660_rec layout");
 }
@@ -22,9 +23,9 @@ extern "C" void* sub_14063c660(Struct_14063c660_rec* rec /* src: GUESS (medium) 
     int* count = (int*)rec + 0x12;  // count lives at +0x48, 4-byte elements (src: GUESS (low))
     try {
         int flags = rec->unk00;  // sign bit selects inline vs. pointed-to storage  // src: GUESS (medium)
-        Opaque_14063c660_base* base = (Opaque_14063c660_base*)((flags >= 0) ? rec->unk08 : (void*)&rec->unk08);  // src: GUESS (medium)
+        Opaque_14063c660_base* base = (Opaque_14063c660_base*)((flags >= 0) ? rec->buffer : (void*)&rec->buffer);  // src: GUESS (medium)
         if (base) {
-            char* elem = (flags >= 0) ? (char*)rec->unk08 : (char*)&rec->unk08;  // src: GUESS (medium)
+            char* elem = (flags >= 0) ? (char*)rec->buffer : (char*)&rec->buffer;  // src: GUESS (medium)
             if (*count) {
                 unsigned long long remaining = (unsigned long long)(unsigned)*count;  // src: GUESS (medium)
                 do {

@@ -41,13 +41,13 @@ static_assert(sizeof(Struct_140dc35e0_v4) == 0xF8, "Struct_140dc35e0_v4 layout")
 }
 
 namespace {
-// Struct_140dc35e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140dc35e0_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASFnCall, field names from there)
 struct Struct_140dc35e0_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* Result;  // 08
     unsigned char _pad_10[0x20];
-    char* unk30;                        // 30
-    int unk38;                          // 38
+    char* Env;                        // 30
+    int NArgs;                          // 38
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140dc35e0_a1) == 0x40, "Struct_140dc35e0_a1 layout");
@@ -82,20 +82,20 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140dc35e0(Struct_140dc35e0_a1* fnCall /* src: GUESS (medium) */) {
     long long result;
-    GASValue* unk08 = (GASValue*)fnCall->unk08;
+    GASValue* unk08 = (GASValue*)fnCall->Result;
     if (unk08->T >= 5)
         GASValue_DropRefs(unk08);
     result = 0xBFF0000000000000ULL;
     unk08->T = 3;
     *(unsigned long long*)&unk08->unk08 = 0xBFF0000000000000ULL;
-    Struct_140dc35e0_v4* unk30 = (Struct_140dc35e0_v4*)fnCall->unk30;
+    Struct_140dc35e0_v4* unk30 = (Struct_140dc35e0_v4*)fnCall->Env;
     if (unk30) {
         char* v5 = (char*)unk30;
         unsigned int controllerIndex = 0;
-        if (unk30->unkF0->unk558 == 1 && fnCall->unk38 >= 1) {
+        if (unk30->unkF0->unk558 == 1 && fnCall->NArgs >= 1) {
             char* v7 = GASFnCall_Arg((char*)fnCall, 0);
             unsigned int indexValue = ((unsigned int (*)(char*, char*))GASValue_ToUInt32)(v7, (char*)unk30);
-            v5 = fnCall->unk30;
+            v5 = fnCall->Env;
             controllerIndex = indexValue;
         }
         result = ((long long (*)(char*))GASEnvironment_GetMovieRoot)(v5);
@@ -110,7 +110,7 @@ extern "C" long long sub_140dc35e0(Struct_140dc35e0_a1* fnCall /* src: GUESS (me
                 GRefCountNTSImpl_Release((char*)focusedCharacter);
                 if ((*(unsigned int (**)(void*))(focusedCharacter->unk00)->unk160)(focusedCharacter) == 4) {
                     long long x = (*(long long (**)(void*))(focusedCharacter->unk00)->unk2F8)(focusedCharacter);
-                    GASValue_SetNumber(fnCall->unk08, x);
+                    GASValue_SetNumber(fnCall->Result, x);
                 }
                 return GRefCountNTSImpl_Release((char*)focusedCharacter);
             } else {

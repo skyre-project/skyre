@@ -14,10 +14,10 @@ static_assert(sizeof(Struct_14044d210_self_2) == 0x8, "Struct_14044d210_self_2 l
 }
 
 namespace {
-// Struct_14044d210_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14044d210_self: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSTHashMap (confidence: medium), field names from there)
 struct Struct_14044d210_self {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int good;  // 0C
     unsigned char _pad_10[0x1808];
     void* unk1818;  // 1818
 };

@@ -12,17 +12,17 @@ static_assert(sizeof(Struct_14117dc80_unkC8) == 0x750, "Struct_14117dc80_unkC8 l
 }
 
 namespace {
-// Struct_14117dc80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14117dc80_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GMemoryHeapPT, field names from there)
 struct Struct_14117dc80_a1 {
     unsigned char _pad_0[0x98];
     unsigned char unk98[0x30];          // 98  src: SHAPE (embedded object: address only)
-    Struct_14117dc80_unkC8* unkC8;      // C8
+    Struct_14117dc80_unkC8* pEngine;      // C8
 };
 static_assert(sizeof(Struct_14117dc80_a1) == 0xD0, "Struct_14117dc80_a1 layout");
 }
 
 extern "C" void sub_14117dc80(Struct_14117dc80_a1* a1, __int64 a2) {
     EnterCriticalSection((LPCRITICAL_SECTION)&a1->unk98);
-    a1->unkC8->unk748 = a2;
+    a1->pEngine->unk748 = a2;
     LeaveCriticalSection((LPCRITICAL_SECTION)&a1->unk98);
 }

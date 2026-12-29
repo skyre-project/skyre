@@ -5,10 +5,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140b70af0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140b70af0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkpPairCollisionFilter, field names from there)
 struct Struct_140b70af0_a1 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char disabledPairs[0x8];  // 48  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140b70af0_a1) == 0x50, "Struct_140b70af0_a1 layout");
 }
@@ -35,7 +35,7 @@ extern "C" long long sub_140b70af0(Struct_140b70af0_a1* filter /* src: GUESS (me
         pair.hi = entityA;
     }
     __m128i v3 = _mm_load_si128((__m128i*)&pair);
-    void* self = &filter->unk48;
+    void* self = &filter->disabledPairs;
     long long result = hkMap_getWithDefault_pairKey(self, &pair, 0);
     if (result) {
         _mm_store_si128((__m128i*)&pair, v3);

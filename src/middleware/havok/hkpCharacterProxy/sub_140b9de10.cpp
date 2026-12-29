@@ -15,17 +15,17 @@ static_assert(sizeof(Struct_140b9de10_DAT_1420bce08) == 0x28, "Struct_140b9de10_
 }
 
 namespace {
-// Struct_140b9de10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140b9de10_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkpCharacterProxy, field names from there)
 struct Struct_140b9de10_a1 {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
+    char* manifold;                        // 20
     int unk28;                          // 28
     unsigned char _pad_2C[0x34];
-    unsigned char unk60[0x30];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x24];          // 90  src: SHAPE (embedded object: address only)
-    int unkB4;                          // B4
+    unsigned char velocity[0x30];          // 60  src: SHAPE (embedded object: address only)
+    unsigned char up[0x24];          // 90  src: SHAPE (embedded object: address only)
+    int userPlanes;                          // B4
     unsigned char unkB8[0x20];          // B8  src: SHAPE (embedded object: address only)
-    float unkD8;                        // D8
+    float maxSlopeCosine;                        // D8
     unsigned char _pad_DC[0x4];
 };
 static_assert(sizeof(Struct_140b9de10_a1) == 0xE0, "Struct_140b9de10_a1 layout");
@@ -146,7 +146,7 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* a1, __m128* a2, __m128* a3) {
         tlsProf->unk08 = (uint64_t)&profCur->unk10;
     }
 
-    int initCap1 = a1->unk28 + 10 + a1->unkB4;
+    int initCap1 = a1->unk28 + 10 + a1->userPlanes;
     ArrData arr1;
     arr1.data = nullptr;
     arr1.size = 0;
@@ -180,17 +180,17 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* a1, __m128* a2, __m128* a3) {
             int offset = i << 6;
             (*(void(__fastcall**)(char*, char*, char*, float))(*(uint64_t*)a1 + 0x20))(
                 (char*)a1,
-                a1->unk20 + offset,
+                a1->manifold + offset,
                 arr1.data + offset,
                 0.0f);
-            addMaxSlopePlane(a1->unkD8, (__m128*)&a1->unk90, i, (__int64*)&arr1);
+            addMaxSlopePlane(a1->maxSlopeCosine, (__m128*)&a1->up, i, (__int64*)&arr1);
             ++i;
         } while (i < a1->unk28);
         capFlags1 = arr1.capAndFlags;
         count0 = arr1.size;
     }
 
-    int extra = a1->unkB4;
+    int extra = a1->userPlanes;
     int cap1 = capFlags1 & 0x3FFFFFFFu;
     if (cap1 - count0 < extra) {
         int req = count0 + extra;
@@ -202,7 +202,7 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* a1, __m128* a2, __m128* a3) {
         }
     }
 
-    int initCap2 = count0 + a1->unkB4;
+    int initCap2 = count0 + a1->userPlanes;
     ArrData arr2;
     arr2.data = nullptr;
     arr2.initialCap = initCap2;
@@ -229,7 +229,7 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* a1, __m128* a2, __m128* a3) {
         arr2.data = nullptr;
     }
 
-    int total2 = count0 + a1->unkB4;
+    int total2 = count0 + a1->userPlanes;
     arr2.capAndFlags = initCap2 | 0x80000000;
     int cap2 = initCap2 & 0x3FFFFFFF;
     arr2.localMem = data2;
@@ -244,8 +244,8 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* a1, __m128* a2, __m128* a3) {
     SimInput simIn;
     SimOutput simOut;
     __m128 zero = _mm_setzero_ps();
-    __m128 sumPos = _mm_add_ps(*a2, *(__m128*)&a1->unk60);
-    __m128 row90 = *(__m128*)&a1->unk90;
+    __m128 sumPos = _mm_add_ps(*a2, *(__m128*)&a1->velocity);
+    __m128 row90 = *(__m128*)&a1->up;
     simIn.data1 = arr1.data;
     unsigned int numItems = a1->unk28;
     simOut.data2 = data2;
@@ -259,11 +259,11 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* a1, __m128* a2, __m128* a3) {
     simIn.f44 = 0x3C888889;
     simIn.v3 = row90;
 
-    hkpCharacterProxy_fireConstraintsProcessed((char*)a1, (__int64)&a1->unk20, (__int64)&simIn);
+    hkpCharacterProxy_fireConstraintsProcessed((char*)a1, (__int64)&a1->manifold, (__int64)&simIn);
     hkSimplexSolverSolve(&simIn.v0, &simOut.v0);
 
     int hitCount = 0;
-    __m128 diff = _mm_sub_ps(simOut.v1, *(__m128*)&a1->unk60);
+    __m128 diff = _mm_sub_ps(simOut.v1, *(__m128*)&a1->velocity);
     intptr_t loopCnt = (int)simIn.count;
     simOut.v1 = diff;
 

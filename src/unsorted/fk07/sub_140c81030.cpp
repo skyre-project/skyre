@@ -13,14 +13,14 @@ static_assert(sizeof(Struct_140c81030_m_shape) == 0x1C, "Struct_140c81030_m_shap
 }
 
 namespace {
-// Struct_140c81030_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140c81030_self: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be hkpBvAgent (confidence: medium), field names from there)
 struct Struct_140c81030_self {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* boundingVolumeAgent;                        // 18
+    void* childAgent;                        // 20
     unsigned char _pad_28[0x10];
     unsigned int unk38;                 // 38
     unsigned int unk3C;                 // 3C
@@ -55,8 +55,8 @@ extern "C" void* sub_140c81030(Struct_140c81030_self* self, const CdBody* bodyA,
     *(void**)self = vtbl_141a1a270;
     self->unk08 = 0x1FFFF;
     self->unk10 = contactMgr;
-    *(const CdBody**)&self->unk18 = getRootCollidable(bodyA);
-    *(const CdBody**)&self->unk20 = getRootCollidable(bodyB);
+    *(const CdBody**)&self->boundingVolumeAgent = getRootCollidable(bodyA);
+    *(const CdBody**)&self->childAgent = getRootCollidable(bodyB);
     self->unk38 = bodyA->m_shape->unk18;
     self->unk3C = bodyB->m_shape->unk18;
     return self;

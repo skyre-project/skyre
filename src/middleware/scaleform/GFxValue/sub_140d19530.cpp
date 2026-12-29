@@ -25,13 +25,13 @@ static_assert(sizeof(Struct_140d19530_unk30) == 0xF8, "Struct_140d19530_unk30 la
 }
 
 namespace {
-// Struct_140d19530_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d19530_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASFnCall, field names from there)
 struct Struct_140d19530_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* Result;  // 08
     unsigned char _pad_10[0x20];
-    long long unk30;                    // 30
-    int unk38;                          // 38
+    long long Env;                    // 30
+    int NArgs;                          // 38
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140d19530_a1) == 0x40, "Struct_140d19530_a1 layout");
@@ -65,12 +65,12 @@ extern "C" void GASValue_DropRefs(GASValue* self);
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 
 extern "C" void sub_140d19530(Struct_140d19530_a1* a1) {
-    unsigned char* res = (unsigned char*)a1->unk08;
+    unsigned char* res = (unsigned char*)a1->Result;
     GASValue_DropRefs((GASValue*)res);
     *res = 0;
 
-    if (a1->unk38 == 1) {
-        long long ctx = a1->unk30;
+    if (a1->NArgs == 1) {
+        long long ctx = a1->Env;
         char* arg0 = GASFnCall_Arg(a1, 0);
         Struct_140d19530_strObj* strObj = 0;
         GASValue_ToStringImpl(arg0, (long long*)&strObj, ctx, -1, 0);
@@ -110,11 +110,11 @@ extern "C" void sub_140d19530(Struct_140d19530_a1* a1) {
         GString_AppendString_fdd30(&buf, tmp, -1);
 
         unsigned long long raw = buf & ~3ULL;
-        long long mgr = ((Struct_140d19530_unkF0*)(((Struct_140d19530_unk30*)a1->unk30)->unkF0))->unk4F8;
+        long long mgr = ((Struct_140d19530_unkF0*)(((Struct_140d19530_unk30*)a1->Env)->unkF0))->unk4F8;
         GASStringNode* created = (GASStringNode*)GASStringManager_CreateStringNode_0a130(mgr, (char*)&((GString__DataDesc*)raw)->Data[0], *(unsigned long long*)raw & 0x7FFFFFFFFFFFFFFFULL);
         ++created->RefCount;
 
-        GASValue* dst = (GASValue*)a1->unk08;
+        GASValue* dst = (GASValue*)a1->Result;
         if (dst->T >= 5)
             GASValue_DropRefs(dst);
         dst->T = 5;

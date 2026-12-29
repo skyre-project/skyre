@@ -17,10 +17,10 @@ static_assert(sizeof(Struct_140ed2f90_self_2) == 0x50, "Struct_140ed2f90_self_2 
 }
 
 namespace {
-// Struct_140ed2f90_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140ed2f90_self: the part of an object this function uses; src: SHAPE (a view, the class is taken to be BSTEventSource (confidence: medium), field names from there)
 struct Struct_140ed2f90_self {
     unsigned char _pad_0[0x50];
-    char unk50;  // 50
+    char notifying;  // 50
 };
 static_assert(sizeof(Struct_140ed2f90_self) == 0x51, "Struct_140ed2f90_self layout");
 }
@@ -82,7 +82,7 @@ extern "C" void sub_140ed2f90(Struct_140ed2f90_self* self, Opaque_140ed2f90_list
     if (!listener) return;
     LockGuard guard((char*)((Struct_140ed2f90_self_2*)self)->unk48);  // src: GUESS (low)
     Arr* target;  // src: GUESS (medium) (active or pending-add list)
-    if (self->unk50) {
+    if (self->notifying) {
         target = (Arr*)((Struct_140ed2f90_self_2*)self)->unk18;
         if (Find(target, listener) != 0xFFFFFFFFu) goto skip;
     } else {

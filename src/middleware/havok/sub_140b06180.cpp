@@ -24,28 +24,28 @@ struct Struct_140b06180_pOut_b {
 }
 
 namespace {
-// Struct_140b06180_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140b06180_self: the part of an object this function uses; src: SHAPE (a view, the class is hkbCharacterControllerModifier, field names from there)
 struct Struct_140b06180_self {
     unsigned char _pad_0[0x50];
     unsigned int unk50;                 // 50
     unsigned int unk54;                 // 54
     unsigned int unk58;                 // 58
     unsigned int unk5C;                 // 5C
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
-    unsigned int unk68;                 // 68
-    unsigned int unk6C;                 // 6C
-    unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk80;                // 80
-    unsigned char unk81;                // 81
-    unsigned char unk82;                // 82
-    unsigned char unk83;                // 83
-    unsigned char unk84;                // 84
-    unsigned char unk85;                // 85
+    unsigned int controlData_verticalGain;                 // 60
+    unsigned int controlData_horizontalCatchUpGain;                 // 64
+    unsigned int controlData_maxVerticalSeparation;                 // 68
+    unsigned int controlData_maxHorizontalSeparation;                 // 6C
+    unsigned char initialVelocity[0x10];          // 70  src: SHAPE (embedded object: address only)
+    unsigned char initialVelocityCoordinates;                // 80
+    unsigned char motionMode;                // 81
+    unsigned char forceDownwardMomentum;                // 82
+    unsigned char applyGravity;                // 83
+    unsigned char setInitialVelocity;                // 84
+    unsigned char isTouchingGround;                // 85
     unsigned char _pad_86[0xA];
-    unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
-    float unkA0;                        // A0
-    unsigned char unkA4;                // A4
+    unsigned char gravity[0x10];          // 90  src: SHAPE (embedded object: address only)
+    float timestep;                        // A0
+    unsigned char isInitialVelocityAdded;                // A4
     unsigned char _pad_A5[0x3];
 };
 static_assert(sizeof(Struct_140b06180_self) == 0xA8, "Struct_140b06180_self layout");
@@ -191,29 +191,29 @@ extern "C" void sub_140b06180(Struct_140b06180_self* self, void** context /* nam
         if (out->unk04 > 12) {
             __m128 zero = _mm_setzero_ps();
             *(__m128*)&self->unk50 = zero;
-            if (self->unkA0 > 0.0f) {
+            if (self->timestep > 0.0f) {
                 void* cc = ((Struct_140b06180_context*)(*context))->unk38;
-                self->unk85 = (*(uint8_t(__fastcall**)(void*))(*(uintptr_t*)cc + 0x40))(cc);
+                self->isTouchingGround = (*(uint8_t(__fastcall**)(void*))(*(uintptr_t*)cc + 0x40))(cc);
                 __m128* velPtr = (*(__m128 * (__fastcall**)(void*))(*(uintptr_t*)cc + 0x38))(cc);
 
-                if (self->unk81 == 1) {
-                    uint8_t f84 = self->unk84;
-                    bool doImpulse = (f84 != 0 && self->unkA4 == 0);
-                    bool doAddVel = (f84 == 0 || self->unkA4 != 0);
+                if (self->motionMode == 1) {
+                    uint8_t f84 = self->setInitialVelocity;
+                    bool doImpulse = (f84 != 0 && self->isInitialVelocityAdded == 0);
+                    bool doAddVel = (f84 == 0 || self->isInitialVelocityAdded != 0);
 
                     if (doImpulse) {
                         __m128 imp;
-                        if (self->unk80 != 0) {
-                            __m128 v = *(__m128*)self->unk70;
+                        if (self->initialVelocityCoordinates != 0) {
+                            __m128 v = *(__m128*)self->initialVelocity;
                             Struct_140b06180_pOut* pOut = (Struct_140b06180_pOut*)*inOut;
                             intptr_t off = pOut->unk14;
                             __m128 q = *(__m128*)&((Struct_140b06180_pOut_b*)((char*)pOut + off))->unk10[0];
                             imp = RotateDir(q, v);
                         } else {
-                            imp = *(__m128*)self->unk70;
+                            imp = *(__m128*)self->initialVelocity;
                         }
                         *(__m128*)&self->unk50 = _mm_add_ps(*(__m128*)&self->unk50, imp);
-                        self->unkA4 = 1;
+                        self->isInitialVelocityAdded = 1;
                     }
                     if (doAddVel) {
                         *(__m128*)&self->unk50 = _mm_add_ps(*(__m128*)&self->unk50, *velPtr);
@@ -234,10 +234,10 @@ extern "C" void sub_140b06180(Struct_140b06180_self* self, void** context /* nam
                     __m128 diff = _mm_add_ps(rot1, _mm_xor_ps(rot0, kMask_AllS));
                     __m128 rot2 = RotateInvDir(q1, diff);
 
-                    __m128 invDt = _mm_set_ss(kFloat_1_copy10 / self->unkA0);
+                    __m128 invDt = _mm_set_ss(kFloat_1_copy10 / self->timestep);
                     *(__m128*)&self->unk50 = _mm_mul_ps(rot2, _mm_shuffle_ps(invDt, invDt, 0x00));
 
-                    if (self->unk82 != 0) {
+                    if (self->forceDownwardMomentum != 0) {
                         __m128* upPtr = hkbContext_getWorldUpWS(context);
                         __m128 up = *upPtr;
                         __m128 vp = _mm_mul_ps(*velPtr, up);
@@ -266,12 +266,12 @@ extern "C" void sub_140b06180(Struct_140b06180_self* self, void** context /* nam
                     }
                 }
 
-                if (self->unk85 == 0 && self->unk83 != 0) {
-                    __m128 dt = _mm_set_ss(self->unkA0);
+                if (self->isTouchingGround == 0 && self->applyGravity != 0) {
+                    __m128 dt = _mm_set_ss(self->timestep);
                     dt = _mm_shuffle_ps(dt, dt, 0x00);
-                    *(__m128*)&self->unk50 = _mm_add_ps(_mm_mul_ps(dt, *(__m128*)self->unk90), *(__m128*)&self->unk50);
+                    *(__m128*)&self->unk50 = _mm_add_ps(_mm_mul_ps(dt, *(__m128*)self->gravity), *(__m128*)&self->unk50);
                 }
-                *(uint32_t*)&self->unkA0 = 0;
+                *(uint32_t*)&self->timestep = 0;
             }
 
             Struct_140b06180_pOut* pOut = (Struct_140b06180_pOut*)*inOut;
@@ -281,10 +281,10 @@ extern "C" void sub_140b06180(Struct_140b06180_self* self, void** context /* nam
                 dst[1] = self->unk54;
                 dst[2] = self->unk58;
                 dst[3] = self->unk5C;
-                dst[4] = self->unk60;
-                dst[5] = self->unk64;
-                dst[6] = self->unk68;
-                dst[7] = self->unk6C;
+                dst[4] = self->controlData_verticalGain;
+                dst[5] = self->controlData_horizontalCatchUpGain;
+                dst[6] = self->controlData_maxVerticalSeparation;
+                dst[7] = self->controlData_maxHorizontalSeparation;
                 pOut->unkD8 = 0x3F800000;
             }
         }

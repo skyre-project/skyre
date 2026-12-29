@@ -5,13 +5,13 @@
 #include "skd_ints.h"
 
 namespace {
-// Struct_1406c24d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1406c24d0_self: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSTScatterTable (confidence: medium), field names from there)
 struct Struct_1406c24d0_self {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int capacity;                 // 0C
+    unsigned int free;                 // 10
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* sentinel;  // 18
     unsigned char _pad_20[0x180];
     void* unk1A0;  // 1A0
 };
@@ -37,7 +37,7 @@ extern "C" bool sub_1406c24d0(Struct_1406c24d0_self* self /* src: GUESS (medium)
     Entry* table = (Entry*)self->unk1A0;  // src: GUESS (medium)
     bool found = false;  // src: GUESS (high)
     if (table) {
-        Entry* cur = &table[hash & (self->unk0C - 1)];  // src: GUESS (medium)
+        Entry* cur = &table[hash & (self->capacity - 1)];  // src: GUESS (medium)
         if (cur->next != nullptr) {
             Entry* prev = nullptr;  // src: GUESS (medium)
             unsigned key = *keyPtr;  // src: GUESS (medium)
@@ -48,9 +48,9 @@ extern "C" bool sub_1406c24d0(Struct_1406c24d0_self* self /* src: GUESS (medium)
                     found = true;
                     Entry* next = cur->next;  // src: GUESS (medium)
                     // unlink cur; if the successor is the sentinel, just splice it out
-                    if (next == (Entry*)self->unk18) {
+                    if (next == (Entry*)self->sentinel) {
                         if (prev)
-                            prev->next = (Entry*)self->unk18;
+                            prev->next = (Entry*)self->sentinel;
                         cur->next = nullptr;
                     } else {
                         // move the successor's entry into cur's slot so the chain stays compact
@@ -58,12 +58,12 @@ extern "C" bool sub_1406c24d0(Struct_1406c24d0_self* self /* src: GUESS (medium)
                         memcpy_s(cur, sizeof(Entry), next, sizeof(Entry));
                         next->next = nullptr;
                     }
-                    ++self->unk10;  // src: GUESS (medium)
+                    ++self->free;  // src: GUESS (medium)
                 } else {
                     prev = cur;
                     cur = cur->next;
                 }
-            } while (!found && cur != (Entry*)self->unk18);
+            } while (!found && cur != (Entry*)self->sentinel);
         }
     }
     return found;

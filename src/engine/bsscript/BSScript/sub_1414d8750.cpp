@@ -7,12 +7,12 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1414d8750_stream: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1414d8750_stream: a record only this function uses, as far as it is known; src: SHAPE (the class is BSScript::UnlinkedTypes::InstructionStream, field names from there)
 struct Struct_1414d8750_stream {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int numInstructions;  // 08
     unsigned char _pad_C[0x1C];
-    void* unk28;  // 28
+    void* currentInstruction;  // 28
 };
 static_assert(sizeof(Struct_1414d8750_stream) == 0x30, "Struct_1414d8750_stream layout");
 }
@@ -111,7 +111,7 @@ extern "C" bool sub_1414d8750(Struct_1414d8750_stream* stream, CompiledScriptStr
     TagScope tag;
     bool ok = true;
     unsigned idx = 0;
-    if (stream->unk08) {
+    if (stream->numInstructions) {
         while (1) {
             if (!ok) break;
             unsigned char op = 0;
@@ -154,8 +154,8 @@ extern "C" bool sub_1414d8750(Struct_1414d8750_stream* stream, CompiledScriptStr
                     BSTArrayHeapAllocator_ctor(cur.pendA);
                     BSTArrayBase_ctor(cur.pendB);
                     CursorGuard guard = {&cur};
-                    cur.slot = (char*)stream->unk28;
-                    *(unsigned long long*)&stream->unk28 += 0xC;
+                    cur.slot = (char*)stream->currentInstruction;
+                    *(unsigned long long*)&stream->currentInstruction += 0xC;
                     do {
                         if (arg >= (unsigned)nsig) break;
                         Val v;
@@ -280,7 +280,7 @@ extern "C" bool sub_1414d8750(Struct_1414d8750_stream* stream, CompiledScriptStr
             }
         next:
             ++idx;
-            if (idx >= stream->unk08) break;
+            if (idx >= stream->numInstructions) break;
         }
     }
     return ok;

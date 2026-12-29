@@ -16,10 +16,10 @@ static_assert(sizeof(Struct_140ecd110_self_2) == 0x50, "Struct_140ecd110_self_2 
 }
 
 namespace {
-// Struct_140ecd110_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140ecd110_self: the part of an object this function uses; src: SHAPE (a view, the class is taken to be BSTEventSource (confidence: medium), field names from there)
 struct Struct_140ecd110_self {
     unsigned char _pad_0[0x50];
-    char unk50;  // 50
+    char notifying;  // 50
 };
 static_assert(sizeof(Struct_140ecd110_self) == 0x51, "Struct_140ecd110_self layout");
 }
@@ -78,7 +78,7 @@ extern "C" void sub_140ecd110(Struct_140ecd110_self* self, BSTEventSink* p /* sr
     if (!p) return;
     BSTEventSink* sinkRef = p;  // src: GUESS (medium) -- stack copy of p, passed by address to sub_140eca890
     LockGuard g((char*)((Struct_140ecd110_self_2*)self)->unk48);  // src: GUESS (high) -- RAII guard over the lock at +0x48
-    if (self->unk50) {
+    if (self->notifying) {
         Arr* q = (Arr*)((Struct_140ecd110_self_2*)self)->unk30;  // src: GUESS (medium) -- pending-remove list
         if (Find(q, p) == 0xFFFFFFFFu) BSTArray_Push_ca890(q, &sinkRef);
     } else {

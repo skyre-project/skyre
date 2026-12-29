@@ -69,13 +69,14 @@ static_assert(sizeof(Struct_140f7e1e0_newNode) == 0x18, "Struct_140f7e1e0_newNod
 struct MemoryManager;
 namespace {
 // Struct_140f7e1e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of NiTStringTemplateMap at the same offsets
 struct Struct_140f7e1e0_self {
     Struct_140f7e1e0_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    long long unk10;                    // 10
-    int unk18;                          // 18
+    long long ppkHashTable;                    // 10
+    int allocator;                          // 18
     unsigned char _pad_1C[0x4];
-    char unk20;  // 20
+    char _copy;  // 20
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_140f7e1e0_self) == 0x28, "Struct_140f7e1e0_self layout");
@@ -87,7 +88,7 @@ extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_140f7e1e0(Struct_140f7e1e0_self* self /* src: GUESS (medium) */, Opaque_140f7dc10_inner* key /* src: GUESS (medium) */, Struct_140f7e1e0_valueRef* valueRef /* src: GUESS (medium) */) {
     long long bucketOffset = 8LL * (long long)(*(unsigned (**)(char*))(self->unk00)->unk08)((char*)self);  // src: GUESS (low)
-    Struct_140f7e1e0_newNode* node = (Struct_140f7e1e0_newNode*)*(char***)(self->unk10 + bucketOffset);  // src: GUESS (low)
+    Struct_140f7e1e0_newNode* node = (Struct_140f7e1e0_newNode*)*(char***)(self->ppkHashTable + bucketOffset);  // src: GUESS (low)
     long long returnValue = 0;  // src: GUESS (low)
     if (node) {
         while (!(*(unsigned char (**)(char*, void*, char*))(self->unk00)->unk10)((char*)self, key, (char*)node->unk08)) {
@@ -95,7 +96,7 @@ extern "C" long long sub_140f7e1e0(Struct_140f7e1e0_self* self /* src: GUESS (me
             if (!node)
                 goto LABEL_4;
         }
-        if (!self->unk20)
+        if (!self->_copy)
             node->unk08 = key;
         Struct_140f7e1e0_oldValue* oldValue = (Struct_140f7e1e0_oldValue*)node->unk10;  // src: GUESS (medium)
         Struct_140f7e1e0_newValue* newValue = (Struct_140f7e1e0_newValue*)valueRef->unk00;  // src: GUESS (medium)
@@ -132,10 +133,10 @@ extern "C" long long sub_140f7e1e0(Struct_140f7e1e0_self* self /* src: GUESS (me
             _InterlockedIncrement((volatile long*)&refVal->unk08);
         refHolder = (char*)refVal;
         (*(void (**)(char*, char**, void*, char**))(self->unk00)->unk18)((char*)self, (char**)newNode, key, &refHolder);
-        newNode->unk00 = *(char**)(self->unk10 + bucketOffset);
-        returnValue = self->unk10;
+        newNode->unk00 = *(char**)(self->ppkHashTable + bucketOffset);
+        returnValue = self->ppkHashTable;
         *(char**)(returnValue + bucketOffset) = (char*)newNode;
-        ++self->unk18;
+        ++self->allocator;
         char* value = (char*)valueRef->unk00;  // src: GUESS (medium)
         if (value) {
             if (_InterlockedExchangeAdd((volatile long*)(value + 8), -1) == 1)

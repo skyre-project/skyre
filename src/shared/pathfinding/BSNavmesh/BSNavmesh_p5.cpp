@@ -543,11 +543,11 @@ struct TagScope_1411e5ef0 {
 }
 extern "C" char DAT_1417e16e8[];
 namespace {
-// Struct_1411e71f0_gridData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1411e71f0_gridData: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSNavmeshGrid, field names from there)
 struct Struct_1411e71f0_gridData {
-    int unk00;                          // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    int gridSize;                          // 00
+    float columnSectionLen;                        // 04
+    float rowSectionLen;                        // 08
     float unk0C;                        // 0C
     float unk10;                        // 10
 };
@@ -1634,9 +1634,9 @@ unsigned BSNavmesh::GetGridIndicesForTriangle(uint16_t triIdx /* src: GUESS (med
     Struct_1411e71f0_gridData* gridData = (Struct_1411e71f0_gridData*)&self->meshGrid;  // src: GUESS (medium)
 
     float gridMinX = gridData->unk0C;  // src: GUESS (medium)
-    float invCellX = 1.0f / gridData->unk04;  // src: GUESS (medium)
-    float invCellY = 1.0f / gridData->unk08;  // src: GUESS (medium)
-    int maxCell = gridData->unk00 - 1;  // src: GUESS (medium)
+    float invCellX = 1.0f / gridData->columnSectionLen;  // src: GUESS (medium)
+    float invCellY = 1.0f / gridData->rowSectionLen;  // src: GUESS (medium)
+    int maxCell = gridData->gridSize - 1;  // src: GUESS (medium)
 
     size_t firstIndex = triIndices[0];  // src: GUESS (medium)
     float firstY = (vertices[firstIndex * 3 + 1] - gridData->unk10) * invCellY;  // src: GUESS (low)
@@ -1674,8 +1674,8 @@ unsigned BSNavmesh::GetGridIndicesForTriangle(uint16_t triIdx /* src: GUESS (med
             unsigned x = minXCell;  // src: GUESS (medium)
             if (minXCell < endX) {
                 do {
-                    if (BSNavmeshGrid_IsTriangleInGridCell(gridData, triIdx, y * (unsigned int)gridData->unk00 + x)) {
-                        unsigned cellIdx = (unsigned int)gridData->unk00 * y + x;  // src: GUESS (medium)
+                    if (BSNavmeshGrid_IsTriangleInGridCell(gridData, triIdx, y * (unsigned int)gridData->gridSize + x)) {
+                        unsigned cellIdx = (unsigned int)gridData->gridSize * y + x;  // src: GUESS (medium)
                         unsigned idx;  // src: GUESS (medium)
                         {
                             ScrapAllocFunctor_1411e71f0 func(((char*)scrap));

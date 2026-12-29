@@ -93,11 +93,12 @@ static_assert(sizeof(Struct_140d42f50_ch) == 0xA0, "Struct_140d42f50_ch layout")
 
 namespace {
 // Struct_140d42f50_root: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxMovieRoot at the same offsets
 struct Struct_140d42f50_root {
     Struct_140d42f50_unk00* unk00;  // 00
     unsigned char _pad_8[0x25E0];
-    void* unk25E8;                      // 25E8
-    unsigned long long unk25F0;         // 25F0
+    void* TopmostLevelCharacters;                      // 25E8
+    unsigned long long TopmostLevelCharacters_Size;         // 25F0
 };
 static_assert(sizeof(Struct_140d42f50_root) == 0x25F8, "Struct_140d42f50_root layout");
 }
@@ -139,7 +140,7 @@ extern "C" void sub_140d42f50(Struct_140d42f50_root* root, Struct_140d42f50_ch* 
         return;
 
     unsigned long long idx = 0;
-    if (root->unk25F0 != 0) {
+    if (root->TopmostLevelCharacters_Size != 0) {
         GArr a;
         a.data = nullptr;
         a.size = 0;
@@ -157,11 +158,11 @@ extern "C" void sub_140d42f50(Struct_140d42f50_root* root, Struct_140d42f50_ch* 
             lastA = (Struct_140d42f50_lastA*)c;
         }
 
-        unsigned long long count = root->unk25F0;
+        unsigned long long count = root->TopmostLevelCharacters_Size;
         bool insert = true;
         if (count != 0) {
             for (;;) {
-                char* entry = ((char**)root->unk25E8)[idx];
+                char* entry = ((char**)root->TopmostLevelCharacters)[idx];
                 if (entry == (char*)ch) {
                     insert = false;
                     break;
@@ -212,13 +213,13 @@ extern "C" void sub_140d42f50(Struct_140d42f50_root* root, Struct_140d42f50_ch* 
     }
 
     if (ch) ++ch->unk08;
-    GArrayDataBase_GFxASCharacter_ResizeNoConstruct(&root->unk25E8, root->unk25F0 + 1);
-    unsigned long long size = root->unk25F0;
+    GArrayDataBase_GFxASCharacter_ResizeNoConstruct(&root->TopmostLevelCharacters, root->TopmostLevelCharacters_Size + 1);
+    unsigned long long size = root->TopmostLevelCharacters_Size;
     if (idx < size - 1) {
-        char** d = (char**)root->unk25E8;
+        char** d = (char**)root->TopmostLevelCharacters;
         memmove(d + idx + 1, d + idx, (size - idx) * 8 - 8);
     }
-    char** slot = (char**)root->unk25E8 + idx;
+    char** slot = (char**)root->TopmostLevelCharacters + idx;
     if (ch) ++ch->unk08;
     *slot = (char*)ch;
     if (ch) GRefCountNTSImpl_Release(ch);

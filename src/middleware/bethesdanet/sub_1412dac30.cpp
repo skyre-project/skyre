@@ -2,10 +2,10 @@
 // Moves the record at *a3 (obj ptr + cleanup fn) into a dispatcher; returns a1.
 
 namespace {
-// Struct_1412dac30_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1412dac30_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of AsyncOperationProxy, field names from there)
 struct Struct_1412dac30_a1 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long operation;  // 08
 };
 static_assert(sizeof(Struct_1412dac30_a1) == 0x10, "Struct_1412dac30_a1 layout");
 }
@@ -26,7 +26,7 @@ struct Rec {
 extern "C" long long sub_1412dac30(Struct_1412dac30_a1* self /* src: GUESS (medium) */, long long a2, long long* a3) {
     bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(self, a2);
     *(long long*)(*a3 + 0x90) = a2;
-    *(long long*)(*a3 + 0x78) = self->unk08;
+    *(long long*)(*a3 + 0x78) = self->operation;
     Rec r;
     r.obj = *a3;
     r.fn = (void (*)(long long))a3[1];

@@ -9,10 +9,10 @@ struct Struct_1403c9b90_nextNode;
 }
 
 namespace {
-// Struct_1403c9b90_map: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1403c9b90_map: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSTHashMap (confidence: medium), field names from there)
 struct Struct_1403c9b90_map {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
+    int capacity;                          // 04
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
     Struct_1403c9b90_nextNode* unk10;  // 10
@@ -44,7 +44,7 @@ extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 extern "C" unsigned char sub_1403c9b90(Struct_1403c9b90_map* map /* src: GUESS (medium) */, char* buckets /* src: GUESS (medium) */, int hash /* src: GUESS (medium) */, s64* key /* src: GUESS (medium) */, void*** outPtr /* src: GUESS (medium) */) {
     unsigned char found = 0;  // src: GUESS (medium)
     if (buckets) {
-        Struct_1403c9b90_nextNode* node = &((Struct_1403c9b90_nextNode*)buckets)[(unsigned int)(hash & (unsigned int)(map->unk04 - 1))];  // src: GUESS (medium)
+        Struct_1403c9b90_nextNode* node = &((Struct_1403c9b90_nextNode*)buckets)[(unsigned int)(hash & (unsigned int)(map->capacity - 1))];  // src: GUESS (medium)
         if (node->unk10) {
             Struct_1403c9b90_nextNode* prev = 0;  // src: GUESS (medium)
             while (node->unk00 != *key) {

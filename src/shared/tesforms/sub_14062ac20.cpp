@@ -17,10 +17,10 @@ struct Opaque_14062ac20_form;
 struct Opaque_14062ac20_inserted;
 
 namespace {
-// Struct_14062ac20_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14062ac20_entry: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSSaveDataSystemUtility::Entry, field names from there)
 struct Struct_14062ac20_entry {
     unsigned char _pad_0[0x189];
-    unsigned char unk189;  // 189
+    unsigned char modded;  // 189
     unsigned char _pad_18A[0x6];
 };
 static_assert(sizeof(Struct_14062ac20_entry) == 0x190, "Struct_14062ac20_entry layout");
@@ -128,7 +128,7 @@ extern "C" long long sub_14062ac20(Opaque_14062ac20_form* form /* src: GUESS (lo
                 name = str_Empty_19;
             BSFixedString_ctor_b0f90((char**)nameStr, name);
             key.d[0] = BSSaveDataSystemUtility_Entry_GetCharacterID((char*)entry);
-            key.d[1] = entry->unk189 != 0;
+            key.d[1] = entry->modded != 0;
             if (key.d[0] && (unsigned)BSFixedString_length((char* const*)nameStr)) {
                 Struct_14062ac20_owner* owner = (Struct_14062ac20_owner*)outTable->unk00;  // src: GUESS (medium)
                 BSCRC32_CRC_8Bytes(&hash, key.q);

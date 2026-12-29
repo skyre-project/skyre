@@ -51,14 +51,15 @@ static_assert(offsetof(Struct_141415180_request, result) == 0x23028, "result");
 static_assert(sizeof(Struct_141415180_request) == 0x23038, "Struct_141415180_request layout");
 
 // Struct_141415180_response: the HTTP response; src: SHAPE (unk<offset>)
+// field names: those of HttpResponse at the same offsets
 struct Struct_141415180_response {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C  // src: GUESS (confidence: medium) (core status)
-    int unk10;                          // 10  // src: GUESS (confidence: medium) (core code)
+    int status;                          // 0C  // src: GUESS (confidence: medium) (core status)
+    int code;                          // 10  // src: GUESS (confidence: medium) (core code)
     unsigned char _pad_14[0x1E30 - 0x14];
-    unsigned long long unk1E30;  // 1E30
+    unsigned long long context;  // 1E30
 };
-static_assert(offsetof(Struct_141415180_response, unk1E30) == 0x1E30, "unk1E30");
+static_assert(offsetof(Struct_141415180_response, context) == 0x1E30, "unk1E30");
 
 // Struct_141415180_out: the handed-out result pointer and the function that deletes it; src: SHAPE
 struct Struct_141415180_out {
@@ -112,7 +113,7 @@ extern "C" Struct_141415180_out* sub_141415180(Struct_141415180_request* self /*
     // retail keeps the member value in the stack slot that first held the out pointer
     const void* platform = out;
     sub_141415500(self, response);
-    const long long code = bnet_ResultFromCoreError(response->unk0C, response->unk10, response->unk1E30);
+    const long long code = bnet_ResultFromCoreError(response->status, response->code, response->context);
 
     if (bnet_HttpResponse_HasError(response)) {
         self->result->code = code;

@@ -5,13 +5,14 @@
 
 namespace {
 // Struct_14117d6a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GMemoryHeapPT at the same offsets
 struct Struct_14117d6a0_a1 {
     unsigned char _pad_0[0x38];
     unsigned int unk38;  // 38
     unsigned char _pad_3C[0x54];
     void* unk90;  // 90
     unsigned char _pad_98[0x30];
-    long long unkC8;  // C8
+    long long pEngine;  // C8
 };
 static_assert(sizeof(Struct_14117d6a0_a1) == 0xD0, "Struct_14117d6a0_a1 layout");
 }
@@ -23,7 +24,7 @@ extern "C" __int64 sub_14117d6a0(Struct_14117d6a0_a1* self) {
     EnterCriticalSection(cs);
     __int64 usedSpace = 0;
     if ((self->unk38 & 0x1000) == 0)
-        usedSpace = Scaleform_HeapPT_AllocEngine_GetUsedSpace(self->unkC8);
+        usedSpace = Scaleform_HeapPT_AllocEngine_GetUsedSpace(self->pEngine);
     __int64* unk90 = (long long*)self->unk90;
     char* c = (char*)((__int64)self + 0x88);
     __int64* listEnd = (__int64*)(c - 8);

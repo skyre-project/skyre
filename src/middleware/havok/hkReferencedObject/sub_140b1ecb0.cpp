@@ -54,11 +54,11 @@ static_assert(sizeof(Struct_140b1ecb0_puVar10) == 0x10, "Struct_140b1ecb0_puVar1
 }
 
 namespace {
-// Struct_140b1ecb0_l12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140b1ecb0_l12: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkReferencedObject, field names from there)
 struct Struct_140b1ecb0_l12 {
     unsigned char _pad_0[0x8];
-    short unk08;                        // 08
-    short unk0A;                        // 0A
+    short memSizeAndFlags;                        // 08
+    short referenceCount;                        // 0A
 };
 static_assert(sizeof(Struct_140b1ecb0_l12) == 0xC, "Struct_140b1ecb0_l12 layout");
 }
@@ -171,8 +171,8 @@ extern "C" void sub_140b1ecb0(Struct_140b1ecb0_s* s, Struct_140aff450* o, unsign
                 unsigned u8 = hkClass_getObjectSize(u13);
                 Struct_140b1ecb0_l12* l12 = (Struct_140b1ecb0_l12*)HkA(u8);
                 hkString_memSet((long long)l12, 0, u8);
-                l12->unk08 = u8;
-                l12->unk0A = 1;
+                l12->memSizeAndFlags = u8;
+                l12->referenceCount = 1;
                 long long* p1 = hkSingleton_hkTypeInfoRegistry_s_instance;
                 long long l9 = *hkSingleton_hkTypeInfoRegistry_s_instance;
                 u13 = hkClass_getName(u13);

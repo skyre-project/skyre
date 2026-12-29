@@ -41,10 +41,10 @@ static_assert(sizeof(Struct_14099a810_elem) == 0x18, "Struct_14099a810_elem layo
 }
 
 namespace {
-// Struct_14099a810_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14099a810_v5: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of TESQuestTarget, field names from there)
 struct Struct_14099a810_v5 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char teleportPath[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14099a810_v5) == 0x20, "Struct_14099a810_v5 layout");
 }
@@ -183,7 +183,7 @@ extern "C" __int64 sub_14099a810(Struct_14099a810_a1* a1, Struct_14099a810_a2* a
                     if (*pStr)
                         str = *pStr;
 
-                    char* v11 = (char*)&v5->unk18;
+                    char* v11 = (char*)&v5->teleportPath;
                     int v12 = a2->unk18;
                     unsigned int tempOut;
                     unsigned int* v13 = TESQuestTarget_GetTargetRef((char*)v5, &tempOut, 1, a2->unk10);

@@ -9,6 +9,7 @@
 
 namespace {
 // The modifier fields this function uses; src: SHAPE (class not known)
+// field names: those of hkbComputeRotationToTargetModifier at the same offsets
 struct Struct_140b274d0_modifier {
     unsigned char _pad_0[0x50];
     __m128 unk50;                       // 50  output rotation
@@ -17,7 +18,7 @@ struct Struct_140b274d0_modifier {
     __m128 unk80;                       // 80  current rotation
     __m128 unk90;                       // 90  up axis; also the fallback turn
     __m128 unkA0;                       // A0  second direction
-    unsigned char unkB0;                // B0  nonzero: store the turn alone
+    unsigned char resultIsDelta;                // B0  nonzero: store the turn alone
 };
 static_assert(offsetof(Struct_140b274d0_modifier, unk50) == 0x50, "unk50 offset");
 static_assert(offsetof(Struct_140b274d0_modifier, unk60) == 0x60, "unk60 offset");
@@ -25,7 +26,7 @@ static_assert(offsetof(Struct_140b274d0_modifier, unk70) == 0x70, "unk70 offset"
 static_assert(offsetof(Struct_140b274d0_modifier, unk80) == 0x80, "unk80 offset");
 static_assert(offsetof(Struct_140b274d0_modifier, unk90) == 0x90, "unk90 offset");
 static_assert(offsetof(Struct_140b274d0_modifier, unkA0) == 0xA0, "unkA0 offset");
-static_assert(offsetof(Struct_140b274d0_modifier, unkB0) == 0xB0, "unkB0 offset");
+static_assert(offsetof(Struct_140b274d0_modifier, resultIsDelta) == 0xB0, "unkB0 offset");
 }
 
 // Constant vector used in the rotation of the first direction; src: GUESS (confidence: low) (address name; contents read as floats)
@@ -125,7 +126,7 @@ extern "C" unsigned char* sub_140b274d0(Struct_140b274d0_modifier* self /* src: 
         turn = shortest;
     }
 
-    if (self->unkB0) {
+    if (self->resultIsDelta) {
         self->unk50 = turn;
     } else {
         self->unk50 = ComposeRotation(turn, self->unk80);
