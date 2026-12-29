@@ -11,7 +11,7 @@ extern "C" char DAT_1418ef390[];
 extern "C" char DAT_141a3c948[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" char* GFxShapeWithStyles_ctor(char* p, unsigned int n);  // 140e249e0
+extern "C" char* GFxShapeWithStyles_ctor_249e0(char* p, unsigned int n);  // 140e249e0
 extern "C" char* sub_140e247a0(char* a);
 extern "C" GFxFillStyle* GFxFillStyle_ctor_037f0(char* self);  // 140e037f0
 extern "C" char* sub_140e03a20(char* a);
@@ -22,7 +22,7 @@ extern "C" GFxDrawingContext* sub_140e06900(GFxDrawingContext* self) {
     *(void**)self = GFxDrawingContext_vftable;
     char* imageTag = (char*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0xd0, 0);
     if (imageTag)
-        imageTag = GFxShapeWithStyles_ctor(imageTag, 0x1ff0);
+        imageTag = GFxShapeWithStyles_ctor_249e0(imageTag, 0x1ff0);
     *(void**)&self->Shapes = imageTag;
     sub_140e247a0((char*)&self->PathPacker_Fill0);
     GFxFillStyle_ctor_037f0((char*)&self->unk60);

@@ -111,7 +111,7 @@ extern "C" void GFxResource_AddRef_077d0(void* self);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" long long GFxLogBase_GFxLog_LogScriptWarning(void* a1, void* a2, ...);  // 140d4c2b0
 extern "C" bool GFxMovieDefImpl_GetExportedResource(char* a1, void** a2, unsigned long long a3, void* a4);  // 140d7f870
-extern "C" char* GFxShapeWithStyles_ctor(void* p, unsigned int flags);  // 140e249e0
+extern "C" char* GFxShapeWithStyles_ctor_249e0(void* p, unsigned int flags);  // 140e249e0
 extern "C" void GFxResource_AddRef_26370(void* p);  // 140e26370
 extern "C" void GFxResource_Release_2b2b0(void* p);  // 140e2b2b0
 extern "C" long long GFxShapeWithStyles_SetToImage(char* a1, char* a2, char a3);  // 140e2b960
@@ -256,7 +256,7 @@ extern "C" void sub_141182f20(Struct_140e4b740* self /* src: GUESS (medium) */, 
         process_image: {
             void* heap = (taskState->unk20);
             void* rawDesc = (*(void* (**)(void*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0xD0, 0);
-            char* imgDesc = rawDesc ? GFxShapeWithStyles_ctor(rawDesc, 0x1FF0) : nullptr;
+            char* imgDesc = rawDesc ? GFxShapeWithStyles_ctor_249e0(rawDesc, 0x1FF0) : nullptr;
             GFxShapeWithStyles_SetToImage(imgDesc, (char*)imgRes, 1);
 
             Struct_141182f20_elem* elem = (Struct_141182f20_elem*)*(char**)(base + offset);
