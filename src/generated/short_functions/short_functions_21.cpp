@@ -1696,10 +1696,8 @@ extern "C" void sub_140c5afb0(char* a) {
     ((void(*)(char*, unsigned long long))*(void**)(t3 + 0x88))(t2, (unsigned long long)(t1)); return;
 }
 extern "C" long long sub_140c5afd0(char* a) {
-    unsigned int t1 = *(unsigned int*)(a + 0x8);
     char* t2 = *(char**)(a);
-    char* t3 = *(char**)(t2);
-    return ((long long(*)(char*, unsigned long long))*(void**)(t3 + 0x98))(t2, (unsigned long long)(t1));
+    return ((long long(*)(char*, unsigned int))*(void**)(*(char**)(t2) + 0x98))(t2, *(unsigned int*)(a + 0x8));
 }
 extern "C" void sub_140c5aff0(char* a) {
     unsigned int t1 = *(unsigned int*)(a + 0x8);

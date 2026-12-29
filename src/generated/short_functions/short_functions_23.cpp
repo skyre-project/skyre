@@ -459,10 +459,10 @@ extern "C" void sub_14104fd00(char* a) {
 #pragma optimize("t", on)
 extern "C" bool sub_1410542b0() {
     char* t1 = *(char**)(DAT_143337660);
-    if ((unsigned long long)(unsigned long long)(t1) == 0) {
-        return 0;
+    if (t1) {
+        return ((bool(*)())(t1))();
     }
-    return ((bool(*)())(t1))();
+    return 0;
 }
 #pragma optimize("", on)
 extern "C" void sub_141065f00(char* a) {

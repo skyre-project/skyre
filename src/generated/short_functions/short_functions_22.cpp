@@ -2410,11 +2410,10 @@ extern "C" unsigned int sub_140f23d90(char* a, char* b, char* c) {
 #pragma optimize("t", on)
 extern "C" void* sub_140f25ea0(char* a) {
     char* t1 = *(char**)(DAT_14331dcf8);
-    if ((unsigned long long)(unsigned long long)(t1) == 0) {
-        return 0;
+    if (t1) {
+        return ((void*(*)(float, char*))(t1))(*(float*)(a + 0xc), a);
     }
-    float t2 = *(float*)(a + 0xc);
-    return ((void*(*)(float, char*))(t1))(t2, a);
+    return 0;
 }
 #pragma optimize("", on)
 extern "C" unsigned int sub_140f2deb0(char* a, char* b) {
