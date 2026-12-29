@@ -1,4 +1,4 @@
-// name: ThreadData_MarkHolderAndNotify  // src: GUESS (confidence: low) (reads TLS slot via gs:[0x58], walks owner chain to holder, sets inner flag byte, calls two helpers)
+// name: CombatBehaviorContextFlee::Enter  // src: COMMUNITY (CrashLogger; the code agrees: sets combat flee flag, forces combat area and equipment update)
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/CombatController.h"
 #include <intrin.h>

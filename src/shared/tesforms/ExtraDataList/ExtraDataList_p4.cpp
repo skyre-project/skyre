@@ -759,9 +759,9 @@ long long ExtraDataList::AddFactionChangesExtra() {
     }
     return result;
 }
-// sub_140171180  name: TESForm::SetExtra5BValue  // src: GUESS (confidence: low) (locks self+0x18, finds or creates extra type 0x5B, stores val at +0x28, sets +0x30 flag when zero)
+// sub_140171180  name: BSExtraDataList::SetCrimeFaction  // src: COMMUNITY (CrashLogger; the code agrees: sets crimeFaction and removeCrimeFaction on ExtraFactionChanges)
 // sub_140171180: set +0x28 field on extra data 0x5B, creating if needed
-void ExtraDataList::SetExtra5BValue(TESFaction* val /* src: GUESS (medium) */) {
+void ExtraDataList::SetCrimeFaction_71180(TESFaction* val /* src: GUESS (medium) */) {
     SKD_FN(140171180);
     TagScope_140171180 tag(0x61);  // src: GUESS (medium)
     LockScope_140171180 lock((char*)&this->_lock);  // src: GUESS (medium)

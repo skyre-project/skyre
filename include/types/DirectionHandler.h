@@ -56,7 +56,7 @@ struct DirectionHandler : public MenuEventHandler {
     SKD_METHOD bool ProcessDirectionalButtonEvent(ButtonEvent* event__p /* src: GUESS (medium) */); // sub_140960e50
     SKD_METHOD void QueueKeyEvent(int keyCode /* src: GUESS (low) */, int modifiers /* src: GUESS (low) */); // sub_140961f70
     SKD_METHOD bool ProcessThumbstick_140960fc0(void* ev__p); // sub_140960fc0
-    SKD_METHOD bool UpdateThreshold(float value /* src: GUESS (low) */); // sub_1409623d0
+    SKD_METHOD bool UpdateRepeat_623d0(float value /* src: GUESS (low) */); // sub_1409623d0
 };
 
 static_assert(sizeof(DirectionHandler) == 0x30, "DirectionHandler layout");

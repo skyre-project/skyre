@@ -1,4 +1,4 @@
-// name: GetChildIfRttiMatches  // src: GUESS (confidence: low) (returns the object at +0x40 only if its RTTI parent chain contains DAT_1433379f0)
+// name: NiAVObject::GetBlendCollisionObject  // src: COMMUNITY (CrashLogger; the code agrees: returns collisionObject only if RTTI chain matches the blend collision type)
 #include "global_names.h"  // global names
 
 namespace {

@@ -779,7 +779,7 @@ extern "C" char vtbl_141953fe0[];
 extern "C" long long sub_140866220(void);
 extern "C" void InitCollisionPairDispatchTable(void);  // 140566ec0
 extern "C" void sub_140816f00(void);
-extern "C" void sub_140874720(void* p);
+extern "C" void CombatBehaviorTreeManager_Init(void* p);  // 140874720
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
@@ -1741,7 +1741,7 @@ void CombatManager::Init() {
             crt_Init_thread_footer(&CombatBehaviorTree_ctor_guard);
         }
     }
-    sub_140874720(g_CombatBehaviorTreeManager_func_data);
+    CombatBehaviorTreeManager_Init(g_CombatBehaviorTreeManager_func_data);
     core1_tlsAllocTag = oldTag;
 }
 

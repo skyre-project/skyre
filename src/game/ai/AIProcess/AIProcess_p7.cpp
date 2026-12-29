@@ -831,11 +831,11 @@ extern "C" void* DAT_143242650;
 extern "C" char Actor_IsHandleValid(void*);  // 1407361e0
 extern "C" void* TESObjectREFR_Get3D2(TESObjectREFR*);  // 1402ebce0
 extern "C" char TESObjectREFR_IsFurniture_ffa60(void*);  // 1402ffa60
-extern "C" long long sub_14026eb30(BSFadeNode*, unsigned);
+extern "C" long long BSFadeNode_GetFurnitureMarkerAt(BSFadeNode*, unsigned);  // 14026eb30
 extern "C" char sub_14060e990(int);
 extern "C" void* TESObjectCELL_GetbhkWorld(void*);  // 1402be9b0
 extern "C" char* Actor_GetCollisionFilter(void*, void*);  // 140690be0
-extern "C" long long sub_1410520c0(BSFadeNode*, int);
+extern "C" long long BSFadeNode_FindCollisionObjectInHierarchy(BSFadeNode*, int);  // 1410520c0
 extern "C" void RagdollFurnitureListener_AddListenerToScene(void*, BSFadeNode*);  // 140403db0
 extern "C" void sub_1406b7e60(void*, void*);
 extern "C" void TaskQueueInterface_QueueHavokMotionChange(void*, BSFadeNode*, int, unsigned char);  // 1406684c0
@@ -2098,7 +2098,7 @@ L45d:
         if (form == 0) return;
         char c = TESObjectREFR_IsFurniture_ffa60(form);
         BSFadeNode* formNode = (BSFadeNode*)((TESObjectREFR*)form)->Get3D2();  // class: RECORDED (receiver seen in the original game)
-        if (c == 0 && sub_14026eb30(formNode, flags) == 0) return;
+        if (c == 0 && BSFadeNode_GetFurnitureMarkerAt(formNode, flags) == 0) return;
     }
     char altPath = sub_14060e990(0);  // src: GUESS (low) -- selects the two manager code paths
     struct {
@@ -2120,7 +2120,7 @@ L45d:
     if (wornFlag == 0) {
         if (targetOk && (long long)((TESObjectREFR*)form)->Get3D2() != 0) {  // class: RECORDED (receiver seen in the original game)
             BSFadeNode* formNode = (BSFadeNode*)((TESObjectREFR*)form)->Get3D2();  // class: RECORDED (receiver seen in the original game)
-            Struct_14072b3f0_l6* bodyObject = (Struct_14072b3f0_l6*)sub_1410520c0(formNode, 6);
+            Struct_14072b3f0_l6* bodyObject = (Struct_14072b3f0_l6*)BSFadeNode_FindCollisionObjectInHierarchy(formNode, 6);
             if (bodyObject != 0) {
                 long long* shapeObject = (long long*)bodyObject->unk20;
                 if (shapeObject != 0) {

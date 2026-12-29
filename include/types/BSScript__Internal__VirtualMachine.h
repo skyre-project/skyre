@@ -304,8 +304,8 @@ struct BSScript__Internal__VirtualMachine : public BSScript__IVirtualMachine, pu
     SKD_METHOD bool ResumeStackFrame(Struct_14149c7d0* frame /* src: GUESS (high) */, char useParent /* src: GUESS (high) */, char defer /* src: GUESS (high) */); // sub_1414bae50
     SKD_METHOD void ProcessFunctionMessages(float budget /* src: GUESS (medium) */, unsigned* out1 /* src: GUESS (medium) */, unsigned* out2 /* src: GUESS (medium) */); // sub_1414bb630
     SKD_METHOD void UpdateStacks(float budgetScale /* src: GUESS (medium) */, unsigned* queuedOut /* src: GUESS (medium) */); // sub_1414bb8b0
-    SKD_METHOD void IncrementalCollectGarbage(float timeScale /* src: GUESS (medium) */); // sub_1414bbf00
-    SKD_METHOD void SweepFinishedSlots2(float budgetScale /* src: GUESS (low) */, unsigned* outSize /* src: GUESS (high) */); // sub_1414bc120
+    SKD_METHOD void ProcessArrayCleanup_bbf00(float timeScale /* src: GUESS (medium) */); // sub_1414bbf00
+    SKD_METHOD void ProcessObjectCleanup_bc120(float budgetScale /* src: GUESS (low) */, unsigned* outSize /* src: GUESS (high) */); // sub_1414bc120
     SKD_METHOD char RefreshBoundObjectSlot(void** key /* src: GUESS (low) */, volatile long** slot /* src: GUESS (medium) */); // sub_1414bc440
     SKD_METHOD unsigned char SuspendStack(volatile long* stackRef /* src: GUESS (medium) */, void** queryHolder /* src: GUESS (medium) */); // sub_1414bc7c0
     SKD_METHOD bool PopPendingEvent(char* out /* src: GUESS (medium) */); // sub_1414bc9d0

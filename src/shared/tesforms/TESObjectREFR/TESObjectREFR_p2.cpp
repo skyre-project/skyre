@@ -532,7 +532,7 @@ extern "C" char DAT_1420a9f80[];
 extern "C" char DAT_14219e55c[];
 extern "C" char DAT_141b58020[];
 extern "C" void MenuTopicManager_SpeakerShutMenu(void* mgr, void* self, int flag);  // 1405f0ad0
-extern "C" void sub_1405efdf0(void* mgr, int flag);
+extern "C" void MenuTopicManager_AdvanceCurrentResponse(void* mgr, int flag);  // 1405efdf0
 extern "C" void SubtitleManager_HideSubtitle(void* a, void* b);  // 140984080
 extern "C" void* ExtraSayToTopicInfo_GetTopic(void* x);  // 140186f90
 struct BSScript__Internal__VirtualMachine;
@@ -715,7 +715,7 @@ extern "C" char TESObjectREFR_GetEnableStateInverse(void* ref);  // 140302ff0
 extern "C" char ExtraDataList_ShouldPopInWhenEnabledByParent(void* list);  // 140165800
 extern "C" void BSSimpleList_delete_dc830(void* node, int x);  // 1402dc830
 extern "C" void* ExtraDataList_GetDroppedItemList(void* list);  // 140166270
-extern "C" char sub_1402fa300(void* node);
+extern "C" char BSSimpleList_IsEmpty(void* node);  // 1402fa300
 extern "C" void ExtraDataList_SetItemDropper(char* self, void* v);  // 140166140
 extern "C" char TESObjectREFR_AttachSound(TESObjectREFR* ref, unsigned char attach);  // 1402f4cc0
 namespace {
@@ -1342,7 +1342,7 @@ void TESObjectREFR::UpdateSoundCallBack() {
         if (MenuTopicManager_pInstance[0xb1] && ((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->unk68 == speakerHandle) {
             if (!MenuTopicManager_pInstance[0xb9]) {
                 MenuTopicManager_pInstance[0xb5] = 1;
-                sub_1405efdf0(MenuTopicManager_pInstance, 0);
+                MenuTopicManager_AdvanceCurrentResponse(MenuTopicManager_pInstance, 0);
                 SubtitleManager_HideSubtitle(SubtitleManager_pInstance, this);
             }
             MenuTopicManager_pInstance[0xb9] = 0;
@@ -1805,7 +1805,7 @@ __forceinline void DisableDependents(TESObjectREFR* self) {
 __forceinline void DeleteDroppedItems(TESObjectREFR* self) {
     HandleNode* const items = (HandleNode*)ExtraDataList_GetDroppedItemList(&self->extraList);
     if (!items) return;
-    while (!sub_1402fa300(items)) {
+    while (!BSSimpleList_IsEmpty(items)) {
         refhandle::ReferencePointer item;
         Find(&items->handle, &item);
         if (item.object) {

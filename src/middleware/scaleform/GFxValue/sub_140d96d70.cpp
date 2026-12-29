@@ -155,7 +155,7 @@ extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long c
 extern "C" long long GFxASCharacter_CreateCharacterHandle(long long* p);  // 140d31c90
 extern "C" unsigned long long sub_140d8ed70(char* a1, const char* a2, char* a3);
 extern "C" void* GFxTextDocView_CreateImageSubstitutor(char* self);  // 140d90780
-extern "C" char* sub_140e249e0(void* mem, unsigned int flags);
+extern "C" char* GFxShapeWithStyles_ctor_249e0(void* mem, unsigned int flags);  // 140e249e0
 extern "C" void GFxResource_AddRef_26370(void* p);  // 140e26370
 extern "C" void GFxResource_Release_2b2b0(void* p);  // 140e2b2b0
 extern "C" long long GFxShapeWithStyles_SetToImage(char* a1, char* a2, char a3);  // 140e2b960
@@ -258,7 +258,7 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* a1, GASFnCall* a2, unsigned 
             void* heap = ((Struct_140d96d70_xF0*)(((Struct_140d96d70_unk30*)(void*)a2->Env)->unkF0))->unk520;
             void* mem = (*(void* (**)(void*, size_t, size_t))(*(long long*)heap + 0x50))(heap, 0xD0, 0);
             if (mem)
-                imgRes = sub_140e249e0(mem, 0x1FF0);
+                imgRes = GFxShapeWithStyles_ctor_249e0(mem, 0x1FF0);
             GFxShapeWithStyles_SetToImage(imgRes, (char*)bmpRes, 1);
 
             int rect[4];

@@ -404,7 +404,7 @@ struct FixedStr {
 }
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" char BSTHashMap_RemoveAndGet_c9b90(void* tbl, void* t2, unsigned h, void* key, void* out);  // 1403c9b90
-extern "C" void sub_140eec430(void** pp);
+extern "C" void QueueNiRefObjectForDeferredRelease(void** pp);  // 140eec430
 extern "C" char DAT_14209c960[];
 extern "C" void* DAT_14209c980;
 namespace {
@@ -1410,7 +1410,7 @@ void TESNPC::ApplyCachedFaceGenEntry() {
         RefB ref;  // src: GUESS (medium) -- extra reference taken for the callee
         ref.p = found.p;
         _InterlockedIncrement((volatile long*)((Struct_1403c14a0_p*)found.p)->unk08);  // add a reference before handing off
-        sub_140eec430(&ref.p);
+        QueueNiRefObjectForDeferredRelease(&ref.p);
     }
 }
 

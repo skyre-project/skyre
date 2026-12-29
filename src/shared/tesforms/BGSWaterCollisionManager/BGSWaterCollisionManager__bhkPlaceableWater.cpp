@@ -283,7 +283,7 @@ float BGSWaterCollisionManager__bhkPlaceableWater::GetWaterCollisionFloat() {
     return ((Struct_140525f40_outBuf*)outBuf)->unk38;
 }
 
-// sub_140525fa0  name: BGSWaterCollisionManager::ProcessCollisionEntries  // src: GUESS (confidence: low) (gathers matching entries from self+0x10 sub-arrays into scrap array, then processes first entry)
+// sub_140525fa0  name: BGSWaterCollisionManager::bhkPlaceableWater::RefreshOverlaps  // src: COMMUNITY (CrashLogger; the code agrees: gathers overlapping water-layer collidables, then removes and re-adds)
 // Collect elements into a scrap array and process the first entry
 void BGSWaterCollisionManager__bhkPlaceableWater::ProcessCollisionEntries() {
     SKD_FN(140525fa0);

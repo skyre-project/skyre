@@ -361,9 +361,9 @@ BSDecalPlacementVectorExtraData* BSDecalPlacementVectorExtraData::CreateClone_14
     return result;
 }
 
-// sub_141001190  name: BSDecalPlacementVectorExtraData::ProcessDecalVectors  // src: GUESS (confidence: low) (builds "DVPG" key, calls FindExtraDataById on the input object, passes the result onward, then relea)
+// sub_141001190  name: NiAVObject::CacheDecalPlacementVectorGroup  // src: COMMUNITY (CrashLogger; the code agrees: gets DVPG extra data from object and traverses scene graph)
 // sub_141001190: builds a "DVPG"-keyed lookup pair from a1, calls sub_1410012c0, then runs cleanup on the key.
-long long BSDecalPlacementVectorExtraData::ProcessDecalVectors() {
+long long BSDecalPlacementVectorExtraData::CacheDecalPlacementVectorGroup_01190() {
     SKD_FN(141001190);
     NiObject* extraData /* src: GUESS (low) */ = (NiObject*)this;
     // splitlocal_fix: retail stack record rsp+0x28..0x48 {lookupPair +0x0, dvpgKey +0x10} as ONE object (were separate locals)

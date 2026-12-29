@@ -222,7 +222,7 @@ typedef int (*StreamWriteFn)(void*, void*, __int64, int*, int);
 extern "C" char DAT_141a61050[];
 extern "C" char DAT_141a61030[];
 extern "C" void crt_NiFree(char* str);  // 140eaca30
-extern "C" unsigned long sub_140eec430(long long* p);
+extern "C" unsigned long QueueNiRefObjectForDeferredRelease(long long* p);  // 140eec430
 extern "C" long long NiMeshPSysData_ReturnMeshToPool(void* a, unsigned int b, long long* c);  // 140fa3e90
 namespace {
 struct Hold {
@@ -655,7 +655,7 @@ long long NiMeshPSysData::RemoveParticle_140fa34f0(unsigned short index /* src: 
     h.p = (long long)meshAtIndex;
     if (meshAtIndex)
         _InterlockedIncrement((volatile long*)&meshAtIndex->unk08);
-    sub_140eec430(&h.p);
+    QueueNiRefObjectForDeferredRelease(&h.p);
     NiRefObject* tempRef = (NiRefObject*)h.p;  // src: GUESS (low) temp released after lookup
     if (tempRef && _InterlockedExchangeAdd((volatile long*)&tempRef->_refCount, -1) == 1)
         tempRef->DeleteThis();
@@ -686,7 +686,7 @@ unsigned short NiMeshPSysData::SetNumVertices(unsigned short newNumVertices /* s
             volatile long* ref = (volatile long*)meshRef;  // src: GUESS (medium)
             if (meshRef)
                 _InterlockedIncrement((volatile long*)&meshRef->_refCount);
-            sub_140eec430((long long*)&ref);
+            QueueNiRefObjectForDeferredRelease((long long*)&ref);
             volatile long* releasedRef = ref;  // src: GUESS (low)
             if (ref && _InterlockedExchangeAdd(ref + 2, -1) == 1)
                 ((NiRefObject*)releasedRef)->DeleteThis();

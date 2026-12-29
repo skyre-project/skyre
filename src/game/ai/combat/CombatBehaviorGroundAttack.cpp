@@ -126,7 +126,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* 
 extern "C" unsigned* TESObjectREFR_GetWorldLocation(char* self, unsigned* out);  // 1402f0b70
 extern "C" float Actor_GetBoundRadius(void* self);  // 140685900
 extern "C" bool sub_14075d8a0(char* self, char* ref, float* pos);
-extern "C" void sub_1408728f0(char* a1, CombatBehaviorThread* a2);
+extern "C" void CombatBehaviorAccessors_Fail(char* a1, CombatBehaviorThread* a2);  // 1408728f0
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
 extern "C" void BSTSmallArray_Push_aec00(void* a1, void* a2);  // 1408aec00
@@ -494,7 +494,7 @@ void CombatBehaviorGroundAttack::Enter() {
             }
         }
     } else {
-        sub_1408728f0(nullptr, nullptr);
+        CombatBehaviorAccessors_Fail(nullptr, nullptr);
     }
 }
 
@@ -535,7 +535,7 @@ void CombatBehaviorGroundAttack::Update() {
             CombatPath* cur = (CombatPath*)slot->path;  // src: GUESS (medium)
             int state = cur->state;  // src: GUESS (medium)
             if (state == 5) {
-                sub_1408728f0((char*)cur, nullptr);
+                CombatBehaviorAccessors_Fail((char*)cur, nullptr);
             } else if ((unsigned int)(state - 1) > 2) {
                 if (cur != nullptr) {
                     slot->path = nullptr;

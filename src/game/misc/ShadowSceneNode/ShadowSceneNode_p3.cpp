@@ -263,8 +263,8 @@ extern "C" char DAT_14331d6f0[];
 extern "C" char DAT_14331d6f8[];
 extern "C" float BSLight_GetLuminanceAtPoint(void* obj, __int64 callCtx /* src: GUESS (low) */, __int64 callCtx2 /* src: GUESS (low) */);  // 141576ca0
 extern "C" unsigned short BSLight_TestFrustumCull(char* self, NiCullingProcess* vol);  // 141575d20
-extern "C" void sub_141568f90(void*, BSGeometry*);
-extern "C" void sub_141511ff0(ShadowSceneNode* self, NiNode* node);
+extern "C" void BSShaderPropertyLightData_RemoveGeometryFromLights(void*, BSGeometry*);  // 141568f90
+extern "C" void ShadowSceneNode_UnlinkChildLights(ShadowSceneNode* self, NiNode* node);  // 141511ff0
 extern "C" char DAT_14331c660[];
 namespace {
 // Struct_1415121a0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -405,9 +405,9 @@ inline float Max(float a, float b) { return a > b ? a : b; }
 inline float Min(float a, float b) { return a < b ? a : b; }
 }
 struct BSGeometry;
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
 // sub_14150c710  name: ShadowSceneNode::PreOnVisible  // src: LE_MAP (?PreOnVisible@ShadowSceneNode@@QAEXAAVBSCullingProcess@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14150c710: caches a1[0x218] byte and a2[0x18] qword into globals, computes a float lerp into DAT_1433d4c38.
@@ -986,9 +986,9 @@ void** ShadowSceneNode::ResetShadowLights() {
     }
 }
 
-// sub_141511ff0  name: ShadowSceneNode::ProcessChildGeometry  // src: GUESS (confidence: low) (recursive walk over node children; geometry leaves dispatch to sub_141568f90, called from ProcessPen)
+// sub_141511ff0  name: ShadowSceneNode::UnlinkChildLights  // src: COMMUNITY (CrashLogger; the code agrees: recurses children, removing each geometry from light lists)
 // sub_141511ff0 -- for each child of node (node+0x118 list, count u16 at +0x122): if child->vslot7()==0: recurse on child->vslot3(); else if child->+0x128 && its +0x70: sub_141568f90(+0x70, child).
-void ShadowSceneNode::ProcessChildGeometry(NiNode* node /* src: GUESS (medium) */) {
+void ShadowSceneNode::UnlinkChildLights_11ff0(NiNode* node /* src: GUESS (medium) */) {
     SKD_FN(141511ff0);
     unsigned int childIndex = 0;  // src: GUESS (high)
     if (node->children.freeIdx != 0) {
@@ -1000,10 +1000,10 @@ void ShadowSceneNode::ProcessChildGeometry(NiNode* node /* src: GUESS (medium) *
                 if (geom == 0) {
                     // vtbl slot 3 (AsNode): recurse into child node
                     NiNode* childNode = (NiNode*)(child->AsNode());  // src: GUESS (medium)
-                    if (childNode != 0) sub_141511ff0(this, childNode);
+                    if (childNode != 0) ShadowSceneNode_UnlinkChildLights(this, childNode);
                 } else {
                     BSShaderProperty* cb = child->shaderProperty;  // src: GUESS (low)
-                    if (cb != 0 && cb->lightData != nullptr) sub_141568f90(cb->lightData, child);
+                    if (cb != 0 && cb->lightData != nullptr) BSShaderPropertyLightData_RemoveGeometryFromLights(cb->lightData, child);
                 }
             }
             childIndex = childIndex + 1;
@@ -1474,7 +1474,7 @@ void ShadowSceneNode::RemoveQueuedObject(BSGeometry* node /* src: GUESS (medium)
         if (data) {
             long long list = (long long)data->lightData;  // src: GUESS (low)
             if (list) {
-                sub_141568f90((long long*)list, node);
+                BSShaderPropertyLightData_RemoveGeometryFromLights((long long*)list, node);
                 return;
             }
         }
@@ -1482,7 +1482,7 @@ void ShadowSceneNode::RemoveQueuedObject(BSGeometry* node /* src: GUESS (medium)
     }
     data = (BSShaderProperty*)node->AsNode();
     if (data) {
-        ((void (*)(ShadowSceneNode* ctx, void* node))sub_141511ff0)(this, data);
+        ((void (*)(ShadowSceneNode* ctx, void* node))ShadowSceneNode_UnlinkChildLights)(this, data);
     }
     return;
 }

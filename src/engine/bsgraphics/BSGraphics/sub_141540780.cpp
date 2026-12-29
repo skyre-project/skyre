@@ -9,7 +9,7 @@ extern "C" __declspec(dllimport) int atoi(const char*);
 extern "C" int crt_strcmp(const char* a, const char* b);  // 1415a990c
 extern "C" long long sub_1415409a0(void* a1, int a2, int a3, char a4);
 extern "C" void BSGraphics_Renderer_SetCSTextureRenderTarget(void* p, unsigned int a, int b);  // 14100f7e0
-extern "C" int sub_141015790();
+extern "C" int GetDepthStencilTarget_MAIN();  // 141015790
 extern "C" void BSGraphics_UpdateCachedShaderConstant(void* p, unsigned int a, int b);  // 14100f8b0
 extern "C" void BSGraphics_Renderer_SetCSTextureMode(void* p, unsigned int a, int b, int c);  // 14100f850
 extern "C" void BSGraphics_Renderer_SetCSUnorderedAccessTarget(void* p, unsigned int a, int b);  // 14100f930
@@ -30,7 +30,7 @@ extern "C" char sub_141540780(Struct_141540300* ctx /* src: GUESS (low) */, int 
     unsigned int gridSizeY = atoi(macros[1]);  // src: GUESS (high) GRIDSIZE_Y
     sub_1415409a0(ctx, index64, flags, scaleFlag);
     BSGraphics_Renderer_SetCSTextureRenderTarget(BSGraphics_gRenderer, 0, index64);
-    int sizeParam = sub_141015790();  // src: GUESS (low)
+    int sizeParam = GetDepthStencilTarget_MAIN();  // src: GUESS (low)
     BSGraphics_UpdateCachedShaderConstant(BSGraphics_gRenderer, 1, sizeParam);
     BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 0, 0, 0);
     BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 1, 0, 0);

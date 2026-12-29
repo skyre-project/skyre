@@ -1,4 +1,4 @@
-// name: BShkbAnimationGraph::HasEvent  // src: GUESS (confidence: low) (under an allocation tag looks a name up in the table at +0x200 and asks an object about it)
+// name: BShkbAnimationGraph::NotifyAnimationGraph  // src: COMMUNITY (CrashLogger; the code agrees: looks up event id and calls behavior graph handleEvent)
 // sub_140bcf690: TLS-tagged hash lookup on a1->[0x200] table, then virtual dispatch; returns bool.
 #include "types/ahkpWorld.h"
 #include "types/BShkbHkxDB__ProjectDBData.h"

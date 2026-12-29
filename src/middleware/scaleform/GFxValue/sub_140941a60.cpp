@@ -19,7 +19,7 @@ constexpr unsigned kNumSlots = 32;
 constexpr unsigned char kArmor = 26;  // FormType
 }  // namespace
 
-extern "C" float sub_14041dda0(TESObjectARMO* armor);  // its rating
+extern "C" float TESBoundObject_GetWarmthRating(TESObjectARMO* armor);  // 14041dda0: its rating
 
 static __forceinline float RoundToWhole(float value) {
     const int whole = (int)value;
@@ -42,7 +42,7 @@ extern "C" void sub_140941a60(const WornArmorTable* worn, InventoryEntryData* en
         return;
     const unsigned coveredSlots = (unsigned)armor->bipedModelData.bipedObjectSlots;
     const bool isWorn = !ignoreWorn && entry->HasMatchingExtraList();
-    *difference = isWorn ? 0.0f : RoundToWhole(sub_14041dda0(armor));
+    *difference = isWorn ? 0.0f : RoundToWhole(TESBoundObject_GetWarmthRating(armor));
 
     bstarray::ScrapArray<TESForm*> replaced;
     if (isWorn)

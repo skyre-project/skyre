@@ -1,4 +1,4 @@
-// name: BSTDeferredSet::Insert  // src: GUESS (confidence: low) (linear dedup scan over data, pending-index mode moves an existing entry, else appends via ReserveSlo)
+// name: BSShaderPropertyLightData::AddLight  // src: COMMUNITY (CrashLogger; the code agrees: inserts BSLight into array before or after fence)
 // sub_1415690f0: add pointer to a dedup array, with a deferred-mode "pending" index
 #include "types/BSLight.h"
 #include <intrin.h>

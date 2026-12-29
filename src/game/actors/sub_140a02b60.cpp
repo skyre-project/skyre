@@ -6,11 +6,11 @@
 
 // Opaque_140a02b60_unused2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a02b60_unused2;
-extern "C" void sub_140687ba0(Actor* obj, bool flag);
+extern "C" void Actor_SetDontMove(Actor* obj, bool flag);  // 140687ba0
 extern "C" void Actor_ClearPath(Actor* self);  // 1406a61f0
 
 extern "C" void sub_140a02b60(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, Opaque_140a02b60_unused2* unused2 /* src: GUESS (low) */, Actor* obj /* src: GUESS (high) */, bool flag /* src: GUESS (high) */) {
-    sub_140687ba0(obj, flag);
+    Actor_SetDontMove(obj, flag);
     if (flag)
         Actor_ClearPath(obj);
 }

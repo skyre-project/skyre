@@ -39,7 +39,7 @@ struct Entry {
     char* node;
 };
 }
-extern "C" void sub_140873130(char* self);
+extern "C" void CombatBehaviorThread_Resume(char* self);  // 140873130
 extern "C" unsigned char CombatBehaviorThread_CheckRelated(char* a, char* b);  // 1408730d0
 extern "C" void CombatBehaviorThread_Unsuspend(char* node);  // 140873220
 extern "C" char DAT_1419570e8[];
@@ -304,7 +304,7 @@ void CombatBehaviorResource::ClearOwner(char* expectedKey /* src: GUESS (medium)
             CombatBehaviorThread_Abort((char*)this->owner);
         --*(int32_t*)&this->interruptedThreadStack.size;
     } else {
-        sub_140873130((char*)topEntry);
+        CombatBehaviorThread_Resume((char*)topEntry);
     }
 }
 
@@ -507,6 +507,6 @@ void CombatBehaviorResource::LoadGame(BGSLoadGameBuffer* stream) {
     if (this->threadArray.size != 0 && this->owner == nullptr) {
         unsigned lastIdx = this->threadArray.size - 1;  // src: GUESS (medium)
         char* arr = (char*)this->threadArray.data;
-        ((void (*)(CombatBehaviorThread* obj))sub_140873130)((CombatBehaviorThread*)*(void**)(arr + 0x10ull * lastIdx + 8));
+        ((void (*)(CombatBehaviorThread* obj))CombatBehaviorThread_Resume)((CombatBehaviorThread*)*(void**)(arr + 0x10ull * lastIdx + 8));
     }
 }

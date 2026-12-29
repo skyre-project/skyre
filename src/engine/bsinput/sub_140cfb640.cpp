@@ -1,4 +1,4 @@
-// name: BSControlMap::AddUserEventMapping  // src: GUESS (confidence: low) (appends 0x30-byte BSFixedString records to a head/tail linked list, guarded by a count field)
+// name: BSInputEventQueue::EnqueueKinectEvent  // src: COMMUNITY (CrashLogger; the code agrees: queues event with two strings from speech recognition)
 // sub_140cfb640: append a 0x30-byte record (two sub-inits) to list at this+0x358 when count==0; returns record ptr or count
 #include "types/Struct_140cfb640.h"
 #include "skd_ints.h"

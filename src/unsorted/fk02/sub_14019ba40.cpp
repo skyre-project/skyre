@@ -1,4 +1,4 @@
-// name: BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,42>::~EntryDB`adjustor{56}'  // src: GUESS (confidence: low) (slot 0 of BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DB's vtable for its +0x38 subobject (RTTI); adjustor thunk: this-0x38 then jmp sub_14019bb30 = QueuedModel::~QueuedModel)
+// name: BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,42>::~BSQueuedResourceCollection  // src: COMMUNITY (CrashLogger; the code agrees: adjustor thunk to the collection's deleting destructor)
 // sub_14019ba40: adjustor thunk (-0x38) to sub_14019bb30
 #include "types/BSQueuedResourceCollection.h"
 struct Opaque_14019ba40_a1;

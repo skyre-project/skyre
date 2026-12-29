@@ -66,7 +66,7 @@ extern "C" bool sub_140d63150(char* movieRoot /* src: GUESS (medium) */, GFxButt
         } else {
             if ((weakProxy->unk00)-- == 1) {
                 void* obj = GMemory_pGlobalHeap;
-                (*(void (**)(void*))(*(char**)obj + 0x60))(obj);
+                (*(void (**)(void*, void*))(*(char**)obj + 0x60))(obj, weakProxy);
             }
             ((void**)movieRoot)[groupOffset] = 0;
         }

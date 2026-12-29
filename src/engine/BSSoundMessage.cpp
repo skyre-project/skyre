@@ -27,7 +27,7 @@ struct Struct_140cd4510_srcRef {
 };
 static_assert(sizeof(Struct_140cd4510_srcRef) == 0x8, "Struct_140cd4510_srcRef layout");
 }
-extern "C" unsigned long sub_140eec430(void*);
+extern "C" unsigned long QueueNiRefObjectForDeferredRelease(void*);  // 140eec430
 namespace {
 struct Ref {
     char* obj;  // src: GUESS (medium)
@@ -54,7 +54,7 @@ struct Struct_140cd28f0_src {
 };
 static_assert(sizeof(Struct_140cd28f0_src) == 0x30, "Struct_140cd28f0_src layout");
 }
-extern "C" void BSSoundMessage_SetSPData(void* self, void* src);
+extern "C" void BSSoundMessage_SetSPData(void* self, void* src);  // 140cd4510
 
 // sub_140cd4510  name: BSSoundMessage::SetSPData  // src: FO4_PDB (?SetSPData@BSSoundMessage@@QEAAXAEBV?$NiPointer@VNiAVObject@@@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.1, 6.1 above the next one)
 // sub_140cd4510 -- smart-pointer style assign on a refcounted member at +0x18: pass a temporary strong ref of the current
@@ -68,7 +68,7 @@ void BSSoundMessage::SetSPData(void* srcRef__p) {
         _InterlockedIncrement((long*)&current->unk08);
         Ref tempRef;  // src: GUESS (medium)
         tempRef.obj = (char*)current;
-        sub_140eec430(&tempRef.obj);
+        QueueNiRefObjectForDeferredRelease(&tempRef.obj);
     }
     NiRefObject* oldRef = (NiRefObject*)self->unk18;  // src: GUESS (medium)
     Struct_140cd4510_newRef* newRef = (Struct_140cd4510_newRef*)srcRef->unk00;  // src: GUESS (medium)

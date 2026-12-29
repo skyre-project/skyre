@@ -159,7 +159,7 @@ struct Opaque_140560f60_a3;
 // Opaque_140560f60_a4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140560f60_a4;
 extern "C" void sub_140856190(char* a1, TESObjectREFR* a2, ...);
-extern "C" void CombatState_TargetChanged(void*);
+extern "C" void CombatState_TargetChanged(void*);  // 1408564d0
 namespace {
 // Struct_140561310_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140561310_p {
@@ -168,8 +168,8 @@ struct Struct_140561310_p {
 };
 static_assert(sizeof(Struct_140561310_p) == 0xDC, "Struct_140561310_p layout");
 }
-extern "C" bool sub_1406cb9d0(void* a);
-extern "C" bool Actor_IsAttackState6(void* a);
+extern "C" bool Character_IsMeleeAttackState(void* a);  // 1406cb9d0
+extern "C" bool Actor_IsAttackState6(void* a);  // 1406cba10
 // 1406cba10
 namespace {
 
@@ -267,14 +267,14 @@ struct Struct_1405614a0_self {
 };
 static_assert(sizeof(Struct_1405614a0_self) == 0xE0, "Struct_1405614a0_self layout");
 }
-extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);
-extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(char* src, unsigned* out);
+extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
+extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(char* src, unsigned* out);  // 1402f60c0
 extern "C" void sub_1405651c0(HighProcessData* a1, char** a2, char** a3, int a4);
-extern "C" long long Actor_GetCombatState(void* a1);
-extern "C" unsigned char CombatDialogueManager_StartDialogue_16f90(void* param_1, CombatController* param_2, unsigned param_3, unsigned param_4, unsigned char param_5);
-extern "C" unsigned long long CombatGroup_IncrementAttackerCount(char* a1, Actor* a2);
-extern "C" void CombatGroup_DecrementAttackerCount(char* self, void* obj);
+extern "C" long long Actor_GetCombatState(void* a1);  // 1406c90b0
+extern "C" unsigned char CombatDialogueManager_StartDialogue_16f90(void* param_1, CombatController* param_2, unsigned param_3, unsigned param_4, unsigned char param_5);  // 140816f90
+extern "C" unsigned long long CombatGroup_IncrementAttackerCount(char* a1, Actor* a2);  // 140819800
+extern "C" void CombatGroup_DecrementAttackerCount(char* self, void* obj);  // 140819870
 extern "C" unsigned int DAT_14219e55c;
 extern "C" void* DAT_1432543f0;
 namespace {
@@ -326,7 +326,7 @@ struct Struct_140561970_self {
 };
 static_assert(sizeof(Struct_140561970_self) == 0xC8, "Struct_140561970_self layout");
 }
-extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);
+extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 namespace {
 // Struct_140562db0_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140562db0_entry_2 {
@@ -424,7 +424,7 @@ struct Struct_140563ef0_self {
 static_assert(sizeof(Struct_140563ef0_self) == 0x98, "Struct_140563ef0_self layout");
 }
 extern "C" char vtbl_1417e16e8[];
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
 
 // sub_140560f10  name: CombatController::CallState  // src: GUESS (confidence: medium) (passes on the field at that offset; nothing else happens)
 long long CombatController::CallState() {
@@ -523,6 +523,8 @@ bool CombatController::fk03_HasNonZeroCountAt0xD8() {
 // sub_140561330  name: CombatController::CheckTargetValidity  // src: GUESS (confidence: low) (resolves two handles via BSPointerHandle::get, sets a1+0x41 flag on failure, called from UpdateComba)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140561330: checks quest/alias condition on target and reference handles
+// sub_1406cb9d0  name: Character::IsMeleeAttackState  // src: COMMUNITY (CrashLogger; the code agrees: attack state 1 to 5, the melee states)
+// sub_1406cb9d0  name: Character::IsMeleeAttackState  // src: COMMUNITY (CrashLogger; the code agrees: attack state 1 to 5, the melee states)
 bool CombatController::CheckTargetValidity() {
     SKD_FN(140561330);
     if (this->stoppedCombat)
@@ -534,7 +536,7 @@ bool CombatController::CheckTargetValidity() {
     if (!firstGuard.ptr) {
         HandleOrPtr secondRef = GetRef2((char*)this);
         RefGuard_140561330 secondGuard(secondRef);
-        if (sub_1406cb9d0(secondGuard.ptr) || Actor_IsAttackState6(secondGuard.ptr)) {
+        if (Character_IsMeleeAttackState(secondGuard.ptr) || Actor_IsAttackState6(secondGuard.ptr)) {
             this->stoppingCombat = 1;
             result = false;
         } else {

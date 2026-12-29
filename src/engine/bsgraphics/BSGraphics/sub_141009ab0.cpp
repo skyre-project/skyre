@@ -1,4 +1,4 @@
-// name: BSGraphics_UpdateCachedFloat2  // src: GUESS (confidence: low) (compares a 2-float cache against a source pair, copies on change, sets dirty bit 0x2)
+// name: BSGraphics::Renderer::SetMinandMaxViewportDepth  // src: COMMUNITY (CrashLogger; the code agrees: copies two depth floats into cache, sets viewport dirty bit 2)
 // Updates cached 2D float state at 0x1420cfc80 from 0x1420d01c0 and sets dirty bit 0x2 on change.
 #include <stdint.h>
 #include "global_names.h"  // global names

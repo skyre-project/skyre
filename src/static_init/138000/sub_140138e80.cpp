@@ -1,4 +1,4 @@
-// name: DeletingDestructor_E8  // src: GUESS (confidence: low) (calls base dtor, then conditionally sized-deletes object of size 0xE8 when flag bit 1 set)
+// name: UI_Text2::dtor_deleting  // src: COMMUNITY (CrashLogger; the code agrees: runs UI_Text2 destructor, frees 0xE8)
 // sub_140138e80: base dtor on this, then if (flags & 1) sized-delete(this, 0xE8); returns this.
 #include "types/UI_Text2.h"
 extern "C" void UI_Text_dtor_088d0(UI_Text2*);  // 1416088d0

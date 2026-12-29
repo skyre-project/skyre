@@ -126,7 +126,7 @@ extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned slot,
 struct BSShaderAccumulator;
 struct ImageSpaceManager;
 struct NiCamera;
-extern "C" int sub_141015790();
+extern "C" int GetDepthStencilTarget_MAIN();  // 141015790
 extern "C" __int64 ImageSpaceManager_RenderEffect_ee060(ImageSpaceManager* self, unsigned index, unsigned value0, unsigned value1, ImageSpaceShaderParam* hookArg);  // 1414ee060
 extern "C" long long BSGraphics_Renderer_SubmitAccumulator(NiCamera* camera, BSShaderAccumulator* accumulator, unsigned int flags);  // 141515230
 extern "C" long long BSShaderAccumulator_RenderFirstPersonView_End(void* a1, bool a2);  // 1415212d0
@@ -533,7 +533,7 @@ __forceinline void MeasureVisibility(const FlareEffect* flare) {
     BSTriShape* const shape = (BSTriShape*)manager->screenTriShape;
     ImageSpaceShaderParam* const parameter = ((ImageSpaceShaderParam**)flare->effectParams.data)[0];
     g_Main_Swap_int_2 = kFirstTechnique + (g_BSGraphics_ProcessImageSpaceShaderQueue_int < 3 ? g_BSGraphics_ProcessImageSpaceShaderQueue_int : 3);
-    ImageSpaceTexture_SetTextureDepthBuffer(visibility->target, sub_141015790());
+    ImageSpaceTexture_SetTextureDepthBuffer(visibility->target, GetDepthStencilTarget_MAIN());
     sub_141555130(visibility->target, 0);
     visibility->SetEffectTexture(1, visibility->target, 0);
     ImageSpaceShaderParam_SetPixelConstant_2b1b0(parameter, 0, g_BSShaderAccumulator_SelectActiveLights_pScreenPoint, 0x100);
@@ -549,7 +549,7 @@ __forceinline void SetStates(unsigned cullMode, unsigned blendMode) {
 
 __forceinline void DrawFlares(NiCamera* camera, FlareEffect* flare) {
     const unsigned kDrawTechnique = 2, kAdditive = 5;  // src: GUESS (medium)
-    ((void (*)(void* unused, unsigned slot, int mode, int v, char flush))BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget)(BSGraphics_gRenderTargetManager, sub_141015790(), 3, 0, 0);
+    ((void (*)(void* unused, unsigned slot, int mode, int v, char flush))BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget)(BSGraphics_gRenderTargetManager, GetDepthStencilTarget_MAIN(), 3, 0, 0);
     g_Main_Swap_int_2 = kDrawTechnique;
     SetStates(0, kAdditive);
     flare->SetEffectTexture(0, flare->visibility, 0);
@@ -702,7 +702,7 @@ extern "C" __declspec(dllimport) float fminf(float, float);
 struct BSImagespaceShaderISApplyVolumetricLighting;
 extern "C" unsigned int Return1_157a0();  // 1410157a0
 extern "C" int* BSGraphics_GetVolumetricLightingDefaults();  // 141530c50
-extern "C" float sub_141530d70();
+extern "C" float GetVLTemporalAccumulationFactor();  // 141530d70
 extern "C" long long BSImagespaceShader_Render_65090(void* a1, void* a2);  // 141565090
 extern "C" void sub_14158ac80(BSImagespaceShaderISApplyVolumetricLighting* a1, void* a2);
 extern "C" bool DAT_143331f72;
@@ -898,7 +898,7 @@ long long BSGraphics::RenderLocalMap(void* renderCtx__p) {
     assign_ref((RefObj**)&((Struct_1402485d0_renderCtx_2*)renderCtx)->unk30238, childAt40);
     BSCullingProcess_Process_2b740(((Struct_1402485d0_renderCtx_2*)renderCtx)->unk301F8, 0, 0);
 
-    int slot = sub_141015790();  // src: GUESS (low)
+    int slot = GetDepthStencilTarget_MAIN();  // src: GUESS (low)
     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, slot, 0, 0, 0);
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, 0x11, 0, 1);
     BSGraphics_Renderer_SubmitAccumulator((NiCamera*)renderCtx->unk302B8, (BSShaderAccumulator*)renderCtx->unk302C8, 0);
@@ -1718,7 +1718,7 @@ int BSGraphics::ExecuteImagespacePass(void* effect__p, int lastFrameTarget, int 
     using namespace volumetric_lighting;
     if (!effect->isOn) return lastFrameTarget;
     SetTarget(target);
-    SetDepthInput(kDepthSlot, sub_141015790());
+    SetDepthInput(kDepthSlot, GetDepthStencilTarget_MAIN());
     SetInput(kPreviousFrameSlot, rendertargets::ViewOfTarget(lastFrameTarget));
     SetInput(kLightSlot, g_BSGraphics_ExecuteImagespacePass_qword);
     SetInput(kRepartitionSlot, ViewOf(((const Settings*)BSGraphics_GetVolumetricLightingDefaults())->repartition));
@@ -1728,7 +1728,7 @@ int BSGraphics::ExecuteImagespacePass(void* effect__p, int lastFrameTarget, int 
 
     const Settings* const settings = (const Settings*)BSGraphics_GetVolumetricLightingDefaults();
     const float intensity = ((const Settings*)BSGraphics_GetVolumetricLightingDefaults())->intensity / (float)settings->numSteps;
-    const float lastFrameFactor = effect->isFirstFrame ? 0.0f : sub_141530d70();
+    const float lastFrameFactor = effect->isFirstFrame ? 0.0f : GetVLTemporalAccumulationFactor();
     float parameters[4] = {intensity, lastFrameFactor, 0.0f, 0.0f};  // g_IntensityX_TemporalY
     sub_14158ac80((BSImagespaceShaderISApplyVolumetricLighting*)effect->shader, parameters);
     BSImagespaceShader_Render_65090((char*)effect->shader, nullptr);
@@ -1737,7 +1737,7 @@ int BSGraphics::ExecuteImagespacePass(void* effect__p, int lastFrameTarget, int 
     renderstate::SetTexture(kPreviousFrameSlot, 0);
     renderstate::SetTexture(kMotionSlot, 0);
     SetTarget(rendertargets::kNoTarget);
-    const int previousDepth = (int)Return1_157a0(), depth = sub_141015790();
+    const int previousDepth = (int)Return1_157a0(), depth = GetDepthStencilTarget_MAIN();
     CopyTexture(rendertargets::Depth(previousDepth).texture, rendertargets::Depth(depth).texture);
     effect->isFirstFrame = false;
     return target;

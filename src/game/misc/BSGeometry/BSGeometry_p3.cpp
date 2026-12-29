@@ -8,7 +8,7 @@
 #include "types/BSGeometry.h"
 typedef char (*VFc)(void*);
 extern "C" void sub_141569460(void*);
-extern "C" void sub_141569470(void*, void*);
+extern "C" void BSShaderPropertyLightData_PopLightListFence(void*, void*);  // 141569470
 extern "C" char BSLight_BoundWithinLightRadius(void*, float*, long long, float);  // 1415768e0
 extern "C" void BSLight_AddGeometry(void*, BSGeometry*);  // 1415765d0
 
@@ -56,7 +56,7 @@ unsigned char BSGeometry::UpdateLightList(ShadowSceneNode* sceneNode /* src: GUE
                 iter++;
             }
         }
-        sub_141569470(shaderProp->lightData, this);
+        BSShaderPropertyLightData_PopLightListFence(shaderProp->lightData, this);
         this->flags |= 0x400000;
     }
     return 1;

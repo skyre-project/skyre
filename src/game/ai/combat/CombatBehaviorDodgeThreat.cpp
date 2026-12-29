@@ -65,7 +65,7 @@ extern "C" __declspec(thread) char* state_tls6a0;
 extern "C" float DAT_14324430c;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" bool CombatUtilities_IsStaggeredOrRecoiling(const Actor* target /* src: GUESS (low) */);  // 14086aa30
-extern "C" void sub_1408728f0(char* state, CombatBehaviorThread* node);
+extern "C" void CombatBehaviorAccessors_Fail(char* state, CombatBehaviorThread* node);  // 1408728f0
 extern "C" void CombatBehaviorThread_Ascend(char* thread /* src: GUESS (low) */);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* thread /* src: GUESS (low) */, char* value /* src: GUESS (low) */);  // 1408732d0
 extern "C" void CombatPath_Update(char* obj /* src: GUESS (low) */);  // 1408d8da0
@@ -284,7 +284,7 @@ void CombatBehaviorDodgeThreat::Update() {
         cur = (CombatPathT*)detectState->path;
         unsigned state = cur->state;  // src: GUESS (medium)
         if (state == 5) {
-            sub_1408728f0((char*)cur, nullptr);
+            CombatBehaviorAccessors_Fail((char*)cur, nullptr);
         } else if ((unsigned)(state - 1) > 2 && cur) {
             detectState->path = nullptr;
             if (_InterlockedExchangeAdd((volatile long*)&cur->_refCount, -1) == 1) {

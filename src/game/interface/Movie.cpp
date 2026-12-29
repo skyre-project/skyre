@@ -81,7 +81,7 @@ extern "C" bool BSGraphics_MapBuffer(void* a1, void* a2, unsigned int a3, void* 
 extern "C" void sub_14100e460(void* a, void* b);
 extern "C" void sub_14101cd00(void* a, const void* b);
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
-extern "C" int sub_141015790();
+extern "C" int GetDepthStencilTarget_MAIN();  // 141015790
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* unused, unsigned slot, int v, int mode, char flush);  // 141015670
 extern "C" void BSGraphics_Renderer_ApplyState(void* self, char flag);  // 14100a050
 extern "C" long long BSGraphics_Renderer_Begin(void* a1, unsigned int a2);  // 141009d30
@@ -250,7 +250,7 @@ bool Movie::Update(long long a2 /* src: GUESS (low) */, char forceContinue /* sr
         sub_14101cd00(g_BSGraphics_ShadowSampleSet, &blob);
     }
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, 0, 0, 1);
-    int slot = sub_141015790();  // src: GUESS (medium) depth-stencil slot from getter
+    int slot = GetDepthStencilTarget_MAIN();  // src: GUESS (medium) depth-stencil slot from getter
     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, slot, 0, 0, 0);
     BSGraphics_Renderer_ApplyState(BSGraphics_gRenderer, 0);
     if (!pMoviePlayer->IsRendererInsideFrame())

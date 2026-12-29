@@ -629,7 +629,7 @@ struct Struct_140697b20_owner {
 };
 static_assert(sizeof(Struct_140697b20_owner) == 0x128, "Struct_140697b20_owner layout");
 }
-extern "C" char sub_14021cd70(long long* o);
+extern "C" char NiAVObject_HasSkinInstanceRecursive(long long* o);  // 14021cd70
 extern "C" char sub_140697330(Actor* a, char* o, NiNode* c);
 extern "C" void sub_14038a660(unsigned int a, char* b);
 // Opaque_140697d10_v48: an object the code only passes on; src: SHAPE (class not known)
@@ -1263,7 +1263,7 @@ struct Struct_1406a1020_target {
 };
 static_assert(sizeof(Struct_1406a1020_target) == 0x48, "Struct_1406a1020_target layout");
 }
-extern "C" long long sub_14026eb30(BSFadeNode* obj, unsigned idx);
+extern "C" long long BSFadeNode_GetFurnitureMarkerAt(BSFadeNode* obj, unsigned idx);  // 14026eb30
 extern "C" int sub_14026f100(TESFurniture* a1, char* a2, int a3);
 namespace {
 // Struct_1406a1470_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -2127,7 +2127,7 @@ body:
         do {
             childArray = (Opaque_140697b20_childArray*)owner->unk118;
             childRef = (Struct_140697b20_childRef*)((char**)childArray)[childIndex];
-            if (childRef && sub_14021cd70((long long*)childRef) && sub_140697330(this, (char*)childRef, outList)) {
+            if (childRef && NiAVObject_HasSkinInstanceRecursive((long long*)childRef) && sub_140697330(this, (char*)childRef, outList)) {
                 if (!mode)
                     childRef->unkF4 &= ~1u;
                 sub_14038a660(mode, (char*)childRef);
@@ -3150,7 +3150,7 @@ unsigned Actor::GetCurrentProcessEntryValue() {
             if (subData) {
                 unsigned index = this->currentProcess->GetCurrentFurnitureMarkerID();  // src: GUESS (medium)
                 BSFadeNode* lookup = (BSFadeNode*)((TESObjectREFR*)target)->Get3D2();  // src: GUESS (low)
-                Struct_1406a1020_entry* entry = (Struct_1406a1020_entry*)sub_14026eb30(lookup, index);  // src: GUESS (low)
+                Struct_1406a1020_entry* entry = (Struct_1406a1020_entry*)BSFadeNode_GetFurnitureMarkerAt(lookup, index);  // src: GUESS (low)
                 if (entry) {
                     unsigned count = this->currentProcess->GetCurrentFurnitureMarkerID();  // src: GUESS (low)
                     result = sub_14026f100(subData, (char*)entry, count);

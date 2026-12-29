@@ -710,7 +710,7 @@ static_assert(sizeof(Struct_1402383b0_form) == 0x1A0, "Struct_1402383b0_form lay
 struct Opaque_1402383b0_lev;
 extern "C" unsigned int sub_1401e8420(void* p);
 extern "C" bool ExtraDataList_HasOnlyBenignExtrasWithType21(char* list);  // 14015f220
-extern "C" unsigned char sub_1401e0a10(InventoryChanges* self, long long key);
+extern "C" unsigned char TESContainer_HasItem(InventoryChanges* self, long long key);  // 1401e0a10
 namespace {
 struct Node_1402383b0 {
     char* data;
@@ -1205,9 +1205,9 @@ struct LNode {
     LNode* next;
 };
 
-// sub_1401e0a10  name: InventoryChanges::ContainsBoundObject  // src: GUESS (confidence: low) (linear scan of pointer array comparing entry+8 to key; callers are InventoryChanges getters; prerelease file i)
+// sub_1401e0a10  name: TESContainer::HasItem  // src: COMMUNITY (CrashLogger; the code agrees: called with base container and item, returns found flag)
 // sub_1401e0a10: linear search over pointer array at self+8 (count self+0x10) for key at +8.
-unsigned char InventoryChanges::ContainsBoundObject(TESBoundObject* key /* src: GUESS (medium) */) {
+unsigned char InventoryChanges::HasItem_e0a10(TESBoundObject* key /* src: GUESS (medium) */) {
     SKD_FN(1401e0a10);
     // Header marks +0x10 as totalWeight and +8 as owner; this code reads them as count and array, so keep the raw casts.
     unsigned int count = *(unsigned int*)&this->totalWeight;  // src: GUESS (medium)
@@ -3050,7 +3050,7 @@ unsigned int InventoryChanges::GetCount(unsigned char includeAll /* src: GUESS (
             if (ow) {
                 if (ow->GetCalcLevel()) {
                     InventoryChanges* c = (InventoryChanges*)(this->owner ? ((TESObjectREFR*)*(char**)&this->owner)->GetCalcLevel() : nullptr);
-                    countable = sub_1401e0a10(c, *(long long*)e) == 0;
+                    countable = TESContainer_HasItem(c, *(long long*)e) == 0;
                 }
             }
         }
@@ -3253,7 +3253,7 @@ unsigned int InventoryChanges::CountItemsByFormType(int typeFilter /* src: GUESS
                 ownerContainer = (char*)ownerRef->GetCalcLevel();
             else
                 ownerContainer = 0;
-            if (!((unsigned char (*)(char* self, TESBoundObject* key))sub_1401e0a10)(ownerContainer, entryForm)) {
+            if (!((unsigned char (*)(char* self, TESBoundObject* key))TESContainer_HasItem)(ownerContainer, entryForm)) {
                 int entryCount = *(int*)((char*)cursor[0] + 0x10);  // src: GUESS (medium) (entry count)
                 if (entryCount > 0)
                     total += entryCount;
@@ -3373,7 +3373,7 @@ int InventoryChanges::GetGoldAmount() {
     }
     for (__int64** node = *(__int64***)this; node && (node[1] || *node); node = (__int64**)node[1]) {  // src: GUESS (medium)
         TESBoundObject* key2 = (TESBoundObject*)(**node);  // src: GUESS (medium)
-        if (key2 && TESContainer_IsGold((char*)key2) && (!ownerBase || !((unsigned char (*)(char* self, TESBoundObject* key /* src: GUESS (medium) */))sub_1401e0a10)(ownerBase, key2))) {
+        if (key2 && TESContainer_IsGold((char*)key2) && (!ownerBase || !((unsigned char (*)(char* self, TESBoundObject* key /* src: GUESS (medium) */))TESContainer_HasItem)(ownerBase, key2))) {
             int value = *((int*)*node + 4);  // src: GUESS (medium)
             if (value > 0)
                 total += value;
@@ -3594,7 +3594,7 @@ uint64_t* InventoryChanges::TransferAllItems_14023a5a0(s64 unusedArg2 /* src: GU
                 if (inv && ((char* (*)(long long self))TESObjectREFR_GetCalcLevel_e8660)(inv)) {
                     long long inv2 = ((_QWORD*)this)[1];
                     InventoryChanges* invMgr = (InventoryChanges*)(inv2 ? ((char* (*)(long long self))TESObjectREFR_GetCalcLevel_e8660)(inv2) : nullptr);  // src: GUESS (medium)
-                    if (((unsigned char (*)(InventoryChanges* self, TESBoundObject* key))sub_1401e0a10)(invMgr, entryData->object)) {
+                    if (((unsigned char (*)(InventoryChanges* self, TESBoundObject* key))TESContainer_HasItem)(invMgr, entryData->object)) {
                         entryNode = (_QWORD*)*nextLink;
                         continue;
                     }
@@ -3955,7 +3955,7 @@ void InventoryChanges::AddOwnershipToAllItems(TESForm* arg /* src: GUESS (low) *
                 if (innerNode == nullptr || innerNode->item == nullptr) {
                     if (this->owner != nullptr && this->owner->GetCalcLevel() != nullptr) {
                         InventoryChanges* ownerObj = (InventoryChanges*)((this->owner == nullptr) ? nullptr : this->owner->GetCalcLevel());  // src: GUESS (medium)
-                        matched = ((char (*)(InventoryChanges* a, void* b))sub_1401e0a10)(ownerObj, element->object);
+                        matched = ((char (*)(InventoryChanges* a, void* b))TESContainer_HasItem)(ownerObj, element->object);
                         if (matched != 0) {
                             goto LAB_adv;
                         }
@@ -4110,7 +4110,7 @@ unsigned int InventoryChanges::CalculateTotalWeight(char flag2 /* src: GUESS (lo
                 } else {
                     ownerRefr2 = this->owner;
                     ownerContainer = ownerRefr2 ? (char*)ownerRefr2->GetCalcLevel() : 0;
-                    if (!((unsigned char (*)(char* self, long long key))sub_1401e0a10)(ownerContainer, (long long)pairObj))
+                    if (!((unsigned char (*)(char* self, long long key))TESContainer_HasItem)(ownerContainer, (long long)pairObj))
                         needsRecount = true;
                 }
                 if (needsRecount) {

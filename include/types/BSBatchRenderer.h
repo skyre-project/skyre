@@ -51,11 +51,11 @@ struct BSBatchRenderer {
     SKD_METHOD void Destruct();                         // sub_14155eaf0
     SKD_METHOD void ClearCache();                       // sub_14155ec70
     SKD_METHOD char TryLookupRenderPass(uint32_t* keyPtr /* src: GUESS (medium) */, void* ctx /* src: GUESS (low) */, void* extra /* src: GUESS (low) */); // sub_14155fc90
-    SKD_METHOD char sub_14155fd40(unsigned int* outKey /* src: GUESS (medium) */, void* context /* src: GUESS (low) */, void** chain /* src: GUESS (medium) */); // sub_14155fd40
+    SKD_METHOD char GetNextActivePassIndex(unsigned int* outKey /* src: GUESS (medium) */, void* context /* src: GUESS (low) */, void** chain /* src: GUESS (medium) */); // sub_14155fd40
     SKD_METHOD char RenderPassBucket(unsigned int* technique /* src: GUESS (high) */, int* bucket /* src: GUESS (high) */, void* ctx /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */); // sub_14155ff40
     SKD_METHOD char sub_1415602b0(unsigned* keyPtr /* src: GUESS (medium) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */); // sub_1415602b0
     SKD_METHOD void RegisterPassCommon(unsigned int* outFlags /* src: GUESS (medium) */, int* outIdx /* src: GUESS (medium) */, char* ctx /* src: GUESS (low) */, unsigned int key /* src: GUESS (medium) */); // sub_141560d10
-    SKD_METHOD char* sub_141561650(float* plane /* src: GUESS (medium) */, float* basis /* src: GUESS (low) */, bool subtractPlaneW /* src: GUESS (low) */); // sub_141561650
+    SKD_METHOD char* StartGroupingAlphas(float* plane /* src: GUESS (medium) */, float* basis /* src: GUESS (low) */, bool subtractPlaneW /* src: GUESS (low) */); // sub_141561650
     SKD_METHOD void RenderAlphaGroup(const float* viewDir /* src: GUESS (medium) */, float scale /* src: GUESS (low) */, float baseThreshold /* src: GUESS (low) */, unsigned int renderFlags /* src: GUESS (low) */); // sub_1415618b0
     SKD_METHOD BSBatchRenderer* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_141561e40
     SKD_METHOD void ClearGroupEntries();                // sub_14155ee00

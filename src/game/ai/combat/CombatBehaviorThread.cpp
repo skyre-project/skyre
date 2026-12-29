@@ -102,7 +102,7 @@ extern "C" void SaveGameWarning(void* a, ...);  // 140614100
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* s, void* dst, unsigned n, unsigned count);  // 140637e70
 extern "C" void CombatBehaviorController_QueueThread(char* self, long long item);  // 14086e1c0
 extern "C" void* CombatBehaviorController_RemoveThread(CombatBehaviorController* a1, CombatBehaviorThread* a2);  // 14086e2a0
-extern "C" __int64 sub_140874660(char* a1, unsigned long long* a2);
+extern "C" __int64 CombatBehaviorTreeManager_FindRootNode(char* a1, unsigned long long* a2);  // 140874660
 extern "C" __int64 CombatBehaviorTreeNode_FindChild(void* a1, unsigned long long* a2);  // 1408754d0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
@@ -308,7 +308,7 @@ static_assert(sizeof(Struct_14088cff0_cache) == 0x118, "Struct_14088cff0_cache l
 extern "C" void ActorEquipManager_EquipObject_dc310(void* param_1, long long param_2, long long param_3, long long param_4, unsigned param_5, long long param_6, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10);  // 1406dc310
 extern "C" void ActorEquipManager_UnequipSlot(void* self, Actor* actor, BGSEquipSlot* x, bool flag);  // 1406dce50
 extern "C" bool CombatInventoryItemDataMap_GetCount_247e0(char* a1, void* a2);  // 1408247e0
-extern "C" void sub_1408728f0(char* a1, char* a2);
+extern "C" void CombatBehaviorAccessors_Fail(char* a1, char* a2);  // 1408728f0
 extern "C" char CombatBehaviorEquipContext_EquipItem(char* a1);  // 14088ce20
 extern "C" void* DAT_1431a42f8;
 extern "C" TESObjectWEAP* DAT_1431df2c0;
@@ -968,7 +968,7 @@ void CombatBehaviorThread::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (hig
                         crt_Init_thread_footer(&CombatBehaviorTree_ctor_guard);
                     }
                 }
-                childRef = sub_140874660(g_CombatBehaviorTreeManager_func_data, &nameStr.data);
+                childRef = CombatBehaviorTreeManager_FindRootNode(g_CombatBehaviorTreeManager_func_data, &nameStr.data);
                 if (!childRef) {
                     void* prevNode = childIndex ? self->previousNode : nullptr;  // src: GUESS (low)
                     Struct_140873750_curNode* curNode = (Struct_140873750_curNode*)self->previousNode;  // src: GUESS (low)
@@ -1016,7 +1016,7 @@ void CombatBehaviorThread::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (hig
             *(long long*)&self->currentNode = resolvedRef;
             if (!resolvedRef) {
                 Struct_140874660* rootNode = (Struct_140874660*)CombatBehaviorTreeManager_func();  // src: GUESS (low)
-                *(long long*)&self->currentNode = sub_140874660((char*)rootNode, &afterStr.data);
+                *(long long*)&self->currentNode = CombatBehaviorTreeManager_FindRootNode((char*)rootNode, &afterStr.data);
             }
         }
     }
@@ -1280,7 +1280,7 @@ found:
             if (sub_140856750(timer_ctx->unk08)) {
                 if (!test_bit(flags_obj->unk3C, 5)) {
                     // Timer fired with the clear-flag unset: ascend the current combat thread (CombatBehaviorThread_AscendCurrent).
-                    sub_1408728f0(nullptr, nullptr);
+                    CombatBehaviorAccessors_Fail(nullptr, nullptr);
                 }
             }
             return;

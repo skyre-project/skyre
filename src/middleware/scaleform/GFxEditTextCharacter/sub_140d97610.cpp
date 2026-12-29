@@ -128,7 +128,7 @@ extern "C" long GFxResource_AddRef_077d0(char* obj);  // 140d077d0
 extern "C" char GFxMovieRoot_FindExportedResource(void* a1, void* a2, void* a3, void* a4);  // 140d47d20
 extern "C" void GASEnvironment_LogScriptWarning(char* a1, const char* a2, ...);  // 140d2bd90
 extern "C" GASBitmapData* GFx_LoadBitmap_GString(GASEnvironment* a1, unsigned long long* a2);  // 140dabe60
-extern "C" char* sub_140e249e0(void* p, unsigned int flags);
+extern "C" char* GFxShapeWithStyles_ctor_249e0(void* p, unsigned int flags);  // 140e249e0
 extern "C" long long GFxShapeWithStyles_SetToImage(char* a1, char* a2, char a3);  // 140e2b960
 extern "C" long GFxResource_AddRef_26370(void* a1);  // 140e26370
 extern "C" void GFxResource_Release_2b2b0(void* a1);  // 140e2b2b0
@@ -226,7 +226,7 @@ extern "C" void sub_140d97610(GFxEditTextCharacter* a1, Struct_140d97610_a2* a2)
                 }
                 char* shape = 0;
                 if (shapeMem)
-                    shape = sub_140e249e0(shapeMem, 0x1FF0);
+                    shape = GFxShapeWithStyles_ctor_249e0(shapeMem, 0x1FF0);
                 GFxShapeWithStyles_SetToImage(shape, (char*)r15, 1);
                 Struct_140d97610_dst* dst = (Struct_140d97610_dst*)*(char**)(base + off);
                 if (shape)

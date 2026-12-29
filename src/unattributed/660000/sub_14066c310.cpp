@@ -4,7 +4,7 @@
 #include "types/NiNode.h"
 #include <intrin.h>
 
-extern "C" unsigned long sub_140eec430(void* p);
+extern "C" unsigned long QueueNiRefObjectForDeferredRelease(void* p);  // 140eec430
 
 namespace {
 struct RefGuard {
@@ -23,6 +23,6 @@ extern "C" int sub_14066c310(NiNode* self /* src: GUESS (low) */) {
     if (self)
         _InterlockedIncrement((volatile long*)&self->_refCount);
     RefGuard guard(&held);  // src: GUESS (high) (RAII release at scope exit)
-    sub_140eec430(&held);
+    QueueNiRefObjectForDeferredRelease(&held);
     return 2;
 }

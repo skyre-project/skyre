@@ -209,7 +209,7 @@ extern "C" float IMovementState_NormalizeSpeed(char* self, float a2);  // 1411d6
 extern "C" float Actor_GetNormalizedAngleAcceleration(char* self);  // 140686220
 extern "C" float Actor_GetNormalizedDeceleration(char* self);  // 1406861e0
 extern "C" float Actor_GetNormalizedAcceleration(char* self);  // 1406861a0
-extern "C" bool sub_1407559b0(char* a);
+extern "C" bool PlayerCharacter_QWarnToLeave(char* a);  // 1407559b0
 extern "C" void PlayerCharacter_SetBusyActivatingTeleportDoor(char* a);  // 1407559d0
 extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* a1, char* a2);  // 14017e4b0
 extern "C" unsigned char AIProcess_GetGreetingFlag(char* a);  // 1406f5250
@@ -895,7 +895,7 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
         }
 
     L17ed:
-        if (this->warnToLeave && sub_1407559b0(PLAYER) && ta && Actor_IsPathingComplete(actor)) {
+        if (this->warnToLeave && PlayerCharacter_QWarnToLeave(PLAYER) && ta && Actor_IsPathingComplete(actor)) {
             if ((char*)ta != PLAYER || actor->RequestLOS((Actor*)PLAYER, 3)) {
                 TESTopicInfo* ev = BGSStoryTeller_pInstance->GetRunningQuestTopicInfo(7, 0x4d, actor, ta, 0, 0);
                 unsigned h;  // rbp+0x1c

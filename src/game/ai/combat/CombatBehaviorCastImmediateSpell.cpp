@@ -31,10 +31,10 @@ static_assert(sizeof(Struct_1408b5180_ctx) == 0x8, "Struct_1408b5180_ctx layout"
 struct Opaque_1408b5180_cleanupObj;
 extern "C" unsigned int DAT_14369a278;
 extern "C" bool sub_14080ba70(void* a);
-extern "C" void CombatBehaviorThread_Ascend(void* a);
-extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);
-extern "C" unsigned char CombatBehaviorContextMagic_CheckStartCast(CombatBehaviorTreeNodeObjectBase* a);
-extern "C" char CombatBehaviorContextMagic_CastSpell(char* a, char b);
+extern "C" void CombatBehaviorThread_Ascend(void* a);  // 140872fa0
+extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);  // 1408732d0
+extern "C" unsigned char CombatBehaviorContextMagic_CheckStartCast(CombatBehaviorTreeNodeObjectBase* a);  // 1408b4860
+extern "C" char CombatBehaviorContextMagic_CastSpell(char* a, char b);  // 1408b42d0
 struct CombatBehaviorTreeNode;
 struct CombatProjectileAimController;
 struct MagicCaster;
@@ -51,13 +51,13 @@ namespace {
 }
 extern "C" unsigned int DAT_14324430c;
 extern "C" float DAT_1420a2a70;
-extern "C" CombatProjectileAimController* CombatBehaviorContextMagic_StopCast(CombatBehaviorTreeNode* s);
-extern "C" char CombatBehaviorContextMagic_CheckAim(CombatBehaviorTreeNode* s, float f);
+extern "C" CombatProjectileAimController* CombatBehaviorContextMagic_StopCast(CombatBehaviorTreeNode* s);  // 1408b4780
+extern "C" char CombatBehaviorContextMagic_CheckAim(CombatBehaviorTreeNode* s, float f);  // 1408b4b00
 extern "C" void sub_1408b4520(CombatBehaviorTreeNode* s);
-extern "C" void CombatProjectileAimController_UpdateAimPoint(CombatProjectileAimController* p);
-extern "C" unsigned char CombatBehaviorContextMagic_CheckDetection(CombatBehaviorTreeNodeObjectBase* s);
-extern "C" void MagicCaster_StartCast(MagicCaster* s);
-extern "C" void sub_1408728f0(char* a);
+extern "C" void CombatProjectileAimController_UpdateAimPoint(CombatProjectileAimController* p);  // 14080c230
+extern "C" unsigned char CombatBehaviorContextMagic_CheckDetection(CombatBehaviorTreeNodeObjectBase* s);  // 1408b4a00
+extern "C" void MagicCaster_StartCast(MagicCaster* s);  // 1405cdc00
+extern "C" void CombatBehaviorAccessors_Fail(char* a);  // 1408728f0
 namespace {
 struct Ref16 {
     char* p;
@@ -154,7 +154,7 @@ void CombatBehaviorCastImmediateSpell::Update() {
                 *(unsigned int*)&timerState->holdTimer.targetTime = 0x3E800000u;
             }
         } else {
-            sub_1408728f0((char*)timerState);
+            CombatBehaviorAccessors_Fail((char*)timerState);
         }
     }
 }

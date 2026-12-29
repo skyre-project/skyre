@@ -48,29 +48,29 @@ extern "C" char desc_1420dba80[];
 extern "C" char desc_1420e0118[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);
-extern "C" bool BaseExtraList_HasExtra(char* self, unsigned idx);
-extern "C" void* ExtraDataList_ctor(char* self);
-extern "C" bool ExtraDataList_IsInventoryStackable(char* list, bool allowWorn);
-extern "C" void ExtraDataList_SetCount(char* self, unsigned short v);
-extern "C" void* ExtraDataList_SetOriginalReferenceExtra(char* a1, int* a2);
-extern "C" void ExtraDataList_RemoveOriginalReferenceExtra(char* self);
-extern "C" unsigned int* ExtraDataList_GetOriginalReference(long long a1, unsigned int* a2);
-extern "C" bool ExtraDataList_IsWorn(BaseExtraList* self, char a, char b);
-extern "C" unsigned char ExtraDataList_HasLeveledItem(BaseExtraList* self);
-extern "C" unsigned int ExtraDataList_GetCount_648f0(void* self);
-extern "C" bool ExtraDataList_HasQuestObjectAlias(void* self);
-extern "C" unsigned char sub_1401e0a10(char* self, long long key);
-extern "C" unsigned int TESContainer_GetObjectCount(const Container* self, const void* key);
-extern "C" void InventoryEntryData_dtor(Owner* self);
-extern "C" bool ItemChange_HasUniqueID(void* self);
-extern "C" void InventoryChanges_AddChangeItem(Changes* self, Entry* entry, bool deleteEntry);
+extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
+extern "C" bool BaseExtraList_HasExtra(char* self, unsigned idx);  // 1401573e0
+extern "C" void* ExtraDataList_ctor(char* self);  // 140157420
+extern "C" bool ExtraDataList_IsInventoryStackable(char* list, bool allowWorn);  // 14015f0b0
+extern "C" void ExtraDataList_SetCount(char* self, unsigned short v);  // 140160760
+extern "C" void* ExtraDataList_SetOriginalReferenceExtra(char* a1, int* a2);  // 140164150
+extern "C" void ExtraDataList_RemoveOriginalReferenceExtra(char* self);  // 140164230
+extern "C" unsigned int* ExtraDataList_GetOriginalReference(long long a1, unsigned int* a2);  // 1401642a0
+extern "C" bool ExtraDataList_IsWorn(BaseExtraList* self, char a, char b);  // 140164630
+extern "C" unsigned char ExtraDataList_HasLeveledItem(BaseExtraList* self);  // 140164840
+extern "C" unsigned int ExtraDataList_GetCount_648f0(void* self);  // 1401648f0
+extern "C" bool ExtraDataList_HasQuestObjectAlias(void* self);  // 140172d30
+extern "C" unsigned char TESContainer_HasItem(char* self, long long key);  // 1401e0a10
+extern "C" unsigned int TESContainer_GetObjectCount(const Container* self, const void* key);  // 1401e0b10
+extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
+extern "C" bool ItemChange_HasUniqueID(void* self);  // 140229260
+extern "C" void InventoryChanges_AddChangeItem(Changes* self, Entry* entry, bool deleteEntry);  // 14022cd20
 extern "C" void sub_140240a90(long long* head, long long* val, long long (*cb)(long long, void*), void* arg);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
-extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);
-extern "C" void BSReadWriteLock_UnlockForRead(void* p);
-extern "C" void operator_delete_sized(__int64 aw1);
-extern "C" void* RTDynamicCast_a97da(void* a1, long a2, void* a3, void* a4, int a5);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
+extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
+extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
+extern "C" void* RTDynamicCast_a97da(void* a1, long a2, void* a3, void* a4, int a5);  // 1415a97da
 // 1415a97da
 namespace {
 
@@ -179,10 +179,10 @@ static __forceinline void destroy_entry(InvEntry* e) {
 struct ExtraDataList;
 struct InventoryEntryData;
 struct TESForm;
-extern "C" void ExtraDataList_CompareList(void* dst, void* src);
-extern "C" void ExtraDataList_SetHealth(ExtraDataList* self, float h);
-extern "C" InventoryEntryData* InventoryEntryData_ctor(InventoryEntryData* self, TESForm* a, unsigned int b);
-extern "C" void ItemChange_AddExtraDataHead(void* p1, void* p2, bool p3);
+extern "C" void ExtraDataList_CompareList(void* dst, void* src);  // 140159ec0
+extern "C" void ExtraDataList_SetHealth(ExtraDataList* self, float h);  // 140160630
+extern "C" InventoryEntryData* InventoryEntryData_ctor(InventoryEntryData* self, TESForm* a, unsigned int b);  // 140227ef0
+extern "C" void ItemChange_AddExtraDataHead(void* p1, void* p2, bool p3);  // 140228290
 // 140cde250
 namespace {
 
@@ -480,7 +480,7 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /*
         if (refA && refA->GetCalcLevel()) {
             TESObjectREFR* refB = (TESObjectREFR*)srcChanges->unk08;
             char* contB = refB ? (char*)refB->GetCalcLevel() : nullptr;
-            if (sub_1401e0a10(contB, (long long)srcEntry->obj)) {
+            if (TESContainer_HasItem(contB, (long long)srcEntry->obj)) {
                 destroy_entry(newEntry);
                 continue;
             }

@@ -99,7 +99,7 @@ extern "C" char DAT_14196fe98[];
 extern "C" char DAT_141816ad8[];
 extern "C" char DAT_14196fea8[];
 extern "C" void UI3DSceneManager_DrawUIElements(void* obj, int edx, int r8, int r9);  // 1409899c0
-extern "C" void sub_1410107b0(void* p);
+extern "C" void BSGraphics_Renderer_SetPerFrameBuffers(void* p);  // 1410107b0
 extern "C" char DAT_143331f40[];
 extern "C" long long DAT_1433d40a0;
 extern "C" char DAT_143335600[];
@@ -236,12 +236,12 @@ struct FixedStrGuard {
 }
 extern "C" void* vtbl_1417e16e8;
 extern "C" void* vtbl_1417e1408;
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);
-extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);
-extern "C" unsigned int BSTextureDB_Demand(void* param_1, void* param_2, bool param_3, char param_4, int param_5, unsigned char param_6, char param_7);
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
+extern "C" unsigned int BSTextureDB_Demand(void* param_1, void* param_2, bool param_3, char param_4, int param_5, unsigned char param_6, char param_7);  // 140fd39a0
 extern "C" char* sub_14116f410(void* a);
-extern "C" long long BSScaleformExternalTexture_SetTexture(BSScaleformExternalTexture* a1, NiTexture* a2);
-extern "C" long long BSScaleformExternalTexture_LoadPNG(BSScaleformExternalTexture* a1, void* a2);
+extern "C" long long BSScaleformExternalTexture_SetTexture(BSScaleformExternalTexture* a1, NiTexture* a2);  // 14116f4f0
+extern "C" long long BSScaleformExternalTexture_LoadPNG(BSScaleformExternalTexture* a1, void* a2);  // 14116f5c0
 // 14116f5c0
 namespace {
 __forceinline FixedStrGuard::FixedStrGuard(const char* s) {
@@ -332,7 +332,7 @@ void BookMenu::PostDisplay() {
     GFxMovieView* uiMovie = (GFxMovieView*)this->uiMovie;
     if (uiMovie) {
         uiMovie->vtbl->Display(uiMovie);
-        sub_1410107b0(BSGraphics_gRenderer);
+        BSGraphics_Renderer_SetPerFrameBuffers(BSGraphics_gRenderer);
         return UI3DSceneManager_DrawUIElements(UI3DSceneManager_pInstance, 3, 0, 0);
     }
 }

@@ -319,7 +319,7 @@ struct AllocFunc {
 
 }
 struct MenuTopicManager;
-extern "C" void sub_1405f0820(MenuTopicManager*);
+extern "C" void MenuTopicManager_SkipText(MenuTopicManager*);  // 1405f0820
 // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 namespace {
 struct TagScope_14092ac00 {
@@ -638,7 +638,7 @@ void DialogueMenu::ShowTopicList(bool resetSelection /* src: GUESS (low) */) {
 void DialogueMenu::SkipText() {
     SKD_FN(14092ab30);
     EnterCriticalSection((LPCRITICAL_SECTION)MenuTopicManager_pInstance->criticalSection);
-    sub_1405f0820(MenuTopicManager_pInstance);
+    MenuTopicManager_SkipText(MenuTopicManager_pInstance);
     LeaveCriticalSection((LPCRITICAL_SECTION)MenuTopicManager_pInstance->criticalSection);
 }
 

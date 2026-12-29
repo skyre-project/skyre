@@ -1,4 +1,4 @@
-// name: SumLinkedListField18  // src: GUESS (confidence: low) (walks next pointer at +0x0, accumulates the 64-bit value at +0x18; class unknown)
+// name: hkFreeList::_calcTotalNumElements  // src: COMMUNITY (CrashLogger; the code agrees: sums element count over linked blocks)
 // Sums offset +0x18 across a singly-linked list (next at +0x0).
 #include <stdint.h>
 #include "skd_ints.h"

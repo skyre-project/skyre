@@ -343,10 +343,10 @@ float GamePlayFormulas::GetSkillTrainingCost(unsigned int skill /* src: GUESS (m
     return ((float)costTier * fTrainingMultCost * (float)skill) + fTrainingBaseCost;
 }
 
-// sub_140421420  name: GamePlayFormulas::ConvertIntToScaledFloat  // src: GUESS (confidence: low) (single body casts int to float and multiplies by a global constant; no class context)
+// sub_140421420  name: GamePlayFormulas::SwimBreathDamage  // src: COMMUNITY (CrashLogger; the code agrees: multiplies by fActorSwimBreathDamage)
 // sub_140421420: convert int to float and scale by DAT_1420a8c18
 // static
-float GamePlayFormulas::ConvertIntToScaledFloat(int a1) {
+float GamePlayFormulas::SwimBreathDamage_21420(int a1) {
     SKD_FN(140421420);
     return (float)a1 * fActorSwimBreathDamage;
 }

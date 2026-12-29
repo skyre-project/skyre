@@ -212,7 +212,7 @@ struct TESObjectWEAP : public TESBoundObject, public TESFullName, public TESMode
     SKD_METHOD long long SetNumProjectiles(unsigned int key /* src: GUESS (low) */);    // sub_14028bff0
     SKD_METHOD int GetOwnerScaledWeightInt();           // sub_14028c120
     SKD_METHOD void* GetEmbeddedNodeIfValid();          // sub_14028c280
-    SKD_METHOD float CalculateSmithingImprovementValue(float valueHi /* src: GUESS (low) */, float valueLo /* src: GUESS (low) */); // sub_140421960
+    SKD_METHOD float GetTemperedFormSkillAdvanceAmount_21960(float valueHi /* src: GUESS (low) */, float valueLo /* src: GUESS (low) */); // sub_140421960
     SKD_METHOD void GetLinkedRefPosition(void* outTriple__p, TESObjectREFR* refObj /* src: GUESS (medium) */); // sub_14028c330
     SKD_METHOD bool IsStateEight();                     // sub_140241120
     SKD_METHOD void Destruct();                         // sub_140289310

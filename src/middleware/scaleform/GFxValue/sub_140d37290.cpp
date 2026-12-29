@@ -67,7 +67,7 @@ struct NoChangeFilter : gfx::FilterDesc {
 }  // namespace
 
 extern "C" void GFxASCharacter_AddToPreDisplayList(Character* self, MovieRoot* root);  // 140d311b0: AddToPreDisplayList
-extern "C" void sub_140d4ff00(MovieRoot* root, Character* character);  // takes it out of the list again
+extern "C" void GFxMovieRoot_RemovePrePassCharacter(MovieRoot* root, Character* character);  // 140d4ff00: takes it out of the list again
 
 // Blur and everything that is made from it is drawn in two passes, if it is wider than a pixel and the renderer says so.
 static __forceinline bool NeedsTwoPasses(const gfx::FilterDesc& filter, const RenderConfig* config) {
@@ -100,7 +100,7 @@ static __forceinline void UpdateFilters(Character* self, MovieRoot* root, const 
             GArrayData_Resize_36ed0(&self->filters->mainPassFilters, 0);
             GArrayData_Resize_36ed0(&self->filters->filters, 0);
             if (self->IsInPreDisplayList()) {
-                sub_140d4ff00(root, self);
+                GFxMovieRoot_RemovePrePassCharacter(root, self);
                 self->flags &= ~kInPreDisplayList;
             }
         }

@@ -1,4 +1,4 @@
-// name: BSInputDevice::AddAnalogEvent  // src: GUESS (confidence: low) (appends a 0x30-byte entry to a linked list at +0x558/+0x560, capped at 2, storing x/y floats and an )
+// name: BSInputEventQueue::EnqueueThumbstickEvent  // src: COMMUNITY (CrashLogger; the code agrees: queues type 2 event with thumbstick floats from gamepad)
 #include <windows.h>
 
 namespace {

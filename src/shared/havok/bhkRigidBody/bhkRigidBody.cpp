@@ -471,7 +471,7 @@ struct MemberRef {
     ~MemberRef() {}
 };
 }
-extern "C" void sub_141056cf0(bhkRigidBody*);
+extern "C" void bhkRigidBody_dtor(bhkRigidBody*);  // 141056cf0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void BGSWaterCollisionManager_PlaySplashEffects_249c0(float size, float* pos);  // 1405249c0
 extern "C" void TaskQueueInterface_QueueAddRipple(void* a1, float f, float* v);  // 140668d10
@@ -832,7 +832,7 @@ bhkRigidBody* bhkRigidBody::Construct_1402f7c40(void* info /* src: GUESS (low) *
 // sub_1402f94e0: call sub_141056cf0; if (flags & 1) sub_1415a743c(this, 0x40); return this.
 bhkRigidBody* bhkRigidBody::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402f94e0);
-    sub_141056cf0(this);
+    bhkRigidBody_dtor(this);
     if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x40);
     return this;
@@ -989,10 +989,10 @@ bool bhkRigidBody::IsEqual(NiObject* object) {
     return result;
 }
 
-// sub_141056cf0  name: bhkRigidBody::DestroyBase  // src: GUESS (confidence: low) (sets bhkRigidBody vtable, releases ref array at +0x28, calls bhkEntity::Unk_30, then parent teardown)
+// sub_141056cf0  name: bhkRigidBody::~bhkRigidBody  // src: COMMUNITY (CrashLogger; the code agrees: writes bhkRigidBody vtable, releases constraints, runs bhkEntity destructor)
 // bhkRigidBody-family teardown: set vtable, release the ref-counted array at +0x28 under alloc tag 0x33,
 // base teardown, then tail-call the parent dtor stage.
-void* bhkRigidBody::DestroyBase() {
+void* bhkRigidBody::dtor() {
     SKD_FN(141056cf0);
     try {
         (*(void**)this) = bhkRigidBody_vftable;

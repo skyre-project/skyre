@@ -72,7 +72,7 @@ extern "C" clib::BSFixedString* BSFixedString_assign_b11e0(clib::BSFixedString* 
 extern "C" void BSFixedString_Release(clib::BSFixedString* self);  // 140eb1100: Release
 extern "C" unsigned BSFixedString_length(const clib::BSFixedString* self);  // 140eb1380: length
 extern "C" int CompareFormatVersion(const Mapping* first, const Mapping* second);  // 140cf1770: compares the keys
-extern "C" bool sub_140cf2e80(const InputEvent* event);  // ButtonEvent::IsDown
+extern "C" bool ButtonEvent_IsDown(const InputEvent* event);  // 140cf2e80: ButtonEvent::IsDown
 extern "C" void ButtonEvent_Init(ButtonEvent* self, int device, int idCode, float value, float heldDownSecs);  // 140cfb060: Init
 extern "C" void BSFixedString_Release_On_b12b0();  // 1417b12b0: these two free the names when the program ends
 extern "C" void AtExitDestroy_BSFixedStringCS_Static();  // 14173dc40
@@ -132,7 +132,7 @@ static __forceinline unsigned PreferCombination(const MappingArray& mappings, un
         if (modifierKey == 0)
             continue;
         if (ButtonEvent* modifier = FindButton(events, device, modifierKey)) {
-            RestartModifier(modifier, sub_140cf2e80(event));
+            RestartModifier(modifier, ButtonEvent_IsDown(event));
             return i;
         }
     }

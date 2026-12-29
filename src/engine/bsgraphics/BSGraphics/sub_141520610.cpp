@@ -1,4 +1,4 @@
-// name: BSBatchRenderer::ClearGroups  // src: GUESS (confidence: low) (Tail-calls ClearGroupEntries on self+0x130 after freeing that sub-object's list; owner class unclear)
+// name: BSShaderAccumulator::FinishAccumulatingMode24  // src: COMMUNITY (CrashLogger; the code agrees: installed at finish-accumulating table index 24; drains pass group)
 // sub_141520610: if a1->+0x10 set, unlink/release list at a1->+0x130->+0x60, then sub_14155ee00(a1->+0x130)
 #include "types/BSSimpleListNode.h"
 #include "global_names.h"  // global names

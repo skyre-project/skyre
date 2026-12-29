@@ -65,7 +65,7 @@ extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199
 extern "C" bhkCharacterController* Actor_GetCharController(Actor* a);  // 140675310
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void bhkCharacterController_SetWorld(bhkCharacterController* self, bhkWorld* x);  // 141064570
-extern "C" int sub_140556170(void* out, void* item);
+extern "C" int RagdollSystemUtils_EaseInRagdollConstraints_operator(void* out, void* item);  // 140556170
 extern "C" void TaskQueueInterface_QueueTask_68e60(void* ctx, Actor* obj, bhkWorld*);  // 140668e60
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_141937e30[];
@@ -99,7 +99,7 @@ char RagdollStartHandler::executeHandler(Actor* actor /* src: GUESS (high) */) {
             char* entries = (char*)&entryList->unk48;  // src: GUESS (low) inline or heap array base
             if (entryList->unk40 >= 0)
                 entries = (char*)entryList->unk48;
-            keepVisiting = sub_140556170(&fb, (char*)ARRAY_ELEMENT(Struct_1407ce940_a1_el, entries, entryIndex));
+            keepVisiting = RagdollSystemUtils_EaseInRagdollConstraints_operator(&fb, (char*)ARRAY_ELEMENT(Struct_1407ce940_a1_el, entries, entryIndex));
             entryIndex++;
         }
         Struct_1407ce940_lockRecord* lockRecord = (Struct_1407ce940_lockRecord*)guard[0];  // src: GUESS (medium) thread-owned lock record

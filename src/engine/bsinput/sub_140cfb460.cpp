@@ -1,4 +1,4 @@
-// name: BSInputDevice::AddInputEvent  // src: GUESS (confidence: low) (appends a 0x30-stride record to a linked list at +0x558/+0x560, bumps count at +0xc, sets flag and t)
+// name: BSInputEventQueue::EnqueueMouseMoveEvent  // src: COMMUNITY (CrashLogger; the code agrees: queues type 1 event with x, y from mouse device)
 // sub_140cfb460: if count==0, init record at this+0 (flag, two ints, sub-object ctor), link it into list at +0x558/+0x560, ++count.
 #include "types/Struct_140cfb640.h"
 #include "types/Struct_140cfb460.h"

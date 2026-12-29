@@ -46,7 +46,7 @@ struct BSScrapMap : public BSMapBase {
     SKD_METHOD void** Destruct_140304050();             // sub_140304050
     SKD_METHOD void** Destruct_TESObjectREFR();         // sub_140304110
     SKD_METHOD BSScrapMap* DeletingDtor_UInt_Bool(unsigned int flags /* src: GUESS (low) */); // sub_140304350
-    SKD_METHOD long long DeletingDtor_140304390(unsigned int flags /* src: GUESS (medium) */); // sub_140304390
+    SKD_METHOD long long dtor(unsigned int flags /* src: GUESS (medium) */); // sub_140304390
     SKD_METHOD void** Destruct_BGSImpactData();         // sub_14031f1f0
     SKD_METHOD void** Destruct_BGSTextureSet();         // sub_14031f2b0
     SKD_METHOD BSScrapMap* DeletingDtor_BGSImpactData(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_14031f5a0

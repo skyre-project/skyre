@@ -11,9 +11,9 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
-// sub_1401e2770  name: FormEntryArray::InitQWordArrayFromSource  // src: GUESS (confidence: low) (sets count at self+8, allocates via sub_1401e2d10, then copies count qwords from src into data)
+// sub_1401e2770  name: TESFileArray::TESFileArray  // src: COMMUNITY (CrashLogger; the code agrees: allocates TESFile static array and copies entries from source)
 // sub_1401e2770: init array-view {data, count} and copy count qwords from src into data; returns self
-FormEntryArray* FormEntryArray::InitQWordArrayFromSource(char* src /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
+FormEntryArray* FormEntryArray::ctor(char* src /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(1401e2770);
     unsigned int index = 0;  // src: GUESS (medium)
     this->count = count;  // array-view layout: data at +0, count at +8

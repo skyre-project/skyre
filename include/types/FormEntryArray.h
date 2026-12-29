@@ -21,7 +21,7 @@ struct FormEntryArray {
     unsigned char _pad_C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD FormEntryArray* InitQWordArrayFromSource(char* src /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */); // sub_1401e2770
+    SKD_METHOD FormEntryArray* ctor(char* src /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */); // sub_1401e2770
     SKD_METHOD void AllocateEntryArray();               // sub_1401e2d10
 };
 

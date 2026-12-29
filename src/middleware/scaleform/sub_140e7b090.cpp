@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140e7b090_a1) == 0x30, "Struct_140e7b090_a1 layout")
 }
 
 extern "C" void* crt_memset(void* dst, int c, size_t n);  // 1415a97f8
-extern "C" void sub_140ea4bb0(char* a);
+extern "C" void crt_libpadResetAccl(char* a);  // 140ea4bb0
 extern "C" unsigned int sub_140ea4bc0(char* a);
 extern "C" unsigned int sub_140ea4bd0(char* a);
 
@@ -24,6 +24,6 @@ extern "C" unsigned int sub_140e7b090(Struct_140e7b090_a1* a1) {
     a1->unk04 = 0x80808080u;
     ((char*)a1)[0x4C] = 0;
     sub_140ea4bd0((char*)&a1->unk0C);
-    sub_140ea4bb0((char*)&a1->unk1C);
+    crt_libpadResetAccl((char*)&a1->unk1C);
     return sub_140ea4bc0((char*)&a1->unk28);
 }

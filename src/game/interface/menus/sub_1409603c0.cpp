@@ -1,4 +1,4 @@
-// name: UIMenu_CallWithTaggedScope  // src: GUESS (confidence: low) (sets a TLS tag +0x768 = 0x46 around one call reading a field of its argument; purpose unclear)
+// name: MenuControls::ProcessCharInputEvent  // src: COMMUNITY (CrashLogger; the code agrees: creates event from character code, as type 2 does)
 // sub_1409603c0: TLS tag scope (+0x768 = 0x46) around sub_141172bf0(DAT_143210e30, a2->[0x18], 0).
 #include <windows.h>
 #include <intrin.h>

@@ -27,7 +27,7 @@ struct Struct_1410c3980_block {
 static_assert(sizeof(Struct_1410c3980_block) == 0x28, "Struct_1410c3980_block layout");
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void sub_1410c3770(bhkGenericConstraint* p);
+extern "C" void bhkGenericConstraint_dtor(bhkGenericConstraint* p);  // 1410c3770
 extern "C" void* bhkConstraint_dtor_91830(bhkConstraint* self);  // 141091830
 extern "C" char DAT_141a8f0d8[];
 extern "C" int DAT_143338b10;
@@ -86,14 +86,14 @@ struct TagScope {
 // sub_1410b8cc0: call sub_1410c3770(p); if (flags & 1) sub_1415a743c(p, 0x20); return p.
 bhkGenericConstraint* bhkGenericConstraint::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1410b8cc0);
-    sub_1410c3770(this);
+    bhkGenericConstraint_dtor(this);
     if (((unsigned char)deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x20);
     return this;
 }
 
-// sub_1410c3770  name: bhkBallAndSocketConstraint::~bhkBallAndSocketConstraint  // src: GUESS (confidence: low) (Sets vtable, calls base routine, decrements global count, then chains to bhkConstraint dtor; sibling)
-void* bhkGenericConstraint::Destruct_1410c3770(void* unused /* src: GUESS (low) */) {
+// sub_1410c3770  name: bhkGenericConstraint::~bhkGenericConstraint  // src: COMMUNITY (CrashLogger; the code agrees: writes bhkGenericConstraint vtable, then base constraint destruction)
+void* bhkGenericConstraint::dtor(void* unused /* src: GUESS (low) */) {
     SKD_FN(1410c3770);
     (*(void**)this) = bhkGenericConstraint_vftable;
     try {

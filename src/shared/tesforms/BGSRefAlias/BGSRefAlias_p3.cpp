@@ -50,8 +50,8 @@ uint32_t BGSRefAlias::sub_1403a3000() {
     return 0xFFFFFFFFu;
 }
 
-// sub_1403e0030  name: BGSRefAlias::GetUniqueActorRef  // src: GUESS (confidence: low) (returns pointer field at +0x30 only when fillType equals 2, else null)
-long long BGSRefAlias::GetUniqueActorRef() {
+// sub_1403e0030  name: BGSRefAlias::QForcedRefType  // src: COMMUNITY (CrashLogger; the code agrees: returns +0x30 for fill type 2; caller uses it as location ref type)
+long long BGSRefAlias::QForcedRefType_e0030() {
     SKD_FN(1403e0030);
     if (this->fillType == 2)
         return ((Struct_1403e0030_this*)this)->unk30;

@@ -53,7 +53,7 @@ struct TagScope {
 };
 }
 extern "C" void* sub_140f98660(void* a1, NiStream* a2);
-extern "C" void sub_140f98740(void* elem /* src: GUESS (medium) */, void* context /* src: GUESS (low) */);
+extern "C" void NiTextKey_RegisterStreamables(void* elem /* src: GUESS (medium) */, void* context /* src: GUESS (low) */);  // 140f98740
 extern "C" int sub_140f986d0(void* e, NiStream* b);
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
@@ -183,7 +183,7 @@ bool NiTextKeyExtraData::RegisterStreamables_140f88c20(NiStream* stream /* name 
     if (registered) {
         // each key entry is 0x10 bytes; numKeys is the count
         for (unsigned int i = 0; i < this->numKeys; ++i)
-            sub_140f98740((char*)this->keys + 0x10 * i, stream);
+            NiTextKey_RegisterStreamables((char*)this->keys + 0x10 * i, stream);
         return true;
     }
     return registered;  // src: GUESS (low)

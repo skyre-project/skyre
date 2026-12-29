@@ -249,7 +249,7 @@ struct Struct_140f0a970_dst {
 };
 static_assert(sizeof(Struct_140f0a970_dst) == 0x120, "Struct_140f0a970_dst layout");
 }
-extern "C" void NiAVObject_CopyMembers(NiAVObject* src, NiAVObject* dst, NiCloningProcess* ctx);
+extern "C" void NiAVObject_CopyMembers(NiAVObject* src, NiAVObject* dst, NiCloningProcess* ctx);  // 140ee04d0
 struct MemoryManager;
 namespace {
 // Struct_140f0c340_records: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -341,19 +341,19 @@ struct Struct_14101b070_node {
 static_assert(sizeof(Struct_14101b070_node) == 0x150, "Struct_14101b070_node layout");
 }
 extern "C" char DAT_1420cef10[];
-extern "C" BSEffectShaderProperty* BSEffectShaderProperty_ctor(char* self);
-extern "C" BSEffectShaderMaterial* BSEffectShaderMaterial_ctor(void* a1);
-extern "C" void BSEffectShaderMaterial_dtor_56130(void** a1);
-extern "C" unsigned long long BSDynamicTriShape_LockDynamicDataForRead(BSDynamicTriShape* p1);
-extern "C" BSTriShape* BSTriShape_ctor_f2250(void* a1);
-extern "C" void BSDynamicTriShape_UpdateDynamicPositions(BSDynamicTriShape* s, long long p2, char flag);
-extern "C" unsigned BSDynamicTriShape_Unlock(BSDynamicTriShape* self);
+extern "C" BSEffectShaderProperty* BSEffectShaderProperty_ctor(char* self);  // 141529a00
+extern "C" BSEffectShaderMaterial* BSEffectShaderMaterial_ctor(void* a1);  // 1415560a0
+extern "C" void BSEffectShaderMaterial_dtor_56130(void** a1);  // 141556130
+extern "C" unsigned long long BSDynamicTriShape_LockDynamicDataForRead(BSDynamicTriShape* p1);  // 140efd6b0
+extern "C" BSTriShape* BSTriShape_ctor_f2250(void* a1);  // 140ef2250
+extern "C" void BSDynamicTriShape_UpdateDynamicPositions(BSDynamicTriShape* s, long long p2, char flag);  // 140efd7c0
+extern "C" unsigned BSDynamicTriShape_Unlock(BSDynamicTriShape* self);  // 140efd710
 extern "C" unsigned sub_14101bd00(char* a);
 extern "C" char* sub_140ff6730(char* a, char* b);
-extern "C" unsigned BSSubIndexTriShape_ResetSegmentTable(char* self);
-extern "C" void* BSDynamicTriShape_ctor_fd540(BSDynamicTriShape* self, unsigned long long a2, unsigned a3, unsigned a4, unsigned a5);
-extern "C" long long BuildSkinPartitionVertexBuffer(BSLODTriShape* a1, long long a2);
-extern "C" void sub_140ff66c0(char* a1, unsigned a2, unsigned a3, unsigned a4, unsigned char a5, unsigned char a6);
+extern "C" unsigned BSSubIndexTriShape_ResetSegmentTable(char* self);  // 140ff6780
+extern "C" void* BSDynamicTriShape_ctor_fd540(BSDynamicTriShape* self, unsigned long long a2, unsigned a3, unsigned a4, unsigned a5);  // 140efd540
+extern "C" long long BuildSkinPartitionVertexBuffer(BSLODTriShape* a1, long long a2);  // 14101ab30
+extern "C" void BSSubIndexTriShape_SetSegment(char* a1, unsigned a2, unsigned a3, unsigned a4, unsigned char a5, unsigned char a6);  // 140ff66c0
 extern "C" char* sub_141018210(int a1, unsigned a2, const Opaque_141018210_srcData* a3, unsigned a4, long long a5, long long a6, long long a7, long long a8, long long a9, long long a10, long long a11, long long a12, long long a13, long long a14, long long a15, long long a16);
 extern "C" char* BSTriShape_CreateFromVertexData(unsigned a1, int a2, const void* a3, unsigned a4, long long a5, long long a6,
                                                  long long a7, long long a8, long long a9, long long a10, long long a11, long long a12, long long a13,
@@ -1185,7 +1185,7 @@ BSTriShape* NiGeometry::BuildRenderGeometry(char isSubIndex /* src: GUESS (low) 
                     unsigned entryFlag = 0;  // src: GUESS (low)
                     if (!node->unk149)
                         entryFlag = *(unsigned*)&((Struct_14101b070_entries_el*)entries)[i].unk00;
-                    sub_140ff66c0((char*)outGeom, i, entryFlag, entryCount, ((Struct_14101b070_entries_el*)entries)[i].unk08,  // src: GUESS (low)
+                    BSSubIndexTriShape_SetSegment((char*)outGeom, i, entryFlag, entryCount, ((Struct_14101b070_entries_el*)entries)[i].unk08,  // src: GUESS (low)
                                   ((Struct_14101b070_entries_el*)entries)[i].unk10);
                 } else {
                     sub_140ff6730((char*)outGeom, (char*)(unsigned long long)i);  // src: GUESS (low)

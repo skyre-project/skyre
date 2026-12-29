@@ -163,7 +163,7 @@ unsigned long long* sub_1414acb40(unsigned long long* a1);
 unsigned long long* ScrapHeap_Allocate(void* self, unsigned long long size, unsigned long long align);
 long long BSScript_Object_PreSave(void* a1, void* a2);
 void BSScript_Stack_PreSave(char* a1, void* a2, void* a3);
-void sub_1414bbf00(char* a1, float a2);
+void BSScript_Internal_VirtualMachine_ProcessArrayCleanup(char* a1, float a2);
 void BSScript_Array_PreSave(void* a1, void* a2);
 long long BSScript_Internal_IFuncCallQuery_PreSave(char* a1, char* a2);
 unsigned sub_1414c3330(char* a1, void** a2);
@@ -337,7 +337,7 @@ extern "C" unsigned long sub_1414bdee0(Struct_1414bdee0_self* self /* src: GUESS
 
     char* unk93F8 = (char*)&self->unk93F8;
     BSRecursiveLock_Lock((unsigned*)unk93F8, 0);
-    sub_1414bbf00((char*)self, 0.0f);
+    BSScript_Internal_VirtualMachine_ProcessArrayCleanup((char*)self, 0.0f);
     unsigned unk9418 = self->unk9418;
     if (unk9418) {
         unsigned long long* unk9408 = (unsigned long long*)self->unk9408;

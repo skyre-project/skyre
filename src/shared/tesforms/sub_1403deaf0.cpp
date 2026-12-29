@@ -99,8 +99,6 @@ extern "C" unsigned sub_1403deaf0(ConditionEvalContext* self /* src: GUESS (high
                 TESObjectREFR* candidate = 0;  // src: GUESS (low) [retyped candidate -> TESObjectREFR: GUESS (confidence: medium), read off the code]
                 if ((unsigned char)form->formType == 0x3E)
                     candidate = (TESObjectREFR*)form;
-                if (!candidate || !candidate->IsDead(0) || (TESObjectREFR_GetRefRespawns(candidate) && (Calendar_GetHoursPassed(Calendar_pInstance), 1) && 0)) {
-                }
                 if (!candidate || !candidate->IsDead(false) || (TESObjectREFR_GetRefRespawns(candidate) && Actor_ShouldReset((Actor*)candidate, Calendar_GetHoursPassed(Calendar_pInstance), 0))) {
                 LABEL_34:
                     if (flagMid || (ok = (form->formFlags & 0x800) == 0)) {

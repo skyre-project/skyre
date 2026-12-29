@@ -223,7 +223,7 @@ inline void release(char* p) {
 struct Opaque_1405115e0_flagRef;
 extern "C" char* DAT_1431fd0e8;
 extern "C" char BSStripedWorkQueue_DrainLanes(char* obj, char drain);  // 140513f00
-extern "C" long long sub_140511c20(char* obj, char** pp);
+extern "C" long long AddOrRemoveLODWater(char* obj, char** pp);  // 140511c20
 extern "C" void* GetGlobal_1c9f0();  // 14051c9f0
 extern "C" int BSTextureDB_Request(const char* name, long long* out, bool p3, char p4, unsigned p5, unsigned p6, unsigned char p7);  // 140fd3840
 // Opaque_140511590_framePtr: an object the code only passes on; src: SHAPE (class not known)
@@ -534,7 +534,7 @@ long long BGSTerrainChunk::AttachWater(ShadowSceneNode* unused /* src: GUESS (lo
     BSStripedWorkQueue_DrainLanes(BSResource_EntryDB_BGSBtrDB_DB_pInstance, 1);
     flagRef = (Opaque_1405115e0_flagRef*)&flagCopy;
     // Pass the water-entry sub-object (+0x110) with the flag by pointer
-    return sub_140511c20(BSResource_EntryDB_BGSBtrDB_DB_pInstance + 0x110, (char**)&flagRef);
+    return AddOrRemoveLODWater(BSResource_EntryDB_BGSBtrDB_DB_pInstance + 0x110, (char**)&flagRef);
 }
 
 // sub_140511810  name: BGSTerrainChunk::AllocateStaticData  // src: FO4_PDB (?AllocateStaticData@BGSTerrainChunk@@SAXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.4, 6.3 above the next one)

@@ -29,7 +29,7 @@ extern "C" int DAT_143698c00;
 extern "C" char* DAT_143698bf8;
 extern "C" void sub_1417c6a60();
 extern "C" bool BSShaderProperty_QCanBeAffectedByLight(BSShaderProperty*, BSLight*);  // 1414e8350
-extern "C" void sub_1415690f0(void*, BSLight*, void*);
+extern "C" void BSShaderPropertyLightData_AddLight(void*, BSLight*, void*);  // 1415690f0
 namespace {
 struct RefObj {
     void** vptr;
@@ -104,12 +104,12 @@ void BSLight::AddGeometry(BSGeometry* geom /* src: GUESS (high) */) {
                 if (p) p->next = n;
                 cur->prev = n;
             }
-            sub_1415690f0(prop->lightData, self, &geom->worldBound);
+            BSShaderPropertyLightData_AddLight(prop->lightData, self, &geom->worldBound);
             return;
         }
     }
     g_pBSTriShape = (char*)geom;
-    sub_1415690f0(prop->lightData, self, &geom->worldBound);
+    BSShaderPropertyLightData_AddLight(prop->lightData, self, &geom->worldBound);
     Node* nn = new Node();  // src: GUESS (medium)
     RefObj* old = nn->obj;  // src: GUESS (low)
     RefObj* o = (RefObj*)g_pBSTriShape;  // src: GUESS (low)

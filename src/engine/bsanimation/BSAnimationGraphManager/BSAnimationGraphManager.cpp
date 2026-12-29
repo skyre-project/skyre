@@ -611,7 +611,7 @@ struct Guard_140bc0480 {
     }
 };
 }
-extern "C" bool sub_140bcf690(BShkbAnimationGraph* self, unsigned long long* a2);
+extern "C" bool BShkbAnimationGraph_NotifyAnimationGraph(BShkbAnimationGraph* self, unsigned long long* a2);  // 140bcf690
 extern "C" unsigned char BSAnimationGraphManager_SendEventToSubManagers(BSAnimationGraphManager* self, unsigned long long* visitCtx);  // 140bc1600
 namespace {
 struct LockGuard {  // src: GUESS (medium)
@@ -1546,7 +1546,7 @@ unsigned int BSAnimationGraphManager::ProcessGraphEvent(void* filter /* src: GUE
             char* entries = (char*)&this->graphs.data;  // src: GUESS (medium)
             if ((*(int*)&this->graphs.capacity) >= 0)
                 entries = ((char*)this->graphs.data);
-            if (sub_140bcf690((BShkbAnimationGraph*)*ARRAY_ELEMENT(void*, entries, i), (unsigned long long*)filter))
+            if (BShkbAnimationGraph_NotifyAnimationGraph((BShkbAnimationGraph*)*ARRAY_ELEMENT(void*, entries, i), (unsigned long long*)filter))
                 ++match_count;
         }
     }
@@ -1822,7 +1822,7 @@ unsigned char BSAnimationGraphManager::SendEventToSubManagers(unsigned long long
                     unsigned long long** list = (unsigned long long**)&child->unk48;  // src: GUESS (low) (inline or heap child array)
                     if (child->unk40 >= 0)
                         list = (unsigned long long**)child->unk48;
-                    if (sub_140bcf690((BShkbAnimationGraph*)list[i], visitCtx))
+                    if (BShkbAnimationGraph_NotifyAnimationGraph((BShkbAnimationGraph*)list[i], visitCtx))
                         ++matchCount;
                 }
             }

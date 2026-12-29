@@ -1,4 +1,4 @@
-// name: InitZeroedBufferWithTrailer  // src: GUESS (confidence: low) (checks 4-byte alignment, zeroes 0x4020 bytes, stores an int64 at offset 0x4010, returns 0/1)
+// name: LZ4_resetStreamState  // src: COMMUNITY (CrashLogger; the code agrees: alignment check, memset 0x4020, store input buffer)
 #include "skd_ints.h"
 
 namespace {

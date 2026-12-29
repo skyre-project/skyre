@@ -75,7 +75,7 @@ extern "C" char* UI_Text2_Init(void* mem);  // 141608cd0: background widget ctor
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270: release cached state
 extern "C" void sub_141608c20(char* widget, long long a);
 extern "C" void std_vector_void_Reallocate_insert_2cb60(void* vec, void* where, void* val);  // 14012cb60: vector grow-insert
-extern "C" char* sub_14160a6e0(void* mem);  // image widget ctor
+extern "C" char* UI_image2_ctor(void* mem);  // 14160a6e0: image widget ctor
 extern "C" void sub_14160a660(char* widget, UIImageTextureSlot* a);
 extern "C" char* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
 // Retail: slot 5 is unused, the label is slot 6 and the closure slot 7.
@@ -181,7 +181,7 @@ extern "C" void sub_1415e8080(Struct_1415e8080_self* self /* src: GUESS (high) *
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     mem = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB8, 0, 0);
-    char* img = mem ? sub_14160a6e0(mem) : 0;  // src: GUESS (medium)
+    char* img = mem ? UI_image2_ctor(mem) : 0;  // src: GUESS (medium)
     self->unkB0 = img;
     UIImageTextureSlot* key = 0;  // src: GUESS (medium) [retyped key -> UIImageTextureSlot: GUESS (confidence: low), read off the code]
     for (UIMenuListNode* n = (UIMenuListNode*)g_pListNode_2; n; n = n->next) {  // src: GUESS (medium)

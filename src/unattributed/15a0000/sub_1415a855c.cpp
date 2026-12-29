@@ -7,7 +7,7 @@
 #include "global_names.h"  // global names
 
 extern "C" int IsProcessorFeaturePresent_b9622(DWORD Feature);  // 1415b9622
-extern "C" PRUNTIME_FUNCTION sub_1415a8860(PCONTEXT ContextRecord);
+extern "C" PRUNTIME_FUNCTION capture_previous_context(PCONTEXT ContextRecord);  // 1415a8860
 extern "C" void crt_raise_securityfailure(void* p);  // 1415a8528
 
 extern "C" char DAT_141b53af0[];
@@ -27,7 +27,7 @@ extern "C" void __cdecl sub_1415a855c(u64 StackCookie /* src: GUESS (high) (call
     if (IsProcessorFeaturePresent_b9622(0x17u))
         __fastfail(2u);
     // Capture the current context first, then overwrite the fields this report needs.
-    sub_1415a8860(&g_crt_report_gsfailure_data_2);
+    capture_previous_context(&g_crt_report_gsfailure_data_2);
     g_crt_report_gsfailure_data_2.Rip = (DWORD64)_ReturnAddress();
     g_crt_report_gsfailure_data_2.Rsp = (DWORD64)_AddressOfReturnAddress() + 8;
     g_crt_report_gsfailure_qword = g_crt_report_gsfailure_data_2.Rip;

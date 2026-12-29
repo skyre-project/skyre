@@ -47,7 +47,7 @@ struct Struct_140234d10_table {
 };
 static_assert(sizeof(Struct_140234d10_table) == 0x10, "Struct_140234d10_table layout");
 }
-extern "C" unsigned char sub_1401e0a10(InventoryChanges* self, TESBoundObject* key);
+extern "C" unsigned char TESContainer_HasItem(InventoryChanges* self, TESBoundObject* key);  // 1401e0a10
 
 extern "C" long long sub_140234d10(Struct_140234d10_table* table /* src: GUESS (medium) */, int formType /* src: GUESS (medium) */, int* outValue /* src: GUESS (medium) */) {
     TESContainer* container = table->unk08 ? ((TESObjectREFR*)table->unk08)->GetCalcLevel() : 0;  // container may be null (src: GUESS (low))
@@ -90,7 +90,7 @@ extern "C" long long sub_140234d10(Struct_140234d10_table* table /* src: GUESS (
             if (form && form->formType == formType) {
                 TESObjectREFR* owner = (TESObjectREFR*)table->unk08;  // src: GUESS (medium)
                 InventoryChanges* ownerContainer = (InventoryChanges*)(owner ? owner->GetCalcLevel() : 0);  // src: GUESS (medium)
-                if (!sub_1401e0a10(ownerContainer, form)) {
+                if (!TESContainer_HasItem(ownerContainer, form)) {
                     int extra = nodeItem->unk10;  // src: GUESS (low)
                     if (extra > 0)
                         *outValue = extra;

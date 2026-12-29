@@ -271,7 +271,7 @@ void sub_140ce4440(void*, unsigned);
 extern "C" void* NiStaticDataManager_Init(void* a1);  // 140eaea80
 void InitHavokAndErrorHandler();
 void sub_140ce91a0();
-void sub_141555a10();
+void renderPassCacheCtor();
 void TESModelDB_InitSDM();
 void BSShaderSDM_InitSDM();
 void sub_141174400();
@@ -292,7 +292,7 @@ void* sub_1407d7ce0(void*);
 void sub_14063bcf0();
 void* BGSCreatedObjectManager_ctor(void*);
 void BGSPackageProcedureSDM_InitSDM();
-void* sub_1405ee360(void*);
+void* MenuTopicManager_ctor(void*);
 void* sub_140805ae0(void*);
 void* Projectile_Manager_ctor(void*);
 void BSTArrayHeapAllocator_ctor(void*);
@@ -358,8 +358,8 @@ void* BSScaleformManager_ctor(void*);
 void sub_14116e2b0(void*);
 void* sub_140989140(void*);
 void* UIBlurManager_ctor(void*);
-void* sub_14098ee80(void*);
-void* sub_14093d7b0(void*);
+void* UISaveLoadManager_ctor(void*);
+void* Inventory3DManager_ctor(void*);
 void UI3DSceneManager_CreateUICamera(void*);
 void sub_14117a210(void*, float, float, float, float);
 void* sub_140ec19d0(void*, int);
@@ -729,7 +729,7 @@ bool Main::Init_140652ab0() {
     NiStaticDataManager_Init(0);
     InitHavokAndErrorHandler();
     sub_140ce91a0();
-    sub_141555a10();
+    renderPassCacheCtor();
     TESModelDB_InitSDM();
     BSShaderSDM_InitSDM();
     sub_141174400();
@@ -767,7 +767,7 @@ bool Main::Init_140652ab0() {
     sub_14063bcf0();
     if (!BGSCreatedObjectManager_pInstance) BGSCreatedObjectManager_pInstance = BGSCreatedObjectManager_ctor(g_BGSCreatedObjectManager);
     BGSPackageProcedureSDM_InitSDM();
-    if (!MenuTopicManager_pInstance) MenuTopicManager_pInstance = sub_1405ee360(g_MenuTopicManager);
+    if (!MenuTopicManager_pInstance) MenuTopicManager_pInstance = MenuTopicManager_ctor(g_MenuTopicManager);
     if (!VATS_pInstance) VATS_pInstance = sub_140805ae0(g_tesforms_SingletonObj);
     if (!Projectile_Manager_pInstance) Projectile_Manager_pInstance = Projectile_Manager_ctor(g_Projectile_Manager);
     if (!Explosion_Manager_pInstance) {
@@ -963,7 +963,7 @@ bool Main::Init_140652ab0() {
         sub_14116e2b0(g_pUIMessageQueue);
         if (!UI3DSceneManager_pInstance) UI3DSceneManager_pInstance = sub_140989140(g_Main_Init_data_3);
         if (!g_pUIBlurManager) g_pUIBlurManager = UIBlurManager_ctor(g_UIBlurManager);
-        if (!UISaveLoadManager_pInstance) UISaveLoadManager_pInstance = sub_14098ee80(g_UISaveLoadManager);
+        if (!UISaveLoadManager_pInstance) UISaveLoadManager_pInstance = UISaveLoadManager_ctor(g_UISaveLoadManager);
         if (!g_pMagicFavorites) {
             g_pMagicFavorites = g_MagicFavorites;
             g_MagicFavorites[0] = MagicFavorites_vftable;
@@ -971,7 +971,7 @@ bool Main::Init_140652ab0() {
             lock_pair(((Struct_140652ab0_DAT_14323a1d0*)g_MagicFavorites)->unk28, ((Struct_140652ab0_DAT_14323a1d0*)g_MagicFavorites)->unk38);
             g_pMagicFavorites = g_MagicFavorites;
         }
-        if (!g_pInventory3DManager) g_pInventory3DManager = sub_14093d7b0(g_Inventory3DManager);
+        if (!g_pInventory3DManager) g_pInventory3DManager = Inventory3DManager_ctor(g_Inventory3DManager);
         UI3DSceneManager_CreateUICamera(UI3DSceneManager_pInstance);
         if (!SubtitleManager_pInstance) {
             SubtitleManager_pInstance = g_Main_Init_data_4;

@@ -104,7 +104,7 @@ extern "C" char DAT_141a82ef8[];
 extern "C" int DAT_1433377f0;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void bhkRigidBody_Kill(void* self) throw(...);  // 14105a760
-extern "C" void* sub_141056cf0(bhkRigidBody* self);
+extern "C" void* bhkRigidBody_dtor(bhkRigidBody* self);  // 141056cf0
 namespace {
 struct CounterGuard {
     ~CounterGuard() { --g_bhkRigidBodyT_count; }
@@ -193,7 +193,7 @@ void* bhkRigidBodyT::Destruct() {
         CounterGuard g;  // counter is decremented after the base dtor runs
         bhkRigidBody_Kill(this);
     }
-    return sub_141056cf0(this);
+    return bhkRigidBody_dtor(this);
 }
 
 // sub_141081040  name: bhkRigidBodyT::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
@@ -382,7 +382,7 @@ bhkRigidBodyT* bhkRigidBodyT::DeletingDtor(unsigned int flags /* src: GUESS (med
         (*(void**)this) = bhkRigidBodyT_vftable;
         bhkRigidBody_Kill(this);
         --g_bhkRigidBodyT_count;
-        sub_141056cf0(this);
+        bhkRigidBody_dtor(this);
         if ((flags & 1) == 0)
             return this;
         if ((flags & 4) != 0) {

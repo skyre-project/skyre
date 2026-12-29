@@ -444,9 +444,9 @@ void BSPortalGraph::AddOccluder(BSOcclusionShape* data /* src: GUESS (medium) it
     }
 }
 
-// sub_140fd9fa0  name: RemoveNodeByKey  // src: GUESS (confidence: low) (walks doubly linked list matching key, unlinks head/tail/middle, frees 0x18 node, decrements count a)
+// sub_140fd9fa0  name: BSPortalGraph::RemoveOcclusionShape  // src: COMMUNITY (CrashLogger; the code agrees: removes matching node from occlusionShapes list)
 // Removes the list node whose key == a2 from list a1 and frees it (sized 0x18); decrements count.
-void BSPortalGraph::sub_140fd9fa0(unsigned long long key /* src: GUESS (high) */) {
+void BSPortalGraph::RemoveOcclusionShape(unsigned long long key /* src: GUESS (high) */) {
     SKD_FN(140fd9fa0);
     if (!key)
         return;

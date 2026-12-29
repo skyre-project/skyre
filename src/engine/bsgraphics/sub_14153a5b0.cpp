@@ -1,4 +1,4 @@
-// name: BSGraphics::ProcessStartupFrame  // src: GUESS (confidence: low) (conditional teardown/init calls, then a 20-tick counter latching two ready flags)
+// name: Main::PostRenderCleanup  // src: COMMUNITY (CrashLogger; the code agrees: releases per-frame resources at end of Main render)
 // Releases what the image-space effects shared while a frame was drawn. After the first 20 frames it sets two flags for good.
 #include "global_names.h"  // global names
 extern "C" void* DAT_1434362f8;

@@ -1,4 +1,4 @@
-// name: AllocateExtentBitmapBlock  // src: GUESS (confidence: low) (calloc of 0x40030 bytes, two 0x20000 fills 0 and 0xFF, trailer stores extent and 0x10000 bounds)
+// name: LZ4_createHC  // src: COMMUNITY (CrashLogger; the code agrees: allocates 0x40030 LZ4HC state and initialises tables)
 #include <windows.h>
 #include <stddef.h>
 #include <stdint.h>

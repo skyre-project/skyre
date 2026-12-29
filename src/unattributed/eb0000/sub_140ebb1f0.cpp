@@ -1,4 +1,4 @@
-// name: TryProcessPendingEntries  // src: GUESS (confidence: low) (returns false while the last counted list entry is positive, else calls sub_140ebc070)
+// name: TryFinishJobList  // src: COMMUNITY (CrashLogger; the code agrees: returns false if busy, else waits for job list)
 // sub_140ebb1f0: check state and invoke sub_140ebc070 if ready
 #include "types/Struct_140ebc070.h"
 #include <stdint.h>

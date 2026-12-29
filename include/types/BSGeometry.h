@@ -175,7 +175,7 @@ struct BSGeometry : public NiAVObject {
     SKD_METHOD void* Destruct_140efce40(unsigned int flags); // sub_140efce40
     static SKD_METHOD void* InitRTTI();                 // sub_1400e5260
     SKD_METHOD bool InterpolateSkinPartitions(BSGeometry* other /* src: GUESS (medium) */, float weight /* src: GUESS (high) */, unsigned int partMask /* src: GUESS (high) */); // sub_140fea5d0
-    SKD_METHOD bool CheckGeometryFlags(unsigned flagsFirst /* src: GUESS (medium) */, unsigned flagsSecond /* src: GUESS (medium) */, unsigned ctx /* src: GUESS (low) */, char checkSecond /* src: GUESS (medium) */); // sub_14158a710
+    SKD_METHOD bool HasDrawableLOD(unsigned flagsFirst /* src: GUESS (medium) */, unsigned flagsSecond /* src: GUESS (medium) */, unsigned ctx /* src: GUESS (low) */, char checkSecond /* src: GUESS (medium) */); // sub_14158a710
 };
 
 static_assert(sizeof(BSGeometry) == 0x158, "BSGeometry layout");

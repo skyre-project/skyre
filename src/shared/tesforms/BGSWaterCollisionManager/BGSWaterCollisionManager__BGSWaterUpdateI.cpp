@@ -1010,12 +1010,12 @@ unsigned int BGSWaterCollisionManager__BGSWaterUpdateI::RemoveCollisionEntry(cha
     } catch (...) { throw; }
 }
 
-// sub_140527440  name: BGSWaterCollisionManager::IsCollisionReady  // src: GUESS (confidence: low) (returns true only if flag bit 0 at +8 is clear and a three-level pointer chain +0x18, +0x10, +0x10 i)
+// sub_140527440  name: BGSWaterCollisionManager::bshkAutoWater::IsActive  // src: COMMUNITY (CrashLogger; the code agrees: virtual on water update interface embedded at bshkAutoWater+0x130)
 // sub_140527440: for the secondary base at primary+0x130: true when flag bit 0 (+8) is clear and
 // primary->[+0x18]->[+0x10]->[+0x10] is non-null.
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-unsigned int BGSWaterCollisionManager__BGSWaterUpdateI::IsCollisionReady() {
+unsigned int BGSWaterCollisionManager__BGSWaterUpdateI::IsActive() {
     SKD_FN(140527440);
     if ((*(unsigned char*)&this->unk08) & 1)
         return (unsigned int)(bool)(false);

@@ -1,4 +1,4 @@
-// name: BSGraphics_SetupRenderPass  // src: GUESS (confidence: low) (caches ref+0x10 as current state, sets flags, then dispatches renderer vtable calls and returns resu)
+// name: BSGraphics::Renderer::DrawIndexedTriangleList  // src: COMMUNITY (CrashLogger; the code agrees: triangle list topology, one vertex buffer, DrawIndexed 3*count)
 // sub_14100bcd0: update cached state word(s) for ref, then dispatch vtable calls on the global render object and return the +0x60 result.
 #include "d3d11_slots.h"
 #include "types/Struct_14100bcd0.h"

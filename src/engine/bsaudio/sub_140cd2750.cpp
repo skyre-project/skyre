@@ -19,7 +19,7 @@ struct Struct_140cd2750_self {
 static_assert(sizeof(Struct_140cd2750_self) == 0x20, "Struct_140cd2750_self layout");
 }
 // sub_140cd2750: release/swap refcounted ptr at +0x18 (via sub_140eec430 = RefHandleTable::BindSlotRef), then final release check
-extern "C" unsigned long sub_140eec430(void* p);
+extern "C" unsigned long QueueNiRefObjectForDeferredRelease(void* p);  // 140eec430
 
 extern "C" long long sub_140cd2750(Struct_140cd2750_self* self /* src: GUESS (medium) */) {
     long long ret;  // src: GUESS (medium)
@@ -31,7 +31,7 @@ extern "C" long long sub_140cd2750(Struct_140cd2750_self* self /* src: GUESS (me
         // Take a temporary reference before the swap so the slot can be cleared safely.
         heldRef = (long long)self->unk18;
         _InterlockedIncrement((volatile long*)&((Struct_BSTempNodeManager_children_data*)ret)->unk08[0]);
-        ret = sub_140eec430(&heldRef);  // src: GUESS (low)
+        ret = QueueNiRefObjectForDeferredRelease(&heldRef);  // src: GUESS (low)
         if (heldRef) {
             ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)heldRef)->_refCount, -1);
             if ((int)ret == 1)

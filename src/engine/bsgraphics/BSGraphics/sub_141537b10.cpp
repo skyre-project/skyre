@@ -1,4 +1,4 @@
-// name: BSGraphics::Renderer::RenderCulledPass  // src: GUESS (confidence: low) (sets blend/depth state, submits accumulator, runs BSCullingProcess::Process with a PassCtx)
+// name: Main::RenderFirstPersonView  // src: COMMUNITY (CrashLogger; the code agrees: renders accumulator using fFirstPersonFarDepthRange, called from Main render)
 // sub_141537b10: renders and updates scene/image-space pass state with TLS alloc tag guards
 #include "types/BSShaderAccumulator.h"
 #include "types/NiRefObject.h"

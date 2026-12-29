@@ -1,4 +1,4 @@
-// name: Land5371::CreateTriStripBuffer  // src: GUESS (confidence: low) (sole caller is MakeLandTriStrips; allocates 0x30 record plus copied buffer, then dispatches a vtable)
+// name: CreateTriShapeRendererData  // src: COMMUNITY (CrashLogger; the code agrees: copies vertices, creates D3D buffer, shares index buffer in renderer record)
 // Allocates a 0x30 record and a copied buffer, dispatches a1->+0x48 vtable slot 3, returns the record.
 #include "public_slots.h"
 #include "d3d11_slots.h"

@@ -1,4 +1,4 @@
-// name: Actor::ScanNearbyRefsForMatch  // src: GUESS (confidence: low) (walks a sorted-distance table with squared cutoff, optional filter callback, and returns 1 on header)
+// name: ProcessLists::ContainsNearbyActor  // src: COMMUNITY (CrashLogger; the code agrees: searches nearby actor distance table for ref handle)
 // sub_14077e2f0: table scan with float-distance cutoff, optional filter callback, and header-value match
 #include "types/TESObjectREFR.h"
 #include "skd_ints.h"

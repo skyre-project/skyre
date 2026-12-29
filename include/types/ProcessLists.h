@@ -96,7 +96,7 @@ struct ProcessLists {
     SKD_METHOD void MoveActorsToJailMarker(char* notify /* src: GUESS (low) */, char* holder /* src: GUESS (low) */, unsigned char flagByte /* src: GUESS (low) */); // sub_140781620
     SKD_METHOD void MoveActorsToReference(TESObjectREFR* target /* src: GUESS (low) */, char preferAlt /* src: GUESS (low) */, TESObjectREFR* altTarget /* src: GUESS (low) */);           // sub_140781980
     SKD_METHOD void AddtoGlobalCrimeList(char* obj /* src: GUESS (medium) */); // sub_140781c50
-    SKD_METHOD void UpdateHandleArrayState(float value /* src: GUESS (low) */, bool force /* src: GUESS (low) */, Opaque_140783130_queue* queue /* src: GUESS (medium) */); // sub_140783130
+    SKD_METHOD void UpdateHighActors_83130(float value /* src: GUESS (low) */, bool force /* src: GUESS (low) */, Opaque_140783130_queue* queue /* src: GUESS (medium) */); // sub_140783130
     SKD_METHOD void RunActorMagicUpdates();             // sub_140783a30
     SKD_METHOD long long RemoveReferenceMuzzleFlash(TESObjectREFR* srcArg /* src: GUESS (medium) */); // sub_140784960
     SKD_METHOD void RemoveStateEntriesForOwner(char* owner /* src: GUESS (medium) */); // sub_140784cc0

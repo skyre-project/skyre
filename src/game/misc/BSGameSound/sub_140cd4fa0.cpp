@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140cd4fa0_node) == 0x20, "Struct_140cd4fa0_node layo
 // sub_140cd4fa0: drain loop over node list at this+0 (flag at this+4 saved/cleared/restored), releases node refs and frees nodes
 struct PoolNode;
 extern "C" void* SoundMessageStack_Pop(void* self);  // 140cd5130
-extern "C" unsigned long sub_140eec430(void* p);
+extern "C" unsigned long QueueNiRefObjectForDeferredRelease(void* p);  // 140eec430
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 namespace {
@@ -37,7 +37,7 @@ extern "C" PoolNode* sub_140cd4fa0(Struct_140cd50a0* self /* src: GUESS (medium)
             if (nodeRef) {
                 long long refCopy = (long long)node->unk18;  // src: GUESS (medium)
                 _InterlockedIncrement((volatile long*)&((NiRefObject*)nodeRef)->_refCount);
-                sub_140eec430(&refCopy);
+                QueueNiRefObjectForDeferredRelease(&refCopy);
                 long long ref = refCopy;  // src: GUESS (medium)
                 if (refCopy && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)refCopy)->_refCount, -1) == 1)
                     ((NiRefObject*)ref)->DeleteThis();

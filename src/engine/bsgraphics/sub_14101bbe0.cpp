@@ -1,4 +1,4 @@
-// name: BSGraphics_FindChainOwnerData  // src: GUESS (confidence: low) (walks +0x18/+0x40 chains via vtable slot 2, matches a sentinel global, returns field +0xc0)
+// name: NiNode::FindControllerManagerTarget  // src: COMMUNITY (CrashLogger; the code agrees: searches controllers for NiControllerManager and returns its +0xC0)
 // sub_14101bbe0: vtable-driven list search over this+0x18 / +0x40 chain, returns node+0xc0 on match
 #include <windows.h>
 #include <intrin.h>

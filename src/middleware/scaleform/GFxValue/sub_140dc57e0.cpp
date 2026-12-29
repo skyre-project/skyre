@@ -59,14 +59,14 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
-extern "C" char* GASFnCall_Arg(GASFnCall* a1, unsigned int idx);
+extern "C" char* GASFnCall_Arg(GASFnCall* a1, unsigned int idx);  // 140d0c7f0
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GASValue_SetAsCharacter(unsigned char* a1, long long* a2);  // 140d0d5c0
 extern "C" GFxASCharacter* GASValue_ToASCharacter(char* v, void* x);  // 140d0dda0
 extern "C" bool GASValue_ToBool(char* p1, long long p2);  // 140d0dde0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" unsigned long long GASValue_ToUInt32(char* v, void* ctx);  // 140d0eff0
-extern "C" char* sub_140d27ac0(char* a);
+extern "C" char* GASEnvironment_GetLog(char* a);  // 140d27ac0
 extern "C" char* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" char GFxMovieRoot_FinalizeProcessFocusKey(char* a1, char* a2);  // 140d47b50
 extern "C" void GFxMovieRoot_InitFocusKeyInfo(char* a1, void* a2, void* a3, unsigned char a4, void* a5);  // 140d4aa40
@@ -97,6 +97,8 @@ struct KeyDesc {
 #pragma pack(pop)
 }
 
+// sub_140d27ac0  name: GASEnvironment::GetLog  // src: COMMUNITY (CrashLogger; the code agrees: result is used as log for warnings)
+// sub_140d27ac0  name: GASEnvironment::GetLog  // src: COMMUNITY (CrashLogger; the code agrees: result is used as log for warnings)
 extern "C" void sub_140dc57e0(GASFnCall* a1) {
     unsigned char* res = (unsigned char*)((*(void**)(uint64_t*)&a1->Result));
     GASValue_DropRefs(res);
@@ -212,9 +214,9 @@ extern "C" void sub_140dc57e0(GASFnCall* a1) {
         if (fi.p8)
             GRefCountNTSImpl_Release(fi.p8);
     } else {
-        if (sub_140d27ac0((char*)(Struct_140d192f0*)a1->Env)) {
+        if (GASEnvironment_GetLog((char*)(Struct_140d192f0*)a1->Env)) {
             const char* keyStr = (const char*)strNode->unk00;
-            Struct_140dc57e0_log* log = (Struct_140dc57e0_log*)sub_140d27ac0((char*)(Struct_140d192f0*)a1->Env);
+            Struct_140dc57e0_log* log = (Struct_140dc57e0_log*)GASEnvironment_GetLog((char*)(Struct_140d192f0*)a1->Env);
             GFxLogBase_GFxLog_LogWarning((__int64)&log->unk18, "moveFocus: invalid string id for key: '%s'\n", keyStr);
         }
     }

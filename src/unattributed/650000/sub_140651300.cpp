@@ -30,7 +30,7 @@ extern "C" __int64 sub_1401fff20(char* a1);
 extern "C" bool Main_Init();  // 140652ab0
 extern "C" char MainInitializeAfterDataLoad(void);  // 140653b40
 extern "C" int PlacementMode_Exit(char a1);  // 140654030
-extern "C" void sub_1415210e0(char* a1);
+extern "C" void BSShaderAccumulator_ClearSunOcclusionTests(char* a1);  // 1415210e0
 extern "C" void Main_PerformGameReset(void*);  // 14065b6c0
 extern "C" void Main_Shutdown(void);  // 140654610
 
@@ -84,7 +84,7 @@ extern "C" long long sub_140651300(Opaque_140651300_hInstance* hInstance /* src:
                     activateEvent.code = 3;
                     wasInactive = 1;
                     ((void (*)(void*, void*, unsigned long long))(*(const BSMusicManager_vtbl**)g_pBSMusicManager)->ProcessEvent)(g_pBSMusicManager, &activateEvent, 0);
-                    sub_1415210e0(g_pBSShaderAccumulator_3);
+                    BSShaderAccumulator_ClearSunOcclusionTests(g_pBSShaderAccumulator_3);
                     sub_1401fff20(BGSDecalManager_pInstance);
                 }
                 Sleep(0x32u);

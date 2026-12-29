@@ -346,7 +346,7 @@ extern "C" void EmptyFunction_c03a0(char* a);  // 1402c03a0
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
 extern "C" char* BSFadeNode_FindParentFadeNode(char* p);  // 1414e70b0
 extern "C" void BSShaderProperty_SetFadeNodeRecurse(BSFadeNode* p1, BSFadeNode* p2);  // 1414e7f80
-extern "C" unsigned long sub_140eec430(char** a1);
+extern "C" unsigned long QueueNiRefObjectForDeferredRelease(char** a1);  // 140eec430
 extern "C" void BSVisit_TraverseScenegraphAVObjects_057a0(char* a1, void* fn);  // 1403057a0
 extern "C" int sub_14066c310(long long a1);
 extern "C" void NiNode_DetachAllChildren(char* self);  // 140ee2030
@@ -661,7 +661,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         volatile long* rc = (volatile long*)(obj ? (char*)&((Struct_140669920_obj*)obj)->unk08[0] : (char*)8);
         if (obj)
             _InterlockedIncrement(rc);
-        sub_140eec430(&sp);
+        QueueNiRefObjectForDeferredRelease(&sp);
         if (sp)
             NiRelease(sp);
         char* owner = ((Struct_140669920_obj*)obj)->unk30;
@@ -707,7 +707,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         volatile long* rc = (volatile long*)(obj ? (char*)&((Struct_140669920_obj*)obj)->unk08[0] : (char*)8);
         if (obj)
             _InterlockedIncrement(rc);
-        sub_140eec430(&sp);
+        QueueNiRefObjectForDeferredRelease(&sp);
         if (sp)
             NiRelease(sp);
         if (ssn)

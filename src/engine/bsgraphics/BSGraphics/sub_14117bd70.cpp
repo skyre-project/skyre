@@ -11,10 +11,10 @@ struct Struct_14117bd70_self {
     void* unk18;  // 18
 };
 }
-extern "C" long long sub_1410107b0(void* p);
+extern "C" long long BSGraphics_Renderer_SetPerFrameBuffers(void* p);  // 1410107b0
 extern "C" char DAT_143331f40[];
 extern "C" long long sub_14117bd70(void** self /* src: GUESS (low) */) {
     GVClass_141ab7768* subObj = *(GVClass_141ab7768**)&((Struct_14117bd70_self*)(*self))->unk18;  // src: GUESS (low) [retyped subObj -> GVClass_141ab7768: GUESS (confidence: medium), read off the code]
     ((void (*)(GVClass_141ab7768*))subObj->vtbl->vf5)(subObj);
-    return sub_1410107b0(BSGraphics_gRenderer);
+    return BSGraphics_Renderer_SetPerFrameBuffers(BSGraphics_gRenderer);
 }

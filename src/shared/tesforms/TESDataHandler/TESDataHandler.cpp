@@ -235,7 +235,7 @@ extern "C" BGSGrassManager* DAT_1421a05f8;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void ProcessLists_RemoveTempEffectsForCell(ProcessLists* self, TESObjectCELL* cell);  // 140784b70
 extern "C" void ProcessLists_CleanUpHandleListsAndMaps(ProcessLists* self);  // 140786920
-extern "C" void sub_1402be380(TESObjectCELL* cell);
+extern "C" void TESObjectCELL_UnloadCellMopp(TESObjectCELL* cell);  // 1402be380
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* array);  // 140ce0ed0
 extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* object);  // 140aa2770
 extern "C" void TESObjectCELL_SetLowestProcessToMiddleLow(TESObjectCELL* cell, bool addsOne);  // 1402bb2d0
@@ -279,7 +279,7 @@ static __forceinline void Unload(TESObjectCELL* cell) {
     ProcessLists_RemoveTempEffectsForCell(ProcessLists_pInstance, cell);
     ProcessLists_CleanUpHandleListsAndMaps(ProcessLists_pInstance);
     cell->cellState = 1;
-    sub_1402be380(cell);
+    TESObjectCELL_UnloadCellMopp(cell);
     if (HasLand(cell))
         cell->GetLand()->UnLoadVertices();
     cell->ClearReference3D();

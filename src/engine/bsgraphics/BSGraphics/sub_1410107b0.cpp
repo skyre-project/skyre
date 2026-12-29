@@ -1,6 +1,6 @@
 #include "d3d11_slots.h"
 #include "global_names.h"  // global names
-// name: BSGraphics::ResetDisplayState  // src: GUESS (confidence: low) (clears a flag byte at +0x32, then issues state-setting vtable calls on the global renderer; PostDisp)
+// name: BSGraphics::Renderer::SetPerFrameBuffers  // src: COMMUNITY (CrashLogger; the code agrees: resets cached state, binds per-frame constant buffers to PS and VS)
 // Clears the byte at +0x32, runs a static init call, and dispatches two vtable calls on the global object (last one as tail call).
 
 namespace {

@@ -557,16 +557,16 @@ struct FastSpinLock {
 }
 extern "C" float BSGraphics_Renderer_UpdateViewPort(void* a1, int a2, unsigned int a3, char a4);  // 141009960
 extern "C" void BSGraphics_Renderer_ApplyState(void* self, char flag);  // 14100a050
-extern "C" long long sub_1410107b0(void* a1);
+extern "C" long long BSGraphics_Renderer_SetPerFrameBuffers(void* a1);  // 1410107b0
 extern "C" unsigned int GetGlobal_15560(void* self);  // 141015560
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* unused, int v, int mode, int a4, char flush);  // 141015670
-extern "C" int sub_141015790(void* self);
+extern "C" int GetDepthStencilTarget_MAIN(void* self);  // 141015790
 extern "C" void sub_14117bd50(void* a);
 extern "C" long long sub_14117bd70(void* a1);
 extern "C" long long ImageSpaceManager_RenderEffect_ee060(ImageSpaceManager* a1, unsigned int a2, unsigned int a3, unsigned int a4, ImageSpaceShaderParam* a5);  // 1414ee060
 extern "C" unsigned int ImageSpaceEffectTemporalAA_GetHistoryTarget();  // 14153c900
-extern "C" void* sub_141555ca0();
+extern "C" void* DrainRenderPassDeferredFreeQueue();  // 141555ca0
 extern "C" void sub_1415606d0();
 namespace {
 
@@ -1161,8 +1161,8 @@ void UI::RenderMenus() {
         float saved = g_SetFramebufferRange_Execute_float;
         g_SetFramebufferRange_Execute_float = 1.0f;
         sub_1415606d0();
-        sub_1410107b0(BSGraphics_gRenderer);
-        g_UI_RenderMenus_6ac80_int = sub_141015790(BSGraphics_gRenderTargetManager);
+        BSGraphics_Renderer_SetPerFrameBuffers(BSGraphics_gRenderer);
+        g_UI_RenderMenus_6ac80_int = GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager);
         if (GetGlobal_15560(BSGraphics_gRenderTargetManager) == 0xFFFFFFFFu) {
             BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, 1, 0, 1);
         }
@@ -1178,7 +1178,7 @@ void UI::RenderMenus() {
             slotValue = -1;
         }
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 2, slotValue, 3, 1);
-        int stencilSlot = sub_141015790(BSGraphics_gRenderTargetManager);  // src: GUESS (low)
+        int stencilSlot = GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager);  // src: GUESS (low)
         BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, stencilSlot, 3, 0, 0);
         BSGraphics_Renderer_ApplyState(BSGraphics_gRenderer, 0);
         sub_14117bd50(BSScaleformManager_pInstance->renderer);
@@ -1211,7 +1211,7 @@ void UI::RenderMenus() {
         g_SetFramebufferRange_Execute_float = saved;
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 1, -1, 3, 1);
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 2, -1, 3, 1);
-        sub_141555ca0();
+        DrainRenderPassDeferredFreeQueue();
     }
 }
 

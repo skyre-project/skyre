@@ -272,9 +272,9 @@ BSMeshLODTriShape* BSMeshLODTriShape::Create() {
     return (BSMeshLODTriShape*)newObj;
 }
 
-// sub_14156fd70  name: BSMeshLODTriShape::CheckVisibilityFlags  // src: GUESS (confidence: low) (Two bit-flag probes via skinInstance or fallback sub_14156fe50, results OR'd; exact purpose unclear)
+// sub_14156fd70  name: BSMeshLODTriShape::HasDrawableLOD  // src: COMMUNITY (CrashLogger; the code agrees: tests BSMeshLODTriShape primitives at LOD levels, returns bool)
 // sub_14156fd70: two-probe visibility/flag check on this+0x130 (or sub_14156fe50 fallback), returns OR of both results
-bool BSMeshLODTriShape::CheckVisibilityFlags(unsigned flagsA /* src: GUESS (low) */, unsigned flagsB /* src: GUESS (low) */, bool doSecond /* src: GUESS (low) */) {
+bool BSMeshLODTriShape::HasDrawableLOD(unsigned flagsA /* src: GUESS (low) */, unsigned flagsB /* src: GUESS (low) */, bool doSecond /* src: GUESS (low) */) {
     SKD_FN(14156fd70);
     bool resultA;  // src: GUESS (medium)
     NiSkinInstance* skin = this->skinInstance;  // src: GUESS (medium)

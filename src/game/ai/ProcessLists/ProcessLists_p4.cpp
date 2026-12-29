@@ -141,7 +141,7 @@ extern "C" long long Calendar_GetHoursPassed(Calendar* calendar);  // 140646040
 extern "C" bool Actor_ShouldReset(Actor* actor, unsigned int hoursPassed, bool force);  // 1406a0e40
 extern "C" bool TESObjectREFR_GetEditorDead(TESForm* actor);  // 1402e3c90
 extern "C" HandleList* ExtraDataList_GetDroppedItemList(ExtraList* extraList);  // 140166270
-extern "C" bool sub_1402fa300(const HandleList* list);
+extern "C" bool BSSimpleList_IsEmpty(const HandleList* list);  // 1402fa300
 extern "C" void ExtraDataList_SetItemDropper(ExtraList* extraList, TESObjectREFR* dropper);  // 140166140
 extern "C" void ExtraDataList_RemoveExtraIfPresent(ExtraList* extraList);  // 1401662a0
 extern "C" bool TESObjectREFR_GetQuestObject(TESObjectREFR* reference);  // 1402e5a50
@@ -187,7 +187,7 @@ __forceinline void RemoveDroppedItems(ExtraList* extraList) {
     HandleList* dropped = ExtraDataList_GetDroppedItemList(extraList);
     if (!dropped)
         return;
-    while (!sub_1402fa300(dropped)) {
+    while (!BSSimpleList_IsEmpty(dropped)) {
         refhandle::ReferencePointer item;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&dropped->item, &item);
         if (item.object) {

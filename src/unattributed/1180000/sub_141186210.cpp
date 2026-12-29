@@ -29,7 +29,7 @@ extern "C" void sub_1411a1070(char* a);
 extern "C" void png_get_IHDR(char* a, char* b, char* c, char* d, char* e, char* f, long long g, long long h, long long i);  // 1411a1950
 extern "C" unsigned int sub_1411a1d70(char* a, char* b, double* c);
 extern "C" unsigned int sub_1411a2100(char* a, char* b);
-extern "C" unsigned int sub_1411a2360(char* a, char* b, char* c);
+extern "C" unsigned int png_get_valid(char* a, char* b, char* c);  // 1411a2360
 extern "C" double DAT_141a9ce48;
 
 extern "C" long long sub_141186210(Struct_141186210_ctxPtrs* context /* name src: FO4_PDB */) {
@@ -48,7 +48,7 @@ extern "C" long long sub_141186210(Struct_141186210_ctxPtrs* context /* name src
         sub_1411a0ef0((char*)ctxPtrs->unk00);
     if (base->unk18 < 8)
         sub_1411a0ed0((char*)ctxPtrs->unk00);
-    if (sub_1411a2360((char*)ctxPtrs->unk00, (char*)ctxPtrs->unk08, (char*)0x10))
+    if (png_get_valid((char*)ctxPtrs->unk00, (char*)ctxPtrs->unk08, (char*)0x10))
         sub_1411a1070((char*)ctxPtrs->unk00);
     if (((unsigned int)base->unk1C & 0xFFFFFFFBu) == 0)
         sub_1411a0ee0((char*)ctxPtrs->unk00);

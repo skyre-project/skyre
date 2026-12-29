@@ -1,4 +1,4 @@
-// name: BSLightingShader::UpdateTextureSlotState  // src: GUESS (confidence: low) (Writes a texture handle and a flag word into indexed slot tables, setting dirty bits only on change;)
+// name: BSLightingShader::SetupTexture  // src: COMMUNITY (CrashLogger; the code agrees: sets pixel shader texture slot and address mode from material)
 // Updates indexed slot state in DAT_1420cfc00 and marks dirty bitmasks in DAT_1420cfc04 / DAT_1420cfc08.
 #include "types/BSLightingShaderMaterialBase.h"
 #include "types/NiSourceTexture.h"

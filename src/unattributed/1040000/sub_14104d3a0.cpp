@@ -1,4 +1,4 @@
-// name: QueueFormVisitRecord  // src: GUESS (confidence: low) (validates target and flag bit 2, builds 0x20-byte record with formData and kind, passes it to option)
+// name: NiAVObject::SetRigidBodyMotionTypeRecursive  // src: COMMUNITY (CrashLogger; the code agrees: sends recursive visitor property 0x12 with motion type value)
 // sub_14104d3a0: validate/lookup target, build 0x20-byte visit record on stack, invoke optional visitor callback
 #include "types/Struct_1404059c0.h"
 #include "types/NiNode.h"

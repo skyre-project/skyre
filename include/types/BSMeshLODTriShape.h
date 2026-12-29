@@ -137,7 +137,7 @@ struct BSMeshLODTriShape : public BSTriShape {
     SKD_METHOD unsigned GetStartIndex();                // sub_14156fcd0
     SKD_METHOD unsigned int GetNumPrimitivesAtLodMode(unsigned int countOrSlot /* src: GUESS (medium) */); // sub_14156fe50
     static SKD_METHOD BSMeshLODTriShape* Create();      // sub_141570020
-    SKD_METHOD bool CheckVisibilityFlags(unsigned flagsA /* src: GUESS (low) */, unsigned flagsB /* src: GUESS (low) */, bool doSecond /* src: GUESS (low) */); // sub_14156fd70
+    SKD_METHOD bool HasDrawableLOD(unsigned flagsA /* src: GUESS (low) */, unsigned flagsB /* src: GUESS (low) */, bool doSecond /* src: GUESS (low) */); // sub_14156fd70
 };
 
 static_assert(sizeof(BSMeshLODTriShape) == 0x170, "BSMeshLODTriShape layout");

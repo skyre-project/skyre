@@ -26,27 +26,27 @@ extern "C" void* DAT_143204b30;
 extern "C" int DAT_143230774;
 extern "C" float DAT_14327560c;
 extern "C" bool sub_14060e960(int);
-extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);
+extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" void sub_1415993c0(void* a);
-extern "C" void EmptyFunction_83e40();
-extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);
-extern "C" void BSGraphics_Renderer_ApplyState(void* self, char flag);
-extern "C" void UI_ProcessMessages(void*);
-extern "C" void UI_AdvanceMenus(void*);
+extern "C" void EmptyFunction_83e40();  // 140983e40
+extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
+extern "C" void BSGraphics_Renderer_ApplyState(void* self, char flag);  // 14100a050
+extern "C" void UI_ProcessMessages(void*);  // 141169d20
+extern "C" void UI_AdvanceMenus(void*);  // 14116aa10
 extern "C" void* sub_140992740(void);
-extern "C" UIMessageQueueNode* sub_1409928f0(void*);
-extern "C" void BSGraphics_Renderer_Lock(void* a);
+extern "C" UIMessageQueueNode* Console_ProcessConsoleCommandQueue(void*);  // 1409928f0
+extern "C" void BSGraphics_Renderer_Lock(void* a);  // 141009cf0
 extern "C" void sub_14101e2d0(void* p, char v);
-extern "C" long long BSGraphics_Renderer_Begin(void* a, unsigned int v);
-extern "C" void BSGraphics_Renderer_SetClearColor(void* self, float a, float b, float c, float d);
-extern "C" unsigned int ImageSpaceEffectTemporalAA_GetHistoryTarget();
-extern "C" int sub_141015790();
-extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* unused, unsigned slot, int v, int mode, char flush);
-extern "C" void UI_RenderMenus_6ac80(void*);
+extern "C" long long BSGraphics_Renderer_Begin(void* a, unsigned int v);  // 141009d30
+extern "C" void BSGraphics_Renderer_SetClearColor(void* self, float a, float b, float c, float d);  // 14100a3f0
+extern "C" unsigned int ImageSpaceEffectTemporalAA_GetHistoryTarget();  // 14153c900
+extern "C" int GetDepthStencilTarget_MAIN();  // 141015790
+extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* unused, unsigned slot, int v, int mode, char flush);  // 141015670
+extern "C" void UI_RenderMenus_6ac80(void*);  // 14116ac80
 extern "C" void sub_14043c9d0();
-extern "C" long long BSGraphics_Renderer_End(void* a);
-extern "C" void BSGraphics_Renderer_Unlock(void* a);
-extern "C" long long BSInputDeviceManager_PollInputDevices(void* self, float x);
+extern "C" long long BSGraphics_Renderer_End(void* a);  // 141009f70
+extern "C" void BSGraphics_Renderer_Unlock(void* a);  // 141009d10
+extern "C" long long BSInputDeviceManager_PollInputDevices(void* self, float x);  // 140cf95f0
 
 // sub_1406e4c20  name: AILinearTaskThreadManager::DisplayLoadingScreen  // src: LE_MAP (?DisplayLoadingScreen@AILinearTaskThreadManager@@YAXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.2, 5.6 above the next one)
 // sub_1406e4c20: frame/update loop driving the UI/render globals; returns status byte.
@@ -78,7 +78,7 @@ char AILinearTaskThreadManager::DisplayLoadingScreen() {
             UI_ProcessMessages(UI_pInstance);
             UI_AdvanceMenus(UI_pInstance);
             Struct_140992a70* t = (Struct_140992a70*)sub_140992740();  // src: GUESS (low) thread-local instance for script flush
-            sub_1409928f0(t);
+            Console_ProcessConsoleCommandQueue(t);
             BSGraphics_Renderer_Lock(self);
             dataIsZero = g_DynamicResolution_Execute_int == 0;
             sub_14101e2d0(g_BSGraphics_ShadowSampleSet, false);
@@ -89,7 +89,7 @@ char AILinearTaskThreadManager::DisplayLoadingScreen() {
             BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 1, 7, 0, 1);
             int r = ImageSpaceEffectTemporalAA_GetHistoryTarget();  // src: GUESS (low) render target value
             BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 2, r, 0, 1);
-            int g = sub_141015790();  // src: GUESS (low) depth target slot
+            int g = GetDepthStencilTarget_MAIN();  // src: GUESS (low) depth target slot
             BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, g, 0, 0, 0);
             BSGraphics_Renderer_ApplyState(self, 0);
             UI_RenderMenus_6ac80(UI_pInstance);

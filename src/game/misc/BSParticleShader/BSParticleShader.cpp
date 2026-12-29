@@ -29,7 +29,7 @@ extern "C" int BSParticleShader_GetSlotIndexForId(unsigned v);  // 14157a6e0
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned slot, int v, int mode, char flush);  // 1410155b0
 extern "C" void EmptyFunction_79240();  // 141579240
 extern "C" char DAT_143335600[];
-extern "C" int sub_141594070(unsigned a);
+extern "C" int BSParticleShaderMacros_GetVertexShaderID(unsigned a);  // 141594070
 extern "C" unsigned int ReturnArgument_94090(unsigned int a);  // 141594090
 extern "C" char* DAT_1420cff48;
 extern "C" unsigned DAT_143698c08;
@@ -72,8 +72,8 @@ static_assert(sizeof(Struct_14157a5a0_v2) == 0x198, "Struct_14157a5a0_v2 layout"
 // Formats "Particle%s" into dst using the string returned by sub_141593d40 (tail call).
 // Opaque_14157a6a0_owner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14157a6a0_owner;
-extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
-extern "C" const char* BSParticleShaderTechniques_GetString(int);
+extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
+extern "C" const char* BSParticleShaderTechniques_GetString(int);  // 141593d40
 
 // sub_1415797f0  name: BSParticleShader::BSParticleShader  // src: FO4_PDB (BSParticleShader::BSParticleShader, string sim 0.94)
 // sub_1415797f0: BSParticleShader ctor, registers this in DAT_143698c10 and returns it
@@ -127,7 +127,7 @@ void BSParticleShader::UpdateRenderMode(unsigned category /* src: GUESS (low) */
 unsigned char BSParticleShader::UpdateSlot(unsigned slot /* src: GUESS (medium) */) {
     SKD_FN(141579970);
     unsigned entry = ((unsigned (*)(unsigned a))BSParticleShader_GetSlotIndexForId)(slot);  // src: GUESS (medium) resolved slot id
-    int tableIndexA = sub_141594070(entry);  // src: GUESS (low) first table index
+    int tableIndexA = BSParticleShaderMacros_GetVertexShaderID(entry);  // src: GUESS (low) first table index
     unsigned tableIndexB = ReturnArgument_94090(entry);  // src: GUESS (low) second table index
     bool ok = this->FindShaderPair(tableIndexA, tableIndexB, 0);  // src: GUESS (medium) setup result
     if (ok) {

@@ -1,4 +1,4 @@
-// name: Main::UpdateScaledSettingValue  // src: GUESS (confidence: low) (scales a global value, compares its abs-difference to a cached float, pushes changes to form 0x92, t)
+// name: fUnkSoundUpdate  // src: COMMUNITY (CrashLogger; the code agrees: per-frame sound update: time-scaled value and region sounds)
 // sub_1405e8a50: scaled-float compare against cached value; conditional update, then tail-call sub_1405e8e30.
 #include "types/TESForm.h"
 #include <windows.h>

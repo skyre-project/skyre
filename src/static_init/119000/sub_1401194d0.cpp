@@ -1,4 +1,4 @@
-// name: ObjectWith0x228Bytes::~ObjectWith0x228Bytes  // src: GUESS (confidence: low) (resets vtable, frees members, deletes self with size 0x228 when flags&1)
+// name: UI_detailsPage::dtor_deleting  // src: COMMUNITY (CrashLogger; the code agrees: writes UI_detailsPage vtable, tears down members, frees 0x228)
 #include "types/UI_element.h"
 #include "types/UI_detailsPage.h"
 #include <windows.h>

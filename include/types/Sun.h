@@ -61,7 +61,7 @@ struct Sun : public SkyObject {
     SKD_METHOD float GetSunOcclusionPercent();          // sub_14041ad30
     SKD_METHOD void StopSunOcclusion();                 // sub_14041ca40
     SKD_METHOD char** RemoveTextures();                 // sub_14041ca70
-    SKD_METHOD void GetSubObjectVector3(void* object__p); // sub_14041cbb0
+    SKD_METHOD void GetSunPositionData_1cbb0(void* object__p); // sub_14041cbb0
 };
 
 static_assert(sizeof(Sun) == 0x58, "Sun layout");

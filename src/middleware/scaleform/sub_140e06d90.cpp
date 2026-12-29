@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 
 extern "C" void sub_140e2b4b0(void* path);  // empties the path
-extern "C" void* sub_140e249e0(void* memory, unsigned short pageSize);  // a new shape
+extern "C" void* GFxShapeWithStyles_ctor_249e0(void* memory, unsigned short pageSize);  // 140e249e0: a new shape
 extern "C" void GFxResource_Release_2b2b0(void* shape);  // 140e2b2b0: releases it
 
 extern "C" void sub_140e06d90(GFxDrawingContext* self) {
@@ -13,7 +13,7 @@ extern "C" void sub_140e06d90(GFxDrawingContext* self) {
     constexpr unsigned short kPageSize = 0x1FF0;
     sub_140e2b4b0(&self->PathPacker_Fill0);
     void* memory = gfx::AllocateIn(GMemory_pGlobalHeap, kShapeSize);
-    void* shape = memory ? sub_140e249e0(memory, kPageSize) : nullptr;
+    void* shape = memory ? GFxShapeWithStyles_ctor_249e0(memory, kPageSize) : nullptr;
     if ((void*)self->Shapes)
         GFxResource_Release_2b2b0((void*)self->Shapes);
     *(void**)&self->Shapes = shape;

@@ -252,7 +252,7 @@ extern "C" float BSGraphics_Renderer_RestorePreviousClearColor(char* a);  // 141
 extern "C" unsigned BSGraphics_State_FlushDeferredState(char a1);  // 141010de0
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned slot, int v, int mode, char flush);  // 1410155b0
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* unused, int slot, int mode, int a4, char flush);  // 141015670
-extern "C" int sub_141015790(void* a1);
+extern "C" int GetDepthStencilTarget_MAIN(void* a1);  // 141015790
 extern "C" char* BSShaderManager_GetFogProperty(char* a);  // 1414ec040
 extern "C" __int64 ImageSpaceManager_RenderEffect_ee060(char* a1, unsigned a2, unsigned a3, unsigned a4, char* a5);  // 1414ee060
 extern "C" unsigned int GetGlobal_3c8f0();  // 14153c8f0
@@ -1234,7 +1234,7 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
     }
 
     BSGraphics_State_FlushDeferredState(0);
-    int depthIndex = sub_141015790(BSGraphics_gRenderTargetManager);
+    int depthIndex = GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager);
     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, depthIndex, 3, 0, 0);
     return targetSlot;
 }

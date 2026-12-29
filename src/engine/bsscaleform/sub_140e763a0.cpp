@@ -51,7 +51,7 @@ extern "C" int GFxDrawingContext_SetFill(char* a1, int a2);  // 140e07370
 extern "C" void sub_140e07500(char* a1, bool a2);
 extern "C" __int64 Scaleform_Render_Text_LineBuffer_FindLineByTextPos(__int64* a1, __int64 a2, unsigned __int64 a3);  // 140e32e40
 extern "C" uint64_t GFxTextLineBuffer_Line_GetFormatData(Struct_140e087c0* a1);  // 140e331c0
-extern "C" int sub_140e33200(uintptr_t a1);
+extern "C" int Scaleform_Render_Text_LineBuffer_Line_GetHeight(uintptr_t a1);  // 140e33200
 extern "C" uint32_t GFxTextLineBuffer_GetVScrollOffsetInTwips(const Container* self);  // 140e332c0
 extern "C" bool Scaleform_Render_Text_LineBuffer_IsLineVisible(void* a1, unsigned int a2, float a3);  // 140e33470
 extern "C" void GFxTextLineBuffer_GlyphIterator_UpdateDesc(char* s);  // 140e33f40
@@ -321,7 +321,7 @@ LABEL_2:
                         float curX = xAccum;
                         float glyphLeft = curX + 0.0f;
                         float glyphRight = (float)adv + curX;
-                        int lineAscent = sub_140e33200((uintptr_t)line);
+                        int lineAscent = Scaleform_Render_Text_LineBuffer_Line_GetHeight((uintptr_t)line);
                         int lineDescent = sub_140e76fb0((uintptr_t)line);
                         rem -= (uint64_t)(g->unk04) >> 12;
                         float glyphBottom = (float)(lineAscent + lineDescent) + 0.0f;

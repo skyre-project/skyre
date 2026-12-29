@@ -1,4 +1,4 @@
-// name: ScalarDeletingDestructor  // src: GUESS (confidence: low) (calls dtor sub_1415e7980, then frees 0x60-byte object only when flag bit 0 is set)
+// name: UI_page::dtor_deleting  // src: COMMUNITY (CrashLogger; the code agrees: UI_element teardown then optional 0x60 delete)
 // sub_140132650: deleting-dtor style wrapper; runs dtor sub_1415e7980, conditionally sized-free (0x60) if flags&1, returns self.
 #include "types/UI_element.h"
 #include "types/UI_page.h"

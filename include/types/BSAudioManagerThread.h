@@ -37,7 +37,7 @@ struct BSAudioManagerThread : public BSThread {
     uint32_t sleepTime;                       // 64  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void Destruct_140cd2710();               // sub_140cd2710
+    SKD_METHOD void dtor();               // sub_140cd2710
     SKD_METHOD BSAudioManagerThread* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140cd2b10
 };
 

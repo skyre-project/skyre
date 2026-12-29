@@ -101,7 +101,7 @@ extern "C" void GArrayData_Resize_820d0(void* p, unsigned long long n);  // 140d
 extern "C" void GMutex_Lock(char* self);  // 140e14600
 extern "C" void GWaitConditionImpl_NotifyAll(char** self);  // 140e14720
 extern "C" void GMutex_Unlock(char* a);  // 140e14e40
-extern "C" void sub_140e249e0(void* a1, unsigned int a2);
+extern "C" void GFxShapeWithStyles_ctor_249e0(void* a1, unsigned int a2);  // 140e249e0
 extern "C" void GFxShapeWithStyles_SetToImage_PMeshCache(char* a, ...);  // 140e2b950
 
 extern "C" char vtbl_141a2b938[];
@@ -152,7 +152,7 @@ extern "C" void sub_140d81310(GFxMovieDataDef__LoadTaskData* self /* src: GUESS 
         object->unk08 = 1;
         object->unk18 = 0x40000;
         object->unk00 = vtbl_141a2e078;
-        sub_140e249e0(&object->unk20, 0x1FF0);
+        GFxShapeWithStyles_ctor_249e0(&object->unk20, 0x1FF0);
     } else {
         object = nullptr;
     }

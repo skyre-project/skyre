@@ -107,8 +107,8 @@ extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);  // 14
 extern "C" bool Actor_IsPointInViewCone(char* self, float* p, float a3);  // 1406a3290
 extern "C" float Actor_GetAimHeading(Actor* self);  // 1406add10
 extern "C" char* Actor_GetCurrentAttackData(char* a);  // 1406ca270
-extern "C" bool sub_1406cb9d0(char* a);
-extern "C" bool sub_1406cb9f0(char* a);
+extern "C" bool Character_IsMeleeAttackState(char* a);  // 1406cb9d0
+extern "C" bool Character_IsRangedAttackState(char* a);  // 1406cb9f0
 extern "C" float CombatUtilities_GetWeaponReach(char* a1, char* a2);  // 140866b20
 extern "C" float CombatUtilities_GetProjectileMaximumRange(void* a1, float a2);  // 140867c20
 extern "C" bool CombatUtilities_CheckFiringArc(float* a1, float* a2, float angle, float tol);  // 14086b950
@@ -255,6 +255,8 @@ void CombatMagicCasterWard::LoadGame(BGSLoadGameBuffer* buf) {
 
 // sub_140834660  name: CombatMagicCasterWard::CheckForHostileTarget  // src: FO4_PDB (order: between 140834610 and 140834c00; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 859, here 1225)
 // sub_140834660: checks whether any target in the actor's list satisfies proximity, LoS, or combat-state criteria
+// sub_1406cb9f0  name: Character::IsRangedAttackState  // src: COMMUNITY (CrashLogger; the code agrees: attack state 8 to 14, the bow states)
+// sub_1406cb9f0  name: Character::IsRangedAttackState  // src: COMMUNITY (CrashLogger; the code agrees: attack state 8 to 14, the bow states)
 bool CombatMagicCasterWard::CheckForHostileTarget(char* owner__p /* src: GUESS (medium) */, bool relaxed /* src: GUESS (low) */) {
     CombatController* owner = (CombatController*)owner__p;
     SKD_FN(140834660);
@@ -305,7 +307,7 @@ bool CombatMagicCasterWard::CheckForHostileTarget(char* owner__p /* src: GUESS (
                 float distSq /* src: GUESS (medium) */ = (dx * dx + dy * dy) + dz * dz;
                 float maxDist /* src: GUESS (medium) */ = fCombatMaximumProjectileRange;
                 if (distSq <= maxDist * maxDist && Actor_IsPointInViewCone(targetRef, (float*)&candidate->data.location, halfPi)) {
-                    if (sub_1406cb9d0((char*)candidate)) {
+                    if (Character_IsMeleeAttackState((char*)candidate)) {
                         if (relaxed || (candidate->actorState1.lifeState & 0xF0000000u) == 0x10000000u) {
                             s64* castInfo /* src: GUESS (low) */ = (s64*)Actor_GetCurrentAttackData((char*)candidate);
                             if (CombatUtilities::IsTargetWithinStrikeAngle(candidate, (TESObjectREFR*)targetRef, (float*)&candidate->data.location, targetPos, (char*)(*castInfo), unitOne, nullptr, 0)) {
@@ -320,7 +322,7 @@ bool CombatMagicCasterWard::CheckForHostileTarget(char* owner__p /* src: GUESS (
                                 }
                             }
                         }
-                    } else if (sub_1406cb9f0((char*)candidate)) {
+                    } else if (Character_IsRangedAttackState((char*)candidate)) {
                         if (relaxed || (candidate->actorState1.lifeState & 0xF0000000u) < 0xC0000000u) {
                             float tol = fCombatRangedProjectileFiringArc * degToRad;
                             float ang = Actor_GetAimHeading(candidate);

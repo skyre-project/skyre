@@ -2081,7 +2081,7 @@ extern "C" void BGSAcousticSpaceListener_QueueRemoval(BGSAcousticSpaceListener* 
 extern "C" unsigned long TES_LockHavokUpdateMT(TES* self, char blocking);  // 1401a1830
 extern "C" TES* DAT_1432303b8;
 extern "C" char BGSLargeRefData_ShouldAttachLargeRef(TESObjectREFR* p);  // 140291110
-extern "C" bhkRefObject* sub_1410520c0(void* a, int b);
+extern "C" bhkRefObject* BSFadeNode_FindCollisionObjectInHierarchy(void* a, int b);  // 1410520c0
 extern "C" void* bhkCollisionObject_func(void* p);  // 1402fa190
 extern "C" bool ExtraDataList_GetExtraFlag(ExtraDataList* self, unsigned mask);  // 140172810
 extern "C" bool bhkWorld_SetMotion(NiAVObject* self, int value, unsigned char flag, char force, unsigned char extra);  // 14104cb90
@@ -2186,7 +2186,7 @@ extern "C" long long BSPortalGraph_RemoveRefCountedPtrFromArray(void* a, void* b
 extern "C" void* ExtraDataList_GetOcclusionShape(void* p);  // 14016aa20
 extern "C" void* ExtraDataList_GetMultiBoundRef(void* p);  // 14016a610
 extern "C" long long BSMultiBoundRoom_RemoveOccluder(void* a, void* b);  // 140fcdfc0
-extern "C" long long sub_140fd9fa0(void* a, void* b);
+extern "C" long long BSPortalGraph_RemoveOcclusionShape(void* a, void* b);  // 140fd9fa0
 extern "C" void* ExtraDataList_GetPortal(void* p);  // 14016abc0
 extern "C" char* ExtraDataList_GetPortalLinkedRefData(void* p);  // 14016be30
 extern "C" char* TESObjectREFR_GetMultiBoundRoom(unsigned* key);  // 140301be0
@@ -2470,7 +2470,7 @@ extern "C" void ExtraDataList_SetItemDropper(char* self, TESObjectREFR* refr);  
 extern "C" char* ExtraDataList_GetDroppedItemList(void* self);  // 140166270
 extern "C" void BaseExtraList_RemoveExtraByType_0x15(char* a);  // 14016e940
 extern "C" bool ExtraDataList_HasQuestObjectAlias(void* self);  // 140172d30
-extern "C" unsigned char sub_1402fa300(char* a);
+extern "C" unsigned char BSSimpleList_IsEmpty(char* a);  // 1402fa300
 extern "C" void Actor_ClearProcessItems(void* p);  // 14069bb40
 extern "C" char* ExtraDataList_GetItemDropper(char* p);  // 1401660c0
 extern "C" void ExtraDataList_RemoveDroppedItem(char* a, void* b);  // 1401664d0
@@ -5073,7 +5073,7 @@ void TESObjectREFR::InitHavok() {
     if ((char)this->formType == FormType::kActorCharacter)
       actorRef = this;
     if (!actorRef) {
-      bhkRefObject* refObj = sub_1410520c0(node, 1);  // src: GUESS (medium)
+      bhkRefObject* refObj = BSFadeNode_FindCollisionObjectInHierarchy(node, 1);  // src: GUESS (medium)
       if (refObj)
         target = (NiAVObject*)*(char**)&refObj->referencedObject;
     }
@@ -5570,7 +5570,7 @@ long long TESObjectREFR::Release3DRelatedData() {
       if (room)
         return BSMultiBoundRoom_RemoveOccluder(room, occlusionBox);
     }
-    return sub_140fd9fa0(ownerList, occlusionBox);
+    return BSPortalGraph_RemoveOcclusionShape(ownerList, occlusionBox);
   } else if (dataRef == pPortalMarker) {
     TESObjectREFR* portalExtras = (TESObjectREFR*)(&this->extraList);
     Struct_1402ea8c0_v28* portal = (Struct_1402ea8c0_v28*)ExtraDataList_GetPortal(portalExtras);
@@ -7376,7 +7376,7 @@ long long TESObjectREFR::ResetInventory(char isLeveledOnly /* src: GUESS (high) 
         long long retval = (long long)list;  // src: GUESS (medium) return value
         if (list) {
             for (;;) {
-                retval = sub_1402fa300((char*)list);  // src: GUESS (low)
+                retval = BSSimpleList_IsEmpty((char*)list);  // src: GUESS (low)
                 if ((unsigned char)retval)
                     break;
                 TESObjectREFR* refPtr = 0;  // src: GUESS (low) smart pointer out-param

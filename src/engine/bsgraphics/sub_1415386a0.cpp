@@ -1,4 +1,4 @@
-// name: BSShaderAccumulator::FinishAccumulating  // src: GUESS (confidence: low) (builds a CullingContext, swaps a ref from self+0x10, calls BSCullingProcess::Process twice, then rel)
+// name: FirstListAccumulationJob  // src: COMMUNITY (CrashLogger; the code agrees: job queued for index 0; does extra culling passes)
 // sub_1415386a0: swaps a refcounted handle from a1+0x10 into a local, emits two state-update calls, then releases temporaries.
 #include "types/Struct_14152bad0.h"
 #include "types/NiRefObject.h"
@@ -51,7 +51,7 @@ static_assert(sizeof(Struct_1415386a0_state) == 0x138, "Struct_1415386a0_state l
 }
 
 extern "C" void* sub_14152bad0(void* self);
-extern "C" long long sub_14152bb40(void* self /* src: GUESS (low) */);
+extern "C" long long FlushAlphaGroupQueueJob(void* self /* src: GUESS (low) */);  // 14152bb40
 extern "C" void* BSCullingProcess_CullingContext_ctor(void* loc /* src: GUESS (medium) */);  // 14152b6d0
 extern "C" void BSCullingProcess_Process_2b740(void* loc /* src: GUESS (medium) */, int mode /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (medium) */);  // 14152b740
 extern "C" char* DAT_1434362a0;
@@ -91,7 +91,7 @@ __forceinline void release_ref(char* obj /* src: GUESS (medium) */) {
 extern "C" void sub_1415386a0(Struct_14152bad0* self /* src: GUESS (medium) */) {
     Loc loc;  // src: GUESS (medium)
     sub_14152bad0(self);
-    sub_14152bb40(self);
+    FlushAlphaGroupQueueJob(self);
     *(long long*)&((BSCullingProcess*)(*(char**)g_pBSCullingProcess))->compoundFrustum = 0;
     BSCullingProcess_CullingContext_ctor(&loc);
     Struct_1415386a0_newRef* newRef = (Struct_1415386a0_newRef*)self->unk10;  // src: GUESS (medium)

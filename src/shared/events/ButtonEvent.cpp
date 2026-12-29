@@ -12,7 +12,7 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_1419350d0[];
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 extern "C" char DAT_141935110[];
-extern "C" ButtonEvent* sub_140cfafe0(ButtonEvent*, void* init /* src: GUESS (low) */);
+extern "C" ButtonEvent* ButtonEvent_ctor_fafe0(ButtonEvent*, void* init /* src: GUESS (low) */);  // 140cfafe0
 namespace {
 // Struct_1407b1690_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b1690_this {
@@ -49,8 +49,8 @@ ButtonEvent* ButtonEvent::DeletingDtor(unsigned int flags /* src: GUESS (high) *
     return this;
 }
 
-// sub_140cfafe0  name: HeldStateEvent::HeldStateEvent  // src: GUESS (confidence: low) (constructor-style init sets vtable, copies fields from init struct, BSFixedString at +0x18 assigned )
-ButtonEvent* ButtonEvent::HeldStateEvent(unsigned* init /* src: GUESS (low) */) {
+// sub_140cfafe0  name: ButtonEvent::ButtonEvent  // src: COMMUNITY (CrashLogger; the code agrees: sets ButtonEvent vtable and fills device, id, value, held time, user event)
+ButtonEvent* ButtonEvent::ctor(unsigned* init /* src: GUESS (low) */) {
     SKD_FN(140cfafe0);
     try {
         this->device = 7;

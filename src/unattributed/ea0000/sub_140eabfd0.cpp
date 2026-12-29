@@ -1,4 +1,4 @@
-// name: ResetBuffer  // src: GUESS (confidence: low) (null-checks pointer, memsets 0x94 bytes to zero, then clears the first int; no owning class visible)
+// name: gbeInit  // src: COMMUNITY (CrashLogger; the code agrees: zeroes pad motion state block of 0x94 bytes)
 #include <string.h>
 // sub_140eabfd0: if p, memset(p,0,0x94) and set *p=0; returns memset result (NULL if p is null)
 #include <windows.h>

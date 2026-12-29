@@ -1,4 +1,4 @@
-// name: BSGraphics::ReleaseBufferPairTable  // src: GUESS (confidence: low) (loops twice over stride-5 table, freeing paired pointers via MemoryManager::Deallocate under OneTime)
+// name: BSRenderPassCache::Kill  // src: COMMUNITY (CrashLogger; the code agrees: frees the two render pass pool buffers at shutdown)
 // sub_141555be0: two-pass loop releasing paired table pointers via sub_140cde6a0 under once-guard.
 #include "record_of.h"
 #include "types/MemoryManager.h"

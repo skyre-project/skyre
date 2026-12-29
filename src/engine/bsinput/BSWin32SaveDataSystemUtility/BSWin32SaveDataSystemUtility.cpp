@@ -534,8 +534,8 @@ void BSWin32SaveDataSystemUtility::LoadSaveDataFile(void* key /* src: GUESS (low
         ((PolymorphicObject*)holder)->DeletingDtor(1);
 }
 
-// sub_14098ef20  name: BSWin32SaveDataSystemUtility::SinkDtor  // src: GUESS (confidence: low) (wrapper runs Obj dtor, which unregisters `this` from the save utility's sinks array)
-void BSWin32SaveDataSystemUtility::SinkDtor() {
+// sub_14098ef20  name: UISaveLoadManager::~UISaveLoadManager  // src: COMMUNITY (CrashLogger; the code agrees: destructor unregisters object from save data utility sinks)
+void BSWin32SaveDataSystemUtility::dtor() {
     SKD_FN(14098ef20);
     Obj* self = (Obj*)this;
     self->Obj::~Obj();

@@ -1,4 +1,4 @@
-// name: BSShaderRenderTargets_AccumulateSunShadow_141538860  // src: GUESS (confidence: low) (the first steps of sub_141537fd0 alone: gives the sun's shadow light the first shadow map and mask and culls what it sees)
+// name: ResetCalculatedShadowCasterLights  // src: COMMUNITY (CrashLogger; the code agrees: resets shadow caster slots and counters, then assigns sun)
 // Starts a frame's shadow maps with the sun: resets the counters, points the light's cameras at the view, reserves its
 // shadow map and mask, and culls the casters. Without shadows it only gives the sun's shadow maps back.
 #include "types/BSCullingProcess.h"

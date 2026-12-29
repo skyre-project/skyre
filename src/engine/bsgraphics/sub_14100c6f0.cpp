@@ -1,4 +1,4 @@
-// name: BSGraphics::Renderer::SetCurrentStateEntry  // src: GUESS (confidence: low) (tail-calls virtual slot 0x78 on a global object, passing an indexed array entry and a zero flag)
+// name: BSGraphics::Renderer::UnmapDynamicBuffer  // src: COMMUNITY (CrashLogger; the code agrees: calls Unmap on current dynamic vertex buffer)
 // sub_14100c6f0: virtual tail-call (+0x78) on DAT_143331f30 with DAT_1433301a0[DAT_1433301b8] and 0
 #include "d3d11_slots.h"
 #include <stdint.h>

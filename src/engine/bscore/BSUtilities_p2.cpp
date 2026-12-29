@@ -39,10 +39,10 @@ static_assert(sizeof(Struct_140fde260_self) == 0x18, "Struct_140fde260_self layo
 }
 // Opaque_140fde260_registered: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fde260_registered;
-extern "C" char* NiFilename_ctor(void* rec, const char* fullPath);
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" void BSFixedString_Release(void* str);
-extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);
+extern "C" char* NiFilename_ctor(void* rec, const char* fullPath);  // 140eb0090
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 // 140eb11e0
 namespace {
 struct Tmp {
@@ -50,8 +50,8 @@ struct Tmp {
     __forceinline ~Tmp() { BSFixedString_Release(this); }
 };
 }
-extern "C" void sub_140fdf410(BSFadeNode* p, unsigned char* out);
-extern "C" void* D3DXMatrixInverse(void* out, void* det, const void* in);
+extern "C" void NiAVObject_ContainsParticleSystemRecursive(BSFadeNode* p, unsigned char* out);  // 140fdf410
+extern "C" void* D3DXMatrixInverse(void* out, void* det, const void* in);  // 1415a9c72
 extern "C" char DAT_1420cff5c[];
 namespace {
 struct M4 {
@@ -313,7 +313,7 @@ void BSUtilities::SetSequenceFileName(void* self__p, const char* fullPath /* src
 unsigned char BSUtilities::HasParticleSystem(BSFadeNode* p) {
     SKD_FN(140fde7d0);
     unsigned char out = 0;
-    sub_140fdf410(p, &out);
+    NiAVObject_ContainsParticleSystemRecursive(p, &out);
     return out;
 }
 

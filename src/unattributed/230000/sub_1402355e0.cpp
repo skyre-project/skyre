@@ -78,7 +78,7 @@ extern "C" float TESActorBase_GetDesirability(TESNPC* self, TESBoundObject* form
 extern "C" unsigned char ExtraDataList_HasLeveledItem(char* s);  // 140164840
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" unsigned char sub_1401e0a10(InventoryChanges* self, long long key);
+extern "C" unsigned char TESContainer_HasItem(InventoryChanges* self, long long key);  // 1401e0a10
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned int TESContainer_GetObjectCount(const void* self, const void* key);  // 1401e0b10
 
@@ -184,7 +184,7 @@ extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GU
                 if (e->unk10 != 0) {
                     TESObjectREFR* ownerRef = inventory->owner;
                     InventoryChanges* ownerContainer = (InventoryChanges*)(ownerRef ? ownerRef->GetCalcLevel() : nullptr);
-                    if (!sub_1401e0a10(ownerContainer, (long long)candidate)) {
+                    if (!TESContainer_HasItem(ownerContainer, (long long)candidate)) {
                         bool bit = (candidate->unk118 & 4) != 0;
                         unsigned char t = weapon->weaponData.animationType;
                         if (bit ? t == 7 : t == 9) {

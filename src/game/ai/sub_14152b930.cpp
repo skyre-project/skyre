@@ -1,4 +1,4 @@
-// name: QueueCullingProcess  // src: GUESS (confidence: low) (takes a NiCullingProcess from ring-buffer pools, sets a flag, then dispatches by mode)
+// name: CullJob_SetupDeferredAppend  // src: COMMUNITY (CrashLogger; the code agrees: job copies culling state and enables deferred append flag)
 // Acquires a ring-buffer entry under TLS alloc tag 0x20, marks +0x301D5, and dispatches by mode.
 #include "types/NiAVObject.h"
 #include "types/NiCullingProcess.h"
@@ -27,7 +27,7 @@ extern "C" unsigned int DAT_1433d55d0;
 extern "C" unsigned int DAT_1433d55d4;
 
 extern "C" void BSCullingProcess_ProcessObjectArray(void* a1, void* a2, NiCamera* a3, unsigned char a4, char a5);  // 140fee650
-extern "C" void* sub_140ff5c90(BSGeometryListCullingProcess* a1, void* a2, char a3);
+extern "C" void* BSGeometryListCullingProcess_SubmitCollectedGeometry(BSGeometryListCullingProcess* a1, void* a2, char a3);  // 140ff5c90
 extern "C" NiCullingProcess* BSCullingProcess_CopyCullingState(int a1, void* a2, void* a3);  // 14152be10
 
 namespace {
@@ -74,6 +74,6 @@ extern "C" void sub_14152b930(NiCullingProcess* self /* src: GUESS (medium) */, 
     } else if (mode == 1) {
         BSCullingProcess_ProcessObjectArray(proc, (void*)*(long long*)&self->planes.cullingPlanes[0].constant, ptr10, ((Struct_14152b930_self*)self)->unk61, 1);
     } else if (mode == 2) {
-        sub_140ff5c90((BSGeometryListCullingProcess*)*(char**)&self->frustum.fNear, proc, 1);
+        BSGeometryListCullingProcess_SubmitCollectedGeometry((BSGeometryListCullingProcess*)*(char**)&self->frustum.fNear, proc, 1);
     }
 }

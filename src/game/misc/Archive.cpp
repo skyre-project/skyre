@@ -589,9 +589,9 @@ char* Archive::GetFileNameForFileEntry(unsigned long long ptr /* src: GUESS (med
     return Archive_GetFileString(self, idx, blk);
 }
 
-// sub_140eba4b8  name: Archive::CriticalSectionEnter  // src: FO4_PDB (?CriticalSectionEnter@Archive@@QEAAXPEBD@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.1, 2.6 above the next one)
+// sub_140eba4b8  name: Archive::~Archive  // src: COMMUNITY (CrashLogger; the code agrees: this-adjusting thunk that tail-calls the Archive destructor)
 // sub_140eba4b8 -- this-adjustor thunk: step back 0x180 bytes to the primary base and tail-call sub_140eba4d0.
-long long Archive::CriticalSectionEnter(unsigned a2) {
+long long Archive::dtor(unsigned a2) {
     SKD_FN(140eba4b8);
     unsigned long long self = (unsigned long long)this;
     return Archive_dtor((void*)(self - 0x180), a2);

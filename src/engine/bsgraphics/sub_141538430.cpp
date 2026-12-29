@@ -1,4 +1,4 @@
-// name: BSShaderAccumulator::RunParallelAccumulationJobs  // src: GUESS (confidence: low) (sets accumulator flags, queues two jobs via sub_140ebb070, iterates a table under a tag, then signal)
+// name: DrawWorld_RenderShadowCasters  // src: COMMUNITY (CrashLogger; the code agrees: queues accumulation jobs and renders every shadow light)
 // sub_141538430: schedules two job callbacks via sub_140ebb070, iterates DAT_1420d68b0 entries under TLS alloc tag 0x1D, and conditionally signals DAT_143436228.
 #include "types/NiRefObject.h"
 #include "types/BSShadowLight.h"

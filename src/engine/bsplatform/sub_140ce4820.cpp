@@ -1,4 +1,4 @@
-// name: BSPlatformHandle::BSPlatformHandle  // src: GUESS (confidence: low) (stores argument in self[0], derives self[1] from it via helper, returns self)
+// name: CompactingStore::Accessor::Accessor  // src: COMMUNITY (CrashLogger; the code agrees: stores block and calls Accessor BeginStoreBlockAccess)
 
 // Opaque_140ce4820_value: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ce4820_value;

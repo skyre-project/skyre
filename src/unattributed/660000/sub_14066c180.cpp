@@ -22,7 +22,7 @@ struct RefObj {
 }
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" unsigned long sub_140eec430(void* a1);  // known name: RefHandleTable::BindSlotRef
+extern "C" unsigned long QueueNiRefObjectForDeferredRelease(void* a1);  // 140eec430: known name: RefHandleTable::BindSlotRef
 
 namespace {
 struct TagScope {
@@ -73,6 +73,6 @@ extern "C" void sub_14066c180(NiAVObject* obj /* src: GUESS (high) */) {
         ((void (*)(RefObj*, VCallArg*))(*(const NiAVObject_vtbl**)obj)->UpdateTransformAndBounds)((RefObj*)obj, &arg);
     } else {
         SmartPtr sp(((RefObj*)obj));  // src: GUESS (medium) (holds temp ref while calling sub_140eec430)
-        sub_140eec430(&sp.p);
+        QueueNiRefObjectForDeferredRelease(&sp.p);
     }
 }

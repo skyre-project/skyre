@@ -221,12 +221,12 @@ struct ShadowSceneNode : public NiNode {
     SKD_METHOD float GetLuminanceAtPoint(__int64 ctx /* src: GUESS (low) */, int* hitCount /* src: GUESS (medium) */, float* outAvg /* src: GUESS (medium) */, float* outTotal /* src: GUESS (medium) */, __int64 ctx2 /* src: GUESS (low) */, int shadowMask /* src: GUESS (medium) */);            // sub_14150f930
     SKD_METHOD char* ForEachActiveLight(NiCullingProcess* vol /* src: GUESS (low) */); // sub_14150fff0
     SKD_METHOD void** ResetShadowLights();              // sub_141511f00
-    SKD_METHOD void ProcessChildGeometry(NiNode* node /* src: GUESS (medium) */); // sub_141511ff0
+    SKD_METHOD void UnlinkChildLights_11ff0(NiNode* node /* src: GUESS (medium) */); // sub_141511ff0
     SKD_METHOD void SetLightFlagRecursive(char* node, bool setFlag, bool notify); // sub_1415120a0
     SKD_METHOD char* UpdateLightList(void* list__p, NiCullingProcess* vol /* src: GUESS (low) */); // sub_1415121a0
     SKD_METHOD void ProcessQueuedLights(BSCullingProcess* activeCell /* src: GUESS (medium) */);  // sub_14150d410
     SKD_METHOD void UpdateObjectLighting(NiAVObject* target /* src: GUESS (low) */, char flag /* src: GUESS (medium) */); // sub_14150e780
-    SKD_METHOD long long sub_141516b90(long long value /* src: GUESS (medium) stored into the record */); // sub_141516b90
+    SKD_METHOD long long CollectLightingShaderGeometry(long long value /* src: GUESS (medium) stored into the record */); // sub_141516b90
     SKD_METHOD void UpdateMultiboundVisibility(BSMultiBoundNode* owner /* src: GUESS (low) */, Opaque_141510c90_ctx* ctx /* src: GUESS (low) */, BSCullingProcess* cull /* src: GUESS (medium) */); // sub_141510c90
     static SKD_METHOD unsigned long long UpdateQueuedObjectLightingStart(NiAVObject* self, ShadowSceneNode* scene /* src: LE_MAP */, char flag /* src: LE_MAP: bool */, char useList /* src: LE_MAP: bool */); // sub_14150e860
     SKD_METHOD unsigned int AddAllLightsFromNode_Recurse(void* node__p, float val /* src: GUESS (medium) */); // sub_14150cd30

@@ -31,7 +31,7 @@ struct Struct_140cd4ea0_node {
 static_assert(sizeof(Struct_140cd4ea0_node) == 0x38, "Struct_140cd4ea0_node layout");
 }
 
-extern "C" unsigned long sub_140eec430(void* p);
+extern "C" unsigned long QueueNiRefObjectForDeferredRelease(void* p);  // 140eec430
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" void sub_140cd4ea0(Struct_140cd4ea0_list* list /* src: GUESS (medium) */) {
@@ -44,7 +44,7 @@ extern "C" void sub_140cd4ea0(Struct_140cd4ea0_list* list /* src: GUESS (medium)
             if (ref) {
                 long long tmpRef = ref;  // src: GUESS (medium)
                 _InterlockedIncrement((volatile long*)&((Struct_140cd4ea0_unk18*)ref)->unk08[0]);
-                sub_140eec430(&tmpRef);
+                QueueNiRefObjectForDeferredRelease(&tmpRef);
                 long long heldRef = tmpRef;  // src: GUESS (medium)
                 if (heldRef && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)heldRef)->_refCount, -1) == 1)
                     ((NiRefObject*)heldRef)->DeleteThis();

@@ -970,9 +970,9 @@ SkinPartitionIndexBuffer* BSGraphics__Renderer::Create(Struct_14100bac0* srcData
     return record;  // src: GUESS (low)
 }
 
-// sub_14100d7e0  name: BSGraphics::Renderer::CreateScaledGeometryVisitor  // src: GUESS (confidence: low) (allocates 0x10-byte MM object, dispatches vtable+0x18 on self+0x48 with scale-derived blob, sets res)
+// sub_14100d7e0  name: CreateIndexBuffer  // src: COMMUNITY (CrashLogger; the code agrees: D3D11 CreateBuffer with index bind flag, ByteWidth 2*count)
 // sub_14100d7e0: guarded 0x10-byte MM alloc, vtable+0x18 dispatch on this+0x48, set result[2]=1.
-void* BSGraphics__Renderer::CreateScaledGeometryVisitor(int scale /* src: GUESS (low) */, void* context__p) {
+void* BSGraphics__Renderer::CreateIndexBuffer_0d7e0(int scale /* src: GUESS (low) */, void* context__p) {
     SKD_FN(14100d7e0);
     Struct_14100d7e0_self* self = (Struct_14100d7e0_self*)this;
     Opaque_14100d7e0_context* context /* src: GUESS (low) */ = (Opaque_14100d7e0_context*)context__p;

@@ -1,4 +1,4 @@
-// name: ShadowSceneNode::UpdateShadowCullingJobs  // src: GUESS (confidence: low) (sets up sun shadow light, culling context jobs and task-queue dispatch; exact owner and name are gue)
+// name: Main::QueueListAccumulationJobs  // src: COMMUNITY (CrashLogger; the code agrees: prepares shadow lights and queues first/list accumulation jobs)
 // sub_141537fd0: initializes shadow/culling render jobs across contexts and dispatches them via task queue
 #include "types/NiCamera.h"
 #include "types/BSShadowDirectionalLight.h"
@@ -127,8 +127,8 @@ extern "C" void BSCompoundFrustum_CopyMembers(void* a1, void* a2);  // 140ff74e0
 extern "C" void BSCompoundFrustum_PrethreadOpList(char* self);  // 140ff9360
 extern "C" void ShadowSceneNode_SetShadowAccumFlag(ShadowSceneNode* a1, BSShadowLight* a2, unsigned int a3, unsigned int a4);  // 14150fe80
 extern "C" void BSCullingProcess_CullingContext_ctor(void* a1);  // 14152b6d0
-extern "C" void sub_1415386a0(Struct_14152bad0* a1);
-extern "C" void sub_141538830(char* a1);
+extern "C" void FirstListAccumulationJob(Struct_14152bad0* a1);  // 1415386a0
+extern "C" void ListAccumulationJob(char* a1);  // 141538830
 extern "C" void ShadowSceneNode_UpdateShadowLights();  // 1415389b0
 extern "C" void BSShadowDirectionalLight_UpdateFullFrustumCulling(void* a1, void* a2, void* a3);  // 14157ed80
 
@@ -366,7 +366,7 @@ extern "C" void sub_141537fd0(volatile long* newRef /* src: GUESS (medium) */) {
                 ((Struct_141537fd0_data*)((char*)jobs2.alloc.data + offset))->unk48 = (char*)&((Struct_g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator_el*)g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator)[(uint64_t)j];
                 ((Struct_141537fd0_data*)((char*)jobs2.alloc.data + offset))->unk58 = j;
 
-                Opaque_141537fd0_dispatchFn* dispatchFn = (Opaque_141537fd0_dispatchFn*)((j == 0) ? (void*)sub_1415386a0 : (void*)sub_141538830);  // src: GUESS (medium)
+                Opaque_141537fd0_dispatchFn* dispatchFn = (Opaque_141537fd0_dispatchFn*)((j == 0) ? (void*)FirstListAccumulationJob : (void*)ListAccumulationJob);  // src: GUESS (medium)
                 BSJobs_JobList_AddJob((char**)g_pHeapHolder, dispatchFn, jobs2.alloc.data + offset, 0);  // src: GUESS (low)
                 ++j;
             } while (j < g_BSCullingProcess_GatherRenderableRoots_index);

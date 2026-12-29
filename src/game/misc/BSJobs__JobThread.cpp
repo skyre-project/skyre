@@ -198,7 +198,7 @@ enum RunResult : unsigned int {
 }  // namespace
 
 extern "C" SubmitRingBuffer::Desc* BSJobs_JobThread_FindHighestPrioritySlot(BSJobs__JobThread* thread, JobList* list);  // 140ebde40: finds the latest offer of the list
-extern "C" void sub_140ebddc0(SubmitRingBuffer* ring);  // moves the head over the taken offers
+extern "C" void BSJobs_JobThread_TryAdvanceRingCursor(SubmitRingBuffer* ring);  // 140ebddc0: moves the head over the taken offers
 extern "C" unsigned int BSJobs_JobListLocal_RunJobsInternal(JobList* list, unsigned int threadNumber, ThreadJobListState* state, unsigned char canStopEarly);  // 140ebc170
 
 namespace {
@@ -225,7 +225,7 @@ __forceinline void SkipTakenOffers(SubmitRingBuffer* ring) {
 
 __forceinline SubmitRingBuffer::Desc* NextOffer(BSJobs__JobThread* thread) {
     SubmitRingBuffer* ring = RingOf(thread);
-    sub_140ebddc0(ring);
+    BSJobs_JobThread_TryAdvanceRingCursor(ring);
     for (; static_cast<long long>(thread->nextRingFetch) != ring->readable; ++thread->nextRingFetch) {
         SubmitRingBuffer::Desc& offer = ring->At(thread->nextRingFetch);
         if (offer.freePlaces > 0)
@@ -304,7 +304,7 @@ __forceinline void TakeOffer(BSJobs__JobThread* thread, JobList* wanted) {
     state.priority = list->priority;
     if (!wanted) {
         _InterlockedDecrement(&offer->activePlaces);
-        sub_140ebddc0(RingOf(thread));
+        BSJobs_JobThread_TryAdvanceRingCursor(RingOf(thread));
         return;
     }
     // The offer may be old: start where the list is now.
@@ -355,7 +355,7 @@ __forceinline void Offer(BSJobs__JobThread* thread, const ThreadJobListState& st
     for (;;) {
         SubmitRingBuffer* ring = RingOf(thread);
         const long places = JobsWaiting(state);
-        sub_140ebddc0(ring);
+        BSJobs_JobThread_TryAdvanceRingCursor(ring);
         long long tail = ring->tail;
         while (ring->IndexOf(tail + 1) != ring->IndexOf(ring->head)) {
             const long long seen = _InterlockedCompareExchange64(&ring->tail, tail + 1, tail);

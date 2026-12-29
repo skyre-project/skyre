@@ -64,7 +64,7 @@ static_assert(sizeof(Struct_14067ea40_extraData) == 0x38, "Struct_14067ea40_extr
 }
 extern "C" char* ExtraDataList_GetFactionChangesExtra(void* p);  // 140171100
 extern "C" void Actor_ClearCachedFactionFightReaction_9cf00(Actor* param_1, char param_2, long long param_3, long long param_4);  // 14069cf00
-extern "C" long long sub_140171180(void* a, TESFaction* b);
+extern "C" long long BSExtraDataList_SetCrimeFaction(void* a, TESFaction* b);  // 140171180
 extern "C" void ExtraDataList_AddFactionChangesExtra(void* a);  // 140170f10
 extern "C" void TESActorBaseData_SetFactionRank(void* a, TESFaction* b, char c);  // 1401dd700
 namespace {
@@ -398,7 +398,7 @@ TESFaction* Actor::GetCrimeTrackingFaction() {
     return faction;  // src: GUESS (low)
 }
 
-// sub_14067eab0  name: Actor::AddPackage  // src: GUESS (confidence: low) (Invalidates path caches and sets change flag 0x80000000 before list-adding obj into self+0x70, then )
+// sub_14067eab0  name: Character::SetCrimeFaction  // src: COMMUNITY (CrashLogger; the code agrees: adds crime-tracking faction and records it in extra data)
 // sub_14067eab0: conditional object-state update on this->+0x40 / obj flags, then tail-returns sub_140171180(this+0x70, obj).
 long long Actor::AddPackage(TESFaction* obj /* src: GUESS (medium) */) {
     SKD_FN(14067eab0);
@@ -431,7 +431,7 @@ long long Actor::AddPackage(TESFaction* obj /* src: GUESS (medium) */) {
             }
         }
     }
-    return sub_140171180(&this->extraList, obj);
+    return BSExtraDataList_SetCrimeFaction(&this->extraList, obj);
 }
 
 // sub_14067f090  name: Actor::FindClosestLandingZones  // src: LE_MAP (?FindClosestLandingZones@Actor@@QAEXABVNiPoint3@@AAPAVTESObjectREFR@@1@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

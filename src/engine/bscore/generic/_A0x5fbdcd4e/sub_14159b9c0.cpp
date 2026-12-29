@@ -1,4 +1,4 @@
-// name: ScalarDeletingDestructorThunk8  // src: GUESS (confidence: low) (flag bit 0 gates a free-style call with size 8, then returns self; owning class unknown)
+// name: _anonymous_namespace::ZLibCompression::~ZLibCompression  // src: COMMUNITY (CrashLogger; the code agrees: scalar deleting destructor, size 8, typed ZLibCompression)
 // sub_14159b9c0: if (flag & 1) sub_1415a743c(self, 8); return self; (src: GUESS (low))
 #include "types/_A0x5fbdcd4e__ZLibCompression.h"
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c

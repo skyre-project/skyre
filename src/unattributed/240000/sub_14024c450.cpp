@@ -1,4 +1,4 @@
-// name: Actor_UpdateAttachedNodeTransform  // src: GUESS (confidence: low) (copies a 0x24-byte transform into a child node, then calls its virtual update with a zeroed time str)
+// name: BSFadeNode::SetFirstChildLocalRotation  // src: COMMUNITY (CrashLogger; the code agrees: copies 3x3 matrix into first child's local rotation, updates)
 #include "types/NiAVObject.h"
 #include "types/NiObject.h"
 #include <windows.h>

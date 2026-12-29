@@ -72,8 +72,8 @@ struct BSSubIndexLandTriShape_14158dd30 {
 
 }
 
-// sub_14158df90  name: MiscObject::MiscObject  // src: GUESS (confidence: low) (calls base ctor, zeroes field at 0x178, installs vtable, sets byte 0x150 to 9, returns self)
-BSSubIndexLandTriShape* BSSubIndexLandTriShape::MiscObject() {
+// sub_14158df90  name: BSSubIndexLandTriShape::BSSubIndexLandTriShape  // src: COMMUNITY (CrashLogger; the code agrees: base constructor, installs BSSubIndexLandTriShape vtable)
+BSSubIndexLandTriShape* BSSubIndexLandTriShape::ctor() {
     SKD_FN(14158df90);
     this->Construct_140ff69f0();
     this->unk178 = nullptr;  // 0x178 lies past the header's known layout

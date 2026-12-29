@@ -105,7 +105,7 @@ struct Struct_1406b7f70_node {
 };
 static_assert(sizeof(Struct_1406b7f70_node) == 0xA8, "Struct_1406b7f70_node layout");
 }
-extern "C" int sub_140556110(void* a, void* b);
+extern "C" int RagdollSystemUtils_ChangeMotionOnAttachments_operator(void* a, void* b);  // 140556110
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct LockGuard_1406b7b30 {
@@ -184,7 +184,7 @@ __int64 IAnimationGraphManagerHolder::VisitLockedArrayEntries(unsigned int* targ
             for (unsigned int idx = 0; idx < obj->unk50; idx++) {  // src: GUESS (medium)
                 if (keepGoing != 1) break;
                 char* elem = (obj->unk40 >= 0) ? obj->unk48 : (char*)&obj->unk48;  // src: GUESS (low)
-                keepGoing = sub_140556110(target, elem + 8 * idx);
+                keepGoing = RagdollSystemUtils_ChangeMotionOnAttachments_operator(target, elem + 8 * idx);
             }
         }
         queryResult = savedTlsValue;

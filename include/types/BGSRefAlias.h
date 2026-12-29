@@ -50,7 +50,7 @@ struct BGSRefAlias : public BGSBaseAlias {
     SKD_METHOD unsigned long long Find();               // sub_1406db560
     SKD_METHOD uint32_t GetSpecificRefFormID();         // sub_1403a2fe0
     SKD_METHOD uint32_t sub_1403a3000();                // sub_1403a3000
-    SKD_METHOD long long GetUniqueActorRef();           // sub_1403e0030
+    SKD_METHOD long long QForcedRefType_e0030();           // sub_1403e0030
     SKD_METHOD unsigned long long sub_1406c0a60();      // sub_1406c0a60
     SKD_METHOD long long RemoveFromRef(int* refHandle /* src: GUESS (medium) */); // sub_1403a0210
     static SKD_METHOD void KillSDM();                   // sub_14039f970

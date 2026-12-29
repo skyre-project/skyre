@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" long long sub_14100bcd0(long long a1, char* a2, unsigned a3, int a4);
+extern "C" long long BSGraphics_Renderer_DrawIndexedTriangleList(long long a1, char* a2, unsigned a3, int a4);  // 14100bcd0
 extern "C" void sub_14100fee0(char* a, char* b);
 extern "C" void BSGraphics_SetPixelShader(char* a, char* b);  // 141010290
 
@@ -95,13 +95,13 @@ extern "C" void sub_1411b3400(GridObj* self) {
             BindItem(*curItem);
             ++curItem;
             DrawNode* node = self->nodes[idx++];
-            sub_14100bcd0((long long)BSGraphics_gRenderer, node->ptr138, 0, node->val158);
+            BSGraphics_Renderer_DrawIndexedTriangleList((long long)BSGraphics_gRenderer, node->ptr138, 0, node->val158);
         }
         if (self->hasExtraCol != 0) {
             BindItem(*curItem);
             ++curItem;
             DrawNode* node = self->nodes[idx++];
-            sub_14100bcd0((long long)BSGraphics_gRenderer, node->ptr138, 0, node->val158);
+            BSGraphics_Renderer_DrawIndexedTriangleList((long long)BSGraphics_gRenderer, node->ptr138, 0, node->val158);
         }
     }
 
@@ -110,12 +110,12 @@ extern "C" void sub_1411b3400(GridObj* self) {
             BindItem(*curItem);
             ++curItem;
             DrawNode* node = self->nodes[idx++];
-            sub_14100bcd0((long long)BSGraphics_gRenderer, node->ptr138, 0, node->val158);
+            BSGraphics_Renderer_DrawIndexedTriangleList((long long)BSGraphics_gRenderer, node->ptr138, 0, node->val158);
         }
         if (self->hasExtraCol != 0) {
             BindItem(*curItem);
             DrawNode* node = self->nodes[idx];
-            sub_14100bcd0((long long)BSGraphics_gRenderer, node->ptr138, 0, node->val158);
+            BSGraphics_Renderer_DrawIndexedTriangleList((long long)BSGraphics_gRenderer, node->ptr138, 0, node->val158);
         }
     }
 

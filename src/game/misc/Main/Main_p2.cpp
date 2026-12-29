@@ -33,7 +33,7 @@ struct Struct_HasNoSky_world {
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" __declspec(thread) int boot_tls2a08;
 extern "C" char sub_1414eca60();
-extern "C" void sub_141537a20(float x);
+extern "C" void Main_UpdateFOV(float x);  // 141537a20
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -196,7 +196,7 @@ Sun* Main::DrawWorld_Init() {
     const auto setPort = [](const char* rectangle) { _mm_storeu_ps((float*)WorldCamera()->port, _mm_loadu_ps((const float*)rectangle)); };
     setPort(g_Main_vector);
     sub_1414eca60();
-    sub_141537a20(PlayerCamera_pInstance->worldFOV);
+    Main_UpdateFOV(PlayerCamera_pInstance->worldFOV);
     if (this->isDrawingFrozenWorld) setPort(kVec4_0_1_1_0);  // the whole picture
     NiCamera* const camera = WorldCamera();
     const NiAVObject* const player = PlayersModel(false);

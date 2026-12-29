@@ -1,4 +1,4 @@
-// name: CombatBehaviorThread_AscendCurrent  // src: GUESS (confidence: low) (reads per-thread object from TLS+0x6A0, calls sub_1408732d0 then tail-calls CombatBehaviorThread::As)
+// name: CombatBehaviorAccessors::Fail  // src: COMMUNITY (CrashLogger; the code agrees: sets failed status on current thread and ascends)
 // Fetches per-thread object at TLS+0x6A0, calls sub_1408732d0(obj,1), then tail-calls sub_140872fa0(obj).
 #include "types/CombatBehaviorThread.h"
 #include <intrin.h>

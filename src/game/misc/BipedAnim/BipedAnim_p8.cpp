@@ -80,7 +80,7 @@ struct Struct_14021ce30_nodeScene {
 };
 static_assert(sizeof(Struct_14021ce30_nodeScene) == 0x128, "Struct_14021ce30_nodeScene layout");
 }
-extern "C" char sub_14021cd70(long long* o);
+extern "C" char NiAVObject_HasSkinInstanceRecursive(long long* o);  // 14021cd70
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" NiNode* BSUtilities_GetObjectByName(NiAVObject* obj, void* key, bool fallback);  // 140fddac0
@@ -143,7 +143,7 @@ NiNode* BipedAnim::ApplySkinnedObjects(NiNode* scene /* src: GUESS (high) */, in
     if (!result)
         return (NiNode*)result;
     long long slot = 0x78 * (slotIdx + 1);
-    *(char*)((char*)this + slot) = sub_14021cd70((long long*)result);
+    *(char*)((char*)this + slot) = NiAVObject_HasSkinInstanceRecursive((long long*)result);
     if (!this->root)
         return (NiNode*)result;
     char* handle = 0;  // src: GUESS (medium) (resolved handle)

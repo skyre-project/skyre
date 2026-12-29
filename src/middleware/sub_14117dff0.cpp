@@ -1,4 +1,4 @@
-// name: MemoryHeapGroup::CollectStats  // src: GUESS (confidence: low) (locks the group, adds its own heap's footprint and used space when flag 0x1000 is set, then has every child in its list add its numbers; the name fits the Scaleform heap callees)
+// name: GMemoryHeapPT::GetUserDebugStats  // src: COMMUNITY (CrashLogger; the code agrees: adds footprint/used space when flag 0x1000, recursing into child heaps)
 // sub_14117dff0: under the group's lock, adds this group's heap footprint and used space to the totals (when flag 0x1000 is set),
 // then calls the collect virtual (slot 34) on each child in the intrusive list so each adds its own numbers.
 

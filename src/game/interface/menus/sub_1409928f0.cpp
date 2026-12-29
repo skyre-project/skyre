@@ -1,4 +1,4 @@
-// name: Script::FlushQueuedCommands  // src: GUESS (confidence: low) (Pops 0x18-byte records from a list, runs each via CompileAndRun_Impl, releases refcounts, frees reco)
+// name: Console::ProcessConsoleCommandQueue  // src: COMMUNITY (CrashLogger; the code agrees: pops queued commands and compiles and runs each)
 // Walks a list of records at a1, releasing each record's refcounted members and freeing it.
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"

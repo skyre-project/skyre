@@ -27,7 +27,7 @@ extern "C" void BSGraphics_Renderer_SetClearColor(void* a1, float a2, float a3, 
 extern "C" unsigned int* BSGraphics_RenderTargetManager_SetCurrentRenderTarget(void* a1, int a2, int a3, char a4);  // 141015730
 extern "C" long long ImageSpaceManager_RenderEffect_ee060(ImageSpaceManager* a1, unsigned int a2, unsigned int a3, unsigned int a4, ImageSpaceShaderParam* a5);  // 1414ee060
 extern "C" int sub_141544da0(void* a1, int a2, unsigned int a3);
-extern "C" int sub_141546520(void* a1, int a2, unsigned int a3, char a4);
+extern "C" int TESImagespaceManager_UpsampleDynamicResolution(void* a1, int a2, unsigned int a3, char a4);  // 141546520
 extern "C" unsigned int DAT_1420cfc00;
 extern "C" unsigned int DAT_1420cfc18;
 extern "C" unsigned int DAT_1420cfc40;
@@ -163,7 +163,7 @@ void ImageSpaceManager::RenderEffectPasses(unsigned int rtA /* src: GUESS (low) 
 
         BSImagespaceShader* p1f8 = this->BSImagespaceShaderISUpsampleDynamicResolution;
         if (*(bool*)&p1f8->_refCount && hasScale) {
-            sub_141546520(ImageSpaceManager_pInstance->BSImagespaceShaderISUpsampleDynamicResolution, curTarget, finalTarget, 1);
+            TESImagespaceManager_UpsampleDynamicResolution(ImageSpaceManager_pInstance->BSImagespaceShaderISUpsampleDynamicResolution, curTarget, finalTarget, 1);
         }
     }
 }

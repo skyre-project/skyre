@@ -17,7 +17,7 @@ extern "C" int DAT_1420cfc8c;
 
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
 extern "C" long long sub_141560850(unsigned int, long long);
-extern "C" long long sub_14100bcd0(void*, BSGeometryRendererData*, unsigned int, int);
+extern "C" long long BSGraphics_Renderer_DrawIndexedTriangleList(void*, BSGeometryRendererData*, unsigned int, int);  // 14100bcd0
 extern "C" void EmptyFunction_79240(void*);  // 141579240
 extern "C" long long BSBatchRenderer_EndPass(int);  // 1415608d0
 
@@ -38,7 +38,7 @@ extern "C" long long sub_1414ee9b0(int slotIndex /* src: GUESS (medium) */, int 
             g_BSGraphics_Renderer_Init_07b70_index |= 1u;
             g_BSGraphics_Renderer_Init_07b70_ptr = tableEntry;
         }
-        sub_14100bcd0(BSGraphics_gRenderer,
+        BSGraphics_Renderer_DrawIndexedTriangleList(BSGraphics_gRenderer,
                       (BSGeometryRendererData*)*(void**)(((char*)ImageSpaceManager_pInstance->screenTriShape) + 0x138),
                       0,
                       *(unsigned short*)(((char*)ImageSpaceManager_pInstance->screenTriShape) + 0x158));

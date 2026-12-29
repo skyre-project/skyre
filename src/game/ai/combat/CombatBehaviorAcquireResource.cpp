@@ -105,7 +105,7 @@ struct Struct_1408720c0_thread {
 static_assert(sizeof(Struct_1408720c0_thread) == 0x158, "Struct_1408720c0_thread layout");
 }
 extern "C" void CombatBehaviorResource_ClearOwner(CombatBehaviorResource* a, void* b);  // 140871ab0
-extern "C" int sub_1408728f0();
+extern "C" int CombatBehaviorAccessors_Fail();  // 1408728f0
 extern "C" bool CombatBehaviorThread_CheckParent(void* a, void* b);  // 1408730a0
 extern "C" CombatBehaviorThread* CombatBehavior_CreateChildThread(void* a, unsigned int b, char c);  // 14086d770
 namespace {
@@ -205,7 +205,7 @@ struct Struct_140872390_self {
 };
 static_assert(sizeof(Struct_140872390_self) == 0x18, "Struct_140872390_self layout");
 }
-extern "C" __int64 CombatBehaviorThread_Save(BGSSaveGameBuffer* buf, void* p) throw(...);
+extern "C" __int64 CombatBehaviorThread_Save(BGSSaveGameBuffer* buf, void* p) throw(...);  // 1408732f0
 // the original saves through a three-argument and a five-argument callee (their addresses are not known here);
 // both write through the buffer's own save methods. Every call in SaveGame passes flags 0 and size = count = 4.
 namespace {
@@ -325,7 +325,7 @@ int CombatBehaviorAcquireResource::Update() {
         ((Struct_1408720c0_self*)self)->unk0C = flagsOut;
         flags = flagsOut;
         if (flagsOut & 5)
-            return sub_1408728f0();
+            return CombatBehaviorAccessors_Fail();
     LABEL_14:
         thread->unk150 |= 1u;
         return flags;

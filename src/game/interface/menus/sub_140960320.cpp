@@ -1,4 +1,4 @@
-// name: RunWithScopedThreadTag  // src: GUESS (confidence: low) (TLS block tag word set to 0x46 via RAII scope, then restored around a single call)
+// name: MenuControls::ProcessMouseMoveInputEvent  // src: COMMUNITY (CrashLogger; the code agrees: creates event from menu cursor state, as type 1 does)
 // sub_140960320: sets TLS tag word +0x768 to 0x46 around a call to sub_141172c40, then restores it.
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <windows.h>

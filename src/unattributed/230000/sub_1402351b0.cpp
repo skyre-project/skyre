@@ -40,7 +40,7 @@ extern "C" MemoryManager DAT_14369a810;  // MemoryManager
 extern "C" int DAT_14369ac98;  // MemoryManager init state
 
 extern "C" unsigned char ExtraDataList_HasLeveledItem(void* extraList);  // 140164840
-extern "C" unsigned char sub_1401e0a10(char* container, void* obj);
+extern "C" unsigned char TESContainer_HasItem(char* container, void* obj);  // 1401e0a10
 extern "C" bool ExtraDataList_IsInventoryStackable(char* list, bool allowWorn);  // 14015f0b0
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -134,7 +134,7 @@ extern "C" Entry* sub_1402351b0(InventoryChanges* self, unsigned char bolt /* sr
         if (e->delta == 0)
             continue;
         TESObjectREFR* owner = self->owner;  // src: GUESS (high) (owner ref at +8)
-        if (sub_1401e0a10((char*)(owner ? owner->GetCalcLevel() : 0), o))
+        if (TESContainer_HasItem((char*)(owner ? owner->GetCalcLevel() : 0), o))
             continue;
         float v = o->unk11C;  // src: GUESS (high) (sort key)
         if (v < best) {

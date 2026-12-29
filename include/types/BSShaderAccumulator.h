@@ -156,23 +156,23 @@ struct BSShaderAccumulator : public NiAlphaAccumulator {
     SKD_METHOD void Destruct();                         // sub_14151e180
     SKD_METHOD char ProcessGeometry(BSGeometry* geometry /* src: GUESS (high) */, char* passData /* src: GUESS (low) */); // sub_14151e2f0
     SKD_METHOD bool RegisterObject(BSGeometry* geometry /* src: GUESS (high) */, BSShaderProperty* shaderProperty /* src: GUESS (high) */, char* context /* src: GUESS (low) */); // sub_14151e4e0
-    SKD_METHOD char ProcessGeometryList(void* key /* src: GUESS (low) */, unsigned int* target /* src: GUESS (low) */); // sub_14151e940
+    SKD_METHOD char FinishAccumulatingAppendLitPassesUngrouped_1e940(void* key /* src: GUESS (low) */, unsigned int* target /* src: GUESS (low) */); // sub_14151e940
     SKD_METHOD char RegisterObject_LocalMap(void* ref /* src: GUESS (low) */, void* node /* src: GUESS (low) */); // sub_14151e9c0
-    SKD_METHOD char ProcessGeometryList_14151eba0(void* unused2 /* src: GUESS (low) */, void* source /* src: GUESS (medium) */); // sub_14151eba0
-    SKD_METHOD char ProcessShaderPasses(BSGeometry* geometry /* src: GUESS (high) */, BSShaderProperty* shaderProp /* src: GUESS (high) */); // sub_14151ec10
-    SKD_METHOD long long sub_141520f70();               // sub_141520f70
+    SKD_METHOD char FinishAccumulatingAppendWaterFogPasses_1eba0(void* unused2 /* src: GUESS (low) */, void* source /* src: GUESS (medium) */); // sub_14151eba0
+    SKD_METHOD char FinishAccumulatingAppendPasses_1ec10(BSGeometry* geometry /* src: GUESS (high) */, BSShaderProperty* shaderProp /* src: GUESS (high) */); // sub_14151ec10
+    SKD_METHOD long long UpdateSunOcclusionTestResults();               // sub_141520f70
     SKD_METHOD long long RenderFirstPersonView_End(bool forced /* src: GUESS (medium) */); // sub_1415212d0
     SKD_METHOD BSShaderAccumulator* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_141521db0
-    SKD_METHOD long long sub_14151ee60(unsigned int value /* src: GUESS (low) */); // sub_14151ee60
+    SKD_METHOD long long FinishAccumulatingDefaultMode(unsigned int value /* src: GUESS (low) */); // sub_14151ee60
     SKD_METHOD void RenderBatches(unsigned int renderFlags /* src: GUESS (medium) */); // sub_14151ef40
     SKD_METHOD long long RenderPostComposite(unsigned passFlags /* src: GUESS (medium) */); // sub_14151f540
     SKD_METHOD void RenderBatches_14151fb80(int renderFlags /* src: GUESS (low) */); // sub_14151fb80
     SKD_METHOD void RenderDecalGroups(unsigned int flags /* src: GUESS (low) */); // sub_14151fd60
-    SKD_METHOD void RenderDecalPass(unsigned int flags /* src: GUESS (medium) */); // sub_14151ff00
+    SKD_METHOD void RenderDecalPassesAlt_1ff00(unsigned int flags /* src: GUESS (medium) */); // sub_14151ff00
     SKD_METHOD void RenderBatchPass(unsigned renderFlags /* src: GUESS (medium) */); // sub_1415200d0
-    SKD_METHOD void EmitRenderState(unsigned int flags /* src: GUESS (medium) */); // sub_1415206a0
+    SKD_METHOD void FinishAccumulatingSharedModes_206a0(unsigned int flags /* src: GUESS (medium) */); // sub_1415206a0
     SKD_METHOD __int64 RenderGeometryGroups(unsigned int renderFlags /* src: GUESS (medium) */); // sub_141520830
-    SKD_METHOD long long FlushBatchRenderer(int arg /* src: GUESS (low) */); // sub_141520900
+    SKD_METHOD long long FinishAccumulatingMode28_PrecipitationOcclusionMap_20900(int arg /* src: GUESS (low) */); // sub_141520900
     SKD_METHOD char RenderBatches_141520a10(NiCamera* cameraValue /* src: GUESS (medium) */); // sub_141520a10
     SKD_METHOD long long ResetAccumulator();            // sub_141520cb0
     SKD_METHOD long long RenderBatchGroup(int dataA /* src: GUESS (low) */, int dataB /* src: GUESS (low) */, unsigned int passMask /* src: GUESS (low) */, int groupIndex /* src: GUESS (medium) */); // sub_141521190
@@ -182,9 +182,9 @@ struct BSShaderAccumulator : public NiAlphaAccumulator {
     SKD_METHOD void* CreateRenderPassTree();            // sub_1415214f0
     static SKD_METHOD __int64 FinishAccumulating_Standard_PostResolveDepth(Struct_1415205c0* self /* src: GUESS (medium) */); // sub_1415215b0
     SKD_METHOD unsigned int SetupDepth(BSGeometry* geometry /* src: GUESS (medium) */, unsigned int slotIndex /* src: GUESS (medium) */, NiCamera* cameraData /* src: GUESS (medium) */); // sub_141520db0
-    SKD_METHOD unsigned int ExecuteLockedCommand(BSFadeNode* target /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_14151e430
+    SKD_METHOD unsigned int AccumulateSceneGraph_1e430(BSFadeNode* target /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_14151e430
     SKD_METHOD char ProcessEntryList(void* arg2__p, char* target /* src: GUESS (medium) */); // sub_14151ed40
-    SKD_METHOD void ReleaseResourceSlots();             // sub_1415210e0
+    SKD_METHOD void ClearSunOcclusionTests_210e0();             // sub_1415210e0
     SKD_METHOD long long RenderSlot(int slot /* src: GUESS (medium) */, unsigned int arg /* src: GUESS (low) */); // sub_141521360
 };
 

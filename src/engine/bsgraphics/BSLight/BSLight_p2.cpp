@@ -161,7 +161,7 @@ struct BSLight_141575930 : NiRefObject {
     }
 };
 }
-extern "C" void sub_141569260(char* self, BSLight* arg);
+extern "C" void BSShaderPropertyLightData_RemoveLight(char* self, BSLight* arg);  // 141569260
 extern "C" void sub_141569e80(void*, void*, void*);
 namespace {
 struct Ref {
@@ -296,11 +296,11 @@ float BSLight::CalculateLuminance(float* worldPos /* src: GUESS (medium) */, cha
     return greenTerm;  // src: GUESS (low)
 }
 
-// sub_141577170  name: BSLight::ClearGeometryList  // src: GUESS (confidence: low) (unlinks fence node from geomList, then drains remaining nodes, notifying owners and removing each)
+// sub_141577170  name: BSLight::RemoveStaleGeometry  // src: COMMUNITY (CrashLogger; the code agrees: removes geometry list nodes from the fence onward)
 // sub_141577170 -- detach the current list cursor node (+0x68) from the doubly linked list (head +0x18, tail +0x20, count +0x28),
 // then drain the rest of the chain: for each node with an owner, notify the owner's handler (sub_141569260) and remove the
 // node through sub_141569e80, releasing the returned reference.
-void BSLight::ClearGeometryList() {
+void BSLight::RemoveStaleGeometry_77170() {
     SKD_FN(141577170);
     Struct_141577170_np* cur = (Struct_141577170_np*)this->geomListFence;  // src: GUESS (medium) detached list node
     if ((long long*)cur == *(long long**)&this->geomList) {
@@ -332,7 +332,7 @@ void BSLight::ClearGeometryList() {
         *(long long*)&this->geomListFence = n->unk00;
         if (n->unk10 != 0) {
             Opaque_141577170_h* h = (Opaque_141577170_h*)((Struct_141577170_unk128*)n->unk10->unk128)->unk70;  // src: GUESS (medium) owner handler
-            if (h != 0) sub_141569260((char*)h, this);
+            if (h != 0) BSShaderPropertyLightData_RemoveLight((char*)h, this);
             Struct_141577170_np* np = n;  // src: GUESS (low) node argument for removal
             Out out;  // src: GUESS (medium) holds returned reference
             sub_141569e80(&this->geomList, &out.p, &np);
@@ -350,7 +350,7 @@ void BSLight::CollectLitGeometry(void* root__p) {
         if (ref) {
             char* inner = ((char*)ref->shaderProperty->lightData);  // src: GUESS (low)
             if (inner)
-                sub_141569260(inner, this);
+                BSShaderPropertyLightData_RemoveLight(inner, this);
             sub_141569cc0((List*)&this->geomList, (Ref_141577940*)ref, nullptr);
             return;
         }

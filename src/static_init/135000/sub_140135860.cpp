@@ -1,4 +1,4 @@
-// name: DestroyBufferedObject  // src: GUESS (confidence: low) (frees three owned buffers at +0xE0/+0xF0/+0x98, calls base teardown, then conditionally frees `this`)
+// name: UI_homePage::dtor_deleting  // src: COMMUNITY (CrashLogger; the code agrees: destroys scrolling lists and UI_element base, optional delete)
 // sub_140135860: teardown of object at +0xE0/+0xF0/+0x98 buffers; optionally frees this (a2&1).
 #include "types/UI_homePage.h"
 

@@ -224,7 +224,7 @@ struct TESPackage : public TESForm {
     SKD_METHOD uint32_t GetEscortFollowDistance();      // sub_14049cf90
     SKD_METHOD void SetWaiting(char abVal /* name src: FO4_PDB */); // sub_140496f30
     SKD_METHOD void SetLifeStateFlagBit(bool set);      // sub_1404973e0
-    SKD_METHOD uint8_t GetTypedObjectFlagByte();        // sub_140497710
+    SKD_METHOD uint8_t GetDialogueDoNotControlTarget_97710();        // sub_140497710
     SKD_METHOD unsigned GetPackageSecondLocation();     // sub_14049e750
     SKD_METHOD unsigned long long GetPackageSecondLocation_140497530(); // sub_140497530
     SKD_METHOD void RebuildProcedureTypeIfNecessary();  // sub_14049e730

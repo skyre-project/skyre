@@ -1,4 +1,4 @@
-// name: CaptureUnwoundContext  // src: GUESS (confidence: low) (calls RtlCaptureContext, then unwinds two frames via RtlLookupFunctionEntry/RtlVirtualUnwind; looks )
+// name: capture_previous_context  // src: COMMUNITY (CrashLogger; the code agrees: rtlCaptureContext then unwinds two frames)
 // capture_previous_context: capture context, then unwind two frames via RtlLookupFunctionEntry/RtlVirtualUnwind.
 #include <windows.h>
 

@@ -112,7 +112,7 @@ extern "C" char DAT_1417f74c8[];
 #include "array_element.h"
 extern "C" long DAT_14332dedc;
 extern "C" unsigned TESFile_LoadTESInfo(char* self /* src: GUESS (medium) */, char* parent /* src: GUESS (medium) */);  // 1401caf90
-extern "C" bool sub_1401cb8e0(TESFile* self /* src: GUESS (medium) */);
+extern "C" bool TESFile_IsHigherVersionThanSupported(TESFile* self /* src: GUESS (medium) */);  // 1401cb8e0
 extern "C" bool TESFile_SetDependenciesChecked(TESFile*);  // 1401cc550
 extern "C" char* DAT_14219ded8;
 extern "C" void sub_1401bdb30(char* param_1, TESFile* param_2) throw(...);
@@ -571,8 +571,8 @@ bool TESFile::OpenTES(unsigned int mode /* src: GUESS (medium) */, unsigned char
     return TESFile_OpenTES_ca490(this, this->path, this->fileName, mode, forceWrite);
 }
 
-// sub_1401cb8e0  name: TESFile::CheckHigherVersionWarning  // src: GUESS (confidence: low) (compares float at +0x42c to a threshold, formats a "higher version" message with the object's name a)
-char TESFile::CheckHigherVersionWarning() {
+// sub_1401cb8e0  name: TESFile::IsHigherVersionThanSupported  // src: COMMUNITY (CrashLogger; the code agrees: true when file version exceeds 1.71, with warning message)
+char TESFile::IsHigherVersionThanSupported_cb8e0() {
     SKD_FN(1401cb8e0);
     char buf[272];  // src: GUESS (medium) message buffer for the version string
     if (this->version <= *(float*)kFloat_1p7101)
@@ -650,7 +650,7 @@ bool TESFile::ResolveChildGraph() {
 
     TESFile_LoadTESInfo((char*)this, 0);
     this->GenIndexTable((Struct_1401cbaf0*)&((TESDataHandler*)g_pTESDataHandler)->files.item);
-    if (sub_1401cb8e0(this)) {
+    if (TESFile_IsHigherVersionThanSupported(this)) {
         // clear the two state bits at +0x438 (bits 2 and 3)
         this->recordFlags &= 0xFFFFFFF3u;
         return true;
@@ -673,7 +673,7 @@ bool TESFile::ResolveChildGraph() {
             child = this;
         }
         ok = false;
-        if (!child || sub_1401cb8e0(child))
+        if (!child || TESFile_IsHigherVersionThanSupported(child))
             goto skipChild;  // src: GUESS (low)
         flags = child->recordFlags;
         if (flags & 4) {

@@ -1,4 +1,4 @@
-// name: NodeContainer::Reset  // src: GUESS (confidence: low) (releases node table and owned refcounted node, clears count, then runs base cleanup on subobject)
+// name: GrassManager::~GrassManager  // src: COMMUNITY (CrashLogger; the code agrees: frees grass tables and nodes, clears grass manager singleton)
 // Tears down the object's node list, guard and TLS-tagged state, then releases the owned refcounted pointer.
 #include "record_of.h"
 #include "types/Struct_140206b80.h"

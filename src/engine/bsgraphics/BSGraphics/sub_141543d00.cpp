@@ -35,7 +35,7 @@ extern "C" void BSGraphics_Renderer_SetClearColor(void* p, float a, float b, flo
 extern "C" void BSGraphics_Renderer_ApplyState(long long self, char flag);  // 14100a050
 extern "C" float BSGraphics_Renderer_RestorePreviousClearColor(char* a);  // 14100a460
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned slot, int v, int mode, char flush);  // 1410155b0
-extern "C" int sub_141015790();
+extern "C" int GetDepthStencilTarget_MAIN();  // 141015790
 
 extern "C" Struct_141543d00* sub_141543d00(Struct_141543d00* self /* src: GUESS (medium) */, BSImagespaceShaderISSILComposite* first /* src: GUESS (low) */, BSImagespaceShaderISSILRawInd* second /* src: GUESS (low) */) {
     self->unk00 = first;
@@ -62,7 +62,7 @@ extern "C" Struct_141543d00* sub_141543d00(Struct_141543d00* self /* src: GUESS 
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, 0x46, 0, 1);
         BSGraphics_Renderer_ApplyState((long long)BSGraphics_gRenderer, 0);
         BSGraphics_Renderer_RestorePreviousClearColor(BSGraphics_gRenderer);
-        int slot /* src: GUESS (medium) */ = sub_141015790();
+        int slot /* src: GUESS (medium) */ = GetDepthStencilTarget_MAIN();
         BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, slot, 3, 0, 0);
     }
     return self;
