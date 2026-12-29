@@ -5,12 +5,13 @@
 struct Opaque_140532ee0_ptr;
 namespace {
 // Struct_140532ee0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BGSRegisteredStoryEvent at the same offsets
 struct Struct_140532ee0_self {
-    int unk00;  // 00
+    int uniqueID;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* members;                        // 08
     unsigned char unk10[0x10];          // 10
-    char unk20;                         // 20
+    char immediate;                         // 20
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_140532ee0_self) == 0x28, "Struct_140532ee0_self layout");
@@ -35,12 +36,12 @@ void* BGSRegisteredStoryEvent::Construct_140532ee0(const char* src /* src: GUESS
     Struct_140532ee0_self* self /* src: GUESS (medium) */ = (Struct_140532ee0_self*)this;
     Opaque_140532ee0_ptr* ptr /* src: GUESS (low) */ = (Opaque_140532ee0_ptr*)ptr__p;
     try {
-        self->unk00 = value;
-        self->unk08 = ptr;
+        self->uniqueID = value;
+        self->members = ptr;
         Struct_140532ee0_str* str = (Struct_140532ee0_str*)&self->unk10;  // src: GUESS (medium) BSStr at +0x10
         str->unk00 = 0;
         str->unk08 = 0;
-        self->unk20 = flag;
+        self->immediate = flag;
         BSString_Set_0d710(str, src, 0);  // BSString::Set(str, src, 0)
     } catch (...) {
         throw;

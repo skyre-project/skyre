@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_140b54e20_x) == 0x18, "Struct_140b54e20_x layout");
 }
 
 namespace {
-// Struct_140b54e20_e: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140b54e20_e: the part of an object this function uses; src: SHAPE (a view, passed to methods of hkpEntity, field names from there)
 struct Struct_140b54e20_e {
     unsigned char _pad_0[0x10];
     char* unk10;  // 10
@@ -75,7 +75,7 @@ struct Struct_140b54e20_e {
     unsigned char _pad_54[0xC];
     int unk60;  // 60
     unsigned char _pad_64[0xD8];
-    int unk13C;  // 13C
+    int uid;  // 13C
     unsigned char _pad_140[0x22];
     unsigned short unk162;              // 162
     unsigned short unk164;              // 164
@@ -220,7 +220,7 @@ extern "C" void sub_140b54e20(hkpWorld* self, long long* ents, int n, int mode) 
     do {
         Struct_140b54e20_e* e = (Struct_140b54e20_e*)*ep;
         *(int*)&self->lastEntityUID += 1;
-        e->unk13C = self->lastEntityUID;
+        e->uid = self->lastEntityUID;
         hkReferencedObject_AddReference(e);
         if (e->unk30 == 0) e->unk30 = (*(long long (**)(void*))(*(char**)e + 0x28))(e);
         sub_140c02fc0(0.0f, 0.0f, ((Struct_140b54e20_e_2*)e)->unk170);

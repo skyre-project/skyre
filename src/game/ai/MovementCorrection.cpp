@@ -39,7 +39,7 @@ inline float len3(float x, float y, float z) {
 }
 struct NiTransform;
 namespace {
-// Struct_14121a2f0_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14121a2f0_state: a record only this function uses, as far as it is known; src: SHAPE (used as MovementCorrection by the code it comes from or goes to, field names from there)
 struct Struct_14121a2f0_state {
     unsigned char _pad_0[0x4];
     float unk04;                        // 04
@@ -49,9 +49,9 @@ struct Struct_14121a2f0_state {
     float unk14;                        // 14
     float unk18;                        // 18
     unsigned char _pad_1C[0x60];
-    unsigned int unk7C;                 // 7C
-    unsigned int unk80;                 // 80
-    unsigned int unk84;                 // 84
+    unsigned int correctionStartTime;                 // 7C
+    unsigned int correctionEndTime;                 // 80
+    unsigned int correctionStartRotateTime;                 // 84
 };
 static_assert(sizeof(Struct_14121a2f0_state) == 0x88, "Struct_14121a2f0_state layout");
 }
@@ -393,9 +393,9 @@ bool MovementCorrection::ComputeCorrectionFixedDelta(MovementTweenerArbiter* nod
         out->euler[2] = fmodf(rz - negPi, twoPi) + pi;
     }
 
-    out->unk7C = state->unk7C;
-    out->unk80 = state->unk80;
-    out->unk84 = state->unk84;
+    out->unk7C = state->correctionStartTime;
+    out->unk80 = state->correctionEndTime;
+    out->unk84 = state->correctionStartRotateTime;
 
     out->v4c[0] = NiPoint3_ZERO;
     out->v4c[1] = g_HighProcessData_ctor_float;

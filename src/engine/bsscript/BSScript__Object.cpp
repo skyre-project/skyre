@@ -296,18 +296,18 @@ struct StreamReader {
 };
 }
 namespace {
-// Struct_14148f350_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14148f350_self: a record only this function uses, as far as it is known; src: SHAPE (used as BSScript::Object by the code it comes from or goes to, field names from there)
 struct Struct_14148f350_self {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long lockStructure;  // 18
 };
 static_assert(sizeof(Struct_14148f350_self) == 0x20, "Struct_14148f350_self layout");
 }
 namespace {
-// Struct_14148f380_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14148f380_self: a record only this function uses, as far as it is known; src: SHAPE (used as BSScript::Object by the code it comes from or goes to, field names from there)
 struct Struct_14148f380_self {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long lockStructure;  // 18
 };
 static_assert(sizeof(Struct_14148f380_self) == 0x20, "Struct_14148f380_self layout");
 }
@@ -1128,7 +1128,7 @@ bool BSScript__Object::GetInUse() {
 bool BSScript__Object::TryLockForRunning(long long newPtr /* src: GUESS (medium) */) {
     SKD_FN(14148f350);
     Struct_14148f350_self* self /* src: GUESS (medium) */ = (Struct_14148f350_self*)this;
-    long long prevValue = _InterlockedCompareExchange64(&self->unk18, newPtr, 0);  // src: GUESS (high)
+    long long prevValue = _InterlockedCompareExchange64(&self->lockStructure, newPtr, 0);  // src: GUESS (high)
     if (!prevValue) {
         if (newPtr)
             _InterlockedIncrement((volatile long*)newPtr);  // refcount at +0 of the claimed object
@@ -1145,9 +1145,9 @@ void BSScript__Object::UnlockForRunning(volatile long* node /* src: GUESS (mediu
     Struct_14148f380_self* self /* src: GUESS (high) */ = (Struct_14148f380_self*)this;
     if (!node)
         return;
-    long long tagged = self->unk18;  // src: GUESS (medium) tagged pointer, low bit is a flag
+    long long tagged = self->lockStructure;  // src: GUESS (medium) tagged pointer, low bit is a flag
     while ((volatile long*)(tagged & ~1ll) == node) {
-        long long prev = _InterlockedCompareExchange64(&self->unk18, tagged & 1, tagged);  // src: GUESS (medium) value seen by the CAS
+        long long prev = _InterlockedCompareExchange64(&self->lockStructure, tagged & 1, tagged);  // src: GUESS (medium) value seen by the CAS
         if (prev == tagged) {
             _InterlockedDecrement(node);
             return;

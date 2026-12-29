@@ -184,18 +184,19 @@ static_assert(sizeof(Struct_14038aeb0_unk28) == 0x28, "Struct_14038aeb0_unk28 la
 }
 namespace {
 // Struct_14038aeb0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BGSBodyPart at the same offsets
 struct Struct_14038aeb0_self {
     unsigned char _pad_0[0x28];
-    Struct_14038aeb0_unk28* unk28;      // 28
-    unsigned char unk30[0x58];          // 30
-    void* unk88;                        // 88
-    void* unk90;                        // 90
+    Struct_14038aeb0_unk28* explosionSpecialDebris;      // 28
+    unsigned char modelPath[0x58];          // 30
+    void* explosionGenericDebris;                        // 88
+    void* explosion;                        // 90
     unsigned char _pad_98[0x10];
-    void* unkA8;                        // A8
-    void* unkB0;                        // B0
+    void* dismemberGenericDebris;                        // A8
+    void* dismemberExplosion;                        // B0
     unsigned char _pad_B8[0x20];
-    void* unkD8;                        // D8
-    void* unkE0;                        // E0
+    void* dismemberImpactDataSet;                        // D8
+    void* explosionImpactDataSet;                        // E0
 };
 static_assert(sizeof(Struct_14038aeb0_self) == 0xE8, "Struct_14038aeb0_self layout");
 }
@@ -413,26 +414,26 @@ long long BGSBodyPart::QueueModels(BSAutoQueuedResourceCollection* request /* sr
 void BGSBodyPart::TestHavokLayer() {
     SKD_FN(14038aeb0);
     Struct_14038aeb0_self* self = (Struct_14038aeb0_self*)this;
-    if ((unsigned int)((long long (*)(void* self))BSFixedString_length)(&self->unk30)) {
-        BGSDebris* subObj = (BGSDebris*)((*(void* (**)(void*))(self->unk28)->unk20)(&self->unk28));  // src: GUESS (medium) object returned by vtable slot 4 of this+0x28
+    if ((unsigned int)((long long (*)(void* self))BSFixedString_length)(&self->modelPath)) {
+        BGSDebris* subObj = (BGSDebris*)((*(void* (**)(void*))(self->explosionSpecialDebris)->unk20)(&self->explosionSpecialDebris));  // src: GUESS (medium) object returned by vtable slot 4 of this+0x28
         subObj->Load3D();
     }
-    BGSDebris* member88 = (BGSDebris*)self->unk88;  // src: GUESS (low) member at +0x88
+    BGSDebris* member88 = (BGSDebris*)self->explosionGenericDebris;  // src: GUESS (low) member at +0x88
     if (member88)
         BGSDebris_TestHavokLayer_5f180(member88);
-    Struct_140261450* member90 = (Struct_140261450*)self->unk90;  // src: GUESS (low) member at +0x90
+    Struct_140261450* member90 = (Struct_140261450*)self->explosion;  // src: GUESS (low) member at +0x90
     if (member90)
         BGSExplosion_TestHavokLayer(member90);
-    BGSDebris* memberA8 = (BGSDebris*)self->unkA8;  // src: GUESS (low) member at +0xA8
+    BGSDebris* memberA8 = (BGSDebris*)self->dismemberGenericDebris;  // src: GUESS (low) member at +0xA8
     if (memberA8)
         BGSDebris_TestHavokLayer_5f180(memberA8);
-    Struct_140261450* memberB0 = (Struct_140261450*)self->unkB0;  // src: GUESS (low) member at +0xB0
+    Struct_140261450* memberB0 = (Struct_140261450*)self->dismemberExplosion;  // src: GUESS (low) member at +0xB0
     if (memberB0)
         BGSExplosion_TestHavokLayer(memberB0);
-    BGSImpactDataSet* memberD8 = (BGSImpactDataSet*)self->unkD8;  // src: GUESS (low) member at +0xD8
+    BGSImpactDataSet* memberD8 = (BGSImpactDataSet*)self->dismemberImpactDataSet;  // src: GUESS (low) member at +0xD8
     if (memberD8)
         BGSImpactDataSet_TestHavokLayer(memberD8);
-    BGSImpactDataSet* memberE0 = (BGSImpactDataSet*)self->unkE0;  // src: GUESS (low) member at +0xE0
+    BGSImpactDataSet* memberE0 = (BGSImpactDataSet*)self->explosionImpactDataSet;  // src: GUESS (low) member at +0xE0
     if (memberE0)
         BGSImpactDataSet_TestHavokLayer(memberE0);
 }

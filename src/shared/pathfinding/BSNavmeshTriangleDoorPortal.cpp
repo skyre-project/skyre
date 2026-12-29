@@ -5,9 +5,10 @@
 #include "types/PathingStreamMasterFileRead.h"
 namespace {
 // Struct_1411ebc40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSNavmeshTriangleDoorPortal at the same offsets
 struct Struct_1411ebc40_self {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* door;                        // 00
+    unsigned short owningTriangleIndex;               // 08
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1411ebc40_self) == 0x10, "Struct_1411ebc40_self layout");
@@ -38,12 +39,12 @@ static_assert(sizeof(Struct_1411ebc10_ref) == 0x8, "Struct_1411ebc10_ref layout"
 void BSNavmeshTriangleDoorPortal::Write(void* stream) {
     SKD_FN(1411ebc40);
     Struct_1411ebc40_self* self = (Struct_1411ebc40_self*)this;
-    (*(void (**)(void*, uint16_t))(*(char**)stream + 0x30))(stream, self->unk08);
-    void* child = self->unk00;
+    (*(void (**)(void*, uint16_t))(*(char**)stream + 0x30))(stream, self->owningTriangleIndex);
+    void* child = self->door;
     if (child) {
         uint32_t type = (*(uint32_t (**)(void*))(*(char**)child + 0x8))(child);
         (*(void (**)(void*, uint32_t))(*(char**)stream + 0x20))(stream, type);
-        void* c = self->unk00;
+        void* c = self->door;
         (*(void (**)(void*, void*))(*(char**)c + 0x18))(c, stream);
     } else {
         (*(void (**)(void*, uint32_t))(*(char**)stream + 0x20))(stream, 0);

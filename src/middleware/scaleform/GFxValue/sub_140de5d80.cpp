@@ -53,12 +53,13 @@ static_assert(sizeof(Struct_140de5d80_v29) == 0x14, "Struct_140de5d80_v29 layout
 
 namespace {
 // Struct_140de5d80_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASObject at the same offsets
 struct Struct_140de5d80_v12 {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* pProto;  // 30
     unsigned char _pad_38[0x38];
     unsigned int unk70;                 // 70
     unsigned int unk74;                 // 74
@@ -168,8 +169,8 @@ extern "C" GASFunctionRef* sub_140de5d80(GASFunctionRef* functionRef, Struct_140
     if (pthis) {
         unsigned long long prototype = GASGlobalContext_GetPrototype((char*)object, 0x25);
         GASObject_ctor_10ff0((Obj*)pthis, (void**)&ctx);
-        pthis->unk00 = GASBitmapFilterObject_vftable;
-        pthis->unk20 = GASBitmapFilterObject_vftable_GASObjectInterface;
+        pthis->__vftable = GASBitmapFilterObject_vftable;
+        pthis->objectInterfaceVtable = GASBitmapFilterObject_vftable_GASObjectInterface;
         pthis->unk70 = 0;
         pthis->unk74 = 0x40a00000u;
         pthis->unk78 = 0x40a00000u;
@@ -177,8 +178,8 @@ extern "C" GASFunctionRef* sub_140de5d80(GASFunctionRef* functionRef, Struct_140
         pthis->unk84 = 0;
         pthis->unk90 = 0x3f800000u;
         GRenderer_Cxform_ctor((char*)&pthis->unk94);
-        if (pthis->unk30 == nullptr) {
-            char* o3 = (char*)&pthis->unk20;
+        if (pthis->pProto == nullptr) {
+            char* o3 = (char*)&pthis->objectInterfaceVtable;
             *(unsigned char*)&className = 3;
             *(unsigned char*)&pr.a = 0xA;
             (*(void (**)(void*, void*, void*, void*, void*))(*(char**)o3 + 0x50))(
@@ -187,8 +188,8 @@ extern "C" GASFunctionRef* sub_140de5d80(GASFunctionRef* functionRef, Struct_140
         }
         if (prototype)
             addref((char*)prototype);
-        rel((char*)pthis->unk30);
-        *(long long*)&pthis->unk30 = prototype;
+        rel((char*)pthis->pProto);
+        *(long long*)&pthis->pProto = prototype;
         pthis->unk120 = 0;
         pthis->unk110 = 0;
         pthis->unk118 = 0;
@@ -196,13 +197,13 @@ extern "C" GASFunctionRef* sub_140de5d80(GASFunctionRef* functionRef, Struct_140
         pthis->unk128 = 0;
         pthis->unk130 = 0;
         pthis->unk140 = 0;
-        pthis->unk00 = GASPrototype_GASColorMatrixFilterObject_vftable;
-        pthis->unk20 = GASPrototype_GASColorMatrixFilterObject_vftable_20;
+        pthis->__vftable = GASPrototype_GASColorMatrixFilterObject_vftable;
+        pthis->objectInterfaceVtable = GASPrototype_GASColorMatrixFilterObject_vftable_20;
         pthis->unk108 = GASPrototype_GASColorMatrixFilterObject_vftable_108;
         GASObject_SetConstMemberRaw((char*)&pthis->unk108, (char*)pthis, (long long**)&ctx, functionRef);
         *(unsigned char*)&flags = 0;
-        pthis->unk00 = DAT_141a3b0e8;
-        pthis->unk20 = DAT_141a3b130;
+        pthis->__vftable = DAT_141a3b0e8;
+        pthis->objectInterfaceVtable = DAT_141a3b130;
         pthis->unk108 = DAT_141a3b1d8;
         GASPrototypeBase_InitFunctionMembers((unsigned long long)&pthis->unk108, (long long)pthis, (long long*)&ctx,
                                              (long long*)DAT_141a3aee0, (unsigned long long)&flags);

@@ -57,11 +57,12 @@ struct BufferObj {
 // sub_140f62040: loads this->+0x18 into a local, calls sub_140f606c0(3, this->+0x20, &local, this+0x10, a2, a3), stores local back to this->+0x18 and returns it.
 namespace {
 // Struct_140f62040_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of NiColorData at the same offsets
 struct Struct_140f62040_self {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x8];           // 10
-    long long unk18;                    // 18
-    int unk20;                          // 20
+    long long keys;                    // 18
+    int type;                          // 20
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140f62040_self) == 0x28, "Struct_140f62040_self layout");
@@ -285,10 +286,10 @@ void NiColorData::SetAnim(void* data__p, uint32_t count, int32_t type) {
 long long NiColorData::GuaranteeKeysAtStartAndEnd(float startTime /* src: GUESS (low) */, float endTime /* src: GUESS (low) */) {
     SKD_FN(140f62040);
     Struct_140f62040_self* self /* src: GUESS (high) */ = (Struct_140f62040_self*)this;
-    long long value = self->unk18;  // src: GUESS (medium)
-    int flags = self->unk20;  // src: GUESS (low)
+    long long value = self->keys;  // src: GUESS (medium)
+    int flags = self->type;  // src: GUESS (low)
     NiAnimationKey_GuaranteeKeyAtStartAndEnd(3, flags, &value, &self->unk10, startTime, endTime);  // src: GUESS (low)
-    self->unk18 = value;
+    self->keys = value;
     return value;  // src: GUESS (low)
 }
 

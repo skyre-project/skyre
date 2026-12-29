@@ -9,6 +9,7 @@
 struct FormIdNumericIndex;
 namespace {
 // Struct_140614ae0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BGSSaveLoadFormIDMap at the same offsets
 struct Struct_140614ae0_self {
     unsigned char _pad_0[0xC];
     unsigned char unk0C[0x8];           // 0C
@@ -22,7 +23,7 @@ struct Struct_140614ae0_self {
     void* unk48;                        // 48
     unsigned char _pad_50[0x8];
     unsigned long long unk58;           // 58
-    unsigned int unk60;                 // 60
+    unsigned int nextIndex;                 // 60
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_140614ae0_self) == 0x68, "Struct_140614ae0_self layout");
@@ -103,6 +104,7 @@ static_assert(sizeof(Struct_140614e70_node) == 0x10, "Struct_140614e70_node layo
 }
 namespace {
 // Struct_140614e70_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BGSSaveLoadFormIDMap at the same offsets
 struct Struct_140614e70_self {
     unsigned char _pad_0[0x3C];
     unsigned int unk3C;  // 3C
@@ -110,7 +112,7 @@ struct Struct_140614e70_self {
     void* unk48;  // 48
     unsigned char _pad_50[0x8];
     unsigned long long unk58;           // 58
-    int unk60;                          // 60
+    int nextIndex;                          // 60
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_140614e70_self) == 0x68, "Struct_140614e70_self layout");
@@ -133,7 +135,7 @@ char* BGSSaveLoadFormIDMap::Construct_140614ae0() {
         self->unk44 = 0;
         self->unk48 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
         self->unk58 = 0;
-        self->unk60 = 0;
+        self->nextIndex = 0;
         // Final call with key 0; its return value is ignored.
         BGSSaveLoadFormIDMap_AddFormID((FormIdNumericIndex*)self, 0);
     } catch (...) {
@@ -218,13 +220,13 @@ long long BGSSaveLoadFormIDMap::ClearMaps(unsigned char flag /* src: GUESS (medi
 long long BGSSaveLoadFormIDMap::Save(NiBinaryStream* out /* src: GUESS (low) */) {
     SKD_FN(140614e70);
     Struct_140614e70_self* self /* src: GUESS (medium) */ = (Struct_140614e70_self*)this;
-    int lastIndex = self->unk60 - 1;  // src: GUESS (medium) emitted first as count-1
+    int lastIndex = self->nextIndex - 1;  // src: GUESS (medium) emitted first as count-1
     SaveGameDataToFileFunction(out, &lastIndex, (void*)4);
     unsigned index = 1;  // src: GUESS (high) loop counter from 1
     unsigned value;  // src: GUESS (medium) resolved value for index
     unsigned hash;  // src: GUESS (medium) hash of index used for bucket
     unsigned emitted;  // src: GUESS (medium) value written to out
-    for (; index < (unsigned int)self->unk60; ++index) {
+    for (; index < (unsigned int)self->nextIndex; ++index) {
         if (TESDataHandler_IsFormIDCreated((TESDataHandler*)g_pTESDataHandler, (char*)(unsigned long long)index)) {
             value = index;
         } else {

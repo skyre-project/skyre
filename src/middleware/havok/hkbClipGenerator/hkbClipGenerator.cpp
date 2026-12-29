@@ -63,16 +63,16 @@ struct Struct_140ae9f10_a6_b {
 }
 
 namespace {
-// Struct_140aea1b0_sub: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140aea1b0_sub: the part of an object this function uses; src: SHAPE (a view, used as hkaDefaultAnimationControl by the code it comes from or goes to, field names from there)
 struct Struct_140aea1b0_sub {
     unsigned char _pad_0[0x10];
     float unk10;  // 10
     unsigned char _pad_14[0x24];
     char* unk38;  // 38
     unsigned char _pad_40[0x1C];
-    float unk5C;  // 5C
+    float playbackSpeed;  // 5C
     unsigned char _pad_60[0x3C];
-    float unk9C;  // 9C
+    float cropStartAmountLocalTime;  // 9C
 };
 static_assert(sizeof(Struct_140aea1b0_sub) == 0xA0, "Struct_140aea1b0_sub layout");
 }
@@ -512,7 +512,7 @@ void hkbClipGenerator::computeBeginAndEndLocalTime(float value /* src: GUESS (lo
 
     if (*(uint8_t*)&this->atEnd == 0) {
         Struct_140aea1b0_sub* sub = (Struct_140aea1b0_sub*)this->animationControl;
-        float scaledTime = value * sub->unk5C;
+        float scaledTime = value * sub->playbackSpeed;
         Struct_140aea1b0_v15* unk38 = (Struct_140aea1b0_v15*)sub->unk38;
         if (unk38 && unk38->unk18) {
             ((hkaAnimationControl*)sub)->getFutureTime(value, a4, a5);
@@ -545,7 +545,7 @@ void hkbClipGenerator::computeBeginAndEndLocalTime(float value /* src: GUESS (lo
         if ((this->flags & 1) != 0) {
             float timeRemaining = hkbClipGenerator_getDurationLocalTime((char*)this);
             Struct_140aea1b0_sub* sub = (Struct_140aea1b0_sub*)this->animationControl;
-            float fullDuration = timeRemaining + sub->unk9C;
+            float fullDuration = timeRemaining + sub->cropStartAmountLocalTime;
             if (playbackSpeed > 0.0f) {
                 *a4 = fullDuration;
                 float diff = fullDuration - value;

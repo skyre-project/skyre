@@ -97,15 +97,15 @@ struct InitFooter {
 };
 }
 namespace {
-// Struct_1407a2f40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1407a2f40_self: a record only this function uses, as far as it is known; src: SHAPE (used as MovementHandlerAgentDirectControl by the code it comes from or goes to, field names from there)
 struct Struct_1407a2f40_self {
     unsigned char _pad_0[0x2C];
-    float unk2C;  // 2C
+    float stateMovementSpeedMult;  // 2C
     unsigned char _pad_30[0x10];
     int unk40;  // 40
     unsigned char _pad_44[0xC];
     unsigned char unk50[0x14];          // 50  src: SHAPE (embedded object: address only)
-    float unk64;                        // 64
+    float targetMovementSpeedMult;                        // 64
 };
 static_assert(sizeof(Struct_1407a2f40_self) == 0x68, "Struct_1407a2f40_self layout");
 }
@@ -343,8 +343,8 @@ void MovementHandlerAgentDirectControl::SetMovementSpeed(float speed /* src: GUE
     try {
         clib::BSReadWriteLock* p = (clib::BSReadWriteLock*)&self->unk50;
         BSReadWriteLock_LockForWrite(p);
-        self->unk2C = speed;
-        self->unk64 = speed;
+        self->stateMovementSpeedMult = speed;
+        self->targetMovementSpeedMult = speed;
         self->unk40 = 0;
         if (p)
             BSReadWriteLock_UnlockForWrite(p);

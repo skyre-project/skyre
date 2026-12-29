@@ -62,14 +62,14 @@ static_assert(sizeof(Struct_140d37740_disp) == 0xF0, "Struct_140d37740_disp layo
 }
 
 namespace {
-// Struct_140d37740_root: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140d37740_root: the part of an object this function uses; src: SHAPE (a view, passed to methods of GFxMovieRoot, field names from there)
 struct Struct_140d37740_root {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* pHeap;  // 38
     unsigned char _pad_40[0x25A0];
-    unsigned int unk25E0;  // 25E0
+    unsigned int Flags;  // 25E0
     unsigned char _pad_25E4[0x584];
-    void* unk2B68;  // 2B68
+    void* pPlayListOptHead;  // 2B68
 };
 static_assert(sizeof(Struct_140d37740_root) == 0x2B70, "Struct_140d37740_root layout");
 }
@@ -296,7 +296,7 @@ extern "C" char sub_140d37740(GFxASCharacter* a1, GASEnvironment* a2, GASString*
                     int res = (*(int(__fastcall**)(void*, uint8_t))(*(char**)disp + 0x248))(disp, arg2);
                     if (res == -1) {
                         GFxASCharacter_RemoveFromOptimizedPlayList(disp, root);
-                    } else if (res == 1 && ((disp->unkE8 >> 19) & 1) == 0 && ((root->unk25E0 >> 19) & 1) == 0) {
+                    } else if (res == 1 && ((disp->unkE8 >> 19) & 1) == 0 && ((root->Flags >> 19) & 1) == 0) {
                         uint16_t w96 = disp->unk96;
                         if (((uint8_t)(w96 >> 4) & 1) == 0 && (w96 & 0x100) == 0 && disp->unk24 >= -1) {
                             Struct_140d37740_cur* cur = disp->unkB8;
@@ -310,15 +310,15 @@ extern "C" char sub_140d37740(GFxASCharacter* a1, GASEnvironment* a2, GASString*
                                     disp->unkC0 = cur->unkC0;
                                     cur->unkC0 = disp;
                                 } else {
-                                    disp->unkC0 = root->unk2B68;
-                                    root->unk2B68 = disp;
+                                    disp->unkC0 = root->pPlayListOptHead;
+                                    root->pPlayListOptHead = disp;
                                 }
                             } else {
-                                disp->unkC0 = root->unk2B68;
-                                root->unk2B68 = disp;
+                                disp->unkC0 = root->pPlayListOptHead;
+                                root->pPlayListOptHead = disp;
                             }
                             disp->unkE8 |= 0x80000u;
-                            root->unk25E0 |= 0x400u;
+                            root->Flags |= 0x400u;
                         }
                     }
                     Struct_140d37740_parent* parent = (Struct_140d37740_parent*)*(char**)((char*)a1 - 0x68);
@@ -411,7 +411,7 @@ extern "C" char sub_140d37740(GFxASCharacter* a1, GASEnvironment* a2, GASString*
                         GFxASCharacter_EnsureGeomDataCreated(disp);
                         if (!disp->unk70) {
                             Struct_140d37740_root* root = (Struct_140d37740_root*)(*(char*(__fastcall**)(void*))(*(char**)disp + 0xA8))(disp);
-                            void* heap = root->unk38;
+                            void* heap = root->pHeap;
                             char* mem = (*(char*(__fastcall**)(void*, uint32_t, long long))(*(char**)heap + 0x50))(heap, 0x40, 0);
                             if (mem)
                                 NiMatrix4_SetIdentity(mem);
@@ -423,7 +423,7 @@ extern "C" char sub_140d37740(GFxASCharacter* a1, GASEnvironment* a2, GASString*
                             Matrix3F* dst = (Matrix3F*)disp->unk70;
                             if (!dst) {
                                 Struct_140d37740_root* root = (Struct_140d37740_root*)(*(char*(__fastcall**)(void*))(*(char**)disp + 0xA8))(disp);
-                                void* heap = root->unk38;
+                                void* heap = root->pHeap;
                                 char* mem = (*(char*(__fastcall**)(void*, uint32_t, long long))(*(char**)heap + 0x50))(heap, 0x40, 0);
                                 if (mem)
                                     NiMatrix4_SetIdentity(mem);

@@ -26,16 +26,16 @@ struct Struct_140b07130_a1 {
 static_assert(sizeof(Struct_140b07130_a1) == 0xB8, "Struct_140b07130_a1 layout");
 }
 namespace {
-// Struct_140b07280_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140b07280_a1: a record only this function uses, as far as it is known; src: SHAPE (used as hkbDampingModifier by the code it comes from or goes to, field names from there)
 struct Struct_140b07280_a1 {
     unsigned char _pad_0[0x64];
-    unsigned int unk64;  // 64
+    unsigned int dampedValue;  // 64
     unsigned char _pad_68[0x18];
-    unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x10];          // A0  src: SHAPE (embedded object: address only)
-    unsigned int unkB0;                 // B0
-    unsigned int unkB4;                 // B4
+    unsigned char dampedVector[0x10];          // 80  src: SHAPE (embedded object: address only)
+    unsigned char vecErrorSum[0x10];          // 90  src: SHAPE (embedded object: address only)
+    unsigned char vecPreviousError[0x10];          // A0  src: SHAPE (embedded object: address only)
+    unsigned int errorSum;                 // B0
+    unsigned int previousError;                 // B4
 };
 static_assert(sizeof(Struct_140b07280_a1) == 0xB8, "Struct_140b07280_a1 layout");
 }
@@ -53,16 +53,16 @@ struct Struct_140b07280_a2 {
 static_assert(sizeof(Struct_140b07280_a2) == 0x4C, "Struct_140b07280_a2 layout");
 }
 namespace {
-// Struct_140b072c0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140b072c0_dst: a record only this function uses, as far as it is known; src: SHAPE (used as hkbDampingModifier by the code it comes from or goes to, field names from there)
 struct Struct_140b072c0_dst {
     unsigned char _pad_0[0x64];
-    unsigned int unk64;  // 64
+    unsigned int dampedValue;  // 64
     unsigned char _pad_68[0x18];
-    unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x10];          // A0  src: SHAPE (embedded object: address only)
-    unsigned int unkB0;                 // B0
-    unsigned int unkB4;                 // B4
+    unsigned char dampedVector[0x10];          // 80  src: SHAPE (embedded object: address only)
+    unsigned char vecErrorSum[0x10];          // 90  src: SHAPE (embedded object: address only)
+    unsigned char vecPreviousError[0x10];          // A0  src: SHAPE (embedded object: address only)
+    unsigned int errorSum;                 // B0
+    unsigned int previousError;                 // B4
 };
 static_assert(sizeof(Struct_140b072c0_dst) == 0xB8, "Struct_140b072c0_dst layout");
 }
@@ -100,12 +100,12 @@ void hkbDampingModifier::getInternalState_140b07280(void* a2__p) {
     SKD_FN(140b07280);
     const Struct_140b07280_a1* a1 = (const Struct_140b07280_a1*)this;
     Struct_140b07280_a2* a2 = (Struct_140b07280_a2*)a2__p;
-    (*(__m128*)&a2->unk10) = *(const __m128*)&a1->unk80;
-    (*(__m128*)&a2->unk20) = *(const __m128*)&a1->unk90;
-    (*(__m128*)&a2->unk30) = *(const __m128*)&a1->unkA0;
-    a2->unk40 = a1->unk64;
-    a2->unk44 = a1->unkB0;
-    a2->unk48 = a1->unkB4;
+    (*(__m128*)&a2->unk10) = *(const __m128*)&a1->dampedVector;
+    (*(__m128*)&a2->unk20) = *(const __m128*)&a1->vecErrorSum;
+    (*(__m128*)&a2->unk30) = *(const __m128*)&a1->vecPreviousError;
+    a2->unk40 = a1->dampedValue;
+    a2->unk44 = a1->errorSum;
+    a2->unk48 = a1->previousError;
 }
 
 // sub_140b072c0  name: hkbDampingModifier::setInternalState  // src: LE_MAP (?setInternalState@hkbDampingModifier@@UAEXABVhkReferencedObject@@@Z, matched by vtable slot 0x10 of hkbDampingModifier)
@@ -114,10 +114,10 @@ void hkbDampingModifier::setInternalState_140b072c0(void* src__p) {
     SKD_FN(140b072c0);
     Struct_140b072c0_dst* dst = (Struct_140b072c0_dst*)this;
     const Struct_140b072c0_src* src = (const Struct_140b072c0_src*)src__p;
-    (*(__m128*)&dst->unk80) = *(const __m128*)&src->unk10;
-    (*(__m128*)&dst->unk90) = *(const __m128*)&src->unk20;
-    (*(__m128*)&dst->unkA0) = *(const __m128*)&src->unk30;
-    dst->unk64 = src->unk40;
-    dst->unkB0 = src->unk44;
-    dst->unkB4 = src->unk48;
+    (*(__m128*)&dst->dampedVector) = *(const __m128*)&src->unk10;
+    (*(__m128*)&dst->vecErrorSum) = *(const __m128*)&src->unk20;
+    (*(__m128*)&dst->vecPreviousError) = *(const __m128*)&src->unk30;
+    dst->dampedValue = src->unk40;
+    dst->errorSum = src->unk44;
+    dst->previousError = src->unk48;
 }

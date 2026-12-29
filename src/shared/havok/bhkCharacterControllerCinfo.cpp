@@ -91,21 +91,21 @@ struct Struct_1410629a0_r {
 static_assert(sizeof(Struct_1410629a0_r) == 0x18, "Struct_1410629a0_r layout");
 }
 namespace {
-// Struct_1410629a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1410629a0_self: a record only this function uses, as far as it is known; src: SHAPE (used as bhkCharacterControllerCinfo by the code it comes from or goes to, field names from there)
 struct Struct_1410629a0_self {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* object;  // 10
     unsigned char _pad_18[0x28];
-    char* unk40;  // 40
+    char* niShape;  // 40
     unsigned char _pad_48[0x8];
-    float unk50;                        // 50
-    float unk54;                        // 54
+    float stepHeight;                        // 50
+    float scale;                        // 54
     int unk58;                          // 58
     unsigned char _pad_5C[0x4];
-    float unk60;                        // 60
-    float unk64;                        // 64
-    float unk68;                        // 68
-    unsigned int unk6C;                 // 6C
+    float center;                        // 60
+    float height;                        // 64
+    float radius;                        // 68
+    unsigned int destRadius;                 // 6C
     unsigned int unk70;                 // 70
     unsigned int unk74;                 // 74
     unsigned char _pad_78[0x8];
@@ -113,7 +113,7 @@ struct Struct_1410629a0_self {
     float unk84;                        // 84
     float unk88;                        // 88
     unsigned char _pad_8C[0x4];
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
+    unsigned char shapes[0x8];           // 90  src: SHAPE (embedded object: address only)
     unsigned char unk98[0xA];           // 98  src: SHAPE (embedded object: address only)
     unsigned char unkA2[0x6];           // A2  src: SHAPE (embedded object: address only)
 };
@@ -353,9 +353,9 @@ unsigned bhkCharacterControllerCinfo::Init() {
     core1_tlsAllocTag = 0x36;
 
     if (self->unkA2[2])
-        self->unk50 = self->unk50;
+        self->stepHeight = self->stepHeight;
     else
-        self->unk50 = self->unk54 * self->unk50;
+        self->stepHeight = self->scale * self->stepHeight;
 
     Frame f;  // src: GUESS (medium) stack frame
     f.sAlloc = 0;
@@ -369,9 +369,9 @@ unsigned bhkCharacterControllerCinfo::Init() {
     BSTArrayBase_SetAllocSize(&f.sSize, &f.fnVtbl, f.sCap, 0xf, 8);
     f.fnVtbl = BSTArrayBase_IAllocatorFunctor_vftable;
 
-    if (self->unk10) BSVisit_TraverseScenegraphNPCollision(self->unk10, &f.sAlloc);
+    if (self->object) BSVisit_TraverseScenegraphNPCollision(self->object, &f.sAlloc);
 
-    char** slots = (char**)&self->unk90;  // src: GUESS (high) shape slot array
+    char** slots = (char**)&self->shapes;  // src: GUESS (high) shape slot array
 
     if (f.sSize != 0) {
         Struct_1410629a0_e0* firstEntry = (Struct_1410629a0_e0*)*f.sData;  // src: GUESS (medium) first list entry
@@ -389,7 +389,7 @@ unsigned bhkCharacterControllerCinfo::Init() {
         __m128 ctr = _mm_mul_ps(_mm_add_ps(mn, mx), _mm_set1_ps(0.5f));  // src: GUESS (high) center
         _mm_storeu_ps(&self->unk80, ctr);
         float h = CallSlot<float>(&bhkCharacterControllerCinfo_vtbl::GetKeepDistanceImpl, (char*)self) * 2.0f;  // src: GUESS (medium) height; class: GUESS (confidence: medium) (read, not recorded)
-        self->unk60 = h;
+        self->center = h;
         self->unk88 = h;
         float x = _mm_cvtss_f32(half);  // src: GUESS (high) half x
         float y = _mm_cvtss_f32(_mm_shuffle_ps(half, half, 0x55));  // src: GUESS (high) half y
@@ -401,9 +401,9 @@ unsigned bhkCharacterControllerCinfo::Init() {
         unsigned fl = self->unk74;  // src: GUESS (medium) flags
         if (!(fl & 1)) {
             float doubledDepth = z * 2.0f;  // src: GUESS (medium) doubled z
-            self->unk64 = doubledDepth;
-            self->unk68 = (y > x) ? y : x;
-            self->unk50 = doubledDepth * 0.25f;
+            self->height = doubledDepth;
+            self->radius = (y > x) ? y : x;
+            self->stepHeight = doubledDepth * 0.25f;
             __m128 v = _mm_mul_ps(ctr, _mm_setr_ps(1.0f, 1.0f, 0.0f, 0.0f));  // src: GUESS (low)
             float s = _mm_cvtss_f32(_mm_shuffle_ps(v, v, 0x55)) + _mm_cvtss_f32(v);  // src: GUESS (low)
             s = _mm_cvtss_f32(_mm_shuffle_ps(v, v, 0xaa)) + s;
@@ -413,9 +413,9 @@ unsigned bhkCharacterControllerCinfo::Init() {
                 self->unk74 = fl & ~0x40000000u;
         } else {
             float m = (y > x) ? y : x;  // src: GUESS (low)
-            self->unk64 = m + m;
+            self->height = m + m;
             float n = (y < x) ? y : x;  // src: GUESS (low)
-            self->unk68 = (z < n) ? z : n;
+            self->radius = (z < n) ? z : n;
         }
         if (f.sRef && child) {
             child = (bhkRefObject*)sub_141069be0((bhkRefObject*)(f.sRef), (char*)child, &self->unk80);
@@ -423,12 +423,12 @@ unsigned bhkCharacterControllerCinfo::Init() {
             self->unkA2[1] = 1;
         }
         int idx = 0;  // src: GUESS (medium) slot index
-        if (!self->unk40) idx = self->unk58;
+        if (!self->niShape) idx = self->unk58;
         slotAssign(&slots[idx], (char*)child);
-        self->unk6C = *(unsigned int*)&self->unk68;
-        self->unk70 = *(unsigned int*)&self->unk64;
+        self->destRadius = *(unsigned int*)&self->radius;
+        self->unk70 = *(unsigned int*)&self->height;
     } else {
-        float scale = self->unk54;  // src: GUESS (medium) scale
+        float scale = self->scale;  // src: GUESS (medium) scale
         float longExtent = scale * 25.0f;  // src: GUESS (low) xmm7 (E0)
         float centerX = gf(NiPoint3_ZERO);  // src: GUESS (low)
         f.A[0] = centerX;
@@ -446,12 +446,12 @@ unsigned bhkCharacterControllerCinfo::Init() {
         float shortExtent = scale;  // src: GUESS (low) xmm0 (E2)
         float baseX, a1;  // src: GUESS (low)
         bhkRefObject* ref = (bhkRefObject*)(f.sRef);  // src: GUESS (medium) r12
-        BSFadeNode* obj = (BSFadeNode*)self->unk10;  // src: GUESS (medium) bound owner
+        BSFadeNode* obj = (BSFadeNode*)self->object;  // src: GUESS (medium) bound owner
         char* noSizeFlag = (char*)&self->unkA2;  // src: GUESS (medium) flag byte
         if (obj && !*noSizeFlag) {
             float* bb = BSBound_Find(obj);  // src: GUESS (medium) bound extents
             if (bb) {
-                float s = self->unk54;  // src: GUESS (low)
+                float s = self->scale;  // src: GUESS (low)
                 shortExtent = s * bb[0xb];
                 float boundsMidExt = bb[0xa];  // src: GUESS (low)
                 midExtent = s * boundsMidExt;
@@ -473,7 +473,7 @@ unsigned bhkCharacterControllerCinfo::Init() {
                 centerZ = gf(g_HighProcessData_ctor_float_2);
                 centerX = centerX * s;
             } else {
-                Struct_1410629a0_o* o = (Struct_1410629a0_o*)self->unk10;  // src: GUESS (medium) owner
+                Struct_1410629a0_o* o = (Struct_1410629a0_o*)self->object;  // src: GUESS (medium) owner
                 if (*(unsigned char*)&self->unk74 & 1) {
                     midExtent = o->unkF0;
                     f.E[1] = midExtent;
@@ -536,7 +536,7 @@ unsigned bhkCharacterControllerCinfo::Init() {
                 f.A[2] = midOffset;
                 f.B[2] = midOffset;
                 float hh = CallSlot<float>(&bhkCharacterControllerCinfo_vtbl::GetKeepDistanceImpl, (char*)self);  // src: GUESS (low) height; class: GUESS (confidence: medium) (read, not recorded)
-                self->unk60 = hh;
+                self->center = hh;
                 self->unk88 = hh + self->unk88;
                 f.tH = 0;
                 f.aData = 0;
@@ -581,10 +581,10 @@ unsigned bhkCharacterControllerCinfo::Init() {
                 ensureMM();
                 bhkListShape* listShapeObj = (bhkListShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium) list shape alloc
                 bhkRefObject* lst = listShapeObj ? listShapeObj->Construct(&f.tH) : 0;  // src: GUESS (medium) list shape
-                int listSlot = self->unk40 ? 0 : self->unk58;  // src: GUESS (low) slot index
+                int listSlot = self->niShape ? 0 : self->unk58;  // src: GUESS (low) slot index
                 slotAssign(&slots[listSlot], (char*)lst);
                 self->unk74 |= 0x80000;
-                Opaque_1410629a0_p40* altOwner = (Opaque_1410629a0_p40*)self->unk40;  // src: GUESS (low)
+                Opaque_1410629a0_p40* altOwner = (Opaque_1410629a0_p40*)self->niShape;  // src: GUESS (low)
                 int matchSlot = altOwner ? 0 : self->unk58;  // src: GUESS (low) slot index
                 int coverSlot = altOwner ? 0 : self->unk58;  // src: GUESS (low) slot index
                 char* w = sub_141069be0(ref, slots[matchSlot], &self->unk80);  // src: GUESS (low) wrapped shape
@@ -602,7 +602,7 @@ unsigned bhkCharacterControllerCinfo::Init() {
             f.B[1] = a1;
             f.B[2] = -centerZ;
             float t = radiusHalf * 0.010715624317526817f;  // src: GUESS (low)
-            if (t > self->unk50) self->unk50 = t;
+            if (t > self->stepHeight) self->stepHeight = t;
         }
 
         const float k = 0.014287499710917473f;  // src: GUESS (low) unit scale
@@ -611,7 +611,7 @@ unsigned bhkCharacterControllerCinfo::Init() {
         if (slots[0] == 0) {
             float add = (centerZ + radiusHalf) * k;  // src: GUESS (low)
             float hh = CallSlot<float>(&bhkCharacterControllerCinfo_vtbl::GetKeepDistanceImpl, (char*)self) * 2.0f + add;  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-            self->unk60 = hh;
+            self->center = hh;
             self->unk88 = hh + self->unk88;
             if (*(unsigned char*)&self->unk74 & 1) {
                 self->unk58 = 0;
@@ -619,7 +619,7 @@ unsigned bhkCharacterControllerCinfo::Init() {
                 void* m = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (low) capsule alloc
                 char* c = m ? (char*)((bhkCapsuleShape*)m)->Construct_141088a70(f.A, f.B, radiusHalf) : 0;  // src: GUESS (low) capsule
                 int i = 0;  // src: GUESS (low) slot index
-                if (!self->unk40) i = self->unk58;
+                if (!self->niShape) i = self->unk58;
                 char* w = sub_141069be0(ref, c, &self->unk80);  // src: GUESS (low) wrapped shape
                 slotAssign(&slots[i], w);
             } else {
@@ -633,7 +633,7 @@ unsigned bhkCharacterControllerCinfo::Init() {
                     sh = (bhkShape*)*(char**)g_pRefObject_2;
                     if (!sh) {
                         char b = self->unkA2[3];  // src: GUESS (low)
-                        float stepScale = self->unk50;  // src: GUESS (low)
+                        float stepScale = self->stepHeight;  // src: GUESS (low)
                         float g = CallSlot<float>(&bhkCharacterControllerCinfo_vtbl::GetStepHeightMultiplier, (char*)self) * stepScale;  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                         bhkShape* nsh = (bhkShape*)CharacterController_BuildCapsuleHullVertices(f.A, f.B, radiusHalf, g, b);  // src: GUESS (low) new shape
                         slotAssign((char**)g_pRefObject_2, (char*)nsh);
@@ -641,7 +641,7 @@ unsigned bhkCharacterControllerCinfo::Init() {
                     }
                 } else {
                     char b = self->unkA2[3];  // src: GUESS (low)
-                    float stepScale = self->unk50;  // src: GUESS (low)
+                    float stepScale = self->stepHeight;  // src: GUESS (low)
                     float g = CallSlot<float>(&bhkCharacterControllerCinfo_vtbl::GetStepHeightMultiplier, (char*)self) * stepScale;  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                     sh = (bhkShape*)CharacterController_BuildCapsuleHullVertices(f.A, f.B, radiusHalf, g, b);
                 }
@@ -653,9 +653,9 @@ unsigned bhkCharacterControllerCinfo::Init() {
             self->unkA2[1] = 1;
         }
         float rr = radiusHalf * k;  // src: GUESS (low) scaled radius
-        self->unk68 = rr;
-        *(float*)&self->unk6C = rr;
-        self->unk64 = fullHeight * k;
+        self->radius = rr;
+        *(float*)&self->destRadius = rr;
+        self->height = fullHeight * k;
         *(float*)&self->unk70 = f.E[2] * 2.0f * k;
     }
 

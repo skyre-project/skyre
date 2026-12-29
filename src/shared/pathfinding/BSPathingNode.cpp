@@ -67,9 +67,10 @@ static_assert(sizeof(Struct_141203f70_shared) == 0x10, "Struct_141203f70_shared 
 struct Opaque_141203c80_refPtr;
 namespace {
 // Struct_141203f70_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSPathingNode at the same offsets
 struct Struct_141203f70_src {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
+    void* actionAtNode;                        // 30
     int unk38;                          // 38
     int unk3C;                          // 3C
     int unk40;                          // 40
@@ -175,8 +176,8 @@ Struct_1411b6600* BSPathingNode::Copy() {
     if (!copy)
         return nullptr;
     BSPathingLocation_ctor_b6600(copy, src);  // src: GUESS (low)
-    copy->unk30 = (MovementMessageActivateDoor*)src->unk30;
-    Opaque_141203c80_refPtr* shared = (Opaque_141203c80_refPtr*)src->unk30;  // src: GUESS (low)
+    copy->unk30 = (MovementMessageActivateDoor*)src->actionAtNode;
+    Opaque_141203c80_refPtr* shared = (Opaque_141203c80_refPtr*)src->actionAtNode;  // src: GUESS (low)
     if (shared)
         _InterlockedIncrement((volatile long*)((Struct_141203f70_shared*)shared)->unk08);  // refcount at +8
     copy->unk38 = src->unk38;

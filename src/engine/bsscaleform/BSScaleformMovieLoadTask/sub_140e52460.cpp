@@ -12,14 +12,14 @@
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
-// Struct_140e52460_d: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140e52460_d: the part of an object this function uses; src: SHAPE (a view, passed to methods of GFxTextDocView, field names from there)
 struct Struct_140e52460_d {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* pDocument;  // 10
     unsigned char _pad_18[0x58];
-    unsigned int unk70;  // 70
+    unsigned int LineBuffer_Geom_FirstVisibleLinePos;  // 70
     unsigned char _pad_74[0x152];
-    unsigned char unk1C6;  // 1C6
+    unsigned char Flags;  // 1C6
     unsigned char _pad_1C7[0x1];
 };
 static_assert(sizeof(Struct_140e52460_d) == 0x1C8, "Struct_140e52460_d layout");
@@ -189,7 +189,7 @@ extern "C" unsigned int sub_140e52460(Struct_140e52460* self, unsigned int key /
                 hx = *(float*)&buf.a;
             unsigned int bottom = GFxTextDocView_GetBottomVScroll((char*)self->unk10);  // src: GUESS (medium)
             Struct_140e52460_d* d = (Struct_140e52460_d*)self->unk10;  // src: GUESS (medium)
-            ln = line + 1 + (bottom - d->unk70);
+            ln = line + 1 + (bottom - d->LineBuffer_Geom_FirstVisibleLinePos);
             if (ln < GFxTextDocView_GetLinesCount((char*)d)) {
                 r = GFxTextDocView_GetCursorPosInLine((char*)self->unk10, ln, hx);
                 goto moveTo;
@@ -217,7 +217,7 @@ extern "C" unsigned int sub_140e52460(Struct_140e52460* self, unsigned int key /
         }
         case 12: {  // first visible line
             Struct_140e52460_d* d = (Struct_140e52460_d*)self->unk10;  // src: GUESS (medium)
-            r = GFxTextDocView_GetLineOffset((char*)d, d->unk70);
+            r = GFxTextDocView_GetLineOffset((char*)d, d->LineBuffer_Geom_FirstVisibleLinePos);
             goto moveTo;
         }
         case 13: {  // end of last visible line
@@ -262,10 +262,10 @@ extern "C" unsigned int sub_140e52460(Struct_140e52460* self, unsigned int key /
             if (self->unk88 & 1)
                 goto move;
             Struct_140e52460_d* d = (Struct_140e52460_d*)self->unk10;  // src: GUESS (medium)
-            if (!(d->unk1C6 & 4))
+            if (!(d->Flags & 4))
                 goto move;
             fl &= 0xffbf;
-            Struct_140e52460_text* text = (Struct_140e52460_text*)d->unk10;  // src: GUESS (medium)
+            Struct_140e52460_text* text = (Struct_140e52460_text*)d->pDocument;  // src: GUESS (medium)
             if (selA == selB) {
                 *(uint16_t*)&buf.b = (text->unk40 & 2) ? 0xd : 0xa;  // {pos, ch}
                 buf.a = self->unk30;

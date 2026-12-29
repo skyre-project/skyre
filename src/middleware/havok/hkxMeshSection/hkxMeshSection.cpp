@@ -5,10 +5,10 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 namespace {
-// Struct_140cc7630_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140cc7630_a1: a record only this function uses, as far as it is known; src: SHAPE (used as hkxMeshSection by the code it comes from or goes to, field names from there)
 struct Struct_140cc7630_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* vertexBuffer;  // 10
 };
 static_assert(sizeof(Struct_140cc7630_a1) == 0x18, "Struct_140cc7630_a1 layout");
 }
@@ -63,7 +63,7 @@ void hkxMeshSection::collectVertexPositions(void* a2__p) {
     SKD_FN(140cc7630);
     Struct_140cc7630_a1* a1 = (Struct_140cc7630_a1*)this;
     ArrData* a2 = (ArrData*)a2__p;
-    VertexBuffer* vb = (VertexBuffer*)a1->unk10;
+    VertexBuffer* vb = (VertexBuffer*)a1->vertexBuffer;
     if (!vb) {
         return;
     }

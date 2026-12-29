@@ -60,11 +60,12 @@ static_assert(sizeof(Struct_140f60d90_self) == 0x28, "Struct_140f60d90_self layo
 // sub_140f60df0: forwards this+0x10/0x20 and two floats to sub_140f606c0, then stores the 64-bit result back to this+0x18
 namespace {
 // Struct_140f60df0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of NiFloatData at the same offsets
 struct Struct_140f60df0_self {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x8];           // 10
-    long long unk18;                    // 18
-    int unk20;                          // 20
+    long long keys;                    // 18
+    int type;                          // 20
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140f60df0_self) == 0x28, "Struct_140f60df0_self layout");
@@ -254,11 +255,11 @@ void NiFloatData::SetAnim(void* a2__p, unsigned int elementCount /* src: GUESS (
 long long NiFloatData::GuaranteeKeysAtStartAndEnd(float x /* src: GUESS (low) */, float y /* src: GUESS (low) */) {
     SKD_FN(140f60df0);
     Struct_140f60df0_self* self /* src: GUESS (medium) */ = (Struct_140f60df0_self*)this;
-    int ctx = self->unk20;  // src: GUESS (low) (second int argument forwarded to callee)
-    long long value = self->unk18;  // src: GUESS (medium) (read back and written to same slot)
+    int ctx = self->type;  // src: GUESS (low) (second int argument forwarded to callee)
+    long long value = self->keys;  // src: GUESS (medium) (read back and written to same slot)
     NiAnimationKey_GuaranteeKeyAtStartAndEnd(0, ctx, &value, &self->unk10, x, y);
     s64 retval = value;  // src: GUESS (medium) (copy of updated value)
-    self->unk18 = value;
+    self->keys = value;
     return retval;  // src: GUESS (low)
 }
 

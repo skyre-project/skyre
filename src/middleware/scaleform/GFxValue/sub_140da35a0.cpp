@@ -56,14 +56,15 @@ static_assert(sizeof(Struct_140da35a0_v6) == 0x28, "Struct_140da35a0_v6 layout")
 
 namespace {
 // Struct_140da35a0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASObject at the same offsets
 struct Struct_140da35a0_v7 {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int RefCount;  // 10
     unsigned char _pad_14[0xC];
-    void* unk20;  // 20
+    void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* pProto;  // 30
     unsigned char _pad_38[0x30];
     void* unk68;                        // 68
     long long unk70;                    // 70
@@ -140,18 +141,18 @@ extern "C" long long* sub_140da35a0(Struct_140da35a0_a1* a1, long long* object /
     if (pthis) {
         Struct_140da35a0_old* prototype = (Struct_140da35a0_old*)GASGlobalContext_GetPrototype((char*)object, 1);
         GASObject_ctor_10ff0((Obj*)pthis, (void**)&stringContext);
-        pthis->unk00 = GASMatrixObject_vftable;
-        pthis->unk20 = GASMatrixObject_vftable_GASObjectInterface;
-        if (pthis->unk30 == nullptr) {
+        pthis->__vftable = GASMatrixObject_vftable;
+        pthis->objectInterfaceVtable = GASMatrixObject_vftable_GASObjectInterface;
+        if (pthis->pProto == nullptr) {
             *(unsigned char*)&flags = 3;
             *(unsigned char*)v20 = 0xA;
-            GASObject_SetMemberRaw((long long*)&pthis->unk20, (long long*)&stringContext, stringContext.ctx + 0x50, (char*)v20, (unsigned char*)&flags);
+            GASObject_SetMemberRaw((long long*)&pthis->objectInterfaceVtable, (long long*)&stringContext, stringContext.ctx + 0x50, (char*)v20, (unsigned char*)&flags);
             GASValue_dtor((char*)v20);
         }
         if (prototype) {
             prototype->unk10 = (prototype->unk10 + 1) & 0x8FFFFFFFu;
         }
-        Struct_140da35a0_old_2* old = (Struct_140da35a0_old_2*)pthis->unk30;
+        Struct_140da35a0_old_2* old = (Struct_140da35a0_old_2*)pthis->pProto;
         if (old) {
             unsigned int rc = old->unk10;
             if ((rc & 0x3FFFFFFu) != 0) {
@@ -159,7 +160,7 @@ extern "C" long long* sub_140da35a0(Struct_140da35a0_a1* a1, long long* object /
                 GRefCountBaseGC_323_ReleaseInternal((char*)old);
             }
         }
-        pthis->unk30 = prototype;
+        pthis->pProto = prototype;
         pthis->unk80 = 0;
         pthis->unk70 = 0;
         pthis->unk78 = 0;
@@ -167,16 +168,16 @@ extern "C" long long* sub_140da35a0(Struct_140da35a0_a1* a1, long long* object /
         pthis->unk88 = 0;
         pthis->unk90 = 0;
         pthis->unkA0 = 0;
-        pthis->unk00 = GASPrototype_GASMatrixObject_GASEnvironment_vftable;
-        pthis->unk20 = GASPrototype_GASMatrixObject_GASEnvironment_vftable_20;
+        pthis->__vftable = GASPrototype_GASMatrixObject_GASEnvironment_vftable;
+        pthis->objectInterfaceVtable = GASPrototype_GASMatrixObject_GASEnvironment_vftable_20;
         pthis->unk68 = GASPrototype_GASMatrixObject_GASEnvironment_vftable_68;
         GASObject_SetConstMemberRaw((char*)&pthis->unk68, (char*)pthis, (long long**)&stringContext, a1);
         *(unsigned char*)&flagsOrObject = 1;
-        pthis->unk00 = DAT_141a30fe0;
-        pthis->unk20 = DAT_141a31028;
+        pthis->__vftable = DAT_141a30fe0;
+        pthis->objectInterfaceVtable = DAT_141a31028;
         pthis->unk68 = DAT_141a310d0;
         GASPrototypeBase_InitFunctionMembers((unsigned long long)&pthis->unk68, (long long)pthis, (long long*)&stringContext, (long long*)DAT_141a30c90, (unsigned long long)&flagsOrObject);
-        pthis->unk10 = (pthis->unk10 + 1) & 0x8FFFFFFFu;
+        pthis->RefCount = (pthis->RefCount + 1) & 0x8FFFFFFFu;
     } else {
         pthis = nullptr;
     }
@@ -210,9 +211,9 @@ extern "C" long long* sub_140da35a0(Struct_140da35a0_a1* a1, long long* object /
     GASValue_dtor((char*)v20);
 
     if (pthis) {
-        unsigned int rc = pthis->unk10;
+        unsigned int rc = pthis->RefCount;
         if ((rc & 0x3FFFFFFu) != 0) {
-            pthis->unk10 = rc - 1;
+            pthis->RefCount = rc - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)pthis);
         }
     }

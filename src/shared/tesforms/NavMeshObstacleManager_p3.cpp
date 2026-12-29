@@ -404,10 +404,10 @@ struct NavMeshObstacleManager;
 extern "C" void NavMeshObstacleManager_RemoveActivationListener(NavMeshObstacleManager* t, bhkRefObject* o);  // 1404cf210
 extern "C" void* DAT_1421a05a8;
 namespace {
-// Struct_1404d0e00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1404d0e00_a1: a record only this function uses, as far as it is known; src: SHAPE (used as NavMeshObstacleManager by the code it comes from or goes to, field names from there)
 struct Struct_1404d0e00_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char formIDMap[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1404d0e00_a1) == 0x18, "Struct_1404d0e00_a1 layout");
 }
@@ -1100,7 +1100,7 @@ int NavMeshObstacleManager::RemoveColObjHelper(bhkRefObject* outPtr /* src: GUES
 void NavMeshObstacleManager::CheckTasks() {
     SKD_FN(1404d0e00);
     Struct_1404d0e00_a1* manager = (Struct_1404d0e00_a1*)this;
-    BSTHashMap_ForEach((char*)&manager->unk10, (int (*)(unsigned int, unsigned int*))Return1_d1530);
+    BSTHashMap_ForEach((char*)&manager->formIDMap, (int (*)(unsigned int, unsigned int*))Return1_d1530);
 
     int x_out;
     int y_out;

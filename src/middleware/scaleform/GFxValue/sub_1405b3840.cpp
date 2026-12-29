@@ -8,10 +8,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1405b3840_file: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1405b3840_file: the part of an object this function uses; src: SHAPE (a view, passed to methods of TESFile, field names from there)
 struct Struct_1405b3840_file {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* file;  // 38
 };
 static_assert(sizeof(Struct_1405b3840_file) == 0x40, "Struct_1405b3840_file layout");
 }
@@ -213,7 +213,7 @@ extern "C" unsigned char sub_1405b3840(void* a1) {
                 BSString_Format_c9390(path.buf, "%sdata/", (char*)&root->modsStagingDirectory);
                 const char* dir = path.ptr ? path.ptr : &str_Empty_19;
                 file = (Struct_1405b3840_file*)new ArchiveStream(dir, *it);
-                if (file->unk38)
+                if (file->file)
                     TESFile_AddToDataHandler((char*)file);
             }
             if (!TESFile_CheckMastersPresent((char*)file)) {

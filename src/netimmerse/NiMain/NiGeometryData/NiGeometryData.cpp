@@ -97,11 +97,12 @@ extern "C" void* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
 // Struct_140efa980_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of NiGeometryData at the same offsets
 struct Struct_140efa980_self {
     unsigned char _pad_0[0x10];
-    unsigned short unk10;  // 10
+    unsigned short vertices;  // 10
     unsigned char _pad_12[0x16];
-    void* unk28;  // 28
+    void* vertex;  // 28
 };
 static_assert(sizeof(Struct_140efa980_self) == 0x30, "Struct_140efa980_self layout");
 }
@@ -110,13 +111,14 @@ struct Opaque_140efaae0_oldArray;
 struct MemoryManager;
 namespace {
 // Struct_140efaae0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of NiGeometryData at the same offsets
 struct Struct_140efaae0_obj {
     unsigned char _pad_0[0x10];
-    unsigned short unk10;  // 10
+    unsigned short vertices;  // 10
     unsigned char _pad_12[0x4];
-    unsigned short unk16;  // 16
+    unsigned short dataFlags;  // 16
     unsigned char _pad_18[0x18];
-    void* unk30;  // 30
+    void* normal;  // 30
 };
 static_assert(sizeof(Struct_140efaae0_obj) == 0x38, "Struct_140efaae0_obj layout");
 }
@@ -126,25 +128,27 @@ extern "C" int NiGeometryData_VertexCompare(const void* self, uint16_t first, ui
 extern "C" void NiGeometryData_IndexQSort(const void* self, uint16_t* indices, int first, int last, const void* positions, const void* normals, const void* colors, const void* textures);  // 140efb9c0
 namespace {
 // Struct_140eface0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of NiGeometryData at the same offsets
 struct Struct_140eface0_self {
     unsigned char _pad_0[0x10];
-    unsigned short unk10;  // 10
+    unsigned short vertices;  // 10
     unsigned char _pad_12[0x26];
-    void* unk38;  // 38
+    void* color;  // 38
 };
 static_assert(sizeof(Struct_140eface0_self) == 0x40, "Struct_140eface0_self layout");
 }
 extern "C" char DAT_1420ceee0[];
 namespace {
 // Struct_140efb210_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of NiGeometryData at the same offsets
 struct Struct_140efb210_node {
     unsigned char _pad_0[0x10];
-    unsigned short unk10;  // 10
+    unsigned short vertices;  // 10
     unsigned char _pad_12[0x16];
-    long long unk28;                    // 28
-    long long unk30;                    // 30
-    long long unk38;                    // 38
-    long long unk40;                    // 40
+    long long vertex;                    // 28
+    long long normal;                    // 30
+    long long color;                    // 38
+    long long texture;                    // 40
 };
 static_assert(sizeof(Struct_140efb210_node) == 0x48, "Struct_140efb210_node layout");
 }
@@ -717,14 +721,14 @@ NiGeometryData* NiGeometryData::DeletingDtor(unsigned int flags /* src: GUESS (m
 void NiGeometryData::CreateVertices(char zeroFill /* src: GUESS (medium) */) {
     SKD_FN(140efa980);
     Struct_140efa980_self* self /* src: GUESS (medium) */ = (Struct_140efa980_self*)this;
-    if (self->unk28 == 0) {
-        unsigned short count = self->unk10;  // src: GUESS (medium)
+    if (self->vertex == 0) {
+        unsigned short count = self->vertices;  // src: GUESS (medium)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        self->unk28 = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xCLL * count, 0x10u, 1);
+        self->vertex = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xCLL * count, 0x10u, 1);
     }
     if (zeroFill)
-        memset(self->unk28, 0, 0xCLL * self->unk10);
+        memset(self->vertex, 0, 0xCLL * self->vertices);
 }
 
 // sub_140efaae0  name: NiGeometryData::StoreNormalBinormalTangent  // src: FO4_PDB (?StoreNormalBinormalTangent@NiGeometryData@@QEAAXW4DataFlags@1@@Z, matched within its source file (tools: small pool), confidence: medium: score 14.6, gap 9.9)
@@ -732,21 +736,21 @@ void NiGeometryData::CreateVertices(char zeroFill /* src: GUESS (medium) */) {
 void NiGeometryData::StoreNormalBinormalTangent(int newType /* src: GUESS (medium) */) {
     SKD_FN(140efaae0);
     Struct_140efaae0_obj* obj /* src: GUESS (medium) */ = (Struct_140efaae0_obj*)this;
-    unsigned short flags16 = obj->unk16;  // src: GUESS (medium)
+    unsigned short flags16 = obj->dataFlags;  // src: GUESS (medium)
     if ((unsigned int)(flags16 & 0xF000) != (unsigned int)newType) {
-        bool noArray = obj->unk30 == 0;  // src: GUESS (medium)
-        obj->unk16 = newType | (flags16 & 0xFFF);
+        bool noArray = obj->normal == 0;  // src: GUESS (medium)
+        obj->dataFlags = newType | (flags16 & 0xFFF);
         if (!noArray) {
-            unsigned short count = obj->unk10;  // src: GUESS (medium)
+            unsigned short count = obj->vertices;  // src: GUESS (medium)
             if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
             u64 elemSize = 0x24;  // src: GUESS (medium)
             if (!newType)
                 elemSize = 0xC;
             unsigned int* newArray = (unsigned int*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, (unsigned long long)count * elemSize, 4u, true);  // src: GUESS (medium)
-            unsigned int countReload = obj->unk10;  // src: GUESS (medium)
+            unsigned int countReload = obj->vertices;  // src: GUESS (medium)
             unsigned int index = 0;  // src: GUESS (medium)
-            char* oldArray = (char*)obj->unk30;  // src: GUESS (medium)
+            char* oldArray = (char*)obj->normal;  // src: GUESS (medium)
             if ((unsigned short)countReload) {
                 do {
                     unsigned long long idx64 = (int)index++;  // src: GUESS (low)
@@ -754,16 +758,16 @@ void NiGeometryData::StoreNormalBinormalTangent(int newType /* src: GUESS (mediu
                     newArray[idx3] = *(unsigned int*)(oldArray + 0xC * idx64);
                     newArray[idx3 + 1] = *(unsigned int*)(oldArray + 0xC * idx64 + 4);
                     newArray[idx3 + 2] = *(unsigned int*)(oldArray + 0xC * idx64 + 8);
-                    countReload = obj->unk10;
+                    countReload = obj->vertices;
                 } while (index < countReload);
             }
             if (newType)
                 ((void* (*)(void* dst, int c, unsigned long long n))crt_memset)(&newArray[3 * (unsigned short)countReload], 0, 0x18ULL * (unsigned short)countReload);
-            Opaque_140efaae0_oldArray* oldArrayPtr = (Opaque_140efaae0_oldArray*)obj->unk30;  // src: GUESS (medium)
+            Opaque_140efaae0_oldArray* oldArrayPtr = (Opaque_140efaae0_oldArray*)obj->normal;  // src: GUESS (medium)
             if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
             MemoryManager_Instance_cbuffer.Deallocate(oldArrayPtr, true);
-            obj->unk30 = newArray;
+            obj->normal = newArray;
         }
     }
 }
@@ -855,19 +859,19 @@ unsigned short NiGeometryData::GetActiveVertexCount() {
 void NiGeometryData::AllocateVertexColors(bool clear /* src: GUESS (medium) */) {
     SKD_FN(140eface0);
     Struct_140eface0_self* self = (Struct_140eface0_self*)this;
-    char* buffer = (char*)self->unk38;  // src: GUESS (high) (buffer pointer field at +0x38)
+    char* buffer = (char*)self->color;  // src: GUESS (high) (buffer pointer field at +0x38)
     if (!buffer) {
-        unsigned int byteSize = (unsigned int)(self->unk10) << 4;  // src: GUESS (medium) (count * 16)
+        unsigned int byteSize = (unsigned int)(self->vertices) << 4;  // src: GUESS (medium) (count * 16)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         buffer = (char*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, byteSize, 4, true);
         if (buffer && byteSize)
             ((void* (*)(void* dst /* src: GUESS (medium) */, int value /* src: GUESS (medium) */, unsigned long long count /* src: GUESS (medium) */))crt_memset)(buffer, 0, byteSize);
-        self->unk38 = buffer;
+        self->color = buffer;
     }
     if (clear) {
         __m128i fillValue = _mm_loadu_si128((__m128i*)g_BSShaderAccumulator_SelectActiveLights_vector);  // src: GUESS (medium) (16-byte fill constant)
-        for (unsigned short idx = 0; idx < self->unk10; ++idx)  // src: GUESS (medium) (element loop index)
+        for (unsigned short idx = 0; idx < self->vertices; ++idx)  // src: GUESS (medium) (element loop index)
             _mm_storeu_si128(((__m128i*)buffer) + idx, fillValue);
     }
 }
@@ -877,7 +881,7 @@ void NiGeometryData::AllocateVertexColors(bool clear /* src: GUESS (medium) */) 
 __int64 NiGeometryData::IndexSort(s64* identityIdx /* src: GUESS (medium) */, s64* inverseIdx /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     SKD_FN(140efb210);
     Struct_140efb210_node* node /* src: GUESS (low) */ = (Struct_140efb210_node*)this;
-    unsigned short count = node->unk10;  // src: GUESS (medium)
+    unsigned short count = node->vertices;  // src: GUESS (medium)
     *identityIdx = crt_NiMalloc(2LL * count);
     unsigned short inverseCounter = 0;  // src: GUESS (medium)
     *inverseIdx = crt_NiMalloc(2LL * count);
@@ -891,10 +895,10 @@ __int64 NiGeometryData::IndexSort(s64* identityIdx /* src: GUESS (medium) */, s6
     }
     __int64 fieldA = 0, fieldB = 0, fieldC = 0, fieldD = 0;  // src: GUESS (low)
     // flags bits select which optional node fields are passed through
-    if ((flags & 1) != 0) fieldA = node->unk28;
-    if ((flags & 2) != 0) fieldB = node->unk30;
-    if ((flags & 4) != 0) fieldC = node->unk38;
-    if ((flags & 8) != 0) fieldD = node->unk40;
+    if ((flags & 1) != 0) fieldA = node->vertex;
+    if ((flags & 2) != 0) fieldB = node->normal;
+    if ((flags & 4) != 0) fieldC = node->color;
+    if ((flags & 8) != 0) fieldD = node->texture;
     __int64 sortResult = ((long long (*)(long long, long long, unsigned int, unsigned int, long long, long long, long long, long long))NiGeometryData_IndexQSort)((__int64)node, *identityIdx, 0, (unsigned int)count - 1, fieldA, fieldB, fieldC, fieldD);  // src: GUESS (medium)
     if (count) {
         __int64 byteOff2 = 0;  // src: GUESS (medium)

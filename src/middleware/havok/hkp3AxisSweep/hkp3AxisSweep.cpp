@@ -205,17 +205,17 @@ static_assert(sizeof(Struct_140c0dd00_axes) == 0x10, "Struct_140c0dd00_axes layo
 }
 
 namespace {
-// Struct_140c10200_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140c10200_a1: the part of an object this function uses; src: SHAPE (a view, used as hkp3AxisSweep by the code it comes from or goes to, field names from there)
 struct Struct_140c10200_a1 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
+    unsigned char aabb[0x10];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char aabb_max[0x10];          // 40  src: SHAPE (embedded object: address only)
+    unsigned char offsetLow[0x10];          // 50  src: SHAPE (embedded object: address only)
+    unsigned char offsetHigh[0x10];          // 60  src: SHAPE (embedded object: address only)
+    unsigned char scale[0x10];          // 70  src: SHAPE (embedded object: address only)
+    unsigned char offsetLow32bit[0x10];          // 80  src: SHAPE (embedded object: address only)
+    unsigned char offsetHigh32bit[0x10];          // 90  src: SHAPE (embedded object: address only)
+    unsigned char scale32bit[0x8];           // A0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140c10200_a1) == 0xA8, "Struct_140c10200_a1 layout");
 }
@@ -231,11 +231,11 @@ static_assert(sizeof(Struct_140c11660_a4) == 0xC, "Struct_140c11660_a4 layout");
 }
 
 namespace {
-// Struct_140c12550_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140c12550_self: the part of an object this function uses; src: SHAPE (a view, used as hkp3AxisSweep by the code it comes from or goes to, field names from there)
 struct Struct_140c12550_self {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
+    unsigned char offsetLow32bit[0x10];          // 80  src: SHAPE (embedded object: address only)
+    unsigned char offsetHigh32bit[0x8];           // 90  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140c12550_self) == 0x98, "Struct_140c12550_self layout");
 }
@@ -1099,13 +1099,13 @@ void hkp3AxisSweep::set32BitOffsetAndScale(void* offLow__p, void* offHigh__p, vo
     const __m128* offHigh = (const __m128*)offHigh__p;
     const __m128* scale = (const __m128*)scale__p;
     float one = kFloat_1_copy10;
-    __m128 span = _mm_sub_ps(*(__m128*)a1->unk40, *(__m128*)a1->unk30);
-    *(__m128*)a1->unk80 = *offLow;
-    *(__m128*)a1->unk90 = *offHigh;
-    *(__m128*)a1->unkA0 = *scale;
+    __m128 span = _mm_sub_ps(*(__m128*)a1->aabb_max, *(__m128*)a1->aabb);
+    *(__m128*)a1->offsetLow32bit = *offLow;
+    *(__m128*)a1->offsetHigh32bit = *offHigh;
+    *(__m128*)a1->scale32bit = *scale;
     __m128 lo = *offLow;
-    *(__m128*)a1->unk50 = lo;
-    *(__m128*)a1->unk60 = _mm_add_ps(_mm_mul_ps(_mm_loadu_ps((const float*)kVec4_Inv65532), span), lo);
+    *(__m128*)a1->offsetLow = lo;
+    *(__m128*)a1->offsetHigh = _mm_add_ps(_mm_mul_ps(_mm_loadu_ps((const float*)kVec4_Inv65532), span), lo);
 
     __m128 zero = _mm_setzero_ps();
     __m128 vone = _mm_set_ss(one);
@@ -1114,9 +1114,9 @@ void hkp3AxisSweep::set32BitOffsetAndScale(void* offLow__p, void* offHigh__p, vo
     __m128 iz = _mm_div_ss(vone, _mm_shuffle_ps(span, span, 0xaa));
     __m128 inv = _mm_unpacklo_ps(_mm_unpacklo_ps(ix, iz), _mm_unpacklo_ps(iy, zero));
     inv = _mm_mul_ps(inv, _mm_loadu_ps((const float*)DAT_141a10050));
-    *(__m128*)a1->unk70 = clear_w(inv, zero);
-    *(__m128*)a1->unk50 = clear_w(*(__m128*)a1->unk50, zero);
-    *(__m128*)a1->unk60 = clear_w(*(__m128*)a1->unk60, zero);
+    *(__m128*)a1->scale = clear_w(inv, zero);
+    *(__m128*)a1->offsetLow = clear_w(*(__m128*)a1->offsetLow, zero);
+    *(__m128*)a1->offsetHigh = clear_w(*(__m128*)a1->offsetHigh, zero);
 }
 
 // sub_140c10f90  name: hkp3AxisSweep::_fixDeterministicOrderAfterNodeIdWasDecreased  // src: GUESS (confidence: high) (re-sorts equal end points of a node after its id moved down; called by defragment and removal)
@@ -1317,8 +1317,8 @@ void hkp3AxisSweep::getOffsetLowHigh32bit(void* outMin__p, void* outMax__p) {
     Struct_140c12550_self* self = (Struct_140c12550_self*)this;
     __m128* outMin = (__m128*)outMin__p;
     __m128* outMax = (__m128*)outMax__p;
-    *outMin = *(__m128*)self->unk80;
-    *outMax = *(__m128*)self->unk90;
+    *outMin = *(__m128*)self->offsetLow32bit;
+    *outMax = *(__m128*)self->offsetHigh32bit;
 }
 
 // sub_140c0cfe0  name: hkp3AxisSweep::areAabbsOverlapping  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x15 of hkpBroadPhase; Havok's name for it; CommonLib: AreAabbsOverlapping)

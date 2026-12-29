@@ -18,10 +18,10 @@ struct Struct_1403a9a00_cur_v {
 static_assert(sizeof(Struct_1403a9a00_cur_v) == 0xB1, "Struct_1403a9a00_cur_v layout");
 }
 namespace {
-// Struct_1403a9a00_prevRefr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1403a9a00_prevRefr: a record only this function uses, as far as it is known; src: SHAPE (used as BGSScene by the code it comes from or goes to, field names from there)
 struct Struct_1403a9a00_prevRefr {
     unsigned char _pad_0[0xA0];
-    unsigned int unkA0;  // A0
+    unsigned int flags;  // A0
 };
 static_assert(sizeof(Struct_1403a9a00_prevRefr) == 0xA4, "Struct_1403a9a00_prevRefr layout");
 }
@@ -138,7 +138,7 @@ int BGSScene__CanActorsRunSceneFunctor::sub_1403a9a00(unsigned int aliasId /* sr
                     Struct_1403a9a00_cur_v* cur = (Struct_1403a9a00_cur_v*)*(char**)state;  // src: GUESS (medium)
                     if (cur->unkB0) {
                         if (prevRefr && (char*)prevRefr != (char*)cur) {
-                            if (((prevRefr->unkA0 >> 4) & 1) != 0) {
+                            if (((prevRefr->flags >> 4) & 1) != 0) {
                                 refr->EndDialogue();
                                 ((BGSScene*)prevRefr)->SetSceneActive(0, 0, 0);
                                 refr->SetCurrentScene(nullptr);

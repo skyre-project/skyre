@@ -54,12 +54,12 @@ static_assert(sizeof(Struct_1414e72d0_pDest) == 0x80, "Struct_1414e72d0_pDest la
 }
 
 namespace {
-// Struct_1414e7390_material: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1414e7390_material: the part of an object this function uses; src: SHAPE (a view, used as BSShaderMaterial by the code it comes from or goes to, field names from there)
 struct Struct_1414e7390_material {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned char texCoordOffset[0x8];           // 0C  src: SHAPE (embedded object: address only)
     unsigned char unk14[0x8];           // 14  src: SHAPE (embedded object: address only)
-    unsigned char unk1C[0x8];           // 1C  src: SHAPE (embedded object: address only)
+    unsigned char texCoordScale[0x8];           // 1C  src: SHAPE (embedded object: address only)
     unsigned char unk24[0x4];           // 24  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1414e7390_material) == 0x28, "Struct_1414e7390_material layout");
@@ -270,10 +270,10 @@ __int64 BSShaderProperty::LoadBinary_1414e7390(NiStream* stream /* src: GUESS (h
     NiBinaryStream* iStr = stream->iStr;
     int bytesToRead = 8;  // src: GUESS (low)
     *(int*)&iStr->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))iStr->_readFn))(iStr, &this->flags, 8, &bytesToRead, 1);
-    NiPoint2_LoadBinary(&material->unk0C, stream);
-    __int64 readResult = NiPoint2_LoadBinary(&material->unk1C, stream);  // src: GUESS (low)
-    double value = *(double*)material->unk1C;  // src: GUESS (low)
-    *(double*)material->unk14 = *(double*)material->unk0C;
+    NiPoint2_LoadBinary(&material->texCoordOffset, stream);
+    __int64 readResult = NiPoint2_LoadBinary(&material->texCoordScale, stream);  // src: GUESS (low)
+    double value = *(double*)material->texCoordScale;  // src: GUESS (low)
+    *(double*)material->unk14 = *(double*)material->texCoordOffset;
     *(double*)material->unk24 = value;
     return readResult;  // src: GUESS (low)
 }

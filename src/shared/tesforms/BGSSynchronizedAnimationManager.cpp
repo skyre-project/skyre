@@ -100,10 +100,10 @@ struct Lk {
 };
 }
 namespace {
-// Struct_1405504b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1405504b0_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSSynchronizedAnimationManager by the code it comes from or goes to, field names from there)
 struct Struct_1405504b0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char currentSynchAnimA[0x18];          // 08  src: SHAPE (embedded object: address only)
     unsigned char synchAnimALock[0x8];  // 20  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BGSSynchronizedAnimationManager::SynchAnimALock)
 };
 static_assert(sizeof(Struct_1405504b0_self) == 0x28, "Struct_1405504b0_self layout");
@@ -516,7 +516,7 @@ char BGSSynchronizedAnimationManager::IsReferenceInSynchronizedScene(int* ahRef 
 void* BGSSynchronizedAnimationManager::RemoveScenesContainingReference(int* keyPtr /* src: GUESS (medium) */) {
     SKD_FN(1405504b0);
     Struct_1405504b0_self* self /* src: GUESS (high) */ = (Struct_1405504b0_self*)this;
-    Struct_1405504b0_list* list = (Struct_1405504b0_list*)&self->unk08;  // src: GUESS (medium) the pointer array lives at this+8
+    Struct_1405504b0_list* list = (Struct_1405504b0_list*)&self->currentSynchAnimA;  // src: GUESS (medium) the pointer array lives at this+8
     char* lock = (char*)&self->synchAnimALock;  // src: GUESS (medium) lock object at this+0x20
     LockGuard_1405504b0 guard{lock};  // src: GUESS (high) RAII unlock on every return path
     BSReadWriteLock_LockForWrite(lock);

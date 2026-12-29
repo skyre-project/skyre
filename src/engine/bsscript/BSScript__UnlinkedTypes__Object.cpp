@@ -100,12 +100,13 @@ static_assert(sizeof(Struct_1414db7c0_initEntry) == 0x20, "Struct_1414db7c0_init
 struct Opaque_1414db7c0_prop;
 namespace {
 // Struct_1414db7c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSScript::UnlinkedTypes::Object at the same offsets
 struct Struct_1414db7c0_self {
     unsigned char _pad_0[0x80];
     unsigned char name[0x8];            // 80  // src: FO4_PDB (confidence: medium) (BSScript::UnlinkedTypes::Object::sName)
     unsigned char parentClass[0x8];     // 88  // src: FO4_PDB (confidence: medium) (BSScript::UnlinkedTypes::Object::sParentClass)
     unsigned char docString[0x8];       // 90  // src: FO4_PDB (confidence: medium) (BSScript::UnlinkedTypes::Object::sDocString)
-    unsigned int unk98;                 // 98
+    unsigned int userFlags;                 // 98
     unsigned char _pad_9C[0x10];
     unsigned int unkAC;                 // AC
     void* unkB0;                        // B0
@@ -202,7 +203,7 @@ void* BSScript__UnlinkedTypes__Object::ClearClassInfo() {
     BSFixedString_assign_b11e0(&self->name, GetEmptyUserEvent());
     BSFixedString_assign_b11e0(&self->parentClass, GetEmptyUserEvent());
     BSFixedString_assign_b11e0(&self->docString, InputEvent_QUserEvent_7eed0());
-    self->unk98 = 0;
+    self->userFlags = 0;
 
     // variables (stride 0x20, occupied marker at +0x18)
     char* varEntry = (char*)self->unkC8;  // src: GUESS (medium) (first entry of the variable table)

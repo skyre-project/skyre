@@ -525,11 +525,12 @@ struct FontCfg {
 // sub_141170310: forwards a2 to vfunc slot 2 (arg 3) of this->[+8], stores a2 at this+0x38, returns the call result.
 namespace {
 // Struct_141170310_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSScaleformManager at the same offsets
 struct Struct_141170310_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* loader;  // 08
     unsigned char _pad_10[0x28];
-    long long unk38;  // 38
+    long long translator;  // 38
 };
 static_assert(sizeof(Struct_141170310_self) == 0x40, "Struct_141170310_self layout");
 }
@@ -1069,8 +1070,8 @@ char BSScaleformManager::FileExists(const char* path /* src: COMMONLIB */) {
 long long BSScaleformManager::SetValueAndForwardToChild(long long value /* src: GUESS (low) */) {
     SKD_FN(141170310);
     Struct_141170310_self* self /* src: GUESS (medium) */ = (Struct_141170310_self*)this;
-    char* child = (char*)self->unk08;  // src: GUESS (medium) child object at +0x8
+    char* child = (char*)self->loader;  // src: GUESS (medium) child object at +0x8
     long long result = (*(long long (**)(void*, int, long long))(*(char**)child + 0x10))(child, 3, value);  // src: GUESS (medium) call result is returned
-    self->unk38 = value;
+    self->translator = value;
     return result;
 }

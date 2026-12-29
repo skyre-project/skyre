@@ -28,12 +28,12 @@ static_assert(sizeof(Struct_141101cc0_child) == 0x24, "Struct_141101cc0_child la
 }
 
 namespace {
-// Struct_141101cc0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_141101cc0_p: the part of an object this function uses; src: SHAPE (a view, passed to methods of hkpConvexTransformShape, field names from there)
 struct Struct_141101cc0_p {
     unsigned char _pad_0[0x38];
     int unk38;  // 38
     unsigned char _pad_3C[0x4];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x8];  // 40  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141101cc0_p) == 0x48, "Struct_141101cc0_p layout");
 }
@@ -127,7 +127,7 @@ extern "C" hkpShape* sub_141101cc0(Struct_141101cc0_a1* a1, __m128* a2) {
         Struct_141101cc0_child* child = a1->unk30;
         hkpConvexTransformShapeBase_ctor((char*)p, 0xB, child->unk20, (char*)child, 1);
         *(void**)p = vtbl_1419e9fa8;
-        *(__m128*)p->unk40 = _mm_and_ps(t2.translation, kMask_FFF0);
+        *(__m128*)p->transform = _mm_and_ps(t2.translation, kMask_FFF0);
         p->unk38 = 0;
         return (hkpShape*)p;
     }

@@ -12,7 +12,7 @@ extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const v
 extern "C" void NiRefObject_dtor_54f30(NiRefObject*);  // 140854f30
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 namespace {
-// Struct_140899990_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140899990_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatFlankingSearchData by the code it comes from or goes to, field names from there)
 struct Struct_140899990_self {
     unsigned char _pad_0[0x10];
     float unk10;                        // 10
@@ -25,12 +25,12 @@ struct Struct_140899990_self {
     float unk2C;                        // 2C
     float unk30;                        // 30
     unsigned char _pad_34[0xC];
-    float unk40;                        // 40
+    float startAngle;                        // 40
     float goalAngle;                    // 44  // src: FO4_PDB (confidence: medium) (CombatFlankingSearchData::fGoalAngle)
     int currentAngle;                   // 48  // src: FO4_PDB (confidence: medium) (CombatFlankingSearchData::fCurrentAngle)
-    float unk4C;                        // 4C
-    float unk50;                        // 50
-    float unk54;                        // 54
+    float startDistance;                        // 4C
+    float flankDistance;                        // 50
+    float range;                        // 54
 };
 static_assert(sizeof(Struct_140899990_self) == 0x58, "Struct_140899990_self layout");
 }
@@ -117,17 +117,17 @@ void CombatFlankingSearchData::Setup(int* srcInts /* src: GUESS (low) */, float*
     *dir = nx;
     self->unk2C = nz;
     self->unk30 = ny;
-    self->unk4C = len;
+    self->startDistance = len;
     // GetHeadingAngle(dir) (known name); result stored at +0x40
     float helperRet = NiPoint3_GetZAngleFromVector(dir);  // src: GUESS (low)
-    self->unk40 = helperRet;
-    float curLen = self->unk4C;  // src: GUESS (medium)
+    self->startAngle = helperRet;
+    float curLen = self->startDistance;  // src: GUESS (medium)
     self->goalAngle = fCombatFlankingGoalAngleNear;
     self->currentAngle = 0;
-    if (curLen > fCombatFlankingNearDistance + self->unk54) {
-        float old = self->unk50;  // src: GUESS (low)
+    if (curLen > fCombatFlankingNearDistance + self->range) {
+        float old = self->flankDistance;  // src: GUESS (low)
         // clamp the stored value to the current length
-        self->unk50 = (old < curLen) ? old : curLen;
+        self->flankDistance = (old < curLen) ? old : curLen;
         float res = MapRangeClamped(curLen, fCombatFlankingGoalAngleFarMinDistance, fCombatFlankingGoalAngleFarMaxDistance, fCombatFlankingGoalAngleFarMin, fCombatFlankingGoalAngleFarMax);  // src: GUESS (low)
         self->goalAngle = res;
     }

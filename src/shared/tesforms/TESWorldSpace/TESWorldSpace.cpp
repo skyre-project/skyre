@@ -1017,13 +1017,14 @@ static_assert(sizeof(Struct_140310230_slots) == 0x18, "Struct_140310230_slots la
 }
 namespace {
 // Struct_140310230_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of TESWorldSpace at the same offsets
 struct Struct_140310230_self {
     unsigned char _pad_0[0xB4];
     int unkB4;                          // B4
     long long unkB8;                    // B8
     unsigned char _pad_C0[0x10];
     void* unkD0;                        // D0
-    void* unkD8;                        // D8
+    void* mobilePersistentRefs;                        // D8
     unsigned char _pad_E0[0x8];
     unsigned int unkE8;  // E8
     unsigned char _pad_EC[0x4];
@@ -2805,7 +2806,7 @@ unsigned int TESWorldSpace::ClearPersistentRefData() {
     }
 
     // First owned array: release each entry's refcount (low 10 bits wrap = last ref).
-    char* entries = (char*)self->unkD8;  // src: GUESS (medium)
+    char* entries = (char*)self->mobilePersistentRefs;  // src: GUESS (medium)
     if (entries) {
         unsigned int entry_count = self->unkE8;  // src: GUESS (medium)
         if (entry_count) {
@@ -2821,7 +2822,7 @@ unsigned int TESWorldSpace::ClearPersistentRefData() {
                 --remaining;
             } while (remaining);
         }
-        BSTArrayHeapAllocator_Deallocate(&self->unkD8);
+        BSTArrayHeapAllocator_Deallocate(&self->mobilePersistentRefs);
         self->unkE8 = 0;
     }
 

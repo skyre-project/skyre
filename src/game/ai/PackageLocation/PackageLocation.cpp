@@ -226,10 +226,10 @@ extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1418c5588[];
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 namespace {
-// Struct_1404a3630_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1404a3630_a1: a record only this function uses, as far as it is known; src: SHAPE (used as PackageLocation by the code it comes from or goes to, field names from there)
 struct Struct_1404a3630_a1 {
     unsigned char _pad_0[0x8];
-    char unk08;  // 08
+    char locType;  // 08
     unsigned char _pad_9[0x7];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -314,22 +314,23 @@ struct RefGuard_1404a3d60 {
 };
 }
 namespace {
-// Struct_1404a35f0_self: the fields this code uses; src: SHAPE (2 accesses, class not known)
+// Struct_1404a35f0_self: the fields this code uses; src: SHAPE (2 accesses, used as PackageLocation by the code it comes from or goes to, field names from there)
 struct Struct_1404a35f0_self {
     unsigned char _pad_0[0x8];
-    signed char unk08;  // 08
+    signed char locType;  // 08
     unsigned char _pad_9[0x7];
-    void* unk10;  // 10
+    void* data;  // 10
 };
 static_assert(sizeof(Struct_1404a35f0_self) == 0x18, "Struct_1404a35f0_self layout");
 }
 namespace {
 // Struct_1404a3610_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of PackageLocation at the same offsets
 struct Struct_1404a3610_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char locType;  // 08
     unsigned char _pad_9[0x7];
-    unsigned long long unk10;  // 10
+    unsigned long long data;  // 10
 };
 static_assert(sizeof(Struct_1404a3610_a1) == 0x18, "Struct_1404a3610_a1 layout");
 }
@@ -1015,7 +1016,7 @@ void PackageLocation::SetLocType(int type) {
 uint32_t PackageLocation::GetLocInterruptData() {
     SKD_FN(1404a3630);
     const Struct_1404a3630_a1* location = (const Struct_1404a3630_a1*)this;
-    if ((const char)location->unk08 == 10)
+    if ((const char)location->locType == 10)
         return location->unk10;
     return 0xFFFFFFFFu;
 }
@@ -1116,8 +1117,8 @@ bool PackageLocation::GetIsValidLocation(TESForm* form /* src: GUESS (high) */) 
 TESObjectCELL* PackageLocation::GetCell() {
     SKD_FN(1404a35f0);
     Struct_1404a35f0_self* self = (Struct_1404a35f0_self*)this;
-    if (self->unk08 == 1)
-        return (TESObjectCELL*)((void* const)self->unk10);
+    if (self->locType == 1)
+        return (TESObjectCELL*)((void* const)self->data);
     return nullptr;
 }
 
@@ -1127,8 +1128,8 @@ TESObjectCELL* PackageLocation::GetCell() {
 void* PackageLocation::GetLocObject() {
     SKD_FN(1404a3610);
     const Struct_1404a3610_a1* location = (const Struct_1404a3610_a1*)this;
-    if ((const uint8_t)location->unk08 == 4)
-        return (void* const)location->unk10;
+    if ((const uint8_t)location->locType == 4)
+        return (void* const)location->data;
     return nullptr;
 }
 

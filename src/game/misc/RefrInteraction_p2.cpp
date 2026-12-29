@@ -167,12 +167,12 @@ struct ActorRefGuard {
 struct BaseExtraList;
 struct TESObjectREFR;
 namespace {
-// Struct_14078d720_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14078d720_self: a record only this function uses, as far as it is known; src: SHAPE (used as RefrInteraction by the code it comes from or goes to, field names from there)
 struct Struct_14078d720_self {
     unsigned char _pad_0[0x8];
     int unk08;  // 08
     unsigned char _pad_C[0x8];
-    unsigned char unk14[0x4];  // 14  src: SHAPE (embedded object: address only)
+    unsigned char targetRefr[0x4];  // 14  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14078d720_self) == 0x18, "Struct_14078d720_self layout");
 }
@@ -399,7 +399,7 @@ void RefrInteraction::AssignHelper(unsigned char notify /* src: GUESS (low) */) 
     Struct_14078d720_self* self /* src: GUESS (high) */ = (Struct_14078d720_self*)this;
     HRef handleRef;  // src: GUESS (medium)
     handleRef.p = 0;
-    ((bool (*)(void*, void*))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&self->unk14, &handleRef.p);
+    ((bool (*)(void*, void*))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&self->targetRefr, &handleRef.p);
     Actor* target = (Actor*)handleRef.p;  // src: GUESS (medium)
     if (target) {
         Ref8 oldHolder;  // src: GUESS (medium)

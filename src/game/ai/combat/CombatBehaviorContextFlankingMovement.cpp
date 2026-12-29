@@ -80,9 +80,9 @@ struct RefGuard {
 
 }
 namespace {
-// Struct_1408970d0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1408970d0_slot: a record only this function uses, as far as it is known; src: SHAPE (used as CombatBehaviorContextFlankingMovement by the code it comes from or goes to, field names from there)
 struct Struct_1408970d0_slot {
-    void* unk00;  // 00
+    void* targetLocation;  // 00
 };
 static_assert(sizeof(Struct_1408970d0_slot) == 0x8, "Struct_1408970d0_slot layout");
 }
@@ -163,12 +163,12 @@ void* CombatBehaviorContextFlankingMovement::LoadGame(BGSLoadGameBuffer* stream 
     SKD_FN(1408970d0);
     Struct_1408970d0_slot* slot /* src: GUESS (medium) */ = (Struct_1408970d0_slot*)this;
     CombatProjectileAimController* target = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
-    volatile Struct_1408970d0_oldTarget* oldTarget = (Struct_1408970d0_oldTarget*)slot->unk00;  // src: GUESS (medium)
+    volatile Struct_1408970d0_oldTarget* oldTarget = (Struct_1408970d0_oldTarget*)slot->targetLocation;  // src: GUESS (medium)
     if ((void*)oldTarget != target) {
         // take a reference on the new target before dropping the old one
         if (target)
             _InterlockedIncrement((volatile long*)&target->_refCount);
-        slot->unk00 = target;
+        slot->targetLocation = target;
         if (oldTarget) {
             target = (CombatProjectileAimController*)(unsigned long long)(unsigned)_InterlockedExchangeAdd((volatile long*)&oldTarget->unk08, -1);
             // last reference released: call the object's vtable slot 1

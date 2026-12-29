@@ -147,10 +147,10 @@ namespace {
 struct Struct_1414d76c0_entry;
 }
 namespace {
-// Struct_1414d76c0_funcDesc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1414d76c0_funcDesc: a record only this function uses, as far as it is known; src: SHAPE (used as BSScript::UnlinkedTypes::InstructionStream by the code it comes from or goes to, field names from there)
 struct Struct_1414d76c0_funcDesc {
     unsigned char _pad_0[0x30];
-    Struct_1414d76c0_entry* unk30;  // 30
+    Struct_1414d76c0_entry* head;  // 30
 };
 static_assert(sizeof(Struct_1414d76c0_funcDesc) == 0x38, "Struct_1414d76c0_funcDesc layout");
 }
@@ -492,7 +492,7 @@ unsigned long long BSScript__UnlinkedTypes__InstructionStream::LookupVariables(v
     unsigned maxLocalCount = 0;  // src: GUESS (medium)
     unsigned maxClassCount = 0;  // src: GUESS (medium)
     unsigned maxFixCount = 0;  // src: GUESS (medium)
-    Struct_1414d76c0_entry* entry = funcDesc->unk30;  // src: GUESS (medium)
+    Struct_1414d76c0_entry* entry = funcDesc->head;  // src: GUESS (medium)
     if (entry) {
         for (;;) {
             unsigned idx = 0;  // src: GUESS (medium)

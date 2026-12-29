@@ -4,11 +4,11 @@
 #include <stdint.h>
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 namespace {
-// Struct_140e8ea00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140e8ea00_self: a record only this function uses, as far as it is known; src: SHAPE (used as GTessellator by the code it comes from or goes to, field names from there)
 struct Struct_140e8ea00_self {
     unsigned char _pad_0[0x1E0];
     unsigned char unk1E0[0xF8];         // 1E0  src: SHAPE (embedded object: address only)
-    unsigned char unk2D8[0x8];          // 2D8  src: SHAPE (embedded object: address only)
+    unsigned char Triangles[0x8];          // 2D8  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140e8ea00_self) == 0x2E0, "Struct_140e8ea00_self layout");
 }
@@ -68,7 +68,7 @@ bool GTessellator::TryAddTriangle(uint32_t vertexA /* src: GUESS (medium) */, ui
         if (cross > 0.0f) {
             return false;
         }
-        PagedTris* tris = reinterpret_cast<PagedTris*>((char*)&self->unk2D8);
+        PagedTris* tris = reinterpret_cast<PagedTris*>((char*)&self->Triangles);
         uint64_t page = tris->count >> 10;
         if (page >= tris->pagesCap) {
             GArrayPagedBase_allocatePage_8f220(tris, page);

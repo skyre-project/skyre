@@ -1211,10 +1211,10 @@ static_assert(sizeof(Struct_1402ea8c0_v35) == 0x18, "Struct_1402ea8c0_v35 layout
 }
 
 namespace {
-// Struct_1402ebd20_v116: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1402ebd20_v116: a record only this function uses, as far as it is known; src: SHAPE (used as hkpShape by the code it comes from or goes to, field names from there)
 struct Struct_1402ebd20_v116 {
     unsigned char _pad_0[0x18];
-    int unk18;                          // 18
+    int type;                          // 18
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1402ebd20_v116) == 0x20, "Struct_1402ebd20_v116 layout");
@@ -6172,7 +6172,7 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
       if (!shapeSlot)
         goto LABEL_80;
       shapeEntry = (Struct_1402ebd20_v116*)*shapeSlot;
-      if (!shapeEntry || shapeEntry->unk18 == 0x1c)
+      if (!shapeEntry || shapeEntry->type == 0x1c)
         goto LABEL_80;
       {
         NiNode* rootNode = TESObjectREFR_Get3D2(this);

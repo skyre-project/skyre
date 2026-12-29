@@ -359,14 +359,14 @@ struct Struct_140852df0_unk20_el {
 static_assert(sizeof(Struct_140852df0_unk20_el) == 0xC, "Struct_140852df0_unk20_el layout");
 }
 namespace {
-// Struct_140852df0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140852df0_self: the part of an object this function uses; src: SHAPE (a view, used as CombatManager by the code it comes from or goes to, field names from there)
 struct Struct_140852df0_self {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* combatGroupsBase;                        // 08
     unsigned char _pad_10[0x2];
     unsigned short unk12;               // 12
     unsigned char _pad_14[0x34];
-    float unk48;                        // 48
+    float combatMusicStartedTimeStamp;                        // 48
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_140852df0_self) == 0x50, "Struct_140852df0_self layout");
@@ -689,10 +689,10 @@ struct EventData {
 
 }
 namespace {
-// Struct_1408540a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1408540a0_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatManager by the code it comes from or goes to, field names from there)
 struct Struct_1408540a0_self {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* combatGroupsBase;                        // 08
     unsigned char _pad_10[0x2];
     unsigned short unk12;               // 12
     unsigned char _pad_14[0x48];
@@ -844,15 +844,15 @@ struct Struct_140853970_cur {
 static_assert(sizeof(Struct_140853970_cur) == 0x18, "Struct_140853970_cur layout");
 }
 namespace {
-// Struct_140853970_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140853970_record: a record only this function uses, as far as it is known; src: SHAPE (used as CombatManager by the code it comes from or goes to, field names from there)
 struct Struct_140853970_record {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* combatGroupsBase;                        // 08
     unsigned char _pad_10[0x2];
     unsigned short unk12;               // 12
     unsigned char _pad_14[0xC];
-    Struct_140853970_unk20* unk20;                        // 20
-    void* unk28;                        // 28
+    Struct_140853970_unk20* localActorTargetingMap;                        // 20
+    void* threatMap;                        // 28
     unsigned char _pad_30[0x18];
     unsigned char combatMusicStartedTimeStamp[0x4]; // 48  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatManager::fCombatMusicStartedTimeStamp)
     unsigned char combatMusicStopTimer[0x8]; // 4C  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatManager::CombatMusicStopTimer)
@@ -1339,7 +1339,7 @@ bool CombatManager::ShouldPlayCombatMusic() {
     SKD_FN(140852df0);
     Struct_140852df0_self* self /* src: GUESS (high) */ = (Struct_140852df0_self*)this;
     bool done = false;                                   // src: GUESS (high) set to break the element loop
-    bool fieldNonZero = self->unk48 != kFloat_NegMax; // src: GUESS (low) compares a float field against a constant
+    bool fieldNonZero = self->combatMusicStartedTimeStamp != kFloat_NegMax; // src: GUESS (low) compares a float field against a constant
     float accumWeight = 0.0f;                            // src: GUESS (low) accumulated in the second branch
     bool hasMatch = false;                               // src: GUESS (medium) set once a linked ref passes the check
     float threshold = Actor_CalculateCombatStrength((*(char**)&g_pPlayer), kFloat_Neg1); // src: GUESS (low) scaled reference value
@@ -1347,7 +1347,7 @@ bool CombatManager::ShouldPlayCombatMusic() {
     for (unsigned int i = 0; i < self->unk12; ++i) { // src: GUESS (medium) i indexes the element array
         if (done)
             break;
-        Struct_14081b810* elem = (Struct_14081b810*)((char**)self->unk08)[i]; // src: GUESS (medium) element pointer from array at +0x08
+        Struct_14081b810* elem = (Struct_14081b810*)((char**)self->combatGroupsBase)[i]; // src: GUESS (medium) element pointer from array at +0x08
         if (!elem || elem->unkD8 > 0 || elem->unk18 == 0 || CombatGroup_IsFleeing((char*)elem))
             continue;
 
@@ -1640,7 +1640,7 @@ void CombatManager::FinishLoadGame(BGSLoadGameBuffer* arg /* src: GUESS (low) */
     unsigned int index = 0;  // src: GUESS (high)
     self->combatantCount = 0;
     for (; index < self->unk12; index = index + 1) {
-        Struct_140818d90* entry = (Struct_140818d90*)*(char**)(self->unk08 + index * 8);  // src: GUESS (medium)
+        Struct_140818d90* entry = (Struct_140818d90*)*(char**)(self->combatGroupsBase + index * 8);  // src: GUESS (medium)
         if (entry) {
             CombatGroup_FinishLoadGame_20ab0(entry, arg);
             self->combatantCount += entry->unk30;
@@ -1809,7 +1809,7 @@ long long CombatManager::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medi
   unsigned i = 0;  // src: GUESS (high)
   if (record->unk12) {
     do {
-      unsigned* e = *(unsigned**)(record->unk08 + 8ull * i);  // src: GUESS (medium)
+      unsigned* e = *(unsigned**)(record->combatGroupsBase + 8ull * i);  // src: GUESS (medium)
       if (e) {
         WriteDword(saveBuf, e[0]);
         WriteDword(saveBuf, e[1]);
@@ -1820,17 +1820,17 @@ long long CombatManager::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medi
     } while (i < record->unk12);
   }
   BGSSaveGameBuffer_WriteVariableSizedInt(saveBuf, count, pos, 0);
-  CombatThreatMap_SaveGame(record->unk28, saveBuf, 0, 0);
+  CombatThreatMap_SaveGame(record->threatMap, saveBuf, 0, 0);
   unsigned countPos = saveBuf->StartVariableSizedValue();  // src: GUESS (low)
   BGSSaveGameBuffer_WriteVariableSizedInt(saveBuf, 0, countPos, 0);
-  Struct_140851a00* tbl = (Struct_140851a00*)record->unk20;  // src: GUESS (medium)
+  Struct_140851a00* tbl = (Struct_140851a00*)record->localActorTargetingMap;  // src: GUESS (medium)
   saveBuf->SaveVariableSizedValue(tbl->unk0C - (unsigned int)tbl->unk10, 0, 0);
 
   Struct_140853970_cur* cur = 0;  // src: GUESS (medium)
   char* end = 0;  // src: GUESS (medium)
-  char* base = record->unk20->unk28;  // src: GUESS (medium)
+  char* base = record->localActorTargetingMap->unk28;  // src: GUESS (medium)
   if (base) {
-    end = base + 0x18ull * record->unk20->unk0C;
+    end = base + 0x18ull * record->localActorTargetingMap->unk0C;
     bool hit = false;  // src: GUESS (high)
     cur = (Struct_140853970_cur*)base;
     do {
@@ -1842,7 +1842,7 @@ long long CombatManager::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medi
     } while (!hit);
   }
   while (true) {
-    Struct_140851a00* t = (Struct_140851a00*)record->unk20;  // src: GUESS (medium)
+    Struct_140851a00* t = (Struct_140851a00*)record->localActorTargetingMap;  // src: GUESS (medium)
     char* b = (char*)t->unk28;  // src: GUESS (medium)
     char* tableEnd = b ? b + 0x18ull * t->unk0C : 0;  // src: GUESS (medium)
     if ((char*)cur == tableEnd) break;

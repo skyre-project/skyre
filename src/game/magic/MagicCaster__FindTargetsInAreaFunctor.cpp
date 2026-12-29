@@ -44,25 +44,26 @@ static_assert(sizeof(Struct_1405cf950_caster) == 0x40, "Struct_1405cf950_caster 
 }
 namespace {
 // Struct_1405cf950_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of MagicCaster::FindTargetsInAreaFunctor at the same offsets
 struct Struct_1405cf950_state {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    void* unk30;                        // 30
-    float unk38;                        // 38
+    void* caster;                        // 00
+    void* target;                        // 08
+    void* effectItem;                        // 10
+    void* dominantEffect;                        // 18
+    void* spell;                        // 20
+    void* sourceObject;                        // 28
+    void* actorCaster;                        // 30
+    float effectivenessMult;                        // 38
     unsigned char _pad_3C[0x4];
-    void* unk40;                        // 40
-    float unk48;                        // 48
+    void* location;                        // 40
+    float areaSq;                        // 48
     unsigned char _pad_4C[0x4];
-    void* unk50;                        // 50
-    int unk58;                          // 58
-    char unk5C;                         // 5C
-    char unk5D;                         // 5D
-    char unk5E;                         // 5E
-    char unk5F;                         // 5F
+    void* projectile;                        // 50
+    int targetCount;                          // 58
+    char loadCast;                         // 5C
+    char adjustOnlyHostileEffectiveness;                         // 5D
+    char targetLocationEffectAppliedToCaster;                         // 5E
+    char skipAreaCheck;                         // 5F
 };
 static_assert(sizeof(Struct_1405cf950_state) == 0x60, "Struct_1405cf950_state layout");
 }
@@ -154,30 +155,30 @@ int MagicCaster__FindTargetsInAreaFunctor::sub_1405cf950(Actor* candidate /* src
     if (typedRef)
         _InterlockedIncrement((volatile long*)&typedRef->_refCount);
     Opaque_1405cf950_target* target = (Opaque_1405cf950_target*)vcall<void*>(candidate, 0x2E8);  // src: GUESS (medium) vslot result used as dispatch target
-    bool isSameRef = typedRef && (char*)typedRef == (char*)state->unk30;  // src: GUESS (medium) compare against state slot 6
-    if (target && !isSameRef && target != state->unk08 && (!typedRef || (vcall<void*>(typedRef, 0x380) && !typedRef->IsGhost())) && (state->unk5F || !(TESObjectREFR_GetDistanceSqFromPoint(candidate, state->unk40) > state->unk48))) {
-        float radius = EffectItem_GetMagnitude(state->unk10);  // src: GUESS (low) range value from state slot 2
-        Struct_1405cf950_caster* caster = (Struct_1405cf950_caster*)state->unk00;  // src: GUESS (medium) owning caster
+    bool isSameRef = typedRef && (char*)typedRef == (char*)state->actorCaster;  // src: GUESS (medium) compare against state slot 6
+    if (target && !isSameRef && target != state->target && (!typedRef || (vcall<void*>(typedRef, 0x380) && !typedRef->IsGhost())) && (state->skipAreaCheck || !(TESObjectREFR_GetDistanceSqFromPoint(candidate, state->location) > state->areaSq))) {
+        float radius = EffectItem_GetMagnitude(state->effectItem);  // src: GUESS (low) range value from state slot 2
+        Struct_1405cf950_caster* caster = (Struct_1405cf950_caster*)state->caster;  // src: GUESS (medium) owning caster
         if (caster->unk3C != 0.0f)
             radius = caster->unk3C;
         Cb cb;  // src: GUESS (medium) PostCreationCallback passed to the descriptor
         cb.vtbl = vtbl_1418f8768;
         cb.caster = caster;
-        cb.f10 = state->unk10;
-        cb.f18 = state->unk18;
-        cb.f28 = state->unk50;
-        cb.f30 = state->unk38;
-        cb.f38 = state->unk40;
-        cb.f40 = state->unk5C;
-        cb.f41 = state->unk5D;
-        cb.f42 = state->unk5E;
+        cb.f10 = state->effectItem;
+        cb.f18 = state->dominantEffect;
+        cb.f28 = state->projectile;
+        cb.f30 = state->effectivenessMult;
+        cb.f38 = state->location;
+        cb.f40 = state->loadCast;
+        cb.f41 = state->adjustOnlyHostileEffectiveness;
+        cb.f42 = state->targetLocationEffectAppliedToCaster;
         cb.f20 = vcall<void*>(caster, 0x60);
-        Opaque_1405cf950_slot5* slot5 = (Opaque_1405cf950_slot5*)state->unk28;  // src: GUESS (low) state slot 5 copied into descriptor
-        Opaque_1405cf950_slot2* slot2 = (Opaque_1405cf950_slot2*)(state->unk10);  // src: GUESS (low) state slot 2 copied into descriptor
-        MagicItem* slot4 = (MagicItem*)state->unk20;  // src: GUESS (low) state slot 4 copied into descriptor
-        int castCount = vcall<int>(state->unk00, 0xA8);  // src: GUESS (low) integer returned by caster vslot
+        Opaque_1405cf950_slot5* slot5 = (Opaque_1405cf950_slot5*)state->sourceObject;  // src: GUESS (low) state slot 5 copied into descriptor
+        Opaque_1405cf950_slot2* slot2 = (Opaque_1405cf950_slot2*)(state->effectItem);  // src: GUESS (low) state slot 2 copied into descriptor
+        MagicItem* slot4 = (MagicItem*)state->spell;  // src: GUESS (low) state slot 4 copied into descriptor
+        int castCount = vcall<int>(state->caster, 0xA8);  // src: GUESS (low) integer returned by caster vslot
         Desc desc;  // src: GUESS (medium) effect-cast descriptor
-        desc.f0 = state->unk30;
+        desc.f0 = state->actorCaster;
         desc.f8 = slot4;
         desc.f10 = slot2;
         desc.f18 = slot5;
@@ -190,19 +191,19 @@ int MagicCaster__FindTargetsInAreaFunctor::sub_1405cf950(Actor* candidate /* src
         desc.f48 = 1;
         desc.f3c = radius;
         desc.f20 = &cb;
-        float* posPtr = (float*)state->unk40;  // src: GUESS (medium) position vector of the candidate
+        float* posPtr = (float*)state->location;  // src: GUESS (medium) position vector of the candidate
         desc.pos[0] = posPtr[0];
         desc.pos[1] = posPtr[1];
         desc.pos[2] = posPtr[2];
-        ((char*)&desc.f48)[1] = vcall<bool>(state->unk00, 0xB0);
+        ((char*)&desc.f48)[1] = vcall<bool>(state->caster, 0xB0);
         if (vcall<bool>(target, 8, &desc))
-            ++state->unk58;
-        if (((int (*)(void* p))EffectItem_GetArea)(state->unk10) > 0 && MagicCaster_CheckWillKill((MagicCaster*)state->unk00, candidate, state->unk20) && typedRef) {
+            ++state->targetCount;
+        if (((int (*)(void* p))EffectItem_GetArea)(state->effectItem) > 0 && MagicCaster_CheckWillKill((MagicCaster*)state->caster, candidate, state->spell) && typedRef) {
             float pos[3];  // src: GUESS (medium) position copied from the typed ref
             pos[0] = typedRef->data.location.x;
             pos[1] = typedRef->data.location.y;
             pos[2] = typedRef->data.location.z;
-            MagicCaster_ExplodeActor((MagicCaster*)state->unk00, typedRef, pos, (Effect*)state->unk10);
+            MagicCaster_ExplodeActor((MagicCaster*)state->caster, typedRef, pos, (Effect*)state->effectItem);
         }
     }
     if (typedRef && (_InterlockedDecrement((volatile long*)&typedRef->_refCount) & 0x3FF) == 0)

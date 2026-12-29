@@ -377,14 +377,15 @@ struct Obj {
 }
 namespace {
 // Struct_14030e320_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of TESWorldSpace at the same offsets
 struct Struct_14030e320_self {
     unsigned char _pad_0[0x30];
     unsigned char unk30[0x68];          // 30
-    unsigned long long unk98;           // 98
+    unsigned long long climate;           // 98
     unsigned char _pad_A0[0xC8];
-    unsigned long long unk168;          // 168
-    unsigned long long unk170;          // 170
-    unsigned int unk178;                // 178
+    unsigned long long worldWater;          // 168
+    unsigned long long lodWater;          // 170
+    unsigned int lodWaterHeight;                // 178
     unsigned char _pad_17C[0xC];
     unsigned long long unk188;          // 188
     unsigned long long unk190;          // 190
@@ -392,8 +393,8 @@ struct Struct_14030e320_self {
     unsigned int unk19C;                // 19C
     unsigned int unk1A0;                // 1A0
     unsigned char _pad_1A4[0x6C];
-    unsigned int unk210;                // 210
-    unsigned int unk214;                // 214
+    unsigned int defaultLandHeight;                // 210
+    unsigned int defaultWaterHeight;                // 214
 };
 static_assert(sizeof(Struct_14030e320_self) == 0x218, "Struct_14030e320_self layout");
 }
@@ -1003,12 +1004,12 @@ void* TESWorldSpace::GetWorldMapData() {
 long long TESWorldSpace::TESObject_14030e320() {
     SKD_FN(14030e320);
     Struct_14030e320_self* self /* src: GUESS (medium) */ = (Struct_14030e320_self*)this;
-    self->unk210 = 0xC5000000u;
-    self->unk98 = 0;
-    self->unk168 = 0;
-    self->unk170 = 0;
-    self->unk178 = 0;
-    self->unk214 = 0;
+    self->defaultLandHeight = 0xC5000000u;
+    self->climate = 0;
+    self->worldWater = 0;
+    self->lodWater = 0;
+    self->lodWaterHeight = 0;
+    self->defaultWaterHeight = 0;
     s64 modelInitResult = TESModel_SetModel(&self->unk30, 0);  // src: GUESS (low) (TESModel::SetModel, return value unused until the end)
     self->unk188 = 0;
     self->unk190 = 0;

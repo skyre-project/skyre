@@ -7,10 +7,10 @@
 // Opaque_140ab8d40_a3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ab8d40_a3;
 namespace {
-// Struct_140ab8d40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140ab8d40_a1: a record only this function uses, as far as it is known; src: SHAPE (used as hkTrackerScanSnapshot by the code it comes from or goes to, field names from there)
 struct Struct_140ab8d40_a1 {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* references;  // 40
 };
 static_assert(sizeof(Struct_140ab8d40_a1) == 0x48, "Struct_140ab8d40_a1 layout");
 }
@@ -34,7 +34,7 @@ int hkTrackerScanSnapshot::findReferenceIndex(void* a2__p, void* a3__p) {
     Opaque_140ab8d40_a3* a3 = (Opaque_140ab8d40_a3*)a3__p;
     int count = a2->unk20;
     if (count > 0) {
-        void** base = (void**)a1->unk40 + a2->unk1C;
+        void** base = (void**)a1->references + a2->unk1C;
         int i = 0;
         _ReadWriteBarrier();
         for (s64 idx = 0; idx < count; ++idx, ++i) {

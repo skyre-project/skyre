@@ -265,10 +265,11 @@ extern "C" extern int DAT_1433d37a0;  // thread-safe static guard
 extern "C" extern char DAT_1433d3798[];  // fallback object
 namespace {
 // Struct_141490c60_var: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSScript::Variable at the same offsets
 struct Struct_141490c60_var {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    unsigned int unk08;  // 08
+    unsigned int value;  // 08
 };
 static_assert(sizeof(Struct_141490c60_var) == 0xC, "Struct_141490c60_var layout");
 }
@@ -941,7 +942,7 @@ bool BSScript__Variable::WriteVariable(BSMemStorage* stream /* src: GUESS (high)
         }
         if (status)
             return false;
-        value = var->unk08;
+        value = var->value;
         if (stream->swapBytes)
             value = _byteswap_ulong(value);
         if (((char*)stream)[0x18] && stream->streamBuffer) {

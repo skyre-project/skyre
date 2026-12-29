@@ -160,12 +160,12 @@ struct TagScope_140f63620 {
 };
 }
 namespace {
-// Struct_140f63a90_p: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140f63a90_p: the part of an object this function uses; src: SHAPE (a view, used as NiTransformData by the code it comes from or goes to, field names from there)
 struct Struct_140f63a90_p {
     unsigned char _pad_0[0x10];
-    unsigned short unk10;               // 10
-    unsigned short unk12;               // 12
-    unsigned short unk14;               // 14
+    unsigned short numRotKeys;               // 10
+    unsigned short numPosKeys;               // 12
+    unsigned short numScaleKeys;               // 14
 };
 static_assert(sizeof(Struct_140f63a90_p) == 0x16, "Struct_140f63a90_p layout");
 }
@@ -831,15 +831,15 @@ uint16_t NiTransformInterpolator::GetKeyCount_140f63a90(uint16_t channel /* src:
     if (channel == 0) {
         const Struct_140f63a90_p* p = (Struct_140f63a90_p*)this->data;
         if (p)
-            return p->unk12;
+            return p->numPosKeys;
     } else if (channel == 1) {
         const Struct_140f63a90_p* p = (Struct_140f63a90_p*)this->data;
         if (p)
-            return p->unk10;
+            return p->numRotKeys;
     } else if (channel == 2) {
         const Struct_140f63a90_p* p = (Struct_140f63a90_p*)this->data;
         if (p)
-            return p->unk14;
+            return p->numScaleKeys;
     }
     return 0;
 }

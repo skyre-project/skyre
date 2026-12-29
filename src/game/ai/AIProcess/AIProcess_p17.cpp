@@ -240,14 +240,14 @@ static_assert(sizeof(Struct_1406f5b00_existingParams) == 0xC, "Struct_1406f5b00_
 }
 
 namespace {
-// Struct_140704750_mid: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140704750_mid: the part of an object this function uses; src: SHAPE (a view, used as MiddleHighProcessData by the code it comes from or goes to, field names from there)
 struct Struct_140704750_mid {
     unsigned char _pad_0[0x210];
     long long currentIdle;  // 210  // src: FO4_PDB (confidence: high) (MiddleHighProcessData::pCurrentIdle)
     unsigned char _pad_218[0x80];
     unsigned int packageIdleTimer;  // 298  // src: FO4_PDB (confidence: high) (MiddleHighProcessData::fPackageIdleTimer)
     unsigned char _pad_29C[0x44];
-    unsigned int unk2E0;  // 2E0
+    unsigned int packageIdleNumber;  // 2E0
     unsigned char _pad_2E4[0x4];
 };
 static_assert(sizeof(Struct_140704750_mid) == 0x2E8, "Struct_140704750_mid layout");
@@ -411,10 +411,10 @@ static_assert(sizeof(Struct_1407135d0_acquireObject) == 0x24, "Struct_1407135d0_
 }
 
 namespace {
-// Struct_1407135d0_hi: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1407135d0_hi: the part of an object this function uses; src: SHAPE (a view, used as HighProcessData by the code it comes from or goes to, field names from there)
 struct Struct_1407135d0_hi {
     unsigned char _pad_0[0x31C];
-    int unk31C;  // 31C
+    int idleTimer;  // 31C
 };
 static_assert(sizeof(Struct_1407135d0_hi) == 0x320, "Struct_1407135d0_hi layout");
 }
@@ -2930,20 +2930,20 @@ void AIProcess::PickPackageIdles(Actor* actor /* src: GUESS (medium) */) {
                     }
                 } else if (selMode == 1) {
                     Struct_140704750_mid* mid = (Struct_140704750_mid*)this->middleHigh;  // src: GUESS (medium)
-                    int curIdx = mid->unk2E0;  // src: GUESS (medium)
+                    int curIdx = mid->packageIdleNumber;  // src: GUESS (medium)
                     int nextIdx;  // src: GUESS (medium)
                     if (curIdx == -1 || (nextIdx = curIdx + 1) >= (int)count)
-                        mid->unk2E0 = 0;
+                        mid->packageIdleNumber = 0;
                     else
-                        mid->unk2E0 = nextIdx;
+                        mid->packageIdleNumber = nextIdx;
                     mid = (Struct_140704750_mid*)this->middleHigh;
-                    *(char**)&mid->currentIdle = cands.blk[mid->unk2E0];
+                    *(char**)&mid->currentIdle = cands.blk[mid->packageIdleNumber];
                     mid = (Struct_140704750_mid*)this->middleHigh;
                     if ((long long)pkg->onBegin.idle == mid->currentIdle) {
                         mid->currentIdle = 0;
                         mid = (Struct_140704750_mid*)this->middleHigh;
                     }
-                    if ((int)(mid->unk2E0 + 1) >= (int)count && (block->idleFlags & 4)) {
+                    if ((int)(mid->packageIdleNumber + 1) >= (int)count && (block->idleFlags & 4)) {
                         AIProcess_SetPackageIdleDone(this, 1);
                         mid = (Struct_140704750_mid*)this->middleHigh;
                     }
@@ -4452,7 +4452,7 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
                     ClearCandidates((char*)this);
                     Struct_1407135d0_hi* hi = (Struct_1407135d0_hi*)this->high;
                     if (hi)
-                        hi->unk31C = 0;
+                        hi->idleTimer = 0;
                 }
             }
             if (!Actor_DidPathingFail((Character*)actor))
@@ -4464,7 +4464,7 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
         {
             Struct_1407135d0_hi* hi = (Struct_1407135d0_hi*)this->high;
             if (hi)
-                hi->unk31C = 0;
+                hi->idleTimer = 0;
         }
     flags:
         if (((unsigned (*)(void* flags))ActorState_DoGetMoveMode)(&static_cast<ActorState&>(*actor)) & 0x200) {

@@ -67,14 +67,15 @@ static_assert(sizeof(Struct_140259ae0_node) == 0x10, "Struct_140259ae0_node layo
 struct MemoryManager;
 namespace {
 // Struct_140259ae0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of TESRegionPointList at the same offsets
 struct Struct_140259ae0_list {
-    void* unk00;                        // 00
-    unsigned long long unk08;           // 08
+    void* item;                        // 00
+    unsigned long long next;           // 08
     unsigned char _pad_10[0xC];
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
+    float minX;                        // 1C
+    float minY;                        // 20
+    float maxX;                        // 24
+    float maxY;                        // 28
     unsigned char _pad_2C[0x4];
     unsigned int count;  // 30  // src: FO4_PDB (confidence: medium) (TESRegionPointList::iCount)
     unsigned char _pad_34[0x4];
@@ -110,18 +111,19 @@ struct Opaque_14025a0e0_node;
 struct Opaque_14025a220_oldHead;
 namespace {
 // Struct_14025a220_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of TESRegionPointList at the same offsets
 struct Struct_14025a220_self {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* item;                        // 00
+    void* next;                        // 08
     unsigned char _pad_10[0x8];
-    char unk18;  // 18
+    char ownsPointMemory;  // 18
     unsigned char _pad_19[0x3];
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
+    unsigned int minX;                 // 1C
+    unsigned int minY;                 // 20
+    unsigned int maxX;                 // 24
+    unsigned int maxY;                 // 28
     unsigned char _pad_2C[0x4];
-    int unk30;  // 30
+    int count;  // 30
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_14025a220_self) == 0x38, "Struct_14025a220_self layout");
@@ -244,10 +246,10 @@ struct Container {
 
 }
 namespace {
-// Struct_14025a5f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14025a5f0_a1: a record only this function uses, as far as it is known; src: SHAPE (used as TESRegionPointList by the code it comes from or goes to, field names from there)
 struct Struct_14025a5f0_a1 {
     unsigned char _pad_0[0x28];
-    float unk28;  // 28
+    float maxY;  // 28
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_14025a5f0_a1) == 0x30, "Struct_14025a5f0_a1 layout");
@@ -273,12 +275,12 @@ struct Struct_14025acb0_cur {
 static_assert(sizeof(Struct_14025acb0_cur) == 0x10, "Struct_14025acb0_cur layout");
 }
 namespace {
-// Struct_14025acb0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14025acb0_list: a record only this function uses, as far as it is known; src: SHAPE (used as TESRegionPointList by the code it comes from or goes to, field names from there)
 struct Struct_14025acb0_list {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08
     unsigned char _pad_10[0x20];
-    unsigned int unk30;  // 30
+    unsigned int count;  // 30
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_14025acb0_list) == 0x38, "Struct_14025acb0_list layout");
@@ -377,29 +379,29 @@ char TESRegionPointList::LoadPoints(TESFile* apFile /* name src: FO4_PDB */) {
             rec = (float*)sub_1402591c0(p, &((char*)records)[8 * index]);
         else
             rec = 0;
-        if (rec[0] < list->unk1C)  // src: GUESS (medium) bounds min x
-            list->unk1C = rec[0];
-        if (rec[1] < list->unk20)  // src: GUESS (medium) bounds min y
-            list->unk20 = rec[1];
-        if (rec[0] > list->unk24)  // src: GUESS (medium) bounds max x
-            list->unk24 = rec[0];
-        if (rec[1] > list->unk28)  // src: GUESS (medium) bounds max y
-            list->unk28 = rec[1];
-        if (list->unk00 != nullptr) {
+        if (rec[0] < list->minX)  // src: GUESS (medium) bounds min x
+            list->minX = rec[0];
+        if (rec[1] < list->minY)  // src: GUESS (medium) bounds min y
+            list->minY = rec[1];
+        if (rec[0] > list->maxX)  // src: GUESS (medium) bounds max x
+            list->maxX = rec[0];
+        if (rec[1] > list->maxY)  // src: GUESS (medium) bounds max y
+            list->maxY = rec[1];
+        if (list->item != nullptr) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             unsigned long long* node = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
             Struct_140259ae0_node* nodeOut = (Struct_140259ae0_node*)node;  // src: GUESS (medium)
             if (node) {
-                *node = (unsigned long long)list->unk00;
+                *node = (unsigned long long)list->item;
                 ((Struct_140259ae0_unk00*)node)->unk08 = 0;
             } else {
                 nodeOut = 0;
             }
-            nodeOut->unk08 = list->unk08;
-            list->unk08 = (unsigned long long)nodeOut;
+            nodeOut->unk08 = list->next;
+            list->next = (unsigned long long)nodeOut;
         }
-        list->unk00 = rec;
+        list->item = rec;
         ++list->count;
         ++index;
         srcWord += 2;
@@ -666,33 +668,33 @@ void TESRegionPointList::Clear() {
     Opaque_14025a220_oldHead* oldHead;  // src: GUESS (medium) list head read before unlinking
     Struct_140259d60* node;  // src: GUESS (medium) node being unlinked
     int remaining;  // src: GUESS (medium) node count after decrement
-    if (self->unk30) {
+    if (self->count) {
         do {
-            oldHead = (Opaque_14025a220_oldHead*)self->unk00;
-            node = (Struct_140259d60*)self->unk08;
+            oldHead = (Opaque_14025a220_oldHead*)self->item;
+            node = (Struct_140259d60*)self->next;
             if (node) {
-                self->unk08 = node->unk08;
-                self->unk00 = node->unk00;
+                self->next = node->unk08;
+                self->item = node->unk00;
                 node->unk08 = 0;
                 BSSimpleList_TESRegionPoint_RemoveAll(node, 0, 0);
                 operator_delete_sized(node, 0x10);
             } else {
-                self->unk00 = 0;
+                self->item = 0;
             }
-            remaining = self->unk30 - 1;
-            self->unk30 = remaining;
-            if (oldHead && self->unk18) {
+            remaining = self->count - 1;
+            self->count = remaining;
+            if (oldHead && self->ownsPointMemory) {
                 operator_delete_sized(oldHead, 8);
-                remaining = self->unk30;
+                remaining = self->count;
             }
         } while (remaining);
     }
     // reset bounds to +FLT_MAX / -FLT_MAX
-    self->unk30 = 0;
-    self->unk20 = 0x7F7FFFFFu;
-    self->unk1C = 0x7F7FFFFFu;
-    self->unk28 = 0xFF7FFFFFu;
-    self->unk24 = 0xFF7FFFFFu;
+    self->count = 0;
+    self->minY = 0x7F7FFFFFu;
+    self->minX = 0x7F7FFFFFu;
+    self->maxY = 0xFF7FFFFFu;
+    self->maxX = 0xFF7FFFFFu;
 }
 
 // sub_14025aa30  name: TESRegionPointList::Copy  // src: FO4_PDB (?Copy@TESRegionPointList@@QEAAPEAV1@PEAV1@@Z, matched within its source file (tools: small pool), confidence: medium: score 16.0, gap 9.9)
@@ -1115,7 +1117,7 @@ float TESRegionPointList::GetMaxY() {
     Struct_14025a5f0_a1* maxHolder = (Struct_14025a5f0_a1*)this;
     unsigned bits = 0xFF7FFFFFu;
     float minVal = *(float*)&bits;
-    float cached = maxHolder->unk28;
+    float cached = maxHolder->maxY;
     if (cached > minVal)
         return cached;
 
@@ -1137,8 +1139,8 @@ float TESRegionPointList::GetMaxY() {
 char TESRegionPointList::SelfIntersects(char allowWrap /* src: GUESS (low) */) {
     SKD_FN(14025acb0);
     Struct_14025acb0_list* list /* src: GUESS (medium) */ = (Struct_14025acb0_list*)this;
-    if (list->unk30 >= 4u) {
-        Struct_14025acb0_node* node = (Struct_14025acb0_node*)list->unk08;  // src: GUESS (medium)
+    if (list->count >= 4u) {
+        Struct_14025acb0_node* node = (Struct_14025acb0_node*)list->next;  // src: GUESS (medium)
         char* prev = (char*)list;  // src: GUESS (medium)
         Struct_14025acb0_cur* cur = (Struct_14025acb0_cur*)node->unk08;  // src: GUESS (medium)
         char** nextSlot = (char**)&node->unk08;  // src: GUESS (medium)

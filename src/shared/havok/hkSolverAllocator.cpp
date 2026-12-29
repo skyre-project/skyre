@@ -4,14 +4,15 @@
 #include <windows.h>
 namespace {
 // Struct_1410e0820_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkSolverAllocator at the same offsets
 struct Struct_1410e0820_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    unsigned int unk20;                 // 20
+    void* bufferStart;                        // 08
+    void* bufferEnd;                        // 10
+    void* currentEnd;                        // 18
+    unsigned int numAllocatedBlocks;                 // 20
     unsigned char _pad_24[0xC];
-    void* unk30;                        // 30
+    void* freeElems;                        // 30
     unsigned int unk38;                 // 38
     unsigned int unk3C;                 // 3C
     unsigned char unk40[0x400];         // 40
@@ -43,13 +44,13 @@ void hkSolverAllocator::setBuffer(char* buffer /* src: GUESS (medium) */, int si
     EnterCriticalSection((LPCRITICAL_SECTION)(&self->unk440));
     self->unk3C = 0x80000040u;
     self->unk38 = 0;
-    self->unk30 = &self->unk40;
-    self->unk20 = 0;
+    self->freeElems = &self->unk40;
+    self->numAllocatedBlocks = 0;
     if (!buffer)
         size = 0;
-    self->unk08 = buffer;
-    self->unk18 = buffer;
-    self->unk10 = buffer + (long long)size;
+    self->bufferStart = buffer;
+    self->currentEnd = buffer;
+    self->bufferEnd = buffer + (long long)size;
     LeaveCriticalSection((LPCRITICAL_SECTION)(&self->unk440));
 }
 

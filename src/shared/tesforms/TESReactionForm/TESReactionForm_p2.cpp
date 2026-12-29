@@ -115,10 +115,10 @@ struct Struct_1401f0130_a1_3 {
 static_assert(sizeof(Struct_1401f0130_a1_3) == 0x18, "Struct_1401f0130_a1_3 layout");
 }
 namespace {
-// Struct_1401f0130_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1401f0130_a1_2: the part of an object this function uses; src: SHAPE (a view, used as TESReactionForm by the code it comes from or goes to, field names from there)
 struct Struct_1401f0130_a1_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char reactions[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1401f0130_a1_2) == 0x10, "Struct_1401f0130_a1_2 layout");
 }
@@ -298,7 +298,7 @@ void TESReactionForm::ModReaction(void* modTarget /* src: GUESS (medium) */, int
     if (!modTarget || !modDelta)
         return;
 
-    ListNode_1401f0130* head = (ListNode_1401f0130*)modHolder->unk08;
+    ListNode_1401f0130* head = (ListNode_1401f0130*)modHolder->reactions;
     ListNode_1401f0130* cur = head;
     Entry* found = nullptr;
     if (head) {

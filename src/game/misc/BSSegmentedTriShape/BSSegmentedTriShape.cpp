@@ -114,10 +114,11 @@ static_assert(sizeof(Struct_140f1d900_dst) == 0x150, "Struct_140f1d900_dst layou
 }
 namespace {
 // Struct_140f1d900_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSSegmentedTriShape at the same offsets
 struct Struct_140f1d900_src {
     unsigned char _pad_0[0x138];
-    void* unk138;                       // 138
-    unsigned int unk140;                // 140
+    void* segmentDataSegments;                       // 138
+    unsigned int segmentDataNumSegments;                // 140
     unsigned char _pad_144[0x4];
     unsigned char unk148;  // 148
     unsigned char _pad_149[0x7];
@@ -327,10 +328,10 @@ void BSSegmentedTriShape::CopyMembers_140f1d900(void* dst__p, void* unused /* sr
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(oldBuffer, false);
     }
-    if (src->unk138) {
-        dst->unk140 = src->unk140;
+    if (src->segmentDataSegments) {
+        dst->unk140 = src->segmentDataNumSegments;
         dst->unk148 = src->unk148;
-        unsigned long long recordCount = src->unk140;  // src: GUESS (medium) record count
+        unsigned long long recordCount = src->segmentDataNumSegments;  // src: GUESS (medium) record count
         u64 hi;
         unsigned long long byteCount = _umul128(recordCount, 0x14ULL, &hi);  // src: GUESS (medium) count * stride
         if (hi)
@@ -338,9 +339,9 @@ void BSSegmentedTriShape::CopyMembers_140f1d900(void* dst__p, void* unused /* sr
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         dst->unk138 = ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, byteCount, 0, false);
-        for (unsigned i = 0; i < src->unk140; ++i) {  // src: GUESS (high) loop index
+        for (unsigned i = 0; i < src->segmentDataNumSegments; ++i) {  // src: GUESS (high) loop index
             u64 offset = 0x14ULL * i;  // src: GUESS (medium) byte offset of record i
-            char* srcBuf = (char*)src->unk138;  // src: GUESS (medium) source record buffer
+            char* srcBuf = (char*)src->segmentDataSegments;  // src: GUESS (medium) source record buffer
             char* dstBuf = (char*)dst->unk138;  // src: GUESS (medium) destination record buffer
             _mm_storeu_si128((__m128i*)(dstBuf + offset), _mm_loadu_si128((const __m128i*)(srcBuf + offset)));
             *(int*)(dstBuf + offset + 0x10) = *(int*)(srcBuf + offset + 0x10);

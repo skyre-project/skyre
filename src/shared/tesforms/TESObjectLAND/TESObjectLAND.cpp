@@ -235,13 +235,13 @@ static_assert(sizeof(Struct_1402a9170_d40) == 0x4890, "Struct_1402a9170_d40 layo
 }
 
 namespace {
-// Struct_1402a9170_p40: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1402a9170_p40: the part of an object this function uses; src: SHAPE (a view, used as LandTextureLayerData by the code it comes from or goes to, field names from there)
 struct Struct_1402a9170_p40 {
     unsigned char _pad_0[0x4888];
-    float unk4888;                      // 4888
-    float unk488C;                      // 488C
+    float minHeight;                      // 4888
+    float maxHeight;                      // 488C
     unsigned char _pad_4890[0x130];
-    float unk49C0;  // 49C0
+    float baseHeight;  // 49C0
 };
 static_assert(sizeof(Struct_1402a9170_p40) == 0x49C4, "Struct_1402a9170_p40 layout");
 }
@@ -354,10 +354,10 @@ static_assert(sizeof(Struct_1402b3380_shaderProp) == 0x10C, "Struct_1402b3380_sh
 }
 
 namespace {
-// Struct_1402a9170_cur40: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1402a9170_cur40: a record only this function uses, as far as it is known; src: SHAPE (used as LandTextureLayerData by the code it comes from or goes to, field names from there)
 struct Struct_1402a9170_cur40 {
     unsigned char _pad_0[0x49C0];
-    float unk49C0;  // 49C0
+    float baseHeight;  // 49C0
 };
 static_assert(sizeof(Struct_1402a9170_cur40) == 0x49C4, "Struct_1402a9170_cur40 layout");
 }
@@ -1040,23 +1040,23 @@ bool TESObjectLAND::Load(TESFile* mod) {
                         int idx = base + (j % 17) + 33 * (j / 17);
                         float h = 8 * (int)unpHeights[idx];
                         Struct_1402a9170_p40* heightBlock = ((Struct_1402a9170_p40*)this->loadedData);
-                        if (h < heightBlock->unk4888) {
-                            heightBlock->unk4888 = h;
-                        } else if (h > heightBlock->unk488C) {
-                            heightBlock->unk488C = h;
+                        if (h < heightBlock->minHeight) {
+                            heightBlock->minHeight = h;
+                        } else if (h > heightBlock->maxHeight) {
+                            heightBlock->maxHeight = h;
                         }
                         dst[j] = h;
                     }
                 }
 
                 Struct_1402a9170_p40* heightBlock = ((Struct_1402a9170_p40*)this->loadedData);
-                heightBlock->unk49C0 = (heightBlock->unk488C + heightBlock->unk4888) * 0.5f;
+                heightBlock->baseHeight = (heightBlock->maxHeight + heightBlock->minHeight) * 0.5f;
 
                 for (int q = 0; q < 4; ++q) {
                     for (int j = 0; j < 289; ++j) {
                         Struct_1402a9170_cur40* cur40 = ((Struct_1402a9170_cur40*)this->loadedData);
                         float* cell = &((float(*)[289])(((Struct_1402a9170_cur40_2*)cur40)->unk20))[q][j];
-                        *cell -= cur40->unk49C0;
+                        *cell -= cur40->baseHeight;
                     }
                 }
             }

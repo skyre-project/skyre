@@ -43,10 +43,11 @@ static_assert(sizeof(Struct_1414dd140_src) == 0xC, "Struct_1414dd140_src layout"
 }
 namespace {
 // Struct_1414dd140_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSScript::Internal::VDescTable at the same offsets
 struct Struct_1414dd140_dst {
-    long long unk00;                    // 00
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    long long entries;                    // 00
+    unsigned short paramCount;               // 08
+    unsigned short totalEntryCount;               // 0A
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1414dd140_dst) == 0x10, "Struct_1414dd140_dst layout");
@@ -106,19 +107,19 @@ long long BSScript__Internal__VDescTable::Adopt(void* src__p) {
     SKD_FN(1414dd140);
     Struct_1414dd140_dst* dst /* src: GUESS (medium) */ = (Struct_1414dd140_dst*)this;
     Struct_1414dd140_src* src /* src: GUESS (medium) */ = (Struct_1414dd140_src*)src__p;
-    long long arrayPtr = dst->unk00;  // src: GUESS (medium)
+    long long arrayPtr = dst->entries;  // src: GUESS (medium)
     if (arrayPtr) {
         long long* arrayHeader = (long long*)(arrayPtr - 8);  // src: GUESS (medium)  element count stored 8 bytes before data
         // Destroy each element, then free the block that starts at the count header.
         CRT_EHVectorDestructorIterator((void*)arrayPtr, 0x10, ((Struct_1414dd140_arrayPtr*)arrayPtr)[-1].unk00, BSFixedString_Release_Thunk_dd6b0);
         operator_delete_array_sized(arrayHeader, 0x10ULL * (*(unsigned long long*)arrayHeader) + 8);
-        dst->unk00 = 0;
+        dst->entries = 0;
     }
     // Move the handle: copy the data pointer, the 16-bit field at +8, and the 16-bit field at +0xa.
-    dst->unk00 = *(long long*)src;
-    dst->unk08 = src->unk08;
+    dst->entries = *(long long*)src;
+    dst->paramCount = src->unk08;
     unsigned short bits = src->unk0A;  // src: GUESS (low)
-    dst->unk0A = bits;
+    dst->totalEntryCount = bits;
     *(long long*)src = 0;
     *(unsigned int*)&src->unk08 = 0;
     return bits;

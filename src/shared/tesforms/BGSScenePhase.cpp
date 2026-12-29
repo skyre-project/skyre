@@ -124,12 +124,12 @@ static_assert(sizeof(Struct_1403adc90_self) == 0x10, "Struct_1403adc90_self layo
 }
 extern "C" void TESCondition_ClearAllConditionItems(void* p);  // 1404a6d90
 namespace {
-// Struct_1403ae090_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1403ae090_obj: a record only this function uses, as far as it is known; src: SHAPE (used as BGSScenePhase by the code it comes from or goes to, field names from there)
 struct Struct_1403ae090_obj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x1];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk11[0x1];           // 11  src: SHAPE (embedded object: address only)
-    unsigned char unk12[0x6];           // 12  src: SHAPE (embedded object: address only)
+    unsigned char active[0x1];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char scriptEndRun[0x1];           // 11  src: SHAPE (embedded object: address only)
+    unsigned char runEnd[0x6];           // 12  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1403ae090_obj) == 0x18, "Struct_1403ae090_obj layout");
 }
@@ -352,7 +352,7 @@ long long BGSScenePhase::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) 
     SKD_FN(1403ae090);
     Struct_1403ae090_obj* obj /* src: GUESS (low) */ = (Struct_1403ae090_obj*)this;
     Fn5 f = (Fn5)BGSSaveGameBuffer_SaveDataEndian;  // src: GUESS (high)
-    f(buf, &obj->unk12, 1, 1, 0);
-    f(buf, &obj->unk11, 1, 1, 0);
-    return f(buf, &obj->unk10, 1, 1, 0);
+    f(buf, &obj->runEnd, 1, 1, 0);
+    f(buf, &obj->scriptEndRun, 1, 1, 0);
+    return f(buf, &obj->active, 1, 1, 0);
 }

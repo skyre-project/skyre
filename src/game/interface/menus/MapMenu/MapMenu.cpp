@@ -228,7 +228,7 @@ static_assert(sizeof(Struct_14099f000_retval) == 0x30, "Struct_14099f000_retval 
 }
 
 namespace {
-// Struct_14099f000_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14099f000_self: a record only this function uses, as far as it is known; src: SHAPE (used as MapMenu by the code it comes from or goes to, field names from there)
 struct Struct_14099f000_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
@@ -236,8 +236,8 @@ struct Struct_14099f000_self {
     unsigned char unk1C[0x14];          // 1C  src: SHAPE (embedded object: address only)
     unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
     unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char moveHandler[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char lookHandler[0x8];           // 48  src: SHAPE (embedded object: address only)
     unsigned char unk50[0x303D8];       // 50  src: SHAPE (embedded object: address only)
     unsigned int unk30428;              // 30428
     unsigned char _pad_3042C[0x123];

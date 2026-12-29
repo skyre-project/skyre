@@ -83,10 +83,10 @@ struct Struct_140873750_arrBase {
 static_assert(sizeof(Struct_140873750_arrBase) == 0x110, "Struct_140873750_arrBase layout");
 }
 namespace {
-// Struct_140873750_curNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140873750_curNode: a record only this function uses, as far as it is known; src: SHAPE (used as CombatBehaviorTreeNode by the code it comes from or goes to, field names from there)
 struct Struct_140873750_curNode {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* name;  // 08
 };
 static_assert(sizeof(Struct_140873750_curNode) == 0x10, "Struct_140873750_curNode layout");
 }
@@ -973,7 +973,7 @@ void CombatBehaviorThread::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (hig
                     void* prevNode = childIndex ? self->previousNode : nullptr;  // src: GUESS (low)
                     Struct_140873750_curNode* curNode = (Struct_140873750_curNode*)self->previousNode;  // src: GUESS (low)
                     self->currentNode = (CombatBehaviorTreeNode*)prevNode;
-                    const char* curName = curNode ? (const char*)curNode->unk08 : "Unknown";  // src: GUESS (low)
+                    const char* curName = curNode ? (const char*)curNode->name : "Unknown";  // src: GUESS (low)
                     SaveGameWarning("Could not find child node '%s' of node '%s'", (const char*)nameStr.data, curName);
                     break;
                 }

@@ -300,10 +300,10 @@ struct Struct_140818ea0_unk08_el {
 static_assert(sizeof(Struct_140818ea0_unk08_el) == 0xA8, "Struct_140818ea0_unk08_el layout");
 }
 namespace {
-// Struct_140818ea0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140818ea0_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatGroup by the code it comes from or goes to, field names from there)
 struct Struct_140818ea0_self {
     unsigned char _pad_0[0x8];
-    Struct_140818ea0_unk08_el* unk08;  // 08
+    Struct_140818ea0_unk08_el* targetArray;  // 08
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -343,10 +343,10 @@ struct Struct_140819560_unk20_el {
 static_assert(sizeof(Struct_140819560_unk20_el) == 0xC, "Struct_140819560_unk20_el layout");
 }
 namespace {
-// Struct_140819560_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140819560_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatGroup by the code it comes from or goes to, field names from there)
 struct Struct_140819560_self {
     unsigned char _pad_0[0x20];
-    Struct_140819560_unk20_el* unk20;  // 20
+    Struct_140819560_unk20_el* memberArray;  // 20
     unsigned char _pad_28[0x8];
     unsigned int unk30;  // 30
     unsigned char _pad_34[0x4];
@@ -442,10 +442,10 @@ struct Struct_14081abc0_data_el {
 static_assert(sizeof(Struct_14081abc0_data_el) == 0xC, "Struct_14081abc0_data_el layout");
 }
 namespace {
-// Struct_14081abc0_src: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14081abc0_src: the part of an object this function uses; src: SHAPE (a view, used as CombatGroup by the code it comes from or goes to, field names from there)
 struct Struct_14081abc0_src {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* targetArray;  // 08
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -532,14 +532,14 @@ struct Struct_14081aef0_entry {
 static_assert(sizeof(Struct_14081aef0_entry) == 0xA0, "Struct_14081aef0_entry layout");
 }
 namespace {
-// Struct_14081aef0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14081aef0_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatGroup by the code it comes from or goes to, field names from there)
 struct Struct_14081aef0_self {
     unsigned char _pad_0[0x8];
     long long unk08;  // 08
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0xBC];
-    unsigned int unkD8;  // D8
+    unsigned int searchCount;  // D8
     unsigned char _pad_DC[0x4];
 };
 static_assert(sizeof(Struct_14081aef0_self) == 0xE0, "Struct_14081aef0_self layout");
@@ -581,10 +581,10 @@ struct Struct_14081c850_obj {
 static_assert(sizeof(Struct_14081c850_obj) == 0x60, "Struct_14081c850_obj layout");
 }
 namespace {
-// Struct_14081c850_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14081c850_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatGroup by the code it comes from or goes to, field names from there)
 struct Struct_14081c850_self {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* memberArray;  // 20
     unsigned char _pad_28[0x8];
     unsigned int unk30;  // 30
     unsigned char _pad_34[0x4];
@@ -619,10 +619,10 @@ struct Struct_14081ca00_obj {
 static_assert(sizeof(Struct_14081ca00_obj) == 0x60, "Struct_14081ca00_obj layout");
 }
 namespace {
-// Struct_14081ca00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14081ca00_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatGroup by the code it comes from or goes to, field names from there)
 struct Struct_14081ca00_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* targetArray;  // 08
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -680,9 +680,10 @@ static_assert(sizeof(Struct_14081f950_linked) == 0x10, "Struct_14081f950_linked 
 }
 namespace {
 // Struct_14081f950_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatGroup at the same offsets
 struct Struct_14081f950_self {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* memberArray;  // 20
     unsigned char _pad_28[0x8];
     unsigned int unk30;  // 30
     unsigned char _pad_34[0x98];
@@ -1111,7 +1112,7 @@ unsigned long long CombatGroup::FillTargetArray(clib::BSTArray<void>* outBuffer 
         do {
             // Entries are 0xa8 bytes each; copy the first dword of each one.
             unsigned int entryIndex = index;  // src: GUESS (low)
-            lastValue = self->unk08[(unsigned long long)entryIndex].unk00;
+            lastValue = self->targetArray[(unsigned long long)entryIndex].unk00;
             ((unsigned int*)outBuffer->data)[(unsigned long long)index] = lastValue;
             index++;
         } while (index < self->unk18);
@@ -1149,7 +1150,7 @@ __int64 CombatGroup::FillMemberArray(clib::BSTArray<void>* dest /* src: GUESS (l
     status = ((__int64 (*)(void* p, unsigned int n))BSTArray_Resize_681d0)(dest, self->unk30);  // src: GUESS (low)
     for (index = 0; (unsigned int)index < self->unk30; index = (unsigned int)(index + 1)) {
         // Each source entry is 12 bytes; its first dword is the id to copy.
-        status = self->unk20[index].unk00;
+        status = self->memberArray[index].unk00;
         *(unsigned int*)((long long)dest->data + 4 * index) = status;
     }
     return status;  // src: GUESS (low)
@@ -1168,7 +1169,7 @@ void CombatGroup::BuildTargetLastSeenLocationArray(clib::BSTArray<void>* dstList
         BSTArrayBase_SetAllocSize(dstAux, &reserveFn.f, dstList->capacity, src->unk18, 0xC);
     }
     for (unsigned index = 0; index < src->unk18; ++index) {  // src: GUESS (medium)
-        Struct_14081abc0_srcEntry* srcEntry = (Struct_14081abc0_srcEntry*)&((Struct_14081abc0_unk08_el*)src->unk08)[(size_t)index];  // src: GUESS (medium)
+        Struct_14081abc0_srcEntry* srcEntry = (Struct_14081abc0_srcEntry*)&((Struct_14081abc0_unk08_el*)src->targetArray)[(size_t)index];  // src: GUESS (medium)
         if (AITimer_fTimer - srcEntry->unk88 < timeLimit) {
             unsigned slot;  // src: GUESS (medium)
             {
@@ -1233,7 +1234,7 @@ void CombatGroup::UpdateTargetRecord(void*, Actor* ref /* src: GUESS (medium) (t
                 float clamped = entry->unk08;  // src: GUESS (medium) (value clamped to max)
                 if (fCombatStealthPointAttackedMaxValue <= clamped) clamped = fCombatStealthPointAttackedMaxValue;
                 entry->unk08 = clamped;
-                if (self->unkD8 != 0) ((void (*)(void* self, void* rec, float a, float b))CombatGroup_AddSearchLocation)(self, &entry->unk58, kFloat_50, kFloat_NegMax);
+                if (self->searchCount != 0) ((void (*)(void* self, void* rec, float a, float b))CombatGroup_AddSearchLocation)(self, &entry->unk58, kFloat_50, kFloat_NegMax);
             }
         }
     }
@@ -1309,7 +1310,7 @@ void CombatGroup::AccumulateBoundsFromHandles(float* corners /* src: GUESS (high
         uintptr_t offset = 0;  // src: GUESS (high) byte offset into the handle array
         u64 rem = count;  // src: GUESS (high) handles left to process
         do {
-            unsigned handle = *(unsigned*)((char*)self->unk20 + offset);  // src: GUESS (medium) handle at current slot
+            unsigned handle = *(unsigned*)((char*)self->memberArray + offset);  // src: GUESS (medium) handle at current slot
             RefGuard_14081c850 ref;
             ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handle, &ref.refPtr);
             Struct_14081c850_obj* obj = (Struct_14081c850_obj*)ref.refPtr;  // src: GUESS (medium) resolved reference object
@@ -1387,7 +1388,7 @@ void CombatGroup::ComputeTargetBoundingBox(float* corners /* src: GUESS (high) *
         uintptr_t offset = 0;  // src: GUESS (medium) byte offset into handle array
         u64 rem = count;  // src: GUESS (medium) handles remaining
         do {
-            unsigned handle = *(unsigned*)((char*)self->unk08 + offset);  // src: GUESS (medium) handle at current stride
+            unsigned handle = *(unsigned*)((char*)self->targetArray + offset);  // src: GUESS (medium) handle at current stride
             RefGuard_14081ca00 ref;
             ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handle, &ref.p);
             Struct_14081ca00_obj* obj = (Struct_14081ca00_obj*)ref.p;  // src: GUESS (medium) referenced object
@@ -1472,7 +1473,7 @@ float CombatGroup::GetAverageEntryWeight(char* target /* src: GUESS (medium) */)
     unsigned entryCount = self->unk30;  // src: GUESS (medium)
     if (!entryCount)
         return total;  // src: GUESS (low)
-    char* entries = (char*)self->unk20;  // src: GUESS (medium)
+    char* entries = (char*)self->memberArray;  // src: GUESS (medium)
     u64 offset = 0;  // src: GUESS (medium)
     do {
         Struct_14081f950_entry* entry = (Struct_14081f950_entry*)(entries + offset);  // src: GUESS (medium)

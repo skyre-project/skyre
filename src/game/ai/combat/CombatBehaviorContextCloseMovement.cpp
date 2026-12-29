@@ -142,10 +142,10 @@ extern "C" __declspec(thread) char* unk_tls6a0;
 extern "C" float DAT_1420a1f48;
 extern "C" bool CombatInventory_CanChangeEquipment(void* a1);  // 140825400
 namespace {
-// Struct_140882990_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140882990_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatBehaviorContextCloseMovement by the code it comes from or goes to, field names from there)
 struct Struct_140882990_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char targetLocation[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140882990_self) == 0x10, "Struct_140882990_self layout");
 }
@@ -328,7 +328,7 @@ void CombatBehaviorContextCloseMovement::SetTargetLocation(void* rhs__p) {
     SKD_FN(140882990);
     Struct_140882990_self* self = (Struct_140882990_self*)this;
     RefObj* rhs = (RefObj*)rhs__p;
-    RefObj** slot = (RefObj**)&self->unk08;
+    RefObj** slot = (RefObj**)&self->targetLocation;
     RefObj* old = *slot;
     if (old != rhs) {
         if (rhs)

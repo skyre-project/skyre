@@ -333,15 +333,16 @@ static_assert(sizeof(Struct_140518ad0_self_unk20) == 0x30, "Struct_140518ad0_sel
 }
 namespace {
 // Struct_140518ad0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BGSTerrainNode at the same offsets
 struct Struct_140518ad0_self {
     unsigned char _pad_0[0x8];
-    Struct_140518ad0_self_unk08* unk08;  // 08
+    Struct_140518ad0_self_unk08* chunkHandle;  // 08
     unsigned char _pad_10[0x10];
-    Struct_140518ad0_self_unk20* unk20;  // 20
+    Struct_140518ad0_self_unk20* mapChunkHandle;  // 20
     unsigned char _pad_28[0x8];
     void* children;  // 30  // src: FO4_PDB (confidence: medium) (BGSTerrainNode::pChildren)
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int nodeState;  // 40
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140518ad0_self) == 0x48, "Struct_140518ad0_self layout");
@@ -1394,19 +1395,19 @@ long long BGSTerrainNode::GetChunkForPoint(float* aPoint /* name src: FO4_PDB */
     if (!BGSTerrainNode_GetPointIsInNode((char*)self, aPoint))
         return 0;
     // flag bit 3 at +0x40 gates the first cached slot
-    if (((self->unk40) >> 3 & 1) == 0) {
-        cachedSlot8 = (Struct_140518ad0_cachedSlot8*)self->unk08;
+    if (((self->nodeState) >> 3 & 1) == 0) {
+        cachedSlot8 = (Struct_140518ad0_cachedSlot8*)self->chunkHandle;
         if (cachedSlot8) {
             // type-tag test on the slot's word at +0xc
             if (((((cachedSlot8->unk0C) & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0)
-                return self->unk08->unk28;
+                return self->chunkHandle->unk28;
         }
     }
     if (abMapChunk) {
-        slot20 = (Struct_140518ad0_cachedSlot8*)self->unk20;
+        slot20 = (Struct_140518ad0_cachedSlot8*)self->mapChunkHandle;
         if (slot20) {
             if (((((slot20->unk0C) & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0)
-                return self->unk20->unk28;
+                return self->mapChunkHandle->unk28;
         }
     }
     if (!self->children)

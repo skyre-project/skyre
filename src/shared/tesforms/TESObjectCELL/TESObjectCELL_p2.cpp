@@ -380,10 +380,10 @@ static_assert(sizeof(Struct_1402c8010_buf) == 0x20, "Struct_1402c8010_buf layout
 }
 
 namespace {
-// Struct_1402cbf50_p128: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1402cbf50_p128: the part of an object this function uses; src: SHAPE (a view, passed to methods of TESWorldSpace, field names from there)
 struct Struct_1402cbf50_p128 {
     unsigned char _pad_0[0x220];
-    void* unk220;  // 220
+    void* encounterZone;  // 220
 };
 static_assert(sizeof(Struct_1402cbf50_p128) == 0x228, "Struct_1402cbf50_p128 layout");
 }
@@ -5377,7 +5377,7 @@ void TESObjectCELL::CreateLoadedData() {
     if (!nodeCache && (*(unsigned char*)&this->cellFlags & 1) == 0) {
         Struct_1402cbf50_p128* cellWorldSpace = (Struct_1402cbf50_p128*)this->worldSpace;
         if (cellWorldSpace)
-            nodeCache = cellWorldSpace->unk220;
+            nodeCache = cellWorldSpace->encounterZone;
     }
     this->loadedData->encounterZone = nodeCache;
 }

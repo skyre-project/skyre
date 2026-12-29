@@ -250,12 +250,12 @@ struct IAnimationGraphManagerHolder;
 struct IAnimationStreamRead;
 struct TESForm;
 namespace {
-// Struct_1405d83b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1405d83b0_a1: a record only this function uses, as far as it is known; src: SHAPE (used as ModelReferenceEffect by the code it comes from or goes to, field names from there)
 struct Struct_1405d83b0_a1 {
     unsigned char _pad_0[0x48];
     unsigned char unk48[0x68];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unkB0[0x18];          // B0  src: SHAPE (embedded object: address only)
-    char* unkC8;                        // C8
+    unsigned char loadGameSubBuffer[0x18];          // B0  src: SHAPE (embedded object: address only)
+    char* artObject3D;                        // C8
 };
 static_assert(sizeof(Struct_1405d83b0_a1) == 0xD0, "Struct_1405d83b0_a1 layout");
 }
@@ -743,7 +743,7 @@ void ModelReferenceEffect::SwitchFirstThirdPerson() {
 void ModelReferenceEffect::Shutdown() {
     SKD_FN(1405d83b0);
     Struct_1405d83b0_a1* object /* src: GUESS (low) */ = (Struct_1405d83b0_a1*)this;
-    void** unkB0 = (void**)&object->unkB0;
+    void** unkB0 = (void**)&object->loadGameSubBuffer;
     if ((*unkB0)) {
         // ONE 0x50 BGSLoadFormBuffer (retail rsp0-0x58): the 0x28 head (ctor sub_140637820) and its +0x28 part
         // (sub_140637370, retail rsp0-0x30)
@@ -762,7 +762,7 @@ void ModelReferenceEffect::Shutdown() {
         visitor[0] = AnimationStreamLoadGame_vftable;
         visitor[1] = loadBuffer;
         if (!IAnimationGraphManagerHolder_LoadAnimationGraphManager_53160((IAnimationGraphManagerHolder*)&object->unk48, (IAnimationStreamRead*)visitor)) {
-            Struct_1405d83b0_v3* unkC8 = (Struct_1405d83b0_v3*)object->unkC8;
+            Struct_1405d83b0_v3* unkC8 = (Struct_1405d83b0_v3*)object->artObject3D;
             if (unkC8) {
                 NiObject* unk18 = (NiObject*)unkC8->unk18;
                 if (unk18) {

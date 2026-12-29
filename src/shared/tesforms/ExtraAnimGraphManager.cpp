@@ -29,10 +29,10 @@ extern "C" char vtbl_1417ed230[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1417e5f20[];
 namespace {
-// Struct_1401804c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1401804c0_self: the part of an object this function uses; src: SHAPE (a view, used as ExtraAnimGraphManager by the code it comes from or goes to, field names from there)
 struct Struct_1401804c0_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* animGraphMgr;  // 10
 };
 static_assert(sizeof(Struct_1401804c0_self) == 0x18, "Struct_1401804c0_self layout");
 }
@@ -91,11 +91,11 @@ void ExtraAnimGraphManager::SetAnimationGraphManager(void* rhs__p) {
     Struct_1401804c0_self* self = (Struct_1401804c0_self*)this;
     RefObject** rhs = (RefObject**)rhs__p;
     RefObject* next = *rhs;
-    RefObject* prev = (RefObject*)self->unk10;
+    RefObject* prev = (RefObject*)self->animGraphMgr;
     if (next != prev) {
         if (next)
             _InterlockedIncrement(&next->refCount);
-        self->unk10 = next;
+        self->animGraphMgr = next;
         if (prev) {
             if (_InterlockedExchangeAdd(&prev->refCount, -1) == 1)
                 ((PolymorphicObject*)prev)->DeletingDtor(1);

@@ -114,14 +114,14 @@ static_assert(sizeof(Struct_140ad03a0_rec) == 0x28, "Struct_140ad03a0_rec layout
 }
 
 namespace {
-// Struct_140ad03a0_lifo: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140ad03a0_lifo: the part of an object this function uses; src: SHAPE (a view, passed to methods of hkLifoAllocator, field names from there)
 struct Struct_140ad03a0_lifo {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int slabSize;  // 10
     unsigned char _pad_14[0x4];
-    char* unk18;                        // 18
-    char* unk20;                        // 20
-    char* unk28;                        // 28
+    char* cur;                        // 18
+    char* end;                        // 20
+    char* firstNonLifoEnd;                        // 28
 };
 static_assert(sizeof(Struct_140ad03a0_lifo) == 0x30, "Struct_140ad03a0_lifo layout");
 }
@@ -328,12 +328,12 @@ extern "C" int sub_140ad03a0(hkbBehaviorGraph* a1, hkbStateMachine* a2, char* a3
     if (n) {
         Struct_140ad03a0_lifo* lifo = (Struct_140ad03a0_lifo*)tlsRouter();
         int bytes = (0x10 * n + 0x7f) & 0xffffff80;
-        char* cur = lifo->unk18;
+        char* cur = lifo->cur;
         char* end = cur + bytes;
-        if (bytes > lifo->unk10 || end > lifo->unk20) {
+        if (bytes > lifo->slabSize || end > lifo->end) {
             kids.data = (char*)hkLifoAllocator_allocateFromNewSlab(lifo, bytes);
         } else {
-            lifo->unk18 = end;
+            lifo->cur = end;
             kids.data = cur;
         }
     } else {
@@ -516,11 +516,11 @@ extern "C" int sub_140ad03a0(hkbBehaviorGraph* a1, hkbStateMachine* a2, char* a3
         int bytes = (0x10 * kids.initCap + 0x7f) & 0xffffff80;
         Struct_140ad03a0_lifo* lifo = (Struct_140ad03a0_lifo*)tlsRouter();
         int rb = (bytes + 0xf) & 0xfffffff0;
-        if (bytes > lifo->unk10 || kids.initData + rb != lifo->unk18 ||
-            lifo->unk28 == kids.initData)
+        if (bytes > lifo->slabSize || kids.initData + rb != lifo->cur ||
+            lifo->firstNonLifoEnd == kids.initData)
             hkLifoAllocator_slowBlockFree(lifo, kids.initData, rb);
         else
-            lifo->unk18 = kids.initData;
+            lifo->cur = kids.initData;
     }
     kids.size = 0;
     if (kids.cap >= 0) bufFree(kids.data, (kids.cap & 0x3fffffff) << 4);

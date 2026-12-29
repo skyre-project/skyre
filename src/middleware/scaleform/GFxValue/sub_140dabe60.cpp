@@ -18,10 +18,10 @@ struct Struct_140dabe60_unkF0 {
 }
 
 namespace {
-// Struct_140dabe60_r: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140dabe60_r: the part of an object this function uses; src: SHAPE (a view, passed to methods of GFxMovieRoot, field names from there)
 struct Struct_140dabe60_r {
     unsigned char _pad_0[0x140];
-    unsigned char unk140[0x8];  // 140  src: SHAPE (embedded object: address only)
+    unsigned char pStateBag[0x8];  // 140  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140dabe60_r) == 0x148, "Struct_140dabe60_r layout");
 }
@@ -88,7 +88,7 @@ extern "C" GASBitmapData* sub_140dabe60(GASEnvironment* a1, unsigned long long* 
             }
             if (isImg) {
                 Struct_140dabe60_r* r = (Struct_140dabe60_r*)GASEnvironment_GetMovieRoot((char*)a1);
-                uintptr_t v18 = *(uintptr_t*)r->unk140;
+                uintptr_t v18 = *(uintptr_t*)r->pStateBag;
                 void* v19 = v18 ? (void*)(v18 + 0x10) : nullptr;
                 void* v20 = ((Struct_140dabe60_unkF0*)(void*)a1->StringContext_pContext)->unk520;
                 RefObj* v21 = (*(RefObj * (__fastcall**)(void*, int))(*(uintptr_t*)v19 + 0x18))(v19, 4);

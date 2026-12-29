@@ -53,10 +53,10 @@ static_assert(sizeof(Struct_140dc4680_unkF0) == 0x528, "Struct_140dc4680_unkF0 l
 }
 
 namespace {
-// Struct_140dc4680_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140dc4680_e: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxCharacter, field names from there)
 struct Struct_140dc4680_e {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int RefCount;  // 08
 };
 static_assert(sizeof(Struct_140dc4680_e) == 0xC, "Struct_140dc4680_e layout");
 }
@@ -350,7 +350,7 @@ extern "C" void sub_140dc4680(GASFnCall* fn) {
             do {
                 Struct_140dc4680_e* e = (Struct_140dc4680_e*)to.data[i];
                 if (e) {
-                    e->unk08 = e->unk08 + 1;
+                    e->RefCount = e->RefCount + 1;
                     e = (Struct_140dc4680_e*)to.data[i];
                 }
                 if ((st.f28 != 0 || (*(bool (**)(char*))(*(char**)e + 0x1a8))((char*)e))

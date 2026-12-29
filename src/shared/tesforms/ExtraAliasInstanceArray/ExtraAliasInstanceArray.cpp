@@ -362,10 +362,10 @@ struct Struct_1401880b0_self_2 {
 static_assert(sizeof(Struct_1401880b0_self_2) == 0x30, "Struct_1401880b0_self_2 layout");
 }
 namespace {
-// Struct_1401880b0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1401880b0_self: the part of an object this function uses; src: SHAPE (a view, used as ExtraAliasInstanceArray by the code it comes from or goes to, field names from there)
 struct Struct_1401880b0_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* aliases;  // 10
     unsigned char _pad_18[0x8];
     unsigned int unk20;  // 20
     unsigned char _pad_24[0x4];
@@ -1034,7 +1034,7 @@ long long ExtraAliasInstanceArray::PrinttoDebugtxtPackageList(long long* printer
     LockGuard_1401880b0 lock((char*)((Struct_1401880b0_self_2*)self)->unk28);  // src: GUESS (high) lock at +0x28 per comment
     Struct_1401880b0_result* result = 0;  // src: GUESS (medium) returned package pointer
     for (unsigned questIdx = 0; questIdx < self->unk20; questIdx++) {  // src: GUESS (high) loop over count at +0x20
-        Struct_1401880b0_entry* entry = (Struct_1401880b0_entry*)((void***)self->unk10)[questIdx];  // src: GUESS (medium) entry in array at +0x10
+        Struct_1401880b0_entry* entry = (Struct_1401880b0_entry*)((void***)self->aliases)[questIdx];  // src: GUESS (medium) entry in array at +0x10
         char* aliasName = entry->unk08->unk08;  // src: GUESS (medium) alias name string
         char* printerVtbl = (char*)*printer;  // src: GUESS (medium) printer vtable
         char* quest = (char*)entry->unk00;  // src: GUESS (medium) quest object

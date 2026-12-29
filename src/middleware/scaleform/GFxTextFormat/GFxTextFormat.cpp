@@ -23,21 +23,22 @@ static_assert(sizeof(Struct_140d8e400_r) == 0x10, "Struct_140d8e400_r layout");
 }
 namespace {
 // Struct_140d8e400_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxTextFormat at the same offsets
 struct Struct_140d8e400_s {
-    int unk00;  // 00
+    int RefCount;  // 00
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long FontList_pData;           // 08
+    unsigned long long FontList_pHeap;           // 10
+    unsigned long long Url_pData;           // 18
     unsigned long long unk20;           // 20
-    void* unk28;                        // 28
-    void* unk30;                        // 30
-    int unk38;                          // 38
-    unsigned short unk3C;               // 3C
-    unsigned short unk3E;               // 3E
-    unsigned char unk40;                // 40
+    void* pImageDesc;                        // 28
+    void* pFontHandle;                        // 30
+    int Color;                          // 38
+    unsigned short LetterSpacing;               // 3C
+    unsigned short FontSize;               // 3E
+    unsigned char FormatFlags;                // 40
     unsigned char _pad_41[0x1];
-    unsigned short unk42;  // 42
+    unsigned short PresentMask;  // 42
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140d8e400_s) == 0x48, "Struct_140d8e400_s layout");
@@ -214,13 +215,14 @@ __forceinline void* EmptyText() {
 }
 namespace {
 // Struct_140e00300_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxTextFormat at the same offsets
 struct Struct_140e00300_self {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long FontList_pData;  // 08
     unsigned char _pad_10[0x20];
-    void* unk30;  // 30
+    void* pFontHandle;  // 30
     unsigned char _pad_38[0xA];
-    unsigned short unk42;  // 42
+    unsigned short PresentMask;  // 42
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140e00300_self) == 0x48, "Struct_140e00300_self layout");
@@ -234,10 +236,10 @@ char* GFxTextFormat::sub_140d8e400(GFxTextFormatRecord* src /* src: GUESS (high)
     SKD_FN(140d8e400);
     Struct_140d8e400_s* self /* src: GUESS (high) */ = (Struct_140d8e400_s*)this;
     GFxTextFormatRecord* s = src;  // src: GUESS (medium)
-    self->unk00 = s->unk00;
-    GString_assign_fd1f0(&self->unk08, &s->unk08);
-    self->unk10 = (unsigned long long)s->unk10;
-    GString_assign_fd1f0(&self->unk18, &s->unk18);
+    self->RefCount = s->unk00;
+    GString_assign_fd1f0(&self->FontList_pData, &s->unk08);
+    self->FontList_pHeap = (unsigned long long)s->unk10;
+    GString_assign_fd1f0(&self->Url_pData, &s->unk18);
     self->unk20 = s->unk20;
     // take a reference on the source's +0x28 object before releasing the destination's
     if (char* r = (char*)s->unk28) {  // src: GUESS (medium)
@@ -245,19 +247,19 @@ char* GFxTextFormat::sub_140d8e400(GFxTextFormatRecord* src /* src: GUESS (high)
         rc++;
         *(volatile int*)((Struct_140d8e400_r*)r)->unk08 = rc;
     }
-    if ((self->unk28))
-        ((void (*)(void* p))GRefCountNTSImpl_Release)((self->unk28));
-    self->unk28 = s->unk28;
+    if ((self->pImageDesc))
+        ((void (*)(void* p))GRefCountNTSImpl_Release)((self->pImageDesc));
+    self->pImageDesc = s->unk28;
     if (s->unk30)
         ++*(int*)s->unk30;
-    if (self->unk30)
-        ((void (*)(void* self))GFxFontHandle_Release)(self->unk30);
-    self->unk30 = s->unk30;
-    self->unk38 = s->unk38;
-    self->unk3C = s->unk3C;
-    self->unk3E = s->unk3E;
-    self->unk40 = s->unk40;
-    self->unk42 = s->unk42;
+    if (self->pFontHandle)
+        ((void (*)(void* self))GFxFontHandle_Release)(self->pFontHandle);
+    self->pFontHandle = s->unk30;
+    self->Color = s->unk38;
+    self->LetterSpacing = s->unk3C;
+    self->FontSize = s->unk3E;
+    self->FormatFlags = s->unk40;
+    self->PresentMask = s->unk42;
     return (char*)self;  // src: GUESS (low)
 }
 
@@ -355,21 +357,21 @@ unsigned int* GFxTextFormat::Merge(void* result__p, Struct_140d403b0* addedForma
 void GFxTextFormat::SetFontList(Struct_140cfea00* src /* src: GUESS (high) */) {
     SKD_FN(140e00300);
     Struct_140e00300_self* self = (Struct_140e00300_self*)this;
-    unsigned short* flags = &self->unk42;  // src: GUESS (medium) (flag word at +0x42)
+    unsigned short* flags = &self->PresentMask;  // src: GUESS (medium) (flag word at +0x42)
     if ((*flags >> 11) & 1) {
-        void* nameKeyA = ((void* (*)(Struct_140cfea00* p))GString_GetLength)((Struct_140cfea00*)&self->unk08);  // src: GUESS (medium) (cached key of current name)
+        void* nameKeyA = ((void* (*)(Struct_140cfea00* p))GString_GetLength)((Struct_140cfea00*)&self->FontList_pData);  // src: GUESS (medium) (cached key of current name)
         void* nameKeyB = ((void* (*)(Struct_140cfea00* p))GString_GetLength)(src);  // src: GUESS (medium) (cached key of incoming name)
         if (nameKeyA != nameKeyB ||
-            GString_CompareNoCase((const char*)((self->unk08 & ~3ull) + 0xc),
+            GString_CompareNoCase((const char*)((self->FontList_pData & ~3ull) + 0xc),
                                   (const char*)((src->unk00 & ~3ull) + 0xc)) != 0) {
-            if (self->unk30 != 0) ((void (*)(void* p))GFxFontHandle_Release)(self->unk30);
-            self->unk30 = 0;
+            if (self->pFontHandle != 0) ((void (*)(void* p))GFxFontHandle_Release)(self->pFontHandle);
+            self->pFontHandle = 0;
             *flags = *flags & 0xf7ff;
         }
     }
-    GString_assign_fd1f0(&self->unk08, src);
+    GString_assign_fd1f0(&self->FontList_pData, src);
     *flags = *flags | 4;
-    char* commaPos = crt_strchr_a97e0((const char*)((self->unk08 & ~3ull) + 0xc), 0x2c);  // src: GUESS (medium) (search for ',')
+    char* commaPos = crt_strchr_a97e0((const char*)((self->FontList_pData & ~3ull) + 0xc), 0x2c);  // src: GUESS (medium) (search for ',')
     unsigned short newFlags = *flags & 0xefff;  // src: GUESS (medium) (bit 12 = name has comma)
     if (commaPos == 0) newFlags = *flags | 0x1000;
     *flags = newFlags;

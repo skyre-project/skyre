@@ -17,10 +17,11 @@ extern "C" char DAT_1420de418[];
 struct BGSSaveGameBuffer;
 namespace {
 // Struct_140391c40_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BGSInstancedQuestObjective at the same offsets
 struct Struct_140391c40_record {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int instanceID;                          // 08
+    int InstanceState;                          // 0C
 };
 static_assert(sizeof(Struct_140391c40_record) == 0x10, "Struct_140391c40_record layout");
 }
@@ -56,8 +57,8 @@ void BGSInstancedQuestObjective::SaveGame(BGSSaveGameBuffer* stream /* src: GUES
     Struct_140391c40_record* record /* src: GUESS (low) */ = (Struct_140391c40_record*)this;
     unsigned long long recordId = *(unsigned long long*)(*(char**)record + 8);  // src: GUESS (medium)
     int fieldWord = *(unsigned short*)(*(char**)record + 0x1c);  // src: GUESS (medium)
-    int fieldA = record->unk08;  // src: GUESS (low)
-    int fieldB = record->unk0C;  // src: GUESS (low)
+    int fieldA = record->instanceID;  // src: GUESS (low)
+    int fieldB = record->InstanceState;  // src: GUESS (low)
     sub_140639b00_w5((char*)stream, recordId, 0);
     sub_140639f00_w5((char*)stream, &fieldWord, 4, 4, 0);
     sub_140639f00_w5((char*)stream, &fieldA, 4, 4, 0);

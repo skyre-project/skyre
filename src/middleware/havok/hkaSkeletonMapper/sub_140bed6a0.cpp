@@ -47,14 +47,14 @@ struct Struct_140bed6a0_base {
 }
 
 namespace {
-// Struct_140bed6a0_lifo: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140bed6a0_lifo: the part of an object this function uses; src: SHAPE (a view, passed to methods of hkLifoAllocator, field names from there)
 struct Struct_140bed6a0_lifo {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int slabSize;  // 10
     unsigned char _pad_14[0x4];
-    char* unk18;                        // 18
-    char* unk20;                        // 20
-    char* unk28;                        // 28
+    char* cur;                        // 18
+    char* end;                        // 20
+    char* firstNonLifoEnd;                        // 28
 };
 static_assert(sizeof(Struct_140bed6a0_lifo) == 0x30, "Struct_140bed6a0_lifo layout");
 }
@@ -208,12 +208,12 @@ extern "C" void* sub_140bed6a0(hkaSkeletonMapper* a1, QsT* poseA, QsT* poseB, sh
         int nA = a1->mapping.skeletonA->bones.size;
         Struct_140bed6a0_lifo* lifo = (Struct_140bed6a0_lifo*)Tls(hkMemoryRouter_s_memoryRouter);
         bytes = (nA * 0x30 + 0x7F) & 0xFFFFFF80;
-        buf = lifo->unk18;
+        buf = lifo->cur;
         char* next = buf + bytes;
-        if (bytes > lifo->unk10 || next > lifo->unk20)
+        if (bytes > lifo->slabSize || next > lifo->end)
             buf = (char*)hkLifoAllocator_allocateFromNewSlab(lifo, bytes);
         else
-            lifo->unk18 = next;
+            lifo->cur = next;
     }
     if (convert) {
         hkaSkeleton* skA = a1->mapping.skeletonA;
@@ -320,8 +320,8 @@ extern "C" void* sub_140bed6a0(hkaSkeletonMapper* a1, QsT* poseA, QsT* poseB, sh
 
     Struct_140bed6a0_lifo* lifo = (Struct_140bed6a0_lifo*)Tls(hkMemoryRouter_s_memoryRouter);
     int sz = (bytes + 0xF) & 0xFFFFFFF0;
-    if (bytes > lifo->unk10 || buf + sz != lifo->unk18 || lifo->unk28 == buf)
+    if (bytes > lifo->slabSize || buf + sz != lifo->cur || lifo->firstNonLifoEnd == buf)
         return hkLifoAllocator_slowBlockFree(lifo, buf, sz);
-    lifo->unk18 = buf;
+    lifo->cur = buf;
     return lifo;
 }

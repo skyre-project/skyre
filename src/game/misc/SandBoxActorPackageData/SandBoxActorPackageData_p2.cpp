@@ -501,11 +501,11 @@ struct Struct_1407bfcf0_handles {
 static_assert(sizeof(Struct_1407bfcf0_handles) == 0x14, "Struct_1407bfcf0_handles layout");
 }
 namespace {
-// Struct_1407bfcf0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1407bfcf0_self: a record only this function uses, as far as it is known; src: SHAPE (used as SandBoxActorPackageData by the code it comes from or goes to, field names from there)
 struct Struct_1407bfcf0_self {
     unsigned char _pad_0[0x14];
     unsigned char unk14[0x14];          // 14  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x1D];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char foundPlaces[0x1D];          // 28  src: SHAPE (embedded object: address only)
     unsigned char unk45;                // 45
     unsigned short unk46;               // 46
 };
@@ -1433,7 +1433,7 @@ void SandBoxActorPackageData::InitLoadGame() {
 void SandBoxActorPackageData::ScanWorld(TESObjectREFR* ref /* src: GUESS (medium) */) {
     SKD_FN(1407bfcf0);
     Struct_1407bfcf0_self* self /* src: GUESS (low) */ = (Struct_1407bfcf0_self*)this;
-    Struct_1407bfcf0_handles* handles = (Struct_1407bfcf0_handles*)&self->unk28;  // src: GUESS (medium)
+    Struct_1407bfcf0_handles* handles = (Struct_1407bfcf0_handles*)&self->foundPlaces;  // src: GUESS (medium)
     if (*(void**)handles) {
         BSTArrayHeapAllocator_Deallocate((void**)handles);
         handles->unk10 = 0;

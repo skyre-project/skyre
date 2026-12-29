@@ -207,12 +207,13 @@ static_assert(sizeof(Struct_14105dd10_self_unk220) == 0x18, "Struct_14105dd10_se
 }
 namespace {
 // Struct_14105dd10_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of DecalCaster at the same offsets
 struct Struct_14105dd10_self {
     Struct_14105dd10_unk00* unk00;  // 00
     unsigned char _pad_8[0x10];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x204];
-    Struct_14105dd10_self_unk220* unk220;  // 220
+    Struct_14105dd10_self_unk220* phantom;  // 220
 };
 static_assert(sizeof(Struct_14105dd10_self) == 0x228, "Struct_14105dd10_self layout");
 }
@@ -367,7 +368,7 @@ unsigned int DecalCaster::Pick(char* other /* src: GUESS (low) */, float* pos /*
     SKD_FN(14105dd10);
     Struct_14105dd10_self* self /* src: GUESS (medium) */ = (Struct_14105dd10_self*)this;
     if (scale != 0.0f) {
-        bhkRefObject* physNode = (bhkRefObject*)self->unk220;  // src: GUESS (medium)
+        bhkRefObject* physNode = (bhkRefObject*)self->phantom;  // src: GUESS (medium)
         if (physNode) {
             Struct_14105dd10_root* root = (Struct_14105dd10_root*)physNode->referencedObject;  // src: GUESS (low)
             char* rootData = root ? (char*)&root->unk20 : 0;  // src: GUESS (low)
@@ -377,7 +378,7 @@ unsigned int DecalCaster::Pick(char* other /* src: GUESS (low) */, float* pos /*
         }
     }
     (*(void (**)(void*))(self->unk00)->unk10)(self);
-    if (self->unk220 && other) {
+    if (self->phantom && other) {
         ((void (*)(void* a, unsigned int b, unsigned long long))bhkCollisionFilter_SetLayerCollisionMask)(bhkCollisionFilter_pInstance, 0x2b, 0x26636);
         float offsetHk[8];  // src: GUESS (low)
         *(unsigned int*)&offsetHk[4] = 0x34000000;
@@ -401,7 +402,7 @@ unsigned int DecalCaster::Pick(char* other /* src: GUESS (low) */, float* pos /*
         *((float*)&castOrigin + 1) = pos[1] * 0.0142875f;
         castHeight = pos[2] * 0.0142875f;
         castFlags = 0;
-        ((void (*)(char* self, void* arg))bhkRefObject_SetPosition)((char*)self->unk220, &castOrigin);
+        ((void (*)(char* self, void* arg))bhkRefObject_SetPosition)((char*)self->phantom, &castOrigin);
         castHeight = 0.0f;
         Struct_14105dd10_otherObj* otherObj = (Struct_14105dd10_otherObj*)(*(char* (**)(void*))(*(char**)other + 0x140))(other);  // src: GUESS (low)
         Struct_14105dd10_otherObj* otherObjCopy = otherObj;  // src: GUESS (low)
@@ -411,7 +412,7 @@ unsigned int DecalCaster::Pick(char* other /* src: GUESS (low) */, float* pos /*
             if (otherBody)
                 ((void (*)(char* a))bhkWorld_LockForRead)((char*)otherBody);
         }
-        Struct_14105dd10_physRoot* physRoot = self->unk220->unk10;  // src: GUESS (low)
+        Struct_14105dd10_physRoot* physRoot = self->phantom->unk10;  // src: GUESS (low)
         char* physRootData = physRoot ? (char*)&physRoot->unk20 : 0;  // src: GUESS (low)
         hkpWorld* otherChain = (hkpWorld*)(*(long long (**)(void*))(*(char**)other + 0x138))(other);  // src: GUESS (low) [retyped otherChain -> hkpWorld: GUESS (confidence: low), read off the code]
         hkpWorld_LinearCast(otherChain, physRootData, offsetHk, self, self);

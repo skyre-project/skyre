@@ -759,15 +759,16 @@ struct TagScope {
 }
 namespace {
 // Struct_1409796c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of StatsMenu at the same offsets
 struct Struct_1409796c0_self {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* skillTrees;  // 50
     unsigned char _pad_58[0x8];
     unsigned int unk60;  // 60
     unsigned char _pad_64[0x15C];
-    unsigned int unk1C0;  // 1C0
+    unsigned int selectedTree;  // 1C0
     unsigned char _pad_1C4[0xFC];
-    void* unk2C0;  // 2C0
+    void* statsNodes;  // 2C0
     unsigned char _pad_2C8[0x8];
     unsigned int unk2D0;  // 2D0
     unsigned char _pad_2D4[0x4];
@@ -1564,7 +1565,7 @@ long long StatsMenu::UpdateConstellationAnims() {
     SKD_FN(1409796c0);
     Struct_1409796c0_self* self = (Struct_1409796c0_self*)this;
     Functor_1409796c0 functor;  // src: GUESS (medium)
-    unsigned int avIndex = self->unk1C0;  // src: GUESS (medium)
+    unsigned int avIndex = self->selectedTree;  // src: GUESS (medium)
     unsigned int avId = 0xb;  // src: GUESS (medium)
     if (g_StatsMenu_flag) {
         if (!avIndex) {
@@ -1576,7 +1577,7 @@ long long StatsMenu::UpdateConstellationAnims() {
         if (avIndex != 1) altId = 0xb;
         avId = altId;
     } else if (avIndex < self->unk60) {
-        avId = ((unsigned int*)(self->unk50))[avIndex];
+        avId = ((unsigned int*)(self->skillTrees))[avIndex];
     }
     functor.vt = (void**)UpdateConstellationAnims_vftable;
     if (avId == 0xa4)  // 0xa4 is treated as "no value" by the callee
@@ -1587,7 +1588,7 @@ L12: {
     // count of callbacks, then the last callback result
     long long callResult = self->unk2D0;  // src: GUESS (medium)
     if ((unsigned int)callResult) {
-        void** cbIt = (void**)self->unk2C0;  // src: GUESS (medium)
+        void** cbIt = (void**)self->statsNodes;  // src: GUESS (medium)
         void** cbEnd = cbIt + (unsigned int)callResult;  // src: GUESS (medium)
         for (; cbIt != cbEnd; ++cbIt) {
             callResult = (*(int (**)(void*, void*))functor.vt)(&functor, *cbIt);

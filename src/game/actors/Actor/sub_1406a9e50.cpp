@@ -178,10 +178,10 @@ static_assert(sizeof(Struct_1406a9e50_b_2) == 0x60, "Struct_1406a9e50_b_2 layout
 }
 
 namespace {
-// Struct_1406a9e50_ai: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1406a9e50_ai: the part of an object this function uses; src: SHAPE (a view, passed to methods of AIProcess, field names from there)
 struct Struct_1406a9e50_ai {
     unsigned char _pad_0[0x137];
-    unsigned char unk137;  // 137
+    unsigned char processLevel;  // 137
 };
 static_assert(sizeof(Struct_1406a9e50_ai) == 0x138, "Struct_1406a9e50_ai layout");
 }
@@ -897,7 +897,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
     if (AI((char*)self)) {
         AIProcess_ClearAllHeadTrackTargets(AI((char*)self));
         Struct_1406a9e50_ai* ai = (Struct_1406a9e50_ai*)AI((char*)self);
-        if (ai && !ai->unk137) {
+        if (ai && !ai->processLevel) {
             if ((char*)self == *(char**)TESObjectREFR_pPlayerRefr || !*(int*)Main_iSceneIsComplex) {
                 AIProcess_QueueDeathDialogue(AI((char*)self), (char*)self);
             } else {
@@ -947,7 +947,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
                 knock = false;
                 Struct_1406a9e50_ai* ai = (Struct_1406a9e50_ai*)AI((char*)self);
                 unsigned tmp;
-                if (root3D && ai && !ai->unk137 && *AIProcess_GetCommandingActor((char*)ai, &tmp) == 0 &&
+                if (root3D && ai && !ai->processLevel && *AIProcess_GetCommandingActor((char*)ai, &tmp) == 0 &&
                     ((Struct_1406a9e50_pCombatManager*)(*(char**)pCombatManager))->unk5C <= *(unsigned*)iMaxHiPerfCombatCount_Combat) {
                     unsigned rnd = BSRandom_UnsignedInt(GetSharedRandomGenerator(), 0xffffffffu);
                     if (rnd % 100 < ((Struct_1406a9e50_DAT_1420a8fe8*)Setting_iDeathDropWeaponChance)->unk08) knock = true;
@@ -1022,7 +1022,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
         }
 
         Struct_1406a9e50_ai* ai = (Struct_1406a9e50_ai*)AI((char*)self);
-        if (!ai || ai->unk137 || !root3D) {
+        if (!ai || ai->processLevel || !root3D) {
             self->DoDeathStuff();
             self->boolBits |= 0x800u;
             goto story_event;

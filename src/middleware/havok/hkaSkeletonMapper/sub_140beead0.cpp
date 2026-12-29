@@ -33,14 +33,14 @@ static_assert(sizeof(Struct_140beead0_data_el_2) == 0x70, "Struct_140beead0_data
 }
 
 namespace {
-// Struct_140beead0_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140beead0_tls: the part of an object this function uses; src: SHAPE (a view, passed to methods of hkLifoAllocator, field names from there)
 struct Struct_140beead0_tls {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int slabSize;  // 10
     unsigned char _pad_14[0x4];
-    char* unk18;                        // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    void* unk28;                        // 28
+    char* cur;                        // 18
+    unsigned char end[0x8];           // 20  src: SHAPE (embedded object: address only)
+    void* firstNonLifoEnd;                        // 28
 };
 static_assert(sizeof(Struct_140beead0_tls) == 0x30, "Struct_140beead0_tls layout");
 }
@@ -130,12 +130,12 @@ extern "C" void sub_140beead0(hkaSkeletonMapperData* m_mapping /* name src: FO4_
     if (numBonesB) {
         Struct_140beead0_tls* tls = (Struct_140beead0_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int allocSize = (4 * numBonesB + 0x7F) & ~0x7F;
-        char* cur = tls->unk18;
+        char* cur = tls->cur;
         char* next = cur + allocSize;
-        if (allocSize > tls->unk10 || (uintptr_t)next > *(uintptr_t*)tls->unk20) {
+        if (allocSize > tls->slabSize || (uintptr_t)next > *(uintptr_t*)tls->end) {
             mappedCount = (int*)hkLifoAllocator_allocateFromNewSlab((Lifo*)tls, allocSize);
         } else {
-            tls->unk18 = next;
+            tls->cur = next;
             mappedCount = (int*)cur;
         }
     } else {
@@ -280,12 +280,12 @@ extern "C" void sub_140beead0(hkaSkeletonMapperData* m_mapping /* name src: FO4_
     int releaseSize = (4 * savedNumBonesB + 0x7F) & ~0x7F;
     Struct_140beead0_tls* tls = (Struct_140beead0_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int alignedSize = (releaseSize + 0xF) & ~0xF;
-    if (releaseSize > tls->unk10 ||
-        (char*)mappedCount + alignedSize != tls->unk18 ||
-        tls->unk28 == mappedCount) {
+    if (releaseSize > tls->slabSize ||
+        (char*)mappedCount + alignedSize != tls->cur ||
+        tls->firstNonLifoEnd == mappedCount) {
         hkLifoAllocator_slowBlockFree(tls, mappedCount, alignedSize);
     } else {
-        *(void**)&tls->unk18 = mappedCount;
+        *(void**)&tls->cur = mappedCount;
     }
 
     if (capFlags >= 0) {

@@ -30,10 +30,10 @@ struct BSTriShape;
 struct ShadowSceneNode;
 
 namespace {
-// Struct_141539b10_renderCmd: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_141539b10_renderCmd: the part of an object this function uses; src: SHAPE (a view, passed to methods of BSRenderPass, field names from there)
 struct Struct_141539b10_renderCmd {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int passEnum;  // 18
     unsigned char _pad_1C[0x1];
     unsigned char unk1D[0x3];  // 1D  src: SHAPE (embedded object: address only)
 };
@@ -161,7 +161,7 @@ extern "C" char* sub_141539b10() {
                 g_BSGraphics_RenderLocalMap_int = newValue;
                 g_BSGraphics_RenderLocalMap_pStateCache |= 0x80u;
             }
-            BSBatchRenderer_RenderPassImmediately((BSRenderPass*)renderCmd, renderCmd->unk18, 0, 0);
+            BSBatchRenderer_RenderPassImmediately((BSRenderPass*)renderCmd, renderCmd->passEnum, 0, 0);
             BSRenderPass_ClearRenderPass((BSRenderPass*)renderCmd);
             BSBatchRenderer_EndPass();
         } else {
@@ -189,7 +189,7 @@ extern "C" char* sub_141539b10() {
                 g_BSGraphics_RenderLocalMap_int = newValue;
                 g_BSGraphics_RenderLocalMap_pStateCache |= 0x80u;
             }
-            BSBatchRenderer_RenderPassImmediately((BSRenderPass*)renderCmd, renderCmd->unk18, 0, 0);
+            BSBatchRenderer_RenderPassImmediately((BSRenderPass*)renderCmd, renderCmd->passEnum, 0, 0);
             BSRenderPass_ClearRenderPass((BSRenderPass*)renderCmd);
             BSBatchRenderer_EndPass();
         }

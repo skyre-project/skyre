@@ -91,24 +91,25 @@ struct ItemPlace_823510 {
     CombatInventoryItem* operator*() const { return (CombatInventoryItem*)*at; }
 };
 // Struct_140823510_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatEquipment at the same offsets
 struct Struct_140823510_list {
-    void* unk00;  // 00
+    void* itemArray;  // 00
     unsigned char _pad_8[0x8];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int slotMask;  // 18
     unsigned char _pad_1C[0x4];
     // the first item, or the empty place when the list has no items
     ItemPlace_823510 begin() const {
         if (unk10 == 0)
             return ItemPlace_823510{nullptr};
-        return ItemPlace_823510{(void**)unk00};
+        return ItemPlace_823510{(void**)itemArray};
     }
     // one past the last item, or the empty place when the list has no items
     ItemPlace_823510 end() const {
         if (unk10 == 0)
             return ItemPlace_823510{nullptr};
-        return ItemPlace_823510{(void**)unk00 + unk10};
+        return ItemPlace_823510{(void**)itemArray + unk10};
     }
 };
 static_assert(sizeof(Struct_140823510_list) == 0x20, "Struct_140823510_list layout");
@@ -264,7 +265,7 @@ void CombatEquipment::RemoveItems(int flagMask /* src: GUESS (medium) */) {
 CombatInventoryItem* CombatEquipment::GetItem(unsigned mask /* src: GUESS (high) */) {
     SKD_FN(140823510);
     Struct_140823510_list* list /* src: GUESS (high) */ = (Struct_140823510_list*)this;
-    if (!(list->unk18 & mask))
+    if (!(list->slotMask & mask))
         return nullptr;
     for (ItemPlace_823510 place = list->begin(); place != list->end(); ++place) {
         CombatInventoryItem* item = *place;

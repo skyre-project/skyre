@@ -16,14 +16,14 @@ static_assert(sizeof(Struct_140a0c100_unk30) == 0x30, "Struct_140a0c100_unk30 la
 }
 
 namespace {
-// Struct_140a36160_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140a36160_self: a record only this function uses, as far as it is known; src: SHAPE (used as NativeFunction3 by the code it comes from or goes to, field names from there)
 struct Struct_140a36160_self {
     char* unk00;  // 00
     unsigned char _pad_8[0x20];
-    long long unk28;                    // 28
+    long long _retType;                    // 28
     char* unk30;                        // 30
     unsigned char _pad_38[0x18];
-    long long unk50;  // 50
+    long long stub;  // 50
 };
 static_assert(sizeof(Struct_140a36160_self) == 0x58, "Struct_140a36160_self layout");
 }
@@ -87,11 +87,11 @@ NativeFunction3* NativeFunction3::Construct_TESFaction(long long funcName /* src
         BSScript_NF_util_NativeFunctionBase_ctor(thisObj /* src: GUESS (low) */, (const char*)funcName, (const char*)funcClass, 0, 3);
     } catch (...) { throw; }
     self->unk00 = vtbl_1419a48f0;
-    self->unk50 = owner;
+    self->stub = owner;
     unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium)
     unsigned savedTag = *tlsTag;  // src: GUESS (medium)
     *tlsTag = 0x14;
-    self->unk28 = 0;
+    self->_retType = 0;
     Struct_140a0c100_handle* subObj = (Struct_140a0c100_handle*)self->unk30;  // src: GUESS (low)
     subObj->unk08 = *BSScript_TypeTraits_TESFaction_QTypeInfo(&argRef, (BSScript__IVirtualMachine*)*argRef);
     {

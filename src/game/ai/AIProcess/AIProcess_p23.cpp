@@ -153,14 +153,14 @@ static_assert(sizeof(Struct_1406f9370_p10_2) == 0x368, "Struct_1406f9370_p10_2 l
 }
 
 namespace {
-// Struct_1406f9370_mem: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1406f9370_mem: the part of an object this function uses; src: SHAPE (a view, passed to methods of CachedValues, field names from there)
 struct Struct_1406f9370_mem {
-    unsigned int unk00;                 // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int cachedRadius;                 // 00
+    float cachedWidth;                        // 04
+    float cachedLength;                        // 08
+    unsigned int cachedForwardLength;                 // 0C
+    unsigned int cachedDPS;                 // 10
+    unsigned int cachedEyeLevel;                 // 14
 };
 static_assert(sizeof(Struct_1406f9370_mem) == 0x18, "Struct_1406f9370_mem layout");
 }
@@ -952,16 +952,16 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
             if (!this->high->actorsGeneratedDetectionEvent) {
                 Struct_1406f9370_mem* mem = (Struct_1406f9370_mem*)MMAlloc(0x18);
                 if (mem) {
-                    *(uint64_t*)&mem->unk04 = 0;
-                    mem->unk0C = 0;
-                    mem->unk10 = 0xFF7FFFFFu;
-                    mem->unk14 = 0;
-                    mem->unk00 = 0;
-                    mem->unk04 = NiPoint3_ZERO;
-                    mem->unk08 = g_HighProcessData_ctor_float;
-                    *(float*)&mem->unk0C = g_HighProcessData_ctor_float_2;
-                    mem->unk10 = 0xFF7FFFFFu;
-                    mem->unk14 = BSUntypedPointerHandle_16_10_hNull;
+                    *(uint64_t*)&mem->cachedWidth = 0;
+                    mem->cachedForwardLength = 0;
+                    mem->cachedDPS = 0xFF7FFFFFu;
+                    mem->cachedEyeLevel = 0;
+                    mem->cachedRadius = 0;
+                    mem->cachedWidth = NiPoint3_ZERO;
+                    mem->cachedLength = g_HighProcessData_ctor_float;
+                    *(float*)&mem->cachedForwardLength = g_HighProcessData_ctor_float_2;
+                    mem->cachedDPS = 0xFF7FFFFFu;
+                    mem->cachedEyeLevel = BSUntypedPointerHandle_16_10_hNull;
                 } else {
                     mem = nullptr;
                 }

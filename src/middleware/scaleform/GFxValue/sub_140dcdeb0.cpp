@@ -46,14 +46,15 @@ static_assert(sizeof(Struct_140dcdeb0_oldParent) == 0x18, "Struct_140dcdeb0_oldP
 
 namespace {
 // Struct_140dcdeb0_proto: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASObject at the same offsets
 struct Struct_140dcdeb0_proto {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int RefCount;  // 10
     unsigned char _pad_14[0xC];
-    void* unk20;  // 20
+    void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* pProto;  // 30
     unsigned char _pad_38[0x30];
     unsigned char unk68[0x8];           // 68  src: SHAPE (embedded object: address only)
     unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
@@ -140,22 +141,22 @@ extern "C" long long* sub_140dcdeb0(GASFunctionRef* a1, GASGlobalContext* a2) {
     if (proto) {
         Struct_140dcdeb0_oldParent* parent = (Struct_140dcdeb0_oldParent*)GASGlobalContext_GetPrototype((char*)a2, 1);
         GASObject_ctor_10ff0((Obj*)proto, (void**)&ctx);
-        proto->unk00 = vtbl_141a37768;
-        proto->unk20 = vtbl_141a377b0;
+        proto->__vftable = vtbl_141a37768;
+        proto->objectInterfaceVtable = vtbl_141a377b0;
         GString_ctor_fc9d0(&proto->unk68);
         GString_ctor_fc9d0(&proto->unk70);
-        if (proto->unk30 == 0) {
-            Struct_140dcdeb0_vtbl* vtbl = (Struct_140dcdeb0_vtbl*)proto->unk20;
+        if (proto->pProto == 0) {
+            Struct_140dcdeb0_vtbl* vtbl = (Struct_140dcdeb0_vtbl*)proto->objectInterfaceVtable;
             *(unsigned char*)&keySlot = 3;
             val.bytes[0] = 0xA;
             typedef void(__fastcall * VFunc50)(char*, CtxPair*, long long*, void*, int*);
-            (*(VFunc50*)vtbl->unk50)((char*)&proto->unk20, &ctx, ctx.ctx + 0x50, &val, &keySlot);
+            (*(VFunc50*)vtbl->unk50)((char*)&proto->objectInterfaceVtable, &ctx, ctx.ctx + 0x50, &val, &keySlot);
             GASValue_dtor((char*)&val);
         }
         if (parent) {
             parent->unk10 = (parent->unk10 + 1) & 0x8FFFFFFFu;
         }
-        Struct_140dcdeb0_oldParent_2* oldParent = (Struct_140dcdeb0_oldParent_2*)proto->unk30;
+        Struct_140dcdeb0_oldParent_2* oldParent = (Struct_140dcdeb0_oldParent_2*)proto->pProto;
         if (oldParent) {
             unsigned int rc = oldParent->unk10;
             if ((rc & 0x3FFFFFFu) != 0) {
@@ -163,7 +164,7 @@ extern "C" long long* sub_140dcdeb0(GASFunctionRef* a1, GASGlobalContext* a2) {
                 GRefCountBaseGC_323_ReleaseInternal((char*)oldParent);
             }
         }
-        proto->unk30 = parent;
+        proto->pProto = parent;
         proto->unk90 = 0;
         proto->unk80 = 0;
         proto->unk88 = 0;
@@ -171,16 +172,16 @@ extern "C" long long* sub_140dcdeb0(GASFunctionRef* a1, GASGlobalContext* a2) {
         proto->unk98 = 0;
         proto->unkA0 = 0;
         proto->unkB0 = 0;
-        proto->unk00 = vtbl_141a37858;
-        proto->unk20 = vtbl_141a378a0;
+        proto->__vftable = vtbl_141a37858;
+        proto->objectInterfaceVtable = vtbl_141a378a0;
         proto->unk78 = vtbl_141a37948;
         GASObject_SetConstMemberRaw((char*)&proto->unk78, (char*)proto, (long long**)&ctx, a1);
         *(unsigned char*)&objSlot = 1;
-        proto->unk00 = vtbl_141a37950;
-        proto->unk20 = vtbl_141a37998;
+        proto->__vftable = vtbl_141a37950;
+        proto->objectInterfaceVtable = vtbl_141a37998;
         proto->unk78 = vtbl_141a37a40;
         GASPrototypeBase_InitFunctionMembers((unsigned long long)&proto->unk78, (long long)proto, (long long*)&ctx, DAT_141a376c0, (unsigned long long)&objSlot);
-        proto->unk10 = (proto->unk10 + 1) & 0x8FFFFFFFu;
+        proto->RefCount = (proto->RefCount + 1) & 0x8FFFFFFFu;
     } else {
         proto = 0;
     }
@@ -215,9 +216,9 @@ extern "C" long long* sub_140dcdeb0(GASFunctionRef* a1, GASGlobalContext* a2) {
     GASValue_dtor((char*)&val);
 
     if (proto) {
-        unsigned int rc = proto->unk10;
+        unsigned int rc = proto->RefCount;
         if ((rc & 0x3FFFFFFu) != 0) {
-            proto->unk10 = rc - 1;
+            proto->RefCount = rc - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)proto);
         }
     }

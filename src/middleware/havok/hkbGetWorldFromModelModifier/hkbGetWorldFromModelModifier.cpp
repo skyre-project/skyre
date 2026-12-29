@@ -20,11 +20,11 @@ struct Struct_140b107e0_p2_2 {
 static_assert(sizeof(Struct_140b107e0_p2_2) == 0x18, "Struct_140b107e0_p2_2 layout");
 }
 namespace {
-// Struct_140b107e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140b107e0_a1: a record only this function uses, as far as it is known; src: SHAPE (used as hkbGetWorldFromModelModifier by the code it comes from or goes to, field names from there)
 struct Struct_140b107e0_a1 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+    unsigned char translationOut[0x10];          // 50  src: SHAPE (embedded object: address only)
+    unsigned char rotationOut[0x8];           // 60  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140b107e0_a1) == 0x68, "Struct_140b107e0_a1 layout");
 }
@@ -55,8 +55,8 @@ void hkbGetWorldFromModelModifier::modify_140b107e0(void* context, void* output_
     Struct_140b107e0_a3* output = (Struct_140b107e0_a3*)output__p;
     (void)context;
     Struct_140b107e0_p1_2* p1 = (Struct_140b107e0_p1_2*)output->unk00;
-    (*(__m128*)&self->unk50) = *(__m128*)(p1->unk14 + (char*)p1);
+    (*(__m128*)&self->translationOut) = *(__m128*)(p1->unk14 + (char*)p1);
     _ReadWriteBarrier();
     Struct_140b107e0_p2* p2 = (Struct_140b107e0_p2*)output->unk00;
-    *(__m128*)&self->unk60 = *(__m128*)((int16_t)p2->unk14 + (char*)((Struct_140b107e0_p2_2*)p2)->unk10);
+    *(__m128*)&self->rotationOut = *(__m128*)((int16_t)p2->unk14 + (char*)((Struct_140b107e0_p2_2*)p2)->unk10);
 }

@@ -75,13 +75,14 @@ static_assert(sizeof(Struct_14024b180_cursor) == 0x10, "Struct_14024b180_cursor 
 }
 namespace {
 // Struct_14024b180_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of RagDollData at the same offsets
 struct Struct_14024b180_out {
     unsigned char boneCount;  // 00  // src: FO4_PDB (confidence: medium) (RagDollData::iBoneCount)
     unsigned char _pad_1[0x7];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    void* boneArray;                        // 08
+    unsigned int bip01Rot;                 // 10
+    unsigned int bip01RotY;                 // 14
+    unsigned int bip01RotZ;                 // 18
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14024b180_out) == 0x20, "Struct_14024b180_out layout");
@@ -96,13 +97,14 @@ inline unsigned int e29b_bswap32(unsigned int v) {
 }
 namespace {
 // Struct_14024b340_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of RagDollData at the same offsets
 struct Struct_14024b340_src {
-    unsigned char unk00;  // 00
+    unsigned char boneCount;  // 00
     unsigned char _pad_1[0x7];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    void* boneArray;                        // 08
+    unsigned int bip01Rot;                 // 10
+    unsigned int bip01RotY;                 // 14
+    unsigned int bip01RotZ;                 // 18
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14024b340_src) == 0x20, "Struct_14024b340_src layout");
@@ -559,14 +561,14 @@ unsigned long long RagDollData::Load(TESFile* apFile /* name src: FO4_PDB */) {
                     slotCount = slotCount - 1;
                 } while (slotCount != 0);
             }
-            out->unk08 = recordArray;
+            out->boneArray = recordArray;
             TESFile_ReadData(apFile, recordArray, chunkSize64);
             // byte-swap each record's fields when the file is big-endian
             if (*(char*)&apFile->isBigEndian != 0 && (slotCount = 0, out->boneCount != 0)) {
                 unsigned int nextIndex;  // src: GUESS (low)
                 do {
                     nextIndex = (unsigned int)slotCount + 1;
-                    char* record = (char*)((Struct_14024b180_unk08_el*)out->unk08)[slotCount].unk00;  // src: GUESS (high)
+                    char* record = (char*)((Struct_14024b180_unk08_el*)out->boneArray)[slotCount].unk00;  // src: GUESS (high)
                     for (int fieldOffset = 4; fieldOffset <= 0x18; fieldOffset += 4) {  // src: GUESS (high)
                         *(unsigned int*)(record + fieldOffset) = e29b_bswap32(*(unsigned int*)(record + fieldOffset));
                     }
@@ -582,11 +584,11 @@ unsigned long long RagDollData::Load(TESFile* apFile /* name src: FO4_PDB */) {
     if (tag != 0x42475258) {
         return result;
     }
-    apFile->ReadData(&out->unk10, 0xc);
+    apFile->ReadData(&out->bip01Rot, 0xc);
     if (*(char*)&apFile->isBigEndian != 0) {
-        out->unk10 = e29b_bswap32(out->unk10);
-        out->unk14 = e29b_bswap32(out->unk14);
-        out->unk18 = e29b_bswap32(out->unk18);
+        out->bip01Rot = e29b_bswap32(out->bip01Rot);
+        out->bip01RotY = e29b_bswap32(out->bip01RotY);
+        out->bip01RotZ = e29b_bswap32(out->bip01RotZ);
     }
     return 1;
 }
@@ -597,14 +599,14 @@ void RagDollData::Copy(Struct_14024b340* src /* src: GUESS (medium) */) {
     SKD_FN(14024b340);
     Struct_14024b340_src* dst /* src: GUESS (medium) */ = (Struct_14024b340_src*)this;
     if (!src) return;
-    FreeMem(dst->unk08);
-    dst->unk00 = src->unk00;
-    dst->unk10 = src->unk10;
-    dst->unk14 = src->unk14;
-    dst->unk18 = src->unk18;
-    Rec28* mem = new Rec28[dst->unk00];  // src: GUESS (medium)
-    dst->unk08 = mem;
-    memcpy(mem, src->unk08, (unsigned long long)dst->unk00 * 0x1c);
+    FreeMem(dst->boneArray);
+    dst->boneCount = src->unk00;
+    dst->bip01Rot = src->unk10;
+    dst->bip01RotY = src->unk14;
+    dst->bip01RotZ = src->unk18;
+    Rec28* mem = new Rec28[dst->boneCount];  // src: GUESS (medium)
+    dst->boneArray = mem;
+    memcpy(mem, src->unk08, (unsigned long long)dst->boneCount * 0x1c);
 }
 
 // sub_14024b470  name: RagDollData::Compare  // src: FO4_PDB (order: between 14024b180 and 14024c2d0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 92, here 91)

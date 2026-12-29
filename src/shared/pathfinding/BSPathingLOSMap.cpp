@@ -156,6 +156,7 @@ static_assert(sizeof(Struct_141202e40_bucketNode) == 0x10, "Struct_141202e40_buc
 }
 namespace {
 // Struct_141202e40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSPathingLOSMap at the same offsets
 struct Struct_141202e40_self {
     unsigned char _pad_0[0xC];
     unsigned int unk0C;                 // 0C
@@ -164,9 +165,9 @@ struct Struct_141202e40_self {
     unsigned char _pad_20[0x8];
     void* unk28;                        // 28
     unsigned char _pad_30[0x8];
-    void* unk38;                        // 38
+    void* navMeshesBuffer;                        // 38
     unsigned char _pad_40[0x8];
-    unsigned int unk48;                 // 48
+    unsigned int navMeshesSize;                 // 48
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_141202e40_self) == 0x50, "Struct_141202e40_self layout");
@@ -328,9 +329,9 @@ char BSPathingLOSMap::GetNavMeshAndTriangleForIndex(unsigned position /* src: GU
   unsigned short accumLength = 0;  // src: GUESS (low)
   unsigned childIndex = 0;  // src: GUESS (low)
   unsigned childHash;  // src: GUESS (low)
-  if (self->unk48 == 0) return 0;
+  if (self->navMeshesSize == 0) return 0;
   for (;;) {
-    char* childNode = ((char**)self->unk38)[(unsigned long long)childIndex];  // src: GUESS (medium)
+    char* childNode = ((char**)self->navMeshesBuffer)[(unsigned long long)childIndex];  // src: GUESS (medium)
     unsigned childKey = (*(int (**)(void*))(*(char**)childNode + 8))(childNode);  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&childHash, childKey);
     char* hashTable = (char*)self->unk28;  // src: GUESS (medium)
@@ -345,12 +346,12 @@ char BSPathingLOSMap::GetNavMeshAndTriangleForIndex(unsigned position /* src: GU
     if (bucketNode->unk04 <= position) {
       ++childIndex;
       accumLength = bucketNode->unk04;
-      if (childIndex < self->unk48) continue;
+      if (childIndex < self->navMeshesSize) continue;
     }
     break;
   }
   *outRemainder = position - accumLength;
-  Struct_141202e40_newRef* newRef = (Struct_141202e40_newRef*)((char**)self->unk38)[(unsigned long long)(childIndex - 1)];  // src: GUESS (medium)
+  Struct_141202e40_newRef* newRef = (Struct_141202e40_newRef*)((char**)self->navMeshesBuffer)[(unsigned long long)(childIndex - 1)];  // src: GUESS (medium)
   Struct_141202e40_oldRef* oldRef = (Struct_141202e40_oldRef*)outRef->ptr;  // src: GUESS (medium)
   if ((char*)newRef != (char*)oldRef) {
     // Take a reference on the new object before releasing the old one.

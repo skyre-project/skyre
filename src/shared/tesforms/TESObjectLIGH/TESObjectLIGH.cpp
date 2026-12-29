@@ -318,6 +318,7 @@ static_assert(sizeof(Struct_140273a80_self_2) == 0xF8, "Struct_140273a80_self_2 
 }
 namespace {
 // Struct_140273a80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of TESObjectLIGH at the same offsets
 struct Struct_140273a80_self {
     unsigned char _pad_0[0xE0];
     unsigned long long unkE0;           // E0
@@ -325,11 +326,11 @@ struct Struct_140273a80_self {
     unsigned long long unkF0;           // F0
     unsigned long long unkF8;           // F8
     unsigned long long unk100;          // 100
-    unsigned int unk108;                // 108
+    unsigned int fade;                // 108
     unsigned char _pad_10C[0x4];
-    unsigned long long unk110;  // 110
+    unsigned long long sound;  // 110
     unsigned char _pad_118[0x10];
-    unsigned long long unk128;  // 128
+    unsigned long long lensFlare;  // 128
 };
 static_assert(sizeof(Struct_140273a80_self) == 0x130, "Struct_140273a80_self layout");
 }
@@ -944,7 +945,7 @@ TESObjectLIGH* TESObjectLIGH::DeletingDtor(unsigned int flags /* src: GUESS (hig
 uint64_t TESObjectLIGH::InitializeData_140273a80() {
     SKD_FN(140273a80);
     Struct_140273a80_self* self /* src: GUESS (high) */ = (Struct_140273a80_self*)this;
-    self->unk110 = 0;
+    self->sound = 0;
     self->unkE0 = 0;
     self->unkE8 = 0;
     self->unkF0 = 0;
@@ -952,9 +953,9 @@ uint64_t TESObjectLIGH::InitializeData_140273a80() {
     self->unk100 = 0;
     _ReadWriteBarrier();
     *(uint32_t*)&self->unkF8 = 0x3A83126Fu;
-    self->unk108 = 0x3F800000u;
+    self->fade = 0x3F800000u;
     ((Struct_140273a80_self_2*)self)->unkF4 = 0x42B40000u;
-    self->unk128 = 0;
+    self->lensFlare = 0;
     return 0;
 }
 

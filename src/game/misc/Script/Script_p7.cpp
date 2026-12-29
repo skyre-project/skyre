@@ -770,13 +770,13 @@ extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420e66f8[];
 extern "C" void* DAT_143252a30;
 namespace {
-// Struct_1403782e0_proc: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1403782e0_proc: the part of an object this function uses; src: SHAPE (a view, passed to methods of BSFaceGenNiNode, field names from there)
 struct Struct_1403782e0_proc {
     unsigned char _pad_0[0x30];
     long long unk30;  // 30
     unsigned char _pad_38[0x124];
-    unsigned int unk15C;                // 15C
-    unsigned short unk160;              // 160
+    unsigned int refHandle;                // 15C
+    unsigned short flags_160;              // 160
     unsigned char _pad_162[0x6];
 };
 static_assert(sizeof(Struct_1403782e0_proc) == 0x168, "Struct_1403782e0_proc layout");
@@ -2608,8 +2608,8 @@ char Script::ModifyFaceGen(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB *
             } else {
                 v = BSUntypedPointerHandle_16_10_hNull;
             }
-            proc->unk15C = v;
-            proc->unk160 &= 0xFF7E;
+            proc->refHandle = v;
+            proc->flags_160 &= 0xFF7E;
         } else if (idx == 0) {
             TESNPC* cell = (TESNPC*)apRefObject->data.objectReference;  // src: GUESS (medium) - cell from refr field
             AIProcess* refProcess = apRefObject->currentProcess;  // src: GUESS (low) - linked object at 0xf8
@@ -2638,8 +2638,8 @@ char Script::ModifyFaceGen(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB *
             Struct_1403782e0_proc* proc = (Struct_1403782e0_proc*)apRefObject->GetFaceNode();  // src: GUESS (medium) - proc object from refr vfunc
             unsigned int out;  // src: GUESS (medium) - out param of sub_140687400
             unsigned int* res = ((Actor*)apRefObject)->GetActorHandle(&out);  // src: GUESS (medium) - result pointer
-            proc->unk15C = *res;
-            proc->unk160 |= 0x0081;
+            proc->refHandle = *res;
+            proc->flags_160 |= 0x0081;
         }
     } else if (!_stricmp(input, "swap")) {
         char* proc = (char*)apRefObject->GetFaceNode();  // src: GUESS (medium) - proc object from refr vfunc

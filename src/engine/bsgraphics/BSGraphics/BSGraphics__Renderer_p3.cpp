@@ -100,10 +100,10 @@ struct Struct_14100ad40_slot_2 {
 static_assert(sizeof(Struct_14100ad40_slot_2) == 0x2778, "Struct_14100ad40_slot_2 layout");
 }
 namespace {
-// Struct_14100ad40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14100ad40_self: a record only this function uses, as far as it is known; src: SHAPE (used as BSGraphics::Renderer by the code it comes from or goes to, field names from there)
 struct Struct_14100ad40_self {
     unsigned char _pad_0[0x48];
-    char* unk48;  // 48
+    char* device;  // 48
 };
 static_assert(sizeof(Struct_14100ad40_self) == 0x50, "Struct_14100ad40_self layout");
 }
@@ -316,7 +316,7 @@ long long BSGraphics__Renderer::Begin(unsigned int slot /* src: GUESS (medium) *
 long long BSGraphics__Renderer::CreateCubeMapRenderTargetSlot(unsigned int index /* src: GUESS (medium) */, long long a3, unsigned int* params /* src: GUESS (medium) */) {
     SKD_FN(14100ad40);
     Struct_14100ad40_self* self /* src: GUESS (high) */ = (Struct_14100ad40_self*)this;
-    char* manager = self->unk48;  // src: GUESS (medium)
+    char* manager = self->device;  // src: GUESS (medium)
     RecA texDesc;
     texDesc.x0 = params[0];
     texDesc.x1 = params[1];

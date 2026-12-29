@@ -78,11 +78,11 @@ struct Struct_141098fa0_data {
 }
 
 namespace {
-// Struct_141097260_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141097260_self: a record only this function uses, as far as it is known; src: SHAPE (used as bhkCharProxyController by the code it comes from or goes to, field names from there)
 struct Struct_141097260_self {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x330];         // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk340[0x20];         // 340  src: SHAPE (embedded object: address only)
+    unsigned char proxy[0x20];         // 340  src: SHAPE (embedded object: address only)
     unsigned char unk360[0x8];          // 360  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141097260_self) == 0x368, "Struct_141097260_self layout");
@@ -279,6 +279,7 @@ static_assert(sizeof(Struct_141098800_self) == 0x598, "Struct_141098800_self lay
 
 namespace {
 // Struct_141098e90_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of bhkCharProxyController at the same offsets
 struct Struct_141098e90_a1 {
     unsigned char _pad_0[0x1A0];
     unsigned char unk1A0[0x78];         // 1A0
@@ -286,7 +287,7 @@ struct Struct_141098e90_a1 {
     unsigned char _pad_21C[0x114];
     Struct_141098e90_unk330* unk330;  // 330
     unsigned char _pad_338[0x8];
-    void* unk340;  // 340
+    void* proxy;  // 340
     unsigned char _pad_348[0x8];
     unsigned char unk350[0x1];  // 350 only its address is used: extent unknown
     unsigned char _pad_351[0x7];
@@ -502,7 +503,7 @@ bhkCharProxyController* bhkCharProxyController::Construct_141097260(bhkCharProxy
     bhkCharacterController_ctor(&self->unk10, ctorArg);
     self_->unk00 = bhkCharProxyController_vftable;
     self_->unk10 = bhkCharProxyController_vftable_bhkCharacterController;
-    bhkRefObject* blk = (bhkRefObject*)&self->unk340;
+    bhkRefObject* blk = (bhkRefObject*)&self->proxy;
     blk->Construct();
     self_->unk358 = 0;
     self_->unk340 = bhkCharacterProxy_vftable;
@@ -985,7 +986,7 @@ void bhkCharProxyController::CheckSupportImpl() {
     SKD_FN(141098e90);
     Struct_141098e90_a1* controller = (Struct_141098e90_a1*)this;
     controller->unk218 &= ~0x400u;
-    ahkpCharacterProxy* unk340 = (ahkpCharacterProxy*)controller->unk340;
+    ahkpCharacterProxy* unk340 = (ahkpCharacterProxy*)controller->proxy;
     if (unk340) {
         ahkpWorld* proxyWorld = (ahkpWorld*)(char*)((bhkSerializable*)&controller->unk330)->GetWorld1();
         ahkpWorld* copy = 0;

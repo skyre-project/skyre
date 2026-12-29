@@ -25,13 +25,14 @@ struct Opaque_140d9d5b0_ctx;
 struct Opaque_140d9d5b0_rawBlock;
 namespace {
 // Struct_140d9d5b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxTextClipboard at the same offsets
 struct Struct_140d9d5b0_self {
     Struct_140d9d5b0_unk00* unk00;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* PlainText;                        // 18
+    void* PlainText_Length;                        // 20
     unsigned char _pad_28[0x10];
-    void* unk38;  // 38
+    void* pStyledText;  // 38
 };
 static_assert(sizeof(Struct_140d9d5b0_self) == 0x40, "Struct_140d9d5b0_self layout");
 }
@@ -52,17 +53,17 @@ long long GFxTextClipboard::RebuildCachedHandle(void* ctx__p, void* a3__p, void*
     Opaque_140d9d5b0_ctx* ctx /* src: GUESS (low) */ = (Opaque_140d9d5b0_ctx*)ctx__p;
     Opaque_140d9d5b0_a3* text /* src: GUESS (low) */ = (Opaque_140d9d5b0_a3*)a3__p;
     BSTask* handle = 0;  // src: GUESS (medium) new handle stored at +0x38
-    void* oldHandle = self->unk38;  // src: GUESS (medium) previous handle at +0x38
+    void* oldHandle = self->pStyledText;  // src: GUESS (medium) previous handle at +0x38
     if (oldHandle) {
         GRefCountNTSImpl_Release(oldHandle);
     }
-    self->unk38 = 0;
-    GFxWStringBuffer_SetString_2e800(&self->unk18, ctx, text);
+    self->pStyledText = 0;
+    GFxWStringBuffer_SetString_2e800(&self->PlainText, ctx, text);
     void* fallback = str_Empty_15;  // src: GUESS (low) default used when +0x18 is empty
-    if (self->unk18)
-        fallback = self->unk18;
-    (*(void (**)(void*, void*, void*))(self->unk00)->unk08)(self, fallback, self->unk20);
-    void* curHandle = self->unk38;  // src: GUESS (medium) handle re-read after the virtual call
+    if (self->PlainText)
+        fallback = self->PlainText;
+    (*(void (**)(void*, void*, void*))(self->unk00)->unk08)(self, fallback, self->PlainText_Length);
+    void* curHandle = self->pStyledText;  // src: GUESS (medium) handle re-read after the virtual call
     if (curHandle)
         GRefCountNTSImpl_Release(curHandle);
     GMemoryHeap* factory = (GMemoryHeap*)*(char**)GMemory_pGlobalHeap;  // src: GUESS (low) global manager object
@@ -73,7 +74,7 @@ long long GFxTextClipboard::RebuildCachedHandle(void* ctx__p, void* a3__p, void*
     Opaque_140d9d5b0_rawBlock* rawBlock = (Opaque_140d9d5b0_rawBlock*)((void* (*)(void*, unsigned int, int))factory->vtbl->Alloc_A)(factory, 0x48, 0);  // src: GUESS (low) second allocation
     if (rawBlock)
         handle = (BSTask*)GFxStyledText_ctor_3b120((void**)rawBlock, (char*)cachedObj);
-    self->unk38 = handle;
+    self->pStyledText = handle;
     long long dispatchResult = Scaleform_Render_Text_StyledText_CopyStyledText(target, handle, 0, -1LL);  // src: GUESS (medium) result of dispatch
     if (cachedObj)
         GRefCountNTSImpl_Release(cachedObj);

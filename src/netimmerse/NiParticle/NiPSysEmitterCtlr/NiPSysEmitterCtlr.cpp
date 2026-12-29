@@ -45,15 +45,15 @@ struct Struct_140f9aaf0_unk20_el {
 }
 
 namespace {
-// Struct_140f9aaf0_s: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140f9aaf0_s: the part of an object this function uses; src: SHAPE (a view, passed to methods of NiBlendInterpolator, field names from there)
 struct Struct_140f9aaf0_s {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;                // 1A
-    unsigned char unk1B;                // 1B
+    unsigned char interpCount;                // 1A
+    unsigned char singleIdx;                // 1B
     unsigned char _pad_1C[0x4];
-    char* unk20;  // 20
+    char* interpArray;  // 20
     unsigned char _pad_28[0xC];
-    float unk34;  // 34
+    float singleTime;  // 34
 };
 static_assert(sizeof(Struct_140f9aaf0_s) == 0x38, "Struct_140f9aaf0_s layout");
 }
@@ -513,10 +513,10 @@ void NiPSysEmitterCtlr::Update(float* time) {
             NiBlendInterpolator_ComputeNormalizedWeights((char*)s);
             unsigned char k = NiBlendInterpolator_GetHighestWeightedIndex((char*)s);  // src: GUESS (low)
             if (k != NOKEY) {
-                if (s->unk1A == 1 && k == s->unk1B)
-                    srcT = s->unk34;
+                if (s->interpCount == 1 && k == s->singleIdx)
+                    srcT = s->singleTime;
                 else
-                    srcT = ((Struct_140f9aaf0_unk20_el_2*)s->unk20)[(unsigned long long)k].unk18;
+                    srcT = ((Struct_140f9aaf0_unk20_el_2*)s->interpArray)[(unsigned long long)k].unk18;
             }
         }
     }
@@ -547,10 +547,10 @@ void NiPSysEmitterCtlr::Update(float* time) {
             NiBlendInterpolator_ComputeNormalizedWeights((char*)s);
             unsigned char k = NiBlendInterpolator_GetHighestWeightedIndex((char*)s);
             if (k != NOKEY) {
-                if (s->unk1A == 1 && k == s->unk1B)
-                    dstT = s->unk34;
+                if (s->interpCount == 1 && k == s->singleIdx)
+                    dstT = s->singleTime;
                 else
-                    dstT = ((Struct_140f9aaf0_unk20_el_2*)s->unk20)[(unsigned long long)k].unk18;
+                    dstT = ((Struct_140f9aaf0_unk20_el_2*)s->interpArray)[(unsigned long long)k].unk18;
             }
         }
     }

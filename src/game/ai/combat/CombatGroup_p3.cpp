@@ -169,9 +169,10 @@ static_assert(sizeof(Struct_14081f240_unk138_el) == 0xC, "Struct_14081f240_unk13
 }
 namespace {
 // Struct_14081f240_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatGroup at the same offsets
 struct Struct_14081f240_self {
     unsigned char _pad_0[0x138];
-    Struct_14081f240_unk138_el* unk138;  // 138
+    Struct_14081f240_unk138_el* searchTeleportDoors;  // 138
     unsigned char _pad_140[0x8];
     unsigned int unk148;  // 148
     unsigned char _pad_14C[0x4];
@@ -417,7 +418,7 @@ Struct_14081f450* CombatGroup::GetCombatSearchDoor(TESObjectREFR* ref /* src: GU
     SKD_FN(14081f240);
     Struct_14081f240_self* self = (Struct_14081f240_self*)this;
     for (u32 idx = 0; idx < (u32)self->unk148; ++idx) {  // src: GUESS (medium)
-        Struct_14081f240_unk138_el* entries = self->unk138;
+        Struct_14081f240_unk138_el* entries = self->searchTeleportDoors;
         Struct_14081f240_record* record = (Struct_14081f240_record*)entries[idx].unk00;  // src: GUESS (medium)
         HandleGuard_14081f240 handleA(record);  // src: GUESS (medium)
         HandleGuard_14081f240 handleB(&record->unk04);  // src: GUESS (medium)

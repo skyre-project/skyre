@@ -11,9 +11,9 @@ extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();
 extern "C" void BSAudioManager_CategoryFade(BSAudioManager*, void*, unsigned short, int);
 extern "C" void BSAudioManager_ComposeMessage_cd150(BSAudioManager*, int, int, int, void*);
 namespace {
-// Struct_140cd4b00_objSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140cd4b00_objSlot: a record only this function uses, as far as it is known; src: SHAPE (used as BSSoundCategoryHandle by the code it comes from or goes to, field names from there)
 struct Struct_140cd4b00_objSlot {
-    void* unk00;  // 00
+    void* category;  // 00
 };
 static_assert(sizeof(Struct_140cd4b00_objSlot) == 0x8, "Struct_140cd4b00_objSlot layout");
 }
@@ -56,11 +56,11 @@ void BSSoundCategoryHandle::UnPause(unsigned short id /* src: GUESS (low) */) {
 void BSSoundCategoryHandle::SetFrequency(float frequency) {
     SKD_FN(140cd4b00);
     Struct_140cd4b00_objSlot* objSlot /* src: GUESS (medium) */ = (Struct_140cd4b00_objSlot*)this;
-    BSISoundCategory* obj = (BSISoundCategory*)objSlot->unk00;  // src: GUESS (medium)
+    BSISoundCategory* obj = (BSISoundCategory*)objSlot->category;  // src: GUESS (medium)
     if (obj) {
         ((void (*)(void*, float))(*(BSISoundCategory_vtbl**)obj)->SetCategoryFrequency)(obj, frequency);
         // slot is re-read after the first virtual call, which may have changed it
-        BSISoundCategory* objAgain = (BSISoundCategory*)objSlot->unk00;  // src: GUESS (medium)
+        BSISoundCategory* objAgain = (BSISoundCategory*)objSlot->category;  // src: GUESS (medium)
         int scaledValue = objAgain->GetCategoryFrequency() * 1000.0f;  // src: GUESS (low)
         BSAudioManager* audioManager = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (high)
         BSAudioManager_ComposeMessage_cd150(audioManager, 0x33, 0xE, scaledValue, objAgain);

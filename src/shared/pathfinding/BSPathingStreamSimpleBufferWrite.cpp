@@ -35,31 +35,31 @@ static_assert(offsetof(Struct_1411eb910_buffer, writePos) == 0x10, "writePos off
 static_assert(offsetof(Struct_1411eb910_buffer, bufferSize) == 0x18, "bufferSize offset");
 }
 namespace {
-// Struct_1411eb940_stream: the fields this function uses of the simple buffer stream (unk<offset>), size is the known prefix; src: SHAPE (a view, class not known)
+// Struct_1411eb940_stream: the fields this function uses of the simple buffer stream (unk<offset>), size is the known prefix; src: SHAPE (a view, used as BSPathingStreamSimpleBufferWrite by the code it comes from or goes to, field names from there)
 struct Struct_1411eb940_stream {
     void* unk00;                        // 00  vtable
-    unsigned char* unk08;               // 08  start of the buffer
-    unsigned char* unk10;               // 10  write cursor
-    unsigned int unk18;                 // 18  buffer size in bytes
+    unsigned char* buffer;               // 08  start of the buffer
+    unsigned char* pointer;               // 10  write cursor
+    unsigned int bufferSize;                 // 18  buffer size in bytes
 };
-static_assert(offsetof(Struct_1411eb940_stream, unk08) == 0x08, "Struct_1411eb940_stream::unk08 offset");
-static_assert(offsetof(Struct_1411eb940_stream, unk10) == 0x10, "Struct_1411eb940_stream::unk10 offset");
-static_assert(offsetof(Struct_1411eb940_stream, unk18) == 0x18, "Struct_1411eb940_stream::unk18 offset");
+static_assert(offsetof(Struct_1411eb940_stream, buffer) == 0x08, "Struct_1411eb940_stream::unk08 offset");
+static_assert(offsetof(Struct_1411eb940_stream, pointer) == 0x10, "Struct_1411eb940_stream::unk10 offset");
+static_assert(offsetof(Struct_1411eb940_stream, bufferSize) == 0x18, "Struct_1411eb940_stream::unk18 offset");
 }
 // sub_1411eb9a0: appends one 16-bit value to a simple write buffer if two more bytes fit before the end; returns whether it was written.
 namespace {
-// Struct_1411eb9d0_buffer: the write-buffer fields this function uses; src: SHAPE (a view of the stream object, class not known)
+// Struct_1411eb9d0_buffer: the write-buffer fields this function uses; src: SHAPE (a view of the stream object, used as BSPathingStreamSimpleBufferWrite by the code it comes from or goes to, field names from there)
 struct Struct_1411eb9d0_buffer {
     unsigned char _pad_0[0x8];
-    unsigned char* unk08;               // 08  start of the buffer
-    int* unk10;                         // 10  next write position
-    unsigned int unk18;                 // 18  size of the buffer in bytes
+    unsigned char* buffer;               // 08  start of the buffer
+    int* pointer;                         // 10  next write position
+    unsigned int bufferSize;                 // 18  size of the buffer in bytes
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1411eb9d0_buffer) == 0x20, "Struct_1411eb9d0_buffer layout");
-static_assert(offsetof(Struct_1411eb9d0_buffer, unk08) == 0x08, "unk08");
-static_assert(offsetof(Struct_1411eb9d0_buffer, unk10) == 0x10, "unk10");
-static_assert(offsetof(Struct_1411eb9d0_buffer, unk18) == 0x18, "unk18");
+static_assert(offsetof(Struct_1411eb9d0_buffer, buffer) == 0x08, "unk08");
+static_assert(offsetof(Struct_1411eb9d0_buffer, pointer) == 0x10, "unk10");
+static_assert(offsetof(Struct_1411eb9d0_buffer, bufferSize) == 0x18, "unk18");
 }
 // Opaque_1411eba00_limit: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411eba00_limit;
@@ -159,11 +159,11 @@ bool BSPathingStreamSimpleBufferWrite::DoWrite_1411eb940(char value /* src: GUES
     SKD_FN(1411eb940);
     Struct_1411eb940_stream* self /* src: GUESS (high) */ = (Struct_1411eb940_stream*)this;
     // The last byte of the buffer; computed in 64 bits as the original does.
-    const std::uintptr_t lastByte = (std::uintptr_t)self->unk08 + (std::uint64_t)self->unk18 - 1;
-    const bool hasRoom = (std::uintptr_t)self->unk10 <= lastByte;
+    const std::uintptr_t lastByte = (std::uintptr_t)self->buffer + (std::uint64_t)self->bufferSize - 1;
+    const bool hasRoom = (std::uintptr_t)self->pointer <= lastByte;
     if (hasRoom) {
-        *self->unk10 = (unsigned char)value;
-        ++self->unk10;
+        *self->pointer = (unsigned char)value;
+        ++self->pointer;
     }
     return hasRoom;
 }
@@ -189,11 +189,11 @@ bool BSPathingStreamSimpleBufferWrite::DoWrite_1411eb9d0(int value /* src: GUESS
     SKD_FN(1411eb9d0);
     Struct_1411eb9d0_buffer* buffer /* src: GUESS (high) */ = (Struct_1411eb9d0_buffer*)this;
     // The last 4-byte slot that still fits; the comparison is unsigned.
-    const uintptr_t lastSlot = (uintptr_t)buffer->unk08 + (uintptr_t)buffer->unk18 - 4;
-    const bool hasRoom = (uintptr_t)buffer->unk10 <= lastSlot;
+    const uintptr_t lastSlot = (uintptr_t)buffer->buffer + (uintptr_t)buffer->bufferSize - 4;
+    const bool hasRoom = (uintptr_t)buffer->pointer <= lastSlot;
     if (hasRoom) {
-        *buffer->unk10 = value;
-        buffer->unk10 += 1;
+        *buffer->pointer = value;
+        buffer->pointer += 1;
     }
     return hasRoom;
 }

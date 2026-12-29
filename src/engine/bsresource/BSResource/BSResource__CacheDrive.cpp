@@ -82,11 +82,12 @@ static_assert(sizeof(Struct_140ed7f90_source) == 0x8, "Struct_140ed7f90_source l
 }
 namespace {
 // Struct_140ed7f90_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSResource::CacheDrive at the same offsets
 struct Struct_140ed7f90_owner {
     unsigned char _pad_0[0x10];
     void* impl;  // 10  // src: FO4_PDB (confidence: high) (BSResource::CacheDrive::spImpl)
     unsigned char _pad_18[0x15];
-    unsigned char unk2D;  // 2D
+    unsigned char available;  // 2D
     unsigned char _pad_2E[0x2];
 };
 static_assert(sizeof(Struct_140ed7f90_owner) == 0x30, "Struct_140ed7f90_owner layout");
@@ -295,7 +296,7 @@ unsigned long long BSResource__CacheDrive::RegisterTask(void* source__p, int mod
     Struct_140ed7f90_curDrive* curDrive = (Struct_140ed7f90_curDrive*)owner->impl;  // src: GUESS (medium)
     if (curDrive)
         WaitForSingleObject(*(HANDLE*)&curDrive->exitSema, 0xFFFFFFFF);
-    if (owner->unk2D) {
+    if (owner->available) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         BSResource__CacheDrive__Impl* impl = (BSResource__CacheDrive__Impl*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x98, 0, 0);  // src: GUESS (medium)
@@ -344,7 +345,7 @@ unsigned long long BSResource__CacheDrive::RegisterTask(void* source__p, int mod
             (*(void (**)(char*, unsigned int, char*))(*(char**)obj + 8))(obj, pending, (char*)&drive->unk78);
         }
     }
-    return owner->unk2D;
+    return owner->available;
 }
 
 // sub_140ed82a0  name: BSResource::CacheDrive::Exit  // src: FO4_PDB (BSResource::CacheDrive::Exit, Diaphora partial match (Same rare MD Index, ratio 0.916), agrees with candidate rank 1)

@@ -25,18 +25,18 @@ struct Struct_1402a2940_entry {
 }
 
 namespace {
-// Struct_1402a1d90_taskMem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1402a1d90_taskMem: a record only this function uses, as far as it is known; src: SHAPE (used as CellLoaderTask by the code it comes from or goes to, field names from there)
 struct Struct_1402a1d90_taskMem {
     char* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
     unsigned long long unk10;           // 10
-    char* unk18;                        // 18
-    char* unk20;                        // 20
-    unsigned long long unk28;           // 28
-    int unk30;                          // 30
-    int unk34;                          // 34
-    unsigned int unk38;                 // 38
+    char* loader;                        // 18
+    char* world;                        // 20
+    unsigned long long cell;           // 28
+    int x;                          // 30
+    int y;                          // 34
+    unsigned int state;                 // 38
     signed char unk3C;  // +3C
     signed char unk3D;  // +3D
     unsigned char _pad_3E[0x2];
@@ -302,10 +302,10 @@ struct Struct_1402a1b90_node {
 static_assert(sizeof(Struct_1402a1b90_node) == 0x18, "Struct_1402a1b90_node layout");
 }
 namespace {
-// Struct_1402a25e0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1402a25e0_owner: a record only this function uses, as far as it is known; src: SHAPE (used as ExteriorCellLoader by the code it comes from or goes to, field names from there)
 struct Struct_1402a25e0_owner {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char queuedCellMap[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1402a25e0_owner) == 0x10, "Struct_1402a25e0_owner layout");
 }
@@ -389,12 +389,12 @@ void ExteriorCellLoader::QueueCellLoad(TESWorldSpace* worldSpace /* src: GUESS (
                 _InterlockedIncrement(&g_QueuedReference_AttachDistant3D_data);
                 ((char*)&taskMem->unk10)[2] = 0;
                 taskMem->unk00 = CellLoaderTask_vftable;
-                taskMem->unk18 = (char*)this;
-                taskMem->unk20 = (char*)worldSpace;
-                taskMem->unk28 = 0;
-                taskMem->unk30 = cellXInt;
-                taskMem->unk34 = (short)cellY;
-                taskMem->unk38 = 0;
+                taskMem->loader = (char*)this;
+                taskMem->world = (char*)worldSpace;
+                taskMem->cell = 0;
+                taskMem->x = cellXInt;
+                taskMem->y = (short)cellY;
+                taskMem->state = 0;
                 taskMem->unk3C = 0;
                 taskMem->unk3D = flagArg;
             } else {
@@ -769,7 +769,7 @@ void ExteriorCellLoader::UpdateRequestKey(int16_t hiPart /* src: GUESS (low) */,
     if (!flag_tls5e8) {
         LockGuard_1402a25e0 guard(((char*)owner));  // src: GUESS (low) RAII lock holder for owner
         int key = ((int)hiPart << 16) | (int)loPart;  // src: GUESS (medium) packed 32-bit key
-        ((bool (*)(void* table /* src: GUESS (medium) map at owner+8 */, void* key /* src: GUESS (medium) packed key */))BSTScatterTable_Remove_a3140)(&owner->unk08, &key);
+        ((bool (*)(void* table /* src: GUESS (medium) map at owner+8 */, void* key /* src: GUESS (medium) packed key */))BSTScatterTable_Remove_a3140)(&owner->queuedCellMap, &key);
     }
 }
 

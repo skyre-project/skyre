@@ -230,10 +230,10 @@ struct Struct_14116e0d0_entries_h {
 };
 }
 namespace {
-// Struct_14116e0d0_queue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14116e0d0_queue: a record only this function uses, as far as it is known; src: SHAPE (used as UIMessageQueue by the code it comes from or goes to, field names from there)
 struct Struct_14116e0d0_queue {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char messages[0x8];           // 08  src: SHAPE (embedded object: address only)
     unsigned char unk10[0x328];         // 10  src: SHAPE (embedded object: address only)
     int unk338;                         // 338
     unsigned char _pad_33C[0x4];
@@ -449,7 +449,7 @@ void UIMessageQueue::Shutdown() {
 long long UIMessageQueue::HasMessage(clib::BSFixedString* key /* src: GUESS (medium) */, int id /* src: GUESS (medium) */) {
     SKD_FN(14116e0d0);
     Struct_14116e0d0_queue* queue /* src: GUESS (medium) */ = (Struct_14116e0d0_queue*)this;
-    char* entries = (char*)&queue->unk08;  // src: GUESS (medium)
+    char* entries = (char*)&queue->messages;  // src: GUESS (medium)
     unsigned char found = 0;  // src: GUESS (medium)
     // spin-lock acquire on queue+0x10
     while (_InterlockedCompareExchange((volatile long*)&queue->unk10, 1, 0));

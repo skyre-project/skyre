@@ -72,15 +72,16 @@ static_assert(sizeof(Struct_1406e0420_activeInst) == 0x30, "Struct_1406e0420_act
 }
 namespace {
 // Struct_1406e0420_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of ActorPackage at the same offsets
 struct Struct_1406e0420_self {
     unsigned char _pad_0[0x8];
     void* package;                      // 08  // src: FO4_PDB (confidence: medium) (ActorPackage::pPackage)
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
-    int unk1C;                          // 1C
+    void* data;                        // 10
+    unsigned int target;                 // 18
+    int currentProcedureIndex;                          // 1C
     float packageStartTime;             // 20  // src: FO4_PDB (confidence: medium) (ActorPackage::fPackageStartTime)
-    unsigned int unk24;                 // 24
-    unsigned short unk28;               // 28
+    unsigned int modifiedPackageFlag;                 // 24
+    unsigned short modifiedInterruptFlag;               // 28
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_1406e0420_self) == 0x30, "Struct_1406e0420_self layout");
@@ -147,17 +148,18 @@ static_assert(sizeof(Struct_1406e0680_child) == 0x28, "Struct_1406e0680_child la
 }
 namespace {
 // Struct_1406e0680_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of ActorPackage at the same offsets
 struct Struct_1406e0680_record {
     unsigned char _pad_0[0x8];
     Struct_1406e0680_child* package;    // 08  // src: FO4_PDB (confidence: high) (ActorPackage::pPackage)
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
-    unsigned char unk1C[0x4];           // 1C
-    unsigned char unk20[0x4];           // 20
-    unsigned char unk24[0x4];           // 24
-    unsigned char unk28[0x2];           // 28
-    unsigned char unk2A[0x1];           // 2A
-    unsigned char unk2B[0x1];           // 2B only its address is used: extent unknown
+    void* data;                        // 10
+    unsigned int target;                 // 18
+    unsigned char currentProcedureIndex[0x4];           // 1C
+    unsigned char packageStartTime[0x4];           // 20
+    unsigned char modifiedPackageFlag[0x4];           // 24
+    unsigned char modifiedInterruptFlag[0x2];           // 28
+    unsigned char actorPackageFlags[0x1];           // 2A
+    unsigned char preferredSpeed[0x1];           // 2B only its address is used: extent unknown
 };
 static_assert(sizeof(Struct_1406e0680_record) == 0x30, "Struct_1406e0680_record layout");
 }
@@ -200,13 +202,14 @@ static_assert(sizeof(Struct_1406e01a0_self_2) == 0x28, "Struct_1406e01a0_self_2 
 }
 namespace {
 // Struct_1406e01a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of ActorPackage at the same offsets
 struct Struct_1406e01a0_self {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
+    unsigned long long package;           // 08
+    unsigned long long data;           // 10
+    unsigned int target;                 // 18
+    unsigned int currentProcedureIndex;                 // 1C
+    unsigned int packageStartTime;                 // 20
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1406e01a0_self) == 0x28, "Struct_1406e01a0_self layout");
@@ -256,15 +259,15 @@ void ActorPackage::InitFromPackage(TESPackage* instance /* src: GUESS (medium) *
         Functor teardownCtx;  // src: GUESS (medium)
         teardownCtx.arg = arg;
         teardownCtx.owner = self;
-        ActorPackageData* sink = (ActorPackageData*)self->unk10;  // src: GUESS (medium)
+        ActorPackageData* sink = (ActorPackageData*)self->data;  // src: GUESS (medium)
         ((void (*)(void*, void*, void*))ActorPackage_ClearPackage)(self, sink ? ((void* (*)(void*))(*(ActorPackageData_vtbl**)sink)->GetProcedureExecState)(sink) : 0, &teardownCtx);
-        sink = (ActorPackageData*)self->unk10;
+        sink = (ActorPackageData*)self->data;
         if (sink) sink->ClearProcedureExecState();
         ((void (*)(ActorPackage*, void*))ActorPackage_SetPackageData)((ActorPackage*)self, 0);
         self->packageStartTime = -1.0f;
-        self->unk1C = -1;
-        *(unsigned long long*)&self->unk24 = 0;
-        self->unk18 = 0;
+        self->currentProcedureIndex = -1;
+        *(unsigned long long*)&self->modifiedPackageFlag = 0;
+        self->target = 0;
     }
     if (instance) {
         self->packageStartTime = Calendar_GetHour(Calendar_pInstance);
@@ -277,16 +280,16 @@ void ActorPackage::InitFromPackage(TESPackage* instance /* src: GUESS (medium) *
             self->package = instance;
         }
         ((void (*)(ActorPackage*, void*))ActorPackage_SetPackageData)((ActorPackage*)self, ActorPackageData_CreateActorPackageData(instance));
-        self->unk1C = 0;
+        self->currentProcedureIndex = 0;
         int handle;  // src: GUESS (medium)
         if (ref && (ref->_refCount & 0x3ff) == 0)
             handle = BSUntypedPointerHandle_16_10_hNull;
         else
             CreateRefHandle(&handle, ref);
-        self->unk18 = handle;
+        self->target = handle;
         Struct_1406e0420_activeInst* activeInst = (Struct_1406e0420_activeInst*)self->package;  // src: GUESS (medium)
-        self->unk24 = activeInst->unk20;
-        self->unk28 = activeInst->unk28;
+        self->modifiedPackageFlag = activeInst->unk20;
+        self->modifiedInterruptFlag = activeInst->unk28;
     }
 }
 
@@ -313,7 +316,7 @@ long long ActorPackage::SaveGame(BGSSaveFormBuffer* archive /* src: GUESS (mediu
                 ((TESForm*)subObj)->SaveGame(archive);
             }
         }
-        char* helper = (char*)record->unk10;  // src: GUESS (medium)
+        char* helper = (char*)record->data;  // src: GUESS (medium)
         char helperFlag;  // src: GUESS (medium)
         if (helper)
             helperFlag = (*(char (**)(void*))(*(char**)helper + 8))(helper);
@@ -323,17 +326,17 @@ long long ActorPackage::SaveGame(BGSSaveFormBuffer* archive /* src: GUESS (mediu
         if (helperFlag != (char)0xFF) {
             unsigned long long savedState = (*(unsigned long long (**)(void*))(*(char**)archive + 8))(archive);  // src: GUESS (low)
             *(char**)&archive->form = (char*)record->package;
-            char* sub = (char*)record->unk10;  // src: GUESS (low)
+            char* sub = (char*)record->data;  // src: GUESS (low)
             ((ActorPackageData*)sub)->SaveGame(archive);
             *(unsigned long long*)&archive->form = savedState;  // restore the saved archive state
         }
-        archive->SaveDataEndian(&record->unk1C, 4);
-        archive->SaveDataEndian(&record->unk20, 4);
-        archive->SaveDataEndian(&record->unk24, 4);
-        archive->SaveDataEndian(&record->unk28, 2);
-        archive->SaveDataEndian(&record->unk2A, 1);
-        archive->SaveDataEndian(&record->unk2B, 1);
-        unsigned handleValue = record->unk18;  // src: GUESS (low)
+        archive->SaveDataEndian(&record->currentProcedureIndex, 4);
+        archive->SaveDataEndian(&record->packageStartTime, 4);
+        archive->SaveDataEndian(&record->modifiedPackageFlag, 4);
+        archive->SaveDataEndian(&record->modifiedInterruptFlag, 2);
+        archive->SaveDataEndian(&record->actorPackageFlags, 1);
+        archive->SaveDataEndian(&record->preferredSpeed, 1);
+        unsigned handleValue = record->target;  // src: GUESS (low)
         Struct_1406e0680_refHelper* refHolder = 0;  // src: GUESS (low)
         BSPointerHandleManagerInterface_GetSmartPointer(&handleValue, &refHolder);
         Struct_1406e0680_refHelper* refHelper = refHolder;  // src: GUESS (low)
@@ -382,12 +385,12 @@ char* ActorPackage::Construct_1406e01a0() {
     SKD_FN(1406e01a0);
     Struct_1406e01a0_self* self = (Struct_1406e01a0_self*)this;
     self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk18 = 0;
+    self->package = 0;
+    self->data = 0;
+    self->target = 0;
     *(unsigned long long*)((Struct_1406e01a0_self_2*)self)->unk24 = 0;
-    self->unk1C = 0xFFFFFFFFu;
-    self->unk20 = 0xBF800000u;  // -1.0f
+    self->currentProcedureIndex = 0xFFFFFFFFu;
+    self->packageStartTime = 0xBF800000u;  // -1.0f
     return (char*)self;
 }
 

@@ -21,12 +21,12 @@ struct Struct_140cf9030_entry {
 static_assert(sizeof(Struct_140cf9030_entry) == 0x18, "Struct_140cf9030_entry layout");
 }
 namespace {
-// Struct_140cf9030_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140cf9030_self: a record only this function uses, as far as it is known; src: SHAPE (used as Scaleform::MemoryHeap by the code it comes from or goes to, field names from there)
 struct Struct_140cf9030_self {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
-    char* unk90;                        // 90
-    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
+    unsigned char childHeapsPrev[0x8];           // 88  src: SHAPE (embedded object: address only)
+    char* childHeapsNext;                        // 90
+    unsigned char heapLock[0x8];           // 98  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140cf9030_self) == 0xA0, "Struct_140cf9030_self layout");
 }
@@ -76,14 +76,14 @@ unsigned long long Scaleform__MemoryHeap::AssignToCurrentThread() {
 void Scaleform__MemoryHeap::VisitChildHeaps(char* visitor /* src: GUESS (medium) */) {
     SKD_FN(140cf9030);
     Struct_140cf9030_self* self /* src: GUESS (high) */ = (Struct_140cf9030_self*)this;
-    EnterCriticalSection((LPCRITICAL_SECTION)&self->unk98);
-    Struct_140cf9030_entry* entry = (Struct_140cf9030_entry*)self->unk90;  // src: GUESS (medium) first list entry
-    char* listBase = (char*)&self->unk88;  // src: GUESS (low) list sentinel base
+    EnterCriticalSection((LPCRITICAL_SECTION)&self->heapLock);
+    Struct_140cf9030_entry* entry = (Struct_140cf9030_entry*)self->childHeapsNext;  // src: GUESS (medium) first list entry
+    char* listBase = (char*)&self->childHeapsPrev;  // src: GUESS (low) list sentinel base
     char* endMarker = listBase ? listBase - 8 : 0;  // src: GUESS (low) end marker node
     while ((char*)entry != endMarker) {
         // visitor vtable slot 1 invoked once per list node, under the lock
         (*(void (**)(void*, void*, void*))(*(char**)visitor + 8))(visitor, self, entry);
         entry = (Struct_140cf9030_entry*)entry->unk10;
     }
-    LeaveCriticalSection((LPCRITICAL_SECTION)&self->unk98);
+    LeaveCriticalSection((LPCRITICAL_SECTION)&self->heapLock);
 }

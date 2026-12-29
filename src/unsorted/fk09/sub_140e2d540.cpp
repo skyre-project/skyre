@@ -80,11 +80,12 @@ struct Opaque_140e2d540_pPackData;
 
 namespace {
 // Struct_140e2d540_pImgRes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxResource at the same offsets
 struct Struct_140e2d540_pImgRes {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* __vftable;                        // 00
+    unsigned int RefCount;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
+    unsigned long long pLib;           // 10
     void* unk18;                        // 18
     unsigned char unk20[0x10];          // 20
     unsigned int unk30;                 // 30
@@ -317,10 +318,10 @@ extern "C" void sub_140e2d540(GlyphTextureCache* cache /* src: GUESS (medium) */
         void* heap2 = pSelf->heap;
         Struct_140e2d540_pImgRes* pImgRes = (Struct_140e2d540_pImgRes*)(*(char* (**)(void*, uint64_t, uint64_t))(*(char**)heap2 + 0x50))(heap2, 0x38, 0);
         if (pImgRes) {
-            pImgRes->unk10 = 0;
-            pImgRes->unk00 = vtbl_141a2b938;
-            pImgRes->unk08 = 1;
-            pImgRes->unk00 = vtbl_141a3be78;
+            pImgRes->pLib = 0;
+            pImgRes->__vftable = vtbl_141a2b938;
+            pImgRes->RefCount = 1;
+            pImgRes->__vftable = vtbl_141a3be78;
             pImgRes->unk18 = 0;
             GFxResourceKey_ctor_06980((char*)&pImgRes->unk20);
             if (pTexInfo)

@@ -48,8 +48,9 @@ static_assert(sizeof(Struct_140df9350_a2) == 0x30, "Struct_140df9350_a2 layout")
 
 namespace {
 // Struct_140df9350_v19: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxImageResource at the same offsets
 struct Struct_140df9350_v19 {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x30];
     unsigned int unk38;                 // 38
     unsigned int unk3C;                 // 3C
@@ -181,7 +182,7 @@ extern "C" char sub_140df9350(void* a1, Struct_140df9350_a2* a2, void*** a3, voi
         if (v21) {
             GRefCountNTSImpl_Release(v21);
         }
-        v19->unk00 = vtbl_141a3c288;
+        v19->__vftable = vtbl_141a3c288;
         uint32_t r3 = a2->unk2C;
         uint32_t r2 = a2->unk28;
         uint32_t r1 = a2->unk24;

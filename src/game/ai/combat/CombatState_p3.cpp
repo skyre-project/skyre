@@ -8,22 +8,24 @@
 #include "global_names.h"  // global names
 namespace {
 // Struct_140856df0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatState at the same offsets
 struct Struct_140856df0_self {
     unsigned char _pad_0[0x28];
     float unk28;  // 28
     unsigned char _pad_2C[0x6C];
-    void* unk98;  // 98
+    void* combatController;  // 98
 };
 static_assert(sizeof(Struct_140856df0_self) == 0xA0, "Struct_140856df0_self layout");
 }
 namespace {
 // Struct_140856df0_st: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatInventory at the same offsets
 struct Struct_140856df0_st {
     unsigned char _pad_0[0x1A8];
-    float unk1A8;  // 1A8
+    float actorExtents;  // 1A8
     unsigned char _pad_1AC[0x10];
-    float unk1BC;                       // 1BC
-    float unk1C0;                       // 1C0
+    float maximumOptimalOffensiveRange;                       // 1BC
+    float minimumRange;                       // 1C0
     unsigned char _pad_1C4[0x4];
 };
 static_assert(sizeof(Struct_140856df0_st) == 0x1C8, "Struct_140856df0_st layout");
@@ -38,18 +40,19 @@ static_assert(sizeof(Struct_140856df0_ctl_unk18) == 0x44, "Struct_140856df0_ctl_
 }
 namespace {
 // Struct_140856df0_ctl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatController at the same offsets
 struct Struct_140856df0_ctl {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    Struct_140856df0_ctl_unk18* unk18;  // 18
+    void* inventory;                        // 10
+    Struct_140856df0_ctl_unk18* blackboard;  // 18
     unsigned char _pad_20[0x8];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int attackerHandle;                 // 28
+    unsigned int targetHandle;                 // 2C
     unsigned char _pad_30[0x98];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;                        // D0
-    void* unkD8;                        // D8
+    void* cachedAttacker;                        // D0
+    void* cachedTarget;                        // D8
 };
 static_assert(sizeof(Struct_140856df0_ctl) == 0xE0, "Struct_140856df0_ctl layout");
 }
@@ -88,36 +91,36 @@ unsigned int CombatState::CheckShouldHide() {
     SKD_FN(140856df0);
     Struct_140856df0_self* self /* src: GUESS (high) */ = (Struct_140856df0_self*)this;
     bool result = false;  // src: GUESS (medium) condition result
-    Struct_140856df0_ctl* ctl = (Struct_140856df0_ctl*)self->unk98;  // src: GUESS (medium) combat controller
-    Struct_140856df0_st* st = (Struct_140856df0_st*)ctl->unk10;  // src: GUESS (medium) controller state
+    Struct_140856df0_ctl* ctl = (Struct_140856df0_ctl*)self->combatController;  // src: GUESS (medium) combat controller
+    Struct_140856df0_st* st = (Struct_140856df0_st*)ctl->inventory;  // src: GUESS (medium) controller state
     unsigned epsBits = 0x38d1b717u;  // 0.0001f
-    if (st->unk1A8 + st->unk1BC > st->unk1C0 + *(float*)&epsBits) return (unsigned int)(bool)(false);
-    if (*(unsigned*)g_CombatState_CheckShouldHide_int & ctl->unk18->unk40) return (unsigned int)(bool)(true);
+    if (st->actorExtents + st->maximumOptimalOffensiveRange > st->minimumRange + *(float*)&epsBits) return (unsigned int)(bool)(false);
+    if (*(unsigned*)g_CombatState_CheckShouldHide_int & ctl->blackboard->unk40) return (unsigned int)(bool)(true);
     if (!(*(float*)AITimer_fTimer - self->unk28 >= 1.0f)) return (unsigned int)(bool)(true);
 
     Actor* targetRef = 0;  // src: GUESS (medium) owned target ref, released at exit
     Actor* attacker;  // src: GUESS (medium) attacker actor
     unsigned h;  // src: GUESS (medium) attacker handle
-    if (ctl->unkC8) {
-        attacker = (Actor*)ctl->unkD0;
+    if (ctl->cacheCount) {
+        attacker = (Actor*)ctl->cachedAttacker;
         h = 0;
     } else {
-        h = ctl->unk28;
+        h = ctl->attackerHandle;
         attacker = 0;
     }
     Actor* attackerRef = 0;  // src: GUESS (medium) owned attacker ref, released at exit
     if (h) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h, (char**)&attackerRef);
         attacker = attackerRef;
-        ctl = (Struct_140856df0_ctl*)self->unk98;
+        ctl = (Struct_140856df0_ctl*)self->combatController;
     }
     Actor* target;  // src: GUESS (medium) target actor
     unsigned targetHandleKey;  // src: GUESS (medium) target handle
-    if (ctl->unkC8) {
-        target = (Actor*)ctl->unkD8;
+    if (ctl->cacheCount) {
+        target = (Actor*)ctl->cachedTarget;
         targetHandleKey = 0;
     } else {
-        targetHandleKey = ctl->unk2C;
+        targetHandleKey = ctl->targetHandle;
         target = 0;
     }
     if (targetHandleKey) {

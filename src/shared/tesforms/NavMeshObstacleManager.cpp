@@ -951,39 +951,40 @@ static_assert(sizeof(Struct_1404c9450_entry) == 0x18, "Struct_1404c9450_entry la
 }
 namespace {
 // Struct_1404c9450_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of NavMeshObstacleManager at the same offsets
 struct Struct_1404c9450_self {
     unsigned char _pad_0[0x18];
     unsigned char unk18[0x28];          // 18
-    void* unk40;                        // 40
+    void* queuedRefsToAdds;                        // 40
     unsigned char _pad_48[0x8];
     int unk50;  // 50
     unsigned char _pad_54[0x4];
-    void* unk58;  // 58
+    void* queuedRefsToRemoves;  // 58
     unsigned char _pad_60[0x8];
     int unk68;  // 68
     unsigned char _pad_6C[0x4];
-    void* unk70;  // 70
+    void* obstaclesUpdates;  // 70
     unsigned char _pad_78[0x8];
     unsigned int unk80;  // 80
     unsigned char _pad_84[0x4];
-    void* unk88;  // 88
+    void* obstaclesToAddToUpdates;  // 88
     unsigned char _pad_90[0x8];
     int unk98;  // 98
     unsigned char _pad_9C[0x4];
-    void* unkA0;  // A0
+    void* obstaclesToRemoveFromUpdates;  // A0
     unsigned char _pad_A8[0x8];
     int unkB0;  // B0
     unsigned char _pad_B4[0xC];
     unsigned char unkC0[0x28];          // C0
-    void* unkE8;                        // E8
+    void* queuedClosedDoors;                        // E8
     unsigned char _pad_F0[0x8];
     int unkF8;  // F8
     unsigned char _pad_FC[0x4];
-    void* unk100;  // 100
+    void* queuedOpenDoors;  // 100
     unsigned char _pad_108[0x8];
     int unk110;  // 110
     unsigned char _pad_114[0x4];
-    void* unk118;  // 118
+    void* queuedRemovedDoors;  // 118
     unsigned char _pad_120[0x8];
     int unk128;  // 128
     unsigned char _pad_12C[0xC];
@@ -993,15 +994,15 @@ struct Struct_1404c9450_self {
     void* unk1B8;                       // 1B8
     unsigned char _pad_1C0[0x10];
     void* unk1D0;                       // 1D0
-    void* unk1D8;                       // 1D8
+    void* backgroundTasks;                       // 1D8
     unsigned char _pad_1E0[0x8];
     int unk1E8;  // 1E8
     unsigned char _pad_1EC[0x4];
-    void* unk1F0;  // 1F0
+    void* processedTasks;  // 1F0
     unsigned char _pad_1F8[0x8];
     int unk200;  // 200
     unsigned char _pad_204[0xC];
-    void* unk210;  // 210
+    void* pendingEdgeUpdates;  // 210
     unsigned char _pad_218[0x8];
     int unk220;  // 220
     unsigned char _pad_224[0x4];
@@ -1120,13 +1121,14 @@ static_assert(sizeof(Struct_1404ca3e0_res) == 0x8, "Struct_1404ca3e0_res layout"
 }
 namespace {
 // Struct_1404ca3e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of NavMeshObstacleManager at the same offsets
 struct Struct_1404ca3e0_a1 {
     unsigned char _pad_0[0x18];
     unsigned char unk18[0x19C];         // 18
     unsigned int unk1B4;                // 1B4
     unsigned char _pad_1B8[0x18];
     void* unk1D0;                       // 1D0
-    void* unk1D8;                       // 1D8
+    void* backgroundTasks;                       // 1D8
     unsigned char _pad_1E0[0x8];
     unsigned int unk1E8;  // 1E8
     unsigned char _pad_1EC[0x4];
@@ -2695,16 +2697,16 @@ void NavMeshObstacleManager::ClearAllObstacles() {
     BSTScatterTableBase_KillTable_d1b00((char*)&self->unk168, (void*)EmptyFunction_d45a0, true);
     BSTScatterTableBase_KillTable_d1bf0((char*)&self->unkC0, (void*)EmptyFunction_d45b0, true);
     // Clear each count only when its owning pointer is set.
-    if (self->unkE8) self->unkF8 = 0;
-    if (self->unk100) self->unk110 = 0;
-    if (self->unk118) self->unk128 = 0;
-    if (self->unk40) self->unk50 = 0;
-    if (self->unk58) self->unk68 = 0;
-    if (self->unk88) self->unk98 = 0;
-    if (self->unkA0) self->unkB0 = 0;
+    if (self->queuedClosedDoors) self->unkF8 = 0;
+    if (self->queuedOpenDoors) self->unk110 = 0;
+    if (self->queuedRemovedDoors) self->unk128 = 0;
+    if (self->queuedRefsToAdds) self->unk50 = 0;
+    if (self->queuedRefsToRemoves) self->unk68 = 0;
+    if (self->obstaclesToAddToUpdates) self->unk98 = 0;
+    if (self->obstaclesToRemoveFromUpdates) self->unkB0 = 0;
     if (self->unk228) self->unk238 = 0;
     // Release each refcounted entry in the array; the last reference frees it.
-    volatile signed __int32** refArray = (volatile int**)self->unk70;  // src: GUESS (medium)
+    volatile signed __int32** refArray = (volatile int**)self->obstaclesUpdates;  // src: GUESS (medium)
     if (refArray) {
         unsigned int refCount = self->unk80;  // src: GUESS (medium)
         if (refCount) {
@@ -2719,9 +2721,9 @@ void NavMeshObstacleManager::ClearAllObstacles() {
         }
         self->unk80 = 0;
     }
-    if (self->unk210) self->unk220 = 0;
-    if (self->unk1D8) self->unk1E8 = 0;
-    if (self->unk1F0) self->unk200 = 0;
+    if (self->pendingEdgeUpdates) self->unk220 = 0;
+    if (self->backgroundTasks) self->unk1E8 = 0;
+    if (self->processedTasks) self->unk200 = 0;
     // Walk the 0x18-byte entry pool, dropping each entry's owned object, then free the pool.
     Struct_1404c9450_entry* entry = (Struct_1404c9450_entry*)self->unk1D0;  // src: GUESS (medium)
     if (entry) {
@@ -2852,7 +2854,7 @@ int NavMeshObstacleManager::PrintDebugText(char* output /* src: GUESS (medium) *
     (*(LogFn*)(*(char**)output + 0x30))(output, 0, 1, str_BackgroundTasks);
 
     for (unsigned int i = 0; i < manager->unk1E8; ++i) {
-        void** arr = (void**)manager->unk1D8;
+        void** arr = (void**)manager->backgroundTasks;
         ObstacleTaskData_PrintDebugText(arr[i], 0, output);
     }
 

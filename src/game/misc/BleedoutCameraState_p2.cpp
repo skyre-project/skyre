@@ -104,11 +104,12 @@ struct RefRelease {
 struct Actor;
 namespace {
 // Struct_1408f4370_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BleedoutCameraState at the same offsets
 struct Struct_1408f4370_self {
     unsigned char _pad_0[0x10];
     void* unk10;  // 10
     unsigned char _pad_18[0x108];
-    void* unk120;  // 120
+    void* animatedBone;  // 120
 };
 static_assert(sizeof(Struct_1408f4370_self) == 0x128, "Struct_1408f4370_self layout");
 }
@@ -282,7 +283,7 @@ long long BleedoutCameraState::GetTargetPos(float* outVec /* src: GUESS (medium)
     Struct_1408f4370_self* self = (Struct_1408f4370_self*)this;
     Actor* ref = nullptr;  // src: GUESS (medium) out-param filled by sub_1408fb240, released at end
     if (((unsigned char (*)(char*, char**))PlayerCamera_GetCameraTarget)((char*)self->unk10, (char**)&ref)) {
-        Struct_1408f4370_src* src = (Struct_1408f4370_src*)self->unk120;  // src: GUESS (medium) cached vector holder
+        Struct_1408f4370_src* src = (Struct_1408f4370_src*)self->animatedBone;  // src: GUESS (medium) cached vector holder
         if (src) {
             *(unsigned*)&outVec[0] = src->unkA0;
             *(unsigned*)&outVec[1] = src->unkA4;

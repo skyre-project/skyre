@@ -106,12 +106,13 @@ static_assert(sizeof(Struct_140e487d0_unk00) == 0x10, "Struct_140e487d0_unk00 la
 }
 namespace {
 // Struct_140e487d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of Scaleform::Render::Text::DocView at the same offsets
 struct Struct_140e487d0_self {
     Struct_140e487d0_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* document;  // 10
     unsigned char _pad_18[0x1B0];
-    unsigned char unk1C8;  // 1C8
+    unsigned char rtFlags;  // 1C8
     unsigned char _pad_1C9[0x7];
 };
 static_assert(sizeof(Struct_140e487d0_self) == 0x1D0, "Struct_140e487d0_self layout");
@@ -1174,11 +1175,11 @@ long long Scaleform__Render__Text__DocView::AppendText_140e487d0(long long text 
     SKD_FN(140e487d0);
     Struct_140e487d0_self* self /* src: GUESS (medium) */ = (Struct_140e487d0_self*)this;
     long long out8, out9;  // src: GUESS (medium)
-    long long count = StyledText_GetTextLength(self->unk10);  // src: GUESS (medium)
-    if (count && ((unsigned char (*)(void* obj, long long* out9, long long* out8, long long idx))GFxStyledText_GetTextAndParagraphFormat)(self->unk10, &out9, &out8, count - 1)) {
-        Scaleform_Render_Text_StyledText_AppendString(self->unk10, (void*)text, textLength, (self->unk1C8 & 8) == 0, (void*)out9, (const void*)out8);
+    long long count = StyledText_GetTextLength(self->document);  // src: GUESS (medium)
+    if (count && ((unsigned char (*)(void* obj, long long* out9, long long* out8, long long idx))GFxStyledText_GetTextAndParagraphFormat)(self->document, &out9, &out8, count - 1)) {
+        Scaleform_Render_Text_StyledText_AppendString(self->document, (void*)text, textLength, (self->rtFlags & 8) == 0, (void*)out9, (const void*)out8);
     } else {
-        GFxStyledText_AppendString_DefaultFormat(self->unk10, text, textLength, (self->unk1C8 & 8) == 0);
+        GFxStyledText_AppendString_DefaultFormat(self->document, text, textLength, (self->rtFlags & 8) == 0);
     }
     // Slot 1 is called with an extra int argument, so it is not the header's Run(self); keep the raw call.
     return (*(long long (**)(void*, int))(self->unk00)->unk08)(self, 6);

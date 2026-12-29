@@ -59,14 +59,15 @@ static_assert(sizeof(Struct_140dc1600_v7) == 0xA80, "Struct_140dc1600_v7 layout"
 
 namespace {
 // Struct_140dc1600_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASObject at the same offsets
 struct Struct_140dc1600_v15 {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int RefCount;  // 10
     unsigned char _pad_14[0xC];
-    void* unk20;  // 20
+    void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x8];
-    long long unk30;  // 30
+    long long pProto;  // 30
     unsigned char _pad_38[0x30];
     void* unk68;                        // 68
     long long unk70;                    // 70
@@ -217,20 +218,20 @@ extern "C" GASFunctionRef* sub_140dc1600(GASFunctionRef* functionRef, Struct_140
     if (pthis) {
         Struct_140dc1600_v16* prototype = (Struct_140dc1600_v16*)GASGlobalContext_GetPrototype((char*)object, 1);
         GASObject_ctor_10ff0(pthis, (void**)&stringContext);
-        pthis->unk00 = GASMouse_vftable;
-        pthis->unk20 = GASMouse_vftable_GASObjectInterface;
-        if (pthis->unk30 == 0) {
+        pthis->__vftable = GASMouse_vftable;
+        pthis->objectInterfaceVtable = GASMouse_vftable_GASObjectInterface;
+        if (pthis->pProto == 0) {
             unsigned char mode = 3;
             Var tag;
             tag.type = 0xA;
-            GASObject_SetMemberRaw((long long*)&pthis->unk20, (long long*)&stringContext, &object->unk280, (char*)&tag,
+            GASObject_SetMemberRaw((long long*)&pthis->objectInterfaceVtable, (long long*)&stringContext, &object->unk280, (char*)&tag,
                                    &mode);
             GASValue_dtor((char*)&tag);
         }
         if (prototype)
             prototype->unk10 = (prototype->unk10 + 1) & 0x8FFFFFFF;
-        release(pthis->unk30);
-        pthis->unk30 = (unsigned long long)prototype;
+        release(pthis->pProto);
+        pthis->pProto = (unsigned long long)prototype;
         pthis->unk80 = 0;
         pthis->unk70 = 0;
         pthis->unk78 = 0;
@@ -238,17 +239,17 @@ extern "C" GASFunctionRef* sub_140dc1600(GASFunctionRef* functionRef, Struct_140
         pthis->unk88 = 0;
         pthis->unk90 = 0;
         pthis->unkA0 = 0;
-        pthis->unk00 = GASPrototype_GASMouse_GASEnvironment_vftable;
-        pthis->unk20 = GASPrototype_GASMouse_GASEnvironment_vftable_20;
+        pthis->__vftable = GASPrototype_GASMouse_GASEnvironment_vftable;
+        pthis->objectInterfaceVtable = GASPrototype_GASMouse_GASEnvironment_vftable_20;
         pthis->unk68 = GASPrototype_GASMouse_GASEnvironment_vftable_68;
         GASObject_SetConstMemberRaw((char*)&pthis->unk68, (char*)pthis, (long long**)&stringContext, functionRef);
         unsigned char b1 = 1;
-        pthis->unk00 = DAT_141a35da8;
-        pthis->unk20 = DAT_141a35df0;
+        pthis->__vftable = DAT_141a35da8;
+        pthis->objectInterfaceVtable = DAT_141a35df0;
         pthis->unk68 = DAT_141a35e98;
         GASPrototypeBase_InitFunctionMembers((unsigned long long)&pthis->unk68, (long long)pthis, (long long*)&stringContext, (long long*)DAT_141a35b30,
                                              (unsigned long long)&b1);
-        pthis->unk10 = (pthis->unk10 + 1) & 0x8FFFFFFF;
+        pthis->RefCount = (pthis->RefCount + 1) & 0x8FFFFFFF;
     } else {
         pthis = 0;
     }

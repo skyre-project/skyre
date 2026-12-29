@@ -289,9 +289,9 @@ extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 struct BGSSaveGameBuffer;
 namespace {
-// Struct_140884280_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140884280_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatBehaviorFallback by the code it comes from or goes to, field names from there)
 struct Struct_140884280_self {
-    void* unk00;                        // 00
+    void* path;                        // 00
     float unk08;                        // 08
     unsigned char _pad_C[0x4];
     float unk10;  // 10
@@ -578,5 +578,5 @@ void CombatBehaviorFallback::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (m
     // Save the two float sub-members at +0x8 and +0x10 first, then the nested object.
     AITimer_SaveGame(&self->unk08, stream);
     AITimer_SaveGame(&self->unk10, stream);
-    return CombatObject_Save(stream, self->unk00);
+    return CombatObject_Save(stream, self->path);
 }

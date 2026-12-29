@@ -113,12 +113,13 @@ static_assert(sizeof(Struct_140516e40_DAT_143203350) == 0x14, "Struct_140516e40_
 extern "C" long long BGSTerrainNode_SetMapMode(void*);  // 140519350
 namespace {
 // Struct_140517380_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BGSTerrainManager at the same offsets
 struct Struct_140517380_self {
     unsigned char _pad_0[0xAC];
     unsigned int unkAC;                 // AC
     void* childNodeBufferStart;         // B0  // src: FO4_PDB (confidence: high) (BGSTerrainManager::pChildNodeBufferStart)
-    unsigned long long unkB8;           // B8
-    unsigned long long unkC0;           // C0
+    unsigned long long childNodeBufferCurr;           // B8
+    unsigned long long childNodeBufferEnd;           // C0
 };
 static_assert(sizeof(Struct_140517380_self) == 0xC8, "Struct_140517380_self layout");
 }
@@ -628,15 +629,16 @@ static_assert(sizeof(Struct_1405172e0_buffer) == 0x58, "Struct_1405172e0_buffer 
 struct Opaque_1405172e0_buffer;
 namespace {
 // Struct_1405172e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BGSTerrainManager at the same offsets
 struct Struct_1405172e0_self {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
+    unsigned int minLevel;                 // 20
+    unsigned int rootLevel;                 // 24
     unsigned char _pad_28[0x84];
     int unkAC;                          // AC
-    void* unkB0;                        // B0
-    void* unkB8;                        // B8
-    unsigned long long unkC0;           // C0
+    void* childNodeBufferStart;                        // B0
+    void* childNodeBufferCurr;                        // B8
+    unsigned long long childNodeBufferEnd;           // C0
 };
 static_assert(sizeof(Struct_1405172e0_self) == 0xC8, "Struct_1405172e0_self layout");
 }
@@ -866,7 +868,7 @@ void BGSTerrainManager::KillChildNodeBuffer() {
     Struct_140517380_self* self /* src: GUESS (medium) */ = (Struct_140517380_self*)this;
     unsigned long long entry = (unsigned long long)self->childNodeBufferStart;  // src: GUESS (medium)
     if (entry) {
-        unsigned long long end = self->unkC0;  // src: GUESS (medium)
+        unsigned long long end = self->childNodeBufferEnd;  // src: GUESS (medium)
         do {
             // Release each entry's own resources before the array is freed.
             BGSTerrainNode_dtor((char*)entry);
@@ -876,8 +878,8 @@ void BGSTerrainManager::KillChildNodeBuffer() {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
-        self->unkB8 = 0;
-        self->unkC0 = 0;
+        self->childNodeBufferCurr = 0;
+        self->childNodeBufferEnd = 0;
         self->childNodeBufferStart = 0;
         self->unkAC = 0;
     }
@@ -1047,9 +1049,9 @@ SpatialQuadNode* BGSTerrainManager::AllotChildNodes() {
 void* BGSTerrainManager::InitChildNodeBuffer() {
     SKD_FN(1405172e0);
     Struct_1405172e0_self* self = (Struct_1405172e0_self*)this;
-    unsigned sizeRemaining = self->unk24;  // src: GUESS (low)
+    unsigned sizeRemaining = self->rootLevel;  // src: GUESS (low)
     unsigned shiftFactor = 4;  // src: GUESS (low)
-    unsigned capacity = self->unk20;  // src: GUESS (low)
+    unsigned capacity = self->minLevel;  // src: GUESS (low)
     int level = 1;  // src: GUESS (low)
     // Grow the level until the remaining size fits within capacity.
     while (sizeRemaining > capacity) {
@@ -1062,9 +1064,9 @@ void* BGSTerrainManager::InitChildNodeBuffer() {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Opaque_1405172e0_buffer* buffer = (Opaque_1405172e0_buffer*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, bufferSize, 0, false);  // src: GUESS (medium)
-    self->unkB0 = buffer;
-    self->unkB8 = ((Struct_1405172e0_buffer*)buffer)->unk50;
-    self->unkC0 = bufferSize + (unsigned long long)buffer;
+    self->childNodeBufferStart = buffer;
+    self->childNodeBufferCurr = ((Struct_1405172e0_buffer*)buffer)->unk50;
+    self->childNodeBufferEnd = bufferSize + (unsigned long long)buffer;
     return buffer;  // src: GUESS (low)
 }
 

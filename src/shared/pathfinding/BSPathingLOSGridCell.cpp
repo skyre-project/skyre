@@ -96,16 +96,17 @@ struct RelGuard {
 }
 namespace {
 // Struct_141202030_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSPathingLOSGridCell at the same offsets
 struct Struct_141202030_self {
     unsigned char _pad_0[0x8];
     unsigned char allSeen;  // 08  // src: FO4_PDB (confidence: high) (BSPathingLOSGridCell::bAllSeen)
     unsigned char _pad_9[0x7];
-    void* unk10;  // 10
+    void* seenTriangleList;  // 10
     unsigned char _pad_18[0x8];
     unsigned int unk20;  // 20
     unsigned char _pad_24[0x4];
     void* navMeshInfo;                  // 28  // src: FO4_PDB (confidence: medium) (BSPathingLOSGridCell::pNavMeshInfo)
-    unsigned int unk30;                 // 30
+    unsigned int navMeshGridCellIndex;                 // 30
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_141202030_self) == 0x38, "Struct_141202030_self layout");
@@ -383,17 +384,17 @@ bool BSPathingLOSGridCell::SetLocationSeen(Struct_141201910* query /* src: GUESS
     RefGuard_141202030 guard;  // src: GUESS (medium) releases the ref-counted object on scope exit
     bool res;  // src: GUESS (medium) return value
     if (BSNavmeshInfo_GetNavMesh(self->navMeshInfo, &guard.p)) {
-        TableEntry_141202030* entry = (TableEntry_141202030*)BSNavmesh_GetTrianglesForGridCell((BSNavmesh*)guard.p, self->unk30);  // src: GUESS (medium) table entry for this index set
+        TableEntry_141202030* entry = (TableEntry_141202030*)BSNavmesh_GetTrianglesForGridCell((BSNavmesh*)guard.p, self->navMeshGridCellIndex);  // src: GUESS (medium) table entry for this index set
         if (self->allSeen) {
             if (value) {
                 res = true;
             } else {
                 self->allSeen = 0;
-                BSTArray_char_BSTArrayHeapAllocator_SetSize(&self->unk10, entry->count);
+                BSTArray_char_BSTArrayHeapAllocator_SetSize(&self->seenTriangleList, entry->count);
                 if (entry->count != 0) {
                     do {
                         uint16_t k = entry->indices[i];  // src: GUESS (medium) key of entry i
-                        uint8_t* dst = (uint8_t*)self->unk10;  // src: GUESS (medium) per-index state array
+                        uint8_t* dst = (uint8_t*)self->seenTriangleList;  // src: GUESS (medium) per-index state array
                         if (k == query->triangle)
                             dst[i] = 0xFF;
                         else
@@ -414,7 +415,7 @@ bool BSPathingLOSGridCell::SetLocationSeen(Struct_141201910* query /* src: GUESS
                         goto done;
                     }
                 }
-                (((uint8_t*)self->unk10))[i] = (uint8_t)value * 2 - 1;
+                (((uint8_t*)self->seenTriangleList))[i] = (uint8_t)value * 2 - 1;
                 res = true;
             } else {
                 res = false;

@@ -16,11 +16,11 @@ struct Struct_140b144d0_a2 {
 static_assert(sizeof(Struct_140b144d0_a2) == 0x28, "Struct_140b144d0_a2 layout");
 }
 namespace {
-// Struct_140b14500_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140b14500_dst: a record only this function uses, as far as it is known; src: SHAPE (used as hkbLookAtModifier by the code it comes from or goes to, field names from there)
 struct Struct_140b14500_dst {
     unsigned char _pad_0[0xC6];
     unsigned char unkC6[0xA];           // C6  src: SHAPE (embedded object: address only)
-    unsigned char unkD0[0x10];          // D0  src: SHAPE (embedded object: address only)
+    unsigned char lookAtLastTargetWS[0x10];          // D0  src: SHAPE (embedded object: address only)
     unsigned char unkE0[0x8];           // E0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140b14500_dst) == 0xE8, "Struct_140b14500_dst layout");
@@ -62,7 +62,7 @@ void hkbLookAtModifier::setInternalState_140b14500(void* src__p) {
     SKD_FN(140b14500);
     Struct_140b14500_dst* dst = (Struct_140b14500_dst*)this;
     const Struct_140b14500_src* src = (const Struct_140b14500_src*)src__p;
-    (*(__m128*)&dst->unkD0) = *reinterpret_cast<const __m128*>((const char*)src + 0x10);
+    (*(__m128*)&dst->lookAtLastTargetWS) = *reinterpret_cast<const __m128*>((const char*)src + 0x10);
     *(uint32_t*)&dst->unkE0 = src->unk20;
     *(uint8_t*)&dst->unkC6 = src->unk24;
 }

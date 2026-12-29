@@ -1304,16 +1304,17 @@ struct Str {
 struct Opaque_140563a50_guard;
 namespace {
 // Struct_140563a50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatController at the same offsets
 struct Struct_140563a50_self {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* aimControllers;  // 50
     unsigned char _pad_58[0x8];
     unsigned int unk60;  // 60
     unsigned char _pad_64[0x4];
     unsigned long unk68;  // 68
     unsigned char _pad_6C[0x4];
-    void* unk70;                        // 70
-    void* unk78;                        // 78
+    void* previousAimController;                        // 70
+    void* areas;                        // 78
 };
 static_assert(sizeof(Struct_140563a50_self) == 0x80, "Struct_140563a50_self layout");
 }
@@ -2604,7 +2605,7 @@ char CombatController::UpdateActiveAimController() {
     BSAutoLock_BSSpinLock_ctor((void**)&guard, &self->unk68);
 
     for (index = 0; index < self->unk60; ++index) {
-        void** entries = (void**)self->unk50;  // src: GUESS (low)
+        void** entries = (void**)self->aimControllers;  // src: GUESS (low)
         unsigned int* entry = (unsigned int*)entries[index];  // src: GUESS (low)
         unsigned int entryFlags = entry[0xF];  // src: GUESS (low)
         if ((entryFlags & 2) == 0 && (entryFlags & 1) != 0) {
@@ -2621,8 +2622,8 @@ char CombatController::UpdateActiveAimController() {
         }
     }
 
-    self->unk70 = bestFirst;
-    self->unk78 = bestSecond;
+    self->previousAimController = bestFirst;
+    self->areas = bestSecond;
 
     if (guard) {
         unsigned int* lk = (unsigned int*)guard;  // src: GUESS (medium)

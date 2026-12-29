@@ -25,13 +25,13 @@ extern "C" long long Scaleform_Render_Text_StyledText_CopyStyledText(void* a, vo
 extern "C" void** GFxStyledText_ctor_3b120(void** t, char* p2);
 extern "C" GMemoryHeap* DAT_143275ae0;
 namespace {
-// Struct_140d9d490_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d9d490_self: a record only this function uses, as far as it is known; src: SHAPE (used as GFxTextClipboard by the code it comes from or goes to, field names from there)
 struct Struct_140d9d490_self {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    unsigned long long unk20;           // 20
+    void* PlainText;                        // 18
+    unsigned long long PlainText_Length;           // 20
     unsigned char _pad_28[0x10];
-    void* unk38;  // 38
+    void* pStyledText;  // 38
 };
 static_assert(sizeof(Struct_140d9d490_self) == 0x40, "Struct_140d9d490_self layout");
 }
@@ -56,13 +56,14 @@ struct Opaque_140d9d530_initArg3;
 struct Opaque_140d9d530_owned;
 namespace {
 // Struct_140d9d530_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxTextClipboard at the same offsets
 struct Struct_140d9d530_self {
     Struct_140d9d530_unk00* unk00;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* PlainText;                        // 18
+    void* PlainText_Length;                        // 20
     unsigned char _pad_28[0x10];
-    void* unk38;  // 38
+    void* pStyledText;  // 38
 };
 static_assert(sizeof(Struct_140d9d530_self) == 0x40, "Struct_140d9d530_self layout");
 }
@@ -99,19 +100,19 @@ long long GFxTextClipboard::SetStyledText(void* target__p) {
 long long GFxTextClipboard::SetText(Struct_140cfea00* src /* src: GUESS (medium) */) {
     SKD_FN(140d9d490);
     Struct_140d9d490_self* self /* src: GUESS (medium) */ = (Struct_140d9d490_self*)this;
-    void* handle = self->unk38;  // src: GUESS (medium)
+    void* handle = self->pStyledText;  // src: GUESS (medium)
     if (handle) {
         ((void (*)(void* p))GRefCountNTSImpl_Release)(handle);
-        self->unk38 = 0;
+        self->pStyledText = 0;
     }
     unsigned long long len = GString_GetLength(src);  // src: GUESS (medium)
-    GFxWStringBuffer_Resize(&self->unk18, len + 1);
-    GUTF8Util_DecodeString(self->unk18, (void*)((src->unk00 & ~3ULL) + 0xC), len);
+    GFxWStringBuffer_Resize(&self->PlainText, len + 1);
+    GUTF8Util_DecodeString(self->PlainText, (void*)((src->unk00 & ~3ULL) + 0xC), len);
     void* buf = str_Empty_15;  // src: GUESS (medium)
-    void* cur = self->unk18;  // src: GUESS (medium)
+    void* cur = self->PlainText;  // src: GUESS (medium)
     buf = cur ? cur : buf;  // fall back to the static empty string when no buffer
     // tail call: vtbl slot 1 receives the buffer and the length at +0x20
-    return (*(long long (**)(void*, void*, unsigned long long))(*(char**)self + 8))(self, buf, self->unk20);
+    return (*(long long (**)(void*, void*, unsigned long long))(*(char**)self + 8))(self, buf, self->PlainText_Length);
 }
 
 // sub_140d9d530  name: GFxTextClipboard::SetText  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.900, 1 matched callees agree; declared void GFxTextClipboard::SetText(wchar_t const *,unsigned __int64))
@@ -121,14 +122,14 @@ long long GFxTextClipboard::SetText_140d9d530(void* initArg2__p, void* initArg3_
     Struct_140d9d530_self* self = (Struct_140d9d530_self*)this;
     Opaque_140d9d530_initArg2* initArg2 /* src: GUESS (low) */ = (Opaque_140d9d530_initArg2*)initArg2__p;
     Opaque_140d9d530_initArg3* initArg3 /* src: GUESS (low) */ = (Opaque_140d9d530_initArg3*)initArg3__p;
-    Opaque_140d9d530_owned* owned = (Opaque_140d9d530_owned*)self->unk38;  // src: GUESS (medium)
+    Opaque_140d9d530_owned* owned = (Opaque_140d9d530_owned*)self->pStyledText;  // src: GUESS (medium)
     if (owned) {
         ((void (*)(void* p))GRefCountNTSImpl_Release)(owned);
-        self->unk38 = 0;
+        self->pStyledText = 0;
     }
-    GFxWStringBuffer_SetString_2e800(&self->unk18, initArg2, initArg3);
+    GFxWStringBuffer_SetString_2e800(&self->PlainText, initArg2, initArg3);
     void* name = "";  // src: GUESS (medium) empty-string fallback
-    if (self->unk18)
-        name = self->unk18;
-    return (*(long long (**)(void*, void*, void*))(self->unk00)->unk08)(self, name, self->unk20);
+    if (self->PlainText)
+        name = self->PlainText;
+    return (*(long long (**)(void*, void*, void*))(self->unk00)->unk08)(self, name, self->PlainText_Length);
 }

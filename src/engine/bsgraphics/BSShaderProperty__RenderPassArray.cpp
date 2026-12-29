@@ -10,9 +10,9 @@
 #include "types/BSLightingShaderProperty.h"
 struct BSRenderPass;
 namespace {
-// Struct_1414e7830_headSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1414e7830_headSlot: a record only this function uses, as far as it is known; src: SHAPE (used as BSShaderProperty::RenderPassArray by the code it comes from or goes to, field names from there)
 struct Struct_1414e7830_headSlot {
-    void* unk00;  // 00
+    void* head;  // 00
 };
 static_assert(sizeof(Struct_1414e7830_headSlot) == 0x8, "Struct_1414e7830_headSlot layout");
 }
@@ -106,7 +106,7 @@ unsigned long long BSShaderProperty__RenderPassArray::ClearAfter(BSRenderPass* n
             } while (nextNode);
         }
     } else {
-        cur = (BSRenderPass*)headSlot->unk00;
+        cur = (BSRenderPass*)headSlot->head;
         if (cur) {
             do {
                 curNext = cur->next;
@@ -114,7 +114,7 @@ unsigned long long BSShaderProperty__RenderPassArray::ClearAfter(BSRenderPass* n
                 cur = curNext;
             } while (curNext);
         }
-        headSlot->unk00 = 0;
+        headSlot->head = 0;
     }
     return ret;  // src: GUESS (low)
 }

@@ -349,11 +349,11 @@ __forceinline clib::NiColorA operator+(const clib::NiColorA& left, const clib::N
 // +0x40 object, else sub_1402bc640/sub_1402bc620 of the +0x30 object), scaled <<12 and padded by 2048, must lie
 // inside the int rect box[0..3] (xmin, ymin, ... as in the decomp). Null box -> true.
 namespace {
-// Struct_1402b24d0_cellObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1402b24d0_cellObj: a record only this function uses, as far as it is known; src: SHAPE (used as LandTextureLayerData by the code it comes from or goes to, field names from there)
 struct Struct_1402b24d0_cellObj {
     unsigned char _pad_0[0x49B8];
-    int unk49B8;                        // 49B8
-    int unk49BC;                        // 49BC
+    int cellX;                        // 49B8
+    int cellY;                        // 49BC
 };
 static_assert(sizeof(Struct_1402b24d0_cellObj) == 0x49C0, "Struct_1402b24d0_cellObj layout");
 }
@@ -490,10 +490,10 @@ struct Struct_1402aedd0_self {
 static_assert(sizeof(Struct_1402aedd0_self) == 0x38, "Struct_1402aedd0_self layout");
 }
 namespace {
-// Struct_1402b06c0_entryTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1402b06c0_entryTable: a record only this function uses, as far as it is known; src: SHAPE (used as LandTextureLayerData by the code it comes from or goes to, field names from there)
 struct Struct_1402b06c0_entryTable {
     unsigned char _pad_0[0x49C0];
-    float unk49C0;  // 49C0
+    float baseHeight;  // 49C0
 };
 static_assert(sizeof(Struct_1402b06c0_entryTable) == 0x49C4, "Struct_1402b06c0_entryTable layout");
 }
@@ -1325,13 +1325,13 @@ bool TESObjectLAND::VertexInRect(int* rect /* src: GUESS (medium) */, float* poi
     int cellX = 0;  // src: GUESS (medium) -- offset loaded from +0x49b8, used as the x term
     Struct_1402b24d0_cellObj* cellObj = (Struct_1402b24d0_cellObj*)self->loadedData;  // src: GUESS (medium) -- cell object at +0x40
     if (cellObj) {
-        cellY = cellObj->unk49BC;
+        cellY = cellObj->cellY;
     } else if (self->parentCell) {
         cellY = TESObjectCELL_GetDataY(self->parentCell);
         cellObj = (Struct_1402b24d0_cellObj*)self->loadedData;
     }
     if (cellObj) {
-        cellX = cellObj->unk49B8;
+        cellX = cellObj->cellX;
     } else if (self->parentCell) {
         cellX = TESObjectCELL_GetDataX(self->parentCell);
     }
@@ -1540,7 +1540,7 @@ float TESObjectLAND::GetMinBlockHeight(int index /* src: GUESS (high) */) {
         Struct_1402b06c0_entryTable* entryTable = (Struct_1402b06c0_entryTable*)self->loadedData;  // src: GUESS (medium)
         float value;  // src: GUESS (medium)
         if (entryTable) {
-            value = *(float*)((char*)entryTable + 4 * (i + 0x121 * idx) + 0x20) + entryTable->unk49C0;
+            value = *(float*)((char*)entryTable + 4 * (i + 0x121 * idx) + 0x20) + entryTable->baseHeight;
         } else {
             Struct_1402b06c0_owner* owner = (Struct_1402b06c0_owner*)self->parentCell;  // src: GUESS (low)
             value = -2048.0f;

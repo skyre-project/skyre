@@ -259,6 +259,7 @@ static_assert(sizeof(Struct_1408735a0_savedSlot) == 0x158, "Struct_1408735a0_sav
 }
 namespace {
 // Struct_1408735a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatBehaviorThread at the same offsets
 struct Struct_1408735a0_self {
     unsigned char _pad_0[0x10];
     int unk10;  // 10
@@ -266,13 +267,13 @@ struct Struct_1408735a0_self {
     unsigned char unk18[0x100];         // 18
     unsigned int unk118;                // 118
     unsigned char _pad_11C[0x4];
-    unsigned int unk120;  // 120
+    unsigned int stackPos;  // 120
     unsigned char _pad_124[0x14];
-    void* unk138;  // 138
+    void* currentNode;  // 138
     unsigned char _pad_140[0x8];
-    unsigned char unk148[0x4];          // 148
-    unsigned int unk14C;                // 14C
-    unsigned char unk150[0x4];          // 150
+    unsigned char status[0x4];          // 148
+    unsigned int state;                // 14C
+    unsigned char flags[0x4];          // 150
     unsigned char unk154[0x1];          // 154 only its address is used: extent unknown
 };
 static_assert(sizeof(Struct_1408735a0_self) == 0x158, "Struct_1408735a0_self layout");
@@ -564,16 +565,16 @@ unsigned short* CombatBehaviorThread::SaveGame(BGSSaveGameBuffer* buf /* src: GU
     Struct_1408735a0_self* self /* src: GUESS (medium) */ = (Struct_1408735a0_self*)this;
     unsigned index = 0;  // src: GUESS (medium)
     buf->SaveDataEndian(&self->unk154, 4);
-    buf->SaveDataEndian(&self->unk148, 4);
-    buf->SaveDataEndian(&self->unk14C, 4);
-    buf->SaveDataEndian(&self->unk150, 4);
+    buf->SaveDataEndian(&self->status, 4);
+    buf->SaveDataEndian(&self->state, 4);
+    buf->SaveDataEndian(&self->flags, 4);
     // Publish 'self' in the thread-local slot at +0x6a0 for the duration of the emit, restored below.
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(unsigned long long)g_tls_index];
     void** tlsSlot = &tls->unk6A0;  // src: GUESS (medium)
     Struct_1408735a0_savedSlot* savedSlot = (Struct_1408735a0_savedSlot*)*tlsSlot;  // src: GUESS (medium)
     *tlsSlot = self;
-    unsigned savedFlags = self->unk120;  // src: GUESS (low)
-    unsigned short* savedList = (unsigned short*)self->unk138;  // src: GUESS (low)
+    unsigned savedFlags = self->stackPos;  // src: GUESS (low)
+    unsigned short* savedList = (unsigned short*)self->currentNode;  // src: GUESS (low)
     BGSSaveGameBuffer_SaveVariableSizedValue(buf, self->unk118);
     if (self->unk118) {
         do {
@@ -582,23 +583,23 @@ unsigned short* CombatBehaviorThread::SaveGame(BGSSaveGameBuffer* buf /* src: GU
             if (self->unk10 >= 0)
                 entries = *(char**)entries;
             Struct_1408735a0_entry* entry = (Struct_1408735a0_entry*)*(char**)(entries + 16 * index);  // src: GUESS (medium)
-            self->unk138 = entry;
+            self->currentNode = entry;
             buf->SaveString(entry->unk08);
             char* entriesAgain = (char*)&self->unk18;  // src: GUESS (medium)
             if (self->unk10 >= 0)
                 entriesAgain = *(char**)entriesAgain;
-            char* child = (char*)self->unk138;  // src: GUESS (medium)
-            self->unk120 = *(unsigned*)(entriesAgain + 16 * index + 8);
+            char* child = (char*)self->currentNode;  // src: GUESS (medium)
+            self->stackPos = *(unsigned*)(entriesAgain + 16 * index + 8);
             (*(void (**)(char*, char*, char*))(*(char**)child + 0x30))(child, (char*)self, (char*)buf);
             ++index;
         } while (index < self->unk118);
     }
     // Restore the state saved before the loop.
-    self->unk120 = savedFlags;
-    self->unk138 = savedList;
+    self->stackPos = savedFlags;
+    self->currentNode = savedList;
     *tlsSlot = savedSlot;
-    if (self->unk14C == 2) {
-        buf->SaveString(((Struct_1408735a0_unk138*)self->unk138)->unk08);
+    if (self->state == 2) {
+        buf->SaveString(((Struct_1408735a0_unk138*)self->currentNode)->unk08);
     }
     return savedList;  // src: GUESS (low)
 }

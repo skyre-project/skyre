@@ -182,10 +182,10 @@ struct Struct_1402fbd10_p {
 };
 }
 namespace {
-// Struct_1402fbd10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1402fbd10_self: a record only this function uses, as far as it is known; src: SHAPE (used as ScriptEventSourceHolder by the code it comes from or goes to, field names from there)
 struct Struct_1402fbd10_self {
     unsigned char _pad_0[0x6E0];
-    unsigned char unk6E0[0x8];  // 6E0  src: SHAPE (embedded object: address only)
+    unsigned char __vftable_BSTEventSource__6E0[0x8];  // 6E0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1402fbd10_self) == 0x6E8, "Struct_1402fbd10_self layout");
 }
@@ -251,10 +251,10 @@ struct Struct_p_a0_42 {
 };
 }
 namespace {
-// Struct_140409900_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140409900_self: a record only this function uses, as far as it is known; src: SHAPE (used as ScriptEventSourceHolder by the code it comes from or goes to, field names from there)
 struct Struct_140409900_self {
     unsigned char _pad_0[0x1080];
-    unsigned char unk1080[0x8];  // 1080  src: SHAPE (embedded object: address only)
+    unsigned char __vftable_BSTEventSource__1080[0x8];  // 1080  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140409900_self) == 0x1088, "Struct_140409900_self layout");
 }
@@ -302,10 +302,10 @@ struct Struct_1406c2af0_obj {
 };
 }
 namespace {
-// Struct_1406c2af0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1406c2af0_self: a record only this function uses, as far as it is known; src: SHAPE (used as ScriptEventSourceHolder by the code it comes from or goes to, field names from there)
 struct Struct_1406c2af0_self {
     unsigned char _pad_0[0x478];
-    unsigned char unk478[0x8];  // 478  src: SHAPE (embedded object: address only)
+    unsigned char __vftable_BSTEventSource__478[0x8];  // 478  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1406c2af0_self) == 0x480, "Struct_1406c2af0_self layout");
 }
@@ -400,7 +400,7 @@ void ScriptEventSourceHolder::SendLockChangedEvent(void* srcPtr__p) {
     SP20 tmp;  // src: GUESS (medium)
     tmp.p = (char*)srcPtr->unk00;
     if (tmp.p) _InterlockedIncrement((volatile long*)&((Struct_1402fbd10_p*)tmp.p)->unk28[0]);
-    sub_1402fb290(&self->unk6E0, &tmp.p);
+    sub_1402fb290(&self->__vftable_BSTEventSource__6E0, &tmp.p);
 }
 
 // sub_1403f5960  name: ScriptEventSourceHolder::QueueChangeNotification  // src: GUESS (confidence: low) (builds a ref-counted request record and submits it to a member subobject at self+0xec8; the sole nam)
@@ -430,7 +430,7 @@ void ScriptEventSourceHolder::ForwardRefPairToSubobject(void* refA__p, void* ref
     Struct_140409900_refA* refB /* src: GUESS (low) */ = (Struct_140409900_refA*)refB__p;
     // Copies both pointed-to refs into a local pair so the callee gets owned references.
     RefPair pair((char*)refA->unk00, (char*)refB->unk00);
-    sub_1404096c0(&self->unk1080, &pair);
+    sub_1404096c0(&self->__vftable_BSTEventSource__1080, &pair);
 }
 
 // sub_1406c2af0  name: ScriptEventSourceHolder::SendEquipEvent  // src: GUESS (confidence: high) (fills a record with the actor, the object, the original reference, the unique id and "equipped" and sends it to the holder's source of TESEquipEvent)
@@ -448,5 +448,5 @@ void ScriptEventSourceHolder::SendEquipEvent(void* objSlot__p, int a /* src: GUE
     rec.b = b;
     rec.c = c;
     rec.d = d;
-    BSTEventSource_TESEquipEvent_Notify(&self->unk478, &rec);
+    BSTEventSource_TESEquipEvent_Notify(&self->__vftable_BSTEventSource__478, &rec);
 }

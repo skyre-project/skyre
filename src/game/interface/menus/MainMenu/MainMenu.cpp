@@ -64,17 +64,17 @@ static_assert(sizeof(Struct_140959f90_DAT_143230530) == 0x18, "Struct_140959f90_
 }
 
 namespace {
-// Struct_140957e10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140957e10_self: a record only this function uses, as far as it is known; src: SHAPE (used as MainMenu by the code it comes from or goes to, field names from there)
 struct Struct_140957e10_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
     unsigned char unk10[0x20];          // 10  src: SHAPE (embedded object: address only)
     void* unk30;                        // 30
     void* unk38;                        // 38
-    void* unk40;                        // 40
+    void* __vftable_GFxFunctionHandler_;                        // 40
     unsigned int unk48;                 // 48
     unsigned char _pad_4C[0x4];
-    unsigned char unk50[0x1C];          // 50  src: SHAPE (embedded object: address only)
+    unsigned char gamerIconTexture[0x1C];          // 50  src: SHAPE (embedded object: address only)
     unsigned short unk6C;               // 6C
     unsigned char _pad_6E[0x2];
 };
@@ -891,13 +891,13 @@ MainMenu* MainMenu::StartMenu() {
     IMenu_ctor((char*)self);
     self->unk30 = BSTEventSink_BSSystemEvent_vftable;
     self->unk38 = BSTEventSink_BSSaveDataEvent_vftable;
-    self->unk40 = GRefCountImplCore_vftable;
+    self->__vftable_GFxFunctionHandler_ = GRefCountImplCore_vftable;
     self->unk48 = 1;
     self->unk00 = MainMenu_vftable;
     self->unk30 = MainMenu_vftable_BSTEventSink;
     self->unk38 = MainMenu_vftable_BSTEventSink_2;
-    self->unk40 = MainMenu_vftable_GFxFunctionHandler;
-    sub_14116f410((char*)&self->unk50);
+    self->__vftable_GFxFunctionHandler_ = MainMenu_vftable_GFxFunctionHandler;
+    sub_14116f410((char*)&self->gamerIconTexture);
     this->dlcLoadState = 0;
     self->unk6C = 0;
     this->isPressStartStateShown = 0;
@@ -916,7 +916,7 @@ MainMenu* MainMenu::StartMenu() {
     BSTEventSource_BSSaveDataEvent_RegisterSink(&saveUtil->sinks, &self->unk38);
     BSWin32SystemUtility* systemUtil = BSWin32SystemUtility_func();  // src: GUESS (medium) (singleton fetched for event source registration)
     BSTEventSource_AddEventSink((EventSource*)&systemUtil->sinks, &self->unk30);
-    ((BSScaleformExternalTexture*)&self->unk50)->SetTexture(0);
+    ((BSScaleformExternalTexture*)&self->gamerIconTexture)->SetTexture(0);
     GRefCountImplCore* movie = (GRefCountImplCore*)this->uiMovie;  // src: GUESS (low) (object stored at +0x10 by LoadMovie)
     if (movie)
         RefCountImpl_AddRef(movie);

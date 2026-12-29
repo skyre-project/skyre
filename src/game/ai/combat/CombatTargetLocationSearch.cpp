@@ -642,12 +642,12 @@ extern "C" int DAT_143254b44;
 extern "C" unsigned DAT_143254b40;
 extern "C" char DAT_1419558c0[];
 namespace {
-// Struct_140859fe0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140859fe0_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatTargetLocationSearch by the code it comes from or goes to, field names from there)
 struct Struct_140859fe0_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* targetLocationSearchResult;  // 10
     unsigned char _pad_18[0x58];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char resultLock[0x8];  // 70  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140859fe0_self) == 0x78, "Struct_140859fe0_self layout");
 }
@@ -1471,8 +1471,8 @@ unsigned long CombatTargetLocationSearch::ClearSearchResult() {
     SKD_FN(140859fe0);
     Struct_140859fe0_self* self /* src: GUESS (high) object at lock base; lock is at +0x70 */ = (Struct_140859fe0_self*)this;
     Struct_140859fe0_guardRecord* guardRecord;  // src: GUESS (medium) lock-owner record filled by the BSAutoLock guard
-    unsigned long lockResult = (unsigned long)(unsigned long long)BSAutoLock_BSSpinLock_ctor(&guardRecord, &self->unk70);  // src: GUESS (low)
-    self->unk10 = 0;
+    unsigned long lockResult = (unsigned long)(unsigned long long)BSAutoLock_BSSpinLock_ctor(&guardRecord, &self->resultLock);  // src: GUESS (low)
+    self->targetLocationSearchResult = 0;
     Struct_140859fe0_guardRecord* record = guardRecord;  // src: GUESS (medium) owner record, [0] = thread id, [4] = recursion count
     if (record) {
         _mm_lfence();

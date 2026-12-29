@@ -261,10 +261,11 @@ static_assert(sizeof(Struct_14151e9c0_linked_unk70) == 0x21, "Struct_14151e9c0_l
 
 namespace {
 // Struct_14151e9c0_linked: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSShaderProperty at the same offsets
 struct Struct_14151e9c0_linked {
     void* unk00;  // 00
     unsigned char _pad_8[0x68];
-    Struct_14151e9c0_linked_unk70* unk70;  // 70
+    Struct_14151e9c0_linked_unk70* lightData;  // 70
 };
 static_assert(sizeof(Struct_14151e9c0_linked) == 0x78, "Struct_14151e9c0_linked layout");
 }
@@ -465,12 +466,12 @@ static_assert(sizeof(Struct_14151ed40_list) == 0x8, "Struct_14151ed40_list layou
 // Opaque_14151ed40_arg2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14151ed40_arg2;
 namespace {
-// Struct_14151ed40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14151ed40_self: a record only this function uses, as far as it is known; src: SHAPE (used as BSShaderAccumulator by the code it comes from or goes to, field names from there)
 struct Struct_14151ed40_self {
     unsigned char _pad_0[0x130];
-    void* unk130;  // 130
+    void* batchRenderer;  // 130
     unsigned char _pad_138[0x18];
-    unsigned int unk150;  // 150
+    unsigned int renderMode;  // 150
     unsigned char _pad_154[0x4];
 };
 static_assert(sizeof(Struct_14151ed40_self) == 0x158, "Struct_14151ed40_self layout");
@@ -784,7 +785,7 @@ char BSShaderAccumulator::RegisterObject_LocalMap(void* ref /* src: GUESS (low) 
                 if (childObj) {
                     Struct_14151e9c0_linked* linked = (Struct_14151e9c0_linked*)childObj->additionalShaderProperty;  // src: GUESS (low)
                     if (linked) {
-                        linked->unk70->unk20 = savedFlag;
+                        linked->lightData->unk20 = savedFlag;
                         s64* items = (s64*)((BSShaderProperty*)linked)->GetRenderPasses_LocalMap((BSGeometry*)ref, this->renderMode, this);  // src: GUESS (low)
                         if (items) {
                             for (Struct_14151e9c0_it* it = (Struct_14151e9c0_it*)(*items); it; it = (Struct_14151e9c0_it*)it->unk28) {  // src: GUESS (medium)
@@ -1139,7 +1140,7 @@ char BSShaderAccumulator::ProcessEntryList(void* arg2__p, char* target /* src: G
     Opaque_14151ed40_arg2* lookupKey /* src: GUESS (low) */ = (Opaque_14151ed40_arg2*)arg2__p;
     // Ask the target's virtual lookup for the entry list keyed by self's 0x150 field.
     Struct_14151ed40_list* list = (Struct_14151ed40_list*)(*(void* (**)(void*, void*, unsigned int, void*))(*(char**)target + 0x150))(  // src: GUESS (low)
-        target, lookupKey, self->unk150, self);  // src: GUESS (medium)
+        target, lookupKey, self->renderMode, self);  // src: GUESS (medium)
     if (!list)
         return 1;
     Struct_14151ed40_entry* entry = (Struct_14151ed40_entry*)list->unk00;  // src: GUESS (medium)
@@ -1154,7 +1155,7 @@ char BSShaderAccumulator::ProcessEntryList(void* arg2__p, char* target /* src: G
             if (entry->unk1C == 7) {
                 mode = 1;
             LABEL_8:
-                BSBatchRenderer_RegisterPassGeometryGroup((BSBatchRenderer*)self->unk130, entry, mode, 0);
+                BSBatchRenderer_RegisterPassGeometryGroup((BSBatchRenderer*)self->batchRenderer, entry, mode, 0);
             }
         }
         entry = (Struct_14151ed40_entry*)entry->unk28;

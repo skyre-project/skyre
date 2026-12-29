@@ -40,14 +40,14 @@ static_assert(sizeof(Struct_140df8e00_img) == 0xC, "Struct_140df8e00_img layout"
 }
 
 namespace {
-// Struct_140df8e00_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140df8e00_v9: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxResourceFileInfo, field names from there)
 struct Struct_140df8e00_v9 {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int Format;  // 10
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    void* pExporterInfo;                        // 18
+    unsigned char FileName[0x8];           // 20  src: SHAPE (embedded object: address only)
     unsigned short unk28;               // 28
     unsigned short unk2A;               // 2A
     unsigned int unk2C;                 // 2C
@@ -152,7 +152,7 @@ extern "C" unsigned int sub_140df8e00(GFxImageFileResourceCreator* a1, Struct_14
     char* v8 = nullptr;
     if (v9) {
         GFxResourceFileInfo_ctor_06840(v9, a2);
-        v9->unk00 = vtbl_141a3c280;
+        v9->__vftable = vtbl_141a3c280;
         GString_ctor_fc9d0(&v9->unk38);
         v9->unk28 = a2->unk28;
         v9->unk2A = a2->unk2A;
@@ -161,10 +161,10 @@ extern "C" unsigned int sub_140df8e00(GFxImageFileResourceCreator* a1, Struct_14
         v9 = nullptr;
     }
 
-    if (v9->unk10 == 1) {
-        uint32_t* p = (uint32_t*)v9->unk18;
+    if (v9->Format == 1) {
+        uint32_t* p = (uint32_t*)v9->pExporterInfo;
         if (p)
-            v9->unk10 = *p;
+            v9->Format = *p;
     }
 
     UrlBuilderInfo urlInfo;
@@ -175,9 +175,9 @@ extern "C" unsigned int sub_140df8e00(GFxImageFileResourceCreator* a1, Struct_14
     GFxMovieDefBindStates* state10 = a4->pBindStates;
     void* urlBuilder = (void*)state10->pURLBulider;
     if (urlBuilder) {
-        (*(void (**)(void*, void*, void*))(*(char**)urlBuilder + 0x8))(urlBuilder, &v9->unk20, &urlInfo);
+        (*(void (**)(void*, void*, void*))(*(char**)urlBuilder + 0x8))(urlBuilder, &v9->FileName, &urlInfo);
     } else {
-        GFxURLBuilder_DefaultBuildURL((unsigned long long*)&v9->unk20, (unsigned long long*)&urlInfo);
+        GFxURLBuilder_DefaultBuildURL((unsigned long long*)&v9->FileName, (unsigned long long*)&urlInfo);
     }
 
     state10 = a4->pBindStates;
@@ -244,7 +244,7 @@ extern "C" unsigned int sub_140df8e00(GFxImageFileResourceCreator* a1, Struct_14
             }
         }
         BSFixedString_Set(&errStr, "Failed to load image '");
-        GString_add(&errStr, (u64*)&v9->unk20);
+        GString_add(&errStr, (u64*)&v9->FileName);
         GString_AppendString_fdd30(&errStr, "'", -1);
         GFxResourceLib_ResourceSlot_CancelResolve(bindData.res, (void*)&((GString__DataDesc*)(errStr & ~3ULL))->Data[0]);
 

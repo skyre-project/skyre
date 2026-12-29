@@ -834,11 +834,12 @@ static_assert(sizeof(Struct_1414d2c90_cursor) == 0x10, "Struct_1414d2c90_cursor 
 }
 namespace {
 // Struct_1414d2c90_reader: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSScript::Internal::CodeTasklet at the same offsets
 struct Struct_1414d2c90_reader {
     unsigned char _pad_0[0x3C];
-    unsigned char unk3C;  // 3C
+    unsigned char jumpBitCount;  // 3C
     unsigned char _pad_3D[0xB];
-    unsigned long long unk48;  // 48
+    unsigned long long instructionDataStart;  // 48
 };
 static_assert(sizeof(Struct_1414d2c90_reader) == 0x50, "Struct_1414d2c90_reader layout");
 }
@@ -1895,7 +1896,7 @@ unsigned long long BSScript__Internal__CodeTasklet::HandleJump(void* akArgStream
     Struct_1414d2c90_reader* reader /* src: GUESS (low) */ = (Struct_1414d2c90_reader*)this;
     Struct_1414d2c90_cursor* akArgStream /* name src: FO4_PDB */ = (Struct_1414d2c90_cursor*)akArgStream__p;
     // reader+0x3c holds the bit count to read from the stream
-    unsigned long long bitCount = reader->unk3C;  // src: GUESS (medium)
+    unsigned long long bitCount = reader->jumpBitCount;  // src: GUESS (medium)
     unsigned long long bitOffset = akArgStream->unk08;  // src: GUESS (medium)
     Struct_1414d2c90_words* words = (Struct_1414d2c90_words*)akArgStream->unk00;  // src: GUESS (medium)
     u64 endBit = bitOffset + bitCount;  // src: GUESS (medium)
@@ -1906,7 +1907,7 @@ unsigned long long BSScript__Internal__CodeTasklet::HandleJump(void* akArgStream
     // advance the cursor: bit position within the word, and word pointer
     akArgStream->unk08 = endBit & 0x3f;
     akArgStream->unk00 = (unsigned long long*)words + (endBit >> 6);
-    unsigned long long base = reader->unk48;  // src: GUESS (medium)
+    unsigned long long base = reader->instructionDataStart;  // src: GUESS (medium)
     unsigned long long masked = value & ((1ULL << bitCount) - 1);  // src: GUESS (medium)
     unsigned long long tmp[2];  // src: GUESS (low)
     tmp[1] = masked & 0x3f;

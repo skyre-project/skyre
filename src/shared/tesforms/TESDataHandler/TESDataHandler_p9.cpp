@@ -336,10 +336,10 @@ struct TagScope_1401bdca0 {
 // sub_1401be710 (SkyrimSE.exe 1.7.104.0): walk intrusive list at self+0xd60 (node: [0]=value, [1]=next); f(value, head, false)
 struct TESFile;
 namespace {
-// Struct_1401be710_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1401be710_self: a record only this function uses, as far as it is known; src: SHAPE (used as TESDataHandler by the code it comes from or goes to, field names from there)
 struct Struct_1401be710_self {
     unsigned char _pad_0[0xD60];
-    unsigned char unkD60[0x8];  // D60  src: SHAPE (embedded object: address only)
+    unsigned char files[0x8];  // D60  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1401be710_self) == 0xD68, "Struct_1401be710_self layout");
 }
@@ -1043,9 +1043,9 @@ long long TESDataHandler::ClearFileList() {
 void TESDataHandler::RegenFileListIndexTables() {
     SKD_FN(1401be710);
     Struct_1401be710_self* self = (Struct_1401be710_self*)this;
-    void** node = (void**)&self->unkD60;  // src: GUESS (medium) list cursor, walked via [1]
+    void** node = (void**)&self->files;  // src: GUESS (medium) list cursor, walked via [1]
     while (node != 0 && (node[1] != 0 || node[0] != 0)) {
-        TESFile_GenIndexTable((TESFile*)node[0], &self->unkD60, false);
+        TESFile_GenIndexTable((TESFile*)node[0], &self->files, false);
         node = (void**)node[1];
     }
 }

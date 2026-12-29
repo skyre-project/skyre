@@ -674,10 +674,10 @@ struct Struct_14132e070_res {
 static_assert(sizeof(Struct_14132e070_res) == 0x10, "Struct_14132e070_res layout");
 }
 namespace {
-// Struct_14132e070_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14132e070_owner: a record only this function uses, as far as it is known; src: SHAPE (used as BSPlatform::BSUserContentSearcherAgent by the code it comes from or goes to, field names from there)
 struct Struct_14132e070_owner {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* bethesdaPlatform;  // 08
 };
 static_assert(sizeof(Struct_14132e070_owner) == 0x10, "Struct_14132e070_owner layout");
 }
@@ -1440,7 +1440,7 @@ uint64_t BSPlatform__BSUserContentSearcherAgent::ListAuthoredCollection(u64 done
     Struct_14132e070_owner* owner /* src: GUESS (low) */ = (Struct_14132e070_owner*)this;
     StdFuncGuard guard{doneCallback};
     uint64_t result = 0xFFFFFFFFFFFFFFFFULL;  // src: GUESS (medium)
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(owner->unk08)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(owner->bethesdaPlatform)) {
         StackBlock blk;
         blk.req[0x04] = 0;
         blk.req[0x0C] = 0;

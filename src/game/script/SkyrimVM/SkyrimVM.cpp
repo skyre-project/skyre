@@ -305,10 +305,10 @@ static_assert(sizeof(Struct_1409d6580_holder) == 0x638, "Struct_1409d6580_holder
 }
 
 namespace {
-// Struct_1409dc950_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1409dc950_self: a record only this function uses, as far as it is known; src: SHAPE (used as SkyrimVM by the code it comes from or goes to, field names from there)
 struct Struct_1409dc950_self {
     unsigned char _pad_0[0x338];
-    unsigned char unk338[0x1F8];        // 338  src: SHAPE (embedded object: address only)
+    unsigned char handlePolicy[0x1F8];        // 338  src: SHAPE (embedded object: address only)
     unsigned char unk530[0x8];          // 530  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1409dc950_self) == 0x538, "Struct_1409dc950_self layout");
@@ -324,12 +324,12 @@ static_assert(sizeof(Struct_1409ddb90_c) == 0x10, "Struct_1409ddb90_c layout");
 }
 
 namespace {
-// Struct_1409df7d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1409df7d0_self: a record only this function uses, as far as it is known; src: SHAPE (used as SkyrimVM by the code it comes from or goes to, field names from there)
 struct Struct_1409df7d0_self {
     unsigned char _pad_0[0xD0];
     unsigned char unkD0[0x198];         // D0  src: SHAPE (embedded object: address only)
     unsigned char unk268[0xD0];         // 268  src: SHAPE (embedded object: address only)
-    unsigned char unk338[0x10];         // 338  src: SHAPE (embedded object: address only)
+    unsigned char handlePolicy[0x10];         // 338  src: SHAPE (embedded object: address only)
     unsigned char unk348[0x8];          // 348  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1409df7d0_self) == 0x350, "Struct_1409df7d0_self layout");
@@ -746,12 +746,12 @@ static_assert(sizeof(Struct_1409d6580_refObj480) == 0x10, "Struct_1409d6580_refO
 }
 
 namespace {
-// Struct_1409db6c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1409db6c0_self: a record only this function uses, as far as it is known; src: SHAPE (used as SkyrimVM by the code it comes from or goes to, field names from there)
 struct Struct_1409db6c0_self {
     unsigned char _pad_0[0x1E0];
     void* unk1E0;  // 1E0
     unsigned char _pad_1E8[0x150];
-    unsigned char unk338[0x8];  // 338  src: SHAPE (embedded object: address only)
+    unsigned char handlePolicy[0x8];  // 338  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1409db6c0_self) == 0x340, "Struct_1409db6c0_self layout");
 }
@@ -776,67 +776,67 @@ static_assert(sizeof(Struct_1409dbac0_base) == 0x218, "Struct_1409dbac0_base lay
 }
 
 namespace {
-// Struct_1409dce00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1409dce00_self: a record only this function uses, as far as it is known; src: SHAPE (used as SkyrimVM by the code it comes from or goes to, field names from there)
 struct Struct_1409dce00_self {
     unsigned char _pad_0[0x188];
     void* unk188;  // 188
     unsigned char _pad_190[0x1A8];
-    unsigned char unk338[0x8];  // 338  src: SHAPE (embedded object: address only)
+    unsigned char handlePolicy[0x8];  // 338  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1409dce00_self) == 0x340, "Struct_1409dce00_self layout");
 }
 
 namespace {
-// Struct_1409dcf60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1409dcf60_self: a record only this function uses, as far as it is known; src: SHAPE (used as SkyrimVM by the code it comes from or goes to, field names from there)
 struct Struct_1409dcf60_self {
     unsigned char _pad_0[0x180];
     void* unk180;  // 180
     unsigned char _pad_188[0x1B0];
-    unsigned char unk338[0x8];  // 338  src: SHAPE (embedded object: address only)
+    unsigned char handlePolicy[0x8];  // 338  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1409dcf60_self) == 0x340, "Struct_1409dcf60_self layout");
 }
 
 namespace {
-// Struct_1409dd110_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1409dd110_self: a record only this function uses, as far as it is known; src: SHAPE (used as SkyrimVM by the code it comes from or goes to, field names from there)
 struct Struct_1409dd110_self {
     unsigned char _pad_0[0x170];
     void* unk170;  // 170
     unsigned char _pad_178[0x1C0];
-    unsigned char unk338[0x8];  // 338  src: SHAPE (embedded object: address only)
+    unsigned char handlePolicy[0x8];  // 338  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1409dd110_self) == 0x340, "Struct_1409dd110_self layout");
 }
 
 namespace {
-// Struct_1409dd8e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1409dd8e0_self: a record only this function uses, as far as it is known; src: SHAPE (used as SkyrimVM by the code it comes from or goes to, field names from there)
 struct Struct_1409dd8e0_self {
     unsigned char _pad_0[0x148];
     char* unk148;  // 148
     unsigned char _pad_150[0x1E8];
-    unsigned char unk338[0x8];  // 338  src: SHAPE (embedded object: address only)
+    unsigned char handlePolicy[0x8];  // 338  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1409dd8e0_self) == 0x340, "Struct_1409dd8e0_self layout");
 }
 
 namespace {
-// Struct_1409de150_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1409de150_self: a record only this function uses, as far as it is known; src: SHAPE (used as SkyrimVM by the code it comes from or goes to, field names from there)
 struct Struct_1409de150_self {
     unsigned char _pad_0[0x130];
     void* unk130;  // 130
     unsigned char _pad_138[0x200];
-    unsigned char unk338[0x8];  // 338  src: SHAPE (embedded object: address only)
+    unsigned char handlePolicy[0x8];  // 338  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1409de150_self) == 0x340, "Struct_1409de150_self layout");
 }
 
 namespace {
-// Struct_1409dee70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1409dee70_self: a record only this function uses, as far as it is known; src: SHAPE (used as SkyrimVM by the code it comes from or goes to, field names from there)
 struct Struct_1409dee70_self {
     unsigned char _pad_0[0xF8];
     void* unkF8;  // F8
     unsigned char _pad_100[0x238];
-    unsigned char unk338[0x8];  // 338  src: SHAPE (embedded object: address only)
+    unsigned char handlePolicy[0x8];  // 338  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1409dee70_self) == 0x340, "Struct_1409dee70_self layout");
 }
@@ -855,12 +855,12 @@ static_assert(sizeof(Struct_1409df260_self) == 0x678, "Struct_1409df260_self lay
 }
 
 namespace {
-// Struct_1409e0ff0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1409e0ff0_self: a record only this function uses, as far as it is known; src: SHAPE (used as SkyrimVM by the code it comes from or goes to, field names from there)
 struct Struct_1409e0ff0_self {
     unsigned char _pad_0[0x78];
     void* unk78;  // 78
     unsigned char _pad_80[0x2B8];
-    unsigned char unk338[0x8];  // 338  src: SHAPE (embedded object: address only)
+    unsigned char handlePolicy[0x8];  // 338  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1409e0ff0_self) == 0x340, "Struct_1409e0ff0_self layout");
 }
@@ -1074,6 +1074,7 @@ static_assert(sizeof(Struct_1409d5760_self) == 0x8958, "Struct_1409d5760_self la
 
 namespace {
 // Struct_1409dfa40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of SkyrimVM at the same offsets
 struct Struct_1409dfa40_self {
     unsigned char _pad_0[0xC8];
     long long unkC8;  // C8
@@ -1081,7 +1082,7 @@ struct Struct_1409dfa40_self {
     unsigned char unk658[0x14];         // 658  src: SHAPE (embedded object: address only)
     unsigned int unk66C;                // 66C
     unsigned char _pad_670[0x18];
-    Struct_1409dfa40_base_el* unk688;  // 688
+    Struct_1409dfa40_base_el* frozenLock;  // 688
 };
 static_assert(sizeof(Struct_1409dfa40_self) == 0x690, "Struct_1409dfa40_self layout");
 }
@@ -4707,7 +4708,7 @@ long long SkyrimVM::ProcessEvent(TESTrackedStatsEvent* event /* src: GUESS (medi
 
     long long* cur = 0;  // src: GUESS (high) iterator over key table
     long long* end = 0;  // src: GUESS (high) end of key table
-    Struct_1409dfa40_base_el* base = self->unk688;  // src: GUESS (medium) key table base
+    Struct_1409dfa40_base_el* base = self->frozenLock;  // src: GUESS (medium) key table base
     if (base) {
         end = (long long*)base[self->unk66C].unk00;
         char found = 0;  // src: GUESS (high) skip-empty loop flag

@@ -109,10 +109,11 @@ static_assert(sizeof(Struct_140bd5770_owner) == 0xA0, "Struct_140bd5770_owner la
 }
 namespace {
 // Struct_140bd5770_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BShkbAnimationGraph at the same offsets
 struct Struct_140bd5770_self {
     unsigned char _pad_0[0x200];
-    void* unk200;                       // 200
-    void* unk208;                       // 208
+    void* projectDBData;                       // 200
+    void* behaviorGraph;                       // 208
 };
 static_assert(sizeof(Struct_140bd5770_self) == 0x210, "Struct_140bd5770_self layout");
 }
@@ -142,10 +143,11 @@ static_assert(sizeof(Struct_140bd5830_owner) == 0xA0, "Struct_140bd5830_owner la
 }
 namespace {
 // Struct_140bd5830_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BShkbAnimationGraph at the same offsets
 struct Struct_140bd5830_self {
     unsigned char _pad_0[0x200];
-    void* unk200;                       // 200
-    void* unk208;                       // 208
+    void* projectDBData;                       // 200
+    void* behaviorGraph;                       // 208
 };
 static_assert(sizeof(Struct_140bd5830_self) == 0x210, "Struct_140bd5830_self layout");
 }
@@ -324,10 +326,10 @@ char BShkbAnimationGraph::GetVariableValue_140bd5770(u64* key_ptr /* src: GUESS 
     Struct_140bd5770_self* self /* src: GUESS (medium) */ = (Struct_140bd5770_self*)this;
     Opaque_140bd5770_ctx* ctx /* src: GUESS (low) */ = (Opaque_140bd5770_ctx*)ctx__p;
     // Lazy variable-value set lookup (GetLazyVariableValueSet); null means no set.
-    BShkbGraphVariableValueTable* valueSet = (BShkbGraphVariableValueTable*)((void* (*)(char*, unsigned long long*, unsigned*, void*))BShkbUtils_GetCurrentVariableSetFromGraph)((char*)self->unk208, key_ptr, out_value, ctx);  // src: GUESS (medium)
+    BShkbGraphVariableValueTable* valueSet = (BShkbGraphVariableValueTable*)((void* (*)(char*, unsigned long long*, unsigned*, void*))BShkbUtils_GetCurrentVariableSetFromGraph)((char*)self->behaviorGraph, key_ptr, out_value, ctx);  // src: GUESS (medium)
     if (!valueSet)
         return 0;
-    Struct_140bd5770_owner* owner = (Struct_140bd5770_owner*)self->unk200;  // src: GUESS (medium)
+    Struct_140bd5770_owner* owner = (Struct_140bd5770_owner*)self->projectDBData;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, *key_ptr);
     char* buckets = (char*)owner->unk98;  // src: GUESS (medium)
@@ -354,10 +356,10 @@ char BShkbAnimationGraph::GetVariableValue_140bd5770(u64* key_ptr /* src: GUESS 
 char BShkbAnimationGraph::GetBoolVariable(u64* key /* src: GUESS (medium) */, bool* outFlag /* src: GUESS (medium) */, long long flags /* src: GUESS (low) */) {
     SKD_FN(140bd5830);
     Struct_140bd5830_self* self /* src: GUESS (medium) */ = (Struct_140bd5830_self*)this;
-    BShkbGraphVariableValueTable* table = ((BShkbGraphVariableValueTable * (*)(char* p /* src: GUESS (low) */)) BShkbUtils_GetCurrentVariableSetFromGraph)((char*)self->unk208);  // src: GUESS (medium)
+    BShkbGraphVariableValueTable* table = ((BShkbGraphVariableValueTable * (*)(char* p /* src: GUESS (low) */)) BShkbUtils_GetCurrentVariableSetFromGraph)((char*)self->behaviorGraph);  // src: GUESS (medium)
     if (!table)
         return 0;
-    Struct_140bd5830_owner* owner = (Struct_140bd5830_owner*)self->unk200;  // src: GUESS (medium)
+    Struct_140bd5830_owner* owner = (Struct_140bd5830_owner*)self->projectDBData;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     ((unsigned long long (*)(void* out /* src: GUESS (low) */, unsigned long long key /* src: GUESS (low) */))BSCRC32_CRC_8Bytes)(&hash, *key);
     char* buckets = (char*)owner->unk98;  // src: GUESS (medium)

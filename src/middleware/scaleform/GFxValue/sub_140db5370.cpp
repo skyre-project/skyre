@@ -50,14 +50,15 @@ static_assert(sizeof(Struct_140db5370_v33) == 0x14, "Struct_140db5370_v33 layout
 
 namespace {
 // Struct_140db5370_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASObject at the same offsets
 struct Struct_140db5370_v15 {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int RefCount;  // 10
     unsigned char _pad_14[0xC];
-    void* unk20;  // 20
+    void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x8];
-    long long unk30;  // 30
+    long long pProto;  // 30
     unsigned char _pad_38[0x30];
     long long unk68;                    // 68
     unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
@@ -192,20 +193,20 @@ extern "C" GASFunctionRef* sub_140db5370(GASFunctionRef* a1, Struct_140db5370_a2
         Struct_140db5370_v16* v16 = (Struct_140db5370_v16*)GASGlobalContext_GetPrototype((char*)a2, 1);
         GASObject_ctor_10ff0(v15, (void**)&v27);
         v15->unk68 = 0;
-        v15->unk00 = GASNumberObject_vftable;
-        v15->unk20 = GASNumberObject_vftable_GASObjectInterface;
+        v15->__vftable = GASNumberObject_vftable;
+        v15->objectInterfaceVtable = GASNumberObject_vftable_GASObjectInterface;
         GStringLH_ctor_fd1b0(&v15->unk70);
-        if (v15->unk30 == 0) {
-            Struct_140db5370_vt* vt = (Struct_140db5370_vt*)v15->unk20;
+        if (v15->pProto == 0) {
+            Struct_140db5370_vt* vt = (Struct_140db5370_vt*)v15->objectInterfaceVtable;
             unsigned char mode = 3;
             v29.type = 0xA;
-            (*(IfaceFn*)vt->unk50)(&v15->unk20, &v27, &a2->unk280, &v29, &mode);
+            (*(IfaceFn*)vt->unk50)(&v15->objectInterfaceVtable, &v27, &a2->unk280, &v29, &mode);
             GASValue_dtor((char*)&v29);
         }
         if (v16)
             v16->unk10 = (v16->unk10 + 1) & 0x8FFFFFFF;
-        release(v15->unk30);
-        v15->unk30 = (unsigned long long)v16;
+        release(v15->pProto);
+        v15->pProto = (unsigned long long)v16;
         v15->unk90 = 0;
         v15->unk80 = 0;
         v15->unk88 = 0;
@@ -213,17 +214,17 @@ extern "C" GASFunctionRef* sub_140db5370(GASFunctionRef* a1, Struct_140db5370_a2
         v15->unk98 = 0;
         v15->unkA0 = 0;
         v15->unkB0 = 0;
-        v15->unk00 = GASPrototype_GASNumberObject_GASEnvironment_vftable;
-        v15->unk20 = GASPrototype_GASNumberObject_GASEnvironment_vftable_20;
+        v15->__vftable = GASPrototype_GASNumberObject_GASEnvironment_vftable;
+        v15->objectInterfaceVtable = GASPrototype_GASNumberObject_GASEnvironment_vftable_20;
         v15->unk78 = GASPrototype_GASNumberObject_GASEnvironment_vftable_78;
         GASObject_SetConstMemberRaw((char*)&v15->unk78, (char*)v15, (long long**)&v27, a1);
         unsigned char b1 = 1;
-        v15->unk00 = DAT_141a339e8;
-        v15->unk20 = DAT_141a33a30;
+        v15->__vftable = DAT_141a339e8;
+        v15->objectInterfaceVtable = DAT_141a33a30;
         v15->unk78 = DAT_141a33ad8;
         GASPrototypeBase_InitFunctionMembers((unsigned long long)&v15->unk78, (long long)v15, (long long*)&v27, (long long*)DAT_141a33720,
                                              (unsigned long long)&b1);
-        v15->unk10 = (v15->unk10 + 1) & 0x8FFFFFFF;
+        v15->RefCount = (v15->RefCount + 1) & 0x8FFFFFFF;
     } else {
         v15 = 0;
     }

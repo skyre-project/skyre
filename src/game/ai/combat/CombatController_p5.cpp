@@ -57,14 +57,14 @@ struct Rel {
 };
 }
 namespace {
-// Struct_1405629f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1405629f0_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatController by the code it comes from or goes to, field names from there)
 struct Struct_1405629f0_self {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* aimControllers;  // 50
     unsigned char _pad_58[0x8];
     unsigned int unk60;  // 60
     unsigned char _pad_64[0x4];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char aimControllerLock[0x8];  // 68  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1405629f0_self) == 0x70, "Struct_1405629f0_self layout");
 }
@@ -164,12 +164,12 @@ bool CombatController::GetAimLocation_1405629f0(void* key /* src: GUESS (medium)
     Struct_1405629f0_self* self = (Struct_1405629f0_self*)this;
     unsigned* lockState;  // src: GUESS (medium) (recursive lock owner/count pair)
     // take the recursive lock on this+0x68 (BSAutoLock<BSSpinLock>)
-    BSAutoLock_BSSpinLock_ctor(&lockState, &self->unk68);
+    BSAutoLock_BSSpinLock_ctor(&lockState, &self->aimControllerLock);
     bool found = false;  // src: GUESS (high)
     unsigned long long index = 0;  // src: GUESS (high)
     if (self->unk60 != 0) {
         do {
-            Struct_1405629f0_entry* entry = (Struct_1405629f0_entry*)((char**)self->unk50)[index];  // src: GUESS (high)
+            Struct_1405629f0_entry* entry = (Struct_1405629f0_entry*)((char**)self->aimControllers)[index];  // src: GUESS (high)
             if (((~(unsigned char)(entry->unk3C >> 1)) & 1) != 0 && entry->unk10 == key) {
                 out[0] = entry->unk18;
                 out[1] = entry->unk1C;

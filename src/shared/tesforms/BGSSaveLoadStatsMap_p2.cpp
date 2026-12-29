@@ -563,10 +563,10 @@ namespace {
 struct Struct_140635b60_target;
 }
 namespace {
-// Struct_140635b60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140635b60_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSSaveLoadStatsMap by the code it comes from or goes to, field names from there)
 struct Struct_140635b60_self {
     unsigned char _pad_0[0x30];
-    Struct_140635b60_target* unk30;  // 30
+    Struct_140635b60_target* file;  // 30
 };
 static_assert(sizeof(Struct_140635b60_self) == 0x38, "Struct_140635b60_self layout");
 }
@@ -582,10 +582,10 @@ static_assert(sizeof(Struct_140635b60_target) == 0x20, "Struct_140635b60_target 
 }
 struct MemoryManager;
 namespace {
-// Struct_140635bb0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140635bb0_owner: a record only this function uses, as far as it is known; src: SHAPE (used as BGSSaveLoadStatsMap by the code it comes from or goes to, field names from there)
 struct Struct_140635bb0_owner {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char miscSaveStats[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140635bb0_owner) == 0x28, "Struct_140635bb0_owner layout");
 }
@@ -1419,7 +1419,7 @@ unsigned int BGSSaveLoadStatsMap::GetCompressedSize(FormSaveRecord* in /* src: G
 void BGSSaveLoadStatsMap::WriteFile_140635b60(const char* s) {
     SKD_FN(140635b60);
     Struct_140635b60_self* self = (Struct_140635b60_self*)this;
-    Struct_140635b60_target* target = self->unk30;  // src: GUESS (low) (object at self+0x30, no header shown)
+    Struct_140635b60_target* target = self->file;  // src: GUESS (low) (object at self+0x30, no header shown)
     if (target) {
         u64 len = -1;  // src: GUESS (medium) (strlen loop, unsigned counter) [retyped len -> u64: GUESS (confidence: low), read off the code]
         do
@@ -1443,7 +1443,7 @@ void BGSSaveLoadStatsMap::AddMiscSaveStat(const char* name /* src: GUESS (high) 
     entry->b = valueB;
 
     bool done = false;  // src: GUESS (high)
-    ListNode* head = (ListNode*)&owner->unk20;  // src: GUESS (high)
+    ListNode* head = (ListNode*)&owner->miscSaveStats;  // src: GUESS (high)
     ListNode* cur = head;  // src: GUESS (high)
     ListNode* prev = nullptr;  // src: GUESS (high)
     while (cur && !done) {

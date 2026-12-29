@@ -34,14 +34,14 @@ struct Struct_140b57710_off {
 }
 
 namespace {
-// Struct_140b57710_ts: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140b57710_ts: the part of an object this function uses; src: SHAPE (a view, passed to methods of hkLifoAllocator, field names from there)
 struct Struct_140b57710_ts {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int slabSize;  // 10
     unsigned char _pad_14[0x4];
-    long long unk18;                    // 18
-    unsigned long long unk20;           // 20
-    long long unk28;                    // 28
+    long long cur;                    // 18
+    unsigned long long end;           // 20
+    long long firstNonLifoEnd;                    // 28
 };
 static_assert(sizeof(Struct_140b57710_ts) == 0x30, "Struct_140b57710_ts layout");
 }
@@ -123,13 +123,13 @@ extern "C" void sub_140b57710(hkpWorld* self, hkpPhantom* p2, int p3) {
         a.n = n;
         if (n != 0) {
             Struct_140b57710_ts* ts = (Struct_140b57710_ts*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            a.alloc = ts->unk18;
+            a.alloc = ts->cur;
             unsigned sz = (n * 0x10 + 0x7f) & 0xffffff80;
             unsigned long long nx = (long long)(int)sz + a.alloc;
-            if (ts->unk10 < (int)sz || ts->unk20 < nx)
+            if (ts->slabSize < (int)sz || ts->end < nx)
                 a.alloc = hkLifoAllocator_allocateFromNewSlab(ts, sz);  // retail 0x140b577dc: rcx = TLS lifo, edx = size
             else
-                ts->unk18 = nx;
+                ts->cur = nx;
         }
         a.cap = n | 0x80000000;
         a.data = a.alloc;
@@ -167,10 +167,10 @@ extern "C" void sub_140b57710(hkpWorld* self, hkpPhantom* p2, int p3) {
         a.size = sz2;
         Struct_140b57710_ts* ts = (Struct_140b57710_ts*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         unsigned r8 = (fsz + 0xf) & 0xfffffff0;
-        if ((int)fsz > ts->unk10 || (long long)(int)r8 + al != ts->unk18 || ts->unk28 == al)
+        if ((int)fsz > ts->slabSize || (long long)(int)r8 + al != ts->cur || ts->firstNonLifoEnd == al)
             hkLifoAllocator_slowBlockFree(ts, al, r8);
         else
-            ts->unk18 = al;
+            ts->cur = al;
         a.size = 0;
         if ((int)a.cap >= 0)
             ((FreeFn)((void**)hkContainerHeapAllocator_s_alloc[0])[4])(hkContainerHeapAllocator_s_alloc, (void*)a.data, (a.cap & 0x3fffffff) << 4);

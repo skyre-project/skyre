@@ -643,9 +643,10 @@ static_assert(sizeof(Struct_1407276d0_ownerHolder_unk08) == 0x1A0, "Struct_14072
 }
 namespace {
 // Struct_1407276d0_ownerHolder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of AIProcess at the same offsets
 struct Struct_1407276d0_ownerHolder {
     unsigned char _pad_0[0x8];
-    Struct_1407276d0_ownerHolder_unk08* unk08;  // 08
+    Struct_1407276d0_ownerHolder_unk08* middleHigh;  // 08
 };
 static_assert(sizeof(Struct_1407276d0_ownerHolder) == 0x10, "Struct_1407276d0_ownerHolder layout");
 }
@@ -792,10 +793,10 @@ struct ListNode {
 extern "C" void Actor_HandleFailedInteractionPackage(Actor* target);  // 1406d3ad0
 extern "C" void Actor_StopInteractingQuick(Actor* target, int flag);  // 1406d2a40
 namespace {
-// Struct_14072b3f0_l6: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14072b3f0_l6: the part of an object this function uses; src: SHAPE (a view, passed to methods of bhkWorldObject, field names from there)
 struct Struct_14072b3f0_l6 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* world;  // 20
 };
 static_assert(sizeof(Struct_14072b3f0_l6) == 0x28, "Struct_14072b3f0_l6 layout");
 }
@@ -1763,7 +1764,7 @@ void AIProcess::DeferHideDismemberedLimb(int recordKind /* src: GUESS (low) */, 
     Struct_1407276d0_ownerHolder* ownerHolder /* src: GUESS (low) */ = (Struct_1407276d0_ownerHolder*)this;
     Struct_1407276d0_refA* refA /* src: GUESS (low) */ = (Struct_1407276d0_refA*)refA__p;
     Struct_1407276d0_refB* refB /* src: GUESS (low) */ = (Struct_1407276d0_refB*)refB__p;
-    if (ownerHolder->unk08) {
+    if (ownerHolder->middleHigh) {
         // one-time init of the memory manager
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -1800,8 +1801,8 @@ void AIProcess::DeferHideDismemberedLimb(int recordKind /* src: GUESS (low) */, 
             }
         }
         // push the new record onto the owner's list head at +0x198
-        rec->unk18 = ownerHolder->unk08->unk198;
-        ownerHolder->unk08->unk198 = rec;
+        rec->unk18 = ownerHolder->middleHigh->unk198;
+        ownerHolder->middleHigh->unk198 = rec;
     }
 }
 
@@ -2122,7 +2123,7 @@ L45d:
             BSFadeNode* formNode = (BSFadeNode*)((TESObjectREFR*)form)->Get3D2();  // class: RECORDED (receiver seen in the original game)
             Struct_14072b3f0_l6* bodyObject = (Struct_14072b3f0_l6*)BSFadeNode_FindCollisionObjectInHierarchy(formNode, 6);
             if (bodyObject != 0) {
-                long long* shapeObject = (long long*)bodyObject->unk20;
+                long long* shapeObject = (long long*)bodyObject->world;
                 if (shapeObject != 0) {
                     bool found = false;
                     for (Struct_14072b3f0_e* e = (Struct_14072b3f0_e*)((long long*)((NiObject*)shapeObject)->GetRTTI()); e != 0; e = (Struct_14072b3f0_e*)e->unk08) {  // class: GUESS (confidence: medium) (read, not recorded)

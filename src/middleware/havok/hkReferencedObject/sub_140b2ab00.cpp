@@ -8,12 +8,12 @@
 #include "types/hkMemoryRouter.h"
 
 namespace {
-// Struct_140b2ab00_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140b2ab00_d: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkbBehaviorGraphData, field names from there)
 struct Struct_140b2ab00_d {
     unsigned char _pad_0[0x8];
     unsigned short unk08;  // 08
     unsigned char _pad_A[0x6E];
-    void* unk78;  // 78
+    void* stringData;  // 78
 };
 static_assert(sizeof(Struct_140b2ab00_d) == 0x80, "Struct_140b2ab00_d layout");
 }
@@ -38,7 +38,7 @@ extern "C" void sub_140b2ab00(hkbBehaviorGraph* self) {
         hkbBehaviorGraph_setData(self, d);
         hkReferencedObject_RemoveReference(d);
     }
-    if (d->unk78 == 0) {
+    if (d->stringData == 0) {
         hkbBehaviorGraphStringData* p = (hkbBehaviorGraphStringData*)HkAlloc(0x50);
         *(unsigned*)((unsigned long long*)p + 1) = 0x1ffff;
         *(unsigned long long*)p = (unsigned long long)vtbl_1419dd7a8;

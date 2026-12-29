@@ -220,9 +220,10 @@ static_assert(sizeof(Struct_1408a05f0_ctx_unk00) == 0x1C, "Struct_1408a05f0_ctx_
 }
 namespace {
 // Struct_1408a05f0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatBehaviorFleeToCover at the same offsets
 struct Struct_1408a05f0_ctx {
-    Struct_1408a05f0_ctx_unk00* unk00;  // 00
-    void* unk08;                        // 08
+    Struct_1408a05f0_ctx_unk00* path;  // 00
+    void* coverSearch;                        // 08
     void* coverSearchResult;            // 10  // src: FO4_PDB (confidence: medium) (CombatBehaviorFleeToCover::spCoverSearchResult)
 };
 static_assert(sizeof(Struct_1408a05f0_ctx) == 0x18, "Struct_1408a05f0_ctx layout");
@@ -390,9 +391,9 @@ void CombatBehaviorFleeToCover::Update() {
     SKD_FN(1408a05f0);
     Struct_1408a05f0_ctx* ctx /* src: GUESS (low) */ = (Struct_1408a05f0_ctx*)this;
     // sub_1408d8da0 is CombatBehaviorTreeNodeObjectBase::Update.
-    CombatPath_Update(ctx->unk00);
+    CombatPath_Update(ctx->path);
     volatile long* cachedRef = nullptr;  // src: GUESS (medium)
-    if (ctx->unk08 && ctx->unk00->unk18 == 1 && ((ctx->unk00->unk14 - 1) & 0xFFFFFFFD) != 0 && CombatCoverSearchResult_GetResult((CombatCoverSearchResult*)ctx->coverSearchResult, &cachedRef)) {
+    if (ctx->coverSearch && ctx->path->unk18 == 1 && ((ctx->path->unk14 - 1) & 0xFFFFFFFD) != 0 && CombatCoverSearchResult_GetResult((CombatCoverSearchResult*)ctx->coverSearchResult, &cachedRef)) {
         // sub_140814710 is CombatCoverSearchResult::GetResult.
         volatile long* newRef = cachedRef;  // src: GUESS (medium)
         // sub_1408a7e60 is GetThreadContextBaseOffset; the slot holds the cached ref.
@@ -405,9 +406,9 @@ void CombatBehaviorFleeToCover::Update() {
             if (oldRef)
                 relref(oldRef);
         }
-        volatile long* outRef = (volatile long*)ctx->unk08;  // src: GUESS (medium)
+        volatile long* outRef = (volatile long*)ctx->coverSearch;  // src: GUESS (medium)
         if (outRef) {
-            ctx->unk08 = 0;
+            ctx->coverSearch = 0;
             relref(outRef);
         }
         volatile long* ref2 = (volatile long*)ctx->coverSearchResult;  // src: GUESS (low)
@@ -416,7 +417,7 @@ void CombatBehaviorFleeToCover::Update() {
             relref(ref2);
         }
     }
-    int stateType = ctx->unk00->unk14;  // src: GUESS (medium)
+    int stateType = ctx->path->unk14;  // src: GUESS (medium)
     if (stateType == 5) {
         char** tlsBlock = (char**)__readgsqword(0x58);  // src: GUESS (medium)
         Struct_1408a05f0_tlsSlot* tlsSlot = (Struct_1408a05f0_tlsSlot*)(tlsBlock[g_tls_index] + 0x6a0);  // src: GUESS (medium)

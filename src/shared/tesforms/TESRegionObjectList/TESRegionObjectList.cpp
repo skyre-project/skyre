@@ -149,13 +149,14 @@ struct TESRegionObjectList_140259000 {
 }
 namespace {
 // Struct_1402588d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of TESRegionObjectList at the same offsets
 struct Struct_1402588d0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08
-    void* unk10;                        // 10
-    char unk18;                         // 18
+    unsigned char item[0x8];           // 08
+    void* next;                        // 10
+    char ownsTESRegionObjectMemory;                         // 18
     unsigned char _pad_19[0x3];
-    int unk1C;  // 1C
+    int count;  // 1C
 };
 static_assert(sizeof(Struct_1402588d0_self) == 0x20, "Struct_1402588d0_self layout");
 }
@@ -402,7 +403,7 @@ char TESRegionObjectList::RemoveObject(void (***item)(void*, int) /* src: GUESS 
     Node* prev;  // src: GUESS (medium)
     if (!item)
         return 0;
-    head = (Node*)&self->unk08;
+    head = (Node*)&self->item;
     cur = head;
     if (!head)
         return 0;
@@ -411,7 +412,7 @@ char TESRegionObjectList::RemoveObject(void (***item)(void*, int) /* src: GUESS 
         if (!cur)
             return 0;
     }
-    first = (Node*)self->unk10;
+    first = (Node*)self->next;
     if (first || head->key) {
         node = head;
         prev = head;
@@ -427,7 +428,7 @@ char TESRegionObjectList::RemoveObject(void (***item)(void*, int) /* src: GUESS 
             ((void* (*)(void* p, void* (*a2)(void*, void*), void* victimSlot))ClearSinglyLinkedList_590e0)(node, 0, 0);
             operator_delete_sized(node, 16);
         } else if (first) {
-            self->unk10 = first->next;
+            self->next = first->next;
             head->key = first->key;
             first->next = 0;
             ((void* (*)(void* p, void* (*a2)(void*, void*), void* victimSlot))ClearSinglyLinkedList_590e0)(first, 0, 0);
@@ -437,8 +438,8 @@ char TESRegionObjectList::RemoveObject(void (***item)(void*, int) /* src: GUESS 
         }
     }
 LABEL_18:
-    --self->unk1C;
-    if (self->unk18)
+    --self->count;
+    if (self->ownsTESRegionObjectMemory)
         ((PolymorphicObject*)item)->DeletingDtor(1);
     return 1;
 }

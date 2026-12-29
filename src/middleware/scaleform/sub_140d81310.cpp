@@ -80,11 +80,12 @@ static_assert(sizeof(Struct_140d81310_v11) == 0x68, "Struct_140d81310_v11 layout
 
 namespace {
 // Struct_140d81310_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxResource at the same offsets
 struct Struct_140d81310_v8 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* __vftable;                        // 00
+    unsigned int RefCount;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
+    unsigned long long pLib;           // 10
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
     unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
@@ -146,12 +147,12 @@ extern "C" void sub_140d81310(GFxMovieDataDef__LoadTaskData* self /* src: GUESS 
     GMemoryHeap* alloc1 = (GMemoryHeap*)self->pHeap;
     Struct_140d81310_v8* object = (Struct_140d81310_v8*)(char*)alloc1->vtbl->Alloc_A(alloc1, 0xF0, 0);
     if (object) {
-        memset(&object->unk08, 0, 0xE8);
-        object->unk10 = 0;
-        object->unk00 = vtbl_141a2b938;
-        object->unk08 = 1;
+        memset(&object->RefCount, 0, 0xE8);
+        object->pLib = 0;
+        object->__vftable = vtbl_141a2b938;
+        object->RefCount = 1;
         object->unk18 = 0x40000;
-        object->unk00 = vtbl_141a2e078;
+        object->__vftable = vtbl_141a2e078;
         GFxShapeWithStyles_ctor_249e0(&object->unk20, 0x1FF0);
     } else {
         object = nullptr;

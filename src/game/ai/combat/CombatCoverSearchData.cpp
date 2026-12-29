@@ -94,23 +94,24 @@ static_assert(sizeof(Struct_140813f00_p) == 0xC, "Struct_140813f00_p layout");
 }
 namespace {
 // Struct_140813f00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatCoverSearchData at the same offsets
 struct Struct_140813f00_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];           // 04
-    unsigned char unk08[0x4];           // 08
-    unsigned char unk0C[0x4];           // 0C
-    unsigned char unk10[0x1];           // 10
-    unsigned char unk11[0x3];           // 11
-    unsigned char unk14[0x4];           // 14
-    unsigned char unk18[0x4];           // 18
-    unsigned char unk1C[0xC];           // 1C
-    unsigned char unk28[0x10];          // 28
-    Struct_140813f00_unk38_el* unk38;   // 38
+    unsigned char flags[0x4];           // 04
+    unsigned char actorRadius[0x4];           // 08
+    unsigned char actorHeight[0x4];           // 0C
+    unsigned char actorStandCoverHeight[0x1];           // 10
+    unsigned char actorCrouchCoverHeight[0x3];           // 11
+    unsigned char minDistance[0x4];           // 14
+    unsigned char maxDistance[0x4];           // 18
+    unsigned char actorLocation[0xC];           // 1C
+    unsigned char threatLocation[0x10];          // 28
+    Struct_140813f00_unk38_el* secondaryThreatArray;   // 38
     unsigned int unk40;                 // 40
     unsigned char _pad_44[0x4];
     unsigned int unk48;  // 48
     unsigned char _pad_4C[0x4];
-    void* unk50;  // 50
+    void* aimController;  // 50
 };
 static_assert(sizeof(Struct_140813f00_self) == 0x58, "Struct_140813f00_self layout");
 }
@@ -128,10 +129,11 @@ static_assert(sizeof(Struct_1408137c0_subObj) == 0x18, "Struct_1408137c0_subObj 
 }
 namespace {
 // Struct_1408137c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatCoverSearchData at the same offsets
 struct Struct_1408137c0_self {
-    int unk00;                          // 00
+    int actorHandle;                          // 00
     unsigned char unk04[0x8];           // 04
-    int unk0C;                          // 0C
+    int actorHeight;                          // 0C
     unsigned short unk10;               // 10
     unsigned char _pad_12[0x2];
     unsigned char unk14[0x8];           // 14
@@ -143,7 +145,7 @@ struct Struct_1408137c0_self {
     float unk30;                        // 30
     unsigned char _pad_34[0x4];
     unsigned char unk38[0x18];          // 38
-    long long unk50;                    // 50
+    long long aimController;                    // 50
 };
 static_assert(sizeof(Struct_1408137c0_self) == 0x58, "Struct_1408137c0_self layout");
 }
@@ -225,15 +227,15 @@ void CombatCoverSearchData::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (me
     SKD_FN(140813f00);
     Struct_140813f00_self* self /* src: GUESS (high) */ = (Struct_140813f00_self*)this;
     stream->LoadFormID_140442b40((unsigned int*)self);
-    stream->LoadDataEndian(&self->unk04, 4);
-    stream->LoadDataEndian(&self->unk08, 4);
-    stream->LoadDataEndian(&self->unk0C, 4);
-    stream->LoadDataEndian(&self->unk10, 1);
-    stream->LoadDataEndian(&self->unk11, 1);
-    stream->LoadDataEndian(&self->unk14, 4);
-    stream->LoadDataEndian(&self->unk18, 4);
-    stream->LoadDataEndian(&self->unk1C, 0xc);
-    stream->LoadDataEndian(&self->unk28, 0xc);
+    stream->LoadDataEndian(&self->flags, 4);
+    stream->LoadDataEndian(&self->actorRadius, 4);
+    stream->LoadDataEndian(&self->actorHeight, 4);
+    stream->LoadDataEndian(&self->actorStandCoverHeight, 1);
+    stream->LoadDataEndian(&self->actorCrouchCoverHeight, 1);
+    stream->LoadDataEndian(&self->minDistance, 4);
+    stream->LoadDataEndian(&self->maxDistance, 4);
+    stream->LoadDataEndian(&self->actorLocation, 0xc);
+    stream->LoadDataEndian(&self->threatLocation, 0xc);
 
     unsigned int want = stream->ReadVarCount();  // src: GUESS (medium) (element count read from stream)
     size_t off = 0;  // src: GUESS (medium) (byte offset into element array)
@@ -245,16 +247,16 @@ void CombatCoverSearchData::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (me
             if (want > cap) {
                 bool ok;  // src: GUESS (low)
                 if (cap == 0)
-                    ok = BSTArrayHeapAllocator_Allocate(&self->unk38, want, 0xc);
+                    ok = BSTArrayHeapAllocator_Allocate(&self->secondaryThreatArray, want, 0xc);
                 else
-                    ok = BSTArrayHeapAllocator_Reallocate(&self->unk38, want, curSize, 0, 0, 0xc);
+                    ok = BSTArrayHeapAllocator_Reallocate(&self->secondaryThreatArray, want, curSize, 0, 0, 0xc);
                 if (!ok)
                     goto read_loop;
                 unsigned int oldSize = self->unk48;  // src: GUESS (medium) (size before growth)
-                ZeroInitArrayRange_f8890(&self->unk38, oldSize, want - oldSize);
+                ZeroInitArrayRange_f8890(&self->secondaryThreatArray, oldSize, want - oldSize);
             } else if (want >= curSize) {
                 unsigned int diff = want - curSize;  // src: GUESS (medium) (number of new elements)
-                Struct_140813f00_p* p = (Struct_140813f00_p*)(self->unk38)[(uint64_t)curSize].unk00;  // src: GUESS (medium) (first new element)
+                Struct_140813f00_p* p = (Struct_140813f00_p*)(self->secondaryThreatArray)[(uint64_t)curSize].unk00;  // src: GUESS (medium) (first new element)
                 if (diff != 0) {
                     uint64_t rem = diff;  // src: GUESS (medium) (elements to zero)
                     do {
@@ -274,18 +276,18 @@ void CombatCoverSearchData::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (me
 read_loop:
     if (want) {
         do {
-            stream->LoadDataEndian((char*)self->unk38 + off, 0xc);
+            stream->LoadDataEndian((char*)self->secondaryThreatArray + off, 0xc);
             off += 0xc;
             --count;
         } while (count);
     }
 
     CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium) (ref-counted object read from stream)
-    NiRefObject* oldObj = (NiRefObject*)self->unk50;  // src: GUESS (medium) (previously held smart pointer)
+    NiRefObject* oldObj = (NiRefObject*)self->aimController;  // src: GUESS (medium) (previously held smart pointer)
     if (oldObj != (void*)newObj) {
         if (newObj)
             _InterlockedIncrement((volatile long*)(&newObj->_refCount));
-        self->unk50 = newObj;
+        self->aimController = newObj;
         if (oldObj) {
             if (_InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1) {
                 oldObj->DeleteThis();
@@ -300,9 +302,9 @@ char* CombatCoverSearchData::Construct_1408137c0() {
     SKD_FN(1408137c0);
     Struct_1408137c0_self* self /* src: GUESS (high) */ = (Struct_1408137c0_self*)this;
     try {
-        self->unk00 = 0;
+        self->actorHandle = 0;
         (*(long long*)&self->unk04) = 1;
-        self->unk0C = 0;
+        self->actorHeight = 0;
         self->unk10 = 0;
         (*(long long*)&self->unk14) = 0;
         self->unk1C = NiPoint3_ZERO;
@@ -314,7 +316,7 @@ char* CombatCoverSearchData::Construct_1408137c0() {
         Struct_1408137c0_subObj* subObj = (Struct_1408137c0_subObj*)&self->unk38;  // src: GUESS (medium)
         ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(subObj);
         ((char* (*)(void* a))BSTArrayBase_ctor)(&subObj->unk10);
-        self->unk50 = 0;
+        self->aimController = 0;
         return (char*)self;  // src: GUESS (low)
     } catch (...) {
         throw;

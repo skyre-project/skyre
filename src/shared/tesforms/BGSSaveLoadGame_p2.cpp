@@ -499,6 +499,7 @@ static_assert(sizeof(Struct_14061aef0_curPage) == 0x208, "Struct_14061aef0_curPa
 }
 namespace {
 // Struct_14061aef0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BGSSaveLoadGame at the same offsets
 struct Struct_14061aef0_self {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08
@@ -506,7 +507,7 @@ struct Struct_14061aef0_self {
     void* unk18;                        // 18
     void* unk20;                        // 20
     unsigned long long unk28;           // 28
-    void* unk30;                        // 30
+    void* worldspaceFormIDMap;                        // 30
     unsigned int unk38;                 // 38
     unsigned char _pad_3C[0x4];
 };
@@ -1120,7 +1121,7 @@ void BGSSaveLoadGame::Destruct_14061aef0() {
 
     if (self->unk38 != 0) {
         do {
-            Struct_14061aef0_curPage* readSlot = (Struct_14061aef0_curPage*)*(char***)&self->unk30;  // src: GUESS (medium) read cursor into the page
+            Struct_14061aef0_curPage* readSlot = (Struct_14061aef0_curPage*)*(char***)&self->worldspaceFormIDMap;  // src: GUESS (medium) read cursor into the page
             Struct_14061aef0_entry* entry = (Struct_14061aef0_entry*)readSlot->unk00;  // src: GUESS (medium) entry stored at the cursor
             if (entry) {
                 Struct_14061aef0_refCountObj* refCountObj = (Struct_14061aef0_refCountObj*)&entry->unk20;  // src: GUESS (medium) embedded object with a refcount at +0x08
@@ -1129,21 +1130,21 @@ void BGSSaveLoadGame::Destruct_14061aef0() {
                     ((NiRefObject*)refCountObj)->DeleteThis();
                 }
             }
-            *(uint64_t*)&self->unk30 += 8;
+            *(uint64_t*)&self->worldspaceFormIDMap += 8;
             char* curPage = (char*)*headSlot;  // src: GUESS (medium) current page
             char** pageNextSlot = (char**)(curPage + 0x200);  // src: GUESS (medium) next-page link stored at page+0x200
-            if ((char**)self->unk30 < pageNextSlot) {
+            if ((char**)self->worldspaceFormIDMap < pageNextSlot) {
                 curHead = curPage;
             } else {
                 curHead = *pageNextSlot;
                 if (curPage == (char*)self->unk18) {
                     // Last page: reset the cursor state.
                     self->unk28 = 0;
-                    *(uint64_t*)&self->unk30 = 0;
+                    *(uint64_t*)&self->worldspaceFormIDMap = 0;
                     self->unk10 = headSlot;
                     self->unk18 = nullptr;
                 } else {
-                    self->unk30 = curHead;
+                    self->worldspaceFormIDMap = curHead;
                 }
                 DeallocateFromScrapHeap(self, curPage);
                 *headSlot = curHead;
@@ -1160,11 +1161,11 @@ void BGSSaveLoadGame::Destruct_14061aef0() {
             if (curHead == (char*)self->unk18) {
                 // Last page: reset the cursor state.
                 self->unk28 = 0;
-                *(uint64_t*)&self->unk30 = 0;
+                *(uint64_t*)&self->worldspaceFormIDMap = 0;
                 self->unk10 = headSlot;
                 self->unk18 = nullptr;
             } else {
-                self->unk30 = next;
+                self->worldspaceFormIDMap = next;
             }
             DeallocateFromScrapHeap(self, curHead);
             *headSlot = next;
@@ -1175,7 +1176,7 @@ void BGSSaveLoadGame::Destruct_14061aef0() {
     self->unk10 = headSlot;
     self->unk18 = nullptr;
     self->unk28 = 0;
-    self->unk30 = nullptr;
+    self->worldspaceFormIDMap = nullptr;
 
     if (self->unk20) {
         char* freePage;  // src: GUESS (medium) next page in the free list

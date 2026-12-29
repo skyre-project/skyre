@@ -419,9 +419,10 @@ static_assert(sizeof(Struct_14098af00_node) == 0x78, "Struct_14098af00_node layo
 }
 namespace {
 // Struct_14098af00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of UI3DSceneManager at the same offsets
 struct Struct_14098af00_self {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* camera;  // 20
     unsigned char _pad_28[0xA0];
     float unkC8;                        // C8
     float unkCC;                        // CC
@@ -990,7 +991,7 @@ void UI3DSceneManager::AdvanceSlotMovie(NiNode* flags /* src: GUESS (low) */) {
 void UI3DSceneManager::SyncTransformFromNode() {
     SKD_FN(14098af00);
     Struct_14098af00_self* self = (Struct_14098af00_self*)this;
-    Struct_14098af00_node* node = (Struct_14098af00_node*)self->unk20;  // src: GUESS (medium) (scene node pointer at +0x20)
+    Struct_14098af00_node* node = (Struct_14098af00_node*)self->camera;  // src: GUESS (medium) (scene node pointer at +0x20)
     if (node) {
         // Copy the node's cached transform block and its 28-byte state.
         *(uint32_t*)&self->unkC8 = node->unk6C;

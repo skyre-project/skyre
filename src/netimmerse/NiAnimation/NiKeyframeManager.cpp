@@ -55,10 +55,10 @@ extern "C" void NiTStringTemplateMap_NiTPointerMap_NiPointer_dtor(void** self); 
 namespace {
 }
 namespace {
-// Struct_140f7dc10_refHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140f7dc10_refHandle: a record only this function uses, as far as it is known; src: SHAPE (used as NiSequence by the code it comes from or goes to, field names from there)
 struct Struct_140f7dc10_refHandle {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* pcName;  // 10
 };
 static_assert(sizeof(Struct_140f7dc10_refHandle) == 0x18, "Struct_140f7dc10_refHandle layout");
 }

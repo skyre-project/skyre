@@ -94,10 +94,10 @@ static_assert(sizeof(Struct_140af10b0_cur) == 0xC, "Struct_140af10b0_cur layout"
 }
 
 namespace {
-// Struct_140af10b0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140af10b0_v11: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkReferencedObject, field names from there)
 struct Struct_140af10b0_v11 {
     unsigned char _pad_0[0xA];
-    unsigned short unk0A;  // 0A
+    unsigned short referenceCount;  // 0A
 };
 static_assert(sizeof(Struct_140af10b0_v11) == 0xC, "Struct_140af10b0_v11 layout");
 }
@@ -230,7 +230,7 @@ extern "C" __int64 sub_140af10b0(
 
     if ((unsigned char)((char*)v11)[0x42] == 2) {
         if ((*(unsigned char(__fastcall**)(char*))(*(uint64_t*)v11 + 0x98))((char*)v11) &&
-            v11->unk0A == 1) {
+            v11->referenceCount == 1) {
             hkbBehaviorGraph_addSelfClone(((Struct_140af10b0_a2*)(*a2))->unk58, v11);
             hkReferencedObject_AddReference((char*)v11);
         }

@@ -35,10 +35,11 @@ struct NiSourceTexture;
 
 namespace {
 // Struct_141527e60_selfBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSLightingShaderMaterialLODLandscape at the same offsets
 struct Struct_141527e60_selfBytes {
     unsigned char _pad_0[0xA0];
-    void* unkA0;                        // A0
-    void* unkA8;                        // A8
+    void* parentDiffuseTexture;                        // A0
+    void* parentNormalTexture;                        // A8
     void* unkB0;                        // B0
 };
 static_assert(sizeof(Struct_141527e60_selfBytes) == 0xB8, "Struct_141527e60_selfBytes layout");
@@ -182,18 +183,18 @@ void* BSLightingShaderMaterialLODLandscape::ReceiveValuesFromRootMaterial(char a
             selfBytes->unkB0 = rootMaterial;
         }
     }
-    if (!selfBytes->unkA8) {
+    if (!selfBytes->parentNormalTexture) {
         rootMaterial = g_pNiSourceTexture_12;
         if (rootMaterial) {
             _InterlockedIncrement((volatile long*)&((NiRefObject*)rootMaterial)->_refCount);
-            selfBytes->unkA8 = rootMaterial;
+            selfBytes->parentNormalTexture = rootMaterial;
         }
     }
-    if (!selfBytes->unkA0) {
+    if (!selfBytes->parentDiffuseTexture) {
         rootMaterial = g_pNiSourceTexture_12;
         if (rootMaterial) {
             _InterlockedIncrement((volatile long*)&((NiRefObject*)rootMaterial)->_refCount);
-            selfBytes->unkA0 = rootMaterial;
+            selfBytes->parentDiffuseTexture = rootMaterial;
         }
     }
     return rootMaterial;  // src: GUESS (low)

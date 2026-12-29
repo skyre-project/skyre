@@ -700,10 +700,10 @@ static_assert(sizeof(Struct_141596460_base) == 0x148, "Struct_141596460_base lay
 // Opaque_141594560_initResult: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141594560_initResult;
 namespace {
-// Struct_141594560_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141594560_self: a record only this function uses, as far as it is known; src: SHAPE (used as BSSystemMonitor by the code it comes from or goes to, field names from there)
 struct Struct_141594560_self {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0x8];  // 90  src: SHAPE (embedded object: address only)
+    unsigned char versionString[0x8];  // 90  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141594560_self) == 0x98, "Struct_141594560_self layout");
 }
@@ -1288,7 +1288,7 @@ long long BSSystemMonitor::SetVersionString(const char* str /* src: GUESS (mediu
     Opaque_141594560_initResult* initResult;  // src: GUESS (low)
     try {
         initResult = (Opaque_141594560_initResult*)BSFixedString_ctor_b0f90(&fixedString, str);
-        BSFixedString_MoveAssign(&self->unk90, initResult);
+        BSFixedString_MoveAssign(&self->versionString, initResult);
         return ((long long (*)(void*))BSFixedString_Release)(&fixedString);
     } catch (...) {
         throw;

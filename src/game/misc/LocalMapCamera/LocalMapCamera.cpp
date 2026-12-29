@@ -75,10 +75,10 @@ extern "C" float DAT_142079f58;
 // sub_140248130: offset +0x2c of the record +0x50 = position minus its +0x20 vector
 // Leaf without unwind data (no row in layout.csv), written from the retail asm (2026-11-25); it was a trap stub.
 namespace {
-// Struct_140248130_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140248130_self: a record only this function uses, as far as it is known; src: SHAPE (used as LocalMapCamera by the code it comes from or goes to, field names from there)
 struct Struct_140248130_self {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* defaultState;  // 50
 };
 static_assert(sizeof(Struct_140248130_self) == 0x58, "Struct_140248130_self layout");
 }
@@ -230,7 +230,7 @@ void LocalMapCamera::SetMinFrustum(float x, float y) {
 void LocalMapCamera::FocusOnPosition(const float* pos /* src: GUESS (medium) */) {
     SKD_FN(140248130);
     Struct_140248130_self* self = (Struct_140248130_self*)this;
-    float* p = (float*)self->unk50;  // src: GUESS (low)
+    float* p = (float*)self->defaultState;  // src: GUESS (low)
     float x = pos[0] - p[8];
     float y = pos[1] - p[9];
     float z = pos[2] - p[10];

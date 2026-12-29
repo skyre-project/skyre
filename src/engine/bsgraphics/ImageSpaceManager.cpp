@@ -991,10 +991,10 @@ struct Struct_1414ee2b0_paramBlock {
 static_assert(sizeof(Struct_1414ee2b0_paramBlock) == 0xC, "Struct_1414ee2b0_paramBlock layout");
 }
 namespace {
-// Struct_1414ee2b0_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1414ee2b0_ctx: the part of an object this function uses; src: SHAPE (a view, used as ImageSpaceManager by the code it comes from or goes to, field names from there)
 struct Struct_1414ee2b0_ctx {
     unsigned char _pad_0[0x58];
-    char unk58;  // 58
+    char useAlternateShape;  // 58
 };
 static_assert(sizeof(Struct_1414ee2b0_ctx) == 0x59, "Struct_1414ee2b0_ctx layout");
 }
@@ -1096,12 +1096,12 @@ struct Opaque_1414ee6d0_src1;
 // Opaque_1414ee6d0_src2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414ee6d0_src2;
 namespace {
-// Struct_1414ee6d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1414ee6d0_self: a record only this function uses, as far as it is known; src: SHAPE (used as ImageSpaceManager by the code it comes from or goes to, field names from there)
 struct Struct_1414ee6d0_self {
     unsigned char _pad_0[0x28];
     void* unk28;  // 28
     unsigned char _pad_30[0x28];
-    char unk58;  // 58
+    char useAlternateShape;  // 58
     unsigned char _pad_59[0x7];
 };
 static_assert(sizeof(Struct_1414ee6d0_self) == 0x60, "Struct_1414ee6d0_self layout");
@@ -1818,7 +1818,7 @@ void ImageSpaceManager::RenderShapeWithBoundResources(ImageSpaceEffect* imageSpa
         imageSpaceEffect->SetEffectTexture(0, (char*)&secondEntry, 0);
         unsigned int extra = paramBlock ? paramBlock->unk08 : 0;  // src: GUESS (low)
         imageSpaceEffect->SetEffectTexture(1, (char*)&firstEntry, extra);
-        uint64_t offset = ctx->unk58 ? 0x50 : 0x48;  // src: GUESS (medium)
+        uint64_t offset = ctx->useAlternateShape ? 0x50 : 0x48;  // src: GUESS (medium)
         BSTriShape* shape = (BSTriShape*)*(void**)((char*)ctx + offset);  // src: GUESS (medium)
         imageSpaceEffect->Render(shape, (ImageSpaceEffectParam*)paramBlock);
         imageSpaceEffect->SetEffectTexture(0, nullptr, 0);
@@ -1896,7 +1896,7 @@ void ImageSpaceManager::BindAndDispatchTarget(unsigned int index /* src: GUESS (
         target->SetEffectTexture(0, reinterpret_cast<char*>(&targetEntry), 0);
         target->SetEffectTexture(1, reinterpret_cast<char*>(&firstEntry), 0);
         target->SetEffectTexture(2, reinterpret_cast<char*>(&secondEntry), 0);
-        __int64 ctx = *reinterpret_cast<__int64*>((char*)self + (self->unk58 ? 0x50 : 0x48));  // src: GUESS (low)
+        __int64 ctx = *reinterpret_cast<__int64*>((char*)self + (self->useAlternateShape ? 0x50 : 0x48));  // src: GUESS (low)
         ((void (*)(char*, long long, long long))(*(const ImageSpaceEffect_vtbl**)((char*)target))->Render)((char*)target, ctx, extra);  // class: GUESS (confidence: medium) (read, not recorded)
         // Clear the bindings again once dispatch returns.
         target->SetEffectTexture(0, nullptr, 0);

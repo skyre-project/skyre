@@ -491,10 +491,10 @@ extern "C" DebugText* DebugText_Instance(char);
 extern "C" long long GFxDrawTextManager_BeginDisplay(void* a, GViewport* b);
 extern "C" long long GFxDrawTextManager_EndDisplay(GFxDrawTextManager* a);
 namespace {
-// Struct_141179ff0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141179ff0_a1: a record only this function uses, as far as it is known; src: SHAPE (used as DebugText by the code it comes from or goes to, field names from there)
 struct Struct_141179ff0_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* nodeTextTail;                        // 10
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141179ff0_a1) == 0x20, "Struct_141179ff0_a1 layout");
@@ -1100,7 +1100,7 @@ __int64 DebugText::Destruct_141179ff0() {
     try {
         ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&debugText->unk18, nullptr, 0);
         ((void (*)(void* pp))FreeBlockAndNull)(&debugText->unk18);
-        volatile signed __int32* refObj = (volatile int*)debugText->unk10;  // src: GUESS (confidence: medium)
+        volatile signed __int32* refObj = (volatile int*)debugText->nodeTextTail;  // src: GUESS (confidence: medium)
         if (refObj) {
             if (_InterlockedExchangeAdd((volatile long*)(refObj + 2), -1) == 1)
                 return ((long long (*)(volatile int*))(*(const NiRefObject_vtbl**)refObj)->DeleteThis)(refObj);

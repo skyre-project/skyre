@@ -102,13 +102,13 @@ extern "C" void hkbBehaviorGraph_setActiveGeneratorLocalTime(char* a, char* b, f
 extern "C" long long hkbTransitionEffect_getSelfTransitionMode(void* a, long long b, long long c);  // 140b00220
 // sub_140b1cff0: checks whether timer at +0x78 > 0, (+0x7c - +0x78) <= 0, and state byte at +0x88 == 3.
 namespace {
-// Struct_140b1cff0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140b1cff0_self: a record only this function uses, as far as it is known; src: SHAPE (used as hkbGeneratorTransitionEffect by the code it comes from or goes to, field names from there)
 struct Struct_140b1cff0_self {
     unsigned char _pad_0[0x78];
-    float unk78;                        // 78
-    float unk7C;                        // 7C
+    float timeInTransition;                        // 78
+    float duration;                        // 7C
     unsigned char _pad_80[0x8];
-    unsigned char unk88;  // 88
+    unsigned char toGeneratorState;  // 88
     unsigned char _pad_89[0x7];
 };
 static_assert(sizeof(Struct_140b1cff0_self) == 0x90, "Struct_140b1cff0_self layout");
@@ -304,8 +304,8 @@ long long hkbGeneratorTransitionEffect::updateInternal(long long a2) {
 bool hkbGeneratorTransitionEffect::isDone_140b1cff0() {
     SKD_FN(140b1cff0);
     const Struct_140b1cff0_self* self = (const Struct_140b1cff0_self*)this;
-    float v1 = self->unk78;
-    if (v1 > 0.0f && (*(const float*)((const char*)self + 0x7C) - v1) <= 0.0f && (const unsigned char)self->unk88 == 3) {
+    float v1 = self->timeInTransition;
+    if (v1 > 0.0f && (*(const float*)((const char*)self + 0x7C) - v1) <= 0.0f && (const unsigned char)self->toGeneratorState == 3) {
         return true;
     }
     return false;

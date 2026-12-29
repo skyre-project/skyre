@@ -38,10 +38,10 @@ static_assert(sizeof(Struct_140d5f5e0_v5) == 0x1C, "Struct_140d5f5e0_v5 layout")
 }
 
 namespace {
-// Struct_140d5f5e0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d5f5e0_v9: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxASCharacter, field names from there)
 struct Struct_140d5f5e0_v9 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int RefCount;  // 08
 };
 static_assert(sizeof(Struct_140d5f5e0_v9) == 0xC, "Struct_140d5f5e0_v9 layout");
 }
@@ -118,21 +118,21 @@ extern "C" void sub_140d5f5e0(GASFnCall* fnCall) {
         if (registeredClass) {
             v9 = (Struct_140d5f5e0_v9*)GASObjectInterface_ToSprite_14810(thisPtr);
             if (v9)
-                ++v9->unk08;
+                ++v9->RefCount;
             long long psrcObj = pctorFunction.a ? pctorFunction.a + 0x20 : 0;
             GFxASCharacter_SetProtoToPrototypeOf((char*)v9, psrcObj);
             Ev e1;
             evInit(e1, 2);
             e1.F = 0x40000;
             if (v9)
-                ++v9->unk08;
+                ++v9->RefCount;
             e1.A = (char*)v9;
             void* r1 = (*(GetFn*)(*(char**)v9 + 0xa8))((char*)v9);
             GFxMovieRoot_ActionEntry_Execute(&e1, r1);
             GFxMovieRoot_ActionEntry_dtor(&e1);
             Ev e2;
             evInit(e2, 3);
-            ++v9->unk08;
+            ++v9->RefCount;
             if (e2.A)
                 GRefCountNTSImpl_Release(e2.A);
             char* oldB = e2.B;
@@ -147,12 +147,12 @@ extern "C" void sub_140d5f5e0(GASFnCall* fnCall) {
         } else {
             v9 = (Struct_140d5f5e0_v9*)GASObjectInterface_ToSprite_14810(thisPtr);
             if (v9)
-                ++v9->unk08;  // swapfixA: retail AddRefs here too (balanced by the trailing sub_140cf3270(v9))
+                ++v9->RefCount;  // swapfixA: retail AddRefs here too (balanced by the trailing sub_140cf3270(v9))
             Ev e3;
             evInit(e3, 2);
             e3.F = 0x40000;
             if (v9) {
-                ++v9->unk08;
+                ++v9->RefCount;
                 if (e3.A)
                     GRefCountNTSImpl_Release(e3.A);
             }

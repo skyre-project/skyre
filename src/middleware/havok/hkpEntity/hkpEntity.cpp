@@ -80,10 +80,10 @@ struct Struct_140526950_a0 {
 }
 
 namespace {
-// Struct_140b4aea0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140b4aea0_self: a record only this function uses, as far as it is known; src: SHAPE (used as hkpEntity by the code it comes from or goes to, field names from there)
 struct Struct_140b4aea0_self {
     unsigned char _pad_0[0x290];
-    unsigned char unk290[0x8];  // 290  src: SHAPE (embedded object: address only)
+    unsigned char contactListeners[0x8];  // 290  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140b4aea0_self) == 0x298, "Struct_140b4aea0_self layout");
 }
@@ -274,7 +274,7 @@ L10:
 void hkpEntity::AddContactListener(void* v) {
     SKD_FN(140b4aea0);
     Struct_140b4aea0_self* self = (Struct_140b4aea0_self*)this;
-    Arr* a = (Arr*)&self->unk290;
+    Arr* a = (Arr*)&self->contactListeners;
     int i = 0;
     unsigned n = a->size;
     if ((int)n > 0) {

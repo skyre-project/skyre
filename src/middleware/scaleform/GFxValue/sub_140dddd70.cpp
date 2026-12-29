@@ -72,12 +72,13 @@ static_assert(sizeof(Struct_140dddd70_s) == 0x40, "Struct_140dddd70_s layout");
 
 namespace {
 // Struct_140dddd70_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASObject at the same offsets
 struct Struct_140dddd70_v7 {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* pProto;  // 30
     unsigned char _pad_38[0x38];
     int unk70;                          // 70
     int unk74;                          // 74
@@ -154,8 +155,8 @@ extern "C" GASBitmapFilterCtorFunction* sub_140dddd70(GASBitmapFilterCtorFunctio
     if (v7) {
         char* v8 = (char*)GASGlobalContext_GetPrototype(a2, 1);
         GASObject_ctor_10ff0(v7, &ctx);
-        v7->unk00 = GASBitmapFilterObject_vftable;
-        v7->unk20 = GASBitmapFilterObject_vftable_GASObjectInterface;
+        v7->__vftable = GASBitmapFilterObject_vftable;
+        v7->objectInterfaceVtable = GASBitmapFilterObject_vftable_GASObjectInterface;
         v7->unk70 = 0;
         v7->unk74 = 0x40a00000;
         v7->unk78 = 0x40a00000;
@@ -163,21 +164,21 @@ extern "C" GASBitmapFilterCtorFunction* sub_140dddd70(GASBitmapFilterCtorFunctio
         v7->unk84 = 0;
         v7->unk90 = 0x3f800000;
         GRenderer_Cxform_ctor(&v7->unk94);
-        if (!v7->unk30) {
+        if (!v7->pProto) {
             alignas(8) unsigned char tmpA_ff[0x20];  // frame_fix: retail frame object v21 (tmpA), class 20
             typedef char tmpA_ff_t[8];
             tmpA_ff_t& tmpA = *reinterpret_cast<tmpA_ff_t*>(tmpA_ff + 0x0);
             char tmpB;
             tmpB = 3;
             tmpA[0] = 0xa;
-            void* sub = &v7->unk20;
+            void* sub = &v7->objectInterfaceVtable;
             (*(CallFn*)(*(char**)sub + 0x50))(sub, &ctx, ((Struct_140dddd70_a2*)a2)->unk280, tmpA, &tmpB);
             GASValue_dtor(tmpA);
         }
         if (v8)
             addRef(v8);
-        releaseRef((char*)v7->unk30);
-        v7->unk30 = v8;
+        releaseRef((char*)v7->pProto);
+        v7->pProto = v8;
         Struct_140dddd70_s* s = (Struct_140dddd70_s*)&v7->unk108;
         s->unk18 = 0;
         s->unk08 = 0;
@@ -186,12 +187,12 @@ extern "C" GASBitmapFilterCtorFunction* sub_140dddd70(GASBitmapFilterCtorFunctio
         s->unk20 = 0;
         s->unk28 = 0;
         s->unk38 = 0;
-        v7->unk00 = GASPrototype_GASBitmapFilterObject_GASEnvironment_vftable;
-        v7->unk20 = GASPrototype_GASBitmapFilterObject_GASEnvironment_vftable_20;
+        v7->__vftable = GASPrototype_GASBitmapFilterObject_GASEnvironment_vftable;
+        v7->objectInterfaceVtable = GASPrototype_GASBitmapFilterObject_GASEnvironment_vftable_20;
         s->unk00 = GASPrototype_GASBitmapFilterObject_vftable_108;
         GASObject_SetConstMemberRaw(s, v7, &ctx, a1);
-        v7->unk00 = GASBitmapFilterProto_vftable;
-        v7->unk20 = GASBitmapFilterProto_vftable_20;
+        v7->__vftable = GASBitmapFilterProto_vftable;
+        v7->objectInterfaceVtable = GASBitmapFilterProto_vftable_20;
         s->unk00 = GASBitmapFilterProto_vftable_108;
         addRef((char*)v7);
     } else {

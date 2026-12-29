@@ -631,10 +631,10 @@ struct Struct_140819430_unk08_el {
 static_assert(sizeof(Struct_140819430_unk08_el) == 0xA8, "Struct_140819430_unk08_el layout");
 }
 namespace {
-// Struct_140819430_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140819430_owner: a record only this function uses, as far as it is known; src: SHAPE (used as CombatGroup by the code it comes from or goes to, field names from there)
 struct Struct_140819430_owner {
     unsigned char _pad_0[0x8];
-    Struct_140819430_unk08_el* unk08;  // 08
+    Struct_140819430_unk08_el* targetArray;  // 08
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x144];
@@ -678,10 +678,10 @@ struct Struct_1408195c0_unk20_el {
 static_assert(sizeof(Struct_1408195c0_unk20_el) == 0xC, "Struct_1408195c0_unk20_el layout");
 }
 namespace {
-// Struct_1408195c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1408195c0_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatGroup by the code it comes from or goes to, field names from there)
 struct Struct_1408195c0_self {
     unsigned char _pad_0[0x20];
-    Struct_1408195c0_unk20_el* unk20;  // 20
+    Struct_1408195c0_unk20_el* memberArray;  // 20
     unsigned char _pad_28[0x8];
     unsigned int unk30;  // 30
     unsigned char _pad_34[0x4];
@@ -1543,9 +1543,10 @@ static_assert(sizeof(Struct_14081e070_best) == 0x20, "Struct_14081e070_best layo
 }
 namespace {
 // Struct_14081e070_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatGroup at the same offsets
 struct Struct_14081e070_self {
     unsigned char _pad_0[0x20];
-    Struct_14081e070_unk20_el* unk20;  // 20
+    Struct_14081e070_unk20_el* memberArray;  // 20
     unsigned char _pad_28[0x8];
     unsigned int unk30;  // 30
     unsigned char _pad_34[0xCC];
@@ -1553,10 +1554,10 @@ struct Struct_14081e070_self {
     float unk104;                       // 104
     float unk108;                       // 108
     unsigned char _pad_10C[0x4];
-    Struct_14081e070_hObj* unk110;      // 110
-    float unk118;                       // 118
+    Struct_14081e070_hObj* searchCenterSpace;      // 110
+    float searchRadius;                       // 118
     unsigned char _pad_11C[0x4];
-    Struct_14081e070_unk120_el* unk120;  // 120
+    Struct_14081e070_unk120_el* searchLocations;  // 120
     unsigned char _pad_128[0x8];
     unsigned int unk130;  // 130
     unsigned char _pad_134[0x4];
@@ -2537,7 +2538,7 @@ bool CombatGroup::CanAddMember(Actor* target /* src: GUESS (low) */) {
     LockGuard_140819430 guard((unsigned*)&owner->lock);  // src: GUESS (medium) (scoped read lock over the entry list)
     unsigned count = owner->unk18;  // src: GUESS (medium) (entry count)
     for (unsigned i = 0; i < count; ++i) {  // src: GUESS (high) (loop index)
-        unsigned handle = owner->unk08[(size_t)i].unk00;  // src: GUESS (medium) (handle of entry i)
+        unsigned handle = owner->targetArray[(size_t)i].unk00;  // src: GUESS (medium) (handle of entry i)
         HandleRef ref;  // src: GUESS (medium) (holds the resolved smart pointer)
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &ref.p);
         if (ref.p && !target->CanAttackActor((Actor*)ref.p)) {
@@ -2554,7 +2555,7 @@ void CombatGroup::StopCombat() {
     unsigned count = self->unk30;  // src: GUESS (medium)
     ScrapArrayScope arr(count);
     for (unsigned i = 0; i < self->unk30; ++i) {  // src: GUESS (medium)
-        unsigned val = self->unk20[(size_t)i].unk00;  // src: GUESS (medium)
+        unsigned val = self->memberArray[(size_t)i].unk00;  // src: GUESS (medium)
         arr.push_back(val);
     }
     for (unsigned j = 0; j < arr.size; ++j) {  // src: GUESS (medium)
@@ -3497,7 +3498,7 @@ void CombatGroup::UpdateSearchLocations() {
 void CombatGroup::ComputeSearchArea() {
     SKD_FN(14081e070);
     Struct_14081e070_self* self /* src: GUESS (medium) */ = (Struct_14081e070_self*)this;
-    if (self->unk130 == 0 && self->unk110 != nullptr)
+    if (self->unk130 == 0 && self->searchCenterSpace != nullptr)
         return;
 
     ScrapArrayGuard guard;  // src: GUESS (medium) scratch array of weighted entries, 0x20 bytes each
@@ -3506,7 +3507,7 @@ void CombatGroup::ComputeSearchArea() {
     if (self->unk130 != 0) {
         unsigned i = 0;  // src: GUESS (high) loop index over entries at self+0x120
         do {
-            Struct_14081e070_base* base = (Struct_14081e070_base*)(self->unk120)[i].unk00;  // src: GUESS (medium) current entry
+            Struct_14081e070_base* base = (Struct_14081e070_base*)(self->searchLocations)[i].unk00;  // src: GUESS (medium) current entry
             float x = base->unk00;
             float y = base->unk04;
             float z = base->unk08;
@@ -3530,11 +3531,11 @@ void CombatGroup::ComputeSearchArea() {
         } while (i < self->unk130);
 
         zero_i = 0;
-        if (self->unk110 != nullptr) {
+        if (self->searchCenterSpace != nullptr) {
             float x = self->unk100;
             float y = self->unk104;
             float z = self->unk108;
-            uint64_t h = (uint64_t)self->unk110;  // src: GUESS (medium) handle
+            uint64_t h = (uint64_t)self->searchCenterSpace;  // src: GUESS (medium) handle
 
             IAllocatorFunctor_14081e070 func;
             func.vtbl = ((char*)vtbl_1417efb40);
@@ -3557,7 +3558,7 @@ void CombatGroup::ComputeSearchArea() {
         unsigned i = 0;  // src: GUESS (high) loop index over handles at self+0x20
         if (self->unk30 > 0) {
             do {
-                unsigned memberHandle = self->unk20[i].unk00;
+                unsigned memberHandle = self->memberArray[i].unk00;
                 Actor* obj1 = nullptr;  // src: GUESS (medium) resolved object
                 ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&memberHandle, (char**)&obj1);
                 Actor* memberRef = obj1;
@@ -3669,7 +3670,7 @@ void CombatGroup::ComputeSearchArea() {
         self->unk104 = best->unk0C;
         self->unk108 = best->unk10;
         uint64_t bestHandle = best->unk18;  // src: GUESS (medium) handle of best entry
-        *(uint64_t*)&self->unk110 = bestHandle;
+        *(uint64_t*)&self->searchCenterSpace = bestHandle;
 
         float sumW = 0.0f;  // src: GUESS (medium) accumulated weight
         float sumX = NiPoint3_ZERO;  // src: GUESS (medium) accumulated offset x
@@ -3712,7 +3713,7 @@ void CombatGroup::ComputeSearchArea() {
 
         float maxDistSq = 0.0f;  // src: GUESS (medium) max distance to cluster center
         for (unsigned i = 0; i < count; ++i) {
-            if (*(uint64_t*)&((Struct_14081e070_data_el*)data)[i].unk18 == (uint64_t)self->unk110) {
+            if (*(uint64_t*)&((Struct_14081e070_data_el*)data)[i].unk18 == (uint64_t)self->searchCenterSpace) {
                 float d = ((float (*)(void* a, void* b))BGSWorldLocation_GetDistanceSquared)(outPos, (char*)&((Struct_14081e070_data_el*)data)[i].unk08[0]);  // src: GUESS (medium) distance to center
                 count = guard.arr.size;
                 data = guard.arr.data;
@@ -3722,9 +3723,9 @@ void CombatGroup::ComputeSearchArea() {
         }
 
         float rad = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(maxDistSq))) + fCombatSearchRadiusBufferDistance;  // src: GUESS (medium) bounding radius
-        self->unk118 = rad;
+        self->searchRadius = rad;
 
-        Struct_14081e070_hObj* hObj = self->unk110;  // src: GUESS (medium) object for the best handle
+        Struct_14081e070_hObj* hObj = self->searchCenterSpace;  // src: GUESS (medium) object for the best handle
         float minRad, maxRad;  // src: GUESS (medium) radius clamp range
         if (hObj && hObj->unk1A == 0x3c) {
             minRad = fCombatSearchInteriorRadiusMin;
@@ -3735,11 +3736,11 @@ void CombatGroup::ComputeSearchArea() {
         }
 
         if (rad > maxRad) {
-            self->unk118 = maxRad;
+            self->searchRadius = maxRad;
         } else {
             maxRad = rad;
             if (rad < minRad) {
-                self->unk118 = minRad;
+                self->searchRadius = minRad;
                 maxRad = minRad;
             }
         }

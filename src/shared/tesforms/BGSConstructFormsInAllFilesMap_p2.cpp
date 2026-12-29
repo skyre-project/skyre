@@ -11,16 +11,16 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 namespace {
-// Struct_1401fb790_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1401fb790_val: a record only this function uses, as far as it is known; src: SHAPE (used as BGSConstructFormsInFileMap by the code it comes from or goes to, field names from there)
 struct Struct_1401fb790_val {
     unsigned char _pad_0[0x14];
     unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    void* formTypeMapSentinel;                        // 18
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
+    unsigned long long formTypeMapEntries;           // 28
     unsigned long long unk30;           // 30
     unsigned long long unk38;           // 38
-    unsigned int unk40;                 // 40
+    unsigned int count;                 // 40
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1401fb790_val) == 0x48, "Struct_1401fb790_val layout");

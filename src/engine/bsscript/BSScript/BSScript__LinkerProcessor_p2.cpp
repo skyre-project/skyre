@@ -528,9 +528,10 @@ static_assert(sizeof(Struct_1414c7ac0_chunkList) == 0x30, "Struct_1414c7ac0_chun
 }
 namespace {
 // Struct_1414c7ac0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSScript::LinkerProcessor at the same offsets
 struct Struct_1414c7ac0_container {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* vm;                        // 08
 };
 static_assert(sizeof(Struct_1414c7ac0_container) == 0x10, "Struct_1414c7ac0_container layout");
 }
@@ -1515,7 +1516,7 @@ void BSScript__LinkerProcessor::Destruct_1414c7ac0() {
     SKD_FN(1414c7ac0);
     Struct_1414c7ac0_container* container /* src: GUESS (medium) */ = (Struct_1414c7ac0_container*)this;
     // first sub-block: chunk table hanging off container+8
-    Struct_1414c7ac0_chunkList* chunkList = (Struct_1414c7ac0_chunkList*)container->unk08;  // src: GUESS (medium)
+    Struct_1414c7ac0_chunkList* chunkList = (Struct_1414c7ac0_chunkList*)container->vm;  // src: GUESS (medium)
     if (chunkList) {
         u64 entry = chunkList->unk28;  // src: GUESS (medium)
         if (entry) {

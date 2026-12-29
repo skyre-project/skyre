@@ -248,10 +248,10 @@ struct Obj {
 // sub_140823cf0 -- destructor body: tear down sub-containers (+0x178,+0x148,+0x118,+0xf0), two
 // BSTArray<T> members (+0xc8/+0xb0 with size dwords at +0xd8/+0xc0), then the 7-element 0x18-stride array at +8.
 namespace {
-// Struct_140823cf0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140823cf0_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatInventory by the code it comes from or goes to, field names from there)
 struct Struct_140823cf0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0xA8];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char inventoryArray[0xA8];          // 08  src: SHAPE (embedded object: address only)
     long long unkB0;                    // B0
     unsigned char _pad_B8[0x8];
     unsigned int unkC0;  // C0
@@ -262,11 +262,11 @@ struct Struct_140823cf0_self {
     unsigned char _pad_DC[0x14];
     unsigned char unkF0[0x8];  // F0  src: SHAPE (embedded object: address only)
     unsigned char _pad_F8[0x20];
-    unsigned char unk118[0x8];  // 118  src: SHAPE (embedded object: address only)
+    unsigned char desiredEquipment[0x8];  // 118  src: SHAPE (embedded object: address only)
     unsigned char _pad_120[0x28];
-    unsigned char unk148[0x8];  // 148  src: SHAPE (embedded object: address only)
+    unsigned char currentEquipment[0x8];  // 148  src: SHAPE (embedded object: address only)
     unsigned char _pad_150[0x28];
-    unsigned char unk178[0x8];  // 178  src: SHAPE (embedded object: address only)
+    unsigned char equippedItemArray[0x8];  // 178  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140823cf0_self) == 0x180, "Struct_140823cf0_self layout");
 }
@@ -454,11 +454,11 @@ struct AllocObj {
 
 }
 namespace {
-// Struct_140824610_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140824610_a1: a record only this function uses, as far as it is known; src: SHAPE (used as CombatInventory by the code it comes from or goes to, field names from there)
 struct Struct_140824610_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x170];
-    unsigned char unk178[0x8];  // 178  src: SHAPE (embedded object: address only)
+    unsigned char equippedItemArray[0x8];  // 178  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140824610_a1) == 0x180, "Struct_140824610_a1 layout");
 }
@@ -1509,9 +1509,9 @@ void* CombatInventory::Construct_140823ba0(void* owner__p) {
 void CombatInventory::Destruct_140823cf0() {
     SKD_FN(140823cf0);
     Struct_140823cf0_self* self /* src: GUESS (medium) */ = (Struct_140823cf0_self*)this;
-    BSTArray_NiPointer_dtor_2b480(&self->unk178);
-    ((void (*)(void* obj /* src: GUESS (low) */))BSTArray_NiPointer_dtor_2b3e0)(&self->unk148);
-    ((void (*)(void* obj /* src: GUESS (low) */))BSTArray_NiPointer_dtor_2b3e0)(&self->unk118);
+    BSTArray_NiPointer_dtor_2b480(&self->equippedItemArray);
+    ((void (*)(void* obj /* src: GUESS (low) */))BSTArray_NiPointer_dtor_2b3e0)(&self->currentEquipment);
+    ((void (*)(void* obj /* src: GUESS (low) */))BSTArray_NiPointer_dtor_2b3e0)(&self->desiredEquipment);
     CombatInventoryItemDataMap_dtor(&self->unkF0);
     // BSTArray at +0xc8: free storage only when non-empty, then reset its count
     if (self->unkC8 != 0) {
@@ -1527,7 +1527,7 @@ void CombatInventory::Destruct_140823cf0() {
     }
     BSTArrayBase_dtor_e0ca0(&self->unkC0);
     ((void (*)(void* obj /* src: GUESS (low) */))BSTArrayHeapAllocator_dtor)(&self->unkB0);
-    CRT_EHVectorDestructorIterator(&self->unk08, 0x18, 7, (void*)BSTArray_NiPointer_dtor_2b3e0);
+    CRT_EHVectorDestructorIterator(&self->inventoryArray, 0x18, 7, (void*)BSTArray_NiPointer_dtor_2b3e0);
 }
 
 // sub_140823df0  name: CombatInventory::Clear  // src: FO4_PDB (order: between 140823990 and 140824b10; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 215, here 248)
@@ -1704,7 +1704,7 @@ void CombatInventory::Init() {
 void CombatInventory::Equip(int slotIndex /* src: GUESS (medium) */, CombatInventoryItem* newItem /* src: GUESS (medium) */) {
     SKD_FN(140824610);
     Struct_140824610_a1* inventory = (Struct_140824610_a1*)this;
-    Array* arr = (Array*)&inventory->unk178;
+    Array* arr = (Array*)&inventory->equippedItemArray;
     unsigned idx = 0xFFFFFFFF;
     unsigned n = arr->size;
     unsigned i = 0;

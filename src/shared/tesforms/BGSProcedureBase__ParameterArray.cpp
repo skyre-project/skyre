@@ -36,11 +36,11 @@ struct Struct_14045c600_buffer {
 static_assert(sizeof(Struct_14045c600_buffer) == 0x18, "Struct_14045c600_buffer layout");
 }
 namespace {
-// Struct_14045c380_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14045c380_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSProcedureBase::ParameterArray by the code it comes from or goes to, field names from there)
 struct Struct_14045c380_self {
-    void* unk00;  // 00
+    void* parameters;  // 00
     unsigned char _pad_8[0x10];
-    unsigned char unk18;  // 18
+    unsigned char pointerMode;  // 18
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_14045c380_self) == 0x20, "Struct_14045c380_self layout");
@@ -180,8 +180,8 @@ long long BGSProcedureBase__ParameterArray::SetParamByUID(unsigned int index /* 
 long long BGSProcedureBase__ParameterArray::GetParam(unsigned index /* src: GUESS (medium) */, Struct_14044bcd0* ctx /* src: GUESS (low) */) {
     SKD_FN(14045c380);
     Struct_14045c380_self* self /* src: GUESS (medium) */ = (Struct_14045c380_self*)this;
-    unsigned char* elem = (unsigned char*)(&((unsigned long long*)self->unk00)[index]);  // src: GUESS (medium)
+    unsigned char* elem = (unsigned char*)(&((unsigned long long*)self->parameters)[index]);  // src: GUESS (medium)
     // flag at +0x18 selects between the raw 8-byte value and a resolved lookup
-    if (self->unk18) return *(long long*)elem;
+    if (self->pointerMode) return *(long long*)elem;
     return ((long long (*)(Struct_14044bcd0* a, unsigned char b))BGSPackageDataList_GetByUID)(ctx, *elem);
 }

@@ -22,11 +22,10 @@ static_assert(sizeof(Struct_140ed9ff0_rightItem) == 0x44, "Struct_140ed9ff0_righ
 
 namespace {
 // Struct_140ed9ff0_items: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BSResource::CacheDrive::Task at the same offsets
 struct Struct_140ed9ff0_items {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int ops;  // 10
+    unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ed9ff0_items) == 0x18, "Struct_140ed9ff0_items layout");
@@ -86,7 +85,7 @@ extern "C" void sub_140ed9ff0(Struct_140ed9ff0_items* items /* src: GUESS (mediu
             // Recurse on the left partition before continuing with the right one.
             if (right)
                 sub_140ed9ff0(items, unused, i, right - 1);
-            if (right >= items->ops - 1)
+            if (right >= items->unk10 - 1)
                 break;
             i = right + 1;
         } while (right + 1 < hi);

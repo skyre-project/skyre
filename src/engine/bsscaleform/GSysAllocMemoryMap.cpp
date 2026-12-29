@@ -154,10 +154,10 @@ __forceinline size_t FindPage(const unsigned int* bits, size_t page, bool isUsed
 }
 }
 namespace {
-// Struct_141185b20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141185b20_self: a record only this function uses, as far as it is known; src: SHAPE (used as GSysAllocMemoryMap by the code it comes from or goes to, field names from there)
 struct Struct_141185b20_self {
     unsigned char _pad_0[0x338];
-    long long unk338;  // 338
+    long long NumSegments;  // 338
 };
 static_assert(sizeof(Struct_141185b20_self) == 0x340, "Struct_141185b20_self layout");
 }
@@ -451,7 +451,7 @@ char* GSysAllocMemoryMap::allocMem_1411855b0(size_t segmentIndex, size_t size, s
 long long GSysAllocMemoryMap::GSysAllocMemoryMap_FindAllocatorSizeClassIndex(size_t size /* src: GUESS (medium) */) {
     SKD_FN(141185b20);
     Struct_141185b20_self* self = (Struct_141185b20_self*)this;
-    long long entryCount = self->unk338;  // src: GUESS (high)
+    long long entryCount = self->NumSegments;  // src: GUESS (high)
     s64 first = 0;  // src: GUESS (high) lower-bound search start
     while (entryCount > 0) {
         long long half = entryCount >> 1;  // src: GUESS (high)

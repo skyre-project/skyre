@@ -22,10 +22,10 @@ static_assert(sizeof(Struct_14017b1f0_subobj) == 0x18, "Struct_14017b1f0_subobj 
 }
 
 namespace {
-// Struct_14017c8c0_base: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14017c8c0_base: the part of an object this function uses; src: SHAPE (a view, used as ExtraFactionChanges by the code it comes from or goes to, field names from there)
 struct Struct_14017c8c0_base {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* factionChanges;  // 10
     unsigned char _pad_18[0x8];
     unsigned int unk20;  // 20
     unsigned char _pad_24[0x4];
@@ -237,16 +237,16 @@ void* ExtraFactionChanges::DeletingDtor(unsigned int freeFlag /* src: GUESS (med
     ExtraFactionChanges* self /* src: GUESS (high) */ = this;
     Struct_14017c8c0_base* base = (Struct_14017c8c0_base*)self;  // src: GUESS (medium)
     void* innerData;  // src: GUESS (low)
-    if (base->unk10) {
+    if (base->factionChanges) {
         // holder at +0x10 is a BSTArray buffer (sub_140ce0ed0 = BSTArrayBase::FreeBuffer)
-        CallNoexcept(BSTArrayHeapAllocator_Deallocate, &base->unk10);
+        CallNoexcept(BSTArrayHeapAllocator_Deallocate, &base->factionChanges);
         innerData = &base->unk20;
         base->unk20 = 0;
     } else {
         innerData = &base->unk20;
     }
     CallNoexcept(BSTArrayBase_dtor_e0ca0, innerData);
-    CallNoexcept(BSTArrayHeapAllocator_dtor, &base->unk10);
+    CallNoexcept(BSTArrayHeapAllocator_dtor, &base->factionChanges);
     // reset vtable to the base BSExtraData vtable
     *(void**)self = BSExtraData_vftable;
     if ((freeFlag & 1) != 0)

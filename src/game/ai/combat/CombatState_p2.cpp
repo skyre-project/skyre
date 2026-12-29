@@ -462,9 +462,10 @@ static_assert(sizeof(Struct_140856970_rec) == 0x20, "Struct_140856970_rec layout
 }
 namespace {
 // Struct_140856970_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatState at the same offsets
 struct Struct_140856970_self {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* unreachableLocations;  // 80
     unsigned char _pad_88[0x8];
     unsigned int unk90;  // 90
     unsigned char _pad_94[0x4];
@@ -510,14 +511,15 @@ static_assert(sizeof(Struct_140856ce0_target) == 0xCC, "Struct_140856ce0_target 
 }
 namespace {
 // Struct_140856ce0_subObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatController at the same offsets
 struct Struct_140856ce0_subObj {
     unsigned char _pad_0[0x28];
-    int unk28;                          // 28
-    int unk2C;                          // 2C
+    int attackerHandle;                          // 28
+    int targetHandle;                          // 2C
     unsigned char _pad_30[0x98];
-    int unkC8;  // C8
+    int cacheCount;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* cachedAttacker;  // D0
 };
 static_assert(sizeof(Struct_140856ce0_subObj) == 0xD8, "Struct_140856ce0_subObj layout");
 }
@@ -616,10 +618,10 @@ struct Struct_140857470_p {
 static_assert(sizeof(Struct_140857470_p) == 0x20, "Struct_140857470_p layout");
 }
 namespace {
-// Struct_140857470_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140857470_self: the part of an object this function uses; src: SHAPE (a view, used as CombatState by the code it comes from or goes to, field names from there)
 struct Struct_140857470_self {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* anticipatedThreatArray;  // 50
     unsigned char _pad_58[0x8];
     unsigned int unk60;  // 60
     unsigned char _pad_64[0x4];
@@ -789,10 +791,10 @@ namespace {
 struct Struct_140856750_q;
 }
 namespace {
-// Struct_140856750_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140856750_p: a record only this function uses, as far as it is known; src: SHAPE (used as CombatController by the code it comes from or goes to, field names from there)
 struct Struct_140856750_p {
     unsigned char _pad_0[0x18];
-    Struct_140856750_q* unk18;  // 18
+    Struct_140856750_q* blackboard;  // 18
 };
 static_assert(sizeof(Struct_140856750_p) == 0x20, "Struct_140856750_p layout");
 }
@@ -807,6 +809,7 @@ static_assert(sizeof(Struct_140856750_q) == 0x48, "Struct_140856750_q layout");
 }
 namespace {
 // Struct_140856750_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatState at the same offsets
 struct Struct_140856750_a1 {
     unsigned char _pad_0[0x7];
     char unk07;  // 07
@@ -815,7 +818,7 @@ struct Struct_140856750_a1 {
     unsigned char _pad_B[0x11];
     float unk1C;  // 1C
     unsigned char _pad_20[0x78];
-    void* unk98;  // 98
+    void* combatController;  // 98
 };
 static_assert(sizeof(Struct_140856750_a1) == 0xA0, "Struct_140856750_a1 layout");
 }
@@ -1206,7 +1209,7 @@ char CombatState::IsLocationUnreachable(void* pos__p, float radius /* src: GUESS
     if (!count)
         return 0;
     while (1) {
-        records = (char*)self->unk80;
+        records = (char*)self->unreachableLocations;
         rec = (Struct_140856970_rec*)(records + ((unsigned __int64)index << 5));
         if (((*(float*)&AITimer_fTimer) - rec->unk18) > 10.0f) {
             moveCount = 1;
@@ -1273,16 +1276,16 @@ unsigned int CombatState::CheckShouldFlee() {
     SKD_FN(140856ce0);
     CombatState* self /* src: GUESS (medium) */ = this;
     Struct_140856ce0_subObj* subObj = (Struct_140856ce0_subObj*)self->combatController;  // src: GUESS (low) sub-object at +0x98
-    if (!subObj->unk2C)
+    if (!subObj->targetHandle)
         return (unsigned int)(bool)(false);
     char* ref = nullptr;  // src: GUESS (medium) ref released on exit
     Struct_140856ce0_target* target;  // src: GUESS (medium) object to query
     int handleKind;  // src: GUESS (low) selects the handle form
-    if (subObj->unkC8) {
-        target = (Struct_140856ce0_target*)subObj->unkD0;
+    if (subObj->cacheCount) {
+        target = (Struct_140856ce0_target*)subObj->cachedAttacker;
         handleKind = 0;
     } else {
-        handleKind = subObj->unk28;
+        handleKind = subObj->attackerHandle;
         target = nullptr;
     }
     Handle handle;  // src: GUESS (medium) BSPointerHandle-like key
@@ -1492,12 +1495,12 @@ void CombatState::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) 
 
     // Second array (ref pointers at +0x50): resolve each key to a form and swap refcounts.
     unsigned int count2 = stream->ReadVarCount();  // src: GUESS (medium)
-    BSTSmartPointerArray_Resize_58090((char*)&self->unk50, count2);
+    BSTSmartPointerArray_Resize_58090((char*)&self->anticipatedThreatArray, count2);
     if (count2 != 0) {
         size_t off = 0;  // src: GUESS (medium)
         size_t rem = count2;  // src: GUESS (medium)
         do {
-            RefObj** base = (RefObj**)self->unk50;  // src: GUESS (medium)
+            RefObj** base = (RefObj**)self->anticipatedThreatArray;  // src: GUESS (medium)
             int key = 0;  // src: GUESS (medium)
             stream->ReadTag3(&key);
             RefObj* found = (RefObj*)CombatThreatMap_GetThreat(((Struct_140857470_DAT_143254a78*)pCombatManager)->unk28, key);  // src: GUESS (medium)
@@ -1522,7 +1525,7 @@ void CombatState::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) 
     if (loopLimit != 0) {
         unsigned int idx = zero;  // src: GUESS (medium)
         do {
-            RefObj* item = ((RefObj**)self->unk50)[idx];  // src: GUESS (medium)
+            RefObj* item = ((RefObj**)self->anticipatedThreatArray)[idx];  // src: GUESS (medium)
             if (!item) {
                 unsigned int curSz = self->unk60;  // src: GUESS (medium)
                 unsigned int tail = curSz - idx - 1;  // src: GUESS (medium)
@@ -1533,7 +1536,7 @@ void CombatState::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) 
                 if (item && _InterlockedExchangeAdd(&item->refCount, -1) == 1) {
                     ((NiRefObject*)item)->DeleteThis();
                 }
-                ((void (*)(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->unk60, (char*)self->unk50, idx, self->unk60 - nRemove, nRemove, 8);
+                ((void (*)(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->unk60, (char*)self->anticipatedThreatArray, idx, self->unk60 - nRemove, nRemove, 8);
                 --self->unk60;
                 --idx;
                 --loopLimit;
@@ -1692,8 +1695,8 @@ bool CombatState::CheckTargetEngaged() {
     if (castState->unk07 != 0 && castState->unk0A == 0)
         return true;
 
-    Struct_140856750_p* p = (Struct_140856750_p*)castState->unk98;
-    Struct_140856750_q* q = p->unk18;
+    Struct_140856750_p* p = (Struct_140856750_p*)castState->combatController;
+    Struct_140856750_q* q = p->blackboard;
     return (g_CombatMagicCaster_IsCastBlocked_int & q->unk40) > 0;
 }
 

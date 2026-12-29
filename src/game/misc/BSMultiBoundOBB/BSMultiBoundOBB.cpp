@@ -26,11 +26,11 @@ struct Struct_140fd0510_buf_el {
 }
 
 namespace {
-// Struct_140fcf520_clone: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140fcf520_clone: a record only this function uses, as far as it is known; src: SHAPE (used as BSMultiBoundOBB by the code it comes from or goes to, field names from there)
 struct Struct_140fcf520_clone {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x10];          // 40  src: SHAPE (embedded object: address only)
     unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140fcf520_clone) == 0x58, "Struct_140fcf520_clone layout");
@@ -154,7 +154,7 @@ NiObject* BSMultiBoundOBB::CreateClone(void* cloning /* src: GUESS (medium) */) 
         clone = 0;
     }
     this->BSMultiBoundAABB::CopyTo((BSMultiBoundOBB*)clone, (NiCloningProcess*)cloning);  // src: GUESS (low)
-    _mm_storeu_si128((__m128i*)&clone->unk40, _mm_loadu_si128((__m128i*)&this->rotation));
+    _mm_storeu_si128((__m128i*)&clone->rotation, _mm_loadu_si128((__m128i*)&this->rotation));
     _mm_storeu_si128((__m128i*)&clone->unk50, _mm_loadu_si128((__m128i*)&this->rotation.entry[1][1]));  // src: GUESS (confidence: medium) (read off the code: member BSMultiBoundOBB (member rotation.entry[1][1]))
     ((BSMultiBoundOBB*)clone)->rotation.entry[2][2] = this->rotation.entry[2][2];  // src: GUESS (confidence: medium) (read off the code: clone -> BSMultiBoundOBB)
     ((BSMultiBoundOBB*)clone)->isAxisAligned = this->isAxisAligned;

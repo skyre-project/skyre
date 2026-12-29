@@ -66,14 +66,15 @@ static_assert(sizeof(Struct_140dd3160_a2) == 0x538, "Struct_140dd3160_a2 layout"
 
 namespace {
 // Struct_140dd3160_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASObject at the same offsets
 struct Struct_140dd3160_v13 {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int RefCount;  // 10
     unsigned char _pad_14[0xC];
-    void* unk20;  // 20
+    void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* pProto;  // 30
     unsigned char _pad_38[0x30];
     void* unk68;                        // 68
     unsigned long long unk70;           // 70
@@ -198,19 +199,19 @@ extern "C" GASFunctionRef* sub_140dd3160(GASFunctionRef* a1, Struct_140dd3160_a2
     if (v13) {
         unsigned long long v14 = GASGlobalContext_GetPrototype((char*)a2, 1);
         GASObject_ctor_10ff0((Obj*)v13, (void**)&ctx);
-        v13->unk00 = vtbl_141a384e0;
-        v13->unk20 = vtbl_141a38528;
-        if (!v13->unk30) {
+        v13->__vftable = vtbl_141a384e0;
+        v13->objectInterfaceVtable = vtbl_141a38528;
+        if (!v13->pProto) {
             *(unsigned char*)&v28 = 3;
             *(unsigned char*)&vp.p0 = 0xA;
-            GASObject_SetMemberRaw((long long*)&v13->unk20, (long long*)&ctx, ctx.p + 0x50, (char*)&vp, (unsigned char*)&v28);
+            GASObject_SetMemberRaw((long long*)&v13->objectInterfaceVtable, (long long*)&ctx, ctx.p + 0x50, (char*)&vp, (unsigned char*)&v28);
             GASValue_dtor((char*)&vp);
         }
         if (v14) {
             int* rc = (int*)(v14 + 0x10);
             *rc = (*rc + 1) & 0x8FFFFFFF;
         }
-        Struct_140dd3160_old* old = (Struct_140dd3160_old*)v13->unk30;
+        Struct_140dd3160_old* old = (Struct_140dd3160_old*)v13->pProto;
         if (old) {
             int rc = old->unk10;
             if ((rc & 0x3FFFFFF) != 0) {
@@ -218,7 +219,7 @@ extern "C" GASFunctionRef* sub_140dd3160(GASFunctionRef* a1, Struct_140dd3160_a2
                 GRefCountBaseGC_323_ReleaseInternal((char*)old);
             }
         }
-        *(unsigned long long*)&v13->unk30 = v14;
+        *(unsigned long long*)&v13->pProto = v14;
         v13->unk80 = 0;
         v13->unk70 = 0;
         v13->unk78 = 0;
@@ -226,16 +227,16 @@ extern "C" GASFunctionRef* sub_140dd3160(GASFunctionRef* a1, Struct_140dd3160_a2
         v13->unk88 = 0;
         v13->unk90 = 0;
         v13->unkA0 = 0;
-        v13->unk00 = vtbl_141a385d0;
-        v13->unk20 = vtbl_141a38618;
+        v13->__vftable = vtbl_141a385d0;
+        v13->objectInterfaceVtable = vtbl_141a38618;
         v13->unk68 = vtbl_141a386c0;
         GASObject_SetConstMemberRaw((char*)&v13->unk68, (char*)v13, &ctx.p, a1);
         *(unsigned char*)&v29 = 1;
-        v13->unk00 = vtbl_141a386c8;
-        v13->unk20 = vtbl_141a38710;
+        v13->__vftable = vtbl_141a386c8;
+        v13->objectInterfaceVtable = vtbl_141a38710;
         v13->unk68 = vtbl_141a387b8;
         GASPrototypeBase_InitFunctionMembers((unsigned long long)&v13->unk68, (long long)v13, (long long*)&ctx, (long long*)DAT_141a38250, (unsigned long long)&v29);
-        v13->unk10 = (v13->unk10 + 1) & 0x8FFFFFFF;
+        v13->RefCount = (v13->RefCount + 1) & 0x8FFFFFFF;
     } else {
         v13 = nullptr;
     }
@@ -270,9 +271,9 @@ extern "C" GASFunctionRef* sub_140dd3160(GASFunctionRef* a1, Struct_140dd3160_a2
     GASValue_dtor((char*)&vp);
 
     if (v13) {
-        int rc = v13->unk10;
+        int rc = v13->RefCount;
         if ((rc & 0x3FFFFFF) != 0) {
-            v13->unk10 = rc - 1;
+            v13->RefCount = rc - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)v13);
         }
     }

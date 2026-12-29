@@ -52,13 +52,14 @@ static_assert(sizeof(Struct_141245210_dst) == 0x20, "Struct_141245210_dst layout
 extern "C" void BSTSmallArray_operator_assign(void* a1, void* a2);
 namespace {
 // Struct_1412450e0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of MovementActorAvoidanceParameters at the same offsets
 struct Struct_1412450e0_list {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int flags;  // 18
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1412450e0_list) == 0x20, "Struct_1412450e0_list layout");
@@ -199,7 +200,7 @@ __int64 MovementActorAvoidanceParameters::WriteUInt32Array(PathingStreamSaveGame
             remaining--;
         } while (remaining);
     }
-    return ((__int64 (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(target))->DoWrite_4)(target, list->unk18);
+    return ((__int64 (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(target))->DoWrite_4)(target, list->flags);
 }
 
 // sub_141245180  name: MovementActorAvoidanceParameters::BSTSmallArray_uint32_Read  // src: GUESS (confidence: low) (reads count, resizes small-buffer array, reads each uint32 element, then a trailing field; called fr)

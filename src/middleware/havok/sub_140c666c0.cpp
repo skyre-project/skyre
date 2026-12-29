@@ -4,10 +4,11 @@
 
 namespace {
 // Struct_140c666c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSTHashMap at the same offsets
 struct Struct_140c666c0_a1 {
     void* unk00;                        // 00
     int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int good;                 // 0C
 };
 static_assert(sizeof(Struct_140c666c0_a1) == 0x10, "Struct_140c666c0_a1 layout");
 }
@@ -16,8 +17,8 @@ extern "C" void BSTHashMap_Clear_665c0(void*);  // 140c665c0
 extern "C" long long sub_140c666c0(Struct_140c666c0_a1* a1, hkContainerHeapAllocator__Allocator* a2) {
     BSTHashMap_Clear_665c0(a1);
     if (a1->unk08 >= 0)
-        a2->blockFree(a1->unk00, (unsigned int)(0x28 * (a1->unk0C + 1)));
-    a1->unk0C = -1;
+        a2->blockFree(a1->unk00, (unsigned int)(0x28 * (a1->good + 1)));
+    a1->good = -1;
     a1->unk00 = 0;
     a1->unk08 = 0;
     return 0;

@@ -74,12 +74,12 @@ struct Struct_1401fb670_slot {
 static_assert(sizeof(Struct_1401fb670_slot) == 0x18, "Struct_1401fb670_slot layout");
 }
 namespace {
-// Struct_1401fb670_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1401fb670_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSConstructFormsInAllFilesMap by the code it comes from or goes to, field names from there)
 struct Struct_1401fb670_self {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x48];          // 30  src: SHAPE (embedded object: address only)
-    int unk78;                          // 78
+    unsigned char constructedForms[0x48];          // 30  src: SHAPE (embedded object: address only)
+    int count;                          // 78
 };
 static_assert(sizeof(Struct_1401fb670_self) == 0x7C, "Struct_1401fb670_self layout");
 }
@@ -101,12 +101,12 @@ struct Struct_1401fb720_slot {
 static_assert(sizeof(Struct_1401fb720_slot) == 0x18, "Struct_1401fb720_slot layout");
 }
 namespace {
-// Struct_1401fb720_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1401fb720_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSConstructFormsInAllFilesMap by the code it comes from or goes to, field names from there)
 struct Struct_1401fb720_self {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x48];          // 30  src: SHAPE (embedded object: address only)
-    int unk78;                          // 78
+    unsigned char constructedForms[0x48];          // 30  src: SHAPE (embedded object: address only)
+    int count;                          // 78
 };
 static_assert(sizeof(Struct_1401fb720_self) == 0x7C, "Struct_1401fb720_self layout");
 }
@@ -282,7 +282,7 @@ long long BGSConstructFormsInAllFilesMap::Destruct_1401fb670() {
     Struct_1401fb670_slot* slot;  // src: GUESS (medium)
     int remaining;  // src: GUESS (high)
     ((void (*)(char*, void*, bool))BSTScatterTableBase_ClearEachImpl_fc8b0)((char*)&self->unk08, &extraSlot, false);
-    slot = (Struct_1401fb670_slot*)&self->unk30;
+    slot = (Struct_1401fb670_slot*)&self->constructedForms;
     remaining = 3;
     do {
         // dtor each entry that is still allocated, then zero its count
@@ -293,9 +293,9 @@ long long BGSConstructFormsInAllFilesMap::Destruct_1401fb670() {
         ++slot;
         --remaining;
     } while (remaining);
-    self->unk78 = 0;
+    self->count = 0;
     ((void (*)(void*, unsigned long long, unsigned long long, void (*)(void*), unsigned long long))CRT_EHVectorDestructorIterator)(
-        &self->unk30, 0x18, 3, BGSConstructedForms_dtor, -2);
+        &self->constructedForms, 0x18, 3, BGSConstructedForms_dtor, -2);
     return ClearEntryArray_fd8b0(&self->unk08);
 }
 
@@ -306,7 +306,7 @@ void BGSConstructFormsInAllFilesMap::Clear() {
     char unusedByte;  // src: GUESS (medium) (out-param passed to sub_1401fc8b0)
     Opaque_1401fb720_extra* extra;  // src: GUESS (medium) (uninitialised, passed through)
     ((void (*)(void* self /* src: GUESS (medium) */, void* unused /* src: GUESS (low) */, bool freeMem /* src: GUESS (medium) */, void* extra /* src: GUESS (low) */))BSTScatterTableBase_ClearEachImpl_fc8b0)(&self->unk08, &unusedByte, false, extra);
-    Struct_1401fb720_slot* slot = (Struct_1401fb720_slot*)&self->unk30;  // src: GUESS (medium) (cursor over the table)
+    Struct_1401fb720_slot* slot = (Struct_1401fb720_slot*)&self->constructedForms;  // src: GUESS (medium) (cursor over the table)
     s64 remaining = 3;  // src: GUESS (medium) (three table entries)
     do {
         if (*(void**)slot) {
@@ -316,7 +316,7 @@ void BGSConstructFormsInAllFilesMap::Clear() {
         ++slot;
         --remaining;
     } while (remaining);
-    self->unk78 = 0;
+    self->count = 0;
 }
 
 // sub_1401fb910  name: BGSConstructFormsInAllFilesMap::AddReference  // src: LE_MAP (?AddReference@BGSConstructFormsInAllFilesMap@@QAEXPAVTESObjectCELL@@II@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

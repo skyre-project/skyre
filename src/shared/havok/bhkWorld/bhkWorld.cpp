@@ -85,19 +85,19 @@ static_assert(sizeof(Struct_141048e80_ref) == 0x10, "Struct_141048e80_ref layout
 }
 
 namespace {
-// Struct_14104e8e0_lockBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14104e8e0_lockBase: a record only this function uses, as far as it is known; src: SHAPE (used as bhkWorld by the code it comes from or goes to, field names from there)
 struct Struct_14104e8e0_lockBase {
     unsigned char _pad_0[0xC598];
-    unsigned char unkC598[0x8];  // C598  src: SHAPE (embedded object: address only)
+    unsigned char worldLock[0x8];  // C598  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14104e8e0_lockBase) == 0xC5A0, "Struct_14104e8e0_lockBase layout");
 }
 
 namespace {
-// Struct_14104e8e0_lockBase2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14104e8e0_lockBase2: a record only this function uses, as far as it is known; src: SHAPE (used as bhkWorld by the code it comes from or goes to, field names from there)
 struct Struct_14104e8e0_lockBase2 {
     unsigned char _pad_0[0xC598];
-    unsigned char unkC598[0x8];  // C598  src: SHAPE (embedded object: address only)
+    unsigned char worldLock[0x8];  // C598  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14104e8e0_lockBase2) == 0xC5A0, "Struct_14104e8e0_lockBase2 layout");
 }
@@ -1196,7 +1196,7 @@ long long bhkWorld::RemoveBatchedConstraints() {
             if (owner) {
                 Struct_14104e8e0_lockBase* lockBase = (Struct_14104e8e0_lockBase*)owner->userData;  // src: GUESS (low)
                 if (lockBase && bUseWorldLock_HAVOK)
-                    BSReadWriteLock_LockForWrite(&lockBase->unkC598);  // BSReadWriteLock::LockForWrite
+                    BSReadWriteLock_LockForWrite(&lockBase->worldLock);  // BSReadWriteLock::LockForWrite
             }
             unsigned int idx = 0;  // src: GUESS (high)
             if (self->pendingConstraintCount) {
@@ -1217,7 +1217,7 @@ long long bhkWorld::RemoveBatchedConstraints() {
             if (owner) {
                 Struct_14104e8e0_lockBase2* lockBase2 = (Struct_14104e8e0_lockBase2*)owner->userData;  // src: GUESS (low)
                 if (lockBase2 && bUseWorldLock_HAVOK)
-                    result = (long long)(BSReadWriteLock_UnlockForWrite(&lockBase2->unkC598), 0);  // BSReadWriteLock::UnlockForWrite
+                    result = (long long)(BSReadWriteLock_UnlockForWrite(&lockBase2->worldLock), 0);  // BSReadWriteLock::UnlockForWrite
             }
         }
     }

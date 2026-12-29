@@ -5,19 +5,19 @@
 #include "types/PathingStreamMasterFileRead.h"
 #include <windows.h>
 namespace {
-// Struct_14124afe0_value: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14124afe0_value: the part of an object this function uses; src: SHAPE (a view, used as BSNavmeshEdgeExtraInfo by the code it comes from or goes to, field names from there)
 struct Struct_14124afe0_value {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char portal[0x4];  // 04  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14124afe0_value) == 0x8, "Struct_14124afe0_value layout");
 }
 extern "C" __int64 sub_1411ebb70(void* a, void* b);
 namespace {
-// Struct_14124b020_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14124b020_dst: the part of an object this function uses; src: SHAPE (a view, used as BSNavmeshEdgeExtraInfo by the code it comes from or goes to, field names from there)
 struct Struct_14124b020_dst {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char portal[0x4];  // 04  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14124b020_dst) == 0x8, "Struct_14124b020_dst layout");
 }
@@ -30,7 +30,7 @@ __int64 BSNavmeshEdgeExtraInfo::Write(BSPathingStreamWrite* obj /* src: FO4_PDB 
     Struct_14124afe0_value* value /* src: GUESS (low) */ = (Struct_14124afe0_value*)this;
     // vtbl slot 0x20 (index 4) is called with the dword at value; the object's vtable is not in the headers yet.
     obj->DoWrite_4(*(unsigned int*)value);
-    return sub_1411ebb70(value->unk04, obj);
+    return sub_1411ebb70(value->portal, obj);
 }
 
 // sub_14124b020  name: BSNavmeshEdgeExtraInfo::Read  // src: FO4_PDB (BSNavmeshEdgeExtraInfo::Read, exact hash of the masked bytes, unique on both sides)
@@ -43,5 +43,5 @@ long long BSNavmeshEdgeExtraInfo::Read(PathingStreamMasterFileRead* obj /* src: 
     ((void (*)(void*, int*))(*(PathingStreamMasterFileRead_vtbl**)(obj))->DoRead_4)(obj, &value);
     *(int*)dst = value;
     // ProcessDataPair: the forwarded target receives the slot just past dst
-    return sub_1411ebbb0(dst->unk04, obj);
+    return sub_1411ebbb0(dst->portal, obj);
 }

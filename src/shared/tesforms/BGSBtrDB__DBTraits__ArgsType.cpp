@@ -39,11 +39,11 @@ static_assert(sizeof(Struct_140510380_srcRecord) == 0x20, "Struct_140510380_srcR
 }
 extern "C" void ReleasePooledNodeRef(NiRefObject* node);
 namespace {
-// Struct_140510400_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140510400_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSBtrDB::DBTraits::ArgsType by the code it comes from or goes to, field names from there)
 struct Struct_140510400_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char diffuse[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char normal[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140510400_self) == 0x20, "Struct_140510400_self layout");
 }
@@ -103,7 +103,7 @@ char* BGSBtrDB__DBTraits__ArgsType::sub_140510380(void* srcRecord__p) {
 long long BGSBtrDB__DBTraits__ArgsType::WaitForTextures() {
     SKD_FN(140510400);
     Struct_140510400_self* self = (Struct_140510400_self*)this;
-    BSResource_WaitForStreamReady(&self->unk10, true);
-    BSResource_WaitForStreamReady(&self->unk18, true);
+    BSResource_WaitForStreamReady(&self->diffuse, true);
+    BSResource_WaitForStreamReady(&self->normal, true);
     return BSResource_WaitForStreamReady(BGSTerrainChunk_NoiseTextureHandle, true);
 }

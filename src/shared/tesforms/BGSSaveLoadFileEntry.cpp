@@ -49,9 +49,9 @@ extern "C" bool BGSSaveLoadManager_IsSaveFileNameAutosave(void* p);
 extern "C" bool BGSSaveLoadManager_IsSaveFileNameQuicksave(void* p);
 extern "C" long long sub_140622780(BGSSaveLoadManager* g, void* p, unsigned int v);
 namespace {
-// Struct_1406147a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1406147a0_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSSaveLoadFileEntry by the code it comes from or goes to, field names from there)
 struct Struct_1406147a0_self {
-    void* unk00;  // 00
+    void* fileName;  // 00
     unsigned char _pad_8[0x48];
     int unk50;                          // 50
     int unk54;                          // 54
@@ -109,10 +109,11 @@ struct StrTmp {
 }
 namespace {
 // Struct_140614660_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BGSSaveLoadFileEntry at the same offsets
 struct Struct_140614660_state {
-    void* unk00;  // 00
+    void* fileName;  // 00
     unsigned char _pad_8[0x58];
-    int unk60;  // 60
+    int deviceID;  // 60
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_140614660_state) == 0x68, "Struct_140614660_state layout");
@@ -213,7 +214,7 @@ void BGSSaveLoadFileEntry::CalculateFileTime() {
         BSWin32SaveDataSystemUtility* obj = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium) (singleton returned by GetSingleton)
         bool flag = false;  // src: GUESS (low) (trailing bool argument of the virtual query)
         ((void (*)(void*, void*, void*, void*, bool))(*(BSWin32SaveDataSystemUtility_vtbl**)(obj))->PrepareFileSavePath)(
-            obj, self->unk00, buf, nullptr, flag);
+            obj, self->fileName, buf, nullptr, flag);
         BSSystemFile_ctor_bfd70(res.v, buf, nullptr, nullptr, false, nullptr);
         if ((res.v[0] & 0x5FFFFFFFu) == 0) {
             int status = BSSystemFile_DoGetInfo(res.v, out);  // src: GUESS (medium) (nonzero on failure)
@@ -259,7 +260,7 @@ long long BGSSaveLoadFileEntry::LoadGame() {
     SKD_FN(140614660);
     Struct_140614660_state* state /* src: GUESS (low) */ = (Struct_140614660_state*)this;
     // state holds a pointer at +0 and an int at +0x60; no header type is available for it
-    return BGSSaveLoadManager_Load_Impl(pSaveLoadManager, state->unk00, state->unk60, 0, 0);
+    return BGSSaveLoadManager_Load_Impl(pSaveLoadManager, state->fileName, state->deviceID, 0, 0);
 }
 
 // sub_140614690  name: BGSSaveLoadFileEntry::DeleteGame  // src: FO4_PDB (order: between 140614490 and 140614870; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 51, here 48)
