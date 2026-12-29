@@ -2596,7 +2596,7 @@ unsigned int BSScript__Internal__VirtualMachine::RebindTypeInfoRef(int key /* sr
                         *outRef = nullptr;
                         if (_InterlockedExchangeAdd(prev, -1) == 1) {
                             ((BSScript__ObjectTypeInfo*)prev)->Destruct_141491e00();
-                            ((void (*)(void* self, unsigned edx))operator_delete_sized)((void*)prev, 0x36);
+                            ((void (*)(void* self, unsigned edx))operator_delete_sized)((void*)prev, 0x38);
                         }
                         lockWord = (Struct_1414b1050_lockWord*)savedLock;
                     }

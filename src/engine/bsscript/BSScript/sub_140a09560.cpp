@@ -102,7 +102,7 @@ extern "C" unsigned long long* sub_140a09560(unsigned long long* out /* src: GUE
             // drop the extra reference taken on inner
             if (obj && _InterlockedExchangeAdd(&obj->unk00, -1) == 1) {
                 BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)inner);
-                operator_delete_sized((void*)inner, 0x36);
+                operator_delete_sized((void*)inner, 0x38);
             }
         }
     }

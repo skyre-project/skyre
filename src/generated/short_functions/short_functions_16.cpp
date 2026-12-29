@@ -347,9 +347,9 @@ extern "C" unsigned int sub_14028c020(char* a) {
     }
     return 0;
 }
-extern "C" void sub_14028c240(char* a) {
+extern "C" unsigned int sub_14028c240(char* a) {
     unsigned int t1 = *(unsigned int*)(a + 0x218);
-    ((void(*)(unsigned long long))sub_14041d3f0)((unsigned long long)(t1)); return;
+    return ((unsigned int(*)(unsigned long long))sub_14041d3f0)((unsigned long long)(t1));
 }
 extern "C" void sub_14028e7b0(char* a) {
     char* t1 = *(char**)(a + 0x208);
@@ -1856,9 +1856,9 @@ extern "C" void sub_1403bf560(char* a, char* b) {
     *(char**)(a + 0x1c0) = b;
     ((void(*)(char*, unsigned long long))*(void**)(t1 + 0x50))(a, (unsigned long long)(0x400u)); return;
 }
-extern "C" void sub_1403c6160(char* a) {
+extern "C" unsigned int sub_1403c6160(char* a) {
     unsigned char t1 = *(unsigned char*)(a + 0x245);
-    ((void(*)(unsigned long long))sub_14041d3f0)((unsigned long long)((unsigned int)(t1))); return;
+    return ((unsigned int(*)(unsigned long long))sub_14041d3f0)((unsigned long long)((unsigned int)(t1)));
 }
 extern "C" unsigned int sub_1403cdba0(char* a) {
     *(unsigned char*)(a + 0x8) = 0x0u;
@@ -2263,9 +2263,9 @@ extern "C" float sub_140421800(char* a) {
     float t2 = *(float*)(DAT_1420aaa00);
     return t2;
 }
-extern "C" void sub_140421ca0(char* a) {
+extern "C" float sub_140421ca0(char* a) {
     float t1 = *(float*)(DAT_1420aabc8);
-    ((void(*)(char*, float))sub_1415a98ca)(a, t1); return;
+    return ((float(*)(char*, float))sub_1415a98ca)(a, t1);
 }
 extern "C" float sub_140421e60(float a) {
     float t1 = *(float*)(DAT_1420aad60);

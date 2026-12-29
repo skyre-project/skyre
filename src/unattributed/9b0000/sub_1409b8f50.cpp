@@ -54,7 +54,7 @@ extern "C" long long sub_1409b8f50(Struct_1409b8f50_record* record /* src: GUESS
                 if (_InterlockedExchangeAdd(&child8->unk00, -1) == 1) {
                     BSFixedString_Release((char*)&child8->unk10);
                     BSFixedString_Release((char*)&child8->unk08);
-                    operator_delete_sized((void*)child8, 0x16);
+                    operator_delete_sized((void*)child8, 0x18);
                 }
             }
             return operator_delete_sized(record, 0x18);

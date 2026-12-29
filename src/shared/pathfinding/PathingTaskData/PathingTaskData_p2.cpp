@@ -75,7 +75,7 @@ volatile long* PathingTaskData::SetSources(void** src /* src: GUESS (medium) */,
                 // PathingTaskData::ReleaseEntries
                 PathingTaskData_ReleaseEntries((int*)&oldRef->unk08, true);
                 BSTArrayBase_dtor_e0ca0((char*)&oldRef->unk20);
-                operator_delete_sized((void*)oldRef, 0x2e);
+                operator_delete_sized((void*)oldRef, 0x30);
                 return (volatile long*)oldRef;
             }
         }

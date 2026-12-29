@@ -457,12 +457,12 @@ extern "C" void sub_14104fd00(char* a) {
 }
 #pragma optimize("", on)
 #pragma optimize("t", on)
-extern "C" void sub_1410542b0() {
+extern "C" bool sub_1410542b0() {
     char* t1 = *(char**)(DAT_143337660);
-    if ((unsigned long long)(unsigned long long)(t1) == 0) {
-        return;
+    if (t1) {
+        return ((bool(*)())(t1))();
     }
-    ((void(*)())(t1))(); return;
+    return 0;
 }
 #pragma optimize("", on)
 extern "C" void sub_141065f00(char* a) {
@@ -480,8 +480,8 @@ extern "C" float sub_141065f30(char* a) {
     *(float*)(a + 0x244) = (t1 + t2);
     return (t1 + t2);
 }
-extern "C" void sub_1410669d0(char* a) {
-    ((void(*)(unsigned long long, char*))sub_1410668a0)((unsigned long long)(0x3eau), a); return;
+extern "C" void* sub_1410669d0(char* a) {
+    return ((void*(*)(unsigned long long, char*))sub_1410668a0)((unsigned long long)(0x3eau), a);
 }
 extern "C" char* sub_14107f290(char* a) {
     *(char**)(a + 0x28) = DAT_1419e68c8;
@@ -1445,7 +1445,7 @@ extern "C" char* sub_141193050(char* a) {
     *(unsigned long long*)(a + 0x30) = (unsigned long long)(0);
     return a;
 }
-extern "C" void sub_1411964c0(char* a, char* b, char* c, char* d) {
+extern "C" int sub_1411964c0(char* a, char* b, char* c, char* d) {
     *(char**)(a + 0x40) = b;
     *(char**)(a + 0x30) = (char*)sub_141196490;
     *(char**)(a + 0x10) = c;
@@ -1455,7 +1455,7 @@ extern "C" void sub_1411964c0(char* a, char* b, char* c, char* d) {
     *(unsigned int*)(a + 0x18) = (unsigned int)(unsigned long long)(d);
     *(unsigned long long*)(a + 0x48) = (unsigned long long)(0);
     *(unsigned int*)(a + 0x50) = 0;
-    ((void(*)(char*, char*, unsigned long long))sub_140a971a0)(a, DAT_141ab7a98, (unsigned long long)((unsigned int)(unsigned long long)(((char*)((unsigned long long)(0)) + 0x58)))); return;
+    return ((int(*)(char*, char*, unsigned long long))sub_140a971a0)(a, DAT_141ab7a98, (unsigned long long)((unsigned int)(unsigned long long)(((char*)((unsigned long long)(0)) + 0x58))));
 }
 extern "C" void sub_1411a0e50(char* a) {
     if ((unsigned long long)(unsigned long long)(a) == 0) {
@@ -1650,8 +1650,8 @@ extern "C" void sub_1411a6da0(char* a, char* b) {
     char* t1 = *(char**)(b + 0x38);
     ((void(*)(char*, char*))sub_141191880)((a + 0x10), t1); return;
 }
-extern "C" void sub_1411a6db0(char* a) {
-    ((void(*)(char*, unsigned long long, unsigned long long))sub_1411a6dc0)(a, (unsigned long long)(0), (unsigned long long)(0)); return;
+extern "C" void* sub_1411a6db0(char* a) {
+    return ((void*(*)(char*, unsigned long long, unsigned long long))sub_1411a6dc0)(a, (unsigned long long)(0), (unsigned long long)(0));
 }
 #pragma optimize("t", on)
 extern "C" void sub_1411a6e60(char* a) {
@@ -2596,13 +2596,13 @@ extern "C" unsigned char sub_141256710(char* a, void* b, void* c) {  // b, c: ha
 extern "C" void sub_141257a20(char* a, char* b, char* c) {
     ((void(*)(char*, char*))sub_1412927d0)(b, c); return;
 }
-extern "C" void sub_1412584b0(char* a) {
+extern "C" unsigned char sub_1412584b0(char* a) {
     unsigned int t1 = *(unsigned int*)(DAT_1420d5024);
-    ((void(*)(char*, unsigned long long))sub_14128c1a0)(a, (unsigned long long)(t1)); return;
+    return ((unsigned char(*)(char*, unsigned long long))sub_14128c1a0)(a, (unsigned long long)(t1));
 }
-extern "C" void sub_141258690(char* a) {
+extern "C" unsigned char sub_141258690(char* a) {
     unsigned int t1 = *(unsigned int*)(DAT_1420d5024);
-    ((void(*)(unsigned long long, unsigned long long))sub_14128c360)((unsigned long long)(t1), (unsigned long long)((unsigned int)(unsigned long long)(a))); return;
+    return ((unsigned char(*)(unsigned long long, unsigned long long))sub_14128c360)((unsigned long long)(t1), (unsigned long long)((unsigned int)(unsigned long long)(a)));
 }
 #pragma optimize("t", on)
 extern "C" void sub_141259250(char* a) {

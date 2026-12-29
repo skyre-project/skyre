@@ -282,7 +282,7 @@ bool SkyrimScript__FragmentSystem::GetQuestFragment(int key0 /* src: GUESS (low)
     if (nodeA && _InterlockedExchangeAdd((volatile long*)nodeA, -1) == 1) {
         Struct_1409b2f50_releaseA* releaseA = (Struct_1409b2f50_releaseA*)nodeA;  // src: GUESS (medium)
         ReleaseEntryArray_b7200(&releaseA->unk10);
-        operator_delete_sized(releaseA, 0x36);
+        operator_delete_sized(releaseA, 0x38);
     }
     return hasThirdEntry;  // src: GUESS (low)
 }

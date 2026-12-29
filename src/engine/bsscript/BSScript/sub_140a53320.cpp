@@ -97,7 +97,7 @@ struct Ptr36 {
     __forceinline ~Ptr36() {
         if (p && _InterlockedExchangeAdd(&p->rc, -1) == 1) {
             BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)p);
-            operator_delete_sized(p, 0x36);
+            operator_delete_sized(p, 0x38);
         }
     }
 };

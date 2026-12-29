@@ -107,7 +107,7 @@ extern "C" unsigned long long* sub_1409e88d0(unsigned long long* out /* src: GUE
             }
             if (innerRef && _InterlockedExchangeAdd(&innerRef->unk00, -1) == 1) {
                 BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)innerObj);
-                operator_delete_sized((void*)innerObj, 0x36);
+                operator_delete_sized((void*)innerObj, 0x38);
             }
         }
     }

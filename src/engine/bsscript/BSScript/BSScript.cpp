@@ -713,7 +713,7 @@ unsigned char BSScript::StringAsType(s64* nameKey /* src: GUESS (medium) */, BSS
         }
         if (resolved && _InterlockedExchangeAdd((volatile long*)resolved, -1) == 1) {
             BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)resolved);
-            ((void (*)(void*, int))operator_delete_sized)(resolved, 0x36);
+            ((void (*)(void*, int))operator_delete_sized)(resolved, 0x38);
         }
     }
     return success;  // src: GUESS (low)

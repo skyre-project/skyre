@@ -147,7 +147,7 @@ long long GameScript__QuestCallbackMgr::WaitForQuestStage(int key /* src: GUESS 
     if (entry && _InterlockedExchangeAdd(entry, -1) == 1) {
         long* releasing = &found->unk00;  // src: GUESS (medium) entry being released
         ScatterTable_Clear_cae60(&found->unk10);
-        operator_delete_sized(releasing, 0x36);
+        operator_delete_sized(releasing, 0x38);
     }
     Guard* guardObj = (Guard*)guardBuf[0];  // src: GUESS (medium) recursive guard object
     if (guardObj) {

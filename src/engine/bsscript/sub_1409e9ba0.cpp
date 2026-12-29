@@ -106,7 +106,7 @@ extern "C" long long* sub_1409e9ba0(long long* out /* src: GUESS (medium) */, TE
         }
         if (propRef && _InterlockedExchangeAdd((volatile long*)propRef, -1) == 1) {
             BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)propRefHeld);
-            operator_delete_sized((void*)propRefHeld, 0x36);
+            operator_delete_sized((void*)propRefHeld, 0x38);
         }
     }
     ScriptBoundObjectRef* result = boundObj;  // src: GUESS (medium)

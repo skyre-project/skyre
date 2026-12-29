@@ -2625,8 +2625,8 @@ extern "C" void sub_140b2aae0(char* a) {
     return;
 }
 #pragma optimize("", on)
-extern "C" void sub_140b2da20() {
-    ((void(*)(unsigned long long))*(void**)(DAT_1417c9220))((unsigned long long)(0)); return;
+extern "C" long long sub_140b2da20() {
+    return ((long long(*)(unsigned long long))*(void**)(DAT_1417c9220))((unsigned long long)(0));
 }
 extern "C" void sub_140b2e790(char* a, char* b) {
     char* t1 = *(char**)(b);

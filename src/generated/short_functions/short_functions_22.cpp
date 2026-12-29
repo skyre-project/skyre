@@ -676,8 +676,8 @@ extern "C" void sub_140d2b1f0(char* a) {
     return;
 }
 #pragma optimize("", on)
-extern "C" void sub_140d33260(char* a, char* b) {
-    ((void(*)(char*, char*))sub_140d47dd0)(b, (a + 0x18)); return;
+extern "C" void* sub_140d33260(char* a, char* b) {
+    return ((void*(*)(char*, char*))sub_140d47dd0)(b, (a + 0x18));
 }
 extern "C" unsigned int sub_140d35d50(char* a) {
     *(unsigned short*)(a + 0x96) &= (unsigned short)(0xfff3u);
@@ -1618,8 +1618,8 @@ extern "C" char* sub_140eaef80(char* a) {
     return a;
 }
 #pragma optimize("", on)
-extern "C" void sub_140eaf3c0() {
-    ((void(*)())*(void**)(DAT_1420ce960))(); return;
+extern "C" void* sub_140eaf3c0() {
+    return ((void*(*)())*(void**)(DAT_1420ce960))();
 }
 extern "C" char* sub_140eaf3d0(char* a) {
     *(char**)(DAT_1420ce960) = (((unsigned long long)(unsigned long long)(a) == 0) ? (char*)sub_140eaf680 : a);
@@ -1898,9 +1898,9 @@ extern "C" void sub_140ec8c70(char* a, char* b) {
     char* t1 = *(char**)(DAT_14331b4c0);
     ((void(*)(char*, char*, char*))sub_140ecb020)((t1 + 0x10), a, b); return;
 }
-extern "C" void sub_140ec8eb0(char* a, char* b) {
+extern "C" char sub_140ec8eb0(char* a, char* b) {
     char* t1 = *(char**)(DAT_14331b4c0);
-    ((void(*)(char*, char*, char*))sub_140ecb020)((t1 + 0x10), a, b); return;
+    return ((char(*)(char*, char*, char*))sub_140ecb020)((t1 + 0x10), a, b);
 }
 extern "C" char* sub_140ec8ed0(char* a) {
     return (((unsigned long long)(unsigned long long)(a) == 0) ? DAT_14331b430 : a);
@@ -2408,13 +2408,12 @@ extern "C" unsigned int sub_140f23d90(char* a, char* b, char* c) {
 }
 #pragma optimize("", on)
 #pragma optimize("t", on)
-extern "C" void sub_140f25ea0(char* a) {
+extern "C" void* sub_140f25ea0(char* a) {
     char* t1 = *(char**)(DAT_14331dcf8);
-    if ((unsigned long long)(unsigned long long)(t1) == 0) {
-        return;
+    if (t1) {
+        return ((void*(*)(float, char*))(t1))(*(float*)(a + 0xc), a);
     }
-    float t2 = *(float*)(a + 0xc);
-    ((void(*)(float, char*))(t1))(t2, a); return;
+    return 0;
 }
 #pragma optimize("", on)
 extern "C" unsigned int sub_140f2deb0(char* a, char* b) {

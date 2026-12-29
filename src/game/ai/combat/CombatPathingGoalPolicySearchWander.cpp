@@ -308,7 +308,7 @@ long long CombatPathingGoalPolicySearchWander::Destruct_1408ce880() {
         result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&subA->unk70, -1);
         if ((int)result == 1) {
             BSPathingLOSMap_dtor(subA);
-            operator_delete_sized(subA, 0x7a);  // retail frees (p, size); this was sub_1415a743c() with no arguments
+            operator_delete_sized(subA, 0x78);  // retail frees (p, size); this was sub_1415a743c() with no arguments
         }
     }
     BSPathingLOSGridMap* subB = (BSPathingLOSGridMap*)self->searchVolume;  // src: GUESS (low) second refcounted sub-object [retyped subB -> BSPathingLOSGridMap: GUESS (confidence: medium), read off the code]

@@ -2317,7 +2317,7 @@ volatile long** AIProcess::GetCurrentDialogueRef(volatile long** outRef /* src: 
     if (hasTempRef && refPtr) {
         if (_InterlockedExchangeAdd(refPtr, -1) == 1) {
             DialogueItem_dtor((char*)refPtr);
-            ((void (*)(char* p, unsigned int size))operator_delete_sized)((char*)refPtr, 0x46);
+            ((void (*)(char* p, unsigned int size))operator_delete_sized)((char*)refPtr, 0x48);
         }
     }
     return outRef;  // src: GUESS (low)

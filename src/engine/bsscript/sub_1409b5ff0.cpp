@@ -108,7 +108,7 @@ extern "C" long long sub_1409b5ff0(Struct_1409b5ff0_self* self /* src: GUESS (me
         if (newObj) {
             if (_InterlockedExchangeAdd((long*)newObj, 0xFFFFFFFF) == 1) {
                 ClearSharedEntryArray(&newObj->unk10);
-                operator_delete_sized(newObj, 0x36);
+                operator_delete_sized(newObj, 0x38);
             }
         }
         BSTScatterTable_Insert_b68a0(&self->unkE8, &keyCopy, outRef, &savedObj);

@@ -59,7 +59,7 @@ extern "C" void sub_1408dd7a0(Struct_1408dd7a0_self* self /* src: GUESS (medium)
         // Last reference: destroy the inner object at +8 (ReleaseRefCountedArrayElements), then free it (size 0x2e).
         if (_InterlockedExchangeAdd(&ref0->unk00, -1) == 1) {
             ReleaseRefCountedArrayElements((int*)&ref0->unk08);
-            operator_delete_sized((void*)ref0, 0x2e);
+            operator_delete_sized((void*)ref0, 0x30);
         }
     }
 }

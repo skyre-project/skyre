@@ -92,7 +92,7 @@ struct InnerGuard {
         RefObj* v = p;
         if (v && _InterlockedExchangeAdd(&v->rc, -1) == 1) {
             BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)v);
-            operator_delete_sized(v, 0x36);
+            operator_delete_sized(v, 0x38);
         }
     }
 };
