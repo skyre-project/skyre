@@ -6,6 +6,7 @@
 #include "types/GASEnvironment.h"
 #include "types/GASFnCall.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140dbe0c0_unk118_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -66,6 +67,6 @@ extern "C" void sub_140dbe0c0(GASFnCall* fnCall) {
         result->T = 2;
         *(uint8_t*)&result->unk08 = passedTypeFlagByID;
     } else {
-        GASEnvironment_LogScriptError(environment, DAT_141a35ac0);
+        GASEnvironment_LogScriptError(environment, str_ErrorKeyIsToggledNeedsOneArgumentTheKey);
     }
 }

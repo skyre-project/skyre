@@ -110,12 +110,12 @@ extern "C" long long sub_14117ba40(ControlMap* controlMap, Struct_14117ba40_a2* 
                 }
                 nameValue.t = 4;
                 nameValue.x = eventName;
-                GFxValue_ObjectInterface_SetMember(v12.p, v12.x, DAT_141a9c3d0, &nameValue, (v12.t & 0x8f) == 8);
+                GFxValue_ObjectInterface_SetMember(v12.p, v12.x, str_mapName, &nameValue, (v12.t & 0x8f) == 8);
                 GDelegatedFile_IsValid_f96c0(g_Main_ctor_ptr, idx, buttonKey, &v18);
                 buttonValue.p = 0;
                 buttonValue.t = 4;
                 buttonValue.x = (long long)v18;
-                GFxValue_ObjectInterface_SetMember(v12.p, v12.x, DAT_141988e70, &buttonValue, (v12.t & 0x8f) == 8);
+                GFxValue_ObjectInterface_SetMember(v12.p, v12.x, str_buttonName, &buttonValue, (v12.t & 0x8f) == 8);
                 Struct_14117ba40_q* q = mappingRequest->unk10;
                 GFxValue_ObjectInterface_PushBack(q->unk00, q->unk10, &v12);
                 if (buttonValue.t & 0x40) {

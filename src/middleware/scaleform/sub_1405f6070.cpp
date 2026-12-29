@@ -58,7 +58,7 @@ struct FnGuard {
 extern "C" unsigned __int64 sub_1405f6070(Struct_1405f6070_a1* self /* src: GUESS (medium) */, unsigned a2, unsigned char* a3, long long a4, void* a5, Struct_1405f6070_a6* object /* src: GUESS (low) */, unsigned a7) {
     if (((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F) {
         FnGuard f;
-        f.d[0] = DAT_1418efac8;
+        f.d[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_void_BSPlatform_BNetResult_unsigned_int;
         f.d[1] = (void*)sub_1405f9ea0;
         f.d[7] = f.d;
         long long result = sub_141257a40((char*)g_pBSPlatform_BSBethesdaPlatform, a5, object->unk00, a7, (char*)f.d);

@@ -13,7 +13,7 @@ extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_140bf36d0(hkaRagdollInstance* self) {
-    *(void**)self = DAT_141a09e10;
+    *(void**)self = hkaRagdollInstance_vftable;
     int index = 0;
     if (self->rigidBodies.size > 0) {
         long long offset = 0;

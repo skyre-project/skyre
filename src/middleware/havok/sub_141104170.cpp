@@ -25,7 +25,7 @@ extern "C" char DAT_141829440[];
 
 extern "C" hkbClientCharacterState* sub_141104170(hkbClientCharacterState* a1, long long a2) {
     *(uint32_t*)&a1->memSizeAndFlags = 0x1FFFF;
-    *(void**)a1 = DAT_141a97e40;
+    *(void**)a1 = hkbClientCharacterState_vftable;
     a1->deformableSkinIds.data = 0;
     a1->deformableSkinIds.size = 0;
     a1->deformableSkinIds.capacityAndFlags = 0x80000000;

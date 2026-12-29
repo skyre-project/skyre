@@ -2,6 +2,7 @@
 // Parses "A"/"I"/"All" (case-insensitive) into a mode dword at +0 and enable byte at +4; returns a1.
 #include <windows.h>
 #include <string.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1414732e0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -30,7 +31,7 @@ extern "C" void* sub_1414732e0(void* a1, const char* a2) {
         p->unk00 = 1;
         return a1;
     }
-    if (!cmp(DAT_141817284, a2)) {
+    if (!cmp(str_All, a2)) {
         p->unk04 = 1;
         p->unk00 = 2;
         return a1;

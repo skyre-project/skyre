@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Account::RecoverPasswordRequest::RecoverPasswordRequest  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141b069d8 and stores the arguments; class from url /accounts/recover/password)
 // sub_1413bb3e0: builds the /accounts/recover/password request object (vtable stores, header/json setup, username field), returns this.
 
@@ -21,10 +22,10 @@ extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" char DAT_141af2038[];
-extern "C" char DAT_141af2028[];
-extern "C" char DAT_141af2398[];
+extern "C" char str_141af2028[];
+extern "C" char str_141af2398[];
 extern "C" char DAT_141b068f8[];
-extern "C" char DAT_141b0d650[];
+extern "C" char str_141b0d650[];
 extern "C" char DAT_141b069d8[];
 extern "C" char DAT_141b04038[];
 
@@ -32,7 +33,7 @@ extern "C" void* sub_1413bb3e0(void* object /* src: GUESS (low) */, void* a2, vo
     unsigned char v7 = 0;
     Struct_1413bb3e0_self* self = (Struct_1413bb3e0_self*)object;
     const wchar_t* v8;
-    bnet_Request_ctor_d39a0(object, 1, DAT_141b068f8, 1, 0, v7);
+    bnet_Request_ctor_d39a0(object, 1, str_accountsRecoverPassword, 1, 0, v7);
     self->unk00 = DAT_141af2038;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     ((void**)self)[0x4605] = a3[0];
@@ -41,13 +42,13 @@ extern "C" void* sub_1413bb3e0(void* object /* src: GUESS (low) */, void* a2, vo
     a3[1] = 0;
     ((void**)self)[0x4607] = 0;
     bnet_Request_AddAgentHeader_4a520(object);
-    v8 = (const wchar_t*)DAT_141b0d650;
-    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, (void**)&v8);
+    v8 = (const wchar_t*)wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, (void**)&v8);
     self->unk00 = DAT_141b069d8;
     bnet_Request_AddStandardHeaders(object);
-    bnet_Request_AddHeader_d4050(object, DAT_141af2398);
+    bnet_Request_AddHeader_d4050(object, str_ApplicationJson);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
-    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141b04038, a2);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_username, a2);
     JsonWriter_EndObject((Q*)&self->unk21FB8);
     return object;
 }

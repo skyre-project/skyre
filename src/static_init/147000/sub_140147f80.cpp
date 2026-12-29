@@ -10,9 +10,9 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 
 // SettingCollection<Setting> ctor: set vtables, construct string map at +0x118, optional delete (size 0x140)
 extern "C" void** sub_140147f80(GameSettingCollection* self, char a2) {
-    *((void**)self) = DAT_1417e06b8;
+    *((void**)self) = SettingCollectionMap_Setting_vftable;
     BSTHashMap_Clear_49b10((char*)(void**)self + 0x118);
-    ((void**)self)[0x23] = DAT_1417e0638;
+    ((void**)self)[0x23] = BSTCaseInsensitiveStringMap_Setting_ptr64_vftable;
     NiTStringTemplateMap_dtor_49460((char*)(void**)self + 0x118);
     *((void**)self) = SettingCollection_Setting_vftable;
     if ((a2 & 1) != 0)

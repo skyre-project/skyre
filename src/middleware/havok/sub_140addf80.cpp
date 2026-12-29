@@ -15,8 +15,8 @@ extern "C" void* sub_140addf80(hkbComputeRotationToTargetModifier* a1) {
         *(void**)a1 = hkbNode_vftable;
         hkStringPtr_ctor_a77c0((char*)&a1->name);
         a1->id = 0xFFFF;
-        *(void**)a1 = DAT_1419df580;
-        return DAT_1419df580;
+        *(void**)a1 = hkbComputeRotationToTargetModifier_vftable;
+        return hkbComputeRotationToTargetModifier_vftable;
     }
     return 0;
 }

@@ -27,5 +27,5 @@ extern "C" void sub_14008d1d0()
 {
     TagScope s(0x59);
     BGSKillActorEvent_CreateMembers();
-    BGSKillActorEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), "Kill Actor Event", str_1418e5fe4, BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSKillActorEvent_MemberArray, false);
+    BGSKillActorEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), "Kill Actor Event", str_KILL, BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSKillActorEvent_MemberArray, false);
 }

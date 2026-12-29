@@ -14,7 +14,7 @@ extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" void* sub_1410d3580(hkpHeightFieldAgent* a1, char a2) {
     hkpHeightFieldAgent* self = a1;
-    *(void**)self = DAT_141a95f60;
+    *(void**)self = hkpHeightFieldAgent_vftable;
     int v4 = self->contactPointId.capacityAndFlags;
     self->contactPointId.size = 0;
     if (v4 >= 0) {

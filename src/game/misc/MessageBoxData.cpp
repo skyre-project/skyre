@@ -38,7 +38,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* self);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" void BSString_Set_0d710(char*, const char*, int);  // 14010d710
 extern "C" void BSTArrayBase_InitialReserve(char*, void*, unsigned int, int);  // 140ce09f0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(char*, void*, unsigned int, int);  // 140ce0a20
@@ -104,7 +104,7 @@ MessageBoxData* MessageBoxData::Construct_140963f40(const char** name /* src: GU
     text->unk00 = 0;
     text->unk08 = 0;
     const char* nameStr = *name;  // src: GUESS (medium)
-    const char* str = str_141b58020;  // src: GUESS (low)
+    const char* str = str_Empty_19;  // src: GUESS (low)
     if (nameStr)
         str = nameStr;
     BSString_Set_0d710((char*)text, str, 0);
@@ -129,7 +129,7 @@ MessageBoxData* MessageBoxData::Construct_140963f40(const char** name /* src: GU
                     Struct_140963f40_entry* entry = &((Struct_140963f40_entry*)this->buttonText.data)[index];  // src: GUESS (medium)
                     entry->unk00 = 0;
                     entry->unk08 = 0;
-                    const char* value = str_141b58020;  // src: GUESS (low)
+                    const char* value = str_Empty_19;  // src: GUESS (low)
                     if (*it)
                         value = *it;
                     BSString_Set_0d710((char*)entry, value, 0);

@@ -8,12 +8,12 @@ extern "C" void* DAT_14209ccd8;
 namespace {
 struct FinalStore {
     void* v;
-    ~FinalStore() { DAT_14209ccd8 = v; }
+    ~FinalStore() { g_ConcreteFormFactory_TESRace_14 = v; }
 };
 }
 // sets form-factory vtable, registers race factory (14), then restores IFormFactory vtable
 extern "C" void** sub_14174cc50() {
-    DAT_14209ccd8 = (void*)ConcreteFormFactory_TESRace_14_vftable;
+    g_ConcreteFormFactory_TESRace_14 = (void*)ConcreteFormFactory_TESRace_14_vftable;
     IFormFactory_UnregisterFormFactory((unsigned char)0xE);
     FinalStore g{ (void*)IFormFactory_vftable };
     return (void**)IFormFactory_vftable;

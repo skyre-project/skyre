@@ -1,6 +1,7 @@
 // name: NiTMapBase::~NiTMapBase  // src: GUESS (confidence: medium) (stores vtable, calls base dtor, frees buffer at +0x10, conditionally frees self size 0x20)
 // sub_140147940: NiTMapBase<DFALL<...>> scalar-deleting dtor (vtable store, base dtor, free buffer, optional free self)
 #include "types/NiTMapBase.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140147940_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -17,7 +18,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 
 extern "C" void* sub_140147940(NiTMapBase* a1, int a2) {
   try {
-    *(void**)a1 = (void*)DAT_1417e03c8;
+    *(void**)a1 = (void*)NiTMapBase_DFALL_NiTMapItem_char_const_ptr64_Setting_ptr64_char_const_ptr64_Setting_ptr64_vftable;
     BSTHashMap_Clear_49b10((char*)a1);
     crt_NiFree(((Struct_140147940_a1*)a1)->unk10);
     if ((a2 & 1) != 0)

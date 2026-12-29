@@ -11,7 +11,7 @@ extern "C" long long hkClass_ctor(void* a1, const char* name, void* a3, int a4,
                                    int a13, int a14);
 
 extern "C" long long sub_1400dc060(void) {
-    return hkClass_ctor(DAT_143266140, (const char*)DAT_1419faaa0, hkReferencedObjectClass, 0x20,
+    return hkClass_ctor(DAT_143266140, (const char*)str_hkpSerializedDisplayRbTransforms, hkReferencedObjectClass, 0x20,
                          (void*)0, 0, (void*)0, 0,
                          (void*)DAT_1419f8a08, 1, (void*)0, (void*)0,
                          0, 0);

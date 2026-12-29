@@ -15,8 +15,8 @@ extern "C" long long DAT_143266598;
 extern "C" long long sub_1400dc710() {
     long long r = BSBoneSwitchGenerator_getVtable();
     DAT_143266590 = (void*)r;
-    BSBoneSwitchGeneratorTypeInfo = (void*)DAT_141a00158;
-    DAT_143266578 = (void*)DAT_141a004d0;
+    BSBoneSwitchGeneratorTypeInfo = (void*)str_BSBoneSwitchGenerator;
+    DAT_143266578 = (void*)str_BSBoneSwitchGenerator_2;
     DAT_143266580 = (void*)&BSBoneSwitchGenerator_BSBoneSwitchGenerator_IfNotNull;
     DAT_143266588 = (void*)&sub_140bafc50;
     DAT_143266598 = 0x70;

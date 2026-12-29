@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: hkAabbTree<hkAabbTreeData::hkAabbTreeAabb16,unsigned int>::~hkAabbTree  // src: EXE (destructor, RTTI: sets the vtable of hkAabbTree<hkAabbTreeData::hkAabbTreeAabb16,unsigned int>)
 // sub_141131050: hkAabbTree<hkAabbTreeAabb16,uint> ctor: set vptr, call base ctor, tail-call member init at +0x20.
 extern "C" char DAT_141a98c98[];
@@ -12,7 +13,7 @@ struct Obj_sub_141131050 {
 };
 }
 extern "C" void* sub_141131050(Obj_sub_141131050* self) {
-    self->__vftable = DAT_141a98c98;
+    self->__vftable = hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_int_vftable;
     hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_clear(self);
     return hkAabbTreeNodeManager_hkAabbTreeData_hkAabbTreeAabb16_u32_dtor(&self->unk20);
 }

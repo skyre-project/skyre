@@ -173,7 +173,7 @@ extern "C" char vtbl_1417e1430[];
 extern "C" char vtbl_14182c120[];
 extern "C" char vtbl_14182c300[];
 extern "C" char vtbl_14182c338[];
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" void* DAT_1421a3668;
 extern "C" char* DAT_1421a3c60;
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
@@ -404,7 +404,7 @@ struct WorldSpace : Base0, Base20, Base30 {
         TESWorldSpace_FreeOffsetData((char*)self);
 
         {
-            const char* s = m200.str ? m200.str : str_141b58020;  // src: GUESS (medium) (lookup key string)
+            const char* s = m200.str ? m200.str : str_Empty_19;  // src: GUESS (medium) (lookup key string)
             FixedString fs1(s);  // src: GUESS (medium) (key as BSFixedString)
             if ((unsigned)BSFixedString_length(&fs1.data)) {
                 char* d1 = fs1.data;  // src: GUESS (low) (copy of key data)

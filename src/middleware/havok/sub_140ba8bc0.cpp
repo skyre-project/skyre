@@ -2,6 +2,7 @@
 // hkpProjectileGun ctor: base ctor, then vtable + field init; stores a2/a3 at +0x58/+0x60; returns this.
 #include "types/hkpProjectileGun.h"
 #include "types/hkpFirstPersonGun.h"
+#include "global_names.h"
 extern "C" hkpFirstPersonGun* hkpFirstPersonGun_ctor_a6a70(void*, void*, void*, void*);  // 140ba6a70
 extern "C" char DAT_1419fb440[];
 
@@ -10,7 +11,7 @@ extern "C" void* sub_140ba8bc0(hkpProjectileGun* self, void* allocatedData /* sr
     hkpProjectileGun* p = self;
     hkpFirstPersonGun_ctor_a6a70(self, allocatedData, world, destructionWorld);
     p->maxProjectiles = 5;
-    *(void**)p = DAT_1419fb440;
+    *(void**)p = hkpProjectileGun_vftable;
     *(unsigned long long*)&p->reloadTime = 0x3E99999AULL;
     p->projectiles.data = 0;
     p->projectiles.size = 0;

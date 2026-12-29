@@ -93,7 +93,7 @@ extern "C" char* sub_140b148a0(Struct_140b148a0_a* a) {
     a->unk40 = 0xFFFF;
     a->unk42 = 0;
     a->unk48 = 1;
-    a->unk00 = DAT_1419e12d8;
+    a->unk00 = hkbProxyModifier_vftable;
     a->unk50 = 0x3F800000LL;
     a->unk58 = 0x3DCCCCCDu;
     a->unk70 = 0x3D4CCCCDu;

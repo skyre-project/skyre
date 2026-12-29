@@ -21,7 +21,7 @@ extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_140b32bd0(hkMemoryResourceHandle* self) {
-    *(char**)self = DAT_1419e6650;
+    *(char**)self = hkMemoryResourceHandle_vftable;
     int remaining = self->references.size - 1;
     if (remaining >= 0) {
         char* unk00 = (char*)((Struct_140b32bd0_data_el*)self->references.data)[(long long)remaining].unk00;

@@ -4,6 +4,7 @@
 // flag, each level sets its type (+0x18 = 0, 7, 0x18) and the final one marks every 0x50-byte child record of the
 // array at +0x48 (count +0x50) as loaded (+0x19 = 1) and sets +0x29 = 5. Returns this.
 #include "types/hkpMeshShape.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140c567d0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -16,16 +17,16 @@ static_assert(sizeof(Struct_140c567d0_self) == 0x28, "Struct_140c567d0_self layo
 extern "C" char DAT_141826e68[], DAT_1419eade8[], DAT_1419eae58[], DAT_141a16dc8[], DAT_141a16e40[];
 
 extern "C" hkpMeshShape* sub_140c567d0(hkpMeshShape* self, int f) {
-    *(char**)self = DAT_141826e68;
+    *(char**)self = hkpShape_vftable;
     if (f) self->type = 0;
-    *(char**)self = DAT_1419eade8;
-    ((Struct_140c567d0_self*)self)->unk20 = DAT_1419eae58;
+    *(char**)self = hkpShapeCollection_vftable;
+    ((Struct_140c567d0_self*)self)->unk20 = hkpShapeCollection_vftable_20;
     if (f) {
         self->type = 7;
         self->collectionType = 3;
     }
-    *(char**)self = DAT_141a16dc8;
-    ((Struct_140c567d0_self*)self)->unk20 = DAT_141a16e40;
+    *(char**)self = hkpMeshShape_vftable;
+    ((Struct_140c567d0_self*)self)->unk20 = hkpMeshShape_vftable_20;
     if (f) {
         long long off = 0;
         for (int i = 0; i < self->subparts.size; ++i, off += 0x50) {

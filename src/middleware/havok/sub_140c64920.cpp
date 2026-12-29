@@ -70,7 +70,7 @@ extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c64920(hkDataArrayNative* s
         result->unk08 = 0xFFFF;
         result->unk10 = unk10;
         result->unk20 = unk3C;
-        result->unk00 = DAT_141a18ae8;
+        result->unk00 = hkDataArrayNative_vftable;
         result->unk18 = unk18;
         result->unk24 = v5;
         result->unk28 = v11;
@@ -93,7 +93,7 @@ extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c64920(hkDataArrayNative* s
         result->unk10 = unk10;
         *(long long*)&result->unk18 = innerArray;
         result->unk20 = unk20;
-        result->unk00 = DAT_141a18ae8;
+        result->unk00 = hkDataArrayNative_vftable;
         *(long long*)&result->unk24 = 0;
         result->unk30 = 0;
         result->unk3C = 0;

@@ -11,7 +11,7 @@ extern "C" long long hkClass_ctor(void* a, const char* name, void* b, unsigned c
                                    void* h, unsigned i, void* j, unsigned long long k,
                                    unsigned l, unsigned m);
 extern "C" long long sub_1400dcd30() {
-    return hkClass_ctor((void*)DAT_143266ba0, (const char*)DAT_141a012d0, (void*)hkbModifierClass, 0xA0,
+    return hkClass_ctor((void*)DAT_143266ba0, (const char*)str_BSEventOnFalseToTrueModifier, (void*)hkbModifierClass, 0xA0,
                          0ULL, 0U, 0ULL, 0U,
                          (void*)DAT_1419fce90, 0xCU, (void*)DAT_1419fde48, 0ULL,
                          0U, 1U);

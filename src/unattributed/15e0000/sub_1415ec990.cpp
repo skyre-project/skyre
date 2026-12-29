@@ -1,5 +1,6 @@
 // name: FormatUIntWithThousandsSeparators  // src: GUESS (confidence: medium) (formats unsigned value to decimal, inserts ',' every three digits into std::string)
 #include "skd_ints.h"
+#include "global_names.h"
 // sub_1415ec990 -- format an unsigned integer into a std::string with thousands separators (',' every 3 digits).
 // The inner insert is the inlined std::string::insert(pos, 1, ',') growth path.
 extern "C" int crt_sprintf_s_18990(char*, unsigned long long, char*, unsigned long long);  // 140118990: sprintf_s
@@ -10,7 +11,7 @@ extern "C" void* crt_memmove(void*, void*, unsigned long long);  // 1415a97f2
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void ThrowStringLengthError();  // 14010f150: ThrowStringLengthError
 extern "C" void std_String_base_Xran();  // 140114ab0: ThrowInvalidStringPosition
-extern "C" char str_141b58508[];
+extern "C" char DAT_141b58508[];
 extern "C" __declspec(dllimport) __declspec(noreturn) void __cdecl _invalid_parameter_noinfo_noreturn(void);
 namespace {
 struct Str {
@@ -24,7 +25,7 @@ struct Str {
 }
 extern "C" void sub_1415ec990(Str* str /* src: GUESS (high) */, unsigned value /* src: GUESS (high) */) {
     char digits[0x80];  // src: GUESS (medium) formatted decimal text
-    crt_sprintf_s_18990(digits, 0x80, str_141b58508, value);
+    crt_sprintf_s_18990(digits, 0x80, str_D_2, value);
     u64 i = 0;  // src: GUESS (medium) scan index over digits
     int lastIdx = 0;  // src: GUESS (medium) index of the terminating NUL minus one
     do {

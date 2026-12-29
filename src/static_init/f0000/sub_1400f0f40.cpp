@@ -29,7 +29,7 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" long long sub_1400f0f40(void) {
     void* v0 = MovementAgentActorState_GetStateName();
     try {
-        DAT_143350910 = (void*)DAT_141abce10;
+        DAT_143350910 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementAgentActorState_MovementAgent_BSTCreateFactoryManager_BSFixedStr;
         unsigned int idx = g_tls_index;
         ModuleTlsBlock* tlsv = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];
         if (MovementControllerAI_LoadSet_guard_2 > tlsv->initThreadEpoch) {
@@ -46,7 +46,7 @@ extern "C" long long sub_1400f0f40(void) {
         }
         long long* v4 = (long long*)&DAT_143350910;
         BSTScatterTable_InsertOrAssign_a3560((long long)MovementControllerAI_LoadSet_static_data_4, (long long*)v0, (long long*)&v4);
-        DAT_143350910 = (void*)DAT_141abce50;
+        DAT_143350910 = (void*)AutoRegisterMovementAgentCreator_MovementAgentActorState_vftable;
         sub_141220170((char)0x0A, v0);
     } catch (...) {
         throw;

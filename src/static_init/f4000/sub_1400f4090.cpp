@@ -27,13 +27,13 @@ extern "C" void* DAT_14324f400;
 extern "C" int sub_1400f4090() {
     try {
         void* key = MovementPlannerArbiter_GetSingleton();
-        DAT_143351010 = (void*)DAT_141ac6d48;
+        DAT_143351010 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementPlannerArbiter_MovementArbiter_BSTCreateFactoryManager_BSFixedSt;
         if (MovementControllerAI_LoadSet_guard > *(int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x2a08)) goto init;
     back:
         void* ref = &DAT_143351010;
         char flag;
         BSTHashMap_Insert_d54e0(MovementControllerAI_LoadSet_static_data_3, key, &ref, &flag);
-        DAT_143351010 = (void*)DAT_141ac6d88;
+        DAT_143351010 = (void*)AutoRegisterMovementArbiterCreator_MovementPlannerArbiter_vftable;
         sub_141220970(0x2, key);
         goto done;
     init:

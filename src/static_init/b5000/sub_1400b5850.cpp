@@ -10,6 +10,6 @@ extern "C" char DAT_143256118[];
 extern "C" char DAT_1418172d4[];
 
 extern "C" void sub_1400b5850(void) {
-  BSFixedString_ctor_b0f90(g_strAll, DAT_1418172d4);
+  BSFixedString_ctor_b0f90(g_strAll, str_All_2);
   atexit((void(*)(void))dtor_1417a56e0);
 }

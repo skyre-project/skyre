@@ -14,7 +14,7 @@ extern "C" void hkMemoryAllocator_SizedHeaderFree(void* a, void* b);  // 140aa3a
 
 extern "C" void** sub_14112b050(hkpMoppCodeGenerator* self) {
     void* p = self->unk18;
-    (*(void**)self) = DAT_141a98b68;
+    (*(void**)self) = hkpMoppCodeGenerator_vftable;
     if (p) {
         hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator_SizedHeaderFree(v->heap, p);

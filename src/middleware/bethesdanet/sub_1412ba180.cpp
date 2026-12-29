@@ -82,13 +82,13 @@ extern "C" long long sub_1412ba180(unsigned long long* a1, Struct_1412ba180_a2* 
         v12[0] = 0;
         v13 = 0;
         v12[1] = a1[0];
-        v12[2] = (unsigned long long)DAT_141adda78;
+        v12[2] = (unsigned long long)str_STANDARD;
         v12[3] = a1[1];
         v12[4] = a1[2];
         v12[5] = 1;
         v13 = sub_1412e28b0();
 
-        lam->unk00 = DAT_141adde08;
+        lam->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_std_void_t_bn_8;
         ((Struct_1412ba180_fr*)fr)->unk08 = lam;
         ((Struct_1412ba180_fr*)fr)->unk10 = (void*)DestroyObject_bd590;
         lam->unk60 = -1;
@@ -100,7 +100,7 @@ extern "C" long long sub_1412ba180(unsigned long long* a1, Struct_1412ba180_a2* 
         lam->unk2A0 = 0;
         lam->unk498 = 0;
         lam->unk4A0 = 0;
-        *(void**)fr = DAT_141ad4928;
+        *(void**)fr = bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
 
         void** v7 = ((void** (*)())sub_1412b71c0)();
         ((void (*)(void*, void*, void*, void*))bnet_Mods_StartStatsRequest_290e0)(out, *v7, v12, fr);
@@ -122,7 +122,7 @@ extern "C" long long sub_1412ba180(unsigned long long* a1, Struct_1412ba180_a2* 
             else
                 r9 = nullptr;
             BSPlatform_BSAsyncRequestMap_Add(rbx, (unsigned long long)r9);
-            BSPlatform_BSAsyncRequestMap_SetRequestName((void*)rbx, DAT_141addaf0, 0, 0);
+            BSPlatform_BSAsyncRequestMap_SetRequestName((void*)rbx, str_bnetModsTelemetry_2, 0, 0);
         }
         std_shared_ptr_dtor_84e80(v17);
     }

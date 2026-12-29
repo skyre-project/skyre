@@ -14,6 +14,6 @@ extern "C" hkbCombineTransformsModifierInternalState* sub_140b068c0() {
     hkMemoryAllocator* obj = tls->heap;
     hkbCombineTransformsModifierInternalState* r = (hkbCombineTransformsModifierInternalState*)(char*)obj->blockAlloc(0x30);
     *(unsigned int*)&r->memSizeAndFlags = 0x1ffff;
-    *(void**)r = DAT_1419df1b8;
+    *(void**)r = hkbCombineTransformsModifierInternalState_vftable;
     return r;
 }

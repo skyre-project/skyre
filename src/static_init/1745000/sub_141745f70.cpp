@@ -8,9 +8,9 @@ extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e
 
 extern "C" void** sub_141745f70() {
   try {
-    DAT_14207abf8 = ConcreteFormFactory_TESEffectShader_85_vftable;
+    g_ConcreteFormFactory_TESEffectShader_85 = ConcreteFormFactory_TESEffectShader_85_vftable;
     IFormFactory_UnregisterFormFactory(0x55);
-    DAT_14207abf8 = IFormFactory_vftable;
+    g_ConcreteFormFactory_TESEffectShader_85 = IFormFactory_vftable;
     return (void**)IFormFactory_vftable;
   } catch (...) {
     throw;

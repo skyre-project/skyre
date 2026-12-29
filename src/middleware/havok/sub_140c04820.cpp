@@ -92,7 +92,7 @@ extern "C" void* sub_140c04820(hkpSimpleWorldRayCaster* self, void** broadphase,
     Struct_140c04820_Value* Value = (Struct_140c04820_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c04820_v12* unk08 = (Struct_140c04820_v12*)Value->unk08;
     if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = str_141a0fe98;
+        unk08->unk00 = str_TtRayCstFSPSim;
         unsigned long long timeStamp = __rdtsc();
         unk08->unk08 = timeStamp;
         Value->unk08 = (unsigned long long)&unk08->unk10;

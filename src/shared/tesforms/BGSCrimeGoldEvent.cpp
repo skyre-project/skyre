@@ -25,7 +25,7 @@ extern "C" long long DAT_143204348;
 extern "C" unsigned DAT_143204350;
 extern "C" char DAT_143204358[];
 extern "C" char DAT_1418455ac[];
-extern "C" char DAT_1418455a0[];
+extern "C" char str_1418455a0[];
 extern "C" char DAT_1418e6390[];
 extern "C" char DAT_1418e63a0[];
 extern "C" char DAT_1418e63b0[];
@@ -87,7 +87,7 @@ __int64 BGSCrimeGoldEvent::CreateMembers() {
     slotIndex = BSTArrayBase_AddUninitialized(g_BGSCrimeGoldEvent_CreateMembers_BSTArrayBase, &allocator, g_BGSCrimeGoldEvent_CreateMembers_int, 0x18);
     allocator.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     if (slotIndex != 0xFFFFFFFFu)
-        BGSStoryEventMember_ctor((unsigned*)(BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSCrimeGoldEvent_MemberArray + 0x18LL * (unsigned)slotIndex), 0, DAT_1418455a0, str_R2);
+        BGSStoryEventMember_ctor((unsigned*)(BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSCrimeGoldEvent_MemberArray + 0x18LL * (unsigned)slotIndex), 0, str_Criminal, str_R2);
 
     allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocator.p = &BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSCrimeGoldEvent_MemberArray;

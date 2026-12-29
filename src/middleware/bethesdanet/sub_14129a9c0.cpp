@@ -52,7 +52,7 @@ extern "C" void** sub_14129a9c0(Struct_14127e0a0* self /* src: GUESS (medium) */
     long long copy;
     try {
         Struct_14129a9c0_v4* newCallback = (Struct_14129a9c0_v4*)g_bnet_ModDetails_dtor_pItem(0x4d0);
-        newCallback->unk00 = DAT_141ad4838;
+        newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_ReleaseNote_bnet_HttpResponseInfo_vftable;
         char* unk08 = self->unk08;
         if (unk08) {
             typedef void* (*Fn)(void*, Hold*, void*, unsigned int, int);
@@ -87,7 +87,7 @@ extern "C" void** sub_14129a9c0(Struct_14127e0a0* self /* src: GUESS (medium) */
         newCallback->unk4C8 = 0;
         newCallback->unk78 = self->unk78;
         newCallback->unk4C0 = self->unk4C0;
-        newCallback->unk00 = DAT_141ad4858;
+        newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_ReleaseNote_bnet_HttpResponseInfo_vftable;
         *out = newCallback;
         out[1] = (void*)bnet_DeleteObject_990d0;
     } catch (...) {

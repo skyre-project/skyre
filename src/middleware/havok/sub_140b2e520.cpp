@@ -34,17 +34,17 @@ __forceinline void* MMAlloc(unsigned n) {
 extern "C" long long sub_140b2e520(hkDefaultBuiltinTypeRegistry* a1) {
     hkDefaultClassNameRegistry* b = (hkDefaultClassNameRegistry*)MMAlloc(0x38);
     *(unsigned int*)&b->memSizeAndFlags = 0x1ffff;
-    *(void**)b = DAT_1419e5730;
+    *(void**)b = hkDynamicClassNameRegistry_vftable;
     b->name = "hk_2010.2.0-r1";
     hkCachedHashMap_ctor_b5560((void**)(&b->map));
-    *(void**)b = DAT_1419e5800;
+    *(void**)b = hkDefaultClassNameRegistry_vftable;
     if (DAT_143270918)
         RefCountedObject_Release(DAT_143270918);
     DAT_143270918 = b;
 
     hkTypeInfoRegistry* c = (hkTypeInfoRegistry*)MMAlloc(0x30);
     *(unsigned int*)&c->memSizeAndFlags = 0x1ffff;
-    *(void**)c = DAT_1419e58f0;
+    *(void**)c = hkTypeInfoRegistry_vftable;
     hkCachedHashMap_ctor_b5560((void**)(&c->map));
     c->finishFlag = 1;
     c->informMemoryTracker = 1;
@@ -53,7 +53,7 @@ extern "C" long long sub_140b2e520(hkDefaultBuiltinTypeRegistry* a1) {
     DAT_143270908 = c;
 
     hkVtableClassRegistry* d = (hkVtableClassRegistry*)MMAlloc(0x20);
-    *(void**)d = DAT_1419e56f8;
+    *(void**)d = hkVtableClassRegistry_vftable;
     *(unsigned int*)&d->memSizeAndFlags = 0x1ffff;
     d->map.elem = 0;
     d->map.numElems = 0;

@@ -58,7 +58,7 @@ extern "C" void sub_140b071b0(hkbDampingModifier* a1) {
     Struct_140b071b0_p* p = (Struct_140b071b0_p*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b071b0_c* c = (Struct_140b071b0_c*)p->unk08;
     if ((unsigned long long)c < p->unk18) {
-        c->unk00 = DAT_1419e4498;
+        c->unk00 = str_TthkbDampingModifierModify;
         unsigned long long t = __rdtsc();
         c->unk08 = t;
         p->unk08 = (unsigned long long)&c->unk10;

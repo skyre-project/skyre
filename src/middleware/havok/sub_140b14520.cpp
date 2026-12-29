@@ -21,7 +21,7 @@ extern "C" hkbMirrorModifier* sub_140b14520(hkbMirrorModifier* a1) {
     a1->id = 0xFFFF;
     a1->cloneState = 0;
     a1->enable = 1;
-    *(void**)a1 = DAT_1419e1058;
+    *(void**)a1 = hkbMirrorModifier_vftable;
     a1->isAdditive = 0;
     return a1;
 }

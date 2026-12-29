@@ -44,7 +44,7 @@ extern int DAT_1431ee5b8;
 
 extern "C" void sub_140088a40()
 {
-    if (PathingRequest_GetClassType_icrc == 0) BSCRC32_GenerateCRC_e2240(&PathingRequest_GetClassType_icrc, str_1418dda10, 0);
+    if (PathingRequest_GetClassType_icrc == 0) BSCRC32_GenerateCRC_e2240(&PathingRequest_GetClassType_icrc, str_PathingRequest, 0);
     {
         char out[8];
         int id = PathingRequest_GetClassType_icrc;

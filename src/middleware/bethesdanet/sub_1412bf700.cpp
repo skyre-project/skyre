@@ -101,7 +101,7 @@ extern "C" unsigned long long sub_1412bf700(Struct_1412bf700_a1* self /* src: GU
             if (unk38)
                 copy = (char*)(*(void* (**)(void*, void*))(*(char**)unk38))(unk38, buffer);
             *(unsigned*)&functionRef = 0;
-            v25 = DAT_141ade7f0;
+            v25 = str_BundleListSearch;
             unk10 = searchText->unk10;
             if (MemoryManager_Instance_uiinitFence != 2)
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -117,7 +117,7 @@ extern "C" unsigned long long sub_1412bf700(Struct_1412bf700_a1* self /* src: GU
             }
             if (refCountObj)
                 _InterlockedIncrement((volatile long*)&refCountObj->unk08);
-            paramsStorage[0] = (unsigned long long)DAT_141adec50;
+            paramsStorage[0] = (unsigned long long)std_Func_impl_no_alloc_lambda_0c648407e70a9229a1b3ce9d97bcca04_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
             paramsStorage[1] = (unsigned long long)v10;
             paramsStorage[2] = (unsigned long long)refCountObj;
             paramsStorage[7] = (unsigned long long)paramsStorage;

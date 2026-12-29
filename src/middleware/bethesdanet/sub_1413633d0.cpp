@@ -10,7 +10,7 @@
 extern "C" char DAT_141af7020[];
 extern "C" char DAT_141af7038[];
 extern "C" char DAT_141af72d0[];
-extern "C" char DAT_141af2398[];
+extern "C" char str_141af2398[];
 extern "C" char DAT_141af2648[];
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
@@ -34,7 +34,7 @@ extern "C" void* sub_1413633d0(unsigned long long* self, unsigned long long* a2,
         long long* url = (long long*)bnet_Url_ctor((char*)destination, "/ugcmods/v2/content");
         flag = 1;
         bnet_Url_AppendPath((char*)destination, (const char*)uploadInfo[0]);
-        bnet_Url_AppendPath((char*)destination, DAT_141af7038);
+        bnet_Url_AppendPath((char*)destination, str_media_3);
         long long v9 = *url;
         if (url[2] == *url)
             v9 = (long long)url + 0x20;
@@ -56,9 +56,9 @@ extern "C" void* sub_1413633d0(unsigned long long* self, unsigned long long* a2,
         copy[0] = a2[0];
         copy[1] = controlBlock;
         bnet_Request_AddSessionToken(self, copy, false);
-        bnet_Request_AddHeader_d4050(self, DAT_141af2398);
+        bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
         JsonWriter_BeginObject((char*)(self + 0x43F7));
-        JsonWriter_WriteTextMember(self + 0x43F7, DAT_141af2648, (void*)uploadInfo[1]);
+        JsonWriter_WriteTextMember(self + 0x43F7, str_uploadId, (void*)uploadInfo[1]);
         JsonWriter_EndObject((char*)(self + 0x43F7));
         volatile long* releasedBlock = (volatile long*)a2[1];
         if (releasedBlock) {

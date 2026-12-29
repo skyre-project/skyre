@@ -43,7 +43,7 @@ extern "C" unsigned long long sub_1415e2970(const void* name);
 extern "C" void* MarketplaceItems_GetOrCreate(void* s);  // 1415e25d0
 extern "C" void MarketplaceCategory_AddItems(void* a1, const void* a2, bool a3, bool a4);  // 1415d0a20
 
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" char** DAT_14369adb0;
 extern "C" unsigned DAT_14369adc0;
 
@@ -74,7 +74,7 @@ extern "C" void sub_1415e2230(void* unusedCtx /* src: GUESS (high) */, char*** e
         nameBuf.data = nullptr;
         nameBuf.len = 0;
         const char* entryName = entry->unk80;  // src: GUESS (medium)
-        const char* nameOrDefault = str_141b58020;  // src: GUESS (medium)
+        const char* nameOrDefault = str_Empty_19;  // src: GUESS (medium)
         if (entryName)
             nameOrDefault = entryName;
         BSString_Set_0d710(&nameBuf, nameOrDefault, 0);

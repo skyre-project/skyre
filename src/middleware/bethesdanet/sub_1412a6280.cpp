@@ -1,6 +1,7 @@
 // name: BSPlatform::BSCreationClubManager::GetWalletBalanceAndWait  // src: GUESS (confidence: medium) (validate a1 state + guard, dispatch a functor via BSPlatform::BSCreationClubManager::GetWalletBalanceAsync, release key via BSPlatform::BSAsyncRequestMap::Wait)
 // sub_1412a6280: validate a1 state + guard, dispatch a functor via sub_1412a6360, release key via sub_1412b2be0.
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1412a6280_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -34,7 +35,7 @@ extern "C" int sub_1412a6280(long long* a1, unsigned* a2) {
     alignas(8) unsigned char f_ff[0x40];  // frame_fix: retail frame object v8 (f), class 25
     typedef Func f_ff_t;
     f_ff_t& f = *reinterpret_cast<f_ff_t*>(f_ff + 0x0);
-    f.vt = DAT_141ad87b0;
+    f.vt = std_Func_impl_no_alloc_lambda_9c9513acee83105d52dafa92ec70d9fe_void_BSPlatform_BNetResult_unsigned_int64_int_v;
     f.p1 = &v11;
     f.p2 = a2;
     *(void**)((char*)&f + 0x38) = &f;  // frame_fix: std::function _Impl -> its own storage

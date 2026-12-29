@@ -49,7 +49,7 @@ extern "C" void sub_141292260(const ContentEntry* entry, const DownloadOptions* 
     *size = file.size;
 
     // ~marketplaceDownload, then the destructor of its base class
-    file.vtbl = DAT_141ad3dd0;
+    file.vtbl = BSPlatform_BSBNETFile_marketplaceDownload_vftable;
     FreeBlockAndNull(&file.unka0);
     FreeBlockAndNull(&file.unk90);
     FreeBlockAndNull(&file.unk80);

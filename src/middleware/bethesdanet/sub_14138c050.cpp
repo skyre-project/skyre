@@ -36,9 +36,9 @@ extern "C" void** sub_14138c050(void** self, void** a2, void** out /* src: GUESS
     }
     if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 0)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_BSPlatform_BNet_FillContentInfo_index) <= 0)
-            bnet_Logger_Log_bnet_BdkMemoryLogT(nullptr, DAT_141acd8d0, 0x18u);
+            bnet_Logger_Log_bnet_BdkMemoryLogT(nullptr, str_bnetStdFunctionalAllocation, 0x18u);
         if (bnet_Logger_GoesToReport(nullptr, g_BSPlatform_BNet_FillContentInfo_index))
-            bnet_ReportLog_bdk_memory(nullptr, DAT_141acd8d0, 0x18u);
+            bnet_ReportLog_bdk_memory(nullptr, str_bnetStdFunctionalAllocation, 0x18u);
     }
     void** copy = (void**)g_bnet_ModDetails_dtor_pItem(0x18);
     *self = copy;

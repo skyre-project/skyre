@@ -2,6 +2,7 @@
 // Layout: types/hkBsdSocket.h
 #include "types/hkBsdSocket.h"
 #include "skd_ints.h"
+#include "global_names.h"
 extern "C" void hkSocket_ctor(void* p);  // 140ab83b0
 extern "C" char DAT_1419bfe80[];
 extern "C" int select_ac75a(int nfds, void* readfds, void* writefds, void* exceptfds, void* timeout);  // 140eac75a
@@ -19,7 +20,7 @@ void* hkBsdSocket::ctor(long long a2) {
     SKD_FN(140abaa80);
     hkSocket_ctor(this);
     this->socket = a2;
-    *(char**)this = DAT_1419bfe80;
+    *(char**)this = hkBsdSocket_vftable;
     if (a2 == -1)
         this->createSocket();
     return this;

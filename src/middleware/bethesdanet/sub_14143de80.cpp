@@ -119,9 +119,9 @@ __forceinline void LogMissingResponse() {
     if (bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1))
         return;
     if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_ResultFromCoreError_int) <= 1)
-        bnet_Log_BDK_Internal(1, DAT_141b179d0);
+        bnet_Log_BDK_Internal(1, str_JSONResponseErrorIn_8);
     if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
-        bnet_ReportLog_bdk_internal(1, DAT_141b179d0);
+        bnet_ReportLog_bdk_internal(1, str_JSONResponseErrorIn_8);
 }
 }
 
@@ -140,8 +140,8 @@ extern "C" Struct_14143de80_result* sub_14143de80(Struct_14143de80_self* self /*
     }
 
     const void* member[2];
-    if (FindJsonMemberDefault(bnet_HttpResponse_GetJson(answer), DAT_141af2d60, member)) {
-        self->vtbl->unk30(self, DAT_141af2d78);
+    if (FindJsonMemberDefault(bnet_HttpResponse_GetJson(answer), str_platformResponse, member)) {
+        self->vtbl->unk30(self, str_platformResponseNotFoundInJson);
         LogMissingResponse();
         self->vtbl->unk20(self, out, 0x1000000010001ull);
         return out;
@@ -159,11 +159,11 @@ extern "C" Struct_14143de80_result* sub_14143de80(Struct_14143de80_self* self /*
     error.text[0] = 0;
 
     Struct_14143de80_convertContext context;
-    context.name = DAT_141b17a20;
+    context.name = str_ConvertUserItemList;
     context.json = bnet_HttpResponse_GetJson(answer);
     context.errorCode = &errorCode;
     context.error = &error;
-    bnet_Json_ReadArray_3c750(&context, DAT_141af2d60, bnet_ConvertCategory, list, false, false);
+    bnet_Json_ReadArray_3c750(&context, str_platformResponse, bnet_ConvertCategory, list, false, false);
 
     if (errorCode) {
         self->vtbl->unk30(self, error.text);

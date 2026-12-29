@@ -14,9 +14,9 @@ extern "C" char DAT_1419e9ed8[];
 
 extern "C" void sub_140b3d4b0(hkpConvexTransformShape* self, int flag) {
     if (!self) return;
-    *(void**)self = DAT_141826e68;
+    *(void**)self = hkpShape_vftable;
     if (flag) *(volatile int*)&self->type = 0;
     *(void**)&self->childShape = hkpSingleShapeContainer_vftable;
-    *(void**)self = DAT_1419e9ed8;
+    *(void**)self = hkpConvexTransformShape_vftable;
     self->type = 0xc;
 }

@@ -169,7 +169,7 @@ extern "C" void EmptyFunction_d3500();  // 140cd3500
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char BSSimpleList_PushFront(void*** list /* src: GUESS (medium) */, void** item /* src: GUESS (medium) */);  // 140cd2d40
 extern "C" void* BSResource_ID_ctor(long long* self /* src: GUESS (medium) */, const void* arg /* src: GUESS (medium) */);  // 140ed3e80
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" volatile unsigned DAT_143273960;
 extern "C" volatile long DAT_143273964;
 namespace {
@@ -499,7 +499,7 @@ void BSAudioManager::AddToCache(BSXAudio2GameSound* sound /* src: GUESS (medium)
     unsigned long long key = ((unsigned long long)*(unsigned*)&sound->resourceID.dirCRC << 32) | sound->resourceID.fileCRC;  // src: GUESS (medium)
     if (!this->IsInCache(key)) {
         long long ctx[3];  // src: GUESS (medium)
-        BSResource_ID_ctor(ctx, str_141b58020);
+        BSResource_ID_ctor(ctx, str_Empty_19);
 
         BSXAudio2Audio* mgr = (BSXAudio2Audio*)(*(void**)&tPlatformInstanceS);  // src: GUESS (medium)
         BSGameSound* item = mgr->GetGameSound(ctx);  // src: GUESS (medium)

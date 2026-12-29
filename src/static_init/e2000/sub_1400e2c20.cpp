@@ -8,6 +8,6 @@ extern "C" char DAT_141a15370[];
 extern "C" char DAT_141a13aa0[];
 
 extern "C" long long sub_1400e2c20(void) {
-    return hkClass_ctor(DAT_143271e60, (const char*)DAT_141a15370, hkReferencedObjectClass, 0x30,
+    return hkClass_ctor(DAT_143271e60, (const char*)str_hkxSparselyAnimatedBool, hkReferencedObjectClass, 0x30,
                          (void*)0, 0, (void*)0, 0, DAT_141a13aa0, 2, (void*)0, (void*)0, 0, 1);
 }

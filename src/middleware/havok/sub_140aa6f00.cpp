@@ -34,20 +34,20 @@ extern "C" void sub_140aa6f00(hkReferencedObject* o /* name src: FO4_PDB */ /* s
     char assertBuf[512] /* name src: FO4_PDB */;
     hkErrStream_ctor(errorStream, assertBuf, 0x200);
     int referenceCount = (short)o->referenceCount;
-    void* afterPrefix = ((Cat)hkOstream_write_char_const)(errorStream, DAT_1419bb138);
+    void* afterPrefix = ((Cat)hkOstream_write_char_const)(errorStream, str_ReferenceCountErrorOnObject);
     Struct_140aaf000* afterObject = hkOstream_write_void_const(afterPrefix, o);
-    void* afterCountLabel = ((Cat)hkOstream_write_char_const)(afterObject, DAT_1419bb160);
+    void* afterCountLabel = ((Cat)hkOstream_write_char_const)(afterObject, str_withRefCountOf);
     void* afterCount = ((Fmt)hkOstream_write_int)(afterCountLabel, referenceCount);
-    void* afterReasonLabel = ((Cat)hkOstream_write_char_const)(afterCount, DAT_1419bb174);
+    void* afterReasonLabel = ((Cat)hkOstream_write_char_const)(afterCount, str_in);
     void* afterReason = ((Cat)hkOstream_write_char_const)(afterReasonLabel, why);
     void* afterFirstLine = ((Cat)hkOstream_write_char_const)(afterReason, DAT_1419bb17c);
-    void* afterSecondLine = ((Cat)hkOstream_write_char_const)(afterFirstLine, DAT_1419bb180);
-    void* afterThirdLine = ((Cat)hkOstream_write_char_const)(afterSecondLine, DAT_1419bb1b8);
-    void* afterFourthLine = ((Cat)hkOstream_write_char_const)(afterThirdLine, DAT_1419bb1f0);
-    void* afterFifthLine = ((Cat)hkOstream_write_char_const)(afterFourthLine, DAT_1419bb260);
-    ((Cat)hkOstream_write_char_const)(afterFifthLine, DAT_1419bb280);
+    void* afterSecondLine = ((Cat)hkOstream_write_char_const)(afterFirstLine, str_AreYouCallingDeleteInsteadOf);
+    void* afterThirdLine = ((Cat)hkOstream_write_char_const)(afterSecondLine, str_HaveYouCalledRemoveReferenceTooManyTimes);
+    void* afterFourthLine = ((Cat)hkOstream_write_char_const)(afterThirdLine, str_InAMultithreadedEnvironmentWhatIsThe);
+    void* afterFifthLine = ((Cat)hkOstream_write_char_const)(afterFourthLine, str_IsThisAValidObject);
+    ((Cat)hkOstream_write_char_const)(afterFifthLine, str_DoYouHaveMoreThan32768ReferencesUnlikely);
     void* obj = hkSingleton_hkError_s_instance;
-    if (((hkError*)obj)->message(3, 0x2c66f2d8, assertBuf, DAT_1419bb2b8, 0x21)) {
+    if (((hkError*)obj)->message(3, 0x2c66f2d8, assertBuf, str_SystemErrorHkErrorCpp, 0x21)) {
         __debugbreak();
     }
     hkOstream_dtor_aeed0(errorStream);

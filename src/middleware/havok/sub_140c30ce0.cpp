@@ -74,11 +74,11 @@ __forceinline void tagRec(void* tls, const void* name) {
 
 struct Opaque_140c30ce0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" unsigned int* sub_140c30ce0(hkpAgent3ProcessInput* self /* src: LE_MAP */, Struct_140c30ce0_a2* agentEntry /* src: GUESS (medium) */, Opaque_140c30ce0_a3* a3, hkpShapeKeyTrackConsumer* a4) {
-    tagRec(TlsGetValue(hkMonitorStream_m_instance), DAT_141a11be0);
+    tagRec(TlsGetValue(hkMonitorStream_m_instance), str_TtList3);
     unsigned int v11 = *(unsigned int*)agentEntry;
     Struct_140c30ce0_v12* shape = (Struct_140c30ce0_v12*)*(unsigned long long*)self->bodyB;
     void* numShapeKeys = TlsGetValue(hkMonitorStream_m_instance);
-    tagRec(numShapeKeys, DAT_141a11be8);
+    tagRec(numShapeKeys, str_StNarrow);
     long long v16 = hkpShapeKeyTrackConsumer_getShapeKeysInBuffer(a3, v11, numShapeKeys);
     long long v17 = v16;
     void* v18 = shape ? (void*)&shape->unk20 : (void*)0;

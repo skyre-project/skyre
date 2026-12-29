@@ -31,7 +31,7 @@ extern "C" long long sub_1405f3ee0(Struct_1405f3ee0_a1* self /* src: GUESS (medi
     if (*(char*)&((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F) {
         long long platformObject = g_pBSPlatform_BSBethesdaPlatform + (int)object->unk08;
         void* callbackStorage[9];
-        callbackStorage[0] = DAT_1418efac8;
+        callbackStorage[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_void_BSPlatform_BNetResult_unsigned_int;
         callbackStorage[1] = (void*)sub_1405f9ea0;
         callbackStorage[7] = callbackStorage;
         long long r = (((long long (*)(long long, void*))object->unk00))(platformObject, callbackStorage);

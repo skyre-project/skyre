@@ -72,7 +72,7 @@ extern "C" __int64 sub_14110b450(char** a1, Opaque_14110b450_a2* a2, Struct_1411
     Struct_14110b450_cur* cur = (Struct_14110b450_cur*)v->unk08;
     if ((unsigned long long)cur < v->unk18) {
         cur->unk00 = str_LtIntegrate;
-        cur->unk10 = str_141a98108;
+        cur->unk10 = str_StAppGrav;
         unsigned long long t = __rdtsc();
         cur->unk08 = t;
         v->unk08 = (unsigned long long)&cur->unk18;

@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: CombatBehaviorRanged_StaticInit  // src: GUESS (confidence: medium) (constructs global "Ranged" node in place, installs vtable, registers atexit dtor)
 // sub_1400912d0 (SkyrimSE.exe 1.7.104.0, 53 bytes): static-initializer thunk (vtable form).
 // Constructs the named combat-behaviour node at 0x1432048d8 ("Ranged") in place, installs its
@@ -12,7 +13,7 @@ int atexit(void (*)());
 }
 extern "C" void sub_1400912d0()
 {
-    CombatBehaviorTree_ctor(&DAT_1432048d8, str_1418ecda8);
+    CombatBehaviorTree_ctor(&DAT_1432048d8, str_Ranged);
     DAT_1432048d8 = vtbl_1418ecda0;
     atexit(dtor_141790bc0);
 }

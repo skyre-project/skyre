@@ -43,13 +43,13 @@ extern "C" long long sub_140cc6ce0(hkxAttributeGroup* self, char* name, char war
         void* errorStream[4];
         char assertBuf[0x200] /* name src: FO4_PDB */;
         hkErrStream_ctor(errorStream, assertBuf, 0x200);
-        void* afterPrefix = hkOstream_write_char_const((char*)errorStream, DAT_141a1f048);
+        void* afterPrefix = hkOstream_write_char_const((char*)errorStream, str_QuaternionAttribute);
         void* afterName = hkOstream_write_char_const((char*)afterPrefix, name);
-        void* afterMiddle = hkOstream_write_char_const((char*)afterName, DAT_141a1efb0);
+        void* afterMiddle = hkOstream_write_char_const((char*)afterName, str_notFoundIn);
         Struct_140aaf000* afterGroup = hkOstream_write_hkStringPtr_const((char*)afterMiddle, (unsigned long long*)self);
-        hkOstream_write_char_const((char*)afterGroup, DAT_141a1efc0);
+        hkOstream_write_char_const((char*)afterGroup, str_attributeGroup);
         void* obj = hkSingleton_hkError_s_instance;
-        ((hkError*)obj)->message(1, 0xABBAAB81u, assertBuf, DAT_141a1efd8, 0xB3);
+        ((hkError*)obj)->message(1, 0xABBAAB81u, assertBuf, str_AttributesHkxAttributeGroupCpp, 0xB3);
         hkOstream_dtor_aeed0(errorStream);
     }
     return 1;

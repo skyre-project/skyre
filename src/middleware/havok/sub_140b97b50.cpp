@@ -11,7 +11,7 @@ extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_140b97b50(hkpHavokSnapshot__ConvertListener* self) {
     int index = 0;
-    *(char**)self = DAT_1419f6948;
+    *(char**)self = hkpHavokSnapshot_ConvertListener_vftable;
     if (self->objects.size > 0) {
         long long offset = 0;
         do {

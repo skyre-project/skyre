@@ -103,7 +103,7 @@ struct alignas(16) CbObj {
         b4c8 = 0;
         f6c8 = 0;
         b6d0 = 0;
-        vt = (void**)DAT_141addbf8;
+        vt = (void**)bnet_Callback_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     }
     ~CbObj() {
         if (buf) {

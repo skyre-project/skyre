@@ -3,6 +3,7 @@
 #include "types/GFxDataAllocator.h"
 #include "types/GFxLoadProcess.h"
 #include "types/GFxMovieDataDef__LoadTaskData.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140e0c380_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -36,6 +37,6 @@ extern "C" long long sub_140e0c380(GFxLoadProcess* self /* src: GUESS (medium) *
     }
     rec->unk00 = DAT_141a3cd58;
     sub_140d4f8b0(rec, self);
-    GFxLogBase_LogParse_2b8b0(&(self->unk20), DAT_141a3d168, rec->unk08);
+    GFxLogBase_LogParse_2b8b0(&(self->unk20), str_RemoveObject2, rec->unk08);
     return BSScaleform_AppendArrayElement(self, rec);
 }

@@ -7,6 +7,7 @@
 #include "types/GASFnCall.h"
 #include "types/Struct_140dad2b0.h"
 #include "types/GVClass_141a327d8.h"
+#include "global_names.h"
 
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
@@ -14,7 +15,7 @@ extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, unsigned long long, void*);  // 140d0dd80
 extern "C" char* GASPointObject_ctor_ae910(char* a, char* b);  // 140dae910
-extern "C" char str_141a2d4dc[];
+extern "C" char DAT_141a2d4dc[];
 
 extern "C" int sub_140dad470(GASFnCall* fnCall) {
     char vals[2][32];  // retail: ONE array rsp+0x30 .. +0x70, destroyed back to front (+14f lea rbx,[rsp+0x70])
@@ -60,5 +61,5 @@ extern "C" int sub_140dad470(GASFnCall* fnCall) {
         }
         return (char)unk10;
     }
-    GASFnCall_ThisPtrError((char*)fnCall, str_141a2d4dc, 0, 0);
+    GASFnCall_ThisPtrError((char*)fnCall, str_Point, 0, 0);
 }

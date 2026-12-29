@@ -15,5 +15,5 @@ extern "C" void sub_1400bbdb0()
 {
     if (!UI_pInstance)
         UI_pInstance = UIManager_ctor(DAT_143204b40);
-    UI_Register(UI_pInstance, str_14197c468, MessageBoxMenu_Create_64260);
+    UI_Register(UI_pInstance, str_MessageBoxMenu_2, MessageBoxMenu_Create_64260);
 }

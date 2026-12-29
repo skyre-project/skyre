@@ -13,14 +13,14 @@ extern "C" void* DAT_1420bc6c0;
 extern "C" unsigned int DAT_1420bc6d0;
 
 extern "C" void** sub_1417acc30() {
-    DAT_1420bc6b8 = (void*)FavoriteSpellHandler_vftable;
-    sub_1407ad400((void*)&DAT_1420bc6b8);
+    g_FavoriteItemHandler_MagicItem_SpellAttack_Event = (void*)FavoriteSpellHandler_vftable;
+    sub_1407ad400((void*)&g_FavoriteItemHandler_MagicItem_SpellAttack_Event);
     if (g_FavoriteSpellHandler_StaticInit_data != 0) {
         BSTArrayHeapAllocator_Deallocate((void**)&g_FavoriteSpellHandler_StaticInit_data);
         g_Journal_StatsTab_LoadGame_BSTArrayBase_2 = 0;
     }
     BSTArrayBase_dtor_e0ca0();
     BSTArrayHeapAllocator_dtor((void*)&g_FavoriteSpellHandler_StaticInit_data);
-    DAT_1420bc6b8 = (void*)BSTEventSink_SpellAttack_Event_vftable;
+    g_FavoriteItemHandler_MagicItem_SpellAttack_Event = (void*)BSTEventSink_SpellAttack_Event_vftable;
     return (void**)BSTEventSink_SpellAttack_Event_vftable;
 }

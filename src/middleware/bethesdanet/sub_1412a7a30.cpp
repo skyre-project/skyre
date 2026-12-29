@@ -50,7 +50,7 @@ struct OutGuard {
 
 extern "C" long long* sub_1412a7a30(long long* a1, Struct_1412a7a30_a2* a2) {
     Struct_1412a7a30_d* d = (Struct_1412a7a30_d*)g_bnet_ModDetails_dtor_pItem(0x1E20u);
-    d->unk00 = DAT_141ad8218;
+    d->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_impl_FixedVector_bnet_Legal_DocumentResult_5_1_1_bnet_impl_StdA;
     d->unk08 = 0;
     d->unk10 = 0;
     if ((char*)&d->unk08 != (char*)&a2->unk08) {
@@ -76,7 +76,7 @@ extern "C" long long* sub_1412a7a30(long long* a1, Struct_1412a7a30_a2* a2) {
     }
     bnet_DocumentsParams_ctor(&d->unk78, &a2->unk78);
     d->unk1E18 = a2->unk1E18;
-    d->unk00 = DAT_141ad8238;
+    d->unk00 = bnet_Callback_bnet_UniquePtr_bnet_impl_FixedVector_bnet_Legal_DocumentResult_5_1_1_bnet_impl_StdAllocator_bnet;
     *(void**)a1 = d;
     a1[1] = (long long)bnet_DeleteObject_a8ee0;
     return a1;

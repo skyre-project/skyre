@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "types/hkClass.h"
+#include "global_names.h"
 
 extern "C" char DAT_1419bf5a8[];
 extern "C" unsigned long long hkClass_getParent_b16d0(char* a);  // 140ab16d0
@@ -24,7 +25,7 @@ extern "C" unsigned int sub_140ab20c0(hkClass* self, char signatureFlags) {
     s.v6 = 0x1FFFF;
     s.v7 = 0xFFFFFFFFu;
     bool skipParent = (signatureFlags & 1) == 0;
-    s.vt = (void**)DAT_1419bf5a8;
+    s.vt = (void**)hkCrc32StreamWriter_vftable;
     for (hkClass* i = self; i; i = (hkClass*)hkClass_getParent_b16d0((char*)i)) {
         hkClass_writeSignature((char*)i, &s);
         if (!skipParent)

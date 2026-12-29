@@ -17,7 +17,7 @@ extern "C" void* hkClass_ctor(void* a, const char* b, void* c, int d,
 extern "C" long long sub_1400df010(void) {
     return (long long)hkClass_ctor(
         (void*)DAT_1432703c0,
-        (const char*)str_141a0c140,
+        (const char*)str_hkaFootstepAnalysisInfoContainer,
         (void*)hkReferencedObjectClass,
         0x20,
         (void*)0,

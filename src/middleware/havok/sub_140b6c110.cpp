@@ -40,7 +40,7 @@ extern "C" void sub_140b6c110(hkpWorld* a1, hkpSimulationIsland* a2, hkStepInfo*
             MonitorStream* stream = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
             Struct_140b6c110_cur* cur = (Struct_140b6c110_cur*)stream->current;
             if ((char*)cur < stream->memoryEnd) {
-                cur->unk00 = str_1419f5848;
+                cur->unk00 = str_TtpostCollCb;
                 cur->unk08 = __rdtsc();
                 stream->current = (char*)&cur->unk10;
             }

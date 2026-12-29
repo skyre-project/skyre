@@ -78,7 +78,7 @@ extern "C" int sub_141127860(Opaque_141127860_lpCriticalSection* lpCriticalSecti
     Struct_141127860_Value* Value = (Struct_141127860_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_141127860_v5* unk08 = (Struct_141127860_v5*)Value->unk08;
     if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = (unsigned long long)DAT_141a988a8;
+        unk08->unk00 = (unsigned long long)str_TtCpuKdTreeFastBuild;
         unsigned long long timeStamp = __rdtsc();
         unk08->unk08 = timeStamp;
         Value->unk08 = (unsigned long long)&unk08->unk10;

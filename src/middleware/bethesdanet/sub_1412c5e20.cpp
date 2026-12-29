@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412c5e20: std::function-style no-alloc callback dispatch; returns callback result or 5 if sub_141252f90 fails
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1412c5e20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -24,7 +25,7 @@ extern "C" unsigned sub_1412c5e20(void* a1, void* a2) {
     if (!BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08))
         return 5;
     void* callbackStorage[9];
-    callbackStorage[0] = DAT_141ae0060;
+    callbackStorage[0] = std_Func_impl_no_alloc_lambda_06ccc8604b61f2cd09364280ed33d423_void_BSPlatform_BNetResult_unsigned_int64_vftab;
     callbackStorage[1] = statusSlot;
     callbackStorage[7] = callbackStorage;
     unsigned long long v4 = BSPlatform_Mods_Purchase(self, a2, callbackStorage);

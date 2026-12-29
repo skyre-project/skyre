@@ -108,7 +108,7 @@ extern "C" long long sub_14110b820(char** a1, Opaque_14110b820_a2* object /* src
     Struct_14110b820_v7* unk08 = (Struct_14110b820_v7*)Value->unk08;
     if ((unsigned long long)unk08 < Value->unk18) {
         unk08->unk00 = str_LtIntegrate;
-        unk08->unk10 = str_141a98128;
+        unk08->unk10 = str_StIntegrateMotions;
         unk08->unk08 = __rdtsc();
         Value->unk08 = (unsigned long long)&unk08->unk18;
     }

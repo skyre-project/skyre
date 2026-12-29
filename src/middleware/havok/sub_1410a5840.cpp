@@ -23,15 +23,15 @@ extern "C" char DAT_141820b98[];
 extern "C" void sub_140b59560(void*, void*);
 
 extern "C" void** sub_1410a5840(hkpSuspendInactiveAgentsUtil* p) {
-    (*(void**)p) = DAT_141a8b060;
-    ((Struct_1410a5840_p*)p)->unk10 = DAT_141a8b080;
-    ((Struct_1410a5840_p*)p)->unk18 = DAT_141a8b0a0;
+    (*(void**)p) = hkpSuspendInactiveAgentsUtil_vftable;
+    ((Struct_1410a5840_p*)p)->unk10 = hkpSuspendInactiveAgentsUtil_vftable_10;
+    ((Struct_1410a5840_p*)p)->unk18 = hkpSuspendInactiveAgentsUtil_vftable_18;
     hkpWorld* v2 = p->world;
     if (v2) {
         sub_140b59560(v2, &((Struct_1410a5840_p*)p)->unk18);
         p->world = 0;
     }
-    ((Struct_1410a5840_p*)p)->unk18 = DAT_1419f5f40;
+    ((Struct_1410a5840_p*)p)->unk18 = hkpWorldDeletionListener_vftable;
     ((Struct_1410a5840_p*)p)->unk10 = hkpIslandActivationListener_vftable;
     (*(void**)p) = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;

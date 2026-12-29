@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1411984e0_state) == 0x160, "Struct_1411984e0_state l
 
 struct ZStream;
 
-extern "C" char DAT_141ab8100[];
+extern "C" char str_141ab8100[];
 extern "C" char DAT_141ab84d0[];
 extern "C" char DAT_141ab85e0[];
 extern "C" char DAT_141ab8508[];
@@ -41,8 +41,8 @@ extern "C" void sub_1411984e0(s64* png_slot /* src: GUESS (medium) */,
     __m128i saved[16];  // src: GUESS (medium) 256-byte save buffer for the reset
     __int64 png = *png_slot;  // src: GUESS (medium)
     if (png) {
-        const char* ref_str = DAT_141ab8100;  // src: GUESS (medium)
-        __int64 str_diff = (__int64)version - (__int64)DAT_141ab8100;  // src: GUESS (medium)
+        const char* ref_str = str_1_2_18_copy2;  // src: GUESS (medium)
+        __int64 str_diff = (__int64)version - (__int64)str_1_2_18_copy2;  // src: GUESS (medium)
         char c;  // src: GUESS (medium)
         while (1) {
             c = *ref_str;

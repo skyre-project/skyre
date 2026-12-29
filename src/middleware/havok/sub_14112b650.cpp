@@ -9,7 +9,7 @@ extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_14112b650(hkpMoppDefaultAssembler* a1) {
-    (*(void**)a1) = DAT_141a98bc8;
+    (*(void**)a1) = hkpMoppDefaultAssembler_vftable;
     int v = a1->unk6C;
     a1->unk68 = 0;
     if (v >= 0) {

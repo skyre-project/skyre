@@ -9,7 +9,7 @@ extern "C" long long BSPlatform_BSBethesdaPlatform_AcceptLegalDocument(BethesdaP
 extern "C" void BNetAccountMenu_OnLoginError(unsigned error);  // 14057bcb0
 
 extern "C" void sub_14057d240(unsigned documentId) {
-    bethesda::Callback callback(DAT_1418efa58, LoginMenu_OnLegalDocumentAccepted);
+    bethesda::Callback callback(std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_int_void_BSPlatform_BNetResult_unsigned, LoginMenu_OnLegalDocumentAccepted);
     if (BSPlatform_BSBethesdaPlatform_AcceptLegalDocument(g_pBSPlatform_BSBethesdaPlatform, documentId, &callback) == bethesda::kNoOperation)
         BNetAccountMenu_OnLoginError(bethesda::kRequestNotStarted);
 }

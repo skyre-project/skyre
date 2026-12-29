@@ -5,6 +5,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
+#include "global_names.h"
 
 extern "C" char DAT_1419f3a38[];
 extern "C" void hkpRagdollLimitsData_setConeLimitStabilization(void* self, bool flag);  // 140b77b20
@@ -12,7 +13,7 @@ extern "C" void hkpRagdollLimitsData_setConeLimitStabilization(void* self, bool 
 extern "C" void* sub_140b775b0(hkpRagdollLimitsData* a1, bool a2) {
     hkpRagdollLimitsData* p = a1;
     *(uint32_t*)&p->memSizeAndFlags = 0x1FFFF;
-    *(void**)p = DAT_1419f3a38;
+    *(void**)p = hkpRagdollLimitsData_vftable;
     p->userData = 0;
     p->atoms.rotations.type = 4;
     *(uint32_t*)&p->atoms.twistLimit.type = 0x1000F;

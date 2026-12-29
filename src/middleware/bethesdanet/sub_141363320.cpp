@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Mods::MediaUploadInitiateRequest::Base::Base  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141af7248 and stores the arguments; class named after the one behind it, MediaUploadInitiateRequest)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141363320: object constructor; stores vtable, inits members, moves a5 pair, sets Accept header to application/json.
@@ -12,7 +13,7 @@ struct Struct_141363320_a1 {
 static_assert(sizeof(Struct_141363320_a1) == 0x21FC0, "Struct_141363320_a1 layout");
 }
 extern "C" char DAT_141af7248[];
-extern "C" char DAT_141af2028[];
+extern "C" char str_141af2028[];
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void bnet_Request_AddAgentHeader_63940(void* self);  // 141363940
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
@@ -31,6 +32,6 @@ extern "C" void* sub_141363320(Struct_141363320_a1* self, int a2, void* a3, int 
     p[0x4607] = 0;
     bnet_Request_AddAgentHeader_63940(self);
     a5 = L"application/json";
-    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, (void**)&a5);
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, (void**)&a5);
     return self;
 }

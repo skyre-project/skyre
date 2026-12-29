@@ -63,7 +63,7 @@ extern "C" unsigned long long sub_140b6cb10(hkpWorld* self, hkpContactProcessEve
             Struct_140b6cb10_Value* Value = (Struct_140b6cb10_Value*)TlsGetValue(hkMonitorStream_m_instance);
             Struct_140b6cb10_v7* v7 = (Struct_140b6cb10_v7*)Value->unk08;
             if ((unsigned long long)v7 < Value->unk18) {
-                v7->unk00 = DAT_1419f5878;
+                v7->unk00 = str_TtcpProcCb;
                 v7->unk08 = __rdtsc();
                 Value->unk08 = (unsigned long long)&v7->unk10;
             }

@@ -5,6 +5,7 @@
 // whose bucket array (DAT_14207a7b0 entries of 8 bytes) is allocated and zeroed.
 #include <string.h>
 #include "mem_alloc_free_new_base.h"
+#include "global_names.h"
 
 extern "C" char  DAT_1417e06b8[];   // SettingCollectionMap<Setting>::vftable
 extern "C" char  DAT_1417e03c8[];   // NiTMapBase<...>::vftable
@@ -28,7 +29,7 @@ struct NiTMapBase {
   char   pad21[7];
 
   NiTMapBase(int n) {
-    vtbl = DAT_1417e03c8;
+    vtbl = NiTMapBase_DFALL_NiTMapItem_char_const_ptr64_Setting_ptr64_char_const_ptr64_Setting_ptr64_vftable;
     bucketCount = n;
     count = 0;
   }
@@ -41,7 +42,7 @@ struct StringMap : NiTMapBase {
     buckets = (void**)crt_NiMalloc(n * 8);
     memset(buckets, 0, (unsigned long long)(unsigned)bucketCount << 3);
     inited = 0;
-    vtbl = DAT_1417e0638;
+    vtbl = BSTCaseInsensitiveStringMap_Setting_ptr64_vftable;
   }
 };
 
@@ -55,7 +56,7 @@ struct SettingCollectionMap : MMObj {
   SettingCollectionMap() {
     f110 = 0;
     flag = 0;
-    vtbl = DAT_1417e06b8;
+    vtbl = SettingCollectionMap_Setting_vftable;
   }
 };
 
@@ -63,7 +64,7 @@ struct GameSettingCollection : SettingCollectionMap {
   StringMap map;              // +0x118
 
   GameSettingCollection(int n) : map(n) {
-    vtbl = DAT_1417e0768;
+    vtbl = GameSettingCollection_vftable;
   }
 };
 }

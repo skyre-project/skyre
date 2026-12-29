@@ -112,12 +112,12 @@ extern "C" void* sub_140d3e620(GFxMoviePreloadTask* moviePreloadTask, GFxMovieRo
         GString_ctor_fc9d0(&v19);
         const char* urlText = (const char*)(self->unk30 & ~3ULL);
         unsigned long long urlLength = *(unsigned long long*)urlText & 0x7fffffffffffffffULL;
-        if (urlLength > 4 && ((int (*)(const char*, const char*))GString_CompareNoCase)(&urlText[urlLength + 8], DAT_1417f7048) == 0) {
+        if (urlLength > 4 && ((int (*)(const char*, const char*))GString_CompareNoCase)(&urlText[urlLength + 8], str_swf) == 0) {
             GString_Clear(&v19);
             GString_AppendString_fdd30(&v19,
                                        ((GString__DataDesc*)(self->unk30 & ~3ULL))->Data,
                                        (long long)(*(unsigned long long*)(self->unk30 & ~3ULL) & 0x7fffffffffffffffULL) - 4);
-            GString_AppendString_fdd30(&v19, DAT_1417f7050, -1LL);
+            GString_AppendString_fdd30(&v19, str_gfx, -1LL);
         }
         GString_assign_fd1f0(&self->unk38, &v19);
         if (_InterlockedExchangeAdd(&((GString__DataDesc*)(v19 & ~3ULL))->RefCount, -1) == 1)

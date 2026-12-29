@@ -68,7 +68,7 @@ extern "C" void sub_14057d090(unsigned error, long long /*operation*/, int docum
     } else if (g_BNetAccountMenu_OnLoginAnswer_flag_3) {
         BNetAccountMenu_LogIn(TextOf(g_LoginMenu_ResetGlobals_pBSStr_2), TextOf(g_LoginMenu_ResetGlobals_pBSStr_3));
     } else {
-        bethesda::Callback callback(DAT_1418eef38, BNetAccountMenu_OnLoginAnswer);
+        bethesda::Callback callback(std_Func_impl_no_alloc_void_cdecl_void_ptr64_BSPlatform_BNetResult_void_void_ptr64_BSPlatform_BNetResult_vftab, BNetAccountMenu_OnLoginAnswer);
         BNetLogin_Start(&callback, nullptr);
     }
 }

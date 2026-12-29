@@ -14,7 +14,7 @@ extern "C" Struct_140b1ecb0* sub_140addc20(hkbNode* a1) {
     *(void**)a1 = hkbNode_vftable;
     hkStringPtr_ctor_a77c0((char*)&a1->name);
     a1->id = 0xFFFF;
-    Struct_140b1ecb0* r = (Struct_140b1ecb0*)DAT_1419ded30;
+    Struct_140b1ecb0* r = (Struct_140b1ecb0*)hkbAttributeModifier_vftable;
     *(void**)a1 = r;
     return r;
 }

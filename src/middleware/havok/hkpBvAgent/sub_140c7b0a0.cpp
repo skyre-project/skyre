@@ -106,9 +106,9 @@ static_assert(sizeof(Struct_140c7b0a0_v12) == 0x38, "Struct_140c7b0a0_v12 layout
 }
 
 extern "C" unsigned long DAT_14325a8e0;
-extern "C" char str_141a19cd8[];
-extern "C" char str_141a19ce8[];
-extern "C" char str_141a19cf8[];
+extern "C" char DAT_141a19cd8[];
+extern "C" char DAT_141a19ce8[];
+extern "C" char DAT_141a19cf8[];
 extern "C" char str_1419ba240[];
 extern "C" char vtbl_141a19bb0[];
 
@@ -131,8 +131,8 @@ extern "C" void sub_140c7b0a0(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a
     Struct_140c7b0a0_tv* tv = (Struct_140c7b0a0_tv*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c7b0a0_v9* v9 = (Struct_140c7b0a0_v9*)tv->unk08;
     if ((unsigned long long)v9 < tv->unk18) {
-        v9->unk00 = str_141a19cd8;
-        v9->unk10 = str_141a19ce8;
+        v9->unk00 = str_LthkpBvAgent;
+        v9->unk10 = str_StcheckBvShape;
         v9->unk08 = __rdtsc();
         tv->unk08 = (unsigned long long)&v9->unk18;
     }
@@ -155,7 +155,7 @@ extern "C" void sub_140c7b0a0(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a
         Struct_140c7b0a0_tv2* tv2 = (Struct_140c7b0a0_tv2*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140c7b0a0_v17* v17 = (Struct_140c7b0a0_v17*)tv2->unk08;
         if ((unsigned long long)v17 < tv2->unk18) {
-            v17->unk00 = str_141a19cf8;
+            v17->unk00 = str_Stchild;
             v17->unk08 = __rdtsc();
             tv2->unk08 = (unsigned long long)&v17->unk10;
         }

@@ -5,6 +5,7 @@
 #include "types/GASEnvironment.h"
 #include "types/GASFnCall.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140db2100_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -81,7 +82,7 @@ extern "C" int sub_140db2100(GASFnCall* fnCall) {
                 environment = (Struct_140db2100_v3*)(((unsigned long long)environment & ~0xFFull) | (unsigned char)(unsigned long long)environment);
             }
         } else {
-            GASFnCall_ThisPtrError((char*)fnCall, DAT_14183dd78, 0, 0);
+            GASFnCall_ThisPtrError((char*)fnCall, str_String, 0, 0);
         }
     }
     return (char)(unsigned long long)environment;

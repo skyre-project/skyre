@@ -1,6 +1,7 @@
 // name: bnet::Telemetry::SendEvent  // src: GUESS (confidence: low) (sends an event without a callback, if the service takes telemetry)
 // Sends a telemetry event for which nobody waits. If the service isn't there or doesn't take events, the result is no operation.
 #include "bnet_callback.h"
+#include "global_names.h"
 
 struct Event;
 struct Operation;
@@ -24,7 +25,7 @@ extern "C" Operation* bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(Operati
 
 struct EmptyCallback : Callback {
     __forceinline EmptyCallback() {
-        vtbl = DAT_141addbf8;
+        vtbl = bnet_Callback_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
         callable.object = nullptr;
         callable.deleter = nullptr;
         bnet::ClearParams(&params);

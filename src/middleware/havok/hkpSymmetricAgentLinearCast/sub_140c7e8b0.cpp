@@ -17,7 +17,7 @@ extern "C" void sub_140c7e8b0(Opaque_140c7e8b0_a1* self, Opaque_140c7e8b0_a2* bo
         unsigned long long v;
     };
     Blk b;
-    b.vt = DAT_141a19ad8;
+    b.vt = hkpSymmetricAgentFlipCollector_vftable;
     b.v = collector;
     b.f = kFloat_3p40282e38;
     hkpBvTreeAgent_getClosestPoints(self, bodyB, bodyA, input, (unsigned long long)&b);

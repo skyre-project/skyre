@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Entitlements::FulfillFirstPartyRequest::WriteToken  // src: GUESS (confidence: medium) (calls JsonWriter::BeginObject and bnet::Url::AppendQuery_14128ab20 on this+0x21fb8, then tail-jumps to JsonWriter::EndObject)
 // sub_141488050: calls sub_141301070 and sub_14128ab20 on this+0x21fb8, then tail-jumps to sub_1413010b0.
 
@@ -18,6 +19,6 @@ extern "C" char DAT_141afaa60[];
 extern "C" void sub_141488050(Struct_141488050_a1* self /* src: GUESS (medium) */, void* a2) {
     char* unk21FB8 = (char*)&self->unk21FB8;
     JsonWriter_BeginObject(unk21FB8);
-    JsonWriter_WriteTextMember(unk21FB8, DAT_141afaa60, a2);
+    JsonWriter_WriteTextMember(unk21FB8, str_token, a2);
     JsonWriter_EndObject((Q*)unk21FB8);
 }

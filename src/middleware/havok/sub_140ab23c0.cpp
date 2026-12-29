@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140ab23c0_unk28_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -27,7 +28,7 @@ static_assert(sizeof(Struct_140ab23c0_v6) == 0x40, "Struct_140ab23c0_v6 layout")
 }
 
 extern "C" int hkClass_getNumMembers(void* p);  // 140ab1b50
-extern "C" char unk_1419bf510[];
+extern "C" char DAT_1419bf510[];
 
 extern "C" int sub_140ab23c0(Struct_140ab23c0_v6* self, int memberIndex, void** defaultOut, void** memberOut) {
     Struct_140ab23c0_v6* unk08 = self;
@@ -53,7 +54,7 @@ extern "C" int sub_140ab23c0(Struct_140ab23c0_v6* self, int memberIndex, void** 
     } else {
         if (defaultOffset != -2)
             return 1;
-        defaultAddress = unk_1419bf510;
+        defaultAddress = str_Empty_12;
     }
     *defaultOut = defaultAddress;
     *memberOut = (unk08->unk28)[idx].unk00;

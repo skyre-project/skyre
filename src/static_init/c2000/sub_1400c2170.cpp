@@ -15,5 +15,5 @@ extern const char str_141986b28[];           // "MapMenu"
 
 extern "C" void sub_1400c2170() {
     if (!UI_pInstance) UI_pInstance = UIManager_ctor(DAT_143204b40);
-    UI_Register(UI_pInstance, str_141986b28, (void*)TMenuFactory_MapMenu_MapMenu_MenuName_CreateMenu);
+    UI_Register(UI_pInstance, str_MapMenu_2, (void*)TMenuFactory_MapMenu_MapMenu_MenuName_CreateMenu);
 }

@@ -389,7 +389,7 @@ unsigned long long hkbBlenderGenerator::update(char** a2, float a3) {
     TraceBuf* tb = (TraceBuf*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b01990_cur* cur = (Struct_140b01990_cur*)tb->cur;
     if ((char*)cur < tb->end) {
-        *(const char**)&cur->unk00 = str_1419e41d0;
+        *(const char**)&cur->unk00 = str_TthkbBlenderGeneratorUpdate;
         cur->unk08 = (unsigned)__rdtsc();
         tb->cur = (char*)&cur->unk10;
     }

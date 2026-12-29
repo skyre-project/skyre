@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: FormFactory_AtExitDestructor  // src: GUESS (confidence: medium) (restores derived then base vtable on static object, unregisters form type 5, atexit-registered)
 // sub_141747f00 -- atexit destructor of a static ConcreteFormFactory (DAT_14207b760, registered by the static
 // initialiser sub_140019810): restore the derived factory vtable, unregister form type 5 from the factory
@@ -12,12 +13,12 @@ void IFormFactory_UnregisterFormFactory(unsigned char formType);
 
 namespace {
 struct FactoryVptr {
-  ~FactoryVptr() { DAT_14207b760 = vtbl_1417df350; }
+  ~FactoryVptr() { g_ConcreteFormFactory_BGSLocationRefType_5 = vtbl_1417df350; }
 };
 }
 
 extern "C" void sub_141747f00(void) {
-  DAT_14207b760 = vtbl_14181d2e0;
+  g_ConcreteFormFactory_BGSLocationRefType_5 = vtbl_14181d2e0;
   FactoryVptr base;
   IFormFactory_UnregisterFormFactory(5);
 }

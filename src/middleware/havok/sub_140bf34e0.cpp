@@ -22,7 +22,7 @@ extern "C" void hkaRagdollInstance_commonInit(hkaRagdollInstance* self, PtrArr* 
 
 extern "C" hkaRagdollInstance* sub_140bf34e0(hkaRagdollInstance* self, char* rigidBodies, char* constraints, Struct_140bf34e0_a4* skeleton) {
     *(int*)&self->memSizeAndFlags = 0x1ffff;
-    *(void**)self = DAT_141a09e10;
+    *(void**)self = hkaRagdollInstance_vftable;
     int index = 0;
     self->rigidBodies.data = 0;
     self->rigidBodies.size = 0;

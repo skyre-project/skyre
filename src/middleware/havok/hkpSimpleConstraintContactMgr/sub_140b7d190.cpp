@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140b7d190_p_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -49,7 +50,7 @@ extern "C" void sub_140b641a0(char* a, char* b);
 
 extern "C" hkpSimpleConstraintContactMgr* sub_140b7d190(hkpSimpleConstraintContactMgr* a1, hkpWorld* a2, hkpRigidBody* a3, hkpRigidBody* a4) {
     *(int*)&a1->memSizeAndFlags = 0x1ffff;
-    *(void**)a1 = DAT_1419f6168;
+    *(void**)a1 = hkpSimpleConstraintContactMgr_vftable;
     a1->type = 0;
     hkpSimpleContactConstraintData_ctor(&a1->contactConstraintData, &a1->constraint, a3, a4);
     hkpConstraintInstance_ctor_63980(&a1->constraint, 1);

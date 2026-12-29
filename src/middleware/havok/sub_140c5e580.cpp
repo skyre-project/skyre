@@ -26,7 +26,7 @@ extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" void* sub_140c5e580(hkDataClassDict* self, char flags) {
     hkDataClassDict* p = self;
-    (*(void**)p) = DAT_141a17618;
+    (*(void**)p) = hkDataClassDict_vftable;
     hkDataClassDict_selfDestruct(self);
     Struct_140c5e580_r* r = (Struct_140c5e580_r*)(void*)p->parent;
     if (r) {

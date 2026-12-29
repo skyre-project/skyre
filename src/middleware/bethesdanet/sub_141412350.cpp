@@ -2,8 +2,9 @@
 // FixedVector<0x40, 1> default-construct push_back / grow
 #include <stdint.h>
 #include <stddef.h>
+#include "global_names.h"
 
-extern "C" int dword_1420D5024;
+extern "C" int DAT_1420d5024;
 extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
@@ -58,14 +59,14 @@ extern "C" void* sub_141412350(long long* a1) {
         return p;
     }
 
-    if (!bnet_Logger_IsMuted(dword_1420D5024, 3)) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)dword_1420D5024) <= 3) {
+    if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_BSPlatform_BNet_FillContentInfo_index) <= 3) {
             bnet_Logger_Log_bnet_BdkMemoryLogT(
                 (void*)3,
                 "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert.",
                 "FixedVector size exceeded original capacity, memory will be allocated");
         }
-        if (bnet_Logger_GoesToReport(3, dword_1420D5024)) {
+        if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index)) {
             bnet_ReportLog_bdk_memory(
                 (void*)3,
                 "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert.",

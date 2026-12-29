@@ -10,7 +10,7 @@ extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" void* sub_140adbcd0(hkbBindableCollector* a1, char a2) {
-    *(void**)a1 = DAT_1419c1168;
+    *(void**)a1 = hkbBindableCollector_vftable;
     if ((a2 & 1) != 0) {
         if ((a2 & 4) == 0) {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

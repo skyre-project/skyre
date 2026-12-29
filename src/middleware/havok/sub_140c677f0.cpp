@@ -3,6 +3,7 @@
 #include "types/Struct_140c66710.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140c677f0_srcBase: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -73,7 +74,7 @@ struct Item10 {
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" unsigned int Copier_addObjectToDo(Struct_140c66710* a1, void* a2, void* a3);  // 140c67ff0
 
-extern "C" void** off_1420bce08;
+extern "C" void** DAT_1420bce08;
 
 extern "C" uint32_t sub_140c677f0(Struct_140c66710* a1, Struct_140c677f0_a2* a2) {
     int32_t i = 0;
@@ -90,7 +91,7 @@ extern "C" uint32_t sub_140c677f0(Struct_140c66710* a1, Struct_140c677f0_a2* a2)
                 tmp.tag = 6;
                 ArrData* arr = (ArrData*)&dstObj->unk68;
                 if (arr->size == (arr->capAndFlags & 0x3FFFFFFF)) {
-                    hkArrayUtil_reserveMore(&off_1420bce08, arr, 0x10);
+                    hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 0x10);
                 }
                 __m128i* slot = (__m128i*)(arr->data)[arr->size].unk00;
                 if (slot) {
@@ -101,7 +102,7 @@ extern "C" uint32_t sub_140c677f0(Struct_140c66710* a1, Struct_140c677f0_a2* a2)
                 uint64_t val = *(uint64_t*)(srcBase + off);
                 ArrData* arr = (ArrData*)&dstObj->unk58;
                 if (arr->size == (arr->capAndFlags & 0x3FFFFFFF)) {
-                    hkArrayUtil_reserveMore(&off_1420bce08, arr, 8);
+                    hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 8);
                 }
                 *((uint64_t*)arr->data + arr->size) = val;
                 ++arr->size;

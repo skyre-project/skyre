@@ -54,7 +54,7 @@ extern "C" long long sub_140e1c390(Struct_140e1c390_a1* self, GFxLoadProcess* pr
     void* unk3E8 = process->pAltStream;
     if (!unk3E8)
         unk3E8 = &process->ProcessInfo_Stream___vftable;
-    GFxLogBase_LogParse_634c0(unk3E8, DAT_141a3e460);
+    GFxLogBase_LogParse_634c0(unk3E8, str_readingDefineCompactedFont);
     int v6 = (int)tagInfo->TagLength - 2;
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, 0);
     int allocInfo = 2;
@@ -95,7 +95,7 @@ extern "C" long long sub_140e1c390(Struct_140e1c390_a1* self, GFxLoadProcess* pr
         if (sum >= v6)
             goto LABEL_18;
     }
-    GFxLogBase_GFxStream_LogError(unk3E8, DAT_141a3e480);
+    GFxLogBase_GFxStream_LogError(unk3E8, str_CouldNotReadTagDefineCompactedFontBroken);
 LABEL_18:
     GFxCompactedFont_AcquireFont_18ff0(&self->unk40, 0);
     unsigned int unk84 = self->unk84;
@@ -109,11 +109,11 @@ LABEL_18:
         self->unk10 = v22;
         self->unk14 = v23;
         void* s = function(self);
-        GFxLogBase_LogParse_634c0(unk3E8, DAT_141a3e510, s);
+        GFxLogBase_LogParse_634c0(unk3E8, str_readFont, s);
         self->unk1C = self->unk80;
     } else {
         void* s = function(self);
-        GFxLogBase_GFxStream_LogError(unk3E8, DAT_141a3e4c0, s);
+        GFxLogBase_GFxStream_LogError(unk3E8, str_InvalidNominalSizeForDefineCompactedFont, s);
         *(long long*)&self->unk14 = 0x42800000LL;
         *(unsigned int*)&self->unk10 = 0x44700000;
     }

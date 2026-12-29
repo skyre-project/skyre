@@ -19,7 +19,7 @@ extern "C" hkbHandIkModifier* sub_140b11270(hkbHandIkModifier* a1) {
     a1->id = 0xFFFF;
     a1->cloneState = 0;
     a1->enable = 1;
-    *(void**)a1 = DAT_1419e0cb0;
+    *(void**)a1 = hkbHandIkModifier_vftable;
     a1->hands.data = 0;
     a1->hands.size = 0;
     a1->hands.capacityAndFlags = 0x80000000;

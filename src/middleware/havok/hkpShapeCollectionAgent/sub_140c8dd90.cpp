@@ -69,7 +69,7 @@ extern "C" void sub_140c8dd90(hkpShapeCollectionAgent* a1, hkpCdBody* a2, uint64
     Struct_140c8dd90_mon* mon = (Struct_140c8dd90_mon*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c8dd90_cur* cur = (Struct_140c8dd90_cur*)mon->unk08;
     if ((uint64_t)cur < mon->unk18) {
-        cur->unk00 = DAT_141a1af50;
+        cur->unk00 = str_TtShapeCollection;
         cur->unk08 = __rdtsc();
         mon->unk08 = (uint64_t)&cur->unk10;
     }

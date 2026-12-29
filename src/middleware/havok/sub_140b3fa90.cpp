@@ -34,12 +34,12 @@ extern "C" void** sub_140b3fa90(hkpCollisionFilterList* self) {
     int index;
     __int64 offset;
     int capacityAndFlags;
-    *(void**)collisionFilterList = DAT_1419e99e8;
+    *(void**)collisionFilterList = hkpCollisionFilterList_vftable;
     index = 0;
-    ((Struct_140b3fa90_a1*)collisionFilterList)->unk10 = DAT_1419e9a10;
-    ((Struct_140b3fa90_a1*)collisionFilterList)->unk18 = DAT_1419e9a28;
-    ((Struct_140b3fa90_a1*)collisionFilterList)->unk20 = DAT_1419e9a50;
-    ((Struct_140b3fa90_a1*)collisionFilterList)->unk28 = DAT_1419e9a68;
+    ((Struct_140b3fa90_a1*)collisionFilterList)->unk10 = hkpCollisionFilterList_vftable_10;
+    ((Struct_140b3fa90_a1*)collisionFilterList)->unk18 = hkpCollisionFilterList_vftable_18;
+    ((Struct_140b3fa90_a1*)collisionFilterList)->unk20 = hkpCollisionFilterList_vftable_20;
+    ((Struct_140b3fa90_a1*)collisionFilterList)->unk28 = hkpCollisionFilterList_vftable_28;
     if (collisionFilterList->collisionFilters.size > 0) {
         offset = 0;
         do {

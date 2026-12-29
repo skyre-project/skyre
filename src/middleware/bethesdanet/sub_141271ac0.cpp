@@ -24,14 +24,14 @@ extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 14
 
 extern "C" unsigned int DAT_1420d5024;
 extern "C" char DAT_141acd328[];
-extern "C" char DAT_141acd350[];
+extern "C" char str_141acd350[];
 extern "C" char DAT_141acd380[];
 
 extern "C" void sub_141271ac0(Struct_141271ac0_a1* self /* src: GUESS (medium) */, const char* object /* src: GUESS (low) */) {
     if (object) {
         unsigned long long n = bnet_StringLength(object);
         if (n) {
-            FixedString_WarnUnless_5a520(self, true, DAT_141acd350);
+            FixedString_WarnUnless_5a520(self, true, str_SourceIsBiggerThanAvailableSpaceOnBuffer);
             unsigned long long unk08 = self->unk08;
             unsigned long long v8 = 0xC7 - unk08;
             if (n < v8)
@@ -43,9 +43,9 @@ extern "C" void sub_141271ac0(Struct_141271ac0_a1* self /* src: GUESS (medium) *
     } else {
         if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_BSPlatform_BNet_FillContentInfo_index) <= 3)
-                bnet_Logger_Log_bnet_BdkMemoryLogT((void*)(uintptr_t)3, DAT_141acd380, DAT_141acd328);
+                bnet_Logger_Log_bnet_BdkMemoryLogT((void*)(uintptr_t)3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);
             if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index))
-                bnet_ReportLog_bdk_memory((void*)(uintptr_t)3, DAT_141acd380, DAT_141acd328);
+                bnet_ReportLog_bdk_memory((void*)(uintptr_t)3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);
         }
     }
 }

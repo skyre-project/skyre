@@ -19,7 +19,7 @@ extern "C" hkbReferencePoseGenerator* sub_140b051e0(hkbReferencePoseGenerator* a
     char* r = hkStringPtr_ctor_a76c0((char*)&a1->name);
     a1->id = (unsigned)(uintptr_t)r | 0xFFFFFFFFu;
     a1->cloneState = 0;
-    *(char**)a1 = DAT_1419dea60;
+    *(char**)a1 = hkbReferencePoseGenerator_vftable;
     a1->skeleton = 0;
     return a1;
 }

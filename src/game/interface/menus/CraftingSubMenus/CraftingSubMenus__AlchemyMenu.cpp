@@ -260,7 +260,7 @@ extern "C" UserEvents* DAT_1432048d0;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
-extern "C" char str_1419739a8[];
+extern "C" char DAT_1419739a8[];
 extern "C" char str_141973cb8[];
 extern "C" void* vtbl_141973fc8[];
 extern "C" const char* DAT_1420b0190;
@@ -554,7 +554,7 @@ bool CraftingSubMenus__AlchemyMenu::ProcessUserEvent(void* event__p /* src: GUES
             (void**)this->craftingMenu.objectInterface,
             (char*)this->craftingMenu.value,
             0,
-            str_1419739a8,
+            str_UpdateButtonText,
             nullptr,
             0,
             (this->craftingMenu.type & 0x8F) == 8);

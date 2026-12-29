@@ -22,7 +22,7 @@ struct Slot {
 extern "C" void** sub_1412cfdc0(void** a1, Struct_14127e0a0* object /* src: GUESS (low) */) {
     try {
         Struct_14127e350* newCallback = (Struct_14127e350*)g_bnet_ModDetails_dtor_pItem(0x4D0);
-        newCallback->unk00 = DAT_141ae16b8;
+        newCallback->unk00 = bnet_detail_CallbackImpl_1_std_shared_ptr_bnet_ChunkUploadedResult_bnet_HttpResponseInfo_vftable;
         Slot h1;
         Slot h2 = {0, 0};
         unsigned int flag;
@@ -66,7 +66,7 @@ extern "C" void** sub_1412cfdc0(void** a1, Struct_14127e0a0* object /* src: GUES
         newCallback->unk4C8 = 0;
         newCallback->unk78 = object->unk78;
         newCallback->unk4C0 = object->unk4C0;
-        newCallback->unk00 = DAT_141ae16d8;
+        newCallback->unk00 = bnet_Callback_std_shared_ptr_bnet_ChunkUploadedResult_bnet_HttpResponseInfo_vftable;
         a1[0] = newCallback;
         a1[1] = (void*)bnet_DeleteObject_d0600;
         return a1;

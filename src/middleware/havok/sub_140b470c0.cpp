@@ -1,5 +1,6 @@
 // name: hkpSampledHeightFieldShape::castRayWithCollectorImpl  // src: HAVOK_SDK (vtable slot 0x9 of hkpSampledHeightFieldShape, declared by hkpShape: void castRayWithCollectorImpl(hkpShapeRayCastInput* input, hkpCdBody* cdBody, hkpRayHitCollector* collector))
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140b470c0_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -24,7 +25,7 @@ struct RotHitObj {
 extern "C" __int64 sub_140b470c0(__m128* object /* src: GUESS (low) */, __m128* input, long long cdBody, Struct_140b470c0_a4* a4) {
     RotHitObj o;
     float v = a4->unk08;
-    o.vt = DAT_1419eb398;
+    o.vt = RotateNormalHitCollector_vftable;
     o.f = v;
     o.p = (__int64)a4;
     return hkpSampledHeightFieldShape_castRayInternal(object, input, cdBody, 0, 0.0f, &o);

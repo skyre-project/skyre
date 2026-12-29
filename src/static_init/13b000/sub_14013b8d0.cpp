@@ -3,6 +3,7 @@
 // grow storage, construct the new element at `where`, relocate old elements around it,
 // destroy + free the old buffer, publish the new first/last/end.
 #include "vector_emplace_reallocate.h"
+#include "global_names.h"
 
 extern "C" {
 __declspec(noreturn) void ThrowVectorTooLongError_3c960();                       // _Xlength_error
@@ -20,7 +21,7 @@ struct UiTextOps {
     static void Construct(char* slot, void* args) { UI_Text_ctor_f4b00(slot, args); }
     static void CopyConstruct(char* dst, char* src) {
         UI_element_ctor_2ddc0(dst, src);
-        FLD<void*>(dst, 0x00) = DAT_141b59f80;
+        FLD<void*>(dst, 0x00) = UI_Text_vftable;
         FLD<unsigned long long>(dst, 0x68) = 0;
         FLD<unsigned long long>(dst, 0x70) = 0xf;
         FLD<char>(dst, 0x58) = 0;

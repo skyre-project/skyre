@@ -59,9 +59,9 @@ struct SharedPtr {
 }  // namespace
 
 extern "C" void** sub_141347cd0(Struct_141347cd0_a1* a1, void** a2) {
-    HMODULE lib = LoadLibraryA(DAT_141af1be0);
+    HMODULE lib = LoadLibraryA(str_secur32Dll);
     if (!lib) {
-        sub_1413486a0((char*)a1, 1, (void*)0x200000000000EULL, DAT_141af1bf0);
+        sub_1413486a0((char*)a1, 1, (void*)0x200000000000EULL, str_SystemSecurityDllNotFound);
         a2[0] = nullptr;
         a2[1] = nullptr;
         return a2;
@@ -73,7 +73,7 @@ extern "C" void** sub_141347cd0(Struct_141347cd0_a1* a1, void** a2) {
     sp.rep = nullptr;
     std_shared_ptr_ctor_45440((long long*)&sp, (long long)box);
 
-    FARPROC proc = GetProcAddress(lib, DAT_141af1c10);
+    FARPROC proc = GetProcAddress(lib, str_InitSecurityInterfaceA);
     char* errMsg;
     if (proc) {
         void* table = ((void* (*)())proc)();
@@ -85,12 +85,12 @@ extern "C" void** sub_141347cd0(Struct_141347cd0_a1* a1, void** a2) {
                 a2[1] = sp.rep;
                 return a2;
             }
-            errMsg = DAT_141af1c98;
+            errMsg = str_RequiredAPINotFoundIn;
         } else {
-            errMsg = DAT_141af1c58;
+            errMsg = str_InitSecurityInterfaceFunctionTableNot;
         }
     } else {
-        errMsg = DAT_141af1c28;
+        errMsg = str_InitSecurityInterfaceNotFoundInSecurity;
     }
     sub_1413486a0((char*)a1, 1, (void*)0x200000000000EULL, errMsg);
     a2[0] = nullptr;

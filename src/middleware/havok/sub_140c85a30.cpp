@@ -33,10 +33,10 @@ extern "C" void* sub_140c85a30(void* a1, void* a2, void* a3, void* a4) {
     v7->unk08 = 0xFFFF;
     v7->unk0A = 1;
     v7->unk10 = a4;
-    v7->unk00 = DAT_141a1a5f8;
+    v7->unk00 = hkpCapsuleTriangleAgent_vftable;
     v7->unk1C = 0xFFFF;
     v7->unk18 = -1;
     hkpCollideTriangleUtil_setupPointTriangleDistanceCache(*(char**)a1 + 0x30, &v7->unk20);
-    v7->unk00 = DAT_141a1a670;
+    v7->unk00 = hkpSymmetricAgentLinearCast_hkpCapsuleTriangleAgent_vftable;
     return v7;
 }

@@ -16,6 +16,6 @@ extern "C" hkpBvTreeAgent* sub_140c7e520(void* a1, void* a2, void* a3, Opaque_14
     hkpBvTreeAgent* obj = (hkpBvTreeAgent*)alloc->blockAlloc(0x50);
     obj->memSizeAndFlags = 0x50;
     hkpBvTreeAgent_ctor(obj, a4);
-    *(void**)obj = DAT_141a19df8;
+    *(void**)obj = hkpSymmetricAgent_hkpBvTreeAgent_vftable;
     return obj;
 }

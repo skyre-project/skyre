@@ -13,7 +13,7 @@ extern "C" char DAT_141820b98[];
 
 extern "C" void** sub_140c5b960(void** a1) {
     void* v1 = a1[2];
-    *a1 = DAT_141a172e0;
+    *a1 = hkDataWorldDict_vftable;
     if (v1) {
         hkDataWorldDict_ObjectTracker_dtor(v1);
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

@@ -23,7 +23,7 @@ extern "C" void* sub_14115a4c0(hkProcessFactory* self, __int64 a2, __int64 a3) {
     (void)a2;
     (void)a3;
     hkCriticalSection* cs = self->criticalSection;
-    *(void**)self = DAT_141a995b0;
+    *(void**)self = hkProcessFactory_vftable;
     if (cs) {
         DeleteCriticalSection((LPCRITICAL_SECTION)cs);
         hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

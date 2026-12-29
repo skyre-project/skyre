@@ -85,7 +85,7 @@ extern "C" bool* sub_140b404b0(hkpListShape* self, bool* out /* src: GUESS (medi
     Struct_140b404b0_tl* tl = (Struct_140b404b0_tl*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b404b0_cur* cur = (Struct_140b404b0_cur*)tl->unk08;
     if ((unsigned long long)cur < tl->unk18) {
-        cur->unk00 = DAT_1419eb120;
+        cur->unk00 = str_TtrcList;
         unsigned long long t = __rdtsc();
         cur->unk08 = (unsigned int)t;
         tl->unk08 = (unsigned long long)&cur->unk10;

@@ -6,6 +6,7 @@
 #include "types/GFxTimelineDef.h"
 #include "types/GFxSprite.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140d5d420_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -55,7 +56,7 @@ extern "C" long long sub_140d5d420(GFxSprite* sprite, unsigned int frameNumber) 
 err: {
     Struct_140d5d420_v10* characterHandle = (Struct_140d5d420_v10*)self->pNameHandle;
     if (!characterHandle) characterHandle = (Struct_140d5d420_v10*)GFxASCharacter_CreateCharacterHandle((long long*)self);
-    return GFxLogBase_GFxCharacter_LogError((char*)&(*(unsigned char(*)[184])(&self->unk18)), DAT_141a2c438,
+    return GFxLogBase_GFxCharacter_LogError((char*)&(*(unsigned char(*)[184])(&self->unk18)), str_ErrorCallFrameUnknownFrame,
                                             *(const char**)characterHandle->unk18, frameNumber);
 }
 ok: {

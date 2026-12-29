@@ -5,6 +5,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140d918c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -86,13 +87,13 @@ extern "C" void sub_140d918c0(Struct_140d918c0_a1* object /* src: GUESS (low) */
     unsigned int rid = sharpnessBits;
 
     if (GFxStream_IsVerboseParse((char*)unk3E8)) {
-        GFxLogBase_LogParse_2b8b0(&object->unk20, DAT_141a30640, (unsigned int)characterId);
-        GFxLogBase_LogParse_2b8b0(&object->unk20, DAT_141a30670,
-                                  ebp ? (void*)DAT_141a30660 : (void*)DAT_141a291f4,
+        GFxLogBase_LogParse_2b8b0(&object->unk20, str_CSMTextSettingsId, (unsigned int)characterId);
+        GFxLogBase_LogParse_2b8b0(&object->unk20, str_FlagTypeGridFit,
+                                  ebp ? (void*)str_Internal : (void*)str_System,
                                   DAT_141a30618[r14]);
         float f19 = *(float*)&thicknessStorage;
         float f18 = *(float*)&rid;
-        GFxLogBase_LogParse_2b8b0(&object->unk20, DAT_141a30690, (double)f19, (double)f18);
+        GFxLogBase_LogParse_2b8b0(&object->unk20, str_ThinknessSharpnesss, (double)f19, (double)f18);
     }
 
     char* unk38 = object->unk38;

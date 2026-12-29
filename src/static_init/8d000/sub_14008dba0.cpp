@@ -27,6 +27,6 @@ extern "C" void sub_14008dba0(void)
     { AllocFunctor f(&DAT_1432040d0); idx = BSTArrayBase_AddUninitialized(DAT_1432040e0, &f, DAT_1432040d8, 0x18); }
     if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008dba0_DAT_1432040d0_el*)DAT_1432040d0)[(unsigned long long)idx].unk00, 2, "Old Location", str_L1);
     { AllocFunctor f(&DAT_1432040d0); idx = BSTArrayBase_AddUninitialized(DAT_1432040e0, &f, DAT_1432040d8, 0x18); }
-    if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008dba0_DAT_1432040d0_el*)DAT_1432040d0)[(unsigned long long)idx].unk00, 2, "New Location", DAT_1418e61c0);
-    BGSChangeLocationEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), "Change Location Event", DAT_1418e6400, &DAT_1432040d0, 0);
+    if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008dba0_DAT_1432040d0_el*)DAT_1432040d0)[(unsigned long long)idx].unk00, 2, "New Location", str_L2);
+    BGSChangeLocationEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), "Change Location Event", str_CLOC, &DAT_1432040d0, 0);
 }

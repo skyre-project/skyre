@@ -78,8 +78,8 @@ extern "C" hkpStorageExtendedMeshShape* sub_140c291e0(hkpStorageExtendedMeshShap
     int v11;
 
     self->ctor(object->unk13C, object->unkF8);
-    *(void**)self = DAT_141a10478;
-    ((Struct_140c291e0_a1*)self)->unk20 = DAT_141a104f8;
+    *(void**)self = hkpStorageExtendedMeshShape_vftable;
+    ((Struct_140c291e0_a1*)self)->unk20 = hkpStorageExtendedMeshShape_vftable_20;
     self->meshstorage.data = 0;
     self->meshstorage.size = 0;
     self->meshstorage.capacityAndFlags = 0x80000000;

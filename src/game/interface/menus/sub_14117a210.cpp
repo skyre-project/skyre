@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_14117a210_self) == 0x30, "Struct_14117a210_self layo
 
 extern "C" unsigned int DAT_14369a278;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
-extern "C" void* DAT_143210E30;
+extern "C" void* DAT_143210e30;
 extern "C" float DAT_141b5be14;
 extern "C" float DAT_141a9c040;
 extern "C" char* sub_141172c40(void* layoutOwner /* src: GUESS (low) */, int layoutMode /* src: GUESS (low) */, int layoutFlags /* src: GUESS (low) */, float centerX /* src: GUESS (low) */, float centerY /* src: GUESS (low) */, float z /* src: GUESS (low) */, int extra /* src: GUESS (low) */);
@@ -58,7 +58,7 @@ extern "C" int sub_14117a210(Struct_14117a210_self* self /* src: GUESS (high) */
         float centerY = (self->unk18 + self->unk10) * kFloat_0p5_copy3;  // src: GUESS (medium)
         self->unk08 = centerY;
         InterfaceStrings* menuMgr = g_pInterfaceStrings;  // src: GUESS (low)
-        void* layoutResult = sub_141172c40(DAT_143210E30, 1, 0, centerX, centerY, 0.0f, 0);  // src: GUESS (low)
+        void* layoutResult = sub_141172c40(g_BSInputDeviceManager_ctor_ptr, 1, 0, centerX, centerY, 0.0f, 0);  // src: GUESS (low)
         UIMessageQueue_AddScaleformEvent(&menuMgr->cursorMenu, layoutResult);
         if (self->unk2C >= 0) {
             do {

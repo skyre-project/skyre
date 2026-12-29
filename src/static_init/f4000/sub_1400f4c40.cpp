@@ -38,7 +38,7 @@ extern "C" void* DAT_143351100;
 extern "C" int sub_1400f4c40() {
   try {
     void* v0 = StrafingController_GetSingleton();
-    DAT_143351100 = (void*)DAT_141ac8910;
+    DAT_143351100 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementHandlerAgentStrafing_MovementAgent_BSTCreateFactoryManager_BSFix;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
     if (MovementControllerAI_LoadSet_guard_2 > tls->initThreadEpoch) {
       crt_Init_thread_header(&MovementControllerAI_LoadSet_guard_2);
@@ -54,7 +54,7 @@ extern "C" int sub_1400f4c40() {
     }
     long long* v4 = (long long*)&DAT_143351100;
     BSTScatterTable_InsertOrAssign_a3560((long long)MovementControllerAI_LoadSet_static_data_4, (long long*)v0, (long long*)&v4);
-    DAT_143351100 = (void*)DAT_141ac8950;
+    DAT_143351100 = (void*)AutoRegisterMovementAgentCreator_MovementHandlerAgentStrafing_vftable;
     sub_141220170((char)8, v0);
     return crt_atexit(dtor_1417b75b0);
   } catch (...) {

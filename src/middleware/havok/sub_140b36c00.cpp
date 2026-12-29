@@ -69,7 +69,7 @@ extern "C" char* sub_140b36c00(hkpBvShape* self, char* resultOut /* src: GUESS (
     Struct_140b36c00_Value* Value = (Struct_140b36c00_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b36c00_v9* unk08 = (Struct_140b36c00_v9*)Value->unk08;
     if ((uint64_t)unk08 < Value->unk18) {
-        unk08->unk00 = DAT_1419e6c50;
+        unk08->unk00 = str_TtrcBvShape;
         uint64_t timeStamp = __rdtsc();
         unk08->unk08 = timeStamp;
         Value->unk08 = (uint64_t)&unk08->unk10;

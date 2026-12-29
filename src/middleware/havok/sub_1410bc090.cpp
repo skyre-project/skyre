@@ -3,6 +3,7 @@
 #include "havok_object.h"
 #include "havok_ni_stream.h"
 #include "types/hkpBreakableConstraintData.h"
+#include "global_names.h"
 extern "C" char DAT_141a90058[];  // vtable of ahkpBreakableConstraintData
 extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
 
@@ -19,7 +20,7 @@ extern "C" long long sub_1410bc090(havok::ConstraintCinfo<hkpBreakableConstraint
     HavokAllocationTag tag;
     if (!self->data) {
         auto* data = (hkpBreakableConstraintData*)havok::ThreadRouter()->heap->blockAlloc(sizeof(hkpBreakableConstraintData));
-        havok::InitObject(data, DAT_141a90058);
+        havok::InitObject(data, ahkpBreakableConstraintData_vftable);
         data->userData = 0;
         *(unsigned short*)&data->atoms = kBridgeAtom;
         data->constraintData = nullptr;

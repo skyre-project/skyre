@@ -50,7 +50,7 @@ extern "C" unsigned int sub_141125670(Opaque_141125670_lpCriticalSection* lpCrit
     Struct_141125670_tv* tv = (Struct_141125670_tv*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_141125670_c* c = (Struct_141125670_c*)tv->unk08;
     if ((unsigned long long)c < tv->unk18) {
-        c->unk00 = str_141a986f0;
+        c->unk00 = str_TtCollQueryPairLinearCast;
         c->unk08 = __rdtsc();
         tv->unk08 = (unsigned long long)&c->unk10;
     }

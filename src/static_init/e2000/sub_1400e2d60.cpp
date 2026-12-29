@@ -24,8 +24,8 @@ extern "C" char DAT_141a153f8[];
 extern "C" void* sub_1400e2d60() {
     void* r = GetGlobal_498a0();
     ((Struct_1400e2d60_DAT_143272000*)hkxSparselyAnimatedEnumTypeInfo)->unk20 = r;
-    ((Struct_1400e2d60_DAT_143272000*)hkxSparselyAnimatedEnumTypeInfo)->unk00 = (void*)DAT_141a153e0;
-    ((Struct_1400e2d60_DAT_143272000*)hkxSparselyAnimatedEnumTypeInfo)->unk08 = (void*)DAT_141a153f8;
+    ((Struct_1400e2d60_DAT_143272000*)hkxSparselyAnimatedEnumTypeInfo)->unk00 = (void*)str_hkxSparselyAnimatedEnum;
+    ((Struct_1400e2d60_DAT_143272000*)hkxSparselyAnimatedEnumTypeInfo)->unk08 = (void*)str_hkxSparselyAnimatedEnum_2;
     ((Struct_1400e2d60_DAT_143272000*)hkxSparselyAnimatedEnumTypeInfo)->unk10 = (void*)hkxSparselyAnimatedEnum_dtor_47070;
     ((Struct_1400e2d60_DAT_143272000*)hkxSparselyAnimatedEnumTypeInfo)->unk18 = (void*)sub_140c47090;
     ((Struct_1400e2d60_DAT_143272000*)hkxSparselyAnimatedEnumTypeInfo)->unk28 = 0x38;

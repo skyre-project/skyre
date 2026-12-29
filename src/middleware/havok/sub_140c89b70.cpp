@@ -14,7 +14,7 @@ extern "C" void* sub_140c89b70(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionI
         float f;
         void* p;
     } b;
-    b.vt = DAT_141a19ad8;
+    b.vt = hkpSymmetricAgentFlipCollector_vftable;
     b.f = kFloat_3p40282e38;
     b.p = collector;
     return bhkMultiRayShape_CastRaysAgainstConvex(bodyB, bodyA, input, &b);

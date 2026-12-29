@@ -35,7 +35,7 @@ struct Struct_14135e3f0_a3 {
 static_assert(sizeof(Struct_14135e3f0_a3) == 0x159, "Struct_14135e3f0_a3 layout");
 }
 
-extern "C" char DAT_141af2028[];
+extern "C" char str_141af2028[];
 extern "C" char DAT_141af5fe0[];
 extern "C" char DAT_141af6068[];
 extern "C" void* DAT_143356368;
@@ -88,7 +88,7 @@ extern "C" unsigned long long* sub_14135e3f0(Struct_14135e3f0_a1* self, unsigned
     ((unsigned long long*)self)[0x4607] = 0;
     bnet_Request_AddAgentHeader_5e8a0(self);
     v15 = L"application/json";
-    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &v15);
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &v15);
     {
         Cleanup20 g = {v20};
     }

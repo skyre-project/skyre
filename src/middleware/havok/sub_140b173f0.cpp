@@ -14,6 +14,6 @@ extern "C" hkbRotateCharacterModifierInternalState* sub_140b173f0(void) {
     hkMemoryAllocator* obj = value->heap;
     hkbRotateCharacterModifierInternalState* result = (hkbRotateCharacterModifierInternalState*)obj->blockAlloc(0x18);
     *(unsigned int*)&result->memSizeAndFlags = 0x1FFFF;
-    *(char**)result = DAT_1419e1bb8;
+    *(char**)result = hkbRotateCharacterModifierInternalState_vftable;
     return result;
 }

@@ -17,8 +17,8 @@ extern "C" long long DAT_143270438;
 extern "C" void* sub_1400df080() {
     Opaque_1400df080_result* result = (Opaque_1400df080_result*)(GetGlobal_fbbf0());
     DAT_143270430 = result;
-    hkaFootstepAnalysisInfoContainerTypeInfo = (void*)str_141a0c140;
-    DAT_143270418 = (void*)str_141a0c168;
+    hkaFootstepAnalysisInfoContainerTypeInfo = (void*)str_hkaFootstepAnalysisInfoContainer;
+    DAT_143270418 = (void*)str_hkaFootstepAnalysisInfoContainer_2;
     DAT_143270420 = (void*)hkaFootstepAnalysisInfoContainer_dtor_faf70;
     DAT_143270428 = (void*)sub_140bfaf90;
     DAT_143270438 = 0x20;

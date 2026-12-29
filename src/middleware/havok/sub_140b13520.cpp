@@ -11,7 +11,7 @@ extern "C" void hkStringPtr_dtor(void* obj);  // 140aa77d0
 
 extern "C" void** sub_140b13520(hkbModifierList* a1) {
     int n = a1->modifiers.size;
-    *(void**)a1 = DAT_1419e0e00;
+    *(void**)a1 = hkbModifierList_vftable;
     for (int i = 0; i < n; ++i) {
         void* v = ((void**)a1->modifiers.data)[i];
         if (v)

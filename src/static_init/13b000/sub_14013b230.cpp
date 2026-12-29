@@ -4,6 +4,7 @@
 // sub_14013b230: std::stringbuf ctor from a std::string (copies buffer, sets get/put pointers)
 #include <string.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_14013b230_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -36,7 +37,7 @@ extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);  
 
 extern "C" void* sub_14013b230(Struct_14013b230_self* self, unsigned long long* a2) {
     sub_1417c85a8(self);
-    self->unk00 = (void*)DAT_141840168;
+    self->unk00 = (void*)std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_vftable;
     unsigned long long v4 = a2[2];
     char* src = (char*)a2;
     if (a2[3] >= 0x10u)

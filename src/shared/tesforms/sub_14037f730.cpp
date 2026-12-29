@@ -26,9 +26,9 @@ static_assert(sizeof(Struct_14037f730_charDataList) == 0x18, "Struct_14037f730_c
 }
 
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" char* DAT_143223E60;
-extern "C" char* DAT_1431DFB70;
-extern "C" char DAT_1420B6178;
+extern "C" char* DAT_143223e60;
+extern "C" char* DAT_1431dfb70;
+extern "C" char DAT_1420b6178;
 extern "C" char DAT_1418432D0[];
 extern "C" char DAT_1418432F8[];
 extern "C" char DAT_141843330[];
@@ -49,12 +49,12 @@ extern "C" char sub_14037f730(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
     long long ctxArg = (long long)reference;  // src: GUESS (low) passed through as callee arg
     PlayerCharacter* playerRef = g_pPlayer;  // src: GUESS (medium) global player ref
     if (!playerRef || playerRef->parentCell == nullptr) {
-        const char* s = DAT_1420B6178 ? DAT_1418432F8 : str_YouHaveToEnableThisFeatureUsingIniSetting;
-        ConsoleLog_PrintLine(DAT_1431DFB70, (void*)s);
+        const char* s = bEnableFriendHenchman_General ? DAT_1418432F8 : str_YouHaveToEnableThisFeatureUsingIniSetting;
+        ConsoleLog_PrintLine(g_pConsoleLog, (void*)s);
         return 1;
     }
-    if (!DAT_1420B6178) {
-        ConsoleLog_PrintLine(DAT_1431DFB70, str_YouHaveToEnableThisFeatureUsingIniSetting);
+    if (!bEnableFriendHenchman_General) {
+        ConsoleLog_PrintLine(g_pConsoleLog, str_YouHaveToEnableThisFeatureUsingIniSetting);
         return 1;
     }
     memset(paramBuf, 0, 0x104);
@@ -64,8 +64,8 @@ extern "C" char sub_14037f730(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
         return ok;  // src: GUESS (low)
     listSpec[0] = -1;
     listSpec[1] = 1;
-    BGSSaveLoadManager_WriteSaveFile((BGSSaveLoadManager*)DAT_143223E60, listSpec);
-    Struct_14037f730_charDataList* charDataList = (Struct_14037f730_charDataList*)BGSSaveLoadManager_GetSaveFileList(DAT_143223E60);  // src: GUESS (low)
+    BGSSaveLoadManager_WriteSaveFile((BGSSaveLoadManager*)pSaveLoadManager, listSpec);
+    Struct_14037f730_charDataList* charDataList = (Struct_14037f730_charDataList*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);  // src: GUESS (low)
     long long entryCount = charDataList->unk10;
     if (entryCount) {
         long long** entry = (long long**)charDataList->unk00;
@@ -78,10 +78,10 @@ extern "C" char sub_14037f730(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             if (SyncCharacterFromSave(argv, (const void*)(**entry ? (long long)*entry : (long long)*entry)) != 1)
                 break;
         }
-        sub_140623910(DAT_143223E60);
+        sub_140623910(pSaveLoadManager);
     } else {
-        ConsoleLog_PrintLine(DAT_1431DFB70, DAT_1418432D0);
-        sub_140623910(DAT_143223E60);
+        ConsoleLog_PrintLine(g_pConsoleLog, DAT_1418432D0);
+        sub_140623910(pSaveLoadManager);
     }
     return 1;
 }

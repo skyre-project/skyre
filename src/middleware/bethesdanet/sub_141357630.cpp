@@ -58,15 +58,15 @@ extern "C" void* sub_141357630(char* self, Struct_141357630_a2* object /* src: G
     {
         Frame f;
         f.st = 0;
-        Struct_141357630_v6* url = (Struct_141357630_v6*)bnet_Url_ctor((char*)f.v, DAT_141af4988);
+        Struct_141357630_v6* url = (Struct_141357630_v6*)bnet_Url_ctor((char*)f.v, str_ugcmodsV2Content_3);
         f.st = 1;
         bnet_Url_AppendPath((char*)f.v, object->unk00);
         if (((char*)object)[9]) {
             char* v7 = ((char*)object)[8] ? str_true : str_false;
-            bnet_Url_AppendParameter(f.v, DAT_141af40f8, v7);
+            bnet_Url_AppendParameter(f.v, str_draft, v7);
         }
         if (!bnet_IsNullOrEmpty(object->unk10))
-            bnet_Url_AppendParameter(f.v, DAT_141aed590, object->unk10);
+            bnet_Url_AppendParameter(f.v, str_product, object->unk10);
         char* v8 = (((long long*)url)[2] == ((long long*)url)[0]) ? (char*)&url->unk20 : (char*)((long long*)url)[0];
         bnet_Mods_ContentRequest_Base_ctor(self, 10, v8, 0, contentType, false, false);
     }

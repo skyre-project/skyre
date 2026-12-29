@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: BSPlatform::CategoryTranslations::Request  // src: GUESS (confidence: medium) (if obj+0x30 is set return true; else invoke bnet::TitleStorage::Get with a stack functor and return (result != -1))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412ccad0: if obj+0x30 is set return true; else invoke sub_14127bbb0 with a stack functor and return (result != -1).
@@ -22,7 +23,7 @@ extern "C" bool sub_1412ccad0(Struct_1412ccad0_a1* self /* src: GUESS (medium) *
         return result;
     unsigned int v3 = *(unsigned int*)self;
     void* callbackStorage[9];
-    callbackStorage[0] = DAT_141ae0d58;
+    callbackStorage[0] = std_Func_impl_no_alloc_lambda_5bf28152be4cdf3664be1ebf94acd6a9_void_BSPlatform_BNetResult_std_shared_ptr_unsig;
     callbackStorage[1] = self;
     void* unk10 = self->unk10;
     callbackStorage[7] = callbackStorage;

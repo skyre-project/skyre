@@ -68,7 +68,7 @@ extern "C" unsigned long long sub_140b7c220(ahkpWorld* self) {
             Struct_140b7c220_tv* tv = (Struct_140b7c220_tv*)TlsGetValue(hkMonitorStream_m_instance);
             Struct_140b7c220_v7* v7 = (Struct_140b7c220_v7*)tv->unk08;
             if ((unsigned long long)v7 < tv->unk18) {
-                v7->unk00 = DAT_1419f5f00;
+                v7->unk00 = str_TtWatchDogFreeMem;
                 unsigned long long t = __rdtsc();
                 v7->unk08 = t;
                 tv->unk08 = (unsigned long long)&v7->unk10;

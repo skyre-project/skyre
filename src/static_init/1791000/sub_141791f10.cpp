@@ -9,7 +9,7 @@ extern "C" void ITempEffectFactory_UnregisterFactory(unsigned char) throw(...); 
 #include "static_temp_effect_factory.h"
 
 extern "C" void sub_141791f10() {
-    StaticTempEffectFactory<9>* factory = (StaticTempEffectFactory<9>*)&DAT_1420b4968;
+    StaticTempEffectFactory<9>* factory = (StaticTempEffectFactory<9>*)&g_ConcreteTempEffectFactory_ModelReferenceEffect_9;
     factory->vtbl = ConcreteTempEffectFactory_ModelReferenceEffect_9_vftable;
     factory->~StaticTempEffectFactory();
 }

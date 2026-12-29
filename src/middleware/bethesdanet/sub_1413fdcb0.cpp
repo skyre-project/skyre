@@ -2,6 +2,7 @@
 // sub_1413fdcb0: ConvertCategoryCount JSON/metadata reader
 #include <stddef.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1413fdcb0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -35,28 +36,28 @@ struct ConvertCtx {
 extern "C" char sub_1413fdcb0(char* a1, Struct_1413fdcb0_a2* object /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, void* a4) {
     ConvertCtx ctx;
     *out = 0;
-    ctx.funcName = DAT_141b0f670;
+    ctx.funcName = str_ConvertCategoryCount;
     ctx.node = a1;
     ctx.errOut = out;
     ctx.user = a4;
 
-    if (!bnet_Json_ReadStringMember((void**)&ctx, DAT_141974148, (char*)object, 0, 0))
+    if (!bnet_Json_ReadStringMember((void**)&ctx, str_name, (char*)object, 0, 0))
         return 0;
 
     object->unk60 = 0;
     object->unk68 = 0;
 
     void* metaNode = nullptr;
-    int err = ((int (*)(char*, char*, char*))FindJsonMemberDefault)(a1, DAT_141b0f688, (char*)&metaNode);
+    int err = ((int (*)(char*, char*, char*))FindJsonMemberDefault)(a1, str_countMetadata, (char*)&metaNode);
     if (err != 0)
         return 1;
 
-    ctx.funcName = DAT_141b0f670;
+    ctx.funcName = str_ConvertCategoryCount;
     ctx.node = metaNode;
     ctx.errOut = out;
     ctx.user = a4;
-    if (!ReadJsonUInt64((void**)&ctx, DAT_141b0f698, &object->unk60, 0, 0))
+    if (!ReadJsonUInt64((void**)&ctx, str_contentCount, &object->unk60, 0, 0))
         return 1;
 
-    return ReadJsonUInt64((void**)&ctx, DAT_141b0f6a8, &object->unk68, 0, 0);
+    return ReadJsonUInt64((void**)&ctx, str_collectionsCount, &object->unk68, 0, 0);
 }

@@ -44,7 +44,7 @@ extern "C" hkDataObjectImpl* /* src: LE_MAP */ sub_140c5bc50(hkDataWorldDict* se
     unk48->unk08 = 0x28;
     Struct_140c5bc50_v6* unk10 = (Struct_140c5bc50_v6*)*a2;
     *(unsigned long long*)&unk48->unk08 = 0xffff;
-    unk48->unk00 = DAT_141a17680;
+    unk48->unk00 = hkDataObjectDict_vftable;
     if (unk10)
         ++unk10->unk0C;
     unk48->unk10 = unk10;

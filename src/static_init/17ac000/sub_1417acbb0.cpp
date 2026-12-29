@@ -13,15 +13,15 @@ extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 
 extern "C" void** sub_1417acbb0() {
     try {
-        DAT_1420bc6d8 = FavoriteShoutHandler_vftable;
-        ShoutAttack_NotifyEventSource(&DAT_1420bc6d8);
+        g_FavoriteItemHandler_TESShout_ShoutAttack_Event = FavoriteShoutHandler_vftable;
+        ShoutAttack_NotifyEventSource(&g_FavoriteItemHandler_TESShout_ShoutAttack_Event);
         if (g_InitFavoriteShoutHandlerStatics_data) {
             BSTArrayHeapAllocator_Deallocate(&g_InitFavoriteShoutHandlerStatics_data);
             g_Journal_StatsTab_LoadGame_BSTArrayBase_3 = 0;
         }
         BSTArrayBase_dtor_e0ca0();
         BSTArrayHeapAllocator_dtor();
-        DAT_1420bc6d8 = BSTEventSink_ShoutAttack_Event_vftable;
+        g_FavoriteItemHandler_TESShout_ShoutAttack_Event = BSTEventSink_ShoutAttack_Event_vftable;
         return (void**)BSTEventSink_ShoutAttack_Event_vftable;
     } catch (...) {
         throw;

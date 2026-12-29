@@ -37,7 +37,7 @@ extern "C" int crt_sprintf_s_18990(char* buf, unsigned long long n, const char* 
 extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char* a, const char* b, unsigned long long n);
 extern "C" unsigned long long DAT_143204858;
 extern "C" const char* DAT_1420b3bd8;
-extern "C" char str_1417f74c0[];
+extern "C" char DAT_1417f74c0[];
 extern "C" char str_1417f6b9c[];
 namespace {
 struct TmpStr {
@@ -330,7 +330,7 @@ void BGSSynchronizedAnimationManager::InspectAction(TESActionData* rec /* src: G
     const char* name = rec->animEvent.data;  // src: GUESS (medium)
     char buf[272];  // src: GUESS (medium) 0x104-byte path buffer
     if ((unsigned long long)BSFixedString_length(&*(long long*)&rec->animEvent.data) > g_BGSSynchronizedAnimationManager_InspectAction_qword && !_strnicmp(name, g_pszpa, g_BGSSynchronizedAnimationManager_InspectAction_qword))
-        crt_sprintf_s_18990(buf, 0x104, str_1417f74c0, name + g_BGSSynchronizedAnimationManager_InspectAction_qword);
+        crt_sprintf_s_18990(buf, 0x104, str_S_2, name + g_BGSSynchronizedAnimationManager_InspectAction_qword);
     else
         crt_sprintf_s_18990(buf, 0x104, str_SS_copy2, g_pszpa, name);
     TmpStr t(buf);  // src: GUESS (medium) temp string wrapping the built path

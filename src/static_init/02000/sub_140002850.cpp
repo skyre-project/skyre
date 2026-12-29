@@ -2,6 +2,7 @@
 // sub_140002850 -- format a short audio-format description ("48k" + sample-type + layout)
 // for a WAVEFORMATEX into a caller buffer via the sprintf-like helper.
 #include "types/Struct_140001f9c.h"
+#include "global_names.h"
 extern "C" unsigned short XAPOBaseWaveHlpNameSpace_TagFromWaveFormat(void* wfx);  // 140001f9c: effective format tag
 extern "C" void  StringCbPrintfA_022e0(void* buf, void* size, const char* fmt, ...);  // 1400022e0: snprintf-like
 extern "C" const char DAT_141a21330[];
@@ -10,7 +11,7 @@ extern "C" void sub_140002850(Struct_140001f9c* self, void* buf, void* size)
 {
     unsigned short tag = XAPOBaseWaveHlpNameSpace_TagFromWaveFormat((char*)self);
     if (tag == 0x165) {
-        StringCbPrintfA_022e0(buf, size, DAT_141a21330);
+        StringCbPrintfA_022e0(buf, size, str_XMA1);
     } else {
         short ch = *(short*)&self->unk02;
         const char* layout;

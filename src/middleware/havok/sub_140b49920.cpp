@@ -11,7 +11,7 @@ extern "C" hkpTriSampledHeightFieldBvTreeShape* sub_140b49920(hkpTriSampledHeigh
     *(void**)&self->userData = 0;
     self->type = 8;
     self->bvTreeType = 1;
-    *(void**)self = DAT_1419eae98;
+    *(void**)self = hkpTriSampledHeightFieldBvTreeShape_vftable;
     *(void**)&self->childContainer = hkpSingleShapeContainer_vftable;
     self->childContainer.childShape = shape;
     shape->AddReference();

@@ -21,7 +21,7 @@ struct Opaque_140c7fe00_a3;  // src: SHAPE (opaque placeholder: the pointer is o
 struct Opaque_140c7fe00_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void sub_140c7fe00(Opaque_140c7fe00_a1* self, Opaque_140c7fe00_a2* bodyA, Opaque_140c7fe00_a3* bodyB, Opaque_140c7fe00_a4* input, unsigned long long collector) {
     FlipRec o;
-    o.vt = (void**)DAT_141a19ad8;
+    o.vt = (void**)hkpSymmetricAgentFlipCollector_vftable;
     o.v = collector;
     o.f = kFloat_3p40282e38;
     hkpBvTreeStreamAgent_getClosestPoints(self, bodyB, bodyA, input, (unsigned long long)&o);

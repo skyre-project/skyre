@@ -68,7 +68,7 @@ extern "C" bool SplitPathExtension(const char* path, SStr* out1, SStr* out2);  /
 
 extern "C" char DAT_14325f8f0[];
 extern "C" void* vtbl_1417efb40[];
-extern "C" const char str_141b58020[];
+extern "C" const char DAT_141b58020[];
 
 namespace {
 struct LoaderGuard {
@@ -159,7 +159,7 @@ extern "C" long long sub_140bde550(void* a1, const char* a2, hkbCharacter* a3, D
                         s2.ptr = nullptr;
                         s2.len = 0;
                         SplitPathExtension(a2, &s1, &s2);
-                        const char* v19 = str_141b58020;
+                        const char* v19 = str_Empty_19;
                         if (s1.ptr) {
                             v19 = s1.ptr;
                         }

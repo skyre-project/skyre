@@ -51,7 +51,7 @@ struct IAllocatorFunctor {
 
 extern "C" {
 extern char vtbl_1417e16e8[];
-extern char str_141b58020[];
+extern char DAT_141b58020[];
 extern void* DAT_143210e88;
 extern void** DAT_143210e98;
 extern unsigned int DAT_143210ea0;
@@ -78,7 +78,7 @@ struct BSStrWrap {
     __forceinline BSStrWrap(const char* src) {
         s.data = nullptr;
         s.size = 0;
-        BSString_Set_0d710(&s, src ? src : str_141b58020, 0);
+        BSString_Set_0d710(&s, src ? src : str_Empty_19, 0);
     }
     __forceinline ~BSStrWrap() {}
 };
@@ -155,7 +155,7 @@ extern "C" void* sub_14058c5e0(Struct_14058c5e0_self* self /* src: GUESS (medium
         }
         {
             KeyObj insertKey(((char*)self));
-            const char* s = str_141b58020;  // src: GUESS (medium) (key string, empty if unset)
+            const char* s = str_Empty_19;  // src: GUESS (medium) (key string, empty if unset)
             if (insertKey.s2.s.data)
                 s = insertKey.s2.s.data;
             Struct_14058c5e0_node* node = (Struct_14058c5e0_node*)MemoryManager_AllocAligned_0ec50(0x48);  // src: GUESS (medium) (0x48-byte tree node)

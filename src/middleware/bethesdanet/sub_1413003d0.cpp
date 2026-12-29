@@ -1,6 +1,7 @@
 // name: JsonText::FromUInt64  // src: GUESS (confidence: high) (zero-init a 0x21-byte record, copy [0] to [8], call bnet::_impl::_detail::FixedString<>::format(this, fmt, a2), return this)
 // sub_1413003d0: zero-init a 0x21-byte record, copy [0] to [8], call sub_141301390(this, fmt, a2), return this.
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1413003d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -23,7 +24,7 @@ extern "C" void* sub_1413003d0(Struct_1413003d0_a1* self /* src: GUESS (medium) 
         p[3] = 0;
         *(unsigned char*)&self->unk20 = 0;
         p[1] = p[0];
-        bnet_impl_detail_FixedString_format(self, DAT_141ae700c, a2);
+        bnet_impl_detail_FixedString_format(self, str_64u_2, a2);
     } catch (...) {
         throw;
     }

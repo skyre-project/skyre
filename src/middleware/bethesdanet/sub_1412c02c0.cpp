@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <cstddef>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // std::function<...> as MSVC lays it out: 0x38 bytes of inline storage, then the pointer to the callable; src: SHAPE
@@ -96,7 +97,7 @@ extern "C" Struct_1412c02c0_sharedPtr* sub_1412c02c0(Struct_1412c02c0_self* self
     copy.impl = nullptr;
     if (callback->impl)
         copy.impl = ((FuncCopyFn)VTable(callback->impl)[0])(callback->impl, &copy);
-    BSPlatform_BNet_ContentQuery_Make(out, &copy, 1, 0, DAT_141ade720);
+    BSPlatform_BNet_ContentQuery_Make(out, &copy, 1, 0, str_Followed);
 
     for (unsigned int i = 0; i < self->count; ++i) {
         void* service = self->services[i];

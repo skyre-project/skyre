@@ -10,7 +10,7 @@ extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_140b77ce0(hkpStiffSpringChainData* self) {
-    *(void**)self = DAT_1419f5c10;
+    *(void**)self = hkpStiffSpringChainData_vftable;
     int v = self->infos.capacityAndFlags;
     self->infos.size = 0;
     if (v >= 0) {

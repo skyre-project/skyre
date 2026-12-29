@@ -63,7 +63,7 @@ extern "C" __int64 sub_1405fe750(__int64 a1, Struct_1405fe750_a2* object /* src:
     if (newBlock) {
         newBlock->unk08 = 1;
         newBlock->unk0C = 1;
-        newBlock->unk00 = DAT_1419004e0;
+        newBlock->unk00 = std_Ref_count_resource_unsigned_char_ptr64_lambda_d87e5165e8580a06382cfba18d28ca5f_vftable;
         newBlock->unk10 = unk10;
     } else {
         sizeCounter = nullptr;
@@ -77,7 +77,7 @@ extern "C" __int64 sub_1405fe750(__int64 a1, Struct_1405fe750_a2* object /* src:
     alignas(16) unsigned char copy[0x40];
     __int64& v20 = *(__int64*)&((Struct_1405fe750_copy*)copy)->unk38;
     void* completionFunction[8];
-    completionFunction[0] = DAT_141900508;
+    completionFunction[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BNetStreamStatus_unsigned_ch;
     completionFunction[1] = (void*)ProcessTaskCompletion;
     completionFunction[7] = completionFunction;
     __int64 requestMarketplaceById = BSPlatform_BSBethesdaPlatform_RequestMarketplace_ById(g_pBSPlatform_BSBethesdaPlatform, a1, unk10, v4, completionFunction);

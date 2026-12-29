@@ -41,7 +41,7 @@ extern "C" void sub_140b6adc0(hkpWorld* self, hkpConstraintBrokenEvent* a2) {
             MonitorStream* stream = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
             Struct_140b6adc0_cur* cur = (Struct_140b6adc0_cur*)stream->current;
             if ((char*)cur < stream->memoryEnd) {
-                cur->unk00 = str_1419f57b8;
+                cur->unk00 = str_TtconBrokenCb;
                 cur->unk08 = __rdtsc();
                 stream->current = (char*)&cur->unk10;
             }

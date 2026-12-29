@@ -2,6 +2,7 @@
 // sub_1412b0990: cloned from sub_1412ce600 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1412b0990: clone bnet CallbackImpl (ListCategoriesResponse) into new heap object, return {obj, invoker}
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1412b0990_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -46,7 +47,7 @@ struct Held {
 
 extern "C" void** sub_1412b0990(Struct_1412b0990_src* src, void** out) {
     Struct_1412b0990_obj* obj = (Struct_1412b0990_obj*)imp_alloc_143356368(0x4d0);
-    obj->unk00 = DAT_141ad8048;
+    obj->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Account_LinkingResult_bnet_HttpResponseInfo_vftable;
     void** dst = (void**)&obj->unk08;
     dst[0] = 0;
     dst[1] = 0;
@@ -71,7 +72,7 @@ extern "C" void** sub_1412b0990(Struct_1412b0990_src* src, void** out) {
     }
     bnet_CallbackParams_CallbackParams_Move(&obj->unk78, &src->unk78);
     ((char*)obj)[0x4c8] = ((char*)src)[0x4c8];
-    obj->unk00 = DAT_141ad8068;
+    obj->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Account_LinkingResult_bnet_HttpResponseInfo_vftable;
     out[0] = obj;
     out[1] = (void*)bnet_DeleteObject_a9020;
     return out;

@@ -137,7 +137,7 @@ struct IAllocatorFunctor {
 };
 }  // namespace
 
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" void* vtbl_1417e16e8;
 extern "C" void* vtbl_1417e1408;
 extern "C" char* DAT_1432045f0;
@@ -172,7 +172,7 @@ struct FixedBuf {
         FreeBlockAndNull((void**)&ptr);
     }
     __forceinline const char* c_str() const {
-        return ptr ? ptr : str_141b58020;
+        return ptr ? ptr : str_Empty_19;
     }
 };
 
@@ -329,7 +329,7 @@ extern "C" bool sub_140be0f20(long long a1, Struct_140be0f20_a2* a2, ArrayObj* a
                         BSStr* slot = &a3->data[new_idx];
                         slot->data = nullptr;
                         slot->len_cap = 0;
-                        BSString_Set_0d710(slot, tmp.s.data ? tmp.s.data : str_141b58020, 0);
+                        BSString_Set_0d710(slot, tmp.s.data ? tmp.s.data : str_Empty_19, 0);
 
                         ++idx;
                         offset += 8;

@@ -8,7 +8,7 @@ extern "C" char DAT_1419f5a20[];
 extern "C" char DAT_141820b98[];
 
 extern "C" void** sub_140b76080(ahkpBreakableConstraintData* self) {
-    ((void**)self)[0] = DAT_1419f5a20;
+    ((void**)self)[0] = hkpBreakableConstraintData_vftable;
     hkReferencedObject_RemoveReference((RefObj*)((void**)self)[6]);
     ((void**)self)[0] = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;

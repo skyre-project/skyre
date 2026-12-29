@@ -2,6 +2,7 @@
 // sub_1411a1870: if self, fread(buffer,1,n,self->stream@0x128); on short read report "Read Error"
 #include "skd_ints.h"
 #include "types/PngReadContext.h"
+#include "global_names.h"
 // Opaque_1411a1870_buffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411a1870_buffer;
 // Opaque_1411a1870_stream: an object the code only passes on; src: SHAPE (class not known)
@@ -14,6 +15,6 @@ extern "C" void sub_1411a1870(PngReadContext* self, Opaque_1411a1870_buffer* buf
     if (self) {
         Opaque_1411a1870_stream* stream = (Opaque_1411a1870_stream*)(self->ioPtr);
         if (fread_a99c6(buffer, 1, n, stream) != n)
-            png_error(self, DAT_141ab8e08);
+            png_error(self, str_ReadError_2);
     }
 }

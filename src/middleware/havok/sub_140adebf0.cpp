@@ -15,5 +15,5 @@ extern "C" void sub_140adebf0(hkbLookAtModifier* p) {
     *(char**)p = hkbNode_vftable;
     hkStringPtr_ctor_a77c0((char*)&p->name);
     p->id = 0xFFFF;
-    *(char**)p = DAT_1419e0ef8;
+    *(char**)p = hkbLookAtModifier_vftable;
 }

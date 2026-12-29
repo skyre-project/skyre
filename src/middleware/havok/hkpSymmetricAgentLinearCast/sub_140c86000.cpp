@@ -3,6 +3,7 @@
 #include "types/hkpCdBodyPairCollector.h"
 #include "types/hkpCdBody.h"
 #include <stddef.h>
+#include "global_names.h"
 
 extern "C" void* hkpCapsuleTriangleAgent_getPenetrations(void*, void*, void*, void*, void*);  // 140c85500
 extern "C" char DAT_141a19b18[];
@@ -19,7 +20,7 @@ struct Opaque_140c86000_a1;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void* sub_140c86000(Opaque_140c86000_a1* self, hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdBodyPairCollector* collector) {
     Ctx c;
     c.flag = 0;
-    c.vt = DAT_141a19b18;
+    c.vt = hkpSymmetricAgentFlipBodyCollector_vftable;
     c.a5 = collector;
     return hkpCapsuleTriangleAgent_getPenetrations(self, bodyB, bodyA, input, &c);
 }

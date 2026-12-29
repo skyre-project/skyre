@@ -53,12 +53,12 @@ extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
 extern "C" char DAT_141af2038[];
-extern "C" char DAT_141af2028[];
-extern "C" char DAT_141af2398[];
+extern "C" char str_141af2028[];
+extern "C" char str_141af2398[];
 extern "C" char DAT_141af96b8[];
 extern "C" char DAT_141af96d0[];
 extern "C" char DAT_141af9758[];
-extern "C" char DAT_141b0d650[];
+extern "C" char str_141b0d650[];
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
@@ -72,9 +72,9 @@ extern "C" void* sub_14136eb50(Struct_14134b2f0* self, unsigned long long* a2, S
     volatile long* controlBlock;
     Struct_14136eb50_v10p* sessionBlock;
 
-    url = (Struct_14136eb50_v8*)bnet_Url_ctor(v20, DAT_141af96b8);
+    url = (Struct_14136eb50_v8*)bnet_Url_ctor(v20, str_ugcmodsV2Bundle_2);
     bnet_Url_AppendPath(v20, a3->unk20);
-    bnet_Url_AppendPath(v20, DAT_141af96d0);
+    bnet_Url_AppendPath(v20, str_preference);
     if (url->unk10 == url->unk00)
         arg = &url->unk20;
     else
@@ -88,8 +88,8 @@ extern "C" void* sub_14136eb50(Struct_14134b2f0* self, unsigned long long* a2, S
     a4[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_4a520(self);
-    v15 = DAT_141b0d650;
-    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &v15);
+    v15 = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &v15);
     if (v20[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)v20[0]);
@@ -119,7 +119,7 @@ extern "C" void* sub_14136eb50(Struct_14134b2f0* self, unsigned long long* a2, S
     userSession[0] = a2[0];
     userSession[1] = a2[1];
     sub_1413d3f00(self, userSession);
-    bnet_Request_AddHeader_d4050(self, DAT_141af2398);
+    bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     WritePreferenceRequest(a3, &self->unk21FB8);
     controlBlock = (volatile long*)a2[1];
     if (controlBlock) {

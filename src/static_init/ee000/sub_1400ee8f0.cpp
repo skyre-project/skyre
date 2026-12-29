@@ -8,5 +8,5 @@ extern "C" char desc_14325acd0[];
 extern "C" char off_141a94960[];
 
 extern "C" long long sub_1400ee8f0() {
-  return hkClass_ctor(g_hkClass_12, str_141a95e70, desc_14325acd0, 0x30, (void*)0, (void*)0, (void*)0, 0, off_141a94960, 2, (void*)0, (void*)0, 0, 0);
+  return hkClass_ctor(g_hkClass_12, str_hkbLinkedSymbolInfo, desc_14325acd0, 0x30, (void*)0, (void*)0, (void*)0, 0, off_141a94960, 2, (void*)0, (void*)0, 0, 0);
 }

@@ -19,7 +19,7 @@ struct Obj_sub_1411316c0 {
 };
 }
 extern "C" void* sub_1411316c0(Obj_sub_1411316c0* a1, int a2) {
-    a1->__vftable = DAT_141a98ca8;
+    a1->__vftable = hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_vftable;
     hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_clear(a1);
     hkAabbTreeNodeManager_dtor_311d0(&a1->unk20);
     if (a2 & 1) {

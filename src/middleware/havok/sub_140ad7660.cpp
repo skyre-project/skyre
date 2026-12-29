@@ -145,7 +145,7 @@ extern "C" void sub_140ad7660(
     Struct_140ad7660_tls* tls = (Struct_140ad7660_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140ad7660_cur* cur = (Struct_140ad7660_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = str_1419c0fe0;
+        cur->unk00 = str_TtgetNearbyBodies;
         uint64_t tsc = __rdtsc();
         cur->unk08 = tsc;
         tls->unk08 = (uint64_t)&cur->unk10;

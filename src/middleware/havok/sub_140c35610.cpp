@@ -12,7 +12,7 @@ extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_140c35610(hkpPoweredChainData* self) {
     int index = 0;
-    *(void**)self = DAT_141a11e48;
+    *(void**)self = hkpPoweredChainData_vftable;
     if (self->infos.size > 0) {
         long long infoOffset = 0x40;
         do {

@@ -80,9 +80,9 @@ extern "C" void sub_140927e40(char* a1) {
     (*reinterpret_cast<void (**)(void*, GFxValue*)>(*reinterpret_cast<char**>(movie) + 0x70))(movie, &arr);
 
     char** defaults[3];
-    defaults[0] = DAT_1420b0128;
-    defaults[1] = DAT_1420b0128;
-    defaults[2] = DAT_1420b0140;
+    defaults[0] = sIngredient_Setting;
+    defaults[1] = sIngredient_Setting;
+    defaults[2] = sOptional_Setting;
 
     unsigned int i = 0;
     char*** defPtr = defaults;

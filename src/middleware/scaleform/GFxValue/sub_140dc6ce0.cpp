@@ -1,6 +1,7 @@
 // name: GASAmpMarkerCtorFunction::GetMember  // src: SCALEFORM_SDK (slot 4 of GASAmpMarkerCtorFunction's vtable 141a370c0 in the GFx 3.3.94 library)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GASValue.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140dc6ce0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -21,7 +22,7 @@ extern "C" char DAT_141a36d28[];
 
 extern "C" char sub_140dc6ce0(char* self, Struct_140dc6ce0_a2* environment, const char*** name, unsigned char* pval) {
     unsigned char valueStorage[40];
-    if (crt_strcmp(**name, DAT_141a36d28)) {
+    if (crt_strcmp(**name, str_addMarker)) {
         return ((char (*)(char*, char*, const char***, unsigned char*))GASObjectInterface_GetMember)(self, (char*)environment, name, pval);
     }
     GASValue* value = GASValue_ctor_0bc20(valueStorage, &environment->unkF0, (void*)GASAmpMarkerCtorFunction_AddMarker);

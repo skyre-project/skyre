@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // bnet::detail::CallbackImpl<1,EventResponse,HttpResponseInfo> ctor (sub_1412f52b0)
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1412f52b0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -53,7 +54,7 @@ struct Holder {
 }
 
 extern "C" __int64 sub_1412f52b0(Struct_1412f52b0_a1* self /* src: GUESS (medium) */, __int64* a2) {
-    self->unk00 = DAT_141addbd8;
+    self->unk00 = bnet_detail_CallbackImpl_1_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     Struct_1412f52b0_v4* unk08 = (Struct_1412f52b0_v4*)&self->unk08;
     __int64* movedPair;
     unsigned char cleanupFlags;
@@ -98,6 +99,6 @@ extern "C" __int64 sub_1412f52b0(Struct_1412f52b0_a1* self /* src: GUESS (medium
     self->unk6D0 = 0;
     self->unk78 = a2[0xF];
     self->unk6C8 = a2[0xD9];
-    self->unk00 = DAT_141addbf8;
+    self->unk00 = bnet_Callback_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     return (__int64)self;
 }

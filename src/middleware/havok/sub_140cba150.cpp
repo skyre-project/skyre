@@ -41,7 +41,7 @@ extern "C" unsigned int sub_140cba150(hkPlatformObjectWriter* self, char* writer
     unsigned int result = 0;
     if (self->cache) {
         unsigned long long h = hkClass_getName(layoutClass);
-        if (!hkString_strCmp((char*)h, DAT_1419bea60)) {
+        if (!hkString_strCmp((char*)h, str_hkClass)) {
             char* layout = hkPlatformObjectWriter_getLayout((char*)self);
             layoutClass = hkPlatformObjectWriter_Cache_get(self->cache, (unsigned long long)hkClassClass, layout);
             char* dataLayout = hkPlatformObjectWriter_getLayout((char*)self);

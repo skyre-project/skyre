@@ -2,6 +2,7 @@
 // Tells Bethesda.net that all files of a mod are there, and waits for the answer. The mod is passed by value and destroyed here.
 #include "bs_async_request_start.h"
 #include "bs_bethesda_platform.h"
+#include "global_names.h"
 
 struct ModsPart {
     void* unk00;                        // 00
@@ -28,7 +29,7 @@ extern "C" void bnet_Mods_SetContentStatus(bnet::AsyncOperationProxy* result, un
 static __forceinline void Construct(Callback* self, BNetResult* result) {
     StoreResult* functional = (StoreResult*)self->callableBuffer;
     functional->result = result;
-    functional->vtbl = DAT_141ae04d0;
+    functional->vtbl = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_std_void_t_bn_21;
     self->callable.object = functional;
     self->callable.deleter = DestroyObject_cbaf0;
     self->params.operationId = kNoOperation;
@@ -36,7 +37,7 @@ static __forceinline void Construct(Callback* self, BNetResult* result) {
     bnet::ClearResponse(&self->params.response);
     self->params.userData = nullptr;
     self->hasAnswer = false;
-    self->vtbl = DAT_141ad4928;
+    self->vtbl = bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
 }
 
 extern "C" BNetResult sub_1412c6070(ModsPart* self, ContentData* content) {

@@ -8,6 +8,6 @@ extern "C" char DAT_1431e91a8[];
 extern "C" char DAT_14184574c[];
 
 extern "C" void sub_140081ee0(void) {
-  BSFixedString_ctor_b0f90(kPackageDataIntTypeName, DAT_14184574c);
+  BSFixedString_ctor_b0f90(kPackageDataIntTypeName, str_Int);
   atexit(dtor_14178b070);
 }

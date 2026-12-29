@@ -56,7 +56,7 @@ struct BytesWriter : ArrayStreamWriter {
 
     __forceinline BytesWriter() {
         havok::InitArray(bytes);
-        vtbl = DAT_1419bf118;
+        vtbl = hkArrayStreamWriter_vftable;
         memSizeAndReferenceCount = 0x1FFFF;  // memSizeAndFlags 0xFFFF, one reference
         array = &bytes;
         offset = 0;

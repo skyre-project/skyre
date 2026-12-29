@@ -10,9 +10,9 @@ extern "C" char DAT_141826e68[], DAT_1419e6bb8[], DAT_1419e9fa8[];
 
 extern "C" void sub_140b3d510(hkpConvexTranslateShape* self, int finishing) {
     if (!self) return;
-    *(char**)self = DAT_141826e68;
+    *(char**)self = hkpShape_vftable;
     if (finishing) self->type = 0;
     *(char**)&self->childShape = hkpSingleShapeContainer_vftable;
-    *(char**)self = DAT_1419e9fa8;
+    *(char**)self = hkpConvexTranslateShape_vftable;
     self->type = 0xb;
 }

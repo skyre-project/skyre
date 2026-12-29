@@ -17,8 +17,8 @@ extern "C" long long DAT_143271618;
 extern "C" void* sub_1400e0e70() {
     Opaque_1400e0e70_r* r = (Opaque_1400e0e70_r*)(hkpStorageMeshShapeSubpartStorage_getVtable());
     DAT_143271610 = r;
-    hkpStorageMeshShapeSubpartStorageTypeInfo = (void*)DAT_141a10ef0;
-    DAT_1432715f8 = (void*)DAT_141a10f18;
+    hkpStorageMeshShapeSubpartStorageTypeInfo = (void*)str_hkpStorageMeshShapeSubpartStorage;
+    DAT_1432715f8 = (void*)str_hkpStorageMeshShapeSubpartStorage_2;
     DAT_143271600 = (void*)sub_140c2cbe0;
     DAT_143271608 = (void*)sub_140c2cbf0;
     DAT_143271618 = 0x70;

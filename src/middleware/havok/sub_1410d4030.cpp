@@ -3,6 +3,7 @@
 // path, wrap the cast (and optional start-point) collectors in hkpSymmetricAgentFlipCastCollector
 // (vtable 0x141a19af8, early-out 0x7F7FFFEE, original path) and forward to the heightfield agent.
 #include <intrin.h>
+#include "global_names.h"
 
 extern "C" char DAT_141a19af8[];  // hkpSymmetricAgentFlipCastCollector vftable
 extern "C" void hkpHeightFieldAgent_staticLinearCast(void* bodyA, void* bodyB, const void* input, void* castCollector,
@@ -35,13 +36,13 @@ extern "C" void sub_1410d4030(Opaque_1410d4030_bodyA* bodyA, Opaque_1410d4030_bo
     flipped.v[7] = input[7];
 
     FlipCastCollector cast;
-    cast.vt = DAT_141a19af8;
+    cast.vt = hkpSymmetricAgentFlipCastCollector_vftable;
     cast.earlyOut = 0x7F7FFFEE;
     cast.path = input[6];
     cast.collector = castCollector;
     if (startCollector) {
         FlipCastCollector start;
-        start.vt = DAT_141a19af8;
+        start.vt = hkpSymmetricAgentFlipCastCollector_vftable;
         start.earlyOut = 0x7F7FFFEE;
         start.path = input[6];
         start.collector = startCollector;

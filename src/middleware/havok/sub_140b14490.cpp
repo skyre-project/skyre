@@ -14,6 +14,6 @@ extern "C" hkbLookAtModifierInternalState* sub_140b14490() {
     hkMemoryAllocator* obj = v->heap;
     hkbLookAtModifierInternalState* r = (hkbLookAtModifierInternalState*)obj->blockAlloc(0x30);
     *(unsigned int*)&r->memSizeAndFlags = 0x1ffff;
-    *(void**)r = DAT_1419e0ff8;
+    *(void**)r = hkbLookAtModifierInternalState_vftable;
     return r;
 }

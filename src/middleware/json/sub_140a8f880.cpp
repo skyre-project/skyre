@@ -2,6 +2,7 @@
 // Json::StyledWriter::unindent (sub_140a8f880)
 #include <stdint.h>
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140a8f880_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -30,13 +31,13 @@ struct Str14013a310;
 extern "C" Str14013a310* std_string_append_3a310(Str14013a310* s, unsigned long long count, char ch);
 extern "C" __declspec(dllimport) void _wassert(const wchar_t* message, const wchar_t* filename, unsigned int line);
 
-extern "C" wchar_t DAT_1419b5b30[];
+extern "C" wchar_t str_1419b5b30[];
 extern "C" wchar_t DAT_1419b6830[];
 
 extern "C" Str14013a310* sub_140a8f880(Struct_140a8f880_a1* a1) {
     int indentSize = a1->unk64;
     if (a1->unk50 < indentSize) {
-        _wassert(DAT_1419b6830, DAT_1419b5b30, 0x1175u);
+        _wassert(wstr_intIndentStringSizeIndentSize, wstr_eSkyrim10Sdk10JsoncppSrcLibJsonJsoncpp, 0x1175u);
     }
     int step = a1->unk64;
     uint64_t newSize = *(uint64_t*)&a1->unk50 - (int64_t)step;

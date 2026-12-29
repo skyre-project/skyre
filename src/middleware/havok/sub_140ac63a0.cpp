@@ -44,7 +44,7 @@ extern "C" hkTrackerTypeLayout* sub_140ac63a0(hkTrackerCachedHashMapLayoutHandle
     hkTrackerTypeLayout* trackerTypeLayout = (hkTrackerTypeLayout*)mm->blockAlloc(0x40);
     trackerTypeLayout->memSizeAndFlags = 0xFFFF;
     trackerTypeLayout->referenceCount = 1;
-    *(void**)trackerTypeLayout = DAT_1419c0528;
+    *(void**)trackerTypeLayout = hkTrackerTypeLayout_vftable;
     trackerTypeLayout->type = type;
     trackerTypeLayout->members.data = 0;
     trackerTypeLayout->members.size = 0;
@@ -66,7 +66,7 @@ extern "C" hkTrackerTypeLayout* sub_140ac63a0(hkTrackerCachedHashMapLayoutHandle
         hkTrackerTypeLayout* layout = (hkTrackerTypeLayout*)mm->blockAlloc(0x40);
         layout->memSizeAndFlags = 0xFFFF;
         layout->referenceCount = 1;
-        *(void**)layout = DAT_1419c0528;
+        *(void**)layout = hkTrackerTypeLayout_vftable;
         *(void**)&layout->type = node;
         layout->members.data = 0;
         layout->members.size = 0;

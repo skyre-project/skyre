@@ -14,6 +14,6 @@ extern "C" void* sub_14178d000() {
         bTempEffectFactoriesInitialized = 1;
     }
     g_StaticInit_VtblHolderBlock_qword = 0;
-    DAT_1420b2ec0 = (void*)ITempEffectFactory_vftable;
+    g_ConcreteTempEffectFactory_BSTempEffect_3 = (void*)ITempEffectFactory_vftable;
     return (void*)ITempEffectFactory_vftable;
 }

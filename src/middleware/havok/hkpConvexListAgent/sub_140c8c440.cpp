@@ -93,12 +93,12 @@ static_assert(sizeof(Struct_140c8c440_tv) == 0x20, "Struct_140c8c440_tv layout")
 
 extern "C" unsigned long DAT_14325a8e0;
 extern "C" char DAT_141a1ae90[];
-extern "C" char DAT_141a1aea0[];
+extern "C" char str_141a1aea0[];
 extern "C" char DAT_141a1aeb0[];
 extern "C" char DAT_141a1ba240[];
 extern "C" char DAT_141a19bb0[];
 extern "C" char DAT_1419568f0[];
-extern "C" char DAT_1419ba240[];
+extern "C" char str_1419ba240[];
 
 extern "C" void hkpGskBaseAgent_staticGetPenetrations(void*, void*, void*, void*);  // 140cc27f0
 extern "C" void hkpGskBaseAgent_staticGetClosestPoints(void*, void*, void*, void*);  // 140cc2b00
@@ -128,22 +128,22 @@ extern "C" unsigned long long sub_140c8c440(hkpCdBody* a1, hkpCdBody* a2, hkpCol
     Struct_140c8c440_tv* tv = (Struct_140c8c440_tv*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c8c440_v9* v9 = (Struct_140c8c440_v9*)tv->unk08;
     if ((char*)v9 < (char*)tv->unk18) {
-        v9->unk00 = DAT_141a1ae90;
-        v9->unk10 = DAT_141a1aea0;
+        v9->unk00 = str_LtCvxList;
+        v9->unk10 = str_StcheckHull;
         v9->unk08 = __rdtsc();
         tv->unk08 = &v9->unk18;
     }
 
     PairColl c1;
     c1.done = 0;
-    c1.vt = DAT_141a19bb0;
+    c1.vt = hkpFlagCdBodyPairCollector_vftable;
     hkpGskBaseAgent_staticGetPenetrations(a1, a2, a3, &c1);
     if (c1.done)
         goto L7;
 
     CC cc;
     cc.hit = 0;
-    cc.vt = DAT_1419568f0;
+    cc.vt = hkpClosestCdPointCollector_vftable;
     *((unsigned*)&cc.n + 3) = 0x7F7FFFEE;
     cc.d = 0x7F7FFFEE;
     hkpGskBaseAgent_staticGetClosestPoints(a1, a2, a3, &cc);
@@ -167,7 +167,7 @@ L7: {
     Struct_140c8c440_t2* t2 = (Struct_140c8c440_t2*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c8c440_v13* v13 = (Struct_140c8c440_v13*)t2->unk08;
     if ((char*)v13 < (char*)t2->unk18) {
-        v13->unk00 = DAT_141a1aeb0;
+        v13->unk00 = str_Stchildren;
         v13->unk08 = __rdtsc();
         t2->unk08 = &v13->unk10;
     }
@@ -179,7 +179,7 @@ L10: {
     Struct_140c8c440_v17* v17 = (Struct_140c8c440_v17*)rt->unk08;
     unsigned long long ret = (unsigned long long)rt;
     if ((char*)v17 < (char*)rt->unk18) {
-        v17->unk00 = DAT_1419ba240;
+        v17->unk00 = str_lt;
         ret = __rdtsc();
         v17->unk08 = ret;
         rt->unk08 = &v17->unk10;

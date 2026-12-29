@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: sha1_init  // src: GUESS (confidence: high) (libtomcrypt: SHA-1 start values)
 
 namespace {
@@ -19,7 +20,7 @@ extern "C" char DAT_141b110b0[];
 
 extern "C" long long sub_1414134b0(Struct_1414134b0_a1* a1) {
     if (!a1)
-        crypt_argchk(DAT_141b0c350, DAT_141b110b0, 0xa5);
+        crypt_argchk(str_mdNULL, str_eProjectsSkyrimhdSkyrim10Sdk10_2, 0xa5);
     a1->unk08 = 0x67452301;
     a1->unk1C = 0;
     a1->unk00 = 0;

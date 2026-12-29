@@ -161,7 +161,7 @@ extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
-extern "C" char str_1417f5da0[];
+extern "C" char DAT_1417f5da0[];
 extern "C" char DAT_142079148[];
 extern "C" unsigned long long DAT_1421a3d40;
 extern "C" unsigned long long DAT_1421a3d48;
@@ -325,7 +325,7 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
                     strcpy_s(dstStr, allocLen, srcStr);
                     arr.clear();
                     Opaque_1401f4700_ctx* ctx = nullptr;
-                    for (char* tok = strtok_s(dstStr, str_1417f5da0, (char**)&ctx); tok; tok = strtok_s(nullptr, str_1417f5da0, (char**)&ctx)) {
+                    for (char* tok = strtok_s(dstStr, str_Dot, (char**)&ctx); tok; tok = strtok_s(nullptr, str_Dot, (char**)&ctx)) {
                         TempFixedStr tfs(tok);
                         unsigned int idx;
                         {

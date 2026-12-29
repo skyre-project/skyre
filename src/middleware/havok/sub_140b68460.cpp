@@ -64,7 +64,7 @@ extern "C" void sub_140b68460(hkpEntity* self) {
                 Struct_140b68460_Value* Value = (Struct_140b68460_Value*)TlsGetValue(hkMonitorStream_m_instance);
                 Struct_140b68460_v6* unk08 = (Struct_140b68460_v6*)Value->unk08;
                 if ((unsigned long long)unk08 < Value->unk18) {
-                    unk08->unk00 = DAT_1419f56c8;
+                    unk08->unk00 = str_TtentDelCb;
                     unsigned long long timeStamp = __rdtsc();
                     unk08->unk08 = timeStamp;
                     Value->unk08 = (unsigned long long)&unk08->unk10;

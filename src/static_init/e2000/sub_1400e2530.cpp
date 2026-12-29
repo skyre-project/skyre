@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: RegisterhkxMaterialTextureStageType  // src: GUESS (confidence: medium) (tail-calls a registration helper with the string "hkxMaterialTextureStage" and global descriptor poi)
 // sub_1400e2530: tail-returns sub_140ab1660(global, "hkxMaterialTextureStage", 0, 0x10, ..., 3, ...) with 14 args.
 extern "C" char DAT_1432723d0[];
@@ -9,7 +10,7 @@ extern "C" long long hkClass_ctor(void*, const char*, void*, int, long long, int
 extern "C" long long sub_1400e2530() {
     return hkClass_ctor(
         (void*)DAT_1432723d0,
-        (const char*)DAT_141a15608,
+        (const char*)str_hkxMaterialTextureStage,
         0,
         0x10,
         0LL,

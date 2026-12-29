@@ -60,7 +60,7 @@ extern "C" void* BSResource_ID_ctor(void* self, const void* arg);  // 140ed3e80
 
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417ff7a0[];
-extern "C" void (*off_142079500)();
+extern "C" void (*DAT_142079500)();
 extern "C" char* DAT_14219dee8;
 extern "C" unsigned int DAT_1421a3e68;
 
@@ -154,7 +154,7 @@ extern "C" void sub_1402065d0(BSQueuedResourceCollectionBase* owner /* src: GUES
 
     if (BSResource_EntryDB_GetOrCreateEntry_0bd20(&mgr->unkD0, &lookupKey.low, &entry, 0)) {
         if (MeshRequestQueue_QueueRequest(&mgr->unkD0, nullptr, entry, &node.p, 1, desc) == 6) {
-            off_142079500();
+            BSResource_IEntryDB_QRequestQueuedCB_instance();
         }
     }
 

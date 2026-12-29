@@ -1,6 +1,7 @@
 // name: hkgpJobQueue::threadStart  // src: HAVOK_SDK (same string literals 0.817, 3 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared static void * hkgpJobQueue::threadStart(void *))
 // The start of a job queue's thread: gives it its own memory and runs its main function.
 #include "types/hkMemoryRouter.h"
+#include "global_names.h"
 
 struct hkgpJobQueue;
 
@@ -29,7 +30,7 @@ extern "C" unsigned long __stdcall sub_141162a00(void* queue) {
     alignas(16) unsigned char memory[0x80];
     hkMemoryRouter* router = (hkMemoryRouter*)memory;
     hkMemoryRouter_ctor(router);
-    hkMemorySystem_getInstance()->threadInit(router, DAT_141a99748, kPersistent | kTemporary);
+    hkMemorySystem_getInstance()->threadInit(router, str_hkgpJobsQueue, kPersistent | kTemporary);
     hkBaseSystem_initThread(router);
     hkgpJobQueue_threadMain((hkgpJobQueue*)queue);
     hkBaseSystem_quitThread();

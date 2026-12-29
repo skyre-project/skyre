@@ -2,17 +2,18 @@
 // Reconstructed sub_141148170
 #include <intrin.h>
 #include <stdint.h>
+#include "global_names.h"
 
 extern "C" float hkgpMesh_squaredDistanceToPoint(void* a1, void* a2, __m128* a3, bool* a4);  // 141143300
 
 extern "C" __m128 xmmword_1419BA670;
-extern "C" float dword_141B5BE14;
+extern "C" float DAT_141b5be14;
 extern "C" __m128 xmmword_141B5C730;
 
 struct Opaque_141148170_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" float sub_141148170(Opaque_141148170_a1* a1, float a2, __m128* a3, __m128* a4, int a5) {
     __m128 target = _mm_set_ss(a2);
-    __m128 maxVal = _mm_mul_ss(target, _mm_set_ss(dword_141B5BE14));
+    __m128 maxVal = _mm_mul_ss(target, _mm_set_ss(kFloat_0p5_copy3));
     bool neg = false;
     __m128 dir = xmmword_1419BA670;
 

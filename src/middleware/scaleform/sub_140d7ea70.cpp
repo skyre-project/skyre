@@ -30,7 +30,7 @@ extern "C" GFxMovieView* sub_140d7ea70(GFxMovieDefImpl* self, GFxMovieDef__Memor
     unsigned long long v11;
     void* heapName = ((void* (*)(GFxMovieDefImpl*))(*(const GFxMovieDefImpl_vtbl**)self)->vfC)(self);
     void* viewHeap = GFxGetShortFilename(heapName);
-    Scaleform_String_ctor(&v11, str_141a2e280, viewHeap, str_141b588fc);
+    Scaleform_String_ctor(&v11, str_MovieView, viewHeap, str_141b588fc);
     GFxMovieDefImpl* p = self;
     void* v8 = ((void* (*)(GFxMovieDefImpl*, unsigned long long, long long, bool))(*(const GFxMovieDefImpl_vtbl**)self)->vf16)(self, (v11 & 0xFFFFFFFFFFFFFFFCULL) + 0xC, (long long)movieDefMemoryParams, (p->pBindData->LoadFlags & 0x10000000) != 0);
     void* v9 = ((void* (*)(GFxMovieDefImpl*, void*, unsigned char))(*(const GFxMovieDefImpl_vtbl**)self)->vf17)(self, v8, initFirstFrame);

@@ -2,6 +2,7 @@
 // sub_1410eedf0: populates Havok array buffers from a1, builds structure via sub_1410f0290, and frees temporary hkArrays.
 #include <intrin.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1410eedf0_off_1420BCE08: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -33,7 +34,7 @@ extern "C" char* hkpConvexVerticesShape_GetPlaneEquationsAddress(void* a);  // 1
 extern "C" void hkInplaceArray_8_byte_item_128_ctor(void* a1);  // 141117bc0
 extern "C" void hkGeomConvexHullBuilder_generateConvexHull(__m128* a1, int a2, char* a3, ArrData* a4, int a5);  // 141118490
 extern "C" __int64 sub_1410f0290(ArrData* a1, char* a2, ArrData* a3, void* a4);
-extern "C" void* off_1420BCE08;
+extern "C" void* DAT_1420bce08;
 
 struct Opaque_1410eedf0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" __int64 sub_1410eedf0(Opaque_1410eedf0_a1* a1) {
@@ -59,8 +60,8 @@ extern "C" __int64 sub_1410eedf0(Opaque_1410eedf0_a1* a1) {
     int cap3 = box.capAndFlags;
     box.size = 0;
     if (cap3 >= 0) {
-        (*(void (**)(void*, void*, unsigned int))((Struct_1410eedf0_off_1420BCE08*)off_1420BCE08)->unk20)(
-            &off_1420BCE08, box.data, (cap3 & 0x3FFFFFFF) << 3);
+        (*(void (**)(void*, void*, unsigned int))((Struct_1410eedf0_off_1420BCE08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+            &hkContainerHeapAllocator_s_alloc, box.data, (cap3 & 0x3FFFFFFF) << 3);
     }
     box.data = nullptr;
     box.capAndFlags = 0x80000000;
@@ -68,8 +69,8 @@ extern "C" __int64 sub_1410eedf0(Opaque_1410eedf0_a1* a1) {
     int cap1 = arr1.capAndFlags;
     arr1.size = 0;
     if (cap1 >= 0) {
-        (*(void (**)(void*, void*, unsigned int))((Struct_1410eedf0_off_1420BCE08*)off_1420BCE08)->unk20)(
-            &off_1420BCE08, arr1.data, (cap1 & 0x3FFFFFFF) << 4);
+        (*(void (**)(void*, void*, unsigned int))((Struct_1410eedf0_off_1420BCE08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+            &hkContainerHeapAllocator_s_alloc, arr1.data, (cap1 & 0x3FFFFFFF) << 4);
     }
     arr1.data = nullptr;
     arr1.capAndFlags = 0x80000000;
@@ -77,8 +78,8 @@ extern "C" __int64 sub_1410eedf0(Opaque_1410eedf0_a1* a1) {
     int cap2 = arr2.capAndFlags;
     arr2.size = 0;
     if (cap2 >= 0) {
-        (*(void (**)(void*, void*, unsigned int))((Struct_1410eedf0_off_1420BCE08*)off_1420BCE08)->unk20)(
-            &off_1420BCE08, arr2.data, (cap2 & 0x3FFFFFFF) << 4);
+        (*(void (**)(void*, void*, unsigned int))((Struct_1410eedf0_off_1420BCE08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+            &hkContainerHeapAllocator_s_alloc, arr2.data, (cap2 & 0x3FFFFFFF) << 4);
     }
 
     return v3;

@@ -131,7 +131,7 @@ extern "C" void sub_1405b3bc0(SrcObj* a1, bool a2) {
         GFxValue_ObjectInterface_SetMember(
             a1->self,
             a1->slot2,
-            DAT_1418f4968,
+            str_installQueued,
             &installVal,
             (a1->flags & 0x8F) == 8);
 
@@ -140,7 +140,7 @@ extern "C" void sub_1405b3bc0(SrcObj* a1, bool a2) {
             GFxValue_ObjectInterface_SetMember(
                 a1->self,
                 a1->slot2,
-                DAT_1418f4958,
+                str_uninstallQueued,
                 &uninstallVal,
                 (a1->flags & 0x8F) == 8);
         }
@@ -149,7 +149,7 @@ extern "C" void sub_1405b3bc0(SrcObj* a1, bool a2) {
             g_ModManagerMenu_Call_pGFxVal,
             g_ModManagerMenu_Call_ptr,
             0,
-            DAT_1418eef00,
+            str_onDataObjectChange,
             (char*)a1,
             1,
             (g_ModManagerMenu_Call_int_2 & 0x8F) == 8);

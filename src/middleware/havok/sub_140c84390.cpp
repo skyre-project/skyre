@@ -86,7 +86,7 @@ extern "C" void* sub_140c84390(hkpCapsuleCapsuleAgent* a1, __m128** a2, __m128**
     Struct_140c84390_Value* Value = (Struct_140c84390_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c84390_v9* v9 = (Struct_140c84390_v9*)Value->unk08;
     if ((unsigned long long)v9 < Value->unk18) {
-        v9->unk00 = DAT_141a1a5e0;
+        v9->unk00 = str_TtCapsCaps;
         unsigned long long v10 = __rdtsc();
         v9->unk08 = v10;
         Value->unk08 = (unsigned long long)&v9->unk10;

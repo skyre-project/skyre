@@ -43,8 +43,8 @@ extern "C" Struct_140afc150* sub_140afc150(Opaque_140afc150_a1* self, Opaque_140
     if (v9) {
         crt_memset(v9, 0, 0x78);
         attachment->unk10 = 0x1FFFF;
-        attachment->unk08 = DAT_1419dd4b8;
-        attachment->unk38 = DAT_1419dd4b8;
+        attachment->unk08 = hkbHandle_vftable;
+        attachment->unk38 = hkbHandle_vftable;
         attachment->unk40 = 0x1FFFF;
         attachment->unk30 = 0xFFFF;
         attachment->unk18 = 0;

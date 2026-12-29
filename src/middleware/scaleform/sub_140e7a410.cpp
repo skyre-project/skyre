@@ -102,7 +102,7 @@ extern "C" void sub_140e7a410(GFxMorphCharacterDef* a1, GFxLoadProcess* a2, int 
     unsigned char type = ReadU8(s);
     *(unsigned char*)a4 = type;
     *(unsigned char*)dst2 = type;
-    GFxLogBase_LogParse_634c0(s, str_141a3ff98, (unsigned int)*(unsigned char*)a4);
+    GFxLogBase_LogParse_634c0(s, str_morphFillStyleType0x, (unsigned int)*(unsigned char*)a4);
 
     unsigned char t = *(unsigned char*)a4;
     if (t == 0) {
@@ -111,8 +111,8 @@ extern "C" void sub_140e7a410(GFxMorphCharacterDef* a1, GFxLoadProcess* a2, int 
         GFxStream_ReadRgba(s, (char*)&c2);
         *(unsigned int*)&a4->RawColor = (unsigned int)(uintptr_t)a5;
         *(unsigned int*)&*(long long*)&dst2->RawColor = c2;
-        GFxLogBase_LogParse_634c0(s, str_141a3ffb8);
-        GFxLogBase_LogParse_634c0(s, str_141a3ffd8);
+        GFxLogBase_LogParse_634c0(s, str_morphFillStyleBeginColor);
+        GFxLogBase_LogParse_634c0(s, str_morphFillStyleEndColor);
         return;
     }
 
@@ -150,7 +150,7 @@ extern "C" void sub_140e7a410(GFxMorphCharacterDef* a1, GFxLoadProcess* a2, int 
                     --n;
                 } while (n);
             }
-            GFxLogBase_LogParse_634c0(s, str_141a3fff8, count);
+            GFxLogBase_LogParse_634c0(s, str_morphFsrNumGradients, count);
             if (*(unsigned char*)a4 == 0x13) {
                 short f1 = ReadS16(s);
                 ((GFxGradientData*)a4->RawColor)->FocalRatio = (float)f1 * 0.00390625f;
@@ -163,7 +163,7 @@ extern "C" void sub_140e7a410(GFxMorphCharacterDef* a1, GFxLoadProcess* a2, int 
         }
     } else if ((t & 0x40) != 0) {
         unsigned int bmpId = ReadU16(s);
-        GFxLogBase_LogParse_634c0(s, str_141a40018, bmpId);
+        GFxLogBase_LogParse_634c0(s, str_morphFsrBitmapChar, bmpId);
         *(unsigned int*)&a5 = bmpId;
         GFxMovieDataDef_LoadTaskData_GetResourceHandle((char*)(void*)a2->pLoadData, (char*)&a4->pImage, (unsigned int*)&a5);
         GFxResourcePtr_GFxImageResource_assign_03b30(&(*(unsigned char(*)[16])(&dst2->pImage)), &a4->pImage);

@@ -42,7 +42,7 @@ extern "C" void* sub_140c8cd40(void* bodyA, void* bodyB, void* input, void* mgr)
         if (r == 0) {
             char* o = NewAgent(0xA0);
             hkpConvexListAgent_ctor(o, (long long*)bodyB, (long long*)bodyA, (long long*)input, mgr);
-            *(void**)o = DAT_141a1ae20;
+            *(void**)o = hkpSymmetricAgent_hkpConvexListAgent_vftable;
             return o;
         }
         if (r == 1) {
@@ -59,14 +59,14 @@ extern "C" void* sub_140c8cd40(void* bodyA, void* bodyB, void* input, void* mgr)
         if (r == 1) {
             char* o = NewAgent(0x68);
             hkpShapeCollectionAgent_ctor(o, bodyB, bodyA, input, mgr);
-            *(void**)o = DAT_141a1a088;
+            *(void**)o = hkpSymmetricAgent_hkpShapeCollectionAgent_vftable;
             return o;
         }
         if (r != 2)
             return 0;
         char* o = NewAgent(0x90);
         hkpGskfAgent_ctor(o, bodyA, bodyB, mgr);
-        *(void**)o = DAT_141a19958;
+        *(void**)o = hkpPredGskfAgent_vftable;
         return o;
     } else {
         char* o = NewAgent(0x68);

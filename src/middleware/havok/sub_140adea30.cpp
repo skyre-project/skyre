@@ -16,8 +16,8 @@ extern "C" void** sub_140adea30(hkbHandIkControlsModifier* a) {
         *(void**)a = hkbNode_vftable;
         hkStringPtr_ctor_a77c0((char*)&a->name);
         a->id = 0xFFFF;
-        *(void**)a = DAT_1419e0b58;
-        return (void**)DAT_1419e0b58;
+        *(void**)a = hkbHandIkControlsModifier_vftable;
+        return (void**)hkbHandIkControlsModifier_vftable;
     }
     return 0;
 }

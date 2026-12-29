@@ -95,7 +95,7 @@ extern "C" void std_vector_dtor_67470(void* list);  // 141367470
 extern "C" const char DAT_141af7e30[];  // "/ugcmods/v2/bundle"
 extern "C" const char DAT_141aed650[];  // "content_ids"
 extern "C" const char DAT_141af8240[];  // "author_displayname"
-extern "C" const char DAT_141aed630[];  // "author_buid"
+extern "C" const char str_141aed630[];  // "author_buid"
 extern "C" const char DAT_141ae0c78[];  // "categories"
 extern "C" const char DAT_141af60f0[];  // "status"
 extern "C" const char DAT_141af81d8[];  // "review_revision"
@@ -150,7 +150,7 @@ __forceinline T* Begin(Struct_141367a70_array<T, N>& a) {
 
 extern "C" Opaque_141367a70_address* sub_141367a70(Opaque_141367a70_address* self /* src: GUESS (high) */,
                                                    Struct_141367a70_query* query /* src: GUESS (high) */) {
-    bnet_Construct_bnet_Url_AppendSearchParams_d1ff0(self, DAT_141af7e30, query);
+    bnet_Construct_bnet_Url_AppendSearchParams_d1ff0(self, str_ugcmodsV2Bundle, query);
 
     if (query->contentIds.count) {
         Struct_141367a70_list list;
@@ -160,7 +160,7 @@ extern "C" Opaque_141367a70_address* sub_141367a70(Opaque_141367a70_address* sel
         for (const char** it = begin; it < end; ++it)
             ListWriter_AddItem_063b0(&list, *it, false);
         ListWriter_EndList(&list);
-        bnet_Url_AppendQuery(self, DAT_141aed650, &list);
+        bnet_Url_AppendQuery(self, str_contentIds, &list);
         FreeMemory(list.text);
     }
 
@@ -168,7 +168,7 @@ extern "C" Opaque_141367a70_address* sub_141367a70(Opaque_141367a70_address* sel
         Struct_141367a70_string<64> name;
         ClearString(name);
         FixedString_Append_70a00(&name, SourceText(query->authorDisplayName), query->authorDisplayName.length);
-        bnet_Url_AppendParameter(self, DAT_141af8240, CStr(name));
+        bnet_Url_AppendParameter(self, str_authorDisplayname, CStr(name));
         FreeMemory(name.data);
     }
 
@@ -176,7 +176,7 @@ extern "C" Opaque_141367a70_address* sub_141367a70(Opaque_141367a70_address* sel
         Struct_141367a70_string<40> buid;
         ClearString(buid);
         FixedString_39_Append(&buid, SourceText(query->authorBuid), query->authorBuid.length);
-        bnet_Url_AppendParameter(self, DAT_141aed630, CStr(buid));
+        bnet_Url_AppendParameter(self, str_AuthorBuid, CStr(buid));
         FreeMemory(buid.data);
     }
 
@@ -188,7 +188,7 @@ extern "C" Opaque_141367a70_address* sub_141367a70(Opaque_141367a70_address* sel
         for (Struct_141367a70_category* it = begin; it != end; ++it)
             bnet_Url_AppendListItem(&list, it->unk10, kInt8_0_copy11[0]);
         ListWriter_EndList(&list);
-        bnet_Url_AppendQuery(self, DAT_141ae0c78, &list);
+        bnet_Url_AppendQuery(self, str_categories, &list);
         FreeMemory(list.text);
     }
 
@@ -200,12 +200,12 @@ extern "C" Opaque_141367a70_address* sub_141367a70(Opaque_141367a70_address* sel
         for (long long* it = begin; it < end; ++it)
             bnet_Url_AppendListItem(&list, EPublishedFileStatus_ToString(*it), kInt8_0_copy11[0]);
         ListWriter_EndList(&list);
-        bnet_Url_AppendQuery(self, DAT_141af60f0, &list);
+        bnet_Url_AppendQuery(self, str_status, &list);
         std_vector_dtor_67470(&list);
     }
 
     if (query->hasReviewRevision)
-        bnet_Url_AppendParameter(self, DAT_141af81d8, query->reviewRevision ? str_true : str_false);
+        bnet_Url_AppendParameter(self, str_reviewRevision, query->reviewRevision ? str_true : str_false);
 
     return self;
 }

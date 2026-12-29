@@ -6,6 +6,6 @@ extern "C" char DAT_141ae1890[];
 
 extern "C" void** sub_1412d1470() {
     void** result = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
-    *result = DAT_141ae1890;
+    *result = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_std_void_t_bn_24;
     return result;
 }

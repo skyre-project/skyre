@@ -12,7 +12,7 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 extern "C" hkpBvTreeAgent* sub_140c80a70(hkpBvTreeAgent* a1, char a2) {
-    *(void**)a1 = DAT_141a19d08;
+    *(void**)a1 = hkpBvTreeAgent_vftable;
     int v4 = a1->collisionPartners.capacityAndFlags;
     a1->collisionPartners.size = 0;
     if (v4 >= 0) {

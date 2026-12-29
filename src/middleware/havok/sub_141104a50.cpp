@@ -1,6 +1,7 @@
 // name: hkbServerDebugDisplay_SendSetQuadVariable  // src: GUESS (confidence: medium) (builds an hkbSetWordVariableCommand with a four-part value for one character and sends it)
 // hkbSetWordVariableCommand-style record build + dispatch to sub_141123fe0 (sub_141104a50)
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141104a50_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -30,7 +31,7 @@ struct Cmd {
 
 extern "C" void sub_141104a50(Struct_141104a50_a1* display /* src: GUESS (medium) */, char* a2, int variableId /* src: GUESS (medium) */, __m128i* quadPtr /* src: GUESS (medium) */, char variableType /* src: GUESS (medium) */) {
     Cmd c;
-    c.vt = DAT_141a958f0;
+    c.vt = hkbSetWordVariableCommand_vftable;
     c.val = *quadPtr;
     c.a2 = a2;
     c.flag = 0x1FFFF;

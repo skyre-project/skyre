@@ -10,7 +10,7 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" char DAT_1419e6638[];
 
 extern "C" void* sub_140b34180(hkResourceMap* a1, char a2) {
-    *(void**)a1 = DAT_1419e6638;
+    *(void**)a1 = hkResourceMap_vftable;
     if (a2 & 1) {
         if (!(a2 & 4)) {
             hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

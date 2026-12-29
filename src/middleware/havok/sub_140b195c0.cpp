@@ -32,8 +32,8 @@ struct Opaque_140b195c0_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" char sub_140b195c0(hkbTwistModifier* self, Opaque_140b195c0_a2* character) {
     hkbTwistModifier* p = self;
     void* variableBindingSet = p->variableBindingSet;
-    bool startBoneOk = (short)p->startBoneIndex >= 0 || (variableBindingSet && hkbVariableBindingSet_findBindingByMemberPath(variableBindingSet, DAT_1419d7a88));
-    bool endBoneOk = (short)p->endBoneIndex >= 0 || (variableBindingSet && hkbVariableBindingSet_findBindingByMemberPath(variableBindingSet, DAT_1419d7b80));
+    bool startBoneOk = (short)p->startBoneIndex >= 0 || (variableBindingSet && hkbVariableBindingSet_findBindingByMemberPath(variableBindingSet, str_startBoneIndex));
+    bool endBoneOk = (short)p->endBoneIndex >= 0 || (variableBindingSet && hkbVariableBindingSet_findBindingByMemberPath(variableBindingSet, str_endBoneIndex));
     if (startBoneOk && endBoneOk) {
         __m128 d = _mm_sub_ps(*(__m128*)&(*(unsigned char(*)[20])(&p->axisOfRotation)), *(__m128*)kVec4_Zero_copy2);
         if ((_mm_movemask_ps(
@@ -41,9 +41,9 @@ extern "C" char sub_140b195c0(hkbTwistModifier* self, Opaque_140b195c0_a2* chara
                               *(__m128*)kVec4_0p001)) &
              7) != 7)
             return 1;
-        hkStringPtr_ctor_a77f0(character, DAT_1419e4e40);
+        hkStringPtr_ctor_a77f0(character, str_TheAxisOfRotationCannotBeZero);
     } else {
-        hkStringPtr_ctor_a77f0(character, DAT_1419e4e08);
+        hkStringPtr_ctor_a77f0(character, str_YouMustSpecifyTheStartAndEndBoneIndices);
     }
     return 0;
 }

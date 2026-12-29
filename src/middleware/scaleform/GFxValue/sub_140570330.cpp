@@ -3,6 +3,7 @@
 #include "types/Struct_14056ffd0.h"
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
@@ -25,7 +26,7 @@ extern "C" long long sub_140570330(Struct_14056ffd0* a1, char* a2) {
             rec.flags = 4;
             rec.d = a2;
             GFxValue_ObjectInterface_Invoke((void**)a1->unk68, (char*)a1->unk78, 0,
-                                            str_1418eec90, (char*)&rec, 1,
+                                            str_ShowSpinner, (char*)&rec, 1,
                                             (a1->unk70 & 0x8f) == 8);
             unsigned res = rec.flags >> 6;
             if (rec.flags & 0x40) {

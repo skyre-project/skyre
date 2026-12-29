@@ -135,7 +135,7 @@ extern "C" unsigned int sub_1411274f0(hkJobQueue* a1, Struct_1411274f0_a2* a2) {
     Struct_1411274f0_tls* tls = (Struct_1411274f0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1411274f0_cur* cur = (Struct_1411274f0_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = str_141a98908;
+        cur->unk00 = str_TtCpuKdTreeBuildCoord;
         cur->unk08 = __rdtsc();
         tls->unk08 = (uint64_t)&cur->unk10;
     }

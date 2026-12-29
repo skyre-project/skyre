@@ -110,7 +110,7 @@ extern "C" void sub_140ad9980(Struct_140ad9980* a1, float a2) {
         MonitorStream* mon = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140ad9980_cur* cur = (Struct_140ad9980_cur*)mon->cur;
         if ((char*)cur < mon->capacityEnd) {
-            cur->unk00 = str_1419c10d0;
+            cur->unk00 = str_TtstepSt;
             unsigned __int64 tsc = __rdtsc();
             cur->unk08 = tsc;
             mon->cur = (char*)&cur->unk10;
@@ -161,7 +161,7 @@ extern "C" void sub_140ad9980(Struct_140ad9980* a1, float a2) {
     MonitorStream* mon2 = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140ad9980_cur2* cur2 = (Struct_140ad9980_cur2*)mon2->cur;
     if ((char*)cur2 < mon2->capacityEnd) {
-        cur2->unk00 = str_1419c10e0;
+        cur2->unk00 = str_TtpostGenCb;
         unsigned __int64 tsc = __rdtsc();
         cur2->unk08 = tsc;
         mon2->cur = (char*)&cur2->unk10;

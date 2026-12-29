@@ -25,7 +25,7 @@ extern "C" hkbPoweredRagdollControlsModifier* sub_140b169f0(hkbPoweredRagdollCon
     hkbNode_ctor((void**)self, (char*)mod);
     *(void* volatile*)self = hkbModifier_vftable;
     *(char*)&self->enable = mod->enable;
-    *(void**)self = DAT_1419e17e8;
+    *(void**)self = hkbPoweredRagdollControlsModifier_vftable;
     _mm_storeu_si128((__m128i*)&self->controlData, _mm_load_si128((__m128i*)&mod->controlData));
     _mm_storeu_si128((__m128i*)&self->controlData.constantRecoveryVelocity, _mm_load_si128((__m128i*)&mod->controlData.constantRecoveryVelocity));
     self->bones = nullptr;

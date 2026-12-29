@@ -21,14 +21,14 @@ extern "C" void png_warning_a16f0(void* log, const char* msg);  // 1411a16f0
 extern "C" void sub_1411a2e30(void* p1, Struct_1411a3740* p2, int g) {
     if (p1 == 0 || p2 == 0) return;
     if (g > 0x7fffffff) {
-        png_warning_a16f0(p1, DAT_141ab8fb0);
+        png_warning_a16f0(p1, str_LimitingGammaTo2147483);
         g = 0x7fffffff;
     } else if (g < 0) {
-        png_warning_a16f0(p1, DAT_141ab8fe0);
+        png_warning_a16f0(p1, str_SettingNegativeGammaToZero);
         g = 0;
     }
     p2->unk08 |= 1;
     p2->unk140 = g;
     ((Struct_1411a2e30_p2*)p2)->unk2C = (double)g / kDouble_100000;
-    if (g == 0) png_warning_a16f0(p1, DAT_141ab8fd0);
+    if (g == 0) png_warning_a16f0(p1, str_SettingGamma0);
 }

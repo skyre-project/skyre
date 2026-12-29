@@ -9,7 +9,7 @@ extern "C" void* DAT_1420b49a0;
 #include "static_temp_effect_factory.h"
 
 extern "C" void sub_141791f70() {
-    StaticTempEffectFactory<8>* factory = (StaticTempEffectFactory<8>*)&DAT_1420b49a0;
+    StaticTempEffectFactory<8>* factory = (StaticTempEffectFactory<8>*)&g_ConcreteTempEffectFactory_ReferenceEffect_8;
     factory->vtbl = ConcreteTempEffectFactory_ReferenceEffect_8_vftable;
     factory->~StaticTempEffectFactory();
 }

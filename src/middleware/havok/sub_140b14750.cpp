@@ -23,7 +23,7 @@ extern "C" void* sub_140b14750(hkbMoveCharacterModifier* a1, Struct_140b14750_th
     hkbNode_ctor((void**)a1, (char*)that);
     (*(void**)a1) = hkbModifier_vftable;
     *(char*)&a1->enable = that->unk48;
-    (*(void**)a1) = DAT_1419e1158;
+    (*(void**)a1) = hkbMoveCharacterModifier_vftable;
     (*(__m128*)(unsigned char*)&a1->offsetPerSecondMS) = *(__m128*)&that->unk50;
     *(int*)&a1->timeSinceLastModify = 0;
     return a1;

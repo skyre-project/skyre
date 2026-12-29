@@ -14,7 +14,7 @@ extern "C" void* sub_140b1dcb0() {
     hkMemoryAllocator* alloc = value->heap;
     void* result = alloc->blockAlloc(0x68);
     hkbStateMachineInternalState* r = (hkbStateMachineInternalState*)result;
-    (*(void**)r) = DAT_1419e2d28;
+    (*(void**)r) = hkbStateMachineInternalState_vftable;
     *(unsigned int*)&r->memSizeAndFlags = 0x1FFFF;
     r->activeTransitions.data = 0;
     r->activeTransitions.size = 0;

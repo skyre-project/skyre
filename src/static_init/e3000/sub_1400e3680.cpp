@@ -8,7 +8,7 @@ extern "C" char str_141a15a10[];
 
 // Forwards a fixed hkxVertexVectorDataChannel registration to sub_140ab1660.
 extern "C" long long sub_1400e3680(void) {
-    return hkClass_ctor(DAT_1432729f0, (const char*)str_141a15a10, hkReferencedObjectClass, 0x20,
+    return hkClass_ctor(DAT_1432729f0, (const char*)str_hkxVertexVectorDataChannel, hkReferencedObjectClass, 0x20,
                          (void*)0, 0u, (void*)0, 0u, (void*)off_141a13f08, 1u,
                          (void*)0, (void*)0, 0u, 1u);
 }

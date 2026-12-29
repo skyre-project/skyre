@@ -28,7 +28,7 @@ extern "C" unsigned int sub_1405b3ff0(Struct_140571400* a1, char a2) {
     v.a = 0;
     v.flags = 0;
     bool flag = (a1->unk08 & 0x8f) == 8;
-    GFxValue_ObjectInterface_GetMember(a1->unk00, (VObj*)a1->unk10, DAT_1418eee68, (char*)&v, flag);
+    GFxValue_ObjectInterface_GetMember(a1->unk00, (VObj*)a1->unk10, str_filename, (char*)&v, flag);
     Opaque_1405b3ff0_s* s = (Opaque_1405b3ff0_s*)((v.flags & 0x40) ? *(const char**)v.p : (const char*)v.p);
     Opaque_1405b3ff0_r* r = (Opaque_1405b3ff0_r*)(TESDataHandler_GetListFile(g_pTESDataHandler, (char*)s));
     if (r)

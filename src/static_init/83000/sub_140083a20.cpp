@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: `dynamic initializer for 'kProcedureKeepAnEyeOnParamTypes''  // src: LE_MAP (??__EkProcedureKeepAnEyeOnParamTypes@@YAXXZ, matched by unique string "ObservationArea")
 // sub_140083a20: compiler-generated static-initializer (package-data definition table), VA 0x140083a20, 195 bytes.
 // Fills definition-table slots; the type-check singletons are thread-safe function-local statics of
@@ -35,9 +36,9 @@ extern "C" void sub_140083a20()
 {
     DAT_1420b1788 = GetTypeCheck<IAITarget, BGSPackageDataRef>();
     DAT_1420b1790 = false;
-    DAT_1420b1798 = (void*)str_1418cd548;
+    DAT_1420b1798 = (void*)str_ObservationArea;
     DAT_1420b17a0 = sub_1404732d0();
-    DAT_1420b17b0 = (void*)str_1418cd558;
+    DAT_1420b17b0 = (void*)str_EndPursuitArea;
     DAT_1420b17a8 = true;
     DAT_1420b17b8 = sub_1404732d0();
     DAT_1420b17c0 = false;

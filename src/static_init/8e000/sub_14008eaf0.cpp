@@ -26,5 +26,5 @@ extern "C" void sub_14008eaf0(void)
     if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008eaf0_DAT_1432041b8_el*)DAT_1432041b8)[(unsigned long long)idx].unk00, 0, "Transmitting Actor", str_R1);
     { AllocFunctor f(&DAT_1432041b8); idx = BSTArrayBase_AddUninitialized(DAT_1432041c8, &f, DAT_1432041c0, 0x18); }
     if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008eaf0_DAT_1432041b8_el*)DAT_1432041b8)[(unsigned long long)idx].unk00, 1, "Infection", str_F1);
-    BGSInfectionEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), "Player Infected", DAT_1418e64f4, &DAT_1432041b8, 0);
+    BGSInfectionEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), "Player Infected", str_INFC, &DAT_1432041b8, 0);
 }

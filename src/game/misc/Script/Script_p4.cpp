@@ -498,7 +498,7 @@ extern "C" unsigned long long ActorValueList_GetActorValueEditorName(char* a);  
 extern "C" char ActorValueOwner_GetValueByIndex(long long a1, unsigned int a2, float* a3);  // 1404435b0
 extern "C" void sub_140675bd0(char* a);
 extern "C" float Actor_GetActorValueModifier(char* self, int idx, int kind);  // 1406c5440
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" char* DAT_14219dec8;
 extern "C" char* DAT_1431df300;
 namespace {
@@ -1860,7 +1860,7 @@ bool Script::GetActorValueInfoFunction(SCRIPT_PARAMETER* apParameters /* name sr
 
             log = (ConsoleLog*)g_pConsoleLog;
             bool isAuto = CallIsAutoCalc((char*)actor);  // src: GUESS (high) (auto-calculated flag)
-            const char* emptyStr = str_141b58020;  // src: GUESS (medium) (empty string literal)
+            const char* emptyStr = str_Empty_19;  // src: GUESS (medium) (empty string literal)
             const char* autoStr = isAuto ? "(auto-calculated)" : emptyStr;  // src: GUESS (high)
             ((float (*)(void* a, void* b, ...))ConsoleLog_PrintLine)(log, "......Reference Base Value: %.2f %s", (double)refBase, autoStr);
 

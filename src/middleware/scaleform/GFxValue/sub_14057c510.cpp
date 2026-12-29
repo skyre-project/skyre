@@ -55,7 +55,7 @@ extern "C" long long sub_14057c510(long long a1, unsigned int a2) {
         g_BNetAccountMenu_OnLoginAnswer_flag_3[0] = 0;
         BSTArrayRecord0x40_Clear(g_StaticInit_ScopedSetup_BSTArrayHeapAllocator, 1);
         void* v8[9];
-        v8[0] = DAT_1418efa90;
+        v8[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSPlatform_BSLegalDocument_BST;
         v8[1] = (void*)BNetAccountMenu_OnLegalDocuments;
         v8[7] = v8;
         long long result = BSPlatform_BSBethesdaPlatform_ListUnacceptedLegalDocuments(g_pBSPlatform_BSBethesdaPlatform, v8);

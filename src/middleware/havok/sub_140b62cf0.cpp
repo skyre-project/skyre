@@ -2,6 +2,7 @@
 // Constructs an hkpHingeConstraintData in place: sets vtable, inits sub-object at +0x20, writes default fields.
 #include <intrin.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140b62cf0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -45,7 +46,7 @@ extern "C" void hkpHingeConstraintData_Atoms_ctor(void* p);  // 140b63600
 
 extern "C" void* sub_140b62cf0(Struct_140b62cf0_a1* a1) {
     a1->unk08 = 0x1FFFF;
-    a1->unk00 = DAT_1419f2c78;
+    a1->unk00 = hkpHingeConstraintData_vftable;
     a1->unk10 = 0;
     hkpHingeConstraintData_Atoms_ctor(&a1->unk20);
     _mm_store_ps((float*)&a1->unk30, _mm_setzero_ps());

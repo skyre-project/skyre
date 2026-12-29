@@ -9,8 +9,8 @@ extern "C" char DAT_1418664b0[];
 extern "C" char DAT_141820b98[];
 
 extern "C" void** sub_140ba8760(hkpGunProjectile* a1) {
-    *(void**)a1 = DAT_1419fb3c8;
-    *(void**)&static_cast<hkpContactListener&>(*a1) = DAT_1419fb400;
+    *(void**)a1 = hkpGunProjectile_vftable;
+    *(void**)&static_cast<hkpContactListener&>(*a1) = hkpGunProjectile_vftable_10;
     hkpGunProjectile_destroyBody(a1);
     *(void**)&static_cast<hkpContactListener&>(*a1) = hkpContactListener_vftable;
     *(void**)a1 = hkBaseObject_vftable;

@@ -12,7 +12,7 @@ extern "C" hkbBlendingTransitionEffectInternalState* sub_140b1c490() {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* alloc = tls->heap;
     hkbBlendingTransitionEffectInternalState* r = (hkbBlendingTransitionEffectInternalState*)alloc->blockAlloc(0x30);
-    *(void**)r = DAT_1419e2f20;
+    *(void**)r = hkbBlendingTransitionEffectInternalState_vftable;
     *(unsigned int*)&r->memSizeAndFlags = 0x1FFFF;
     r->characterPoseAtBeginningOfTransition.data = 0;
     r->characterPoseAtBeginningOfTransition.size = 0;

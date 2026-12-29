@@ -35,7 +35,7 @@ struct Obj {
 };
 }  // namespace
 
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
@@ -148,7 +148,7 @@ extern "C" void sub_140d42010(Struct_140d3ddb0* movieRoot /* src: GUESS (medium)
         strVal = str1;
     } else {
         GFxSprite* sprite = (GFxSprite*)movieRoot->unk58;
-        endPtr = str_141b58020;
+        endPtr = str_Empty_19;
         unsigned ver = (unsigned)(uintptr_t)GFxCharacter_GetVersion(sprite);
         frameIdx = GFxMovieRoot_ParseLevelName((char*)path, &endPtr, ver > 6);
         if (*endPtr != 0 || frameIdx == -1)

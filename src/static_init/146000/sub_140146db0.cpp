@@ -2,6 +2,7 @@
 // BGSDualCastData::ctor (sub_140146db0): base ctor, vtable store, zero fields, flag byte 0x81, returns this.
 #include "types/TESBoundObject.h"
 #include "types/BGSDualCastData.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140146db0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -20,7 +21,7 @@ extern "C" char DAT_1417dfd20[];
 
 extern "C" char* sub_140146db0(BGSDualCastData* self) {
   self->Construct();
-  *(void**)self = (void*)DAT_1417dfd20;
+  *(void**)self = (void*)BGSDualCastData_vftable;
   *(unsigned long long*)&self->data = 0;
   ((Struct_140146db0_self*)self)->unk38 = 0;
   ((Struct_140146db0_self*)self)->unk40 = 0;

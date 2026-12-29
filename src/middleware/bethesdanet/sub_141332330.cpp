@@ -49,9 +49,9 @@ extern "C" void** sub_141332330(void** self, char** functionPtr /* src: GUESS (m
     if (a4 < 0x18) {
         if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 0)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)g_BSPlatform_BNet_FillContentInfo_index) <= 0)
-                bnet_Logger_Log_bnet_BdkMemoryLogT(0, DAT_141acd8d0, 0x18u);
+                bnet_Logger_Log_bnet_BdkMemoryLogT(0, str_bnetStdFunctionalAllocation, 0x18u);
             if (bnet_Logger_GoesToReport(0, g_BSPlatform_BNet_FillContentInfo_index))
-                bnet_ReportLog_bdk_memory(0, DAT_141acd8d0, 0x18u);
+                bnet_ReportLog_bdk_memory(0, str_bnetStdFunctionalAllocation, 0x18u);
         }
         curObject = (Struct_141332330_v4*)g_bnet_ModDetails_dtor_pItem(0x18);
         curObject->unk00 = bnet_ICopyableCallable_lambda_0a19a9583547489a643c1d25b09011dc_vftable;

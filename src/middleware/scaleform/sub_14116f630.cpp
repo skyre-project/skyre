@@ -167,7 +167,7 @@ extern "C" Struct_14116f630* sub_14116f630(Struct_14116f630* a1) {
         mapper = (char*)&DAT_14333bcb0;
         g_pBSScaleformAllocatorPaged = mapper;
         DAT_14333bcb0 = (u64)BSScaleformAllocatorPaged_vftable;
-        DAT_14333bcc0 = (u64)DAT_141a9ab08;
+        DAT_14333bcc0 = (u64)BSScaleformSysMemMapper_vftable;
         void* mem = heapAlloc(0x358);
         GSysAllocMemoryMap* r = 0;
         if (mem)
@@ -206,7 +206,7 @@ extern "C" Struct_14116f630* sub_14116f630(Struct_14116f630* a1) {
             z->unk00 = GRefCountImplCore_vftable;
             z->unk08 = 1;
             z->unk10 = 0x1e;
-            z->unk00 = DAT_141a9a9f0;
+            z->unk00 = GFxZlibSupport_vftable;
         } else {
             z = 0;
         }
@@ -248,8 +248,8 @@ extern "C" Struct_14116f630* sub_14116f630(Struct_14116f630* a1) {
         logger->unk00 = GRefCountImplCore_vftable;
         logger->unk08 = 1;
         logger->unk10 = 4;
-        logger->unk00 = DAT_141a9abc0;
-        logger->unk18 = DAT_141a9abd8;
+        logger->unk00 = DejaGFxLogger_vftable;
+        logger->unk18 = DejaGFxLogger_vftable_18;
     } else {
         logger = 0;
     }
@@ -281,7 +281,7 @@ extern "C" Struct_14116f630* sub_14116f630(Struct_14116f630* a1) {
         tr->unk08 = 1;
         tr->unk10 = 3;
         tr->unk18 = 0;
-        tr->unk00 = DAT_141a9aa10;
+        tr->unk00 = BSScaleformTranslator_vftable;
         *(u64*)((Struct_14116f630_tr_2*)tr)->unk2C = 0;
         tr->unk34 = 0;
         tr->unk38 = DAT_1420d3060;

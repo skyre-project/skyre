@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: Json::StyledWriter::~StyledWriter_140a7c810  // src: GUESS (confidence: medium) (sets the vtable 1419b5a58 and frees its strings)
 
 namespace {
@@ -17,7 +18,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 
 extern "C" void** sub_140a7c810(Struct_140a7c810_p* p) {
-    p->unk00 = DAT_1419b5a58;
+    p->unk00 = Json_FastWriter_vftable;
     unsigned long long cap = p->unk20;
     if (cap >= 0x10) {
         char* buf = p->unk08;
@@ -32,6 +33,6 @@ extern "C" void** sub_140a7c810(Struct_140a7c810_p* p) {
     p->unk18 = 0;
     p->unk20 = 0xf;
     *(unsigned char*)&p->unk08 = 0;
-    p->unk00 = DAT_1419b5a40;
-    return (void**)DAT_1419b5a40;
+    p->unk00 = Json_Writer_vftable;
+    return (void**)Json_Writer_vftable;
 }

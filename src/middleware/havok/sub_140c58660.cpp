@@ -32,19 +32,19 @@ extern "C" void hkpExtendedMeshShape_ShapesSubpart_ctor(void* p, int a2);  // 14
 
 extern "C" hkpExtendedMeshShape* sub_140c58660(hkpExtendedMeshShape* a1, int a2) {
     // hkpShape -> hkpShapeCollection -> hkpExtendedMeshShape vtable chain (each base ctor's stores are kept)
-    *(void**)a1 = DAT_141826e68;
+    *(void**)a1 = hkpShape_vftable;
     if (a2)
         a1->type = 0;
     _ReadWriteBarrier();
-    *(void**)a1 = DAT_1419eade8;
-    ((Struct_140c58660_a1*)a1)->unk20 = DAT_1419eae58;
+    *(void**)a1 = hkpShapeCollection_vftable;
+    ((Struct_140c58660_a1*)a1)->unk20 = hkpShapeCollection_vftable_20;
     if (a2) {
         a1->type = 7;
         a1->collectionType = 3;
     }
     _ReadWriteBarrier();
-    *(void**)a1 = DAT_141a16e90;
-    ((Struct_140c58660_a1*)a1)->unk20 = DAT_141a16f10;
+    *(void**)a1 = hkpExtendedMeshShape_vftable;
+    ((Struct_140c58660_a1*)a1)->unk20 = hkpExtendedMeshShape_vftable_20;
     if (!a2) {
         a1->type = 0xE;
         return a1;

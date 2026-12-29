@@ -76,19 +76,19 @@ extern "C" unsigned int sub_140e7f360(char* a);
 extern "C" void sub_140e7f3d0(char* a1, int a2, int a3, int a4);
 
 extern "C" float DAT_1417ed69c;
-extern "C" char str_1418c5708[];
+extern "C" char DAT_1418c5708[];
 extern "C" char vtbl_141a3e130[];
-extern "C" char str_141a3e208[];
-extern "C" char str_141a3e220[];
-extern "C" char str_141a3e238[];
-extern "C" char str_141a3e250[];
-extern "C" char str_141a3e258[];
-extern "C" char str_141a3e264[];
-extern "C" char str_141a3e270[];
-extern "C" char str_141a3e2b0[];
-extern "C" char str_141a3e2c8[];
-extern "C" char str_141a3e2f8[];
-extern "C" char str_141a3e378[];
+extern "C" char DAT_141a3e208[];
+extern "C" char DAT_141a3e220[];
+extern "C" char DAT_141a3e238[];
+extern "C" char DAT_141a3e250[];
+extern "C" char DAT_141a3e258[];
+extern "C" char DAT_141a3e264[];
+extern "C" char DAT_141a3e270[];
+extern "C" char DAT_141a3e2b0[];
+extern "C" char DAT_141a3e2c8[];
+extern "C" char DAT_141a3e2f8[];
+extern "C" char DAT_141a3e378[];
 extern "C" char str_141a3e410[];
 extern "C" float DAT_141b5bdc0;
 extern "C" float DAT_141b5be28;
@@ -139,7 +139,7 @@ extern "C" void sub_140e1c5b0(GFxFontDataCompactedSwf* a1, GFxLoadProcess* a2, i
     void* compactor[30];
     sub_140e7d120(compactor, &a1->unk28);
 
-    GFxLogBase_LogParse_634c0(stream, (*a3 == 0x30) ? (void*)str_141a3e208 : (void*)str_141a3e220);
+    GFxLogBase_LogParse_634c0(stream, (*a3 == 0x30) ? (void*)str_readingDefineFont2 : (void*)str_readingDefineFont3);
 
     unsigned int bLayout = GFxStream_ReadUInt(stream, 1);
     bool hasLayout = (bLayout != 0);
@@ -217,17 +217,17 @@ extern "C" void sub_140e1c5b0(GFxFontDataCompactedSwf* a1, GFxLoadProcess* a2, i
     a1->NumGlyphs = numGlyphs;
 
     if (GFxStream_IsVerboseParse((char*)stream)) {
-        const char* nameStr = (fontName & ~3ULL) ? ((GString__DataDesc*)(fontName & ~3ULL))->Data : str_1418c5708;
-        GFxLogBase_LogParse_634c0(stream, str_141a3e238, nameStr, (int)a1->NumGlyphs);
+        const char* nameStr = (fontName & ~3ULL) ? ((GString__DataDesc*)(fontName & ~3ULL))->Data : str_none;
+        GFxLogBase_LogParse_634c0(stream, str_NameGlyphs, nameStr, (int)a1->NumGlyphs);
 
         unsigned int f = a1->Flags;
-        const char* charSet = str_141a3e250;
+        const char* charSet = str_Unicode;
         if ((f & 0x300) == 0x200)
-            charSet = str_141a3e258;
+            charSet = str_ShiftJIS;
         else if ((f & 0x300) == 0x100)
-            charSet = str_141a3e264;
-        GFxLogBase_LogParse_634c0(stream, str_141a3e270, (int)hasLayout, charSet, (int)(f & 1), (int)((f >> 1) & 1));
-        GFxLogBase_LogParse_634c0(stream, str_141a3e2b0, (int)langCode);
+            charSet = str_ANSI;
+        GFxLogBase_LogParse_634c0(stream, str_HasLayoutCodePageItalicBold, (int)hasLayout, charSet, (int)(f & 1), (int)((f >> 1) & 1));
+        GFxLogBase_LogParse_634c0(stream, str_LangCode, (int)langCode);
     }
 
     int curPos = stream->unk4C;
@@ -471,7 +471,7 @@ extern "C" void sub_140e1c5b0(GFxFontDataCompactedSwf* a1, GFxLoadProcess* a2, i
 
     GFxLogBase_LogParse_634c0(
         stream,
-        str_141a3e410,
+        str_readingCodeTableAtOffset,
         stream->unk54 + (int)stream->unk4C - stream->unk50);
 
     {
@@ -559,7 +559,7 @@ extern "C" void sub_140e1c5b0(GFxFontDataCompactedSwf* a1, GFxLoadProcess* a2, i
         if (GFxStream_IsVerboseParse((char*)stream)) {
             GFxLogBase_LogParse_634c0(
                 stream,
-                str_141a3e2c8,
+                str_AscentDescentLeading,
                 (int)a1->Ascent,
                 (int)a1->Descent,
                 (int)a1->Leading);
@@ -599,7 +599,7 @@ extern "C" void sub_140e1c5b0(GFxFontDataCompactedSwf* a1, GFxLoadProcess* a2, i
         stream->unk4C = kp + 2;
 
         if (GFxStream_IsVerboseParse((char*)stream)) {
-            GFxLogBase_LogParse_634c0(stream, str_141a3e2f8, kernCount);
+            GFxLogBase_LogParse_634c0(stream, str_KerningCount, kernCount);
         }
 
         for (uint64_t k = kernCount; k; --k) {
@@ -654,7 +654,7 @@ extern "C" void sub_140e1c5b0(GFxFontDataCompactedSwf* a1, GFxLoadProcess* a2, i
             stream->unk4C = nextP + 2;
             int adj = (float)adjRaw * layoutScale;
             if (GFxStream_IsVerboseParse((char*)stream)) {
-                GFxLogBase_LogParse_634c0(stream, str_141a3e378, (int)code1, (int)code2, adj);
+                GFxLogBase_LogParse_634c0(stream, str_PairAdj, (int)code1, (int)code2, adj);
             }
             sub_140e7d780((__int64)compactor, code1, code2, (adj * nominalSize) / 1024);
         }

@@ -88,7 +88,7 @@ extern "C" char* sub_14127b3a0(Struct_14127b3a0_a1* a1, void* a2) {
         alignas(8) unsigned char f1_ff[0x40];  // frame_fix: retail frame object v6 (f1), class 25
         typedef FuncImpl f1_ff_t;
         f1_ff_t& f1 = *reinterpret_cast<f1_ff_t*>(f1_ff + 0x0);
-        f1.vt = DAT_141ad1a18;
+        f1.vt = std_Func_impl_no_alloc_lambda_0953dfb8f7118e3584490d219265f7c4_void_BSPlatform_BNetResult_std_shared_ptr_unsig;
         f1.cap = (char*)a1;
         *(void**)((char*)&f1 + 0x38) = &f1;  // frame_fix: std::function _Impl -> its own storage
         bnet_TitleStorage_Get((char*)a1, 0x20, 0, 0, &f1);
@@ -96,7 +96,7 @@ extern "C" char* sub_14127b3a0(Struct_14127b3a0_a1* a1, void* a2) {
             alignas(8) unsigned char f2_ff[0x40];  // frame_fix: retail frame object v6 (f2), class 25
             typedef FuncImpl f2_ff_t;
             f2_ff_t& f2 = *reinterpret_cast<f2_ff_t*>(f2_ff + 0x0);
-            f2.vt = DAT_141ad1a50;
+            f2.vt = std_Func_impl_no_alloc_lambda_3422424728f1eecb457ac27802457a3c_void_BSPlatform_BNetResult_std_shared_ptr_unsig;
             f2.cap = (char*)a1;
             *(void**)((char*)&f2 + 0x38) = &f2;  // frame_fix: std::function _Impl -> its own storage
             bnet_TitleStorage_Get((char*)a1, 0xD, 0, 0, &f2);

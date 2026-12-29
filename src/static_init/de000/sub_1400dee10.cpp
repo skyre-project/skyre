@@ -18,8 +18,8 @@ extern "C" long long DAT_143270508;
 extern "C" void* sub_1400dee10(void) {
     Opaque_1400dee10_r* r = (Opaque_1400dee10_r*)(hkaBoneAttachment_getVtable());
     DAT_143270500 = r;
-    hkaBoneAttachmentTypeInfo = (void*)str_141a0c1c8;
-    DAT_1432704e8 = (void*)str_141a0c1e0;
+    hkaBoneAttachmentTypeInfo = (void*)str_hkaBoneAttachment;
+    DAT_1432704e8 = (void*)str_hkaBoneAttachment_2;
     DAT_1432704f0 = (void*)&hkaBoneAttachment_finishLoadedObject;
     DAT_1432704f8 = (void*)&sub_140bfb020;
     DAT_143270508 = 0x80;

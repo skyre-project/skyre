@@ -25,11 +25,11 @@ extern "C" int sub_1400f5970(void* a1)
             savedID = MovementMessagePathFailed_GetClassType_icrc;
         }
         unsigned v5 = savedID;
-        DAT_1433511d8 = (void*)DAT_141aca218;
+        DAT_1433511d8 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementMessagePathFailed_MovementMessage_BSTSmartPointerPathingFactoryM;
         void* factory = &DAT_1433511d8;
         char inserted;
         BSTScatterTable_Insert_a6be0((char*)BSTSingletonImplicit_QInstance_a6e20(a1) + 8, &v5, &factory, &inserted);
-        DAT_1433511d8 = (void*)DAT_141aca258;
+        DAT_1433511d8 = (void*)AutoRegisterPathing_MovementMessagePathFailed_BSTSmartPointerPathingFactoryManager_MovementMessage_64_vftable;
         return crt_atexit(sub_1417b79b0);
     } catch (...) {
         throw;

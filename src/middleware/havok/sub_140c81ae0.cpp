@@ -28,7 +28,7 @@ extern "C" void* sub_140c81ae0(void* a1, void* a2, void* a3, hkpSimpleConstraint
     Struct_140c81ae0_r* r = (Struct_140c81ae0_r*)alloc->blockAlloc(0x20);
     r->unk08 = 0x1ffff;
     r->unk10 = a4;
-    r->unk00 = DAT_141a1a2e8;
+    r->unk00 = hkpSphereSphereAgent_vftable;
     r->unk18 = 0xffff;
     return r;
 }

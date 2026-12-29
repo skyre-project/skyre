@@ -4,6 +4,7 @@
 #include "types/hkpMoppCode.h"
 #include "types/hkMoppBvTreeShapeBase.h"
 #include <intrin.h>
+#include "global_names.h"
 
 extern "C" char DAT_1419e9d48[];
 
@@ -12,7 +13,7 @@ extern "C" hkMoppBvTreeShapeBase* sub_140b41130(hkMoppBvTreeShapeBase* self, int
     self->userData = 0;
     self->type = v;
     self->bvTreeType = 0;
-    *(void**)self = DAT_1419e9d48;
+    *(void**)self = hkMoppBvTreeShapeBase_vftable;
     self->code = src;
     src->AddReference();
     _mm_store_ps((float*)&self->codeInfoCopy, _mm_load_ps((float*)&src->info));

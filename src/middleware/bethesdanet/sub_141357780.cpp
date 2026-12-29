@@ -94,16 +94,16 @@ extern "C" void* sub_141357780(char* self, Struct_141357780_sp* sp, Struct_14135
     unsigned long long buf[506];
     unsigned long long ck = *(unsigned long long*)security_cookie ^ (unsigned long long)&ck;
 
-    Struct_141357780_r14* r14 = (Struct_141357780_r14*)bnet_Url_ctor(buf, DAT_141af4988);
+    Struct_141357780_r14* r14 = (Struct_141357780_r14*)bnet_Url_ctor(buf, str_ugcmodsV2Content_3);
     bnet_Url_AppendPath(buf, p->unk00);
     if (((char*)p)[9]) {
         const char* v = str_false;
         if (((char*)p)[8])
             v = str_true;
-        bnet_Url_AppendParameter(buf, DAT_141af40f8, v);
+        bnet_Url_AppendParameter(buf, str_draft, v);
     }
     if (!bnet_IsNullOrEmpty(p->unk10))
-        bnet_Url_AppendParameter(buf, DAT_141aed590, p->unk10);
+        bnet_Url_AppendParameter(buf, str_product, p->unk10);
 
     void* data = r14->unk00;
     const void* name = (r14->unk10 == data) ? (const void*)&r14->unk20 : (const void*)data;

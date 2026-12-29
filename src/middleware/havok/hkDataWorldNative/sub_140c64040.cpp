@@ -17,7 +17,7 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 
 extern "C" void* sub_140c64040(hkDataWorldNative* self) {
     bool v7;
-    (*(void**)self) = DAT_141a18928;
+    (*(void**)self) = hkDataWorldNative_vftable;
     char* v2 = hkCachedHashMap_getIterator_b59a0((char*)&self->unk20);
     hkCachedHashMap_isValid((char*)&self->unk20, (char*)&v7, v2);
     while (v7) {

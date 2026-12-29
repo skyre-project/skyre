@@ -10,7 +10,7 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" void** sub_141106d30(void** a1, char a2) {
-    *a1 = DAT_141a97e28;
+    *a1 = hkRemoteObjectClientSideListener_vftable;
     if ((a2 & 1) != 0) {
         if ((a2 & 4) == 0) {
             hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

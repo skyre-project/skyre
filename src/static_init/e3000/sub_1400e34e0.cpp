@@ -10,7 +10,7 @@ extern "C" char str_141a15958[];
 extern "C" void* sub_1400e34e0() {
     return hkClass_ctor(
         (void*)DAT_1432728f0,
-        (const char*)str_141a15958,
+        (const char*)str_hkxVertexIntDataChannel,
         (void*)hkReferencedObjectClass,
         0x20,
         (void*)0,

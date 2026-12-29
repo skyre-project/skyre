@@ -34,7 +34,7 @@ extern "C" bool sub_141292b90(char* Source) {
     BSPlatform_BSBNETFile_marketplaceDownload_ctor(buf);
     ParseDelimitedRecord_95180(buf, Source);
     bool r = ((Struct_141292b90_buf*)buf)->unkA8 != 0;
-    *(void**)buf = DAT_141ad3dd0;
+    *(void**)buf = BSPlatform_BSBNETFile_marketplaceDownload_vftable;
     FreeBlockAndNull((void**)(buf + 0xa0));
     FreeBlockAndNull((void**)(buf + 0x90));
     FreeBlockAndNull((void**)(buf + 0x80));

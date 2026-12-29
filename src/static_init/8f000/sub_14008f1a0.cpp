@@ -29,5 +29,5 @@ extern "C" void sub_14008f1a0()
 {
     TagScope s(0x59);
     BGSScriptEvent_CreateMembers();
-    BGSScriptEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), str_1418e6420, DAT_1417f9638, BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSScriptEvent_MemberArray, false);
+    BGSScriptEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), str_ScriptEvent, str_SCPT, BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSScriptEvent_MemberArray, false);
 }

@@ -20,7 +20,7 @@ extern "C" void sub_1409a7610() {
     ModManagerData* v0 = (ModManagerData*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x18, 0, 0);
     if (v0) {
         v0->unk08 = 0;
-        *(void**)v0 = DAT_141988af0;
+        *(void**)v0 = ModManagerData_vftable;
         v0->useTransparentBackground = 1;
     }
     ((UIMessageQueue*)g_pUIMessageQueue)->AddMessage(g_pInterfaceStrings + 0x190, 1, v0);

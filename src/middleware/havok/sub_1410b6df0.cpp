@@ -31,7 +31,7 @@ extern "C" void sub_1410b6df0(HavokConstraintCinfoRecord* self) {
         }
         *(void**)&self->unk28 = 0;
         self->flags = 0x80000000u;
-        (*(void**)self) = DAT_141864f48;
+        (*(void**)self) = hkConstraintCinfo_vftable;
         hkConstraintCinfo_SetData((char*)self, 0);
     } catch (...) {
         throw;

@@ -1,6 +1,7 @@
 // name: hkpFastMeshShape_finishLoadedObject  // src: EXE (hkTypeInfo record 1432714a0 "hkpFastMeshShape": finish function)
 #include "types/hkpMeshShape.h"
 #include "types/hkpFastMeshShape.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140c2cb30_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -19,9 +20,9 @@ extern "C" void** sub_140c2cb30(hkpFastMeshShape* fastMeshShape, int flag) {
     void** result;
     if (fastMeshShape) {
         hkpMeshShape_ctor_567d0(fastMeshShape, flag);
-        *(void**)fastMeshShape = DAT_141a10cf0;
-        result = (void**)DAT_141a10d68;
-        ((Struct_140c2cb30_a1*)fastMeshShape)->unk20 = DAT_141a10d68;
+        *(void**)fastMeshShape = hkpFastMeshShape_vftable;
+        result = (void**)hkpFastMeshShape_vftable_20;
+        ((Struct_140c2cb30_a1*)fastMeshShape)->unk20 = hkpFastMeshShape_vftable_20;
         if (flag)
             fastMeshShape->type = 0x18;
     }

@@ -1,11 +1,12 @@
 // name: Setting_fCrimeDispMurder_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420a8e08 is the setting "fCrimeDispMurder")
 #include "types/SettingInit.h"
+#include "global_names.h"
 extern "C" char DAT_1420a8e08[];
 extern "C" void dtor_14176ed00();
 extern "C" int atexit(void (*)());
 
 #pragma optimize("s", on)  // the original built this one for size
 extern "C" void sub_140057e70() throw(...) {
-    AddSetting<GameSettings>(DAT_1420a8e08);
+    AddSetting<GameSettings>(fCrimeDispMurder_Setting);
     atexit(dtor_14176ed00);
 }

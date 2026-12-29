@@ -17,8 +17,8 @@ extern "C" unsigned long long DAT_143339438;
 extern "C" long long sub_1400ee390() {
     Opaque_1400ee390_r* r = (Opaque_1400ee390_r*)(hkbCharacterAddedInfo_getVtable());
     DAT_143339430 = r;
-    hkbCharacterAddedInfoTypeInfo = (void*)str_141a95cb0;
-    DAT_143339418 = (void*)str_141a95cc8;
+    hkbCharacterAddedInfoTypeInfo = (void*)str_hkbCharacterAddedInfo;
+    DAT_143339418 = (void*)str_hkbCharacterAddedInfo_2;
     DAT_143339420 = (void*)hkbCharacterAddedInfo_finishLoadedObject;
     DAT_143339428 = (void*)sub_1410d0f30;
     DAT_143339438 = 0x80;

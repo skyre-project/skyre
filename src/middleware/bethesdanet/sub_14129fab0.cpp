@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_14129fab0_last: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -34,7 +35,7 @@ extern "C" __declspec(noreturn) void std_vector_Xlen_a3540();
 extern "C" __declspec(noreturn) void std_Xbad_function_call();
 extern "C" __declspec(dllimport, noreturn) void _invalid_parameter_noinfo_noreturn();
 
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 
 namespace {
 
@@ -103,7 +104,7 @@ extern "C" void sub_14129fab0(void* a1, void*** a2, void* a3, Struct_14129fab0_a
     int status;
 
     if (err) {
-        p_str = str_141b58020;
+        p_str = str_Empty_19;
         span.m128i_i64[0] = (int64_t)a1;
         status = err;
         void* fn = a4->unk38;

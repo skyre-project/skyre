@@ -18,8 +18,8 @@ extern "C" void** sub_140adeca0(hkbMirrorModifier* a) {
         *(void**)a = hkbNode_vftable;
         hkStringPtr_ctor_a77c0((char*)&a->name);
         a->id = 0xFFFF;
-        *(void**)a = DAT_1419e1058;
-        return (void**)DAT_1419e1058;
+        *(void**)a = hkbMirrorModifier_vftable;
+        return (void**)hkbMirrorModifier_vftable;
     }
     return 0;
 }

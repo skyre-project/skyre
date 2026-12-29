@@ -9,6 +9,6 @@ extern "C" char DAT_1431df338[];
 extern "C" const char DAT_141825190[];
 
 extern "C" void sub_14001b820() {
-  try { BSFixedString_ctor_b0f90(CurrentPlaneCollector_cCurrentPlaneID, DAT_141825190); } catch (...) { throw; }
+  try { BSFixedString_ctor_b0f90(CurrentPlaneCollector_cCurrentPlaneID, str_CurrentPlane); } catch (...) { throw; }
   crt_atexit(BSFixedString_Release_On_492d0);
 }

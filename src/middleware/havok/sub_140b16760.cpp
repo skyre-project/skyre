@@ -45,7 +45,7 @@ extern "C" void* sub_140b16760(Struct_140b16760_self* self, unsigned short a2) {
         v5->cachedBindables.size = 0;
         v5->cachedBindables.capacityAndFlags = 0x80000000;
         v5->areBindablesCached = 0;
-        *(char**)v5 = DAT_1419dd8f8;
+        *(char**)v5 = hkbBoneIndexArray_vftable;
         v5->boneIndices.data = 0;
         v5->boneIndices.size = 0;
         v5->boneIndices.capacityAndFlags = 0x80000000;

@@ -27,5 +27,5 @@ extern "C" void** sub_140ae6110() {
     blk.b = 0;
     blk.c = 0;
     hkStringPtr_ctor_a77c0(v1);
-    return (void**)DAT_1419dfac8;
+    return (void**)hkbDetectCloseToGroundModifier_vftable;
 }

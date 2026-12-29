@@ -37,7 +37,7 @@ extern "C" void hkbRagdollDriver_setRagdoll(hkbRagdollDriver* self, char* nw);  
 extern "C" void hkMemoryAllocator_SizedHeaderFree(void* a, void* b);  // 140aa3a70
 
 extern "C" void** sub_140ac6a00(hkbRagdollDriver* self) {
-    *(void**)self = DAT_1419c07b0;
+    *(void**)self = hkbRagdollDriver_vftable;
     hkbRagdollDriver_setRagdoll(self, 0);
     char* v2 = (char*)self->lastPoseLocal;
     if (v2) {

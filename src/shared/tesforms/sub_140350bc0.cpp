@@ -48,7 +48,7 @@ extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" char NiControllerSequence_Activate(NiControllerSequence* self, char a, char b, float c, float d, NiControllerSequence* e, char g);  // 140f57d50
 extern "C" char DAT_14331dd58[];
-extern "C" const char* off_14209A6C0;
+extern "C" const char* DAT_14209a6c0;
 extern "C" float DAT_141b5be28;
 
 namespace {
@@ -81,13 +81,13 @@ extern "C" char sub_140350bc0(SCRIPT_PARAMETER* params /* src: GUESS (medium) */
                     manager = (long long)NiDynamicCast(NiControllerManager_ms_RTTI, obj3D->controllers);  // src: GUESS (low)
                     if (manager) {
                         {
-                            StrTmp t(((const char**)&off_14209A6C0)[5 * animIndex]);
+                            StrTmp t(((const char**)&animGroupInfo)[5 * animIndex]);
                             sequence = NiControllerManager_GetSequenceByName((char*)manager, t.key);
                         }
                         if (sequence) {
                             for (seqIdx = 0; seqIdx < ((Struct_140350bc0_manager*)manager)->unk5A; ++seqIdx) {
                                 sibling = *(const char***)(((Struct_140350bc0_manager*)manager)->unk50 + 8 * seqIdx);
-                                if (_stricmp(sibling[2], off_14209A6C0)) {
+                                if (_stricmp(sibling[2], animGroupInfo)) {
                                     (*(void (**)(const char**, float, unsigned))(*(char**)sibling + 0x128))(sibling, 0.0f, 0u);
                                 }
                             }

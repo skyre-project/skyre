@@ -18,7 +18,7 @@ extern "C" hkbModifierGenerator* sub_140b03a00(hkbModifierGenerator* a1) {
     hkStringPtr_ctor_a76c0((char*)&a1->name);
     a1->id = 0xFFFF;
     a1->cloneState = 0;
-    *(void**)a1 = DAT_1419de798;
+    *(void**)a1 = hkbModifierGenerator_vftable;
     a1->modifier = 0;
     a1->generator = 0;
     a1->userData |= 1ULL;

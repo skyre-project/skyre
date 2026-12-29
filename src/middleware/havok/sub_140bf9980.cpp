@@ -114,7 +114,7 @@ extern "C" unsigned int sub_140bf9980(hkJobQueue* lpCriticalSection, unsigned ch
     Struct_140bf9980_tv* tv = (Struct_140bf9980_tv*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140bf9980_cur* cur = (Struct_140bf9980_cur*)tv->unk08;
     if ((char*)cur < (char*)tv->unk18) {
-        cur->unk00 = DAT_141a0a058;
+        cur->unk00 = str_TtGetNextJob;
         cur->unk08 = __rdtsc();
         tv->unk08 = &cur->unk10;
     }

@@ -194,7 +194,7 @@ extern "C" void Menu_TranslateTextCallback();  // 140991e30
 extern "C" void HUDMenu_RegisterHUDComponents();  // 140934e20
 extern "C" void sub_140934f80();
 extern "C" void nullsub_282();
-extern "C" char DAT_14184ce08[];
+extern "C" char str_14184ce08[];
 extern "C" char DAT_1419769c0[];
 extern "C" char DAT_1419769d8[];
 extern "C" char DAT_1419769f0[];
@@ -551,7 +551,7 @@ __int64 HUDMenu::Accept_140934cc0(FxDelegateHandler__CallbackProcessor* processo
     (void)((void*)this);
     {
         HandleGuard g;  // src: GUESS (low) scoped handle holder
-        GString_ctor_fc860(&g.v, DAT_14184ce08);
+        GString_ctor_fc860(&g.v, str_PlaySound);
         processor->Process(&g.v, (void*)PlayMenuAcceptSound);
     }
     {

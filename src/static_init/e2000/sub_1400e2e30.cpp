@@ -17,8 +17,8 @@ extern "C" long long DAT_1432720a8;
 extern "C" void* sub_1400e2e30() {
     Opaque_1400e2e30_result* result = (Opaque_1400e2e30_result*)(GetGlobal_498b0());
     DAT_1432720a0 = result;
-    hkxSparselyAnimatedIntTypeInfo = (void*)DAT_141a15418;
-    DAT_143272088 = (void*)DAT_141a15430;
+    hkxSparselyAnimatedIntTypeInfo = (void*)str_hkxSparselyAnimatedInt;
+    DAT_143272088 = (void*)str_hkxSparselyAnimatedInt_2;
     DAT_143272090 = (void*)hkxSparselyAnimatedInt_dtor_470a0;
     DAT_143272098 = (void*)sub_140c470c0;
     DAT_1432720a8 = 0x30;

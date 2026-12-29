@@ -61,7 +61,7 @@ static_assert(sizeof(Struct_140c4a1b0_tlsEnd) == 0x20, "Struct_140c4a1b0_tlsEnd 
 
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" float DAT_141b5be28;
-extern "C" char str_1419c09c0[];
+extern "C" char DAT_1419c09c0[];
 
 extern "C" void hkaInterleavedUncompressedAnimation_samplePartialWithDataChunks(unsigned int a1, float a2, unsigned int a3, void* a4, unsigned int a5, void* a6, void* a7, int a8);  // 140c4ac00
 
@@ -139,7 +139,7 @@ extern "C" void sub_140c4a1b0(
     Struct_140c4a1b0_tlsEnd* tlsEnd = (Struct_140c4a1b0_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c4a1b0_curEnd* curEnd = (Struct_140c4a1b0_curEnd*)tlsEnd->unk08;
     if ((uint64_t)curEnd < tlsEnd->unk18) {
-        curEnd->unk00 = str_1419c09c0;
+        curEnd->unk00 = str_Et;
         curEnd->unk08 = __rdtsc();
         tlsEnd->unk08 = (uint64_t)&curEnd->unk10;
     }

@@ -2,11 +2,12 @@
 // Destroys the agent and, if the flags say so, frees its memory.
 #include "types/hkpBvTreeAgent.h"
 #include "havok_object.h"
+#include "global_names.h"
 
 extern "C" char DAT_141a19d08[];  // vtable of hkpBvTreeAgent
 
 extern "C" hkpBvTreeAgent* sub_140c7e710(hkpBvTreeAgent* self, unsigned int flags) {
-    havok::SetVtbl(self, DAT_141a19d08);
+    havok::SetVtbl(self, hkpBvTreeAgent_vftable);
     havok::FreeArray<0x10>(self->collisionPartners);
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);

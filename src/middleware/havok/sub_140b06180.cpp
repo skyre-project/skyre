@@ -179,7 +179,7 @@ extern "C" void sub_140b06180(Struct_140b06180_self* self, void** context /* nam
     Struct_140b06180_tls* tls = (Struct_140b06180_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b06180_cur* cur = (Struct_140b06180_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = str_1419e4478;
+        cur->unk00 = str_TtCharacterControllerModifier;
         uint64_t tsc = __rdtsc();
         cur->unk08 = tsc;
         tls->unk08 = (uint64_t)&cur->unk10;

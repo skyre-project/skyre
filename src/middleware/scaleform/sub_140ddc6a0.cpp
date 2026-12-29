@@ -97,7 +97,7 @@ struct GFxValue {
 }  // namespace
 
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
@@ -260,7 +260,7 @@ extern "C" void** sub_140ddc6a0(void** out, Struct_140ddcc60* ctx) {
     Scaleform_StringBuffer_AppendString(sb, "&LFD=f", ~0ULL);
     Scaleform_StringBuffer_AppendString(sb, "&WD=f", ~0ULL);
 
-    char* buf = sb[0] ? (char*)sb[0] : str_141b58020;
+    char* buf = sb[0] ? (char*)sb[0] : str_Empty_19;
     GASStringNode* res = (GASStringNode*)GASStringManager_CreateStringNode_0a130((long long)((Struct_140ddc6a0_unkF0*)ctx->unkF0)->unk4F8, buf, sb[1]);
     *out = res;
     ++res->RefCount;

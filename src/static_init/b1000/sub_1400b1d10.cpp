@@ -13,6 +13,6 @@ int atexit(void (*)());
 
 extern "C" void sub_1400b1d10()
 {
-    try { BSFixedString_ctor_b0f90(g_strPitchOffset, str_14196bd18); } catch (...) { throw; }
+    try { BSFixedString_ctor_b0f90(g_strPitchOffset, str_PitchOffset); } catch (...) { throw; }
     atexit(dtor_1417a3440);
 }

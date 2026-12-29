@@ -34,7 +34,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" void hkpContinuousSimulation_dtor_d4220(char* self);  // 1410d4220
 
 extern "C" void sub_1410da160(Struct_1410da160_a1* self) {
-    self->unk00 = DAT_141a964b8;
+    self->unk00 = hkpMultiThreadedSimulation_vftable;
     DeleteCriticalSection((LPCRITICAL_SECTION)&self->unk180);
     DeleteCriticalSection((LPCRITICAL_SECTION)&self->unk140);
     DeleteCriticalSection((LPCRITICAL_SECTION)&self->unkF0);
@@ -53,8 +53,8 @@ extern "C" void sub_1410da160(Struct_1410da160_a1* self) {
     }
     self->unkA8 = 0;
     self->unkB4 = 0x80000000u;
-    self->unk90 = DAT_1419f4ed8;
-    self->unk80 = DAT_1419f4ed8;
-    self->unk70 = DAT_1419f4ed8;
+    self->unk90 = hkpBroadPhaseListener_vftable;
+    self->unk80 = hkpBroadPhaseListener_vftable;
+    self->unk70 = hkpBroadPhaseListener_vftable;
     hkpContinuousSimulation_dtor_d4220((char*)self);
 }

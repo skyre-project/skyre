@@ -15,8 +15,8 @@ extern "C" long long DAT_143271aa8;
 extern "C" long long sub_1400e1550() {
     long long result = hkpPoweredChainData_getVtable();
     DAT_143271aa0 = result;
-    hkpPoweredChainDataTypeInfo = (long long)DAT_141a11b68;
-    DAT_143271a88 = (long long)DAT_141a11b80;
+    hkpPoweredChainDataTypeInfo = (long long)str_hkpPoweredChainData;
+    DAT_143271a88 = (long long)str_hkpPoweredChainData_2;
     DAT_143271a90 = (long long)hkpPoweredChainData_hkpPoweredChainData_IfNotNull;
     DAT_143271a98 = (long long)sub_140c2e2b0;
     DAT_143271aa8 = 0x60;

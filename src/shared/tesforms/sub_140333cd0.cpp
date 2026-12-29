@@ -14,7 +14,7 @@ extern "C" void* DAT_1431dfb30;
 extern "C" float DAT_1431dfb40;
 extern "C" void* DAT_1431dfb70;
 extern "C" unsigned int DAT_14369a278;
-extern "C" char str_141837460[];
+extern "C" char DAT_141837460[];
 extern "C" char sub_140333cd0(TESObjectREFR* self /* src: GUESS (low) */, TESFaction* form /* src: GUESS (medium) */, Opaque_140333cd0_extra* extra /* src: GUESS (low) */, double* result /* src: GUESS (medium) */) {
     PlayerCharacter* cachedForm = g_pPlayer;  // src: GUESS (low)
     PlayerCharacter* target = 0;  // src: GUESS (low)
@@ -52,6 +52,6 @@ extern "C" char sub_140333cd0(TESObjectREFR* self /* src: GUESS (low) */, TESFac
 LABEL_15:
     // per-thread flag check (TLS slot) before logging the value
     if (*((unsigned char*)*(void**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x600))
-        ConsoleLog_PrintLine(g_pConsoleLog, str_141837460, value);
+        ConsoleLog_PrintLine(g_pConsoleLog, str_GetInFactionF, value);
     return 1;
 }

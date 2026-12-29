@@ -12,7 +12,7 @@ extern "C" long long hkClass_ctor(void* a1, const char* name, void* a3, unsigned
                                    unsigned a13, unsigned a14);
 
 extern "C" long long sub_1400dd630(void) {
-    return hkClass_ctor(DAT_143266f80, (const char*)DAT_141a01078, hkbModifierClass, 0xA0,
+    return hkClass_ctor(DAT_143266f80, (const char*)str_BSPassByTargetTriggerModifier, hkbModifierClass, 0xA0,
                          (void*)0, 0, (void*)0, 0,
                          off_1419fd5a0, 5, DAT_1419fda78, (void*)0,
                          0, 1);

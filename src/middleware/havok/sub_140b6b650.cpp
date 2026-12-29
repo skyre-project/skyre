@@ -42,7 +42,7 @@ __forceinline void traceRec(void* name) {
 extern "C" void sub_140b6b650(hkpWorld* self, hkStepInfo* arg) {
     for (long long i = self->worldPostIntegrateListeners.size - 1; i >= 0; --i) {
         if (((void**)self->worldPostIntegrateListeners.data)[i]) {
-            traceRec(DAT_1419f5838);
+            traceRec(str_TtpostIntCb);
             void** obj = ((void***)self->worldPostIntegrateListeners.data)[i];
             (*(void (**)(void*, void*, void*))(*(char**)obj + 8))(obj, self, arg);
             traceRec(str_Et);

@@ -10,12 +10,12 @@ struct Struct_1405ab3c0_a1 {
 };
 static_assert(sizeof(Struct_1405ab3c0_a1) == 0x20, "Struct_1405ab3c0_a1 layout");
 }
-extern "C" void* DAT_1432049C0;
+extern "C" void* DAT_1432049c0;
 extern "C" char DAT_141b58020[];
 extern "C" void* BNETRequester_StartRequest_f5350(void* ctx, int id, const char* name, int a2, void* a3);  // 1405f5350
 
 extern "C" void* sub_1405ab3c0(Struct_1405ab3c0_a1* a1, int a2, void* a3) {
     void* v = a1->unk18;
     const char* s = v ? (const char*)v : str_Empty_19;
-    return BNETRequester_StartRequest_f5350(DAT_1432049C0, 0xD2, s, a2, a3);
+    return BNETRequester_StartRequest_f5350(g_pRequester, 0xD2, s, a2, a3);
 }

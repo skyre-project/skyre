@@ -13,6 +13,6 @@ extern "C" hkbComputeDirectionModifierInternalState* sub_140b06b10(void) {
     hkMemoryAllocator* mm = tls->heap;
     hkbComputeDirectionModifierInternalState* r = (hkbComputeDirectionModifierInternalState*)mm->blockAlloc(0x30);
     *(unsigned int*)&r->memSizeAndFlags = 0x1ffff;
-    *(void**)r = DAT_1419df348;
+    *(void**)r = hkbComputeDirectionModifierInternalState_vftable;
     return r;
 }

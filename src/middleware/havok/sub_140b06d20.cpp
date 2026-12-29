@@ -14,6 +14,6 @@ extern "C" hkbComputeRotationFromAxisAngleModifierInternalState* sub_140b06d20()
     hkMemoryAllocator* obj = tls->heap;
     hkbComputeRotationFromAxisAngleModifierInternalState* r = (hkbComputeRotationFromAxisAngleModifierInternalState*)obj->blockAlloc(0x20);
     *(unsigned int*)&r->memSizeAndFlags = 0x1FFFF;
-    *(void**)r = DAT_1419df4f0;
+    *(void**)r = hkbComputeRotationFromAxisAngleModifierInternalState_vftable;
     return r;
 }

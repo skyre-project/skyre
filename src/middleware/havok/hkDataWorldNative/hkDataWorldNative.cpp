@@ -112,7 +112,7 @@ char* hkDataWorldNative::getContents(char* a2) {
     hkMemoryAllocator* f = (hkMemoryAllocator*)(char*)tls->heap;
     Struct_140c64120_v5* v5 = (Struct_140c64120_v5*)(char*)f->blockAlloc(0x28);
     v5->unk08 = 0xFFFF;
-    v5->unk00 = DAT_141a18c18;
+    v5->unk00 = hkDataObjectNative_vftable;
     sub_140ab05b0((char*)&v5->unk10, (char*)&a1->unk38);
     v5->unk20 = (char*)a1;
     hkRefPtr_ctor(a2, (char*)v5);
@@ -203,7 +203,7 @@ void* hkDataWorldNative::findClass(void* name /* name src: FO4_PDB */) {
     void* alloc = value[0xB];
     Struct_140c643e0_v7* v7 = (Struct_140c643e0_v7*)(*(void* (**)(void*, int))(*(char**)alloc + 8))(alloc, 0x20);
     v7->unk08 = (void*)0xFFFF;
-    v7->unk00 = DAT_141a18a80;
+    v7->unk00 = hkDataClassNative_vftable;
     v7->unk10 = v5;
     v7->unk18 = a1;
     hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&a1->unk20, (const char*)name, v7);

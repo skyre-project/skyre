@@ -50,12 +50,12 @@ extern "C" long long sub_1413dd970(Struct_1413dd970_a1* self /* src: GUESS (medi
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)(unsigned int)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0) {
                 unsigned long long unk48 = self->unk48;
                 unsigned long long requestName = (*(unsigned long long (**)(void*))(*(char**)((char*)self - 0x28) + 0x10))((char*)self - 0x28);
-                bnet_Log_BDK_Network_f8170(0, DAT_141b0c798, requestName, a3, unk48);
+                bnet_Log_BDK_Network_f8170(0, str_WritingChunkWritingOfBytesRemaining, requestName, a3, unk48);
             }
             if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
                 unsigned long long unk48 = self->unk48;
                 unsigned long long secondName = (*(unsigned long long (**)(void*))(*(char**)((char*)self - 0x28) + 0x10))((char*)self - 0x28);
-                bnet_ReportLog_bdk_network_f81e0(0, DAT_141b0c798, secondName, a3, unk48);
+                bnet_ReportLog_bdk_network_f81e0(0, str_WritingChunkWritingOfBytesRemaining, secondName, a3, unk48);
             }
         }
         self->unk38 = a2;

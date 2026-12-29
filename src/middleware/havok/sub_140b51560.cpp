@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "skd_ints.h"
+#include "global_names.h"
 
 extern "C" void hkpWorldObject_ctor_5dc00(hkpWorldObject* self, unsigned long long);  // 140b5dc00
 extern "C" char DAT_1419ebce8[];
@@ -20,7 +21,7 @@ extern "C" hkpAabbPhantom* sub_140b51560(hkpAabbPhantom* self, u64 a2) {
     self->phantomListeners.data = 0;
     self->phantomListeners.size = 0;
     self->phantomListeners.capacityAndFlags = 0x80000000u;
-    *(void**)self = DAT_1419ebce8;
+    *(void**)self = hkpAabbPhantom_vftable;
     self->overlappingCollidables.data = 0;
     self->overlappingCollidables.size = 0;
     self->overlappingCollidables.capacityAndFlags = 0x80000000u;

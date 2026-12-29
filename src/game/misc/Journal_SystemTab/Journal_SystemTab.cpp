@@ -81,13 +81,13 @@ extern "C" char str_141988bc0[];
 extern "C" char str_141988bd8[];
 extern "C" char str_141988bf8[];
 extern "C" char str_141988c08[];
-extern "C" char str_1419769d8[];
+extern "C" char DAT_1419769d8[];
 extern "C" char str_141988c20[];
 extern "C" char str_141988c30[];
 extern "C" char str_141988c40[];
 extern "C" char str_141988c60[];
 extern "C" char str_141988c70[];
-extern "C" char str_1418f4a30[];
+extern "C" char DAT_1418f4a30[];
 extern "C" void UISaveLoadManager_RegisterCallbacks(void* a1, void* a2);  // 1409908a0
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
 extern "C" long long Journal_SystemTab_Accept_Settings(Journal_SystemTab* a1, FxDelegateHandler__CallbackProcessor* a2);  // 1409a8dd0
@@ -304,13 +304,13 @@ void Journal_SystemTab::Accept(FxDelegateHandler__CallbackProcessor* cbReg__p /*
     Reg(r, GFxstr(str_PopulateCreationClubTopics), (void*)Journal_SystemTab_SetHelpTopicList);
     Reg(r, GFxstr(str_RequestHelpText), (void*)Journal_SystemTab_SetHelpText);
     Reg(r, GFxstr(str_RequestCreationClubText), (void*)Journal_SystemTab_SetHelpTopicText);
-    Reg(r, GFxstr(str_1419769d8), (void*)Menu_TranslateTextCallback);
+    Reg(r, GFxstr(str_GetButtonFromUserEvent), (void*)Menu_TranslateTextCallback);
     Reg(r, GFxstr(str_SaveControls), (void*)Journal_SystemTab_SaveControls);
     Reg(r, GFxstr(str_SaveSettings), (void*)SavePreferences);
     Reg(r, GFxstr(str_ShouldShowKinectTunerOption), (void*)Journal_SystemTab_RespondFalse);
     Reg(r, GFxstr(str_OpenKinectTuner), (void*)EmptyFunction_a75c0);
     Reg(r, GFxstr(str_QuickSave), (void*)Journal_SystemTab_QuickSave);
-    Reg(r, GFxstr(str_1418f4a30), (void*)Journal_SystemTab_OpenModManager);
+    Reg(r, GFxstr(str_ModManager), (void*)Journal_SystemTab_OpenModManager);
     Journal_SystemTab_Accept_Settings(this, cbReg);
     return (void)(Journal_SystemTab_RegisterFxCallbacks(this, cbReg));
 }

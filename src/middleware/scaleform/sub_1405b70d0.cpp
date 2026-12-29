@@ -45,7 +45,7 @@ extern "C" unsigned char sub_1405b70d0() {
     void* memory;
 
     if (!ContainsKeyLocked(g_pRequester, 7))
-        return GFxValue_ObjectInterface_Invoke(g_ModManagerMenu_Call_pGFxVal, g_ModManagerMenu_Call_ptr, 0, str_1418f4a00,
+        return GFxValue_ObjectInterface_Invoke(g_ModManagerMenu_Call_pGFxVal, g_ModManagerMenu_Call_ptr, 0, str_onConfirmCloseManager,
                                                nullptr, 0, (g_ModManagerMenu_Call_int_2 & 0x8F) == 8);
     if (MemoryManager_Instance_uiinitFence != 2)
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);

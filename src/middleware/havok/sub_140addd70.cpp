@@ -14,6 +14,6 @@ extern "C" void** sub_140addd70(hkbCombineTransformsModifier* a1) {
     *(void**)a1 = hkbNode_vftable;
     hkStringPtr_ctor_a77c0((char*)&a1->name);
     a1->id = 0xFFFF;
-    *(void**)a1 = DAT_1419df0a8;
-    return (void**)DAT_1419df0a8;
+    *(void**)a1 = hkbCombineTransformsModifier_vftable;
+    return (void**)hkbCombineTransformsModifier_vftable;
 }

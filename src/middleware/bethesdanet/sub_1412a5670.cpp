@@ -1,6 +1,7 @@
 // name: BSTArray_DestroyElements_AndForEach_1412a5670  // src: GUESS (confidence: low) (empties the array of the answer, then calls the platform with a function that fills it; 5 when the platform is off)
 // sub_1412a5670: clear holder array, gate on global check, dispatch callback object, return result code.
 #include <windows.h>
+#include "global_names.h"
 
 extern "C" void BSPlatform_LegalDocument_dtor(void* p);  // 1412ac7e0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
@@ -45,7 +46,7 @@ extern "C" unsigned sub_1412a5670(void* a1, Arr* a2) {
     alignas(8) unsigned char f_ff[0x40];  // frame_fix: retail frame object v10 (f), class 25
     typedef Impl f_ff_t;
     f_ff_t& f = *reinterpret_cast<f_ff_t*>(f_ff + 0x0);
-    f.vt = DAT_141ad8698;
+    f.vt = std_Func_impl_no_alloc_lambda_54f23f4954501cbea2e903cb19af9154_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
     f.res = &v13;
     f.ctx = a2;
     *(void**)((char*)&f + 0x38) = &f;  // frame_fix: std::function _Impl -> its own storage

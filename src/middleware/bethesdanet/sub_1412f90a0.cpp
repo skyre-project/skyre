@@ -135,7 +135,7 @@ extern "C" char* sub_1412f90a0(Struct_1412f90a0_a1* a1, Struct_1412f90a0_a2* a2,
     a1->unkB938 = cb1;
     a1->unkB940 = 0;
     a1->unkB948 = 0;
-    a1->unkB950 = bnet_Thread_Start(&a1->unkB938, aff1, prio1, DAT_141ae66d8);
+    a1->unkB950 = bnet_Thread_Start(&a1->unkB938, aff1, prio1, str_BDKUserThread);
     a1->unkB958 = a4->unk04;
     a1->unkB959 = 0;
     a1->unkB95C = a4->unk00;
@@ -178,7 +178,7 @@ extern "C" char* sub_1412f90a0(Struct_1412f90a0_a1* a1, Struct_1412f90a0_a2* a2,
     a1->unkD9A0 = cb2;
     a1->unkD9A8 = 0;
     a1->unkD9B0 = 0;
-    a1->unkD9B8 = bnet_Thread_Start(&a1->unkD9A0, aff2, prio2, DAT_141ae66e8);
+    a1->unkD9B8 = bnet_Thread_Start(&a1->unkD9A0, aff2, prio2, str_BDKQueueThread);
     a1->unkD9C0 = a2->unkB7C0;
     a1->unkD9C8 = -1;
     bnet_Utilities_GenerateUUID((char*)&a1->unkD9D0);

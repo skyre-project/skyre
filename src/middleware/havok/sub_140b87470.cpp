@@ -29,7 +29,7 @@ extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned long DAT_14325a8e0;
 extern "C" unsigned long DAT_14325a844;
 extern "C" char str_1419f64d8[];
-extern "C" char str_1419c09c0[];
+extern "C" char DAT_1419c09c0[];
 extern "C" void* hkpConstraintInstance_FindModifierAtom(void*, int);  // 140b83270
 extern "C" void hkpWorldConstraintUtil_addModifier(void*, void*, void*);  // 140b82f10
 
@@ -38,7 +38,7 @@ extern "C" void sub_140b87470(hkpConstraintInstance* ctx, void** obj) {
     Struct_140b87470_t* t = (Struct_140b87470_t*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b87470_p* p = (Struct_140b87470_p*)t->unk08;
     if ((unsigned long long*)p < (unsigned long long*)t->unk18) {
-        ((unsigned long long*)p)[0] = (unsigned long long)str_1419f64d8;
+        ((unsigned long long*)p)[0] = (unsigned long long)str_TtDsblConstr;
         unsigned long long tsc = __rdtsc();
         p->unk08 = tsc;
         t->unk08 = (unsigned long long*)p + 2;
@@ -57,7 +57,7 @@ extern "C" void sub_140b87470(hkpConstraintInstance* ctx, void** obj) {
     t = (Struct_140b87470_t*)TlsGetValue(hkMonitorStream_m_instance);
     p = (Struct_140b87470_p*)t->unk08;
     if ((unsigned long long*)p < (unsigned long long*)t->unk18) {
-        ((unsigned long long*)p)[0] = (unsigned long long)str_1419c09c0;
+        ((unsigned long long*)p)[0] = (unsigned long long)str_Et;
         unsigned long long tsc = __rdtsc();
         p->unk08 = tsc;
         t->unk08 = (unsigned long long*)p + 2;

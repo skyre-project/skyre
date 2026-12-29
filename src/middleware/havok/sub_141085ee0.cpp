@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "bhk_convert.h"
 #include "havok_object.h"
+#include "global_names.h"
 
 namespace {
 struct Point {
@@ -104,8 +105,8 @@ __forceinline __m128 ToVector(const Point& point) { return _mm_setr_ps(point.x, 
 extern "C" Shape* sub_141085ee0(Shape* self, const StripsShape* strips) {
     constexpr float kLeastArea = 1e-6f;
     hkpShapeCollection_ctor(self, kShapeType, kCollectionUser);
-    self->vtbl = DAT_141a84020;
-    self->containerVtbl = DAT_141a84098;
+    self->vtbl = hkPackedNiTriStripsShape_vftable;
+    self->containerVtbl = hkPackedNiTriStripsShape_vftable_20;
     self->data = nullptr;
     SetData(self->data, bhkPackedNiTriStripsShape_BuildPackedData(self, strips));
     self->data->triangleCount = 0;

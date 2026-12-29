@@ -3,6 +3,7 @@
 #include "types/hkpAgent1nTrack.h"
 #include "types/hkpListAgent.h"
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140c8b3e0_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -20,7 +21,7 @@ extern "C" void hkAgent1nMachine_Create(void* p);  // 140c9caf0
 extern "C" void* sub_140c8b3e0(hkpListAgent* listAgent, void* bodyA, void* bodyB, void** input, void* mgr) {
     hkpListAgent* self = listAgent;
     *(void**)&self->contactMgr = mgr;
-    *(void**)self = DAT_141a1abc8;
+    *(void**)self = hkpListAgent_vftable;
     *(unsigned int*)&self->memSizeAndFlags = 0x1FFFF;
     hkpAgent1nTrack* agentTrack = &self->agentTrack;
     agentTrack->sectors.data = 0;

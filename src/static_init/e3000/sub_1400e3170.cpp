@@ -17,8 +17,8 @@ extern "C" unsigned long long DAT_143272868;
 extern "C" void* sub_1400e3170() {
     Opaque_1400e3170_result* result = (Opaque_1400e3170_result*)(GetGlobal_49950());
     DAT_143272860 = result;
-    hkxTriangleSelectionChannelTypeInfo = (void*)str_141a15898;
-    DAT_143272848 = (void*)str_141a158b8;
+    hkxTriangleSelectionChannelTypeInfo = (void*)str_hkxTriangleSelectionChannel;
+    DAT_143272848 = (void*)str_hkxTriangleSelectionChannel_2;
     DAT_143272850 = (void*)hkxTriangleSelectionChannel_dtor_475c0;
     DAT_143272858 = (void*)sub_140c475e0;
     DAT_143272868 = 0x20;

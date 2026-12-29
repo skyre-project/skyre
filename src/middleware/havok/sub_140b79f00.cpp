@@ -15,11 +15,11 @@ extern "C" hkpPositionConstraintMotor* sub_140b79f00(hkpPositionConstraintMotor*
     hkMemoryAllocator* mm = value->heap;
     hkpPositionConstraintMotor* result = (hkpPositionConstraintMotor*)mm->blockAlloc(0x30);
     *(unsigned int*)&result->memSizeAndFlags = 0x1FFFF;
-    *(void**)result = DAT_1419f3e28;
-    *(void**)result = DAT_1419f3e50;
+    *(void**)result = hkpConstraintMotor_vftable;
+    *(void**)result = hkpLimitedForceConstraintMotor_vftable;
     result->type = (unsigned char)a1->type;
     result->minForce = a1->minForce;
-    *(void**)result = DAT_1419f3f10;
+    *(void**)result = hkpPositionConstraintMotor_vftable;
     result->maxForce = a1->maxForce;
     result->tau = a1->tau;
     result->damping = a1->damping;

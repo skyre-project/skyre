@@ -11,7 +11,7 @@ extern "C" void* hkMemoryRouter_easyAlloc(void** alloc, int n);  // 140aa3a10
 
 extern "C" void* sub_14112afe0(hkpMoppCodeGenerator* self, unsigned int a2) {
     *(unsigned int*)&self->memSizeAndFlags = 0x1FFFF;
-    (*(void**)self) = DAT_141a98b68;
+    (*(void**)self) = hkpMoppCodeGenerator_vftable;
     self->unk20 = 0;
     self->unk28 = 0;
     self->unk2C = 0x80000000;

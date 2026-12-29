@@ -34,7 +34,7 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 
 extern "C" hkArrayStreamWriter* sub_140aaf460(hkArrayStreamWriter* self, Struct_140aaf460_a2* array, int a3) {
     *(int*)&self->memSizeAndFlags = 0x1FFFF;
-    *(void**)self = DAT_1419bf118;
+    *(void**)self = hkArrayStreamWriter_vftable;
     self->arr = array;
     self->offset = array->unk08;
     self->ownerShip = a3;

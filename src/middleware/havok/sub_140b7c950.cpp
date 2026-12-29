@@ -28,12 +28,12 @@ extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_140b7c950(hkpBroadPhaseBorder* self) {
-    *(void**)self = DAT_1419f5f60;
+    *(void**)self = hkpBroadPhaseBorder_vftable;
     char** cursor = (char**)&self->phantoms[0];
     int remaining = 6;
-    ((Struct_140b7c950_a1*)self)->unk10 = DAT_1419f5f90;
-    ((Struct_140b7c950_a1*)self)->unk18 = DAT_1419f5fb0;
-    ((Struct_140b7c950_a1*)self)->unk20 = DAT_1419f5fd0;
+    ((Struct_140b7c950_a1*)self)->unk10 = hkpBroadPhaseBorder_vftable_10;
+    ((Struct_140b7c950_a1*)self)->unk18 = hkpBroadPhaseBorder_vftable_18;
+    ((Struct_140b7c950_a1*)self)->unk20 = hkpBroadPhaseBorder_vftable_20;
     do {
         if (*cursor) {
             hkReferencedObject_RemoveReference((RefObj*)*cursor);
@@ -49,8 +49,8 @@ extern "C" void** sub_140b7c950(hkpBroadPhaseBorder* self) {
     self->entitiesExitingBroadPhase.data = 0;
     self->entitiesExitingBroadPhase.capacityAndFlags = 0x80000000;
     ((Struct_140b7c950_a1*)self)->unk20 = hkpWorldPostSimulationListener_vftable;
-    ((Struct_140b7c950_a1*)self)->unk18 = DAT_1419f5f20;
-    ((Struct_140b7c950_a1*)self)->unk10 = DAT_1419f5f40;
+    ((Struct_140b7c950_a1*)self)->unk18 = hkpPhantomOverlapListener_vftable;
+    ((Struct_140b7c950_a1*)self)->unk10 = hkpWorldDeletionListener_vftable;
     *(void**)self = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

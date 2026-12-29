@@ -49,7 +49,7 @@ extern "C" void FileFinder_PlatformBuildFileList(char* a, char* b, void** c);  /
 extern "C" void ArchiveManager_AddToFileList(void* a, char* b, char* c, int d);  // 140eb5d20
 extern "C" void BSSimpleList_char_const_ptr64_dtor(void* a, int b);  // 140eb40b0
 extern "C" char DAT_1417f5d58[];
-extern "C" char DAT_141b58894[];
+extern "C" char str_141b58894[];
 extern "C" unsigned char DAT_1420ce981;
 extern "C" unsigned char DAT_1420ce980;
 namespace {
@@ -194,7 +194,7 @@ void* FileFinder::BuildFileList(char* Str, char* pattern /* src: GUESS (medium) 
     if (!Str || !pattern)
         return 0;
     // Plain (non-wildcard) strings take the direct lookup path (sub_140eb3730).
-    if (!crt_strstr_a97e6(Str, str_Char2A) && !crt_strstr_a97e6(Str, DAT_141b58894))
+    if (!crt_strstr_a97e6(Str, str_Char2A) && !crt_strstr_a97e6(Str, str_Char3F_2))
         return FileFinder_BuildSingleFileList_b3730(Str, pattern, flags, (void**)result);
     if (!result) {
         // Allocate a 16-byte result node (sub_14010b9f0 = MemoryManager::Allocate) and zero it.

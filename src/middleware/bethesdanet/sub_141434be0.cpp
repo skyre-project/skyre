@@ -137,27 +137,27 @@ extern "C" Struct_141434be0_request* sub_141434be0(Struct_141434be0_request* sel
                                                    Struct_141434be0_session session /* src: GUESS (high) */,
                                                    Struct_141434be0_info* info /* src: GUESS (high) */,
                                                    void* callback /* src: GUESS (high) */) {
-    SessionTokenRequest_ctor(self, DAT_141b15f30, 0, callback, 0x10);
+    SessionTokenRequest_ctor(self, str_createQuickAccount, 0, callback, 0x10);
     self->vtbl = vtbl_141b15f70;
-    sub_1413d4330(self, DAT_141b04038);
-    sub_1413d4330(self, DAT_141b04048);
+    sub_1413d4330(self, str_username);
+    sub_1413d4330(self, str_emailAddress);
     sub_1413d70e0(self, sub_141305380(session.object));
 
     void* writer = self->writer;
     JsonWriter_BeginObject(writer);
-    JsonWriter_WriteTextMember(writer, DAT_141b04048, Text(info->email));
+    JsonWriter_WriteTextMember(writer, str_emailAddress, Text(info->email));
     if (bnet_User_GetState_Locked(session.object)) {
         int country = bnet_User_GetState_Locked(session.object);
-        JsonWriter_WriteTextMember(writer, DAT_141b08608, bnet_GetCountryCode(country));
+        JsonWriter_WriteTextMember(writer, str_country, bnet_GetCountryCode(country));
     }
-    JsonWriter_WriteTextMember(writer, DAT_141a398c0, bnet_GetLanguageTag_Thunk(bnet_User_GetBaseLanguage_Locked(session.object)));
+    JsonWriter_WriteTextMember(writer, str_language, bnet_GetLanguageTag_Thunk(bnet_User_GetBaseLanguage_Locked(session.object)));
     if (info->username.length != 0)
-        JsonWriter_WriteTextMember(writer, DAT_141b04038, Text(info->username));
+        JsonWriter_WriteTextMember(writer, str_username, Text(info->username));
     if (info->hasMarketingOptIn)
-        JsonWriter_WriteMember_27bf0(writer, DAT_141b08628, info->marketingOptIn);
+        JsonWriter_WriteMember_27bf0(writer, str_marketingOptIn, info->marketingOptIn);
 
     if (info->legalDocumentIds.count != 0) {
-        JsonWriter_BeginArray_Named(writer, DAT_141b08640);
+        JsonWriter_BeginArray_Named(writer, str_legalDocumentIds);
         Struct_141434be0_ids& ids = info->legalDocumentIds;
         int* begin = ids.data;
         if (begin == ids.unk10)
@@ -174,7 +174,7 @@ extern "C" Struct_141434be0_request* sub_141434be0(Struct_141434be0_request* sel
 
     bool lastFlag = info->unk120;
     JsonWriter_BeginMember(writer);
-    JsonWriter_WriteKey(writer, DAT_141b08658);
+    JsonWriter_WriteKey(writer, str_verifyEmailFirst);
     {
         Struct_141434be0_valueText text;
         FixedString_Append_8b8d0(writer, Text(*JsonText_FromBool(&text, lastFlag)));

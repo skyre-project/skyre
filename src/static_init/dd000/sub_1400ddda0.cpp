@@ -11,7 +11,7 @@ extern "C" void dtor_1417b0710(void);
 
 extern "C" int sub_1400ddda0(void) {
   try {
-    BSFixedString_ctor_b0f90((char**)g_strNoMoreVariables, DAT_141a06368);
+    BSFixedString_ctor_b0f90((char**)g_strNoMoreVariables, str_NoMoreVariables);
   } catch (...) {
     throw;
   }

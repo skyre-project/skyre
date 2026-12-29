@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Wallet::ListWalletsRequest::Base::Base  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141b015f8 and stores the arguments; class named after the one behind it, ListWalletsRequest)
 // Constructor-style init: base init, vtable store, 16-byte source move, then header "Accept: application/json".
 
@@ -14,8 +15,8 @@ struct Struct_14139f230_s {
 static_assert(sizeof(Struct_14139f230_s) == 0x23040, "Struct_14139f230_s layout");
 }
 extern "C" char DAT_141b015f8[];
-extern "C" char DAT_141b0d650[];
-extern "C" char DAT_141af2028[];
+extern "C" char str_141b0d650[];
+extern "C" char str_141af2028[];
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void bnet_Request_AddAgentHeader_9fa10(void* self);  // 14139fa10
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
@@ -32,7 +33,7 @@ extern "C" void* sub_14139f230(void* self, int a2, void* a3, int a4, unsigned lo
     a5[1] = 0;
     s->unk23038 = 0;
     bnet_Request_AddAgentHeader_9fa10(s);
-    void* src = DAT_141b0d650;
-    bnet_Request_AddHeader_49740((char*)s, DAT_141af2028, &src);
+    void* src = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)s, wstr_Accept, &src);
     return s;
 }

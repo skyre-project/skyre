@@ -113,7 +113,7 @@ extern "C" void* sub_1413cc640(Struct_1413cc640_a1* a1, SP* a2, int64_t a3, uint
         bnet_Url_AppendPath(reinterpret_cast<char*>(&url), c_str(&tmp));
     }
 
-    bnet_Url_AppendPath(reinterpret_cast<char*>(&url), str_141b09fc8);
+    bnet_Url_AppendPath(reinterpret_cast<char*>(&url), str_entitlements);
 
     void* url_arg = const_cast<char*>(c_str(v8));
     bnet_Request_ctor_d39a0(a1, 5, url_arg, 0, 0, 1);

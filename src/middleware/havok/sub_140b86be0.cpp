@@ -77,7 +77,7 @@ extern "C" void* sub_140b86be0(void* contactManager /* src: GUESS (medium) */, l
         Struct_140b86be0_Value* Value = (Struct_140b86be0_Value*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140b86be0_rec* rec = (Struct_140b86be0_rec*)Value->unk08;
         if ((unsigned long long)rec < (unsigned long long)Value->unk18) {
-            rec->unk00 = DAT_1419f6480;
+            rec->unk00 = str_TtSetMassChang;
             rec->unk08 = __rdtsc();
             Value->unk08 = (long long)&rec->unk10;
         }

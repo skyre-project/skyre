@@ -51,7 +51,7 @@ extern char vtbl_1418ef390[];
 extern char vtbl_1418f0328[];
 extern char vtbl_1418f0370[];
 extern char vtbl_1418f03c0[];
-extern char str_1418f0428[];
+extern char DAT_1418f0428[];
 extern float DAT_141b5be28;
 extern long long DAT_1420b4208;
 extern char DAT_1420b4298;
@@ -209,7 +209,7 @@ struct MarketplaceMenu : BaseMenu {
 
         helper50 = new Helper78(this);
 
-        ((BSScaleformManager*)BSScaleformManager_pInstance)->LoadMovie((IMenu*)this, &view10, str_1418f0428, 1, kFloat_1_copy10);
+        ((BSScaleformManager*)BSScaleformManager_pInstance)->LoadMovie((IMenu*)this, &view10, str_CreditsMenu, 1, kFloat_1_copy10);
 
         InputHandler38* h = new InputHandler38(this);
         handler40 = h;

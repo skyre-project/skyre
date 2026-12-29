@@ -26,23 +26,23 @@ extern "C" void** sub_141258710(void** self, void** functionPtr /* src: GUESS (m
     if (a4 < 0x10) {
         if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 0)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_BSPlatform_BNet_FillContentInfo_index) <= 0)
-                bnet_Logger_Log_bnet_BdkMemoryLogT(0, DAT_141acd8d0, 0x10u);
+                bnet_Logger_Log_bnet_BdkMemoryLogT(0, str_bnetStdFunctionalAllocation, 0x10u);
             if (bnet_Logger_GoesToReport(0, g_BSPlatform_BNet_FillContentInfo_index))
-                bnet_ReportLog_bdk_memory(0, DAT_141acd8d0, 0x10u);
+                bnet_ReportLog_bdk_memory(0, str_bnetStdFunctionalAllocation, 0x10u);
         }
         void** copy = (void**)((void* (*)(size_t))(*(void**)g_bnet_ModDetails_dtor_pItem))(0x10);
         *self = copy;
-        *copy = DAT_141acd660;
+        *copy = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_LogParams_const_ptr64_CallableBas;
         copy[1] = *functionPtr;
-        *copy = DAT_141acd688;
+        *copy = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_LogParams_const_ptr64_CopyableCal;
         self[1] = (void*)bnet_DeleteObject_585b0;
         return self;
     } else {
         *self = out;
-        *out = DAT_141acd660;
+        *out = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_LogParams_const_ptr64_CallableBas;
         out[1] = *functionPtr;
         self[1] = (void*)DestroyObject_5a820;
-        *out = DAT_141acd688;
+        *out = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_LogParams_const_ptr64_CopyableCal;
         return self;
     }
 }

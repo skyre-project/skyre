@@ -5,6 +5,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "global_names.h"
 
 extern "C" void hkpUnaryAction_ctor(hkpUnaryAction* self, void* a2, char*);  // 140b500c0
 extern "C" char DAT_1419fa0b8[];
@@ -12,7 +13,7 @@ extern "C" char DAT_1419fa0b8[];
 struct Opaque_140ba2cc0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void* sub_140ba2cc0(hkpMotorAction* self, Opaque_140ba2cc0_a2* a2, const __m128* a3, float value /* src: GUESS (low) */, int a5) {
     hkpUnaryAction_ctor(self, a2, 0);
-    *(void**)self = DAT_1419fa0b8;
+    *(void**)self = hkpMotorAction_vftable;
     (*(__m128*)&self->axis.x) = *a3;
     *(int*)&self->gain = a5;
     self->spinRate = value;

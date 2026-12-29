@@ -11,7 +11,7 @@ extern "C" hkVtableClassRegistry* sub_140bfe620() {
     hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = v->heap;
     hkVtableClassRegistry* r = (hkVtableClassRegistry*)obj->blockAlloc(0x20);
-    *(void**)r = DAT_1419e56f8;
+    *(void**)r = hkVtableClassRegistry_vftable;
     *(unsigned int*)&r->memSizeAndFlags = 0x1ffff;
     r->map.elem = 0;
     r->map.numElems = 0;

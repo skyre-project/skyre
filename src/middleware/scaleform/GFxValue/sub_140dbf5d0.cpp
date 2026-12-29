@@ -3,6 +3,7 @@
 // sub_140dbf5d0: Mouse.hide helper; clears flag, dispatches event 0xB to user handler or warns.
 #include "types/GASValue.h"
 #include "types/GASFnCall.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140dbf5d0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -40,6 +41,6 @@ extern "C" void sub_140dbf5d0(GASFnCall* fnCall) {
         ev.v = mouseIndex;
         (*(void (**)(void*, void*, void*))(*(char**)unk150 + 8))(unk150, movieRoot, &ev);
     } else {
-        GASEnvironment_LogScriptWarning(fnCall->Env, DAT_141a36060);
+        GASEnvironment_LogScriptWarning(fnCall->Env, str_WarningNoUserEventHandlerInterfaceIs_2);
     }
 }

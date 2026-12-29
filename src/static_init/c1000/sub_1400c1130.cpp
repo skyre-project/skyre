@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: AutoRegisterCreator_InventoryUpdateData_StaticInit  // src: GUESS (confidence: medium) (builds "InventoryUpdateData" key, registers creator in factory manager table, atexit-registers dtor)
 // sub_1400c1130 (SkyrimSE.exe 1.7.104.0, 130 bytes): compiler-generated static-initializer thunk,
 // AutoRegisterCreator<InventoryUpdateData, BSTCreateFactoryManager<BSFixedString,IUIMessageData,16>>.
@@ -13,7 +14,7 @@ void* MessageDataFactoryManager_GetSingleton();                                 
 void  BSTScatterTable_Insert_8e860(void* table, void* key, void** creator, void* out) throw(...);   // table register
 int   atexit(void (*)());
 void  dtor_1417abb80();
-extern const char str_1419846e8[];
+extern const char DAT_1419846e8[];
 extern const char vtbl_1419846b0[];                                // factory vftable (installed during register)
 extern const char vtbl_1419846d0[];                                // final creator vftable
 extern const void* DAT_143258af0;                                   // creator object (vftable slot)
@@ -24,7 +25,7 @@ extern "C" void sub_1400c1130() {
         char key[16];
         void* creator;
         char out[8];
-        void* id = BSFixedString_ctor_b0f90(key, str_1419846e8);
+        void* id = BSFixedString_ctor_b0f90(key, str_InventoryUpdateData);
         DAT_143258af0 = vtbl_1419846b0;
         creator = &DAT_143258af0;
         try { BSTScatterTable_Insert_8e860((char*)MessageDataFactoryManager_GetSingleton() + 8, id, &creator, out); } catch (...) { throw; }

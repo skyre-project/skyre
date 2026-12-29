@@ -5,6 +5,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_14132b830_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -48,7 +49,7 @@ extern "C" unsigned sub_14132b830(void** a1, Struct_14132b830_a2* a2) {
     if (!BSPlatform_BSBethesdaPlatform_IsAvailable((char*)a1[1]))
         return 5;
     LambdaFunc f;
-    f.vt = DAT_141aefac8;
+    f.vt = std_Func_impl_no_alloc_lambda_5745a6f5aa7c37155a76c02c085037fc_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
     f.holder = (void**)a2;
     f.out = &v14;
     void** vt = (void**)a1[0];

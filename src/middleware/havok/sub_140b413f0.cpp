@@ -111,7 +111,7 @@ extern "C" char* sub_140b413f0(hkpMoppBvTreeShape* self, char* a2, Opaque_140b41
     Struct_140b413f0_tls* tls = (Struct_140b413f0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b413f0_cur* cur = (Struct_140b413f0_cur*)tls->unk08;
     if ((char*)cur < (char*)tls->unk18) {
-        *(const void**)&cur->unk00 = DAT_1419eb1b0;
+        *(const void**)&cur->unk00 = str_TtrcMopp;
         unsigned long long t = __rdtsc();
         cur->unk08 = (unsigned)t;
         tls->unk08 = (char*)&cur->unk10;

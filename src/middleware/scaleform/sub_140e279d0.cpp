@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140e279d0_unk00_el_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -92,10 +93,10 @@ extern "C" unsigned int sub_140e279d0(Struct_140e279d0* object /* src: GUESS (lo
     }
     unsigned int styleCount = *(unsigned char*)(unk3E8->unk60 + unk4C);
     unk3E8->unk4C = unk4C + 1;
-    GFxLogBase_LogParse_2b8b0(((Struct_140e279d0_a2*)a2)->unk20, DAT_141a3e910, styleCount);
+    GFxLogBase_LogParse_2b8b0(((Struct_140e279d0_a2*)a2)->unk20, str_GFxReadLineStylesCount, styleCount);
     if (styleCount == 0xFF) {
         styleCount = GFxLoadProcess_ReadU16((char*)a2);
-        GFxLogBase_LogParse_2b8b0(((Struct_140e279d0_a2*)a2)->unk20, DAT_141a3e938, styleCount);
+        GFxLogBase_LogParse_2b8b0(((Struct_140e279d0_a2*)a2)->unk20, str_GFxReadLineStylesCount2, styleCount);
     }
     Struct_140e279d0_v10* v10 = (Struct_140e279d0_v10*)a2->unk3E8;
     if (!v10) v10 = (Struct_140e279d0_v10*)((Struct_140e279d0_a2*)a2)->unk48;
@@ -139,7 +140,7 @@ extern "C" unsigned int sub_140e279d0(Struct_140e279d0* object /* src: GUESS (lo
         return result;
     } else {
         if (styleCount)
-            GFxLogBase_GFxLoadProcess_LogError((long long)((Struct_140e279d0_a2*)a2)->unk20, DAT_141a3e960, styleCount);
+            GFxLogBase_GFxLoadProcess_LogError((long long)((Struct_140e279d0_a2*)a2)->unk20, str_ErrorGFxReadLineStylesTryingToRead, styleCount);
         return result;
     }
 }

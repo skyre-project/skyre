@@ -8,9 +8,9 @@
 extern "C" char DAT_141b02060[];  // "/wallet/serverless/debit"
 extern "C" char DAT_141b01ef0[];  // vftable (intermediate)
 extern "C" char DAT_141b02120[];  // vftable (final)
-extern "C" char DAT_141b0d650[];  // wide "application/json"
-extern "C" char DAT_141af2028[];  // wide "Accept"
-extern "C" char DAT_141af2398[];  // "application/json"
+extern "C" char str_141b0d650[];  // wide "application/json"
+extern "C" char str_141af2028[];  // wide "Accept"
+extern "C" char str_141af2398[];  // "application/json"
 extern "C" char DAT_141b010f0[];
 extern "C" char DAT_141b02000[];  // "amount"
 extern "C" char DAT_141b010d0[];
@@ -50,7 +50,7 @@ struct SmallBuf {
 
 extern "C" long long* sub_1413a3680(long long* a1, long long* a2, long long a3, const char* a4, char* a5, long long* a6) {
     try {
-        bnet_Request_ctor_d39a0(a1, 0x13, DAT_141b02060, 1, 0, 0);
+        bnet_Request_ctor_d39a0(a1, 0x13, str_walletServerlessDebit, 1, 0, 0);
         *a1 = (long long)DAT_141b01ef0;
         void* w = a1 + 0x43f7;
         JsonWriter_ctor_ffec0(w);
@@ -60,8 +60,8 @@ extern "C" long long* sub_1413a3680(long long* a1, long long* a2, long long a3, 
         a6[1] = 0;
         a1[0x4607] = 0;
         bnet_Request_AddAgentHeader_a2e00(a1);
-        const void* accept = DAT_141b0d650;
-        bnet_Request_AddHeader_49740(a1, DAT_141af2028, &accept);
+        const void* accept = wstr_ApplicationJson;
+        bnet_Request_AddHeader_49740(a1, wstr_Accept, &accept);
         *a1 = (long long)DAT_141b02120;
         bnet_Request_AddStandardHeaders(a1);
         long long sp[2] = {0, 0};
@@ -74,10 +74,10 @@ extern "C" long long* sub_1413a3680(long long* a1, long long* a2, long long a3, 
         sp[1] = (long long)c;
         bnet_Request_AddSessionToken(a1, sp, 0);
         sub_1413d4070(a1);
-        bnet_Request_AddHeader_d4050(a1, DAT_141af2398);
+        bnet_Request_AddHeader_d4050(a1, str_ApplicationJson);
         JsonWriter_BeginObject(w);
         JsonWriter_BeginMember(w);
-        JsonWriter_WriteKey(w, DAT_141b010f0);
+        JsonWriter_WriteKey(w, str_currencyExternalId);
         SmallBuf tmp;
         long long* s = JsonText_FromString(&tmp, a4);
         const void* sv = (const void*)s[0];
@@ -86,9 +86,9 @@ extern "C" long long* sub_1413a3680(long long* a1, long long* a2, long long a3, 
         FixedString_Append_8b8d0(w, sv);
         if (tmp.data && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             g_bnet_ModDetails_dtor_ptr(tmp.data);
-        JsonWriter_WriteNumberMember(w, DAT_141b02000, a3);
+        JsonWriter_WriteNumberMember(w, str_amount, a3);
         if (a5[1])
-            JsonWriter_WriteKeyAndText(w, DAT_141b010d0, a5[0] ? str_true : str_false);
+            JsonWriter_WriteKeyAndText(w, str_globalWallet, a5[0] ? str_true : str_false);
         JsonWriter_EndObject(w);
         Ctrl* cb = (Ctrl*)a2[1];
         if (cb) {

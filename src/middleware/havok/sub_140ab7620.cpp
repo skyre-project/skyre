@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: hkClassEnum::getSignature  // src: FO4_PDB (hkClassEnum::getSignature, callerprop (fixpoint) sim 0.73)
 // sub_140ab7620: init hkCrc32StreamWriter-style local (vtbl, 0x1ffff, ~0u), call sub_140ab7660(a1,&obj), return sub_140ab2590(&obj)
 
@@ -18,7 +19,7 @@ extern "C" char DAT_1419bf5a8[];
 struct Opaque_140ab7620_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" unsigned int sub_140ab7620(Opaque_140ab7620_a1* a1) {
     char obj[0x18];
-    *(void**)(obj) = DAT_1419bf5a8;
+    *(void**)(obj) = hkCrc32StreamWriter_vftable;
     ((Struct_140ab7620_obj*)obj)->unk08 = 0x1ffff;
     ((Struct_140ab7620_obj*)obj)->unk10 = 0xffffffffu;
     hkClassEnum_writeSignature(a1, obj);

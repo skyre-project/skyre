@@ -22,7 +22,7 @@ struct Slot {
 extern "C" void** sub_1412c6950(void** a1, Struct_14127e0a0* object /* src: GUESS (low) */) {
     try {
         Struct_14127e350* newCallback = (Struct_14127e350*)g_bnet_ModDetails_dtor_pItem(0x4D0);
-        newCallback->unk00 = DAT_141adfcb8;
+        newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_Content_bnet_HttpResponseInfo_vftable;
         Slot h1;
         Slot h2 = {0, 0};
         unsigned int flag;

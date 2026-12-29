@@ -10,7 +10,7 @@ extern "C" long long hkClass_ctor(void*, const char*, void*, int, void*, int, vo
 extern "C" long long sub_1400eed20() {
     return hkClass_ctor(
         (void*)DAT_143339340,
-        (const char*)DAT_141a95c70,
+        (const char*)str_hkbSetNodePropertyCommand,
         (void*)hkReferencedObjectClass,
         0x30,
         (void*)0,

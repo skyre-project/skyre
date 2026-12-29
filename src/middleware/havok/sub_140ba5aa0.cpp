@@ -1,6 +1,7 @@
 // name: hkpDisableEntityCollisionFilter::hkpDisableEntityCollisionFilter  // src: EXE (constructor, RTTI: sets the vtable of hkpDisableEntityCollisionFilter)
 // hkpDisableEntityCollisionFilter constructor: base ctor, vtable install, field init, returns this.
 #include "types/hkpDisableEntityCollisionFilter.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140ba5aa0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -25,12 +26,12 @@ extern "C" char DAT_1419fa640[];
 
 extern "C" hkpDisableEntityCollisionFilter* sub_140ba5aa0(hkpDisableEntityCollisionFilter* a1) {
     hkpCollisionFilter_ctor((char*)a1);
-    *(void**)(a1) = DAT_1419fa5a8;
-    ((Struct_140ba5aa0_a1*)a1)->unk10 = DAT_1419fa5d0;
-    ((Struct_140ba5aa0_a1*)a1)->unk18 = DAT_1419fa5e8;
-    ((Struct_140ba5aa0_a1*)a1)->unk20 = DAT_1419fa610;
-    ((Struct_140ba5aa0_a1*)a1)->unk28 = DAT_1419fa628;
-    ((Struct_140ba5aa0_a1*)a1)->unk48 = DAT_1419fa640;
+    *(void**)(a1) = hkpDisableEntityCollisionFilter_vftable;
+    ((Struct_140ba5aa0_a1*)a1)->unk10 = hkpDisableEntityCollisionFilter_vftable_10;
+    ((Struct_140ba5aa0_a1*)a1)->unk18 = hkpDisableEntityCollisionFilter_vftable_18;
+    ((Struct_140ba5aa0_a1*)a1)->unk20 = hkpDisableEntityCollisionFilter_vftable_20;
+    ((Struct_140ba5aa0_a1*)a1)->unk28 = hkpDisableEntityCollisionFilter_vftable_28;
+    ((Struct_140ba5aa0_a1*)a1)->unk48 = hkpDisableEntityCollisionFilter_vftable_48;
     a1->disabledEntities.data = 0;
     a1->disabledEntities.size = 0;
     a1->disabledEntities.capacityAndFlags = 0x80000000u;

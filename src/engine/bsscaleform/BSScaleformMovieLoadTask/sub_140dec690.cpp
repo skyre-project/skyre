@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "skd_ints.h"
+#include "global_names.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 struct GString;
 
@@ -33,7 +34,7 @@ static_assert(sizeof(Struct_140dec690_e) == 0x28, "Struct_140dec690_e layout");
 struct Alloc {
     void** vtbl;
 };
-extern "C" Alloc* qword_143275AE0;  // global memory-heap object (vtbl +0x60 free, +0x70 alloc)
+extern "C" Alloc* DAT_143275ae0;  // global memory-heap object (vtbl +0x60 free, +0x70 alloc)
 
 extern "C" long long BSScatterTable_CheckGrow(void* tbl, void* heap);  // 140de82d0
 extern "C" unsigned long long* GString_ctor_fc640(GString* dst, void* src);  // 140cfc640: string handle copy-construct (2 args in retail)
@@ -48,7 +49,7 @@ static const unsigned long long EMPTY = 0xFFFFFFFFFFFFFFFEULL;
 static __forceinline void releaseValue(unsigned char* e) {
     void* obj = (void*)(((Struct_140dec690_e_2*)e)->unk28 & 0xFFFFFFFFFFFFFFFCULL);
     if (_InterlockedExchangeAdd((volatile long*)((char*)obj + 8), -1) == 1)
-        ((FreeFn)qword_143275AE0->vtbl[0x60 / 8])(qword_143275AE0, obj);
+        ((FreeFn)GMemory_pGlobalHeap->vtbl[0x60 / 8])(GMemory_pGlobalHeap, obj);
 }
 
 extern "C" long long sub_140dec690(Struct_140deb840* table /* src: GUESS (medium) */,
@@ -71,7 +72,7 @@ extern "C" long long sub_140dec690(Struct_140deb840* table /* src: GUESS (medium
             }
             off += 0x20;
         } while (--n);
-        ((FreeFn)qword_143275AE0->vtbl[0x60 / 8])(qword_143275AE0, table->unk00);
+        ((FreeFn)GMemory_pGlobalHeap->vtbl[0x60 / 8])(GMemory_pGlobalHeap, table->unk00);
         table->unk00 = 0;
         return n;
     }
@@ -83,7 +84,7 @@ extern "C" long long sub_140dec690(Struct_140deb840* table /* src: GUESS (medium
         cap = 8;
     }
     int flags = 2;
-    long long* nt = (long long*)((AllocFn)qword_143275AE0->vtbl[0x70 / 8])(qword_143275AE0, heap, 0x20 * cap + 0x10, &flags);
+    long long* nt = (long long*)((AllocFn)GMemory_pGlobalHeap->vtbl[0x70 / 8])(GMemory_pGlobalHeap, heap, 0x20 * cap + 0x10, &flags);
     nt[0] = 0;
     nt[1] = cap - 1;
     for (unsigned long long k = 0; k < cap; k++)
@@ -146,7 +147,7 @@ extern "C" long long sub_140dec690(Struct_140deb840* table /* src: GUESS (medium
             }
             off += 0x20;
         } while (--left);
-        ((FreeFn)qword_143275AE0->vtbl[0x60 / 8])(qword_143275AE0, table->unk00);
+        ((FreeFn)GMemory_pGlobalHeap->vtbl[0x60 / 8])(GMemory_pGlobalHeap, table->unk00);
     }
     *(long long**)&table->unk00 = tmp;
     tmp = 0;

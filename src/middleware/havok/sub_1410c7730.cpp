@@ -64,8 +64,8 @@ extern "C" __int64 sub_1410c7730(Struct_1410c7730_a1* constraints /* src: GUESS 
             void* errorStream[4];
             char buffer[536];
             hkErrStream_ctor(errorStream, buffer, 0x200);
-            hkOstream_write_char_const((char*)errorStream, DAT_141a92380);
-            ((hkError*)hkSingleton_hkError_s_instance)->message(1, 0xABBA876D, buffer, DAT_141a92330, 0x133);
+            hkOstream_write_char_const((char*)errorStream, str_UnusualAligningConstraintSpacesOfAStiff);
+            ((hkError*)hkSingleton_hkError_s_instance)->message(1, 0xABBA876D, buffer, str_UtilsHkaRagdollUtilsCpp, 0x133);
             hkOstream_dtor_aeed0(errorStream);
         }
     }

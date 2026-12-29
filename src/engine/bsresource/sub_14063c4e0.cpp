@@ -4,7 +4,7 @@
 #include "types/Struct_140ec9c20.h"
 #include "global_names.h"  // global names
 struct AppResourceCaching___A0xae50f340__Manager;
-extern "C" char DAT_1417ff758[];
+extern "C" char str_1417ff758[];
 extern "C" char* DAT_143230100;
 extern "C" int DAT_1432300d0;
 extern "C" int DAT_1432300e4;
@@ -60,7 +60,7 @@ LABEL_2:
     cfg = (Struct_14063be60*)g_pBSTEventSink;
     *dst = 0;
     if (cfg->unk12D && token[0]) {
-        hash = BSResource_SkipPrefix_cdfc0(token, DAT_1417ff758);
+        hash = BSResource_SkipPrefix_cdfc0(token, str_Data_copy3);
         BSResource_ID_ctor(key, (const void*)hash);
         if (keyVal == g_AppResourceCaching_Manager_RegisterName_int) {
             tmpInt = keyExtra;

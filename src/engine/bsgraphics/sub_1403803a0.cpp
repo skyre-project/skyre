@@ -27,9 +27,9 @@ extern "C" float DAT_1420d69c8;
 extern "C" char DAT_1417e038c[];
 extern "C" char DAT_1417e0400[];
 
-extern "C" char str_141840898[];
-extern "C" char str_14184089c[];
-extern "C" char str_141841758[];
+extern "C" char DAT_141840898[];
+extern "C" char DAT_14184089c[];
+extern "C" char DAT_141841758[];
 extern "C" char str_1418441f8[];
 extern "C" char str_141844218[];
 extern "C" char str_141844258[];
@@ -76,7 +76,7 @@ extern "C" bool sub_1403803a0(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptDat
             if (memcmp(buf0, str_toggle, 7) == 0) {
                 bool newVal = !g_CharacterLight_Execute_flag;
                 g_CharacterLight_Execute_flag = newVal;
-                ConsoleLog_PrintLine(g_pConsoleLog, str_CharacterLightingIsNowS, newVal ? str_141840898 : str_14184089c);
+                ConsoleLog_PrintLine(g_pConsoleLog, str_CharacterLightingIsNowS, newVal ? str_ON : str_OFF);
                 return true;
             }
             if (memcmp(buf0, str_on, 3) == 0) {
@@ -84,7 +84,7 @@ extern "C" bool sub_1403803a0(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptDat
                 ConsoleLog_PrintLine(g_pConsoleLog, str_CharacterLightingIsNowON);
                 return true;
             }
-            if (memcmp(buf0, str_141841758, 4) == 0) {
+            if (memcmp(buf0, str_off, 4) == 0) {
                 g_CharacterLight_Execute_flag = false;
                 ConsoleLog_PrintLine(g_pConsoleLog, str_CharacterLightingIsNowOFF);
                 return true;
@@ -150,7 +150,7 @@ extern "C" bool sub_1403803a0(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptDat
     }
 
     ConsoleLog_PrintLine(g_pConsoleLog, str_ClCharacterLightUsage);
-    ConsoleLog_PrintLine(g_pConsoleLog, str_ClOnOffToggleEnableDisableGloballyCurrentlyS, g_CharacterLight_Execute_flag ? str_141840898 : str_14184089c);
+    ConsoleLog_PrintLine(g_pConsoleLog, str_ClOnOffToggleEnableDisableGloballyCurrentlyS, g_CharacterLight_Execute_flag ? str_ON : str_OFF);
     ConsoleLog_PrintLine(g_pConsoleLog, str_ClApplyApplyCharacterLightingToSelectedRef);
     ConsoleLog_PrintLine(g_pConsoleLog, str_ClRemoveRemoveCharacterLightingFromSelected);
     ConsoleLog_PrintLine(g_pConsoleLog, str_ClRimAmountAlterRimBrightnessCurrentlyF, (double)g_CharacterLight_Execute_float);

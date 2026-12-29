@@ -12,7 +12,7 @@ extern "C" hkbGetUpModifier* sub_140b0fdf0(hkbGetUpModifier* a1, hkbGetUpModifie
     hkbNode_ctor((void**)a1, (char*)mod);
     *(char**)a1 = hkbModifier_vftable;
     a1->enable = (unsigned char)mod->enable;
-    *(char**)a1 = DAT_1419e0830;
+    *(char**)a1 = hkbGetUpModifier_vftable;
     *(uint64_t*)&a1->timeSinceBegin = 0;
     a1->initNextModify = 0;
     hkString_memCpy((char*)&a1->groundNormal, (char*)&mod->groundNormal, (char*)0x1e);

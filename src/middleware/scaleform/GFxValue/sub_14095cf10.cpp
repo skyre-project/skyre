@@ -76,5 +76,5 @@ extern "C" void sub_14095cf10() {
     }
     void* v0;
     // DAT_143258220 holds the pointer: one load, then +0x10 (retail: mov rax,[DAT_143258220]; mov rcx,[rax+0x10])
-    FxValue_AssignAndInvokeCall(((Struct_14095cf10_DAT_143258220*)pMainMenu_G)->unk10, DAT_14197bac8, (Provider*)&((Struct_14095cf10_fr*)fr)->unk20, v0);
+    FxValue_AssignAndInvokeCall(((Struct_14095cf10_DAT_143258220*)pMainMenu_G)->unk10, str_ConfirmContinue, (Provider*)&((Struct_14095cf10_fr*)fr)->unk20, v0);
 }

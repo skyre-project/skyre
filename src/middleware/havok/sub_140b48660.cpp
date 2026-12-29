@@ -21,7 +21,7 @@ struct Opaque_140b48660_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void* sub_140b48660(hkpCompressedSampledHeightFieldShape* heightFieldShape, Opaque_140b48660_a2* info, HfIn* in, float quantizationOffset, float quantizationScale) {
     hkpCompressedSampledHeightFieldShape* self = heightFieldShape;
     hkpSampledHeightFieldShape_ctor(heightFieldShape, info, 1);
-    *(void**)self = DAT_1419eabc0;
+    *(void**)self = hkpCompressedSampledHeightFieldShape_vftable;
     self->storage.data = 0;
     self->storage.size = 0;
     self->storage.capacityAndFlags = 0x80000000u;

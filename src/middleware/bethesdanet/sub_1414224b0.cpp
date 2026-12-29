@@ -8,6 +8,7 @@
 #include "bnet_b_weak_ptr.h"
 #include "bnet_small_vector_ends.h"
 #include "bs_bnet_operation.h"
+#include "global_names.h"
 
 namespace {
 using Bytes = bnet::SmallVector<char, 0x2000>;
@@ -98,7 +99,7 @@ __forceinline void MoveAssign(bnet::AsyncOperationProxy* self, bnet::AsyncOperat
 extern "C" void sub_1414224b0(Struct_1414224b0_handler* self /* src: GUESS (high) */) {
     msvc::LockedPointer connection(&self->connection);  // src: GUESS (high)
     if (!connection.object) {
-        bnet_MessageHandler_FailWithText(self, kClosed, DAT_141b13458);
+        bnet_MessageHandler_FailWithText(self, kClosed, str_Receive);
         return;
     }
     FixedVector_resize_22750(&self->buffer, kReceiveSize);

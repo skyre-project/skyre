@@ -25,7 +25,7 @@ extern "C" hkbEvaluateHandleModifier* sub_140b09420(hkbEvaluateHandleModifier* a
     a1->id = 0xFFFF;
     a1->cloneState = 0;
     a1->enable = 1;
-    *(void**)a1 = DAT_1419dfed8;
+    *(void**)a1 = hkbEvaluateHandleModifier_vftable;
     a1->handle = 0;
     (*(__m128*)&a1->handlePositionOut.x) = *(const __m128*)kVec4_Zero_copy2;
     (*(__m128*)&a1->handleRotationOut.x) = *(const __m128*)kVec4_0_0_0_1_copy3;
@@ -33,7 +33,7 @@ extern "C" hkbEvaluateHandleModifier* sub_140b09420(hkbEvaluateHandleModifier* a
     *(int*)&a1->extrapolationTimeStep = 0;
     *(unsigned int*)&a1->handleChangeSpeed = 0x3F800000u;
     a1->handleChangeMode = 0;
-    *(void**)&a1->oldHandle = DAT_1419dd4b8;
+    *(void**)&a1->oldHandle = hkbHandle_vftable;
     *(int*)&a1->oldHandle.memSizeAndFlags = 0x1FFFF;
     return a1;
 }

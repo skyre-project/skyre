@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: `dynamic initializer for 'kProcedureLockParamTypes''  // src: LE_MAP (??__EkProcedureLockParamTypes@@YAXXZ, matched by unique string "WarnBeforeLocking")
 // sub_140083b80: compiler-generated static-initializer (package-data definition table), VA 0x140083b80, 159 bytes.
 // Fills definition-table slots; the type-check singletons are thread-safe function-local statics of
@@ -29,7 +30,7 @@ template <class A, class B> __forceinline BGSPackageDataTypeCheck<A, B>* GetType
 extern "C" void sub_140083b80()
 {
     DAT_1420b17d8 = sub_1404732d0();
-    DAT_1420b17e8 = (void*)str_1418cd8d0;
+    DAT_1420b17e8 = (void*)str_WarnBeforeLocking;
     DAT_1420b17e0 = true;
     DAT_1420b17f0 = GetTypeCheck<BGSPackageDataBool, BGSPackageDataBool>();
     DAT_1420b17f8 = false;

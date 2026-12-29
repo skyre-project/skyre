@@ -2,6 +2,7 @@
 // sub_141295f90: starts the download of a file into the buffer of a download (its buffer, size and user value), with a callback
 // that keeps the download. Returns `result`.
 #include "bnet_download_file.h"
+#include "global_names.h"
 
 namespace {
 // Struct_141295f90_download: what the download of sub_141295360 keeps; src: SHAPE
@@ -21,6 +22,6 @@ extern "C" void DestroyObject_95f60(void* lambda);  // 141295f60: destroys the l
 
 extern "C" download_file::Operation* sub_141295f90(download_file::Operation* result /* src: GUESS (high) */, const char* address /* src: GUESS (medium) */,
                                                    Struct_141295f90_download* download /* src: GUESS (medium) */) {
-    static constexpr download_file::Kind kKind = {DAT_141ad3f68, DestroyObject_95f60, vtbl_141ad1568};
+    static constexpr download_file::Kind kKind = {bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_std_shared_ptr_bne_4, DestroyObject_95f60, vtbl_141ad1568};
     return download_file::Start(kKind, result, address, download->unk38, download->buffer, download->size, download);
 }

@@ -39,7 +39,7 @@ extern "C" void* GString_ctor_fc860(void* out, const char* str);  // 140cfc860
 extern "C" void Menu_TranslateTextCallback();  // 140991e30
 extern "C" void UIMessageQueue_AddMessage_On_87210();  // 140987210
 extern "C" char DAT_1419769d8[];
-extern "C" char DAT_14196f4b0[];
+extern "C" char str_14196f4b0[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" __declspec(thread) int boot_tls2a08;
@@ -122,7 +122,7 @@ long long TutorialMenu::Accept_140987140(FxDelegateHandler__CallbackProcessor* p
         // last reference dropped: release through the manager's vtable (slot 0x0C)
         if (_InterlockedExchangeAdd((volatile long*)&((TaggedRef*)((uintptr_t)firstName & ~(uintptr_t)3))->refCount, -1) == 1)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)firstName & ~(uintptr_t)3));
-        GString_ctor_fc860(&secondName, DAT_14196f4b0);
+        GString_ctor_fc860(&secondName, str_CloseMenu);
         long long result = ((long long (*)(void*, void**, void*))(*(FxDelegateHandler__CallbackProcessor_vtbl**)(processor))->Process)(processor, &secondName, (void*)UIMessageQueue_AddMessage_On_87210);
         if (_InterlockedExchangeAdd((volatile long*)&((TaggedRef*)((uintptr_t)secondName & ~(uintptr_t)3))->refCount, -1) == 1)
             return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)((uintptr_t)secondName & ~(uintptr_t)3));

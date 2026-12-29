@@ -16,8 +16,8 @@ extern "C" long long DAT_143271e58;
 extern "C" long long sub_1400e1ba0() {
     long long result = (long long)GetGlobal_49610();
     DAT_143271e50 = (void*)result;
-    hkxAttributeHolderTypeInfo = (void*)DAT_141a15340;
-    DAT_143271e38 = (void*)DAT_141a15358;
+    hkxAttributeHolderTypeInfo = (void*)str_hkxAttributeHolder;
+    DAT_143271e38 = (void*)str_hkxAttributeHolder_2;
     DAT_143271e40 = (void*)hkxAttributeHolder_dtor_46fb0;
     DAT_143271e48 = (void*)sub_140c46fd0;
     DAT_143271e58 = 0x20;

@@ -5,6 +5,7 @@
 #include "types/GFxLog.h"
 #include "types/GFxActionLogger.h"
 #include "types/GASEnvironment.h"
+#include "global_names.h"
 #pragma strict_gs_check(on)
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" void sub_140d1ad40(void* ctx, const char* fmt, void* args, void* obj);
@@ -37,7 +38,7 @@ extern "C" void sub_140d2b910(GASEnvironment* self, const char* pfmt, ...) {
                 ctx.cnt = 2;
                 ctx.buf = buf;
                 ctx.cap = 0x100;
-                sub_140d1ad40(&ctx, str_141a28e88, args, &pASLogger->LogSuffix);
+                sub_140d1ad40(&ctx, str_01, args, &pASLogger->LogSuffix);
                 ((void (*)(void*, unsigned, char*, char*))(*(GFxLog_vtbl**)log)->LogMessageVarg)(log, 0x20, buf, va);
             } else {
                 ((void (*)(void*, unsigned, const char*, char*))(*(GFxLog_vtbl**)log)->LogMessageVarg)(log, 0x20, pfmt, va);

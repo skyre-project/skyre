@@ -1,5 +1,6 @@
 // name: Setting_fLightingOutputColourClampPostLit_General_Init  // src: EXE (the SettingT<INIPrefSettingCollection> at 1420d8cf8 is the setting "fLightingOutputColourClampPostLit:General")
 #include <windows.h>
+#include "global_names.h"
 
 extern "C" void* SettingT_INIPrefSettingCollection_InitCollection();  // 1401b5310
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -22,7 +23,7 @@ extern "C" int sub_140107110() throw(...) {
     {
         TagScope t;
         p = SettingT_INIPrefSettingCollection_InitCollection();
-        (*(void (**)(void*, void*))(*(char**)p + 8))(p, DAT_1420d8cf8);
+        (*(void (**)(void*, void*))(*(char**)p + 8))(p, fLightingOutputColourClampPostLit_General_Setting);
     }
     return crt_atexit(Setting_fLightingOutputColourClampPostLit_General_AtExit);
 }

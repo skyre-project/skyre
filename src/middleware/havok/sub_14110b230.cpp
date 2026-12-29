@@ -114,10 +114,10 @@ static_assert(sizeof(Struct_14110b230_v20) == 0x20, "Struct_14110b230_v20 layout
 
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned long DAT_14325a8e0;
-extern "C" char DAT_1419f5970[];
+extern "C" char str_1419f5970[];
 extern "C" char DAT_141a980f0[];
 extern "C" char DAT_141a980f8[];
-extern "C" char DAT_1419ba240[];
+extern "C" char str_1419ba240[];
 extern "C" void hkExportImpulsesAndRhs_Thunk();  // 140c263a0
 extern "C" void hkSolveConstraints(void*, void*, void*, void*);  // 140c12e20
 extern "C" void hkJobQueue_addJob_f9700(void*, void*, void*, void*);  // 140bf9700
@@ -152,8 +152,8 @@ extern "C" __int64 sub_14110b230(char** a1, hkJobQueue* jobQueue, Struct_14110b2
     Struct_14110b230_Value* Value = (Struct_14110b230_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110b230_v7* unk08 = (Struct_14110b230_v7*)Value->unk08;
     if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = DAT_1419f5970;
-        unk08->unk10 = DAT_141a980f0;
+        unk08->unk00 = str_LtIntegrate;
+        unk08->unk10 = str_StSolve;
         unk08->unk08 = __rdtsc();
         Value->unk08 = (unsigned long long)&unk08->unk18;
     }
@@ -191,7 +191,7 @@ extern "C" __int64 sub_14110b230(char** a1, hkJobQueue* jobQueue, Struct_14110b2
     Struct_14110b230_v17* monitorStream = (Struct_14110b230_v17*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110b230_v18* timerCommand = (Struct_14110b230_v18*)monitorStream->unk08;
     if ((unsigned long long)timerCommand < monitorStream->unk18) {
-        timerCommand->unk00 = DAT_141a980f8;
+        timerCommand->unk00 = str_StSolverExport;
         timerCommand->unk08 = __rdtsc();
         monitorStream->unk08 = (unsigned long long)&timerCommand->unk10;
     }
@@ -200,7 +200,7 @@ extern "C" __int64 sub_14110b230(char** a1, hkJobQueue* jobQueue, Struct_14110b2
     Struct_14110b230_v20* endStream = (Struct_14110b230_v20*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110b230_v21* endCommand = (Struct_14110b230_v21*)endStream->unk08;
     if ((unsigned long long)endCommand < endStream->unk18) {
-        endCommand->unk00 = DAT_1419ba240;
+        endCommand->unk00 = str_lt;
         endCommand->unk08 = __rdtsc();
         endStream->unk08 = (unsigned long long)&endCommand->unk10;
     }

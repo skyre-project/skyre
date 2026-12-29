@@ -44,7 +44,7 @@ __forceinline void profRec(const char* s) {
     }
 }
 struct ProfGuard {
-    __forceinline ProfGuard() { profRec(DAT_141a1af50); }
+    __forceinline ProfGuard() { profRec(str_TtShapeCollection); }
     __forceinline ~ProfGuard() { profRec(str_Et); }
 };
 }

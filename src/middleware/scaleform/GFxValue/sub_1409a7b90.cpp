@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: Journal_HelpTopics_FillList  // src: GUESS (confidence: medium) (adds an object with text and index for each help topic)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Loop over a1's entry array: vtable-driven fetch, text/index field writes, conditional releases (RAII ref guard).
@@ -55,7 +56,7 @@ static_assert(sizeof(Struct_1409a7b90_p) == 0x18, "Struct_1409a7b90_p layout");
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
-extern "C" char DAT_1418eecd4[];
+extern "C" char str_1418eecd4[];
 extern "C" char DAT_141975258[];
 
 namespace {
@@ -104,7 +105,7 @@ extern "C" __int64 sub_1409a7b90(Struct_1409a7b90_a1* topicList /* src: GUESS (m
         }
         t.v12 = 4;
         t.v13 = *(double*)&topicName;
-        GFxValue_ObjectInterface_SetMember((void**)r.v14, (char*)r.v16, DAT_1418eecd4, &t.v11, (r.v15 & 0x8f) == 8);
+        GFxValue_ObjectInterface_SetMember((void**)r.v14, (char*)r.v16, str_text, &t.v11, (r.v15 & 0x8f) == 8);
         int unk10 = a2->unk10;
         double topicIndex = (double)(unsigned int)unk10;
         a2->unk10 = unk10 + 1;
@@ -114,7 +115,7 @@ extern "C" __int64 sub_1409a7b90(Struct_1409a7b90_a1* topicList /* src: GUESS (m
         }
         t.v12 = 3;
         t.v13 = topicIndex;
-        GFxValue_ObjectInterface_SetMember((void**)r.v14, (char*)r.v16, DAT_141975258, &t.v11, (r.v15 & 0x8f) == 8);
+        GFxValue_ObjectInterface_SetMember((void**)r.v14, (char*)r.v16, str_index, &t.v11, (r.v15 & 0x8f) == 8);
         Struct_1409a7b90_p* p = (Struct_1409a7b90_p*)a2->unk08;
         GFxValue_ObjectInterface_PushBack((void**)p->unk00, (char*)p->unk10, &r.v14);
         if ((t.v12 & 0x40) != 0) {

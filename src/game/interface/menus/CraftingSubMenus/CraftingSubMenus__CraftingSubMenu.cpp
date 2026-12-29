@@ -145,7 +145,7 @@ struct VObj;
 extern "C" bool GFxValue_ObjectInterface_GetMember(void* ctx, void* obj, const void* key, void* out, bool flag);
 extern "C" bool GFxValue_ObjectInterface_SetMember(void* self, void* slot2, const void* key, void* out, char flag);
 extern "C" char DAT_141973a30[];
-extern "C" char DAT_1418eecd4[];
+extern "C" char str_1418eecd4[];
 namespace {
 struct Slot {
     void* p;
@@ -468,7 +468,7 @@ void CraftingSubMenus__CraftingSubMenu::SetMenuDescription(void* arg__p) {
         value.p = 0;
         value.flags = 4;
         value.tail = arg;
-        GFxValue_ObjectInterface_SetMember(holder.p, holder.tail, DAT_1418eecd4, &value, (holder.flags & 0x8f) == 8);
+        GFxValue_ObjectInterface_SetMember(holder.p, holder.tail, str_text, &value, (holder.flags & 0x8f) == 8);
     }
 }
 

@@ -30,7 +30,7 @@ extern "C" void* sub_140c839c0(void* bodyA, void** bodyB, void* input, void* mgr
     result->unk08 = 0xFFFF;
     result->unk0A = 1;
     result->unk18 = 0xFFFF;
-    result->unk00 = DAT_141a1a470;
+    result->unk00 = hkpSphereTriangleAgent_vftable;
     result->unk10 = mgr;
     hkpCollideTriangleUtil_setupClosestPointTriangleCache((char*)*bodyB + 0x30, &result->unk1C);
     return result;

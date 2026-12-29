@@ -1,6 +1,7 @@
 // name: BSPlatform::BSBNetAccountManager::<operation>AndWait  // src: GUESS (confidence: medium) (the shape of the neighbours that start an operation and wait)
 // The waiting form of an operation that this game does not have: nothing is started, and it waits for "no operation".
 #include "bs_bethesda_platform.h"
+#include "global_names.h"
 
 struct AccountManager {
     BethesdaPlatform* platform;  // 00
@@ -13,8 +14,8 @@ extern "C" BNetResult sub_1412a5f20(AccountManager* self) {
     BNetResult result = BNetResult::kPending;
     if (!self->platform || !self->platform->isInitialized || !sub_1412904a0(DAT_1433516e0))
         return BNetResult::kNotSignedIn;
-    StoreResultFunction onResult(&DAT_141ad8740, &result);
-    DAT_141ad8740.deleteThis(onResult.callable, false);
+    StoreResultFunction onResult(&std_Func_impl_no_alloc_lambda_683144de807f557e3c17db6968054403_void_BSPlatform_BNetResult_unsigned_int64_vftab, &result);
+    std_Func_impl_no_alloc_lambda_683144de807f557e3c17db6968054403_void_BSPlatform_BNetResult_unsigned_int64_vftab.deleteThis(onResult.callable, false);
     BSPlatform_BSAsyncRequestMap_Wait(kNoOperation);
     return result;
 }

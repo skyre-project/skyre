@@ -50,7 +50,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" char off_141962b70[];
+extern "C" char DAT_141962b70[];
 
 namespace {
 
@@ -118,7 +118,7 @@ struct AllocatedObj {
         f4C = td.f1;
         f50 = td.f2;
         f58 = td.m;
-        vtbl = off_141962b70;
+        vtbl = CombatPathT_CombatPathingGoalPolicyExitWater_CombatPathingSearchPolicyStandard_vftable;
     }
 };
 static_assert(sizeof(AllocatedObj) == 0x70, "AllocatedObj layout");

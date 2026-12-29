@@ -3,6 +3,7 @@
 #include <string.h>
 // sub_140d91c20: string-to-segment-type dispatch via strcmp (returns 0..4, default 5)
 #include <windows.h>
+#include "global_names.h"
 
 extern "C" int crt_strcmp(const char* a, const char* b);  // 1415a990c
 extern "C" char DAT_141a30710[];
@@ -14,16 +15,16 @@ extern "C" char DAT_141a30760[];
 extern "C" int sub_140d91c20(const char*** a1) {
     int otherStyle = 5;
     const char* v2 = **a1;
-    int result = crt_strcmp(v2, DAT_141a30710);
+    int result = crt_strcmp(v2, str_compositionSegment);
     if (result) {
-        if (!crt_strcmp(v2, DAT_141a30728)) {
+        if (!crt_strcmp(v2, str_clauseSegment)) {
             return 1;
-        } else if (!crt_strcmp(v2, DAT_141a30738)) {
+        } else if (!crt_strcmp(v2, str_convertedSegment)) {
             return 2;
-        } else if (!crt_strcmp(v2, DAT_141a30750)) {
+        } else if (!crt_strcmp(v2, str_phraseLengthAdj)) {
             return 3;
         } else {
-            result = crt_strcmp(v2, DAT_141a30760);
+            result = crt_strcmp(v2, str_lowConfSegment);
             return (result == 0) ? 4 : otherStyle;
         }
     }

@@ -15,7 +15,7 @@ extern "C" unsigned long long sub_1400ac8c0() {
     *(unsigned long long*)g_ConcreteExplosionFactory_Explosion_0_delete_ptr = 0x0ULL;
     *(unsigned char*)g_ConcreteExplosionFactory_Explosion_0_delete_flag = 0x1u;
 L_1400ac8db:
-    rax = (unsigned long long)DAT_1420b9438;
+    rax = (unsigned long long)g_ConcreteExplosionFactory_Explosion_0;
     rcx = (unsigned long long)IExplosionFactory_dtor_a0750;
     *(unsigned long long*)g_pConcreteExplosionFactory = rax;
     return crt_atexit(rcx, rdx, r8, r9);

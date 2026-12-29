@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: `dynamic initializer for 'autoRegBGSPackageDataLocationSelector''  // src: LE_MAP (??__EautoRegBGSPackageDataLocationSelector@@YAXXZ, matched by unique string "LocationSelector")
 // sub_140081cd0: compiler-generated static-initializer thunk, AutoRegisterFactory/AutoRegisterCreator for
 // BGSPackageDataLocation (key "LocationSelector"). Builds the key string, installs the factory vftable in the
@@ -22,7 +23,7 @@ extern "C" void sub_140081cd0()
 {
     {
         char key[16];
-        void* id = BSFixedString_ctor_b0f90(key, str_1418c52f0);
+        void* id = BSFixedString_ctor_b0f90(key, str_LocationSelector);
         DAT_1431e91c8 = (void*)vtbl_1418c5078;
         {
             char out;

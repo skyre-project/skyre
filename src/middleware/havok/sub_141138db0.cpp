@@ -25,7 +25,7 @@ extern "C" char DAT_141a98d88[];
 extern "C" char DAT_141a98718[];
 
 extern "C" void** sub_141138db0(Struct_141138db0_self* self) {
-    self->unk00 = DAT_141a98d88;
+    self->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_AllHitsCollector_vftable;
     int v2 = self->unk14;
     self->unk10 = 0;
     if (v2 >= 0) {
@@ -35,6 +35,6 @@ extern "C" void** sub_141138db0(Struct_141138db0_self* self) {
     }
     self->unk08 = 0;
     self->unk14 = 0x80000000u;
-    self->unk00 = DAT_141a98718;
-    return (void**)DAT_141a98718;
+    self->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector_vftable;
+    return (void**)hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector_vftable;
 }

@@ -3,6 +3,7 @@
 // Dispatches a BNet result callback: if the platform check passes, builds a functor and forwards it; otherwise sets result 5.
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1412c4630_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -29,7 +30,7 @@ extern "C" unsigned sub_1412c4630(Struct_1412c4630_a1* self /* src: GUESS (mediu
         if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08)) {
             unsigned char buffer[40];
             unsigned long long v9[11];
-            v9[0] = (unsigned long long)DAT_141adff80;
+            v9[0] = (unsigned long long)std_Func_impl_no_alloc_lambda_bfb1ab4e1b67fe4917494ce948904dda_void_BSPlatform_BNetResult_unsigned_int64_vftab;
             v9[1] = (unsigned long long)(&status);
             v9[7] = (unsigned long long)v9;
             Rec* copy = BSPlatform_ContentId_ContentId_Copy((Rec*)buffer, (const Rec*)object);

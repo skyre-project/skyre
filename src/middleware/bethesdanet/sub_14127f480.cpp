@@ -22,7 +22,7 @@ extern "C" bool bnet_Logger_GoesToReport(void* a, unsigned int b);  // 14128c1a0
 extern "C" void** sub_14127f480(void** a1, void** a2, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     if (room >= 0x18) {
         *a1 = buffer;
-        *buffer = DAT_141ad1bc0;
+        *buffer = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_std_shared_ptr_bne;
         buffer[1] = 0;
         buffer[2] = 0;
         buffer[1] = a2[0];
@@ -30,25 +30,25 @@ extern "C" void** sub_14127f480(void** a1, void** a2, void** buffer /* src: GUES
         a1[1] = (void*)DestroyObject_84e30;
         *a2 = 0;
         a2[1] = 0;
-        *buffer = DAT_141ad1be8;
+        *buffer = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_std_shared_ptr_bne_2;
         return a1;
     } else {
         if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 0)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(size_t)(unsigned int)g_BSPlatform_BNet_FillContentInfo_index) <= 0)
-                bnet_Logger_Log_bnet_BdkMemoryLogT(nullptr, DAT_141acd8d0, 0x18u);
+                bnet_Logger_Log_bnet_BdkMemoryLogT(nullptr, str_bnetStdFunctionalAllocation, 0x18u);
             if (bnet_Logger_GoesToReport(nullptr, g_BSPlatform_BNet_FillContentInfo_index))
-                bnet_ReportLog_bdk_memory(nullptr, DAT_141acd8d0, 0x18u);
+                bnet_ReportLog_bdk_memory(nullptr, str_bnetStdFunctionalAllocation, 0x18u);
         }
         void** copy = (void**)g_bnet_ModDetails_dtor_pItem(0x18);
         *a1 = copy;
-        *copy = DAT_141ad1bc0;
+        *copy = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_std_shared_ptr_bne;
         copy[1] = 0;
         copy[2] = 0;
         copy[1] = a2[0];
         copy[2] = a2[1];
         *a2 = 0;
         a2[1] = 0;
-        *copy = DAT_141ad1be8;
+        *copy = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_std_shared_ptr_bne_2;
         a1[1] = (void*)bnet_DeleteObject_7f280;
         return a1;
     }

@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1412be160_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -85,7 +86,7 @@ extern "C" unsigned int sub_1412be160(void** a1, Struct_1412be160_a2* a2) {
         alignas(8) unsigned char impl_ff[0x40];  // frame_fix: retail frame object v12 (impl), class 25
         typedef FuncImpl impl_ff_t;
         impl_ff_t& impl = *reinterpret_cast<impl_ff_t*>(impl_ff + 0x0);
-        impl.vt = (void**)DAT_141ade978;
+        impl.vt = (void**)std_Func_impl_no_alloc_lambda_c4992977bc83d23dd7ddc83777ebf0f9_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
         impl.caps = v11;
         void*** volatile v14 = &impl.vt;
         Release g = {&v11};

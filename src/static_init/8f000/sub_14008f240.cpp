@@ -50,6 +50,6 @@ extern "C" void sub_14008f240()
         idx = BSTArrayBase_AddUninitialized(DAT_1432043a0, &f, DAT_143204398, 0x18);
     }
     if (idx != 0xFFFFFFFFu)
-        BGSStoryEventMember_ctor(DAT_143204390 + (unsigned long long)idx * 0x18, 1, str_1418454bc, DAT_1418e63fc);
-    BGSStartQuestEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), str_1418e66b0, DAT_1418e66a4, (const void*)&DAT_143204390, true);
+        BGSStoryEventMember_ctor(DAT_143204390 + (unsigned long long)idx * 0x18, 1, str_Quest, str_Q1);
+    BGSStartQuestEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), str_QuestStart, str_QSTR, (const void*)&DAT_143204390, true);
 }

@@ -3,6 +3,7 @@
 #include "types/hkStreamReader.h"
 #include "types/hkXmlLexAnalyzer.h"
 #include <stdint.h>
+#include "global_names.h"
 extern "C" char DAT_141a1f1d0[];
 struct hkStreamReader;
 extern "C" hkParserBuffer* hkParserBuffer_ctor(hkParserBuffer* a1, hkStreamReader* a2);  // 140cc07f0
@@ -96,7 +97,7 @@ __forceinline uint8_t PeekChar(char* s) {
 char* hkXmlLexAnalyzer::ctor(hkStreamReader* reader /* src: FO4_PDB */ /* name src: FO4_PDB */) {
     SKD_FN(140cc79d0);
     *(unsigned int*)&this->memSizeAndFlags = 0x1ffff;
-    *(void**)this = DAT_141a1f1d0;
+    *(void**)this = hkXmlLexAnalyzer_vftable;
     hkParserBuffer_ctor(&this->buffer, reader);
     this->state = 0;
     return (char*)this;

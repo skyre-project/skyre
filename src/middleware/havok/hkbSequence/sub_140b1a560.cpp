@@ -13,7 +13,7 @@ extern "C" hkbSequenceInternalState* sub_140b1a560(void) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
     hkbSequenceInternalState* r = (hkbSequenceInternalState*)mm->blockAlloc(0x58);
-    *(char**)r = DAT_1419e2508;
+    *(char**)r = hkbSequenceInternalState_vftable;
     *(unsigned int*)&r->memSizeAndFlags = 0x1FFFF;
     r->nextSampleEvents.data = 0;
     r->nextSampleEvents.size = 0;

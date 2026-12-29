@@ -8,9 +8,9 @@ extern "C" void ITempEffectFactory_UnregisterFactory(unsigned char);  // 1404a97
 
 extern "C" void** sub_14178d250() {
     try {
-        DAT_1420b2f50 = ConcreteTempEffectFactory_BSTempEffectSPG_6_vftable;
+        g_ConcreteTempEffectFactory_BSTempEffectSPG_6 = ConcreteTempEffectFactory_BSTempEffectSPG_6_vftable;
         ITempEffectFactory_UnregisterFactory(6);
-        DAT_1420b2f50 = ITempEffectFactory_vftable;
+        g_ConcreteTempEffectFactory_BSTempEffectSPG_6 = ITempEffectFactory_vftable;
         return (void**)ITempEffectFactory_vftable;
     } catch (...) {
         throw;

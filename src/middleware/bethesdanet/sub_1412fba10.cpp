@@ -2,6 +2,7 @@
 // sub_1412fba10: resets BDK counters, moves two function objects, registers callbacks, and sets the created flag
 #include <intrin.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1412fba10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -157,9 +158,9 @@ extern "C" long long sub_1412fba10(Struct_1412fba10_a1* a1, Struct_1412fba10_a2*
 
     if (!bnet_Logger_IsMuted(DAT_143351354, 2)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)DAT_143351354) <= 2)
-            bnet_Log_BDK_Engine_State((void*)2, str_141ae6bd8);
+            bnet_Log_BDK_Engine_State((void*)2, str_BDKCreating);
         if (bnet_Logger_GoesToReport(2, DAT_143351354))
-            bnet_ReportLog_bdk_engine_state((void*)2, str_141ae6bd8);
+            bnet_ReportLog_bdk_engine_state((void*)2, str_BDKCreating);
     }
 
     Struct_1412fba10_src2* src2 = (Struct_1412fba10_src2*)&a2->unk10;

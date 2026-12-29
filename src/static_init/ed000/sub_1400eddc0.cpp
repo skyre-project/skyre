@@ -9,6 +9,6 @@ extern "C" long long hkClass_ctor(void* a, const char* b, void* c, unsigned int 
                                    unsigned int m, unsigned int n);
 
 extern "C" long long sub_1400eddc0() {
-    return hkClass_ctor(hkpConvexVerticesShapeFourVectorsClass, (const char*)DAT_141a1bc00, 0, 0x30, 0, 0, 0, 0,
+    return hkClass_ctor(hkpConvexVerticesShapeFourVectorsClass, (const char*)str_hkpConvexVerticesShapeFourVectors, 0, 0x30, 0, 0, 0, 0,
                          DAT_141a93950, 3, 0, 0, 0, 0);
 }

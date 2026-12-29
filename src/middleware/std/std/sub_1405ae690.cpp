@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: std::_Func_impl_no_alloc::_Move_1405ae690  // src: EXE (RTTI: vtable slot 1 of std::_Func_impl_no_alloc<<>,void,BSPlatform::BNetResult,u64>)
 // sub_1405ae690: init no-alloc std::function impl at rdx from functor at rcx+8, return rdx
 
@@ -14,7 +15,7 @@ extern "C" char DAT_1418f3888[];
 extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
 
 extern "C" void** sub_1405ae690(Struct_1405ae690_a1* a1, void** a2) {
-    a2[0] = DAT_1418f3888;
+    a2[0] = std_Func_impl_no_alloc_lambda_d2c774bcda7859add07b8ed7e6680145_void_BSPlatform_BNetResult_unsigned_int64_vftab;
     BSPlatform_ContentId_ContentId_Copy((Rec*)(a2 + 1), (const Rec*)&a1->unk08);
     return a2;
 }

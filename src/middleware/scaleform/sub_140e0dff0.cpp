@@ -74,7 +74,7 @@ extern "C" long long sub_140e0dff0(GFxLoadProcess* object /* src: GUESS (low) */
     unsigned long long v17;
     GString_ctor_fc9d0(&v17);
     GFxStream_ReadStringWithLength_79810(unk3E8, &v17);
-    GFxLogBase_LogParse_634c0(unk3E8, DAT_141a3d500, (int)*pa, (int)ebp, (int)r15w,
+    GFxLogBase_LogParse_634c0(unk3E8, str_DefineExternalGradientImageTagInfo, (int)*pa, (int)ebp, (int)r15w,
                               (void*)((v17 & 0xFFFFFFFFFFFFFFFCull) + 0xC), (int)((ebx << 8) | edi));
     unsigned v16 = ebp;
     OutRec r;

@@ -76,7 +76,7 @@ struct ObjB {
     static void* operator new(size_t n) { return MMAlloc(n); }
     ObjB(char* a1) {
         rc = 0;
-        vt = (void**)DAT_1418f49a8;
+        vt = (void**)ModManager_DeleteLibraryModConfirmCallback_vftable;
         f10 = 0;
         f18 = ((Struct_ObjB_a0*)a1)->unk08;
         f20 = ((Struct_ObjB_a0*)a1)->unk10;

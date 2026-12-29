@@ -3,6 +3,7 @@
 // sub_140c67780: for each 16-byte {obj, owner} entry in a1's array, call vfunc0 of sub_140ab2380(owner,"hk.PostFinish") on obj; returns end pointer.
 #include "types/Struct_140c67780.h"
 #include <windows.h>
+#include "global_names.h"
 
 extern "C" unsigned int hkClass_getAttribute(char* a);  // 140ab2380
 extern "C" char DAT_141a18d40[];
@@ -21,7 +22,7 @@ extern "C" unsigned __int64 sub_140c67780(Struct_140c67780* self /* src: GUESS (
          (unsigned __int64)unk58 < result;
          result = (unsigned __int64)((HkEnt*)self->unk58 + self->unk60)) {
         char* object = unk58->obj;
-        char* typeInfo = ((char* (*)(char*, char*))hkClass_getAttribute)(unk58->owner, DAT_141a18d40);
+        char* typeInfo = ((char* (*)(char*, char*))hkClass_getAttribute)(unk58->owner, str_hkPostFinish);
         (*(void (**)(char*))(*(char**)typeInfo))(object);
         unk58 += 1;
     }

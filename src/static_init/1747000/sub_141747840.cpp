@@ -10,9 +10,9 @@ extern "C" char DAT_1417df350[];
 
 extern "C" void** sub_141747840() {
     try {
-        DAT_14207b380 = (void*)ConcreteFormFactory_TESObjectWEAP_41_vftable;
+        g_ConcreteFormFactory_TESObjectWEAP_41 = (void*)ConcreteFormFactory_TESObjectWEAP_41_vftable;
         IFormFactory_UnregisterFormFactory(0x29);
-        DAT_14207b380 = (void*)IFormFactory_vftable;
+        g_ConcreteFormFactory_TESObjectWEAP_41 = (void*)IFormFactory_vftable;
         return (void**)IFormFactory_vftable;
     } catch (...) {
         throw;

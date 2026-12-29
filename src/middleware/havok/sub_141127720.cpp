@@ -77,7 +77,7 @@ extern "C" unsigned int sub_141127720(Opaque_141127720_self* self, Struct_141127
     Struct_141127720_Value* Value = (Struct_141127720_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_141127720_v5* unk08 = (Struct_141127720_v5*)Value->unk08;
     if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = DAT_141a98920;
+        unk08->unk00 = str_TtCpuKdTreeBuildSetup;
         unsigned long long timeStamp = __rdtsc();
         unk08->unk08 = timeStamp;
         Value->unk08 = (unsigned long long)&unk08->unk10;

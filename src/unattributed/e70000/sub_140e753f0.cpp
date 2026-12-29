@@ -3,6 +3,7 @@
 #include <math.h>
 #include <stdint.h>
 #include <intrin.h>
+#include "global_names.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
@@ -16,15 +17,15 @@ struct Struct_140e753f0_bgr {
 static_assert(sizeof(Struct_140e753f0_bgr) == 0x8, "Struct_140e753f0_bgr layout");
 }
 
-extern "C" float flt_141B5BF6C;
-extern "C" double dbl_141839E70;
-extern "C" double qword_141B5BE38;
-extern "C" double qword_141976EA0;
+extern "C" float DAT_141b5bf6c;
+extern "C" double DAT_141839e70;
+extern "C" double DAT_141b5be38;
+extern "C" double DAT_141976ea0;
 extern "C" double qword_141A3FEA0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e753f0(const Struct_140e753f0_bgr* bgr /* src: GUESS (high) */, float* h /* src: GUESS (high) */, float* s /* src: GUESS (high) */, float* i /* src: GUESS (high) */) {
-    float scale = flt_141B5BF6C;  // src: GUESS (medium)
+    float scale = kFloat_255;  // src: GUESS (medium)
     float bf = 0.0f;  // src: GUESS (medium)
     float rf = (const uint8_t)bgr->unk02 ? ((float)(const uint8_t)bgr->unk02 / scale) : 0.0f;  // src: GUESS (medium)
     float gf = (const uint8_t)bgr->unk01 ? ((float)(const uint8_t)bgr->unk01 / scale) : 0.0f;  // src: GUESS (medium)
@@ -35,21 +36,21 @@ extern "C" void sub_140e753f0(const Struct_140e753f0_bgr* bgr /* src: GUESS (hig
     double g = (double)gf;  // src: GUESS (medium)
     double h_val = 0.0;  // src: GUESS (medium)
     double b = (double)bf;  // src: GUESS (medium)
-    double i_val = (r + g + b) / dbl_141839E70;  // src: GUESS (medium)
+    double i_val = (r + g + b) / kDouble_3;  // src: GUESS (medium)
     double s_val;  // src: GUESS (medium)
     if (i_val == 0.0) {
-        s_val = qword_141B5BE38;
+        s_val = kDouble_1;
     } else {
         // saturation = 1 - min(r,g,b) / intensity
         double minimumRG = _mm_cvtsd_f64(_mm_min_sd(_mm_set_sd(r), _mm_set_sd(g)));  // src: GUESS (medium)
         double minimumRGB = _mm_cvtsd_f64(_mm_min_sd(_mm_set_sd(minimumRG), _mm_set_sd(b)));  // src: GUESS (medium)
-        s_val = qword_141B5BE38 - minimumRGB / i_val;
+        s_val = kDouble_1 - minimumRGB / i_val;
     }
     if (r != g || g != b) {
         double rg = r - g;  // src: GUESS (medium)
         double gb = g - b;  // src: GUESS (medium)
         double rb = r - b;  // src: GUESS (medium)
-        double num = (rg + r - b) * qword_141976EA0;  // src: GUESS (medium)
+        double num = (rg + r - b) * kDouble_0p5;  // src: GUESS (medium)
         double den = sqrt(gb * rb + rg * rg);  // src: GUESS (medium)
         // hue angle; mirrored when g <= b
         h_val = acos(num / den);

@@ -10,7 +10,7 @@ extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_140ca41f0(hkxMesh* a1) {
-    *(char**)a1 = DAT_141a1b5d0;
+    *(char**)a1 = hkxMesh_vftable;
     char* p = (char*)a1->userChannelInfos.data;
     int n = a1->userChannelInfos.size - 1;
     long long i = n;

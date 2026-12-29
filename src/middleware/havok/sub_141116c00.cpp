@@ -15,7 +15,7 @@ extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_141116c00(hkpMoppCachedShapeMediator* self) {
     self->unk20 = 0;
-    (*(void**)self) = DAT_141a98398;
+    (*(void**)self) = hkpMoppCachedShapeMediator_vftable;
     int unk1C = self->unk1C;
     self->unk18 = 0;
     if (unk1C >= 0) {

@@ -94,7 +94,7 @@ extern "C" void* sub_140b82060(hkpCollisionCallbackUtil* self /* src: LE_MAP */,
     Struct_140b82060_v5* unk08 = (Struct_140b82060_v5*)Value->unk08;
     unsigned long long shapeKey;
     if ((char*)unk08 < (char*)Value->unk18) {
-        unk08->unk00 = DAT_1419f6438;
+        unk08->unk00 = str_TtCollLfUtil;
         unsigned long long t = __rdtsc();
         shapeKey = t & 0xFFFFFFFF00000000ULL;
         unk08->unk08 = t;

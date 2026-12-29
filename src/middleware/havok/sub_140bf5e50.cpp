@@ -9,7 +9,7 @@ extern "C" void hkaAnimationControl_dtor_fd3f0(hkaAnimationControl* self);  // 1
 extern "C" char DAT_141a09e38[];
 extern "C" char DAT_1420bce08[];
 extern "C" void sub_140bf5e50(hkaDefaultAnimationControl* self) {
-    *(void**)self = DAT_141a09e38;
+    *(void**)self = hkaDefaultAnimationControl_vftable;
     RefObj* p = (RefObj*)self->mapper;
     if (p)
         hkReferencedObject_RemoveReference(p);

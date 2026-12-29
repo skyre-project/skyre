@@ -10,7 +10,7 @@ extern "C" hkbDetectCloseToGroundModifier* sub_140b078c0(hkbDetectCloseToGroundM
     hkbNode_ctor((void**)a1, (char*)mod);
     *(char**)a1 = hkbModifier_vftable;
     a1->enable = (char)mod->enable;
-    *(char**)a1 = DAT_1419dfac8;
+    *(char**)a1 = hkbDetectCloseToGroundModifier_vftable;
     a1->closeToGroundEvent.id = -1;
     a1->closeToGroundEvent.payload = 0;
     a1->isCloseToGround = 0;

@@ -17,7 +17,7 @@ extern "C" hkpBinaryAction* sub_140c2e2e0(hkpBinaryAction* self, void* a2, void*
     self->island = 0;
     hkStringPtr_ctor_a76c0((char*)&self->name);
     *(void**)&self->entityA = a2;
-    *(void**)self = DAT_1419f9f78;
+    *(void**)self = hkpBinaryAction_vftable;
     *(void**)&self->entityB = a3;
     if (a3 || a2)
         hkpBinaryAction_referenceBodies(self);

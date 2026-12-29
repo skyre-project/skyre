@@ -14,6 +14,6 @@ extern "C" char off_141a94098[];
 extern "C" char off_1420d2d00[];
 
 extern "C" long long sub_1400ee4d0() {
-    return hkClass_ctor(g_hkClass_5, str_141a95ce0, hkReferencedObjectClass, 0x20, 0, 0,
+    return hkClass_ctor(g_hkClass_5, str_hkbCharacterInfo, hkReferencedObjectClass, 0x20, 0, 0,
                          off_141a94098, 1, off_1420d2d00, 3, 0, 0, 0, 2);
 }

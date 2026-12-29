@@ -13,7 +13,7 @@ extern "C" void hkpTransformShape_setTransform(hkpTransformShape* self, void* ar
 struct Opaque_140b46670_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" char* sub_140b46670(hkpTransformShape* self, hkpShape* shape, Opaque_140b46670_a3* transform /* src: GUESS (medium) */) {
     *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
-    *(void**)self = DAT_1419ea508;
+    *(void**)self = hkpTransformShape_vftable;
     *(void**)&self->userData = 0;
     self->type = 0xf;
     *(void**)&self->childShape = hkpSingleShapeContainer_vftable;

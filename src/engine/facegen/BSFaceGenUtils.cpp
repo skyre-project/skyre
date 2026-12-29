@@ -720,7 +720,7 @@ extern "C" char DAT_1417f7028[];
 // Writes the path of the .tri file (the face shapes) that belongs to a mesh: the same path with another extension. Returns
 // null if there is no path or it has no extension.
 const int kMaxPath = 260;
-extern "C" char DAT_1417f7018[];
+extern "C" char str_1417f7018[];
 // Opaque_14043d250_Source: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14043d250_Source;
 extern "C" char BSResource_IEntryDB_ExistsIn(void* a, void* b);
@@ -1165,7 +1165,7 @@ char* BSFaceGenUtils::GetAsDDSFile(char* apDest /* name src: FO4_PDB */, const c
         return 0;
     // Truncate at the extension so the ".dds" suffix can be appended.
     dotPos->unk00 = 0;
-    crt_sprintf_s_18990(apDest, 0x104, str_SSS, Destination, str_Empty_19, DAT_1417f7018);
+    crt_sprintf_s_18990(apDest, 0x104, str_SSS, Destination, str_Empty_19, str_Dds);
     return apDest;
 }
 

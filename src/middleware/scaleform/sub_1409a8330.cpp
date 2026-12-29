@@ -40,6 +40,6 @@ extern "C" void sub_1409a8330() {
         }
         DAT_1420bc748 = 0;
         DAT_1420bc730 = 0;
-        BSTEventSource_UnregisterSink_45140((void*)g_Main_ctor_ptr, DAT_1420bc728);
+        BSTEventSource_UnregisterSink_45140((void*)g_Main_ctor_ptr, g_JournalInputMapping_RemapHandler);
     }
 }

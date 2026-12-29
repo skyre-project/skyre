@@ -794,7 +794,7 @@ void hkpMultiThreadedSimulation::sub_1410dc390(void* a2, char* a3) {
     Struct_1410dc390_tlsTimer* tlsTimer = (Struct_1410dc390_tlsTimer*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410dc390_tCur* tCur = (Struct_1410dc390_tCur*)tlsTimer->unk08;
     if ((uint64_t)tCur < tlsTimer->unk18) {
-        tCur->unk00 = DAT_141a963b8;
+        tCur->unk00 = str_TtRecollidePSI;
         uint64_t tsc = __rdtsc();
         tCur->unk08 = tsc;
         tlsTimer->unk08 = (uint64_t)&tCur->unk10;
@@ -1170,7 +1170,7 @@ void* hkpMultiThreadedSimulation::removeCollisionPair_1410dcea0(void** a2) {
 void* hkpMultiThreadedSimulation::Destruct_1410dd230(char a2) {
     SKD_FN(1410dd230);
     hkpMultiThreadedSimulation* a1 = this;
-    *(void**)a1 = DAT_1419f4ed8;
+    *(void**)a1 = hkpBroadPhaseListener_vftable;
     if ((a2 & 1) != 0) {
         if ((a2 & 4) == 0) {
             hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue((hkMemoryRouter_s_memoryRouter));
@@ -1186,7 +1186,7 @@ void* hkpMultiThreadedSimulation::Destruct_1410dd230(char a2) {
 void* hkpMultiThreadedSimulation::Destruct_1410dd290(char flags) {
     SKD_FN(1410dd290);
     hkpMultiThreadedSimulation* self = this;
-    *(void**)self = DAT_1419f4ed8;
+    *(void**)self = hkpBroadPhaseListener_vftable;
     if ((flags & 1) != 0) {
         if ((flags & 4) == 0) {
             hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue((hkMemoryRouter_s_memoryRouter));
@@ -1204,7 +1204,7 @@ void* hkpMultiThreadedSimulation::Destruct_1410dd290(char flags) {
 void* hkpMultiThreadedSimulation::Destruct_1410dd2f0(char a2) {
     SKD_FN(1410dd2f0);
     hkpMultiThreadedSimulation* a1 = this;
-    *(void**)a1 = DAT_1419f4ed8;
+    *(void**)a1 = hkpBroadPhaseListener_vftable;
     if ((a2 & 1) != 0) {
         if ((a2 & 4) == 0) {
             hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue((hkMemoryRouter_s_memoryRouter));

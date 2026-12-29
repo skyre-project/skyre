@@ -68,9 +68,9 @@ static_assert(sizeof(Struct_14110aee0_v2) == 0x20, "Struct_14110aee0_v2 layout")
 }
 
 extern "C" unsigned int DAT_14325a8e0;
-extern "C" char DAT_1419f5970[];
+extern "C" char str_1419f5970[];
 extern "C" char DAT_141a980c0[];
-extern "C" char DAT_1419ba240[];
+extern "C" char str_1419ba240[];
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" void hkRigidMotionUtilApplyForcesAndBuildAccumulators(float* p, void* arr, unsigned int n, int m, void* ctx);  // 140b85200
 extern "C" long long hkJobQueue_finishJobAndGetNextJob(void* a, void* b, void* c, int d);  // 140bf9980
@@ -80,8 +80,8 @@ extern "C" long long sub_14110aee0(Struct_14110aee0_a1* a1, Opaque_14110aee0_a2*
     Struct_14110aee0_v* v = (Struct_14110aee0_v*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110aee0_cur* cur = (Struct_14110aee0_cur*)v->unk08;
     if ((unsigned long long)cur < v->unk18) {
-        cur->unk00 = DAT_1419f5970;
-        cur->unk10 = DAT_141a980c0;
+        cur->unk00 = str_LtIntegrate;
+        cur->unk10 = str_StBuildAccumulators;
         unsigned long long t = __rdtsc();
         cur->unk08 = t;
         v->unk08 = (unsigned long long)&cur->unk18;
@@ -94,7 +94,7 @@ extern "C" long long sub_14110aee0(Struct_14110aee0_a1* a1, Opaque_14110aee0_a2*
     Struct_14110aee0_v2* v2 = (Struct_14110aee0_v2*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110aee0_cur2* cur2 = (Struct_14110aee0_cur2*)v2->unk08;
     if ((unsigned long long)cur2 < v2->unk18) {
-        cur2->unk00 = DAT_1419ba240;
+        cur2->unk00 = str_lt;
         unsigned long long t2 = __rdtsc();
         cur2->unk08 = t2;
         v2->unk08 = (unsigned long long)&cur2->unk10;

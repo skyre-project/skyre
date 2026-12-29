@@ -124,12 +124,12 @@ extern "C" void* sub_14146d930(Struct_14146d930_a1* a1, void* a2, StrView* a3, u
                         if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0) {
                             long long opid = a1->unk180;
                             const char* kind = WebSocketFrame_OpcodeToString(a4);
-                            bnet_Log_BDK_Network_f8170(0, DAT_141b1cf10, kind, a3->n, opid);
+                            bnet_Log_BDK_Network_f8170(0, str_WebSocketStartingWritingBytes, kind, a3->n, opid);
                         }
                         if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
                             long long opid = a1->unk180;
                             const char* kind = WebSocketFrame_OpcodeToString(a4);
-                            bnet_ReportLog_bdk_network_f81e0(0, DAT_141b1cf10, kind, a3->n, opid);
+                            bnet_ReportLog_bdk_network_f81e0(0, str_WebSocketStartingWritingBytes, kind, a3->n, opid);
                         }
                     }
                     StrView v26 = *a3;
@@ -149,8 +149,8 @@ extern "C" void* sub_14146d930(Struct_14146d930_a1* a1, void* a2, StrView* a3, u
         ErrStr msg;
         memset(&msg, 0, sizeof(long long) * 4);
         msg.b = 0;
-        unsigned long long n = bnet_StringLength(DAT_141b00840);
-        FixedString_512_Append(&msg, DAT_141b00840, n);
+        unsigned long long n = bnet_StringLength(str_SocketWasTerminatedDuringRequest);
+        FixedString_512_Append(&msg, str_SocketWasTerminatedDuringRequest, n);
         FixedString_FixedString_Copy_627a0((void*)(h.rec + 0x90), &msg);
     }
     RecPair2 moved;

@@ -2,6 +2,7 @@
 // sub_141118ba0: maximum signed distance between generated planes and a point array
 #include <intrin.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 struct Arr128 {
@@ -19,15 +20,15 @@ struct ParamBlock {
 };
 }  // namespace
 
-extern "C" void** off_1420BCE08;
-extern "C" float dword_14186746C;
+extern "C" void** DAT_1420bce08;
+extern "C" float DAT_14186746c;
 extern "C" __m128 xmmword_141A98420;
 extern "C" __m128 xmmword_141A98440;
 extern "C" __m128 xmmword_141A98450;
 extern "C" void* hkGeomConvexHullBuilder_buildPlaneEquations(void* a1, long long a2, long long a3, long long a4, void* a5);  // 141118b10
 
 extern "C" float sub_141118ba0(long long a1, long long a2, const Arr128* a3) {
-    float best = dword_14186746C;
+    float best = kFloat_Neg3p40282e38;
     Arr128 planes;
     ParamBlock params;
     float tmp;
@@ -79,8 +80,8 @@ extern "C" float sub_141118ba0(long long a1, long long a2, const Arr128* a3) {
     int cap = planes.capAndFlags;
     planes.size = 0;
     if (cap >= 0) {
-        (*(void(__fastcall**)(void***, __m128*, unsigned int))((char*)*off_1420BCE08 + 0x20))(
-            &off_1420BCE08, pData, (cap & 0x3FFFFFFF) << 4);
+        (*(void(__fastcall**)(void***, __m128*, unsigned int))((char*)*hkContainerHeapAllocator_s_alloc + 0x20))(
+            &hkContainerHeapAllocator_s_alloc, pData, (cap & 0x3FFFFFFF) << 4);
     }
     return best;
 }

@@ -50,7 +50,7 @@ extern "C" void** sub_1412aea90(Struct_14127e0a0* self /* src: GUESS (medium) */
     Slot slot;
     Slot copySlot;
     Struct_1412aea90_v4* newCallback = (Struct_1412aea90_v4*)g_bnet_ModDetails_dtor_pItem(0x4d0);
-    newCallback->unk00 = DAT_141ad83d0;
+    newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Wallet_Balance_bnet_HttpResponseInfo_vftable;
     char* unk08 = self->unk08;
     long long* movedPair;
     unsigned int cleanupFlags;
@@ -89,7 +89,7 @@ extern "C" void** sub_1412aea90(Struct_14127e0a0* self /* src: GUESS (medium) */
     newCallback->unk4C8 = 0;
     newCallback->unk78 = self->unk78;
     newCallback->unk4C0 = self->unk4C0;
-    newCallback->unk00 = DAT_141ad83f0;
+    newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Wallet_Balance_bnet_HttpResponseInfo_vftable;
     *out = newCallback;
     out[1] = (void*)bnet_DeleteObject_a8fa0;
     return out;

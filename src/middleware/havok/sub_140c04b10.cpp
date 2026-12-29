@@ -58,7 +58,7 @@ __forceinline void traceRec(TlsBuf* b, void* name) {
 
 extern "C" void* sub_140c04b10(hkpWorldRayCaster* self, hkp3AxisSweep* broadphase, __m128i* input, bhkCollisionFilter* filter, void* cache, void* collector) {
     TlsBuf* v = (TlsBuf*)TlsGetValue(hkMonitorStream_m_instance);
-    traceRec(v, DAT_141a0fea8);
+    traceRec(v, str_TtRayCstCached);
     char* rayFilter = (char*)&(*(void**)&static_cast<hkpRayCollidableFilter&>(*(filter)));
     *(void**)&self->collectorBase = collector;
     char* shapeFilter = 0;

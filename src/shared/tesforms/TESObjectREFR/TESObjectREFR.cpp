@@ -1720,8 +1720,8 @@ __forceinline bool Eq(const char* a, const char* b) {
 }
 typedef char* (*GetFn)(void*);
 }
-extern "C" char DAT_1417e0084[];
-extern "C" char DAT_1417f814c[];
+extern "C" char str_1417e0084[];
+extern "C" char str_1417f814c[];
 extern "C" void ExtraDataList_SetRagDollData(char* list, void* src);  // 140161fb0
 extern "C" void NiControllerSequence_Activate(void*, int, int, float, float, long long, char);  // 140f57d50
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* data);  // 140ee0930
@@ -3081,7 +3081,7 @@ unsigned char TESObjectREFR::UpdateActivationCollision(char* tagHolder /* src: G
     size_t i = 0; // src: GUESS (medium)
     while (1) {
       char c = text[i++]; // src: GUESS (low)
-      if (c != DAT_1417e0084[i - 1])
+      if (c != str_Open[i - 1])
         break;
       if (i == 5) {
         result = 1;
@@ -3091,7 +3091,7 @@ unsigned char TESObjectREFR::UpdateActivationCollision(char* tagHolder /* src: G
     size_t j = 0; // src: GUESS (medium)
     while (1) {
       char c = text[j++]; // src: GUESS (low)
-      if (c != DAT_1417f814c[j - 1])
+      if (c != str_Close[j - 1])
         break;
       if (j == 6) {
         result = 1;

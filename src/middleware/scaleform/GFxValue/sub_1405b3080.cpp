@@ -62,11 +62,11 @@ extern "C" long long sub_1405b3080(Struct_140572d50* object /* src: GUESS (low) 
     f.v8 = 0;
     f.v9 = 0;
 
-    GFxValue_ObjectInterface_GetMember((void**)object->unk00, (VObj*)object->unk10, DAT_1418f4878, (char*)&f.v11,
+    GFxValue_ObjectInterface_GetMember((void**)object->unk00, (VObj*)object->unk10, str_subscribed, (char*)&f.v11,
                                        (object->unk08 & 0x8f) == 8);
-    GFxValue_ObjectInterface_GetMember((void**)object->unk00, (VObj*)object->unk10, DAT_1418f4810, (char*)&f.v5,
+    GFxValue_ObjectInterface_GetMember((void**)object->unk00, (VObj*)object->unk10, str_subscribeSyncing, (char*)&f.v5,
                                        (object->unk08 & 0x8f) == 8);
-    GFxValue_ObjectInterface_GetMember((void**)object->unk00, (VObj*)object->unk10, DAT_1418f4888, (char*)&f.v8,
+    GFxValue_ObjectInterface_GetMember((void**)object->unk00, (VObj*)object->unk10, str_downloadProgress, (char*)&f.v8,
                                        (object->unk08 & 0x8f) == 8);
 
     int valueType = f.v6 & 0x8f;
@@ -76,7 +76,7 @@ extern "C" long long sub_1405b3080(Struct_140572d50* object /* src: GUESS (low) 
         } else {
             f.v17 = 0;
             f.v18 = 0;
-            GFxValue_ObjectInterface_GetMember((void**)object->unk00, (VObj*)object->unk10, DAT_1418eee40, (char*)&f.v17,
+            GFxValue_ObjectInterface_GetMember((void**)object->unk00, (VObj*)object->unk10, str_contentId, (char*)&f.v17,
                                                (object->unk08 & 0x8f) == 8);
             const char* v3 = str_Empty_19;
             if (DAT_143211208)
@@ -85,7 +85,7 @@ extern "C" long long sub_1405b3080(Struct_140572d50* object /* src: GUESS (low) 
                 f.v14 = 0;
                 f.v15 = 3;
                 f.v16 = 0;
-                GFxValue_ObjectInterface_SetMember((void**)object->unk00, (char*)object->unk10, DAT_1418f4888, &f.v14,
+                GFxValue_ObjectInterface_SetMember((void**)object->unk00, (char*)object->unk10, str_downloadProgress, &f.v14,
                                                    (object->unk08 & 0x8f) == 8);
                 if (f.v15 & 0x40)
                     GFxValue_ObjectInterface_ObjectRelease((void*)f.v14, (char*)&f.v14, (int*)f.v16);

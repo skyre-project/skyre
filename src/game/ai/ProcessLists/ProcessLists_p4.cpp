@@ -730,7 +730,7 @@ extern "C" unsigned char sub_1407b7810(char* self);
 extern "C" const char* DAT_1420af9e0;
 extern "C" const char* DAT_1420af9f8;
 extern "C" char DAT_14192d5d8[];
-extern "C" char DAT_1417e3be0[];
+extern "C" char str_1417e3be0[];
 namespace {
 struct Ref {
     char* p;
@@ -1911,7 +1911,7 @@ char* ProcessLists::UpdateTheCrimeList() {
         if (lastTarget)
             summaryLabel = (const char*)(long long)((TESFullName*)&lastTarget->unk20)->GetFullName();  // class: GUESS (confidence: medium) (read, not recorded)
         else
-            summaryLabel = DAT_1417e3be0;
+            summaryLabel = str_None;
         char logBuffer[344];  // src: GUESS (medium) // HUD message buffer
         crt_sprintf_s_18990(logBuffer, 0x104u, str_SDSS_copy2, sWitnessKilled, releasedSum, sRemoveCrimeGold, summaryLabel);
         SendHUDMessage_ShowHUDMessage(logBuffer, 0, true);

@@ -157,7 +157,7 @@ extern "C" bool sub_140a88ca0(Struct_140a88ca0_self* self, const char* beginDoc,
             StdString msg;
             _mm_storeu_si128((__m128i*)&msg.size, _mm_load_si128(&kInt4_0_0_f_0));
             msg.buf[0] = 0;
-            std_string_assign_0d1b0((long long*)&msg, str_1419b5a80, 0x41);
+            std_string_assign_0d1b0((long long*)&msg, str_AValidJSONDocumentMustBeEitherAnArrayOr, 0x41);
             Json_Reader_addError((char*)self, (void**)&msg, (unsigned long long*)&token, 0);
             return false;
         }

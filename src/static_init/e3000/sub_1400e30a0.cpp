@@ -23,8 +23,8 @@ extern "C" char DAT_143272740[];
 
 extern "C" void* sub_1400e30a0(void) {
     void* r = hkxTextureInplace_getVtable();
-    ((Struct_1400e30a0_DAT_143272740*)hkxTextureInplaceTypeInfo)->unk00 = (void*)str_141a157f0;
-    ((Struct_1400e30a0_DAT_143272740*)hkxTextureInplaceTypeInfo)->unk08 = (void*)str_141a15808;
+    ((Struct_1400e30a0_DAT_143272740*)hkxTextureInplaceTypeInfo)->unk00 = (void*)str_hkxTextureInplace;
+    ((Struct_1400e30a0_DAT_143272740*)hkxTextureInplaceTypeInfo)->unk08 = (void*)str_hkxTextureInplace_2;
     ((Struct_1400e30a0_DAT_143272740*)hkxTextureInplaceTypeInfo)->unk10 = (void*)hkxTextureInplace_finishLoadedObject;
     ((Struct_1400e30a0_DAT_143272740*)hkxTextureInplaceTypeInfo)->unk18 = (void*)sub_140c47560;
     ((Struct_1400e30a0_DAT_143272740*)hkxTextureInplaceTypeInfo)->unk20 = r;

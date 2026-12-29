@@ -3,6 +3,7 @@
 // of height field it is.
 #include "havok_finish_object.h"
 #include "types/hkpSampledHeightFieldShape.h"
+#include "global_names.h"
 
 extern "C" char DAT_1419eabc0[];  // vtable of hkpCompressedSampledHeightFieldShape
 
@@ -19,7 +20,7 @@ extern "C" void sub_140b3f190(hkpSampledHeightFieldShape* shape /* src: GUESS (h
     shape->type = kHeightFieldType;
     if (finishing)
         shape->type = kSampledHeightFieldType;
-    havok::SetVtbl(shape, DAT_1419eabc0);
+    havok::SetVtbl(shape, hkpCompressedSampledHeightFieldShape_vftable);
     if (finishing)
         shape->heightfieldType = kHeightFieldKind;
 }

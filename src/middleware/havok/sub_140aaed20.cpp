@@ -23,7 +23,7 @@ extern "C" void* hkBufferedStreamWriter_ctor_ac940(void** self, void* stream, in
 struct Opaque_140aaed20_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" hkOstream* sub_140aaed20(hkOstream* self, Opaque_140aaed20_a2* a2, unsigned int a3, unsigned char a4) {
     *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
-    *(void**)self = DAT_1419bf0a0;
+    *(void**)self = hkOstream_vftable;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
     Struct_140aaed20_v8* memory = (Struct_140aaed20_v8*)mm->blockAlloc(0x30);

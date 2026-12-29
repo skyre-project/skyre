@@ -5,7 +5,8 @@
 #include "types/TESDataHandler.h"
 #include "types/TESWorldSpace.h"
 #include "field_vcall_ref_extra_handle.h"
-extern "C" char str_141b58020[];
+#include "global_names.h"
+extern "C" char DAT_141b58020[];
 extern "C" __declspec(thread) char boot_tls5d8;
 
 // sub_1401bb4e0  name: TESDataHandler::GetCellFromCellCoord  // src: FO4_PDB (TESDataHandler::GetCellFromCellCoord, Diaphora partial match (Same rare KOKA hash, ratio 0.845), agrees with candidate rank 1)
@@ -18,7 +19,7 @@ TESObjectCELL* TESDataHandler::GetCellFromCellCoord(int x, int y, TESWorldSpace*
         found = (TESObjectCELL*)(p->LookupFormByID(x, y));
         if (found) return found;
         // Fallback loader only runs when the boot TLS flag is clear.
-        if (!boot_tls5d8 && flag) return (TESObjectCELL*)this->NewCell((Opaque_1401bab60_form*)str_141b58020, x, y, p);
+        if (!boot_tls5d8 && flag) return (TESObjectCELL*)this->NewCell((Opaque_1401bab60_form*)str_Empty_19, x, y, p);
     }
     return nullptr;
 }

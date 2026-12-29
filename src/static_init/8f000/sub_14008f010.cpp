@@ -50,6 +50,6 @@ extern "C" void sub_14008f010()
         idx = BSTArrayBase_AddUninitialized(DAT_1432042c0, &f, DAT_1432042b8, 0x18);
     }
     if (idx != 0xFFFFFFFFu)
-        BGSStoryEventMember_ctor(DAT_1432042b0 + (unsigned long long)idx * 0x18, 0, str_1418410ac, str_R1);
-    BGSPlayerGetsFavorEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), str_1418e65c8, DAT_1418e65bc, (const void*)&DAT_1432042b0, false);
+        BGSStoryEventMember_ctor(DAT_1432042b0 + (unsigned long long)idx * 0x18, 0, str_Actor, str_R1);
+    BGSPlayerGetsFavorEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), str_PlayerRecievesFavor, str_PRFV, (const void*)&DAT_1432042b0, false);
 }

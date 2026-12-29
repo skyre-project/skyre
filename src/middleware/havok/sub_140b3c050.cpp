@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // hkpGroupFilter-style constructor: base ctor, 5 vptr stores, 0x20-dword fill, returns this
 #include "types/hkpGroupFilter.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140b3c050_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -25,13 +26,13 @@ extern "C" char DAT_1419e7378[];
 extern "C" hkpGroupFilter* sub_140b3c050(hkpGroupFilter* self) {
     hkpCollisionFilter_ctor((char*)self);
     self->type = 2;
-    (*(void**)self) = DAT_1419e72f0;
+    (*(void**)self) = hkpGroupFilter_vftable;
     unsigned* cursor = &self->collisionLookupTable[0];
     unsigned remaining = 0x20;
-    ((Struct_140b3c050_a1*)self)->unk10 = DAT_1419e7320;
-    ((Struct_140b3c050_a1*)self)->unk18 = DAT_1419e7338;
-    ((Struct_140b3c050_a1*)self)->unk20 = DAT_1419e7360;
-    ((Struct_140b3c050_a1*)self)->unk28 = DAT_1419e7378;
+    ((Struct_140b3c050_a1*)self)->unk10 = hkpGroupFilter_vftable_10;
+    ((Struct_140b3c050_a1*)self)->unk18 = hkpGroupFilter_vftable_18;
+    ((Struct_140b3c050_a1*)self)->unk20 = hkpGroupFilter_vftable_20;
+    ((Struct_140b3c050_a1*)self)->unk28 = hkpGroupFilter_vftable_28;
     while (remaining) {
         *cursor++ = 0xFFFFFFFFu;
         --remaining;

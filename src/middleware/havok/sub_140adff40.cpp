@@ -20,6 +20,6 @@ extern "C" hkbPoseMatchingGenerator* sub_140adff40(hkbPoseMatchingGenerator* a1)
     a1->sortedChildren.data = 0;
     a1->sortedChildren.size = 0;
     a1->sortedChildren.capacityAndFlags = 0x80000000;
-    *(void**)a1 = DAT_1419de8b0;
+    *(void**)a1 = hkbPoseMatchingGenerator_vftable;
     return a1;
 }

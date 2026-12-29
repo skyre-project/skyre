@@ -6,6 +6,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141147180_v5: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -47,7 +48,7 @@ extern "C" unsigned char sub_141147180(Struct_141147180_a1* self /* src: GUESS (
     TriCtx ctx;
     ctx.pb = a2;
     ctx.t = value;
-    ctx.vt = DAT_141a98fc0;
+    ctx.vt = hkgpMesh_CollideShapeTriangle_vftable;
     ctx.pa = self->unk40;
     Struct_141147180_v5* shapeVtable = (Struct_141147180_v5*)*a2;
     ctx.pc = 0;

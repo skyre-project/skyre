@@ -18,7 +18,7 @@ extern "C" ImageSpaceManager* DAT_1433d40a0;  // class: ImageSpaceManager (te: E
 extern "C" unsigned char DAT_1418426bc;
 extern "C" unsigned char DAT_1418426bd;
 extern "C" unsigned char DAT_1418426be;
-extern "C" unsigned char DAT_1418426c0[];
+extern "C" unsigned char str_1418426c0[];
 extern "C" unsigned char DAT_1418426c8[];
 extern "C" unsigned char DAT_141b58020;
 
@@ -37,7 +37,7 @@ extern "C" char sub_14037bca0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
         s64 i = 0;  // src: GUESS (low) (loop index over tag bytes)
         for (;;) {
             unsigned char c = tagBuf[i++];  // src: GUESS (low) (current tag byte)
-            if (c != DAT_1418426c0[i - 1])
+            if (c != str_normal[i - 1])
                 break;
             if (i == 7) {
                 ImageSpaceManager_pInstance->debugDisplayTarget = ImageSpaceEffectTemporalAA_GetHistoryTarget();

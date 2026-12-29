@@ -12,14 +12,14 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 
 // hkpMoppBvTreeShape base-chain teardown: resets vtables, releases owned shapes.
 extern "C" void* sub_140b41370(hkpMoppBvTreeShape* p) {
-    *(void**)p = DAT_1419e9dc0;
+    *(void**)p = hkpMoppBvTreeShape_vftable;
     *(void**)&p->child = hkpSingleShapeContainer_vftable;
     hkpShape* v2 = p->child.childShape;
     if (v2)
         hkReferencedObject_RemoveReference((RefObj*)v2);
     *(void**)&p->child = hkpShapeContainer_vftable;
     hkpMoppCode* v3 = p->code;
-    *(void**)p = DAT_1419e9d48;
+    *(void**)p = hkMoppBvTreeShapeBase_vftable;
     hkReferencedObject_RemoveReference((RefObj*)v3);
     *(void**)p = hkBaseObject_vftable;
     return hkBaseObject_vftable;

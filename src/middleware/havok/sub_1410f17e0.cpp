@@ -96,7 +96,7 @@ extern "C" int sub_1410f17e0(void* hull /* src: GUESS (medium) */, const Struct_
     vertices.size = 0;
     vertices.capacityAndFlags = 0x80000000;
 
-    TimerMark(DAT_141a978d8);
+    TimerMark(str_TtVertexEnumeration);
 
     int wanted = count * 3;
     int capacity = vertices.capacityAndFlags & 0x3FFFFFFF;

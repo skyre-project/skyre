@@ -8,7 +8,7 @@ extern "C" char DAT_141a1ba48[];
 extern "C" char DAT_141820b98[];
 
 extern "C" void** sub_140cc0580(hkIArchive* a1) {
-    *(void**)a1 = DAT_141a1ba48;
+    *(void**)a1 = hkIArchive_vftable;
     RefObj* v2 = (RefObj*)a1->streamReader;
     if (v2)
         hkReferencedObject_RemoveReference(v2);

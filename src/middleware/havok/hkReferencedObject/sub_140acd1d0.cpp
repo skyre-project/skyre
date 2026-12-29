@@ -91,8 +91,8 @@ extern "C" long long sub_140acd1d0(hkbBehaviorGraph* a1, long long a2, long long
     Timers* t = (Timers*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140acd1d0_e* e = (Struct_140acd1d0_e*)t->cur;
     if ((char*)e < t->end) {
-        e->unk00 = str_1419c0e20;
-        e->unk10 = str_1419c0e40;
+        e->unk00 = str_LthkbBehaviorGraphGenerate;
+        e->unk10 = str_StpreGenerate;
         e->unk08 = __rdtsc();
         t->cur = (char*)&e->unk18;
     }
@@ -160,7 +160,7 @@ extern "C" long long sub_140acd1d0(hkbBehaviorGraph* a1, long long a2, long long
     t = (Timers*)TlsGetValue(hkMonitorStream_m_instance);
     e = (Struct_140acd1d0_e*)t->cur;
     if ((char*)e < t->end) {
-        e->unk00 = str_1419c0e50;
+        e->unk00 = str_StgenerateInternal;
         e->unk08 = __rdtsc();
         t->cur = (char*)&e->unk10;
     }
@@ -169,7 +169,7 @@ extern "C" long long sub_140acd1d0(hkbBehaviorGraph* a1, long long a2, long long
     t = (Timers*)TlsGetValue(hkMonitorStream_m_instance);
     e = (Struct_140acd1d0_e*)t->cur;
     if ((char*)e < t->end) {
-        e->unk00 = str_1419c0e68;
+        e->unk00 = str_StpostGenerate;
         e->unk08 = __rdtsc();
         t->cur = (char*)&e->unk10;
     }

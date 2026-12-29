@@ -32,11 +32,11 @@ extern "C" void* sub_1413af930(void** self, void** a2, void** out /* src: GUESS 
             goto alloc;
         if ((int)bnet_Logger_GetCategoryLevel((char*)(size_t)g_BSPlatform_BNet_FillContentInfo_index) > 0)
             goto alloc;
-        bnet_Logger_Log_bnet_BdkMemoryLogT(0, DAT_141acd8d0, 0x10u);
+        bnet_Logger_Log_bnet_BdkMemoryLogT(0, str_bnetStdFunctionalAllocation, 0x10u);
         rv = bnet_Logger_GoesToReport(0, g_BSPlatform_BNet_FillContentInfo_index);
         if (!rv)
             goto skip;
-        bnet_ReportLog_bdk_memory(0, DAT_141acd8d0, 0x10u);
+        bnet_ReportLog_bdk_memory(0, str_bnetStdFunctionalAllocation, 0x10u);
     alloc:
         copy = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
         *self = copy;

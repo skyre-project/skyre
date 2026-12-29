@@ -6,6 +6,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_hkpCachingShapePhantom_collisionDetails_data_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
@@ -38,9 +39,9 @@ static_assert(sizeof(Hdr) == 0x20, "hkpConstraintOwner is 0x20 bytes");
 // hkpConstraintOwner-style removal of a constraint from the owner list.
 extern "C" __int64 sub_140b66a50(hkpCachingShapePhantom* self, __int64* a2) {
     Hdr h;
-    h.vt = (void*)DAT_1419f5600;
+    h.vt = (void*)hkpConstraintOwner_vftable;
     h.tag = 0x1ffff;
-    __int64 result = (__int64)DAT_1419f5600;
+    __int64 result = (__int64)hkpConstraintOwner_vftable;
     if (*a2 == 0)
         return result;
 

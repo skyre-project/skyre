@@ -5,6 +5,7 @@
 #include "types/hkpTriangleShape.h"
 #include <windows.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140b4a520_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -60,7 +61,7 @@ extern "C" hkpTriangleShape* sub_140b4a520(Struct_140b4a520_a1* self, unsigned i
         *(unsigned int*)&buffer->memSizeAndFlags = 0x1FFFF;
         buffer->userData = 0;
         buffer->type = 3;
-        *(void**)buffer = DAT_1419ea130;
+        *(void**)buffer = hkpTriangleShape_vftable;
         *(unsigned int*)&((Struct_140b4a520_a3*)buffer)->unk28 = 0x60000;
     } else {
         buffer = 0;

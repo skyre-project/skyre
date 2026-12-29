@@ -173,7 +173,7 @@ extern "C" void sub_1405727a0(Struct_1405727a0_a1* object /* src: GUESS (low) */
     MessageBoxData* messageBoxData = (MessageBoxData*)poolAlloc(0x50);
     if (messageBoxData) {
         messageBoxData->unk08 = 0;
-        *(char**)messageBoxData = DAT_1418eec40;
+        *(char**)messageBoxData = MessageBoxData_vftable;
         messageBoxData->bodyText.data = nullptr;
         *(unsigned int*)&messageBoxData->bodyText.size = 0;
         BSTArrayHeapAllocator_ctor(&messageBoxData->buttonText);
@@ -252,7 +252,7 @@ extern "C" void sub_1405727a0(Struct_1405727a0_a1* object /* src: GUESS (low) */
     ContentMenu__errorCallback* cb = (ContentMenu__errorCallback*)poolAlloc(0x18);
     if (cb) {
         cb->_refCount = 0;
-        *(char**)cb = DAT_1418eedd8;
+        *(char**)cb = ContentMenu_errorCallback_vftable;
         cb->unk10 = object;
     }
     Struct_1405727a0_mb* mb = (Struct_1405727a0_mb*)object->unk1B8;

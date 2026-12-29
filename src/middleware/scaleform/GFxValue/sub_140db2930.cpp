@@ -8,6 +8,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140db2930_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -35,7 +36,7 @@ extern "C" char DAT_14183dd78[];
 
 extern "C" void sub_140db2930(GASFnCall* fnCall) {
     if (!GASFnCall_CheckThisPtr(fnCall, 8)) {
-        GASFnCall_ThisPtrError((char*)fnCall, DAT_14183dd78, 0, 0);
+        GASFnCall_ThisPtrError((char*)fnCall, str_String, 0, 0);
         return;
     }
     Struct_140db2930_v3* thisObject = (Struct_140db2930_v3*)fnCall->ThisPtr;

@@ -29,7 +29,7 @@ extern "C" void* sub_140b06e40(hkbComputeRotationToTargetModifier* a1, Struct_14
     hkbNode_ctor((void**)a1, (char*)mod);
     (*(void**)a1) = hkbModifier_vftable;
     *(unsigned char*)&a1->enable = mod->unk48;
-    (*(void**)a1) = DAT_1419df580;
+    (*(void**)a1) = hkbComputeRotationToTargetModifier_vftable;
     (*(__m128*)(unsigned char*)&a1->rotationOut) = *(__m128*)mod->unk50;
     (*(__m128*)(unsigned char*)&a1->targetPosition) = *(__m128*)mod->unk60;
     (*(__m128*)(unsigned char*)&a1->currentPosition) = *(__m128*)mod->unk70;

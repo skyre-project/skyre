@@ -13,7 +13,7 @@ extern "C" void* hkClass_ctor(void* a1, const char* a2, void* a3, int a4,
                                int a13, int a14);
 
 extern "C" long long sub_1400e35b0(void) {
-    return (long long)hkClass_ctor(DAT_143272970, (const char*)DAT_141a159b0,
+    return (long long)hkClass_ctor(DAT_143272970, (const char*)str_hkxVertexSelectionChannel,
                                     hkReferencedObjectClass, 0x20,
                                     0, 0, 0, 0,
                                     (void*)DAT_141a13b18, 1, 0, 0,

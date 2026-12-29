@@ -565,7 +565,7 @@ static_assert(sizeof(Struct_14042c0e0_outSlot) == 0x30, "Struct_14042c0e0_outSlo
 struct Opaque_14042c0e0_resourceMgr;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" __m128i DAT_141b5c0d0;
-extern "C" const char str_1418bea10[];
+extern "C" const char DAT_1418bea10[];
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" void* LoadFaceGenNode(void* a1, const char* a2, void* a3);  // 1404292a0
 extern "C" void FanFgFileDataS_dtor(void* self);  // 14042b240
@@ -1607,7 +1607,7 @@ extern "C" __declspec(dllimport) int __stdcall DeleteFileA(const char*);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError(void);
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long n);  // 14010c240
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 namespace {
 // Struct_140ec1280_Assign_dst: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140ec1280_Assign_dst {
@@ -2433,7 +2433,7 @@ void BSResource::AssignResourceRef(void* a1 /* src: GUESS (low) unused */, void*
     (void)a1;
     (void)a4;
     TagScope_14042c0e0 tag(0x53);  // src: GUESS (medium) TLS tag held for the lookup
-    StdString key(str_1418bea10, 8);  // src: GUESS (medium) lookup key built from constant string
+    StdString key(str_FRFG0001, 8);  // src: GUESS (medium) lookup key built from constant string
     RefObj* next = (RefObj*)LoadFaceGenNode(resourceMgr, resourceName, &key);  // src: GUESS (medium) newly looked-up resource
     RefObj* prev = (RefObj*)outSlot->unk28;  // src: GUESS (medium) previously stored resource
     if (next != prev) {
@@ -3718,7 +3718,7 @@ bool BSResource::NormalizePath(const char* src /* src: GUESS (high) */, char* ds
         } while (c != 0);
         if (!ok) {
         fail:
-            Assign_140ec1280(dst, str_141b58020, 0);
+            Assign_140ec1280(dst, str_Empty_19, 0);
             return ok;
         }
     }

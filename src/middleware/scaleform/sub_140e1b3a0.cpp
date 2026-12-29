@@ -201,14 +201,14 @@ extern "C" unsigned long long sub_140e1b3a0(Struct_140e1b3a0_self* self, GFxLoad
     bool ok = true;
 
     if (*tag == 0xa) {  // DefineFont: offset table + glyph shapes only
-        GFxLogBase_LogParse_634c0(s, DAT_141a3e1c8);
+        GFxLogBase_LogParse_634c0(s, str_readingDefineFont);
         int base = tell((char*)s);
         IntArr off = {nullptr, 0, 0};
         unsigned first = rd16((char*)s);
         GArrayDataBase_Reserve_6d3a0((void**)&off, &off, 1);
         off.size = 1;
         off.data[0] = first;
-        GFxLogBase_LogParse_634c0(s, DAT_141a3e1e0, first);
+        GFxLogBase_LogParse_634c0(s, str_offset0, first);
         long long count = (int)first >> 1;
         for (long long k = 1; k < count; ++k) {
             unsigned v = rd16((char*)s);
@@ -217,7 +217,7 @@ extern "C" unsigned long long sub_140e1b3a0(Struct_140e1b3a0_self* self, GFxLoad
                 break;
             }
             push(&off, v);
-            GFxLogBase_LogParse_634c0(s, DAT_141a3e1f0, (int)k, off.data[k]);
+            GFxLogBase_LogParse_634c0(s, str_offset, (int)k, off.data[k]);
         }
         GArrayDataBase_GPtr_GFxShapeBase_Resize(&self->unk30, count);
         if (ok) {
@@ -238,7 +238,7 @@ extern "C" unsigned long long sub_140e1b3a0(Struct_140e1b3a0_self* self, GFxLoad
     if (*tag != 0x30 && *tag != 0x4b) return (unsigned)*tag;
 
     // DefineFont2 / DefineFont3
-    GFxLogBase_LogParse_634c0(s, *tag != 0x30 ? DAT_141a3e220 : DAT_141a3e208);
+    GFxLogBase_LogParse_634c0(s, *tag != 0x30 ? str_readingDefineFont3 : str_readingDefineFont2);
     unsigned* flags = &self->unk1C;
     bool hasLayout = GFxStream_ReadUInt((char*)s, 1) != 0;
     *flags = hasLayout ? *flags | 0x2000 : *flags & ~0x2000u;
@@ -260,12 +260,12 @@ extern "C" unsigned long long sub_140e1b3a0(Struct_140e1b3a0_self* self, GFxLoad
     unsigned glyphs = rd16((char*)s);
     if (GFxStream_IsVerboseParse((char*)s)) {
         char* name = (char*)self->unk20;
-        GFxLogBase_LogParse_634c0(s, DAT_141a3e238, name ? name : DAT_1418c5708, glyphs);
+        GFxLogBase_LogParse_634c0(s, str_NameGlyphs, name ? name : str_none, glyphs);
         unsigned cp = *flags & 0x300;
-        char* cpName = cp == 0x200 ? DAT_141a3e258 : cp == 0x100 ? DAT_141a3e264
-                                                                 : DAT_141a3e250;
-        GFxLogBase_LogParse_634c0(s, DAT_141a3e270, (unsigned)hasLayout, cpName, *flags & 1, (*flags >> 1) & 1);
-        GFxLogBase_LogParse_634c0(s, DAT_141a3e2b0, lang);
+        char* cpName = cp == 0x200 ? str_ShiftJIS : cp == 0x100 ? str_ANSI
+                                                                 : str_Unicode;
+        GFxLogBase_LogParse_634c0(s, str_HasLayoutCodePageItalicBold, (unsigned)hasLayout, cpName, *flags & 1, (*flags >> 1) & 1);
+        GFxLogBase_LogParse_634c0(s, str_LangCode, lang);
     }
 
     int base = tell((char*)s);
@@ -330,7 +330,7 @@ extern "C" unsigned long long sub_140e1b3a0(Struct_140e1b3a0_self* self, GFxLoad
         self->unk14 = (float)(short)rd16((char*)s) * scale;  // descent
         self->unk18 = (float)(short)rd16((char*)s) * scale;  // leading
         if (GFxStream_IsVerboseParse((char*)s))
-            GFxLogBase_LogParse_634c0(s, DAT_141a3e2c8, (int)self->unk10, (int)self->unk14,
+            GFxLogBase_LogParse_634c0(s, str_AscentDescentLeading, (int)self->unk10, (int)self->unk14,
                                       (int)self->unk18);
         unsigned long long n = self->unk58;
         if (n != self->unk38) {
@@ -344,11 +344,11 @@ extern "C" unsigned long long sub_140e1b3a0(Struct_140e1b3a0_self* self, GFxLoad
         float bounds[4] = {0, 0, 0, 0};  // the per-glyph bounds RECTs are read and dropped
         for (unsigned long long c = self->unk38; c; --c) GFxStream_ReadRect((char*)s, bounds);
         unsigned kerning = rd16((char*)s);
-        if (GFxStream_IsVerboseParse((char*)s)) GFxLogBase_LogParse_634c0(s, DAT_141a3e2f8, kerning);
+        if (GFxStream_IsVerboseParse((char*)s)) GFxLogBase_LogParse_634c0(s, str_KerningCount, kerning);
         for (unsigned k = 0; k < kerning; ++k) {
             if (tell((char*)s) >= tag[3] + tag[2]) {
                 char* name = (char*)self->unk20;
-                GFxLogBase_GFxStream_LogError((char*)s, (long long)DAT_141a3e320, (s->unk30 & ~3ull) + 0xc,
+                GFxLogBase_GFxStream_LogError((char*)s, (long long)str_ErrorCorruptedFileKerningTableOfTheFont, (s->unk30 & ~3ull) + 0xc,
                                               name ? name : "<noname>");
                 break;
             }
@@ -361,7 +361,7 @@ extern "C" unsigned long long sub_140e1b3a0(Struct_140e1b3a0_self* self, GFxLoad
                 c2 = rd8((char*)s);
             }
             float adj = (float)(short)rd16((char*)s) * scale;
-            if (GFxStream_IsVerboseParse((char*)s)) GFxLogBase_LogParse_634c0(s, DAT_141a3e378, c1 & 0xffff, c2 & 0xffff, (int)adj);
+            if (GFxStream_IsVerboseParse((char*)s)) GFxLogBase_LogParse_634c0(s, str_PairAdj, c1 & 0xffff, c2 & 0xffff, (int)adj);
             unsigned key = (c1 & 0xffff) | (c2 << 16);
             void* entry[2] = {&key, &adj};
             const unsigned long long K = 0x1003f;

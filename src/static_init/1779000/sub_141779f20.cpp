@@ -11,10 +11,10 @@ extern "C" void* GameSettingCollection_GetSingleton(void);  // 1401499e0
 
 extern "C" void sub_141779f20() {
     try {
-        *(void**)DAT_1420ab0d0 = (void*)SettingT_GameSettingCollection_vftable;
+        *(void**)fWortcraftStrCostDenom_Setting = (void*)SettingT_GameSettingCollection_vftable;
         GameSettingCollection* obj = (GameSettingCollection*)GameSettingCollection_GetSingleton();
-        obj->Remove((void*)DAT_1420ab0d0);
-        ((Setting*)DAT_1420ab0d0)->Destroy();
+        obj->Remove((void*)fWortcraftStrCostDenom_Setting);
+        ((Setting*)fWortcraftStrCostDenom_Setting)->Destroy();
     } catch (...) {
         throw;
     }

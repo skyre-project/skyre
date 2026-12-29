@@ -27,13 +27,13 @@ extern "C" void* DAT_14324f730;
 extern "C" int sub_1400f5540() {
     try {
         void* key = MovementStateTweener_GetUntweenedStateName();
-        DAT_143351198 = (void*)DAT_141ac99f8;
+        DAT_143351198 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementStateTweener_MovementAgent_BSTCreateFactoryManager_BSFixedString;
         if (MovementControllerAI_LoadSet_guard_2 > *(int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x2a08)) goto init;
     back:
         void* ref = &DAT_143351198;
         char flag;
         BSTScatterTable_InsertOrAssign_a3560(MovementControllerAI_LoadSet_static_data_4, key, &ref, &flag);
-        DAT_143351198 = (void*)DAT_141ac9a38;
+        DAT_143351198 = (void*)AutoRegisterMovementAgentCreator_MovementStateTweener_vftable;
         sub_141220170(0x1, key);
         goto done;
     init:

@@ -1,12 +1,13 @@
 // name: hkxScene::hkxScene  // src: EXE (constructor, RTTI: sets the vtable of hkxScene and the reference count)
 #include "types/hkxScene.h"
 #include <intrin.h>
+#include "global_names.h"
 extern "C" char DAT_141a15ca8[];
 extern "C" char* hkStringPtr_ctor_a76c0(char* a);  // 140aa76c0
 extern "C" void* GetHkTransformIdentity();  // 140aaaa40
 extern "C" hkxScene* sub_140ca47d0(hkxScene* a) {
     *(unsigned int*)&a->memSizeAndFlags = 0x1ffff;
-    *(void**)a = DAT_141a15ca8;
+    *(void**)a = hkxScene_vftable;
     hkStringPtr_ctor_a76c0((char*)&a->modeller);
     hkStringPtr_ctor_a76c0((char*)&a->asset);
     *(unsigned int*)&a->sceneLength = 0;

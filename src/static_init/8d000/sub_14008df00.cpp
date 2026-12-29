@@ -29,5 +29,5 @@ extern "C" void sub_14008df00()
 {
     TagScope s(0x59);
     BGSCrimeGoldEvent_CreateMembers();
-    BGSCrimeGoldEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), str_1418e6658, DAT_1418e6650, BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSCrimeGoldEvent_MemberArray, false);
+    BGSCrimeGoldEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), str_CrimeGoldEvent, str_ADCR, BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSCrimeGoldEvent_MemberArray, false);
 }

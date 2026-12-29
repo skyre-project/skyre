@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1413ab230_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -75,7 +76,7 @@ extern "C" void bnet_CriticalSection_Lock();  // 1412ed490
 extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
 extern "C" unsigned long long std_vector_Emplace_reallocate_dbc10(__int64* a1, char* a2, unsigned long long* a3);  // 1412dbc10
 
-extern "C" unsigned int dword_1420D5020;
+extern "C" unsigned int DAT_1420d5020;
 
 namespace {
 
@@ -133,13 +134,13 @@ extern "C" void sub_1413ab230(Struct_1413ab230_a1* a1) {
 
     Struct_1413ab230_cb* cb = (Struct_1413ab230_cb*)a1->unk198;
     if (!cb) {
-        if (!bnet_Logger_IsMuted(dword_1420D5020, 4)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)dword_1420D5020) <= 4) {
+        if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 4)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 4) {
                 bnet_Log_BDK_Network_f8170(
                     (void*)4,
                     "Call to OnCompletion with m_callback null, likely caused by concurrent callback from multiple threads\n");
             }
-            if (bnet_Logger_GoesToReport(4, dword_1420D5020)) {
+            if (bnet_Logger_GoesToReport(4, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
                 bnet_ReportLog_bdk_network_f81e0(
                     (void*)4,
                     "Call to OnCompletion with m_callback null, likely caused by concurrent callback from multiple threads\n");

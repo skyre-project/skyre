@@ -34,7 +34,7 @@ extern "C" void* sub_140b33c80(void** a1, hkResourceContainer* container /* src:
     arr.data = 0;
     arr.count = 0;
 
-    a1[0] = DAT_1419e6750;
+    a1[0] = hkContainerResourceMap_vftable;
     ((void* (*)(void**, unsigned char))hkCachedHashMap_ctor_b5560)(a1 + 1, flag);
     arr.cap = 0x80000000u;
     arr.data = 0;

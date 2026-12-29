@@ -1,6 +1,7 @@
 // name: GASLoadVarsProto::AddRequestHeader  // src: SCALEFORM_SDK (same string literals 0.854, 1 matched callees agree; declared void GASLoadVarsProto::AddRequestHeader(GASFnCall const &))
 // sub_140d86a70: LoadVars dispatch (type check, then fallback or addRequestHeader stub error)
 #include "types/GASLoadVarsProto.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140d86a70_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -22,10 +23,10 @@ extern "C" char DAT_141a2ed48[];
 
 extern "C" __int64 sub_140d86a70(GASLoadVarsProto* a1) {
     if (!GASFnCall_CheckThisPtr((void**)a1, 0x1B))
-        return sub_140d0dd80_r((char*)a1, DAT_141a2d580, nullptr, nullptr);
+        return sub_140d0dd80_r((char*)a1, str_LoadVars, nullptr, nullptr);
     Struct_140d86a70_result* result = (Struct_140d86a70_result*)sub_140d0cfd0_r((char*)a1);
     if (result)
-        return GFxLogBase_GFxLog_LogScriptError((char*)&result->unk18, DAT_141a2ed48);
+        return GFxLogBase_GFxLog_LogScriptError((char*)&result->unk18, str_LoadVarsAddRequestHeaderIsNotImplemented);
     return (__int64)result;
 }
 

@@ -2,6 +2,7 @@
 // sub_1412cc830: lazy-register BNet callback functor on a[+0x30], then set state at +0x20 (0x2F/0x03)
 #include <string.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1412cc830_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -41,7 +42,7 @@ extern "C" long long sub_1412cc830(Struct_1412cc830_a1* a1) {
     if (result && *(char*)&result->unk0A) {
         if (!*((long long*)a1->unk30)) {
             CbFunctor f;
-            f.vt = DAT_141ae0d58;
+            f.vt = std_Func_impl_no_alloc_lambda_5bf28152be4cdf3664be1ebf94acd6a9_void_BSPlatform_BNetResult_std_shared_ptr_unsig;
             f.a1 = (unsigned int*)a1;
             *(void**)((char*)&f + 0x38) = &f;
             bnet_TitleStorage_Get(*((void**)a1->unk10), ((unsigned int*)a1)[0], 0, 0, &f);

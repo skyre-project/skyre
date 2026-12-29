@@ -65,7 +65,7 @@ extern "C" void sub_1413e4c10(long long* a1, const wchar_t* a2, unsigned long lo
         FixedString_Append_84710(&w, a2, a3);
         unsigned long long n = bnet_WideToUtf8(0, 0, WPtr(w), a3);
         if (n == 0xFFFFFFFFFFFFFFFFull) {
-            LogErr(w, DAT_141b0d4b0, true);
+            LogErr(w, str_FixedStringErrorStringUtilWCharToChar, true);
             FreeW(w);
             return;
         }
@@ -89,7 +89,7 @@ extern "C" void sub_1413e4c10(long long* a1, const wchar_t* a2, unsigned long lo
             dst = (char*)a1[0];
         unsigned long long r = bnet_WideToUtf8(dst, n + 1, WPtr(w), a3);
         if (r == 0xFFFFFFFFFFFFFFFFull)
-            LogErr(w, DAT_141b0d4f8, false);
+            LogErr(w, str_FixedStringErrorStringUtilWCharToChar_2, false);
         FreeW(w);
     } catch (...) { throw; }
 }

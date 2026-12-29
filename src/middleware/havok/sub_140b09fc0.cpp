@@ -14,7 +14,7 @@ extern "C" hkbEventsFromRangeModifier* sub_140b09fc0(hkbEventsFromRangeModifier*
     hkbNode_ctor((void**)self, (char*)eventsFromRangeModifier);
     *(void**)self = hkbModifier_vftable;
     *(unsigned char*)&self->enable = eventsFromRangeModifier->enable;
-    *(void**)self = DAT_1419e01d0;
+    *(void**)self = hkbEventsFromRangeModifier_vftable;
     char* eventRanges = (char*)eventsFromRangeModifier->eventRanges;
     if (eventRanges)
         hkReferencedObject_AddReference(eventRanges);

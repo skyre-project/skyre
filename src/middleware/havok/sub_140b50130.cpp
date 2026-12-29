@@ -10,7 +10,7 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkStringPtr_dtor(void* obj);  // 140aa77d0
 
 extern "C" void** sub_140b50130(hkpUnaryAction* self) {
-    *(void**)self = DAT_1419ebf30;
+    *(void**)self = hkpUnaryAction_vftable;
     hkpEntity* v = self->entity;
     if (v) {
         hkReferencedObject_RemoveReference((RefObj*)v);

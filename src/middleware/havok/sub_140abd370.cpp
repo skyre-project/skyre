@@ -3,6 +3,7 @@
 // sub_140abd370: writes "Alloc: [type@]" + " Size: <n>\n" to stream a3, then dumps a1+4 with the size field.
 #include <windows.h>
 #include "types/Struct_140aaf000.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140abd370_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -50,19 +51,19 @@ extern "C" void sub_140abd370(Struct_140abd370_a1* self, Struct_140abd370_a2* al
     using slf_v11_t1 = int;
     slf_v11_t1& blockSize = *reinterpret_cast<slf_v11_t1*>(slf_v11 + 0x0 + 0x8);
     static_assert(sizeof(slf_v11_t1) <= 0x4, "splitlocal_fix: v12 overruns its retail slot");
-    w(stream, DAT_1419c0000);
+    w(stream, str_Alloc);
     const char** rangeEntry = (const char**)FindRangeEntryForAddress((char*)self, (long long)alloc->unk00);
     if (rangeEntry) {
         const char* typeName = *rangeEntry;
         if (!*rangeEntry)
-            typeName = DAT_1419bf228;
+            typeName = str_Unknown_2;
         w(stream, typeName);
         w(stream, DAT_1419c0008);
     }
     unk08 = alloc->unk08;
     blockSize = 0;
     char* addressStream = (char*)hkOstream_write_void_const(stream, alloc->unk00);
-    char* openStream = (char*)w(addressStream, DAT_1419c0010);
+    char* openStream = (char*)w(addressStream, str_Size);
     void* sizeStream = write_hkOstream_hkScanReportUtil_MemorySize_const(openStream, &unk08);
     w((char*)sizeStream, DAT_1419c0018);
     return hkStackTracer_DumpStoredTrace((char*)&self->unk20, alloc->unk10, stream);

@@ -37,14 +37,14 @@ extern "C" bool bnet_Logger_GoesToReport(int a, unsigned int b);  // 14128c1a0
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
 extern "C" unsigned int DAT_1420d5024;
-extern "C" char DAT_141acd350[];
+extern "C" char str_141acd350[];
 extern "C" char DAT_141acd328[];
 extern "C" char DAT_141acd380[];
 
 extern "C" void sub_141259ee0(Struct_141259ee0_a1_2* self /* src: GUESS (medium) */, const char* a2, size_t a3) {
     if (a2) {
         if (a3) {
-            FixedString_WarnUnless_5a320(self, 1, DAT_141acd350);
+            FixedString_WarnUnless_5a320(self, 1, str_SourceIsBiggerThanAvailableSpaceOnBuffer);
             size_t n = 0x63 - *(size_t*)&(*(unsigned char(*)[8])((Struct_141259ee0_a1_3*)self)->unk08);
             if (a3 < n)
                 n = a3;
@@ -54,8 +54,8 @@ extern "C" void sub_141259ee0(Struct_141259ee0_a1_2* self /* src: GUESS (medium)
         }
     } else if (a3 && !bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(size_t)g_BSPlatform_BNet_FillContentInfo_index) <= 3)
-            bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, DAT_141acd380, DAT_141acd328);
+            bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);
         if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index))
-            bnet_ReportLog_bdk_memory((void*)3, DAT_141acd380, DAT_141acd328);
+            bnet_ReportLog_bdk_memory((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);
     }
 }

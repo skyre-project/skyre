@@ -3,6 +3,7 @@
 #include "types/hkpRagdollConstraintData.h"
 #include <windows.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140b64e80_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -46,7 +47,7 @@ extern "C" void hkpRagdollConstraintData_setConeLimitStabilization(hkpRagdollCon
 
 extern "C" hkpRagdollConstraintData* sub_140b64e80(hkpRagdollConstraintData* a1) {
     *(unsigned int*)&a1->memSizeAndFlags = 0x1FFFF;
-    *(void**)a1 = DAT_1419f33d8;
+    *(void**)a1 = hkpRagdollConstraintData_vftable;
     *(void**)&a1->userData = 0;
     hkpRagdollConstraintData_Atoms_ctor_65a60(&a1->atoms);
     _mm_store_ps((float*)&((Struct_140b64e80_a1*)a1)->unk30, _mm_setzero_ps());

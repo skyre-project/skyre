@@ -54,7 +54,7 @@ extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 141
 extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" long long DAT_1420b43c0;
 extern "C" char* DAT_1432049c0;
 extern "C" char* DAT_143210f50;
@@ -112,7 +112,7 @@ extern "C" void sub_1405988a0(Struct_1405869a0* src /* src: GUESS (medium) */, s
             copyLen = needCap - 1;
         }
     }
-    const char* emptyStr = str_141b58020;
+    const char* emptyStr = str_Empty_19;
     if (buf) {
         if (bufCap < 1) {
             g_InitializeGlobalState_short = 0;

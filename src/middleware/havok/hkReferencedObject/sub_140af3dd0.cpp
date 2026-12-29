@@ -53,7 +53,7 @@ extern "C" void sub_140af3dd0(Struct_140af3dd0_a1* self, int eventId, hkReferenc
         hkMemoryAllocator* mm = value->heap;
         hkbStateMachine__EventPropertyArray* eventPropertyArray = (hkbStateMachine__EventPropertyArray*)mm->blockAlloc(0x20);
         *(unsigned int*)&eventPropertyArray->memSizeAndFlags = 0x1FFFF;
-        *(void**)eventPropertyArray = DAT_1419e2948;
+        *(void**)eventPropertyArray = hkbStateMachine_EventPropertyArray_vftable;
         eventPropertyArray->events.data = 0;
         eventPropertyArray->events.size = 0;
         eventPropertyArray->events.capacityAndFlags = 0x80000000;

@@ -184,7 +184,7 @@ extern "C" long long BGSEquipType_GetFormAsEquipType(long long param_1);  // 140
 extern "C" unsigned DAT_14369a278;
 extern "C" void* DAT_1420ac038;
 extern "C" void* DAT_1420ac080;
-extern "C" char str_141b58f80[];
+extern "C" char DAT_141b58f80[];
 extern "C" bool InventoryEntryData_HasExtra(long long* ev, char key);  // 1402286c0
 extern "C" void SendHUDMessage_ShowHUDMessage(void* obj, const char* name, bool flag);  // 140991a30
 extern "C" long long BGSEquipSlot_GetEitherHandSlot();  // 14038fa50
@@ -581,9 +581,9 @@ void ActorEquipManager::ToggleEquipItem(Actor* eventSource /* src: GUESS (low) *
     // Cancel key on the main menu object: route to the menu-cancel shortcut.
     if (eventSource && ((long long)eventSource) == ((long long)TESObjectREFR_pPlayerRefr) && InventoryEntryData_HasExtra((long long*)ev, 0x3d)) {
         if (primaryItem || secondaryItem)
-            SendHUDMessage_ShowHUDMessage(sCantUnequipGeneric, str_141b58f80, true);
+            SendHUDMessage_ShowHUDMessage(sCantUnequipGeneric, str_UIMenuCancel, true);
         else
-            SendHUDMessage_ShowHUDMessage(sCantEquipGeneric, str_141b58f80, true);
+            SendHUDMessage_ShowHUDMessage(sCantEquipGeneric, str_UIMenuCancel, true);
         return;
     }
 

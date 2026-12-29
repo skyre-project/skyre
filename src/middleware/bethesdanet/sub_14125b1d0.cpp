@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: BSPlatform::ContentId::IsSet_AndRelease  // src: GUESS (confidence: medium) (consume a {int a; int b; char* str@8; ... BSString@0x18} record and report whether its name is "set" (non-empty and, for kind 2, longer than 0x20 chars))
 // sub_14125b1d0 -- consume a {int a; int b; char* str@8; ... BSString@0x18} record and report
 // whether its name is "set" (non-empty and, for kind 2, longer than 0x20 chars).  Both owned
@@ -16,17 +17,17 @@ struct Struct_14125b1d0_rec {
 static_assert(sizeof(Struct_14125b1d0_rec) == 0x10, "Struct_14125b1d0_rec layout");
 }
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char*, const char*);
-extern "C" const char str_141b58020[];
+extern "C" const char DAT_141b58020[];
 extern "C" void FreeBlockAndNull(void* s);  // 14010d6a0
 
 extern "C" bool sub_14125b1d0(Struct_14125b1d0_rec* rec) {
     bool r;
     if (((int*)rec)[1] != -1 || ((int*)rec)[0] != -1) {
-        const char* s = str_141b58020;
+        const char* s = str_Empty_19;
         if (rec->unk08) s = rec->unk08;
-        if (_stricmp(s, str_141b58020) != 0) {
+        if (_stricmp(s, str_Empty_19) != 0) {
             if (((int*)rec)[0] == 2) {
-                const char* t = str_141b58020;
+                const char* t = str_Empty_19;
                 if (rec->unk08) t = rec->unk08;
                 unsigned long long n = -1;
                 do { ++n; } while (n[t] != 0);

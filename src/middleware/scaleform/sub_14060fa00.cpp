@@ -17,7 +17,7 @@ extern "C" void sub_14060fa00() {
         return;
     }
     s64 v0[9];
-    v0[0] = (unsigned long long)DAT_1418efac8;
+    v0[0] = (unsigned long long)std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_void_BSPlatform_BNetResult_unsigned_int;
     v0[1] = (unsigned long long)BNetLogin_OnResult_Thunk;
     v0[7] = (unsigned long long)v0;
     s64 r = sub_141253100(g_pBSPlatform_BSBethesdaPlatform, v0);

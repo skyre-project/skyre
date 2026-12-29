@@ -22,7 +22,7 @@ extern "C" char DAT_141930f18[];
 extern "C" void BSPathingSolution_dtor(MovementControllerAI* self);  // 1411d7300
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" unsigned DAT_143242fcc;
-extern "C" char str_14191c160[];
+extern "C" char DAT_14191c160[];
 extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  // 140ce2240
 extern "C" char vtbl_141aca2f0[];
 extern "C" char vtbl_141aca360[];
@@ -75,7 +75,7 @@ unsigned MovementMessagePathFailed::GetType_1412378b0() {
     unsigned cached = MovementMessagePathFailed_GetClassType_icrc;  // src: GUESS (medium) value read before lazy init
     if (!MovementMessagePathFailed_GetClassType_icrc) {
         // First call: resolve the string once and store the result in the global.
-        BSCRC32_GenerateCRC_e2240(&MovementMessagePathFailed_GetClassType_icrc, str_14191c160, 0);
+        BSCRC32_GenerateCRC_e2240(&MovementMessagePathFailed_GetClassType_icrc, str_MovementMessagePathFailed, 0);
         return MovementMessagePathFailed_GetClassType_icrc;
     }
     return cached;  // src: GUESS (low)

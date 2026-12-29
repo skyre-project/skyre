@@ -7,5 +7,5 @@ extern "C" char DAT_141a0bf70[];
 extern "C" char DAT_141a0a870[];
 
 extern "C" void* sub_1400df6a0() {
-  return hkClass_ctor((void*)hkaSkeletonMapperDataSimpleMappingClass, (void*)DAT_141a0bf70, 0, 0x40, nullptr, 0, nullptr, 0, (void*)DAT_141a0a870, 3, nullptr, nullptr, 0, 0);
+  return hkClass_ctor((void*)hkaSkeletonMapperDataSimpleMappingClass, (void*)str_hkaSkeletonMapperDataSimpleMapping, 0, 0x40, nullptr, 0, nullptr, 0, (void*)DAT_141a0a870, 3, nullptr, nullptr, 0, 0);
 }

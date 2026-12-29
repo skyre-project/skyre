@@ -17,10 +17,10 @@ struct SettingGuard {
 }
 
 extern "C" void sub_141767280(void) {
-    SettingGuard g = { &DAT_1420a77a0 };
-    DAT_1420a77a0 = (void*)SettingT_GameSettingCollection_vftable;
+    SettingGuard g = { &fGunSpreadCrouchBase_Setting };
+    fGunSpreadCrouchBase_Setting = (void*)SettingT_GameSettingCollection_vftable;
     GameSettingCollection* v0 = (GameSettingCollection*)GameSettingCollection_GetSingleton();
-    v0->Remove(&DAT_1420a77a0);
+    v0->Remove(&fGunSpreadCrouchBase_Setting);
 }
 
 #pragma comment(linker, "/include:sub_1401499e0")

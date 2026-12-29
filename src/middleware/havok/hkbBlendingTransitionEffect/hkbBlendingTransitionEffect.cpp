@@ -153,7 +153,7 @@ static __forceinline void AssignPose(TransformArray& pose, const TransformArray&
 void* hkbBlendingTransitionEffect::ctor() {
     SKD_FN(140b1b5d0);
     hkbTransitionEffect_ctor_00150(this);
-    ((Struct_140b1b5d0_this*)this)->unk00 = DAT_1419e2d88;
+    ((Struct_140b1b5d0_this*)this)->unk00 = hkbBlendingTransitionEffect_vftable;
     *(unsigned long long*)&this->duration = 0;
     *(unsigned int*)&this->flags = 0;
     this->fromGenerator = 0;
@@ -170,7 +170,7 @@ void* hkbBlendingTransitionEffect::ctor() {
 char* hkbBlendingTransitionEffect::ctor_1b630(hkbBlendingTransitionEffect* bte /* src: FO4_PDB */ /* name src: FO4_PDB */) {
     SKD_FN(140b1b630);
     hkbTransitionEffect_ctor_001c0((char*)this, (char*)bte);
-    *(void**)this = DAT_1419e2d88;
+    *(void**)this = hkbBlendingTransitionEffect_vftable;
     *(unsigned int*)&this->duration = *(unsigned int*)&bte->duration;
     *(unsigned int*)&this->toGeneratorStartTimeFraction = *(unsigned int*)&bte->toGeneratorStartTimeFraction;
     this->flags = bte->flags;
@@ -191,7 +191,7 @@ char* hkbBlendingTransitionEffect::ctor_1b6b0(float value /* src: GUESS (low) */
     SKD_FN(140b1b6b0);
     hkbTransitionEffect_ctor_00150(this);
     this->duration = value;
-    *(void**)this = (void*)DAT_1419e2d88;
+    *(void**)this = (void*)hkbBlendingTransitionEffect_vftable;
     *(unsigned int*)&this->toGeneratorStartTimeFraction = 0;
     this->flags = a3;
     this->endMode = a4;

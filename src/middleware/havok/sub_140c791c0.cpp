@@ -3,6 +3,7 @@
 #include "types/hkObjectResource.h"
 #include "types/hkStreamReader.h"
 #include "types/hkSerializeDeprecated.h"
+#include "global_names.h"
 extern "C" void* hkStringPtr_ctor_a77f0(void* self, void* a, void*);  // 140aa77f0
 extern "C" char DAT_141a198d0[];
 
@@ -10,7 +11,7 @@ struct Opaque_140c791c0_a3;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" hkObjectResource* /* src: FO4_PDB */ sub_140c791c0(hkSerializeDeprecated* a1, hkStreamReader* sr /* name src: FO4_PDB */ /* src: LE_MAP */, Opaque_140c791c0_a3* details /* name src: FO4_PDB */, int* errorOut /* name src: FO4_PDB */) {
     if (errorOut) {
         *errorOut = 7;
-        hkStringPtr_ctor_a77f0(errorOut + 2, DAT_141a198d0, details);
+        hkStringPtr_ctor_a77f0(errorOut + 2, str_PackfileVersioningSupportIsNotLinked, details);
     }
     return nullptr;
 }

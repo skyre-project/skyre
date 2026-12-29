@@ -54,8 +54,8 @@ extern "C" char DAT_141a04880[];
 
 extern "C" char* sub_141086410(Struct_141086410_a1* self, Struct_141086410_a2* cinfo /* src: GUESS (medium) */) {
     hkpShapeCollection_ctor((char*)self, (char*)0x20, (char*)3);
-    self->unk00 = DAT_141a84020;
-    self->unk20 = DAT_141a84098;
+    self->unk00 = hkPackedNiTriStripsShape_vftable;
+    self->unk20 = hkPackedNiTriStripsShape_vftable_20;
     self->unk98 = 0;
     Struct_141086410_v4* unk08 = (Struct_141086410_v4*)cinfo->unk08;
     if (unk08) {

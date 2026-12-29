@@ -61,7 +61,7 @@ extern "C" void sub_140af3280(hkbStateMachine* self, hkbBehaviorGraph* rootBehav
                     hkbNodeInternalStateInfo* nodeInternalStateInfo = (hkbNodeInternalStateInfo*)mm->blockAlloc(0x78);
                     nodeInternalStateInfo->memSizeAndFlags = 0xFFFF;
                     nodeInternalStateInfo->referenceCount = 1;
-                    *(char**)nodeInternalStateInfo = DAT_1419c0ad8;
+                    *(char**)nodeInternalStateInfo = hkbNodeInternalStateInfo_vftable;
                     hkStringPtr_ctor_a76c0((char*)&nodeInternalStateInfo->name);
                     nodeInternalStateInfo->internalState = nullptr;
                     char* v12 = *(char* volatile*)&nodeInternalStateInfo->internalState;

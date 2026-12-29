@@ -1,6 +1,7 @@
 // name: hkaFootstepAnalysisInfo::hkaFootstepAnalysisInfo  // src: FO4_PDB (??0hkaFootstepAnalysisInfo@@QEAA..., matching code, ; the parameters are in the library's header)
 // Prepares the arrays for a number of frames: the lowest and highest values start out of reach.
 #include "havok_array_size.h"
+#include "global_names.h"
 
 namespace {
 using CharArray = clib::hkArrayOf<char>;
@@ -43,7 +44,7 @@ __forceinline void Assign(CharArray& array, const char* text) {
 extern "C" FootstepAnalysisInfo* sub_140c51f20(FootstepAnalysisInfo* self, int numFrames, float duration, float posTol, float velTol, const char* name,
                                                const char* nameStrike, const char* nameLift, const char* nameLock, const char* nameUnlock) {
     constexpr float kFurthest = 3.40282002e+38f;  // hkReal's maximum
-    havok::InitObject(self, DAT_141a162a8);
+    havok::InitObject(self, hkaFootstepAnalysisInfo_vftable);
     havok::InitArray(self->name);
     havok::InitArray(self->nameStrike);
     havok::InitArray(self->nameLift);

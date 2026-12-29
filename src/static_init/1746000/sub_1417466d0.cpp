@@ -8,9 +8,9 @@ extern "C" void* DAT_14207aea0;
 
 extern "C" void sub_1417466d0() {
   try {
-    DAT_14207aea0 = ConcreteFormFactory_TESObjectACTI_24_vftable;
+    g_ConcreteFormFactory_TESObjectACTI_24 = ConcreteFormFactory_TESObjectACTI_24_vftable;
     IFormFactory_UnregisterFormFactory(0x18);
-    DAT_14207aea0 = IFormFactory_vftable;
+    g_ConcreteFormFactory_TESObjectACTI_24 = IFormFactory_vftable;
   } catch (...) {
     throw;
   }

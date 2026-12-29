@@ -12,11 +12,11 @@ extern "C" void (*DAT_1417ff5c8)(void*);
 
 extern "C" void sub_1417c6720() {
   try {
-    off_1420d90b8 = vftable_1417ff6e0;
+    g_BSResource_LooseFileLocation_2 = vftable_1417ff6e0;
     ((void (*)(void*))BSFixedString_Release)((void*)DAT_1420d90c8);
-    off_1420d90b8 = vftable_1417ff5b8;
+    g_BSResource_LooseFileLocation_2 = vftable_1417ff5b8;
     if (DAT_1420d90c0)
-      BSResource_Location_vftable_slot2(&off_1420d90b8);
+      BSResource_Location_vftable_slot2(&g_BSResource_LooseFileLocation_2);
   } catch (...) {
     throw;
   }

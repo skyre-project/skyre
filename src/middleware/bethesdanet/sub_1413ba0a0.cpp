@@ -34,9 +34,9 @@ extern "C" void bnet_Request_AddAgentHeader_b9750(void* self);  // 1413b9750
 extern "C" char DAT_141b063d0[];
 extern "C" char DAT_141b065c0[];
 extern "C" char DAT_141b06538[];
-extern "C" wchar_t DAT_141b0d650[];
-extern "C" char DAT_141af2028[];
-extern "C" char DAT_141af2398[];
+extern "C" wchar_t str_141b0d650[];
+extern "C" char str_141af2028[];
+extern "C" char str_141af2398[];
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
@@ -49,7 +49,7 @@ extern "C" void* sub_1413ba0a0(void* object /* src: GUESS (low) */, void* a2, vo
     Struct_1413ba0a0_self* self = (Struct_1413ba0a0_self*)object;
     headerFrame[1] = (void*)0xFFFFFFFFFFFFFFFEull;
     headerFrame[2] = object;
-    Struct_1413ba0a0_v5* url = (Struct_1413ba0a0_v5*)((FnStrArg)(void*)bnet_Url_ctor)((char*)urlStorage, DAT_141b06538);
+    Struct_1413ba0a0_v5* url = (Struct_1413ba0a0_v5*)((FnStrArg)(void*)bnet_Url_ctor)((char*)urlStorage, str_v1DeviceAuth_2);
     bnet_Url_AppendPath((char*)urlStorage, (const char*)a2);
     flag = 1;
     void* arg = (((void**)url)[2] == ((void**)url)[0]) ? (void*)&url->unk20 : ((void**)url)[0];
@@ -62,8 +62,8 @@ extern "C" void* sub_1413ba0a0(void* object /* src: GUESS (low) */, void* a2, vo
     a3[1] = 0;
     ((void**)self)[0x4607] = 0;
     bnet_Request_AddAgentHeader_b9750(self);
-    headerFrame[0] = DAT_141b0d650;
-    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &headerFrame[0]);
+    headerFrame[0] = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &headerFrame[0]);
     if (urlStorage[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(urlStorage[0]);
@@ -74,6 +74,6 @@ extern "C" void* sub_1413ba0a0(void* object /* src: GUESS (low) */, void* a2, vo
     self->unk00 = DAT_141b065c0;
     bnet_Request_AddStandardHeaders(self);
     reinterpret_cast<void (*)(void*)>(sub_1413d4070)(self);
-    bnet_Request_AddHeader_d4050(self, DAT_141af2398);
+    bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     return object;
 }

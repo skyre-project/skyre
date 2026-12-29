@@ -62,7 +62,7 @@ struct TagScope {
 
 extern "C" void sub_1400b1210()
 {
-    BSFixedString_ctor_b0f90(DAT_1420b9ff8, str_14196b700);
+    BSFixedString_ctor_b0f90(DAT_1420b9ff8, str_TargetUnreachableDistance);
     {
         TagScope s(0x74);
         if (CombatBlackboardKey_ctor_f3270_guard > _Init_thread_epoch) {

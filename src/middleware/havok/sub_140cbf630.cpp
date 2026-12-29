@@ -49,7 +49,7 @@ __forceinline void mm_free(void* p, unsigned size) {
 }
 
 extern "C" void** sub_140cbf630(hkPackfileData* self) {
-    (*(void**)self) = DAT_141a1b990;
+    (*(void**)self) = hkPackfileData_vftable;
     hkPackfileData_callDestructors((char*)self);
     int index = 0;
     if ((int)self->unk60 > 0) {

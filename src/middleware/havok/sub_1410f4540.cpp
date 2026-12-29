@@ -31,10 +31,10 @@ extern "C" char* sub_1410f4540(hkgpConvexHull* self) {
         void* errorStream[4];
         char buffer[520];
         hkErrStream_ctor(errorStream, buffer, 0x200);
-        void* messageStream = hkOstream_write_char_const((char*)errorStream, DAT_141a97790);
+        void* messageStream = hkOstream_write_char_const((char*)errorStream, str_NoMassPropertiesAvailable);
         char* numberStream = hkOstream_write_unsigned_int((char*)messageStream, data->unk1C0);
-        hkOstream_write_char_const(numberStream, DAT_141a977b0);
-        if (((hkError*)hkSingleton_hkError_s_instance)->message(3, 0x79f9d887, buffer, DAT_141a97700, 0x16f))
+        hkOstream_write_char_const(numberStream, str_hkgpConvexHullBuildMassPropertiesNeedTo);
+        if (((hkError*)hkSingleton_hkError_s_instance)->message(3, 0x79f9d887, buffer, str_PP4OtherDevRelClientsBethesdaTESV20102, 0x16f))
             __debugbreak();
         hkOstream_dtor_aeed0(errorStream);
     }

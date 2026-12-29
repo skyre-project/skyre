@@ -15,7 +15,7 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" hkpHeightFieldAgent* sub_1410d3390(hkpHeightFieldAgent* self, void** bodyA /* src: GUESS (medium) */, void* unusedArg2 /* src: GUESS (low) */, void* input, void* mgr) {
     *(void**)&self->contactMgr = mgr;
     *(int*)&self->memSizeAndFlags = 0x1FFFF;
-    *(void**)self = DAT_141a95f60;
+    *(void**)self = hkpHeightFieldAgent_vftable;
     self->contactPointId.data = 0;
     self->contactPointId.size = 0;
     self->contactPointId.capacityAndFlags = 0x80000000u;

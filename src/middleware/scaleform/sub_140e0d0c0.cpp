@@ -106,7 +106,7 @@ extern "C" void sub_140e0d0c0(GFxLoadProcess* a1, unsigned* a2) {
 
     GFxLogBase_LogParse_634c0(
         stream,
-        str_141a3d340,
+        str_DefineExternalImage2TagInfoTagTypeId0x,
         *a2,
         gradId,
         (unsigned)v11,

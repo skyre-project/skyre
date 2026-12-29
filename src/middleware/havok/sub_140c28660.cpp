@@ -22,9 +22,9 @@ extern "C" char DAT_141a10378[];
 extern "C" char DAT_141a103f0[];
 
 extern "C" long long sub_140c28660(hkpStorageMeshShape* self) {
-    *(char**)self = DAT_141a10378;
+    *(char**)self = hkpStorageMeshShape_vftable;
     int index = 0;
-    ((Struct_140c28660_a1*)self)->unk20 = DAT_141a103f0;
+    ((Struct_140c28660_a1*)self)->unk20 = hkpStorageMeshShape_vftable_20;
     if (self->storage.size > 0) {
         long long offset = 0;
         do {

@@ -16,7 +16,7 @@ extern "C" hkbLookAtModifier* sub_140b13a70(hkbLookAtModifier* a1, hkbLookAtModi
     hkbNode_ctor((void**)a1, (char*)mod);
     *(void**)a1 = hkbModifier_vftable;
     a1->enable = (unsigned char)mod->enable;
-    *(void**)a1 = DAT_1419e0ef8;
+    *(void**)a1 = hkbLookAtModifier_vftable;
     a1->isTargetInsideLimitCone = 0;
     _mm_store_ps((float*)&a1->lookAtLastTargetWS, _mm_load_ps((float*)kVec4_Zero_copy2));
     *(unsigned int*)&a1->lookAtWeight = 0;

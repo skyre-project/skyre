@@ -64,7 +64,7 @@ extern "C" void sub_140b59d80(hkpWorld* self, hkpCollidable* param_2 /* src: LE_
     Struct_140b59d80_pv* pv = (Struct_140b59d80_pv*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b59d80_p* p = (Struct_140b59d80_p*)pv->unk08;
     if ((unsigned long long*)p < (unsigned long long*)pv->unk18) {
-        *(unsigned long long*)p = (unsigned long long)str_1419f5568;
+        *(unsigned long long*)p = (unsigned long long)str_TtworldLinCast;
         p->unk08 = __rdtsc();
         pv->unk08 = (unsigned long long*)p + 2;
     }

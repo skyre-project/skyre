@@ -24,8 +24,8 @@ extern "C" char DAT_141b08a88[];
 extern "C" void* sub_1413c4ed0() {
     Struct_1413c4ed0_p* p = (Struct_1413c4ed0_p*)g_bnet_ModDetails_dtor_pItem(0x1b0);
     crt_memset(&p->unk18, 0, 0x198);
-    p->unk00 = DAT_141b08a68;
-    p->unk08 = DAT_141b08a88;
+    p->unk00 = str_marketingPreferencesCreate;
+    p->unk08 = str_marketingPreferencesInitialOptIn;
     p->unk10 = nullptr;
     p->unk18 = nullptr;
     p->unk20 = nullptr;

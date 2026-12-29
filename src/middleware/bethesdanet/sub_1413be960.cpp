@@ -19,7 +19,7 @@ extern "C" char DAT_141b04100;  // "Possible causes" text for 401  // src: GUESS
 extern "C" char DAT_141b58020;  // default text  // src: GUESS (confidence: medium) (string)
 
 extern "C" const char* sub_1413be960(Struct_1413be960_client* self /* src: GUESS (high) */, int status /* src: GUESS (high) */) {
-    const char* result = (status == 0x191) ? &DAT_141b04100 : &str_Empty_19;
+    const char* result = (status == 0x191) ? &str_PossibleCausesInvalidOrMissingXClientAPI_2 : &str_Empty_19;
     if (*result)
         return result;
 

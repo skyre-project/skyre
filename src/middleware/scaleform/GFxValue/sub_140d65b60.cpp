@@ -7,6 +7,7 @@
 #include "types/GFxSprite.h"
 #include "types/Struct_140d4fb80.h"
 #include "types/GFxMovieRoot.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140d65b60_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -49,7 +50,7 @@ extern "C" void sub_140d65b60(GFxSprite* self, GFxFontResource* pfont) {
         char* obj = (char*)self->pRoot->pHeap;
         void* fontHandleCopy = ((GMemoryHeap*)obj)->vtbl->Alloc_A((GMemoryHeap*)obj, 0x40, 0);
         if (fontHandleCopy)
-            fontHandle = GFxFontHandle_ctor((unsigned*)fontHandleCopy, 0, (char*)object->unk30, DAT_141a2c350, 0, (char*)object->unk38);
+            fontHandle = GFxFontHandle_ctor((unsigned*)fontHandleCopy, 0, (char*)object->unk30, str_IMECandidateListFont, 0, (char*)object->unk38);
         sub_140d4fb80((int*)object);
     } else {
         Struct_140d65b60_v7* unk28 = (Struct_140d65b60_v7*)pfont->pBinding;
@@ -58,7 +59,7 @@ extern "C" void sub_140d65b60(GFxSprite* self, GFxFontResource* pfont) {
         char* obj = (char*)self->pRoot->pHeap;
         void* v10 = ((GMemoryHeap*)obj)->vtbl->Alloc_A((GMemoryHeap*)obj, 0x40, 0);
         if (v10)
-            fontHandle = GFxFontHandle_ctor((unsigned*)v10, 0, (char*)pfont, DAT_141a2c350, 0, (char*)pdefImpl);
+            fontHandle = GFxFontHandle_ctor((unsigned*)v10, 0, (char*)pfont, str_IMECandidateListFont, 0, (char*)pdefImpl);
     }
 
     if (fontHandle) {

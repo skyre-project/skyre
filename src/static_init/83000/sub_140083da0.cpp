@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: `dynamic initializer for 'kProcedureOrbitParamTypes''  // src: LE_MAP (??__EkProcedureOrbitParamTypes@@YAXXZ, matched by unique string "InnerRadius")
 // sub_140083da0: compiler-generated static-initializer (package-data definition table), VA 0x140083da0, 232 bytes.
 // Fills definition-table slots; the type-check singletons are thread-safe function-local statics of
@@ -39,12 +40,12 @@ extern "C" void sub_140083da0()
 {
     DAT_1420b1838 = GetTypeCheck<IPackageDataAIWorldLocationHandle, BGSPackageDataLocation>();
     DAT_1420b1840 = true;
-    DAT_1420b1848 = (void*)str_1418ce0b0;
+    DAT_1420b1848 = (void*)str_InnerRadius;
     DAT_1420b1850 = GetStaticLocalInstance();
-    DAT_1420b1860 = (void*)str_1418ce0c0;
+    DAT_1420b1860 = (void*)str_OuterRadius;
     DAT_1420b1858 = true;
     DAT_1420b1868 = GetStaticLocalInstance();
-    DAT_1420b1878 = (void*)str_1418cd0b0;
+    DAT_1420b1878 = (void*)str_Height;
     DAT_1420b1870 = true;
     DAT_1420b1880 = GetStaticLocalInstance();
     DAT_1420b1888 = true;

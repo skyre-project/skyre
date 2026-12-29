@@ -11,11 +11,11 @@ extern "C" void* DAT_1420acb88;
 
 extern "C" void sub_14177f600(void) {
   try {
-    DAT_1420acb88 = SettingT_GameSettingCollection_vftable;
+    sFootstepsVolume_Setting = SettingT_GameSettingCollection_vftable;
     Opaque_14177f600_v* v = (Opaque_14177f600_v*)(GameSettingCollection_GetSingleton());
     void (**vt)(void*, void*) = *(void (***)(void*, void*))v;
-    ((void (*)(void *, void *))(*(const GameSettingCollection_vtbl**)v)->Remove)(v, &DAT_1420acb88);  // class: GUESS (confidence: medium) (read, not recorded)
-    ((Setting*)&DAT_1420acb88)->Destroy();
+    ((void (*)(void *, void *))(*(const GameSettingCollection_vtbl**)v)->Remove)(v, &sFootstepsVolume_Setting);  // class: GUESS (confidence: medium) (read, not recorded)
+    ((Setting*)&sFootstepsVolume_Setting)->Destroy();
   } catch (...) {
     throw;
   }

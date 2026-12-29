@@ -2,6 +2,7 @@
 // sub_141118340: breadth/depth traversal over half-edge mesh loops, marking visited flag at +6
 #include "types/hkGeomHull.h"
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 struct Edge {
@@ -18,7 +19,7 @@ struct ArrData {
     int capAndFlags;
 };
 
-extern "C" void** off_1420BCE08;
+extern "C" void** DAT_1420bce08;
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
 extern "C" void sub_141118340(hkGeomHull* a1, Edge* a2) {
@@ -49,7 +50,7 @@ extern "C" void sub_141118340(hkGeomHull* a1, Edge* a2) {
             Edge* opp = &base[e->twin];
             if (opp->visited == 0) {
                 if (sz == (stack.capAndFlags & 0x3FFFFFFF)) {
-                    hkArrayUtil_reserveMore(&off_1420BCE08, &stack, 8);
+                    hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &stack, 8);
                     sz = stack.size;
                 }
                 stack.data[sz] = opp;
@@ -66,7 +67,7 @@ extern "C" void sub_141118340(hkGeomHull* a1, Edge* a2) {
     int cap = stack.capAndFlags;
     stack.size = 0;
     if (cap >= 0) {
-        (*(void(__fastcall**)(void***, Edge**, unsigned int))((char*)*off_1420BCE08 + 0x20))(
-            &off_1420BCE08, stack.data, (cap & 0x3FFFFFFF) << 3);
+        (*(void(__fastcall**)(void***, Edge**, unsigned int))((char*)*hkContainerHeapAllocator_s_alloc + 0x20))(
+            &hkContainerHeapAllocator_s_alloc, stack.data, (cap & 0x3FFFFFFF) << 3);
     }
 }

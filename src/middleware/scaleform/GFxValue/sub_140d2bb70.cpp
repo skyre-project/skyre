@@ -1,6 +1,7 @@
 // name: GASEnvironment::LogScriptMessage  // src: GUESS (confidence: medium) (writes a script message to the log of the target's movie)
 #include <stdint.h>
 #include <stdarg.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140d2bb70_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -68,7 +69,7 @@ extern "C" void sub_140d2bb70(Struct_140d2bb70_a1* a1, const char* a2, ...) {
                 sv.len = adjLen;
                 fb.cap = 0x100;
 
-                sub_140d1ad40(&fb, str_141a28e88, (long long)&sv, &sinkHolder->unk18);
+                sub_140d1ad40(&fb, str_01, (long long)&sv, &sinkHolder->unk18);
                 void* s = sinkHolder->unk08;
                 (*(void (**)(void*, uint32_t, const char*, va_list))(*(char**)s + 8))(s, 0x22, outBuf, va);
             } else {

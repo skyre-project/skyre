@@ -78,7 +78,7 @@ extern "C" char vtbl_1419050b0[];
 extern "C" char vtbl_1419050c8[];
 extern "C" char str_1419050d8[];
 extern "C" char DAT_141b58020[];
-extern "C" char str_141b580c4[];
+extern "C" char DAT_141b580c4[];
 extern "C" char str_141b58564[];
 extern "C" const char* DAT_1420abc90;
 extern "C" const char* DAT_1420abca8;
@@ -290,13 +290,13 @@ extern "C" Struct_140352f10* sub_140607700(bool hasDownloads /* src: GUESS (medi
             if (g_ReleaseStaticCachedPointer_data)
                 hdr = g_ReleaseStaticCachedPointer_data;
             BSString_Append_497e0(&msg, hdr);
-            BSString_Append_497e0(&msg, str_141b580c4);
+            BSString_Append_497e0(&msg, Table_Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t);
             unsigned int i = 0;
             if (g_CreationClubUpdate_Shutdown_BSTArrayBase > 0) {
                 do {
                     const char* name = (const char*)sub_140a68c80(g_Main_Init_ptr, (const Rec*)(g_CreationClubUpdate_Shutdown_BSTArrayHeapAllocator + 0x28ULL * i));
                     if (name) {
-                        BSString_Append_497e0(&msg, str_141b580c4);
+                        BSString_Append_497e0(&msg, Table_Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t);
                         BSString_Append_497e0(&msg, name);
                         IAllocatorFunctor nameFunctor;
                         nameFunctor.vtbl = vtbl_1417e16e8;

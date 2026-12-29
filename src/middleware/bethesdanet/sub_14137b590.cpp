@@ -61,13 +61,13 @@ extern "C" long long sub_14137b590(Struct_14137b590_a1* a1, long long a2, long l
                 long long unk48 = self->unk48;
                 long long unk50 = self->unk50;
                 long long downloadName = (*(long long (**)(void*))(*(char**)((char*)self - 0x28) + 0x10))((char*)self - 0x28);
-                bnet_Log_BDK_Network_f8170(0, DAT_141afc110, downloadName, a3, unk50, unk48);
+                bnet_Log_BDK_Network_f8170(0, str_ReadingChunkReading, downloadName, a3, unk50, unk48);
             }
             if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
                 long long unk48 = self->unk48;
                 long long unk50 = self->unk50;
                 long long secondName = (*(long long (**)(void*))(*(char**)((char*)self - 0x28) + 0x10))((char*)self - 0x28);
-                bnet_ReportLog_bdk_network_f81e0(0, DAT_141afc110, secondName, a3, unk50, unk48);
+                bnet_ReportLog_bdk_network_f81e0(0, str_ReadingChunkReading, secondName, a3, unk50, unk48);
             }
         }
         ret = (*(long long (**)(void*))(*(char**)r14 + 0x50))(r14);

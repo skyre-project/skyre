@@ -105,7 +105,7 @@ extern "C" void sub_140ae8210(hkbClipGenerator* a1 /* src: LE_MAP */, Struct_140
     Struct_140ae8210_tls* tls = (Struct_140ae8210_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140ae8210_cur* cur = (Struct_140ae8210_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = str_1419e3638;
+        cur->unk00 = str_TthkbClipGeneratorUpdate;
         uint64_t tsc = __rdtsc();
         cur->unk08 = tsc;
         tls->unk08 = (uint64_t)&cur->unk10;

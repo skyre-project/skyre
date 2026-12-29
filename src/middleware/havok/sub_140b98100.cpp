@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: hkpHavokSnapshot::save  // src: LE_MAP (?save@hkpHavokSnapshot@@SA?AVhkBool@@PBXABVhkClass@@PAVhkStreamWriter@@UOptions@1@PBULayoutRules@hkStructureLayout@@PAVAddObjectListener@hkPackfileWriter@@@Z, matched by the vtables it references: hkpHavokSnapshot::ConvertListener)
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool* sub_140b98100(bool* a1, long long a2, long long a3, long long a4, char a5, int a6, void*** a7);
@@ -25,7 +26,7 @@ extern "C" bool* sub_140b98100(bool* a1, long long a2, long long a3, long long a
     Obj o;
     o.v19 = 0x1ffff;
     o.v20 = 0;
-    o.vt = (void**)DAT_1419f6948;
+    o.vt = (void**)hkpHavokSnapshot_ConvertListener_vftable;
     o.v21 = 0;
     o.v22 = 0x80000000;
     void*** listenerPtr = &o.vt;

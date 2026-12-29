@@ -3,6 +3,7 @@
 // sub_141377020: cloned from sub_141376c50 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_141377020: builds an HTTP request object from a source descriptor, copies a header/body pair, sets Accept, and attaches four 0x30-stride entry tables.
 #include "types/Struct_14134dc00.h"
+#include "global_names.h"
 
 namespace {
 // Struct_141377020_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -26,9 +27,9 @@ struct Struct_141377020_a2 {
 static_assert(sizeof(Struct_141377020_a2) == 0x20A08, "Struct_141377020_a2 layout");
 }
 extern "C" char DAT_141afb810[];
-extern "C" char DAT_141af2028[];
+extern "C" char str_141af2028[];
 extern "C" char DAT_141afb898[];
-extern "C" char DAT_141b0d650[];
+extern "C" char str_141b0d650[];
 extern "C" void bnet_Request_ctor_d3800(void* self, void* p1, unsigned short p2, void* p3, unsigned int p4, bool p5, bool p6, bool p7);  // 1413d3800
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* unused, void** src);  // 141349740
@@ -51,8 +52,8 @@ extern "C" void* sub_141377020(Struct_14134dc00* self, Struct_141377020_a2* obje
         a3[0] = 0;
         a3[1] = 0;
         self->unk23038 = 0;
-        void* v13 = DAT_141b0d650;
-        bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &v13);
+        void* v13 = wstr_ApplicationJson;
+        bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &v13);
         self->unk00 = DAT_141afb898;
         bnet_Request_AddHeaders(self, &object->unk20);
         for (char* i = (char*)&object->unk20448; i < (char*)&object->unk20448 + 0x30 * object->unk20440; i += 0x30)

@@ -11,7 +11,7 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" void* sub_141166af0(hkKdTreeCpuBroadphaseBundleCastCollector* self, char flags) {
-    *(void**)self = DAT_141a995f8;
+    *(void**)self = hkKdTreeBundleCastCollector_vftable;
     if (flags & 1) {
         if (!(flags & 4)) {
             hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

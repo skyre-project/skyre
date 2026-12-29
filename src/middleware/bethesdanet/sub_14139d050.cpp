@@ -2,6 +2,7 @@
 // sub_14139d050: object init -- base init, vtable set, move 16-byte buffer, reset, set Accept: application/json header.
 #include "types/Struct_14134dc00.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_14139d050_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -18,8 +19,8 @@ static_assert(sizeof(Struct_14139d050_self) == 0x23040, "Struct_14139d050_self l
 }
 
 extern "C" char DAT_141b00fc0[];
-extern "C" char DAT_141af2028[];
-extern "C" char DAT_141b0d650[];
+extern "C" char str_141af2028[];
+extern "C" char str_141b0d650[];
 extern "C" void JsonWriter_ctor_ffec0(void*);  // 1412ffec0
 extern "C" void bnet_Request_AddAgentHeader_9d700(void*);  // 14139d700
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
@@ -35,7 +36,7 @@ extern "C" void* sub_14139d050(Struct_14134dc00* self, int a2, void* a3, int a4,
     a5[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_9d700(self);
-    a5 = (void**)DAT_141b0d650;
-    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, (void**)&a5);
+    a5 = (void**)wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, (void**)&a5);
     return self;
 }

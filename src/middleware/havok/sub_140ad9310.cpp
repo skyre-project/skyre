@@ -34,7 +34,7 @@ __forceinline void FreeMem(void* p, unsigned int size) {
 }
 
 extern "C" void** sub_140ad9310(hkbWorld* self) {
-    (*(void**)self) = DAT_1419c1000;
+    (*(void**)self) = hkbWorld_vftable;
 
     long long i = self->unk28 - 1;
     for (; i >= 0; i--)

@@ -15,5 +15,5 @@ void hkClass_ctor(void*, const char*, void*, unsigned, void*, int, void*, int, v
 
 extern "C" void sub_1400d36a0()
 {
-    hkClass_ctor(hkbStateMachineActiveTransitionInfoClass, str_1419e2a68, 0, 40, 0, 0, 0, 0, DAT_1419c4f70, 7, 0, 0, 0, 1);
+    hkClass_ctor(hkbStateMachineActiveTransitionInfoClass, str_hkbStateMachineActiveTransitionInfo, 0, 40, 0, 0, 0, 0, DAT_1419c4f70, 7, 0, 0, 0, 1);
 }

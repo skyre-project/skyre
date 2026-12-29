@@ -46,16 +46,16 @@ extern "C" void** sub_141111090(Struct_141111090_a1* self, int vertexIndex /* sr
             char buf[0x200];
             hkErrStream_ctor(errorStream, buf, 0x200);
             unsigned int* triangleData = (unsigned int*)vertex->unk18;
-            char* r = (char*)hkOstream_write_char_const((char*)errorStream, DAT_141a981e4);
+            char* r = (char*)hkOstream_write_char_const((char*)errorStream, str_Edge);
             r = hkOstream_write_unsigned_int(r, ((unsigned int*)vertex)[0]);
             r = (char*)hkOstream_write_char_const(r, DAT_141a981ec);
             r = hkOstream_write_unsigned_int(r, ((unsigned int*)self)[0]);
-            r = (char*)hkOstream_write_char_const(r, DAT_141a981f0);
+            r = (char*)hkOstream_write_char_const(r, str_hasInconsistentWindingInTriangles);
             r = hkOstream_write_unsigned_int(r, triangleData[0]);
-            r = (char*)hkOstream_write_char_const(r, DAT_141a9821c);
+            r = (char*)hkOstream_write_char_const(r, str_and);
             r = hkOstream_write_unsigned_int(r, triangleData[1]);
             hkOstream_write_char_const(r, DAT_1419bee6c);
-            ((hkError*)hkSingleton_hkError_s_instance)->message(1, 0xabba1dafu, buf, DAT_141a98220, 0xad);
+            ((hkError*)hkSingleton_hkError_s_instance)->message(1, 0xabba1dafu, buf, str_MiscHkGeometryUtilsCpp, 0xad);
             hkOstream_dtor_aeed0(errorStream);
         }
     }

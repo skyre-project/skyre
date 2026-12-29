@@ -36,7 +36,7 @@ extern "C" void sub_140ba9980(unsigned long long input, unsigned long long sys, 
     long long i = 0;
     long long n = a4;
     unsigned long long world = ((Struct_140ba9980_a3*)(*a3))->unk10;
-    f.vt = DAT_1419fb4d0;
+    f.vt = hkEntitySelectorListed_vftable;
     f.a = 0;
     f.b = 0;
     f.c = 0xFFFFFFFF;

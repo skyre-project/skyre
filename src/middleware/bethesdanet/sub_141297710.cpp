@@ -71,7 +71,7 @@ extern "C" unsigned long long sub_141297710(Struct_141297710_a1* self /* src: GU
     void** savedBlob = (void**)blob;
     v14[1] = 0;
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(g_pBSPlatform_BSBethesdaPlatform) && self) {
-        savedBlob[0] = DAT_141ad4ad8;
+        savedBlob[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_std_void_t_bn;
         callbackPtr = savedBlob;
         function = (void (*)())DestroyObject_9b310;
         savedBlob[0xC] = (void*)0xFFFFFFFFFFFFFFFFull;
@@ -83,7 +83,7 @@ extern "C" unsigned long long sub_141297710(Struct_141297710_a1* self /* src: GU
         ((Struct_141297710_blob*)blob)->unk2A0 = 0;
         ((Struct_141297710_blob*)blob)->unk4A0 = 0;
         ((Struct_141297710_blob*)blob)->unk4A8 = 0;
-        callbackVtable = DAT_141ad4928;
+        callbackVtable = bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
         const char* unk98 = str_Empty_19;
         if (self->unk98)
             unk98 = self->unk98;

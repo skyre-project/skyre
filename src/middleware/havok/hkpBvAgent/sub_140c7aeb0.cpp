@@ -110,7 +110,7 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_141a19cd8[];
 extern "C" char DAT_141a19ce8[];
 extern "C" char DAT_141a19cf8[];
-extern "C" char DAT_1419ba240[];
+extern "C" char str_1419ba240[];
 extern "C" char DAT_141a19bb0[];
 
 namespace {
@@ -124,8 +124,8 @@ extern "C" void* sub_140c7aeb0(hkpBvAgent* a1, hkpCdBody* a2, hkpCdBody* a3, hkp
     Struct_140c7aeb0_tls* tls = (Struct_140c7aeb0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c7aeb0_p* p = (Struct_140c7aeb0_p*)tls->unk08;
     if ((char*)p < (char*)tls->unk18) {
-        p->unk00 = DAT_141a19cd8;
-        p->unk10 = DAT_141a19ce8;
+        p->unk00 = str_LthkpBvAgent;
+        p->unk10 = str_StcheckBvShape;
         p->unk08 = __rdtsc();
         tls->unk08 = &p->unk18;
     }
@@ -144,14 +144,14 @@ extern "C" void* sub_140c7aeb0(hkpBvAgent* a1, hkpCdBody* a2, hkpCdBody* a3, hkp
     v26 = v12->unk20;
     v27 = 0xFFFFFFFFu;
     Coll c;
-    c.vt = (void**)DAT_141a19bb0;
+    c.vt = (void**)hkpFlagCdBodyPairCollector_vftable;
     c.done = 0;
     o->getPenetrations((hkpCdBody*)&v26, (hkpCdBody*)((__int64)a3), (hkpCollisionInput*)a4, (hkpCdBodyPairCollector*)&c);
     if (c.done) {
         Struct_140c7aeb0_t2* t2 = (Struct_140c7aeb0_t2*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140c7aeb0_q* q = (Struct_140c7aeb0_q*)t2->unk08;
         if ((char*)q < (char*)t2->unk18) {
-            q->unk00 = DAT_141a19cf8;
+            q->unk00 = str_Stchild;
             q->unk08 = __rdtsc();
             t2->unk08 = &q->unk10;
         }
@@ -176,7 +176,7 @@ extern "C" void* sub_140c7aeb0(hkpBvAgent* a1, hkpCdBody* a2, hkpCdBody* a3, hkp
     Struct_140c7aeb0_t3* t3 = (Struct_140c7aeb0_t3*)result;
     Struct_140c7aeb0_r* r = (Struct_140c7aeb0_r*)t3->unk08;
     if ((char*)r < (char*)t3->unk18) {
-        r->unk00 = DAT_1419ba240;
+        r->unk00 = str_lt;
         unsigned long long ts = __rdtsc();
         r->unk08 = ts;
         result = (void*)ts;

@@ -29,7 +29,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" int sub_140d67eb0(GASFnCall* fnCall) {
     if (!GASFnCall_CheckThisPtr(fnCall, 7)) {
-        GASFnCall_ThisPtrError((char*)fnCall, DAT_141a2caa4, 0, 0);
+        GASFnCall_ThisPtrError((char*)fnCall, str_Array, 0, 0);
         return 0;
     }
     Struct_140d67eb0_v3* thisPtr = (Struct_140d67eb0_v3*)fnCall->ThisPtr;

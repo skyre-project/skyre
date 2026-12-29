@@ -10,6 +10,6 @@ extern "C" char DAT_143243f50[];
 extern "C" const char DAT_14191c218[];
 
 extern "C" void sub_1400a2ca0() {
-  try { BSFixedString_ctor_b0f90(g_striIsInSneak_2, DAT_14191c218); } catch (...) { throw; }
+  try { BSFixedString_ctor_b0f90(g_striIsInSneak_2, str_iIsInSneak); } catch (...) { throw; }
   atexit(dtor_141799ec0);
 }

@@ -19,7 +19,7 @@ extern "C" hkbSequence* sub_140b197b0(hkbSequence* a1) {
     a1->id = 0xFFFF;
     a1->cloneState = 0;
     a1->enable = 1;
-    *(void**)a1 = DAT_1419e2418;
+    *(void**)a1 = hkbSequence_vftable;
     a1->eventSequencedData.data = 0;
     a1->eventSequencedData.size = 0;
     a1->eventSequencedData.capacityAndFlags = 0x80000000;

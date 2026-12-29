@@ -53,8 +53,8 @@ extern "C" void operator_delete_sized(__int64 aw1);
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long size);
 extern "C" void* __cdecl crt_memmove(void* dst, const void* src, unsigned long long size);
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
-extern "C" char str_141b58020[];
-extern "C" char str_141b584c4[];
+extern "C" char DAT_141b58020[];
+extern "C" char DAT_141b584c4[];
 extern "C" __m128i DAT_141b5c0d0;
 namespace {
 
@@ -104,7 +104,7 @@ struct StdStr {
     __forceinline StdStr* insert_space_front() {
         uint64_t old_size = size;
         uint64_t old_res = res;
-        const char* sp = str_141b584c4;
+        const char* sp = str_Space_4;
         size_t count = 1;
         if (old_res - old_size < count) {
             return (StdStr*)std_string_Reallocate_grow_by_insert_3ff80(this, count, 0, 0, sp, count);
@@ -245,7 +245,7 @@ void Json__BuiltStyledStreamWriter::writeValue(void* a2__p) {
         } else {
             tmp3.s.init_empty();
             len2 = 0;
-            trailingComment = str_141b58020;
+            trailingComment = str_Empty_19;
         }
         std_string_assign_0d1b0(&tmp3.s, trailingComment, len2);
         std_Insert_string(this->sout, tmp3.s.c_str(), tmp3.s.size);

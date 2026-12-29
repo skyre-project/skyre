@@ -8,9 +8,9 @@ extern "C" void* DAT_1420bcc48;
 
 extern "C" void sub_1417af740() {
   try {
-    DAT_1420bcc48 = (void*)SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_EnableFunctor_3_vftable;
+    g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_EnableFunctor_3 = (void*)SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_EnableFunctor_3_vftable;
     SkyrimScript_DelayFunctorFactory_UnregisterFactory(3);
-    SkyrimScript_DelayFunctorFactory_dtor((void**)&DAT_1420bcc48);
+    SkyrimScript_DelayFunctorFactory_dtor((void**)&g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_EnableFunctor_3);
   } catch (...) {
     throw;
   }

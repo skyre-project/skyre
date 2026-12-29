@@ -18,10 +18,10 @@ extern "C" void* DAT_14207bb38;
 
 extern "C" void* sub_141748ab0(void) {
     try {
-        DAT_14207bb38 = (void*)DecalApplier_vftable;
+        g_DecalApplier = (void*)DecalApplier_vftable;
         Struct_141748ab0_v0* v0 = (Struct_141748ab0_v0*)ScriptEventSourceHolder::GetSingleton();
-        sub_1402d6650((char*)&v0->unk268, (void*)&DAT_14207bb38);
-        DAT_14207bb38 = (void*)BSTEventSink_TESCellReadyToApplyDecalsEvent_vftable;
+        sub_1402d6650((char*)&v0->unk268, (void*)&g_DecalApplier);
+        g_DecalApplier = (void*)BSTEventSink_TESCellReadyToApplyDecalsEvent_vftable;
         return (void*)BSTEventSink_TESCellReadyToApplyDecalsEvent_vftable;
     } catch (...) {
         throw;

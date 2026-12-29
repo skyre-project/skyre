@@ -131,7 +131,7 @@ extern "C" bool sub_1405703d0(Client* self, EventPtr event /* src: GUESS (high) 
             if (self->showDocuments) {
                 ContentMenu_ShowEULA(self, false);
             } else if (self->loginAgain) {
-                bethesda::Callback callback(DAT_1418eef38, (void*)ContentMenu_OnLoginStateAnswer);
+                bethesda::Callback callback(std_Func_impl_no_alloc_void_cdecl_void_ptr64_BSPlatform_BNetResult_void_void_ptr64_BSPlatform_BNetResult_vftab, (void*)ContentMenu_OnLoginStateAnswer);
                 BNetLogin_Start(&callback, self);
             }
         } else if (held->result == kResult5D || held->result == kResult61) {

@@ -16,7 +16,7 @@ extern "C" hkTypeInfoRegistry* sub_140bfe490() {
     hkMemoryAllocator* obj = tls->heap;
     hkTypeInfoRegistry* v1 = (hkTypeInfoRegistry*)obj->blockAlloc(0x30);
     *(unsigned int*)&v1->memSizeAndFlags = 0x1FFFF;
-    *(void**)v1 = DAT_1419e58f0;
+    *(void**)v1 = hkTypeInfoRegistry_vftable;
     hkCachedHashMap_ctor_b5560((void**)&v1->map);
     v1->finishFlag = 1;
     v1->informMemoryTracker = 1;

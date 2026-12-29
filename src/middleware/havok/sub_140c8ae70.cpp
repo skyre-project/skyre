@@ -5,6 +5,7 @@
 #include "types/hkpCdBody.h"
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 extern "C" char DAT_141a19b18[];
 extern "C" long long hkpTransformAgent_staticGetPenetrations(void* a, void* b, void* c, void* d);  // 140c8a400
@@ -21,6 +22,6 @@ extern "C" long long sub_140c8ae70(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollis
     Blk blk;
     blk.ctx = collector;
     blk.b = 0;
-    blk.vt = DAT_141a19b18;
+    blk.vt = hkpSymmetricAgentFlipBodyCollector_vftable;
     return hkpTransformAgent_staticGetPenetrations(bodyB, bodyA, input, &blk);
 }

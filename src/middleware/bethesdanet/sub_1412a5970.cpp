@@ -1,6 +1,7 @@
 // name: BSPlatform::BSBNetAccountManager::<operation>AndWait  // src: GUESS (confidence: medium) (starts the operation of the next function and waits for its result)
 // Starts an operation and waits until Bethesda.net has answered; without a ready platform it does nothing.
 #include "bs_bethesda_platform.h"
+#include "global_names.h"
 
 struct AccountManager {
     BethesdaPlatform* platform;  // 00
@@ -14,7 +15,7 @@ extern "C" BNetResult sub_1412a5970(AccountManager* self, int option) {
     BNetResult result = BNetResult::kPending;
     if (!self->platform || !self->platform->isInitialized || !sub_1412904a0(DAT_1433516e0))
         return BNetResult::kNotSignedIn;
-    StoreResultFunction onResult(DAT_141ad86d0, &result);
+    StoreResultFunction onResult(std_Func_impl_no_alloc_lambda_58d13940c48784d3b1554372249df947_void_BSPlatform_BNetResult_unsigned_int64_int_v, &result);
     BSPlatform_BSAsyncRequestMap_Wait(BSPlatform_Legal_AcceptLegalDocument(self, option, &onResult));
     return result;
 }

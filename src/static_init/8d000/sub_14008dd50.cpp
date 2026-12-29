@@ -27,6 +27,6 @@ extern "C" void sub_14008dd50(void)
     { AllocFunctor f(&DAT_143204180); idx = BSTArrayBase_AddUninitialized(DAT_143204190, &f, DAT_143204188, 0x18); }
     if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008dd50_DAT_143204180_el*)DAT_143204180)[(unsigned long long)idx].unk00, 2, "BenchLocation", str_L1);
     { AllocFunctor f(&DAT_143204180); idx = BSTArrayBase_AddUninitialized(DAT_143204190, &f, DAT_143204188, 0x18); }
-    if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008dd50_DAT_143204180_el*)DAT_143204180)[(unsigned long long)idx].unk00, 1, "CreatedObject", DAT_1418e6270);
-    BGSCraftItemEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), "Craft Item", DAT_1418e64c4, &DAT_143204180, 0);
+    if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008dd50_DAT_143204180_el*)DAT_143204180)[(unsigned long long)idx].unk00, 1, "CreatedObject", str_O1);
+    BGSCraftItemEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), "Craft Item", str_CRFT, &DAT_143204180, 0);
 }

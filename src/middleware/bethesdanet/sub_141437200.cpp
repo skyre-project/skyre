@@ -2,6 +2,7 @@
 #include <intrin.h>
 // sub_141437200: game-account link init (vtable, session-token fields from two shared refs), then releases both refs.
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141437200_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -39,9 +40,9 @@ struct CtrlBlk {
 }
 
 extern "C" char* sub_141437200(Struct_141437200_a1* self, void** a2, void** a3, void* a4, void* a5) {
-    SessionTokenRequest_ctor((char*)self, DAT_141b16948, 0, a5, 0x10);
+    SessionTokenRequest_ctor((char*)self, str_gameAccountLink, 0, a5, 0x10);
     self->unk00 = DAT_141b16988;
-    sub_1413d4330((long long)self, DAT_141b16a10);
+    sub_1413d4330((long long)self, str_targetSessionToken);
     unsigned long long t0 = sub_141305380(*a2);
     sub_1413d70e0((char*)self, t0);
     unsigned long long t1 = sub_141305380(*a3);
@@ -50,7 +51,7 @@ extern "C" char* sub_141437200(Struct_141437200_a1* self, void** a2, void** a3, 
     bnet_Request_AddHeader_d4890((char*)self, a4);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
     void* v = bnet_User_GetText_Locked_05590(*a3);
-    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141b16a10, v);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_targetSessionToken, v);
     JsonWriter_EndObject((Q*)&self->unk21FB8);
 
     CtrlBlk* c = (CtrlBlk*)a2[1];

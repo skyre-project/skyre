@@ -11,7 +11,7 @@ extern "C" long long hkClass_ctor(char* a1, const char* a2, char* a3, int a4,
                                     unsigned int a13, unsigned int a14);
 
 extern "C" char DAT_1432727f0[];
-extern "C" char DAT_141a15898[];
+extern "C" char str_141a15898[];
 extern "C" char DAT_14325acd0[];
 extern "C" char DAT_141a13010[];
 

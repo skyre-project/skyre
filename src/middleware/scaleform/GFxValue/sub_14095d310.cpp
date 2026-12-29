@@ -95,7 +95,7 @@ extern "C" unsigned int sub_14095d310() {
         if (cap < 1u) {
             msg->unk18 = 0;
         } else {
-            const char* src = str_14197b620;
+            const char* src = str_ToDownloadAndActivateCreationsLaterVisit;
             if (curData > src && curData <= src + len) {
                 crt_memmove_s_0c1d0(curData, cap, src, len);
             } else if (curData != src) {
@@ -113,7 +113,7 @@ extern "C" unsigned int sub_14095d310() {
         }
     }
 
-    BSTArray_AppendStringSlot((long long*)(g_MainMenu_dtor_57fd0_ptr + 0x20), str_14197b66c);
+    BSTArray_AppendStringSlot((long long*)(g_MainMenu_dtor_57fd0_ptr + 0x20), str_OK_2);
     ((Struct_14095d310_DAT_143258210*)g_MainMenu_dtor_57fd0_ptr)->unk38 = 0x19;
 
     CallbackObj* cb = new CallbackObj();

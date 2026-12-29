@@ -9,7 +9,7 @@ extern "C" void* BSHash_ctor(void*, const char*, int);  // 140ec4230
 extern "C" bool Archive_FindDirectory(void*, void*, void*, const char*);  // 140eb8380
 extern "C" bool Archive_InvalidateFile_b8aa0(Archive*, long long, void*, int);  // 140eb8aa0
 extern "C" char str_141a430a0[];
-extern "C" char str_1418245e0[];
+extern "C" char DAT_1418245e0[];
 extern "C" int sub_140ec4ae0(Archive* registry /* src: GUESS (low) */, const char* rootDir /* src: GUESS (medium) */, const char* relDir /* src: GUESS (medium) */, FILETIME* since /* src: GUESS (medium) */) {
     int count = 0;  // src: GUESS (high)
     char path[0x104];  // src: GUESS (medium)
@@ -34,7 +34,7 @@ extern "C" int sub_140ec4ae0(Archive* registry /* src: GUESS (low) */, const cha
         if ((fd.dwFileAttributes & 0x10) != 0 && fd.cFileName[0] != '.') {
             strcpy_s(path, 0x104, relDir);
             strcat_s(path, 0x104, fd.cFileName);
-            strcat_s(path, 0x104, str_1418245e0);
+            strcat_s(path, 0x104, str_Backslash);
             count += sub_140ec4ae0(registry, rootDir, path, since);
         } else if (found) {
             if (CompareFileTime(&fd.ftLastWriteTime, since) > 0) {

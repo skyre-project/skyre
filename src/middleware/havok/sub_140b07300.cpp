@@ -19,7 +19,7 @@ extern "C" hkbModifierWrapper* sub_140b07300(hkbModifierWrapper* a1) {
     a1->id = 0xffff;
     a1->cloneState = 0;
     a1->enable = 1;
-    *(void**)a1 = DAT_1419df890;
+    *(void**)a1 = hkbModifierWrapper_vftable;
     a1->modifier = 0;
     return a1;
 }

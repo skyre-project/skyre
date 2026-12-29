@@ -24,7 +24,7 @@ extern "C" hkbRotateCharacterModifier* sub_140b171b0(hkbRotateCharacterModifier*
     a1->id = 0xFFFF;
     a1->cloneState = 0;
     a1->enable = 1;
-    *(void**)a1 = DAT_1419e1aa8;
+    *(void**)a1 = hkbRotateCharacterModifier_vftable;
     *(uint32_t*)&a1->degreesPerSecond = 0x42b40000u;
     *(uint32_t*)&a1->speedMultiplier = 0x3f800000u;
     _mm_store_ps((float*)&a1->axisOfRotation, v);

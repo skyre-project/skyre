@@ -36,7 +36,7 @@ extern "C" havok::InternedName** sub_140c61840(havok::ObjectTracker* self, havok
         const char* text = havok::Intern(self, name);
         interned->header.memSizeAndFlags = 0xFFFF;
         interned->header.referenceCount = 1;
-        havok::SetVtbl(interned, DAT_141a17200);
+        havok::SetVtbl(interned, InternedStringRefCounted_vftable);
         interned->text = text;
         hkCachedHashMap_insert_b5b10(classNames, text, (unsigned long long)interned);
     }

@@ -40,7 +40,7 @@ extern "C" char DAT_141820b98[];
 void* hkIstream::ctor(char* a2) {
     SKD_FN(140c59d20);
     *(unsigned int*)&this->memSizeAndFlags = 0x1ffff;
-    *(void**)this = DAT_141a171a8;
+    *(void**)this = hkIstream_vftable;
     *(char**)&this->streamReader = a2;
     hkReferencedObject_AddReference(a2);
     return this;
@@ -66,7 +66,7 @@ void* hkIstream::ctor_59da0(void* a2, unsigned int a3) {
 char* hkIstream::ctor_59e30(char* a2) {
     SKD_FN(140c59e30);
     *(unsigned int*)&this->memSizeAndFlags = 0x1ffff;
-    *(char**)this = DAT_141a171a8;
+    *(char**)this = hkIstream_vftable;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     Struct_140c59e30_mem* mem = (Struct_140c59e30_mem*)(char*)obj->blockAlloc(0x28);
@@ -79,7 +79,7 @@ char* hkIstream::ctor_59e30(char* a2) {
 // sub_140c59eb0: hkIstream dtor body; releases member at +0x10 and returns hkBaseObject vtable.
 void* hkIstream::dtor() {
     SKD_FN(140c59eb0);
-    *(void**)this = DAT_141a171a8;
+    *(void**)this = hkIstream_vftable;
     hkStreamReader* v = this->streamReader;
     if (v)
         hkReferencedObject_RemoveReference((RefObj*)v);

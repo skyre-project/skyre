@@ -14,7 +14,7 @@ struct Obj_sub_141151500 {
 };
 }
 extern "C" void* sub_141151500(Obj_sub_141151500* a1, char a2) {
-    a1->__vftable = DAT_141a98f28;
+    a1->__vftable = hkgpMesh_IConvexOverlap_IConvexShape_vftable;
     if (a2 & 1) {
         if (!(a2 & 4)) {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

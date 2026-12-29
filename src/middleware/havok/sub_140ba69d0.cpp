@@ -12,7 +12,7 @@ extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_140ba69d0(hkpSerializedDisplayRbTransforms* serializedDisplayRbTransforms) {
     long long size = serializedDisplayRbTransforms->transforms.size;
-    *(char**)serializedDisplayRbTransforms = DAT_1419faa18;
+    *(char**)serializedDisplayRbTransforms = hkpSerializedDisplayRbTransforms_vftable;
     if (size > 0) {
         long long offset = 0;
         do {

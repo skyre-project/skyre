@@ -4,6 +4,7 @@
 // signature +0x20, "ready" flag +0x24 = 1, vftable 0x1419e64d0, version name (e.g. "hk_2010.2.0-r1") +0x10.
 #include "types/Struct_140b323f0.h"
 #include "types/hkStaticClassNameRegistry.h"
+#include "global_names.h"
 extern "C" char DAT_1419e64d0[];
 
 extern "C" hkStaticClassNameRegistry* sub_140b323a0(hkStaticClassNameRegistry* self, Struct_140b323f0* classes, int signature, const char* version) {
@@ -12,7 +13,7 @@ extern "C" hkStaticClassNameRegistry* sub_140b323a0(hkStaticClassNameRegistry* s
     *(void**)&self->classes = classes;
     self->classVersion = signature;
     self->ready = 1;
-    *(char**)self = DAT_1419e64d0;
+    *(char**)self = hkStaticClassNameRegistry_vftable;
     *(const char**)&self->name = version;
     return self;
 }

@@ -11,7 +11,7 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" hkpCdPointCollector* sub_140c7ba40(hkpCdPointCollector* a1, unsigned char a2) {
-    *(char**)a1 = DAT_141867170;
+    *(char**)a1 = hkpCdPointCollector_vftable;
     if (a2 & 1) {
         if (!(a2 & 4)) {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

@@ -21,7 +21,7 @@ extern "C" hkbLookAtModifier* sub_140b13940(hkbLookAtModifier* a1) {
     a1->id = 0xFFFF;
     a1->cloneState = 0;
     *(unsigned char*)&a1->enable = 1;
-    *(void**)a1 = DAT_1419e0ef8;
+    *(void**)a1 = hkbLookAtModifier_vftable;
     _mm_store_ps((float*)&a1->targetWS, _mm_load_ps((float*)kVec4_Zero_copy2));
     _mm_store_ps((float*)&a1->headForwardLS, _mm_load_ps((float*)kVec4_0_1_0_0));
     _mm_store_ps((float*)&a1->neckForwardLS, _mm_load_ps((float*)kVec4_0_1_0_0));

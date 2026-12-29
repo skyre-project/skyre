@@ -9,7 +9,7 @@ extern "C" char DAT_1417df350[];
 #include "static_form_factory.h"
 
 extern "C" void sub_141749dd0() {
-    StaticFormFactory<0x7e>* factory = (StaticFormFactory<0x7e>*)&DAT_14207e278;
+    StaticFormFactory<0x7e>* factory = (StaticFormFactory<0x7e>*)&g_ConcreteFormFactory_BGSMaterialObject_126;
     factory->vtbl = ConcreteFormFactory_BGSMaterialObject_126_vftable;
     factory->~StaticFormFactory();
 }

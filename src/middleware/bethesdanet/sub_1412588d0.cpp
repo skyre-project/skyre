@@ -23,18 +23,18 @@ extern "C" void** sub_1412588d0(void** a1, void* unusedArg /* src: GUESS (low) *
     if (room >= 0x10) {
         *a1 = out;
         a1[1] = reinterpret_cast<void*>(&DestroyObject_5a840);
-        *out = DAT_141acd728;
+        *out = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_void_CopyableCallable_lambda_e35940508;
         return a1;
     }
     if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 0)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_BSPlatform_BNet_FillContentInfo_index) <= 0)
-            bnet_Logger_Log_bnet_BdkMemoryLogT(0, DAT_141acd8d0, 0x10u);
+            bnet_Logger_Log_bnet_BdkMemoryLogT(0, str_bnetStdFunctionalAllocation, 0x10u);
         if (bnet_Logger_GoesToReport(0, g_BSPlatform_BNet_FillContentInfo_index))
-            bnet_ReportLog_bdk_memory(0, DAT_141acd8d0, 0x10u);
+            bnet_ReportLog_bdk_memory(0, str_bnetStdFunctionalAllocation, 0x10u);
     }
     void* copy = g_bnet_ModDetails_dtor_pItem(0x10);
     *a1 = copy;
-    *(void**)copy = DAT_141acd728;
+    *(void**)copy = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_void_CopyableCallable_lambda_e35940508;
     a1[1] = reinterpret_cast<void*>(&bnet_DeleteObject_58630);
     return a1;
 }

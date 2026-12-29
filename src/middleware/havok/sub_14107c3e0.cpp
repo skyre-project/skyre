@@ -36,11 +36,11 @@ extern "C" bhkCollisionFilter* sub_14107c3e0(bhkCollisionFilter* a1) {
     else
         bhkCollisionFilter_pInstance = t - 0x48;
 
-    *(char**)a1 = DAT_141a825f0;
-    (*(void**)&static_cast<hkpCollidableCollidableFilter&>(*(a1))) = DAT_141a82618;
-    (*(void**)&static_cast<hkpShapeCollectionFilter&>(*(a1))) = DAT_141a82630;
-    (*(void**)&static_cast<hkpRayShapeCollectionFilter&>(*(a1))) = DAT_141a82658;
-    (*(void**)&static_cast<hkpRayCollidableFilter&>(*(a1))) = DAT_141a82670;
+    *(char**)a1 = bhkCollisionFilter_vftable;
+    (*(void**)&static_cast<hkpCollidableCollidableFilter&>(*(a1))) = bhkCollisionFilter_vftable_10;
+    (*(void**)&static_cast<hkpShapeCollectionFilter&>(*(a1))) = bhkCollisionFilter_vftable_18;
+    (*(void**)&static_cast<hkpRayShapeCollectionFilter&>(*(a1))) = bhkCollisionFilter_vftable_20;
+    (*(void**)&static_cast<hkpRayCollidableFilter&>(*(a1))) = bhkCollisionFilter_vftable_28;
     a1->nextSystemGroup = 0xA;
     *(void**)&a1->triggerField = 0;
     *(void**)&a1->sensorField = 0;

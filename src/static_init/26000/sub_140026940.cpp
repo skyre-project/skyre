@@ -1,11 +1,12 @@
 // name: Setting_fAIFurnitureDestinationRadius_Init  // src: EXE (the SettingT<GameSettingCollection> at 14209f9c0 is the setting "fAIFurnitureDestinationRadius")
 #include "types/SettingInit.h"
+#include "global_names.h"
 extern "C" char DAT_14209f9c0[];
 extern "C" void dtor_14174fa40();
 extern "C" int crt_atexit(void (*)());
 
 #pragma optimize("s", on)  // the original built this one for size
 extern "C" void sub_140026940() throw(...) {
-    AddSetting<GameSettings>(DAT_14209f9c0);
+    AddSetting<GameSettings>(fAIFurnitureDestinationRadius_Setting);
     crt_atexit(dtor_14174fa40);
 }

@@ -3,6 +3,7 @@
 // BNet result/document callback dispatch: flush holder array, build functor, dispatch, return status.
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1412a5380_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -51,7 +52,7 @@ extern "C" unsigned sub_1412a5380(void* object /* src: GUESS (low) */, unsigned 
     alignas(8) unsigned char f_ff[0x40];  // frame_fix: retail frame object v12 (f), class 25
     typedef Functor f_ff_t;
     f_ff_t& f = *reinterpret_cast<f_ff_t*>(f_ff + 0x0);
-    f.vt = (void**)DAT_141ad8660;
+    f.vt = (void**)std_Func_impl_no_alloc_lambda_27b8c99d352fae81ae145c8e448efd98_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
     f.ref = &result;
     f.arr = a3;
     *(void**)((char*)&f + 0x38) = &f;  // frame_fix: std::function _Impl -> its own storage

@@ -6,8 +6,8 @@ extern "C" char DAT_141ad3f68[];
 
 extern "C" unsigned long long* sub_141293a10(unsigned long long* a1) {
     unsigned long long* r = (unsigned long long*)(*g_bnet_ModDetails_dtor_pItem)(0x10);
-    *r = (unsigned long long)DAT_141ad3f40;
+    *r = (unsigned long long)bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_std_shared_ptr_bne_3;
     r[1] = *a1;
-    *r = (unsigned long long)DAT_141ad3f68;
+    *r = (unsigned long long)bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_std_shared_ptr_bne_4;
     return r;
 }

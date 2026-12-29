@@ -22,7 +22,7 @@ extern "C" hkbCharacterControllerModifier* sub_140b05f20(hkbCharacterControllerM
     a->id = v;
     a->cloneState = 0;
     a->enable = 1;
-    *(void**)a = DAT_1419deec8;
+    *(void**)a = hkbCharacterControllerModifier_vftable;
     (*(__m128*)&a->controlData.desiredVelocity.x) = *(const __m128*)kVec4_Zero_copy2;
     *(unsigned int*)&a->controlData.verticalGain = 0x3F800000;
     *(unsigned long long*)&a->controlData.horizontalCatchUpGain = 0x3F800000;

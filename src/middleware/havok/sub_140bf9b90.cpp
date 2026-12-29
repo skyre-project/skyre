@@ -52,7 +52,7 @@ extern "C" int sub_140bf9b90(hkJobQueue* lpCriticalSection, int oldJobType /* na
     Struct_140bf9b90_Value* Value = (Struct_140bf9b90_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140bf9b90_p* p = (Struct_140bf9b90_p*)Value->unk08;
     if ((unsigned long long)p < Value->unk18) {
-        p->unk00 = DAT_141a0a058;
+        p->unk00 = str_TtGetNextJob;
         unsigned long long t = __rdtsc();
         p->unk08 = t;
         Value->unk08 = (unsigned long long)&p->unk10;

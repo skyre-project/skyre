@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: Json::FastWriter::`scalar deleting destructor'  // src: EXE (RTTI: vtable slot 0 of Json::FastWriter)
 // sub_140a7e220: Json::FastWriter deleting destructor (string buffer free + optional delete of 0x30-byte object)
 
@@ -19,7 +20,7 @@ extern "C" void _invalid_parameter_noinfo_noreturn();
 
 extern "C" void* sub_140a7e220(void* a1, char a2) {
     Struct_140a7e220_p* p = (Struct_140a7e220_p*)a1;
-    p->unk00 = DAT_1419b5a58;
+    p->unk00 = Json_FastWriter_vftable;
     unsigned long long cap = p->unk20;
     if (cap >= 0x10) {
         char* buf = p->unk08;
@@ -33,7 +34,7 @@ extern "C" void* sub_140a7e220(void* a1, char a2) {
     p->unk18 = 0;
     p->unk20 = 0xF;
     *(char*)&p->unk08 = 0;
-    p->unk00 = DAT_1419b5a40;
+    p->unk00 = Json_Writer_vftable;
     if ((a2 & 1) != 0)
         ((void (*)(void*, unsigned))operator_delete_sized)(a1, 0x30);
     return a1;

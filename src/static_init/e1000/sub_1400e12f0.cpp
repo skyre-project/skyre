@@ -18,7 +18,7 @@ extern "C" void* sub_1400e12f0(void) {
     Opaque_1400e12f0_r* r = (Opaque_1400e12f0_r*)(hkpStorageExtendedMeshShapeMeshSubpartStorage_getVtable());
     DAT_1432718d0 = r;
     hkpStorageExtendedMeshShapeMeshSubpartStorageTypeInfo = str_141a11718;
-    DAT_1432718b8 = str_141a11748;
+    DAT_1432718b8 = str_hkpStorageExtendedMeshShape;
     DAT_1432718c0 = (void*)sub_140c2ce50;
     DAT_1432718c8 = (void*)sub_140c2ce60;
     DAT_1432718d8 = 0x90;

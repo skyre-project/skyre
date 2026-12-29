@@ -119,7 +119,7 @@ __forceinline unsigned long long SkipEmpty(Struct_140e54a10_styleTable* table, u
 
 extern "C" void sub_140e54a10(Struct_140e54a10_fnCall* fn /* src: GUESS (high) */) {
     if (!GASFnCall_CheckThisPtr(fn, 0x1F)) {
-        GASFnCall_ThisPtrError((char*)fn, DAT_141a2d5a0, 0, nullptr);
+        GASFnCall_ThisPtrError((char*)fn, str_StyleSheet, 0, nullptr);
         return;
     }
     char* sheet = fn->thisPtr ? fn->thisPtr - 0x20 : nullptr;

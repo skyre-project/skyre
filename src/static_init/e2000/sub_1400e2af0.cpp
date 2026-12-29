@@ -17,8 +17,8 @@ extern "C" long long DAT_143272e58;
 extern "C" void* sub_1400e2af0() {
     Opaque_1400e2af0_result* result = (Opaque_1400e2af0_result*)(hkxScene_getVtable());
     DAT_143272e50 = result;
-    hkxSceneTypeInfo = (void*)str_141a15cc0;
-    DAT_143272e38 = (void*)str_141a15cd0;
+    hkxSceneTypeInfo = (void*)str_hkxScene;
+    DAT_143272e38 = (void*)str_hkxScene_2;
     DAT_143272e40 = (void*)hkxScene_finishLoadedObject;
     DAT_143272e48 = (void*)sub_140c479a0;
     DAT_143272e58 = 0xe0;

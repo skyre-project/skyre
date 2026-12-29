@@ -31,9 +31,9 @@ extern "C" void* sub_140c83a40(void** a1, __int64 a2, __int64 a3, void* a4) {
     v7->unk08 = 0xFFFF;
     v7->unk0A = 1;
     v7->unk18 = 0xFFFF;
-    v7->unk00 = DAT_141a1a470;
+    v7->unk00 = hkpSphereTriangleAgent_vftable;
     v7->unk10 = a4;
     hkpCollideTriangleUtil_setupClosestPointTriangleCache(*(char**)a1 + 0x30, &v7->unk1C);
-    v7->unk00 = DAT_141a1a4e8;
+    v7->unk00 = hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_vftable;
     return v7;
 }

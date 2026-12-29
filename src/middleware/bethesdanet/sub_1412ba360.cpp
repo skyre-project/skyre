@@ -69,7 +69,7 @@ extern "C" long long sub_1412ba360(unsigned long long* a1, Struct_1412ba360_a2* 
         args[0] = 0;
         args[1] = a1[0];
         args[2] = a1[1];
-        ((Struct_1412ba360_cbuf*)cbuf)->unk00 = DAT_141adde58;
+        ((Struct_1412ba360_cbuf*)cbuf)->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_std_void_t_bn_9;
         curCbuf = (void**)cbuf;
         function = DestroyObject_bd550;
         ((Struct_1412ba360_cbuf*)cbuf)->unk60 = -1;
@@ -81,7 +81,7 @@ extern "C" long long sub_1412ba360(unsigned long long* a1, Struct_1412ba360_a2* 
         ((Struct_1412ba360_cbuf*)cbuf)->unk2A0 = 0;
         ((Struct_1412ba360_cbuf*)cbuf)->unk4A0 = 0;
         ((Struct_1412ba360_cbuf*)cbuf)->unk4A8 = 0;
-        v15 = (void**)DAT_141ad4928;
+        v15 = (void**)bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
         long long* globalContext = ((long long* (*)())sub_1412b71c0)();
         bnet_Telemetry_SendCollectionEnabled(res, (void*)*globalContext, args, &v15);
         if (function)

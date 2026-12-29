@@ -14,7 +14,7 @@ extern "C" void sub_1400de320() {
   {
     void* table = GetCreatorTable_143267388();
     char out[8];
-    void* creator = (void*)DAT_1420c5c80;
+    void* creator = (void*)g_AutoRegisterFactory_BShkbAnimationGraphLoadScrapper_BSTFactoryManager_BSFixedString_BSAnimationGraphLoadScra;
     try { BSTHashMap_Insert_d5ab0(table, BShkbAnimationGraph_GraphTypeName, &creator, out); } catch (...) { throw; }
   }
   crt_atexit(BSAnimationGraphLoadScrapper_dtor);

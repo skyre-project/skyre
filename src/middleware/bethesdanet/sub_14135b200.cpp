@@ -2,9 +2,10 @@
 // sub_14135b200: ctor-like init: base call, vtable store, move 16-byte payload from a5, header "Accept: application/json".
 #include "types/Struct_14134dc00.h"
 #include <windows.h>
+#include "global_names.h"
 extern "C" char DAT_141af5570[];
-extern "C" char DAT_141af2028[];
-extern "C" char DAT_141b0d650[];
+extern "C" char str_141af2028[];
+extern "C" char str_141b0d650[];
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void bnet_Request_AddAgentHeader_5b7a0(void* self);  // 14135b7a0
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* unused, void** src);  // 141349740
@@ -20,7 +21,7 @@ extern "C" void* sub_14135b200(Struct_14134dc00* self, int a2, void* a3, int a4,
     a5[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_5b7a0(self);
-    void* loc = DAT_141b0d650;
-    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &loc);
+    void* loc = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &loc);
     return self;
 }

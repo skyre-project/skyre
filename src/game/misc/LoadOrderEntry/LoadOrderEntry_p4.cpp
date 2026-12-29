@@ -114,10 +114,10 @@ extern double DAT_141b5bdd8;
 extern float DAT_141b5beb4;
 
 extern char DAT_141b5a650[];
-extern char str_141b5a658[];
-extern char str_141b584c4[];
+extern char DAT_141b5a658[];
+extern char DAT_141b584c4[];
 extern char DAT_141b58020[];
-extern char str_141b5a664[];
+extern char DAT_141b5a664[];
 extern char str_141b5a668[];
 }
 namespace {
@@ -211,14 +211,14 @@ LoadOrderEntry* LoadOrderEntry::Construct_141600de0(void* parent /* src: GUESS (
     Src.buf[0] = 0;
 
     std_string_assign_0d1b0((long long*)&Src, str_Char28, 1);
-    const char* idStr = (const char*)StringInternMap_GetOrInsert(str_141b5a658);  // src: GUESS (low)
+    const char* idStr = (const char*)StringInternMap_GetOrInsert(str_Version_copy2);  // src: GUESS (low)
     u64 altLen = -1;  // src: GUESS (low)
     u64 idLen = -1;  // src: GUESS (low)
     do {
         ++idLen;
     } while (idStr[idLen] != 0);
     std_string_append_14530((u64*)&Src, idStr, idLen);
-    std_string_append_14530((u64*)&Src, str_141b584c4, 1);
+    std_string_append_14530((u64*)&Src, str_Space_4, 1);
 
     Rec_ctor_e7ac0(&tmp.r, (const Rec*)&this->unkA0->unk90);
     const char* altStr = str_Empty_19;  // src: GUESS (low)
@@ -231,7 +231,7 @@ LoadOrderEntry* LoadOrderEntry::Construct_141600de0(void* parent /* src: GUESS (
     std_string_append_14530((u64*)&Src, altStr, altLen);
     FreeBlockAndNull_Member08((char*)&tmp);
 
-    std_string_append_14530((u64*)&Src, str_141b5a664, 1);
+    std_string_append_14530((u64*)&Src, str_Char29, 1);
     UI_Text_SetText((char*)this->unk68, &Src);
 
     const char* tagStr = (const char*)StringInternMap_GetOrInsert(str_CreationsNoDescriptionLO);  // src: GUESS (low)

@@ -1,11 +1,12 @@
 // name: Setting_fUILogoModel_MouseToZoomSpeed_Interface_Init  // src: EXE (the SettingT<INISettingCollection> at 1420bb5a8 is the setting "fUILogoModel_MouseToZoomSpeed:Interface")
 #include "types/SettingInit.h"
+#include "global_names.h"
 extern "C" char DAT_1420bb5a8[];
 extern "C" void dtor_1417a8c70();
 extern "C" int crt_atexit(void (*)());
 
 #pragma optimize("s", on)  // the original built this one for size
 extern "C" void sub_1400bc300() throw(...) {
-    AddSetting<IniSettings>(DAT_1420bb5a8);
+    AddSetting<IniSettings>(fUILogoModel_MouseToZoomSpeed_Interface_Setting);
     crt_atexit(dtor_1417a8c70);
 }

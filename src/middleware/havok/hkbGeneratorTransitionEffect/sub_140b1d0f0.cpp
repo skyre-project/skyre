@@ -13,6 +13,6 @@ extern "C" hkbGeneratorTransitionEffectInternalState* sub_140b1d0f0() {
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkbGeneratorTransitionEffectInternalState* result = (hkbGeneratorTransitionEffectInternalState*)Value->heap->blockAlloc(0x28);
     *(unsigned int*)&result->memSizeAndFlags = 0x1FFFF;
-    *(void**)result = DAT_1419e30f0;
+    *(void**)result = hkbGeneratorTransitionEffectInternalState_vftable;
     return result;
 }

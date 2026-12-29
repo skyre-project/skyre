@@ -47,7 +47,7 @@ struct Held {
 
 extern "C" void** sub_1412cb3c0(Struct_1412cb3c0_src* src, void** out) {
     Struct_1412cb3c0_obj* obj = (Struct_1412cb3c0_obj*)imp_alloc_143356368(0x4d0);
-    obj->unk00 = DAT_141adfcb8;
+    obj->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_Content_bnet_HttpResponseInfo_vftable;
     void** dst = (void**)&obj->unk08;
     dst[0] = 0;
     dst[1] = 0;

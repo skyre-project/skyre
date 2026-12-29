@@ -35,8 +35,8 @@ static_assert(sizeof(Struct_1410508e0_self) == 0x130, "Struct_1410508e0_self lay
 
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14369ac98;
-extern "C" char unk_14369a810[];
-extern "C" char unk_143336548[];
+extern "C" char DAT_14369a810[];
+extern "C" char DAT_143336548[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void MemoryManager_OneTimeInit(char* mm, volatile int* once);  // 140cde810
 extern "C" void* sub_1410a0d10(void* obj, void* name, unsigned size, bool flag, unsigned tag);
@@ -60,10 +60,10 @@ extern "C" void sub_1410508e0(Struct_1410508e0_self* a1) {
         TagScope tag((int*)&blk->unk768, 0x2F);
         long long r14 = 2LL * self->unk128;
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_OneTimeInit(unk_14369a810, &MemoryManager_Instance_uiinitFence);
-        void* p = MemoryManager_Allocate_size_align_aligned(unk_14369a810, 0x258, 0, false);
+            MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        void* p = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x258, 0, false);
         if (p) {
-            p = sub_1410a0d10(p, unk_143336548, 0x5000, true, 3);
+            p = sub_1410a0d10(p, HavokThreadNameSC, 0x5000, true, 3);
         }
         ((Struct_1410508e0_self_b*)(&((unsigned long long*)self)[r14]))->unk30 = p;
         hkThreadMemory_InitThreadState(p);

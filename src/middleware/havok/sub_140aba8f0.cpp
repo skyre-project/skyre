@@ -9,7 +9,7 @@ struct Map;
 
 extern "C" char DAT_1420bce08[];
 extern "C" char str_1419bfe6c[];
-extern "C" char str_1419bf4d0[];
+extern "C" char DAT_1419bf4d0[];
 
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* m, void* p, unsigned long long key);  // 140aa6960
 extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
@@ -33,13 +33,13 @@ extern "C" int sub_140aba8f0(hkTrackerTypeTreeTextCache* self, int* type) {
     const char* v5;
     if (*type != 3) {
         if (*type == 0x11) {
-            v5 = str_1419bf4d0;
+            v5 = str_enum;
             goto L8;
         }
         if (*type != 0x12)
             goto L9;
     }
-    v5 = str_1419bfe6c;
+    v5 = str_class;
 L8:
     hkOstream_write_char_const((char*)stream, v5);
 L9:

@@ -6,6 +6,7 @@
 #include <string.h>
 #include <new>
 #include "skd_ints.h"
+#include "global_names.h"
 struct MarketplaceContent;
 struct MarketplaceContentEntry;
 
@@ -68,7 +69,7 @@ struct PtrVec {
 };
 }
 
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 
@@ -94,7 +95,7 @@ struct BSStrGuard {
     __forceinline BSStrGuard(const char* src) {
         s.data = nullptr;
         s.len_cap = 0;
-        BSString_Set_0d710(&s, src ? src : str_141b58020, 0);
+        BSString_Set_0d710(&s, src ? src : str_Empty_19, 0);
     }
     __forceinline ~BSStrGuard() {
         BSPlatform_ContentId_dtor(&s);
@@ -113,7 +114,7 @@ struct RecGuard {
         s2.data = nullptr;
         s2.len_cap = 0;
         const char* p2 = *(const char* const*)(a2 + 0xE8);
-        BSString_Set_0d710(&s2, p2 ? p2 : str_141b58020, 0);
+        BSString_Set_0d710(&s2, p2 ? p2 : str_Empty_19, 0);
     }
     __forceinline ~RecGuard() {
         BSPlatform_ContentId_dtor(this);
@@ -170,7 +171,7 @@ struct VecGuard {
 
 extern "C" void sub_14058d980(MarketplaceContent* self /* src: GUESS (medium) */, const Struct_14058d980_desc* desc /* src: GUESS (low) */) {
     uint32_t idx = 0;
-    const char* def = str_141b58020;
+    const char* def = str_Empty_19;
     if (self->unkE0.size > 0) {
         do {
             bool match;

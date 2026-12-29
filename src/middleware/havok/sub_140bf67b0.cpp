@@ -11,7 +11,7 @@ extern "C" char DAT_141820b98[];
 
 extern "C" void** sub_140bf67b0(hkaDefaultAnimationControlMapperData* self) {
     int capacityAndFlags, storageFlags, v4;
-    *(void**)self = DAT_141a09eb0;
+    *(void**)self = hkaDefaultAnimationControlMapperData_vftable;
     hkReferencedObject_RemoveReference((RefObj*)self->mapper);
     capacityAndFlags = self->dstTrackToBoneIndices.capacityAndFlags;
     self->dstTrackToBoneIndices.size = 0;

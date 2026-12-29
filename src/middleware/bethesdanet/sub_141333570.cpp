@@ -18,7 +18,7 @@ extern "C" char DAT_141acd8d0[];
 extern "C" void** sub_141333570(void** self, void** a2, void** out /* src: GUESS (medium) */, unsigned long long a4) {
     if (a4 >= 0x18) {
         *self = out;
-        out[0] = DAT_141af0078;
+        out[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_69;
         out[1] = 0;
         out[2] = 0;
         out[1] = a2[0];
@@ -26,25 +26,25 @@ extern "C" void** sub_141333570(void** self, void** a2, void** out /* src: GUESS
         self[1] = (void*)DestroyObject_3b870;
         a2[0] = 0;
         a2[1] = 0;
-        out[0] = DAT_141af00a0;
+        out[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_70;
         return self;
     }
     if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 0)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)(unsigned)g_BSPlatform_BNet_FillContentInfo_index) <= 0)
-            bnet_Logger_Log_bnet_BdkMemoryLogT(0, DAT_141acd8d0, 0x18);
+            bnet_Logger_Log_bnet_BdkMemoryLogT(0, str_bnetStdFunctionalAllocation, 0x18);
         if (bnet_Logger_GoesToReport(0, g_BSPlatform_BNet_FillContentInfo_index))
-            bnet_ReportLog_bdk_memory(0, DAT_141acd8d0, 0x18);
+            bnet_ReportLog_bdk_memory(0, str_bnetStdFunctionalAllocation, 0x18);
     }
     void** p = (void**)g_bnet_ModDetails_dtor_pItem(0x18);
     *self = p;
-    p[0] = DAT_141af0078;
+    p[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_69;
     p[1] = 0;
     p[2] = 0;
     p[1] = a2[0];
     p[2] = a2[1];
     a2[0] = 0;
     a2[1] = 0;
-    p[0] = DAT_141af00a0;
+    p[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_70;
     self[1] = (void*)bnet_DeleteObject_322f0;
     return self;
 }

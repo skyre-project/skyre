@@ -53,9 +53,9 @@ static_assert(sizeof(Struct_140c7bff0_t) == 0x20, "Struct_140c7bff0_t layout");
 
 extern "C" unsigned long dword_14325A8E0;
 extern "C" char DAT_141a19e68[];
-extern "C" char DAT_141a11dd0[];
+extern "C" char str_141a11dd0[];
 extern "C" char DAT_141a19e78[];
-extern "C" char DAT_1419ba240[];
+extern "C" char str_1419ba240[];
 extern "C" void* DAT_1420bce08;  // hkMemoryRouter-style allocator object (vtable at [0])
 extern "C" void hkpBvTreeAgent_staticCalcAabb(char* a1, char* a2, long long* a3, char* out);  // 140c7e470
 
@@ -71,8 +71,8 @@ extern "C" void sub_140c7bff0(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a
     Struct_140c7bff0_t* t = (Struct_140c7bff0_t*)TlsGetValue(dword_14325A8E0);
     Struct_140c7bff0_cur* cur = (Struct_140c7bff0_cur*)t->unk08;
     if ((char*)cur < (char*)t->unk18) {
-        cur->unk00 = DAT_141a19e68;
-        cur->unk10 = DAT_141a11dd0;
+        cur->unk00 = str_LtBvTree;
+        cur->unk10 = str_StQueryTree;
         cur->unk08 = __rdtsc();
         t->unk08 = &cur->unk18;
     }
@@ -89,7 +89,7 @@ extern "C" void sub_140c7bff0(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a
     t = (Struct_140c7bff0_t*)TlsGetValue(dword_14325A8E0);
     cur = (Struct_140c7bff0_cur*)t->unk08;
     if ((char*)cur < (char*)t->unk18) {
-        cur->unk00 = DAT_141a19e78;
+        cur->unk00 = str_StNarrowPhase;
         cur->unk08 = __rdtsc();
         t->unk08 = &cur->unk10;
     }
@@ -131,7 +131,7 @@ extern "C" void sub_140c7bff0(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a
     t = (Struct_140c7bff0_t*)TlsGetValue(dword_14325A8E0);
     cur = (Struct_140c7bff0_cur*)t->unk08;
     if ((char*)cur < (char*)t->unk18) {
-        cur->unk00 = DAT_1419ba240;
+        cur->unk00 = str_lt;
         cur->unk08 = __rdtsc();
         t->unk08 = &cur->unk10;
     }

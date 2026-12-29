@@ -58,9 +58,9 @@ extern "C" long long sub_14133fbb0(int status, int code, void* ctx) {
     if (r != -0x4520ff2f4520ff30LL) return r;
     if (status < 500 && !bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
         if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_ResultFromCoreError_int) <= 1)
-            bnet_Log_BDK_Internal(1, str_141af0c78, status, code);
+            bnet_Log_BDK_Internal(1, str_ModsErrorNotHandledStatusCode, status, code);
         if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
-            bnet_ReportLog_bdk_internal(1, str_141af0c78, status, code);
+            bnet_ReportLog_bdk_internal(1, str_ModsErrorNotHandledStatusCode, status, code);
     }
     return bnet_ResultFromHttpStatus(status, code, ctx);
 }

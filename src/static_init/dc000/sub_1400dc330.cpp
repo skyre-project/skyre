@@ -11,5 +11,5 @@ extern "C" char DAT_1419f8060[];
 extern "C" long long hkClass_ctor(void* a, const char* name, void* b, int size, void* c, int d, void* e, int f, void* g, int h, long long i, long long j, int k, int l);  // 140ab1660
 
 extern "C" long long sub_1400dc330() {
-    return hkClass_ctor(DAT_143265bf0, DAT_1419fa380, hkReferencedObjectClass, 0x58, 0, 3, DAT_1419f7e90, 2, DAT_1419f8060, 4, 0, 0, 0, 0);
+    return hkClass_ctor(DAT_143265bf0, str_hkpTriggerVolume, hkReferencedObjectClass, 0x58, 0, 3, DAT_1419f7e90, 2, DAT_1419f8060, 4, 0, 0, 0, 0);
 }

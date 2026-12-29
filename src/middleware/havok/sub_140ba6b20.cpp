@@ -17,7 +17,7 @@ struct Opaque_140ba6b20_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 struct Opaque_140ba6b20_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void** sub_140ba6b20(hkpFirstPersonGun* self, Opaque_140ba6b20_a2* a2, void* unusedArg /* src: GUESS (low) */, Opaque_140ba6b20_a4* a4) {
     int index = 0;
-    *(void**)self = DAT_1419fb218;
+    *(void**)self = hkpFirstPersonGun_vftable;
     if (self->listeners.size > 0) {
         unsigned long long offset = 0;
         do {

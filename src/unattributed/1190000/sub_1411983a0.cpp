@@ -8,7 +8,7 @@ extern "C" void png_error(PngReadContext* obj, const char* s);  // 1411a14b0
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" int png_warning_a16f0(PngReadContext* obj, const char* s);  // 1411a16f0
 extern "C" void png_read_init_3_984e0(char** v, const char* ver, unsigned long long a3);  // 1411984e0
-extern "C" char DAT_141ab8100[];
+extern "C" char str_141ab8100[];
 extern "C" char DAT_141ab8540[];
 extern "C" char DAT_141ab8590[];
 
@@ -23,7 +23,7 @@ extern "C" long long sub_1411983a0(PngReadContext* png_ptr /* src: GUESS (medium
             crt_sprintf(buf, "Application was compiled with png.h from libpng-%.20s", lib_ver);
             png_warning_a16f0(png_ptr, buf);
         }
-        crt_sprintf(buf, "Application  is  running with png.c from libpng-%.20s", DAT_141ab8100);
+        crt_sprintf(buf, "Application  is  running with png.c from libpng-%.20s", str_1_2_18_copy2);
         png_warning_a16f0(png_ptr, buf);
     }
     if (struct_size < 0x490) {

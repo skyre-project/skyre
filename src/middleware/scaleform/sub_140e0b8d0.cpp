@@ -2,6 +2,7 @@
 // PlaceObject: log, pick target (+0x3e8 or +0x48), bump-allocate record from pool at +0x38, init it, tail-call sub_140e0e8c0.
 #include "types/Struct_140d7fde0.h"
 #include "types/GFxSwfLoadContext.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140e0b8d0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -22,7 +23,7 @@ extern "C" void GFxPlaceObject_CheckForCxForm(char* a, long long b);  // 140d451
 extern "C" long long BSScaleform_AppendArrayElement(long long a, char* b);  // 140e0e8c0
 
 extern "C" long long sub_140e0b8d0(GFxSwfLoadContext* self /* src: GUESS (medium) */) {
-    GFxLogBase_LogParse_2b8b0(&(self->unk20), DAT_141a3d100);
+    GFxLogBase_LogParse_2b8b0(&(self->unk20), str_PlaceObject);
     char* target = (char*)self->unk3E8;  // src: GUESS (medium)
     if (!target)
         target = (char*)self->unk48;  // fallback target when +0x3E8 is unset

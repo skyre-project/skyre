@@ -3,6 +3,7 @@
 #include "havok_array_copy.h"
 #include "havok_height_field.h"
 #include "types/hkpStorageSampledHeightFieldShape.h"
+#include "global_names.h"
 
 extern "C" char DAT_1419ead18[];  // the vtable of hkpStorageSampledHeightFieldShape
 extern "C" hkpSampledHeightFieldShape* hkpSampledHeightFieldShape_ctor(hkpSampledHeightFieldShape* self, const hkpSampledHeightFieldBaseCinfo& info, unsigned char heightfieldType);  // 140b46cd0
@@ -10,7 +11,7 @@ extern "C" hkpSampledHeightFieldShape* hkpSampledHeightFieldShape_ctor(hkpSample
 extern "C" hkpStorageSampledHeightFieldShape* sub_140b48cd0(hkpStorageSampledHeightFieldShape* self, const hkpSampledHeightFieldBaseCinfo& info,
                                                             const clib::hkArrayOf<float>& samples) {
     hkpSampledHeightFieldShape_ctor(self, info, 0);
-    havok::SetVtbl(self, DAT_1419ead18);
+    havok::SetVtbl(self, hkpStorageSampledHeightFieldShape_vftable);
     havok::InitArray(self->storage);
     self->triangleFlip = false;
     havok::AssignArray(self->storage, samples);

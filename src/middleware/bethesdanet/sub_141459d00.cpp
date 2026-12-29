@@ -1,6 +1,7 @@
 // name: bnet::FixedVector<bnet::CustomData::Entry,128>::push_back  // src: GUESS (confidence: high) (FixedVector<0x50, 0x80>::push_back)
 // sub_141459d00: FixedVector<0x50, 0x80>::push_back
 #include <stdint.h>
+#include "global_names.h"
 
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
@@ -14,9 +15,9 @@ extern "C" void* bnet_CustomData_Entry_dtor(void** a1);  // 141458850
 extern "C" __int64 std_vector_Reallocate_59ab0(__int64* a1, __int64 a2);  // 141459ab0
 extern "C" __declspec(noreturn) void std_vector_Xlen_59c20();
 
-extern "C" uint32_t dword_1420D5024;
-extern "C" char DAT_141acf9a0[];
-extern "C" char DAT_141acf9f0[];
+extern "C" uint32_t DAT_1420d5024;
+extern "C" char str_141acf9a0[];
+extern "C" char str_141acf9f0[];
 
 extern "C" void sub_141459d00(long long* a1, long long a2) {
     long long end_ptr = a1[1];
@@ -39,12 +40,12 @@ extern "C" void sub_141459d00(long long* a1, long long a2) {
         return;
     }
 
-    if (!bnet_Logger_IsMuted(dword_1420D5024, 3)) {
-        if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(dword_1420D5024)))) <= 3) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(reinterpret_cast<void*>(3), DAT_141acf9f0, DAT_141acf9a0);
+    if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
+        if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_BSPlatform_BNet_FillContentInfo_index)))) <= 3) {
+            bnet_Logger_Log_bnet_BdkMemoryLogT(reinterpret_cast<void*>(3), str_FixedVectorWarningSAddBNETFIXEDVECTORASSERTS, str_FixedVectorSizeExceededOriginalCapacity);
         }
-        if (bnet_Logger_GoesToReport(3, dword_1420D5024)) {
-            bnet_ReportLog_bdk_memory(reinterpret_cast<void*>(3), DAT_141acf9f0, DAT_141acf9a0);
+        if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index)) {
+            bnet_ReportLog_bdk_memory(reinterpret_cast<void*>(3), str_FixedVectorWarningSAddBNETFIXEDVECTORASSERTS, str_FixedVectorSizeExceededOriginalCapacity);
         }
     }
 

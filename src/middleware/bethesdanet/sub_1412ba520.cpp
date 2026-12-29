@@ -57,7 +57,7 @@ extern "C" long long sub_1412ba520(Struct_1412ba520_a1* self /* src: GUESS (medi
         collectionInfo[0] = 0;
         collectionInfo[1] = self->unk00;
         collectionInfo[2] = self->unk08;
-        callbackStorage[0] = (unsigned long long)DAT_141addea8;
+        callbackStorage[0] = (unsigned long long)bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_std_void_t_bn_10;
         cb[1] = callbackStorage;
         cb[2] = (void*)(&DestroyObject_bd5b0);
         callbackStorage[0xC] = 0xFFFFFFFFFFFFFFFFULL;
@@ -69,7 +69,7 @@ extern "C" long long sub_1412ba520(Struct_1412ba520_a1* self /* src: GUESS (medi
         hasDetail = 0;
         detailValue = 0;
         hasText = 0;
-        cb[0] = DAT_141ad4928;
+        cb[0] = bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
         void* p = ((void* (*)())sub_1412b71c0)();
         bnet_Telemetry_SendCollectionViewed(out, *(void**)p, collectionInfo, cb);
         if (cb[2])

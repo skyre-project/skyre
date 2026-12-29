@@ -2,6 +2,7 @@
 // sub_141296100: starts the download of a file into the buffer of a Creation's data (its buffer, size and user value), with a
 // callback that keeps the data. Returns `result`.
 #include "bnet_download_file.h"
+#include "global_names.h"
 
 namespace {
 // Struct_141296100_data: the Creation's data of the marketplace download; src: SHAPE
@@ -20,6 +21,6 @@ extern "C" void DestroyObject_95f70(void* lambda);  // 141295f70: destroys the l
 
 extern "C" download_file::Operation* sub_141296100(download_file::Operation* result /* src: GUESS (high) */, const char* address /* src: GUESS (medium) */,
                                                    Struct_141296100_data* data /* src: GUESS (medium) */) {
-    static constexpr download_file::Kind kKind = {DAT_141ad3fb8, DestroyObject_95f70, vtbl_141ad1568};
+    static constexpr download_file::Kind kKind = {bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_std_shared_ptr_bne_6, DestroyObject_95f70, vtbl_141ad1568};
     return download_file::Start(kKind, result, address, data->unk20, data->buffer, data->size, data);
 }

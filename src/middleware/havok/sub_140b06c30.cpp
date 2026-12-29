@@ -26,7 +26,7 @@ extern "C" void* sub_140b06c30(hkbComputeRotationFromAxisAngleModifier* a1, Stru
     hkbNode_ctor((void**)a1, (char*)mod);
     (*(void**)a1) = hkbModifier_vftable;
     *(unsigned char*)&a1->enable = mod->unk48;
-    (*(void**)a1) = DAT_1419df3c8;
+    (*(void**)a1) = hkbComputeRotationFromAxisAngleModifier_vftable;
     (*(__m128*)(unsigned char*)&a1->rotationOut) = *(__m128*)mod->unk50;
     (*(__m128*)(unsigned char*)&a1->axis) = *(__m128*)mod->unk60;
     *(unsigned int*)&a1->angleDegrees = mod->unk70;

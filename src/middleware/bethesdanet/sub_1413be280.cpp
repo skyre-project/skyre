@@ -94,14 +94,14 @@ extern "C" void** sub_1413be280(Struct_1413be280_a1* self /* src: GUESS (medium)
             if (!errorOperation->unk2B0) {
                 errorOperation->unk2B0 = 0;
                 ((char*)errorOperation)[0x2B8] = 0;
-                unsigned long long stringLength = bnet_StringLength(DAT_141b074f8);
-                FixedString_Append_8baf0((char*)&errorOperation->unk2A8, DAT_141b074f8, stringLength);
+                unsigned long long stringLength = bnet_StringLength(str_validNotFoundInJson);
+                FixedString_Append_8baf0((char*)&errorOperation->unk2A8, str_validNotFoundInJson, stringLength);
             }
             if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)(unsigned)g_bnet_ResultFromCoreError_int) <= 1)
-                    bnet_Log_BDK_Internal((void*)1, DAT_141b07520);
+                    bnet_Log_BDK_Internal((void*)1, str_JSONResponseErrorIn_2);
                 if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
-                    bnet_ReportLog_bdk_internal((void*)1, DAT_141b07520);
+                    bnet_ReportLog_bdk_internal((void*)1, str_JSONResponseErrorIn_2);
             }
             ((Struct_1413be280_unk23028*)self->unk23028)->unk88 = 0x1000000010001LL;
             char* finalOperation = self->unk23028;

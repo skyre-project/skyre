@@ -1,11 +1,12 @@
 // name: Setting_fDiffMultHPByPCN_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420aa638 is the setting "fDiffMultHPByPCN")
 #include "types/SettingInit.h"
+#include "global_names.h"
 extern "C" char DAT_1420aa638[];
 extern "C" void dtor_14176f2a0();
 extern "C" int atexit(void (*)());
 
 #pragma optimize("s", on)  // the original built this one for size
 extern "C" void sub_140058770() throw(...) {
-    AddSetting<GameSettings>(DAT_1420aa638);
+    AddSetting<GameSettings>(fDiffMultHPByPCN_Setting);
     atexit(dtor_14176f2a0);
 }

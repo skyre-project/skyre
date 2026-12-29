@@ -86,12 +86,12 @@ extern "C" long long sub_1405f4ee0(Struct_1405f4ee0_a1* self /* src: GUESS (medi
     Fn f;
     long long h;
     if (a4) {
-        f.vt = DAT_1419000a0;
+        f.vt = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSUserContent_const_ptr64_vo;
         f.fn = (void*)BNETRequester_OnRequestDone_fa660;
         ((Struct_1405f4ee0_f*)(&f))->unk38 = &f;
         h = BSPlatform_BSBethesdaPlatform_DispatchContentRequest(g_pBSPlatform_BSBethesdaPlatform, BSPlatform_ContentId_ContentId_Copy(&r, &c), &f);
     } else {
-        f.vt = DAT_1419000a0;
+        f.vt = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSUserContent_const_ptr64_vo;
         f.fn = (void*)BNETRequester_OnRequestDone_fa660;
         ((Struct_1405f4ee0_f*)(&f))->unk38 = &f;
         h = sub_141254ab0(g_pBSPlatform_BSBethesdaPlatform, BSPlatform_ContentId_ContentId_Copy(&r, &c), &f);

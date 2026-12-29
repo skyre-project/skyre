@@ -50,7 +50,7 @@ extern "C" char* sub_140b14a30(Struct_140b14a30_a1* self, hkbProxyModifier* prox
     hkbNode_ctor((void**)self, (char*)proxyModifier);
     self->unk00 = hkbModifier_vftable;
     self->unk48 = proxyModifier->enable;
-    self->unk00 = DAT_1419e12d8;
+    self->unk00 = hkbProxyModifier_vftable;
     self->unk50 = 0x3F800000LL;
     self->unk58 = 0x3DCCCCCDu;
     self->unk70 = 0x3D4CCCCDu;

@@ -31,7 +31,7 @@ extern "C" unsigned long long ActorValueList_GetActorValueEditorName(void* a);  
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" char desc_1420de278[];
 extern "C" char desc_1420df628[];
-extern "C" char str_14183ddb0[];
+extern "C" char DAT_14183ddb0[];
 extern "C" void* DAT_14219dec8;
 extern "C" void* DAT_1431dfb70;
 extern "C" unsigned DAT_14369a278;
@@ -56,7 +56,7 @@ extern "C" char sub_14034e910(SCRIPT_PARAMETER* self /* src: GUESS (low) params 
         if (tlsBlock->unk600) {
             ConsoleLog* logStream = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low) console log target
             char* avName = (char*)ActorValueList_GetActorValueEditorName((char*)(unsigned long long)(unsigned)avParam.idx);  // src: GUESS (medium) actor value name
-            logStream->PrintLine(str_14183ddb0, avName);
+            logStream->PrintLine(str_ActorValueSCannotBeModifiedInScriptsOrThe, avName);
         }
         return 1;
     }

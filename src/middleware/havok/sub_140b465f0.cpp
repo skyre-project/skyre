@@ -16,7 +16,7 @@ extern "C" void sub_140b465f0(hkpMultiRayShape* self, hkStatisticsCollector* col
     if (capacityAndFlags >= 0 || collector->includeUnmanagedArrayMemory) {
         unsigned n = capacityAndFlags < 0 ? ((unsigned)capacityAndFlags & 0x3fffffff) : (unsigned)capacityAndFlags;
         unsigned allocatedSize = hkStatisticsCollector_getAllocatedSize(self->rays.data, n << 5);
-        collector->addChunk(3, DAT_1419eb340, self->rays.data, (unsigned int)self->rays.size << 5, allocatedSize);
+        collector->addChunk(3, str_Rays, self->rays.data, (unsigned int)self->rays.size << 5, allocatedSize);
     }
     self->hkReferencedObject::calcContentStatistics(collector, hkpShapeClass);
 }

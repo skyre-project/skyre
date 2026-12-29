@@ -19,7 +19,7 @@ unsigned int ReadBTARHeader(void* self, unsigned short* out);
 void BSFixedString_write(void* s, const char* v);
 void BSString_Format_c9390(void* buf, const char* fmt, const char* a);
 unsigned int ExtractArchiveFileRecord(void* self, void* s, void* a3, void* a4, void* a5);
-extern char str_141b58020[];
+extern char DAT_141b58020[];
 extern char str_141a42f10[];
 }
 
@@ -28,7 +28,7 @@ extern "C" unsigned int sub_140ec2430(BSSystemFileStorage* self /* src: GUESS (m
     unsigned short entryCount = 0;  // src: GUESS (high)
     unsigned int status = ReadBTARHeader(self, &entryCount);  // src: GUESS (low)
     if (status) return status;
-    const char* prefix = str_141b58020;  // src: GUESS (medium)
+    const char* prefix = str_Empty_19;  // src: GUESS (medium)
     BSStr norm(prefix);  // src: GUESS (medium)
     if (path && *path != (char)status) {
         u64 len = (unsigned long long)-1;  // src: GUESS (medium)

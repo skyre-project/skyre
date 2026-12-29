@@ -15,8 +15,8 @@ extern "C" hkbSenseHandleModifier* sub_140adffc0(hkbSenseHandleModifier* a1, int
     *(void**)a1 = hkbNode_vftable;
     ((char* (*)(char*, int))hkStringPtr_ctor_a77c0)((char*)&a1->name, a2);
     a1->id = 0xFFFF;
-    *(void**)a1 = DAT_1419e1c30;
-    *(void**)&a1->handle = DAT_1419dd4b8;
+    *(void**)a1 = hkbSenseHandleModifier_vftable;
+    *(void**)&a1->handle = hkbHandle_vftable;
     *(unsigned int*)&a1->handle.memSizeAndFlags = 0x1FFFF;
     ((char* (*)(char*, int))hkStringPtr_ctor_a77c0)((char*)&a1->localFrameName, a2);
     ((char* (*)(char*, int))hkStringPtr_ctor_a77c0)((char*)&a1->sensorLocalFrameName, a2);

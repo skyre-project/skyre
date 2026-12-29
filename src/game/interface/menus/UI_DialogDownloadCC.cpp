@@ -130,7 +130,7 @@ extern "C" unsigned char DAT_1420daa87;
 extern "C" char vtbl_141b5acd8[];
 extern "C" char vtbl_141b5af80[];
 extern "C" char vtbl_141b5af48[];
-extern "C" const char str_141b58020[];
+extern "C" const char DAT_141b58020[];
 extern "C" __m128i DAT_141b5c0d0;
 namespace {
 struct Elem16 {
@@ -373,7 +373,7 @@ void UI_DialogDownloadCC::CreateChildWidgets(float* bounds /* src: GUESS (medium
 
     w = (Struct_14160fea0_w*)dialog->unkA8;
     {
-        StdStr emptyStr(str_141b58020);
+        StdStr emptyStr(str_Empty_19);
         sub_141608810(w, &emptyStr);
     }
 

@@ -66,7 +66,7 @@ extern "C" unsigned long long* sub_140b17110(hkbRigidBodyRagdollControlsModifier
     Value = (Struct_140b17110_Value*)TlsGetValue(hkMonitorStream_m_instance);
     unk08 = (Struct_140b17110_v7*)Value->unk08;
     if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = DAT_1419e4c50;
+        unk08->unk00 = str_TthkbRigidBodyRagdollControlsModifier;
         unk08 = unk08;
         unk08->unk08 = __rdtsc();
         Value->unk08 = (unsigned long long)&unk08->unk10;

@@ -71,7 +71,7 @@ extern "C" void* sub_140c7e590(Struct_140c7e590_a1* bodyA, Struct_140c7e590_a2* 
         Struct_140c7e590_v9* result = (Struct_140c7e590_v9*)((hkMemoryAllocator*)(tls[0xB]))->blockAlloc(0x50);
         result->unk08 = 0x50;
         hkpBvTreeAgent_ctor(result, mgr);
-        result->unk00 = DAT_141a19df8;
+        result->unk00 = hkpSymmetricAgent_hkpBvTreeAgent_vftable;
         return result;
     } else {
         void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);

@@ -11,8 +11,8 @@ extern "C" void* LoadMarketplaceResource(int, const char*, void*);  // 140126900
 extern "C" void FormatString_27190(void*, const char*, int);  // 140127190
 extern "C" void* MarketplaceInterface_LoadInterfaceResource(const char*);  // 140126df0
 extern "C" char str_141b59748[];
-extern "C" char str_141b59718[];
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b59718[];
+extern "C" char DAT_141b58020[];
 extern "C" char DAT_14369aff8[];
 extern "C" char DAT_14369aea8[];
 extern "C" char DAT_1420da7c0[];
@@ -65,8 +65,8 @@ extern "C" void sub_1415e3820() {
     do {
         Str pathStr;  // src: GUESS (medium) (formatted path buffer, freed by destructor)
         ++pathIndex;
-        FormatString_27190(&pathStr, str_141b59718, pathIndex);
-        const char* pathPtr = str_141b58020;  // src: GUESS (low) (default path when format produced nothing)
+        FormatString_27190(&pathStr, str_FrameDPng, pathIndex);
+        const char* pathPtr = str_Empty_19;  // src: GUESS (low) (default path when format produced nothing)
         if (pathStr.p) pathPtr = pathStr.p;
         Opaque_1415e3820_interfaceRes* interfaceRes = (Opaque_1415e3820_interfaceRes*)MarketplaceInterface_LoadInterfaceResource(pathPtr);  // src: GUESS (low) (result of loading the interface resource)
         *outSlot = interfaceRes;

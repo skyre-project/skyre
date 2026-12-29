@@ -408,7 +408,7 @@ unsigned long long hkbEvaluateExpressionModifier::activate() {
     Struct_140b083f0_v2* value = (Struct_140b083f0_v2*)TlsGetValue((*(unsigned int*)&hkMonitorStream_m_instance));
     Struct_140b083f0_c* c = (Struct_140b083f0_c*)value->unk08;
     if ((unsigned long long)c < value->unk18) {
-        c->unk00 = DAT_1419e4578;
+        c->unk00 = str_TthkbEvaluateExpressionModifierActivate;
         unsigned long long t = __rdtsc();
         c->unk08 = (unsigned int)t;
         value->unk08 = (unsigned long long)&c->unk10;

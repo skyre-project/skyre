@@ -3,6 +3,7 @@
 // hkpShapeContainer part, and when finishing the collection shape type and the kind of collection (base class's, then its own).
 #include "havok_finish_object.h"
 #include "types/hkpShapeCollection.h"
+#include "global_names.h"
 
 extern "C" char DAT_1419eade8[];  // vtable of hkpShapeCollection
 extern "C" char DAT_1419eae58[];  // vtable of hkpShapeCollection, its hkpShapeContainer part
@@ -38,8 +39,8 @@ extern "C" void sub_140b3f350(hkpShapeCollection* collection /* src: GUESS (high
     if (!collection)
         return;
     havok::FinishShapeBase(collection, finishing);
-    SetVtbls(collection, DAT_1419eade8, DAT_1419eae58);
+    SetVtbls(collection, hkpShapeCollection_vftable, hkpShapeCollection_vftable_20);
     SetCollectionKind(collection, finishing, kUserCollection);
-    SetVtbls(collection, DAT_1419eaf10, DAT_1419eaf80);
+    SetVtbls(collection, hkpTriSampledHeightFieldCollection_vftable, hkpTriSampledHeightFieldCollection_vftable_20);
     SetCollectionKind(collection, finishing, kHeightFieldCollection);
 }

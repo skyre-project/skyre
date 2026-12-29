@@ -53,7 +53,7 @@ extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a8
 extern "C" char DAT_141af73b8[];
 extern "C" char DAT_141af73e8[];
 extern "C" char DAT_141af76b0[];
-extern "C" char DAT_141af2398[];
+extern "C" char str_141af2398[];
 extern "C" char DAT_141af7738[];
 extern "C" char DAT_1418eee68[];
 extern "C" char DAT_141af7748[];
@@ -69,9 +69,9 @@ extern "C" void* sub_141364560(Struct_141364560_a1* self, void** a2, void** path
     volatile long* controlBlock;
     void (*f)(void*);
 
-    url = (Struct_141364560_v8*)bnet_Url_ctor((char*)v18, DAT_141af73b8);
+    url = (Struct_141364560_v8*)bnet_Url_ctor((char*)v18, str_ugcmodsV2Content_6);
     bnet_Url_AppendPath((char*)v18, (const char*)pathParts[0]);
-    bnet_Url_AppendPath((char*)v18, DAT_141af73e8);
+    bnet_Url_AppendPath((char*)v18, str_mediaUpload);
     unk00 = url->unk00;
     if (url->unk10 == unk00)
         unk00 = &url->unk20;
@@ -98,12 +98,12 @@ extern "C" void* sub_141364560(Struct_141364560_a1* self, void** a2, void** path
         copy[1] = c;
     }
     bnet_Request_AddSessionToken(self, copy, false);
-    bnet_Request_AddHeader_d4050(self, DAT_141af2398);
+    bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
     mediaClassificationString = GetMediaClassificationString(pathParts[1]);
-    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141af7738, mediaClassificationString);
-    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_1418eee68, pathParts[2]);
-    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141af7748, pathParts[3]);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_classification, mediaClassificationString);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_filename, pathParts[2]);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_checksumMd5, pathParts[3]);
     JsonWriter_EndObject(&self->unk21FB8);
     controlBlock = (volatile long*)a2[1];
     if (controlBlock) {

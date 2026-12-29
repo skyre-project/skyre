@@ -63,7 +63,7 @@ static __forceinline FactoryTable* GetFactoryTable() {
 
 extern "C" int sub_1400f2370() {
     unsigned requestType = BSPathingRequest_GetClassType();
-    DAT_143350a20 = DAT_141ac2168;
+    DAT_143350a20 = AutoRegisterPathBuilderFactory_BSPathingRequest_PathBuilderBSPathingRequest_vftable;
     FactoryTable* table = GetFactoryTable();
     void* factory = &DAT_143350a20;
     char unused;

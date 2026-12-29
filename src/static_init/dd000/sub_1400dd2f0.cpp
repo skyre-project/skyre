@@ -17,8 +17,8 @@ extern "C" long long DAT_143266e28;
 extern "C" void* sub_1400dd2f0() {
     Opaque_1400dd2f0_r* r = (Opaque_1400dd2f0_r*)(BSLimbIKModifier_getVtable());
     DAT_143266e20 = r;
-    BSLimbIKModifierTypeInfo = (void*)DAT_141a00e00;
-    DAT_143266e08 = (void*)DAT_141a00ea0;
+    BSLimbIKModifierTypeInfo = (void*)str_BSLimbIKModifier;
+    DAT_143266e08 = (void*)str_BSLimbIKModifier_2;
     DAT_143266e10 = (void*)BSLimbIKModifier_BSLimbIKModifier_IfNotNull;
     DAT_143266e18 = (void*)sub_140baff80;
     DAT_143266e28 = 0x78;

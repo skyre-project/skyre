@@ -21,7 +21,7 @@ struct FlipCollectorRef {
 extern "C" void* sub_1410d3fb0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdPointCollector* collector) {
     FlipCollectorRef o;
     o.p = collector;
-    o.vt = DAT_141a19ad8;
+    o.vt = hkpSymmetricAgentFlipCollector_vftable;
     o.f = kFloat_3p40282e38;
     return hkpHeightFieldAgent_staticGetClosestPoints(bodyB, bodyA, input, &o);
 }

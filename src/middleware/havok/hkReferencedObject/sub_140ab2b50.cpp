@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: hkStackTracer_DumpStoredTrace  // src: GUESS (confidence: medium) (prints a stored call stack through a stream, or "No stack trace"; hkTrackerSnapshot::dumpAllocation calls it)
 // sub_140ab2b50: print stack trace (or "No stack trace") via callbacks into sub_140ab2eb0.
 struct RefObj;
@@ -13,7 +14,7 @@ extern "C" char DAT_1419bf620[];
 struct Opaque_140ab2b50_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void sub_140ab2b50(Opaque_140ab2b50_a1* object /* src: GUESS (low) */, int id, void* context) {
     if (id < 0) {
-        hkOstream_write_char_const((char*)context, DAT_1419bf620);
+        hkOstream_write_char_const((char*)context, str_NoStackTrace);
         return;
     }
     char* v7 = hkStackTracer_getSharedInstance();

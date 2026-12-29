@@ -2,6 +2,7 @@
 // Constructs hkpCharacterProxy-style object: sets vtables, zero-inits members, calls post-init, returns this.
 #include "types/bhkCharacterProxyCinfo.h"
 #include "types/hkpCharacterProxy.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140b9cae0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -22,9 +23,9 @@ extern "C" void* sub_140b9cae0(hkpCharacterProxy* a1, bhkCharacterProxyCinfo* a2
     hkpCharacterProxy* const self_ = a1;
     hkpCharacterProxy* p = a1;
     *(unsigned int*)&p->memSizeAndFlags = 0x1ffff;
-    (*(void**)p) = DAT_1419fae40;
-    ((Struct_140b9cae0_p*)p)->unk10 = DAT_1419fae70;
-    ((Struct_140b9cae0_p*)p)->unk18 = DAT_1419faea8;
+    (*(void**)p) = hkpCharacterProxy_vftable;
+    ((Struct_140b9cae0_p*)p)->unk10 = hkpCharacterProxy_vftable_10;
+    ((Struct_140b9cae0_p*)p)->unk18 = hkpCharacterProxy_vftable_18;
     self_->manifold.data = 0;
     self_->manifold.size = 0;
     self_->manifold.capacityAndFlags = 0x80000000u;

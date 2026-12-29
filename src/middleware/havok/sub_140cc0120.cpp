@@ -12,7 +12,7 @@ extern "C" void* DAT_143260f70;
 
 extern "C" hkObjectResource* sub_140cc0120(hkObjectResource* self, hkVariant* v /* name src: FO4_PDB */ /* src: LE_MAP */) {
     *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
-    *(void**)self = DAT_141a1b9f8;
+    *(void**)self = hkObjectResource_vftable;
     _mm_storeu_si128((__m128i*)&self->topLevelObject, _mm_loadu_si128((const __m128i*)v));
     void* r = (*(void* (**)(void*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x20))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
     char* savedR = (char*)r;

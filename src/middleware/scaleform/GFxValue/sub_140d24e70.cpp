@@ -4,6 +4,7 @@
 #include "types/GASValue.h"
 #include "types/GASEnvironment.h"
 #include "types/GFxASCharacter.h"
+#include "global_names.h"
 struct Obj;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void* GASValue_ToASCharacter(char* v, void* x);  // 140d0dda0
@@ -24,6 +25,6 @@ extern "C" GFxASCharacter* sub_140d24e70(GASEnvironment* self, GASValue* value, 
             GASStringNode_ReleaseNode(v5);
         return (GFxASCharacter*)target;
     }
-    GASEnvironment_LogScriptError(self, str_141a29590, pfmt, a4);
+    GASEnvironment_LogScriptError(self, str_ErrorInvalidMovieClipPathNeitherString, pfmt, a4);
     return nullptr;
 }

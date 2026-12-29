@@ -37,8 +37,8 @@ extern "C" void hkpListShape_setShapes(char* self, void* a2, int a3, int*, int a
 struct Opaque_140b3ffa0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" char* sub_140b3ffa0(Struct_140b3ffa0_a1* self, Opaque_140b3ffa0_a2* shapeArray, int numShapes, int reference) {
     hkpShapeCollection_ctor((char*)self, (char*)9, nullptr);
-    self->unk00 = DAT_1419eb078;
-    self->unk20 = DAT_1419eb0e8;
+    self->unk00 = hkpListShape_vftable;
+    self->unk20 = hkpListShape_vftable_20;
     self->unk30 = 0;
     self->unk38 = 0;
     self->unk3C = 0x80000000u;

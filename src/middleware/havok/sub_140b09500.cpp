@@ -15,7 +15,7 @@ extern "C" char* sub_140b09500(hkbEvaluateHandleModifier* a1, hkbEvaluateHandleM
     hkbNode_ctor((void**)a1, (char*)mod);
     (*(void**)a1) = hkbModifier_vftable;
     *(unsigned char*)&a1->enable = mod->enable;
-    (*(void**)a1) = DAT_1419dfed8;
+    (*(void**)a1) = hkbEvaluateHandleModifier_vftable;
     *(long long*)&a1->handle = 0;
     (*(__m128*)(unsigned char*)&a1->handlePositionOut) = *(__m128*)&mod->handlePositionOut;
     (*(__m128*)(unsigned char*)&a1->handleRotationOut) = *(__m128*)&mod->handleRotationOut;
@@ -23,7 +23,7 @@ extern "C" char* sub_140b09500(hkbEvaluateHandleModifier* a1, hkbEvaluateHandleM
     *(int*)&a1->extrapolationTimeStep = *(int*)&mod->extrapolationTimeStep;
     *(int*)&a1->handleChangeSpeed = *(int*)&mod->handleChangeSpeed;
     *(unsigned char*)&a1->handleChangeMode = mod->handleChangeMode;
-    *(void**)&a1->oldHandle = DAT_1419dd4b8;
+    *(void**)&a1->oldHandle = hkbHandle_vftable;
     *(int*)&a1->oldHandle.memSizeAndFlags = 0x1ffff;
     return (char*)a1;
 }

@@ -10,7 +10,7 @@ extern "C" void* hkClass_ctor(void* a, const char* b, void* c, unsigned d, void*
 extern "C" void* sub_1400df470() {
     return hkClass_ctor(
         DAT_143270560,
-        (const char*)DAT_141a0c238,
+        (const char*)str_hkaSkeleton,
         hkReferencedObjectClass,
         0x78,
         (void*)0,

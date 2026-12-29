@@ -13,7 +13,7 @@ extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 
 extern "C" char* sub_140b33e80(hkContainerResourceMap* a1, char a2) {
     hkCachedHashMap_dtor_b55b0((char*)&a1->resources);
-    (*(void**)a1) = DAT_1419e6638;
+    (*(void**)a1) = hkResourceMap_vftable;
     if ((a2 & 1) != 0) {
         if ((a2 & 4) == 0) {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

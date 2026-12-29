@@ -28,7 +28,7 @@ extern "C" bool NiString_ToFloat(const char** text /* src: GUESS (medium) */, fl
 extern "C" void NiString_dtor(void* str /* src: GUESS (low) */);  // 14156b700
 extern "C" char str_141a5c7c0[];
 extern "C" char str_14185b090[];
-extern "C" char str_14199c798[];
+extern "C" char DAT_14199c798[];
 namespace {
 struct Tag {
     char d[8];
@@ -214,7 +214,7 @@ char BSGrabIKNote::ParseTextKey(Struct_140f8b410* tag /* src: GUESS (high) */) {
     }
     if (!parsed || tagText[0xD] != 0x20) return parsed;
     if (!strncmp(tagText + 0xE, str_Start, 5)) this->state = 1;
-    if (strncmp(tagText + 0xE, str_14199c798, 4) == 0) this->state = 2;
+    if (strncmp(tagText + 0xE, str_Stop, 4) == 0) this->state = 2;
     return parsed;  // src: GUESS (low)
 }
 

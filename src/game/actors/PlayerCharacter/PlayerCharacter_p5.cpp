@@ -1637,7 +1637,7 @@ extern "C" void BSTEventSource_BSAnimationGraphEvent_AddEventSink(long long, lon
 extern "C" void sub_140766cf0(long long, long long*);
 extern "C" void BSAnimationGraphManager_SetActiveGraph(long long, unsigned);  // 140bc0d60
 extern "C" void sub_140765350(long long, void*);
-extern "C" long long qword_143230A38;
+extern "C" long long DAT_143230a38;
 namespace {
 // ref released through vtable[0](obj)
 struct SPa {
@@ -4933,7 +4933,7 @@ void PlayerCharacter::SwitchBehaviorGraph() {
         found = sub_140765930(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->unkB0 : 0, &lookupB);  // src: GUESS (low)
     }
     if (found)
-        BSTEventSource_UnregisterSink_c2dd0(lookupB, qword_143230A38);
+        BSTEventSource_UnregisterSink_c2dd0(lookupB, ActorMediator_pInstance);
 
     SPb resultRef;  // src: GUESS (low) temp ref released on scope exit
     sub_140766cf0(obj.p, &resultRef.p);
@@ -4956,7 +4956,7 @@ void PlayerCharacter::SwitchBehaviorGraph() {
         found = sub_140765930(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->unkB0 : 0, &lookupB);  // src: GUESS (low)
     }
     if (found)
-        BSTEventSource_BSAnimationGraphEvent_AddEventSink(lookupB, qword_143230A38);
+        BSTEventSource_BSAnimationGraphEvent_AddEventSink(lookupB, ActorMediator_pInstance);
 
     sub_140766cf0(obj.p, &resultRef.p);
 }

@@ -16,8 +16,8 @@ extern "C" void** sub_140adef20(hkbKeyframeBonesModifier* a1) {
         hkStringPtr_ctor_a77c0((char*)&a1->name);
         a1->userData |= 1ULL;
         a1->id = 0xFFFF;
-        *(char**)a1 = DAT_1419e1648;
-        return (void**)DAT_1419e1648;
+        *(char**)a1 = hkbKeyframeBonesModifier_vftable;
+        return (void**)hkbKeyframeBonesModifier_vftable;
     }
     return nullptr;
 }

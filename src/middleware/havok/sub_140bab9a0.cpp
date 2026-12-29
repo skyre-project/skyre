@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "types/hkMemoryAllocator.h"
 #include "types/hkpBallSocketChainData__ConstraintInfo.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140bab9a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -23,7 +24,7 @@ extern "C" unsigned int hkpBallSocketChainData_addConstraintInfoInBodySpace(char
 extern "C" long long hkArrayBase_hkpBallSocketChainData_ConstraintInfo_insertAt_ac660(int a1, hkMemoryAllocator* a2, int a3, hkpBallSocketChainData__ConstraintInfo* a4);  // 140bac660
 extern "C" void hkpConstraintChainInstance_insertEntityAtFront(char* self, char* a2);  // 140bac850
 
-extern "C" char off_1420BCE08[];
+extern "C" char DAT_1420bce08[];
 
 namespace {
 struct Pair128 {
@@ -66,7 +67,7 @@ extern "C" int sub_140bab9a0(hkpConstraintInstance* a1, hkpConstraintChainInstan
     if (first == bodyA) {
         pair.a = v12;
         pair.b = v11;
-        ((long long (*)(void*, void*, int, void*))hkArrayBase_hkpBallSocketChainData_ConstraintInfo_insertAt_ac660)(&a3->infos, off_1420BCE08, 0, &pair);
+        ((long long (*)(void*, void*, int, void*))hkArrayBase_hkpBallSocketChainData_ConstraintInfo_insertAt_ac660)(&a3->infos, hkContainerHeapAllocator_s_alloc, 0, &pair);
         hkpConstraintChainInstance_insertEntityAtFront((char*)a2, (char*)a1->entities[1]);
         return 0;
     }
@@ -74,7 +75,7 @@ extern "C" int sub_140bab9a0(hkpConstraintInstance* a1, hkpConstraintChainInstan
     if (first == bodyB) {
         pair.a = v11;
         pair.b = v12;
-        ((long long (*)(void*, void*, int, void*))hkArrayBase_hkpBallSocketChainData_ConstraintInfo_insertAt_ac660)(&a3->infos, off_1420BCE08, 0, &pair);
+        ((long long (*)(void*, void*, int, void*))hkArrayBase_hkpBallSocketChainData_ConstraintInfo_insertAt_ac660)(&a3->infos, hkContainerHeapAllocator_s_alloc, 0, &pair);
         hkpConstraintChainInstance_insertEntityAtFront((char*)a2, (char*)a1->entities[0]);
         return 0;
     }

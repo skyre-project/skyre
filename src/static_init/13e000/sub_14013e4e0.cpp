@@ -3,6 +3,7 @@
 // The class's copy constructor, inlined here: the base is copied, the rest starts empty and is then assigned.
 #include "msvc_std.h"
 #include "types/UI_Text.h"
+#include "global_names.h"
 
 extern "C" char DAT_141b59f80[];                                               // UI_Text's vtable
 extern "C" void* UI_element_ctor_2ddc0(UI_element* self, const UI_element* source);  // 14012ddc0: UI_element::UI_element(const UI_element&)
@@ -18,7 +19,7 @@ static __forceinline void SetEmptyString(void* string) {
 
 static __forceinline void CopyConstruct(UI_Text* self, const UI_Text* source) {
     UI_element_ctor_2ddc0(self, source);
-    *(const void**)self = DAT_141b59f80;
+    *(const void**)self = UI_Text_vftable;
     SetEmptyString(&self->unk58);
     SetEmptyString(&self->unk78);
     GFxDrawTextManager_TextParams_ctor(&self->unk98);

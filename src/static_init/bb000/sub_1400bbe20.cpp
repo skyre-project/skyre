@@ -11,6 +11,6 @@ extern "C" char DAT_143258448[];
 extern "C" const char str_14197ced8[];
 
 extern "C" void sub_1400bbe20() {
-  try { BSFixedString_ctor_b0f90(DefaultLogoNIF, str_14197ced8); } catch (...) { throw; }
+  try { BSFixedString_ctor_b0f90(DefaultLogoNIF, str_interfaceLogoLogoNif); } catch (...) { throw; }
   crt_atexit(dtor_1417a8980);
 }

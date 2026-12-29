@@ -93,7 +93,7 @@ extern "C" void* sub_140b86d30(hkpSimpleConstraintContactMgr* self, long long a2
         Struct_140b86d30_Value* Value = (Struct_140b86d30_Value*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140b86d30_v10* unk08 = (Struct_140b86d30_v10*)Value->unk08;
         if ((unsigned long long)unk08 < Value->unk18) {
-            unk08->unk00 = DAT_1419f6480;
+            unk08->unk00 = str_TtSetMassChang;
             unsigned long long timeStamp = __rdtsc();
             unk08->unk08 = timeStamp;
             Value->unk08 = (unsigned long long)&unk08->unk10;

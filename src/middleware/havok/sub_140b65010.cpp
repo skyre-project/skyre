@@ -18,7 +18,7 @@ struct Obj_sub_140b65010 {
 extern "C" void** sub_140b65010(Obj_sub_140b65010* self) {
     void** unk100 = (void**)(&self->unk100);
     unsigned long long remaining = 3;
-    self->__vftable = DAT_1419f33d8;
+    self->__vftable = hkpRagdollConstraintData_vftable;
     do {
         if (*unk100)
             hkReferencedObject_RemoveReference((RefObj*)*unk100);

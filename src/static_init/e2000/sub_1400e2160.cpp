@@ -16,8 +16,8 @@ extern "C" long long DAT_1432723c8;
 
 extern "C" void sub_1400e2160() {
     Opaque_1400e2160_r* r = (Opaque_1400e2160_r*)(GetGlobal_49680());
-    hkxLightTypeInfo = (void*)str_141a155b8;
-    DAT_1432723a8 = (void*)str_141a155c8;
+    hkxLightTypeInfo = (void*)str_hkxLight;
+    DAT_1432723a8 = (void*)str_hkxLight_2;
     DAT_1432723b0 = (void*)hkxLight_dtor_472b0;
     DAT_1432723b8 = (void*)sub_140c472d0;
     DAT_1432723c8 = 0x50;

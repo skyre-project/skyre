@@ -16,8 +16,8 @@ extern "C" void** sub_140adf350(hkbTransformVectorModifier* a1) {
         *(void***)a1 = (void**)hkbNode_vftable;
         hkStringPtr_ctor_a77c0((char*)&a1->name);
         a1->id = 0xFFFF;
-        *(void***)a1 = (void**)DAT_1419e2050;
-        return (void**)DAT_1419e2050;
+        *(void***)a1 = (void**)hkbTransformVectorModifier_vftable;
+        return (void**)hkbTransformVectorModifier_vftable;
     }
     return result;
 }

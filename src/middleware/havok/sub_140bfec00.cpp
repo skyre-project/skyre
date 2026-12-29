@@ -8,7 +8,7 @@ extern "C" char DAT_141a0ba70[];
 extern "C" char DAT_1420bce08[];
 
 extern "C" void* sub_140bfec00(hkaQuantizedAnimation* self) {
-    *(void**)self = DAT_141a0ba70;
+    *(void**)self = hkaQuantizedAnimation_vftable;
     int capacityAndFlags = self->data.capacityAndFlags;
     self->data.size = 0;
     if (capacityAndFlags >= 0)

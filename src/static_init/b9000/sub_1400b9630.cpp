@@ -11,6 +11,6 @@ extern "C" char DAT_143257e80[];  // global object
 extern "C" char DAT_141817368[];  // ctor argument
 
 extern "C" void sub_1400b9630(void) {
-    BSFixedString_ctor_b0f90(g_strSortValue_4, DAT_141817368);
+    BSFixedString_ctor_b0f90(g_strSortValue_4, str_SortValue);
     atexit((void (*)(void))BSFixedString_Release_On_a73a0);
 }

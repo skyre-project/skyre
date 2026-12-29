@@ -132,8 +132,8 @@ extern "C" void* sub_140df3430(GFxLoaderImpl* loaderImpl, Struct_140df3430_src* 
                 parseControlMemory->unk00 = GRefCountImplCore_vftable;
                 parseControlMemory->unk08 = 1;
                 parseControlMemory->unk10 = 4;
-                parseControlMemory->unk00 = DAT_141a9aa50;
-                parseControlMemory->unk18 = DAT_141a9aa68;
+                parseControlMemory->unk00 = GFxLog_vftable;
+                parseControlMemory->unk18 = GFxLog_vftable_18;
             } else {
                 v11 = 0;
             }

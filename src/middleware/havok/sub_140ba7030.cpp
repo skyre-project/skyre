@@ -14,7 +14,7 @@ extern "C" void hkQueue_hkpRigidBody_setCapacity(void* a, unsigned int b);  // 1
 
 extern "C" hkpBallGun* sub_140ba7030(hkpBallGun* a1, int a2) {
     hkpFirstPersonGun_ctor_a6ad0(a1, a2);
-    *(void**)a1 = DAT_1419fb268;
+    *(void**)a1 = hkpBallGun_vftable;
     if (a2) {
         a1->type = 1;
         hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

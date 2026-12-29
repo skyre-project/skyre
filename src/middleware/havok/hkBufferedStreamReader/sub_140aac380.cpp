@@ -9,7 +9,7 @@ extern "C" char DAT_1419bee80[];
 extern "C" char DAT_141820b98[];
 
 extern "C" void** sub_140aac380(hkBufferedStreamReader* a1) {
-    *(void**)a1 = DAT_1419bee80;
+    *(void**)a1 = hkBufferedStreamReader_vftable;
     hkReferencedObject_RemoveReference((RefObj*)a1->stream);
     hkBufferedStreamReader_Buffer_dtor(&a1->buf);
     *(void**)a1 = hkBaseObject_vftable;

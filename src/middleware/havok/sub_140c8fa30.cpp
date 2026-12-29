@@ -29,6 +29,6 @@ extern "C" void* sub_140c8fa30(Opaque_140c8fa30_a1* bodyA, Opaque_140c8fa30_a2* 
     Struct_140c8fa30_v9* result = (Struct_140c8fa30_v9*)alloc->blockAlloc(0x68);
     result->unk08 = 0x68;
     hkpMultiSphereAgent_ctor(result, bodyB, bodyA, input, mgr);
-    result->unk00 = DAT_141a1b060;
+    result->unk00 = hkpSymmetricAgent_hkpMultiSphereAgent_vftable;
     return result;
 }

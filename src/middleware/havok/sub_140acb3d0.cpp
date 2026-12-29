@@ -90,7 +90,7 @@ extern "C" char* sub_140acb3d0(Struct_140acb3d0_a1* a1, hkReferencedObject* a2, 
     hkStringPtr_ctor_a76c0((char*)&a1->unk38);
     a1->unk40 = 0xFFFF;
     a1->unk42 = 0;
-    a1->unk00 = DAT_1419c09f0;
+    a1->unk00 = hkbBehaviorGraph_vftable;
     a1->unk48 = 0;
     a1->unk50 = 0;
     a1->unk58 = 0;

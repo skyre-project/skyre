@@ -58,8 +58,8 @@ extern "C" char DAT_1419b3e98[];
 extern "C" char DAT_1419b3e90[];
 extern "C" char DAT_141840168[];
 extern "C" char DAT_1419b6540[];
-extern "C" char DAT_1419b5b30[];
-extern "C" char DAT_1419b6040[];
+extern "C" char str_1419b5b30[];
+extern "C" char str_1419b6040[];
 extern "C" char DAT_1417c8640[];
 extern "C" char DAT_1417c8778[];
 extern "C" char DAT_1417c85a8[];
@@ -81,12 +81,12 @@ extern "C" long long sub_140a7da10(Struct_140a7da10_a1* a1, unsigned int a2) {
         int off2 = *(int*)(*(char**)ostr + 4);
         *(int*)(ss + 0xc + off2) = off2 - 0x88;
         ((void (*)(void*))(*(void**)import_0_basic_streambuf_DU_char_traits_D_std_std_IEAA_XZ))(ss + 0x18);
-        ((Struct_140a7da10_ss*)ss)->unk18 = DAT_141840168;
+        ((Struct_140a7da10_ss*)ss)->unk18 = std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_vftable;
         ((Struct_140a7da10_ss*)ss)->unk80 = nullptr;
         ((Struct_140a7da10_ss*)ss)->unk88 = 4;
-        std_write_82b80((long long*)ostr, DAT_1419b6540);
+        std_write_82b80((long long*)ostr, str_inJsonValueOperatorArrayIndexConst);
         ((void (*)(const wchar_t*, const wchar_t*, unsigned))(*(void**)DAT_1417c8ee8))(
-            (const wchar_t*)DAT_1419b6040, (const wchar_t*)DAT_1419b5b30, 0xd04u);
+            (const wchar_t*)wstr_falseOssStrCStr, (const wchar_t*)wstr_eSkyrim10Sdk10JsoncppSrcLibJsonJsoncpp, 0xd04u);
         a1 = (Struct_140a7da10_a1*)((void* (*)(void))(*(void**)import_abort))();
     }
 

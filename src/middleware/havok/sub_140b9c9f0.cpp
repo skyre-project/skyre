@@ -11,5 +11,5 @@ extern "C" void** sub_140b9c9f0() {
     char buf[0x50];
     void* volatile vp = hkpAction_vftable_2;
     hkStringPtr_ctor_a77c0(buf);
-    return (void**)DAT_1419fa150;
+    return (void**)hkpReorientAction_vftable;
 }

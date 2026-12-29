@@ -16,8 +16,8 @@ extern "C" unsigned long long DAT_143272ae8;
 
 extern "C" void* sub_1400e2080() {
     Opaque_1400e2080_r* r = (Opaque_1400e2080_r*)(GetGlobal_49670());
-    hkxIndexBufferTypeInfo = (void*)str_141a15a88;
-    DAT_143272ac8 = (void*)str_141a15a98;
+    hkxIndexBufferTypeInfo = (void*)str_hkxIndexBuffer;
+    DAT_143272ac8 = (void*)str_hkxIndexBuffer_2;
     DAT_143272ad0 = (void*)hkxIndexBuffer_dtor_47700;
     DAT_143272ad8 = (void*)sub_140c47720;
     DAT_143272ae8 = 0x40;

@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_140b67fb0_puVar2) == 0xC, "Struct_140b67fb0_puVar2 l
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long index);
 extern "C" unsigned long DAT_14325a8e0;
 extern "C" char str_1419f5680[];  // "TtentAddCb"
-extern "C" char str_1419c09c0[];  // zone-end name
+extern "C" char DAT_1419c09c0[];  // zone-end name
 
 extern "C" void sub_140b67fb0(hkpEntity* entity) {
     hkpRigidBody* const self_ = (hkpRigidBody*)entity;
@@ -56,7 +56,7 @@ extern "C" void sub_140b67fb0(hkpEntity* entity) {
             void** pp = &((Struct_140b67fb0_tls_2*)tls)->unk08;
             Struct_140b67fb0_puVar2* monitorEntry = (Struct_140b67fb0_puVar2*)*pp;
             if ((unsigned long long*)monitorEntry < (unsigned long long*)tls->unk18) {
-                *(unsigned long long*)monitorEntry = (unsigned long long)str_1419f5680;
+                *(unsigned long long*)monitorEntry = (unsigned long long)str_TtentAddCb;
                 monitorEntry->unk08 = __rdtsc();
                 *pp = (unsigned long long*)monitorEntry + 2;
             }
@@ -67,7 +67,7 @@ extern "C" void sub_140b67fb0(hkpEntity* entity) {
             pp = &((Struct_140b67fb0_tls_2*)tls)->unk08;
             monitorEntry = (Struct_140b67fb0_puVar2*)*pp;
             if ((unsigned long long*)monitorEntry < (unsigned long long*)tls->unk18) {
-                *(unsigned long long*)monitorEntry = (unsigned long long)str_1419c09c0;
+                *(unsigned long long*)monitorEntry = (unsigned long long)str_Et;
                 monitorEntry->unk08 = __rdtsc();
                 *pp = (unsigned long long*)monitorEntry + 2;
             }

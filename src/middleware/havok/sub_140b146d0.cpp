@@ -21,7 +21,7 @@ extern "C" hkbMoveCharacterModifier* sub_140b146d0(hkbMoveCharacterModifier* a1)
     a1->id = 0xFFFF;
     a1->cloneState = 0;
     a1->enable = 1;
-    *(void**)a1 = DAT_1419e1158;
+    *(void**)a1 = hkbMoveCharacterModifier_vftable;
     _mm_store_ps((float*)&a1->offsetPerSecondMS, _mm_setzero_ps());
     *(unsigned int*)&a1->timeSinceLastModify = 0;
     return a1;

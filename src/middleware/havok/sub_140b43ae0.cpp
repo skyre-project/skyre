@@ -8,10 +8,10 @@ extern "C" char DAT_141826e68[], DAT_1419eb208[];
 extern "C" float DAT_1420c2ec0, DAT_141b5bdd0, DAT_141814558, DAT_141b5be28;
 
 extern "C" hkpCylinderShape* sub_140b43ae0(hkpCylinderShape* self, int f) {
-    *(char**)self = DAT_141826e68;
+    *(char**)self = hkpShape_vftable;
     if (f) self->type = 0;
     self->type = 0x13;
-    *(char**)self = DAT_1419eb208;
+    *(char**)self = hkpCylinderShape_vftable;
     if (f && !(hkpCylinderShape_s_intRoundUpThreshold >= 0.0f)) {
         float step = kFloat_0p01_copy3, limit = kFloat_1p1, x = 0.0f, top;
         for (;;) {

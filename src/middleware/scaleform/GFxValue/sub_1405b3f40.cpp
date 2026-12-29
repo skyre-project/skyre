@@ -34,7 +34,7 @@ extern "C" unsigned int sub_1405b3f40(Struct_1405b3f40_a1* movieObject /* src: G
     Ex e;
     e.a = 0;
     e.flags = 0;
-    GFxValue_ObjectInterface_GetMember((void**)movieObject->unk00, (VObj*)movieObject->unk10, DAT_1418eee68,
+    GFxValue_ObjectInterface_GetMember((void**)movieObject->unk00, (VObj*)movieObject->unk10, str_filename,
                                        (char*)&e, ((unsigned char)movieObject->unk08 & 0x8f) == 8);
     char* v1;
     if ((e.flags >> 6) & 1)

@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <cstddef>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // the list this function walks; src: SHAPE (unk<offset>)
@@ -95,7 +96,7 @@ extern "C" Struct_1412c05e0_shared* sub_1412c05e0(Struct_1412c05e0_self* self /*
     if (callback->impl)
         callbackCopy.impl = ((Struct_1412c05e0_impl * (*)(Struct_1412c05e0_impl*, Struct_1412c05e0_function*)) callback->impl->vtbl[0])(
             callback->impl, &callbackCopy);
-    BSPlatform_BNet_ContentQuery_Make(out, &callbackCopy, 1, 0, DAT_141ade730);
+    BSPlatform_BNet_ContentQuery_Make(out, &callbackCopy, 1, 0, str_Authored);
 
     for (unsigned int i = 0; i < self->unk18; ++i) {
         void* entry = self->unk08[i];

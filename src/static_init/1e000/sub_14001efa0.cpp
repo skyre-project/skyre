@@ -10,6 +10,6 @@ extern "C" char DAT_1431e0190[];
 extern "C" char DAT_141855ff8[];
 
 extern "C" void sub_14001efa0(void) {
-  BSFixedString_ctor_b0f90(BGSLocAlias_Type, DAT_141855ff8);
+  BSFixedString_ctor_b0f90(BGSLocAlias_Type, str_Loc);
   atexit(dtor_14174b160);
 }

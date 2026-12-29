@@ -46,7 +46,7 @@ __forceinline void pool_free(void* ptr, unsigned size) {
 
 extern "C" void* sub_140b4a990(hkpEntity* self) {
     char* contactUtil = (char*)self->limitContactImpulseUtilAndFlag;
-    *(void**)self = DAT_1419eb6f8;
+    *(void**)self = hkpEntity_vftable;
     Struct_140b4a990_v3* breakableUtil = (Struct_140b4a990_v3*)((uintptr_t)contactUtil & ~(uintptr_t)1);
     if (breakableUtil) {
         self->RemoveContactListener((long long)(&breakableUtil->unk10));

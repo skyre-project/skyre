@@ -37,7 +37,7 @@ extern "C" int sub_1400f4800(void) {
     long long* v4;
     try {
         v0 = GetAngleGainString();
-        DAT_1433510a0 = (void*)DAT_141ac8258;
+        DAT_1433510a0 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementHandlerAgentAngleGain_MovementAgent_BSTCreateFactoryManager_BSFi;
         unsigned int idx = g_tls_index;
         char* tls = (char*)__readgsqword(0x58);
         int cur = *(int*)(*(char**)(tls + (unsigned long long)idx * 8) + 0x2a08);
@@ -55,7 +55,7 @@ extern "C" int sub_1400f4800(void) {
         }
         v4 = (long long*)&DAT_1433510a0;
         BSTScatterTable_InsertOrAssign_a3560((long long)MovementControllerAI_LoadSet_static_data_4, (long long*)v0, (long long*)&v4);
-        DAT_1433510a0 = (void*)DAT_141ac8298;
+        DAT_1433510a0 = (void*)AutoRegisterMovementAgentCreator_MovementHandlerAgentAngleGain_vftable;
         sub_141220170((char)3, v0);
     } catch (...) {
         throw;

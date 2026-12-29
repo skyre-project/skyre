@@ -11,7 +11,7 @@ extern "C" unsigned int DAT_14325a844;
 
 extern "C" void* sub_1407e9ce0(hkpFixedBufferCdPointCollector* self, char flags) {
     try {
-        *(void**)self = DAT_141867170;
+        *(void**)self = hkpCdPointCollector_vftable;
         if (flags & 1) {
             if (!(flags & 4)) {
                 hkMemoryAllocator* memoryAllocator = *(hkMemoryAllocator**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);

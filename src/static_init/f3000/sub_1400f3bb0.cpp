@@ -38,7 +38,7 @@ extern "C" long long DAT_14324f730;
 extern "C" int sub_1400f3bb0() {
   try {
     void* controllerName = MovementHandlerAgentTranslationController_GetControllerName();
-    DAT_143350f80 = (void*)DAT_141ac6388;
+    DAT_143350f80 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementHandlerAgentTranslationController_MovementAgent_BSTCreateFactory;
     char* tls = (char*)__readgsqword(0x58);
     Struct_1400f3bb0_blk* blk = (Struct_1400f3bb0_blk*)*(char**)(tls + (unsigned long long)g_tls_index * 8);
     if (MovementControllerAI_LoadSet_guard_2 > blk->unk2A08) {
@@ -57,7 +57,7 @@ extern "C" int sub_1400f3bb0() {
     char v3 = 0;
     ((unsigned long long (*)(long long, long long*, long long*, char*))BSTScatterTable_InsertOrAssign_a3560)(
         (long long)&MovementControllerAI_LoadSet_static_data_4[0], (long long*)controllerName, &v4, &v3);
-    DAT_143350f80 = (void*)DAT_141ac63c8;
+    DAT_143350f80 = (void*)AutoRegisterMovementAgentCreator_MovementHandlerAgentTranslationController_vftable;
     sub_141220170((char)9, controllerName);
     return crt_atexit((void (*)(void))sub_1417b71d0);
   } catch (...) {

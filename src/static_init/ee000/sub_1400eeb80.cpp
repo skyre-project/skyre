@@ -8,6 +8,6 @@ extern "C" char DAT_141a94cd0[];
 extern "C" char DAT_141a95c40[];
 
 extern "C" void* sub_1400eeb80() {
-    return hkClass_ctor(DAT_1433392c0, (const char*)DAT_141a95c40, hkReferencedObjectClass, 0x48,
+    return hkClass_ctor(DAT_1433392c0, (const char*)str_hkbSetBehaviorCommand, hkReferencedObjectClass, 0x48,
                          (void*)0, 0, (void*)0, 0, DAT_141a94cd0, 7, (void*)0, (void*)0, 0, 1);
 }

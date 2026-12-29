@@ -10,7 +10,7 @@ extern "C" char DAT_1420c7a30[];
 extern "C" long long sub_1400e17d0() {
     return hkClass_ctor(
         (void*)DAT_143271bc0,
-        (void*)DAT_141a15160,
+        (void*)str_hkxAnimatedMatrix,
         (void*)hkReferencedObjectClass,
         0x28,
         (void*)0,

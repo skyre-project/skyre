@@ -13,7 +13,7 @@ extern "C" void hkgpConvexHull_deleteUserObject(void* p);  // 1410f10d0
 
 extern "C" void** sub_1410f0f00(void** a1) {
     Struct_1410f34f0* v1 = (Struct_1410f34f0*)a1[2];
-    a1[0] = DAT_141a97658;
+    a1[0] = hkgpConvexHull_vftable;
     if (v1) {
         hkgpConvexHullImpl_dtor(v1);
         hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

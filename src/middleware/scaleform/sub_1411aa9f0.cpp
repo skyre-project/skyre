@@ -3,6 +3,7 @@
 // palette up to 256 alpha bytes) reads the transparency data, records "has tRNS" (+0x24a), and passes it to sub_1411a3850.
 #include "types/PngInfoStruct.h"
 #include "types/Struct_141196a30.h"
+#include "global_names.h"
 
 namespace {
 // Struct_1411aa9f0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -38,14 +39,14 @@ extern "C" void sub_1411aa9f0(Struct_141196a30* a1, PngInfoStruct* a2, unsigned 
     u32 v3 = a1->flags;
     unsigned long long v4 = a3;
     if ((v3 & 1) == 0) {
-        png_error(a1, str_141aba128);
+        png_error(a1, str_MissingIHDRBeforeTRNS);
     } else {
         if ((v3 & 4) != 0) {
-            msg = str_141aba148;
+            msg = str_InvalidTRNSAfterIDAT;
             goto warn_skip;
         }
         if (a2 && ((u8)a2->bitDepth & 0x10) != 0) {
-            msg = str_141aba160;
+            msg = str_DuplicateTRNSChunk;
             goto warn_skip;
         }
     }
@@ -53,7 +54,7 @@ extern "C" void sub_1411aa9f0(Struct_141196a30* a1, PngInfoStruct* a2, unsigned 
         u8 ct = a1->unk256;
         if (ct == 0) {
             if ((unsigned)v4 != 2) {
-                msg = str_141aba178;
+                msg = str_IncorrectTRNSChunkLength;
                 goto warn_skip;
             }
             png_read_data_a18c0(a1, v15, 2);
@@ -63,7 +64,7 @@ extern "C" void sub_1411aa9f0(Struct_141196a30* a1, PngInfoStruct* a2, unsigned 
             a1->unk2F0 = v15[1] + (v8 << 8);
         } else if (ct == 2) {
             if ((unsigned)v4 != 6) {
-                msg = str_141aba178;
+                msg = str_IncorrectTRNSChunkLength;
                 goto warn_skip;
             }
             png_read_data_a18c0(a1, v16, 6);
@@ -77,10 +78,10 @@ extern "C" void sub_1411aa9f0(Struct_141196a30* a1, PngInfoStruct* a2, unsigned 
             a1->unk2EC = v11;
             a1->unk2EE = v12 + (v16[4] << 8);
         } else if (ct == 3) {
-            if (((u32)a1->flags & 2) == 0) png_warning_a16f0(a1, str_141aba198);
+            if (((u32)a1->flags & 2) == 0) png_warning_a16f0(a1, str_MissingPLTEBeforeTRNS);
             if ((unsigned)v4 <= a1->unk248 && (unsigned)v4 <= 0x100) {
                 if (!(unsigned)v4) {
-                    png_warning_a16f0(a1, str_141aba1b8);
+                    png_warning_a16f0(a1, str_ZeroLengthTRNSChunk);
                     png_crc_finish(a1, 0);
                     return;
                 }
@@ -88,11 +89,11 @@ extern "C" void sub_1411aa9f0(Struct_141196a30* a1, PngInfoStruct* a2, unsigned 
                 png_calculate_crc(a1, v17, v4);
                 a1->unk24A = v4;
             } else {
-                msg = str_141aba178;
+                msg = str_IncorrectTRNSChunkLength;
                 goto warn_skip;
             }
         } else {
-            msg = str_141aba1d0;
+            msg = str_tRNSChunkNotAllowedWithAlphaChannel;
             goto warn_skip;
         }
     }

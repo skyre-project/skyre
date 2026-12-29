@@ -18,8 +18,8 @@ extern "C" void** sub_140adf420(hkbModifierWrapper* a1) {
         *(void**)a1 = hkbNode_vftable;
         hkStringPtr_ctor_a77c0((char*)&a1->name);
         *(short*)&a1->id = (short)-1;
-        *(void**)a1 = DAT_1419df890;
-        return (void**)DAT_1419df890;
+        *(void**)a1 = hkbModifierWrapper_vftable;
+        return (void**)hkbModifierWrapper_vftable;
     }
     return result;
 }

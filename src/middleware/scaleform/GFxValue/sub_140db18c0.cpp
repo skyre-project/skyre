@@ -5,6 +5,7 @@
 #include "types/GASValue.h"
 #include "types/GASEnvironment.h"
 #include "types/GASFnCall.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140db18c0_p3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -56,7 +57,7 @@ extern "C" char DAT_14183dd78[];
 
 extern "C" unsigned long long* sub_140db18c0(GASFnCall* fnCall) {
     if (!GASFnCall_CheckThisPtr(fnCall, 8))
-        return (unsigned long long*)((void* (*)(char*, char*, int, int))GASFnCall_ThisPtrError)((char*)fnCall, DAT_14183dd78, 0, 0);
+        return (unsigned long long*)((void* (*)(char*, char*, int, int))GASFnCall_ThisPtrError)((char*)fnCall, str_String, 0, 0);
     Struct_140db18c0_p3* p3 = (Struct_140db18c0_p3*)fnCall->ThisPtr;
     char* unk48 = (char*)&p3->unk48;
     if (!p3)

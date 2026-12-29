@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet_std::Functional::CopyableCallable::Call_14133aa70  // src: EXE (RTTI: vtable slot 1 of bnet_std::detail::FunctionImpl<>::CopyableCallable<> and 1 more)
 // sub_14133aa70: fetch a record via sub_141281040, forward its fields to sub_14133d630, then run its optional hook and clear slot +8.
 
@@ -38,7 +39,7 @@ extern "C" void* sub_14133aa70(Struct_14133aa70_a1* a1, void* a2) {
         Struct_14133aa70_p* p = (Struct_14133aa70_p*)a1->unk08;
         Struct_14133aa70_q* q = (Struct_14133aa70_q*)p->unk08;
         unsigned char tag = q->unk0B;
-        BSPlatform_OnUserContentListed_Filtered(tag, 0, v3[0], v3[1], v3[3], v3 + 4, DAT_141af02b8);
+        BSPlatform_OnUserContentListed_Filtered(tag, 0, v3[0], v3[1], v3[3], v3 + 4, str_GetVerifiedCreatorContentAsync);
         void* result = v3[2];
         if (result)
             result = ((void* (*)(void*))result)(v3[1]);

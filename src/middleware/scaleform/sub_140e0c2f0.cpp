@@ -4,6 +4,7 @@
 #include "types/Struct_140d4f8d0.h"
 #include "types/GFxSwfLoadContext.h"
 #include "types/Struct_140d7fde0.h"
+#include "global_names.h"
 
 extern "C" char off_141A3CD18[];
 extern "C" char DAT_141a3d150[];
@@ -27,7 +28,7 @@ extern "C" long long sub_140e0c2f0(GFxSwfLoadContext* self /* src: GUESS (medium
     }
     record->unk00 = off_141A3CD18;  // record vtable
     sub_140d4f8d0(record, self);
-    GFxLogBase_LogParse_2b8b0(&(self->unk20), DAT_141a3d150,
+    GFxLogBase_LogParse_2b8b0(&(self->unk20), str_RemoveObject,
                               record->unk08,
                               record->unk0A);
     // tail-call dispatch with the new record

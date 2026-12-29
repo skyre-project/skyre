@@ -22,7 +22,7 @@ extern "C" char DAT_141820b98[];
 
 extern "C" void** sub_140c3c300(hkLoader* self) {
     int index = 0;
-    *(void***)self = (void**)DAT_141a05f10;
+    *(void***)self = (void**)hkLoader_vftable;
     if (self->loadedData.size > 0) {
         long long offset = 0;
         do {

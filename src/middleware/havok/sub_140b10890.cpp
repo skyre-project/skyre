@@ -50,7 +50,7 @@ extern "C" hkbHandIkControlsModifier* sub_140b10890(hkbHandIkControlsModifier* s
     hkbNode_ctor(self, other);
     SetVtbl(self, hkbModifier_vftable);
     to->enable = from->enable;
-    SetVtbl(self, DAT_1419e0b58);
+    SetVtbl(self, hkbHandIkControlsModifier_vftable);
 
     // hkArray's copy: it assigns over the elements it already has (none), then builds the rest in place.
     to->hands.data = nullptr;

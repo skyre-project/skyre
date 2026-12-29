@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: UI_Text_CopyConstructRange  // src: GUESS (confidence: medium) (loops over 0xE8-byte records, placement-initialises each dest with vtable, SSO string fields and Tex)
 
 namespace {
@@ -38,7 +39,7 @@ extern "C" char* sub_14013dc00(char* a1, char* a2, char* a3) {
     Struct_14013dc00_rbx* rbx = (Struct_14013dc00_rbx*)a3;
     for (; i != a2; i += 0xE8) {
         UI_element_ctor_2ddc0((char*)rbx, i);
-        *(void**)rbx = DAT_141b59f80;
+        *(void**)rbx = UI_Text_vftable;
         rbx->unk68 = 0;
         rbx->unk70 = 0xF;
         rbx->unk58 = 0;

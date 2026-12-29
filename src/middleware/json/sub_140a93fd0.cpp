@@ -144,11 +144,11 @@ extern "C" void sub_140a93fd0(void* writerPtr /* src: GUESS (high) */, void* val
         size_t len = doc->size;
         size_t capacity = doc->capacity;
         if (capacity - len < 4) {
-            std_string_Reallocate_grow_by_append(doc, 4, 0, DAT_1419b67d0, 4);
+            std_string_Reallocate_grow_by_append(doc, 4, 0, str_null, 4);
         } else {
             doc->size = len + 4;
             char* data = (capacity >= 0x10 ? doc->buf.heap : doc->buf.local) + len;
-            crt_memmove(data, DAT_1419b67d0, 4);
+            crt_memmove(data, str_null, 4);
             data[4] = 0;
         }
         break;

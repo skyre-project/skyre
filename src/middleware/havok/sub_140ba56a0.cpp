@@ -18,12 +18,12 @@ extern "C" char DAT_1419e68b0[];
 extern "C" char DAT_141820b98[];
 
 extern "C" void** sub_140ba56a0(hkpConstrainedSystemFilter* a1) {
-    *(void**)a1 = DAT_1419fa490;
-    *(void**)&static_cast<hkpCollidableCollidableFilter&>(*a1) = DAT_1419fa4b8;
-    *(void**)&static_cast<hkpShapeCollectionFilter&>(*a1) = DAT_1419fa4d0;
-    *(void**)&static_cast<hkpRayShapeCollectionFilter&>(*a1) = DAT_1419fa4f8;
-    *(void**)&static_cast<hkpRayCollidableFilter&>(*a1) = DAT_1419fa510;
-    *(void**)&static_cast<hkpConstraintListener&>(*a1) = DAT_1419fa528;
+    *(void**)a1 = hkpConstrainedSystemFilter_vftable;
+    *(void**)&static_cast<hkpCollidableCollidableFilter&>(*a1) = hkpConstrainedSystemFilter_vftable_10;
+    *(void**)&static_cast<hkpShapeCollectionFilter&>(*a1) = hkpConstrainedSystemFilter_vftable_18;
+    *(void**)&static_cast<hkpRayShapeCollectionFilter&>(*a1) = hkpConstrainedSystemFilter_vftable_20;
+    *(void**)&static_cast<hkpRayCollidableFilter&>(*a1) = hkpConstrainedSystemFilter_vftable_28;
+    *(void**)&static_cast<hkpConstraintListener&>(*a1) = hkpConstrainedSystemFilter_vftable_48;
     hkpCollisionFilter* v2 = a1->otherFilter;
     if (v2)
         hkReferencedObject_RemoveReference((RefObj*)v2);

@@ -16,7 +16,7 @@ extern "C" void crt_global_delete(void*);  // 141177a80
 
 extern "C" void* sub_140c80b40(hkpMoppAgent* a1, char a2) {
     hkpMoppAgent* self = a1;
-    *(void**)self = DAT_141a19d08;
+    *(void**)self = hkpBvTreeAgent_vftable;
     int v4 = self->collisionPartners.capacityAndFlags;
     self->collisionPartners.size = 0;
     if (v4 >= 0) {

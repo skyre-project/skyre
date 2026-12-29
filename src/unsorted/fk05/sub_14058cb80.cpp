@@ -63,7 +63,7 @@ extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent* self) noexcept
 extern "C" void* MarketplaceContent_ctor_bde20(char* p1, long long* p2, Opaque_1415bde20_arg3* p3, Opaque_1415bde20_arg4* p4);
 
 extern "C" TreeNode* DAT_143210e88;
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 
 namespace {
 struct TempBSStr {
@@ -105,7 +105,7 @@ extern "C" void sub_14058cb80(Vec* output /* src: GUESS (medium) */, const StrLi
         if (entry->flag8E != 0) {
             bool matched;
             {
-                const char* s = str_141b58020;
+                const char* s = str_Empty_19;
                 if (entry->name)
                     s = entry->name;
                 Obj170 obj{TempBSStr(s)};
@@ -114,7 +114,7 @@ extern "C" void sub_14058cb80(Vec* output /* src: GUESS (medium) */, const StrLi
                     if (wantedNames->count > 0) {
                         StdStr* end = obj.end;
                         for (;;) {
-                            const char* target = str_141b58020;
+                            const char* target = str_Empty_19;
                             if (wantedNames->data[i].data)
                                 target = wantedNames->data[i].data;
                             StdStr* cur = obj.begin;
@@ -145,7 +145,7 @@ extern "C" void sub_14058cb80(Vec* output /* src: GUESS (medium) */, const StrLi
             }
 
             if (matched) {
-                const char* s = str_141b58020;
+                const char* s = str_Empty_19;
                 if (entry->name)
                     s = entry->name;
                 Obj170 obj{TempBSStr(s)};

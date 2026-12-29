@@ -126,7 +126,7 @@ extern "C" void sub_140c4bef0(const Struct_140c4bef0_header* header /* src: GUES
                               float t /* src: GUESS (high) */,
                               unsigned char normalize /* src: GUESS (medium) (an hkBool byte: any nonzero means yes) */,
                               float threshold /* src: GUESS (medium) */) {
-    TimerMark(&DAT_141a15d60);
+    TimerMark(&str_TtQuantizedSampleFullPose);
 
     const float oneMinusThreshold = 1.0f - threshold;
     const unsigned char* frames[2] = {frame0, frame1};

@@ -18,7 +18,7 @@ extern "C" hkbAttachmentModifier* sub_140b05490(hkbAttachmentModifier* a1) {
     a1->id = 0xFFFF;
     a1->cloneState = 0;
     a1->enable = 1;
-    *(void**)a1 = DAT_1419dec30;
+    *(void**)a1 = hkbAttachmentModifier_vftable;
     a1->sendToAttacherOnAttach.id = 0xFFFFFFFFu;
     a1->sendToAttacherOnAttach.payload = 0;
     a1->sendToAttacheeOnAttach.id = 0xFFFFFFFFu;

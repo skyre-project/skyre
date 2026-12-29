@@ -17,8 +17,8 @@ extern "C" long long DAT_14326ff88;
 extern "C" void* sub_1400dea70(void) {
     Opaque_1400dea70_r* r = (Opaque_1400dea70_r*)(hkaAnimationBinding_getVtable());
     DAT_14326ff80 = r;
-    hkaAnimationBindingTypeInfo = DAT_141a0be48;
-    DAT_14326ff68 = DAT_141a0be60;
+    hkaAnimationBindingTypeInfo = str_hkaAnimationBinding;
+    DAT_14326ff68 = str_hkaAnimationBinding_2;
     DAT_14326ff70 = (void*)hkaAnimationBinding_dtor_fad00;
     DAT_14326ff78 = (void*)sub_140bfad20;
     DAT_14326ff88 = 0x48;

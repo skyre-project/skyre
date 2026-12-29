@@ -19,7 +19,7 @@ extern "C" hkbModifierGenerator* sub_140b03a80(hkbModifierGenerator* self, char*
     hkStringPtr_ctor_a76c0((char*)&self->name);
     self->id = 0xFFFF;
     self->cloneState = 0;
-    *(char**)self = DAT_1419de798;
+    *(char**)self = hkbModifierGenerator_vftable;
     if (object)
         hkReferencedObject_AddReference(object);
     *(char**)&self->modifier = object;

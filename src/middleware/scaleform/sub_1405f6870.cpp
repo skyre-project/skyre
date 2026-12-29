@@ -10,6 +10,6 @@ extern "C" long long BSPlatform_BSBethesdaPlatform_CredentialsAuthenticate(Bethe
 extern "C" long long sub_1405f6870(bethesda::Requester* self, unsigned requestId, const char* name, const void* argument) {
     if (!bethesda::IsLoggedIn())
         return bethesda::RefuseRequest(self, requestId, name);
-    bethesda::Callback callback(DAT_1418efac8, sub_1405f9ea0);
+    bethesda::Callback callback(std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_void_BSPlatform_BNetResult_unsigned_int, sub_1405f9ea0);
     return bethesda::TrackRequest(self, requestId, name, BSPlatform_BSBethesdaPlatform_CredentialsAuthenticate(g_pBSPlatform_BSBethesdaPlatform, name, argument, &callback));
 }

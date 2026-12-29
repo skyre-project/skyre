@@ -10,7 +10,7 @@ extern "C" unsigned CombatPathingGoalPolicyFindAttackLocation_GetClassType(void)
 extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode) throw(...);  // 140ce2240
 extern "C" void crt_Init_thread_footer(void* guard) throw(...);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard) throw(...);  // 1415a7d0c
-extern "C" char str_141954428[];
+extern "C" char DAT_141954428[];
 extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_143254fe8;
 extern "C" unsigned DAT_143254fe4;
@@ -24,7 +24,7 @@ inline unsigned NameHash_140892830(const char* name) {
 }
 // the key: the name's hash combined with the two other keys
 inline unsigned ComputeKey_140892830() {
-    const unsigned name = NameHash_140892830(str_141954428);
+    const unsigned name = NameHash_140892830(str_CombatPathingRequestGeneric);
     return CombatPathingGoalPolicyFindAttackLocation_GetClassType() ^ CombatNavmeshSearch_GetSearchPolicy() ^ name;
 }
 }

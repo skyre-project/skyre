@@ -194,7 +194,7 @@ extern "C" char* sub_140d7b4c0(Struct_140d7b4c0_a1* self, Struct_140d7b4c0_a2* o
     if (!pheap) {
         long long name;
         const char* nm = GFxGetShortFilename((void*)((object->unk40->unk48 & 0xFFFFFFFFFFFFFFFCull) + 0xC));
-        Scaleform_String_ctor(&name, str_141a2e218, nm, str_141b588fc);
+        Scaleform_String_ctor(&name, str_MovieDef, nm, str_141b588fc);
         HeapDesc d;
         d.minAlign = 0x10;
         d.flags = (a5 >> 16) & 0x1000;

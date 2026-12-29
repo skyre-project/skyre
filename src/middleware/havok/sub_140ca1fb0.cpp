@@ -18,7 +18,7 @@ extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_140ca1fb0(hkxAttributeHolder* a1, long long a2, long long a3, long long a4) {
-    *(void**)a1 = DAT_141a15328;
+    *(void**)a1 = hkxAttributeHolder_vftable;
     int n = a1->attributeGroups.size - 1;
     if (n >= 0) {
         char* p = (char*)((Struct_140ca1fb0_data_el*)a1->attributeGroups.data)[n].unk00;

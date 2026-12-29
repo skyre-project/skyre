@@ -78,7 +78,7 @@ extern "C" void sub_1406476e0(SrcObj* a1, void* a2, void* a3) {
     Variant v;
     v.a = 0;
     v.flags = 0;
-    if (GFxValue_ObjectInterface_GetMember(a1->ctx, a1->obj, DAT_1418eee40, &v, (a1->flags & 0x8F) == 8)) {
+    if (GFxValue_ObjectInterface_GetMember(a1->ctx, a1->obj, str_contentId, &v, (a1->flags & 0x8F) == 8)) {
         void* s = ((v.flags >> 6) & 1) ? *(void**)v.v.p : v.v.p;
         BSPlatform_ContentId_SetFromPath(ga.d, s);
     }
@@ -86,8 +86,8 @@ extern "C" void sub_1406476e0(SrcObj* a1, void* a2, void* a3) {
         GFxValue_ObjectInterface_ObjectRelease(v.a, &v, v.v.p);
     v.a = 0;
     v.flags = 0;
-    if ((GFxValue_ObjectInterface_GetMember(a1->ctx, a1->obj, DAT_1418f48b8, &v, (a1->flags & 0x8F) == 8) && (v.flags & 0x8F) == 3) ||
-        (GFxValue_ObjectInterface_GetMember(a1->ctx, a1->obj, DAT_1418eeea8, &v, (a1->flags & 0x8F) == 8) && (v.flags & 0x8F) == 3))
+    if ((GFxValue_ObjectInterface_GetMember(a1->ctx, a1->obj, str_localVersion, &v, (a1->flags & 0x8F) == 8) && (v.flags & 0x8F) == 3) ||
+        (GFxValue_ObjectInterface_GetMember(a1->ctx, a1->obj, str_version, &v, (a1->flags & 0x8F) == 8) && (v.flags & 0x8F) == 3))
         FormatIntOrZero(gb.d, v.v.d);
     if ((v.flags >> 6) & 1)
         GFxValue_ObjectInterface_ObjectRelease(v.a, &v, v.v.p);

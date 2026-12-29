@@ -19,7 +19,7 @@ extern "C" long long* sub_1412c9c70(unsigned long long* a1, long long* out /* sr
         CbTmp tA = {0, 0};
         CbTmp tB = {0, 0};
         Struct_14127e600* newCallback = (Struct_14127e600*)g_bnet_ModDetails_dtor_pItem(0x4D0);
-        newCallback->unk00 = DAT_141adfcb8;
+        newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_Content_bnet_HttpResponseInfo_vftable;
         void* callable = (void*)a1[1];
         long long unk08;
         long long* movedPair;

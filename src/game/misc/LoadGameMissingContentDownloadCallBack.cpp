@@ -91,7 +91,7 @@ extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_14190b068[];
 extern "C" char vtbl_14190b080[];
 extern "C" char DAT_141b58020[];
-extern "C" char str_141b580c4[];
+extern "C" char DAT_141b580c4[];
 extern "C" char str_141b58564[];
 extern "C" const char* DAT_1420abc90;
 extern "C" const char* DAT_1420abca8;

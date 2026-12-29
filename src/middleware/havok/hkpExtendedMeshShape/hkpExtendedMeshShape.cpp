@@ -84,8 +84,8 @@ extern "C" __m128 DAT_141864da0;
 char* hkpExtendedMeshShape::ctor(float value /* src: GUESS (low) */, int a3) {
     SKD_FN(140c56dc0);
     hkpShapeCollection_ctor((char*)this, (char*)0xE, (char*)1);
-    ((Struct_140c56dc0_this*)this)->unk00 = (void*)DAT_141a16e90;
-    ((Struct_140c56dc0_this*)this)->unk20 = (void*)DAT_141a16f10;
+    ((Struct_140c56dc0_this*)this)->unk00 = (void*)hkpExtendedMeshShape_vftable;
+    ((Struct_140c56dc0_this*)this)->unk20 = (void*)hkpExtendedMeshShape_vftable_20;
     this->embeddedTrianglesSubpart.materialBase = 0;
     this->embeddedTrianglesSubpart.materialIndexBase = 0;
     this->embeddedTrianglesSubpart.flipAlternateTriangles = 0;

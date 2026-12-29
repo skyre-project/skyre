@@ -4,6 +4,7 @@
 #include "types/Struct_140af4600.h"
 #include "types/hkbStateMachine.h"
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140c40020_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -55,7 +56,7 @@ extern "C" void hkbStateMachine_findBestTransitions(hkbStateMachine* a1, char* a
 extern "C" void hkbStateMachine_requestTransitions(hkbStateMachine* a1, void* a2, TempArr* a3, unsigned int a4, bool a5, bool a6);  // 140af6700
 extern "C" void hkbStateMachine_endTransition(hkbStateMachine* a1, unsigned int a2, void* a3);  // 140af7730
 extern "C" void hkbStateMachine_setStateInternal(char* self, unsigned int stateId, unsigned long long keepPrev, void** ctx, bool recurse);  // 140af7e60
-extern "C" void* off_1420BCE08;
+extern "C" void* DAT_1420bce08;
 
 extern "C" void sub_140af4600(hkbStateMachine* a1, unsigned int stateId /* name src: FO4_PDB */, Struct_140c40020* context /* name src: FO4_PDB */, bool ignoreTransitions /* name src: FO4_PDB */, bool forceTransition /* name src: FO4_PDB */, unsigned char clearStateHistory /* name src: FO4_PDB */) {
     Struct_140af4600* v9 = (Struct_140af4600*)((Struct_140af4600_unk00*)context->unk00)->unk58;
@@ -73,16 +74,16 @@ extern "C" void sub_140af4600(hkbStateMachine* a1, unsigned int stateId /* name 
                 int32_t cap = arr.cap;
                 arr.size = 0;
                 if (cap >= 0) {
-                    (*(void (**)(void*, void*, unsigned int))((Struct_140af4600_off_1420BCE08*)off_1420BCE08)->unk20)(
-                        &off_1420BCE08, arr.data, (cap & 0x3FFFFFFF) << 4);
+                    (*(void (**)(void*, void*, unsigned int))((Struct_140af4600_off_1420BCE08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+                        &hkContainerHeapAllocator_s_alloc, arr.data, (cap & 0x3FFFFFFF) << 4);
                 }
                 return;
             }
             int32_t cap = arr.cap;
             arr.size = 0;
             if (cap >= 0) {
-                (*(void (**)(void*, void*, unsigned int))((Struct_140af4600_off_1420BCE08*)off_1420BCE08)->unk20)(
-                    &off_1420BCE08, arr.data, (cap & 0x3FFFFFFF) << 4);
+                (*(void (**)(void*, void*, unsigned int))((Struct_140af4600_off_1420BCE08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+                    &hkContainerHeapAllocator_s_alloc, arr.data, (cap & 0x3FFFFFFF) << 4);
             }
         }
         if (!forceTransition) {

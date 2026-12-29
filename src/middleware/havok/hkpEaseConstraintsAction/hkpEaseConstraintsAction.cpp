@@ -30,14 +30,14 @@ void* hkpEaseConstraintsAction::ctor(void* object /* src: GUESS (low) */, void* 
     void* collectionFilter;
     hkpArrayAction_ctor(this, object, entities);
     *(unsigned int*)&this->duration = 0xBF800000u;
-    *(void**)this = DAT_141a126d8;
+    *(void**)this = hkpEaseConstraintsAction_vftable;
     *(unsigned int*)&this->timePassed = 0;
     this->originalConstraints.data = 0;
     this->originalConstraints.size = 0;
     this->originalConstraints.capacityAndFlags = 0x80000000u;
     this->originalLimits.data = 0;
     this->originalLimits.size = 0;
-    collectionFilter = DAT_141a126c0;
+    collectionFilter = hkpEaseConstraintsAction_CollectSupportedConstraints_vftable;
     this->originalLimits.capacityAndFlags = 0x80000000u;
     hkpConstraintUtils_collectConstraints_ad3c0(object, &this->originalConstraints, &collectionFilter);
     hkpEaseConstraintsAction_storeLimits(&this->originalLimits, &this->originalConstraints);
@@ -48,7 +48,7 @@ void* hkpEaseConstraintsAction::ctor(void* object /* src: GUESS (low) */, void* 
 void* hkpEaseConstraintsAction::Destruct_140c41520(char a2) {
     SKD_FN(140c41520);
     hkpEaseConstraintsAction* a1 = this;
-    *(char**)a1 = DAT_141a126a8;
+    *(char**)a1 = hkpConstraintUtils_CollectConstraintsFilter_vftable;
     if ((a2 & 1) != 0) {
         if ((a2 & 4) == 0) {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

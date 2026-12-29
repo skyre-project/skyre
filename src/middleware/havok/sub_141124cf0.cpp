@@ -50,7 +50,7 @@ extern "C" long long sub_141124cf0(Opaque_141124cf0_lpCriticalSection* lpCritica
     Struct_141124cf0_v* v = (Struct_141124cf0_v*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_141124cf0_c* c = (Struct_141124cf0_c*)v->unk08;
     if ((unsigned long long)c < v->unk18) {
-        c->unk00 = DAT_141a985f0;
+        c->unk00 = str_TtCollQueryPairGetClosestPoints;
         c->unk08 = __rdtsc();
         v->unk08 = (unsigned long long)&c->unk10;
     }

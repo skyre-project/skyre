@@ -3,6 +3,7 @@
 // sub_140db2510: parse two optional numeric args (default -1), build pair via sub_140db40d0, swap refcounted slot
 #include "types/GASValue.h"
 #include "types/Struct_140db2240.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140db2510_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -59,7 +60,7 @@ extern "C" void* GASStringProto_StringSubstring_b40d0(long long* out, char* env,
 
 extern "C" long long sub_140db2510(void** object /* src: GUESS (low) */) {
     if (!GASFnCall_CheckThisPtr(object, 8))
-        return ((long long (*)(char*, char*))GASFnCall_ThisPtrError)((char*)object, DAT_14183dd78);
+        return ((long long (*)(char*, char*))GASFnCall_ThisPtrError)((char*)object, str_String);
     Struct_140db2510_p* p = (Struct_140db2510_p*)object;
     long long unk10 = p->unk10;
     int sum = 0;

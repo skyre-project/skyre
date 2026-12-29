@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Session::GameAccountExternalAuthRequest::GameAccountExternalAuthRequest  // src: GUESS (confidence: medium) (constructor: sets the vtable 141b16d00 and stores the arguments; class from url /game-account/external-login)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141437ab0: builds the /game-account/external-login request object (vtable, token, scheme/token/language params) and clears the one-shot language flag.
@@ -45,22 +46,22 @@ extern "C" void bnet_GetLanguageTag_Thunk();  // 14128f360
 extern "C" unsigned long long* sub_141437ab0(unsigned long long* object /* src: GUESS (low) */, Struct_141437ab0_p2* p2, long long a3, unsigned int* providerPtr /* src: GUESS (medium) */, unsigned long long a5, long long a6) {
     Struct_141437ab0_self* self = (Struct_141437ab0_self*)object;
     char* p4 = (char*)providerPtr;
-    SessionTokenRequest_ctor(self, DAT_141b16cb8, true, a6, 0x10);
+    SessionTokenRequest_ctor(self, str_gameAccountExternalLogin, true, a6, 0x10);
     self->unk00 = DAT_141b16d00;
-    sub_1413d4330((long long)object, DAT_141afaa60);
+    sub_1413d4330((long long)object, str_token);
     sub_1413d70e0((char*)self, a5);
     if (a3)
         bnet_Request_AddHeader_d4890((long long)object, a3);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
     void* platformName = GetPlatformName_18980(p2->unk08);
-    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141b16250, platformName);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_scheme, platformName);
     void* unk10 = p2->unk10;
     if (p2->unk20 == unk10)
         unk10 = &p2->unk30;
-    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141afaa60, unk10);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_token, unk10);
     if (p4[4]) {
         void* providerName = ((void* (*)(unsigned int)) & bnet_GetLanguageTag_Thunk)(*providerPtr);
-        JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141a398c0, providerName);
+        JsonWriter_WriteTextMember(&self->unk21FB8, str_language, providerName);
     }
     JsonWriter_EndObject((Q*)&self->unk21FB8);
     if (p4[4])

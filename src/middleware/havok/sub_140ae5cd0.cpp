@@ -22,5 +22,5 @@ extern "C" void** sub_140ae5cd0() {
     t.b = 0;
     t.vp = hkbNode_vftable;
     hkStringPtr_ctor_a77c0(buf);
-    return (void**)DAT_1419e2d88;
+    return (void**)hkbBlendingTransitionEffect_vftable;
 }

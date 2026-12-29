@@ -4,6 +4,7 @@
 #include "types/Struct_140d271d0.h"
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140d78420_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -51,7 +52,7 @@ extern "C" unsigned int sub_140d78420(Struct_140d271d0* self) {
         self->unk4C = position;
     }
     if ((self->unk18 & 1) != 0) {
-        GFxLogBase_LogParse_634c0((char*)self, DAT_141a2db10, pfmt, v10);
+        GFxLogBase_LogParse_634c0((char*)self, str_TagTypeTagLength, pfmt, v10);
         position = self->unk4C;
     }
     unsigned idx = self->unk48;

@@ -2,6 +2,7 @@
 // sub_140c8fd80: builds a tagged {vtable, flag, a5} record on the stack and forwards to sub_140c8f2a0 with args 2/3 swapped.
 #include "types/hkpCollisionInput.h"
 #include "types/hkpCdBody.h"
+#include "global_names.h"
 extern "C" char DAT_141a19b18[];
 extern "C" void* hkpMultiSphereAgent_getPenetrations(void* a, void* b, void* c, void* d, void* e);  // 140c8f2a0
 
@@ -18,7 +19,7 @@ struct Opaque_140c8fd80_a1;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void* sub_140c8fd80(Opaque_140c8fd80_a1* self, hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, unsigned long long collector) {
     TagRec v;
     v.flag = 0;
-    v.vptr = DAT_141a19b18;
+    v.vptr = hkpSymmetricAgentFlipBodyCollector_vftable;
     v.val = collector;
     return hkpMultiSphereAgent_getPenetrations(self, bodyB, bodyA, input, &v);
 }

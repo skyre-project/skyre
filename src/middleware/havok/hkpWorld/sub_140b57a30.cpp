@@ -96,7 +96,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned DAT_14325a8e0;
 extern "C" char DAT_1420bce08[];
 extern "C" char str_1419f5060[];
-extern "C" char str_1419c09c0[];
+extern "C" char DAT_1419c09c0[];
 extern "C" void hkpWorld_queueOperation(void*, void*);  // 140b5c280
 extern "C" void hkpWorld_updateCollisionFilterOnEntity(hkpWorld*, void*, int, int);  // 140b56fd0
 extern "C" void hkpWorld_updateCollisionFilterOnPhantom(hkpWorld*, void*, int);  // 140b57710
@@ -126,7 +126,7 @@ extern "C" void sub_140b57a30(hkpWorld* self, int mode, int flag) {
         return;
     }
     *(char*)&self->blockExecutingPendingOperations = 1;
-    TimerMark(str_1419f5060);
+    TimerMark(str_TtUpdateFilterOnWorld);
     if (mode == 0) {
         unsigned n;
         unsigned long long a = 0;
@@ -264,5 +264,5 @@ extern "C" void sub_140b57a30(hkpWorld* self, int mode, int flag) {
         if (self->pendingOperationsCount != 0) hkpWorld_executePendingOperations(self);
         if (self->pendingOperationQueueCount == 1 && self->pendingBodyOperationsCount != 0) hkpWorld_executePendingBodyOperations(self);
     }
-    TimerMark(str_1419c09c0);
+    TimerMark(str_Et);
 }

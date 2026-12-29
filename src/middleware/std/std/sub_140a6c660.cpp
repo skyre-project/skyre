@@ -32,7 +32,7 @@ extern "C" void* sub_140a6c660(Struct_140a6c660_a1* a1) {
     if (MemoryManager_Instance_uiinitFence != 2)
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_140a6c660_v2* v2 = (Struct_140a6c660_v2*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x38, 0, 0);
-    v2->unk00 = DAT_1419b36d8;
+    v2->unk00 = std_Func_impl_no_alloc_lambda_e0fe5a86a1e5b944659f1772d2145b3f_void_BSPlatform_BNetResult_unsigned_int64_BSPla;
     v2->unk08 = a1->unk08;
     BSPlatform_ContentId_ContentId_Copy((Rec*)((void**)v2 + 2), (const Rec*)&a1->unk10);
     return v2;

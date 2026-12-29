@@ -14,7 +14,7 @@ struct Opaque_140c2e4f0_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 struct Opaque_140c2e4f0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140c2e4f0_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void** sub_140c2e4f0(hkpBinaryAction* self, Opaque_140c2e4f0_a2* a2, Opaque_140c2e4f0_a3* a3, Opaque_140c2e4f0_a4* a4) {
-    *(char**)self = DAT_1419f9f78;
+    *(char**)self = hkpBinaryAction_vftable;
     RefObj* entityA = (RefObj*)self->entityA;
     if (entityA) {
         hkReferencedObject_RemoveReference(entityA);

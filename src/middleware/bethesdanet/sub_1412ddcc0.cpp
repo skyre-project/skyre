@@ -19,9 +19,9 @@ void FixedString_WarnUnless_de1b0(void*, bool, const char*);
 void std_vector_wchar_t_resize(void*, u64, void*);
 void crt_memcpy_s_ea6b0(void*, u64, const void*, u64);
 extern char str_141acd350[];  // "Source is bigger than available space on buffer"
-extern char str_141acd380[];  // "FixedString Warning: %s\n..."
-extern char str_141acfa70[];  // "FixedString size exceeded original capacity, memory will be allocated"
-extern char str_141acd328[];  // "Appending FixedString with nullptr"
+extern char DAT_141acd380[];  // "FixedString Warning: %s\n..."
+extern char DAT_141acfa70[];  // "FixedString size exceeded original capacity, memory will be allocated"
+extern char DAT_141acd328[];  // "Appending FixedString with nullptr"
 }
 
 extern "C" void sub_1412ddcc0(i64* self, const u16* src, u64 n) {
@@ -31,7 +31,7 @@ extern "C" void sub_1412ddcc0(i64* self, const u16* src, u64 n) {
             i64 len = self[3];
             u64 newlen = len + n;
             if (cap == 0 && newlen <= 0x2f) {
-                FixedString_WarnUnless_de1b0(self, newlen <= 0x2f, str_141acd350);
+                FixedString_WarnUnless_de1b0(self, newlen <= 0x2f, str_SourceIsBiggerThanAvailableSpaceOnBuffer);
                 cap = (self[2] - self[0]) >> 1;
                 i64 room;
                 if (cap == 0)
@@ -48,9 +48,9 @@ extern "C" void sub_1412ddcc0(i64* self, const u16* src, u64 n) {
                 if (cap == 0) {
                     if (bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3) == 0) {
                         if (bnet_Logger_IsStarted() != 0 && bnet_Logger_GetCategoryLevel(g_BSPlatform_BNet_FillContentInfo_index) <= 3)
-                            bnet_Logger_Log_bnet_BdkMemoryLogT(3, str_141acd380, str_141acfa70);
+                            bnet_Logger_Log_bnet_BdkMemoryLogT(3, str_FixedStringWarningAddBNETFIXEDSTRING, str_FixedStringSizeExceededOriginalCapacity);
                         if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index) != 0)
-                            bnet_ReportLog_bdk_memory(3, str_141acd380, str_141acfa70);
+                            bnet_ReportLog_bdk_memory(3, str_FixedStringWarningAddBNETFIXEDSTRING, str_FixedStringSizeExceededOriginalCapacity);
                     }
                     crt_memcpy_s_ea6b0((void*)self[0], ((self[2] - self[0]) >> 1) * 2, self + 4, len * 2);
                     *(u16*)(self + 4) = 0;
@@ -64,9 +64,9 @@ extern "C" void sub_1412ddcc0(i64* self, const u16* src, u64 n) {
     }
     if (n != 0 && bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3) == 0) {
         if (bnet_Logger_IsStarted() != 0 && bnet_Logger_GetCategoryLevel(g_BSPlatform_BNet_FillContentInfo_index) <= 3)
-            bnet_Logger_Log_bnet_BdkMemoryLogT(3, str_141acd380, str_141acd328);
+            bnet_Logger_Log_bnet_BdkMemoryLogT(3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);
         if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index) != 0) {
-            bnet_ReportLog_bdk_memory(3, str_141acd380, str_141acd328);
+            bnet_ReportLog_bdk_memory(3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);
             return;
         }
     }

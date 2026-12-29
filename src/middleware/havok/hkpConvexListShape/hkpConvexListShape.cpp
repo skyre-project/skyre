@@ -251,7 +251,7 @@ void* hkpConvexListShape::castRayWithCollectorImpl_140b45890(void* a2, void* inp
     Struct_140b45890_Value* Value = (Struct_140b45890_Value*)TlsGetValue((hkMonitorStream_m_instance));
     Struct_140b45890_v9* unk08 = (Struct_140b45890_v9*)Value->unk08;
     if ((char*)unk08 < (char*)Value->unk18) {
-        unk08->unk00 = DAT_1419eb320;
+        unk08->unk00 = str_TtrcShpCollect;
         unsigned long long timeStamp = __rdtsc();
         unk08->unk08 = timeStamp;
         Value->unk08 = (unsigned long long)&unk08->unk10;

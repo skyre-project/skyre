@@ -28,7 +28,7 @@ extern "C" hkaMirroredSkeleton* sub_140bfbdd0(hkaMirroredSkeleton* self, hkaSkel
     hkaSkeleton* src = skeleton;
     unsigned char v;
     self->skeleton = skeleton;
-    *(void**)self = DAT_141a0d430;
+    *(void**)self = hkaMirroredSkeleton_vftable;
     *(int*)&self->memSizeAndFlags = 0x1ffff;
     *(void**)&self->parentIndices = src->parentIndices.data;
     ((void* (*)(void*, unsigned char))hkCachedHashMap_ctor_b5560)(&self->annotationNameMap, v);

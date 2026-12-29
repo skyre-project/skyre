@@ -11,7 +11,7 @@ extern "C" char str_141a00e38[];
 extern "C" long long sub_1400dd970() {
     return (long long)hkClass_ctor(
         (void*)DAT_143267110,
-        (const char*)str_141a00e38,
+        (const char*)str_BSTimerModifier,
         (void*)hkbModifierClass,
         0x70,
         (void*)0,

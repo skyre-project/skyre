@@ -2,6 +2,7 @@
 // Initializes an array of UI_Text objects (stride 0xE8) from [first,last) into dst; returns the advanced dst.
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_14013e7f0_dst_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -41,7 +42,7 @@ extern "C" char* sub_14013e7f0(char* first, char* last, Struct_14013e7f0_dst* ds
     char* i;
     for (i = first; i != last; i += 0xE8) {
         UI_element_ctor_2ddc0((char*)dst, i);
-        *(void**)dst = DAT_141b59f80;
+        *(void**)dst = UI_Text_vftable;
         *(uint64_t*)&dst->unk68 = 0;
         *(uint64_t*)&dst->unk70 = 0xF;
         *(uint8_t*)&dst->unk58 = 0;

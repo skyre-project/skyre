@@ -2,6 +2,7 @@
 // Reconstruct sub_140c71ce0
 #include "types/hkOstream.h"
 #include <stdint.h>
+#include "global_names.h"
 
 extern "C" void hkOstream_printf(void* self, const char* fmt, ...);  // 140aaf360
 extern "C" void* hkDataArray_Value_asString(void* a);  // 140c5b090
@@ -58,7 +59,7 @@ extern "C" void sub_140c71ce0(Obj_sub_140c71ce0* a1, Opaque_140c71ce0_a2* a /* n
             }
             if (tag) {
                 if (hkDataArray_getType(a) == 10 && !hkDataArray_Value_asString(hkDataArray_at_const(a, &tmp1, i))) {
-                    hkOstream_printf(os, DAT_141a190c8);
+                    hkOstream_printf(os, str_null_3);
                 } else {
                     hkOstream_printf(os, DAT_141a190d0, tag);
                     Context_writeArrayValue(a1, hkDataArray_at_const(a, &tmp2, i), os);

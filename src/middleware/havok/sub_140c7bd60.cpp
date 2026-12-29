@@ -15,7 +15,7 @@ extern "C" void* sub_140c7bd60(Opaque_140c7bd60_a1* bodyA /* src: GUESS (medium)
         void* x;
     };
     Loc loc;
-    loc.vt = DAT_141a19ad8;
+    loc.vt = hkpSymmetricAgentFlipCollector_vftable;
     loc.f = kFloat_3p40282e38;
     loc.x = collector;
     return hkpBvAgent_staticGetClosestPoints(bodyB, bodyA, input, &loc);

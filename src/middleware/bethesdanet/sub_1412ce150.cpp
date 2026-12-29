@@ -45,7 +45,7 @@ struct Pr {
 
 extern "C" long long* sub_1412ce150(long long* a1, long long* out /* src: GUESS (medium) */) {
     Struct_1412ce150_p* p = (Struct_1412ce150_p*)g_bnet_ModDetails_dtor_pItem(0x4D0);
-    p->unk00 = DAT_141ae0ce8;
+    p->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_ListCategoriesResponse_bnet_HttpResponseInfo_vftable;
     long long callable = a1[1];
     long long* movedPair;
     unsigned int cleanupFlags;
@@ -86,7 +86,7 @@ extern "C" long long* sub_1412ce150(long long* a1, long long* out /* src: GUESS 
     p->unk4C8 = 0;
     p->unk78 = a1[0xF];
     p->unk4C0 = a1[0x98];
-    p->unk00 = DAT_141ae0d08;
+    p->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_ListCategoriesResponse_bnet_HttpResponseInfo_vftable;
     *out = (long long)p;
     out[1] = (long long)bnet_DeleteObject_cd390;
     return out;

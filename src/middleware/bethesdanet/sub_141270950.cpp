@@ -23,9 +23,9 @@ extern "C" void sub_141270950(long long a1, long long a2) {
     bool r = bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3);
     if (!r) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(size_t)g_BSPlatform_BNet_FillContentInfo_index) <= 3)
-            bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, DAT_141acd380, DAT_141acd328);
+            bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);
         r = bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index);
         if (r)
-            return bnet_ReportLog_bdk_memory((void*)3, DAT_141acd380, DAT_141acd328);
+            return bnet_ReportLog_bdk_memory((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);
     }
 }

@@ -18,5 +18,5 @@ void hkClass_ctor(void*, const char*, void*, unsigned, void*, int, void*, int, v
 
 extern "C" void sub_1400d3710()
 {
-    hkClass_ctor(hkbStateMachineClass, str_1419e2cf8, hkbGeneratorClass, 264, 0, 0, DAT_1419cfb50, 2, DAT_1420c17d0, 28, DAT_1419cc080, 0, 0, 4);
+    hkClass_ctor(hkbStateMachineClass, str_hkbStateMachine, hkbGeneratorClass, 264, 0, 0, DAT_1419cfb50, 2, DAT_1420c17d0, 28, DAT_1419cc080, 0, 0, 4);
 }

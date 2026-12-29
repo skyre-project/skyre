@@ -142,7 +142,7 @@ extern "C" long long sub_1409143f0(Struct_1409143f0_a1* itemArray /* src: GUESS 
                     rec.i = 2;
                     rec.c = isStealing;
                     Struct_1409143f0_obj* obj = (Struct_1409143f0_obj*)*unk00;
-                    GFxValue_ObjectInterface_SetMember((void**)obj->unk18, (char*)obj->unk28, DAT_141971ba0, &rec,
+                    GFxValue_ObjectInterface_SetMember((void**)obj->unk18, (char*)obj->unk28, str_isStealing, &rec,
                                                        (obj->unk20 & 0x8f) == 8);
                     if ((rec.i & 0x40) != 0) {
                         GFxValue_ObjectInterface_ObjectRelease(rec.p, (char*)&rec, *(int**)&rec.c);

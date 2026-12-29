@@ -12,7 +12,7 @@ extern "C" void hkFreeList_ctor(void* p, unsigned int sz, unsigned int align, un
 
 extern "C" hkTrackerScanSnapshot* sub_140ab9230(hkTrackerScanSnapshot* self) {
     *(unsigned int*)&self->memSizeAndFlags = 0x1FFFF;
-    *(char**)self = DAT_1419bfd80;
+    *(char**)self = hkTrackerScanSnapshot_vftable;
     self->blocks.data = 0;
     self->blocks.size = 0;
     self->blocks.capacityAndFlags = 0x80000000u;

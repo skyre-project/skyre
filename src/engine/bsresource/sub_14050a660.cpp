@@ -71,6 +71,7 @@ struct TagScope {
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
 
 #include <stdint.h>
+#include "global_names.h"
 struct BGSTerrainManager;
 struct BSResourceNiBinaryStream;
 struct NiBinaryStream;
@@ -90,11 +91,11 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_012f0(BSResourceNiBinaryStream* param_1, void* param_2, char param_3, char param_4);  // 140f012f0
 extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* param_1);  // 140f014c0
 extern "C" void BGSDistantTreeBlock_Read(void* a, NiBinaryStream* b);  // 14050b670
-extern "C" char unk_14369A810[];
-extern "C" volatile int dword_14369AC98;
-extern "C" int dword_1431F4DE0;
-extern "C" char unk_1420B3358[];
-extern "C" char unk_1420B3354[];
+extern "C" char DAT_14369a810[];
+extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_1431f4de0;
+extern "C" char DAT_1420b3358[];
+extern "C" char DAT_1420b3354[];
 
 extern "C" void sub_14050a660(void** src /* src: GUESS (low) */, char* unusedArg /* src: GUESS (low) */, Struct_14050a660_srcInfo* srcInfo /* src: GUESS (medium) */, Struct_14050a660_outPtr* outPtr /* src: GUESS (medium) */) {
     unsigned* t = &core1_tlsAllocTag;  // src: GUESS (medium) pointer to TLS alloc tag
@@ -102,9 +103,9 @@ extern "C" void sub_14050a660(void** src /* src: GUESS (low) */, char* unusedArg
     char niStream[56];  // src: GUESS (medium) BSResourceNiBinaryStream temp, dtor'd at end
     Struct_14050a660_obj* result;  // src: GUESS (medium) published object or null
     BSResourceNiBinaryStream_ctor_012f0((BSResourceNiBinaryStream*)niStream, src, 1, 0);
-    if (dword_14369AC98 != 2)
-        ((MemoryManager*)unk_14369A810)->OneTimeInit(&dword_14369AC98);
-    Struct_14050a660_obj* obj = (Struct_14050a660_obj*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)unk_14369A810, 0x88, 0, false);  // src: GUESS (high) 0x88 object
+    if (MemoryManager_Instance_uiinitFence != 2)
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    Struct_14050a660_obj* obj = (Struct_14050a660_obj*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x88, 0, false);  // src: GUESS (high) 0x88 object
     if (obj) {
         int savedValue = srcInfo->unk08;  // src: GUESS (low)
         long long ownerHandle = srcInfo->unk00;  // src: GUESS (low)
@@ -112,16 +113,16 @@ extern "C" void sub_14050a660(void** src /* src: GUESS (low) */, char* unusedArg
         BSTArrayBase_ctor(&obj->unk10);
         (*(long long*)&obj->unk24) = 0;
         obj->unk2C = 0;
-        obj->unk30 = unk_1420B3358;
+        obj->unk30 = g_BGSBttDB_DBTraits_Create_data_2;
         obj->unk40 = 0;
         (*(long long*)&obj->unk54) = 0;
         obj->unk5C = 0;
-        obj->unk60 = unk_1420B3354;
+        obj->unk60 = g_BGSBttDB_DBTraits_Create_data;
         obj->unk70 = 0;
         obj->unk78 = ownerHandle;
         obj->unk80 = 0;
         obj->unk82 = 1;
-        dword_1431F4DE0 = savedValue;
+        g_BGSBttDB_DBTraits_Create_int = savedValue;
         result = obj;
     } else {
         result = 0;

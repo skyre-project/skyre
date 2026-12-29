@@ -32,9 +32,9 @@ extern "C" void sub_140b3f2e0(hkpBvTreeShape* shape /* src: GUESS (high) */, int
     if (!shape)
         return;
     havok::FinishShapeBase(shape, finishing);
-    havok::SetVtbl(shape, DAT_1419e9cd8);
+    havok::SetVtbl(shape, hkpBvTreeShape_vftable);
     SetTreeKind(shape, finishing, kUserBvTree);
-    havok::SetVtbl(shape, DAT_1419eae98);
+    havok::SetVtbl(shape, hkpTriSampledHeightFieldBvTreeShape_vftable);
     ((Struct_140b3f2e0_shape*)shape)->containerVtbl = hkpSingleShapeContainer_vftable;
     SetTreeKind(shape, finishing, kHeightFieldBvTree);
 }

@@ -17,7 +17,7 @@ extern "C" void* DAT_1433511d0;
 
 namespace {
 struct Restore {
-    ~Restore() { DAT_1433511d0 = (void*)DAT_141aca1d8; }
+    ~Restore() { DAT_1433511d0 = (void*)AutoRegisterPathing_MovementMessagePathComplete_BSTSmartPointerPathingFactoryManager_MovementMessage_64_vftabl; }
 };
 }
 
@@ -31,7 +31,7 @@ extern "C" __int64 sub_1400f58e0(__int64 unusedArg /* src: GUESS (low) */) {
         Restore r;
         unsigned v5 = (unsigned)savedID;
         char inserted;
-        DAT_1433511d0 = (void*)DAT_141aca198;
+        DAT_1433511d0 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementMessagePathComplete_MovementMessage_BSTSmartPointerPathingFactor;
         void** factory = (void**)&DAT_1433511d0;
         Struct_1407a6be0* factoryTable = (Struct_1407a6be0*)((char*)BSTSingletonImplicit_QInstance_a6e20() + 8);  // src: GUESS (confidence: low) (read off the code: v2 -> Struct_1407a6be0)
         BSTScatterTable_Insert_a6be0(factoryTable, &v5, &factory, &inserted);

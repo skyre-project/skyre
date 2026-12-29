@@ -51,9 +51,9 @@ extern "C" void ResortPendingEntries_On();  // 140ecf900
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char DAT_143230100[];
 extern "C" char DAT_143230208[];
-extern "C" char off_14190C8F8[];
-extern "C" char off_14190C910[];
-extern "C" char off_14190C928[];
+extern "C" char DAT_14190c8f8[];
+extern "C" char DAT_14190c910[];
+extern "C" char DAT_14190c928[];
 extern "C" char unk_1420B56DC[];
 extern "C" char unk_1420B56D8[];
 extern "C" char unk_1420B56D4[];
@@ -65,9 +65,9 @@ extern "C" void sub_14063bcf0() {
         ResortPendingEntries_On();
         if (((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk00 == 0) {
             ((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk00 = (char*)&((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk10;  // &DAT_143230110
-            ((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk10 = off_14190C8F8;
-            ((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk18 = off_14190C910;
-            ((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk20 = off_14190C928;
+            ((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk10 = AppResourceCaching_Manager_vftable;
+            ((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk18 = AppResourceCaching_Manager_vftable_BSTEventSink;
+            ((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk20 = AppResourceCaching_Manager_vftable_BSTEventSink_2;
             *(long long*)((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk38 = 0;
             *(long long*)((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk40 = 0;
             ((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk50 = 0;

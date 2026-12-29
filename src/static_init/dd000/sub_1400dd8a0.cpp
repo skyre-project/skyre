@@ -9,5 +9,5 @@ extern "C" char DAT_1419fd6f0[];
 extern "C" char DAT_1419ff170[];
 
 extern "C" long long sub_1400dd8a0() {
-    return hkClass_ctor(DAT_143266820, (const char*)DAT_141a02760, hkbGeneratorClass, 0x130, 0, 0, 0, 0, DAT_1419fd6f0, 0x13, DAT_1419ff170, 0, 0, 1);
+    return hkClass_ctor(DAT_143266820, (const char*)str_BSSynchronizedClipGenerator, hkbGeneratorClass, 0x130, 0, 0, 0, 0, DAT_1419fd6f0, 0x13, DAT_1419ff170, 0, 0, 1);
 }

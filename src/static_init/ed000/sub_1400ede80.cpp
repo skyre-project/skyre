@@ -11,7 +11,7 @@ extern "C" char off_141A94A38[];
 extern "C" char off_1420D2E50[];
 
 extern "C" void* sub_1400ede80() {
-    return hkClass_ctor(DAT_143339890, str_141a95ed8, hkReferencedObjectClass, 0x30,
+    return hkClass_ctor(DAT_143339890, str_hkbAuxiliaryNodeInfo, hkReferencedObjectClass, 0x30,
                          0, 0, off_141A94A38, 1, off_1420D2E50, 4,
                          0, 0, 0, 1);
 }

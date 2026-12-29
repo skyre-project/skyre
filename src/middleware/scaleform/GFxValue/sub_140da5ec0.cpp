@@ -72,7 +72,7 @@ extern "C" char sub_140da5ec0(GASFnCall* fnCall) {
             GASValue_dtor(buffer);
             GASValue_dtor(v17);
         } else {
-            GASFnCall_ThisPtrError((char*)fnCall, DAT_141a2d4e8, 0, 0);
+            GASFnCall_ThisPtrError((char*)fnCall, str_Rectangle, 0, 0);
             GASValue_dtor(buffer);
             GASValue_dtor(v17);
         }

@@ -221,7 +221,7 @@ extern "C" void sub_140c41900(Struct_140c41900_a1* data /* name src: FO4_PDB */)
         return;
     }
 
-    MonitorPush2(str_141a12810, str_141a12830);
+    MonitorPush2(str_LtgenerateANodeOnCPU, str_StprepareChildrenOutputs);
 
     int32_t numChildren = v6->unk70;
 
@@ -276,7 +276,7 @@ extern "C" void sub_140c41900(Struct_140c41900_a1* data /* name src: FO4_PDB */)
         } while (i < numChildren);
     }
 
-    MonitorPush1(str_141a12850);
+    MonitorPush1(str_StprepareMainOutput);
 
     int32_t mainOutIdx = v3[data->unk74 * 3];
     char* mainTracks = *(char**)data->unk50;
@@ -290,7 +290,7 @@ extern "C" void sub_140c41900(Struct_140c41900_a1* data /* name src: FO4_PDB */)
     mainOut.allocated = 0;
 
     if (activeCount != 1 || mainTracks != childrenOutputs[0]->tracks) {
-        MonitorPush1(str_141a12868);
+        MonitorPush1(str_StclearTracks);
 
         Struct_140c41900_trk* trk = (Struct_140c41900_trk*)mainOut.tracks;
         int32_t tIdx = 0;
@@ -314,18 +314,18 @@ extern "C" void sub_140c41900(Struct_140c41900_a1* data /* name src: FO4_PDB */)
     data->unk48->unk08 = v6->unk60;
     char* nodeClone = (char*)v6->unk58;
 
-    MonitorPush1(str_141a12878);
+    MonitorPush1(str_StsyncVariables);
 
     bool synced = hkbBindable_copyVariablesToMembers(nodeClone, data->unk48, false);
 
-    MonitorPush1(str_141a12890);
+    MonitorPush1(str_StcallGenerate);
 
     OutputSlot* outArg = (mainOutIdx == -1) ? (OutputSlot*)data->unk50 : &mainOut;
     typedef void(__fastcall * GenerateFn)(char*, void*, OutputSlot**, OutputSlot*, float);
     GenerateFn genFn = *(GenerateFn*)&((Struct_140c41900_nodeClone*)(*(char**)nodeClone))->unkB8[0];
     genFn(nodeClone, data->unk48, childrenOutputs, outArg, 0.0f);
 
-    MonitorPush1(str_141a128a0);
+    MonitorPush1(str_StreverseSyncVariables);
 
     if (synced) {
         hkbBindable_copyVariablesToMembers(nodeClone, data->unk48, true);

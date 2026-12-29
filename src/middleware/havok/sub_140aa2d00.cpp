@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: hkReferencedObjectLock::hkReferencedObjectLock  // src: FO4_PDB (hkReferencedObjectLock::hkReferencedObjectLock, vtref sim 0.81)
 // hkReferencedObjectLock ctor: init vtable, lock fields, critical section, return this
 
@@ -24,7 +25,7 @@ extern "C" void hkMultiThreadCheck_enableChecks(void* p);  // 140aa96a0
 extern "C" void* sub_140aa2d00(Struct_140aa2d00_self* a1) {
     Struct_140aa2d00_self* self = a1;
     self->unk08 = 0x1ffff;
-    self->unk00 = DAT_1419ba278;
+    self->unk00 = hkReferencedObjectLock_vftable;
     self->unk18 = 0xfffffff1u;
     self->unk20 = 0x8000;
     hkCriticalSection_ctor(&self->unk28, 0xfa0);

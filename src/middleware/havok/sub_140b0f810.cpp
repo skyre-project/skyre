@@ -18,7 +18,7 @@ extern "C" hkbGetHandleOnBoneModifier* sub_140b0f810(hkbGetHandleOnBoneModifier*
     a1->id = 0xffff;
     a1->cloneState = 0;
     *(unsigned char*)&a1->enable = 1;
-    *(void**)a1 = DAT_1419e0720;
+    *(void**)a1 = hkbGetHandleOnBoneModifier_vftable;
     a1->handleOut = nullptr;
     hkStringPtr_ctor_a76c0((char*)&a1->localFrameName);
     *(unsigned short*)&a1->ragdollBoneIndex = 0xffff;

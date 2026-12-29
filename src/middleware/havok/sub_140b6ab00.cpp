@@ -13,7 +13,7 @@
 
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long index);
 extern "C" unsigned long DAT_14325a8e0;
-extern "C" char str_1419c09c0[];
+extern "C" char DAT_1419c09c0[];
 extern "C" char str_1419f5798[];
 
 namespace {
@@ -36,10 +36,10 @@ extern "C" void sub_140b6ab00(hkpWorld* self, hkpConstraintInstance* constraint)
         do {
             long long* arr = (long long*)self->constraintListeners.data;
             if (arr[listenerIndex] != 0) {
-                zoneMark(str_1419f5798);
+                zoneMark(str_TtconRemCb);
                 long long* listener = (long long*)arr[listenerIndex];
                 ((void (*)(void*, void*))((void**)*(void**)listener)[2])(listener, constraint);
-                zoneMark(str_1419c09c0);
+                zoneMark(str_Et);
             }
             --listenerIndex;
         } while (listenerIndex >= 0);

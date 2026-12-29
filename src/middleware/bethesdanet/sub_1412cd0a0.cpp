@@ -46,7 +46,7 @@ extern "C" long long* sub_1412cd0a0(long long* a1, long long* a2) {
     Slot s1;
     Slot s2;
     Struct_1412cd0a0_obj* obj = (Struct_1412cd0a0_obj*)g_bnet_ModDetails_dtor_pItem(0x4D0);
-    obj->unk00 = DAT_141ae0ce8;
+    obj->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_ListCategoriesResponse_bnet_HttpResponseInfo_vftable;
     long long callable = a2[1];
     long long* movedPair;
     unsigned char cleanupFlags;
@@ -84,7 +84,7 @@ extern "C" long long* sub_1412cd0a0(long long* a1, long long* a2) {
     obj->unk4C8 = 0;
     obj->unk78 = a2[0xF];
     obj->unk4C0 = a2[0x98];
-    obj->unk00 = DAT_141ae0d08;
+    obj->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_ListCategoriesResponse_bnet_HttpResponseInfo_vftable;
     *a1 = (long long)obj;
     a1[1] = (long long)bnet_DeleteObject_cd390;
     return a1;

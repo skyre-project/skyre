@@ -33,10 +33,10 @@ extern "C" void* sub_140c881f0(void* bodyA, void* bodyB, void* input, void* cont
     result->unk08 = 0xFFFF;
     result->unk0A = 1;
     result->unk10 = contactMgr;
-    result->unk00 = DAT_141a1a808;
+    result->unk00 = hkpMultiSphereTriangleAgent_vftable;
     result->unk28 = -1;
     result->unk30 = -1;
     hkpCollideTriangleUtil_setupClosestPointTriangleCache((char*)*(void**)bodyA + 0x30, &result->unk18);
-    result->unk00 = DAT_141a1a880;
+    result->unk00 = hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAgent_vftable;
     return result;
 }

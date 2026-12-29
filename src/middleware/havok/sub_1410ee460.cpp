@@ -73,7 +73,7 @@ extern "C" void* sub_1410ee460(hkOrientHingedBodyAction* self /* src: GUESS (med
         float f7 = *(float*)&self->unk74;
         float f6 = *(float*)&self->unk70;
         hkpUnaryAction_ctor(result, *(void**)(object->unk00), *(void**)&self->userData);
-        result->unk00 = DAT_141a97598;
+        result->unk00 = hkOrientHingedBodyAction_vftable;
         result->unk70 = f6;
         result->unk74 = f7;
         result->unk7C = 0;

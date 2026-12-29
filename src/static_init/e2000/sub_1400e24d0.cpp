@@ -17,8 +17,8 @@ extern "C" long long DAT_1432725e8;
 extern "C" void* sub_1400e24d0() {
     Opaque_1400e24d0_result* result = (Opaque_1400e24d0_result*)(hkxMaterialShader_getVtable());
     DAT_1432725e0 = result;
-    hkxMaterialShaderTypeInfo = (void*)str_141a15730;
-    DAT_1432725c8 = (void*)str_141a15748;
+    hkxMaterialShaderTypeInfo = (void*)str_hkxMaterialShader;
+    DAT_1432725c8 = (void*)str_hkxMaterialShader_2;
     DAT_1432725d0 = (void*)hkxMaterialShader_finishLoadedObject;
     DAT_1432725d8 = (void*)sub_140c47450;
     DAT_1432725e8 = 0x48;

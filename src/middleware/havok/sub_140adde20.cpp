@@ -15,8 +15,8 @@ extern "C" char* sub_140adde20(hkbComputeDirectionModifier* a1) {
         *(char**)a1 = hkbNode_vftable;
         hkStringPtr_ctor_a77c0((char*)&a1->name);
         a1->id = 0xFFFF;
-        *(char**)a1 = DAT_1419df238;
-        return DAT_1419df238;
+        *(char**)a1 = hkbComputeDirectionModifier_vftable;
+        return hkbComputeDirectionModifier_vftable;
     }
     return 0;
 }

@@ -3,6 +3,7 @@
 #include "types/Struct_140e42450.h"
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140e3b9a0_unk28: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -33,7 +34,7 @@ static_assert(sizeof(Struct_140e3b9a0_fallback) == 0x10, "Struct_140e3b9a0_fallb
 
 extern "C" void GFxTextFormat_dtor(char* self);  // 140d403b0
 extern "C" long long* GFxTextParagraph_StyledTextRun_Set(Struct_140e42450* out, long long a, long long b, long long c, unsigned* d);  // 140e45020
-extern "C" char* DAT_143275AE0;
+extern "C" char* DAT_143275ae0;
 
 extern "C" long long* sub_140e3b9a0(Struct_140e42450* cursor /* src: GUESS (medium) */) {
     long long index = cursor->unk30;  // src: GUESS (medium)
@@ -62,7 +63,7 @@ extern "C" long long* sub_140e3b9a0(Struct_140e42450* cursor /* src: GUESS (medi
         // Last reference dropped: destroy the object, then release it via the global's vtable slot 0x60.
         if (--*(int*)refObj == 0) {
             GFxTextFormat_dtor(refObj);
-            (*(void (**)(char*, char*))(*(char**)DAT_143275AE0 + 0x60))(DAT_143275AE0, refObj);
+            (*(void (**)(char*, char*))(*(char**)GMemory_pGlobalHeap + 0x60))(GMemory_pGlobalHeap, refObj);
         }
     }
     cursor->unk18 = 0;

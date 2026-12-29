@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: AutoRegisterFactory_BSUIMessageData_StaticInit  // src: GUESS (confidence: medium) (builds the "BSUIMessageData" fixed string, registers it with MessageDataFactoryManager singleton, an)
 // sub_1400ef310: AutoRegisterFactory<BSUIMessageData> static init, atexit(sub_1417b5280)
 
@@ -30,12 +31,12 @@ extern "C" int sub_1400ef310() {
     {
         Guard g;
         char** rb = BSFixedString_ctor_b0f90(&g.slot, "BSUIMessageData");
-        DAT_14333b048 = DAT_141a99860;
+        DAT_14333b048 = AutoRegisterFactory_BSTDerivedCreator_BSUIMessageData_IUIMessageData_BSTCreateFactoryManager_BSFixedString_IUI;
         void* v5 = &DAT_14333b048;
         Struct_1400ef310_p* p = (Struct_1400ef310_p*)MessageDataFactoryManager_GetSingleton();
         char v4;
         BSTScatterTable_Insert_8e860((char*)&p->unk08, rb, &v5, &v4);
-        DAT_14333b048 = DAT_141a99880;
+        DAT_14333b048 = AutoRegisterCreator_BSUIMessageData_BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_vftable;
     }
     return crt_atexit(sub_1417b5280);
 }

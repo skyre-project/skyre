@@ -2,6 +2,7 @@
 #include "types/hkpWorld.h"
 #include <windows.h>
 #include "types/hkpTypedBroadPhaseDispatcher.h"
+#include "global_names.h"
 
 namespace {
 // Struct_1410d9f90_r14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -82,16 +83,16 @@ extern "C" char DAT_141a96498[];
 extern "C" void* sub_1410d9f90(Struct_1410d9f90_a1* self, hkpWorld* a2) {
     Struct_1410d9f90_a1* a1 = self;
     hkpContinuousSimulation_ctor(self, a2);
-    a1->unk00 = DAT_141a964b8;
+    a1->unk00 = hkpMultiThreadedSimulation_vftable;
     Struct_1410d9f90_rdi* rdi = (Struct_1410d9f90_rdi*)&a1->unk70;
     rdi->unk08 = 0;
-    rdi->unk00 = DAT_141a96458;
+    rdi->unk00 = hkpMultiThreadedSimulation_MtEntityEntityBroadPhaseListener_vftable;
     Struct_1410d9f90_rsi* rsi = (Struct_1410d9f90_rsi*)&a1->unk80;
     rsi->unk08 = 0;
-    rsi->unk00 = DAT_141a96478;
+    rsi->unk00 = hkpMultiThreadedSimulation_MtPhantomBroadPhaseListener_vftable;
     Struct_1410d9f90_r14* r14 = (Struct_1410d9f90_r14*)&a1->unk90;
     r14->unk08 = 0;
-    r14->unk00 = DAT_141a96498;
+    r14->unk00 = hkpMultiThreadedSimulation_MtBroadPhaseBorderListener_vftable;
     a1->unkA8 = 0;
     a1->unkB0 = 0;
     a1->unkB4 = 0x80000000u;

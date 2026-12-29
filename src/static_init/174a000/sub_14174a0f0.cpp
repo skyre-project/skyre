@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: ConcreteFormFactory::~ConcreteFormFactory  // src: GUESS (confidence: medium) (atexit teardown restores vtables and unregisters form type 0x6d from the factory table)
 // sub_14174a0f0 -- atexit destructor of a static ConcreteFormFactory (DAT_14207e380, registered by the static
 // initialiser sub_14001ccb0): restore the derived factory vtable, unregister form type 0x6d from the factory
@@ -12,12 +13,12 @@ void IFormFactory_UnregisterFormFactory(unsigned char formType);
 
 namespace {
 struct FactoryVptr {
-  ~FactoryVptr() { DAT_14207e380 = vtbl_1417df350; }
+  ~FactoryVptr() { g_ConcreteFormFactory_BGSMusicType_109 = vtbl_1417df350; }
 };
 }
 
 extern "C" void sub_14174a0f0(void) {
-  DAT_14207e380 = vtbl_1418341d0;
+  g_ConcreteFormFactory_BGSMusicType_109 = vtbl_1418341d0;
   FactoryVptr base;
   IFormFactory_UnregisterFormFactory(0x6d);
 }

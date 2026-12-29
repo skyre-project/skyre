@@ -2,6 +2,7 @@
 #include "types/hkpLimitedHingeConstraintData.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "global_names.h"
 
 extern "C" void hkpLimitedHingeConstraintData_Atoms_ctor_64db0(void* p);  // 140b64db0
 extern "C" char DAT_1419f2d88[];
@@ -10,7 +11,7 @@ extern "C" void* sub_140b64410(hkpLimitedHingeConstraintData* a1) {
     hkpLimitedHingeConstraintData* p = a1;
     *(int*)&p->memSizeAndFlags = 0x1ffff;
     *(void**)&p->userData = 0;
-    *(void**)p = DAT_1419f2d88;
+    *(void**)p = hkpLimitedHingeConstraintData_vftable;
     hkpLimitedHingeConstraintData_Atoms_ctor_64db0(&p->atoms);
     __m128 z = _mm_setzero_ps();
     (*(__m128*)&p->atoms.transforms.transformA.rotation.col0.x) = z;

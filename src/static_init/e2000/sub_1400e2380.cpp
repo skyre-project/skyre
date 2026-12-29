@@ -11,7 +11,7 @@ extern "C" char DAT_1420c7df0[];
 extern "C" char str_141a15730[];
 
 extern "C" long long sub_1400e2380() {
-    return hkClass_ctor(DAT_143272570, (const char*)str_141a15730, hkReferencedObjectClass, 0x48,
+    return hkClass_ctor(DAT_143272570, (const char*)str_hkxMaterialShader, hkReferencedObjectClass, 0x48,
                          (void*)0, 0, (void*)DAT_141a13270, 1, (void*)DAT_1420c7df0,
                          6, (void*)0, (void*)0, 0, 1);
 }

@@ -163,8 +163,8 @@ extern "C" void sub_140d84620(Struct_140d84620_fnCall* fn /* src: GUESS (high) *
         ((FreeFn)(*(void***)GMemory_pGlobalHeap)[0x60 / 8])(GMemory_pGlobalHeap, pathNode);
 
     if (progress) {
-        SetIntMember(fn, object, DAT_141a2e808, 0xB, progress->bytesLoaded);
-        SetIntMember(fn, object, DAT_141a2e818, 0xA, progress->bytesTotal);
+        SetIntMember(fn, object, str_bytesLoaded, 0xB, progress->bytesLoaded);
+        SetIntMember(fn, object, str_bytesTotal, 0xA, progress->bytesTotal);
     }
 
     GASValue_SetAsObject(fn->result, object);

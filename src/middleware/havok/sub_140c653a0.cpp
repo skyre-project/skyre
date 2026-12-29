@@ -4,6 +4,7 @@
 #include "types/hkDataClassNative.h"
 #include "types/hkClassMember.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140c653a0_a1_unk18: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140c653a0_a1::unk18; class not known)
@@ -34,7 +35,7 @@ extern "C" char* hkClassMember_getAttribute(char* a, void* b);  // 140ab1130
 extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
 extern "C" void hkClassMemberAccessor_ctor_b0160(char* a, char* b, char* c);  // 140ab0160
 extern "C" int GetDataObjectType(unsigned int a, unsigned int b, unsigned long long c, int d);  // 140c65fb0
-extern "C" char str_1419be4a8[];
+extern "C" char DAT_1419be4a8[];
 extern "C" void* DAT_1420c8b58;
 
 extern "C" int sub_140c653a0(hkDataClassNative* self /* src: GUESS (medium) */, hkClassMember* classMember, Struct_140c653a0_a3* out /* src: GUESS (medium) */) {
@@ -52,7 +53,7 @@ extern "C" int sub_140c653a0(hkDataClassNative* self /* src: GUESS (medium) */, 
             char* defaultAttribute = hkClassMember_getAttribute((char*)classMember, DAT_1420c8b58);
             if (defaultAttribute) {
                 char buf[0x28];
-                hkClassMemberAccessor_ctor_b0160(buf, defaultAttribute, str_1419be4a8);
+                hkClassMemberAccessor_ctor_b0160(buf, defaultAttribute, str_typeName);
                 char* o = (char*)(Struct_140c653a0_a1_unk18*)self->unk18;
                 char* vt = *(char**)o;
                 char* p = hkClassMemberAccessor_asCstring(buf, 0);

@@ -44,7 +44,7 @@ extern "C" void* (*DAT_143356368)(unsigned int);
 
 extern "C" long long* sub_14128c1b0(long long* a1, long long* out /* src: GUESS (medium) */) {
     Struct_14128c1b0_v4* newCallback = (Struct_14128c1b0_v4*)g_bnet_ModDetails_dtor_pItem(0x6d8);
-    newCallback->unk00 = DAT_141addbd8;
+    newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     Pair* pair;
     unsigned char cleanupFlags;
     long long unk08;
@@ -89,7 +89,7 @@ extern "C" long long* sub_14128c1b0(long long* a1, long long* out /* src: GUESS 
     newCallback->unk6D0 = 0;
     newCallback->unk78 = a1[0xF];
     newCallback->unk6C8 = a1[0xD9];
-    newCallback->unk00 = DAT_141addbf8;
+    newCallback->unk00 = bnet_Callback_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     *out = (long long)newCallback;
     out[1] = (long long)bnet_DeleteObject_8ae50;
     return out;

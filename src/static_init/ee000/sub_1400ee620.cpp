@@ -17,8 +17,8 @@ extern "C" long long DAT_1433395b8;
 extern "C" void* sub_1400ee620() {
     Opaque_1400ee620_r* r = (Opaque_1400ee620_r*)(GetGlobal_d24a0());
     DAT_1433395b0 = r;
-    hkbCharacterSkinInfoTypeInfo = (void*)DAT_141a95d48;
-    DAT_143339598 = (void*)DAT_141a95d60;
+    hkbCharacterSkinInfoTypeInfo = (void*)str_hkbCharacterSkinInfo;
+    DAT_143339598 = (void*)str_hkbCharacterSkinInfo_2;
     DAT_1433395a0 = (void*)hkbCharacterSkinInfo_dtor_d0fa0;
     DAT_1433395a8 = (void*)sub_1410d0fc0;
     DAT_1433395b8 = 0x38;

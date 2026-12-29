@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Account::ReadSiteLink  // src: GUESS (confidence: high) (look up "_links" then "vpc_site.href" and tail-call UnescapeJsonText with a2+0x808)
 // sub_141430270: look up "_links" then "vpc_site.href" and tail-call sub_14142d670 with a2+0x808
 
@@ -18,12 +19,12 @@ extern "C" char DAT_141b14cc0[];
 extern "C" int sub_141430270(char* a1, Struct_141430270_a2* linkInfo /* src: GUESS (medium) */) {
     void* v4;
     unsigned long long v5[2];
-    int r = ((int (*)(char*, char*, char*))FindJsonMemberDefault)(a1, DAT_141b14cb8, (char*)&v4);
+    int r = ((int (*)(char*, char*, char*))FindJsonMemberDefault)(a1, str_links, (char*)&v4);
     if (r)
         return r;
     v5[0] = 0;
     v5[1] = 0;
-    r = ((int (*)(void*, void*, unsigned long long*))bnet_JsonNode_ReadStringView)(v4, DAT_141b14cc0, v5);
+    r = ((int (*)(void*, void*, unsigned long long*))bnet_JsonNode_ReadStringView)(v4, str_vpcSiteHref, v5);
     if (r)
         return r;
     return UnescapeJsonText_2d670(v5, &linkInfo->unk808);

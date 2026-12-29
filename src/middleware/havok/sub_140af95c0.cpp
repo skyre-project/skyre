@@ -26,7 +26,7 @@ extern "C" hkbStateMachine* sub_140af95c0(hkbStateMachine* self, int f) {
     *(char**)self = hkbNode_vftable;
     hkStringPtr_ctor_a77c0(&self->name, f);
     self->id = 0xffff;
-    *(char**)self = DAT_1419e37f0;
+    *(char**)self = hkbStateMachine_vftable;
     for (int k = 0; k < 4; ++k) {
         Struct_140af95c0_a* a = &((Struct_140af95c0_a*)(&self->activeTransitions))[k];
         a->unk00 = 0;

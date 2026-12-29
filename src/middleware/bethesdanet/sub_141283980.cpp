@@ -19,7 +19,7 @@ extern "C" long long* sub_141283980(unsigned long long* a1, long long* out /* sr
         CbTmp tA = {0, 0};
         CbTmp tB = {0, 0};
         Struct_14127e600* newCallback = (Struct_14127e600*)g_bnet_ModDetails_dtor_pItem(0x4D0);
-        newCallback->unk00 = DAT_141ad18a8;
+        newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_ListContentResponse_bnet_HttpResponseInfo_vftable;
         void* callable = (void*)a1[1];
         long long unk08;
         long long* movedPair;
@@ -59,7 +59,7 @@ extern "C" long long* sub_141283980(unsigned long long* a1, long long* out /* sr
         newCallback->unk4C8 = 0;
         newCallback->unk78 = a1[0xF];
         newCallback->unk4C0 = a1[0x98];
-        newCallback->unk00 = DAT_141ad18c8;
+        newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_ListContentResponse_bnet_HttpResponseInfo_vftable;
         *out = (long long)newCallback;
         out[1] = (long long)bnet_DeleteObject_7f180;
         return out;

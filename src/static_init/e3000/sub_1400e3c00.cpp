@@ -46,9 +46,9 @@ extern "C" int sub_1400e3c00() {
                 crt_Init_thread_footer(&BSXAudio2Audio_InitSDM_guard);
             }
         }
-        v2 = DAT_1420cc320;
+        v2 = g_AutoRegisterFactory_BSTDerivedCreator_BSNullImplAudio_BSAudio_BSTCreateFactoryManager_BSFixedStringCI_BSAudi;
         BucketHashTable_Insert(BSXAudio2Audio_InitSDM_static_data_2, DAT_143273ac8, &v2, &v1);
-        *(char**)DAT_1420cc320 = DAT_141a20800;
+        *(char**)g_AutoRegisterFactory_BSTDerivedCreator_BSNullImplAudio_BSAudio_BSTCreateFactoryManager_BSFixedStringCI_BSAudi = AutoRegisterCreator_BSNullImplAudio_BSTCreateFactoryManager_BSFixedStringCI_BSAudio_4_vftable;
         return crt_atexit(sub_1417b0e60);
     } catch (...) {
         throw;

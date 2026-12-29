@@ -2,6 +2,7 @@
 // name: hkgpIndexedMesh::growStrip  // src: GUESS (confidence: medium) (the closest library function by code (stage gap, score 0.774))
 // sub_141112100: traces edge chain and appends 16-byte descriptors to ArrData
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141112100_n_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -55,7 +56,7 @@ struct ArrData {
     unsigned int cap;
 };
 
-extern "C" void* off_1420BCE08;
+extern "C" void* DAT_1420bce08;
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
 extern "C" void sub_141112100(void* a1, EdgeRef* cur, ArrData* arr, Struct_141112100_limitObj* limitObj) {
@@ -63,7 +64,7 @@ extern "C" void sub_141112100(void* a1, EdgeRef* cur, ArrData* arr, Struct_14111
     int targetVal = ((Struct_141112100_node*)cur->node)->unk4C;
     arr->size = 0;
     if ((arr->cap & 0x3FFFFFFF) == 0)
-        hkArrayUtil_reserveMore((void***)&off_1420BCE08, arr, 0x10);
+        hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, arr, 0x10);
     EdgeRef* slot = arr->data + arr->size;
     if (slot)
         *slot = *cur;
@@ -90,7 +91,7 @@ extern "C" void sub_141112100(void* a1, EdgeRef* cur, ArrData* arr, Struct_14111
         if (!nextNode || (nextNode->unk50 & 0x10) != 0 || nextNode->unk4C != targetVal)
             break;
         if (arr->size == (int)(arr->cap & 0x3FFFFFFF))
-            hkArrayUtil_reserveMore((void***)&off_1420BCE08, arr, 0x10);
+            hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, arr, 0x10);
         EdgeRef* nextSlot = arr->data + arr->size;
         if (nextSlot)
             *nextSlot = *cur;

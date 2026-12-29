@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_1406488f0_pathList) == 0x20, "Struct_1406488f0_pathL
 extern "C" {
 void* BSGameDataSystemUtility_QInstance();
 void BSString_Format_c9390(void* buf, const char* fmt, void* a, const char* b);
-extern char str_141b58020[];
+extern char DAT_141b58020[];
 }
 
 extern "C" bool sub_1406488f0(Struct_1406488f0_pathList* pathList /* src: GUESS (medium) (path array header: list pointer at +8, count at +0x18) */) {
@@ -58,10 +58,10 @@ extern "C" bool sub_1406488f0(Struct_1406488f0_pathList* pathList /* src: GUESS 
         fmt.ptr = 0;
         fmt.len = 0;
         BSString_Format_c9390(fmt.buf, "%s%s", (char*)BSGameDataSystemUtility_QInstance() + 0x454, *entry);
-        const char* path = str_141b58020;  // src: GUESS (medium) (formatted path or empty string)
+        const char* path = str_Empty_19;  // src: GUESS (medium) (formatted path or empty string)
         if (fmt.ptr) path = fmt.ptr;
         if (FileFinder_Exist(FileFinder_pFinder, path, 0, 1, -1)) {
-            const Struct_14060a920* resolved = (Struct_14060a920*)str_141b58020;  // src: GUESS (medium) (same path as above, re-read)
+            const Struct_14060a920* resolved = (Struct_14060a920*)str_Empty_19;  // src: GUESS (medium) (same path as above, re-read)
             if (fmt.ptr) resolved = (Struct_14060a920*)fmt.ptr;
             status = BSResource_DeleteFile((const char*)resolved);
         }

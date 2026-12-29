@@ -53,7 +53,7 @@ struct Struct_1408f0830_tls {
 static_assert(sizeof(Struct_1408f0830_tls) == 0x2A10, "Struct_1408f0830_tls layout");
 }
 extern "C" int DAT_143255080;
-extern "C" unsigned DAT_14325507C;
+extern "C" unsigned DAT_14325507c;
 extern "C" char DAT_14195c478[];
 extern "C" int DAT_1432559a4;
 extern "C" unsigned DAT_1432559a0;
@@ -351,14 +351,14 @@ unsigned CombatPathT::GetDestinationLocationHash() {
         // Per-thread block selected by the TLS index; the guard is compared against its slot at +0x2a08.
         Struct_1408f0830_tls* tls = (Struct_1408f0830_tls*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
         if (CombatPathT_GetDestinationLocationHash_guard <= tls->unk2A08)
-            return DAT_14325507C;
+            return CombatPathT_GetDestinationLocationHash_static_int;
         ((void (*)(int* initGuard /* src: GUESS (medium) */))crt_Init_thread_header)(&CombatPathT_GetDestinationLocationHash_guard);
         // Another thread already finished the init while we waited on the lock.
         if (CombatPathT_GetDestinationLocationHash_guard != -1)
-            return DAT_14325507C;
-        DAT_14325507C = ((unsigned (*)(const char* str /* src: GUESS (medium) */))BSCRC32_Hash)(str_CombatPathDestinationLocation);
+            return CombatPathT_GetDestinationLocationHash_static_int;
+        CombatPathT_GetDestinationLocationHash_static_int = ((unsigned (*)(const char* str /* src: GUESS (medium) */))BSCRC32_Hash)(str_CombatPathDestinationLocation);
         ((void (*)(int* initGuard /* src: GUESS (medium) */))crt_Init_thread_footer)(&CombatPathT_GetDestinationLocationHash_guard);
-        return DAT_14325507C;
+        return CombatPathT_GetDestinationLocationHash_static_int;
     } catch (...) {
         throw;
     }

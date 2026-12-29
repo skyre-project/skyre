@@ -6,6 +6,7 @@
 #include "types/GASEnvironment.h"
 #include "types/GASFnCall.h"
 #include "types/Struct_140db2240.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140db2240_result: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -38,7 +39,7 @@ extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 
 extern "C" long long sub_140db2240(GASFnCall* fnCall) {
     if (!GASFnCall_CheckThisPtr(fnCall, 8))
-        return ((long long (*)(char*, char*))GASFnCall_ThisPtrError)((char*)fnCall, DAT_14183dd78);
+        return ((long long (*)(char*, char*))GASFnCall_ThisPtrError)((char*)fnCall, str_String);
     char* thisPtr = (char*)fnCall->ThisPtr;
     int sum = 0;
     unsigned v5 = 0xFFFFFFFFu;

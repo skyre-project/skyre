@@ -49,7 +49,7 @@ struct Out {
 
 extern "C" void** sub_141331530(void** a1, Struct_141331530_a2* object /* src: GUESS (low) */) {
     Struct_141331530_v4* newCallback = (Struct_141331530_v4*)g_bnet_ModDetails_dtor_pItem(0x4D0);
-    newCallback->unk00 = DAT_141aef770;
+    newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Catalog_Item_bnet_HttpResponseInfo_vftable;
     newCallback->unk08 = 0;
     newCallback->unk10 = 0;
     char* unk08 = (char*)&object->unk08;
@@ -77,7 +77,7 @@ extern "C" void** sub_141331530(void** a1, Struct_141331530_a2* object /* src: G
     }
     bnet_CallbackParams_ctor_34b20((char*)&newCallback->unk78, (char*)&object->unk78);
     newCallback->unk4C8 = object->unk4C8;
-    newCallback->unk00 = DAT_141aef790;
+    newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Catalog_Item_bnet_HttpResponseInfo_vftable;
     *a1 = newCallback;
     a1[1] = (void*)bnet_DeleteObject_31d70;
     return a1;

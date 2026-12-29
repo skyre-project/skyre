@@ -409,7 +409,7 @@ extern "C" void UI_Button3_SetText(char* self, const char* text);  // 1415f2210
 extern "C" char* UI_Button3_ctor(char* self, void* a2, void* a3, const Rect16* r);  // 1415f2370
 extern "C" char* UI_image_ctor(char* self, void* a2);  // 1415f5e30
 extern "C" void* sub_14160fc70(char* self, void* a2, void* a3, void* a4, V4* a5);
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" char vtbl_141b59ab0[];
 extern "C" char vtbl_141b59b28[];
 extern "C" float DAT_141b5be80;
@@ -1033,7 +1033,7 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
         }
     }
 
-    UI_Button3_SetText((char*)this->unk80, str_141b58020);
+    UI_Button3_SetText((char*)this->unk80, str_Empty_19);
     Struct_1415eb390_btn80_img* btn80_img = (Struct_1415eb390_btn80_img*)new UIImage3(nullptr);  // src: GUESS (medium)
     Struct_1415eb390_tex10_a* tex28_a = (Struct_1415eb390_tex10_a*)find_tex(0x1c);  // src: GUESS (medium)
     btn80_img->unkB0 = tex28_a;
@@ -1081,7 +1081,7 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
         }
     }
 
-    UI_Button3_SetText((char*)this->unk90, str_141b58020);
+    UI_Button3_SetText((char*)this->unk90, str_Empty_19);
     Struct_1415eb390_btn80_img* btn90_img = (Struct_1415eb390_btn80_img*)new UIImage3(nullptr);  // src: GUESS (medium)
     Struct_1415eb390_tex10_a* tex28_b = (Struct_1415eb390_tex10_a*)find_tex(0x1c);  // src: GUESS (medium)
     btn90_img->unkB0 = tex28_b;

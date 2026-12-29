@@ -33,7 +33,7 @@ extern "C" void sub_14060fa80(unsigned state) {
         sub_14060f8d0(kRequestDone);
         return;
     }
-    bethesda::Callback callback(DAT_1418efac8, BNetLogin_OnResult_Thunk);
+    bethesda::Callback callback(std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_void_BSPlatform_BNetResult_unsigned_int, BNetLogin_OnResult_Thunk);
     DAT_1420b5240 = sub_141253100(g_pBSPlatform_BSBethesdaPlatform, &callback);
     if (DAT_1420b5240 == bethesda::kNoOperation)
         sub_14060f8d0(kRequestFailed);

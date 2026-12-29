@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: RegisterMessageBoxDataCreator  // src: GUESS (confidence: medium) (static init builds "MessageBoxData" key, registers creator in factory manager singleton, atexit dtor)
 // sub_1400c1370 (SkyrimSE.exe 1.7.104.0, 130 bytes): compiler-generated static-initializer thunk,
 // AutoRegisterCreator<MessageBoxData, BSTCreateFactoryManager<BSFixedString,IUIMessageData,16>>.
@@ -13,7 +14,7 @@ void* MessageDataFactoryManager_GetSingleton();                                 
 void  BSTScatterTable_Insert_8e860(void* table, void* key, void** creator, void* out) throw(...);   // table register
 int   atexit(void (*)());
 void  dtor_1417abbc0();
-extern const char str_141984608[];
+extern const char DAT_141984608[];
 extern const char vtbl_1419845d0[];                                // factory vftable (installed during register)
 extern const char vtbl_1419845f0[];                                // final creator vftable
 extern const void* DAT_143258ae0;                                   // creator object (vftable slot)
@@ -24,7 +25,7 @@ extern "C" void sub_1400c1370() {
         char key[16];
         void* creator;
         char out[8];
-        void* id = BSFixedString_ctor_b0f90(key, str_141984608);
+        void* id = BSFixedString_ctor_b0f90(key, str_MessageBoxData);
         DAT_143258ae0 = vtbl_1419845d0;
         creator = &DAT_143258ae0;
         try { BSTScatterTable_Insert_8e860((char*)MessageDataFactoryManager_GetSingleton() + 8, id, &creator, out); } catch (...) { throw; }

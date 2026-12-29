@@ -8,6 +8,7 @@
 #include "types/hkaSkeleton.h"
 #include "types/hkpConstraintInstance.h"
 #include "types/hkpRigidBody.h"
+#include "global_names.h"
 
 extern "C" char DAT_141a07ce0[];  // vtable of hkaSkeleton
 extern "C" void hkStringPtr_ctor_a76c0(clib::hkStringPtr* memory);  // 140aa76c0: hkStringPtr::hkStringPtr
@@ -36,7 +37,7 @@ __forceinline void SetSize(clib::hkArrayOf<hkaBone>& bones, int size) {
 
 extern "C" hkaSkeleton* sub_1410c62d0(const clib::hkArrayOf<hkpRigidBody*>* rigidBodies, const clib::hkArrayOf<hkpConstraintInstance*>* constraints) {
     hkaSkeleton* const skeleton = (hkaSkeleton*)havok::AllocateObject<sizeof(hkaSkeleton)>();
-    havok::InitObject(skeleton, DAT_141a07ce0);
+    havok::InitObject(skeleton, hkaSkeleton_vftable);
     hkStringPtr_ctor_a76c0(&skeleton->name);
     havok::InitArray(skeleton->parentIndices);
     havok::InitArray(skeleton->bones);

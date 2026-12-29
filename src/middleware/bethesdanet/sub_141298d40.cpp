@@ -47,7 +47,7 @@ struct Tmp {
 extern "C" long long* sub_141298d40(long long* a1, long long* a2) {
     Tmp t;
     Struct_141298d40_v4* newCallback = (Struct_141298d40_v4*)g_bnet_ModDetails_dtor_pItem(0x4d0);
-    newCallback->unk00 = DAT_141ad4838;
+    newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_ReleaseNote_bnet_HttpResponseInfo_vftable;
     long long callable = a2[1];
     long long* movedPair;
     unsigned char cleanupFlags;
@@ -86,7 +86,7 @@ extern "C" long long* sub_141298d40(long long* a1, long long* a2) {
     newCallback->unk4C8 = 0;
     newCallback->unk78 = a2[0xF];
     newCallback->unk4C0 = a2[0x98];
-    newCallback->unk00 = DAT_141ad4858;
+    newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_ReleaseNote_bnet_HttpResponseInfo_vftable;
     *a1 = (long long)newCallback;
     a1[1] = (long long)bnet_DeleteObject_990d0;
     return a1;

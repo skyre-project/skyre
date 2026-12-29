@@ -17,7 +17,7 @@ extern "C" void* sub_140c80460(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionI
     };
     Rec s;
     s.p = collector;
-    s.vt = DAT_141a19ad8;
+    s.vt = hkpSymmetricAgentFlipCollector_vftable;
     s.f = kFloat_3p40282e38;
     return hkpBvTreeAgent_staticGetClosestPoints(bodyB, bodyA, input, &s);
 }

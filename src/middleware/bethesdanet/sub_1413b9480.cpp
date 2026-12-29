@@ -2,6 +2,7 @@
 // Builds the /v1/device-auth request object: sets up headers, vtables, and the token field.
 #include "types/Struct_14134dc00.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1413b9480_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -21,9 +22,9 @@ struct Q;
 extern "C" char DAT_141b061b8[];
 extern "C" char DAT_141b063d0[];
 extern "C" char DAT_141b06458[];
-extern "C" char DAT_141b0d650[];
-extern "C" char DAT_141af2028[];
-extern "C" char DAT_141af2398[];
+extern "C" char str_141b0d650[];
+extern "C" char str_141af2028[];
+extern "C" char str_141af2398[];
 extern "C" char DAT_141afaa60[];
 
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
@@ -40,7 +41,7 @@ extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 
 extern "C" void* sub_1413b9480(Struct_14134dc00* self, Struct_1413b9480_a2* object /* src: GUESS (low) */, void** a3) {
     try {
-        bnet_Request_ctor_d39a0(self, 4, DAT_141b061b8, 1, 0, 1);
+        bnet_Request_ctor_d39a0(self, 4, str_v1DeviceAuth, 1, 0, 1);
         self->unk00 = DAT_141b063d0;
         JsonWriter_ctor_ffec0(&self->unk21FB8);
         self->unk23028 = a3[0];
@@ -49,18 +50,18 @@ extern "C" void* sub_1413b9480(Struct_14134dc00* self, Struct_1413b9480_a2* obje
         a3[1] = 0;
         self->unk23038 = 0;
         bnet_Request_AddAgentHeader_b9750((char*)self);
-        void* v9 = DAT_141b0d650;
-        bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &v9);
+        void* v9 = wstr_ApplicationJson;
+        bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &v9);
         self->unk00 = DAT_141b06458;
         bnet_Request_AddStandardHeaders(self);
         ((void (*)(void*))sub_1413d4070)(self);
-        bnet_Request_AddHeader_d4050(self, DAT_141af2398);
-        sub_1413d4330((long long)self, DAT_141afaa60);
+        bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
+        sub_1413d4330((long long)self, str_token);
         JsonWriter_BeginObject((char*)&self->unk21FB8);
         void* unk10 = object->unk10;
         if (object->unk20 == unk10)
             unk10 = &object->unk30;
-        JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141afaa60, unk10);
+        JsonWriter_WriteTextMember(&self->unk21FB8, str_token, unk10);
         JsonWriter_EndObject((Q*)&self->unk21FB8);
         return self;
     } catch (...) {

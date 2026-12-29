@@ -16,6 +16,6 @@ extern "C" void** sub_14178cfb0(void) {
   }
   g_StaticInit_VtableHolder_Slot38_ptr = 0;
   Opaque_14178cfb0_vt* vt = (Opaque_14178cfb0_vt*)((void*)ITempEffectFactory_vftable);
-  DAT_1420b2ea8 = vt;
+  g_ConcreteTempEffectFactory_BSTempEffect_7 = vt;
   return (void**)vt;
 }

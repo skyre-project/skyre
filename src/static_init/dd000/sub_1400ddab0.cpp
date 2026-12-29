@@ -15,8 +15,8 @@ extern "C" long long DAT_143267208;
 extern "C" long long sub_1400ddab0(void) {
     long long r = BSTweenerModifier_getVtable();
     DAT_143267200 = r;
-    BSTweenerModifierTypeInfo = (long long)DAT_141a018b8;
-    DAT_1432671e8 = (long long)DAT_141a01af8;
+    BSTweenerModifierTypeInfo = (long long)str_BSTweenerModifier;
+    DAT_1432671e8 = (long long)str_BSTweenerModifier_2;
     DAT_1432671f0 = (long long)BSTweenerModifier_BSTweenerModifier_IfNotNull;
     DAT_1432671f8 = (long long)sub_140bb0100;
     DAT_143267208 = 0xd0;

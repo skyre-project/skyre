@@ -62,7 +62,7 @@ extern "C" uint64_t sub_140b6c3f0(hkpWorld* self) {
             Struct_140b6c3f0_Value* Value = (Struct_140b6c3f0_Value*)TlsGetValue(hkMonitorStream_m_instance);
             Struct_140b6c3f0_v5* v5 = (Struct_140b6c3f0_v5*)Value->unk08;
             if ((uint64_t)v5 < Value->unk18) {
-                v5->unk00 = DAT_1419f57d8;
+                v5->unk00 = str_TtworldDelCb;
                 uint64_t t = __rdtsc();
                 v5->unk08 = t;
                 Value->unk08 = (uint64_t)&v5->unk10;

@@ -25,7 +25,7 @@ extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" void sub_141292e50(char* self);
 
 extern "C" void sub_141293e60(Struct_141293e60_self* self) {
-    self->unk00 = DAT_141ad3dd0;
+    self->unk00 = BSPlatform_BSBNETFile_marketplaceDownload_vftable;
     FreeBlockAndNull((void**)&self->unkA0);
     FreeBlockAndNull((void**)&self->unk90);
     FreeBlockAndNull((void**)&self->unk80);

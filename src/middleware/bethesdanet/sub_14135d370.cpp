@@ -27,8 +27,8 @@ extern "C" char DAT_141836cb0[];
 extern "C" char DAT_141836cb8[];
 extern "C" char DAT_141af5c30[];
 extern "C" char DAT_141af5cb8[];
-extern "C" char DAT_141b0d650[];
-extern "C" char DAT_141af2028[];
+extern "C" char str_141b0d650[];
+extern "C" char str_141af2028[];
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
@@ -45,12 +45,12 @@ extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a8
 
 extern "C" char* sub_14135d370(Struct_14134b2f0* self, unsigned long long* a2, unsigned char* a3, unsigned long long* a4) {
     unsigned long long v21[506];
-    Struct_14135d370_v8* urlText = (Struct_14135d370_v8*)bnet_Construct_bnet_Url_AppendSearchParams_d2010(v21, DAT_141af5a30);
+    Struct_14135d370_v8* urlText = (Struct_14135d370_v8*)bnet_Construct_bnet_Url_AppendSearchParams_d2010(v21, str_ugcmodsV2CollectionMe);
     if (a3[0x359]) {
         const char* v9 = str_false;
         if (a3[0x358])
             v9 = str_true;
-        bnet_Url_AppendParameter(v21, DAT_141af40f8, (void*)v9);
+        bnet_Url_AppendParameter(v21, str_draft, (void*)v9);
     }
     void* unk20 = (void*)((unsigned long long*)urlText)[0];
     if (((unsigned long long*)urlText)[2] == ((unsigned long long*)urlText)[0])
@@ -64,8 +64,8 @@ extern "C" char* sub_14135d370(Struct_14134b2f0* self, unsigned long long* a2, u
     a4[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_5d7f0(self);
-    void* v16 = DAT_141b0d650;
-    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &v16);
+    void* v16 = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &v16);
     if (v21[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)v21[0]);

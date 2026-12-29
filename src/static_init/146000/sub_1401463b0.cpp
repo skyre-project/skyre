@@ -8,7 +8,7 @@ extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e
 
 extern "C" void** sub_1401463b0(ConcreteFormFactory* self) {
     try {
-        *((void**)self) = (void*)DAT_1417df2c8;
+        *((void**)self) = (void*)ConcreteFormFactory_AlchemyItem_46_vftable;
         IFormFactory_UnregisterFormFactory(0x2e);
         *((void**)self) = (void*)IFormFactory_vftable;
         return (void**)IFormFactory_vftable;

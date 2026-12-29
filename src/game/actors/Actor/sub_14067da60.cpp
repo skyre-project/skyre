@@ -69,7 +69,7 @@ extern "C" void BSAutoLock_BSSpinLock_ctor(void* outLock, char* src);  // 140199
 extern "C" long long* BShkbAnimationGraph_GetClassID(char* p);  // 140bd2ff0
 extern "C" void sub_140bdfc80(char* dst, void* xform);
 extern "C" unsigned DAT_1421a4280[];
-extern "C" long long qword_14326fb50;
+extern "C" long long DAT_14326fb50;
 
 namespace {
 struct TagScope {
@@ -188,7 +188,7 @@ extern "C" unsigned char sub_14067da60(Actor* self) {
                 if (owner->unk40 >= 0)
                     childList = (char*)owner->unk48;
                 Opaque_14067da60_child* child = (Opaque_14067da60_child*)((char**)childList)[i];  // src: GUESS (medium)
-                if (child && *BShkbAnimationGraph_GetClassID((char*)child) == qword_14326fb50) {
+                if (child && *BShkbAnimationGraph_GetClassID((char*)child) == BShkbAnimationGraph_GraphTypeName) {
                     sub_140bdfc80(((char**)childList)[i] + 0xC0, &xform);
                     anyWritten = 1;
                 }

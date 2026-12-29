@@ -21,7 +21,7 @@ struct Tmp140c82f40 {
 extern "C" void* sub_140c82f40(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdPointCollector* collector) {
     Tmp140c82f40 t;
     t.p = collector;
-    t.vt = DAT_141a19ad8;
+    t.vt = hkpSymmetricAgentFlipCollector_vftable;
     t.f = kFloat_3p40282e38;
     return sub_140c81ff0(bodyB, bodyA, input, &t);
 }

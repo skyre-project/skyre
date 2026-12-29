@@ -3,12 +3,13 @@
 // the type byte +0x10 = 4. Returns this.
 #include "types/hkpMountedBallGun.h"
 #include "types/hkpBallGun.h"
+#include "global_names.h"
 extern "C" char DAT_1419fb358[];
 extern "C" hkpBallGun* hkpBallGun_ctor_a7030(hkpBallGun* self, int f);  // 140ba7030
 
 extern "C" hkpMountedBallGun* sub_140ba8360(hkpMountedBallGun* self, int f) {
     hkpBallGun_ctor_a7030(self, f);
-    *(char**)self = DAT_1419fb358;
+    *(char**)self = hkpMountedBallGun_vftable;
     if (f) self->type = 4;
     return self;
 }

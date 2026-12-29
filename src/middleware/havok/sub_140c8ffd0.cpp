@@ -19,7 +19,7 @@ struct Blk140c8ffd0 {
 extern "C" void* sub_140c8ffd0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdPointCollector* collector) {
     Blk140c8ffd0 b;
     b.p = collector;
-    b.vt = DAT_141a19ad8;
+    b.vt = hkpSymmetricAgentFlipCollector_vftable;
     b.f = kFloat_3p40282e38;
     return hkpMultiSphereAgent_staticGetClosestPoints(bodyB, bodyA, input, &b);
 }

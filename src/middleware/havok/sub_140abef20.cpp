@@ -31,6 +31,6 @@ extern "C" void** sub_140abef20(hkMemoryTracker* a1) {
     hkFreeList_freeAllMemory(((Struct_140abef20_a1*)a1)->unk30);
     hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)((Struct_140abef20_a1*)a1)->unk20, (Alloc140aa66b0*)hkDefaultMemoryTrackerAllocator_s_allocator);
     hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)((Struct_140abef20_a1*)a1)->unk10, (Alloc140aa66b0*)hkDefaultMemoryTrackerAllocator_s_allocator);
-    *(void**)a1 = DAT_1419c0310;
-    return (void**)DAT_1419c0310;
+    *(void**)a1 = hkMemoryTracker_vftable;
+    return (void**)hkMemoryTracker_vftable;
 }

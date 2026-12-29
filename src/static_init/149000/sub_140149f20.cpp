@@ -42,10 +42,10 @@ struct BaseGuard {
 extern "C" void sub_140149f20(EffectSetting* self) {
     BaseGuard g{((void**)self)};
     Struct_140149f20_v2* v2;
-    ((void**)self)[0] = (void*)DAT_1417e1468;
-    ((void**)self)[4] = (void*)DAT_1417e1648;
-    ((void**)self)[6] = (void*)DAT_1417e1680;
-    ((void**)self)[8] = (void*)DAT_1417e16b0;
+    ((void**)self)[0] = (void*)EffectSetting_vftable;
+    ((void**)self)[4] = (void*)EffectSetting_vftable_20;
+    ((void**)self)[6] = (void*)EffectSetting_vftable_30;
+    ((void**)self)[8] = (void*)EffectSetting_vftable_40;
     v2 = (Struct_140149f20_v2*)((void**)self + 0x2D);
     if (((void**)self)[0x2D]) {
         BSTArrayHeapAllocator_Deallocate((void**)v2);

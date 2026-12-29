@@ -51,7 +51,7 @@ extern "C" void* vtbl_1417f63c0[];
 extern "C" int DAT_141908e38;
 extern "C" unsigned int DAT_141a41400;
 extern "C" unsigned int DAT_141a41404;
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" PlayerCharacter* DAT_143230778;
 // class: PlayerCharacter (te: singleton (methods retail calls on it + heap scan))
 namespace {
@@ -68,7 +68,7 @@ struct SaveHeader {
     char pad70[0x8];  // ctor sub_140614490 writes to +0x74 (retail object 0x78, room 0x80)
 
     __forceinline SaveHeader() {
-        sub_140614490((char*)this, str_141b58020, 0);
+        sub_140614490((char*)this, str_Empty_19, 0);
     }
     __forceinline ~SaveHeader() {
         BGSSaveLoadManager_DestroyMembers((char*)this);

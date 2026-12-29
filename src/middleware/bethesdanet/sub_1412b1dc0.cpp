@@ -1,6 +1,7 @@
 // name: BSPlatform::ReportInternalError  // src: GUESS (confidence: medium) (select BDK internal-error message by code and report it via bnet::DebugPrint_Stripped)
 // sub_1412b1dc0: select BDK internal-error message by code and report it via sub_1412b1d30.
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1412b1dc0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -19,7 +20,7 @@ extern "C" void* BNetErrorCodeToString(void* p);  // 141326980
 extern "C" void* BSPlatform_GetErrorName(unsigned int v);  // 1412b4f70
 extern "C" void bnet_DebugPrint_Stripped(void* fmt, const char* s, void* ctx, void* r9, void* stk);  // 1412b1d30
 extern "C" char DAT_141ad8de8[];
-extern "C" char DAT_141909270[];
+extern "C" char str_141909270[];
 extern "C" char DAT_141ad8d08[];
 extern "C" char DAT_141ad8d18[];
 extern "C" char DAT_141ad8d28[];
@@ -32,16 +33,16 @@ extern "C" void sub_1412b1dc0(Struct_1412b1dc0_a1* a1) {
     const char* s;
     unsigned int v2 = BSPlatform_GetBNetResultFromError(a1->unk08);
     switch (a1->unk00) {
-    case 0: s = DAT_141909270; break;
-    case 1: s = DAT_141ad8d08; break;
-    case 2: s = DAT_141ad8d18; break;
-    case 3: s = DAT_141ad8d28; break;
-    case 4: s = DAT_141ad8d40; break;
-    case 5: s = DAT_141ad8d50; break;
-    case 6: s = DAT_141ad8d58; break;
-    default: s = DAT_141ad26f8; break;
+    case 0: s = str_Unknown_copy3; break;
+    case 1: s = str_Initialization; break;
+    case 2: s = str_Configuration; break;
+    case 3: s = str_ThreadManagement; break;
+    case 4: s = str_SessionRefresh; break;
+    case 5: s = str_Runtime; break;
+    case 6: s = str_Telemetry; break;
+    default: s = str_null_4; break;
     }
     void* r = BNetErrorCodeToString(a1->unk08);
     void* r9 = BSPlatform_GetErrorName(v2);
-    bnet_DebugPrint_Stripped(DAT_141ad8de8, s, &a1->unk20, r9, r);
+    bnet_DebugPrint_Stripped(str_BDKInternalErrorResult, s, &a1->unk20, r9, r);
 }

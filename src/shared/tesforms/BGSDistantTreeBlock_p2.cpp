@@ -65,8 +65,8 @@ struct TagScope {
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" uint16_t ConvertFloatToHalfFloat(float v);  // 140fde800
 extern "C" void BGSDistantTreeBlock_AddTree(BGSDistantTreeBlock* self, uint32_t key, void* pack);  // 14050acd0
-extern "C" float flt_1418215D4;
-extern "C" float flt_141B5BE28;
+extern "C" float DAT_1418215d4;
+extern "C" float DAT_141b5be28;
 namespace {
 struct TagScope_14050b670 {
     unsigned old;
@@ -205,8 +205,8 @@ void BGSDistantTreeBlock::Read(Opaque_14050b670_stream__p* stream__p) {
             BGSTerrainNode* cell = this->node;  // src: GUESS (medium)
             int16_t cx = cell->baseCellX;  // src: GUESS (medium)
             int16_t cy = cell->baseCellY;  // src: GUESS (medium)
-            float dy = (float)cy * flt_1418215D4;  // src: GUESS (medium)
-            float dx = (float)cx * flt_1418215D4;  // src: GUESS (medium)
+            float dy = (float)cy * CELL_WIDTH_FLOAT;  // src: GUESS (medium)
+            float dx = (float)cx * CELL_WIDTH_FLOAT;  // src: GUESS (medium)
 
             raw.x -= dx;
             raw.y -= dy;
@@ -216,7 +216,7 @@ void BGSDistantTreeBlock::Read(Opaque_14050b670_stream__p* stream__p) {
             pack.hy = ConvertFloatToHalfFloat(raw.y);
             pack.hz = ConvertFloatToHalfFloat(raw.z);
             pack.hf4 = ConvertFloatToHalfFloat(raw.f4);
-            pack.hconst = ConvertFloatToHalfFloat(flt_141B5BE28);
+            pack.hconst = ConvertFloatToHalfFloat(kFloat_1_copy10);
             pack.hf3 = ConvertFloatToHalfFloat(raw.f3);
             pack.color = raw.color & 0xFFFFFF;
             pack.flags = (pack.flags & 0xF8) | (raw.flags & 1);

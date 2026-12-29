@@ -74,7 +74,7 @@ extern "C" unsigned long long sub_1410a2190(__m128i* self, Opaque_1410a2190_a2* 
     Struct_1410a2190_Value* Value = (Struct_1410a2190_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410a2190_v7* unk08 = (Struct_1410a2190_v7*)Value->unk08;
     if ((char*)unk08 < (char*)Value->unk18) {
-        unk08->unk00 = DAT_141a8b040;
+        unk08->unk00 = str_TtConstraintProjector;
         unsigned long long timeStamp = __rdtsc();
         unk08->unk08 = timeStamp;
         Value->unk08 = (unsigned long long)&unk08->unk10;

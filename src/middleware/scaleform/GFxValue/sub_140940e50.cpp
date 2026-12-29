@@ -3,6 +3,7 @@
 // sub_140940e50: conditional "soulLVL"-key lookup on (a1 actor, a2 record) with optional cleanup calls.
 #include "types/Struct_140228b40.h"
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140940e50_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -53,7 +54,7 @@ extern "C" long long sub_140940e50(Struct_140228b40* a1, Struct_140940e50_a2* mo
             s.v6 = 0;
             s.v7 = 4;
             s.v8 = t;
-            GFxValue_ObjectInterface_SetMember((void**)movieObject->unk00, movieObject->unk10, DAT_141977be8, &s,
+            GFxValue_ObjectInterface_SetMember((void**)movieObject->unk00, movieObject->unk10, str_soulLVL, &s,
                                                (movieObject->unk08 & 0x8f) == 8);
             result = (Struct_140940e50_result*)(s.v7 >> 6);
             if (s.v7 & 0x40)

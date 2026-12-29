@@ -98,7 +98,7 @@ struct Pt {
     float x, y, z;
 };
 }
-extern "C" float dword_141B5BF44;
+extern "C" float DAT_141b5bf44;
 
 // sub_1411ebd20  name: BSNavmeshBounds::BSNavmeshBounds  // src: FO4_PDB (BSNavmeshBounds::BSNavmeshBounds, Diaphora best match (Local affinity, ratio 1.000), agrees with candidate rank 1)
 // sub_1411ebd20: initializes a bounding box / node structure with +/-FLT_MAX bounds and zeroed trailing fields.
@@ -491,7 +491,7 @@ bool BSNavmeshBounds::IsPointInBounds(void* point__p) {
         return false;
     if (point->y < bounds->boundingBoxMin.y || point->y > bounds->boundingBoxMax.y)
         return false;
-    float tolerance = dword_141B5BF44;  // src: GUESS (medium)
+    float tolerance = kFloat_180;  // src: GUESS (medium)
     if (point->z < bounds->boundingBoxMin.z - tolerance || point->z > bounds->boundingBoxMax.z + tolerance)
         return false;
     if (*(const Pt* const*)&bounds->vertices == nullptr)

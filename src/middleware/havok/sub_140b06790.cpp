@@ -29,7 +29,7 @@ extern "C" void* sub_140b06790(hkbCombineTransformsModifier* self, Struct_140b06
     hkbNode_ctor((void**)self, (char*)mod);
     (*(void**)self) = hkbModifier_vftable;
     *(unsigned char*)&self->enable = mod->unk48;
-    (*(void**)self) = DAT_1419df0a8;
+    (*(void**)self) = hkbCombineTransformsModifier_vftable;
     (*(__m128*)(unsigned char*)&self->translationOut) = *(const __m128*)&mod->unk50;
     (*(__m128*)(unsigned char*)&self->rotationOut) = *(const __m128*)&mod->unk60;
     (*(__m128*)(unsigned char*)&self->leftTranslation) = *(const __m128*)&mod->unk70;

@@ -31,7 +31,7 @@ extern "C" long long* bnet_std_Functional_assign_82620(long long* a1, long long*
 
 extern "C" void** sub_1412847d0(Struct_14127e770* self /* src: GUESS (medium) */, void** a2) {
     Struct_1412847d0* newCallback = (Struct_1412847d0*)g_bnet_ModDetails_dtor_pItem(0x4d0);
-    newCallback->unk00 = DAT_141ad18a8;
+    newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_ListContentResponse_bnet_HttpResponseInfo_vftable;
     newCallback->unk08 = 0;
     newCallback->unk10 = 0;
     char* unk08 = (char*)&self->unk08;
@@ -57,7 +57,7 @@ extern "C" void** sub_1412847d0(Struct_14127e770* self /* src: GUESS (medium) */
     }
     bnet_CallbackParams_ctor_81040((char*)&newCallback->unk78, (char*)&self->unk78);
     newCallback->unk4C8 = self->unk4C8;
-    newCallback->unk00 = DAT_141ad18c8;
+    newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_ListContentResponse_bnet_HttpResponseInfo_vftable;
     a2[0] = newCallback;
     a2[1] = (void*)bnet_DeleteObject_7f180;
     return a2;

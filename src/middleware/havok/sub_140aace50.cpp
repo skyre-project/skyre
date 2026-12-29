@@ -9,7 +9,7 @@ extern "C" char DAT_141820b98[];
 extern "C" __declspec(dllimport) int fclose(void*);
 
 extern "C" void** sub_140aace50(void** self) {
-    *self = DAT_1419befd0;
+    *self = hkStdioStreamReader_vftable;
     void* f = self[3];
     if (f)
         fclose(f);

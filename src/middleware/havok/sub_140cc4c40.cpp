@@ -88,7 +88,7 @@ extern "C" unsigned int sub_140cc4c40(long long shapeA /* src: GUESS (medium) */
     Value = (Struct_140cc4c40_Value*)TlsGetValue(hkMonitorStream_m_instance);
     unk08 = (Struct_140cc4c40_v14*)Value->unk08;
     if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = DAT_141a1ef70;
+        unk08->unk00 = str_TtPenetration;
         timeStamp = __rdtsc();
         unk08->unk08 = timeStamp;
         Value->unk08 = (unsigned long long)&unk08->unk10;

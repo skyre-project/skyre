@@ -8,5 +8,5 @@ extern "C" char DAT_1419fc950[];
 extern "C" char str_141a00a98[];
 extern "C" long long hkClass_ctor(void*, const char*, void*, unsigned int, void*, unsigned int, void*, unsigned int, void*, unsigned int, void*, void*, unsigned int, unsigned int);  // 140ab1660
 extern "C" long long sub_1400dcc60() {
-    return hkClass_ctor((void*)DAT_143266b20, (const char*)str_141a00a98, (void*)hkbModifierClass, 0x60, (void*)0, 0, (void*)0, 0, (void*)DAT_1419fc950, 1, (void*)0, (void*)0, 0, 1);
+    return hkClass_ctor((void*)DAT_143266b20, (const char*)str_BSEventOnDeactivateModifier, (void*)hkbModifierClass, 0x60, (void*)0, 0, (void*)0, 0, (void*)DAT_1419fc950, 1, (void*)0, (void*)0, 0, 1);
 }

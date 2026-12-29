@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: Setting_fDOFMaxDepthParticipation_Display_Init  // src: EXE (the SettingT<INISettingCollection> at 1420d8a40 is the setting "fDOFMaxDepthParticipation:Display")
 // Static-init thunk: sets TLS tag 0x66, calls getter + vfunc[1] on DAT_1420d8a40, restores tag, atexit(dtor_1417c4840).
 extern "C" void* SettingT_INISettingCollection_InitCollection(void);  // 14019d780
@@ -26,7 +27,7 @@ extern "C" int sub_140105630() throw(...) {
     {
         TagScope t(0x66);
         v3 = SettingT_INISettingCollection_InitCollection();
-        (*(void (**)(void*, void*))(*(char**)v3 + 8))(v3, DAT_1420d8a40);
+        (*(void (**)(void*, void*))(*(char**)v3 + 8))(v3, fDOFMaxDepthParticipation_Display_Setting);
     }
     return crt_atexit(dtor_1417c4840);
 }

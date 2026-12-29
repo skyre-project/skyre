@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Builds the "/login/anonymous" request object (account_id, language fields) and releases a2[1] refcount.
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141434fd0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -29,15 +30,15 @@ extern "C" void bnet_GetLanguageTag_Thunk();  // 14128f360
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 
 extern "C" void* sub_141434fd0(Struct_141434fd0_a1* self, long long* a2, long long a3, long long a4) {
-    SessionTokenRequest_ctor(self, DAT_141b15ff8, 0, (void**)a4, 0x10);
+    SessionTokenRequest_ctor(self, str_loginAnonymous, 0, (void**)a4, 0x10);
     self->unk00 = DAT_141b16038;
     unsigned long long key = sub_141305380(a2[0]);
     sub_1413d70e0((char*)self, key);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
-    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141b08158, (void*)a3);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_accountId, (void*)a3);
     unsigned int baseLanguage = bnet_User_GetBaseLanguage_Locked(a2[0]);
     void* languageName = ((void* (*)(unsigned int))bnet_GetLanguageTag_Thunk)(baseLanguage);
-    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141a398c0, languageName);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_language, languageName);
     JsonWriter_EndObject((Q*)&self->unk21FB8);
     volatile long* controlBlock = (volatile long*)a2[1];
     if (controlBlock) {

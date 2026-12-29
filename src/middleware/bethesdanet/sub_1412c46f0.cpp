@@ -78,11 +78,11 @@ extern "C" long long sub_1412c46f0(Struct_1412c46f0_a1* self /* src: GUESS (medi
 
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08)) {
         bnet_Mods_BaseUpdatePreferenceInfo_ctor(preferenceInfo);
-        preferenceInfo[0] = (unsigned long long)DAT_141adfc10;
+        preferenceInfo[0] = (unsigned long long)bnet_Mods_UpdateContentPreferenceInfo_vftable;
         contentId = nullptr;
         contentId = BSPlatform_ContentId_GetText(object);
         preferenceInfo[3] = 6;
-        callbackStorage[0] = (unsigned long long)DAT_141ae02a0;
+        callbackStorage[0] = (unsigned long long)bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_std_void_t_bn_17;
         callbackPtr = callbackStorage;
         function = (long long (*)())DestroyObject_cbae0;
         callbackStorage[12] = 0xFFFFFFFFFFFFFFFFULL;
@@ -94,7 +94,7 @@ extern "C" long long sub_1412c46f0(Struct_1412c46f0_a1* self /* src: GUESS (medi
         blob[0x230] = 0;
         ((Struct_1412c46f0_blob*)blob)->unk430 = 0;
         blob[0x438] = 0;
-        callbackVtable = (void**)DAT_141ad4928;
+        callbackVtable = (void**)bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
         unsigned long long* globalContext = (unsigned long long*)((char* (*)())sub_1412b71c0)();
         bnet_Mods_StartUpdateContentPreference(v15, *globalContext, preferenceInfo, &callbackVtable);
         if (function)

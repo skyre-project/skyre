@@ -47,10 +47,10 @@ extern "C" void** sub_140b9cb80(Struct_140b9cb80_a1* self) {
     int cap;
     void* tmp;
 
-    self->unk00 = DAT_1419fae40;
+    self->unk00 = hkpCharacterProxy_vftable;
     index = 0;
-    self->unk10 = DAT_1419fae70;
-    self->unk18 = DAT_1419faea8;
+    self->unk10 = hkpCharacterProxy_vftable_10;
+    self->unk18 = hkpCharacterProxy_vftable_18;
     if (self_->bodies.size > 0) {
         long long bodyOffset = 0;
         do {

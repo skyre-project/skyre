@@ -4,7 +4,7 @@
 extern "C" long long BSLookAtModifier_getVtable(void);  // 140bb03b0
 extern "C" void BSLookAtModifier_BSLookAtModifier_IfNotNull(char* a);  // 140baffb0
 extern "C" void sub_140baffc0(char* a);
-extern "C" char str_141a02c20[];
+extern "C" char DAT_141a02c20[];
 extern "C" char str_141a02d80[];
 extern "C" void* DAT_143266e80;
 extern "C" void* DAT_143266e88;
@@ -17,8 +17,8 @@ extern "C" long long sub_1400dd430(void) {
     long long result;
     result = BSLookAtModifier_getVtable();
     DAT_143266ea0 = result;
-    BSLookAtModifierTypeInfo = (void*)str_141a02c20;
-    DAT_143266e88 = (void*)str_141a02d80;
+    BSLookAtModifierTypeInfo = (void*)str_BSLookAtModifier;
+    DAT_143266e88 = (void*)str_BSLookAtModifier_2;
     DAT_143266e90 = (void*)BSLookAtModifier_BSLookAtModifier_IfNotNull;
     DAT_143266e98 = (void*)sub_140baffc0;
     DAT_143266ea8 = 0xE0;

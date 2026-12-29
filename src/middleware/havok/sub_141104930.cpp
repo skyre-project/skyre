@@ -1,6 +1,7 @@
 // name: hkbServerDebugDisplay_SendRaiseGlobalEvent  // src: GUESS (confidence: medium) (builds an hkbRaiseEventCommand marked as global and sends it)
 // sub_141104930: builds an hkbRaiseEventCommand on stack, forwards to sub_141123fe0(this+0x10, &evt)
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141104930_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -23,7 +24,7 @@ struct RaiseEvt {
 }
 extern "C" void sub_141104930(Struct_141104930_a1* display /* src: GUESS (medium) */, int* eventId /* src: GUESS (medium) */) {
     RaiseEvt e;
-    e.vp = DAT_141a958d0;
+    e.vp = hkbRaiseEventCommand_vftable;
     e.tag = 0x1ffff;
     e.z = 0;
     e.v = *eventId;

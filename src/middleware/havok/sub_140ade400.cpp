@@ -17,8 +17,8 @@ extern "C" void* sub_140ade400(hkbEventDrivenModifier* a1) {
         hkStringPtr_ctor_a77c0((char*)&a1->name);
         a1->userData |= 1ULL;
         a1->id = 0xFFFF;
-        *(void**)a1 = DAT_1419e0040;
-        return DAT_1419e0040;
+        *(void**)a1 = hkbEventDrivenModifier_vftable;
+        return hkbEventDrivenModifier_vftable;
     }
     return 0;
 }

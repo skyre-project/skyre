@@ -48,11 +48,11 @@ extern "C" char sub_1409a56a0(char* outText /* src: GUESS (medium) */, void** na
     if (nameString == TESTrackedEvents_strFavoriteWeapon || nameString == TESTrackedEvents_strFavoriteSpell || nameString == TESTrackedEvents_strFavoriteShout) {
         void* mostFrequentValue = 0;
         if (nameString == TESTrackedEvents_strFavoriteWeapon)
-            mostFrequentValue = JournalStats_GetMostFrequentForm(DAT_1420bc698);
+            mostFrequentValue = JournalStats_GetMostFrequentForm(g_FavoriteItemHandler_TESObjectWEAP_WeaponAttack_Event);
         else if (nameString == TESTrackedEvents_strFavoriteSpell)
-            mostFrequentValue = JournalStats_GetMostFrequentItem(DAT_1420bc6b8);
+            mostFrequentValue = JournalStats_GetMostFrequentItem(g_FavoriteItemHandler_MagicItem_SpellAttack_Event);
         else
-            mostFrequentValue = FindMostFrequentValue(DAT_1420bc6d8);
+            mostFrequentValue = FindMostFrequentValue(g_FavoriteItemHandler_TESShout_ShoutAttack_Event);
         char* s = (char*)TESForm_GetFullName(mostFrequentValue);
         if (s && *s)
             emit(outText, s);
@@ -63,7 +63,7 @@ extern "C" char sub_1409a56a0(char* outText /* src: GUESS (medium) */, void** na
     }
     if (nameString != TESTrackedEvents_strFavoriteSchool)
         return r;
-    unsigned int id = GetMostCommonPackageType(DAT_1420bc6b8);
+    unsigned int id = GetMostCommonPackageType(g_FavoriteItemHandler_MagicItem_SpellAttack_Event);
     char* s = ActorValueList_GetActorValueName(id);
     if (s && *s)
         emit(outText, s);

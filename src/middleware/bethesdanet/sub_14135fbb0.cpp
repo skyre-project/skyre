@@ -51,8 +51,8 @@ extern "C" char DAT_141af62e8[];
 extern "C" char DAT_141aed590[];
 extern "C" char DAT_141af6680[];
 extern "C" char DAT_141af6508[];
-extern "C" char DAT_141af2028[];
-extern "C" char DAT_141b0d650[];
+extern "C" char str_141af2028[];
+extern "C" char str_141b0d650[];
 extern "C" char DAT_141af6590[];
 extern "C" char DAT_141af6618[];
 extern "C" void* DAT_143356368;
@@ -75,11 +75,11 @@ extern "C" char* sub_14135fbb0(Struct_14134dc00* self, Struct_14135fbb0_a2* obje
     void* destination[506];
     v12[1] = (void*)0xFFFFFFFFFFFFFFFEULL;
     v12[2] = self;
-    Struct_14135fbb0_v6* url = (Struct_14135fbb0_v6*)((char* (*)(void*, const char*))bnet_Url_ctor)(destination, DAT_141af62e8);
-    bnet_Url_AppendParameter(destination, DAT_141aed590, object->unk00);
+    Struct_14135fbb0_v6* url = (Struct_14135fbb0_v6*)((char* (*)(void*, const char*))bnet_Url_ctor)(destination, str_ugcmodsV2Categories);
+    bnet_Url_AppendParameter(destination, str_product, object->unk00);
     if (((char*)object)[0x10]) {
         unsigned long long platformName = GetPlatformName_d2850(object->unk08);
-        bnet_Url_AppendParameter(destination, DAT_141af6680, (void*)platformName);
+        bnet_Url_AppendParameter(destination, str_countsPlatform, (void*)platformName);
     }
     void* unk00 = url->unk00;
     if (url->unk10 == url->unk00)
@@ -93,8 +93,8 @@ extern "C" char* sub_14135fbb0(Struct_14134dc00* self, Struct_14135fbb0_a2* obje
     a3->unk08 = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_5ff40((char*)self);
-    v12[0] = DAT_141b0d650;
-    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, v12);
+    v12[0] = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, v12);
     if (destination[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(destination[0]);
@@ -108,8 +108,8 @@ extern "C" char* sub_14135fbb0(Struct_14134dc00* self, Struct_14135fbb0_a2* obje
         if (rbx->unk2B8 == 0) {
             rbx->unk2B8 = 0;
             rbx->unk2C0 = 0;
-            unsigned long long n = bnet_StringLength(DAT_141af6618);
-            FixedString_Append_8baf0((char*)&rbx->unk2B0, DAT_141af6618, n);
+            unsigned long long n = bnet_StringLength(str_InvalidProduct);
+            FixedString_Append_8baf0((char*)&rbx->unk2B0, str_InvalidProduct, n);
         }
     }
     return (char*)self;

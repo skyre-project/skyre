@@ -18,7 +18,7 @@ extern "C" hkbTimerModifier* sub_140b18e80(hkbTimerModifier* a1) {
     a1->id = 0xFFFF;
     a1->cloneState = 0;
     a1->enable = 1;
-    *(void**)a1 = DAT_1419e1ef0;
+    *(void**)a1 = hkbTimerModifier_vftable;
     *(unsigned int*)&a1->alarmTimeSeconds = 0;
     a1->alarmEvent.id = 0xFFFFFFFFu;
     a1->alarmEvent.payload = 0;

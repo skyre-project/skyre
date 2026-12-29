@@ -273,7 +273,7 @@ extern "C" char DAT_141969110[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void CombatPathBuilderOpen_ctor(void* self, void* refs, void* a2);  // 1408e1620
 extern "C" int DAT_143255910;
-extern "C" int DAT_14325590C;
+extern "C" int DAT_14325590c;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1419690a0[];
 extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
@@ -747,16 +747,16 @@ int CombatPathingRequestMultiGoal::GetType_1408e7c60() {
         ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium)
         int threadGen = tlsBase->initThreadEpoch;  // src: GUESS (low)
         if (CombatPathUtilities_GetGoalIndex_guard <= threadGen)
-            return DAT_14325590C;
+            return CombatPathUtilities_GetGoalIndex_static_int;
         crt_Init_thread_header(&CombatPathUtilities_GetGoalIndex_guard);
         if (CombatPathUtilities_GetGoalIndex_guard != -1)
-            return DAT_14325590C;
+            return CombatPathUtilities_GetGoalIndex_static_int;
         unsigned cachedValue = 0;  // src: GUESS (medium)
         // sub_140ce2240 is BSCRC32::Calculate: hashes the fixed key string into the cached value.
         BSCRC32_GenerateCRC_e2240(&cachedValue, str_CombatPathingRequestMultiGoal, 0);
-        DAT_14325590C = cachedValue;
+        CombatPathUtilities_GetGoalIndex_static_int = cachedValue;
         crt_Init_thread_footer(&CombatPathUtilities_GetGoalIndex_guard);
-        return DAT_14325590C;
+        return CombatPathUtilities_GetGoalIndex_static_int;
     } catch (...) {
         throw;
     }

@@ -3,6 +3,7 @@
 #include "types/hkpSampledHeightFieldShape.h"
 #include <windows.h>
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140b47050_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -37,7 +38,7 @@ extern "C" unsigned char* sub_140b47050(hkpSampledHeightFieldShape* self, unsign
     NearestHitCollector h;
     h.dist = a4->unk10;
     h.src = a4;
-    h.vt = DAT_1419eb380;
+    h.vt = NearestHitCollector_vftable;
     h.hit = 0;
     hkpSampledHeightFieldShape_castRayInternal(self, input, 0, 0, 0.0f, &h);
     *out = h.hit;

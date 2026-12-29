@@ -83,7 +83,7 @@ extern "C" unsigned int sub_1410d4310(hkpContinuousSimulation* self /* src: LE_M
             Struct_1410d4310_Value* Value = (Struct_1410d4310_Value*)TlsGetValue(hkMonitorStream_m_instance);
             Struct_1410d4310_v5* unk08 = (Struct_1410d4310_v5*)Value->unk08;
             if ((unsigned long long)unk08 < Value->unk18) {
-                unk08->unk00 = str_1419f58a8;
+                unk08->unk00 = str_TtPostSimCb;
                 unsigned long long timeStamp = __rdtsc();
                 unk08->unk08 = timeStamp;
                 Value->unk08 = (unsigned long long)&unk08->unk10;

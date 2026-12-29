@@ -73,7 +73,7 @@ extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_1419c09c0[];
-extern "C" char DAT_1419f6a60[];
+extern "C" char str_1419f6a60[];
 extern "C" char DAT_1420bce08[];
 
 namespace {
@@ -91,7 +91,7 @@ extern "C" __int64 sub_140b98920(__int64* character /* src: GUESS (medium) */, _
     Struct_140b98920_Value* Value = (Struct_140b98920_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b98920_v7* unk08 = (Struct_140b98920_v7*)Value->unk08;
     if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = DAT_1419f6a60;
+        unk08->unk00 = str_TtcheckSupport;
         unsigned long long timeStamp = __rdtsc();
         unk08->unk08 = timeStamp;
         Value->unk08 = (unsigned long long)&unk08->unk10;

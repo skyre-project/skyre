@@ -3,6 +3,7 @@
 // sub_140939320: vector-construct a 0x18 slot, call SetPercent, conditionally init two sub-objects, vector-destruct.
 #include "types/EnemyHealth.h"
 #include <string.h>
+#include "global_names.h"
 
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
@@ -54,7 +55,7 @@ extern "C" void sub_140939320(EnemyHealth* self) {
     }
     s.b = 3;
     s.c = 0;
-    GFxValue_ObjectInterface_Invoke((void**)self->healthMeter, (char*)self->unk48, 0, DAT_141976cf8,
+    GFxValue_ObjectInterface_Invoke((void**)self->healthMeter, (char*)self->unk48, 0, str_SetPercent,
                                     (char*)&s, 1, ((int)self->unk40 & 0x8f) == 8);
     if (((int)self->unk58 & 0x8f) == 8) {
         NiMatrix4_SetIdentity(v9);

@@ -428,7 +428,7 @@ unsigned long long* hkpWorld::CastRay(void* a2, void* output) {
     Struct_140b598c0_Value* Value = (Struct_140b598c0_Value*)TlsGetValue((hkMonitorStream_m_instance));
     Struct_140b598c0_v9* unk08 = (Struct_140b598c0_v9*)Value->unk08;
     if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = DAT_1419f5470;
+        unk08->unk00 = str_TtworldCastRay;
         unsigned long long t = __rdtsc();
         eventKey = (t >> 32) << 32;
         unk08->unk08 = t;
@@ -444,7 +444,7 @@ unsigned long long* hkpWorld::CastRay(void* a2, void* output) {
         void* v12 = (void*)*(unsigned long long*)&this->collisionFilter;
         void* v13 = (void*)*(unsigned long long*)&this->broadPhase;
         RayCaster c;
-        c.vt = DAT_1419f4f10;
+        c.vt = hkpSimpleWorldRayCaster_vftable;
         c.v18 = 0;
         c.v19 = 0;
         hkpSimpleWorldRayCaster_castRay_046f0(&c, v13, a2, v12, nullptr, output);

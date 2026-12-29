@@ -100,7 +100,7 @@ extern "C" unsigned long long* sub_140b41530(hkpMoppBvTreeShape* self, long long
     Struct_140b41530_Value* Value = (Struct_140b41530_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b41530_v9* unk08 = (Struct_140b41530_v9*)Value->unk08;
     if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = DAT_1419eb1b0;
+        unk08->unk00 = str_TtrcMopp;
         unsigned long long t = __rdtsc();
         unk08->unk08 = (unsigned)t;
         Value->unk08 = (unsigned long long)&unk08->unk10;

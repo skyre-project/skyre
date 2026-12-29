@@ -62,7 +62,7 @@ extern "C" char sub_140e54ce0(Struct_140e54ce0_a1* object /* src: GUESS (low) */
     unsigned long long unk10 = 0;
     Struct_140e54ce0_v15* v15 = 0;
     if (!GASFnCall_CheckThisPtr((void**)object, 0x1F)) {
-        reinterpret_cast<void (*)(char*, char*, int, int)>(GASFnCall_ThisPtrError)((char*)object, DAT_141a2d5a0, 0, 0);
+        reinterpret_cast<void (*)(char*, char*, int, int)>(GASFnCall_ThisPtrError)((char*)object, str_StyleSheet, 0, 0);
         return unk10;
     }
     unk10 = object->unk10;

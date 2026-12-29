@@ -246,11 +246,11 @@ extern "C" __declspec(dllimport) int strcat_s(char* dst, size_t n, const char* s
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" int NiStream_RegisterLoader(const char* name, void* createFn);
 extern "C" void* DAT_14331c500;
-extern "C" char str_1418245e0[];
+extern "C" char DAT_1418245e0[];
 extern "C" char str_141a6a540[];
 extern "C" char str_141a6a550[];
-extern "C" char str_141b584c4[];
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b584c4[];
+extern "C" char DAT_141b58020[];
 namespace {
 // Struct_140fd1cc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd1cc0_self {
@@ -641,13 +641,13 @@ int BSStream::RegisterLoadersINI(const char* apINIFilePath /* name src: FO4_PDB 
     // Append a directory separator and the file name unless the path already ends in ".xxx".
     if (pathLen < 4 || iniPath[pathLen - 4] != '.') {
         if (iniPath[pathLen - 1] != '\\')
-            strcat_s(iniPath, 0x104, str_1418245e0);
+            strcat_s(iniPath, 0x104, str_Backslash);
         strcat_s(iniPath, 0x104, str_LoadersIni);
     }
-    iniLen = GetPrivateProfileStringA(str_Loaders, nullptr, str_141b584c4, sectionNames, 0x400, iniPath);
+    iniLen = GetPrivateProfileStringA(str_Loaders, nullptr, str_Space_4, sectionNames, 0x400, iniPath);
     if ((unsigned)iniLen) {
         for (sectionEntry = sectionNames; *sectionEntry; sectionEntry += iniLen + 1) {
-            if (GetPrivateProfileStringA(str_Loaders, sectionEntry, str_141b58020, loaderName, 0x80, iniPath)) {
+            if (GetPrivateProfileStringA(str_Loaders, sectionEntry, str_Empty_19, loaderName, 0x80, iniPath)) {
                 loaderRegistry = (Struct_140fd1a80_loaderRegistry*)NiStream_ms_pkLoaders;
                 unsigned idx = (*(unsigned (**)(void*, const char*))(*(char**)loaderRegistry + 8))(loaderRegistry, loaderName);  // src: GUESS (medium) hash bucket index of loaderName
                 bucketNode = (Struct_140fd1a80_bucketNode*)*(char**)(loaderRegistry->unk10 + 8 * (unsigned long long)idx);

@@ -19,7 +19,7 @@ __forceinline void release_arr(char* p, unsigned int n, unsigned int elemMul, un
 
 extern "C" void* sub_140b005c0(hkbBehaviorGraphData* self) {
     hkbBehaviorGraphData* p = self;
-    *(void**)p = DAT_1419dd7c8;
+    *(void**)p = hkbBehaviorGraphData_vftable;
     hkReferencedObject_RemoveReference((RefObj*)self->variableInitialValues);
     void* v2 = self->stringData;
     if (v2)

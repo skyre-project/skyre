@@ -37,8 +37,8 @@ extern "C" u64 sub_1413a2e00(char* object /* src: GUESS (low) */) {
     textLength = 0;
     firstChar = 0;
     v5[1] = 0;
-    u64 n = wcslen16(DAT_141af2148);
-    FixedStringW_48_Append((i64*)v5, (const u16*)DAT_141af2148, n);
+    u64 n = wcslen16(wstr_XBNETAgent);
+    FixedStringW_48_Append((i64*)v5, (const u16*)wstr_XBNETAgent, n);
     bnet_Request_AddHeader_49860(object, v5, agentText);
     u64 result = g_bnet_ModDetails_dtor_ptr;
     if (v5[0]) {

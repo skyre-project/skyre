@@ -18,7 +18,7 @@ struct FlipRec {
 
 extern "C" __int64 sub_140c8ab90(__int64 a1, __int64 bodyA, __m128** bodyB, __int64 input, __int64 collector) {
     FlipRec v;
-    v.vt = DAT_141a19ad8;
+    v.vt = hkpSymmetricAgentFlipCollector_vftable;
     v.f = kFloat_3p40282e38;
     v.p = (void*)collector;
     return hkpTransformAgent_getClosestPoints(a1, bodyB, bodyA, input, &v);

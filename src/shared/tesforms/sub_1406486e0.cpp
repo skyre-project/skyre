@@ -7,7 +7,7 @@
 extern "C" {
 void* BSGameDataSystemUtility_QInstance();
 void BSString_Format_c9390(void* buf, const char* fmt, void* a, const char* b);
-extern char str_141b58020[];
+extern char DAT_141b58020[];
 }
 
 extern "C" int sub_1406486e0(const char** path /* src: GUESS (high) */) {
@@ -37,7 +37,7 @@ extern "C" int sub_1406486e0(const char** path /* src: GUESS (high) */) {
     fmt.ptr = 0;
     fmt.len = 0;
     BSString_Format_c9390(fmt.buf, "%s%s", (char*)BSGameDataSystemUtility_QInstance() + 0x454, *path);
-    const char* formattedPath = str_141b58020;  // src: GUESS (low) default path string
+    const char* formattedPath = str_Empty_19;  // src: GUESS (low) default path string
     const char* loadPath = formattedPath;  // src: GUESS (low) path to load
     if (fmt.ptr) loadPath = fmt.ptr;
     if (!FileFinder_Exist(FileFinder_pFinder, loadPath, 0, 1, -1)) return 0;

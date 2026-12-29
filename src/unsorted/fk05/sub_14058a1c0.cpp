@@ -130,7 +130,7 @@ extern "C" void* sub_14125e360(char* a1, void** a2);
 
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" char* DAT_1431e0138;
 
 namespace {
@@ -188,7 +188,7 @@ __forceinline void ReleaseCtrl(RefBlock* volatile& slot) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14058a1c0(MarketplaceContent* content /* src: GUESS (medium) */, MarketplaceContentRecord* record /* src: GUESS (medium) */) {
-    const char* defStr = str_141b58020;
+    const char* defStr = str_Empty_19;
     {
         Rec rec((const Rec*)((Struct_14058a1c0_a2_2*)record)->unk98);
         content->unk50 = rec.val;
@@ -274,7 +274,7 @@ extern "C" void sub_14058a1c0(MarketplaceContent* content /* src: GUESS (medium)
                 src[0] = 0;
                 src[1] = 0;
             }
-            defStr = str_141b58020;
+            defStr = str_Empty_19;
         }
     }
 

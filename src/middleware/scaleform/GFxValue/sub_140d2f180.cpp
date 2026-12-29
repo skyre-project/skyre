@@ -1,6 +1,7 @@
 // name: GASExecutionContext::EnumerateOpCode::EnumerateOpVisitor::Visit  // src: SCALEFORM_SDK (same string literals 0.855, 1 matched callees agree; a local class of GASExecutionContext::EnumerateOpCode)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GASExecutionContext.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140d2f180_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -51,5 +52,5 @@ extern "C" void sub_140d2f180(GASExecutionContext* self /* src: GUESS (medium) *
     unk10->unk08 = nameNode;
     ++nameNode->unk10;
     if (self->actionData)
-        sub_140d2b830(self->actionData, DAT_141a293f8, nameNode->unk00);
+        sub_140d2b830(self->actionData, str_enumeratePush, nameNode->unk00);
 }

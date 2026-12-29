@@ -18,13 +18,13 @@ extern "C" char DAT_141a98640[];
 extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_141138cd0(Struct_141138cd0_a1* self) {
-    self->unk00 = DAT_141a98d10;
+    self->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_AllHitsCollector_vftable;
     int unk14 = self->unk14;
     self->unk10 = 0;
     if (unk14 >= 0)
         ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->unk08, 8 * (unk14 & 0x3fffffff));
     self->unk08 = 0;
     self->unk14 = 0x80000000;
-    self->unk00 = DAT_141a98640;
-    return (void**)DAT_141a98640;
+    self->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_Collector_vftable;
+    return (void**)hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_Collector_vftable;
 }

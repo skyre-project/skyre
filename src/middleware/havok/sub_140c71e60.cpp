@@ -86,7 +86,7 @@ extern "C" void sub_140c71e60(Struct_140c71e60* a1, char** k /* name src: FO4_PD
     const char* indent = (const char*)a1->unk00;
     int ver = sub_140c5b410((char*)k);
     const char* name = hkDataClass_getName((char*)k);
-    hkOstream_printf(os, str_141a18fe8, indent, name, ver);
+    hkOstream_printf(os, str_classNameVersion, indent, name, ver);
 
     void* tmp;
     void* parent = *(void**)hkDataClass_getParent(k, (char*)&tmp);
@@ -94,7 +94,7 @@ extern "C" void sub_140c71e60(Struct_140c71e60* a1, char** k /* name src: FO4_PD
     if (parent) {
         char* p = hkDataClass_getParent(k, (char*)&tmp);
         const char* pname = hkDataClass_getName(p);
-        hkOstream_printf(os, str_141a19008, pname);
+        hkOstream_printf(os, str_parent, pname);
         hkDataClass_dtor(&tmp);
     }
 
@@ -145,18 +145,18 @@ extern "C" void sub_140c71e60(Struct_140c71e60* a1, char** k /* name src: FO4_PD
         do {
             MemberInfo* m = (MemberInfo*)((char*)arr.data + offset);
             const char* typeStr = typeTable[m->flags & 0xF];
-            hkOstream_printf(os, str_141a19020, (const char*)a1->unk00, m->name, typeStr);
+            hkOstream_printf(os, str_memberNameType, (const char*)a1->unk00, m->name, typeStr);
             if ((m->flags & 0x10) != 0) {
-                hkOstream_printf(os, str_141a19040);
+                hkOstream_printf(os, str_arrayTrue);
             }
             uint32_t cnt = m->count;
             if (cnt != 0) {
-                hkOstream_printf(os, str_141a19050, cnt);
+                hkOstream_printf(os, str_count, cnt);
             }
             if (m->subClass != nullptr) {
                 hkDataClass_ctor((char*)&tmp, (char*)m->subClass);
                 const char* cname = hkDataClass_getName((char*)&tmp);
-                hkOstream_printf(os, str_141a19060, cname);
+                hkOstream_printf(os, str_class_2, cname);
                 hkDataClass_dtor(&tmp);
             }
             hkOstream_printf(os, str_141a1906c);
@@ -179,7 +179,7 @@ extern "C" void sub_140c71e60(Struct_140c71e60* a1, char** k /* name src: FO4_PD
     }
     a1->unk08 = newSize;
 
-    hkOstream_printf(os, str_141a19070, (const char*)a1->unk00);
+    hkOstream_printf(os, str_class_3, (const char*)a1->unk00);
 
     int finalCap = arr.capAndFlags;
     arr.size = 0;

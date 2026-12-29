@@ -109,7 +109,7 @@ extern "C" void sub_140ae8d00(hkbClipGenerator* self, hkbContext* a2, Struct_140
     Struct_140ae8d00_tls* tls = (Struct_140ae8d00_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140ae8d00_ptr* ptr = (Struct_140ae8d00_ptr*)tls->unk08;
     if ((uint64_t)ptr < tls->unk18) {
-        ptr->unk00 = DAT_1419e35f8;
+        ptr->unk00 = str_TthkbClipGeneratorUpdateSync;
         uint64_t tsc = __rdtsc();
         ptr->unk08 = tsc;
         tls->unk08 = (uint64_t)&ptr->unk10;

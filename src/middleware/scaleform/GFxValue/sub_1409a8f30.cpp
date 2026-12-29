@@ -140,9 +140,9 @@ extern "C" void sub_1409a8f30(Struct_1409a8f30_a1* a1) {
         val.SetNumber(0.0);
         elem.SetMember(str_ID_2, val);
         val.SetNumber(bInvertYValues_Controls ? 1.0 : 0.0);
-        elem.SetMember(DAT_141978594, val);
+        elem.SetMember(str_value, val);
         val.SetNumber(kFloat_0);
-        elem.SetMember(DAT_141989928, val);
+        elem.SetMember(str_defaultVal, val);
 
         arr.GetElement(1, &elem);
         val.SetNumber(1.0);
@@ -151,40 +151,40 @@ extern "C" void sub_1409a8f30(Struct_1409a8f30_a1* a1) {
         if (BSInputManager_QUsingGamepad(g_Main_ctor_ptr)) {
             float sens = Clamp01((fGamepadHeadingSensitivity_Controls - fGamepadHeadingSensitivityMin_Controls) / (fGamepadHeadingSensitivityMax_Controls - fGamepadHeadingSensitivityMin_Controls));
             val.SetNumber(sens);
-            elem.SetMember(DAT_141978594, val);
+            elem.SetMember(str_value, val);
             defSens = kFloat_0p2;
         } else {
             float sens = Clamp01((fMouseHeadingSensitivity_Controls - fMouseHeadingSensitivityMin_Controls) / (fMouseHeadingSensitivityMax_Controls - fMouseHeadingSensitivityMin_Controls));
             val.SetNumber(sens);
-            elem.SetMember(DAT_141978594, val);
+            elem.SetMember(str_value, val);
             defSens = kFloat_0p06249;
         }
         val.SetNumber(defSens);
-        elem.SetMember(DAT_141989928, val);
+        elem.SetMember(str_defaultVal, val);
 
         arr.GetElement(2, &elem);
         val.SetNumber(2.0);
         elem.SetMember(str_ID_2, val);
         val.SetNumber(bGamePadRumble_Controls ? 1.0 : 0.0);
-        elem.SetMember(DAT_141978594, val);
+        elem.SetMember(str_value, val);
         val.SetNumber(kFloat_1);
-        elem.SetMember(DAT_141989928, val);
+        elem.SetMember(str_defaultVal, val);
 
         arr.GetElement(3, &elem);
         val.SetNumber(3.0);
         elem.SetMember(str_ID_2, val);
         val.SetNumber(bGamepadEnable ? 1.0 : 0.0);
-        elem.SetMember(DAT_141978594, val);
+        elem.SetMember(str_value, val);
         val.SetNumber(DAT_1418a6e24);
-        elem.SetMember(DAT_141989928, val);
+        elem.SetMember(str_defaultVal, val);
 
         arr.GetElement(4, &elem);
         val.SetNumber(4.0);
         elem.SetMember(str_ID_2, val);
         val.SetNumber((unsigned char)GetSetting_bCheckForMissingContentOnStartup_Gameplay() ? 1.0 : 0.0);
-        elem.SetMember(DAT_141978594, val);
+        elem.SetMember(str_value, val);
         val.SetNumber(DAT_1418a6e28);
-        elem.SetMember(DAT_141989928, val);
+        elem.SetMember(str_defaultVal, val);
 
         arr.GetElement(5, &elem);
         Struct_1409a8f30_setting* setting = (Struct_1409a8f30_setting*)BGSDefaultObjectManager_GetDefaultObject(0x14A);
@@ -192,9 +192,9 @@ extern "C" void sub_1409a8f30(Struct_1409a8f30_a1* a1) {
             val.SetNumber(5.0);
             elem.SetMember(str_ID_2, val);
             val.SetNumber(IsSurvivalModeEnabled() ? 1.0 : 0.0);
-            elem.SetMember(DAT_141978594, val);
+            elem.SetMember(str_value, val);
             val.SetNumber(DAT_1418a6e2c);
-            elem.SetMember(DAT_141989928, val);
+            elem.SetMember(str_defaultVal, val);
         }
 
         arr.GetElement(6, &elem);
@@ -202,41 +202,41 @@ extern "C" void sub_1409a8f30(Struct_1409a8f30_a1* a1) {
         elem.SetMember(str_ID_2, val);
         int diff = iDifficulty_GamePlay;
         val.SetNumber(diff);
-        elem.SetMember(DAT_141978594, val);
+        elem.SetMember(str_value, val);
         val.SetNumber(kInt32_0x40000000);
-        elem.SetMember(DAT_141989928, val);
+        elem.SetMember(str_defaultVal, val);
 
         arr.GetElement(7, &elem);
         val.SetNumber(7.0);
         elem.SetMember(str_ID_2, val);
         val.SetNumber(bShowFloatingQuestMarkers_GamePlay ? 1.0 : 0.0);
-        elem.SetMember(DAT_141978594, val);
+        elem.SetMember(str_value, val);
         val.SetNumber(kFloat_1_copy2);
-        elem.SetMember(DAT_141989928, val);
+        elem.SetMember(str_defaultVal, val);
 
         arr.GetElement(8, &elem);
         val.SetNumber(8.0);
         elem.SetMember(str_ID_2, val);
         val.SetNumber(bSaveOnRest ? 1.0 : 0.0);
-        elem.SetMember(DAT_141978594, val);
+        elem.SetMember(str_value, val);
         val.SetNumber(kFloat_1_copy3);
-        elem.SetMember(DAT_141989928, val);
+        elem.SetMember(str_defaultVal, val);
 
         arr.GetElement(9, &elem);
         val.SetNumber(9.0);
         elem.SetMember(str_ID_2, val);
         val.SetNumber(bSaveOnWait ? 1.0 : 0.0);
-        elem.SetMember(DAT_141978594, val);
+        elem.SetMember(str_value, val);
         val.SetNumber(kFloat_1_copy4);
-        elem.SetMember(DAT_141989928, val);
+        elem.SetMember(str_defaultVal, val);
 
         arr.GetElement(10, &elem);
         val.SetNumber(10.0);
         elem.SetMember(str_ID_2, val);
         val.SetNumber(bSaveOnTravel ? 1.0 : 0.0);
-        elem.SetMember(DAT_141978594, val);
+        elem.SetMember(str_value, val);
         val.SetNumber(kFloat_1_copy5);
-        elem.SetMember(DAT_141989928, val);
+        elem.SetMember(str_defaultVal, val);
 
         arr.GetElement(11, &elem);
         val.SetNumber(11.0);
@@ -259,9 +259,9 @@ extern "C" void sub_1409a8f30(Struct_1409a8f30_a1* a1) {
                 val.SetNumber(5.0);
             }
         }
-        elem.SetMember(DAT_141978594, val);
+        elem.SetMember(str_value, val);
         val.SetNumber(kFloat_2);
-        elem.SetMember(DAT_141989928, val);
+        elem.SetMember(str_defaultVal, val);
 
         arr.GetElement(12, &elem);
     }

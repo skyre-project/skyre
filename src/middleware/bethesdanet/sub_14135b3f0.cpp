@@ -56,15 +56,15 @@ extern "C" void* sub_14135b3f0(void* self, long long* a2, unsigned char* a3, con
     const char* s;
     Struct_14135b3f0_rcx* rcx;
 
-    bnet_Url_ctor((char*)v21, DAT_141af52f0);
-    url = (Struct_14135b3f0_v8*)bnet_Url_ctor((char*)v21, DAT_141af52f0);
+    bnet_Url_ctor((char*)v21, str_ugcmodsV2Content_4);
+    url = (Struct_14135b3f0_v8*)bnet_Url_ctor((char*)v21, str_ugcmodsV2Content_4);
     bnet_Url_AppendPath((char*)v21, *(const char**)a3);
-    bnet_Url_AppendPath((char*)v21, DAT_141af5308);
+    bnet_Url_AppendPath((char*)v21, str_releaseNotes);
     if (a3[9]) {
         const char* v9 = str_false;
         if (a3[8])
             v9 = str_true;
-        bnet_Url_AppendParameter(v21, DAT_141af40f8, v9);
+        bnet_Url_AppendParameter(v21, str_draft, v9);
     }
     if (((long long*)url)[2] == *(long long*)url)
         s = (const char*)&url->unk20;

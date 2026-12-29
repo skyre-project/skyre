@@ -39,7 +39,7 @@ extern "C" void std_Ref_count_obj_Destroy_fdc50(void* self);  // 1405fdc50
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" void* vtbl_1418ffd30[];
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
@@ -125,7 +125,7 @@ extern "C" void sub_1405f8660(Struct_1405f8660* self /* src: GUESS (low) */, int
             len = reqLen - 1;
     }
 
-    const char* defaultStr = str_141b58020;  // src: GUESS (medium) (default empty string)
+    const char* defaultStr = str_Empty_19;  // src: GUESS (medium) (default empty string)
     if (curStr) {
         if (cap < 1) {
             self->unk88 = 0;

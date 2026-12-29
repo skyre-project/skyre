@@ -15,7 +15,7 @@ extern "C" hkbComputeDirectionModifier* sub_140b069e0(hkbComputeDirectionModifie
     hkbNode_ctor((void**)a1, (char*)that);
     *(void**)a1 = hkbModifier_vftable;
     a1->enable = (char)that->enable;
-    *(void**)a1 = DAT_1419df238;
+    *(void**)a1 = hkbComputeDirectionModifier_vftable;
     _mm_store_ps((float*)&a1->pointIn, _mm_load_ps((float*)&that->pointIn));
     _mm_store_ps((float*)&a1->pointOut, _mm_load_ps((float*)kVec4_Zero_copy2));
     *(uint64_t*)&a1->groundAngleOut = 0;

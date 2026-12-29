@@ -37,7 +37,7 @@ extern "C" void* DAT_1433511b0;
 extern "C" int sub_1400f5650(void) {
     try {
         void* rbx = MovementStateFollowPath_GetStateName();
-        DAT_1433511b0 = (void*)DAT_141ac9c78;
+        DAT_1433511b0 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementStateFollowPath_MovementAgent_BSTCreateFactoryManager_BSFixedStr;
         if (MovementControllerAI_LoadSet_guard_2 <= *(int*)((char*)((void**)__readgsqword(0x58))[(unsigned)g_tls_index] + 0x2a08)) {
             crt_Init_thread_header(&MovementControllerAI_LoadSet_guard_2);
             if (MovementControllerAI_LoadSet_guard_2 == -1) {
@@ -53,7 +53,7 @@ extern "C" int sub_1400f5650(void) {
         void** v3 = (void**)&DAT_1433511b0;
         char v2;
         ((unsigned long long (*)(void*, void*, void***, char*))BSTScatterTable_InsertOrAssign_a3560)(MovementControllerAI_LoadSet_static_data_4, rbx, &v3, &v2);
-        DAT_1433511b0 = (void*)DAT_141ac9cb8;
+        DAT_1433511b0 = (void*)AutoRegisterMovementAgentCreator_MovementStateFollowPath_vftable;
         sub_141220170(0, rbx);
         return crt_atexit(sub_1417b78d0);
     } catch (...) {

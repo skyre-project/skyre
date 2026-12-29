@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <new>
+#include "global_names.h"
 
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" char Json_Value_asBool(char* a1);  // 140a80060
@@ -126,17 +127,17 @@ __forceinline char* findOpt(long long** settings, const char* beg, size_t len) {
 extern "C" void* sub_140a87f50(Json__CharReaderBuilder* self) {
     long long** settings = (long long**)((long long)self + 8);
 
-    bool collectComments = Json_Value_asBool(findOpt(settings, str_1419b5ec8, 15)) != 0;
+    bool collectComments = Json_Value_asBool(findOpt(settings, str_collectComments, 15)) != 0;
 
     OurFeatures features;
-    features.allowComments_ = Json_Value_asBool(findOpt(settings, str_1419b5ed8, 13)) != 0;
-    features.strictRoot_ = Json_Value_asBool(findOpt(settings, str_1419b5ee8, 10)) != 0;
-    features.allowDroppedNullPlaceholders_ = Json_Value_asBool(findOpt(settings, str_1419b5ef8, 28)) != 0;
-    features.allowNumericKeys_ = Json_Value_asBool(findOpt(settings, str_1419b5f18, 16)) != 0;
-    features.allowSingleQuotes_ = Json_Value_asBool(findOpt(settings, str_1419b5f30, 17)) != 0;
-    features.stackLimit_ = Json_Value_asInt(findOpt(settings, str_1419b5f48, 10));
-    features.failIfExtra_ = Json_Value_asBool(findOpt(settings, str_1419b5f58, 11)) != 0;
-    features.rejectDupKeys_ = Json_Value_asBool(findOpt(settings, str_1419b5f68, 13)) != 0;
+    features.allowComments_ = Json_Value_asBool(findOpt(settings, str_allowComments, 13)) != 0;
+    features.strictRoot_ = Json_Value_asBool(findOpt(settings, str_strictRoot, 10)) != 0;
+    features.allowDroppedNullPlaceholders_ = Json_Value_asBool(findOpt(settings, str_allowDroppedNullPlaceholders, 28)) != 0;
+    features.allowNumericKeys_ = Json_Value_asBool(findOpt(settings, str_allowNumericKeys, 16)) != 0;
+    features.allowSingleQuotes_ = Json_Value_asBool(findOpt(settings, str_allowSingleQuotes, 17)) != 0;
+    features.stackLimit_ = Json_Value_asInt(findOpt(settings, str_stackLimit, 10));
+    features.failIfExtra_ = Json_Value_asBool(findOpt(settings, str_failIfExtra, 11)) != 0;
+    features.rejectDupKeys_ = Json_Value_asBool(findOpt(settings, str_rejectDupKeys, 13)) != 0;
 
     return new OurCharReader(collectComments, features);
 }

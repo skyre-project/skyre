@@ -13,6 +13,6 @@ extern "C" hkbDelayedModifierInternalState* sub_140b077b0() {
     hkMemoryAllocator* mm = tls->heap;
     hkbDelayedModifierInternalState* result = (hkbDelayedModifierInternalState*)mm->blockAlloc(0x18);
     *(unsigned int*)&result->memSizeAndFlags = 0x1FFFF;
-    *(void**)result = DAT_1419dfa60;
+    *(void**)result = hkbDelayedModifierInternalState_vftable;
     return result;
 }

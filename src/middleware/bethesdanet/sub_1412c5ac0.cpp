@@ -66,7 +66,7 @@ extern "C" long long sub_1412c5ac0(Struct_1412c5ac0_a1* self /* src: GUESS (medi
         long long detailValue;
         char hasText;
         result = -1;
-        callbackStorage[0] = DAT_141ae0430;
+        callbackStorage[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_std_void_t_bn_18;
         callbackPtr = (void***)callbackStorage;
         function = DestroyObject_cbb00;
         callbackStorage[0xC] = (void*)-1;
@@ -78,7 +78,7 @@ extern "C" long long sub_1412c5ac0(Struct_1412c5ac0_a1* self /* src: GUESS (medi
         hasDetail = 0;
         detailValue = 0;
         hasText = 0;
-        callbackVtable = (void**)DAT_141ad4928;
+        callbackVtable = (void**)bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
         char** globalContext = reinterpret_cast<char** (*)()>(sub_1412b71c0)();
         char* contentId = BSPlatform_ContentId_GetText(object);
         bnet_Mods_DeleteContent(buf, *globalContext, contentId, &callbackVtable);
@@ -96,7 +96,7 @@ extern "C" long long sub_1412c5ac0(Struct_1412c5ac0_a1* self /* src: GUESS (medi
             else
                 asyncRequest = nullptr;
             BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)asyncRequest);
-            reinterpret_cast<void (*)(void*, const char*)>(BSPlatform_BSAsyncRequestMap_SetRequestName)((void*)result, DAT_141adfe30);
+            reinterpret_cast<void (*)(void*, const char*)>(BSPlatform_BSAsyncRequestMap_SetRequestName)((void*)result, str_bnetModsDeleteContent);
         }
     }
     BSPlatform_ContentId_dtor(object);

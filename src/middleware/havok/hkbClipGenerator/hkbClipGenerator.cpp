@@ -227,7 +227,7 @@ extern "C" float DAT_1419e36f4;
 char* hkbClipGenerator::ctor(hkbClipGenerator* clipGenerator) {
     SKD_FN(140ae7820);
     hkbNode_ctor((void**)this, (char*)clipGenerator);
-    *(void**)this = DAT_1419e3418;
+    *(void**)this = hkbClipGenerator_vftable;
     hkStringPtr_hkStringPtr_CopyWithFlag(&this->animationName, &clipGenerator->animationName, 0);
     long long binding = 0;
     this->triggers = 0;

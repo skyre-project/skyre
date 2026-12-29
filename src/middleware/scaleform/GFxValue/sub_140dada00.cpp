@@ -43,7 +43,7 @@ extern "C" void sub_140dada00(GASFnCall* fnCall) {
     char* pointArgument;
     if (fnCall->NArgs > 0 && (pointArgument = GASFnCall_Arg((char*)fnCall, 0), (v5 = GASValue_ToObject(pointArgument, (long long*)fnCall->Env)) != 0)) {
         if (!GASFnCall_CheckThisPtr(fnCall, 0x10)) {
-            GASFnCall_ThisPtrError((char*)fnCall, DAT_141a2d4dc, 0, 0);
+            GASFnCall_ThisPtrError((char*)fnCall, str_Point, 0, 0);
             goto LABEL_13;
         }
         char* thisPtr = (char*)fnCall->ThisPtr;

@@ -13,7 +13,7 @@ extern "C" hkbEvaluateExpressionModifierInternalState* sub_140b09220() {
     hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = v->heap;
     hkbEvaluateExpressionModifierInternalState* result = (hkbEvaluateExpressionModifierInternalState*)obj->blockAlloc(0x20);
-    *(void**)result = DAT_1419dfe58;
+    *(void**)result = hkbEvaluateExpressionModifierInternalState_vftable;
     *(unsigned int*)&result->memSizeAndFlags = 0x1FFFF;
     result->internalExpressionsData.data = nullptr;
     result->internalExpressionsData.size = 0;

@@ -127,7 +127,7 @@ extern "C" unsigned long long sub_1412bdf10(Struct_1412bdf10_a1* self /* src: GU
                     _InterlockedIncrement((volatile long*)&refCountObj->unk08);
                     unk10 = (Struct_1412bdf10_v8*)&refCountObj->unk10;
                 }
-                paramsStorage[0] = DAT_141ade9b0;
+                paramsStorage[0] = std_Func_impl_no_alloc_lambda_bd4587c5bcdedc284e65124eb2a89b37_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
                 paramsStorage[1] = unk10;
                 paramsStorage[2] = refCountObj;
                 paramsStorage[7] = paramsStorage;

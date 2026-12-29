@@ -82,7 +82,7 @@ __forceinline void WriteTimer(const void* tag) {
 }
 
 __forceinline void WriteShapeKeys(KeyStream* stream, const uint32_t* src, int count) {
-    WriteTimer(str_141a11bc8);
+    WriteTimer(str_TtWriteShapeKeys);
     KeyBlock* blk = stream->curBlock;
     while (count > 0) {
         int avail = 0x7E - stream->curIdx;
@@ -111,7 +111,7 @@ __forceinline void WriteShapeKeys(KeyStream* stream, const uint32_t* src, int co
 }  // namespace
 
 extern "C" int32_t* sub_140c32bf0(hkpCollectionCollectionAgent3* a1, int32_t* a2, KeyStream* a3) {
-    WriteTimer(str_141a11d68);
+    WriteTimer(str_TtProcessCollCollMid);
 
     void* obj0 = *(void**)a1->unk00;
     void* res0 = (*(void* (**)(void*))(*(char**)obj0 + 0x20))(obj0);

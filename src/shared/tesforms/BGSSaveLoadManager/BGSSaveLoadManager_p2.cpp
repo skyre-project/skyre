@@ -208,7 +208,7 @@ struct EntryKey {
 
 }
 extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char* a, const char* b, size_t n);
-extern "C" char DAT_141b51cd0[];
+extern "C" char str_141b51cd0[];
 struct BGSSaveLoadGame;
 struct BGSSaveLoadManager;
 struct Opaque_140622ff0_extra;
@@ -628,7 +628,7 @@ bool BGSSaveLoadManager::IsSaveFileNameQuicksave() {
     const char* apSaveFileName /* name src: FO4_PDB */ = (const char*)this;
     if (!apSaveFileName)
         return false;
-    return _strnicmp(apSaveFileName, DAT_141b51cd0, 9) == 0;
+    return _strnicmp(apSaveFileName, str_Quicksave, 9) == 0;
 }
 
 // sub_140622780  name: BGSSaveLoadManager::ReadSaveFileHeader  // src: GUESS (confidence: low) (takes a path, reads it via SaveDataSystemUtility singleton vtable into a buffer, then parses it thro)

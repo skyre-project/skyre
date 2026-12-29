@@ -2,6 +2,7 @@
 // sub_140918960: validates item-list state, iterates records calling sub_140923670 with cleanup, then calls sub_140cf6160("UpdateItemList").
 #include "types/CraftingSubMenus__EnchantConstructMenu.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140918960_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -65,6 +66,6 @@ extern "C" void sub_140918960(CraftingSubMenus__EnchantConstructMenu* a1, Struct
     t.v = 0;
     t.f = 2;
     *(char*)&t.x = a3;
-    GFxValue_ObjectInterface_Invoke((void**)a1->craftingMenu.objectInterface, (char*)a1->craftingMenu.value, 0, DAT_141973ea8,
+    GFxValue_ObjectInterface_Invoke((void**)a1->craftingMenu.objectInterface, (char*)a1->craftingMenu.value, 0, str_UpdateItemList,
                                     (char*)&t.v, 1, (char)((a1->craftingMenu.type) & 0x8f) == 8);
 }

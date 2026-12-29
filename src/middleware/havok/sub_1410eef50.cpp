@@ -128,7 +128,7 @@ __forceinline hkpConvexVerticesConnectivity* NewConnectivity() {
     auto* connectivity = (hkpConvexVerticesConnectivity*)havok::ThreadRouter()->heap->blockAlloc(sizeof(hkpConvexVerticesConnectivity));
     connectivity->memSizeAndFlags = 0xFFFF;
     connectivity->referenceCount = 1;
-    havok::SetVtbl(connectivity, DAT_1419ea078);
+    havok::SetVtbl(connectivity, hkpConvexVerticesConnectivity_vftable);
     connectivity->vertexIndices.data = nullptr;
     connectivity->vertexIndices.size = 0;
     connectivity->vertexIndices.capacityAndFlags = havok::kArrayDontFree;

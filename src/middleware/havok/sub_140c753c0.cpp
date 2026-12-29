@@ -15,7 +15,7 @@ extern "C" void* DAT_1420c8ad8;
 struct Opaque_140c753c0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void* sub_140c753c0(hkBinaryPackfileWriter* a1, Opaque_140c753c0_a2* options /* name src: FO4_PDB */) {
     hkPackfileWriter_ctor(a1, options);
-    *(void**)a1 = DAT_141a19438;
+    *(void**)a1 = hkBinaryPackfileWriter_vftable;
     ((void (*)(void*, void*))&hkPackfileWriter_addSection)(a1, DAT_1420c8bd8);
     a1->hkPackfileWriter::setSectionForClass(hkClassClass, (char*)DAT_1420c8ad8);
     a1->hkPackfileWriter::setSectionForClass(DAT_14325b2a0, (char*)DAT_1420c8ad8);

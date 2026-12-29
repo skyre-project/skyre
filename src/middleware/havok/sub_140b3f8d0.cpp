@@ -1,6 +1,7 @@
 // name: hkpCollisionFilterList::hkpCollisionFilterList_140b3f8d0  // src: EXE (constructor, RTTI: sets the vtable of hkpCollisionFilterList)
 // sub_140b3f8d0: hkpCollisionFilterList-style ctor; base ctor, five vtable stores, zeroed tail fields, returns this.
 #include "types/hkpCollisionFilterList.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140b3f8d0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -23,11 +24,11 @@ extern "C" char DAT_1419e9a68[];
 
 extern "C" hkpCollisionFilterList* sub_140b3f8d0(hkpCollisionFilterList* a1) {
     hkpCollisionFilter_ctor((char*)a1);
-    (*(char**)a1) = DAT_1419e99e8;
-    ((Struct_140b3f8d0_a1*)a1)->unk10 = DAT_1419e9a10;
-    ((Struct_140b3f8d0_a1*)a1)->unk18 = DAT_1419e9a28;
-    ((Struct_140b3f8d0_a1*)a1)->unk20 = DAT_1419e9a50;
-    ((Struct_140b3f8d0_a1*)a1)->unk28 = DAT_1419e9a68;
+    (*(char**)a1) = hkpCollisionFilterList_vftable;
+    ((Struct_140b3f8d0_a1*)a1)->unk10 = hkpCollisionFilterList_vftable_10;
+    ((Struct_140b3f8d0_a1*)a1)->unk18 = hkpCollisionFilterList_vftable_18;
+    ((Struct_140b3f8d0_a1*)a1)->unk20 = hkpCollisionFilterList_vftable_20;
+    ((Struct_140b3f8d0_a1*)a1)->unk28 = hkpCollisionFilterList_vftable_28;
     a1->collisionFilters.data = 0;
     a1->collisionFilters.size = 0;
     a1->collisionFilters.capacityAndFlags = 0x80000000u;

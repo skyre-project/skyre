@@ -44,19 +44,19 @@ extern "C" long long sub_14057c1b0(unsigned int a1) {
         s.n = 0;
         BSString_Set_0d710((BSStr*)&s, v3, 0);
         if (a1 == 0x61) {
-            BSString_Append_497e0(&s, DAT_1418eee4c);
+            BSString_Append_497e0(&s, str_STEAM);
         } else {
             unsigned int v4 = GetShownMenuErrorCode(a1);
             char* v5 = (char*)((GetStrFn)BSPlatform_BSBethesdaPlatform_GetBNetResultString)(v4);
             BSString_Set_0d710((BSStr*)&s, v5, 0);
         }
-        GFxValue_ObjectInterface_Invoke(g_LoginMenu_ResetGlobals_pGFxValue_2, g_BNetAccountMenu_InitState_ptr, 0, DAT_1418eee58, 0, 0, (g_LoginMenu_ResetGlobals_int_2 & 0x8f) == 8);
+        GFxValue_ObjectInterface_Invoke(g_LoginMenu_ResetGlobals_pGFxValue_2, g_BNetAccountMenu_InitState_ptr, 0, str_BackToLogin, 0, 0, (g_LoginMenu_ResetGlobals_int_2 & 0x8f) == 8);
         const char* v7 = s.p;
         const char* v6 = v7 ? v7 : (const char*)str_Empty_19;
         rec.a = 0;
         rec.b = 4;
         rec.c = v6;
-        GFxValue_ObjectInterface_Invoke(g_LoginMenu_ResetGlobals_pGFxValue, g_pVObj, 0, DAT_1418eed98, (char*)&rec, 1, (g_LoginMenu_ResetGlobals_int & 0x8f) == 8);
+        GFxValue_ObjectInterface_Invoke(g_LoginMenu_ResetGlobals_pGFxValue, g_pVObj, 0, str_ShowLoginScreenAfterFailure, (char*)&rec, 1, (g_LoginMenu_ResetGlobals_int & 0x8f) == 8);
         if (!sub_140992430(a1))
             sub_14060f790();
         result = rec.b >> 6;

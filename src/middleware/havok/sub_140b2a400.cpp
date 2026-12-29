@@ -1,6 +1,7 @@
 // name: hkbBehaviorGraph_CheckKeycode  // src: GUESS (confidence: medium) (decodes the behaviour keycode text and reports whether it is valid; updateActiveNodes calls it)
 // sub_140b2a400: Havok hkb key-code validation
 #include <intrin.h>
+#include "global_names.h"
 
 extern "C" char DAT_141a7ba40[];
 extern "C" void crt_hkErrorMessage(void* p1);  // 140aa7040
@@ -19,9 +20,9 @@ extern "C" int sub_140b2a400(char* out, void*, void*, unsigned r9) {
     *out = 0;
     r9 = 0xFFFFFFFF;
     int ebx = -1;
-    const char* p = DAT_141a7ba40 + 2;
+    const char* p = str_HavokBehaviorCode + 2;
     int d = hexd(*p);
-    p = DAT_141a7ba40 + 3;
+    p = str_HavokBehaviorCode + 3;
     while (d >= 0) {
         char c = *p;
         ebx = ebx * 16 + d;
@@ -37,7 +38,7 @@ extern "C" int sub_140b2a400(char* out, void*, void*, unsigned r9) {
         ++p;
     }
     bool neg = ebx < 0;
-    const char* q = DAT_141a7ba40;
+    const char* q = str_HavokBehaviorCode;
     while (*q && *q != '.') {
         if (!++q) goto fail;
     }

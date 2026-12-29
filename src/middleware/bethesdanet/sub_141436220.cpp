@@ -3,6 +3,7 @@
 // sub_141436220: builds an accounts/retrieve_external_account request object (JSON, Accept header, token/scheme/payload fields) at a1.
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141436220_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -37,12 +38,12 @@ struct Q;
 extern "C" char DAT_141b16708[];
 extern "C" char DAT_141b16790[];
 extern "C" char DAT_141b16528[];
-extern "C" char DAT_141b0d650[];
-extern "C" char DAT_141af2028[];
-extern "C" char DAT_141af2398[];
+extern "C" char str_141b0d650[];
+extern "C" char str_141af2028[];
+extern "C" char str_141af2398[];
 extern "C" char DAT_141afaa60[];
 extern "C" char DAT_141b16250[];
-extern "C" char DAT_141b03b68[];
+extern "C" char str_141b03b68[];
 
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void bnet_Request_AddAgentHeader_36640(void* self);  // 141436640
@@ -63,7 +64,7 @@ extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, u
 extern "C" void* sub_141436220(void* a1, Struct_141436220_req* req /* src: GUESS (medium) */, void* a3, unsigned long long* src) {
     Struct_141436220_self* self = (Struct_141436220_self*)a1;
     void* v11;
-    bnet_Request_ctor_d39a0(self, 1, DAT_141b16528, 1, 0, 1);
+    bnet_Request_ctor_d39a0(self, 1, str_accountsRetrieveExternalAccount, 1, 0, 1);
     self->unk00 = DAT_141b16708;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     self->unk23028 = src[0];
@@ -72,23 +73,23 @@ extern "C" void* sub_141436220(void* a1, Struct_141436220_req* req /* src: GUESS
     src[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_36640(self);
-    v11 = DAT_141b0d650;
-    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &v11);
+    v11 = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &v11);
     self->unk00 = DAT_141b16790;
     if (bnet_IsNullOrEmpty((char*)a3))
         bnet_Request_AddStandardHeaders(self);
     else
         bnet_Request_AddIdentityHeaders(self, a3);
-    bnet_Request_AddHeader_d4050(self, DAT_141b03b68);
-    sub_1413d4330((long long)self, DAT_141af2398);
+    bnet_Request_AddHeader_d4050(self, str_payload);
+    sub_1413d4330((long long)self, str_ApplicationJson);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
     void* platformName = GetPlatformName_18980(req->unk08);
-    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141b16250, platformName);
-    JsonWriter_BeginObject_Named(&self->unk21FB8, DAT_141afaa60);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_scheme, platformName);
+    JsonWriter_BeginObject_Named(&self->unk21FB8, str_token);
     void* unk10 = req->unk10;
     if (req->unk20 == unk10)
         unk10 = &req->unk30;
-    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141afaa60, unk10);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_token, unk10);
     JsonWriter_EndObject((Q*)&self->unk21FB8);
     JsonWriter_EndObject((Q*)&self->unk21FB8);
     return a1;

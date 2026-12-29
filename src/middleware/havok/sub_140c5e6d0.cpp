@@ -23,7 +23,7 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" void hkDataObjectDict_selfDestruct(void*);  // 140c62ae0
 
 extern "C" void* sub_140c5e6d0(hkDataObjectDict* self, char a2) {
-    (*(void**)self) = DAT_141a17680;
+    (*(void**)self) = hkDataObjectDict_vftable;
     hkDataObjectDict_selfDestruct(self);
     Struct_140c5e6d0_v* v = (Struct_140c5e6d0_v*)self->unk10;
     if (v) {

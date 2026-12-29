@@ -21,7 +21,7 @@ extern "C" hkbTwistModifier* sub_140b19380(hkbTwistModifier* a1) {
     a1->id = 0xFFFF;
     a1->cloneState = 0;
     *(unsigned char*)&a1->enable = 1;
-    *(void**)a1 = DAT_1419e21d8;
+    *(void**)a1 = hkbTwistModifier_vftable;
     (*(__m128*)&a1->axisOfRotation.x) = *(__m128*)kVec4_1_0_0_0;
     *(unsigned int*)&a1->twistAngle = 0;
     *(unsigned short*)&a1->startBoneIndex = 0xFFFF;

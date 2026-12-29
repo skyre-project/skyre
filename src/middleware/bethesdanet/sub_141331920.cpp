@@ -48,7 +48,7 @@ extern "C" __int64* sub_141331920(__int64* a1, __int64* a2) {
     Slot s1;
     Slot s2;
     Struct_141331920_self* self = (Struct_141331920_self*)g_bnet_ModDetails_dtor_pItem(0x4d0);
-    self->unk00 = DAT_141aef920;
+    self->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_ListCollectionResponse_bnet_HttpResponseInfo_vftable;
     __int64 callable = a2[1];
     __int64* movedPair;
     unsigned char cleanupFlags;
@@ -87,7 +87,7 @@ extern "C" __int64* sub_141331920(__int64* a1, __int64* a2) {
     self->unk4C8 = 0;
     self->unk78 = a2[0xF];
     self->unk4C0 = a2[0x98];
-    self->unk00 = DAT_141aef940;
+    self->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_ListCollectionResponse_bnet_HttpResponseInfo_vftable;
     *a1 = (__int64)self;
     a1[1] = (__int64)bnet_DeleteObject_31df0;
     return a1;

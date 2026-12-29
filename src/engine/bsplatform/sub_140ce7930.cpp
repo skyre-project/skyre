@@ -3,7 +3,8 @@
 // filled by the printf-style formatter 0x140127190 with fmt "%d"-ish and id==-1 ? 0 : id.
 #include <new>
 #include "mem_alloc_free.h"
-extern "C" char str_141b58508[];
+#include "global_names.h"
+extern "C" char DAT_141b58508[];
 extern "C" void FormatString_27190(void* dst, const char* fmt, ...);  // 140127190
 
 namespace {
@@ -22,7 +23,7 @@ struct Rec {
         id = id_;
         int v = 0;
         if (id_ != -1) v = id_;
-        FormatString_27190(&s, str_141b58508, v, fmtArg);
+        FormatString_27190(&s, str_D_2, v, fmtArg);
     }
 };
 }

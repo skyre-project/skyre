@@ -14,7 +14,7 @@ extern "C" char DAT_141820b98[];
 
 extern "C" void sub_140aaf590(hkMemoryTrackStreamWriter* self) {
     int flag = self->ownerShip;
-    *(void**)self = DAT_1419bf0c0;
+    *(void**)self = hkMemoryTrackStreamWriter_vftable;
     if (flag == 0) {
         hkMemoryTrack* p = self->track;
         if (p) {

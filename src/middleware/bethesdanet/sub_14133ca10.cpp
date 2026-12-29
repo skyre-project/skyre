@@ -2,6 +2,7 @@
 // sub_14133ca10: starts a paged search of Creations: one bnet::Mods::SearchPlayerContent request with the search's parameters,
 // whose answer goes to a lambda that keeps a share of the search. Takes the share by value. Returns the number of the operation.
 #include "bs_content_search.h"
+#include "global_names.h"
 
 namespace {
 // Struct_14133ca10_params: the parameters of the search in the client library (as in sub_14132c840); src: SHAPE
@@ -24,7 +25,7 @@ extern "C" bnet::AsyncOperationProxy* sub_1412e6950(bnet::AsyncOperationProxy* r
                                                     bnet::Callback<bnet::OwnedPointer>* callback);  // bnet::Mods::SearchPlayerContent
 
 extern "C" unsigned long long sub_14133ca10(content_search::Shared<Struct_14133ca10_paged>* search /* src: GUESS (high) */) {
-    static constexpr content_search::PageRequest<Struct_14133ca10_paged> kRequest = {DAT_141aefe20, DestroyObject_3b780, vtbl_141ad18c8, sub_1412e6950,
+    static constexpr content_search::PageRequest<Struct_14133ca10_paged> kRequest = {bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_62, DestroyObject_3b780, vtbl_141ad18c8, sub_1412e6950,
                                                                                      "bnet::Mods::SearchPlayerContent"};
     return content_search::RequestPage(kRequest, search);
 }

@@ -3,6 +3,7 @@
 // Builds the /logout request object (vtables, payload move, session_token header) and releases the a2 refs.
 #include <windows.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141435630_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -21,11 +22,11 @@ struct Q;
 
 extern "C" char DAT_141af2038[];
 extern "C" char DAT_141b16378[];
-extern "C" char DAT_141b0d650[];
-extern "C" char DAT_141af2028[];
+extern "C" char str_141b0d650[];
+extern "C" char str_141af2028[];
 extern "C" char DAT_141b16320[];
 extern "C" char DAT_141b06fb0[];
-extern "C" char DAT_141af2398[];
+extern "C" char str_141af2398[];
 extern "C" char DAT_141ae7a98[];
 extern "C" long long DAT_1433513f0;
 
@@ -72,7 +73,7 @@ extern "C" void* sub_141435630(void* object /* src: GUESS (low) */, void* out /*
     Ref r2;
     const wchar_t* v19 = L"application/json";
 
-    bnet_Request_ctor_d39a0(object, 0x10, DAT_141b16320, 1, 0, 1);
+    bnet_Request_ctor_d39a0(object, 0x10, str_logout, 1, 0, 1);
     self->unk00 = DAT_141af2038;
     JsonWriter_ctor_ffec0((char*)&self->unk21FB8);
     self->unk23028 = pay[0];
@@ -83,18 +84,18 @@ extern "C" void* sub_141435630(void* object /* src: GUESS (low) */, void* out /*
     bnet_Request_AddAgentHeader_4a520(self);
     bnet_Request_AddHeader_49740((char*)self, L"Accept", (void**)&v19);
     self->unk00 = DAT_141b16378;
-    sub_1413d4330((long long)self, DAT_141b06fb0);
+    sub_1413d4330((long long)self, str_sessionToken);
     void** operationCopy = sub_1413056d0(src, &r1);
     unsigned long long key = sub_141305380((long long)*operationCopy);
     sub_1413d70e0((char*)self, key);
     ReleaseCB(r1.rc);
     bnet_Request_AddStandardHeaders(self);
     sub_1413d4070();
-    bnet_Request_AddHeader_d4050(self, DAT_141af2398);
+    bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
     void** v9 = std_shared_ptr_shared_ptr_FromAt18(src, &r2);
     const char* text = bnet_Session_GetText_Locked_08c10((char*)*v9);
-    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141b06fb0, (void*)text);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_sessionToken, (void*)text);
     ReleaseCB(r2.rc);
     JsonWriter_EndObject((Q*)&self->unk21FB8);
     ReleaseCB(src[4]);

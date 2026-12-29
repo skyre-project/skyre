@@ -18,8 +18,8 @@ extern "C" size_t DAT_143272ed8;
 extern "C" void* sub_1400e29c0(void) {
     Opaque_1400e29c0_r* r = (Opaque_1400e29c0_r*)(hkxNodeSelectionSet_getVtable());
     DAT_143272ed0 = r;
-    hkxNodeSelectionSetTypeInfo = (void*)DAT_141a15ce0;
-    DAT_143272eb8 = (void*)DAT_141a15cf8;
+    hkxNodeSelectionSetTypeInfo = (void*)str_hkxNodeSelectionSet;
+    DAT_143272eb8 = (void*)str_hkxNodeSelectionSet_2;
     DAT_143272ec0 = (void*)hkxNodeSelectionSet_dtor_479b0;
     DAT_143272ec8 = (void*)sub_140c479d0;
     DAT_143272ed8 = 0x38;

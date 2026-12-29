@@ -7,6 +7,7 @@
 #include "types/GFxValueStorage.h"
 #include "types/GFxEditTextCharacter.h"
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140d94da0_unk110: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -71,7 +72,7 @@ extern "C" bool sub_140d94da0(GFxEditTextCharacter* self) {
             buffer[0] = 0;
             GASEnvironment* environment = (GASEnvironment*)((char* (*)(char*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetASEnvironment)((char*)self);
             Struct_140d94da0_v16* constStringNode = (Struct_140d94da0_v16*)GASStringManager_CreateConstStringNode(
-                ((Struct_140d94da0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk4F8, DAT_141a297b8, 10, 0);
+                ((Struct_140d94da0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk4F8, str_tabEnabled, 10, 0);
             ++constStringNode->unk10;
             unsigned char memberFound = (*(unsigned char (**)(char*, char*, unsigned long long**, char*))((Struct_140d94da0_objectPtr*)unkA8->objectPtr)->unk58)((char*)&unkA8->objectPtr, (char*)&environment->StringContext_pContext, (unsigned long long**)&constStringNode, buffer);
             if (--constStringNode->unk10 == 0)

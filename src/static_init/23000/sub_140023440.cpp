@@ -9,7 +9,7 @@ extern "C" char DAT_1431e0b60[];
 
 extern "C" unsigned long long sub_140023440() {
     unsigned long long r8 = 0, r9 = 0, rax = 0, rcx = 0, rdx = 0;
-    rax = (unsigned long long)DAT_14209e320;
+    rax = (unsigned long long)g_RagdollFurnitureListener;
     rcx = (unsigned long long)hkpEntityListener_dtor_4dc40;
     *(unsigned long long*)g_pRagdollFurnitureListener = rax;
     return crt_atexit(rcx, rdx, r8, r9);

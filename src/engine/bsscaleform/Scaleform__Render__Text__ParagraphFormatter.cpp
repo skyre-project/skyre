@@ -477,7 +477,7 @@ struct Block {
 }
 typedef int64_t i64;
 typedef uint64_t u64;
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" unsigned long long* GString_ctor_fc640(unsigned long long* self, unsigned long long* src);  // 140cfc640
 extern "C" unsigned long long* GString_ctor_fc9d0(unsigned long long* self);  // 140cfc9d0
 extern "C" char* GStringBuffer_ctor_fcaa0(char* a, char* b);  // 140cfcaa0
@@ -1383,7 +1383,7 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* paragraph /* s
                     ((void(__fastcall*)(void*, uint64_t*))(*(const FontFace_vtbl**)f18_3)->Slot_11)(f18_3, &fontInfoStr);  // class: GUESS (confidence: low) (placeholder: class not known)
                     void* f18_4 = ((ScaleformTextLayoutContext*)this)->unk6C0->unk18;
                     int glyphTotal = ((int(__fastcall*)(void*))(*(const FontFace_vtbl**)f18_4)->Slot_0E)(f18_4);  // class: GUESS (confidence: low) (placeholder: class not known)
-                    const char* searchLog = logObj.v157[0] ? logObj.v157[0] : str_141b58020;
+                    const char* searchLog = logObj.v157[0] ? logObj.v157[0] : str_Empty_19;
                     uint64_t rangesText = fontInfoStr & ~3ULL;
                     uint64_t fontNameText = fontNameCopy & ~3ULL;
                     Struct_140cfea00* fontList = (Struct_140cfea00*)GFxTextFormat_GetFontList((GFxTextFormatRecord*)(*imageSlot));

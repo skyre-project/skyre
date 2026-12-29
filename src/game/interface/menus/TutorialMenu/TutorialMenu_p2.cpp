@@ -7,8 +7,8 @@
 #include "types/TutorialMenu.h"
 #include "global_names.h"  // global names
 extern "C" char DAT_141981508[];
-extern "C" char str_141981550[];
-extern "C" char str_1418f4e60[];
+extern "C" char DAT_141981550[];
+extern "C" char DAT_1418f4e60[];
 extern "C" BSScaleformManager* DAT_14369b060;
 extern "C" UIBlurManager* DAT_143230018;
 
@@ -21,11 +21,11 @@ TutorialMenu* TutorialMenu::Construct() {
     *(void**)&this->root = 0;
     this->root.type = 0;
     this->menuFlags = 0x411;
-    if (BSScaleformManager_pInstance->LoadMovie(this, &this->uiMovie, str_141981550, 2, 0.0f)) {
+    if (BSScaleformManager_pInstance->LoadMovie(this, &this->uiMovie, str_TutorialMenu, 2, 0.0f)) {
         this->inputContext = 1;
         this->depthPriority = 0xA;
         void* obj = this->uiMovie;  // src: GUESS (medium)
-        (*(void (**)(void*, void*, const char*))(*(char**)obj + 0x88))(obj, &this->root, str_1418f4e60);
+        (*(void (**)(void*, void*, const char*))(*(char**)obj + 0x88))(obj, &this->root, str_MenuMc);
         g_pUIBlurManager->IncrementBlurCount();
     }
     return this;

@@ -4,6 +4,7 @@
 #include "types/GASEnvironment.h"
 #include "types/GASFnCall.h"
 #include "types/GASGlobalContext.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140db23a0_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -98,6 +99,6 @@ extern "C" void sub_140db23a0(GASFnCall* self) {
         if (--v4->unk10 == 0)
             GASStringNode_ReleaseNode((Obj*)v4);
     } else {
-        GASFnCall_ThisPtrError((char*)self, DAT_14183dd78, 0, 0);
+        GASFnCall_ThisPtrError((char*)self, str_String, 0, 0);
     }
 }

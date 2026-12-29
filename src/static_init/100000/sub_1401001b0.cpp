@@ -33,7 +33,7 @@ extern "C" int sub_1401001b0(void) {
     {
         TagScope g((char*)blk);
         INISettingCollection* obj = (INISettingCollection*)SettingT_INIPrefSettingCollection_InitCollection();
-        obj->InsertSetting((void*)DAT_1420d6ab8);
+        obj->InsertSetting((void*)fLightLODStartFade_Display_Setting);
     }
     return crt_atexit(Setting_fLightLODStartFade_Display_AtExit);
 }

@@ -20,10 +20,10 @@ extern "C" void** sub_140b660e0(hkpCachingShapePhantom* self) {
         int constraintInfo[4];
     };
     static_assert(sizeof(Owner) == 0x20, "hkpConstraintOwner is 0x20 bytes");
-    *(void**)self = DAT_1419f4688;
+    *(void**)self = hkpCachingShapePhantom_vftable;
     Owner o;
     o.v = 0x1FFFF;
-    o.vt = DAT_1419f5600;
+    o.vt = hkpConstraintOwner_vftable;
     int v2 = self->collisionDetails.size - 1;
     long long i = v2;
     if (v2 >= 0) {

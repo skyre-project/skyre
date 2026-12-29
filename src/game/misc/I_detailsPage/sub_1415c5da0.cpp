@@ -69,7 +69,7 @@ extern "C" void* UI_Dialog_ctor(void* self);  // 141607fb0
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 
 extern "C" char vtbl_141b58418[];
-extern "C" char str_141b584c4[];
+extern "C" char DAT_141b584c4[];
 extern "C" char str_141b58894[];
 extern "C" char str_141b588b8[];
 extern "C" char vtbl_141b59938[];
@@ -152,7 +152,7 @@ extern "C" void sub_1415c5da0(Struct_1415c5da0_page* page /* src: GUESS (low) ow
     const char* prompt = (const char*)StringInternMap_GetOrInsert(str_CreationsSurePromptDelete);  // src: GUESS (medium) localized prompt text
     StdString str(prompt);  // src: GUESS (medium) message string built up from several parts
 
-    std_string_append_14530((u64*)&str, str_141b584c4, 1);
+    std_string_append_14530((u64*)&str, str_Space_4, 1);
 
     const Struct_1415c5da0_creationName* creationName = (Struct_1415c5da0_creationName*)page->unk68;  // src: GUESS (low) name of the creation being deleted
     if ((u64)creationName->unk18 >= 0x10)

@@ -187,8 +187,8 @@ struct RefGuard {
 }
 extern "C" char Actor_CanUseMount(Actor* p);  // 1406acc10
 extern "C" char Actor_FindHorsetoRideOnLoad(Actor* p);  // 1406abc90
-extern "C" float dword_1420A0D48;
-extern "C" float dword_1420A0D90;
+extern "C" float DAT_1420a0d48;
+extern "C" float DAT_1420a0d90;
 namespace {
 struct RefGuard_14046ee20 {
     char* p;  // src: GUESS (medium) (held object pointer released on scope exit)
@@ -365,14 +365,14 @@ void BGSProcedureFollow::Process(char** ctx /* src: GUESS (low) */) {
         flag = ((unsigned char)propFlags[8] >> 1) & 1;
     }
 
-    float minVal = dword_1420A0D48;  // src: GUESS (medium)
+    float minVal = fFollowSlowdownZoneWidth;  // src: GUESS (medium)
     Struct_14046ee20_propMax* propMin = (Struct_14046ee20_propMax*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 1u, (Struct_14044bcd0*)((Struct_14046ee20_ctx*)(*ctx))->unk10);  // src: GUESS (medium)
     if (propMin) {
         minVal = propMin->unk10;
     }
     execState->followRadiusMin = minVal;
 
-    float maxVal = dword_1420A0D90;  // src: GUESS (medium)
+    float maxVal = fFollowMatchSpeedZoneWidth;  // src: GUESS (medium)
     Struct_14046ee20_propMax* propMax = (Struct_14046ee20_propMax*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 2u, (Struct_14044bcd0*)((Struct_14046ee20_ctx*)(*ctx))->unk10);  // src: GUESS (medium)
     if (propMax) {
         maxVal = propMax->unk10;

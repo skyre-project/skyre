@@ -29,7 +29,7 @@ __forceinline void FreeBlk(void* p, unsigned int bytes) {
 
 extern "C" void** sub_140b01690(hkbBlenderGenerator* self) {
     hkbBlenderGenerator* blenderGenerator = self;
-    *(void**)blenderGenerator = DAT_1419de110;
+    *(void**)blenderGenerator = hkbBlenderGenerator_vftable;
     if (blenderGenerator->memSizeAndFlags & 0x7fff) {
         int i = 0;
         if (blenderGenerator->children.size > 0) {

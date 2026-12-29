@@ -20,7 +20,7 @@ extern "C" void hkStringPtr_dtor(void* p);  // 140aa77d0
 
 // hkaMeshBinding::~hkaMeshBinding (inline body): frees owned arrays, resets to hkBaseObject vtable
 extern "C" void* sub_140c50c20(hkaMeshBinding* self) {
-    *(void**)self = DAT_141a16148;
+    *(void**)self = hkaMeshBinding_vftable;
     int capacityAndFlags = self->boneFromSkinMeshTransforms.capacityAndFlags;
     self->boneFromSkinMeshTransforms.size = 0;
     if (capacityAndFlags >= 0)

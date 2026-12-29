@@ -13,7 +13,7 @@
 
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long index);
 extern "C" unsigned long DAT_14325a8e0;
-extern "C" char str_1419c09c0[];
+extern "C" char DAT_1419c09c0[];
 extern "C" char str_1419f5768[];
 
 namespace {
@@ -36,10 +36,10 @@ extern "C" void sub_140b6a580(hkpWorld* self, hkpWorldObject* phantom) {
         do {
             long long* arr = (long long*)self->phantomListeners.data;
             if (arr[listenerIndex] != 0) {
-                zoneMark(str_1419f5768);
+                zoneMark(str_TtphntAddCb);
                 long long* listener = (long long*)arr[listenerIndex];
                 ((void (*)(void*, void*))((void**)*(void**)listener)[1])(listener, phantom);
-                zoneMark(str_1419c09c0);
+                zoneMark(str_Et);
             }
             --listenerIndex;
         } while (listenerIndex >= 0);

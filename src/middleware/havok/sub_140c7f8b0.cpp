@@ -64,7 +64,7 @@ extern "C" void* sub_140c7f8b0(void* a1, void* a2, Struct_140c7f8b0_a3* a3, void
         Struct_140c7f8b0_v* v = (Struct_140c7f8b0_v*)mgr3->blockAlloc(0x50);
         v->unk08 = 0x50;
         hkpBvTreeStreamAgent_ctor(v, a2, a1, a3, 0);
-        v->unk00 = DAT_141a19f98;
+        v->unk00 = hkpSymmetricAgent_hkpBvTreeStreamAgent_vftable;
         return v;
     }
 }

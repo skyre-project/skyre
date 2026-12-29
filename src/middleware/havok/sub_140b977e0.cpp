@@ -3,13 +3,14 @@
 #include "types/hkpCharacterContext.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "global_names.h"
 
 extern "C" char DAT_1419f6900[];
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 
 extern "C" hkpCharacterContext* sub_140b977e0(hkpCharacterContext* self, char* manager, int initialState) {
     *(unsigned int*)&self->memSizeAndFlags = 0x1FFFF;
-    *(void**)self = DAT_1419f6900;
+    *(void**)self = hkpCharacterContext_vftable;
     *(char**)&self->stateManager = manager;
     self->currentState = initialState;
     self->previousState = initialState;

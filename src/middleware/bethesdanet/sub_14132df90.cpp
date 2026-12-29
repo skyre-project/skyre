@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: BSTArray_DestroyElements_AndForEach_14132df90  // src: GUESS (confidence: low) (empties the array of the answer, then calls the platform with a function that fills it; 5 when the platform is off)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Clears the holder's element vtables, gates on sub_141252f90, then dispatches a func_impl through vfunc +0x68.
@@ -55,7 +56,7 @@ extern "C" unsigned sub_14132df90(Struct_14132df90_a1* a1, Struct_14132df90_a2* 
     alignas(8) unsigned char f_ff[0x40];  // frame_fix: retail frame object v11 (f), class 25
     typedef FuncImplNoAlloc f_ff_t;
     f_ff_t& f = *reinterpret_cast<f_ff_t*>(f_ff + 0x0);
-    f.vt = DAT_141aefbe0;
+    f.vt = std_Func_impl_no_alloc_lambda_24101325cc54bf1cb4d42a0539f4477f_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
     f.a = (char*)object;
     f.r = &result;
     *(void**)((char*)&f + 0x38) = &f;  // frame_fix: std::function _Impl -> its own storage

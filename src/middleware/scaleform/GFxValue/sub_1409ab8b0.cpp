@@ -68,7 +68,7 @@ static_assert(sizeof(Struct_1409ab8b0_a1) == 0x28, "Struct_1409ab8b0_a1 layout")
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
-extern "C" char DAT_1418eecd4[];
+extern "C" char str_1418eecd4[];
 extern "C" char DAT_141989920[];
 extern "C" char DAT_141978594[];
 extern "C" char DAT_141989928[];
@@ -110,7 +110,7 @@ extern "C" long long sub_1409ab8b0(Struct_1409ab8b0_a1* visitor /* src: GUESS (m
         Rel((char*)visitor);
         visitor->unk10 = 4;
         *(long long*)&visitor->unk18 = categoryName;
-        GFxValue_ObjectInterface_SetMember((void**)o.v9, (char*)o.v11, DAT_1418eecd4, &visitor->unk08, (o.v10 & 0x8f) == 8);
+        GFxValue_ObjectInterface_SetMember((void**)o.v9, (char*)o.v11, str_text, &visitor->unk08, (o.v10 & 0x8f) == 8);
 
         int unk14 = soundCategory->unk14;
         Rel((char*)visitor);
@@ -122,14 +122,14 @@ extern "C" long long sub_1409ab8b0(Struct_1409ab8b0_a1* visitor /* src: GUESS (m
         Rel((char*)visitor);
         visitor->unk10 = 3;
         visitor->unk18 = unk50;
-        GFxValue_ObjectInterface_SetMember((void**)o.v9, (char*)o.v11, DAT_141978594, &visitor->unk08, (o.v10 & 0x8f) == 8);
+        GFxValue_ObjectInterface_SetMember((void**)o.v9, (char*)o.v11, str_value, &visitor->unk08, (o.v10 & 0x8f) == 8);
 
         float f = (float)(soundCategory->unk4E) * kFloat_1p525902em5;
         double unk18 = f;
         Rel((char*)visitor);
         visitor->unk10 = 3;
         visitor->unk18 = unk18;
-        GFxValue_ObjectInterface_SetMember((void**)o.v9, (char*)o.v11, DAT_141989928, &visitor->unk08, (o.v10 & 0x8f) == 8);
+        GFxValue_ObjectInterface_SetMember((void**)o.v9, (char*)o.v11, str_defaultVal, &visitor->unk08, (o.v10 & 0x8f) == 8);
 
         Struct_1409ab8b0_P* P = (Struct_1409ab8b0_P*)visitor->unk20;
         GFxValue_ObjectInterface_PushBack((void**)P->unk00, (char*)P->unk10, &o);

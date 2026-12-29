@@ -1,6 +1,7 @@
 // name: BSPlatform::BSBethesdaPlatform::<operation>AndWait  // src: GUESS (confidence: medium) (starts the operation of the next function and waits for its result)
 // Starts an operation and waits until Bethesda.net has answered. The parameter is passed by value and destroyed here.
 #include "bs_bnet_wait.h"
+#include "global_names.h"
 
 // Two numbers and two texts.
 struct OperationData {
@@ -20,7 +21,7 @@ extern "C" unsigned long long bnet_Mods_UpdateContentPreference(PlatformPart* se
 extern "C" BNetResult sub_1412c43a0(PlatformPart* self, OperationData* data) {
     BNetResult result = BNetResult::kPending;
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->platform)) {
-        StoreResultFunction onResult(DAT_141adff48, &result);
+        StoreResultFunction onResult(std_Func_impl_no_alloc_lambda_b2ed23b10d46bbc149572a2e7226f03f_void_BSPlatform_BNetResult_unsigned_int64_vftab, &result);
         alignas(8) OperationData copy;
         BSPlatform_BSAsyncRequestMap_Wait(bnet_Mods_UpdateContentPreference(self, BSPlatform_ContentId_ContentId_Copy(&copy, data), &onResult));
     } else {

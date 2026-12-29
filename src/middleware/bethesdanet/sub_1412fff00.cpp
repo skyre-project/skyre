@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: JsonText::FromNull  // src: GUESS (confidence: high) (zero-init 0x21-byte object, set +8 = +0, call bnet::StringLength("null") and FixedString::Append(this,"null",len); return this)
 // sub_1412fff00: zero-init 0x21-byte object, set +8 = +0, call sub_14128eb90("null") and sub_1413008e0(this,"null",len); return this.
 
@@ -22,8 +23,8 @@ extern "C" void* sub_1412fff00(Struct_1412fff00_a1* a1) {
         p[3] = 0;
         *(unsigned char*)&a1->unk20 = 0;
         p[1] = *(volatile unsigned long long*)p;
-        unsigned long long n = bnet_StringLength(DAT_1419b67d0);
-        FixedString_Append_008e0(a1, DAT_1419b67d0, n);
+        unsigned long long n = bnet_StringLength(str_null);
+        FixedString_Append_008e0(a1, str_null, n);
     } catch (...) {
         throw;
     }

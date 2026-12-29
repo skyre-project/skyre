@@ -57,9 +57,9 @@ extern "C" void sub_1400a46f0()
                 _Init_thread_footer(&RefrInteraction_LoadGame_guard);
             }
         }
-        void* creator = &DAT_1420b7158;
+        void* creator = &g_AutoRegisterFactory_BSTDerivedCreator_MountInteraction_RefrInteraction_BSTCreateFactoryManager_RefrInteracti;
         try { BSTScatterTable_Insert_3db30(RefrInteraction_LoadGame_static_data_2, &key, &creator, &out); } catch (...) { throw; }
-        DAT_1420b7158 = vtbl_141924268;
+        g_AutoRegisterFactory_BSTDerivedCreator_MountInteraction_RefrInteraction_BSTCreateFactoryManager_RefrInteracti = vtbl_141924268;
     }
     atexit(dtor_14179ac30);
 }

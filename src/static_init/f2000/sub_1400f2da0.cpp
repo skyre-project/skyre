@@ -20,19 +20,19 @@ extern "C" void sub_1417b6b20(void);
 
 namespace {
 struct PathingRestore {
-    ~PathingRestore() { DAT_143350ac8 = (void*)DAT_141ac4e00; }
+    ~PathingRestore() { DAT_143350ac8 = (void*)AutoRegisterPathing_MovementMessageSetStaticPath_BSTSmartPointerPathingFactoryManager_MovementMessage_64_vftab; }
 };
 }
 
 extern "C" int sub_1400f2da0(void* unusedArg /* src: GUESS (low) */) {
     unsigned savedID = MovementMessageSetStaticPath_GetClassType_icrc;
     if (!MovementMessageSetStaticPath_GetClassType_icrc) {
-        BSCRC32_GenerateCRC_e2240(&MovementMessageSetStaticPath_GetClassType_icrc, (const char*)DAT_141ac4e78, 0);
+        BSCRC32_GenerateCRC_e2240(&MovementMessageSetStaticPath_GetClassType_icrc, (const char*)str_MovementMessageSetStaticPath, 0);
         savedID = MovementMessageSetStaticPath_GetClassType_icrc;
     }
     unsigned v5 = savedID;
     char inserted;
-    DAT_143350ac8 = (void*)DAT_141ac4dc0;
+    DAT_143350ac8 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementMessageSetStaticPath_MovementMessage_BSTSmartPointerPathingFacto;
     void** factory = &DAT_143350ac8;
     {
         PathingRestore guard;

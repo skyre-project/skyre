@@ -4,6 +4,7 @@
 #include "types/Struct_140cf5a40.h"
 #include "types/Struct_140571400.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140571640_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -38,7 +39,7 @@ extern "C" char sub_140571640(Struct_140571640_a1* menu /* src: GUESS (medium) *
     Frame f;
     f.o.v7 = 0;
     f.o.v8 = 0;
-    GFxValue_ObjectInterface_GetMember(movieObject->unk00, (VObj*)movieObject->unk10, DAT_1418eeed8, (char*)&f.o, (((int)movieObject->unk08) & 0x8F) == 8);
+    GFxValue_ObjectInterface_GetMember(movieObject->unk00, (VObj*)movieObject->unk10, str_imageTextureName, (char*)&f.o, (((int)movieObject->unk08) & 0x8F) == 8);
     char r = f.o.v8 & 0x8F;
     if (r == 4) {
         void* imageName;

@@ -54,7 +54,7 @@ extern "C" unsigned long long* sub_141425c00(void* object /* src: GUESS (low) */
     } else {
         unsigned char v14 = 0;
         char* json = bnet_HttpResponse_GetJson((char*)src);
-        bool zf = bnet_JsonNode_ReadBool(json, DAT_141b13d50, &v14) == 0;
+        bool zf = bnet_JsonNode_ReadBool(json, str_accepted, &v14) == 0;
         Struct_141425c00_v10* unk23028 = (Struct_141425c00_v10*)self->unk23028;
         if (zf) {
             unk23028->unk88 = unk1E30;
@@ -68,12 +68,12 @@ extern "C" unsigned long long* sub_141425c00(void* object /* src: GUESS (low) */
         } else {
             ((char*)unk23028)[0x80] = 0;
             ((char*)unk23028)[0x4C0] = 1;
-            (*(void (**)(void*, const char*))(*(char**)object + 0x30))(object, DAT_141b13d60);
+            (*(void (**)(void*, const char*))(*(char**)object + 0x30))(object, str_acceptedNotFoundInJson);
             if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)(unsigned int)g_bnet_ResultFromCoreError_int) <= 1)
-                    bnet_Log_BDK_Internal((void*)1, DAT_141b13d80);
+                    bnet_Log_BDK_Internal((void*)1, str_JSONResponseErrorIn_7);
                 if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
-                    bnet_ReportLog_bdk_internal((void*)1, DAT_141b13d80);
+                    bnet_ReportLog_bdk_internal((void*)1, str_JSONResponseErrorIn_7);
             }
             (*(void (**)(void*, void*, unsigned long long))(*(char**)object + 0x20))(object, out, 0x1000000010001ULL);
         }

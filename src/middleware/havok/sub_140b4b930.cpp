@@ -31,7 +31,7 @@ extern "C" float DAT_141b5be28;
 
 extern "C" hkpEntity* sub_140b4b930(hkpEntity* self, int a2) {
     hkpWorldObject_ctor_5dc00(self, a2);
-    *(void**)self = DAT_1419eb6f8;
+    *(void**)self = hkpEntity_vftable;
     *(unsigned int*)&self->constraintsMaster.size = 0x80000000;
     self->constraintsMaster.data = 0;
     self->constraintsSlave.data = 0;
@@ -41,12 +41,12 @@ extern "C" hkpEntity* sub_140b4b930(hkpEntity* self, int a2) {
     self->constraintRuntime.size = 0;
     *(unsigned int*)&self->constraintRuntime.capacityAndFlags = 0x80000000;
     Struct_140b4b930_m* m = (Struct_140b4b930_m*)&self->motion;
-    m->unk00 = DAT_1419eb450;
+    m->unk00 = hkpMotion_vftable;
     if (a2) {
         float f = kFloat_1_copy10;
         m->unk132 = *(int*)&f >> 16;
     }
-    m->unk00 = DAT_1419eb610;
+    m->unk00 = hkpMaxSizeMotion_vftable;
     self->contactListeners.data = 0;
     *(unsigned int*)&self->contactListeners.size = 0x80000000;
     self->actions.data = 0;

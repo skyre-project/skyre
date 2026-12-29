@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: UnescapeJsonUnicode_Append_141349ca0  // src: GUESS (confidence: medium) (copies a text to a string and turns each \uXXXX into UTF-8 bytes)
 // sub_141349ca0 -- JSON-style string unescape into a fixed-capacity buffer object.
 //   (const char* src, long long len, Buf* out) -> len
@@ -57,7 +58,7 @@ extern "C" long long sub_141349ca0(const char* src, long long len, Struct_141349
                 u8 one[2];
                 one[1] = 0;
                 one[0] = u;
-                FixedString_WarnUnless_83470(buf, 1, str_141acd350);
+                FixedString_WarnUnless_83470(buf, 1, str_SourceIsBiggerThanAvailableSpaceOnBuffer);
                 used = ((Struct_141349ca0_buf_3*)buf)->unk08;
                 data = one;
                 cnt = 0x1ff - used;
@@ -70,7 +71,7 @@ extern "C" long long sub_141349ca0(const char* src, long long len, Struct_141349
                 two[2] = 0;
                 two[1] = ((u8)u & 0x3f) | 0x80;
                 two[0] = (u8)(u >> 6) | 0xc0;
-                FixedString_WarnUnless_83470(buf, 1, str_141acd350);
+                FixedString_WarnUnless_83470(buf, 1, str_SourceIsBiggerThanAvailableSpaceOnBuffer);
                 used = ((Struct_141349ca0_buf_3*)buf)->unk08;
                 data = two;
                 cnt = 0x1ff - used;
@@ -85,7 +86,7 @@ extern "C" long long sub_141349ca0(const char* src, long long len, Struct_141349
                 u16 t = u >> 6;
                 three[2] = ((u8)u & 0x3f) | 0x80;
                 three[1] = ((u8)t & 0x3f) | 0x80;
-                FixedString_WarnUnless_83470(buf, 1, str_141acd350);
+                FixedString_WarnUnless_83470(buf, 1, str_SourceIsBiggerThanAvailableSpaceOnBuffer);
                 used = ((Struct_141349ca0_buf_3*)buf)->unk08;
                 data = three;
                 cnt = 0x1ff - used;

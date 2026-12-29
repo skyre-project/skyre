@@ -14,7 +14,7 @@ extern "C" hkbFootIkModifier* sub_140adfed0(hkbFootIkModifier* a1) {
     *(void**)a1 = hkbNode_vftable;
     hkStringPtr_ctor_a77c0((char*)&a1->name);
     a1->id = 0xFFFF;
-    *(void**)a1 = DAT_1419e0558;
+    *(void**)a1 = hkbFootIkModifier_vftable;
     a1->internalLegData.data = 0;
     a1->internalLegData.size = 0;
     a1->internalLegData.capacityAndFlags = 0x80000000;

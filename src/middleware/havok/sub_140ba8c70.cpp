@@ -13,7 +13,7 @@ extern "C" void hkpProjectileGun_clearProjectiles(hkpProjectileGun* self);  // 1
 extern "C" void* hkpFirstPersonGun_dtor_a6b20(hkpFirstPersonGun* self);  // 140ba6b20
 
 extern "C" void* sub_140ba8c70(hkpProjectileGun* p) {
-    *(void**)p = DAT_1419fb440;
+    *(void**)p = hkpProjectileGun_vftable;
     hkpProjectileGun_clearProjectiles(p);
     int n = p->projectiles.capacityAndFlags;
     p->projectiles.size = 0;

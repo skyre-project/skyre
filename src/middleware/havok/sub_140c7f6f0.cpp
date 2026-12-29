@@ -30,6 +30,6 @@ extern "C" void* sub_140c7f6f0(Opaque_140c7f6f0_a1* bodyA, Opaque_140c7f6f0_a2* 
     Struct_140c7f6f0_v9* result = (Struct_140c7f6f0_v9*)alloc->blockAlloc(0x50);
     result->unk08 = 0x50;
     hkpBvTreeStreamAgent_ctor(result, bodyB, bodyA, input, mgr);
-    result->unk00 = DAT_141a19f98;
+    result->unk00 = hkpSymmetricAgent_hkpBvTreeStreamAgent_vftable;
     return result;
 }

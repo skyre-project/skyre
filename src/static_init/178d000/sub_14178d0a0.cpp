@@ -16,6 +16,6 @@ extern "C" void** sub_14178d0a0() {
         bTempEffectFactoriesInitialized = 1;
     }
     g_ITempEffectFactory_FactoryTable_Init_ptr = 0;
-    DAT_1420b2eb0 = (void*)ITempEffectFactory_vftable;
+    g_ConcreteTempEffectFactory_BSTempEffect_1 = (void*)ITempEffectFactory_vftable;
     return (void**)ITempEffectFactory_vftable;
 }

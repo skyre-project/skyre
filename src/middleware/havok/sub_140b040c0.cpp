@@ -42,7 +42,7 @@ extern "C" hkbPoseMatchingGenerator* sub_140b040c0(hkbPoseMatchingGenerator* p) 
     *(uint64_t*)&p->endIntervalWeight = 0;
     *(uint32_t*)&p->beginIntervalIndex = 0;
     *(uint16_t*)&p->initSync = 0;
-    *(void**)p = DAT_1419de8b0;
+    *(void**)p = hkbPoseMatchingGenerator_vftable;
     *(uint32_t*)&p->blendSpeed = 0x3F800000u;
     *(uint32_t*)&p->minSpeedToSwitch = 0x3E4CCCCDu;
     *(uint64_t*)&p->minSwitchTimeNoError = 0x3E4CCCCDull;

@@ -2,6 +2,7 @@
 // Layout: types/hkbPoseMatchingGenerator.h
 #include "types/hkbPoseMatchingGenerator.h"
 #include <stdint.h>
+#include "global_names.h"
 extern "C" void hkbBlenderGenerator_ctor(void* a, void* b);  // 140b01500
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" char DAT_1419de8b0[];
@@ -13,7 +14,7 @@ char* hkbPoseMatchingGenerator::ctor(hkbPoseMatchingGenerator* gen /* src: FO4_P
     SKD_FN(140b04210);
     hkbBlenderGenerator_ctor(this, gen);
     *(long long*)&this->currentMatch = -1;
-    *(void**)this = DAT_1419de8b0;
+    *(void**)this = hkbPoseMatchingGenerator_vftable;
     *(long long*)&this->timeSinceBetterMatch = 0;
     this->resetCurrentMatchLocalTime = 0;
     this->poseMatchingUtility = 0;

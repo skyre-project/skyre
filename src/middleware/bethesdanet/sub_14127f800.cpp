@@ -19,19 +19,19 @@ extern "C" unsigned long long* sub_14127f800(unsigned long long* self, unsigned 
     if (a4 < 0x10) {
         if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 0)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_BSPlatform_BNet_FillContentInfo_index) <= 0)
-                bnet_Logger_Log_bnet_BdkMemoryLogT(0, DAT_141acd8d0, 0x10u);
+                bnet_Logger_Log_bnet_BdkMemoryLogT(0, str_bnetStdFunctionalAllocation, 0x10u);
             if (bnet_Logger_GoesToReport(0, g_BSPlatform_BNet_FillContentInfo_index))
-                bnet_ReportLog_bdk_memory(0, DAT_141acd8d0, 0x10u);
+                bnet_ReportLog_bdk_memory(0, str_bnetStdFunctionalAllocation, 0x10u);
         }
         unsigned long long* copy = (unsigned long long*)g_bnet_ModDetails_dtor_pItem(0x10);
         *self = (unsigned long long)copy;
-        *copy = (unsigned long long)DAT_141ad1cd8;
+        *copy = (unsigned long long)bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_7;
         self[1] = (unsigned long long)bnet_DeleteObject_7f340;
         return self;
     } else {
         *self = (unsigned long long)out;
         self[1] = (unsigned long long)DestroyObject_84e60;
-        *out = (unsigned long long)DAT_141ad1cd8;
+        *out = (unsigned long long)bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_7;
         return self;
     }
 }

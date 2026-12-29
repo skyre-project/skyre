@@ -273,8 +273,8 @@ extern "C" char vtbl_14198d910[];
 extern "C" char vtbl_14198d928[];
 extern "C" char DAT_1418e5f80[];
 extern "C" char DAT_1418e5f84[];
-extern "C" char str_1418e5f90[];
-extern "C" char str_1418e5f94[];
+extern "C" char DAT_1418e5f90[];
+extern "C" char DAT_1418e5f94[];
 extern "C" char DAT_141b54568[];
 namespace {
 
@@ -714,7 +714,7 @@ extern "C" void sub_140a1b040(char* a, char* b, char* c);
 extern "C" char DAT_14199bbc0[];
 extern "C" char DAT_14199bba8[];
 extern "C" char DAT_1418a648c[];
-extern "C" char DAT_1418a6498[];
+extern "C" char str_1418a6498[];
 namespace {
 // Saves a TLS tag byte, sets it to 0x19 for the scope, and restores the old value on exit.
 struct TagScope_140a1b080 {
@@ -774,7 +774,7 @@ extern "C" char str_14199a0a8[];
 extern "C" char str_14199ccc8[];
 extern "C" char str_14199cce0[];
 extern "C" char str_14185b090[];
-extern "C" char str_14199c798[];
+extern "C" char DAT_14199c798[];
 namespace {
 struct TagGuard {
     unsigned* p;
@@ -1971,7 +1971,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
             }
         }
         StoryArgsMid args;    // 0x38: sub_1409d2800 writes 4 convs, ev +0x20, vm +0x28, count +0x30
-        void* r = ((Fn2800)BGSStoryEventArgs_ctor_d2800)(&args, (char*)storyEvent, vm, str_R1, str_R2, str_1418e5f90, str_1418e5f94, 0, 0);
+        void* r = ((Fn2800)BGSStoryEventArgs_ctor_d2800)(&args, (char*)storyEvent, vm, str_R1, str_R2, str_L1, str_V1, 0, 0);
         ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryArrest, r);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSCastMagicEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_30 > boot_tls2a08) {
@@ -1983,7 +1983,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
             }
         }
         StoryArgsMid args;    // 0x38: sub_1409d26f0 writes up to +0x34
-        void* r = ((Fn26f0)StoryEventArguments_ctor)(&args, storyEvent, vm, str_R1, str_R2, str_1418e5f90, str_F1, 0, 0);
+        void* r = ((Fn26f0)StoryEventArguments_ctor)(&args, storyEvent, vm, str_R1, str_R2, str_L1, str_F1, 0, 0);
         ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryCastMagic, r);  // class: RECORDED (receiver seen in the original game)
     }
 }
@@ -2202,7 +2202,7 @@ long long SkyrimScript::BindBGSMusicTypeToScript(void** objSlot /* src: GUESS (l
     Struct_140a1b080_addFn* removeFn = (Struct_140a1b080_addFn*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
     if (removeFn) {
         // NativeFunctionBase init for the Remove function object
-        ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(removeFn, DAT_1418a6498, str_MusicType, 0, 0);
+        ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(removeFn, str_Remove, str_MusicType, 0, 0);
         removeFn->unk00 = BSScript_NativeFunction0_BGSMusicType_void_vftable;
         removeFn->unk50 = (void*)sub_140a1b040;
         unsigned savedTag2 = *tagSlot;  // src: GUESS (low)
@@ -2325,7 +2325,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_140a1d240_forceStartFn* stopFn = (Struct_140a1d240_forceStartFn*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (low)
     if (stopFn) {
-        ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(stopFn, str_14199c798, str_Scene, 0, 0);
+        ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(stopFn, str_Stop, str_Scene, 0, 0);
         stopFn->unk00 = vtbl_14199c9c0;
         stopFn->unk50 = (void*)sub_140a1d210;
         unsigned savedTag6 = *tlsTag;  // src: GUESS (medium)

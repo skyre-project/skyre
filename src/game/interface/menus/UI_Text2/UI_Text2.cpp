@@ -12,7 +12,7 @@ extern "C" char* sub_141181d10(void* obj /* src: GUESS (low) */);
 extern "C" void GRefCountNTSImpl_Release(void* mem /* src: GUESS (low) */);  // 140cf3270
 extern "C" char DAT_141b5abe8[];
 extern "C" const unsigned char DAT_141b5c180[16];
-extern "C" char DAT_141b584c8[];
+extern "C" char str_141b584c8[];
 extern "C" void* DAT_14369ade0;
 namespace {
 struct RectArg {
@@ -45,7 +45,7 @@ char* UI_Text2::Init() {
     this->debugText = nullptr;
     char* src = sub_141181d10(g_pGFxDrawTextManager);  // src: GUESS (low)
     UI_TextFormat_ctor(&self->unk98, src);
-    BSFixedString_Set(&self->unkB0, DAT_141b584c8);
+    BSFixedString_Set(&self->unkB0, str_StartMenuFont);
     this->unkA8 = 0x41700000;
     *(unsigned short*)&self->unkB9 = 0x101;
     this->unk98 = 0xFFFFFFFF;

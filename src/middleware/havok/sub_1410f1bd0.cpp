@@ -288,9 +288,9 @@ extern "C" bool* sub_1410f1bd0(Struct_1410f1bd0_hull* self /* src: GUESS (high) 
         char message[0x200];
         Struct_1410f1bd0_errStream stream;
         hkErrStream_ctor(&stream, message, 0x200);
-        hkOstream_write_char_const(&stream, DAT_141a978f0);
+        hkOstream_write_char_const(&stream, str_InvalidDimemsionsForThatOperation);
         void** handlerVtbl = *static_cast<void***>(hkSingleton_hkError_s_instance);
-        if (((ErrorMessageFn)handlerVtbl[3])(hkSingleton_hkError_s_instance, 3, 0x172cdf48, message, DAT_141a97918, 0x18f))
+        if (((ErrorMessageFn)handlerVtbl[3])(hkSingleton_hkError_s_instance, 3, 0x172cdf48, message, str_GeometryProcessingConvexHull, 0x18f))
             __debugbreak();
         hkOstream_dtor_aeed0(&stream);
         break;

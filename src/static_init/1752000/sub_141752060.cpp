@@ -10,13 +10,13 @@ extern "C" char DAT_1420a05a8[];
 
 namespace {
 struct SettingGuard {
-    ~SettingGuard() { ((Setting*)DAT_1420a05a8)->Destroy(); }
+    ~SettingGuard() { ((Setting*)fDetectionActionTimer_Setting)->Destroy(); }
 };
 }
 
 extern "C" void sub_141752060() {
     SettingGuard g;
-    *(void**)DAT_1420a05a8 = (void*)SettingT_GameSettingCollection_vftable;
+    *(void**)fDetectionActionTimer_Setting = (void*)SettingT_GameSettingCollection_vftable;
     void* v = GameSettingCollection_GetSingleton();
-    ((void (*)(void*, void*))(*(const GameSettingCollection_vtbl**)v)->Remove)(v, (void*)DAT_1420a05a8);  // class: GUESS (confidence: medium) (read, not recorded)
+    ((void (*)(void*, void*))(*(const GameSettingCollection_vtbl**)v)->Remove)(v, (void*)fDetectionActionTimer_Setting);  // class: GUESS (confidence: medium) (read, not recorded)
 }

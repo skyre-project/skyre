@@ -22,7 +22,7 @@ extern "C" hkbAttachmentModifier* sub_140b05560(hkbAttachmentModifier* a1, hkbAt
     hkbNode_ctor((void**)a1, (char*)mod);
     *(void* volatile*)a1 = hkbModifier_vftable;
     a1->enable = (unsigned char)mod->enable;
-    *(void**)a1 = DAT_1419dec30;
+    *(void**)a1 = hkbAttachmentModifier_vftable;
     a1->sendToAttacherOnAttach.payload = 0;
     a1->sendToAttacherOnAttach.id = -1;
     a1->sendToAttacheeOnAttach.id = -1;

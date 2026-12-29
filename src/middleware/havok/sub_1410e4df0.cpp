@@ -13,7 +13,7 @@ extern "C" void WaitForHandleInfinite(char* a);  // 140c03c10
 extern "C" void hkCpuJobThreadPool_waitForCompletion(hkCpuJobThreadPool* a);  // 1410e4f40
 
 extern "C" void** sub_1410e4df0(hkCpuJobThreadPool* self) {
-    *(void**)self = DAT_141a96f98;
+    *(void**)self = hkCpuJobThreadPool_vftable;
     hkCpuJobThreadPool_waitForCompletion(self);
     int index = 0;
     int innerIndex = 0;

@@ -20,7 +20,7 @@ struct FlipCtx {
 struct Opaque_140c7fe50_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" __int64 sub_140c7fe50(Opaque_140c7fe50_a1* self, long long bodyA, long long bodyB, long long input, __int64 collector) {  // a2: retail forwards rdx whole (mov r8, rdx)
     FlipCtx c;
-    c.vt = DAT_141a19ad8;
+    c.vt = hkpSymmetricAgentFlipCollector_vftable;
     c.p = collector;
     c.f = kFloat_3p40282e38;
     return hkpShapeCollectionAgent_getClosestPoints(self, (long long*)bodyB, bodyA, input, &c);

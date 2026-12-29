@@ -2,6 +2,7 @@
 // Constructs a game-code-login object: base init, vtable store, sub-object init and setup calls; returns this.
 #include <windows.h>
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1414354e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -27,11 +28,11 @@ extern "C" void sub_1413d4330(long long param_1, void* param_2);
 
 extern "C" void* sub_1414354e0(Struct_1414354e0_a1* self, void* a2, long long a3) {
     try {
-        SessionTokenRequest_ctor(self, str_141b16258, 0, a3, 0x10);
+        SessionTokenRequest_ctor(self, str_gameCodeLogin, 0, a3, 0x10);
         self->unk00 = DAT_141b16298;
-        sub_1413d4330((long long)self, str_141b0cb74);
+        sub_1413d4330((long long)self, str_code);
         JsonWriter_BeginObject((char*)&self->unk21FB8);
-        JsonWriter_WriteTextMember(&self->unk21FB8, str_141b0cb74, a2);
+        JsonWriter_WriteTextMember(&self->unk21FB8, str_code, a2);
         JsonWriter_EndObject((Q*)&self->unk21FB8);
     } catch (...) {
         throw;

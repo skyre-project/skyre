@@ -15,8 +15,8 @@ extern "C" void** sub_140b9b2a0(Obj_sub_140b9b2a0* a1) {
     if (a1) {
         a1->__vftable = hkpAction_vftable_2;
         hkStringPtr_ctor_a77c0((char*)(a1 + 5));
-        a1->__vftable = DAT_1419fa150;
-        result = (void**)DAT_1419fa150;
+        a1->__vftable = hkpReorientAction_vftable;
+        result = (void**)hkpReorientAction_vftable;
         return result;
     }
     return 0;

@@ -58,7 +58,7 @@ extern "C" unsigned long long* sub_14115a9b0(__m128* a1, unsigned long long a2, 
     Struct_14115a9b0_v* v = (Struct_14115a9b0_v*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14115a9b0_cur* cur = (Struct_14115a9b0_cur*)v->unk08;
     if ((unsigned long long)cur < v->unk18) {
-        cur->unk00 = str_141a995e0;
+        cur->unk00 = str_TtqueryAabb;
         unsigned long long t = __rdtsc();
         cur->unk08 = t;
         v->unk08 = (unsigned long long)&cur->unk10;

@@ -90,7 +90,7 @@ extern "C" void sub_1416181d0(char* a1, int a2, void*** a3);
 
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" void* vtbl_141b59880[];
 extern "C" void* vtbl_141b5b538[];
 extern "C" __m128 DAT_141b5c180;
@@ -174,7 +174,7 @@ extern "C" void sub_1416192c0(Struct_1416192c0_self* self /* src: GUESS (high) *
         s.cap = 0xf;
         s.buf[0] = 0;
         *(void**)((char*)&s + 0x38) = &s;  // frame_fix: std::function _Impl -> its own storage
-        std_string_assign_0d1b0((long long*)&s, str_141b58020, 0);
+        std_string_assign_0d1b0((long long*)&s, str_Empty_19, 0);
         Rect r;
         r.v = kVec4_0_0_1_1;
         *(void**)((char*)&s + 0x38) = &s;  // frame_fix: std::function _Impl -> its own storage

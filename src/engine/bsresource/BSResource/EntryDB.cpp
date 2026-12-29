@@ -487,7 +487,7 @@ struct FullObj;
 extern "C" void sub_14042adb0(FullObj* a1);
 extern "C" void sub_14042c8e0(unsigned long long base, unsigned long long item);
 extern "C" void BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_FlushReleases_2d4a0(long long param_1, char param_2);  // 14042d4a0
-extern "C" char off_1418BE998[];
+extern "C" char DAT_1418be998[];
 extern "C" uint64_t DAT_1431e1180;
 namespace {
 struct BaseGuard {
@@ -876,7 +876,7 @@ EntryDB* EntryDB::DeletingDtor_14042b4e0(unsigned int flags /* src: GUESS (low) 
 EntryDB* EntryDB::DeletingDtor_14042b680(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14042b680);
     Struct_14042b680_self* self /* src: GUESS (high) */ = (Struct_14042b680_self*)this;
-    *(uint64_t*)self = (uint64_t)off_1418BE998;
+    *(uint64_t*)self = (uint64_t)BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_vftable;
     {
         BaseGuard bg{(void**)self};
         u64 queueCount = 8;  // src: GUESS (medium)

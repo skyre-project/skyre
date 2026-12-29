@@ -21,7 +21,7 @@ extern "C" hkbStateMachine* sub_140af1980(hkbStateMachine* a1) {
     hkStringPtr_ctor_a76c0((char*)&a1->name);
     a1->id = 0xFFFF;
     a1->cloneState = 0;
-    *(void**)a1 = DAT_1419e37f0;
+    *(void**)a1 = hkbStateMachine_vftable;
     a1->eventToSendWhenStateOrTransitionChanges.id = -1;
     a1->eventToSendWhenStateOrTransitionChanges.payload = 0;
     a1->eventToSendWhenStateOrTransitionChanges.sender = 0;

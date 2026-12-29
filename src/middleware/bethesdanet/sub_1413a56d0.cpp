@@ -98,9 +98,9 @@ __forceinline void ReportMissingCallback() {
     if (bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 4))
         return;
     if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 4)
-        bnet_Log_BDK_Network_f8170(4, DAT_141b025d0);
+        bnet_Log_BDK_Network_f8170(4, str_CallToOnCompletionWithMCallbackNull);
     if (bnet_Logger_GoesToReport(4, g_bnet_WebSocketJob_CheckReceiveFrame_index))
-        bnet_ReportLog_bdk_network_f81e0(4, DAT_141b025d0);
+        bnet_ReportLog_bdk_network_f81e0(4, str_CallToOnCompletionWithMCallbackNull);
 }
 
 }  // namespace

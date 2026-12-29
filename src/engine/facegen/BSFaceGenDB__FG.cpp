@@ -88,7 +88,7 @@ struct EntryHandle {
 
 }
 extern "C" char BSResource_IEntryDB_ExistsIn(void* a, void* b);
-extern "C" char DAT_1417f75e0[];
+extern "C" char str_1417f75e0[];
 namespace {
 // Struct_140428a80_cache: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140428a80_cache {
@@ -101,7 +101,7 @@ static_assert(sizeof(Struct_140428a80_cache) == 0x20, "Struct_140428a80_cache la
 }
 extern "C" long long BSResource_FindEntrySlot(void* self, void* key, void* def);
 extern "C" void sub_14042f150(void* old);
-extern "C" char unk_1420B06A0[];
+extern "C" char DAT_1420b06a0[];
 extern "C" int sub_14042f9c0(void* mgr, char* path, Struct_1404291e0* out, bool flag, int prio, char* extra);
 
 // sub_1404286e0  name: BSFaceGenDB::FG::Demand  // src: FO4_PDB (order: between 1404286d0 and 140428a20; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 731, here 821)
@@ -229,7 +229,7 @@ __int64 BSFaceGenDB__FG::ExistsIn(char* relPath /* src: GUESS (medium) */) {
     slf_Destination_t1& savedPath = *reinterpret_cast<slf_Destination_t1*>(slf_Destination + 0x0 + 0x108);  // src: GUESS (low)
     static_assert(sizeof(slf_Destination_t1) <= 0x8, "splitlocal_fix: savedPath overruns its retail slot");
     long long pathState[2];  // src: GUESS (low)
-    const char* prefixedPath = BSResource_PrepareName(Destination, 0x104, relPath, DAT_1417f75e0);  // src: GUESS (medium)
+    const char* prefixedPath = BSResource_PrepareName(Destination, 0x104, relPath, str_Meshes);  // src: GUESS (medium)
     long long helperArg = (*(long long*)&BSResource_EntryDB_BSFaceGenDB_pInstance);  // src: GUESS (low)
     savedPath = (__int64)prefixedPath;
     Struct_140ec9c20* helperResult = (Struct_140ec9c20*)BSResource_ID_ctor(pathState, prefixedPath);  // src: GUESS (low)
@@ -265,11 +265,11 @@ bool BSFaceGenDB__FG::GetCached(char* Source /* src: GUESS (high) */, s64* outEn
             Sleep(0);
         }
     }
-    long long* slot = (long long*)BSResource_FindEntrySlot(cache, key, unk_1420B06A0);  // src: GUESS (medium) hash bucket slot
+    long long* slot = (long long*)BSResource_FindEntrySlot(cache, key, g_BSResource_EntryDB_GetOrCreateEntry_2b810_pNode);  // src: GUESS (medium) hash bucket slot
     if (slot) {
         BSResourceCachedMeshEntry* entry = (BSResourceCachedMeshEntry*)*slot;  // src: GUESS (medium) entry pointer in the bucket
         if (entry) {
-            if ((char*)entry != unk_1420B06A0 && entry->dirCRC == (int)key->unk08 && (long long)entry->unk00 == *(long long*)key && (((entry->stateAndRefCount & 0x70000000) - 0x30000000) & 0xEFFFFFFF) == 0) {
+            if ((char*)entry != g_BSResource_EntryDB_GetOrCreateEntry_2b810_pNode && entry->dirCRC == (int)key->unk08 && (long long)entry->unk00 == *(long long*)key && (((entry->stateAndRefCount & 0x70000000) - 0x30000000) & 0xEFFFFFFF) == 0) {
                 _InterlockedIncrement((volatile long*)&entry->stateAndRefCount);
                 ++cache->unk14;
                 result = (long long)entry;

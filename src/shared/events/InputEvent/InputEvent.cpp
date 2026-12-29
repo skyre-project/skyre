@@ -43,7 +43,7 @@ extern "C" void BSFixedString_ctor_b0f90(void* obj, const void* str);
 extern "C" void dtor_14173dc40(void);
 extern "C" extern char DAT_14219e540[];  // the singleton
 extern "C" extern int DAT_14219e548;  // thread-safe static guard
-extern "C" extern char str_141b58020[];
+extern "C" extern char DAT_141b58020[];
 struct ButtonEvent;
 namespace {
 // Struct_1407b1690_this_1407b1690: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -148,7 +148,7 @@ void* InputEvent::QUserEvent_14017eed0() {
         _Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
         if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
             try {
-                BSFixedString_ctor_b0f90(singleton, str_141b58020);  // src: GUESS (low)
+                BSFixedString_ctor_b0f90(singleton, str_Empty_19);  // src: GUESS (low)
             } catch (...) {
                 _Init_thread_abort(&PathFollowerStatePlayIdle_LoadGame_guard);
                 throw;

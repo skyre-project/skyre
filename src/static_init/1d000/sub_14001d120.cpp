@@ -9,6 +9,6 @@ extern "C" char DAT_1431dfb28[];
 extern "C" const char DAT_1418368d8[];
 
 extern "C" void sub_14001d120() {
-  try { BSFixedString_ctor_b0f90(g_strconditional, DAT_1418368d8); } catch (...) { throw; }
+  try { BSFixedString_ctor_b0f90(g_strconditional, str_conditional); } catch (...) { throw; }
   crt_atexit(BSFixedString_Release_On_4a380);
 }

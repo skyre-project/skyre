@@ -117,7 +117,7 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" unsigned int DAT_14325a844;
 extern "C" char str_141a11dc0[];
 extern "C" char str_141a11dd0[];
-extern "C" char str_141a11be8[];
+extern "C" char DAT_141a11be8[];
 extern "C" char str_1419ba240[];
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkTransform_setInverse(void* out, void* in);  // 140aa4330
@@ -129,8 +129,8 @@ extern "C" __int64 sub_140c34cc0(hkBvTreeAgent3* self /* src: GUESS (medium) */,
     Struct_140c34cc0_Value* Value = (Struct_140c34cc0_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c34cc0_v8* unk08 = (Struct_140c34cc0_v8*)Value->unk08;
     if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = str_141a11dc0;
-        unk08->unk10 = str_141a11dd0;
+        unk08->unk00 = str_LtBvTree3;
+        unk08->unk10 = str_StQueryTree;
         unsigned long long t = __rdtsc();
         unk08->unk08 = t;
         Value->unk08 = (unsigned long long)&unk08->unk18;
@@ -151,7 +151,7 @@ extern "C" __int64 sub_140c34cc0(hkBvTreeAgent3* self /* src: GUESS (medium) */,
     Struct_140c34cc0_v16* monitorStream = (Struct_140c34cc0_v16*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c34cc0_v17* timerCommand = (Struct_140c34cc0_v17*)monitorStream->unk08;
     if ((unsigned long long)timerCommand < monitorStream->unk18) {
-        timerCommand->unk00 = str_141a11be8;
+        timerCommand->unk00 = str_StNarrow;
         unsigned long long t = __rdtsc();
         timerCommand->unk08 = t;
         monitorStream->unk08 = (unsigned long long)&timerCommand->unk10;

@@ -34,9 +34,9 @@ extern "C" char DAT_1420bce08[];
 
 extern "C" long long sub_140c293b0(hkpStorageExtendedMeshShape* self) {
     hkpStorageExtendedMeshShape* storageExtendedMeshShape = self;
-    *(void**)storageExtendedMeshShape = DAT_141a10478;
+    *(void**)storageExtendedMeshShape = hkpStorageExtendedMeshShape_vftable;
     int index = 0;
-    ((Struct_140c293b0_a1*)storageExtendedMeshShape)->unk20 = DAT_141a104f8;
+    ((Struct_140c293b0_a1*)storageExtendedMeshShape)->unk20 = hkpStorageExtendedMeshShape_vftable_20;
     if (storageExtendedMeshShape->meshstorage.size > 0) {
         long long offset = 0;
         do {

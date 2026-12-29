@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: createInstance  // src: LE_MAP (?createInstance@@YAPAVhkReferencedObject@@XZ, matched by the vtables it references: hkSerializeDeprecated)
 // sub_140c791f0 -- hkSingleton create function for hkSerializeDeprecated: function-local static object at
 // DAT_1432738e8 {vftable 0x141a197f8, u16 memSizeAndFlags = 0xffff / refcount 1 at +8} constructed once
@@ -18,7 +19,7 @@ extern "C" void** sub_140c791f0() {
         _Init_thread_header(&DAT_1432738f8);
         if (DAT_1432738f8 == -1) {
             DAT_1432738f0 = 0x1ffff;
-            DAT_1432738e8 = DAT_141a197f8;
+            DAT_1432738e8 = hkSerializeDeprecated_vftable;
             atexit(hkBaseObject_dtor_b0d50);
             _Init_thread_footer(&DAT_1432738f8);
         }

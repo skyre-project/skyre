@@ -32,7 +32,7 @@ extern "C" char* sub_140acb240(hkbBehaviorGraph* a1) {
     hkStringPtr_ctor_a76c0((char*)(unsigned char*)&a1->name);
     a1->id = 0xFFFF;
     *(unsigned char*)&a1->cloneState = 0;
-    (*(void**)a1) = DAT_1419c09f0;
+    (*(void**)a1) = hkbBehaviorGraph_vftable;
     a1->variableMode = 0;
     *(unsigned long long*)&a1->uniqueIDPool.data = 0;
     *(unsigned int*)&a1->uniqueIDPool.size = 0;

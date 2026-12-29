@@ -10,5 +10,5 @@ extern "C" char str_141a95b80[];
 
 // Forwards the hkbRaiseEventCommand registration to sub_140ab1660 and returns its result.
 extern "C" long long sub_1400eeab0() {
-    return hkClass_ctor(DAT_143339140, (const char*)str_141a95b80, hkReferencedObjectClass, 0x20, (void*)0, (void*)0, (void*)0, 0, DAT_141a949b0, 3, (void*)0, (void*)0, 0, 0);
+    return hkClass_ctor(DAT_143339140, (const char*)str_hkbRaiseEventCommand, hkReferencedObjectClass, 0x20, (void*)0, (void*)0, (void*)0, 0, DAT_141a949b0, 3, (void*)0, (void*)0, 0, 0);
 }

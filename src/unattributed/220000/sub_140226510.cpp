@@ -27,9 +27,9 @@ struct Struct_140226510_node {
 static_assert(sizeof(Struct_140226510_node) == 0x128, "Struct_140226510_node layout");
 }
 extern "C" char str_141803838[];
-extern "C" char str_141803860[];
-extern "C" char str_141802330[];
-extern "C" char str_141802320[];
+extern "C" char DAT_141803860[];
+extern "C" char DAT_141802330[];
+extern "C" char DAT_141802320[];
 // FindSubstringCI (sub_140226a70): case-insensitive substring search, returns non-null on match.
 extern "C" char* BSstristr(const char* name, void* key);  // 140226a70
 
@@ -41,9 +41,9 @@ extern "C" unsigned long long sub_140226510(Struct_140226510_obj* obj /* src: GU
     char* name = (char*)obj->unk10;  // src: GUESS (medium) object name string at +0x10
     if (name != nullptr && *name != 0 &&
         (BSstristr(name, str_EditorMarker) != nullptr ||
-         BSstristr(name, str_141803860) != nullptr ||
-         BSstristr(name, str_141802330) != nullptr ||
-         BSstristr(name, str_141802320) != nullptr)) {
+         BSstristr(name, str_LRTMarker) != nullptr ||
+         BSstristr(name, str_AnimInteractionMarker) != nullptr ||
+         BSstristr(name, str_FurnitureMarker) != nullptr)) {
         unsigned int bits = obj->unkF4;  // src: GUESS (medium) flag word at +0xf4
         if (*flagPtr == 0) {
             bits = bits & 0xfffffffeu;

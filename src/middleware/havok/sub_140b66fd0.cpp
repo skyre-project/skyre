@@ -8,7 +8,7 @@ extern "C" char DAT_1419eb528[];
 extern "C" char DAT_141820b98[];
 
 extern "C" void** sub_140b66fd0(hkpKeyframedRigidMotion* self) {
-    *(void**)self = DAT_1419eb528;
+    *(void**)self = hkpKeyframedRigidMotion_vftable;
     hkpMaxSizeMotion* savedMotion = self->savedMotion;
     if (savedMotion)
         hkReferencedObject_RemoveReference((RefObj*)savedMotion);

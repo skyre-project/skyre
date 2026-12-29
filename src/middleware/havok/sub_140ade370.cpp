@@ -16,10 +16,10 @@ extern "C" void** sub_140ade370(hkbEvaluateHandleModifier* a1) {
         *(void**)a1 = hkbNode_vftable;
         hkStringPtr_ctor_a77c0((char*)&a1->name);
         a1->id = 0xFFFF;
-        *(void**)a1 = DAT_1419dfed8;
-        *(void**)&a1->oldHandle = DAT_1419dd4b8;
+        *(void**)a1 = hkbEvaluateHandleModifier_vftable;
+        *(void**)&a1->oldHandle = hkbHandle_vftable;
         *(unsigned int*)&a1->oldHandle.memSizeAndFlags = 0x1FFFF;
-        return (void**)DAT_1419dd4b8;
+        return (void**)hkbHandle_vftable;
     }
     return 0;
 }

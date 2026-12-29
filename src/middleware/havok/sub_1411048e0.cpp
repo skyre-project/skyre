@@ -2,6 +2,7 @@
 // sub_1411048e0: build hkbRaiseEventCommand on stack and dispatch via sub_141123fe0(a1+0x10, &cmd)
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1411048e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -28,7 +29,7 @@ struct RaiseEventCmd {
 extern "C" void sub_1411048e0(Struct_1411048e0_a1* display /* src: GUESS (medium) */, void* a2, int* eventId /* src: GUESS (medium) */) {
     RaiseEventCmd cmd;
     cmd.payload = a2;
-    cmd.vt = DAT_141a958d0;
+    cmd.vt = hkbRaiseEventCommand_vftable;
     cmd.value = *eventId;
     cmd.id = 0x1FFFF;
     cmd.flag = 0;

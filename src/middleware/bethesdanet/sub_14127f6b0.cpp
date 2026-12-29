@@ -63,9 +63,9 @@ extern "C" void** sub_14127f6b0(void** self, char* a2, Struct_14127f6b0_a3* obje
     Struct_14127f6b0_v4* curObject = (Struct_14127f6b0_v4*)object;
     void* deleter;
     if (a4 >= 0x58) {
-        object->unk00 = DAT_141ad1b70;
+        object->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_3;
         ::new ((char*)&object->unk08) LambdaPayload(a2);
-        curObject->unk00 = DAT_141ad1b98;
+        curObject->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_4;
         deleter = (void*)DestroyObject_84e50;
     } else {
         if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 0)) {
@@ -75,9 +75,9 @@ extern "C" void** sub_14127f6b0(void** self, char* a2, Struct_14127f6b0_a3* obje
                 bnet_ReportLog_bdk_memory(0, "bnet_std::Functional - allocation! (%zu)", 0x58u);
         }
         curObject = (Struct_14127f6b0_v4*)g_bnet_ModDetails_dtor_pItem(0x58);
-        curObject->unk00 = DAT_141ad1b70;
+        curObject->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_3;
         ::new ((char*)&curObject->unk08) LambdaPayload(a2);
-        curObject->unk00 = DAT_141ad1b98;
+        curObject->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_4;
         deleter = (void*)bnet_DeleteObject_7f300;
     }
     self[1] = deleter;

@@ -5,6 +5,7 @@
 #include "types/hkTrackerScanSnapshot__Block.h"
 #include <stdint.h>
 #include "types/Struct_140aaf000.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140ac1d10_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -32,7 +33,7 @@ extern "C" void* sub_140ac1d10(hkTrackerScanSnapshot__Block* block, hkOstream* s
     if (type) {
         result = hkTrackerTypeTreeNode_dumpType(type, stream);
     } else {
-        result = ((Fn2)hkOstream_write_char_const)(stream, DAT_1419bf228);
+        result = ((Fn2)hkOstream_write_char_const)(stream, str_Unknown_2);
     }
     int arraySize = block->arraySize;
     if (arraySize >= 0) {

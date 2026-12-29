@@ -3,6 +3,7 @@
 #include "types/GASValue.h"
 #include "types/GASFnCall.h"
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140dba180_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -33,7 +34,7 @@ extern "C" int sub_140dba180(GASFnCall* fnCall) {
         *(double*)&resultValue->unk08 = minutes;
         resultValue->T = 3;
     } else {
-        GASFnCall_ThisPtrError((char*)fnCall, DAT_141a2d528, 0, 0);
+        GASFnCall_ThisPtrError((char*)fnCall, str_Date, 0, 0);
         result = 0;
     }
     return (char)result;

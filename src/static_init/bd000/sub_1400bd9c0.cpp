@@ -11,7 +11,7 @@ extern "C" char DAT_14197fb1c[];
 
 extern "C" void sub_1400bd9c0(void) {
   try {
-    BSFixedString_ctor_b0f90(g_strOwn, DAT_14197fb1c);
+    BSFixedString_ctor_b0f90(g_strOwn, str_Own);
   } catch (...) {
     throw;
   }

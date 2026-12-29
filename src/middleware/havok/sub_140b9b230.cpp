@@ -10,7 +10,7 @@ extern "C" void* sub_140b9b230(hkpMouseSpringAction* a1) {
     if (a1) {
         *(void**)a1 = hkpAction_vftable_2;
         hkStringPtr_ctor_a77c0((char*)&a1->name);
-        *(void**)a1 = DAT_1419f6a78;
+        *(void**)a1 = hkpMouseSpringAction_vftable;
         a1->applyCallbacks.data = 0;
         a1->applyCallbacks.size = 0;
         a1->applyCallbacks.capacityAndFlags = 0x80000000u;

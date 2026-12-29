@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: ConcreteObjectFormFactory_TESQuest_Init  // src: GUESS (confidence: medium) (installs ConcreteObjectFormFactory_TESQuest vtable into global, queues atexit dtor)
 // Static-initializer thunk (vtable form): constructs a global in place via sub_1401e2de0(tag, &global), installs its vtable,
 // then queues its dtor via atexit.  try/catch(...){throw;} reproduces the retail -2 EH frame + NOP.
@@ -9,7 +10,7 @@ extern "C" const char DAT_14185fc78[];
 extern "C" void* DAT_14209cc70;
 
 extern "C" void sub_140021060() {
-  try { IFormFactory_RegisterFormFactory(0x4d, &DAT_14209cc70); } catch (...) { throw; }
-  DAT_14209cc70 = (void*)DAT_14185fc78;
+  try { IFormFactory_RegisterFormFactory(0x4d, &g_ConcreteFormFactory_TESQuest_77); } catch (...) { throw; }
+  g_ConcreteFormFactory_TESQuest_77 = (void*)ConcreteObjectFormFactory_TESQuest_77_46_5_vftable;
   crt_atexit(sub_14174c670);
 }

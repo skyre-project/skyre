@@ -7,8 +7,8 @@
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1431dfb70;
-extern "C" char str_1417f40fc[];
-extern "C" char str_1417f4100[];
+extern "C" char DAT_1417f40fc[];
+extern "C" char DAT_1417f4100[];
 extern "C" char str_141840610[];
 extern "C" char str_141840618[];
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0: ConsoleLog::PrintLine
@@ -25,9 +25,9 @@ extern "C" char sub_14036e7d0() {
     if (*(char*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x600)) {
         const char* modeLabel;  // src: GUESS (medium)
         if (bothSet) {
-            modeLabel = str_1417f40fc;
+            modeLabel = str_Off;
         } else {
-            modeLabel = str_1417f4100;
+            modeLabel = str_On;
             if (newOpaque)
                 modeLabel = str_Opaque;
         }

@@ -33,7 +33,7 @@ struct TagScope {
 }
 
 extern "C" void** sub_141063c10(bhkCharRigidBodyController* self) {
-    *(void**)self = DAT_141a7f7a0;
+    *(void**)self = bhkCharacterController_vftable;
     char** tls = (char**)__readgsqword(0x58);
     int* v2 = (int*)(tls[g_tls_index] + 0x768);
     {

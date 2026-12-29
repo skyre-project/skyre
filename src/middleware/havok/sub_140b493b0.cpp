@@ -86,7 +86,7 @@ extern "C" bool* sub_140b493b0(Struct_140b493b0_a1* collection /* src: GUESS (me
     Struct_140b493b0_Value* Value = (Struct_140b493b0_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b493b0_v10* unk08 = (Struct_140b493b0_v10*)Value->unk08;
     if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = DAT_1419eb320;
+        unk08->unk00 = str_TtrcShpCollect;
         unsigned long long t = __rdtsc();
         unk08->unk08 = (unsigned int)t;
         Value->unk08 = (unsigned long long)&unk08->unk10;

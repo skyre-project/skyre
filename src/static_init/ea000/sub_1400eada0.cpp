@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bhkOnExitCallback_Init  // src: GUESS (confidence: medium) (constructs DAT_143336688 via BSRegisteredObject ctor, stores bhkOnExitCallback vtable, registers atexit)
 // sub_1400eada0: Constructs the bhkOnExitCallback global at start-up and registers its atexit teardown function.
 extern "C" void BSTaskletManagerCallback_ctor(void* p, int v);  // 140ec3900
@@ -8,6 +9,6 @@ extern "C" void* DAT_143336688;
 
 extern "C" int sub_1400eada0() {
     BSTaskletManagerCallback_ctor((void*)&DAT_143336688, 1);
-    DAT_143336688 = (void*)DAT_141a7c370;
+    DAT_143336688 = (void*)bhkOnExitCallback_vftable;
     return crt_atexit(bhkTaskletManagerCallback_dtor_b3b40);
 }

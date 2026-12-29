@@ -74,7 +74,7 @@ extern "C" void sub_140b68660(hkpEntity* entity, hkpCollisionEvent* event) {
             Struct_140b68660_Value* Value = (Struct_140b68660_Value*)TlsGetValue(hkMonitorStream_m_instance);
             Struct_140b68660_v7* unk08 = (Struct_140b68660_v7*)Value->unk08;
             if ((unsigned long long)unk08 < Value->unk18) {
-                unk08->unk00 = DAT_1419f56e0;
+                unk08->unk00 = str_TtNewCollCb;
                 unk08->unk08 = __rdtsc();
                 Value->unk08 = (unsigned long long)&unk08->unk10;
             }

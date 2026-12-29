@@ -10,9 +10,9 @@ extern "C" void* DAT_14207b048;
 // Form-factory vtable install thunk for TESObjectARMO (idx 0x1a).
 extern "C" void** sub_1417469e0() {
     try {
-        DAT_14207b048 = (void*)ConcreteFormFactory_TESObjectARMO_26_vftable;
+        g_ConcreteFormFactory_TESObjectARMO_26 = (void*)ConcreteFormFactory_TESObjectARMO_26_vftable;
         IFormFactory_UnregisterFormFactory(0x1a);
-        DAT_14207b048 = (void*)IFormFactory_vftable;
+        g_ConcreteFormFactory_TESObjectARMO_26 = (void*)IFormFactory_vftable;
         return (void**)IFormFactory_vftable;
     } catch (...) {
         throw;

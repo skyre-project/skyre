@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: std::exception::exception  // src: GUESS (confidence: high) (std::exception copy constructor (vftable, zero _Data, __std_exception_copy, return this))
 // sub_141390740: std::exception copy constructor (vftable, zero _Data, __std_exception_copy, return this)
 
@@ -24,7 +25,7 @@ extern "C" void crt_std_exception_copy(void* from, void* to);  // 1415a9840
 
 extern "C" void* sub_141390740(Struct_141390740_p* self, Struct_141390740_a2* other /* src: GUESS (low) */) {
     Struct_141390740_p* p = self;
-    p->unk00 = DAT_1419b5980;
+    p->unk00 = std_exception_vftable;
     p->unk08 = 0;
     p->unk10 = 0;
     crt_std_exception_copy(&other->unk08, &p->unk08);

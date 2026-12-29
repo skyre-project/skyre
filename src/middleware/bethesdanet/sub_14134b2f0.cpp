@@ -36,9 +36,9 @@ extern "C" char DAT_141af23b0[];
 extern "C" char DAT_141af2438[];
 extern "C" char DAT_141af2170[];
 extern "C" char DAT_141af2188[];
-extern "C" char DAT_141af2028[];
-extern "C" char DAT_141af2398[];
-extern "C" char DAT_141b0d650[];
+extern "C" char str_141af2028[];
+extern "C" char str_141af2398[];
+extern "C" char str_141b0d650[];
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
@@ -106,7 +106,7 @@ extern "C" char* sub_14134b2f0(Struct_14134b2f0* self, unsigned long long* a2, u
     tmp.rc = (volatile long*)copy[1];
     bnet_Request_AddSessionToken((Client*)self, tmp, false);
 
-    bnet_Request_AddHeader_d4050(self, DAT_141af2398);
+    bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
 
     volatile long* controlBlock = (volatile long*)a2[1];
     if (controlBlock) {

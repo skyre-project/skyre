@@ -37,7 +37,7 @@ extern "C" void* DAT_143351070;
 extern "C" int sub_1400f45e0() {
   try {
     long long pathFollowerName = MovementAgentPathFollowerVirtual_GetPathFollowerName();
-    DAT_143351070 = DAT_141ac7c18;
+    DAT_143351070 = AutoRegisterFactory_BSTDerivedCreator_MovementAgentPathFollowerVirtual_MovementAgent_BSTCreateFactoryManager_B;
     unsigned int idx = g_tls_index;
     ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];
     if (MovementControllerAI_LoadSet_guard_2 > base->initThreadEpoch) {
@@ -54,7 +54,7 @@ extern "C" int sub_1400f45e0() {
     }
     long long* v4 = (long long*)&DAT_143351070;
     BSTScatterTable_InsertOrAssign_a3560((long long)MovementControllerAI_LoadSet_static_data_4, (long long*)pathFollowerName, (long long*)&v4);
-    DAT_143351070 = DAT_141ac7c58;
+    DAT_143351070 = AutoRegisterMovementAgentCreator_MovementAgentPathFollowerVirtual_vftable;
     sub_141220170((char)0xE, (void*)pathFollowerName);
     return crt_atexit(sub_1417b74f0);
   } catch (...) {

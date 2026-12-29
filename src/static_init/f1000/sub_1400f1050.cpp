@@ -44,7 +44,7 @@ extern "C" int sub_1400f1050() {
         int v3 = messageID;
         char inserted;
         void* v4;
-        DAT_143350928 = (void*)DAT_141abd178;
+        DAT_143350928 = (void*)AutoRegisterFactory_BSTDerivedCreator_BSPathingRequest_BSPathingRequest_BSTSmartPointerPathingFactoryManager_B;
         unsigned idx = g_tls_index;
         unsigned off = 0x2a08;
         char* tls = ((char**)__readgsqword(0x58))[idx];
@@ -62,7 +62,7 @@ extern "C" int sub_1400f1050() {
         }
         v4 = &DAT_143350928;
         BSTScatterTable_int_InsertOrAssign((long long)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2, &v3, (unsigned long long*)&v4);
-        DAT_143350928 = (void*)DAT_141abd1b8;
+        DAT_143350928 = (void*)AutoRegisterPathing_BSPathingRequest_BSTSmartPointerPathingFactoryManager_BSPathingRequest_64_vftable;
         return crt_atexit(sub_1417b5d30);
     } catch (...) {
         throw;

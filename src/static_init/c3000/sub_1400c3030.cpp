@@ -32,8 +32,8 @@ extern "C" void sub_1400c3030() {
         f.arr = g_FavoriteWeaponHandler_StaticInit_data;
         try { BSTArrayBase_SetAllocSize(g_Journal_StatsTab_LoadGame_BSTArrayBase, &f, g_Setting_iFavoriteItemQueueSize_Interface_Init_c3030_int, DAT_1420bc688, 8); } catch (...) { throw; }
         f.vptr = vtbl_1417e1408;
-        DAT_1420bc698 = vtbl_1419880b8;
-        sub_14073e420(&DAT_1420bc698);
+        g_FavoriteItemHandler_TESObjectWEAP_WeaponAttack_Event = vtbl_1419880b8;
+        sub_14073e420(&g_FavoriteItemHandler_TESObjectWEAP_WeaponAttack_Event);
     }
     atexit(dtor_1417accb0);
 }

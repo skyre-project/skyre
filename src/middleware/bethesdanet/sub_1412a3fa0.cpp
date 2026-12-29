@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: BSPlatform::BSBNetAccountManager::ExternalAuthenticateAndWait  // src: GUESS (confidence: low) (BNet-result callback dispatch; returns 3 on null/inactive source, else the stored result)
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  // 1412b2be0
@@ -20,7 +21,7 @@ extern "C" unsigned sub_1412a3fa0(void** object /* src: GUESS (low) */) {
     if (!p || !p[0xA])
         return 3;
     FuncImplNoAlloc f;
-    f.vt = DAT_141ad8510;
+    f.vt = std_Func_impl_no_alloc_lambda_b348a33bd2dd1f4c2011fd2884e0447a_void_BSPlatform_BNetResult_unsigned_int64_vftab;
     f.ref = &result;
     f.self = &f;
     BSPlatform_BSAsyncRequestMap_Wait(BSPlatform_Account_ResumeLogin(object, &f));

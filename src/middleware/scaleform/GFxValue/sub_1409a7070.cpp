@@ -35,7 +35,7 @@ struct BSStr {
 extern "C" void* DAT_143223e10;
 extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 
 extern "C" void* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" char TESDescription_GetDescription(char* a1, BSStr* a2, char* a3, int a4);  // 1401e1380
@@ -182,7 +182,7 @@ extern "C" void sub_1409a7070(Struct_1409a7070_a1* a1) {
                     ++i;
                 }
 
-                const char* textPtr = str_141b58020;
+                const char* textPtr = str_Empty_19;
                 if (data)
                     textPtr = data;
                 val.SetString(textPtr);

@@ -1,5 +1,6 @@
 // name: hkbBehaviorClient::hkbBehaviorClient  // src: FO4_PDB (hkbBehaviorClient::hkbBehaviorClient, vtref sim 0.72)
 #include "types/Struct_140ab59a0.h"
+#include "global_names.h"
 // sub_141104610: hkbBehaviorClient-style ctor; sets vtables, zero-inits fields, inits two sub-objects, returns this.
 
 namespace {
@@ -32,8 +33,8 @@ extern "C" void* sub_141104610(Struct_141104610_b* a1, long long sendFunc /* nam
     Struct_141104610_b* b = a1;
     b->unk08 = 0x1FFFF;
     b->unk18 = sendFunc;
-    b->unk00 = DAT_141a97e60;
-    b->unk10 = DAT_141a97e80;
+    b->unk00 = hkbBehaviorClient_vftable;
+    b->unk10 = hkbBehaviorClient_vftable_10;
     b->unk20 = 0;
     b->unk28 = 0;
     b->unk2C = 0x80000000u;

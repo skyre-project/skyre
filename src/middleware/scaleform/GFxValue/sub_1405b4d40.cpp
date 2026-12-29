@@ -247,7 +247,7 @@ extern "C" void sub_1405b4d40() {
         *(char*)&val_arg.val = 1;
 
         char resolve = ((val_mid.type & 0x8f) == 8) ? 1 : 0;
-        GFxValue_ObjectInterface_SetMember((void**)val_mid.p0, (char*)val_mid.val, DAT_1418f475c, &val_arg, resolve);
+        GFxValue_ObjectInterface_SetMember((void**)val_mid.p0, (char*)val_mid.val, str_loaded, &val_arg, resolve);
 
         if ((val_arg.type >> 6) & 1) {
             GFxValue_ObjectInterface_ObjectRelease(val_arg.p0, (char*)&val_arg, (int*)val_arg.val);

@@ -83,7 +83,7 @@ extern "C" void sub_140148e40(BSStr* str, void* ctx) {
             if (eq)  { *eq = 0;  eq++; }
             bool cap = false;
             if (dot) {
-                char* c = crt_strstr_a97e6(dot, DAT_1417e1070);
+                char* c = crt_strstr_a97e6(dot, str_Cap);
                 if (c) { cap = true; *c = 0; }
             }
             char* val = TextBuilder_ResolveTagText(ctx, tag + 1, dot, eq);

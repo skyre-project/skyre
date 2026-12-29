@@ -24,11 +24,11 @@ extern "C" bool sub_141149950(hkgpMesh* self, char raiseError) {
         void* errorStream[4];
         char buffer[520];
         hkErrStream_ctor(errorStream, buffer, 0x200);
-        void* messageStream = hkOstream_write_char_const((char*)errorStream, DAT_141a992d0);
+        void* messageStream = hkOstream_write_char_const((char*)errorStream, str_InvalidMeshTopology);
         Struct_140aaf000* numberStream = hkOstream_write_int((char*)messageStream, v4);
         hkOstream_write_char_const((char*)numberStream, DAT_141a9226c);
         void* obj = hkSingleton_hkError_s_instance;
-        if (((hkError*)obj)->message(3, 0x4C5C2AFA, buffer, DAT_141a99250, 0x922)) {
+        if (((hkError*)obj)->message(3, 0x4C5C2AFA, buffer, str_GeometryProcessingMeshHkgpMeshCpp, 0x922)) {
             __debugbreak();
         }
         hkOstream_dtor_aeed0(errorStream);

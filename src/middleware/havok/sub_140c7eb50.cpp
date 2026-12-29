@@ -19,7 +19,7 @@ struct Opaque_140c7eb50_a3;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void* sub_140c7eb50(Opaque_140c7eb50_a1* a1, Opaque_140c7eb50_a2* bodyA /* src: GUESS (medium) */, Opaque_140c7eb50_a3* input /* src: GUESS (medium) */, void* a4) {
     SymFlipArgs o;
     o.extra = a4;
-    o.vt = DAT_141a19ad8;
+    o.vt = hkpSymmetricAgentFlipCollector_vftable;
     o.f = kFloat_3p40282e38;
     return hkpBvTreeAgent_staticGetClosestPoints(bodyA, a1, input, &o);
 }

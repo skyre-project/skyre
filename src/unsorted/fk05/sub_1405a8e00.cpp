@@ -6,6 +6,7 @@
 #include "types/Struct_140575800.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "global_names.h"
 struct MarketplaceContent;
 
 namespace {
@@ -22,7 +23,7 @@ extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 
 namespace {
 
@@ -101,7 +102,7 @@ extern "C" bool sub_1405a8e00(Struct_140575800* controlBlock /* src: GUESS (low)
 
     if (kind == 0) {
         void* s = info->unk08;
-        TempStr ts(s ? s : (void*)str_141b58020);
+        TempStr ts(s ? s : (void*)str_Empty_19);
         {
             PtrVec vec;
             vec.push_back((unsigned long long)sub_1405869a0(ts.buf));
@@ -111,7 +112,7 @@ extern "C" bool sub_1405a8e00(Struct_140575800* controlBlock /* src: GUESS (low)
     } else {
         PtrVec vec;
         void* s = info->unk08;
-        TempStr ts(s ? s : (void*)str_141b58020);
+        TempStr ts(s ? s : (void*)str_Empty_19);
         vec.push_back((unsigned long long)sub_1405869a0(ts.buf));
         sub_1415bb460(0x36, &vec, 0xFFFFFFF8u);
         sub_1415bb460(0x03, &vec, 0xFFFFFFF8u);

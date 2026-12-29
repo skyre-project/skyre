@@ -10,8 +10,8 @@ extern "C" void* sub_140b9b110(hkpAngularDashpotAction* p) {
     if (p) {
         *(void**)p = hkpAction_vftable_2;
         hkStringPtr_ctor_a77c0((char*)&p->name);
-        *(void**)p = DAT_1419f9fc0;
-        return DAT_1419f9fc0;
+        *(void**)p = hkpAngularDashpotAction_vftable;
+        return hkpAngularDashpotAction_vftable;
     }
     return 0;
 }

@@ -2,6 +2,7 @@
 // EffectSettingCollection scalar deleting dtor: vtbl store, base dtor, member dtor, optional free(0x18).
 #include "types/EffectSettingCollection.h"
 #include <windows.h>
+#include "global_names.h"
 
 extern "C" char DAT_1417e1850[];
 extern "C" void EffectSettingCollection_ClearData(void*);  // 14014d1d0
@@ -16,7 +17,7 @@ struct MemberGuard {
 }
 
 extern "C" void* sub_14014d840(EffectSettingCollection* self, char a2) {
-    *((void**)self) = (void*)DAT_1417e1850;
+    *((void**)self) = (void*)EffectSettingCollection_vftable;
     EffectSettingCollection_ClearData((void*)((void**)self));
     {
         MemberGuard g{((void**)self)};

@@ -22,7 +22,7 @@ struct AllocFunctorLocal {
 
 extern "C" int sub_1400e3f40() {
     try {
-        BSResource_ID_ctor((long long*)DAT_143273b48, DAT_1417f7040);
+        BSResource_ID_ctor((long long*)DAT_143273b48, str_wav);
         AllocFunctorLocal v4;
         v4.vt = (void*)BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable;
         v4.pcap = &g_RegisterFuzFileExtension_data;

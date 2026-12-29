@@ -35,7 +35,7 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 
 extern "C" hkbClipTriggerArray* sub_140ae7370(hkbClipTriggerArray* self, hkbClipTriggerArray* clipTriggerArray) {
     *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
-    *(void**)self = DAT_1419de330;
+    *(void**)self = hkbClipTriggerArray_vftable;
     self->triggers.data = 0;
     self->triggers.size = 0;
     self->triggers.capacityAndFlags = 0x80000000u;

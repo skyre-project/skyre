@@ -21,7 +21,7 @@ extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_140ba49e0(hkpPoweredChainMapper* self) {
-    *(void**)self = DAT_1419fa3b8;
+    *(void**)self = hkpPoweredChainMapper_vftable;
     int index = 0;
     if (self->links.size > 0) {
         long long offset = 0;

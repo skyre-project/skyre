@@ -20,6 +20,6 @@ extern "C" hkpMultiRayConvexAgent* sub_140c89470(Opaque_140c89470_a1* bodyA, voi
     hkpMultiRayConvexAgent* multiRayConvexAgent = (hkpMultiRayConvexAgent*)obj->blockAlloc(0x30);
     multiRayConvexAgent->memSizeAndFlags = 0x30;
     hkpMultiRayConvexAgent_ctor(multiRayConvexAgent, bodyB, bodyA, input, mgr);
-    *(void**)multiRayConvexAgent = DAT_141a1a9a0;
+    *(void**)multiRayConvexAgent = hkpSymmetricAgentLinearCast_hkpMultiRayConvexAgent_vftable;
     return multiRayConvexAgent;
 }

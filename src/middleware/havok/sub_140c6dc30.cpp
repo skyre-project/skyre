@@ -88,8 +88,8 @@ extern "C" void* sub_140c6dc30(Struct_140c6dc30_self* a1, hkStreamReader* sr /* 
     self->unkE0 = 2;
 
     void* v7[3];
-    v7[0] = DAT_141a18eb8;
-    v7[1] = DAT_141a18eb8 + (long long)hkString_strLen(DAT_141a18eb8);
+    v7[0] = str_0000;
+    v7[1] = str_0000 + (long long)hkString_strLen(str_0000);
     self->unk138 = Reader_getString(a1, v7);
     return a1;
 }

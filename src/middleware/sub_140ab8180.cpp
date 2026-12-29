@@ -3,6 +3,7 @@
 // sub_140ab8180: format a 2 KB message via self->fn; if a7, append a captured stack trace via sub_140ab2eb0.
 #include "types/hkDefaultError.h"
 #include <string.h>
+#include "global_names.h"
 extern "C" int hkString_snprintf(char* buf, int n, const char* fmt, ...);  // 140aa57b0
 extern "C" unsigned long long hkStackTracer_getStackTrace(void* tls, void* out, unsigned int n);  // 140ab3030
 extern "C" void* hkStackTracer_getSharedInstance(void);  // 140ab2e80
@@ -20,7 +21,7 @@ extern "C" void* sub_140ab8180(hkDefaultError* self, void* what, int id, void* d
     if (id == 0 && file == 0)
         hkString_snprintf(Buffer, 0x800, DAT_1419bfc1c, desc);
     else
-        hkString_snprintf(Buffer, 0x800, DAT_1419bfc00, file, line, id, what, desc);
+        hkString_snprintf(Buffer, 0x800, str_0x, file, line, id, what, desc);
     Buffer[0x7FF] = 0;
     void* result = ((void* (*)(void*, void*))self->errorFunction)(Buffer, self->errorObject);
     if (stackTrace) {
@@ -34,7 +35,7 @@ extern "C" void* sub_140ab8180(hkDefaultError* self, void* what, int id, void* d
         result = (void*)hkStackTracer_getStackTrace(v10, trace, 0x14);
         int savedResult = (int)(long long)result;
         if (savedResult > 2) {
-            ((void* (*)(const char*, void*))self->errorFunction)(DAT_1419bfc20, self->errorObject);
+            ((void* (*)(const char*, void*))self->errorFunction)(str_StackTraceIs, self->errorObject);
             return hkStackTracer_dumpStackTrace(DAT_14325b9b0, traceBuffer, savedResult - 2,
                                                 self->errorFunction, self->errorObject);
         }

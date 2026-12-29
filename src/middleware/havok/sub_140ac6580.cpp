@@ -62,7 +62,7 @@ extern "C" void* sub_140ac6580(hkTrackerCachedHashMapLayoutHandler* self, hkTrac
     if (result) {
         infoEntry->unk10 = data->unk00;
         infoEntry->unk08 = data->unk0C + 1;
-        infoEntry->unk00 = hkTrackerTypeTreeCache_newNamedNode_be2d0(typeCache, 0x12, DAT_1419c0728, 0);
+        infoEntry->unk00 = hkTrackerTypeTreeCache_newNamedNode_be2d0(typeCache, 0x12, str_hkCachedHashMapElem, 0);
         int n = data->unk0C + 1;
         result = (void*)(long long)n;
         infoEntry->unk18 = 0x18LL * n;

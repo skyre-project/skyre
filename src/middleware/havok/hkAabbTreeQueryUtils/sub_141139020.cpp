@@ -23,7 +23,7 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 extern "C" void* sub_141139020(Struct_141139020_self* a1, char flags) {
     Struct_141139020_self* self = a1;
-    self->unk00 = DAT_141a98e78;
+    self->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_int_AllHitsCollector_vftable;
     int unk14 = self->unk14;
     self->unk10 = 0;
     if (unk14 >= 0) {
@@ -31,7 +31,7 @@ extern "C" void* sub_141139020(Struct_141139020_self* a1, char flags) {
     }
     self->unk08 = 0;
     self->unk14 = 0x80000000;
-    self->unk00 = DAT_141a98e30;
+    self->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_int_Collector_vftable;
     if ((flags & 1) != 0)
         operator_delete_sized(a1, 0x418);
     return a1;

@@ -10,9 +10,9 @@ extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e
 
 extern "C" void** sub_141747fa0() {
     try {
-        DAT_14207b780 = (void*)ConcreteFormFactory_BGSShaderParticleGeometryData_56_vftable;
+        g_ConcreteFormFactory_BGSShaderParticleGeometryData_56 = (void*)ConcreteFormFactory_BGSShaderParticleGeometryData_56_vftable;
         IFormFactory_UnregisterFormFactory(0x38);
-        DAT_14207b780 = (void*)IFormFactory_vftable;
+        g_ConcreteFormFactory_BGSShaderParticleGeometryData_56 = (void*)IFormFactory_vftable;
         return (void**)IFormFactory_vftable;
     } catch (...) {
         throw;

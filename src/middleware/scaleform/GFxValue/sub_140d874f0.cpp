@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: GASLoadVarsProto::GASLoadVarsProto  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.222, 2 matched callees agree; declared GASLoadVarsProto::GASLoadVarsProto(GASStringContext *,GASObject *,GASFunctionRef const &))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d874f0: object ctor - sets vtables/default fields, runs sub-inits, then calls vfunc+0x50 with the "onData" pool entry.
@@ -110,7 +111,7 @@ extern "C" char* sub_140d874f0(Struct_140d874f0_a1* self, long long* stringConte
     GASPrototypeBase_InitFunctionMembers((unsigned long long)&self->unk78, (long long)self, stringContext, (long long*)DAT_141a2e860, (unsigned long long)&flags);
     flags = 1;
     methodValue = GASValue_ctor_0bc20(buffer, stringContext, (void*)LoadVars_Load);
-    constStringNode = (Struct_140d874f0_v14*)GASStringManager_CreateConstStringNode(((Struct_140d874f0_stringContext*)(*stringContext))->unk4F8, DAT_141a2d8e0, 6, 0);
+    constStringNode = (Struct_140d874f0_v14*)GASStringManager_CreateConstStringNode(((Struct_140d874f0_stringContext*)(*stringContext))->unk4F8, str_onData, 6, 0);
     ++constStringNode->unk10;
     (*(void (**)(void*, long long*, long long*, long long, char*))((Struct_140d874f0_unk20*)self->unk20)->unk50)(&self->unk20, stringContext, (long long*)&constStringNode, methodValue, &flags);
     v9 = (Struct_140d874f0_v9*)constStringNode;

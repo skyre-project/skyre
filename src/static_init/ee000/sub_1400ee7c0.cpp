@@ -17,8 +17,8 @@ extern "C" long long DAT_143339038;
 extern "C" void* sub_1400ee7c0() {
     Opaque_1400ee7c0_result* result = (Opaque_1400ee7c0_result*)(hkbClientCharacterState_getVtable());
     DAT_143339030 = result;
-    hkbClientCharacterStateTypeInfo = (void*)DAT_141a95ac8;
-    DAT_143339018 = (void*)DAT_141a95ae0;
+    hkbClientCharacterStateTypeInfo = (void*)str_hkbClientCharacterState;
+    DAT_143339018 = (void*)str_hkbClientCharacterState_2;
     DAT_143339020 = (void*)hkbClientCharacterState_hkbClientCharacterState_IfNotNull;
     DAT_143339028 = (void*)sub_1410d0d50;
     DAT_143339038 = 0x110;

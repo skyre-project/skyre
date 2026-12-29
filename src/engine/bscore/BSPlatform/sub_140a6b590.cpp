@@ -41,7 +41,7 @@ struct Struct_140a6b590_s {
 static_assert(sizeof(Struct_140a6b590_s) == 0x68, "Struct_140a6b590_s layout");
 }
 
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1419b36d8[];
@@ -132,11 +132,11 @@ extern "C" void sub_140a6b590(Struct_140a67fa0* self /* src: GUESS (medium) */) 
                         r.a.p = 0;
                         r.a.len = 0;
                         char* sa = (char*)s->unk50;
-                        CALL(BSString_Set_0d710(&r.a, sa ? sa : str_141b58020, 0));
+                        CALL(BSString_Set_0d710(&r.a, sa ? sa : str_Empty_19, 0));
                         r.b.p = 0;
                         r.b.len = 0;
                         char* sb = (char*)s->unk60;
-                        CALL(BSString_Set_0d710(&r.b, sb ? sb : str_141b58020, 0));
+                        CALL(BSString_Set_0d710(&r.b, sb ? sb : str_Empty_19, 0));
                         Functor f;
                         f.vt = (void**)vtbl_1417e16e8;
                         f.owner = (char*)&arr;
@@ -161,10 +161,10 @@ extern "C" void sub_140a6b590(Struct_140a67fa0* self /* src: GUESS (medium) */) 
             r.k1 = el->k1;
             r.a.p = 0;
             r.a.len = 0;
-            CALL(BSString_Set_0d710(&r.a, el->a.p ? el->a.p : str_141b58020, 0));
+            CALL(BSString_Set_0d710(&r.a, el->a.p ? el->a.p : str_Empty_19, 0));
             r.b.p = 0;
             r.b.len = 0;
-            CALL(BSString_Set_0d710(&r.b, el->b.p ? el->b.p : str_141b58020, 0));
+            CALL(BSString_Set_0d710(&r.b, el->b.p ? el->b.p : str_Empty_19, 0));
             Func fn;
             cur = (char*)&fn;
             R t;
@@ -172,10 +172,10 @@ extern "C" void sub_140a6b590(Struct_140a67fa0* self /* src: GUESS (medium) */) 
             t.k1 = r.k1;
             t.a.p = 0;
             t.a.len = 0;
-            CALL(BSString_Set_0d710(&t.a, r.a.p ? r.a.p : str_141b58020, 0));
+            CALL(BSString_Set_0d710(&t.a, r.a.p ? r.a.p : str_Empty_19, 0));
             t.b.p = 0;
             t.b.len = 0;
-            CALL(BSString_Set_0d710(&t.b, r.b.p ? r.b.p : str_141b58020, 0));
+            CALL(BSString_Set_0d710(&t.b, r.b.p ? r.b.p : str_Empty_19, 0));
             fn.impl = 0;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -190,10 +190,10 @@ extern "C" void sub_140a6b590(Struct_140a67fa0* self /* src: GUESS (medium) */) 
             checkRec.k1 = r.k1;
             checkRec.a.p = 0;
             checkRec.a.len = 0;
-            CALL(BSString_Set_0d710(&checkRec.a, r.a.p ? r.a.p : str_141b58020, 0));
+            CALL(BSString_Set_0d710(&checkRec.a, r.a.p ? r.a.p : str_Empty_19, 0));
             checkRec.b.p = 0;
             checkRec.b.len = 0;
-            CALL(BSString_Set_0d710(&checkRec.b, r.b.p ? r.b.p : str_141b58020, 0));
+            CALL(BSString_Set_0d710(&checkRec.b, r.b.p ? r.b.p : str_Empty_19, 0));
             long long res;
             CALL(res = sub_141256330(g_pBSPlatform_BSBethesdaPlatform, &checkRec, &fn));
             if (res != -1)

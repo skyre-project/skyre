@@ -17,7 +17,7 @@ struct Opaque_140af3a50_a4;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void** sub_140af3a50(hkbStateMachine__StateInfo* self, Opaque_140af3a50_a2* a2, Opaque_140af3a50_a3* a3, Opaque_140af3a50_a4* a4) {
     hkbStateMachine__StateInfo* const self_ = self;
     int index = 0;
-    *(void**)self = DAT_1419e2968;
+    *(void**)self = hkbStateMachine_StateInfo_vftable;
     if (self->listeners.size > 0) {
         long long offset = 0;
         do {

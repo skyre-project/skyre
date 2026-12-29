@@ -84,7 +84,7 @@ extern "C" int sub_140c75470(hkBinaryPackfileWriter* self, hkStreamWriter* strea
     b.v29 = 0x80000000u;
 
     SubWriter w;
-    w.vt = (void**)DAT_141a193e8;
+    w.vt = (void**)hkSubStreamWriter_vftable;
     w.tag = 0x1ffff;
     w.src = stream;
     w.cnt = stream->tell();

@@ -42,7 +42,7 @@ struct HkStringBuf {
 
 extern "C" void sub_140b349d0(hkpCollisionDispatcher* self) {
     void* err = hkSingleton_hkError_s_instance;
-    ((hkError*)err)->sectionBegin(0x5E4345E4u, str_1419e6a78);
+    ((hkError*)err)->sectionBegin(0x5E4345E4u, str_hkpCollisionDispatcherDebugPrintTable);
 
     if (self->debugAgent2Table.unk00 == nullptr || self->debugAgent2TablePred.unk00 == nullptr) {
         return;
@@ -54,7 +54,7 @@ extern "C" void sub_140b349d0(hkpCollisionDispatcher* self) {
     for (int i = 0; i < 0x20; ++i) {
         const char* nameI = hkcdShapeType_GetName(i);
         HkStringBuf sbuf;
-        hkStringBuf_ctor_ad470(&sbuf, str_1419e6aa0, nameI, nullptr, 0, 0, 0);
+        hkStringBuf_ctor_ad470(&sbuf, str_EntriesForContinuous, nameI, nullptr, 0, 0, 0);
 
         void* ostream[4];
         char streamBuf[512];
@@ -62,7 +62,7 @@ extern "C" void sub_140b349d0(hkpCollisionDispatcher* self) {
         hkOstream_isOk(ostream, &sbuf);
 
         err = hkSingleton_hkError_s_instance;
-        ((void (*)(hkError*, int, unsigned int, const char*, const char*, int))(*(const hkError_vtbl**)err)->message)((hkError*)err, 0, 0xFFFFFFFFu, streamBuf, str_1419e6ac0, 0x24F);
+        ((void (*)(hkError*, int, unsigned int, const char*, const char*, int))(*(const hkError_vtbl**)err)->message)((hkError*)err, 0, 0xFFFFFFFFu, streamBuf, str_DispatchHkpCollisionDispatcherCpp, 0x24F);
         hkOstream_dtor_aeed0(ostream);
 
         int64_t off = rowOffContinuous;
@@ -73,11 +73,11 @@ extern "C" void sub_140b349d0(hkpCollisionDispatcher* self) {
                 const char* name0 = hkcdShapeType_GetName(entry[0]);
                 const char* name1 = hkcdShapeType_GetName(entry[1]);
                 char lineBuf[256];
-                hkString_snprintf(lineBuf, 0xFF, str_1419e6ae8, nameJ, (int)entry[2], name0, name1);
+                hkString_snprintf(lineBuf, 0xFF, str_vs, nameJ, (int)entry[2], name0, name1);
                 hkErrStream_ctor(ostream, streamBuf, 0x200);
                 hkOstream_write_char_const(ostream, lineBuf);
                 err = hkSingleton_hkError_s_instance;
-                ((void (*)(hkError*, int, unsigned int, const char*, const char*, int))(*(const hkError_vtbl**)err)->message)((hkError*)err, 0, 0xFFFFFFFFu, streamBuf, str_1419e6ac0, 0x25E);
+                ((void (*)(hkError*, int, unsigned int, const char*, const char*, int))(*(const hkError_vtbl**)err)->message)((hkError*)err, 0, 0xFFFFFFFFu, streamBuf, str_DispatchHkpCollisionDispatcherCpp, 0x25E);
                 hkOstream_dtor_aeed0(ostream);
             }
             off += 3;
@@ -95,7 +95,7 @@ extern "C" void sub_140b349d0(hkpCollisionDispatcher* self) {
     for (int i = 0; i < 0x20; ++i) {
         const char* nameI = hkcdShapeType_GetName(i);
         HkStringBuf sbuf;
-        hkStringBuf_ctor_ad470(&sbuf, str_1419e6b00, nameI, nullptr, 0, 0, 0);
+        hkStringBuf_ctor_ad470(&sbuf, str_EntriesForDiscrete, nameI, nullptr, 0, 0, 0);
 
         void* ostream[4];
         char streamBuf[512];
@@ -103,7 +103,7 @@ extern "C" void sub_140b349d0(hkpCollisionDispatcher* self) {
         hkOstream_isOk(ostream, &sbuf);
 
         err = hkSingleton_hkError_s_instance;
-        ((void (*)(hkError*, int, unsigned int, const char*, const char*, int))(*(const hkError_vtbl**)err)->message)((hkError*)err, 0, 0xFFFFFFFFu, streamBuf, str_1419e6ac0, 0x266);
+        ((void (*)(hkError*, int, unsigned int, const char*, const char*, int))(*(const hkError_vtbl**)err)->message)((hkError*)err, 0, 0xFFFFFFFFu, streamBuf, str_DispatchHkpCollisionDispatcherCpp, 0x266);
         hkOstream_dtor_aeed0(ostream);
 
         int64_t off = rowOffDiscrete;
@@ -114,11 +114,11 @@ extern "C" void sub_140b349d0(hkpCollisionDispatcher* self) {
                 const char* name0 = hkcdShapeType_GetName(entry[0]);
                 const char* name1 = hkcdShapeType_GetName(entry[1]);
                 char lineBuf[256];
-                hkString_snprintf(lineBuf, 0xFF, str_1419e6ae8, nameJ, (int)entry[2], name0, name1);
+                hkString_snprintf(lineBuf, 0xFF, str_vs, nameJ, (int)entry[2], name0, name1);
                 hkErrStream_ctor(ostream, streamBuf, 0x200);
                 hkOstream_write_char_const(ostream, lineBuf);
                 err = hkSingleton_hkError_s_instance;
-                ((void (*)(hkError*, int, unsigned int, const char*, const char*, int))(*(const hkError_vtbl**)err)->message)((hkError*)err, 0, 0xFFFFFFFFu, streamBuf, str_1419e6ac0, 0x275);
+                ((void (*)(hkError*, int, unsigned int, const char*, const char*, int))(*(const hkError_vtbl**)err)->message)((hkError*)err, 0, 0xFFFFFFFFu, streamBuf, str_DispatchHkpCollisionDispatcherCpp, 0x275);
                 hkOstream_dtor_aeed0(ostream);
             }
             off += 3;

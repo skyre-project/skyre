@@ -15,7 +15,7 @@ struct Opaque_140b4c240_a4;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void** sub_140b4c240(hkpWorldObject* a1, Opaque_140b4c240_a2* a2, void* a3, Opaque_140b4c240_a4* a4) {
     hkpWorldObject* const self_ = a1;
     hkpWorldObject* self = a1;
-    *(void**)self = DAT_1419eb418;
+    *(void**)self = hkpWorldObject_vftable;
     hkpShape* c = self->collidable.shape;
     if (c)
         hkReferencedObject_RemoveReference((RefObj*)c);

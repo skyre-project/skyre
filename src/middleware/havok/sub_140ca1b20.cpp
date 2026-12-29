@@ -16,7 +16,7 @@ struct Opaque_140ca1b20_a4;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void** sub_140ca1b20(hkpArrayAction* a1, Opaque_140ca1b20_a2* a2, unsigned long long a3, Opaque_140ca1b20_a4* a4) {
     hkpArrayAction* self = (hkpArrayAction*)a1;
     int i = 0;
-    *(void**)self = (void*)DAT_141a1b258;
+    *(void**)self = (void*)hkpArrayAction_vftable;
     if (self->entities.size > 0) {
         long long off = 0;
         do {
@@ -31,7 +31,7 @@ extern "C" void** sub_140ca1b20(hkpArrayAction* a1, Opaque_140ca1b20_a2* a2, uns
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->entities.data, 8 * v7);
     self->entities.data = 0;
     self->entities.capacityAndFlags = 0x80000000u;
-    *(void**)self = (void*)DAT_141a1b258;
+    *(void**)self = (void*)hkpArrayAction_vftable;
     hkStringPtr_dtor((char*)&self->name, a2, v7, a4);
     *(void**)self = (void*)hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;

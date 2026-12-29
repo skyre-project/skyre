@@ -60,12 +60,12 @@ extern "C" int sub_140cc69a0(hkxAttributeGroup* self, char* name, bool warnIfNot
         void* errorStream[4];
         char assertBuf[512] /* name src: FO4_PDB */;
         hkErrStream_ctor(errorStream, assertBuf, 0x200);
-        void* afterPrefix = ((PtrFn2)hkOstream_write_char_const)(errorStream, DAT_141a1f018);
+        void* afterPrefix = ((PtrFn2)hkOstream_write_char_const)(errorStream, str_StringAttribute);
         void* afterName = ((PtrFn2)hkOstream_write_char_const)(afterPrefix, name);
-        void* afterMiddle = ((PtrFn2)hkOstream_write_char_const)(afterName, DAT_141a1efb0);
+        void* afterMiddle = ((PtrFn2)hkOstream_write_char_const)(afterName, str_notFoundIn);
         void* afterGroup = ((PtrFn2)hkOstream_write_hkStringPtr_const)(afterMiddle, self);
-        ((PtrFn2)hkOstream_write_char_const)(afterGroup, DAT_141a1efc0);
-        ((hkError*)hkSingleton_hkError_s_instance)->message(1, 0xABBAAB81u, assertBuf, DAT_141a1efd8, 0x80);
+        ((PtrFn2)hkOstream_write_char_const)(afterGroup, str_attributeGroup);
+        ((hkError*)hkSingleton_hkError_s_instance)->message(1, 0xABBAAB81u, assertBuf, str_AttributesHkxAttributeGroupCpp, 0x80);
         hkOstream_dtor_aeed0(errorStream);
     }
     return 1;

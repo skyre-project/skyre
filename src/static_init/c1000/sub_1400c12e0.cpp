@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: StaticInit_LoadingMenuDataCreator  // src: GUESS (confidence: medium) (registers "LoadingMenuData" key and creator in factory manager table, then atexit dtor)
 // sub_1400c12e0 (SkyrimSE.exe 1.7.104.0, 130 bytes): compiler-generated static-initializer thunk,
 // AutoRegisterCreator<LoadingMenuData, BSTCreateFactoryManager<BSFixedString,IUIMessageData,16>>.
@@ -13,7 +14,7 @@ void* MessageDataFactoryManager_GetSingleton();                                 
 void  BSTScatterTable_Insert_8e860(void* table, void* key, void** creator, void* out) throw(...);   // table register
 int   atexit(void (*)());
 void  dtor_1417abbb0();
-extern const char str_141984860[];
+extern const char DAT_141984860[];
 extern const char vtbl_141984828[];                                // factory vftable (installed during register)
 extern const char vtbl_141984848[];                                // final creator vftable
 extern const void* DAT_143258b08;                                   // creator object (vftable slot)
@@ -24,7 +25,7 @@ extern "C" void sub_1400c12e0() {
         char key[16];
         void* creator;
         char out[8];
-        void* id = BSFixedString_ctor_b0f90(key, str_141984860);
+        void* id = BSFixedString_ctor_b0f90(key, str_LoadingMenuData);
         DAT_143258b08 = vtbl_141984828;
         creator = &DAT_143258b08;
         try { BSTScatterTable_Insert_8e860((char*)MessageDataFactoryManager_GetSingleton() + 8, id, &creator, out); } catch (...) { throw; }

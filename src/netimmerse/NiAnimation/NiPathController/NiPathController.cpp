@@ -152,7 +152,7 @@ extern "C" char DAT_141a5a840[];
 extern "C" void crt_NiFree(char* a);  // 140eaca30
 extern "C" float NiFloatKey_GenInterp(float a1, char* a2, int a3, unsigned int a4, int* a5, unsigned char a6);  // 140f6ecb0
 extern "C" void NiPathController_CalcRefFrame(void* a1, unsigned int a2, unsigned int a3, float a4, void* a5);  // 140f832e0
-extern "C" const float flt_141B5BE28;
+extern "C" const float DAT_141b5be28;
 extern "C" void (*DAT_14331e070[])(float, const char*, const char*, void*);
 namespace {
 
@@ -604,7 +604,7 @@ void NiPathController::Update(float* time /* src: GUESS (medium) */) {
             unsigned int strideU = stride;  // src: GUESS (low)
             keyNext = count - 1;
             if (localTime >= *(float*)(times + strideU * keyNext)) {
-                frac = flt_141B5BE28;
+                frac = kFloat_1_copy10;
                 keyIndex = count - 2;
             } else {
                 keyIndex = this->lastPathIdx;

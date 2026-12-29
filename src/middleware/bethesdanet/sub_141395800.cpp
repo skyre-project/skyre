@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141395800_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -147,7 +148,7 @@ extern "C" void sub_141395800(Struct_141395800_a1* a1) {
     long long* mgr = (long long*)a1->unk40;
 
     char** it = DAT_141afe630;
-    char** end = (char**)DAT_141afe670;
+    char** end = (char**)str_GSP;
     SpanArg span_single;
     SpanArg span_all;
     const SpanArg* span_ptr;

@@ -12,7 +12,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...)
 
 extern "C" void* sub_14014ea00(ConcreteFormFactory* self, unsigned int flags) {
   void** result = (void**)self;
-  *(void**)self = (void*)DAT_1417e1f20;
+  *(void**)self = (void*)ConcreteFormFactory_IngredientItem_30_vftable;
   CallNoexcept(IFormFactory_UnregisterFormFactory, 0x1e);
   *result = (void*)IFormFactory_vftable;
   if (flags & 1)

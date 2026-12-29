@@ -7,6 +7,7 @@
 #include "types/NiFile.h"
 #include <string.h>
 #include "bs_string_raw.h"
+#include "global_names.h"
 struct NiFile;
 
 namespace {
@@ -21,7 +22,7 @@ extern "C" void BSFile_FreeBuffer(NiFile* self);  // 140ebeae0
 extern "C" void BSFile_CheckIsGood(NiFile* self);  // 140ebf9f0
 extern "C" __declspec(dllimport) int fopen_s(void** pFile, const char* filename, const char* mode);
 extern "C" __declspec(dllimport) int fclose(void* stream);
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 typedef unsigned (*WriteFn)(void*, const char*, unsigned, unsigned*, int);
 typedef unsigned int ReadFunction(BSFile* self, void* buffer, unsigned int bytes, int* elementSize, int elementCount);
 extern "C" int crt_memmove_s_0c1d0(void* to, unsigned long long room, const void* from, unsigned long long size);
@@ -146,7 +147,7 @@ unsigned BSFile::Write(char** str /* src: GUESS (high) */, unsigned char extra /
     } else {
         length = cachedLen;
     }
-    const char* bytes = str_141b58020;  // src: GUESS (medium) empty-string fallback
+    const char* bytes = str_Empty_19;  // src: GUESS (medium) empty-string fallback
     unsigned sizeEntry = 1;  // src: GUESS (medium) one-element size table
     if (text) bytes = text;
     unsigned written = (((WriteFn)this->_writeFn))(this, bytes, (unsigned)length + extra, &sizeEntry, 1);  // src: GUESS (medium) bytes written

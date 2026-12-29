@@ -21,7 +21,7 @@ extern "C" void* DAT_1420bce08;
 
 extern "C" void** sub_140b9bbb0(hkpSerializedDisplayMarkerList* self) {
     int index = 0;
-    *(void**)self = DAT_1419fa9b8;
+    *(void**)self = hkpSerializedDisplayMarkerList_vftable;
     if (self->markers.size > 0) {
         long long offset = 0;
         do {

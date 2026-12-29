@@ -25,9 +25,9 @@ extern "C" char DAT_141820b98[];
 extern "C" void* DAT_1420bce08;
 
 extern "C" void** sub_140b45150(hkpConvexListShape* self) {
-    *(void**)self = DAT_1419ea250;
+    *(void**)self = hkpConvexListShape_vftable;
     int i = 0;
-    ((Struct_140b45150_self*)self)->unk28 = DAT_1419ea2e8;
+    ((Struct_140b45150_self*)self)->unk28 = hkpConvexListShape_vftable_28;
     if (self->childShapes.size > 0) {
         long long off = 0;
         do {

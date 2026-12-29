@@ -4,6 +4,7 @@
 #include "types/hkbDetectCloseToGroundModifier.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140b07b40_physicsInterface: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -94,7 +95,7 @@ extern "C" char* hkbContext_getWorld(void* a1);  // 140acae70
 extern "C" __int64 hkpWorld_lock(__int64 a1);  // 140b58b50
 extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
 
-extern "C" float dword_141867468;
+extern "C" float DAT_141867468;
 extern "C" __m128 xmmword_141B5C730;
 
 extern "C" void sub_140b07b40(hkbDetectCloseToGroundModifier* self, void** context, char** output) {
@@ -110,7 +111,7 @@ extern "C" void sub_140b07b40(hkbDetectCloseToGroundModifier* self, void** conte
     int animBoneIndex = self->animBoneIndex;
     if (animBoneIndex < unk32) {
         bool is_neg1 = (self->boneIndex == -1);
-        float dist = dword_141867468;
+        float dist = kFloat_3p40282e38;
         Struct_140b07b40_v12* character = (Struct_140b07b40_v12*)*context;
 
         __m128 v23;

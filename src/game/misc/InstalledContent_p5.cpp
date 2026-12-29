@@ -12,7 +12,7 @@ extern "C" void BSString_Set_0d710(void* out, const char* src, int flag);
 extern "C" void std_plus_const_std_string_const_char(void* out, const void* a, const char* b);
 extern "C" extern MemoryManager DAT_14369a810;
 extern "C" extern int DAT_14369ac98;
-extern "C" extern char str_141b58020[];
+extern "C" extern char DAT_141b58020[];
 extern "C" void std_string_Tidy_deallocate_0d0f0(void* str);
 // 14010d0f0
 namespace {
@@ -45,7 +45,7 @@ int InstalledContent::LoadDataFile(const char** name /* src: GUESS (medium) requ
         _strlwr_s(lower, (unsigned int)(unsigned short)fs.n + 1);
         fileName = lower;
     } else {
-        fileName = str_141b58020;
+        fileName = str_Empty_19;
     }
     char joined[32];  // src: GUESS (low) inline std::string holding the joined path
     std_plus_const_std_string_const_char(joined, &prefix, fileName);

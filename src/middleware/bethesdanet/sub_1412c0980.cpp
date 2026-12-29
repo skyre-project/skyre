@@ -125,7 +125,7 @@ extern "C" void* sub_1412c0980(Struct_1412c0980_service* self /* src: GUESS (med
     copy.impl = nullptr;
     if (callback->impl)
         copy.impl = ((void* (*)(void*, void*))VTable(callback->impl)[0])(callback->impl, &copy);
-    BSPlatform_BNet_ContentQuery_Make((uint64_t*)out, &copy, category, query->unk08, (const char*)DAT_141b59d38);
+    BSPlatform_BNet_ContentQuery_Make((uint64_t*)out, &copy, category, query->unk08, (const char*)str_Search);
 
     for (unsigned i = 0; i < self->providerCount; ++i) {
         void* provider = self->providers[i];

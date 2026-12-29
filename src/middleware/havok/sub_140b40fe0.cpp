@@ -4,6 +4,7 @@
 #include "types/hkpRemoveTerminalsMoppModifier2.h"
 #include <windows.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140b40fe0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -28,8 +29,8 @@ extern "C" hkpRemoveTerminalsMoppModifier2* sub_140b40fe0(hkpRemoveTerminalsMopp
     self->removeInfo.size = 0;
     self->removeInfo.capacityAndFlags = 0x80000000;
     self->tempShapesToRemove = 0;
-    *(void**)self = DAT_1419eb158;
-    ((Struct_140b40fe0_a1*)self)->unk10 = DAT_1419eb178;
+    *(void**)self = hkpRemoveTerminalsMoppModifier2_vftable;
+    ((Struct_140b40fe0_a1*)self)->unk10 = hkpRemoveTerminalsMoppModifier2_vftable_10;
     *(void**)&self->enabledKeys = enabledKeys;
     queryBox[1] = *(__m128*)DAT_1419eb190;
     queryBox[0] = *(__m128*)DAT_1419eb1a0;

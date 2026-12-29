@@ -10,7 +10,7 @@ extern "C" DWORD DAT_14325a844;
 extern "C" void hkMemoryAllocator_SizedHeaderFree(void* rcx, void* rdx);  // 140aa3a70
 
 extern "C" void** sub_140cba570(hkMemoryStreamReader* p) {
-    *(void***)p = (void**)DAT_141a1b928;
+    *(void***)p = (void**)hkMemoryStreamReader_vftable;
     if ((unsigned int)p->memType <= 1u) {
         void* rbx = p->buf;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

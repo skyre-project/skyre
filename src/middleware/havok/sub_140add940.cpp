@@ -15,6 +15,6 @@ extern "C" void sub_140add940(hkbManualSelectorGenerator* a1) {
         *(char**)a1 = hkbNode_vftable;
         hkStringPtr_ctor_a77c0((char*)&a1->name);
         a1->id = 0xFFFF;
-        *(char**)a1 = DAT_1419de528;
+        *(char**)a1 = hkbManualSelectorGenerator_vftable;
     }
 }

@@ -18,7 +18,7 @@ extern "C" void* hkTrackerTypeTreeCache_newNode(char* self, int idx);  // 140abe
 extern "C" hkTrackerTypeTreeCache* sub_140abe520(hkTrackerTypeTreeCache* self) {
     unsigned char v7;
     *(unsigned int*)&self->memSizeAndFlags = 0x1FFFF;
-    *(void**)self = DAT_1419c0028;
+    *(void**)self = hkTrackerTypeTreeCache_vftable;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkFreeList_ctor((char*)&self->nodeFreeList, 0x30, 8, 0x400, Value->heap, nullptr);
     ((void* (*)(void**, unsigned char))hkCachedHashMap_ctor_b5560)((void**)(&self->textMap), v7);

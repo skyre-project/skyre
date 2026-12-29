@@ -31,11 +31,11 @@ extern "C" char DAT_1419e68b0[];
 extern "C" char DAT_141820b98[];
 
 extern "C" void** sub_140b70a50(hkpPairCollisionFilter* self) {
-    *(void**)self = DAT_1419f2700;
-    ((Struct_140b70a50_self*)self)->unk10 = DAT_1419f2728;
-    ((Struct_140b70a50_self*)self)->unk18 = DAT_1419f2740;
-    ((Struct_140b70a50_self*)self)->unk20 = DAT_1419f2768;
-    ((Struct_140b70a50_self*)self)->unk28 = DAT_1419f2780;
+    *(void**)self = hkpPairCollisionFilter_vftable;
+    ((Struct_140b70a50_self*)self)->unk10 = hkpPairCollisionFilter_vftable_10;
+    ((Struct_140b70a50_self*)self)->unk18 = hkpPairCollisionFilter_vftable_18;
+    ((Struct_140b70a50_self*)self)->unk20 = hkpPairCollisionFilter_vftable_20;
+    ((Struct_140b70a50_self*)self)->unk28 = hkpPairCollisionFilter_vftable_28;
     hkpCollisionFilter* v = self->childFilter;
     if (v)
         hkReferencedObject_RemoveReference((RefObj*)v);

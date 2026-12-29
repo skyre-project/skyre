@@ -28,5 +28,5 @@ extern "C" void sub_14008e760(void)
     if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008e760_DAT_143204120_el*)DAT_143204120)[(unsigned long long)idx].unk00, 0, "Actor 1", str_R1);
     { AllocFunctor f(&DAT_143204120); idx = BSTArrayBase_AddUninitialized(DAT_143204130, &f, DAT_143204128, 0x18); }
     if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008e760_DAT_143204120_el*)DAT_143204120)[(unsigned long long)idx].unk00, 0, "Actor 2", str_R2);
-    BGSHelloEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), "Actor Hello Event", DAT_1418e6450, &DAT_143204120, 0);
+    BGSHelloEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), "Actor Hello Event", str_AHEL, &DAT_143204120, 0);
 }

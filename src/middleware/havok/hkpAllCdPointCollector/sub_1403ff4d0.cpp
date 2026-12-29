@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: hkpAllCdPointCollector::hkpAllCdPointCollector_1403ff4d0  // src: EXE (constructor, RTTI: sets the vtable of hkpAllCdPointCollector)
 // sub_1403ff4d0: hkpAllCdPointCollector constructor (vtable, inline array at +0x20, zero trailing fields)
 
@@ -23,7 +24,7 @@ extern "C" char DAT_141867190[];
 extern "C" void* sub_1403ff4d0(Struct_1403ff4d0_p* a1) {
     Struct_1403ff4d0_p* p = a1;
     try {
-        p->unk00 = DAT_141867190;
+        p->unk00 = hkpAllCdPointCollector_vftable;
         p->unk10 = &p->unk20;
         p->unk1C = 0x80000008;
         p->unk18 = 0;

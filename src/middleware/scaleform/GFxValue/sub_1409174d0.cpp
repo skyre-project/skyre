@@ -3,6 +3,7 @@
 #include "types/CraftingSubMenus__CraftingSubMenu.h"
 #include "types/InventoryEntryData.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1409174d0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -33,7 +34,7 @@ struct Struct_1409174d0_a1 {
 static_assert(sizeof(Struct_1409174d0_a1) == 0x100, "Struct_1409174d0_a1 layout");
 }
 
-extern "C" char DAT_1419739bc[];
+extern "C" char str_1419739bc[];
 extern "C" char DAT_141974148[];
 extern "C" char DAT_141974150[];
 
@@ -63,22 +64,22 @@ extern "C" __int64 sub_1409174d0(Struct_1409174d0_a1* a1, InventoryEntryData* a2
             long long& v10 = *reinterpret_cast<long long*>(slf_v8 + 0x8 + 0x10);
             v10 = 0;
             Struct_1409174d0_p* p = (Struct_1409174d0_p*)a1->unk28;
-            GFxValue_ObjectInterface_SetMember(*(void***)p, p->unk10, DAT_1419739bc, &v8,
+            GFxValue_ObjectInterface_SetMember(*(void***)p, p->unk10, str_type, &v8,
                                                (p->unk08 & 0x8f) == 8);
             if ((v9 >> 6) & 1)
                 GFxValue_ObjectInterface_ObjectRelease((void*)v8, (char*)&v8, (int*)v10);
         }
         if (!a1->unkF8) {
             Struct_1409174d0_p* p = (Struct_1409174d0_p*)a1->unk28;
-            if (GFxValue_ObjectInterface_HasMember(*(void**)p, p->unk10, DAT_141974148,
+            if (GFxValue_ObjectInterface_HasMember(*(void**)p, p->unk10, str_name,
                                                    (p->unk08 & 0x8f) == 8)) {
                 p = (Struct_1409174d0_p*)a1->unk28;
-                GFxValue_ObjectInterface_DeleteMember(*(void**)p, p->unk10, DAT_141974148,
+                GFxValue_ObjectInterface_DeleteMember(*(void**)p, p->unk10, str_name,
                                                       (p->unk08 & 0x8f) == 8);
             }
         }
         ((CraftingSubMenus__CraftingSubMenu*)a1)->SetItemCardInfo((ItemCard*)a1->unk28);
-        return GFxValue_ObjectInterface_SetMember((void**)a1->unk80, (char*)a1->unk90, DAT_141974150,
+        return GFxValue_ObjectInterface_SetMember((void**)a1->unk80, (char*)a1->unk90, str_itemInfo,
                                                   a1->unk28, (a1->unk88 & 0x8f) == 8);
     }
     return result;

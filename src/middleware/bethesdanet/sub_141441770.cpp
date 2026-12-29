@@ -133,7 +133,7 @@ extern "C" char* sub_141441770(Struct_141441770_a1* self, long long* a2, Catalog
     uint64_t* url;
     {
         UrlBuilder urlBuilder;
-        url = (uint64_t*)bnet_Url_ctor((char*)&urlBuilder, str_141b18220);
+        url = (uint64_t*)bnet_Url_ctor((char*)&urlBuilder, str_catalogCatalogContents);
 
         char* catalog_external_id;
         const char* v11;

@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: NiTMapBase::~NiTMapBase  // src: GUESS (confidence: low) (sets vftable to DAT_1417e03c8, calls base dtor sub_140149b10, then releases the member at +0x10)
 // Dtor thunk: set NiTMapBase vftable, call base dtor sub_140149b10, then release member at +0x10 via sub_140eaca30.
 
@@ -16,7 +17,7 @@ extern "C" char DAT_1417e03c8[];
 
 extern "C" void sub_140149420(Struct_140149420_a1* a1) {
   try {
-    a1->unk00 = (void*)DAT_1417e03c8;
+    a1->unk00 = (void*)NiTMapBase_DFALL_NiTMapItem_char_const_ptr64_Setting_ptr64_char_const_ptr64_Setting_ptr64_vftable;
     BSTHashMap_Clear_49b10((char*)a1);
     crt_NiFree(a1->unk10);
   } catch (...) {

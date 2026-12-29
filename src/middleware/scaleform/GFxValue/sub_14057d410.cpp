@@ -44,10 +44,10 @@ extern "C" long long sub_14057d410(int a1) {
     if (a1 == 0x59) {
         g_BNetAccountMenu_OnLoginAnswer_flag_3 = 1;
         g_BNetAccountMenu_OnLoginAnswer_flag_2 = 0;
-        BNetAccountMenu_ShowSpinner(str_1418eecb0);
+        BNetAccountMenu_ShowSpinner(str_LoadingEULA);
         BSTArrayRecord0x40_Clear(g_StaticInit_ScopedSetup_BSTArrayHeapAllocator, true);
         void* callbackStorage[8];
-        callbackStorage[0] = DAT_1418efa90;
+        callbackStorage[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSPlatform_BSLegalDocument_BST;
         callbackStorage[1] = (void*)BNetAccountMenu_OnLegalDocuments;
         callbackStorage[7] = callbackStorage;
         long long r = BSPlatform_BSBethesdaPlatform_ListUnacceptedLegalDocuments((char*)g_pBSPlatform_BSBethesdaPlatform, (char*)callbackStorage);

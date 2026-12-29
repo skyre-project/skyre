@@ -11,9 +11,9 @@ struct FactoryScope { ~FactoryScope() {} };
 extern "C" void** sub_14173dbe0() {
   {
     FactoryScope g;
-    DAT_142076da0 = ConcreteFormFactory_SpellItem_22_vftable;
+    g_ConcreteFormFactory_SpellItem_22 = ConcreteFormFactory_SpellItem_22_vftable;
     IFormFactory_UnregisterFormFactory(0x16);
   }
-  DAT_142076da0 = IFormFactory_vftable;
+  g_ConcreteFormFactory_SpellItem_22 = IFormFactory_vftable;
   return (void**)IFormFactory_vftable;
 }

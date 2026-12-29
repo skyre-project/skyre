@@ -346,8 +346,8 @@ extern "C" void sub_140bcedb0(Struct_140bcedb0_a1* self /* src: GUESS (medium) *
         char* v26 = (char*)unk238->GetWorld2();
         hkbContext_ctor((char*)context, (char*)&self->unkC0, v26, nullptr, 0);
         ((void (*)(char*, void*))hkbRagdollDriver_preGenerate)((char*)self->unkF0, context);
-        GraphPhysicsStepListener_AddGraphToUpdate(DAT_1420c5b40, (char*)self);
-        bhkWorld_AddPhysicsStepListener((char*)self->unk238, DAT_1420c5b40);
+        GraphPhysicsStepListener_AddGraphToUpdate(g_GraphPhysicsStepListener, (char*)self);
+        bhkWorld_AddPhysicsStepListener((char*)self->unk238, g_GraphPhysicsStepListener);
     }
 
     if (self->unk246 && self->unk245) {

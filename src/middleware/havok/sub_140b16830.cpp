@@ -20,7 +20,7 @@ extern "C" hkbBoneIndexArray* sub_140b16830(hkbBoneIndexArray* self, hkbBoneInde
     self->cachedBindables.size = 0;
     self->cachedBindables.capacityAndFlags = 0x80000000u;
     self->areBindablesCached = 0;
-    *(char**)self = DAT_1419dd8f8;
+    *(char**)self = hkbBoneIndexArray_vftable;
     self->boneIndices.data = 0;
     self->boneIndices.size = 0;
     self->boneIndices.capacityAndFlags = 0x80000000u;

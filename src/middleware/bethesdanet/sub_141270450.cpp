@@ -21,11 +21,11 @@ extern "C" long long sub_141270450(void* a1, const char* a2) {
     long long result = bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3);
     if (!(char)result) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(size_t)g_BSPlatform_BNet_FillContentInfo_index) <= 3)
-            bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, DAT_141acd380, DAT_141acd328);
+            bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);
         result = bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index);
         if ((char)result)
             return ((long long (*)(void*, const char*, ...))bnet_ReportLog_bdk_memory)(
-                (void*)3, DAT_141acd380, DAT_141acd328);
+                (void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);
     }
     return result;
 }

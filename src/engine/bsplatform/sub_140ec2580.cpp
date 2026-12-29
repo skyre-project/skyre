@@ -3,6 +3,7 @@
 #include "types/BSSystemFileStorage.h"
 #include "fixed_string_form_externs.h"
 #include <intrin.h>
+#include "global_names.h"
 
 extern "C" {
 unsigned int ReadBTARHeader(void* self, unsigned short* out);
@@ -10,7 +11,7 @@ int ReadLengthPrefixedString_2ea70(void* self, void* out, char flag);
 void BSString_Assign_9ebc0(void* buf, void* src, int flag);
 void BSResource_NormalizePath(const char* s, void* buf, int flag);
 void BSScrapArray_Push_c2770(void* self, const char* s);
-extern char str_141b58020[];
+extern char DAT_141b58020[];
 }
 
 namespace {
@@ -65,12 +66,12 @@ extern "C" unsigned int sub_140ec2580(BSSystemFileStorage* self /* src: GUESS (m
                 nameBuf.String = 0;
                 nameBuf.len = 0;
                 BSString_Assign_9ebc0(nameBuf.buf, nameHandle.p, 0);
-                const char* fallbackName = str_141b58020;  // src: GUESS (medium)
+                const char* fallbackName = str_Empty_19;  // src: GUESS (medium)
                 if (nameBuf.String) fallbackName = nameBuf.String;
                 BSResource_NormalizePath(fallbackName, nameBuf.buf, 0);  // BSResource::NormalizePath
                 const char* finalName;  // src: GUESS (medium)
                 if (!nameBuf.String || (_strlwr_s(nameBuf.String, (unsigned int)(unsigned short)nameBuf.len + 1), (finalName = nameBuf.String) == 0))
-                    finalName = str_141b58020;
+                    finalName = str_Empty_19;
                 BSScrapArray_Push_c2770(outName, finalName);  // BSScrapArray::Push
                 err = ((unsigned int (*)(char*, unsigned int, long long))(*(BSSystemFileStorage_vtbl**)self)->Seek)((char*)self, recSize, 1) != 0 ? 3 : 0;
                 nameBuf.String = 0;

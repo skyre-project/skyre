@@ -77,7 +77,7 @@ extern "C" long long sub_1412d3900(unsigned long long a1, int a2, Struct_1412d39
         if (b) {
             Inner in;
             Cb cb;
-            in.vt = DAT_141ae1890;
+            in.vt = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_std_void_t_bn_24;
             cb.obj = &in;
             cb.fn = DestroyObject_d3aa0;
             in.m60 = -1;
@@ -89,7 +89,7 @@ extern "C" long long sub_1412d3900(unsigned long long a1, int a2, Struct_1412d39
             in.m2a0 = 0;
             in.m4a0 = 0;
             in.m4a8 = 0;
-            cb.vt = DAT_141ad4928;
+            cb.vt = bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
             char out[0x30];
             sub_1412de2b0(out, *sub_1412b71c0(), b, &cb);
             std_shared_ptr_dtor_84e80(out + 0x10);

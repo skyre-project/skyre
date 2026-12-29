@@ -14,13 +14,13 @@ extern "C" void Setting_dtor_c2320(Setting* self);  // 140fc2320
 
 namespace {
 struct SettingCleanup {
-    ~SettingCleanup() { Setting_dtor_c2320(reinterpret_cast<Setting*>(&DAT_1420bb7a0[0])); }
+    ~SettingCleanup() { Setting_dtor_c2320(reinterpret_cast<Setting*>(&fUIMistMenu_LogoOnscreenZoomMinFOV_Interface_Setting[0])); }
 };
 }
 
 extern "C" void sub_1417a9170() {
     SettingCleanup guard;
-    *(void**)&DAT_1420bb7a0[0] = (void*)SettingT_INISettingCollection_vftable;
+    *(void**)&fUIMistMenu_LogoOnscreenZoomMinFOV_Interface_Setting[0] = (void*)SettingT_INISettingCollection_vftable;
     INISettingCollection* obj = (INISettingCollection*)SettingT_INISettingCollection_InitCollection();
-    obj->RemoveSetting((void*)&DAT_1420bb7a0[0]);
+    obj->RemoveSetting((void*)&fUIMistMenu_LogoOnscreenZoomMinFOV_Interface_Setting[0]);
 }

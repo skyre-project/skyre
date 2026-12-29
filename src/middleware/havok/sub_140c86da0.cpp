@@ -84,7 +84,7 @@ static_assert(sizeof(Struct_140c86da0_a2) == 0x18, "Struct_140c86da0_a2 layout")
 }
 
 extern "C" char DAT_14325a8e0[];
-extern "C" char DAT_141a1a7f0[];
+extern "C" char str_141a1a7f0[];
 extern "C" char DAT_1419c09c0[];
 extern "C" char DAT_1417f3db0[];
 extern "C" char DAT_1419e6b60[];
@@ -116,7 +116,7 @@ struct alignas(16) Contact {
 }
 
 extern "C" void sub_140c86da0(Struct_140c86da0_a1* a1, Struct_140c86da0_a2* a2, Struct_140c86da0_a3* a3, char** a4) {
-    timerMark(DAT_141a1a7f0);
+    timerMark(str_TtSphereBox);
     Struct_140c86da0_v11* v11 = (Struct_140c86da0_v11*)a1->unk10;
     Struct_140c86da0_boxData* boxData = (Struct_140c86da0_boxData*)a2->unk00;
     Struct_140c86da0_sphData* sphData = (Struct_140c86da0_sphData*)a1->unk00;

@@ -179,7 +179,7 @@ extern "C" void* sub_14132a7c0(void* a1, unsigned long long a2, const char** a3,
     JsonWriter_BeginObject((char*)&jb);
 
     int platId = sub_1412f6200();
-    bnet_Telemetry_WideToJsonText(&jb, str_141aed6c8, platId);
+    bnet_Telemetry_WideToJsonText(&jb, str_platformId, platId);
 
     Struct_14132a7c0_ctx* ctx = (Struct_14132a7c0_ctx*)*(unsigned long long*)(bnet_GetGlobalContext() + 0x1a70);
     const char* sessId = ctx->unkD9D0;
@@ -188,33 +188,33 @@ extern "C" void* sub_14132a7c0(void* a1, unsigned long long a2, const char** a3,
     }
 
     JsonWriter_BeginMember((char*)&jb);
-    JsonWriter_WriteKey(&jb, str_141aed5d8);
+    JsonWriter_WriteKey(&jb, str_sessionId);
     {
         TempStr tmp1(sessId);
         FixedString_Append_8b8d0((Buf*)&jb, tmp1.c_str());
     }
 
     if (uuid && *uuid) {
-        JsonWriter_WriteTextMember(&jb, str_141aed5e8, (void*)uuid);
+        JsonWriter_WriteTextMember(&jb, str_persistentUuid, (void*)uuid);
     } else {
         JsonWriter_BeginMember((char*)&jb);
-        JsonWriter_WriteKey(&jb, str_141aed5e8);
+        JsonWriter_WriteKey(&jb, str_persistentUuid);
         TempStr tmp2(0);
         FixedString_Append_8b8d0((Buf*)&jb, tmp2.c_str());
     }
 
     if (buid && *buid) {
-        JsonWriter_WriteTextMember(&jb, str_141aed6d4, (void*)buid);
+        JsonWriter_WriteTextMember(&jb, str_buid, (void*)buid);
     } else {
         JsonWriter_BeginMember((char*)&jb);
-        JsonWriter_WriteKey(&jb, str_141aed6d4);
+        JsonWriter_WriteKey(&jb, str_buid);
         TempStr tmp3(0);
         FixedString_Append_8b8d0((Buf*)&jb, tmp3.c_str());
     }
 
     const char* gameStr = sub_1412fc9e0((char*)bnet_GetLibrarySettings());
     JsonWriter_BeginMember((char*)&jb);
-    JsonWriter_WriteKey(&jb, str_141aed6dc);
+    JsonWriter_WriteKey(&jb, str_game);
     {
         TempStr tmp4(gameStr);
         FixedString_Append_8b8d0((Buf*)&jb, tmp4.c_str());
@@ -222,7 +222,7 @@ extern "C" void* sub_14132a7c0(void* a1, unsigned long long a2, const char** a3,
 
     const char* navEvent = *a3;
     JsonWriter_BeginMember((char*)&jb);
-    JsonWriter_WriteKey(&jb, str_141aed6e8);
+    JsonWriter_WriteKey(&jb, str_navEvent);
     {
         TempStr tmp5(navEvent);
         FixedString_Append_8b8d0((Buf*)&jb, tmp5.c_str());
@@ -233,7 +233,7 @@ extern "C" void* sub_14132a7c0(void* a1, unsigned long long a2, const char** a3,
     EventPayload ev;
     ev.zero = 0;
     ev.type = 0;
-    ev.name = str_141aed090;
+    ev.name = str_menuNav;
     ev.data = jb.c_str();
     ev.ticks = _Xtime_get_ticks();
 

@@ -8,7 +8,7 @@ extern "C" void GFxValue_ObjectInterface_ObjectRelease(long long a, void* t, lon
 extern "C" void* DAT_143204d20;
 extern "C" void* DAT_143204d30;
 extern "C" unsigned int DAT_143204d28;
-extern "C" char DAT_1418eec90[];
+extern "C" char str_1418eec90[];
 
 namespace {
 struct Rec {
@@ -26,7 +26,7 @@ extern "C" void sub_14057ce90(s64 a1) {
             s.a = 0;
             s.b = 4;
             s.c = a1;
-            GFxValue_ObjectInterface_Invoke(g_LoginMenu_ResetGlobals_pGFxValue, g_pVObj, 0, DAT_1418eec90, &s, 1, r == 8);
+            GFxValue_ObjectInterface_Invoke(g_LoginMenu_ResetGlobals_pGFxValue, g_pVObj, 0, str_ShowSpinner, &s, 1, r == 8);
             if ((s.b >> 6) & 1)
                 GFxValue_ObjectInterface_ObjectRelease(s.a, &s, s.c);
         } catch (...) { throw; }

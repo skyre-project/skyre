@@ -25,7 +25,7 @@ extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Allo
 extern "C" void hkBaseObject_dtor_6ccd0(void** a);  // 140b6ccd0
 
 extern "C" void sub_1410d4220(Struct_1410d4220_a1* self) {
-    self->unk00 = DAT_141a96198;
+    self->unk00 = hkpContinuousSimulation_vftable;
     void** unk60 = (void**)self->unk60;
     if (unk60)
         (*(void (**)(void*, int))(*(char**)unk60))(unk60, 1);

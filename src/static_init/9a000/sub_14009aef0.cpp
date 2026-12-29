@@ -11,7 +11,7 @@ extern "C" char str_14190d4b4[];
 
 extern "C" int sub_14009aef0() {
   try {
-    BSFixedString_ctor_b0f90((char**)&g_strHour, str_14190d4b4);
+    BSFixedString_ctor_b0f90((char**)&g_strHour, str_Hour);
   } catch (...) {
     throw;
   }

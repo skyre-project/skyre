@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_140d33400_v5) == 0x18, "Struct_140d33400_v5 layout")
 
 extern "C" char DAT_1417f5da0[];
 extern "C" char DAT_141a2a410[];
-extern "C" long long qword_143275AE0;
+extern "C" long long DAT_143275ae0;
 
 extern "C" long long sub_140d33400(GFxSprite* a1, GString* a2);
 extern "C" void GString_AppendString_fdd30(unsigned long long* self, const char* s, long long n);  // 140cfdd30
@@ -95,7 +95,7 @@ extern "C" long long sub_140d33400(GFxSprite* self, GString* ppath) {
             if (unk3F0 < 0x60) {
                 long long heap = unk1E0;
                 if (!unk1E0)
-                    heap = qword_143275AE0;
+                    heap = GMemory_pGlobalHeap;
                 v9 = (*(long long (**)(long long, long long, long long))(*(long long*)heap + 0x48))(heap, 0x60, 8);
             } else {
                 v9 = unk3E8;

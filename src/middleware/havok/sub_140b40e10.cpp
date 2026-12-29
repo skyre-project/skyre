@@ -18,8 +18,8 @@ extern "C" char DAT_141820b98[];
 extern "C" void* DAT_1420bce08;
 
 extern "C" void* sub_140b40e10(hkpRemoveTerminalsMoppModifier* p) {
-    *(void**)p = DAT_1419e9c58;
-    ((Struct_140b40e10_p*)p)->unk10 = DAT_1419e9c78;
+    *(void**)p = hkpRemoveTerminalsMoppModifier_vftable;
+    ((Struct_140b40e10_p*)p)->unk10 = hkpRemoveTerminalsMoppModifier_vftable_10;
     int v2 = p->removeInfo.capacityAndFlags;
     p->removeInfo.size = 0;
     if (v2 >= 0) {
@@ -29,7 +29,7 @@ extern "C" void* sub_140b40e10(hkpRemoveTerminalsMoppModifier* p) {
     }
     p->removeInfo.data = 0;
     p->removeInfo.capacityAndFlags = 0x80000000;
-    ((Struct_140b40e10_p*)p)->unk10 = DAT_1419e9c38;
+    ((Struct_140b40e10_p*)p)->unk10 = hkpMoppModifier_vftable;
     *(void**)p = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

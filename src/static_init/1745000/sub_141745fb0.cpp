@@ -8,7 +8,7 @@ extern "C" void* DAT_14207ac60;
 #include "static_form_factory.h"
 
 extern "C" void sub_141745fb0() {
-    StaticFormFactory<0x27>* factory = (StaticFormFactory<0x27>*)&DAT_14207ac60;
+    StaticFormFactory<0x27>* factory = (StaticFormFactory<0x27>*)&g_ConcreteFormFactory_TESFlora_39;
     factory->vtbl = ConcreteFormFactory_TESFlora_39_vftable;
     factory->~StaticFormFactory();
 }

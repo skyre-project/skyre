@@ -89,7 +89,7 @@ extern "C" void BGSLoadGameBuffer_dtor(void** self);  // 140637850
 extern "C" void BGSSaveGameBuffer_CompressAndWriteBlock(void* a1);  // 14159b530
 extern "C" char* DAT_143223e60;
 extern "C" const char* DAT_141b51d18;
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 namespace {
 
 struct TagScope {
@@ -221,7 +221,7 @@ void BGSSaveLoadManager__Thread::ProcessMessage(char** msgRef /* src: GUESS (med
         BSWin32SaveDataSystemUtility* mgr1 = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
         const char* str = (const char*)msg->unk120;  // src: GUESS (low)
         if (!str) {
-            str = str_141b58020;
+            str = str_Empty_19;
         }
         ((void (*)(void*, const char*, char*, unsigned int, bool))(*(BSWin32SaveDataSystemUtility_vtbl**)(mgr1))->PrepareFileSavePath)(
             mgr1, str, dest, 0, false);

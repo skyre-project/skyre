@@ -15,5 +15,5 @@ void hkClass_ctor(void*, const char*, void*, unsigned, void*, int, void*, int, v
 
 extern "C" void sub_1400d3b40()
 {
-    hkClass_ctor(hkbStateMachineTimeIntervalClass, str_1419e2988, 0, 16, 0, 0, 0, 0, DAT_1419d0870, 4, 0, 0, 0, 0);
+    hkClass_ctor(hkbStateMachineTimeIntervalClass, str_hkbStateMachineTimeInterval, 0, 16, 0, 0, 0, 0, DAT_1419d0870, 4, 0, 0, 0, 0);
 }

@@ -5,6 +5,7 @@
 #include "types/hkStepInfo.h"
 #include "types/hkpEasePenetrationAction.h"
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140c422a0_v10: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -24,7 +25,7 @@ static_assert(sizeof(Struct_140c422a0_elem) == 0x20, "Struct_140c422a0_elem layo
 }
 
 extern "C" void hkpWorld_removeAction(char* w, void* arg);  // 140b55e20
-extern "C" float flt_141B5BE28;
+extern "C" float DAT_141b5be28;
 extern "C" void** off_1420BCE08;
 
 namespace {
@@ -44,7 +45,7 @@ extern "C" void sub_140c422a0(hkpEasePenetrationAction* a1, hkStepInfo* a2) {
     if (a1->reducePenetrationDistance) {
         hkpEntity* v7 = a1->entity;
         int32_t v8 = 0;
-        float v9 = ((flt_141B5BE28 - a1->initialContactDepthMultiplier) * a1->timePassed) / a1->duration + a1->initialContactDepthMultiplier;
+        float v9 = ((kFloat_1_copy10 - a1->initialContactDepthMultiplier) * a1->timePassed) / a1->duration + a1->initialContactDepthMultiplier;
         if (v7->collidable.collisionEntries.size > 0) {
             int64_t v10 = 0;
             do {

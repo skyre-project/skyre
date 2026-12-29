@@ -21,7 +21,7 @@ extern "C" int sub_1400f0be0() {
         BSTArrayHeapAllocator_ctor(DAT_1420d3ce0);
         BSTArrayBase_ctor(DAT_1420d3cf0);
         DAT_1420d3cf8 = 0;
-        g_BSIMusicType = (void*)DAT_141abb678;
+        g_BSIMusicType = (void*)NoMusic_vftable;
         DAT_1420d3cbc = 0x64;
         return crt_atexit(BSIMusicType_ReleaseMembers_On);
     } catch (...) {

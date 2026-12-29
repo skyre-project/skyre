@@ -54,7 +54,7 @@ extern "C" void** sub_1412a0270(void** a1, void** a2) {
     Pair s1;
     Pair s2;
     Struct_1412a0270* newCallback = (Struct_1412a0270*)g_bnet_ModDetails_dtor_pItem(0x4D0);
-    newCallback->unk00 = DAT_141ad61c8;
+    newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Wallet_PurchaseResult_bnet_HttpResponseInfo_vftable;
     void* callable = a2[1];
     Pair* pair;
     unsigned char cleanupFlags;
@@ -89,7 +89,7 @@ extern "C" void** sub_1412a0270(void** a1, void** a2) {
     newCallback->unk4C8 = 0;
     *(void**)&newCallback->unk78 = a2[0xF];
     *(void**)&newCallback->unk4C0 = a2[0x98];
-    newCallback->unk00 = DAT_141ad61e8;
+    newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Wallet_PurchaseResult_bnet_HttpResponseInfo_vftable;
     a1[0] = newCallback;
     a1[1] = (void*)bnet_DeleteObject_a0600;
     return a1;

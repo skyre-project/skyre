@@ -21,7 +21,7 @@ extern "C" void* sub_140ac2240() {
                 crt_Init_thread_footer(&DAT_14325bb80);
             }
         }
-        return DAT_1420be158;
+        return g_hkDummyMemoryTrackerImpl;
     }
     return result;
 }

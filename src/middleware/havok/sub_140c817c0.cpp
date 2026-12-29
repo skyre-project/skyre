@@ -68,7 +68,7 @@ extern "C" QW* sub_140c817c0(QW* bodyA, QW* bodyB, hkpCollisionInput* input, hkp
     QW* Value = (QW*)TlsGetValue(hkMonitorStream_m_instance);
     QW startCommand = Value[1];
     if (startCommand < Value[3]) {
-        *(char**)startCommand = DAT_141a1a358;
+        *(char**)startCommand = str_TtSphereSphere;
         QW t = __rdtsc();
         ((Struct_140c817c0_v9*)startCommand)->unk08 = t;
         Value[1] = startCommand + 0x10;

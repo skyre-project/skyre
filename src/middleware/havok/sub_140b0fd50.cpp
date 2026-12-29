@@ -22,7 +22,7 @@ extern "C" hkbGetUpModifier* sub_140b0fd50(hkbGetUpModifier* a1) {
     a1->id = 0xFFFF;
     a1->cloneState = 0;
     *(unsigned char*)&a1->enable = 1;
-    *(void**)a1 = DAT_1419e0830;
+    *(void**)a1 = hkbGetUpModifier_vftable;
     (*(__m128*)&a1->groundNormal.x) = _mm_setzero_ps();
     *(long long*)&a1->duration = 0x3F800000;
     *(unsigned short*)&a1->rootBoneIndex = 0xFFFF;

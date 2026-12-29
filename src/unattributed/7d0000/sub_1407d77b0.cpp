@@ -14,7 +14,7 @@ extern "C" char DAT_143250850[];
 extern "C" char DAT_143250858[];
 extern "C" int DAT_143252078;
 extern "C" unsigned int DAT_14369a278;
-extern "C" unsigned long long DAT_14325085C;
+extern "C" unsigned long long DAT_14325085c;
 extern "C" unsigned int DAT_143250864;
 extern "C" void* DAT_143250868;
 extern "C" long long DAT_143252070;
@@ -30,7 +30,7 @@ extern "C" void* sub_1407d77b0() {
     if (GetStaticTableInstance_guard_2 != -1)
         return g_GetStaticTableInstance_data;
     crt_memset(GetStaticTableInstance_static_data_3, 0, 0x1820u);
-    DAT_14325085C = 0;
+    GetStaticTableInstance_static_qword_2 = 0;
     GetStaticTableInstance_static_int = 0;
     GetStaticTableInstance_static_ptr = GetStaticTableInstance_static_data;
     GetStaticTableInstance_static_ptr_2 = 0;

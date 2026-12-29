@@ -13,7 +13,7 @@ struct Obj_sub_140beca60 {
 };
 }
 extern "C" void* sub_140beca60(Obj_sub_140beca60* a1) {
-    a1->__vftable = DAT_141a09ad8;
+    a1->__vftable = hkaSkeletonMapper_vftable;
     hkaSkeletonMapperData_dtor(&a1->unk10);
     a1->__vftable = hkBaseObject_vftable;
     return hkBaseObject_vftable;

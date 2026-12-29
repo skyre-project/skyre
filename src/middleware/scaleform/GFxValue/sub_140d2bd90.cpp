@@ -6,6 +6,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140d2bd90_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -33,7 +34,7 @@ static_assert(sizeof(Struct_140d2bd90_v2) == 0x20, "Struct_140d2bd90_v2 layout")
 
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" void sub_140d1ad40(void* a, const void* fmt, void* args, void* ctx);
-extern "C" char DAT_141a28e88[];
+extern "C" char str_141a28e88[];
 
 extern "C" void sub_140d2bd90(Struct_140d2bd90_a1* self, const char* pfmt /* src: GUESS (medium) */, ...) {
     char* va = (char*)&pfmt + 8;
@@ -69,7 +70,7 @@ extern "C" void sub_140d2bd90(Struct_140d2bd90_a1* self, const char* pfmt /* src
                 formatContext = 2;
                 formatArgs[1] = curPosition;
                 bufferSize = 0x100;
-                sub_140d1ad40(&formatContext, DAT_141a28e88, formatArgs, &unk140->unk18);
+                sub_140d1ad40(&formatContext, str_01, formatArgs, &unk140->unk18);
                 void* o = unk140->unk08;
                 (*(void (**)(void*, int, const void*, void*))(*(char**)o + 8))(o, 0x21, messageBuffer, va);
             } else {

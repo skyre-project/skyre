@@ -211,7 +211,7 @@ __forceinline void SendTelemetryEvent(User* user) {
     bnet::ClearResponse(&callback.params.response);
     callback.params.userData = nullptr;
     callback.hasAnswer = false;
-    callback.vtbl = DAT_141addbf8;
+    callback.vtbl = bnet_Callback_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     bnet::AsyncOperationProxy operation;
     sub_1412f7310(&operation, user->session, &callback);
     std_shared_ptr_dtor_81f80(&operation);

@@ -66,7 +66,7 @@ extern "C" unsigned long long sub_1405f4500(Struct_1405f4500_a1* self /* src: GU
         {
             Guard g{tmp};
             void* fobj[9];
-            fobj[0] = DAT_1418efac8;
+            fobj[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_void_BSPlatform_BNetResult_unsigned_int;
             fobj[1] = (void*)sub_1405f9ea0;
             fobj[7] = fobj;
             long long requestCopy;

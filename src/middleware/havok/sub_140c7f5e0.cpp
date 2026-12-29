@@ -3,6 +3,7 @@
 #include "types/hkpAgent1nTrack.h"
 #include "types/hkpBvTreeStreamAgent.h"
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140c7f5e0_c: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -21,7 +22,7 @@ extern "C" void* sub_140c7f5e0(hkpBvTreeStreamAgent* a1, void* a2, void* a3, uns
     hkpBvTreeStreamAgent* self = a1;
     *(unsigned long long*)&self->contactMgr = a5;
     *(unsigned int*)&self->memSizeAndFlags = 0x1FFFF;
-    *(void**)self = DAT_141a19ea8;
+    *(void**)self = hkpBvTreeStreamAgent_vftable;
     hkpAgent1nTrack* c = &self->agentTrack;
     c->sectors.data = 0;
     c->sectors.size = 0;

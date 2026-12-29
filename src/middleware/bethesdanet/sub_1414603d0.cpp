@@ -32,7 +32,7 @@ extern "C" void crt_memcpy_s_6e6c0(void* dst, unsigned long long dn, const void*
 extern "C" void FixedString_WarnUnless_64510(void* a, bool b, const char* msg);  // 141464510
 extern "C" unsigned int DAT_1420d5024;
 extern "C" char DAT_141acd328[];
-extern "C" char DAT_141acd350[];
+extern "C" char str_141acd350[];
 extern "C" char DAT_141acd380[];
 
 extern "C" unsigned long long* sub_1414603d0(Struct_1414603d0_a1* a1, Struct_1414603d0_a2* a2) {
@@ -60,9 +60,9 @@ extern "C" unsigned long long* sub_1414603d0(Struct_1414603d0_a1* a1, Struct_141
             if (len) {
                 if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
                     if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_BSPlatform_BNet_FillContentInfo_index) <= 3)
-                        bnet_Logger_Log_bnet_BdkMemoryLogT(3, DAT_141acd380, DAT_141acd328);
+                        bnet_Logger_Log_bnet_BdkMemoryLogT(3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);
                     if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index))
-                        bnet_ReportLog_bdk_memory(3, DAT_141acd380, DAT_141acd328);
+                        bnet_ReportLog_bdk_memory(3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);
                 }
             }
         } else if (len) {
@@ -70,7 +70,7 @@ extern "C" unsigned long long* sub_1414603d0(Struct_1414603d0_a1* a1, Struct_141
             unsigned long long total = off + len;
             unsigned long long cap = ((unsigned long long*)a1)[2] - ((unsigned long long*)a1)[0];
             if (cap == 0 && total <= 0x3b) {
-                FixedString_WarnUnless_64510(a1, true, DAT_141acd350);
+                FixedString_WarnUnless_64510(a1, true, str_SourceIsBiggerThanAvailableSpaceOnBuffer);
                 unsigned long long room = ((unsigned long long*)a1)[2] - ((unsigned long long*)a1)[0];
                 if (room)
                     room = room - 1;

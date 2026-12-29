@@ -18,7 +18,7 @@ extern "C" void BGSEquipSlot_GetVoiceSlot();  // 14038fa60
 extern "C" void UIUtils_PlayMenuSound_920a0(const void* arg);  // 1409920a0
 extern "C" unsigned int DAT_14369a278;
 extern "C" long long DAT_1431df300;
-extern "C" char DAT_14191e218[];
+extern "C" char str_14191e218[];
 
 // sub_14038f910 = BGSEquipSlot::CheckForSlotConflict; sub_1406d6d40 = Actor::EquipItemInHandSlot;
 // sub_1406d6e90 = Actor::SetSelectedPower; sub_1409920a0 = PlaySound
@@ -40,6 +40,6 @@ extern "C" void sub_1406de2d0(s64 ctx /* src: GUESS (low) */, Actor* selectedObj
         // TLS-gated notify: only fires when the selected object is the current one and no extra state is set
         Opaque_1406de2d0_tlsBase* tlsBase = (Opaque_1406de2d0_tlsBase*)__readgsqword(0x58);  // src: GUESS (medium)
         if (!*(long long*)(((char**)tlsBase)[g_tls_index] + 0x680) && ((long long)selectedObj) == TESObjectREFR_pPlayerRefr)
-            UIUtils_PlayMenuSound_920a0(DAT_14191e218);
+            UIUtils_PlayMenuSound_920a0(str_UIMagicUnselect);
     }
 }

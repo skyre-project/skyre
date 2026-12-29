@@ -19,8 +19,8 @@ extern "C" void** sub_140adf070(hkbRigidBodyRagdollControlsModifier* p) {
         hkStringPtr_ctor_a77c0((char*)&p->name);
         p->userData |= 1ULL;
         p->id = 0xFFFF;
-        *(void**)p = DAT_1419e1948;
-        return (void**)DAT_1419e1948;
+        *(void**)p = hkbRigidBodyRagdollControlsModifier_vftable;
+        return (void**)hkbRigidBodyRagdollControlsModifier_vftable;
     }
     return 0;
 }

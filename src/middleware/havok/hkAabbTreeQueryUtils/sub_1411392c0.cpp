@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb16,unsigned int>::ClosestPointCollector::`scalar deleting destructor'  // src: EXE (RTTI: vtable slot 0 of hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb16,unsigned int>::ClosestPointCollector; destroys the object and frees it when bit 0 of the flags is set)
 // sub_1411392c0: Collector-style dtor: set vtable; if (flags&1) free(this, 0x30); return this.
 extern "C" char DAT_141a98e30[];
@@ -9,7 +10,7 @@ struct Obj_sub_1411392c0 {
 };
 }
 extern "C" void* sub_1411392c0(Obj_sub_1411392c0* a1, char a2) {
-    a1->__vftable = DAT_141a98e30;
+    a1->__vftable = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_int_Collector_vftable;
     if ((a2 & 1) != 0)
         ((void (*)(void*, unsigned))operator_delete_sized)(a1, 0x30);
     return a1;

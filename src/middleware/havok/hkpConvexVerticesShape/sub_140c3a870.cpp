@@ -32,7 +32,7 @@ extern "C" __int64 sub_140c3a870(hkpConvexVerticesShape* self, Struct_140c3a870_
     self->radius = radius;
     *(void**)&self->userData = 0;
     self->type = 6;
-    *(void**)self = DAT_141a11f18;
+    *(void**)self = hkpConvexVerticesShape_vftable;
     self->rotatedVertices.data = 0;
     self->rotatedVertices.size = 0;
     self->rotatedVertices.capacityAndFlags = 0x80000000;

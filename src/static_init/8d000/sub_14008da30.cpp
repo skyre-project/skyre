@@ -26,5 +26,5 @@ extern "C" void sub_14008da30(void)
     if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008da30_DAT_143204280_el*)DAT_143204280)[(unsigned long long)idx].unk00, 0, "Actor", str_R1);
     { AllocFunctor f(&DAT_143204280); idx = BSTArrayBase_AddUninitialized(DAT_143204290, &f, DAT_143204288, 0x18); }
     if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008da30_DAT_143204280_el*)DAT_143204280)[(unsigned long long)idx].unk00, 3, "Gold Value", str_V1);
-    BGSBribeNPCEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), "Bribe", DAT_1418e65ac, &DAT_143204280, 0);
+    BGSBribeNPCEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), "Bribe", str_BRIB, &DAT_143204280, 0);
 }

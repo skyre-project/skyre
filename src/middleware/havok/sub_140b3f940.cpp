@@ -41,11 +41,11 @@ extern "C" char DAT_1419e9a68[];
 extern "C" hkpCollisionFilterList* sub_140b3f940(hkpCollisionFilterList* self, Struct_140b3f940_a2* object /* src: GUESS (low) */) {
     int index = 0;
     hkpCollisionFilter_ctor((char*)self);
-    (*(void**)self) = DAT_1419e99e8;
-    ((Struct_140b3f940_a1*)self)->unk10 = DAT_1419e9a10;
-    ((Struct_140b3f940_a1*)self)->unk18 = DAT_1419e9a28;
-    ((Struct_140b3f940_a1*)self)->unk20 = DAT_1419e9a50;
-    ((Struct_140b3f940_a1*)self)->unk28 = DAT_1419e9a68;
+    (*(void**)self) = hkpCollisionFilterList_vftable;
+    ((Struct_140b3f940_a1*)self)->unk10 = hkpCollisionFilterList_vftable_10;
+    ((Struct_140b3f940_a1*)self)->unk18 = hkpCollisionFilterList_vftable_18;
+    ((Struct_140b3f940_a1*)self)->unk20 = hkpCollisionFilterList_vftable_20;
+    ((Struct_140b3f940_a1*)self)->unk28 = hkpCollisionFilterList_vftable_28;
     self->collisionFilters.data = nullptr;
     self->collisionFilters.size = 0;
     self->collisionFilters.capacityAndFlags = 0x80000000u;

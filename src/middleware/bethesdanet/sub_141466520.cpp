@@ -76,8 +76,8 @@ extern "C" unsigned long long sub_141466520(Struct_141466520_job* self /* src: G
         text.unk10 = 0;
         text.unk18 = 0;
         text.unk20 = 0;
-        unsigned long long length = bnet_StringLength(DAT_141b1cf60);
-        FixedString_512_Append(&text, DAT_141b1cf60, length);
+        unsigned long long length = bnet_StringLength(str_InitJobWasAbortedBeforeStarting);
+        FixedString_512_Append(&text, str_InitJobWasAbortedBeforeStarting, length);
         unsigned long long result = sub_14146a160(self, 0x2000000000012ull, &text);
         if (text.unk00 && g_bnet_ModDetails_dtor_pItem) {
             result = (unsigned long long)g_bnet_ModDetails_dtor_ptr;

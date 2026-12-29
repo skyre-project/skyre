@@ -15,7 +15,7 @@ extern "C" void hkDeepCopier_freeDeepCopy(void* p);  // 140b2e070
 
 extern "C" void** sub_140cb9e50(hkPlatformObjectWriter__Cache* self) {
     int index = 0;
-    *(char**)self = DAT_141a1b8d8;
+    *(char**)self = hkPlatformObjectWriter_Cache_vftable;
     if (self->allocations.size > 0) {
         long long offset = 0;
         do {

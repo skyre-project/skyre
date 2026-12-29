@@ -71,7 +71,7 @@ __forceinline ConfirmResetCallback* NewCallback() {
     ConfirmResetCallback* callback = (ConfirmResetCallback*)GameAllocate(sizeof(ConfirmResetCallback));
     if (callback) {
         callback->references = 0;
-        callback->vtbl = &DAT_1418f4a20;
+        callback->vtbl = &ModManager_ModsChanged_ConfirmResetCallback_vftable;
     }
     return callback;
 }

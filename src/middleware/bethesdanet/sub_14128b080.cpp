@@ -1,6 +1,7 @@
 // name: bnet::detail::CallbackImpl::CallbackImpl  // src: GUESS (confidence: high) (move constructor; RTTI: CallbackImpl<1, bnet::Telemetry::EventResponse, bnet::HttpResponseInfo>)
 // Move constructor of a callback whose answer is a text: the functional, the operation's number, the answer and the state of the request.
 #include "bnet_callback.h"
+#include "global_names.h"
 
 using Callback = bnet::TextCallback<500>;
 using Answer = bnet::FixedString<500>;
@@ -44,7 +45,7 @@ static __forceinline void MoveText(ShortString* self, ShortString* other) {
 }
 
 extern "C" Callback* sub_14128b080(Callback* self, Callback* other) {
-    self->vtbl = DAT_141addbd8;
+    self->vtbl = bnet_detail_CallbackImpl_1_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     self->callable.object = nullptr;
     self->callable.deleter = nullptr;
     MoveFunctional(self, other);

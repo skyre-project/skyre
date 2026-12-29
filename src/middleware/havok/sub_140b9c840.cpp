@@ -9,5 +9,5 @@ extern "C" void** sub_140b9c840() {
     char buf[96];
     void* volatile slot = hkpAction_vftable_2;
     hkStringPtr_ctor_a77c0(buf);
-    return (void**)DAT_1419fa040;
+    return (void**)hkpDashpotAction_vftable;
 }

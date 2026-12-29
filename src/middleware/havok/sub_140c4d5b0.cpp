@@ -11,7 +11,7 @@ extern "C" void** hkaAnimation_dtor_fb0e0(void* self);  // 140bfb0e0
 extern "C" void** sub_140c4d5b0(hkaSplineCompressedAnimation* self) {
     hkaSplineCompressedAnimation* p = self;
     typedef void (*FreeFn)(void*, void*, unsigned);
-    *(void**)p = DAT_141a0bb88;
+    *(void**)p = hkaSplineCompressedAnimation_vftable;
     int capacityAndFlags = p->data.capacityAndFlags;
     p->data.size = 0;
     if (capacityAndFlags >= 0)

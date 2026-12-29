@@ -10,10 +10,10 @@ extern "C" void* DAT_1420b6158;
 
 extern "C" void sub_141796400() {
   try {
-    DAT_1420b6158 = SettingT_RegSettingCollection_vftable;
+    sBasePath_Setting = SettingT_RegSettingCollection_vftable;
     RegSettingCollection* v = (RegSettingCollection*)SettingT_RegSettingCollection_InitCollection();
-    v->RemoveSetting(&DAT_1420b6158);
-    ((Setting*)&DAT_1420b6158)->Destroy();
+    v->RemoveSetting(&sBasePath_Setting);
+    ((Setting*)&sBasePath_Setting)->Destroy();
   } catch (...) {
     throw;
   }

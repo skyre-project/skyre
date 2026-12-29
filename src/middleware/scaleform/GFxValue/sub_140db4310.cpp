@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GASValue.h"
 #include "types/GASFnCall.h"
+#include "global_names.h"
 struct Val;
 extern "C" char DAT_141a2d490[];
 extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
@@ -12,7 +13,7 @@ extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 
 extern "C" void sub_140db4310(GASFnCall* fnCall) {
     if (!GASFnCall_CheckThisPtr(fnCall, 9))
-        return GASFnCall_ThisPtrError((char*)fnCall, DAT_141a2d490, 0, 0);
+        return GASFnCall_ThisPtrError((char*)fnCall, str_Number, 0, 0);
     char buffer[32];
     char* thisObject = fnCall->ThisPtr ? (char*)fnCall->ThisPtr - 0x20 : 0;
     char* primitiveValue = (*(char* (**)(char*, char*))(*(char**)thisObject + 0x20))(thisObject, buffer);

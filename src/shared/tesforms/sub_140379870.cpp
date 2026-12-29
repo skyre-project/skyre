@@ -6,11 +6,12 @@
 #include "types/SCRIPT_PARAMETER.h"
 #include "types/TESObjectREFR.h"
 #include "skd_ints.h"
+#include "global_names.h"
 struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" void BSResource_RegisterPrefix(void* a, void* b, long long c);  // 140ecf7d0
 extern "C" void* crt_memset(void* dst, int c, unsigned long long n);  // 1415a97f8
-extern "C" char DAT_1417ff758[];
+extern "C" char str_1417ff758[];
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
 // address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
@@ -26,7 +27,7 @@ extern "C" unsigned int sub_140379870(SCRIPT_PARAMETER* apParameters /* name src
         if (len - 1 <= 0x102) {
             if (input[len - 1] != 0x5C)
                 *(unsigned short*)&input[len] = 0x5C;
-            BSResource_RegisterPrefix(input, DAT_1417ff758, 0);
+            BSResource_RegisterPrefix(input, str_Data_copy3, 0);
         }
     }
     return (unsigned int)(unsigned char)(parseResult);

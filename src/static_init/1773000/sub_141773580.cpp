@@ -1,7 +1,8 @@
 // name: Setting_fRepairMin_AtExit  // src: EXE (the SettingT<GameSettingCollection> at 1420a9120 is the setting "fRepairMin")
 #include "types/SettingInit.h"
+#include "global_names.h"
 extern "C" char DAT_1420a9120[];
 
 extern "C" void sub_141773580() {
-    DestroySetting<GameSettings>(DAT_1420a9120);
+    DestroySetting<GameSettings>(fRepairMin_Setting);
 }

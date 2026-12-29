@@ -2,6 +2,7 @@
 // Makes a copy of a callable that holds an object and another function.
 #include "bs_game_types.h"
 #include "std_function_ops.h"
+#include "global_names.h"
 
 struct Capture {
     void* object;                       // 00
@@ -18,7 +19,7 @@ extern "C" void MemoryManager_SizedDeallocate(void* block, size_t bytes);  // 14
 extern "C" Callable* sub_1413344d0(const Capture* capture) {
     Callable* copy = (Callable*)GameAllocate(sizeof(Callable));
     try {
-        copy->vtbl = DAT_141aefba8;
+        copy->vtbl = std_Func_impl_no_alloc_lambda_272eb9f99de14b04e8a95a64d1179f9a_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
         copy->capture.object = capture->object;
         copy->capture.inner.CopyConstruct(&capture->inner);
     } catch (...) {

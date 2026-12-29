@@ -126,7 +126,7 @@ extern "C" void sub_140c2cf30(__m128* a1, __m128* a2);
 
 extern "C" float DAT_1417ff7d0;
 extern "C" char DAT_1419c09c0[];
-extern "C" char DAT_1419f6a60[];
+extern "C" char str_1419f6a60[];
 extern "C" float DAT_1419faf8c;
 extern "C" float DAT_141b5bdd0;
 extern "C" float DAT_141b5be14;
@@ -141,7 +141,7 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* a1, __m128* a2, __m128* a3) {
     Struct_140b9de10_tlsProf* tlsProf = (Struct_140b9de10_tlsProf*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b9de10_profCur* profCur = (Struct_140b9de10_profCur*)tlsProf->unk08;
     if ((uint64_t)profCur < tlsProf->unk18) {
-        profCur->unk00 = DAT_1419f6a60;
+        profCur->unk00 = str_TtcheckSupport;
         profCur->unk08 = __rdtsc();
         tlsProf->unk08 = (uint64_t)&profCur->unk10;
     }

@@ -11,7 +11,7 @@ extern "C" void hkpPhysicsSystem_removeAll(hkpPhysicsSystem*);  // 140b7aa70
 extern "C" void hkStringPtr_dtor(void*);  // 140aa77d0
 
 extern "C" void** sub_140b7a420(hkpPhysicsSystem* self) {
-    *(void**)self = DAT_1419f4a70;
+    *(void**)self = hkpPhysicsSystem_vftable;
     hkpPhysicsSystem_removeAll(self);
     hkStringPtr_dtor(&self->name);
     int capacityAndFlags = self->phantoms.capacityAndFlags;

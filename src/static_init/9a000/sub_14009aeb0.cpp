@@ -11,7 +11,7 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 
 extern "C" int sub_14009aeb0() {
     try {
-        BSFixedString_ctor_b0f90(&Hour12SubTag, str_14190d4bc);
+        BSFixedString_ctor_b0f90(&Hour12SubTag, str_Hour12);
     } catch (...) {
         throw;
     }

@@ -4,8 +4,8 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 
-extern "C" char DAT_141acf9a0[];
-extern "C" char DAT_141acf9f0[];
+extern "C" char str_141acf9a0[];
+extern "C" char str_141acf9f0[];
 extern "C" unsigned int DAT_1420d5024;
 
 extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
@@ -42,10 +42,10 @@ extern "C" void sub_141472400(long long* a1, void* a2) {
 
     if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_BSPlatform_BNet_FillContentInfo_index) <= 3) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, DAT_141acf9f0, DAT_141acf9a0);
+            bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, str_FixedVectorWarningSAddBNETFIXEDVECTORASSERTS, str_FixedVectorSizeExceededOriginalCapacity);
         }
         if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index)) {
-            bnet_ReportLog_bdk_memory((void*)3, DAT_141acf9f0, DAT_141acf9a0);
+            bnet_ReportLog_bdk_memory((void*)3, str_FixedVectorWarningSAddBNETFIXEDVECTORASSERTS, str_FixedVectorSizeExceededOriginalCapacity);
         }
     }
 

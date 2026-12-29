@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1411982a0_self) == 0x158, "Struct_1411982a0_self lay
 #pragma check_stack(on)
 extern "C" char DAT_141ab8428[];
 extern "C" char DAT_141ab8460[];
-extern "C" char DAT_141ab8100[];
+extern "C" char str_141ab8100[];
 extern "C" char DAT_141ab8520[];
 extern "C" char DAT_141ab8540[];
 extern "C" char DAT_141ab8590[];
@@ -34,7 +34,7 @@ extern "C" long long sub_1411982a0(PngReadContext* self /* src: GUESS (low) */) 
         self->warningHandler = 0;
         crt_sprintf(msg, str_ApplicationWasCompiledWithPngHFromLibpngS, str_1_0_6OrEarlier);
         png_warning_a16f0(self, msg);
-        crt_sprintf(msg, str_ApplicationIsRunningWithPngCFromLibpngS, DAT_141ab8100);
+        crt_sprintf(msg, str_ApplicationIsRunningWithPngCFromLibpngS, str_1_2_18_copy2);
         png_warning_a16f0(self, msg);
         // reset the state fields before each string step
         self->errorHandler = 0;

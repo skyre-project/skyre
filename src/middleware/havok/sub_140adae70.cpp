@@ -74,7 +74,7 @@ extern "C" void* sub_140adae70(float deltaTime, long long context, Struct_140ada
     Struct_140adae70_Value* Value = (Struct_140adae70_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140adae70_v8* unk08 = (Struct_140adae70_v8*)Value->unk08;
     if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = DAT_1419c1140;
+        unk08->unk00 = str_TthkbWorldUpdateCharacter;
         unsigned long long timeStamp = __rdtsc();
         unk08->unk08 = timeStamp;
         Value->unk08 = (unsigned long long)&unk08->unk10;

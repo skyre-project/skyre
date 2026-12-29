@@ -12,7 +12,7 @@ extern "C" unsigned long DAT_14325a844;
 
 extern "C" hkMemoryStreamReader* sub_140cba4d0(hkMemoryStreamReader* self, const void* mem, unsigned int memSize, int a4) {
     *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
-    *(void**)self = DAT_141a1b928;
+    *(void**)self = hkMemoryStreamReader_vftable;
     self->bufCurrent = 0;
     self->bufSize = memSize;
     self->markPos = -1;

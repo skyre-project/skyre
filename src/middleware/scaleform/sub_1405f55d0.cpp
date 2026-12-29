@@ -40,7 +40,7 @@ extern "C" long long sub_1405f55d0(Struct_1405f55d0_a1* self /* src: GUESS (medi
             char v13;
             char v13_room[0x10];
         };  // stackobj: retail rsp0-0x58 next 0x50 room 0x50; sub_141256400 touches 0xc through it
-        v14[0] = DAT_141900180;
+        v14[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSPlatform_Vccs_BundlePreviewInfo_ptr64;
         v14[1] = (void*)BNETRequester_OnRequestDone_faca0;
         v14[7] = v14;
         long long* r = (long long*)sub_141256400((char*)g_pBSPlatform_BSBethesdaPlatform, &v13, a4, a5, a6, (char*)v14);

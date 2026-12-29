@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: hkbServerDebugDisplay_SendSetWordVariable  // src: GUESS (confidence: medium) (builds an hkbSetWordVariableCommand with a word value for one character and sends it)
 // builds a stack hkbSetWordVariableCommand and forwards it to sub_141123fe0 at this+0x10
 
@@ -24,7 +25,7 @@ extern "C" void sub_1411049a0(Struct_1411049a0_self* self, long long a2, int a3,
         char b51;
     } c;
     c.q40 = a2;
-    c.vt = DAT_141a958f0;
+    c.vt = hkbSetWordVariableCommand_vftable;
     c.i4c = *a4;
     c.b50 = a5;
     c.w28 = 0x1ffff;

@@ -2,6 +2,7 @@
 #include "types/hkXmlStreamParser.h"
 #include "types/hkStreamReader.h"
 #include "types/Struct_140ab59a0.h"
+#include "global_names.h"
 extern "C" char DAT_141a1ed68[];
 extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 
@@ -9,7 +10,7 @@ extern "C" void* sub_140cc0c90(hkXmlStreamParser* a1, hkStreamReader* reader /* 
     unsigned char v5;
     hkXmlStreamParser* p = a1;
     *(int*)&p->memSizeAndFlags = 0x1ffff;
-    *(void**)p = DAT_141a1ed68;
+    *(void**)p = hkXmlStreamParser_vftable;
     ((void* (*)(void*, unsigned char))hkCachedHashMap_ctor_b5560)(&p->attribMap, v5);
     p->keys.capacityAndFlags = 0x80000000;
     p->keys.data = 0;

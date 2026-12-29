@@ -16,13 +16,13 @@ extern "C" hkpVelocityConstraintMotor* sub_140b7a090(hkpVelocityConstraintMotor*
     hkMemoryAllocator* obj = Value->heap;
     hkpVelocityConstraintMotor* result = (hkpVelocityConstraintMotor*)obj->blockAlloc(0x30);
     *(unsigned int*)&result->memSizeAndFlags = 0x1ffff;
-    *(void**)result = DAT_1419f3e28;
+    *(void**)result = hkpConstraintMotor_vftable;
     char v4 = a1->type;
-    *(void**)result = DAT_1419f3e50;
+    *(void**)result = hkpLimitedForceConstraintMotor_vftable;
     result->type = v4;
     result->minForce = a1->minForce;
     unsigned int v5 = *(unsigned int*)&a1->maxForce;
-    *(void**)result = DAT_1419f3fe0;
+    *(void**)result = hkpVelocityConstraintMotor_vftable;
     *(unsigned int*)&result->maxForce = v5;
     result->tau = a1->tau;
     result->velocityTarget = a1->velocityTarget;

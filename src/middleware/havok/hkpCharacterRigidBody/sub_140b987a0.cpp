@@ -20,9 +20,9 @@ extern "C" void hkpEntity_removeEntityListener(char* s, void* key);  // 140b4aca
 extern "C" void** hkpWorldObject_removeProperty(char* self, void** out, int key);  // 140b5d770
 
 extern "C" void** sub_140b987a0(hkpCharacterRigidBody* a1) {
-    *(void**)a1 = DAT_1419f69b0;
-    a1->__vftable_hkpEntityListener_ = DAT_1419f69e8;
-    a1->__vftable_hkpWorldPostSimulationListener_ = DAT_1419f6a20;
+    *(void**)a1 = hkpCharacterRigidBody_vftable;
+    a1->__vftable_hkpEntityListener_ = hkpCharacterRigidBody_vftable_10;
+    a1->__vftable_hkpWorldPostSimulationListener_ = hkpCharacterRigidBody_vftable_18;
     hkpCharacterRigidBodyListener* v4 = a1->listener;
     if (v4)
         hkReferencedObject_RemoveReference((RefObj*)v4);

@@ -12,7 +12,7 @@ extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_140af9970(hkbAnimationBindingWithTriggers* self) {
-    (*(void**)self) = DAT_1419e3f58;
+    (*(void**)self) = hkbAnimationBindingWithTriggers_vftable;
     self->unk10 = 0;
     int lastIndex = self->unk20 - 1;
     __int64 remaining = lastIndex;

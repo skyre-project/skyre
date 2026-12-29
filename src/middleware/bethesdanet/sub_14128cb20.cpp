@@ -10,7 +10,7 @@ extern "C" void* bnet_DeleteObject_8ae50(void* p);  // 14128ae50
 extern "C" void* sub_14128cb20(void* a1, void** out /* src: GUESS (medium) */) {
     void** memory = (void**)g_bnet_ModDetails_dtor_pItem(0x6d8);
     bnet_detail_CallbackImpl_ctor(memory, a1);
-    *memory = DAT_141addbf8;
+    *memory = bnet_Callback_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     out[1] = (void*)bnet_DeleteObject_8ae50;
     *out = memory;
     return out;

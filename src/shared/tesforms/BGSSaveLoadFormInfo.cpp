@@ -13,7 +13,7 @@ extern "C" char DAT_141b58020[];
 extern "C" char str_14190ba50[];
 extern "C" void SaveGameWarning(const char*, ...);
 extern "C" void crt_memset(void* dst, int val, unsigned long long n);
-extern "C" unsigned int DAT_1420B55C0[];
+extern "C" unsigned int DAT_1420b55c0[];
 
 // sub_140632da0  name: BGSSaveLoadFormInfo::SetFormType  // src: LE_MAP (?SetFormType@BGSSaveLoadFormInfo@@QAEXW4ENUM_FORM_ID@@@Z, matched by unique string "Unknown form type %i %s in BGSSaveLoadFormInfo::...")
 // sub_140632da0 -- BGSSaveLoadFormInfo::SetFormType(type): map type via byte table DAT_143230030; if mapped >= limit DAT_143230020 log
@@ -45,7 +45,7 @@ unsigned char BGSSaveLoadFormInfo::InitSaveGameFormTypes() {
     (*(unsigned int*)&iSaveGameFormTypeCount) = 0x31;
     // Map each table entry back to its position: ((char*)DAT_143230030)[table[i]] = i.
     do {
-        ((char*)cSaveGameFormTypeArray)[DAT_1420B55C0[index]] = (char)index;
+        ((char*)cSaveGameFormTypeArray)[cSaveGameFormTypes[index]] = (char)index;
         ++index;
     } while (index < 0x31u);
     return index;  // src: GUESS (low)

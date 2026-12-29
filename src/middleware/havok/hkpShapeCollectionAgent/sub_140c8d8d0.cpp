@@ -102,15 +102,15 @@ static_assert(sizeof(Struct_140c8d8d0_result) == 0x20, "Struct_140c8d8d0_result 
 }
 
 extern "C" unsigned int DAT_14325a8e0;
-extern "C" char str_141a1af50[];
-extern "C" char str_1419c09c0[];
+extern "C" char DAT_141a1af50[];
+extern "C" char DAT_1419c09c0[];
 
 extern "C" void* sub_140c8d8d0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpLinearCastCollisionInput* input, hkpSymmetricAgentFlipCastCollector* collector, hkpCdPointCollector* startCollector) {
     unsigned long long timeStamp = 0;
     Struct_140c8d8d0_Value* Value = (Struct_140c8d8d0_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c8d8d0_v11* unk08 = (Struct_140c8d8d0_v11*)Value->unk08;
     if ((char*)unk08 < (char*)Value->unk18) {
-        unk08->unk00 = str_141a1af50;
+        unk08->unk00 = str_TtShapeCollection;
         unsigned long long t = __rdtsc();
         timeStamp = (t >> 32) << 32;
         unk08->unk08 = t;
@@ -153,7 +153,7 @@ extern "C" void* sub_140c8d8d0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpLinearCast
     Struct_140c8d8d0_result* savedResult = result;
     Struct_140c8d8d0_v22* timerCommand = (Struct_140c8d8d0_v22*)result->unk08;
     if ((char*)timerCommand < (char*)result->unk18) {
-        timerCommand->unk00 = str_1419c09c0;
+        timerCommand->unk00 = str_Et;
         unsigned long long t2 = __rdtsc();
         timerCommand->unk08 = t2;
         savedResult->unk08 = &timerCommand->unk10;

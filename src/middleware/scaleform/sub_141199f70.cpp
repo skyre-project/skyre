@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Serializes/finalizes an object's item table: emits pending entries, fixes up state codes, and calls sub_1411ac330 at the end.
 #include "types/Struct_141199f70.h"
+#include "global_names.h"
 
 namespace {
 // Struct_141199f70_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -46,7 +47,7 @@ extern "C" char DAT_141ab8830[];
 extern "C" void sub_141199f70(Struct_141199f70_Buf* Buf, Struct_141199f70* infoPtr /* src: GUESS (medium) */) {
     if (Buf) {
         if ((*(unsigned char*)&Buf->unk14C & 4) == 0)
-            png_error((char*)Buf, DAT_141ab8858);
+            png_error((char*)Buf, str_NoIDATsWrittenIntoFile);
         if (infoPtr) {
             if (((int)infoPtr->unk08 & 0x200) != 0 && (Buf->unk14C & 0x200) == 0)
                 png_write_tIME((char*)Buf, (char*)((Struct_141199f70_a2*)infoPtr)->unk48);
@@ -57,7 +58,7 @@ extern "C" void sub_141199f70(Struct_141199f70_Buf* Buf, Struct_141199f70* infoP
                     Struct_141199f70_e* e = (Struct_141199f70_e*)((char*)infoPtr->unk40 + offset);
                     int unk00 = e->unk00;
                     if (unk00 > 0) {
-                        png_warning_a16f0((char*)Buf, DAT_141ab8830);
+                        png_warning_a16f0((char*)Buf, str_UnableToWriteInternationalText);
                         *(int*)((char*)infoPtr->unk40 + offset) = -3;
                     } else if (unk00 < 0) {
                         if (unk00 == -1) {

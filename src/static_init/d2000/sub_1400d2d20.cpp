@@ -16,5 +16,5 @@ void hkClass_ctor(void*, const char*, void*, unsigned, void*, int, void*, int, v
 
 extern "C" void sub_1400d2d20()
 {
-    hkClass_ctor(hkbRigidBodyRagdollControlDataClass, str_1419e1900, 0, 64, 0, 0, 0, 0, DAT_1419d00d0, 2, DAT_1419c1410, 0, 0, 1);
+    hkClass_ctor(hkbRigidBodyRagdollControlDataClass, str_hkbRigidBodyRagdollControlData, 0, 64, 0, 0, 0, 0, DAT_1419d00d0, 2, DAT_1419c1410, 0, 0, 1);
 }

@@ -10,7 +10,7 @@ extern "C" char DAT_1420c5620[];
 extern "C" char DAT_1419fce60[];
 
 extern "C" long long sub_1400dc4f0() {
-    return hkClass_ctor((void*)DAT_1432667a0, (void*)DAT_141a00e18, (void*)hkbGeneratorClass, 0x70,
+    return hkClass_ctor((void*)DAT_1432667a0, (void*)str_BGSGamebryoSequenceGenerator, (void*)hkbGeneratorClass, 0x70,
                          (void*)0, 0, (void*)DAT_1419fca28, 1, (void*)DAT_1420c5620, 7,
                          (void*)DAT_1419fce60, (void*)0, 0, 2);
 }

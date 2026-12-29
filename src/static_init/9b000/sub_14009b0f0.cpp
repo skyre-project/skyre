@@ -9,7 +9,7 @@ extern "C" void dtor_1417946d0(void);
 
 extern "C" int sub_14009b0f0(void) {
     try {
-        BSFixedString_ctor_b0f90((char**)g_strYear, str_14190d4ac);
+        BSFixedString_ctor_b0f90((char**)g_strYear, str_Year);
     } catch (...) {
         throw;
     }

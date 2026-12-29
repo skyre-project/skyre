@@ -19,7 +19,7 @@ extern "C" char DAT_1418445f8[];
 extern "C" char DAT_1418445b0[];
 extern "C" char DAT_141844570[];
 extern "C" char DAT_141844538[];
-extern "C" char DAT_141844550[];
+extern "C" char str_141844550[];
 
 extern "C" int BSPlatform_BSBethesdaPlatform_GetBIIdentifier(void* a, void* b);  // 1412531b0
 extern "C" unsigned char UI_CopyTextToClipboard(char* s);  // 140385940
@@ -54,22 +54,22 @@ extern "C" char sub_140380b50(SCRIPT_PARAMETER* scriptparameter, SCRIPT_FUNCTION
         int fromThirdType = biIdentifier - 3;
         if (fromThirdType) {
             if (fromThirdType == 1)
-                ConsoleLog_PrintLine(g_pConsoleLog, DAT_1418445b0);
+                ConsoleLog_PrintLine(g_pConsoleLog, str_UnableToGetUserSPUUIDBethesdaNet);
             else
-                ConsoleLog_PrintLine(g_pConsoleLog, DAT_1418445f8);
+                ConsoleLog_PrintLine(g_pConsoleLog, str_UnableToGetUserSPUUID);
         } else {
-            ConsoleLog_PrintLine(g_pConsoleLog, DAT_141844570);
+            ConsoleLog_PrintLine(g_pConsoleLog, str_UnableToGetUserSPUUIDBethesdaNetIsnT);
         }
     } else {
         char* identifierText = str_Empty_19;
         if (slot.s) identifierText = slot.s;
-        ConsoleLog_PrintLine(g_pConsoleLog, DAT_141844538, identifierText);
+        ConsoleLog_PrintLine(g_pConsoleLog, str_UserSPUUIDIs, identifierText);
         char* clipboardText = str_Empty_19;
         if (slot.s) clipboardText = slot.s;
         if (UI_CopyTextToClipboard(clipboardText)) {
             char* chars = str_Empty_19;
             if (slot.s) chars = slot.s;
-            ConsoleLog_PrintLine(g_pConsoleLog, DAT_141844550, chars);
+            ConsoleLog_PrintLine(g_pConsoleLog, str_CopiedSToClipboard, chars);
         }
         *((unsigned long long*)out) = 0x3FF0000000000000ULL;
     }

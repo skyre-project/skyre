@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: BethesdaNet::GetErrorHelpText  // src: GUESS (confidence: medium) (returns the help text for a service error code; the name is from what the function does)
 // sub_1413bf180: returns the "Possible causes" help text for a known service error code. Any other code gives the text stored in the
 // context object if one is set, otherwise the default text from sub_1413d67b0.
@@ -24,15 +25,15 @@ extern "C" const char* bnet_Request_GetDefaultErrorMessage(void* context /* src:
 extern "C" const char* sub_1413bf180(Struct_1413bf180_context* context /* src: GUESS (high) */, int errorCode /* src: GUESS (high) */) {
     switch (errorCode) {
     case 0x190:
-        return DAT_141b079e0;
+        return str_PossibleCausesInvalidOrMissingJSON;
     case 0x191:
-        return DAT_141b03c20;
+        return str_PossibleCausesInvalidOrMissingXClientAPI;
     case 0x193:
-        return DAT_141b07a20;
+        return str_PossibleCausesCanTUpdateExternalUsername;
     case 0x194:
-        return DAT_141b07a68;
+        return str_PossibleCausesExternalAccountNotLinked;
     case 0x19C:
-        return DAT_141b03ce0;
+        return str_PossibleCausesErrorVerifyingExternal;
     }
     char* text = context->unk23028;
     if (text)

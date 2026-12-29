@@ -48,7 +48,7 @@ struct TagScope {
   ~TagScope() { tls_tag_768 = saved; }
 };
 extern "C" void sub_1400aee60() {
-  try { BSFixedString_ctor_b0f90(DAT_1420b9e88, str_141957790); } catch (...) { throw; }
+  try { BSFixedString_ctor_b0f90(DAT_1420b9e88, str_AcquireWeaponTimer); } catch (...) { throw; }
   {
     TagScope tg;
     if (CombatBlackboardKey_ctor_f3270_guard > _Init_thread_epoch) {

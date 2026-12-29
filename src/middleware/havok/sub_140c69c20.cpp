@@ -187,8 +187,8 @@ extern "C" void* sub_140c69c20(Struct_140c68730* self /* src: GUESS (medium) */,
             long long* reloadedHdr = sb.hdr;
             long long* buffer = sb.buf;
             hkErrStream_ctor(reloadedHdr, buffer, 0x200);
-            hkOstream_write_char_const(reloadedHdr, DAT_141a18e08);
-            if (((hkError*)hkSingleton_hkError_s_instance)->message(3, 0x484994d5, (const char*)buffer, (const char*)DAT_141a18e18, 0x1bd))
+            hkOstream_write_char_const(reloadedHdr, str_corruptFile);
+            if (((hkError*)hkSingleton_hkError_s_instance)->message(3, 0x484994d5, (const char*)buffer, (const char*)str_TagfileBinaryHkBinaryTagfileReaderCpp, 0x1bd))
                 __debugbreak();
             hkOstream_dtor_aeed0(reloadedHdr);
         }

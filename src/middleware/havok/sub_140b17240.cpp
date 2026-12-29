@@ -13,7 +13,7 @@ extern "C" char* sub_140b17240(hkbRotateCharacterModifier* a1, hkbRotateCharacte
     hkbNode_ctor((void**)a1, (char*)that);
     (*(void**)a1) = hkbModifier_vftable;
     *(unsigned char*)&a1->enable = that->enable;
-    (*(void**)a1) = DAT_1419e1aa8;
+    (*(void**)a1) = hkbRotateCharacterModifier_vftable;
     *(int*)&a1->degreesPerSecond = *(int*)&that->degreesPerSecond;
     *(int*)&a1->speedMultiplier = *(int*)&that->speedMultiplier;
     (*(__m128*)(unsigned char*)&a1->axisOfRotation) = *(__m128*)&that->axisOfRotation;

@@ -2,8 +2,9 @@
 // Layout: types/TESObjectUtil.h
 #include "types/TESObjectUtil.h"
 #include "types/IFormFactory.h"
+#include "global_names.h"
 extern "C" void* IFormFactory_FindObjectTypeFactory(int);
-extern "C" char str_1417eaaa0[];
+extern "C" char DAT_1417eaaa0[];
 
 // sub_140275ac0  name: TESObjectUtil::GetObjectLabelByType  // src: FO4_PDB (TESObjectUtil::GetObjectLabelByType, exact hash of the masked bytes, unique on both sides)
 // sub_140275ac0: look up object via sub_1401e2f90; return vtable[+0x20](obj) or "UNKNOWN" if null
@@ -14,5 +15,5 @@ const char* TESObjectUtil::GetObjectLabelByType(int aeType /* name src: FO4_PDB 
     // vtable slot 0x20 / 8 = 4; returns a name string for the object
     if (obj)
         return obj->GetObjectName();
-    return str_1417eaaa0;
+    return str_UNKNOWN;
 }

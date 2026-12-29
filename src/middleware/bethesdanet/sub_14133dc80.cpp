@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Mods::BaseUpdatePreferenceInfo::BaseUpdatePreferenceInfo  // src: GUESS (confidence: high) (bnet::Mods::BaseUpdatePreferenceInfo ctor; sets vptr, zero fields, stores sub_1412e28b0() result at +0x10)
 // sub_14133dc80: bnet::Mods::BaseUpdatePreferenceInfo ctor; sets vptr, zero fields, stores sub_1412e28b0() result at +0x10
 
@@ -16,7 +17,7 @@ extern "C" char DAT_141adfc00[];
 
 extern "C" void* sub_14133dc80(Struct_14133dc80_self* self) {
     self->unk08 = 0;
-    self->unk00 = DAT_141adfc00;
+    self->unk00 = bnet_Mods_BaseUpdatePreferenceInfo_vftable;
     self->unk10 = sub_1412e28b0();
     self->unk18 = 0;
     return self;

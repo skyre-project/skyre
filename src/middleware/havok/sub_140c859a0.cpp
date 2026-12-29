@@ -26,7 +26,7 @@ extern "C" hkpCapsuleTriangleAgent* sub_140c859a0(void* a1, void** a2, long long
     v7->memSizeAndFlags = 0xFFFF;
     v7->referenceCount = 1;
     *(void**)&v7->contactMgr = a4;
-    *(void**)v7 = DAT_141a1a5f8;
+    *(void**)v7 = hkpCapsuleTriangleAgent_vftable;
     ((Struct_140c859a0_v7*)v7)->unk1C = 0xFFFF;
     *(unsigned int*)&v7->contactPointId = 0xFFFFFFFF;
     hkpCollideTriangleUtil_setupPointTriangleDistanceCache((char*)*a2 + 0x30, &v7->triangleCache);

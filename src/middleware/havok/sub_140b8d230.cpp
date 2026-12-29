@@ -5,6 +5,7 @@
 #include "types/hkpSimpleContactConstraintData.h"
 #include "types/hkpRigidBody.h"
 #include "types/hkpSimpleContactConstraintAtom.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140b8d230_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -30,7 +31,7 @@ extern "C" Struct_140b7d010* hkpSimpleContactConstraintAtomUtil_Allocate(int, un
 extern "C" void* sub_140b8d230(hkBaseObject* a1, hkBaseObject* a2, hkpRigidBody* a3, hkpRigidBody* a4) {
     hkpSimpleContactConstraintData* self = (hkpSimpleContactConstraintData*)a1;
     self->memSizeAndFlags = 0xFFFF;
-    *(void**)self = DAT_1419f6090;
+    *(void**)self = hkpSimpleContactConstraintData_vftable;
     self->referenceCount = 1;
     *(void**)&self->userData = 0;
     *(void**)&self->idMgrA = ((Struct_140b8d230_self*)self)->unk28;

@@ -16,7 +16,7 @@ struct Obj_sub_140adbfc0 {
 };
 }
 extern "C" void* sub_140adbfc0(Obj_sub_140adbfc0* self, char flags) {
-    self->__vftable = DAT_1419c1168;
+    self->__vftable = hkbBindableCollector_vftable;
     if (flags & 1) {
         if (!(flags & 4)) {
             hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

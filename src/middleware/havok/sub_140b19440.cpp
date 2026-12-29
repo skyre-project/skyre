@@ -11,7 +11,7 @@ extern "C" hkbTwistModifier* sub_140b19440(hkbTwistModifier* a1, hkbTwistModifie
     hkbNode_ctor((void**)a1, (char*)mod);
     *(char**)a1 = hkbModifier_vftable;
     a1->enable = (unsigned char)mod->enable;
-    *(char**)a1 = DAT_1419e21d8;
+    *(char**)a1 = hkbTwistModifier_vftable;
     a1->boneChainIndices.data = 0;
     a1->boneChainIndices.size = 0;
     a1->boneChainIndices.capacityAndFlags = 0x80000000u;

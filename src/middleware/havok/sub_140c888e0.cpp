@@ -2,6 +2,7 @@
 #include "types/hkpCollisionInput.h"
 #include "types/hkpCdBodyPairCollector.h"
 #include "types/hkpCdBody.h"
+#include "global_names.h"
 namespace {
 struct Ctx {
     void** vt;
@@ -14,7 +15,7 @@ extern "C" char DAT_141a19b18[];
 
 extern "C" long long sub_140c888e0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdBodyPairCollector* collector) {
     Ctx c;
-    c.vt = (void**)DAT_141a19b18;
+    c.vt = (void**)hkpSymmetricAgentFlipBodyCollector_vftable;
     c.flag = 0;
     c.p = collector;
     return hkpMultiSphereTriangleAgent_staticGetPenetrations(bodyB, bodyA, (long long)input, &c);

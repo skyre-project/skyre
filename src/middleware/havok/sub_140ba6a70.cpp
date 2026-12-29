@@ -6,6 +6,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "global_names.h"
 
 extern "C" char DAT_1419fb218[];
 extern "C" char DAT_1419bfc31[];
@@ -15,7 +16,7 @@ struct Opaque_140ba6a70_a3;  // src: SHAPE (opaque placeholder: the pointer is o
 struct Opaque_140ba6a70_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" hkpFirstPersonGun* sub_140ba6a70(hkpFirstPersonGun* self, void* unusedArg /* src: GUESS (low) */, Opaque_140ba6a70_a3* a3, Opaque_140ba6a70_a4* a4) {
     *(unsigned int*)&self->memSizeAndFlags = 0x1FFFF;
-    *(void**)self = DAT_1419fb218;
+    *(void**)self = hkpFirstPersonGun_vftable;
     self->type = 0;
     hkStringPtr_ctor_a76e0(&self->name, DAT_1419bfc31, a3, a4);
     self->keyboardKey = 0x71;

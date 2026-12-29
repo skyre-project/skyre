@@ -102,7 +102,7 @@ extern "C" void sub_140c79c20(hkpBoxBoxAgent* self, const CdBody* bodyA, const C
     MonitorStream* stream = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c79c20_cur* cur = (Struct_140c79c20_cur*)stream->current;
     if ((char*)cur < stream->capacityMinus16) {
-        cur->unk00 = str_141a19ac0;
+        cur->unk00 = str_TtBoxBox;
         cur->unk08 = __rdtsc();
         stream->current = (char*)&cur->unk10;
     }

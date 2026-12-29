@@ -24,7 +24,7 @@ extern "C" unsigned int DAT_14325a844;
 
 extern "C" void** sub_140aaf4d0(hkArrayStreamWriter* self) {
     bool isBorrowed = self->ownerShip == 0;
-    *(void**)self = DAT_1419bf118;
+    *(void**)self = hkArrayStreamWriter_vftable;
     if (isBorrowed) {
         Struct_140aaf4d0_v3* array = (Struct_140aaf4d0_v3*)self->arr;
         if (array) {

@@ -4,6 +4,7 @@
 #include "types/GASValue.h"
 #include "types/GFxMovieRoot.h"
 #include "types/GASFnCall.h"
+#include "global_names.h"
 struct Val;
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
@@ -38,6 +39,6 @@ extern "C" void sub_140dc1a10(GASFnCall* fnCall) {
         cursorEvent[2] = mouseIndex;
         (*(void (**)(void*, void*, void*))(*(char**)eventHandler + 8))(eventHandler, movieRoot, cursorEvent);
     } else {
-        GASEnvironment_LogScriptWarning((char*)fnCall->Env, DAT_141a360b0);
+        GASEnvironment_LogScriptWarning((char*)fnCall->Env, str_WarningNoUserEventHandlerInterfaceIs_3);
     }
 }

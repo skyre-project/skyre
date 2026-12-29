@@ -7,11 +7,11 @@
 extern "C" unsigned int crt_scrt_fastfail(unsigned int);  // 1415a8ac4
 
 extern "C" char DAT_14369a230[];
-extern "C" char DAT_141b539e0[];
-extern "C" char DAT_141a2cdb0[];
-extern "C" char DAT_141b53a28[];
-extern "C" char DAT_141b53a48[];
-extern "C" char DAT_141b53a68[];
+extern "C" char str_141b539e0[];
+extern "C" char str_141a2cdb0[];
+extern "C" char str_141b53a28[];
+extern "C" char str_141b53a48[];
+extern "C" char str_141b53a68[];
 extern "C" char DAT_14369a258[];
 extern "C" void* DAT_14369a260;
 extern "C" unsigned long long DAT_14369a268;
@@ -25,17 +25,17 @@ extern "C" void* sub_1415a7b18() {
     FARPROC initFn, sleepFn, wakeFn;  // src: GUESS (high) (resolved from the module by name)
 
     InitializeCriticalSectionAndSpinCount((LPCRITICAL_SECTION)g_crt_Init_thread_wait_data, 0xFA0);
-    module = GetModuleHandleW((LPCWSTR)DAT_141b539e0);
+    module = GetModuleHandleW((LPCWSTR)wstr_ApiMsWinCoreSynchL1_2_0Dll);
     if (!module) {
-        module = GetModuleHandleW((LPCWSTR)DAT_141a2cdb0);
+        module = GetModuleHandleW((LPCWSTR)wstr_Kernel32Dll);
         if (!module) {
             errCode = crt_scrt_fastfail(7);
             goto L10;
         }
     }
-    initFn = GetProcAddress(module, DAT_141b53a28);
-    sleepFn = GetProcAddress(module, DAT_141b53a48);
-    wakeFn = GetProcAddress(module, DAT_141b53a68);
+    initFn = GetProcAddress(module, str_InitializeConditionVariable);
+    sleepFn = GetProcAddress(module, str_SleepConditionVariableCS);
+    wakeFn = GetProcAddress(module, str_WakeAllConditionVariable);
     if (initFn && sleepFn && wakeFn) {
         g_InitConditionVariableApi_a7948_ptr = nullptr;
         ((void (*)(void*))initFn)(g_InitConditionVariableApi_a7948_data);

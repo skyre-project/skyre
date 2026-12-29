@@ -68,7 +68,7 @@ extern "C" void* sub_140b87360(hkpDynamicsContactMgr* manager, hkpConstraintOwne
         Struct_140b87360_Value* Value = (Struct_140b87360_Value*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140b87360_v6* unk08 = (Struct_140b87360_v6*)Value->unk08;
         if ((unsigned long long)unk08 < Value->unk18) {
-            unk08->unk00 = DAT_1419f64c8;
+            unk08->unk00 = str_TtSetSurfVisc;
             unk08->unk08 = __rdtsc();
             Value->unk08 = (unsigned long long)&unk08->unk10;
         }

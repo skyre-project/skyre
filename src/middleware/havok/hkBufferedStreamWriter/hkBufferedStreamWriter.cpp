@@ -17,7 +17,7 @@ extern "C" char DAT_1419bef58[];
 char* hkBufferedStreamWriter::ctor(char* a2, int a3) {
     SKD_FN(140aac8c0);
     *(unsigned int*)&this->memSizeAndFlags = 0x1ffff;
-    *(void**)this = DAT_1419beef0;
+    *(void**)this = hkBufferedStreamWriter_vftable;
     *(void**)&this->stream = a2;
     this->ownBuffer = 1;
     if (a2)
@@ -51,9 +51,9 @@ int hkBufferedStreamWriter::tell() {
 long long hkBufferedStreamWriter::calcContentStatistics_140aacc80(void* a2) {
     SKD_FN(140aacc80);
     (*(void (**)(void*, int, const char*, void*, unsigned int, int))(*(char**)a2 + 0x28))(
-        a2, 1, DAT_1419bef50, this->buf, this->bufCapacity, 0);
+        a2, 1, str_Buffer, this->buf, this->bufCapacity, 0);
     return (*(long long (**)(void*, const char*, void*, int))(*(char**)a2 + 0x18))(
-        a2, DAT_1419bef58, this->stream, 0);
+        a2, str_stream, this->stream, 0);
 }
 
 // sub_140aaccf0  name: hkBufferedStreamWriter::flushBuffer  // src: LE_MAP (?flushBuffer@hkBufferedStreamWriter@@IAEHXZ, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)

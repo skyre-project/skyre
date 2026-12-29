@@ -202,9 +202,9 @@ void hkbSequence::calcContentStatistics_140b19fc0(char* a2) {
     SKD_FN(140b19fc0);
     hkStatisticsCollectorUtil_addClassContents((char*)this, hkbSequenceClass, a2);
     (*(void (**)(void*, const char*, unsigned long long, int))(*(char**)a2 + 0x18))(
-        a2, str_1419e4e80, (unsigned long long)this->variableIdMap, 0);
+        a2, str_VariableIdMap, (unsigned long long)this->variableIdMap, 0);
     (*(void (**)(void*, const char*, unsigned long long, int))(*(char**)a2 + 0x18))(
-        a2, str_1419e4e90, (unsigned long long)this->eventIdMap, 0);
+        a2, str_EventIdMap, (unsigned long long)this->eventIdMap, 0);
     this->hkReferencedObject::calcContentStatistics(a2, hkbModifierClass);
 }
 

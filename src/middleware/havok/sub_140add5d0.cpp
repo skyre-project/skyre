@@ -15,7 +15,7 @@ extern "C" char* sub_140add5d0(hkbBehaviorReferenceGenerator* a1, unsigned int e
         *(void**)a1 = hkbNode_vftable;
         hkStringPtr_ctor_a77c0((char*)&a1->name);
         a1->id = 0xFFFF;
-        *(void**)a1 = DAT_1419ddfc0;
+        *(void**)a1 = hkbBehaviorReferenceGenerator_vftable;
         return ((char* (*)(char*, unsigned int))hkStringPtr_ctor_a77c0)((char*)&a1->behaviorName, edx);
     }
     return 0;

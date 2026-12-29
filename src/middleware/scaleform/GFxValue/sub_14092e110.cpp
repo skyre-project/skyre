@@ -62,7 +62,7 @@ extern "C" void sub_14092e110(Struct_14092e110_a1* self /* src: GUESS (medium) *
         gv.a = 0;
         gv.t = 0;
         char* obj = (char*)self->unk10;
-        (*(void (**)(void*, const char*, void*, int, int))(*(char**)obj + 0xb8))(obj, DAT_141975290, &gv, 0, 0);
+        (*(void (**)(void*, const char*, void*, int, int))(*(char**)obj + 0xb8))(obj, str_rootGetSelectedIndex, &gv, 0, 0);
         int valueType = gv.t;
         if ((gv.t & 0x8f) == 3 && gv.n != kDouble_Neg1) {
             sub_1409513b0((char*)g_pMagicFavorites, (char*)(size_t)a2);

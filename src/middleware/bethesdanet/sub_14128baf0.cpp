@@ -43,14 +43,14 @@ extern long long DAT_143351380;
 extern int DAT_1420d4ff0[];
 extern int DAT_1420d5024;
 extern char str_141acd350[];  // "Source is bigger than available space on buffer"
-extern char str_141acd328[];  // "Appending FixedString with nullptr"
-extern char str_141acd380[];  // "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS ..."
+extern char DAT_141acd328[];  // "Appending FixedString with nullptr"
+extern char DAT_141acd380[];  // "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS ..."
 }
 
 extern "C" void sub_14128baf0(Struct_14128baf0_self_2* self, const void* src, unsigned long long n) {
     if (src != 0) {
         if (n != 0) {
-            FixedString_WarnUnless_83470(self, 1, str_141acd350);
+            FixedString_WarnUnless_83470(self, 1, str_SourceIsBiggerThanAvailableSpaceOnBuffer);
             unsigned long long avail = 0x1ff - (((Struct_14128baf0_self_3*)self)->unk08);
             if (n < avail) avail = n;
             crt_memcpy_s_8e660((char*)self->unk10 + (((Struct_14128baf0_self_3*)self)->unk08), avail, src, avail);
@@ -61,9 +61,9 @@ extern "C" void sub_14128baf0(Struct_14128baf0_self_2* self, const void* src, un
     } else if (n != 0) {
         if (sub_141258690(3) == 0) {
             if (DAT_143351380 != 0 && DAT_1420d4ff0[g_BSPlatform_BNet_FillContentInfo_index] <= 3)
-                bnet_Logger_Log_bnet_BdkMemoryLogT(3, str_141acd380, str_141acd328);
+                bnet_Logger_Log_bnet_BdkMemoryLogT(3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);
             if (sub_1412584b0(3) != 0)
-                bnet_ReportLog_bdk_memory(3, str_141acd380, str_141acd328);
+                bnet_ReportLog_bdk_memory(3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);
         }
     }
 }

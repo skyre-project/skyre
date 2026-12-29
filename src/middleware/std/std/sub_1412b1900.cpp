@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: std::_Func_impl_no_alloc::_Move_1412b1900  // src: EXE (RTTI: vtable slot 1 of std::_Func_impl_no_alloc<<>,void,BSPlatform::BNetResult,u64>)
 // sub_1412b1900: construct std::_Func_impl_no_alloc<lambda> in place from a source holder; returns dest.
 
@@ -25,7 +26,7 @@ extern "C" void std_function_ctor_abb60(void* dst, void* src);  // 1412abb60
 
 extern "C" void* sub_1412b1900(Struct_1412b1900_src* src, Struct_1412b1900_dst* a2) {
     Struct_1412b1900_dst* dst = a2;
-    dst->unk00 = DAT_141ad84a0;
+    dst->unk00 = std_Func_impl_no_alloc_lambda_1459e3345bd16f8390f2a6d7e256b9ad_void_BSPlatform_BNetResult_unsigned_int64_vftab;
     dst->unk08 = src->unk08;
     std_function_ctor_abb60(&dst->unk10, &src->unk10);
     return a2;

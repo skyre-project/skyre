@@ -190,8 +190,8 @@ extern "C" void BSTEventSource_UnregisterSink_309a0(void* self, void* a2);  // 1
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" long long BSScaleformExternalTexture_ReleaseRefs(void* a1);  // 14116f430
-extern "C" char off_141985120[];
-extern "C" char off_141985138[];
+extern "C" char DAT_141985120[];
+extern "C" char DAT_141985138[];
 extern "C" char vtbl_1418f5128[];
 extern "C" char vtbl_14190ac28[];
 extern "C" UISaveLoadManager* DAT_1431e0140;
@@ -239,8 +239,8 @@ struct Obj : Base {
     M30 m30;
     M48 m48;
     __forceinline ~Obj() {
-        vt0 = off_141985120;
-        vt1 = off_141985138;
+        vt0 = UISaveLoadManager_vftable;
+        vt1 = UISaveLoadManager_vftable_BSTEventSink;
         // mgr+8 is the sinks array of the save utility singleton
         BSWin32SaveDataSystemUtility* mgr = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
         BSTEventSource_UnregisterSink_309a0(&mgr->sinks, this);

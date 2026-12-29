@@ -14,6 +14,6 @@ extern "C" hkbDampingModifierInternalState* sub_140b07240() {
     hkMemoryAllocator* heap = tls->heap;
     hkbDampingModifierInternalState* result = (hkbDampingModifierInternalState*)heap->blockAlloc(0x50);
     *(unsigned int*)&result->memSizeAndFlags = 0x1FFFF;
-    *(void**)result = DAT_1419df828;
+    *(void**)result = hkbDampingModifierInternalState_vftable;
     return result;
 }

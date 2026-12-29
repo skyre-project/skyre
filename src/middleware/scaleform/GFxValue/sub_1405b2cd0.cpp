@@ -53,8 +53,8 @@ extern "C" long long sub_1405b2cd0(Struct_140571400* movieObject /* src: GUESS (
     s2.flags = 0;
     Struct_140571400* p = movieObject;
 
-    GFxValue_ObjectInterface_GetMember(movieObject->unk00, (VObj*)movieObject->unk10, DAT_1418eee40, (char*)&s2, ((p->unk08 & 0x8f) == 8));
-    GFxValue_ObjectInterface_GetMember(movieObject->unk00, (VObj*)movieObject->unk10, DAT_1418f4868, (char*)&s1, ((p->unk08 & 0x8f) == 8));
+    GFxValue_ObjectInterface_GetMember(movieObject->unk00, (VObj*)movieObject->unk10, str_contentId, (char*)&s2, ((p->unk08 & 0x8f) == 8));
+    GFxValue_ObjectInterface_GetMember(movieObject->unk00, (VObj*)movieObject->unk10, str_reportSyncing, (char*)&s1, ((p->unk08 & 0x8f) == 8));
 
     if ((s2.flags & 0x8f) == 4 && ((s1.flags & 0x8f) != 2 || !(char)s1.extra)) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -76,7 +76,7 @@ extern "C" long long sub_1405b2cd0(Struct_140571400* movieObject /* src: GUESS (
         ModManager__ReportMod_ConfirmCallback* messageMemory = modConfirmCallback;
         if (modConfirmCallback) {
             modConfirmCallback->_refCount = 0;
-            *(void**)modConfirmCallback = DAT_1418f4858;
+            *(void**)modConfirmCallback = ModManager_ReportMod_ConfirmCallback_vftable;
             char* unk10 = (char*)&modConfirmCallback->reportModObjectInterface;
             modConfirmCallback->reportModObjectInterface = 0;
             modConfirmCallback->reportModType = (int)p->unk08;

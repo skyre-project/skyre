@@ -43,7 +43,7 @@ extern "C" const char* sub_140149520(Builder* self, const char* name, void* /*un
     BSClear(&self->buf);
     if (self->item) {
         long long value;
-        if (_stricmp(name, DAT_1417e1048) == 0) {
+        if (_stricmp(name, str_MAG) == 0) {
             EffectOwner* ow = self->item->owner;
             unsigned char masked = BIT(ow->flags, 10);
             float m = masked ? 0.0f : self->item->mag;
@@ -52,13 +52,13 @@ extern "C" const char* sub_140149520(Builder* self, const char* name, void* /*un
             if (idx != -1 && BIT(*(unsigned*)(*(char**)(g_ActorValueList_ctor_pTable + 8 + (long long)idx * 8) + 0x60), 21))
                 m = m * kFloat_100;
             value = (long long)m;
-        } else if (_stricmp(name, DAT_1417e1054) == 0) {
+        } else if (_stricmp(name, str_DUR) == 0) {
             if (BIT(self->item->owner->flags, 9)) goto done;
             value = self->item->dur;
-        } else if (_stricmp(name, DAT_1417e1058) == 0) {
+        } else if (_stricmp(name, str_AREA) == 0) {
             if (BIT(self->item->owner->flags, 11)) goto done;
             value = self->item->area;
-        } else if (_stricmp(name, DAT_1417e1060) == 0) {
+        } else if (_stricmp(name, str_GLOBAL) == 0) {
             Struct_140149520_g* g = (Struct_140149520_g*)TESForm_GetFormByEditorID(arg);
             if (!g || ((char*)g)[0x1a] != 9) goto done;
             value = (long long)g->unk34;

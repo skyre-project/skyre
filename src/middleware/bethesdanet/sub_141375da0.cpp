@@ -37,12 +37,12 @@ extern "C" void sub_141375da0(Struct_141375da0_a1* a1) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(size_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0) {
             char* obj = a1->unk168;
             void* v = (*(void* (**)(void*))(*(char**)obj + 0x70))(obj);
-            bnet_Log_BDK_Network_74e30(nullptr, (const wchar_t*)DAT_141afade8, v);
+            bnet_Log_BDK_Network_74e30(nullptr, (const wchar_t*)wstr_ReadingFile, v);
         }
         if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
             char* obj = a1->unk168;
             void* v = (*(void* (**)(void*))(*(char**)obj + 0x70))(obj);
-            bnet_ReportLog_bdk_network_74e70(nullptr, (const wchar_t*)DAT_141afade8, v);
+            bnet_ReportLog_bdk_network_74e70(nullptr, (const wchar_t*)wstr_ReadingFile, v);
         }
     }
     if (!WinHttpQueryDataAvailable(a1->unk218, nullptr)) {

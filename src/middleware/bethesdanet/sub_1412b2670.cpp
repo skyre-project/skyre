@@ -64,7 +64,7 @@ extern "C" void* sub_1412b2670(void* self, Struct_1412b2670_s* s) {
     d->unk30 = s->unk30;
     BSFixedString_ctor_b1090((long long*)&d->unk38, (long long*)&s->unk38);
     d->unk40 = s->unk40;
-    d->unk00 = DAT_141ad16e8;
+    d->unk00 = BSPlatform_BSAsyncRequest_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_const_ptr64_vftabl;
     d->unk80 = 0;
     std_function_Reset_move_b4070(&d->unk48, &s->unk48);
     d->unk00 = BSPlatform_BSDownloadRequest_vftable;

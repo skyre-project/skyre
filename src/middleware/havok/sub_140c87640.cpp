@@ -4,6 +4,7 @@
 #include "types/hkpCdBody.h"
 #include "types/hkpCdBodyPairCollector.h"
 #include <windows.h>
+#include "global_names.h"
 
 extern "C" char DAT_141a19b18[];
 
@@ -21,6 +22,6 @@ extern "C" void* sub_140c87640(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionI
     Blk b;
     b.data = collector;
     b.flag = 0;
-    b.vt = DAT_141a19b18;
+    b.vt = hkpSymmetricAgentFlipBodyCollector_vftable;
     return hkpSphereBoxAgent_staticGetPenetrations(bodyB, bodyA, (long long)input, &b);
 }

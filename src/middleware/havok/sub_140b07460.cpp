@@ -3,6 +3,7 @@
 #include "types/hkbModifierWrapper.h"
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 extern "C" void* hkStringPtr_ctor_a77f0(void* self, void* a, void*);  // 140aa77f0
 extern "C" char DAT_1419e44b8[];
@@ -12,6 +13,6 @@ struct Opaque_140b07460_a3;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" char sub_140b07460(hkbModifierWrapper* self, Opaque_140b07460_a2* object /* src: GUESS (low) */, Opaque_140b07460_a3* character, void* errorString) {
     if (self->modifier)
         return 1;
-    hkStringPtr_ctor_a77f0(object, DAT_1419e44b8, character);
+    hkStringPtr_ctor_a77f0(object, str_YouMustProvideAChildModifier, character);
     return 0;
 }

@@ -6,6 +6,7 @@
 #include "types/hkpTriggerVolume.h"
 #include "types/hkpRigidBody.h"
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140ba38d0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -31,10 +32,10 @@ extern "C" void BShkbAnimationGraph_SetGraphVariableFloat_a4310(char* obj, char*
 
 extern "C" hkpTriggerVolume* sub_140ba38d0(hkpTriggerVolume* a1, hkpRigidBody* a2) {
     *(unsigned int*)&a1->memSizeAndFlags = 0x1ffff;
-    (*(void**)a1) = DAT_1419fb010;
-    ((Struct_140ba38d0_a1*)a1)->unk10 = DAT_1419fb040;
-    ((Struct_140ba38d0_a1*)a1)->unk18 = DAT_1419fb080;
-    ((Struct_140ba38d0_a1*)a1)->unk20 = DAT_1419fb0a0;
+    (*(void**)a1) = hkpTriggerVolume_vftable;
+    ((Struct_140ba38d0_a1*)a1)->unk10 = hkpTriggerVolume_vftable_10;
+    ((Struct_140ba38d0_a1*)a1)->unk18 = hkpTriggerVolume_vftable_18;
+    ((Struct_140ba38d0_a1*)a1)->unk20 = hkpTriggerVolume_vftable_20;
     a1->overlappingBodies.data = 0;
     a1->overlappingBodies.size = 0;
     a1->overlappingBodies.capacityAndFlags = 0x80000000;

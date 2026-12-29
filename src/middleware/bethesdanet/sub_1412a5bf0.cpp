@@ -2,6 +2,7 @@
 // sub_1412a5bf0: clear entry array of a2, gate on a1 + BNet check, dispatch functor, return status.
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1412a5bf0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -62,7 +63,7 @@ extern "C" unsigned sub_1412a5bf0(void* a1, void* a2) {
         return 5;
     }
     CbFunctor f;
-    f.vt = DAT_141ad8708;
+    f.vt = std_Func_impl_no_alloc_lambda_a728a0d653b4ad9c1fa81f08c34fde92_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
     f.out = &v14;
     f.self = a2;
     void* r = BSPlatform_Entitlements_List(a1, &f);

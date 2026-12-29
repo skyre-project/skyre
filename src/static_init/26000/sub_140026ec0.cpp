@@ -1,11 +1,12 @@
 // name: Setting_fAIHeadTrackStayInOffsetMax_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420a0098 is the setting "fAIHeadTrackStayInOffsetMax")
 #include "types/SettingInit.h"
+#include "global_names.h"
 extern "C" char DAT_1420a0098[];
 extern "C" void dtor_14174fdb0();
 extern "C" int crt_atexit(void (*)());
 
 #pragma optimize("s", on)  // the original built this one for size
 extern "C" void sub_140026ec0() throw(...) {
-    AddSetting<GameSettings>(DAT_1420a0098);
+    AddSetting<GameSettings>(fAIHeadTrackStayInOffsetMax_Setting);
     crt_atexit(dtor_14174fdb0);
 }

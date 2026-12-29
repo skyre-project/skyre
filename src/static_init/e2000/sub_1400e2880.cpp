@@ -7,6 +7,6 @@ extern "C" char str_141a15540[];
 extern "C" char DAT_141a12f70[];
 
 extern "C" void* sub_1400e2880() {
-    return hkClass_ctor(hkxNodeAnnotationDataClass, str_141a15540, 0, 0x10, 0, 0, 0, 0,
+    return hkClass_ctor(hkxNodeAnnotationDataClass, str_hkxNodeAnnotationData, 0, 0x10, 0, 0, 0, 0,
                          DAT_141a12f70, 2, 0, 0, 0, 0);
 }

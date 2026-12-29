@@ -45,7 +45,7 @@ __forceinline char* hkNewHandler(void* vt) {
 extern "C" void* sub_140ac3660(hkTrackerLayoutCalculator* a1, hkTrackerTypeTreeCache* typeCache /* name src: FO4_PDB */ /* src: FO4_PDB */) {
     hkTrackerLayoutCalculator* self = a1;
     *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
-    *(void**)self = DAT_1419c0580;
+    *(void**)self = hkTrackerLayoutCalculator_vftable;
     self->layoutMap.elem = 0;
     self->layoutMap.numElems = 0;
     self->layoutMap.hashMod = 0xffffffff;
@@ -60,24 +60,24 @@ extern "C" void* sub_140ac3660(hkTrackerLayoutCalculator* a1, hkTrackerTypeTreeC
     self->sizeMap.numElems = 0;
     self->sizeMap.hashMod = 0xffffffff;
 
-    char* h = hkNewHandler(DAT_1419c05a0);
+    char* h = hkNewHandler(hkTrackerArrayLayoutHandler_vftable);
     hkTrackerLayoutCalculator_addHandler(self, "hkArray", h);
     hkTrackerLayoutCalculator_addHandler(self, "hkInplaceArray", h);
     hkReferencedObject_RemoveReference((RefObj*)h);
 
-    h = hkNewHandler(DAT_1419c05d8);
+    h = hkNewHandler(hkTrackerRefPtrLayoutHandler_vftable);
     hkTrackerLayoutCalculator_addHandler(self, "hkRefPtr", h);
     hkReferencedObject_RemoveReference((RefObj*)h);
 
-    h = hkNewHandler(DAT_1419c0610);
+    h = hkNewHandler(hkTrackerStringPtrLayoutHandler_vftable);
     hkTrackerLayoutCalculator_addHandler(self, "hkStringPtr", h);
     hkReferencedObject_RemoveReference((RefObj*)h);
 
-    h = hkNewHandler(DAT_1419c0648);
+    h = hkNewHandler(hkTrackerCachedHashMapLayoutHandler_vftable);
     hkTrackerLayoutCalculator_addHandler(self, "hkCachedHashMap", h);
     hkReferencedObject_RemoveReference((RefObj*)h);
 
-    h = hkNewHandler(DAT_1419c0680);
+    h = hkNewHandler(hkTrackerStringMapLayoutHandler_vftable);
     hkTrackerLayoutCalculator_addHandler(self, "hkStringMap", h);
     hkTrackerLayoutCalculator_addHandler(self, "hkStorageStringMap", h);
     hkReferencedObject_RemoveReference((RefObj*)h);

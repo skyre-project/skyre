@@ -114,7 +114,7 @@ extern "C" void sub_141159c20(char* a1, void* a2, bool a3, bool a4, int a5) {
     Struct_141159c20_tls* tls = (Struct_141159c20_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_141159c20_cur* cur = (Struct_141159c20_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = str_141a994e0;
+        cur->unk00 = str_TtwriteObj;
         uint64_t tsc = __rdtsc();
         cur->unk08 = tsc;
         tls->unk08 = (uint64_t)&cur->unk10;
@@ -165,7 +165,7 @@ extern "C" void sub_141159c20(char* a1, void* a2, bool a3, bool a4, int a5) {
     Struct_141159c20_tls* tls2 = (Struct_141159c20_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_141159c20_cur2* cur2 = (Struct_141159c20_cur2*)tls2->unk08;
     if ((uint64_t)cur2 < tls2->unk18) {
-        cur2->unk00 = str_141a994f0;
+        cur2->unk00 = str_Mibytes;
         cur2->unk08 = totalBytes;
         tls2->unk08 = (uint64_t)&cur2->unk10;
     }

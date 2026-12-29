@@ -22,7 +22,7 @@ extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_1406d0620(Struct_1406d0620_a1* self) {
     try {
-        self->unk00 = DAT_14191d430;
+        self->unk00 = hkpAllCdBodyPairCollector_vftable;
         self->unk18 = 0;
         int unk1C = self->unk1C;
         if (unk1C >= 0) {

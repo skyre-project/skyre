@@ -2,6 +2,7 @@
 // sub_140c79140: if (a7) { a7->tag = 7; sub_140aa77f0(&a7->str, <hk XML not-linked msg>); } return 1;
 #include "types/hkStreamWriter.h"
 #include "types/hkSerializeDeprecated.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140c79140_a7: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -17,7 +18,7 @@ extern "C" char DAT_141a19850[];
 extern "C" long long sub_140c79140(hkSerializeDeprecated* a1, long long a2, long long a3, hkStreamWriter* a4 /* src: LE_MAP */, int a5, int a6, Struct_140c79140_a7* a7) {
     if (a7) {
         *(int*)a7 = 7;
-        hkStringPtr_ctor_a77f0(a7->unk08, DAT_141a19850, a3);
+        hkStringPtr_ctor_a77f0(a7->unk08, str_XMLPackfileSupportIsNotLinkedPerhapsYou, a3);
     }
     return 1;
 }

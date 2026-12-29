@@ -26,7 +26,7 @@ extern "C" void* sub_1411517b0(void* a1, char flags) {
     }
     self->unk08 = 0;
     self->unk14 = 0x80000000;
-    self->unk00 = DAT_141a98488;
+    self->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector_vftable;
     if ((flags & 1) != 0)
         ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 0x18);
     return a1;

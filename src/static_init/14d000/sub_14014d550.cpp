@@ -41,9 +41,9 @@ extern "C" long long sub_14014d550() {
         else
             v3 = 0;
         v3->SetFormID(0x14B, true);
-        v3->SetFormEditorID(str_1417e1870);
+        v3->SetFormEditorID(str_UMON);
         *(int*)&(*(clib::EffectSetting__EffectSettingData*)&v3->data).flags = 2;
-        EffectSetting_SetEffectName((char*)v3, str_1417e1858);
+        EffectSetting_SetEffectName((char*)v3, str_UsageMonitorEffect);
         *(int*)&(*(clib::EffectSetting__EffectSettingData*)&v3->data).baseCost = 0;
         *(int*)&(*(clib::EffectSetting__EffectSettingData*)&v3->data).primaryAV = -1;
         ((Struct_14014d550_v3*)v3)->unkE0 = -1;

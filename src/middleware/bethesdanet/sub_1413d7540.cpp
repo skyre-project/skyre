@@ -47,9 +47,9 @@ struct SP {
 
 extern "C" char DAT_141af2038[];
 extern "C" char vtbl_141b0bcf8[];  // no initdata label yet (retail vtable at 0x141b0bcf8)
-extern "C" char DAT_141af2028[];
-extern "C" char DAT_141b0d650[];
-extern "C" char DAT_141af2398[];
+extern "C" char str_141af2028[];
+extern "C" char str_141b0d650[];
+extern "C" char str_141af2398[];
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
@@ -103,8 +103,8 @@ extern "C" char* sub_1413d7540(Struct_14134dc00* self, void** a2, void** a3, voi
         a4[1] = 0;
         self->unk23038 = 0;
         bnet_Request_AddAgentHeader_4a520(self);
-        void* accept = DAT_141b0d650;
-        bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &accept);
+        void* accept = wstr_ApplicationJson;
+        bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &accept);
     }
     self->unk00 = vtbl_141b0bcf8;
     bnet_Request_AddStandardHeaders(self);
@@ -130,7 +130,7 @@ extern "C" char* sub_1413d7540(Struct_14134dc00* self, void** a2, void** a3, voi
     v13.obj = a2[0];
     v13.ctrl = d;
     sub_1413d3f00(self, &v13);
-    bnet_Request_AddHeader_d4050(self, DAT_141af2398);
+    bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     {
         void* body[526];
         JsonWriter_JsonWriter_Clear(body, a3[1]);

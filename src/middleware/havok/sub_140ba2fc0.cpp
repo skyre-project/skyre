@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "types/hkpUnaryAction.h"
+#include "global_names.h"
 
 extern "C" hkpUnaryAction* hkpUnaryAction_ctor(hkpUnaryAction* self, void* a2, char*);  // 140b500c0
 extern "C" char DAT_1419fa150[];
@@ -11,7 +12,7 @@ extern "C" char DAT_1419fa150[];
 struct Opaque_140ba2fc0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" hkpReorientAction* sub_140ba2fc0(hkpReorientAction* self, Opaque_140ba2fc0_a2* body, const void* rotationAxis, const void* upAxis, float strength, float damping) {
     hkpUnaryAction_ctor(self, body, 0);
-    *(void**)self = DAT_1419fa150;
+    *(void**)self = hkpReorientAction_vftable;
     (*(__m128*)&self->rotationAxis.x) = *(const __m128*)rotationAxis;
     (*(__m128*)&self->upAxis.x) = *(const __m128*)upAxis;
     self->damping = damping;

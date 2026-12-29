@@ -8,7 +8,7 @@ extern "C" char DAT_141a12c60[];
 extern "C" char str_141a15b98[];
 
 extern "C" long long sub_1400e31d0(void) {
-    return hkClass_ctor(DAT_143272cc0, str_141a15b98, hkReferencedObjectClass, 0x88,
+    return hkClass_ctor(DAT_143272cc0, str_hkxVertexBuffer, hkReferencedObjectClass, 0x88,
                          (void*)0, 0u, (void*)0, 0u, DAT_141a12c60, 2u,
                          (void*)0, (void*)0, 0u, 1u);
 }

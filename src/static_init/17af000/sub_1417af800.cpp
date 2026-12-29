@@ -8,9 +8,9 @@ extern "C" void* DAT_1420bcc38;
 // Static-init thunk: install MoveToOwnEditorLoc functor vtable, run init, register it.
 extern "C" void sub_1417af800() {
     try {
-        DAT_1420bcc38 = (void*)SkyrimScript_SkyrimScript_MoveToOwnEditorLocFunctor_1_vftable;
+        g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_MoveToOwnEditorLocFunctor_1 = (void*)SkyrimScript_SkyrimScript_MoveToOwnEditorLocFunctor_1_vftable;
         SkyrimScript_DelayFunctorFactory_UnregisterFactory(1);
-        SkyrimScript_DelayFunctorFactory_dtor((void**)&DAT_1420bcc38);
+        SkyrimScript_DelayFunctorFactory_dtor((void**)&g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_MoveToOwnEditorLocFunctor_1);
     } catch (...) {
         throw;
     }

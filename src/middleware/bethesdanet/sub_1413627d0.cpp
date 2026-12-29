@@ -59,10 +59,10 @@ extern "C" void* sub_1413627d0(void* self, void* a2, void* mediaIds /* src: GUES
     urlStorage[3] = self;
     urlStorage[4] = a2;
     void* rbx = ((void**)mediaIds)[0];
-    char* r15 = bnet_Url_ctor((char*)v17, DAT_141af6d18);
+    char* r15 = bnet_Url_ctor((char*)v17, str_ugcmodsV2Collection_4);
     st = 1;
     bnet_Url_AppendPath((char*)v17, (const char*)rbx);
-    bnet_Url_AppendPath((char*)v17, DAT_141af6d30);
+    bnet_Url_AppendPath((char*)v17, str_mediaOrder);
     Struct_1413627d0_R15* R15 = (Struct_1413627d0_R15*)r15;
     void* r8 = ((void**)R15)[0];
     if (((void**)R15)[2] == ((void**)R15)[0])

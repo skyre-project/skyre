@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: hkAabbTree<hkAabbTreeData::hkAabbTreeAabb,unsigned int>::~hkAabbTree  // src: EXE (destructor, RTTI: sets the vtable of hkAabbTree<hkAabbTreeData::hkAabbTreeAabb,unsigned int>)
 // sub_141123d00: hkAabbTree ctor - set vptr, call base init, tail-call sub-object init at +0x20.
 
@@ -15,7 +16,7 @@ extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_clear(void* self); 
 extern "C" void hkAabbTreeNodeManager_hkAabbTreeData_hkAabbTreeAabb_u32_dtor(void* self);  // 141123d50
 
 extern "C" void sub_141123d00(Struct_141123d00_self* self) {
-    self->unk00 = DAT_141a98478;
+    self->unk00 = hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_vftable;
     hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_clear(self);
     hkAabbTreeNodeManager_hkAabbTreeData_hkAabbTreeAabb_u32_dtor(&self->unk20);
 }

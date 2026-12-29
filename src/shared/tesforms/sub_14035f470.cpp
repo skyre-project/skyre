@@ -52,7 +52,7 @@ extern "C" void ConsoleLog_PrintLine(ConsoleLog* a, void* b, ...);  // 14090f1b0
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" char desc_1420de278[];
 extern "C" char desc_1420df628[];
-extern "C" char DAT_14183e8a0[];
+extern "C" char str_14183e8a0[];
 extern "C" char* DAT_143230778;
 extern "C" void* DAT_1431dfb70;
 extern "C" unsigned int DAT_14369a278;
@@ -103,7 +103,7 @@ extern "C" char sub_14035f470(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
                 ConsoleLog* logger = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low)
                 double logValue = refraction;  // src: GUESS (low)
                 char* refName = (char*)TESObjectREFR_GetBaseFullName(ref);  // src: GUESS (low)
-                ConsoleLog_PrintLine(logger, DAT_14183e8a0, refName, logValue);
+                ConsoleLog_PrintLine(logger, str_SRefractionHasBeenSetToF, refName, logValue);
             }
         }
         return 1;

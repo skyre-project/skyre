@@ -1,6 +1,7 @@
 // name: bnet_std::Functional::CopyableCallable::Call_14133a660  // src: EXE (RTTI: vtable slot 1 of bnet_std::detail::FunctionImpl<>::CopyableCallable<> and 1 more)
 // Calls sub_141334ba0 into a 0x460-byte local, forwards its fields to sub_14133d380("FindBundlesAsync"), then invokes and clears the optional callback.
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_14133a660_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -25,7 +26,7 @@ struct Guard {
 extern "C" void* sub_14133a660(void* a1, void* a2) {
     Guard g;
     Struct_14133a660_v* v = (Struct_14133a660_v*)bnet_CallbackParams_ctor_34ba0(&g, a2);
-    ProcessUserContentListRequest(((void**)v)[0], ((void**)v)[1], ((void**)v)[3], &v->unk20, DAT_141af0250);
+    ProcessUserContentListRequest(((void**)v)[0], ((void**)v)[1], ((void**)v)[3], &v->unk20, str_FindBundlesAsync);
     void* result = ((void**)v)[2];
     if (result)
         result = ((void* (*)(void*))result)(((void**)v)[1]);

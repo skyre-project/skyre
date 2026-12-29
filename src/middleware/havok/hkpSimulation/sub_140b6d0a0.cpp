@@ -52,7 +52,7 @@ extern "C" float sub_140b6e8a0(char*);
 extern "C" void hkpWorldCallbackUtil_firePostSimulationCallback(void*);  // 140b6b4c0
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a8e0;
-extern "C" char DAT_1419f58a8[];
+extern "C" char str_1419f58a8[];
 extern "C" char DAT_1419c09c0[];
 
 extern "C" long long sub_140b6d0a0(hkpSimulation* self) {
@@ -63,7 +63,7 @@ extern "C" long long sub_140b6d0a0(hkpSimulation* self) {
         Struct_140b6d0a0_Value* Value = (Struct_140b6d0a0_Value*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140b6d0a0_v5* unk08 = (Struct_140b6d0a0_v5*)Value->unk08;
         if ((unsigned long long)unk08 < Value->unk18) {
-            unk08->unk00 = DAT_1419f58a8;
+            unk08->unk00 = str_TtPostSimCb;
             unk08->unk08 = __rdtsc();
             Value->unk08 = (unsigned long long)&unk08->unk10;
         }

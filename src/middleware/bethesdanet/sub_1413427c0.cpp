@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::UploadChunkRequest::UploadChunkRequest_1413427c0  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141af1010 and stores the arguments; class from callers: UploadChunk; Content-Length and application/octet-stream)
 // sub_1413427c0: ctor-style init (base init, vtable store, virtual init on a6, optional MIME set); returns this.
 
@@ -22,6 +23,6 @@ extern "C" void* sub_1413427c0(Struct_1413427c0_a1* self, long long a2, unsigned
     (*(void (**)(void*, void*))(*(char**)callback + 0x18))(callback, &self->unk21FC0);
     self->unk21FD0 = a5;
     if (a8)
-        bnet_Request_AddHeader_d4050(self, DAT_141af10c0);
+        bnet_Request_AddHeader_d4050(self, str_applicationOctetStream);
     return self;
 }

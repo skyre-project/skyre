@@ -3,6 +3,7 @@
 // Iterates children of a1 matching "name" via sub_140c5b*/6ed90 helpers; returns 0/1 status.
 #include <windows.h>
 #include <intrin.h>
+#include "global_names.h"
 
 extern "C" char* hkDataClass_ctor(char* a, char* b);  // 140c5b3d0
 extern "C" void hkDataClass_dtor();  // 140c5b3e0
@@ -47,7 +48,7 @@ extern "C" unsigned int sub_140c6f0b0(void* object /* src: GUESS (low) */, void*
     hkDataClass_ctor((char*)&v13, v4);
     hkXmlStreamParser_advance_c0c70(object);
     if (Reader_skipWhiteSpace(object) == 1) {
-        while ((p = (char*)Reader_getAttribute((__int64)object, (__int64)DAT_1419bb2ec)) != 0 &&
+        while ((p = (char*)Reader_getAttribute((__int64)object, (__int64)str_name_2)) != 0 &&
                (r = ((int (*)(char*, char*))sub_140c5b550)((char*)&v13, p)) >= 0) {
             arrayData = 0;
             arraySize = 0;

@@ -7,5 +7,5 @@ extern "C" char DAT_141a0c190[];
 extern "C" char DAT_141a0afa0[];
 
 extern "C" long long sub_1400dee70() {
-    return hkClass_ctor(hkaBoneClass, DAT_141a0c190, 0, 0x10, 0, 0, 0, 0, DAT_141a0afa0, 2, 0, 0, 0, 0);
+    return hkClass_ctor(hkaBoneClass, str_hkaBone, 0, 0x10, 0, 0, 0, 0, DAT_141a0afa0, 2, 0, 0, 0, 0);
 }

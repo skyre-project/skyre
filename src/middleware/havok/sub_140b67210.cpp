@@ -203,7 +203,7 @@ __forceinline __m128 xform(__m128 v, const char* m) {  // (y*r1 + x*r0) + (z*r2 
 }  // namespace
 
 extern "C" void sub_140b67210(hkpProcessCollisionInput* info, char** ents, int count) {
-    timerMark(DAT_1419f5650);
+    timerMark(str_TtentityBatchRecalcAabb);
     float half = info->tolerance * *(float*)kFloat_0p5_copy3;
     unsigned char halfLo = *(unsigned char*)&half;
     for (long long n = 0; n < count; ++n) {

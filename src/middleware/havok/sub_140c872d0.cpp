@@ -28,6 +28,6 @@ extern "C" void* sub_140c872d0(void* a1, void* a2, void* a3, void* a4) {
     result->unk08 = 0x1FFFF;
     result->unk10 = a4;
     result->unk18 = 0xFFFF;
-    result->unk00 = DAT_141a1a780;
+    result->unk00 = hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_vftable;
     return result;
 }

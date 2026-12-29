@@ -41,9 +41,9 @@ extern "C" void* sub_1412dc0e0(void* a1, void* a2) {
         FixedStringW_48_Append((long long*)a1, (const unsigned short*)a2, n);
     } else if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, ai + 3)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_BSPlatform_BNet_FillContentInfo_index) <= 3)
-            bnet_Logger_Log_bnet_BdkMemoryLogT((void*)(unsigned long long)(unsigned)(ai + 3), DAT_141acd380, (const char*)DAT_141acd328);
+            bnet_Logger_Log_bnet_BdkMemoryLogT((void*)(unsigned long long)(unsigned)(ai + 3), str_FixedStringWarningAddBNETFIXEDSTRING, (const char*)str_AppendingFixedStringWithNullptr);
         if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index))
-            bnet_ReportLog_bdk_memory((void*)3, DAT_141acd380, (const char*)DAT_141acd328);
+            bnet_ReportLog_bdk_memory((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, (const char*)str_AppendingFixedStringWithNullptr);
     }
     return a1;
 }

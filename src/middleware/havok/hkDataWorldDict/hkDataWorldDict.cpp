@@ -25,7 +25,7 @@ extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);
 void* hkDataWorldDict::ctor(void* a2) {
     SKD_FN(140c5b8f0);
     *(unsigned int*)&this->memSizeAndFlags = 0x1FFFF;
-    *(void**)this = DAT_141a172e0;
+    *(void**)this = hkDataWorldDict_vftable;
     *(void**)&this->allocator = a2;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;

@@ -7,6 +7,7 @@
 // SP = {T* ptr; Ctrl* ctrl}, Ctrl = {vtbl; int use@+8; int weak@+0xc}; release: use-- ==1 -> vfn[0] (dispose),
 // weak-- ==1 -> vfn[8] (destroy).
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1413d48b0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -59,6 +60,6 @@ extern "C" void sub_1413d48b0(Client* self, SP sp, bool flag) {
         AddSessionTokenHeader(self, local, 0);
     } else if (!flag) {
         ((void (*)(Client*, long long))self->vt[0x80 / 8])(self, 0x3000000000001LL);
-        ((void (*)(Client*, const char*))self->vt[0x30 / 8])(self, str_141b0bc00);
+        ((void (*)(Client*, const char*))self->vt[0x30 / 8])(self, str_SessionTokenRequiredThisAPIRequiresA);
     }
 }

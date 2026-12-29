@@ -177,12 +177,12 @@ extern "C" int sub_1410f7740(Struct_1410f7740_hull* hull /* src: GUESS (high) */
         alignas(16) unsigned char errStream[0x40];
         char buffer[0x200];
         hkErrStream_ctor(errStream, buffer, 0x200);
-        char* s = (char*)hkOstream_write_char_const((char*)errStream, DAT_141a97698);
+        char* s = (char*)hkOstream_write_char_const((char*)errStream, str_NoIndexAvailable);
         s = hkOstream_write_unsigned_int(s, hull->unk1C0);
-        hkOstream_write_char_const(s, DAT_141a976b0);
+        hkOstream_write_char_const(s, str_hkgpConvexHullBuildIndicesNeedToBeCalled);
         void* error = hkSingleton_hkError_s_instance;
         typedef int (*MessageFn)(void*, int, int, const char*, const char*, int);
-        if (((MessageFn)(*(void***)error)[3])(error, 3, 0x79f9d886, buffer, DAT_141a97700, 0x167))
+        if (((MessageFn)(*(void***)error)[3])(error, 3, 0x79f9d886, buffer, str_PP4OtherDevRelClientsBethesdaTESV20102, 0x167))
             __debugbreak();
         hkOstream_dtor_aeed0(errStream);
     }

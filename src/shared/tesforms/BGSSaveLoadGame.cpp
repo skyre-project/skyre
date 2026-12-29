@@ -480,7 +480,7 @@ static_assert(sizeof(Struct_140616910_node) == 0x10, "Struct_140616910_node layo
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, int key);  // 140ce2570
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_141908670[];
-extern "C" char off_142078218[];
+extern "C" char DAT_142078218[];
 namespace {
 struct Struct_1406180b0_entry;
 }
@@ -1464,7 +1464,7 @@ void BGSSaveLoadGame::ClearForm(TESForm* apForm /* name src: FO4_PDB */) {
         if ((unsigned int)formTypeIndex >= 0x8A)
             typeName = str_Empty_19;
         else
-            typeName = *(const char**)(off_142078218 + 24 * formTypeIndex);
+            typeName = *(const char**)(g_pszNONE + 24 * formTypeIndex);
         ((void (*)(void* a, ...))SaveGameWarning)(str_FORMSFormXWithFormTypeISWasReNumberedBy, apForm->formID, formTypeIndex, typeName);
     } break;
     }

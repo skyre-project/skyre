@@ -62,7 +62,7 @@ extern "C" void** sub_1412a6b80(char* object /* src: GUESS (low) */, void** a2) 
             if (newAuthInfo) {
                 newAuthInfo->unk08 = 1;
                 newAuthInfo->unk0C = 1;
-                newAuthInfo->unk00 = DAT_141ad8440;
+                newAuthInfo->unk00 = std_Ref_count_obj_bnet_Account_SteamExternalAuthInfo_vftable;
                 bnet_SteamExternalAuthInfo_ctor(&newAuthInfo->unk10, v4, v9);
             } else {
                 authInfo = 0;

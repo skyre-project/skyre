@@ -53,7 +53,7 @@ extern "C" long long sub_1409a8620(FxDelegateArgs* self) {
     DAT_1420bc738 = (long long)userEventName;
     DAT_1420bc730 = movieView;
     GFxValue_assign((long long*)DAT_1420bc740, (long long*)((Struct_1409a8620_v1*)value)->unk18);
-    BSTEventSource_RegisterSink_44f40(g_Main_ctor_ptr, DAT_1420bc728);
+    BSTEventSource_RegisterSink_44f40(g_Main_ctor_ptr, g_JournalInputMapping_RemapHandler);
     *((char*)((Struct_1409a8620_DAT_1431dfd78*)g_pMenuControls)->unk82) = 1;
     long long result = (long long)PlayerControls_pInstance;
     *((char*)((Struct_1409a8620_DAT_1431a5698*)PlayerControls_pInstance)->unk50) = 1;

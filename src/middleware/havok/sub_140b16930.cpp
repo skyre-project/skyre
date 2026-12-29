@@ -22,7 +22,7 @@ extern "C" hkbPoweredRagdollControlsModifier* sub_140b16930(hkbPoweredRagdollCon
     a1->id = 0xFFFF;
     a1->cloneState = 0;
     *(unsigned char*)&a1->enable = 1;
-    *(void**)a1 = DAT_1419e17e8;
+    *(void**)a1 = hkbPoweredRagdollControlsModifier_vftable;
     a1->bones = nullptr;
     a1->boneWeights = nullptr;
     *(unsigned int*)&a1->controlData.maxForce = 0x42480000u;

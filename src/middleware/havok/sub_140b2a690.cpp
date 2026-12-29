@@ -136,7 +136,7 @@ extern "C" char* sub_140b2a690(Struct_140b2a690_self* self /* src: GUESS (high) 
         *result = 0;
         return result;
     }
-    MonitorMark(DAT_1419e56c0);
+    MonitorMark(str_TtcastRay);
 
     Struct_140b2a690_input input;
     input.filterInfo = filterInfo;

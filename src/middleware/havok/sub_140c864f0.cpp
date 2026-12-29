@@ -13,7 +13,7 @@ extern "C" void* sub_140c864f0(hkpCdBody* bodyA, hkpCdBody* bodyB, float* input,
         float f;
         void* p;
     } l;
-    l.vt = DAT_141a19ad8;
+    l.vt = hkpSymmetricAgentFlipCollector_vftable;
     l.f = kFloat_3p40282e38;
     l.p = collector;
     return hkpCapsuleTriangleAgent_staticGetClosestPoints(bodyB, bodyA, input, &l);

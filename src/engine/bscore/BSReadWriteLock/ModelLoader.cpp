@@ -576,7 +576,7 @@ extern "C" __declspec(dllimport) int __stdio_common_vsprintf_s(
     const char* format,
     void* locale,
     char* argList);
-extern "C" char str_141b580c4[];
+extern "C" char DAT_141b580c4[];
 // Opaque_140197d10_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140197d10_key;
 extern "C" unsigned char BSTHashMap_Lookup_9cc20(void*, void*, void*);  // 14019cc20
@@ -1546,7 +1546,7 @@ void ModelLoader::DebugMessage(const char* fmt /* src: GUESS (high) (printf-styl
     } while (buffer[len] != 0);
     // Append the newline only when the formatted text does not already end with one.
     if (buffer[len - 1] != '\n') {
-        ((int (*)(char* dst, size_t dstSize, const char* src))strcat_s)(buffer, 0x104, str_141b580c4);
+        ((int (*)(char* dst, size_t dstSize, const char* src))strcat_s)(buffer, 0x104, Table_Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t);
     }
 }
 

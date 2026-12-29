@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: BSTArray_DestroyElements_AndForEach_14132bbd0  // src: GUESS (confidence: low) (empties the array of the answer, then calls the platform with a function that fills it; 5 when the platform is off)
 // sub_14132bbd0: drain element array at a2, then dispatch a stack lambda via self's vtable slot +0x20; returns status.
 
@@ -53,7 +54,7 @@ extern "C" unsigned sub_14132bbd0(Struct_14132bbd0_self* self, Struct_14132bbd0_
     alignas(8) unsigned char lam_ff[0x40];  // frame_fix: retail frame object v11 (lam), class 25
     typedef Lam lam_ff_t;
     lam_ff_t& lam = *reinterpret_cast<lam_ff_t*>(lam_ff + 0x0);
-    lam.vt = DAT_141aefb00;
+    lam.vt = std_Func_impl_no_alloc_lambda_ed12f3f97c740fc4efe6fbad43373cdf_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
     lam.a = (char*)a2;
     lam.p = &v14;
     *(void**)((char*)&lam + 0x38) = &lam;  // frame_fix: std::function _Impl -> its own storage

@@ -76,7 +76,7 @@ extern "C" char DAT_1419dfc58[];
 // hkbExpressionDataArray copy constructor: array of 0x18-byte elements at +0x10, size +0x18, cap/flags +0x1c
 extern "C" hkbExpressionDataArray* sub_140b07d60(hkbExpressionDataArray* a1, hkbExpressionDataArray* that /* name src: FO4_PDB */) {
     *(int*)&a1->memSizeAndFlags = 0x1ffff;
-    *(void**)a1 = DAT_1419dfc58;
+    *(void**)a1 = hkbExpressionDataArray_vftable;
     a1->expressionsData.capacityAndFlags = 0x80000000;
     a1->expressionsData.data = 0;
     a1->expressionsData.size = 0;

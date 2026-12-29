@@ -17,7 +17,7 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" void** sub_140c72a30(hkVersionPatchManager* self) {
     hkVersionPatchManager* a = self;
     void* v1 = a->uidFromClassVersion;
-    *(void**)a = DAT_141a19228;
+    *(void**)a = hkVersionPatchManager_vftable;
     if (v1) {
         hkVersionPatchManager_UidFromClassVersion_dtor(v1);
         hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

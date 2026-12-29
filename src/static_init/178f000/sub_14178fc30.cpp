@@ -8,9 +8,9 @@ extern "C" char DAT_1417df350[];
 
 extern "C" void** sub_14178fc30() {
     try {
-        DAT_1420b3b58 = ConcreteFormFactory_BGSStoryManagerEventNode_114_vftable;
+        g_ConcreteFormFactory_BGSStoryManagerEventNode_114 = ConcreteFormFactory_BGSStoryManagerEventNode_114_vftable;
         IFormFactory_UnregisterFormFactory(0x72);
-        DAT_1420b3b58 = IFormFactory_vftable;
+        g_ConcreteFormFactory_BGSStoryManagerEventNode_114 = IFormFactory_vftable;
         return (void**)IFormFactory_vftable;
     } catch (...) {
         throw;

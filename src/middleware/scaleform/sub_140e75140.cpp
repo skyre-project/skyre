@@ -1,6 +1,7 @@
 // name: GColor::Format  // src: SCALEFORM_SDK (same string literals 0.774, 5 matched callees agree; declared void GColor::Format(char *)const)
 // sub_140e75140: formats "RGBA: {0} {1} {2} {3}" from 4 bytes of a1 and emits it via a local buffer object.
 #include "types/GColor.h"
+#include "global_names.h"
 #pragma strict_gs_check(on)
 extern "C" void GMsgFormat_dtor(char* self);  // 140d70780
 extern "C" void GMsgFormat_Parse(char* p, const char* s);  // 140d73800
@@ -32,7 +33,7 @@ extern "C" void sub_140e75140(GColor* self, __int64 pbuffer) {
     f.v10 = 2;
     f.v12 = 0x200;
     GMsgFormat_ctor(f.buf, &f.v10);
-    GMsgFormat_Parse(f.buf, str_141a3fe88);
+    GMsgFormat_Parse(f.buf, str_RGBA0123);
     GMsgFormat_FormatD1_int(f.buf, &f.v6);
     GMsgFormat_FormatD1_int(f.buf, &f.v7);
     GMsgFormat_FormatD1_int(f.buf, &f.v8);

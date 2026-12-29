@@ -33,7 +33,7 @@ extern "C" void* sub_140383770(void* a1);
 extern "C" __declspec(dllimport) int strncpy_s(char*, size_t, const char*, size_t);
 extern "C" void* DAT_1431dfb70;
 extern "C" char str_141841458[];
-extern "C" char str_1417f74c0[];
+extern "C" char DAT_1417f74c0[];
 
 namespace {
 struct RecList {

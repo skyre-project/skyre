@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1400f2e30: AutoRegisterFactory<MovementMessageJump> vtable init + atexit(sub_1417b6b30) tail call
 #include <windows.h>
+#include "global_names.h"
 
 extern "C" int MovementMessageJump_GetClassType(void);  // 14121b360
 extern "C" void* BSTSingletonImplicit_QInstance_a6e20(void);  // 1407a6e20
@@ -15,11 +16,11 @@ extern "C" void* DAT_143350ad8;
 extern "C" int sub_1400f2e30(void) {
     try {
         int jumpMessageID = MovementMessageJump_GetClassType();
-        DAT_143350ad8 = (void*)DAT_141ac4ec0;
+        DAT_143350ad8 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementMessageJump_MovementMessage_BSTSmartPointerPathingFactoryManager;
         void** factory = &DAT_143350ad8;
         char inserted;
         BSTScatterTable_Insert_a6be0((char*)BSTSingletonImplicit_QInstance_a6e20() + 8, &jumpMessageID, &factory, &inserted);
-        DAT_143350ad8 = (void*)DAT_141ac4f00;
+        DAT_143350ad8 = (void*)AutoRegisterPathing_MovementMessageJump_BSTSmartPointerPathingFactoryManager_MovementMessage_64_vftable;
         return crt_atexit(sub_1417b6b30);
     } catch (...) {
         throw;

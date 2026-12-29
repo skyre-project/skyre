@@ -17,10 +17,10 @@ extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 
 extern "C" void* sub_141127450(hkCpuWorldRayCastCollector* a1, char a2) {
     void** self = (void**)a1;
-    self[3] = DAT_141a98640;
-    self[2] = DAT_141a98718;
-    self[1] = DAT_141a98618;
-    self[0] = DAT_1419f4ef8;
+    self[3] = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_Collector_vftable;
+    self[2] = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector_vftable;
+    self[1] = hkKdTreeCastCollector_vftable;
+    self[0] = hkpBroadPhaseCastCollector_vftable;
     if ((a2 & 1) != 0) {
         if ((a2 & 4) == 0) {
             hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
