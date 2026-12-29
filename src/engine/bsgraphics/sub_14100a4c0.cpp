@@ -1,4 +1,4 @@
-// name: BSGraphics_DispatchIndexedEntry  // src: GUESS (confidence: low) (indexes a 0x30-stride array by a global-derived index, then tail-calls a renderer vtable slot 0x190)
+// name: BSGraphics::Renderer::ClearRenderTargetViewNone  // src: COMMUNITY (CrashLogger; the code agrees: clearRenderTargetView on current target with stored clear color)
 // sub_14100a4c0: indexed virtual dispatch on global object via vtable slot 0x190 (tail call)
 #include "array_element.h"
 #include "d3d11_slots.h"

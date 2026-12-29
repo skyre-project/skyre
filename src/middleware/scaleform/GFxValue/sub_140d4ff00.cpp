@@ -1,4 +1,4 @@
-// name: GFxMovieRoot::RemoveSticky  // src: GUESS (confidence: low) (takes a character off the array at +25C8; the same shape as RemoveTopmostLevelCharacter)
+// name: GFxMovieRoot::RemovePrePassCharacter  // src: COMMUNITY (CrashLogger; the code agrees: removes character from PreDisplayList)
 // Takes a character off the list at +25C8. The list gives its memory back when it gets empty.
 #include "gfx_array.h"
 #include "types/GFxMovieRoot.h"

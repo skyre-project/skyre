@@ -503,7 +503,7 @@ inline void setBit08(int bit) {
     g_BSGraphics_Renderer_Init_07b70_int |= bit;
 }
 }
-extern "C" void sub_14154c9a0(unsigned int slot, NiSourceTexture* tex, void* prop);
+extern "C" void BSLightingShader_SetupTexture(unsigned int slot, NiSourceTexture* tex, void* prop);  // 14154c9a0
 extern "C" void BSLightingShader_CacheTextureSlot4(void* tex, void* prop);  // 14154cbf0
 extern "C" void BSLightingShader_SetTextureSlot5(void* tex, void* prop, bool flag);  // 14154cc50
 extern "C" unsigned int sub_1415550b0(char* a);
@@ -638,8 +638,8 @@ __forceinline void WithPrevEye(unsigned long long* vcb /* src: GUESS (medium) */
 }
 extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 extern "C" __declspec(thread) char flag_tls9ec;
-extern "C" uint64_t BSLightingShader_FlushShaderLoads(BSLightingShader* a1);
-extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
+extern "C" uint64_t BSLightingShader_FlushShaderLoads(BSLightingShader* a1);  // 14154afb0
+extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 struct BSFogProperty;
 // Opaque_14154c010_dstSlot0: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14154c010_dstSlot0;
@@ -676,7 +676,7 @@ struct Struct_14154c010_record {
 };
 static_assert(sizeof(Struct_14154c010_record) == 0x90, "Struct_14154c010_record layout");
 }
-extern "C" BSFogProperty* BSShaderManager_GetFogProperty(void* a);
+extern "C" BSFogProperty* BSShaderManager_GetFogProperty(void* a);  // 1414ec040
 extern "C" unsigned char DAT_1420d6970;
 extern "C" float DAT_1420d694c;
 extern "C" char DAT_141b44ea0[];
@@ -1140,17 +1140,17 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
         break;
 
     case 2:
-        sub_14154c9a0(6, (NiSourceTexture*)((*(void**)&static_cast<BSLightingShaderMaterialGlowmap*>(material)->glowTexture)), material);
+        BSLightingShader_SetupTexture(6, (NiSourceTexture*)((*(void**)&static_cast<BSLightingShaderMaterialGlowmap*>(material)->glowTexture)), material);
         break;
 
     case 3:
-        sub_14154c9a0(3, (NiSourceTexture*)((*(void**)&static_cast<BSLightingShaderMaterialParallax*>(material)->heightTexture)), material);
+        BSLightingShader_SetupTexture(3, (NiSourceTexture*)((*(void**)&static_cast<BSLightingShaderMaterialParallax*>(material)->heightTexture)), material);
         break;
 
     case 4:
-        sub_14154c9a0(3, (NiSourceTexture*)((*(void**)&static_cast<BSLightingShaderMaterialFacegen*>(material)->tintTexture)), material);
-        sub_14154c9a0(4, (NiSourceTexture*)((*(void**)&static_cast<BSLightingShaderMaterialFacegen*>(material)->detailTexture)), material);
-        sub_14154c9a0(12, (NiSourceTexture*)((*(void**)&static_cast<BSLightingShaderMaterialFacegen*>(material)->subsurfaceTexture)), material);
+        BSLightingShader_SetupTexture(3, (NiSourceTexture*)((*(void**)&static_cast<BSLightingShaderMaterialFacegen*>(material)->tintTexture)), material);
+        BSLightingShader_SetupTexture(4, (NiSourceTexture*)((*(void**)&static_cast<BSLightingShaderMaterialFacegen*>(material)->detailTexture)), material);
+        BSLightingShader_SetupTexture(12, (NiSourceTexture*)((*(void**)&static_cast<BSLightingShaderMaterialFacegen*>(material)->subsurfaceTexture)), material);
         break;
 
     case 5:
@@ -1166,7 +1166,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
     } break;
 
     case 7:
-        sub_14154c9a0(3, (NiSourceTexture*)((*(void**)&static_cast<BSLightingShaderMaterialParallaxOcc*>(material)->heightTexture)), material);
+        BSLightingShader_SetupTexture(3, (NiSourceTexture*)((*(void**)&static_cast<BSLightingShaderMaterialParallaxOcc*>(material)->heightTexture)), material);
         {
             unsigned char* ps = (unsigned char*)(*(void**)&g_BSGraphics_SetPixelShader_pBSPixelShaderState);
             float secondComp = static_cast<BSLightingShaderMaterialParallaxOcc*>(material)->parallaxOccMaxPasses;
@@ -1251,7 +1251,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
 
         NiSourceTexture* noiseSource = (NiSourceTexture*)(*(void**)&static_cast<BSLightingShaderMaterialLandscape*>(material)->terrainNoiseTexture);
         if (noiseSource) {
-            sub_14154c9a0(15, noiseSource, material);
+            BSLightingShader_SetupTexture(15, noiseSource, material);
         }
 
         doTextures = false;
@@ -1323,7 +1323,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
         if ((this->currentRawTechnique & 0x3F000000) == 0x12000000) {
             NiSourceTexture* layerSource = (NiSourceTexture*)((Struct_141548820_material*)material)->unkB0;
             if (layerSource) {
-                sub_14154c9a0(15, layerSource, material);
+                BSLightingShader_SetupTexture(15, layerSource, material);
             }
             unsigned int dirty = (g_BSGraphics_Renderer_Init_07b70_int);
             if ((g_BSGraphics_Renderer_Init_07b70_int_19) != 3) {
@@ -1340,7 +1340,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
     } break;
 
     case 11:
-        sub_14154c9a0(8, (NiSourceTexture*)((*(void**)&static_cast<BSLightingShaderMaterialMultiLayerParallax*>(material)->layerTexture)), material);
+        BSLightingShader_SetupTexture(8, (NiSourceTexture*)((*(void**)&static_cast<BSLightingShaderMaterialMultiLayerParallax*>(material)->layerTexture)), material);
         {
             unsigned char* ps = (unsigned char*)(*(void**)&g_BSGraphics_SetPixelShader_pBSPixelShaderState);
             float* buf = (float*)psState->perMaterialData;
@@ -1444,7 +1444,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
         pbuf[cidx + 3] = ((Struct_141548820_material*)material)->unk88;
 
         if ((*(unsigned char*)&this->currentRawTechnique & 4) != 0) {
-            sub_14154c9a0(2, (NiSourceTexture*)(*(void**)&((Struct_141548820_material*)material)->unk68), material);
+            BSLightingShader_SetupTexture(2, (NiSourceTexture*)(*(void**)&((Struct_141548820_material*)material)->unk68), material);
             unsigned int smp = ((Struct_141548820_material*)material)->unk70;
             Struct_141548820_sub* sub = (Struct_141548820_sub*)*(char**)&((NiSourceTexture*)(((Struct_141548820_material*)material)->unk68))->rendererTexture;
             void* srv = sub ? sub->unk10 : nullptr;
@@ -1539,7 +1539,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
     if (doTextures) {
         int idx50 = ((Struct_141548820_material*)material)->unk50;
         if (idx50 == -1) {
-            sub_14154c9a0(0, (NiSourceTexture*)(((Struct_141548820_material*)material)->unk48), material);
+            BSLightingShader_SetupTexture(0, (NiSourceTexture*)(((Struct_141548820_material*)material)->unk48), material);
         } else {
             unsigned int smp = ((Struct_141548820_material*)material)->unk70;
             void* srv = g_BSBloodSplatterShader_SetupTechnique_data[(int64_t)idx50 * 6];

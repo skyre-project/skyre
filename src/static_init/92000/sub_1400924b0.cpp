@@ -1,4 +1,4 @@
-// name: RegisterStaticInitializer_29  // src: GUESS (confidence: low) (single call registering index 29 with a flag address and callbacks; compiler-generated static-init t)
+// name: CurePoison::Initialize  // src: COMMUNITY (CrashLogger; the code agrees: registers factory for effect archetype 29, cure poison)
 // sub_%(h)s (SkyrimSE.exe 1.7.104.0, %(size)s bytes): compiler-generated static-initializer thunk.
 // Registers entry #29: sub_1405d0880(&flag @ 0x143211422, 29, callback sub_1405c5490, ...).
 // Template family: thunks differ only in the address / index / callback arguments.

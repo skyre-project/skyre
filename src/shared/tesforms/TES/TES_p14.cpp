@@ -140,12 +140,12 @@ extern "C" void CreateRefHandle(unsigned int* out, TESObjectREFR* obj);  // 1401
 extern "C" void* sub_1401a4900(TES* self);
 extern "C" void TESObjectCELL_QueueReferences(void* obj, unsigned char flag);  // 1402bf910
 extern "C" BGSTerrainManager* TESWorldSpace_GetTerrainManager(TESWorldSpace* self);  // 14030db20
-extern "C" void sub_1402cb300(char* p1);
+extern "C" void TESObjectCELL_UpdateGrassFade(char* p1);  // 1402cb300
 extern "C" void sub_1402cb270(TESForm*);
 typedef unsigned int u32;
 typedef unsigned long long u64;
 extern "C" void sub_140291f50(void* p);
-extern "C" bool sub_1402c9600(long long o);  // 1402c9600
+extern "C" bool TESObjectCELL_IsReferenceListLocked(long long o);  // 1402c9600
 extern "C" void BSTextureDB_PurgeUnusedTextures(int v);  // 140fd6590
 extern "C" void ProcessLists_ProcessInitPackageLocationsQueue_7d7b0(void* p);  // 14077d7b0
 extern "C" void Actor_PruneInvalidHandles(void* p);  // 14077df10
@@ -702,7 +702,7 @@ void TES::ProcessGridEntries() {
                             if (cell) {
                                 // only entries of type 7 get the callback
                                 if (cell->cellState == 7)
-                                    sub_1402cb300((char*)cell);
+                                    TESObjectCELL_UpdateGrassFade((char*)cell);
                             }
                             gridSize = (uGridsToLoad_General);
                             ++gridY;
@@ -782,7 +782,7 @@ void TES::ReloadGridCells(Struct_1401a0450* unused, char full) {
             for (u32 idx = 0; idx < (u32)exteriorCount; ++idx) {  // src: GUESS (medium)
                 Struct_1401aadc0_ref* ref = (Struct_1401aadc0_ref*)((long long*)this->exteriorBuffer)[idx];  // src: GUESS (medium)
                 if (ref && !((u32)ref->unk10 & 0x200000)) {
-                    if (!sub_1402c9600((long long)ref)) {
+                    if (!TESObjectCELL_IsReferenceListLocked((long long)ref)) {
                         ((void (*)(void* mgr, long long o))TESDataHandler_UnloadCell_bbc80)(g_pTESDataHandler, ((long long*)this->exteriorBuffer)[idx]);
                         ((long long*)this->exteriorBuffer)[idx] = 0;
                     }
@@ -935,7 +935,7 @@ unsigned int TES::FreeInteriorBuffer(char checkInterior /* src: GUESS (low) */) 
         unsigned long long entry = *(unsigned long long*)((char*)this->interiorBuffer + byteOffset);  // src: GUESS (medium)
         if (entry) {
             unsigned long long interiorCellBits;  // src: GUESS (low)
-            if ((!checkInterior || (interiorCellBits = (unsigned long long)this->interiorCell) == 0 || entry != interiorCellBits) && !((bool (*)(char* a))sub_1402c9600)((char*)entry)) {
+            if ((!checkInterior || (interiorCellBits = (unsigned long long)this->interiorCell) == 0 || entry != interiorCellBits) && !((bool (*)(char* a))TESObjectCELL_IsReferenceListLocked)((char*)entry)) {
                 TESDataHandler_UnloadCell_bbc80((unsigned long long)g_pTESDataHandler,
                                                 (TESObjectCELL*)*(long long*)((char*)this->interiorBuffer + byteOffset), 0, 0);
                 ++releasedCount;
@@ -965,7 +965,7 @@ unsigned long long TES::FreeExteriorBuffer(unsigned char flag /* src: GUESS (med
             if (e != nullptr) {
                 unsigned char ty = e->cellState;  // src: GUESS (medium) -- type byte
                 if ((flag == 0 || ty < 6 || ty > 7) && ((e->formFlags >> 0x15) & 1) == 0) {
-                    if (((char (*)(void* obj))sub_1402c9600)(e) == 0) {
+                    if (((char (*)(void* obj))TESObjectCELL_IsReferenceListLocked)(e) == 0) {
                         bool skip = false;  // src: GUESS (medium) -- set when matchValue mismatches
                         if (matchValue != 0) {
                             unsigned long long v = 0;  // src: GUESS (low) -- record value at +0x128

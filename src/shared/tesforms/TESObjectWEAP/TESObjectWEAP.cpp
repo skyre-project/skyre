@@ -1412,9 +1412,9 @@ void* TESObjectWEAP::GetEmbeddedNodeIfValid() {
     return &this->embeddedNode;
 }
 
-// sub_140421960  name: TESObjectWEAP::CalculateSmithingImprovementValue  // src: GUESS (confidence: low) (power curve over a clamped base, scaled by a value span; sole caller is ImproveSelectedItem)
+// sub_140421960  name: TESForm::GetTemperedFormSkillAdvanceAmount  // src: COMMUNITY (CrashLogger; the code agrees: skill advance from tempered form value using fTemperingSkillUse settings)
 // Computes a scaled power curve: max(1, sub_1401f3560(a1))^DAT_1420aab20 * DAT_1420aab08 + DAT_1420aab38, times (a2 - a3) * DAT_1420aaaf0.
-float TESObjectWEAP::CalculateSmithingImprovementValue(float valueHi /* src: GUESS (low) */, float valueLo /* src: GUESS (low) */) {
+float TESObjectWEAP::GetTemperedFormSkillAdvanceAmount_21960(float valueHi /* src: GUESS (low) */, float valueLo /* src: GUESS (low) */) {
     SKD_FN(140421960);
     int base = TESValueForm::GetFormValue(this);  // src: GUESS (medium)
     if (base < 1)

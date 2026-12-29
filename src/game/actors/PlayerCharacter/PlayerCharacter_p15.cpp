@@ -316,7 +316,7 @@ extern "C" TES* DAT_1432303b8;
 extern "C" float DAT_141b5bdb0;
 extern "C" float DAT_1420b76d8;
 extern "C" float DAT_1420b76f0;
-extern "C" void sub_14041cbb0(Sun* self, void* out);
+extern "C" void Sun_GetSunPositionData(Sun* self, void* out);  // 14041cbb0
 extern "C" float Actor_GetAngleX(void* a);  // 140692ea0
 extern "C" float Actor_GetAimHeading(Actor* self);  // 1406add10
 extern "C" void NiMatrix3_FromEulerAnglesZXY(void* out, float ax2, float ax3, float ax4);  // 140edf900
@@ -393,9 +393,9 @@ unsigned char PlayerCharacter::SetBit7ReturnPrevious(unsigned char bit /* src: G
     return old;
 }
 
-// sub_14074c500  name: PlayerCharacter::fk03_MarkPendingAndIncrementCounter  // src: GUESS (confidence: low) (sets byte flag at +0xB10, increments counter at +0x968; no callee names or class context)
+// sub_14074c500  name: PlayerCharacter::SetIsAMurderer  // src: COMMUNITY (CrashLogger; the code agrees: called on player murder; sets flag and increments counter)
 // sub_14074c500: sets flag at +0xB10 and increments counter at +0x968
-void PlayerCharacter::fk03_MarkPendingAndIncrementCounter() {
+void PlayerCharacter::SetIsAMurderer_4c500() {
     SKD_FN(14074c500);
     Struct_14074c500_self* self = (Struct_14074c500_self*)this;
     self->unkB10 = 1;
@@ -471,9 +471,9 @@ void PlayerCharacter::fk03_IncrementCounterInitSentinel() {
         this->pickPocketWarningTimer = fWarningTimer;
 }
 
-// sub_1407559b0  name: PlayerCharacter::IsTimerExpired  // src: GUESS (confidence: low) (compares float at self+0x6E8 against a global, returns bool; timer-like shape, owner class unknown)
+// sub_1407559b0  name: PlayerCharacter::QWarnToLeave  // src: COMMUNITY (CrashLogger; the code agrees: tests warnToLeaveTimeStamp against AI timer)
 // Checks if the float at +0x6E8 minus DAT_14324430c is <= 0.0f.
-bool PlayerCharacter::IsTimerExpired() {
+bool PlayerCharacter::QWarnToLeave_559b0() {
     SKD_FN(1407559b0);  // src: GUESS (confidence: low) (read off the code: this -> PlayerCharacter)
     return (this->warnToLeaveTimeStamp.timeStamp - AITimer_fTimer) <= 0.0f;
 }
@@ -749,7 +749,7 @@ char PlayerCharacter::UpdateSunGlare(float deltaTime /* src: GUESS (medium) */) 
         dir.x = 0.0f;
         dir.y = 0.0f;
         dir.z = 0.0f;
-        sub_14041cbb0(skyNode, &dir);
+        Sun_GetSunPositionData(skyNode, &dir);
         dirLength = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(
             (dir.y * dir.y + dir.x * dir.x) + dir.z * dir.z)));
         if (dirLength <= kFloat_1em6_copy2) {

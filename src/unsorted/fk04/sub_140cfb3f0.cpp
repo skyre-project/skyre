@@ -1,4 +1,4 @@
-// name: BSInputEventQueue_Enqueue  // src: GUESS (confidence: low) (appends a value into a fixed 5-node pool, linked via head/tail; called from keyboard Poll)
+// name: BSInputEventQueue::EnqueueCharEvent  // src: COMMUNITY (CrashLogger; the code agrees: appends character code into input event queue pool)
 // Appends a pooled node (capacity 5 at +0x208) to the linked list at +0x558/+0x560.
 #include <stdint.h>
 #include <intrin.h>

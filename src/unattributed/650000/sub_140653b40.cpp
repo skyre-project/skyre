@@ -106,7 +106,7 @@ extern "C" char DAT_1432311a0[];
 extern "C" void* ObstacleManager_ctor(void*);  // 1404c8c60
 extern "C" void* DAT_1432113e8;
 extern "C" char DAT_143231690[];
-extern "C" void* sub_140a66920(void*);
+extern "C" void* SkyrimSpeechRecognition_ctor(void*);  // 140a66920
 extern "C" void Actor_MessageMapInitSDM(void);  // 1406a7f00
 extern "C" Struct_140650a90* sub_1404d45c0(void);
 extern "C" void sub_1411f2e50(void* p);
@@ -215,7 +215,7 @@ extern "C" char sub_140653b40(void) {
     }
     {
         TagScope tag(0x4A);
-        if (!g_MainInitializeAfterDataLoad_ptr) g_MainInitializeAfterDataLoad_ptr = sub_140a66920(g_SkyrimSpeechRecognition);
+        if (!g_MainInitializeAfterDataLoad_ptr) g_MainInitializeAfterDataLoad_ptr = SkyrimSpeechRecognition_ctor(g_SkyrimSpeechRecognition);
         tag.set(0x46);
         g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->kinectMenu, 1, 0);
     }

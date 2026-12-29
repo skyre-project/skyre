@@ -125,7 +125,7 @@ typedef unsigned long long u64;
 extern "C" void sub_14099fae0();
 extern "C" void TESWorldSpace_ReleaseLowResMaxHeightData(void*);  // 140312140
 extern "C" int TES_FreeExteriorBuffer(TES* self, bool b, void* cell);  // 1401ab800
-extern "C" bool sub_1402c9600(void* o);  // 1402c9600
+extern "C" bool TESObjectCELL_IsReferenceListLocked(void* o);  // 1402c9600
 extern "C" void BSTextureDB_PurgeUnusedTextures(int v);  // 140fd6590
 extern "C" void sub_140291f50(void* p);
 extern "C" long long TESWorldSpace_GetPortalGraph(void* cell);  // 14030f610
@@ -543,7 +543,7 @@ void TES::SetWorldSpace(TESWorldSpace* cell /* src: GUESS (medium) */, char rese
                     void* bufferedRef = *(void**)(slotOff + (char*)this->interiorBuffer);  // src: GUESS (medium) (buffered cell entry)
                     if (bufferedRef) {
                         TESObjectCELL* interiorCur = this->interiorCell;  // src: GUESS (medium) (current interior cell)
-                        if ((!interiorCur || bufferedRef != interiorCur) && !sub_1402c9600(bufferedRef)) {
+                        if ((!interiorCur || bufferedRef != interiorCur) && !TESObjectCELL_IsReferenceListLocked(bufferedRef)) {
                             ((void (*)(void* mgr, void* o))TESDataHandler_UnloadCell_bbc80)(((char*)g_pTESDataHandler), *(void**)(slotOff + (char*)this->interiorBuffer));
                             ++purgedCount;
                             *(void**)(slotOff + (char*)this->interiorBuffer) = nullptr;

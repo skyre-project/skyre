@@ -782,9 +782,9 @@ void* Actor::UpdateModelScale() {
     return holder;  // src: GUESS (low)
 }
 
-// sub_1406a7dd0  name: Actor::RefreshCachedBoundParams  // src: GUESS (confidence: low) (calls bound/radius getters, writes a float into currentProcess+0x50 data with dirty flags, then tail)
+// sub_1406a7dd0  name: Actor::PrecacheData  // src: COMMUNITY (CrashLogger; the code agrees: recomputes all cached actor radius, speed and owner values)
 // sub_1406a7dd0: refresh cached float params via vtable dispatch and tail-call vfunc +0x698
-void* Actor::RefreshCachedBoundParams() {
+void* Actor::PrecacheData_a7dd0() {
     SKD_FN(1406a7dd0);
     float eyeHeight;  // src: GUESS (low)  (returned by sub_1406a7bd0 = UpdateCachedEyeHeight)
     AIProcess* process;  // src: GUESS (medium)
@@ -1037,9 +1037,9 @@ void Actor::SendPlacementRequest(unsigned int* formId /* src: GUESS (low) */, fl
     }
 }
 
-// sub_1406a9dd0  name: Actor::ResetMovementController  // src: GUESS (confidence: low) (NiPointer-guarded call on movementController +0x150 passing null second arg, suggesting a reset or c)
+// sub_1406a9dd0  name: Actor::ClearKeepOffsetFromActor  // src: COMMUNITY (CrashLogger; the code agrees: clears keep-offset flag that the KeepOffset path sets)
 // sub_1406a9dd0: NiPointer-guarded call to sub_1407983e0 on member at +0x150
-void Actor::ResetMovementController() {
+void Actor::ClearKeepOffsetFromActor_a9dd0() {
     SKD_FN(1406a9dd0);
     // movementController is a smart pointer; take a counted reference through RefObj
     PtrGuard g(reinterpret_cast<RefObj*>(this->movementController));

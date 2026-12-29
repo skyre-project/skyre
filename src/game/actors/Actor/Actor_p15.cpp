@@ -1885,9 +1885,9 @@ long long Actor::CheckSummonedActor(char flag) {
     return visitor.result;
 }
 
-// sub_1406d9500  name: Actor::GetLevelScaledValue  // src: GUESS (confidence: low) (reads currentProcess, returns fallback if null or flagged; otherwise combines Actor::GetLevel with a)
+// sub_1406d9500  name: Actor::GetSoul  // src: COMMUNITY (CrashLogger; the code agrees: returns soul level from level, zero if soul trapped)
 // sub_1406d9500: check a1->[0xF8] and sub_140728580 flag; else chain acad0/797a0/221e0 into 28ef80.
-int Actor::GetLevelScaledValue() {
+int Actor::GetSoul() {
     SKD_FN(1406d9500);
     // No current process, or the process check passes: return the fallback result.
     if (!this->currentProcess || AIProcess_GetSoulTrapped((char*)this->currentProcess))

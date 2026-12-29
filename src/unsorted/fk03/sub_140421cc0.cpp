@@ -1,4 +1,4 @@
-// name: GetDamageTypeMultiplier  // src: GUESS (confidence: low) (returns table float for type 0x18 else 1.0, called from Actor::DoDamage)
+// name: GetDifficultyMultiplier  // src: COMMUNITY (CrashLogger; the code agrees: returns damage multiplier indexed by difficulty and player flag)
 // sub_140421cc0: lookup float at +0x8 from table 0x1420aa6c8 or 0x1420aa6f8 when type == 0x18
 #include <stdint.h>
 #include "global_names.h"  // global names

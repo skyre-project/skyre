@@ -15,7 +15,7 @@ extern "C" {
 unsigned short XAPOBaseWaveHlpNameSpace_TagFromWaveFormat(const void*);
 int sub_1400016e4(const void*);  // retail passes rcx = wfx (2026-11-12)
 int XAPOBaseWaveHlpNameSpace_IsValidAdpcmWaveFormat(const void*);
-int sub_140001684(const void*);
+int XAPOBaseWaveHlpNameSpace_IsValidFloatWaveFormat(const void*);
 int XAPOBaseWaveHlpNameSpace_IsValidXWMAWaveFormat(const void*);
 extern "C" int XAPOBaseWaveHlpNameSpace_IsValidXmaWaveFormat(const void*);  // 140001508
 int Xma2FormatIsValid(const void*);
@@ -34,7 +34,7 @@ extern "C" int sub_140002a78(const Struct_140002a78_wfx* pFormat /* name src: FO
     } else {
         int r;
         if (tag == 2) r = XAPOBaseWaveHlpNameSpace_IsValidAdpcmWaveFormat(pFormat);
-        else if (tag == 3) r = sub_140001684(pFormat);
+        else if (tag == 3) r = XAPOBaseWaveHlpNameSpace_IsValidFloatWaveFormat(pFormat);
         else {
             if (tag < 0x161) goto done;
             if (tag < 0x163) r = XAPOBaseWaveHlpNameSpace_IsValidXWMAWaveFormat(pFormat);

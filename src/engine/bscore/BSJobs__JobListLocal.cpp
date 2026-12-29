@@ -68,8 +68,8 @@ namespace {
 extern "C" char vtbl_1417e16e8[];
 extern "C" char DAT_143301880[];
 extern "C" char DAT_143301884[];
-extern "C" void EmptyFunction_bdea0();
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* sizePtr, void* functor, unsigned int capacity, unsigned int elemSize);
+extern "C" void EmptyFunction_bdea0();  // 140ebdea0
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* sizePtr, void* functor, unsigned int capacity, unsigned int elemSize);  // 140ce0a20
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 // module TLS +0x768
 namespace {
@@ -102,14 +102,14 @@ namespace {
 }
 extern "C" char vtbl_1417e1408[];
 extern "C" unsigned DAT_14330188c;
-extern "C" char* BSTArrayHeapAllocator_ctor(void*);
-extern "C" char* BSTArrayBase_ctor(void*);
-extern "C" void BSTArrayHeapAllocator_dtor(void*);
-extern "C" void BSTArrayBase_dtor_e0ca0(void*);
-extern "C" char BSTArrayBase_InitialReserve(void* sizePtr, void* functor, unsigned int n, unsigned int elem);
-extern "C" void* BSFixedString_ctor_b1040(void* self, void* src);
-extern "C" void BSFixedString_Release(void* self);
-extern "C" void BSJobs_JobListLocal_Reset(void* self);
+extern "C" char* BSTArrayHeapAllocator_ctor(void*);  // 140ce0cb0
+extern "C" char* BSTArrayBase_ctor(void*);  // 140ce0970
+extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
+extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
+extern "C" char BSTArrayBase_InitialReserve(void* sizePtr, void* functor, unsigned int n, unsigned int elem);  // 140ce09f0
+extern "C" void* BSFixedString_ctor_b1040(void* self, void* src);  // 140eb1040
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
+extern "C" void BSJobs_JobListLocal_Reset(void* self);  // 140ebe4f0
 // 140ebe4f0
 namespace {
 struct Functor_140ebcdc0 {
@@ -128,7 +128,7 @@ struct ArrSize {
     __forceinline ~ArrSize() { BSTArrayBase_dtor_e0ca0(this); }
 };
 }
-extern "C" void BSTArray_Assign_bcb40(void*, void*);
+extern "C" void BSTArray_Assign_bcb40(void*, void*);  // 140ebcb40
 namespace {
 // Struct_140ebbe30_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ebbe30_self_h {
@@ -159,8 +159,8 @@ struct Struct_140ebbe30_marker {
 };
 static_assert(sizeof(Struct_140ebbe30_marker) == 0x10, "Struct_140ebbe30_marker layout");
 }
-extern "C" void BSResource_WorkerGroup_Run(void* self);
-extern "C" unsigned int BSJobs_JobListLocal_RunJobsInternal(void* self, unsigned int a, void* rec, unsigned char b);
+extern "C" void BSResource_WorkerGroup_Run(void* self);  // 140ebdeb0
+extern "C" unsigned int BSJobs_JobListLocal_RunJobsInternal(void* self, unsigned int a, void* rec, unsigned char b);  // 140ebc170
 // module TLS +0x768
 namespace {
 struct Functor_140ebbe30 {
@@ -183,7 +183,7 @@ struct Rec {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" __declspec(dllimport) int __stdcall SwitchToThread(void);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void*, unsigned long, int);
-extern "C" unsigned int sub_140ebb760(unsigned int);
+extern "C" unsigned int BSJobs_GetThreadIndexForId(unsigned int);  // 140ebb760
 extern "C" char DAT_1433018d0[];
 extern "C" char DAT_1420ceab0;
 
@@ -520,7 +520,7 @@ void BSJobs__JobListLocal::Wait() {
     Struct_140ebc070* self = (Struct_140ebc070*)this;
     if (self->unk10 != 0) {
         if ((self->unkD0 & 2) != 0 || self->unk28 == 0) return;
-        unsigned int tid = sub_140ebb760(GetCurrentThreadId());  // src: GUESS (medium) thread index from TLS id
+        unsigned int tid = BSJobs_GetThreadIndexForId(GetCurrentThreadId());  // src: GUESS (medium) thread index from TLS id
         BSJobs__JobThread* slot;  // src: GUESS (medium) per-thread worker slot, null when index out of range
         if (tid >= g_InitJobThreads_int)
             slot = 0;

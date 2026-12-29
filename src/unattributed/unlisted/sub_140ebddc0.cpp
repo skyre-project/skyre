@@ -1,4 +1,4 @@
-// name: BSResourceRingQueue::AdvanceConsumerCursor  // src: GUESS (confidence: low) (ring of 0x20 slots, consumer cursor at +0x2000 advanced by lock-cmpxchg past empty slots)
+// name: BSJobs::JobThread::TryAdvanceRingCursor  // src: COMMUNITY (CrashLogger; the code agrees: advances ring consumer cursor past empty slots)
 // sub_140ebddc0 -- BSResource ring queue: advance the consumer cursor (u64 at +0x2000) past empty slots.
 // Ring of 256 slots of 0x20 bytes, slot byte-count field at +0x1c (zero = empty); producer cursor at +0x2008.
 // The cursor is advanced by lock-cmpxchg (other consumers may race); the low byte is the slot index.

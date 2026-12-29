@@ -121,7 +121,7 @@ extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140
 extern "C" void GASValue_dtor(void* a);  // 140d0be30
 extern "C" long long* GASValue_ToFunction(char* src, long long* dst, void* a3);  // 140d0df40
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(void* self);  // 140cf6c80
-extern "C" bool sub_140d2b700(Struct_140d2b700* a1);
+extern "C" bool GASEnvironment_IsVerboseAction(Struct_140d2b700* a1);
 extern "C" GFxCharacterHandle* GFxASCharacter_CreateCharacterHandle(GFxASCharacter* p);  // 140d31c90
 extern "C" void GFxLogBase_LogAction(long long a1, const char* fmt, ...);  // 140d2b810
 extern "C" void GASPagedStack_GASValue_32_PushPage(long long* p);  // 140cf6b80
@@ -245,7 +245,7 @@ extern "C" unsigned int sub_140d32800(GFxASCharacter* self, Struct_140d32800_a2*
                 if (ok) {
                     ++index;
                     int keyboardIndex = 1;
-                    if (sub_140d2b700(object)) {
+                    if (GASEnvironment_IsVerboseAction(object)) {
                         Struct_140d32800_o* o = (Struct_140d32800_o*)self->pNameHandle;
                         if (!o) o = (Struct_140d32800_o*)GFxASCharacter_CreateCharacterHandle(self);
                         long long x = *(long long*)o->unk18;
@@ -281,7 +281,7 @@ extern "C" unsigned int sub_140d32800(GFxASCharacter* self, Struct_140d32800_a2*
                         if ((unsigned long long)object->unk10 < (unsigned long long)object->unk18) GASPagedStack_GASValue_32_PopPage(&object->unk10);
                         --remaining;
                     } while (remaining);
-                    if (sub_140d2b700(object)) {
+                    if (GASEnvironment_IsVerboseAction(object)) {
                         Struct_140d32800_o* o = (Struct_140d32800_o*)self->pNameHandle;
                         if (!o) o = (Struct_140d32800_o*)GFxASCharacter_CreateCharacterHandle(self);
                         long long x = *(long long*)o->unk18;
@@ -293,7 +293,7 @@ extern "C" unsigned int sub_140d32800(GFxASCharacter* self, Struct_140d32800_a2*
                 }
             } else if (!c) {
                 ++index;
-                if (sub_140d2b700(object)) {
+                if (GASEnvironment_IsVerboseAction(object)) {
                     Struct_140d32800_o* o = (Struct_140d32800_o*)self->pNameHandle;
                     if (!o) o = (Struct_140d32800_o*)GFxASCharacter_CreateCharacterHandle(self);
                     long long x = *(long long*)o->unk18;
@@ -306,7 +306,7 @@ extern "C" unsigned int sub_140d32800(GFxASCharacter* self, Struct_140d32800_a2*
                                  (int)(((long long)object->unk10 - (long long)object->unk18) >> 5) +
                                      (int)((object->unk38 << 5) - 0x1f),
                                  0);
-                if (sub_140d2b700(object)) {
+                if (GASEnvironment_IsVerboseAction(object)) {
                     Struct_140d32800_o* o = (Struct_140d32800_o*)self->pNameHandle;
                     if (!o) o = (Struct_140d32800_o*)GFxASCharacter_CreateCharacterHandle(self);
                     long long x = *(long long*)o->unk18;

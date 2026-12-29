@@ -36,17 +36,17 @@ struct NiCamera;
 struct NiNode;
 struct NiUpdateData;
 struct Node;
-extern "C" long long NiPointer_Release_b29d0(void* a1);
-extern "C" char* NiPointer_InitNull(void* a);
+extern "C" long long NiPointer_Release_b29d0(void* a1);  // 1401b29d0
+extern "C" char* NiPointer_InitNull(void* a);  // 14024da60
 extern "C" void* sub_14024db10();
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);
-extern "C" NiNode* NiNode_Ctor(NiNode* self, unsigned short n);
-extern "C" NiCamera* NiCamera_ctor(void* self);
-extern "C" void NiCamera_SetViewFrustum(void* self, void* frustum);
-extern "C" char NiCamera_LookAtWorldPoint(NiCamera* a1, void* a2, void* a3);
-extern "C" char* NiFrustum_ctor_f89d0(void* a, void* b);
-extern "C" int BSTextureDB_Request(const char* name, void* out, bool p3, char p4, unsigned int p5, unsigned int p6, unsigned char p7);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140ee0930
+extern "C" NiNode* NiNode_Ctor(NiNode* self, unsigned short n);  // 140ee1940
+extern "C" NiCamera* NiCamera_ctor(void* self);  // 140eef9a0
+extern "C" void NiCamera_SetViewFrustum(void* self, void* frustum);  // 140eefae0
+extern "C" char NiCamera_LookAtWorldPoint(NiCamera* a1, void* a2, void* a3);  // 140eefcd0
+extern "C" char* NiFrustum_ctor_f89d0(void* a, void* b);  // 140ef89d0
+extern "C" int BSTextureDB_Request(const char* name, void* out, bool p3, char p4, unsigned int p5, unsigned int p6, unsigned char p7);  // 140fd3840
 extern "C" void* DAT_1431a5000;
 extern "C" unsigned char DAT_142079f70;
 extern "C" int DAT_1433363c4;
@@ -224,8 +224,8 @@ extern "C" float DAT_1420a6db8;
 extern "C" float DAT_143435c14;
 extern "C" float DAT_1420d6d98;
 extern "C" float DAT_1420d6d9c;
-extern "C" long long BSTextureDB_GetTextureFromHandle(void* texture, void* handle);
-extern "C" unsigned long sub_140eec430(void* object);
+extern "C" long long BSTextureDB_GetTextureFromHandle(void* texture, void* handle);  // 140fd66f0
+extern "C" unsigned long QueueNiRefObjectForDeferredRelease(void* object);  // 140eec430
 // hands an object to a table of references
 static __forceinline void LoadTextures() {
     SplatterTextures* textures = ((SplatterTextures * (*)()) sub_14024db10)();
@@ -241,7 +241,7 @@ static __forceinline void RemoveSplat(ScreenSplatter* self, unsigned index) {
     if (splat)
         _InterlockedIncrement((volatile long*)&splat->_refCount);
     (*(const NiNode_vtbl**)self->root)->DetachChildAt2(self->root, index);
-    sub_140eec430(&splat);
+    QueueNiRefObjectForDeferredRelease(&splat);
     if (splat)
         refs::Release(splat);
 }
@@ -287,13 +287,13 @@ struct Struct_14024cdd0_uv2Slot {
 };
 static_assert(sizeof(Struct_14024cdd0_uv2Slot) == 0x20, "Struct_14024cdd0_uv2Slot layout");
 }
-extern "C" void* GetSharedRandomGenerator();
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);
+extern "C" void* GetSharedRandomGenerator();  // 1401ea850
+extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
 extern "C" void* sub_140efb480(void** self, unsigned n, int a3);
-extern "C" void* NiGeometryData_AllocateTextures(void** self, unsigned n, int a3);
-extern "C" void NiAlignedFree_fb660(void** p);
-extern "C" void NiAlignedFree_fb780(void** p);
-extern "C" BSBloodSplatterShaderProperty* BSBloodSplatterShaderProperty_ctor(long long* p);
+extern "C" void* NiGeometryData_AllocateTextures(void** self, unsigned n, int a3);  // 140efb5f0
+extern "C" void NiAlignedFree_fb660(void** p);  // 140efb660
+extern "C" void NiAlignedFree_fb780(void** p);  // 140efb780
+extern "C" BSBloodSplatterShaderProperty* BSBloodSplatterShaderProperty_ctor(long long* p);  // 14152d790
 extern "C" float DAT_1417f7cf0;
 extern "C" float DAT_1417ff7c4;
 extern "C" float DAT_141b5be14;

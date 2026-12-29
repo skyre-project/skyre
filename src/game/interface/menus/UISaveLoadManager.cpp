@@ -160,7 +160,7 @@ struct BSString {
 
 }
 
-// sub_14098ee80  name: UISaveLoadManager::Shutdown  // src: FO4_PDB (?Shutdown@UISaveLoadManager@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: low: score 6.8, 2.0 above the next one)
+// sub_14098ee80  name: UISaveLoadManager::UISaveLoadManager  // src: COMMUNITY (CrashLogger; the code agrees: sets vtables, initializes members, registers sink: a constructor)
 // sub_14098ee80: object constructor; sets vtables, zeroes fields, calls sub-inits, returns this.
 UISaveLoadManager* UISaveLoadManager::Shutdown() {
     SKD_FN(14098ee80);

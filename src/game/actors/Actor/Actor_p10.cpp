@@ -544,7 +544,7 @@ extern "C" unsigned short TESActorBaseData_func(char* a);  // 1401dd3b0
 extern "C" unsigned char TESAIForm_GetConfidence(char* a);  // 1401dead0
 extern "C" float crt_powf(float x, float y);  // 1415a98ca
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj_1406885e0* obj, ...);  // 14038cff0
-extern "C" float sub_140421cc0(unsigned, unsigned, bool);
+extern "C" float GetDifficultyMultiplier(unsigned, unsigned, bool);  // 140421cc0
 // Opaque_14068a6c0_weightChanges: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14068a6c0_weightChanges;
 namespace {
@@ -1670,9 +1670,9 @@ bool Actor::CanUseOrCheckState() {
     return false;
 }
 
-// sub_140687ba0  name: Actor::UpdateLifeStateForStop  // src: GUESS (confidence: low) (forceStop branch sets life state 9 and calls StopMoving; else branch resets to state 0 on a flag mat)
+// sub_140687ba0  name: Actor::SetDontMove  // src: COMMUNITY (CrashLogger; the code agrees: script flag sets life state 9 and stops moving)
 // sub_140687ba0: if a2 set {sub_140693200(a1,9); sub_1406a6050(a1,DAT_141b5be28)}, else if flags@+0xC8 match 0x1200000 -> sub_140693200(a1,0)
-void Actor::UpdateLifeStateForStop(char forceStop /* src: GUESS (low) */) {
+void Actor::SetDontMove_87ba0(char forceStop /* src: GUESS (low) */) {
     SKD_FN(140687ba0);
     if (forceStop) {
         this->SetLifeState(9);
@@ -1792,7 +1792,7 @@ bool Actor::CalculateIntimidateSuccess() {
 // sub_1406892f0 -- scale a value by a cached factor; passthrough when |p3|>eps and factor>=1.
 float Actor::DifficultyLevelAdjustHealthModifier(float value /* src: GUESS (medium) */, float delta /* src: GUESS (medium) */) {
     SKD_FN(1406892f0);
-    float scale = sub_140421cc0((((PlayerCharacter*)g_pPlayer)->difficulty), 0x18, ((void*)this) == ((void*)TESObjectREFR_pPlayerRefr));  // src: GUESS (medium)
+    float scale = GetDifficultyMultiplier((((PlayerCharacter*)g_pPlayer)->difficulty), 0x18, ((void*)this) == ((void*)TESObjectREFR_pPlayerRefr));  // src: GUESS (medium)
     if ((delta < 0 ? -delta : delta) > 0.0001f && scale >= 1.0f) return value;
     return scale * value;
 }

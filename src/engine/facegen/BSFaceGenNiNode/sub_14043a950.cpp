@@ -1,4 +1,4 @@
-// name: BSFaceGenNiNode::IsHandleTargetValid  // src: GUESS (confidence: low) (resolves handle via GetSmartPointer, checks flags 0x7 on object, returns negated bit of virtual targ)
+// name: IsFaceGenVisible  // src: COMMUNITY (CrashLogger; the code agrees: true when actor's face node is not hidden)
 // Reconstructed: query handle for object with flag bits 7 and vcall +0x308; returns !(obj->+0xF4 & 1); releases ref.
 #include "types/NiRefObject.h"
 #include "types/BSFaceGenNiNode.h"

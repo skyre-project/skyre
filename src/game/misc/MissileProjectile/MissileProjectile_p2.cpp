@@ -546,7 +546,7 @@ extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" char* NiObject_Clone_dc920(NiAVObject* obj, void* cloning);  // 140edc920
 extern "C" char Actor_RemoveDismemberedLimb(Actor* actor, unsigned slot);  // 140698fd0
-extern "C" char sub_14021cd70(NiNode* o);
+extern "C" char NiAVObject_HasSkinInstanceRecursive(NiNode* o);  // 14021cd70
 extern "C" void BipedAnim_AttachToSkeleton(char* self, char* geom, char* skinner, bool checkNames);  // 14021c210
 extern "C" char* TESObjectCELL_GetbhkWorld(void* cell);  // 1402be9b0
 extern "C" bool NiMatrix3_Inverse(const float* m, float* inv);  // 1407f5390
@@ -1001,7 +1001,7 @@ void MissileProjectile::ProcessImpale() {
             if (cn) {
                 for (unsigned i = 0; i < cn->children.freeIdx; ++i) {
                     NiNode* ch = (NiNode*)(((char**)cn->children.data)[i]);
-                    if (ch && sub_14021cd70(ch))
+                    if (ch && NiAVObject_HasSkinInstanceRecursive(ch))
                         BipedAnim_AttachToSkeleton((char*)cn, (char*)ch, (char*)cn, false);
                 }
             }

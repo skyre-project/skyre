@@ -3,11 +3,11 @@
 #include "types/BSMusicManager.h"
 #include "global_names.h"  // global names
 extern "C" BSMusicManager* DAT_1431a57a0;
-extern "C" void sub_1405e8a50(void);
+extern "C" void fUnkSoundUpdate(void);  // 1405e8a50
 extern "C" int sub_14055a0d0(void);
 
 extern "C" int sub_140659e20(void) {
     g_pBSMusicManager->Update();
-    sub_1405e8a50();
+    fUnkSoundUpdate();
     return sub_14055a0d0();
 }

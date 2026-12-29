@@ -121,7 +121,7 @@ struct NiObject : public NiRefObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int SetGeometryStateRecursive(const unsigned char* enable /* src: GUESS (low) */); // sub_1401eec60
     SKD_METHOD unsigned long long TraverseScenegraphAVObjects(unsigned long long ctx /* src: GUESS (low) */); // sub_140201d80
-    SKD_METHOD char HasCollisionObjectRecursive();      // sub_14021cd70
+    SKD_METHOD char HasSkinInstanceRecursive_1cd70();      // sub_14021cd70
     SKD_METHOD int TraverseScenegraphObjects(int (*visitor /* src: GUESS (medium) */)(void*)); // sub_1402268a0
     SKD_METHOD unsigned int TraverseScenegraphObjects_14025bfe0(unsigned int (*callback)(void*) /* src: GUESS (medium) */); // sub_14025bfe0
     SKD_METHOD int sub_1402d04f0(uintptr_t** ctx /* src: GUESS (medium) */); // sub_1402d04f0

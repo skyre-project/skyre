@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_1402c31f0_lock) == 0x8, "Struct_1402c31f0_lock layou
 struct Opaque_1402c1720_capturePtr;
 extern "C" char* ExtraDataList_GetCellHfCollision(void*);  // 14016f330
 extern "C" void bhkWorldObject_SetAVObject(void*, char*, int);  // 141047f70
-extern "C" void sub_140eec430(void*);
+extern "C" void QueueNiRefObjectForDeferredRelease(void*);  // 140eec430
 namespace {
 struct Ref {
     char* p;
@@ -151,16 +151,16 @@ extern "C" char DAT_14332e210[];
 extern "C" CellGrassArray* ExtraDataList_GetGrassHandleArray(void* a, unsigned int b);  // 140173540
 extern "C" void BSTArray_float_AppendCopies(void* arr, float* val, unsigned int count);  // 1402d3e00
 
-// sub_1402be380  name: TESObjectCELL::ProcessAttachedObjects  // src: GUESS (confidence: low) (called from PostLoadInit and Detach; loops over holder's child array, then ref-holds holder for a fo)
+// sub_1402be380  name: TESObjectCELL::UnloadCellMopp  // src: COMMUNITY (CrashLogger; the code agrees: detaches cell mopp rigid bodies and removes it; called on unload)
 // sub_1402be380 -- fetch object via sub_14016f330(this+0x48), call sub_141047f70 on each child entry (u16 count @+0xea, array @+0xe0), then pass a ref-held pointer to sub_140eec430.
-void TESObjectCELL::ProcessAttachedObjects() {
+void TESObjectCELL::UnloadCellMopp_be380() {
     SKD_FN(1402be380);
     CellMopp* holder = (CellMopp*)ExtraDataList_GetCellHfCollision(&this->extraList);  // src: GUESS (low)
     if (holder) {
         for (unsigned i = 0; i < holder->rigidBodySlotCount; i++)
             bhkWorldObject_SetAVObject(((void**)holder->rigidBodyEntries)[i], 0, 0);
         Ref r((char*)holder);
-        sub_140eec430(&r.p);
+        QueueNiRefObjectForDeferredRelease(&r.p);
     }
 }
 
@@ -384,12 +384,12 @@ unsigned long long TESObjectCELL::GetVisibilityData() {
     return *(unsigned long long*)&((TESObjectLAND*)(*(TESObjectLAND**)&this->cellData))->formFlags;
 }
 
-// sub_1402cb300  name: UpdateGrassFadeWeightsFloat  // src: GUESS (confidence: low) (spin-locked walk over owned indices; float weights clamped and stored; calls GrowFadeAlphas on the o)
+// sub_1402cb300  name: TESObjectCELL::UpdateGrassFade  // src: COMMUNITY (CrashLogger; the code agrees: ramps grass fade alphas upward under lock)
 // sub_1402cb300 -- float-weight variant of sub_1402cb4f0: under the same spin-lock, for each owned index that is
 // present, the weight in the entry's float array (+0x30) becomes min(min(1/divisor-based value, c) + old, 1.0) when
 // within range (else 0.0 via sub_1402d3e00 growth); then sub_14151dbf0((BSGrassShaderProperty*)(owner+0x128), idx+1) and the owner's float slot
 // is set to the same weight. Divisor = DAT_1420794d8, c = DAT_1420d668c, numerator = DAT_1420d68d4.
-void TESObjectCELL::sub_1402cb300() {
+void TESObjectCELL::UpdateGrassFade() {
     SKD_FN(1402cb300);
     if (!*(unsigned char*)bEnableGrassFade_Grass)
         return;

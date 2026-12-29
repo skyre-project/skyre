@@ -1235,7 +1235,7 @@ extern "C" Struct_1402f3330* ExtraDataList_GetDroppedItemList(BaseExtraList* sel
 extern "C" void ExtraDataList_SetItemDropper(char* self, TESObjectREFR* v);  // 140166140
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" void TESObjectREFR_GetQuestObject(char* a);  // 1402e5a50
-extern "C" unsigned char sub_1402fa300(char* a);
+extern "C" unsigned char BSSimpleList_IsEmpty(char* a);  // 1402fa300
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void TESObjectREFR_MarkAsDeleted(char* a);  // 1402f3980
 extern "C" void ExtraDataList_RemoveExtraIfPresent(char* self);  // 1401662a0
@@ -3435,12 +3435,14 @@ uint64_t Actor::SetGhost(bool wantFlag /* src: GUESS (medium) */) {
 }
 
 // sub_140676610  name: Actor::HideDroppedItems  // src: FO4_PDB (order: between 140676140 and 1406768e0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 306, here 242)
+// sub_1402fa300  name: BSSimpleList<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>>::IsEmpty  // src: COMMUNITY (CrashLogger; the code agrees: true when list head has no item and no next)
+// sub_1402fa300  name: BSSimpleList<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>>::IsEmpty  // src: COMMUNITY (CrashLogger; the code agrees: true when list head has no item and no next)
 void Actor::HideDroppedItems() {
     SKD_FN(140676610);
     BaseExtraList* extraList = (BaseExtraList*)(&this->extraList);  // src: GUESS (high) (list head at +0x70)
     Struct_1402f3330* node = ExtraDataList_GetDroppedItemList(extraList);  // src: GUESS (medium) (first list node)
     if (node) {
-        while (!sub_1402fa300((char*)node)) {
+        while (!BSSimpleList_IsEmpty((char*)node)) {
             TESObjectREFR* refOut = 0;  // src: GUESS (medium) (ref returned by the handle lookup)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)node, (char**)&refOut);
             TESObjectREFR* ref = refOut;  // src: GUESS (medium) (Actor whose list is being drained)

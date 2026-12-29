@@ -1,4 +1,4 @@
-// name: BuildByteMatchMask16  // src: GUESS (confidence: low) (unrolled loop compares 16 bytes at +0x2B4C to a value, sets bit per match)
+// name: GFxMovieRoot::GetControllerMaskByFocusGroup  // src: COMMUNITY (CrashLogger; the code agrees: builds 16-bit mask of controllers matching a focus group)
 // sub_140d48170: builds a 16-bit mask: bit i is set when the byte at +0x2b4c+i equals a2
 #include <stdint.h>
 

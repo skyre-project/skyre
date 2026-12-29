@@ -1,4 +1,4 @@
-// name: SingletonObj5VT::SingletonObj5VT  // src: GUESS (confidence: low) (Writes five vtables, sets DAT_1432113e8 to self, zeroes fields and returns self; owning class unknow)
+// name: SkyrimSpeechRecognition::SkyrimSpeechRecognition  // src: COMMUNITY (CrashLogger; the code agrees: writes vtables, stores singleton used as SkyrimSpeechRecognition)
 // sub_140a66920: constructor for 5-vtable singleton registered at DAT_1432113e8
 #include <stdint.h>
 #include "global_names.h"  // global names

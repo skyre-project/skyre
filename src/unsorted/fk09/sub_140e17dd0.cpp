@@ -1,4 +1,4 @@
-// name: DualRefCountedObject::DualRefCountedObject  // src: GUESS (confidence: low) (sets two vtables primary and embedded at +0x40, refcount=1 at +0x08 and +0x48, zeroes embedded conta)
+// name: GFxFontDataCompactedGfx::GFxFontDataCompactedGfx  // src: COMMUNITY (CrashLogger; the code agrees: constructed record is then read by GFxFontDataCompactedGfx_Read)
 // sub_140e17dd0: constructor for GRefCountImplCore-derived object with embedded sub-object at +0x40
 #include <intrin.h>
 #include <stdint.h>

@@ -46,7 +46,7 @@ extern "C" void ActorEquipManager_EquipShout(void* a, void* b, void* c);  // 140
 extern "C" void Menu_SendUserEvent(void* a1, unsigned char a2);  // 14098e7b0
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" void FavoritesMenu_ProcessHotkeyEvent(void* a1, void* a2);  // 140a67280
-extern "C" unsigned long long sub_140cfb640(char* self, char** a2, char** a3);
+extern "C" unsigned long long BSInputEventQueue_EnqueueKinectEvent(char* self, char** a2, char** a3);  // 140cfb640
 extern "C" char DAT_1420bccd8;
 extern "C" float DAT_1420bcd08;
 extern "C" float DAT_1420bcd20;
@@ -223,7 +223,7 @@ BSEventNotifyControl SkyrimSpeechRecognition::ProcessEvent(Opaque_140a66b80_even
                     } else if (k == 8) {
                         handled = true;
                     } else {
-                        sub_140cfb640(BSInputEventQueue_pInstance, &entry->tag, &entry->text);
+                        BSInputEventQueue_EnqueueKinectEvent(BSInputEventQueue_pInstance, &entry->tag, &entry->text);
                         handled = true;
                     }
                 } else {

@@ -1,4 +1,4 @@
-// name: BGSTerrainChunk::UpdateWaterEntries  // src: GUESS (confidence: low) (locks a table, adds or removes LOD water per entry by a flag, called from AttachWater)
+// name: AddOrRemoveLODWater  // src: COMMUNITY (CrashLogger; the code agrees: adds or removes LOD water per shape according to flag)
 // sub_140511c20: table visitor updating entry registration state
 #include "types/BSResourceEntry.h"
 #include "types/NiObject.h"

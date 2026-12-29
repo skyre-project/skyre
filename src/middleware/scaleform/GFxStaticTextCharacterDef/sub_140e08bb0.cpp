@@ -13,6 +13,8 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void* GFxStaticTextCharacter_ctor(void* a, void* b, void* c, void* d, int* e);  // 140e075c0
 
 // Looks up a record via global object vtable slot 0x70; if found, forwards to sub_140e075c0 with a copy of *a3.
+// sub_140e08bb0  name: GFxStaticTextCharacterDef::CreateCharacter  // src: COMMUNITY (CrashLogger; the code agrees: allocates and constructs a GFxStaticTextCharacter)
+// sub_140e08bb0  name: GFxStaticTextCharacterDef::CreateCharacter  // src: COMMUNITY (CrashLogger; the code agrees: allocates and constructs a GFxStaticTextCharacter)
 extern "C" void* sub_140e08bb0(Opaque_140e08bb0_arg1* arg1 /* src: GUESS (low) */, Opaque_140e08bb0_arg2* arg2 /* src: GUESS (low) */, int* arg3 /* src: GUESS (low) */, Opaque_140e08bb0_arg4* arg4 /* src: GUESS (low) */) {
     int lookupId = 0x142;  // src: GUESS (low) key passed by pointer to the lookup
     Opaque_140e08bb0_found* found = (Opaque_140e08bb0_found*)(GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, arg2, 0x1F0, &lookupId));  // src: GUESS (medium)

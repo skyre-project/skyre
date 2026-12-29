@@ -92,7 +92,7 @@ struct Struct_14023f770_list {
 };
 static_assert(sizeof(Struct_14023f770_list) == 0x10, "Struct_14023f770_list layout");
 }
-extern "C" unsigned char InventoryChanges_RemoveWorn(InventoryChanges* a1, char* a4, void* a2v, int v10, void* v4, void* zero, bool r14);
+extern "C" unsigned char InventoryChanges_RemoveWorn(InventoryChanges* a1, char* a4, void* a2v, int v10, void* v4, void* zero, bool r14);  // 140232330
 namespace {
 // Struct_140235ab0_formType_f: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140235ab0_formType_f {
@@ -109,23 +109,23 @@ struct Struct_140235ab0_form {
 };
 static_assert(sizeof(Struct_140235ab0_form) == 0xC8, "Struct_140235ab0_form layout");
 }
-extern "C" void* TESObjectREFR_GetCalcLevel_e8660(void*);
-extern "C" bool AIProcess_GetHigh_GetPlantedExplosive(void*);
-extern "C" void* InventoryChanges_GetWornItem(void*, int, void*, void*, bool);
-extern "C" bool ExtraDataList_GetCanNotWear(void*);
-extern "C" void InventoryEntryData_dtor(void*);
-extern "C" void operator_delete_sized(void*, unsigned long long);
-extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long);
+extern "C" void* TESObjectREFR_GetCalcLevel_e8660(void*);  // 1402e8660
+extern "C" bool AIProcess_GetHigh_GetPlantedExplosive(void*);  // 1406f6380
+extern "C" void* InventoryChanges_GetWornItem(void*, int, void*, void*, bool);  // 140236bb0
+extern "C" bool ExtraDataList_GetCanNotWear(void*);  // 1401647c0
+extern "C" void InventoryEntryData_dtor(void*);  // 140228110
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
+extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long);  // 14010b9f0
 extern "C" int sub_14028c260(void*);
 extern "C" bool sub_14068ac70(void*, void*, bool);
-extern "C" void* TESEnchantableForm_GetFormEnchanting(void*, void*);
-extern "C" float ExtraDataList_GetCurrentCharge(void*);
-extern "C" void TESEnchantableForm_GetFormBaseCharge(void*, void*);
-extern "C" float CombatFormulas_CalcCombatWeaponDPS(void*, void*, void*, void*);
-extern "C" int InventoryEntryData_GetValue(void*);
-extern "C" bool sub_1401e0a10(void*, void*);
-extern "C" bool ExtraDataList_HasLeveledItem(void*);
-extern "C" float CombatFormulas_ChooseMeleeWeapon(float, void*, void*);
+extern "C" void* TESEnchantableForm_GetFormEnchanting(void*, void*);  // 1401e1fd0
+extern "C" float ExtraDataList_GetCurrentCharge(void*);  // 140164950
+extern "C" void TESEnchantableForm_GetFormBaseCharge(void*, void*);  // 1401e2040
+extern "C" float CombatFormulas_CalcCombatWeaponDPS(void*, void*, void*, void*);  // 14041edd0
+extern "C" int InventoryEntryData_GetValue(void*);  // 1402289c0
+extern "C" bool TESContainer_HasItem(void*, void*);  // 1401e0a10
+extern "C" bool ExtraDataList_HasLeveledItem(void*);  // 140164840
+extern "C" float CombatFormulas_ChooseMeleeWeapon(float, void*, void*);  // 14041e7f0
 extern "C" extern int DAT_14207b1b0[];
 namespace {
 struct Record_140235ab0 {  // 0x18
@@ -393,7 +393,7 @@ void* InventoryChanges::GetBestWeapon(void* actor, float* outScore, int kind, in
         if (kind != 5 && kind != sub_14028c260(form)) continue;
         if (slot != -1 && slot != ((Struct_CombatInventoryItemMelee_item*)form)->unk19D) continue;
         if (!rec->count) continue;
-        if (sub_1401e0a10(self->source ? TESObjectREFR_GetCalcLevel_e8660(self->source) : nullptr, form)) continue;
+        if (TESContainer_HasItem(self->source ? TESObjectREFR_GetCalcLevel_e8660(self->source) : nullptr, form)) continue;
         if (!sub_14068ac70(ref, form, true)) continue;
         bool any = false;
         for (Node* o = rec->objects; o && o->item; o = o->next) {

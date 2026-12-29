@@ -1222,7 +1222,7 @@ extern "C" unsigned long long TESWorldSpace_GetPersistentCell(char* a);  // 1403
 extern "C" void BGSInstancedQuestObjective_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 140391ce0
 extern "C" bool sub_140391da0(char* a);
 extern "C" void sub_1403c14a0(void* key);
-extern "C" void* sub_1403d1b00(TESQuest* a1, uint16_t a2);
+extern "C" void* TESQuest_FindStage(TESQuest* a1, uint16_t a2);  // 1403d1b00
 extern "C" BGSQuestObjective* sub_1403e1610(void* a1, uint8_t a2);
 extern "C" void sub_140558c50(float a, float b);
 extern "C" unsigned int sub_1405c16f0(BGSLoadGameBuffer* a1);
@@ -3155,7 +3155,7 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* loadBuffer /
             loadBuffer->LoadDataEndian(&wVal, 2);
             loadBuffer->LoadDataEndian(&bVal, 1);
             if (quest) {
-                Struct_1403546c0* questStage = (Struct_1403546c0*)sub_1403d1b00(quest, wVal);
+                Struct_1403546c0* questStage = (Struct_1403546c0*)TESQuest_FindStage(quest, wVal);
                 if (questStage) {
                     BGSQuestObjective* questObjective = sub_1403e1610(questStage, bVal);
                     if (questObjective) {

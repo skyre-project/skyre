@@ -19,7 +19,7 @@ extern "C" char DAT_141a2e078[];
 extern "C" char DAT_141a3fed8[];
 extern "C" char DAT_141a3e130[];
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void sub_140e249e0(void* self, unsigned int v);
+extern "C" void GFxShapeWithStyles_ctor(void* self, unsigned int v);  // 140e249e0
 extern "C" void GFxShapeBase_ctor(void* self);  // 140e24930
 
 extern "C" GFxMorphCharacterDef* sub_140e78050(GFxMorphCharacterDef* self) {
@@ -28,7 +28,7 @@ extern "C" GFxMorphCharacterDef* sub_140e78050(GFxMorphCharacterDef* self) {
     self->pLib = 0;
     self->Id = 0x40000;
     *(void**)self = DAT_141a2e078;
-    sub_140e249e0(&self->Shape, 0x1ff0);
+    GFxShapeWithStyles_ctor(&self->Shape, 0x1ff0);
     int allocInfo = 0x102;
     *(void**)self = DAT_141a3fed8;
     self->Shape1FillStyles = 0;

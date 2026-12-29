@@ -16,7 +16,7 @@ struct Struct_141521790_lockRecord {
 };
 static_assert(sizeof(Struct_141521790_lockRecord) == 0x8, "Struct_141521790_lockRecord layout");
 }
-extern "C" int sub_141015790();
+extern "C" int GetDepthStencilTarget_MAIN();  // 141015790
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* p, int a, int b, int c, unsigned char d);  // 141015670: known name: BSGraphics::RenderTargetManager::SetCurrentDepthStencilTarget
 extern "C" BSSpinLockState* BSGraphics_GetThreadRenderContext();  // 141555990
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0: known name: BSAutoLock<BSSpinLock>::BSAutoLock
@@ -28,7 +28,7 @@ extern "C" ImageSpaceManager* DAT_1433d40a0;  // class: ImageSpaceManager (te: E
 extern "C" BSUtilityShader* DAT_143698b60;
 extern "C" DWORD sub_141521790() {
     try {
-        int threadCount = sub_141015790();  // src: GUESS (low)
+        int threadCount = GetDepthStencilTarget_MAIN();  // src: GUESS (low)
         BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, threadCount, 2, 0, 0);
         BSSpinLockState* lockSource = BSGraphics_GetThreadRenderContext();  // src: GUESS (low)
         Struct_141521790_lockRecord* spinLock;  // src: GUESS (medium) filled by BSAutoLock ctor

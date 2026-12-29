@@ -1,4 +1,4 @@
-// name: SetValueRecursive  // src: GUESS (confidence: low) (recurses over a child table at node+0x118, copies a double and dword from a variant into a matched l)
+// name: UpdateModelHair  // src: COMMUNITY (CrashLogger; the code agrees: recursively writes hair tint colour on hair-tint lighting materials)
 // Recursive walk: on a matched leaf copies *a2 (double + dword) into obj+0xA0/0xA8; otherwise recurses over child table.
 #include "types/BSShaderMaterial.h"
 #include "skd_ints.h"

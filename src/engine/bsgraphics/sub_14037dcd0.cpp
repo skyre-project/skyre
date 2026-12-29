@@ -16,6 +16,8 @@ extern "C" void* DAT_1431dfb70;
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 
 // body: MUDCRAB (leaves/GlobalToggleHandler.cpp)
+// sub_14037dcd0  name: ConsoleFunc::handler::ToggleWB  // src: COMMUNITY (CrashLogger; the code agrees: script table ToggleWB execute; toggles WaterBlend flag)
+// sub_14037dcd0  name: ConsoleFunc::handler::ToggleWB  // src: COMMUNITY (CrashLogger; the code agrees: script table ToggleWB execute; toggles WaterBlend flag)
 extern "C" char sub_14037dcd0() {
     Struct_14037dcd0_waterBlend* waterBlend = (Struct_14037dcd0_waterBlend*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderISWaterBlend);  // src: GUESS (medium)
     // Flip the enable byte at +8 of the WaterBlend object.

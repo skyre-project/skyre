@@ -1610,9 +1610,9 @@ store:
     ((char***)(&this->globalCrimes[0]))[(long long)*(int*)&((Struct_140781c50_obj*)obj)->unk04] = listHead;
 }
 
-// sub_140783130  name: ProcessLists::UpdateHandleArrayState  // src: GUESS (confidence: low) (iterates handle array at self+0x30, resolves each handle, queues entries or calls virtual slot 0x570)
+// sub_140783130  name: ProcessLists::UpdateHighActors  // src: COMMUNITY (CrashLogger; the code agrees: loops highActorHandles queueing or running actor updates)
 // sub_140783130: queues or updates actor state entries across handle array
-void ProcessLists::UpdateHandleArrayState(float value /* src: GUESS (low) */, bool force /* src: GUESS (low) */, Opaque_140783130_queue* queue /* src: GUESS (medium) */) {
+void ProcessLists::UpdateHighActors_83130(float value /* src: GUESS (low) */, bool force /* src: GUESS (low) */, Opaque_140783130_queue* queue /* src: GUESS (medium) */) {
     SKD_FN(140783130);
     TagScope_140783130 tag(0x70);
     BGSAIOperationsMeter_NewFrame(BGSAIOperationsMeter_pInstance);

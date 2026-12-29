@@ -93,7 +93,7 @@ long long CombatBehaviorSequence::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS 
     }
 }
 
-// sub_14086f890  name: CombatBehaviorSequence::Push  // src: GUESS (confidence: low) (passes the current thread's behavior stack and a size to sub_140872ff0; CombatBehaviorSequence::Enter calls it)
+// sub_14086f890  name: CombatBehaviorSequence::Enter  // src: COMMUNITY (CrashLogger; the code agrees: descends into current child index of the sequence)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14086f890: forwards TLS +0x6a0 pointer and *pushedId to sub_140872ff0
 void CombatBehaviorSequence::Push() {

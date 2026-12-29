@@ -1,4 +1,4 @@
-// name: ApplyFloatToTarget  // src: GUESS (confidence: low) (passes float from self to vtable slot 0x58 of *objRef, then sets self+4 dirty flag)
+// name: RagdollSystemUtils::EaseInRagdollConstraints::operator  // src: COMMUNITY (CrashLogger; the code agrees: visitor calls EaseInConstraintsImpl on each ragdoll driver)
 // sub_140556170: if (*a2) { (*a2)->vfunc_0x58(*(float*)a1); a1[4] = 1; } return 1;
 #include "types/BSIRagdollDriver.h"
 

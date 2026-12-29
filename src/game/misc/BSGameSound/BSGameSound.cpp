@@ -36,7 +36,7 @@ inline void** VT(void* o) { return *(void***)o; }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 #pragma pack(push, 1)
 #pragma pack(pop)
-extern "C" char BSTArray_u32_SmallHeap_CopyAssign(void* src, void* dst);
+extern "C" char BSTArray_u32_SmallHeap_CopyAssign(void* src, void* dst);  // 140cd1240
 typedef long long (*VFn)(void*);
 namespace {
 // Struct_140cd5300_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -54,7 +54,7 @@ struct Struct_140cd5300_self {
 };
 static_assert(sizeof(Struct_140cd5300_self) == 0x20, "Struct_140cd5300_self layout");
 }
-extern "C" unsigned long sub_140eec430(void* p);
+extern "C" unsigned long QueueNiRefObjectForDeferredRelease(void* p);  // 140eec430
 
 // sub_140cd56b0  name: BSGameSound::BSGameSound  // src: FO4_PDB (BSGameSound::BSGameSound, name bridge: our GUESS name, sim 0.77, call graph consistent)
 // BSGameSound-style ctor: vtable, sub-object at +0x18, float defaults, fields from a2, returns this.
@@ -381,7 +381,7 @@ char* BSGameSound::Destruct_140cd5300(char flags /* src: GUESS (medium) */) {
     if (ref) {
         long long refCopy = (long long)ref;  // src: GUESS (medium)
         _InterlockedIncrement((volatile long*)&ref->unk08);
-        sub_140eec430(&refCopy);
+        QueueNiRefObjectForDeferredRelease(&refCopy);
         long long held = refCopy;  // src: GUESS (medium)
         if (held && _InterlockedExchangeAdd((volatile long*)&((Struct_140cd5300_ref*)held)->unk08, -1) == 1)
             ((NiRefObject*)held)->DeleteThis();

@@ -70,15 +70,15 @@ struct MenuTopicManager {
     clib::BSTArray<TESTopic*> topics;         // C0  BSTArray<TESTopic*>  // src: GUESS (confidence: high) +0xC0 (old: unkC0)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MenuTopicManager* sub_1405ee360();       // sub_1405ee360
+    SKD_METHOD MenuTopicManager* ctor();       // sub_1405ee360
     SKD_METHOD long long ProcessEvent(MenuOpenCloseEvent* request /* src: GUESS (low) */);       // sub_1405ee850
     SKD_METHOD void ClearData();                        // sub_1405ee910
     SKD_METHOD void UpdateDialogueQueue(bool skipSort /* src: GUESS (low) */, Opaque_1405eee10_context* context /* src: GUESS (low) */); // sub_1405eee10
-    SKD_METHOD long long sub_1405ef1d0();               // sub_1405ef1d0
-    SKD_METHOD long long sub_1405efdf0(char flag /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */); // sub_1405efdf0
+    SKD_METHOD long long PopDialogueList();               // sub_1405ef1d0
+    SKD_METHOD long long AdvanceCurrentResponse(char flag /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */); // sub_1405efdf0
     SKD_METHOD void AdvanceDialogue();                  // sub_1405efe90
     SKD_METHOD long long LoadNextTopicList();           // sub_1405f04b0
-    SKD_METHOD void sub_1405f0820();                    // sub_1405f0820
+    SKD_METHOD void SkipText();                    // sub_1405f0820
     SKD_METHOD bool GetSpeakerAsActor(void** outObj /* src: GUESS (medium) */); // sub_1405f0a50
     SKD_METHOD long long SetTargetFromHandle(TESTopic* other /* src: GUESS (low) */); // sub_1405f1110
     SKD_METHOD void* CreateMenuTopic(TESTopic* topic /* src: GUESS (medium) */, Opaque_1405f1560_extra* extra /* src: GUESS (low) */, char tailFlag /* src: GUESS (low) */); // sub_1405f1560

@@ -359,7 +359,7 @@ extern "C" void InventoryChanges_TransferAllItems_3a5a0(InventoryChanges*, int, 
 extern "C" float DAT_1417e2820;
 extern "C" bool ExtraDataList_HasQuestObjectAlias(void* extraList);  // 140172d30
 extern "C" float TESWeightForm_GetFormWeight(char* object);  // 1401f37b0
-extern "C" bool sub_1401e0a10(char* container, char* object);
+extern "C" bool TESContainer_HasItem(char* container, char* object);  // 1401e0a10
 extern "C" void BGSEntryPoint_HandleEntryPoint(int entryPoint, char* actor, char* object, float* value);  // 14038cff0
 extern "C" void Actor_OnActorValueModified(char* actor, int avId, float oldValue, float delta, void* a5);  // 1406c54c0
 namespace {
@@ -1031,7 +1031,7 @@ float InventoryChanges::GetInventoryWeight() {
         char* obj = item->object;
         if (obj) {
             if (!self->owner || !self->owner->GetCalcLevel() ||
-                !sub_1401e0a10(self->owner ? (char*)self->owner->GetCalcLevel() : 0, obj)) {
+                !TESContainer_HasItem(self->owner ? (char*)self->owner->GetCalcLevel() : 0, obj)) {
                 if (!AnyFlagged(item->extra)) {
                     unitWeight = TESWeightForm_GetFormWeight(obj);
                     if (unitWeight > 0.0f) {
@@ -1401,7 +1401,7 @@ void* InventoryChanges::GetBestArmor(TESForm* candidate /* src: GUESS (medium) *
                 if (armo && entry->countDelta != 0) {
                     TESObjectREFR* oRef = (TESObjectREFR*)(invChanges->owner);
                     InventoryChanges* oCont = (InventoryChanges*)(oRef ? oRef->GetCalcLevel() : nullptr);
-                    if (!((unsigned char (*)(InventoryChanges* self, long long key))sub_1401e0a10)(oCont, (long long)armo) && slot != 0xFFFFFFFF && BGSBipedObjectForm_FillsBipedSlot(armo->unk1B0, slot)) {
+                    if (!((unsigned char (*)(InventoryChanges* self, long long key))TESContainer_HasItem)(oCont, (long long)armo) && slot != 0xFFFFFFFF && BGSBipedObjectForm_FillsBipedSlot(armo->unk1B0, slot)) {
                         float rating = (float)(armo->unk200) * mult;
                         if (actor)
                             rating = actor->GetArmorValue((InventoryEntryData*)entry);

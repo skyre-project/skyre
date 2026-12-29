@@ -1,6 +1,6 @@
 #include "types/BGSSaveLoadGame.h"
 #include "global_names.h"  // global names
-// name: TESForm::ReadRecordTypeEntry  // src: GUESS (confidence: low) (unpacks header fields from rec into out[1..3], resolves *rec via a table lookup into out[0])
+// name: CellInitialData::Initialize  // src: COMMUNITY (CrashLogger; the code agrees: unpacks exterior cell X, Y and worldspace ID from save data)
 extern "C" BGSSaveLoadGame* DAT_143223e18;  // class: BGSSaveLoadGame (te: EVID1: alloc 0x348 + ctor 0x140615280 stored here; COMMONLIB BGSSaveLoadGame::GetSingleton, sizeof 0x348)
 extern "C" unsigned int BGSNumericIDIndex_LookupFormIDMapping(void* table /* src: GUESS (low) */, unsigned int key /* src: GUESS (low) */);  // 140614dc0
 

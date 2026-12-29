@@ -213,11 +213,11 @@ extern "C" float BSGraphics_Renderer_UpdateViewPort(void* a1, int a2, unsigned i
 extern "C" void BSGraphics_Renderer_ApplyState(long long self, char flag);  // 14100a050
 extern "C" void BSGraphics_Renderer_SetClearColor(void* a1, float a2, float a3, float a4, float a5);  // 14100a3f0
 extern "C" float BSGraphics_Renderer_RestorePreviousClearColor(char* a);  // 14100a460
-extern "C" long long sub_1410107b0(char* a1);
+extern "C" long long BSGraphics_Renderer_SetPerFrameBuffers(char* a1);  // 1410107b0
 extern "C" unsigned BSGraphics_State_FlushDeferredState(char a1);  // 141010de0
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned slot, int v, int mode, char flush);  // 1410155b0
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* self, unsigned int a2, unsigned int a3, unsigned int a4, char a5);  // 141015670
-extern "C" int sub_141015790(void* a1);
+extern "C" int GetDepthStencilTarget_MAIN(void* a1);  // 141015790
 extern "C" void BSGraphics_State_SetCameraData(void* a1, void* a2, unsigned int a3);  // 14101c660
 extern "C" void UpdatePreviousFrameHistory(void* a1);  // 14101ca60
 extern "C" void sub_14101cb50(void* a1, void* a2, bool a3, char a4);
@@ -231,7 +231,7 @@ extern "C" long long* ShadowSceneNode_ProcessQueuedLights(long long param_1, lon
 extern "C" void sub_14150e330(long long a1, long long a2);
 extern "C" long long BSGraphics_Renderer_SubmitAccumulator(long long a1, long long a2, unsigned int a3);  // 141515230
 extern "C" long long BSGraphics_Renderer_StartAccumulating(long long a1, long long a2, unsigned a3);  // 1415152d0
-extern "C" long long sub_141516b90(void* a1, long long a2);
+extern "C" long long ShadowSceneNode_CollectLightingShaderGeometry(void* a1, long long a2);  // 141516b90
 extern "C" void sub_141516bc0(void* a1, void* a2);
 extern "C" void sub_141520c90(char* a, char* b);
 extern "C" void BSCullingProcess_CullingContext_ctor(void* self);  // 14152b6d0
@@ -626,7 +626,7 @@ void UI3DSceneManager::DrawUIElements(int requestedScheme /* src: GUESS (medium)
     }
 
     ScrapRefArray scrapArr;
-    sub_141516b90(this->shadowSceneNode, (long long)&scrapArr.arr);
+    ShadowSceneNode_CollectLightingShaderGeometry(this->shadowSceneNode, (long long)&scrapArr.arr);
 
     Struct_1409899c0_stateEntry* stateEntry = (Struct_1409899c0_stateEntry*)((char**)this->menuLights.data)[this->currentlightScheme];  // src: GUESS (medium)
     if (stateEntry) {
@@ -639,11 +639,11 @@ void UI3DSceneManager::DrawUIElements(int requestedScheme /* src: GUESS (medium)
     long long cameraOut = 0;  // src: GUESS (low)
     ((void (*)(void** self, void* arg))NiAVObject_Update)(*(void***)&this->menuObjects[(int)this->currentlightScheme], &cameraOut);
 
-    int targetIdx = sub_141015790(BSGraphics_gRenderTargetManager);  // src: GUESS (medium)
+    int targetIdx = GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager);  // src: GUESS (medium)
     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, targetIdx, 0, 0, 0);
     g_UI3DSceneManager_DrawUIElements_flag_2 = 0;
     sub_141562bf0(g_BSShaderManager_Free_ptr);
-    sub_1410107b0(BSGraphics_gRenderer);
+    BSGraphics_Renderer_SetPerFrameBuffers(BSGraphics_gRenderer);
 
     if (!renderCamera) {
         renderCamera = this->camera;
@@ -701,10 +701,10 @@ void UI3DSceneManager::DrawUIElements(int requestedScheme /* src: GUESS (medium)
                 BSCullingProcess_Process_2b740(&ctx1, 0, 0);
 
                 g_UI3DSceneManager_DrawUIElements_flag = 1;
-                int idx1 = sub_141015790(BSGraphics_gRenderTargetManager);
+                int idx1 = GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager);
                 BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, idx1, 0, 0, 0);
-                unsigned int viewportParam = BSGraphics_gRenderTargetManager[4 * (long long)sub_141015790(BSGraphics_gRenderTargetManager) + 0x32D];  // src: GUESS (low)
-                int idx2 = sub_141015790(BSGraphics_gRenderTargetManager);
+                unsigned int viewportParam = BSGraphics_gRenderTargetManager[4 * (long long)GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager) + 0x32D];  // src: GUESS (low)
+                int idx2 = GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager);
                 BSGraphics_Renderer_UpdateViewPort(BSGraphics_gRenderer, BSGraphics_gRenderTargetManager[4 * (long long)idx2 + 0x32C], viewportParam, 0);
 
                 unsigned int stateBits = g_BSGraphics_RenderLocalMap_pStateCache;  // src: GUESS (low)
@@ -758,7 +758,7 @@ void UI3DSceneManager::DrawUIElements(int requestedScheme /* src: GUESS (medium)
         g_UI3DSceneManager_DrawUIElements_flag_3 = 1;
         if (requestedScheme == 4) {
             unsigned int mode = wantSecond ? 3u : 0u;
-            int idx3 = sub_141015790(BSGraphics_gRenderTargetManager);
+            int idx3 = GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager);
             BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, idx3, mode, 0, 0);
             BSGraphics_Renderer_SetClearColor(BSGraphics_gRenderer, 0.0f, 0.0f, 0.0f, 0.0f);
             BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, 1, 0, 1);
@@ -842,7 +842,7 @@ void UI3DSceneManager::DrawUIElements(int requestedScheme /* src: GUESS (medium)
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 2, -1, 3, 1);
     }
 
-    int idx4 = sub_141015790(BSGraphics_gRenderTargetManager);
+    int idx4 = GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager);
     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, idx4, 0, 0, 0);
     BSGraphics_Renderer_ApplyState((long long)BSGraphics_gRenderer, 0);
     BSShaderManager_fLightLODStartFadeSquared = savedD34;

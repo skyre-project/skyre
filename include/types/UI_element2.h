@@ -52,8 +52,8 @@ struct UI_element2 : public UI_element {
     SKD_METHOD char PointQuery(float* point /* src: GUESS (high) */, Struct_14160a850* hitRecord /* src: GUESS (medium) */); // sub_14160a850
     SKD_METHOD long long UpdateChildren(float deltaTime /* src: GUESS (low) */); // sub_14160aa90
     SKD_METHOD long long RemoveAndNotify(char* obj /* src: GUESS (high) */); // sub_14160abc0
-    SKD_METHOD void ClearElements();                    // sub_14160a9a0
-    SKD_METHOD UI_element2* UIComponent();              // sub_14160aa20
+    SKD_METHOD void dtor();                    // sub_14160a9a0
+    SKD_METHOD UI_element2* ctor();              // sub_14160aa20
 };
 
 static_assert(sizeof(UI_element2) == 0x58, "UI_element2 layout");

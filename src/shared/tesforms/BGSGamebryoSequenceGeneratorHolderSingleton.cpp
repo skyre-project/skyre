@@ -191,9 +191,9 @@ BGSGamebryoSequenceGeneratorHolderSingleton* BGSGamebryoSequenceGeneratorHolderS
     return this;  // src: GUESS (low)
 }
 
-// sub_14054c7e0  name: BGSGamebryoSequenceGeneratorHolderSingleton::InitSingletonInstance  // src: GUESS (confidence: low) (stores self+8 into global singleton slot, sets vtable, returns self; owner class unknown)
+// sub_14054c7e0  name: BGSGamebryoSequenceGeneratorHolderSingleton::BGSGamebryoSequenceGeneratorHolderSingleton  // src: COMMUNITY (CrashLogger; the code agrees: stores singleton pointer and writes vtable)
 // sub_14054c7e0: initializes singleton instance pointer and vtable
-void* BGSGamebryoSequenceGeneratorHolderSingleton::InitSingletonInstance() {
+void* BGSGamebryoSequenceGeneratorHolderSingleton::ctor() {
     SKD_FN(14054c7e0);
     Obj* self = (Obj*)this;
     SetSingleton(reinterpret_cast<SingletonTag*>(reinterpret_cast<char*>(self) + 8));

@@ -977,9 +977,9 @@ bool BSGeometry::InterpolateSkinPartitions(BSGeometry* other /* src: GUESS (medi
     return true;
 }
 
-// sub_14158a710  name: BSGeometry::CheckGeometryFlags  // src: GUESS (confidence: low) (two flag tests OR'd, each branching on skinInstance at +0x130 vs generic path)
+// sub_14158a710  name: BSLODMultiIndexTriShape::HasDrawableLOD  // src: COMMUNITY (CrashLogger; the code agrees: tests primitives at LOD level; called by BSLODMultiIndexTriShape)
 // sub_14158a710: returns (test(a2) || (a5 && test(a3))), where test() dispatches via this+0x130 or sub_14158a970.
-bool BSGeometry::CheckGeometryFlags(unsigned flagsFirst /* src: GUESS (medium) */, unsigned flagsSecond /* src: GUESS (medium) */, unsigned ctx /* src: GUESS (low) */, char checkSecond /* src: GUESS (medium) */) {
+bool BSGeometry::HasDrawableLOD(unsigned flagsFirst /* src: GUESS (medium) */, unsigned flagsSecond /* src: GUESS (medium) */, unsigned ctx /* src: GUESS (low) */, char checkSecond /* src: GUESS (medium) */) {
     SKD_FN(14158a710);
     char firstHit;  // src: GUESS (low)
     // skinInstance at 0x130 selects the skin-based test, otherwise the generic one

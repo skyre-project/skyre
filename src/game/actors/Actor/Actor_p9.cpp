@@ -819,8 +819,8 @@ int Actor::UpdateTargetNodeLinks(int* handle /* src: GUESS (medium) */, s64 altH
     return (char)status;
 }
 
-// sub_14038d330  name: Actor::ApplyScaledOffsetIfCountMatches  // src: GUESS (confidence: low) (gates on a global matching count, walks a null-terminated float* list, then adds scale[2] to the fir)
-void Actor::ApplyScaledOffsetIfCountMatches(int skipCheck /* src: GUESS (medium) */, unsigned char count /* src: GUESS (medium) */, float** values /* src: GUESS (medium) */, float* scale /* src: GUESS (medium) */) {
+// sub_14038d330  name: BGSEntryPointPerkEntry::AddValue  // src: COMMUNITY (CrashLogger; the code agrees: adds entry point data float to the value)
+void Actor::AddValue_8d330(int skipCheck /* src: GUESS (medium) */, unsigned char count /* src: GUESS (medium) */, float** values /* src: GUESS (medium) */, float* scale /* src: GUESS (medium) */) {
     SKD_FN(14038d330);
     unsigned index;  // src: GUESS (medium)
     float** cursor;  // src: GUESS (medium)
@@ -844,9 +844,9 @@ void Actor::ApplyScaledOffsetIfCountMatches(int skipCheck /* src: GUESS (medium)
     }
 }
 
-// sub_14038d3a0  name: Actor::ScaleFirstEntryIfGateAllows  // src: GUESS (confidence: low) (null-scans entries array up to count, scales **entries by scale[2] when gate vfn8 returns 1)
+// sub_14038d3a0  name: BGSEntryPointPerkEntry::MultiplyValue  // src: COMMUNITY (CrashLogger; the code agrees: multiplies the value by entry point data float)
 // sub_14038d3a0: if a2==0 and DAT==a3, scan a4[] up to a3 entries (bail on null), then scale **a4 by a5[2] when a5 is null or a5->vfn8()==1.
-void Actor::ScaleFirstEntryIfGateAllows(int flag /* src: GUESS (low) */, unsigned char count /* src: GUESS (medium) */, float** entries /* src: GUESS (medium) */, float* scale /* src: GUESS (low) */) {
+void Actor::MultiplyValue_8d3a0(int flag /* src: GUESS (low) */, unsigned char count /* src: GUESS (medium) */, float** entries /* src: GUESS (medium) */, float* scale /* src: GUESS (low) */) {
     SKD_FN(14038d3a0);
     if (!flag && BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount == count) {
         unsigned int scanned = 0;  // src: GUESS (medium)
@@ -1380,9 +1380,9 @@ void* Actor::CreateActiveEffect(MagicItem* context /* src: GUESS (low) */, Struc
     return result;
 }
 
-// sub_1405f0a10  name: Actor::SetSpeechHandle  // src: GUESS (confidence: low) (copies a 4-byte value into self+0x6c from a source or a default; callers are sound-callback and dial)
+// sub_1405f0a10  name: MenuTopicManager::SetLastSpeaker  // src: COMMUNITY (CrashLogger; the code agrees: stores ref handle at +0x6C of menu topic manager)
 // sub_1405f0a10: if src non-null, copy *sub_1402f60c0(src,&tmp) into self+0x6c; else copy DAT_14219e55c.
-unsigned long long Actor::SetSpeechHandle(TESObjectREFR* src /* src: GUESS (medium) */) {
+unsigned long long Actor::SetLastSpeaker(TESObjectREFR* src /* src: GUESS (medium) */) {
     SKD_FN(1405f0a10);
     unsigned long long returnValue;  // src: GUESS (low)
     unsigned handle;  // src: GUESS (medium) out-buffer for handle lookup

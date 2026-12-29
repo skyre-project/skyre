@@ -782,7 +782,7 @@ extern "C" float ProcessLists_GetSystemTimeClock();  // 140780eb0
 extern "C" void ProcessLists_SetSystemTimeClock(char* self, float p2);  // 140780ec0
 extern "C" void ProcessLists_UpdateLowProcessStaticGameTimeValues(char* self);  // 14077d080
 extern "C" void Calendar_Update(char* self, float p2);  // 140645d60
-extern "C" void sub_140783130(ProcessLists* self, float p2, bool b, int c);
+extern "C" void ProcessLists_UpdateHighActors(ProcessLists* self, float p2, bool b, int c);  // 140783130
 extern "C" void ProcessLists_UpdateActorsMovementPlayerSleepWait(ProcessLists* self, float p2);  // 14077ccc0
 extern "C" void ProcessLists_UpdateMiddleHighList(char* self, int z, void* out, float p3, bool flag);  // 14077c5f0
 extern "C" void ProcessLists_UpdateNonHighActors(ProcessLists* self, float p2, bool b, int c);  // 14077bbc0
@@ -1674,7 +1674,7 @@ struct M3 {
 
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
-extern "C" void sub_14041cbb0(Sun* self, void* outVec3);
+extern "C" void Sun_GetSunPositionData(Sun* self, void* outVec3);  // 14041cbb0
 extern "C" float Actor_GetAngleX(char* a);  // 140692ea0
 extern "C" float Actor_GetAimHeading(Actor* self);  // 1406add10
 extern "C" void AIProcess_SetDetectionModifier(Actor* self, float val);  // 1406f6f30
@@ -2195,7 +2195,7 @@ long long PlayerCharacter::PlayerSleep() {
         } else if ((*(unsigned char*)&(ProcessLists_pInstance)->runSchedules)) {
             outFlag = 0;
             ProcessLists_UpdateLowProcessStaticGameTimeValues((char*)(ProcessLists_pInstance));
-            sub_140783130(ProcessLists_pInstance, elapsedF, true, 0);
+            ProcessLists_UpdateHighActors(ProcessLists_pInstance, elapsedF, true, 0);
             ProcessLists_UpdateActorsMovementPlayerSleepWait(ProcessLists_pInstance, elapsedF);
             ProcessLists_UpdateMiddleHighList((char*)(ProcessLists_pInstance), 0, &outFlag, elapsedF, true);
             ProcessLists_pInstance->UpdateMiddleLowList(0, (bool*)&outFlag, elapsedF, true);
@@ -5047,7 +5047,7 @@ __forceinline bool LooksIntoSun(Sky* sky) {
         return false;
     const float kAlmostZero = kFloat_1em6_copy2;
     clib::NiPoint3 toSun = {0.0f, 0.0f, 0.0f};
-    sub_14041cbb0(sun, &toSun);
+    Sun_GetSunPositionData(sun, &toSun);
     const float length = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((toSun.y * toSun.y + toSun.x * toSun.x) + toSun.z * toSun.z)));
     const float scale = length > kAlmostZero ? 1.0f / length : 0.0f;
     toSun.x *= scale;

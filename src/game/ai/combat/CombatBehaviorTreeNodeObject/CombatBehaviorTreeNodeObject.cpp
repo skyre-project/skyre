@@ -450,7 +450,7 @@ extern "C" __int64 CombatBehaviorParallel_Enter(void* p);  // 140870250
 extern "C" char* BSTArrayBase_ctor(char* obj /* src: GUESS (low) */);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* obj /* src: GUESS (low) */);  // 140ce0cb0
 extern "C" __int64 CombatBehaviorFindWeapon_Enter(__int64 node /* src: GUESS (low) */);  // 1408762f0
-extern "C" __int64 sub_14086f890(unsigned int* target /* src: GUESS (low) dword pointer forwarded to callee */);
+extern "C" __int64 CombatBehaviorSequence_Enter(unsigned int* target /* src: GUESS (low) dword pointer forwarded to callee */);  // 14086f890
 extern "C" uint32_t DAT_14369a278;
 extern "C" unsigned int ValueChildSelector_SelectChild(void* a1, void* a2, unsigned int a3);  // 14086ffe0
 extern "C" void CombatBehaviorThread_Descend(char* a, char* b);  // 140872ff0
@@ -734,7 +734,7 @@ __int64 CombatBehaviorTreeNodeObject::Enter_CombatBehaviorSequence(void** apThre
     } buf;  // src: GUESS (medium) scratch buffer for the 4-byte read
     ByteBuffer_ReserveAdvance(apThread, (Struct_14055f110*)&buf, 4);
     *(unsigned int*)((char*)*apThread + buf.offset) = 0;
-    return sub_14086f890((unsigned int*)((char*)*apThread + ((Struct_14055f420_apThread*)apThread)->unk120));
+    return CombatBehaviorSequence_Enter((unsigned int*)((char*)*apThread + ((Struct_14055f420_apThread*)apThread)->unk120));
 }
 
 // sub_14087c130  name: CombatBehaviorTreeNodeObject<CombatBehaviorChildSelector<ValueChildSelector> >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorChildSelector<ValueChildSelector> >::`scalar deleting destructor', vtable sim 0.74)

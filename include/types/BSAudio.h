@@ -50,7 +50,7 @@ struct BSAudio {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSAudio* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140cd4be0
-    SKD_METHOD void* GetAudioListenerData();            // sub_140cd4b80
+    SKD_METHOD void* GetListenerFront_d4b80();            // sub_140cd4b80
 };
 
 static_assert(sizeof(BSAudio) == 0x18, "BSAudio layout");

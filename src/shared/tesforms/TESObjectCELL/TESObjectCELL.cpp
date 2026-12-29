@@ -700,7 +700,7 @@ struct Guard_1402b7bc0 {
 };
 }
 
-// sub_1402b7bc0  name: TESForm::ProcessPendingObject  // src: GUESS (confidence: low) (reads and clears a pointer at +0x140, runs a guarded callee on it, no named callers)
+// sub_1402b7bc0  name: PrepareUpdateAnimatedRefsJob  // src: COMMUNITY (CrashLogger; the code agrees: job that queues per-animated-ref jobs for the cell)
 // sub_1402b7bc0: if this->+0x140 is set, run sub_140ebb430/sub_1402b9b90 under a guard, then clear this->+0x140.
 // body: MUDCRAB (unmapped/support/FreeFunction_2b7bc0.cpp)
 void TESObjectCELL::ProcessPendingObject() {

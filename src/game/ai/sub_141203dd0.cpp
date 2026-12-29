@@ -1,4 +1,4 @@
-// name: AIPackageTarget::Init  // src: GUESS (confidence: low) (calls a base init, copies a refcounted pointer InterlockedIncrement at +8 and three dwords, clears a)
+// name: BSPathingNode::BSPathingNode  // src: COMMUNITY (CrashLogger; the code agrees: constructs PathingLocation base, then action pointer and tangent)
 // Copies a refcounted pointer and three dwords into the object at +0x30..+0x40, clears +0x2b, returns this.
 #include "types/Struct_1411b6f20.h"
 #include "types/Struct_1411b6600.h"

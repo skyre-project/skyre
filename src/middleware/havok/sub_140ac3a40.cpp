@@ -87,7 +87,7 @@ extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned 
 extern "C" hkOstream* hkOstream_hkOstream_FromMemory(char* a1, void* a2, unsigned int a3, unsigned char a4);  // 140aaed20
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" long long hkTrackerTypeTreeParser_parseType_b9aa0(char* a1, char* a2);  // 140ab9aa0
-extern "C" void sub_140abb980(void* a1, void* a2);
+extern "C" void hkTrackerTypeTreeNode_dumpType_bb980(void* a1, void* a2);  // 140abb980
 extern "C" hkMemoryTracker__TypeDefinition* hkMemoryTracker_findTypeDefinition(void* a1, void* a2);  // 140ac20b0
 extern "C" void* hkMemoryTracker_findClassDefinition_c2210(void* a1, void* a2);  // 140ac2210
 extern "C" void* hkMemoryTracker_getInstance();  // 140ac2240
@@ -104,7 +104,7 @@ extern "C" hkTrackerTypeLayout* sub_140ac3a40(Struct_140ac3a40_a1* a1, int* a2) 
             char streamBuf[0x20];
             char strBuf[0x100];
             hkOstream_hkOstream_FromMemory(streamBuf, strBuf, 0x100u, 1u);
-            sub_140abb980(a2, streamBuf);
+            hkTrackerTypeTreeNode_dumpType_bb980(a2, streamBuf);
             hkMapBase_insert_a6a60((Map*)&a1->unk20, &hkContainerHeapAllocator_s_alloc, (unsigned long long)a2, 1ULL);
             hkOstream_dtor_aeed0((void**)streamBuf);
         }

@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_141544da0_p) == 0x18, "Struct_141544da0_p layout");
 
 extern "C" unsigned int BSGraphics_State_FlushDeferredState(char a1);  // 141010de0
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
-extern "C" int sub_141015790(void* a1);
+extern "C" int GetDepthStencilTarget_MAIN(void* a1);  // 141015790
 extern "C" unsigned int ImageSpaceEffectTemporalAA_GetHistoryTarget();  // 14153c900
 extern "C" void sub_141545360(void* a1);
 extern "C" RenderViewState* BSGraphics_ComputeJitterConstants(void* a1, void* a2, int a3, float a4, float a5);  // 1415455c0
@@ -175,7 +175,7 @@ extern "C" int sub_141544da0(Struct_14101e4e0* self /* src: GUESS (medium) */, i
         g_BSGraphics_Renderer_Init_07b70_int = mask8;
     }
 
-    int dsIdx = sub_141015790(BSGraphics_gRenderTargetManager);
+    int dsIdx = GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager);
     uint64_t srv3 = (dsIdx == -1) ? 0 : *(uint64_t*)&((Struct_141544da0_poolBase_el_b*)((Struct_141544da0_poolBase_hh*)poolBase)->unk20A0)[(int64_t)dsIdx].unk00;
     mask4 = g_BSGraphics_Renderer_Init_07b70_index;
     if (g_BSGraphics_Renderer_Init_07b70_ptr_4 != srv3) {

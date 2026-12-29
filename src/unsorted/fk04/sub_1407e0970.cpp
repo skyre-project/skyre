@@ -1,4 +1,4 @@
-// name: TraverseNodeApplyExtraData  // src: GUESS (confidence: low) (recurses over NiNode children, applies sub_1407e1460 to a found extra-data block, stops early when r)
+// name: BeamProjectile::RegisterProceduralGeomSinks  // src: COMMUNITY (CrashLogger; the code agrees: traverses nodes registering sink on procedural lightning controller)
 // sub_1407e0970: recursively apply sub_1407e1460 to extra data on a NiNode tree
 #include "types/NiNode.h"
 #include "types/BSFadeNode.h"

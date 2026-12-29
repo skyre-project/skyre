@@ -22,7 +22,7 @@ extern "C" int DAT_1420d910c;
 extern "C" char DAT_143335600[];
 extern "C" char DAT_143435cb0[];
 
-extern "C" int sub_141015790(void*);
+extern "C" int GetDepthStencilTarget_MAIN(void*);  // 141015790
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(char* obj, int a, int b, int c, bool d);  // 141015670
 extern "C" unsigned long long ImageSpaceTexture_SetTextureDepthBuffer(void* a, unsigned int b);  // 141554f90
 extern "C" void sub_141555130(void* a, unsigned int b);
@@ -44,14 +44,14 @@ extern "C" void sub_141530670(Struct_141530670_self* self /* src: GUESS (medium)
         mode = 5;
     }
     g_Main_Swap_int_2 = mode;
-    size = sub_141015790(BSGraphics_gRenderTargetManager);
+    size = GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager);
     ImageSpaceTexture_SetTextureDepthBuffer(&self->unk1C8, size);
     sub_141555130(&self->unk1C8, 0);
     ImageSpaceEffect_SetEffectTexture((ImageSpaceEffect*)&self->unk90, 1, &self->unk1C8, 0);
     ImageSpaceShaderParam_SetPixelConstant_2b1b0(params, 0, g_BSShaderAccumulator_SelectActiveLights_pScreenPoint, 0x100);
     *(unsigned char*)&params->SLIMode = 0;
     BSImagespaceShader_Render_64e30(&self->unk90, input, params);
-    targetId = sub_141015790(BSGraphics_gRenderTargetManager);
+    targetId = GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager);
     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, targetId, 3, 0, false);
     g_Main_Swap_int_2 = 2;
 }

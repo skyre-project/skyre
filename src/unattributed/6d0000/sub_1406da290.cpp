@@ -1,4 +1,4 @@
-// name: SpellsLearned::GetEventSourceHandler  // src: GUESS (confidence: low) (thin wrapper; calls SpellsLearned::GetEventSource, then passes its result and &a1 to another routine)
+// name: SpellsLearned::SendEvent  // src: COMMUNITY (CrashLogger; the code agrees: gets SpellsLearned event source and sends event)
 // sub_1406da290: returns sub_1406db0e0(sub_1406db6d0(a1..a4), &a1)
 struct Opaque_1406da290_eventSource;
 

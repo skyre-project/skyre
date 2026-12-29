@@ -70,7 +70,7 @@ struct UI_image2 : public UI_element2 {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Render();                           // sub_141609e40
-    SKD_METHOD UI_image2* Menu();                       // sub_14160a6e0
+    SKD_METHOD UI_image2* ctor();                       // sub_14160a6e0
     SKD_METHOD void MoveCenterTo(float x /* src: GUESS (high) */, float y /* src: GUESS (high) */); // sub_141609d70
     SKD_METHOD bool BoundsRect2D_TestPoint(const float* pt, void* out__p); // sub_141609e00
 };

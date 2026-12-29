@@ -391,7 +391,7 @@ extern "C" void BSCullingProcess_Reset(char* a1);  // 140fee050
 extern "C" void BSCullingProcess_ProcessNonRecurse(char* a1, long long a2);  // 140fee1d0
 extern "C" void BSCullingProcess_ProcessPendingGeometry(char* a1);  // 140fee400
 extern "C" void BSCullingProcess_ProcessObjectArray(char* a1, long long a2, NiCamera* a3, unsigned char a4, char a5);  // 140fee650
-extern "C" void* sub_140ff5c90(char* a1, NiCullingProcess* a2, char a3);
+extern "C" void* BSGeometryListCullingProcess_SubmitCollectedGeometry(char* a1, NiCullingProcess* a2, char a3);  // 140ff5c90
 extern "C" NiCullingProcess* BSCullingProcess_CopyCullingState(int a1, char* a2, char* a3);  // 14152be10
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -468,13 +468,13 @@ struct Struct_14065e610_v52 {
 };
 static_assert(sizeof(Struct_14065e610_v52) == 0x18, "Struct_14065e610_v52 layout");
 }
-extern "C" void BSTArray_NiPointer_NiAVObject_Add(void* self, NiAVObject* p);
-extern "C" unsigned long long TES_GetWorldSpace(char* a);
-extern "C" unsigned long long TESWaterSystem_GetWaterRoot(char* a);
-extern "C" NiNode* TESObjectCELL_Get3D(char* cell);
-extern "C" unsigned char BSPortalGraph_IsCompatibleEntry(char* a, char* b);
-extern "C" long long BSPortalGraphEntry_SetPortalGraph(BSPortalGraphEntry* self, BSPortalGraph* a2);
-extern "C" void BSTArray_NiPointer_PushBack_5fba0(void* arr, BSPortalSharedNode* val);
+extern "C" void BSTArray_NiPointer_NiAVObject_Add(void* self, NiAVObject* p);  // 140222820
+extern "C" unsigned long long TES_GetWorldSpace(char* a);  // 1401a2610
+extern "C" unsigned long long TESWaterSystem_GetWaterRoot(char* a);  // 14052c540
+extern "C" NiNode* TESObjectCELL_Get3D(char* cell);  // 1402be360
+extern "C" unsigned char BSPortalGraph_IsCompatibleEntry(char* a, char* b);  // 140fdadb0
+extern "C" long long BSPortalGraphEntry_SetPortalGraph(BSPortalGraphEntry* self, BSPortalGraph* a2);  // 140fd9760
+extern "C" void BSTArray_NiPointer_PushBack_5fba0(void* arr, BSPortalSharedNode* val);  // 14065fba0
 extern "C" char** DAT_1434362a0;
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" TES* DAT_1432303b8;
@@ -521,11 +521,11 @@ __forceinline unsigned PushSlot(char* slot, char* obj) {
 }
 
 }
-extern "C" void TaskGroupHandle_Wait(void* a);
+extern "C" void TaskGroupHandle_Wait(void* a);  // 140ebb1d0
 extern "C" void sub_140ebb260(void* a);
 extern "C" char DAT_14332e2e8[];
 extern "C" long long DAT_14332e2c8;
-extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);
+extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);  // 140ce0c10
 // 140ce0c10: src: GUESS (medium) parameter names of BSTArray_ResizeCapacity
 namespace {
 struct AllocF {
@@ -980,7 +980,7 @@ void BSCullingProcess::Process(int mode /* src: GUESS (medium) */, unsigned int 
     } else if (mode == 1) {
         BSCullingProcess_ProcessObjectArray((char*)process, *(long long*)&this->planes.cullingPlanes[0].constant, visibleArray, ((Struct_14152b740_this*)this)->unk61, 0);
     } else if (mode == 2) {
-        sub_140ff5c90(*(char**)&this->frustum.fNear, process, 0);
+        BSGeometryListCullingProcess_SubmitCollectedGeometry(*(char**)&this->frustum.fNear, process, 0);
     }
 
     if (flags == 0) {

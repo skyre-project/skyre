@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_1401b3290_nodeBase) == 0x150, "Struct_1401b3290_node
 }
 extern "C" void TESWorldSpace_ClearPortalGraph(void*);  // 14030fa00
 extern "C" void TESWorldSpace_FreeLoadedWorldData(void*);  // 14030d780
-extern "C" bool sub_1402c9600(void* cell);  // 1402c9600
+extern "C" bool TESObjectCELL_IsReferenceListLocked(void* cell);  // 1402c9600
 extern "C" void TESDataHandler_UnloadCell_bbc80(TESDataHandler*, TESObjectCELL*);  // 1401bbc80
 extern "C" void BGSTerrainManager_UnloadAll(BGSTerrainManager*, bool, unsigned char);  // 1405169f0
 extern "C" TESDataHandler* DAT_14219ded8;
@@ -80,7 +80,7 @@ extern "C" void sub_1401b3290(Struct_1401b3290_node* node /* src: GUESS (medium)
             Struct_1401b3290_entry* entry = (Struct_1401b3290_entry*)*(char**)(byteOffset + (char*)nodeBase->unkD0);  // src: GUESS (medium)
             if (entry != 0 && (entry->unk44 < 6 || 7 < entry->unk44) &&
                 ((entry->unk10 >> 0x15) & 1) == 0) {
-                char released = sub_1402c9600(entry);  // src: GUESS (low)  // retail 0x1401b3330: rcx = the cell
+                char released = TESObjectCELL_IsReferenceListLocked(entry);  // src: GUESS (low)  // retail 0x1401b3330: rcx = the cell
                 if (released == 0) {
                     TESDataHandler_UnloadCell_bbc80(g_pTESDataHandler, (TESObjectCELL*)*(void**)(byteOffset + (char*)nodeBase->unkD0));
                     *(void**)(byteOffset + (char*)nodeBase->unkD0) = 0;
@@ -117,7 +117,7 @@ extern "C" void sub_1401b3290(Struct_1401b3290_node* node /* src: GUESS (medium)
             unsigned long long byteOffset2 = index2 * 8;  // src: GUESS (medium)
             char* entry2 = *(char**)(byteOffset2 + (char*)nodeBase->unkC8);  // src: GUESS (medium)
             if (entry2 != 0 && (nodeBase->unkC0 == 0 || entry2 != (char*)nodeBase->unkC0) &&
-                sub_1402c9600(entry2) == 0) {  // retail 0x1401b33d1: rcx = the cell
+                TESObjectCELL_IsReferenceListLocked(entry2) == 0) {  // retail 0x1401b33d1: rcx = the cell
                 TESDataHandler_UnloadCell_bbc80(g_pTESDataHandler, (TESObjectCELL*)*(void**)(byteOffset2 + (char*)nodeBase->unkC8));
                 *(void**)(byteOffset2 + (char*)nodeBase->unkC8) = 0;
             }

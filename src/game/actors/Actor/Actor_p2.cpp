@@ -1150,7 +1150,7 @@ extern "C" void AIProcess_QueueDialogueToSay(AIProcess* self, Actor* actor, int 
 extern "C" float AIProcess_GetBreathTimer(AIProcess* rec);  // 1406f5220
 extern "C" void AIProcess_SetHigh_BreathTimer(void* a, float b);  // 1406f5200
 extern "C" float Actor_GetMovementSpeed(Actor* a1, char* a2, int a3);  // 140692800
-extern "C" float sub_140421420(int a);
+extern "C" float GamePlayFormulas_SwimBreathDamage(int a);  // 140421420
 extern "C" bool Actor_DoDamage(Actor* self, float amount, Actor* src, unsigned char flag);  // 1406797c0
 extern "C" void Actor_TriggerPain(Actor* self, bool p2, bool p3);  // 14069bc90
 extern "C" void* BGSAudio_GetSoundDescriptor_59a70(void* a1);  // 140559a70
@@ -1360,8 +1360,8 @@ extern "C" void DialogueItem_dtor(char* self);  // 1405ec640
 extern "C" void* DialogueItem_GetCurrentResponse(void* self);  // 1405ec790
 extern "C" void DialogueItem_RunResult(char* self, unsigned a, bool b);  // 1405ec7b0
 extern "C" void* sub_1405edf10(void* self);
-extern "C" long long sub_1405efdf0(MenuTopicManager* a1, char a2);
-extern "C" unsigned long long sub_1405f0a10(Actor* self, TESObjectREFR* src);
+extern "C" long long MenuTopicManager_AdvanceCurrentResponse(MenuTopicManager* a1, char a2);  // 1405efdf0
+extern "C" unsigned long long MenuTopicManager_SetLastSpeaker_f0a10(Actor* self, TESObjectREFR* src);  // 1405f0a10
 extern "C" unsigned char Actor_IsInDialoguewithPlayer(Actor* p1);  // 140672e00
 extern "C" int* Actor_GetHeadingTarget(Actor* a1, int* a2);  // 140693b20
 extern "C" void sub_1406f1bd0(char* a, char* b);
@@ -2527,7 +2527,7 @@ L7a8:
         if (((char*)this) != TESObjectREFR_pPlayerRefr) goto L9ff;
         {
             float tw = ((float (*)(char*, int))vf(&static_cast<ActorValueOwner&>(*this), SlotOf(ActorValueOwner, GetBaseActorValue)))((char*)&static_cast<ActorValueOwner&>(*this), 0x18);
-            float k = sub_140421420(tw);
+            float k = GamePlayFormulas_SwimBreathDamage(tw);
             this->DoDamage(k * appTimer_2, 0, 0);
         }
         h60.id = 0xffffffffu;
@@ -3990,7 +3990,7 @@ void Actor::UpdateSoundCallBack() {
                         (MenuTopicManager_pInstance)->lastTopicInfo = nullptr;
                         AIProcess_SetHigh_AwarePlayerTimer((char*)this->currentProcess, fAIWaitingforScriptCallback);
                     } else {
-                        sub_1405f0a10((Actor*)topicManager, nullptr);
+                        MenuTopicManager_SetLastSpeaker_f0a10((Actor*)topicManager, nullptr);
                     }
                 }
                 AIProcess_ClearActionHeadtrackTarget((char*)this->currentProcess, 1);
@@ -4030,7 +4030,7 @@ void Actor::UpdateSoundCallBack() {
             AIProcess_ClearLipAnim(this->currentProcess, this);
             if (!*(unsigned char*)&(MenuTopicManager_pInstance)->skipNextVoiceAdvance) {
                 *(unsigned char*)&(MenuTopicManager_pInstance)->waitingToAdvance = 1;
-                sub_1405efdf0(MenuTopicManager_pInstance, 0);
+                MenuTopicManager_AdvanceCurrentResponse(MenuTopicManager_pInstance, 0);
                 const char* name = this->GetFormEditorID();
                 DebugLog_Printf(str_SAdvancingTheScriptOnCallBackFromVoice, name);
             }

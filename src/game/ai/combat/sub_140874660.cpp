@@ -1,4 +1,4 @@
-// name: FindEntryByKey  // src: GUESS (confidence: low) (scans 0x18-byte slot table at +0x28 for occupied entry whose key equals *a2, returns payload or 0)
+// name: CombatBehaviorTreeManager::FindRootNode  // src: COMMUNITY (CrashLogger; the code agrees: finds behavior tree root by name in tree manager)
 // sub_140874660: scan 0x18-byte slot table at a1+0x28 (count at a1+0xC) for entry whose key matches *a2; returns node or 0
 #include "types/Struct_140874660.h"
 #include "types/CombatBehaviorTreeRootNode.h"

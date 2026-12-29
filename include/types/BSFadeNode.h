@@ -171,7 +171,7 @@ struct BSFadeNode : public NiNode {
     SKD_METHOD int GetCollisionObjectIndexInSceneGraph(long long data /* src: GUESS (low) */, char flagA /* src: GUESS (low) */, char flagB /* src: GUESS (low) */, char flagC /* src: GUESS (low) */); // sub_140223d10
     SKD_METHOD bool sub_14021f1d0(int flags /* src: GUESS (medium) */); // sub_14021f1d0
     SKD_METHOD unsigned int sub_141061340(void* context /* src: GUESS (low) */);    // sub_141061340
-    SKD_METHOD long long sub_14026eb30(unsigned idx /* src: GUESS (medium) */); // sub_14026eb30
+    SKD_METHOD long long GetFurnitureMarkerAt(unsigned idx /* src: GUESS (medium) */); // sub_14026eb30
     SKD_METHOD char CopyMembers_1414e58d0(BSFadeNode* dst /* src: GUESS (medium) */, NiCloningProcess* ctx /* src: GUESS (low) */); // sub_1414e58d0
     SKD_METHOD unsigned char Init();                    // sub_1414e5eb0
     SKD_METHOD float* GetMeshLODFadeDistances(float* outA /* src: GUESS (medium) */, float* outB /* src: GUESS (medium) */); // sub_1414e6740

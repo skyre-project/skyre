@@ -74,7 +74,7 @@ extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_AddEventSink(long long* param_1, long long param_2);  // 1402fe580
 extern "C" char DAT_1418277a8[];
-extern "C" unsigned long sub_140eec430(long long* p);
+extern "C" unsigned long QueueNiRefObjectForDeferredRelease(long long* p);  // 140eec430
 extern "C" void sub_140981b10(void* p);
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" ActorValueInfo* ActorValueList_GetActorValueInfo(unsigned int a1);  // 1404432f0
@@ -99,8 +99,8 @@ struct LookupVisitor {
     int pad;
 };
 }
-extern "C" void SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask(void* self);
-extern "C" bool IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53f00(void* p, float f);
+extern "C" void SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask(void* self);  // 140556500
+extern "C" bool IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53f00(void* p, float f);  // 140553f00
 extern "C" char DAT_14327560c[];
 struct IAnimationGraphManagerHolder;
 struct NiAVObject;
@@ -116,13 +116,13 @@ extern "C" char DAT_14219e810[];
 extern "C" int DAT_14219f1dc;
 extern "C" unsigned DAT_14369a278;
 extern "C" float DAT_1417f7cf0;
-extern "C" void AtExit_SharedRandomGenerator(void);
-extern "C" unsigned char IAnimationGraphManagerHolder_SetAnimationGraphTargets_53cb0(IAnimationGraphManagerHolder* a, NiAVObject* b);
-extern "C" char* MersenneTwister_ctor(void* a);
-extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
+extern "C" void AtExit_SharedRandomGenerator(void);  // 14173f640
+extern "C" unsigned char IAnimationGraphManagerHolder_SetAnimationGraphTargets_53cb0(IAnimationGraphManagerHolder* a, NiAVObject* b);  // 140553cb0
+extern "C" char* MersenneTwister_ctor(void* a);  // 140ce4400
+extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_1409804a0  name: StatsNode::StatsNode  // src: LE_MAP (order: between 140980460 and 140980950, callees or strings agree)
 StatsNode* StatsNode::Construct(int unk44 /* src: GUESS (low) */, int flags40 /* src: GUESS (medium) */, int unk48 /* src: GUESS (low) */, char* ref50 /* src: GUESS (medium) */, char* ref58 /* src: GUESS (medium) */) {
@@ -220,7 +220,7 @@ StatsNode* StatsNode::DeletingDtor(unsigned int freeFlags /* src: GUESS (low) */
             unk50Release->DeleteThis();
     }
     // BindSlotRef (RefHandleTable) takes the handle-table slot by address
-    sub_140eec430((long long*)&unk50Ref);
+    QueueNiRefObjectForDeferredRelease((long long*)&unk50Ref);
     NiNode* unk50After = unk50Ref;  // src: GUESS (medium)
     if (unk50After && _InterlockedExchangeAdd((volatile long*)&unk50After->_refCount, -1) == 1)
         ((void (*)(long long))(*(const NiNode_vtbl**)unk50After)->DeleteThis)((long long)unk50After);

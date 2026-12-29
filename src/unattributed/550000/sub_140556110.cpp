@@ -1,4 +1,4 @@
-// name: NotifyTargetWithKey  // src: GUESS (confidence: low) (calls target vtable slot +0x40 with *key, then sets key byte+4 flag; returns 1)
+// name: RagdollSystemUtils::ChangeMotionOnAttachments::operator  // src: COMMUNITY (CrashLogger; the code agrees: ragdoll visitor calling driver vslot with motion value, marks handled)
 // sub_140556110: if (*a2) { (*a2)->vfunc+0x40(*a1); a1->byte4 = 1; } return 1;
 
 namespace {

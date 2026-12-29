@@ -22,7 +22,7 @@ struct Struct_140cd50a0_pending {
 };
 static_assert(sizeof(Struct_140cd50a0_pending) == 0x8, "Struct_140cd50a0_pending layout");
 }
-extern "C" void BSGameSound_dtor_d5300(void* p /* src: GUESS (medium) */, int flag /* src: GUESS (low) */);
+extern "C" void BSGameSound_dtor_d5300(void* p /* src: GUESS (medium) */, int flag /* src: GUESS (low) */);  // 140cd5300
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
 namespace {
 struct PoolNode {
@@ -65,9 +65,9 @@ struct Struct_140cd5210_self {
 static_assert(sizeof(Struct_140cd5210_self) == 0x8, "Struct_140cd5210_self layout");
 }
 struct PoolNode_140cd5210;
-extern "C" void* SoundMessageStack_Pop(void* self);
-extern "C" unsigned long sub_140eec430(void* p);
-extern "C" void operator_delete_sized(void* block, unsigned long long size);
+extern "C" void* SoundMessageStack_Pop(void* self);  // 140cd5130
+extern "C" unsigned long QueueNiRefObjectForDeferredRelease(void* p);  // 140eec430
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140cd50a0  name: SoundMessageStack::Push  // src: LE_MAP (?Push@SoundMessageStack@@QAEXAAPAVBSSoundMessage@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Timed-out pending-entry release or push onto a0+8 list (sub_140cd50a0).
@@ -127,7 +127,7 @@ long long SoundMessageStack::DrainPendingNodes() {
             if (ref) {
                 long long refCopy = (long long)ref;  // src: GUESS (medium) local copy passed by address
                 _InterlockedIncrement((volatile long*)&ref->unk08);
-                sub_140eec430(&refCopy);
+                QueueNiRefObjectForDeferredRelease(&refCopy);
                 long long refOwned = refCopy;  // src: GUESS (low) copy taken after the call
                 if (refCopy && _InterlockedExchangeAdd((volatile long*)&((Struct_140cd5210_ref*)refCopy)->unk08, -1) == 1)
                     ((NiRefObject*)refOwned)->DeleteThis();

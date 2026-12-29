@@ -125,7 +125,7 @@ extern "C" char* BSPortalGraphEntry_ctor(void* p);  // 140fd92c0
 extern "C" NiCamera* NiCamera_ctor(void* p);  // 140eef9a0
 extern "C" void sub_141586c90(BSParabolicCullingProcess* self, char* cam, float p3, char flag);
 extern "C" void BSLight_AddAffectedGeometry(BSLight* geom);  // 141577100
-extern "C" void sub_141577170(BSLight* geom);
+extern "C" void BSLight_RemoveStaleGeometry(BSLight* geom);  // 141577170
 extern "C" void BSTArray_NiPointer_NiAVObject_Add(void* arr, void* v);  // 140222820
 extern "C" void BSLight_AddObject(BSLight* geom, void* light, BSParabolicCullingProcess* list, char primary);  // 141576390
 extern "C" void BSLight_AddObjectCullVis(BSLight* geom, void* light, char* list, char primary);  // 141576490
@@ -490,5 +490,5 @@ extern "C" void sub_141512540(char* scene, BSLight* geom, Struct_140222820* outL
     }
 
     if (!VIsAttached((char*)geom))
-        sub_141577170(geom);
+        BSLight_RemoveStaleGeometry(geom);
 }

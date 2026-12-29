@@ -718,7 +718,7 @@ extern "C" void BSJobs_JobList_Submit(void* a, Struct_140ebb1b0* b, Opaque_140eb
 extern "C" void Main_DrawWorld_UpdateWater(void* a1);  // 140657930
 extern "C" void TaskGroupHandle_Wait(char* a);  // 140ebb1d0
 extern "C" long long ShadowSceneNode_ProcessAllQueuedLights(long long a1);  // 14150e040
-extern "C" void sub_141537fd0(void* a1);
+extern "C" void Main_QueueListAccumulationJobs(void* a1);  // 141537fd0
 extern "C" __int64 sub_140658700(Main* a1, char a2);
 extern "C" void PlayerCamera_GetCameraPosition_f8c10(PlayerCamera* a1, void* a2);  // 1408f8c10
 extern "C" void* PlayerCharacter_AdjustFirstPersonLight(char* a1, float* a2);  // 1407550d0
@@ -727,33 +727,33 @@ extern "C" void sub_14101cb50(void* a1, NiCamera* a2, unsigned char a3, void* a4
 extern "C" int BSThreadStagesManager_SetThreadStage(unsigned idx);  // 140ec1d30
 extern "C" void UpdatePreviousFrameHistory(void* a1);  // 14101ca60
 extern "C" void BSGraphics_State_SetCameraData(void* a1, NiCamera* a2, unsigned int a3);  // 14101c660
-extern "C" void sub_141538430();
+extern "C" void DrawWorld_RenderShadowCasters();  // 141538430
 extern "C" void* GetGlobal_37410();  // 141537410
 extern "C" int* BSGraphics_GetVolumetricLightingDefaults();  // 141530c50
 extern "C" void BSGraphics_VolumetricLightingNoiseBlur(void* a1, NiCamera* a2, unsigned char a3);  // 1415312d0
 extern "C" char* Actor_QMovementControllerNPC(char* a);  // 1406a51b0
-extern "C" void sub_141538fa0(unsigned char a1, unsigned char a2);
+extern "C" void RenderDepth(unsigned char a1, unsigned char a2);  // 141538fa0
 extern "C" void BSGraphics_State_UpdateCameraData(unsigned char a1);  // 141539a70
 extern "C" void Precipitation_UpdateOcclusionMask_Thunk();  // 14153a630
 extern "C" void EmptyFunction_30e50(unsigned int a1);  // 141530e50
 extern "C" void sub_14065f910(Holder* a1);
-extern "C" void sub_141537f60();
+extern "C" void PrepareMainDepthPrepass();  // 141537f60
 extern "C" unsigned int ImageSpaceEffectTemporalAA_GetHistoryTarget();  // 14153c900
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned slot, int v, int mode, char flush);  // 1410155b0
-extern "C" __int64 sub_14100a4c0(char* a1);
+extern "C" __int64 BSGraphics_Renderer_ClearRenderTargetViewNone(char* a1);  // 14100a4c0
 extern "C" float BSGraphics_Renderer_RestorePreviousClearColor(char* a);  // 14100a460
 extern "C" void Main_RenderWorld(unsigned char a1);  // 141539f10
 extern "C" unsigned int sub_1415209f0(char* a);
 extern "C" char sub_14153a640();
 extern "C" void sub_141520c90(char* a, unsigned int b);
 extern "C" DWORD sub_141537a80();
-extern "C" void sub_141537b10(unsigned char a1, unsigned char a2);
+extern "C" void Main_RenderFirstPersonView(unsigned char a1, unsigned char a2);  // 141537b10
 extern "C" long long sub_1415376b0();
 extern "C" void sub_1406e4a90(bool set);
 extern "C" void sub_1415436b0(void* a1, void* a2);
 extern "C" long long sub_14153ac00(unsigned a1);
 extern "C" long long sub_14153abb0();
-extern "C" __int64 sub_14153a5b0();
+extern "C" __int64 Main_PostRenderCleanup();  // 14153a5b0
 typedef uint8_t u8;
 struct LNode {
     volatile signed __int32* item;
@@ -778,7 +778,7 @@ extern "C" void BSTreeManager_Update(char* a1, char* a2, char a3);  // 14043f1a0
 extern "C" void* sub_1404d45c0(void);
 extern "C" int sub_14055a0d0();
 extern "C" void sub_1405d9500(char* a);
-extern "C" long long sub_1405e8a50();
+extern "C" long long fUnkSoundUpdate();  // 1405e8a50
 extern "C" bool sub_14060e990(int id);
 extern "C" int sub_14060eaf0();
 extern "C" DWORD JobListManager_WaitForJobCompletion();  // 14060eb80
@@ -819,7 +819,7 @@ extern "C" void EmptyFunction_83e30();  // 140983e30
 extern "C" void EmptyFunction_83e40();  // 140983e40
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" void* sub_140992740();
-extern "C" void* sub_1409928f0(void* a1);
+extern "C" void* Console_ProcessConsoleCommandQueue(void* a1);  // 1409928f0
 extern "C" void SkyrimVM_Update(long long a1, float a2);  // 1409d7450
 extern "C" void sub_1409d8410(long long a1, float a2);
 extern "C" long long SkyrimVM_DispatchPostRenderCalls(long long a1, float a2);  // 1409d8520
@@ -853,7 +853,7 @@ extern "C" void BSPlatform_BSBethesdaPlatform_Update(char* a1);  // 141252f10
 extern "C" void ImageSpaceManager_ResetToBaseData_eec10(char* a1);  // 1414eec10
 extern "C" void ImageSpaceManager_FinishApplyModifiers(char* a);  // 1414eed00
 extern "C" void** ShadowSceneNode_UpdateOcclusionPlaneVisibility(char* a1, NiCamera* a2);  // 141510b60
-extern "C" void sub_141537a20(float x);
+extern "C" void Main_UpdateFOV(float x);  // 141537a20
 extern "C" void sub_14154af70(char* a);
 extern "C" void sub_1415993c0(void*** a);
 extern "C" void*** sub_14159de50();
@@ -1531,7 +1531,7 @@ __forceinline void AddCamera(NiCamera* camera, bool unk) { sub_14101cb50(g_BSGra
 __forceinline void UseCamera(NiCamera* camera) { BSGraphics_State_SetCameraData(g_BSGraphics_ShadowSampleSet, camera, 1); }
 __forceinline void SetTarget(unsigned slot, int target) { BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, slot, target, kSetTargetMode, 1); }
 __forceinline void SetClearColor(float red, float green) { BSGraphics_Renderer_SetClearColor(BSGraphics_gRenderer, red, green, 0.0f, 0.0f); }
-__forceinline void ClearTarget() { sub_14100a4c0(BSGraphics_gRenderer); }
+__forceinline void ClearTarget() { BSGraphics_Renderer_ClearRenderTargetViewNone(BSGraphics_gRenderer); }
 __forceinline void ClearDepth() { BSGraphics_Renderer_RestorePreviousClearColor(BSGraphics_gRenderer); }
 __forceinline bool IsGamePaused() { return ((UI*)UI_pInstance)->numPausesGame != 0; }
 
@@ -1575,7 +1575,7 @@ __forceinline void CullWorld(Main* main, NiCamera* camera, bool drawsFirstPerson
         wasHidden = sun->sunGlareNode->flags & kHidden;
         sun->sunGlareNode->flags |= kHidden;
     }
-    sub_141537fd0(camera);
+    Main_QueueListAccumulationJobs(camera);
     if (hidesGlare) {
         if (wasHidden)
             sun->sunGlareNode->flags |= kHidden;
@@ -1610,7 +1610,7 @@ __forceinline void PrepareCameras(NiCamera* camera, bool drawsFirstPerson) {
     AddCamera(camera, true);
     UpdatePreviousFrameHistory(g_BSGraphics_ShadowSampleSet);
     UseCamera(camera);
-    sub_141538430();
+    DrawWorld_RenderShadowCasters();
 }
 
 __forceinline void BlurVolumetricLight(NiCamera* camera) {
@@ -1713,7 +1713,7 @@ __forceinline void DrawFirstPerson(int fillMode, bool isUnkState) {
     SetTarget(1, kMotionVectors);
     SetTarget(2, kNormals);
     SetFillMode(fillMode);
-    sub_141537b10(IsGamePaused(), isUnkState);
+    Main_RenderFirstPersonView(IsGamePaused(), isUnkState);
     SetFillMode(0);
     MoveModelToOrigin();
     sub_1415376b0();
@@ -1749,7 +1749,7 @@ __int64 Main::DrawWorldStandard(unsigned int target, unsigned char isMainMenuOpe
 
     g_Main_DrawWorldStandard_flag_2 = UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->mapMenu);  // UI::IsMenuOpen
     const bool isUnkState = IsUnkStateOfPlayer();
-    sub_141538fa0(drawsFirstPerson, isUnkState);
+    RenderDepth(drawsFirstPerson, isUnkState);
     BSGraphics_State_UpdateCameraData(1);
     Precipitation_UpdateOcclusionMask_Thunk();
     UseCamera(camera);
@@ -1758,7 +1758,7 @@ __int64 Main::DrawWorldStandard(unsigned int target, unsigned char isMainMenuOpe
 
     StartClearingLists();
     SetSkyColors();
-    sub_141537f60();
+    PrepareMainDepthPrepass();
     if (g_Main_DrawWorldStandard_flag)
         *(__m128*)((Struct_140656e60_DAT_143436220*)g_pNiCamera_2)->unk174 = kVec4_0_1_1_0;
     const int fillMode = g_pMainShadowSceneNode->wireframe ? 1 : 0;
@@ -1780,7 +1780,7 @@ __int64 Main::DrawWorldStandard(unsigned int target, unsigned char isMainMenuOpe
         BSThreadStagesManager_SetThreadStage(kWaitUnk7);
     if (DAT_1433d3d12 && g_BSGraphics_SetWireframeMode_flag)
         DrawAmbientOcclusion(camera, target);
-    return sub_14153a5b0();
+    return Main_PostRenderCleanup();
 }
 
 // sub_140658870  name: Main::OnIdle  // src: LE_MAP (?OnIdle@Main@@QAEXXZ, matched by unique string "Hitched from shader compile")
@@ -2040,7 +2040,7 @@ main_body:
 
     _mm_storeu_ps((float*)((Struct_140658870_camera*)Main_spWorldRoot->camera)->unk174, _mm_loadu_ps((const float*)g_Main_vector));
     ((Struct_140658870_ret*)(GetGlobal_37410()))->unk28 = (char*)Main_spWorldRoot;
-    sub_141537a20(PlayerCamera_pInstance->worldFOV);
+    Main_UpdateFOV(PlayerCamera_pInstance->worldFOV);
 
     if (sub_14060e990(1)) {
         BSThreadStagesManager_WaitOnThreadStage(nullptr, (char*)1);
@@ -2108,7 +2108,7 @@ main_body:
 
     if (!advanceTime) {
         UI_AdvanceMenus(UI_pInstance);
-        sub_1409928f0(sub_140992740());
+        Console_ProcessConsoleCommandQueue(sub_140992740());
     }
 
     if (PlayerCharacter_TestDragonRideTargetLocked((char*)(*(PlayerCharacter**)&g_pPlayer))) {
@@ -2117,7 +2117,7 @@ main_body:
 
     if (!advanceTime) {
         BSMusicManager_Update(((void*)g_pBSMusicManager));
-        sub_1405e8a50();
+        fUnkSoundUpdate();
         sub_14055a0d0();
         {
             TagScope_140658870 tagScope2(0x4E);

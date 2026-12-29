@@ -245,7 +245,7 @@ extern "C" char DAT_141b48b08[];
 extern "C" char DAT_141b48b20[];
 extern "C" BSEffectShader* DAT_1434866e8;
 extern "C" void BSGraphics_Renderer_ApplyState(long long self, char flag);  // 14100a050
-extern "C" int sub_141015790();
+extern "C" int GetDepthStencilTarget_MAIN();  // 141015790
 extern "C" void EmptyFunction_79240();  // 141579240
 extern "C" char DAT_143331f40[];
 extern "C" char DAT_143335600[];
@@ -379,7 +379,7 @@ void BSEffectShader::RestoreTechnique(long long flags /* src: GUESS (low) */) {
             g_BSGraphics_ExecuteImagespacePass_flag = 0;
         }
         BSGraphics_Renderer_ApplyState((long long)BSGraphics_gRenderer, 1);
-        int state = ((int (*)(void*))sub_141015790)(BSGraphics_gRenderTargetManager);  // src: GUESS (low)
+        int state = ((int (*)(void*))GetDepthStencilTarget_MAIN)(BSGraphics_gRenderTargetManager);  // src: GUESS (low)
         int newFlags;  // src: GUESS (low)
         if (g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_qword == state && g_BSGraphics_Renderer_ApplyState_int == 3 && g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_int == 0) {
             newFlags = g_BSGraphics_RenderLocalMap_pStateCache;

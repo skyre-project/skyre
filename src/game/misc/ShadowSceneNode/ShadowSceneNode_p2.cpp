@@ -83,8 +83,8 @@ struct Functor {
 };
 }
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" void sub_141511ff0(void* ctx, NiNode* node);
-extern "C" void sub_141568f90(long long* arr, long long key);
+extern "C" void ShadowSceneNode_UnlinkChildLights(void* ctx, NiNode* node);  // 141511ff0
+extern "C" void BSShaderPropertyLightData_RemoveGeometryFromLights(long long* arr, long long key);  // 141568f90
 namespace {
 struct SpinLock {
     volatile unsigned long owner;
@@ -381,10 +381,10 @@ void ShadowSceneNode::ProcessQueuedRemovals(void* light__p) {
             if (VC<SlotOf(BSShadowLight, GetIsParabolicLight)>(o)) {  // class: GUESS (confidence: medium) (read, not recorded)
                 BSShaderProperty* p = (BSShaderProperty*)o->unk128;
                 if (p && p->lightData)
-                    sub_141568f90((long long*)p->lightData, (long long)o);
+                    BSShaderPropertyLightData_RemoveGeometryFromLights((long long*)p->lightData, (long long)o);
             } else {
                 NiNode* geo = (NiNode*)(CallSlot<void*>(&NiObject_vtbl::AsNode, o));  // class: GUESS (confidence: medium) (read, not recorded)
-                if (geo) sub_141511ff0(this, geo);
+                if (geo) ShadowSceneNode_UnlinkChildLights(this, geo);
             }
             for (unsigned j = 0; j < active.size; ++j) {
                 if (active.data[j] == o) {

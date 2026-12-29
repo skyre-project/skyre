@@ -1,4 +1,4 @@
-// name: IsFloatAtOffset28NonZeroAndOffset2CZero  // src: GUESS (confidence: low) (only compares float at +0x28 against zero and float at +0x2C against zero; owner class unknown)
+// name: ButtonEvent::IsDown  // src: COMMUNITY (CrashLogger; the code agrees: value nonzero and held time zero)
 // Checks whether float at +0x28 is non-zero and float at +0x2C is zero.
 
 namespace {

@@ -651,8 +651,8 @@ unsigned char TESObjectCELL::CheckShouldReset(unsigned current /* src: GUESS (lo
     return current > base && current - base > threshold;
 }
 
-// sub_1402c9600  name: TESObjectCELL::GetAllRefsLoaded  // src: GUESS (confidence: low) (tests +0x124; the cell counts as loaded)
-bool TESObjectCELL::GetAllRefsLoaded() {
+// sub_1402c9600  name: TESObjectCELL::IsReferenceListLocked  // src: COMMUNITY (CrashLogger; the code agrees: returns whether the cell spinlock count at +0x124 is nonzero)
+bool TESObjectCELL::IsReferenceListLocked_c9600() {
     SKD_FN(1402c9600);
     return this->spinLock.lockCount != 0;
 }

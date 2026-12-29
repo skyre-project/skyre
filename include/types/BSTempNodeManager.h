@@ -127,7 +127,7 @@ struct BSTempNodeManager : public NiNode {
     SKD_METHOD BSTempNodeManager* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1401b4570
     SKD_METHOD void UpdateSelectedDownwardPass(NiUpdateData* ctx /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */); // sub_140fd9010
     SKD_METHOD void UpdateRigidDownwardPass(NiUpdateData* upd /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */);      // sub_140fd9060
-    SKD_METHOD long long DecayWeights(float weight /* src: GUESS (medium) */); // sub_140fd90b0
+    SKD_METHOD long long UpdateTempNodeTimers_d90b0(float weight /* src: GUESS (medium) */); // sub_140fd90b0
 };
 
 static_assert(sizeof(BSTempNodeManager) == 0x130, "BSTempNodeManager layout");

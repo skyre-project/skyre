@@ -1,4 +1,4 @@
-// name: _StaticInit_Entry38  // src: GUESS (confidence: low) (single call registering index 38 with callbacks; compiler-generated static-init thunk pattern)
+// name: RallyEffect::Initialize  // src: COMMUNITY (CrashLogger; the code agrees: registers factory for effect archetype 38, rally)
 // sub_%(h)s (SkyrimSE.exe 1.7.104.0, %(size)s bytes): compiler-generated static-initializer thunk.
 // Registers entry #38: sub_1405d0880(&flag @ 0x1432119a2, 38, callback sub_1405e5380, ...).
 // Template family: thunks differ only in the address / index / callback arguments.

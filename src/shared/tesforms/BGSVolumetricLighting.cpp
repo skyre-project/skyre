@@ -61,9 +61,9 @@ struct TagScope_140263c80 {
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-// sub_140263850  name: TESFormBase::TESFormBase  // src: GUESS (confidence: low) (ctor shape: base init call, member init at +0x20, vtable store, flag byte at +0x1a)
+// sub_140263850  name: BGSVolumetricLighting::BGSVolumetricLighting  // src: COMMUNITY (CrashLogger; the code agrees: TESForm construct, BGSVolumetricLighting vtable, form type set)
 // sub_140263850: ctor - base init, member init at +0x20, vtable store, byte 0x89 at +0x1a, returns this
-long long* BGSVolumetricLighting::TESFormBase() {
+long long* BGSVolumetricLighting::ctor() {
     SKD_FN(140263850);
     EhGuard unwindGuard((void*)this);  // src: GUESS (medium)
     this->Construct();  // TESForm base init

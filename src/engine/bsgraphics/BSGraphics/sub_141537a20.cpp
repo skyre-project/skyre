@@ -1,4 +1,4 @@
-// name: BSGraphics::UpdateFrameDelta  // src: GUESS (confidence: low) (guarded by a flag byte, adds float arg to a global base, passes result to two calls, called from Mai)
+// name: Main::UpdateFOV  // src: COMMUNITY (CrashLogger; the code agrees: sets camera and shader manager FOV to base FOV plus argument)
 // sub_141537a20: if (!byte_143436310) { sub_141516f90(qword_1434362E8, g+x, 0, 0, 1); sub_1414ecc80(g+x); }
 #include "global_names.h"  // global names
 extern "C" char DAT_143436310[];

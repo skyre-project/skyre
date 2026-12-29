@@ -9,7 +9,7 @@
 #include "global_names.h"  // global names
 extern "C" void BSTempNodeManager_dtor(void* a);  // 140fd8fa0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" long long sub_140fd90b0(BSTempNodeManager* self, float weight);
+extern "C" long long BSTempNodeManager_UpdateTempNodeTimers(BSTempNodeManager* self, float weight);  // 140fd90b0
 namespace {
 // Struct_140fd90b0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fd90b0_entry {
@@ -30,7 +30,7 @@ struct Struct_140fd90b0_node {
 static_assert(sizeof(Struct_140fd90b0_node) == 0x10, "Struct_140fd90b0_node layout");
 }
 extern "C" char DAT_14332de30[];
-extern "C" unsigned long sub_140eec430(void* p);
+extern "C" unsigned long QueueNiRefObjectForDeferredRelease(void* p);  // 140eec430
 namespace {
 struct Obj {
     void** vt;
@@ -66,14 +66,14 @@ void BSTempNodeManager::UpdateDownwardPass(NiUpdateData* ctx__p /* src: GUESS (m
     SKD_FN(140fd8fc0);
     NiUpdateData* ctx = ctx__p;
     // The first float in ctx is the value applied to this before the downward pass.
-    sub_140fd90b0(this, ctx->time);
+    BSTempNodeManager_UpdateTempNodeTimers(this, ctx->time);
     this->NiNode::UpdateDownwardPass(ctx, flags);
 }
 
 // sub_140fd9010  name: BSTempNodeManager::UpdateSelectedDownwardPass  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2d of NiAVObject; 12 of 12 other sourced functions in this slot have the name)
 void BSTempNodeManager::UpdateSelectedDownwardPass(NiUpdateData* ctx /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140fd9010);
-    sub_140fd90b0(this, *(float*)ctx);
+    BSTempNodeManager_UpdateTempNodeTimers(this, *(float*)ctx);
     this->NiNode::UpdateSelectedDownwardPass((char*)ctx, flags);
 }
 
@@ -82,14 +82,14 @@ void BSTempNodeManager::UpdateSelectedDownwardPass(NiUpdateData* ctx /* src: GUE
 void BSTempNodeManager::UpdateRigidDownwardPass(NiUpdateData* upd /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140fd9060);
     float t = *(float*)upd;  // src: GUESS (medium)  time is the first float of upd
-    sub_140fd90b0(this, t);
+    BSTempNodeManager_UpdateTempNodeTimers(this, t);
     this->NiNode::UpdateRigidDownwardPass((char*)upd, flags);
 }
 
-// sub_140fd90b0  name: BSTempNodeManager::DecayWeights  // src: GUESS (confidence: low) (subtracts a weight delta from entries in the array at self+0x118, clamps at zero, releases refcounte)
+// sub_140fd90b0  name: BSTempNodeManager::UpdateTempNodeTimers  // src: COMMUNITY (CrashLogger; the code agrees: decrements BSTempNode timers on children, detaches expired ones)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140fd90b0: decays float weights over refcounted entries at a1+0x118, then releases temporaries.
-long long BSTempNodeManager::DecayWeights(float weight /* src: GUESS (medium) */) {
+long long BSTempNodeManager::UpdateTempNodeTimers_d90b0(float weight /* src: GUESS (medium) */) {
     SKD_FN(140fd90b0);
     Guard weightGuard;
     weightGuard.p = nullptr;
@@ -143,7 +143,7 @@ long long BSTempNodeManager::DecayWeights(float weight /* src: GUESS (medium) */
                                 release(prevEntry);
                         }
                         this->DetachChildAt1(index, &weightGuard.p);
-                        result = sub_140eec430(&heldRef);
+                        result = QueueNiRefObjectForDeferredRelease(&heldRef);
                     }
                 }
             }

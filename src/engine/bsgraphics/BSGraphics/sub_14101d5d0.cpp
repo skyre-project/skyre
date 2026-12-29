@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_1420cff80[];
 extern "C" char DAT_143331f40[];
-extern "C" void sub_141009ab0(void* p);
+extern "C" void BSGraphics_Renderer_SetMinandMaxViewportDepth(void* p);  // 141009ab0
 
 struct Block1420cff80 {
     char head[0x240];
@@ -23,5 +23,5 @@ extern "C" void sub_14101d5d0(s64 a1 /* src: GUESS (low) (unused parameter) */,
     copy.f240 = x;
     copy.f244 = y;
     *globalBlock = copy;
-    sub_141009ab0(BSGraphics_gRenderer);  // notify listeners after the block is written back
+    BSGraphics_Renderer_SetMinandMaxViewportDepth(BSGraphics_gRenderer);  // notify listeners after the block is written back
 }

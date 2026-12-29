@@ -41,7 +41,7 @@ struct BGSGamebryoSequenceGeneratorHolderSingleton : public BSTSingletonSDM, pub
     SKD_METHOD char DeactivateSequenceImpl(BGSGamebryoSequenceGenerator* arGamebryoSequenceGeneratorC /* name src: FO4_PDB */); // sub_14054ca10
     SKD_METHOD char UpdateSequenceImpl(BGSGamebryoSequenceGenerator* arGamebryoSequenceGeneratorC /* name src: FO4_PDB */, float* arfSequenceLength /* name src: FO4_PDB */);    // sub_14054ca40
     SKD_METHOD BGSGamebryoSequenceGeneratorHolderSingleton* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14054ce70
-    SKD_METHOD void* InitSingletonInstance();           // sub_14054c7e0
+    SKD_METHOD void* ctor();           // sub_14054c7e0
 };
 
 static_assert(sizeof(BGSGamebryoSequenceGeneratorHolderSingleton) == 0x8, "BGSGamebryoSequenceGeneratorHolderSingleton layout");

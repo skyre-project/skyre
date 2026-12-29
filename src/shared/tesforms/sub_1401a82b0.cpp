@@ -23,7 +23,7 @@ extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" unsigned int DAT_142079eb0;
 extern "C" void** GridCellArray_Get(void* grid /* src: GUESS (medium) */, unsigned int x /* src: GUESS (medium) */, unsigned int y /* src: GUESS (medium) */);  // 140227120
 extern "C" BGSTerrainManager* TESWorldSpace_GetTerrainManager(TESWorldSpace* gate /* src: GUESS (medium) */);  // 14030db20
-extern "C" void sub_1402cb4f0(void* obj /* src: GUESS (medium) */);
+extern "C" void TESObjectCELL_ClearGrassFade(void* obj /* src: GUESS (medium) */);  // 1402cb4f0
 
 extern "C" void sub_1401a82b0(Struct_1401a82b0_self* self /* src: GUESS (medium) */, int centerX /* src: GUESS (medium) */, int centerY /* src: GUESS (medium) */) {
     if (g_pTESDataHandler == nullptr) {
@@ -63,7 +63,7 @@ extern "C" void sub_1401a82b0(Struct_1401a82b0_self* self /* src: GUESS (medium)
             if ((rangeX == -1 || rangeX == y) && (rangeY == -1 || rangeY == x)) {
                 Struct_1401a82b0* entry = (Struct_1401a82b0*)*GridCellArray_Get(self->unk78, y, x);  // src: GUESS (medium)
                 if (entry != nullptr && entry->unk44 == 7) {
-                    sub_1402cb4f0(entry);
+                    TESObjectCELL_ClearGrassFade(entry);
                 }
             }
         }

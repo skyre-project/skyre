@@ -316,7 +316,7 @@ static_assert(sizeof(Struct_14093eb20_req) == 0x20, "Struct_14093eb20_req layout
 }
 extern "C" BGSMenuDisplayObject* BGSMenuDisplayObject_GetFormAsMenuDisplayObject(TESForm* p);  // 1401d90d0
 extern "C" void UI3DSceneManager_DetachChild_8ac60(UI3DSceneManager* rcx, NiNode* rdx, int r8);  // 14098ac60
-extern "C" unsigned long sub_140eec430(void* p);
+extern "C" unsigned long QueueNiRefObjectForDeferredRelease(void* p);  // 140eec430
 extern "C" void ExtraDataList_LockedReset(void* self, unsigned char b);  // 140242020
 namespace {
 // Struct_14093e6b0_base: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -902,7 +902,7 @@ LABEL_22:
     NiObject* rcPtr = (NiObject*)req->unk10;  // src: GUESS (medium) refcount holder copy
     if (rcPtr)
         _InterlockedIncrement((volatile long*)&rcPtr->_refCount);
-    __int64 ret = sub_140eec430(&rcPtr);  // src: GUESS (low) return value of the bind call
+    __int64 ret = QueueNiRefObjectForDeferredRelease(&rcPtr);  // src: GUESS (low) return value of the bind call
 
     NiObject* rcCopy = rcPtr;  // src: GUESS (medium)
     if (rcPtr) {

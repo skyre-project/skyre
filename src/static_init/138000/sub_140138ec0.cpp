@@ -14,7 +14,7 @@ struct Struct_140138ec0_v4 {
 static_assert(sizeof(Struct_140138ec0_v4) == 0x40, "Struct_140138ec0_v4 layout");
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void sub_14160a9a0(UI_element2*);
+extern "C" void UI_element2_dtor(UI_element2*);  // 14160a9a0
 extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 extern "C" char DAT_141b5ac60[];
 
@@ -47,7 +47,7 @@ extern "C" void** sub_140138ec0(UI_button2* self, int a2) {
     ((void**)self)[0x10] = 0;
     ((void**)self)[0x11] = 0;
   }
-  sub_14160a9a0((UI_element2*)self);
+  UI_element2_dtor((UI_element2*)self);
   if (bp & 1)
     operator_delete_sized((void**)self, 0xa0);
   return ((void**)self);

@@ -143,7 +143,7 @@ extern "C" void CombatAnimation_Execute(void*** a);  // 14080e1c0
 extern "C" float sub_14080e3d0(char* a1, void* a2);
 extern "C" float CombatAnimation_GetLength(char* a1);  // 14080e450
 extern "C" void CombatInventory_ForceEquipmentUpdate(void* a1);  // 140825180
-extern "C" void sub_1408728f0();
+extern "C" void CombatBehaviorAccessors_Fail();  // 1408728f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
@@ -415,7 +415,7 @@ void CombatBehaviorAcquireItem::Update() {
         ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(&weaponHandle, &weaponRef.p);  // src: GUESS (low)
         TESObjectREFR* weaponRefPtr = (TESObjectREFR*)weaponRef.p;  // src: GUESS (medium) [retyped weaponRefPtr -> TESObjectREFR: GUESS (confidence: medium), read off the code]
         if (!weaponRefPtr || (weaponRefPtr->formFlags & 0x820) != 0) {
-            sub_1408728f0();
+            CombatBehaviorAccessors_Fail();
         } else {
             TESBoundObject* baseForm = (TESBoundObject*)thread->itemObject;  // src: GUESS (medium)
             int itemCount;  // src: GUESS (medium)
@@ -446,7 +446,7 @@ void CombatBehaviorAcquireItem::Update() {
             ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(&h, &ref_target.p);
             TESObjectREFR* weaponRefPtr = (TESObjectREFR*)ref_target.p;  // src: GUESS (medium)
             if (!weaponRefPtr || (weaponRefPtr->formFlags & 0x820) != 0) {
-                sub_1408728f0();
+                CombatBehaviorAccessors_Fail();
             } else {
                 Struct_140877320_tls* tls = (Struct_140877320_tls*)get_tls_base();  // src: GUESS (medium)
                 Struct_140877320_mgr* mgr = (Struct_140877320_mgr*)*(char**)(((Struct_140877320_unk6A0*)tls->unk6A0)->unk158 + 0x20);  // src: GUESS (medium)

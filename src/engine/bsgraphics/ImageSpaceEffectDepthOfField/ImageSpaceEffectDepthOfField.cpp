@@ -237,7 +237,7 @@ extern "C" float DAT_1434364a0;
 extern "C" float DAT_1434364a4;
 extern "C" float DAT_1434364a8;
 extern "C" float DAT_143698f10;
-extern "C" int sub_141015790();
+extern "C" int GetDepthStencilTarget_MAIN();  // 141015790
 extern "C" unsigned int GetGlobal_3c8f0();  // 14153c8f0
 extern "C" void ImageSpaceTexture_SetTextureRenderTarget(Struct_141554f40* self, int value);
 extern "C" unsigned long long ImageSpaceTexture_SetTextureDepthBuffer(void* self, unsigned value /* src: GUESS (low) */);  // 141554f90
@@ -745,7 +745,7 @@ void ImageSpaceEffectDepthOfField::BorrowTextures(ImageSpaceEffectParam* param) 
     }
 
     Opaque_141551820_tex108Ptr* tex108Ptr = (Opaque_141551820_tex108Ptr*)(pass->tex108);  // src: GUESS (medium)
-    int seed = sub_141015790();  // src: GUESS (low)
+    int seed = GetDepthStencilTarget_MAIN();  // src: GUESS (low)
     ImageSpaceTexture_SetTextureDepthBuffer(tex108Ptr, seed);
     SetSlot(pass, 4, tex108Ptr);
 

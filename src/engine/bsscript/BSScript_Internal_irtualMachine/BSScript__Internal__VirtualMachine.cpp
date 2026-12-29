@@ -650,8 +650,8 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long lo
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
 extern "C" void BSScript_ErrorLogger_PostError_99d90(BSScript__ErrorLogger* self, void* a, unsigned kind);  // 141499d90
 extern "C" void BSScript_Internal_VirtualMachine_ProcessResetQueue(char* self, float budget);  // 1414bb2c0
-extern "C" void sub_1414bbf00(char* self, float budget);
-extern "C" void sub_1414bc120(BSScript__Internal__VirtualMachine* self, float budget, int* out1);
+extern "C" void BSScript_Internal_VirtualMachine_ProcessArrayCleanup(char* self, float budget);  // 1414bbf00
+extern "C" void BSScript_Internal_VirtualMachine_ProcessObjectCleanup(BSScript__Internal__VirtualMachine* self, float budget, int* out1);  // 1414bc120
 extern "C" bool BSScript_Internal_VirtualMachine_AllStacksFrozen(BSScript__Internal__VirtualMachine* a1);  // 1414bd7d0
 extern "C" void sub_1414c9880(char* self, char a2);
 extern "C" long long sub_1414c9b60(char* a1);
@@ -2181,8 +2181,8 @@ void BSScript__Internal__VirtualMachine::Update(float delta /* src: GUESS (mediu
             BSScript_Internal_VirtualMachine_ProcessResetQueue((char*)this, budgetOther);
             this->ProcessFunctionMessages(budgetStacks, (unsigned*)&stat0, (unsigned*)&stat2);
             this->UpdateStacks(budgetLatents, (unsigned*)&stat1);
-            sub_1414bbf00((char*)this, budgetOther);
-            sub_1414bc120(this, budgetOther, &stat3);
+            BSScript_Internal_VirtualMachine_ProcessArrayCleanup((char*)this, budgetOther);
+            BSScript_Internal_VirtualMachine_ProcessObjectCleanup(this, budgetOther, &stat3);
 
             {
                 SpinLockGuard queueLock((unsigned*)&this->typeInfoLock);  // src: GUESS (medium) pending queue lock
@@ -4268,7 +4268,7 @@ void BSScript__Internal__VirtualMachine::ResetState() {
     SpinLockGuard_1414b7d90 lockGuard((unsigned*)(((char*)this) + 0x9428));  // src: GUESS (medium) guards the reset
     sub_1414c4ff0((char*)&this->objectsAwaitingReset.size, EmptyFunction_ca960, true);
     sub_1414c4f10((char*)&this->objectTable.allocPad, EmptyFunction_ca950, true);
-    sub_1414bbf00(((char*)this) - 0x18, 0.0f);
+    BSScript_Internal_VirtualMachine_ProcessArrayCleanup(((char*)this) - 0x18, 0.0f);
 }
 
 // sub_1414b8b80  name: VirtualMachine::FindObjectByHandle  // src: GUESS (confidence: low) (Takes a key, releases a previous *out object, looks up via self+0x9430 under a spin-lock at self+0x9)

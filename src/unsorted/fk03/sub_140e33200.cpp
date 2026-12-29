@@ -1,4 +1,4 @@
-// name: GetPackedIdOrIndex  // src: GUESS (confidence: low) (branches on bit 31 of the header dword, returns a 16-bit field at +0x16 or a 32-bit field at +0x18)
+// name: Scaleform::Render::Text::LineBuffer::Line::GetHeight  // src: COMMUNITY (CrashLogger; the code agrees: returns line height field; caller subtracts baseline for descent)
 // sub_140e33200: returns 16-bit value at +0x16 if bit 31 of +0x0 is set, else 32-bit value at +0x18.
 #include <stdint.h>
 

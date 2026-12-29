@@ -1,4 +1,4 @@
-// name: RefHandleTable::BindSlotRef  // src: GUESS (confidence: low) (recursive lock, assigns a refcounted object into a global slot table, releases the old value via vta)
+// name: QueueNiRefObjectForDeferredRelease  // src: COMMUNITY (CrashLogger; the code agrees: queues near-unreferenced NiRefObject in release array under lock)
 // sub_140eec430: per-thread recursive-lock section that binds a ref-counted slot in a global table (DAT_1420cee08).
 #include "types/NiRefObject.h"
 #include <intrin.h>

@@ -459,7 +459,7 @@ extern "C" void BSTArray_ReleaseAndRemoveRange(char* arr, unsigned start, unsign
 extern "C" void BSTArray_RemoveRange_2fa40(char* arr, unsigned start, unsigned count);  // 14052fa40
 extern "C" void BSTArray_RemoveRange_2fb00(void** arr, unsigned idx, unsigned cnt);  // 14052fb00
 extern "C" void BSTArray_RemoveRange_2fbc0(void** arr, unsigned idx, unsigned cnt);  // 14052fbc0
-extern "C" unsigned long sub_140eec430(RefObj** a1);
+extern "C" unsigned long QueueNiRefObjectForDeferredRelease(RefObj** a1);  // 140eec430
 namespace {
 
 struct SpinLockGuard {
@@ -1688,7 +1688,7 @@ bool TESWaterSystem::RemoveWater(BSTriShape* key /* src: GUESS (medium) */) {
                         disp->unk28->unkF4 |= 1u;
                         {
                             SmartPtr sp(((RefObj*)this->waterDisplacement.items[dispIdx]));
-                            sub_140eec430(&sp.p);
+                            QueueNiRefObjectForDeferredRelease(&sp.p);
                         }
                         BSTArray_ReleaseAndRemoveRange((char*)&this->waterDisplacement, dispIdx, 1);
                     }
@@ -1715,7 +1715,7 @@ bool TESWaterSystem::RemoveWater(BSTriShape* key /* src: GUESS (medium) */) {
             if (refl->refCount == 1) {
                 {
                     SmartPtr sp(refl);
-                    sub_140eec430(&sp.p);
+                    QueueNiRefObjectForDeferredRelease(&sp.p);
                 }
                 BSTArray_RemoveRange_2fbc0((void**)&this->waterReflections, reflIdx, 1);
             }
@@ -1737,7 +1737,7 @@ LABEL_42:
         if (normal->refCount == 1) {
             {
                 SmartPtr sp(normal);
-                sub_140eec430(&sp.p);
+                QueueNiRefObjectForDeferredRelease(&sp.p);
             }
             BSTArray_RemoveRange_2fa40((char*)&this->waterNormals, normIdx, 1);
         }
@@ -1751,7 +1751,7 @@ LABEL_57:
     ClearRef(entry->unk28, entry->unk28);
     {
         SmartPtr sp(((RefObj**)(*entries))[index]);
-        sub_140eec430(&sp.p);
+        QueueNiRefObjectForDeferredRelease(&sp.p);
     }
     BSTArray_RemoveRange_2fb00(entries, index, 1);
     return true;
@@ -2180,7 +2180,7 @@ void TESWaterSystem::UpdateWaterSystem(NiCullingProcess* cullProc /* src: GUESS 
                             RefObj_1405299b0* raw = *(RefObj_1405299b0**)((char*)this->waterObjects.data + byteOffset);
                             {
                                 PtrGuard guard(raw);
-                                ((unsigned long (*)(long long* p))sub_140eec430)((long long*)&guard.p);
+                                ((unsigned long (*)(long long* p))QueueNiRefObjectForDeferredRelease)((long long*)&guard.p);
                             }
                             BSTArray_RemoveRange_2fb00((void**)&this->waterObjects, objectIndex, 1);
                             goto next_loop_1;
@@ -2349,7 +2349,7 @@ void TESWaterSystem::UpdateWaterSystem(NiCullingProcess* cullProc /* src: GUESS 
                         {
                             PtrGuard guard(nullptr);
                             guard.p = raw;
-                            ((unsigned long (*)(long long* p))sub_140eec430)((long long*)&guard.p);
+                            ((unsigned long (*)(long long* p))QueueNiRefObjectForDeferredRelease)((long long*)&guard.p);
                         }
                         BSTArray_RemoveRange_2fbc0((void**)&this->waterReflections, reflectionIndex, 1);
                     } else if (hasBit1) {
@@ -2378,7 +2378,7 @@ void TESWaterSystem::UpdateWaterSystem(NiCullingProcess* cullProc /* src: GUESS 
                     if (normalsEntry->_refCount == 1) {
                         {
                             PtrGuard guard((RefObj_1405299b0*)normalsEntry);
-                            ((unsigned long (*)(long long* p))sub_140eec430)((long long*)&guard.p);
+                            ((unsigned long (*)(long long* p))QueueNiRefObjectForDeferredRelease)((long long*)&guard.p);
                         }
                         uint32_t rem = this->waterNormals.size - normalsIndex - 1;
                         uint32_t moveCnt = (rem < 1) ? rem : 1;
@@ -2409,7 +2409,7 @@ void TESWaterSystem::UpdateWaterSystem(NiCullingProcess* cullProc /* src: GUESS 
                         RefObj_1405299b0* raw = *(RefObj_1405299b0**)((char*)this->waterDisplacement.data + dispOffset);
                         {
                             PtrGuard guard(raw);
-                            ((unsigned long (*)(long long* p))sub_140eec430)((long long*)&guard.p);
+                            ((unsigned long (*)(long long* p))QueueNiRefObjectForDeferredRelease)((long long*)&guard.p);
                         }
                         uint32_t rem = this->waterDisplacement.size - dispIndex - 1;
                         uint32_t moveCnt = (rem < 1) ? rem : 1;

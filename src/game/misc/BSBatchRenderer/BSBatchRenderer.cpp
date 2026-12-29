@@ -290,7 +290,7 @@ struct Bucket {
     uint32_t pad;
 };
 }
-extern "C" char sub_14155fd40(char* a1, unsigned* a2, void* a3, void* a4);
+extern "C" char BSBatchRenderer_GetNextActivePassIndex(char* a1, unsigned* a2, void* a3, void* a4);  // 14155fd40
 extern "C" bool FindNextNonNullSlot(char* self, unsigned int row, int* slotIndex);  // 14155fed0
 namespace {
 struct TlsRestore {
@@ -492,13 +492,13 @@ extern "C" bool DAT_14332e440;
 extern "C" bool DAT_1436991d8;
 extern "C" NiSourceTexture* DAT_143336410;
 extern "C" DynamicBuffer* sub_14100c4d0();
-extern "C" void* sub_14100c6d0(Renderer*, const void* geometry, DynamicBuffer*, unsigned int* offset, unsigned int size);
-extern "C" void sub_14100c6f0(Renderer*, DynamicBuffer*, unsigned int* offset);
+extern "C" void* BSGraphics_Renderer_MapDynamicShapeBuffer(Renderer*, const void* geometry, DynamicBuffer*, unsigned int* offset, unsigned int size);  // 14100c6d0
+extern "C" void BSGraphics_Renderer_UnmapDynamicBuffer(Renderer*, DynamicBuffer*, unsigned int* offset);  // 14100c6f0
 extern "C" void BSGraphics_Renderer_MapDynamicTriShapeDynamicData(Renderer*, DynamicBuffer*, unsigned int* offset, unsigned int firstIndex, unsigned int triangleCount);  // 14100c720
 extern "C" void NiParticles_BuildBillboardQuads(unsigned int count, NiParticles*, void* vertices);  // 141016b90
 extern "C" void sub_141017790(BSGeometry*, void* vertices, unsigned short* indices, unsigned int* vertexCount, unsigned int* indexCount);
 extern "C" void BSGraphics_Renderer_DrawDynamicTriShape(Renderer*, const void* vertices, unsigned int vertexCount, const unsigned short* indices, unsigned int indexCount);  // 14100cc20
-extern "C" void sub_14100bcd0(Renderer*, BSGeometryRendererData*, unsigned int firstIndex, unsigned int triangleCount);
+extern "C" void BSGraphics_Renderer_DrawIndexedTriangleList(Renderer*, BSGeometryRendererData*, unsigned int firstIndex, unsigned int triangleCount);  // 14100bcd0
 extern "C" void BSGraphics_DrawIndexedTriList(Renderer*, BSGeometryRendererData*, unsigned int firstIndex, unsigned int triangleCount, void* indexBuffer);  // 14100bdd0
 extern "C" void BSGraphics_DrawIndexedTriangles(Renderer*, BSGeometryRendererData*, unsigned int firstIndex, unsigned int triangleCount, unsigned int instanceCount, unsigned long long vertexDesc, void* instanceBuffer);  // 14100bed0
 extern "C" void BSGraphics_Renderer_DrawParticleShaderTriShape(Renderer*, const void* vertices, unsigned int count);  // 14100c980
@@ -520,7 +520,7 @@ extern "C" void sub_140ff6850(BSSubIndexTriShape*);
 extern "C" unsigned int sub_14158e0a0(BSSubIndexTriShape*, unsigned int segment);
 // which layers the segment uses
 static __forceinline void DrawTriangles(BSGeometry* geometry, unsigned int firstIndex, unsigned int triangleCount) {
-    sub_14100bcd0(&BSGraphics_gRenderer, geometry->rendererData, firstIndex, triangleCount);
+    BSGraphics_Renderer_DrawIndexedTriangleList(&BSGraphics_gRenderer, geometry->rendererData, firstIndex, triangleCount);
 }
 static __forceinline void DrawParticles(NiParticles* particles) {
     unsigned int count = particles->particleData->GetActiveVertexCount();
@@ -531,9 +531,9 @@ static __forceinline void DrawParticles(NiParticles* particles) {
         return;
     DynamicBuffer* buffer = sub_14100c4d0();
     unsigned int offset;
-    if (void* vertices = sub_14100c6d0(&BSGraphics_gRenderer, nullptr, buffer, &offset, 4 * (vertexSize * count))) {
+    if (void* vertices = BSGraphics_Renderer_MapDynamicShapeBuffer(&BSGraphics_gRenderer, nullptr, buffer, &offset, 4 * (vertexSize * count))) {
         NiParticles_BuildBillboardQuads(count, particles, vertices);
-        sub_14100c6f0(&BSGraphics_gRenderer, buffer, &offset);
+        BSGraphics_Renderer_UnmapDynamicBuffer(&BSGraphics_gRenderer, buffer, &offset);
     }
     BSGraphics_Renderer_MapDynamicTriShapeDynamicData(&BSGraphics_gRenderer, buffer, &offset, 0, 2 * count);
 }
@@ -549,11 +549,11 @@ static __forceinline void DrawDynamicShape(BSDynamicTriShape* shape) {
     unsigned int* offset = &shape->dynamicDataOffset;
     if (shape->frameCount != g_BSGraphics_Renderer_End_count) {
         shape->frameCount = g_BSGraphics_Renderer_End_count;
-        void* target = sub_14100c6d0(&BSGraphics_gRenderer, shape, buffer, offset, 0);
+        void* target = BSGraphics_Renderer_MapDynamicShapeBuffer(&BSGraphics_gRenderer, shape, buffer, offset, 0);
         unsigned int size = shape->dataSize;
         crt_memcpy_s_0c240(target, size, BSDynamicTriShape_LockDynamicData_fd6e0(shape), size);
         BSDynamicTriShape_Unlock(shape);
-        sub_14100c6f0(&BSGraphics_gRenderer, buffer, offset);
+        BSGraphics_Renderer_UnmapDynamicBuffer(&BSGraphics_gRenderer, buffer, offset);
     }
     BSGraphics_Renderer_MapDynamicTriShapeDynamicData(&BSGraphics_gRenderer, buffer, offset, 0, shape->triangleCount);
 }
@@ -1103,7 +1103,7 @@ char BSBatchRenderer::TryLookupRenderPass(uint32_t* keyPtr /* src: GUESS (medium
     uint32_t key = *keyPtr;  // src: GUESS (medium)
     uint32_t entryValue = 0;  // src: GUESS (medium)
     if (!key)
-        return ::sub_14155fd40((char*)this, keyPtr, ctx, extra);
+        return BSBatchRenderer_GetNextActivePassIndex((char*)this, keyPtr, ctx, extra);
     char* bucket = (char*)this->renderPassMapEntries;  // src: GUESS (medium)
     if (bucket) {
         // Bucket index = key & (bucket count - 1); count lives inside renderPassMap.
@@ -1119,13 +1119,13 @@ char BSBatchRenderer::TryLookupRenderPass(uint32_t* keyPtr /* src: GUESS (medium
     }
 L8:
     if (!FindNextNonNullSlot((char*)this, entryValue, (int*)ctx))
-        return ::sub_14155fd40((char*)this, keyPtr, ctx, extra);
+        return BSBatchRenderer_GetNextActivePassIndex((char*)this, keyPtr, ctx, extra);
     return 1;
 }
 
-// sub_14155fd40  name: BSGraphics_LookupAndReleaseSlot  // src: GUESS (confidence: low) (walks key chain with range check, pops free-list node under BSAutoLock, hash-bucket lookup, tail-cal)
+// sub_14155fd40  name: BSBatchRenderer::GetNextActivePassIndex  // src: COMMUNITY (CrashLogger; the code agrees: advances active pass list to next index in pass range)
 // Table lookup with per-entry lock release (TLS-saved slot restored by RAII), then tail-dispatch to sub_14155fed0.
-char BSBatchRenderer::sub_14155fd40(unsigned int* outKey /* src: GUESS (medium) */, void* context /* src: GUESS (low) */, void** chain /* src: GUESS (medium) */) {
+char BSBatchRenderer::GetNextActivePassIndex(unsigned int* outKey /* src: GUESS (medium) */, void* context /* src: GUESS (low) */, void** chain /* src: GUESS (medium) */) {
     SKD_FN(14155fd40);
     BSBatchRenderer* self /* src: GUESS (medium) */ = (BSBatchRenderer*)this;
     unsigned int* node;  // src: GUESS (medium)
@@ -1360,12 +1360,12 @@ void BSBatchRenderer::RegisterPassCommon(unsigned int* outFlags /* src: GUESS (m
     }
 }
 
-// sub_141561650  name: BSShaderAccumulator_AllocClipPlaneRecord  // src: GUESS (confidence: low) (pops a pooled 0x28-byte record via interlocked index, stores a plane-distance dot product, bumps a c)
+// sub_141561650  name: BSBatchRenderer::StartGroupingAlphas  // src: COMMUNITY (CrashLogger; the code agrees: allocates alpha group record and increments groupingAlphasCount)
 // sub_141561650 -- take the next 0x28-byte record from the ring/pool at DAT_143693a00 (index via lock xadd on
 // DAT_1436939d0), reset it (clear +8/+0x10, release +0 via sub_14155ec70(rec, 0), clear u16 +0x24), store the plane
 // distance dot(a3[0x1f,0x22,0x25], a2[0..2]) (- a2[3] when a4) at +0x20, set flag bit 0 at +0x26, ++a1[0x68].
 // Everything runs under alloc tag 0x20. Returns the record, or 0 when a3 is null.
-char* BSBatchRenderer::sub_141561650(float* plane /* src: GUESS (medium) */, float* basis /* src: GUESS (low) */, bool subtractPlaneW /* src: GUESS (low) */) {
+char* BSBatchRenderer::StartGroupingAlphas(float* plane /* src: GUESS (medium) */, float* basis /* src: GUESS (low) */, bool subtractPlaneW /* src: GUESS (low) */) {
     SKD_FN(141561650);
     BSBatchRenderer* self /* src: GUESS (medium) */ = (BSBatchRenderer*)this;
     char* result = 0;  // src: GUESS (high)

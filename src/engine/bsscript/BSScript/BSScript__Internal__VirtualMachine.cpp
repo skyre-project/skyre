@@ -2266,12 +2266,12 @@ void BSScript__Internal__VirtualMachine::UpdateStacks(float budgetScale /* src: 
         releaseRef((volatile long*)cur);
 }
 
-// sub_1414bbf00  name: BSScript::Internal::VirtualMachine::IncrementalCollectGarbage  // src: GUESS (confidence: low) (time-budgeted sweep of object slots, releases finished entries, compacts array, resumes from saved c)
+// sub_1414bbf00  name: BSScript::Internal::VirtualMachine::ProcessArrayCleanup  // src: COMMUNITY (CrashLogger; the code agrees: time-budgeted cleanup over VM arrays list)
 // sub_1414bbf00: walk the VM's object-slot array (ptr +0x9408, size +0x9418, cursor +0x9400) under the recursive
 // lock at +0x93F8 (alloc tag 0x16 for the duration), dropping every entry sub_1414bc360 reports finished
 // (release via sub_1409c00e0, compact via sub_140ce0980), stopping when the cursor wraps back to its start, the
 // array empties, or the time budget (DAT_1420ccad4 * budget ticks) runs out.
-void BSScript__Internal__VirtualMachine::IncrementalCollectGarbage(float timeScale /* src: GUESS (medium) */) {
+void BSScript__Internal__VirtualMachine::ProcessArrayCleanup_bbf00(float timeScale /* src: GUESS (medium) */) {
     SKD_FN(1414bbf00);
     TagScope_1414bbf00 tag;
     unsigned* lock = (unsigned*)&this->arraysLock;  // src: GUESS (medium)
@@ -2322,11 +2322,11 @@ void BSScript__Internal__VirtualMachine::IncrementalCollectGarbage(float timeSca
     }
 }
 
-// sub_1414bc120  name: BSScript::Internal::VirtualMachine::SweepFinishedSlots2  // src: GUESS (confidence: low) (time-budgeted sweep releases finished entries and compacts the array; sibling of sub_1414bbf00)
+// sub_1414bc120  name: BSScript::Internal::VirtualMachine::ProcessObjectCleanup  // src: COMMUNITY (CrashLogger; the code agrees: time-budgeted cleanup over objectsAwaitingCleanup)
 // sub_1414bc120: same sweep as sub_1414bbf00 over the second slot array (ptr +0x93E0, size +0x93F0, cursor
 // +0x93D8, recursive lock +0x93A0): entries sub_1414bc380 reports finished are released (sub_140383b70) and
 // compacted out. *out receives the array size observed on entry.
-void BSScript__Internal__VirtualMachine::SweepFinishedSlots2(float budgetScale /* src: GUESS (low) */, unsigned* outSize /* src: GUESS (high) */) {
+void BSScript__Internal__VirtualMachine::ProcessObjectCleanup_bc120(float budgetScale /* src: GUESS (low) */, unsigned* outSize /* src: GUESS (high) */) {
     SKD_FN(1414bc120);
     TagScope_1414bc120 tag;  // src: GUESS (medium)
     unsigned* lock = (unsigned*)&this->attachedScriptsLock;  // src: GUESS (high)

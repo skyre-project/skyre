@@ -36,8 +36,8 @@ uint32_t BSAudioManagerThread::ThreadProc() {
     return 0;
 }
 
-// sub_140cd2710  name: BSAudio::~BSAudio  // src: GUESS (confidence: low) (resets vtable, closes two handles, tail-calls base teardown)
-void BSAudioManagerThread::Destruct_140cd2710() {
+// sub_140cd2710  name: BSAudioManagerThread::~BSAudioManagerThread  // src: COMMUNITY (CrashLogger; the code agrees: sets thread exit flag, resets thread vtable, closes semaphores, tail-calls base)
+void BSAudioManagerThread::dtor() {
     SKD_FN(140cd2710);
     // Flag is set before the vtable is replaced and the handles are closed.
     this->exit = true;

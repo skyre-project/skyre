@@ -1,4 +1,4 @@
-// name: SetIndexedEntryAndMarkDirty  // src: GUESS (confidence: low) (writes five fields into entries[idx] at +0x160 and sets the dirty flag at +0x170; owning class unkno)
+// name: BSSubIndexTriShape::SetSegment  // src: COMMUNITY (CrashLogger; the code agrees: writes segment entry fields and marks shape dirty)
 // sub_140ff66c0: populate 20-byte entry at (+0x160)[index] and mark +0x170 dirty
 #include <stdint.h>
 

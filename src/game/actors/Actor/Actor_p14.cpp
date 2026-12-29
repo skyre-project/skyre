@@ -531,7 +531,7 @@ extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 1401
 extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20
 extern "C" void* ExtraDataList_Add(char* self, void* arg);  // 14017e0e0
 extern "C" ExtraResourcesPreload* ExtraResourcesPreload_ctor(void* self);  // 140184d70
-extern "C" unsigned char sub_1401e0a10(InventoryChanges* self, long long key);
+extern "C" unsigned char TESContainer_HasItem(InventoryChanges* self, long long key);  // 1401e0a10
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
 extern "C" unsigned long long InventoryChanges_GetOwnerContainer(char* a);  // 1402310d0
 extern "C" long long* IntrusivePtr_Assign(long long* self, long long* p);  // 1402b60c0
@@ -1757,7 +1757,7 @@ void Actor::QueueWornItemModels() {
                         TESForm* itemBase2 = (TESForm*)(pair->entryList);  // src: GUESS (low)
                         if (itemBase2 && itemBase2->formType == 0x1A) {
                             InventoryChanges* invHelper = (InventoryChanges*)InventoryChanges_GetOwnerContainer((char*)invList);  // src: GUESS (low)
-                            if (!sub_1401e0a10(invHelper, (long long)itemBase2) && (int)InventoryEntryData_GetCountDelta((char*)pair) > 0) {
+                            if (!TESContainer_HasItem(invHelper, (long long)itemBase2) && (int)InventoryEntryData_GetCountDelta((char*)pair) > 0) {
                                 char* entry2 = (char*)&((TESObjectARMO*)itemBase2)->armorAddons;  // src: GUESS (low)
                                 if (entry2)
                                     sub_1406b78f0(entry2, (char*)&ctx);
@@ -2104,9 +2104,9 @@ unsigned char Actor::IsIgnoringCombat() {
     return 0;
 }
 
-// sub_1406ca170  name: Actor::GetCurrentWeaponForm  // src: GUESS (confidence: low) (reads currentProcess, calls GetCurrentWeapon, returns the resolved weapon form with a fallback)
+// sub_1406ca170  name: Actor::GetEquippedWeaponEnchantment  // src: COMMUNITY (CrashLogger; the code agrees: gets current weapon entry, returns its enchantment)
 // sub_1406ca170: looks up this->+0xF8 via sub_140720660, then tail-calls sub_1401e1fd0 with the resolved form and fallback.
-TESForm* Actor::GetCurrentWeaponForm(void* param2__p) {
+TESForm* Actor::GetEquippedWeaponEnchantment_ca170(void* param2__p) {
     SKD_FN(1406ca170);
     Opaque_1406ca170_param2* param2 /* src: GUESS (low) */ = (Opaque_1406ca170_param2*)param2__p;
     BaseExtraList* fallback = 0;  // src: GUESS (medium)

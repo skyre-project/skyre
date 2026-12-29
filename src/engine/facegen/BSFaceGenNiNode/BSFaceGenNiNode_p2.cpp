@@ -84,8 +84,8 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* 
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned char Actor_IsInDialoguewithPlayer(Actor* p1);  // 140672e00
 extern "C" unsigned BSFaceGenAnimationData_Update_24ae0(BSFaceGenAnimationData* self, float dt, unsigned char a3);  // 140424ae0
-extern "C" char sub_14077e2f0(long long a1, long long a2, unsigned int a3, float a4, unsigned char (*a5)(int*));
-extern "C" unsigned char sub_14043a950(int* a1);
+extern "C" char ProcessLists_ContainsNearbyActor(long long a1, long long a2, unsigned int a3, float a4, unsigned char (*a5)(int*));  // 14077e2f0
+extern "C" unsigned char IsFaceGenVisible(int* a1);  // 14043a950
 extern "C" float DAT_143275608;
 extern "C" float DAT_1417ed6a8;
 extern "C" char DAT_1431df300[];
@@ -201,7 +201,7 @@ void BSFaceGenNiNode::UpdateFaceGenAnimation(char* updateRecord /* src: GUESS (h
         if (root && ((((root->flags >> 0xf) & 1) || !BSFadeNode_bFadeEnabled[0] || !(0.0f >= root->currentFade)) && ((this->flags >> 1) & 1)))
             hasRoot = true;
         if (hasRoot) {
-            if (forceFlag || ((Struct_14043a4e0_animationData*)this->animationData)->unk21A || sub_14077e2f0((long long)ProcessLists_pInstance, (long long)actor, ((Struct_14043a4e0_DAT_14219e5e0*)(*(char**)BSFaceGenManager_pInstance))->unk04, kFloat_Max, sub_14043a950))
+            if (forceFlag || ((Struct_14043a4e0_animationData*)this->animationData)->unk21A || ProcessLists_ContainsNearbyActor((long long)ProcessLists_pInstance, (long long)actor, ((Struct_14043a4e0_DAT_14219e5e0*)(*(char**)BSFaceGenManager_pInstance))->unk04, kFloat_Max, IsFaceGenVisible))
                 doLock = true;
             else if (!actor)
                 doLock = false;

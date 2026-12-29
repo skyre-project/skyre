@@ -44,7 +44,7 @@ struct Struct_141568080_subObj {
 static_assert(sizeof(Struct_141568080_subObj) == 0x58, "Struct_141568080_subObj layout");
 }
 
-extern "C" int sub_141015790();
+extern "C" int GetDepthStencilTarget_MAIN();  // 141015790
 
 extern "C" uint32_t DAT_1420cfc00;
 extern "C" uint32_t DAT_1420cfc04;
@@ -112,7 +112,7 @@ extern "C" void sub_141568080(BSRenderPass* state /* src: GUESS (low) */, uint32
     char* base = BSGraphics_gRenderer;  // src: GUESS (medium) texture slot table base
 
     if (elem2 && elem2->hasFocusShadows != 0) {
-        int slotId = sub_141015790();  // src: GUESS (medium) texture slot id, -1 when none
+        int slotId = GetDepthStencilTarget_MAIN();  // src: GUESS (medium) texture slot id, -1 when none
         uint64_t view5 = (slotId == -1) ? 0 : *(uint64_t*)&((Struct_141568080_base_el*)((Struct_141568080_base_h*)base)->unk20A0)[(int64_t)slotId].unk08;  // src: GUESS (low) SRV for slot
         if (g_BSGraphics_Renderer_Init_07b70_ptr_6 != view5) {
             g_BSGraphics_Renderer_Init_07b70_index |= 0x20u;

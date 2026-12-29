@@ -1,4 +1,4 @@
-// name: Scaleform::MemoryHeap::GetFootprint  // src: GUESS (confidence: low) (name from the list walk and the callee's FO4 match; the heap owns a child list and sums the footprint of each child)
+// name: GMemoryHeapPT::GetTotalFootprint  // src: COMMUNITY (CrashLogger; the code agrees: own footprint plus every child heap's footprint under lock)
 // sub_14117d5f0: returns the memory footprint of a heap under its critical section: its own part (unless flag 0x1000 is set) plus the footprint of every child heap on its child list.
 
 #include <cstddef>

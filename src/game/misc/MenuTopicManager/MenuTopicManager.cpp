@@ -527,7 +527,7 @@ extern "C" void* TESTopic_CreateDialogueItem(TESTopic* p1, void* p2, void* p3, v
 extern "C" DialogueResponseEntry* MenuTopic_ctor(DialogueResponseEntry* record, TESQuest* sourceStream, TESTopic* topic, TESTopicInfo* animRef, char* parentRec, char flagOnly);  // 1405ed830
 extern "C" void MenuTopicManager_ProcessCurrentTopic(MenuTopicManager* self, char skipOwner, char forceFlag);  // 1405efb90
 extern "C" long long MenuTopicManager_LoadNextTopicList(MenuTopicManager* self);  // 1405f04b0
-extern "C" void sub_1405f0820(char* a1);
+extern "C" void MenuTopicManager_SkipText(char* a1);  // 1405f0820
 extern "C" void sub_14098e4e0(char flag);
 extern "C" void SendDialogueMenuUpdate();  // 14098e5a0
 extern "C" char DAT_143211afa;
@@ -587,7 +587,7 @@ extern "C" int DAT_14209df14;
 extern "C" char DAT_14209df20[];
 extern "C" void* ExtraDataList_GetExtraDataByType(char* self);  // 1401692e0
 extern "C" bool Actor_IsTalking(char* self);  // 1406754b0
-extern "C" void sub_1405efdf0(char* self, int flag);
+extern "C" void MenuTopicManager_AdvanceCurrentResponse(char* self, int flag);  // 1405efdf0
 namespace {
 // Drops the refcount taken on the resolved reference when the scope exits.
 struct RefGuard_1405f0820 {
@@ -880,8 +880,8 @@ struct Owner {
 };
 }
 
-// sub_1405ee360  name: InitObjectAndRegister  // src: GUESS (confidence: low) (sets vtable, inits critical section and sub-objects, returns self, registers with a global list)
-MenuTopicManager* MenuTopicManager::sub_1405ee360() {
+// sub_1405ee360  name: MenuTopicManager::MenuTopicManager  // src: COMMUNITY (CrashLogger; the code agrees: installs MenuTopicManager vtables and initializes members)
+MenuTopicManager* MenuTopicManager::ctor() {
     SKD_FN(1405ee360);
     Struct_1405ee360_self* self /* src: GUESS (high) */ = (Struct_1405ee360_self*)this;
     MenuTopicManager_pInstance = (&self->unk10) ? (char*)self : 0;
@@ -1123,9 +1123,9 @@ void MenuTopicManager::UpdateDialogueQueue(bool skipSort /* src: GUESS (low) */,
     }
 }
 
-// sub_1405ef1d0  name: ReleaseDeferredNodeChain  // src: GUESS (confidence: low) (pops a node from self+0x28, frees a chain via sub_1405f2390/sub_1405f2780, returns self+0x20)
+// sub_1405ef1d0  name: MenuTopicManager::PopDialogueList  // src: COMMUNITY (CrashLogger; the code agrees: pops head of queued list and replaces dialogueList)
 // Pops the head node from a self-owned list, drains and frees the chain, and returns self->+0x20.
-long long MenuTopicManager::sub_1405ef1d0() {
+long long MenuTopicManager::PopDialogueList() {
     SKD_FN(1405ef1d0);
     if (!this->unk28)
         return (long long)this->dialogueList;
@@ -1159,9 +1159,9 @@ long long MenuTopicManager::sub_1405ef1d0() {
     return (long long)this->dialogueList;
 }
 
-// sub_1405efdf0  name: ReleaseDialogueSoundCallBack  // src: GUESS (confidence: low) (called from both UpdateSoundCallBack variants and StopCurrentDialogue; notifies a topic-info handler)
+// sub_1405efdf0  name: MenuTopicManager::AdvanceCurrentResponse  // src: COMMUNITY (CrashLogger; the code agrees: advances to next response, else runs topic result)
 // sub_1405efdf0: conditional pop/tail-call on object at +0x38/+0x70, else release via sub_1403f2bb0.
-long long MenuTopicManager::sub_1405efdf0(char flag /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */) {
+long long MenuTopicManager::AdvanceCurrentResponse(char flag /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */) {
     SKD_FN(1405efdf0);
     DialogueSpeakerRecord* child = (DialogueSpeakerRecord*)(long long*)this->lastSelectedDialogue;  // src: GUESS (medium)
     DialogueResponseNode* parent = (DialogueResponseNode*)(long long*)this->selectedResponseNode;  // src: GUESS (medium)
@@ -1294,7 +1294,7 @@ __forceinline void Advance(MenuTopicManager* self, TESObjectREFR* speaker) {
             ShowTopics(self);
         } else {
             self->topicListPending = true;
-            self->sub_1405f0820();
+            self->SkipText();
         }
         return;
     }
@@ -1403,9 +1403,9 @@ long long MenuTopicManager::LoadNextTopicList() {
     return (long long)ret;  // src: GUESS (low)
 }
 
-// sub_1405f0820  name: UpdateDeferredReferenceState  // src: GUESS (confidence: low) (resolves a handle at +0x68 via GetAndInvalidate, then gates state flags at +0xb2 through +0xba and r)
+// sub_1405f0820  name: MenuTopicManager::SkipText  // src: COMMUNITY (CrashLogger; the code agrees: called by DialogueMenu::SkipText; stops voice and advances)
 // sub_1405f0820: per-object state update; conditionally releases a refcounted ref (+0x28 count, +0x20 object) on scope exit.
-void MenuTopicManager::sub_1405f0820() {
+void MenuTopicManager::SkipText() {
     SKD_FN(1405f0820);
     MenuTopicManager* self /* src: GUESS (medium) */ = this;
     if (self->canSkip) {
@@ -1444,7 +1444,7 @@ void MenuTopicManager::sub_1405f0820() {
         } else {
             self->topicListPending = 1;
             self->waitingToAdvance = 1;
-            ::sub_1405efdf0((char*)self, 0);
+            MenuTopicManager_AdvanceCurrentResponse((char*)self, 0);
             self->skipNextVoiceAdvance = 1;
         }
     }

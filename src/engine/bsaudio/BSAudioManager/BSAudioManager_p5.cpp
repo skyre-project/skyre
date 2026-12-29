@@ -388,7 +388,7 @@ static_assert(sizeof(Struct_140cccb80_obj) == 0x60, "Struct_140cccb80_obj layout
 }
 extern "C" BSXAudio2Audio* DAT_143273938;
 extern "C" void BSTHashMap_EraseIterator_d4250(void* tbl, void* out, void* in);  // 140cd4250
-extern "C" unsigned long sub_140eec430(long long* slotRef);
+extern "C" unsigned long QueueNiRefObjectForDeferredRelease(long long* slotRef);  // 140eec430
 namespace {
 struct TagScope_140cccb80 {
     unsigned old;
@@ -544,7 +544,7 @@ struct Node;
 struct PoolNode;
 extern "C" void* DAT_143273940;
 extern "C" void* DAT_143273948;
-extern "C" unsigned char sub_140cd34b0(char* a);
+extern "C" unsigned char SoundMessageList_IsEmpty(char* a);  // 140cd34b0
 extern "C" void BSGameSound_ReleaseNodeList(Node** list);  // 140cd4c50
 extern "C" char* sub_140cd4e70(char* a, char* b);
 extern "C" PoolNode* SoundMessageStack_Pop(char* self);  // 140cd5130
@@ -747,8 +747,8 @@ struct RefObj_140ccf8c0 {
     float unkA4;                        // A4
     float unkA8;                        // A8
 };
-extern "C" long long BSAudioManager_HandleUnRegisterMovingSound(BSAudioManager* a1, unsigned long long a2);
-extern "C" char BSTScatterTable_Insert_d1e60(void*, void*, void*, void*);
+extern "C" long long BSAudioManager_HandleUnRegisterMovingSound(BSAudioManager* a1, unsigned long long a2);  // 140ccfb00
+extern "C" char BSTScatterTable_Insert_d1e60(void*, void*, void*, void*);  // 140cd1e60
 namespace {
 struct RefGuard {
     RefObj_140ccf8c0* p;
@@ -805,8 +805,8 @@ struct TagScope_140cd0ad0 {
     ~TagScope_140cd0ad0() { *slot = old; }
 };
 }
-extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();
-extern "C" unsigned long long BSAudioManager_QPlatformInstance();
+extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
+extern "C" unsigned long long BSAudioManager_QPlatformInstance();  // 140cca620
 extern "C" char DAT_1432048a0;
 extern "C" unsigned int DAT_1420b3c90;
 extern "C" unsigned int DAT_1420b3c94;
@@ -820,17 +820,17 @@ static_assert(sizeof(Struct_140cca730_head) == 0x28, "Struct_140cca730_head layo
 }
 // Opaque_140cca730_child: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140cca730_child;
-extern "C" void BSTHashMap_Clear_d2420(void* self);
-extern "C" void BSTHashMap_Clear_d24e0(void* self);
-extern "C" void HashMapTable_Clear(void* self);
+extern "C" void BSTHashMap_Clear_d2420(void* self);  // 140cd2420
+extern "C" void BSTHashMap_Clear_d24e0(void* self);  // 140cd24e0
+extern "C" void HashMapTable_Clear(void* self);  // 140cd25a0
 extern "C" void* sub_140cd4fa0(void* poolNode /* src: GUESS (low) */);
 struct BSStringPool__Entry;
-extern "C" void ShutdownBSAudioCreator_Thunk();
-extern "C" void BSFixedString_Release(void* str);
-extern "C" void operator_delete_sized(void* block, unsigned int size);
-extern "C" void ClearCircularList_d2320(void* self);
+extern "C" void ShutdownBSAudioCreator_Thunk();  // 140cd6840
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void ClearCircularList_d2320(void* self);  // 140cd2320
 extern "C" void sub_140cd1a50(char* self, void* fn, bool flag);
-extern "C" void EmptyFunction_d34f0(void*, void*);
+extern "C" void EmptyFunction_d34f0(void*, void*);  // 140cd34f0
 namespace {
 struct TagScope_140cca730 {
     int* slot;
@@ -858,11 +858,11 @@ static_assert(sizeof(Struct_140cd3540_DAT_1432739d0) == 0xE8, "Struct_140cd3540_
 extern "C" int DAT_143273ab8;
 extern "C" char DAT_1432739d0[];
 extern "C" char DAT_1420cc30c[];
-extern "C" void BSAudio_ClearEntryArray_On(void);
-extern "C" void* crt_memset(void*, int, unsigned long long);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
+extern "C" void BSAudio_ClearEntryArray_On(void);  // 1417b0e40
+extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_140ccb690  name: BSAudioManager::RemoveObjectOutputOverride  // src: GUESS (confidence: medium) (hashes key into objectOutputOverrides table, unlinks matching chain entry, returns node to free list)
 // sub_140ccb690: remove 64-bit key from scatter table under spinlock DAT_143273968
@@ -1439,7 +1439,7 @@ unsigned long long BSAudioManager::UpdateMovingSounds() {
                 {
                     Ref_140cccb80 tmp;
                     tmp.Set(held.p);
-                    sub_140eec430((long long*)&tmp.p);
+                    QueueNiRefObjectForDeferredRelease((long long*)&tmp.p);
                 }
                 held.Set(0);
                 continue;
@@ -1714,6 +1714,8 @@ BSAudioManager* BSAudioManager::Construct() {
 
 // sub_140ccdab0  name: BSAudioManager::ProcessMessages  // src: LE_MAP (?ProcessMessages@BSAudioManager@@IAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140ccdab0: sets TLS tag word to 0x2C, walks the pending-node lists, drains the pool, restores the tag and returns the old value.
+// sub_140cd34b0  name: SoundMessageList::IsEmpty  // src: COMMUNITY (CrashLogger; the code agrees: processMessages stops popping the message list when this returns true)
+// sub_140cd34b0  name: SoundMessageList::IsEmpty  // src: COMMUNITY (CrashLogger; the code agrees: processMessages stops popping the message list when this returns true)
 unsigned int BSAudioManager::ProcessMessages() {
     SKD_FN(140ccdab0);
     TagScope_140ccdab0 g;  // src: GUESS (medium) (RAII guard for TLS tag)
@@ -1735,7 +1737,7 @@ unsigned int BSAudioManager::ProcessMessages() {
     }
 
     if (list) {
-        if (sub_140cd34b0((char*)list)) {
+        if (SoundMessageList_IsEmpty((char*)list)) {
             goto LABEL_15;
         }
         while (!done) {
@@ -1744,7 +1746,7 @@ unsigned int BSAudioManager::ProcessMessages() {
             done = (result == 2);
             if (!result)
                 SoundMessageStack_Push((Struct_140cd50a0*)this->processedMessages, &node);
-            if (sub_140cd34b0((char*)list)) {
+            if (SoundMessageList_IsEmpty((char*)list)) {
                 if (done)
                     break;
                 goto LABEL_15;
@@ -1805,7 +1807,7 @@ __int64 BSAudioManager::HandleUnRegisterMovingSound(unsigned long long key /* sr
     tmp = (Struct_140ccfb00_tmp*)soundRef;
     if (soundRef)
         _InterlockedIncrement((volatile long*)((Struct_140ccfb00_soundRef*)soundRef)->unk08);
-    result = sub_140eec430((long long*)&tmp);
+    result = QueueNiRefObjectForDeferredRelease((long long*)&tmp);
     held = &tmp->unk00;
     if (tmp) {
         result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&tmp->unk08, 0xFFFFFFFF);
@@ -2070,16 +2072,16 @@ int BSAudioManager::DeleteSound(unsigned int key /* src: GUESS (low) */) {
                 if (((unsigned char (*)(void* a1, void* a2, unsigned int a3, void* a4, void* a5))BSTHashMap_RemoveAndGet_d10d0)(&mgr2->unk90, mgr2->unkB0, hash2, &itemKey, &outRef)) {
                     {
                         RefPtr tmp(sp.p);
-                        ((unsigned long (*)(void* p))sub_140eec430)(&tmp.p);
+                        ((unsigned long (*)(void* p))QueueNiRefObjectForDeferredRelease)(&tmp.p);
                     }
                     sp.reset();
                 }
 
-                if ((entry->soundMessageList.head || entry->soundMessageList.tail) && !((unsigned char (*)(void* a))sub_140cd34b0)(&entry->soundMessageList)) {
+                if ((entry->soundMessageList.head || entry->soundMessageList.tail) && !((unsigned char (*)(void* a))SoundMessageList_IsEmpty)(&entry->soundMessageList)) {
                     do {
                         Struct_140ccdc90* node = (Struct_140ccdc90*)((void* (*)(void* list))BSAudioMessageList_PopHead)(&entry->soundMessageList);  // src: GUESS (medium)
                         BSAudioManager_FreeMessage((BSAudioManager*)tManagerInstanceS, node);
-                    } while (!((unsigned char (*)(void* a))sub_140cd34b0)(&entry->soundMessageList));
+                    } while (!((unsigned char (*)(void* a))SoundMessageList_IsEmpty)(&entry->soundMessageList));
                 }
 
                 {
@@ -2231,7 +2233,7 @@ label_after_loops:
     RefObj_140ccf8c0* cur = (RefObj_140ccf8c0*)msg->unk18;
     if (cur) {
         RefGuard curRef(cur);
-        ((unsigned long (*)(void* a1))sub_140eec430)(&curRef.p);
+        ((unsigned long (*)(void* a1))QueueNiRefObjectForDeferredRelease)(&curRef.p);
     }
 
     RefObj_140ccf8c0* old = (RefObj_140ccf8c0*)msg->unk18;

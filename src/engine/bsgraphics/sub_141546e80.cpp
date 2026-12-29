@@ -16,7 +16,7 @@ extern "C" float BSGraphics_Renderer_RestorePreviousClearColor(void* a);  // 141
 extern "C" unsigned int GetGlobal_15560(void* a);  // 141015560
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* unused, int slot, int v, int mode, char flush);  // 141015670
-extern "C" int sub_141015790(void* a);
+extern "C" int GetDepthStencilTarget_MAIN(void* a);  // 141015790
 extern "C" BSTriShape* BSTriShape_Create(int a1, const void* a2, unsigned int a3, const NiPoint3* a4, const void* a5, const void* a6, const void* a7, const void* a8, const void* a9, const void* a10, const void* a11, const void* a12, const void* a13, const void* a14, const void* a15);  // 141017bb0
 extern "C" long long BSImagespaceShader_Render_65090(void* a1, void* a2);  // 141565090
 
@@ -133,7 +133,7 @@ extern "C" unsigned int sub_141546e80(SplitterObj* self, unsigned int returnIfDi
 
     BSImagespaceShader_Render_65090(self->unk00, self->geom);
     BSGraphics_Renderer_RestorePreviousClearColor(BSGraphics_gRenderer);
-    int curSlot = sub_141015790(BSGraphics_gRenderTargetManager);  // src: GUESS (medium)
+    int curSlot = GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager);  // src: GUESS (medium)
     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, curSlot, 4, 0, 0);
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, savedSlot, 4, 1);
 

@@ -5,7 +5,7 @@
 #include "types/TES.h"
 #include "global_names.h"  // global names
 struct Sun;
-extern "C" void sub_14041cbb0(Sun*, void*);
+extern "C" void Sun_GetSunPositionData(Sun*, void*);  // 14041cbb0
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
@@ -21,7 +21,7 @@ extern "C" float sub_140a24ff0() {
     if (sky && sky->mode == 3) {  // type field at 0x1BC
         Sun* child = sky->sun;  // src: GUESS (low) child node at +0x80
         if (child) {
-            sub_14041cbb0(child, vec);  // src: GUESS (low)
+            Sun_GetSunPositionData(child, vec);  // src: GUESS (low)
             return vec[2];  // src: GUESS (low)
         }
     }

@@ -1194,9 +1194,9 @@ char** Sun::RemoveTextures() {
     return ownerResult;  // src: GUESS (low)
 }
 
-// sub_14041cbb0  name: Sun::GetSubObjectVector3  // src: GUESS (confidence: low) (reads child at +0x8, copies its +0x6C vector, else falls back to globals)
+// sub_14041cbb0  name: Sun::GetSunPositionData  // src: COMMUNITY (CrashLogger; the code agrees: returns sun root's position vector, else default)
 // sub_14041cbb0: copies 3D vector from sub-object at +0x8 (+0x6C) or default global vector
-void Sun::GetSubObjectVector3(void* object__p) {
+void Sun::GetSunPositionData_1cbb0(void* object__p) {
     SKD_FN(14041cbb0);
     Vec3* object /* src: GUESS (low) */ = (Vec3*)object__p;
     Struct_14041cbb0_sub* sub = (Struct_14041cbb0_sub*)this->root;

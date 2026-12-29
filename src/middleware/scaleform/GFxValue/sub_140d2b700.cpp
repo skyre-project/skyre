@@ -1,4 +1,4 @@
-// name: GASEnvironment::IsAdvanceDirty  // src: GUESS (confidence: low) (bit 2 of the movie root's flags for the target; ExecuteEvent calls it)
+// name: GASEnvironment::IsVerboseAction  // src: COMMUNITY (CrashLogger; the code agrees: tests a movie root flag bit through the environment target)
 // Returns bit 2 of the dword at +0x25E0 of the object returned by vfunc+0xA8 on this->[0xE8].
 #include "types/Struct_140d2b700.h"
 

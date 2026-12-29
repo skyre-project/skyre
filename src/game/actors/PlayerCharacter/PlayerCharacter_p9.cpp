@@ -361,7 +361,7 @@ extern "C" void ProcessLists_RunActorUpdates(char* a1, float a2, void* a3);  // 
 extern "C" void ProcessLists_Update3DAfterResting(char* a1);  // 14077cd80
 extern "C" unsigned char ProcessLists_UpdateLowProcessStaticGameTimeValues(char* a1);  // 14077d080
 extern "C" void ProcessLists_MoveActorsToReference(char* a1, TESObjectREFR* a2, char a3, long long a4);  // 140781980
-extern "C" void sub_140783130(char* a1, float a2, bool a3, void* a4);
+extern "C" void ProcessLists_UpdateHighActors(char* a1, float a2, bool a3, void* a4);  // 140783130
 extern "C" void sub_140783390(void* a1);
 extern "C" char ProcessLists_ProcessHighActorsForFastTravel(char* a1);  // 140785fe0
 extern "C" bool BSSoundHandle_IsValid(int* self);  // 140cc9730
@@ -1418,9 +1418,9 @@ extern "C" float atan2f_a996c(float a, float b);  // 1415a996c
 extern "C" char DAT_14331c658[];
 extern "C" char DAT_14331c65c[];
 
-// sub_14038d2c0  name: PlayerCharacter::ApplyDeferredSlotValue  // src: GUESS (confidence: low) (gated by a global key compare, scans a null-terminated slot array, copies obj+8 into **slots via a v)
+// sub_14038d2c0  name: BGSEntryPointPerkEntry::SetValue  // src: COMMUNITY (CrashLogger; the code agrees: stores entry point data float into the value)
 // sub_14038d2c0: if (!a2 && DAT_14209a1f0 == a3) scan a4[] for a3 non-null entries; if all non-null (or none) and (!a5 || a5->vf8()==1), store a5->+8 dword into **a4.
-void PlayerCharacter::ApplyDeferredSlotValue(int flag /* src: GUESS (medium) zero means active */, unsigned char key /* src: GUESS (medium) compared to DAT_14209a1f0 */, unsigned int** slots /* src: GUESS (medium) null-terminated array of pointers */, clib::BSTArray<void>* obj /* src: GUESS (medium) virtual-call target */) {
+void PlayerCharacter::SetValue(int flag /* src: GUESS (medium) zero means active */, unsigned char key /* src: GUESS (medium) compared to DAT_14209a1f0 */, unsigned int** slots /* src: GUESS (medium) null-terminated array of pointers */, clib::BSTArray<void>* obj /* src: GUESS (medium) virtual-call target */) {
     SKD_FN(14038d2c0);
     unsigned int count;  // src: GUESS (medium) number of non-null slots seen
     if (!flag && BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount == key) {
@@ -1771,7 +1771,7 @@ void PlayerCharacter::FastTravel(TESObjectREFR* apRef /* name src: FO4_PDB */, b
     Opaque_140744600_actionCtx3* actionCtx3 = (Opaque_140744600_actionCtx3*)JobListManager_GetJobList((char*)3);  // src: GUESS (low)
     char guard3;  // src: GUESS (low)
     ((char* (*)(char* a, void* b))sub_140ebb430)(&guard3, actionCtx3);
-    sub_140783130(ProcessLists_pInstance, travelTime, true, actionCtx3);
+    ProcessLists_UpdateHighActors(ProcessLists_pInstance, travelTime, true, actionCtx3);
     ((void (*)(char* a))sub_140ebb440)(&guard3);
     ((void (*)(void* a, Struct_140ebb1b0* b, Opaque_140ebb1b0_c* c))BSJobs_JobList_Submit)(actionCtx3, nullptr, nullptr);
     TaskGroupHandle_Wait((char*)actionCtx3);

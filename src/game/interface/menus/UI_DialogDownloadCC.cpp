@@ -154,22 +154,22 @@ struct ControlBlock {
     char pad[0x58];
 };
 }
-extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);
-extern "C" void BSTArray_EmplaceMove(char* arr, Elem16* src) noexcept;
-extern "C" ControlBlock* MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(ControlBlock* cb, int* key, Func* src, int* prio);
-extern "C" void** std_vector_void_Reallocate_insert_2cb60(long long* vec, void* pos, long long* val);
+extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
+extern "C" void BSTArray_EmplaceMove(char* arr, Elem16* src) noexcept;  // 140111c10
+extern "C" ControlBlock* MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(ControlBlock* cb, int* key, Func* src, int* prio);  // 14012af60
+extern "C" void** std_vector_void_Reallocate_insert_2cb60(long long* vec, void* pos, long long* val);  // 14012cb60
 extern "C" void sub_14013f270(char* a, bool b);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
-extern "C" void GRefCountNTSImpl_Release(void* p);
-extern "C" void operator_delete_sized(void* p, unsigned long long size);
-extern "C" uint64_t* StringInternMap_GetOrInsert(const char* s);
-extern "C" void UIListMenu_SetSelectedIndex(UI_Dialog* a1, int a2);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
+extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
+extern "C" uint64_t* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
+extern "C" void UIListMenu_SetSelectedIndex(UI_Dialog* a1, int a2);  // 141607460
 extern "C" void sub_141607770(UI_Dialog* self, float x, float y, float w, float h, void* label, void* func);
-extern "C" void UI_panel_Init(char* self, float* a2);
+extern "C" void UI_panel_Init(char* self, float* a2);  // 1416079a0
 extern "C" void sub_141608810(void* a1p, void* a2p);
 extern "C" void sub_141608c20(void* a1, const char* a2);
 extern "C" __int64 sub_14160a660(void* p, UIImageTextureSlot* a2);
-extern "C" void* sub_14160a6e0(UI_image2* self);
+extern "C" void* UI_image2_ctor(UI_image2* self);  // 14160a6e0
 extern "C" void** sub_14160fce0(char* a1);
 extern "C" void sub_14160fd60(long long a1, long long a2, void*** a3);
 extern "C" void sub_14160fe40(char* a, char* b, char* c);
@@ -384,7 +384,7 @@ void UI_DialogDownloadCC::CreateChildWidgets(float* bounds /* src: GUESS (medium
 
     UI_image2* rawImg = (UI_image2*)MMAlloc(0xb8);
     homeA1 = rawImg;
-    char* imgWidget = ((void*)rawImg) ? (char*)sub_14160a6e0(rawImg) : nullptr;
+    char* imgWidget = ((void*)rawImg) ? (char*)UI_image2_ctor(rawImg) : nullptr;
     *(char**)&dialog->unkB0 = imgWidget;
 
     UIMenuListNode* node = (UIMenuListNode*)g_pListNode_2;

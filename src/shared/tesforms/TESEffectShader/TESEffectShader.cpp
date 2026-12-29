@@ -416,7 +416,7 @@ struct RefObj_14026d020 {
     void* subObj;
 };
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140ee0930
-extern "C" unsigned long sub_140eec430(void* guardRef /* src: GUESS (low) */);
+extern "C" unsigned long QueueNiRefObjectForDeferredRelease(void* guardRef /* src: GUESS (low) */);  // 140eec430
 extern "C" void BSParticleShaderProperty_UpdateGeometryBounds(Struct_141533780* obj /* src: GUESS (low) */);
 namespace {
 
@@ -1204,7 +1204,7 @@ void TESEffectShader::UpdateSharedParticleSystems() {
                         RefGuard guard(item);  // src: GUESS (medium) keeps entry alive during call
                         void* mgrRef = (*(void**)&g_pNiNode);  // src: GUESS (low) manager reloaded for virtual call
                         ((void (*)(void*, unsigned int))(*(const NiNode_vtbl**)mgrRef)->DetachChildAt2)(mgrRef, entryIndex);
-                        sub_140eec430(&guard.p);
+                        QueueNiRefObjectForDeferredRelease(&guard.p);
                     }
                     manager = (Struct_14026d020_manager*)(*(void**)&g_pNiNode);
                 }

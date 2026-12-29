@@ -1,4 +1,4 @@
-// name: ProcessPendingRefHandles  // src: GUESS (confidence: low) (loops handle table entry, resolves each handle via GetAndInvalidate, checks form type byte 0x3E/0x26)
+// name: UpdateAnimationJob  // src: COMMUNITY (CrashLogger; the code agrees: updates animation for each reference in a handle range)
 // Walks the handle table entry for tableIndex, resolves each handle, and releases refs.
 #include "types/NiRefObject.h"
 #include "types/TESBoundObject.h"

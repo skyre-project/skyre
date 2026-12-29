@@ -166,12 +166,12 @@ extern "C" char DAT_1431deef0[];
 extern "C" char DAT_143331f40[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_14369ac98[];
-extern "C" void* sub_14100d7e0(char* self, unsigned long long count, void* indices);
+extern "C" void* CreateIndexBuffer(char* self, unsigned long long count, void* indices);  // 14100d7e0
 extern "C" void MemoryManager_AutoScrapBuffer_ctor(void* holder, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* holder);  // 140cddfd0
 extern "C" void TESObjectLAND_RemoveTextureFromArrays(unsigned char a1, unsigned short a2, char* a3);  // 1402b5d50
 extern "C" void TESObjectLAND_MergeMatchingTextures(TESLandTexture* layer, void* desc, unsigned char* weights);  // 1402b3000
-extern "C" BSGraphicsBufferPairRecord* sub_14100b970(char* self, void* data, unsigned size, unsigned long long vertexDesc, void* indices);
+extern "C" BSGraphicsBufferPairRecord* CreateTriShapeRendererData_0b970(char* self, void* data, unsigned size, unsigned long long vertexDesc, void* indices);  // 14100b970
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiBound_ComputeFromData(void* bound, int n, float* points);  // 140efe640
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
@@ -239,7 +239,7 @@ struct Struct_1402b3c30_target {
 static_assert(sizeof(Struct_1402b3c30_target) == 0xF8, "Struct_1402b3c30_target layout");
 }
 extern "C" char DAT_14331c458[];
-extern "C" char NiBound_TestIntersect(float t, long long a2, void* a3, void* a4, void* a5);
+extern "C" char NiBound_TestIntersect(float t, long long a2, void* a3, void* a4, void* a5);  // 140efee60
 
 // sub_1402b4f70  name: TESObjectLAND::CreateGeometry  // src: LE_MAP (?CreateGeometry@TESObjectLAND@@SAPAVNiTriShape@@PAULoadedLandData@1@I@Z, matched by unique string "Block (%i, %i)"; was: Land5371::TESObjectLAND_MakeLandTriStrips (src: FNV_DECOMP))
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -252,7 +252,7 @@ BSTriShape* TESObjectLAND::CreateGeometry(unsigned block) {
     core1_tlsAllocTag = 0x6c;
 
     if (*(void**)pRendererIndexBuffer == 0)
-        *(void**)pRendererIndexBuffer = sub_14100d7e0(BSGraphics_gRenderer, 0x600, *(void**)pDefTriListBLOCK);
+        *(void**)pRendererIndexBuffer = CreateIndexBuffer(BSGraphics_gRenderer, 0x600, *(void**)pDefTriListBLOCK);
 
     void* holder[2];  // alloc holder (sub_140cddf40 out)
     MemoryManager_AutoScrapBuffer_ctor(holder, 0x2d28, 8);
@@ -458,7 +458,7 @@ BSTriShape* TESObjectLAND::CreateGeometry(unsigned block) {
         ((Struct_1402b4f70_v_v*)v)->unk25 = W[5][i];
     }
 
-    BSGraphicsBufferPairRecord* buf = sub_14100b970(BSGraphics_gRenderer, holder[0], 0x2d28, kVertexDesc, *(void**)pRendererIndexBuffer);
+    BSGraphicsBufferPairRecord* buf = CreateTriShapeRendererData_0b970(BSGraphics_gRenderer, holder[0], 0x2d28, kVertexDesc, *(void**)pRendererIndexBuffer);
     if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
     BSTriShape* mem = (BSTriShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x160, 0, false);

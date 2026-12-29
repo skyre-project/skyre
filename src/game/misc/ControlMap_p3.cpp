@@ -20,8 +20,8 @@ extern "C" int DAT_141a22e70[];
 extern "C" int CompareFormatVersion(void*, void*);
 extern "C" void QuickSortArray24(void* a1, void*, unsigned int a3, unsigned int a4);
 
-// sub_140ceed20  name: ControlMap::RemapKeyTable  // src: GUESS (confidence: low) (Remaps element keys via a global key table, re-sorts entries, stores keyBase at +0x12C; gamepad Init)
-void ControlMap::RemapKeyTable(int keyBase /* src: GUESS (medium) */) {
+// sub_140ceed20  name: ControlMap::SetGamePadType  // src: COMMUNITY (CrashLogger; the code agrees: remaps keys for pad type 0 or 1 and stores it)
+void ControlMap::SetGamePadType_eed20(int keyBase /* src: GUESS (medium) */) {
     SKD_FN(140ceed20);
     ControlMap* self /* src: GUESS (high) */ = (ControlMap*)this;
     char** it = (char**)&self->controlMap;  // src: GUESS (medium) entry list begin (+0x60)

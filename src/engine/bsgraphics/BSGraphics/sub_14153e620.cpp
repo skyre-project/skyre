@@ -190,7 +190,7 @@ extern "C" float BSGraphics_Renderer_UpdateViewPort(void* a1, int a2, unsigned i
 extern "C" void BSGraphics_Renderer_ApplyState(char* a1, char a2);  // 14100a050
 extern "C" void BSGraphics_Renderer_SetClearColor(char* self, float r, float g, float b, float a);  // 14100a3f0
 extern "C" float BSGraphics_Renderer_RestorePreviousClearColor(char* a);  // 14100a460
-extern "C" long long sub_14100a4c0(char* a1);
+extern "C" long long BSGraphics_Renderer_ClearRenderTargetViewNone(char* a1);  // 14100a4c0
 extern "C" void BSGraphics_Renderer_SetCSTextureRenderTarget(char* self, unsigned idx, int slot);  // 14100f7e0
 extern "C" void BSGraphics_Renderer_SetCSTextureMode(void* self, unsigned idx, int a, int b);  // 14100f850
 extern "C" void BSGraphics_Renderer_SetCSUnorderedAccessTarget(char* self, unsigned idx, int slot);  // 14100f930
@@ -370,13 +370,13 @@ extern "C" int sub_14153e620(Struct_1415401b0* pass /* src: GUESS (medium) */, i
         BSLensFlare_LoadRampAndMaskTextures(pass);
         BSGraphics_Renderer_SetClearColor(BSGraphics_gRenderer, 0.0f, 0.0f, 0.0f, 0.0f);
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, prev + 0x5c, 3, 1);
-        sub_14100a4c0(BSGraphics_gRenderer);
+        BSGraphics_Renderer_ClearRenderTargetViewNone(BSGraphics_gRenderer);
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, prev + 0x5e, 3, 1);
-        sub_14100a4c0(BSGraphics_gRenderer);
+        BSGraphics_Renderer_ClearRenderTargetViewNone(BSGraphics_gRenderer);
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, prev + 0x62, 3, 1);
-        sub_14100a4c0(BSGraphics_gRenderer);
+        BSGraphics_Renderer_ClearRenderTargetViewNone(BSGraphics_gRenderer);
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, prev + 0x66, 3, 1);
-        sub_14100a4c0(BSGraphics_gRenderer);
+        BSGraphics_Renderer_ClearRenderTargetViewNone(BSGraphics_gRenderer);
         BSGraphics_Renderer_RestorePreviousClearColor(BSGraphics_gRenderer);
     }
 

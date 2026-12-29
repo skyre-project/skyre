@@ -429,9 +429,9 @@ bool TESQuest::QRunning() {
     return false;
 }
 
-// sub_1403d1b00  name: TESQuest::FindEntryByKey16  // src: GUESS (confidence: low) (walks the embedded linked list at +0xE8 and returns the item whose leading uint16 matches the key)
+// sub_1403d1b00  name: TESQuest::FindStage  // src: COMMUNITY (CrashLogger; the code agrees: searches quest stage lists by 16-bit stage index)
 // Searches embedded list at +0xE8 for an entry matching the 16-bit key searchId.
-void* TESQuest::FindEntryByKey16(uint16_t searchId /* src: GUESS (high) */) {
+void* TESQuest::FindStage_d1b00(uint16_t searchId /* src: GUESS (high) */) {
     SKD_FN(1403d1b00);
     for (ListNode_1403d1b00* node = (ListNode_1403d1b00*)&this->executedStages; node; node = node->next) {
         uint16_t* item = node->item;

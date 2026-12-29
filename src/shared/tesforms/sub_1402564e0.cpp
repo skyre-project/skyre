@@ -1,4 +1,4 @@
-// name: TESForm_EvaluateFloatPair  // src: GUESS (confidence: low) (null-checks a float pair, forwards x/y and a byte flag to sub_140256520, returns 0.0f otherwise)
+// name: TESRegionNoiseFunction::GetValue  // src: COMMUNITY (CrashLogger; the code agrees: forwards x,y to the octave noise evaluation)
 // sub_1402564e0: null-checks a float pair pointer, then forwards its x/y floats and a byte-flag to sub_140256520 (returns 0.0f on null).
 
 // Opaque_1402564e0_ctx: an object the code only passes on; src: SHAPE (class not known)

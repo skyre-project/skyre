@@ -346,7 +346,7 @@ extern "C" char DAT_141b4ab58[];
 extern "C" char DAT_141b4abb0[];
 extern "C" char DAT_141b4abc8[];
 extern "C" void* DAT_143698b60;
-extern "C" int sub_141015790();
+extern "C" int GetDepthStencilTarget_MAIN();  // 141015790
 extern "C" void EmptyFunction_79240();  // 141579240
 extern "C" char DAT_143335600[];
 extern "C" char DAT_143333fe0[];
@@ -503,7 +503,7 @@ void BSUtilityShader::RestoreTechnique(unsigned technique) {
             }
             // The depth buffer that is drawn to must not stay bound as a texture.
             const size_t kDepthTargetSize = 0x98;
-            const int depthTarget = ((int (*)(char*))sub_141015790)(BSGraphics_gRenderTargetManager);
+            const int depthTarget = ((int (*)(char*))GetDepthStencilTarget_MAIN)(BSGraphics_gRenderTargetManager);
             if (g_BSGraphics_Renderer_Init_07b70_ptr_3 == *(unsigned long long*)(g_BSImagespaceShader_SetStateAndRender_data + (long long)depthTarget * kDepthTargetSize)) {
                 g_BSGraphics_Renderer_Init_07b70_ptr_3 = 0;
                 g_BSGraphics_Renderer_Init_07b70_index |= 1u << 2;
@@ -648,7 +648,7 @@ bool BSUtilityShader::SetupTechnique(uint32_t globalTechnique /* src: GUESS (med
             *(uint64_t*)(&pixelBuffer[unk4A + 2]) = 0;
             pixelBuffer[unk4A + 1] = 1.0f / (float)h;
 
-            int rendererIndex = sub_141015790();
+            int rendererIndex = GetDepthStencilTarget_MAIN();
             void* rendererResource = (rendererIndex == -1) ? nullptr : ARRAY_ELEMENT(Struct_141566710_BSGraphics_gRenderer_el, ((Struct_141566710_BSGraphics_gRenderer_h*)BSGraphics_gRenderer)->unk20A0, (int64_t)rendererIndex)->unk00;
             if (((void*)g_BSGraphics_Renderer_Init_07b70_ptr_3) != rendererResource) {
                 (g_BSGraphics_Renderer_Init_07b70_index) |= 4u;
@@ -670,7 +670,7 @@ bool BSUtilityShader::SetupTechnique(uint32_t globalTechnique /* src: GUESS (med
             }
 
             if (g_Main_DrawWorld_Init_flag && g_ProcessPendingHandleQueue_BSTArrayBase != 0) {
-                int altRendererIndex = sub_141015790();
+                int altRendererIndex = GetDepthStencilTarget_MAIN();
                 void* altRendererResource = (altRendererIndex == -1) ? nullptr : ARRAY_ELEMENT(Struct_141566710_BSGraphics_gRenderer_el, ((Struct_141566710_BSGraphics_gRenderer_h*)BSGraphics_gRenderer)->unk20A0, (int64_t)altRendererIndex)->unk08;
                 if (g_BSGraphics_Renderer_Init_07b70_ptr_6 != altRendererResource) {
                     (g_BSGraphics_Renderer_Init_07b70_index) |= 0x20u;

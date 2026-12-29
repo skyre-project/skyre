@@ -1,4 +1,4 @@
-// name: BSGraphics::InitRenderPools  // src: GUESS (confidence: low) (allocates two large pools via MemoryManager, threads free-list links, sets TLS tag during init)
+// name: renderPassCacheCtor  // src: COMMUNITY (CrashLogger; the code agrees: allocates render pass pools and light arrays)
 // sub_141555a10: init two 0x... pools for table at 0x143436660 (TLS tag guarded, returns last slot ptr)
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"

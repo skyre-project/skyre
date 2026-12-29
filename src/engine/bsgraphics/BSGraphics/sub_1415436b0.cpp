@@ -14,7 +14,7 @@ extern "C" void BSGraphics_Renderer_SetCSTextureMode(void* a1, unsigned int a2, 
 extern "C" void BSGraphics_UpdateCachedShaderConstant(void* a1, unsigned int a2, int a3);  // 14100f8b0
 extern "C" void BSGraphics_Renderer_SetCSUnorderedAccessTarget(void* a1, unsigned int a2, unsigned int a3);  // 14100f930
 extern "C" long long BSGraphics_Renderer_SetComputeConstants(void* a1, const void* a2, unsigned int a3);  // 141010570
-extern "C" int sub_141015790();
+extern "C" int GetDepthStencilTarget_MAIN();  // 141015790
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
@@ -87,7 +87,7 @@ extern "C" void sub_1415436b0(PassState* state /* src: GUESS (medium) */, const 
     firstConstants[3] = 0.0f;
     BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, firstConstants, 0x10u);
 
-    int srv0 = sub_141015790();
+    int srv0 = GetDepthStencilTarget_MAIN();
     BSGraphics_UpdateCachedShaderConstant(BSGraphics_gRenderer, 0, srv0);
     BSGraphics_Renderer_SetCSUnorderedAccessTarget(BSGraphics_gRenderer, 0, 0x32u);
     BSGraphics_Renderer_SetCSUnorderedAccessTarget(BSGraphics_gRenderer, 1u, 0x33u);

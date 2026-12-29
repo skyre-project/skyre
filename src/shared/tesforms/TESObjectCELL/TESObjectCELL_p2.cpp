@@ -1053,7 +1053,7 @@ __forceinline void* AllocMM(size_t sz) {
 
 }
 extern "C" void FOIslandActivationListener_RemoveFromWorld(void* mgr, ahkpWorld* v);  // 1403fccc0
-extern "C" void sub_1402be380(TESObjectCELL* self);
+extern "C" void TESObjectCELL_UnloadCellMopp(TESObjectCELL* self);  // 1402be380
 extern "C" void BSRagdollContactListenerModifierInterface_ProcessQueue(void* p);  // 1407dc990
 extern "C" void ExtraDataList_SetbhkWorld(void* self, long long* param_2);  // 14016f000
 extern "C" void* DAT_1431def30;
@@ -1981,7 +1981,7 @@ struct ScrapArray_1402dbec0 {
     uint32_t pad1C;
 };
 }
-extern "C" __int64 sub_1402db8a0(char* a1, __int64* a2);
+extern "C" __int64 TESObjectCELL_ClearReferenceParentCellsIterate(char* a1, __int64* a2);  // 1402db8a0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 namespace {
 
@@ -3255,7 +3255,7 @@ void TESObjectCELL::Clear3D() {
     }
     this->cellState = 1;  // mark busy
     this->FreeLoadedData();
-    sub_1402be380(this);
+    TESObjectCELL_UnloadCellMopp(this);
     BSRagdollContactListenerModifierInterface_ProcessQueue(BSRagdollContactListenerModifier_pInstance);
     ExtraDataList_SetbhkWorld(&this->extraList, 0);
     if (this->loadedData != nullptr) {
@@ -4785,7 +4785,7 @@ bool TESObjectCELL::LoadAllTempData() {
     return allOk;  // src: GUESS (low)
 }
 
-// sub_1402c5ce0  name: TESObjectCELL::NeedsLightingUpdate  // src: GUESS (confidence: low) (returns false without lighting template at +0x130; else compares global counter to a stored dword)
+// sub_1402c5ce0  name: TESObjectCELL::QCanHideLOD  // src: COMMUNITY (CrashLogger; the code agrees: loaded cell past a timer; gates hiding LOD segments)
 // sub_1402c5ce0 -- true when the object at +0x130 exists and DAT_143275610 (unsigned) is above its dword at +0x178.
 bool TESObjectCELL::NeedsLightingUpdate() {
     SKD_FN(1402c5ce0);
@@ -5791,7 +5791,7 @@ uint32_t TESObjectCELL::RemoveMatchingEntries(__int64 userData /* src: GUESS (lo
     ctx[2] = (void*)userData;
     ctx[3] = &arr;
     __int64 ctxPtr = (__int64)ctx;
-    sub_1402db8a0((char*)SCATTER_BODY(&this->references), &ctxPtr);
+    TESObjectCELL_ClearReferenceParentCellsIterate((char*)SCATTER_BODY(&this->references), &ctxPtr);
 
     uint32_t n = arr.size;
     if (n) {

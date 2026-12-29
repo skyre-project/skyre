@@ -3440,7 +3440,7 @@ struct ActionRequest {
     }
 };
 }
-extern "C" float sub_140421cc0(int, int, bool);
+extern "C" float GetDifficultyMultiplier(int, int, bool);  // 140421cc0
 extern "C" void CombatController_CallState_60f50(void*, void*, float);  // 140560f50
 extern "C" void AIProcess_ModTrackedDamage(void*, void*, float);  // 1406eaf00
 extern "C" void Actor_ModActorValue_c5220(Actor* self, int slot, int valueType, float delta, long long source);  // 1406c5220
@@ -3904,7 +3904,7 @@ extern "C" void bhkWorld_IncRefCount(char* a);  // 14104df50
 extern "C" void sub_1406b7d50(void** self, void* arg);
 extern "C" bool Actor_GetMount(Actor* self, char** out);  // 1406d32c0
 extern "C" char bhkWorld_UpdatePosition(BSFadeNode* a1, char a2, char a3);  // 14104cc30
-extern "C" bool sub_140497710(char* pkg);
+extern "C" bool TESPackage_GetDialogueDoNotControlTarget(char* pkg);  // 140497710
 extern "C" bool Actor_IsinDialogue(Actor* self);  // 1406a15e0
 extern "C" void AIProcess_StopCurrentIdle(long long param_1, Actor* param_2, char param_3);  // 1406f0e30
 extern "C" void sub_1406f51e0(char* a, char* b);
@@ -4327,7 +4327,7 @@ struct Vec3_140696d20 {
     float z;
 };
 }
-extern "C" char sub_14021cd70(NiObject* self);
+extern "C" char NiAVObject_HasSkinInstanceRecursive(NiObject* self);  // 14021cd70
 extern "C" char sub_140697330(Actor* self, char* obj, NiNode* ctxC);
 extern "C" void UpdateDismemberPartitionsRecursive(unsigned a, void* child);  // 14038a560
 extern "C" void BGSBodyPartData_UpdateDismemberPartitionValues_Off(void* a, void* b, void* c, unsigned d, void* e);  // 14038b7f0
@@ -4623,7 +4623,7 @@ extern "C" void sub_14016edb0(char* self);
 extern "C" void TESTopicInfo_RunResult(long long* param_1, int param_2, void* param_3, char param_4);  // 1403f2bb0
 extern "C" void sub_1406f1bd0(char* a, char* b);
 extern "C" void AIProcess_SetGreetingFlag(char* a, char* b);  // 1406f5270
-extern "C" void sub_1405efdf0(char* a1, char a2);
+extern "C" void MenuTopicManager_AdvanceCurrentResponse(char* a1, char a2);  // 1405efdf0
 extern "C" long long SubtitleManager_HideSubtitle(long long a1, Actor* a2);  // 140984080
 extern "C" void** sub_1406f4be0(AIProcess* h, void* out);
 extern "C" void DialogueItem_dtor(void* self);  // 1405ec640
@@ -4633,7 +4633,7 @@ extern "C" long long DialogueItem_GetCurrentResponse(DialogueItem* self);  // 14
 extern "C" void TESObjectREFR_SetCurrentSceneActionComplete(Actor* self, int arg);  // 1402e6ab0
 extern "C" unsigned long long* AIProcess_ClearGreetingInfoData(AIProcess* a1);  // 1406f3e70
 extern "C" void AIProcess_SetHigh_AwarePlayerTimer(char* a, float b);  // 1406f35f0
-extern "C" unsigned long long sub_1405f0a10(char* self, char* src);
+extern "C" unsigned long long MenuTopicManager_SetLastSpeaker_f0a10(char* self, char* src);  // 1405f0a10
 extern "C" void sub_1406f6b80(char* a, void* b);
 extern "C" void AIProcess_ClearActionHeadtrackTarget(char* a, unsigned char b);  // 1406fe7a0
 extern "C" void sub_14074c2f0(char* a);
@@ -4670,7 +4670,7 @@ inline void dropPending(char* a1) {
       ((MenuTopicManager*)MenuTopicManager_pInstance)->lastTopicInfo = nullptr;
       AIProcess_SetHigh_AwarePlayerTimer((char*)((Actor*)a1)->currentProcess, fAIWaitingforScriptCallback);
     } else {
-      sub_1405f0a10((char*)pm, 0);
+      MenuTopicManager_SetLastSpeaker_f0a10((char*)pm, 0);
     }
   }
 }
@@ -8241,7 +8241,7 @@ bool Actor::DoDamage(float amount /* src: GUESS (medium) */, Actor* src /* src: 
     if (this->CanKillMe(src)) *(unsigned*)&this->actorState1 &= 0xfe1fffff;
   }
   float f = -amount;  // src: GUESS (medium)
-  float k = sub_140421cc0(g_pPlayer->difficulty, 0x18, (char*)this == ((char*)TESObjectREFR_pPlayerRefr));  // src: GUESS (medium)
+  float k = GetDifficultyMultiplier(g_pPlayer->difficulty, 0x18, (char*)this == ((char*)TESObjectREFR_pPlayerRefr));  // src: GUESS (medium)
   float af = flag;  // src: GUESS (high)
   if (af < 0) af = -af;
   if (af <= 0.0001f || k < 1.0f) f = f * k;
@@ -10061,7 +10061,7 @@ void Actor::EndDialogue() {
                     }
                 } else {
                     TESPackage* curPkgB = AIProcess_GetRunOncePackage((Struct_1406e8240*)procBNext);  // src: GUESS (medium)
-                    if (Actor_IsinDialogue(actorB) || (curPkgB && !sub_140497710((char*)curPkgB))) {
+                    if (Actor_IsinDialogue(actorB) || (curPkgB && !TESPackage_GetDialogueDoNotControlTarget((char*)curPkgB))) {
                         if (curPkgB && curPkgB->packData.packType == 0x1C) {
                             ((AIProcess*)*(char**)&actorB->currentProcess)->ClearRunOncePackage(actorB);
                         } else {
@@ -11207,7 +11207,7 @@ void Actor::SpawnExplosionSpecialDebris3D(unsigned transferFlags /* src: GUESS (
         if (root->children.freeIdx) {
           do {
             NiAVObject* child = (NiAVObject*)*(char**)((char*)root->children.data + 8ull * idx);  // src: GUESS (high)
-            if (child && sub_14021cd70(child) && ((char*)child) != skipChild && sub_140697330(this, (char*)child, xferTarget)) {
+            if (child && NiAVObject_HasSkinInstanceRecursive(child) && ((char*)child) != skipChild && sub_140697330(this, (char*)child, xferTarget)) {
               if (cheapFlag) {
                 UpdateDismemberPartitionsRecursive(transferFlags, child);
                 if (!transferFlags)
@@ -11332,7 +11332,7 @@ void Actor::ClearDismemberedLimbs() {
                 if (curMgr && curMgr->GetBodyPart(limbIdx)) {
                     for (unsigned int j = 0; j < curRoot->children.freeIdx; ++j) {
                         NiAVObject* subChild = (NiAVObject*)(((char**)curRoot->children.data)[j]);
-                        if (subChild && sub_14021cd70(subChild) && sub_140697330(actor, (char*)subChild, limbObj)) {
+                        if (subChild && NiAVObject_HasSkinInstanceRecursive(subChild) && sub_140697330(actor, (char*)subChild, limbObj)) {
                             if (limbIdx == 0) {
                                 subChild->flags &= ~1u;
                             }
@@ -12452,7 +12452,7 @@ __forceinline void EndTalkWithPlayer(Actor* actor) {
     MenuTopicManager* const& topics = *(MenuTopicManager* const*)&MenuTopicManager_pInstance;
     if (!topics->skipNextVoiceAdvance) {
         topics->waitingToAdvance = true;
-        sub_1405efdf0(MenuTopicManager_pInstance, 0);
+        MenuTopicManager_AdvanceCurrentResponse(MenuTopicManager_pInstance, 0);
     }
     SubtitleManager_HideSubtitle((long long)SubtitleManager_pInstance, actor);
     topics->skipNextVoiceAdvance = false;

@@ -1,4 +1,4 @@
-// name: ClearGrassFadeAlphasForRefs  // src: GUESS (confidence: low) (under spin-lock, walks records, zeroes fadeAlphas slots and calls GrowFadeAlphas on owner's grass pr)
+// name: TESObjectCELL::ClearGrassFade  // src: COMMUNITY (CrashLogger; the code agrees: zeroes grass fade alphas under lock)
 // sub_1402cb4f0 -- under a spin-lock (DAT_14332e210, acquired by cmpxchg with Sleep(0) backoff): for each record in the
 // list at lookup sub_140173540(p1+0x48) (count +0x10), walk its entries (count +0x28, index array +0x18), and for each
 // index below the owner's +0x170 bound with a non-null slot in +0x160: clear the entry (+0x30 array, or grow via

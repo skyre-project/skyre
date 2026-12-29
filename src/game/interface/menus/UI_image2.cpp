@@ -6,8 +6,8 @@
 extern "C" __declspec(align(16)) char DAT_141b5c180[];
 extern "C" char DAT_141b5acd8[];
 
-// sub_14160a6e0  name: Menu::Menu  // src: GUESS (confidence: low) (returns self after setting a vtable and default fields, and calls a base ctor with a rect)
-UI_image2* UI_image2::Menu() {
+// sub_14160a6e0  name: UI_image2::UI_image2  // src: COMMUNITY (CrashLogger; the code agrees: constructs base and installs UI_image2 vtable)
+UI_image2* UI_image2::ctor() {
     SKD_FN(14160a6e0);
     UI_image2* self = this;
     __m128 rect = _mm_load_ps((const float*)kVec4_0_0_1_1);  // src: GUESS (medium) passed as the rect argument below

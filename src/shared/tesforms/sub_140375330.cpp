@@ -19,6 +19,8 @@ extern "C" long long BGSSaveLoadManager_IsSaveFileNameModded(BGSSaveLoadManager*
 extern "C" void* DAT_1431dfb70;
 extern "C" BGSSaveLoadManager* DAT_143223e60;  // class: BGSSaveLoadManager (te: singleton (methods retail calls on it + heap scan))
 
+// sub_140375330  name: ConsoleFunc::handler::DisplayPlayerIDs  // src: COMMUNITY (CrashLogger; the code agrees: prints All Player IDs / Names; script table execute function)
+// sub_140375330  name: ConsoleFunc::handler::DisplayPlayerIDs  // src: COMMUNITY (CrashLogger; the code agrees: prints All Player IDs / Names; script table execute function)
 extern "C" char sub_140375330() {
     char* entryTableEnd;  // src: GUESS (medium) one-past-last entry of the table
     Struct_140375330_entry* entry;  // src: GUESS (medium) current entry while walking the table

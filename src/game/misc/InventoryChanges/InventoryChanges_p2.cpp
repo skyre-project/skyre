@@ -547,7 +547,7 @@ extern "C" long long ItemChange_GetItemOwnership(long long*);  // 140228900
 extern "C" int BSSimpleList_CountItems(long long*);  // 140241140
 extern "C" void sub_1402409f0(long long, long long*, int, Opaque_1402409f0_arg*);
 extern "C" void sub_140240a90(long long, long long*, void*, void*);
-extern "C" char sub_1401e0a10(long long, long long);
+extern "C" char TESContainer_HasItem(long long, long long);  // 1401e0a10
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
 typedef long long ll;
@@ -1905,7 +1905,7 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
             if (go) {
                 ll* firstExtraList = (ll*)*(ll*)&((InventoryEntryData*)flatEntry)->extraLists;
                 bool proc = (firstExtraList && *firstExtraList && ExtraDataList_HasLeveledItem((BaseExtraList*)*firstExtraList)) || calcCount < 0 || chg->owner == nullptr ||
-                            !TESObjectREFR_GetCalcLevel_e8660(chg->owner) || !sub_1401e0a10(ctxOf((ll*)chg), *flatEntry);
+                            !TESObjectREFR_GetCalcLevel_e8660(chg->owner) || !TESContainer_HasItem(ctxOf((ll*)chg), *flatEntry);
                 if (proc) {
                     int nonStackTotal = 0;
                     for (ll* i = (ll*)*(ll*)&((InventoryEntryData*)flatEntry)->extraLists; i; i = (ll*)*(ll*)&((Struct_140238940_x*)i)->unk08[0]) {
@@ -2347,7 +2347,7 @@ TESBoundObject* InventoryChanges::GetObjectbyPackObjType(int key, int* outCount)
         Record* rec = (Record*)node->item;  // src: GUESS (low)
         if (rec && (form = (TESBoundObject*)rec->form) != nullptr && TESPackage::FormMatchesPackageObjectType(form, key)) {
             InventoryChanges* sourceForm = (InventoryChanges*)(self->source ? ((void* (*)(void*))TESObjectREFR_GetCalcLevel_e8660)(self->source) : nullptr);  // src: GUESS (low)
-            if (!((bool (*)(void*, void*))sub_1401e0a10)(sourceForm, form) && ((Record*)node->item)->count > 0)  // src: GUESS (low)
+            if (!((bool (*)(void*, void*))TESContainer_HasItem)(sourceForm, form) && ((Record*)node->item)->count > 0)  // src: GUESS (low)
                 *outCount = ((Record*)node->item)->count;
         } else {
             form = nullptr;
@@ -2573,7 +2573,7 @@ void* InventoryChanges::GetBestFood() {
         check_entry:
             TESObjectREFR* calcOwner = (TESObjectREFR*)invChanges->owner;
             InventoryChanges* calcLevel = (InventoryChanges*)(calcOwner ? calcOwner->GetCalcLevel() : nullptr);
-            if (!((unsigned char (*)(InventoryChanges* self, TESBoundObject* key))sub_1401e0a10)(calcLevel, boundItem)) {
+            if (!((unsigned char (*)(InventoryChanges* self, TESBoundObject* key))TESContainer_HasItem)(calcLevel, boundItem)) {
                 Struct_1402398b0_v14* bestEntry = (Struct_1402398b0_v14*)chainHead->entryList;
                 if (bestEntry->unk10 > 0)
                     return bestEntry;

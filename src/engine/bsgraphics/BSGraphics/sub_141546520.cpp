@@ -1,4 +1,4 @@
-// name: BSGraphics::Renderer::RenderScaledImagespace  // src: GUESS (confidence: low) (builds scale rt params, calls UpdateViewPort, SetRenderTarget, then BSImagespaceShader::Render)
+// name: TESImagespaceManager::UpsampleDynamicResolution  // src: COMMUNITY (CrashLogger; the code agrees: upsamples with dynamic resolution scale using ISUpsampleDynamicResolution shader)
 // sub_141546520: scale-record setup; early-out returns a2, else updates cached state and returns a3.
 #include "types/BSImagespaceShader.h"
 #include "global_names.h"  // global names

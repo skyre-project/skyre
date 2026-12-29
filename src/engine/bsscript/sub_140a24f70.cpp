@@ -9,7 +9,7 @@ extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" TES* DAT_1432303b8;
-extern "C" void sub_14041cbb0(Sun* obj, float* out);
+extern "C" void Sun_GetSunPositionData(Sun* obj, float* out);  // 14041cbb0
 
 extern "C" float sub_140a24f70() {
     float defaultX = NiPoint3_ZERO;  // src: GUESS (medium)
@@ -29,6 +29,6 @@ extern "C" float sub_140a24f70() {
     Sun* rootNode = sky->sun;  // src: GUESS (low)
     if (!rootNode)
         return defaultY;  // src: GUESS (low)
-    sub_14041cbb0(rootNode, vec);  // src: GUESS (low)
+    Sun_GetSunPositionData(rootNode, vec);  // src: GUESS (low)
     return vec[1];  // src: GUESS (low)
 }

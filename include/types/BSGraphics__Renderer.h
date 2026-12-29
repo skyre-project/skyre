@@ -49,7 +49,7 @@ struct BSGraphics__Renderer {
     SKD_METHOD void RequestWindowResize(int w /* src: GUESS (high) */, int h /* src: GUESS (high) */); // sub_141008ba0
     SKD_METHOD void SetClearColor(float r /* src: GUESS (high) */, float g /* src: GUESS (high) */, float b /* src: GUESS (high) */, float a /* src: GUESS (high) */); // sub_14100a3f0
     SKD_METHOD SkinPartitionIndexBuffer* Create(Struct_14100bac0* srcData /* src: GUESS (medium) */, long long payload /* src: GUESS (low) */, const void* indexData /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */); // sub_14100bac0
-    SKD_METHOD void* CreateScaledGeometryVisitor(int scale /* src: GUESS (low) */, void* context__p); // sub_14100d7e0
+    SKD_METHOD void* CreateIndexBuffer_0d7e0(int scale /* src: GUESS (low) */, void* context__p); // sub_14100d7e0
     SKD_METHOD __int64 SaveRenderTargetToFile(ptrdiff_t index /* src: GUESS (medium) */, void* filePath /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */); // sub_14100e6d0
     SKD_METHOD void CSSetStructuredBufferUAV(unsigned idx /* src: GUESS (high) */, Struct_14100f570* src /* src: GUESS (low) */); // sub_14100f660
     SKD_METHOD void SetCSUnorderedAccessTarget(unsigned idx, int slot); // sub_14100f930

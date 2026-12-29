@@ -24,12 +24,12 @@ struct Struct_140e7c350_rgb {
 static_assert(sizeof(Struct_140e7c350_rgb) == 0x10, "Struct_140e7c350_rgb layout");
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void sub_140ceed20(void* a1, int a2);
+extern "C" void ControlMap_SetGamePadType(void* a1, int a2);  // 140ceed20
 extern "C" void* DAT_1420ce8a8;
 extern "C" ControlMap* DAT_1431a5690;
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
-extern "C" long long sub_140cfb510(char* a1, int a2, float a3, float a4);
+extern "C" long long BSInputEventQueue_EnqueueThumbstickEvent(char* a1, int a2, float a3, float a4);  // 140cfb510
 extern "C" float BSGamepadDevice_NormalizeTriggerValue(void* a1, unsigned int a2, float a3);  // 140cfbd40
 extern "C" void BSInputDevice_ProcessAnalogButton(BSInputDevice* self, unsigned int key, float step, float prevVal, float curVal);  // 140d6f530
 extern "C" long long BSPCGamepadDeviceHandler_Shutdown_11fd0(BSPCGamepadDeviceHandler* self);  // 140e11fd0
@@ -67,7 +67,7 @@ BSPCOrbisGamepadDevice* BSPCOrbisGamepadDevice::DeletingDtor(unsigned int delete
 void BSPCOrbisGamepadDevice::Initialize() {
     SKD_FN(140e7bf50);
     this->LoadControlsDefinitionFile((char*)sControlsDefinitionFile);
-    sub_140ceed20(ControlMap_pInstance, 1);
+    ControlMap_SetGamePadType(ControlMap_pInstance, 1);
 }
 
 // sub_140e7bf80  name: BSPCOrbisGamepadDevice::Poll  // src: COMMONLIB (vtable slot 0x2: void Poll(float a_timeDelta) override)
@@ -138,10 +138,10 @@ void BSPCOrbisGamepadDevice::Poll(float timeDelta /* src: GUESS (medium) */) {
 
             // notify left/right stick sinks when either side changed
             if (this->previousLX != 0.0f || this->previousLY != 0.0f || *outLX != 0.0f || *outLY != 0.0f)
-                sub_140cfb510(BSInputEventQueue_pInstance, 11, *outLX, *outLY);
+                BSInputEventQueue_EnqueueThumbstickEvent(BSInputEventQueue_pInstance, 11, *outLX, *outLY);
 
             if (this->previousRX != 0.0f || this->previousRY != 0.0f || *outRX != 0.0f || *outRY != 0.0f)
-                sub_140cfb510(BSInputEventQueue_pInstance, 12, *outRX, *outRY);
+                BSInputEventQueue_EnqueueThumbstickEvent(BSInputEventQueue_pInstance, 12, *outRX, *outRY);
         } else {
             // disconnected: clear the current snapshot and release the handler
             memset(currentState, 0, 0x90);

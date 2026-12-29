@@ -12,9 +12,9 @@ struct BSPCGamepadDeviceHandler;
 struct ControlMap;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" ControlMap* DAT_1431a5690;
-extern "C" void sub_140ceed20(void*, int);
+extern "C" void ControlMap_SetGamePadType(void*, int);  // 140ceed20
 extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
-extern "C" long long sub_140cfb510(void* a1, int a2, float a3, float a4);
+extern "C" long long BSInputEventQueue_EnqueueThumbstickEvent(void* a1, int a2, float a3, float a4);  // 140cfb510
 extern "C" float* BSGamepadDevice_ProcessThumbstickValue(BSGamepadDevice* a1, long long a2, long long a3, float a4, float a5, void* a6, void* a7);  // 140cfbbf0
 extern "C" float BSGamepadDevice_NormalizeTriggerValue(BSGamepadDevice* a1, int a2, float a3);  // 140cfbd40
 extern "C" void BSInputDevice_ProcessAnalogButton(BSInputDevice* self, unsigned int key, float step, float prevVal, float curVal);  // 140d6f530
@@ -52,7 +52,7 @@ BSWin32GamepadDevice* BSWin32GamepadDevice::DeletingDtor(unsigned int flags /* s
 // sub_140e7ad60  name: BSWin32GamepadDevice::Initialize  // src: COMMONLIB (vtable slot 0x1: void Initialize() override)
 void BSWin32GamepadDevice::Initialize() {
     SKD_FN(140e7ad60);
-    sub_140ceed20(ControlMap_pInstance, 0);
+    ControlMap_SetGamePadType(ControlMap_pInstance, 0);
     return (void)(crt_memset(&this->previousState, 0, 0x50u));
 }
 
@@ -112,14 +112,14 @@ void BSWin32GamepadDevice::Poll(float timeDelta /* src: GUESS (high) */) {
                 this->previousLY != 0.0f ||
                 *lThumbX != 0.0f ||
                 *lThumbY != 0.0f) {
-                sub_140cfb510(BSInputEventQueue_pInstance, 11, *lThumbX, *lThumbY);
+                BSInputEventQueue_EnqueueThumbstickEvent(BSInputEventQueue_pInstance, 11, *lThumbX, *lThumbY);
             }
 
             if (this->previousRX != 0.0f ||
                 this->previousRY != 0.0f ||
                 *rThumbX != 0.0f ||
                 *rThumbY != 0.0f) {
-                sub_140cfb510(BSInputEventQueue_pInstance, 12, *rThumbX, *rThumbY);
+                BSInputEventQueue_EnqueueThumbstickEvent(BSInputEventQueue_pInstance, 12, *rThumbX, *rThumbY);
             }
             return;
         }

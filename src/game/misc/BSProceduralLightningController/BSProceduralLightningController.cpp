@@ -229,7 +229,7 @@ extern "C" unsigned char BSTaskletManager_AttachTask(char* a, char* b, char* c, 
 extern "C" unsigned char BSTaskletManager_CloseTaskGroup(char* a, char* b);  // 140ec3a80
 extern "C" void BSTasklet_dtor(void** a);  // 140ec3ce0
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
-extern "C" unsigned long sub_140eec430(long long* p);
+extern "C" unsigned long QueueNiRefObjectForDeferredRelease(long long* p);  // 140eec430
 extern "C" void BSDynamicTriShape_UpdateDynamicPositions(char* s, char* p2, char flag);  // 140efd7c0
 extern "C" long long BSProceduralLightningController_GetPropertyHolder(NiTimeController* a1);  // 140ffdd10
 extern "C" void sub_140ffdf10(BSProceduralLightningController* self, void* newval);
@@ -742,7 +742,7 @@ __forceinline void RemoveBolt(BSProceduralLightningController* controller, NiNod
         ShapePointer shape(members.shape);
         parent->DetachChild2(members.shape);
         Assign(members.shape, (BSGeometry*)nullptr);
-        sub_140eec430((long long*)&shape.p);  // is freed later
+        QueueNiRefObjectForDeferredRelease((long long*)&shape.p);  // is freed later
     }
     const bool isTaskDone = !members.taskGroup || ((const Struct_BSProceduralLightningController_taskGroup*)members.taskGroup)->unk08;
     if (isTaskDone && members.tasklet)

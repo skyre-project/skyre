@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1416088d0_blk) == 0xC, "Struct_1416088d0_blk layout"
 extern "C" char vtbl_141b5abe8[];
 extern "C" void** DAT_143275ae0;
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
-extern "C" void sub_14160a9a0(UI_element2* self);
+extern "C" void UI_element2_dtor(UI_element2* self);  // 14160a9a0
 extern "C" void operator_delete_sized(void* p, unsigned long long n);  // 1415a743c: sized operator delete
 
 #define F_(T, p, off) (*(T*)((char*)(p) + (off)))
@@ -58,5 +58,5 @@ extern "C" void sub_1416088d0(UI_Text2* self) noexcept {
         ((void (*)(void*, void*))(*(void***)GMemory_pGlobalHeap)[12])(GMemory_pGlobalHeap, blk);
     StrFree((char*)&self->unk78);
     StrFree((char*)&self->unk58);
-    sub_14160a9a0(self);
+    UI_element2_dtor(self);
 }

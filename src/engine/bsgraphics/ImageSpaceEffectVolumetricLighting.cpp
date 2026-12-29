@@ -73,7 +73,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" int sub_141015790();
+extern "C" int GetDepthStencilTarget_MAIN();  // 141015790
 extern "C" void* ImageSpaceShaderParam_ctor(char* self);  // 14152ae10
 extern "C" long long sub_141553df0(ImageSpaceEffect* a1, unsigned n);
 extern "C" void ImageSpaceTexture_SetTextureRenderTarget(void* self, int a2);  // 141554f40
@@ -257,7 +257,7 @@ __int64 ImageSpaceEffectVolumetricLighting::Init(char* ctx__p /* src: GUESS (low
 
     PassSlot* slot1 = new PassSlot();  // src: GUESS (medium)
     this->SetEffectTexture(1, (char*)slot1, 0);
-    unsigned int fmt = sub_141015790();  // src: GUESS (medium)
+    unsigned int fmt = GetDepthStencilTarget_MAIN();  // src: GUESS (medium)
     ImageSpaceTexture_SetTextureDepthBuffer(slot1, fmt);
     sub_141555130((char*)slot1, 0);
 

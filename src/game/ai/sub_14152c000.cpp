@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_14152c000_extra) == 0x18, "Struct_14152c000_extra la
 }
 
 extern "C" void* BSCullingProcess_ProcessObjectArray(BSCullingProcess* a1, char* a2, NiCamera* a3, unsigned char a4, char a5);  // 140fee650
-extern "C" void* sub_140ff5c90(BSGeometryListCullingProcess* a1, void* a2, char a3);
+extern "C" void* BSGeometryListCullingProcess_SubmitCollectedGeometry(BSGeometryListCullingProcess* a1, void* a2, char a3);  // 140ff5c90
 
 extern "C" void* sub_14152c000(int mode /* src: GUESS (high) */, BSCullingProcess* self /* src: GUESS (medium) */, NiCamera* first /* src: GUESS (low) */, NiAVObject* second /* src: GUESS (low) */, Struct_14152c000_extra* extra /* src: GUESS (low) */, BSGeometryListCullingProcess* altTarget /* src: GUESS (low) */, unsigned char flags /* src: GUESS (low) */, char value /* src: GUESS (low) */) {
     if (mode == 0) {
@@ -30,7 +30,7 @@ extern "C" void* sub_14152c000(int mode /* src: GUESS (high) */, BSCullingProces
     } else if (mode == 1) {
         return BSCullingProcess_ProcessObjectArray(self, (char*)extra, first, flags, value);
     } else if (mode == 2) {
-        return sub_140ff5c90(altTarget, self, value);
+        return BSGeometryListCullingProcess_SubmitCollectedGeometry(altTarget, self, value);
     }
     return nullptr;
 }

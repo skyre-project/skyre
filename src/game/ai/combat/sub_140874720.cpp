@@ -1,4 +1,4 @@
-// name: CombatController::ReleaseTrackedEntries  // src: GUESS (confidence: low) (two passes over 0x18-stride entries with active flag at +0x10, virtual slot-0 call per object, TLS t)
+// name: CombatBehaviorTreeManager::Init  // src: COMMUNITY (CrashLogger; the code agrees: initializes then validates every combat behavior tree)
 // Two-pass walk over a 0x18-stride entry array at +0x28 (count at +0xC) under a TLS tag scope; returns array end.
 #include "types/CombatBehaviorTree.h"
 #include <windows.h>

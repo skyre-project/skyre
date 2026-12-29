@@ -1,4 +1,4 @@
-// name: BSShaderManager::RenderShadowAndFirstPersonPass  // src: GUESS (confidence: low) (Culls a shadow camera node, runs the accumulator, and calls RenderFirstPersonView_End; exact owner a)
+// name: RenderDepth  // src: COMMUNITY (CrashLogger; the code agrees: depth pre-pass on main depth target, then copies depth)
 // sub_141538fa0: shadow / first-person scene render pass and culling dispatch
 #include "d3d11_slots.h"
 #include "types/NiRefObject.h"
@@ -80,13 +80,13 @@ extern "C" void BSCullingProcess_dtor_ed8e0(Proc* self);  // 140fed8e0
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned slot, int v, int mode, char flush);  // 1410155b0
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* a1, int a2, int a3, int a4, char a5);  // 141015670
 extern "C" long long BSGraphics_RenderTargetManager_SetCurrentCubeMapRenderTarget(long long a1, int a2, int a3, int a4, char a5);  // 1410156c0
-extern "C" int sub_141015790(void* a1);
+extern "C" int GetDepthStencilTarget_MAIN(void* a1);  // 141015790
 extern "C" void sub_14101d5d0(long long a1, float a2, float a3);
 extern "C" char* sub_14101d730(char* a, char* b);
 extern "C" void BSShaderManager_SetRenderMode(int a1);  // 1414ec290
 extern "C" long long BSGraphics_Renderer_SubmitAccumulator(long long a1, long long a2, unsigned int a3);  // 141515230
 extern "C" long long BSGraphics_Renderer_StartAccumulating(long long a1, BSShaderAccumulator* a2, unsigned a3);  // 1415152d0
-extern "C" unsigned int sub_14151e430(BSShaderAccumulator* a1, void* a2, char a3);
+extern "C" unsigned int BSShaderAccumulator_AccumulateSceneGraph(BSShaderAccumulator* a1, void* a2, char a3);  // 14151e430
 extern "C" void NiBackToFrontAccumulator_ClearItemsList(NiBackToFrontAccumulator* a1);  // 141520990
 extern "C" void BSCullingProcess_CullingContext_ctor(void* a1);  // 14152b6d0
 extern "C" void BSCullingProcess_Process_2b740(void* a1, int a2, int a3);  // 14152b740
@@ -208,7 +208,7 @@ struct CullCtx {
 extern "C" uint64_t sub_141538fa0(bool wantShadowCam /* src: GUESS (low) */, bool useFarZ /* src: GUESS (low) */) {
     NiNode* shadowNode = (NiNode*)(wantShadowCam ? (char*)((NiObject*)g_pBSFadeNode_2)->AsNode() : nullptr);  // src: GUESS (medium)
 
-    int depthIndex = sub_141015790(BSGraphics_gRenderTargetManager);
+    int depthIndex = GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager);
     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, depthIndex, 0, 0, 0);
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, -1, 3, 1);
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 1, -1, 3, 1);
@@ -274,7 +274,7 @@ extern "C" uint64_t sub_141538fa0(bool wantShadowCam /* src: GUESS (low) */, boo
             if (count != 0) {
                 uint32_t next;
                 do {
-                    sub_14151e430(accum, *(void**)&((Struct_g_pElem_el*)g_pElem)[(uint64_t)i].unk08, 0);
+                    BSShaderAccumulator_AccumulateSceneGraph(accum, *(void**)&((Struct_g_pElem_el*)g_pElem)[(uint64_t)i].unk08, 0);
                     next = i + 1;
                     uint32_t flags;
                     if (g_UI3DSceneManager_DrawUIElements_int == 1 && g_UI3DSceneManager_DrawUIElements_int_2 == next) {
@@ -445,7 +445,7 @@ extern "C" uint64_t sub_141538fa0(bool wantShadowCam /* src: GUESS (low) */, boo
         sub_14101d5d0((long long)g_BSGraphics_ShadowSampleSet, tmp71[0], tmp71[1]);
     }
 
-    int idx = sub_141015790(BSGraphics_gRenderTargetManager);
+    int idx = GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager);
     void* dev = BSGraphics_pContext;
     ((void (*)(void*, unsigned long long, unsigned long long))(*(ID3D11DeviceContext_vtbl**)dev)->CopyResource)(dev, g_BSShaderAccumulator_RenderBatches_1ef40_ptr, *(uint64_t*)&((Struct_141538fa0_DAT_143333f58_el*)g_BSShaderManager_RenderShadowAndFirstPersonPass_data)[(int64_t)idx].unk00);
 

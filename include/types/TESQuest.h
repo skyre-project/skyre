@@ -266,7 +266,7 @@ struct TESQuest : public BGSStoryManagerTreeForm, public TESFullName {
     SKD_METHOD bool DoGetAliasedRef(int* key, int* out); // sub_1403df830
     SKD_METHOD void* GetObjectiveByIndex(int searchIndex /* src: GUESS (high) */);       // sub_1403cff90
     SKD_METHOD bool QRunning();                         // sub_1401c85c0
-    SKD_METHOD void* FindEntryByKey16(uint16_t searchId /* src: GUESS (high) */);     // sub_1403d1b00
+    SKD_METHOD void* FindStage_d1b00(uint16_t searchId /* src: GUESS (high) */);     // sub_1403d1b00
     SKD_METHOD void* FindEntryByKey(const unsigned long long* key);    // sub_1403d3220
     SKD_METHOD unsigned int ClearAndDeleteElements();   // sub_1403db0f0
     SKD_METHOD __int64 ReleaseEntryTables();            // sub_1403dd070

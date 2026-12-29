@@ -1,4 +1,4 @@
-// name: SendObjectEvent  // src: GUESS (confidence: low) (checks an object flag holder at +0x18, builds a 0x20-byte event record with code 9, and dispatches i)
+// name: NiAVObject::MatchAndReplaceCollisionLayerRecursive  // src: COMMUNITY (CrashLogger; the code agrees: sends recursive visitor property 9 with from and to layer values)
 // sub_14104cef0: validate object flags, build a 0x20-byte event record, dispatch to global visitor if set.
 #include "types/BSXFlags.h"
 #include "types/NiExtraData.h"

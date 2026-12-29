@@ -11,7 +11,7 @@ struct Opaque_14064d4f0_arg2;
 // Opaque_14064d4f0_arg3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14064d4f0_arg3;
 extern "C" TESObjectWEAP* Actor_GetCurrentWeapon(Actor* self, bool left);  // 1406ca140
-extern "C" TESForm* sub_1406ca170(Actor* self, bool b);
+extern "C" TESForm* Actor_GetEquippedWeaponEnchantment(Actor* self, bool b);  // 1406ca170
 extern "C" unsigned int MagicSystem_RegisterNoCastReason(void* fn);  // 140153890
 extern "C" unsigned long long GetSetting_sMagicEnhanceWeaponNoWeapon();  // 14064d610
 extern "C" unsigned long long GetSetting_sMagicEnhanceWeaponWeaponEnchanted();  // 14064d620
@@ -26,9 +26,9 @@ extern "C" char sub_14064d4f0(char* self /* src: GUESS (medium) */, Opaque_14064
     TESObjectWEAP* weaponR = target->GetCurrentWeapon(false);  // src: GUESS (medium) retail 0x14064d532: edx = 0
     bool leftOk = true;  // src: GUESS (low)
     if (weaponL) {
-        if (!sub_1406ca170(target, true)) leftOk = false;
+        if (!Actor_GetEquippedWeaponEnchantment(target, true)) leftOk = false;
     }
-    bool rightOk = !weaponR || sub_1406ca170(target, false) != 0;  // src: GUESS (low)
+    bool rightOk = !weaponR || Actor_GetEquippedWeaponEnchantment(target, false) != 0;  // src: GUESS (low)
     if ((weaponL || weaponR) && (target->actorState2.weaponState & 0xe0u) >= 0x60u) {
         if (!leftOk || !rightOk) return 1;
         // cache slot is -1 until the first registration

@@ -11,7 +11,7 @@ struct SimpleAnimationGraphManagerHolder;
 extern "C" char DAT_141980268[];
 extern "C" char DAT_141980310[];
 extern "C" char DAT_1418277a8[];
-extern "C" unsigned long sub_140eec430(void* slot /* src: GUESS (low) */);
+extern "C" unsigned long QueueNiRefObjectForDeferredRelease(void* slot /* src: GUESS (low) */);  // 140eec430
 extern "C" void sub_140981b10(void* elements /* src: GUESS (low) */);
 namespace {
 // Drops one reference; the object's vtable slot 1 is the destructor-like release.
@@ -36,7 +36,7 @@ void StatsNode::Destruct() {
         this->node3D = nullptr;
         RelRef(held);
     }
-    sub_140eec430(&ref);
+    QueueNiRefObjectForDeferredRelease(&ref);
     RelRef(ref);
     RelRef(this->parentNode);
     RelRef(this->node3D);

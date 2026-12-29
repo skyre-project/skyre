@@ -108,8 +108,8 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void*);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-// sub_140198630  name: ConstructDualVtableObject  // src: GUESS (confidence: low) (writes two vtable pointers offset 0 and 0x38, calls a base initializer, returns self; looks like a c)
-QueuedActor* QueuedActor::sub_140198630(unsigned* ahRef /* name src: FO4_PDB */, unsigned aePriority /* name src: FO4_PDB */) {
+// sub_140198630  name: QueuedActor::QueuedActor  // src: COMMUNITY (CrashLogger; the code agrees: constructs QueuedReference base, installs QueuedActor vtables)
+QueuedActor* QueuedActor::ctor(unsigned* ahRef /* name src: FO4_PDB */, unsigned aePriority /* name src: FO4_PDB */) {
     SKD_FN(140198630);
     unsigned copy = *ahRef;  // src: GUESS (medium) local copy passed by address
     // Base QueuedReference initializer runs first, then the two vtable pointers are installed.
