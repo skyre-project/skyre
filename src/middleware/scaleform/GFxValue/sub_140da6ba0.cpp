@@ -6,13 +6,14 @@
 
 namespace {
 // Struct_140da6ba0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASFnCall at the same offsets
 struct Struct_140da6ba0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* Result;                        // 08
+    void* ThisPtr;                        // 10
     unsigned char _pad_18[0x18];
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* Env;                        // 30
+    int NArgs;                          // 38
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140da6ba0_a1) == 0x40, "Struct_140da6ba0_a1 layout");
@@ -44,25 +45,25 @@ extern "C" void sub_140da6ba0(Struct_140da6ba0_a1* a1) {
         return;
     }
 
-    char* obj = (char*)a1->unk10;
+    char* obj = (char*)a1->ThisPtr;
     bool intersects = false;
     char* selfRect = obj ? (obj - 0x20) : nullptr;
 
-    if (a1->unk38 > 0) {
+    if (a1->NArgs > 0) {
         char* arg0 = GASFnCall_Arg(a1, 0);
-        long long otherObj = GASValue_ToObject(arg0, (long long*)a1->unk30);
+        long long otherObj = GASValue_ToObject(arg0, (long long*)a1->Env);
         if (otherObj) {
-            char* env = (char*)a1->unk30;
+            char* env = (char*)a1->Env;
             double r1[4] = {0.0, 0.0, 0.0, 0.0};
             Val vals[4];
 
             GASRectangleObject_GetProperties_a8cf0(selfRect, env, r1);
-            GFxObject_GetRectangleProperties((char*)a1->unk30, reinterpret_cast<char*>(otherObj), reinterpret_cast<char*>(vals));
+            GFxObject_GetRectangleProperties((char*)a1->Env, reinterpret_cast<char*>(otherObj), reinterpret_cast<char*>(vals));
 
-            double h2 = GASValue_ToNumber(&vals[3], (char*)a1->unk30);
-            double w2 = GASValue_ToNumber(&vals[2], (char*)a1->unk30);
-            double y2 = GASValue_ToNumber(&vals[1], (char*)a1->unk30);
-            double x2 = GASValue_ToNumber(&vals[0], (char*)a1->unk30);
+            double h2 = GASValue_ToNumber(&vals[3], (char*)a1->Env);
+            double w2 = GASValue_ToNumber(&vals[2], (char*)a1->Env);
+            double y2 = GASValue_ToNumber(&vals[1], (char*)a1->Env);
+            double x2 = GASValue_ToNumber(&vals[0], (char*)a1->Env);
 
             double right2 = w2 + x2;
             double bottom2 = h2 + y2;
@@ -86,7 +87,7 @@ extern "C" void sub_140da6ba0(Struct_140da6ba0_a1* a1) {
         }
     }
 
-    unsigned char* res = (unsigned char*)a1->unk08;
+    unsigned char* res = (unsigned char*)a1->Result;
     GASValue_DropRefs(res);
     res[8] = intersects;
     res[0] = 2;

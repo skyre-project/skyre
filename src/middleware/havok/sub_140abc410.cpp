@@ -3,8 +3,9 @@
 #include <stddef.h>
 
 namespace {
+// field names: those of hkFreeList at the same offsets
 struct FreeList {  // hkFreeList
-    void* unk00;                        // 00
+    void* free;                        // 00
     size_t elementSize;                 // 08
 };
 struct Block {  // hkFreeList::Block

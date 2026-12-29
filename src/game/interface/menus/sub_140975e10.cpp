@@ -7,13 +7,13 @@
 #include <intrin.h>
 
 namespace {
-// Struct_140975e10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140975e10_self: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSTEventSource (confidence: medium), field names from there)
 struct Struct_140975e10_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    char unk50;                         // 50
+    unsigned char pendingRegisters[0x18];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char pendingUnregisters[0x18];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only)
+    char notifying;                         // 50
 };
 static_assert(sizeof(Struct_140975e10_self) == 0x51, "Struct_140975e10_self layout");
 }
@@ -74,16 +74,16 @@ __forceinline void EraseOne(Arr* arr /* src: GUESS (medium) */, unsigned idx /* 
 }
 extern "C" void sub_140975e10(Struct_140975e10_self* self, Opaque_140974c50_input* listener /* src: GUESS (medium) */) {
     if (!listener) return;
-    LockGuard guard((char*)&self->unk48);  // src: GUESS (high)
-    if (self->unk50) {
+    LockGuard guard((char*)&self->lock);  // src: GUESS (high)
+    if (self->notifying) {
         // Iterating: defer the removal through the pending-remove list.
-        Arr* pendingRemove = (Arr*)&self->unk30;  // src: GUESS (medium)
+        Arr* pendingRemove = (Arr*)&self->pendingUnregisters;  // src: GUESS (medium)
         if (Find(pendingRemove, listener) == 0xFFFFFFFFu) BSTArray_PushBack_75700(pendingRemove, &listener);
     } else {
         unsigned idx = Find((Arr*)self, listener);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu) BSTArrayBase_RemoveRange_75db0(self, idx, 1);
     }
-    Arr* pendingAdd = (Arr*)&self->unk18;  // src: GUESS (medium)
+    Arr* pendingAdd = (Arr*)&self->pendingRegisters;  // src: GUESS (medium)
     unsigned idx = Find(pendingAdd, listener);  // src: GUESS (medium)
     if (idx != 0xFFFFFFFFu) EraseOne(pendingAdd, idx);
 }

@@ -11,6 +11,7 @@ using namespace ni_math;
 
 namespace {
 // Struct_141219810_goal: the tween state; src: SHAPE
+// field names: those of MovementCorrection at the same offsets
 struct Struct_141219810_goal {
     int kind;                           // 00  // src: GUESS (high) (2 here)
     Point3 target;                      // 04  // src: GUESS (medium)
@@ -18,9 +19,9 @@ struct Struct_141219810_goal {
     Point3 direction;                   // 1C  // src: GUESS (medium) (in the agent's frame; turned towards the target)
     Point3 angleOffset;                 // 28  // src: GUESS (low)
     unsigned char _pad_34[0x48];
-    unsigned int unk7C;                 // 7C
-    unsigned int unk80;                 // 80
-    unsigned int unk84;                 // 84
+    unsigned int correctionStartTime;                 // 7C
+    unsigned int correctionEndTime;                 // 80
+    unsigned int correctionStartRotateTime;                 // 84
 };
 static_assert(sizeof(Struct_141219810_goal) == 0x88, "Struct_141219810_goal layout");
 
@@ -99,15 +100,15 @@ extern "C" bool sub_141219810(const Struct_141219810_goal* goal /* src: GUESS (m
     bool isNear = false;  // src: GUESS (high)
     if (ni_math::Dot(record->localTarget, record->localTarget) < kMaxDistanceSquared) {
         isNear = true;
-        record->unk7C = goal->unk7C;
-        record->unk80 = goal->unk80;
+        record->unk7C = goal->correctionStartTime;
+        record->unk80 = goal->correctionEndTime;
     } else {
         record->unk7C = 0;
         record->unk80 = 0;
         record->angles = NiPoint3_ZERO;
         record->localTarget = NiPoint3_ZERO;
     }
-    record->unk84 = goal->unk84;
+    record->unk84 = goal->correctionStartRotateTime;
     for (Point3& point : record->unk4C) point = NiPoint3_ZERO;
     return isNear;
 }

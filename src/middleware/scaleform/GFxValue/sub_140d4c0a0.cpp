@@ -53,10 +53,11 @@ static_assert(sizeof(Struct_140d4c0a0_v18) == 0xA0, "Struct_140d4c0a0_v18 layout
 
 namespace {
 // Struct_140d4c0a0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASLoadVarsObject at the same offsets
 struct Struct_140d4c0a0_v9 {
     unsigned char _pad_0[0x68];
-    double unk68;                       // 68
-    double unk70;                       // 70
+    double BytesLoadedCurrent;                       // 68
+    double BytesLoadedTotal;                       // 70
 };
 static_assert(sizeof(Struct_140d4c0a0_v9) == 0x78, "Struct_140d4c0a0_v9 layout");
 }
@@ -91,12 +92,12 @@ extern "C" void sub_140d4c0a0(GFxMovieRoot* self, Struct_140d3f930* pentry, GFxL
         Obj* stringNode = (Obj*)GASStringManager_CreateStringNode_0a130(mgr, strData, len);
         double unk68 = fileLen;
         ++stringNode->refCount;
-        double unk70 = object->unk70;
+        double unk70 = object->BytesLoadedTotal;
         if (0.0 > unk70) {
             unk70 = 0.0;
         }
-        object->unk68 = unk68;
-        object->unk70 = unk70 + unk68;
+        object->BytesLoadedCurrent = unk68;
+        object->BytesLoadedTotal = unk70 + unk68;
         GASLoadVarsObject_NotifyOnData((char*)object, (char*)environment, (char**)&stringNode);
         if (stringNode->refCount-- == 1) {
             GASStringNode_ReleaseNode(stringNode);

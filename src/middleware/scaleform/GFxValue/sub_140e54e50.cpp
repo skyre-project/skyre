@@ -4,13 +4,14 @@
 
 namespace {
 // Struct_140e54e50_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASFnCall at the same offsets
 struct Struct_140e54e50_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    long long unk10;                    // 10
+    void* Result;                        // 08
+    long long ThisPtr;                    // 10
     unsigned char _pad_18[0x18];
-    long long unk30;                    // 30
-    int unk38;                          // 38
+    long long Env;                    // 30
+    int NArgs;                          // 38
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140e54e50_a1) == 0x40, "Struct_140e54e50_a1 layout");
@@ -56,14 +57,14 @@ extern "C" char sub_140e54e50(Struct_140e54e50_a1* fnCall /* src: GUESS (medium)
         GASFnCall_ThisPtrError((char*)fnCall, "StyleSheet", 0, 0);
         return r;
     }
-    long long unk10 = fnCall->unk10;
+    long long unk10 = fnCall->ThisPtr;
     char* styleSheet = (char*)(unk10 - 0x20);
     if (!unk10)
         styleSheet = nullptr;
     if (!styleSheet)
         return unk10;
-    if (fnCall->unk38 < 1) {
-        Struct_140e54e50_v4* unk08 = (Struct_140e54e50_v4*)fnCall->unk08;
+    if (fnCall->NArgs < 1) {
+        Struct_140e54e50_v4* unk08 = (Struct_140e54e50_v4*)fnCall->Result;
         GASValue_DropRefs((unsigned char*)unk08);
         unk08->unk00 = 2;
         unk08->unk08 = 0;
@@ -73,9 +74,9 @@ extern "C" char sub_140e54e50(Struct_140e54e50_a1* fnCall /* src: GUESS (medium)
     Struct_140e54e50_v13* v13;
     char* v5 = GASFnCall_Arg((void**)fnCall, 0);
     GASValue_ctor_0b700(buffer, v5);
-    GASValue_ToStringImpl(buffer, (long long*)&v13, fnCall->unk30, -1, 0);
+    GASValue_ToStringImpl(buffer, (long long*)&v13, fnCall->Env, -1, 0);
     char css = GFxTextStyleManager_ParseCSS(styleSheet + 0x68, (char*)v13->unk00, v13->unk18);
-    Struct_140e54e50_v4* v7 = (Struct_140e54e50_v4*)fnCall->unk08;
+    Struct_140e54e50_v4* v7 = (Struct_140e54e50_v4*)fnCall->Result;
     GASValue_DropRefs((unsigned char*)v7);
     v7->unk00 = 2;
     v7->unk08 = css;

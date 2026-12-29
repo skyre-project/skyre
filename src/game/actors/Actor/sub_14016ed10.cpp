@@ -2,10 +2,10 @@
 // sub_14016ed10: lock a1+0x18, call sub_14017e840(a1,0x8e); if non-null call sub_14017fa30, then release the lock.
 
 namespace {
-// Struct_14016ed10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14016ed10_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of ExtraDataList, field names from there)
 struct Struct_14016ed10_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14016ed10_self) == 0x20, "Struct_14016ed10_self layout");
 }
@@ -15,7 +15,7 @@ extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 
 extern "C" void sub_14016ed10(Struct_14016ed10_self* self /* src: GUESS (high) */) {
-    char* lock = (char*)&self->unk18;  // src: GUESS (high) (lock embedded at +0x18)
+    char* lock = (char*)&self->_lock;  // src: GUESS (high) (lock embedded at +0x18)
     try {
         BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
         long long* subobject = BaseExtraList_GetExtraByType((long long)self, 0x8e);  // src: GUESS (medium) (BaseExtraList::GetExtraByType, ID 0x8e)

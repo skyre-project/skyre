@@ -6,10 +6,11 @@
 
 namespace {
 // Struct_141151160_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkArray at the same offsets
 struct Struct_141151160_a1 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    void* data;                        // 00
+    int size;                          // 08
+    int capacityAndFlags;                          // 0C
 };
 static_assert(sizeof(Struct_141151160_a1) == 0x10, "Struct_141151160_a1 layout");
 }
@@ -20,14 +21,14 @@ extern "C" unsigned long DAT_14325a844;
 
 // Resets a 16-byte-element array header; frees or re-allocates via the TLS/allocator path per a2 flags.
 extern "C" void* sub_141151160(Struct_141151160_a1* a1, char a2) {
-    int n = a1->unk0C;
-    a1->unk08 = 0;
+    int n = a1->capacityAndFlags;
+    a1->size = 0;
     if (n >= 0) {
         unsigned int cnt = ((unsigned int)n & 0x3fffffff) << 4;
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->unk00, cnt);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->data, cnt);
     }
-    a1->unk00 = 0;
-    a1->unk0C = 0x80000000;
+    a1->data = 0;
+    a1->capacityAndFlags = 0x80000000;
     if ((a2 & 1) != 0) {
         if ((a2 & 4) == 0) {
             hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

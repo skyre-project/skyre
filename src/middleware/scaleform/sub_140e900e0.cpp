@@ -91,17 +91,17 @@ static_assert(sizeof(Struct_140e900e0_v86) == 0x14, "Struct_140e900e0_v86 layout
 }
 
 namespace {
-// Struct_140e900e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140e900e0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be GTessellator (confidence: medium), field names from there)
 struct Struct_140e900e0_a1 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* VisibleStyles;  // 40
     unsigned char _pad_48[0x1D8];
-    char* unk220;  // 220
+    char* ChainsAbove;  // 220
     unsigned char _pad_228[0x10];
-    unsigned long long unk238;  // 238
+    unsigned long long BaseLines;  // 238
     unsigned char _pad_240[0x10];
     char* unk250;                       // 250
-    unsigned long long unk258;          // 258
+    unsigned long long PendingEnds;          // 258
     unsigned char _pad_260[0x10];
     unsigned char unk270[0x8];  // 270  src: SHAPE (embedded object: address only)
 };
@@ -256,7 +256,7 @@ extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChai
         if ((v13 != lowerEnd || (lowerStart != 0xffffffffu && upperNext != 0xffffffffu)) &&
             (lowerStart != upperNext || (v13 != 0xffffffffu && lowerEnd != 0xffffffffu)) && (v13 != lowerEnd || lowerStart != upperNext)) {
             if (v15 != unk14) {
-                if (*(unsigned char*)(self->unk40 + unk14))
+                if (*(unsigned char*)(self->VisibleStyles + unk14))
                     ensureNode((char*)self, &chainEntry->p, unk14);
                 char* v26 = chainEntry->p;
                 if (v13 != 0xffffffffu)
@@ -275,7 +275,7 @@ extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChai
             isBefore = isBeforeEnd;
         }
         if (unk04 != unk14 || !curChain->unk08) {
-            if (*(unsigned char*)(self->unk40 + unk04)) {
+            if (*(unsigned char*)(self->VisibleStyles + unk04)) {
                 ensureNode((char*)self, (char**)&curChain->unk08, unk04);
                 char* v35 = (char*)curChain->unk08;
                 if (lowerStart != 0xffffffffu)
@@ -320,7 +320,7 @@ extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChai
             bool isSet = chainsLeft == 1;
             lowerStart = upperNext;
             --chainsLeft;
-            char* base = self->unk220;
+            char* base = self->ChainsAbove;
             unsigned long long old = position++;
             curChain = (Struct_140e900e0_v53*)&((Struct_140e900e0_b2_el*)base)[old];
             if (isSet)
@@ -350,7 +350,7 @@ extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChai
         unsigned chainsAfter = chainsLeft - 1;
         unsigned savedChainsAfter = chainsLeft - 1;
         unsigned nextUpperIndex = position + 1;
-        char* base = self->unk220;
+        char* base = self->ChainsAbove;
         GTessellator__ScanChainType* upperEntry = (GTessellator__ScanChainType*)&((Struct_140e900e0_b2_el*)base)[(unsigned long long)position];
         unsigned upperVertex;
         if (isSet)
@@ -407,7 +407,7 @@ extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChai
                 chainsAfter = savedChainsAfter;
             }
             if (upperStyle != style || !(void*)upperEntry->monotone) {
-                if (*(unsigned char*)(self->unk40 + upperStyle)) {
+                if (*(unsigned char*)(self->VisibleStyles + upperStyle)) {
                     ensureNode((char*)self, (char**)(void**)&upperEntry->monotone, upperStyle);
                     char* secondUpperMonotone = (char*)(void*)upperEntry->monotone;
                     if (upperNext != 0xffffffffu)
@@ -422,7 +422,7 @@ extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChai
             if (!chainsAfter)
                 break;
             bool z = chainsAfter-- == 1;
-            char* b2 = self->unk220;
+            char* b2 = self->ChainsAbove;
             savedChainsAfter = chainsAfter;
             upperNext = upperVertex;
             unsigned long long oldv = nextUpperIndex++;
@@ -435,15 +435,15 @@ extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChai
             upperStyle = *(unsigned*)&((Struct_140e900e0_upperEntry*)(*(void**)upperEntry))->unk2C;
         }
     }
-    unsigned long long cnt = self->unk238;
+    unsigned long long cnt = self->BaseLines;
     char* last = (char*)&((Struct_140e900e0_unk250_el*)(((char**)self->unk250)[((cnt - 1) >> 4)]))[((cnt - 1) & 0xf)];
     if (pendingStart == last) {
         unsigned long long v74 = ((Struct_140e900e0_v86*)pendingStart)->unk10;
-        if (v74 < self->unk258)
-            self->unk258 = v74;
-        unsigned long long unk238 = self->unk238;
+        if (v74 < self->PendingEnds)
+            self->PendingEnds = v74;
+        unsigned long long unk238 = self->BaseLines;
         if (unk238)
-            self->unk238 = unk238 - 1;
+            self->BaseLines = unk238 - 1;
     }
     upperBase->unk14 = 0;
     return (char*)upperBase;

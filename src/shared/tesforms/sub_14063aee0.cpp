@@ -8,9 +8,9 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14063aee0_recordOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14063aee0_recordOut: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BGSSaveLoadBuffer, field names from there)
 struct Struct_14063aee0_recordOut {
-    void* unk00;  // 00
+    void* buffer;  // 00
 };
 static_assert(sizeof(Struct_14063aee0_recordOut) == 0x8, "Struct_14063aee0_recordOut layout");
 }
@@ -53,7 +53,7 @@ extern "C" char* sub_14063aee0(Struct_14063aee0_recordOut* recordOut /* src: GUE
     if (compLen)
         payloadLen = compLen;
     BGSSaveLoadBuffer_AllocateBuffer(recordOut, payloadLen + 2 * lenWidth + 2);
-    char* out = (char*)recordOut->unk00;  // src: GUESS (medium)
+    char* out = (char*)recordOut->buffer;  // src: GUESS (medium)
     out[1] = flagByte;
     *out &= 0x3f;
     *out |= (unsigned char)((unsigned char)lenBits << 6);

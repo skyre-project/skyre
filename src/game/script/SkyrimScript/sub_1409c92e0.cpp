@@ -31,13 +31,14 @@ static_assert(sizeof(Struct_1409c92e0_writerBuf) == 0x18, "Struct_1409c92e0_writ
 
 namespace {
 // Struct_1409c92e0_writer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSStorage at the same offsets
 struct Struct_1409c92e0_writer {
     Struct_1409c92e0_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    char unk0C;  // 0C
+    char swapBytes;  // 0C
     unsigned char _pad_D[0x3];
-    Struct_1409c92e0_writerBuf* unk10;  // 10
-    char unk18;                         // 18
+    Struct_1409c92e0_writerBuf* streamBuffer;  // 10
+    char useStreamBuffer;                         // 18
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_1409c92e0_writer) == 0x20, "Struct_1409c92e0_writer layout");
@@ -49,16 +50,16 @@ extern "C" unsigned char SkyrimScript_QuestCallbackMgr_SaveWaitingScripts(void* 
 
 extern "C" unsigned char sub_1409c92e0(Struct_1409c92e0_self* self /* src: GUESS (medium) */, Struct_1409c92e0_writer* writer /* src: GUESS (medium) */) {
     unsigned int value = self->unk18;  // src: GUESS (medium)
-    if (writer->unk0C != 0)
+    if (writer->swapBytes != 0)
         value = _byteswap_ulong(value);
     int writeResult;  // src: GUESS (medium)
     bool succeeded;  // src: GUESS (medium)
-    if (writer->unk18 && writer->unk10) {
+    if (writer->useStreamBuffer && writer->streamBuffer) {
         writeResult = BSStorage_PrepareStreamBuffer(writer, 4);
         succeeded = writeResult == 0;
         if (writeResult)
             goto done;
-        Struct_1409c92e0_writerBuf* writerBuf = writer->unk10;  // src: GUESS (low)
+        Struct_1409c92e0_writerBuf* writerBuf = writer->streamBuffer;  // src: GUESS (low)
         *(unsigned int*)writerBuf->unk10 = value;
         *(unsigned long long*)&writerBuf->unk10 += 4;
     } else {

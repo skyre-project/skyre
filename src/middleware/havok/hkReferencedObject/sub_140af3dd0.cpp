@@ -10,9 +10,10 @@
 
 namespace {
 // Struct_140af3dd0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkbStateMachine::StateInfo at the same offsets
 struct Struct_140af3dd0_a1 {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* exitNotifyEvents;  // 48
 };
 static_assert(sizeof(Struct_140af3dd0_a1) == 0x50, "Struct_140af3dd0_a1 layout");
 }
@@ -48,7 +49,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" DWORD DAT_14325a844;
 
 extern "C" void sub_140af3dd0(Struct_140af3dd0_a1* self, int eventId, hkReferencedObject* eventPayload) {
-    if (!self->unk48) {
+    if (!self->exitNotifyEvents) {
         hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* mm = value->heap;
         hkbStateMachine__EventPropertyArray* eventPropertyArray = (hkbStateMachine__EventPropertyArray*)mm->blockAlloc(0x20);
@@ -57,14 +58,14 @@ extern "C" void sub_140af3dd0(Struct_140af3dd0_a1* self, int eventId, hkReferenc
         eventPropertyArray->events.data = 0;
         eventPropertyArray->events.size = 0;
         eventPropertyArray->events.capacityAndFlags = 0x80000000;
-        char* unk48 = (char*)self->unk48;
+        char* unk48 = (char*)self->exitNotifyEvents;
         if (unk48 && unk48 != (char*)eventPropertyArray)
             hkReferencedObject_RemoveReference(unk48);
-        self->unk48 = eventPropertyArray;
+        self->exitNotifyEvents = eventPropertyArray;
     }
     if (eventPayload)
         eventPayload->AddReference();
-    Struct_140af3dd0_v9* notifyEvents = (Struct_140af3dd0_v9*)self->unk48;
+    Struct_140af3dd0_v9* notifyEvents = (Struct_140af3dd0_v9*)self->exitNotifyEvents;
     if (notifyEvents->unk18 == (int)(notifyEvents->unk1C & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&notifyEvents->unk10, 0x10);
     Struct_140af3dd0_v10* newEvent = &notifyEvents->unk10[(long long)notifyEvents->unk18];

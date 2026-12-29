@@ -76,10 +76,10 @@ struct Struct_140eb5600_arc {
 static_assert(sizeof(Struct_140eb5600_arc) == 0x1B2, "Struct_140eb5600_arc layout");
 }
 namespace {
-// Struct_140eb5600_cached: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140eb5600_cached: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of Archive, field names from there)
 struct Struct_140eb5600_cached {
     unsigned char _pad_0[0x1B0];
-    unsigned short unk1B0;  // 1B0
+    unsigned short archiveType;  // 1B0
 };
 static_assert(sizeof(Struct_140eb5600_cached) == 0x1B2, "Struct_140eb5600_cached layout");
 }
@@ -306,7 +306,7 @@ char* ArchiveManager::GetArchiveForFile(char* path /* src: GUESS (high) */, unsi
         Struct_140eb5600_cached* cached = (Struct_140eb5600_cached*)cur.p;  // src: GUESS (medium) (last-used archive)
         unsigned long long fileIndex;  // src: GUESS (low) (index within archive)
         unsigned long long tmp[11];
-        if (cached && ((unsigned short)mask & cached->unk1B0) &&
+        if (cached && ((unsigned short)mask & cached->archiveType) &&
             Archive_FindDirectory(cached, &nameKey, &fileIndex, fullPath) && Archive_FindFileInDirectory(cached, fileIndex, &nameHash, tmp, fullPath, 0)) {
             found = (char*)cached;
         } else {

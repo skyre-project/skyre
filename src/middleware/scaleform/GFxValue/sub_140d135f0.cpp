@@ -46,12 +46,13 @@ static_assert(sizeof(Struct_140d135f0_v20) == 0xA0, "Struct_140d135f0_v20 layout
 
 namespace {
 // Struct_140d135f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASObject at the same offsets
 struct Struct_140d135f0_a1 {
-    Struct_140d135f0_unk00* unk00;  // 00
+    Struct_140d135f0_unk00* __vftable;  // 00
     unsigned char _pad_8[0x18];
-    Struct_140d135f0_unk20* unk20;  // 20
+    Struct_140d135f0_unk20* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x30];
-    long long unk58;  // 58
+    long long pWatchpoints;  // 58
 };
 static_assert(sizeof(Struct_140d135f0_a1) == 0x60, "Struct_140d135f0_a1 layout");
 }
@@ -94,15 +95,15 @@ extern "C" unsigned char sub_140d135f0(Struct_140d135f0_a1* self, GASEnvironment
     v34_ff_t& v34 = *reinterpret_cast<v34_ff_t*>(v34_ff + 0x0);
     typedef long long v35_ff_t;
     v35_ff_t& propertyNode = *reinterpret_cast<v35_ff_t*>(v34_ff + 0x8);
-    long long* unk20 = (long long*)&self->unk20;
+    long long* unk20 = (long long*)&self->objectInterfaceVtable;
     unsigned char result;
     v37[0] = 0;
-    (*(void (**)(void*, void*, void*, void*))(self->unk20)->unk20)(&self->unk20, environment, prop, v37);
-    long long* unk58 = (long long*)self->unk58;
+    (*(void (**)(void*, void*, void*, void*))(self->objectInterfaceVtable)->unk20)(&self->objectInterfaceVtable, environment, prop, v37);
+    long long* unk58 = (long long*)self->pWatchpoints;
     char v12 = (unsigned char)(char)environment->StringContext_SWFVersion > 6;
     buffer[0] = 0;
     Struct_140d135f0_v13* caseCheck = (Struct_140d135f0_v13*)GASStringHash_GetCaseCheck_127d0(unk58, prop, v12);
-    if (caseCheck && self->unk58) {
+    if (caseCheck && self->pWatchpoints) {
         *(long long*)&environment->Stack += 0x20;
         unsigned long long* stackPtr = (unsigned long long*)&environment->Stack;
         unsigned long long stack = (unsigned long long)environment->Stack;
@@ -137,7 +138,7 @@ extern "C" unsigned char sub_140d135f0(Struct_140d135f0_a1* self, GASEnvironment
         }
         GASValue_ctor_0b700((char*)newValueSlot, (char*)v34);
         GASValue_dtor((char*)v34);
-        Struct_140d135f0_v20* targetCharacter = (Struct_140d135f0_v20*)(*(void* (**)(void*))(self->unk00)->unk38)(self);
+        Struct_140d135f0_v20* targetCharacter = (Struct_140d135f0_v20*)(*(void* (**)(void*))(self->__vftable)->unk38)(self);
         long long heldCharacter = (long long)targetCharacter;
         if (targetCharacter) {
             unk20 = (long long*)&targetCharacter->unk98;

@@ -16,12 +16,12 @@ static_assert(sizeof(Struct_14134cec0_a1) == 0x23030, "Struct_14134cec0_a1 layou
 }
 
 namespace {
-// Struct_14134cec0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14134cec0_a3: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
 struct Struct_14134cec0_a3 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned char status[0x4];           // 0C  src: SHAPE (embedded object: address only)
     unsigned char unk10[0x1E20];        // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk1E30[0x8];         // 1E30  src: SHAPE (embedded object: address only)
+    unsigned char context[0x8];         // 1E30  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14134cec0_a3) == 0x1E38, "Struct_14134cec0_a3 layout");
 }
@@ -102,9 +102,9 @@ extern "C" void** sub_14134cec0(Struct_14134cec0_a1* a1, void** a2, Struct_14134
     const char* jsonNode = reinterpret_cast<const char*>(a2);
     bnet_Request_KeepResponse_4d290(a1, a3);
     long long errStatus = bnet_Mods_MapError(
-        *(int*)&a3->unk0C,
+        *(int*)&a3->status,
         *(int*)&a3->unk10,
-        *(void**)&a3->unk1E30);
+        *(void**)&a3->context);
 
     if (bnet_HttpResponse_HasError((char*)a3)) {
         (*reinterpret_cast<void (**)(char*, void**, long long)>(*reinterpret_cast<char**>(a1) + 0x20))(

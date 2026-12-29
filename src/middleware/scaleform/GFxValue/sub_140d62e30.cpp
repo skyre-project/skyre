@@ -22,16 +22,17 @@ static_assert(sizeof(Struct_140d62e30_p) == 0x25E8, "Struct_140d62e30_p layout")
 
 namespace {
 // Struct_140d62e30_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxSprite at the same offsets
 struct Struct_140d62e30_a1 {
-    Struct_140d62e30_unk00* unk00;  // 00
+    Struct_140d62e30_unk00* __vftable;  // 00
     unsigned char _pad_8[0x108];
-    void* unk110;                       // 110
-    Struct_140d62e30_p* unk118;         // 118
+    void* pDef;                       // 110
+    Struct_140d62e30_p* pRoot;         // 118
     unsigned char _pad_120[0x8];
     unsigned char unk128[0x24];         // 128  src: SHAPE (embedded object: address only)
-    unsigned int unk14C;                // 14C
+    unsigned int CurrentFrame;                // 14C
     unsigned char _pad_150[0x1C0];
-    void* unk310;  // 310
+    void* pRootNode;  // 310
     unsigned char _pad_318[0x30];
     unsigned char unk348;  // 348
     unsigned char _pad_349[0x7];
@@ -53,32 +54,32 @@ static_assert(sizeof(Struct_140d62e30_v2) == 0x30, "Struct_140d62e30_v2 layout")
 extern "C" void GFxDisplayList_MarkAllEntriesForRemoval(void* p, unsigned int x);  // 140d3aec0
 
 extern "C" long long sub_140d62e30(Struct_140d62e30_a1* a1) {
-    ++a1->unk14C;
-    Struct_140d62e30_v2* v2 = (Struct_140d62e30_v2*)a1->unk310;
+    ++a1->CurrentFrame;
+    Struct_140d62e30_v2* v2 = (Struct_140d62e30_v2*)a1->pRootNode;
     unsigned int v3;
     if (!v2 || v2->unk28) {
-        char* o = (char*)a1->unk110;
+        char* o = (char*)a1->pDef;
         v3 = (*(unsigned int (**)(void*))(*(char**)o + 0x50))(o);
     } else {
         v3 = v2->unk20;
     }
-    char* o2 = (char*)a1->unk110;
+    char* o2 = (char*)a1->pDef;
     unsigned int result = (*(unsigned int (**)(void*))(*(char**)o2 + 0x50))(o2);
-    if (v3 >= result || a1->unk14C < v3) {
-        if (a1->unk14C >= result) {
+    if (v3 >= result || a1->CurrentFrame < v3) {
+        if (a1->CurrentFrame >= result) {
             a1->unk348 |= 2;
-            a1->unk14C = 0;
+            a1->CurrentFrame = 0;
             if (result <= 1) {
-                return (*(long long (**)(void*, unsigned int))(a1->unk00)->unk290)(a1, 1);
+                return (*(long long (**)(void*, unsigned int))(a1->__vftable)->unk290)(a1, 1);
             }
             GFxDisplayList_MarkAllEntriesForRemoval(&a1->unk128, 0);
-            Struct_140d62e30_p* p = a1->unk118;
+            Struct_140d62e30_p* p = a1->pRoot;
             p->unk25E0 |= 0x400;
             return (long long)p;
         }
         return result;
     }
     unsigned int r = v3 ? v3 - 1 : 0;
-    a1->unk14C = r;
+    a1->CurrentFrame = r;
     return r;
 }

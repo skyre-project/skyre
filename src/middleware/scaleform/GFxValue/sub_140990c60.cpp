@@ -3,10 +3,10 @@
 #include <windows.h>
 
 namespace {
-// Struct_140990c60_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140990c60_a2: the part of an object this function uses; src: SHAPE (a view, passed to methods of BGSSaveLoadFileEntry, field names from there)
 struct Struct_140990c60_a2 {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char saveTime[0x8];  // 58  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140990c60_a2) == 0x60, "Struct_140990c60_a2 layout");
 }
@@ -17,7 +17,7 @@ extern "C" char DAT_1419852e8[];
 
 extern "C" char sub_140990c60(void* a1, Struct_140990c60_a2* a2, void* a3) {
     BGSSaveLoadFileEntry_PopulateFileEntryData(a2);
-    FILETIME ft = *(FILETIME*)a2->unk58;
+    FILETIME ft = *(FILETIME*)a2->saveTime;
     if (ft.dwHighDateTime == 0 && ft.dwLowDateTime == 0)
         return 0;
     FILETIME local;

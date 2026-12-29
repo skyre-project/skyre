@@ -14,13 +14,14 @@ static_assert(sizeof(Struct_140db19e0_v2) == 0x50, "Struct_140db19e0_v2 layout")
 
 namespace {
 // Struct_140db19e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASFnCall at the same offsets
 struct Struct_140db19e0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* Result;                        // 08
+    void* ThisPtr;                        // 10
     unsigned char _pad_18[0x18];
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* Env;                        // 30
+    int NArgs;                          // 38
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140db19e0_a1) == 0x40, "Struct_140db19e0_a1 layout");
@@ -28,8 +29,9 @@ static_assert(sizeof(Struct_140db19e0_a1) == 0x40, "Struct_140db19e0_a1 layout")
 
 namespace {
 // Struct_140db19e0_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASValue at the same offsets
 struct Struct_140db19e0_v8 {
-    unsigned char unk00;  // 00
+    unsigned char T;  // 00
     unsigned char _pad_1[0x7];
     double unk08;  // 08
 };
@@ -52,21 +54,21 @@ extern "C" void sub_140db19e0(Struct_140db19e0_a1* object /* src: GUESS (low) */
         GASFnCall_ThisPtrError((char*)object, str_String, 0, 0);
         return;
     }
-    Struct_140db19e0_v2* unk10 = (Struct_140db19e0_v2*)object->unk10;
+    Struct_140db19e0_v2* unk10 = (Struct_140db19e0_v2*)object->ThisPtr;
     char* v3 = unk10 ? (char*)&unk10->unk48 : (char*)0x68;
-    if (object->unk38 >= 1) {
+    if (object->NArgs >= 1) {
         char* v4 = GASFnCall_Arg((char*)object, 0);
-        int innerIndex = GASValue_ToNumber((Val*)v4, (char*)object->unk30);
+        int innerIndex = GASValue_ToNumber((Val*)v4, (char*)object->Env);
         if (innerIndex >= 0 && innerIndex < (int)GASString_GetLength((long long*)v3)) {
             unsigned int charAt = GASString_GetCharAt((char***)v3, innerIndex);
-            GASValue_SetNumber((char*)object->unk08, charAt);
+            GASValue_SetNumber((char*)object->Result, charAt);
             return;
         }
     }
     double quietNaN = GASNumberUtil_NaN();
-    Struct_140db19e0_v8* unk08 = (Struct_140db19e0_v8*)object->unk08;
-    if (unk08->unk00 >= 5u)
+    Struct_140db19e0_v8* unk08 = (Struct_140db19e0_v8*)object->Result;
+    if (unk08->T >= 5u)
         GASValue_DropRefs((unsigned char*)unk08);
     unk08->unk08 = quietNaN;
-    unk08->unk00 = 3;
+    unk08->T = 3;
 }

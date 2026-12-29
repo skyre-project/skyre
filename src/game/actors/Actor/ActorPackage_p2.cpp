@@ -6,10 +6,10 @@
 #include "types/ActorPackageData.h"
 #include "types/PackageProcedureNodeState.h"
 namespace {
-// Struct_1406e01d0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
+// Struct_1406e01d0_self: the fields this code uses; src: SHAPE (1 accesses, passed to methods of ActorPackage, field names from there)
 struct Struct_1406e01d0_self {
     unsigned char _pad_0[0x10];
-    void** unk10;                       // 10
+    void** data;                       // 10
 };
 static_assert(sizeof(Struct_1406e01d0_self) == 0x18, "Struct_1406e01d0_self layout");
 }
@@ -22,7 +22,7 @@ void ActorPackage::ResetAndReleaseHeldObject() {
     Struct_1406e01d0_self* self /* src: GUESS (medium) */ = (Struct_1406e01d0_self*)this;
   EHCALL(ActorPackage_SetPackageData((char*)self, 0));
   // Object at +0x10 is the held item; its slot +0x20 is the release hook.
-  void** heldObject = self->unk10;  // src: GUESS (low)
+  void** heldObject = self->data;  // src: GUESS (low)
   if (heldObject) EHCALL(((void (*)(void*))(*(const ActorPackageData_vtbl**)heldObject)->ClearProcedureExecState)(heldObject));  // class: GUESS (confidence: medium) (read, not recorded)
 }
 

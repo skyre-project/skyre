@@ -9,10 +9,10 @@
 struct NiPoint3;
 
 namespace {
-// Struct_140437520_extra: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140437520_extra: the part of an object this function uses; src: SHAPE (a view, passed to methods of BSFaceGenBaseMorphExtraData, field names from there)
 struct Struct_140437520_extra {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int vertsModelCount;  // 24
 };
 static_assert(sizeof(Struct_140437520_extra) == 0x28, "Struct_140437520_extra layout");
 }
@@ -27,7 +27,7 @@ extern "C" void sub_140437520(Struct_140436ff0* morph /* src: GUESS (high) */, B
     unsigned vertsDone = 0;  // src: GUESS (medium) -- vertices covered by the unrolled loop
     // sub_140eeae90 = NiObjectNET::GetExtraData (lookup of the target stream extra)
     Struct_140437520_extra* extra = (Struct_140437520_extra*)(target ? (char*)NiObjectNET_GetExtraData((NiObjectNET*)target, BSFaceGenBaseMorphExtraData_sTag) : nullptr);  // src: GUESS (medium)
-    unsigned targetCount = extra->unk24;  // src: GUESS (medium)
+    unsigned targetCount = extra->vertsModelCount;  // src: GUESS (medium)
     if (scale >= -1.0f && scale <= 1.0f && targetCount >= morph->unk30) {
         unsigned remaining = morph->unk2C;  // src: GUESS (medium) -- vertex count
         char scratchA[16];  // src: GUESS (low) -- scratch object

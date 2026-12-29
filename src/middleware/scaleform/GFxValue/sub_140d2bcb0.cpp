@@ -5,13 +5,14 @@
 
 namespace {
 // Struct_140d2bcb0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxActionLogger at the same offsets
 struct Struct_140d2bcb0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* pLog;  // 08
     unsigned char _pad_10[0x2];
-    char unk12;  // 12
+    char UseSuffix;  // 12
     unsigned char _pad_13[0x5];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char LogSuffix[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d2bcb0_self) == 0x20, "Struct_140d2bcb0_self layout");
 }
@@ -22,10 +23,10 @@ extern "C" void sub_140d2bcb0(Struct_140d2bcb0_self* a1, const char* pfmt /* src
     va_list va;
     va_start(va, pfmt);
     Struct_140d2bcb0_self* self = a1;
-    void* unk08 = self->unk08;
+    void* unk08 = self->pLog;
     if (unk08) {
         const char* outputText;
-        if (self->unk12) {
+        if (self->UseSuffix) {
             unsigned long long formatArgs[2];
             // splitlocal_fix: retail stack record rsp+0x30..0x48 {v9 +0x0, v10 +0x8, v11 +0x10} as ONE object (were separate locals)
             alignas(16) unsigned char slf_v9[0x0 + 0x20];
@@ -52,8 +53,8 @@ extern "C" void sub_140d2bcb0(Struct_140d2bcb0_self* a1, const char* pfmt /* src
             formatContext = 2;
             formatArgs[1] = curPosition;
             bufferSize = 0x100;
-            G_Format(&formatContext, "{0} : {1}\n", formatArgs, &self->unk18);
-            unk08 = self->unk08;
+            G_Format(&formatContext, "{0} : {1}\n", formatArgs, &self->LogSuffix);
+            unk08 = self->pLog;
             outputText = messageBuffer;
         } else {
             outputText = pfmt;

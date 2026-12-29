@@ -26,15 +26,16 @@ static_assert(sizeof(Struct_1414bf990_hdr) == 0x18, "Struct_1414bf990_hdr layout
 
 namespace {
 // Struct_1414bf990_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSScript::Internal::VirtualMachine at the same offsets
 struct Struct_1414bf990_self {
     Struct_1414bf990_unk00* unk00;  // 00
     unsigned char _pad_8[0x10];
     unsigned char unk18[0x93F0];        // 18
-    void* unk9408;                      // 9408
+    void* arrays;                      // 9408
     unsigned char _pad_9410[0x8];
     unsigned int unk9418;  // 9418
     unsigned char _pad_941C[0xB4];
-    unsigned int unk94D0;  // 94D0
+    unsigned int saveArrayCount;  // 94D0
     unsigned char _pad_94D4[0x4];
 };
 static_assert(sizeof(Struct_1414bf990_self) == 0x94D8, "Struct_1414bf990_self layout");
@@ -54,7 +55,7 @@ struct SaveCtx {
 }
 
 extern "C" bool sub_1414bf990(Struct_1414bf990_self* self /* src: GUESS (medium) */, BSStorage* stream /* src: FO4_PDB */ /* src: GUESS (medium) */) {
-    unsigned int value = self->unk94D0;  // src: GUESS (medium)
+    unsigned int value = self->saveArrayCount;  // src: GUESS (medium)
     if ((char)stream->swapBytes != 0)  // byte-swap when the stream is flagged big-endian
         value = _byteswap_ulong(value);
 
@@ -81,7 +82,7 @@ extern "C" bool sub_1414bf990(Struct_1414bf990_self* self /* src: GUESS (medium)
         ok = true;
         unsigned int count = self->unk9418;  // src: GUESS (medium)
         if (count) {
-            char* begin = (char*)self->unk9408;  // src: GUESS (medium)
+            char* begin = (char*)self->arrays;  // src: GUESS (medium)
             char* end = begin + (unsigned long long)count * 8;  // src: GUESS (medium)
             if (begin != end) {
                 do {

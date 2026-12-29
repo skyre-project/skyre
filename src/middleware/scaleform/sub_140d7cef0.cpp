@@ -24,6 +24,7 @@ struct FrameUpdate {
     char mutex[0x28];                   // 10  GMutex
 };
 
+// field names: those of GFxMovieDefImpl::BindTaskData at the same offsets
 struct Object_141a2de60 {
     const void* vtbl;                   // 00
     char unk08[0x10];                   // 08
@@ -33,7 +34,7 @@ struct Object_141a2de60 {
     ResourceArray importedMovies;       // 80
     char unk98[0x28];                   // 98
     ResourceArray resources;            // C0
-    unsigned unkD8;                     // D8
+    unsigned BindState;                     // D8
     FrameUpdate* frameUpdate;           // E0
     char unkE8[0x10];                   // E8
 };

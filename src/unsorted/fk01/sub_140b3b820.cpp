@@ -3,10 +3,10 @@
 #include <intrin.h>
 
 namespace {
-// Struct_140b3b820_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140b3b820_self: the part of an object this function uses; src: SHAPE (a view, the class is hkpCapsuleShape, field names from there)
 struct Struct_140b3b820_self {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char vertexA[0x8];  // 30  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140b3b820_self) == 0x38, "Struct_140b3b820_self layout");
 }
@@ -19,6 +19,6 @@ struct Pair128 {
 }  // namespace
 
 extern "C" Pair128* sub_140b3b820(const Struct_140b3b820_self* self, Pair128* out) {
-    *out = *(const Pair128*)self->unk30;
+    *out = *(const Pair128*)self->vertexA;
     return out;
 }

@@ -4,10 +4,10 @@
 #include "types/GFxResourceKey.h"
 
 namespace {
-// Struct_140e04e00_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140e04e00_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxResourceWeakLib, field names from there)
 struct Struct_140e04e00_a2 {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* pImageHeap;  // 48
 };
 static_assert(sizeof(Struct_140e04e00_a2) == 0x50, "Struct_140e04e00_a2 layout");
 }
@@ -96,12 +96,12 @@ extern "C" GFxImageResource* sub_140e04e00(char* self, Struct_140e04e00_a2* plib
     phandle = 0;
     resourceSlot = 0;
     if (GFxResourceWeakLib_BindResourceKey((char*)plib, &phandle, (long long*)v23) == 3) {
-        void* p = GFxGradientData_CreateGradientImage(self, pparams, plib->unk48);
+        void* p = GFxGradientData_CreateGradientImage(self, pparams, plib->pImageHeap);
         imageHolder = (long long)p;
         if (!p) {
             goto fail;
         }
-        unk48 = (long long)plib->unk48;
+        unk48 = (long long)plib->pImageHeap;
         v15 = 0;
         curP = p;
         curPrconfig = (long long)prconfig;

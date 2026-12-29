@@ -27,11 +27,11 @@ static_assert(sizeof(Struct_140429670_mgr) == 0x22C, "Struct_140429670_mgr layou
 }
 
 namespace {
-// Struct_140429670_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140429670_info: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSFaceGenDB::TRI::TriData, field names from there)
 struct Struct_140429670_info {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* fileName;  // 08
 };
 static_assert(sizeof(Struct_140429670_info) == 0x10, "Struct_140429670_info layout");
 }
@@ -99,7 +99,7 @@ extern "C" long long sub_140429670(Struct_140429670_self* self /* src: GUESS (me
                 Struct_140429670_info* info = (Struct_140429670_info*)obj->unk28;  // src: GUESS (medium) attached info record
                 if (info)
                     _InterlockedIncrement((volatile long*)info);
-                crt_sprintf_s_18990((char*)buf, 0x208u, "\t%3d\t%s\r\n", info->unk00 - 1, (const char*)info->unk08);
+                crt_sprintf_s_18990((char*)buf, 0x208u, "\t%3d\t%s\r\n", info->unk00 - 1, (const char*)info->fileName);
                 NiBinaryStream_PutS(buf->unk208, buf);
                 BSFaceGenDB_TRI_TriData_Release((BSResourceEntryRecord*)info);
                 if (obj) {

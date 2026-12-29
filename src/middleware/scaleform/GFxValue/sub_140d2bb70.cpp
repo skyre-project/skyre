@@ -5,11 +5,12 @@
 
 namespace {
 // Struct_140d2bb70_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASEnvironment at the same offsets
 struct Struct_140d2bb70_a1 {
     unsigned char _pad_0[0xE8];
-    void* unkE8;  // E8
+    void* Target;  // E8
     unsigned char _pad_F0[0x50];
-    void* unk140;  // 140
+    void* pASLogger;  // 140
 };
 static_assert(sizeof(Struct_140d2bb70_a1) == 0x148, "Struct_140d2bb70_a1 layout");
 }
@@ -47,7 +48,7 @@ extern "C" void sub_140d2bb70(Struct_140d2bb70_a1* a1, const char* a2, ...) {
     va_list va;
     va_start(va, a2);
 
-    Struct_140d2bb70_sinkHolder* sinkHolder = (Struct_140d2bb70_sinkHolder*)a1->unk140;
+    Struct_140d2bb70_sinkHolder* sinkHolder = (Struct_140d2bb70_sinkHolder*)a1->pASLogger;
     if (sinkHolder) {
         void* sink = sinkHolder->unk08;
         if (sink) {
@@ -77,9 +78,9 @@ extern "C" void sub_140d2bb70(Struct_140d2bb70_a1* a1, const char* a2, ...) {
             }
         }
     } else {
-        void* prov = a1->unkE8;
+        void* prov = a1->Target;
         if ((*(void* (**)(void*))(*(char**)prov + 0x150))(prov)) {
-            void* prov2 = a1->unkE8;
+            void* prov2 = a1->Target;
             void* sink = (*(void* (**)(void*))(*(char**)prov2 + 0x150))(prov2);
             (*(void (**)(void*, uint32_t, const char*, va_list))(*(char**)sink + 8))(sink, 0x22, a2, va);
         }

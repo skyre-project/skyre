@@ -4,38 +4,39 @@
 
 namespace {
 // Struct_140ab1660_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkClass at the same offsets
 struct Struct_140ab1660_self {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    int unk10;                          // 10
-    int unk14;                          // 14
-    void* unk18;                        // 18
+    void* name;                        // 00
+    void* parent;                        // 08
+    int objectSize;                          // 10
+    int numImplementedInterfaces;                          // 14
+    void* declaredEnums;                        // 18
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
-    void* unk28;                        // 28
+    void* declaredMembers;                        // 28
     int unk30;                          // 30
     unsigned char _pad_34[0x4];
-    void* unk38;                        // 38
-    void* unk40;                        // 40
-    int unk48;                          // 48
-    int unk4C;                          // 4C
+    void* defaults;                        // 38
+    void* attributes;                        // 40
+    int flags;                          // 48
+    int describedVersion;                          // 4C
 };
 static_assert(sizeof(Struct_140ab1660_self) == 0x50, "Struct_140ab1660_self layout");
 }
 extern "C" char* sub_140ab1660(Struct_140ab1660_self* self, void* a2, void* a3, int a4, int unusedArg /* src: GUESS (low) */, int a6, void* a7, int a8, void* a9,
                                int a10, void* a11, void* a12, int a13, int a14) {
     (void)unusedArg;
-    self->unk14 = a6;
-    self->unk18 = a7;
+    self->numImplementedInterfaces = a6;
+    self->declaredEnums = a7;
     self->unk20 = a8;
-    self->unk28 = a9;
+    self->declaredMembers = a9;
     self->unk30 = a10;
-    self->unk38 = a11;
-    self->unk40 = a12;
-    self->unk00 = a2;
-    self->unk08 = a3;
-    self->unk10 = a4;
-    self->unk48 = a13;
-    self->unk4C = a14;
+    self->defaults = a11;
+    self->attributes = a12;
+    self->name = a2;
+    self->parent = a3;
+    self->objectSize = a4;
+    self->flags = a13;
+    self->describedVersion = a14;
     return (char*)self;
 }

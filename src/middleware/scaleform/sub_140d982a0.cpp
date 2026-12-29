@@ -18,28 +18,29 @@ static_assert(sizeof(Struct_140d982a0_a2) == 0x50, "Struct_140d982a0_a2 layout")
 
 namespace {
 // Struct_140d982a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxEditTextCharacterDef at the same offsets
 struct Struct_140d982a0_a1 {
     unsigned char _pad_0[0x20];
     int unk20;  // 20
     unsigned char _pad_24[0x4];
     long long unk28;                    // 28
-    unsigned int unk30;                 // 30
+    unsigned int FontId;                 // 30
     float unk34;                        // 34
     float unk38;                        // 38
     float unk3C;                        // 3C
     float unk40;                        // 40
-    float unk44;                        // 44
-    unsigned char unk48[0x4];           // 48  src: SHAPE (embedded object: address only)
-    unsigned int unk4C;                 // 4C
-    float unk50;                        // 50
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-    unsigned long long unk60;           // 60
-    unsigned long long unk68;           // 68
-    unsigned short unk70;               // 70
+    float TextHeight;                        // 44
+    unsigned char Color[0x4];           // 48  src: SHAPE (embedded object: address only)
+    unsigned int MaxLength;                 // 4C
+    float LeftMargin;                        // 50
+    float RightMargin;                        // 54
+    float Indent;                        // 58
+    float Leading;                        // 5C
+    unsigned long long DefaultText;           // 60
+    unsigned long long VariableName;           // 68
+    unsigned short Flags;               // 70
     unsigned char _pad_72[0x2];
-    unsigned int unk74;  // 74
+    unsigned int Alignment;  // 74
 };
 static_assert(sizeof(Struct_140d982a0_a1) == 0x78, "Struct_140d982a0_a1 layout");
 }
@@ -98,7 +99,7 @@ extern "C" void sub_140d982a0(Struct_140d982a0_a1* self, Struct_140d91b00* objec
     char* unk3E8 = (char*)object->unk3E8;
     if (!unk3E8)
         unk3E8 = (char*)((Struct_140d982a0_a2*)object)->unk48;
-    unsigned short* flags = &self->unk70;
+    unsigned short* flags = &self->Flags;
     GFxStream_ReadRect(unk3E8, &self->unk34);
     GFxLogBase_LogParse_634c0(unk3E8, "  TextRect = { l: %f, t: %f, r: %f, b: %f }\n", (double)self->unk34, (double)self->unk38,
                               (double)self->unk3C, (double)self->unk40);
@@ -125,13 +126,13 @@ extern "C" void sub_140d982a0(Struct_140d982a0_a1* self, Struct_140d91b00* objec
                               (*flags >> 5) & 1, (*flags >> 6) & 1, (*flags >> 7) & 1, (*flags >> 8) & 1);
 
     if (hasText) {
-        self->unk30 = ReadU16(unk3E8);
-        self->unk44 = (float)(int)ReadU16(unk3E8);
-        GFxLogBase_LogParse_634c0(unk3E8, "  HasFont: font id = %d\n", (unsigned)*(unsigned short*)&self->unk30);
+        self->FontId = ReadU16(unk3E8);
+        self->TextHeight = (float)(int)ReadU16(unk3E8);
+        GFxLogBase_LogParse_634c0(unk3E8, "  HasFont: font id = %d\n", (unsigned)*(unsigned short*)&self->FontId);
         RefVariant v;
         v.tag = 0;
         v.ptr = 0;
-        unsigned key = self->unk30;
+        unsigned key = self->FontId;
         GFxMovieDataDef_LoadTaskData_GetResourceHandle((long long)object->unk38, &v, &key);
         if (!v.tag && v.ptr)
             GFxResource_AddRef_077d0(v.ptr);
@@ -143,28 +144,28 @@ extern "C" void sub_140d982a0(Struct_140d982a0_a1* self, Struct_140d91b00* objec
             GFxResource_Release_07fb0(v.ptr);
     }
     if (hasMaxLength) {
-        GFxStream_ReadRgba(unk3E8, &self->unk48);
+        GFxStream_ReadRgba(unk3E8, &self->Color);
         GFxLogBase_LogParse_634c0(unk3E8, "  HasColor\n");
     }
     if (hasTextColor) {
         unsigned v59 = ReadU16(unk3E8);
-        self->unk4C = v59;
+        self->MaxLength = v59;
         GFxLogBase_LogParse_634c0(unk3E8, "  HasMaxLength: len = %d\n", v59);
     }
     if (hasLayout) {
         *flags |= 0x200;
-        self->unk74 = ReadU8(unk3E8);
-        self->unk50 = (float)(int)ReadU16(unk3E8);
-        self->unk54 = (float)(int)ReadU16(unk3E8);
-        self->unk58 = (float)(short)ReadU16(unk3E8);
-        self->unk5C = (float)(short)ReadU16(unk3E8);
+        self->Alignment = ReadU8(unk3E8);
+        self->LeftMargin = (float)(int)ReadU16(unk3E8);
+        self->RightMargin = (float)(int)ReadU16(unk3E8);
+        self->Indent = (float)(short)ReadU16(unk3E8);
+        self->Leading = (float)(short)ReadU16(unk3E8);
         GFxLogBase_LogParse_634c0(unk3E8, "  HasLayout: alignment = %d, leftmarg = %f, rightmarg = %f, indent = %f, leading = %f\n",
-                                  (int)self->unk74, (double)self->unk50, (double)self->unk54,
-                                  (double)self->unk58, (double)self->unk5C);
+                                  (int)self->Alignment, (double)self->LeftMargin, (double)self->RightMargin,
+                                  (double)self->Indent, (double)self->Leading);
     }
-    GFxStream_ReadString(unk3E8, (long long*)&self->unk68);
+    GFxStream_ReadString(unk3E8, (long long*)&self->VariableName);
     if (hasFont)
-        GFxStream_ReadString(unk3E8, (long long*)&self->unk60);
-    GFxLogBase_LogParse_634c0(unk3E8, "EditTextChar, varname = %s, text = %s\n", (char*)&((GString__DataDesc*)(self->unk68 & ~3ull))->Data[0],
-                              (char*)&((GString__DataDesc*)(self->unk60 & ~3ull))->Data[0]);
+        GFxStream_ReadString(unk3E8, (long long*)&self->DefaultText);
+    GFxLogBase_LogParse_634c0(unk3E8, "EditTextChar, varname = %s, text = %s\n", (char*)&((GString__DataDesc*)(self->VariableName & ~3ull))->Data[0],
+                              (char*)&((GString__DataDesc*)(self->DefaultText & ~3ull))->Data[0]);
 }

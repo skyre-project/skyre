@@ -10,11 +10,12 @@
 
 namespace {
 // Struct_140d2bd90_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASEnvironment at the same offsets
 struct Struct_140d2bd90_a1 {
     unsigned char _pad_0[0xE8];
-    void* unkE8;  // E8
+    void* Target;  // E8
     unsigned char _pad_F0[0x50];
-    void* unk140;  // 140
+    void* pASLogger;  // 140
 };
 static_assert(sizeof(Struct_140d2bd90_a1) == 0x148, "Struct_140d2bd90_a1 layout");
 }
@@ -52,7 +53,7 @@ extern "C" void sub_140d2bd90(Struct_140d2bd90_a1* self, const char* pfmt /* src
     static_assert(sizeof(slf_v10_t2) <= 0x8, "splitlocal_fix: v12 overruns its retail slot");
     char messageBuffer[256];
 
-    Struct_140d2bd90_v2* unk140 = (Struct_140d2bd90_v2*)self->unk140;
+    Struct_140d2bd90_v2* unk140 = (Struct_140d2bd90_v2*)self->pASLogger;
     if (unk140) {
         void* unk08 = unk140->unk08;
         if (unk08) {
@@ -78,9 +79,9 @@ extern "C" void sub_140d2bd90(Struct_140d2bd90_a1* self, const char* pfmt /* src
             }
         }
     } else {
-        char* o = (char*)self->unkE8;
+        char* o = (char*)self->Target;
         if ((*(void* (**)(void*))(*(char**)o + 0x150))(o)) {
-            void* o2 = self->unkE8;
+            void* o2 = self->Target;
             void* r = (*(void* (**)(void*))(*(char**)o2 + 0x150))(o2);
             (*(void (**)(void*, int, const void*, void*))(*(char**)r + 8))(r, 0x21, pfmt, va);
         }

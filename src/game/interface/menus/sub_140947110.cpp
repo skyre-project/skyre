@@ -18,18 +18,19 @@ static_assert(sizeof(Struct_140947110_srcRef) == 0x8, "Struct_140947110_srcRef l
 
 namespace {
 // Struct_140947110_outRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of ItemCard at the same offsets
 struct Struct_140947110_outRec {
-    void* unk00;                        // 00
+    void* obj;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0xC];
-    void* unk18;                        // 18
+    void* infoText;                        // 18
     unsigned short unk20;               // 20
     unsigned short unk22;               // 22
     unsigned char _pad_24[0x4];
-    void* unk28;                        // 28
+    void* shoutRecoveryText;                        // 28
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
-    void* unk38;  // 38
+    void* view;  // 38
 };
 static_assert(sizeof(Struct_140947110_outRec) == 0x40, "Struct_140947110_outRec layout");
 }
@@ -62,24 +63,24 @@ extern "C" void* sub_140947110(Struct_140947110_outRec* outRec /* src: GUESS (me
     unsigned short outLen;  // src: GUESS (medium) clamped length stored in outRec
 
     // Clear all cached fields of the record before rebinding.
-    outRec->unk00 = 0;
+    outRec->obj = 0;
     outRec->unk08 = 0;
-    outRec->unk18 = 0;
+    outRec->infoText = 0;
     *(unsigned int*)&outRec->unk20 = 0;
-    outRec->unk28 = 0;
+    outRec->shoutRecoveryText = 0;
     outRec->unk30 = 0;
-    outRec->unk38 = 0;
+    outRec->view = 0;
     if (srcRef->unk00)
         RefCountImpl_AddRef(srcRef->unk00);
     {
-        GFxMovieView* old = (GFxMovieView*)outRec->unk38;  // src: GUESS (low) previously bound source
+        GFxMovieView* old = (GFxMovieView*)outRec->view;  // src: GUESS (low) previously bound source
         if (old)
             old->vtbl->Release(old);
     }
-    outRec->unk38 = srcRef->unk00;
+    outRec->view = srcRef->unk00;
     ((GFxMovieView*)srcRef->unk00)->vtbl->CreateObject((GFxMovieView*)srcRef->unk00, outRec, nullptr, nullptr, 0);
     copyLen = 0;
-    oldBuf = (char*)outRec->unk18;
+    oldBuf = (char*)outRec->infoText;
     bufSize = outRec->unk22;
     buf = oldBuf;
     bufCur = oldBuf;
@@ -89,12 +90,12 @@ extern "C" void* sub_140947110(Struct_140947110_outRec* outRec /* src: GUESS (me
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         newBuf = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x801, 0, 0);
-        outRec->unk18 = newBuf;
+        outRec->infoText = newBuf;
         bufSize = newBuf != 0 ? 0x801 : 0;
         outRec->unk22 = bufSize;
         if (bufSize < 0x801)
             allocSize = newBuf != 0 ? 0x801 : 0;
-        buf = (char*)outRec->unk18;
+        buf = (char*)outRec->infoText;
         bufCur = buf;
         if (!allocSize)
             copyLen = 0xFFFFFFFF;
@@ -114,12 +115,12 @@ extern "C" void* sub_140947110(Struct_140947110_outRec* outRec /* src: GUESS (me
             crt_memcpy_s_0c240(buf, (unsigned short)bufSize, str_Empty_19, copyLen);
     LABEL_20:
         // Terminate the copied text and store its length clamped to 16 bits.
-        *(char*)(copyLen + (char*)outRec->unk18) = 0;
+        *(char*)(copyLen + (char*)outRec->infoText) = 0;
         outLen = 0xFFFF;
         if (copyLen <= 0xFFFF)
             outLen = copyLen;
         outRec->unk20 = outLen;
-        bufCur = (char*)outRec->unk18;
+        bufCur = (char*)outRec->infoText;
     LABEL_24:
         // Release the old buffer if it was replaced.
         if (oldBuf != bufCur && oldBuf) {

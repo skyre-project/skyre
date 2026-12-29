@@ -18,14 +18,14 @@ static_assert(sizeof(Struct_140db98b0_ptr) == 0x288, "Struct_140db98b0_ptr layou
 }
 
 namespace {
-// Struct_140db98b0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140db98b0_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASGlobalContext, field names from there)
 struct Struct_140db98b0_a2 {
     unsigned char _pad_0[0xA8];
     unsigned char unkA8[0x458];         // A8  src: SHAPE (embedded object: address only)
     unsigned char unk500[0x20];         // 500  src: SHAPE (embedded object: address only)
-    void* unk520;                       // 520
+    void* pHeap;                       // 520
     unsigned char _pad_528[0x28];
-    char* unk550;  // 550
+    char* pGlobal;  // 550
 };
 static_assert(sizeof(Struct_140db98b0_a2) == 0x558, "Struct_140db98b0_a2 layout");
 }
@@ -122,7 +122,7 @@ extern "C" GASFunctionRef* sub_140db98b0(GASFunctionRef* functionRef, Struct_140
     ctx.ptr = object;
     ctx.tag = 8;
 
-    void* heap = object->unk520;
+    void* heap = object->pHeap;
     typedef void*(__fastcall * AllocFn)(void*, size_t, size_t);
     void** v6 = (void**)(*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x70, 0);
     if (v6) {
@@ -138,7 +138,7 @@ extern "C" GASFunctionRef* sub_140db98b0(GASFunctionRef* functionRef, Struct_140
     *(void**)&functionRef->Function = v6;
     functionRef->LocalFrame = 0;
 
-    heap = object->unk520;
+    heap = object->pHeap;
     Struct_140db98b0_v7* pthis = (Struct_140db98b0_v7*)(*(AllocFn*)(*(char**)heap + 0x50))(heap, 0xA8, 0);
 
     union {
@@ -215,7 +215,7 @@ extern "C" GASFunctionRef* sub_140db98b0(GASFunctionRef* functionRef, Struct_140
         }
     }
 
-    GASCFunctionObject* unk550 = (GASCFunctionObject*)object->unk550;
+    GASCFunctionObject* unk550 = (GASCFunctionObject*)object->pGlobal;
     *(unsigned char*)&flags = 0;
     Struct_140d17a90* unk20 = (Struct_140d17a90*)unk550->objectInterfaceVtable;
     unsigned char* value = GASValue_ctor_0baa0(valueStorage.bytes, functionRef);

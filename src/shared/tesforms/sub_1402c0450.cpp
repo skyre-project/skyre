@@ -4,11 +4,11 @@
 #include <intrin.h>
 
 namespace {
-// Struct_1402c0450_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1402c0450_self: a record only this function uses, as far as it is known; src: SHAPE (the class is TESObjectCELL, field names from there)
 struct Struct_1402c0450_self {
     unsigned char _pad_0[0x90];
     unsigned char unk90[0x90];          // 90  src: SHAPE (embedded object: address only)
-    unsigned char unk120[0x8];          // 120  src: SHAPE (embedded object: address only)
+    unsigned char spinLock[0x8];          // 120  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1402c0450_self) == 0x128, "Struct_1402c0450_self layout");
 }
@@ -29,7 +29,7 @@ extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4
 extern "C" int TESObjectCELL_AddObstaclesAndDoors(void* obj, void* out);  // 1402cdd80
 
 extern "C" unsigned sub_1402c0450(Struct_1402c0450_self* self) {
-    Struct_1402c0450_lockState* lockState = (Struct_1402c0450_lockState*)&self->unk120;  // src: GUESS (medium) lock word at +0x120: owner id, then recursion count
+    Struct_1402c0450_lockState* lockState = (Struct_1402c0450_lockState*)&self->spinLock;  // src: GUESS (medium) lock word at +0x120: owner id, then recursion count
     BSRecursiveLock_Lock(lockState, 0);
     char outFlag = 0;  // src: GUESS (low) out-parameter byte for the call below
     Opaque_1402c0450_outPtr* outPtr = (Opaque_1402c0450_outPtr*)&outFlag;  // src: GUESS (low) pointer passed as the out argument

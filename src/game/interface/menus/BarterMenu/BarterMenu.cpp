@@ -533,12 +533,13 @@ static_assert(sizeof(Struct_140901840_a1_unk28) == 0x18, "Struct_140901840_a1_un
 }
 namespace {
 // Struct_140901840_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of FxDelegateArgs at the same offsets
 struct Struct_140901840_a1 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* _handler;  // 18
     unsigned char _pad_20[0x8];
-    Struct_140901840_a1_unk28* unk28;   // 28
-    unsigned int unk30;                 // 30
+    Struct_140901840_a1_unk28* _args;   // 28
+    unsigned int _numArgs;                 // 30
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140901840_a1) == 0x38, "Struct_140901840_a1 layout");
@@ -1219,12 +1220,12 @@ void BarterMenu::UpdateItem3D() {
 void BarterMenu::GetRawDealWarningString() {
     SKD_FN(140901840);
     Struct_140901840_a1* delegateArgs = (Struct_140901840_a1*)this;
-    Struct_140901840_v3* vendor = (Struct_140901840_v3*)delegateArgs->unk18;
+    Struct_140901840_v3* vendor = (Struct_140901840_v3*)delegateArgs->_handler;
     if (!vendor)
         return;
-    if (delegateArgs->unk30 != 1)
+    if (delegateArgs->_numArgs != 1)
         return;
-    Struct_140901840_args* args = (Struct_140901840_args*)delegateArgs->unk28;
+    Struct_140901840_args* args = (Struct_140901840_args*)delegateArgs->_args;
     if ((args->unk08 & 0x8F) != 3)
         return;
 
@@ -1234,7 +1235,7 @@ void BarterMenu::GetRawDealWarningString() {
     FormatString_27190(
         &str,
         sNotEnoughVendorGold,
-        (unsigned int)(int)delegateArgs->unk28->unk10,
+        (unsigned int)(int)delegateArgs->_args->unk10,
         vendor->unk9C);
 
     {

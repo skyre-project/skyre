@@ -5,10 +5,10 @@
 #include <stddef.h>
 
 namespace {
-// Struct_140a7fd90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140a7fd90_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is Reader, field names from there)
 struct Struct_140a7fd90_a1 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char errors[0x8];  // 28  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140a7fd90_a1) == 0x30, "Struct_140a7fd90_a1 layout");
 }
@@ -59,7 +59,7 @@ extern "C" char sub_140a7fd90(Struct_140a7fd90_a1* a1, Struct_140a7fd90_a2* a2, 
         std_string_assign_0d1b0(&r.s, src, (size_t)a2->unk10);
     }
     r.c = a4;
-    std_deque_Json_Reader_ErrorInfo_push_back((char*)&a1->unk28, &r);
+    std_deque_Json_Reader_ErrorInfo_push_back((char*)&a1->errors, &r);
     if (r.s.cap >= 0x10) {
         size_t n = r.s.cap + 1;
         void* p = r.s.p;

@@ -23,10 +23,10 @@ static_assert(sizeof(Struct_140d956a0_unk118) == 0x18, "Struct_140d956a0_unk118 
 }
 
 namespace {
-// Struct_140d956a0_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d956a0_v20: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxTextFormat, field names from there)
 struct Struct_140d956a0_v20 {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long Url_pData;  // 18
 };
 static_assert(sizeof(Struct_140d956a0_v20) == 0x20, "Struct_140d956a0_v20 layout");
 }
@@ -71,7 +71,7 @@ extern "C" char sub_140d956a0(GFxEditTextCharacter* self, const GFxEventId* even
                     Struct_140d956a0_v20* v20;
                     if (GFxStyledText_GetTextAndParagraphFormat(pDoc, (unsigned long long*)&v20, nullptr, idx)) {
                         if (GFxTextFormat_IsUrlSet((char*)v20)) {
-                            unsigned long long urlText = v20->unk18 & ~3ULL;
+                            unsigned long long urlText = v20->Url_pData & ~3ULL;
                             char* v5 = ((char* (*)(char*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)((char*)self);
                             if (v5) {
                                 if (StrNICmp((const char*)(urlText + 0xC), "asfunction:", 0xB) == 0) {

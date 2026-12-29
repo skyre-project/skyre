@@ -56,11 +56,11 @@ static_assert(sizeof(Struct_141361900_dst2) == 0x18, "Struct_141361900_dst2 layo
 }
 
 namespace {
-// Struct_141361900_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141361900_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
 struct Struct_141361900_a2 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int status;                 // 0C
+    unsigned int code;                 // 10
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141361900_a2) == 0x18, "Struct_141361900_a2 layout");
@@ -172,8 +172,8 @@ extern "C" int64_t sub_141361900(Struct_141361900_a1* client /* src: GUESS (medi
     }
 
     {
-        uint32_t v_10 = reply->unk10;
-        uint32_t v_c = reply->unk0C;
+        uint32_t v_10 = reply->code;
+        uint32_t v_c = reply->status;
         TokenEntry entry(v_c, v_10, decoded);
 
         Struct_141361900_dst* dst = (Struct_141361900_dst*)client->unk23028;
@@ -195,6 +195,6 @@ extern "C" int64_t sub_141361900(Struct_141361900_a1* client /* src: GUESS (medi
 
     Struct_141361900_vtbl* vtbl = (Struct_141361900_vtbl*)*(char**)client;
     int64_t tok = (((int64_t (*)(void*, uint32_t, uint32_t))vtbl->unk28))(
-        client, reply->unk0C, reply->unk10);
+        client, reply->status, reply->code);
     return (((int64_t (*)(void*, int64_t))vtbl->unk30))(client, tok);
 }

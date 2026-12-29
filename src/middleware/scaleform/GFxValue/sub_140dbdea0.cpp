@@ -24,8 +24,9 @@ static_assert(sizeof(Struct_140dbdea0_v8) == 0x7D, "Struct_140dbdea0_v8 layout")
 
 namespace {
 // Struct_140dbdea0_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASValue at the same offsets
 struct Struct_140dbdea0_v6 {
-    unsigned char unk00;  // 00
+    unsigned char T;  // 00
     unsigned char _pad_1[0x7];
     int unk08;  // 08
     unsigned char _pad_C[0x4];
@@ -51,9 +52,9 @@ extern "C" char sub_140dbdea0(GASFnCall* object /* src: GUESS (low) */) {
     if (!unk10)
         result = (Struct_140dbdea0_v8*)keyboardOffset;
     int unk7C = result->unk7C;
-    if (resultValue->unk00 >= 5u)
+    if (resultValue->T >= 5u)
         GASValue_DropRefs(resultValue);
     resultValue->unk08 = unk7C;
-    resultValue->unk00 = 4;
+    resultValue->T = 4;
     return (char)(unsigned long long)result;
 }

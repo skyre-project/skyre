@@ -51,14 +51,15 @@ static_assert(sizeof(Struct_1408514f0_owner) == 0x30, "Struct_1408514f0_owner la
 
 namespace {
 // Struct_1408514f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatManager at the same offsets
 struct Struct_1408514f0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* combatGroupsBase;  // 08
     unsigned char _pad_10[0x2];
     unsigned short unk12;  // 12
     unsigned char _pad_14[0xC];
     void* localActorTargetingMap;       // 20  // src: FO4_PDB (confidence: medium) (CombatManager::pLocalActorTargetingMap)
-    void* unk28;                        // 28
+    void* threatMap;                        // 28
     void* unk30;                        // 30
     void* unk38;                        // 38
     void* unk40;                        // 40
@@ -101,7 +102,7 @@ extern "C" void sub_1408514f0(Struct_1408514f0_self* self /* src: GUESS (medium)
     WORD count = self->unk12;  // src: GUESS (high)
     if (count) {
         do {
-            char* slots = (char*)self->unk08;  // src: GUESS (medium)
+            char* slots = (char*)self->combatGroupsBase;  // src: GUESS (medium)
             Opaque_1408514f0_entry* entry = (Opaque_1408514f0_entry*)*ARRAY_ELEMENT(char*, slots, i);  // src: GUESS (medium)
             if (entry) {
                 CombatGroup_dtor_18310(entry);
@@ -115,7 +116,7 @@ extern "C" void sub_1408514f0(Struct_1408514f0_self* self /* src: GUESS (medium)
     WORD j = 0;  // src: GUESS (high)
     if (count) {
         do {
-            ((void**)self->unk08)[(unsigned)j] = 0;
+            ((void**)self->combatGroupsBase)[(unsigned)j] = 0;
             j = j + 1;
         } while (j < (WORD)self->unk12);
     }
@@ -161,7 +162,7 @@ extern "C" void sub_1408514f0(Struct_1408514f0_self* self /* src: GUESS (medium)
         MemoryManager_ClearEntryTable(sub);
         rel(sub, 0x38);
     }
-    sub = (clib::BSTScatterTable*)self->unk28;
+    sub = (clib::BSTScatterTable*)self->threatMap;
     if (sub) {
         sub_1408641a0(sub);
         rel(sub, 0x40);

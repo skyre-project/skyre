@@ -5,17 +5,17 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14143de80_answer: the HTTP answer fields this function reads; src: SHAPE (class not known)
+// Struct_14143de80_answer: the HTTP answer fields this function reads; src: SHAPE (passed to methods of HttpResponse, field names from there)
 struct Struct_14143de80_answer {
     unsigned char _pad_0[0xC];
-    int unkC;                           // 0C  // src: GUESS (confidence: medium) (http status)
-    int unk10;                          // 10  // src: GUESS (confidence: medium) (error code, 0x1389 is special)
+    int status;                           // 0C  // src: GUESS (confidence: medium) (http status)
+    int code;                          // 10  // src: GUESS (confidence: medium) (error code, 0x1389 is special)
     unsigned char _pad_14[0x1E30 - 0x14];
-    void* unk1E30;  // 1E30  // src: GUESS (confidence: low) (error body)
+    void* context;  // 1E30  // src: GUESS (confidence: low) (error body)
 };
-static_assert(offsetof(Struct_14143de80_answer, unkC) == 0xC, "unkC");
-static_assert(offsetof(Struct_14143de80_answer, unk10) == 0x10, "unk10");
-static_assert(offsetof(Struct_14143de80_answer, unk1E30) == 0x1E30, "unk1E30");
+static_assert(offsetof(Struct_14143de80_answer, status) == 0xC, "unkC");
+static_assert(offsetof(Struct_14143de80_answer, code) == 0x10, "unk10");
+static_assert(offsetof(Struct_14143de80_answer, context) == 0x1E30, "unk1E30");
 static_assert(sizeof(Struct_14143de80_answer) == 0x1E38, "Struct_14143de80_answer layout");
 
 // Struct_14143de80_operation: the pending operation the request hands on; src: SHAPE (class not known)
@@ -129,10 +129,10 @@ extern "C" Struct_14143de80_result* sub_14143de80(Struct_14143de80_self* self /*
                                                   Struct_14143de80_result* out /* src: GUESS (high) */,
                                                   Struct_14143de80_answer* answer /* src: GUESS (high) */) {
     sub_14143e530(self, answer);
-    const unsigned long long resultCode = bnet_CommerceResultFromHttpStatus(answer->unkC, answer->unk10, answer->unk1E30);
+    const unsigned long long resultCode = bnet_CommerceResultFromHttpStatus(answer->status, answer->code, answer->context);
 
     if (bnet_HttpResponse_HasError(answer)) {
-        if (answer->unk10 == 0x1389)
+        if (answer->code == 0x1389)
             self->vtbl->unk20(self, out, 0x2000000000005ull);
         else
             self->vtbl->unk20(self, out, resultCode);

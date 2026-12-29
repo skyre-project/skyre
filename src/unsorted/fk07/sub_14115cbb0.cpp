@@ -14,19 +14,20 @@ static_assert(sizeof(Struct_14115cbb0_p) == 0x28, "Struct_14115cbb0_p layout");
 
 namespace {
 // Struct_14115cbb0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkCpuWorldRayCastCollector at the same offsets
 struct Struct_14115cbb0_a1 {
     unsigned char _pad_0[0x28];
-    float unk28;                        // 28
-    unsigned char unk2C;                // 2C
+    float hitFraction;                        // 28
+    unsigned char hit;                // 2C
     unsigned char _pad_2D[0x3];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
-    void* unk40;                        // 40
-    void* unk48;                        // 48
+    void* command;                        // 30
+    void* originalInput;                        // 38
+    void* result;                        // 40
+    void* nextFreeResult;                        // 48
     unsigned char _pad_50[0x20];
-    unsigned int unk70;  // 70
+    unsigned int workInput_filterInfo;  // 70
     unsigned char _pad_74[0x4];
-    void* unk78;  // 78
+    void* workInput_rayShapeCollectionFilter;  // 78
 };
 static_assert(sizeof(Struct_14115cbb0_a1) == 0x80, "Struct_14115cbb0_a1 layout");
 }
@@ -45,18 +46,18 @@ static_assert(sizeof(Struct_14115cbb0_a2) == 0x38, "Struct_14115cbb0_a2 layout")
 }
 
 extern "C" void sub_14115cbb0(Struct_14115cbb0_a1* object /* src: GUESS (low) */, Struct_14115cbb0_a2* sourceState /* src: GUESS (low) */, char* childBase /* src: GUESS (low) */) {
-    object->unk28 = 1.0f;
-    object->unk2C = 0;
-    object->unk40 = sourceState->unk30;
+    object->hitFraction = 1.0f;
+    object->hit = 0;
+    object->result = sourceState->unk30;
     _ReadWriteBarrier();
-    object->unk48 = sourceState->unk30;
-    object->unk38 = sourceState;
-    object->unk70 = sourceState->unk24;
-    object->unk30 = sourceState;
+    object->nextFreeResult = sourceState->unk30;
+    object->originalInput = sourceState;
+    object->workInput_filterInfo = sourceState->unk24;
+    object->command = sourceState;
 
     Struct_14115cbb0_p* p = (Struct_14115cbb0_p*)(sourceState->unk20 ? childBase : nullptr);
     if (p)
-        object->unk78 = &p->unk20;
+        object->workInput_rayShapeCollectionFilter = &p->unk20;
     else
-        object->unk78 = nullptr;
+        object->workInput_rayShapeCollectionFilter = nullptr;
 }

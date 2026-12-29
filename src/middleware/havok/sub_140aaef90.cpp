@@ -2,10 +2,10 @@
 #include <windows.h>
 
 namespace {
-// Struct_140aaef90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140aaef90_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkOstream, field names from there)
 struct Struct_140aaef90_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* writer;  // 10
 };
 static_assert(sizeof(Struct_140aaef90_a1) == 0x18, "Struct_140aaef90_a1 layout");
 }
@@ -16,6 +16,6 @@ extern "C" void* sub_140aaef90(Struct_140aaef90_a1* self /* src: GUESS (medium) 
     const char* v3 = "false";
     if (b)
         v3 = "true";
-    hkOstream_write_hkStringBuf_const((void**)self->unk10, v3);
+    hkOstream_write_hkStringBuf_const((void**)self->writer, v3);
     return self;
 }

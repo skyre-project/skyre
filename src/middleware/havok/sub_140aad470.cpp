@@ -2,8 +2,9 @@
 
 namespace {
 // Struct_140aad470_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkStringBuf at the same offsets
 struct Struct_140aad470_p {
-    void* unk00;                        // 00
+    void* string;                        // 00
     int unk08;                          // 08
     unsigned int unk0C;                 // 0C
     char unk10;                         // 10
@@ -16,7 +17,7 @@ extern "C" void* hkStringBuf_appendJoin(void* self, const char* a2, const char* 
 extern "C" void* sub_140aad470(Struct_140aad470_p* a1, long long s0 /* name src: FO4_PDB */, long long s1 /* name src: FO4_PDB */, long long s2 /* name src: FO4_PDB */, long long s3 /* name src: FO4_PDB */, long long s4 /* name src: FO4_PDB */, long long s5 /* name src: FO4_PDB */) {
     Struct_140aad470_p* p = a1;
     p->unk08 = 0;
-    p->unk00 = &p->unk10;
+    p->string = &p->unk10;
     p->unk0C = 0x80000080u;
     p->unk10 = 0;
     ++p->unk08;

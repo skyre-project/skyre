@@ -6,13 +6,14 @@
 
 namespace {
 // Struct_140d3f650_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxMovieRoot::FocusGroupDescr at the same offsets
 struct Struct_140d3f650_a1 {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
     long long unk10;                    // 10
     unsigned char _pad_18[0x10];
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* LastFocused;                        // 28
+    void* ModalClip;                        // 30
 };
 static_assert(sizeof(Struct_140d3f650_a1) == 0x38, "Struct_140d3f650_a1 layout");
 }
@@ -21,14 +22,14 @@ extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" __int64 sub_140d3f650(Struct_140d3f650_a1* self) {
-    int* unk30 = (int*)self->unk30;
+    int* unk30 = (int*)self->ModalClip;
     if (unk30) {
         if (--*unk30 <= 0) {
             GFxCharacterHandle_dtor((char*)unk30);
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk30);
         }
     }
-    int* unk28 = (int*)self->unk28;
+    int* unk28 = (int*)self->LastFocused;
     if (unk28) {
         if ((*unk28)-- == 1)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk28);

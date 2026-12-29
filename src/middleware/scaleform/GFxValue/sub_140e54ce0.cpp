@@ -17,13 +17,14 @@ static_assert(sizeof(Struct_140e54ce0_v15) == 0x18, "Struct_140e54ce0_v15 layout
 
 namespace {
 // Struct_140e54ce0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASFnCall at the same offsets
 struct Struct_140e54ce0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    void* Result;                        // 08
+    unsigned long long ThisPtr;           // 10
     unsigned char _pad_18[0x18];
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* Env;                        // 30
+    int NArgs;                          // 38
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140e54ce0_a1) == 0x40, "Struct_140e54ce0_a1 layout");
@@ -65,12 +66,12 @@ extern "C" char sub_140e54ce0(Struct_140e54ce0_a1* object /* src: GUESS (low) */
         reinterpret_cast<void (*)(char*, char*, int, int)>(GASFnCall_ThisPtrError)((char*)object, str_StyleSheet, 0, 0);
         return unk10;
     }
-    unk10 = object->unk10;
+    unk10 = object->ThisPtr;
     char* pobj = unk10 ? (char*)(unk10 - 0x20) : 0;
     if (!pobj)
         return unk10;
-    if (object->unk38 != 0) {
-        long long unk30 = (long long)object->unk30;
+    if (object->NArgs != 0) {
+        long long unk30 = (long long)object->Env;
         char* v6 = (char*)GASFnCall_Arg((char*)object, 0);
         GASValue_ToStringImpl(v6, (long long*)&v15, unk30, -1, 0);
         GMemoryHeap* o = GMemory_pGlobalHeap;
@@ -86,9 +87,9 @@ extern "C" char sub_140e54ce0(Struct_140e54ce0_a1* object /* src: GUESS (low) */
             loader = 0;
         }
         char* purl = v15->unk00;
-        void* movieRoot = ((void* (*)(char*))GASEnvironment_GetMovieRoot)((char*)object->unk30);
+        void* movieRoot = ((void* (*)(char*))GASEnvironment_GetMovieRoot)((char*)object->Env);
         GFxMovieRoot_AddCssLoadQueueEntry(movieRoot, pobj, loader, purl, 0);
-        unsigned char* unk08 = (unsigned char*)object->unk08;
+        unsigned char* unk08 = (unsigned char*)object->Result;
         GASValue_DropRefs(unk08);
         unk08[0] = 2;
         unk08[8] = 1;
@@ -98,7 +99,7 @@ extern "C" char sub_140e54ce0(Struct_140e54ce0_a1* object /* src: GUESS (low) */
         if (--(*rc) == 0)
             GASStringNode_ReleaseNode((Obj*)v15);
     } else {
-        unsigned char* unk08 = (unsigned char*)object->unk08;
+        unsigned char* unk08 = (unsigned char*)object->Result;
         GASValue_DropRefs(unk08);
         unk08[0] = 2;
         unk08[8] = 0;

@@ -34,10 +34,11 @@ static_assert(sizeof(Struct_1415ec240_self_2) == 0x80, "Struct_1415ec240_self_2 
 
 namespace {
 // Struct_1415ec240_panel: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of UI_Button3 at the same offsets
 struct Struct_1415ec240_panel {
     void* unk00;  // 00
     unsigned char _pad_8[0x68];
-    void* unk70;  // 70
+    void* image3;  // 70
     unsigned char _pad_78[0x28];
     unsigned int unkA0;  // A0
     unsigned char _pad_A4[0x4];
@@ -128,7 +129,7 @@ extern "C" void sub_1415ec240(UI_element* self, u32 mode /* src: GUESS (high) */
     (((Struct_1415ec240_self_2*)self)->unk60) = panel;
     if ((u32)panel->unkA0 != 0xffaaaaaa) {
         panel->unkA0 = 0xffaaaaaa;
-        if (panel->unk70) UI_Button3_SetFromRgba(panel, 0xffaaaaaa);
+        if (panel->image3) UI_Button3_SetFromRgba(panel, 0xffaaaaaa);
     }
     (((Struct_1415ec240_self_2*)self)->unk68) = new Image(((char*)self));
     float a = (((Struct_1415ec240_self_2*)self)->unk70);  // src: GUESS (low)

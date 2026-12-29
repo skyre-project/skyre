@@ -56,16 +56,16 @@ static_assert(sizeof(Struct_140d6cea0_v14_2) == 0x14, "Struct_140d6cea0_v14_2 la
 }
 
 namespace {
-// Struct_140d6cea0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d6cea0_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASGlobalContext, field names from there)
 struct Struct_140d6cea0_a2 {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x260];         // 20  src: SHAPE (embedded object: address only)
     unsigned char unk280[0x278];        // 280  src: SHAPE (embedded object: address only)
-    void* unk4F8;                       // 4F8
+    void* StringManager;                       // 4F8
     unsigned char unk500[0x20];         // 500  src: SHAPE (embedded object: address only)
-    void* unk520;                       // 520
+    void* pHeap;                       // 520
     unsigned char _pad_528[0x28];
-    char* unk550;  // 550
+    char* pGlobal;  // 550
 };
 static_assert(sizeof(Struct_140d6cea0_a2) == 0x558, "Struct_140d6cea0_a2 layout");
 }
@@ -175,7 +175,7 @@ extern "C" GASFunctionRef* sub_140d6cea0(GASFunctionRef* functionRef, Struct_140
     Ctx ctx;
     ctx.m = (char*)object;
     ctx.tag = 8;
-    void* heap = object->unk520;
+    void* heap = object->pHeap;
     GASArrayCtorFunction* arrayCtorFunction = (GASArrayCtorFunction*)(*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x70, 0);
     if (arrayCtorFunction) {
         GASCFunctionObject_ctor_16080((char*)arrayCtorFunction, &ctx, (void*)GASArrayCtorFunction_GlobalCtor);
@@ -196,7 +196,7 @@ extern "C" GASFunctionRef* sub_140d6cea0(GASFunctionRef* functionRef, Struct_140
                 do
                     ++position;
                 while (v7[position]);
-                constStringNode = (Struct_140d6cea0_v30*)GASStringManager_CreateConstStringNode(object->unk4F8, v7, position, 0);
+                constStringNode = (Struct_140d6cea0_v30*)GASStringManager_CreateConstStringNode(object->StringManager, v7, position, 0);
                 ++constStringNode->unk10;
                 (*(MemberFn*)((Struct_140d6cea0_unk20*)arrayCtorFunction->unk20)->unk50)(&arrayCtorFunction->unk20, &ctx, &constStringNode, &intVal, &propertyFlags);
                 if (--constStringNode->unk10 == 0)
@@ -213,7 +213,7 @@ extern "C" GASFunctionRef* sub_140d6cea0(GASFunctionRef* functionRef, Struct_140
     functionRef->Flags = 0;
     *(void**)&functionRef->Function = arrayCtorFunction;
     functionRef->LocalFrame = 0;
-    heap = object->unk520;
+    heap = object->pHeap;
     Struct_140d6cea0_v13* pthis = (Struct_140d6cea0_v13*)(*(AllocFn*)(*(char**)heap + 0x50))(heap, 0xd8, 0);
     if (pthis) {
         Struct_140d6cea0_v14_2* prototype = (Struct_140d6cea0_v14_2*)GASGlobalContext_GetPrototype((char*)object, 1);
@@ -283,7 +283,7 @@ extern "C" GASFunctionRef* sub_140d6cea0(GASFunctionRef* functionRef, Struct_140
             }
         }
     }
-    GASCFunctionObject* unk550 = (GASCFunctionObject*)object->unk550;
+    GASCFunctionObject* unk550 = (GASCFunctionObject*)object->pGlobal;
     unsigned char flag = 0;
     Struct_140d17a90* unk20 = (Struct_140d17a90*)unk550->objectInterfaceVtable;
     union {

@@ -17,30 +17,31 @@ static_assert(sizeof(Struct_1410e1860_a1_2) == 0xC8, "Struct_1410e1860_a1_2 layo
 
 namespace {
 // Struct_1410e1860_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of bhkThreadMemorySource at the same offsets
 struct Struct_1410e1860_a1 {
     void* unk00;                        // 00
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
-    unsigned long long unk50;           // 50
-    unsigned long long unk58;           // 58
-    unsigned long long unk60;           // 60
-    unsigned long long unk68;           // 68
-    void* unk70;                        // 70
-    void* unk78;                        // 78
-    unsigned long long unk80;           // 80
-    void* unk88;                        // 88
-    void* unk90;                        // 90
-    void* unk98;                        // 98
-    void* unkA0;                        // A0
-    unsigned long long unkA8;           // A8
-    unsigned long long unkB0;           // B0
-    unsigned int unkB8;                 // B8
+    unsigned char lock[0x28];          // 10  src: SHAPE (embedded object: address only)
+    unsigned long long rows;           // 38
+    unsigned long long smallRowIndexes;           // 40
+    unsigned long long largeRowIndexes;           // 48
+    unsigned long long lists;           // 50
+    unsigned long long largeFreeTrees;           // 58
+    unsigned long long firstBlock;           // 60
+    unsigned long long lastBlock;           // 68
+    void* memoryRoot;                        // 70
+    void* allocBase;                        // 78
+    unsigned long long blockStart;           // 80
+    void* allocEnd;                        // 88
+    void* commitEnd;                        // 90
+    void* blockPageCommit;                        // 98
+    void* addressSpaceEnd;                        // A0
+    unsigned long long megaBlockPageList;           // A8
+    unsigned long long currMegaBlockPageAlloc;           // B0
+    unsigned int addressSpaceSize;                 // B8
     unsigned char _pad_BC[0x10];
-    unsigned int unkCC;                 // CC
-    unsigned char unkD0;                // D0
+    unsigned int totalBlocks;                 // CC
+    unsigned char allowDecommits;                // D0
     unsigned char _pad_D1[0x7];
 };
 static_assert(sizeof(Struct_1410e1860_a1) == 0xD8, "Struct_1410e1860_a1 layout");
@@ -62,39 +63,39 @@ extern "C" char* sub_1410e1860(Struct_1410e1860_a1* self, int a2) {
     IMemoryStore_ctor((void**)unk08);
     self->unk00 = bhkThreadMemorySource_vftable;
     *(void**)unk08 = bhkThreadMemorySource_vftable_IMemoryHeap;
-    InitializeCriticalSection((LPCRITICAL_SECTION)&self->unk10);
-    self->unk38 = 0;
-    self->unk40 = 0;
-    self->unk48 = 0;
-    self->unk50 = 0;
-    self->unk58 = 0;
-    self->unk60 = 0;
-    self->unk68 = 0;
-    self->unk70 = 0;
-    self->unk78 = 0;
-    self->unk80 = 0;
-    self->unk88 = 0;
-    self->unk98 = 0;
-    self->unkA0 = 0;
-    self->unkA8 = 0;
-    self->unkB0 = 0;
+    InitializeCriticalSection((LPCRITICAL_SECTION)&self->lock);
+    self->rows = 0;
+    self->smallRowIndexes = 0;
+    self->largeRowIndexes = 0;
+    self->lists = 0;
+    self->largeFreeTrees = 0;
+    self->firstBlock = 0;
+    self->lastBlock = 0;
+    self->memoryRoot = 0;
+    self->allocBase = 0;
+    self->blockStart = 0;
+    self->allocEnd = 0;
+    self->blockPageCommit = 0;
+    self->addressSpaceEnd = 0;
+    self->megaBlockPageList = 0;
+    self->currMegaBlockPageAlloc = 0;
     unsigned unkB8 = ((unsigned)a2 + 0x1FFFFF) & 0xFFE00000u;
-    self->unkB8 = unkB8;
+    self->addressSpaceSize = unkB8;
     *(unsigned long long*)((Struct_1410e1860_a1_2*)self)->unkBC = 0;
     *(unsigned long long*)((Struct_1410e1860_a1_2*)self)->unkC4 = 0;
-    self->unkCC = 0;
-    self->unkD0 = 1;
+    self->totalBlocks = 0;
+    self->allowDecommits = 1;
     void* unk70 = VirtualAlloc(nullptr, (SIZE_T)(int)(unkB8 + 0x40000), 0x2000, 4);
-    self->unk70 = unk70;
+    self->memoryRoot = unk70;
     char* v7 = (char*)(((unsigned long long)unk70 + 0x3FFFF) & 0xFFFFFFFFFFFC0000ULL);
-    self->unk78 = v7;
+    self->allocBase = v7;
     if (v7) {
-        self->unkA0 = v7 + (int)self->unkB8;
+        self->addressSpaceEnd = v7 + (int)self->addressSpaceSize;
         if (VirtualAlloc(v7, 0x40000, 0x1000, 4)) {
-            char* unk78 = (char*)self->unk78;
-            self->unk88 = unk78;
-            self->unk90 = unk78 + 0x40000;
-            self->unk98 = self->unkA0;
+            char* unk78 = (char*)self->allocBase;
+            self->allocEnd = unk78;
+            self->commitEnd = unk78 + 0x40000;
+            self->blockPageCommit = self->addressSpaceEnd;
             hkFreeListAllocator_initSizeTables((char*)self);
             if (MemoryManager_Instance_uiinitFence != 2)
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);

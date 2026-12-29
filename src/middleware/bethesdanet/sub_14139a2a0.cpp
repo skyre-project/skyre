@@ -5,11 +5,11 @@
 #include <windows.h>
 
 namespace {
-// Struct_14139a2a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14139a2a0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be Connection (confidence: medium), field names from there)
 struct Struct_14139a2a0_a1 {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    char* unk28;                        // 28
+    void* queue_first;                        // 20
+    char* queue_tail;                        // 28
 };
 static_assert(sizeof(Struct_14139a2a0_a1) == 0x30, "Struct_14139a2a0_a1 layout");
 }
@@ -37,12 +37,12 @@ struct CtrlRef {
 extern "C" void** sub_14139a2a0(Struct_14139a2a0_a1* self /* src: GUESS (medium) */, void** proxyOut /* src: GUESS (medium) */, unsigned short a3, unsigned short a4, void* a5, void* a6, void* a7) {
     CtrlRef g;
     crt_Lock_shared_ptr_spin_lock(self);
-    g.p = self->unk28;
+    g.p = self->queue_tail;
     if (g.p) {
         _InterlockedIncrement((volatile long*)(g.p + 8));
-        g.p = self->unk28;
+        g.p = self->queue_tail;
     }
-    void* obj = self->unk20;
+    void* obj = self->queue_first;
     crt_Unlock_shared_ptr_spin_lock();
     if (obj) {
         sub_14139ac00(obj, proxyOut, a3, a4, a5, a6, a7);

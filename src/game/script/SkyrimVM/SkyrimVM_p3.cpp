@@ -1202,13 +1202,14 @@ static_assert(sizeof(Struct_1409e4ff0_buffer) == 0x18, "Struct_1409e4ff0_buffer 
 }
 namespace {
 // Struct_1409e4ff0_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSStorage at the same offsets
 struct Struct_1409e4ff0_stream {
     Struct_1409e4ff0_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    char unk0C;  // 0C
+    char swapBytes;  // 0C
     unsigned char _pad_D[0x3];
-    Struct_1409e4ff0_buffer* unk10;     // 10
-    char unk18;                         // 18
+    Struct_1409e4ff0_buffer* streamBuffer;     // 10
+    char useStreamBuffer;                         // 18
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_1409e4ff0_stream) == 0x20, "Struct_1409e4ff0_stream layout");
@@ -2597,18 +2598,18 @@ bool SkyrimVM::WriteBlockSize(void* stream__p) {
     int writeResult;  // src: GUESS (medium)
     bool ok;  // src: GUESS (medium)
     bool result;  // src: GUESS (medium)
-    if (stream->unk0C) {
+    if (stream->swapBytes) {
         // stream requests big-endian block sizes
         blockSize = _byteswap_ulong(blockSize);
         lock = (Struct_1409e4ff0_lock*)lockAcquire;
     }
-    if (stream->unk18 && stream->unk10) {
+    if (stream->useStreamBuffer && stream->streamBuffer) {
         // direct buffer path: write the size without a virtual call
         writeResult = BSStorage_PrepareStreamBuffer(stream, 4);
         ok = writeResult == 0;
         if (writeResult)
             goto LABEL_9;
-        Struct_1409e4ff0_buffer* buffer = stream->unk10;  // src: GUESS (medium)
+        Struct_1409e4ff0_buffer* buffer = stream->streamBuffer;  // src: GUESS (medium)
         *(unsigned int*)buffer->unk10 = blockSize;
         *(unsigned long long*)&buffer->unk10 += 4;
     } else {

@@ -3,11 +3,11 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140ac8f70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140ac8f70_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkbRagdollDriver, field names from there)
 struct Struct_140ac8f70_a1 {
     unsigned char _pad_0[0x70];
     unsigned char unk70[0x18];          // 70  src: SHAPE (embedded object: address only)
-    void* unk88;                        // 88
+    void* ragdoll;                        // 88
 };
 static_assert(sizeof(Struct_140ac8f70_a1) == 0x90, "Struct_140ac8f70_a1 layout");
 }
@@ -17,8 +17,8 @@ extern "C" int hkaRagdollInstance_FindBoneIndexForRigidBody(void* p, unsigned lo
 extern "C" char DAT_1420bce08[];
 
 extern "C" void sub_140ac8f70(Struct_140ac8f70_a1* a1, unsigned long long a2) {
-    if (a1->unk88) {
-        if (hkaRagdollInstance_FindBoneIndexForRigidBody(a1->unk88, a2) != -1)
+    if (a1->ragdoll) {
+        if (hkaRagdollInstance_FindBoneIndexForRigidBody(a1->ragdoll, a2) != -1)
             hkMapBase_insert_a6a60((Map*)&a1->unk70, hkContainerHeapAllocator_s_alloc, a2, 1);
     }
 }

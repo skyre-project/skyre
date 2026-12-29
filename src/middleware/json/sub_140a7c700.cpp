@@ -3,10 +3,10 @@
 #include <windows.h>
 
 namespace {
-// Struct_140a7c700_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140a7c700_self: a record only this function uses, as far as it is known; src: SHAPE (the class is ErrorInfo, field names from there)
 struct Struct_140a7c700_self {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* message;  // 18
     unsigned char _pad_20[0x8];
     unsigned long long unk28;           // 28
     unsigned long long unk30;           // 30
@@ -20,7 +20,7 @@ extern "C" void _invalid_parameter_noinfo_noreturn();
 extern "C" void sub_140a7c700(Struct_140a7c700_self* self) {
     unsigned long long cap = self->unk30;
     if (cap >= 0x10) {
-        char* p = self->unk18;
+        char* p = self->message;
         if (cap + 1 >= 0x1000) {
             unsigned long long hdr = *(unsigned long long*)(p - 8);
             if ((unsigned long long)(p - hdr - 8) > 0x1f)
@@ -31,5 +31,5 @@ extern "C" void sub_140a7c700(Struct_140a7c700_self* self) {
     }
     self->unk28 = 0;
     self->unk30 = 0xf;
-    *((char*)&self->unk18) = 0;
+    *((char*)&self->message) = 0;
 }

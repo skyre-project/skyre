@@ -14,10 +14,11 @@ static_assert(sizeof(Struct_140aad570_o) == 0x10, "Struct_140aad570_o layout");
 
 namespace {
 // Struct_140aad570_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkArray at the same offsets
 struct Struct_140aad570_s {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    void* data;                        // 00
+    int size;                          // 08
+    unsigned int capacityAndFlags;                 // 0C
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140aad570_s) == 0x18, "Struct_140aad570_s layout");
@@ -28,17 +29,17 @@ extern "C" char DAT_1420bce00[];
 extern "C" void* sub_140aad570(Struct_140aad570_s* self, Struct_140aad570_o* src) {
     Struct_140aad570_s* s = self;
     Struct_140aad570_o* o = src;
-    s->unk08 = 0;
-    s->unk00 = &s->unk10;
-    s->unk0C = 0x80000080u;
+    s->size = 0;
+    s->data = &s->unk10;
+    s->capacityAndFlags = 0x80000080u;
     if (o->unk08 > 0x80) {
         int v = o->unk08;
-        s->unk00 = ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufAlloc(&v);
-        s->unk0C = v;
+        s->data = ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufAlloc(&v);
+        s->capacityAndFlags = v;
     }
-    char* d = (char*)s->unk00;
+    char* d = (char*)s->data;
     long long n = o->unk08;
-    s->unk08 = n;
+    s->size = n;
     if ((int)n > 0) {
         long long diff = (char*)o->unk00 - d;
         do {

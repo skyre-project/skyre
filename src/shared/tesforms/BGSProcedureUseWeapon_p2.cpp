@@ -215,9 +215,9 @@ struct Opaque_140491990_q7;
 struct Opaque_140491990_q8;
 
 namespace {
-// Struct_140491990_ammo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140491990_ammo: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of InventoryEntryData, field names from there)
 struct Struct_140491990_ammo {
-    void* unk00;  // 00
+    void* object;  // 00
 };
 static_assert(sizeof(Struct_140491990_ammo) == 0x8, "Struct_140491990_ammo layout");
 }
@@ -739,7 +739,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
             actor->GetCurrentAmmo() == nullptr) {
             Struct_140491990_ammo* ammo = (Struct_140491990_ammo*)actor->GetBestUsableAmmo(weap);
             if (ammo) {
-                TESBoundObject* form = (TESBoundObject*)(ammo->unk00);
+                TESBoundObject* form = (TESBoundObject*)(ammo->object);
                 Struct_1406de5c0* mgr = (Struct_1406de5c0*)ActorEquipManager_pInstance;
                 int count = PlayerCharacter_GetItemCount(actor, form);
                 ActorEquipManager_EquipObject_dc310(mgr, actor, (long long)form, 0, count, 0, 1, 0, 1, 0);

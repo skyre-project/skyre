@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140e69340_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140e69340_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be GFxRenderGen (confidence: medium), field names from there)
 struct Struct_140e69340_a1 {
     unsigned char _pad_0[0x18];
     unsigned char unk18[0x20];          // 18  src: SHAPE (embedded object: address only)
@@ -17,8 +17,8 @@ struct Struct_140e69340_a1 {
     unsigned char unk4C8[0x28];         // 4C8  src: SHAPE (embedded object: address only)
     unsigned char unk4F0[0x20];         // 4F0  src: SHAPE (embedded object: address only)
     unsigned char unk510[0x30];         // 510  src: SHAPE (embedded object: address only)
-    unsigned char unk540[0x110];        // 540  src: SHAPE (embedded object: address only)
-    unsigned char unk650[0x8];          // 650  src: SHAPE (embedded object: address only)
+    unsigned char EdgeAA_Gen[0x110];        // 540  src: SHAPE (embedded object: address only)
+    unsigned char VertexArray[0x8];          // 650  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140e69340_a1) == 0x658, "Struct_140e69340_a1 layout");
 }
@@ -36,8 +36,8 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" char* sub_140e69340(Struct_140e69340_a1* a1, char a2) {
-    sub_140e86b10((char*)&a1->unk650);
-    GEdgeAA_dtor_96860((char*)&a1->unk540);
+    sub_140e86b10((char*)&a1->VertexArray);
+    GEdgeAA_dtor_96860((char*)&a1->EdgeAA_Gen);
     GArrayPagedBase_ClearAndRelease_69420((char*)&a1->unk510);
     GArrayPagedBase_ClearAndRelease_694b0((char*)&a1->unk4F0);
     GArrayPagedBase_ClearAndRelease_26fc0((char*)&a1->unk4C8);

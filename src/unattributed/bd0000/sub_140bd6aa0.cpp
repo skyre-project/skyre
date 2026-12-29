@@ -18,10 +18,11 @@ static_assert(sizeof(Struct_140bd6aa0_keyMap) == 0xA0, "Struct_140bd6aa0_keyMap 
 
 namespace {
 // Struct_140bd6aa0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BShkbAnimationGraph at the same offsets
 struct Struct_140bd6aa0_self {
     unsigned char _pad_0[0x200];
-    void* unk200;                       // 200
-    void* unk208;                       // 208
+    void* projectDBData;                       // 200
+    void* behaviorGraph;                       // 208
 };
 static_assert(sizeof(Struct_140bd6aa0_self) == 0x210, "Struct_140bd6aa0_self layout");
 }
@@ -40,10 +41,10 @@ extern "C" BShkbGraphVariableValueTable* BShkbUtils_GetCurrentVariableSetFromGra
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 
 extern "C" char sub_140bd6aa0(Struct_140bd6aa0_self* self /* src: GUESS (medium) */, u64* key /* src: GUESS (high) */, int value /* src: GUESS (high) */, long long extra /* src: GUESS (low) */) {
-    BShkbGraphVariableValueTable* valueSet = BShkbUtils_GetCurrentVariableSetFromGraph((char*)self->unk208);  // src: GUESS (medium)
+    BShkbGraphVariableValueTable* valueSet = BShkbUtils_GetCurrentVariableSetFromGraph((char*)self->behaviorGraph);  // src: GUESS (medium)
     if (!valueSet)
         return 0;
-    Struct_140bd6aa0_keyMap* keyMap = (Struct_140bd6aa0_keyMap*)self->unk200;  // src: GUESS (medium)
+    Struct_140bd6aa0_keyMap* keyMap = (Struct_140bd6aa0_keyMap*)self->projectDBData;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, *key);
     char* buckets = (char*)keyMap->unk98;  // src: GUESS (medium)

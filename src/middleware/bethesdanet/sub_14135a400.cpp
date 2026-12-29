@@ -118,14 +118,15 @@ struct Struct_14135a400_request {
 static_assert(offsetof(Struct_14135a400_request, pending) == 0x23028, "pending");
 
 // the HTTP answer; src: SHAPE
+// field names: those of HttpResponse at the same offsets
 struct Struct_14135a400_response {
     unsigned char _pad_0[0xC];
-    int unkC;                           // 0C
-    int unk10;                          // 10
+    int status;                           // 0C
+    int code;                          // 10
     unsigned char _pad_14[0x1E1C];
-    void* unk1E30;  // 1E30
+    void* context;  // 1E30
 };
-static_assert(offsetof(Struct_14135a400_response, unk1E30) == 0x1E30, "unk1E30");
+static_assert(offsetof(Struct_14135a400_response, context) == 0x1E30, "unk1E30");
 
 // error info filled by the converter; src: SHAPE
 struct Struct_14135a400_convertError {
@@ -193,7 +194,7 @@ extern "C" Struct_14135a400_result* sub_14135a400(Struct_14135a400_request* self
                                                   Struct_14135a400_response* response /* src: GUESS (high) */) {
     const void* platformResponse = out;  // retail seeds the out slot with this value
     bnet_Mods_GetCuratedListRequest_StoreErrorMessage(self, response);
-    long long httpError = bnet_Mods_MapError(response->unkC, response->unk10, response->unk1E30);
+    long long httpError = bnet_Mods_MapError(response->status, response->code, response->context);
     if (bnet_HttpResponse_HasError(response)) {
         Fail(self, out, httpError);
         return out;

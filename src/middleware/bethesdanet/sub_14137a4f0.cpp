@@ -4,12 +4,12 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14137a4f0_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14137a4f0_d: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of AsyncOperation, field names from there)
 struct Struct_14137a4f0_d {
-    void* unk00;  // 00
+    void* vtbl;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* proxy;                        // 10
+    void* state;                        // 18
     void* unk20;                        // 20
 };
 static_assert(sizeof(Struct_14137a4f0_d) == 0x28, "Struct_14137a4f0_d layout");
@@ -91,17 +91,17 @@ extern "C" void* sub_14137a4f0(void* task /* src: GUESS (medium) */, void** a2, 
     self->unk18 = DAT_141afc000;
     Struct_14137a4f0_d* d = (Struct_14137a4f0_d*)&self->unk120;
     bnet_AsyncOperation_ctor(d);
-    d->unk00 = bnet_impl_Observable_AsyncOperation_vftable;
-    d->unk10 = 0;
+    d->vtbl = bnet_impl_Observable_AsyncOperation_vftable;
+    d->proxy = 0;
     Struct_14137a4f0_v11* unk18 = (Struct_14137a4f0_v11*)g_bnet_ModDetails_dtor_pItem(0x38);
     unk18->unk08 = 1;
     unk18->unk00 = bnet_impl_SharedMutex_vftable;
     bnet_CriticalSection_ctor(&unk18->unk10);
-    d->unk18 = unk18;
+    d->state = unk18;
     d->unk20 = 0;
     self->unk00 = DAT_141afc010;
     self->unk18 = DAT_141afc088;
-    d->unk00 = DAT_141afc098;
+    d->vtbl = DAT_141afc098;
     self->unk148 = DAT_141afc0c0;
     self->unk150 = 0;
     self->unk158 = 0;

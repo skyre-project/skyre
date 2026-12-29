@@ -15,14 +15,14 @@ static_assert(sizeof(Struct_141379bd0_obj) == 0xA8, "Struct_141379bd0_obj layout
 }
 
 namespace {
-// Struct_141379bd0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141379bd0_a3: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
 struct Struct_141379bd0_a3 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int status;                 // 0C
+    unsigned int code;                 // 10
     unsigned char _pad_14[0x1E14];
     char* unk1E28;                      // 1E28
-    long long unk1E30;                  // 1E30
+    long long context;                  // 1E30
 };
 static_assert(sizeof(Struct_141379bd0_a3) == 0x1E38, "Struct_141379bd0_a3 layout");
 }
@@ -95,8 +95,8 @@ struct EntryPair {
 
 extern "C" void** sub_141379bd0(void** a1, void** out /* src: GUESS (medium) */, Struct_141379bd0_a3* object /* src: GUESS (low) */) {
     long long tmp_out = (long long)out;
-    uint32_t unk10 = object->unk10;
-    uint32_t unk0C = object->unk0C;
+    uint32_t unk10 = object->code;
+    uint32_t unk0C = object->status;
 
     const char* v8 = (*(const char* (**)(void**, uint32_t, uint32_t))(*(char**)a1 + 0x28))(a1, unk0C, unk10);
     long long* errorMessage = bnet_HttpResponse_GetErrorMessage((char*)object, &tmp_out);
@@ -123,11 +123,11 @@ extern "C" void** sub_141379bd0(void** a1, void** out /* src: GUESS (medium) */,
     void* v11;
     {
         typedef void* (*Fn33f8a0)(uint32_t, uint32_t, int64_t);
-        v11 = ((Fn33f8a0)(void*)&bnet_ResultFromHttpStatus_Thunk)(object->unk0C, object->unk10, object->unk1E30);
+        v11 = ((Fn33f8a0)(void*)&bnet_ResultFromHttpStatus_Thunk)(object->status, object->code, object->context);
     }
 
     unsigned char* unk1E28 = (unsigned char*)object->unk1E28;
-    unsigned char* v13 = unk1E28 + (uint64_t)object->unk1E30;
+    unsigned char* v13 = unk1E28 + (uint64_t)object->context;
 
     {
         Vec24 vec;

@@ -20,10 +20,11 @@ struct Struct_14023fa80___vftable {
 
 namespace {
 // Struct_14023fa80_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of InventoryChanges at the same offsets
 struct Struct_14023fa80_entries {
-    long long unk00;  // 00
+    long long entryList;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int totalWeight;  // 10
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14023fa80_entries) == 0x18, "Struct_14023fa80_entries layout");
@@ -76,9 +77,9 @@ static_assert(sizeof(ScrapArray) == 0x20, "BSScrapArray");
 }
 
 extern "C" int sub_14023fa80(Struct_14023fa80_entries* entries /* src: GUESS (medium) */, clib::NiTArray<void>* request /* src: GUESS (medium) */) {
-    unsigned n = entries->unk10;  // src: GUESS (high) entry count
+    unsigned n = entries->totalWeight;  // src: GUESS (high) entry count
     if (n) {
-        long long* it = (long long*)entries->unk00;  // src: GUESS (high) cursor over entry pointers
+        long long* it = (long long*)entries->entryList;  // src: GUESS (high) cursor over entry pointers
         long long* end = it + n;  // src: GUESS (high) one past last entry
         if (it != end) {
             do {

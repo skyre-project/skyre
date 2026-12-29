@@ -3,10 +3,10 @@
 // sub_140aaf220: fills a 10040-byte stack buffer via sub_140aa57b0, passes it to sub_140aaf830 with a1->+0x10, returns a1.
 
 namespace {
-// Struct_140aaf220_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140aaf220_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkOstream, field names from there)
 struct Struct_140aaf220_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* writer;  // 10
 };
 static_assert(sizeof(Struct_140aaf220_a1) == 0x18, "Struct_140aaf220_a1 layout");
 }
@@ -18,6 +18,6 @@ struct Opaque_140aaf220_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void* sub_140aaf220(Struct_140aaf220_a1* a1, const Opaque_140aaf220_a2* a2) {
     char Buffer[10040];
     hkString_snprintf(Buffer, 10024, str_64u, a2);
-    hkOstream_write_hkStringBuf_const((void**)a1->unk10, Buffer);
+    hkOstream_write_hkStringBuf_const((void**)a1->writer, Buffer);
     return a1;
 }

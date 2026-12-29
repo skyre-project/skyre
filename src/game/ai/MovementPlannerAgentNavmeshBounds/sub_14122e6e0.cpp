@@ -13,6 +13,7 @@ struct NiPoint3;
 
 namespace {
 // Struct_14122e6e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of VelocityObstacle::ObstaclePolygon at the same offsets
 struct Struct_14122e6e0_a1 {
     unsigned char _pad_0[0x18];
     int unk18;  // 18
@@ -21,7 +22,7 @@ struct Struct_14122e6e0_a1 {
     unsigned char _pad_24[0x74];
     int unk98;  // 98
     unsigned char _pad_9C[0x4];
-    int unkA0;  // A0
+    int type;  // A0
     unsigned char _pad_A4[0x4];
 };
 static_assert(sizeof(Struct_14122e6e0_a1) == 0xA8, "Struct_14122e6e0_a1 layout");
@@ -94,7 +95,7 @@ extern "C" long long sub_14122e6e0(Struct_14122e6e0_a1* a1p, Struct_14122e6e0_a2
             ret = (unsigned int)(segCount - 1);
         } while (nextSeg < (unsigned int)ret);
     }
-    if (!polyline->unkA0 && keepGoing) {
+    if (!polyline->type && keepGoing) {
         int mode18b = polyline->unk18;  // src: GUESS (low) same flag as above
         void* firstPt = &polyline->unk20;  // src: GUESS (low) first point of polyline
         if (mode18b >= 0)

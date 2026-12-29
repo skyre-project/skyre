@@ -4,11 +4,11 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140d7d060_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d7d060_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GFxLoadUpdateSync, field names from there)
 struct Struct_140d7d060_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char Mutex[0x28];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char WC[0x8];           // 38  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d7d060_a1) == 0x40, "Struct_140d7d060_a1 layout");
 }
@@ -19,8 +19,8 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void* sub_140d7d060(Struct_140d7d060_a1* self, char flags) {
-    GWaitConditionImpl_dtor(&self->unk38);
-    GMutex_dtor(&self->unk10);
+    GWaitConditionImpl_dtor(&self->WC);
+    GMutex_dtor(&self->Mutex);
     GRefCountImplCore_dtor_f3100((void**)self);
     if (flags & 1) {
         if (!(flags & 4)) {

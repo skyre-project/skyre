@@ -10,9 +10,10 @@
 
 namespace {
 // Struct_140af3cb0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkbStateMachine::StateInfo at the same offsets
 struct Struct_140af3cb0_a1 {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* enterNotifyEvents;  // 40
 };
 static_assert(sizeof(Struct_140af3cb0_a1) == 0x48, "Struct_140af3cb0_a1 layout");
 }
@@ -48,7 +49,7 @@ extern "C" char DAT_1419e2948[];
 extern "C" char DAT_1420bce08[];
 
 extern "C" void sub_140af3cb0(Struct_140af3cb0_a1* self, int eventId, hkReferencedObject* eventPayload) {
-    if (!self->unk40) {
+    if (!self->enterNotifyEvents) {
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkbStateMachine__EventPropertyArray* eventPropertyArray = (hkbStateMachine__EventPropertyArray*)(char*)Value->heap->blockAlloc(0x20);
         *(int*)&eventPropertyArray->memSizeAndFlags = 0x1FFFF;
@@ -56,14 +57,14 @@ extern "C" void sub_140af3cb0(Struct_140af3cb0_a1* self, int eventId, hkReferenc
         eventPropertyArray->events.data = 0;
         eventPropertyArray->events.size = 0;
         eventPropertyArray->events.capacityAndFlags = 0x80000000;
-        char* unk40 = (char*)self->unk40;
+        char* unk40 = (char*)self->enterNotifyEvents;
         if (unk40 && unk40 != (char*)eventPropertyArray)
             hkReferencedObject_RemoveReference(unk40);
-        self->unk40 = eventPropertyArray;
+        self->enterNotifyEvents = eventPropertyArray;
     }
     if (eventPayload)
         eventPayload->AddReference();
-    Struct_140af3cb0_v9* notifyEvents = (Struct_140af3cb0_v9*)self->unk40;
+    Struct_140af3cb0_v9* notifyEvents = (Struct_140af3cb0_v9*)self->enterNotifyEvents;
     if (notifyEvents->unk18 == (int)(notifyEvents->unk1C & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &notifyEvents->unk10, 0x10);
     Struct_140af3cb0_v10* entry = &((Struct_140af3cb0_v10*)notifyEvents->unk10)[(long long)notifyEvents->unk18];

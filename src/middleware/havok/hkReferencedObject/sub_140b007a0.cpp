@@ -21,14 +21,14 @@ static_assert(sizeof(Struct_140b007a0_data_el) == 0x6, "Struct_140b007a0_data_el
 }
 
 namespace {
-// Struct_140b007a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140b007a0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkbBehaviorGraphData, field names from there)
 struct Struct_140b007a0_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x30];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    char* unk70;                        // 70
-    Struct_140b007a0_v9* unk78;         // 78
+    unsigned char variableInfos[0x30];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char wordMinVariableValues[0x10];          // 50  src: SHAPE (embedded object: address only)
+    unsigned char wordMaxVariableValues[0x10];          // 60  src: SHAPE (embedded object: address only)
+    char* variableInitialValues;                        // 70
+    Struct_140b007a0_v9* stringData;         // 78
 };
 static_assert(sizeof(Struct_140b007a0_a1) == 0x80, "Struct_140b007a0_a1 layout");
 }
@@ -63,7 +63,7 @@ extern "C" unsigned int sub_140b007a0(Struct_140b007a0_a1* self, Opaque_140b007a
     unsigned long long v14;
     *(volatile unsigned char*)&unk04 = 5;
     hkStringPtr_ctor_a76e0(&v14, a2, name, object);
-    Struct_140b007a0_v9* unk78 = self->unk78;
+    Struct_140b007a0_v9* unk78 = self->stringData;
     ArrData* A = (ArrData*)&unk78->unk30;
     if (A->count == (A->cap & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, A, 8);
@@ -72,7 +72,7 @@ extern "C" unsigned int sub_140b007a0(Struct_140b007a0_a1* self, Opaque_140b007a
         hkStringPtr_ctor_a7740((unsigned long long*)newName, &v14);
     ++A->count;
     hkStringPtr_dtor(&v14);
-    ArrData* B = (ArrData*)&self->unk20;
+    ArrData* B = (ArrData*)&self->variableInfos;
     if (B->count == (B->cap & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, B, 6);
     Struct_140b007a0_v11* unk00 = (Struct_140b007a0_v11*)(B->data)[B->count].unk00;
@@ -81,13 +81,13 @@ extern "C" unsigned int sub_140b007a0(Struct_140b007a0_a1* self, Opaque_140b007a
         unk00->unk04 = unk04;
     }
     ++B->count;
-    ArrData* C = (ArrData*)&self->unk50;
+    ArrData* C = (ArrData*)&self->wordMinVariableValues;
     if (C->count == (C->cap & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, C, 4);
     ((int*)C->data)[C->count++] = 0;
-    ArrData* D = (ArrData*)&self->unk60;
+    ArrData* D = (ArrData*)&self->wordMaxVariableValues;
     if (D->count == (D->cap & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, D, 4);
     ((int*)D->data)[D->count++] = 0;
-    return hkbVariableValueSet_addObject(self->unk70, (long long)name);
+    return hkbVariableValueSet_addObject(self->variableInitialValues, (long long)name);
 }

@@ -3,15 +3,15 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14083cd30_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14083cd30_a1: the part of an object this function uses; src: SHAPE (a view, the class is CombatInventoryItemMagicT, field names from there)
 struct Struct_14083cd30_a1 {
     unsigned char _pad_0[0x38];
-    float unk38;  // 38
+    float tacticalDuration;  // 38
 };
 static_assert(sizeof(Struct_14083cd30_a1) == 0x3C, "Struct_14083cd30_a1 layout");
 }
 extern "C" float DAT_1420a2a88;
 
 extern "C" unsigned int sub_14083cd30(const Struct_14083cd30_a1* item /* src: GUESS (low) */) {
-    return (fCombatMagicTacticalDuration <= item->unk38) ? 4u : 0u;
+    return (fCombatMagicTacticalDuration <= item->tacticalDuration) ? 4u : 0u;
 }

@@ -56,8 +56,9 @@ static_assert(sizeof(Struct_140db6f90_v4) == 0x20, "Struct_140db6f90_v4 layout")
 
 namespace {
 // Struct_140db6f90_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASValue at the same offsets
 struct Struct_140db6f90_v6 {
-    unsigned char unk00;  // 00
+    unsigned char T;  // 00
     unsigned char _pad_1[0x7];
     double unk08;  // 08
 };
@@ -106,9 +107,9 @@ extern "C" int sub_140db6f90(Struct_140db6f90_self* fnCall /* src: GUESS (medium
     }
     Struct_140db6f90_v6* v6 = (Struct_140db6f90_v6*)self->unk08;
     unsigned char result = randomText;
-    if (v6->unk00 >= 5u)
+    if (v6->T >= 5u)
         GASValue_DropRefs((unsigned char*)v6);
     v6->unk08 = (double)(long long)(unsigned int)randomText / 4294967295.0;
-    v6->unk00 = 3;
+    v6->T = 3;
     return (char)result;
 }

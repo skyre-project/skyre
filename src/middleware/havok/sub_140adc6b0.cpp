@@ -6,14 +6,14 @@
 #include <stdint.h>
 
 namespace {
-// Struct_140adc6b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140adc6b0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be hkbGeneratorSyncInfo (confidence: medium), field names from there)
 struct Struct_140adc6b0_a1 {
     unsigned char _pad_0[0x40];
-    float unk40;  // 40
+    float baseFrequency;  // 40
     unsigned char _pad_44[0x4];
-    float unk48;                        // 48
-    signed char unk4C;                  // 4C
-    char unk4D;                         // 4D
+    float playbackSpeed;                        // 48
+    signed char numSyncPoints;                  // 4C
+    char isCyclic;                         // 4D
     unsigned char _pad_4E[0x2];
 };
 static_assert(sizeof(Struct_140adc6b0_a1) == 0x50, "Struct_140adc6b0_a1 layout");
@@ -104,7 +104,7 @@ static_assert(offsetof(Frame, v29) == 0x20 && offsetof(Frame, v30) == 0x60 && of
 extern "C" void sub_140adc6b0(Struct_140adc6b0_a1* self /* src: GUESS (medium) */, float value /* src: GUESS (low) */, int* a3, int a4, Struct_140adc6b0_a5* out /* src: GUESS (medium) */) {
     if (a4 == 0) {
         out->unk00 = -1;
-        out->unk08 = value * self->unk40;
+        out->unk08 = value * self->baseFrequency;
     } else {
         Frame f;
         unsigned int v28 = hkMapBase_getSizeInBytesFor(a4);
@@ -125,10 +125,10 @@ extern "C" void sub_140adc6b0(Struct_140adc6b0_a1* self /* src: GUESS (medium) *
                                    (unsigned long long)(long long)(a3[i] + 1), 1);
         char* cursor = (char*)self;
         int pointIndex = 0;
-        f.v30 = self->unk40;
-        f.v31 = self->unk48;
-        f.j = self->unk4D;
-        for (; pointIndex < self->unk4C; cursor += 8) {
+        f.v30 = self->baseFrequency;
+        f.v31 = self->playbackSpeed;
+        f.j = self->isCyclic;
+        for (; pointIndex < self->numSyncPoints; cursor += 8) {
             int index = hkMapBase_findKey(&f, *(int*)cursor + 1);
             if (index <= f.v26) {
                 f.v29[innerIndex] = *(unsigned long long*)cursor;

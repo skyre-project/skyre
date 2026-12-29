@@ -6,10 +6,10 @@
 #include "extra_list_rwlock_guard_helpers.h"
 
 namespace {
-// Struct_14018d0a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14018d0a0_self: a record only this function uses, as far as it is known; src: SHAPE (the class is ExtraScriptedAnimDependence, field names from there)
 struct Struct_14018d0a0_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char dependentManagers[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14018d0a0_self) == 0x18, "Struct_14018d0a0_self layout");
 }
@@ -22,7 +22,7 @@ struct KeyCount {
 }
 
 extern "C" void sub_14018d0a0(Struct_14018d0a0_self* self, const int* key /* src: GUESS (medium) */) {
-    HeapArrayRaw* arr = (HeapArrayRaw*)&self->unk10;  // src: GUESS (medium)
+    HeapArrayRaw* arr = (HeapArrayRaw*)&self->dependentManagers;  // src: GUESS (medium)
     unsigned idx = 0xffffffff;  // src: GUESS (high) sentinel for "not found"
     unsigned n = arr->size;  // src: GUESS (high)
     for (unsigned i = 0; i < n && idx == 0xffffffff; ++i) {  // src: GUESS (high)

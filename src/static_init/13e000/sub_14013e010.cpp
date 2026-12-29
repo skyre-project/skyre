@@ -11,7 +11,7 @@ static_assert(sizeof(Struct_14013e010_dst_2) == 0xA0, "Struct_14013e010_dst_2 la
 }
 
 namespace {
-// Struct_14013e010_dst: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
+// Struct_14013e010_dst: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, passed to methods of UI_Text, field names from there)
 struct Struct_14013e010_dst {
     unsigned char _pad_0[0x58];
     unsigned char unk58;                // 58
@@ -23,7 +23,7 @@ struct Struct_14013e010_dst {
     unsigned long long unk88;           // 88
     unsigned long long unk90;           // 90
     unsigned char _pad_98[0x40];
-    unsigned long long unkD8;           // D8
+    unsigned long long debugText;           // D8
     unsigned char _pad_E0[0x8];
 };
 static_assert(sizeof(Struct_14013e010_dst) == 0xE8, "Struct_14013e010_dst layout");
@@ -46,7 +46,7 @@ extern "C" char* sub_14013e010(char* first, char* last, Struct_14013e010_dst* ds
         dst->unk90 = 0xF;
         dst->unk78 = 0;
         GFxDrawTextManager_TextParams_ctor((char*)((Struct_14013e010_dst_2*)dst)->unk98);
-        dst->unkD8 = 0;
+        dst->debugText = 0;
         UI_Text_assign((char*)dst, i);
         ++dst;
     }

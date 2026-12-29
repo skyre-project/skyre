@@ -16,11 +16,12 @@ static_assert(sizeof(Struct_1401a6fd0_cellSlot) == 0x8, "Struct_1401a6fd0_cellSl
 }
 namespace {
 // Struct_1401a6fd0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of TES at the same offsets
 struct Struct_1401a6fd0_self {
     unsigned char _pad_0[0x78];
-    void* unk78;  // 78
+    void* gridCells;  // 78
     unsigned char _pad_80[0x40];
-    void* unkC0;  // C0
+    void* interiorCell;  // C0
 };
 static_assert(sizeof(Struct_1401a6fd0_self) == 0xC8, "Struct_1401a6fd0_self layout");
 }
@@ -38,11 +39,11 @@ u64 TES::Pick_1401a6fd0(float* pos /* src: GUESS (medium) */, char useCell /* sr
     if (!useCell)
         return TES_PickNI((TESObjectCELL*)self, pos);
 
-    TESObjectCELL* cell = (TESObjectCELL*)self->unkC0;  // src: GUESS (low)
+    TESObjectCELL* cell = (TESObjectCELL*)self->interiorCell;  // src: GUESS (low)
     if (!cell) {
         // fall back to the grid center cell when no parent cell is set
         uint32_t halfGrid = uGridsToLoad_General >> 1;  // src: GUESS (low)
-        Struct_1401a6fd0_cellSlot* cellSlot = (Struct_1401a6fd0_cellSlot*)GridCellArray_Get((GridCellArray*)self->unk78, (char*)(uintptr_t)halfGrid, (char*)(uintptr_t)halfGrid);  // src: GUESS (low)
+        Struct_1401a6fd0_cellSlot* cellSlot = (Struct_1401a6fd0_cellSlot*)GridCellArray_Get((GridCellArray*)self->gridCells, (char*)(uintptr_t)halfGrid, (char*)(uintptr_t)halfGrid);  // src: GUESS (low)
         cell = (TESObjectCELL*)cellSlot->unk00;
         if (!cell)
             return 0;

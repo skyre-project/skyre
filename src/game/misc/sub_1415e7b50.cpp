@@ -4,12 +4,13 @@
 
 namespace {
 // Struct_1415e7b50_dst: the destination block; only the 16 bytes at 0C are written; src: SHAPE (unk<offset>)
+// field names: those of UI_element at the same offsets
 struct Struct_1415e7b50_dst {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int left;                 // 0C
+    unsigned int top;                 // 10
+    unsigned int right;                 // 14
+    unsigned int bottom;                 // 18
 };
 static_assert(sizeof(Struct_1415e7b50_dst) == 0x1C, "Struct_1415e7b50_dst layout");
 
@@ -30,8 +31,8 @@ extern "C" void sub_1415e7b50(Struct_1415e7b50_dst* dst /* src: GUESS (confidenc
     const unsigned int packedY = src->unk04;
     const unsigned int packedZ = src->unk08;
     const unsigned int packedW = src->unk0C;
-    dst->unk0C = packedX;
-    dst->unk10 = packedY;
-    dst->unk14 = packedZ;
-    dst->unk18 = packedW;
+    dst->left = packedX;
+    dst->top = packedY;
+    dst->right = packedZ;
+    dst->bottom = packedW;
 }

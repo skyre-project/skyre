@@ -14,11 +14,11 @@ static_assert(sizeof(Struct_140e1b1d0_unk28_el) == 0x38, "Struct_140e1b1d0_unk28
 }
 
 namespace {
-// Struct_140e1b1d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140e1b1d0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be GFxTextureGlyphData (confidence: medium), field names from there)
 struct Struct_140e1b1d0_a1 {
     unsigned char _pad_0[0x28];
-    Struct_140e1b1d0_unk28_el* unk28;   // 28
-    unsigned long long unk30;           // 30
+    Struct_140e1b1d0_unk28_el* TextureGlyphs;   // 28
+    unsigned long long TextureGlyphs_Size;           // 30
 };
 static_assert(sizeof(Struct_140e1b1d0_a1) == 0x38, "Struct_140e1b1d0_a1 layout");
 }
@@ -44,8 +44,8 @@ extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 
 extern "C" void*** sub_140e1b1d0(Struct_140e1b1d0_a1* self, unsigned int glyphIndex /* src: GUESS (medium) */) {
-    if ((unsigned long long)glyphIndex < self->unk30)
-        return (void***)(self->unk28)[glyphIndex].unk00;
+    if ((unsigned long long)glyphIndex < self->TextureGlyphs_Size)
+        return (void***)(self->TextureGlyphs)[glyphIndex].unk00;
     unsigned long long idx = (unsigned int)g_tls_index;
     Struct_140e1b1d0_tp* tp = (Struct_140e1b1d0_tp*)*(char**)((char*)__readgsqword(0x58) + idx * 8);
     if (GFxTextureGlyphData_GetTextureGlyph_guard <= tp->unk2A08)

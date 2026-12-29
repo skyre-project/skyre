@@ -5,22 +5,23 @@
 
 namespace {
 // Struct_14043df10_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of ImageSpaceTexture at the same offsets
 struct Struct_14043df10_self {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long texture;           // 00
+    unsigned int renderTarget;                 // 08
     unsigned char unk0C[0x8];           // 0C
-    unsigned int unk14;                 // 14
-    unsigned char unk18;                // 18
+    unsigned int clampMode;                 // 14
+    unsigned char isAcquired;                // 18
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_14043df10_self) == 0x20, "Struct_14043df10_self layout");
 }
 extern "C" char* sub_14043df10(Struct_14043df10_self* self) {
-    self->unk00 = 0;
+    self->texture = 0;
     (*(unsigned long long*)&self->unk0C) = 0;
-    self->unk14 = 0;
-    self->unk18 = 0;
+    self->clampMode = 0;
+    self->isAcquired = 0;
     char* result = (char*)self;  // src: GUESS (medium) (returned unchanged, so it is the constructed element)
-    self->unk08 = 0xffffffff;  // sentinel init, meaning not recovered
+    self->renderTarget = 0xffffffff;  // sentinel init, meaning not recovered
     return result;
 }

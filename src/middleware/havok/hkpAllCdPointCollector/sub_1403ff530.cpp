@@ -2,12 +2,12 @@
 // sub_1403ff530 -- hkpAllCdPointCollector constructor (inline array header, then reset call).
 
 namespace {
-// Struct_1403ff530_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1403ff530_self: a record only this function uses, as far as it is known; src: SHAPE (the class is hkpAllCdPointCollector, field names from there)
 struct Struct_1403ff530_self {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    char* unk10;                        // 10
+    char* hits;                        // 10
     unsigned int unk18;                 // 18
     unsigned int unk1C;                 // 1C
     unsigned char unk20[0x200];         // 20  src: SHAPE (embedded object: address only)
@@ -19,7 +19,7 @@ extern "C" char vtbl_141867190[];
 extern "C" void bhkCharacterPointCollector_CreateSpherePhantom(void*, float, int);  // 1403ff650
 extern "C" void* sub_1403ff530(Struct_1403ff530_self* self, float radius /* src: GUESS (medium) */, int filterInfo /* src: GUESS (medium) */) {
     self->unk00 = vtbl_141867190;
-    self->unk10 = (char*)&self->unk20;
+    self->hits = (char*)&self->unk20;
     self->unk1C = 0x80000008;
     self->unk18 = 0;
     self->unk08 = 0x7f7fffee;

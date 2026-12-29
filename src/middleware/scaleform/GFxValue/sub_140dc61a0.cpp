@@ -17,9 +17,10 @@ static_assert(sizeof(Struct_140dc61a0_unkF0) == 0x559, "Struct_140dc61a0_unkF0 l
 
 namespace {
 // Struct_140dc61a0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxMovieRoot at the same offsets
 struct Struct_140dc61a0_v9 {
     unsigned char _pad_0[0x25E0];
-    unsigned int unk25E0;  // 25E0
+    unsigned int Flags;  // 25E0
     unsigned char _pad_25E4[0x4];
 };
 static_assert(sizeof(Struct_140dc61a0_v9) == 0x25E8, "Struct_140dc61a0_v9 layout");
@@ -40,32 +41,32 @@ extern "C" char sub_140dc61a0(char* self, GASEnvironment* environment, void** na
 
     if (!crt_strcmp(v10, "disableFocusAutoRelease")) {
         unsigned char isKeyboardEnabled = GASValue_ToBool((char*)value, environment);
-        object->unk25E0 &= 0xFF3FFFFFu;
-        object->unk25E0 |= (unsigned)isKeyboardEnabled << 0x16;
+        object->Flags &= 0xFF3FFFFFu;
+        object->Flags |= (unsigned)isKeyboardEnabled << 0x16;
         return 1;
     }
     if (!crt_strcmp(v10, "alwaysEnableArrowKeys")) {
         unsigned char isRolloverDisabled = GASValue_ToBool((char*)value, environment);
-        object->unk25E0 &= 0xFCFFFFFFu;
-        object->unk25E0 |= (unsigned)isRolloverDisabled << 0x18;
+        object->Flags &= 0xFCFFFFFFu;
+        object->Flags |= (unsigned)isRolloverDisabled << 0x18;
         return 1;
     }
     if (!crt_strcmp(v10, "alwaysEnableKeyboardPress")) {
         unsigned char isTabDisabled = GASValue_ToBool((char*)value, environment);
-        object->unk25E0 &= 0xF3FFFFFFu;
-        object->unk25E0 |= (unsigned)isTabDisabled << 0x1A;
+        object->Flags &= 0xF3FFFFFFu;
+        object->Flags |= (unsigned)isTabDisabled << 0x1A;
         return 1;
     }
     if (!crt_strcmp(v10, "disableFocusRolloverEvent")) {
         unsigned char isArrowDisabled = GASValue_ToBool((char*)value, environment);
-        object->unk25E0 &= 0xCFFFFFFFu;
-        object->unk25E0 |= (unsigned)isArrowDisabled << 0x1C;
+        object->Flags &= 0xCFFFFFFFu;
+        object->Flags |= (unsigned)isArrowDisabled << 0x1C;
         return 1;
     }
     if (!crt_strcmp(v10, "disableFocusKeys")) {
         unsigned char isFocusVisible = GASValue_ToBool((char*)value, environment);
-        object->unk25E0 &= 0x3FFFFFFFu;
-        object->unk25E0 |= (unsigned)isFocusVisible << 0x1E;
+        object->Flags &= 0x3FFFFFFFu;
+        object->Flags |= (unsigned)isFocusVisible << 0x1E;
         return 1;
     }
     if (crt_strcmp(v10, "modalClip"))

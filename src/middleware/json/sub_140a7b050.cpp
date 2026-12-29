@@ -3,8 +3,9 @@
 
 namespace {
 // Struct_140a7b050_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CZString at the same offsets
 struct Struct_140a7b050_a1 {
-    void* unk00;                        // 00
+    void* text;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
 };
@@ -29,7 +30,7 @@ extern "C" void* sub_140a7b050(Struct_140a7b050_a1* self, Struct_140a7b050_a2* o
         unk00 = Json_duplicateStringValue(object->unk00, (unsigned long long)unk08 >> 2);
     else
         unk00 = object->unk00;
-    self->unk00 = unk00;
+    self->text = unk00;
     int storagePolicy;
     if (object->unk00)
         storagePolicy = (int)(object->unk08 << 0x1E) >> 0x1E != 0;

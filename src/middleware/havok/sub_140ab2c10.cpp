@@ -5,11 +5,12 @@
 extern "C" unsigned sub_140ab33b0(unsigned capacity);  // the flags of an array that owns its memory; an empty one owns none
 
 namespace {
+// field names: those of hkStackTracer::CallTree at the same offsets
 struct Object {  // src: SHAPE
     clib::hkArrayOf<void> array;        // 00
-    unsigned long long unk10;           // 10
-    int unk18;                          // 18
-    int unk1C;                          // 1C
+    unsigned long long allocator;           // 10
+    int rootNode;                          // 18
+    int firstFreeNode;                          // 1C
 };
 constexpr unsigned kCapacityMask = 0x3FFFFFFF;
 
@@ -30,7 +31,7 @@ extern "C" void sub_140ab2c10(Object* first, Object* second) {
     Swap(first->array.size, second->array.size);
     first->array.capacityAndFlags = (int)firstFlags;
     second->array.capacityAndFlags = (int)secondFlags;
-    Swap(first->unk10, second->unk10);
-    Swap(first->unk18, second->unk18);
-    Swap(first->unk1C, second->unk1C);
+    Swap(first->allocator, second->allocator);
+    Swap(first->rootNode, second->rootNode);
+    Swap(first->firstFreeNode, second->firstFreeNode);
 }

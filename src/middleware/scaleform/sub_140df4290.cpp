@@ -25,10 +25,11 @@ struct SharedStates {  // src: SHAPE
     unsigned char unk00[0x10];
     StateBag states;  // 10
 };
+// field names: those of GFxLoaderImpl at the same offsets
 struct LoaderImpl {  // GFxLoaderImpl
     unsigned char unk00[0x28];          // 00
     SharedStates* sharedStates;         // 28
-    unsigned char unk30[8];             // 30
+    unsigned char pWeakResourceLib[8];             // 30
     Process processes;                  // 38  its next is the first one; only the two pointers are there
 };
 static_assert(offsetof(LoaderImpl, processes) == 0x38, "GFxLoaderImpl layout");

@@ -43,16 +43,17 @@ struct Struct_1413dca90_shared {
 static_assert(sizeof(Struct_1413dca90_shared) == 0x10, "Struct_1413dca90_shared layout");
 
 // the HTTP response; src: SHAPE (known prefix)
+// field names: those of HttpResponse at the same offsets
 struct Struct_1413dca90_response {
     unsigned char _pad_0[0xC];
-    unsigned int unkC;                  // 0C  // src: GUESS (confidence: medium) (status)
-    unsigned int unk10;                 // 10  // src: GUESS (confidence: medium) (code)
+    unsigned int status;                  // 0C  // src: GUESS (confidence: medium) (status)
+    unsigned int code;                 // 10  // src: GUESS (confidence: medium) (code)
     unsigned char _pad_14[0x1E1C];
-    void* unk1E30;  // 1E30
+    void* context;  // 1E30
 };
-static_assert(offsetof(Struct_1413dca90_response, unkC) == 0xC, "unkC");
-static_assert(offsetof(Struct_1413dca90_response, unk10) == 0x10, "unk10");
-static_assert(offsetof(Struct_1413dca90_response, unk1E30) == 0x1E30, "unk1E30");
+static_assert(offsetof(Struct_1413dca90_response, status) == 0xC, "unkC");
+static_assert(offsetof(Struct_1413dca90_response, code) == 0x10, "unk10");
+static_assert(offsetof(Struct_1413dca90_response, context) == 0x1E30, "unk1E30");
 
 // a fixed 0x200-byte message string; src: SHAPE
 struct Struct_1413dca90_message {
@@ -164,7 +165,7 @@ extern "C" Struct_1413dca90_callback* sub_1413dca90(Struct_1413dca90_self* self 
     Struct_1413dca90_timer timer;
     bnet_HttpTimings_ScopedTimer_ctor(&timer, self->unk1A0, 2);
 
-    long long libraryError = bnet_ResultFromHttpStatus_Thunk(response->unkC, response->unk10, response->unk1E30);
+    long long libraryError = bnet_ResultFromHttpStatus_Thunk(response->status, response->code, response->context);
     if (!libraryError) {
         Struct_1413dca90_text text;
         bnet_HttpResponse_GetETag(response, &text);
@@ -228,8 +229,8 @@ extern "C" Struct_1413dca90_callback* sub_1413dca90(Struct_1413dca90_self* self 
     }
 
     Struct_1413dca90_error error;
-    error.status = response->unkC;
-    error.code = response->unk10;
+    error.status = response->status;
+    error.code = response->code;
     ClearMessage(error.message);
     FixedString_Append_8baf0(&error.message, message.text, message.length);
     ClearMessage(error.detail);

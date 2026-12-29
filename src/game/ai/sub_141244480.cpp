@@ -5,13 +5,13 @@
 #include <stdint.h>
 
 namespace {
-// Struct_141244480_targetData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141244480_targetData: a record only this function uses, as far as it is known; src: SHAPE (the class is BSPathingFaceTarget, field names from there)
 struct Struct_141244480_targetData {
-    int unk00;                          // 00
+    int targetType;                          // 00
     float unk04;                        // 04
     float unk08;                        // 08
     float unk0C;                        // 0C
-    float unk10;                        // 10
+    float targetAngle;                        // 10
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141244480_targetData) == 0x18, "Struct_141244480_targetData layout");
@@ -33,9 +33,9 @@ extern "C" void sub_141244480(Struct_141244480_targetData* targetData /* src: GU
     outAngles->z = baseAngles->z;
     *(uint64_t*)&outAngles->x = 0;
 
-    int kind = targetData->unk00;  // src: GUESS (medium) 1 = fixed height, 2/3 = tracked position
+    int kind = targetData->targetType;  // src: GUESS (medium) 1 = fixed height, 2/3 = tracked position
     if (kind == 1) {
-        outAngles->z = targetData->unk10;
+        outAngles->z = targetData->targetAngle;
     } else if ((unsigned int)(kind - 2) <= 1) {
         NiPoint3 diff;  // src: GUESS (medium) offset from origin to target
         float dx = targetData->unk04 - origin->x;  // src: GUESS (high) x offset
@@ -51,7 +51,7 @@ extern "C" void sub_141244480(Struct_141244480_targetData* targetData /* src: GU
         if (dist >= 0.1f) {
             outAngles->z = NiPoint3_GetZAngleFromVector(&diff.x);  // heading, GetHeadingAngle
             WrapAngleToRange(&outAngles->z, -3.1415927f, 3.1415927f);
-            if (targetData->unk00 == 2) {
+            if (targetData->targetType == 2) {
                 float ratio = diff.z / dist;  // src: GUESS (medium) sine of pitch
                 float pitch;  // src: GUESS (medium) pitch angle, clamped asin result
                 if (ratio <= -1.0f) {

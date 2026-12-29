@@ -59,9 +59,9 @@ struct Struct_140e23da0_tbl_el {
 }
 
 namespace {
-// Struct_140e23da0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140e23da0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GFxShapeBase, field names from there)
 struct Struct_140e23da0_a1 {
-    void* unk00;                        // 00
+    void* __vftable;                        // 00
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140e23da0_a1) == 0x10, "Struct_140e23da0_a1 layout");
@@ -191,7 +191,7 @@ extern "C" void sub_140e23da0(Struct_140e23da0_a1* self, GFxMeshSet* meshSet, fl
         }
         if (((char*)self)[0x38] & 0x40) {
             int fillStyleCount = 0;
-            char* fillStyles = ((char* (*)(void*, void*))((void**)self->unk00)[0x48 / 8])(self, &fillStyleCount);
+            char* fillStyles = ((char* (*)(void*, void*))((void**)self->__vftable)[0x48 / 8])(self, &fillStyleCount);
             if (fillStyleCount == 9) {
                 cnt9 = 0;
                 for (int k = 0; k < 9; ++k)
@@ -240,7 +240,7 @@ extern "C" void sub_140e23da0(Struct_140e23da0_a1* self, GFxMeshSet* meshSet, fl
                                 pushPt((char*)rsi, minimumX, maximumY);
                                 GCompoundShape_ClosePath(em);
                                 char storage[8];
-                                char* imageFillStyles = ((char* (*)(void*, void*))((void**)self->unk00)[0x48 / 8])(self, storage);
+                                char* imageFillStyles = ((char* (*)(void*, void*))((void**)self->__vftable)[0x48 / 8])(self, storage);
                                 // one stack record (Hex-Rays v87 + v88, adjacent in retail): texture pointer +0, matrix +8, wrap /
                                 // sample modes +0x20 / +0x24 -- sub_140e05000 fills all of it through `out`
                                 struct FillTex {

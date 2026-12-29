@@ -7,9 +7,10 @@
 
 namespace {
 // Struct_140b1d200_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkbMessageLog at the same offsets
 struct Struct_140b1d200_a1 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* messages;                        // 00
+    unsigned int maxMessages;                 // 08
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140b1d200_a1) == 0x10, "Struct_140b1d200_a1 layout");
@@ -29,7 +30,7 @@ extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a844;
 
 extern "C" char* sub_140b1d200(Struct_140b1d200_a1* a1) {
-    a1->unk08 = 0x7FFFFFFF;
+    a1->maxMessages = 0x7FFFFFFF;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     Struct_140b1d200_v* v = (Struct_140b1d200_v*)obj->blockAlloc(0x10);
@@ -37,9 +38,9 @@ extern "C" char* sub_140b1d200(Struct_140b1d200_a1* a1) {
         v->unk00 = 0;
         v->unk08 = 0;
         v->unk0C = 0x80000000;
-        a1->unk00 = v;
+        a1->messages = v;
     } else {
-        *(unsigned long long*)&a1->unk00 = 0;
+        *(unsigned long long*)&a1->messages = 0;
     }
     return (char*)a1;
 }

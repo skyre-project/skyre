@@ -3,10 +3,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1405b5970_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1405b5970_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of TESFile, field names from there)
 struct Struct_1405b5970_a1 {
     unsigned char _pad_0[0x440];
-    unsigned char unk440[0x8];  // 440  src: SHAPE (embedded object: address only)
+    unsigned char masters[0x8];  // 440  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1405b5970_a1) == 0x448, "Struct_1405b5970_a1 layout");
 }
@@ -26,7 +26,7 @@ extern "C" void* DAT_1431e0138;
 extern "C" char sub_1405b5970(Struct_1405b5970_a1* object /* src: GUESS (low) */) {
     if (!object || !TESFile_CheckMastersPresent((char*)object))
         return 0;
-    Struct_1405b5970_v2* unk440 = (Struct_1405b5970_v2*)&object->unk440;
+    Struct_1405b5970_v2* unk440 = (Struct_1405b5970_v2*)&object->masters;
     if (!unk440)
         return 1;
     for (;;) {

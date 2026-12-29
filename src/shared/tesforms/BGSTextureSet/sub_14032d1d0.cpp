@@ -10,10 +10,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14032d1d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14032d1d0_self: a record only this function uses, as far as it is known; src: SHAPE (the class is BGSTextureSet, field names from there)
 struct Struct_14032d1d0_self {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char textures[0x8];           // 40  src: SHAPE (embedded object: address only)
     unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
     unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
     unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
@@ -22,10 +22,10 @@ struct Struct_14032d1d0_self {
     unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
     unsigned char unkA0[0x10];          // A0  src: SHAPE (embedded object: address only)
     unsigned char unkB0[0x10];          // B0  src: SHAPE (embedded object: address only)
-    char* unkC0;                        // C0
+    char* decalData;                        // C0
     unsigned short flags;               // C8  // src: FO4_PDB (confidence: medium) (BGSTextureSet::iFlags)
     unsigned char _pad_CA[0x2];
-    unsigned char unkCC[0x4];  // CC  src: SHAPE (embedded object: address only)
+    unsigned char textureFileIDs[0x4];  // CC  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14032d1d0_self) == 0xD0, "Struct_14032d1d0_self layout");
 }
@@ -97,7 +97,7 @@ extern "C" bool sub_14032d1d0(Struct_14032d1d0_self* self /* src: GUESS (high) *
         do {
             switch (sig) {
             case 0x30305854:  // 'TX00'
-                TESTexture_LoadTextureChunk(&self->unk40, mod);
+                TESTexture_LoadTextureChunk(&self->textures, mod);
                 break;
             case 0x31305854:  // 'TX01'
                 TESTexture_LoadTextureChunk(&self->unk50, mod);
@@ -137,10 +137,10 @@ extern "C" bool sub_14032d1d0(Struct_14032d1d0_self* self /* src: GUESS (high) *
                 ((TESForm*)self)->LoadObjectBound(mod);
                 break;
             case 0x54444F44: {  // 'DODT'
-                char* decalData /* src: GUESS (medium) */ = self->unkC0;
+                char* decalData /* src: GUESS (medium) */ = self->decalData;
                 if (!decalData) {
                     decalData = (char*)(new DecalData());
-                    self->unkC0 = decalData;
+                    self->decalData = decalData;
                 }
                 DecalData_Load(decalData, mod);
                 break;
@@ -162,7 +162,7 @@ extern "C" bool sub_14032d1d0(Struct_14032d1d0_self* self /* src: GUESS (high) *
 
     // texture paths at +0x48 and their hash slots at +0xCC, 8 entries
     const char** texPath /* src: GUESS (medium) */ = (const char**)&self->unk48;
-    unsigned* fileHash /* src: GUESS (medium) */ = (unsigned*)&self->unkCC;
+    unsigned* fileHash /* src: GUESS (medium) */ = (unsigned*)&self->textureFileIDs;
     do {
         BSTextureDB_GetDBID(*texPath, fileHash);
         fileHash += 3;

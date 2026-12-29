@@ -36,11 +36,12 @@ struct Struct_141603460_row {
 static_assert(sizeof(Struct_141603460_row) == 0xE0, "Struct_141603460_row layout");
 
 // Struct_141603460_box: LoadOrderBox with the members this function uses; src: SHAPE (unk<offset>)
+// field names: those of LoadOrderBox at the same offsets
 struct Struct_141603460_box {
     unsigned char _pad_0[0x20];
     const Struct_141603460_view* unk20;  // 20
     unsigned char _pad_28[0x30];
-    unsigned int unk58;  // 58  the chosen row
+    unsigned int selectedIndex;  // 58  the chosen row
     unsigned char _pad_5C[0x24];
     clib::BSTArray<Struct_141603460_row*> unk80;  // 80  the rows
 };
@@ -179,12 +180,12 @@ __forceinline void AddMod(Struct_141603460_box* box, Struct_141603460_view* view
 
 __forceinline void SelectFirst(Struct_141603460_box* box) {
     box->unk80.items[0]->unk98 = true;
-    if (!box->unk58)
+    if (!box->selectedIndex)
         return;
-    if ((int)box->unk58 < (int)box->unk80.size)
-        box->unk80.items[box->unk58]->unk98 = false;
+    if ((int)box->selectedIndex < (int)box->unk80.size)
+        box->unk80.items[box->selectedIndex]->unk98 = false;
     if ((int)box->unk80.size > 0) {
-        box->unk58 = 0;
+        box->selectedIndex = 0;
         box->unk80.items[0]->unk98 = true;
         SendMarketplaceEvent_c1cc0(3, "UIMenuFocus");
     }

@@ -6,6 +6,7 @@
 
 namespace {
 // Struct_140ad17c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkbBehaviorGraph at the same offsets
 struct Struct_140ad17c0_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
@@ -21,7 +22,7 @@ struct Struct_140ad17c0_a1 {
     unsigned int unk58;                 // 58
     unsigned int unk5C;                 // 5C
     unsigned char _pad_60[0x18];
-    void* unk78;  // 78
+    void* pseudoRandomGenerator;  // 78
     unsigned char _pad_80[0x88];
     unsigned long long unk108;          // 108
     unsigned int unk110;                // 110
@@ -63,10 +64,10 @@ extern "C" char* sub_140ad17c0(Struct_140ad17c0_a1* a1, int flag /* name src: FO
         if (v4) {
             v4[0] = 0x529;
             v4[1] = 0x529;
-            a1->unk78 = v4;
+            a1->pseudoRandomGenerator = v4;
             return (char*)a1;
         }
-        a1->unk78 = 0;
+        a1->pseudoRandomGenerator = 0;
     }
     return (char*)a1;
 }

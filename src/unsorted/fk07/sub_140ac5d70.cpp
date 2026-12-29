@@ -34,10 +34,10 @@ static_assert(sizeof(Struct_140ac5d70_a2) == 0x28, "Struct_140ac5d70_a2 layout")
 }
 
 namespace {
-// Struct_140ac5d70_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140ac5d70_a3: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkTrackerLayoutCalculator, field names from there)
 struct Struct_140ac5d70_a3 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* typeCache;  // 30
 };
 static_assert(sizeof(Struct_140ac5d70_a3) == 0x38, "Struct_140ac5d70_a3 layout");
 }
@@ -117,7 +117,7 @@ extern "C" hkTrackerTypeLayout* sub_140ac5d70(hkTrackerArrayLayoutHandler* a1, S
             align = info.align;
     }
 
-    hkTrackerTypeTreeCache* builder = (hkTrackerTypeTreeCache*)layoutCtx->unk30;  // src: GUESS (confidence: low) (read off the code: builder -> hkTrackerTypeTreeCache)
+    hkTrackerTypeTreeCache* builder = (hkTrackerTypeTreeCache*)layoutCtx->typeCache;  // src: GUESS (confidence: low) (read off the code: builder -> hkTrackerTypeTreeCache)
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mem = tls->heap;
     hkTrackerTypeLayout* layout = (hkTrackerTypeLayout*)mem->blockAlloc(0x40);

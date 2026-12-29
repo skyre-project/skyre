@@ -14,9 +14,9 @@ static_assert(sizeof(Struct_1414ac460_obj_2) == 0x10, "Struct_1414ac460_obj_2 la
 }
 
 namespace {
-// Struct_1414ac460_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1414ac460_slot: a record only this function uses, as far as it is known; src: SHAPE (the class is BSScript::Internal::ReadableTypeTable, field names from there)
 struct Struct_1414ac460_slot {
-    void* unk00;  // 00
+    void* saveTypeInfo;  // 00
 };
 static_assert(sizeof(Struct_1414ac460_slot) == 0x8, "Struct_1414ac460_slot layout");
 }
@@ -50,8 +50,8 @@ extern "C" char DAT_1420d65e0[];
 
 // lazy-init: allocate 0x38-byte object (header heap ptr + vtable), publish via *slot
 extern "C" void** sub_1414ac460(Struct_1414ac460_slot* slot /* src: GUESS (medium) */) {
-    if (slot->unk00)
-        return (void**)slot->unk00;
+    if (slot->saveTypeInfo)
+        return (void**)slot->saveTypeInfo;
     // once-guard: value 2 means the init routine has already run
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -74,6 +74,6 @@ extern "C" void** sub_1414ac460(Struct_1414ac460_slot* slot /* src: GUESS (mediu
     } else {
         obj = nullptr;
     }
-    slot->unk00 = obj;
+    slot->saveTypeInfo = obj;
     return (void**)obj;
 }

@@ -13,10 +13,10 @@ static_assert(sizeof(Struct_140e70560_v2) == 0xEB8, "Struct_140e70560_v2 layout"
 }
 
 namespace {
-// Struct_140e70560_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140e70560_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GFxFontCacheManager, field names from there)
 struct Struct_140e70560_a1 {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* pCache;  // 58
 };
 static_assert(sizeof(Struct_140e70560_a1) == 0x60, "Struct_140e70560_a1 layout");
 }
@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140e70560_a1) == 0x60, "Struct_140e70560_a1 layout")
 extern "C" void sub_140e9f780(char* a, char* b);
 
 extern "C" void sub_140e70560(Struct_140e70560_a1* self, char* a2) {
-    Struct_140e70560_v2* unk58 = (Struct_140e70560_v2*)self->unk58;
+    Struct_140e70560_v2* unk58 = (Struct_140e70560_v2*)self->pCache;
     if (unk58) {
         EnterCriticalSection((LPCRITICAL_SECTION)&unk58->unkEB0);
         sub_140e9f780((char*)&unk58->unk90, a2);

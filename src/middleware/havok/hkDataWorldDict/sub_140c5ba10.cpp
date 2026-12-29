@@ -74,11 +74,12 @@ static_assert(sizeof(Struct_140c5ba10_v11) == 0x10, "Struct_140c5ba10_v11 layout
 
 namespace {
 // Struct_140c5ba10_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkDataClassDict at the same offsets
 struct Struct_140c5ba10_v8 {
     unsigned char _pad_0[0xC];
     int unk0C;  // 0C
     unsigned char _pad_10[0x18];
-    void* unk28;  // 28
+    void* parent;  // 28
 };
 static_assert(sizeof(Struct_140c5ba10_v8) == 0x30, "Struct_140c5ba10_v8 layout");
 }
@@ -108,12 +109,12 @@ extern "C" hkDataClassImpl* /* src: LE_MAP */ sub_140c5ba10(hkDataWorldDict* a1,
         hkReferencedObject* v9 = (hkReferencedObject*)hkCachedHashMap_getWithDefault(((Struct_140c5ba10_tracker*)a1->tracker)->unk08, v7, 0);
         if (v9)
             ++((Struct_140c5ba10_v9*)v9)->unk0C;
-        Struct_140c5ba10_v11* v11 = (Struct_140c5ba10_v11*)v8->unk28;
+        Struct_140c5ba10_v11* v11 = (Struct_140c5ba10_v11*)v8->parent;
         if (v11) {
             if (--v11->unk0C == 0)
                 (*(void (**)(void*, int))(v11->unk00))(v11, 1);
         }
-        v8->unk28 = v9;
+        v8->parent = v9;
     }
     ++v8->unk0C;
     hkDataWorldDict_ObjectTracker_trackClass(a1->tracker, v8);

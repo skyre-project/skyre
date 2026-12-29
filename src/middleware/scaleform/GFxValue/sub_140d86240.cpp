@@ -5,10 +5,10 @@
 #include <stddef.h>
 
 namespace {
-// Struct_140d86240_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d86240_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GASMovieClipLoader, field names from there)
 struct Struct_140d86240_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char __vftable_GASObjectInterface[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d86240_a1) == 0x28, "Struct_140d86240_a1 layout");
 }
@@ -62,7 +62,7 @@ extern "C" char* sub_140d86240(Struct_140d86240_a1* self, GASEnvironment* enviro
     Struct_140d86240_v12* constStringNode = (Struct_140d86240_v12*)GASStringManager_CreateConstStringNode(
         (char*)environment->StringContext_pContext->StringManager, "onLoadStart", 0xb, 0);
     ++constStringNode->unk10;
-    char* pthis = (char*)&self->unk20;
+    char* pthis = (char*)&self->__vftable_GASObjectInterface;
     if (!self) pthis = 0;
     GASAsBroadcaster_BroadcastMessage((char*)environment, pthis, &constStringNode, 1, firstArgBottomIndex);
     Struct_140d86240_v9* v9 = (Struct_140d86240_v9*)constStringNode;

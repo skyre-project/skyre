@@ -43,9 +43,10 @@ namespace {
 }
 namespace {
 // Struct_1404b5300_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of NiAVObject at the same offsets
 struct Struct_1404b5300_owner {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* parent;  // 30
     unsigned char _pad_38[0x34];
     int unk6C;                          // 6C
     int unk70;                          // 70
@@ -127,7 +128,7 @@ void BSTempEffectSPG::KeepVisible() {
     else
         target = 0;
     Struct_1404b5300_owner* owner /* src: GUESS (medium) (object at ownerRef+0x38, passed to NiAVObject::Update) */ = (Struct_1404b5300_owner*)ownerRef->spg3D;
-    if (target != (char*)owner->unk30) {
+    if (target != (char*)owner->parent) {
         // Re-attach the target when its slot differs from the cached one
         ((NiNode*)target)->AttachChild((NiAVObject*)ownerRef->spg3D, true);
         owner = (Struct_1404b5300_owner*)ownerRef->spg3D;

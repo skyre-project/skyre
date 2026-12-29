@@ -65,18 +65,18 @@ static_assert(sizeof(Struct_1409190e0_p138) == 0x20, "Struct_1409190e0_p138 layo
 }
 
 namespace {
-// Struct_1409190e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1409190e0_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of CraftingSubMenus::AlchemyMenu, field names from there)
 struct Struct_1409190e0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
     unsigned char _pad_18[0xE8];
-    unsigned char unk100[0x18];         // 100  src: SHAPE (embedded object: address only)
+    unsigned char ingredientEntries[0x18];         // 100  src: SHAPE (embedded object: address only)
     unsigned char unk118[0x20];         // 118  src: SHAPE (embedded object: address only)
-    unsigned char unk138[0x20];         // 138  src: SHAPE (embedded object: address only)
-    unsigned char unk158[0x20];         // 158  src: SHAPE (embedded object: address only)
+    unsigned char potionCreationData[0x20];         // 138  src: SHAPE (embedded object: address only)
+    unsigned char categories[0x20];         // 158  src: SHAPE (embedded object: address only)
     unsigned char unk178[0x18];         // 178  src: SHAPE (embedded object: address only)
-    unsigned char unk190[0x8];          // 190  src: SHAPE (embedded object: address only)
+    unsigned char newRecipeFormatString[0x8];          // 190  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1409190e0_self) == 0x198, "Struct_1409190e0_self layout");
 }
@@ -434,7 +434,7 @@ CraftingSubMenus__AlchemyMenu* CraftingSubMenus__AlchemyMenu::AlchemyMenu(long l
     self->unk00 = vtbl_141973ff8;
     self->unk10 = vtbl_141974040;
 
-    Struct_1409190e0_p100* entryArray = (Struct_1409190e0_p100*)&self->unk100;  // src: GUESS (medium)
+    Struct_1409190e0_p100* entryArray = (Struct_1409190e0_p100*)&self->ingredientEntries;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor((char*)entryArray);
     BSTArrayBase_ctor((char*)&entryArray->unk10);
 
@@ -442,7 +442,7 @@ CraftingSubMenus__AlchemyMenu* CraftingSubMenus__AlchemyMenu::AlchemyMenu(long l
     indexArray->unk00 = 0x80000000;
     BSTArrayBase_ctor((char*)&indexArray->unk18);
 
-    Struct_1409190e0_p138* listHolder = (Struct_1409190e0_p138*)&self->unk138;  // src: GUESS (medium)
+    Struct_1409190e0_p138* listHolder = (Struct_1409190e0_p138*)&self->potionCreationData;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor((char*)listHolder);
     BSTArrayBase_ctor((char*)&listHolder->unk10);
     listHolder->unk18 = (char*)entryArray;
@@ -454,7 +454,7 @@ CraftingSubMenus__AlchemyMenu* CraftingSubMenus__AlchemyMenu::AlchemyMenu(long l
     this->resultPotion = nullptr;
     this->currentIngredientIdx = 0;
 
-    BSFixedString_ctor_b0f90((char**)&self->unk190, "<font color=\"#%x\">%s</font>");
+    BSFixedString_ctor_b0f90((char**)&self->newRecipeFormatString, "<font color=\"#%x\">%s</font>");
     *(char*)&this->playerHasPurityPerk = 0;
 
     char buffer[1024];  // src: GUESS (medium)
@@ -478,7 +478,7 @@ CraftingSubMenus__AlchemyMenu* CraftingSubMenus__AlchemyMenu::AlchemyMenu(long l
     this->playerHasPurityPerk = (fval > 0.0f);
 
     bool flag1 = ((this->craftingMenu.type & 0x8f) == 8);  // src: GUESS (low)
-    GFxValue_ObjectInterface_GetMember((void**)this->craftingMenu.objectInterface, (VObj*)this->craftingMenu.value, "CategoryList", (char*)&self->unk158, flag1);
+    GFxValue_ObjectInterface_GetMember((void**)this->craftingMenu.objectInterface, (VObj*)this->craftingMenu.value, "CategoryList", (char*)&self->categories, flag1);
 
     GFxVal vBool(true);  // src: GUESS (medium)
     char flag2 = ((this->craftingMenu.type & 0x8f) == 8);  // src: GUESS (low)

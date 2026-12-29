@@ -16,12 +16,12 @@ static_assert(sizeof(Struct_141357a20_state_2) == 0x90, "Struct_141357a20_state_
 }
 
 namespace {
-// Struct_141357a20_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141357a20_a3: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
 struct Struct_141357a20_a3 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned char status[0x4];           // 0C  src: SHAPE (embedded object: address only)
     unsigned char unk10[0x1E20];        // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk1E30[0x8];         // 1E30  src: SHAPE (embedded object: address only)
+    unsigned char context[0x8];         // 1E30  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141357a20_a3) == 0x1E38, "Struct_141357a20_a3 layout");
 }
@@ -142,9 +142,9 @@ extern "C" unsigned long long* sub_141357a20(unsigned long long* a1, unsigned lo
     bnet_Mods_ContentRequest_StoreErrorMessage(a1, (char*)a3);
 
     long long statusVal = bnet_Mods_MapError(
-        *(int*)&a3->unk0C,
+        *(int*)&a3->status,
         *(int*)&a3->unk10,
-        *(void**)&a3->unk1E30);
+        *(void**)&a3->context);
 
     if (bnet_HttpResponse_HasError((char*)a3)) {
         (*reinterpret_cast<void (**)(unsigned long long*, unsigned long long*, long long)>(*a1 + 0x20))(a1, a2, statusVal);

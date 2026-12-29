@@ -14,20 +14,20 @@ struct Struct_1414a8220_entry {
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_1414a8220_entry) == 0x18, "Struct_1414a8220_entry layout");
-// Struct_1414a8220_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1414a8220_table: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSTScatterTable (confidence: medium), field names from there)
 struct Struct_1414a8220_table {
     unsigned char _pad_0[0x4];
     int unk04;                          // 04  (cleared together with +08 by one 8-byte store)
     int unk08;                          // 08
-    int unk0C;                          // 0C
+    int capacity;                          // 0C
     unsigned char _pad_10[0x8];
-    void* unk18;                        // 18
-    Struct_1414a8220_entry* unk20;      // 20
+    void* sentinel;                        // 18
+    Struct_1414a8220_entry* allocPad;      // 20
 };
 static_assert(sizeof(Struct_1414a8220_table) == 0x28, "Struct_1414a8220_table layout");
 }
 extern "C" void sub_1414a8220(Struct_1414a8220_table* table /* src: GUESS (medium) */) {
-  Struct_1414a8220_entry* entry = table->unk20;  // src: GUESS (medium) first entry of the array
+  Struct_1414a8220_entry* entry = table->allocPad;  // src: GUESS (medium) first entry of the array
   if (entry) {
     int remaining = table->unk04;  // src: GUESS (medium) live slot count
     if (remaining) {
@@ -40,14 +40,14 @@ extern "C" void sub_1414a8220(Struct_1414a8220_table* table /* src: GUESS (mediu
         }
         ++entry;
       } while (remaining);
-      entry = table->unk20;
+      entry = table->allocPad;
     }
-    T(ScrapHeap_Deallocate(table->unk18, entry);)  // release array through the table allocator
+    T(ScrapHeap_Deallocate(table->sentinel, entry);)  // release array through the table allocator
     *(long long*)&table->unk04 = 0;
-    table->unk20 = 0;
-    table->unk0C = 0;
+    table->allocPad = 0;
+    table->capacity = 0;
   } else {
     *(long long*)&table->unk04 = 0;
-    table->unk0C = 0;
+    table->capacity = 0;
   }
 }

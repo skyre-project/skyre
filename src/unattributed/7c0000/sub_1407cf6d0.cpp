@@ -21,13 +21,13 @@ static_assert(sizeof(Struct_1407cf6d0_targetBone) == 0x18, "Struct_1407cf6d0_tar
 }
 
 namespace {
-// Struct_1407cf6d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1407cf6d0_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of TESObjectREFR, field names from there)
 struct Struct_1407cf6d0_self {
     unsigned char _pad_0[0x38];
     unsigned char unk38[0x28];          // 38  src: SHAPE (embedded object: address only)
-    char* unk60;                        // 60
+    char* parentCell;                        // 60
     unsigned char _pad_68[0x8];
-    unsigned char unk70[0x18];          // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x18];          // 70  src: SHAPE (embedded object: address only)
     unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1407cf6d0_self) == 0x90, "Struct_1407cf6d0_self layout");
@@ -158,7 +158,7 @@ extern "C" bool sub_1407cf6d0(Struct_1407cf6d0_self* self, void* const* boneName
 
                 void** boneBody = bone ? (void**)bone->GetBhkCollisionObject() : nullptr;
 
-                char* cell = self->unk60;
+                char* cell = self->parentCell;
                 bhkWorld* world = (bhkWorld*)(cell ? TESObjectCELL_GetbhkWorld(cell) : nullptr);
 
                 TESObjectREFR* targetActor = (TESObjectREFR*)((target[0x1a] == 0x3e) ? target : nullptr);
@@ -205,10 +205,10 @@ extern "C" bool sub_1407cf6d0(Struct_1407cf6d0_self* self, void* const* boneName
                             if (attach) {
                                 int constraintKind = flyAction->unk15C;
                                 unsigned* targetHandle = ((TESObjectREFR*)target)->GetHandle((unsigned*)&world);
-                                ExtraDataList_AddGroupConstraint(&self->unk70, 0, targetHandle, (long long)&bone->name, (long long)&targetBone->unk10, (unsigned*)&pivot, (unsigned*)&targetPivot, constraintKind, 0.0001f);
+                                ExtraDataList_AddGroupConstraint(&self->extraList, 0, targetHandle, (long long)&bone->name, (long long)&targetBone->unk10, (unsigned*)&pivot, (unsigned*)&targetPivot, constraintKind, 0.0001f);
                             } else {
                                 SpinLockGuard lock((char*)&self->unk88);
-                                ((BaseExtraList*)&self->unk70)->RemoveExtra(0xAE);
+                                ((BaseExtraList*)&self->extraList)->RemoveExtra(0xAE);
                             }
                             (*(void (**)(char*, uint32_t))(*(uintptr_t*)self + 0x50))((char*)self, 0x80000000u);
                         }

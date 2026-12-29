@@ -19,6 +19,7 @@ static_assert(sizeof(Struct_140ac8e10_a1_2) == 0xC8, "Struct_140ac8e10_a1_2 layo
 
 namespace {
 // Struct_140ac8e10_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkbRagdollDriver at the same offsets
 struct Struct_140ac8e10_a1 {
     unsigned char _pad_0[0x10];
     unsigned int unk10;  // 10
@@ -26,10 +27,10 @@ struct Struct_140ac8e10_a1 {
     unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
     unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
     unsigned char unk40[0x48];          // 40  src: SHAPE (embedded object: address only)
-    void* unk88;                        // 88
+    void* ragdoll;                        // 88
     unsigned char _pad_90[0x10];
-    void* unkA0;                        // A0
-    void* unkA8;                        // A8
+    void* ragdollPoseHiResLocal;                        // A0
+    void* lastPoseLocal;                        // A8
     unsigned int unkB0;                 // B0
     unsigned char _pad_B4[0x8];
     unsigned int unkBC;                 // BC
@@ -50,22 +51,22 @@ extern "C" void hkbRagdollDriver_discardRagdollPoseWS(char* self);  // 140aca2d0
 extern "C" void hkMemoryAllocator_SizedHeaderFree(char* heap, char* p);  // 140aa3a70
 
 extern "C" long long sub_140ac8e10(Struct_140ac8e10_a1* self) {
-    hkbRagdollDriver_setRagdoll((char*)self, (char*)self->unk88);
-    char* unkA8 = (char*)self->unkA8;
+    hkbRagdollDriver_setRagdoll((char*)self, (char*)self->ragdoll);
+    char* unkA8 = (char*)self->lastPoseLocal;
     if (unkA8) {
         unsigned unkB0 = self->unkB0;
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = Value->heap;
         obj->blockFree(unkA8, 0x30 * unkB0);
-        self->unkA8 = 0;
+        self->lastPoseLocal = 0;
         self->unkB0 = 0;
     }
     hkbRagdollDriver_discardRagdollPoseWS((char*)self);
-    char* unkA0 = (char*)self->unkA0;
+    char* unkA0 = (char*)self->ragdollPoseHiResLocal;
     if (unkA0) {
         hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator_SizedHeaderFree((char*)memoryRouter->heap, unkA0);
-        self->unkA0 = 0;
+        self->ragdollPoseHiResLocal = 0;
     }
     unsigned long long result = self->unk10;
     self->unkBC = 0;

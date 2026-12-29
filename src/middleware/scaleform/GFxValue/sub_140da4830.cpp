@@ -13,11 +13,11 @@ struct Struct_RegSlot_a2 {
 }
 
 namespace {
-// Struct_140da4830_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140da4830_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASObject, field names from there)
 struct Struct_140da4830_a1 {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x40];
     unsigned char unk68[0x20];          // 68  src: SHAPE (embedded object: address only)
     unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
@@ -103,10 +103,10 @@ extern "C" char* sub_140da4830(Struct_140da4830_a1* self, long long* stringConte
     unsigned long long* str;
 
     GASObject_ctor_10ff0((Obj*)self, (void**)stringContext);
-    self->unk00 = GASColorTransformObject_vftable;
-    self->unk20 = GASColorTransformObject_vftable_GASObjectInterface;
+    self->__vftable = GASColorTransformObject_vftable;
+    self->objectInterfaceVtable = GASColorTransformObject_vftable_GASObjectInterface;
     GRenderer_Cxform_ctor((char*)&self->unk68);
-    GASObject_Set_proto(&self->unk20, stringContext, prototype);
+    GASObject_Set_proto(&self->objectInterfaceVtable, stringContext, prototype);
 
     Struct_140da4830_sub* sub = (Struct_140da4830_sub*)&self->unk88;
     sub->unk18 = 0;
@@ -116,14 +116,14 @@ extern "C" char* sub_140da4830(Struct_140da4830_a1* self, long long* stringConte
     sub->unk20 = 0;
     sub->unk28 = 0;
     sub->unk38 = 0;
-    self->unk00 = GASPrototype_GASColorTransformObject_GASEnvironment_vftable;
-    self->unk20 = GASPrototype_GASColorTransformObject_vftable_20;
+    self->__vftable = GASPrototype_GASColorTransformObject_GASEnvironment_vftable;
+    self->objectInterfaceVtable = GASPrototype_GASColorTransformObject_vftable_20;
     sub->unk00 = GASPrototype_GASColorTransformObject_vftable_88;
     GASObject_SetConstMemberRaw((char*)sub, (char*)self, (long long**)stringContext, constructor);
 
     tag = 6;
-    self->unk00 = DAT_141a31458;
-    self->unk20 = DAT_141a314a0;
+    self->__vftable = DAT_141a31458;
+    self->objectInterfaceVtable = DAT_141a314a0;
     sub->unk00 = DAT_141a31548;
     GASPrototypeBase_InitFunctionMembers((unsigned long long)sub, (long long)self, stringContext, DAT_141a31240, (unsigned long long)&tag);
 

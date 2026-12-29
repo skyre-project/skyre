@@ -35,10 +35,10 @@ static_assert(sizeof(Struct_140d49150_unk24A8) == 0x18, "Struct_140d49150_unk24A
 }
 
 namespace {
-// Struct_140d49150_env: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d49150_env: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASEnvironment, field names from there)
 struct Struct_140d49150_env {
     unsigned char _pad_0[0xF0];
-    unsigned char unkF0[0x8];  // F0  src: SHAPE (embedded object: address only)
+    unsigned char StringContext_pContext[0x8];  // F0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d49150_env) == 0xF8, "Struct_140d49150_env layout");
 }
@@ -115,7 +115,7 @@ extern "C" bool sub_140d49150(GFxMovieRoot* a1, int a2, const char* a3, int a4, 
         return false;
 
     Struct_140d49150_env* env = (Struct_140d49150_env*)((char* (*)(void*))clip->vtbl->vf1C)(clip);
-    void* strMgr = ((Struct_140d49150_unkF0*)(*(uintptr_t*)&env->unkF0))->unk4F8;
+    void* strMgr = ((Struct_140d49150_unkF0*)(*(uintptr_t*)&env->StringContext_pContext))->unk4F8;
     GASStringNode* pathNode = GASStringManager_CreateStringNode_09c80(strMgr, a3);
     GASStringNode* pathStr = pathNode;
     ++pathNode->RefCount;

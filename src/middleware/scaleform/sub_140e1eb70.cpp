@@ -6,11 +6,12 @@
 
 namespace {
 // Struct_140e1eb70_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxFontResource at the same offsets
 struct Struct_140e1eb70_a1 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char HandlerArrayFlag;  // 40
     unsigned char _pad_41[0x7];
-    void* unk48;  // 48
+    void* pHandler;  // 48
 };
 static_assert(sizeof(Struct_140e1eb70_a1) == 0x50, "Struct_140e1eb70_a1 layout");
 }
@@ -29,8 +30,8 @@ struct PtrArr {
 
 // Removes a pointer from a pointer-array container held at a1+0x48 (or clears a1+0x48 when in single-slot mode).
 extern "C" void sub_140e1eb70(Struct_140e1eb70_a1* self, void* a2) {
-    if (self->unk40) {
-        PtrArr* unk48 = (PtrArr*)self->unk48;
+    if (self->HandlerArrayFlag) {
+        PtrArr* unk48 = (PtrArr*)self->pHandler;
         unsigned index = 0;
         if (unk48->size) {
             uint64_t curIndex = 0;
@@ -52,7 +53,7 @@ extern "C" void sub_140e1eb70(Struct_140e1eb70_a1* self, void* a2) {
                         crt_memmove(&unk48->data[curIndex], &unk48->data[curIndex + 1], 8 * (size - curIndex) - 8);
                         unk48->size = unk48->size - 1;
                     }
-                    object = (PtrArr*)self->unk48;
+                    object = (PtrArr*)self->pHandler;
                     if (object->size == 1)
                         break;
                 }
@@ -67,10 +68,10 @@ extern "C" void sub_140e1eb70(Struct_140e1eb70_a1* self, void* a2) {
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object->data);
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object);
             }
-            self->unk48 = v9;
-            self->unk40 = 0;
+            self->pHandler = v9;
+            self->HandlerArrayFlag = 0;
         }
-    } else if (self->unk48 == a2) {
-        self->unk48 = 0;
+    } else if (self->pHandler == a2) {
+        self->pHandler = 0;
     }
 }

@@ -12,10 +12,10 @@ static_assert(sizeof(Struct_140c40e50_a1_3) == 0x48, "Struct_140c40e50_a1_3 layo
 }
 
 namespace {
-// Struct_140c40e50_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140c40e50_a1_2: the part of an object this function uses; src: SHAPE (a view, the class is hkpEaseConstraintsAction, field names from there)
 struct Struct_140c40e50_a1_2 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
+    unsigned char originalConstraints[0x10];          // 48  src: SHAPE (embedded object: address only)
     long long unk58;                    // 58
 };
 static_assert(sizeof(Struct_140c40e50_a1_2) == 0x60, "Struct_140c40e50_a1_2 layout");
@@ -36,6 +36,6 @@ extern "C" void sub_140c40e50(Struct_140c40e50_a1_2* actionObj /* src: GUESS (lo
     (((Struct_140c40e50_a1_3*)actionObj)->unk40) = easeValue;
     (((Struct_140c40e50_a1_3*)actionObj)->unk44) = 0;
     if (easeValue == 0.0f) {
-        hkpEaseConstraintsAction_restoreLimits(actionObj->unk48, &actionObj->unk58);
+        hkpEaseConstraintsAction_restoreLimits(actionObj->originalConstraints, &actionObj->unk58);
     }
 }

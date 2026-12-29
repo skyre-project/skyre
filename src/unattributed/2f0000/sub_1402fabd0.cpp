@@ -11,13 +11,13 @@
 #include "mem_tag_handle_ref_spin_guard.h"
 
 namespace {
-// Struct_1402fabd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1402fabd0_self: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSTEventSource (confidence: medium), field names from there)
 struct Struct_1402fabd0_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk50;                // 50
+    unsigned char pendingRegisters[0x18];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char pendingUnregisters[0x18];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char notifying;                // 50
 };
 static_assert(sizeof(Struct_1402fabd0_self) == 0x51, "Struct_1402fabd0_self layout");
 }
@@ -49,12 +49,12 @@ static __forceinline u32 Find(PtrArr* a /* src: GUESS (high) */, void* const& v 
 }
 
 extern "C" int sub_1402fabd0(Struct_1402fabd0_self* self, Opaque_1402fabd0_event* event /* src: GUESS (high) */) {
-    SpinGuard guard((char*)&self->unk48);
-    u8 wasNotifying = self->unk50;  // src: GUESS (high) (saved and restored around dispatch)
-    self->unk50 = 1;
+    SpinGuard guard((char*)&self->lock);
+    u8 wasNotifying = self->notifying;  // src: GUESS (high) (saved and restored around dispatch)
+    self->notifying = 1;
     PtrArr* sinks = (PtrArr*)self;  // src: GUESS (medium) (sink list at +0)
-    PtrArr* adds = (PtrArr*)&self->unk18;  // src: GUESS (medium) (pending registers)
-    PtrArr* rems = (PtrArr*)&self->unk30;  // src: GUESS (medium) (pending unregisters)
+    PtrArr* adds = (PtrArr*)&self->pendingRegisters;  // src: GUESS (medium) (pending registers)
+    PtrArr* rems = (PtrArr*)&self->pendingUnregisters;  // src: GUESS (medium) (pending unregisters)
     if (!wasNotifying && adds->size) {
         if (u32 n = adds->size) {  // src: GUESS (medium) (pending register count)
             for (void **it = adds->data, **e = it + n; it != e; ++it)  // src: GUESS (medium) (iterator)
@@ -69,7 +69,7 @@ extern "C" int sub_1402fabd0(Struct_1402fabd0_self* self, Opaque_1402fabd0_event
                 stop = VF(*it, SlotOf(BSTEventSink, ProcessEvent), int(void*, void*, char*))(*it, event, (char*)self);
         }
     }
-    self->unk50 = wasNotifying;
+    self->notifying = wasNotifying;
     if (!wasNotifying && rems->size) {
         if (u32 n = rems->size) {  // src: GUESS (medium) (pending unregister count)
             for (void **it = rems->data, **e = it + n; it != e; ++it) {  // src: GUESS (medium) (iterator)

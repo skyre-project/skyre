@@ -53,6 +53,7 @@ static_assert(sizeof(Struct_14117da60_self_unk10) == 0x10, "Struct_14117da60_sel
 
 namespace {
 // Struct_14117da60_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GMemoryHeapPT at the same offsets
 struct Struct_14117da60_self {
     Struct_14117da60_unk00* unk00;       // 00
     Struct_14117da60_self_unk08* unk08;  // 08
@@ -62,7 +63,7 @@ struct Struct_14117da60_self {
     unsigned char _pad_24[0x54];
     Struct_14117da60_parent* unk78;  // 78
     unsigned char _pad_80[0x48];
-    void* unkC8;  // C8
+    void* pEngine;  // C8
 };
 static_assert(sizeof(Struct_14117da60_self) == 0xD0, "Struct_14117da60_self layout");
 }
@@ -87,7 +88,7 @@ extern "C" void sub_14117da60(Struct_14117da60_self* self) {
             self->unk08->unk10 = (char*)self->unk10;
             self->unk10->unk08 = (char*)self->unk08;
             Struct_14117da60_root2* root2 = (Struct_14117da60_root2*)Scaleform_HeapPT_GlobalRoot;
-            GHeapAllocEngine_FreeAll_93e00((char*)self->unkC8);
+            GHeapAllocEngine_FreeAll_93e00((char*)self->pEngine);
             (*(void (**)(char*, unsigned int))self->unk00)((char*)self, 0);
             GHeapBookkeeper_Free(&root2->unk230, (unsigned long long)self,
                                  self->unk18);

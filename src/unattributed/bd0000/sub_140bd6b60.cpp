@@ -6,10 +6,11 @@
 
 namespace {
 // Struct_140bd6b60_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BShkbAnimationGraph at the same offsets
 struct Struct_140bd6b60_self {
     unsigned char _pad_0[0x200];
-    void* unk200;                       // 200
-    void* unk208;                       // 208
+    void* projectDBData;                       // 200
+    void* behaviorGraph;                       // 208
 };
 static_assert(sizeof(Struct_140bd6b60_self) == 0x210, "Struct_140bd6b60_self layout");
 }
@@ -42,10 +43,10 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long k
 
 extern "C" char sub_140bd6b60(Struct_140bd6b60_self* self /* src: GUESS (medium) */, u64* key /* src: GUESS (medium) */, float value /* src: GUESS (medium) */) {
     // Resolve the lazy variable value set owned by this graph (GetLazyVariableValueSet).
-    BShkbGraphVariableValueTable* resolved = BShkbUtils_GetCurrentVariableSetFromGraph((char*)self->unk208);  // src: GUESS (medium)
+    BShkbGraphVariableValueTable* resolved = BShkbUtils_GetCurrentVariableSetFromGraph((char*)self->behaviorGraph);  // src: GUESS (medium)
     if (!resolved)
         return 0;
-    Struct_140bd6b60_table* table = (Struct_140bd6b60_table*)self->unk200;  // src: GUESS (medium)
+    Struct_140bd6b60_table* table = (Struct_140bd6b60_table*)self->projectDBData;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, *key);
     char* buckets = (char*)table->unk98;  // src: GUESS (medium)

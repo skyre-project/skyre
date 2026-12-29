@@ -32,10 +32,10 @@ static_assert(sizeof(Struct_1410ecd50_owner) == 0x80, "Struct_1410ecd50_owner la
 }
 
 namespace {
-// Struct_1410ecf30_clone: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1410ecf30_clone: the part of an object this function uses; src: SHAPE (a view, passed to methods of hkpConstraintChainInstance, field names from there)
 struct Struct_1410ecf30_clone {
     unsigned char _pad_0[0x80];
-    char* unk80;  // 80
+    char* action;  // 80
 };
 static_assert(sizeof(Struct_1410ecf30_clone) == 0x88, "Struct_1410ecf30_clone layout");
 }
@@ -419,7 +419,7 @@ __int64 bhkConstraintChain::BuildInstanceFromData(char* src /* src: GUESS (low) 
         } while (idx < *countPtr);
     }
 
-    Struct_1410ecf30_subObj* subObj = (Struct_1410ecf30_subObj*)clone->unk80;  // src: GUESS (medium)
+    Struct_1410ecf30_subObj* subObj = (Struct_1410ecf30_subObj*)clone->action;  // src: GUESS (medium)
     if (subObj)
         subObj->unk20 = hkpConstraintChainInstanceActionClass;
 

@@ -5,10 +5,11 @@
 
 namespace {
 // Struct_1404031c0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkArray at the same offsets
 struct Struct_1404031c0_p {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    void* data;                        // 00
+    int size;                          // 08
+    int capacityAndFlags;                          // 0C
 };
 static_assert(sizeof(Struct_1404031c0_p) == 0x10, "Struct_1404031c0_p layout");
 }
@@ -16,16 +17,16 @@ extern "C" char DAT_1420bce08[];
 extern "C" long long sub_1404031c0(Struct_1404031c0_p* p) {
     long long result;
     try {
-        p->unk08 = 0;
-        int n = p->unk0C;
+        p->size = 0;
+        int n = p->capacityAndFlags;
         if (n < 0) {
-            p->unk00 = 0;
-            p->unk0C = 0x80000000;
+            p->data = 0;
+            p->capacityAndFlags = 0x80000000;
             return result;
         }
-        result = ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, p->unk00, 8 * (n & 0x3fffffff));
-        p->unk00 = 0;
-        p->unk0C = 0x80000000;
+        result = ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, p->data, 8 * (n & 0x3fffffff));
+        p->data = 0;
+        p->capacityAndFlags = 0x80000000;
     } catch (...) {
         throw;
     }

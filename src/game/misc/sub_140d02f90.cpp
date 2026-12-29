@@ -3,16 +3,17 @@
 
 namespace {
 // Struct_140d02f90_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSTEventSource at the same offsets
 struct Struct_140d02f90_base {
-    void* unk00;  // 00
+    void* sinks;  // 00
     unsigned char _pad_8[0x8];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* pendingRegisters;  // 18
     unsigned char _pad_20[0x8];
     int unk28;  // 28
     unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
+    void* pendingUnregisters;  // 30
     unsigned char _pad_38[0x8];
     int unk40;  // 40
     unsigned char _pad_44[0x4];
@@ -26,21 +27,21 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void sub_140d02f90(Struct_140d02f90_base* self /* src: GUESS (low) */) {
     Struct_140d02f90_base* base = self;  // src: GUESS (medium) base pointer for the three slots at +0x00, +0x18, +0x30
     try {
-        if (base->unk30) {
-            BSTArrayHeapAllocator_Deallocate(&base->unk30);
+        if (base->pendingUnregisters) {
+            BSTArrayHeapAllocator_Deallocate(&base->pendingUnregisters);
             base->unk40 = 0;
         } else {
             BSTArrayBase_dtor_e0ca0(&base->unk40);
         }
-        BSTArrayHeapAllocator_dtor(&base->unk30);
-        if (base->unk18) {
-            BSTArrayHeapAllocator_Deallocate(&base->unk18);
+        BSTArrayHeapAllocator_dtor(&base->pendingUnregisters);
+        if (base->pendingRegisters) {
+            BSTArrayHeapAllocator_Deallocate(&base->pendingRegisters);
             base->unk28 = 0;
         } else {
             BSTArrayBase_dtor_e0ca0(&base->unk28);
         }
-        BSTArrayHeapAllocator_dtor(&base->unk18);
-        if (base->unk00) {
+        BSTArrayHeapAllocator_dtor(&base->pendingRegisters);
+        if (base->sinks) {
             BSTArrayHeapAllocator_Deallocate(base);
             base->unk10 = 0;
         } else {

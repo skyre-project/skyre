@@ -16,10 +16,10 @@ static_assert(sizeof(Struct_1410f4270_unk10) == 0x1B8, "Struct_1410f4270_unk10 l
 }
 
 namespace {
-// Struct_1410f4270_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1410f4270_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkgpConvexHull, field names from there)
 struct Struct_1410f4270_a1 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* data;  // 10
 };
 static_assert(sizeof(Struct_1410f4270_a1) == 0x18, "Struct_1410f4270_a1 layout");
 }
@@ -47,7 +47,7 @@ extern "C" char DAT_141a97700[];
 extern "C" void* DAT_14325a898;
 
 extern "C" float sub_1410f4270(Struct_1410f4270_a1* self) {
-    Struct_1410f4270_v1* unk10 = (Struct_1410f4270_v1*)self->unk10;
+    Struct_1410f4270_v1* unk10 = (Struct_1410f4270_v1*)self->data;
     if (unk10->unk1C4)
         return unk10->unk1B4;
     void* errorStream[4];
@@ -60,5 +60,5 @@ extern "C" float sub_1410f4270(Struct_1410f4270_a1* self) {
     if (r)
         __debugbreak();
     hkOstream_dtor_aeed0(errorStream);
-    return ((Struct_1410f4270_unk10*)self->unk10)->unk1B4;
+    return ((Struct_1410f4270_unk10*)self->data)->unk1B4;
 }

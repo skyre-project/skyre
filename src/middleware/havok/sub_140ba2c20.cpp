@@ -19,17 +19,17 @@ static_assert(sizeof(Struct_140ba2c20_unk00) == 0x10, "Struct_140ba2c20_unk00 la
 }
 
 namespace {
-// Struct_140ba2c20_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140ba2c20_a1: the part of an object this function uses; src: SHAPE (a view, the class is hkpDashpotAction, field names from there)
 struct Struct_140ba2c20_a1 {
     unsigned char _pad_0[0x20];
     void* unk20;  // 20
     unsigned char _pad_28[0x18];
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
+    unsigned char point[0x10];          // 40  src: SHAPE (embedded object: address only)
     unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
+    unsigned int strength;                 // 60
+    unsigned int damping;                 // 64
     unsigned char _pad_68[0x8];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char impulse[0x8];  // 70  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140ba2c20_a1) == 0x78, "Struct_140ba2c20_a1 layout");
 }
@@ -87,10 +87,10 @@ extern "C" hkpAction* /* src: LE_MAP */ sub_140ba2c20(Struct_140ba2c20_a1* a1, S
     Struct_140ba2c20_v6* v6 = (Struct_140ba2c20_v6*)obj->blockAlloc(0x80);
     v6->unk08 = 0x80;
     Struct_140ba2c20_res* res = (Struct_140ba2c20_res*)hkpDashpotAction_ctor(v6, a2->unk00->unk00, a2->unk00->unk08, a1->unk20);
-    (*(__m128*)&res->unk40) = *(__m128*)a1->unk40;
+    (*(__m128*)&res->unk40) = *(__m128*)a1->point;
     (*(__m128*)&res->unk50) = *(__m128*)a1->unk50;
-    res->unk60 = a1->unk60;
-    res->unk64 = a1->unk64;
-    *(__m128*)&res->unk70 = *(__m128*)a1->unk70;
+    res->unk60 = a1->strength;
+    res->unk64 = a1->damping;
+    *(__m128*)&res->unk70 = *(__m128*)a1->impulse;
     return (hkpAction*)res;
 }

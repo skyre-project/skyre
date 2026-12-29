@@ -4,14 +4,15 @@
 
 namespace {
 // Struct_140e07480_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxDrawingContext at the same offsets
 struct Struct_140e07480_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    int unk18;                          // 18
-    int unk1C;                          // 1C
+    void* Shapes;                        // 10
+    int PathPacker_Fill0;                          // 18
+    int PathPacker_Fill1;                          // 1C
     unsigned char _pad_20[0x40];
     unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
-    int unk68;                          // 68
+    int FillStyle_RawColor;                          // 68
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_140e07480_a1) == 0x70, "Struct_140e07480_a1 layout");
@@ -31,10 +32,10 @@ extern "C" unsigned int GFxDrawingContext_AddFillStyle(void*, void*);  // 140e06
 
 extern "C" long long sub_140e07480(Struct_140e07480_a1* self) {
     GFxFillStyle_SetFillType(&self->unk60, 0);
-    void* unk10 = self->unk10;
-    self->unk68 = 0;
-    self->unk18 = GFxDrawingContext_AddFillStyle(unk10, &self->unk60);
-    Struct_140e07480_v3* fillStyles = (Struct_140e07480_v3*)self->unk10;
-    self->unk1C = 0;
+    void* unk10 = self->Shapes;
+    self->FillStyle_RawColor = 0;
+    self->PathPacker_Fill0 = GFxDrawingContext_AddFillStyle(unk10, &self->unk60);
+    Struct_140e07480_v3* fillStyles = (Struct_140e07480_v3*)self->Shapes;
+    self->PathPacker_Fill1 = 0;
     return fillStyles->unk90 * 0x38 + fillStyles->unk88 - 0x38;
 }

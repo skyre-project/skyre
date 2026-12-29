@@ -5,11 +5,11 @@
 #include "types/GFxCharacterHandle.h"
 
 namespace {
-// Struct_140d55bb0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d55bb0_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASFnCall, field names from there)
 struct Struct_140d55bb0_a1 {
     unsigned char _pad_0[0x30];
-    long long unk30;                    // 30
-    int unk38;                          // 38
+    long long Env;                    // 30
+    int NArgs;                          // 38
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140d55bb0_a1) == 0x40, "Struct_140d55bb0_a1 layout");
@@ -57,7 +57,7 @@ extern "C" void sub_140d55bb0(Struct_140d55bb0_a1* object /* src: GUESS (low) */
     GFxSprite* sprite = GFx_SpriteGetTarget((char*)object);
     if (!sprite)
         return;
-    if (object->unk38 < 1) {
+    if (object->NArgs < 1) {
         Struct_140d55bb0_v4* characterHandle = (Struct_140d55bb0_v4*)sprite->pNameHandle;
         if (!characterHandle)
             characterHandle = (Struct_140d55bb0_v4*)GFxASCharacter_CreateCharacterHandle((long long*)sprite);
@@ -67,7 +67,7 @@ extern "C" void sub_140d55bb0(Struct_140d55bb0_a1* object /* src: GUESS (low) */
         return;
     }
     char* v5 = GASFnCall_Arg((char*)object, 0);
-    long long unk30 = object->unk30;
+    long long unk30 = object->Env;
     unsigned int frameNumber = 0xFFFFFFFFu;
     if (*v5 == 5) {
         long long labelText;

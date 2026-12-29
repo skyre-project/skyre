@@ -7,24 +7,24 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140ba3030_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140ba3030_self: the part of an object this function uses; src: SHAPE (a view, the class is hkpReorientAction, field names from there)
 struct Struct_140ba3030_self {
     unsigned char _pad_0[0x30];
     char* unk30;  // 30
     unsigned char _pad_38[0x8];
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    float unk60;                        // 60
-    float unk64;                        // 64
+    unsigned char rotationAxis[0x10];          // 40  src: SHAPE (embedded object: address only)
+    unsigned char upAxis[0x10];          // 50  src: SHAPE (embedded object: address only)
+    float strength;                        // 60
+    float damping;                        // 64
 };
 static_assert(sizeof(Struct_140ba3030_self) == 0x68, "Struct_140ba3030_self layout");
 }
 
 namespace {
-// Struct_140ba3030_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140ba3030_body: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkpEntity, field names from there)
 struct Struct_140ba3030_body {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x90];         // 150  src: SHAPE (embedded object: address only)
+    unsigned char motion[0x90];         // 150  src: SHAPE (embedded object: address only)
     unsigned char unk1E0[0x60];         // 1E0  src: SHAPE (embedded object: address only)
     unsigned char unk240[0x8];          // 240  src: SHAPE (embedded object: address only)
 };
@@ -72,10 +72,10 @@ extern "C" void sub_140ba3030(Struct_140ba3030_self* self, hkStepInfo* stepInfo)
     __m128 out;  // rsp+0x30
 
     Struct_140ba3030_body* body = (Struct_140ba3030_body*)self->unk30;
-    __m128 up = *(__m128*)self->unk50;
+    __m128 up = *(__m128*)self->upAxis;
     __m128 q = *(__m128*)&body->unk1E0;
     __m128 upWs = Rotate(q, up);
-    __m128 axis = Rotate(q, *(__m128*)self->unk40);
+    __m128 axis = Rotate(q, *(__m128*)self->rotationAxis);
     axisStore = axis;
 
     __m128 along = Dot3(_mm_mul_ps(up, axis));
@@ -109,10 +109,10 @@ extern "C" void sub_140ba3030(Struct_140ba3030_self* self, hkStepInfo* stepInfo)
     if (((sa ^ sc) & 1) != 0) angle = _mm_xor_ps(angle, kMask_AllS_copy3);
 
     float dt = stepInfo->invDeltaTime;
-    float a = (_mm_cvtss_f32(angle) * self->unk60) * dt;
-    float dmp = dt * self->unk64;
+    float a = (_mm_cvtss_f32(angle) * self->strength) * dt;
+    float dmp = dt * self->damping;
     out = _mm_sub_ps(_mm_mul_ps(_mm_set1_ps(a), axis), _mm_mul_ps(_mm_set1_ps(dmp), *(__m128*)&body->unk240));
     hkpEntity_Activate(body);
-    char* motion = (char*)&body->unk150;
+    char* motion = (char*)&body->motion;
     (*(void (**)(char*, __m128*))(*(char**)motion + 0xa8))(motion, &out);
 }

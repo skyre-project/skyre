@@ -30,15 +30,16 @@ struct Struct_141371690_self {
 static_assert(offsetof(Struct_141371690_self, pending) == 0x23028, "pending");
 
 // the HTTP answer; src: SHAPE (unk<offset>)
+// field names: those of HttpResponse at the same offsets
 struct Struct_141371690_response {
     unsigned char _pad_0[0xC];
-    int unkC;                           // 0C
-    int unk10;                          // 10
+    int status;                           // 0C
+    int code;                          // 10
     unsigned char _pad_14[0x1E1C];
-    void* unk1E30;  // 1E30
+    void* context;  // 1E30
 };
 static_assert(sizeof(Struct_141371690_response) == 0x1E38, "Struct_141371690_response layout");
-static_assert(offsetof(Struct_141371690_response, unk1E30) == 0x1E30, "unk1E30");
+static_assert(offsetof(Struct_141371690_response, context) == 0x1E30, "unk1E30");
 
 // the returned pair: the finished request and its completion function; src: SHAPE
 struct Struct_141371690_result {
@@ -103,7 +104,7 @@ extern "C" Struct_141371690_result* sub_141371690(Struct_141371690_self* self /*
                                                   Struct_141371690_result* result /* src: GUESS (high) */,
                                                   Struct_141371690_response* response /* src: GUESS (high) */) {
     ParseStringLiteral(self, response);
-    long long status = bnet_Mods_MapError(response->unkC, response->unk10, response->unk1E30);
+    long long status = bnet_Mods_MapError(response->status, response->code, response->context);
 
     if (bnet_HttpResponse_HasError(response)) {
         ((ReplyFn)self->vtbl[0x20 / 8])(self, result, status);

@@ -7,8 +7,9 @@
 
 namespace {
 // Struct_140dd9ac0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxButtonAction at the same offsets
 struct Struct_140dd9ac0_a1 {
-    int unk00;  // 00
+    int Conditions;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
     unsigned long long unk10;           // 10
@@ -48,7 +49,7 @@ extern "C" void sub_140dd9ac0(Struct_140dd9ac0_a1* self, Struct_140d271d0* objec
             object->unk4C = unk4C + 2;
             unk00 = lowByte | highByte;
         }
-        self->unk00 = unk00;
+        self->Conditions = unk00;
         GFxLogBase_LogParse_634c0((char*)object, str_actionConditions);
         GFxLogBase_LogParseAction_2b8f0((char*)object, str_actionsInButton);
         GASActionBufferData* actionBufferData = GASActionBufferData_CreateNew();

@@ -23,24 +23,25 @@ static_assert(sizeof(Struct_1403b6080_entries) == 0x18, "Struct_1403b6080_entrie
 
 namespace {
 // Struct_1403b6080_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSTHashMap at the same offsets
 struct Struct_1403b6080_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int capacity;  // 04
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int good;  // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20
 };
 static_assert(sizeof(Struct_1403b6080_self) == 0x28, "Struct_1403b6080_self layout");
 }
 extern "C" void EmptyFunction_b6410(void*, void*);  // 1403b6410
 extern "C" void sub_1403b6080(Struct_1403b6080_self* self) {
-    Struct_1403b6080_entries* entries = (Struct_1403b6080_entries*)self->unk20;  // src: GUESS (medium) array base, 0x18-byte records
+    Struct_1403b6080_entries* entries = (Struct_1403b6080_entries*)self->entries;  // src: GUESS (medium) array base, 0x18-byte records
     if (entries == 0) {
-        *(long long*)&self->unk04 = 0;
-        self->unk0C = 0;
+        *(long long*)&self->capacity = 0;
+        self->good = 0;
     } else {
-        int remaining = self->unk04;  // src: GUESS (medium) entry count
+        int remaining = self->capacity;  // src: GUESS (medium) entry count
         if (remaining != 0) {
             do {
                 remaining = remaining - 1;
@@ -51,11 +52,11 @@ extern "C" void sub_1403b6080(Struct_1403b6080_self* self) {
                 }
                 ++entries;
             } while (remaining != 0);
-            entries = (Struct_1403b6080_entries*)self->unk20;
+            entries = (Struct_1403b6080_entries*)self->entries;
         }
         MMFree21(entries);
-        *(long long*)&self->unk04 = 0;
-        self->unk20 = 0;
-        self->unk0C = 0;
+        *(long long*)&self->capacity = 0;
+        self->entries = 0;
+        self->good = 0;
     }
 }

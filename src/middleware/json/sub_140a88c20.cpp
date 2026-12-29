@@ -14,10 +14,10 @@ static_assert(sizeof(Struct_140a88c20_v4) == 0x20, "Struct_140a88c20_v4 layout")
 }
 
 namespace {
-// Struct_140a88c20_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140a88c20_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is Reader, field names from there)
 struct Struct_140a88c20_a1 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
+    unsigned char document[0x10];          // 50  src: SHAPE (embedded object: address only)
     unsigned long long unk60;           // 60
 };
 static_assert(sizeof(Struct_140a88c20_a1) == 0x68, "Struct_140a88c20_a1 layout");
@@ -37,12 +37,12 @@ extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, 
 extern "C" long long Json_Reader_parse_88ca0(void* self, const char* first, const char* last, long long a3, bool a4);  // 140a88ca0
 
 extern "C" long long sub_140a88c20(Struct_140a88c20_a1* self /* src: GUESS (medium) */, Struct_140a88c20_a2* object /* src: GUESS (low) */, long long a3, bool a4) {
-    Struct_140a88c20_v4* unk50 = (Struct_140a88c20_v4*)&self->unk50;
+    Struct_140a88c20_v4* unk50 = (Struct_140a88c20_v4*)&self->document;
     if ((char*)object != (char*)unk50) {
         const void* unk00 = object;
         if (object->unk18 >= 0x10)
             unk00 = (const void*)object->unk00;
-        std_string_assign_0d1b0((long long*)&self->unk50, unk00, object->unk10);
+        std_string_assign_0d1b0((long long*)&self->document, unk00, object->unk10);
     }
     char* p = (char*)unk50;
     if (unk50->unk18 >= 0x10)

@@ -881,10 +881,10 @@ static_assert(sizeof(Struct_140740690_arr590) == 0x14, "Struct_140740690_arr590 
 // Opaque_140740690_v13: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140740690_v13;
 namespace {
-// Struct_140740690_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140740690_v22: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of TeleportPath, field names from there)
 struct Struct_140740690_v22 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* teleportRefs;  // 18
     unsigned char _pad_20[0x8];
     unsigned int unk28;  // 28
     unsigned char _pad_2C[0x4];

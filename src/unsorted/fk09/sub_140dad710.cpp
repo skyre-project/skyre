@@ -29,12 +29,13 @@ static_assert(sizeof(Struct_140dad710_env) == 0xF8, "Struct_140dad710_env layout
 
 namespace {
 // Struct_140dad710_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASFnCall at the same offsets
 struct Struct_140dad710_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* ThisPtr;  // 10
     unsigned char _pad_18[0x18];
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* Env;                        // 30
+    int NArgs;                          // 38
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140dad710_a1) == 0x40, "Struct_140dad710_a1 layout");
@@ -65,17 +66,17 @@ extern "C" void sub_140dad710(Struct_140dad710_a1* call /* src: GUESS (medium) *
         return;
     }
 
-    char* p = (char*)call->unk10;
+    char* p = (char*)call->ThisPtr;
     GVClass_141a327d8* obj = p ? (GVClass_141a327d8*)(p - 0x20) : nullptr;  // src: GUESS (confidence: low) (read off the code: obj -> GVClass_141a327d8)
 
-    if (call->unk38 > 0) {
+    if (call->NArgs > 0) {
         Val lengthInput;
         double pt[2];
 
         char* arg = GASFnCall_Arg(call, 0);
         GASValue_ctor_0b700(&lengthInput, arg);
-        GASPointObject_GetProperties_af2a0(obj, (GASEnvironment*)call->unk30, pt);
-        double targetLen = GASValue_ToNumber(&lengthInput, (GASEnvironment*)call->unk30);
+        GASPointObject_GetProperties_af2a0(obj, (GASEnvironment*)call->Env, pt);
+        double targetLen = GASValue_ToNumber(&lengthInput, (GASEnvironment*)call->Env);
 
         double y = pt[1];
         double x = pt[0];
@@ -84,10 +85,10 @@ extern "C" void sub_140dad710(Struct_140dad710_a1* call /* src: GUESS (medium) *
 
         pt[0] = x * scale;
         pt[1] = y * scale;
-        GASPointObject_SetProperties_af960(obj, call->unk30, pt);
+        GASPointObject_SetProperties_af960(obj, call->Env, pt);
         GASValue_dtor(&lengthInput);
     } else {
-        Struct_140dad710_env* env = (Struct_140dad710_env*)call->unk30;
+        Struct_140dad710_env* env = (Struct_140dad710_env*)call->Env;
         char* base = (char*)&obj->unk20;
         char flags;
 

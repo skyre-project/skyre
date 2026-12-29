@@ -15,9 +15,9 @@ static_assert(sizeof(Struct_1412f52b0_v4) == 0x18, "Struct_1412f52b0_v4 layout")
 }
 
 namespace {
-// Struct_1412f52b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1412f52b0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is CallbackImpl, field names from there)
 struct Struct_1412f52b0_a1 {
-    void* unk00;                        // 00
+    void* __vftable;                        // 00
     unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
     long long unk78;                    // 78
     long long unk80;                    // 80
@@ -54,7 +54,7 @@ struct Holder {
 }
 
 extern "C" __int64 sub_1412f52b0(Struct_1412f52b0_a1* self /* src: GUESS (medium) */, __int64* a2) {
-    self->unk00 = bnet_detail_CallbackImpl_1_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
+    self->__vftable = bnet_detail_CallbackImpl_1_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     Struct_1412f52b0_v4* unk08 = (Struct_1412f52b0_v4*)&self->unk08;
     __int64* movedPair;
     unsigned char cleanupFlags;
@@ -99,6 +99,6 @@ extern "C" __int64 sub_1412f52b0(Struct_1412f52b0_a1* self /* src: GUESS (medium
     self->unk6D0 = 0;
     self->unk78 = a2[0xF];
     self->unk6C8 = a2[0xD9];
-    self->unk00 = bnet_Callback_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
+    self->__vftable = bnet_Callback_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     return (__int64)self;
 }

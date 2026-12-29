@@ -18,10 +18,10 @@ static_assert(sizeof(Struct_140946e00_self_2) == 0x50, "Struct_140946e00_self_2 
 }
 
 namespace {
-// Struct_140946e00_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140946e00_self: the part of an object this function uses; src: SHAPE (a view, the class is taken to be BSTEventSource (confidence: medium), field names from there)
 struct Struct_140946e00_self {
     unsigned char _pad_0[0x50];
-    char unk50;  // 50
+    char notifying;  // 50
 };
 static_assert(sizeof(Struct_140946e00_self) == 0x51, "Struct_140946e00_self layout");
 }
@@ -80,7 +80,7 @@ __forceinline void EraseOne(Arr* list /* src: GUESS (medium) */, unsigned idx /*
 extern "C" void sub_140946e00(Struct_140946e00_self* self /* src: GUESS (high) object the list lives in */, void* item /* src: GUESS (medium) listener being removed */) {
     if (!item) return;
     LockGuard lockGuard((char*)((Struct_140946e00_self_2*)self)->unk48);  // src: GUESS (medium)
-    if (self->unk50) {
+    if (self->notifying) {
         // Iterating: defer the removal by queueing it on the pending-remove list.
         Arr* pendingRemove = (Arr*)((Struct_140946e00_self_2*)self)->unk30;  // src: GUESS (medium)
         if (Find(pendingRemove, item) == 0xFFFFFFFFu) BSTArray_push_back_465a0(pendingRemove, &item);

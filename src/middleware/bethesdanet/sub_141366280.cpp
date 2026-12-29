@@ -32,16 +32,17 @@ static_assert(offsetof(Struct_141366280_holder, unk4c8) == 0x4C8, "holder layout
 static_assert(sizeof(Struct_141366280_holder) == 0x4D0, "holder layout");
 
 // Struct_141366280_response: the HTTP answer; src: SHAPE (unk<offset>)
+// field names: those of HttpResponse at the same offsets
 struct Struct_141366280_response {
     unsigned char _pad_0[0xC];
-    int unkC;                           // 0C  status
-    int unk10;                          // 10  code
+    int status;                           // 0C  status
+    int code;                          // 10  code
     unsigned char _pad_14[0x1E1C];
-    void* unk1e30;  // 1E30
+    void* context;  // 1E30
 };
-static_assert(offsetof(Struct_141366280_response, unkC) == 0xC, "response layout");
-static_assert(offsetof(Struct_141366280_response, unk10) == 0x10, "response layout");
-static_assert(offsetof(Struct_141366280_response, unk1e30) == 0x1E30, "response layout");
+static_assert(offsetof(Struct_141366280_response, status) == 0xC, "response layout");
+static_assert(offsetof(Struct_141366280_response, code) == 0x10, "response layout");
+static_assert(offsetof(Struct_141366280_response, context) == 0x1E30, "response layout");
 static_assert(sizeof(Struct_141366280_response) == 0x1E38, "response layout");
 
 // Struct_141366280_content: the parsed content object (0xAB58 bytes); src: SHAPE (unk<offset>)
@@ -128,7 +129,7 @@ extern "C" Struct_141366280_result* sub_141366280(Struct_141366280_request* self
                                                   Struct_141366280_response* response /* src: GUESS (high) */) {
     const void* platformResponse = out;
     bnet_Mods_ContentRequest_StoreErrorMessage(self, response);
-    long long status = bnet_Mods_MapError(response->unkC, response->unk10, response->unk1e30);
+    long long status = bnet_Mods_MapError(response->status, response->code, response->context);
     if (bnet_HttpResponse_HasError(response)) {
         Finish(self, out, status);
         return out;

@@ -49,11 +49,11 @@ static_assert(__builtin_offsetof(Lexer, flags) == 0x50, "Lexer layout");
 
 }
 namespace {
-// Struct_140cc7e20_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140cc7e20_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkXmlLexAnalyzer, field names from there)
 struct Struct_140cc7e20_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x40];          // 10  src: SHAPE (embedded object: address only)
-    unsigned int unk50;                 // 50
+    unsigned char buffer[0x40];          // 10  src: SHAPE (embedded object: address only)
+    unsigned int state;                 // 50
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140cc7e20_a1) == 0x58, "Struct_140cc7e20_a1 layout");
@@ -155,7 +155,7 @@ unsigned int hkXmlLexAnalyzer::_matchInBrackets() {
 unsigned int hkXmlLexAnalyzer::_matchOutsideBrackets() {
     SKD_FN(140cc7e20);
     Struct_140cc7e20_a1* a1 = (Struct_140cc7e20_a1*)this;
-    char* s = (char*)&a1->unk10;
+    char* s = (char*)&a1->buffer;
     uint8_t c = GetChar_140cc7e20(s);
     switch (c) {
     case 0:
@@ -168,13 +168,13 @@ unsigned int hkXmlLexAnalyzer::_matchOutsideBrackets() {
     case '<':
         if (PeekChar(s) == '?') {
             GetChar_140cc7e20(s);
-            a1->unk50 |= 3;
+            a1->state |= 3;
             return 1;
         } else {
             char res;
             if (*hkParserBuffer_matchAndConsume(s, &res, "!--"))
                 return hkXmlLexAnalyzer_lexComment(a1);
-            a1->unk50 |= 1;
+            a1->state |= 1;
             return 0;
         }
     default:

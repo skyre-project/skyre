@@ -6,8 +6,9 @@
 
 namespace {
 // Struct_140aad370_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkStringBuf at the same offsets
 struct Struct_140aad370_self {
-    void* unk00;                        // 00
+    void* string;                        // 00
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
     char unk10;                         // 10
@@ -21,7 +22,7 @@ extern "C" void hkString_memCpy(void*, const char*, int);  // 140aa5f70
 extern "C" char desc_1420bce00[];
 extern "C" void* sub_140aad370(Struct_140aad370_self* self, const char* src) {
     self->unk08 = 0;
-    self->unk00 = &self->unk10;
+    self->string = &self->unk10;
     self->unk0C = 0x80000080;
     if (src != 0) {
         int n = hkString_strLen(src);
@@ -35,7 +36,7 @@ extern "C" void* sub_140aad370(Struct_140aad370_self* self, const char* src) {
         }
         self->unk08 = need;
         F_(char, F_(char*, self, 0), (long long)n) = 0;
-        hkString_memCpy(self->unk00, src, n);
+        hkString_memCpy(self->string, src, n);
         return self;
     }
     self->unk08 = 1;

@@ -40,14 +40,15 @@ static_assert(sizeof(Struct_140d874f0_v9) == 0x14, "Struct_140d874f0_v9 layout")
 
 namespace {
 // Struct_140d874f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASLoadVarsProto at the same offsets
 struct Struct_140d874f0_a1 {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* __vftable_GASObjectInterface;  // 20
     unsigned char _pad_28[0x40];
-    unsigned long long unk68;           // 68
-    unsigned long long unk70;           // 70
-    void* unk78;                        // 78
+    unsigned long long BytesLoadedCurrent;           // 68
+    unsigned long long BytesLoadedTotal;           // 70
+    void* __vftable_GASPrototypeBase;                        // 78
     unsigned long long unk80;           // 80
     unsigned long long unk88;           // 88
     unsigned char unk90;                // 90
@@ -56,7 +57,7 @@ struct Struct_140d874f0_a1 {
     unsigned long long unkA0;           // A0
     unsigned char unkA8;                // A8
     unsigned char _pad_A9[0x7];
-    unsigned long long unkB0;  // B0
+    unsigned long long pInterfaces;  // B0
 };
 static_assert(sizeof(Struct_140d874f0_a1) == 0xB8, "Struct_140d874f0_a1 layout");
 }
@@ -88,32 +89,32 @@ extern "C" char* sub_140d874f0(Struct_140d874f0_a1* self, long long* stringConte
     long long methodValue;
     Struct_140d874f0_v9* v9;
     GASObject_ctor_10ff0((Obj*)self, (void**)stringContext);
-    self->unk00 = GASLoadVarsObject_vftable;
-    self->unk20 = GASLoadVarsObject_vftable_GASObjectInterface;
-    GASObject_Set_proto(&self->unk20, stringContext, pprototype);
-    self->unk68 = 0xBFF0000000000000ULL;
-    self->unk70 = 0xBFF0000000000000ULL;
+    self->__vftable = GASLoadVarsObject_vftable;
+    self->__vftable_GASObjectInterface = GASLoadVarsObject_vftable_GASObjectInterface;
+    GASObject_Set_proto(&self->__vftable_GASObjectInterface, stringContext, pprototype);
+    self->BytesLoadedCurrent = 0xBFF0000000000000ULL;
+    self->BytesLoadedTotal = 0xBFF0000000000000ULL;
     self->unk90 = 0;
     self->unk80 = 0;
     self->unk88 = 0;
     self->unkA8 = 0;
     self->unk98 = 0;
     self->unkA0 = 0;
-    self->unkB0 = 0;
-    self->unk00 = GASPrototype_GASLoadVarsObject_GASEnvironment_vftable;
-    self->unk20 = GASPrototype_GASLoadVarsObject_GASEnvironment_vftable_20;
-    self->unk78 = GASPrototype_GASLoadVarsObject_GASEnvironment_vftable_78;
-    GASObject_SetConstMemberRaw((char*)&self->unk78, (char*)self, (long long**)stringContext, constructor);
+    self->pInterfaces = 0;
+    self->__vftable = GASPrototype_GASLoadVarsObject_GASEnvironment_vftable;
+    self->__vftable_GASObjectInterface = GASPrototype_GASLoadVarsObject_GASEnvironment_vftable_20;
+    self->__vftable_GASPrototypeBase = GASPrototype_GASLoadVarsObject_GASEnvironment_vftable_78;
+    GASObject_SetConstMemberRaw((char*)&self->__vftable_GASPrototypeBase, (char*)self, (long long**)stringContext, constructor);
     flags = 1;
-    self->unk00 = DAT_141a2ead8;
-    self->unk20 = DAT_141a2eb20;
-    self->unk78 = DAT_141a2ebc8;
-    GASPrototypeBase_InitFunctionMembers((unsigned long long)&self->unk78, (long long)self, stringContext, (long long*)DAT_141a2e860, (unsigned long long)&flags);
+    self->__vftable = DAT_141a2ead8;
+    self->__vftable_GASObjectInterface = DAT_141a2eb20;
+    self->__vftable_GASPrototypeBase = DAT_141a2ebc8;
+    GASPrototypeBase_InitFunctionMembers((unsigned long long)&self->__vftable_GASPrototypeBase, (long long)self, stringContext, (long long*)DAT_141a2e860, (unsigned long long)&flags);
     flags = 1;
     methodValue = GASValue_ctor_0bc20(buffer, stringContext, (void*)LoadVars_Load);
     constStringNode = (Struct_140d874f0_v14*)GASStringManager_CreateConstStringNode(((Struct_140d874f0_stringContext*)(*stringContext))->unk4F8, str_onData, 6, 0);
     ++constStringNode->unk10;
-    (*(void (**)(void*, long long*, long long*, long long, char*))((Struct_140d874f0_unk20*)self->unk20)->unk50)(&self->unk20, stringContext, (long long*)&constStringNode, methodValue, &flags);
+    (*(void (**)(void*, long long*, long long*, long long, char*))((Struct_140d874f0_unk20*)self->__vftable_GASObjectInterface)->unk50)(&self->__vftable_GASObjectInterface, stringContext, (long long*)&constStringNode, methodValue, &flags);
     v9 = (Struct_140d874f0_v9*)constStringNode;
     if (--v9->unk10 == 0)
         GASStringNode_ReleaseNode((Obj*)v9);

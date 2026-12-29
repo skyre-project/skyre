@@ -55,12 +55,12 @@ struct BSOcclusionPlane;
 struct NiCamera;
 struct NiPoint3;
 namespace {
-// Struct_141514e70_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141514e70_entry: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSOcclusionPlane, field names from there)
 struct Struct_141514e70_entry {
     unsigned char _pad_0[0x40];
     int unk40;  // 40
     unsigned char _pad_44[0xC];
-    unsigned char unk50[0x4];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char cachedPlanes[0x4];           // 50  src: SHAPE (embedded object: address only)
     unsigned char unk54[0x70];          // 54  src: SHAPE (embedded object: address only)
     unsigned char unkC4[0x4];           // C4  src: SHAPE (embedded object: address only)
 };
@@ -201,7 +201,7 @@ bool BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(void* eye__p, NiCu
             }
             if (active) {
                 BSOcclusionPlane_UpdateFrustumPlanes((BSOcclusionPlane*)entry, (void*)eye);
-                if (bound->CompletelyWithinFrustum(&entry->unk50))
+                if (bound->CompletelyWithinFrustum(&entry->cachedPlanes))
                     visible = false;
             }
         } else {

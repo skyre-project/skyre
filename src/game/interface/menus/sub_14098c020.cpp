@@ -16,6 +16,7 @@ struct Opaque_14098c020_ctx;
 
 namespace {
 // Struct_14098c020_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of MenuLight at the same offsets
 struct Struct_14098c020_record {
     unsigned long long unk00;           // 00
     unsigned int unk08;                 // 08
@@ -26,8 +27,8 @@ struct Struct_14098c020_record {
     float unk1C;                        // 1C
     char unk20;                         // 20
     unsigned char _pad_21[0x7];
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* light;                        // 28
+    void* next;                        // 30
 };
 static_assert(sizeof(Struct_14098c020_record) == 0x38, "Struct_14098c020_record layout");
 }
@@ -103,7 +104,7 @@ extern "C" long long sub_14098c020(Struct_14098c020_record* record /* src: GUESS
                                    NiNode* owner /* src: GUESS (low) stored in params.h */) {
     TagScope guard;
 
-    Struct_14098c020_record* child = (Struct_14098c020_record*)record->unk30;  // src: GUESS (high) child record at +0x30 [retyped child -> Struct_14098c020_record: GUESS (confidence: low), read off the code]
+    Struct_14098c020_record* child = (Struct_14098c020_record*)record->next;  // src: GUESS (high) child record at +0x30 [retyped child -> Struct_14098c020_record: GUESS (confidence: low), read off the code]
     if (child) sub_14098c020(child, ctx, owner);
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
 
@@ -150,10 +151,10 @@ extern "C" long long sub_14098c020(Struct_14098c020_record* record /* src: GUESS
 
     char* newRef = (char*)ShadowSceneNode_AddLight_0c810(UI3DSceneManager_pInstance->shadowSceneNode, light, &params);  // src: GUESS (medium) registered result
 
-    NiRefObject* oldRef = (NiRefObject*)record->unk28;  // src: GUESS (high) ref-counted slot at +0x28
+    NiRefObject* oldRef = (NiRefObject*)record->light;  // src: GUESS (high) ref-counted slot at +0x28
     if (((char*)oldRef) != newRef) {
         if (newRef) _InterlockedIncrement((volatile long*)&((BSLight*)newRef)->_refCount);
-        record->unk28 = newRef;
+        record->light = newRef;
         if (oldRef) {
             if (_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1) oldRef->DeleteThis();
             return guard.old;

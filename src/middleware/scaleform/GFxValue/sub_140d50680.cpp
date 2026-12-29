@@ -25,10 +25,11 @@ static_assert(sizeof(Struct_140d50680_unk00) == 0x1E0, "Struct_140d50680_unk00 l
 
 namespace {
 // Struct_140d50680_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxMovieRoot at the same offsets
 struct Struct_140d50680_a1 {
     Struct_140d50680_unk00* unk00;  // 00
     unsigned char _pad_8[0x2B40];
-    unsigned int unk2B48;               // 2B48
+    unsigned int FocusGroupsCnt;               // 2B48
     unsigned char unk2B4C;              // 2B4C
     unsigned char unk2B4D;              // 2B4D
     unsigned char unk2B4E;              // 2B4E
@@ -81,7 +82,7 @@ inline void HFree(void* p) {
 }  // namespace
 
 extern "C" void sub_140d50680(Struct_140d50680_a1* a1, char* a2) {
-    for (unsigned int v2 = 0; v2 < a1->unk2B48; ++v2) {
+    for (unsigned int v2 = 0; v2 < a1->FocusGroupsCnt; ++v2) {
         Struct_140d50680_v11* v5 = 0;
         char** slot = (char**)((Struct_140d50680_a1_el*)a1)[(unsigned long long)(v2 + 0x7bULL)].unk00;
         Struct_140d50680_e2* entry = (Struct_140d50680_e2*)*slot;

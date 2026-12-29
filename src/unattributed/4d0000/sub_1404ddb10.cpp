@@ -19,10 +19,10 @@ static_assert(sizeof(Struct_1404ddb10_entry) == 0x34, "Struct_1404ddb10_entry la
 }
 
 namespace {
-// Struct_1404ddb10_entryData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1404ddb10_entryData: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSNavmesh, field names from there)
 struct Struct_1404ddb10_entryData {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int _refCount;                          // 08
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404ddb10_entryData) == 0x10, "Struct_1404ddb10_entryData layout");
@@ -93,7 +93,7 @@ extern "C" void sub_1404ddb10(clib::BSTArray<void>* container /* src: GUESS (med
                 f[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                 if (idx != 0xFFFFFFFFu)
                     ((unsigned long long*)arr->unk08)[(unsigned long long)idx] = value;
-                if (entryData && _InterlockedExchangeAdd((volatile long*)&entryData->unk08, -1) == 1)  // release temp ref
+                if (entryData && _InterlockedExchangeAdd((volatile long*)&entryData->_refCount, -1) == 1)  // release temp ref
                     ((PolymorphicObject*)entryData)->DeletingDtor(1);
             }
         }

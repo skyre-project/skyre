@@ -21,16 +21,16 @@ static_assert(sizeof(Struct_140d27aa0_p) == 0x30, "Struct_140d27aa0_p layout");
 }
 
 namespace {
-// Struct_140d27aa0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d27aa0_self: a record only this function uses, as far as it is known; src: SHAPE (the class is GASGlobalContext, field names from there)
 struct Struct_140d27aa0_self {
     unsigned char _pad_0[0x518];
-    Struct_140d27aa0_p* unk518;  // 518
+    Struct_140d27aa0_p* pMovieRoot;  // 518
 };
 static_assert(sizeof(Struct_140d27aa0_self) == 0x520, "Struct_140d27aa0_self layout");
 }
 
 extern "C" void* sub_140d27aa0(Struct_140d27aa0_self* self) {
-    Struct_140d27aa0_p* p = self->unk518;
+    Struct_140d27aa0_p* p = self->pMovieRoot;
     if (p)
         return (p->unk28)->unk18;
     return nullptr;

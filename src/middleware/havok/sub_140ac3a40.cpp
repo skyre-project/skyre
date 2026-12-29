@@ -9,12 +9,12 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140ac3a40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140ac3a40_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkTrackerLayoutCalculator, field names from there)
 struct Struct_140ac3a40_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0xC];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char reportedType[0xC];           // 20  src: SHAPE (embedded object: address only)
     int unk2C;                          // 2C
-    char* unk30;                        // 30
+    char* typeCache;                        // 30
 };
 static_assert(sizeof(Struct_140ac3a40_a1) == 0x38, "Struct_140ac3a40_a1 layout");
 }
@@ -100,12 +100,12 @@ extern "C" hkTrackerTypeLayout* sub_140ac3a40(Struct_140ac3a40_a1* a1, int* a2) 
     void* reg = hkMemoryTracker_getInstance();
     Struct_140ac3a40_cls* cls = (Struct_140ac3a40_cls*)hkMemoryTracker_findTypeDefinition(reg, a2 + 2);
     if (!cls) {
-        if (hkMapBase_findKey(&a1->unk20, a2) > a1->unk2C) {
+        if (hkMapBase_findKey(&a1->reportedType, a2) > a1->unk2C) {
             char streamBuf[0x20];
             char strBuf[0x100];
             hkOstream_hkOstream_FromMemory(streamBuf, strBuf, 0x100u, 1u);
             hkTrackerTypeTreeNode_dumpType_bb980(a2, streamBuf);
-            hkMapBase_insert_a6a60((Map*)&a1->unk20, &hkContainerHeapAllocator_s_alloc, (unsigned long long)a2, 1ULL);
+            hkMapBase_insert_a6a60((Map*)&a1->reportedType, &hkContainerHeapAllocator_s_alloc, (unsigned long long)a2, 1ULL);
             hkOstream_dtor_aeed0((void**)streamBuf);
         }
         return nullptr;
@@ -153,7 +153,7 @@ extern "C" hkTrackerTypeLayout* sub_140ac3a40(Struct_140ac3a40_a1* a1, int* a2) 
             do {
                 Struct_140ac3a40_mem* mem = (Struct_140ac3a40_mem*)((char*)cls->unk18 + off);
                 uint16_t memOff = baseOffset + mem->unk00;
-                long long memType = hkTrackerTypeTreeParser_parseType_b9aa0((char*)mem->unk08, a1->unk30);
+                long long memType = hkTrackerTypeTreeParser_parseType_b9aa0((char*)mem->unk08, a1->typeCache);
                 if (memType) {
                     if (members->size == (members->capacityAndFlags & 0x3FFFFFFF))
                         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, members, 0x20);

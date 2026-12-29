@@ -72,12 +72,13 @@ static_assert(sizeof(Struct_14099dac0_player) == 0x640, "Struct_14099dac0_player
 
 namespace {
 // Struct_14099dac0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of MapMenuMarker at the same offsets
 struct Struct_14099dac0_entry {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int ref;  // 08
     unsigned char _pad_C[0xC];
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
+    unsigned int type;                 // 18
+    unsigned int door;                 // 1C
 };
 static_assert(sizeof(Struct_14099dac0_entry) == 0x20, "Struct_14099dac0_entry layout");
 }
@@ -216,7 +217,7 @@ extern "C" void sub_14099dac0(MapMenu* a1) {
             float off270 = DAT_141985d68;
             do {
                 Struct_14099dac0_entry* entry = (Struct_14099dac0_entry*)&((Struct_14099dac0_markersBase_el*)(*markersBase))[(size_t)i];
-                unsigned handle = entry->unk08;
+                unsigned handle = entry->ref;
                 TESObjectREFR* ref = nullptr;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, (char**)&ref);
                 if (ref) {
@@ -234,10 +235,10 @@ extern "C" void sub_14099dac0(MapMenu* a1) {
                     screenY = one - screenY;
 
                     bool visible = false;
-                    if (((Struct_14099dac0_a1*)a1)->unk30585 && IsMarkerOfActiveQuest((char*)entry, (char*)&a1->mapMarkers) && (entry->unk18 == 1 || (screenX >= 0.0f && screenX <= one && screenY >= 0.0f && screenY <= one && screenZ >= 0.0f)) && (entry->unk1C != 0 || ((Struct_14099dac0_a1*)a1)->unk30586 != 0) && (!cell || !TESWorldSpace_GetHideMapMarkers(cell))) {
+                    if (((Struct_14099dac0_a1*)a1)->unk30585 && IsMarkerOfActiveQuest((char*)entry, (char*)&a1->mapMarkers) && (entry->type == 1 || (screenX >= 0.0f && screenX <= one && screenY >= 0.0f && screenY <= one && screenZ >= 0.0f)) && (entry->door != 0 || ((Struct_14099dac0_a1*)a1)->unk30586 != 0) && (!cell || !TESWorldSpace_GetHideMapMarkers(cell))) {
                         visible = true;
-                        if (unkFlag && entry->unk18 == 0) {
-                            unsigned h2 = entry->unk08;
+                        if (unkFlag && entry->type == 0) {
+                            unsigned h2 = entry->ref;
                             if (!((PlayerCharacter*)g_pPlayer)->GetCanTravelToDestByFlyingMount(&h2))
                                 visible = false;
                         }
@@ -264,7 +265,7 @@ extern "C" void sub_14099dac0(MapMenu* a1) {
                     }
 
                     float angle = 0.0f;
-                    if (entry->unk18 == 1) {
+                    if (entry->type == 1) {
                         if (curX < bMin[0] || curX > bMax[0] || curY < bMin[1] || curY > bMax[1]) {
                             float origX = curX;
                             float origY = curY;

@@ -42,9 +42,10 @@ struct Struct_Release_x58_b {
 
 namespace {
 // Struct_140d159d0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASFunctionRefBase at the same offsets
 struct Struct_140d159d0_p {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* Function;                        // 00
+    void* LocalFrame;                        // 08
 };
 static_assert(sizeof(Struct_140d159d0_p) == 0x10, "Struct_140d159d0_p layout");
 }
@@ -72,8 +73,8 @@ __forceinline void Release(char* o, char* pool) {
 }
 }
 extern "C" void sub_140d159d0(Struct_140d159d0_p* p, char* pool) {
-    char* a = (char*)p->unk00;
+    char* a = (char*)p->Function;
     if (a) Release(a, pool);
-    char* b = (char*)p->unk08;
+    char* b = (char*)p->LocalFrame;
     if (b) Release(b, pool);
 }

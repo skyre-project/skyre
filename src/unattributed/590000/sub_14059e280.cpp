@@ -20,10 +20,11 @@ struct Struct_14059e280_slotTable;
 }
 namespace {
 // Struct_14059e280_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of SynchronizedQueue at the same offsets
 struct Struct_14059e280_self {
     Struct_14059e280_unk00* unk00;  // 00
     unsigned char _pad_8[0x20];
-    Struct_14059e280_slotTable* unk28;  // 28
+    Struct_14059e280_slotTable* threadLocalSlots;  // 28
 };
 static_assert(sizeof(Struct_14059e280_self) == 0x30, "Struct_14059e280_self layout");
 }
@@ -40,7 +41,7 @@ static_assert(sizeof(Struct_14059e280_slotTable) == 0x18, "Struct_14059e280_slot
 }
 
 extern "C" void* sub_14059e280(Struct_14059e280_self* self /* src: GUESS (medium) */) {
-    Struct_14059e280_slotTable* slotTable = self->unk28;  // src: GUESS (medium)
+    Struct_14059e280_slotTable* slotTable = self->threadLocalSlots;  // src: GUESS (medium)
     Opaque_14059e280_slot* tlsValue = (Opaque_14059e280_slot*)TlsGetValue(slotTable->unk04);  // src: GUESS (high)
     if (tlsValue)
         return tlsValue;  // src: GUESS (low)

@@ -36,13 +36,14 @@ static_assert(sizeof(Struct_140779090_DAT_1420a4530) == 0xC, "Struct_140779090_D
 
 namespace {
 // Struct_140779090_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatGroup at the same offsets
 struct Struct_140779090_entry {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* memberArray;  // 20
     unsigned char _pad_28[0x8];
     unsigned int unk30;  // 30
     unsigned char _pad_34[0xA4];
-    unsigned int unkD8;  // D8
+    unsigned int searchCount;  // D8
     unsigned char _pad_DC[0x4];
 };
 static_assert(sizeof(Struct_140779090_entry) == 0xE0, "Struct_140779090_entry layout");
@@ -72,10 +73,10 @@ extern "C" void sub_140779090(clib::NiTArray<void>* table /* src: GUESS (medium)
         if (!entry) continue;
         if (!CombatGroup_IsTarget_18c50(entry, g_pPlayer)) continue;
         counter[1] += entry->unk30;
-        if (entry->unkD8 != 0) continue;
+        if (entry->searchCount != 0) continue;
         unsigned handleIdx = 0;  // src: GUESS (medium)
         for (handleIdx = 0; handleIdx < entry->unk30; ++handleIdx) {
-            unsigned handle = ARRAY_ELEMENT(Struct_140779090_unk20_el, entry->unk20, handleIdx)->unk00;  // src: GUESS (medium)
+            unsigned handle = ARRAY_ELEMENT(Struct_140779090_unk20_el, entry->memberArray, handleIdx)->unk00;  // src: GUESS (medium)
             Actor* handleOut = 0;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &handleOut);
             Actor* refr = handleOut;  // src: GUESS (medium)

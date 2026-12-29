@@ -14,10 +14,10 @@ static_assert(sizeof(Struct_14019ca00_a1_2) == 0x40, "Struct_14019ca00_a1_2 layo
 }
 
 namespace {
-// Struct_14019ca00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14019ca00_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is BSQueuedResourceCollection, field names from there)
 struct Struct_14019ca00_a1 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int taskKey;  // 10
 };
 static_assert(sizeof(Struct_14019ca00_a1) == 0x14, "Struct_14019ca00_a1 layout");
 }
@@ -27,6 +27,6 @@ extern "C" void BSTaskPool_QueueDeferredJob(void* self, BSResource__IEntryDB__Po
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14019ca00(Struct_14019ca00_a1* entry /* src: GUESS (low) */) {
-    uint32_t v = entry->unk10;
+    uint32_t v = entry->taskKey;
     BSTaskPool_QueueDeferredJob(BSResource_EntryDB_BSModelDB_D_pInstance, (BSResource__IEntryDB__PostFlushNotify*)((Struct_14019ca00_a1_2*)entry)->unk38, (uint8_t)(v >> 16));
 }

@@ -583,9 +583,10 @@ static_assert(sizeof(Struct_140852300_self) == 0x14, "Struct_140852300_self layo
 }
 namespace {
 // Struct_140852300_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatGroup at the same offsets
 struct Struct_140852300_child {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* memberArray;  // 20
     unsigned char _pad_28[0x8];
     unsigned int unk30;  // 30
     unsigned char _pad_34[0x4];
@@ -1500,7 +1501,7 @@ unsigned Actor::GetActorsTargeting(Actor* key /* src: GUESS (medium) */, void* o
             total += recordCount;
             Rec* rec = 0;  // src: GUESS (medium)
             for (u64 remaining = recordCount; remaining; --remaining, ++rec) {  // src: GUESS (low)
-                unsigned firstDword = ((Rec*)((char*)rec + (unsigned long long)child->unk20))->id;  // src: GUESS (medium)
+                unsigned firstDword = ((Rec*)((char*)rec + (unsigned long long)child->memberArray))->id;  // src: GUESS (medium)
                 unsigned slot;  // src: GUESS (medium)
                 {
                     Functor_140852300 functor(out);  // src: GUESS (low)

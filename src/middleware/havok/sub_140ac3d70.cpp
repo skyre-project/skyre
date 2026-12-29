@@ -11,10 +11,10 @@ struct Struct_140ac3d70_unk18_el {
 }
 
 namespace {
-// Struct_140ac3d70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140ac3d70_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkTrackerLayoutCalculator, field names from there)
 struct Struct_140ac3d70_a1 {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long typeCache;  // 30
 };
 static_assert(sizeof(Struct_140ac3d70_a1) == 0x38, "Struct_140ac3d70_a1 layout");
 }
@@ -76,7 +76,7 @@ extern "C" unsigned long long sub_140ac3d70(Struct_140ac3d70_a1* a1, long long t
         int found = 0;
         for (int k = 0; k < (int)rec->unk28; ++k) {
             Struct_140ac3d70_e* e = (Struct_140ac3d70_e*)&((Struct_140ac3d70_unk18_el*)rec->unk18)[k];
-            if (type == hkTrackerTypeTreeParser_parseType_b9aa0(e->unk08, a1->unk30)) {
+            if (type == hkTrackerTypeTreeParser_parseType_b9aa0(e->unk08, a1->typeCache)) {
                 v14 = e->unk02;
                 found = 1;
                 break;

@@ -2,10 +2,10 @@
 // sub_141301190: calls sub_1413006c0(self), zero-inits a local int/byte, calls sub_1413013c0(self+0x1020,&local), tail-calls sub_141300740(self,"{ ").
 
 namespace {
-// Struct_141301190_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141301190_self: a record only this function uses, as far as it is known; src: SHAPE (the class is JsonWriter, field names from there)
 struct Struct_141301190_self {
     unsigned char _pad_0[0x1020];
-    unsigned char unk1020[0x8];  // 1020  src: SHAPE (embedded object: address only)
+    unsigned char open[0x8];  // 1020  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141301190_self) == 0x1028, "Struct_141301190_self layout");
 }
@@ -26,6 +26,6 @@ extern "C" char sub_141301190(Struct_141301190_self* self) {
     JsonWriter_BeginMember((char*)self);
     v3 = 0;
     v4 = 0;
-    bnet_FixedVector_push_back_013c0(&self->unk1020, &v3);
+    bnet_FixedVector_push_back_013c0(&self->open, &v3);
     return bnet_FixedString_Append_00740(self, DAT_141ae7024);
 }

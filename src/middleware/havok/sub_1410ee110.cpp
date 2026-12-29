@@ -7,10 +7,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1410ee110_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1410ee110_body: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkpEntity, field names from there)
 struct Struct_1410ee110_body {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x90];         // 150  src: SHAPE (embedded object: address only)
+    unsigned char motion[0x90];         // 150  src: SHAPE (embedded object: address only)
     unsigned char unk1E0[0x60];         // 1E0  src: SHAPE (embedded object: address only)
     unsigned char unk240[0x8];          // 240  src: SHAPE (embedded object: address only)
 };
@@ -136,6 +136,6 @@ extern "C" void sub_1410ee110(Struct_1410ee110_self* self, hkStepInfo* stepInfo)
     float dmp = dt * self->unk74;
     out = _mm_sub_ps(_mm_mul_ps(_mm_set1_ps(a), axis), _mm_mul_ps(_mm_set1_ps(dmp), *(__m128*)&body->unk240));
     hkpEntity_Activate(body);
-    char* motion = (char*)&body->unk150;
+    char* motion = (char*)&body->motion;
     (*(void (**)(char*, __m128*))(*(char**)motion + 0xa8))(motion, &out);
 }

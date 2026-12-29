@@ -14,10 +14,10 @@ static_assert(sizeof(Struct_140d4b510_unkF0) == 0x500, "Struct_140d4b510_unkF0 l
 }
 
 namespace {
-// Struct_140d4b510_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d4b510_v5: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASEnvironment, field names from there)
 struct Struct_140d4b510_v5 {
     unsigned char _pad_0[0xF0];
-    Struct_140d4b510_unkF0* unkF0;  // F0
+    Struct_140d4b510_unkF0* StringContext_pContext;  // F0
 };
 static_assert(sizeof(Struct_140d4b510_v5) == 0xF8, "Struct_140d4b510_v5 layout");
 }
@@ -31,7 +31,7 @@ extern "C" char sub_140d4b510(GFxMovieRoot* self, void* ppathToVar) {
     if (!level0Movie)
         return 0;
     Struct_140d4b510_v5* environment = (Struct_140d4b510_v5*)((void* (*)(void*))level0Movie->vtbl->vf1C)(level0Movie);
-    void** varname = (void**)GASStringManager_CreateStringNode_09c80(environment->unkF0->unk4F8, ppathToVar);
+    void** varname = (void**)GASStringManager_CreateStringNode_09c80(environment->StringContext_pContext->unk4F8, ppathToVar);
     ((int*)varname)[4]++;
     char isAvailable = GASEnvironment_IsAvailable(environment, &varname, 0);
     void** v7 = varname;

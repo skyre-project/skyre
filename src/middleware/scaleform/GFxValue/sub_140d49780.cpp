@@ -41,10 +41,10 @@ static_assert(sizeof(Struct_140d49780_v10) == 0x14, "Struct_140d49780_v10 layout
 }
 
 namespace {
-// Struct_140d49780_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d49780_v5: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASEnvironment, field names from there)
 struct Struct_140d49780_v5 {
     unsigned char _pad_0[0xF0];
-    Struct_140d49780_unkF0* unkF0;  // F0
+    Struct_140d49780_unkF0* StringContext_pContext;  // F0
 };
 static_assert(sizeof(Struct_140d49780_v5) == 0xF8, "Struct_140d49780_v5 layout");
 }
@@ -72,7 +72,7 @@ extern "C" unsigned int sub_140d49780(GFxMovieRoot* self, long long ppathToVar) 
     if (!obj)
         return 0;
     Struct_140d49780_v5* v5 = (Struct_140d49780_v5*)((char* (*)(char*))obj->vtbl->vf1C)((char*)obj);
-    Struct_140d49780_v13* varname = (Struct_140d49780_v13*)GASStringManager_CreateStringNode_09c80(v5->unkF0->unk4F8, ppathToVar);
+    Struct_140d49780_v13* varname = (Struct_140d49780_v13*)GASStringManager_CreateStringNode_09c80(v5->StringContext_pContext->unk4F8, ppathToVar);
     unsigned int unk78 = 0;
     ++varname->unk10;
     char presult[0x20];

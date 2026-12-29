@@ -6,17 +6,18 @@
 
 namespace {
 // Struct_140d3e530_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxLoadXMLTask at the same offsets
 struct Struct_140d3e530_a1 {
     unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned int RefCount;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    void* unk30;                        // 30
-    unsigned int unk38;                 // 38
+    unsigned int ThisTaskId;                 // 10
+    unsigned int CurrentState;                 // 14
+    void* pLoadStates;                        // 18
+    unsigned long long Level0Path;           // 20
+    unsigned long long Url;           // 28
+    void* pXMLLoader;                        // 30
+    unsigned int Done;                 // 38
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140d3e530_a1) == 0x40, "Struct_140d3e530_a1 layout");
@@ -43,24 +44,24 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" char* sub_140d3e530(Struct_140d3e530_a1* self, char* pls /* src: GUESS (medium) */, unsigned long long* level0Path /* src: GUESS (medium) */, unsigned long long* url /* src: GUESS (medium) */, Struct_140d3e530_a5* xmlholder /* src: GUESS (medium) */) {
     char* unk20;
     char* oldHolder;
-    self->unk10 = 0x20001;
+    self->ThisTaskId = 0x20001;
     *(void* volatile*)&self->unk00 = GRefCountImplCore_vftable;
     *(void* volatile*)&self->unk00 = GFxTask_vftable;
     *(void* volatile*)&self->unk00 = DAT_141a2ad88;
-    self->unk08 = 1;
-    self->unk14 = 0;
+    self->RefCount = 1;
+    self->CurrentState = 0;
     if (pls)
         RefCountImpl_AddRef(pls);
-    self->unk18 = pls;
-    GString_ctor_fc640(&self->unk20, level0Path);
-    GString_ctor_fc640(&self->unk28, url);
+    self->pLoadStates = pls;
+    GString_ctor_fc640(&self->Level0Path, level0Path);
+    GString_ctor_fc640(&self->Url, url);
     unk20 = (char*)xmlholder->unk20;
     if (unk20) {
         RefCountImpl_AddRef(unk20);
         unk20 = (char*)xmlholder->unk20;
     }
-    self->unk30 = unk20;
-    self->unk38 = 0;
+    self->pXMLLoader = unk20;
+    self->Done = 0;
     oldHolder = (char*)xmlholder->unk20;
     if (oldHolder)
         RefCountImpl_Release(oldHolder);

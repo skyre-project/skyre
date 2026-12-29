@@ -5,9 +5,9 @@
 // existing path ends in '/' (append "/" via sub_1413e5ca0 if not) and append the source (sub_1413e5e30).
 
 namespace {
-// Struct_1413e5f70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1413e5f70_self: a record only this function uses, as far as it is known; src: SHAPE (the class is Url, field names from there)
 struct Struct_1413e5f70_self {
-    char* unk00;  // 00
+    char* text;  // 00
     unsigned char _pad_8[0x8];
     char* unk10;                        // 10
     long long unk18;                    // 18
@@ -30,7 +30,7 @@ extern "C" void sub_1413e5f70(Struct_1413e5f70_self* self, const char* s) {
         return;
     long long len = self->unk18;
     if (len != 0) {
-        char* p = self->unk00;
+        char* p = self->text;
         if (self->unk10 == p)
             p = (char*)&self->unk20;
         if (p[len - 1] == '/')

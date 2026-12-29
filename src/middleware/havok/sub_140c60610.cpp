@@ -4,10 +4,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140c60610_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140c60610_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkDataWorldDict::ObjectTracker, field names from there)
 struct Struct_140c60610_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char classes[0x8];           // 08  src: SHAPE (embedded object: address only)
     int unk10;                          // 10
 };
 static_assert(sizeof(Struct_140c60610_a1) == 0x14, "Struct_140c60610_a1 layout");
@@ -34,7 +34,7 @@ extern "C" bool* sub_140c60610(Struct_140c60610_a1* self /* src: GUESS (medium) 
             cap = doubledCapacity;
         hkArrayUtil_reserve((void***)hkContainerTempAllocator_s_alloc, classesOut, cap, 8);
     }
-    char* unk08 = (char*)&self->unk08;
+    char* unk08 = (char*)&self->classes;
     char* v8 = hkCachedHashMap_getIterator_b59a0(unk08);
     bool v10;
     bool* result = (bool*)hkCachedHashMap_isValid(unk08, (char*)&v10, v8);

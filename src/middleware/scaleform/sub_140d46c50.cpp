@@ -33,10 +33,10 @@ static_assert(sizeof(Struct_140d46c50_v2_el) == 0x18, "Struct_140d46c50_v2_el la
 }
 
 namespace {
-// Struct_140d46c50_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d46c50_v2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxMovieRoot::ActionQueueType, field names from there)
 struct Struct_140d46c50_v2 {
     unsigned char _pad_0[0x90];
-    int unk90;  // 90
+    int ModId;  // 90
 };
 static_assert(sizeof(Struct_140d46c50_v2) == 0x94, "Struct_140d46c50_v2 layout");
 }
@@ -89,7 +89,7 @@ extern "C" long long sub_140d46c50(Struct_140d46c50_a1* self /* src: GUESS (medi
     v6 = 0;
     for (;;) {
         result = nullptr;
-        unk90 = unk2510->unk90;
+        unk90 = unk2510->ModId;
         unk00 = 0;
         if (unk90 == searchPriority) {
             result = (char*)(index);

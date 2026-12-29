@@ -4,11 +4,11 @@
 // the source record) into the record at a1+0x23028 and dispatch through the owner's vtable (+0x28 / +0x30).
 
 namespace {
-// Struct_1413b8d30_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1413b8d30_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
 struct Struct_1413b8d30_a2 {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int status;                          // 0C
+    int code;                          // 10
 };
 static_assert(sizeof(Struct_1413b8d30_a2) == 0x14, "Struct_1413b8d30_a2 layout");
 }
@@ -104,8 +104,8 @@ extern "C" long long sub_1413b8d30(char** a1, Struct_1413b8d30_a2* object /* src
                 break;
         }
     }
-    A.a = object->unk0C;
-    A.b = object->unk10;
+    A.a = object->status;
+    A.b = object->code;
     B.len = 0;
     B.data[0] = 0;
     FixedString_Append_8baf0(&B, A.s.data, length);
@@ -123,6 +123,6 @@ extern "C" long long sub_1413b8d30(char** a1, Struct_1413b8d30_a2* object /* src
     operation->unk2B8 = 0;
     FixedString_Append_8baf0(&operation->unk2A8, C.data, C.len);
     char* vt = *self;
-    long long mappedError = (*(long long (**)(char**, unsigned int, unsigned int))(vt + 0x28))(self, object->unk0C, object->unk10);
+    long long mappedError = (*(long long (**)(char**, unsigned int, unsigned int))(vt + 0x28))(self, object->status, object->code);
     return (*(long long (**)(char**, long long))(vt + 0x30))(self, mappedError);
 }

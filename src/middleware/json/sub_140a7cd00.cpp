@@ -3,8 +3,9 @@
 
 namespace {
 // Struct_140a7cd00_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CZString at the same offsets
 struct Struct_140a7cd00_a1 {
-    long long unk00;                    // 00
+    long long text;                    // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
 };
@@ -23,8 +24,8 @@ static_assert(sizeof(Struct_140a7cd00_a2) == 0x10, "Struct_140a7cd00_a2 layout")
 extern "C" __declspec(dllimport) void __cdecl free(void* p);
 
 extern "C" long long* sub_140a7cd00(Struct_140a7cd00_a1* self /* src: GUESS (medium) */, Struct_140a7cd00_a2* object /* src: GUESS (low) */) {
-    long long unk00 = self->unk00;
-    self->unk00 = object->unk00;
+    long long unk00 = self->text;
+    self->text = object->unk00;
     object->unk00 = unk00;
     int unk08 = self->unk08;
     self->unk08 = object->unk08;

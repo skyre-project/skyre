@@ -31,15 +31,16 @@ static_assert(sizeof(Struct_140e64390_ent) == 0x1C, "Struct_140e64390_ent layout
 
 namespace {
 // Struct_140e64390_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxCachedStroke at the same offsets
 struct Struct_140e64390_a1 {
-    unsigned int unk00;  // 00
+    unsigned int Style;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    void* Coords;                        // 08
+    unsigned long long Coords_Size;           // 10
     unsigned char _pad_18[0x18];
-    void* unk30;                        // 30
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
+    void* CoordCounts;                        // 30
+    unsigned long long CoordCounts_Size;           // 38
+    unsigned long long CoordCounts_Policy_Capacity;           // 40
 };
 static_assert(sizeof(Struct_140e64390_a1) == 0x48, "Struct_140e64390_a1 layout");
 }
@@ -48,35 +49,35 @@ extern "C" void GArrayDataBase_unsigned_int_Reserve(long long* a1, long long a2,
 
 extern "C" long long sub_140e64390(Struct_140e64390_a1* a1, Struct_140e64390* a2, unsigned a3, float scale) {
     unsigned i = 0;
-    unsigned long long oldSize = a1->unk10;
+    unsigned long long oldSize = a1->Coords_Size;
     Struct_140e64390_ent* ent = (Struct_140e64390_ent*)&((Struct_140e64390_a3_el*)(((char**)a2->unk40)[a3 >> 6]))[(a3 & 0x3f)];
     unsigned base = oldSize;
     if (!oldSize) {
         base = 0;
-        a1->unk00 = ent->unk18;
+        a1->Style = ent->unk18;
     }
     unsigned n = ent->unk08;
-    GArrayData_Resize_67f50(&a1->unk08, (unsigned)(2 * n + base));
+    GArrayData_Resize_67f50(&a1->Coords, (unsigned)(2 * n + base));
     for (; i < n; ++i) {
         unsigned idx = ent->unk0C + i;
         float* pg = (float*)((((Struct_140e64390_ent_b*)(*(char**)ent))->unk20)[idx >> 8]);
         unsigned slot = (idx & 0xff) * 2;
-        short* out = (short*)a1->unk08;
+        short* out = (short*)a1->Coords;
         out[(unsigned)(base + 2 * i)] = (short)(int)(scale * pg[slot]);
-        out = (short*)a1->unk08;
+        out = (short*)a1->Coords;
         out[(unsigned)(base + 2 * i + 1)] = (short)(int)(scale * pg[slot + 1]);
     }
-    unsigned long long sz = a1->unk38;
-    unsigned long long cap = a1->unk40;
+    unsigned long long sz = a1->CoordCounts_Size;
+    unsigned long long cap = a1->CoordCounts_Policy_Capacity;
     unsigned long long nsz = sz + 1;
     if (nsz >= sz) {
         if (nsz >= cap)
-            GArrayDataBase_unsigned_int_Reserve((long long*)&a1->unk30, (long long)&a1->unk30, nsz + (nsz >> 2));
+            GArrayDataBase_unsigned_int_Reserve((long long*)&a1->CoordCounts, (long long)&a1->CoordCounts, nsz + (nsz >> 2));
     } else if (nsz < (cap >> 1)) {
-        GArrayDataBase_unsigned_int_Reserve((long long*)&a1->unk30, (long long)&a1->unk30, nsz);
+        GArrayDataBase_unsigned_int_Reserve((long long*)&a1->CoordCounts, (long long)&a1->CoordCounts, nsz);
     }
-    char* data = (char*)a1->unk30;
-    a1->unk38 = nsz;
+    char* data = (char*)a1->CoordCounts;
+    a1->CoordCounts_Size = nsz;
     *(unsigned*)(data + 4 * nsz - 4) = 2 * n;
     return (long long)data;
 }

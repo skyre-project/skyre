@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140e9e080_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140e9e080_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxGlyphRasterCache, field names from there)
 struct Struct_140e9e080_self {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x20];          // 20  src: SHAPE (embedded object: address only)
@@ -76,7 +76,7 @@ struct Struct_140e9e080_self {
     unsigned char _pad_540[0x18];
     void* unk558;  // 558
     unsigned char _pad_560[0x18];
-    void* unk578;                       // 578
+    void* KnockOutCopy;                       // 578
     void* unk580;                       // 580
     unsigned char _pad_588[0x10];
     void* unk598;  // 598
@@ -109,8 +109,8 @@ extern "C" void* sub_140e9e080(Struct_140e9e080_self* self) {
     GArrayPagedBase_ClearAndRelease_251c0(&self->unk5B8);
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unk598);
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unk580);
-    if (self->unk578)
-        GRefCountNTSImpl_Release(self->unk578);
+    if (self->KnockOutCopy)
+        GRefCountNTSImpl_Release(self->KnockOutCopy);
     if (self->unk558)
         GRefCountNTSImpl_Release(self->unk558);
     self->unk538 = GTexture_ChangeHandler_vftable;

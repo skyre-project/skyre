@@ -89,12 +89,12 @@ static_assert(sizeof(Struct_140e68510_a1_2) == 0x680, "Struct_140e68510_a1_2 lay
 }
 
 namespace {
-// Struct_140e68510_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140e68510_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GFxRenderGen, field names from there)
 struct Struct_140e68510_a1 {
     unsigned char _pad_0[0x130];
     unsigned char unk130[0x410];        // 130  src: SHAPE (embedded object: address only)
-    unsigned char unk540[0x110];        // 540  src: SHAPE (embedded object: address only)
-    unsigned char unk650[0x8];          // 650  src: SHAPE (embedded object: address only)
+    unsigned char EdgeAA_Gen[0x110];        // 540  src: SHAPE (embedded object: address only)
+    unsigned char VertexArray[0x8];          // 650  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140e68510_a1) == 0x658, "Struct_140e68510_a1 layout");
 }
@@ -180,8 +180,8 @@ extern "C" void* sub_140e68510(Struct_140e68510_a1* renderGen, void* pheap /* sr
     (((Struct_140e68510_a1_2*)renderGen)->unk518) = 0;
     (((Struct_140e68510_a1_2*)renderGen)->unk520) = 0;
     (((Struct_140e68510_a1_2*)renderGen)->unk528) = 0;
-    sub_140e963c0(&renderGen->unk540);
-    GFxVertexArray_ctor_86aa0(&renderGen->unk650, pheap, 0, 0);
+    sub_140e963c0(&renderGen->EdgeAA_Gen);
+    GFxVertexArray_ctor_86aa0(&renderGen->VertexArray, pheap, 0, 0);
     (((Struct_140e68510_a1_2*)renderGen)->unk670) = 0;
     (((Struct_140e68510_a1_2*)renderGen)->unk678) = 0x40000;
     return renderGen;

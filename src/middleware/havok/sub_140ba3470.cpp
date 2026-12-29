@@ -23,6 +23,7 @@ static_assert(sizeof(Struct_140ba3470_a1_unk30) == 0x178, "Struct_140ba3470_a1_u
 
 namespace {
 // Struct_140ba3470_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkpSpringAction at the same offsets
 struct Struct_140ba3470_a1 {
     unsigned char _pad_0[0x30];
     Struct_140ba3470_a1_unk30* unk30;   // 30
@@ -32,7 +33,7 @@ struct Struct_140ba3470_a1 {
     unsigned char _pad_51[0xF];
     unsigned char unk60;  // 60
     unsigned char _pad_61[0xF];
-    float unk70;  // 70
+    float restLength;  // 70
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_140ba3470_a1) == 0x78, "Struct_140ba3470_a1 layout");
@@ -52,5 +53,5 @@ extern "C" void sub_140ba3470(Struct_140ba3470_a1* a1, const __m128* a2, const _
     __m128 splat = _mm_shuffle_ps(sum3, sum3, 0x00);
     __m128 root = _mm_sqrt_ss(splat);
     volatile float tmp = _mm_cvtss_f32(root);
-    a1->unk70 = tmp;
+    a1->restLength = tmp;
 }

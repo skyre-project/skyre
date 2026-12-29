@@ -24,9 +24,10 @@ static_assert(sizeof(Struct_140d54850_unk00) == 0x48, "Struct_140d54850_unk00 la
 
 namespace {
 // Struct_140d54850_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxPlaceObject2 at the same offsets
 struct Struct_140d54850_a1 {
     Struct_140d54850_unk00* unk00;      // 00
-    signed char unk08;                  // 08
+    signed char pData;                  // 08
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140d54850_a1) == 0x10, "Struct_140d54850_a1 layout");
@@ -55,7 +56,7 @@ static_assert(sizeof(Frame) == 0x80, "retail record rsp+0x20..rsp+0xa0");
 }
 
 extern "C" long long sub_140d54850(Struct_140d54850_a1* self) {
-    if (self->unk08 >= 0)
+    if (self->pData >= 0)
         return 0;
     long long result = *(long long*)((Struct_140d54850_a1_2*)self)->unk09;
     if (result)

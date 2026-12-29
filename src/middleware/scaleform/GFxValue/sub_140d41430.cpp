@@ -33,9 +33,10 @@ static_assert(sizeof(Struct_140d41430_v7) == 0x18, "Struct_140d41430_v7 layout")
 
 namespace {
 // Struct_140d41430_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxPlaceObject3 at the same offsets
 struct Struct_140d41430_p {
-    void* unk00;                        // 00
-    signed char unk08;                  // 08
+    void* __vftable;                        // 00
+    signed char pData;                  // 08
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140d41430_p) == 0x10, "Struct_140d41430_p layout");

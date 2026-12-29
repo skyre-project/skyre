@@ -8,14 +8,14 @@
 #include "global_names.h"
 
 namespace {
-// Struct_140d918c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d918c0_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxLoadProcess, field names from there)
 struct Struct_140d918c0_a1 {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
-    char* unk38;                        // 38
+    char* pLoadData;                        // 38
     unsigned char _pad_40[0x8];
     unsigned char unk48[0x3A0];         // 48  src: SHAPE (embedded object: address only)
-    char* unk3E8;                       // 3E8
+    char* pAltStream;                       // 3E8
 };
 static_assert(sizeof(Struct_140d918c0_a1) == 0x3F0, "Struct_140d918c0_a1 layout");
 }
@@ -54,7 +54,7 @@ struct CharDefId {
 
 extern "C" void sub_140d918c0(Struct_140d918c0_a1* object /* src: GUESS (low) */) {
     unsigned short characterId = GFxLoadProcess_ReadU16((char*)object);
-    Struct_140d271d0* unk3E8 = (Struct_140d271d0*)object->unk3E8;
+    Struct_140d271d0* unk3E8 = (Struct_140d271d0*)object->pAltStream;
     if (!unk3E8)
         unk3E8 = (Struct_140d271d0*)&object->unk48;
 
@@ -96,7 +96,7 @@ extern "C" void sub_140d918c0(Struct_140d918c0_a1* object /* src: GUESS (low) */
         GFxLogBase_LogParse_2b8b0(&object->unk20, str_ThinknessSharpnesss, (double)f19, (double)f18);
     }
 
-    char* unk38 = object->unk38;
+    char* unk38 = object->pLoadData;
     CharDefId def;
     def.type = 0;
     def.ptr = nullptr;

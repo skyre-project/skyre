@@ -93,10 +93,11 @@ struct Opaque_1410085a0_v41;
 
 namespace {
 // Struct_1410085a0_renderer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSGraphics::Renderer at the same offsets
 struct Struct_1410085a0_renderer {
     unsigned char _pad_0[0x48];
-    void* unk48;                        // 48
-    void* unk50;                        // 50
+    void* device;                        // 48
+    void* context;                        // 50
     unsigned char _pad_58[0x18];
     unsigned char unk70[0xA00];         // 70
     unsigned char unkA70[0x1638];       // A70
@@ -349,8 +350,8 @@ extern "C" BOOL __fastcall sub_1410085a0(Struct_1410085a0_renderer* renderer /* 
 
     ((void(__fastcall*)(void*))(*(const ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->ClearState)(BSGraphics_pContext);  // class: GUESS (confidence: medium) (read, not recorded)
     ((void(__fastcall*)(void*))(*(const ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Flush)(BSGraphics_pContext);  // class: GUESS (confidence: medium) (read, not recorded)
-    ReleaseObj(renderer->unk50);
-    ReleaseObj(renderer->unk50);
+    ReleaseObj(renderer->context);
+    ReleaseObj(renderer->context);
     ReleaseObj(g_BSGraphics_Renderer_Shutdown_pIDXGIOutput_vtbl);
     g_BSGraphics_Renderer_Shutdown_pIDXGIOutput_vtbl = nullptr;
 
@@ -371,17 +372,17 @@ extern "C" BOOL __fastcall sub_1410085a0(Struct_1410085a0_renderer* renderer /* 
         } while (remaining);
     }
 
-    ReleaseObj(renderer->unk48);
+    ReleaseObj(renderer->device);
     // Debug build only: report live objects through the device's debug interface.
     if (bUseDeviceDebug_Display) {
-        void* dev = renderer->unk48;
+        void* dev = renderer->device;
         void* dbg = nullptr;
         if (((int(__fastcall*)(void*, void*, void**))(*(const IUnknown_vtbl**)dev)->QueryInterface)(dev, Table_BSGraphics_Renderer_Shutdown, &dbg) >= 0) {  // class: GUESS (confidence: medium) (read, not recorded)
             ((void(__fastcall*)(void*, unsigned int))(*(const ID3D11Debug_vtbl**)dbg)->ReportLiveDeviceObjects)(dbg, 2);  // class: GUESS (confidence: medium) (read, not recorded)
             ReleaseObj(dbg);
         }
     }
-    ReleaseObj(renderer->unk48);
+    ReleaseObj(renderer->device);
 
     return UnregisterClassA((LPCSTR)renderer->unk2818, (HINSTANCE)renderer->unk2820);
 }

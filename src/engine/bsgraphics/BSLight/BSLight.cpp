@@ -313,9 +313,10 @@ static_assert(sizeof(Struct_141578590_unk00) == 0x40, "Struct_141578590_unk00 la
 struct Opaque_141578590_child;
 namespace {
 // Struct_141578590_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSLight at the same offsets
 struct Struct_141578590_list {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* geomList;                        // 18
     void* unk20;                        // 20
     int unk28;                          // 28
     unsigned char _pad_2C[0x4];
@@ -809,7 +810,7 @@ void* BSLight::UpdateGeometryForShadowLight_Recurse(void* node__p) {
     if (result)
       *(void**)result = wrapper;
     else
-      list->unk18 = wrapper;
+      list->geomList = wrapper;
     list->unk20 = wrapper;
     ++list->unk28;
     // Release the temporary reference taken above; destroy the node on last release.

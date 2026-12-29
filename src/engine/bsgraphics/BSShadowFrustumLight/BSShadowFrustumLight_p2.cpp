@@ -76,10 +76,10 @@ static_assert(sizeof(Struct_141587bc0_vftable) == 0x10, "Struct_141587bc0_vftabl
 struct Opaque_141587bc0_updateArg;
 
 namespace {
-// Struct_141587bc0_shadowNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141587bc0_shadowNode: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of NiAVObject, field names from there)
 struct Struct_141587bc0_shadowNode {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
+    unsigned char local[0x10];          // 48  src: SHAPE (embedded object: address only)
     float unk58;                        // 58
     unsigned char _pad_5C[0xC];
     unsigned int unk68;                 // 68
@@ -153,7 +153,7 @@ bool BSShadowFrustumLight::UpdateCamera(NiCamera* viewCamera /* src: GUESS (high
             shadowNode->unk74 = (*(uint32_t*)&lightData->world.translate.z);
 
             NiLight* lightSrc = this->light;  // src: GUESS (low)
-            _mm_storeu_ps((float*)&shadowNode->unk48, _mm_loadu_ps((const float*)&lightSrc->world));
+            _mm_storeu_ps((float*)&shadowNode->local, _mm_loadu_ps((const float*)&lightSrc->world));
             _mm_storeu_ps(&shadowNode->unk58, _mm_loadu_ps(&lightSrc->world.rotate.entry[1][1]));
             shadowNode->unk68 = *(uint32_t*)&lightSrc->world.rotate.entry[2][2];
 

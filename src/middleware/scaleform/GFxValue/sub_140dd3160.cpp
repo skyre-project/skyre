@@ -54,11 +54,12 @@ static_assert(sizeof(Struct_140dd3160_v19) == 0x28, "Struct_140dd3160_v19 layout
 
 namespace {
 // Struct_140dd3160_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASGlobalContext at the same offsets
 struct Struct_140dd3160_a2 {
     unsigned char _pad_0[0x520];
-    long long unk520;  // 520
+    long long pHeap;  // 520
     unsigned char _pad_528[0x8];
-    long long unk530;  // 530
+    long long SystemPackage;  // 530
 };
 static_assert(sizeof(Struct_140dd3160_a2) == 0x538, "Struct_140dd3160_a2 layout");
 }
@@ -147,7 +148,7 @@ extern "C" GASFunctionRef* sub_140dd3160(GASFunctionRef* a1, Struct_140dd3160_a2
     int v28;
     unsigned long long* v29;
 
-    void* heap = (void*)a2->unk520;
+    void* heap = (void*)a2->pHeap;
     ctx.p = (long long*)a2;
     ctx.flags = 8;
 
@@ -192,7 +193,7 @@ extern "C" GASFunctionRef* sub_140dd3160(GASFunctionRef* a1, Struct_140dd3160_a2
     *(void**)&a1->Function = v6;
     a1->LocalFrame = nullptr;
 
-    void* heap2 = (void*)a2->unk520;
+    void* heap2 = (void*)a2->pHeap;
     Struct_140dd3160_v13* v13 = (Struct_140dd3160_v13*)(*(void*(__fastcall**)(void*, size_t, int))(*(char**)heap2 + 0x50))(heap2, 0xA8, 0);
     if (v13) {
         unsigned long long v14 = GASGlobalContext_GetPrototype((char*)a2, 1);
@@ -260,12 +261,12 @@ extern "C" GASFunctionRef* sub_140dd3160(GASFunctionRef* a1, Struct_140dd3160_a2
         }
     }
 
-    Struct_140dd3160_v19* v19 = (Struct_140dd3160_v19*)a2->unk530;
+    Struct_140dd3160_v19* v19 = (Struct_140dd3160_v19*)a2->SystemPackage;
     *(unsigned char*)&v28 = 0;
     long long v20 = v19->unk20;
     unsigned char* v21 = GASValue_ctor_0baa0((unsigned char*)&vp, a1);
     (*(void(__fastcall**)(long long, Ctx*, long long*, unsigned char*, int*))(v20 + 0x50))(
-        a2->unk530 + 0x20, &ctx, (long long*)a2 + 0x18, v21, &v28);
+        a2->SystemPackage + 0x20, &ctx, (long long*)a2 + 0x18, v21, &v28);
     GASValue_dtor((char*)&vp);
 
     if (v13) {

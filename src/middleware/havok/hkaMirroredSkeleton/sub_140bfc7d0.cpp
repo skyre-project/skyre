@@ -2,10 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 
 namespace {
-// Struct_140bfc7d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140bfc7d0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkaMirroredSkeleton, field names from there)
 struct Struct_140bfc7d0_a1 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char annotationNameMap[0x8];  // 38  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140bfc7d0_a1) == 0x40, "Struct_140bfc7d0_a1 layout");
 }
@@ -13,6 +13,6 @@ extern "C" int hkCachedHashMap_get_b5920(void* map, void* unused, void** out);  
 
 extern "C" long long sub_140bfc7d0(Struct_140bfc7d0_a1* self, long long a2) {
     void* pairedName;
-    int r = hkCachedHashMap_get_b5920(&self->unk38, (void*)a2, &pairedName);
+    int r = hkCachedHashMap_get_b5920(&self->annotationNameMap, (void*)a2, &pairedName);
     return r == 0 ? (long long)pairedName : a2;
 }

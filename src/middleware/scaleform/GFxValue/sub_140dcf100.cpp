@@ -13,13 +13,14 @@ static_assert(sizeof(Struct_140dcf100_rsi) == 0x50, "Struct_140dcf100_rsi layout
 
 namespace {
 // Struct_140dcf100_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASFnCall at the same offsets
 struct Struct_140dcf100_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* Result;                        // 08
+    void* ThisPtr;                        // 10
     unsigned char _pad_18[0x18];
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* Env;                        // 30
+    int NArgs;                          // 38
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140dcf100_a1) == 0x40, "Struct_140dcf100_a1 layout");
@@ -41,16 +42,16 @@ extern "C" void sub_140dcf100(Struct_140dcf100_a1* a1) {
         return;
     }
 
-    Struct_140dcf100_rsi* rsi = (Struct_140dcf100_rsi*)a1->unk10;
+    Struct_140dcf100_rsi* rsi = (Struct_140dcf100_rsi*)a1->ThisPtr;
     char* base = rsi ? ((char*)rsi - 0x20) : nullptr;
-    if (base && a1->unk38 >= 1) {
+    if (base && a1->NArgs >= 1) {
         Val* arg0 = GASFnCall_Arg((char*)a1, 0);
-        unsigned int start = GASValue_ToUInt32(arg0, (char*)a1->unk30);
+        unsigned int start = GASValue_ToUInt32(arg0, (char*)a1->Env);
         unsigned long long* snap = &rsi->unk48;
         unsigned int end;
-        if (a1->unk38 > 1) {
+        if (a1->NArgs > 1) {
             Val* arg1 = GASFnCall_Arg((char*)a1, 1);
-            end = GASValue_ToUInt32(arg1, (char*)a1->unk30);
+            end = GASValue_ToUInt32(arg1, (char*)a1->Env);
             if (!rsi)
                 snap = (unsigned long long*)0x68;
         } else {
@@ -61,7 +62,7 @@ extern "C" void sub_140dcf100(Struct_140dcf100_a1* a1) {
         if (end <= start)
             end = start + 1;
         unsigned char res = sub_140e099b0(snap, start, end);
-        unsigned char* retVal = (unsigned char*)a1->unk08;
+        unsigned char* retVal = (unsigned char*)a1->Result;
         GASValue_DropRefs(retVal);
         retVal[8] = res;
         retVal[0] = 2;

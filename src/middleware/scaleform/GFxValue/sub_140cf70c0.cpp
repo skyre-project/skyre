@@ -5,10 +5,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140cf70c0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140cf70c0_v12: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxValue, field names from there)
 struct Struct_140cf70c0_v12 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int type;  // 08
 };
 static_assert(sizeof(Struct_140cf70c0_v12) == 0xC, "Struct_140cf70c0_v12 layout");
 }
@@ -52,7 +52,7 @@ extern "C" void sub_140cf70c0(Struct_140cf70c0_a1* self, long long pheapAddr /* 
             do {
                 GFxValue_GFxValue_copy((void*)(offset + newData), (void*)(offset + self->unk00));
                 Struct_140cf70c0_v12* v12 = (Struct_140cf70c0_v12*)(offset + self->unk00);
-                if ((v12->unk08 & 0x40) != 0)
+                if ((v12->type & 0x40) != 0)
                     GFxValue_ReleaseManagedValue(v12);
                 ++index;
                 offset += 0x18;

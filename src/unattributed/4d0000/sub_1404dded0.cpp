@@ -50,8 +50,9 @@ static_assert(sizeof(Struct_1404dded0_out) == 0x8, "Struct_1404dded0_out layout"
 
 namespace {
 // Struct_1404dded0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of NavMeshArray at the same offsets
 struct Struct_1404dded0_self {
-    void* unk00;  // 00
+    void* navMeshes;  // 00
     unsigned char _pad_8[0x8];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -97,7 +98,7 @@ extern "C" void sub_1404dded0(Struct_1404dded0_self* self /* src: GUESS (high) *
     LockGuard lg((unsigned*)NavMeshArray_ArrayAccessLock);  // src: GUESS (low) RAII lock on the global
     unsigned n = self->unk10;  // src: GUESS (medium) element count
     if (n) {
-        char** entry = (char**)self->unk00;  // src: GUESS (medium) current array element
+        char** entry = (char**)self->navMeshes;  // src: GUESS (medium) current array element
         char** end = entry + n;
         for (; entry != end; ++entry) {
             Struct_1404dded0_ref* ref = (Struct_1404dded0_ref*)*entry;  // src: GUESS (medium) array element object

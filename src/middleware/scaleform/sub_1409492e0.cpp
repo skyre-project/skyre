@@ -17,10 +17,10 @@ static_assert(sizeof(Struct_1409492e0_DAT_1420aefb8) == 0x10, "Struct_1409492e0_
 }
 
 namespace {
-// Struct_1409492e0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1409492e0_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of MagicItem, field names from there)
 struct Struct_1409492e0_a2 {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* effects;  // 58
     unsigned char _pad_60[0x8];
     unsigned int unk68;  // 68
     unsigned char _pad_6C[0x4];
@@ -162,7 +162,7 @@ extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* a2, BSString* a3) {
     Struct_1409492e0_eff* eff = nullptr;
     if (a2) {
         if (a2->unk68 > 0)
-            eff = (Struct_1409492e0_eff*)*(char**)a2->unk58;
+            eff = (Struct_1409492e0_eff*)*(char**)a2->effects;
         else
             eff = nullptr;
         idx = 1;
@@ -296,7 +296,7 @@ extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* a2, BSString* a3) {
                 }
 
                 if (idx < a2->unk68)
-                    eff = (Struct_1409492e0_eff*)((char**)a2->unk58)[idx];
+                    eff = (Struct_1409492e0_eff*)((char**)a2->effects)[idx];
                 else
                     eff = nullptr;
                 ++idx;

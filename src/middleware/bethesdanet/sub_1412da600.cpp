@@ -4,10 +4,10 @@
 // and run the deleter on scope exit.
 
 namespace {
-// Struct_1412da600_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1412da600_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of AsyncOperationProxy, field names from there)
 struct Struct_1412da600_self {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long operation;  // 08
 };
 static_assert(sizeof(Struct_1412da600_self) == 0x10, "Struct_1412da600_self layout");
 }
@@ -29,7 +29,7 @@ struct Pending {
 extern "C" void* sub_1412da600(Struct_1412da600_self* self, void* p, long long* rec) {
     bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(self, p);
     *(void**)(*(char**)rec + 0x90) = p;
-    *(long long*)(*(char**)rec + 0x78) = self->unk08;
+    *(long long*)(*(char**)rec + 0x78) = self->operation;
     Pending g;
     g.arg = rec[0];
     g.fn = (void (*)(long long))rec[1];

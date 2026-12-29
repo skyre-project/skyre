@@ -41,16 +41,17 @@ static_assert(sizeof(Struct_140d59f20_v8) == 0x418, "Struct_140d59f20_v8 layout"
 
 namespace {
 // Struct_140d59f20_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASMovieClipProto at the same offsets
 struct Struct_140d59f20_a1 {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* __vftable_GASObjectInterface;  // 20
     unsigned char _pad_28[0x40];
-    long long unk68;                    // 68
-    unsigned short unk70;               // 70
-    unsigned char unk72;                // 72
+    long long pSprite;                    // 68
+    unsigned short ButtonEventMask;               // 70
+    unsigned char HasButtonHandlers;                // 72
     unsigned char _pad_73[0x5];
-    void* unk78;                        // 78
+    void* __vftable_GASPrototypeBase;                        // 78
     long long unk80;                    // 80
     long long unk88;                    // 88
     unsigned char unk90;                // 90
@@ -59,7 +60,7 @@ struct Struct_140d59f20_a1 {
     long long unkA0;                    // A0
     unsigned char unkA8;                // A8
     unsigned char _pad_A9[0x7];
-    long long unkB0;  // B0
+    long long pInterfaces;  // B0
 };
 static_assert(sizeof(Struct_140d59f20_a1) == 0xB8, "Struct_140d59f20_a1 layout");
 }
@@ -110,34 +111,34 @@ extern "C" char* sub_140d59f20(Struct_140d59f20_a1* self, void** stringContext, 
     MemVal memVal;
     unsigned char flags;
     GASObject_ctor_10ff0((char*)self, stringContext);
-    self->unk00 = vtbl_141a2bf30;
-    self->unk20 = vtbl_141a2bf78;
-    self->unk68 = 0;
-    GASMovieClipObject_Set_proto((char*)&self->unk20, stringContext, prototype);
-    self->unk70 = 0;
-    self->unk72 = 0;
+    self->__vftable = vtbl_141a2bf30;
+    self->__vftable_GASObjectInterface = vtbl_141a2bf78;
+    self->pSprite = 0;
+    GASMovieClipObject_Set_proto((char*)&self->__vftable_GASObjectInterface, stringContext, prototype);
+    self->ButtonEventMask = 0;
+    self->HasButtonHandlers = 0;
     self->unk90 = 0;
     self->unk80 = 0;
     self->unk88 = 0;
     self->unkA8 = 0;
     self->unk98 = 0;
     self->unkA0 = 0;
-    self->unkB0 = 0;
-    self->unk00 = vtbl_141a2c020;
-    self->unk20 = vtbl_141a2c068;
-    self->unk78 = vtbl_141a2c110;
-    GASObject_SetConstMemberRaw((char*)&self->unk78, (char*)self, stringContext, constructor);
+    self->pInterfaces = 0;
+    self->__vftable = vtbl_141a2c020;
+    self->__vftable_GASObjectInterface = vtbl_141a2c068;
+    self->__vftable_GASPrototypeBase = vtbl_141a2c110;
+    GASObject_SetConstMemberRaw((char*)&self->__vftable_GASPrototypeBase, (char*)self, stringContext, constructor);
     flags = 1;
-    self->unk00 = vtbl_141a2c118;
-    self->unk20 = vtbl_141a2c160;
-    self->unk78 = vtbl_141a2c208;
-    GASPrototypeBase_InitFunctionMembers((char*)&self->unk78, (char*)self, stringContext, DAT_141a2b450, &flags);
+    self->__vftable = vtbl_141a2c118;
+    self->__vftable_GASObjectInterface = vtbl_141a2c160;
+    self->__vftable_GASPrototypeBase = vtbl_141a2c208;
+    GASPrototypeBase_InitFunctionMembers((char*)&self->__vftable_GASPrototypeBase, (char*)self, stringContext, DAT_141a2b450, &flags);
     Struct_140d59f20_v8* globalContext = (Struct_140d59f20_v8*)*(char**)stringContext;
     flags = 3;
     memVal.type = 2;
     memVal.u.b = 1;
     GASMovieClipObject_SetMemberCommon((char*)self, stringContext, (char*)&globalContext->unk410, &memVal);
-    GASObject_SetMemberRaw((char*)&self->unk20, stringContext, (char*)&globalContext->unk410, &memVal, &flags);
+    GASObject_SetMemberRaw((char*)&self->__vftable_GASObjectInterface, stringContext, (char*)&globalContext->unk410, &memVal, &flags);
     GASValue_dtor(&memVal);
     addProp((char*)self, stringContext, "enabled", 7);
     addProp((char*)self, stringContext, "scale9Grid", 10);

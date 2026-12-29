@@ -17,12 +17,12 @@ static_assert(sizeof(Struct_140d75c00_v6) == 0x58, "Struct_140d75c00_v6 layout")
 }
 
 namespace {
-// Struct_140d75c00_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d75c00_v8: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GWaitable::HandlerArray, field names from there)
 struct Struct_140d75c00_v8 {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x10];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char HandlersLock[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d75c00_v8) == 0x28, "Struct_140d75c00_v8 layout");
 }
@@ -74,7 +74,7 @@ extern "C" long long sub_140d75c00(Struct_140d75c00_a1* a1) {
         unsigned x = _InterlockedExchangeAdd((volatile long*)v8, -1);
         result = x;
         if ((int)x == 1) {
-            ((void (*)(char*))GLock_dtor)((char*)&v8->unk20);
+            ((void (*)(char*))GLock_dtor)((char*)&v8->HandlersLock);
             GMemoryHeap* g = GMemory_pGlobalHeap;
             g->vtbl->Free(g, v8->unk08);
             g = GMemory_pGlobalHeap;

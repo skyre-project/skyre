@@ -24,6 +24,7 @@ static_assert(sizeof(Struct_140a87520_child1) == 0x18, "Struct_140a87520_child1 
 
 namespace {
 // Struct_140a87520_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of Json::StyledWriter at the same offsets
 struct Struct_140a87520_a1 {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
@@ -32,7 +33,7 @@ struct Struct_140a87520_a1 {
     unsigned char _pad_20[0x40];
     int unk60;  // 60
     unsigned char _pad_64[0x4];
-    unsigned char unk68;  // 68
+    unsigned char addChildValues_;  // 68
     unsigned char _pad_69[0x7];
 };
 static_assert(sizeof(Struct_140a87520_a1) == 0x70, "Struct_140a87520_a1 layout");
@@ -73,7 +74,7 @@ extern "C" bool sub_140a87520(Struct_140a87520_a1* a1, long long a2) {
             std_vector_std_string_Reallocate((long long*)&a1->unk08, count);
         }
 
-        a1->unk68 = 1;
+        a1->addChildValues_ = 1;
         int lineLength = (int)count * 2 + 2;
 
         if (count > 0) {
@@ -96,7 +97,7 @@ extern "C" bool sub_140a87520(Struct_140a87520_a1* a1, long long a2) {
             } while (rem != 0);
         }
 
-        a1->unk68 = 0;
+        a1->addChildValues_ = 0;
         if (isMultiLine || lineLength >= a1->unk60)
             return true;
     }

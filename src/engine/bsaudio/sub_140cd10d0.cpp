@@ -45,10 +45,10 @@ static_assert(sizeof(Struct_140cd10d0_newCtl) == 0xC, "Struct_140cd10d0_newCtl l
 }
 
 namespace {
-// Struct_140cd10d0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140cd10d0_table: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSTHashMap (confidence: medium), field names from there)
 struct Struct_140cd10d0_table {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
+    int capacity;                          // 04
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
@@ -75,7 +75,7 @@ extern "C" unsigned char sub_140cd10d0(Struct_140cd10d0_table* table /* src: GUE
     unsigned char found = 0;  // src: GUESS (medium)
     try {
         if (!buckets) return found;
-        uint64_t hashValue = (uint64_t)(unsigned)(table->unk04 - 1);  // src: GUESS (medium)
+        uint64_t hashValue = (uint64_t)(unsigned)(table->capacity - 1);  // src: GUESS (medium)
         hashValue &= (uint64_t)hashIn;
         Struct_140cd10d0_node* node = &((Struct_140cd10d0_node*)buckets)[hashValue];  // src: GUESS (medium)
         if (!node->unk10) return found;

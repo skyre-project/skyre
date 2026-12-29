@@ -51,11 +51,11 @@ static_assert(sizeof(Struct_14136b810_dst_s2) == 0x10, "Struct_14136b810_dst_s2 
 }
 
 namespace {
-// Struct_14136b810_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14136b810_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
 struct Struct_14136b810_a2 {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int status;                          // 0C
+    int code;                          // 10
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14136b810_a2) == 0x18, "Struct_14136b810_a2 layout");
@@ -181,7 +181,7 @@ extern "C" __int64 sub_14136b810(Struct_14136b810_a1* client /* src: GUESS (medi
     }
 
     {
-        ErrRecord rec(reply->unk0C, reply->unk10, tmp.buf, cur_len);
+        ErrRecord rec(reply->status, reply->code, tmp.buf, cur_len);
 
         Struct_14136b810_dst* dst = (Struct_14136b810_dst*)client->unk23028;
         dst->unk98 = rec.f0;
@@ -203,6 +203,6 @@ extern "C" __int64 sub_14136b810(Struct_14136b810_a1* client /* src: GUESS (medi
     Struct_14136b810_vtbl* vtbl = (Struct_14136b810_vtbl*)*(void***)client;
     typedef __int64 (*Fn28)(void*, unsigned int, unsigned int);
     typedef __int64 (*Fn30)(void*, __int64);
-    __int64 r = ((Fn28)vtbl->unk28)(client, reply->unk0C, reply->unk10);
+    __int64 r = ((Fn28)vtbl->unk28)(client, reply->status, reply->code);
     return ((Fn30)vtbl->unk30)(client, r);
 }

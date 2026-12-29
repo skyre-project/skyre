@@ -42,8 +42,9 @@ static_assert(sizeof(Struct_140dcef20_a1) == 0x40, "Struct_140dcef20_a1 layout")
 
 namespace {
 // Struct_140dcef20_retVal: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASValue at the same offsets
 struct Struct_140dcef20_retVal {
-    unsigned char unk00;  // 00
+    unsigned char T;  // 00
     unsigned char _pad_1[0x7];
     int unk08;  // 08
     unsigned char _pad_C[0x4];
@@ -109,10 +110,10 @@ extern "C" void sub_140dcef20(GASFnCall* a1) {
         b);
 
     Struct_140dcef20_retVal* retVal = (Struct_140dcef20_retVal*)(*(int64_t*)&a1->Result);
-    if (retVal->unk00 >= 5) {
+    if (retVal->T >= 5) {
         GASValue_DropRefs((unsigned char*)retVal);
     }
-    retVal->unk00 = 4;
+    retVal->T = 4;
     retVal->unk08 = res;
 
     GString__DataDesc* strNode = (GString__DataDesc*)((uintptr_t)v15 & ~3ULL);

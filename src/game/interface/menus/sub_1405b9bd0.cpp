@@ -50,13 +50,13 @@ __forceinline unsigned FindIdx(PtrArr* arr /* src: GUESS (medium) */, void* valu
     } while (i < arr->size);
     return idx;
 }
-// Struct_1405b9bd0_self: a record only this function uses (three pointer arrays, then the lock at +0x48 and a mode flag at +0x50); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
+// Struct_1405b9bd0_self: a record only this function uses (three pointer arrays, then the lock at +0x48 and a mode flag at +0x50); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (the class is BSTEventSource, field names from there)
 struct Struct_1405b9bd0_self {
     PtrArr unk00;                       // 00  arrA
     PtrArr unk18;                       // 18  arrB
     PtrArr unk30;                       // 30  arrC
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only; the lock)
-    char unk50;                         // 50  flag
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only; the lock)
+    char notifying;                         // 50  flag
 };
 static_assert(sizeof(Struct_1405b9bd0_self) == 0x58, "Struct_1405b9bd0_self layout");
 // Opaque_1405b9bd0_item: an object the code only passes on, never accesses (the pointer being registered or removed); src: SHAPE (opaque placeholder, class not known)
@@ -69,8 +69,8 @@ extern "C" void sub_1405b9bd0(Struct_1405b9bd0_self* self /* src: GUESS (medium)
         return;
     itemCopy = item;
     LockRelease guard;  // src: GUESS (high) — RAII lock holder
-    BSAutoLock_BSSpinLock_ctor(&guard.p, self->unk48);
-    if (self->unk50) {
+    BSAutoLock_BSSpinLock_ctor(&guard.p, self->lock);
+    if (self->notifying) {
         PtrArr* arrC = &self->unk30;  // src: GUESS (medium)
         if (arrC->size == 0 || FindIdx(arrC, item) == 0xFFFFFFFF)
             BSTArray_Push_b9430(arrC, &itemCopy);

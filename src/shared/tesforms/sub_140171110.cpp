@@ -5,10 +5,10 @@
 struct BSExtraData;
 
 namespace {
-// Struct_140171110_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140171110_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of ExtraDataList, field names from there)
 struct Struct_140171110_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140171110_self) == 0x20, "Struct_140171110_self layout");
 }
@@ -29,7 +29,7 @@ struct LockGuard {
 }
 
 extern "C" void sub_140171110(Struct_140171110_self* self /* src: GUESS (medium) */) {
-    char* lock = (char*)&self->unk18;  // src: GUESS (high) BSReadWriteLock at +0x18
+    char* lock = (char*)&self->_lock;  // src: GUESS (high) BSReadWriteLock at +0x18
     BSReadWriteLock_LockForWrite(lock);
     LockGuard g(lock);  // src: GUESS (medium) RAII unlock on every exit path
     ExtraPersistentCell* entry = (ExtraPersistentCell*)BaseExtraList_GetExtraByType(self, 0x5b);  // src: GUESS (medium) query result, 0x5b is the lookup key [retyped entry -> ExtraPersistentCell: GUESS (confidence: low), read off the code]

@@ -2,10 +2,10 @@
 // Releases a string-like object's heap buffer (if any) and resets it to empty SSO state.
 
 namespace {
-// Struct_140a7ca90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140a7ca90_self: a record only this function uses, as far as it is known; src: SHAPE (the class is StructuredError, field names from there)
 struct Struct_140a7ca90_self {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* message;  // 10
     unsigned char _pad_18[0x8];
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
@@ -18,7 +18,7 @@ extern "C" void _invalid_parameter_noinfo_noreturn();
 extern "C" void sub_140a7ca90(Struct_140a7ca90_self* self) {
     unsigned long long n = self->unk28;
     if (n >= 0x10) {
-        char* ptr = self->unk10;
+        char* ptr = self->message;
         n += 1;
         if (n >= 0x1000) {
             unsigned long long base = *(unsigned long long*)(ptr - 8);
@@ -31,5 +31,5 @@ extern "C" void sub_140a7ca90(Struct_140a7ca90_self* self) {
     }
     self->unk20 = 0;
     self->unk28 = 0xf;
-    *(unsigned char*)&self->unk10 = 0;
+    *(unsigned char*)&self->message = 0;
 }

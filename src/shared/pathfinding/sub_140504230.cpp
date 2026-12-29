@@ -35,12 +35,12 @@ static_assert(sizeof(Struct_140504230_outPath) == 0x8, "Struct_140504230_outPath
 }
 
 namespace {
-// Struct_140504230_mesh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140504230_mesh: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSNavmesh, field names from there)
 struct Struct_140504230_mesh {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* vertices;  // 10
     unsigned char _pad_18[0x10];
-    Struct_140504230_unk28_el* unk28;  // 28
+    Struct_140504230_unk28_el* triangles;  // 28
 };
 static_assert(sizeof(Struct_140504230_mesh) == 0x30, "Struct_140504230_mesh layout");
 }
@@ -202,9 +202,9 @@ extern "C" unsigned char sub_140504230(float** query /* src: GUESS (medium) */, 
                     if (NavMeshSearchSLPoint_BuildPathToSafeStraightLine((char*)pf.data, (long long)&loc1, (long long)&loc2, (long long)&arr3.arr, (long long)&arr4.arr)) {
                         HitEntry* hit = (HitEntry*)(arr3.arr.data)[(unsigned int)(arr3.arr.size - 1)].unk00;
                         Struct_140504230_mesh* mesh = hit->mesh;
-                        unsigned short* triPtr = (unsigned short*)(mesh->unk28)[hit->idx].unk00;
+                        unsigned short* triPtr = (unsigned short*)(mesh->triangles)[hit->idx].unk00;
 
-                        float* verts0 = (float*)mesh->unk10;
+                        float* verts0 = (float*)mesh->vertices;
                         size_t offsetA = 3ULL * triPtr[0];
                         float center[3];
                         float x = verts0[offsetA];
@@ -214,7 +214,7 @@ extern "C" unsigned char sub_140504230(float** query /* src: GUESS (medium) */, 
                         float z = verts0[offsetA + 2];
                         center[2] = z;
 
-                        float* verts1 = (float*)mesh->unk10;
+                        float* verts1 = (float*)mesh->vertices;
                         size_t offsetB = 3ULL * triPtr[1];
                         x += verts1[offsetB];
                         center[0] = x;
@@ -223,7 +223,7 @@ extern "C" unsigned char sub_140504230(float** query /* src: GUESS (medium) */, 
                         z += verts1[offsetB + 2];
                         center[2] = z;
 
-                        float* verts2 = (float*)mesh->unk10;
+                        float* verts2 = (float*)mesh->vertices;
                         size_t offsetC = 3ULL * triPtr[2];
                         x += verts2[offsetC];
                         center[0] = x;

@@ -37,9 +37,10 @@ static_assert(sizeof(Struct_140778f10_target) == 0x18, "Struct_140778f10_target 
 
 namespace {
 // Struct_140778f10_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatGroup at the same offsets
 struct Struct_140778f10_item {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* memberArray;  // 20
     unsigned char _pad_28[0x8];
     unsigned int unk30;  // 30
     unsigned char _pad_34[0x4];
@@ -94,7 +95,7 @@ extern "C" void sub_140778f10(Struct_140778f10_self* self /* src: GUESS (medium)
                 unsigned subIdx = 0;  // src: GUESS (medium) sub-item index
                 if (item->unk30) {
                     do {
-                        unsigned handle = *(unsigned*)((char*)item->unk20 + 12 * subIdx);  // src: GUESS (medium) BSPointerHandle value
+                        unsigned handle = *(unsigned*)((char*)item->memberArray + 12 * subIdx);  // src: GUESS (medium) BSPointerHandle value
                         TESObjectREFR* refObj = 0;  // src: GUESS (medium) object resolved from handle [retyped refObj -> TESObjectREFR: GUESS (confidence: medium), read off the code]
                         unsigned objOut;  // src: GUESS (low) scratch out-param
                         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &refObj);

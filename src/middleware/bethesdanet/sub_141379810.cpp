@@ -13,13 +13,13 @@ static_assert(sizeof(Struct_141379810_unk23028) == 0x98, "Struct_141379810_unk23
 }
 
 namespace {
-// Struct_141379810_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141379810_a3: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
 struct Struct_141379810_a3 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int status;                 // 0C
+    unsigned int code;                 // 10
     unsigned char _pad_14[0x1E1C];
-    long long unk1E30;  // 1E30
+    long long context;  // 1E30
 };
 static_assert(sizeof(Struct_141379810_a3) == 0x1E38, "Struct_141379810_a3 layout");
 }
@@ -87,8 +87,8 @@ extern "C" long long* sub_141379810(Struct_141379810_a1* self /* src: GUESS (med
     char buffer[528];
 
     v17[0] = (long long)out;
-    unsigned unk10 = object->unk10;
-    unsigned unk0C = object->unk0C;
+    unsigned unk10 = object->code;
+    unsigned unk0C = object->status;
     long long errorMessage = (long long)bnet_HttpResponse_GetErrorMessage((char*)object, (long long*)errorStorage);
     Struct_141379810_v9* escapedMessage = (Struct_141379810_v9*)json_Unescape_768e0((void*)errorMessage, buffer);
     v22[0] = unk0C;
@@ -107,10 +107,10 @@ extern "C" long long* sub_141379810(Struct_141379810_a1* self /* src: GUESS (med
                                 : 0;
     (void)unusedCheck;
     long long mappedError = (*(long long (**)(void*, unsigned, unsigned))(*(char**)self + 0x28))(
-        self, object->unk0C, object->unk10);
+        self, object->status, object->code);
     (*(void (**)(void*, long long))(*(char**)self + 0x30))(self, mappedError);
     long long resultCode = ((long long (*)(unsigned, unsigned, long long))bnet_ResultFromHttpStatus_Thunk)(
-        object->unk0C, object->unk10, object->unk1E30);
+        object->status, object->code, object->context);
     if (bnet_HttpResponse_HasError((char*)object)) {
         (*(void (**)(void*, long long*, long long))(*(char**)self + 0x20))(self, out, resultCode);
     } else {

@@ -19,8 +19,9 @@ struct BindData {  // GFxResourceBindData
     GFxResource* resource;              // 00
     void* binding;                      // 08
 };
+// field names: those of GFxResourceBinding at the same offsets
 struct ResourceBinding {  // GFxResourceBinding
-    char unk00[8];                      // 00
+    char pHeap[8];                      // 00
     unsigned resourceCount;             // 08
     BindData* resources;                // 10
     char unk18[0x28];                   // 18

@@ -13,10 +13,10 @@ static_assert(sizeof(Struct_140cd3230_node) == 0x18, "Struct_140cd3230_node layo
 }
 
 namespace {
-// Struct_140cd3230_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140cd3230_self: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSTHashMap (confidence: medium), field names from there)
 struct Struct_140cd3230_self {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int good;  // 0C
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0xC0];
@@ -33,7 +33,7 @@ extern "C" unsigned long long sub_140cd3230(Struct_140cd3230_self* self /* src: 
     BSCRC32_CRC_8Bytes(&hash, *key);  // hash of the key (CRC32Calculator::SizeOf64 per known names)
     Struct_140cd3230_node* buckets = (Struct_140cd3230_node*)self->unkE0;  // src: GUESS (medium)
     if (buckets) {
-        Struct_140cd3230_node* node = &buckets[hash & (unsigned long long)(self->unk0C - 1)];  // src: GUESS (medium)
+        Struct_140cd3230_node* node = &buckets[hash & (unsigned long long)(self->good - 1)];  // src: GUESS (medium)
         if (node->unk10) {
             // walk the chain; a match ends the loop with its value, reaching the sentinel ends it with 0
             bool found = false;

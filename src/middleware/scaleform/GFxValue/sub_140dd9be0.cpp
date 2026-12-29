@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_140dd9be0_s2) == 0x58, "Struct_140dd9be0_s2 layout")
 }
 
 namespace {
-// Struct_140dd9be0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140dd9be0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GFxButtonCharacterDef, field names from there)
 struct Struct_140dd9be0_a1 {
     unsigned char _pad_0[0x20];
     char unk20;  // 20
@@ -39,8 +39,8 @@ struct Struct_140dd9be0_a1 {
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
     unsigned long long unk30;           // 30
     unsigned char _pad_38[0x8];
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
-    unsigned long long unk48;           // 48
+    unsigned char ButtonActions_Data[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned long long ButtonActions_Size;           // 48
 };
 static_assert(sizeof(Struct_140dd9be0_a1) == 0x50, "Struct_140dd9be0_a1 layout");
 }
@@ -192,7 +192,7 @@ extern "C" void sub_140dd9be0(Struct_140dd9be0_a1* a1, GFxLoadProcess* a2, int t
             } while (GFxButtonRecord_Read(&rec, (char*)a2, 7, 0));
         }
         FreeBuf(rec.data);
-        SkyArr32* actArr = (SkyArr32*)&a1->unk40;
+        SkyArr32* actArr = (SkyArr32*)&a1->ButtonActions_Data;
         sub_140ddb190(actArr, actArr->size + 1);
         char* s1 = (char*)a2->pAltStream;
         if (!s1)
@@ -269,7 +269,7 @@ extern "C" void sub_140dd9be0(Struct_140dd9be0_a1* a1, GFxLoadProcess* a2, int t
             if (!s0)
                 s0 = (char*)&a2->ProcessInfo_Stream___vftable;
             GFxStream_SetPosition(s0, offsetPos);
-            SkyArr32* actArr = (SkyArr32*)&a1->unk40;
+            SkyArr32* actArr = (SkyArr32*)&a1->ButtonActions_Data;
             for (;;) {
                 Struct_140d271d0* s = (Struct_140d271d0*)(char*)a2->pAltStream;
                 if (!s)
@@ -285,7 +285,7 @@ extern "C" void sub_140dd9be0(Struct_140dd9be0_a1* a1, GFxLoadProcess* a2, int t
                 unsigned int nextOff = ((unsigned int)buf[pos + 1] << 8) | (unsigned int)buf[pos];
                 s->unk4C = pos + 2;
                 int curPos = Scaleform_GFx_LoadProcess_Tell((char*)a2);
-                unsigned long long newActSize = a1->unk48 + 1;
+                unsigned long long newActSize = a1->ButtonActions_Size + 1;
                 unsigned long long oldActSize = actArr->size;
                 int targetPos = curPos + (int)nextOff;
                 if (newActSize < oldActSize) {

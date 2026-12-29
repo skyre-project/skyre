@@ -12,10 +12,10 @@ struct Opaque_14081b6d0_center;
 struct Opaque_14081b6d0_heldRef;
 
 namespace {
-// Struct_14081b6d0_recordList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14081b6d0_recordList: a record only this function uses, as far as it is known; src: SHAPE (the class is CombatGroup, field names from there)
 struct Struct_14081b6d0_recordList {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* memberArray;  // 20
     unsigned char _pad_28[0x8];
     unsigned int unk30;  // 30
     unsigned char _pad_34[0x4];
@@ -47,7 +47,7 @@ extern "C" long long sub_14081b6d0(Struct_14081b6d0_recordList* recordList /* sr
     unsigned char resolvedPos[24];  // src: GUESS (medium) (output of GetPositionAndLocation)
     TESObjectREFR* refObj = 0;  // src: GUESS (medium) [retyped refObj -> TESObjectREFR: GUESS (confidence: medium), read off the code]
     for (size_t offset = 0;; offset += 12) {
-        unsigned handle = *(unsigned*)(offset + (char*)recordList->unk20);  // src: GUESS (medium)
+        unsigned handle = *(unsigned*)(offset + (char*)recordList->memberArray);  // src: GUESS (medium)
         refObj = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &refObj);
         Opaque_14081b6d0_heldRef* heldRef = (Opaque_14081b6d0_heldRef*)refObj;  // src: GUESS (medium) // keeps a reference alive until the end of this iteration

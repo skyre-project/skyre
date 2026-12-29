@@ -54,14 +54,15 @@ static_assert(sizeof(Struct_1414c1e80_mgr_unk92F8) == 0x814, "Struct_1414c1e80_m
 
 namespace {
 // Struct_1414c1e80_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSScript::Internal::VirtualMachine at the same offsets
 struct Struct_1414c1e80_mgr {
     Struct_1414c1e80_unk00* unk00;  // 00
     unsigned char _pad_8[0x10];
     unsigned char unk18[0x92E0];            // 18
-    Struct_1414c1e80_mgr_unk92F8* unk92F8;  // 92F8
-    Struct_1414c1e80_mgr_unk9300* unk9300;  // 9300
-    Struct_1414c1e80_mgr_unk9308* unk9308;  // 9308
-    Struct_1414c1e80_mgr_unk9310* unk9310;  // 9310
+    Struct_1414c1e80_mgr_unk92F8* stacksToResume;  // 92F8
+    Struct_1414c1e80_mgr_unk9300* stacksToResumeOverflow;  // 9300
+    Struct_1414c1e80_mgr_unk9308* stacksToSuspend;  // 9308
+    Struct_1414c1e80_mgr_unk9310* stacksToSuspendOverflow;  // 9310
 };
 static_assert(sizeof(Struct_1414c1e80_mgr) == 0x9318, "Struct_1414c1e80_mgr layout");
 }
@@ -90,7 +91,7 @@ extern "C" unsigned char sub_1414c1e80(Struct_1414c1e80_mgr* mgr /* src: GUESS (
 
     ctxRefs[0] = akStorage;
     ctxRefs[1] = &mgr->unk18;
-    value = mgr->unk9308->unk810 + mgr->unk9310->unk10;
+    value = mgr->stacksToSuspend->unk810 + mgr->stacksToSuspendOverflow->unk10;
     if ((char)akStorage->swapBytes != 0)
         value = _byteswap_ulong(value);
 
@@ -107,19 +108,19 @@ extern "C" unsigned char sub_1414c1e80(Struct_1414c1e80_mgr* mgr /* src: GUESS (
 
     success = (err == 0);
     if (err == 0) {
-        BSScript_Internal_WriteSuspendedStackQueue(mgr->unk9308, &ctx);
-        BSTArray_ForEach(mgr->unk9310, &ctx);
+        BSScript_Internal_WriteSuspendedStackQueue(mgr->stacksToSuspend, &ctx);
+        BSTArray_ForEach(mgr->stacksToSuspendOverflow, &ctx);
         success = ok;
     }
 
     if (!success) {
         result = 0;
     } else if (BSStream_WriteUInt32(akStorage,
-                                    mgr->unk9300->unk10 + mgr->unk92F8->unk810)) {
+                                    mgr->stacksToResumeOverflow->unk10 + mgr->stacksToResume->unk810)) {
         result = 0;
     } else {
-        BSScript_Internal_WriteSuspendedStackQueue(mgr->unk92F8, &ctx);
-        BSTArray_ForEach(mgr->unk9300, &ctx);
+        BSScript_Internal_WriteSuspendedStackQueue(mgr->stacksToResume, &ctx);
+        BSTArray_ForEach(mgr->stacksToResumeOverflow, &ctx);
         result = ok;
         if (result)
             return result;

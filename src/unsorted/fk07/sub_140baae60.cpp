@@ -5,21 +5,22 @@
 
 namespace {
 // Struct_140baae60_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkpSerializedAgentNnEntry at the same offsets
 struct Struct_140baae60_p {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    unsigned char unk30;                // 30
+    unsigned long long bodyA;           // 10
+    unsigned long long bodyB;           // 18
+    unsigned long long bodyAId;           // 20
+    unsigned long long bodyBId;           // 28
+    unsigned char useEntityIds;                // 30
     unsigned char _pad_31[0xF];
     unsigned short unk40;  // 40
     unsigned char _pad_42[0xE];
     unsigned long long unk50;           // 50
-    unsigned short unk58;               // 58
-    unsigned short unk5A;               // 5A
+    unsigned short atom_info_rollingFrictionMultiplier_value;               // 58
+    unsigned short atom_info_internalData1_value;               // 5A
     unsigned char unk5C[0x8];           // 5C
     unsigned char unk64[0x8];           // 64
     unsigned int unk6C;                 // 6C
@@ -39,8 +40,8 @@ struct Struct_140baae60_p {
     unsigned long long unk150;          // 150
     unsigned int unk158;                // 158
     unsigned int unk15C;                // 15C
-    unsigned int unk160;                // 160
-    unsigned int unk164;                // 164
+    unsigned int endianCheckBuffer;                // 160
+    unsigned int version;                // 164
 };
 static_assert(sizeof(Struct_140baae60_p) == 0x168, "Struct_140baae60_p layout");
 }
@@ -51,15 +52,15 @@ extern "C" void* sub_140baae60(Struct_140baae60_p* self) {
     Struct_140baae60_p* p = self;
     p->unk08 = 0x1FFFF;
     p->unk00 = vtbl_1419fa800;
-    p->unk10 = 0;
-    p->unk18 = 0;
-    p->unk20 = -1;
-    p->unk28 = -1;
-    p->unk30 = 0;
+    p->bodyA = 0;
+    p->bodyB = 0;
+    p->bodyAId = -1;
+    p->bodyBId = -1;
+    p->useEntityIds = 0;
     p->unk40 = 0x19;
     p->unk50 = 0x30000;
-    p->unk5A = 0;
-    p->unk58 = 0;
+    p->atom_info_internalData1_value = 0;
+    p->atom_info_rollingFrictionMultiplier_value = 0;
     _ReadWriteBarrier();
     (*(uint64_t*)&p->unk5C) = 0;
     (*(uint64_t*)&p->unk64) = 0;
@@ -79,9 +80,9 @@ extern "C" void* sub_140baae60(Struct_140baae60_p* self) {
     p->unk150 = 0;
     p->unk158 = 0;
     p->unk15C = 0x80000000u;
-    p->unk160 = 0x103;
+    p->endianCheckBuffer = 0x103;
     volatile uint32_t tmp = 0;
-    p->unk164 = 1;
+    p->version = 1;
     tmp = 0;
     return self;
 }

@@ -12,9 +12,10 @@ static_assert(sizeof(Struct_140391bf0_unk00) == 0x10, "Struct_140391bf0_unk00 la
 
 namespace {
 // Struct_140391bf0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BGSInstancedQuestObjective at the same offsets
 struct Struct_140391bf0_a1 {
-    Struct_140391bf0_unk00* unk00;      // 00
-    unsigned int unk08;                 // 08
+    Struct_140391bf0_unk00* Objective;      // 00
+    unsigned int instanceID;                 // 08
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140391bf0_a1) == 0x10, "Struct_140391bf0_a1 layout");
@@ -25,7 +26,7 @@ extern "C" char* SkipIDTagPrefix(char** p);  // 14020d100
 extern "C" void BGSQuestInstanceText_ParseString(void* a, void* p, int n);  // 140399c40
 
 extern "C" void sub_140391bf0(Struct_140391bf0_a1* self /* src: GUESS (medium) */, void* object /* src: GUESS (low) */) {
-    char* v4 = SkipIDTagPrefix((char**)self->unk00);
+    char* v4 = SkipIDTagPrefix((char**)self->Objective);
     BSString_Set_0d710((BSStr*)object, v4, 0);
-    BGSQuestInstanceText_ParseString(object, self->unk00->unk08, self->unk08);
+    BGSQuestInstanceText_ParseString(object, self->Objective->unk08, self->instanceID);
 }

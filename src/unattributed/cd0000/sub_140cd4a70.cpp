@@ -4,9 +4,9 @@
 #include "types/BSAudioManager.h"
 
 namespace {
-// Struct_140cd4a70_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140cd4a70_holder: a record only this function uses, as far as it is known; src: SHAPE (the class is BSSoundCategoryHandle, field names from there)
 struct Struct_140cd4a70_holder {
-    void* unk00;  // 00
+    void* category;  // 00
 };
 static_assert(sizeof(Struct_140cd4a70_holder) == 0x8, "Struct_140cd4a70_holder layout");
 }
@@ -18,11 +18,11 @@ extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 extern "C" void BSAudioManager_CategoryFade(BSAudioManager*, void*, unsigned short, int);  // 140ccbd30
 
 extern "C" void sub_140cd4a70(Struct_140cd4a70_holder* holder /* src: GUESS (medium) */, Opaque_140cd4a70_a2* fadeValue /* src: GUESS (low) */, unsigned short msgId /* src: GUESS (low) */) {
-    BSISoundCategory* obj = (BSISoundCategory*)holder->unk00;  // src: GUESS (medium) [retyped obj -> BSISoundCategory: GUESS (confidence: medium), read off the code]
+    BSISoundCategory* obj = (BSISoundCategory*)holder->category;  // src: GUESS (medium) [retyped obj -> BSISoundCategory: GUESS (confidence: medium), read off the code]
     if (obj) {
         // vtable slot 7 (offset 0x38) is called before the message is queued
         ((void (*)(void*, void*))(*(BSISoundCategory_vtbl**)obj)->SetCategoryAttenuation)(obj, fadeValue);
         BSAudioManager* audioManager = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium)
-        BSAudioManager_CategoryFade(audioManager, holder->unk00, msgId, 0);
+        BSAudioManager_CategoryFade(audioManager, holder->category, msgId, 0);
     }
 }

@@ -16,8 +16,9 @@ static_assert(sizeof(Struct_140d18b00_v10) == 0x18, "Struct_140d18b00_v10 layout
 
 namespace {
 // Struct_140d18b00_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASValue at the same offsets
 struct Struct_140d18b00_v6 {
-    char unk00;  // 00
+    char T;  // 00
     unsigned char _pad_1[0x7];
     double unk08;  // 08
 };
@@ -43,10 +44,10 @@ extern "C" void sub_140d18b00(GASFnCall* object /* src: GUESS (low) */) {
         if (unk00 == EndPtr)
             quietNaN = GASNumberUtil_NaN();
         Struct_140d18b00_v6* unk08 = (Struct_140d18b00_v6*)(char*)object->Result;
-        if ((unsigned char)unk08->unk00 >= 5)
+        if ((unsigned char)unk08->T >= 5)
             GASValue_DropRefs((unsigned char*)unk08);
         unk08->unk08 = quietNaN;
-        unk08->unk00 = 3;
+        unk08->T = 3;
         Struct_140d18b00_v10* v7 = textValue;
         if ((v7->unk10)-- == 1)
             GASStringNode_ReleaseNode((Obj*)v7);

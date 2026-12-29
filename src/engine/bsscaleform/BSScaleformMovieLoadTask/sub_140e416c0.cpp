@@ -59,21 +59,21 @@ static_assert(sizeof(Struct_140e416c0_text) == 0x28, "Struct_140e416c0_text layo
 struct Opaque_140e416c0_merged;
 
 namespace {
-// Struct_140e416c0_outChar: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140e416c0_outChar: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxTextFormat, field names from there)
 struct Struct_140e416c0_outChar {
-    int unk00;  // 00
+    int RefCount;  // 00
     unsigned char _pad_4[0xC];
-    unsigned long long unk10;  // 10
+    unsigned long long FontList_pHeap;  // 10
     unsigned char _pad_18[0x8];
     unsigned long long unk20;           // 20
-    void* unk28;                        // 28
-    void* unk30;                        // 30
-    int unk38;                          // 38
-    unsigned short unk3C;               // 3C
-    unsigned short unk3E;               // 3E
-    unsigned char unk40;                // 40
+    void* pImageDesc;                        // 28
+    void* pFontHandle;                        // 30
+    int Color;                          // 38
+    unsigned short LetterSpacing;               // 3C
+    unsigned short FontSize;               // 3E
+    unsigned char FormatFlags;                // 40
     unsigned char _pad_41[0x1];
-    unsigned short unk42;  // 42
+    unsigned short PresentMask;  // 42
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140e416c0_outChar) == 0x48, "Struct_140e416c0_outChar layout");

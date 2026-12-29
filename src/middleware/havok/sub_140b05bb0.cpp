@@ -27,10 +27,10 @@ static_assert(sizeof(Struct_140b05bb0_result) == 0x60, "Struct_140b05bb0_result 
 }
 
 namespace {
-// Struct_140b05bb0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140b05bb0_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkbContext, field names from there)
 struct Struct_140b05bb0_a2 {
     unsigned char _pad_0[0x8];
-    Struct_140b05bb0_unk08* unk08;  // 08
+    Struct_140b05bb0_unk08* behavior;  // 08
 };
 static_assert(sizeof(Struct_140b05bb0_a2) == 0x10, "Struct_140b05bb0_a2 layout");
 }
@@ -106,7 +106,7 @@ extern "C" long long sub_140b05bb0(hkbAttachmentModifier* self, Struct_140b05bb0
             self->attacheeRB = 0;
         }
         Struct_140b05bb0_v13* attachment = (Struct_140b05bb0_v13*)self->attachment;
-        char* unkB8 = a2->unk08->unkB8;
+        char* unkB8 = a2->behavior->unkB8;
         char* attacheeContext = (char*)attachment->unk58;
         if (self->sendToAttacheeOnDetach.id != -1 && attacheeContext) {
             NotifyKey k;

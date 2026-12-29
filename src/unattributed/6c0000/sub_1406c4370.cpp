@@ -39,6 +39,7 @@ static_assert(sizeof(Struct_1406c4370_flagPtr) == 0x8, "Struct_1406c4370_flagPtr
 
 namespace {
 // Struct_1406c4370_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSResponse at the same offsets
 struct Struct_1406c4370_table {
     unsigned char _pad_0[0x1C];
     unsigned int unk1C;  // 1C
@@ -46,7 +47,7 @@ struct Struct_1406c4370_table {
     void* unk28;  // 28
     unsigned char _pad_30[0x8];
     void* unk38;                        // 38
-    void* unk40;                        // 40
+    void* backupResponse;                        // 40
 };
 static_assert(sizeof(Struct_1406c4370_table) == 0x48, "Struct_1406c4370_table layout");
 }
@@ -107,7 +108,7 @@ extern "C" unsigned char sub_1406c4370(Struct_1406c4370_table* table /* src: GUE
     }
     goto done;
 notFound: {
-    BSResponse* parent = (BSResponse*)table->unk40;  // src: GUESS (medium)
+    BSResponse* parent = (BSResponse*)table->backupResponse;  // src: GUESS (medium)
     if (parent)
         result = sub_1406c4370((Struct_1406c4370_table*)parent, key, subject, context, flagPtr);
     else

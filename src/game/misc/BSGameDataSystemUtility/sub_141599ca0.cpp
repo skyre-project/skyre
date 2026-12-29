@@ -4,15 +4,15 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_141599ca0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141599ca0_self: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSGameDataSystemUtility (confidence: medium), field names from there)
 struct Struct_141599ca0_self {
     unsigned char _pad_0[0x698];
-    unsigned char unk698[0x8];          // 698  src: SHAPE (embedded object: address only)
+    unsigned char addedSearchPaths[0x8];          // 698  src: SHAPE (embedded object: address only)
     unsigned int unk6A0;                // 6A0
     unsigned char _pad_6A4[0x4];
     unsigned int unk6A8;  // 6A8
     unsigned char _pad_6AC[0x4];
-    void* unk6B0;  // 6B0
+    void* searchPathAddedCallback;  // 6B0
 };
 static_assert(sizeof(Struct_141599ca0_self) == 0x6B8, "Struct_141599ca0_self layout");
 }
@@ -50,7 +50,7 @@ struct FixedStrGuard {
 
 extern "C" void sub_141599ca0(Struct_141599ca0_self* self /* src: GUESS (high) */, const char* name /* src: GUESS (medium) */) {
     FixedStrGuard str(name);  // src: GUESS (medium) (temp fixed string wrapper)
-    char*** arr = (char***)&self->unk698;  // src: GUESS (high) (array base at +0x698)
+    char*** arr = (char***)&self->addedSearchPaths;  // src: GUESS (high) (array base at +0x698)
     unsigned int size = self->unk6A8;  // src: GUESS (high) (count at +0x6A8)
     char** it = size ? *arr : nullptr;  // src: GUESS (medium) (scan cursor)
     for (;;) {
@@ -73,7 +73,7 @@ extern "C" void sub_141599ca0(Struct_141599ca0_self* self /* src: GUESS (high) *
     if (FileFinder_pFinder)
         FileFinder_AddPath(FileFinder_pFinder, str.data);
 
-    void (*cb)(const char*) = (void (*)(const char*))self->unk6B0;  // src: GUESS (high) (callback slot at +0x6B0)
+    void (*cb)(const char*) = (void (*)(const char*))self->searchPathAddedCallback;  // src: GUESS (high) (callback slot at +0x6B0)
     if (cb)
         cb(name);
 }

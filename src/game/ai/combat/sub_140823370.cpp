@@ -8,17 +8,18 @@
 
 namespace {
 // Struct_140823370_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatEquipment at the same offsets
 struct Struct_140823370_owner {
-    void* unk00;                        // 00
+    void* itemArray;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned unk10;  // 10
     unsigned char _pad_14[0x4];
-    unsigned int unk18;                 // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
+    unsigned int slotMask;                 // 18
+    float equipmentScore;                        // 1C
+    float equipmentMaxRange;                        // 20
+    float equipmentOptimalRange;                        // 24
+    float equipmentMinimumRange;                        // 28
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140823370_owner) == 0x30, "Struct_140823370_owner layout");
@@ -41,27 +42,27 @@ struct AllocFunctor {
 extern "C" char sub_140823370(Struct_140823370_owner* owner /* src: GUESS (medium) */, CombatInventoryItem* entry /* src: GUESS (high) */) {
     AllocFunctor allocator;  // src: GUESS (medium)
     unsigned entryFlags = entry->itemSlot.unk08;  // src: GUESS (medium)
-    unsigned ownerFlags = owner->unk18;  // src: GUESS (medium)
+    unsigned ownerFlags = owner->slotMask;  // src: GUESS (medium)
     if (entryFlags & ownerFlags)
         return 0;
-    owner->unk18 = ownerFlags | entryFlags;
+    owner->slotMask = ownerFlags | entryFlags;
     allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocator.self = owner;
     unsigned slot = BSTArrayBase_AddUninitialized(&owner->unk10, &allocator, owner->unk08, 8);  // src: GUESS (medium)
     if (slot != 0xFFFFFFFF) {
-        ((char**)owner->unk00)[slot] = (char*)entry;
+        ((char**)owner->itemArray)[slot] = (char*)entry;
         _InterlockedIncrement((volatile long*)&entry->_refCount);
     }
-    if (!((int (*)(void*))(*(CombatInventoryItem_vtbl**)(entry))->GetCategory)(entry) && fCombatInventoryEquipmentMinScoreMult * owner->unk1C < entry->itemScore) {
+    if (!((int (*)(void*))(*(CombatInventoryItem_vtbl**)(entry))->GetCategory)(entry) && fCombatInventoryEquipmentMinScoreMult * owner->equipmentScore < entry->itemScore) {
         float maxRange = entry->GetMaxRange();  // src: GUESS (medium)
-        if (maxRange >= owner->unk28) {
-            owner->unk1C = owner->unk1C + entry->itemScore;
+        if (maxRange >= owner->equipmentMinimumRange) {
+            owner->equipmentScore = owner->equipmentScore + entry->itemScore;
             if (maxRange > 0.0f) {
-                float curMinRange = owner->unk20;  // src: GUESS (low)
-                owner->unk20 = (curMinRange < maxRange) ? curMinRange : maxRange;
+                float curMinRange = owner->equipmentMaxRange;  // src: GUESS (low)
+                owner->equipmentMaxRange = (curMinRange < maxRange) ? curMinRange : maxRange;
                 float optRange = entry->GetOptimalRange();  // src: GUESS (medium)
-                float curOptRange = owner->unk24;  // src: GUESS (low)
-                owner->unk24 = (curOptRange < optRange) ? curOptRange : optRange;
+                float curOptRange = owner->equipmentOptimalRange;  // src: GUESS (low)
+                owner->equipmentOptimalRange = (curOptRange < optRange) ? curOptRange : optRange;
             }
         }
     }

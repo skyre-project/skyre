@@ -11,11 +11,11 @@ static_assert(sizeof(Struct_140d59430_unk118) == 0x40, "Struct_140d59430_unk118 
 }
 
 namespace {
-// Struct_140d59430_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d59430_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASFnCall, field names from there)
 struct Struct_140d59430_a1 {
     unsigned char _pad_0[0x30];
-    char* unk30;                        // 30
-    int unk38;                          // 38
+    char* Env;                        // 30
+    int NArgs;                          // 38
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140d59430_a1) == 0x40, "Struct_140d59430_a1 layout");
@@ -43,11 +43,11 @@ extern "C" void GFxDrawingContext_CurveTo(char* p, float a, float b, float c, fl
 extern "C" long long sub_140d59430(Struct_140d59430_a1* a1) {
     long long result = GFx_SpriteGetTarget((char*)a1);
     Struct_140d59430_v3* v3 = (Struct_140d59430_v3*)result;
-    if (result && a1->unk38 >= 4) {
-        float r6 = GASValue_ToNumber((Val*)GASFnCall_Arg((char*)a1, 0), a1->unk30);
-        float r7 = GASValue_ToNumber((Val*)GASFnCall_Arg((char*)a1, 1), a1->unk30);
-        float r8 = GASValue_ToNumber((Val*)GASFnCall_Arg((char*)a1, 2), a1->unk30);
-        double d9 = GASValue_ToNumber((Val*)GASFnCall_Arg((char*)a1, 3), a1->unk30);
+    if (result && a1->NArgs >= 4) {
+        float r6 = GASValue_ToNumber((Val*)GASFnCall_Arg((char*)a1, 0), a1->Env);
+        float r7 = GASValue_ToNumber((Val*)GASFnCall_Arg((char*)a1, 1), a1->Env);
+        float r8 = GASValue_ToNumber((Val*)GASFnCall_Arg((char*)a1, 2), a1->Env);
+        double d9 = GASValue_ToNumber((Val*)GASFnCall_Arg((char*)a1, 3), a1->Env);
         float r9 = d9;
         char* v12 = v3->unk320;
         if (!v12) {

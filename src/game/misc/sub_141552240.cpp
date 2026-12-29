@@ -5,11 +5,11 @@
 struct BSIStream;
 
 namespace {
-// Struct_141552240_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141552240_self: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSShader (confidence: medium), field names from there)
 struct Struct_141552240_self {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x30];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
+    unsigned char vertexShaders[0x30];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char pixelShaders[0x8];           // 58  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141552240_self) == 0x60, "Struct_141552240_self layout");
 }
@@ -18,7 +18,7 @@ extern "C" long long BSShaderPackageManager_LoadShadersFromStream(void*, BSIStre
 extern "C" unsigned int BSShaderPackageManager_FlushPendingShaders(void*);  // 141562bf0
 
 extern "C" char sub_141552240(Struct_141552240_self* self /* src: GUESS (medium) */, BSIStream* context /* src: GUESS (low) */) {
-    BSShaderPackageManager_LoadShadersFromStream(g_BSShaderManager_Free_ptr, context, &self->unk28, &self->unk58);
+    BSShaderPackageManager_LoadShadersFromStream(g_BSShaderManager_Free_ptr, context, &self->vertexShaders, &self->pixelShaders);
     BSShaderPackageManager_FlushPendingShaders(g_BSShaderManager_Free_ptr);
     return 1;
 }

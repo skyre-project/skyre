@@ -26,10 +26,10 @@ static_assert(sizeof(Struct_140dd8890_r1) == 0x138, "Struct_140dd8890_r1 layout"
 }
 
 namespace {
-// Struct_140dd8890_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140dd8890_v15: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxCharacter, field names from there)
 struct Struct_140dd8890_v15 {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char Matrix_1[0x8];  // 58  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140dd8890_v15) == 0x60, "Struct_140dd8890_v15 layout");
 }
@@ -118,7 +118,7 @@ extern "C" GFxButtonCharacter* sub_140dd8890(GFxButtonCharacter* self, float* a2
         if (buttonRecord->unk50 != 0x40000 && (buttonRecord->unk5C & 1) != 0 && wideIndex < self->unk128) {
             Struct_140dd8890_v15* v15 = (Struct_140dd8890_v15*)((char**)self->unk120)[wideIndex];
             if (v15) {
-                mat1 = *(Matrix2D*)&v15->unk58;
+                mat1 = *(Matrix2D*)&v15->Matrix_1;
                 if (GFxASCharacter_IsUsedAsMask(v15, true)) {
                     long long perspective3D = GFxCharacter_GetPerspective3D((char*)v15, 1);
                     long long view3D = GFxCharacter_GetView3D((char*)v15, 1);

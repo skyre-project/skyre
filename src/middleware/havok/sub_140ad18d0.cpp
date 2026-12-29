@@ -6,9 +6,10 @@
 
 namespace {
 // Struct_140ad18d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkbEventQueue at the same offsets
 struct Struct_140ad18d0_self {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* events;                        // 00
+    int capacity;                          // 08
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140ad18d0_self) == 0x10, "Struct_140ad18d0_self layout");
@@ -17,9 +18,9 @@ extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned long DAT_14325a844;
 
 extern "C" void sub_140ad18d0(Struct_140ad18d0_self* self) {
-    int n = self->unk08;
+    int n = self->capacity;
     if (n != 0) {
-        void* p0 = self->unk00;
+        void* p0 = self->events;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* mgr = tls->heap;
         mgr->blockFree(p0, n * 24);

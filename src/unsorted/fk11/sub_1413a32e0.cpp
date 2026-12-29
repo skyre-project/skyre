@@ -36,11 +36,11 @@ static_assert(sizeof(Struct_1413a32e0_dst_s2) == 0x18, "Struct_1413a32e0_dst_s2 
 }
 
 namespace {
-// Struct_1413a32e0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1413a32e0_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
 struct Struct_1413a32e0_a2 {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int status;                          // 0C
+    int code;                          // 10
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1413a32e0_a2) == 0x18, "Struct_1413a32e0_a2 layout");
@@ -162,8 +162,8 @@ extern "C" __int64 sub_1413a32e0(void* client /* src: GUESS (medium) */, Struct_
         }
     }
 
-    int v_10 = reply->unk10;
-    int v_c = reply->unk0C;
+    int v_10 = reply->code;
+    int v_c = reply->status;
 
     EntryPair tmp(v_c, v_10, accum);
 
@@ -189,7 +189,7 @@ extern "C" __int64 sub_1413a32e0(void* client /* src: GUESS (medium) */, Struct_
 
     __int64 res = reinterpret_cast<VFunc28>(vtbl->unk28)(
         client,
-        reply->unk0C,
-        reply->unk10);
+        reply->status,
+        reply->code);
     return reinterpret_cast<VFunc30>(vtbl->unk30)(client, res);
 }

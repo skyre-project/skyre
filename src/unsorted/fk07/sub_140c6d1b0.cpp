@@ -47,9 +47,9 @@ struct Opaque_140c6d1b0_parentWrap;
 struct Opaque_140c6d1b0_sc;
 
 namespace {
-// Struct_140c6d1b0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140c6d1b0_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkDataClass, field names from there)
 struct Struct_140c6d1b0_a2 {
-    void* unk00;  // 00
+    void* impl;  // 00
 };
 static_assert(sizeof(Struct_140c6d1b0_a2) == 0x8, "Struct_140c6d1b0_a2 layout");
 }
@@ -93,7 +93,7 @@ struct HkArrayTemp {
 }
 
 extern "C" __int64 sub_140c6d1b0(char* writerState /* src: GUESS (low) */, Struct_140c6d1b0_a2* classDesc /* src: GUESS (low) */) {
-    if (!classDesc->unk00)
+    if (!classDesc->impl)
         return 0;
 
     char* name0 = hkDataClass_getName((char*)classDesc);

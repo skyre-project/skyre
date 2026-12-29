@@ -9,6 +9,7 @@
 
 namespace {
 // Struct_140df6220_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxExporterInfoImpl at the same offsets
 struct Struct_140df6220_a1 {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
@@ -17,8 +18,8 @@ struct Struct_140df6220_a1 {
     unsigned short unk18;               // 18
     unsigned char _pad_1A[0x2];
     unsigned int unk1C;                 // 1C
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
+    unsigned long long Prefix;           // 20
+    unsigned long long SWFName;           // 28
     void* unk30;                        // 30
     unsigned long long unk38;           // 38
 };
@@ -176,15 +177,15 @@ extern "C" void sub_140df6220(Struct_140df6220_a1* a1, Struct_140d271d0* a2, uns
 
     uintptr_t p1 = (str1 & ~3ULL) + 0xC;
     const char* arg1 = p1 ? (const char*)p1 : str_Empty_19;
-    BSFixedString_Set(&a1->unk20, arg1);
+    BSFixedString_Set(&a1->Prefix, arg1);
 
     uintptr_t p2 = (str2 & ~3ULL) + 0xC;
     const char* arg2 = p2 ? (const char*)p2 : str_Empty_19;
-    BSFixedString_Set(&a1->unk28, arg2);
+    BSFixedString_Set(&a1->SWFName, arg2);
 
     a1->unk1C = flags;
-    a1->unk10 = (a1->unk28 & ~3ULL) + 0xC;
-    a1->unk08 = (a1->unk20 & ~3ULL) + 0xC;
+    a1->unk10 = (a1->SWFName & ~3ULL) + 0xC;
+    a1->unk08 = (a1->Prefix & ~3ULL) + 0xC;
 
     GArrayData_Resize_f6770((unsigned long long*)&a1->unk30, finalSize);
     uint64_t outCount = a1->unk38;

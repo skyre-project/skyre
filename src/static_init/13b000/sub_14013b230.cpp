@@ -7,9 +7,9 @@
 #include "global_names.h"
 
 namespace {
-// Struct_14013b230_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14013b230_self: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be basic_stringbuf (confidence: medium), field names from there)
 struct Struct_14013b230_self {
-    void* unk00;                        // 00
+    void* __vftable;                        // 00
     unsigned char _pad_8[0x10];
     void* unk18;                        // 18
     void* unk20;                        // 20
@@ -20,8 +20,8 @@ struct Struct_14013b230_self {
     void* unk50;                        // 50
     void* unk58;                        // 58
     unsigned char _pad_60[0x8];
-    unsigned long long unk68;           // 68
-    int unk70;                          // 70
+    unsigned long long seekhigh;           // 68
+    int mystate;                          // 70
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_14013b230_self) == 0x78, "Struct_14013b230_self layout");
@@ -37,7 +37,7 @@ extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);  
 
 extern "C" void* sub_14013b230(Struct_14013b230_self* self, unsigned long long* a2) {
     sub_1417c85a8(self);
-    self->unk00 = (void*)std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_vftable;
+    self->__vftable = (void*)std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_vftable;
     unsigned long long v4 = a2[2];
     char* src = (char*)a2;
     if (a2[3] >= 0x10u)
@@ -50,18 +50,18 @@ extern "C" void* sub_14013b230(Struct_14013b230_self* self, unsigned long long* 
     if (v4) {
         char* buffer = (char*)MemoryManager_AllocAligned_0ec50(v4);
         crt_memcpy(buffer, src, v4);
-        *(char**)self->unk68 = buffer + v4;
+        *(char**)self->seekhigh = buffer + v4;
         *(char**)self->unk18 = buffer;
         *(char**)self->unk38 = buffer;
         *(unsigned int*)self->unk50 = (unsigned)v4;
-        unsigned long long unk68 = self->unk68;
+        unsigned long long unk68 = self->seekhigh;
         *(char**)self->unk20 = buffer;
         *(char**)self->unk40 = buffer;
         *(unsigned int*)self->unk58 = (unsigned)(unk68 - (unsigned long long)buffer);
         unk70 = 1;
     } else {
-        self->unk68 = 0;
+        self->seekhigh = 0;
     }
-    self->unk70 = unk70;
+    self->mystate = unk70;
     return self;
 }

@@ -93,14 +93,15 @@ struct Struct_1413ae3c0_self {
 static_assert(offsetof(Struct_1413ae3c0_self, unk23028) == 0x23028, "Struct_1413ae3c0_self layout");
 
 // Struct_1413ae3c0_response: the HTTP answer; src: SHAPE
+// field names: those of HttpResponse at the same offsets
 struct Struct_1413ae3c0_response {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int status;                          // 0C
+    int code;                          // 10
     unsigned char _pad_14[0x1E1C];
-    unsigned long long unk1E30;  // 1E30
+    unsigned long long context;  // 1E30
 };
-static_assert(offsetof(Struct_1413ae3c0_response, unk1E30) == 0x1E30, "Struct_1413ae3c0_response layout");
+static_assert(offsetof(Struct_1413ae3c0_response, context) == 0x1E30, "Struct_1413ae3c0_response layout");
 
 // Struct_1413ae3c0_errorText: bnet FixedString<512> filled by the converter; src: SHAPE (FO4 name of sub_14142f3a0)
 struct Struct_1413ae3c0_errorText {
@@ -168,7 +169,7 @@ extern "C" Struct_1413ae3c0_out* sub_1413ae3c0(Struct_1413ae3c0_self* self /* sr
     const void* account = out;
     sub_1413ae8e0(self, response);
     const unsigned long long resultCode =
-        (unsigned long long)bnet_ResultFromCoreError(response->unk0C, response->unk10, response->unk1E30);
+        (unsigned long long)bnet_ResultFromCoreError(response->status, response->code, response->context);
 
     if (bnet_HttpResponse_HasError(response)) {
         self->vtbl->fail(self, out, resultCode);

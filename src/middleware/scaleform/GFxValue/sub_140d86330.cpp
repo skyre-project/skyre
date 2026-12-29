@@ -13,14 +13,14 @@
 #include "global_names.h"
 
 namespace {
-// Struct_140d86330_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d86330_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASGlobalContext, field names from there)
 struct Struct_140d86330_a2 {
     unsigned char _pad_0[0xF8];
     unsigned char unkF8[0x408];         // F8  src: SHAPE (embedded object: address only)
     unsigned char unk500[0x20];         // 500  src: SHAPE (embedded object: address only)
-    char* unk520;                       // 520
+    char* pHeap;                       // 520
     unsigned char _pad_528[0x28];
-    char* unk550;  // 550
+    char* pGlobal;  // 550
 };
 static_assert(sizeof(Struct_140d86330_a2) == 0x558, "Struct_140d86330_a2 layout");
 }
@@ -112,7 +112,7 @@ extern "C" GASFunctionRef* sub_140d86330(GASFunctionRef* functionRef, Struct_140
     stringContext.env = (char*)object;
     stringContext.type = 8;
 
-    char* heap = object->unk520;
+    char* heap = object->pHeap;
     GVClass_141a2e6c8* v6 = (GVClass_141a2e6c8*)(*(char* (**)(char*, int, int))(*(char**)heap + 0x50))(heap, 0x70, 0);
     if (v6) {
         GASCFunctionObject_ctor_16080((void**)v6, (void**)&stringContext, (void*)GASMovieClipLoader_GlobalCtor);
@@ -127,7 +127,7 @@ extern "C" GASFunctionRef* sub_140d86330(GASFunctionRef* functionRef, Struct_140
 
     unsigned int propertyFlags;
     long long flags;
-    heap = object->unk520;
+    heap = object->pHeap;
     Struct_140d86330_v7* pthis = (Struct_140d86330_v7*)(*(char* (**)(char*, int, int))(*(char**)heap + 0x50))(heap, 0xb0, 0);
     if (pthis) {
         Struct_140d86330_v8* prototype = (Struct_140d86330_v8*)GASGlobalContext_GetPrototype((char*)object, 1);
@@ -177,7 +177,7 @@ extern "C" GASFunctionRef* sub_140d86330(GASFunctionRef* functionRef, Struct_140
     GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)&object->unk500, &object->unk500, (void**)&kv, 0xb8908ffcb768f022ULL);
     ReleaseMasked((char*)flags);
 
-    GASCFunctionObject* g = (GASCFunctionObject*)object->unk550;
+    GASCFunctionObject* g = (GASCFunctionObject*)object->pGlobal;
     ((unsigned char*)&propertyFlags)[0] = 0;
     Struct_140d17a90* vt2 = (Struct_140d17a90*)g->objectInterfaceVtable;
     unsigned char tmp[0x20];

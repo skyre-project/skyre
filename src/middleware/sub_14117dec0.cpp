@@ -14,12 +14,12 @@ static_assert(sizeof(Struct_14117dec0_self_3) == 0xA0, "Struct_14117dec0_self_3 
 }
 
 namespace {
-// Struct_14117dec0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14117dec0_self_2: the part of an object this function uses; src: SHAPE (a view, the class is GMemoryHeapPT, field names from there)
 struct Struct_14117dec0_self_2 {
     unsigned char _pad_0[0x90];
     char* unk90;  // 90
     unsigned char _pad_98[0x30];
-    char* unkC8;  // C8
+    char* pEngine;  // C8
 };
 static_assert(sizeof(Struct_14117dec0_self_2) == 0xD0, "Struct_14117dec0_self_2 layout");
 }
@@ -58,7 +58,7 @@ extern "C" void EmptyFunction_91110();  // 141191110
 extern "C" void sub_14117dec0(Struct_14117dec0_self_2* self) {
     CRITICAL_SECTION* cs = (CRITICAL_SECTION*)((Struct_14117dec0_self_3*)self)->unk98;
     EnterCriticalSection(cs);
-    Struct_14117dec0_c8* c8 = (Struct_14117dec0_c8*)self->unkC8;
+    Struct_14117dec0_c8* c8 = (Struct_14117dec0_c8*)self->pEngine;
     ((void (*)(void*, void*))EmptyFunction_91110)(&c8->unk38, c8->unk28);
     Struct_14117dec0_v3* unk90 = (Struct_14117dec0_v3*)self->unk90;
     char* unk88 = (char*)((Struct_14117dec0_self_3*)self)->unk88;

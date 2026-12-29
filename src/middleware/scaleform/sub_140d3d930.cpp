@@ -11,13 +11,14 @@ static_assert(sizeof(Struct_140d3d930_a1_2) == 0x18, "Struct_140d3d930_a1_2 layo
 
 namespace {
 // Struct_140d3d930_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BlurFilterParams at the same offsets
 struct Struct_140d3d930_a1 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int blurY;                 // 08
+    unsigned int passes;                 // 0C
+    unsigned int offsetX;                 // 10
     unsigned char _pad_14[0x8];
-    unsigned int unk1C;  // 1C
+    unsigned int color2;  // 1C
     unsigned char _pad_20[0x8];
     unsigned int unk28;                 // 28
     unsigned char unk2C[0x4];           // 2C  src: SHAPE (embedded object: address only)
@@ -27,11 +28,11 @@ static_assert(sizeof(Struct_140d3d930_a1) == 0x30, "Struct_140d3d930_a1 layout")
 extern "C" char* GRenderer_Cxform_ctor(char* a);  // 140d6dcf0
 
 extern "C" char* sub_140d3d930(Struct_140d3d930_a1* a1) {
-    a1->unk0C = 0x40A00000u;
-    a1->unk08 = 0;
-    a1->unk10 = 0x40A00000u;
+    a1->passes = 0x40A00000u;
+    a1->blurY = 0;
+    a1->offsetX = 0x40A00000u;
     *(unsigned long long*)((Struct_140d3d930_a1_2*)a1)->unk14 = 1ULL;
-    a1->unk1C = 0;
+    a1->color2 = 0;
     a1->unk28 = 0x3F800000u;
     GRenderer_Cxform_ctor((char*)&a1->unk2C);
     return (char*)a1;

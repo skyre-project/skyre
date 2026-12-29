@@ -41,10 +41,11 @@ struct Struct_1413c3030_request {
 static_assert(offsetof(Struct_1413c3030_request, unk23028) == 0x23028, "unk23028");
 
 // Struct_1413c3030_response: src: SHAPE
+// field names: those of HttpResponse at the same offsets
 struct Struct_1413c3030_response {
     unsigned char _pad_0[0xC];
-    unsigned int unkC;                  // 0C
-    unsigned int unk10;                 // 10
+    unsigned int status;                  // 0C
+    unsigned int code;                 // 10
 };
 static_assert(sizeof(Struct_1413c3030_response) == 0x14, "Struct_1413c3030_response layout");
 
@@ -129,8 +130,8 @@ extern "C" void sub_1413c3030(Struct_1413c3030_request* self /* src: GUESS (high
     }
 
     Struct_1413c3030_error error;
-    error.code = response->unkC;
-    error.subCode = response->unk10;
+    error.code = response->status;
+    error.subCode = response->code;
     ClearText(&error.message);
     FixedString_Append_8baf0((char*)&error.message, text.data, text.length);
     ClearText(&error.detail);
@@ -145,6 +146,6 @@ extern "C" void sub_1413c3030(Struct_1413c3030_request* self /* src: GUESS (high
     FixedString_Append_8baf0((char*)&stored->detail, error.detail.data, error.detail.length);
 
     void** vtbl = self->vtbl;
-    void* report = ((ErrorFn)vtbl[0x28 / 8])(self, response->unkC, response->unk10);
+    void* report = ((ErrorFn)vtbl[0x28 / 8])(self, response->status, response->code);
     ((ReportFn)vtbl[0x30 / 8])(self, report);
 }

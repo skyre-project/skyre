@@ -14,12 +14,13 @@ struct LoadStates {
 };
 static_assert(offsetof(LoadStates, parseControl) == 0x50, "layout");
 
+// field names: those of GFxLoadProcess at the same offsets
 struct LoadProcess {
     char unk00[0x18];                   // 00
     LoadStates* loadStates;             // 18
     char unk20[0x18];                   // 20
     void* movieData;                    // 38
-    char unk40[0x8];                    // 40
+    char pDataDef_Unsafe[0x8];                    // 40
     char processInfo[0x280];            // 48  GFxSWFProcessInfo
     char header[0x8];                   // 2C8
 };

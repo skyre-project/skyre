@@ -6,25 +6,26 @@
 
 namespace {
 // Struct_1410b5980_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkArray at the same offsets
 struct Struct_1410b5980_a1 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    void* data;                        // 00
+    unsigned int size;                 // 08
+    unsigned int capacityAndFlags;                 // 0C
 };
 static_assert(sizeof(Struct_1410b5980_a1) == 0x10, "Struct_1410b5980_a1 layout");
 }
 extern "C" char DAT_1420bce08[];
 extern "C" void sub_1410b5980(Struct_1410b5980_a1* a1) {
     try {
-        a1->unk08 = 0;
-        int v = a1->unk0C;
+        a1->size = 0;
+        int v = a1->capacityAndFlags;
         if (v < 0) {
-            a1->unk00 = 0;
-            a1->unk0C = 0x80000000;
+            a1->data = 0;
+            a1->capacityAndFlags = 0x80000000;
         } else {
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->unk00, (unsigned)(8 * (v & 0x3fffffff)));
-            a1->unk00 = 0;
-            a1->unk0C = 0x80000000;
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->data, (unsigned)(8 * (v & 0x3fffffff)));
+            a1->data = 0;
+            a1->capacityAndFlags = 0x80000000;
         }
     } catch (...) {
         throw;

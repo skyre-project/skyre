@@ -34,17 +34,17 @@ static_assert(sizeof(Struct_140e66a90_unk68) == 0x20, "Struct_140e66a90_unk68 la
 }
 
 namespace {
-// Struct_140e66a90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140e66a90_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be GFxMesh (confidence: medium), field names from there)
 struct Struct_140e66a90_a1 {
-    unsigned int unk00;                 // 00
+    unsigned int StyleCount;                 // 00
     unsigned int unk04;                 // 04
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int FillType;  // 10
     unsigned char _pad_14[0x4];
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
     unsigned char _pad_28[0x8];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char TriangleIndicesCache[0x8];  // 30  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140e66a90_a1) == 0x38, "Struct_140e66a90_a1 layout");
 }
@@ -75,7 +75,7 @@ extern "C" long long sub_140e66a90(Struct_140e66a90_a1* self, GFxDisplayContext*
         void* ptrs[3] = {0, 0, 0};
         if (fillsSize) {
             unsigned int i = 0;
-            if (self->unk00) {
+            if (self->StyleCount) {
                 do {
                     unsigned int idx = *ARRAY_ELEMENT(unsigned int, ((Struct_140e66a90_self_h*)self)->unk04, i);
                     char* z = imgAdjustMatrices ? (char*)&((Struct_140e66a90_imgAdjustMatrices_el*)imgAdjustMatrices)[idx] : 0;
@@ -84,18 +84,18 @@ extern "C" long long sub_140e66a90(Struct_140e66a90_a1* self, GFxDisplayContext*
                             ptrs[i] = outs[i].b;
                     }
                     ++i;
-                } while (i < self->unk00);
+                } while (i < self->StyleCount);
             }
         }
         ((void (*)(void*, unsigned int, void*, void*, void*))(*(void***)r15)[0x128 / 8])(
-            r15, self->unk10, ptrs[0], ptrs[1], ptrs[2]);
+            r15, self->FillType, ptrs[0], ptrs[1], ptrs[2]);
     } else if (fillsSize) {
         unsigned int idx = self->unk04;
         char* z = imgAdjustMatrices ? (char*)&((Struct_140e66a90_imgAdjustMatrices_el*)imgAdjustMatrices)[idx] : 0;
         GFxFillStyle_Apply((unsigned char*)&((GFxFillStyle*)pfills)[idx], object, scaleMultiplier, z);
     }
     IdxRec idxRec;
-    idxRec.p = &self->unk30;
+    idxRec.p = &self->TriangleIndicesCache;
     idxRec.flag = 0;
     ((void (*)(void*, unsigned long long, unsigned int, unsigned int, void*))(*(void***)r15)[0xe0 / 8])(
         r15, self->unk18, *(unsigned int*)&self->unk20, 1, &idxRec);

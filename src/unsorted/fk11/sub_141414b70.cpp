@@ -5,11 +5,11 @@
 #include <new>
 
 namespace {
-// Struct_141414b70_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141414b70_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
 struct Struct_141414b70_a2 {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int status;                          // 0C
+    int code;                          // 10
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141414b70_a2) == 0x18, "Struct_141414b70_a2 layout");
@@ -155,7 +155,7 @@ extern "C" __int64 sub_141414b70(uint64_t* client /* src: GUESS (medium) */, Str
         ++cur;
     }
 
-    TempEntry tmp(reply->unk0C, reply->unk10, buf);
+    TempEntry tmp(reply->status, reply->code, buf);
 
     Struct_141414b70_dst* dst = (Struct_141414b70_dst*)client[0x4605];
     dst->unkD0 = tmp.f0;
@@ -173,6 +173,6 @@ extern "C" __int64 sub_141414b70(uint64_t* client /* src: GUESS (medium) */, Str
 
     uint64_t vtbl = *client;
     __int64 dispatchResult = (*(__int64(__fastcall**)(uint64_t*, uint32_t, uint32_t))(vtbl + 0x28))(
-        client, reply->unk0C, reply->unk10);
+        client, reply->status, reply->code);
     return (*(__int64(__fastcall**)(uint64_t*, __int64))(vtbl + 0x30))(client, dispatchResult);
 }

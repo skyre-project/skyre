@@ -256,10 +256,10 @@ struct Struct_140669920_mat {
 static_assert(sizeof(Struct_140669920_mat) == 0x80, "Struct_140669920_mat layout");
 }
 namespace {
-// Struct_140669920_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140669920_entry: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of InventoryEntryData, field names from there)
 struct Struct_140669920_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* extraLists;  // 08
 };
 static_assert(sizeof(Struct_140669920_entry) == 0x10, "Struct_140669920_entry layout");
 }
@@ -1001,7 +1001,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
                 AIProcess_SetCurrentWeapon(actor->unkF8, 0, false, 0);
             Opaque_140669920_mem2* mem2 = (Opaque_140669920_mem2*)MemoryManager_Allocate_0b9f0(0x18);
             Struct_140669920_entry* entry = (Struct_140669920_entry*)(mem2 ? InventoryEntryData_ctor(mem2, item, 1) : 0);
-            Struct_140228200* list = (Struct_140228200*)entry->unk08;
+            Struct_140228200* list = (Struct_140228200*)entry->extraLists;
             if (xlist) {
                 if (list->unk00) {
                     HeapInit();

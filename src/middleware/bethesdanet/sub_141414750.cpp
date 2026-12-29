@@ -53,14 +53,15 @@ struct Struct_141414750_self {
 static_assert(offsetof(Struct_141414750_self, request) == 0x23028, "Struct_141414750_self request");
 
 // Struct_141414750_response: the HTTP answer; src: SHAPE (unk<offset>)
+// field names: those of HttpResponse at the same offsets
 struct Struct_141414750_response {
     unsigned char _pad_0[0xC];
-    int unkC;                           // 0C
-    int unk10;                          // 10
+    int status;                           // 0C
+    int code;                          // 10
     unsigned char _pad_14[0x1E30 - 0x14];
-    unsigned long long unk1E30;  // 1E30
+    unsigned long long context;  // 1E30
 };
-static_assert(offsetof(Struct_141414750_response, unk1E30) == 0x1E30, "Struct_141414750_response layout");
+static_assert(offsetof(Struct_141414750_response, context) == 0x1E30, "Struct_141414750_response layout");
 
 typedef void* (*DeleterFn)(void*);
 
@@ -144,7 +145,7 @@ extern "C" Struct_141414750_result* sub_141414750(Struct_141414750_self* self /*
                                                   Struct_141414750_result* out /* src: GUESS (high) */,
                                                   Struct_141414750_response* response /* src: GUESS (high) */) {
     sub_141414b70(self, response);
-    unsigned long long result = bnet_ResultFromCoreError(response->unkC, response->unk10, response->unk1E30);
+    unsigned long long result = bnet_ResultFromCoreError(response->status, response->code, response->context);
 
     if (bnet_HttpResponse_HasError(response)) {
         self->request->resultCode = result;

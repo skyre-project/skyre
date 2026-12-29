@@ -9,9 +9,10 @@
 
 namespace {
 // Struct_140df9ae0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GMsgFormat at the same offsets
 struct Struct_140df9ae0_self {
     unsigned char _pad_0[0x9];
-    unsigned char unk09;  // 09
+    unsigned char FirstArgNum;  // 09
     unsigned char _pad_A[0x1D6];
     void* unk1E0;  // 1E0
     unsigned char _pad_1E8[0x200];
@@ -49,5 +50,5 @@ extern "C" void sub_140df9ae0(Struct_140df9ae0_self* self, GString* a) {
             nextMatchingEntry = GMsgFormat_NextFormatter((char*)self);
         } while (nextMatchingEntry != 0);
     }
-    self->unk09 = self->unk09 + 1;
+    self->FirstArgNum = self->FirstArgNum + 1;
 }

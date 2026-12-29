@@ -5,10 +5,10 @@
 #include <intrin.h>
 
 namespace {
-// Struct_140a825a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140a825a0_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of Reader, field names from there)
 struct Struct_140a825a0_a1 {
     unsigned char _pad_0[0x70];
-    long long unk70;  // 70
+    long long begin;  // 70
 };
 static_assert(sizeof(Struct_140a825a0_a1) == 0x78, "Struct_140a825a0_a1 layout");
 }
@@ -67,9 +67,9 @@ extern "C" unsigned char sub_140a825a0(Struct_140a825a0_a1* self /* src: GUESS (
         unsigned int d = o->unk08;
         o->unk08 = d ^ ((((unsigned short)negative) ^ ((unsigned short)d)) & 0x100);
         g.f = negative ^ ((((unsigned short)negative) ^ ((unsigned short)d)) & 0x100);
-        long long startOffset = object->unk08 - self->unk70;
+        long long startOffset = object->unk08 - self->begin;
         *(long long*)(Deque_Back((char*)self) + 0x18) = startOffset;
-        long long endOffset = object->unk10 - self->unk70;
+        long long endOffset = object->unk10 - self->begin;
         *(long long*)(Deque_Back((char*)self) + 0x20) = endOffset;
         r = 1;
     }

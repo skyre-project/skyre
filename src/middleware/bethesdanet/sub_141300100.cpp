@@ -4,10 +4,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_141300100_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141300100_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is JsonText, field names from there)
 struct Struct_141300100_a1 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long text;           // 00
+    unsigned long long length;           // 08
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
     unsigned char unk20;                // 20
@@ -21,12 +21,12 @@ extern "C" void* sub_141300100(Struct_141300100_a1* self /* src: GUESS (medium) 
     unsigned long long bits;
     memcpy(&bits, &value, 8);
     try {
-        self->unk00 = 0;
-        self->unk08 = 0;
+        self->text = 0;
+        self->length = 0;
         self->unk10 = 0;
         self->unk18 = 0;
         self->unk20 = 0;
-        self->unk08 = self->unk00;
+        self->length = self->text;
         bnet_impl_detail_FixedString_format(self, str_F, bits, formatArgs);
     } catch (...) {
         throw;

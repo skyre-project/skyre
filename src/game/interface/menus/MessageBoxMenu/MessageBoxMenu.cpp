@@ -45,11 +45,11 @@ struct Struct_140962a90_a0 {
 }
 
 namespace {
-// Struct_1409624b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1409624b0_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of IMenu, field names from there)
 struct Struct_1409624b0_self {
     void* unk00;                        // 00
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char uiMovie[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1409624b0_self) == 0x18, "Struct_1409624b0_self layout");
 }
@@ -210,7 +210,7 @@ MessageBoxMenu* MessageBoxMenu::Construct() {
     self->unk00 = MessageBoxMenu_vftable;
     ((char*)self)[0x30] = 0;
     // register this menu with the Scaleform manager
-    BSScaleformManager_pInstance->LoadMovie((IMenu*)self, (void**)&self->unk10, str_MessageBox, 2, 0.0f);
+    BSScaleformManager_pInstance->LoadMovie((IMenu*)self, (void**)&self->uiMovie, str_MessageBox, 2, 0.0f);
     ((char*)self)[0x18] = 10;
     this->menuFlags = 0x11;
     this->inputContext = 1;

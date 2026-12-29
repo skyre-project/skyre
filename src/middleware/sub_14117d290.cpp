@@ -3,11 +3,11 @@
 #include <windows.h>
 
 namespace {
-// Struct_14117d290_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14117d290_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GMemoryHeapPT, field names from there)
 struct Struct_14117d290_a1 {
     unsigned char _pad_0[0x98];
     unsigned char unk98[0x30];          // 98  src: SHAPE (embedded object: address only)
-    char* unkC8;                        // C8
+    char* pEngine;                        // C8
 };
 static_assert(sizeof(Struct_14117d290_a1) == 0xD0, "Struct_14117d290_a1 layout");
 }
@@ -17,7 +17,7 @@ extern "C" unsigned long long GHeapPT_AllocEngine_GetFootprint(char* a);  // 141
 extern "C" unsigned long long sub_14117d290(Struct_14117d290_a1* a1) {
     CRITICAL_SECTION* cs = (CRITICAL_SECTION*)&a1->unk98;
     EnterCriticalSection(cs);
-    unsigned long long r = GHeapPT_AllocEngine_GetFootprint(a1->unkC8);
+    unsigned long long r = GHeapPT_AllocEngine_GetFootprint(a1->pEngine);
     LeaveCriticalSection(cs);
     return r;
 }

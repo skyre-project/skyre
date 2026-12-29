@@ -7,11 +7,12 @@
 
 namespace {
 // Struct_140ba6760_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkpSerializedTrack1nInfo at the same offsets
 struct Struct_140ba6760_a1 {
-    void* unk00;                        // 00
+    void* sectors;                        // 00
     int unk08;                          // 08
     int unk0C;                          // 0C
-    void* unk10;                        // 10
+    void* subTracks;                        // 10
     int unk18;                          // 18
     int unk1C;                          // 1C
 };
@@ -28,7 +29,7 @@ extern "C" void sub_140ba6760(Struct_140ba6760_a1* a1) {
         if (a1->unk08 > 0) {
             size_t off = 0;
             do {
-                void* e = *(void**)((char*)a1->unk00 + off);
+                void* e = *(void**)((char*)a1->sectors + off);
                 if (e) {
                     hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                     hkMemoryAllocator* obj = tv->heap;
@@ -44,7 +45,7 @@ extern "C" void sub_140ba6760(Struct_140ba6760_a1* a1) {
         if (a1->unk18 > 0) {
             size_t off = 0;
             do {
-                void* e = *(void**)((char*)a1->unk10 + off);
+                void* e = *(void**)((char*)a1->subTracks + off);
                 if (e) {
                     sub_140ba6760((Struct_140ba6760_a1*)e);
                     hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -59,15 +60,15 @@ extern "C" void sub_140ba6760(Struct_140ba6760_a1* a1) {
     a1->unk18 = 0;
     if (a1->unk1C >= 0) {
         unsigned int sz = ((unsigned int)a1->unk1C & 0x3fffffff) << 3;
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->unk10, sz);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->subTracks, sz);
     }
-    a1->unk10 = 0;
+    a1->subTracks = 0;
     a1->unk1C = 0x80000000u;
     a1->unk08 = 0;
     if (a1->unk0C >= 0) {
         unsigned int sz = ((unsigned int)a1->unk0C & 0x3fffffff) << 3;
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->unk00, sz);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->sectors, sz);
     }
     a1->unk0C = 0x80000000u;
-    a1->unk00 = 0;
+    a1->sectors = 0;
 }

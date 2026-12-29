@@ -4,13 +4,14 @@
 
 namespace {
 // Struct_140da6250_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASFnCall at the same offsets
 struct Struct_140da6250_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* Result;                        // 08
+    void* ThisPtr;                        // 10
     unsigned char _pad_18[0x18];
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* Env;                        // 30
+    int NArgs;                          // 38
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140da6250_a1) == 0x40, "Struct_140da6250_a1 layout");
@@ -18,8 +19,9 @@ static_assert(sizeof(Struct_140da6250_a1) == 0x40, "Struct_140da6250_a1 layout")
 
 namespace {
 // Struct_140da6250_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASValue at the same offsets
 struct Struct_140da6250_v12 {
-    char unk00;  // 00
+    char T;  // 00
     unsigned char _pad_1[0x7];
     char unk08;  // 08
     unsigned char _pad_9[0x7];
@@ -46,33 +48,33 @@ struct Obj {
 }
 
 extern "C" void sub_140da6250(Struct_140da6250_a1* object /* src: GUESS (low) */) {
-    if (object->unk38 > 0) {
+    if (object->NArgs > 0) {
         char* v2 = GASFnCall_Arg((char*)object, 0);
-        long long otherObject = GASValue_ToObject(v2, (long long*)object->unk30);
+        long long otherObject = GASValue_ToObject(v2, (long long*)object->Env);
         if (otherObject) {
             if (GASFnCall_CheckThisPtr((void**)object, 0x11)) {
                 Obj v[4];
-                char* unk10 = (char*)object->unk10;
+                char* unk10 = (char*)object->ThisPtr;
                 v[0].tag = 0;
                 v[1].tag = 0;
                 v[2].tag = 0;
                 v[3].tag = 0;
                 char* thisRectangle = unk10 ? unk10 - 0x20 : 0;
                 double rect[4] = {0, 0, 0, 0};
-                GASRectangleObject_GetProperties_a8cf0(thisRectangle, (long long)object->unk30, rect);
-                GFxObject_GetRectangleProperties((long long)object->unk30, otherObject, (char*)&v[0]);
+                GASRectangleObject_GetProperties_a8cf0(thisRectangle, (long long)object->Env, rect);
+                GFxObject_GetRectangleProperties((long long)object->Env, otherObject, (char*)&v[0]);
                 if (v[0].tag && v[0].tag != 0xA && v[1].tag && v[1].tag != 0xA &&
                     v[2].tag && v[2].tag != 0xA && v[3].tag && v[3].tag != 0xA) {
-                    double otherHeight = GASValue_ToNumber((Val*)&v[3], (char*)object->unk30);
-                    double otherWidth = GASValue_ToNumber((Val*)&v[2], (char*)object->unk30);
-                    double otherY = GASValue_ToNumber((Val*)&v[1], (char*)object->unk30);
-                    double otherX = GASValue_ToNumber((Val*)&v[0], (char*)object->unk30);
+                    double otherHeight = GASValue_ToNumber((Val*)&v[3], (char*)object->Env);
+                    double otherWidth = GASValue_ToNumber((Val*)&v[2], (char*)object->Env);
+                    double otherY = GASValue_ToNumber((Val*)&v[1], (char*)object->Env);
+                    double otherX = GASValue_ToNumber((Val*)&v[0], (char*)object->Env);
                     bool isContained = rect[2] >= otherWidth + otherX && rect[3] >= otherHeight + otherY &&
                                        otherX >= rect[0] && otherY >= rect[1];
-                    Struct_140da6250_v12* unk08 = (Struct_140da6250_v12*)object->unk08;
+                    Struct_140da6250_v12* unk08 = (Struct_140da6250_v12*)object->Result;
                     GASValue_DropRefs((unsigned char*)unk08);
                     unk08->unk08 = isContained;
-                    unk08->unk00 = 2;
+                    unk08->T = 2;
                 }
             } else {
                 GASFnCall_ThisPtrError((char*)object, "Rectangle", 0, 0);

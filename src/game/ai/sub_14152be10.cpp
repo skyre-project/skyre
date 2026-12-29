@@ -9,10 +9,10 @@ struct NiCamera;
 struct NiCullingProcess;
 
 namespace {
-// Struct_14152be10_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14152be10_dst: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of NiCullingProcess, field names from there)
 struct Struct_14152be10_dst {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* camera;  // 18
     unsigned char _pad_20[0x8C];
     unsigned int unkAC;                 // AC
     unsigned int unkB0;                 // B0
@@ -42,10 +42,10 @@ struct Struct_14152be10_dst {
     unsigned int unk110;                // 110
     unsigned int unk114;                // 114
     unsigned int unk118;                // 118
-    unsigned char unk11C;               // 11C
-    unsigned char unk11D;               // 11D
-    unsigned char unk11E;               // 11E
-    unsigned char unk11F;               // 11F
+    unsigned char cameraRelatedUpdates;               // 11C
+    unsigned char updateAccumulateFlag;               // 11D
+    unsigned char ignorePreprocess;               // 11E
+    unsigned char doCustomCullPlanes;               // 11F
     unsigned char _pad_120[0x1];
     unsigned char unk121;  // 121
     unsigned char _pad_122[0x3006E];
@@ -98,16 +98,16 @@ extern "C" NiCullingProcess* sub_14152be10(int mode /* src: GUESS (medium) */, S
             sub_141586c90((BSParabolicCullingProcess*)dst, (NiCamera*)src->unk10, src->unk54, 0);
             BSParabolicCullingProcess_SetBackHemisphereAccumulator((BSParabolicCullingProcess*)dst, src->unk08);
         } else {
-            dst->unk18 = (char*)src->unk10;
+            dst->camera = (char*)src->unk10;
         }
         *(char**)&((NiAccumulator*)src->unk00)->camera = (char*)src->unk10;
-        dst->unk11E = src->unk5E;
+        dst->ignorePreprocess = src->unk5E;
         dst->unk30198 = src->unk50;
         dst->unk301A0 = src->unk18;
-        dst->unk11C = src->unk60;
+        dst->cameraRelatedUpdates = src->unk60;
         dst->unk30190 = src->unk28;
-        dst->unk11F = src->unk5F;
-        dst->unk11D = src->unk62;
+        dst->doCustomCullPlanes = src->unk5F;
+        dst->updateAccumulateFlag = src->unk62;
         if (src->unk5F) {
             // copy 28 dwords of custom cull planes into dst+0xac..0x118
             unsigned int* customPlanes = (unsigned int*)src->unk38;  // src: GUESS (low)

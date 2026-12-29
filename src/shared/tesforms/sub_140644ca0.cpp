@@ -10,16 +10,16 @@
 #include <intrin.h>
 
 namespace {
-// Struct_140644ca0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140644ca0_self: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSTEventSource (confidence: medium), field names from there)
 struct Struct_140644ca0_self {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    signed char unk50;                  // 50
+    unsigned char pendingRegisters[0x18];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char pendingUnregisters[0x18];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only)
+    signed char notifying;                  // 50
 };
 static_assert(sizeof(Struct_140644ca0_self) == 0x54, "Struct_140644ca0_self layout");
 }
@@ -84,13 +84,13 @@ __forceinline unsigned FindIdx(PtrArr* a, void* v) {
 
 extern "C" void sub_140644ca0(Struct_140644ca0_self* self /* src: GUESS (high) */, Opaque_140644ca0_event* event /* src: GUESS (low) */) {
     LockRelease g;  // src: GUESS (medium) scope guard releasing the spin lock on exit
-    BSAutoLock_BSSpinLock_ctor(&g.p, &self->unk48);  // BSAutoLock<BSSpinLock>
+    BSAutoLock_BSSpinLock_ctor(&g.p, &self->lock);  // BSAutoLock<BSSpinLock>
     PtrArr* live = (PtrArr*)self;  // src: GUESS (medium) live sink list
-    PtrArr* add = (PtrArr*)&self->unk18;  // src: GUESS (medium) pending-add list
-    PtrArr* rem = (PtrArr*)&self->unk30;  // src: GUESS (medium) pending-remove list
+    PtrArr* add = (PtrArr*)&self->pendingRegisters;  // src: GUESS (medium) pending-add list
+    PtrArr* rem = (PtrArr*)&self->pendingUnregisters;  // src: GUESS (medium) pending-remove list
 
-    unsigned char wasDispatching = self->unk50;  // src: GUESS (medium) re-entrancy flag
-    self->unk50 = 1;
+    unsigned char wasDispatching = self->notifying;  // src: GUESS (medium) re-entrancy flag
+    self->notifying = 1;
     if (!wasDispatching && add->size) {
         unsigned n = add->size;  // src: GUESS (high) pending-add count
         if (n) {
@@ -128,7 +128,7 @@ extern "C" void sub_140644ca0(Struct_140644ca0_self* self /* src: GUESS (high) *
         }
     }
 
-    self->unk50 = wasDispatching;
+    self->notifying = wasDispatching;
     if (!wasDispatching && rem->size) {
         unsigned n = rem->size;  // src: GUESS (high) pending-remove count
         if (n) {

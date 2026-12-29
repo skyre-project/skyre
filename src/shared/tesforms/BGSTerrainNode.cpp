@@ -83,10 +83,10 @@ static_assert(sizeof(Struct_140519350_unk08) == 0xF8, "Struct_140519350_unk08 la
 }
 
 namespace {
-// Struct_140519350_bodyA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140519350_bodyA: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BGSTerrainChunk, field names from there)
 struct Struct_140519350_bodyA {
     unsigned char _pad_0[0x21];
-    unsigned char unk21;  // 21
+    unsigned char attached;  // 21
 };
 static_assert(sizeof(Struct_140519350_bodyA) == 0x22, "Struct_140519350_bodyA layout");
 }
@@ -183,11 +183,11 @@ namespace {
 struct Struct_140517da0_childSibling;
 }
 namespace {
-// Struct_140517da0_childBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140517da0_childBlock: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BGSTerrainChunk, field names from there)
 struct Struct_140517da0_childBlock {
     unsigned char _pad_0[0x8];
-    Struct_140517da0_childSibling* unk08;  // 08
-    void* unk10;                           // 10
+    Struct_140517da0_childSibling* landMesh;  // 08
+    void* waterNode;                           // 10
 };
 static_assert(sizeof(Struct_140517da0_childBlock) == 0x18, "Struct_140517da0_childBlock layout");
 }
@@ -757,7 +757,7 @@ long long BGSTerrainNode::Update() {
         if (linkA) {
             if (((linkA->unk0C & 0x70000000u) + 0xD0000000u & 0xEFFFFFFFu) == 0) {
                 Struct_140519350_bodyA* bodyA = (Struct_140519350_bodyA*)((Struct_140519350_unk00*)this->chunkHandle.unk00)->unk28;  // src: GUESS (medium)
-                if (bodyA->unk21)
+                if (bodyA->attached)
                     BGSTerrainChunk_Hide((char*)bodyA);
             }
         }
@@ -998,11 +998,11 @@ bool BGSTerrainNode::UpdateTerrain(float* aViewPosition /* name src: FO4_PDB */,
 
     if ((unsigned char)(nodeFlags >> 2) & 1) {
         Struct_140517da0_childBlock* childBlock = (Struct_140517da0_childBlock*)((Struct_140517da0_unk08*)self->chunkHandle)->unk28;  // src: GUESS (low)
-        NiNode* childHead = (NiNode*)childBlock->unk10;  // src: GUESS (low)
+        NiNode* childHead = (NiNode*)childBlock->waterNode;  // src: GUESS (low)
         if (childHead && lodLevel == ((Struct_140517da0_unk00*)self->manager)->unk20) {
             BGSTerrainNode_UpdateWaterVisibility(self, childHead);
         }
-        Struct_140517da0_childSibling* childSibling = childBlock->unk08;  // src: GUESS (low)
+        Struct_140517da0_childSibling* childSibling = childBlock->landMesh;  // src: GUESS (low)
         if (abNodeVisibleStrict) {
             if (!childSibling || (childSibling->unkF4 & 1) != 0) {
                 BGSTerrainChunk_Show((char*)childBlock);

@@ -16,10 +16,10 @@ namespace {
 struct Struct_140c811d0_p;
 }
 namespace {
-// Struct_140c811d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140c811d0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkpPhantomAgent, field names from there)
 struct Struct_140c811d0_a1 {
     unsigned char _pad_0[0x18];
-    Struct_140c811d0_p* unk18;  // 18
+    Struct_140c811d0_p* collidableA;  // 18
 };
 static_assert(sizeof(Struct_140c811d0_a1) == 0x20, "Struct_140c811d0_a1 layout");
 }
@@ -114,7 +114,7 @@ extern "C" hkpCollisionAgent* sub_140c811d0(Struct_140c811d0_a1* bodyA, Struct_1
             p = p->unk18;
         }
         void** j = (void**)bodyA;
-        p = bodyA->unk18;
+        p = bodyA->collidableA;
         while (p) {
             j = (void**)p;
             p = p->unk18;

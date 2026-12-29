@@ -5,13 +5,13 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1413bc6b0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1413bc6b0_a3: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
 struct Struct_1413bc6b0_a3 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int status;                 // 0C
+    unsigned int code;                 // 10
     unsigned char _pad_14[0x1E1C];
-    unsigned long long unk1E30;  // 1E30
+    unsigned long long context;  // 1E30
 };
 static_assert(sizeof(Struct_1413bc6b0_a3) == 0x1E38, "Struct_1413bc6b0_a3 layout");
 }
@@ -126,9 +126,9 @@ extern "C" uint64_t* sub_1413bc6b0(uint64_t* a1, uint64_t* a2, Struct_1413bc6b0_
     uint64_t* respNode = a2;
     sub_1413bcc20(a1, a3);
     long long err = bnet_ResultFromCoreError(
-        a3->unk0C,
-        a3->unk10,
-        a3->unk1E30);
+        a3->status,
+        a3->code,
+        a3->context);
 
     if (bnet_HttpResponse_HasError((char*)a3)) {
         if (!err) {
@@ -137,15 +137,15 @@ extern "C" uint64_t* sub_1413bc6b0(uint64_t* a1, uint64_t* a2, Struct_1413bc6b0_
                     bnet_Log_BDK_Internal(
                         (void*)1,
                         "Unexpected Session error, status: %04d, code: %05d",
-                        a3->unk0C,
-                        a3->unk10);
+                        a3->status,
+                        a3->code);
                 }
                 if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
                     bnet_ReportLog_bdk_internal(
                         (void*)1,
                         "Unexpected Session error, status: %04d, code: %05d",
-                        a3->unk0C,
-                        a3->unk10);
+                        a3->status,
+                        a3->code);
                 }
             }
             (*(void (**)(uint64_t*, uint64_t*, long long))(*a1 + 0x20))(a1, a2, 0x1000000000000LL);

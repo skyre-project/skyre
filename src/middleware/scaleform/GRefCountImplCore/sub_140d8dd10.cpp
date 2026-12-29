@@ -3,11 +3,12 @@
 
 namespace {
 // Struct_140d8dd10_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxTextKeyMap at the same offsets
 struct Struct_140d8dd10_a1 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* __vftable;                        // 00
+    int RefCount;                          // 08
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int SType;  // 10
     unsigned char _pad_14[0x4];
     long long unk18;                    // 18
     long long unk20;                    // 20
@@ -19,10 +20,10 @@ extern "C" char vtbl_1418ef390[];
 extern "C" char vtbl_141a2f208[];
 
 extern "C" void* sub_140d8dd10(Struct_140d8dd10_a1* a1) {
-    a1->unk10 = 0x19;
-    a1->unk00 = vtbl_1418ef390;
-    a1->unk00 = vtbl_141a2f208;
-    a1->unk08 = 1;
+    a1->SType = 0x19;
+    a1->__vftable = vtbl_1418ef390;
+    a1->__vftable = vtbl_141a2f208;
+    a1->RefCount = 1;
     a1->unk18 = 0;
     a1->unk20 = 0;
     a1->unk28 = 0;

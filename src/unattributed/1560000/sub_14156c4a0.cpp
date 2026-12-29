@@ -7,9 +7,9 @@
 #include "skd_ints.h"
 
 namespace {
-// Struct_14156c4a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14156c4a0_self: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSString (confidence: medium), field names from there)
 struct Struct_14156c4a0_self {
-    void* unk00;  // 00
+    void* text;  // 00
 };
 static_assert(sizeof(Struct_14156c4a0_self) == 0x8, "Struct_14156c4a0_self layout");
 }
@@ -56,17 +56,17 @@ struct StrGuard {
 }  // namespace
 
 extern "C" void sub_14156c4a0(Struct_14156c4a0_self* self, const char* fmt, ...) {
-    StrGuard oldGuard((char*)self->unk00);  // src: GUESS (medium) keeps the old string alive during the swap
+    StrGuard oldGuard((char*)self->text);  // src: GUESS (medium) keeps the old string alive during the swap
 
-    char* oldBuf = (char*)self->unk00;  // src: GUESS (high) previous string data pointer
-    self->unk00 = NiString_AllocateAndCopyHandle(oldBuf);  // BSString_Clone
+    char* oldBuf = (char*)self->text;  // src: GUESS (high) previous string data pointer
+    self->text = NiString_AllocateAndCopyHandle(oldBuf);  // BSString_Clone
     if (oldBuf) {
         _InterlockedDecrement64((volatile long long*)(oldBuf - 0x10));
         if (*reinterpret_cast<long long*>(oldBuf - 0x10) == 0)
             crt_NiFree(oldBuf - 0x18);
     }
 
-    char* text = (char*)self->unk00;  // src: GUESS (medium) current string data being formatted
+    char* text = (char*)self->text;  // src: GUESS (medium) current string data being formatted
     va_list ap;  // src: GUESS (medium) variadic argument list for vsnprintf
     va_start(ap, fmt);
 
@@ -122,5 +122,5 @@ extern "C" void sub_14156c4a0(Struct_14156c4a0_self* self, const char* fmt, ...)
     s64 length = written;  // src: GUESS (high) final string length
     text[length] = 0;
     *reinterpret_cast<intptr_t*>(text - 0x8) = length;
-    self->unk00 = text;
+    self->text = text;
 }

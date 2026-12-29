@@ -6,10 +6,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1412e20c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1412e20c0_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of AsyncOperationProxy, field names from there)
 struct Struct_1412e20c0_a1 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long operation;  // 08
 };
 static_assert(sizeof(Struct_1412e20c0_a1) == 0x10, "Struct_1412e20c0_a1 layout");
 }
@@ -67,7 +67,7 @@ extern "C" long long sub_1412e20c0(Struct_1412e20c0_a1* self /* src: GUESS (medi
         long long* copy = (*(long long* (**)(long long*, long long*))(*(char**)callback + 0x18))(callback, (long long*)&s18);
         bnet_AsyncOperationProxy_AsyncOperationProxy_Failed((Proxy*)self, (void*)0x1000000000006LL);
         *(long long*)(*(char**)copy + 0x90) = 0x1000000000006LL;
-        *(long long*)(*(char**)copy + 0x78) = self->unk08;
+        *(long long*)(*(char**)copy + 0x78) = self->operation;
         s14.obj = *copy;
         s14.fn = (Fn16)copy[1];
         *copy = 0;

@@ -6,10 +6,10 @@
 #include "global_names.h"
 
 namespace {
-// Struct_140abd370_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140abd370_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkTrackerSnapshot, field names from there)
 struct Struct_140abd370_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char callTree[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140abd370_a1) == 0x28, "Struct_140abd370_a1 layout");
 }
@@ -66,5 +66,5 @@ extern "C" void sub_140abd370(Struct_140abd370_a1* self, Struct_140abd370_a2* al
     char* openStream = (char*)w(addressStream, str_Size);
     void* sizeStream = write_hkOstream_hkScanReportUtil_MemorySize_const(openStream, &unk08);
     w((char*)sizeStream, DAT_1419c0018);
-    return hkStackTracer_DumpStoredTrace((char*)&self->unk20, alloc->unk10, stream);
+    return hkStackTracer_DumpStoredTrace((char*)&self->callTree, alloc->unk10, stream);
 }

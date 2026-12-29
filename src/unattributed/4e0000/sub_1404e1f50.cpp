@@ -21,10 +21,10 @@ static_assert(sizeof(Struct_1404e1f50_entry) == 0x18, "Struct_1404e1f50_entry la
 }
 
 namespace {
-// Struct_1404e1f50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1404e1f50_self: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSTHashMap (confidence: medium), field names from there)
 struct Struct_1404e1f50_self {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int good;  // 0C
     unsigned char _pad_10[0x608];
     char* unk618;  // 618
 };
@@ -49,10 +49,10 @@ extern "C" void sub_1404e1f50(Struct_1404e1f50_self* self /* src: GUESS (medium)
             }
             *(long long*)&((Struct_1404e1f50_self_2*)self)->unk04 = 0;
             self->unk618 = 0;
-            self->unk0C = 0;
+            self->good = 0;
         } else {
             *(long long*)&((Struct_1404e1f50_self_2*)self)->unk04 = 0;
-            self->unk0C = 0;
+            self->good = 0;
         }
     } catch (...) {
         throw;

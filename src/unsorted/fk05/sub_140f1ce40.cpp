@@ -4,10 +4,10 @@
 #include <stdint.h>
 
 namespace {
-// Struct_140f1ce40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140f1ce40_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is NiAdditionalGeometryData::NiAGDDataBlock, field names from there)
 struct Struct_140f1ce40_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* pucDataBlock;  // 08
 };
 static_assert(sizeof(Struct_140f1ce40_a1) == 0x10, "Struct_140f1ce40_a1 layout");
 }
@@ -151,7 +151,7 @@ extern "C" void sub_140f1ce40(const Struct_140f1ce40_a1* source /* src: GUESS (l
         WriteStream(stream, compSizes, 4 * elemSize4, &elementSize, 1);
 
         uint32_t n = elemSize4;
-        const char* baseData = (const char*)source->unk08 + ptrs[start]->offset;
+        const char* baseData = (const char*)source->pucDataBlock + ptrs[start]->offset;
         uint32_t strideSum = 0;
         for (uint32_t m = 0; m < n; ++m) {
             strideSum += compSizes[m];

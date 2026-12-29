@@ -3,16 +3,16 @@
 #include <stdint.h>
 
 namespace {
-// Struct_140c01350_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140c01350_a1: the part of an object this function uses; src: SHAPE (a view, the class is hkTypeInfo, field names from there)
 struct Struct_140c01350_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char finishLoadedObjectFunction[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140c01350_a1) == 0x18, "Struct_140c01350_a1 layout");
 }
 
 extern "C" uint64_t sub_140c01350(Struct_140c01350_a1* self, void* ptr, unsigned int finishFlag) {
-    uint64_t (*fn)(void*, unsigned int) = *(uint64_t (**)(void*, unsigned int))self->unk10;
+    uint64_t (*fn)(void*, unsigned int) = *(uint64_t (**)(void*, unsigned int))self->finishLoadedObjectFunction;
     if (fn)
         return fn(ptr, finishFlag);
     return 0;

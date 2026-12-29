@@ -14,10 +14,10 @@ extern "C" long long* BaseExtraList_GetExtraByType(long long param_1, unsigned l
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140170ff0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140170ff0_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of ExtraDataList, field names from there)
 struct Struct_140170ff0_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140170ff0_self) == 0x20, "Struct_140170ff0_self layout");
 }
@@ -55,7 +55,7 @@ struct LockScope {
 
 extern "C" void sub_140170ff0(Struct_140170ff0_self* self /* src: GUESS (high) */, Struct_140170ff0_src* src /* src: GUESS (high) */) {
     TagScope tag(0x61);  // src: GUESS (medium) allocation tag applied while this function runs
-    LockScope lock((char*)&self->unk18);  // src: GUESS (medium) guards the list at +0x18
+    LockScope lock((char*)&self->_lock);  // src: GUESS (medium) guards the list at +0x18
     ExtraFactionChanges* extra = (ExtraFactionChanges*)BaseExtraList_GetExtraByType((long long)self, 0x5B);  // src: GUESS (medium)
     if (!extra) {
         // one-time init of the allocator handle before first use

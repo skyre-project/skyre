@@ -8,11 +8,11 @@
 #include <stddef.h>
 
 namespace {
-// Struct_14139a3c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14139a3c0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be Connection (confidence: medium), field names from there)
 struct Struct_14139a3c0_a1 {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    void* unk28;                        // 28
+    char* queue_first;                        // 20
+    void* queue_tail;                        // 28
 };
 static_assert(sizeof(Struct_14139a3c0_a1) == 0x30, "Struct_14139a3c0_a1 layout");
 }
@@ -47,12 +47,12 @@ extern "C" void* sub_14139a3c0(Struct_14139a3c0_a1* self /* src: GUESS (medium) 
     void* errorHolder[4];
 
     crt_Lock_shared_ptr_spin_lock(self, proxyOut);
-    cb = (volatile long*)self->unk28;
+    cb = (volatile long*)self->queue_tail;
     if (cb) {
         _InterlockedIncrement(cb + 2);
-        cb = (volatile long*)self->unk28;
+        cb = (volatile long*)self->queue_tail;
     }
-    obj = self->unk20;
+    obj = self->queue_first;
     CbRef g = {cb};
     crt_Unlock_shared_ptr_spin_lock();
     if (obj) {

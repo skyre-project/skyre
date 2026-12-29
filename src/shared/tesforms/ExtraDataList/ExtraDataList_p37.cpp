@@ -18,10 +18,10 @@ struct BSExtraData;
 struct ExtraWaterCurrentZoneData;
 struct MemoryManager;
 namespace {
-// Struct_1401745c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1401745c0_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of ExtraDataList, field names from there)
 struct Struct_1401745c0_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1401745c0_self) == 0x20, "Struct_1401745c0_self layout");
 }
@@ -45,7 +45,7 @@ struct LockGuard {
 long long ExtraDataList::SetOrCreatePosition(float* pos /* src: GUESS (medium) */) {
     SKD_FN(1401745c0);
     Struct_1401745c0_self* self /* src: GUESS (medium) */ = (Struct_1401745c0_self*)this;
-    LockGuard lockGuard((char*)&self->unk18);  // src: GUESS (medium) (RAII lock on self+0x18)
+    LockGuard lockGuard((char*)&self->_lock);  // src: GUESS (medium) (RAII lock on self+0x18)
     int* tagRecord;  // src: GUESS (medium) (extra record viewed as int words)
     ExtraWaterCurrentZoneData* allocated;  // src: GUESS (medium) (raw block from the memory manager)
     long long* extra;  // src: GUESS (low) (result of the tag-0xAB lookup)

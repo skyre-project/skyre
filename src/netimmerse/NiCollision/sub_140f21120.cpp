@@ -29,10 +29,10 @@ static_assert(sizeof(Struct_140f21120_c1) == 0x34, "Struct_140f21120_c1 layout")
 }
 
 namespace {
-// Struct_140f21120_nodeA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140f21120_nodeA: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of NiCollisionData, field names from there)
 struct Struct_140f21120_nodeA {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* worldABV;  // 40
 };
 static_assert(sizeof(Struct_140f21120_nodeA) == 0x48, "Struct_140f21120_nodeA layout");
 }
@@ -55,7 +55,7 @@ extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Str
     switch (NiCollisionData_GetCollisionTestType((char*)nodeA, nodeB)) {
     case 0u:
     case 1u: {
-        CollisionBvhNode* colObjA = (CollisionBvhNode*)nodeA->unk40;  // src: GUESS (medium) [retyped colObjA -> CollisionBvhNode: GUESS (confidence: medium), read off the code]
+        CollisionBvhNode* colObjA = (CollisionBvhNode*)nodeA->worldABV;  // src: GUESS (medium) [retyped colObjA -> CollisionBvhNode: GUESS (confidence: medium), read off the code]
         Struct_140f21120_colObjB* colObjB = (Struct_140f21120_colObjB*)nodeB->listNode;  // src: GUESS (medium)
         if (!colObjA->worldVertices)
             NiCollisionData_CreateWorldVertices(colObjA);
@@ -78,7 +78,7 @@ extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Str
         return 1;
     }
     case 2u: {
-        CollisionBvhNode* colObjA = (CollisionBvhNode*)nodeA->unk40;  // src: GUESS (medium)
+        CollisionBvhNode* colObjA = (CollisionBvhNode*)nodeA->worldABV;  // src: GUESS (medium)
         if (!colObjA->worldVertices)
             return (unsigned char)NiCollisionUtils_TriToBndVolTestIntersect(distance, (NiCollisionRecord*)nodeA, nodeB, hitFlag);
         Struct_140f21120_colObjB* colObjB = (Struct_140f21120_colObjB*)nodeB->listNode;  // src: GUESS (medium)
@@ -102,7 +102,7 @@ extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Str
     case 9u: {
         if (NiCollisionUtils_BoundingVolumeTestIntersect(distance, (NiAVObject*)nodeA, (NiAVObject*)nodeB)) {
             hitFlag->unk00 = 1;
-            Struct_140f21120_c1* shapeNode = (Struct_140f21120_c1*)nodeA->unk40;  // src: GUESS (medium)
+            Struct_140f21120_c1* shapeNode = (Struct_140f21120_c1*)nodeA->worldABV;  // src: GUESS (medium)
             CollisionPairContext* pairContext = nodeB->listNode;  // src: GUESS (medium)
             unsigned int res = NiCollisionData_TestCollisionProcessing(
                 (NiCollisionData*)shapeNode,
@@ -114,7 +114,7 @@ extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Str
         return 0;
     }
     case 4u: {
-        CollisionBvhNode* colObjA = (CollisionBvhNode*)nodeA->unk40;  // src: GUESS (medium)
+        CollisionBvhNode* colObjA = (CollisionBvhNode*)nodeA->worldABV;  // src: GUESS (medium)
         Struct_140f21120_colObjB* colObjB = (Struct_140f21120_colObjB*)nodeB->listNode;  // src: GUESS (medium)
         if (!colObjA->worldVertices)
             NiCollisionData_CreateWorldVertices(colObjA);
@@ -131,7 +131,7 @@ extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Str
         if (!NiCollisionUtils_BoundingVolumeTestIntersect(distance, (NiAVObject*)nodeA, (NiAVObject*)nodeB))
             return 0;
         hitFlag->unk00 = 1;
-        Struct_140f21120_c1* shapeNode = (Struct_140f21120_c1*)nodeA->unk40;  // src: GUESS (medium)
+        Struct_140f21120_c1* shapeNode = (Struct_140f21120_c1*)nodeA->worldABV;  // src: GUESS (medium)
         CollisionPairContext* pairContext = nodeB->listNode;  // src: GUESS (medium)
         if (NiCollisionData_TestCollisionProcessing(
                 (NiCollisionData*)shapeNode,

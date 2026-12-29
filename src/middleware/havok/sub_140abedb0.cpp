@@ -5,22 +5,23 @@
 
 namespace {
 // Struct_140abedb0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkDefaultMemoryTracker at the same offsets
 struct Struct_140abedb0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char trackingEnabled;  // 08
     unsigned char _pad_9[0x7];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0xC];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char deletedMap[0x10];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char createdMap[0xC];           // 20  src: SHAPE (embedded object: address only)
     int unk2C;                          // 2C
-    void* unk30;                        // 30
+    void* classAllocFreeList_free;                        // 30
     unsigned char _pad_38[0x60];
-    long long unk98;                    // 98
-    void* unkA0;                        // A0
+    long long classAllocFreeList_numFreeElements;                    // 98
+    void* classAllocMap;                        // A0
     unsigned char _pad_A8[0x4];
     int unkAC;  // AC
     unsigned char _pad_B0[0x18];
-    void* unkC8;                        // C8
-    unsigned char unkD0[0x8];           // D0  src: SHAPE (embedded object: address only)
+    void* assertOnRemove;                        // C8
+    unsigned char criticalSection[0x8];           // D0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140abedb0_a1) == 0xD8, "Struct_140abedb0_a1 layout");
 }
@@ -32,25 +33,25 @@ extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_remove(long long
 extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
 
 extern "C" void sub_140abedb0(Struct_140abedb0_a1* self, unsigned long long ptr /* name src: FO4_PDB */) {
-    EnterCriticalSection((LPCRITICAL_SECTION)&self->unkD0);
-    unsigned long long index = hkMapBase_findKey((char*)&self->unkA0, ptr);
+    EnterCriticalSection((LPCRITICAL_SECTION)&self->criticalSection);
+    unsigned long long index = hkMapBase_findKey((char*)&self->classAllocMap, ptr);
     if ((int)index <= self->unkAC) {
-        unsigned long long* data = (unsigned long long*)self->unkA0;
+        unsigned long long* data = (unsigned long long*)self->classAllocMap;
         unsigned long long* freedNode = (unsigned long long*)data[(long long)(int)index * 2 + 1];
-        unsigned long long unk30 = (unsigned long long)self->unk30;
-        ++self->unk98;
+        unsigned long long unk30 = (unsigned long long)self->classAllocFreeList_free;
+        ++self->classAllocFreeList_numFreeElements;
         *freedNode = unk30;
-        self->unk30 = freedNode;
-        hkMapBase_unsigned_long_long_unsigned_long_long_remove((long long*)&self->unkA0, index);
-        if (freedNode == (unsigned long long*)self->unkC8)
-            self->unkC8 = 0;
+        self->classAllocFreeList_free = freedNode;
+        hkMapBase_unsigned_long_long_unsigned_long_long_remove((long long*)&self->classAllocMap, index);
+        if (freedNode == (unsigned long long*)self->assertOnRemove)
+            self->assertOnRemove = 0;
     }
-    if (self->unk08) {
-        unsigned long long innerIndex = hkMapBase_findKey((char*)&self->unk20, ptr);
+    if (self->trackingEnabled) {
+        unsigned long long innerIndex = hkMapBase_findKey((char*)&self->createdMap, ptr);
         if ((int)innerIndex > self->unk2C)
-            hkMapBase_insert_a6a60((Map*)&self->unk10, hkDefaultMemoryTrackerAllocator_s_allocator, ptr, 1);
+            hkMapBase_insert_a6a60((Map*)&self->deletedMap, hkDefaultMemoryTrackerAllocator_s_allocator, ptr, 1);
         else
-            hkMapBase_unsigned_long_long_unsigned_long_long_remove((long long*)&self->unk20, innerIndex);
+            hkMapBase_unsigned_long_long_unsigned_long_long_remove((long long*)&self->createdMap, innerIndex);
     }
-    LeaveCriticalSection((LPCRITICAL_SECTION)&self->unkD0);
+    LeaveCriticalSection((LPCRITICAL_SECTION)&self->criticalSection);
 }

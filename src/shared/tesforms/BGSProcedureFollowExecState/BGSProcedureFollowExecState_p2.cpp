@@ -78,10 +78,10 @@ struct Struct_1404703c0_mp_2 {
 static_assert(sizeof(Struct_1404703c0_mp_2) == 0x18, "Struct_1404703c0_mp_2 layout");
 }
 namespace {
-// Struct_1404703c0_P2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1404703c0_P2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSPathingGoal, field names from there)
 struct Struct_1404703c0_P2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char location[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1404703c0_P2) == 0x18, "Struct_1404703c0_P2 layout");
 }
@@ -581,7 +581,7 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                                 IMovementState_GetDirectionAngles(tact + 0xc0, &s.x);
                                 float z = s.z;
                                 Struct_1404703c0_P2* P2 = (Struct_1404703c0_P2*)&this->request->goal;
-                                float a = BSPathingGoal_GetZAngle((char*)P2, (char*)&P2->unk10);
+                                float a = BSPathingGoal_GetZAngle((char*)P2, (char*)&P2->location);
                                 turned = fabsf(GetShortestAngleDifference(a, z)) > quarterPi;
                             } else if (m) {
                                 V3 s = {0, 0, 0};  // rbp-0x18

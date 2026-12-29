@@ -25,13 +25,14 @@ static_assert(sizeof(Struct_1409ecb00_records) == 0x18, "Struct_1409ecb00_record
 
 namespace {
 // Struct_1409ecb00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSTHashMap at the same offsets
 struct Struct_1409ecb00_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int capacity;  // 04
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int good;  // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20
 };
 static_assert(sizeof(Struct_1409ecb00_self) == 0x28, "Struct_1409ecb00_self layout");
 }
@@ -49,9 +50,9 @@ struct EhScope {
 
 extern "C" void sub_1409ecb00(Struct_1409ecb00_self* self) {
     EhScope guard{(char*)self};  // src: GUESS (low) (unwind scope object, name only)
-    Struct_1409ecb00_records* records = (Struct_1409ecb00_records*)self->unk20;  // src: GUESS (medium) (base of the 0x18-byte record array)
+    Struct_1409ecb00_records* records = (Struct_1409ecb00_records*)self->entries;  // src: GUESS (medium) (base of the 0x18-byte record array)
     if (records) {
-        int count = self->unk04;  // src: GUESS (medium) (record count)
+        int count = self->capacity;  // src: GUESS (medium) (record count)
         if (count) {
             do {
                 --count;
@@ -62,16 +63,16 @@ extern "C" void sub_1409ecb00(Struct_1409ecb00_self* self) {
                 }
                 ++records;
             } while (count);
-            records = (Struct_1409ecb00_records*)self->unk20;
+            records = (Struct_1409ecb00_records*)self->entries;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(records, false);
-        *(long long*)&self->unk04 = 0;
-        self->unk20 = 0;
-        self->unk0C = 0;
+        *(long long*)&self->capacity = 0;
+        self->entries = 0;
+        self->good = 0;
     } else {
-        *(long long*)&self->unk04 = 0;
-        self->unk0C = 0;
+        *(long long*)&self->capacity = 0;
+        self->good = 0;
     }
 }

@@ -25,8 +25,9 @@ static_assert(sizeof(Struct_140e6df20_self_unk00) == 0x18, "Struct_140e6df20_sel
 
 namespace {
 // Struct_140e6df20_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxBatchPackageData at the same offsets
 struct Struct_140e6df20_self {
-    Struct_140e6df20_self_unk00* unk00;  // 00
+    Struct_140e6df20_self_unk00* BatchDesc;  // 00
     void* unk08;                         // 08
     unsigned char _pad_10[0x10];
     void* unk20;  // 20
@@ -50,18 +51,18 @@ extern "C" void* sub_140e6df20(Struct_140e6df20_self* a1, char flags) {
     mgr->vtbl->Free(mgr, self->unk20);
     mgr = GMemory_pGlobalHeap;
     mgr->vtbl->Free(mgr, self->unk08);
-    if (self->unk00) {
+    if (self->BatchDesc) {
         long long offset = 0;
-        unsigned long long remaining = self->unk00->unk08 + 1;
+        unsigned long long remaining = self->BatchDesc->unk08 + 1;
         do {
-            if (*(long long*)(offset + (char*)((Struct_140e6df20_unk00*)self->unk00)->unk10) != -2)
-                *(long long*)(offset + (char*)((Struct_140e6df20_unk00*)self->unk00)->unk10) = -2;
+            if (*(long long*)(offset + (char*)((Struct_140e6df20_unk00*)self->BatchDesc)->unk10) != -2)
+                *(long long*)(offset + (char*)((Struct_140e6df20_unk00*)self->BatchDesc)->unk10) = -2;
             offset += 0x40;
             --remaining;
         } while (remaining);
         mgr = GMemory_pGlobalHeap;
-        mgr->vtbl->Free(mgr, self->unk00);
-        self->unk00 = 0;
+        mgr->vtbl->Free(mgr, self->BatchDesc);
+        self->BatchDesc = 0;
     }
     if (flags & 1) {
         if (!(flags & 4)) {

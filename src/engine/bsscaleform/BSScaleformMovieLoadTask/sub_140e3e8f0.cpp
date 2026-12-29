@@ -7,10 +7,10 @@
 struct GMemoryHeap;
 
 namespace {
-// Struct_140e3e8f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140e3e8f0_self: the part of an object this function uses; src: SHAPE (a view, the class is GFxStyledText, field names from there)
 struct Struct_140e3e8f0_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* pTextAllocator;  // 10
 };
 static_assert(sizeof(Struct_140e3e8f0_self) == 0x18, "Struct_140e3e8f0_self layout");
 }
@@ -59,7 +59,7 @@ extern "C" char DAT_141a2ac58[];
 extern "C" unsigned long long* GFxValue_ctor_fcc30(void*, GMemoryHeap*);  // 140cfcc30
 extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
 extern "C" StyledTextContextRecord* sub_140e3e8f0(Struct_140e3e8f0_self* self /* src: GUESS (high) */) {
-    void* result = self->unk10;  // src: GUESS (medium) (cached helper pointer at +0x10)
+    void* result = self->pTextAllocator;  // src: GUESS (medium) (cached helper pointer at +0x10)
     if (result == 0) {
         Struct_140e3e8f0_textFactory* textFactory = (Struct_140e3e8f0_textFactory*)((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->GetAllocHeap((GMemoryHeap*)GMemory_pGlobalHeap, (void*)self);  // src: GUESS (low) (factory returned by global manager vcall)
         Struct_140e3e8f0_textContext* textContext = (Struct_140e3e8f0_textContext*)((void* (*)(void*, unsigned long long, unsigned int))(*(const GMemoryHeap_vtbl**)textFactory)->Alloc_A)(textFactory, 0x88, 0);  // src: GUESS (medium) (0x88-byte allocation via factory vcall); class: GUESS (confidence: medium) (read, not recorded)
@@ -86,8 +86,8 @@ extern "C" StyledTextContextRecord* sub_140e3e8f0(Struct_140e3e8f0_self* self /*
             textContext->unk80 = 0;
             result = textContext;
         }
-        if (self->unk10 != 0) GRefCountNTSImpl_Release(self->unk10);  // release previous value before replacing
-        self->unk10 = result;
+        if (self->pTextAllocator != 0) GRefCountNTSImpl_Release(self->pTextAllocator);  // release previous value before replacing
+        self->pTextAllocator = result;
     }
     return (StyledTextContextRecord*)result;
 }

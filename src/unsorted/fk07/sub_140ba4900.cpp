@@ -13,11 +13,11 @@ static_assert(sizeof(Struct_140ba4900_obj) == 0x140, "Struct_140ba4900_obj layou
 }
 
 namespace {
-// Struct_140ba4900_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140ba4900_self: a record only this function uses, as far as it is known; src: SHAPE (the class is hkpTriggerVolume, field names from there)
 struct Struct_140ba4900_self {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x18];          // 38  src: SHAPE (embedded object: address only)
-    unsigned int unk50;                 // 50
+    unsigned char eventQueue[0x18];          // 38  src: SHAPE (embedded object: address only)
+    unsigned int sequenceNumber;                 // 50
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140ba4900_self) == 0x58, "Struct_140ba4900_self layout");
@@ -44,7 +44,7 @@ extern "C" void hkReferencedObject_AddReference(hkReferencedObject* self);  // 1
 extern "C" int hkArrayUtil_reserveMore(void* alloc, void* d, int elemSize);  // 140aa3780
 
 extern "C" void sub_140ba4900(Struct_140ba4900_self* self, hkReferencedObject* obj, int val) {
-    ArrData* arr = (ArrData*)&self->unk38;
+    ArrData* arr = (ArrData*)&self->eventQueue;
     if (arr->size == (arr->capacityAndFlags & 0x3FFFFFFF)) {
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 0x18);
     }
@@ -54,8 +54,8 @@ extern "C" void sub_140ba4900(Struct_140ba4900_self* self, hkReferencedObject* o
     e->obj = obj;
     e->val = val;
     uint64_t hi = ((Struct_140ba4900_obj*)obj)->unk13C;
-    uint32_t lo = self->unk50;
+    uint32_t lo = self->sequenceNumber;
     e->key = (hi << 32) | lo;
-    self->unk50 = lo + 1;
+    self->sequenceNumber = lo + 1;
     hkReferencedObject_AddReference(obj);
 }

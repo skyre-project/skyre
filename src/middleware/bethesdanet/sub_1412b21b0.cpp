@@ -4,6 +4,7 @@
 #include "std_function_ops.h"
 #include "global_names.h"  // global names
 
+// field names: those of BSPlatform::BSUploadRequest at the same offsets
 struct UploadRequest {
     const void* vtbl;                     // 00
     bnet::AsyncOperationProxy operation;  // 08
@@ -12,9 +13,9 @@ struct UploadRequest {
     int unk40;                            // 40
     int pad44;                            // 44
     stdfn::Function onResult;             // 48
-    void* unk88;                          // 88
+    void* upSource;                          // 88
     void* unk90;                          // 90
-    void* unk98;                          // 98
+    void* upChunkBuffer;                          // 98
     void* unka0;                          // a0
     void* unka8;                          // a8
     void* unkb0;                          // b0
@@ -43,9 +44,9 @@ extern "C" UploadRequest* sub_1412b21b0(UploadRequest* self, UploadRequest* othe
     self->onResult.impl = nullptr;
     std_function_Reset_move_b4000(&self->onResult, &other->onResult);
     self->vtbl = BSPlatform_BSUploadRequest_vftable;
-    Move(&self->unk88, &other->unk88);
+    Move(&self->upSource, &other->upSource);
     Move(&self->unk90, &other->unk90);
-    Move(&self->unk98, &other->unk98);
+    Move(&self->upChunkBuffer, &other->upChunkBuffer);
     Move(&self->unka0, &other->unka0);
     Move(&self->unka8, &other->unka8);
     Move(&self->unkb0, &other->unkb0);

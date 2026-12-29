@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1412fbd80_s2) == 0x18, "Struct_1412fbd80_s2 layout")
 }
 
 namespace {
-// Struct_1412fbd80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1412fbd80_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is Library, field names from there)
 struct Struct_1412fbd80_a1 {
     unsigned char _pad_0[0x1A50];
     unsigned char unk1A50;  // 1A50
@@ -32,7 +32,7 @@ struct Struct_1412fbd80_a1 {
     unsigned char unk1A53;              // 1A53
     unsigned char unk1A54;              // 1A54
     unsigned char _pad_1A55[0x1B];
-    void* unk1A70;  // 1A70
+    void* service;  // 1A70
 };
 static_assert(sizeof(Struct_1412fbd80_a1) == 0x1A78, "Struct_1412fbd80_a1 layout");
 }
@@ -112,7 +112,7 @@ extern "C" int sub_1412fbd80(Struct_1412fbd80_a1* a1) {
             }
             c = g_bnet_PumpDepth;
         }
-        void* p = a1->unk1A70;
+        void* p = a1->service;
         if (p) {
             bnet_Service_Update(p);
             c = g_bnet_PumpDepth;
@@ -127,7 +127,7 @@ extern "C" int sub_1412fbd80(Struct_1412fbd80_a1* a1) {
             if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
                 bnet_ReportLog_bdk_internal((void*)1, "BDK Stop timed-out!");
         }
-        Struct_1412fbd80_v11* v11 = (Struct_1412fbd80_v11*)a1->unk1A70;
+        Struct_1412fbd80_v11* v11 = (Struct_1412fbd80_v11*)a1->service;
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkEngineState, 1)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkEngineState) <= 1)
                 bnet_Log_BDK_Engine_State((void*)1, "BDK Terminate Now!");

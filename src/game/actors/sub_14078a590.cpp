@@ -51,11 +51,12 @@ static_assert(sizeof(Struct_14078a590_opts) == 0x8, "Struct_14078a590_opts layou
 
 namespace {
 // Struct_14078a590_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of ProcessLists at the same offsets
 struct Struct_14078a590_container {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int statdetect;  // 04
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* movementSyncSema;  // 20
 };
 static_assert(sizeof(Struct_14078a590_container) == 0x28, "Struct_14078a590_container layout");
 }
@@ -83,9 +84,9 @@ extern "C" unsigned int sub_14078a590(Struct_14078a590_container* container /* s
     unsigned long long end = 0;  // src: GUESS (medium)
     long long* last = nullptr;  // src: GUESS (medium)
     unsigned int result = 1;  // src: GUESS (medium)
-    Struct_14078a590_entry* first = (Struct_14078a590_entry*)container->unk20;  // src: GUESS (medium)
+    Struct_14078a590_entry* first = (Struct_14078a590_entry*)container->movementSyncSema;  // src: GUESS (medium)
     if (first) {
-        end = (unsigned long long)&((Struct_14078a590_unk20_el*)first)[(unsigned long long)container->unk04];
+        end = (unsigned long long)&((Struct_14078a590_unk20_el*)first)[(unsigned long long)container->statdetect];
         bool found = false;  // src: GUESS (low)
         entry = (long long*)first;
         do {
@@ -95,7 +96,7 @@ extern "C" unsigned int sub_14078a590(Struct_14078a590_container* container /* s
             else
                 entry += 2;
         } while (!found);
-        last = (long long*)&((long long(*)[2])container->unk20)[(unsigned long long)container->unk04];
+        last = (long long*)&((long long(*)[2])container->movementSyncSema)[(unsigned long long)container->statdetect];
     }
     if (entry != last) {
         do {

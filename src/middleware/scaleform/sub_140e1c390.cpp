@@ -18,13 +18,14 @@ static_assert(sizeof(Struct_140e1c390_unk00) == 0x80, "Struct_140e1c390_unk00 la
 
 namespace {
 // Struct_140e1c390_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxFontDataCompactedGfx at the same offsets
 struct Struct_140e1c390_a1 {
     Struct_140e1c390_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    unsigned int unk1C;                 // 1C
+    float Ascent;                        // 10
+    float Descent;                        // 14
+    float Leading;                        // 18
+    unsigned int Flags;                 // 1C
     unsigned char _pad_20[0x8];
     void* unk28;                        // 28
     long long unk30;                    // 30
@@ -105,17 +106,17 @@ LABEL_18:
         float v21 = emScale * self->unk90;
         float v22 = emScale * self->unk88;
         float v23 = emScale * self->unk8C;
-        self->unk18 = v21;
-        self->unk10 = v22;
-        self->unk14 = v23;
+        self->Leading = v21;
+        self->Ascent = v22;
+        self->Descent = v23;
         void* s = function(self);
         GFxLogBase_LogParse_634c0(unk3E8, str_readFont, s);
-        self->unk1C = self->unk80;
+        self->Flags = self->unk80;
     } else {
         void* s = function(self);
         GFxLogBase_GFxStream_LogError(unk3E8, str_InvalidNominalSizeForDefineCompactedFont, s);
-        *(long long*)&self->unk14 = 0x42800000LL;
-        *(unsigned int*)&self->unk10 = 0x44700000;
+        *(long long*)&self->Descent = 0x42800000LL;
+        *(unsigned int*)&self->Ascent = 0x44700000;
     }
     return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, pdestBuf);
 }

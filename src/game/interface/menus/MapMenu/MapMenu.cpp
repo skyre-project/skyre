@@ -317,11 +317,12 @@ static_assert(sizeof(Struct_14099d2d0_arr2) == 0x18, "Struct_14099d2d0_arr2 layo
 
 namespace {
 // Struct_14099d2d0_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of MapMenuMarker at the same offsets
 struct Struct_14099d2d0_item {
-    void* unk00;  // 00
+    void* fullName;  // 00
     unsigned char _pad_8[0x10];
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
+    unsigned int type;                 // 18
+    unsigned int door;                 // 1C
 };
 static_assert(sizeof(Struct_14099d2d0_item) == 0x20, "Struct_14099d2d0_item layout");
 }
@@ -1846,8 +1847,8 @@ void MapMenu::RefreshMapMarkers() {
                 *(double*)&levelSlot->Value = dval;
 
                 bool bval;
-                if (item->unk1C == 0 && item->unk18 == 0 &&
-                    (item->unk00 == nullptr || !MapMarkerData_GetTravelLoc((char*)item->unk00))) {
+                if (item->door == 0 && item->type == 0 &&
+                    (item->fullName == nullptr || !MapMarkerData_GetTravelLoc((char*)item->fullName))) {
                     bval = true;
                 } else {
                     bval = false;

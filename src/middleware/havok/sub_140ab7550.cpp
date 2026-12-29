@@ -13,9 +13,10 @@ struct Struct_140ab7550_base {
 
 namespace {
 // Struct_140ab7550_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkClassEnum at the same offsets
 struct Struct_140ab7550_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* items;                        // 08
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
 };
@@ -43,7 +44,7 @@ extern "C" unsigned int sub_140ab7550(Struct_140ab7550_a1* a1, int a2, ArrData* 
         do {
             if (!a2)
                 break;
-            char* base = (char*)a1->unk08;
+            char* base = (char*)a1->items;
             int m = *(int*)(base + off);
             if ((a2 & m) == m) {
                 void* v = ((Struct_140ab7550_base*)((char*)base + off))->unk08;

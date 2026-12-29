@@ -3,13 +3,13 @@
 #include <stdint.h>
 
 namespace {
-// Struct_1412cc730_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1412cc730_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be ModCategories (confidence: medium), field names from there)
 struct Struct_1412cc730_a1 {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long operation;  // 18
     unsigned char _pad_20[0x8];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    char* unk30;                        // 30
+    unsigned char names[0x8];           // 28  src: SHAPE (embedded object: address only)
+    char* categories;                        // 30
 };
 static_assert(sizeof(Struct_1412cc730_a1) == 0x38, "Struct_1412cc730_a1 layout");
 }
@@ -35,11 +35,11 @@ extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 
 extern "C" long long sub_1412cc730(Struct_1412cc730_a1* a1) {
-    void*** p28 = (void***)&a1->unk28;
+    void*** p28 = (void***)&a1->names;
     if (*p28)
         StringList_Clear(p28);
 
-    Struct_1412cc730_node* node = (Struct_1412cc730_node*)a1->unk30;
+    Struct_1412cc730_node* node = (Struct_1412cc730_node*)a1->categories;
     if (node) {
         do {
             char* next = node->unk20;
@@ -63,8 +63,8 @@ extern "C" long long sub_1412cc730(Struct_1412cc730_a1* a1) {
             operator_delete_sized((__int64)node);
             node = (Struct_1412cc730_node*)next;
         } while (node);
-        a1->unk30 = nullptr;
+        a1->categories = nullptr;
     }
-    a1->unk18 = -1;
+    a1->operation = -1;
     return BSPlatform_ModCategories_Request((unsigned int*)a1);
 }

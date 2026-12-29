@@ -7,7 +7,7 @@
 // (True extent 242 bytes; the worklist size is the same.)
 
 namespace {
-// Struct_1413e07b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1413e07b0_self: a record only this function uses, as far as it is known; src: SHAPE (the class is HttpResponse, field names from there)
 struct Struct_1413e07b0_self {
     unsigned char _pad_0[0x8];
     int unk08;  // 08
@@ -17,7 +17,7 @@ struct Struct_1413e07b0_self {
     unsigned char unk648[0x1790];       // 648  src: SHAPE (embedded object: address only)
     unsigned char unk1DD8[0x50];        // 1DD8  src: SHAPE (embedded object: address only)
     long long unk1E28;                  // 1E28
-    long long unk1E30;                  // 1E30
+    long long context;                  // 1E30
 };
 static_assert(sizeof(Struct_1413e07b0_self) == 0x1E38, "Struct_1413e07b0_self layout");
 }
@@ -42,7 +42,7 @@ extern "C" long long* sub_1413e07b0(Struct_1413e07b0_self* self, long long* out)
         if (bnet_JsonNode_ReadStringView(&self->unk1DD8, str_message, (void*)tmp) != 0) {
             if (self->unk08 > 2) {
                 long long a = self->unk1E28;
-                long long b = self->unk1E30;
+                long long b = self->context;
                 out[0] = a;
                 out[1] = b;
             } else {

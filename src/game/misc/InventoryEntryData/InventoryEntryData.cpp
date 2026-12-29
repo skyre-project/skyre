@@ -39,10 +39,10 @@ struct Struct_140228760_ret {
 }
 
 namespace {
-// Struct_14022ad60_payload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14022ad60_payload: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of ExtraDataList, field names from there)
 struct Struct_14022ad60_payload {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14022ad60_payload) == 0x20, "Struct_14022ad60_payload layout");
 }
@@ -432,7 +432,7 @@ unsigned InventoryEntryData::NormalizeAndCountNonStackableExtraLists() {
         listNode = listNode->unk08;
         int state;  // src: GUESS (low) payload state read under its lock
         {
-            LockScope g((char*)&payload->unk18);
+            LockScope g((char*)&payload->_lock);
             state = BaseExtraList_ItemsInList(payload);
         }
         if (state == 1 && ExtraDataList_GetCount_648f0(payload) > 1) {

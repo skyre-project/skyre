@@ -212,10 +212,10 @@ extern "C" char DAT_1433d3a80[];
 extern "C" char DAT_1433d3a88[];
 struct BSScript__ObjectTypeInfo;
 namespace {
-// Struct_1414ad1e0_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1414ad1e0_resolved: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSScript::ObjectTypeInfo, field names from there)
 struct Struct_1414ad1e0_resolved {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int linkedValid;  // 20
 };
 static_assert(sizeof(Struct_1414ad1e0_resolved) == 0x24, "Struct_1414ad1e0_resolved layout");
 }
@@ -700,7 +700,7 @@ unsigned char BSScript::StringAsType(s64* nameKey /* src: GUESS (medium) */, BSS
         resultObj = 0;
         unsigned char ok = resolver->GetScriptObjectType1(&sg.s, &resultObj);  // src: GUESS (high)
         Struct_1414ad1e0_resolved* resolved = (Struct_1414ad1e0_resolved*)resultObj;  // src: GUESS (medium)
-        if (ok && resolved && (resolved->unk20 & 3) == 3) {
+        if (ok && resolved && (resolved->linkedValid & 3) == 3) {
             if (isBracketed) {
                 taggedResult = (long long)resolved | 1;
             } else {

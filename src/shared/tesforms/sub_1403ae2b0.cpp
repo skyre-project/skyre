@@ -4,13 +4,13 @@
 #include <intrin.h>
 
 namespace {
-// Struct_1403ae2b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1403ae2b0_self: a record only this function uses, as far as it is known; src: SHAPE (the class is BSTEventSource, field names from there)
 struct Struct_1403ae2b0_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk50;                // 50
+    unsigned char pendingRegisters[0x18];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char pendingUnregisters[0x18];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char notifying;                // 50
 };
 static_assert(sizeof(Struct_1403ae2b0_self) == 0x51, "Struct_1403ae2b0_self layout");
 }
@@ -75,11 +75,11 @@ struct Lock {
 
 extern "C" void sub_1403ae2b0(Struct_1403ae2b0_self* self, Opaque_1403ae2b0_arg* arg /* src: GUESS (low) */) {
     Arr* primary = (Arr*)self;  // src: GUESS (medium) list at +0x00
-    Arr* addQueue = (Arr*)&self->unk18;  // data @+0x18, size @+0x28 (src: GUESS (low))
-    Arr* removeQueue = (Arr*)&self->unk30;  // data @+0x30, size @+0x40 (src: GUESS (low))
-    Lock guard((char*)&self->unk48);  // src: GUESS (medium) lock at +0x48
-    unsigned char wasDispatching = self->unk50;  // src: GUESS (medium) reentrancy flag
-    self->unk50 = 1;
+    Arr* addQueue = (Arr*)&self->pendingRegisters;  // data @+0x18, size @+0x28 (src: GUESS (low))
+    Arr* removeQueue = (Arr*)&self->pendingUnregisters;  // data @+0x30, size @+0x40 (src: GUESS (low))
+    Lock guard((char*)&self->lock);  // src: GUESS (medium) lock at +0x48
+    unsigned char wasDispatching = self->notifying;  // src: GUESS (medium) reentrancy flag
+    self->notifying = 1;
     if (!wasDispatching && addQueue->size) {
         unsigned addCount = addQueue->size;  // src: GUESS (high)
         if (addCount) {
@@ -107,7 +107,7 @@ extern "C" void sub_1403ae2b0(Struct_1403ae2b0_self* self, Opaque_1403ae2b0_arg*
             } while (entryEnd != entry);
         }
     }
-    self->unk50 = wasDispatching;
+    self->notifying = wasDispatching;
     if (!wasDispatching && removeQueue->size) {
         unsigned removeCount = removeQueue->size;  // src: GUESS (high)
         if (removeCount) {

@@ -4,9 +4,9 @@
 // sub_140280ea0 -- bit set/clear on a byte flag word: set bit (bit&31); when setting bit 0 or 1 (bit&~2 == 0),
 // also clear the other of {0,1} via recursive clear calls over 0..3 (excluding bit).
 namespace {
-// Struct_140280ea0_flags: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140280ea0_flags: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of OBJ_BOOK, field names from there)
 struct Struct_140280ea0_flags {
-    unsigned char unk00;  // 00
+    unsigned char flags;  // 00
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_140280ea0_flags) == 0x8, "Struct_140280ea0_flags layout");
@@ -20,10 +20,10 @@ void OBJ_BOOK::SetFlag(unsigned int bitIndex /* src: GUESS (medium) */, bool set
     SKD_FN(140280ea0);
     Struct_140280ea0_flags* flags /* src: GUESS (medium) */ = (Struct_140280ea0_flags*)this;
     if (!setBit) {
-        flags->unk00 = flags->unk00 & ~(1u << (bitIndex & 0x1f));
+        flags->flags = flags->flags & ~(1u << (bitIndex & 0x1f));
         return;
     }
-    flags->unk00 = flags->unk00 | (1u << (bitIndex & 0x1f));
+    flags->flags = flags->flags | (1u << (bitIndex & 0x1f));
     // Bits 0 and 1 are mutually exclusive: setting one clears the other.
     if ((bitIndex & 0xfffffffdu) == 0) {
         unsigned int i = 0;  // src: GUESS (medium)

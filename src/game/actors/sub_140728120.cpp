@@ -37,9 +37,10 @@ static_assert(sizeof(Struct_140728120_state) == 0x290, "Struct_140728120_state l
 
 namespace {
 // Struct_140728120_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of AIProcess at the same offsets
 struct Struct_140728120_mgr {
     unsigned char _pad_0[0x8];
-    Struct_140728120_state* unk08;  // 08
+    Struct_140728120_state* middleHigh;  // 08
 };
 static_assert(sizeof(Struct_140728120_mgr) == 0x10, "Struct_140728120_mgr layout");
 }
@@ -77,7 +78,7 @@ struct Bucket {
 }  // namespace
 
 extern "C" void sub_140728120(Struct_140728120_mgr* mgr /* src: GUESS (low) */, BGSPerkEntry* entry /* src: GUESS (medium) */) {
-    Struct_140728120_state* state = mgr->unk08;  // src: GUESS (medium) manager sub-state at +0x8
+    Struct_140728120_state* state = mgr->middleHigh;  // src: GUESS (medium) manager sub-state at +0x8
     if (!state)
         return;
 
@@ -89,7 +90,7 @@ extern "C" void sub_140728120(Struct_140728120_mgr* mgr /* src: GUESS (low) */, 
         } else {
             mem = nullptr;
         }
-        state = mgr->unk08;
+        state = mgr->middleHigh;
         state->unk288 = mem;
     }
 
@@ -104,7 +105,7 @@ extern "C" void sub_140728120(Struct_140728120_mgr* mgr /* src: GUESS (low) */, 
     if (bucketIdx >= 0x5Cu)
         return;
 
-    state = mgr->unk08;
+    state = mgr->middleHigh;
     Struct_140728120_bucket* bucket = &((Struct_140728120_bucket*)state->unk288)[bucketIdx];  // src: GUESS (medium) 24-byte bucket record
     unsigned idx = 0xFFFFFFFFu;  // src: GUESS (medium) insert position, -1 = not found
     int count = bucket->unk10;  // src: GUESS (medium) element count

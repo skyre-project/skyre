@@ -44,6 +44,7 @@ static_assert(offsetof(BindProcess, progressLock) == 0x48 && offsetof(BindProces
 static_assert(offsetof(BindProcess, ownerLock) == 0x98 && offsetof(BindProcess, bindState) == 0xD8, "layout");
 static_assert(offsetof(BindProcess, canceled) == 0xF0, "layout");
 
+// field names: those of GFxMovieDefImpl at the same offsets
 struct MovieDefImpl {
     const void* vtbl;                   // 00
     int refCount;                       // 08
@@ -51,7 +52,7 @@ struct MovieDefImpl {
     const void* stateBagVtbl;           // 18
     void* unk20;                        // 20
     void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* pBindStates;                        // 30
     BindProcess* bindProcess;           // 38
 };
 static_assert(offsetof(MovieDefImpl, bindProcess) == 0x38 && sizeof(MovieDefImpl) == 0x40, "GFxMovieDefImpl layout");
@@ -89,7 +90,7 @@ extern "C" MovieDefImpl* sub_140d7d300(MovieDefImpl* self, unsigned flags) {
     GMutex_Unlock(frameUpdate->mutex);
 
     gfx::ReleaseShared(self->bindProcess);
-    gfx::ReleaseShared(self->unk30);
+    gfx::ReleaseShared(self->pBindStates);
     gfx::ReleaseShared(self->unk28);
     gfx::ReleaseShared(self->unk20);
     self->stateBagVtbl = GFxStateBag_vftable;

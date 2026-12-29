@@ -5,21 +5,22 @@
 
 namespace {
 // Struct_140b810b0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkpEndOfStepCallbackUtil at the same offsets
 struct Struct_140b810b0_p {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
-    unsigned int unk18;                 // 18
-    unsigned char unk1C;                // 1C
+    unsigned int sequenceNumber;                 // 18
+    unsigned char deterministicOrder;                // 1C
     unsigned char _pad_1D[0x3];
-    void* unk20;                        // 20
+    void* collisions;                        // 20
     unsigned int unk28;                 // 28
     unsigned int unk2C;                 // 2C
-    void* unk30;                        // 30
+    void* newCollisions;                        // 30
     unsigned int unk38;                 // 38
     unsigned int unk3C;                 // 3C
-    void* unk40;                        // 40
+    void* removedCollisions;                        // 40
     unsigned int unk48;                 // 48
     unsigned int unk4C;                 // 4C
 };

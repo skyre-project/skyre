@@ -25,11 +25,11 @@ struct Struct_140d25770_unk18_el {
 }
 
 namespace {
-// Struct_140d25770_v36: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d25770_v36: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASGlobalContext, field names from there)
 struct Struct_140d25770_v36 {
     unsigned char _pad_0[0x18];
     unsigned char unk18[0x4E8];         // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk500[0x8];          // 500  src: SHAPE (embedded object: address only)
+    unsigned char Prototypes[0x8];          // 500  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d25770_v36) == 0x508, "Struct_140d25770_v36 layout");
 }
@@ -354,13 +354,13 @@ extern "C" void sub_140d25770(Struct_140d25770_a1* self /* src: GUESS (medium) *
         Struct_140d25770_v35* unk00 = (Struct_140d25770_v35*)self->unk00;
         v61 = 1;
         Struct_140d25770_v36* unkF0 = unk00->unkF0;
-        long long* hash = GHash_int_Get(&unkF0->unk500, &v61);
+        long long* hash = GHash_int_Get(&unkF0->Prototypes, &v61);
         long long prototype;
         if (hash) {
             prototype = *hash;
         } else {
             GASGlobalContext_ResolveFunctionName(unkF0, &unkF0->unk18);
-            hash = GHash_int_Get(&unkF0->unk500, &v61);
+            hash = GHash_int_Get(&unkF0->Prototypes, &v61);
             unk00 = (Struct_140d25770_v35*)self->unk00;
             prototype = 0;
             if (hash)

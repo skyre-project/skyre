@@ -21,13 +21,13 @@ static_assert(sizeof(Struct_140d56a90_vt) == 0x240, "Struct_140d56a90_vt layout"
 }
 
 namespace {
-// Struct_140d56a90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d56a90_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASFnCall, field names from there)
 struct Struct_140d56a90_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* Result;  // 08
     unsigned char _pad_10[0x20];
-    char* unk30;                        // 30
-    int unk38;                          // 38
+    char* Env;                        // 30
+    int NArgs;                          // 38
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140d56a90_a1) == 0x40, "Struct_140d56a90_a1 layout");
@@ -88,17 +88,17 @@ inline void copy16(void* d, const void* s) {
 }
 
 extern "C" long long sub_140d56a90(Struct_140d56a90_a1* object /* src: GUESS (low) */) {
-    unsigned char* unk08 = (unsigned char*)object->unk08;
+    unsigned char* unk08 = (unsigned char*)object->Result;
     GASValue_DropRefs(unk08);
     *unk08 = 0;
     long long result = GFx_SpriteGetTarget((char*)object);
     long long v4 = result;
-    if (result && object->unk38 >= 6) {
+    if (result && object->NArgs >= 6) {
         StrOut strOut;
         Params p;
         strOut.w = 0x10002;
         char* v5 = (char*)GASFnCall_Arg((char*)object, 1);
-        double depthNumber = GASValue_ToNumber(v5, object->unk30);
+        double depthNumber = GASValue_ToNumber(v5, object->Env);
         char* v7 = 0;
         p.flagsB = 0xC000000;
         p.q10 = 0;
@@ -113,7 +113,7 @@ extern "C" long long sub_140d56a90(Struct_140d56a90_a1* object /* src: GUESS (lo
         p.f4c = *(float*)g_MapMenu_GetVisibleRect_float_2;
         p.f50 = 0.0f;
         if (p.id <= 0x7EFFFFFDu) {
-            long long unk30 = (long long)object->unk30;
+            long long unk30 = (long long)object->Env;
             void* nameArgument = GASFnCall_Arg((char*)object, 0);
             GASValue_ToStringImpl((char*)nameArgument, (long long*)&strOut, unk30, -1, 0);
             Struct_140d56a90_v10* newClip = (Struct_140d56a90_v10*)GFxSprite_AddDisplayObject(v4, &p, &strOut, 0, 0, 0xFFFFFFFFLL, 1, 0, 0);
@@ -135,7 +135,7 @@ extern "C" long long sub_140d56a90(Struct_140d56a90_a1* object /* src: GUESS (lo
                 (*(Vf238*)vt->unk238)(v7, 8, GASFnCall_Arg((char*)object, 4), 0);
                 vt = (Struct_140d56a90_vt*)*(char**)v7;
                 (*(Vf238*)vt->unk238)(v7, 9, GASFnCall_Arg((char*)object, 5), 0);
-                GASValue_SetAsCharacter((unsigned char*)object->unk08, (long long*)v7);
+                GASValue_SetAsCharacter((unsigned char*)object->Result, (long long*)v7);
                 GRefCountNTSImpl_Release(attachedClip);
             }
         }

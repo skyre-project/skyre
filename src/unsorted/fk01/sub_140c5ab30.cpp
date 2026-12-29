@@ -5,14 +5,15 @@
 
 namespace {
 // Struct_140c5ab30_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkDataObject::Value at the same offsets
 struct Struct_140c5ab30_a1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* impl;                        // 00
+    void* name;                        // 08
 };
 static_assert(sizeof(Struct_140c5ab30_a1) == 0x10, "Struct_140c5ab30_a1 layout");
 }
 
 extern "C" uint64_t sub_140c5ab30(Struct_140c5ab30_a1* handle /* src: GUESS (medium) */, uint64_t value /* src: GUESS (low) */) {
-    void* obj = handle->unk00;
-    return ((unsigned long long (*)(void*, void*, unsigned long long))(*(const hkDataObjectImpl_vtbl**)obj)->assign_15)(obj, handle->unk08, value);
+    void* obj = handle->impl;
+    return ((unsigned long long (*)(void*, void*, unsigned long long))(*(const hkDataObjectImpl_vtbl**)obj)->assign_15)(obj, handle->name, value);
 }

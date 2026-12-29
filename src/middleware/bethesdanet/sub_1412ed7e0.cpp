@@ -3,10 +3,10 @@
 #include <stdint.h>
 
 namespace {
-// Struct_1412ed7e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1412ed7e0_self: a record only this function uses, as far as it is known; src: SHAPE (the class is AsyncOperationProxy, field names from there)
 struct Struct_1412ed7e0_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char link[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1412ed7e0_self) == 0x18, "Struct_1412ed7e0_self layout");
 }
@@ -26,7 +26,7 @@ struct LockedRef {
 
 extern "C" float sub_1412ed7e0(Struct_1412ed7e0_self* self) {
     LockedRef r;
-    bnet_SharedState_Lock_ed720(&self->unk10, &r);
+    bnet_SharedState_Lock_ed720(&self->link, &r);
     float v;
     if (r.obj)
         v = (*(float (**)(void*))(*(char**)r.obj + 8))(r.obj);

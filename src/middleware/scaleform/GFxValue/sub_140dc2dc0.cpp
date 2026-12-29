@@ -29,14 +29,14 @@ static_assert(sizeof(Struct_140dc2dc0_p) == 0x14, "Struct_140dc2dc0_p layout");
 }
 
 namespace {
-// Struct_140dc2dc0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140dc2dc0_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASGlobalContext, field names from there)
 struct Struct_140dc2dc0_a2 {
     unsigned char _pad_0[0xF0];
     unsigned char unkF0[0x410];         // F0  src: SHAPE (embedded object: address only)
     unsigned char unk500[0x20];         // 500  src: SHAPE (embedded object: address only)
-    void* unk520;                       // 520
+    void* pHeap;                       // 520
     unsigned char _pad_528[0x10];
-    char* unk538;  // 538
+    char* FlashExternalPackage;  // 538
 };
 static_assert(sizeof(Struct_140dc2dc0_a2) == 0x540, "Struct_140dc2dc0_a2 layout");
 }
@@ -141,7 +141,7 @@ extern "C" long long* sub_140dc2dc0(GASFunctionRef* functionRef, Struct_140dc2dc
         char* p;
         unsigned char b;
     } flagsOrName;  // rbp+0x28
-    void* heap = object->unk520;
+    void* heap = object->pHeap;
     GVClass_141a36470* v6 = (GVClass_141a36470*)((char* (*)(void*, long long, long long))(*(void***)heap)[0xa])(heap, 0x70, 0);
     if (v6) {
         GASCFunctionObject_ctor_16080(v6, &ref, (void*)GASExternalInterfaceCtorFunction_GlobalCtor);
@@ -163,7 +163,7 @@ extern "C" long long* sub_140dc2dc0(GASFunctionRef* functionRef, Struct_140dc2dc
     *(long long*)&functionRef->Function = (long long)v6;
     functionRef->LocalFrame = 0;
 
-    void* heap2 = object->unk520;
+    void* heap2 = object->pHeap;
     Struct_140dc2dc0_v9* pthis = (Struct_140dc2dc0_v9*)((char* (*)(void*, long long, long long))(*(void***)heap2)[0xa])(heap2, 0xa8, 0);
     if (pthis) {
         Struct_140dc2dc0_v10* prototype = (Struct_140dc2dc0_v10*)GASGlobalContext_GetPrototype((char*)object, 1);
@@ -207,11 +207,11 @@ extern "C" long long* sub_140dc2dc0(GASFunctionRef* functionRef, Struct_140dc2dc
     GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((char*)&object->unk500, (char*)&object->unk500, vals, 0xB8908FFCB768F021ull);
     relRef(flagsOrName.p);
 
-    Struct_140dc2dc0_v15* unk538 = (Struct_140dc2dc0_v15*)object->unk538;
+    Struct_140dc2dc0_v15* unk538 = (Struct_140dc2dc0_v15*)object->FlashExternalPackage;
     flags.b = 0;
     void** vt = (void**)unk538->unk20;
     unsigned char* value = GASValue_ctor_0baa0(vals, functionRef);
-    ((void (*)(char*, void*, char*, void*, void*))vt[0xa])(object->unk538 + 0x20, &ref, (char*)&object->unkF0, value, &flags);
+    ((void (*)(char*, void*, char*, void*, void*))vt[0xa])(object->FlashExternalPackage + 0x20, &ref, (char*)&object->unkF0, value, &flags);
     GASValue_dtor(vals);
     relRef((char*)pthis);
     return (long long*)functionRef;

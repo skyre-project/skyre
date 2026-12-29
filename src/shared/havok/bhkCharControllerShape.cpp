@@ -22,10 +22,10 @@ static_assert(sizeof(Struct_1410c8c10_src) == 0x20, "Struct_1410c8c10_src layout
 }
 
 namespace {
-// Struct_1410c8c10_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1410c8c10_refObj: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkReferencedObject, field names from there)
 struct Struct_1410c8c10_refObj {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    unsigned short memSizeAndFlags;               // 08
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1410c8c10_refObj) == 0x10, "Struct_1410c8c10_refObj layout");
@@ -63,7 +63,7 @@ long long bhkCharControllerShape::Init(void* src /* src: GUESS (low) */) {
     // per-thread allocator context, read from TLS slot
     char* tlsCtx = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium)
     Struct_1410c8c10_refObj* refObj = (Struct_1410c8c10_refObj*)(*(void* (**)(void*, unsigned int))(*(char**)tlsCtx + 8))(tlsCtx, 0x90);  // src: GUESS (medium)
-    refObj->unk08 = 0x90;
+    refObj->memSizeAndFlags = 0x90;
     hkpConvexVerticesShape_ctor_3a870(refObj, &tmp, ((Struct_1410c8c10_src*)src)->unk18, ((Struct_1410c8c10_src*)src)->unk04);
     refObj->unk00 = hkCharControllerShape_vftable;
     this->SetReferencedObject((hkReferencedObject*)refObj);

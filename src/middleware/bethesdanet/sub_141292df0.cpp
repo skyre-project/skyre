@@ -4,10 +4,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_141292df0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141292df0_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSPlatform::BSBNETFile::download, field names from there)
 struct Struct_141292df0_self {
     char* unk00;                        // 00
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char fileName[0x10];          // 08  src: SHAPE (embedded object: address only)
     unsigned char unk18[0x28];          // 18  src: SHAPE (embedded object: address only)
     unsigned char unk40[0x18];          // 40  src: SHAPE (embedded object: address only)
     unsigned char unk58[0x18];          // 58  src: SHAPE (embedded object: address only)
@@ -33,5 +33,5 @@ extern "C" void sub_141292df0(Struct_141292df0_self* self) {
     } catch (...) {
         throw;
     }
-    FreeBlockAndNull((void**)&self->unk08);
+    FreeBlockAndNull((void**)&self->fileName);
 }

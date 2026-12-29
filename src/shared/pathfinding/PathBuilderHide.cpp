@@ -46,12 +46,12 @@ struct Struct_140502ce0_a1 {
 static_assert(sizeof(Struct_140502ce0_a1) == 0x8, "Struct_140502ce0_a1 layout");
 }
 namespace {
-// Struct_140502ce0_mesh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140502ce0_mesh: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSNavmesh, field names from there)
 struct Struct_140502ce0_mesh {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* vertices;  // 10
     unsigned char _pad_18[0x10];
-    Struct_140502ce0_unk28_el* unk28;  // 28
+    Struct_140502ce0_unk28_el* triangles;  // 28
 };
 static_assert(sizeof(Struct_140502ce0_mesh) == 0x30, "Struct_140502ce0_mesh layout");
 }
@@ -238,23 +238,23 @@ bool PathBuilderHide::BuildHidePath(void* a1__p, void* a2__p) {
             if (NavMeshSearchHide_BuildNodePath(&ctxObj, &startNode, &pathElems, &pathAux)) {
                 Elem32* elem = (Elem32*)(pathElems.data)[(uint32_t)(pathElems.size - 1)].unk00;
                 Struct_140502ce0_mesh* mesh = elem->mesh;
-                uint16_t* triPtr = (uint16_t*)(mesh->unk28)[elem->tri].unk00;
+                uint16_t* triPtr = (uint16_t*)(mesh->triangles)[elem->tri].unk00;
 
                 // Triangle center: average of the three vertices
-                float* verts0 = (float*)mesh->unk10;
+                float* verts0 = (float*)mesh->vertices;
                 size_t idx0 = 3ULL * triPtr[0];
                 float endPos[4];  // src: GUESS (medium) triangle center accumulator
                 endPos[0] = verts0[idx0];
                 endPos[1] = verts0[idx0 + 1];
                 endPos[2] = verts0[idx0 + 2];
 
-                float* verts1 = (float*)mesh->unk10;
+                float* verts1 = (float*)mesh->vertices;
                 size_t idx1 = 3ULL * triPtr[1];
                 endPos[0] += verts1[idx1];
                 endPos[1] += verts1[idx1 + 1];
                 endPos[2] += verts1[idx1 + 2];
 
-                float* verts2 = (float*)mesh->unk10;
+                float* verts2 = (float*)mesh->vertices;
                 size_t idx2 = 3ULL * triPtr[2];
                 endPos[0] += verts2[idx2];
                 endPos[1] += verts2[idx2 + 1];

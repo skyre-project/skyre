@@ -14,10 +14,10 @@ static_assert(sizeof(Struct_1404ddc50_outArr_3) == 0x14, "Struct_1404ddc50_outAr
 }
 
 namespace {
-// Struct_1404ddc50_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1404ddc50_ref: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSNavmesh, field names from there)
 struct Struct_1404ddc50_ref {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int _refCount;                          // 08
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404ddc50_ref) == 0x10, "Struct_1404ddc50_ref layout");
@@ -58,8 +58,9 @@ static_assert(sizeof(Struct_1404ddc50_outHolder) == 0x8, "Struct_1404ddc50_outHo
 
 namespace {
 // Struct_1404ddc50_refList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of NavMeshArray at the same offsets
 struct Struct_1404ddc50_refList {
-    void* unk00;  // 00
+    void* navMeshes;  // 00
     unsigned char _pad_8[0x8];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -93,7 +94,7 @@ extern "C" void sub_1404ddc50(Struct_1404ddc50_refList* refList /* src: GUESS (m
     LockGuard guard(NavMeshArray_ArrayAccessLock);  // src: GUESS (medium) RAII holder for the global read lock
     unsigned entryCount = refList->unk10;  // src: GUESS (medium)
     if (entryCount) {
-        char** it = (char**)refList->unk00;  // src: GUESS (medium)
+        char** it = (char**)refList->navMeshes;  // src: GUESS (medium)
         char** endIt = it + entryCount;  // src: GUESS (medium)
         for (; it != endIt; ++it) {
             Struct_1404ddc50_entry* entry = (Struct_1404ddc50_entry*)*it;  // src: GUESS (medium)
@@ -111,7 +112,7 @@ extern "C" void sub_1404ddc50(Struct_1404ddc50_refList* refList /* src: GUESS (m
                 if (index != 0xFFFFFFFF)
                     *(unsigned long long*)(*(char**)outArr + 8ULL * index) = handle;
                 // Drop the ref we took; destroy it when this was the last reference.
-                if (ref && _InterlockedExchangeAdd((volatile long*)&ref->unk08, -1) == 1)
+                if (ref && _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1)
                     ((PolymorphicObject*)ref)->DeletingDtor(1);
             }
         }

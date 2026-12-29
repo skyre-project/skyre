@@ -155,9 +155,9 @@ struct Struct_1414d76c0_funcDesc {
 static_assert(sizeof(Struct_1414d76c0_funcDesc) == 0x38, "Struct_1414d76c0_funcDesc layout");
 }
 namespace {
-// Struct_1414d76c0_varRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1414d76c0_varRec: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSScript::ByteCode::Argument, field names from there)
 struct Struct_1414d76c0_varRec {
-    int unk00;  // 00
+    int type;  // 00
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_1414d76c0_varRec) == 0x8, "Struct_1414d76c0_varRec layout");
@@ -499,7 +499,7 @@ unsigned long long BSScript__UnlinkedTypes__InstructionStream::LookupVariables(v
             if (entry->unk10) {
                 for (;;) {
                     Struct_1414d76c0_varRec* varRec = (Struct_1414d76c0_varRec*)(entry->unk18)[idx].unk00;  // src: GUESS (medium)
-                    if (varRec->unk00 == 1) {
+                    if (varRec->type == 1) {
                         FixStr fixName;  // src: GUESS (medium)
                         ((void (*)(void* dst, void* src))BSFixedString_ctor_b1040)(&fixName, InputEvent_QUserEvent_7eed0());
                         BSScript_ByteCode_Argument_GetVarName(varRec, &fixName);

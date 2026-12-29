@@ -25,15 +25,16 @@ static_assert(sizeof(Struct_140e887f0_a5) == 0x40, "Struct_140e887f0_a5 layout")
 
 namespace {
 // Struct_140e887f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GStrokerAA at the same offsets
 struct Struct_140e887f0_a1 {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int StyleLeft;                          // 10
+    int StyleRight;                          // 14
     unsigned char _pad_18[0x80];
-    unsigned int unk98;                 // 98
-    unsigned int unk9C;                 // 9C
-    unsigned int unkA0;                 // A0
-    unsigned int unkA4;                 // A4
+    unsigned int SolidL;                 // 98
+    unsigned int SolidR;                 // 9C
+    unsigned int TotalL;                 // A0
+    unsigned int TotalR;                 // A4
 };
 static_assert(sizeof(Struct_140e887f0_a1) == 0xA8, "Struct_140e887f0_a1 layout");
 }
@@ -103,44 +104,44 @@ extern "C" void sub_140e887f0(Struct_140e887f0_a1* self, float* firstVertex /* s
     }
 
     if (!endFlag) {
-        unsigned int v32 = GStrokerAA_addVertex(self, firstVertex[0] - leftX, firstVertex[1] - leftY, self->unk10);
-        self->unk98 = v32;
+        unsigned int v32 = GStrokerAA_addVertex(self, firstVertex[0] - leftX, firstVertex[1] - leftY, self->StyleLeft);
+        self->SolidL = v32;
         if (widths->unk36)
             v32 = GStrokerAA_addVertex(self, firstVertex[0] - totalLeftX, firstVertex[1] - totalLeftY, -1);
-        self->unkA0 = v32;
+        self->TotalL = v32;
 
         unsigned int v33;
         if (widths->unk38)
-            v33 = GStrokerAA_addVertex(self, firstVertex[0] + rightX, firstVertex[1] + rightY, self->unk14);
+            v33 = GStrokerAA_addVertex(self, firstVertex[0] + rightX, firstVertex[1] + rightY, self->StyleRight);
         else
-            v33 = self->unk98;
-        self->unk9C = v33;
+            v33 = self->SolidL;
+        self->SolidR = v33;
 
         if (widths->unk37)
             v33 = GStrokerAA_addVertex(self, firstVertex[0] + totalRightX, firstVertex[1] + totalRightY, -1);
-        self->unkA4 = v33;
+        self->TotalR = v33;
     } else {
-        unsigned int t1 = self->unkA0;
-        self->unkA0 = self->unkA4;
-        self->unkA4 = t1;
+        unsigned int t1 = self->TotalL;
+        self->TotalL = self->TotalR;
+        self->TotalR = t1;
 
-        unsigned int t2 = self->unk98;
-        self->unk98 = self->unk9C;
-        self->unk9C = t2;
+        unsigned int t2 = self->SolidL;
+        self->SolidL = self->SolidR;
+        self->SolidR = t2;
     }
 
     if ((widths->unk36 || widths->unk37) && (widths->unk34 || widths->unk35)) {
-        GStrokerAA_addTriangle((char*)self, capLeft, capRight, self->unk98);
-        GStrokerAA_addTriangle((char*)self, self->unk98, capRight, self->unk9C);
+        GStrokerAA_addTriangle((char*)self, capLeft, capRight, self->SolidL);
+        GStrokerAA_addTriangle((char*)self, self->SolidL, capRight, self->SolidR);
     }
 
     if (unk37) {
-        GStrokerAA_addTriangle((char*)self, self->unk98, self->unkA0, capTotalLeft);
-        GStrokerAA_addTriangle((char*)self, self->unk98, capTotalLeft, capLeft);
+        GStrokerAA_addTriangle((char*)self, self->SolidL, self->TotalL, capTotalLeft);
+        GStrokerAA_addTriangle((char*)self, self->SolidL, capTotalLeft, capLeft);
     }
 
     if (unk36) {
-        GStrokerAA_addTriangle((char*)self, self->unk9C, capTotalRight, self->unkA4);
-        GStrokerAA_addTriangle((char*)self, self->unk9C, capRight, capTotalRight);
+        GStrokerAA_addTriangle((char*)self, self->SolidR, capTotalRight, self->TotalR);
+        GStrokerAA_addTriangle((char*)self, self->SolidR, capRight, capTotalRight);
     }
 }

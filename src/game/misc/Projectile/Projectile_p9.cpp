@@ -25,10 +25,10 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 namespace {
-// Struct_140802310_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140802310_body: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkpEntity, field names from there)
 struct Struct_140802310_body {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x8];  // 150  src: SHAPE (embedded object: address only)
+    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only)
 };
 }
 namespace {
@@ -200,6 +200,6 @@ void Projectile::ApplyImpactForce(float* hitPos /* src: GUESS (medium) */, float
     WorldLockGuard guard(world);  // src: GUESS (medium)
     Struct_140802310_body* body = (Struct_140802310_body*)*(char**)&holder->referencedObject;  // src: GUESS (medium)
     hkpEntity_Activate((char*)body);
-    char* motion = (char*)&body->unk150;  // src: GUESS (medium)
+    char* motion = (char*)&body->motion;  // src: GUESS (medium)
     ((hkpMotion*)motion)->applyPointImpulse((void*)&dir, (void*)&pos);  // class: RECORDED (receiver seen in the original game)
 }

@@ -35,15 +35,15 @@ static_assert(sizeof(Struct_14017ef90_freeSlot) == 0x10, "Struct_14017ef90_freeS
 }
 
 namespace {
-// Struct_14017ef90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14017ef90_self: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSTHashMap (confidence: medium), field names from there)
 struct Struct_14017ef90_self {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
+    int capacity;                          // 04
     int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int good;                 // 0C
     unsigned long long unk10;           // 10
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned long long unk20;           // 20
+    unsigned long long entries;           // 20
     unsigned char _pad_28[0xFF0];
     void* unk1018;  // 1018
 };
@@ -55,16 +55,16 @@ struct E16 {
 };
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14017ef90(Struct_14017ef90_self* self) {
-    int oldCount = self->unk04;  // src: GUESS (high) (old bucket count)
+    int oldCount = self->capacity;  // src: GUESS (high) (old bucket count)
     Struct_14017ef90_oldEntries* oldEntries = (Struct_14017ef90_oldEntries*)self->unk1018;  // src: GUESS (medium) (old bucket array)
     int newCount = oldCount * 2;  // src: GUESS (high) (doubled size)
     if (oldCount == 0) newCount = 0x100;  // default initial size
-    self->unk04 = newCount;
+    self->capacity = newCount;
     self->unk08 = newCount;
     self->unk1018 = &self->unk18;  // point table at inline storage
-    self->unk0C = newCount;
+    self->good = newCount;
     if ((&self->unk18) != nullptr && newCount != 0) {
-        unsigned long long* cursor = &self->unk20;  // src: GUESS (medium) (zeroing cursor)
+        unsigned long long* cursor = &self->entries;  // src: GUESS (medium) (zeroing cursor)
         do {
             *cursor = 0;
             cursor += 2;
@@ -79,7 +79,7 @@ extern "C" void sub_14017ef90(Struct_14017ef90_self* self) {
                 BSCRC32_CRC_4Bytes(&hash, *(unsigned*)oldEntries);
                 char* table = (char*)self->unk1018;  // src: GUESS (medium) (new bucket array)
                 if (table != 0) {
-                    unsigned mask = self->unk04 - 1;  // src: GUESS (high) (bucket index mask)
+                    unsigned mask = self->capacity - 1;  // src: GUESS (high) (bucket index mask)
                     Struct_14017ef90_bucket* bucket = (Struct_14017ef90_bucket*)((unsigned long long)(mask & hash) * 0x10 + table);  // src: GUESS (medium) (home bucket)
                     if (((unsigned long long*)bucket)[1] == 0) {
                         unsigned pairWord = ((unsigned*)oldEntries)[1], w2 = *(unsigned int*)&oldEntries->unk08, w3 = ((unsigned*)oldEntries)[3];  // src: GUESS (low) (entry payload words 1-3)
@@ -92,12 +92,12 @@ extern "C" void sub_14017ef90(Struct_14017ef90_self* self) {
                     } else {
                         Struct_14017ef90_freeSlot* freeSlot = 0;  // src: GUESS (medium) (free slot found by backward scan)
                         if (self->unk08 != 0) {
-                            unsigned scanIdx = self->unk0C;  // src: GUESS (medium) (scan cursor)
+                            unsigned scanIdx = self->good;  // src: GUESS (medium) (scan cursor)
                             unsigned long long* prev = 0;  // src: GUESS (low) (previous candidate)
                             do {
                                 scanIdx = (scanIdx - 1) & mask;
                                 freeSlot = (Struct_14017ef90_freeSlot*)((unsigned long long)scanIdx * 0x10 + table);
-                                self->unk0C = scanIdx;
+                                self->good = scanIdx;
                                 if (((unsigned long long*)freeSlot)[1] != 0) freeSlot = (Struct_14017ef90_freeSlot*)prev;
                                 prev = (unsigned long long*)freeSlot;
                             } while (freeSlot == 0);
@@ -105,7 +105,7 @@ extern "C" void sub_14017ef90(Struct_14017ef90_self* self) {
                         }
                         unsigned homeHash;  // src: GUESS (medium) (hash of occupant key)
                         BSCRC32_CRC_4Bytes(&homeHash, bucket->unk00);
-                        unsigned long long* home = (unsigned long long*)((unsigned long long)((self->unk04 - 1U) & homeHash) * 0x10 + table);  // src: GUESS (medium) (occupant's home bucket)
+                        unsigned long long* home = (unsigned long long*)((unsigned long long)((self->capacity - 1U) & homeHash) * 0x10 + table);  // src: GUESS (medium) (occupant's home bucket)
                         if ((unsigned long long*)bucket == home) {
                             if (freeSlot == 0) {
                                 *_errno() = 0x16;

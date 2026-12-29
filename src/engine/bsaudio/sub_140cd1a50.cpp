@@ -37,13 +37,14 @@ static_assert(sizeof(Struct_140cd1a50_arr) == 0x18, "Struct_140cd1a50_arr layout
 
 namespace {
 // Struct_140cd1a50_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSTHashMap at the same offsets
 struct Struct_140cd1a50_table {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
+    int capacity;                          // 04
     int unk08;                          // 08
-    int unk0C;                          // 0C
+    int good;                          // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20
 };
 static_assert(sizeof(Struct_140cd1a50_table) == 0x28, "Struct_140cd1a50_table layout");
 }
@@ -53,9 +54,9 @@ extern "C" int DAT_14369ac98;
 
 extern "C" __int64 sub_140cd1a50(Struct_140cd1a50_table* table /* src: GUESS (medium) */, __int64 (*releaseEntry)(__int64, __int64) /* src: GUESS (medium) */, bool freeArray /* src: GUESS (medium) */) {
     __int64 ret;  // src: GUESS (low)
-    Struct_140cd1a50_entry* entry = (Struct_140cd1a50_entry*)table->unk20;  // src: GUESS (medium)
+    Struct_140cd1a50_entry* entry = (Struct_140cd1a50_entry*)table->entries;  // src: GUESS (medium)
     if (entry) {
-        int remaining = table->unk04;  // src: GUESS (medium)
+        int remaining = table->capacity;  // src: GUESS (medium)
         if (remaining) {
             do {
                 --remaining;
@@ -72,10 +73,10 @@ extern "C" __int64 sub_140cd1a50(Struct_140cd1a50_table* table /* src: GUESS (me
                 }
                 ++entry;
             } while (remaining);
-            remaining = table->unk04;
+            remaining = table->capacity;
         }
         if (freeArray) {
-            Struct_140cd1a50_arr* arr = (Struct_140cd1a50_arr*)table->unk20;  // src: GUESS (medium)
+            Struct_140cd1a50_arr* arr = (Struct_140cd1a50_arr*)table->entries;  // src: GUESS (medium)
             if (MemoryManager_Instance_uiinitFence != 2)
                 try {
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -83,15 +84,15 @@ extern "C" __int64 sub_140cd1a50(Struct_140cd1a50_table* table /* src: GUESS (me
             try {
                 MemoryManager_Instance_cbuffer.Deallocate(arr, false);
             } catch (...) { throw; }
-            table->unk04 = 0;
-            table->unk20 = 0;
+            table->capacity = 0;
+            table->entries = 0;
             remaining = 0;
         }
         table->unk08 = remaining;
-        table->unk0C = remaining;
+        table->good = remaining;
     } else {
-        *(unsigned long long*)&table->unk04 = 0;
-        table->unk0C = 0;
+        *(unsigned long long*)&table->capacity = 0;
+        table->good = 0;
     }
     return ret;  // src: GUESS (low)
 }

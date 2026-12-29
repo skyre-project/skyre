@@ -23,37 +23,38 @@ static_assert(sizeof(Struct_140e2bb90_v6) == 0x10, "Struct_140e2bb90_v6 layout")
 
 namespace {
 // Struct_140e2bb90_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxPathData::PathsIterator at the same offsets
 struct Struct_140e2bb90_p {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* CurPathsPtr;                        // 08
+    void* Paths;                        // 10
     unsigned char _pad_18[0x8];
-    unsigned short unk20;  // 20
+    unsigned short Paths_PathsPageOffset;  // 20
     unsigned char _pad_22[0x6];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int CurIndex;                 // 28
+    unsigned int Count;                 // 2C
 };
 static_assert(sizeof(Struct_140e2bb90_p) == 0x30, "Struct_140e2bb90_p layout");
 }
 extern "C" void GFxPathData_PathsIterator_SkipComplex(void*);  // 140e2bc10
 
 extern "C" short sub_140e2bb90(Struct_140e2bb90_p* p) {
-    unsigned eax = p->unk28;
+    unsigned eax = p->CurIndex;
     long long unk28 = eax;
-    if (eax < p->unk2C) {
-        char* rcx = (char*)p->unk08;
+    if (eax < p->Count) {
+        char* rcx = (char*)p->CurPathsPtr;
         char* unk08;
         if (*rcx & 7) {
             GFxPathData_PathsIterator_SkipComplex(p);
-            unk28 = p->unk28;
-            unk08 = (char*)p->unk08;
+            unk28 = p->CurIndex;
+            unk08 = (char*)p->CurPathsPtr;
         } else {
             unk08 = rcx + 1;
-            p->unk08 = unk08;
+            p->CurPathsPtr = unk08;
         }
-        char* unk10 = (char*)p->unk10;
-        p->unk28 = (unsigned)unk28 + 1;
-        Struct_140e2bb90_v6* pathPage = (Struct_140e2bb90_v6*)(unk10 - p->unk20);
+        char* unk10 = (char*)p->Paths;
+        p->CurIndex = (unsigned)unk28 + 1;
+        Struct_140e2bb90_v6* pathPage = (Struct_140e2bb90_v6*)(unk10 - p->Paths_PathsPageOffset);
         unk28 = pathPage->unk08;
         if ((long long)(unk08 - (char*)pathPage - 0xc) >= unk28) {
             Struct_140e2bb90_v7* unk00 = (Struct_140e2bb90_v7*)pathPage->unk00;
@@ -61,10 +62,10 @@ extern "C" short sub_140e2bb90(Struct_140e2bb90_p* p) {
             if (!unk00)
                 r = 0;
             unk28 = (long long)r;
-            p->unk08 = r;
+            p->CurPathsPtr = r;
             if (unk00) {
-                p->unk10 = r;
-                p->unk20 = (long long)r - (long long)unk00;
+                p->Paths = r;
+                p->Paths_PathsPageOffset = (long long)r - (long long)unk00;
             }
         }
     }

@@ -6,12 +6,12 @@
 #include <intrin.h>
 
 namespace {
-// Struct_14045d070_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14045d070_self: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSTScatterTable (confidence: medium), field names from there)
 struct Struct_14045d070_self {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18
     unsigned char _pad_20[0x1800];
     void* unk1820;  // 1820
 };
@@ -44,7 +44,7 @@ extern "C" u64 sub_14045d070(Struct_14045d070_self* self /* src: GUESS (high) */
     BSCRC32_CRC_8Bytes(&hash, *keyPtr);
     const Entry14045d070* entries = (const Entry14045d070*)self->unk1820;
     if (entries) {
-        const Entry14045d070* entry = &entries[hash & (self->unk0C - 1)];
+        const Entry14045d070* entry = &entries[hash & (self->capacity - 1)];
         if (entry->next) {
             bool found = false;
             do {
@@ -54,7 +54,7 @@ extern "C" u64 sub_14045d070(Struct_14045d070_self* self /* src: GUESS (high) */
                 } else {
                     entry = entry->next;
                 }
-            } while (!found && entry != (const Entry14045d070*)self->unk18);
+            } while (!found && entry != (const Entry14045d070*)self->sentinel);
         }
     }
     return result;

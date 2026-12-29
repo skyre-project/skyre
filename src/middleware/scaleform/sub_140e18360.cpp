@@ -6,17 +6,18 @@
 
 namespace {
 // Struct_140e18360_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxFontResource at the same offsets
 struct Struct_140e18360_self {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* pFont;                        // 18
+    void* pTGData;                        // 20
     unsigned char _pad_28[0x8];
     void* unk30;                        // 30
     void* unk38;                        // 38
-    char unk40;                         // 40
+    char HandlerArrayFlag;                         // 40
     unsigned char _pad_41[0x7];
-    void* unk48;  // 48
+    void* pHandler;  // 48
 };
 static_assert(sizeof(Struct_140e18360_self) == 0x50, "Struct_140e18360_self layout");
 }
@@ -31,32 +32,32 @@ struct ItemArr {
 };
 }
 extern "C" void* sub_140e18360(Struct_140e18360_self* self) {
-    bool zf = self->unk40 == 0;
-    self->unk00 = GFxFontResource_vftable;
+    bool zf = self->HandlerArrayFlag == 0;
+    self->__vftable = GFxFontResource_vftable;
     if (zf) {
-        void* unk48 = self->unk48;
+        void* unk48 = self->pHandler;
         if (unk48)
             (*(void (**)(void*, void*))(*(char**)unk48 + 8))(unk48, self);
     } else {
         unsigned int index = 0;
-        if (((ItemArr*)self->unk48)->count) {
+        if (((ItemArr*)self->pHandler)->count) {
             size_t handlerIndex = 0;
             do {
-                void* handler = ((void**)((ItemArr*)self->unk48)->items)[handlerIndex];
+                void* handler = ((void**)((ItemArr*)self->pHandler)->items)[handlerIndex];
                 (*(void (**)(void*, void*))(*(char**)handler + 8))(handler, self);
                 handlerIndex = ++index;
-            } while ((size_t)index < ((ItemArr*)self->unk48)->count);
+            } while ((size_t)index < ((ItemArr*)self->pHandler)->count);
         }
     }
     void* unk30 = self->unk30;
     if (unk30)
         (*(void (**)(void*, void*))(*(char**)unk30 + 0x10))(unk30, self->unk38);
-    void* unk20 = self->unk20;
+    void* unk20 = self->pTGData;
     if (unk20)
         GRefCountNTSImpl_Release(unk20);
-    void* unk18 = self->unk18;
+    void* unk18 = self->pFont;
     if (unk18)
         RefCountImpl_Release(unk18);
-    self->unk00 = GFxResource_vftable;
+    self->__vftable = GFxResource_vftable;
     return GFxResource_vftable;
 }

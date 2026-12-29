@@ -53,12 +53,12 @@ static_assert(sizeof(Struct_140e561f0_v10_2) == 0x14, "Struct_140e561f0_v10_2 la
 }
 
 namespace {
-// Struct_140e561f0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140e561f0_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASGlobalContext, field names from there)
 struct Struct_140e561f0_a2 {
     unsigned char _pad_0[0x118];
     unsigned char unk118[0x3E8];        // 118  src: SHAPE (embedded object: address only)
     unsigned char unk500[0x20];         // 500  src: SHAPE (embedded object: address only)
-    void* unk520;                       // 520
+    void* pHeap;                       // 520
 };
 static_assert(sizeof(Struct_140e561f0_a2) == 0x528, "Struct_140e561f0_a2 layout");
 }
@@ -206,7 +206,7 @@ extern "C" GASFunctionRef* sub_140e561f0(GASFunctionRef* functionRef, Struct_140
     ctx.ctx = object;
     ctx.flag = 8;
 
-    void* heap = object->unk520;
+    void* heap = object->pHeap;
     typedef void* (*AllocFn)(void*, size_t, int);
     void** v5 = (void**)(*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x70, 0);
     void** copy = v5;
@@ -222,7 +222,7 @@ extern "C" GASFunctionRef* sub_140e561f0(GASFunctionRef* functionRef, Struct_140
     *(void**)&functionRef->Function = copy;
     functionRef->LocalFrame = 0;
 
-    heap = object->unk520;
+    heap = object->pHeap;
     Struct_140e561f0_v7* pthis = (Struct_140e561f0_v7*)(*(AllocFn*)(*(char**)heap + 0x50))(heap, 0xC8, 0);
     unsigned char buffer[32];
     int nameKey;

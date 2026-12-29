@@ -18,10 +18,10 @@ static_assert(sizeof(Struct_14039c610_self_2) == 0x50, "Struct_14039c610_self_2 
 }
 
 namespace {
-// Struct_14039c610_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14039c610_self: the part of an object this function uses; src: SHAPE (a view, the class is taken to be BSTEventSource (confidence: medium), field names from there)
 struct Struct_14039c610_self {
     unsigned char _pad_0[0x50];
-    char unk50;  // 50
+    char notifying;  // 50
 };
 static_assert(sizeof(Struct_14039c610_self) == 0x51, "Struct_14039c610_self layout");
 }
@@ -81,7 +81,7 @@ __forceinline void EraseOne(Arr* c /* src: GUESS (medium) */, unsigned idx /* sr
 extern "C" void sub_14039c610(Struct_14039c610_self* self, Opaque_14039b9d0_objectiveState* p) {  // src: GUESS (medium) -- self is the listener set, p the listener
     if (!p) return;
     LockGuard g((char*)((Struct_14039c610_self_2*)self)->unk48);  // src: GUESS (medium) -- RAII recursive lock guard
-    if (self->unk50) {
+    if (self->notifying) {
         Arr* q = (Arr*)((Struct_14039c610_self_2*)self)->unk30;  // src: GUESS (medium) -- pending-remove list
         if (Find(q, p) == 0xFFFFFFFFu) BSTArray_Push_9bfd0(q, &p);
     } else {

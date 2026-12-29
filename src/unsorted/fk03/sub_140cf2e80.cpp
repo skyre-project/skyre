@@ -2,11 +2,11 @@
 // Checks whether float at +0x28 is non-zero and float at +0x2C is zero.
 
 namespace {
-// Struct_140cf2e80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140cf2e80_self: a record only this function uses, as far as it is known; src: SHAPE (the class is ButtonEvent, field names from there)
 struct Struct_140cf2e80_self {
     unsigned char _pad_0[0x28];
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    float value;                        // 28
+    float heldDownSecs;                        // 2C
 };
 static_assert(sizeof(Struct_140cf2e80_self) == 0x30, "Struct_140cf2e80_self layout");
 }

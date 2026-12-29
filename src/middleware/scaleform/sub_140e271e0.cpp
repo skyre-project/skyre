@@ -43,10 +43,10 @@ static_assert(sizeof(Struct_140e271e0_unk00) == 0xEC, "Struct_140e271e0_unk00 la
 }
 
 namespace {
-// Struct_140e271e0_v31: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140e271e0_v31: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxMeshCache, field names from there)
 struct Struct_140e271e0_v31 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* pHeap;  // 10
 };
 static_assert(sizeof(Struct_140e271e0_v31) == 0x18, "Struct_140e271e0_v31 layout");
 }
@@ -155,7 +155,7 @@ extern "C" void sub_140e271e0(GFxShapeBase* self, GFxDisplayParams* params, bool
                 GFxMeshSet_Display(node, params, scale9Grid != 0);
                 node->Locked = 0;
             } else {
-                char* alloc = (char*)unk28->unk10;
+                char* alloc = (char*)unk28->pHeap;
                 void* mem = ((void* (*)(void*, int, int))(*(void***)alloc)[0x50 / 8])(alloc, 0xc8, 0);
                 float screenPixelSize = 20.0f / scaledLength;
                 float curveError = screenPixelSize * 0.75f * unk68->unk20;

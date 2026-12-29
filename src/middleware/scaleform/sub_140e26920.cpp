@@ -8,8 +8,9 @@ struct Point {
     float y;                            // 04
 };
 
+// field names: those of GFxShapeBase at the same offsets
 struct CompoundShape {
-    char unk00[0x8];                    // 00
+    char __vftable[0x8];                    // 00
     unsigned count;                     // 08  number of points
     char unk0C[0x14];                   // 0C
     Point** pages;                      // 20  256 points each

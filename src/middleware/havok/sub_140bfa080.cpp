@@ -12,9 +12,10 @@ struct Struct_140bfa080_data_el {
 
 namespace {
 // Struct_140bfa080_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkJobQueueHwSetup at the same offsets
 struct Struct_140bfa080_self {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* threadIdsSharingCaches;                        // 10
     int unk18;                          // 18
     int unk1C;                          // 1C
 };
@@ -25,7 +26,7 @@ extern "C" char DAT_1420bce08[];
 
 extern "C" void sub_140bfa080(Struct_140bfa080_self* a1) {
     Struct_140bfa080_self* self = a1;
-    char* data = (char*)self->unk10;
+    char* data = (char*)self->threadIdsSharingCaches;
     int i = self->unk18 - 1;
     long long idx = i;
     if (i >= 0) {
@@ -50,9 +51,9 @@ extern "C" void sub_140bfa080(Struct_140bfa080_self* a1) {
     if (v7 >= 0) {
         void** vt = *(void***)hkContainerHeapAllocator_s_alloc;
         ((void (*)(void*, void*, unsigned))vt[4])(
-            hkContainerHeapAllocator_s_alloc, self->unk10,
+            hkContainerHeapAllocator_s_alloc, self->threadIdsSharingCaches,
             (v7 & 0x3fffffff) << 4);
     }
-    self->unk10 = 0;
+    self->threadIdsSharingCaches = 0;
     self->unk1C = 0x80000000;
 }

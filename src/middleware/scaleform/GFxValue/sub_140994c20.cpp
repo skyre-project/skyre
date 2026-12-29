@@ -64,13 +64,13 @@ static_assert(sizeof(Struct_140994c20_DAT_1432303b8) == 0x2C0, "Struct_140994c20
 }
 
 namespace {
-// Struct_140994c20_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140994c20_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is LocalMapMenu, field names from there)
 struct Struct_140994c20_a1 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int markerCount;  // 10
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
-    unsigned int unk20;                 // 20
+    void* markerDataInterface;                        // 18
+    unsigned int markerDataType;                 // 20
     unsigned char _pad_24[0x4];
     long long unk28;                    // 28
     float unk30;                        // 30
@@ -249,11 +249,11 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* a1) {
     int selectedIdx = -1;
     float bestDistSq = kFloat_Max;
 
-    if ((a1->unk20 & 0x8F) == 7) {
+    if ((a1->markerDataType & 0x8F) == 7) {
         {
             ScrapMap map;
             unsigned int i = 0;
-            unsigned int count = a1->unk10;
+            unsigned int count = a1->markerCount;
             if (count != 0) {
                 do {
                     Struct_140994c20_elem* elem = (Struct_140994c20_elem*)&((Struct_140994c20_a1_el*)(*(char**)a1))[(u64)i];
@@ -278,7 +278,7 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* a1) {
                         }
                     }
                     ++i;
-                    count = a1->unk10;
+                    count = a1->markerCount;
                 } while (i < count);
             }
 
@@ -307,11 +307,11 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* a1) {
                         elem->unk30 = flag;
                     }
                     ++j;
-                } while (j < a1->unk10);
+                } while (j < a1->markerCount);
             }
         }
 
-        GFxValue_ObjectInterface_SetArraySize((long long)a1->unk18, a1->unk28, a1->unk10 * 4);
+        GFxValue_ObjectInterface_SetArraySize((long long)a1->markerDataInterface, a1->unk28, a1->markerCount * 4);
 
         if (a1->unk303FE != 0) {
             float safeX = GetAspectRatioAdjustedValue_703b0(BSScaleformManager_pInstance);
@@ -341,7 +341,7 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* a1) {
             float worldMinY = boundsSrc[0x22];
 
             unsigned int idx = 0;
-            if (a1->unk10 > 0) {
+            if (a1->markerCount > 0) {
                 unsigned int arrIdx = 2;
                 float negOne = kFloat_Neg1;
                 do {
@@ -427,28 +427,28 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* a1) {
 
                     {
                         GFxVal v0(visible);
-                        GFxValue_ObjectInterface_SetElement((long long*)a1->unk18, a1->unk28, arrIdx - 2, (__int64)&v0);
+                        GFxValue_ObjectInterface_SetElement((long long*)a1->markerDataInterface, a1->unk28, arrIdx - 2, (__int64)&v0);
                     }
                     {
                         GFxVal v1((double)outX);
-                        GFxValue_ObjectInterface_SetElement((long long*)a1->unk18, a1->unk28, arrIdx - 1, (__int64)&v1);
+                        GFxValue_ObjectInterface_SetElement((long long*)a1->markerDataInterface, a1->unk28, arrIdx - 1, (__int64)&v1);
                     }
                     {
                         GFxVal v2((double)outY);
-                        GFxValue_ObjectInterface_SetElement((long long*)a1->unk18, a1->unk28, arrIdx, (__int64)&v2);
+                        GFxValue_ObjectInterface_SetElement((long long*)a1->markerDataInterface, a1->unk28, arrIdx, (__int64)&v2);
                     }
                     {
                         GFxVal v3((double)angle);
-                        GFxValue_ObjectInterface_SetElement((long long*)a1->unk18, a1->unk28, arrIdx + 1, (__int64)&v3);
+                        GFxValue_ObjectInterface_SetElement((long long*)a1->markerDataInterface, a1->unk28, arrIdx + 1, (__int64)&v3);
                     }
 
                     ++idx;
                     arrIdx += 4;
-                } while (idx < a1->unk10);
+                } while (idx < a1->markerCount);
             }
         }
 
-        if (GFxValue_ObjectInterface_GetArraySize((char*)a1->unk18, (char*)a1->unk28)) {
+        if (GFxValue_ObjectInterface_GetArraySize((char*)a1->markerDataInterface, (char*)a1->unk28)) {
             GFxValue_ObjectInterface_Invoke(
                 (void**)a1->unk303D0,
                 a1->unk303E0,

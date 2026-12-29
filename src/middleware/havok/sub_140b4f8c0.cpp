@@ -5,12 +5,12 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140b4f8c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140b4f8c0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkpPrismaticConstraintData, field names from there)
 struct Struct_140b4f8c0_a1 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x30];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char atoms_transforms_transformA[0x30];          // 30  src: SHAPE (embedded object: address only)
     unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x30];          // 70  src: SHAPE (embedded object: address only)
+    unsigned char atoms_transforms_transformB[0x30];          // 70  src: SHAPE (embedded object: address only)
     unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140b4f8c0_a1) == 0xA8, "Struct_140b4f8c0_a1 layout");
@@ -92,7 +92,7 @@ extern "C" void sub_140b4f8c0(Struct_140b4f8c0_a1* a1, const __m128* a2, const _
         __m128 col1 = _mm_shuffle_ps(_mm_movehl_ps(col0, lo), r2, 0xD4);
         __m128 col2 = _mm_shuffle_ps(hi, r2, 0xE4);
 
-        __m128* dst1 = reinterpret_cast<__m128*>((char*)&a1->unk30);
+        __m128* dst1 = reinterpret_cast<__m128*>((char*)&a1->atoms_transforms_transformA);
         for (int i = 0; i < 3; ++i) {
             __m128 v = basis[i];
             __m128 x = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), col0);
@@ -112,7 +112,7 @@ extern "C" void sub_140b4f8c0(Struct_140b4f8c0_a1* a1, const __m128* a2, const _
         __m128 col1 = _mm_shuffle_ps(_mm_movehl_ps(col0, lo), r2, 0xD4);
         __m128 col2 = _mm_shuffle_ps(hi, r2, 0xE4);
 
-        __m128* dst2 = reinterpret_cast<__m128*>((char*)&a1->unk70);
+        __m128* dst2 = reinterpret_cast<__m128*>((char*)&a1->atoms_transforms_transformB);
         for (int i = 0; i < 3; ++i) {
             __m128 v = basis[i];
             __m128 x = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), col0);

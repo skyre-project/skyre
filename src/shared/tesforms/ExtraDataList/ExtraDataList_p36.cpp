@@ -14,10 +14,10 @@
 struct BSExtraData;
 struct MemoryManager;
 namespace {
-// Struct_1401670e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1401670e0_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of ExtraDataList, field names from there)
 struct Struct_1401670e0_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1401670e0_self) == 0x20, "Struct_1401670e0_self layout");
 }
@@ -40,10 +40,10 @@ struct LockGuard {
 };
 }
 namespace {
-// Struct_1401744c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1401744c0_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of ExtraDataList, field names from there)
 struct Struct_1401744c0_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1401744c0_self) == 0x20, "Struct_1401744c0_self layout");
 }
@@ -77,7 +77,7 @@ ExtraMissingLinkedRefIDs* ExtraDataList::GetOrCreateExtraMissingLinkedRefIDs() {
     SKD_FN(1401670e0);
     Struct_1401670e0_self* self /* src: GUESS (high) */ = (Struct_1401670e0_self*)this;
     // lock lives at +0x18 of the object
-    char* lock = (char*)&self->unk18;  // src: GUESS (medium)
+    char* lock = (char*)&self->_lock;  // src: GUESS (medium)
     BSReadWriteLock_LockForWrite(lock);
     LockGuard lockGuard{lock};  // src: GUESS (medium)
     ExtraMissingLinkedRefIDs* extra = (ExtraMissingLinkedRefIDs*)BaseExtraList_GetExtraByType(self, 0x30);  // src: GUESS (medium)
@@ -104,9 +104,9 @@ long long ExtraDataList::SetOrCreateVector3Extra(float* vec /* src: GUESS (mediu
     SKD_FN(1401744c0);
     Struct_1401744c0_self* self /* src: GUESS (medium) */ = (Struct_1401744c0_self*)this;
     long long ret = 0;  // src: GUESS (medium)
-    BSReadWriteLock_LockForWrite(&self->unk18);
+    BSReadWriteLock_LockForWrite(&self->_lock);
     LockGuard_1401744c0 guard;  // src: GUESS (high)
-    guard.p = (char*)&self->unk18;
+    guard.p = (char*)&self->_lock;
     Struct_1401744c0_record* record = (Struct_1401744c0_record*)BaseExtraList_GetExtraByType(self, 0xAB);  // src: GUESS (medium)
     if (!record) {
         // Create a new record only when the vector differs from the stored constants.

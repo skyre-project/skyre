@@ -38,12 +38,13 @@ static_assert(sizeof(Struct_1407cead0_unk00) == 0x20, "Struct_1407cead0_unk00 la
 
 namespace {
 // Struct_1407cead0_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of bhkCharacterController at the same offsets
 struct Struct_1407cead0_v6 {
     Struct_1407cead0_unk00* unk00;  // 00
     unsigned char _pad_8[0x214];
-    int unk21C;  // 21C
+    int wantState;  // 21C
     unsigned char _pad_220[0xC];
-    unsigned int unk22C;  // 22C
+    unsigned int calculatePitchTimer;  // 22C
 };
 static_assert(sizeof(Struct_1407cead0_v6) == 0x230, "Struct_1407cead0_v6 layout");
 }
@@ -96,11 +97,11 @@ extern "C" char sub_1407cead0(GetUpStartHandler* self, Actor* actor) {
     zeroVector[2] = actor->data.location.z * k;
     zeroVector[1] = actor->data.location.y * k;
     (*(void (**)(void*, float*, bool, int))(object->unk00)->unk18)(object, zeroVector, true, 0);
-    object->unk22C = bhkCharacterController_fCalculatePitchTimeOut;
+    object->calculatePitchTimer = bhkCharacterController_fCalculatePitchTimeOut;
     int unk21C = 5;
     if (getUpType != 2)
         unk21C = 2;
-    object->unk21C = unk21C;
+    object->wantState = unk21C;
     if (TaskQueueInterface_ShouldUseTaskQueue()) {
         TaskQueueInterface_QueueTask_68e60(TaskQueueInterface_pInstance, actor, v5);
     } else {

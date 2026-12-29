@@ -136,12 +136,12 @@ static_assert(sizeof(Struct_14049b7d0_subjectLoc) == 0x41, "Struct_14049b7d0_sub
 }
 
 namespace {
-// Struct_14049b7d0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14049b7d0_target: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of TESObjectREFR, field names from there)
 struct Struct_14049b7d0_target {
     unsigned char _pad_0[0x1A];
     unsigned char unk1A;  // 1A
     unsigned char _pad_1B[0x25];
-    Struct_14049b7d0_base* unk40;  // 40
+    Struct_14049b7d0_base* data;  // 40
 };
 static_assert(sizeof(Struct_14049b7d0_target) == 0x48, "Struct_14049b7d0_target layout");
 }
@@ -1053,7 +1053,7 @@ bool TESPackage::IsActorAtSecondLocation(Actor* actor /* src: GUESS (medium) */,
                 r = 20;
                 flag = false;
             } else {
-                Struct_14049b7d0_base* base = target->unk40;
+                Struct_14049b7d0_base* base = target->data;
                 if (base == pXMarkerHeading || base == pXMarker) {
                     r = 20;
                     flag = false;

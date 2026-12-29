@@ -15,10 +15,10 @@ static_assert(sizeof(Struct_1409e5250_self) == 0x71C, "Struct_1409e5250_self lay
 }
 
 namespace {
-// Struct_1409e5250_stream: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1409e5250_stream: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSStorage, field names from there)
 struct Struct_1409e5250_stream {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* streamBuffer;  // 10
 };
 static_assert(sizeof(Struct_1409e5250_stream) == 0x18, "Struct_1409e5250_stream layout");
 }
@@ -81,10 +81,10 @@ extern "C" __int64 sub_1409e5250(Struct_1409e5250_self* self /* src: GUESS (high
         value = _byteswap_ulong(value);
     }
     int result;  // src: GUESS (high)
-    if (((char*)stream)[0x18] && stream->unk10) {
+    if (((char*)stream)[0x18] && stream->streamBuffer) {
         result = BSStorage_PrepareStreamBuffer(stream, 4);
         if (!result) {
-            Struct_1409e5250_sink* sink = (Struct_1409e5250_sink*)stream->unk10;  // src: GUESS (medium)
+            Struct_1409e5250_sink* sink = (Struct_1409e5250_sink*)stream->streamBuffer;  // src: GUESS (medium)
             char* writePtr = (char*)sink->unk10;  // src: GUESS (medium)
             *(unsigned*)writePtr = value;
             *(char**)&sink->unk10 = writePtr + 4;

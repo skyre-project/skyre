@@ -36,11 +36,11 @@ static_assert(sizeof(Struct_1412002f0_v8) == 0x10, "Struct_1412002f0_v8 layout")
 }
 
 namespace {
-// Struct_1412010e0_newEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1412010e0_newEntry: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSPathingLOSGrid, field names from there)
 struct Struct_1412010e0_newEntry {
     void* unk00;                        // 00
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
-    unsigned long long unk20;           // 20
+    unsigned char LOSGridCells[0x18];          // 08  src: SHAPE (embedded object: address only)
+    unsigned long long navMeshInfo;           // 20
 };
 static_assert(sizeof(Struct_1412010e0_newEntry) == 0x28, "Struct_1412010e0_newEntry layout");
 }
@@ -351,10 +351,10 @@ char BSPathingLOSGridMap::Setup(Struct_1412010e0* refs /* src: GUESS (medium) */
                 char* entryOut = (char*)newEntry;  // src: GUESS (medium)
                 if (newEntry) {
                     newEntry->unk00 = BSPathingLOSGrid_vftable;
-                    Struct_1412010e0_entryData* entryData = (Struct_1412010e0_entryData*)&newEntry->unk08;  // src: GUESS (medium)
+                    Struct_1412010e0_entryData* entryData = (Struct_1412010e0_entryData*)&newEntry->LOSGridCells;  // src: GUESS (medium)
                     BSTArrayHeapAllocator_ctor((char*)entryData);
                     BSTArrayBase_ctor((char*)&entryData->unk10);
-                    newEntry->unk20 = 0;
+                    newEntry->navMeshInfo = 0;
                     BSPathingLOSGrid_Setup_01340(newEntry, &ref);
                 } else {
                     entryOut = 0;

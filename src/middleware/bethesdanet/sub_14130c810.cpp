@@ -12,12 +12,12 @@ static_assert(sizeof(Struct_14130c810_unk148) == 0x80, "Struct_14130c810_unk148 
 }
 
 namespace {
-// Struct_14130c810_rdi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14130c810_rdi: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of AsyncOperation, field names from there)
 struct Struct_14130c810_rdi {
-    void* unk00;  // 00
+    void* vtbl;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* proxy;                        // 10
+    void* state;                        // 18
     void* unk20;                        // 20
 };
 static_assert(sizeof(Struct_14130c810_rdi) == 0x28, "Struct_14130c810_rdi layout");
@@ -88,17 +88,17 @@ extern "C" void* sub_14130c810(void* object /* src: GUESS (low) */, void* eventP
     self->unk18 = bnet_Sequence_NonThreadSafe_vftable_for_IJobCollection;
     Struct_14130c810_rdi* rdi = (Struct_14130c810_rdi*)&self->unk120;
     bnet_AsyncOperation_ctor(rdi);
-    rdi->unk00 = bnet_impl_Observable_AsyncOperation_vftable;
-    rdi->unk10 = 0;
+    rdi->vtbl = bnet_impl_Observable_AsyncOperation_vftable;
+    rdi->proxy = 0;
     Struct_14130c810_v* v = (Struct_14130c810_v*)g_bnet_ModDetails_dtor_pItem(0x38);
     v->unk08 = 1;
     v->unk00 = bnet_impl_SharedMutex_vftable;
     bnet_CriticalSection_ctor(&v->unk10);
-    rdi->unk18 = v;
+    rdi->state = v;
     rdi->unk20 = 0;
     self->unk00 = bnet_Telemetry_EventOperation_vftable;
     self->unk18 = bnet_Telemetry_EventOperation_vftable_for_IJobCollection;
-    rdi->unk00 = bnet_Telemetry_EventOperation_vftable_for_Observable;
+    rdi->vtbl = bnet_Telemetry_EventOperation_vftable_for_Observable;
     (*(void (**)(void*, void*))(*(char**)callback + 0x18))(callback, &self->unk148);
     self->unk158 = *(void**)eventPtr;
     self->unk160 = 0;

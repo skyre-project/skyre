@@ -22,10 +22,10 @@ static_assert(sizeof(Struct_140e7abc0_unk20) == 0x78, "Struct_140e7abc0_unk20 la
 }
 
 namespace {
-// Struct_140e7abc0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140e7abc0_v15: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxMorphCharacterDef::Path, field names from there)
 struct Struct_140e7abc0_v15 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30;  // 30
+    unsigned char NewShape;  // 30
 };
 static_assert(sizeof(Struct_140e7abc0_v15) == 0x31, "Struct_140e7abc0_v15 layout");
 }
@@ -74,7 +74,7 @@ extern "C" void sub_140e7abc0(GFxMorphCharacterDef* self, GFxMeshSet* meshSet, f
         unsigned long long off = 0;
         do {
             Struct_140e7abc0_v15* path = (Struct_140e7abc0_v15*)((char*)self->Paths + off);
-            if (path->unk30) {
+            if (path->NewShape) {
                 GFxShapeBase_AddShapeToMesh((char*)&self->Shape, (char*)meshSet, pcompoundShape, (char*)context, (char*)scale9GridInfo);
                 GCompoundShape_ctor(pcompoundShape);
             } else {

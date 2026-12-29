@@ -21,10 +21,10 @@ static_assert(sizeof(Struct_1414ce020_self) == 0x28, "Struct_1414ce020_self layo
 }
 
 namespace {
-// Struct_1414ce020_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1414ce020_ref: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSScript::Object, field names from there)
 struct Struct_1414ce020_ref {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* type;  // 08
 };
 static_assert(sizeof(Struct_1414ce020_ref) == 0x10, "Struct_1414ce020_ref layout");
 }
@@ -67,7 +67,7 @@ extern "C" char sub_1414ce020(Struct_1414ce020_self* self /* src: GUESS (medium)
             BSFixedString_ctor_b0f90(&name, "<unknown>");
             volatile long* refCount = nullptr;  // src: GUESS (medium)
             BSScript__ObjectTypeInfo* refBlock = nullptr;  // src: GUESS (medium)
-            BSScript__ObjectTypeInfo* refSrc = (BSScript__ObjectTypeInfo*)ref->unk08;  // src: GUESS (medium)
+            BSScript__ObjectTypeInfo* refSrc = (BSScript__ObjectTypeInfo*)ref->type;  // src: GUESS (medium)
             if (refSrc) {
                 refCount = (volatile long*)refSrc;
                 _InterlockedIncrement((volatile long*)refSrc);

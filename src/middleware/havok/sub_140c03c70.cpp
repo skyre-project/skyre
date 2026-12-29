@@ -5,11 +5,11 @@
 #include <stdint.h>
 
 namespace {
-// Struct_140c03c70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140c03c70_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkpTypedBroadPhaseDispatcher, field names from there)
 struct Struct_140c03c70_a1 {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x1F0];         // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk200[0x10];         // 200  src: SHAPE (embedded object: address only)
+    unsigned char nullBroadPhaseListener[0x10];         // 200  src: SHAPE (embedded object: address only)
     unsigned char unk210[0x8];          // 210  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140c03c70_a1) == 0x218, "Struct_140c03c70_a1 layout");
@@ -28,7 +28,7 @@ extern "C" char vtbl_141a0fe30[];
 extern "C" char vtbl_141a0fe50[];
 
 extern "C" char* sub_140c03c70(Struct_140c03c70_a1* a1) {
-    hkpNullBroadPhaseListener* nul = (hkpNullBroadPhaseListener*)&a1->unk200;
+    hkpNullBroadPhaseListener* nul = (hkpNullBroadPhaseListener*)&a1->nullBroadPhaseListener;
     *(uint32_t*)&nul->memSizeAndFlags = 0x1ffff;
     *(void**)nul = vtbl_141a0fe30;
     ((Struct_140c03c70_nul*)nul)->unk10 = vtbl_141a0fe50;

@@ -4,11 +4,11 @@
 #include <stdint.h>
 
 namespace {
-// Struct_14139fec0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14139fec0_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
 struct Struct_14139fec0_a2 {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int status;                          // 0C
+    int code;                          // 10
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14139fec0_a2) == 0x18, "Struct_14139fec0_a2 layout");
@@ -134,7 +134,7 @@ extern "C" __int64 sub_14139fec0(void* client /* src: GUESS (medium) */, Struct_
         }
     }
 
-    TokenPair tmp(reply->unk0C, reply->unk10, accum);
+    TokenPair tmp(reply->status, reply->code, accum);
 
     Struct_14139fec0_dst* dst = (Struct_14139fec0_dst*)*reinterpret_cast<char**>(reinterpret_cast<char*>(client) + 0x23028);
     dst->unk98 = tmp.f0;
@@ -151,8 +151,8 @@ extern "C" __int64 sub_14139fec0(void* client /* src: GUESS (medium) */, Struct_
     FixedString_Append_8baf0(&dst->unk2B0, tmp.s2.buf, tmp.s2.len);
 
     Struct_14139fec0_vtbl* vtbl = (Struct_14139fec0_vtbl*)*reinterpret_cast<char**>(client);
-    unsigned int codeHigh = reply->unk10;
-    unsigned int codeLow = reply->unk0C;
+    unsigned int codeHigh = reply->code;
+    unsigned int codeLow = reply->status;
     __int64 r = (((long long (*)(void*, unsigned int, unsigned int))vtbl->unk28))(client, codeLow, codeHigh);
     return (((long long (*)(void*, long long))vtbl->unk30))(client, r);
 }

@@ -11,14 +11,14 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140b4fba0_o: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140b4fba0_o: the part of an object this function uses; src: SHAPE (a view, the class is taken to be hkpPrismaticConstraintData (confidence: medium), field names from there)
 struct Struct_140b4fba0_o {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char atoms_transforms_transformA[0x10];          // 30  src: SHAPE (embedded object: address only)
     unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
     unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
     unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
+    unsigned char atoms_transforms_transformB[0x10];          // 70  src: SHAPE (embedded object: address only)
     unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
     unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
     unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
@@ -53,13 +53,13 @@ __forceinline __m128 crossv(__m128 a, __m128 b) {
 extern "C" __m128* sub_140b4fba0(Struct_140b4fba0_o* o, __m128* pivotA /* src: GUESS (medium) */, __m128* pivotB /* src: GUESS (medium) */, __m128* axisA /* src: GUESS (medium) */, __m128* axisB /* src: GUESS (medium) */, __m128* axisAPerp /* src: GUESS (medium) */, __m128* axisBPerp /* src: GUESS (medium) */) {
     *(__m128*)o->unk60 = _mm_load_ps((const float*)pivotA);
     *(__m128*)o->unkA0 = _mm_load_ps((const float*)pivotB);
-    *(__m128*)o->unk30 = nrmScale(_mm_load_ps((const float*)axisA));
+    *(__m128*)o->atoms_transforms_transformA = nrmScale(_mm_load_ps((const float*)axisA));
     __m128 v25 = nrmScale(_mm_load_ps((const float*)axisAPerp));
     *(__m128*)o->unk40 = v25;
-    *(__m128*)o->unk50 = crossv(*(__m128*)o->unk30, v25);
-    *(__m128*)o->unk70 = nrmScale(_mm_load_ps((const float*)axisB));
+    *(__m128*)o->unk50 = crossv(*(__m128*)o->atoms_transforms_transformA, v25);
+    *(__m128*)o->atoms_transforms_transformB = nrmScale(_mm_load_ps((const float*)axisB));
     __m128 axisBPerpUnit = nrmScale(_mm_load_ps((const float*)axisBPerp));
     *(__m128*)o->unk80 = axisBPerpUnit;
-    *(__m128*)o->unk90 = crossv(*(__m128*)o->unk70, axisBPerpUnit);
+    *(__m128*)o->unk90 = crossv(*(__m128*)o->atoms_transforms_transformB, axisBPerpUnit);
     return axisBPerp;
 }

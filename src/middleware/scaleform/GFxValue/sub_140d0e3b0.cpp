@@ -13,10 +13,10 @@ static_assert(sizeof(Struct_140d0e3b0_res) == 0x14, "Struct_140d0e3b0_res layout
 }
 
 namespace {
-// Struct_140d0e3b0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d0e3b0_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASEnvironment, field names from there)
 struct Struct_140d0e3b0_a2 {
     unsigned char _pad_0[0xE8];
-    char* unkE8;  // E8
+    char* Target;  // E8
 };
 static_assert(sizeof(Struct_140d0e3b0_a2) == 0xF0, "Struct_140d0e3b0_a2 layout");
 }
@@ -103,7 +103,7 @@ extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* a1, Struct_140d0e3b0_a2* a2)
     }
     case 9:
         if (a1->unk00 == 9) {
-            Struct_140d0e3b0_scope* scope = (Struct_140d0e3b0_scope*)a2->unkE8;
+            Struct_140d0e3b0_scope* scope = (Struct_140d0e3b0_scope*)a2->Target;
             if (scope) {
                 int cnt = scope->unk08 + 1;
                 GFxVal val19;

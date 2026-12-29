@@ -11,10 +11,10 @@ struct BaseExtraList;
 struct CellGrassArray;
 
 namespace {
-// Struct_1402cb4f0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1402cb4f0_holder: a record only this function uses, as far as it is known; src: SHAPE (the class is TESObjectCELL, field names from there)
 struct Struct_1402cb4f0_holder {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 48  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1402cb4f0_holder) == 0x50, "Struct_1402cb4f0_holder layout");
 }
@@ -59,7 +59,7 @@ extern "C" unsigned int BSTArray_float_AppendCopies(void* arr, const void* val, 
 extern "C" void sub_1402cb4f0(Struct_1402cb4f0_holder* holder /* src: GUESS (low) */) {
     if (!*(unsigned char*)bEnableGrassFade_Grass)
         return;
-    CellGrassArray* table = ExtraDataList_GetGrassHandleArray((BaseExtraList*)&holder->unk48, 0);  // src: GUESS (medium)
+    CellGrassArray* table = ExtraDataList_GetGrassHandleArray((BaseExtraList*)&holder->extraList, 0);  // src: GUESS (medium)
     if (!table)
         return;
 

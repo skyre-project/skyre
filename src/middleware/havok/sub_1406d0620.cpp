@@ -5,11 +5,11 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1406d0620_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1406d0620_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkpAllCdBodyPairCollector, field names from there)
 struct Struct_1406d0620_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
+    void* hits;                        // 10
     unsigned int unk18;                 // 18
     int unk1C;                          // 1C
 };
@@ -27,9 +27,9 @@ extern "C" void** sub_1406d0620(Struct_1406d0620_a1* self) {
         int unk1C = self->unk1C;
         if (unk1C >= 0) {
             unsigned n = (unsigned)(unk1C & 0x3fffffff) * 0x20u;
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->unk10, n);
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->hits, n);
         }
-        self->unk10 = 0;
+        self->hits = 0;
         self->unk1C = 0x80000000u;
         self->unk00 = hkpCdBodyPairCollector_vftable;
         return (void**)hkpCdBodyPairCollector_vftable;

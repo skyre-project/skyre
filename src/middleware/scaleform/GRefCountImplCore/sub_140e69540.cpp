@@ -15,6 +15,7 @@ struct Stroker {
     bool isClosed;                      // 20
     char pad21[7];                      // 21
 };
+// field names: those of GFxRenderGen at the same offsets
 struct RenderGen {
     char unk000[0x10];                  // 000
     char shapes[2][0x70];               // 010  GCompoundShape
@@ -24,7 +25,7 @@ struct RenderGen {
     Stroker strokerAA;                  // 4C8
     char unk4F0[0x20];                  // 4F0
     char unk510[0x30];                  // 510
-    char unk540[0x110];                 // 540
+    char EdgeAA_Gen[0x110];                 // 540
     char vertexArray[0x20];             // 650
 };
 static_assert(sizeof(Stroker) == 0x28 && sizeof(RenderGen) == 0x670, "GFxRenderGen layout");
@@ -42,7 +43,7 @@ extern "C" void sub_140e69540(RenderGen* self) {
     Clear(self->strokerAA);
     GArrayPagedBase_ClearAndRelease_694b0(self->unk4F0);
     GArrayPagedBase_ClearAndRelease_69420(self->unk510);
-    GEdgeAA_ClearAndRelease(self->unk540);
+    GEdgeAA_ClearAndRelease(self->EdgeAA_Gen);
     GTessellator_ClearAndRelease(self->tessellator);
     GFxVertexArray_Resize(self->vertexArray, 0);
     GFxVertexArray_Reserve(self->vertexArray, 0, true);

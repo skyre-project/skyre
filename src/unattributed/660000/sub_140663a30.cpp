@@ -5,14 +5,14 @@
 #include <intrin.h>
 
 namespace {
-// Struct_140663a30_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140663a30_list: a record only this function uses, as far as it is known; src: SHAPE (the class is BSTEventSource, field names from there)
 struct Struct_140663a30_list {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char pendingRegisters[0x18];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char pendingUnregisters[0x10];          // 30  src: SHAPE (embedded object: address only)
     unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk50;                // 50
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char notifying;                // 50
 };
 static_assert(sizeof(Struct_140663a30_list) == 0x51, "Struct_140663a30_list layout");
 }
@@ -70,10 +70,10 @@ extern "C" void sub_140663a30(Struct_140663a30_list* list /* src: GUESS (medium)
     unsigned int iT;  // src: GUESS (medium) -- scan index into secondary array
     int moveCount;  // src: GUESS (medium) -- number of elements shifted on erase
 
-    BSAutoLock_BSSpinLock_ctor(&g.p, &list->unk48);
+    BSAutoLock_BSSpinLock_ctor(&g.p, &list->lock);
 
-    if (list->unk50) {
-        s = (Arr*)&list->unk18;
+    if (list->notifying) {
+        s = (Arr*)&list->pendingRegisters;
         foundS = 0xFFFFFFFF;
         countS = s->count;
         iS = 0;
@@ -112,7 +112,7 @@ extern "C" void sub_140663a30(Struct_140663a30_list* list /* src: GUESS (medium)
 LABEL_17:
     BSTArray_PushBack_62290(s, &key);
 LABEL_18:
-    t = (Arr*)&list->unk30;
+    t = (Arr*)&list->pendingUnregisters;
     foundT = 0xFFFFFFFF;
     countT = t->count;
     iT = 0;

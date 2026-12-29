@@ -46,8 +46,9 @@ static_assert(sizeof(Struct_140d64200_state1) == 0x138, "Struct_140d64200_state1
 
 namespace {
 // Struct_140d64200_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxCharacter at the same offsets
 struct Struct_140d64200_child {
-    Struct_140d64200_unk00* unk00;  // 00
+    Struct_140d64200_unk00* __vftable;  // 00
     unsigned char _pad_8[0x50];
     float unk58;                        // 58
     float unk5C;                        // 5C
@@ -56,7 +57,7 @@ struct Struct_140d64200_child {
     float unk68;                        // 68
     float unk6C;                        // 6C
     unsigned char _pad_70[0x24];
-    unsigned short unk94;  // 94
+    unsigned short ClipDepth;  // 94
     unsigned char _pad_96[0x2];
 };
 static_assert(sizeof(Struct_140d64200_child) == 0x98, "Struct_140d64200_child layout");
@@ -155,10 +156,10 @@ extern "C" bool sub_140d64200(GFxSprite* a1, float* a2, uint8_t a3) {
     if (idx >= 0) {
         for (; idx >= 0; --idx) {
             Struct_140d64200_child* child = (Struct_140d64200_child*)((char**)(a1->DisplayList_DisplayObjectArray))[idx];
-            if (testShape != 0 && !(*(bool(__fastcall**)(char*))(child->unk00)->unk20)((char*)child)) {
+            if (testShape != 0 && !(*(bool(__fastcall**)(char*))(child->__vftable)->unk20)((char*)child)) {
                 continue;
             }
-            if (hitArr.size != 0 && (hitArr.data[idx] == 0 || child->unk94 > 0)) {
+            if (hitArr.size != 0 && (hitArr.data[idx] == 0 || child->ClipDepth > 0)) {
                 continue;
             }
             if (GFxASCharacter_IsUsedAsMask(child, true)) {
@@ -193,7 +194,7 @@ extern "C" bool sub_140d64200(GFxSprite* a1, float* a2, uint8_t a3) {
                 pt[0] = rectBuf[0];
                 pt[1] = rectBuf[1];
             }
-            if ((*(bool(__fastcall**)(char*, float*, unsigned int))(child->unk00)->unk88)((char*)child, pt, a3)) {
+            if ((*(bool(__fastcall**)(char*, float*, unsigned int))(child->__vftable)->unk88)((char*)child, pt, a3)) {
                 result = true;
                 break;
             }

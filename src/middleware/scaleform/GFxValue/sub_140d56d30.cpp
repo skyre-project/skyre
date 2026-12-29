@@ -22,12 +22,12 @@ static_assert(sizeof(Struct_140d56d30_v2) == 0x20, "Struct_140d56d30_v2 layout")
 }
 
 namespace {
-// Struct_140d56d30_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d56d30_v1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxASCharacter, field names from there)
 struct Struct_140d56d30_v1 {
     unsigned char _pad_0[0x24];
-    int unk24;  // 24
+    int Depth;  // 24
     unsigned char _pad_28[0xA8];
-    long long unkD0;  // D0
+    long long pNameHandle;  // D0
 };
 static_assert(sizeof(Struct_140d56d30_v1) == 0xD8, "Struct_140d56d30_v1 layout");
 }
@@ -51,10 +51,10 @@ extern "C" void sub_140d56d30(char* a1) {
     Struct_140d56d30_v1* object = (Struct_140d56d30_v1*)GFx_SpriteGetTarget(a1);
     Struct_140d56d30_v2* sprite = (Struct_140d56d30_v2*)object;
     if (object) {
-        if (object->unk24 >= 0x4000) {
+        if (object->Depth >= 0x4000) {
             GFxASCharacter_RemoveDisplayObject((char*)object);
         } else {
-            Struct_140d56d30_v3* characterHandle = (Struct_140d56d30_v3*)object->unkD0;
+            Struct_140d56d30_v3* characterHandle = (Struct_140d56d30_v3*)object->pNameHandle;
             if (!characterHandle) {
                 characterHandle = (Struct_140d56d30_v3*)(GFxASCharacter_CreateCharacterHandle((long long*)sprite));
                 if (!characterHandle)

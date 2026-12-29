@@ -5,14 +5,15 @@
 
 namespace {
 // Struct_140dd6a40_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxButtonCharacterDef at the same offsets
 struct Struct_140dd6a40_p {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x20];
     unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
-    void* unk40;                        // 40
-    void* unk48;                        // 48
+    void* ButtonActions_Data;                        // 40
+    void* ButtonActions_Size;                        // 48
     unsigned char _pad_50[0x8];
-    void* unk58;  // 58
+    void* pScale9Grid;  // 58
 };
 static_assert(sizeof(Struct_140dd6a40_p) == 0x60, "Struct_140dd6a40_p layout");
 }
@@ -23,13 +24,13 @@ extern "C" void GConstructorMov_GFxButtonAction_DestructArray(void*, void*);  //
 extern "C" void GArrayDataBase_dtor_d6910(void*);  // 140dd6910
 
 extern "C" void* sub_140dd6a40(Struct_140dd6a40_p* p) {
-    p->unk00 = DAT_141a38cb0;
+    p->__vftable = DAT_141a38cb0;
     GMemoryHeap* g = GMemory_pGlobalHeap;
-    g->vtbl->Free(g, p->unk58);
-    GConstructorMov_GFxButtonAction_DestructArray(p->unk40, p->unk48);
+    g->vtbl->Free(g, p->pScale9Grid);
+    GConstructorMov_GFxButtonAction_DestructArray(p->ButtonActions_Data, p->ButtonActions_Size);
     g = GMemory_pGlobalHeap;
-    g->vtbl->Free(g, p->unk40);
+    g->vtbl->Free(g, p->ButtonActions_Data);
     GArrayDataBase_dtor_d6910(&p->unk28);
-    p->unk00 = GFxResource_vftable;
+    p->__vftable = GFxResource_vftable;
     return GFxResource_vftable;
 }

@@ -44,12 +44,12 @@ struct Struct_1404fa350_unk28_el {
 static_assert(sizeof(Struct_1404fa350_unk28_el) == 0x10, "Struct_1404fa350_unk28_el layout");
 }
 namespace {
-// Struct_1404fa350_mesh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1404fa350_mesh: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSNavmesh, field names from there)
 struct Struct_1404fa350_mesh {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* vertices;  // 10
     unsigned char _pad_18[0x10];
-    Struct_1404fa350_unk28_el* unk28;  // 28
+    Struct_1404fa350_unk28_el* triangles;  // 28
 };
 static_assert(sizeof(Struct_1404fa350_mesh) == 0x30, "Struct_1404fa350_mesh layout");
 }
@@ -342,22 +342,22 @@ bool PathBuilderFlee::BuildFleePath(void** req /* src: GUESS (medium) */, char**
     if (NavMeshSearchFlee_BuildNodePath(searchScope.buf, req, &startInfo, &arr1, &arr2)) {
         Arr1Elem* lastElem = &((Arr1Elem*)arr1.data)[(arr1.size - 1)];
         Struct_1404fa350_mesh* mesh = lastElem->mesh;
-        uint16_t* triPtr = (uint16_t*)(mesh->unk28)[lastElem->tri].unk00;
+        uint16_t* triPtr = (uint16_t*)(mesh->triangles)[lastElem->tri].unk00;
 
-        float* verts0 = (float*)mesh->unk10;
+        float* verts0 = (float*)mesh->vertices;
         uint32_t cornerA = triPtr[0] * 3;
         float endPos[3];
         endPos[0] = verts0[cornerA];
         endPos[1] = verts0[cornerA + 1];
         endPos[2] = verts0[cornerA + 2];
 
-        float* verts1 = (float*)mesh->unk10;
+        float* verts1 = (float*)mesh->vertices;
         uint32_t cornerB = triPtr[1] * 3;
         endPos[0] += verts1[cornerB];
         endPos[1] += verts1[cornerB + 1];
         endPos[2] += verts1[cornerB + 2];
 
-        float* verts2 = (float*)mesh->unk10;
+        float* verts2 = (float*)mesh->vertices;
         uint32_t cornerC = triPtr[2] * 3;
         endPos[0] += verts2[cornerC];
         endPos[1] += verts2[cornerC + 1];

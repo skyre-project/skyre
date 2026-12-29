@@ -5,12 +5,12 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140e16400_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140e16400_self: a record only this function uses, as far as it is known; src: SHAPE (the class is GMsgFormat, field names from there)
 struct Struct_140e16400_self {
     unsigned char _pad_0[0x9];
-    unsigned char unk09;  // 09
+    unsigned char FirstArgNum;  // 09
     unsigned char _pad_A[0x1D6];
-    unsigned char unk1E0[0x8];  // 1E0  src: SHAPE (embedded object: address only)
+    unsigned char MemPool[0x8];  // 1E0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140e16400_self) == 0x1E8, "Struct_140e16400_self layout");
 }
@@ -34,7 +34,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" unsigned int sub_140e16400(Struct_140e16400_self* self, uint16_t* v /* name src: FO4_PDB */) {
     unsigned char res = GMsgFormat_NextFormatter((char*)self);
     if (res) {
-        Struct_140e16400_arena* arena = (Struct_140e16400_arena*)&self->unk1E0;
+        Struct_140e16400_arena* arena = (Struct_140e16400_arena*)&self->MemPool;
         do {
             void* mem;
             if (arena->unk210 >= 0x60) {
@@ -58,6 +58,6 @@ extern "C" unsigned int sub_140e16400(Struct_140e16400_self* self, uint16_t* v /
             res = GMsgFormat_NextFormatter((char*)self);
         } while (res);
     }
-    ++self->unk09;
+    ++self->FirstArgNum;
     return res;
 }

@@ -118,13 +118,13 @@ static_assert(sizeof(Struct_1413ccd30_a2) == 0x40, "Struct_1413ccd30_a2 layout")
 }
 
 namespace {
-// Struct_1413ccd30_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1413ccd30_a3: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
 struct Struct_1413ccd30_a3 {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int status;                          // 0C
+    int code;                          // 10
     unsigned char _pad_14[0x1E1C];
-    long long unk1E30;  // 1E30
+    long long context;  // 1E30
 };
 static_assert(sizeof(Struct_1413ccd30_a3) == 0x1E38, "Struct_1413ccd30_a3 layout");
 }
@@ -186,9 +186,9 @@ extern "C" __int64* sub_1413ccd30(Struct_1413ccd30_a1* service /* src: GUESS (lo
     Struct_1413ccd30_a2* resp = (Struct_1413ccd30_a2*)outBox;
     bnet_Request_KeepResponse_cd360(service, (__int64)replyBox);
     unsigned long long status = bnet_ResultFromCoreError(
-        replyBox->unk0C,
-        replyBox->unk10,
-        replyBox->unk1E30);
+        replyBox->status,
+        replyBox->code,
+        replyBox->context);
 
     if (bnet_HttpResponse_HasError((char*)replyBox)) {
         ((void (*)(long long*, long long*, unsigned long long))(*(const ServiceRequest_vtbl**)service)->SetResult)((__int64*)service, outBox, status);  // class: GUESS (confidence: low) (placeholder: class not known)

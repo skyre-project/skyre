@@ -6,10 +6,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140ab1350_name: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140ab1350_name: a record only this function uses, as far as it is known; src: SHAPE (the class is hkClassMember, field names from there)
 struct Struct_140ab1350_name {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x3];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char class_[0x3];           // 08  src: SHAPE (embedded object: address only)
     unsigned char unk0B[0x3];           // 0B  src: SHAPE (embedded object: address only)
     unsigned char unk0E[0x2];           // 0E  src: SHAPE (embedded object: address only)
 };
@@ -41,8 +41,8 @@ __forceinline void release_buf(StrBuf* s) {
 extern "C" char* sub_140ab1350(Struct_140ab1350_name* name /* name src: FO4_PDB */) {
     StrBuf s;
     if (!((int (*)(char*, char*, unsigned int))hkString_strNcmp)((char*)name, "hkArray<", 8u)) {
-        int n = hkString_strLen((char*)&name->unk08);
-        hkStringBuf_ctor_ad4d0(&s, (char*)&name->unk08, n - 1);
+        int n = hkString_strLen((char*)&name->class_);
+        hkStringBuf_ctor_ad4d0(&s, (char*)&name->class_, n - 1);
         unsigned int v3 = hkClassMember_getTypeOf(s.data);
         release_buf(&s);
         return (char*)(size_t)v3;
