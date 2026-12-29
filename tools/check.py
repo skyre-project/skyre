@@ -40,6 +40,7 @@ SRC_EXT = (".cpp",)
 HDR_EXT = (".h", ".hpp", ".inc")
 INCLUDE_RE = re.compile(r'^[ \t]*#[ \t]*include[ \t]*["<]([^">]+)[">]', re.M)
 ALT_RE = re.compile(r"/alternatename:(sub_[0-9a-f]+)=(\S+)", re.I)
+DATA_RE = re.compile(r"^(?:DAT|str|off|unk|byte|dword|qword|flt|dbl|PTR)_(14[0-9a-f]{7})$", re.I)   # data known by its address: the prefix says nothing
 CALL_RE = re.compile(rb'"/alternatename:(\w+(?:@@\d+)?)=(sub_14[0-9a-f]{7}(?:@@\d+)?)"')      # src/names/function_names.cpp
 FLAGS_RE = re.compile(r"^FLAGS = \[(.*?)\]", re.M | re.S)
 ANON_RE = re.compile(r"(?<=\?A0x)[0-9a-f]{8}|(?<=<lambda_)[0-9a-f]{32}")   # the compiler makes these from the path or the text of the source
@@ -314,7 +315,7 @@ def parse_obj(path, galias=None, part=None):
             ro = rel + 10 * r
             va, si, rt = struct.unpack_from("<IIH", b, ro)
             t = syms[si]
-            tn = norm(t[0]) if t else "?"
+            tn = DATA_RE.sub(lambda m: "DAT_" + m[1].lower(), norm(t[0])) if t else "?"
             if t and t[2] > 0 and tn == secs[t[2] - 1][0]:      # relocation against a section symbol -> its owner
                 tn = "sec:" + owner.get(t[2], tn)
             h.update(("%x %s %d;" % (va, tn, rt)).encode())
@@ -327,7 +328,7 @@ def parse_obj(path, galias=None, part=None):
         for r in range(nrel):
             va, si, rt = struct.unpack_from("<IIH", b, rel + 10 * r)
             t = syms[si]
-            tn = norm(t[0]) if t else "?"
+            tn = DATA_RE.sub(lambda m: "DAT_" + m[1].lower(), norm(t[0])) if t else "?"
             if t and t[2] > 0 and tn == secs[t[2] - 1][0]:
                 tn = "sec:" + owner.get(t[2], tn)
             rl.append("%x %s %d" % (va, tn, rt))
