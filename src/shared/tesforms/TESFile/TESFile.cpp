@@ -407,7 +407,7 @@ __forceinline bool ReadWholeFile(TESFile* self) {
 }
 
 }
-extern "C" bool TESFile_OpenTES_ca490(TESFile* handle, const char* folder, const char* name, unsigned mode, bool isForWriting);  // 1401ca490
+extern "C" bool TESFile_OpenTES_ca490(TESFile* handle, const char* folder, const char* name, unsigned mode, unsigned char isForWriting);  // 1401ca490
 namespace {
 // Struct_1401cbfe0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401cbfe0_owner {
