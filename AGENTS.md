@@ -22,8 +22,8 @@ we already have is kept. It is not a place to improve the game. Bugs of the orig
   `GUESS (confidence: high|medium|low)`, rated honestly; unsure even for `low` means the placeholder stays
   ([docs/naming.md](docs/naming.md)). Names only from the sources in that table; never code from them.
 - **Never hand-edit generated files**: `src/names/function_names.cpp` and `include/global_names.h` (use
-  `tools/names.py`, [docs/naming.md](docs/naming.md#naming-or-renaming)), the progress files, `match_hashes.csv` and
-  `tls_offsets.csv` in `units/`, and the `match` column of `units/units.csv`.
+  `tools/names.py`, [docs/naming.md](docs/naming.md#naming-or-renaming)), the progress files, `match_hashes.csv`,
+  `match_targets.csv` and `tls_offsets.csv` in `units/`, and the `match` column of `units/units.csv`.
 - **Never "fix" a bug of the original**, unless it is a result that depends on leftover memory
   ([docs/differences.md](docs/differences.md)).
 

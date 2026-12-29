@@ -24,10 +24,11 @@ What it does
 
 --match also compares each function with the original, by the hashes in units/match_hashes.csv (tools/codehash.py says how
 they are made). It needs no game files, only capstone, a disassembler: pip install capstone. A function that was identical
-to the original and no longer is, is an error; every other change of the compiled code is only listed.
+to the original and no longer is, is an error; every other change of the compiled code is only listed. For functions with
+the original's code it also compares what their calls and data references point to (units/match_targets.csv).
 
 Exit code 0 = identical (or nothing to build), 1 = differences or units/units.csv out of step (tools/units.py), 2 = a unit failed to compile, 3 = setup error.
-With --match: 0 = no function stopped being identical to the original, 1 = at least one did, or units/units.csv is out of step.
+With --match: 0 = no function stopped being like the original, 1 = at least one did, or units/units.csv is out of step.
 A change only to comments / whitespace still builds (cheap); `--list` shows the scope first.
 The toolset: `cl` 19.16 on PATH, or vcvars64.bat found through vswhere (or SKYRE_VCVARS=<path to vcvars64.bat>).
 """

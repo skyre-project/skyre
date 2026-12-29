@@ -10,7 +10,7 @@
 | `src/names/` | `function_names.cpp`: which address each function name stands for ([naming.md](naming.md#function-names-at-calls)) |
 | `include/` | Shared headers and the class headers (`include/types/`), every member pinned to its offset |
 | `units/units.csv` | One row per function of the executable: address, size, section, source file, `provenance` (how it is provided: `written`, `generated`, `compiler` = exception clean-up code the compiler makes from our source, `none` = not written yet, nothing in the game uses it, `builder-asm` = written in assembly in skyre-exe), and its match state (`match`) |
-| `units/match_hashes.csv`, `units/tls_offsets.csv` | What `tools/check.py --match` compares with ([checks.md](checks.md#identical-to-the-original-matching)): a hash per function of the original, and where each thread-local variable lies |
+| `units/match_hashes.csv`, `units/match_targets.csv`, `units/tls_offsets.csv` | What `tools/check.py --match` compares with ([checks.md](checks.md#identical-to-the-original-matching)): a hash per function of the original, a short one for each of its references, and where each thread-local variable lies |
 | `units/` (other files) | The progress images and the per-area progress table |
 | `docs/` | How the code is written |
 | `tools/` | `check.py`: the check that runs on every pull request; `names.py`, `units.py`: keep the generated lists in step |

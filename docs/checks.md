@@ -33,16 +33,23 @@ compiled function; equal hashes mean the function compiles to the original instr
 included, only a hash per function, and the check needs no game files. It needs the disassembler
 [capstone](https://www.capstone-engine.org/): `pip install capstone`.
 
+Two functions with the same instructions can still call different functions or use different data. For a function with
+the original's hash the check therefore also compares what each of its calls and data references points to, with a few
+hash characters per reference (`units/match_targets.csv`).
+
 It prints which functions are newly identical, which are no longer identical (an error, exit code 1), and which
-changed without having been identical before.
+changed without having been identical before. It is also an error when a reference pointed to the same thing as in the
+original and no longer does, or when a function with `SKD_FN` ends up where other files cannot reach it (`static`, or in
+an unnamed namespace). A newly identical function with a wrong reference is listed: please correct it.
 
 Two limits:
 
 - **Very short functions have no hash**, only the word `small`: their code could be guessed from a hash. If your change
   makes one of them identical, only skyre-exe's scorer can show it. If it was identical before (`byte` in the `match`
   column of `units/units.csv`) and your change alters it, the check still reports that.
-- **Addresses are not compared.** A function that calls the wrong function, or reads the wrong global, can still have the
-  same hash.
+- **Not every reference can be compared.** The check has to know the address behind a name. It does for `sub_`, `DAT_`
+  and `vtbl_` names, the names in `src/names`, and methods with their address in the header or an `SKD_FN` mark. Strings,
+  number constants and local statics are left out.
 
 The hash says only *whether* a function matches. skyre-exe's scorer, run on your own copy of the game, shows *how
 close* a function is and where it differs (`tools/score.py --fn <address>`), and computes the numbers in the
@@ -57,7 +64,7 @@ Every pull request is checked on GitHub's machines (`.github/workflows/checks.ym
 - **Compiled code:** `tools/check.py --match` with Visual C++ 2017. It lists every function that compiles to different
   code than the base branch. That alone is no error: a fix or a new match has to change code, and a readability change
   may, if the pull request says why the function still does the same. The check **fails** when a unit does not compile,
-  or when a function that was identical to the original no longer is.
+  or when a function that was identical to the original no longer is, or no longer refers to the same things.
 
 A change that rebuilds many units is split over several machines (`--shard`, then `--combine` puts the parts together).
 The checks run with the tools of the base branch, not those of the pull request.
